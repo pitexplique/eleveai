@@ -40,15 +40,15 @@ FILMS['repetition']=function(outils){
     if(T>=com){ /* le défi : répéter 6 fois, avancer de 10 pas ; le lutin attend sur sa scène */
       agProgramme(c,40,30,[{t:'répéter 6 fois',k:'ctrl',id:'r',corps:[{t:'avancer de 10 pas',id:'a'}]}],{w:640,h:104,taille:48,op:id=>T>=(id==='r'?c1:c2)?1:0});
       c.fillStyle='rgba(231,245,255,.16)'; c.fillRect(40,360,980,220); c.strokeStyle='#dee2e6'; c.lineWidth=4; c.strokeRect(40,360,980,220);
-      c.strokeStyle=CRAIE.blanc; c.beginPath(); c.moveTo(60,540); c.lineTo(1000,540); c.stroke(); agLutin(c,130,492,90,40,T);
+      c.strokeStyle=CRAIE.blanc; c.beginPath(); c.moveTo(60,540); c.lineTo(1000,540); c.stroke(); agLutin(c,150,486,90,56,T);
       if(T>=cCombien) etiqCraie(c,'En tout : ? pas',600,440,60*zoom(T,cCombien,.4),CRAIE.jaune);
       tab.maj(); return; }
     rsRangee(c,RX,Y0+44,36);
     if(T<finR){ /* l'accroche : les trous de la rangée, les blocs qui s'empilent… */
       for(let k=0;k<5;k++){ const y=Y0-k*ST; c.fillStyle='#2b1d0e'; c.beginPath(); c.ellipse(RX,y,18,11,0,0,7); c.fill(); agNumero(c,RX-90,y,k+1,.62,CRAIE.jaune); }
       agPlanteur(c,RX,Y0+10,0,84);
-      for(let k=0;k<tb.length;k++){ if(T<tb[k]) continue; const y=24+k*86, op=k<4?1:Math.max(.25,1-(k-4)*.14);
-        agBloc(c,40,y,600,80,k%2?'avancer de 10 cm':'planter une graine',k%2?'mvt':RS_PLANT,{taille:42,op:op*Math.min(1,zoom(T,tb[k],.4))*(T>=tRep?.3:1)}); }
+      for(let k=0;k<tb.length;k++){ if(T<tb[k]) continue; const y=22+k*80, op=k<4?1:Math.max(.25,1-(k-4)*.14);
+        agBloc(c,40,y,600,74,k%2?'avancer de 10 cm':'planter une graine',k%2?'mvt':RS_PLANT,{taille:40,op:op*Math.min(1,zoom(T,tb[k],.4))*(T>=tRep?.3:1)}); }
       if(T>=tRep) etiqCraie(c,'répéter ?',340,250,96*zoom(T,tRep,.4),'#fff3bf','#7a4500');
       tab.maj(); return; }
     /* ouf : une seule boucle ; 5 tours, une graine à chaque tour */

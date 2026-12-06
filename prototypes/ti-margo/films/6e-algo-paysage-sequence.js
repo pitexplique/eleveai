@@ -56,7 +56,7 @@ FILMS['sequence']=function(outils){
     questions:[
       { choix:['avancer','tourner','dire Bonjour'], bonne:1, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('05-question'); d.jusque('Quelle'); return [d('Quelle est la deuxième'),d('instruction ?')]; },
-        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('On lit dans l’ordre, de haut en bas :'),d('la deuxième instruction, c’est tourner.')]; } },
+        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('On lit dans l’ordre,'),d('de haut en bas :'),d('la deuxième instruction,'),d('c’est tourner.')]; } },
       { choix:['il avance de\u00a010\u00a0pas','il s’arrête','il avance de\u00a020\u00a0pas'], bonne:2, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d.jusque('Que'); return [d('Que fait le lutin'),d('juste après'),d('avoir dit Bonjour ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); return [d('Après dire Bonjour vient'),d('l’instruction suivante :'),d('avancer de 20 pas.')]; } } ],
@@ -107,7 +107,7 @@ FILMS['sequence']=function(outils){
       if(T>=S.pi){ /* le piège : mêmes instructions, autre ordre → autre résultat */
         agBandeauPiege(c,T,S.pi);
         const p13=K('06-piege',13), p16=K('06-piege',16), p20=K('06-piege',20), p23=K('06-piege',23);
-        if(T<p13){ if(T>=K('06-piege',9)) agTexteBarre(c,T,K('06-piege',12)+.3,'dans n’importe quel ordre ?',528,340,56,CRAIE.blanc); return; }
+        if(T<p13){ if(T>=S.pi+.3) agTexteBarre(c,T,K('06-piege',12)+.3,'dans n’importe quel ordre ?',528,340,56,CRAIE.blanc); return; }
         const cote=(x0,ordre,t0,titre)=>{ if(T<t0) return; const z=zz(T,t0);
           ecrire(c,titre,x0+235,140,44*z,CRAIE.jaune);
           const av=ordre[0]==='av', u=T>=p20?borne01((T-p20-(av?0:1))/1.1):0, bonj=av?T>=p20+1.2:T>=p20;
@@ -141,7 +141,7 @@ FILMS['sequence']=function(outils){
       if(T>=S.e2){ /* l'ordre compte : décoller avant les moteurs, impossible ; un programme, c'est pareil */
         const e=n=>K('03-ordre',n);
         ecrire(c,'L’ordre compte !',528,70,62*zz(T,S.e2),CRAIE.jaune);
-        if(T>=e(2)){ const z=zz(T,e(2)); agBloc(c,20,150,480,76,'1  décoller','mvt',{taille:36,op:Math.min(1,z)}); agBloc(c,20,226,480,76,'2  démarrer les moteurs','mvt',{taille:36});
+        if(T>=S.e2+.3){ const z=zz(T,S.e2+.3); agBloc(c,20,150,480,76,'1  décoller','mvt',{taille:36,op:Math.min(1,z)}); agBloc(c,20,226,480,76,'2  démarrer les moteurs','mvt',{taille:36});
           sqAvion(c,260,440,58,{T}); }
         if(T>=e(8)){ agCroix(c,260,440,80,AG_FAUX,borne01((T-e(8))/.5)); ecrire(c,'Impossible !',260,575,54*zz(T,e(8)),AG_FAUX); }
         if(T>=e(9)){ const z=Math.min(1,zz(T,e(9))); c.save(); c.globalAlpha=z; c.fillStyle='#212529'; c.strokeStyle='#adb5bd'; c.lineWidth=8; c.beginPath(); c.roundRect(560,140,460,400,24); c.fill(); c.stroke();

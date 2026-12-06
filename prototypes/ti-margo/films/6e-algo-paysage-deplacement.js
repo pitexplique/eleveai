@@ -50,7 +50,7 @@ FILMS['deplacement']=function(outils){
           ecrire(c,'Un quart de tour à droite :',680,550,50*zz(T,a(17)),CRAIE.blanc); }
         if(T>=a(23)) ecrire(c,'du nord vers l’est.',680,620,50*zz(T,a(23)),CRAIE.jaune);
         return; }
-      const GD=agGrille(-85,120,3,6,92), RD=[1000,250];
+      const GD=agGrille(-92,120,3,6,78), RD=[1000,250];   /* bord droit à 142 : le cadre de la pause du défi (centré en 528) commence vers 173 */
       const PDF=[{t:'tourner à droite de 90°',id:1},{t:'tourner à droite de 90°',id:2},{t:'avancer de 5 cases',id:3}];
       if(T>=S.co){ /* correction : est, puis sud, puis 5 cases vers le sud */
         const e=n=>K('08b-correction',n), t1=e(1), t2=e(8), t3=e(12);
@@ -69,7 +69,7 @@ FILMS['deplacement']=function(outils){
         if(T>=e(29)){ const [X,Y]=GD.centre(1,0); etiqCraie(c,'?',X+92,Y+6,60*zz(T,e(29)),CRAIE.jaune); ecrire(c,'Vers où va-t-il ?',870,470,48*zz(T,e(29)),CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : deux blocs, une colonne de 8 cases ; réponse : 3 puis 4, 7 cases */
-        const q=n=>K('07-question',n), GC=agGrille(425,130,1,8,72);
+        const q=n=>K('07-question',n), GC=agGrille(425,118,1,8,70);   /* bas à 678 : à 706 elle frôlait le bas du tableau */
         agProgramme(c,-80,170,[{t:'avancer de 3 cases',id:1},{t:'avancer de 4 cases',id:2}],{w:480,h:100,taille:42,   /* à −130 le bord gauche passait sous le cadre */op:id=>T>=[q(3),q(9)][id-1]?1:0,
           lum:id=>T>=S.r2?agLumiere(T,[K('07b-reponse',8),K('07b-reponse',10)][id-1],[K('07b-reponse',10),S.pi+999][id-1]):0});
         agSol(c,GC);

@@ -38,7 +38,7 @@ function rpBoucle(T,tours){ let pos=0,g=0,tour=0,lp=0,la=0; const tg=[];
 function rpBoucleAv(T,tours){ let pos=0,tour=0,la=0; tours.forEach(([s,d],k)=>{ if(T<s) return; tour=k+1; pos+=lisse01((T-s)/d); la=Math.max(la,rpFlash(T,s,s+d)); }); return {pos,tour,la}; }
 /* La scène du lutin : un cadre, une ligne de sol ; renvoie y du sol */
 function rpScene(c,x0,y0,w,h){ c.fillStyle='rgba(231,245,255,.16)'; c.fillRect(x0,y0,w,h); c.strokeStyle='#dee2e6'; c.lineWidth=4; c.strokeRect(x0,y0,w,h);
-  const yb=y0+h-40; c.strokeStyle=CRAIE.blanc; c.lineWidth=4; c.beginPath(); c.moveTo(x0+20,yb); c.lineTo(x0+w-20,yb); c.stroke(); return yb; }
+  const yb=y0+h-58; c.strokeStyle=CRAIE.blanc; c.lineWidth=4; c.beginPath(); c.moveTo(x0+20,yb); c.lineTo(x0+w-20,yb); c.stroke(); return yb; }
 /* La pousse d'une graine : z 0 → .5 (posée) au moment tg, puis .5 → 1 (elle sort de terre) à partir de tp (juste après) */
 /* agGraine en plus gros (s = l'échelle) */
 const rpGr=(c,x,y,z,s=1.5)=>{ c.save(); c.translate(x,y); c.scale(s,s); agGraine(c,0,0,z); c.restore(); };
@@ -63,11 +63,11 @@ FILMS['repetition']=function(outils){
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',11)?g.montre():g.ouvre(); return true; } return false; },
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : une petite boucle qui tourne 3 fois, et la règle pour compter */
-        const a=n=>K('09-finale',n), X0=-40, ST=130;
+        const a=n=>K('09-finale',n), X0=-20, ST=130;
         const tours=[0,1,2].map(k=>[a(5)+.5+k*1.15,.45,.55]), b=rpBoucle(T,tours);
-        if(T>=a(5)){ agProgramme(c,-100,150,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'planter une graine',k:RP_PLANT,id:'p'},{t:'avancer de 20 cm',id:'a'}]}],
+        if(T>=S.ap){ agProgramme(c,-80,150,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'planter une graine',k:RP_PLANT,id:'p'},{t:'avancer de 20 cm',id:'a'}]}],
             {w:470,h:80,taille:36,lum:id=>id==='p'?b.lp:id==='a'?b.la:0});
-          rpRangee(c,-105,370,560,56); for(let k=0;k<b.g;k++) rpGr(c,X0+k*ST,560,rpZ(T,b.tg[k]));
+          rpRangee(c,-90,390,560,56); for(let k=0;k<b.g;k++) rpGr(c,X0+k*ST,560,rpZ(T,b.tg[k]));
           agPlanteur(c,X0+b.pos*ST,560,90,66); }
         if(T>=a(5)) ecrire(c,'La boucle répéter',740,190,54*zz(T,a(5)),CRAIE.jaune);
         if(T>=a(8)) ecrire(c,'fait plusieurs fois',740,258,48*zz(T,a(8)),CRAIE.blanc);
@@ -78,11 +78,11 @@ FILMS['repetition']=function(outils){
         return; }
       const PD=[{t:'répéter 8 fois',k:'ctrl',id:'r',corps:[{t:'planter une graine',k:RP_PLANT,id:'p'},{t:'avancer de 25 cm',id:'a'}]}];
       if(T>=S.co){ /* correction : 8 tours, 8 graines ; 8 × 25 = 200 cm = 2 m */
-        const e=n=>K('08b-correction',n), X0=-50, ST=138;
+        const e=n=>K('08b-correction',n), X0=-30, ST=136;
         const tours=[...Array(8)].map((_,k)=>[S.co+.25+k*.62,.25,.32]), b=rpBoucle(T,tours);
         PD[0].tour=b.tour?'tour '+b.tour:'';
-        agProgramme(c,-100,110,PD,{w:560,h:76,taille:36,lum:id=>id==='p'?b.lp:id==='a'?b.la:0});
-        rpRangee(c,-105,1170,520,64); rpRegle(c,X0,ST/25,[0,25,50,75,100,125,150,175,200],600,'cm',28);
+        agProgramme(c,-80,110,PD,{w:560,h:84,taille:40,lum:id=>id==='p'?b.lp:id==='a'?b.la:0});
+        rpRangee(c,-90,1160,520,64); rpRegle(c,X0,ST/25,[0,25,50,75,100,125,150,175,200],600,'cm',28);
         for(let k=0;k<b.g;k++) rpGr(c,X0+k*ST,520,rpZ(T,b.tg[k]));
         agPlanteur(c,X0+b.pos*ST,520,90,74);
         if(T>=e(7)) flecheCraie(c,X0,690,X0+8*ST,690,borne01((T-e(7))/.8),CRAIE.ok,7,20);
@@ -93,68 +93,68 @@ FILMS['repetition']=function(outils){
         return; }
       if(T>=S.de){ /* le défi : répéter 8 fois ; combien de graines, combien de cm ? */
         agBandeauDefi(c,T,S.de); const e=n=>K('08-defi',n);
-        agProgramme(c,-100,150,PD,{w:620,h:92,taille:44,op:id=>T>=(id==='r'?e(8):id==='p'?e(11):e(14))?1:0});
-        if(T>=e(4)){ c.save(); c.globalAlpha=Math.min(1,zz(T,e(4))); rpRangee(c,-105,560,540,60); agPlanteur(c,-40,540,90,76); c.restore(); }
+        agProgramme(c,-80,150,PD,{w:620,h:92,taille:44,op:id=>T>=(id==='r'?e(8):id==='p'?e(11):e(14))?1:0});
+        if(T>=e(4)){ c.save(); c.globalAlpha=Math.min(1,zz(T,e(4))); rpRangee(c,-90,580,540,60); agPlanteur(c,-20,540,90,76); c.restore(); }
         if(T>=e(18)){ ecrire(c,'Combien',XT+60,200,52*zz(T,e(18)),CRAIE.jaune); ecrire(c,'de graines ?',XT+60,265,52,CRAIE.jaune); }
         if(T>=e(22)){ ecrire(c,'De combien de cm',XT+60,380,52*zz(T,e(22)),CRAIE.jaune); ecrire(c,'avance-t-il ?',XT+60,445,52,CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : répéter 3 fois (avancer de 5 pas, dire Hop) ; réponse : 3 tours, 3 « Hop ! » */
-        const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2, X0=-40, KP=30;
+        const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2, X0=15, KP=29;
         const tours=[0,1,2].map(k=>S.r2+.95+k*1.0); let pos=0,tour=0,la=0,ld=0; const hops=[];
         if(rep) tours.forEach((s,k)=>{ if(T<s) return; tour=k+1; pos+=lisse01((T-s)/.5); la=Math.max(la,rpFlash(T,s,s+.5)); ld=Math.max(ld,rpFlash(T,s+.5,s+.95)); if(T>=s+.5) hops.push([k,s+.5]); });
-        agProgramme(c,-100,150,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:tour?'tour '+tour:'',corps:[{t:'avancer de 5 pas',id:'a'},{t:'dire Hop',k:'dire',id:'d'}]}],
-          {w:560,h:88,taille:42,op:id=>T>=(id==='r'?q(1):id==='a'?q(4):q(9))?1:0,lum:id=>id==='a'?la:id==='d'?ld:0});
-        const yb=rpScene(c,-105,482,615,236);
-        if(rep) rpRegle(c,X0,KP,[0,5,10,15],yb,'',26,pos*5+.01);
-        for(const [k,t] of hops){ const X=X0+(k+1)*5*KP; agBulle(c,X,yb-92,'Hop !',Math.min(1,zz(T,t)),40,'#ffffff','#212529',.5); }
-        agLutin(c,X0+pos*5*KP,yb-48,90,40,T);
+        agProgramme(c,-80,130,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:tour?'tour '+tour:'',corps:[{t:'avancer de 5 pas',id:'a'},{t:'dire Hop',k:'dire',id:'d'}]}],
+          {w:560,h:80,taille:40,op:id=>T>=(id==='r'?q(1):id==='a'?q(4):q(9))?1:0,lum:id=>id==='a'?la:id==='d'?ld:0});
+        const yb=rpScene(c,-90,430,630,265);
+        if(rep) rpRegle(c,X0,KP,[0,5,10,15],yb,'',30,pos*5+.01);
+        for(const [k,t] of hops){ const X=X0+(k+1)*5*KP; agBulle(c,X,yb-100,'Hop !',Math.min(1,zz(T,t)),32,'#ffffff','#212529',.5); }
+        agLutin(c,X0+pos*5*KP,yb-52,90,56,T);
         return; }
       if(T>=S.pi){ /* le piège : le bloc dans la boucle n'est pas fait une seule fois ; 5 tours, 5 fois */
-        agBandeauPiege(c,T,S.pi); const p=n=>K('06-piege',n), X0=-30, KP=20;
+        agBandeauPiege(c,T,S.pi); const p=n=>K('06-piege',n), X0=15, KP=20;
         const tours=[0,1,2,3,4].map(k=>[p(16)+.1+k*.72,.6]), b=rpBoucleAv(T,tours);
-        const pos=agProgramme(c,-100,150,[{t:'répéter 5 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'avancer de 10 pas',id:'a'}]}],
+        const pos=agProgramme(c,-80,150,[{t:'répéter 5 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'avancer de 10 pas',id:'a'}]}],
           {w:560,h:100,taille:46,op:id=>T>=(id==='r'?p(4):p(9))?1:0,lum:id=>id==='a'?Math.max(b.la,T>=p(9)&&T<p(16)?agLumiere(T,p(9),p(16)-.3):0):0});
-        for(let k=0;k<b.tour;k++) if(T>=tours[k][0]+.3) agNumero(c,pos.a.x+pos.a.w+50+k*62,pos.a.y+50,k+1,.8*Math.min(1,zz(T,tours[k][0]+.3)),CRAIE.jaune);
+        for(let k=0;k<b.tour;k++) if(T>=tours[k][0]+.3) agNumero(c,pos.a.x+pos.a.w+52+k*60,pos.a.y+50,k+1,.72*Math.min(1,zz(T,tours[k][0]+.3)),CRAIE.jaune);
         if(T>=p(9)) agTexteBarre(c,T,p(15)+.3,'fait 1 seule fois ?',XT+100,190,52,CRAIE.blanc);
-        if(T>=p(24)) ecrire(c,'fait 5 fois !',XT+100,440,60*zz(T,p(24)),CRAIE.ok);
-        const yb=rpScene(c,-105,498,1275,226);
-        rpRegle(c,X0,KP,[0,10,20,30,40,50],yb,'pas',26,b.pos*10+.01);
-        agLutin(c,X0+b.pos*10*KP,yb-48,90,40,T);
+        if(T>=p(24)) ecrire(c,'fait 5 fois !',XT+200,360,56*zz(T,p(24)),CRAIE.ok);
+        const yb=rpScene(c,-90,440,1250,255);
+        rpRegle(c,X0,KP,[0,10,20,30,40,50],yb,'pas',30,b.pos*10+.01);
+        agLutin(c,X0+b.pos*10*KP,yb-52,90,56,T);
         return; }
       if(T>=S.q1){ /* question 1 : répéter 4 fois (avancer de 10 pas) ; réponse : 4 tours, 4 × 10 = 40 pas */
-        const q=n=>K('05-question',n), r=n=>K('05b-reponse',n), rep=T>=S.r1, X0=-40, KP=13;
+        const q=n=>K('05-question',n), r=n=>K('05b-reponse',n), rep=T>=S.r1, X0=15, KP=11;
         const tours=[0,1,2,3].map(k=>[S.r1+.75+k*.62,.5]), b=rep?rpBoucleAv(T,tours):{pos:0,tour:0,la:0};
-        agProgramme(c,-100,150,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'avancer de 10 pas',id:'a'}]}],
-          {w:560,h:96,taille:44,op:id=>T>=(id==='r'?q(1):q(4))?1:0,lum:id=>id==='a'?b.la:0});
-        const yb=rpScene(c,-105,452,615,266);
-        if(rep) rpRegle(c,X0,KP,[0,10,20,30,40],yb,'',26,b.pos*10+.01);
-        agLutin(c,X0+b.pos*10*KP,yb-48,90,40,T);
-        if(!rep&&T>=q(15)) etiqCraie(c,'En tout : ? pas',195,520,46*zz(T,q(15)),CRAIE.jaune);
-        if(rep) meProg(c,[[r(2),'4 ×'],[r(4),'4 × 10'],[r(5),'4 × 10 = 40 pas']],T,195,515,46,CRAIE.ok);
+        agProgramme(c,-80,140,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:b.tour?'tour '+b.tour:'',corps:[{t:'avancer de 10 pas',id:'a'}]}],
+          {w:560,h:92,taille:44,op:id=>T>=(id==='r'?q(1):q(4))?1:0,lum:id=>id==='a'?b.la:0});
+        const yb=rpScene(c,-90,425,615,270);
+        if(rep) rpRegle(c,X0,KP,[0,10,20,30,40],yb,'',30,b.pos*10+.01);
+        agLutin(c,X0+b.pos*10*KP,yb-52,90,56,T);
+        if(!rep&&T>=q(15)) etiqCraie(c,'En tout : ? pas',215,510,46*zz(T,q(15)),CRAIE.jaune);
+        if(rep) meProg(c,[[r(2),'4 ×'],[r(4),'4 × 10'],[r(5),'4 × 10 = 40 pas']],T,215,505,46,CRAIE.ok);
         return; }
       if(T>=S.e2){ /* la boucle : 6 tours ; le robot plante et avance à chaque tour ; résultat : 6 graines, 120 cm */
         const e=n=>K('03-boucle',n), f=n=>K('04-compter',n), X0=-30, ST=170, Y=560;
         const t1=e(6), t2=e(10), tours=[[t1,t2-t1,.9],...[1,2,3,4,5].map(k=>[t2+1.1+(k-1)*1.0,.4,.5])], b=rpBoucle(T,tours);
-        const pos=agProgramme(c,-100,120,B6(b.tour?'tour '+b.tour:''),{w:600,h:92,taille:44,
+        const pos=agProgramme(c,-80,120,B6(b.tour?'tour '+b.tour:''),{w:600,h:92,taille:44,
           lum:id=>id==='r'?(T>=e(3)&&T<t1?agLumiere(T,e(3),t1-.2):0):id==='p'?b.lp:id==='a'?b.la:0});
-        rpRangee(c,-105,1170,Y,70); rpRegle(c,X0,ST/20,[0,20,40,60,80,100,120],650,'cm',30);
+        rpRangee(c,-90,1160,Y,70); rpRegle(c,X0,ST/20,[0,20,40,60,80,100,120],632,'cm',30);
         const comp=T>=S.e3;
         for(let k=0;k<b.g;k++){ rpGr(c,X0+k*ST,Y,rpZ(T,b.tg[k])); if(comp&&T>=f(1)+k*.12) agNumero(c,X0+k*ST,488,k+1,.7*Math.min(1,zz(T,f(1)+k*.12)),CRAIE.ok); }
         agPlanteur(c,X0+b.pos*ST,Y,90,84);
-        if(T>=e(14)){ const y0=pos.p.y+6, y1=pos.a.y+pos.a.h-6, u=borne01((T-e(14))/.5); segCraie(c,528,y0,528,y0+(y1-y0)*u,1,CRAIE.jaune,8);
-          segCraie(c,512,y0,528,y0,u,CRAIE.jaune,8); if(u>=1) segCraie(c,512,y1,528,y1,1,CRAIE.jaune,8); }
-        if(T>=e(23)) etiqCraie(c,'× 6',600,(pos.p.y+pos.a.y+pos.a.h)/2,54*zz(T,e(23)),CRAIE.jaune);
-        if(b.g&&!comp) ecrire(c,'graines : '+b.g,890,250,56,CRAIE.blanc);
-        if(comp){ ecrire(c,T>=f(3)?'6 graines plantées':'6 graines',890,190,54*zz(T,f(1)),CRAIE.ok);
-          meProg(c,[[f(10),'6 ×'],[f(12),'6 × 20']],T,890,290,58,CRAIE.blanc);
-          if(T>=f(13)) ecrire(c,'= 120 cm',890,380,60*zz(T,f(13)),CRAIE.ok);
-          if(T>=f(8)) flecheCraie(c,X0,715,X0+6*ST,715,borne01((T-f(8))/1),CRAIE.ok,7,20); }
+        if(T>=e(14)){ const y0=pos.p.y+6, y1=pos.a.y+pos.a.h-6, u=borne01((T-e(14))/.5); segCraie(c,548,y0,548,y0+(y1-y0)*u,1,CRAIE.jaune,8);
+          segCraie(c,532,y0,548,y0,u,CRAIE.jaune,8); if(u>=1) segCraie(c,532,y1,548,y1,1,CRAIE.jaune,8); }
+        if(T>=e(23)) etiqCraie(c,'× 6',620,(pos.p.y+pos.a.y+pos.a.h)/2,54*zz(T,e(23)),CRAIE.jaune);
+        if(b.g&&!comp) ecrire(c,'graines : '+b.g,900,250,54,CRAIE.blanc);
+        if(comp){ ecrire(c,T>=f(3)?'6 graines plantées':'6 graines',900,190,48*zz(T,f(1)),CRAIE.ok);
+          meProg(c,[[f(10),'6 ×'],[f(12),'6 × 20']],T,900,290,58,CRAIE.blanc);
+          if(T>=f(13)) ecrire(c,'= 120 cm',900,380,60*zz(T,f(13)),CRAIE.ok);
+          if(T>=f(8)) flecheCraie(c,X0,695,X0+6*ST,695,borne01((T-f(8))/1),CRAIE.ok,7,20); }
         return; }
       if(T>=S.e1){ /* sans boucle : 12 blocs, planter, avancer, 6 fois de suite… c'est long ! */
         const e=n=>K('02-long',n), tb=[e(5),e(8),e(12),e(15)];
         for(let k=4;k<12;k++) tb.push(e(15)+.7+(k-4)*.27);
         if(T>=e(0)) ecrire(c,'Sans boucle :',330,80,52*zz(T,e(0)),CRAIE.blanc);
-        for(let k=0;k<12;k++){ if(T<tb[k]) continue; const col=k<6?0:1, X=col?450:-40, Yb=130+(k%6)*76;
+        for(let k=0;k<12;k++){ if(T<tb[k]) continue; const col=k<6?0:1, X=col?475:-15, Yb=130+(k%6)*76;
           agBloc(c,X,Yb,400,70,k%2?'avancer de 20 cm':'planter une graine',k%2?'mvt':RP_PLANT,{taille:34,op:Math.min(1,zz(T,tb[k]))});
           if(k%2===0) agNumero(c,X-38,Yb+35,k/2+1,.7,CRAIE.jaune); }
         if(T>=e(19)){ etiqCraie(c,'6 fois de suite',380,640,50*zz(T,e(19)),CRAIE.jaune); }

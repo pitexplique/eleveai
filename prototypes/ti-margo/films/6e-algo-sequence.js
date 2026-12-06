@@ -54,7 +54,7 @@ FILMS['sequence']=function(outils){
       const pos=agProgramme(c,PX,40,[{t:'avancer de 10 pas',id:1},{t:'avancer de 15 pas',id:2}],{w:PW,h:PH,taille:PT,op:id=>T>=[c1,c2][id-1]?1:0});
       if(T>=c1) agNumero(c,PX-50,pos[1].y+PH/2,1,zoom(T,c1,.4)); if(T>=c2) agNumero(c,PX-50,pos[2].y+PH/2,2,zoom(T,c2,.4));
       c.fillStyle='rgba(231,245,255,.16)'; c.fillRect(70,300,900,250); c.strokeStyle='#dee2e6'; c.lineWidth=4; c.strokeRect(70,300,900,250);
-      c.strokeStyle=CRAIE.blanc; c.beginPath(); c.moveTo(90,510); c.lineTo(950,510); c.stroke(); agLutin(c,170,450,90,40,T);
+      c.strokeStyle=CRAIE.blanc; c.beginPath(); c.moveTo(90,510); c.lineTo(950,510); c.stroke(); agLutin(c,190,456,90,56,T);   /* lutin agrandi (40 → 56), comme dans le short 03 */
       if(T>=cCombien) etiqCraie(c,'En tout : ? pas',640,410,64*zoom(T,cCombien,.4),CRAIE.jaune);
       tab.maj(); return; }
     const vieux=T<finR, ordre=vieux?['mettre les chaussures','mettre les chaussettes']:['mettre les chaussettes','mettre les chaussures'];
@@ -67,7 +67,7 @@ FILMS['sequence']=function(outils){
     if(T<tProg){ tab.maj(); return; }
     if(vieux){ /* chaussures d'abord… puis la chaussette ne passe pas */
       pied({chaussure:T>=x1?borne01((T-x1)/.5):0,rate:T>=x2?borne01((T-x2)/.6):0});
-      if(T>=xAie){ agCroix(c,330,440,80,AG_FAUX,borne01((T-xAie)/.5)); ecrire(c,'Ça ne passe',770,390,58*zoom(T,xAie,.4),AG_FAUX); ecrire(c,'pas !',770,465,58,AG_FAUX); }
+      if(T>=xAie){ agCroix(c,330,440,80,AG_FAUX,borne01((T-xAie)/.5)); ecrire(c,'Ça ne',770,390,58*zoom(T,xAie,.4),AG_FAUX); ecrire(c,'passe pas !',770,465,58*zoom(T,xAie,.4),AG_FAUX); }
       tab.maj(); return; }
     /* ouf : chaussettes, puis chaussures */
     pied({chaussette:T>=o1?borne01((T-o1)/.5):0,chaussure:T>=o2?borne01((T-o2)/.5):0});

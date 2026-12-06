@@ -46,7 +46,7 @@ FILMS['lire']=function(outils){
       {w:PW,h:PH,taille:46,op:id=>!vieux||!id||T>=tb[id-1]?1:0,lum:id=>!vieux&&id?agLumiere(T,mv[id-1][0]-.05,mv[id-1][1]):0});
     if(vieux){ /* Ti Margo ne lit que la dernière ligne… */
       if(T>=tDer&&T<dout){ const b=pos[3]; c.strokeStyle=CRAIE.jaune; c.lineWidth=8; c.strokeRect(b.x-10,b.y-8,b.w+20,b.h+16); }
-      if(T>=tDesc&&T<dout){ flecheCraie(c,LS_CX+105,lsY(0)-20,LS_CX+105,lsY(0)+75,borne01((T-tDesc)/.5),'#ffa94d',9,24); etiqCraie(c,'?',LS_CX+105,lsY(1)+6,56*zoom(T,tDesc,.4),'#ffa94d'); etiqCraie(c,'Je descends ?',340,520,60*zoom(T,tDesc,.4),'#ffa94d'); }
+      if(T>=tDesc&&T<dout){ flecheCraie(c,LS_CX+105,lsY(0)-24,LS_CX+105,lsY(0)+44,borne01((T-tDesc)/.5),'#ffa94d',9,24); etiqCraie(c,'?',LS_CX+150,lsY(0)+6,56*zoom(T,tDesc,.4),'#ffa94d'); etiqCraie(c,'Je descends ?',340,520,60*zoom(T,tDesc,.4),'#ffa94d'); }
       if(T>=dAvant){ [1,2].forEach(n=>{ const b=pos[n]; c.strokeStyle=CRAIE.ok; c.lineWidth=7; c.strokeRect(b.x-8,b.y-6,b.w+16,b.h+12); }); }
       if(T>=dMonte){ const u=borne01((T-dMonte)/.6); flecheCraie(c,LS_CX+105,lsY(0),LS_CX+105,lsY(3),u,CRAIE.jaune,8,22);
         if(u>=1) flecheCraie(c,LS_CX+105,lsY(3),LS_CX+105,lsY(6),borne01((T-dMonte-.6)/.6),CRAIE.jaune,8,22);
