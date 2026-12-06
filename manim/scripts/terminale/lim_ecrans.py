@@ -1833,7 +1833,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         entraine = self.t("Entraîne-toi sur", 46, JAUNE_TITRE).move_to(P(0, 2.05))
         site = self.t("eleveai.fr", 62, BLEU_CALCUL).move_to(P(0, 1.0))
         cadre = SurroundingRectangle(site, color=BLEU_CALCUL, buff=0.26, stroke_width=3)
-        abonne = self.t("Abonne-toi !", 44, VERT_OK).move_to(P(0, -0.6))
+        youtube = self.t("ou sur YouTube", 44, VERT_OK).move_to(P(0, -0.6))
         poignee = self.t("@eleveai974", 48, VERT_OK).move_to(P(0, -1.6))
         self.sans_audit(poignee)
         self.play(Write(entraine), run_time=0.6)
@@ -1851,8 +1851,20 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         # « eleveai point f r » plutot que « eleveai » seul, qui y est DEUX fois.
         self.au_mot("éleveai point f r")
         self.play(GrowFromCenter(site), Create(cadre), run_time=0.6)
+        # ⛔⛔ ET L'ECRAN DISAIT « Abonne-toi ! » SUR CES MOTS-LA — un mot ecrit que la
+        # voix ne dit plus (corrige le 06/12/2026, sur la parole de Frederic : « corrige
+        # l'ecran »). ⭐⭐ AUCUN DES 18 CONTROLES NE POUVAIT LE VOIR : `AUDIT-ABSENT` ne
+        # cherche que les NOMBRES affiches dans le texte de la voix (voir `lettres`),
+        # jamais les MOTS. Un libelle peut donc mentir pendant des semaines sans une
+        # alarme — c'est le meme angle mort que la courbe traversant une etiquette.
+        # ⭐ Le libelle retenu est EXACTEMENT l'extrait de l'ancre ci-dessous : l'ecrit,
+        # le dit et le repere sont desormais la MEME chaine, donc un futur changement de
+        # la voix cassera le rendu (ValueError) au lieu de le laisser mentir.
+        # ⚠️ Le nom de la methode reste `page_abonnement` et la voix reste `11-abonne` :
+        # c'est la CLE du clip, pas une promesse d'ecran. Renommer l'un obligerait a
+        # renommer l'autre dans les six episodes, pour zero pixel.
         self.au_mot("ou sur YouTube")
-        self.play(FadeIn(abonne, shift=UP * 0.15), run_time=0.4)
+        self.play(FadeIn(youtube, shift=UP * 0.15), run_time=0.4)
         self.play(GrowFromCenter(poignee), run_time=0.4)
         self.play(Flash(poignee, color=VERT_OK, line_length=0.3))
         self.attendre_voix(marge=1.4)

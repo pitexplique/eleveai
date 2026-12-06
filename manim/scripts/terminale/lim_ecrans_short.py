@@ -620,7 +620,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         self.attendre_voix(marge=0.4)
 
     def fin_short(self, voix="04-abonne"):
-        """La page d'abonnement, identique aux SIX shorts.
+        """L'ecran de fin, identique aux SIX shorts.
         ⛔ Elle disait « aux quatre shorts » depuis le 01/12, et il y en a SIX depuis
         le premier jour : ce socle sert `s1` à `s6`. ⭐ Un docstring faux est un TÉMOIN
         faux — trois ont déjà été pris en flagrant délit dans cette série (§ 9.7 de la
@@ -632,7 +632,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
                              2.30)
         site = self.pose(self.t("eleveai.fr", 50, BLEU_CALCUL, larg=None), 1.35)
         cadre = SurroundingRectangle(site, color=BLEU_CALCUL, buff=0.18, stroke_width=3)
-        abonne = self.pose(self.t("Abonne-toi !", 38, VERT_OK, larg=None), 0.10)
+        youtube = self.pose(self.t("ou sur YouTube", 34, VERT_OK, larg=None), 0.10)
         poignee = self.pose(self.t("@eleveai974", 40, VERT_OK, larg=None), -0.80)
         self.sans_audit(poignee)
         self.play(Write(entraine), run_time=0.4)
@@ -653,8 +653,21 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         # « eleveai point f r » plutot que « eleveai » seul, qui y est DEUX fois.
         self.au_mot("sur éleveai point f r")
         self.play(GrowFromCenter(site), Create(cadre), run_time=0.5)
+        # ⛔⛔ ET L'ECRAN DISAIT « Abonne-toi ! » SUR CES MOTS-LA — un mot ecrit que la
+        # voix ne dit plus (corrige le 06/12/2026, sur la parole de Frederic : « corrige
+        # l'ecran »). ⭐⭐ AUCUN DES 18 CONTROLES NE POUVAIT LE VOIR : `AUDIT-ABSENT` ne
+        # cherche que les NOMBRES affiches dans le texte de la voix, jamais les MOTS.
+        # ⭐ Le libelle retenu est EXACTEMENT l'extrait de l'ancre ci-dessous : l'ecrit,
+        # le dit et le repere sont la MEME chaine, donc un futur changement de la voix
+        # cassera le rendu au lieu de le laisser mentir.
+        # ⭐⭐ ET IL EST A 34, PAS A 38, PARCE QU'UN 9:16 N'A QUE `LARG = 3,90` : mesure
+        # du 06/12, `Text(..., font_size=38).width` vaut 4,106 pour « ou sur YouTube »
+        # contre 3,217 pour « Abonne-toi ! ». A 38, `pose()` l'aurait RAPETISSE a 0,950
+        # en silence ; a 34 il fait 3,673, soit la meme marge que « @eleveai974 » (3,538).
+        # ⚠️ 36 donnerait 3,890 — sous la limite de 0,01 unite, c'est de la chance, pas
+        # une marge. ⛔ On ne reduit pas non plus `LARG`, etalon de la maison.
         self.au_mot("ou sur YouTube")
-        self.play(FadeIn(abonne, shift=UP * 0.15), GrowFromCenter(poignee),
+        self.play(FadeIn(youtube, shift=UP * 0.15), GrowFromCenter(poignee),
                   run_time=0.45)
         self.insister(poignee, 1.08)
         self.attendre_voix(marge=1.0)
