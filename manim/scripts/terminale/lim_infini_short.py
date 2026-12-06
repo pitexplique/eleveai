@@ -53,7 +53,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans_short import EcransLimShort, P
+from lim_ecrans_short import ROUGE_LIM, EcransLimShort, P
 from charte import *
 
 Q02 = (["La limite de 3/x + 7", "en +∞ vaut :"],
@@ -100,8 +100,8 @@ class LimInfiniShort(EcransLimShort):
 
         # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
         self.au_fin("c'est la forme infini sur infini")
-        forme = self.para([("haut et bas  →  +∞", ROUGE_ERREUR),
-                           ("forme  ∞/∞", ROUGE_ERREUR)], -1.80, fs=28)
+        forme = self.para([("haut et bas  →  +∞", ROUGE_LIM),
+                           ("forme  ∞/∞", ROUGE_LIM)], -1.80, fs=28)
         self.lettres(forme)
         self.play(FadeIn(forme, shift=UP * 0.12), run_time=0.5)
 
@@ -153,7 +153,7 @@ class LimInfiniShort(EcransLimShort):
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_mot("oublie le 7")
-        g2 = self.para([("C oublie le 7 : il reste là", ROUGE_ERREUR)], bas - 1.35,
+        g2 = self.para([("C oublie le 7 : il reste là", ROUGE_LIM)], bas - 1.35,
                        fs=24)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)

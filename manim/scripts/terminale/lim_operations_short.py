@@ -42,7 +42,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans_short import EcransLimShort, P
+from lim_ecrans_short import ROUGE_LIM, EcransLimShort, P
 from charte import *
 
 Q02 = (["La limite de 2 + 1/x", "en +∞ vaut :"],
@@ -89,8 +89,8 @@ class LimOperationsShort(EcransLimShort):
 
         # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
         self.au_fin("la différence fait 0")
-        faux = self.para([("« ∞ − ∞ = 0 » ?", ROUGE_ERREUR),
-                          ("regarde le point", ROUGE_ERREUR)], -1.80, fs=28)
+        faux = self.para([("« ∞ − ∞ = 0 » ?", ROUGE_LIM),
+                          ("regarde le point", ROUGE_LIM)], -1.80, fs=28)
         self.lettres(faux)
         self.play(FadeIn(faux, shift=UP * 0.12), run_time=0.5)
 
@@ -137,7 +137,7 @@ class LimOperationsShort(EcransLimShort):
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_mot("oublie le 2")
-        g2 = self.para([("A oublie le 2 : il reste là", ROUGE_ERREUR)], bas - 1.35,
+        g2 = self.para([("A oublie le 2 : il reste là", ROUGE_LIM)], bas - 1.35,
                        fs=24)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)

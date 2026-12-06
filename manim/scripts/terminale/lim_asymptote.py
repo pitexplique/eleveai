@@ -57,7 +57,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -377,7 +377,7 @@ class LimAsymptote(EcransLim):
                   ("horizontale : y = …          verticale : x = …",
                    "une verticale s'écrit x égale quelque chose", JAUNE_TITRE, 32),
                   ("les confondre coûte le point, calcul juste ou pas",
-                   "même quand le calcul était juste", ROUGE_ERREUR, 30)]
+                   "même quand le calcul était juste", ROUGE_LIM, 30)]
         bloc = VGroup(*[self.t(s, fs, c, larg=11.0) for s, _, c, fs in lignes])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to(P(-0.4, 0.05))
         self.lettres(bloc)
@@ -471,14 +471,14 @@ class LimAsymptote(EcransLim):
         self.au_mot("La carte B additionne les deux nombres")
         bb = self.sous_milieu(self.lettres(
             VGroup(
-                self.t("B : 1/x ne vaut pas 1,", 25, ROUGE_ERREUR),
-                self.t("il tend vers 0", 25, ROUGE_ERREUR),
+                self.t("B : 1/x ne vaut pas 1,", 25, ROUGE_LIM),
+                self.t("il tend vers 0", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), b3, xm, buff=0.30)
         self.play(FadeIn(bb))
         self.au_mot("mais c'est son asymptote VERTICALE")
         cc = self.sous_milieu(VGroup(
-                self.t("C : c'est la VERTICALE,", 25, ROUGE_ERREUR),
-                self.t("pas l'horizontale", 25, ROUGE_ERREUR),
+                self.t("C : c'est la VERTICALE,", 25, ROUGE_LIM),
+                self.t("pas l'horizontale", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), bb, xm, buff=0.20)
         self.play(FadeIn(cc))
         self.attendre_voix(marge=0.5)
@@ -548,7 +548,7 @@ class LimAsymptote(EcransLim):
         self.clear()
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Elle PEUT la toucher", 42, ROUGE_ERREUR)
+        titre = self.titre_ecran("Elle PEUT la toucher", 42, ROUGE_LIM)
         self.play(Write(titre), run_time=0.5)
 
         # ⭐⭐ LE PIÈGE EST NOMMÉ AVANT D'ÊTRE DÉMONTÉ : la phrase fausse s'écrit, puis
@@ -556,8 +556,8 @@ class LimAsymptote(EcransLim):
         # pour les douze vidéos : aucun écran ne dit « sans jamais la toucher » comme
         # une règle.
         self.au_fin("sans jamais la toucher")
-        b1 = self.pile([self.t("« sans jamais", 30, ROUGE_ERREUR),
-                        self.t("la toucher » :  FAUX", 30, ROUGE_ERREUR)], 2.6)
+        b1 = self.pile([self.t("« sans jamais", 30, ROUGE_LIM),
+                        self.t("la toucher » :  FAUX", 30, ROUGE_LIM)], 2.6)
         self.play(FadeIn(b1))
 
         self.au_mot("Regarde la fonction 2 plus sinus de x")
@@ -584,12 +584,12 @@ class LimAsymptote(EcransLim):
         # ⭐⭐ LES TROIS TRAVERSÉES, POSÉES SUR LA COURBE. C'est la seule preuve qui
         # compte : la courbe est EXACTEMENT sur la droite en π, en 2π et en 3π.
         self.au_mot("en pi, en 2 pi, en 3 pi")
-        croix = VGroup(*[self.g_pt(G, k * float(np.pi), 2.0, ROUGE_ERREUR, r=0.10)
+        croix = VGroup(*[self.g_pt(G, k * float(np.pi), 2.0, ROUGE_LIM, r=0.10)
                          for k in (1, 2, 3)])
         self._g_inscrire(G, croix)
         self.play(FadeIn(croix, scale=2), run_time=0.6)
         b4 = self.sous(self.lettres(self.t("elle la COUPE en π, 2π, 3π…", 28,
-                                           ROUGE_ERREUR)), b3, buff=0.26)
+                                           ROUGE_LIM)), b3, buff=0.26)
         self.play(FadeIn(b4))
 
         self.au_mot("Le couloir se referme, il n'interdit rien")
@@ -686,14 +686,14 @@ class LimAsymptote(EcransLim):
 
         self.au_mot("La carte A lit le numérateur")
         a = self.sous_milieu(VGroup(
-                self.t("A : le numérateur", 25, ROUGE_ERREUR),
-                self.t("ne décide pas", 25, ROUGE_ERREUR),
+                self.t("A : le numérateur", 25, ROUGE_LIM),
+                self.t("ne décide pas", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b4, xm, buff=0.26)
         self.play(FadeIn(a))
         self.au_mot("la carte C écrit une horizontale")
         c = self.sous_milieu(VGroup(
-                self.t("C : une horizontale,", 25, ROUGE_ERREUR),
-                self.t("pas une verticale", 25, ROUGE_ERREUR),
+                self.t("C : une horizontale,", 25, ROUGE_LIM),
+                self.t("pas une verticale", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), a, xm, buff=0.20)
         self.play(FadeIn(c))
         self.attendre_voix(marge=0.5)

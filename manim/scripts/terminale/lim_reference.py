@@ -63,7 +63,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -364,12 +364,12 @@ class LimReference(EcransLim):
         self.lettres(g)
         self.play(FadeIn(g))
         self.au_mot("confond lenteur et arrêt")
-        a = self.gauche(self.t("A confond lenteur et arrêt", 30, ROUGE_ERREUR,
+        a = self.gauche(self.t("A confond lenteur et arrêt", 30, ROUGE_LIM,
                                larg=6.4), -0.65, xmax=XMAX_G)
         self.play(FadeIn(a))
         self.au_mot("aucun plafond")
-        m = self.gauche(self.pile([self.t("C croit à un plafond :", 30, ROUGE_ERREUR),
-                                   self.t("il n'y en a aucun", 30, ROUGE_ERREUR)], 0),
+        m = self.gauche(self.pile([self.t("C croit à un plafond :", 30, ROUGE_LIM),
+                                   self.t("il n'y en a aucun", 30, ROUGE_LIM)], 0),
                         -1.85, xmax=XMAX_G)
         self.play(FadeIn(m))
         self.attendre_voix(marge=0.5)
@@ -434,7 +434,7 @@ class LimReference(EcransLim):
         self.clear()
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Le piège", 42, ROUGE_ERREUR)
+        titre = self.titre_ecran("Le piège", 42, ROUGE_LIM)
         self.play(Write(titre), run_time=0.5)
         # ⚠️ Le tracé démarre à x = 0,04 : ln(0,04) ≈ −3,22, et la fenêtre descend à
         # −3,3. Au-delà, le garde `HORS-FENETRE` du socle crierait, à juste titre.
@@ -482,7 +482,7 @@ class LimReference(EcransLim):
         self.play(FadeIn(b3))
 
         self.au_fin("de l'autre côté")
-        b4 = self.sous(self.pile([self.t("1/x en 0⁻ :  −∞", 28, ROUGE_ERREUR),
+        b4 = self.sous(self.pile([self.t("1/x en 0⁻ :  −∞", 28, ROUGE_LIM),
                                   self.t("1/x en 0⁺ :  +∞", 28, VERT_OK)], 0), b3,
                        buff=0.26)
         self.lettres(b4)
@@ -613,13 +613,13 @@ class LimReference(EcransLim):
         # l'ecran se reajuste tout seul -- et ⭐ `sous()` porte en plus le garde `BAS`,
         # qui criera si l'empilement finit par mordre Ti-Margo.
         a = self.sous(self.pile([self.t("eˣ > 0 TOUJOURS :", 30, VERT_OK),
-                                 self.t("B est impossible", 30, ROUGE_ERREUR)], 0),
+                                 self.t("B est impossible", 30, ROUGE_LIM)], 0),
                       g, buff=0.38)
         self.lettres(a)
         self.play(FadeIn(a))
         self.au_mot("mais zéro n'est pas moins l'infini")
         # ⭐ Idem : sous le precedent, jamais a une ordonnee devinee.
-        m = self.sous(self.t("C confond e⁰ et la limite", 30, ROUGE_ERREUR),
+        m = self.sous(self.t("C confond e⁰ et la limite", 30, ROUGE_LIM),
                       a, buff=0.34)
         self.lettres(m)
         self.play(FadeIn(m))

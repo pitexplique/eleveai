@@ -52,7 +52,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -205,7 +205,7 @@ class LimInfini(EcransLim):
 
         self.au_fin("la table ne conclut pas")
         b2 = self.sous(self.pile([self.t("(2x + 1)/x  en +∞", 30, BLEU_CALCUL),
-                                  self.t("forme  ∞/∞", 30, ROUGE_ERREUR)], 0), b1,
+                                  self.t("forme  ∞/∞", 30, ROUGE_LIM)], 0), b1,
                        buff=0.34)
         self.lettres(b2)
         self.play(FadeIn(b2))
@@ -340,7 +340,7 @@ class LimInfini(EcransLim):
         self.lettres(v)
         self.play(FadeIn(v))
         self.au_mot("on n'en regarde jamais un seul")
-        m = self.gauche(self.t("on compare les DEUX degrés", 30, ROUGE_ERREUR,
+        m = self.gauche(self.t("on compare les DEUX degrés", 30, ROUGE_LIM,
                                larg=6.4), -2.0, xmax=XMAX_G)
         self.lettres(m)
         self.play(FadeIn(m))
@@ -406,7 +406,7 @@ class LimInfini(EcransLim):
         self.clear()
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Le piège : les degrés", 42, ROUGE_ERREUR)
+        titre = self.titre_ecran("Le piège : les degrés", 42, ROUGE_LIM)
         self.play(Write(titre), run_time=0.5)
         # ⚠️ LE REPÈRE EST DÉCALÉ À DROITE ET RÉTRÉCI, et c'est mesuré : le marcheur
         # lit « 9,182 » en ordonnée, soit 0,95 de large à GAUCHE de l'axe. Avec le
@@ -420,8 +420,8 @@ class LimInfini(EcransLim):
         self.add(self.g_etiq_courbe(G, "(x² + 1)/(x + 1)", x=7.0, fs=22))
 
         self.au_fin("la limite vaut 1")
-        b1 = self.pile([self.t("« les coefficients", 28, ROUGE_ERREUR),
-                        self.t("font 1 sur 1 » ?", 28, ROUGE_ERREUR)], 2.45)
+        b1 = self.pile([self.t("« les coefficients", 28, ROUGE_LIM),
+                        self.t("font 1 sur 1 » ?", 28, ROUGE_LIM)], 2.45)
         self.lettres(b1)
         self.play(FadeIn(b1))
 
@@ -516,7 +516,7 @@ class LimInfini(EcransLim):
         self.lettres(v)
         self.play(FadeIn(v))
         self.au_mot("les deux signes moins se simplifient")
-        m = self.gauche(self.t("les deux « − » se simplifient", 30, ROUGE_ERREUR,
+        m = self.gauche(self.t("les deux « − » se simplifient", 30, ROUGE_LIM,
                                larg=6.4), -2.0, xmax=XMAX_G)
         self.play(FadeIn(m))
         self.attendre_voix(marge=0.5)

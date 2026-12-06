@@ -44,7 +44,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans_short import EcransLimShort, P
+from lim_ecrans_short import ROUGE_LIM, EcransLimShort, P
 from charte import *
 
 # ⚠️ L'ÉNONCÉ TIENT SUR UNE SEULE LIGNE, ET C'EST UNE CONTRAINTE DE PLACE MESURÉE,

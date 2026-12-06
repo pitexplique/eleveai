@@ -53,7 +53,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans_short import EcransLimShort, P
+from lim_ecrans_short import ROUGE_LIM, EcransLimShort, P
 from charte import *
 
 # ⛔⛔ TROIS CARTES, JAMAIS QUATRE : `q_tete` boucle sur `zip("ABC", choix)` et `zip`
@@ -224,7 +224,7 @@ class LimDefiShort(EcransLimShort):
         self.play(FadeIn(g1), run_time=0.45)
 
         self.au_mot("La carte A écrit une verticale")
-        g2 = self.para([("A : x = … est une verticale", ROUGE_ERREUR)], 0, fs=22)
+        g2 = self.para([("A : x = … est une verticale", ROUGE_LIM)], 0, fs=22)
         self.lettres(g2)
         self.sous_cartes(g2, float(g1.get_bottom()[1]), marge=0.24)
         self.play(FadeIn(g2), run_time=0.4)

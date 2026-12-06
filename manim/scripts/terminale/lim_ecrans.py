@@ -133,6 +133,28 @@ from stats_lycee_h2_commun import CompteARebours, pastille_pause  # noqa: E402
 import numpy as np  # noqa: E402
 
 FOND_CARTE = "#0b1220"
+
+# ⭐⭐ LE ROUGE DE CETTE SÉRIE, ET IL EST À ELLE SEULE — décision de Frédéric le
+# 03/12/2026, devant `e6 07b-reponse` au zoom : « par contre ce rouge sur le noir
+# pas », puis, devant trois rouges côte à côte sur le même noir : « Le corail ».
+# MESURE qui lui donne raison, contraste sur fond noir :
+#   `ROUGE_ERREUR` #FF0000 → **5,25:1** (AA, pas AAA). Il passe le seuil et
+#   s'éteint quand même sur un empattement fin : sur cet écran il portait la phrase
+#   la plus importante, « 499 n'est pas une limite ».
+#   corail #FF6B6B → **7,57:1** (AAA) · pour comparaison VERT_OK 15,61:1,
+#   BLEU_CALCUL 9,80:1, ORANGE_RETENUE 7,49:1.
+# ⛔⛔ ET `manim/charte.py` NE SE TOUCHE PAS POUR AUTANT : `ROUGE_ERREUR` y est lu
+# par **4 198 occurrences dans 949 fichiers**, de la 3ᵉ à la terminale, la plupart
+# DÉJÀ RENDUES ET EN LIGNE. Le changer ne changerait aucune vidéo publiée — ce sont
+# des fichiers, ils ne bougent pas — mais tout rendu futur de tout le catalogue
+# sortirait dans une autre couleur que ses sœurs déjà servies. Ce n'est pas une
+# correction, c'est un changement de MARQUE, et Frédéric ne l'a pas tranché.
+# ⭐ La règle qui en sort, et elle dépasse la couleur : **on mesure partout, on
+# n'écrit que dans son territoire.**
+# ⛔⛔ ET SURTOUT PAS UNE REDÉFINITION DE `ROUGE_ERREUR` : l'étoile de `charte`
+# l'écraserait, et la couleur reviendrait au rouge d'origine SANS UN MOT. Un nom
+# NEUF, que l'étoile ne connaît pas, ne peut pas être écrasé.
+ROUGE_LIM = "#FF6B6B"
 XL, BORD_X = 2.2, 6.6          # la colonne de droite (marge de 3 % : 0,43 du bord)
 C_COURBE = BLEU_CALCUL
 PI = np.pi
@@ -705,7 +727,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
                        self.t("f ′(x)", 24).move_to(P(x0 + 0.38, y_s)),
                        self.t("f(x)", 24).move_to(P(x0 + 0.38, y_f)))
         cases = VGroup(*[self.t(b, 26).move_to(P(xs[i], y_x)) for i, b in enumerate(bornes)])
-        sg = VGroup(*[self.t(s, 30, VERT_OK if s == "+" else ROUGE_ERREUR)
+        sg = VGroup(*[self.t(s, 30, VERT_OK if s == "+" else ROUGE_LIM)
                       .move_to(P((xs[i] + xs[i + 1]) / 2, y_s)) for i, s in enumerate(signes)])
 
         # ⛔⛔ L'ECART DE 0,42 ETAIT CONSTANT, LA LARGEUR DES VALEURS NE L'EST PAS.
@@ -742,7 +764,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             ya, yb = ys[i]
             fleches.add(Arrow(P(xs[i] + _degage(i), ya), P(xs[i + 1] - _degage(i + 1), yb),
                               buff=0, stroke_width=3, max_tip_length_to_length_ratio=0.12,
-                              color=VERT_OK if monte else ROUGE_ERREUR))
+                              color=VERT_OK if monte else ROUGE_LIM))
 
         g = VGroup(traits, tetes, cases, sg, fleches, bouts)
         self.sans_audit(g)
@@ -1488,7 +1510,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         else:
             texte = str(cell)
             indet = self._tl_normaliser(texte) in self._INDETERMINEES_LUES
-        t = self.t(texte, fs, ROUGE_ERREUR if indet else WHITE)
+        t = self.t(texte, fs, ROUGE_LIM if indet else WHITE)
         return t, indet
 
     def tab_limites(self, familles, y=0.0):
@@ -1504,7 +1526,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             ])
 
         ⭐ Les cases ordinaires sont en blanc, **les quatre formes indéterminées en
-        `ROUGE_ERREUR`** : c'est la seule chose que l'écran doit faire reconnaître.
+        `ROUGE_LIM`** : c'est la seule chose que l'écran doit faire reconnaître.
         Adressable : `g.titres`, `g.cases` (toutes les cases dans l'ordre),
         `g.indeterminees` (les rouges), `g.blocs` (un par famille).
 

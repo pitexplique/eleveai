@@ -95,7 +95,7 @@ from charte import *  # noqa: E402,F401,F403
 from gabarit_sixieme import Short6e  # noqa: E402
 from signes_expression_2de import echelle_ceintures  # noqa: E402
 from stats_lycee_h2_commun import CompteARebours, pastille_pause  # noqa: E402
-from lim_ecrans import ECART, EcransLim  # noqa: E402,F401
+from lim_ecrans import ECART, ROUGE_LIM, EcransLim  # noqa: E402,F401
 
 import numpy as np  # noqa: E402,F401
 
@@ -129,6 +129,10 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
     fichier_marques = None      # ⏳ tant qu'il n'y a pas de WAV
 
     Y_TITRE, Y_BADGE = 3.50, 2.86
+    # ⭐ Seuil du garde badge/titre d'`entete()`, posé ENTRE les deux
+    # populations mesurées le 06/12 : +0,158 (le plus serré des titres d'une
+    # ligne) et −0,193 (le moins pire des deux titres de deux lignes).
+    ECART_BADGE = 0.08
 
     # ── les bords, lus sur le cadre RÉEL ────────────────────────────────────
     # ⛔ Pas de constante de module : `config.frame_width` ne vaut 4,5 qu'APRÈS
@@ -207,6 +211,40 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
             t.scale_to_fit_width(larg)
         return t
 
+    # ⭐⭐ LE TROU DE `BAS` DANS LES SHORTS, FERMÉ LE 06/12/2026 — ET IL ÉTAIT ÉCRIT.
+    # La table de `manim/poste2/dry-limites.sh` le dit depuis le 01/12, mot pour mot :
+    # « BAS vit dans `EcransLim.sous()`. Un bloc qui ne passe pas par `sous()` — TOUS
+    # ceux des shorts — n'est jamais mesuré, et BAS rend 0 pour eux. Son zéro sur un
+    # short ne vaut donc rien. »
+    # ⛔⛔ Une note qui décrit une faute ne l'empêche pas : il a fallu DEUX Ti-Margo
+    # posés par-dessus du texte, sur deux livrables (`s1 01-image` et `s2 01-image`,
+    # relus à l'image le 02/12), pour que ce zéro coûte quelque chose. Le voici en
+    # porte.
+    # ⭐ Il ne devine AUCUNE cote : il lit le haut RÉEL de Ti-Margo, et non le −2,15
+    # du socle paysage — là-bas le cadre fait 8 × 14,2, ici 4,5 × 8, et la mascotte
+    # est à l'échelle 0,38. Mesure du 06/12 en 9:16 : son haut est à **−2,918**, sa
+    # hauteur à 1,064.
+    # ⚠️ SEUIL : 0,10. Les deux francs mesurés mordent de 0,303 (s1) et 0,252 (s2) ;
+    # la légende du dessus, qui est juste, s'arrête à −2,17. Le seuil est posé ENTRE
+    # les deux populations, pas sur un chiffre rond choisi d'avance.
+    ECART_MARGO = 0.10
+
+    def _mord_margo(self, mob, ou):
+        """Crier si un bloc descend sur Ti-Margo. ⛔ Crier, pas corriger : remonter
+        un bloc d'office le pousserait dans celui du dessus, et une correction non
+        remesurée en crée une autre."""
+        m = getattr(self, "margo", None)
+        if m is None:
+            return
+        try:
+            bas, haut = float(mob.get_bottom()[1]), float(m.get_top()[1])
+        except Exception:
+            return
+        if bas < haut + self.ECART_MARGO:
+            print(f"BAS {getattr(self, '_cle_voix', '?')} {ou} : le bloc descend à "
+                  f"{bas:+.3f}, Ti-Margo monte à {haut:+.3f} — il le mord "
+                  f"(écart {bas - haut:+.3f}, seuil {self.ECART_MARGO})", flush=True)
+
     def pose(self, mob, y, larg=LARG):
         """Centre un objet à l'ordonnée y, et le réduit s'il dépasse la largeur.
         ⚠️ La réduction est SILENCIEUSE à l'image — c'est elle qui a fait tomber une
@@ -215,6 +253,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         if larg and mob.width > larg:
             self._rapetisse(mob, larg, "pose()")
             mob.scale_to_fit_width(larg).move_to(P(0, y))
+        self._mord_margo(mob, "pose()")
         return mob
 
     def para(self, lignes, y, fs=30, buff=0.14, larg=LARG, couleur=WHITE):
@@ -402,12 +441,40 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         haut = float(t.get_top()[1])
         if haut > self.bord_y:
             t.shift(DOWN * (haut - self.bord_y))
+        # ⭐⭐ ET LA CORRECTION DU DESSUS EN FABRIQUE UNE AUTRE, MESURÉE LE 06/12 :
+        # redescendre un titre de deux lignes le pousse SUR le badge, dont la cote
+        # `Y_BADGE = 2.86` est FIXE et dont rien ne mesurait la hauteur réelle.
+        # ⛔ Ce garde CRIE, il ne déplace rien. Déplacer le badge périmerait les
+        # planches des six shorts, dont quatre sont hors du périmètre du jour.
+        # ⭐⭐ LES SIX TITRES, MESURÉS (écart titre_bas − badge_haut, badge à 3,150
+        # de large pour 0,544 de haut) :
+        #     s1 « Où va 1/x² ? »            1 ligne  → +0,158  libre
+        #     s2 « ∞ − ∞ fait 0 ? »          1 ligne  → +0,186  libre
+        #     s3 « Qui commande, / … »       2 lignes → **−0,205  CHEVAUCHEMENT**
+        #     s4 « Un mur, et ça s'envole »  1 ligne  → +0,202  libre
+        #     s5 « La droite qu'elle / … »   2 lignes → **−0,193  CHEVAUCHEMENT**
+        #     s6 « Lire une asymptote »      1 ligne  → +0,176  libre
+        # ⭐ Le seuil 0,08 est posé ENTRE les deux populations (+0,158 d'un côté,
+        # −0,193 de l'autre) : ni un chiffre rond, ni une marge devinée.
+        # ⛔⛔ ET C'EST L'INVERSE DE CE QU'UN RELEVÉ À L'ŒIL AVAIT ÉCRIT, qui donnait
+        # le chevauchement sur `s1` et `s2`. Un écart de +0,158 fait **38 px** dans
+        # un cadre rendu de 1920 de haut, donc ~4 px sur une planche-contact : à
+        # cette taille, un badge blanc 38 px sous un titre clair SE LIT comme collé.
+        # ⭐ Une planche sert à trouver un défaut, jamais à le mesurer.
+        bas_t, haut_b = float(t.get_bottom()[1]), float(badge.get_top()[1])
+        if haut_b > bas_t - self.ECART_BADGE:
+            print(f"RECOUVREMENT {getattr(self, '_cle_voix', '?')} badge/titre : le "
+                  f"badge monte à {haut_b:+.3f}, le titre descend à {bas_t:+.3f} "
+                  f"(écart {bas_t - haut_b:+.3f}, seuil {self.ECART_BADGE}) — "
+                  f"Y_BADGE={self.Y_BADGE} est une cote FIXE", flush=True)
         self.play(Write(t), FadeIn(badge), run_time=0.6)
         return t, badge
 
     def ouvrir(self, voix):
         self.clear()
-        self.margo_bas()
+        # ⭐ Ti-Margo est RETENU, et c'est ce qui rend `BAS` mesurable ici : le socle
+        # paysage compare a la cote fixe −2,15, qui ne veut rien dire en 9:16.
+        self.margo = self.margo_bas()
         self.dire(voix)
 
     # ── la question-pause ───────────────────────────────────────────────────

@@ -68,7 +68,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -493,15 +493,15 @@ class LimPoint(EcransLim):
 
         self.au_mot("La carte A croit qu'un carré rend petit")
         a = self.sous_milieu(VGroup(
-            self.t("A : un carré rend PLUS petit,", 25, ROUGE_ERREUR),
-            self.t("donc le quotient plus grand", 25, ROUGE_ERREUR),
+            self.t("A : un carré rend PLUS petit,", 25, ROUGE_LIM),
+            self.t("donc le quotient plus grand", 25, ROUGE_LIM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b2, xm, buff=0.28)
         self.play(FadeIn(a))
         self.au_mot("la carte B confond")
         bb = self.sous_milieu(self.lettres(
             VGroup(
-                self.t("B : c'est 1/(x − 2)", 25, ROUGE_ERREUR),
-                self.t("qui change de signe", 25, ROUGE_ERREUR),
+                self.t("B : c'est 1/(x − 2)", 25, ROUGE_LIM),
+                self.t("qui change de signe", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), a, xm, buff=0.20)
         self.play(FadeIn(bb))
         self.attendre_voix(marge=0.5)
@@ -594,7 +594,7 @@ class LimPoint(EcransLim):
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
         titre = self.lettres(self.titre_ecran("Le piège : 0/0", 42,
-                                              ROUGE_ERREUR))
+                                              ROUGE_LIM))
         self.play(Write(titre), run_time=0.5)
 
         self.au_mot("Prenons x au carré moins 4, divisé par x moins 2")
@@ -620,13 +620,13 @@ class LimPoint(EcransLim):
         # change, deux lignes deviennent une, et pas un mot n'est perdu (règle 3
         # du § 3 : on allonge le temps, on ne raccourcit jamais le texte).
         self.au_fin("x au carré moins 4 vaut zéro en 2")
-        b2 = self.sous(self.t("numérateur et dénominateur → 0", 26, ROUGE_ERREUR),
+        b2 = self.sous(self.t("numérateur et dénominateur → 0", 26, ROUGE_LIM),
                        b1)
         self.lettres(b2)
         self.play(FadeIn(b2))
 
         self.au_fin("il faut travailler")
-        b3 = self.sous(self.t("0/0 : forme INDÉTERMINÉE", 30, ROUGE_ERREUR), b2,
+        b3 = self.sous(self.t("0/0 : forme INDÉTERMINÉE", 30, ROUGE_LIM), b2,
                        buff=0.28)
         self.lettres(b3)
         self.play(FadeIn(b3))
@@ -653,7 +653,7 @@ class LimPoint(EcransLim):
         self.au_mot("un trou en 2")
         self.play(Create(self.g_frontiere(G, "y", 4.0, color=ORANGE_RETENUE)),
                   run_time=0.5)
-        trou = Circle(radius=0.10, stroke_color=ROUGE_ERREUR, stroke_width=5,
+        trou = Circle(radius=0.10, stroke_color=ROUGE_LIM, stroke_width=5,
                       fill_color=BLACK, fill_opacity=1).move_to(G.ax.c2p(2.0, 4.0))
         trou.set_z_index(5)
         self._g_inscrire(G, trou)
@@ -773,15 +773,15 @@ class LimPoint(EcransLim):
 
         self.au_mot("La carte A regarde seulement le signe du numérateur")
         a = self.sous_milieu(VGroup(
-                self.t("A : le signe du numérateur", 25, ROUGE_ERREUR),
-                self.t("ne suffit pas", 25, ROUGE_ERREUR),
+                self.t("A : le signe du numérateur", 25, ROUGE_LIM),
+                self.t("ne suffit pas", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b3, xm, buff=0.28)
         self.play(FadeIn(a))
         self.au_mot("la carte C remplace x par 1")
         c = self.sous_milieu(self.lettres(
             VGroup(
-                self.t("C : 3/0 n'est pas", 25, ROUGE_ERREUR),
-                self.t("une écriture", 25, ROUGE_ERREUR),
+                self.t("C : 3/0 n'est pas", 25, ROUGE_LIM),
+                self.t("une écriture", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), a, xm, buff=0.20)
         self.play(FadeIn(c))
         self.attendre_voix(marge=0.5)
@@ -851,7 +851,7 @@ class LimPoint(EcransLim):
         self.au_fin("c'est une forme indéterminée, zéro sur zéro")
         g1 = self.gauche(
             VGroup(self.t("(x² − 9)/(x − 3)  en 3", 30, BLEU_CALCUL),
-                   self.t("0/0 : indéterminée", 28, ROUGE_ERREUR)
+                   self.t("0/0 : indéterminée", 28, ROUGE_LIM)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.16), 2.05, xmax=-0.5)
         self.lettres(g1)
         self.play(FadeIn(g1))

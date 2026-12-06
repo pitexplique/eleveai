@@ -49,7 +49,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans_short import EcransLimShort, P
+from lim_ecrans_short import ROUGE_LIM, EcransLimShort, P
 from charte import *
 
 # ⛔⛔ TROIS CARTES, JAMAIS QUATRE : `q_tete` boucle sur `zip("ABC", choix)` et `zip`
@@ -262,7 +262,7 @@ class LimPointShort(EcransLimShort):
         self.play(FadeIn(g1), run_time=0.45)
 
         self.au_mot("La carte B aurait raison pour 4 moins")
-        g2 = self.para([("B : ce serait en 4⁻   ·   C : 1/0 ≠ 0", ROUGE_ERREUR)], 0,
+        g2 = self.para([("B : ce serait en 4⁻   ·   C : 1/0 ≠ 0", ROUGE_LIM)], 0,
                        fs=22)
         self.lettres(g2)
         self.sous_cartes(g2, float(g1.get_bottom()[1]), marge=0.24)

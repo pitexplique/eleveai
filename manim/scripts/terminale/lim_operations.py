@@ -64,7 +64,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -133,7 +133,7 @@ class LimOperations(EcransLim):
         du score est lue sur les deux compteurs, pas devinée."""
         combo = VGroup(self.t("COMBO", 26, GREY_A), self.t("x²", 54, BLEU_CALCUL))
         combo.arrange(DOWN, buff=0.18)
-        malus = VGroup(self.t("MALUS", 26, GREY_A), self.t("x", 54, ROUGE_ERREUR))
+        malus = VGroup(self.t("MALUS", 26, GREY_A), self.t("x", 54, ROUGE_LIM))
         malus.arrange(DOWN, buff=0.18)
         for g, x in ((combo, -5.0), (malus, -1.6)):
             g.move_to(P(x, 1.55))
@@ -259,9 +259,9 @@ class LimOperations(EcransLim):
             self.play(FadeIn(bloc, shift=RIGHT * 0.2), run_time=0.45)
 
         self.au_mot("Regarde les quatre cases rouges")
-        b1 = self.pile([self.t("les 4 cases rouges :", 28, ROUGE_ERREUR),
-                        self.t("∞ − ∞     0 × ∞", 30, ROUGE_ERREUR),
-                        self.t("∞/∞       0/0", 30, ROUGE_ERREUR)], 1.6)
+        b1 = self.pile([self.t("les 4 cases rouges :", 28, ROUGE_LIM),
+                        self.t("∞ − ∞     0 × ∞", 30, ROUGE_LIM),
+                        self.t("∞/∞       0/0", 30, ROUGE_LIM)], 1.6)
         self.lettres(b1)
         self.play(FadeIn(b1))
         self.au_mot("la table ne suffit pas")
@@ -337,8 +337,8 @@ class LimOperations(EcransLim):
         self.lettres(r)
         self.play(FadeIn(r, scale=1.15))
         self.au_mot("ne regarde qu'un seul morceau")
-        a = self.gauche(self.pile([self.t("B ne regarde", 30, ROUGE_ERREUR),
-                                   self.t("qu'un seul morceau", 30, ROUGE_ERREUR)],
+        a = self.gauche(self.pile([self.t("B ne regarde", 30, ROUGE_LIM),
+                                   self.t("qu'un seul morceau", 30, ROUGE_LIM)],
                                   0), -0.7, xmax=XMAX_G)
         self.play(FadeIn(a))
         self.au_mot("puis on lit la table")
@@ -399,7 +399,7 @@ class LimOperations(EcransLim):
         self.clear()
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Le piège : ∞ − ∞", 42, ROUGE_ERREUR)
+        titre = self.titre_ecran("Le piège : ∞ − ∞", 42, ROUGE_LIM)
         self.play(Write(titre), run_time=0.5)
         G = self.graphe(DIFF, (-0.5, 4.2, 1), (-1.5, 13.5, 5),
                         centre=(-3.6, 0.0), w=4.8, h=3.9,
@@ -410,13 +410,13 @@ class LimOperations(EcransLim):
 
         self.au_fin("Les deux s'emballent")
         b1 = self.pile([self.t("x²  →  +∞", 30, BLEU_CALCUL),
-                        self.t("x  →  +∞", 30, ROUGE_ERREUR)], 2.45)
+                        self.t("x  →  +∞", 30, ROUGE_LIM)], 2.45)
         self.lettres(b1)
         self.play(FadeIn(b1))
 
         self.au_fin("et c'est faux")
-        b2 = self.sous(self.pile([self.t("∞ − ∞ = 0 ?", 32, ROUGE_ERREUR),
-                                  self.t("NON", 32, ROUGE_ERREUR)], 0), b1)
+        b2 = self.sous(self.pile([self.t("∞ − ∞ = 0 ?", 32, ROUGE_LIM),
+                                  self.t("NON", 32, ROUGE_LIM)], 0), b1)
         self.lettres(b2)
         self.play(FadeIn(b2))
 
@@ -459,7 +459,7 @@ class LimOperations(EcransLim):
         self.lettres(don)
         self.play(FadeIn(don), run_time=0.5)
         forme = self.gauche(self.pile([self.t("donc la forme est", 26, GREY_A),
-                                       self.t("∞ − ∞", 48, ROUGE_ERREUR)], 0), -1.2,
+                                       self.t("∞ − ∞", 48, ROUGE_LIM)], 0), -1.2,
                             xmax=XMAX_G)
         self.lettres(forme)
         self.play(FadeIn(forme, scale=1.1), run_time=0.5)
@@ -506,7 +506,7 @@ class LimOperations(EcransLim):
         self.lettres(v)
         self.play(FadeIn(v))
         self.au_mot("dès que x dépasse 1")
-        m = self.gauche(self.t("√x est bien plus petit que x", 30, ROUGE_ERREUR,
+        m = self.gauche(self.t("√x est bien plus petit que x", 30, ROUGE_LIM,
                                larg=6.4), -2.0, xmax=XMAX_G)
         self.lettres(m)
         self.play(FadeIn(m))
@@ -579,8 +579,8 @@ class LimOperations(EcransLim):
         # laisserait une ligne de calcul traverser le second bloc, et la planche ne le
         # montrerait pas — elle prend la DERNIÈRE image.
         self.au_mot("elle ne conclut pas")
-        g1 = self.gauche(self.pile([self.t("0 × ∞ : la table", 28, ROUGE_ERREUR),
-                                    self.t("ne conclut pas", 28, ROUGE_ERREUR)], 0),
+        g1 = self.gauche(self.pile([self.t("0 × ∞ : la table", 28, ROUGE_LIM),
+                                    self.t("ne conclut pas", 28, ROUGE_LIM)], 0),
                          2.0, xmax=1.9)
         self.play(FadeIn(g1))
         self.au_fin("c'est tout simplement x")

@@ -62,7 +62,7 @@ import numpy as np
 
 from manim import *
 
-from lim_ecrans import CompteARebours, EcransLim, P, XL
+from lim_ecrans import ROUGE_LIM, CompteARebours, EcransLim, P, XL
 from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
@@ -425,14 +425,14 @@ class LimDefi(EcransLim):
 
         self.au_mot("La carte A s'arrête au départ")
         a = self.sous_milieu(VGroup(
-            self.t("A : deux valeurs ne disent rien", 25, ROUGE_ERREUR),
-            self.t("du comportement au loin", 25, ROUGE_ERREUR),
+            self.t("A : deux valeurs ne disent rien", 25, ROUGE_LIM),
+            self.t("du comportement au loin", 25, ROUGE_LIM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), prec, xm, buff=0.34)
         self.play(FadeIn(a))
         self.au_mot("on lit un maximum sur un dessin, mais ici il n'y a aucun maximum")
         bb = self.sous_milieu(VGroup(
-            self.t("B : il n'y a aucun maximum,", 25, ROUGE_ERREUR),
-            self.t("N monte toujours", 25, ROUGE_ERREUR),
+            self.t("B : il n'y a aucun maximum,", 25, ROUGE_LIM),
+            self.t("N monte toujours", 25, ROUGE_LIM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), a, xm, buff=0.22)
         self.play(FadeIn(bb))
         self.attendre_voix(marge=0.5)
@@ -495,7 +495,7 @@ class LimDefi(EcransLim):
         self.clear()
         self.dire("06-piege")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Un graphe n'est pas une preuve", 38, ROUGE_ERREUR)
+        titre = self.titre_ecran("Un graphe n'est pas une preuve", 38, ROUGE_LIM)
         self.play(Write(titre), run_time=0.5)
 
         self.au_mot("Sur le graphe, on voit bien que la courbe reste en dessous")
@@ -506,8 +506,8 @@ class LimDefi(EcransLim):
                   run_time=0.6)
 
         self.au_fin("N de t est inférieur à 500 pour tout t")
-        b1 = self.pile([self.t("« N(t) < 500 »", 32, ROUGE_ERREUR),
-                        self.t("lu sur le graphe", 28, ROUGE_ERREUR)], 2.6)
+        b1 = self.pile([self.t("« N(t) < 500 »", 32, ROUGE_LIM),
+                        self.t("lu sur le graphe", 28, ROUGE_LIM)], 2.6)
         self.lettres(b1)
         self.play(FadeIn(b1))
 
@@ -621,15 +621,15 @@ class LimDefi(EcransLim):
         self.au_mot("499 n'est pas une limite")
         bb = self.sous_milieu(self.lettres(
             VGroup(
-            self.t("B : 499 n'est pas une limite —", 25, ROUGE_ERREUR),
-            self.t("on n'atteint pas, on ne s'écarte plus", 25, ROUGE_ERREUR),
+            self.t("B : 499 n'est pas une limite —", 25, ROUGE_LIM),
+            self.t("on n'atteint pas, on ne s'écarte plus", 25, ROUGE_LIM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), b3, xm, buff=0.30)
         self.play(FadeIn(bb))
         self.au_mot("la carte C oublie le t du numérateur")
         cc = self.sous_milieu(self.lettres(
             VGroup(
-                self.t("C : 500t/(t + 4)", 25, ROUGE_ERREUR),
-                self.t("n'est pas 500/4", 25, ROUGE_ERREUR),
+                self.t("C : 500t/(t + 4)", 25, ROUGE_LIM),
+                self.t("n'est pas 500/4", 25, ROUGE_LIM),
             ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)),
             bb, xm, buff=0.22)
         self.play(FadeIn(cc))
