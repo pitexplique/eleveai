@@ -56,7 +56,7 @@ FILMS['figure-defi']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un grand triangle coupé par un trait (du sommet du haut jusqu'au côté du bas) ; « ? » */
-      feuilleFa10E(c); const P=[[200,620],[960,620],[620,150]], Hb=[500,620];
+      feuilleFa10E(c); const P=[[200,596],[960,596],[620,132]], Hb=[500,596];
       const zt=zoom(T,com+.1,.45);
       if(T>=com+.1) figureFA(c,P,{coul:'#b2f2bb',trait:'#2b8a3e',lw:10,z:zt,lueurCotes:T>=tGrandC?{0:1,1:1,2:1}:{}});
       if(T>=tTraitC){ const v=entreE(T,tTraitC,tTraitC+.6); c.save(); c.strokeStyle='#c2255c'; c.lineWidth=10; c.lineCap='round';

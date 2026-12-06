@@ -133,12 +133,19 @@ FILMS['figure-defi']=function(outils){
   const etal=(t0,t1,n)=>Array.from({length:n},(_,k)=>t0+(t1-t0)*k/Math.max(1,n-1));
   const lu=(T,t,d=.25)=>T>=t?Math.min(1,entreE(T,t,t+d)):0;
   /* une ligne « texte + ✓/✗ » dans la bande du haut (questions) */
-  const ligneOk=(c,T,t,txt,x,y,ok,coul,taille=40)=>{ if(T<t) return; const w=etiquetteME(c,txt,x,y,taille,{z:zoom(T,t,.45),coul}); marqueFA(c,x+w+44,y,ok,{s:46,lw:10,u:entreE(T,t+.2,t+.6)}); };
+  const ligneOk=(c,T,t,txt,x,y,ok,coul,taille=40,s=46,d=44)=>{ if(T<t) return; const w=etiquetteME(c,txt,x,y,taille,{z:zoom(T,t,.45),coul}); marqueFA(c,x+w+d,y,ok,{s,lw:s*.22,u:entreE(T,t+.2,t+.6)}); };
 
-  /* les trois dessins des questions (colonnes, lettres en dessous à y 505) */
-  const Y1=300, Y2=450;
-  const Q1A=rectPtsFA(0,Y2-165,165,165), Q1B=triRectPtsFA(190,Y2,165,170,0), Q1C=[432,368,78];
-  const Q2A=rectPtsFA(0,Y2-165,165,165), Q2B=rectPtsFA(185,Y2-132,175,100), Q2C=triRectPtsFA(388,Y2,120,170,0);
+  /* les dessins des questions (06/12, relecture HD) : DEUX EN HAUT, UN EN BAS, grands (~200), dans la partie visible du tableau (x 15..515, y 100..640) ;
+     la lettre de chaque choix est DANS sa figure (les numéros des côtés restent dehors, rien dessous) ; les étiquettes de la réponse dans la place libre */
+  const Q1A=rectPtsFA(20,112,195,195), Q1B=triRectPtsFA(290,312,215,200,0), Q1C=[118,500,100];
+  const Q2A=rectPtsFA(66,150,180,180), Q2B=rectPtsFA(22,425,205,115), Q2C=triRectPtsFA(308,590,200,180,0);
+  const L1P={A:[117.5,209.5,30],B:[364,242,28],C:[118,500,30]}, L2P={A:[156,240,30],B:[72,482.5,28],C:[363.5,534.5,28]};
+  /* une étiquette sur DEUX lignes (même cadre que etiquetteME) ; renvoie la demi-largeur */
+  const etiq2=(c,lignes,x,y,taille,{z=1,coul='#212529'}={})=>{ if(z<=0) return 0; const k=Math.min(1.15,z), t=taille*k; c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+    const w=Math.max(...lignes.map(s=>c.measureText(s).width))+t*.8, lh=t*1.15, h=lignes.length*lh+t*.45;
+    c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+    c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; lignes.forEach((s,i)=>c.fillText(s,x,y+(i-(lignes.length-1)/2)*lh+t*.04)); c.restore(); return w/2; };
+  const lettre=(c,l,P,z,coul,alpha=1)=>{ c.save(); c.globalAlpha=alpha; rondNombreE(c,l,P[0],P[1],P[2],{z,coul,fond:'rgba(255,255,255,.95)'}); c.restore(); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
@@ -156,44 +163,46 @@ FILMS['figure-defi']=function(outils){
       if(T>=tPuisA) ecrire(c,'puis les grandes',190,630,52*zoom(T,tPuisA,.4),CRAIE.jaune,'left');
       tab.maj(); return; }
 
-    if(T>=q2){ /* question 2 : trois dalles A carré, B rectangle, C triangle rectangle ; « 4 côtés égaux et 4 angles droits » → A */
+    if(T>=q2){ /* question 2 : trois dalles A carré (en haut à gauche), B rectangle (en bas à gauche), C triangle rectangle (en bas à droite) ;
+         « 4 côtés égaux et 4 angles droits » → A ; ses deux indices ✓ en haut à droite, à côté de A */
       fondFa10PE(c); const enR=T>=r2, pale=t=>enR?1-.55*entreE(T,t,t+.4):1;
       const lcA={}, ncA={}; if(enR) etal(tQuatre2r2,tEgaux2r,4).forEach((t,i)=>{ if(T>=t){ lcA[i]=lu(T,t); ncA[i]=lu(T,t); } });
-      if(enR||T>=tAQ2) dalleFa10PE(c,Q2A,{coul:'#e7f5ff',veine:'rgba(24,100,171,.22)',z:enR?1:zoom(T,tAQ2,.45),lueurCotes:lcA,numCotes:ncA,taille:30,ecart:30});
+      if(enR||T>=tAQ2) dalleFa10PE(c,Q2A,{coul:'#e7f5ff',veine:'rgba(24,100,171,.22)',z:enR?1:zoom(T,tAQ2,.45),lueurCotes:lcA,numCotes:ncA,taille:30,ecart:28});
       const lcB={}; if(enR){ if(T>=tLongs2r){ lcB[0]=lu(T,tLongs2r); lcB[2]=lu(T,tLongs2r); } if(T>=tCourts2r){ lcB[1]=lu(T,tCourts2r); lcB[3]=lu(T,tCourts2r); } }
-      if(enR||T>=tBQ2) dalleFa10PE(c,Q2B,{coul:'#fff4e6',veine:'rgba(166,112,63,.28)',z:enR?1:zoom(T,tBQ2,.45),lueurCotes:lcB,alpha:T>=tDalleB2?1:pale(tA2)});
+      const aB=T>=tDalleB2?1:pale(tA2), aC=T>=tDalleC2?1:pale(tA2);
+      if(enR||T>=tBQ2) dalleFa10PE(c,Q2B,{coul:'#fff4e6',veine:'rgba(166,112,63,.28)',z:enR?1:zoom(T,tBQ2,.45),lueurCotes:lcB,alpha:aB});
       const lcC={}, ncC={}; if(enR) etal(tTrois2r,tTrois2r+.5,3).forEach((t,i)=>{ if(T>=t){ lcC[i]=lu(T,t); ncC[i]=lu(T,t); } });
-      if(enR||T>=tCQ2) dalleFa10PE(c,Q2C,{coul:'#f3f0ff',veine:'rgba(95,61,196,.22)',z:enR?1:zoom(T,tCQ2,.45),lueurCotes:lcC,numCotes:ncC,taille:30,ecart:28,alpha:T>=tDalleC2?1:pale(tA2)});
-      [['A',82,tAQ2],['B',272,tBQ2],['C',428,tCQ2]].forEach(([l,x,t])=>{ if(enR||T>=t){ c.save(); if(enR&&l!=='A'&&T<(l==='B'?tDalleB2:tDalleC2)) c.globalAlpha=pale(tA2);
-        rondNombreE(c,l,x,505,34,{z:enR?1:zoom(T,t,.5),coul:enR&&l==='A'?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); c.restore(); } });
-      if(!enR){ if(T>=tDevQ2) rondNombreE(c,'?',450,170,42,{z:zoom(T,tDevQ2,.5),coul:ORANGE}); tab.maj(); return; }
-      /* la réponse : sur A, un code dans chaque coin (4 angles droits ✓), puis les côtés (4 côtés égaux ✓) ; B ✗ ; C ✗ */
-      codes(c,Q2A,etal(tQuatre2r,tDroits2r,4),T,30);
-      ligneOk(c,T,tDroits2r,'4 angles droits',170,150,true,ROSE);
-      ligneOk(c,T,tEgaux2r,'4 côtés égaux',160,225,true,BLEU);
-      if(T>=tDeux2r){ etiquetteME(c,`2 longs, 2 courts`,232,570,32,{z:zoom(T,tDeux2r,.45),coul:'#d9480f'}); }
-      if(T>=tCourts2r+.2) marqueFA(c,...centreFA(Q2B),false,{s:46,lw:10,u:entreE(T,tCourts2r+.2,tCourts2r+.6)});
-      if(T>=tTrois2r) etiquetteME(c,'3 côtés',430,618,32,{z:zoom(T,tTrois2r,.45),coul:'#5f3dc4'});
-      if(T>=tTrois2r+.5){ const g=centreFA(Q2C); marqueFA(c,g[0]-6,g[1]+12,false,{s:40,lw:9,u:entreE(T,tTrois2r+.5,tTrois2r+.9)}); }
+      if(enR||T>=tCQ2) dalleFa10PE(c,Q2C,{coul:'#f3f0ff',veine:'rgba(95,61,196,.22)',z:enR?1:zoom(T,tCQ2,.45),lueurCotes:lcC,numCotes:ncC,taille:30,ecart:28,alpha:aC});
+      if(enR) codes(c,Q2A,etal(tQuatre2r,tDroits2r,4),T,30);
+      [['A',tAQ2,1],['B',tBQ2,aB],['C',tCQ2,aC]].forEach(([l,t,a])=>{ if(enR||T>=t) lettre(c,l,L2P[l],enR?1:zoom(T,t,.5),enR&&l==='A'?VERT:'#e8590c',a); });
+      if(!enR){ if(T>=tDevQ2) rondNombreE(c,'?',390,240,42,{z:zoom(T,tDevQ2,.5),coul:ORANGE}); tab.maj(); return; }
+      /* la réponse : sur A, un code dans chaque coin (4 angles droits ✓), puis les côtés comptés (4 côtés égaux ✓) ; B ✗ (2 longs, 2 courts) ; C ✗ (3 côtés) */
+      if(T>=tDroits2r){ etiq2(c,['4 angles','droits'],380,175,30,{z:zoom(T,tDroits2r,.45),coul:ROSE}); marqueFA(c,482,175,true,{s:40,lw:9,u:entreE(T,tDroits2r+.2,tDroits2r+.6)}); }
+      if(T>=tEgaux2r){ etiq2(c,['4 côtés','égaux'],380,295,30,{z:zoom(T,tEgaux2r,.45),coul:BLEU}); marqueFA(c,482,295,true,{s:40,lw:9,u:entreE(T,tEgaux2r+.2,tEgaux2r+.6)}); }
+      if(T>=tDeux2r) etiq2(c,['2 longs,','2 courts'],124.5,592,30,{z:zoom(T,tDeux2r,.45),coul:'#d9480f'});
+      if(T>=tCourts2r+.2) marqueFA(c,176,482.5,false,{s:40,lw:9,u:entreE(T,tCourts2r+.2,tCourts2r+.6)});
+      if(T>=tTrois2r) etiquetteME(c,'3 côtés',450,428,30,{z:zoom(T,tTrois2r,.45),coul:'#5f3dc4'});
+      if(T>=tTrois2r+.5) marqueFA(c,485,502,false,{s:36,lw:8,u:entreE(T,tTrois2r+.5,tTrois2r+.9)});
       void tCarre2r; tab.maj(); return; }
 
-    if(T>=q1){ /* question 1 : « 3 côtés et un angle droit » ; A le carré, B le triangle rectangle, C le cercle → B */
+    if(T>=q1){ /* question 1 : « 3 côtés et un angle droit » ; A le carré (en haut à gauche), B le triangle rectangle (en haut à droite), C le cercle (en bas à gauche) → B ;
+         les indices ✓ en bas à droite, sous B */
       fondFa10PE(c); const enR=T>=r1, pale=enR?1-.55*entreE(T,tB1,tB1+.4):1;
       if(enR||T>=tAQ1) dalleFa10PE(c,Q1A,{coul:'#e7f5ff',veine:'rgba(24,100,171,.22)',z:enR?1:zoom(T,tAQ1,.45),alpha:pale});
       const lcB={}, ncB={}; if(enR) etal(tTrois1,tCotes1+.3,3).forEach((t,i)=>{ if(T>=t){ lcB[i]=T<tAvec1?lu(T,t):0; ncB[i]=lu(T,t); } });
-      if(enR||T>=tBQ1) dalleFa10PE(c,Q1B,{coul:'#fff4e6',veine:'rgba(166,112,63,.28)',z:enR?1:zoom(T,tBQ1,.45),lueurCotes:lcB,numCotes:ncB,taille:30,ecart:30});
+      if(enR||T>=tBQ1) dalleFa10PE(c,Q1B,{coul:'#fff4e6',veine:'rgba(166,112,63,.28)',z:enR?1:zoom(T,tBQ1,.45),lueurCotes:lcB,numCotes:ncB,taille:30,ecart:28});
       if(enR||T>=tCQ1) disqueFa10PE(c,...Q1C,{coul:'#f3f0ff',z:enR?1:zoom(T,tCQ1,.45),alpha:pale});
-      [['A',82,tAQ1],['B',262,tBQ1],['C',432,tCQ1]].forEach(([l,x,t])=>{ if(enR||T>=t){ c.save(); if(enR&&l!=='B') c.globalAlpha=pale;
-        rondNombreE(c,l,x,505,34,{z:enR?1:zoom(T,t,.5),coul:enR&&l==='B'?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); c.restore(); } });
-      if(!enR){ if(T>=tDevQ1) rondNombreE(c,'?',450,170,42,{z:zoom(T,tDevQ1,.5),coul:ORANGE}); tab.maj(); return; }
+      [['A',tAQ1],['B',tBQ1],['C',tCQ1]].forEach(([l,t])=>{ if(enR||T>=t) lettre(c,l,L1P[l],enR?1:zoom(T,t,.5),enR&&l==='B'?VERT:'#e8590c',enR&&l!=='B'?pale:1); });
+      if(!enR){ if(T>=tDevQ1) rondNombreE(c,'?',385,500,42,{z:zoom(T,tDevQ1,.5),coul:ORANGE}); tab.maj(); return; }
       /* la réponse : 3 côtés (comptés) → un triangle ; l'équerre dans le coin, le code → un angle droit */
-      ligneOk(c,T,tCotes1,'3 côtés',110,150,true,'#d9480f');
-      if(T>=tTri1&&T<tAvec1) etiquetteME(c,'un triangle',300,225,38,{z:zoom(T,tTri1,.45),coul:'#495057'});
+      ligneOk(c,T,tCotes1,'3 côtés',338,415,true,'#d9480f',32,42,42);
+      if(T>=tTri1&&T<tAvec1) etiquetteME(c,'un triangle',377,490,32,{z:zoom(T,tTri1,.45),coul:'#495057'});
       const S=Q1B[0];
-      if(T>=tAngle1){ const al=T<tRect1?1:1-.6*entreE(T,tRect1,tRect1+.4); equerreFA(c,S[0],S[1],{a:90,sens:-1,L1:230,L2:200,z:zoom(T,tAngle1,.4),lueurCoin:T<tRect1?1:0,alpha:al}); }
+      if(T>=tAngle1){ const al=T<tRect1?1:1-.6*entreE(T,tRect1,tRect1+.4); equerreFA(c,S[0],S[1],{a:90,sens:-1,L1:205,L2:225,z:zoom(T,tAngle1,.4),lueurCoin:T<tRect1?1:0,alpha:al}); }
       if(T>=tDroit1) codeFA(c,S,Q1B[1],Q1B[2],{t:38,lw:6,u:entreE(T,tDroit1,tDroit1+.4),lueur:T<tRect1?1:0});
-      ligneOk(c,T,tDroit1,'un angle droit',190,225,true,ROSE);
-      if(T>=tRect1) etiquetteME(c,'le triangle rectangle',255,572,34,{z:zoom(T,tRect1,.45),coul:VERT});
+      if(T>=tAngle1) lettre(c,'B',L1P.B,1,VERT);  /* la lettre B reste lisible par-dessus l'équerre */
+      ligneOk(c,T,tDroit1,'un angle droit',344,490,true,ROSE,28,38,34);
+      if(T>=tRect1) etiq2(c,['le triangle','rectangle'],377,585,32,{z:zoom(T,tRect1,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=ca){ /* les figures cachées : un carré coupé en 4 petits carrés ; 4 petits + le grand = 5 */
@@ -261,7 +270,7 @@ FILMS['figure-defi']=function(outils){
       reponse:[ra(`Trois côtés${NBSP}:`),ra('un triangle.'),ra(`Avec un angle droit${NBSP}:`),ra('un triangle rectangle.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['',tqb('A'),tqb('A')],['',tqb('B'),tqb('B')],['',tqb('C'),tqb('C')]],
+      choix:[['la dalle A',tqb('A'),tqb('A')],['la dalle B',tqb('B'),tqb('B')],['la dalle C',tqb('C'),tqb('C')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[rb('Quatre angles droits,'),rb(`et quatre côtés égaux${NBSP}:`),rb(`c'est le carré.`),rb('La dalle B a deux'),rb('côtés longs'),rb('et deux courts.'),rb(`La dalle C n'a`),rb('que trois côtés.')],suite:[] }
   ];
