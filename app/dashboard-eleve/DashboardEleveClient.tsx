@@ -165,16 +165,6 @@ function getPct(score: number, total: number) {
   return Math.round((Number(score) / Number(total)) * 100);
 }
 
-function getBest<T extends { score: number; total: number }>(items: T[]) {
-  if (items.length === 0) return null;
-
-  return [...items].sort((a, b) => {
-    const pa = a.total > 0 ? Number(a.score) / Number(a.total) : 0;
-    const pb = b.total > 0 ? Number(b.score) / Number(b.total) : 0;
-    return pb - pa;
-  })[0];
-}
-
 export default function DashboardEleveClient() {
   const eleveContext = useEleve() as unknown as {
     eleve?: EleveSession | null;
@@ -382,27 +372,6 @@ export default function DashboardEleveClient() {
       })
       .catch(() => {});
   }, [eleve?.token]);
-
-  const dernierParcours = resultatsParcours[0] ?? null;
-  const meilleurParcours = useMemo(
-    () => getBest(resultatsParcours),
-    [resultatsParcours]
-  );
-
-  const dernierCalculRapide = resultatsCalculRapide[0] ?? null;
-  const meilleurCalculRapide = useMemo(
-    () => getBest(resultatsCalculRapide),
-    [resultatsCalculRapide]
-  );
-
-  const dernierDefiJour = resultatsDefisJour[0] ?? null;
-
-
-  const dernierTutor = resultatsTutor[0] ?? null;
-  const meilleurTutor = useMemo(
-    () => resultatsTutor.length === 0 ? null : [...resultatsTutor].sort((a, b) => (b.score_sur_20 ?? 0) - (a.score_sur_20 ?? 0))[0],
-    [resultatsTutor]
-  );
 
   // « À réviser » : prérequis signalés par la remédiation du Coach, dérivés des
   // résultats tutor (details.aReviser), dédupliqués par micro (le plus récent).
@@ -714,129 +683,7 @@ export default function DashboardEleveClient() {
                 page, avec le bouton.
                 ⚠️ La grille passe de six colonnes à CINQ : sans ça, les cinq
                 tuiles restantes laissaient un trou en bout de rangée. */}
-            <div className="mt-6 grid gap-4 md:grid-cols-3 xl:grid-cols-7">
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-emerald-100">
-                <p className="text-sm font-black uppercase text-emerald-700">
-                  Dernière évaluation
-                </p>
-
-                <p className="mt-3 text-3xl font-black">
-                  {dernierParcours
-                    ? `${dernierParcours.score} / ${dernierParcours.total}`
-                    : "—"}
-                </p>
-
-                {dernierParcours ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {formatDate(dernierParcours.created_at)}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-sky-100">
-                <p className="text-sm font-black uppercase text-sky-700">
-                  Meilleure évaluation
-                </p>
-
-                <p className="mt-3 text-3xl font-black">
-                  {meilleurParcours
-                    ? `${meilleurParcours.score} / ${meilleurParcours.total}`
-                    : "—"}
-                </p>
-
-                {meilleurParcours ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {getPct(meilleurParcours.score, meilleurParcours.total)} %
-                    de réussite
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-amber-100">
-                <p className="text-sm font-black uppercase text-amber-700">
-                  Dernier calcul
-                </p>
-
-                <p className="mt-3 text-3xl font-black">
-                  {dernierCalculRapide
-                    ? `${dernierCalculRapide.score} / ${dernierCalculRapide.total}`
-                    : "—"}
-                </p>
-
-                {dernierCalculRapide ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {formatDate(dernierCalculRapide.created_at)}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-yellow-100">
-                <p className="text-sm font-black uppercase text-yellow-700">
-                  Meilleur calcul
-                </p>
-
-                <p className="mt-3 text-3xl font-black">
-                  {meilleurCalculRapide
-                    ? `${meilleurCalculRapide.score} / ${meilleurCalculRapide.total}`
-                    : "—"}
-                </p>
-
-                {meilleurCalculRapide ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {getPct(
-                      meilleurCalculRapide.score,
-                      meilleurCalculRapide.total
-                    )}{" "}
-                    % de réussite
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-orange-100">
-                <p className="text-sm font-black uppercase text-orange-700">
-                  Dernier défi
-                </p>
-
-                <p className="mt-3 text-3xl font-black">
-                  {dernierDefiJour
-                    ? `${dernierDefiJour.score} / ${dernierDefiJour.total}`
-                    : "—"}
-                </p>
-
-                {dernierDefiJour ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {formatDate(dernierDefiJour.created_at)}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-indigo-100">
-                <p className="text-sm font-black uppercase text-indigo-700">
-                  Dernier Coach
-                </p>
-                <p className="mt-3 text-3xl font-black">
-                  {dernierTutor ? `${dernierTutor.score_sur_20 ?? "—"}/20` : "—"}
-                </p>
-                {dernierTutor ? (
-                  <p className="mt-2 text-sm font-bold text-slate-500">
-                    {titreNotion(dernierTutor.classe, dernierTutor.notion_id)} · {dernierTutor.classe}
-                  </p>
-                ) : null}
-              </div>
-
-
-              <div className="rounded-[2rem] bg-white p-5 shadow-xl ring-1 ring-purple-100">
-                <p className="text-sm font-black uppercase text-purple-700">
-                  Activités
-                </p>
-
-                <p className="mt-3 text-3xl font-black">{totalActivites}</p>
-
-                <p className="mt-2 text-sm font-bold text-slate-500">
-                  Évaluations + calcul + défis + Coach
-                </p>
-              </div>
-            </div>
+            {/* 06/12/2026, Frédéric : « supprimer » → plus de rangée de 7 tuiles (dernière / meilleure évaluation, dernier / meilleur calcul, dernier défi, dernier coach, activités). */}
 
 
 
