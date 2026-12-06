@@ -2467,3 +2467,106 @@ la livraison.
 - ⏳ La troisième ligne de `Q07` attend la sortie du `-ql` d'`e4`. ⭐ **On ne modifie pas
   une source dont le rendu est en vol** — on mesurerait un état que la vidéo ne porte
   pas. Même règle que « le journal date la mesure ».
+
+---
+
+# 22. ⭐⭐⭐ LA BANDE EST À 1,17:1 — « INVISIBLE » ÉTAIT L'OBSERVATION, PAS LA CAUSE (06/12, 17 h)
+
+## 22.1 LA SONDE, ET CE QUE SES PIXELS DISENT
+
+`manim/poste2/sonde-e5-couloir-1080p.py` — une classe qui hérite de `LimAsymptote` et
+ne joue que `idee()`, rendue **`-qh -s`** dans un `media_dir` dédié : **une image
+1920×1080 en quelques secondes**, aucun MP4, rien écrit dans `media-lim`.
+
+Mesure du chef sur la colonne x = 800 du PNG :
+
+| | valeur | contraste sur noir |
+|---|---|---|
+| **la bande** | RGB(39, 18, 3), **26 px** de haut (prédit 24,9) | ⛔ **1,17:1** |
+| le pointillé y = 100 | RGB(249, 115, 22) | 7,49:1 |
+| la courbe | RGB(56, 189, 248) | 9,80:1 |
+
+⛔ **1,17:1.** Le plancher d'un élément graphique non textuel est **3:1**, et la maison a
+jugé `ROUGE_ERREUR` **insuffisant** à 5,25:1 avant de retenir le corail à 7,57:1. La
+bande est **six fois moins contrastée que le trait qui la traverse.**
+
+Cause, dans le socle : `lim_ecrans.py` → `Polygon(*p, stroke_width=0, fill_color=color,
+**fill_opacity=0.16**)`. Les pixels donnent 0,157 : c'est exactement ce `0.16`.
+
+## 22.2 ⭐⭐⭐ LES DEUX CAUSES AVANCÉES ÉTAIENT FAUSSES, ET LA MÊME ERREUR LES DEUX FOIS
+
+- La productrice a attribué l'invisibilité à **l'épaisseur** (11,1 px) → proposait de
+  changer la fenêtre, au prix de l'axe des abscisses.
+- Le chef a attribué l'erreur au **format** (§ 21.3) → prédisait que 25 px se liraient.
+
+⛔ **Ni l'épaisseur ni le format n'étaient la variable.** L'opacité est la même en 480p
+et en 1080p, et la bande est illisible aux deux.
+
+> ⭐⭐⭐ **« Invisible » était une OBSERVATION, et elle était juste aux deux formats.
+> « Trop fin » et « c'est le brouillon » étaient deux CAUSES, et toutes les deux
+> fausses.** Aucun des deux n'avait mesuré le pixel avant d'expliquer.
+
+⭐ **Et la sonde reste le bon geste** — simplement, ce qu'elle valait n'était pas le
+format : **c'était l'artefact mesurable.** Sans elle, il n'y avait aucun pixel à lire.
+⚠️ La ligne de partage du § 21.3 reste vraie et utile ; elle ne s'appliquait simplement
+pas à ce cas-ci, qui n'était pas une affaire de taille.
+
+## 22.3 ⛔⛔ ET LES SIX COULOIRS DE LA SÉRIE SONT À 1,17:1
+
+`fill_opacity=0.16` est dans `g_couloir`, donc `e1` et `e3` compris. ⚠️ **Les deux
+correctifs du jour ont élargi des bandes invisibles.** Ils étaient justes — l'alarme
+`COULOIR-VIDE` porte sur la **géométrie**, et la géométrie est maintenant bonne partout
+— mais la bande d'`e1` est plus grande **et toujours à 1,17:1**.
+
+> ⭐⭐ Un couloir a **TROIS** conditions, et l'instrument n'en voit qu'**une** :
+> 1. ✅ la courbe est dedans à `depuis` — instrumenté (`COULOIR-VIDE`)
+> 2. ⛔ la bande couvre assez de largeur — § 17.3, non instrumenté, seuil non établi
+> 3. ⛔ **la bande se VOIT** — non instrumenté, et pourtant **mesurable** : le contraste
+>    du remplissage sur le fond se calcule, comme on l'a fait pour le corail
+
+## 22.4 LE GESTE : LE CONTOUR, PAS LE REMPLISSAGE
+
+⛔ **Monter le remplissage ne marche pas.** ORANGE_RETENUE sur noir :
+
+| opacité | 0,16 | 0,25 | 0,35 | 0,50 | **0,60** | 1,00 |
+|---|---|---|---|---|---|---|
+| contraste | **1,18** | 1,38 | 1,71 | 2,47 | **3,13** | 7,49 |
+
+Il faudrait **0,60** pour franchir 3:1 — et à 0,60 la bande concurrence la courbe et
+avale son propre pointillé.
+
+⭐ **Le bon levier est le CONTOUR, aujourd'hui à `stroke_width=0`.** Une région se lit
+par ses **bords**, pas par la luminance de son fond : deux arêtes à pleine opacité
+donnent 7,49:1 là où il le faut, et le remplissage peut rester discret.
+Essai : `stroke_width=2` à `fill_opacity=0.16`, ou 0,25 si les arêtes seules sont sèches.
+
+⚠️ **Et ça se regarde** : les arêtes sont deux horizontales à y = L ± demi, de part et
+d'autre d'un pointillé à y = L. **Trois parallèles ambre peuvent se lire comme un
+couloir, ou comme du bruit** — l'image tranche, pas la table. Re-sonder `e5`, et
+regarder aussi `e1` et `e3`, dont les bandes sont bien plus hautes.
+
+⛔ **La borne du geste : rendre lisible une bande existante, ⛔ pas inventer une
+nouvelle façon de dessiner un couloir.** S'il faut changer la couleur, la forme ou le
+caractère de la figure, la production s'arrête et c'est une décision de maison.
+
+⭐ Ce qui autorise le geste sans Frédéric : `g_couloir` est dans `lim_ecrans.py`, donc
+il ne touche que **les six couloirs de cette série**, et la série **n'est pas servie** —
+0 entrée `terminale-lim-*` dans `videos-r2.json`, mesuré. Rien de publié ne bouge.
+
+## 22.5 `depuis = 9` EST VERROUILLÉ AUSSI — LES DEUX COTES SONT ÉNONCÉES
+
+L'écran écrit « dès 9 min : elle n'en sort plus » (lu sur l'image de la sonde) et la
+voix le dit. Avec le « 3 % » du § 21.2, **`e5 02-idee` est le seul couloir de la série
+dont ni `demi` ni `depuis` ne peuvent bouger** — et c'est précisément pourquoi le
+contour est le seul levier qui reste.
+
+⭐ Et la condition 2 du § 22.3 est tenue : la bande part de 9, le marcheur finit à 11,
+donc elle commence avant la fin de la marche.
+
+## 22.6 ⚠️ LE VERROU HD : LES FAITS SONT BONS, L'HABITUDE NE L'EST PAS
+
+Rien n'était pris, rien n'a été forcé, et une image de quelques secondes n'est pas un
+rendu long. ⛔ **Mais « ce verrou n'avait pas lieu d'être pris » est un raisonnement, et
+un verrou qui dépend d'un raisonnement n'en est plus un.** On le prend quand même : il
+est gratuit quand il est libre, et ça garde la règle **mécanique** au lieu de la rendre
+discutable.
