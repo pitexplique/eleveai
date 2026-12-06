@@ -88,9 +88,9 @@ FILMS['barres']=function(outils){
         if(T>=t4) alEcart(c,XQ+WQ,YQ2,WEQ,HQ,{u:ap(T,t4,.4),alpha:aE,txt:'4',taille:52});
         if(T>=t20) alAccoladeV(c,XQ+WQ+WEQ+14,YQ1,YQ2+HQ,{u:ap(T,t20,.4),txt:T>=t16&&T<tG?'16':'20',w:22,ecart:14,taille:64});
         if(T>=rR){
-          if(T>=t16) ecrire(c,'il reste 16',170,545,58*zz(T,t16),AL_ECART);
-          if(T>=tP) ecrire(c,'petit : 8',170,625,56*zz(T,tP),AL_OK);
-          if(T>=tG) ecrire(c,'grand : 12',170,700,56*zz(T,tG),AL_OK); }
+          if(T>=t16) ecrire(c,'il reste 16',170,530,56*zz(T,t16),AL_ECART);
+          if(T>=tP) ecrire(c,'petit : 8',170,600,54*zz(T,tP),AL_OK);
+          if(T>=tG) ecrire(c,'grand : 12',170,668,54*zz(T,tG),AL_OK); }
         return; }
       if(T>=S.pi){ /* le piège : 48 en deux d'un coup → 24 et 24, les deux ruches auraient autant (faux) */
         alBandeauPiege(c,T,S.pi);

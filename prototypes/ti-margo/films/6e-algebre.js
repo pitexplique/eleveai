@@ -152,3 +152,17 @@ function alMaisons(c,x,yBas,n,s=90,uDer=1,coulNeuve=null){ for(let i=0;i<n;i++){
     segs.push([x0,yBas,x0+s,yBas],[x0+s,yBas,x0+s,yBas-s],[x0,yBas-s,x0+s,yBas-s],[x0,yBas-s,x0+s/2,yBas-s*1.6],[x0+s,yBas-s,x0+s/2,yBas-s*1.6]);
     const k=u*segs.length; segs.forEach((sg,j)=>alAllumette(c,...sg,borne01(k-j),co)); } }
 const alNbAllumettes=n=>n<=0?0:6+5*(n-1);
+
+/* ── Les chocolats et leurs boîtes (épisode defi, short et paysage ; ajoutés le 06/12, passage 2) ── */
+/* Un chocolat (carré arrondi brun, une volute de craie) : centre (x, y), côté s ; z = taille d'apparition ; coul = enrobage */
+function alChocolat(c,x,y,s=34,z=1,coul='#8c5a2b'){ if(z<=0) return; const w=s*Math.min(1.25,z); c.save(); c.translate(x,y);
+  c.fillStyle=coul; c.strokeStyle='#3b2412'; c.lineWidth=3; c.beginPath(); c.roundRect(-w/2,-w/2,w,w,w*.22); c.fill(); c.stroke();
+  c.strokeStyle='rgba(255,236,210,.75)'; c.lineWidth=Math.max(2,w*.08); c.beginPath(); c.moveTo(-w*.28,w*.05); c.quadraticCurveTo(-w*.1,-w*.25,0,0); c.quadraticCurveTo(w*.1,w*.25,w*.28,-w*.05); c.stroke(); c.restore(); }
+/* Une boîte de chocolats vue de face (couvercle, ruban doré, carton d'étiquette) : (x, yBas) = le milieu du bas, w × h ; etiq écrite sur le carton */
+function alBoite(c,x,yBas,w,h,{etiq='',coul='#c92a2a',alpha=1,taille=0}={}){ if(alpha<=0) return; c.save(); c.globalAlpha=alpha;
+  const y=yBas-h; c.fillStyle=coul; c.strokeStyle='#5c1111'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y+h*.18,w,h*.82,10); c.fill(); c.stroke();
+  c.fillStyle='#a51d1d'; c.beginPath(); c.roundRect(x-w/2-8,y,w+16,h*.22,10); c.fill(); c.stroke();
+  c.fillStyle='#fcc419'; c.fillRect(x-9,y,18,h); c.beginPath(); c.ellipse(x-20,y-8,20,11,-.4,0,7); c.ellipse(x+20,y-8,20,11,.4,0,7); c.fill();
+  if(etiq){ const t=taille||Math.min(40,w*.2); c.font=`800 ${t}px "Segoe UI"`; const we=c.measureText(etiq).width+26;
+    c.fillStyle='#fff9db'; c.strokeStyle='#a16207'; c.lineWidth=3; c.beginPath(); c.roundRect(x-we/2,y+h*.58-t*.7,we,t*1.4,8); c.fill(); c.stroke(); ecrire(c,etiq,x,y+h*.58,t,'#5c3d00'); }
+  c.restore(); }

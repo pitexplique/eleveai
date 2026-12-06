@@ -68,6 +68,8 @@ FILMS['inconnues']=function(outils){
       if(T>=S.de){ /* le défi : ticket A, ticket B ; combien coûte un ananas ? un avocat ? */
         alBandeauDefi(c,T,S.de);
         const tA=K('08-defi',4), t8=K('08-defi',11), tB=K('08-defi',13), t16=K('08-defi',20), tqA=K('08-defi',25), tqV=K('08-defi',28);
+        /* dès le début du défi (pas d'ardoise vide) : Marius tend ses deux tickets de caisse ; ils s'effacent quand le ticket A est lu */
+        if(T<tA){ const u=Math.min(ap(T,S.de+.1,.4),1-ap(T,tA-.35,.3)); c.save(); c.globalAlpha=Math.max(0,u); inMarius(c,940,745,1.05,T,'montre'); c.restore(); inTicket(c,'',230,250,300,150,u); inTicket(c,'',560,300,300,150,u); }
         if(T>=tA){ ecrire(c,'Ticket A',30,215,46*zz(T,tA),AL_BLANC);
           if(T>=K('08-defi',6)) inRangee(c,[['avocat',200],['avocat',330]],215,1.25,()=>ap(T,K('08-defi',6),.4));
           if(T>=K('08-defi',9)) alFruit(c,'ananas',460,215,1.25,ap(T,K('08-defi',9),.4));
@@ -93,9 +95,9 @@ FILMS['inconnues']=function(outils){
         if(T>=S.r2){ const tc=K('07b-reponse',3), tch=K('07b-reponse',10), t2p=K('07b-reponse',13), t4e=K('07b-reponse',18), t2e=K('07b-reponse',26);
           if(T>=tc){ inCadre(c,-95,175,225,110,AL_OK,ap(T,tc,.4)); inCadre(c,-95,175,395,110,AL_OK,ap(T,tc,.4)); }
           if(T>=tch) inCadre(c,290,490,395,110,AL_ECART,ap(T,tch,.4));
-          alProg(c,[[t2p,'+ 2 pommes,'],[t4e,'+ 2 pommes, + 4 €']],T,220,570,48,AL_ECART);
-          alProg(c,[[K('07b-reponse',22),'4'],[K('07b-reponse',23),'4 ÷'],[K('07b-reponse',25),'4 ÷ 2'],[t2e,'4 ÷ 2 = 2 €']],T,220,640,54,AL_BLANC);
-          if(T>=K('07b-reponse',29)) etiqCraie(c,'1 pomme : 2 €',220,712,48*zz(T,K('07b-reponse',29)),AL_OK); }
+          alProg(c,[[t2p,'+ 2 pommes,'],[t4e,'+ 2 pommes, + 4 €']],T,220,550,48,AL_ECART);
+          alProg(c,[[K('07b-reponse',22),'4'],[K('07b-reponse',23),'4 ÷'],[K('07b-reponse',25),'4 ÷ 2'],[t2e,'4 ÷ 2 = 2 €']],T,220,612,54,AL_BLANC);
+          if(T>=K('07b-reponse',29)) etiqCraie(c,'1 pomme : 2 €',220,672,46*zz(T,K('07b-reponse',29)),AL_OK); }
         return; }
       if(T>=S.pi){ /* le piège : un seul ticket (1 ananas + 1 melon = 7 €) ne suffit pas : 4 et 3, 5 et 2 marchent aussi */
         alBandeauPiege(c,T,S.pi);
@@ -119,9 +121,9 @@ FILMS['inconnues']=function(outils){
         if(T>=t4) alPrix(c,'4 €',-30,105,44);
         if(T>=tM) inRangee(c,[['melon',125],['melon',270],['melon',415]],280,1.4,()=>ap(T,tM,.4));
         if(T>=t13) alAccolade(c,-80,480,365,{u:ap(T,t13,.4),txt:'13 €',taille:60});
-        if(T>=S.r1){ alProg(c,[[K('05b-reponse',5),'13'],[K('05b-reponse',6),'13 −'],[K('05b-reponse',7),'13 − 4'],[t9,'13 − 4 = 9 €']],T,200,540,60,AL_BLANC);
-          if(T>=tM3) ecrire(c,'3 melons : 9 €',200,620,48*zz(T,tM3),AL_OK);
-          if(T>=t3) etiqCraie(c,'1 melon : 3 €',200,700,46*zz(T,t3),AL_OK); }
+        if(T>=S.r1){ alProg(c,[[K('05b-reponse',5),'13'],[K('05b-reponse',6),'13 −'],[K('05b-reponse',7),'13 − 4'],[t9,'13 − 4 = 9 €']],T,200,530,60,AL_BLANC);
+          if(T>=tM3) ecrire(c,'3 melons : 9 €',200,605,48*zz(T,tM3),AL_OK);
+          if(T>=t3) etiqCraie(c,'1 melon : 3 €',200,675,46*zz(T,t3),AL_OK); }
         return; }
       if(T>=S.e3){ /* comparer : ticket 2 et ticket 3 ; partie commune (2 mangues) ; ce qui change : 3 citrons, 6 € */
         const t2=K('04-comparer',0), tm2=K('04-comparer',1), tc2=K('04-comparer',5), t8=K('04-comparer',7), t3=K('04-comparer',9), tm3=K('04-comparer',11), tc3=K('04-comparer',14), t14=K('04-comparer',16);
