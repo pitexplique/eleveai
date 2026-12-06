@@ -71,8 +71,8 @@ FILMS['repetition']=function(outils){
           agPlanteur(c,X0+b.pos*ST,560,90,66); }
         if(T>=a(5)) ecrire(c,'La boucle répéter',740,190,54*zz(T,a(5)),CRAIE.jaune);
         if(T>=a(8)) ecrire(c,'fait plusieurs fois',740,258,48*zz(T,a(8)),CRAIE.blanc);
-        if(T>=a(11)) ecrire(c,'les mêmes instructions.',740,318,48*zz(T,a(11)),CRAIE.blanc);
-        if(T>=a(14)) ecrire(c,'Pour compter, on multiplie :',760,430,46*zz(T,a(14)),CRAIE.blanc);
+        if(T>=a(11)) ecrire(c,'les mêmes instructions.',740,318,48*Math.min(1,zz(T,a(11))),CRAIE.blanc);  /* ligne longue : pas de grossissement (touchait les blocs) */
+        if(T>=a(14)) ecrire(c,'Pour compter, on multiplie :',760,430,46*Math.min(1,zz(T,a(14))),CRAIE.blanc);
         if(T>=a(19)) ecrire(c,'nombre de tours ×',760,510,52*zz(T,a(19)),CRAIE.jaune);
         if(T>=a(23)){ ecrire(c,'ce qui se passe',760,585,52*zz(T,a(23)),CRAIE.ok); ecrire(c,'à chaque tour',760,650,52,CRAIE.ok); }
         return; }
