@@ -512,7 +512,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                         {[
                           { href: `/prof/classes/direct?code=${encodeURIComponent(c.code_etablissement)}`, l: "📡 En direct" },
                           { href: `/prof/classes/bilan?code=${encodeURIComponent(c.code_etablissement)}`, l: "📊 Bilan par micro" },
-                          { href: `/prof/classes/bulletin?code=${encodeURIComponent(c.code_etablissement)}`, l: "📝 Notes pour Pronote" },
+                          { href: `/prof/classes/bulletin?code=${encodeURIComponent(c.code_etablissement)}`, l: "📄 Voir le bulletin" },
                           { href: `/prof/cartes?code=${encodeURIComponent(c.code_etablissement)}`, l: "🪪 Cartes" },
                         ].map((l) => (
                           <Link key={l.href} href={l.href} className="rounded-xl bg-white px-3 py-1.5 ring-1 ring-slate-200 hover:bg-slate-100">
