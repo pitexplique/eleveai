@@ -172,7 +172,10 @@ FILMS['figure-defi']=function(outils){
       const aB=T>=tDalleB2?1:pale(tA2), aC=T>=tDalleC2?1:pale(tA2);
       if(enR||T>=tBQ2) dalleFa10PE(c,Q2B,{coul:'#fff4e6',veine:'rgba(166,112,63,.28)',z:enR?1:zoom(T,tBQ2,.45),lueurCotes:lcB,alpha:aB});
       const lcC={}, ncC={}; if(enR) etal(tTrois2r,tTrois2r+.5,3).forEach((t,i)=>{ if(T>=t){ lcC[i]=lu(T,t); ncC[i]=lu(T,t); } });
-      if(enR||T>=tCQ2) dalleFa10PE(c,Q2C,{coul:'#f3f0ff',veine:'rgba(95,61,196,.22)',z:enR?1:zoom(T,tCQ2,.45),lueurCotes:lcC,numCotes:ncC,taille:30,ecart:28,alpha:aC});
+      const {0:nc0C,...ncC12}=ncC;  /* le « 1 » de la base est posé à part, plus bas (relecture HD2 : il touchait le halo jaune) */
+      if(enR||T>=tCQ2) dalleFa10PE(c,Q2C,{coul:'#f3f0ff',veine:'rgba(95,61,196,.22)',z:enR?1:zoom(T,tCQ2,.45),lueurCotes:lcC,numCotes:ncC12,taille:30,ecart:28,alpha:aC});
+      if(nc0C>0){ const s=Math.min(1.15,nc0C); c.save(); c.globalAlpha=aC; c.translate(421,631); c.scale(s,s); c.font='900 30px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle';
+        c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.arc(0,0,30*.72,0,7); c.fill(); c.fillStyle=FA_ROUGE; c.fillText('1',0,30*.04); c.restore(); }
       if(enR) codes(c,Q2A,etal(tQuatre2r,tDroits2r,4),T,30);
       [['A',tAQ2,1],['B',tBQ2,aB],['C',tCQ2,aC]].forEach(([l,t,a])=>{ if(enR||T>=t) lettre(c,l,L2P[l],enR?1:zoom(T,t,.5),enR&&l==='A'?VERT:'#e8590c',a); });
       if(!enR){ if(T>=tDevQ2) rondNombreE(c,'?',390,240,42,{z:zoom(T,tDevQ2,.5),coul:ORANGE}); tab.maj(); return; }
@@ -195,14 +198,14 @@ FILMS['figure-defi']=function(outils){
       [['A',tAQ1],['B',tBQ1],['C',tCQ1]].forEach(([l,t])=>{ if(enR||T>=t) lettre(c,l,L1P[l],enR?1:zoom(T,t,.5),enR&&l==='B'?VERT:'#e8590c',enR&&l!=='B'?pale:1); });
       if(!enR){ if(T>=tDevQ1) rondNombreE(c,'?',385,500,42,{z:zoom(T,tDevQ1,.5),coul:ORANGE}); tab.maj(); return; }
       /* la réponse : 3 côtés (comptés) → un triangle ; l'équerre dans le coin, le code → un angle droit */
-      ligneOk(c,T,tCotes1,'3 côtés',338,415,true,'#d9480f',32,42,42);
-      if(T>=tTri1&&T<tAvec1) etiquetteME(c,'un triangle',377,490,32,{z:zoom(T,tTri1,.45),coul:'#495057'});
+      ligneOk(c,T,tCotes1,'3 côtés',360,415,true,'#d9480f',32,42,42);
+      if(T>=tTri1&&T<tAvec1) etiquetteME(c,'un triangle',399,490,32,{z:zoom(T,tTri1,.45),coul:'#495057'});
       const S=Q1B[0];
       if(T>=tAngle1){ const al=T<tRect1?1:1-.6*entreE(T,tRect1,tRect1+.4); equerreFA(c,S[0],S[1],{a:90,sens:-1,L1:205,L2:225,z:zoom(T,tAngle1,.4),lueurCoin:T<tRect1?1:0,alpha:al}); }
       if(T>=tDroit1) codeFA(c,S,Q1B[1],Q1B[2],{t:38,lw:6,u:entreE(T,tDroit1,tDroit1+.4),lueur:T<tRect1?1:0});
       if(T>=tAngle1) lettre(c,'B',L1P.B,1,VERT);  /* la lettre B reste lisible par-dessus l'équerre */
-      ligneOk(c,T,tDroit1,'un angle droit',344,490,true,ROSE,28,38,34);
-      if(T>=tRect1) etiq2(c,['le triangle','rectangle'],377,585,32,{z:zoom(T,tRect1,.45),coul:VERT});
+      ligneOk(c,T,tDroit1,'un angle droit',366,490,true,ROSE,28,38,34);
+      if(T>=tRect1) etiq2(c,['le triangle','rectangle'],399,585,32,{z:zoom(T,tRect1,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=ca){ /* les figures cachées : un carré coupé en 4 petits carrés ; 4 petits + le grand = 5 */
