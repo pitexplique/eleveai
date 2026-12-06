@@ -2168,3 +2168,118 @@ on corrige **l'écran** (il suit la voix : « ou sur YouTube » à la place de
 **quatre** séries et l'entonnoir : la production **signale et ne touche pas**.
 ⛔ **Aucun HD des 6 paysages avant la réponse** : l'écran de fin est sur les douze, et
 le corriger après coûterait les 6 rendus entiers.
+
+---
+
+# 19. LOT D — `e4` À 0 FRANC, ET LE DÉFAUT QU'AUCUNE DES 18 FAMILLES NE VOYAIT (06/12, 15 h)
+
+## 19.1 ⭐⭐⭐ LA COURBE TRAVERSAIT L'ÉTIQUETTE, ET L'INSTRUMENT DISAIT « OK »
+
+Sur `e4 01-situation`, la légende « temps (min) » était posée à la hauteur 66, et
+t(d) = 120/d y passe en **d = 120/66 = 1,818** : le tracé coupait « (min) » en deux, et
+le premier point (2 ; 60) se posait juste dessous.
+
+⛔⛔ **Aucune des 18 familles ne pouvait le voir.** `_g_etiq` ne compare qu'aux
+**textes**, jamais aux **tracés** — donc `dry-limites.sh` rendait `e4` « OK » avant
+comme après. **La seule porte était l'image.** C'est la classe de défaut la plus
+coûteuse de la série : rien ne la signale, et elle ne se trouve qu'en regardant.
+
+⭐ Remède (`lim_point.py:259`) : `mnt.next_to(G.ax.c2p(0, 72), UP, buff=0.12)` — la
+légende monte **au-dessus du repère**, où le tracé ne va pas (`trace=(1.75, 6.2)`, et
+t(1,75) = 68,571 < 72). ⭐⭐ **Et elle y devient surveillée** : là-haut elle ne peut plus
+croiser qu'un texte, et un texte a ses gardes. Le remède ne contourne pas l'angle mort,
+il sort l'objet de l'angle mort.
+
+## 19.2 ⭐⭐⭐ ET LA CAUSE ÉTAIT DÉJÀ ÉCRITE DANS LA DOCSTRING DE `cuve()`
+
+> « `_g_etiq` ne compare qu'aux textes, jamais aux tracés (§ 5.1 du socle) »
+
+La note existait, à trois lignes du code fautif, et **la faute a été commise quand
+même**. ⛔⛔ **Une note qui nomme un manque n'empêche pas la faute** — deuxième fois
+dans la même journée (voir aussi § 18.2, où l'ancre tenait et montrait l'autre texte).
+
+⛔ **Donc on n'y répond pas par une troisième note.** La réparation durable est la
+règle de placement : ⛔ **ne jamais poser une légende dans la zone qu'un tracé peut
+atteindre** — ce qui se vérifie, puisque la zone d'un tracé se calcule.
+
+## 19.3 L'ÉTAT, RECOMPTÉ PAR LE CHEF
+
+| | avant lot D | après |
+|---|---|---|
+| défauts francs | 6 | **6** (inchangé : les 3 restants sont `e1`, `s5`, `s6`) |
+| lignes à lire | 69 | **67** |
+| `RAPETISSE` | 37 dont 12 | **35 dont 10** |
+| `e4` | 8 dont 4 | **6 dont 2** · **0 franc** |
+
+`e1` 2(0) · `e2` 1(0) · `e3` 1(1) · `e4` 6(2) · `e5` 9(1) · `e6` 5(4) · `s1` 2(1) ·
+`s2` 1(0) · `s3` 2(0) · `s4` 4(1) · `s5` 1(0) · `s6` 1(0). Journal d'`e4` : **14:23:11**.
+
+## 19.4 ⭐⭐ LES `AUDIT-AVANCE` D'`e4` : UN NOMBRE ÉCRIT DEUX FOIS, PAS DEUX CHOSES
+
+Lu dans le journal :
+
+```
+AUDIT-AVANCE 04-question « 2 » (La limite de 1/(x − 2)²)     0.78 s
+AUDIT-AVANCE 04-question « 2 » (quand x tend vers 2 vaut :)  0.78 s
+AUDIT-AVANCE 07-question « 1 » (La limite de 3/(x − 1))      0.59 s
+AUDIT-AVANCE 07-question « 1 » (quand x tend vers 1⁻ vaut :) 0.59 s
+```
+
+`canvas_proportion.py` compte **un NOMBRE par texte**, pas un texte : c'est le même
+nombre, écrit aux **deux lignes du même énoncé**. ⭐ Rien à faire — une demi-seconde
+d'avance sur un énoncé que la voix lit. Et ça explique l'absence de paire chez `e2` :
+son second vers d'énoncé ne porte aucun chiffre.
+
+⚠️ **Correction d'une version antérieure, qui disait « l'énoncé et sa ligne de
+réponse ».** Elle était fausse, et elle avait été **recopiée dans l'ordre du chef**
+avant d'être corrigée : une faute d'analyse remonte dans la consigne qui s'appuie
+dessus. ⛔ Le plus gros `AUDIT-AVANCE` de la série n'est pas là : c'est
+`e2 09b-correction « 0 » à 22,10 s`. Noté, non touché.
+
+## 19.5 ⭐⭐⭐ LES DEUX ÉNONCÉS : TROIS LEVIERS, ET LE TROISIÈME EST UNE LIGNE DE PLUS
+
+`04-question` 0,76 et `07-question` 0,73 — l'énoncé y est le **plus petit texte de sa
+colonne** alors que les cartes sont grandes, et « Mets pause, et choisis ! » passe à la
+ligne, ce qu'il ne fait sur aucun autre épisode.
+
+**Deux leviers écartés, et bien écartés :**
+- ⛔ **Élargir la colonne.** `xm = min(cartes.left) − 0.25` — vérifié identique dans
+  `lim_point.py:174`, `lim_asymptote.py:158`, `lim_defi.py:127`. Passer la question de
+  4,1 à 6,0 et de `xl` 2,2 à 0,6 ferait tomber la bande du milieu de 4,26 à 2,70,
+  **−37 %** : on déplacerait le rapetisse de la question vers la correction, dont la
+  bande porte déjà deux notes de deux lignes.
+- ⛔ **Baisser la police.** 28 × 0,834 = 23,35 contre 32 × 0,730 = 23,36 : **la taille
+  rendue est la même.** Ce n'est pas une mesure, c'est **forcé par le mécanisme** — la
+  réduction est bornée par la largeur disponible, donc `police × facteur` est constant.
+  ⭐ « C'est la réduction qui décide, pas la police. »
+
+**⭐⭐ Le troisième levier, que personne n'avait nommé : une TROISIÈME ligne.**
+
+```python
+Q07 = (["La limite de 3/(x − 1)", "quand x tend vers 1⁻ vaut :"], …)   # 2 lignes
+      → ["La limite de 3/(x − 1)", "quand x tend vers 1⁻", "vaut :"]   # 3 lignes
+```
+
+La seconde ligne est la plus longue et c'est elle qui fixe la réduction : la couper
+fait tomber la plus longue de 27 à 23 caractères. **Aucun mot retiré, ni le texte ni la
+voix touchés.**
+
+⭐⭐ **Et c'est le geste réussi QUATRE fois le même jour** — `e3 08-rediger`, `e2 Q04`,
+`e2 Q07`, `e4 06-piege` — qui n'a pas été essayé la cinquième. La raison probable :
+l'énoncé étant **déjà** sur deux lignes, « couper en deux » paraissait fait.
+⛔ **Le geste n'est pas « couper en deux », c'est « couper en PLUS de lignes ».**
+
+⚠️ Il se mesure : une ligne de plus rend la tête plus haute, donc `BAS` et
+`RECOUVREMENT` se remesurent et les deux écrans se relisent **à l'image**.
+⭐ Et seul **`07-question` (0,73) est sous le seuil** ; `04-question` (0,76) est
+au-dessus, donc hors du jeu d'action.
+
+## 19.6 CE QUI RESTE SOUS 0,75 SUR `e4` APRÈS LE LOT D
+
+`07-question` **0,73** (le § 19.5) et `10-finale` **0,70** — ce dernier est le
+`page_finale` commun, et c'est **le pire des trois mesurés** : 0,70 sur `e4` contre 0,73
+sur `e3` et 0,75 sur `e2`, texte « 5 points à la MÊME échelle ». Il est déjà dans le
+geste du § 15.6 point 6.
+
+⭐ Si la troisième ligne passe, `e4` tombe à **une** alarme sous le seuil, et elle est
+dans un geste prévu.
