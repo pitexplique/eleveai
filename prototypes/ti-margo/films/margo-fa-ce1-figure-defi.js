@@ -47,7 +47,7 @@ FILMS['figure-defi']=function(outils){
   const m0=(w,n=1)=>mot('00-accroche',w,n), tDevinette0=m0('devinette'), tJe0=m0('Je'), tCote0=m0('côté'), tNi0=m0('ni',2), tSommet0=m0('sommet'), tOn0=m0('On'), tCompas0=m0('compas');
   const mq=(w,n=1)=>mot('01-question',w,n), tQuiQ=mq('Qui'), tAQ=mq('A'), tBQ=mq('B'), tCQ=mq('C');
   const mr=(w,n=1)=>mot('01b-reponse',w,n), tC=mr('C'), tPasR=mr('Pas'), tCoteR=mr('côté'), tPas2R=mr('pas',2), tSommetR=mr('sommet'), tCompasR=mr('compas'), tCercleR=mr('cercle');
-  const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tTriangleC=mc('triangle'), tTraitC=mc('trait'), tCombienC=mc('Combien'), tGrandC=mc('grand'), tDis=mc('Dis-le');
+  const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tTriangleC=mc('triangle'), tTraitC=mc('trait'), tCombienC=mc('Combien'), tGrandC=mc('grand'), tDis=mc('Dis-le'), tReponds=mc('réponds');
   const finTitre=tJe0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', ROUGE='#c92a2a', VERT='#2b8a3e';
   /* les trois figures de la question : A le carré, B le triangle, C le cercle (lettres en dessous) */
@@ -62,9 +62,13 @@ FILMS['figure-defi']=function(outils){
       if(T>=tTraitC){ const v=entreE(T,tTraitC,tTraitC+.6); c.save(); c.strokeStyle='#c2255c'; c.lineWidth=10; c.lineCap='round';
         c.beginPath(); c.moveTo(...P[2]); c.lineTo(P[2][0]+(Hb[0]-P[2][0])*v,P[2][1]+(Hb[1]-P[2][1])*v); c.stroke(); c.restore();
         if(T<tCombienC) etiquetteME(c,'un trait',380,300,46,{z:zoom(T,tTraitC,.45),coul:ROSE}); }
-      if(T>=tCombienC) rondNombreE(c,'?',880,250,70,{z:zoom(T,tCombienC,.5),coul:ORANGE});
+      if(T>=tCombienC) rondNombreE(c,'?',880,330,70,{z:zoom(T,tCombienC,.5),coul:ORANGE});
       if(T>=tGrandC) etiquetteME(c,'avec le grand',560,664,46,{z:zoom(T,tGrandC,.45),coul:'#2b8a3e'});
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,200,100,58,{z:zoom(T,tToiC,.45),coul:ROUGE});
+      if(T>=tToiC&&T<tCombienC) etiquetteME(c,`À toi${NBSP}!`,200,100,58,{z:zoom(T,tToiC,.45),coul:ROUGE});
+      if(T>=tCombienC){ const zq=zoom(T,tCombienC,.45); /* la question dite par la voix, écrite (2 lignes) */
+        etiquetteME(c,'Combien de',225,98,50,{z:zq,coul:ROUGE}); etiquetteME(c,`triangles${NBSP}?`,225,180,50,{z:zq,coul:ROUGE}); }
+      if(T>=tReponds){ const zr=zoom(T,tReponds,.45); /* « réponds en commentaire » */
+        etiquetteME(c,'Réponds en',850,82,40,{z:zr,coul:BLEU}); etiquetteME(c,`commentaire${NBSP}!`,850,144,40,{z:zr,coul:BLEU}); }
       tab.maj(); return; }
 
     if(T>=q){ /* les trois figures ; à la réponse : le carré et le triangle pâlissent, le compas retrace le cercle */
