@@ -10,6 +10,8 @@
 // apparaître les chips en dessous » → UNE ligne dès 1024 px (largeur au texte, flex-auto),
 // le bandeau perd une rangée et les tuiles remontent. Téléphone : rangées inchangées.
 // (« enlève STMG et adulte », puis aussitôt « garde STMG et adulte » : les 15 restent.)
+// 06/12, Frédéric : « enlève le chip adulte sur la page accueil » → 14 classes, CP → STMG.
+// Le coach garde sa classe « adulte » (/coach-ia/maths?classe=adulte), seul le chip part.
 // ⛔ 25/11 : envoyer au coach maths avec la classe choisie, jamais au tuteur directement.
 
 import Link from "next/link";
@@ -29,7 +31,6 @@ export const CLASSES_COACH: { slug: string; label: string }[] = [
   { slug: "premiere-spe", label: "1re spé" },
   { slug: "terminale-spe", label: "Tle spé" },
   { slug: "stmg", label: "STMG" },
-  { slug: "adulte", label: "Adultes" },
 ];
 
 // `from=accueil` : le coach cache alors sa colonne de classes sur ordinateur (26/11).
