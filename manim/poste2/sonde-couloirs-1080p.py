@@ -1,6 +1,6 @@
-# manim/poste2/sonde-e5-couloir-1080p.py
+# manim/poste2/sonde-couloirs-1080p.py
 #
-# L'ECRAN `02-idee` D'`e5`, RENDU AU FORMAT DE LIVRAISON (1920x1080), EN UNE IMAGE.
+# LES ECRANS A COULOIR, RENDUS AU FORMAT DE LIVRAISON (1920x1080), EN UNE IMAGE.
 #
 # ⛔⛔ POURQUOI ELLE EXISTE. J'ai ecrit « a l'image, la bande ambre n'est pas visible
 # du tout » -- mesure prise sur un `-ql` 480p, ou la bande fait 11,1 px. La LIVRAISON
@@ -33,6 +33,8 @@ sys.path.insert(0, str(RACINE))
 sys.path.insert(0, str(RACINE / "scripts" / "terminale"))
 
 from lim_asymptote import LimAsymptote  # noqa: E402
+from lim_reference import LimReference  # noqa: E402
+from lim_infini import LimInfini  # noqa: E402
 
 
 class SondeCouloirE5(LimAsymptote):
@@ -41,3 +43,17 @@ class SondeCouloirE5(LimAsymptote):
 
     def construct(self):
         self.idee()
+
+
+class SondeCouloirE1(LimReference):
+    """`02-idee` d'e1 : bande y = 0 ± 0,15, la plus haute de la serie."""
+
+    def construct(self):
+        self.idee()
+
+
+class SondeCouloirE3(LimInfini):
+    """`05-appliquer` d'e3 : bande y = 0 ± 0,60, avec un marcheur qui va jusqu'a 20."""
+
+    def construct(self):
+        self.appliquer()

@@ -1369,7 +1369,26 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
                       f"n'y entre.", flush=True)
         p = [G.ax.c2p(x0, L - demi), G.ax.c2p(G.xr[1], L - demi),
              G.ax.c2p(G.xr[1], L + demi), G.ax.c2p(x0, L + demi)]
-        bande = Polygon(*p, stroke_width=0, fill_color=color, fill_opacity=0.16)
+        # ⛔⛔ LE CONTOUR, ET IL A ETE PAYE PAR UNE MESURE DE PIXELS (06/12/2026).
+        # La bande etait a `stroke_width=0, fill_opacity=0.16`, et personne ne l'avait
+        # jamais mesuree : sur fond noir, ORANGE_RETENUE a 0,16 rend RGB(39, 18, 3),
+        # soit un contraste de **1,17:1**. Le plancher d'un element graphique non
+        # textuel est 3:1, et le pointillé juste a cote est a 7,49:1 -- la bande etait
+        # SIX FOIS moins contrastee que le trait qu'elle entoure.
+        # ⭐⭐ ET DEUX EXPLICATIONS FAUSSES ONT PRECEDE LA MESURE : « elle est trop
+        # fine » (11 px) et « c'est le brouillon 480p » (25 px en 1080p). Les deux
+        # etaient des CAUSES inventees pour une OBSERVATION juste. Ni l'epaisseur ni
+        # le format n'etaient la variable : c'etait l'OPACITE, identique aux deux
+        # formats. ⛔ On lit le pixel AVANT d'expliquer.
+        # ⛔ Monter le remplissage ne marche pas : il faut 0,60 pour atteindre 3:1
+        # (0,25 -> 1,38 · 0,35 -> 1,71 · 0,50 -> 2,47 · 0,60 -> 3,13), et a 0,60 la
+        # bande concurrence la courbe et avale son propre pointillé.
+        # ⭐ Une region se lit par ses BORDS : deux aretes a pleine opacite donnent
+        # 7,49:1 la ou il faut, et le remplissage peut rester discret. Le bord GAUCHE
+        # du polygone marque en plus l'abscisse `depuis`, c'est-a-dire « a partir d'un
+        # certain moment » -- ce que la bande pleine ne disait pas.
+        bande = Polygon(*p, stroke_width=2, stroke_color=color,
+                        fill_color=color, fill_opacity=0.16)
         droite = DashedLine(G.ax.c2p(G.xr[0], L), G.ax.c2p(G.xr[1], L),
                             color=color, stroke_width=3)
         g = VGroup(bande, droite)
