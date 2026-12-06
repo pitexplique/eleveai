@@ -1204,7 +1204,7 @@ une bouillie.
 | | |
 |---|---|
 | francs instrumentés | **6** `COULOIR-VIDE`, les mêmes qu'au § 12.1 |
-| alarmes à lire | **44** `RAPETISSE` + **29** `AUDIT-AVANCE` |
+| alarmes à lire | **44** `RAPETISSE` + **30** `AUDIT-AVANCE` |
 | les familles muettes | 0 BORD · 0 RECOUVREMENT · 0 HORS-CADRE · 0 AMBIGU · 0 BAS · 0 EFFACEMENT-VIDE |
 | planches | 11/12 à jour · `s4` périmée — **attendu** : son panneau est un COMMENTAIRE, aucune image n'a bougé |
 | HD | **0 sur 8**, verrou libre et intact |
