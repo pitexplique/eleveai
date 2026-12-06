@@ -2994,3 +2994,48 @@ faut pas confondre :
   de l'outil au lieu de lire ce qu'il fait.** « Dry run » sonnait comme « rendu », donc
   comme un conflit de `media_dir`. Un interdit se pose sur un comportement mesuré, pas
   sur un nom.
+
+## 26.8 ⭐⭐ LE DERNIER MAILLON : LA PLANCHE EST TIRÉE DU `-ql`, ET CE N'EST PAS LUI QU'ON ENVOIE
+
+Geste du 06/12 à garder **pour toutes les séries**, demandé par le chef d'orchestre. La chaîne
+de la maison prouvait **source → journal → planche**. Elle ne prouve rien sur le fichier qui
+part : entre le `-ql` et le HD il y a un rendu entier, donc tout ce qui est vrai du brouillon
+est une PRÉSOMPTION sur le livré — et c'est le livré que l'élève regarde.
+
+Les quatre mesures à prendre sur le MP4 lui-même, les huit de cette série les ont passées :
+
+| contrôle | sur les 8 HD |
+|---|---|
+| durée du conteneur **et des deux pistes** séparément (`ffprobe`) | audio terminé **1,66 à 2,07 s avant** la vidéo — aucune queue sonore ne déborde |
+| MP4 **postérieur à tous ses socles** | oui : socles 16:42:38, plus ancien HD `e1` 17:03:56 |
+| **format** — ⛔ un 9:16 exige `-r 1080,1920` même en `-s` | 6 × 1920×1080, 2 × 1080×1920 |
+| **regarder la dernière image** (ou l'écran modifié) | `e1` et `s1` : écran de fin juste, rien de coupé |
+
+Durées livrées : e1 644,37 · e2 645,58 · e3 637,03 · e4 758,58 · e5 698,03 · e6 717,18 ·
+**s1 117,03** · **s2 116,30**. Total 4 334,1 s (72,2 min), 234 Mo.
+
+## 26.9 ⛔⛔ DEUX SEUILS QUI PORTENT LE MÊME NOM NE SONT PAS LE MÊME SEUIL
+
+La porte à **116,0 s est RETIRÉE** (le chef, commit `2e8072cf2`, § 17.7 de sa note). Dans un
+seul compte rendu il rappelait cette porte **et** livrait deux shorts au-dessus (117,03 et
+116,30) sans la trancher : laissée tomber **par omission**. ⭐ C'est « relire son ordre contre
+lui-même », et ça vaut aussi pour un compte rendu.
+
+⭐⭐ **Et la vraie raison du retrait n'est pas que l'estimation était large** — un seuil large ne
+coûte rien. C'est qu'**une marge de prédiction protège une décision prise AVANT la mesure**, et
+que la chaîne mesure désormais le fichier livré. Deux choses distinctes portaient un seul nom :
+
+- **BARRIÈRE DE LIVRAISON : 118,0 s au `ffprobe` sur le MP4 qui part.** La seule qui décide.
+  s1 **+0,97 s** · s2 +1,70 s : les deux passent.
+- **CIBLE D'ÉCRITURE : 117,0 s prédite** par `voix + 9,85` (au lieu de 116,0) — dix fois la
+  dérive mesurée : assez pour ne pas rendre en vain, pas assez pour manger du contenu.
+
+⚠️ **La marge de s1 est MINCE, 0,97 s, et on l'écrit plutôt que de la taire.** Elle tient parce
+qu'aucun maillon ne ré-encode après nous. ⛔ Si la mise en ligne ré-encode un jour, ce chiffre
+redevient un risque.
+
+⚠️ Et « mesure sur le rendu réel : 116,93 s » désignait le `-ql` : réel, mais pas livré. **Une
+durée se donne avec son FORMAT, comme un démarrage avec son MODE.** La dérive `-ql` → HD vaut
+0,05 à 0,08 % de la durée, constante sur 8 paires — 0,10 s sur un short de 117 s, 0,32 à 0,59 s
+sur un paysage de 637 à 758 s. ⛔ Le seuil de 2 s de `controler-hd-limites.py` n'est pas
+resserré pour autant : huit paires ne font pas un étalon, et un seuil large ne coûte rien.
