@@ -92,13 +92,13 @@ class PrimitiveCalculerTerminale(LyceeBase):
 
     # ── 01 ─────────────────────────────────────────────────────────────────
     def repere_vitesse(self):
-        g = Graphe((0, 10.9), (0, 1.8), (-5.8, -2.55), (1.2, 2.7))
+        g = Graphe((0, 10.9), (0, 1.8), (-5.8, -2.35), (1.2, 2.7))
         ax = g.axes(sw=3, color=ENCRE)
         grad = VGroup(*[g.graduation(x, str(x), fs=22, color=GRIS_L) for x in (5, 10)])
         for y, lab in ((0.5, "0,5"), (1, "1"), (1.5, "1,5")):
             tr = Line(g.G(0, y) + LEFT * 0.08, g.G(0, y) + RIGHT * 0.08, stroke_width=2, color=GRIS_L)
             grad.add(tr, Text(lab, font_size=22, color=GRIS_L).next_to(tr, LEFT, buff=0.08))
-        noms = VGroup(Text("temps t (en secondes)", font_size=20, color=GRIS_L).next_to(g.G(10.9, 0), DOWN, buff=0.42).align_to(g.G(10.9, 0), RIGHT),
+        noms = VGroup(Text("temps t (en secondes)", font_size=20, color=GRIS_L).next_to(g.G(10.9, 0), DOWN, buff=0.6).align_to(g.G(10.9, 0), RIGHT),
                       Text("vitesse (en m par s)", font_size=20, color=GRIS_L).next_to(g.G(0, 1.8), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT))
         return g, self.sans_audit(VGroup(ax, grad, noms))
 
@@ -225,14 +225,14 @@ class PrimitiveCalculerTerminale(LyceeBase):
         self.attendre_voix(marge=0.8)
 
     # ── 06 ─────────────────────────────────────────────────────────────────
-    def repere_hauteur(self, bg=(-5.8, -2.55), hd=(1.2, 2.7)):
+    def repere_hauteur(self, bg=(-5.8, -2.35), hd=(1.2, 2.7)):
         g = Graphe((0, 10.9), (0, 14.5), bg, hd)
         ax = g.axes(sw=3, color=ENCRE)
         grad = VGroup(*[g.graduation(x, str(x), fs=22, color=GRIS_L) for x in (5, 10)])
         for y in (5, 10):
             tr = Line(g.G(0, y) + LEFT * 0.08, g.G(0, y) + RIGHT * 0.08, stroke_width=2, color=GRIS_L)
             grad.add(tr, Text(str(y), font_size=22, color=GRIS_L).next_to(tr, LEFT, buff=0.08))
-        noms = VGroup(Text("temps t (en secondes)", font_size=20, color=GRIS_L).next_to(g.G(10.9, 0), DOWN, buff=0.42).align_to(g.G(10.9, 0), RIGHT),
+        noms = VGroup(Text("temps t (en secondes)", font_size=20, color=GRIS_L).next_to(g.G(10.9, 0), DOWN, buff=0.6).align_to(g.G(10.9, 0), RIGHT),
                       Text("hauteur (en m)", font_size=20, color=GRIS_L).next_to(g.G(0, 14.5), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT))
         return g, self.sans_audit(VGroup(ax, grad, noms))
 

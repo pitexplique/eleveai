@@ -85,11 +85,11 @@ class IntegraleCalculerTerminale(LyceeBase):
 
     # ── 00 ─────────────────────────────────────────────────────────────────
     def fig_garde(self):
-        g = toit_solaire(0.45).shift(P(-6.2, -1.15))
+        g = toit_solaire(0.7).shift(P(-6.1, -1.3))
         self.play(FadeIn(g, shift=UP * 0.1), run_time=0.5)
 
     # ── 01 ─────────────────────────────────────────────────────────────────
-    def repere_puissance(self, bg=(-5.8, -2.55), hd=(1.2, 2.7), fs=22, noms=True):
+    def repere_puissance(self, bg=(-5.8, -2.35), hd=(1.2, 2.7), fs=22, noms=True):
         g = Graphe((0, 13.2), (0, 10.6), bg, hd)
         ax = g.axes(sw=3, color=ENCRE)
         grad = VGroup(*[g.graduation(x, str(x), fs=fs, color=GRIS_L) for x in (6, 12)])
@@ -98,7 +98,7 @@ class IntegraleCalculerTerminale(LyceeBase):
             grad.add(tr, Text(str(y), font_size=fs, color=GRIS_L).next_to(tr, LEFT, buff=0.08))
         deco = VGroup(ax, grad)
         if noms:
-            deco.add(Text("temps t (en heures)", font_size=20, color=GRIS_L).next_to(g.G(13.2, 0), DOWN, buff=0.42).align_to(g.G(13.2, 0), RIGHT),
+            deco.add(Text("temps t (en heures)", font_size=20, color=GRIS_L).next_to(g.G(13.2, 0), DOWN, buff=0.6).align_to(g.G(13.2, 0), RIGHT),
                      Text("puissance (en kW)", font_size=20, color=GRIS_L).next_to(g.G(0, 10.6), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT))
         return g, self.sans_audit(deco)
 
@@ -190,7 +190,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         self.montrer(("Une primitive de 2 x", t2), ("x au carré. Entre", m2, "pop"))
         l3 = self.gauche(self.F(r"\Big[x^2\Big]_1^3", "=3^2", "-1^2", fs=50), -0.95, x)
         self.montrer(("Entre crochets", l3[0]), ("3 au carré", l3[1]), ("1 au carré", l3[2]))
-        l4 = self.F("=9", "-1", r"\ =8", fs=50)
+        l4 = self.F("=9", "-1", r"\ \ =8", fs=50)
         l4.move_to(P(0, -2.2)).shift(RIGHT * (l3[1].get_left()[0] - l4[0].get_left()[0]))
         l4[2].set_color(VERT_L)
         self.montrer(("9 moins", l4[0]), ("1. L'intégrale", l4[1]), ("vaut 8", l4[2], "pop"))
@@ -202,7 +202,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         self.nouvel_ecran("05-lina")
         self.titre_ecran("L'énergie du toit", "Revenons", fs=40)
         x = -6.0
-        g, deco = self.repere_puissance((2.7, -1.5), (6.3, 1.5), fs=20, noms=False)
+        g, deco = self.repere_puissance((2.7, -0.75), (6.3, 1.95), fs=20, noms=False)
         c, a = g.courbe(p, 0, 12, ENCRE, 4), self.aire(g, 0, 12)
         self.play(FadeIn(deco), FadeIn(a), Create(c), run_time=0.6)
         l0 = self.gauche(self.F("P(t)=", r"3\,t", r"-0{,}25\,t^2", fs=40), 1.75, x)
@@ -213,7 +213,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         l2 = self.gauche(self.F("F(12)=", r"1{,}5\times", "144", "-", r"\frac{1728}{12}", fs=40), -0.55, x)
         n2, d2 = frac_parts(l2[4])
         self.montrer(("En 12", l2[0]), ("1,5 fois", l2[1]), ("144, moins", l2[2]), ("1728 sur", VGroup(l2[3], n2)), ("sur 12. Soit", d2))
-        l3 = self.F("=216", "-144", "=72", fs=40)
+        l3 = self.F("=216", "-144", r"\ \ =72", fs=40)
         l3.move_to(P(0, -1.6)).shift(RIGHT * (l2[0].get_right()[0] - 0.42 - l3[0].get_left()[0]))
         l3[2].set_color(VERT_L)
         self.montrer(("Soit 216", l3[0]), ("144 : 72", l3[1]), ("72. En", l3[2], "pop"))
@@ -237,27 +237,27 @@ class IntegraleCalculerTerminale(LyceeBase):
         d = g.droite(2, 2, 0, 0.5, 3.5, ENCRE, 5)
         dessous = Polygon(g.G(1, 0), g.G(2, 0), g.G(1, -2), fill_color=EAU, fill_opacity=0.35, stroke_width=0)
         dessus = Polygon(g.G(2, 0), g.G(3, 0), g.G(3, 2), fill_color=ACCENT, fill_opacity=0.35, stroke_width=0)
-        l1 = self.gauche(self.F(r"\int_1^3", "(2x-4)", r"\,\mathrm{d}x", fs=46), 1.75, x)
+        l1 = self.gauche(self.F(r"\int_1^3", "(2x-4)", r"\,\mathrm{d}x", fs=46), 1.85, x)
         s, b1, b3 = bornes(l1[0])
         self.au_mot("Calculons")
         self.play(Create(deco[0]), FadeIn(deco[1:]), run_time=0.4)
         self.montrer(("l'intégrale de 1", s, "ecrit"), ("1 à 3", b1, "pop"), ("3 de 2", b3, "pop"), ("2 x moins 4", VGroup(l1[1], l1[2], d)))
-        l2 = self.gauche(self.F(r"=\Big[", "x^2", "-4x", r"\Big]_1^3", fs=46), 0.4, x)
+        l2 = self.gauche(self.F(r"=\Big[", "x^2", "-4x", r"\Big]_1^3", fs=46), 0.5, x)
         self.montrer(("Une primitive", VGroup(l2[0], l2[3])), ("x au carré moins", l2[1]), ("4 x. En", l2[2]))
-        l3 = self.gauche(self.F("=(9", "-12)", "-", "(1", "-4)", fs=46), -0.8, x)
+        l3 = self.gauche(self.F("=(9", "-12)", "-", "(1", "-4)", fs=46), -0.65, x)
         VGroup(l3[2], l3[3][0], l3[4][-1]).set_color(ACCENT_FONCE)
         self.montrer(("9 moins 12", l3[0]), ("12. En", l3[1]), ("1 moins 4", l3[3]), ("4. On", l3[4]))
         par = VGroup(l3[2], l3[3], l3[4])
         self.au_mot("On soustrait toute")
         self.play(FadeIn(l3[2], scale=1.6), run_time=0.3)
         self.margo_court(par.get_right() + UP * 0.75 + RIGHT * 0.75, run_time=1.0)      # ⭐ l'instant clé
-        l4 = self.gauche(self.F("=-3", "-", "(-3)", "=0", fs=46), -1.85, x)
+        l4 = self.gauche(self.F("=-3", "-", "(-3)", r"\ \ =0", fs=46), -1.65, x)
         VGroup(l4[1]).set_color(ACCENT_FONCE)
         l4[3].set_color(VERT_L)
         self.montrer(("moins 3, moins", l4[0]), (("moins 3", 2), VGroup(l4[1], l4[2])))
         self.montrer(("Résultat", l4[3], "pop"))
         self.encadrer(l4[3], VERT_L)
-        n1 = self.gauche(self.t("Sous l'axe, l'aire compte en négatif.", 30), -2.85, x)
+        n1 = self.gauche(self.t("Sous l'axe, l'aire compte en négatif.", 30), -2.65, x)
         self.au_mot("Sous l'axe")
         self.play(FadeIn(n1, shift=RIGHT * 0.15), FadeIn(dessous), run_time=0.4)
         self.margo_rentre(run_time=0.8)
@@ -370,7 +370,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         self.ecran_moyenne()
 
         # 09 : la valeur moyenne
-        q1, q2, q3, q4 = gras("Sur"), self.F(r"[0\,;", "4]", fs=40), gras("l'intégrale de f vaut"), self.F("20", fs=40)
+        q1, q2, q3, q4 = gras("Sur", 32), self.F(r"[0\,;", "4]", fs=36), gras("l'intégrale de f vaut", 32), self.F("20", fs=36)
         self.sur_ligne(q1, q2, buff=0.2)
         self.sur_ligne(q3, q4, buff=0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 0", "0 à 4"], [q1, q2[0], q2[1]])
@@ -381,7 +381,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         n20, d4 = frac_parts(c2[0])
         c3 = self.gauche(rouge("A : on multiplie au lieu de diviser."), -2.6)
         self.ecran_question(
-            "09", [ligne1, ligne1b, gras("Valeur moyenne de f ?")], [self.F("80", fs=36), self.F("5", fs=36), self.F("20", fs=36)], 1, [None, None, "La valeur moyenne"],
+            "09", [ligne1, ligne1b, gras("Valeur moyenne de f ?", 32)], [self.F("80", fs=36), self.F("5", fs=36), self.F("20", fs=36)], 1, [None, None, "La valeur moyenne"],
             self.fixes([("On divise", c1), ("20 divisé", n20), ("par 4", d4), ("cela fait 5", c2[1], "pop"), ("La réponse A", c3)]),
             figure=lambda: self.rappel(r"m=\frac{1}{b-a}\int_a^b f(x)\,\mathrm{d}x"), croix=[("La réponse A", 0)])
         self.ecran_appris([
