@@ -246,7 +246,18 @@ class LimPoint(EcransLim):
         sec = self.t("d : litres par minute", 24)
         sec.next_to(G.ax.c2p(4.0, -10), DOWN, buff=0.16)
         mnt = self.t("temps (min)", 24, BLEU_CALCUL)
-        mnt.next_to(G.ax.c2p(0, 66), RIGHT, buff=0.14)
+        # ⛔⛔ CORRIGE LE 06/12, ET AUCUN INSTRUMENT NE POUVAIT LE DIRE.
+        # A la hauteur 66 la COURBE passe en d = 120/66 = 1,818, c'est-a-dire
+        # EN PLEIN DANS l'etiquette : le trace coupait « (min) » en deux, et le
+        # premier point (2 ; 60) se posait juste dessous. ⭐ La raison est ecrite
+        # dans la docstring de `cuve()` elle-meme : « `_g_etiq` ne compare qu'aux
+        # textes, jamais aux traces ». Trouve A L'IMAGE, nulle part ailleurs.
+        # ⭐ Remede : la legende monte AU-DESSUS du repere, ou le trace ne va pas
+        #   (il demarre a d = 1,75, soit y = 68,6 < 72). Elle y devient en plus
+        #   SURVEILLEE : la-haut elle ne peut plus croiser qu'un TEXTE, et un
+        #   texte, lui, a ses gardes.
+        mnt.next_to(G.ax.c2p(0, 72), UP, buff=0.12)
+        mnt.shift(RIGHT * (mnt.width / 2 + 0.05))
         self.play(FadeIn(self.sans_audit(sec)), FadeIn(self.sans_audit(mnt)))
 
         self.au_mot("le temps de remplissage est 120 divisé par d")
@@ -620,13 +631,13 @@ class LimPoint(EcransLim):
         # change, deux lignes deviennent une, et pas un mot n'est perdu (règle 3
         # du § 3 : on allonge le temps, on ne raccourcit jamais le texte).
         self.au_fin("x au carré moins 4 vaut zéro en 2")
-        b2 = self.sous(self.t("numérateur et dénominateur → 0", 26, ROUGE_LIM),
+        b2 = self.sous(self.t("numérateur et\ndénominateur → 0", 26, ROUGE_LIM),
                        b1)
         self.lettres(b2)
         self.play(FadeIn(b2))
 
         self.au_fin("il faut travailler")
-        b3 = self.sous(self.t("0/0 : forme INDÉTERMINÉE", 30, ROUGE_LIM), b2,
+        b3 = self.sous(self.t("0/0 : forme\nINDÉTERMINÉE", 30, ROUGE_LIM), b2,
                        buff=0.28)
         self.lettres(b3)
         self.play(FadeIn(b3))
