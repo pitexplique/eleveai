@@ -349,7 +349,7 @@ class IntegraleAireTerminale(LyceeBase):
         self.ecran_integrale()
         self.ecran_question(
             "06", [gras("Une vitesse (en m par s)"), gras("en fonction du temps (en s)."), gras("L'aire sous la courbe est…")],
-            ["une accélération", "une distance", "une vitesse"], 1, ["une vitesse", "en fonction du temps", "L'aire sous"],
+            [self.t(s, 24) for s in ("une accélération", "une distance", "une vitesse")], 1, ["une vitesse", "en fonction du temps", "L'aire sous"],
             [("Des mètres par seconde", self.t("m par s  ×  s  =  m", 36)),
              ("L'aire sous la vitesse", Text("Aire sous la vitesse = distance parcourue", font_size=30, color=VERT_L, weight=BOLD))],
             figure=self.fig_q2)
