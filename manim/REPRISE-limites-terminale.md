@@ -1841,6 +1841,10 @@ Recompté sur les voix d'aujourd'hui (⚠️ post-renvoi : celles du § 12.2 son
 ⭐ **Nouveau périmètre HD : les 6 paysages.** ⛔ Aucun short en HD avant que sa coupe
 soit mesurée **deux fois** : voix ≤ 106,15 s **et** vidéo ≤ 118,0 s à l'`ffprobe`.
 
+⚠️ **`s1` a pourtant été rendu en HD à 13:56 le 06/12**, sur une parole de Frédéric
+reçue en première main dans la session de production. Il est **hors périmètre** et sera
+refait après sa coupe : voir **§ 16**, qui dit aussi pourquoi on le garde.
+
 **Et le `s3` « neuvième » n'existe plus comme geste.** Il demandait « 5,3 s » ; sur la
 vidéo c'est **15,0 s, soit 12 % du texte parlé**. Ce n'est plus une coupe, c'est une
 réécriture : ⏳ **elle revient à Frédéric**, elle ne se décide pas en production.
@@ -1909,3 +1913,97 @@ Confié à la productrice unique, rapport après **chaque** lot :
 ⭐ **Et le constat de la productrice vaut d'être gardé** : le correctif `BORD` du 02/12
 a **fabriqué** les deux `RECOUVREMENT`, sur les deux seuls titres à deux lignes de la
 série. Un correctif juste coûte à une autre mesure.
+
+---
+
+# 16. ⭐⭐⭐ LE PREMIER HD, ET LA VRAIE LOI DE L'ÉCART (06/12, 14 h, chef)
+
+## 16.1 LE FAIT : `s1` EST RENDU EN HD, ET IL EST HORS PÉRIMÈTRE
+
+Frédéric a écrit **« lance le hd »** directement dans la session de la productrice.
+Elle a lancé `s1` : parti 13:55:05, fini 13:56:33, `rc=0`, verrou pris et rendu
+proprement. Puis elle s'est arrêtée — ⛔ **pas par discipline, par absence de cible** :
+le périmètre du § 15 sort `s1` et `s2`, et `e1` `e2` `e3` `e4` ne sont pas corrigés.
+
+⭐ **Elle avait le droit de lancer** : elle a reçu sa parole en **première** main. La
+règle interdit la parole de **seconde** main, pas celle qu'on reçoit soi-même.
+
+**`manim/scripts/terminale/media-lim/videos/lim_reference_short/1920p60/s1-hd.mp4`**,
+7,15 Mo. ⛔ **Il ne s'efface pas.** Mesuré : la série a **0 entrée** dans
+`lib/videos/videos-r2.json` (les 20 clés contenant « lim » sont d'autres séries), et
+`media-lim/` est **hors dépôt**. Rien ne peut le servir. Il reste comme **étalon de
+chaîne des 6 paysages**, et il sera refait après la coupe du § 15.2.
+
+## 16.2 ⭐⭐ LA LOI N'EST PAS « + 9,85 s » : C'EST `écrans × pause du socle`
+
+Décomposition de quatre rendus (`ffprobe`, piste audio comprise) :
+
+| rendu | vidéo | audio | voix | silences | queue | écart | écrans | /écran |
+|---|---|---|---|---|---|---|---|---|
+| `e6` défi | 716,80 | 714,75 | 683,78 | 30,97 | 2,05 | 33,02 | 15 | **2,201** |
+| `s1` réf `-ql` | 118,93 | 117,33 | 109,08 | 8,25 | 1,60 | 9,85 | 6 | **1,642** |
+| `s2` opé `-ql` | 119,27 | 117,61 | 109,44 | 8,17 | 1,66 | 9,83 | 6 | **1,638** |
+| `s1` réf **HD** | 119,03 | 117,38 | 109,08 | 8,30 | 1,66 | **9,95** | 6 | **1,659** |
+
+⭐⭐ **La pause inter-écran est une constante du SOCLE** : ~1,65 s chez
+`lim_ecrans_short.py`, ~2,21 s chez `lim_ecrans.py`. Et **la queue vaut exactement une
+pause**. D'où :
+
+> **écart = nombre d'écrans × pause du socle** — 6 × 1,65 = 9,90 ✓ · 15 × 2,21 = 33,15 ✓
+
+⛔⛔ **Donc le « + 9,85 s » ne se transporte à aucun paysage**, et il tomberait avec le
+moindre short qui changerait de nombre d'écrans. Il vaut pour la population où il a été
+mesuré : les six shorts à six écrans.
+
+⚠️ **Et l'échantillon qui l'a produit confondait deux facteurs** : les six shorts ont
+tous SIX écrans, donc on ne pouvait pas y distinguer « 6 écrans » de « socle short ».
+C'est `e6` qui les sépare, et il tranche contre le nombre d'écrans seul : **1,642 s par
+écran chez le short contre 2,201 chez le paysage, 34 % d'écart.**
+
+⭐ Ça ne change **rien** au tableau du § 15.2 — les six shorts y sont tous à six
+écrans. Ça change ce qu'on a le droit d'en faire.
+
+## 16.3 ⚠️ L'ÉTALON EST UN ÉTALON DE `-ql` : LE HD AJOUTE 0,10 s
+
+Sur `s1`, le même objet : écart **9,85 en `-ql`**, **9,95 en HD**. ⛔ Donc un short
+mesuré à 118,0 s en `-ql` peut sortir à 118,1 en HD. **La marge de 2 s du § 15.2 n'est
+pas du confort, elle absorbe cet écart-là** — et la coupe se valide aux **deux** portes,
+la somme des `.wav` et l'`ffprobe` sur le rendu.
+
+## 16.4 ⛔ ET LE TEMPS MACHINE NE S'EXTRAPOLE PAS DEPUIS `s1`
+
+88 s de machine pour 119 s de vidéo, soit **0,74× le temps réel**. ⛔ Un paysage a 15
+écrans, des courbes et des points qui marchent : **le temps de rendu suit l'animation,
+pas la durée**. L'extrapoler serait refaire la faute même qu'on vient de corriger —
+sortir une mesure de la population où elle a été prise. Les 6 paysages se chronomètrent
+sur le premier.
+
+## 16.5 ⛔⛔ CINQ CONTRÔLES VERTS QUI N'EXISTENT QUE DANS UN MESSAGE
+
+Les cinq contrôles de `s1` (durée, résolution, piste aac, fraîcheur, bords) ont été
+annoncés verts. **Le fichier qui les porte n'existe pas.** `hd-s1-lim_reference_short.log`
+est le journal de **rendu** : « File ready at », 62 animations, 65 Ko, et une recherche
+de `controle|bord|fraich|rc=|OK|ECHEC` y rend **zéro occurrence**.
+
+Quatre des cinq ont été **remesurés par le chef** et tombent au centième (§ 16.2, et la
+fraîcheur : 13:56:33 postérieur au script 12:24:03, au socle 12:22:05, au json de voix
+12:04:00 et aux WAV 12:08:19). ⛔ Le « 0 bord », non.
+
+⭐⭐ **Un outil hors dépôt meurt avec sa session ; une mesure qui ne vit que dans un
+message meurt avec elle.** Le rapport des cinq contrôles du **premier** HD de la série
+est l'étalon de chaîne des six paysages : il s'écrit dans un fichier de
+`manim/poste2/`, ⛔ pas dans une conversation.
+
+## 16.6 ⛔⛔ ET UN `find` QUI NE TROUVE RIEN NE DIT PAS QUE RIEN N'EXISTE
+
+Pour vérifier ce HD, le chef a lancé
+`find manim/scripts/terminale -path '*1920p60*' -name 'lim_*.mp4'` → **zéro résultat**,
+et a failli répondre que le rendu n'existait pas. **Le symétrique exact de la faute
+reprochée sur `e6` une heure plus tôt** (§ 12.3 de `CHEF-06-12-ETAT-MESURE.md`).
+
+Le fichier s'appelle `s1-hd.mp4` : **le dossier porte la notion, le fichier porte le
+numéro** — convention déjà lue sur les chemins des `-ql`, donc connue.
+
+⛔⛔ Un zéro d'instrument ne dit pas « rien n'existe », il dit « mon motif n'a rien
+matché », **et il ne dit pas combien il a regardé**. ⭐ Un zéro se vérifie sur un cas
+qu'on sait présent, avant d'être rapporté.

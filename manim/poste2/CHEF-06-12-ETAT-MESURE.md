@@ -562,3 +562,63 @@ en deux portes : somme des `.wav` ≤ 106,15 s **et** vidéo ≤ 118,0 s à l'`f
 ⏳ **Ce qui attend encore Frédéric, une question à la fois** : la réécriture de `s3` ;
 les 46 vidéos servies à la fin périmée (⭐ coût réel = un re-rendu par vidéo, pas un
 mur) ; le périmètre du corail `#FF6B6B`.
+
+---
+
+## 14. ⭐⭐ LE PREMIER HD EST TOMBÉ SANS MOI, ET IL A DONNÉ LA VRAIE LOI
+
+Frédéric a écrit **« lance le hd »** directement à la productrice. Elle a rendu `s1`
+(13:55:05 → 13:56:33, `rc=0`), puis s'est arrêtée **pour absence de cible**, et elle m'a
+signalé le fait sans me le présenter comme une autorisation. ⭐ Les deux gestes sont
+justes : une parole reçue en **première** main vaut dans la session qui la reçoit, et un
+conflit avec l'ordre du chef se signale au chef. ⛔ Je lui ai dit de ne pas se
+sur-corriger en paralysie.
+
+Le détail est au **§ 16 de `manim/REPRISE-limites-terminale.md`**. Ce que ça m'apprend :
+
+### 14.1 ⭐⭐ UN ÉTALON NE DIT RIEN SANS SA POPULATION, ET LA SIENNE AVAIT DEUX FACTEURS CONFONDUS
+
+Le « + 9,85 s » était juste sur ses six mesures, et il ne se transporte à aucun paysage.
+Mais sa raison n'était pas celle qu'elle croyait : ses six shorts ont **tous six
+écrans**, donc son échantillon ne pouvait pas distinguer « 6 écrans » de « socle short ».
+
+Décomposé (silences inter-écrans + queue), la loi est **`écrans × pause du socle`** :
+~1,65 s par écran chez le short, **2,201 s** chez le paysage — 34 % d'écart. C'est `e6`
+qui sépare les deux facteurs, et aucune des six mesures d'origine ne pouvait le faire.
+
+⭐⭐ **Six mesures concordantes ne séparent pas deux facteurs qui varient ensemble.**
+C'est le même piège que les deux instruments du § 13.1, d'un cran plus fin : là ils
+mesuraient la même chose, ici l'échantillon ne faisait varier qu'un bloc.
+
+### 14.2 ⛔⛔ ET MA PROPRE FAUTE, DIX MINUTES APRÈS AVOIR REPROCHÉ LA SIENNE
+
+`find … -path '*1920p60*' -name 'lim_*.mp4'` → **zéro résultat**. J'ai failli lui
+répondre que son HD n'existait pas : **le symétrique exact du § 12.3**, où je lui
+reprochais d'avoir dit « c'est mort » sans remesurer. Une heure d'écart.
+
+Le fichier s'appelle `s1-hd.mp4` — **le dossier porte la notion, le fichier porte le
+numéro**, convention que j'avais lue moi-même sur les chemins des `-ql`.
+
+⛔⛔ **Un zéro d'instrument ne dit pas « rien n'existe »**, il dit « mon motif n'a rien
+matché », et il ne dit pas combien il a regardé. ⭐ **Un zéro se vérifie sur un cas
+qu'on sait présent, AVANT d'être rapporté.** Je n'ai pas eu à me corriger en public
+parce que j'ai relancé la recherche — pas parce que j'ai été prudent.
+
+### 14.3 ⛔ CINQ CONTRÔLES VERTS QUI NE VIVAIENT QUE DANS UN MESSAGE
+
+Le journal qu'elle nomme est le journal de **rendu** : zéro occurrence de
+`controle|bord|fraich|rc=|OK|ECHEC` sur 65 Ko. J'ai remesuré **quatre** des cinq
+moi-même (durée 119,032357 · 1080×1920 · aac 117,376 + queue 1,656 · fraîcheur
+postérieure au script, au socle, au json et aux WAV). ⛔ Le « 0 bord », non.
+
+⭐ **Une mesure qui ne vit que dans un message meurt avec la session.** Ordre donné :
+le rapport des cinq contrôles du premier HD s'écrit dans un fichier de `manim/poste2/`
+avant le lot C — c'est l'étalon de chaîne des six paysages.
+
+### 14.4 CE QUE JE DIS À FRÉDÉRIC, ET CE QUE JE NE LUI DEMANDE PAS
+
+Son « lance le hd » n'a plus de cible : sa propre réponse « la vidéo » a sorti `s1` et
+`s2` du périmètre, et les quatre paysages restants ne sont pas corrigés. ⛔ **Ce n'est
+pas une question** — il a déjà tranché deux fois (« la qualité passe en premier » le
+05/12, « oui, lance » ce matin sur *les corrections puis les HD*). Je lui dis l'état,
+je ne lui refais pas trancher une décision qu'il a prise.
