@@ -74,8 +74,8 @@ function fondFa8PE(c){ c.fillStyle='#c8894e'; c.fillRect(-170,-40,1396,800);
 function feuilleFa8PE(c,G,m=26){ const W=G.cols*G.s, H=G.rows*G.s; c.fillStyle='rgba(0,0,0,.2)'; c.fillRect(G.x-m+10,G.y-m+12,W+2*m,H+2*m);
   c.fillStyle='#fff'; c.fillRect(G.x-m,G.y-m,W+2*m,H+2*m); }
 /* La règle posée le long d'un trait (A → B), du côté « cote » (1 = à gauche du sens A → B, −1 = à droite) */
-function regleFa8PE(c,A,B,{cote=1,larg=52,alpha=1}={}){ if(alpha<=0) return; const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1, ux=(B[0]-A[0])/L, uy=(B[1]-A[1])/L, nx=uy*cote, ny=-ux*cote;
-  const e=40, P=(s,d)=>[A[0]+ux*s+nx*d,A[1]+uy*s+ny*d];
+function regleFa8PE(c,A,B,{cote=1,larg=52,alpha=1,e=40}={}){ if(alpha<=0) return; const L=Math.hypot(B[0]-A[0],B[1]-A[1])||1, ux=(B[0]-A[0])/L, uy=(B[1]-A[1])/L, nx=uy*cote, ny=-ux*cote;
+  const P=(s,d)=>[A[0]+ux*s+nx*d,A[1]+uy*s+ny*d];
   c.save(); c.globalAlpha=alpha; c.fillStyle='rgba(255,232,163,.92)'; c.strokeStyle='#b08900'; c.lineWidth=4;
   c.beginPath(); c.moveTo(...P(-e,4)); c.lineTo(...P(L+e,4)); c.lineTo(...P(L+e,4+larg)); c.lineTo(...P(-e,4+larg)); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='#495057'; c.lineWidth=2.5; for(let s=-e+10;s<L+e;s+=18){ c.beginPath(); c.moveTo(...P(s,4)); c.lineTo(...P(s,4+(Math.round((s+e)/18)%2?10:18))); c.stroke(); }
@@ -124,14 +124,15 @@ FILMS['construire']=function(outils){
   const finTitre=tSamuel0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', ROUGE='#c92a2a', VERT='#2b8a3e';
   /* les explications (01 à 03) : la grande feuille quadrillée ; le rectangle de 6 sur 3 part du nœud (2, 1) */
-  const G1={x:130,y:160,s:75,cols:10,rows:6};
+  const G1={x:55,y:160,s:75,cols:11,rows:6};   /* 3 colonnes à gauche du rectangle (place pour « de haut ») */
   const N=(G,i,j)=>[G.x+i*G.s,G.y+(G.rows-j)*G.s], CC=(G,i,j)=>[G.x+(i+.5)*G.s,G.y+(G.rows-j+.5)*G.s];
-  const R1=[N(G1,2,4),N(G1,8,4),N(G1,8,1),N(G1,2,1)];   /* haut gauche, haut droit, bas droit, bas gauche */
+  const R1=[N(G1,3,4),N(G1,9,4),N(G1,9,1),N(G1,3,1)];   /* haut gauche, haut droit, bas droit, bas gauche */
   const PAL=['#ffa8a8','#ffd43b','#74c0fc','#8ce99a'];
-  const casesR1={}; for(let i=2;i<8;i++) for(let j=2;j<=4;j++) casesR1[LETTRES_RD[i]+j]={coul:PAL[(i+j)%4]};
+  /* les carreaux coloriés du rectangle (dessinés ici : LETTRES_RD n'a que 8 lettres, la colonne 8 n'aurait pas de nom) */
+  const casesR1=c=>{ for(let i=3;i<9;i++) for(let j=2;j<=4;j++){ const [a,b]=CC(G1,i,j); c.fillStyle=PAL[(i-1+j)%4]; c.fillRect(a-G1.s/2+3,b-G1.s/2+3,G1.s-6,G1.s-6); } };
   /* les questions (x < 512) */
-  const GQ1={x:40,y:120,s:66,cols:7,rows:7}, SQ=[N(GQ1,1,5),N(GQ1,5,5),N(GQ1,5,1),N(GQ1,1,1)];
-  const GQ2={x:30,y:170,s:66,cols:7,rows:5}, RQ=[N(GQ2,2,3),N(GQ2,7,3),N(GQ2,7,1),N(GQ2,2,1)];
+  const GQ1={x:40,y:120,s:66,cols:7,rows:7}, SQ=[N(GQ1,1,6),N(GQ1,5,6),N(GQ1,5,2),N(GQ1,1,2)];
+  const GQ2={x:40,y:120,s:66,cols:7,rows:7}, RQ=[N(GQ2,1,4),N(GQ2,6,4),N(GQ2,6,2),N(GQ2,1,2)];
   const quad=(c,G,o={})=>quadrillageRD(c,G,{fond:'#fff',trait:'#74c0fc',lw:3,lettres:false,nombres:false,...o});
   /* tracer un chemin de nœuds au fil de u (le crayon au bout) ; renvoie la pointe */
   function chemin(c,pts,u,{coul='#212529',lw=9,crayon=true}={}){ if(u<=0) return null; u=Math.min(1,u);
@@ -166,18 +167,18 @@ FILMS['construire']=function(outils){
         figureFA(c,RQ,{coul:null,trait:'#d9480f',lw:9,ombre:false,lueurCotes:lc,pointille:{3:Math.max(.35,bl)}});
         c.restore(); }
       if(T>=tCinqQ2||enR) coteFA(c,...RQ[3],...RQ[2],'5',{dec:-44,taille:44,vis:enR?1:zoom(T,tCinqQ2,.45),coul:ROSE});
-      if(T>=tDeuxQ2||enR) coteFA(c,...RQ[2],...RQ[1],'2',{dec:44,taille:44,vis:enR?1:zoom(T,tDeuxQ2,.45),coul:BLEU,lueur:enR&&T>=tDroite2?1:0});
-      if(!enR){ if(T>=tCombienQ2) rondNombreE(c,'?',RQ[0][0]-62,(RQ[0][1]+RQ[3][1])/2,40,{z:zoom(T,tCombienQ2,.5),coul:ORANGE}); tab.maj(); return; }
+      if(T>=tDeuxQ2||enR) coteFA(c,...RQ[2],...RQ[1],'2',{dec:62,taille:44,vis:enR?1:zoom(T,tDeuxQ2,.45),coul:BLEU,lueur:enR&&T>=tDroite2?1:0});
+      if(!enR){ if(T>=tCombienQ2) rondNombreE(c,'?',RQ[0][0]+64,(RQ[0][1]+RQ[3][1])/2,40,{z:zoom(T,tCombienQ2,.5),coul:ORANGE}); tab.maj(); return; }
       /* le côté de gauche se trace : 1, 2 */
       const t0=tDroite2+.35, d=(tDeux2-t0)/2;
       chemin(c,[RQ[0],RQ[3]],entreE(T,t0,tDeux2),{coul:'#d9480f',lw:9});
-      for(let k=0;k<2;k++){ const tk=t0+(k+1)*d-.05; if(T>=tk){ const [x,y]=CC(GQ2,2,3-k); numFa8PE(c,x,y,String(k+1),zoom(T,tk,.35)); } }
-      if(T>=tDeux2) coteFA(c,...RQ[0],...RQ[3],'2',{dec:-44,taille:44,vis:zoom(T,tDeux2,.45),coul:BLEU,lueur:1});
+      for(let k=0;k<2;k++){ const tk=t0+(k+1)*d-.05; if(T>=tk){ const [x,y]=CC(GQ2,0,4-k); numFa8PE(c,x,y,String(k+1),zoom(T,tk,.35),{taille:32}); } }
+      if(T>=tDeux2) coteFA(c,...RQ[0],...RQ[3],'2',{dec:62,taille:44,vis:zoom(T,tDeux2,.45),coul:BLEU,lueur:1});
       if(T>=tFace2) etiquetteME(c,'en face',(RQ[0][0]+RQ[1][0])/2,RQ[0][1]-84,46,{z:zoom(T,tFace2,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le carré commencé (gauche, bas, droite), le côté du haut manque ; réponse : il se trace, 1, 2, 3, 4 */
-      fondFa8PE(c); feuilleFa8PE(c,GQ1,22); quad(c,GQ1,{noeuds:[[1,5,1]]}); const enR=T>=r1;
+      fondFa8PE(c); feuilleFa8PE(c,GQ1,22); quad(c,GQ1,{noeuds:[[1,6,1]]}); const enR=T>=r1;
       const u=enR?1:entreE(T,tTraceQ1,tCoteQ1+.4);
       const lc=enR&&T>=tTous1&&T<tLongueur1+.4?.9:0;
       if(lc>0) figureFA(c,SQ,{coul:null,trait:'rgba(0,0,0,0)',lw:9,ombre:false,lueurCotes:{1:lc,2:lc,3:lc}});
@@ -188,18 +189,16 @@ FILMS['construire']=function(outils){
         tab.maj(); return; }
       const t0=tLongueur1-.1, d=(tQuatre1-t0)/4;
       chemin(c,[SQ[0],SQ[1]],entreE(T,t0,tQuatre1),{coul:'#1864ab',lw:9});
-      for(let k=0;k<4;k++){ const tk=t0+(k+1)*d-.05; if(T>=tk){ const [x,y]=CC(GQ1,1+k,5); numFa8PE(c,x,y,String(k+1),zoom(T,tk,.35)); } }
+      for(let k=0;k<4;k++){ const tk=t0+(k+1)*d-.05; if(T>=tk){ const [x,y]=CC(GQ1,1+k,6); numFa8PE(c,x,y,String(k+1),zoom(T,tk,.35)); } }
       if(T>=tQuatre1) coteFA(c,...SQ[0],...SQ[1],'4',{dec:44,taille:44,vis:zoom(T,tQuatre1,.45),coul:ROSE,lueur:1});
-      if(T>=tMeme1) etiquetteME(c,'même longueur',238,384,44,{z:zoom(T,tMeme1,.45),coul:VERT});
+      if(T>=tMeme1) etiquetteME(c,'même longueur',238,548,40,{z:zoom(T,tMeme1,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=ef){ /* s'il manque un côté : le côté d'en face a la même longueur */
-      fondFa8PE(c); feuilleFa8PE(c,G1); quad(c,G1,{cases:casesR1});
+      fondFa8PE(c); feuilleFa8PE(c,G1); quad(c,G1); casesR1(c);
       const bl=T<tLongueur3?.55+.45*Math.sin(T*7):0, lc={}; if(T>=tFace3) lc[2]=1;
       figureFA(c,R1,{coul:null,trait:'#212529',lw:9,ombre:false,lueurCotes:lc,pointille:{0:Math.max(.3,bl)}});
       if(T>=tLongueur3-.2){ chemin(c,[R1[0],R1[1]],entreE(T,tLongueur3-.2,tLongueur3+.6),{lw:9}); }
-      if(T>=tFace3) coteFA(c,...R1[3],...R1[2],'6',{dec:-44,taille:48,vis:zoom(T,tFace3,.45),coul:ROSE,lueur:1});
-      if(T>=tLongueur3) coteFA(c,...R1[0],...R1[1],'6',{dec:44,taille:48,vis:zoom(T,tLongueur3,.45),coul:ROSE});
       if(T>=tManque3&&T<tRegarde3) etiquetteME(c,'il manque un côté',505,90,48,{z:zoom(T,tManque3,.45),coul:ROUGE});
       if(T>=tRegarde3&&T<tMeme3) etiquetteME(c,"le côté d'en face",505,90,48,{z:zoom(T,tRegarde3,.45),coul:ROSE});
       if(T>=tMeme3) etiquetteME(c,'même longueur',505,90,52,{z:zoom(T,tMeme3,.45),coul:VERT});
@@ -207,28 +206,28 @@ FILMS['construire']=function(outils){
 
     if(T>=tr){ /* je pars d'un nœud, puis je trace à la règle en comptant les carreaux */
       fondFa8PE(c); feuilleFa8PE(c,G1);
-      const lN=T>=tNoeud2-.1?zoom(T,tNoeud2-.1,.45):0; quad(c,G1,{noeuds:[[2,1,lN]]});
-      if(T>=tNoeud2) etiquetteME(c,'départ',N(G1,2,1)[0]-70,N(G1,2,1)[1]+70,40,{z:zoom(T,tNoeud2,.45),coul:ROUGE});
+      const lN=T>=tNoeud2-.1?zoom(T,tNoeud2-.1,.45):0; quad(c,G1,{noeuds:[[3,1,lN]]});
+      if(T>=tNoeud2) etiquetteME(c,'départ',N(G1,3,1)[0]-105,N(G1,3,1)[1]+50,40,{z:zoom(T,tNoeud2,.45),coul:ROUGE});
       if(T>=tNoeud2&&T<tPuis2) etiquetteME(c,'un nœud',505,95,52,{z:zoom(T,tNoeud2,.45),coul:ROUGE});
       const t0=tTrace2, d=(tCarreaux2+.6-t0)/9, u=entreE(T,t0,t0+9*d);
       /* la règle le long du côté en cours */
-      if(T>=t0-.4){ const seg=u<6/9?0:1, A=seg?R1[2]:R1[3], B=seg?R1[1]:R1[2]; regleFa8PE(c,A,B,{cote:seg?1:-1,alpha:T<t0?entreE(T,t0-.4,t0):(u>=1?1-entreE(T,t0+9*d,t0+9*d+.5):1)}); }
+      if(T>=t0-.4){ const seg=u<6/9?0:1, A=seg?R1[2]:R1[3], B=seg?R1[1]:R1[2]; regleFa8PE(c,A,B,{cote:1,e:seg?6:40,alpha:T<t0?entreE(T,t0-.4,t0):(u>=1?1-entreE(T,t0+9*d,t0+9*d+.5):1)}); }
       chemin(c,[R1[3],R1[2],R1[1]],u,{lw:9});
-      for(let k=0;k<9;k++){ const tk=t0+(k+1)*d-.08; if(T>=tk){ const [x,y]=k<6?CC(G1,2+k,2):CC(G1,8,2+(k-6)); numFa8PE(c,x,y,String(k<6?k+1:k-5),zoom(T,tk,.35),{coul:k<6?ROSE:BLEU}); } }
+      for(let k=0;k<9;k++){ const tk=t0+(k+1)*d-.08; if(T>=tk){ const [x,y]=k<6?CC(G1,3+k,1):CC(G1,9,2+(k-6)); numFa8PE(c,x,y,String(k<6?k+1:k-5),zoom(T,tk,.35),{coul:k<6?ROSE:BLEU}); } }
       if(T>=tRegle2) etiquetteME(c,'à la règle',505,95,52,{z:zoom(T,tRegle2,.45),coul:'#8a5a2b'});
       tab.maj(); return; }
 
     if(T>=cp){ /* je compte les carreaux de chaque côté : 6 de long, 3 de haut */
       fondFa8PE(c); feuilleFa8PE(c,G1);
-      quad(c,G1,{cases:casesR1}); figureFA(c,R1,{coul:null,trait:'#212529',lw:9,ombre:false});
-      const d6=(tSix1-tCe1)/6; for(let k=0;k<6;k++){ const tk=tCe1+k*d6; if(T>=tk) carreauFa8PE(c,G1,2+k,4,entreE(T,tk,tk+.15)); }
-      const d3=(tTrois1-tLong1)/3; for(let k=1;k<3;k++){ const tk=tLong1+k*d3; if(T>=tk) carreauFa8PE(c,G1,2,4-k,entreE(T,tk,tk+.15),'116,192,252'); }
-      if(T>=tTrois1-.05) carreauFa8PE(c,G1,2,4,1,'116,192,252');
+      quad(c,G1); casesR1(c); figureFA(c,R1,{coul:null,trait:'#212529',lw:9,ombre:false});
+      const d6=(tSix1-tCe1)/6; for(let k=0;k<6;k++){ const tk=tCe1+k*d6; if(T>=tk) carreauFa8PE(c,G1,3+k,4,entreE(T,tk,tk+.15)); }
+      const d3=(tTrois1-tLong1)/3; for(let k=1;k<3;k++){ const tk=tLong1+k*d3; if(T>=tk) carreauFa8PE(c,G1,3,4-k,entreE(T,tk,tk+.15),'116,192,252'); }
+      if(T>=tTrois1-.05) carreauFa8PE(c,G1,3,4,1,'116,192,252');
       if(T>=tSix1) coteFA(c,...R1[0],...R1[1],'6',{dec:44,taille:50,vis:zoom(T,tSix1,.45),coul:ROSE,lueur:T<tLong1+.3?1:0});
       if(T>=tTrois1) coteFA(c,...R1[3],...R1[0],'3',{dec:48,taille:50,vis:zoom(T,tTrois1,.45),coul:BLEU,lueur:T<tHaut1+.4?1:0});
       if(T>=tCompte1) etiquetteME(c,'je compte les carreaux',505,90,46,{z:zoom(T,tCompte1,.45),coul:'#495057'});
       if(T>=tLong1) etiquetteME(c,'de long',650,266,42,{z:zoom(T,tLong1,.45),coul:ROSE});
-      if(T>=tHaut1) etiquetteME(c,'de haut',190,490,42,{z:zoom(T,tHaut1,.45),coul:BLEU});
+      if(T>=tHaut1) etiquetteME(c,'de haut',160,500,40,{z:zoom(T,tHaut1,.45),coul:BLEU});
       tab.maj(); return; }
 
     /* l'accroche : l'atelier ; la mosaïque sur le mur, Samuel colle une tuile ; le chevalet du modèle ; les bocaux de carreaux */
@@ -238,9 +237,9 @@ FILMS['construire']=function(outils){
     chevaletFa8PE(c,690,205,180,180,630,{lueur:T>=tModeles0?1:0});
     bocauxFa8PE(c,870,630,{lueur:T>=tCarreaux0&&T<tGrands0?1:0});
     samuelFa8PE(c,540,630,1,{T,tuile:coulTuileFa8P(n)});
-    if(T>=tSamuel0) etiquetteME(c,'Samuel',690,128,48,{z:zoom(T,tSamuel0,.45),coul:BLEU});
+    if(T>=tSamuel0&&T<tModeles0) etiquetteME(c,'Samuel',690,128,48,{z:zoom(T,tSamuel0,.45),coul:BLEU});
     if(T>=tMosa0) etiquetteME(c,'mosaïste',202,450,48,{z:zoom(T,tMosa0,.45),coul:'#8a5a2b'});
-    if(T>=tCarreaux0) etiquetteME(c,'petits carreaux',870,435,38,{z:zoom(T,tCarreaux0,.45),coul:ORANGE});
+    if(T>=tCarreaux0) etiquetteME(c,'petits carreaux',880,585,34,{z:zoom(T,tCarreaux0,.45),coul:ORANGE});
     if(T>=tQuadr0) etiquetteME(c,'un quadrillage',780,150,40,{z:zoom(T,tQuadr0,.45),coul:BLEU});
     tab.maj();
   }
@@ -260,7 +259,7 @@ FILMS['construire']=function(outils){
       reponse:[ra('Dans un carré,'),ra('tous les côtés'),ra(`ont la même longueur${NBSP}:`),ra('quatre carreaux.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['5',tqb('A'),tqb('cinq',2)],['2',tqb('B'),tqb('deux',2)],['3',tqb('C'),tqb('trois')]],
+      choix:[['5',tqb('A',2),tqb('cinq',2)],['2',tqb('B'),tqb('deux',2)],['3',tqb('C'),tqb('trois')]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
       reponse:[rb('Le côté de gauche'),rb('est en face'),rb(`du côté de droite${NBSP}:`),rb('deux carreaux.')],suite:[] }
   ];
