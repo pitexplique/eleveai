@@ -626,10 +626,13 @@ class LimOperations(EcransLim):
         self.le_defi()
         self.correction()
         self.page_finale([
-            "On calcule chaque morceau, puis on lit la table des opérations",
+            ("On calcule chaque morceau,",
+             "puis on lit la table des opérations"),
             "L + ∞ = +∞ · L × (+∞) = +∞ si L > 0 · L/(+∞) = 0",
-            "Les QUATRE formes indéterminées : ∞ − ∞ · 0 × ∞ · ∞/∞ · 0/0",
+            ("Les QUATRE formes indéterminées :",
+             "∞ − ∞ · 0 × ∞ · ∞/∞ · 0/0"),
             "∞ − ∞ ne vaut pas 0 : x² − x = x(x − 1) tend vers +∞",
-            "Indéterminé veut dire « la table ne suffit pas », pas « impossible »",
+            ("Indéterminé veut dire",
+             "« la table ne suffit pas », pas « impossible »"),
         ])
         self.page_abonnement()

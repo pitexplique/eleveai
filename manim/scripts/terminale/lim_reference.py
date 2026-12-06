@@ -751,10 +751,13 @@ class LimReference(EcransLim):
         self.le_defi()
         self.correction()
         self.page_finale([
-            "Une limite dit OÙ la fonction va, pas ce qu'elle vaut en un point",
-            "1/x → 0 en +∞ : le couloir se referme, et la part n'est jamais nulle",
+            ("Une limite dit OÙ la fonction va,",
+             "pas ce qu'elle vaut en un point"),
+            ("1/x → 0 en +∞ : le couloir se referme,",
+             "et la part n'est jamais nulle"),
             "x², x³, √x, eˣ et ln x tendent tous vers +∞ en +∞",
-            "eˣ → 0 en −∞ : une exponentielle reste toujours positive",
+            ("eˣ → 0 en −∞ :",
+             "une exponentielle reste toujours positive"),
             "ln x → −∞ en 0⁺, et pas vers 0",
         ])
         self.page_abonnement()

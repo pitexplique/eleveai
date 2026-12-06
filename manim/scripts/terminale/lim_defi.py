@@ -823,8 +823,10 @@ class LimDefi(EcransLim):
         self.correction()
         self.page_finale([
             ("Un exercice d'analyse : domaine, limites,", "asymptotes, interprétation"),
-            "Pour une fraction : on divise haut et bas par la plus grande puissance",
-            "Une inégalité vue sur un graphe ne se recopie pas : elle se démontre",
+            ("Pour une fraction : on divise haut et bas",
+             "par la plus grande puissance"),
+            ("Une inégalité vue sur un graphe",
+             "ne se recopie pas : elle se démontre"),
             "Une limite n'est pas la dernière valeur atteinte",
             "C'est la hauteur dont la courbe ne s'écarte plus",
         ])

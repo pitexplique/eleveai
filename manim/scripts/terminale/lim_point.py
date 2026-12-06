@@ -96,11 +96,17 @@ from charte import *
 # milieu d'une structure.** Ce qui l'a trouvée : le compteur du vérificateur, qui
 # annonçait « 17 questions lues sur 18 » — le zéro portait sur un échantillon dont
 # la seule question qui comptait était absente.
-Q04 = (["La limite de 1/(x − 2)²", "quand x tend vers 2 vaut :"],
+# ⭐⭐ TROIS LIGNES, ET LE GESTE N'EST PAS « couper en deux » MAIS « couper en PLUS
+# de lignes ». Sur deux lignes l'enonce rapetissait encore (0,76 et 0,73) : c'est la
+# SECONDE ligne, la plus longue, qui fixait la reduction. ⛔ Aucun mot retire, ni le
+# texte ni la voix touches. ⚠️ Une ligne de plus rend la tete plus haute : BAS et
+# RECOUVREMENT se remesurent sur la question ET sur sa reponse, que `q_tete` sert
+# toutes les deux.
+Q04 = (["La limite de 1/(x − 2)²", "quand x tend vers 2", "vaut :"],
        [("0",), ("−∞ et +∞",), ("+∞",)],
        {"fs_enonce": 32}, "C")
 
-Q07 = (["La limite de 3/(x − 1)", "quand x tend vers 1⁻ vaut :"],
+Q07 = (["La limite de 3/(x − 1)", "quand x tend vers 1⁻", "vaut :"],
        [("+∞",), ("−∞",), ("3",)],
        {"fs_enonce": 32}, "B")
 
@@ -909,8 +915,11 @@ class LimPoint(EcransLim):
         self.page_finale([
             ("Près d'une valeur interdite, il y a DEUX chemins :", "la gauche et la droite"),
             "Numérateur ≠ 0 et dénominateur → 0 : la limite est infinie",
-            "Et c'est le SIGNE du dénominateur qui donne le signe de la limite",
-            "Un carré au dénominateur est positif des deux côtés : une seule étude",
-            "Mais 0/0 est une forme indéterminée : on factorise d'abord",
+            ("Et c'est le SIGNE du dénominateur",
+             "qui donne le signe de la limite"),
+            ("Un carré au dénominateur est positif",
+             "des deux côtés : une seule étude"),
+            ("Mais 0/0 est une forme indéterminée :",
+             "on factorise d'abord"),
         ])
         self.page_abonnement()
