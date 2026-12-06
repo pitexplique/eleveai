@@ -8,6 +8,19 @@ Modèles suivis : les lots 1 à 5 (`SCRIPTS-ti-margo-ce1-nombres.md`, `-fraction
 Les épisodes du CP sur le même thème (`SCRIPTS-ti-margo-cp-fin.md`, CP 13, 14, 18, 19) ne sont pas repris : ici, on va plus loin
 (cercle et compas, triangle rectangle, équerre, angles aigus et obtus, code, propriétés du carré et du rectangle).
 
+
+## Choix de la mère (06/12), à présenter à Frédéric
+Frédéric a dit « on continue » (via le chef d'orchestre). Les 4 points ouverts sont tranchés au plus simple pour un CE1 :
+1. Vocabulaire : pas de « rayon » ni « diamètre », pas de [AB] à l'écran : GARDÉ tel quel (CE1 : « même distance du centre »,
+   « l'écartement du compas » ; un segment se dit « le segment AB » à l'oral, s'écrit « AB » sans crochets si besoin ; au 09 : « de O jusqu'à B »).
+2. Épisode 10, Q2 : le piège « la grande dalle est un rectangle, pas un carré » est SUPPRIMÉ. Nouvelle question, directe, même lettre (A) :
+   « Devinette : j'ai quatre côtés égaux et quatre angles droits. Quelle dalle suis-je ? » (A un carré, B un rectangle, C un triangle rectangle).
+   La phrase « un carré est un rectangle spécial » est retirée de la paysage (02 et 06-appris) : on garde « carré : 4 côtés égaux, 4 angles droits ;
+   rectangle : 2 longs, 2 courts ». Le comptage des figures cachées reste en 03 (5 carrés) et dans le commentaire du short.
+3. Épisode 07 : les tapis en mètres (3 m, 2 m, 5 m) : GARDÉ (un tapis se mesure en mètres ; nombres petits).
+4. Short 01 (biscuit carré posé sur la pointe), proche du CP 13 : GARDÉ (révision utile ; la paysage traite un rectangle penché).
+Vérificateur relancé après ces choix : 30 questions, 10 A / 10 B / 10 C, 0 erreur.
+
 Règles suivies :
 - C'est Ti Margo qui raconte (« je »). Dans chaque paysage, il rend visite à quelqu'un qui travaille, avec un métier MANUEL :
   vitrailliste, fabricant de voiles, fabricante de cerfs-volants, ébéniste, élagueuse, parqueteur, tisserande, mosaïste,
@@ -25,7 +38,7 @@ Règles suivies :
   un triangle rectangle a UN SEUL angle droit ; un sommet est un point, pas un trait ; on fait le tour de la figure en comptant ;
   le coin de l'équerre sur le sommet ; plus fermé que l'équerre : aigu, plus ouvert : obtus ; le code AFFIRME (plus rien à vérifier),
   un code par angle droit ; les côtés d'en face d'un rectangle sont égaux ; la pointe du compas au centre, l'écartement ne change pas ;
-  un carré est un rectangle spécial ; on compte les petites figures, puis les grandes.
+  on compte les petites figures, puis les grandes (pas de « un carré est un rectangle spécial » : choix de la mère du 06/12).
 - Compte à rebours de 8 s, barre visible. Les bonnes réponses tombent au hasard : 30 questions, 10 A, 10 B, 10 C ;
   dans une paysage, jamais deux fois la même lettre ; les choix chiffrés ne sont jamais rangés dans l'ordre (ni croissant ni décroissant) ;
   jamais deux choix de même texte.
@@ -35,7 +48,7 @@ Règles suivies :
 Répartition vérifiée par script (`verifier-lot6.mjs`, scratchpad du 05/12) : 30 questions, 10 A / 10 B / 10 C ; aucune lettre répétée dans une paysage ;
 aucun doublon de choix ; aucun trio chiffré rangé dans l'ordre.
 
-État : ⏳ SOUMIS à Frédéric le 05/12/2026. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : SOUMIS à Frédéric le 05/12/2026 ; « on continue » le 06/12 (via le chef) ; les 4 points ouverts tranchés par la mère (section ci-dessus).
 
 Séries prévues : `margo-fa-ce1` (shorts) et `margo-fa-ce1-paysage` (libres : aucun fichier `prototypes/ti-margo/films/*fa-ce1*`,
 0 occurrence de `margo-fa-ce1` dans le manifeste). YouTube : une paire par jour, du 09/04/2028 au 18/04/2028
@@ -310,13 +323,13 @@ Dossiers R2 prévus : `ce1/maths/ti-margo/<num>-ce1-<ep>/` (10 noms vérifiés l
 |---|---|---|
 | 00-accroche | Un atelier de pierre, des dalles de toutes les formes contre le mur ; Maëlle, la marbrière, lunettes et casque anti-bruit, découpe une dalle. | Salut ! Maëlle est marbrière : elle découpe des dalles de pierre de toutes les formes. Aujourd'hui, elle a des défis pour toi ! |
 | 01-indices | Une devinette sur un tableau ; « je vérifie chaque indice ». | Pour une devinette, je vérifie chaque indice, sur chaque figure. |
-| 02-carre-rectangle | Une dalle carrée ; un code dans chaque coin : « 4 angles droits » ; ses côtés d'en face s'éclairent : « côtés d'en face égaux » ; « un carré est un rectangle spécial ». | Un carré a quatre angles droits, et ses côtés d'en face sont égaux. Alors, un carré est aussi un rectangle : un rectangle spécial, aux côtés tous pareils. |
+| 02-carre-rectangle | Une dalle carrée et une dalle rectangle côte à côte ; un code dans chaque coin des deux : « 4 angles droits » ; sur le carré, « 4 côtés égaux » ; sur le rectangle, « 2 longs, 2 courts ». | Le carré et le rectangle ont tous les deux quatre angles droits. Le carré a ses quatre côtés égaux. Le rectangle a deux côtés longs et deux côtés courts. |
 | 03-caches | Une dalle carrée coupée en quatre petits carrés ; les petits s'éclairent : « 4 » ; puis le grand tout autour : « 4 + 1 = 5 ». | Attention aux figures cachées ! Je compte les quatre petits carrés… et le grand, tout autour. Quatre plus un : cinq carrés. |
 | 04-question | La devinette : « J'ai 3 côtés et un angle droit. » Choix A « le carré », B « le triangle rectangle », C « le cercle ». | Question ! Devinette : j'ai trois côtés et un angle droit. Qui suis-je ? A : le carré. B : le triangle rectangle. C : le cercle. Mets pause, et choisis ! |
 | 04b-reponse | « 3 côtés » ✓ sur le triangle ; « un angle droit » ✓ avec l'équerre ; le choix B s'éclaire. | Réponse B ! Trois côtés : un triangle. Avec un angle droit : un triangle rectangle. |
-| 05-question | Une longue dalle rectangle, coupée par un trait au milieu en deux petits carrés. Choix A « 2 », B « 3 », C « 1 ». | Question ! Maëlle a coupé cette dalle en deux. Combien de carrés vois-tu ? A : deux. B : trois. C : un. Mets pause, et choisis ! |
-| 05b-reponse | Les deux petits carrés s'éclairent : « 1, 2 » ; la grande dalle s'éclaire en entier : « un rectangle » ; le choix A s'éclaire. | Réponse A ! Deux petits carrés. La grande dalle est un rectangle, pas un carré : je ne la compte pas ! |
-| 06-appris | « Ce que tu as appris », en haut, centré ; « je vérifie chaque indice » ; « un carré est un rectangle spécial » ; « je compte les petites figures, puis les grandes ». | Pour une devinette, je vérifie chaque indice. Un carré est un rectangle spécial. Et je compte les petites figures, puis les grandes. |
+| 05-question | Trois dalles posées côte à côte : A (un carré), B (un rectangle), C (un triangle rectangle). La devinette : « J'ai 4 côtés égaux et 4 angles droits. » | Question ! Devinette : j'ai quatre côtés égaux et quatre angles droits. Quelle dalle suis-je ? A, B, ou C ? Mets pause, et choisis ! |
+| 05b-reponse | Sur la dalle A, un code se dessine dans chaque coin, « 4 angles droits » ✓, puis ses côtés s'éclairent, « 4 côtés égaux » ✓ ; la B : « 2 longs, 2 courts » ✗ ; la C : « 3 côtés » ✗ ; le choix A s'éclaire. | Réponse A ! Quatre angles droits, et quatre côtés égaux : c'est le carré. La dalle B a deux côtés longs et deux courts. La dalle C n'a que trois côtés. |
+| 06-appris | « Ce que tu as appris », en haut, centré ; « je vérifie chaque indice » ; « carré : 4 côtés égaux, 4 angles droits » ; « je compte les petites figures, puis les grandes ». | Pour une devinette, je vérifie chaque indice. Le carré a quatre côtés égaux et quatre angles droits. Et je compte les petites figures, puis les grandes. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
 ### Short (≈ 45 s) — « La devinette de Ti Margo »
