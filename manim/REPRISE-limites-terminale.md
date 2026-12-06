@@ -2283,3 +2283,98 @@ geste du § 15.6 point 6.
 
 ⭐ Si la troisième ligne passe, `e4` tombe à **une** alarme sous le seuil, et elle est
 dans un geste prévu.
+
+---
+
+# 20. LOT E — LES SIX PAYSAGES À ZÉRO FRANC (06/12, 15 h 30)
+
+## 20.1 LE SEUIL EST FRANCHI, RECOMPTÉ PAR LE CHEF
+
+| | |
+|---|---|
+| défauts francs de la série | **5** (était 6) |
+| **sur les six paysages** | **0** |
+| les 5 restants | `s3` RECOUVREMENT + BAS · `s5` RECOUVREMENT + COULOIR-VIDE · `s6` COULOIR-VIDE |
+| lignes à lire | 67 · `RAPETISSE` 35 dont 10 sous 0,75 |
+| `e1` | **0 franc** · 2 rapetisses, toutes deux au-dessus du seuil (07b 0,84 · `page_finale` 0,76) |
+
+⭐ **Les cinq francs restants sont tous sur des shorts hors périmètre**, donc tous dans
+ce qui attend la décision de Frédéric (§ 15.2). `fraicheur` : 12/12, 0 périmé,
+0 incomplet, et le plus ancien journal est désormais `e5` à 12:34:39 — le prochain geste.
+
+⭐ Et les 15 écrans d'`e1` **n'avaient jamais été relus dans l'état courant** : son `-ql`
+datait du 02/12.
+
+## 20.2 ⭐⭐⭐ LE CRITÈRE DU COULOIR A TRANCHÉ ENTRE DEUX REMÈDES ÉGALEMENT VERTS
+
+`e1 02-idee`, le dernier `COULOIR-VIDE`, **raté de cinq millièmes** : INV(8) = 0,125
+pour une demi-bande de 0,12, entrée réelle à x = 8,333. ⛔ Raté de peu reste raté — la
+voix dit « à partir d'un certain nombre d'invités, la courbe entre dedans et elle n'en
+ressort plus jamais ».
+
+Deux remèdes éteignaient l'alarme, et l'instrument était **indifférent** entre eux :
+
+| remède | entrée de la courbe | marge en y à `depuis` | |
+|---|---|---|---|
+| demi 0,12 → **0,15** | x = 6,667, soit **1,333 avant** `depuis` | **0,025** | ✅ retenu |
+| `depuis` 8 → 9 | x = 8,333, soit 0,667 avant | **0,0089** | ⛔ le point longe le toit |
+
+⭐⭐ **C'est là que le critère gagne sa place** : il ne confirme pas l'instrument, il
+décide **là où l'instrument ne dit plus rien**. Un critère qui ne fait que redire une
+famille d'alarmes ne sert à rien.
+
+Retenu : `lim_reference.py:249` → `g_couloir(G, 0.0, 0.15, depuis=8.0)`. Les deux
+conditions du § 17.3 sont tenues — entrée avant `depuis`, et bande de 0,786 u (47 px en
+480p, 106 en 1080p) courant de 8 à 21, donc commençant bien avant le dernier pas du
+marcheur (x = 20).
+
+## 20.3 ⭐⭐⭐ « 1 FRANC INSTRUMENTÉ · 0 DÉFAUT À L'ŒIL » — ET C'EST LE RELEVÉ QUI COMPTE
+
+Pour la première fois de la journée, l'image n'a **rien** ajouté sur un épisode. La
+productrice l'a dit elle-même, et avec sa raison :
+
+> « Trois lots de suite où l'œil trouve ce que les 18 familles ne voient pas, ça
+> pourrait vouloir dire que je cherche jusqu'à trouver. »
+
+⭐⭐ **C'est la question qu'un instrument ne se pose jamais sur lui-même**, et elle a été
+posée en rapportant un **zéro**. ⛔ **Un relevé qui ne rend jamais zéro n'est pas une
+mesure, c'est une habitude.** Le zéro fait partie du relevé : il se dit, à chaque fois
+qu'on a regardé et qu'on n'a rien retenu.
+
+## 20.4 ⭐⭐ LE ZOOM FABRIQUE DES DÉFAUTS — LE ZOOM TROUVE, LA TAILLE RÉELLE TRANCHE
+
+Sur `e1 04b-reponse`, l'écart entre le bloc vert et le bloc bleu fait **7 px contre 15**
+d'interligne interne (mesuré au zoom ×4). ⛔ Ça crie à ×4 et **ça ne se voit pas en
+taille réelle** : les deux blocs sont de couleurs différentes et ne se lisent pas comme
+un seul. **C'est le zoom qui fabriquait le défaut, pas l'écran.**
+
+> ⭐ **Le zoom trouve les candidats, la taille réelle tranche.**
+> ⚠️ Et l'inverse vaut aussi : la taille réelle peut cacher un texte trop petit pour
+> être lu, que seul le zoom révèle. **Deux portes, dans cet ordre.**
+
+## 20.5 VU, MESURÉ, ÉCARTÉ — POUR QU'ON NE LE RE-TROUVE PAS DEMAIN
+
+- `e1 07b-reponse` 0,84 : lisible à l'image, et le fichier porte l'avertissement de
+  **quatre corrections d'affilée** sur cet écran, chacune ayant monté le problème d'un
+  cran. ⛔ On ne rouvre pas ça pour 0,84.
+- Les trois nombres d'`e1 07b` sont justes : e⁻¹ = 0,3679 · e⁻⁵ = 0,006738 · et « plus
+  de cent fois plus petit » vaut e⁵ = 148,4 — ⭐ **vrai même arrondi**, qui est la règle.
+
+## 20.6 ⚠️⚠️ ET UN GESTE ORDONNÉ N'A PAS EU LIEU : LA FAUTE EST DANS L'ORDRE
+
+Mesuré après le lot E : `lim_point.py:99` et `:103` portent toujours **deux** lignes, et
+`e4` est toujours à 6(2). **La troisième ligne du § 19.5 n'a pas été faite.**
+
+⛔⛔ **La cause est la rédaction de l'ordre, pas la lecture.** Le geste était au point 5
+d'un message de sept points, et son **ordonnancement dans une subordonnée du dernier
+paragraphe** : « LOT E — `e1` …, après le geste du point 5 ». Le titre disait « lot E »,
+et c'est le lot E qui a été fait.
+
+> ⭐⭐ C'est la règle de la maison, retournée contre celui qui la tient :
+> **un ordre à plusieurs lignes revient ligne par ligne, jamais en total.**
+> ⛔ Un enchaînement caché sous un titre qui dit autre chose n'est pas un ordre,
+> c'est un souhait.
+
+Re-donné seul, avec sa file explicite : (1) la troisième ligne de `Q07` ·
+(2) le zoom en y d'`e5 02-idee` · (3) CAUSE D · (4) `page_finale` sur les six appelants
+— dont le pire est `e4` à **0,70**, devant `e1` 0,76, `e2` 0,75, `e3` 0,73.
