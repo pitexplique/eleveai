@@ -743,3 +743,81 @@ contour sur les quatre couloirs de shorts (§ 23.3) — **quand ils reviendront*
 - **Une règle sur-généralisée fait attendre tout le monde, et attendre perd le travail**
   (§ 15 ci-dessus) — le danger était l'index, pas le fichier partagé.
 - **Un relevé qui ne rend jamais zéro n'est pas une mesure, c'est une habitude** (§ 20.3).
+
+---
+
+## 17. LES HUIT HD SONT FAITS — l'etat a 18 h 15, recompte sur l'etat final
+
+| | duree | poids | ecart -ql -> HD | plafond |
+|---|---|---|---|---|
+| e1 lim_reference | 644,4 s | 33 Mo | 0,44 s | — |
+| e2 lim_operations | 645,6 s | 32 Mo | 0,32 s | — |
+| e3 lim_infini | 637,0 s | 34 Mo | 0,50 s | — |
+| e4 lim_point | 758,6 s | 41 Mo | 0,59 s | — |
+| e5 lim_asymptote | 698,0 s | 38 Mo | 0,37 s | — |
+| e6 lim_defi | 717,2 s | 39 Mo | 0,39 s | — |
+| s1 lim_reference_short | **117,03 s** | | 0,10 s | 118,0 : marge 0,97 |
+| s2 lim_operations_short | **116,30 s** | | 0,10 s | 118,0 : marge 1,70 |
+
+**40 controles sur 40 au vert.** 1 h 13 de machine entre 16:54:48 et 18:14:26.
+Les SIX planches ont ete regardees A L'IMAGE avant leurs rendus, nombre par nombre.
+
+### 17.1 ⭐⭐ LA TOLERANCE DE 2 s ETAIT VINGT FOIS TROP LARGE, ET MAINTENANT ON LE SAIT
+
+La derive `-ql` -> HD mesuree sur HUIT paires : 0,32 a 0,59 s sur des videos de 637 a
+758 s, et **0,10 s sur les deux shorts** de 117 s. Rapportee a la duree : **0,05 a
+0,08 %**, constant. Le bandeau de `controler-hd-limites.py` annonçait « quelques
+centiemes par animation sur ~250 », ce qui donnerait 2,5 s : c'etait une ESTIMATION
+PRUDENTE, pas une mesure, et elle etait pessimiste d'un facteur 20.
+⛔ On ne resserre pas le seuil pour autant : un seuil large ne coute rien, et 8 paires
+ne sont pas un etalon. Mais la marge de securite qu'on s'imposait sur la DUREE DES
+SHORTS (118,0 - 2,0 = 116,0) peut, elle, etre discutee sur cette mesure.
+
+### 17.2 ⭐ LA LOI `voix + 9,85 s` A ETE EPROUVEE EN PREDICTION, PAS EN DESCRIPTION
+
+Avant la resynthese, j'ai PREDIT 116,9 s et 116,2 s a partir des seules sommes de
+clips. Mesure sur le `-ql` : **116,93 et 116,20**. Trois centiemes d'ecart.
+⭐ Une loi tiree de six mesures et confirmee sur deux cas NON VUS vaut mieux qu'une
+loi ajustee sur douze : la premiere a pris un risque, la seconde non.
+
+### 17.3 ⚠️ LA COUPE N'A PAS COUTE CE QUE LA MOYENNE ANNONÇAIT
+
+7 mots retires de `s1 01-image` : la moyenne mots/seconde du clip (0,371 s/mot)
+annonçait 2,6 s ; la mesure donne **2,00 s**. Les mots retires etaient des
+mots-outils (« et je fais marcher un point dessus »), qui vont vite.
+⛔ Une cadence moyenne ne se transporte pas sur une clause CHOISIE. On coupe, on
+resynthetise, on mesure — on ne predit pas la duree d'une coupe qu'on vient d'ecrire.
+
+### 17.4 L'ETAT DES DOUZE, a 18 h 15
+
+- **126/126 ecrans · 12/12 journaux frais · 0 perime · 0 incomplet · 18/18 familles**
+- **5 defauts francs**, et ⭐ **AUCUN sur les huit videos rendues** : s3 (RECOUVREMENT
+  + BAS), s5 (RECOUVREMENT + COULOIR-VIDE), s6 (COULOIR-VIDE). Tous sur des shorts
+  hors perimetre, qui attendent une DECISION de Frederic, pas un geste.
+- **62 lignes a lire · RAPETISSE 30 dont 5 sous 0,75**
+- ⛔ MODE : dry run `-ql`, AUDIT=1 BORDS=1, marques DESARMEES. Les zeros de RETARD,
+  AUDIT-AVANCE, AUDIT-TARD et AUDIT-ABSENT ne valent donc rien — c'est le defaut
+  `fichier_marques = None` du § 17.5, et l'instrument l'imprime lui-meme.
+
+### 17.5 ⚠️⚠️ CE QUI RESTE OUVERT, ET QUI N'EST PAS DU TRAVAIL MAIS DES DECISIONS
+
+1. **26 videos DEJA EN LIGNE affichent « Abonne-toi ! » que leur voix ne dit plus.**
+   Six series hors territoire (6e-angle, 6e-bissectrice, 6e-cercle, 6e-distance,
+   6e-mediatrice, terminale-exp), toutes par `fin_commune.ecran_fin`, libelle en dur
+   ligne 204. ⛔ Le remede n'est PAS une substitution : 667 ecrans sont encore justes.
+   ⛔⛔ ET J'AI D'ABORD ECRIT L'INVERSE A FREDERIC, sur un echantillon de UN fichier.
+   ⭐⭐ Deux croisements INDEPENDANTS donnent 26 : la productrice par voix -> script,
+   moi par script -> voix. ⚠️ Et mon premier croisement avait rendu ZERO parce qu'il
+   cherchait un `import` la ou les scripts HERITENT. Un zero d'instrument n'est pas un
+   zero de defauts.
+2. `fichier_marques = None` : la chaine PRODUIT les marques, les socles les ignorent.
+   `der_ecrans.py` pareil, et cette serie est livree depuis le 01/12.
+3. La reecriture de `s3` (15,0 s, 12 % du texte parle), le sort de s4/s5/s6, le corail.
+4. ⚠️ **PENDANT LA TRANSITION LE SITE DIRA LES DEUX CHOSES** : les 8 videos d'ici
+   portent le nouvel ecran de fin, les 26 en ligne portent l'ancien.
+
+### 17.6 ETAT DU DEPOT
+
+137 commits non pousses sur `poste2`. `main` local : 0 commit d'avance sur
+`origin/main`. ⛔ Rien n'est pousse, ⛔ rien n'est au registre : les huit videos
+existent sur le disque et ne sont PAS en ligne. Le verrou HD est libre.
