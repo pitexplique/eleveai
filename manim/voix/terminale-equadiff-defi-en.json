@@ -1,0 +1,17 @@
+{
+  "00-garde": "Exam challenge: carbon-14. How do you date a bone that is thousands of years old?",
+  "01-situation": "Meet Lucas. He is an archaeologist. He found a bone in a cave. As long as a creature is alive, it contains carbon-14. After its death, this carbon disappears little by little, and never all at once. By measuring what is left, Lucas can date the bone.",
+  "02-idee": "The model: N prime equals minus lambda N. N of t is the number of carbon-14 atoms, t in years, and lambda is a positive number. The more atoms there are, the more of them disappear. It is y prime equals a y, with a equals minus lambda. So N of t equals N zero e to the minus lambda t.",
+  "03-theoreme": "The half-life T is the time after which only half is left. N of T equals N zero over 2, so e to the minus lambda T equals one half. With the logarithm: lambda T equals ln 2, so T equals ln 2 over lambda. It does not depend on N zero. For carbon-14, T equals 5,730 years.",
+  "04-question": "Question! After 2 half-lives, what fraction of the carbon-14 is left? A : nothing. B : a quarter. C : half. Pause and choose!",
+  "04b-reponse": "Answer B. After one half-life, half is left. After a second one, half of half: a quarter. Answer A thinks two halves make the whole. Answer C forgets the second half-life.",
+  "05-appliquer": "Back to Lucas. T equals 5,730 years, so lambda equals ln 2 over 5,730: about 0.000121 per year. His bone contains 30% of the original carbon-14. e to the minus lambda t equals 0.3. So t equals minus ln 0.3 over lambda: about 9,950 years. The bone is nearly 10,000 years old.",
+  "06-piege": "Here's the trap! A logarithm only applies to a strictly positive number. First isolate the exponential, then take the ln. And since 0.3 is less than 1, ln 0.3 is negative: the minus sign does make the time positive.",
+  "07-question": "Question! Another bone contains 12.5% of the original carbon-14. How old is it? A : 17,190 years. B : 11,460 years. C : 45,840 years. Pause and choose!",
+  "07b-reponse": "Answer A. 12.5% is one eighth: one half, then a quarter, then one eighth. Three half-lives: 3 times 5,730, that is 17,190 years. Answer B only counts two half-lives. Answer C multiplies by 8, instead of counting the halves.",
+  "08-rediger": "On the exam: three lines. One: solve the equation, N of t equals N zero e to the minus lambda t. Two: turn the data into an equation in e to the minus lambda t. Three: isolate the exponential, take the ln, and conclude with a unit.",
+  "09-defi": "Your turn! A piece of wood contains 80% of its carbon-14. How old is it, to the nearest 10 years? Pause and work it out!",
+  "09b-correction": "Worked solution. e to the minus lambda t equals 0.8, so t equals minus ln 0.8 over lambda. That is 5,730 times minus ln 0.8, over ln 2: about 1,840 years. Less than one half-life, which makes sense: more than half is left.",
+  "10-finale": "What you learned. Radioactive decay follows N prime equals minus lambda N, so N zero e to the minus lambda t. The half-life is ln 2 over lambda, whatever N zero is. And to find a time, isolate the exponential, then take the logarithm.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

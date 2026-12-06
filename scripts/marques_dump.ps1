@@ -2,7 +2,10 @@ param(
   [Parameter(Mandatory = $true)][string]$Fichier,
   [Parameter(Mandatory = $true)][string]$Sortie,
   [int]$Debit = -10,
-  [int]$Hauteur = 6
+  [int]$Hauteur = 6,
+  # 06/12 : la voix et la langue en paramètres (variante anglaise des vidéos) ; défaut inchangé.
+  [string]$Voix = "Julie",
+  [string]$Langue = "fr-FR"
 )
 # Les instants de chaque mot (WinRT, Julie, IncludeWordBoundaryMetadata), même SSML que generer-voix.ps1.
 # Sortie : { clé : [[position du mot dans la phrase, instant en s], ...] }
@@ -19,7 +22,7 @@ function Attendre($operation, $type) {
 }
 $null = [Windows.Media.SpeechSynthesis.SpeechSynthesizer, Windows.Media, ContentType = WindowsRuntime]
 $synth = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::new()
-$choisie = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -match "Julie" -and $_.Language -eq "fr-FR" } | Select-Object -First 1
+$choisie = [Windows.Media.SpeechSynthesis.SpeechSynthesizer]::AllVoices | Where-Object { $_.DisplayName -match $Voix -and $_.Language -eq $Langue } | Select-Object -First 1
 $synth.Voice = $choisie
 $synth.Options.IncludeWordBoundaryMetadata = $true
 $json = Get-Content $Fichier -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -28,7 +31,7 @@ foreach ($p in $json.PSObject.Properties) {
   $plain = [string]$p.Value
   $texte = [System.Security.SecurityElement]::Escape($plain)
   $ssml = @"
-<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='fr-FR'>
+<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='$Langue'>
 <prosody rate='$Debit%' pitch='$Hauteur%'>$texte</prosody>
 </speak>
 "@

@@ -1,0 +1,17 @@
+{
+  "00-garde": "Solving y prime equals a y plus b. Toward which value do all the solutions get closer?",
+  "01-situation": "Meet Hugo. He is a skydiving instructor. When he jumps out of the plane, he speeds up. But the faster he goes, the more the air slows him down. After a while, his speed barely increases. Hugo wants to know which speed he will never exceed.",
+  "02-idee": "The model: v prime equals minus 0.2 v plus 10. v is the speed, in meters per second, and t the time, in seconds. The 10 makes him speed up; the minus 0.2 v slows him down. It is an equation of the form y prime equals a y plus b, with a equals minus 0.2 and b equals 10.",
+  "03-theoreme": "The theorem, when a is not zero. The solutions of y prime equals a y plus b are the functions C times e to the a x, minus b over a, with C real. The number minus b over a is the constant solution: its derivative is zero, and a times minus b over a, plus b, gives 0 too.",
+  "04-question": "Question! What is the constant solution of y prime equals 2 y minus 6? A : minus 3. B : 3. C : 6. Pause and choose!",
+  "04b-reponse": "Answer B. Here a equals 2 and b equals minus 6. Minus b over a is minus, minus 6, over 2: that is 3. Let's check: 2 times 3 minus 6 gives 0, like the derivative of a constant. Answer A forgets a minus sign. Answer C forgets to divide by a.",
+  "05-appliquer": "Back to Hugo. a equals minus 0.2 and b equals 10. Minus b over a is minus 10 over minus 0.2: that is 50. The solutions are v of t equals C times e to the minus 0.2 t, plus 50. At the start, Hugo is not falling yet: v of 0 equals 0. So C plus 50 equals 0, and C equals minus 50. So v of t equals 50 minus 50 times e to the minus 0.2 t.",
+  "06-piege": "Here's the trap! The formula only works if b is a constant. For y prime equals minus y plus 2x plus 3, the right-hand side depends on x: there is no constant solution, and minus b over a no longer makes sense. So we look for a particular solution.",
+  "07-question": "Question! All the solutions of y prime equals minus 3 y plus 12 get closer to the same line. Which one? A : y equals 4. B : y equals minus 4. C : y equals 12. Pause and choose!",
+  "07b-reponse": "Answer A. Minus b over a is minus 12 over minus 3: that is 4. And since a is negative, C times e to the minus 3x tends to 0 at plus infinity. So all the solutions get closer to the line with equation y equals 4. Answer B gets the sign wrong. Answer C takes b, instead of minus b over a.",
+  "08-rediger": "On the exam: three lines. One: identify a and b, and check that a is not zero. Two: compute the constant solution, minus b over a. Three: write the solutions, C times e to the a x, minus b over a, with C real.",
+  "09-defi": "Your turn! Toward which speed does Hugo's speed tend? Compute the limit of 50 minus 50 times e to the minus 0.2 t, as t tends to plus infinity. Then his speed after 5 seconds. Pause and work it out!",
+  "09b-correction": "Worked solution. e to the minus 0.2 t tends to 0, so v of t tends to 50 meters per second. It is the constant solution: the terminal speed, 180 kilometers per hour. After 5 seconds, v of 5 equals 50 minus 50 times e to the minus 1: about 31.6 meters per second.",
+  "10-finale": "What you learned. The solutions of y prime equals a y plus b are the functions C times e to the a x, minus b over a. Minus b over a is the constant solution. And when a is negative, all the solutions get closer to it.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

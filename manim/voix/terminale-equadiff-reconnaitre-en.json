@@ -1,0 +1,17 @@
+{
+  "00-garde": "Recognizing a differential equation. What if the unknown of an equation was not a number?",
+  "01-situation": "Meet Chloé. She is a meteorologist. She tracks the temperature of a lake. She does not know the formula for this temperature. But she knows how it changes: the warmer the lake is compared to the air, the faster it cools down.",
+  "02-idee": "A differential equation links an unknown function y to its derivative y prime. For example: y prime equals 2 y. Here, the unknown is not a number x: it is a whole function.",
+  "03-theoreme": "The definition. A function f is a solution if, for every x, f prime of x equals what the equation requires. To check, three steps: differentiate, substitute, compare. Example: f of x equals e to the 2x. Its derivative is 2 e to the 2x, that is, 2 times f of x. So f is a solution of y prime equals 2 y.",
+  "04-question": "Question! Which of these expressions is a differential equation? A : y prime equals 2 y. B : 2 x plus 3 equals 0. C : x squared minus 4 equals 0. Pause and choose!",
+  "04b-reponse": "Answer A. It contains a function y and its derivative y prime. Answer B is a linear equation: its unknown is a number. Answer C too: it is a quadratic equation.",
+  "05-appliquer": "Back to Chloé. Her model: theta prime equals minus 0.1 times, theta minus 15. She suggests theta of t equals 15 plus 5 e to the minus 0.1 t. Differentiate: theta prime equals minus 0.5 e to the minus 0.1 t. Substitute: minus 0.1 times 5 e to the minus 0.1 t, that also gives minus 0.5 e to the minus 0.1 t. Both sides are equal: it is a solution. The lake starts at 20 degrees, and gets closer to 15.",
+  "06-piege": "Here's the trap! The equality must be true for every x, not at just one point. Take f of x equals x squared, and y prime equals 2 y. f prime of x is 2 x, and 2 f of x is 2 x squared. At 0, both equal 0. But at 2, one is 4, the other 8. So f is not a solution.",
+  "07-question": "Question! The function e to the 3x: is it a solution of y prime equals 2 y? A : yes. B : only at 0. C : no. Pause and choose!",
+  "07b-reponse": "Answer C. Its derivative is 3 e to the 3x, that is, 3 times f, and not 2 times f. Answer A forgets to differentiate the exponent. Answer B is wrong too: at 0, f prime is 3, and 2 f is 2.",
+  "08-rediger": "On the exam: three lines. One: compute f prime of x. Two: compute the other side of the equation with f. Three: conclude that, for every x, both are equal, so f is a solution.",
+  "09-defi": "Your turn! Show that f of x equals 5 e to the minus 3x is a solution of y prime equals minus 3 y. Pause and work it out!",
+  "09b-correction": "Worked solution. f prime of x equals 5 times minus 3 times e to the minus 3x, that is, minus 15 e to the minus 3x. And minus 3 f of x is minus 3 times 5 e to the minus 3x: minus 15 e to the minus 3x. For every x, they are equal: f is a solution.",
+  "10-finale": "What you learned. In a differential equation, the unknown is a function. To check a solution, differentiate, substitute, compare. And the equality must be true for every x.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

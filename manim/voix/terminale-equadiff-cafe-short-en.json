@@ -1,0 +1,8 @@
+{
+  "00-accroche": "All the coffees in the world, hot or lukewarm, end up at the same temperature. Which one? And why?",
+  "01-image": "The coffee cools down faster the hotter it is compared to the room. In equations: theta prime equals minus 0.1 times, theta minus 20. The room is at 20 degrees. Look at the curves: the coffee at 80 degrees, the one at 50, all settle onto the same line, theta equals 20. It is the constant solution: at 20 degrees, the derivative is zero, the coffee stops changing.",
+  "02-question": "Question! A soup at 90 degrees, in the same room. Toward which temperature does it tend? A : 20 degrees. B : 0 degrees. C : 90 degrees. Pause and choose!",
+  "02b-reponse": "Answer A. 20 degrees, like all the coffees: it is the room temperature, the constant solution of the equation. Answer B thinks everything ends at 0. Answer C forgets that the soup cools down.",
+  "03-commentaire": "And an iced drink at 5 degrees, in this room: does it go up or down? And toward what value? Comment below!",
+  "04-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

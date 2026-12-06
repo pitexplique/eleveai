@@ -1,0 +1,17 @@
+{
+  "00-garde": "An initial condition. Among infinitely many solutions, how do you pick the right one?",
+  "01-situation": "Meet Awa. She is a nurse. She sets up an IV drip: the medicine enters the blood at a constant rate, while the body eliminates it little by little. Awa wants to know how much there will be in the blood after 2 hours.",
+  "02-idee": "The model: q prime equals minus 0.5 q plus 3. q is the amount of medicine, in milligrams, and t the time, in hours. Its solutions form a family: q of t equals C e to the minus 0.5 t, plus 6. One curve for each value of C. Which one is the patient's?",
+  "03-theoreme": "The property. For an initial condition, y of x zero equals y zero, there is only one solution. The method: write the solutions, replace x with x zero, and deduce C.",
+  "04-question": "Question! The solutions of y prime equals minus y are C e to the minus x. Which one satisfies y of 0 equals 3? A : 3 e to the x. B : 3 e to the minus x. C : e to the minus 3x. Pause and choose!",
+  "04b-reponse": "Answer B. At 0, e to the 0 equals 1, so y of 0 equals C. So C equals 3. Answer A changes the sign of the exponent. Answer C puts the 3 in the exponent.",
+  "05-appliquer": "Back to Awa. At the start, there is no medicine: q of 0 equals 0. So C plus 6 equals 0, and C equals minus 6. So q of t equals 6 minus 6 e to the minus 0.5 t. After 2 hours: 6 minus 6 e to the minus 1, about 3.8 milligrams. And in the long run, the amount levels off at 6.",
+  "06-piege": "Here's the trap! e to the a x equals 1 only at 0. If the condition is at 1, for example y prime equals 2 y with y of 1 equals 5, you get C e to the 2 equals 5. So C equals 5 e to the minus 2, and not 5.",
+  "07-question": "Question! The solutions of y prime equals minus y plus 4 are C e to the minus x, plus 4. What is C if y of 0 equals 10? A : 10. B : 14. C : 6. Pause and choose!",
+  "07b-reponse": "Answer C. At 0: C plus 4 equals 10, so C equals 6. Answer A forgets the plus 4. Answer B adds 4 instead of subtracting it.",
+  "08-rediger": "On the exam: three lines. One: write the general solutions. Two: translate the initial condition, and find C. Three: conclude with the unique solution.",
+  "09-defi": "Your turn! This time, the patient already had 2 milligrams in the blood: q of 0 equals 2. Find q of t. Pause and work it out!",
+  "09b-correction": "Worked solution. At 0: C plus 6 equals 2, so C equals minus 4. So q of t equals 6 minus 4 e to the minus 0.5 t. The curve starts at 2, and also rises toward 6.",
+  "10-finale": "What you learned. An initial condition picks only one solution in the family. Replace x with x zero, and find C. And e to the a x equals 1 only at 0.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

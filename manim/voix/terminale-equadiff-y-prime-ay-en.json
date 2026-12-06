@@ -1,0 +1,17 @@
+{
+  "00-garde": "Solving y prime equals a y. Which functions have a derivative proportional to themselves?",
+  "01-situation": "Meet Nora. She is a cybersecurity analyst. A computer virus is spreading through a network. The more computers are infected, the more others they infect. At every moment, the spreading speed, in computers per hour, equals half the number of computers already hit.",
+  "02-idee": "Let's translate. Let y of t be the number of infected computers after t hours. The speed is the derivative, y prime. It equals half of y: y prime equals 0.5 y. The unknown is not a number: it is a function. We are looking for all the functions whose derivative equals 0.5 times themselves.",
+  "03-theoreme": "The theorem. The solutions of y prime equals a y are the functions x maps to C times e to the a x, where C is any real number. There are infinitely many: one for each value of C. Let's check: the derivative of C e to the a x is C times a times e to the a x, that is, a times y.",
+  "04-question": "Question! What are the solutions of y prime equals minus 2 y? A : C times e to the 2x. B : C times e to the minus 2x. C : minus 2 times e to the x. Pause and choose!",
+  "04b-reponse": "Answer B. Here a equals minus 2: the solutions are C times e to the minus 2x. Answer A loses the minus sign. Answer C puts a in front, instead of putting it in the exponent.",
+  "05-appliquer": "Back to Nora. y prime equals 0.5 y: here a equals 0.5. So y of t equals C times e to the 0.5 t. At the start, 100 computers are infected: at t equals 0, e to the 0 equals 1, so C equals 100. After 2 hours, y of 2 equals 100 times e, about 272 computers.",
+  "06-piege": "Here's the trap! You read a only when y prime is alone. In 3 y prime equals y, first divide by 3: y prime equals one third of y. So a is one third, not 3. And in y prime plus 4 y equals 0, move 4 y to the other side: y prime equals minus 4 y, so a equals minus 4.",
+  "07-question": "Question! What are the solutions of 2 y prime minus 5 y equals 0? A : C times e to the 5x. B : C times e to the minus 2.5 x. C : C times e to the 2.5 x. Pause and choose!",
+  "07b-reponse": "Answer C. Isolate y prime: 2 y prime equals 5 y, so y prime equals 2.5 y. Here a equals 2.5: the solutions are C times e to the 2.5 x. Answer A forgets to divide by 2. Answer B gets the sign wrong when moving 5 y.",
+  "08-rediger": "On the exam: three lines. One: write the equation in the form y prime equals a y, and give a. Two: quote the course: the solutions are the functions x maps to C e to the a x. Three: state that C is any real number.",
+  "09-defi": "Your turn! Solve y prime equals minus 0.5 y. Then find the solution that equals 4 at 0. Pause and work it out!",
+  "09b-correction": "Worked solution. Here a equals minus 0.5: the solutions are C times e to the minus 0.5 x. At 0, e to the 0 equals 1, so the solution equals C. We want 4: C equals 4. The solution is 4 times e to the minus 0.5 x. It decreases, because a is negative.",
+  "10-finale": "What you learned. The solutions of y prime equals a y are the functions C times e to the a x, with C real. Isolate y prime before reading a. And if a is positive, the solutions move away from 0; if it is negative, they get closer to it.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

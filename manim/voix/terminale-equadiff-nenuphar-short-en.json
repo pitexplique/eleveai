@@ -1,0 +1,8 @@
+{
+  "00-accroche": "A water lily doubles its area every day. After 30 days, it covers the whole pond. When did it cover half of it?",
+  "01-image": "Its growth rate is proportional to its area: S prime equals a S. So S of t equals C e to the a t. Here, e to the a equals 2: the area doubles every day. Look: almost nothing for days, then everything all at once.",
+  "02-question": "Question! On which day did it cover half of the pond? A : day 29. B : day 15. C : day 28. Pause and choose!",
+  "02b-reponse": "Answer A. Day 29! It doubles in one day: half the day before, then the whole pond. Answer B thinks the growth is steady. Answer C goes back one day too many.",
+  "03-commentaire": "And a quarter of the pond: which day was that? Comment below!",
+  "04-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}

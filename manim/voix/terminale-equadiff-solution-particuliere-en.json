@@ -1,0 +1,17 @@
+{
+  "00-garde": "Checking a particular solution. Is one single solution enough to find them all?",
+  "01-situation": "Meet Théo. He is a biologist. A pollutant flows into a pond, more and more slowly, while the water gets rid of it little by little. Théo wants to predict the amount of pollutant in the water, day after day.",
+  "02-idee": "The model: q prime equals minus q plus 10 e to the minus t. q is the amount of pollutant, in kilograms, and t the time, in days. The minus q is the pond cleaning itself. The 10 e to the minus t is the pollutant flowing in. It is not a constant: the formula for y prime equals a y plus b does not work.",
+  "03-theoreme": "The theorem. If g is a particular solution of y prime equals a y plus f, then all the solutions are the functions g plus C times e to the a x, with C real. So it is enough to find just one, and to add the solutions of y prime equals a y.",
+  "04-question": "Question! The constant function minus 3: is it a solution of y prime equals 2 y plus 6? A : yes. B : no. C : only at 0. Pause and choose!",
+  "04b-reponse": "Answer A. The derivative of a constant is zero. And 2 times minus 3, plus 6, gives 0 too. It is equal for every x. Answer B forgets to compute. Answer C does not see that nothing depends on x.",
+  "05-appliquer": "Back to Théo. He tries g of t equals 10 t e to the minus t. Differentiate a product: g prime equals 10 e to the minus t, minus 10 t e to the minus t. That is minus g, plus 10 e to the minus t: g is a solution. So all the solutions are q of t equals 10 t e to the minus t, plus C e to the minus t.",
+  "06-piege": "Here's the trap! You add C e to the a x, with the a of the equation. Not a simple constant C. And not C times g. For Théo, a equals minus 1: you add C e to the minus t.",
+  "07-question": "Question! The function x is a particular solution of y prime equals minus y plus x plus 1. What are all the solutions? A : x plus C. B : C times e to the x, plus x. C : C times e to the minus x, plus x. Pause and choose!",
+  "07b-reponse": "Answer C. Let's check: g prime is 1, and minus x plus x plus 1 is 1. Here a equals minus 1: you add C e to the minus x. Answer A adds a simple constant. Answer B gets the sign of a wrong.",
+  "08-rediger": "On the exam: three lines. One: compute g prime. Two: show that g prime equals a g plus f, for every x. Three: conclude that the solutions are g plus C e to the a x, with C real.",
+  "09-defi": "Your turn! Show that g of x equals 2 x plus 1 is a solution of y prime equals minus y plus 2 x plus 3. Then give all the solutions. Pause and work it out!",
+  "09b-correction": "Worked solution. g prime is 2. And minus, 2 x plus 1, plus 2 x plus 3, gives 2 too. So g is a solution. Here a equals minus 1: the solutions are 2 x plus 1, plus C e to the minus x.",
+  "10-finale": "What you learned. To check a solution, differentiate and substitute. One particular solution g is enough: the others are g plus C e to the a x. And you add C e to the a x, never a simple constant.",
+  "11-abonne": "Practice on eleve A I dot F R, or on YouTube: eleve A I nine seven four!"
+}
