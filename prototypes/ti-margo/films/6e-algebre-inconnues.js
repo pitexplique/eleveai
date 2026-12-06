@@ -25,19 +25,19 @@ FILMS['inconnues']=function(outils){
 
   /* L'ananas et le melon, leur accolade « 7 € », et une étiquette au-dessus de chacun */
   function paire(c,T,{eA='',eM='',cA,cM,u=1}={}){
-    alFruit(c,'ananas',IS_A[0],IS_A[1],1.35,u); alFruit(c,'melon',IS_M[0],IS_M[1],1.35,u);
+    alFruit(c,'ananas',IS_A[0],IS_A[1],1.6,u); alFruit(c,'melon',IS_M[0],IS_M[1],1.6,u);
     ecrire(c,'+',340,310,64,AL_BLANC);
-    alAccolade(c,150,530,385,{u,txt:'7 €',taille:60});
+    alAccolade(c,150,530,400,{u,txt:'7 €',taille:62});
     if(eA) alPrix(c,eA,IS_A[0],140,48,cA?{coul:cA}:{}); if(eM) alPrix(c,eM,IS_M[0],150,48,cM?{coul:cM}:{}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : 2 citrons + 1 mangue = 7 € ; la mangue 3 € ; un citron ? */
       const tc=m4(2), tm=m4(5), t7=m4(8), t3=m4(13), tq=m4(18);
-      if(T>=tc){ alFruit(c,'citron',190,310,1.3,alAp(T,tc,.4)); alFruit(c,'citron',320,310,1.3,alAp(T,tc+.15,.4)); }
-      if(T>=tm){ ecrire(c,'+',420,310,64,AL_BLANC); alFruit(c,'mangue',530,310,1.3,alAp(T,tm,.4)); }
-      if(T>=t7) alAccolade(c,120,610,385,{u:alAp(T,t7,.4),txt:'7 €',taille:60});
-      if(T>=t3) alPrix(c,'3 €',530,160,48);
-      if(T>=tq){ alPrix(c,'? €',190,165,48,{coul:'#c92a2a'}); alPrix(c,'? €',320,165,48,{coul:'#c92a2a'}); etiqCraie(c,'1 citron ?',850,320,58*alZ(T,tq),AL_TOTAL); }
+      if(T>=tc){ alFruit(c,'citron',170,310,1.6,alAp(T,tc,.4)); alFruit(c,'citron',330,310,1.6,alAp(T,tc+.15,.4)); }
+      if(T>=tm){ ecrire(c,'+',430,310,64,AL_BLANC); alFruit(c,'mangue',545,310,1.6,alAp(T,tm,.4)); }
+      if(T>=t7) alAccolade(c,100,630,400,{u:alAp(T,t7,.4),txt:'7 €',taille:60});
+      if(T>=t3) alPrix(c,'3 €',545,170,48);
+      if(T>=tq){ alPrix(c,'? €',170,190,48,{coul:'#c92a2a'}); alPrix(c,'? €',330,190,48,{coul:'#c92a2a'}); etiqCraie(c,'1 citron ?',850,320,58*alZ(T,tq),AL_TOTAL); }
       tab.maj(); return; }
     if(T>=finR&&T<com){ /* réponse puis ouf : il faut une 2e information ; l'étiquette de l'ananas dit 4 € */
       const enOuf=T>=ouf, t4=enOuf?m3(5):1e9, t3=enOuf?m3(13):1e9;

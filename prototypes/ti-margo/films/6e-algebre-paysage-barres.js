@@ -22,19 +22,19 @@ FILMS['barres']=function(outils){
     '06-piege':13.845,'07-question':23.335,'07b-reponse':10.03,'08-defi':16.335,'08b-correction':13.075,'09-finale':12.625,'10-abonne':6.1};
   let S0=null; const K=(cl,i)=>S0.k(cl,i);
   const zz=alZ, ap=alAp;
-  /* Le grand schéma : k = 15 px par kilo (petite 18 → 270 ; écart 12 → 180 ; grande 30 → 450) */
-  const k=15, X0=250, H=90, YP=170, YG=300, WP=18*k, WE=12*k, XB=X0+WP+WE+22;
+  /* Le grand schéma : k = 15 px par kilo (petite 18 → 324 ; écart 12 → 216 ; grande 30 → 540) */
+  const k=18, X0=240, H=100, YP=150, YG=290, WP=18*k, WE=12*k, XB=X0+WP+WE+22;
   /* Question 1 : 3 barres égales de 9 (k1 = 14,5 → 130,5 chacune) ; question 2 : petit 8, écart 4 (k2 = 18) */
-  const k1=130/9, k2=18;
+  const k1=165/9, k2=26;
   /* Défi : 300 g → 180 px (k3 = 0,6) */
-  const k3=.6;
+  const k3=.7;
   alVerifier(k,[[WP,18,'petite'],[WE,12,'écart'],[WP+WE,30,'grande']],'barres schéma');
-  alVerifier(k1,[[130,9,'Q1 part']],'barres Q1'); alVerifier(k2,[[144,8,'Q2 petit'],[72,4,'Q2 écart']],'barres Q2'); alVerifier(k3,[[180,300,'défi petit'],[360,600,'défi grand']],'barres défi');
+  alVerifier(k1,[[165,9,'Q1 part']],'barres Q1'); alVerifier(k2,[[208,8,'Q2 petit'],[104,4,'Q2 écart']],'barres Q2'); alVerifier(k3,[[210,300,'défi petit'],[420,600,'défi grand']],'barres défi');
 
   /* Le grand schéma, avec ce qu'on choisit d'y voir */
   function schema(c,T,{uP=1,uG=1,uE=1,aE=1,txtP='?',txtG='?',txtE='12',acc=1,accTxt='48 kg',acc2='en tout',lblP=1,lblG=1,egal=0}={}){
-    if(lblP) ecrire(c,'petite',X0-120,YP+H/2,46*Math.min(1.15,lblP),AL_BLANC);
-    if(lblG) ecrire(c,'grande',X0-120,YG+H/2,46*Math.min(1.15,lblG),AL_BLANC);
+    if(lblP) ecrire(c,'petite',X0-125,YP+H/2,46*Math.min(1.15,lblP),AL_BLANC);
+    if(lblG) ecrire(c,'grande',X0-125,YG+H/2,46*Math.min(1.15,lblG),AL_BLANC);
     const cp=egal?AL_OK:AL_BAR;
     alBarre(c,X0,YP,WP,H,{u:uP,coul:cp,txt:txtP});
     alBarre(c,X0,YG,WP,H,{u:uG,coul:cp,txt:txtG});
@@ -61,11 +61,11 @@ FILMS['barres']=function(outils){
         return; }
       if(T>=S.co){ /* correction : petit = 1 barre, grand = 2 barres ; 3 barres ; 900 ÷ 3 = 300 */
         const tP=K('08b-correction',5), tG=K('08b-correction',11), t3=K('08b-correction',12), t9=K('08b-correction',16), t300=K('08b-correction',21), tg6=K('08b-correction',29);
-        const XC=230, W1=300*k3, YC1=170, YC2=290, HC=80;
-        if(T>=tP){ ecrire(c,'petit',XC-110,YC1+HC/2,44,AL_BLANC); alBarre(c,XC,YC1,W1,HC,{u:ap(T,tP,.5),txt:T>=t300?'300':T>=t3?'1':'?',taille:46}); }
-        if(T>=tG){ ecrire(c,'grand',XC-110,YC2+HC/2,44,AL_BLANC); alParts(c,XC,YC2,2*W1,HC,2,{u:ap(T,tG,.6),txts:T>=t300?['300','300']:T>=t3?['2','3']:['?','?'],taille:46}); }
+        const XC=150, W1=300*k3, YC1=160, YC2=290, HC=95;
+        if(T>=tP){ ecrire(c,'petit',XC-95,YC1+HC/2,46,AL_BLANC); alBarre(c,XC,YC1,W1,HC,{u:ap(T,tP,.5),txt:T>=t300?'300':T>=t3?'1':'?',taille:46}); }
+        if(T>=tG){ ecrire(c,'grand',XC-95,YC2+HC/2,46,AL_BLANC); alParts(c,XC,YC2,2*W1,HC,2,{u:ap(T,tG,.6),txts:T>=t300?['300','300']:T>=t3?['2','3']:['?','?'],taille:46}); }
         if(T>=t9) alAccoladeV(c,XC+2*W1+18,YC1,YC2+HC,{u:ap(T,t9,.4),txt:'900 g',txt2:'en tout'});
-        if(T>=t3&&T<t300) ecrire(c,'3 barres en tout',XC+W1,430,48*(T>=K('08b-correction',15)?1:0)*zz(T,K('08b-correction',15)),AL_TOTAL);
+        if(T>=t3&&T<t300) ecrire(c,'3 barres en tout',XC+W1,440,48*(T>=K('08b-correction',15)?1:0)*zz(T,K('08b-correction',15)),AL_TOTAL);
         alProg(c,[[t9,'900'],[K('08b-correction',18),'900 ÷'],[K('08b-correction',20),'900 ÷ 3'],[t300,'900 ÷ 3 = 300']],T,528,510,58,AL_BLANC);
         if(T>=K('08b-correction',24)) ecrire(c,'petit pot : 300 g',528,590,50*zz(T,K('08b-correction',24)),AL_OK);
         if(T>=tg6) ecrire(c,'grand pot : 600 g',528,665,50*zz(T,tg6),AL_OK);
@@ -73,43 +73,43 @@ FILMS['barres']=function(outils){
       if(T>=S.de){ /* le défi : deux pots de miel, le grand = le double du petit, 900 g en tout */
         alBandeauDefi(c,T,S.de);
         const tp=K('08-defi',7), td=K('08-defi',15), t9=K('08-defi',19), tq=K('08-defi',30);
-        if(T>=tp){ const u=ap(T,tp,.6); c.globalAlpha=u; alPot(c,250,520,130,130,1,'petit'); alPot(c,480,520,130,260,1,'grand'); c.globalAlpha=1; }
+        if(T>=tp){ const u=ap(T,tp,.6); c.globalAlpha=u; alPot(c,150,550,170,180,1,'petit'); alPot(c,420,550,170,360,1,'grand'); c.globalAlpha=1; }
         if(T>=td){ const z=zz(T,td); ecrire(c,'grand pot :',810,220,48*z,AL_BLANC); ecrire(c,'le double du petit',810,280,48*z,AL_TOTAL); }
         if(T>=t9) ecrire(c,'900 g ensemble',810,390,52*zz(T,t9),AL_TOTAL);
         if(T>=tq) etiqCraie(c,'petit pot : ? g',810,490,50*zz(T,tq),'#ffd43b');
         return; }
       if(T>=S.q2){ /* question 2 : somme 20, le grand dépasse le petit de 4 (petit 8, écart 4 : longueurs justes) */
-        const XQ=110, YQ1=220, YQ2=340, HQ=80, WQ=8*k2, WEQ=4*k2;
+        const XQ=-55, YQ1=180, YQ2=360, HQ=100, WQ=8*k2, WEQ=4*k2;
         const tb=K('07-question',1), t20=K('07-question',6), tg=K('07-question',8), t4=K('07-question',13);
         const rR=S.r2, tRet=K('07b-reponse',3), t16=K('07b-reponse',8), t8=K('07b-reponse',13), tP=K('07b-reponse',17), tG=K('07b-reponse',20);
         const aE=T<tRet?1:T<tG?1-.8*ap(T,tRet+.3,1):1;
-        if(T>=tb){ ecrire(c,'petit',XQ-58,YQ1+HQ/2,40,AL_BLANC); alBarre(c,XQ,YQ1,WQ,HQ,{u:ap(T,tb,.5),txt:T>=t8?'8':'?',taille:46}); }
-        if(T>=tg){ ecrire(c,'grand',XQ-58,YQ2+HQ/2,40,AL_BLANC); alBarre(c,XQ,YQ2,WQ,HQ,{u:ap(T,tg,.5),txt:T>=t8?'8':'?',taille:46}); }
-        if(T>=t4) alEcart(c,XQ+WQ,YQ2,WEQ,HQ,{u:ap(T,t4,.4),alpha:aE,txt:'4',taille:44});
-        if(T>=t20) alAccoladeV(c,XQ+WQ+WEQ+14,YQ1,YQ2+HQ,{u:ap(T,t20,.4),txt:T>=t16&&T<tG?'16':'20',w:18,ecart:12});
+        if(T>=tb){ ecrire(c,'petit',XQ,YQ1-32,46,AL_BLANC,'left'); alBarre(c,XQ,YQ1,WQ,HQ,{u:ap(T,tb,.5),txt:T>=t8?'8':'?',taille:54}); }
+        if(T>=tg){ ecrire(c,'grand',XQ,YQ2-32,46,AL_BLANC,'left'); alBarre(c,XQ,YQ2,WQ,HQ,{u:ap(T,tg,.5),txt:T>=t8?'8':'?',taille:54}); }
+        if(T>=t4) alEcart(c,XQ+WQ,YQ2,WEQ,HQ,{u:ap(T,t4,.4),alpha:aE,txt:'4',taille:52});
+        if(T>=t20) alAccoladeV(c,XQ+WQ+WEQ+14,YQ1,YQ2+HQ,{u:ap(T,t20,.4),txt:T>=t16&&T<tG?'16':'20',w:22,ecart:14,taille:64});
         if(T>=rR){
-          if(T>=t16) ecrire(c,'il reste 16',230,520,52*zz(T,t16),AL_ECART);
-          if(T>=tP) ecrire(c,'petit : 8',230,600,50*zz(T,tP),AL_OK);
-          if(T>=tG) ecrire(c,'grand : 12',230,670,50*zz(T,tG),AL_OK); }
+          if(T>=t16) ecrire(c,'il reste 16',170,545,58*zz(T,t16),AL_ECART);
+          if(T>=tP) ecrire(c,'petit : 8',170,625,56*zz(T,tP),AL_OK);
+          if(T>=tG) ecrire(c,'grand : 12',170,700,56*zz(T,tG),AL_OK); }
         return; }
       if(T>=S.pi){ /* le piège : 48 en deux d'un coup → 24 et 24, les deux ruches auraient autant (faux) */
         alBandeauPiege(c,T,S.pi);
         const t24=K('06-piege',13), tAu=K('06-piege',21), tD=K('06-piege',22);
-        if(T>=t24){ const u=ap(T,t24,.5); ecrire(c,'petite',75,250,40,AL_BLANC); ecrire(c,'grande',75,370,40,AL_BLANC);
-          alBarre(c,150,210,24*k,80,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR}); alBarre(c,150,330,24*k,80,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR});
-          if(T>=tAu) etiqCraie(c,'autant ? ✗',330,480,50*zz(T,tAu),AL_FAUX); }
-        if(T>=K('06-piege',7)) alTexteBarre(c,T,tAu,'48 en deux',800,190,52,AL_BLANC);
-        if(T>=t24) ecrire(c,'24 et 24',800,270,52*zz(T,t24),AL_BLANC);
-        if(T>=tD){ ecrire(c,'① on retire',800,420,52*zz(T,tD),AL_ECART); if(T>=K('06-piege',27)) ecrire(c,"l’écart de 12",800,480,52*zz(T,K('06-piege',27)),AL_ECART); }
-        if(T>=K('06-piege',30)) ecrire(c,'② on partage',800,590,52*zz(T,K('06-piege',30)),AL_OK);
+        if(T>=t24){ const u=ap(T,t24,.5); ecrire(c,'petite',40,255,44,AL_BLANC); ecrire(c,'grande',40,385,44,AL_BLANC);
+          alBarre(c,175,210,24*k,90,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR}); alBarre(c,175,340,24*k,90,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR});
+          if(T>=tAu) etiqCraie(c,'autant ? ✗',390,500,50*zz(T,tAu),AL_FAUX); }
+        if(T>=K('06-piege',7)) alTexteBarre(c,T,tAu,'48 en deux',850,190,52,AL_BLANC);
+        if(T>=t24) ecrire(c,'24 et 24',850,270,52*zz(T,t24),AL_BLANC);
+        if(T>=tD){ ecrire(c,'① on retire',850,420,52*zz(T,tD),AL_ECART); if(T>=K('06-piege',27)) ecrire(c,"l’écart de 12",850,480,52*zz(T,K('06-piege',27)),AL_ECART); }
+        if(T>=K('06-piege',30)) ecrire(c,'② on partage',850,590,52*zz(T,K('06-piege',30)),AL_OK);
         return; }
       if(T>=S.q1){ /* question 1 : 3 barres égales, 27 en tout */
-        const XQ=40, WQ=3*130, YQ=240, HQ=100;
+        const XQ=-70, WQ=3*165, YQ=210, HQ=130;
         const tb=K('05-question',4), t27=K('05-question',9), t9=K('05b-reponse',11), tU=K('05b-reponse',15);
-        if(T>=tb) alParts(c,XQ,YQ,WQ,HQ,3,{u:ap(T,tb,.6),txts:T>=t9?['9','9','9']:['?','?','?'],taille:54});
-        if(T>=t27) alAccolade(c,XQ,XQ+WQ,YQ+HQ+12,{u:ap(T,t27,.4),txt:'27',taille:58});
-        if(T>=S.r1){ alProg(c,[[K('05b-reponse',7),'27'],[K('05b-reponse',8),'27 ÷'],[K('05b-reponse',10),'27 ÷ 3'],[t9,'27 ÷ 3 = 9']],T,235,555,60,AL_BLANC);
-          if(T>=tU) etiqCraie(c,'1 barre = 9',235,650,54*zz(T,tU),AL_OK); }
+        if(T>=tb) alParts(c,XQ,YQ,WQ,HQ,3,{u:ap(T,tb,.6),txts:T>=t9?['9','9','9']:['?','?','?'],taille:62});
+        if(T>=t27) alAccolade(c,XQ,XQ+WQ,YQ+HQ+12,{u:ap(T,t27,.4),txt:'27',taille:64});
+        if(T>=S.r1){ alProg(c,[[K('05b-reponse',7),'27'],[K('05b-reponse',8),'27 ÷'],[K('05b-reponse',10),'27 ÷ 3'],[t9,'27 ÷ 3 = 9']],T,180,575,64,AL_BLANC);
+          if(T>=tU) etiqCraie(c,'1 barre = 9',180,670,58*zz(T,tU),AL_OK); }
         return; }
       if(T>=S.e3){ /* partager : 36 ÷ 2 = 18 ; la grande 18 + 12 = 30 ; on vérifie 18 + 30 = 48 */
         const t18=K('04-partager',4), tGr=K('04-partager',14), t30=K('04-partager',17), tV=K('04-partager',19), t48=K('04-partager',24);
@@ -136,12 +136,12 @@ FILMS['barres']=function(outils){
       if(T>=S.sit){ /* Romy et ses deux ruches ; 48 kg en tout, la grande 12 kg de plus */
         brRomy(c,55,745,1.3,T,T>=K('01-situation',9)&&T<K('01-situation',13)?'leve':'bas');
         const tA=K('01-situation',4), tR=K('01-situation',16), t48=K('01-situation',20), t12=K('01-situation',34);
-        if(T>=tA) ecrire(c,'apicultrice',640,95,56*zz(T,tA),'#ffd43b');
-        if(T>=tR){ const u=ap(T,tR,.6); c.globalAlpha=u; alRuche(c,470,560,150,200); alRuche(c,770,560,170,320); c.globalAlpha=1;
-          ecrire(c,'petite',470,610,42,AL_BLANC); ecrire(c,'grande',770,610,42,AL_BLANC);
-          for(let i=0;i<5;i++){ const a=T*1.4+i*1.3, cx=i<2?470:770, r=i<2?110:130; alAbeille(c,cx+Math.cos(a)*r,(i<2?300:180)+Math.sin(a*1.3)*40,1.1,T+i); } }
-        if(T>=K('01-situation',25)) etiqCraie(c,'48 kg de miel en tout',620,680,48*zz(T,K('01-situation',25)),AL_TOTAL);
-        if(T>=t12) etiqCraie(c,'+ 12 kg',960,380,44*zz(T,t12),AL_ECART);
+        if(T>=tA) ecrire(c,'apicultrice',560,70,56*zz(T,tA),'#ffd43b');
+        if(T>=tR){ const u=ap(T,tR,.6); c.globalAlpha=u; alRuche(c,480,570,180,230); alRuche(c,790,570,200,360); c.globalAlpha=1;
+          ecrire(c,'petite',480,615,42,AL_BLANC); ecrire(c,'grande',790,615,42,AL_BLANC);
+          for(let i=0;i<5;i++){ const a=T*1.4+i*1.3, cx=i<2?480:790, r=i<2?120:140; alAbeille(c,cx+Math.cos(a)*r,(i<2?290:230)+Math.sin(a*1.3)*40,1.1,T+i); } }
+        if(T>=K('01-situation',25)) etiqCraie(c,'48 kg de miel en tout',630,680,48*zz(T,K('01-situation',25)),AL_TOTAL);
+        if(T>=t12) etiqCraie(c,'+ 12 kg',840,140,44*zz(T,t12),AL_ECART);
         return; }
     } });
   return film;

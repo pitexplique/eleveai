@@ -3,9 +3,9 @@
    48 kg de miel, la grande ruche 12 kg de plus. Ti Margo partage 48 en deux : 24 et 24… pareil ! Faux.
    Question : C, on retire 12 de 48 d'abord. Réponse : le morceau de 12 s'efface, 48 − 12 = 36, 36 ÷ 2 = 18.
    Ouf : 18 et 30 (le morceau revient), 18 + 30 = 48. Commentaire : somme 30, écart 6, le petit ?
-   ⛔⛔ Longueurs JUSTES (k = 15 px par kilo ; commentaire : petit 12, écart 6). Rien d'important sous y ≈ 600 entre x 290 et 760.
+   ⛔⛔ Longueurs JUSTES (k = 20 px par kilo ; commentaire : petit 12, écart 6). Rien d'important sous y ≈ 600 entre x 290 et 760.
    ============================================================ */
-const BS_K=15, BS_X=150, BS_H=90, BS_YP=180, BS_YG=300;
+const BS_K=20, BS_X=150, BS_H=100, BS_YP=160, BS_YG=290;
 
 FILMS['barres']=function(outils){
   const DUR={'00-accroche':11.945,'01-verifier':8.105,'02-question':17.155,'02b-reponse':10.205,'03-ouf':8.83,'04-commentaire':10.36,'05-abonne':6.1};
@@ -52,12 +52,12 @@ FILMS['barres']=function(outils){
       const u=alAp(T,finTitre,.6); c.globalAlpha=u; alRuche(c,200,520,150,200); alRuche(c,430,520,170,320); c.globalAlpha=1;
       ecrire(c,'petite',200,575,40,AL_BLANC); ecrire(c,'grande',430,575,40,AL_BLANC);
       for(let i=0;i<4;i++){ const a=T*1.4+i*1.6; alAbeille(c,(i<2?200:430)+Math.cos(a)*120,(i<2?250:140)+Math.sin(a*1.3)*35,1,T+i); }
-      if(T>=m0(16)) etiqCraie(c,'+ 12 kg',650,250,50*alZ(T,m0(16)),AL_ECART);
+      if(T>=m0(16)) etiqCraie(c,'+ 12 kg',610,250,50*alZ(T,m0(16)),AL_ECART);
       const t24=m0(22);
       if(T>=m0(17)){ alProg(c,[[m0(18),'48'],[m0(19),'48 ÷'],[m0(21),'48 ÷ 2'],[t24,'48 ÷ 2 = 24']],T,820,120,56,AL_BLANC);
         if(T>=m1(13)) alBarreTrait(c,T,m1(13),820,120,330); }
       if(T>=t24){ const z=alZ(T,t24); etiqCraie(c,'24 kg',200,410,52*z,AL_BLANC); etiqCraie(c,'24 kg',430,410,52*z,AL_BLANC); }
-      if(T>=reg){ if(T>=m1(6)) ecrire(c,'pareil !',820,230,54*alZ(T,m1(6)),AL_FAUX);
+      if(T>=reg){ if(T>=m1(6)) ecrire(c,'pareil !',850,230,54*alZ(T,m1(6)),AL_FAUX);
         if(T>=m1(9)) ecrire(c,'la grande :',820,340,52*alZ(T,m1(9)),AL_TOTAL); if(T>=m1(15)) ecrire(c,'12 de plus !',820,405,52*alZ(T,m1(15)),AL_TOTAL); }
       tab.maj(); return; }
     tab.maj();
