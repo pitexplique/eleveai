@@ -240,8 +240,8 @@ async function televerser(token, v, m, urlLongue, visibilite, publieA) {
       description: description(v, m, urlLongue),
       tags: v.tags || [],
       categoryId: m.categorie || "27",
-      defaultLanguage: m.langue || "fr",
-      defaultAudioLanguage: m.langue || "fr",
+      defaultLanguage: v.langue || m.langue || "fr", // 06/12 : une vidéo anglaise porte `langue: "en"`
+      defaultAudioLanguage: v.langue || m.langue || "fr",
     },
     // Programmée : YouTube exige « private » + publishAt, et la rend publique à l'heure dite.
     status: publieA
