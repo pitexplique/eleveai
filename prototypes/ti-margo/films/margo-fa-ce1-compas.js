@@ -61,7 +61,7 @@ FILMS['compas']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte.repFa9 .q{font-size:40px!important;margin-bottom:36px;} #carte.repFa9 #pause{display:none;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;font-size:54px;line-height:1.05;} #carte.repFa9 .q{font-size:40px!important;margin-bottom:36px;} #carte.repFa9 #pause{display:none;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJe0=m0('Je'), tTrace0=m0('trace'), tLune0=m0('lune'), tCompas0=m0('compas'), tOups0=m0('Oups'), tTordu0=m0('tordu');
   const mq=(w,n=1)=>mot('01-question',w,n), tPourquoiQ=mq('Pourquoi');
