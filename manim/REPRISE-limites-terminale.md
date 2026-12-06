@@ -1686,3 +1686,45 @@ mises dessus. ⚠️ `s1` et `s2` étaient les deux seuls shorts marqués ✅ da
 seul lui sait s'il parlait de la vidéo ou de la parole. La réponse change le périmètre
 (4 shorts → 6) et le volume de coupe (89 s → 131 s). ⏳ **Porté au chef, rien n'est
 coupé, aucun HD n'est lancé sur `s1` ni `s2`.**
+
+## 14.7 LA RELECTURE À L'IMAGE — 27 ÉCRANS SUR 27
+
+`ecrans-limites.sh` a extrait **15 + 6 + 6 = 27 images sur 27 attendues, 0 échec**, et
+les trois planches sont faites. ⛔ **Des PNG produits ne sont pas des PNG regardés** :
+les 27 ont été ouverts.
+
+**Ce que l'image confirme :**
+- ✅ `e6 03-theoreme` — les **quatre** étapes sont à la même taille ; ③ ne se lit plus
+  comme une annotation de ②.
+- ✅ `e6 04b-reponse` — « les limites / aux bornes » à pleine taille, alignée sur
+  ①③④.
+- ✅ `e6 07b-reponse` — les **deux blocs rouges sont enfin de la même taille**, et le
+  **corail** porte « 499 n'est pas une limite » sans s'éteindre.
+- ✅ `e6 08-rediger` et `09b-correction` — la ligne d'INTERPRÉTATION, celle que l'élève
+  recopie, n'est plus la plus petite de son écran.
+- ✅ `s1 01-image` et `s2 01-image` — **Ti-Margo est franchement sous le texte.**
+- ✅ `s1 00-accroche` et `s2 00-accroche` — **le badge est franchement sous le titre**,
+  ce qui confirme à l'œil les +0,158 et +0,186 du § 14.1.
+- ⚠️ `s2 02b-reponse` — la tête de la mascotte monte près de « A oublie le 2 », **sans
+  toucher**. C'est le frôlement à +0,055, et le relevé du 02/12 le classait MINEUR.
+  L'image donne raison au relevé **et** au seuil : ni franc, ni muet.
+
+**Ce que l'image a trouvé, et qu'aucune alarme ne disait :**
+⛔⛔ Sur `e6 07b`, la correction du `COULOIR-VIDE` avait rendu l'écran **vrai et
+illisible** : avec `depuis=70` dans une fenêtre qui s'arrêtait à 84, la bande ne
+faisait plus que **13,5 % de la largeur** — un liseré ambre au bord droit, pendant que
+le texte dit « le couloir se referme ». ✅ Fenêtre portée à 144 ans : la bande court
+sur **45 %** et le marcheur y entre sous l'œil. ⛔ La bande elle-même n'a pas bougé.
+⭐ **Une correction juste peut dégrader l'écran, et seule l'image le dit.**
+
+**Les mineurs revus, non corrigés, et pourquoi :**
+`e6 01-situation` (« poissons » près de « 500 ») · `e6 09b` (le bloc de droite aligné
+sur ① alors qu'il répond à ②) · `s1 01-image` (la bande couvre l'axe et mord « 10 »)
+· `s1`/`s2 02-question` (l'arc du compte à rebours mord le « ! » — ⛔ `CompteARebours`
+vient de `scripts/stmg/`, objet partagé **hors de ce chantier**).
+
+⚠️ **ET UNE OBSERVATION ÉDITORIALE, qui n'est pas un défaut** : l'écran de fin affiche
+« Abonne-toi ! » et « @eleveai974 », et le standard du 26/11 **ne dit plus
+« abonne-toi »**. L'écran et la voix ne se contredisent pas (la poignée EST la chaîne
+YouTube), mais ils ne se répondent plus. ⛔ Changer l'appel à l'action d'une page de
+fin est une décision de maison, pas une correction de série : **signalé, non touché**.
