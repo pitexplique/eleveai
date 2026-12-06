@@ -31,6 +31,12 @@ function chevaletFa8PE(c,x,y,w,h,yBas,{lueur=0}={}){ c.strokeStyle='#8a5a2b'; c.
   const t=Math.min(w,h)*.8/9, ox=x+(w-9*t)/2, oy=y+(h-9*t)/2;
   for(let k=0;k<81;k++){ const i=k%9, j=Math.floor(k/9); c.fillStyle=coulTuileFa8P(k); c.fillRect(ox+i*t,oy+j*t,t,t); }
   c.strokeStyle='rgba(73,80,87,.55)'; c.lineWidth=1.5; for(let i=0;i<=9;i++){ c.beginPath(); c.moveTo(ox+i*t,oy); c.lineTo(ox+i*t,oy+9*t); c.moveTo(ox,oy+i*t); c.lineTo(ox+9*t,oy+i*t); c.stroke(); } }
+/* Étiquette sur DEUX lignes (même allure qu'etiquetteME) : « petits carreaux » au-dessus des bocaux, sans toucher le chevalet ni la table */
+function etiquette2Fa8PE(c,l1,l2,x,y,taille,{fond='#fff9db',coul='#212529',bord='#868e96',z=1}={}){ if(z<=0) return;
+  const k=Math.min(1.15,z), t=taille*k; c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+  const w=Math.max(c.measureText(l1).width,c.measureText(l2).width)+t*.8, lh=t*1.12, h=2*lh+t*.4;
+  c.fillStyle=fond; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(l1,x,y-lh/2+t*.04); c.fillText(l2,x,y+lh/2+t*.04); c.restore(); }
 /* La petite table et les bocaux de carreaux de couleur */
 function bocauxFa8PE(c,x,yBas,{lueur=0}={}){ const yT=yBas-110;
   c.fillStyle='#a5703f'; c.fillRect(x-10,yT,190,16); c.fillStyle='#8a5a2b'; c.fillRect(x,yT+16,14,94); c.fillRect(x+156,yT+16,14,94);
@@ -239,7 +245,7 @@ FILMS['construire']=function(outils){
     samuelFa8PE(c,540,630,1,{T,tuile:coulTuileFa8P(n)});
     if(T>=tSamuel0&&T<tModeles0) etiquetteME(c,'Samuel',690,128,48,{z:zoom(T,tSamuel0,.45),coul:BLEU});
     if(T>=tMosa0) etiquetteME(c,'mosaïste',202,450,48,{z:zoom(T,tMosa0,.45),coul:'#8a5a2b'});
-    if(T>=tCarreaux0) etiquetteME(c,'petits carreaux',880,585,34,{z:zoom(T,tCarreaux0,.45),coul:ORANGE});
+    if(T>=tCarreaux0) etiquette2Fa8PE(c,'petits','carreaux',962,338,28,{z:zoom(T,tCarreaux0,.45),coul:ORANGE});
     if(T>=tQuadr0) etiquetteME(c,'un quadrillage',780,150,40,{z:zoom(T,tQuadr0,.45),coul:BLEU});
     tab.maj();
   }

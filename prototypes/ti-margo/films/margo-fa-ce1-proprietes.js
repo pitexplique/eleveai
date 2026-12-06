@@ -74,8 +74,8 @@ FILMS['proprietes']=function(outils){
       cahierFa7E(c,FX,FY,FW,FH); const l=T>=tDeuxC?Math.min(1,(T-tDeuxC)*3):0;
       figureFA(c,FEUILLE,{coul:null,trait:'#495057',lw:6,ombre:false,lueurCotes:{1:l,3:l}});
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,170,95,58,{z:zoom(T,tToiC,.45),coul:'#c92a2a'});
-      if(T>=tRectC) etiquetteME(c,'un rectangle',875,250,50,{z:zoom(T,tRectC,.45),coul:'#2b8a3e'});
-      if(T>=tDeuxC) etiquetteME(c,'2 grands côtés',875,370,46,{z:zoom(T,tDeuxC,.45),coul:BLEU});
+      if(T>=tRectC) etiquetteME(c,'un rectangle',875,250,43,{z:zoom(T,tRectC,.45),coul:'#2b8a3e'});
+      if(T>=tDeuxC) etiquetteME(c,'2 grands côtés',875,370,39,{z:zoom(T,tDeuxC,.45),coul:BLEU});
       if(T>=tMemeC) rondNombreE(c,'?',880,510,62,{z:zoom(T,tMemeC,.5),coul:ORANGE});
       tab.maj(); return; }
 

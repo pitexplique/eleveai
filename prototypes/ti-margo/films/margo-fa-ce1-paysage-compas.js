@@ -160,7 +160,7 @@ FILMS['compas']=function(outils){
         tab.maj(); return; }
       /* la réponse : le compas se repose, la pointe en O, la mine tombe pile sur B ; 4 cm */
       if(T>=tMeme2){ c.save(); c.globalAlpha=.95; compasFA(c,...O,E,{a:aB,h:130,z:zoom(T,tMeme2,.45),lueurMine:T>=tMine2?1:0}); c.restore(); }
-      if(T>=tQuatre2){ traitFa9PE(c,O,B,1,{coul:ROSE,lw:7,lueur:1}); coteFA(c,...O,...B,`4${NBSP}cm`,{dec:-48,taille:46,vis:zoom(T,tQuatre2,.45),coul:ROSE,lueur:1}); }
+      if(T>=tQuatre2){ traitFa9PE(c,O,B,1,{coul:ROSE,lw:7,lueur:1}); coteFA(c,...O,...pol(...O,E-80,aB),`4${NBSP}cm`,{dec:-92,taille:46,vis:zoom(T,tQuatre2,.45),coul:ROSE,lueur:1}); }
       if(T>=tMeme2) etiquetteME(c,'même distance',270,628,42,{z:zoom(T,tMeme2,.45),coul:VERT});
       tab.maj(); return; }
 
@@ -231,7 +231,7 @@ FILMS['compas']=function(outils){
     victorFa9PE(c,735,610,{main:[K.tx+6,K.ty-22],T,s:.86});
     if(T>=tVictor0) etiquetteME(c,'Victor',900,125,48,{z:zoom(T,tVictor0,.45),coul:BLEU});
     if(T>=tTonnelier0) etiquetteME(c,'tonnelier',900,195,44,{z:zoom(T,tTonnelier0,.45),coul:'#8a5a2b'});
-    if(T>=tFond0) etiquetteME(c,'le fond rond',948,296,34,{z:zoom(T,tFond0,.45),coul:ORANGE});
+    if(T>=tFond0) etiquetteME(c,'le fond rond',924,296,32,{z:zoom(T,tFond0,.45),coul:ORANGE});
     if(T>=tGrand0) etiquetteME(c,'un grand compas',380,535,42,{z:zoom(T,tGrand0,.45),coul:'#495057'});
     tab.maj();
   }
