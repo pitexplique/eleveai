@@ -149,10 +149,10 @@ FILMS['compas']=function(outils){
           c.restore(); } }
       /* le petit compas d'en haut, avec son écartement de 4 cm (la donnée reste écrite) */
       const tPetit=tOQ2+.5;
-      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,15,180,130,{a:0,h:84,z}); }
+      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,24,180,120,{a:0,h:80,z}); }
       /* « 4 cm » : écrit au mot « quatre », il RESTE à sa place pendant le tracé, puis glisse jusqu'au petit compas */
       if(enR||T>=tQuatreQ2){ const g=enR?1:douxE(entreE(T,tOQ2+.4,tOQ2+.9)), L=(a,b)=>a+(b-a)*g;
-        coteFA(c,L(O[0],15),L(O[1],180),L(O[0]+E,145),180*g+O[1]*(1-g),`4${NBSP}cm`,{dec:L(-46,-40),taille:L(44,40),vis:enR||T>=tOQ2?1:zoom(T,tQuatreQ2,.45),coul:ROSE}); }
+        coteFA(c,L(O[0],24),L(O[1],180),L(O[0]+E,144),180*g+O[1]*(1-g),`4${NBSP}cm`,{dec:L(-46,-40),taille:L(44,40),vis:enR||T>=tOQ2?1:zoom(T,tQuatreQ2,.45),coul:ROSE}); }
       if(enR||T>=tBQ2){ pointFa9PE(c,...B,{v:enR?1:zoom(T,tBQ2,.4),lueur:enR&&T>=tB2&&T<tCercle2?1:0});
         const [lx,ly]=pol(...O,E+44,aB); rondNombreE(c,'B',lx,ly,30,{z:enR?1:zoom(T,tBQ2,.45),coul:ROUGE,fond:'rgba(255,255,255,.95)'}); }
       if(!enR){ if(T>=tCombienQ2){ traitFa9PE(c,O,B,entreE(T,tCombienQ2,tCombienQ2+.6),{pointille:true});
