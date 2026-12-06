@@ -974,6 +974,7 @@ empreintes tombent, les planches et les écrans restent valides et on ne rend ri
 diagnostique, et c'est l'auteur qui se trompait — pas la planche.
 
 ### 9.2 L'état, au fil de l'eau
+⛔ **INSTANTANÉ DU 01/12 — PÉRIMÉ.** Il reste vrai à sa date : ⛔ on le date, on ne le réécrit pas. ⭐ L'état vivant est `manim/poste2/CHEF-06-12-ETAT-MESURE.md`.
 
 | ce qu'on mesure | le chiffre | sur combien |
 |---|---|---|
@@ -1078,6 +1079,7 @@ en plus pauvres, et **c'est la note qui porte le travail, pas la session**.
 > `%TEMP%/eleveai-rendu-hd.lock` est libre et intact.
 
 ## 12.1 L'ÉTAT, MESURÉ SUR DOUZE JOURNAUX FRAIS ET COMPLETS
+⛔ **INSTANTANÉ DU 02/12 — PÉRIMÉ.** Il reste vrai à sa date : ⛔ on le date, on ne le réécrit pas. ⭐ L'état vivant est `manim/poste2/CHEF-06-12-ETAT-MESURE.md`.
 
 `python manim/poste2/fraicheur-journaux-limites.py` → **12 sur 12 · 0 périmé ·
 0 incomplet**, donc les chiffres ci-dessous valent. ⛔ **N'en cite aucun si cet
@@ -1197,6 +1199,7 @@ une bouillie.
 > appliquée ce jour-là : la série est exactement dans l'état du § 12.
 
 ## 13.1 L'ÉTAT, REMESURÉ LE 03/12 — ⭐ IDENTIQUE À LA PASSATION, DONC RIEN N'A POURRI
+⛔ **INSTANTANÉ DU 03/12 — PÉRIMÉ.** Il reste vrai à sa date : ⛔ on le date, on ne le réécrit pas. ⭐ L'état vivant est `manim/poste2/CHEF-06-12-ETAT-MESURE.md`.
 
 `fraicheur-journaux-limites.py` → **12/12 · 0 périmé · 0 incomplet**.
 `MARQUES_EXIGEES=1 dry-limites.sh` → **126 écrans lus sur 126**.
