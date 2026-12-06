@@ -146,12 +146,13 @@ FILMS['compas']=function(outils){
         lueur:enR&&T>=tCercle2&&T<tMeme2?1:0,lueurCentre:enR&&T>=tMeme2&&T<tMine2?1:0});
       if(!enR){ const al=T<tOQ2+.4?1:1-entreE(T,tOQ2+.4,tOQ2+.9);
         if(T>=tEcarteQ2&&al>0){ c.save(); c.globalAlpha=al; compasFA(c,...O,E,{a:360*uC,h:130,z:zoom(T,tEcarteQ2,.45)});
-          if(T>=tQuatreQ2&&T<tTraceQ2+.2) coteFA(c,...O,O[0]+E,O[1],`4${NBSP}cm`,{dec:-46,taille:44,vis:zoom(T,tQuatreQ2,.45),coul:ROSE});
           c.restore(); } }
       /* le petit compas d'en haut, avec son écartement de 4 cm (la donnée reste écrite) */
       const tPetit=tOQ2+.5;
-      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,40,180,130,{a:0,h:84,z});
-        coteFA(c,40,180,170,180,`4${NBSP}cm`,{dec:-40,taille:40,vis:z,coul:ROSE}); }
+      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,40,180,130,{a:0,h:84,z}); }
+      /* « 4 cm » : écrit au mot « quatre », il RESTE à sa place pendant le tracé, puis glisse jusqu'au petit compas */
+      if(enR||T>=tQuatreQ2){ const g=enR?1:douxE(entreE(T,tOQ2+.4,tOQ2+.9)), L=(a,b)=>a+(b-a)*g;
+        coteFA(c,L(O[0],40),L(O[1],180),L(O[0]+E,170),180*g+O[1]*(1-g),`4${NBSP}cm`,{dec:L(-46,-40),taille:L(44,40),vis:enR||T>=tOQ2?1:zoom(T,tQuatreQ2,.45),coul:ROSE}); }
       if(enR||T>=tBQ2){ pointFa9PE(c,...B,{v:enR?1:zoom(T,tBQ2,.4),lueur:enR&&T>=tB2&&T<tCercle2?1:0});
         const [lx,ly]=pol(...O,E+44,aB); rondNombreE(c,'B',lx,ly,30,{z:enR?1:zoom(T,tBQ2,.45),coul:ROUGE,fond:'rgba(255,255,255,.95)'}); }
       if(!enR){ if(T>=tCombienQ2){ traitFa9PE(c,O,B,entreE(T,tCombienQ2,tCombienQ2+.6),{pointille:true});
@@ -164,7 +165,7 @@ FILMS['compas']=function(outils){
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : une planche, un cercle à tracer (pointillés), son centre marqué ; A au centre, B sur le cercle, C n'importe où */
-      fondFa9PE(c); const enR=T>=r1, O=[275,395], E=190, PB=pol(...O,E,45), PC=[150,275];
+      fondFa9PE(c); const enR=T>=r1, O=[275,395], E=190, PB=pol(...O,E,45), PC=[190,320];
       const zq=enR?1:zoom(T,q1+.2,.45);
       if(zq>0){ c.save(); c.globalAlpha=Math.min(1,zq); c.setLineDash([14,12]); c.strokeStyle='rgba(73,80,87,.6)'; c.lineWidth=5; c.beginPath(); c.arc(...O,E,0,7); c.stroke(); c.restore();
         c.fillStyle='#212529'; c.beginPath(); c.arc(...O,10*Math.min(1,zq),0,7); c.fill(); }
@@ -175,7 +176,7 @@ FILMS['compas']=function(outils){
         c.save(); if(gris) c.globalAlpha=1-.6*entreE(T,tA1,tA1+.4);
         if(k>0) pointFa9PE(c,...P,{v,r:10,coul:'#e8590c'});
         rondNombreE(c,l,P[0]+dx,P[1]+dy,36,{z:v,coul:enR&&bon?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); c.restore(); };
-      lettre('A',O,tAQ1,-48,48,0); lettre('B',PB,tBQ1,44,-36,1); lettre('C',PC,tCQ1,-30,-44,2);
+      lettre('A',O,tAQ1,-48,48,0); lettre('B',PB,tBQ1,44,-36,1); lettre('C',PC,tCQ1,30,-42,2);
       if(enR&&T>=tPointe1R){ const K=compasFA(c,...O,E,{a:360*uC,h:115,z:zoom(T,tPointe1R,.45),lueurPointe:T>=tCentre1R?1:0}); void K; }
       if(!enR){ if(T>=tPointeQ1) rondNombreE(c,'?',450,120,42,{z:zoom(T,tPointeQ1,.5),coul:ORANGE}); tab.maj(); return; }
       if(T>=tCentre1R&&T<tBouge1R) etiquetteME(c,'au centre',275,625,44,{z:zoom(T,tCentre1R,.45),coul:VERT});
@@ -190,7 +191,7 @@ FILMS['compas']=function(outils){
       if(T>=tEcart3){ c.save(); c.globalAlpha=.92; compasFA(c,...O,E,{a:ANG[0],h:120,z:zoom(T,tEcart3,.45)}); c.restore(); }
       PTS.forEach((P,k)=>{ const tk=tTrois3+k*.12; if(T>=tk) coteFA(c,...O,...P,`3${NBSP}cm`,{dec:-46,taille:42,vis:zoom(T,tk,.45),coul:ROSE}); });
       if(T>=tMeme3) etiquetteME(c,'même distance du centre',520,125,46,{z:zoom(T,tMeme3,.45),coul:VERT});
-      if(T>=tComme3) etiquetteME(c,`l'écartement du compas`,800,575,38,{z:zoom(T,tComme3,.45),coul:ORANGE});
+      if(T>=tComme3){ etiquetteME(c,`l'écartement`,850,548,38,{z:zoom(T,tComme3,.45),coul:ORANGE}); etiquetteME(c,'du compas',850,600,38,{z:zoom(T,tComme3,.45),coul:ORANGE}); }
       tab.maj(); return; }
 
     if(T>=tr){ /* je pique la pointe (le centre), puis je tourne doucement : la mine dessine le cercle, l'écartement ne change pas */
@@ -198,8 +199,8 @@ FILMS['compas']=function(outils){
       const u=entreE(T,tTourne2,tEcart2+1.1), a=360*u;
       cercleFA(c,...O,E,{trait:'#1864ab',lw:9,u,depart:0,centre:T>=tCentre2-.1,lueurCentre:T>=tCentre2&&T<tTourne2?1:0});
       if(T>=tEcart2){ const M=pol(...O,E,a); traitFa9PE(c,O,M,1,{coul:ORANGE,lw:8,lueur:1}); }
-      compasFA(c,...O,E,{a,h:140,z:zoom(T,tr+.1,.45),lueurPointe:(T>=tPique2&&T<tCentre2)||(T>=tSans2&&T<tSans22)?1:0,lueurMine:T>=tTourne2&&T<tSans2?1:0});
       if(T>=tCentre2) etiquetteME(c,'le centre',O[0],O[1]+62,40,{z:zoom(T,tCentre2,.45),coul:ROUGE});
+      compasFA(c,...O,E,{a,h:140,z:zoom(T,tr+.1,.45),lueurPointe:(T>=tPique2&&T<tCentre2)||(T>=tSans2&&T<tSans22)?1:0,lueurMine:T>=tTourne2&&T<tSans2?1:0});
       if(T>=tTourne2&&T<tSans2) etiquetteME(c,'je tourne',150,130,46,{z:zoom(T,tTourne2,.45),coul:BLEU});
       if(T>=tSans2){ etiquetteME(c,'sans bouger',150,130,44,{z:zoom(T,tSans2,.45),coul:ROUGE}); etiquetteME(c,'la pointe',150,200,44,{z:zoom(T,tSans2+.3,.45),coul:ROUGE}); }
       if(T>=tSans22){ etiquetteME(c,'sans changer',885,130,44,{z:zoom(T,tSans22,.45),coul:ORANGE}); etiquetteME(c,`l'écartement`,885,200,44,{z:zoom(T,tEcart2,.45),coul:ORANGE}); }
@@ -230,7 +231,7 @@ FILMS['compas']=function(outils){
     victorFa9PE(c,735,610,{main:[K.tx+6,K.ty-22],T,s:.86});
     if(T>=tVictor0) etiquetteME(c,'Victor',900,125,48,{z:zoom(T,tVictor0,.45),coul:BLEU});
     if(T>=tTonnelier0) etiquetteME(c,'tonnelier',900,195,44,{z:zoom(T,tTonnelier0,.45),coul:'#8a5a2b'});
-    if(T>=tFond0) etiquetteME(c,'le fond rond',930,290,40,{z:zoom(T,tFond0,.45),coul:ORANGE});
+    if(T>=tFond0) etiquetteME(c,'le fond rond',948,296,34,{z:zoom(T,tFond0,.45),coul:ORANGE});
     if(T>=tGrand0) etiquetteME(c,'un grand compas',380,535,42,{z:zoom(T,tGrand0,.45),coul:'#495057'});
     tab.maj();
   }

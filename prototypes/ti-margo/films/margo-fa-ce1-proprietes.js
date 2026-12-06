@@ -35,8 +35,8 @@ function tableFa7E(c,u){ c.fillStyle='#8a5a2b'; for(const x of [360,900]) c.fill
   c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.moveTo(...p[0]); c.lineTo(...p[1]); c.lineTo(...p[2]); c.lineTo(...p[3]); c.closePath(); c.stroke(); }
 /* Le fond calme des questions : l'herbe, la table vue d'en haut, la nappe en grand */
 function fondFa7E(c){ c.fillStyle='#8ce99a'; c.fillRect(0,0,1056,720); c.fillStyle='rgba(43,138,62,.22)'; for(let k=0;k<60;k++){ const x=(k*137)%1056, y=(k*71)%720; c.fillRect(x,y,4,14); }
-  c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(250,150,580,520); c.fillStyle='#c8894e'; c.fillRect(238,138,580,520);
-  c.strokeStyle='rgba(90,50,20,.25)'; c.lineWidth=3; for(let y=170;y<658;y+=44){ c.beginPath(); c.moveTo(238,y); c.lineTo(818,y); c.stroke(); } }
+  c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(220,127,640,600); c.fillStyle='#c8894e'; c.fillRect(208,115,640,600);
+  c.strokeStyle='rgba(90,50,20,.25)'; c.lineWidth=3; for(let y=147;y<715;y+=44){ c.beginPath(); c.moveTo(208,y); c.lineTo(848,y); c.stroke(); } }
 /* La feuille de cahier (portrait), lignes bleues et marge rouge ; posée sur le bureau en bois */
 function cahierFa7E(c,x,y,w,h){ c.fillStyle='#c08552'; c.fillRect(0,0,1056,720); c.strokeStyle='rgba(90,50,20,.22)'; c.lineWidth=3;
   for(let yy=40;yy<720;yy+=60){ c.beginPath(); c.moveTo(0,yy); c.quadraticCurveTo(528,yy+10,1056,yy); c.stroke(); }
@@ -58,12 +58,12 @@ FILMS['proprietes']=function(outils){
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tCest0=m0("C'est"), tFete0=m0('fête'), tEtale0=m0("J'étale"), tCarree0=m0('carrée');
   const mq=(w,n=1)=>mot('01-question',w,n), tCombienQ=mq('Combien');
-  const mr=(w,n=1)=>mot('01b-reponse',w,n), tA=mr('A'), tQuatreR=mr('quatre'), tUnR=mr('un'), tChaqueR=mr('chaque'), tVive=mr('vive');
+  const mr=(w,n=1)=>mot('01b-reponse',w,n), tA=mr('A'), tQuatreR=mr('quatre'), tUnR=mr('un',2), tChaqueR=mr('chaque'), tVive=mr('vive');
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tRectC=mc('rectangle'), tDeuxC=mc('deux'), tMemeC=mc('même'), tDis=mc('Dis-le');
   const finTitre=tCest0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6';
-  /* la nappe des questions : côté 420, de (318, 188) à (738, 608) ; les coins dans l'ordre du tour (haut gauche, haut droit, bas droit, bas gauche) */
-  const NX=318, NY=188, NC=420, NAPPE=rectPtsFA(NX,NY,NC,NC);
+  /* la nappe des questions : côté 540, de (258, 150) à (798, 690) ; les coins dans l'ordre du tour (haut gauche, haut droit, bas droit, bas gauche) */
+  const NX=258, NY=150, NC=540, NAPPE=rectPtsFA(NX,NY,NC,NC);
   const coin=(pts,i)=>[pts[i],pts[(i+pts.length-1)%pts.length],pts[(i+1)%pts.length]];
   const tCodes=[0,1,2,3].map(i=>tQuatreR+.05+i*.36);
   /* la feuille de cahier du commentaire (portrait) */
@@ -86,8 +86,8 @@ FILMS['proprietes']=function(outils){
       figureFA(c,NAPPE,{coul:null,trait:'#1864ab',lw:10,ombre:false,lueurSommets:gl?{0:.6,1:.6,2:.6,3:.6}:{}});
       if(enR) tCodes.forEach((t,i)=>{ if(T>=t-.05){ const [S,P,Q]=coin(NAPPE,i); codeFA(c,S,P,Q,{t:74,lw:9,u:entreE(T,t-.05,t+.35),lueur:(T<t+.8||gl)?1:0}); } });
       if(!enR&&T>=tCombienQ) rondNombreE(c,'?',920,130,62,{z:zoom(T,tCombienQ,.5),coul:ORANGE});
-      if(enR&&T>=tQuatreR) etiquetteME(c,'4 angles droits',528,90,52,{z:zoom(T,tQuatreR,.45),coul:ROSE});
-      if(enR&&T>=tUnR) etiquetteME(c,'un dans chaque coin',528,665,44,{z:zoom(T,tUnR,.45),coul:'#c92a2a'});
+      if(enR&&T>=tQuatreR) etiquetteME(c,'4 angles droits',528,72,50,{z:zoom(T,tQuatreR,.45),coul:ROSE});
+      if(enR&&T>=tUnR) etiquetteME(c,'un dans chaque coin',528,420,44,{z:zoom(T,tUnR,.45),coul:'#c92a2a'});
       tab.maj(); return; }
 
     /* l'accroche : le jardin de la fête ; j'étale la nappe carrée sur la table */
