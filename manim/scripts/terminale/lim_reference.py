@@ -228,7 +228,25 @@ class LimReference(EcransLim):
         # ⛔ Le couloir se REFERME, il n'interdit rien : aucun écran de cette série ne
         # dit « elle s'en approche sans jamais la toucher » comme une règle.
         self.au_mot("Regarde maintenant la bande ambre")
-        self.play(FadeIn(self.g_couloir(G, 0.0, 0.12, depuis=8.0)), run_time=0.6)
+        # ⛔⛔ COULOIR-VIDE corrige le 06/12. INV(8) = 0,125, a 0,125 de L = 0 : la
+        # courbe etait DEHORS d'une bande de 0,12, de 0,005 seulement -- elle n'y
+        # entre qu'a x = 8,33. Rate de peu reste rate : la voix dit « a partir d'un
+        # certain nombre d'invites, la courbe entre dedans et elle n'en ressort plus ».
+        # ⭐⭐ LE CRITERE N'EST PAS « la tolerance est assez large », c'est : le point
+        # doit franchir le BORD GAUCHE de la bande, pas son TOIT. Si l'entree tombe
+        # APRES `depuis`, la bande est vide a l'instant ou on la montre et le point y
+        # tombe plus tard, par le dessus.
+        # ⭐ Donc on elargit la tolerance plutot que de reculer le moment :
+        #   demi = 0,15 -> entree a 1/0,15 = 6,67, soit 1,33 unite AVANT depuis = 8,
+        #   et marge 0,025 en y. (Reculer depuis a 9 aurait donne 0,009 de marge : le
+        #   point longerait le toit, exactement ce que le critere interdit.)
+        # ⭐ Mesure de lisibilite : xr = 23 u sur w = 5,2 et yr = 1,45 sur h = 3,8,
+        #   donc la bande fait 2 x 0,15 x 2,621 = 0,786 u d'epaisseur (47 px en 480p,
+        #   106 px en 1080p) et court de 8 a 21, soit 57 % de la largeur -- et elle
+        #   commence bien AVANT le dernier pas du marcheur (x = 20).
+        #   ⚠️ L ± demi = ±0,15, dans yr = (-0.2 ; 1.25) : HORS-FENETRE reste muet.
+        # ⭐ Rien de DIT ne bouge : la voix ne nomme aucune tolerance.
+        self.play(FadeIn(self.g_couloir(G, 0.0, 0.15, depuis=8.0)), run_time=0.6)
         b3 = self.sous(self.pile([self.t("elle entre dans la bande", 28,
                                          ORANGE_RETENUE),
                                   self.t("et elle n'en sort plus", 28,
