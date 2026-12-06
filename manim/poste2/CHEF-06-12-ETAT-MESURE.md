@@ -115,3 +115,72 @@ Elle detient la serie, elle est a l'arret propre, elle n'a touche aucune source.
 7. **`s3` en neuvieme**, apres coupe de **5,4 s** (⛔ et non 0,8 : le renvoi compte)
 
 ⛔ Perimetre = **8 HD, pas 12**. ⛔ MathTex est un chantier d'APRES les HD, avec son etalon.
+
+---
+
+## 6. ⭐⭐ CE QUE LA CORROBORATION DE `lim-releve` A AJOUTE — ET LE CHIFFRE QUI NE TOMBE PAS
+
+Interrogee sur son etat, elle a sorti sa propre mesure du **03/12**, § 9.2 de
+`REPRISE-limites-terminale.md` ligne 1207 — citation verifiee a la source, pas crue :
+
+    | alarmes a lire | **44** RAPETISSE + **29** AUDIT-AVANCE |
+    | francs instrumentes | **6** COULOIR-VIDE |
+
+| compteur | elle, 03/12 | moi, 06/12 | verdict |
+|---|---|---|---|
+| `RAPETISSE` | 44 | **44** | ✅ deux mesures, trois jours, deux sources |
+| `COULOIR-VIDE` | 6 | **6** | ✅ |
+| `AUDIT-AVANCE` | 29 | **30** | ⛔ **un ecart de 1** |
+
+⭐⭐ **Et c'est l'accord qui vaut plus que les nombres.** Elle ne lisait pas ma source et je
+ne lisais pas la sienne : deux chemins independants au meme 44 disent **que rien n'a bouge
+entre le 03 et le 06**, ce qu'aucune des deux mesures ne pouvait dire seule.
+⭐ Son contre-controle vaut d'etre garde : mon releve par journal **somme a son total**
+(2+3+2+8+9+8+3+1+2+4+1+1 = 44 ; 0+0+1+4+1+4+2+0+0+1+0+0 = 13). *Un releve par journal qui
+ne somme pas a son total est le signe qu'un journal manque.*
+
+### ⛔ L'ecart de 1 sur `AUDIT-AVANCE` : l'erreur est la PORTEE ou l'OPERATION, pas le chiffre
+
+J'ai imprime les **30** lignes une par une : **toutes de la meme forme**
+(`AUDIT-AVANCE <ecran> « <chiffre> » (<texte>) <duree> s`), **aucune n'est un en-tete ni un
+total**. Mon 30 n'a donc pas avale de ligne de resume. Deux mecaniques peuvent rendre 29, et
+elles se verifient en un geste chacune :
+
+- un **dedoublonnage** sur (ecran, chiffre, duree) : `e4` porte **exactement deux** paires
+  identiques (`04-question « 2 » 0.78 s` et `07-question « 1 » 0.59 s`) ;
+- une **exclusion de `s6`**, qui porte **exactement 1** occurrence.
+
+⛔ Je ne corrige pas son chiffre a sa place : c'est a l'instrument de dire combien il a
+regarde. Repartition mesuree : `e2 4 · e3 7 · e4 4 · e5 4 · e6 2 · s1 2 · s2 1 · s3 4 · s4 1 · s6 1` = **30**.
+
+### ⭐⭐⭐ ET SA TROUVAILLE QUI CHANGE LA RELECTURE DES QUATRE `10-finale`
+
+> **`_rapetisse` ne deplace aucun mobject : il IMPRIME.**
+
+Donc une correction de `page_finale(commun)` qui fait tomber les quatre facteurs
+**n'a rien bouge a l'ecran**. ⛔ Un journal propre sur ces quatre-la ne prouvera **que la
+mesure**. Ces quatre ecrans se relisent **a l'image**, et le journal ne vaut pas relecture.
+⭐ C'est la soeur de « un appel COMMUN se remesure sur les quatre » : l'un dit *ou* remesurer,
+l'autre dit *avec quel oeil*.
+
+---
+
+## 7. ✅ LE NOM QUI PORTAIT UN CHIFFRE MORT — REPARE LE 06/12
+
+`lim-releve` a signale que `CHEF-85-alarmes-rapetisse-limites.md` portait dans son NOM le
+total que je venais de declarer perime. ⭐ *Un nom de fichier ne se mesure pas : il s'avale* —
+le prochain lisait « 85 » avant d'ouvrir le fichier.
+
+**Mesure avant de trancher** : `grep -rn` sur tout le depot rend **un seul renvoi**, une
+ligne, dans `PASSATION-CHEF-06-12.md:153`. Un renommage ne pouvait donc orpheliner qu'une
+ligne — c'est ce qui a decide entre le bandeau et le renommage. ⛔ **Les deux** ont ete faits
+dans le meme commit, parce qu'un bandeau seul laissait le chiffre mort dans le nom et un
+renommage seul laissait le relevé sans sa peremption :
+
+- `CHEF-85-alarmes-rapetisse-limites.md` -> **`CHEF-alarmes-rapetisse-limites-02-12.md`**
+- son **titre H1** portait le meme 85 : corrige aussi (⛔ le nom n'etait pas le seul endroit)
+- bandeau PERIME en tete, qui renvoie ici
+- l'unique renvoi de la passation mis a jour dans le meme commit
+
+⭐⭐ **Le nom porte desormais la DATE du releve, pas son compte** : une date ne pourrit pas,
+un compte pourrit. C'est la regle generale, et elle depasse ce fichier.

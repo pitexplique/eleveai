@@ -1,4 +1,16 @@
-# Les 85 alarmes RAPETISSE des limites — relevé du chef, 02/12/2026
+# Les alarmes RAPETISSE des limites — relevé du chef, 02/12/2026
+
+> ⛔⛔ **CE RELEVE EST CELUI DU 02/12, ET SES TOTAUX SONT PERIMES.** Il disait
+> **85 alarmes dont 35 sous 0,75** ; remesure le **06/12** sur les douze memes
+> journaux, frais et complets : **44 dont 13**, et **3 des 13 sont le cas deja
+> ferme** de ce fichier meme (les `carte_choix` d'`e6 04-question`), donc
+> **10 actionnables**. ⭐ L'etat vivant est `manim/poste2/CHEF-06-12-ETAT-MESURE.md`.
+>
+> ⚠️ **Ce fichier s'appelait `CHEF-85-alarmes-rapetisse-limites.md`.** Il a ete
+> renomme le 06/12 parce qu'**un nom de fichier ne se mesure pas : il s'avale**.
+> Le prochain lisait « 85 » avant d'ouvrir le fichier. Le nom porte desormais la
+> DATE du releve, qui ne pourrit pas, et non son compte, qui pourrit.
+> ⭐ Ce qui restait vrai ici l'est reste : la METHODE, les arbitrages, et le cas ferme.
 
 ⛔⛔ **« 0 défaut franc » n'est pas « 0 alarme ».** La session des limites a
 rapporté « dry run 126/126 écrans, 0 défaut franc, 17 familles sur 17 ». C'est

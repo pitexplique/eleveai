@@ -150,7 +150,7 @@ Le vrai fichier partage a surveiller reste `lib/videos/videos-r2.json` (voir § 
 
 - `manim/REPRISE-chef-orchestre.md` — ce qu'est ce poste, les fautes de forme, la chaine de mise en ligne
 - `manim/REPRISE-limites-terminale.md` — la serie, 1 185 lignes ; ⭐ commence au § 9, puis § 12, § 13
-- `manim/poste2/CHEF-85-alarmes-rapetisse-limites.md` — le releve des alarmes et des arbitrages
+- `manim/poste2/CHEF-alarmes-rapetisse-limites-02-12.md` — le releve du 02/12 ; ⛔ ses totaux (85 dont 35) sont PERIMES, voir `CHEF-06-12-ETAT-MESURE.md`
 - `manim/poste2/fraicheur-journaux-limites.py` — l'instrument de fraicheur (12/12 frais, code 0)
 - `manim/poste2/chef-fin-standard-voix.py` — le garde de la phrase de fin, etalon `--etalon` dedans
 - `manim/poste2/apercu-limites.html` — ⛔ ne s'ouvre PAS en `file://` : `python -X utf8 -m http.server 8777 --bind 127.0.0.1`
