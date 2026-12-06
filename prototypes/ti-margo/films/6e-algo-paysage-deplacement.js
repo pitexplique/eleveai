@@ -42,13 +42,13 @@ FILMS['deplacement']=function(outils){
       if(T>=S.ap){ /* ce que tu as appris : avancer, tourner, un quart de tour */
         const a=n=>K('09-finale',n);
         if(T>=S.ap+.3){ const u=T>=a(5)?borne01((T-a(5))/1.2):0; agRobot(c,0+170*lisse01(u),200,90,84); flecheCraie(c,-60,270,240,270,u,AG_TRACE,9,22); }   /* posé dès le titre (plus d'ardoise vide) */
-        if(T>=a(5)) ecrire(c,'Avancer fait bouger tout droit.',680,205,50*zz(T,a(5)),CRAIE.blanc);
+        if(T>=a(5)) ecrire(c,'Avancer fait bouger tout droit.',680,205,44*zz(T,a(5)),CRAIE.blanc); /* 50 : « tout droit. » sortait à droite en grossissant (−4 px) ; les cinq lignes passent à 44 */
         if(T>=a(10)){ const u=lisse01((T-a(10))/1.2); agRobot(c,90,390,90*u,84); agArcTour(c,90,390,80,0,90,u,CRAIE.jaune,8);
-          ecrire(c,'Tourner fait pivoter sur place,',680,350,50*zz(T,a(10)),CRAIE.blanc); }
-        if(T>=a(15)) ecrire(c,'sans avancer.',680,415,50*zz(T,a(15)),CRAIE.ok);
+          ecrire(c,'Tourner fait pivoter sur place,',680,350,44*zz(T,a(10)),CRAIE.blanc); }
+        if(T>=a(15)) ecrire(c,'sans avancer.',680,415,44*zz(T,a(15)),CRAIE.ok);
         if(T>=a(17)){ agRose(c,90,600,60,{actif:T>=a(26)?'E':T>=a(24)?'N':'',d:T>=a(25)?90:0});
-          ecrire(c,'Un quart de tour à droite :',680,550,50*zz(T,a(17)),CRAIE.blanc); }
-        if(T>=a(23)) ecrire(c,'du nord vers l’est.',680,620,50*zz(T,a(23)),CRAIE.jaune);
+          ecrire(c,'Un quart de tour à droite :',680,550,44*zz(T,a(17)),CRAIE.blanc); }
+        if(T>=a(23)) ecrire(c,'du nord vers l’est.',680,620,44*zz(T,a(23)),CRAIE.jaune);
         return; }
       const GD=agGrille(-92,120,3,6,78), RD=[1000,250];   /* bord droit à 142 : le cadre de la pause du défi (centré en 528) commence vers 173 */
       const PDF=[{t:'tourner à droite de 90°',id:1},{t:'tourner à droite de 90°',id:2},{t:'avancer de 5 cases',id:3}];

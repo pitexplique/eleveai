@@ -78,7 +78,7 @@ FILMS['defi']=function(outils){
           agRose(c,330,600,40,{actif:u>=1?'S':'N',d:180*u}); }
         if(T>=a(5)) ecrire(c,'Dans une boucle :',770,185,52*zz(T,a(5)),CRAIE.jaune);
         if(T>=a(10)) ecrire(c,'nombre de tours ×',770,250,48*zz(T,a(10)),CRAIE.blanc);
-        if(T>=a(15)) ecrire(c,'ce qui se passe à chaque tour,',770,310,44*zz(T,a(15)),CRAIE.blanc);
+        if(T>=a(15)) ecrire(c,'ce qui se passe à chaque tour,',770,310,38*zz(T,a(15)),CRAIE.blanc);   /* 44 : sortait à droite de 19 px en grossissant ; 40 frôlait le programme */
         if(T>=a(22)) ecrire(c,'+ ce qui vient après.',770,372,48*zz(T,a(22)),CRAIE.ok);
         if(T>=a(29)) ecrire(c,'2 quarts de tour à droite',770,500,46*zz(T,a(29)),CRAIE.blanc);
         if(T>=a(35)) ecrire(c,'= un demi-tour',770,565,52*zz(T,a(35)),CRAIE.jaune);
@@ -104,11 +104,11 @@ FILMS['defi']=function(outils){
         agBandeauDefi(c,T,S.de); const e=n=>K('08-defi',n);
         for(let k=0;k<3;k++){ const t=e(6)+k*.2; if(T<t) continue; c.save(); c.globalAlpha=Math.min(1,borne01((T-t)/.4)); const px=625+k*170;
           dlPlaque(c,px,130,150,150); agNumero(c,px+75,205,k+1,.8,CRAIE.blanc); c.restore(); }
-        if(T>=e(8)) ecrire(c,'pour chacun des 3 carrés :',860,325,40*zz(T,e(8)),CRAIE.blanc);
+        if(T>=e(8)) ecrire(c,'pour chacun des 3 carrés :',850,325,36*zz(T,e(8)),CRAIE.blanc);   /* colonne 860 → 850, 40 → 36 : « carrés : » et « centimètres » sortaient à droite en grossissant */
         agProgramme(c,-80,150,[{t:'répéter 4 fois',k:'ctrl',id:'r',corps:[{t:'avancer de 10 cm',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:580,h:88,taille:42,op:id=>T>=(id==='r'?e(10):id==='a'?e(13):e(17))?1:0});
-        if(T>=e(21)){ ecrire(c,'Combien de fois',860,398,44*zz(T,e(21)),CRAIE.jaune); ecrire(c,'« avancer » ?',860,448,44*zz(T,e(21)),CRAIE.jaune); }
-        if(T>=e(32)){ ecrire(c,'Combien de centimètres',860,510,40*zz(T,e(32)),CRAIE.jaune); ecrire(c,'de découpe ?',860,558,40*zz(T,e(32)),CRAIE.jaune); }
+        if(T>=e(21)){ ecrire(c,'Combien de fois',850,398,44*zz(T,e(21)),CRAIE.jaune); ecrire(c,'« avancer » ?',850,448,44*zz(T,e(21)),CRAIE.jaune); }
+        if(T>=e(32)){ ecrire(c,'Combien de centimètres',850,510,36*zz(T,e(32)),CRAIE.jaune); ecrire(c,'de découpe ?',850,555,36*zz(T,e(32)),CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : vers l'est, deux quarts de tour à droite ; réponse : sud, puis ouest (un demi-tour) */
         const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2, HX=150, HY=475;
@@ -155,8 +155,8 @@ FILMS['defi']=function(outils){
         dlPlaque(c,585,160,550,530); dlCoupe(c,st.ex.trace,f,9);
         [[X0+62,Y0-L/2],[X0+L/2,Y0-L+44],[X0+L-62,Y0-L/2],[X0+L/2,Y0-44]].forEach(([x,y],i)=>{ const E=P.et[2*i]; if(T>=E.t+E.du) etiqCraie(c,'10 cm',x,y,40,CRAIE.jaune,'#5c636a'); });
         const [X,Y]=f([st.ex.x,st.ex.y]); dlTete(c,X,Y,st.ex.d,80,st.coupe);
-        if(T>=e(11)) ecrire(c,'un carré de 10 cm de côté',180,530,40*zz(T,e(11)),CRAIE.ok);
-        meProg(c,[[e(21),'4 ×'],[e(23),'4 × 10'],[e(24),'4 × 10 = 40 cm']],T,180,625,58,CRAIE.blanc);
+        if(T>=e(11)) ecrire(c,'un carré de 10 cm de côté',230,530,38*zz(T,e(11)),CRAIE.ok);   /* (180, 40) : sortait à gauche de 40 px en grossissant */
+        meProg(c,[[e(21),'4 ×'],[e(23),'4 × 10'],[e(24),'4 × 10 = 40 cm']],T,230,625,58,CRAIE.blanc);
         return; }
       if(T>=S.e2){ /* la direction : nord, deux quarts de tour à droite (sur place) → sud ; un demi-tour */
         const e=n=>K('03-direction',n), HX=330, HY=360, t1=e(7), t2=Math.max(e(11)+.15,e(7)+.9);

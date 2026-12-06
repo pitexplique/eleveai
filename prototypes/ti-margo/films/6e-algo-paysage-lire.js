@@ -60,29 +60,29 @@ FILMS['lire']=function(outils){
         if(T>=a(17)) ecrire(c,'dans l’ordre,',760,326,50*zz(T,a(17)),CRAIE.jaune);
         if(T>=a(19)) ecrire(c,'et on note chaque étape.',760,394,46*zz(T,a(19)),CRAIE.blanc);
         if(T>=a(24)) ecrire(c,'Dans une boucle,',760,540,50*zz(T,a(24)),CRAIE.jaune);
-        if(T>=a(27)) ecrire(c,'on compte bien chaque tour.',760,610,46*zz(T,a(27)),CRAIE.ok);
+        if(T>=a(27)) ecrire(c,'on compte bien chaque tour.',770,610,40*zz(T,a(27)),CRAIE.ok);   /* (760, 46) : sortait à droite de 16 px en grossissant ; 42 touchait le bloc répéter */
         return; }
       const NDF=11, HDF=55;
       const PDF=[{t:'départ : étage 2',k:'evt',id:0},{t:'répéter 3 fois',k:'ctrl',id:'r',corps:[{t:'monter de 4 étages',id:'m'},{t:'descendre de 2 étages',id:'d'}]}];
       if(T>=S.co){ /* correction : à chaque tour + 4 − 2 = + 2 ; 3 tours : + 6 ; 2 + 6 = 8 */
-        const e=n=>K('08b-correction',n);
+        const e=n=>K('08b-correction',n), XC=XR-20;   /* colonne décalée de 20 : « à chaque tour : » sortait à droite en grossissant */
         const mv=[[e(4)-.5,e(5),4],[e(6)-.05,e(7),-2],[e(10),e(10)+.5,4],[e(10)+.6,e(10)+1.1,-2],[e(13)-.1,e(13)+.45,4],[e(13)+.55,e(14)+.6,-2]];
         const cb=lsCabine(T,2,mv), tour=T>=mv[4][0]?3:T>=mv[2][0]?2:T>=mv[0][0]?1:0;
         lsCage(c,CX,YB,NDF,HDF,cb.e,140);
         if(cb.k>=0){ const [a0,b0,d]=mv[cb.k]; const st=2+mv.slice(0,cb.k).reduce((s,m)=>s+m[2],0); lsFleche(c,CX+100,YB,HDF,st,st+d,borne01((T-a0)/(b0-a0)),d>0?CRAIE.jaune:'#ffa94d'); }
         PDF[1].tour=tour?'tour '+tour:'';
         agProgramme(c,PX,120,PDF,{w:PW,h:84,taille:40,lum:id=>id==='m'?Math.max(...[0,2,4].map(i=>lsFlash(T,mv[i][0],mv[i][1]))):id==='d'?Math.max(...[1,3,5].map(i=>lsFlash(T,mv[i][0],mv[i][1]))):0});
-        if(T>=e(1)) ecrire(c,'à chaque tour :',XR,170,42*zz(T,e(1)),CRAIE.blanc);
-        meProg(c,[[e(4),'+ 4'],[e(6),'+ 4 − 2'],[e(9),'+ 4 − 2 = + 2']],T,XR,240,46,CRAIE.jaune);
-        meProg(c,[[e(13),'3 tours :'],[e(15),'3 tours : + 6']],T,XR,350,46,CRAIE.jaune);
+        if(T>=e(1)) ecrire(c,'à chaque tour :',XC,170,40*zz(T,e(1)),CRAIE.blanc);
+        meProg(c,[[e(4),'+ 4'],[e(6),'+ 4 − 2'],[e(9),'+ 4 − 2 = + 2']],T,XC,240,46,CRAIE.jaune);
+        meProg(c,[[e(13),'3 tours :'],[e(15),'3 tours : + 6']],T,XC,350,46,CRAIE.jaune);
         meProg(c,[[e(19),'2 +'],[e(21),'2 + 6'],[e(27),'2 + 6 = 8']],T,PX+PW/2,600,68,CRAIE.ok);
-        if(T>=e(27)){ agCoche(c,XR-150,470,22,CRAIE.ok); ecrire(c,'étage 8',XR,470,58*Math.min(1,zz(T,e(27))),CRAIE.ok);   /* sans dépasser 1 : en grossissant, « étage » passait sous la coche */ }
+        if(T>=e(27)){ agCoche(c,XC-150,470,22,CRAIE.ok); ecrire(c,'étage 8',XC,470,58*Math.min(1,zz(T,e(27))),CRAIE.ok);   /* sans dépasser 1 : en grossissant, « étage » passait sous la coche */ }
         return; }
       if(T>=S.de){ /* le défi : départ 2, répéter 3 fois (monter de 4, descendre de 2) ; quel étage ? */
         agBandeauDefi(c,T,S.de); const e=n=>K('08-defi',n);
         lsCage(c,CX,YB,NDF,HDF,2,140);
         agProgramme(c,PX,140,PDF,{w:PW,h:90,taille:42,op:id=>T>=({0:e(5),r:e(7),m:e(10),d:e(14)})[id]?1:0});
-        if(T>=e(18)){ ecrire(c,'Quel étage ?',XR,250,50*zz(T,e(18)),CRAIE.jaune); }
+        if(T>=e(18)){ ecrire(c,'Quel étage ?',XR-20,250,46*zz(T,e(18)),CRAIE.jaune); }   /* (XR, 50) : sortait à droite de 8 px en grossissant */
         return; }
       if(T>=S.q2){ /* question 2 : départ 0, répéter 2 fois (monter de 3, descendre de 1) ; réponse : 3, 2, 5, 4 */
         const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2;
@@ -152,7 +152,7 @@ FILMS['lire']=function(outils){
         if(T>=e(19)){ const z=Math.min(1,zz(T,e(19))); c.save(); c.globalAlpha=z; c.fillStyle='#212529'; c.strokeStyle='#adb5bd'; c.lineWidth=8; c.beginPath(); c.roundRect(740,140,400,330,24); c.fill(); c.stroke(); c.restore();
           ecrire(c,'Le programme',940,185,40,CRAIE.blanc);
           agProgramme(c,780,230,[{t:'…',id:1},{t:'…',id:2},{t:'…',id:3}],{w:320,h:64,taille:34,op:id=>T>=e(19)+id*.25?.85:0}); }
-        if(T>=e(26)){ etiqCraie(c,'?',690,lsY(700,80,4),70*zz(T,e(26)),CRAIE.jaune); ecrire(c,'Où s’arrête-t-elle ?',915,600,44*zz(T,e(26)),CRAIE.jaune); }
+        if(T>=e(26)){ etiqCraie(c,'?',690,lsY(700,80,4),70*zz(T,e(26)),CRAIE.jaune); ecrire(c,'Où s’arrête-t-elle ?',885,600,40*zz(T,e(26)),CRAIE.jaune); }   /* (915, 44) : sortait à droite de 15 px en grossissant */
         return; }
     } });
   return film;

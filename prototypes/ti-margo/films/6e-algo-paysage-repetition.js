@@ -25,7 +25,7 @@ function rpRangee(c,x0,x1,y,h=70){ c.fillStyle=RP_SOL; c.beginPath(); c.roundRec
 /* Une règle : graduations vals (en cm ou en pas), x = x0 + v·k ; unite écrite après la dernière */
 function rpRegle(c,x0,k,vals,y,unite='',taille=30,jusque=1e9){ c.strokeStyle=CRAIE.blanc; c.lineWidth=4; c.beginPath(); c.moveTo(x0-20,y); c.lineTo(x0+vals[vals.length-1]*k+20,y); c.stroke();
   for(const v of vals){ if(v>jusque) continue; const X=x0+v*k; c.beginPath(); c.moveTo(X,y-10); c.lineTo(X,y+10); c.stroke(); ecrire(c,String(v),X,y+taille*.95,taille,CRAIE.gris); }
-  if(unite) ecrire(c,unite,x0+vals[vals.length-1]*k+72,y+taille*.95,taille,CRAIE.gris); }
+  if(unite) ecrire(c,unite,x0+vals[vals.length-1]*k+62,y+taille*.95,taille,CRAIE.gris); }   /* +72 : « cm » à 15 px du bord droit */
 /* Un éclair d'allumage net pendant [a, b] (monte en 0,1 s, s'éteint en 0,12 s) : deux passages qui se suivent restent distincts */
 const rpFlash=(T,a,b)=>T<a||T>b+.12?0:T<=b?Math.min(1,(T-a)/.1):1-(T-b)/.12;
 /* L'exécution d'une boucle « planter, avancer » : tours = [[début, durée de planter, durée d'avancer], …] ;
@@ -116,7 +116,7 @@ FILMS['repetition']=function(outils){
           {w:560,h:100,taille:46,op:id=>T>=(id==='r'?p(4):p(9))?1:0,lum:id=>id==='a'?Math.max(b.la,T>=p(9)&&T<p(16)?agLumiere(T,p(9),p(16)-.3):0):0});
         for(let k=0;k<b.tour;k++) if(T>=tours[k][0]+.3) agNumero(c,pos.a.x+pos.a.w+52+k*60,pos.a.y+50,k+1,.72*Math.min(1,zz(T,tours[k][0]+.3)),CRAIE.jaune);
         if(T>=p(9)) agTexteBarre(c,T,p(15)+.3,'fait 1 seule fois ?',XT+100,190,52,CRAIE.blanc);
-        if(T>=p(24)) ecrire(c,'fait 5 fois !',XT+200,360,56*zz(T,p(24)),CRAIE.ok);
+        if(T>=p(24)) ecrire(c,'fait 5 fois !',XT+170,360,50*zz(T,p(24)),CRAIE.ok);   /* (XT+200, 56) : sortait à droite de 21 px en grossissant */
         const yb=rpScene(c,-90,440,1250,255);
         rpRegle(c,X0,KP,[0,10,20,30,40,50],yb,'pas',30,b.pos*10+.01);
         agLutin(c,X0+b.pos*10*KP,yb-52,90,56,T);
