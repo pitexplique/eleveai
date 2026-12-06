@@ -24441,5 +24441,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_proprietes&display=simple"
+ },
+ "terminale-integrale-defi": {
+  "fichier": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.mp4",
+  "poster": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.png",
+  "vignette": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.vignette.webp",
+  "titre": "Quelle surface de bois pour ce panneau ? — Toute la notion sur un exercice de bac · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_defi&display=simple"
  }
 }

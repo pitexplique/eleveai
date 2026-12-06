@@ -152145,6 +152145,121 @@
         "construction"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-integrale-defi",
+      "notionId": "primitive_integrale",
+      "microId": "integrale_defi",
+      "classe": "terminale-spe",
+      "ceinture": "bleue",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.mp4",
+      "miniature": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.png",
+      "titre": "Quelle surface de bois pour ce panneau ? — Toute la notion sur un exercice de bac · Tle spé",
+      "accroche": "Léa est charpentière. Elle découpe un panneau décoratif, large de 2 mètres, dont le bord supérieur suit la courbe de f(x) = (2 − x) exp(x). Quelle surface de bois lui faut-il ? Un exercice de bac, question par question.\n\nDans cette vidéo :\n• pourquoi l'intégrale est une aire : f est continue et positive sur [0 ; 2]\n• vérifier une primitive : on dérive F(x) = (3 − x) exp(x), et on compare à f\n• d'où vient cette primitive : une intégration par parties\n• l'aire : F(2) − F(0) = e² − 3, soit environ 4,39 m²\n• la valeur moyenne : (e² − 3) ÷ 2, environ 2,19 m\n• le contrôle : le panneau tient dans un rectangle de 2 m sur e, donc l'aire ne dépasse pas 2e ≈ 5,44 m²\n• la carte de toute la notion, en six cases\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_defi&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 6 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Un panneau à découper : Léa, charpentière"
+        ],
+        [
+          "00:34",
+          "Question 1 : pourquoi une aire ?"
+        ],
+        [
+          "01:11",
+          "Vérifier une primitive"
+        ],
+        [
+          "01:32",
+          "Question 2 : la dérivée de F"
+        ],
+        [
+          "02:12",
+          "D'où vient cette primitive ?"
+        ],
+        [
+          "02:27",
+          "L'aire : e² − 3"
+        ],
+        [
+          "02:45",
+          "Question 3 : la valeur moyenne"
+        ],
+        [
+          "03:21",
+          "Contrôler par un encadrement"
+        ],
+        [
+          "03:51",
+          "Toute la notion en six cases"
+        ],
+        [
+          "04:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "exercice type bac",
+        "aire sous la courbe",
+        "vérifier une primitive",
+        "valeur moyenne",
+        "encadrement",
+        "charpentière",
+        "bois",
+        "métier manuel",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Pourquoi l'intégrale de f entre 0 et 2 est-elle une aire ?",
+          "choix": [
+            "parce que f est croissante",
+            "parce que f est dérivable",
+            "parce que f est continue et positive"
+          ],
+          "reponse": 2,
+          "explication": "Entre 0 et 2, 2 − x est positif, et une exponentielle est toujours positive : leur produit aussi."
+        },
+        {
+          "t": "01:32",
+          "question": "La dérivée de (3 − x) exp(x) est…",
+          "choix": [
+            "(2 − x) exp(x)",
+            "−exp(x)",
+            "(3 − x) exp(x)"
+          ],
+          "reponse": 0,
+          "explication": "On obtient −exp(x) + (3 − x) exp(x). On factorise : (2 − x) exp(x). C'est bien f."
+        },
+        {
+          "t": "02:45",
+          "question": "La valeur moyenne de f entre 0 et 2 est…",
+          "choix": [
+            "e² − 3",
+            "2 (e² − 3)",
+            "(e² − 3) ÷ 2"
+          ],
+          "reponse": 2,
+          "explication": "On divise l'intégrale par la longueur de l'intervalle, qui vaut 2 : la hauteur moyenne du panneau est d'environ 2,19 m."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
     }
   ]
 }
