@@ -110,7 +110,7 @@ FILMS['triangle-rectangle']=function(outils){
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="0" y="0" width="330" height="250" rx="22" fill="#fff5f5"/>`+
     `<polygon points="70,30 250,210 70,210" fill="#f7d9a8" stroke="#a8662b" stroke-width="10" stroke-linejoin="round"/>`+
     `<polygon points="90,22 270,22 270,202" fill="#f7d9a8" stroke="#a8662b" stroke-width="10" stroke-linejoin="round"/>`+
-    `<text x="210" y="160" font-family="Segoe UI" font-weight="900" font-size="64" fill="#e67700" text-anchor="middle">?</text></svg>`;
+    `<text x="122" y="196" font-family="Segoe UI" font-weight="900" font-size="64" fill="#e67700" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,q-.3,'Quelles<br>formes&nbsp;?',miniC);
   return { clips,FIN,titre:'Le sandwich coupé',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
