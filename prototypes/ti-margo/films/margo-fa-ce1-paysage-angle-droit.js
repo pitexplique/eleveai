@@ -235,7 +235,7 @@ FILMS['angle-droit']=function(outils){
       tete:[[r2+.1,'Réponse '],[tA2r,'A !']],
       reponse:[rb(`L'équerre colle aux`),rb('deux coins du bas.'),rb(`En haut, non${NBSP}:`),rb('le tiroir est'),rb('de travers.'),rb('Deux angles'),rb(`droits seulement${NBSP}:`),rb(`Karim le refait${NBSP}!`)],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,fin('03-verifier')-.3,`L'angle<br>droit`);
   return { clips,FIN,titre:`Les tiroirs de l'ébéniste`,ceinture:0,finTitre,groupes,finClip:'07-abonne',

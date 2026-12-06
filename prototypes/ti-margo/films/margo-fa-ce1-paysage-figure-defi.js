@@ -277,7 +277,7 @@ FILMS['figure-defi']=function(outils){
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[rb('Quatre angles droits,'),rb(`et quatre côtés égaux${NBSP}:`),rb(`c'est le carré.`),rb('La dalle B a deux'),rb('côtés longs'),rb('et deux courts.'),rb(`La dalle C n'a`),rb('que trois côtés.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   const sv=`<svg width="400" height="230" viewBox="0 0 400 230" style="vertical-align:middle"><rect width="400" height="230" rx="16" fill="#f1f3f5"/>`+
     `<rect x="22" y="50" width="120" height="120" fill="#e7f5ff" stroke="#495057" stroke-width="8"/>`+

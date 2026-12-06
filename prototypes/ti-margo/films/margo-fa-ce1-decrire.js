@@ -48,7 +48,7 @@ FILMS['decrire']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte #cq[style*="64px"]{margin-bottom:22px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte #cq[style*="64px"]{font-size:45px!important;margin-bottom:22px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJai0=m0("J'ai"), tMaison0=m0('maison'), tCarre0=m0('carré'), tTri0=m0('triangle'), tRepasse0=m0('repasse'), tRouge0=m0('rouge');
   const mq=(w,n=1)=>mot('01-question',w,n), tCombienQ=mq('Combien');

@@ -196,7 +196,7 @@ FILMS['figures']=function(outils){
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
       reponse:[rb('Un, deux, trois,'),rb('quatre triangles.'),rb('Même la pointe en bas,'),rb('un triangle reste'),rb('un triangle.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,tTri1+.6,'Cercle, carré,<br>rectangle, triangle');
   return { clips,FIN,titre:"Les vitraux d'Anna",ceinture:0,finTitre,groupes,finClip:'07-abonne',

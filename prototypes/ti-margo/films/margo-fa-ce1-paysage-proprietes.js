@@ -243,7 +243,7 @@ FILMS['proprietes']=function(outils){
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[rb('Un carré a ses'),rb(`quatre côtés égaux${NBSP}:`),rb('deux mètres chacun.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,tDeux1b+.8,'Le carré et<br>le rectangle');
   return { clips,FIN,titre:'Les tapis de la tisserande',ceinture:0,finTitre,groupes,finClip:'07-abonne',

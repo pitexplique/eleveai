@@ -232,7 +232,7 @@ FILMS['aigu-obtus']=function(outils){
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
       reponse:[rb('La branche C'),rb('est plus ouverte'),rb('que le coin'),rb(`de l'équerre${NBSP}:`),rb('angle obtus.'),rb('La A fait'),rb('un angle aigu,'),rb('la B un angle droit.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,tObtus3+.6,'Aigu, droit<br>ou obtus&nbsp;?');
   return { clips,FIN,titre:"Les branches de l'élagueuse",ceinture:0,finTitre,groupes,finClip:'07-abonne',

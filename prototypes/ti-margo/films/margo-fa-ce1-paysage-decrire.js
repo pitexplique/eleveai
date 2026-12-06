@@ -214,7 +214,7 @@ FILMS['decrire']=function(outils){
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
       reponse:[rb('Quatre côtés,'),rb('deux longs'),rb(`et deux courts${NBSP}:`),rb("c'est un rectangle."),rb('Le carré, lui,'),rb('a quatre côtés'),rb('pareils.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,tTroisB3+.7,'Côtés<br>et sommets');
   return { clips,FIN,titre:'Les cerfs-volants de Noémie',ceinture:0,finTitre,groupes,finClip:'07-abonne',

@@ -204,7 +204,7 @@ FILMS['triangle-rectangle']=function(outils){
       tete:[[r2+.1,'Réponse '],[tA2r,'A !']],
       reponse:[rb('Un seul angle droit.'),rb('Les deux autres coins'),rb('sont plus pointus.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,fin('02-equerre')-.3,'Le triangle<br>rectangle');
   return { clips,FIN,titre:'Les voiles de Gaspard',ceinture:0,finTitre,groupes,finClip:'07-abonne',

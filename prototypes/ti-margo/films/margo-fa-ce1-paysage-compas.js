@@ -256,7 +256,7 @@ FILMS['compas']=function(outils){
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
       reponse:[rb(`B est sur le cercle${NBSP}:`),rb('il est à la même'),rb('distance du centre'),rb('que la mine du compas.'),rb('Quatre centimètres.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   const sv=`<svg width="400" height="250" viewBox="0 0 400 250" style="vertical-align:middle"><rect width="400" height="250" rx="16" fill="#f3dcb5"/>`+
     `<circle cx="150" cy="150" r="88" fill="none" stroke="#1864ab" stroke-width="9"/><circle cx="150" cy="150" r="8" fill="#212529"/>`+
