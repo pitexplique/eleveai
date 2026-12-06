@@ -61,7 +61,7 @@ class IntegraleAireTerminale(LyceeBase):
     metier = "Inès, technicienne de l'eau"
 
     # ── le repère du débit ─────────────────────────────────────────────────
-    def repere_debit(self, bg=(-5.8, -2.55), hd=(1.2, 2.7), noms=True, ymax=10.5):
+    def repere_debit(self, bg=(-5.8, -2.35), hd=(1.2, 2.7), noms=True, ymax=10.5):
         g = Graphe((0, 6.7), (0, ymax), bg, hd)
         ax = g.axes(sw=3, color=ENCRE)
         grad = VGroup(*[g.graduation(x, str(x), fs=22, color=GRIS_L) for x in range(1, 7)])
@@ -70,7 +70,7 @@ class IntegraleAireTerminale(LyceeBase):
             grad.add(tr, Text(str(y), font_size=22, color=GRIS_L).next_to(tr, LEFT, buff=0.08))
         deco = VGroup(ax, grad)
         if noms:
-            deco.add(Text("temps t (en heures)", font_size=20, color=GRIS_L).next_to(g.G(6.7, 0), DOWN, buff=0.42).align_to(g.G(6.7, 0), RIGHT),
+            deco.add(Text("temps t (en heures)", font_size=20, color=GRIS_L).next_to(g.G(6.7, 0), DOWN, buff=0.6).align_to(g.G(6.7, 0), RIGHT),
                      Text("débit (en m³ par heure)", font_size=20, color=GRIS_L).next_to(g.G(0, ymax), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT))
         return g, self.sans_audit(deco)
 
@@ -184,20 +184,20 @@ class IntegraleAireTerminale(LyceeBase):
         self.bring_to_front(c)
         cond = self.col(self.t("f continue et positive", 28, GRIS_L), 2.15)
         self.montrer(("continue et positive", cond))
-        ecr = self.col(self.F(r"\int_0^6", "f(t)", r"\,\mathrm{d}t", fs=46), 0.95)
+        ecr = self.col(self.F(r"\int_0^6", "f(t)", r"\,\mathrm{d}t", fs=46), 1.1)
         s, b0, b6 = integrale_parts(ecr[0])
         ft, dt = ecr[1], ecr[2]
         self.montrer(("l'intégrale de 0", s, "ecrit"), ("0 à 6", b0, "pop"), ("6 de f", b6, "pop"), ("f de t d t", ft), ("d t. Le", dt))
-        n1 = self.col(VGroup(self.F(r"\int", fs=24), self.t(": S comme somme", 26)).arrange(RIGHT, buff=0.15), -0.3)
-        n2 = self.col(VGroup(self.F("f(t)", fs=30), self.t(": hauteur d'une tranche", 26)).arrange(RIGHT, buff=0.15), -0.8)
-        n3 = self.col(VGroup(self.F(r"\mathrm{d}t", fs=30), self.t(": sa largeur", 26)).arrange(RIGHT, buff=0.15), -1.3)
+        n1 = self.col(VGroup(self.F(r"\int", fs=20), self.t(": S comme somme", 26)).arrange(RIGHT, buff=0.15), -0.45)
+        n2 = self.col(VGroup(self.F("f(t)", fs=30), self.t(": hauteur d'une tranche", 26)).arrange(RIGHT, buff=0.15), -1.1)
+        n3 = self.col(VGroup(self.F(r"\mathrm{d}t", fs=30), self.t(": sa largeur", 26)).arrange(RIGHT, buff=0.15), -1.6)
         self.au_mot("un S allongé")
         self.insister(s, 1.15)
         self.montrer(("S comme somme", n1), ("c'est la hauteur", n2), ("sa largeur", n3))
         u1 = Text("m³ par heure", font_size=28, color=ACCENT_FONCE, weight=BOLD)
         u2 = Text("× heures", font_size=28, color=ACCENT_FONCE, weight=BOLD)
         u3 = Text("= m³", font_size=28, color=ACCENT_FONCE, weight=BOLD)
-        un = VGroup(VGroup(u1, u2).arrange(RIGHT, buff=0.18), u3).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(P(0, -2.2)).align_to(P(XL, 0), LEFT)
+        un = VGroup(VGroup(u1, u2).arrange(RIGHT, buff=0.18), u3).arrange(DOWN, aligned_edge=LEFT, buff=0.12).move_to(P(0, -2.45)).align_to(P(XL, 0), LEFT)
         assert un.get_right()[0] < BORD_X, un.get_right()
         del un
         self.montrer(("des mètres cubes par heure", u1), ("fois des heures", u2), ("donnent", u3, "pop"))
