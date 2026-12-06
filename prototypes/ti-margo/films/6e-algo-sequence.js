@@ -68,13 +68,18 @@ FILMS['sequence']=function(outils){
     if(vieux){ /* chaussures d'abord… puis la chaussette ne passe pas */
       pied({chaussure:T>=x1?borne01((T-x1)/.5):0,rate:T>=x2?borne01((T-x2)/.6):0});
       if(T>=xAie){ agCroix(c,330,440,80,AG_FAUX,borne01((T-xAie)/.5)); ecrire(c,'Ça ne passe',770,390,58*zoom(T,xAie,.4),AG_FAUX); ecrire(c,'pas !',770,465,58,AG_FAUX); }
-      else if(T<rat) ecrire(c,'Je l’exécute…',770,420,54,CRAIE.blanc);
       tab.maj(); return; }
     /* ouf : chaussettes, puis chaussures */
     pied({chaussette:T>=o1?borne01((T-o1)/.5):0,chaussure:T>=o2?borne01((T-o2)/.5):0});
     if(T>=oRoute){ ecrire(c,'En route !',770,380,64*zoom(T,oRoute,.4),CRAIE.ok);
-      const u=(T-oRoute), bx=770+Math.sin(u*4)*8, by=520-Math.abs(Math.sin(u*5))*50; c.fillStyle='#f8f9fa'; c.beginPath(); c.arc(bx,by,42,0,7); c.fill();
-      c.strokeStyle='#212529'; c.lineWidth=4; c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(bx,by,14,0,7); c.fill(); }
+      /* un vrai ballon de foot (relecture HD 06/12 : le rond à point noir ne se lisait pas), il rebondit sous « En route ! » */
+      const u=(T-oRoute), bx=770+Math.sin(u*4)*8, by=540-Math.abs(Math.sin(u*5))*40, R=58;
+      c.save(); c.translate(bx,by); c.rotate(u*1.5); c.fillStyle='#f8f9fa'; c.beginPath(); c.arc(0,0,R,0,7); c.fill();
+      c.save(); c.beginPath(); c.arc(0,0,R,0,7); c.clip(); c.fillStyle='#212529';
+      const penta=(x,y,r,a0)=>{ c.beginPath(); for(let k=0;k<5;k++){ const a=a0+k*Math.PI*2/5; c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r); } c.closePath(); c.fill(); };
+      penta(0,0,R*.34,-Math.PI/2); for(let k=0;k<5;k++){ const a=-Math.PI/2+k*Math.PI*2/5+Math.PI/5; penta(Math.cos(a)*R*.92,Math.sin(a)*R*.92,R*.3,a); }
+      c.strokeStyle='#212529'; c.lineWidth=3; for(let k=0;k<5;k++){ const a=-Math.PI/2+k*Math.PI*2/5; c.beginPath(); c.moveTo(Math.cos(a)*R*.34,Math.sin(a)*R*.34); c.lineTo(Math.cos(a)*R*.7,Math.sin(a)*R*.7); c.stroke(); }
+      c.restore(); c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.arc(0,0,R,0,7); c.stroke(); c.restore(); }
     tab.maj();
   }
 
@@ -104,7 +109,7 @@ FILMS['sequence']=function(outils){
     cuts:[finTitre,rat,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,
-      tete:[[r+.1,'Réponse '],[tB,'A !']],reponse:rep,suite:[] },
+      tete:[[r,'Réponse '],[tB,'A !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T); majFinAg(T,m5(6),m5(9));
       const dansQ=T>=q&&T<finR, dansF=T>=f, gros=T<finTitre;

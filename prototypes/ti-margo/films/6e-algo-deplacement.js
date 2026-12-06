@@ -25,7 +25,7 @@ FILMS['deplacement']=function(outils){
   const oBloc=m3(3), oZou=m3(7), oEst=m3(13);
   const cEst=m4(6), cDemi=m4(7), cOu=m4(11), tRep=m4(14);
   const finTitre=m0(6)-.08, finR=fin('02b-reponse')+.3;
-  const G=agGrille(30,240,4,3,115), ROSE=[830,410], PX=150, PW=760;   /* les blocs en GRAND en haut, la grille à gauche, la rose à droite */
+  const G=agGrille(30,255,4,3,110), ROSE=[830,440], PX=150, PW=760;   /* les blocs en GRAND en haut, la grille à gauche, la rose à droite */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : vers l'est, un demi-tour… vers où ? */
@@ -33,7 +33,7 @@ FILMS['deplacement']=function(outils){
       if(T>=cDemi) agArcTour(c,X,Y,98,90,180,borne01((T-cDemi)/1),CRAIE.jaune,7);
       agRose(c,ROSE[0],ROSE[1],60,{actif:T>=cEst?'E':'',d:90});
       if(T>=cDemi) ecrire(c,'demi-tour',770,245,52*zoom(T,cDemi,.4),CRAIE.jaune);
-      if(T>=cOu) etiqCraie(c,'Vers où ?',770,575,52*zoom(T,cOu,.4),CRAIE.jaune);
+      if(T>=cOu) etiqCraie(c,'Vers où ?',850,600,52*zoom(T,cOu,.4),CRAIE.jaune);
       tab.maj(); return; }
     const vieux=T<finR;
     /* le robot : il pivote quand le bloc s'allume, puis (ouf) avance de 2 cases vers l'est */
@@ -44,10 +44,10 @@ FILMS['deplacement']=function(outils){
     const items=[{t:'tourner à droite de 90°',id:1}]; if(!vieux&&T>=oBloc) items.push({t:'avancer de 2 cases',id:2});
     if(T>=tBloc) agProgramme(c,PX,20,items,{w:PW,h:100,taille:46,
       lum:id=>id===1?agLumiere(T,att+.05,att+1.4):agLumiere(T,oZou,oZou+1.4),fait:id=>id===1?T>=att+1.4:T>=oZou+1.4});
-    if(vieux&&T>=t90&&T<att) etiqCraie(c,'avancer de 90 cases ?',790,245,38*zoom(T,t90,.4),CRAIE.jaune);
+    if(vieux&&T>=t90&&T<att){ const z=zoom(T,t90,.4); etiqCraie(c,'avancer de',800,200,46*z,CRAIE.jaune); etiqCraie(c,'90 cases ?',800,258,46*z,CRAIE.jaune); }
     if(vieux&&T>=att){ const [X,Y]=G.centre(0,1); if(T>=aPiv) agArcTour(c,X,Y,98,0,90,borne01((T-aPiv)/.8),CRAIE.jaune,7);
-      if(T>=aBouge){ agCaseVue(c,G,0,1,CRAIE.ok,8); ecrire(c,'Pas bougé de sa case !',770,245,46*zoom(T,aBouge,.4),CRAIE.ok); } }
-    if(!vieux&&T>=oEst) ecrire(c,'vers l’est !',770,245,56*zoom(T,oEst,.4),CRAIE.ok);
+      if(T>=aBouge){ agCaseVue(c,G,0,1,CRAIE.ok,8); const z=zoom(T,aBouge,.4); ecrire(c,'Pas bougé',800,200,50*z,CRAIE.ok); ecrire(c,'de sa case !',800,260,50*z,CRAIE.ok); } }
+    if(!vieux&&T>=oEst) ecrire(c,'vers l’est !',800,270,54*zoom(T,oEst,.4),CRAIE.ok);
     tab.maj();
   }
 
@@ -77,7 +77,7 @@ FILMS['deplacement']=function(outils){
     cuts:[finTitre,att,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,
-      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep,suite:[] },
+      tete:[[r,'Réponse '],[tB,'B !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T); majFinAg(T,m5(6),m5(9));
       const dansQ=T>=q&&T<finR, dansF=T>=f, gros=T<finTitre;

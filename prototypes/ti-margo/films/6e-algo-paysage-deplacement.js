@@ -25,24 +25,24 @@ FILMS['deplacement']=function(outils){
     '06-piege':12.095,'07-question':17.91,'07b-reponse':6.99,'08-defi':17.185,'08b-correction':13.85,'09-finale':12.43,'10-abonne':6.1};
   let S0=null; const K=(cl,i)=>S0.k(cl,i);
   const XT=790, zz=(T,t)=>T>=t?zoom(T,t,.4):0;
-  const G=agGrille(-110,90,5,6,98);               /* méthode : grande grille à gauche (le tableau va de x −170 à 1226) */
+  const G=agGrille(-85,90,5,6,98);                /* méthode : grande grille à gauche (bord gauche VISIBLE du tableau ≈ −100 : à −110 le bord de la grille passait sous le cadre) */
   const PX=470, PW=520, ROSE=[730,190];
 
   const film=filmAlgoP(outils,{ DUR, titre:'Programmer un déplacement', ceinture:3,
     mini:'Tourner à droite…<br>vers où ?', tMini:S=>S.e2+4,
     questions:[
       { choix:['vers le sud','vers l’ouest','vers l’est'], bonne:2, lettres:[1,1,1],
-        phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Le robot regarde vers le nord.'),d('Il tourne à droite de 90°.'),d('Vers où regarde-t-il ?')]; },
+        phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Le robot regarde'),d('vers le nord.'),d('Il tourne à droite de 90°.'),d('Vers où regarde-t-il ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse C.'); return [d('Un quart de tour à droite :'),d('du nord, on passe à l’est.')]; } },
       { choix:['7 cases','12 cases','1 case'], bonne:0, lettres:[1,1,1],
-        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Le robot avance de 3 cases,'),d('puis de 4 cases, tout droit.'),d('De combien de cases'),d('a-t-il avancé ?')]; },
+        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Le robot avance'),d('de 3 cases,'),d('puis de 4 cases,'),d('tout droit.'),d('De combien de cases'),d('a-t-il avancé ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Dans la même direction, on ajoute :'),d('3 + 4, 7 cases.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',9)?g.montre():g.ouvre(); return true; } return false; },
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : avancer, tourner, un quart de tour */
         const a=n=>K('09-finale',n);
-        if(T>=a(5)){ const u=borne01((T-a(5))/1.2); agRobot(c,0+170*lisse01(u),200,90,84); flecheCraie(c,-60,270,240,270,u,AG_TRACE,9,22);
-          ecrire(c,'Avancer fait bouger tout droit.',680,205,50*zz(T,a(5)),CRAIE.blanc); }
+        if(T>=S.ap+.3){ const u=T>=a(5)?borne01((T-a(5))/1.2):0; agRobot(c,0+170*lisse01(u),200,90,84); flecheCraie(c,-60,270,240,270,u,AG_TRACE,9,22); }   /* posé dès le titre (plus d'ardoise vide) */
+        if(T>=a(5)) ecrire(c,'Avancer fait bouger tout droit.',680,205,50*zz(T,a(5)),CRAIE.blanc);
         if(T>=a(10)){ const u=lisse01((T-a(10))/1.2); agRobot(c,90,390,90*u,84); agArcTour(c,90,390,80,0,90,u,CRAIE.jaune,8);
           ecrire(c,'Tourner fait pivoter sur place,',680,350,50*zz(T,a(10)),CRAIE.blanc); }
         if(T>=a(15)) ecrire(c,'sans avancer.',680,415,50*zz(T,a(15)),CRAIE.ok);
@@ -50,7 +50,7 @@ FILMS['deplacement']=function(outils){
           ecrire(c,'Un quart de tour à droite :',680,550,50*zz(T,a(17)),CRAIE.blanc); }
         if(T>=a(23)) ecrire(c,'du nord vers l’est.',680,620,50*zz(T,a(23)),CRAIE.jaune);
         return; }
-      const GD=agGrille(-110,120,3,6,92), RD=[1000,250];
+      const GD=agGrille(-85,120,3,6,92), RD=[1000,250];
       const PDF=[{t:'tourner à droite de 90°',id:1},{t:'tourner à droite de 90°',id:2},{t:'avancer de 5 cases',id:3}];
       if(T>=S.co){ /* correction : est, puis sud, puis 5 cases vers le sud */
         const e=n=>K('08b-correction',n), t1=e(1), t2=e(8), t3=e(12);
@@ -58,42 +58,42 @@ FILMS['deplacement']=function(outils){
         agSol(c,GD); dpTrace(c,GD,ex); dpRobot(c,GD,ex);
         agProgramme(c,230,120,PDF,{w:560,h:84,taille:42,lum:id=>agLumiere(T,[t1,t2,t3][id-1],[t2,t3,e(20)][id-1]),fait:id=>T>=[t2,t3,e(20)][id-1]});
         agRose(c,RD[0],RD[1],60,{actif:T>=e(19)||T>=e(10)&&T<e(12)?'S':T>=e(7)&&T<e(8)?'E':T<t1?'N':'',d:ex.d});
-        if(T>=e(20)) ecrire(c,'2 quarts de tour',920,470,50*zz(T,e(20)),CRAIE.blanc);
-        if(T>=e(24)) ecrire(c,'= un demi-tour',920,545,50*zz(T,e(24)),CRAIE.ok);
+        if(T>=e(20)) ecrire(c,'2 quarts de tour',870,470,50*zz(T,e(20)),CRAIE.blanc);
+        if(T>=e(24)) ecrire(c,'= un demi-tour',870,545,50*zz(T,e(24)),CRAIE.ok);
         return; }
       if(T>=S.de){ /* le défi : nord, deux quarts de tour à droite, 5 cases : vers où ? */
         agBandeauDefi(c,T,S.de); const e=n=>K('08-defi',n), tb=[e(13),e(19),e(25)];
         agSol(c,GD); dpRobot(c,GD,{x:1,y:0,d:0});
         agProgramme(c,230,120,PDF,{w:560,h:84,taille:42,op:id=>T>=tb[id-1]?1:0});
         if(T>=e(5)) agRose(c,RD[0],RD[1],60,{actif:T>=e(9)?'N':'',d:0});
-        if(T>=e(29)){ const [X,Y]=GD.centre(1,0); etiqCraie(c,'?',X+92,Y+6,60*zz(T,e(29)),CRAIE.jaune); ecrire(c,'Vers où va-t-il ?',920,470,48*zz(T,e(29)),CRAIE.jaune); }
+        if(T>=e(29)){ const [X,Y]=GD.centre(1,0); etiqCraie(c,'?',X+92,Y+6,60*zz(T,e(29)),CRAIE.jaune); ecrire(c,'Vers où va-t-il ?',870,470,48*zz(T,e(29)),CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : deux blocs, une colonne de 8 cases ; réponse : 3 puis 4, 7 cases */
-        const q=n=>K('07-question',n), GC=agGrille(410,130,1,8,72);
-        agProgramme(c,-130,170,[{t:'avancer de 3 cases',id:1},{t:'avancer de 4 cases',id:2}],{w:480,h:100,taille:46,op:id=>T>=[q(3),q(9)][id-1]?1:0,
+        const q=n=>K('07-question',n), GC=agGrille(425,130,1,8,72);
+        agProgramme(c,-80,170,[{t:'avancer de 3 cases',id:1},{t:'avancer de 4 cases',id:2}],{w:480,h:100,taille:42,   /* à −130 le bord gauche passait sous le cadre */op:id=>T>=[q(3),q(9)][id-1]?1:0,
           lum:id=>T>=S.r2?agLumiere(T,[K('07b-reponse',8),K('07b-reponse',10)][id-1],[K('07b-reponse',10),S.pi+999][id-1]):0});
         agSol(c,GC);
         const ex=T>=S.r2?agExecuter({x:0,y:7,d:0},[{t:K('07b-reponse',8),du:.55,av:3},{t:K('07b-reponse',10),du:.6,av:4}],T):{x:0,y:7,d:0,trace:[[0,7]]};
         dpTrace(c,GC,ex); dpRobot(c,GC,ex,false);
-        if(T>=S.r2){ const r=n=>K('07b-reponse',n); meProg(c,[[r(8),'3'],[r(10),'3 + 4']],T,110,440,76,CRAIE.blanc);
-          if(T>=r(11)) ecrire(c,'= 7 cases',110,540,70*zz(T,r(11)),CRAIE.ok); }
+        if(T>=S.r2){ const r=n=>K('07b-reponse',n); meProg(c,[[r(8),'3'],[r(10),'3 + 4']],T,160,440,76,CRAIE.blanc);
+          if(T>=r(11)) ecrire(c,'= 7 cases',160,540,70*zz(T,r(11)),CRAIE.ok); }
         return; }
       if(T>=S.pi){ /* le piège : tourner de 90° n'avance pas de 90 cases ; il reste sur sa case */
-        agBandeauPiege(c,T,S.pi); const p=n=>K('06-piege',n), GP=agGrille(-110,150,5,4,112);
+        agBandeauPiege(c,T,S.pi); const p=n=>K('06-piege',n), GP=agGrille(-85,150,5,4,112);
         agSol(c,GP); const d=T>=p(14)?90*lisse01((T-p(14))/1.2):0; dpRobot(c,GP,{x:2,y:2,d},true);
         if(T>=p(14)){ const [X,Y]=GP.centre(2,2); agArcTour(c,X,Y,96,0,90,borne01((T-p(14))/1.2),CRAIE.jaune,8); }
         if(T>=p(19)) agCaseVue(c,GP,2,2,CRAIE.ok,8);
-        if(T>=p(3)) ecrire(c,'tourner de 90°',XT,200,60*zz(T,p(3)),CRAIE.blanc);
-        if(T>=p(7)) agTexteBarre(c,T,p(13)+.3,'avancer de 90 cases',XT,290,56,CRAIE.blanc);
-        if(T>=p(15)){ ecrire(c,'Il change',XT,410,56*zz(T,p(15)),CRAIE.ok); ecrire(c,'de direction.',XT,475,56,CRAIE.ok); }
-        if(T>=p(21)){ ecrire(c,'Il reste',XT,575,56*zz(T,p(21)),CRAIE.jaune); ecrire(c,'sur sa case.',XT,640,56,CRAIE.jaune); }
+        if(T>=p(3)) ecrire(c,'tourner de 90°',XT+30,200,60*zz(T,p(3)),CRAIE.blanc);
+        if(T>=p(7)) agTexteBarre(c,T,p(13)+.3,'avancer de 90 cases',XT+30,290,56,CRAIE.blanc);
+        if(T>=p(15)){ ecrire(c,'Il change',XT+30,410,56*zz(T,p(15)),CRAIE.ok); ecrire(c,'de direction.',XT+30,475,56,CRAIE.ok); }
+        if(T>=p(21)){ ecrire(c,'Il reste',XT+30,575,56*zz(T,p(21)),CRAIE.jaune); ecrire(c,'sur sa case.',XT+30,640,56,CRAIE.jaune); }
         return; }
       if(T>=S.q1){ /* question 1 : le robot vers le nord, la flèche « à droite » ; réponse : il pivote, N → E */
-        const q=n=>K('05-question',n), GQ=agGrille(-110,130,3,3,150);
+        const q=n=>K('05-question',n), GQ=agGrille(-85,130,3,3,140);
         agSol(c,GQ); const r=n=>K('05b-reponse',n), rep=T>=S.r1;
         const d=rep&&T>=r(2)?90*lisse01((T-r(2))/1.1):0; dpRobot(c,GQ,{x:1,y:1,d},false);
         if(T>=q(7)){ const [X,Y]=GQ.centre(1,1); agArcTour(c,X,Y,108,0,90,rep&&T>=r(2)?1:borne01((T-q(7))/.9),CRAIE.jaune,7); }
-        if(T>=q(3)) agRose(c,420,610,42,{actif:rep&&T>=r(13)?'E':rep&&T>=r(9)?'N':T>=q(6)&&!rep?'N':'',d});
+        if(T>=q(3)) agRose(c,415,600,48,{actif:rep&&T>=r(13)?'E':rep&&T>=r(9)?'N':T>=q(6)&&!rep?'N':'',d});
         return; }
       const P3=[{t:'avancer de 3 cases',id:1},{t:'tourner à droite de 90°',id:2},{t:'avancer de 2 cases',id:3}];
       if(T>=S.e3){ /* le trajet du colis jusqu'à l'étagère */
@@ -139,5 +139,7 @@ FILMS['deplacement']=function(outils){
           agProgramme(c,680,550,[{t:'…',id:1},{t:'…',id:2}],{w:320,h:64,taille:34,op:id=>T>=e(21)+id*.25?.8:0}); }
         return; }
     } });
+  /* relecture HD 06/12 : la pastille de la carte restait VIDE une image (socle : « Réponse » à r0 + 0,1) → dès r0 */
+  film.questions.forEach(q=>{ q.tete[0][0]-=.1; });
   return film;
 };
