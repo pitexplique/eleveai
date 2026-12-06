@@ -53,15 +53,19 @@ from charte import *
 # lignes pousse le bas des cartes de 0,5 et le second bloc tombe sur Ti-Margo
 # (y = −3,45). ⛔ On ne raccourcit pas le texte pour autant : il dit mot pour mot ce
 # que la voix dit, et c'est la POLICE qui s'ajuste (24,9 px mesurés contre 28).
-# ⛔ COUPE EN DEUX LIGNES LE 06/12 : d'un bloc il sortait a **0,72** par `pose()`
-# (LARG = 3,90), donc l'enonce etait plus petit que les cartes qu'il commande.
-# ⚠️ LE COMMENTAIRE CI-DESSUS DISAIT LE CONTRAIRE, et il avait raison EN SON TEMPS :
-# deux lignes poussent le bas des cartes et le second bloc vers Ti-Margo. La
-# difference, c'est qu'un garde `BAS` mesure maintenant ce bord-la dans les shorts
-# (socle, `pose()`), donc la consequence SE VOIT au lieu de se deviner.
-# ⛔ Si `BAS` crie sur `02-question` ou `02b-reponse`, c'est cette coupe qu'il faut
-# defaire, pas le garde qu'il faut taire.
-Q02 = (["La limite de x² en −∞", "vaut :"],
+# ⛔⛔ ESSAYE EN DEUX LIGNES LE 06/12, PUIS DEFAIT -- ET LA MESURE TRANCHE POUR LE
+# COMMENTAIRE CI-DESSUS. Sur une ligne, l'enonce sort a **0,72** par `pose()` (LARG =
+# 3,90) : il est donc plus petit que les cartes qu'il commande, ce qui est a l'envers.
+# Sur DEUX lignes, les cartes descendent et le second bloc de `02b-reponse` **RECOUVRE
+# Ti-Margo de 0,109** (`BAS 02b-reponse pose() : le bloc descend a −3,027, Ti-Margo
+# monte a −2,918`). Le texte illisible sous la mascotte coute plus qu'un enonce a 0,72.
+# ⭐⭐ CE QUI A CHANGE N'EST PAS LA DECISION, C'EST SON STATUT : le commentaire
+# affirmait « deux lignes poussent le second bloc sur Ti-Margo (y = −3,45) » sans
+# jamais l'avoir mesure -- et sa cote etait fausse, la mascotte monte a −2,918, pas
+# −3,45. Le garde `BAS` des shorts, pose le meme jour, l'a MESURE en un rendu.
+# ⭐ Une affirmation de commentaire devenue mesure : c'est tout ce qu'une porte
+# apporte de plus qu'une note.
+Q02 = (["La limite de x² en −∞ vaut :"],
        [("−∞",), ("0",),
         ("+∞",)],
        {}, "C")
