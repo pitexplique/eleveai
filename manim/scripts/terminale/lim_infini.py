@@ -285,7 +285,18 @@ class LimInfini(EcransLim):
                         centre=(-4.3, 0.1), w=3.6, h=3.0,
                         grad_x=(2, 6), grad_y=(1, 4), trace=(0.35, 8.0))
         self.add(G.ax, G.etiq, G.cf)
-        self.play(FadeIn(self.g_couloir(G, 2.0, 0.25, depuis=3.0)), run_time=0.4)
+        # ⛔⛔ COULOIR-VIDE corrige le 06/12 : avec demi = 0,25 la bande partait de
+        # x = 3, ou DEUX_PLUS(3) = 2,333 — a 0,333 de L = 2, donc DEHORS. La figure
+        # affirmait le contraire de ce qu'elle montrait. ⭐ C'est la TOLERANCE qui
+        # s'adapte, pas le « moment » : la courbe n'entre dans une bande de 0,25 qu'a
+        # x = 4, et partir de la n'aurait laisse qu'une bande de 41 % de la largeur.
+        # ⛔ C'est exactement le piege paye sur `e6 07b` : vrai et illisible.
+        # ⭐ Mesure : demi = 0,40 -> ecart 0,333 < 0,40 (marge 0,067), bande x = 3 a 8
+        #   soit 59 % de la largeur, epaisseur 2 x 0,40 / 6,5 x 3,0 = 0,369 u ≈ 50 px.
+        #   ⚠️ L ± demi = 1,6 et 2,4, dans yr = (-0.5 ; 6.0) : HORS-FENETRE reste muet.
+        # ⭐ `g_couloir` n'ecrit AUCUN nombre a l'ecran et la voix n'enonce pas la
+        #   tolerance (verifie dans terminale-lim-infini.json) : rien de dit ne bouge.
+        self.play(FadeIn(self.g_couloir(G, 2.0, 0.40, depuis=3.0)), run_time=0.4)
         self.play(FadeIn(self.g_etiq_courbe(G, "(2x + 1)/x", x=4.4, fs=22)),
                   FadeIn(self.g_valeur_axe(G, "y", 2.0, "2", ORANGE_RETENUE)),
                   run_time=0.3)
@@ -397,7 +408,19 @@ class LimInfini(EcransLim):
         # ⭐⭐ LE COULOIR AMBRE sur y = 0, dessiné SEULEMENT à partir de x = 10 : c'est
         # ce qui fait voir « à partir d'un moment, elle ne le quitte plus ».
         self.au_mot("Elle entre dans la bande ambre")
-        self.play(FadeIn(self.g_couloir(G, 0.0, 0.3, depuis=10.0)), run_time=0.5)
+        # ⛔⛔ COULOIR-VIDE corrige le 06/12 : BAS_GAGNE(10) = 52/99 = 0,525, a 0,525
+        # de L = 0, donc DEHORS d'une bande de 0,3 — alors que la voix dit « elle
+        # entre dans la bande ambre et elle n'en sort plus ».
+        # ⭐⭐ ET ICI DEPLACER `depuis` AURAIT ETE LE PIRE DES DEUX : la courbe n'entre
+        # dans une bande de 0,3 qu'a x = 17,1 (racine de 0,3x² − 5x − 2,3), ce qui
+        # laisse 3,9 unites sur 22, soit 17 % de la largeur — une bande invisible, et
+        # commencant APRES le dernier pas du marcheur (x = 20). La voix serait restee
+        # vraie et l'image illisible : le piege de `e6 07b`, en pire.
+        # ⭐ Mesure : demi = 0,60 -> ecart 0,525 < 0,60 (marge 0,075), bande x = 10 a 21
+        #   soit 50 % de la largeur, epaisseur 2 x 0,60 / 6,0 x 3,9 = 0,78 u ≈ 105 px.
+        #   ⚠️ L ± demi = ±0,6, dans yr = (-1.0 ; 5.0) : HORS-FENETRE reste muet.
+        # ⭐ Les trois nombres DITS restent vrais : f(2) = 4, f(6) = 0,914, f(20) = 0,256.
+        self.play(FadeIn(self.g_couloir(G, 0.0, 0.60, depuis=10.0)), run_time=0.5)
         self.attendre_voix(marge=0.5)
 
     # ── 06 ──────────────────────────────────────────────────────────────────
