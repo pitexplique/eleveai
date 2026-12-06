@@ -94,7 +94,7 @@ FILMS['aigu-obtus']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} body.repFa5 #carte .q{margin-bottom:34px;font-size:46px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAu0=m0('Au'), tCroco0=m0('crocodile'), tOuvre0=m0('ouvre'), tTres0=m0('très'), tGrand0=m0('grand');
   const mq=(w,n=1)=>mot('01-question',w,n), tGueuleQ=mq('gueule'), tQuelQ=mq('quel'), tAngleQ=mq('angle');
@@ -164,6 +164,10 @@ FILMS['aigu-obtus']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
       if(T>=finTitre&&T<f) tiMargoCoteE();
+      /* « Ti Margo recule d'un pas » : au mot « très », un petit pas en arrière (loin du crocodile), jusqu'à la question */
+      if(T>=finTitre&&T<q){ const k=douxE(entreE(T,tTres0,tTres0+.45)); scene.x-=.05*k; scene.z+=.3*k; }
+      /* la carte de réponse : de l'air entre « Je recule ! » et le choix A */
+      document.body?.classList?.toggle('repFa5',T>=r&&T<com);
 
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.ouvre();

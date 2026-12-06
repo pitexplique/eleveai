@@ -100,7 +100,7 @@ FILMS['aigu-obtus']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa5P #carte .q{margin-bottom:36px;} body.repFa5P2 #carte .q{font-size:40px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJade0=m0('Jade'), tGrimpe0=m0('grimpe'), tCouper0=m0('couper'), tBranches0=m0('branches'), tAuj0=m0("Aujourd'hui"), tMang0=m0('manguier');
   const m1=(w,n=1)=>mot('01-comparer',w,n), tAngle1=m1('angle'), tCompare1=m1('compare'), tCoin1=m1('coin'), tEq1=m1('équerre');
@@ -116,7 +116,7 @@ FILMS['aigu-obtus']=function(outils){
   /* les explications : le tronc (axe X), la branche part de S ; le côté « tronc » de l'angle monte (90°) */
   const X=230, S=[X,440], AIGU=62, OBTUS=-35;
   /* Q2 : le tronc en XQ ; A (aiguë, à gauche), B (droite, à droite, en bas), C (tombante, à droite, en haut) */
-  const XQ=230, SA=[XQ,430], SB=[XQ,520], SC=[XQ,200], DA=118, DB=0, DC=-35;
+  const XQ=230, SA=[XQ,430], SB=[XQ,520], SC=[XQ,215], DA=118, DB=0, DC=-35;
 
   /* le tronc, la branche et l'angle des explications */
   function scene1(c,T,a,{arc=1,lueur=0,ls=0}={}){ fondFa5PE(c); troncFa5PE(c,X,610,-40,84);
@@ -141,29 +141,29 @@ FILMS['aigu-obtus']=function(outils){
       fondFa5PE(c); troncFa5PE(c,XQ,610,-40,78); const enR=T>=r2;
       brancheFa5PE(c,SC,DC,250,{T,mangues:2,s:.85}); brancheFa5PE(c,SA,DA,250,{T,s:.85}); brancheFa5PE(c,SB,DB,190,{T,s:.85});
       for(const [Sx,a] of [[SA,DA],[SB,DB],[SC,DC]]) angleFA(c,Sx,90,a,{L:1,arc:1,r:92,sommet:false});
-      lettreFa5PE(c,'A',50,125,{ok:0,z:zoom(T,enR?0:tAQ2,.5)}); lettreFa5PE(c,'B',330,590,{ok:0,z:zoom(T,enR?0:tBQ2,.5)});
-      lettreFa5PE(c,'C',472,440,{ok:enR&&T>=tC2?1:0,z:zoom(T,enR?0:tCQ2,.5)});
+      lettreFa5PE(c,'A',50,125,{ok:0,z:zoom(T,enR?0:tAQ2,.5)}); lettreFa5PE(c,'B',494,515,{ok:0,z:zoom(T,enR?0:tBQ2,.5)});
+      lettreFa5PE(c,'C',484,292,{ok:enR&&T>=tC2?1:0,z:zoom(T,enR?0:tCQ2,.5)});
       if(!enR){ if(T>=tObtusQ2) rondNombreE(c,'?',110,590,44,{z:zoom(T,tObtusQ2,.5),coul:ORANGE}); tab.maj(); return; }
       /* l'équerre : coin sur le sommet, un bord contre le tronc (vers le haut) */
       if(T<tLaA){ if(T>=tOuverte2) videFa5PE(c,SC,0,DC,190,T<tObtus2?1:.6);
-        if(T>=tC2+.2) equerreFA(c,SC[0],SC[1],{a:90,sens:-1,L1:170,L2:210,z:zoom(T,tC2+.2,.45),lueurCoin:T>=tCoin2&&T<tObtus2?1:0}); }
+        if(T>=tC2+.2) equerreFA(c,SC[0],SC[1],{a:90,sens:-1,L1:115,L2:210,z:zoom(T,tC2+.2,.45),lueurCoin:T>=tCoin2&&T<tObtus2?1:0}); }
       else if(T<tLaB) equerreFA(c,SA[0],SA[1],{a:90,sens:1,L1:230,L2:180,z:zoom(T,tLaA,.45)});
       else equerreFA(c,SB[0],SB[1],{a:90,sens:-1,L1:230,L2:210,z:zoom(T,tLaB,.45),lueurCoin:T>=tDroit2?1:0});
-      if(T>=tObtus2) etiquetteME(c,'obtus',400,262,40,{z:zoom(T,tObtus2,.45),coul:ROSE});
+      if(T>=tObtus2) etiquetteME(c,'obtus',440,140,40,{z:zoom(T,tObtus2,.45),coul:ROSE});
       if(T>=tAigu2r) etiquetteME(c,'aigu',90,500,40,{z:zoom(T,tAigu2r,.45),coul:BLEU});
-      if(T>=tDroit2) etiquetteME(c,'droit',440,585,40,{z:zoom(T,tDroit2,.45),coul:'#2b8a3e'});
+      if(T>=tDroit2) etiquetteME(c,'droit',400,592,40,{z:zoom(T,tDroit2,.45),coul:'#2b8a3e'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le sécateur à peine ouvert ; réponse : l'équerre entre les lames */
-      fondFa5PE(c,{herbe:false}); const P=[150,420], L1=30, L2=58, enR=T>=r1;
+      fondFa5PE(c,{herbe:false}); const P=[225,420], L1=30, L2=58, enR=T>=r1;
       secateurFa5PE(c,P,L1,L2,{L:310});
       if(!enR){ if(T>=tAngleQ1) angleFA(c,P,L1,L2,{L:1,arc:entreE(T,tAngleQ1,tAngleQ1+.5),r:110,sommet:false});
-        if(T>=tLamesQ1) rondNombreE(c,'?',430,160,48,{z:zoom(T,tLamesQ1,.5),coul:ORANGE});
+        if(T>=tLamesQ1) rondNombreE(c,'?',460,150,48,{z:zoom(T,tLamesQ1,.5),coul:ORANGE});
         tab.maj(); return; }
       angleFA(c,P,L1,L2,{L:1,arc:1,r:110,sommet:false});
       if(T>=tLames1-.3) equerreFA(c,P[0],P[1],{a:L1,sens:1,L1:330,L2:280,z:zoom(T,tLames1-.3,.45),lueurCoin:T>=tCoin1r&&T<tAigu1?1:0});
-      if(T>=tFermees1) etiquetteME(c,'plus fermées',320,488,44,{z:zoom(T,tFermees1,.45),coul:BLEU});
-      if(T>=tAigu1) etiquetteME(c,'un angle aigu',320,560,48,{z:zoom(T,tAigu1,.45),coul:ROSE,lueur:1});
+      if(T>=tFermees1) etiquetteME(c,'plus fermées',350,492,44,{z:zoom(T,tFermees1,.45),coul:BLEU});
+      if(T>=tAigu1) etiquetteME(c,'un angle aigu',350,564,48,{z:zoom(T,tAigu1,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=ob){ /* plus ouvert : angle obtus (le vide dehors) ; puis pareil : angle droit */
@@ -215,9 +215,10 @@ FILMS['aigu-obtus']=function(outils){
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const ra=dit('04b-reponse'); ra(`Réponse B${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse C${NBSP}!`);
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  const svgBr=a=>{ const d=dirFa5(a), x2=(70+d[0]*70).toFixed(0), y2=(58+d[1]*70).toFixed(0);
-    return `<svg width="150" height="96" viewBox="0 0 150 96" style="vertical-align:middle"><line x1="70" y1="94" x2="70" y2="2" stroke="#8a5a2b" stroke-width="14"/>`+
-      `<line x1="70" y1="58" x2="${x2}" y2="${y2}" stroke="#8a5a2b" stroke-width="9" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="10" fill="#2b8a3e"/></svg>`; };
+  /* 06/12 (relecture HD) : tout le dessin DANS sa case (bout vert compris), plus grand */
+  const svgBr=a=>{ const d=dirFa5(a), x2=(80+d[0]*44).toFixed(0), y2=(54+d[1]*44).toFixed(0);
+    return `<svg width="184" height="104" viewBox="0 0 170 96" style="vertical-align:middle"><line x1="80" y1="93" x2="80" y2="3" stroke="#8a5a2b" stroke-width="16"/>`+
+      `<line x1="80" y1="54" x2="${x2}" y2="${y2}" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="11" fill="#2b8a3e"/></svg>`; };
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
@@ -237,6 +238,7 @@ FILMS['aigu-obtus']=function(outils){
     cuts:[finTitre,cp,ag,ob,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
+      document.body?.classList?.toggle('repFa5P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa5P2',T>=r2&&T<ap);
       const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
