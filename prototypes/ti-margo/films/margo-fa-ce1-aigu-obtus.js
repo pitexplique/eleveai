@@ -165,7 +165,7 @@ FILMS['aigu-obtus']=function(outils){
       cadrer(cam,{gros,large:dansF});
       if(T>=finTitre&&T<f) tiMargoCoteE();
       /* « Ti Margo recule d'un pas » : au mot « très », un petit pas en arrière (loin du crocodile), jusqu'à la question */
-      if(T>=finTitre&&T<q){ const k=douxE(entreE(T,tTres0,tTres0+.45)); scene.x-=.05*k; scene.z+=.3*k; }
+      if(T>=finTitre&&T<q){ const k=douxE(entreE(T,tTres0,tTres0+.45)); scene.x+=.22*k; scene.z+=.35*k; }  /* HD2 : recul en profondeur ; x +0,22 car le geste « oups » écarte le poing gauche jusqu'au bord */
       /* la carte de réponse : de l'air entre « Je recule ! » et le choix A */
       document.body?.classList?.toggle('repFa5',T>=r&&T<com);
 

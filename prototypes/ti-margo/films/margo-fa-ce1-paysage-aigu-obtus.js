@@ -100,7 +100,7 @@ FILMS['aigu-obtus']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa5P #carte .q{margin-bottom:36px;} body.repFa5P2 #carte .q{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa5P #carte .q{margin-bottom:36px;} body.repFa5P2 #carte .q{font-size:40px!important;} #carte .choix span:has(>svg){flex:1;text-align:center;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJade0=m0('Jade'), tGrimpe0=m0('grimpe'), tCouper0=m0('couper'), tBranches0=m0('branches'), tAuj0=m0("Aujourd'hui"), tMang0=m0('manguier');
   const m1=(w,n=1)=>mot('01-comparer',w,n), tAngle1=m1('angle'), tCompare1=m1('compare'), tCoin1=m1('coin'), tEq1=m1('équerre');
@@ -162,8 +162,9 @@ FILMS['aigu-obtus']=function(outils){
         tab.maj(); return; }
       angleFA(c,P,L1,L2,{L:1,arc:1,r:110,sommet:false});
       if(T>=tLames1-.3) equerreFA(c,P[0],P[1],{a:L1,sens:1,L1:330,L2:280,z:zoom(T,tLames1-.3,.45),lueurCoin:T>=tCoin1r&&T<tAigu1?1:0});
-      if(T>=tFermees1) etiquetteME(c,'plus fermées',350,492,44,{z:zoom(T,tFermees1,.45),coul:BLEU});
-      if(T>=tAigu1) etiquetteME(c,'un angle aigu',350,564,48,{z:zoom(T,tAigu1,.45),coul:ROSE,lueur:1});
+      /* 06/12 (relecture HD2) : sous la lame du bas, à droite des poignées, calées ≥ 20 px avant la carte */
+      if(T>=tFermees1) etiquetteME(c,'plus fermées',379,505,38,{z:zoom(T,tFermees1,.45),coul:BLEU});
+      if(T>=tAigu1) etiquetteME(c,'un angle aigu',349,590,38,{z:zoom(T,tAigu1,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=ob){ /* plus ouvert : angle obtus (le vide dehors) ; puis pareil : angle droit */
@@ -215,9 +216,9 @@ FILMS['aigu-obtus']=function(outils){
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const ra=dit('04b-reponse'); ra(`Réponse B${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse C${NBSP}!`);
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  /* 06/12 (relecture HD) : tout le dessin DANS sa case (bout vert compris), plus grand */
+  /* 06/12 (relecture HD) : tout le dessin DANS sa case (bout vert compris), plus grand ; (HD2) centré dans la case, 210 × 119 */
   const svgBr=a=>{ const d=dirFa5(a), x2=(80+d[0]*44).toFixed(0), y2=(54+d[1]*44).toFixed(0);
-    return `<svg width="184" height="104" viewBox="0 0 170 96" style="vertical-align:middle"><line x1="80" y1="93" x2="80" y2="3" stroke="#8a5a2b" stroke-width="16"/>`+
+    return `<svg width="210" height="119" viewBox="0 0 170 96" style="vertical-align:middle"><line x1="80" y1="93" x2="80" y2="3" stroke="#8a5a2b" stroke-width="16"/>`+
       `<line x1="80" y1="54" x2="${x2}" y2="${y2}" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="11" fill="#2b8a3e"/></svg>`; };
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
