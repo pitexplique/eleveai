@@ -291,3 +291,59 @@ mesure.*
 ⛔ Ce n'est pas un chiffre FAUX, donc il n'est pas couvert par « un releve faux qui attend
 coute plus qu'il ne protege » : **il attend l'ordre neuf**. La distinction se tient :
 on corrige pendant l'arret ce qu'on sait faux, pas ce qu'on trouve imprecis.
+
+---
+
+## 9. ✅ LES TROIS BANDEAUX SONT POSES — ET DEUX LECONS QUI DEPASSENT CE FICHIER
+
+Commit `2d9b77876`, **verifie par moi** et non sur son code de sortie : 3 insertions,
+0 suppression, et les trois bandeaux **au contact de leur titre** (977 sous 976 · 1082 sous
+1081 · 1202 sous 1201). Le renvoi pointe vers un fichier qui existe et qui est suivi.
+⚠️ Son « 1 516 -> 1 519 » et mon `wc -l` a 1 518 ne se contredisent pas : c'est la
+convention du saut de ligne final. **Le delta est +3 des deux cotes**, et c'est lui qui compte.
+
+### ⭐⭐ 9.1 UNE INSERTION MULTIPLE SE FAIT DU BAS VERS LE HAUT — ET L'ECHEC EST MUET
+
+Elle a insere a 1199, puis 1080, puis 976. ⛔⛔ **Dans l'autre sens, la premiere insertion
+decale les deux suivantes** : les bandeaux atterrissent une et deux lignes trop bas, donc
+**dans le tableau au lieu de sa tete**. ⭐⭐ Et le piege est que **le diff aurait eu l'air
+juste** — 3 insertions, 0 suppression, exactement le compte attendu. *Un compte d'insertions
+ne dit pas OU elles sont tombees*, de la meme famille qu'un code de sortie qui ne dit pas
+combien a ete pris.
+
+⭐ Son garde verifiait en plus que chaque titre attendu etait **a la ligne annoncee** avant
+d'ecrire, et l'ecriture passait par un temporaire dont le compte de lignes etait controle
+avant de remplacer l'original — ⛔ parce qu'**ecrire un fichier le tronque avant de le
+valider**, et que ca a deja coute 2 605 lignes ici.
+
+### ⭐⭐⭐ 9.2 UN GARDE QUI ENSEIGNE UNE REGLE ENSEIGNE AUSSI SON EXCES
+
+Sa trouvaille, et c'est la meilleure de l'echange : **mes bandeaux enseignent « ancien =
+perime, recent = vivant »**. Sur une **date**, c'est juste. Sur un **chiffre**, c'est faux —
+et le « 11 201+ » du § 8 en est la preuve, puisque le plus recent des trois comptes est le
+seul imprecis.
+
+⛔ Un instantane est perime **en tant qu'etat du chantier** ; ses mesures restent exactes a
+leur date, **parfois plus exactes que les suivantes**. C'est pour ca que le bandeau dit
+« il reste vrai a sa date » et non « ne pas s'y fier » : la formulation corrige l'exces que
+le bandeau installerait sinon.
+
+⭐⭐ **La forme generale** : quand on pose une porte, on se demande ce qu'elle apprend **en
+trop**, pas seulement ce qu'elle empeche. Les deux portes du jour l'ont demande :
+le bandeau du 85 dit ce qui RESTE vrai dans le releve perime (la methode, les arbitrages,
+le cas ferme), et ceux des trois tableaux disent ce qui reste vrai de leurs mesures.
+
+---
+
+## 10. ⭐ LA LIGNE DE PARTAGE DE L'ARRET, ECRITE UNE FOIS POUR TOUTES
+
+> **On corrige pendant l'arret ce qu'on sait FAUX, pas ce qu'on trouve IMPRECIS.**
+> Un chiffre faux **ment** ; un chiffre imprecis **avoue**.
+
+Et l'arret lui-meme porte sur **ce qui fabrique une video** : les sources `lim_*.py`, les
+voix `terminale-lim-*.json`, les rendus. ⛔ Pas sur un chiffre faux dans une note.
+
+Ce que ce critere a autorise aujourd'hui, sans qu'on redemande une fois : le renommage du
+releve a 85, le H1 qui portait le meme chiffre, le 29 de la 1207, les trois bandeaux.
+Ce qu'il a refuse : le « 11 201+ », la renumerotation des sections, et **tout** ce qui touche
+une source, une voix ou un rendu.
