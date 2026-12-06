@@ -24459,5 +24459,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_ipp_calculer&display=simple"
+ },
+ "terminale-integrale-calculer": {
+  "fichier": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.mp4",
+  "poster": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.png",
+  "vignette": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.vignette.webp",
+  "titre": "Combien d'énergie un toit solaire produit-il en une journée ? — Calculer une intégrale · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_calculer&display=simple"
  }
 }

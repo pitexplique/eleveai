@@ -152379,6 +152379,120 @@
         "corps-sante"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-integrale-calculer",
+      "notionId": "primitive_integrale",
+      "microId": "integrale_calculer",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.mp4",
+      "miniature": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.png",
+      "titre": "Combien d'énergie un toit solaire produit-il en une journée ? — Calculer une intégrale · Tle spé",
+      "accroche": "Lina est technicienne en énergies renouvelables. Elle suit les panneaux solaires posés sur le toit d'un gymnase : pendant 12 heures, la puissance vaut P(t) = 3t − 0,25t², en kilowatts. L'énergie de la journée, c'est l'aire sous cette courbe.\n\nDans cette vidéo :\n• trois gestes : une primitive F, les crochets avec les bornes, puis F(b) − F(a)\n• un exemple : l'intégrale de 1 à 3 de 2x dx vaut 9 − 1 = 8\n• le toit de Lina : F(12) − F(0) = 216 − 144 = 72 kWh\n• le piège : la parenthèse de la borne du bas ; sous l'axe, l'aire compte en négatif\n• la valeur moyenne : l'intégrale divisée par la longueur de l'intervalle (72 ÷ 12 = 6 kW)\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_calculer&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 3 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Un toit solaire : Lina, technicienne en énergies renouvelables"
+        ],
+        [
+          "00:40",
+          "Calculer une intégrale : trois gestes"
+        ],
+        [
+          "00:58",
+          "Un exemple"
+        ],
+        [
+          "01:15",
+          "Question 1"
+        ],
+        [
+          "01:46",
+          "L'énergie du toit : 72 kWh"
+        ],
+        [
+          "02:15",
+          "Le piège : la borne du bas"
+        ],
+        [
+          "02:44",
+          "Question 2"
+        ],
+        [
+          "03:11",
+          "La valeur moyenne"
+        ],
+        [
+          "03:34",
+          "Question 3"
+        ],
+        [
+          "04:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer une intégrale",
+        "F(b) − F(a)",
+        "valeur moyenne",
+        "énergie solaire",
+        "panneaux solaires",
+        "énergies renouvelables",
+        "kilowattheure",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:15",
+          "question": "L'intégrale de 0 à 2 de 3x² dx vaut…",
+          "choix": [
+            "12",
+            "6",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "Une primitive de 3x² est x³ : 2³ − 0 = 8. A remplace x par 2 sans chercher de primitive."
+        },
+        {
+          "t": "02:44",
+          "question": "L'intégrale de 1 à 2 de 2x dx vaut…",
+          "choix": [
+            "3",
+            "4",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "Le crochet de x² entre 1 et 2 donne 4 − 1 = 3. B oublie la borne du bas ; C ajoute au lieu de soustraire."
+        },
+        {
+          "t": "03:34",
+          "question": "Sur [0 ; 4], l'intégrale de f vaut 20. Quelle est la valeur moyenne de f ?",
+          "choix": [
+            "80",
+            "5",
+            "20"
+          ],
+          "reponse": 1,
+          "explication": "On divise par la longueur de l'intervalle : 20 ÷ 4 = 5. A multiplie au lieu de diviser."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "plus_tard": true
     }
   ]
 }
