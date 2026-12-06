@@ -134,10 +134,10 @@ FILMS['proprietes']=function(outils){
   const cote=(c,pts,i,txt,o={})=>{ const a=pts[i], b=pts[(i+1)%4]; coteFA(c,a[0],a[1],b[0],b[1],txt,{taille:T0>=q1&&T0<ap?50:44,...o}); };
   const M=n=>n+NBSP+'m';
   /* les tapis des explications (01-02 : le rectangle bleu ; 03 : le carré jaune) */
-  const RX=150, RY=190, RW=480, RH=320, CX=170, CY=165, CW=370;
+  const RX=190, RY=190, RW=450, RH=320, CX=170, CY=165, CW=370;
   const RBLEU={fond:'#74c0fc',bande:'#1864ab'}, CJAUNE={fond:'#ffe066',bande:'#e67700'};
   /* les questions : Q1 le rectangle vert (5 m × 2 m), Q2 le carré violet (2 m) */
-  const Q1X=140, Q1Y=255, Q1W=340, Q1H=175, Q2X=125, Q2Y=215, Q2W=300;
+  const Q1X=140, Q1Y=255, Q1W=340, Q1H=175, Q2X=182, Q2Y=275, Q2W=180;
 
   let T0=0;
   function dessiner(T){ const c=tab.c; tab.effacer(); T0=T;
@@ -158,10 +158,10 @@ FILMS['proprietes']=function(outils){
       fondFa7PE(c); const enR=T>=r2, lc={};
       if(enR) [0,1,2,3].forEach(i=>{ const ti=tCotes2r+i*.22; if(T>=ti) lc[i]=Math.min(1,(T-ti)*4); });
       const pts=tapis(c,Q2X,Q2Y,Q2W,Q2W,{fond:'#d0bfff',bande:'#7048e8',frange:'hb'},{trait:'#5f3dc4',lueurCotes:lc});
-      if(T>=tDeuxQ2) cote(c,pts,0,M(2),{dec:58,vis:zoom(T,tDeuxQ2,.45),lueur:lu(T,tDeuxQ2,tDeuxQ2+.9)});
-      [1,2,3].forEach((i,k)=>{ const dec=i===2?64:46, tr=tDeux2r+k*.22;
-        if(enR&&T>=tr) cote(c,pts,i,M(2),{dec,vis:zoom(T,tr,.45),lueur:T<tr+.9?1:0});
-        else if(T>=tAutresQ2) cote(c,pts,i,'?',{dec,coul:ORANGE,lueur:enR?0:cl(T)*.6}); });
+      if(T>=tDeuxQ2) cote(c,pts,0,M(2),{dec:56,taille:44,vis:zoom(T,tDeuxQ2,.45),lueur:lu(T,tDeuxQ2,tDeuxQ2+.9)});
+      [1,2,3].forEach((i,k)=>{ const dec=i===2?62:(i===3?94:92), tr=tDeux2r+k*.22;
+        if(enR&&T>=tr) cote(c,pts,i,M(2),{dec,taille:44,vis:zoom(T,tr,.45),lueur:T<tr+.9?1:0});
+        else if(T>=tAutresQ2) cote(c,pts,i,'?',{dec,taille:44,coul:ORANGE,lueur:enR?0:cl(T)*.6}); });
       if(enR&&T>=tQuatre2r) etiquetteME(c,'4 côtés égaux',275,82,46,{z:zoom(T,tQuatre2r,.45),coul:ROSE});
       tab.maj(); return; }
 
@@ -195,9 +195,9 @@ FILMS['proprietes']=function(outils){
       codes(c,pts,[0,1,2,3].map(i=>tQuatre1+i*.25),T,52);
       const v=(t)=>dans2?1:zoom(T,t,.45);
       if(T>=tTrois1) cote(c,pts,0,M(3),{vis:v(tTrois1),lueur:lc[0]||0});
-      if(T>=tDeux1) cote(c,pts,3,M(2),{dec:70,vis:v(tDeux1),lueur:lc[3]||0});
+      if(T>=tDeux1) cote(c,pts,3,M(2),{dec:97,vis:v(tDeux1),lueur:lc[3]||0});
       if(T>=tTrois1b) cote(c,pts,2,M(3),{vis:v(tTrois1b),lueur:lc[2]||0});
-      if(T>=tDeux1b) cote(c,pts,1,M(2),{dec:70,vis:v(tDeux1b),lueur:lc[1]||0});
+      if(T>=tDeux1b) cote(c,pts,1,M(2),{dec:97,vis:v(tDeux1b),lueur:lc[1]||0});
       if(!dans2){
         if(T>=tQuatre1) etiquetteME(c,'4 angles droits',870,150,46,{z:zoom(T,tQuatre1,.45),coul:ROUGE});
         if(T>=tFace1) etiquetteME(c,'en face : pareil'.replace(' :',NBSP+':'),870,560,44,{z:zoom(T,tFace1,.45),coul:BLEU});
@@ -219,7 +219,7 @@ FILMS['proprietes']=function(outils){
     if(T>=tAlice0) etiquetteME(c,'Alice',725,100,50,{z:zoom(T,tAlice0,.45),coul:BLEU});
     if(T>=tTiss0) etiquetteME(c,'tisserande',560,610,44,{z:zoom(T,tTiss0,.45),coul:'#0b7285'});
     if(T>=tMetier0) etiquetteME(c,'un métier à tisser',220,95,42,{z:zoom(T,tMetier0,.45),coul:'#8a5a2b'});
-    if(T>=tCarres0) etiquetteME(c,'carré',725,350,42,{z:zoom(T,tCarres0,.45),coul:'#e67700'});
+    if(T>=tCarres0) etiquetteME(c,'carré',725,376,42,{z:zoom(T,tCarres0,.45),coul:'#e67700'});
     if(T>=tRect0) etiquetteME(c,'rectangle',935,350,40,{z:zoom(T,tRect0,.45),coul:'#1864ab'});
     tab.maj();
   }
