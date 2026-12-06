@@ -492,6 +492,8 @@ export default function DashboardEleveClient() {
                 haut ; la tuile « La notion du jour » y mène. (CarteNotionDuJour reste dans le dossier.) */}
             <TuilesAcces className="mt-6" />
             <CarteMessageClasse variante="jardin" />
+            {/* 06/12, Frédéric : « que l'élève voie son bulletin dans son dashboard » → en haut des deux vues. */}
+            <CarteMaLigneBulletin />
             <CarteMesRecompenses variante="jardin" />
             {compteGratuit ? null : <CarteMonJardin notions={mesNotions} />}
             <CarteSimulateurs variante="jardin" />
@@ -503,6 +505,7 @@ export default function DashboardEleveClient() {
                 haut ; la tuile « La notion du jour » y mène. (CarteNotionDuJour reste dans le dossier.) */}
             <TuilesAcces className="mt-6" />
             <CarteMessageClasse variante="cockpit" />
+            <CarteMaLigneBulletin />
             <CarteMesRecompenses variante="cockpit" />
             <CarteCockpit
               seances={resultatsTutor}
@@ -524,8 +527,7 @@ export default function DashboardEleveClient() {
           </div>
         )}
 
-        {/* Sa ligne du bulletin de la classe, comme la voit son prof (17/11). */}
-        <CarteMaLigneBulletin />
+        {/* Sa ligne du bulletin de la classe (17/11) : remontée en haut des deux vues le 06/12. */}
           </>
         )}
 
