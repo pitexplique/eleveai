@@ -24450,5 +24450,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_defi&display=simple"
+ },
+ "terminale-integrale-par-parties": {
+  "fichier": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.mp4",
+  "poster": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.png",
+  "vignette": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.vignette.webp",
+  "titre": "Comment intégrer un produit ? — L'intégration par parties · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_ipp_calculer&display=simple"
  }
 }

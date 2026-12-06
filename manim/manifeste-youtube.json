@@ -152260,6 +152260,125 @@
         "construction"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-integrale-par-parties",
+      "notionId": "primitive_integrale",
+      "microId": "integrale_ipp_calculer",
+      "classe": "terminale-spe",
+      "ceinture": "bleue",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.mp4",
+      "miniature": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.png",
+      "titre": "Comment intégrer un produit ? — L'intégration par parties · Tle spé",
+      "accroche": "Nadia est infirmière. Après une injection, la concentration du médicament dans le sang monte, puis redescend : c(t) = t × exp(−t). L'aire sous cette courbe mesure la dose reçue par le corps. Mais c'est un produit : aucune primitive du tableau ne convient.\n\nDans cette vidéo :\n• l'idée : la dérivée d'un produit, (uv)′ = u′v + uv′, que l'on intègre\n• la formule : l'intégrale de u v′ vaut le crochet de u v, moins l'intégrale de u′ v\n• bien choisir : u = x, parce que sa dérivée est toute simple ; v′ = exp(x), parce qu'on sait la primitiver\n• l'intégrale de 0 à 1 de x exp(x) vaut e − (e − 1) = 1\n• ln(x) s'écrit ln(x) × 1 : l'intégrale de 1 à e de ln(x) vaut 1, et on retrouve la primitive x ln(x) − x\n• Nadia : entre 0 et 2 heures, 1 − 3 exp(−2), soit environ 0,59\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_ipp_calculer&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 5 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Une injection : Nadia, infirmière"
+        ],
+        [
+          "00:33",
+          "L'idée : la dérivée d'un produit"
+        ],
+        [
+          "00:45",
+          "La formule d'intégration par parties"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Tout se joue dans le choix de u et de v′"
+        ],
+        [
+          "01:51",
+          "On applique la formule"
+        ],
+        [
+          "02:10",
+          "Question 2"
+        ],
+        [
+          "02:49",
+          "Intégrer le logarithme"
+        ],
+        [
+          "03:12",
+          "Question 3"
+        ],
+        [
+          "03:46",
+          "La dose de Nadia"
+        ],
+        [
+          "04:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "intégration par parties",
+        "IPP",
+        "choisir u et v'",
+        "primitive de ln",
+        "x exp(x)",
+        "infirmière",
+        "médicament",
+        "santé",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "Dans la formule d'intégration par parties, l'intégrale de u v′ est égale à…",
+          "choix": [
+            "le crochet de u v, plus l'intégrale de u′ v",
+            "le crochet de u v, moins l'intégrale de u′ v",
+            "le crochet de u′ v′"
+          ],
+          "reponse": 1,
+          "explication": "Un crochet, puis un moins, puis la nouvelle intégrale."
+        },
+        {
+          "t": "02:10",
+          "question": "Pour intégrer ln(x), on l'écrit ln(x) × 1. Que pose-t-on ?",
+          "choix": [
+            "u = ln(x) et v′ = 1",
+            "u = 1 et v′ = ln(x)",
+            "u = x et v′ = ln(x)"
+          ],
+          "reponse": 0,
+          "explication": "On ne connaît pas de primitive de ln(x) : il ne peut pas être v′. En revanche, sa dérivée est simple : 1/x."
+        },
+        {
+          "t": "03:12",
+          "question": "Pour intégrer x sin(x), que pose-t-on ?",
+          "choix": [
+            "u = sin(x) et v′ = x",
+            "u = x sin(x) et v′ = 1",
+            "u = x et v′ = sin(x)"
+          ],
+          "reponse": 2,
+          "explication": "Comme avec l'exponentielle : on dérive le x, qui devient 1, et on primitive le sinus."
+        }
+      ],
+      "centres": [
+        "corps-sante"
+      ],
+      "plus_tard": true
     }
   ]
 }
