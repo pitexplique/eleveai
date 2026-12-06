@@ -69,12 +69,16 @@ from charte import *
 
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
 # ⛔⛔ TROIS cartes, jamais quatre : `zip("ABC", choix)` TRONQUE EN SILENCE.
-Q04 = (["La limite de x² + 1/x en +∞ vaut :"],
+# ⭐ ENONCE SUR DEUX LIGNES le 06/12 : sur une seule il rapetissait a 0,80 et touchait
+# le bord droit. Relu a l'image. ⛔ Aucun mot retire — c'est la LIGNE qu'on coupe, et
+# c'est deja le geste de `lim_infini.Q04`, qui tient sa taille pleine sur deux lignes.
+Q04 = (["La limite de x² + 1/x", "en +∞ vaut :"],
        [("+∞",), ("0",),
         ("1",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "A")
 
-Q07 = (["La limite de x − √x en +∞ vaut :"],
+# ⭐ ENONCE SUR DEUX LIGNES le 06/12 : il rapetissait a 0,84. Meme geste que Q04.
+Q07 = (["La limite de x − √x", "en +∞ vaut :"],
        [("0",), ("−∞",),
         ("+∞",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "C")

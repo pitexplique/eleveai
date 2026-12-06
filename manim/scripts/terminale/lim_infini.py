@@ -556,7 +556,14 @@ class LimInfini(EcransLim):
                    "de plus haut degré qui commande"),
                   ("degré du haut  >  degré du bas     →     ±∞",
                    "le quotient part vers l'infini"),
-                  ("degrés égaux     →     rapport des coefficients de plus haut degré",
+                  # ⭐ COUPEE EN DEUX LIGNES le 06/12, aucun mot retire. Relue A
+                  # L'IMAGE : a 0,84 cette ligne etait VISIBLEMENT plus petite que
+                  # ses quatre soeurs, et c'est la REGLE de l'episode — la plus
+                  # importante des cinq, donc la seule a ne pas devoir etre
+                  # de-emphasee. ⛔ Raccourcir le texte (comme le fait `03-theoreme`,
+                  # qui ecrit « rapport des coefficients » tout court) aurait retire
+                  # des mots : on coupe la LIGNE.
+                  ("degrés égaux     →     rapport des coefficients\nde plus haut degré",
                    "des coefficients de plus haut degré"),
                   ("degré du haut  <  degré du bas     →     0",
                    "le quotient tend vers 0"),
