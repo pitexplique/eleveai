@@ -152493,6 +152493,123 @@
         "nature-ecologie"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-integrale-aire",
+      "notionId": "primitive_integrale",
+      "microId": "integrale_aire",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.mp4",
+      "miniature": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.png",
+      "titre": "Combien d'eau une pompe envoie-t-elle en 6 heures ? — L'intégrale, une aire · Tle spé",
+      "accroche": "Inès est technicienne de l'eau. Elle met une pompe en route pour remplir un réservoir, mais le débit n'est pas constant : il monte jusqu'à 9 m³ par heure, puis redescend. Combien d'eau le réservoir a-t-il reçue en 6 heures ?\n\nDans cette vidéo :\n• à débit constant, le volume est l'aire d'un rectangle\n• quand le débit varie : des tranches de plus en plus fines (35 ; 35,75 ; 35,94 m³…)\n• l'intégrale de 0 à 6 de f(t) dt : l'aire sous la courbe d'une fonction continue et positive\n• l'aire qui s'accumule a pour dérivée la fonction : A′(x) = f(x)\n• le volume exact : F(6) − F(0) = 36 m³\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_aire&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 1 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Une pompe et un réservoir : Inès, technicienne de l'eau"
+        ],
+        [
+          "00:33",
+          "À débit constant : l'aire d'un rectangle"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Des tranches de plus en plus fines"
+        ],
+        [
+          "01:56",
+          "L'intégrale : l'aire sous la courbe"
+        ],
+        [
+          "02:24",
+          "Question 2"
+        ],
+        [
+          "02:58",
+          "L'aire qui s'accumule"
+        ],
+        [
+          "03:24",
+          "Une primitive"
+        ],
+        [
+          "03:38",
+          "Question 3"
+        ],
+        [
+          "04:10",
+          "Le volume exact : 36 m³"
+        ],
+        [
+          "04:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "aire sous la courbe",
+        "intégrale d'une fonction positive",
+        "débit",
+        "volume",
+        "eau",
+        "technicienne de l'eau",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Une pompe débite 4 m³ par heure, de t = 1 à t = 6. Quel volume envoie-t-elle ?",
+          "choix": [
+            "24 m³",
+            "4 m³",
+            "20 m³"
+          ],
+          "reponse": 2,
+          "explication": "De 1 à 6, il s'écoule 5 heures : 4 × 5 = 20 m³. Le piège : multiplier par 6."
+        },
+        {
+          "t": "02:24",
+          "question": "On trace une vitesse (en m par s) en fonction du temps (en s). L'aire sous la courbe est…",
+          "choix": [
+            "une accélération",
+            "une distance",
+            "une vitesse"
+          ],
+          "reponse": 1,
+          "explication": "Des mètres par seconde, fois des secondes : il reste des mètres. L'aire sous la vitesse, c'est la distance parcourue."
+        },
+        {
+          "t": "03:38",
+          "question": "F est une primitive du débit f. Le volume exact reçu en 6 heures vaut…",
+          "choix": [
+            "F(0) − F(6)",
+            "F(6) + F(0)",
+            "F(6) − F(0)"
+          ],
+          "reponse": 2,
+          "explication": "L'aire accumulée entre 0 et 6, c'est la valeur à l'arrivée moins la valeur au départ."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "plus_tard": true
     }
   ]
 }

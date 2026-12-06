@@ -24468,5 +24468,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_calculer&display=simple"
+ },
+ "terminale-integrale-aire": {
+  "fichier": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.mp4",
+  "poster": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.png",
+  "vignette": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.vignette.webp",
+  "titre": "Combien d'eau une pompe envoie-t-elle en 6 heures ? — L'intégrale, une aire · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_aire&display=simple"
  }
 }
