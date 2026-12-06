@@ -99,7 +99,7 @@ FILMS['aigu-obtus']=function(outils){
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAu0=m0('Au'), tCroco0=m0('crocodile'), tOuvre0=m0('ouvre'), tTres0=m0('très'), tGrand0=m0('grand');
   const mq=(w,n=1)=>mot('01-question',w,n), tGueuleQ=mq('gueule'), tQuelQ=mq('quel'), tAngleQ=mq('angle');
   const mr=(w,n=1)=>mot('01b-reponse',w,n), tA=mr('A'), tGueuleR=mr('gueule'), tOuverteR=mr('ouverte'), tCoinR=mr('coin'), tObtusR=mr('obtus'), tRecule=mr('recule');
-  const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tOuvreC=mc('ouvre'), tPeuC=mc('peu'), tAngleC=mc('angle'), tFaitC=mc('fait-il'), tDis=mc('Dis-le');
+  const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tOuvreC=mc('ouvre'), tPeuC=mc('peu'), tQuelC=mc('Quel'), tAngleC=mc('angle'), tFaitC=mc('fait-il'), tDis=mc('Dis-le');
   const finTitre=tAu0-.08;
   const ORANGE='#e67700', ROSE='#c2255c';
   /* le grand crocodile des questions : fond de la gueule en S ; la gueule ouverte de 125° (obtus) */
@@ -112,7 +112,8 @@ FILMS['aigu-obtus']=function(outils){
       const ouv=24*douxE(entreE(T,tOuvreC,tPeuC+.3)), SL=[230,600];
       if(T>=tOuvreC-.4) livreFa5E(c,SL,ouv,{L:560,e:52,z:zoom(T,tOuvreC-.4,.4)});
       if(T>=tAngleC) angleFA(c,[SL[0],SL[1]-52],0,ouv,{L:1,arc:entreE(T,tAngleC,tAngleC+.4),r:200,sommet:false});
-      if(T>=tFaitC) rondNombreE(c,'?',860,300,66,{z:zoom(T,tFaitC,.5),coul:ORANGE});
+      if(T>=tQuelC) etiquetteME(c,`quel angle${NBSP}?`,770,190,52,{z:zoom(T,tQuelC,.45),coul:'#1c7ed6'});  /* HD3 : la question dite est écrite, comme au short 02 */
+      if(T>=tFaitC) rondNombreE(c,'?',860,330,66,{z:zoom(T,tFaitC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q){ /* la question puis la réponse : la gueule ouverte en grand */
@@ -166,6 +167,8 @@ FILMS['aigu-obtus']=function(outils){
       if(T>=finTitre&&T<f) tiMargoCoteE();
       /* « Ti Margo recule d'un pas » : au mot « très », un petit pas en arrière (loin du crocodile), jusqu'à la question */
       if(T>=finTitre&&T<q){ const k=douxE(entreE(T,tTres0,tTres0+.45)); scene.x+=.22*k; scene.z+=.35*k; }  /* HD2 : recul en profondeur ; x +0,22 car le geste « oups » écarte le poing gauche jusqu'au bord */
+      /* HD3 : au 2e geste « oups » (« Je recule ! »), même recul en profondeur qu'au début : le poing gauche reste loin du bord */
+      if(T>=r&&T<com){ const k=douxE(entreE(T,tRecule-.35,tRecule+.1)); scene.x+=.22*k; scene.z+=.35*k; }
       /* la carte de réponse : de l'air entre « Je recule ! » et le choix A */
       document.body?.classList?.toggle('repFa5',T>=r&&T<com);
 

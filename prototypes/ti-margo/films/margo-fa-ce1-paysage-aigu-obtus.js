@@ -100,7 +100,7 @@ FILMS['aigu-obtus']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa5P #carte .q{margin-bottom:36px;} body.repFa5P2 #carte .q{font-size:40px!important;} #carte .choix span:has(>svg){flex:1;text-align:center;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa5P #carte .q{margin-bottom:36px;} body.repFa5P2 #carte .q{font-size:40px!important;} #carte .choix span:has(>svg){flex:1;text-align:center;} body.repFa5P2 #carte .choix svg{width:168px;height:95px;}';  /* HD3 : vignettes de la carte de réponse Q2 moins hautes (bas de carte ≤ 1030) */ document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJade0=m0('Jade'), tGrimpe0=m0('grimpe'), tCouper0=m0('couper'), tBranches0=m0('branches'), tAuj0=m0("Aujourd'hui"), tMang0=m0('manguier');
   const m1=(w,n=1)=>mot('01-comparer',w,n), tAngle1=m1('angle'), tCompare1=m1('compare'), tCoin1=m1('coin'), tEq1=m1('équerre');
