@@ -52,7 +52,7 @@ FILMS['motif']=function(outils){
   let S0=null; const K=(cl,i)=>S0.k(cl,i);
   const zz=alZ, ap=alAp;
   /* Les 3 étapes (écrans 02 et 03) : tables de 96 px, rangées à y 130 / 335 / 540 */
-  const SE=100, XE=200, YE=[112,330,548];
+  const SE=90, XE=200, YE=[112,300,488];   /* tables 90 (au lieu de 100), rangées resserrées : « la régularité » touchait la 3e rangée et le bas du tableau */
   /* Les chaises qui paraissent une à une (pas de 0,07 s) à partir de t */
   const uneAune=(T,t,pas=.07)=>(k)=>T>=t+k*pas?zz(T,t+k*pas):0;
   /* Une flèche courbe « + n » d'une case à l'autre (sous ou sur une ligne de nombres) */
@@ -78,7 +78,7 @@ FILMS['motif']=function(outils){
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',5), t2=K('09-finale',18), t3=K('09-finale',23), XT=330;
-        if(T>=t1){ const n=T<t1+.6?1:T<t1+1.2?2:3; moTables(c,40,215,n,50,{orange:p=>p.neuve});
+        if(T>=S.ap+.1){ const n=T<t1?1:T<t1+.6?1:T<t1+1.2?2:3; c.globalAlpha=ap(T,S.ap+.1,.4); moTables(c,40,215,n,50,{orange:p=>p.neuve}); c.globalAlpha=1;   /* 1 table dès le titre (ardoise vide ≈ 2,5 s) */
           if(T>=K('09-finale',11)) ecrire(c,'on cherche ce qui s’ajoute',XT,190,46*zz(T,K('09-finale',11)),AL_BLANC,'left');
           if(T>=K('09-finale',14)) ecrire(c,'à chaque étape : + 2',XT,250,46*zz(T,K('09-finale',14)),AL_ECART,'left'); }
         if(T>=t2){ const u=ap(T,t2,.4); c.globalAlpha=u; [['tables','1','2','3'],['chaises','4','6','8']].forEach((l,j)=>l.forEach((s,i)=>caseT(c,i?60+(i-1)*60:-60,350+j*60,i?60:120,60,s,i?36:30,j?AL_TOTAL:AL_BLANC))); c.globalAlpha=1;
@@ -118,15 +118,16 @@ FILMS['motif']=function(outils){
             else if(i===3&&T>=t4) ecrire(c,'?',x+WC/2,YA+H*1.5+2,56*zz(T,t4),'#ffd43b'); } }
         if(T>=t4){ const x=X0+W0+3*WC; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.strokeRect(x-4,YA-4,WC+8,2*H+8); }
         for(let i=0;i<3;i++){ const x=X0+W0+i*WC+WC/2; if(T>=t3) arc(c,x,x+WC,YA+2*H+10,1,'+ 3',ap(T,t3,.4)); }
-        if(T>=S.r2){ const tF=K('07b-reponse',17); if(T>=tF) etiqCraie(c,'+ 3, trois fois',190,600,52*zz(T,tF),AL_OK);
-          if(T>=K('07b-reponse',14)) ecrire(c,'étape 1 → étape 4 :',190,520,44*zz(T,K('07b-reponse',14)),AL_BLANC); }
+        if(T>=S.r2){ const tF=K('07b-reponse',17); if(T>=tF) etiqCraie(c,'+ 3, trois fois',190,625,52*zz(T,tF),AL_OK);
+          if(T>=K('07b-reponse',14)) ecrire(c,'étape 1 → étape 4 :',190,548,44*zz(T,K('07b-reponse',14)),AL_BLANC);   /* 520 : touchait les « + 3 » */ }
         return; }
       if(T>=S.pi){ /* le piège : 2 tables → 6 chaises ; 4 tables, ce n'est pas le double (12, barré) ; on compte 6, 8, 10 */
         alBandeauPiege(c,T,S.pi);
         const SP=90, XA=60, YA=228, YB=412, YC=596, XB2=XA+2*SP+2*(SP*.1+SP*.42)+14;
         const t2=K('06-piege',3), t6=K('06-piege',5), t4=K('06-piege',8), t12=K('06-piege',15), tBo=K('06-piege',19), tNo=K('06-piege',24);
         const c6=K('06-piege',28), c8=K('06-piege',29), c10=K('06-piege',31);
-        if(T>=t2) moTables(c,XA,YA,2,SP,{tz:()=>zz(T,t2),cz:k=>T>=t6?uneAune(T,t6)(k):0});
+        const tT0=S.pi+.3;   /* les 2 tables dès le bandeau (ardoise vide ≈ 2,5 s) */
+        if(T>=tT0) moTables(c,XA,YA,2,SP,{tz:()=>zz(T,tT0),cz:k=>T>=t6?uneAune(T,t6)(k):0});
         alProg(c,[[t2,'2 tables'],[t6,'2 tables : 6 chaises']],T,820,YA,52,AL_BLANC);
         if(T>=t4){ const R=moTables(c,XA,YB,2,SP,{tz:()=>zz(T,t4)}); moTables(c,XB2,YB,2,SP,{tz:()=>zz(T,t4+.3),cz:()=>T>=t4+.3?1:0});
           if(T>=tBo){ const a=R.P.find(p=>p.dir==='d'), b=moPlaces(XB2,YB,2,SP).find(p=>p.dir==='g'), u=ap(T,tBo,.4);
@@ -151,7 +152,7 @@ FILMS['motif']=function(outils){
         return; }
       if(T>=S.e3){ /* le tableau : 1 → 4, 2 → 6, 3 → 8, 4 → 10, 5 → 12 ; la rangée grandit au-dessus */
         const X0=-60, W0=260, WC=160, YT=330, H=100;
-        const tTab=K('04-tableau',3), tt=[4,8,11,14,17].map(i=>K('04-tableau',i)), tc=[6,10,13,16,19].map(i=>K('04-tableau',i));
+        const tTab=S.e3+.1   /* le tableau vide dès le début du chapitre (ardoise vide ≈ 1,5 s) */, tt=[4,8,11,14,17].map(i=>K('04-tableau',i)), tc=[6,10,13,16,19].map(i=>K('04-tableau',i));
         let n=0; tt.forEach(t=>{ if(T>=t) n++; }); const nc=tc.filter(t=>T>=t).length;
         if(n>0){ /* la rangée de n tables : les chaises de l'étape d'avant, puis les 2 neuves (orange) au mot « chaises » */
           moTables(c,170,170,n,84,{tz:i=>i===n-1?zz(T,tt[i]):1,orange:p=>p.neuve,
@@ -177,14 +178,14 @@ FILMS['motif']=function(outils){
         if(T>=tCote&&T<tReg){ /* une de chaque côté : les chaises neuves clignotent */
           for(let r=1;r<3;r++) moPlaces(XE,YE[r],r+1,SE).filter(p=>p.neuve).forEach(p=>cercle(c,p.x,p.y,38+4*Math.sin((T-tCote)*8),AL_ECART,1)); }
         if(T>=tP2){ [0,1].forEach(r=>{ const y=(YE[r]+YE[r+1])/2; ecrire(c,'+ 2',1025,y,52*zz(T,tP2+r*.25),AL_ECART); }); }
-        if(T>=tReg){ ecrire(c,'la régularité :',880,620,48*zz(T,tReg),AL_ECART); if(T>=K('03-regularite',17)) etiqCraie(c,'+ 2 à chaque étape',880,670,50*zz(T,K('03-regularite',17)),AL_ECART); }
+        if(T>=tReg){ ecrire(c,'la régularité :',850,590,48*zz(T,tReg),AL_ECART); if(T>=K('03-regularite',17)) etiqCraie(c,'+ 2 à chaque étape',850,645,50*zz(T,K('03-regularite',17)),AL_ECART); }
         return; }
       if(T>=S.sit){ /* Salomé au restaurant : des tables carrées bout à bout ; une table seule : 4 chaises */
         moSalome(c,55,745,1.3,T,T>=K('01-situation',13)&&T<K('01-situation',21)?'montre':'bas');
         const tS=K('01-situation',4), tT=K('01-situation',16), tB=K('01-situation',18), tA=K('01-situation',21), t4=K('01-situation',25);
-        if(T>=tS) ecrire(c,'serveuse',560,70,56*zz(T,tS),'#ffd43b');
+        if(T>=tS) ecrire(c,'serveuse',600,70,56*zz(T,tS),'#ffd43b');
         if(T>=tT) moTables(c,420,260,3,140,{tz:i=>zz(T,tT+i*.3),cz:()=>0});
-        if(T>=tB) ecrire(c,'bout à bout',630,130,46*zz(T,tB),AL_BLANC);
+        if(T>=tB) ecrire(c,'bout à bout',600,140,   /* 630, 130 : décalé et collé à « serveuse » */46*zz(T,tB),AL_BLANC);
         if(T>=tA) moTables(c,380,540,1,150,{tz:()=>zz(T,tA),cz:k=>T>=t4?uneAune(T,t4-.3,.18)(k):0});
         if(T>=t4) etiqCraie(c,'1 table : 4 chaises',870,540,48*zz(T,t4),AL_TOTAL);
         return; }

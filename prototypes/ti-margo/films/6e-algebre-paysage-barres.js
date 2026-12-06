@@ -42,28 +42,31 @@ FILMS['barres']=function(outils){
     if(acc>0) alAccoladeV(c,XB,YP,YG+H,{u:acc,txt:accTxt,txt2:acc2});
   }
 
+  { const css=document.createElement('style'); css.textContent='#carte .choix .deux{display:inline-block;font-size:.8em;line-height:1.08;}'; document.head.append(css); }
   const film=filmAlgebreP(outils,{ DUR, titre:'Le schéma en barres', ceinture:3,
     mini:'Le schéma<br>en barres', tMini:S=>S.e1+6,
     questions:[
       { choix:['24','9','81'], bonne:1, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Le schéma montre 3 barres égales.'),d('Elles font 27 en tout.'),d('Combien vaut une barre ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('3 barres égales font 27 :'),alPh(d,'27 ÷ 3, 9.')]; } },
-      { choix:['on retire 4 : <span class="moyen">20 − 4 = 16</span>','on partage 20 en deux : 10','on ajoute 4 : <span class="moyen">20 + 4 = 24</span>'], bonne:0, lettres:[1,1,1],
+      { choix:['<span class="deux">on retire 4 :<br>20 − 4 = 16</span>','<span class="deux">on partage 20<br>en deux : 10</span>','<span class="deux">on ajoute 4 :<br>20 + 4 = 24</span>'], bonne:0, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Deux nombres ont'),d('pour somme 20.'),d('Le grand dépasse'),d('le petit de 4.'),d('Que fait-on en premier ?')]; },
-        reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d("On retire d'abord l'écart :"),d('il reste 16.')]; } } ],
+        reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('On retire d’abord l’écart :'),d('il reste 16.')]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : trois gestes, et la vérification */
         const t1=K('09-finale',6), t2=K('09-finale',13), t3=K('09-finale',19), t4=K('09-finale',28), XT=300;
-        if(T>=t1) alBarre(c,60,165,200,70,{u:ap(T,t1,.6),txt:'?'}); if(T>=K('09-finale',11)) ecrire(c,'une barre par nombre inconnu',XT,200,46*zz(T,K('09-finale',11)),AL_BLANC,'left');
+        alBarre(c,60,165,200,70,{u:ap(T,S.ap+.1,.6),txt:'?'}); if(T>=K('09-finale',11)) ecrire(c,'une barre par nombre inconnu',XT,200,46*zz(T,K('09-finale',11)),AL_BLANC,'left');
         if(T>=t2){ alBarre(c,60,305,130,70,{}); alEcart(c,190,305,70,70,{u:ap(T,t2,.4),alpha:1-.75*ap(T,t2+.8,1)}); if(T>=K('09-finale',16)) ecrire(c,'on retire ce qui dépasse',XT,340,46*zz(T,K('09-finale',16)),AL_ECART,'left'); }
         if(T>=t3){ alParts(c,60,445,200,70,2,{u:ap(T,t3,.5),coul:AL_OK}); if(T>=K('09-finale',22)) ecrire(c,'on partage en barres égales',XT,480,46*zz(T,K('09-finale',22)),AL_OK,'left'); }
         if(T>=t4) etiqCraie(c,'✓ on vérifie avec le total',528,620,50*zz(T,t4),AL_TOTAL);
         return; }
       if(T>=S.co){ /* correction : petit = 1 barre, grand = 2 barres ; 3 barres ; 900 ÷ 3 = 300 */
+        alBandeauDefi(c,T,S.co,'Correction');
         const tP=K('08b-correction',5), tG=K('08b-correction',11), t3=K('08b-correction',12), t9=K('08b-correction',16), t300=K('08b-correction',21), tg6=K('08b-correction',29);
         const XC=150, W1=300*k3, YC1=160, YC2=290, HC=95;
-        if(T>=tP){ ecrire(c,'petit',XC-95,YC1+HC/2,46,AL_BLANC); alBarre(c,XC,YC1,W1,HC,{u:ap(T,tP,.5),txt:T>=t300?'300':T>=t3?'1':'?',taille:46}); }
-        if(T>=tG){ ecrire(c,'grand',XC-95,YC2+HC/2,46,AL_BLANC); alParts(c,XC,YC2,2*W1,HC,2,{u:ap(T,tG,.6),txts:T>=t300?['300','300']:T>=t3?['2','3']:['?','?'],taille:46}); }
+        ecrire(c,'petit',XC-95,YC1+HC/2,46,AL_BLANC); ecrire(c,'grand',XC-95,YC2+HC/2,46,AL_BLANC);
+        if(T>=tP){ alBarre(c,XC,YC1,W1,HC,{u:ap(T,tP,.5),txt:T>=t300?'300':T>=t3?'1':'?',taille:46}); }
+        if(T>=tG){ alParts(c,XC,YC2,2*W1,HC,2,{u:ap(T,tG,.6),txts:T>=t300?['300','300']:T>=t3?['2','3']:['?','?'],taille:46}); }
         if(T>=t9) alAccoladeV(c,XC+2*W1+18,YC1,YC2+HC,{u:ap(T,t9,.4),txt:'900 g',txt2:'en tout'});
         if(T>=t3&&T<t300) ecrire(c,'3 barres en tout',XC+W1,440,48*(T>=K('08b-correction',15)?1:0)*zz(T,K('08b-correction',15)),AL_TOTAL);
         alProg(c,[[t9,'900'],[K('08b-correction',18),'900 ÷'],[K('08b-correction',20),'900 ÷ 3'],[t300,'900 ÷ 3 = 300']],T,528,510,58,AL_BLANC);
@@ -95,6 +98,9 @@ FILMS['barres']=function(outils){
       if(T>=S.pi){ /* le piège : 48 en deux d'un coup → 24 et 24, les deux ruches auraient autant (faux) */
         alBandeauPiege(c,T,S.pi);
         const t24=K('06-piege',13), tAu=K('06-piege',21), tD=K('06-piege',22);
+        { const a=ap(T,S.pi+.3,.6)*(1-ap(T,t24,.5)); if(a>0){ c.globalAlpha=a; alRuche(c,200,560,170,230); alRuche(c,430,560,190,330); c.globalAlpha=1;
+          ecrire(c,'petite',200,605,42,AL_BLANC,'center'); ecrire(c,'grande',430,605,42,AL_BLANC,'center'); c.globalAlpha=1;
+          if(a>0) etiqCraie(c,'48 kg en tout',315,670,46*a,AL_TOTAL); } }
         if(T>=t24){ const u=ap(T,t24,.5); ecrire(c,'petite',40,255,44,AL_BLANC); ecrire(c,'grande',40,385,44,AL_BLANC);
           alBarre(c,175,210,24*k,90,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR}); alBarre(c,175,340,24*k,90,{u,txt:'24',coul:T>=tAu?AL_FAUX:AL_BAR});
           if(T>=tAu) etiqCraie(c,'autant ? ✗',390,500,50*zz(T,tAu),AL_FAUX); }
@@ -105,7 +111,7 @@ FILMS['barres']=function(outils){
         return; }
       if(T>=S.q1){ /* question 1 : 3 barres égales, 27 en tout */
         const XQ=-70, WQ=3*165, YQ=210, HQ=130;
-        const tb=K('05-question',4), t27=K('05-question',9), t9=K('05b-reponse',11), tU=K('05b-reponse',15);
+        const tb=K('05-question',2), t27=K('05-question',9), t9=K('05b-reponse',11), tU=K('05b-reponse',15);
         if(T>=tb) alParts(c,XQ,YQ,WQ,HQ,3,{u:ap(T,tb,.6),txts:T>=t9?['9','9','9']:['?','?','?'],taille:62});
         if(T>=t27) alAccolade(c,XQ,XQ+WQ,YQ+HQ+12,{u:ap(T,t27,.4),txt:'27',taille:64});
         if(T>=S.r1){ alProg(c,[[K('05b-reponse',7),'27'],[K('05b-reponse',8),'27 ÷'],[K('05b-reponse',10),'27 ÷ 3'],[t9,'27 ÷ 3 = 9']],T,180,575,64,AL_BLANC);
@@ -129,7 +135,7 @@ FILMS['barres']=function(outils){
         if(T>=tEg) etiqCraie(c,'2 barres égales',480,650,54*zz(T,tEg),AL_OK);
         return; }
       if(T>=S.e1){ /* dessiner : la petite, la grande (même barre + 12), l'accolade 48 */
-        const tP=K('02-dessiner',3), tLp=K('02-dessiner',6), tG=K('02-dessiner',13), tLg=K('02-dessiner',10), tE=K('02-dessiner',16), t12=K('02-dessiner',18), tA=K('02-dessiner',20), t48=K('02-dessiner',24);
+        const tP=S.e1+.1, tLp=K('02-dessiner',6), tG=K('02-dessiner',13), tLg=K('02-dessiner',10), tE=K('02-dessiner',16), t12=K('02-dessiner',18), tA=K('02-dessiner',20), t48=K('02-dessiner',24);
         schema(c,T,{uP:ap(T,tP,.7),uG:ap(T,tG,.7),uE:ap(T,tE,.5),txtE:T>=t12?'12':'',acc:T>=tA?ap(T,tA,.5):0,accTxt:T>=t48?'48 kg':'',acc2:T>=K('02-dessiner',27)?'en tout':' ',
           lblP:T>=tLp?zz(T,tLp):0,lblG:T>=tLg?zz(T,tLg):0,txtP:T>=tP+.7?'?':'',txtG:T>=tG+.7?'?':''});
         return; }

@@ -47,23 +47,24 @@ FILMS['defi']=function(outils){
     mini:'Le double,<br>le triple…', tMini:S=>S.e1+9,
     questions:[
       { choix:['en 3 parts','en 4 parts','en 2 parts'], bonne:1, lettres:[1,1,1],
-        phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Deux boîtes contiennent 40 chocolats.'),d('La seconde a le triple de la première.'),d('En combien de parts égales coupe-t-on 40 ?')]; },
+        phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Deux boîtes contiennent 40 chocolats.'),d('La seconde a le triple'),d('de la première.'),d('En combien de parts égales coupe-t-on 40 ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('1 part pour la première,'),d('3 pour la seconde : 4 parts.')]; } },
       { choix:['l’étape 4','l’étape 3','l’étape 5'], bonne:0, lettres:[1,1,1],
-        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Un motif : 5 à l’étape 1,'),d('puis 4 de plus à chaque étape.'),d('Quelle étape vaut 17 ?')]; },
+        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Un motif : 5 à l’étape 1,'),d('puis 4 de plus'),d('à chaque étape.'),d('Quelle étape vaut 17 ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('5, 9, 13, 17 :'),d('on a compté 4 étapes.')]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',6), t2=K('09-finale',11), t3=K('09-finale',14), t4=K('09-finale',20), XT=330;
-        if(T>=t1){ alBarre(c,20,150,60,50,{u:ap(T,t1,.4)}); alParts(c,20,215,120,50,2,{u:ap(T,t1+.3,.4),coul:AL_ECART});
+        const tD=S.ap+.1;   /* le 1er dessin dès le titre (ardoise vide ≈ 2,5 s) */
+        if(T>=tD){ alBarre(c,20,150,60,50,{u:ap(T,tD,.4)}); alParts(c,20,215,120,50,2,{u:ap(T,tD+.3,.4),coul:AL_ECART});
           if(T>=K('09-finale',8)) ecrire(c,'le double : 2 parts',XT,205,48*zz(T,K('09-finale',8)),AL_BLANC,'left'); }
         if(T>=t2){ alBarre(c,20,300,60,50,{u:ap(T,t2,.4)}); alParts(c,20,365,180,50,3,{u:ap(T,t2+.3,.4),coul:AL_ECART});
           if(T>=K('09-finale',12)) ecrire(c,'le triple : 3 parts',XT,355,48*zz(T,K('09-finale',12)),AL_BLANC,'left'); }
         if(T>=t3){ const p=.5+.5*Math.sin((T-t3)*6); c.save(); c.globalAlpha=.4+.4*p; c.strokeStyle=AL_TOTAL; c.lineWidth=6; c.strokeRect(12,142,76,66); c.strokeRect(12,292,76,66); c.restore();
-          ecrire(c,'sans oublier la part de départ !',XT,460,48*zz(T,t3),AL_TOTAL,'left'); }
-        if(T>=t4){ alProg(c,[[t4,'4 →'],[t4+.4,'4 → 7 →'],[t4+.8,'4 → 7 → 10 →'],[t4+1.2,'4 → 7 → 10 → 13 ✓']],T,140,600,38,AL_OK);
-          if(T>=K('09-finale',24)) ecrire(c,'on avance étape par étape',XT,575,48*zz(T,K('09-finale',24)),AL_BLANC,'left');
-          if(T>=K('09-finale',29)) ecrire(c,'jusqu’au nombre cherché',XT,640,48*zz(T,K('09-finale',29)),AL_BLANC,'left'); }
+          ecrire(c,'sans oublier la part de départ !',XT,445,48*zz(T,t3),AL_TOTAL,'left'); }
+        if(T>=t4){ alProg(c,[[t4,'4 →'],[t4+.4,'4 → 7 →'],[t4+.8,'4 → 7 → 10 →'],[t4+1.2,'4 → 7 → 10 → 13 ✓']],T,XT+(c.font='800 48px "Segoe UI"',c.measureText('4 → 7 → 10 → 13 ✓').width/2),522,48,AL_OK);   /* aligné sur la colonne de texte */   /* (140, 600) en 38 : trop petit */
+          if(T>=K('09-finale',24)) ecrire(c,'on avance étape par étape',XT,592,48*zz(T,K('09-finale',24)),AL_BLANC,'left');
+          if(T>=K('09-finale',29)) ecrire(c,'jusqu’au nombre cherché',XT,652,48*zz(T,K('09-finale',29)),AL_BLANC,'left'); }
         return; }
       if(T>=S.co){ /* correction : on retire les 30 en plus, 4 parts égales, 60 ÷ 4 = 15 → 15, 30, 45 ; on vérifie */
         const tR=K('08b-correction',2), t60=K('08b-correction',10), t4p=K('08b-correction',13), t15=K('08b-correction',25), tB1=K('08b-correction',26);
@@ -98,19 +99,21 @@ FILMS['defi']=function(outils){
         const enR=T>=S.r2;
         [5,9,13,17].forEach((n,i)=>{ const t=i?tv[i]:t5; if(!(i===0||enR)||T<t) return; const z=zz(T,t);
           caseN(c,XS[i],Y,W,H,String(n),60*z,i===3?AL_OK:AL_TOTAL,i===3?AL_OK:undefined);
-          ecrire(c,'étape '+(i+1),XS[i],Y+H/2+34,32,AL_BLANC);
+          if(i>0||enR) ecrire(c,'étape '+(i+1),XS[i],Y+H/2+34,32,AL_BLANC);   /* « étape 1 » s'écrivait deux fois avant la réponse */
           if(i>0) arc(c,XS[i-1],XS[i],Y-H/2-8,-1,'+ 4',ap(T,t,.3)); });
         if(!enR&&T>=t1) ecrire(c,'étape 1',XS[0],Y+H/2+34,32*zz(T,t1),AL_BLANC);
-        if(!enR&&T>=t4){ caseN(c,XS[1],Y,W,H,'?',60,'#ffd43b','rgba(248,249,250,.6)',true); arc(c,XS[0],XS[1],Y-H/2-8,-1,'+ 4',ap(T,t4,.4)); ecrire(c,'+ 4 à chaque étape',190,Y+120,44*zz(T,t4),AL_ECART); }
+        if(!enR&&T>=t4){ caseN(c,XS[1],Y,W,H,'?',60,'#ffd43b','rgba(248,249,250,.6)',true); arc(c,XS[0],XS[1],Y-H/2-8,-1,'+ 4',ap(T,t4,.4)); ecrire(c,'+ 4 à chaque étape',215,Y+145,44*zz(T,t4),AL_ECART); }   /* (190, Y+120) : touchait « étape 1 » */
         if(!enR&&T>=t17) etiqCraie(c,'17 : quelle étape ?',190,540,54*zz(T,t17),'#ffd43b');
         if(enR&&T>=tE) etiqCraie(c,'on a compté 4 étapes',200,520,48*zz(T,tE),AL_OK);
         return; }
       if(T>=S.pi){ /* le piège : le triple, ce n'est pas 3 parts en tout ; la première boîte compte aussi : 1 + 3 = 4 parts */
         alBandeauPiege(c,T,S.pi);
         const t3=K('06-piege',8), tNo=K('06-piege',11), tP=K('06-piege',13), tA=K('06-piege',16), t1=K('06-piege',17), t3b=K('06-piege',20), t4=K('06-piege',22);
-        if(T>=t3){ alParts(c,200,200,3*PP,90,3,{u:ap(T,t3,.5),coul:AL_FAUX,txts:['1 part','1 part','1 part'],taille:36});
+        const t3P=S.pi+.3;   /* les 3 parts dès le bandeau (ardoise vide ≈ 3 s) */
+        if(T>=t3P) alParts(c,200,200,3*PP,90,3,{u:ap(T,t3P,.5),coul:AL_FAUX,txts:['1 part','1 part','1 part'],taille:36});
+        if(T>=t3){
           alTexteBarre(c,T,tNo+.3,'3 parts en tout ?',870,245,52,AL_FAUX); }
-        if(T>=tP){ ecrire(c,'première',90,425,40,AL_BLANC); alParts(c,200,380,PP,90,1,{u:ap(T,tP,.4),txts:[T>=t1?'1 part':''],taille:36}); }
+        if(T>=tP){ ecrire(c,'première',90,425,40,AL_BLANC); alParts(c,200,380,PP,90,1,{u:ap(T,tP,.4),txts:['1 part'],taille:36}); }   /* la part restait vide ≈ 1 s */
         if(T>=t3b){ ecrire(c,'seconde',90,545,40,AL_BLANC); alParts(c,200,500,3*PP,90,3,{u:ap(T,t3b,.5),txts:['1 part','1 part','1 part'],taille:36}); }
         if(T>=t4) alAccoladeV(c,200+3*PP+22,380,590,{u:ap(T,t4,.4),txt:'4 parts',taille:56,coul:AL_OK});
         if(T>=tA) etiqCraie(c,'la première boîte compte aussi !',528,690,50*zz(T,tA),AL_TOTAL);
@@ -127,8 +130,8 @@ FILMS['defi']=function(outils){
           if(T>=t1) alParts(c,10,370,P1,80,1,{u:ap(T,t1,.4),txts:[T>=t10?'10':'1'],taille:44});
           if(T>=t3) alParts(c,10,475,3*P1,80,3,{u:ap(T,t3,.5),txts:T>=t10?['10','10','10']:['1','1','1'],taille:44});
           if(T>=t4) alAccoladeV(c,10+3*P1+20,370,555,{u:ap(T,t4,.4),txt:'40',txt2:'4 parts',taille:52});
-          alProg(c,[[K('05b-reponse',13),'40'],[K('05b-reponse',14),'40 ÷'],[K('05b-reponse',16),'40 ÷ 4'],[t10,'40 ÷ 4 = 10']],T,200,612,56,AL_BLANC);
-          if(T>=tPr) etiqCraie(c,'10 dans la première',200,675,46*zz(T,tPr),AL_OK); }
+          alProg(c,[[K('05b-reponse',13),'40'],[K('05b-reponse',14),'40 ÷'],[K('05b-reponse',16),'40 ÷ 4'],[t10,'40 ÷ 4 = 10']],T,200,600,56,AL_BLANC);
+          if(T>=tPr) etiqCraie(c,'10 dans la première',200,662,46*zz(T,tPr),AL_OK); }
         return; }
       if(T>=S.e3){ /* remonter le motif : 4 chocolats à l'étape 1, puis 3 de plus ; quelle étape en demande 13 ? 4, 7, 10, 13 → l'étape 4 */
         const X=[60,330,600,870], YB=560;

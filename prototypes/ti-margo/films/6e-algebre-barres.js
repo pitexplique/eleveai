@@ -36,12 +36,14 @@ FILMS['barres']=function(outils){
     if(T>=finR&&T<com){ /* réponse et ouf : le schéma en barres */
       const enOuf=T>=ouf, tP=enOuf?m3(5):1e9, tV=enOuf?m3(10):1e9;
       const aE=enOuf?alAp(T,ouf,.5):1-alAp(T,finR,1);
-      ecrire(c,'petite',75,BS_YP+BS_H/2,40,AL_BLANC);
-      alBarre(c,BS_X,BS_YP,WP,BS_H,{txt:T>=mr(11)?'18':'?',coul:enOuf?AL_BAR:AL_OK});
-      ecrire(c,'grande',75,BS_YG+BS_H/2,40,AL_BLANC);
-      alBarre(c,BS_X,BS_YG,WP,BS_H,{txt:T>=mr(11)?'18':'?',coul:enOuf?AL_BAR:AL_OK});
-      alEcart(c,BS_X+WP,BS_YG,WE,BS_H,{alpha:aE,txt:'12'});
-      alAccoladeV(c,BS_X+WP+WE+24,BS_YP,BS_YG+BS_H,{txt:!enOuf&&T>=finR+.3?'36 kg':'48 kg',taille:54});
+      /* étiquettes à 25 px des barres (elles touchaient « grande ») ; l'accolade suit le bout des barres quand le 12 s'efface */
+      const XR=BS_X+20;
+      ecrire(c,'petite',82,BS_YP+BS_H/2,36,AL_BLANC);
+      alBarre(c,XR,BS_YP,WP,BS_H,{txt:T>=mr(11)?'18':'?',coul:enOuf?AL_BAR:AL_OK});
+      ecrire(c,'grande',82,BS_YG+BS_H/2,36,AL_BLANC);
+      alBarre(c,XR,BS_YG,WP,BS_H,{txt:T>=mr(11)?'18':'?',coul:enOuf?AL_BAR:AL_OK});
+      alEcart(c,XR+WP,BS_YG,WE,BS_H,{alpha:aE,txt:'12'});
+      alAccoladeV(c,XR+WP+WE*aE+24,BS_YP,BS_YG+BS_H,{txt:!enOuf&&T>=finR+.3?'36 kg':'48 kg',taille:54});
       if(!enOuf){ alProg(c,[[finR+.05,'48 − 12 = 36']],T,400,480,60,AL_BLANC);
         alProg(c,[[mr(7),'36'],[mr(8),'36 ÷'],[mr(10),'36 ÷ 2'],[mr(11),'36 ÷ 2 = 18']],T,400,560,60,AL_OK); }
       else { if(T>=tP) etiqCraie(c,'grande : 30 kg',400,480,52*alZ(T,tP),AL_ECART);

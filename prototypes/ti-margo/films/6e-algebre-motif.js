@@ -71,7 +71,7 @@ FILMS['motif']=function(outils){
         if(T>=m1(3)){ const a=.35+.3*Math.sin((T-m1(3))*6); c.save(); c.globalAlpha=a; segCraie(c,MS_X+MS_S,MS_YB,MS_X+MS_S,MS_YB-MS_S,1,AL_TOTAL,30); c.restore(); }
         if(T>=m1(5)) ecrire(c,'mur partagé',XC,400,56*alZ(T,m1(5)),AL_TOTAL);
         msNumeros(1).forEach(([x,y],k)=>{ const t=m1(9)+k*.22; if(T>=t) etiqCraie(c,String(k+1),x,y,38*alZ(T,t),AL_ECART); });
-        if(T>=m1(11)) ecrire(c,'+ 5 allumettes',XC,480,54*alZ(T,m1(11)),AL_ECART);
+        if(T>=m1(11)) ecrire(c,'+ 5 allumettes',XC-10,480,48*alZ(T,m1(11)),AL_ECART);   /* 54 : coupé au bord droit en grossissant */
         if(T>=m1(13)) ecrire(c,'pas 6 !',XC,560,60*alZ(T,m1(13)),AL_FAUX); }
       tab.maj(); return; }
     tab.maj();

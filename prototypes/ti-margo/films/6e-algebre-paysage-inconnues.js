@@ -39,14 +39,16 @@ FILMS['inconnues']=function(outils){
     questions:[
       { choix:['9 euros','17 euros','3 euros'], bonne:0, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Un ananas coûte 4 euros.'),d('1 ananas et 3 melons coûtent 13 euros.'),d('Combien coûtent les 3 melons ?')]; },
-        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse A.'); return [d("On retire l'ananas :"),d('13 − 4, 9 euros pour les 3 melons.')]; } },
+        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse A.'); return [d('On retire l’ananas :'),d('13 − 4, 9 euros pour les 3 melons.')]; } },
       { choix:['4 euros','3 euros','2 euros'], bonne:2, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Ticket 1 : 3 kiwis et 1 pomme, 5 euros.'),d('Ticket 2 : 3 kiwis et 3 pommes, 9 euros.'),d('Combien coûte une pomme ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); d('Les 3 kiwis sont sur les deux tickets.'); d('Ce qui change :'); return [d('2 pommes de plus, et 4 euros de plus.'),alPh(d,'4 ÷ 2, 2 euros la pomme.')]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',6), t2=K('09-finale',13), t3=K('09-finale',25), XT=330;
-        if(T>=t1){ alFruit(c,'ananas',40,200,1.3,1-.7*ap(T,t1+.6,.8)); alFruit(c,'melon',190,210,1.3); if(T>=t1+.6) segCraie(c,-20,270,100,130,ap(T,t1+.6,.4),AL_FAUX,8);
+        /* l'ananas et le melon dès le titre (l'ardoise restait vide 2,5 s) ; on barre l'ananas au mot « retire » */
+        alFruit(c,'ananas',40,200,1.3,T>=t1?1-.7*ap(T,t1+.6,.8):ap(T,S.ap+.1,.5)); alFruit(c,'melon',190,210,1.3,T>=t1?1:ap(T,S.ap+.1,.5));
+        if(T>=t1){ if(T>=t1+.6) segCraie(c,-20,270,100,130,ap(T,t1+.6,.4),AL_FAUX,8);
           if(T>=K('09-finale',8)) ecrire(c,'on retire du total',XT,175,48*zz(T,K('09-finale',8)),AL_BLANC,'left'); if(T>=K('09-finale',12)) ecrire(c,'ce qu’on connaît déjà',XT,235,48*zz(T,K('09-finale',12)),AL_BLANC,'left'); }
         if(T>=t2){ const u=ap(T,t2,.5); c.globalAlpha=u; inRangee(c,[['mangue',20],['citron',130]],400,.95); inRangee(c,[['mangue',20],['citron',130],['citron',230]],520,.95); c.globalAlpha=1;
           inCadre(c,-35,75,460,230,AL_OK,u); if(T>=K('09-finale',19)) ecrire(c,'partie commune :',XT,420,48*zz(T,K('09-finale',19)),AL_OK,'left'); }
@@ -58,8 +60,9 @@ FILMS['inconnues']=function(outils){
         ecrire(c,'Ticket A',30,170,46,AL_BLANC); inRangee(c,RA,170,1.1,i=>i===2&&T>=tA?1-.65*ap(T,tA+.3,.8):1); ecrire(c,'= 8 €',540,170,58,AL_TOTAL,'left');
         ecrire(c,'Ticket B',30,320,46,AL_BLANC); inRangee(c,RB,320,1.1); ecrire(c,'= 16 €',780,320,58,AL_TOTAL,'left');
         if(T>=t2a) inCadre(c,495,745,320,140,AL_ECART,ap(T,t2a,.4));
-        if(T>=t4) alPrix(c,'4 €',440,62,38);
-        if(T>=tAv){ [200,320].forEach(x=>alPrix(c,'2 €',x,82,38)); }
+        /* les trois étiquettes sur la même ligne (le 4 € était plus haut que les 2 €) */
+        if(T>=t4) alPrix(c,'4 €',440,66,38);
+        if(T>=tAv){ [200,320].forEach(x=>alPrix(c,'2 €',x,66,38)); }
         alProg(c,[[K('08b-correction',2),'+ 2 ananas,'],[t8,'+ 2 ananas, + 8 €']],T,500,440,52,AL_ECART);
         alProg(c,[[K('08b-correction',9),'8'],[K('08b-correction',10),'8 ÷'],[K('08b-correction',12),'8 ÷ 2'],[t4,'8 ÷ 2 = 4 €'],[K('08b-correction',15),'8 ÷ 2 = 4 € l’ananas']],T,500,515,52,AL_BLANC);
         alProg(c,[[tA,'Ticket A :'],[K('08b-correction',18),'Ticket A : 8 −'],[K('08b-correction',20),'Ticket A : 8 − 4'],[t4b,'Ticket A : 8 − 4 = 4 €'],[K('08b-correction',24),'Ticket A : 8 − 4 = 4 € pour 2 avocats']],T,500,590,50,AL_BLANC);
@@ -101,8 +104,8 @@ FILMS['inconnues']=function(outils){
         return; }
       if(T>=S.pi){ /* le piège : un seul ticket (1 ananas + 1 melon = 7 €) ne suffit pas : 4 et 3, 5 et 2 marchent aussi */
         alBandeauPiege(c,T,S.pi);
-        const tT=K('06-piege',5), tF=K('06-piege',6), t7=K('06-piege',12), tNo=K('06-piege',16), tC1=K('06-piege',17), tC2=K('06-piege',21), tOk=K('06-piege',25), tI=K('06-piege',30), tInf=K('06-piege',35);
-        if(T>=tF){ alFruit(c,'ananas',60,250,1.6,ap(T,tF,.4)); if(T>=K('06-piege',9)) alFruit(c,'melon',270,260,1.6,ap(T,K('06-piege',9),.4)); }
+        const tT=K('06-piege',5), tF=S.pi+.3, t7=K('06-piege',12), tNo=K('06-piege',16), tC1=K('06-piege',17), tC2=K('06-piege',21), tOk=K('06-piege',25), tI=K('06-piege',30), tInf=K('06-piege',35);
+        if(T>=tF){ alFruit(c,'ananas',60,250,1.6,ap(T,tF,.4)); alFruit(c,'melon',270,260,1.6,ap(T,tF+.2,.4)); }
         if(T>=t7) ecrire(c,'= 7 €',380,260,64*zz(T,t7),AL_TOTAL,'left');
         if(T>=tT) ecrire(c,'1 seul ticket',840,200,54*zz(T,tT),AL_BLANC);
         if(T>=tNo) ecrire(c,'ne suffit pas !',840,270,54*zz(T,tNo),AL_FAUX);
@@ -138,9 +141,9 @@ FILMS['inconnues']=function(outils){
         if(T>=t14) ecrire(c,'= 14 €',880,350,60*zz(T,t14),AL_TOTAL,'left');
         if(T>=tCom){ inCadre(c,140,380,190,120,AL_OK,ap(T,tCom,.4)); inCadre(c,140,380,350,120,AL_OK,ap(T,tCom,.4)); }
         if(T>=tCh){ inCadre(c,505,855,350,120,AL_ECART,ap(T,tCh,.4)); }
-        alProg(c,[[tCh,'+ 3 citrons,'],[t6,'+ 3 citrons, + 6 €']],T,500,480,56,AL_ECART);
-        alProg(c,[[K('04-comparer',38),'6'],[K('04-comparer',39),'6 ÷'],[K('04-comparer',41),'6 ÷ 3'],[t2e,'6 ÷ 3 = 2 €']],T,500,570,62,AL_BLANC);
-        if(T>=K('04-comparer',45)) etiqCraie(c,'1 citron : 2 €',500,665,56*zz(T,K('04-comparer',45)),AL_OK);
+        alProg(c,[[tCh,'+ 3 citrons,'],[t6,'+ 3 citrons, + 6 €']],T,500,468,56,AL_ECART);
+        alProg(c,[[K('04-comparer',38),'6'],[K('04-comparer',39),'6 ÷'],[K('04-comparer',41),'6 ÷ 3'],[t2e,'6 ÷ 3 = 2 €']],T,500,550,62,AL_BLANC);
+        if(T>=K('04-comparer',45)) etiqCraie(c,'1 citron : 2 €',500,635,56*zz(T,K('04-comparer',45)),AL_OK);
         return; }
       /* ticket 1 : la barre de 10 € (ananas 4 + 2 melons 6), les fruits au-dessus de leur part */
       if(T>=S.e1){

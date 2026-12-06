@@ -57,7 +57,7 @@ FILMS['defi']=function(outils){
       if(T>=m0(15)){ alProg(c,[[m0(15),'60'],[m0(16),'60 ÷'],[m0(18),'60 ÷ 2'],[m0(19),'60 ÷ 2 = 30']],T,XC,220,56,AL_BLANC);
         if(enReg&&T>=m1(17)) alBarreTrait(c,T,m1(17),XC,220,350); }
       if(enReg){ alProg(c,[[m1(1),'30 +'],[m1(8),'30 + 60'],[m1(14),'30 + 60 = 90']],T,XC,330,56,AL_FAUX);
-        if(T>=m1(17)) ecrire(c,'seulement 60 !',XC,430,50*alZ(T,m1(17)),AL_TOTAL); }
+        if(T>=m1(17)) ecrire(c,'seulement 60 !',XC-25,430,46*alZ(T,m1(17)),AL_TOTAL);   /* 50 : sortait du tableau à droite en grossissant */ }
       tab.maj(); return; }
     tab.maj();
   }
@@ -69,7 +69,7 @@ FILMS['defi']=function(outils){
     ...suiteDe(q,60,62,[a1('Hum… 30 dans la petite,'),a1('et le double, 60, dans la grande.')],[a1('Ça fait 90 !'),a1('J’en ai seulement 60.')])
   ];
   qd('Question !');
-  const phraseQ=[qd('La grande boîte a le double de la petite.'),qd('En combien de parts égales'),qd('partage-t-on 60 ?')];
+  const phraseQ=[qd('La grande boîte a le double'),qd('de la petite.'),   /* « petite. » restait seul sur sa ligne */qd('En combien de parts égales'),qd('partage-t-on 60 ?')];
   const tq=k=>mq(k)-q;
   const choix=[['en 2 parts',tq(17),tq(18)],['en 4 parts',tq(21),tq(22)],['en 3 parts',tq(25),tq(26)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];

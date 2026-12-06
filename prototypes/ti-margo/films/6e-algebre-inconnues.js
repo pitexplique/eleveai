@@ -17,7 +17,7 @@ FILMS['inconnues']=function(outils){
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); finShortAl();
   { const css=document.createElement('style'); css.textContent='#cq{font-size:54px!important;line-height:1.12;}#pause{font-size:52px!important;line-height:1.12;}'+
-      '#carte .choix .long{display:inline-block;font-size:.78em;line-height:1.05;}'; document.head.append(css); }
+      '#carte .choix .long{display:inline-block;font-size:.9em;line-height:1.05;}'; document.head.append(css); }
 
   const m0=k=>marque('00-accroche',k), m1=k=>marque('01-douter',k), mq=k=>marque('02-question',k), mr=k=>marque('02b-reponse',k),
         m3=k=>marque('03-ouf',k), m4=k=>marque('04-commentaire',k), m5=k=>marque('05-abonne',k);
@@ -42,11 +42,13 @@ FILMS['inconnues']=function(outils){
     if(T>=finR&&T<com){ /* réponse puis ouf : il faut une 2e information ; l'étiquette de l'ananas dit 4 € */
       const enOuf=T>=ouf, t4=enOuf?m3(5):1e9, t3=enOuf?m3(13):1e9;
       paire(c,T,{eA:T>=t4?'4 €':'? €',eM:T>=t3?'3 €':'? €',cA:T>=t4?'#2b8a3e':'#c92a2a',cM:T>=t3?'#2b8a3e':'#c92a2a'});
-      if(!enOuf){ if(T>=mr(6)) ecrire(c,'il faut une',825,230,56*alZ(T,mr(6)),AL_TOTAL); if(T>=mr(9)) ecrire(c,'2e information',825,300,56*alZ(T,mr(9)),AL_TOTAL);
+      /* « 2e information » touchait le melon et le bord droit : trois lignes plus courtes, « deuxième » comme la voix */
+      if(!enOuf){ if(T>=mr(6)) ecrire(c,'il faut une',850,200,52*alZ(T,mr(6)),AL_TOTAL); if(T>=mr(8)) ecrire(c,'deuxième',850,270,52*alZ(T,mr(8)),AL_TOTAL);
+        if(T>=mr(9)) ecrire(c,'information',850,340,52*alZ(T,mr(9)),AL_TOTAL);
         if(T>=mr(13)){ const p=1+.12*Math.max(0,Math.sin((T-mr(13))*6)); alPrix(c,'? €',IS_A[0],110,52*p,{coul:'#c92a2a'}); } }
-      else { if(T>=t4) etiqCraie(c,'ananas : 4 €',850,190,60*alZ(T,t4),AL_OK);
+      else { if(T>=t4) etiqCraie(c,'ananas : 4 €',850,190,54*alZ(T,t4),AL_OK);
         alProg(c,[[m3(10),'7 −'],[m3(12),'7 − 4'],[t3,'7 − 4 = 3']],T,850,300,66,AL_BLANC);
-        if(T>=t3) etiqCraie(c,'melon : 3 €',850,410,60*alZ(T,t3),AL_OK); }
+        if(T>=t3) etiqCraie(c,'melon : 3 €',850,410,54*alZ(T,t3),AL_OK); }
       tab.maj(); return; }
     if(T<q){ /* l'accroche : 1 ananas + 1 melon = 7 € ; il devine 5 € et 2 € ; puis 4 et 3, 6 et 1 font aussi 7 */
       const u=alAp(T,finTitre,.6), eA=T>=m0(13)?'5 €':'', eM=T>=m0(17)?'2 €':'';
@@ -68,7 +70,7 @@ FILMS['inconnues']=function(outils){
   qd('Question !');
   const phraseQ=[qd('1 ananas et 1 melon coûtent 7 euros.'),qd('Avec ce seul ticket,'),qd('peut-on trouver chaque prix ?')];
   const tq=k=>mq(k)-q;
-  const choix=[['oui : 5 € et 2 €',tq(17),tq(18)],['<span class="long">non, il faut une autre information</span>',tq(24),tq(25)],['oui : 7 ÷ 2',tq(31),tq(32)]];
+  const choix=[['oui : 5 € et 2 €',tq(17),tq(18)],['<span class="long">non, il faut une<br>autre information</span>',tq(24),tq(25)],['oui : 7 ÷ 2',tq(31),tq(32)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('Plusieurs'); const rep=[dr('Plusieurs prix marchent.')];
   groupes.push(
