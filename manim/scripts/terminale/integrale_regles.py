@@ -109,14 +109,14 @@ class IntegraleReglesTerminale(LyceeBase):
 
     # ── 00 ─────────────────────────────────────────────────────────────────
     def fig_garde(self):
-        g = chaudiere(0.8).shift(P(-5.6, -2.9))
+        g = chaudiere(0.8).shift(P(-6.3, -1.15))
         self.play(FadeIn(g, shift=UP * 0.1), run_time=0.5)
 
     # ── 01 ─────────────────────────────────────────────────────────────────
-    def repere_debit(self, bg=(-5.8, -2.55), hd=(1.2, 2.7)):
+    def repere_debit(self, bg=(-5.8, -2.55), hd=(1.2, 2.7), buff_t=0.42):
         g = Graphe((0, 5.9), (0, 4.6), bg, hd)
         ax = g.axes(sw=3, color=ENCRE)
-        noms = VGroup(Text("temps (en min)", font_size=20, color=GRIS_L).next_to(g.G(5.9, 0), DOWN, buff=0.42).align_to(g.G(5.9, 0), RIGHT),
+        noms = VGroup(Text("temps (en min)", font_size=20, color=GRIS_L).next_to(g.G(5.9, 0), DOWN, buff=buff_t).align_to(g.G(5.9, 0), RIGHT),
                       Text("débit (en L par min)", font_size=20, color=GRIS_L).next_to(g.G(0, 4.6), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT))
         return g, ax, self.sans_audit(noms)
 
@@ -149,7 +149,7 @@ class IntegraleReglesTerminale(LyceeBase):
     # ── 02 ─────────────────────────────────────────────────────────────────
     def ecran_chasles(self):
         self.nouvel_ecran("02-chasles")
-        g, ax, noms = self.repere_debit((-5.8, -0.85), (1.2, 2.6))
+        g, ax, noms = self.repere_debit((-5.8, -0.45), (1.2, 2.6), buff_t=0.62)
         c = g.courbe(debit, 0, 5.5, ENCRE, 5)
         self.add(ax, noms, c)
         tit = self.col(Text("La relation de Chasles", font_size=32, color=ENCRE, weight=BOLD), 2.05)
@@ -173,7 +173,7 @@ class IntegraleReglesTerminale(LyceeBase):
         self.montrer(("6 plus", l[0]), ("9, soit", l[1]), ("15 litres", l[2], "pop"))
         bout = self.col(Text("Les aires se mettent bout à bout.", font_size=26, color=ACCENT_FONCE, weight=BOLD), -0.45)
         self.montrer(("Les aires", bout))
-        f = self.F(r"\int_a^c f(x)\,\mathrm{d}x", r"=\int_a^b f(x)\,\mathrm{d}x", r"+\int_b^c f(x)\,\mathrm{d}x", fs=40).move_to(P(-0.3, -2.4))
+        f = self.F(r"\int_a^c f(x)\,\mathrm{d}x", r"=\int_a^b f(x)\,\mathrm{d}x", r"+\int_b^c f(x)\,\mathrm{d}x", fs=36).move_to(P(-0.3, -2.2))
         self.montrer(("l'intégrale de a à c", f[0]), ("l'intégrale de a à b", f[1]), ("l'intégrale de b à c", f[2]))
         self.encadrer(f, ACCENT)
         self.attendre_voix(marge=0.8)
@@ -183,31 +183,29 @@ class IntegraleReglesTerminale(LyceeBase):
         self.nouvel_ecran("03-lineaire")
         self.titre_ecran("Deuxième règle : la linéarité", "Deuxième règle")
         (c1, eau1), (c2, eau2) = cuve(15, ACCENT, "le premier"), cuve(10, EAU, "le second")
-        VGroup(c1, eau1).shift(P(-5.3, 0.9))
-        VGroup(c2, eau2).shift(P(-3.9, 0.9))
+        VGroup(c1, eau1).shift(P(-5.3, 1.05))
+        VGroup(c2, eau2).shift(P(-3.9, 1.05))
         e1 = Text("15 L", font_size=24, color=ENCRE, weight=BOLD).move_to(eau1).shift(UP * 0.55)
         e2 = Text("10 L", font_size=24, color=ENCRE, weight=BOLD).move_to(eau2).shift(UP * 0.5)
         self.play(FadeIn(c1), FadeIn(eau1), run_time=0.3)
         self.montrer(("un second robinet", c2), ("10 litres", VGroup(eau2, e2), "pop"))
-        dur = self.t("pendant 5 minutes", 26, GRIS_L).move_to(P(-4.6, 0.35))
+        dur = self.t("pendant 5 minutes", 26, GRIS_L).move_to(P(-4.6, 0.38))
         self.montrer(*self.morceaux(dur, [("pendant les mêmes", "pendant"), ("5 minutes", "5 minutes")], color=GRIS_L))
-        la = self.F("15", "+10", r"=25~\text{L}", fs=46).move_to(P(-0.9, 1.45))
+        la = self.F("15", "+10", r"=25~\text{L}", fs=46).move_to(P(-0.6, 1.6))
         la[2].set_color(VERT_L)
         self.montrer(("15 plus", VGroup(la[0], e1)), ("10, soit", la[1]), ("25 litres", la[2], "pop"))
-        fa = self.F(r"\int_a^b \big(f(x)+g(x)\big)\,\mathrm{d}x", r"=\int_a^b f(x)\,\mathrm{d}x+\int_a^b g(x)\,\mathrm{d}x", fs=32).move_to(P(2.6, 0.35))
-        if fa.get_right()[0] > 5.3:
-            fa.scale_to_fit_width(5.3 - fa.get_left()[0] + 0.0).align_to(P(5.3, 0), RIGHT)
-        if fa.get_left()[0] < -2.9:
-            fa.scale_to_fit_width(5.3 + 2.9).move_to(P(1.2, 0.35))
+        fa = self.F(r"\int_a^b \big(f(x)+g(x)\big)\,\mathrm{d}x", r"=\int_a^b f(x)\,\mathrm{d}x+\int_a^b g(x)\,\mathrm{d}x", fs=34)
+        fa.scale_to_fit_width(min(fa.width, 8.4)).move_to(P(1.4, 0.3))
         self.montrer(("L'intégrale d'une somme", fa[0]), ("la somme des intégrales", fa[1]))
-        sep = Line(P(-6.0, -0.55), P(6.0, -0.55), color=GRIS_L, stroke_width=1.5)
-        lb = self.gauche(self.F(r"2\times", r"15~\text{L}", r"=30~\text{L}", fs=46), -1.35, -5.6)
+        sep = Line(P(-6.0, -0.75), P(6.0, -0.75), color=GRIS_L, stroke_width=1.5)
+        lb = self.gauche(self.F(r"2\times", r"15~\text{L}", r"=30~\text{L}", fs=42), -1.6, -5.6)
         lb[2].set_color(VERT_L)
         self.au_mot("Et si")
         self.play(Create(sep), run_time=0.3)
         self.montrer(("débite 2 fois", VGroup(lb[0], lb[1])), ("30 litres", lb[2], "pop"))
-        fb = self.F(r"\int_a^b k\,f(x)\,\mathrm{d}x", r"=k\int_a^b f(x)\,\mathrm{d}x", fs=40).move_to(P(2.0, -1.6))
-        note = Text("On sort la constante.", font_size=30, color=ACCENT_FONCE, weight=BOLD).move_to(P(2.0, -2.75))
+        fb = self.F(r"\int_a^b k\,f(x)\,\mathrm{d}x", r"=k\int_a^b f(x)\,\mathrm{d}x", fs=40)
+        fb.scale_to_fit_width(min(fb.width, 6.0)).move_to(P(2.9, -1.85))
+        note = self.gauche(Text("On sort la constante.", font_size=30, color=ACCENT_FONCE, weight=BOLD), -2.6, -5.6)
         self.au_mot("On peut sortir")
         self.play(FadeIn(fb[0], shift=RIGHT * 0.15), FadeIn(note), run_time=0.4)
         self.play(FadeIn(fb[1], shift=RIGHT * 0.15), run_time=0.4)
@@ -218,13 +216,13 @@ class IntegraleReglesTerminale(LyceeBase):
         self.nouvel_ecran("05-sens")
         self.titre_ecran("Attention au sens des bornes", "Attention")
         x = -5.4
-        t1 = self.gauche(self.t("On échange les bornes : le signe change.", 32), 1.85, x)
+        t1 = self.gauche(self.t("On échange les bornes : le signe change.", 32), 2.0, x)
         self.montrer(*self.morceaux(t1, [("Si on les échange", "On échange les bornes :"), ("change de signe", "le signe change.")]))
-        l1 = self.gauche(self.F(r"\int_b^a f(x)\,\mathrm{d}x", "=-", r"\int_a^b f(x)\,\mathrm{d}x", fs=50), 0.5, x)
+        l1 = self.gauche(self.F(r"\int_b^a f(x)\,\mathrm{d}x", "=-", r"\int_a^b f(x)\,\mathrm{d}x", fs=50), 0.7, x)
         l1[1].set_color(ACCENT_FONCE)
         self.montrer(("l'intégrale de b à a", l1[0]), ("est l'opposé", l1[1], "pop"), ("l'intégrale de a à b", l1[2]))
         self.insister(l1[1], 1.3)
-        l2 = self.gauche(self.F(r"\int_a^a f(x)\,\mathrm{d}x", "=0", fs=50), -1.35, x)
+        l2 = self.gauche(self.F(r"\int_a^a f(x)\,\mathrm{d}x", r"\ =0", fs=50), -1.55, x)
         l2[1].set_color(VERT_L)
         t2 = self.t("aucune largeur", 30, GRIS_L).next_to(l2, RIGHT, buff=0.9)
         self.montrer(("de a à a", l2[0]), ("aucune largeur", t2), ("vaut 0", l2[1], "pop"))
@@ -255,7 +253,7 @@ class IntegraleReglesTerminale(LyceeBase):
         self.bring_to_front(cf)
         self.montrer(("intégrale est positive", l2[1], "pop"))
         ordre = Text("L'intégrale garde l'ordre.", font_size=32, color=ACCENT_FONCE, weight=BOLD)
-        self.col(ordre, -0.85)
+        self.col(ordre, -1.2)
         self.montrer(("l'intégrale garde l'ordre", ordre))
         cg = g.courbe(g6, 0.3, 5.8, EAU, 5)
         ng = self.F("g", fs=30, color=EAU).next_to(g.G(5.8, g6(5.8)), RIGHT, buff=0.1)
@@ -277,7 +275,7 @@ class IntegraleReglesTerminale(LyceeBase):
         self.nouvel_ecran("08-encadrer")
         g = Graphe((0, 11.2), (0, 6.2), (-5.8, -0.85), (1.2, 2.6))
         ax = g.axes(sw=3, color=ENCRE)
-        noms = self.sans_audit(VGroup(Text("temps (en min)", font_size=20, color=GRIS_L).next_to(g.G(11.2, 0), DOWN, buff=0.42).align_to(g.G(11.2, 0), RIGHT),
+        noms = self.sans_audit(VGroup(Text("temps (en min)", font_size=20, color=GRIS_L).next_to(g.G(11.2, 0), DOWN, buff=0.62).align_to(g.G(11.2, 0), RIGHT),
                                       Text("débit (en L par min)", font_size=20, color=GRIS_L).next_to(g.G(0, 6.2), UP, buff=0.1).align_to(g.G(0, 0) + LEFT * 0.3, LEFT)))
         c = g.courbe(debit10, 0, 10, ENCRE, 5)
         tit = self.col(Text("Encadrer", font_size=32, color=ENCRE, weight=BOLD), 2.05)
@@ -331,21 +329,21 @@ class IntegraleReglesTerminale(LyceeBase):
         deco = self.sans_audit(VGroup(g.axes(sw=3, color=ENCRE), g.graduation(1, "1", fs=22, color=GRIS_L)))
         c = g.courbe(e, 0, 1.05, ENCRE, 5)
         self.play(Create(deco[0]), FadeIn(deco[1]), Create(c), run_time=0.6)
-        l1 = self.gauche(self.F(r"\text{Sur }[0\,;1] :", r"\quad 1\leqslant", r"\mathrm{e}^{x^2}", r"\leqslant \mathrm{e}", fs=44), 1.35, x)
+        l1 = self.gauche(self.F(r"\text{Sur }[0\,;1] :", r"\quad 1\leqslant", r"\mathrm{e}^{x^2}", r"\leqslant \mathrm{e}", fs=44), 1.7, x)
         bas = Polygon(g.G(0, 0), g.G(1, 0), g.G(1, 1), g.G(0, 1), fill_color=EAU, fill_opacity=0.3, stroke_color=EAU, stroke_width=3)
         haut = Polygon(g.G(0, 0), g.G(1, 0), g.G(1, np.e), g.G(0, np.e), fill_color=ACCENT, fill_opacity=0.12, stroke_color=ACCENT, stroke_width=4)
         ne = self.F(r"\mathrm{e}", fs=28, color=ACCENT_FONCE).next_to(g.G(0, np.e), LEFT, buff=0.1)
         n1 = self.F("1", fs=28, color=EAU).next_to(g.G(0, 1), LEFT, buff=0.1)
         self.montrer(("0 et 1", l1[0]), ("exponentielle de x au carré reste", l1[2]), ("reste entre 1", VGroup(l1[1], bas, n1)), ("e. L'intervalle", VGroup(l1[3], haut, ne)))
         self.bring_to_front(c)
-        l2 = self.gauche(self.t("Longueur de l'intervalle : 1", 32), 0.3, x)
+        l2 = self.gauche(self.t("Longueur de l'intervalle : 1", 32), 0.9, x)
         self.montrer(*self.morceaux(l2, [("L'intervalle a pour", "Longueur de l'intervalle :"), ("longueur 1", "1")]))
-        l3 = self.gauche(self.F(r"1\leqslant", r"\int_0^1", r"\mathrm{e}^{x^2}\,\mathrm{d}x", r"\leqslant \mathrm{e}", fs=46), -1.15, x)
+        l3 = self.gauche(self.F(r"1\leqslant", r"\int_0^1", r"\mathrm{e}^{x^2}\,\mathrm{d}x", r"\leqslant \mathrm{e}", fs=46), -0.75, x)
         s, b0, b1 = bornes(l3[1])
         self.montrer(("l'intégrale de 0", s, "ecrit"), ("0 à 1", b0, "pop"), ("1 de exponentielle", b1, "pop"),
                      (("exponentielle de x au carré", 2), l3[2]), ("est comprise", l3[0]), ("e, environ", l3[3]))
         ap = self.F(r"\mathrm{e}\approx 2{,}72", fs=40, color=ACCENT_FONCE)
-        self.gauche(ap, -2.5, x)
+        self.gauche(ap, -2.45, x)
         self.montrer(("environ 2,72", ap, "pop"))
         self.encadrer(l3, VERT_L)
         self.attendre_voix(marge=0.9)
@@ -401,23 +399,30 @@ class IntegraleReglesTerminale(LyceeBase):
         self.ecran_lineaire()
 
         # 04 : Chasles, 4 + 6
-        (m1, p1), (m2, p2), (m3, p3) = self.q_int(0, 3, "=4"), self.q_int(3, 7, "=6"), self.q_int(0, 7, r"=\ ?")
-        p3 = [p3[0], p3[1], VGroup(p3[2], p3[3])]
-        VGroup(m1, m2).arrange(RIGHT, buff=0.55)
-        l12 = self.dits(["L'intégrale de f", "0 à 3", "3 vaut", "vaut 4", "f de 3", "3 à 7", "7 vaut", "vaut 6"], p1 + p2)
-        l3 = self.dits(["Combien vaut", "de 0 à 7", "à 7 ?"], p3)
-        a1 = self.gauche(self.t("Relation de Chasles : on ajoute.", 32), -0.2)
-        a2 = self.gauche(self.F("4", "+6", "=10", fs=50), -1.3)
+        m3, p3 = self.q_int(0, 7, r"=\ ?", fs=44)
+        l3 = self.dits(["Combien vaut", "de 0 à 7", "à 7 ?"], [p3[0], p3[1], VGroup(p3[2], p3[3])])
+
+        def fig_q4():
+            """Le rappel, puis les deux intégrales données, dites une à une (à gauche : la colonne de droite est étroite)."""
+            bas = self.rappel(r"\int_a^c f(x)\,\mathrm{d}x=\int_a^b f(x)\,\mathrm{d}x+\int_b^c f(x)\,\mathrm{d}x")
+            (m1, p1), (m2, p2) = self.q_int(0, 3, "=4", fs=34), self.q_int(3, 7, "=6", fs=34)
+            VGroup(m1, m2).arrange(RIGHT, buff=0.7).move_to(P(0, bas - 0.75)).align_to(P(GAUCHE + 0.3, 0), LEFT)
+            ext = ["L'intégrale de f", "0 à 3", "3 vaut", "vaut 4", "f de 3", "3 à 7", "7 vaut", "vaut 6"]
+            self.montrer(*[(e, m) for e, m in zip(ext, p1 + p2)])
+            return min(m1.get_bottom()[1], m2.get_bottom()[1])
+
+        a1 = self.gauche(self.t("Relation de Chasles : on ajoute.", 32), -1.25)
+        a2 = self.gauche(self.F("4", "+6", "=10", fs=50), -2.2)
         a2[2].set_color(VERT_L)
         self.ecran_question(
-            "04", [l12, l3], [self.F("2", fs=36), self.F("10", fs=36), self.F("24", fs=36)], 1, [None, None],
+            "04", [l3], [self.F("2", fs=36), self.F("10", fs=36), self.F("24", fs=36)], 1, [None],
             self.fixes([("Par la relation", a1), ("4 plus", a2[0]), ("6, cela", a2[1]), ("cela fait 10", a2[2], "pop")]),
-            figure=lambda: self.rappel(r"\int_a^c f(x)\,\mathrm{d}x=\int_a^b f(x)\,\mathrm{d}x+\int_b^c f(x)\,\mathrm{d}x"))
+            figure=fig_q4)
         self.ecran_sens()
         self.ecran_positivite()
 
         # 07 : l'intégrale garde l'ordre
-        q1, q2, q3 = gras("Sur"), self.F(r"[0\,;", "2]", fs=40), self.F("f(x)", r"\leqslant g(x)", fs=40)
+        q1, q2, q3 = gras("Sur", 36),self.F(r"[0\,;", "2]", fs=40), self.F("f(x)", r"\leqslant g(x)", fs=40)
         self.sur_ligne(q1, q2, q3, buff=0.22)
         q3.shift(RIGHT * 0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 0", "0 à 2", "f de x", "inférieur ou égal"], [q1, q2[0], q2[1], q3[0], q3[1]])
@@ -436,11 +441,11 @@ class IntegraleReglesTerminale(LyceeBase):
         self.ecran_bac()
 
         # 10 : encadrer sur [1 ; 4]
-        r1, r2, r3 = gras("Sur"), self.F(r"[1\,;", "4]", fs=40), self.F(r"2\leqslant", "f(x)", r"\leqslant 3", fs=40)
+        r1, r2, r3 = gras("Sur", 36),self.F(r"[1\,;", "4]", fs=40), self.F(r"2\leqslant", "f(x)", r"\leqslant 3", fs=40)
         self.sur_ligne(r1, r2, r3, buff=0.22)
         r3.shift(RIGHT * 0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 1", "1 à 4", "f de x", "reste entre 2", "et 3. L'intégrale"], [r1, r2[0], r2[1], r3[1], r3[0], r3[2]])
-        m4, p4 = self.q_int(1, 4, r"\ \text{est comprise…}", fs=34)
+        m4, p4 = self.q_int(1, 4, r"\ \text{est…}", fs=40)
         ligne2 = self.dits(["L'intégrale de f de 1", "f de 1", "4 est"], [p4[0], p4[1], VGroup(p4[2], p4[3])])
         c1 = self.gauche(self.t("Longueur de l'intervalle : 3", 32), 0.2)
         c2 = self.gauche(self.F(r"2\times 3", r"\leqslant\int_1^4 f(x)\,\mathrm{d}x\leqslant", r"3\times 3", fs=40), -0.9)
