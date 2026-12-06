@@ -104,7 +104,7 @@ FILMS['compas']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:42px!important;line-height:1.05;} #carte .ligne{display:block;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:42px!important;line-height:1.05;} body.repFa9P #carte .q{margin-bottom:36px;} body.repFa9P2 #carte .q{font-size:40px!important;} #carte .ligne{display:block;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tVictor0=m0('Victor'), tTonnelier0=m0('tonnelier'), tTonneaux0=m0('tonneaux'), tPour0=m0('Pour'), tFond0=m0('fond'),
     tTrace0=m0('trace'), tGrand0=m0('grand'), tCompas0=m0('compas');
@@ -266,7 +266,7 @@ FILMS['compas']=function(outils){
     cuts:[finTitre,cp,tr,md,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
-      const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
+      const g=gestes(P,T); document.body?.classList?.toggle('repFa9P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa9P2',T>=r2&&T<ap); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

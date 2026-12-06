@@ -54,7 +54,7 @@ FILMS['proprietes']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} body.repFa7 #carte .q{margin-bottom:36px;font-size:46px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tCest0=m0("C'est"), tFete0=m0('fête'), tEtale0=m0("J'étale"), tCarree0=m0('carrée');
   const mq=(w,n=1)=>mot('01-question',w,n), tCombienQ=mq('Combien');
@@ -119,7 +119,7 @@ FILMS['proprietes']=function(outils){
       choix:[['4',tq('A'),tq('quatre')],['1',tq('B'),tq('un')],['2',tq('C'),tq('deux')]],
       tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
-      const g=gestes(P,T); dessiner(T);
+      const g=gestes(P,T); dessiner(T); document.body?.classList?.toggle('repFa7',T>=r&&T<com); /* carte de réponse : air au choix A */
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

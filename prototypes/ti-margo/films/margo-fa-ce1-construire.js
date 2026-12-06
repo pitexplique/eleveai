@@ -67,7 +67,7 @@ FILMS['construire']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} body.repFa8 #carte .q{margin-bottom:36px;font-size:42px!important;} body.repFa8 #carte #pause{display:none;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tEn0=m0('En'), tCopie0=m0('copie'), tDrapeau0=m0('drapeau'), tQuadr0=m0('quadrillage');
   const mq=(w,n=1)=>mot('01-question',w,n), tModeleQ=mq('modèle'), tCopiesQ=mq('copies'), tLaquelleQ=mq('Laquelle'), tAQ=mq('A'), tBQ=mq('B'), tCQ=mq('C');
@@ -164,7 +164,7 @@ FILMS['construire']=function(outils){
       choix:[['',tq('A'),tq('A')],['',tq('B'),tq('B')],['',tq('C'),tq('C')]],
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
-      const g=gestes(P,T); dessiner(T);
+      const g=gestes(P,T); dessiner(T); document.body?.classList?.toggle('repFa8',T>=r&&T<com); /* carte de réponse : air au choix A */
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

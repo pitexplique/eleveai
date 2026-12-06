@@ -42,7 +42,7 @@ FILMS['figure-defi']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} body.repFa10 #carte .q{margin-bottom:36px;font-size:44px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tDevinette0=m0('devinette'), tJe0=m0('Je'), tCote0=m0('côté'), tNi0=m0('ni',2), tSommet0=m0('sommet'), tOn0=m0('On'), tCompas0=m0('compas');
   const mq=(w,n=1)=>mot('01-question',w,n), tQuiQ=mq('Qui'), tAQ=mq('A'), tBQ=mq('B'), tCQ=mq('C');
@@ -117,7 +117,7 @@ FILMS['figure-defi']=function(outils){
       choix:[['le carré',tq('A'),tq('carré')],['le triangle',tq('B'),tq('triangle')],['le cercle',tq('C'),tq('cercle')]],
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
-      const g=gestes(P,T); dessiner(T);
+      const g=gestes(P,T); dessiner(T); document.body?.classList?.toggle('repFa10',T>=r&&T<com); /* carte de réponse : air au choix A */
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
