@@ -90,7 +90,7 @@ FILMS['repetition']=function(outils){
     cuts:[finTitre,idee,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:2,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,
-      tete:[[r+.1,'Réponse '],[tB,'C !']],reponse:rep,suite:[] },
+      tete:[[r,'Réponse '],[tB,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T); majFinAg(T,m5(6),m5(9));
       const dansQ=T>=q&&T<finR, dansF=T>=f, gros=T<finTitre;

@@ -49,7 +49,7 @@ FILMS['barres']=function(outils){
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Le schéma montre 3 barres égales.'),d('Elles font 27 en tout.'),d('Combien vaut une barre ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('3 barres égales font 27 :'),alPh(d,'27 ÷ 3, 9.')]; } },
       { choix:['on retire 4 : <span class="moyen">20 − 4 = 16</span>','on partage 20 en deux : 10','on ajoute 4 : <span class="moyen">20 + 4 = 24</span>'], bonne:0, lettres:[1,1,1],
-        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Deux nombres ont pour somme 20.'),d('Le grand dépasse le petit de 4.'),d('Que fait-on en premier ?')]; },
+        phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Deux nombres ont'),d('pour somme 20.'),d('Le grand dépasse'),d('le petit de 4.'),d('Que fait-on en premier ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d("On retire d'abord l'écart :"),d('il reste 16.')]; } } ],
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : trois gestes, et la vérification */

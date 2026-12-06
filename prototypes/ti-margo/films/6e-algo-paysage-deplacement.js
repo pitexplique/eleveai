@@ -139,7 +139,5 @@ FILMS['deplacement']=function(outils){
           agProgramme(c,680,550,[{t:'…',id:1},{t:'…',id:2}],{w:320,h:64,taille:34,op:id=>T>=e(21)+id*.25?.8:0}); }
         return; }
     } });
-  /* relecture HD 06/12 : la pastille de la carte restait VIDE une image (socle : « Réponse » à r0 + 0,1) → dès r0 */
-  film.questions.forEach(q=>{ q.tete[0][0]-=.1; });
   return film;
 };

@@ -75,7 +75,7 @@ function filmAlgoP(outils,cfg){
     const choix=Q.choix.map((s,k)=>{ const l=lettreAg(A,qc,L[k],nl[k]); return [s,l.t-q0,l.apres-q0]; });
     const lb=lettreAg(A,rc,L[Q.bonne]).t;
     return { qc,rc,finR:fin(rc)+.8,cpt:fin(qc)+.1,rebours:8,bonne:Q.bonne,tBon:lb-r0,phrase:Q.phrase(S),pause,choix,
-      tete:[[r0+.1,'Réponse '],[lb,L[Q.bonne]+' !']],reponse:Q.reponse(S),suite:[] }; });
+      tete:[[r0,'Réponse '],[lb,L[Q.bonne]+' !']],reponse:Q.reponse(S),suite:[] }; });
   const groupes=[groupe(S.ap+.05,S.f,30,60,phraseE('Ce que tu as appris',[S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05,S.ap+.05])),
     ...(cfg.groupes?cfg.groupes(S,dit):[])];
 

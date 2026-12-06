@@ -103,7 +103,7 @@ FILMS['motif']=function(outils){
     cuts:[finTitre,reg,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,
-      tete:[[r+.1,'Réponse '],[tB,'A !']],reponse:rep,suite:[] },
+      tete:[[r,'Réponse '],[tB,'A !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T); majFinAl(T,m5(6),m5(9));
       const dansQ=T>=q&&T<finR, dansF=T>=f, gros=T<finTitre;

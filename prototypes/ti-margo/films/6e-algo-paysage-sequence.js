@@ -179,7 +179,5 @@ FILMS['sequence']=function(outils){
         if(T>=e(23)) ecrire(c,'sans en sauter !',640,648,46*zz(T,e(23)),CRAIE.jaune);
         return; }
     } });
-  /* relecture HD 06/12 : la pastille de la carte restait VIDE une image (socle : « Réponse » à r0 + 0,1) → dès r0 */
-  film.questions.forEach(q=>{ q.tete[0][0]-=.1; });
   return film;
 };

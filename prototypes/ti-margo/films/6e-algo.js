@@ -74,8 +74,11 @@ function agChapeau(c,x,y,w,h,{lum=0,T=0,taille=Math.round(h*.42),txt='quand on c
   c.lineTo(x+w,y+h-12); c.quadraticCurveTo(x+w,y+h,x+w-12,y+h); c.lineTo(x+68,y+h); c.lineTo(x+60,y+h+10); c.lineTo(x+42,y+h+10); c.lineTo(x+34,y+h);
   c.lineTo(x+12,y+h); c.quadraticCurveTo(x,y+h,x,y+h-12); c.closePath(); c.fillStyle=AG_EVT; c.fill(); c.shadowBlur=0;
   c.strokeStyle=lum>0?AG_LUM:'rgba(0,0,0,.35)'; c.lineWidth=lum>0?7:3; c.stroke(); c.restore();
+  /* drapeau à 26 px après le mot « sur » ; si le bloc est trop court, le texte rétrécit pour que le drapeau reste dedans */
+  c.font=`800 ${taille}px "Segoe UI"`; const tw=c.measureText(txt).width, place=w-20-26-16;
+  if(tw+taille*.91>place) taille=Math.floor(taille*place/(tw+taille*.91));
   ecrire(c,txt,x+20,y+h*.6,taille,'#2b2000','left'); c.font=`800 ${taille}px "Segoe UI"`;
-  agDrapeau(c,x+28+c.measureText(txt).width,y+h*.6+taille*.5,taille*1.3,T); }
+  agDrapeau(c,x+46+c.measureText(txt).width,y+h*.6+taille*.5,taille*1.3,T); }
 /* Un programme : une pile de blocs à partir du coin (x, y).
    items = [{t:'avancer de 10 pas', k:'mvt', id}, {t:'répéter 4 fois', k:'ctrl', id, corps:[…]}] ;
    o = { w, h (hauteur d'un bloc), drapeau (le chapeau en tête), lum(id) → 0…1, fait(id) → bool, op(id) → 0…1,
