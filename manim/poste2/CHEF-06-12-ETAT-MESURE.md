@@ -650,3 +650,96 @@ pas.** Le danger n'est pas ce qu'on ajoute, c'est ce qui **était déjà** dans 
 ⚠️ Et c'est la troisième faute de `git add` de la journée après celle du § 12 (un
 `2>/dev/null` qui avalait un pathspec absent). ⛔ Les deux viennent de la même illusion :
 **croire que `git add` décrit le commit.** C'est `git commit` qui le décide.
+
+---
+
+## 16. ⭐⭐⭐ L'ÉTAT À L'ARRÊT DU 06/12 — MESURÉ PAR LE CHEF, APRÈS LE DERNIER GESTE
+
+⛔ **Tout ce qui suit a été recompté sur l'état final, pas repris d'un message.**
+
+### 16.1 LA SÉRIE
+
+| | matin | **arrêt du soir** |
+|---|---|---|
+| défauts francs | 8 | **5** — `s3` RECOUVREMENT+BAS · `s5` RECOUVREMENT+COULOIR-VIDE · `s6` COULOIR-VIDE |
+| **sur les six paysages** | — | **0** |
+| alarmes sous 0,75 | 13 | **5** (3 sur `e6`, 1 sur `s1`, 1 sur `s4`) |
+| `RAPETISSE` | 44 | **30** |
+| lignes à lire | 72 | **62** |
+| journaux | — | **12/12 frais et complets**, 0 périmé, 0 incomplet, 126 écrans, 18 familles sur 18 |
+| le plus ancien journal | — | **14:59:13** (`e1`) — c'est lui qui date la mesure |
+
+⛔ **Les 5 francs restants sont TOUS sur des shorts hors périmètre**, donc tous dans ce
+qui attend une décision de Frédéric.
+
+### 16.2 LES APERÇUS QUE FRÉDÉRIC PEUT ROUVRIR
+
+Socle `lim_ecrans.py` : **14:56:41**. Les douze aperçus sont de nouveau cohérents :
+
+| | `-ql` | appels à `g_couloir` | |
+|---|---|---|---|
+| `e1` | 15:06:21 | 1 | ✅ refait |
+| `e3` | 15:07:25 | 2 | ✅ refait |
+| `e5` | 15:08:37 | 3 | ✅ refait |
+| `e6` | 15:09:52 | 1 | ✅ refait |
+| `e2` | 14:44:51 | **0** | ⭐ antérieur au socle et **identique par le contenu** |
+| `e4` | 14:55:24 | **0** | ⭐ idem |
+
+> ⭐⭐ **Un socle modifié périme les douze journaux, mais ne change l'image que des
+> fichiers qui appellent la fonction modifiée.** L'instrument de fraîcheur est
+> volontairement pessimiste — il ne peut pas savoir quelle partie du socle a été lue, et
+> il a raison de tout périmer. ⛔ **Mais c'est le DIFF qui dicte la liste des rendus à
+> refaire, pas lui.** Ici le diff du socle ne change qu'**une ligne de code**, celle du
+> `Polygon` de `g_couloir`.
+
+### 16.3 LE DÉPÔT — ET DEUX RETARDS À NE PAS OUBLIER
+
+- branche `poste2` · **131 commits non poussés** · ⛔ **rien poussé**
+- `lim_*.py` et `terminale-lim-*.json` non commités : **0** — territoire propre
+- `lib/videos/videos-r2.json` : **non modifié**, et la série a **0 entrée** au registre
+- verrou HD : **libre** · HD de la série : **1** (`s1-hd.mp4`, périmé comme source)
+- ⚠️ **`main` local est à 1 342 commits derrière `origin/main`.** ⛔ Lire `main` en local,
+  c'est lire un souvenir de plus de mille commits. **On compare à `origin/main`.**
+- ⚠️ **`poste2` est à 332 commits derrière `origin/main`** — le poste 1 a poussé tout ça.
+  ⛔ Avant **tout** ajout au registre : `git checkout origin/main -- lib/videos/videos-r2.json`.
+
+### 16.4 ⏳ CE QUI ATTEND, ET CE QUI LE BLOQUE
+
+**Une seule question tient toute la série** : l'écran de fin écrit « Abonne-toi ! », que
+la voix ne dit plus depuis le standard du 26/11 (§ 18 de la note de série).
+
+Elle ne bloque pas que les six HD :
+
+1. ⛔ **Les six HD** — l'écran de fin est sur les douze, le corriger après coûterait les
+   six rendus entiers.
+2. ⛔ **Les coupes de `s1` et `s2`** (−2,9 s et −3,3 s) — elles passent par la voix, et
+   la question porte justement sur le clip de fin de ces deux shorts. S'il répond
+   « la voix », les douze clips sont resynthétisés, ceux-là compris : couper d'abord,
+   c'est resynthétiser deux fois les deux mêmes fichiers. ⭐ Et la cible bouge : la fin
+   « abonne-toi » est **plus longue d'environ une demi-seconde** que « ou sur YouTube »,
+   ce qui mange un quart de la marge de 2 s.
+
+**Les trois autres décisions qui lui reviennent, ⛔ une à la fois** :
+- la **réécriture de `s3`** : 15,0 s, soit 12 % du texte parlé (§ 15.2) ;
+- les **46 vidéos déjà servies** à la fin périmée — ⭐ coût réel : un re-rendu par vidéo
+  **plus** un écran de fin (§ 18.3) ;
+- le périmètre du **corail `#FF6B6B`**.
+
+⏳ Et sans décision : les 3 francs de `s3`/`s5`, le `COULOIR-VIDE` de `s6`, l'aspect du
+contour sur les quatre couloirs de shorts (§ 23.3) — **quand ils reviendront**.
+
+### 16.5 ⭐ CE QUE LA JOURNÉE A APPRIS, EN UNE LIGNE CHACUN
+
+- **Un geste ne se transporte pas, il se re-vérifie** (§ 21.2) — ni « ça a marché »
+  ni « ça n'a pas marché » ne décide.
+- **Un chiffre partiel juste ne met pas à jour le chiffre global** (§ 24.2) — et on se
+  croit à jour *parce qu'on vient de mesurer*.
+- **« Invisible » est une observation, « trop fin » est une cause** (§ 22.2) — les deux
+  causes avancées étaient fausses, et personne n'avait lu le pixel.
+- **L'œil trouve le candidat, il ne le juge pas** (§ 23.5) — il sur-rapporte au zoom et
+  sur ou sous-rapporte les aplats faibles.
+- **Un ordre à plusieurs lignes revient ligne par ligne** (§ 20.6) — un enchaînement
+  caché sous un titre qui dit autre chose n'est pas un ordre, c'est un souhait.
+- **Une règle sur-généralisée fait attendre tout le monde, et attendre perd le travail**
+  (§ 15 ci-dessus) — le danger était l'index, pas le fichier partagé.
+- **Un relevé qui ne rend jamais zéro n'est pas une mesure, c'est une habitude** (§ 20.3).
