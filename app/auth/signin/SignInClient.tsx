@@ -1022,6 +1022,28 @@ export default function SignInClient({
                   />
                 </div>
 
+                {/* 🌍 06/12, Frédéric : « le champ pays doit être visible à l'écran ! » →
+                    dès le 1er écran de l'inscription (avant, seulement après le code).
+                    Même état `pays` : il reste choisi à l'écran du profil. */}
+                {modeInscription && !modePin && !emailSent && (
+                  <div className="space-y-1.5">
+                    <label htmlFor="inscription-pays-debut" className="text-sm font-medium text-slate-800">
+                      {T("Ton pays", "Votre pays")}
+                    </label>
+                    <select
+                      id="inscription-pays-debut"
+                      value={pays}
+                      onChange={(e) => setPays(e.target.value)}
+                      disabled={loading}
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring focus:ring-emerald-500/50 disabled:bg-slate-100"
+                    >
+                      {PAYS_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>{o.label}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
                 {!modePin && !emailSent && (
                   <button
                     type="submit"
