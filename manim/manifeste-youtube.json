@@ -152026,6 +152026,125 @@
         "construction"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-integrale-regles",
+      "notionId": "primitive_integrale",
+      "microId": "integrale_proprietes",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.mp4",
+      "miniature": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.png",
+      "titre": "Peut-on encadrer une intégrale sans la calculer ? — Chasles, linéarité, positivité · Tle spé",
+      "accroche": "Hugo est plombier-chauffagiste. Il règle une chaudière et mesure le débit d'eau chaude : le volume qui sort, c'est l'intégrale du débit. Hugo n'a pas toujours de formule : il lui faut des règles pour calculer vite, et pour encadrer.\n\nDans cette vidéo :\n• la relation de Chasles : les aires se mettent bout à bout (6 L + 9 L = 15 L)\n• la linéarité : on sépare les sommes et on sort les constantes\n• le sens des bornes : les échanger change le signe ; de a à a, l'intégrale vaut 0\n• positivité et ordre : si f ≤ g sur [a ; b], l'intégrale de f est inférieure à celle de g\n• encadrer : si m ≤ f ≤ M, alors m(b − a) ≤ intégrale ≤ M(b − a)\n• au bac : l'intégrale de 0 à 1 de exp(x²) est comprise entre 1 et e\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_proprietes&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 4 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Une chaudière à régler : Hugo, plombier-chauffagiste"
+        ],
+        [
+          "00:31",
+          "La relation de Chasles"
+        ],
+        [
+          "00:55",
+          "La linéarité"
+        ],
+        [
+          "01:22",
+          "Question 1"
+        ],
+        [
+          "01:55",
+          "Attention au sens des bornes"
+        ],
+        [
+          "02:11",
+          "Positivité et ordre"
+        ],
+        [
+          "02:30",
+          "Question 2"
+        ],
+        [
+          "03:05",
+          "Encadrer : deux rectangles"
+        ],
+        [
+          "03:31",
+          "Au bac : encadrer sans calculer"
+        ],
+        [
+          "03:53",
+          "Question 3"
+        ],
+        [
+          "04:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "relation de Chasles",
+        "linéarité de l'intégrale",
+        "positivité",
+        "encadrer une intégrale",
+        "majorer",
+        "minorer",
+        "plombier",
+        "chauffagiste",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:22",
+          "question": "L'intégrale de f de 0 à 3 vaut 4, et celle de 3 à 7 vaut 6. Combien vaut l'intégrale de f de 0 à 7 ?",
+          "choix": [
+            "2",
+            "10",
+            "24"
+          ],
+          "reponse": 1,
+          "explication": "Par la relation de Chasles, on ajoute : 4 + 6 = 10."
+        },
+        {
+          "t": "02:30",
+          "question": "Sur [0 ; 2], f(x) ≤ g(x). Que peut-on dire ?",
+          "choix": [
+            "l'intégrale de f est plus grande que celle de g",
+            "on ne peut rien dire",
+            "l'intégrale de f est plus petite que celle de g"
+          ],
+          "reponse": 2,
+          "explication": "L'intégrale garde l'ordre : la courbe du dessous donne l'aire la plus petite."
+        },
+        {
+          "t": "03:53",
+          "question": "Sur [1 ; 4], f(x) reste entre 2 et 3. L'intégrale de f de 1 à 4 est comprise…",
+          "choix": [
+            "entre 6 et 9",
+            "entre 2 et 3",
+            "entre 8 et 12"
+          ],
+          "reponse": 0,
+          "explication": "L'intervalle a pour longueur 3 : 2 × 3 = 6 et 3 × 3 = 9. B oublie la longueur ; C multiplie par 4 au lieu de 3."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
     }
   ]
 }

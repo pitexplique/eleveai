@@ -24432,5 +24432,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=primitive_calculer&display=simple"
+ },
+ "terminale-integrale-regles": {
+  "fichier": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.mp4",
+  "poster": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.png",
+  "vignette": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.vignette.webp",
+  "titre": "Peut-on encadrer une intégrale sans la calculer ? — Chasles, linéarité, positivité · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_proprietes&display=simple"
  }
 }
