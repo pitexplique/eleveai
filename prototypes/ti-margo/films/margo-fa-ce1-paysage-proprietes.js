@@ -162,7 +162,7 @@ FILMS['proprietes']=function(outils){
       [1,2,3].forEach((i,k)=>{ const dec=i===2?62:(i===3?94:92), tr=tDeux2r+k*.22;
         if(enR&&T>=tr) cote(c,pts,i,M(2),{dec,taille:44,vis:zoom(T,tr,.45),lueur:T<tr+.9?1:0});
         else if(T>=tAutresQ2) cote(c,pts,i,'?',{dec,taille:44,coul:ORANGE,lueur:enR?0:cl(T)*.6}); });
-      if(enR&&T>=tQuatre2r) etiquetteME(c,'4 côtés égaux',275,82,46,{z:zoom(T,tQuatre2r,.45),coul:ROSE});
+      if(enR&&T>=tQuatre2r) etiquetteME(c,'4 côtés égaux',275,120,46,{z:zoom(T,tQuatre2r,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le tapis rectangle, « 5 m » et « 2 m » ; le long côté d'en face clignote, « ? » ; réponse : 5 m */
