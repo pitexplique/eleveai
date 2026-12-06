@@ -19,9 +19,11 @@ export const PERIODES: Record<string, number | null> = { "30j": 30, trim: 90, de
 
 type Creneaux = { matin: number; apresMidi: number; soir: number; weekend: number };
 
-// Heure de La Réunion (UTC+4, pas d'heure d'été).
-function creneau(iso: string): { cle: keyof Creneaux; jour: string } {
-  const d = new Date(new Date(iso).getTime() + 4 * 60 * 60 * 1000);
+// Heure de La Réunion (UTC+4, pas d'heure d'été) par défaut.
+// 06/12/2026 : le bulletin du prof peut passer SON décalage (minutes à
+// ajouter à l'heure UTC, ex. 60 à Paris l'hiver) ; les médailles restent à La Réunion.
+function creneau(iso: string, decalageMin = 240): { cle: keyof Creneaux; jour: string } {
+  const d = new Date(new Date(iso).getTime() + decalageMin * 60 * 1000);
   const jour = d.toISOString().slice(0, 10);
   const js = d.getUTCDay();
   if (js === 0 || js === 6) return { cle: "weekend", jour };
@@ -261,7 +263,8 @@ export async function calculerBulletinClasse(
   code: string,
   niveau: string,
   periode: string,
-  pourEleve?: string
+  pourEleve?: string,
+  decalageMin = 240
 ) {
   const nbJours = PERIODES[periode] === undefined ? 90 : PERIODES[periode];
   const depuis = nbJours ? new Date(Date.now() - nbJours * JOUR).toISOString() : "2000-01-01T00:00:00Z";
@@ -339,7 +342,7 @@ export async function calculerBulletinClasse(
     let justes = 0;
     let questions = 0;
     for (const s of siennes) {
-      const c = creneau(s.created_at);
+      const c = creneau(s.created_at, decalageMin);
       creneaux[c.cle]++;
       jours.add(c.jour);
       // 🏋️ Une séance d'entraînement (choix de l'élève au coach, 23/11/2026)
@@ -363,7 +366,7 @@ export async function calculerBulletinClasse(
     }
     let maison = creneaux.soir + creneaux.weekend;
     for (const g of gestes) {
-      const c = creneau(g.created_at);
+      const c = creneau(g.created_at, decalageMin);
       jours.add(c.jour);
       if (g.type === "coach" && (c.cle === "soir" || c.cle === "weekend")) maison++;
     }

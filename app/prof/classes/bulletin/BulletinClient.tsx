@@ -5,7 +5,11 @@
 // après-midi, soir, week-end), micros acquises / à revoir, et une appréciation
 // à la 3e personne que le prof modifie, puis COPIE dans Pronote (une par une ou
 // toute la colonne) ou IMPRIME (PDF). Données : /api/prof/classes/bulletin.
-// Les modifications restent dans CE navigateur seulement (rien n'est envoyé).
+// Les modifications restent dans CE navigateur seulement (rien n'est envoyé) :
+// 06/12/2026, elles sont GARDÉES (localStorage, par classe et par élève).
+// Copie : une appréciation = une ligne (retours à la ligne retirés), sinon le
+// collage dans Pronote décale tout ; « ✅ Copié » ou un message si ça échoue.
+// Matin / soir : à l'heure du navigateur du prof (avant : La Réunion pour tous).
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -42,6 +46,26 @@ const PERIODES = [
 
 const virgule = (n: number) => n.toString().replace(".", ",");
 
+// Une appréciation tient sur une ligne : un retour à la ligne décalerait le collage.
+const uneLigne = (t: string) => t.replace(/\s+/g, " ").trim();
+
+const cleStockage = (code: string) => `eleveai_bulletin_appreciations_${code}`;
+function lireGardees(code: string): Record<string, string> {
+  try {
+    const v = JSON.parse(localStorage.getItem(cleStockage(code)) ?? "{}");
+    return v && typeof v === "object" ? v : {};
+  } catch {
+    return {};
+  }
+}
+function garder(code: string, gardees: Record<string, string>) {
+  try {
+    localStorage.setItem(cleStockage(code), JSON.stringify(gardees));
+  } catch {
+    /* stockage plein ou interdit : la page marche quand même */
+  }
+}
+
 function couleurNote(m: number | null) {
   if (m === null) return "text-slate-400";
   if (m >= 14) return "text-emerald-700";
@@ -67,24 +91,32 @@ export default function BulletinClient() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [textes, setTextes] = useState<Record<string, string>>({});
   const [copie, setCopie] = useState<string | null>(null);
+  const [echecCopie, setEchecCopie] = useState(false);
+  const [proposes, setProposes] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!token) return;
     const code = new URLSearchParams(window.location.search).get("code") ?? "";
     setDonnees(null);
-    fetch(`/api/prof/classes/bulletin?code=${encodeURIComponent(code)}&periode=${periode}`, {
+    const decalage = -new Date().getTimezoneOffset();
+    fetch(`/api/prof/classes/bulletin?code=${encodeURIComponent(code)}&periode=${periode}&decalage=${decalage}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((r) => r.json())
       .then((d) => {
         if (!d?.ok) return setErreur(d?.error ?? "Impossible de charger le bulletin.");
         setDonnees(d);
-        setTextes(Object.fromEntries(d.eleves.map((e: Ligne) => [e.code_utilisateur, e.appreciation])));
+        const gardees = lireGardees(d.classe.code_etablissement);
+        setProposes(Object.fromEntries(d.eleves.map((e: Ligne) => [e.code_utilisateur, e.appreciation])));
+        setTextes(
+          Object.fromEntries(d.eleves.map((e: Ligne) => [e.code_utilisateur, gardees[e.code_utilisateur] ?? e.appreciation]))
+        );
       })
       .catch(() => setErreur("Impossible de charger le bulletin."));
   }, [token, periode]);
 
   const signaler = (cle: string) => {
+    setEchecCopie(false);
     setCopie(cle);
     setTimeout(() => setCopie((c) => (c === cle ? null : c)), 1500);
   };
@@ -98,9 +130,23 @@ export default function BulletinClient() {
   const nomDe = (e: Ligne) => e.nom || e.pseudo || e.code_utilisateur;
   const eleves = donnees?.eleves ?? [];
 
-  const copierColonne = async () => {
-    const t = eleves.map((e) => textes[e.code_utilisateur] ?? "").join("\n");
-    if (await copier(t)) signaler("colonne");
+  const copierOuPrevenir = async (texte: string, cle: string) => {
+    if (await copier(texte)) signaler(cle);
+    else setEchecCopie(true);
+  };
+  const copierColonne = () =>
+    copierOuPrevenir(eleves.map((e) => uneLigne(textes[e.code_utilisateur] ?? "")).join("\n"), "colonne");
+
+  // Le prof modifie une appréciation : gardée dans ce navigateur, sauf si
+  // elle redevient le texte proposé.
+  const modifier = (codeEleve: string, texte: string) => {
+    setTextes((t) => ({ ...t, [codeEleve]: texte }));
+    if (!donnees) return;
+    const code = donnees.classe.code_etablissement;
+    const gardees = lireGardees(code);
+    if (texte === proposes[codeEleve]) delete gardees[codeEleve];
+    else gardees[codeEleve] = texte;
+    garder(code, gardees);
   };
   const copierTableau = async () => {
     const entete = ["Élève", "Code", "Moyenne coach /20", "Séances", "Jours actifs", "Matin", "Après-midi", "Soir", "Week-end", "Acquis", "À revoir", "Appréciation"];
@@ -117,10 +163,10 @@ export default function BulletinClient() {
         e.creneaux.weekend,
         e.compris.join(", "),
         e.aRevoir.join(", "),
-        (textes[e.code_utilisateur] ?? "").replace(/\s+/g, " "),
+        uneLigne(textes[e.code_utilisateur] ?? ""),
       ].join("\t")
     );
-    if (await copier([entete.join("\t"), ...lignes].join("\n"))) signaler("tableau");
+    await copierOuPrevenir([entete.join("\t"), ...lignes].join("\n"), "tableau");
   };
 
   return (
@@ -165,6 +211,11 @@ export default function BulletinClient() {
             🏆 Podium à projeter
           </Link>
         </div>
+        {echecCopie && (
+          <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200 print:hidden">
+            ⚠️ La copie n&apos;a pas marché dans ce navigateur. Sélectionnez le texte à la souris, puis Ctrl + C.
+          </p>
+        )}
 
         {!donnees ? (
           <p className="mt-8 text-slate-500">Chargement…</p>
@@ -177,7 +228,7 @@ export default function BulletinClient() {
                   <th className="p-2 text-center">Moyenne coach</th>
                   <th className="p-2 text-center">Séances</th>
                   <th className="p-2 text-center" title="Jours où l'élève a travaillé">Jours</th>
-                  <th className="p-2 text-center" title="Séances du coach selon l'heure (La Réunion)">Matin · Après-midi · Soir · Week-end</th>
+                  <th className="p-2 text-center" title="Séances du coach selon l'heure de cet ordinateur">Matin · Après-midi · Soir · Week-end</th>
                   <th className="p-2">Acquis / à revoir</th>
                   <th className="p-2">Appréciation</th>
                 </tr>
@@ -213,17 +264,30 @@ export default function BulletinClient() {
                       <td className="p-2 min-w-[18rem]">
                         <textarea
                           value={textes[e.code_utilisateur] ?? ""}
-                          onChange={(ev) => setTextes((t) => ({ ...t, [e.code_utilisateur]: ev.target.value }))}
+                          onChange={(ev) => modifier(e.code_utilisateur, ev.target.value)}
                           rows={4}
                           className="w-full rounded-md border border-slate-200 p-2 text-sm print:hidden"
                         />
                         <div className="hidden print:block">{textes[e.code_utilisateur]}</div>
                         <div className="mt-1 flex items-center justify-between text-xs text-slate-500 print:hidden">
-                          <span>{(textes[e.code_utilisateur] ?? "").length} caractères</span>
+                          <span>
+                            {(textes[e.code_utilisateur] ?? "").length} caractères
+                            {textes[e.code_utilisateur] !== proposes[e.code_utilisateur] && (
+                              <>
+                                {" · "}
+                                <span className="font-semibold text-emerald-700">modifiée, gardée</span>
+                                {" · "}
+                                <button
+                                  onClick={() => modifier(e.code_utilisateur, proposes[e.code_utilisateur] ?? "")}
+                                  className="underline hover:text-slate-800"
+                                >
+                                  ↺ texte proposé
+                                </button>
+                              </>
+                            )}
+                          </span>
                           <button
-                            onClick={async () => {
-                              if (await copier(textes[e.code_utilisateur] ?? "")) signaler(e.code_utilisateur);
-                            }}
+                            onClick={() => copierOuPrevenir(uneLigne(textes[e.code_utilisateur] ?? ""), e.code_utilisateur)}
                             className="rounded-md bg-indigo-50 px-2 py-1 font-bold text-indigo-800 hover:bg-indigo-100"
                           >
                             {copie === e.code_utilisateur ? "✅ Copié" : "📋 Copier"}
@@ -240,9 +304,9 @@ export default function BulletinClient() {
 
         <p className="mt-4 text-xs text-slate-500">
           Moyenne = bonnes réponses ÷ questions × 20, sur les séances du coach et des fiches d’exercices (une séance pèse son nombre de questions ; ne comptent pas : les séances « entraînement » choisies par l’élève, ni celles faites dans une autre classe que la sienne, comme un 6e qui essaie la 4e). Acquis : 80 % de justes ou plus, sur 3 réponses au
-          moins ; à revoir : moins de 50 %. Matin 6 h-12 h, après-midi 12 h-18 h, soir après 18 h, heure de La Réunion.
-          Seuls les élèves connectés avec leur code laissent une trace. Les appréciations modifiées ne sont pas
-          enregistrées : copiez-les dans Pronote avant de quitter la page.
+          moins ; à revoir : moins de 50 %. Matin 6 h-12 h, après-midi 12 h-18 h, soir après 18 h, à l&apos;heure de cet ordinateur.
+          Seuls les élèves connectés avec leur code laissent une trace. Les appréciations modifiées sont gardées
+          sur cet ordinateur (dans ce navigateur) ; copiez-les dans Pronote pour les avoir ailleurs.
         </p>
       </div>
     </main>
