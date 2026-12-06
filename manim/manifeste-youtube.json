@@ -151904,6 +151904,128 @@
         "nature-ecologie"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "terminale-primitive-calculer",
+      "notionId": "primitive_integrale",
+      "microId": "primitive_calculer",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.mp4",
+      "miniature": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.png",
+      "titre": "Comment remonter d'une vitesse à une hauteur ? — Trouver une primitive · Tle spé",
+      "accroche": "Malik est grutier. Sa grue lève une charge pendant 10 secondes, et l'ordinateur de bord lui donne la vitesse de levage : v(t) = 0,6t − 0,06t². Malik, lui, veut la hauteur de la charge.\n\nDans cette vidéo :\n• trouver une primitive, c'est dériver à l'envers\n• la règle des puissances : l'exposant augmente de 1, et on divise par le nouvel exposant\n• terme à terme : H(t) = 0,3t² − 0,02t³, et on vérifie toujours en dérivant\n• les primitives diffèrent d'une constante : une condition de départ fixe la bonne (h(0) = 2)\n• trois primitives à connaître : exp(x), exp(ax) ÷ a, et ln(x) pour 1/x sur ]0 ; +∞[\n• x ln(x) − x est une primitive de ln(x) : on le vérifie en dérivant\n\n⏸ 3 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/primitive-integrale\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=primitive_calculer&display=simple\n• le simulateur « L'intégrale dans ta main » : https://www.eleveai.fr/simulateur-integrale\n\n📈 Épisode 2 sur 6 de la série Primitives et intégrales d'EleveAI (terminale, spécialité maths), dans le fil « Les maths des métiers ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Une grue et une charge : Malik, grutier"
+        ],
+        [
+          "00:35",
+          "De la vitesse à la hauteur"
+        ],
+        [
+          "00:48",
+          "Lire le tableau des dérivées à l'envers"
+        ],
+        [
+          "01:12",
+          "Question 1"
+        ],
+        [
+          "01:45",
+          "Terme à terme"
+        ],
+        [
+          "02:14",
+          "Attention à la constante"
+        ],
+        [
+          "02:43",
+          "Question 2"
+        ],
+        [
+          "03:23",
+          "Trois primitives à connaître"
+        ],
+        [
+          "03:47",
+          "Une primitive du logarithme ?"
+        ],
+        [
+          "04:11",
+          "Question 3"
+        ],
+        [
+          "04:44",
+          "La hauteur de la charge : 12 m"
+        ],
+        [
+          "05:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "trouver une primitive",
+        "tableau des primitives",
+        "constante d'intégration",
+        "condition initiale",
+        "grue",
+        "grutier",
+        "vitesse",
+        "primitive",
+        "intégrale",
+        "calcul intégral",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "les maths des métiers",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:12",
+          "question": "Une primitive de x³ est…",
+          "choix": [
+            "3x²",
+            "x⁴ ÷ 4",
+            "x⁴"
+          ],
+          "reponse": 1,
+          "explication": "L'exposant passe de 3 à 4, et on divise par 4. A, c'est la dérivée ; C oublie de diviser."
+        },
+        {
+          "t": "02:43",
+          "question": "f(x) = 2x. Quelle est la primitive F telle que F(1) = 5 ?",
+          "choix": [
+            "x² + 4",
+            "x² + 5",
+            "2x + 3"
+          ],
+          "reponse": 0,
+          "explication": "Les primitives sont x² + k. En 1 : 1 + k = 5, donc k = 4. C vaut bien 5 en 1, mais sa dérivée est 2, pas 2x."
+        },
+        {
+          "t": "04:11",
+          "question": "Une primitive de exp(2x) est…",
+          "choix": [
+            "2 exp(2x)",
+            "exp(2x)",
+            "exp(2x) ÷ 2"
+          ],
+          "reponse": 2,
+          "explication": "Quand on dérive exp(2x), un 2 sort devant. Pour le compenser, on divise par 2."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
     }
   ]
 }

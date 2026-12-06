@@ -24423,5 +24423,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "terminale-primitive-calculer": {
+  "fichier": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.mp4",
+  "poster": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.png",
+  "vignette": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.vignette.webp",
+  "titre": "Comment remonter d'une vitesse à une hauteur ? — Trouver une primitive · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=primitive_calculer&display=simple"
  }
 }
