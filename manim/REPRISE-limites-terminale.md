@@ -2754,3 +2754,111 @@ les **17,89:1** / **6,57:1** des graduations posées sur la bande contournée.
   reviendront** — le calcul a écarté le risque de fusion, pas la question du goût.
 - 🗄️ `s1-hd.mp4` : antérieur à son socle, donc périmé comme **source**. ⭐ Il reste la
   preuve que la chaîne HD rend juste.
+
+
+# § 25 — CE QUE SEULE LA PRODUCTRICE AVAIT, 06/12/2026
+
+⛔ Écrit en AJOUT pendant que le chef d'orchestre écrivait son § 24 : un `open('a')`
+n'écrase rien, une réécriture complète du fichier aurait fait disparaître l'un des deux.
+⭐ Ne contient QUE ce qui manquait aux §§ 15 à 24, vérifié par recherche avant d'écrire.
+
+## 25.1 `page_finale` — LES SIX FACTEURS, ET L'INSTRUMENT QUI A DÉCIDÉ DU GESTE
+
+Le récapitulatif est l'écran qui compte le plus — c'est le message à emporter — et les
+SIX le rendaient réduit. Mesure avant / après (`f = 10,4 / pire`, lu dans les journaux) :
+
+| épisode | avant | après |
+|---|---|---|
+| e1 `lim_reference`  | 0,756 | **1,000** |
+| e2 `lim_operations` | 0,746 | **0,940** |
+| e3 `lim_infini`     | 0,729 | **0,845** |
+| e4 `lim_point`      | 0,703 | **0,850** |
+| e5 `lim_asymptote`  | 0,706 | **1,000** |
+| e6 `lim_defi`       | 0,710 | **1,000** |
+
+⭐ **17 points coupés en deux lignes, aucun mot retiré**, aux frontières de sens. Le socle
+accepte déjà une paire de lignes (`_point` lit un tuple) : `page_finale` n'a pas bougé.
+
+⭐⭐ L'OUTIL : `manim/poste2/mesurer-page-finale-limites.py`. Il lit les six appels à
+l'`ast` et mesure la **largeur rendue** des 30 points — jamais leur nombre de caractères,
+parce que le socle porte lui-même la trace de la faute inverse (« j'ai comparé des
+longueurs de chaînes là où il fallait comparer des LARGEURS RENDUES »).
+⭐ **Son étalon est dans le script** : ses six `f` doivent tomber sur ceux des journaux.
+Ils y tombent au millième. ⛔ S'ils n'y tombaient pas, ses autres chiffres ne vaudraient
+rien — un instrument dit d'abord s'il mesure la même chose que la scène.
+
+Les largeurs mesurées : **23 des 30 points dépassaient 10,4**, le pire étant
+`e4 #4` à **14,802** (le cadre Manim fait 14,222 de large : ce point était plus large
+que l'écran). e5 #1 14,725 · e6 #2 14,648 · e3 #4 14,267.
+
+## 25.2 ⛔⛔ ET `page_finale` NE REGARDE QUE LA LARGEUR — AUCUN GARDE DE HAUTEUR
+
+`bloc.arrange(DOWN, ...).move_to(P(-0.35, -0.2))`, sans `_dans_cadre`, sans `BAS`.
+**Replier échange de la largeur contre de la hauteur, et rien ne l'aurait dit** : un bloc
+trop haut serait sorti du cadre en silence, exactement comme un SVG coupe ce qui dépasse.
+
+Donc le budget vertical a été mesuré AVANT de couper, et non supposé :
+- le titre (`fs 44`, `to_edge(UP, buff=0.55)`) descend à **2,869** ;
+- Ti Margo (`scale 0.6`, coin bas-droit) occupe **x ∈ [+5,317 ; +6,661]** et
+  **y ∈ [−3,550 ; −1,870]** — son HAUT est à −1,870, pas à −2,35 comme je l'avais estimé
+  à l'œil sur une image ;
+- bloc centré à y = −0,2 → hauteur maximale **6,14** avant de toucher le titre.
+
+Les six blocs finaux mesurent entre 4,04 et 5,06, donc hauts de 2,08 à 2,33 : plus de
+0,5 sous le titre. ⭐ Et leurs dernières lignes n'atteignent pas +5,317, donc aucune ne
+touche la mascotte — vérifié ligne par ligne, puis relu à l'image sur les six.
+
+⚠️ MA PREMIÈRE CONCLUSION ÉTAIT FAUSSE, et la mesure l'a renversée : j'avais calculé de
+tête que replier ferait déborder, parce que j'estimais les hauteurs courantes en pixels
+sur une capture (2,94 u lues comme ~215 px au lieu de 176). **Une hauteur se demande à
+l'objet, pas à une image.**
+
+## 25.3 ⛔⛔ POURQUOI LES ÉNONCÉS D'`e4` NE POUVAIENT PAS S'ÉLARGIR — `bande_milieu`
+
+Le remède de la maison pour une question trop étroite est écrit dans le socle :
+« `largeur=6.0, xl=0.6` offre 4,10 ». `e4` est le seul des quatre à ne pas l'utiliser, et
+ce n'est pas un oubli : **`bande_milieu()` fait `xm = min(cartes.left) − 0.25`**. La
+colonne du milieu des écrans de RÉPONSE est donc bornée par le bord gauche des cartes.
+Élargir la question de 4,1 à 6,0 et la ramener de 2,2 à 0,6 ferait passer cette colonne
+de **4,26 à 2,70, soit −37 %** : on ne supprimerait pas le rapetisse, on le déplacerait
+de la question vers la correction — et la correction d'`e4 04b` porte déjà deux notes de
+deux lignes.
+
+⭐ Et baisser la police ne donne rien, c'est arithmétique : à `fs_enonce` 28 au lieu de
+32, le texte rapetisserait à 0,834 et rendrait **23,35** contre **23,36** aujourd'hui.
+« C'est la réduction qui décide, pas la police » — le socle le dit, le calcul le confirme.
+
+⛔ C'est ce qui rendait la **troisième ligne** (§ 24) nécessaire, et c'est pour ça que son
+succès compte : les deux alarmes n'ont pas baissé, elles ont **disparu**.
+
+## 25.4 CE QUE LES TROIS SONDES ONT MONTRÉ SUR `e1` ET `e3`
+
+`manim/poste2/sonde-couloirs-1080p.py` porte TROIS classes, et pas une seule pour les
+trois : les bandes n'ont pas la même hauteur — **26 px chez `e5`, ~105 px chez `e1` et
+`e3`** en 1080p — et c'est justement la hauteur qui pouvait séparer leurs verdicts. ⛔ Une
+sonde par géométrie, jamais une pour toutes.
+
+Regardées à 1:1, après le contour : les trois rendent un **rectangle**, pas trois traits.
+La crainte des « trois parallèles ambre » ne se vérifie sur aucune des trois.
+
+⚠️ Sur `e1` et `e3`, la limite est y = 0 : la bande recouvre donc l'axe des abscisses et
+ses graduations, ce qui était invisible à 1,17:1 et ne l'est plus. Mesuré plutôt que jugé :
+**blanc 17,89:1 · violet du marcheur 6,57:1**, posés sur la bande — très au-dessus du
+plancher de 4,5:1. ⭐ Le contour n'a pas créé ça, il l'a montré.
+
+## 25.5 LES OUTILS DU LOT B, PAR CHEMIN — pour qu'ils ne meurent pas avec la session
+
+- `manim/poste2/marques-limites-refaire.py` — refait les marques des SEULS clips écrits
+  explicitement dans sa liste. ⛔ Il est né d'un détecteur de changement qui mentait :
+  celui-ci inférait « le texte a changé » d'une marque au-delà du texte, ce qui ne détecte
+  qu'un raccourcissement — il a raté les six clips RALLONGÉS et `07b` (« 50 » → « 70 »,
+  même longueur). ⭐ Il REFUSE tout clip dont la dernière marque tombe avant 0,70 du WAV.
+- `manim/poste2/mesure-entete-margo-short.py` — construit les objets réels du socle court
+  avec les six vrais titres et imprime leurs cotes.
+- `manim/poste2/mesure-larg-e6.py` — les largeurs naturelles des textes suspects d'`e6`
+  contre leurs cotes.
+- Les deux gardes muets posés dans `lim_ecrans_short.py` : `_mord_margo()` (seuil franc +
+  une ligne de frôlement en minuscules, `ECART_MARGO = 0.12`) et le contrôle badge/titre
+  (`ECART_BADGE = 0.08`). ⭐ Ils CRIENT, ils ne déplacent rien — et dès la première passe
+  complète ils ont sorti **trois défauts francs que rien ne voyait**, tous sur `s3` et
+  `s5`, c'est-à-dire exactement les deux seuls titres à deux lignes.
