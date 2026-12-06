@@ -132,7 +132,7 @@ FILMS['triangle-rectangle']=function(outils){
       /* trois voiles GRANDES : A haute et pointue, B large au coin très ouvert (penchée), C le triangle rectangle penché */
       const PA=[[52,42],[-48,322],[152,322]], PB=[[198,282],[492,187],[296,141]], PC=triRectPtsFA(150,615,300,215,20);
       voileFa2PE(c,PA); voileFa2PE(c,PB); voileFa2PE(c,PC,{lueurSommets:{0:enR&&T>=tColle1r?1:0}});
-      lettreFa2PE(c,'A',52,367,{ok:0}); lettreFa2PE(c,'B',346,305,{ok:0}); lettreFa2PE(c,'C',305,685,{ok:enR&&T>=tC1r?1:0});
+      lettreFa2PE(c,'A',52,367,{ok:0}); lettreFa2PE(c,'B',346,305,{ok:0}); lettreFa2PE(c,'C',305,636,{ok:enR&&T>=tC1r?1:0});
       if(enR&&T>=tEq1r-.2) equerreFA(c,PC[0][0],PC[0][1],{a:20,sens:1,L1:200,L2:150,z:zoom(T,tEq1r-.2,.45),lueurCoin:T>=tColle1r?1:0});
       if(enR&&T>=tColle1r) marqueFA(c,60,590,true,{s:56,u:entreE(T,tColle1r,tColle1r+.5)});
       if(enR&&T>=tA1r) marqueFA(c,52,237,false,{s:50,u:entreE(T,tA1r,tA1r+.4)});
