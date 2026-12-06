@@ -2378,3 +2378,92 @@ et c'est le lot E qui a été fait.
 Re-donné seul, avec sa file explicite : (1) la troisième ligne de `Q07` ·
 (2) le zoom en y d'`e5 02-idee` · (3) CAUSE D · (4) `page_finale` sur les six appelants
 — dont le pire est `e4` à **0,70**, devant `e1` 0,76, `e2` 0,75, `e3` 0,73.
+
+---
+
+# 21. ⭐⭐⭐ LE COULOIR D'`e5` : UN GESTE NE SE TRANSPORTE PAS, IL SE RE-VÉRIFIE (06/12, 16 h)
+
+## 21.1 LE DÉFAUT, ET L'ORDRE DU CHEF QUI ÉTAIT FAUX
+
+`e5 02-idee` est **l'épisode dont le couloir EST le geste**, et son couloir ne se voit
+pas : bande ±3 sur `yr = (−12 ; 118)`, span 130, `h = 4.0` → **0,1846 u = 11,1 px en
+480p**. À l'image, on ne voit que la ligne pointillée de y = 100, et « dès 9 min : elle
+n'en sort plus » renvoie à ce que personne ne voit.
+
+⛔ **L'ordre du chef — `yr = 80 → 110` — était faux, et la productrice l'a arrêté sur
+une mesure, pas sur un doute.** C(t) = 100 − 80·e^(−0,4t), le marcheur fait
+[2 · 5 · 8 · 11], et **C(2) = 64,054** : une fenêtre qui commence à 80 met le premier pas
+hors cadre, alors que la voix dit « à 2 minutes, la charge vaut 64 % » et que la colonne
+de droite l'écrit. La courbe n'entrerait dans la fenêtre qu'à **t = 3,466**. On
+montrerait un marcheur qui apparaît en l'air à la deuxième étape.
+
+## 21.2 ⛔⛔ ET LE LEVIER DE `e1` / `e3` EST INTERDIT ICI : LA VOIX ÉNONCE LA TOLÉRANCE
+
+Le chef allait ordonner une option (d) — garder la fenêtre et **élargir la tolérance**,
+le geste qui avait réglé `e1` et `e3`. Sur le papier elle gagnait :
+
+| ε | bande 480p | bande 1080p | entrée | marge à `depuis` = 9 |
+|---|---|---|---|---|
+| **±3** (actuel) | 11,1 px | 24,9 px | t = 8,209 | 0,814 |
+| ±5 | 18,5 px | 41,5 px | t = 6,931 | 2,814 |
+| ±8 | 29,5 px | **66,5 px** | t = 5,756 | 5,814 |
+
+⛔ **Voix d'`e5 02-idee`** : « je trace une bande ambre autour de la hauteur 100, **large
+de 3 % au-dessus et de 3 % en dessous** » — deux « 3 % » dans le fichier.
+**La tolérance est ÉNONCÉE, donc verrouillée.** (d) est morte.
+
+> ⭐⭐ **Le même levier est légal sur un épisode et interdit sur un autre, et seule la
+> voix dit lequel.** Sur `e1` et `e3`, aucune voix ne nommait la tolérance — vérifié
+> avant le geste, et c'est ce qui le rendait bon. Ici elle la nomme.
+
+⚠️ **Et les deux fautes de la journée ont la même forme.** Le matin : un geste réussi
+**quatre** fois (couper en plus de lignes) n'avait pas été essayé la cinquième. L'après-
+midi : un geste réussi **deux** fois allait être transporté là où il est interdit.
+
+> ⭐⭐⭐ **Un geste ne se transporte pas, il se re-vérifie.** Ni « ça a marché avant »
+> ni « ça n'a pas marché avant » ne décide : la vérification se refait sur place.
+
+## 21.3 ⭐⭐⭐ ET LA MESURE DÉCISIVE AVAIT ÉTÉ PRISE SUR UN BROUILLON
+
+« À l'image, la bande n'est pas visible du tout » — à **11 px, en 480p**. La vidéo sort
+en **1080p**, où la bande fait **24,9 px**, plus du double. ⛔ On ne restructure pas une
+figure, et on ne perd surtout pas un axe, sur la foi d'un format qui n'est pas celui de
+la livraison.
+
+**Et ça vaut pour toute la relecture du 06/12, avec une ligne de partage nette :**
+
+| ce qui dépend de… | invariance | conséquence |
+|---|---|---|
+| la **GÉOMÉTRIE** — étiquette traversée, recouvrement, couloir vide, bande vide | invariant d'échelle | ⭐ **tout ce qu'on a trouvé aujourd'hui tient** |
+| la **TAILLE** — un texte, un trait, une bande, un écart | dépend du format, et **480p est le cas pessimiste** | nos corrections de taille sont sûres (on a sur-corrigé) mais ⛔ **une décision de restructuration fondée sur la taille se prend au format de livraison** |
+
+## 21.4 L'ORDRE RETENU, ET IL COMMENCE PAR UNE SONDE
+
+1. **G2a — la sonde.** Rendre `e5 02-idee` **seul, en 1080p**, dans un `media_dir`
+   dédié (comme la sonde `MathTex` du matin) : une scène jetable qui n'appelle que cet
+   écran, hors du périmètre HD. Puis **regarder la bande en taille réelle**.
+2. **G2b — si elle ne se lit pas à 1080p.** Le levier d'épisode existe :
+   `g_couloir(self, G, L, demi, color=ORANGE_RETENUE, depuis=None)` **expose `C.bande`**
+   (`lim_ecrans.py:1315` et `:1323`). Donc l'opacité ou un contour se posent **sur le
+   seul appel de `lim_asymptote.py:333`** — fenêtre intacte, axe intact, `demi = 3.0`
+   intact donc **la voix reste vraie**, et ⛔ aucun des cinq autres couloirs touché.
+   Puis re-sonder en 1080p.
+3. ⛔ **`yr = (55 ; 108)` est mis EN DERNIER, pas écarté.** Il garde ε = 3 et les quatre
+   valeurs dites (bande 27,2 / 61,1 px), mais **y = 0 sort de la fenêtre : plus d'axe
+   des abscisses**, et le repère devient un axe des ordonnées gradué 60-80-100. Ça
+   change le caractère de la figure dans une série où « le mur du zéro » d'`e4` joue sur
+   l'axe. ⏳ Si la sonde et G2b échouent, **c'est Frédéric qui tranche.**
+4. ⛔ **Un contour DANS `g_couloir` reste fermé** : il touche les six couloirs, donc
+   c'est une décision de rendu pour la série. ⭐ Le même contour **sur un seul appel**
+   est un geste d'épisode — **toute la différence est là**, et c'est pourquoi G2b passe.
+
+## 21.5 CE QUI TOMBE, ET CE QUI ATTEND
+
+- ✅ **`CAUSE D` était déjà faite au lot B**, vérifié par le chef : `LARG = 3.90`
+  (`lim_ecrans_short.py:108`, présent une fois et identique dans `der_ecrans_short.py`
+  et `ln_ecrans_short.py`), `Y_TITRE, Y_BADGE = 3.50, 2.86` ligne 131,
+  `ECART_BADGE = 0.08` ligne 135. Le geste G3 tombe.
+- ⏳ `page_finale` sur les six appelants : les six rendaient à 16 h.
+- ⏳ La troisième ligne de `Q07` attend la sortie du `-ql` d'`e4`. ⭐ **On ne modifie pas
+  une source dont le rendu est en vol** — on mesurerait un état que la vidéo ne porte
+  pas. Même règle que « le journal date la mesure ».
