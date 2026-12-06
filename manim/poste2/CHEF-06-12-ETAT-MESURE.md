@@ -478,3 +478,87 @@ dit pas davantage ce qui est sur le disque qu'un code 0.
 `lim_operations_short.py`. **La voix porte les reperes de l'animation.** C'est son commit
 `77031763e`, et ce fait-la tient. ⛔ Mais il se dit avec son vrai cout — *un re-rendu par
 video* — et non « le rendu meurt », qui ferait croire a un mur.
+
+---
+
+## 13. ⭐⭐⭐ « LA VIDÉO » — LA RÉPONSE EST TOMBÉE, ET ELLE TUE LE PÉRIMÈTRE
+
+Question posée par moi, en un mot. Réponse de Frédéric, en un mot : **« La vidéo »**.
+
+Le détail chiffré est au § 15 de `manim/REPRISE-limites-terminale.md`. Ici, ce que ça
+m'apprend sur la façon dont la faute a tenu cinq jours.
+
+### 13.1 ⛔⛔ DEUX MESURES D'ACCORD NE FONT PAS UNE VÉRIFICATION
+
+La série avait **deux** instruments qui regardaient la durée des shorts : le plafond du
+§ 12.2 et le garde de fin. Ils étaient d'accord au centième. Et ils se trompaient tous
+les deux de la même façon, parce qu'ils mesuraient **la même chose** — la somme des
+clips de voix. L'accord entre eux ne prouvait rien du tout.
+
+⭐⭐ **Ce qui a levé la faute n'est pas un troisième compte, c'est un `ffprobe` sur le
+fichier livré.** L'objet, pas son devis. Il n'y avait pas besoin d'un instrument de
+plus : il fallait mesurer **la chose qu'un élève regarde**.
+
+### 13.2 ⭐⭐ UNE ÉTIQUETTE FAUSSE SUR UN CHIFFRE JUSTE VOYAGE PLUS LOIN QU'UN CHIFFRE FAUX
+
+La même mesure était fausse de deux façons différentes, dans deux fichiers, et les deux
+ne se corrigent pas pareil :
+
+- **`REPRISE-limites-terminale.md` § 12.2** écrit « leurs **voix** font 118,8 · … ».
+  Étiquette juste, chiffre juste. ⛔ **C'est l'OPÉRATION qui était fausse** : comparer
+  une somme de parole à un plafond qui porte sur une vidéo. Rien à réécrire dans la
+  phrase ; il manquait une mesure que personne n'avait prise.
+- **`PASSATION-CHEF-06-12.md`** écrit « **Durees mesurees** : infini 118,8 · … ».
+  ⛔ L'étiquette est fausse. Et c'est cette phrase-là que j'ai lue en arrivant, et
+  recopiée dans mon périmètre : **on ne vérifie pas une « durée mesurée »**, on la
+  croit. Un chiffre faux finit par choquer quelqu'un ; un chiffre juste mal nommé, non.
+
+Les deux portent maintenant un bandeau qui dit **laquelle** des deux fautes c'est.
+
+### 13.3 ⚠️ ET LA FAUTE QUI RESTE À MON NOM : MON PROPRE ORDRE A COÛTÉ 3 SECONDES
+
+Avant le renvoi que j'ai fait ajouter (règle 6/6), les vidéos de `s1` et `s2` faisaient
+**115,7 et 116,4 s** — sous le plafond, et c'étaient **les deux seuls ✅ de la série**.
+Mon geste les a mises dessus, de 0,93 et 1,29 s.
+
+⭐ **Un ordre du chef se mesure comme un correctif de production.** J'ai ordonné un
+ajout de parole sur l'objet dont la seconde est précisément la contrainte, sans
+demander ce qu'il coûtait en secondes. ⛔ Le renvoi ne se supprime pas pour autant : la
+règle 6/6 est une décision et c'est l'entonnoir. Il se raccourcit, la coupe se prend
+dans les redondances.
+
+### 13.4 ⚠️ ET UNE FAUTE D'ÉTIQUETTE DE PLUS, DANS L'ORDRE QUE JE VENAIS D'ENVOYER
+
+J'ai écrit « s5 défi · s6 asymptote » dans l'ordre. Mesuré ensuite sur trois registres
+qui concordent (`controler-hd-limites.py:90-91`, `fraicheur-limites.py`,
+`chef-fraicheur-planches-limites.py:34-35`) : **s5 = asymptote, s6 = défi**.
+
+Cause, et elle n'est pas l'inattention : **j'avais mesuré `s1` et `s2` sur le chemin de
+leur rendu**, où le nom du dossier portait la notion — puis j'ai **prolongé** la
+numérotation depuis un souvenir. ⛔⛔ **Deux étiquettes mesurées n'autorisent pas les
+quatre suivantes.** Corrigé auprès de la productrice dans la minute ; les deux shorts
+concernés sont gelés, donc aucun geste ne partait sur le mauvais fichier.
+
+### 13.5 ⭐ UN COMPTE DE CARACTÈRES PRÉDIT UNE COUPE, IL NE LA MESURE PAS
+
+Débit mesuré clip par clip sur `s1` : **10,80 à 14,30 car/s, moyenne 13,1** — 30 %
+d'écart d'un clip à l'autre, par la ponctuation et les pauses. ⛔ Une coupe se valide
+en deux portes : somme des `.wav` ≤ 106,15 s **et** vidéo ≤ 118,0 s à l'`ffprobe`.
+
+### 13.6 L'ÉTAT AU MOMENT OÙ J'ÉCRIS
+
+| quoi | valeur |
+|---|---|
+| production | ⭐ **relancée** : lots C, D, E, puis `e5`, CAUSE D, `page_finale`, puis les coupes de `s1`/`s2` |
+| périmètre HD | **6 paysages** (⛔ plus 8 vidéos) |
+| HD lancés | **0** — ⛔ aucun sans mon mot |
+| shorts livrables | **0 sur 6** en l'état |
+| `s3` | ⏳ réécriture de 15,0 s — revient à Frédéric, ⛔ pas à la production |
+| `s4` `s5` `s6` | ⛔ gelés : 31,6 · 56,7 · 33,4 s hors d'atteinte |
+| alarmes | 40 dont 12 sous 0,75 · `COULOIR-VIDE` 5 · `BAS` 1 · `RECOUVREMENT` 2 |
+| les 3 francs neufs | sur `s3` et `s5`, **hors périmètre : ils ne bloquent plus rien** |
+| pousse | ⛔ **rien** — `main` intact, aucun push sans la parole de Frédéric |
+
+⏳ **Ce qui attend encore Frédéric, une question à la fois** : la réécriture de `s3` ;
+les 46 vidéos servies à la fin périmée (⭐ coût réel = un re-rendu par vidéo, pas un
+mur) ; le périmètre du corail `#FF6B6B`.

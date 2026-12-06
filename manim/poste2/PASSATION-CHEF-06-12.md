@@ -61,8 +61,21 @@ Tout est ecrit, rien n'est fait. Le detail geste par geste est dans
 12. **Les 8 HD** (~1 h 10 de machine) : 6 paysages x 15 ecrans + 2 shorts x 6 = **102 ecrans**
 13. **`s3` en neuvieme**, apres coupe de ~5,3 s (et non 0,8 : le renvoi ajoute compte)
 
-⛔ Perimetre = **8 HD, pas 12**. Les 4 autres shorts sont GELES : leur voix depasse 118 s.
-Durees mesurees : infini 118,8 · point 139,6 · defi 141,4 · asymptote 164,7 · reference 105,8 ✅ · operations 106,5 ✅.
+⛔⛔ **LES POINTS 12 ET 13 CI-DESSUS, ET LES DEUX LIGNES CI-DESSOUS, SONT FAUX —
+CORRIGES LE 06/12 APRES LA PAROLE DE FREDERIC.**
+« 1 min 58 » porte sur la **VIDEO** (il l'a dit, en un mot, au chef). Or une video fait
+**la somme de ses clips de voix + 9,85 s** (±0,04 sur six mesures). Donc :
+- ⛔ les **SIX** shorts depassent, pas quatre ; **131 s a couper**, pas 105,4 ;
+- ⛔ le perimetre HD est de **6 paysages**, pas 8 videos ;
+- ⛔ `s3` ne demande plus 5,3 s mais **15,0 s**, soit 12 % du texte parle : c'est une
+  reecriture, elle revient a Frederic ;
+- ⛔ et les six chiffres ci-dessous ne sont PAS des « durees mesurees » : ce sont des
+  **sommes de clips de voix**, et d'avant le renvoi. ⭐⭐ **Une etiquette fausse sur un
+  chiffre juste voyage plus loin qu'un chiffre faux** : personne ne verifie une duree.
+⭐ Etat vivant : `CHEF-06-12-ETAT-MESURE.md` § 13, et `REPRISE-limites-terminale.md` § 15.
+
+~~⛔ Perimetre = **8 HD, pas 12**. Les 4 autres shorts sont GELES : leur voix depasse 118 s.~~
+Sommes des clips de **VOIX** (⛔ pas des durees), relevees avant le renvoi : infini 118,8 · point 139,6 · defi 141,4 · asymptote 164,7 · reference 105,8 · operations 106,5.
 
 ---
 

@@ -1096,6 +1096,11 @@ total **un plantage ressemble exactement à une correction**.
 
 ## 12.2 ⛔ LE PÉRIMÈTRE EST DE 8 HD, PAS 12
 
+⛔⛔ **PÉRIMÉ LE 06/12 — LE PLAFOND PORTE SUR LA VIDÉO, Frédéric l'a dit.** Les six chiffres
+ci-dessous sont des **sommes de voix**, justes et justement étiquetées : c'est l'OPÉRATION qui
+était fausse, on les comparait à un plafond de vidéo. **Les SIX shorts dépassent, pas quatre**,
+et le périmètre HD est de **6 paysages**. ⭐ État vivant : **§ 15**.
+
 **6 paysages + les 2 shorts sous le plafond** (`s1` 105,8 s · `s2` 106,5 s).
 ⛔ **`s3`, `s4`, `s5`, `s6` sont GELÉS** : leurs voix font 118,8 · 139,6 · 164,7 ·
 141,4 s, au-dessus du plafond de **1 min 58 (118 s)** que Frédéric veut. ⛔ ~~105,4 s à
@@ -1788,6 +1793,8 @@ Celle de `s1` (0,72) est l'énoncé de `02-question`, et la mesure dit de la lai
 
 ## 14.10 ⏳ CE QUI ATTEND, ET POURQUOI
 
+1. ✅ **RÉPONDU LE 06/12 : « La vidéo »** — voir **§ 15**. ⛔ Les six shorts dépassent,
+   le périmètre HD est de 6 paysages, et `s3` devient une réécriture de 15 s.
 1. ⛔⛔ **« 1 min 58 », c'est la vidéo ou la voix ?** Porté au chef le 06/12. La réponse
    change le périmètre (4 shorts → 6) et le volume de coupe (89 s → 131 s). ⛔ **Aucun
    HD n'est lancé tant qu'elle n'est pas tombée.**
@@ -1798,3 +1805,107 @@ Celle de `s1` (0,72) est l'énoncé de `02-question`, et la mesure dit de la lai
    de `page_finale(commun)`.
 5. ⚠️ **Le coût caché des 46 déjà servies** : changer leur fin cassera leurs ancres de
    voix, comme elle a cassé les nôtres (§ 14.4).
+
+---
+
+# 15. ⭐⭐⭐ LA RÉPONSE DE FRÉDÉRIC : « LA VIDÉO ». CE QUE LE PLAFOND DEVIENT (06/12, chef)
+
+## 15.1 LA PAROLE, REÇUE EN PREMIÈRE MAIN
+
+Question posée par le chef, en un mot, le 06/12 :
+
+> « Ton "1 min 58" pour un short, c'est la durée de la vidéo ou celle de la voix ? »
+
+Réponse de Frédéric, en un mot :
+
+> **« La vidéo »**
+
+⭐⭐ **L'étalon du § 14.6 n'est plus une hypothèse, c'est la règle de la série :**
+`durée de la vidéo = somme des clips de voix + 9,85 s` (±0,04 s sur six mesures).
+Donc **le plafond équivalent sur la voix est de 108,15 s**, et non de 118.
+
+## 15.2 ⛔⛔ LE « PÉRIMÈTRE = 8 HD » DU § 12.2 EST MORT
+
+Recompté sur les voix d'aujourd'hui (⚠️ post-renvoi : celles du § 12.2 sont d'avant) :
+
+| short | voix | vidéo | écart au plafond | à couper, marge 2 s comprise |
+|---|---|---|---|---|
+| `s1` reference | 109,08 | **118,93** | ⛔ +0,93 | **−2,9 s** |
+| `s2` operations | 109,44 | **119,29** | ⛔ +1,29 | **−3,3 s** |
+| `s3` infini | 121,18 | 131,03 | ⛔ +13,03 | −15,0 s |
+| `s4` point | 137,75 | 147,60 | ⛔ +29,60 | −31,6 s |
+| `s5` asymptote | 162,89 | 172,74 | ⛔ +54,74 | −56,7 s |
+| `s6` defi | 139,59 | 149,44 | ⛔ +31,44 | −33,4 s |
+
+⛔ **Les SIX shorts dépassent. Aucun n'est livrable en l'état.**
+⭐ **Nouveau périmètre HD : les 6 paysages.** ⛔ Aucun short en HD avant que sa coupe
+soit mesurée **deux fois** : voix ≤ 106,15 s **et** vidéo ≤ 118,0 s à l'`ffprobe`.
+
+**Et le `s3` « neuvième » n'existe plus comme geste.** Il demandait « 5,3 s » ; sur la
+vidéo c'est **15,0 s, soit 12 % du texte parlé**. Ce n'est plus une coupe, c'est une
+réécriture : ⏳ **elle revient à Frédéric**, elle ne se décide pas en production.
+`s4`, `s5`, `s6` : 31,6 · 33,4 · 56,7 s — hors d'atteinte, panneau, pas de réparation.
+
+## 15.3 ⭐⭐ LA MÊME MESURE ÉTAIT FAUSSE DE DEUX FAÇONS DIFFÉRENTES, DANS DEUX FICHIERS
+
+C'est le point à retenir, parce que les deux fautes ne se corrigent pas pareil.
+
+- **§ 12.2 de cette note dit « leurs voix font 118,8 · 139,6 · … ».** L'étiquette est
+  JUSTE, le chiffre est JUSTE. ⛔ **C'est l'OPÉRATION qui est fausse** : on a comparé
+  une somme de parole à un plafond qui porte sur une vidéo. Rien à réécrire dans la
+  phrase — il fallait une mesure de plus, celle que personne n'avait prise.
+- **`PASSATION-CHEF-06-12.md` dit « Durees mesurees : infini 118,8 · … ».** Là
+  l'étiquette est FAUSSE : ce ne sont pas des durées, ce sont des sommes de clips.
+  ⛔ Et c'est cette phrase-là que le chef entrant a lue et recopiée dans son périmètre.
+
+⭐⭐ **Un chiffre juste sous une étiquette fausse voyage plus loin qu'un chiffre faux.**
+Personne ne vérifie une « durée mesurée ». Les deux instruments de la série — le
+plafond du § 12.2 et le garde de fin — comptaient tous les deux la voix, donc aucun
+des deux ne pouvait voir l'écart : **deux mesures d'accord entre elles ne font pas une
+vérification, quand elles mesurent la même chose.**
+
+## 15.4 ⚠️ ET LE RENVOI ORDONNÉ PAR LE CHEF EST CE QUI A FAIT BASCULER LES DEUX BONS
+
+Avant le renvoi, les vidéos de `s1` et `s2` faisaient **115,7 et 116,4 s** — sous le
+plafond. C'étaient **les deux seuls shorts marqués ✅** de la série. Le geste du
+point 6 (renvoi vers l'épisode complet, règle 6/6) leur a coûté ~3 s chacun et les a
+mises dessus. ⛔ **Le renvoi ne se supprime pas** : la règle 6/6 est une décision, et
+c'est l'entonnoir vers l'épisode. Il se raccourcit ; la coupe se prend ailleurs.
+
+⭐ **Un ordre du chef se mesure comme un correctif de production.** Celui-là a été
+donné sans qu'on mesure ce qu'il coûtait en secondes, sur l'objet où la seconde est
+précisément la contrainte.
+
+## 15.5 ⭐ UN COMPTE DE CARACTÈRES PRÉDIT UNE COUPE, IL NE LA MESURE PAS
+
+Débit mesuré clip par clip sur `s1` : **de 10,80 à 14,30 car/s, moyenne 13,1** — la
+ponctuation et les pauses font varier le débit de 30 % d'un clip à l'autre.
+
+⛔ Donc on ne valide pas une coupe sur un nombre de caractères retirés. On coupe, on
+re-synthétise, on mesure la somme des `.wav`, on re-rend en `-ql`, **et on mesure la
+vidéo à l'`ffprobe`**. Deux portes, pas une.
+
+## 15.6 L'ORDRE EN COURS (06/12, après la réponse)
+
+Confié à la productrice unique, rapport après **chaque** lot :
+
+1. **Lot C** — `e3` + `e2` · 2. **Lot D** — `e4` · 3. **Lot E** — `e1`
+4. Le **zoom en y d'`e5 02-idee`** (80 → 110, ⛔ sans toucher aux ±3), puis ses 15
+   écrans relus à l'image — `e5` n'est pas libéré avant.
+5. **CAUSE D** dans `lim_ecrans_short.py` (⛔ `LARG = 3.90` est l'étalon de la maison).
+6. **`page_finale(commun)`** — appel COMMUN : remesuré sur **tous** les épisodes où il
+   est appelé, qu'elle relève dans les journaux (⛔ le chef ne les lui énumère pas,
+   il ne les a pas mesurés), et relu **à l'image** : `_rapetisse` imprime sans rien
+   déplacer, un journal propre ne prouverait que la mesure. ⚠️ Le § 14.5 le plaçait
+   « au lot C » ; il est reporté après le lot E pour qu'il se remesure sur des
+   paysages déjà corrigés — **un seul ordre, celui-ci.**
+7. **Les coupes de `s1` et `s2`**, et de ceux-là seulement (§ 15.2, § 15.5).
+8. ⛔ **Aucun HD, pas même un paysage, sans le mot du chef.** Commits par chemin
+   explicite sur `poste2`, ⛔ jamais `git add -A`, ⛔ aucun push.
+9. ⏳ Gardé pour Frédéric, ⛔ pas traité en production : la réécriture de `s3`, le
+   panneau de `s4`/`s5`/`s6`, et les 3 francs neufs — qui tombent tous sur des shorts
+   désormais hors périmètre et **ne bloquent donc plus rien**.
+
+⭐ **Et le constat de la productrice vaut d'être gardé** : le correctif `BORD` du 02/12
+a **fabriqué** les deux `RECOUVREMENT`, sur les deux seuls titres à deux lignes de la
+série. Un correctif juste coûte à une autre mesure.
