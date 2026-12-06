@@ -141,7 +141,7 @@ FILMS['figures']=function(outils){
       if(!enR&&T>=tQuelleQ1) rondNombreE(c,'?',480,110,38,{z:zoom(T,tQuelleQ1,.5),coul:ORANGE});
       if(enR&&T>=tLongs1) etiquetteME(c,'2 longs',150,115,44,{z:zoom(T,tLongs1,.45),coul:BLEU});
       if(enR&&T>=tCourts1) etiquetteME(c,'2 courts',380,115,44,{z:zoom(T,tCourts1,.45),coul:BLEU});
-      if(enR&&T>=tRect1r) etiquetteME(c,'un rectangle',270,620,48,{z:zoom(T,tRect1r,.45),coul:ROSE});
+      if(enR&&T>=tRect1r) etiquetteME(c,'un rectangle',270,600,48,{z:zoom(T,tRect1r,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=cr){ /* le carré et le rectangle côte à côte */
