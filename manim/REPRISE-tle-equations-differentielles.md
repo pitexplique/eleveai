@@ -44,6 +44,23 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 - 05/12 18 h 42 → 18 h 50 : branchement de la suite (**≈ 10 min**) : `manifeste-equadiff.py --suite` (n'écrit QUE les 5 clés de la suite) → manifeste + videos-r2 + feuilles bilan (celles de E2, E3, café manquaient aussi : faites) par clés (29bca8bf8) ; miniatures paysages E1, E4, E5 + vignettes + R2 (9 fichiers, tailles = locales) ; entrée gabarit A du short (913caf0eb). ⏳ Reste, quand les 2 HD refaites sont dans `fait.txt` : copier defi et nénuphar dans `manim/sorties/…`, miniature E6 (`python -X utf8 manim/miniature_equadiff_terminale.py defi`), miniature du short (`python scripts/miniatures-shorts-grille.py nenuphar --planche`), vignettes, R2 (`equadiff-defi/` et le short dans `equadiff-y-prime-ay/`). Coach : `node scripts/brancher-videos-coach.mjs --id terminale-equadiff-reconnaitre,terminale-equadiff-solution-particuliere,terminale-equadiff-condition-initiale,terminale-equadiff-defi,terminale-equadiff-nenuphar-short --ecrire` APRÈS le push de Frédéric.
 - 05/12 19 h 25 → 19 h 27 : HD refaites (defi, nénuphar), corrections VUES en HD (✓ à droite de « jour 29 » ; ligne C sur 2 lignes, taille de B). 19 h 27 → 19 h 32 : copiées dans `sorties`, miniature E6, miniature gabarit A du short (la source PNG = image à 2 s du film, puis `miniatures-shorts-grille.py nenuphar --planche`), vignettes, R2 (`equadiff-defi/` 3 fichiers, short dans `equadiff-y-prime-ay/` avec `--include *nenuphar-short*` pour ne pas renvoyer la miniature E2 régénérée) : tailles = locales. Coach à blanc : 5 à brancher, 0 conflit. ✅ **SÉRIE COMPLÈTE BRANCHÉE EN LOCAL (6 paysages + 2 shorts), pas poussée.** Seul reste : `--ecrire` du coach après le push.
 
+- 06/12 4 h 00 → 4 h 20 : **RELÈVE, contre-vérification du rapport de la veille (≈ 20 min)**. Juste :
+  · git : 29bca8bf8, f92389d62, 913caf0eb, a48b805fa en local, AUCUN dans origin/main (tête 3be1de637) ✅ ;
+  · `fait.txt` : les 5 lignes (18 h 04 → 18 h 19, code 0) + defi et nénuphar refaits (19 h 26, 19 h 27, code 0) ✅ ;
+  · MP4 HD : E1 290,3 s, E4 277,2 s, E5 263,8 s, E6 302,7 s (1920×1080), nénuphar 74,3 s (1080×1920), tous avec son ;
+    copies de `sorties` = derniers rendus (mêmes tailles) ; aucun script modifié après son rendu ✅ ;
+  · 5 planches HD REGARDÉES (arial, 1 image / 10 s, short 1 / 4 s) + 3 images pleines (E1 fin, E4 1 min 57, E5 3 min 58) :
+    ✓ du short à droite de « jour 29 », ligne C de E6 sur deux lignes, fin « eleveai.fr ou sur YouTube @eleveai974 » partout,
+    rien au bord, rien de collé ✅ ;
+  · manifeste : 8 entrées equadiff (plus_tard, chapitres) ; `videos-r2.json` : 8 clés ; grille gabarit A : café + nénuphar ✅ ;
+  · miniatures E1, E4, E5, E6 (ceintures orange, bleue, bleue, noire) et short nénuphar 1080×1920 REGARDÉES ✅ ;
+  · R2 : 15 fichiers de la suite (MP4, PNG, vignette) en 200, Content-Length = taille locale à l'octet ✅ ;
+  · coach à blanc : 0 déjà branchée, 5 à brancher ✅ ; pages `/video/terminale-equadiff-{reconnaitre,defi,nenuphar-short}` en 404
+    (normal : pas poussé), `…-y-prime-ay` en 200.
+  Inexact (sans conséquence) : « feuilles bilan aussi pour E2, E3, café » → les 6 PAYSAGES ont leur bilan (5 vus, 2 questions),
+  les 2 shorts n'en ont pas. Pas une faute : la série exponentielle n'en a pas non plus (25 shorts Tle sur 63 en ont).
+  Rien à corriger. ⏳ Seul reste : push de Frédéric, Vercel, pages en 200, puis coach `--ecrire` (5 vidéos).
+
 ## Erreurs / pièges rencontrés
 
 - Dry run E2, 1re passe : 26 AUDIT-AVANCE, 2 RETARD, 5 BORD. Cause principale : l'extrait passé à
