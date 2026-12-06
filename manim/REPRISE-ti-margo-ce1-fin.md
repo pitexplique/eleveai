@@ -98,3 +98,12 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   `SCRIPTS-ti-margo-ce1-figures-angles.md`, 30 questions : 10 A / 10 B / 10 C, vérifié par script (aucun doublon de choix, aucun trio chiffré rangé).
   Épisodes : 01 figures, 02 triangle-rectangle, 03 decrire, 04 angle-droit, 05 aigu-obtus, 06 code, 07 proprietes, 08 construire,
   09 compas, 10 figure-defi (dossiers R2 `<num>-ce1-<ep>` libres, vérifié). Séries `margo-fa-ce1[-paysage]` libres. YouTube 09/04 → 18/04/2028 réservé (proposé).
+- [x] 06/12 : lot 6, Frédéric : on continue (via le chef). Choix de la mère eb0ebe86e (section en tête du script, à présenter à Frédéric) :
+  1. pas de « rayon », « diamètre » ni [AB] : gardé ; 2. épisode 10 Q2 : piège « la grande dalle est un rectangle, pas un carré » SUPPRIMÉ →
+  devinette directe « 4 côtés égaux et 4 angles droits : quelle dalle ? » (A carré, B rectangle, C triangle rectangle ; toujours A),
+  « un carré est un rectangle spécial » retiré de la paysage ; 3. tapis en mètres (07) : gardé ; 4. short 01 (carré sur la pointe) : gardé.
+  Vérifié 30 questions, 10 A / 10 B / 10 C, 0 erreur. Socle 51555e340 : 20 JSON, 150 WAV (ignorés), instants (2 × 10 épisodes),
+  séries `margo-fa-ce1[-paysage]` (sorties `manim/sorties/margo-fa/<num>-ce1-<ep>/`), dessins communs `films/margo-dessins-ce1-figures.js`
+  (figureFA, rectPtsFA, triRectPtsFA, cercleFA, codeFA, angleFA, equerreFA, compasFA, coteFA, marqueFA ; testés sans navigateur seulement).
+  Outils : `ce1-fin/md2json-fa.py`, `voix-fa.sh`, `durees-wav-fa.json`, `ql-fa.sh`, `consignes-filles-lot6.md` ; avancement `filles-etat-lot6.md`
+  (2 filles proposées : 01-05 et 06-10). R2 prévu `ce1/maths/ti-margo/<num>-ce1-<ep>/`.
