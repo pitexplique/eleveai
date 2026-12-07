@@ -1,0 +1,325 @@
+Manim Community v0.21.0
+
+
+
+ECRAN 01-marcheur t=0.00
+
+[12/01/26 19:32:28] INFO     Animation 0 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             2118183852_125152860_31268183                     
+
+                             63)                                               
+
+PLACE banc marcheur_x « 2,5 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,6 » : essai n° 3/4
+
+MORPHE pas1 debut=0.600 duree=1.500 milieu=1.350
+
+                    INFO     Animation 1 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_1919764112_23443772                     
+
+                             19)                                               
+
+
+Animation 1: MoveAlongPath(Dot), etc.:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                            
+MORPHE-FIN pas1 fin=2.100
+
+                    INFO     Animation 2 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_3880968470_28912595                     
+
+                             74)                                               
+
+PLACE banc marcheur_x « 2,667 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,625 » : essai n° 3/4
+
+MORPHE pas2 debut=2.600 duree=1.500 milieu=3.350
+
+                    INFO     Animation 3 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_4217811380_32674922                     
+
+                             11)                                               
+
+
+Animation 3: MoveAlongPath(Dot), etc.:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                            
+MORPHE-FIN pas2 fin=4.100
+
+                    INFO     Animation 4 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_3880968470_20396415                     
+
+                             60)                                               
+
+PLACE banc marcheur_x « 2,75 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,636 » : essai n° 3/4
+
+MORPHE pas3 debut=4.600 duree=1.500 milieu=5.350
+
+                    INFO     Animation 5 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_31334455_125519364)                     
+
+
+Animation 5: MoveAlongPath(Dot), etc.:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                            
+MORPHE-FIN pas3 fin=6.100
+
+                    INFO     Animation 6 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_3880968470_41070098                     
+
+                             65)                                               
+
+MORPHE retour debut=6.600 duree=1.500 milieu=7.350
+
+                    INFO     Animation 7 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_1156326552_30627059                     
+
+                             89)                                               
+
+
+Animation 7: MoveAlongPath(Dot), etc.:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                            
+MORPHE-FIN retour fin=8.100
+
+[12/01/26 19:32:29] INFO     Animation 8 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_3880968470_34668918                     
+
+                             61)                                               
+
+                    INFO     Animation 9 : Using cached    cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_1371260092_15743819                     
+
+                             81)                                               
+
+
+Animation 9: FadeOut(Axes of 2 submobjects), etc.:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                                        
+ECRAN 02-couloir t=9.00
+
+MORPHE couloir-plein debut=9.000 duree=0.600 milieu=9.300
+
+                    INFO     Animation 10 : Using cached   cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_2397327059_31776652                     
+
+                             97)                                               
+
+
+Animation 10: FadeIn(VGroup of 2 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]
+                                                                                    
+MORPHE-FIN couloir-plein fin=10.000
+
+                    INFO     Animation 11 : Using cached   cairo_renderer.py:92
+
+                             data (hash :                                      
+
+                             366519484_941615173_12821906)                     
+
+
+Animation 12: FadeOut(VGroup of 2 submobjects):   0%|          | 0/5 [00:00<?, ?it/s]
+                                                                                     
+                    INFO     Animation 12 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_98845323                         
+
+                             1_4104069148.mp4'                                 
+
+MORPHE couloir-depuis debut=11.133 duree=0.600 milieu=11.433
+
+
+Animation 13: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 13: FadeIn(VGroup of 2 submobjects):  87%|########6 | 13/15 [00:00<00:00, 120.38it/s]
+                                                                                               
+                    INFO     Animation 13 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_75941249                         
+
+                             6_2529870037.mp4'                                 
+
+MORPHE-FIN couloir-depuis fin=12.133
+
+                    INFO     Animation 14 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_94161517                         
+
+                             3_951850079.mp4'                                  
+
+
+Animation 15: FadeOut(Axes of 2 submobjects), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                                         
+[12/01/26 19:32:30] INFO     Animation 15 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_84427214                         
+
+                             6_3156012154.mp4'                                 
+
+HORS-FENETRE banc : la courbe sort de [0 ; 4] sur 1/60 points, au pire f(1.20) = 5.00
+
+ECRAN 03-mur t=13.33
+
+MORPHE mur debut=13.333 duree=0.800 milieu=13.733
+
+
+Animation 16: Create(DashedLine), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
+                                                                              
+                    INFO     Animation 16 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_62087476                         
+
+                             _4172771846.mp4'                                  
+
+MORPHE-FIN mur fin=14.333
+
+                    INFO     Animation 17 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_40468638                         
+
+                             25_3550519670.mp4'                                
+
+FIN t=15.33
+
+                    INFO     Combining to Movie file.  scene_file_writer.py:952
+
+                    INFO                              scene_file_writer.py:1103
+
+                             File ready at                                     
+
+                             'C:\Users\acade\Document                          
+
+                             s\eleveai\eleveai-app\ma                          
+
+                             nim\scripts\terminale\me                          
+
+                             dia-lim-banc\videos\banc                          
+
+                             _visuel_limites\480p15\B                          
+
+                             ancVisuelLimites.mp4'                             
+
+                                                                               
+
+                    INFO     Rendered BancVisuelLimites            scene.py:290
+
+                             Played 18 animations                              
+
+You are using manim version v0.21.0, but version v0.22.1 is available.
+
+You should consider upgrading via pip install -U manim
+

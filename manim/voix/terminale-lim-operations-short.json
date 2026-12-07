@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Deux morceaux qui partent tous les deux vers l'infini, et une soustraction entre les deux. Est-ce que ça fait 0 ? Regarde bien.",
+  "01-image": "Voici la courbe de x au carré moins 3 x, en bleu. Les deux morceaux partent vers plus l'infini, et beaucoup d'élèves écrivent alors que la différence fait 0. Fais marcher le point : en 3, la fonction vaut 0. En 5, elle vaut 10. En 8, elle vaut 40. Le remède tient en une factorisation : x au carré moins 3 x s'écrit x fois x moins 3. Plus de soustraction, et un produit de deux facteurs qui partent vers plus l'infini part vers plus l'infini. Devant infini moins infini, on ne conclut jamais, on factorise.",
+  "02-question": "Question ! La limite de 2 plus un sur x en plus l'infini vaut : A : 0. B : 2. C : plus l'infini. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B : 2. On regarde les deux morceaux. Le 2 ne bouge pas. Un sur x tend vers 0. Donc la somme tend vers 2 plus 0, c'est-à-dire 2. La carte A oublie le 2, qui reste là quoi qu'il arrive. Et la carte C confond 2 plus un sur x avec 2 plus x : ce n'est pas du tout la même chose, parce qu'un sur x s'éteint quand x grandit.",
+  "03-commentaire": "Et une autre, du même genre : x au carré moins x au cube quand x tend vers plus l'infini, ça fait combien ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! Tu y trouveras l'épisode complet sur les opérations sur les limites."
+}

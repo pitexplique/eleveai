@@ -1,0 +1,113 @@
+PREDICTION — les durees des 12 voix de la serie « limites de fonctions »
+=========================================================================
+Ecrite le 01/12/2026 vers 20:45, AVANT la premiere synthese vocale, par la session
+qui porte la serie. ⛔ Ecrite AVANT, parce qu'apres coup un chiffre parait toujours
+normal — et parce que celle-ci porte une DECISION qui attend Frederic.
+
+CE QUI EST MESURE, ET CE QUI NE L'EST PAS
+  MESURE (par moi, sur l'etat final des 12 fichiers de voix) : le nombre de mots.
+    12 fichiers lus sur 12, cles dans l'ordre du gabarit (15 et 6), 0 glyphe
+    interdit, 0 « ∞ » dans la voix. Total 12 184 mots.
+  PREDIT (pas mesure) : les durees. L'etalon utilise est 0,411 s par mot, qui vient
+    de 56 mesures faites sur UNE AUTRE SERIE de shorts. ⛔⛔ Un repere ne se
+    transporte pas sans etre remis a l'epreuve : c'est exactement ce qui a fait de
+    la fourchette d'ecart -ql/HD un faux temoin le jour ou elle est passee du
+    paysage au short. Je l'ecris donc comme une PREDICTION, et la mesure sur les
+    WAV reels dira l'ecart.
+
+LES SIX SHORTS, ET LE PLAFOND DE 1 min 58
+  Frederic veut plafonner les shorts a 1 min 58 = 118 s. ⛔ Sa reponse n'etait
+  toujours pas venue quand la serie « derivation » a arrete ses 8 shorts avant le
+  HD, pour ne pas rendre des videos a jeter.
+
+    short                           mots    predit        plafond 118 s
+    terminale-lim-operations-short   283    116 s (1:56)  ✅ sous
+    terminale-lim-reference-short    288    118 s (1:58)  ⚠️ PILE dessus
+    terminale-lim-infini-short       314    129 s (2:09)  ⛔ +11 s
+    terminale-lim-defi-short         370    152 s (2:32)  ⛔ +34 s
+    terminale-lim-point-short        383    157 s (2:37)  ⛔ +39 s
+    terminale-lim-asymptote-short    429    176 s (2:56)  ⛔ +58 s
+
+  ⭐ PREDICTION : 4 shorts sur 6 depassent le plafond, et il manquerait environ
+    142 s a retirer sur un total predit de 848 s. En mots, au meme etalon, cela
+    represente environ 345 mots sur 2 067.
+  ⛔⛔ ET C'EST LA QUE LA REGLE MORD : « on allonge le temps, on ne raccourcit
+    JAMAIS le texte ». Tenir le plafond ne peut donc PAS se faire en coupant des
+    mots sans une decision explicite de Frederic — 616 mots coupes un matin ont
+    fait disparaitre un domaine de l'ENONCE d'une question, invisible a tout
+    instrument. La question monte au chef APRES la mesure reelle, pas avant.
+
+LES SIX PAYSAGES
+    paysage                         mots    predit
+    terminale-lim-operations        1555    639 s (10:39)
+    terminale-lim-reference         1576    648 s (10:48)
+    terminale-lim-infini            1580    649 s (10:49)
+    terminale-lim-asymptote         1728    710 s (11:50)
+    terminale-lim-defi              1767    726 s (12:06)
+    terminale-lim-point             1911    785 s (13:05)
+
+  ⚠️ PREDICTION : total des 12 ≈ 4 157 s + 848 s = 5 005 s, soit environ 1 h 23.
+  ⚠️ Aucun plafond n'a jamais ete demande sur les paysages (ceux de la derivation
+    font 8 min 35 a 10 min 56). Mais E4 `lim_point` a 1 911 mots serait le plus
+    long paysage jamais produit de la maison, et E1 le plus court a 1 555 :
+    PREDICTION d'un ecart de 23 % entre le plus court et le plus long.
+
+CE QUE JE PREDIS SUR L'ETALON LUI-MEME
+  Je predis que 0,411 s/mot SOUS-ESTIME ces voix, parce que cette serie est pleine
+  de nombres et de symboles lus en toutes lettres (« plus l'infini », « x tend vers
+  2 par valeurs superieures »), que le compte de MOTS ne voit pas comme du temps.
+  ⭐ PREDICTION CHIFFREE : la duree reelle sera 0 a 8 % AU-DESSUS du predit, et
+  l'ecart sera PLUS GRAND sur les paysages (plus de limites lues) que sur les
+  shorts. Si la mesure tombe EN DESSOUS du predit, c'est l'etalon qu'il faut
+  refaire, pas la serie.
+
+
+=========================================================================
+LA MESURE, le 01/12/2026 ~21:30 — ET MA PREDICTION EST FAUSSE
+=========================================================================
+126 clips mesures sur 126 attendus, 0 echec, par le module `wave`
+(frames / framerate), pas par une estimation.
+
+  voix                    clips  mots   MESURE   PREDIT   ecart
+  operations-short            6   283   111,4s   116,3s   -4,2 %
+  reference-short             6   288   110,5s   118,4s   -6,6 %
+  infini-short                6   314   123,8s   129,1s   -4,1 %
+  defi-short                  6   370   142,7s   152,1s   -6,2 %
+  point-short                 6   383   143,7s   157,4s   -8,7 %
+  asymptote-short             6   429   167,2s   176,3s   -5,2 %
+  operations                 15  1555   616,8s   639,1s   -3,5 %
+  reference                  15  1576   618,3s   647,7s   -4,5 %
+  infini                     15  1580   597,3s   649,4s   -8,0 %
+  asymptote                  15  1728   672,3s   710,2s   -5,3 %
+  defi                       15  1767   689,3s   726,2s   -5,1 %
+  point                      15  1911   733,9s   785,4s   -6,6 %
+  TOTAL                     126 12184  4727,1s  5007,6s   -5,6 %
+                                      = 78 min 47 s
+
+⛔⛔ J'AVAIS PREDIT « 0 A 8 % AU-DESSUS ». LA MESURE EST 5,6 % AU-DESSOUS, ET LES
+DOUZE SONT DU MEME COTE (-3,5 % a -8,7 %). La prediction est fausse SUR LE SIGNE,
+pas sur l'ordre de grandeur -- et c'est le signe qui portait tout le raisonnement
+(« une serie pleine de nombres lus en toutes lettres doit prendre PLUS de temps »).
+⭐ Ce raisonnement etait faux : le moteur lit « plus l'infini » plus vite qu'il ne
+lit trois mots ordinaires, parce que ce sont des mots COURTS et attendus.
+
+⭐⭐ ET MA PROPRE REGLE S'APPLIQUE, ECRITE AVANT DE MESURER : « si la mesure tombe
+EN DESSOUS du predit, c'est l'ETALON qu'il faut refaire, pas la serie. »
+  L'ETALON DE CETTE SERIE, MESURE : 4727,1 s / 12 184 mots = 0,388 s par mot.
+  (contre 0,411 s/mot herite d'une AUTRE serie, soit -5,6 %)
+⛔ Et il reste un etalon DE CETTE SERIE : la dispersion par fichier va de -3,5 % a
+-8,7 % autour de la moyenne, donc 0,388 s/mot ne predit pas un fichier a mieux que
+~5 %. Il ne se transporte pas tel quel a la serie suivante : c'est exactement la
+faute que cette note vient de payer.
+
+CE QUE LA MESURE DIT DU PLAFOND DE 1 min 58 (118 s) SUR LES SHORTS
+  sous le plafond : operations-short 111,4s (1:51) · reference-short 110,5s (1:50)
+  AU-DESSUS       : infini-short     123,8s (2:04)  +5,8 s
+                    defi-short       142,7s (2:23) +24,7 s
+                    point-short      143,7s (2:24) +25,7 s
+                    asymptote-short  167,2s (2:47) +49,2 s
+  TOTAL A RETIRER POUR TENIR LE PLAFOND : 105,4 s sur 4 shorts.
+⭐ Ma prediction avait le COMPTE juste (4 shorts sur 6) et le total trop haut
+  (142 s predits contre 105,4 s mesures).
+⛔ La decision appartient a Frederic, elle remonte par le chef, et elle part
+  maintenant sur une MESURE et non sur une prediction.

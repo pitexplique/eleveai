@@ -1,0 +1,150 @@
+PREDICTION — le morphe des lectures de `g_marcheur.vers()`
+=========================================================
+Ecrite le 01/12/2026 AVANT le premier rendu, par la fille du socle.
+⛔ Ecrite avant, parce qu'apres coup un chiffre parait toujours normal.
+
+CE QUI EST MESURE
+  `lim_ecrans.py:1019` — `anims.append(Transform(e, n, run_time=run_time))`, ou `e`
+  est l'etiquette de lecture en place et `n` celle du pas suivant. Les textes n'ont
+  PAS le meme nombre de glyphes : « 2 » (1), « 2,5 » (3), « 2,667 » (5), « 2,75 » (4).
+  Les pointillles de projection sont transformes de la meme facon (`DashedLine`).
+
+CE QUE JE PREDIS, ET POURQUOI
+
+1. LE MECANISME. `Transform` appelle `align_data` : le mobject qui a le MOINS de
+   sous-objets recoit des sous-objets VIDES ajoutes a la fin (dupliques au point du
+   dernier). Donc « 2,5 » -> « 2,667 » devrait donner :
+     · 3 glyphes qui se DEFORMENT l'un dans l'autre, deux a deux : 2->2 (identique,
+       immobile), ,->, (identique), 5->6 (deformation reelle) ;
+     · 2 glyphes qui NAISSENT d'un point situe a la fin de « 2,5 », et qui grandissent
+       vers leur place : les « 6 » et « 7 » finaux.
+   ⭐ PREDICTION CHIFFREE : 3 glyphes deformes + 2 glyphes qui grossissent = 5 formes
+   en mouvement a mi-course, dont 2 de taille intermediaire (environ 50 %).
+
+2. LA LISIBILITE A MI-COURSE. Je predis que le nombre n'est PAS lisible a 50 % du
+   morphe, et que c'est NORMAL pour un transitoire. La vraie question n'est pas « est-ce
+   lisible », c'est « est-ce que ca ressemble a un GLITCH » :
+     · le 5->6 a 50 % donne une forme fermee en haut et ouverte en bas : je predis
+       quelque chose qui se lit comme un « 6 » bave ou un « b », pas comme un signe de
+       bug ;
+     · les deux glyphes a 50 % de taille, eux, je predis qu'ils ressemblent a des
+       chiffres ECRASES, et c'est le risque principal : une valeur de maths a moitie
+       dessinee, c'est exactement la forme d'un « 0,4999999 » — un eleve ne sait pas
+       que c'est une animation.
+   ⚠️ Je predis donc le defaut ICI, et nulle part ailleurs.
+
+3. LE DEPLACEMENT SIMULTANE. `_m_etiq` RE-PLACE l'etiquette a chaque pas (la place
+   libre change). Le morphe est donc un morphe ET une translation en meme temps. Je
+   predis un deplacement de l'ordre de 0,2 a 0,6 unite Manim (l'ecart entre deux
+   abscisses du repere), donc visible mais pas spectaculaire.
+
+4. LES POINTILLES. `DashedLine` de longueurs differentes n'a pas le meme NOMBRE de
+   tirets. Je predis que les tirets du plus court se deforment vers ceux du plus long
+   et que des tirets supplementaires naissent d'un point — donc, a mi-course, des
+   tirets de longueurs INEGALES sur la meme ligne. ⚠️ Moins grave qu'un chiffre : un
+   pointille irregulier reste un pointille.
+
+5. LA DUREE. Defaut `run_time=0.8`. Je rends a 1,5 s pour pouvoir viser le milieu sans
+   dependre de la precision de `-ss`. A 0,8 s le milieu dure environ 0,4 s, soit 6
+   images a 15 fps : assez pour qu'un eleve le voie.
+
+6. CE QUE JE PREDIS DE L'ENSEMBLE. Verdict predit : LISIBLE au sens « ce n'est pas un
+   glitch », mais avec UNE reserve — les glyphes qui naissent a 50 % de taille. Si
+   cette reserve se confirme a l'image, le remede que je proposerai (et que je ne
+   ferai PAS sans l'accord de ma mere, parce qu'il change la duree de tous les ecrans
+   qui portent un marcheur) est : effacer puis reposer en DEUX temps au lieu d'un
+   morphe — `FadeOut(e)` puis `FadeIn(n)`, ce qui coute environ +0,2 s par pas.
+
+CE QUE JE NE PREDIS PAS, ET QUE JE VEUX VOIR
+  · si le point violet (`MoveAlongPath`) suit bien la COURBE et non une corde ;
+  · si `g_couloir(depuis=)` se lit comme « a partir d'ici » et non comme une bande
+    coupee par le bord ;
+  · si le mur pointille se distingue de la frontiere `g_frontiere`, qui a le meme
+    style de tirets.
+
+
+=========================================================================
+L'ECART — ce que la mesure a dit, le 01/12/2026, APRES le rendu
+=========================================================================
+⛔ La prediction ci-dessus est gardee TELLE QUELLE. C'est elle qui donne sa valeur
+a la mesure : un chiffre qui confirme ce qu'on attendait n'apprend rien.
+
+VERDICT DU PREMIER RENDU : NON, le morphe n'est pas lisible a mi-course.
+
+CE QUE J'AVAIS JUSTE
+  · la fenetre est ETROITE. A 25 % et a 75 % du `play`, tout est net. `rate_func`
+    est `smooth`, donc la zone sale fait environ 30 % du pas : 0,24 s au defaut
+    `run_time=0.8`, soit 4 images en -ql et ~14 images en HD (mesure : les HD de la
+    derivation sont en 1080p60) ;
+  · le deplacement simultane de l'etiquette est bien la, et il est discret.
+
+CE QUE J'AVAIS FAUX, ET C'EST LE POINT
+1. J'attendais « 3 glyphes deformes + 2 qui GROSSISSENT ». Les surnumeraires ne
+   grossissent pas : ils apparaissent en FRAGMENTS DETACHES, de taille et de forme
+   arbitraires. Des taches, pas des chiffres.
+2. J'attendais « illisible, mais pas un signe de bug ». C'est PIRE : ca se lit comme
+   un TEXTE CORROMPU. « 2 » -> « 2,5 » donne « 2ɔ ». « 2,5 » -> « 2,667 » donne
+   « 2⸳ϵ⸗ⅰ ». Un eleve qui met pause la lit un bug, sur une video de maths, a cote
+   d'un nombre.
+3. ⛔⛔ ET J'AVAIS LA MAUVAISE CAUSE. J'avais attribue le defaut au changement de
+   NOMBRE DE GLYPHES (`align_data` qui complete la liste la plus courte). Faux :
+   « 2,5 » -> « 2,6 » fait 3 glyphes -> 3 glyphes (COMPTE sur les sous-objets, pas
+   suppose), MEME longueur, et sort quand meme en « 2, ▪ » — un moignon.
+   ⭐ LA CAUSE EST L'INTERPOLATION POINT A POINT DU CONTOUR d'un glyphe vers un
+   autre : un chiffre qui se deforme en un autre chiffre passe par une tache,
+   TOUJOURS. L'alignement des longueurs n'ajoute que des fragments par-dessus.
+4. Non predit du tout : pendant le morphe, la lecture en y passe PAR-DESSUS la
+   graduation de l'axe (vu sur `retour`, 50 %). Le registre de `_g_etiq` est
+   consulte a la POSE, jamais pendant l'animation -- aucun garde ne voit ca.
+
+⚠️ DEUX CAUSES FAUSSES ECARTEES EN CHEMIN, ecrites parce qu'elles se represenTERONT
+  · devant `pas3-25`, ou l'on lit « 2,625 » net et bien forme, on peut croire a un
+    NOMBRE PROPRE ET FAUX -- le pire cas possible. C'est faux : f(2,667) = 2,625
+    exactement, c'est la valeur de DEPART du pas, a peine entamee. ⭐ Le morphe ne
+    fabrique PAS de fausse valeur lisible. Un gros chiffre n'est pas un defaut, et
+    seule la lecture du cas tranche ;
+  · et la cause n° 3 ci-dessus, qu'il a fallu COMPTER pour ecarter.
+
+=========================================================================
+APRES CORRECTION — meme banc, memes instants, memes noms de fichiers
+=========================================================================
+La lecture passe en DEUX TEMPS (`LectureEnDeuxTemps`, cf. `lim_ecrans.py`) :
+elle s'efface, puis la nouvelle parait. Duree du pas INCHANGEE (verifie : les
+lignes MORPHE du journal donnent les memes debut/duree a la milliseconde).
+
+  instant        AVANT                                  APRES
+  pas1-50        « 2, ▪ » et « 2ɔ »                     aucune valeur a l'ecran
+  pas2-50        « 2⸳ϵ⸗ⅰ » et « 2⸳ϵϵ ⸗ »                aucune valeur a l'ecran
+  pas3-25        « 2,625 » / « 2,667 » nets (depart)    identiques, estompes
+  retour-50      moignon PAR-DESSUS la graduation 2     aucune valeur, aucun recouvrement
+
+⭐ Le point violet, son chemin sur la courbe et les deux pointillles gardent leur
+mouvement continu : c'est le geste de la serie, et il a ete regarde.
+
+=========================================================================
+ET CE QUE LE BANC A SORTI EN PLUS — la correction n° 2
+=========================================================================
+`g_effacer(G)` n'effacait RIEN quand un episode fait `self.add(G)` : il testait
+`self.mobjects`, la liste de PREMIER NIVEAU, et les axes sont alors ENFANTS de G.
+Mesure a l'image : l'ecran 3 du banc portait les graduations des DEUX reperes
+superposees (« 3 3 », « 4 5 ») et la bande de l'ecran 2.
+⭐ Corrige : il cherche dans la FAMILLE de la scene, n'efface jamais deux fois, et
+CRIE `EFFACEMENT-VIDE` quand il ne rend aucune animation alors que le repere porte
+des objets. Verifie a l'image : l'ecran 3 est entierement propre.
+
+⚠️⚠️ ET LE TROU QUI RESTE, MESURE ET NON COMBLE — decision a la session qui porte
+la serie. `EFFACEMENT-VIDE` ne crie que sur l'echec TOTAL. Un echec PARTIEL reste
+muet : mon propre banc faisait `FadeOut(C.bande)` et `FadeIn(C2.bande)` (des
+MORCEAUX), et `g_effacer` trouvait 4 objets sur 13 inscrits -- donc il ne criait
+pas, et la bande ambre survivait a l'ecran suivant.
+⛔ Je ne l'ai PAS branche sur l'echec partiel, et la raison est mesurable : un
+episode a parfaitement le droit d'avoir deja fait disparaitre un objet inscrit en
+cours d'ecran, donc « trouves < inscrits » serait VRAI presque toujours -- et un
+instrument qui crie partout ne se lit plus.
+⭐ Le remede est dans la REGLE, pas dans le garde : un episode ajoute et retire
+l'objet RENDU (`FadeOut(C)`), jamais un morceau (`FadeOut(C.bande)`). Corriger le
+banc sur cette seule regle a suffi : l'ecran 3 est propre.
+
+⚠️ Et une observation pour les filles d'ecriture : un `g_mur(G, a)` pose a la BORNE
+de la fenetre (a = G.xr[0]) se confond avec l'axe des ordonnees. Le garde
+`HORS-FENETRE` ne crie pas -- a est bien DANS l'intervalle. Vu sur l'ecran 3.

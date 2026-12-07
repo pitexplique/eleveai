@@ -1,0 +1,89 @@
+PREDICTION — relecture de e6 (15 ecrans), s1 (6) et s2 (6) = 27
+================================================================
+Ecrite le 02/12/2026 AVANT la premiere image, par la fille qui a pose le socle.
+⛔ Ecrite avant, parce qu'apres coup un defaut parait toujours previsible — et
+parce que la derniere fois ma prediction etait fausse sur la CAUSE, pas seulement
+sur le chiffre, et que c'est l'ecart qui a valu le rendu.
+
+CE QUE JE PREDIS, ET SUR QUOI JE ME FONDE
+
+1. LE CHIFFRE. Je predis 3 a 6 defauts sur les 27, dont 1 a 2 FRANCS.
+   Fondement : le releve de ma mere donne 4 defauts (1 mineur cree par sa propre
+   correction, 2 mineurs, 1 a lire) sur 10 ecrans relus — soit 0,4 par ecran. Sur
+   27 ecrans ca ferait ~11, mais ses 10 etaient CHOISIS (les ecrans corriges), donc
+   enrichis. Je table sur un taux plus bas sur les ecrans ordinaires, releve par le
+   fait que mes 27 contiennent justement les 3 corriges du jour.
+
+2. OU, PAR ORDRE DE RENDEMENT ATTENDU
+   · ⛔⛔ e6 08-rediger — la redaction complete d'un exercice de bac. C'est l'ecran
+     le plus DENSE de la serie la plus dense. Si un bloc doit en toucher un autre,
+     c'est la. Je parie dessus en premier.
+   · ⛔ e6 09b-correction et 04b/07b-reponse — ce sont les ecrans qui HERITENT de
+     leur question (pas de `clear()`), donc ceux ou un objet de la question peut
+     survivre sous la reponse. C'est la regle 2 des quatre causes.
+   · ⚠️ e6 03-theoreme — la demonstration 500 − N(t) = 2000/(t+4). Une egalite en
+     trois membres est large : candidate au debordement ou au rapetissement.
+   · ⚠️ s1 et s2 00-accroche — ma mere dit que les titres d'accroche sur deux lignes
+     ont coute 4 defauts francs aujourd'hui (sortis du cadre), et qu'ils ont ete
+     corriges. Une correction non remesuree en cree une autre : je regarde ces deux
+     ecrans comme s'ils etaient neufs.
+
+3. CE QUE JE PREDIS DE **MES PROPRES OBJETS** — et c'est la que je peux me tromper
+   le plus, parce que je les ai ecrits
+   · `_g_inscrire` : je predis **0 objet survivant a un effacement**. C'est la
+     correction de fond de ce socle et elle a ete vue marcher au banc (4 animations
+     sur 13 inscrits, aucun double) et a l'image (l'ecran 3 du banc visuel, propre
+     apres correction). ⛔ Si j'en vois UN, ce n'est pas un defaut d'episode : c'est
+     que mon registre ne fait pas son travail, et il faut le dire comme tel.
+   · `g_couloir` DEVANT l'axe : je predis que je le reverrai. La bande est posee a
+     `set_z_index(-1)`, donc derriere la COURBE — mais `Axes` de Manim n'a pas de
+     z-index negatif par defaut, donc rien ne garantit qu'elle passe derriere l'AXE.
+     Ma mere en a un sur e1, classe mineur et non corrigeable (10 episodes sur 12
+     appellent `g_couloir`). Je predis 1 a 3 cas de plus sur e6/s1/s2, et je les
+     SIGNALE sans insister.
+   · `g_mur` : je predis un risque la ou il est pose a une BORNE de la fenetre — je
+     l'ai vu sur mon propre banc, le mur se confond alors avec l'axe des ordonnees,
+     et `HORS-FENETRE` ne crie pas puisque la valeur est DANS l'intervalle. E6 a une
+     asymptote verticale en t = −4, hors du domaine physique : si l'episode la
+     montre, la fenetre commence probablement pres de −4.
+   · `g_marcheur` : je predis 0 defaut VISIBLE, parce que les images sont prises a
+     l'instant ou l'ecran est COMPLET — et que les lectures sont desormais en deux
+     temps, donc nettes a l'arret. Le defaut que j'ai corrige hier n'existait qu'EN
+     MOUVEMENT, et aucune de ces 27 images ne le montrerait.
+   · `RAPETISSE` : je predis que les blocs de tailles differentes que je verrai
+     seront SOUS le seuil du garde (il ne crie qu'au-dela d'un rapport donne), donc
+     invisibles aux marqueurs. C'est exactement la cause 4.
+
+4. LES MATHEMATIQUES. Je predis **0 faute de calcul** et je dis pourquoi : ma mere
+   a relu 10 ecrans avec 0 faute, et `controler-maths-limites.py` recalcule les
+   valeurs annoncees. ⛔ Mais son angle mort est nomme : il ne lit QUE ce que sa
+   table couvre, et il dit lui-meme combien de fichiers sur 12. Donc je RECALCULE
+   tout a la main, sans m'appuyer sur lui.
+   Ce que j'ai deja recalcule AVANT de regarder, pour n'avoir qu'a comparer :
+     N(t) = 500t/(t+4), t ≥ 0
+     N(0)=0 · N(1)=100 · N(4)=250 · N(6)=300 · N(8)=333,33 · N(12)=375 · N(16)=400
+     N(20)=416,67 · N(36)=450 · N(96)=480 · N(196)=490
+     500 − N(t) = (500(t+4) − 500t)/(t+4) = 2000/(t+4)  ⭐ JUSTE, et > 0 pour t > −4
+     donc N(t) < 500 pour tout t ≥ 0 : la limite n'est JAMAIS atteinte
+     N'(t) = 2000/(t+4)² > 0 : strictement croissante
+     lim(+∞) = 500 (asymptote horizontale y = 500)
+     lim(t → −4⁺) = −∞ et lim(t → −4⁻) = +∞ (asymptote verticale t = −4, HORS du
+       domaine physique : si l'ecran parle de « la population » a t = −4, c'est une
+       faute de SENS, pas de calcul)
+     N(t) = 490 ⟺ t = 196 · N(t) = 450 ⟺ t = 36 · N(t) = 499 ⟺ t = 1996
+     2000/(t+4) < 1 ⟺ t > 1996
+   ⚠️ Le piege que je cherche en priorite : une phrase qui dit « elle ATTEINT 500 »
+   ou « a partir de t = ... elle vaut 500 ». La demonstration de l'ecran 03 dit
+   exactement le contraire, et les deux peuvent cohabiter dans un meme episode.
+
+5. CE QUE JE PREDIS DE MOI-MEME. Je predis que je serai trop indulgente avec mes
+   propres objets et trop severe avec les blocs de texte. ⛔ Donc : pour chaque
+   defaut qui touche `g_couloir`, `g_mur`, `g_marcheur` ou `_g_inscrire`, je VERIFIE
+   DANS LA SOURCE avant de conclure — comme ma mere l'a fait sur le couloir de e1,
+   ou la bande symetrique autour de 0 etait JUSTE et non une faute de maths.
+
+CE QUE JE NE PREDIS PAS, ET QUE JE VEUX VOIR
+  · si les cartes allegees de e6 (elles ne portent plus que la reponse) ont laisse
+    l'enonce comprehensible — une carte qui ne porte que « 500 » ne dit pas de quoi ;
+  · si les lignes recoupees en deux sont EGALES entre elles ;
+  · si un ecran de question donne sa reponse ailleurs que dans les cartes.

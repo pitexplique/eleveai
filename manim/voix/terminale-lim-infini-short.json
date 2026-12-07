@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un quotient dont le haut et le bas partent tous les deux vers l'infini. Très loin, lequel des deux commande ? La réponse tient en un seul rapport, et elle se lit sur le dessin.",
+  "01-image": "Voici la courbe de 4 x moins 1, sur 2 x plus 5. En haut et en bas, tout part vers plus l'infini : c'est la forme infini sur infini. Fais marcher le point : en 1, la fonction vaut 0,429. En 10, elle vaut 1,56. En 40, elle vaut 1,871. Elle monte, mais elle ne dépasse jamais la bande ambre, et elle finit par ne plus la quitter. Pourquoi 2 ? Parce que les deux degrés sont égaux, et que la limite est alors le rapport des coefficients de plus haut degré : 4 divisé par 2, c'est-à-dire 2. Très loin, les petits termes ne comptent plus du tout.",
+  "02-question": "Question ! La limite de 3 sur x plus 7 en plus l'infini vaut : A : 7. B : 10. C : 0. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A : 7. On regarde les deux morceaux. 3 sur x tend vers 0, parce que le dénominateur s'emballe. Et 7 ne bouge pas. Donc la somme tend vers 0 plus 7, c'est-à-dire 7. La carte B additionne les deux nombres écrits, ce qui n'a aucun sens : le 3 est divisé par x, il ne reste pas entier. Et la carte C ne garde que le morceau qui s'éteint, et oublie le 7, qui est pourtant toujours là.",
+  "03-commentaire": "Et une autre, un peu plus dure : 6 x au carré plus x, sur 3 x au carré moins 2, quand x tend vers plus l'infini, ça fait combien ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! Tu y trouveras l'épisode complet sur les limites en l'infini."
+}

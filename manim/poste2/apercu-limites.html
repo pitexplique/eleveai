@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Limites de fonctions — les 12 en basse définition</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0b0d10; color:#e7e9ee;
+         font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",sans-serif; }
+  header { padding:18px 22px 14px; border-bottom:1px solid #1e232c; }
+  h1 { margin:0 0 6px; font-size:19px; font-weight:650; letter-spacing:-.01em; }
+  .sub { color:#8b93a3; font-size:13.5px; }
+  .avert { margin-top:10px; padding:9px 12px; border-left:3px solid #F97316;
+           background:#1a1410; color:#f3c89a; font-size:13.5px; border-radius:0 4px 4px 0; }
+  main { display:grid; grid-template-columns:268px 1fr; min-height:calc(100vh - 104px); }
+  nav { border-right:1px solid #1e232c; padding:10px 0; overflow-y:auto; }
+  .grp { padding:10px 20px 4px; font-size:11px; letter-spacing:.09em;
+         text-transform:uppercase; color:#6b7384; }
+  button.item { display:flex; align-items:baseline; gap:8px; width:100%; text-align:left;
+        padding:7px 20px; background:none; border:0; color:#cfd5e1; cursor:pointer;
+        font:inherit; border-left:3px solid transparent; }
+  button.item:hover { background:#141821; }
+  button.item[aria-current="true"] { background:#151b27; border-left-color:#38BDF8; color:#fff; }
+  .cle { font-weight:650; min-width:20px; }
+  .ttl { flex:1; font-size:13.5px; color:#9aa3b4; }
+  button.item[aria-current="true"] .ttl { color:#c9d2e2; }
+  .vu { color:#00FF7F; font-size:12px; }
+  .gel { color:#6b7384; font-size:11px; }
+  section { padding:20px 24px 40px; max-width:1000px; }
+  video { width:100%; max-width:860px; background:#000; border-radius:6px;
+          display:block; border:1px solid #222834; }
+  h2 { margin:0 0 2px; font-size:17px; font-weight:650; }
+  .meta { color:#8b93a3; font-size:13px; margin-bottom:14px; }
+  .box { margin-top:18px; padding:12px 14px; border:1px solid #242a36;
+         border-radius:6px; background:#10141b; max-width:860px; }
+  .box h3 { margin:0 0 7px; font-size:12px; letter-spacing:.07em;
+            text-transform:uppercase; color:#8b93a3; font-weight:600; }
+  .box ul { margin:0; padding-left:18px; }
+  .box li { margin:3px 0; font-size:13.5px; color:#c2cad8; }
+  .box li b { color:#FF6B6B; font-weight:600; }
+  .ok { color:#00FF7F; font-size:13.5px; }
+  .ctr { display:flex; gap:10px; align-items:center; margin-top:16px; flex-wrap:wrap; }
+  .ctr button { padding:7px 14px; border-radius:5px; border:1px solid #2b3240;
+        background:#161b24; color:#dfe4ed; font:inherit; font-size:13.5px; cursor:pointer; }
+  .ctr button:hover { border-color:#3d4556; background:#1c222d; }
+  .ctr button.pri { background:#15372a; border-color:#1f5e44; color:#8ff0c2; }
+  textarea { width:100%; max-width:860px; margin-top:12px; min-height:92px; padding:10px 12px;
+        background:#0e1218; color:#e7e9ee; border:1px solid #242a36; border-radius:6px;
+        font:inherit; font-size:13.5px; resize:vertical; }
+  .cpt { margin-top:8px; color:#6b7384; font-size:12.5px; }
+  @media (max-width: 720px) {
+    main { grid-template-columns:1fr; }
+    nav { border-right:0; border-bottom:1px solid #1e232c; max-height:190px;
+          display:flex; flex-wrap:wrap; gap:2px; padding:8px 10px; }
+    .grp { width:100%; padding:6px 8px 2px; }
+    button.item { width:auto; border-left:0; border-bottom:3px solid transparent;
+                  padding:5px 10px; border-radius:4px; }
+    button.item[aria-current="true"] { border-left:0; border-bottom-color:#38BDF8; }
+    .ttl { display:none; }
+    section { padding:14px 12px 30px; }
+    header { padding:12px 14px 10px; }
+  }
+</style>
+
+<header>
+  <h1>Limites de fonctions — terminale spé · les 12 en basse définition</h1>
+  <div class="sub">Rendus le 02/12 au soir, avec le son. 480p pour les paysages, 854p pour les
+    shorts. Tes notes sont gardées dans le navigateur : tu peux fermer la page.</div>
+  <div class="avert">Le rouge des blocs d'erreur est encore l'ancien <b>#FF0000</b> dans ces
+    rendus. Le corail que tu as choisi arrive au prochain rendu — inutile de le noter.</div>
+</header>
+
+<main>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="titre"></h2>
+    <div class="meta" id="meta"></div>
+    <video id="v" controls preload="metadata"></video>
+    <div class="ctr">
+      <button class="pri" id="bvu">Marquer « vue »</button>
+      <button id="bprev">← Précédente</button>
+      <button id="bnext">Suivante →</button>
+      <span class="cpt" id="cpt"></span>
+    </div>
+    <textarea id="notes" placeholder="Ce que tu vois, ce qui cloche, ce qu'il faut refaire…"></textarea>
+    <div class="box" id="connus"></div>
+  </section>
+</main>
+
+<script>
+const M = "../scripts/terminale/media-lim/videos/";
+const V = [
+ {c:"e1", s:"lim_reference",        d:"480p15", t:"La limite, c'est quoi au juste ?",       sec:638, grp:"Les six paysages",
+  k:["<b>02-idee</b> — la bande du couloir part de x = 8, la courbe y vaut 0,125 pour une demi-largeur de 0,12. 4 % dehors : le plus discret des six.",
+     "3 défauts mineurs relevés à l'œil."]},
+ {c:"e2", s:"lim_operations",       d:"480p15", t:"Les opérations sur les limites",          sec:640, grp:"Les six paysages", k:[]},
+ {c:"e3", s:"lim_infini",           d:"480p15", t:"Les limites en l'infini",                 sec:632, grp:"Les six paysages",
+  k:["<b>04-question</b> — bande dès x = 3, la courbe y vaut 2,333 pour [1,75 ; 2,25] : elle longe le toit sans entrer. Elle entre à x = 4.",
+     "<b>05-appliquer</b> — bande dès x = 10, la courbe y vaut 0,525 pour une demi-largeur de 0,3 : une boîte vide SOUS la courbe. Et la voix affirme l'entrée.",
+     "Une part des 3 défauts francs du relevé e2+e3."]},
+ {c:"e4", s:"lim_point",            d:"480p15", t:"La limite en un point",                   sec:759, grp:"Les six paysages",
+  k:["<b>02-idee</b> — le mur n'est pas visible.",
+     "<b>05-appliquer</b> — les trois valeurs de gauche ne sont nulle part.",
+     "<b>03-theoreme</b> et <b>08-rediger</b> — dans un même bloc, des lignes de même rang sortent à des tailles différentes (0,78 et 0,85).",
+     "<b>06-piege</b> — les deux lignes rouges, le piège lui-même, sont les deux plus petites de l'écran (0,73)."]},
+ {c:"e5", s:"lim_asymptote",        d:"480p15", t:"Les asymptotes",                          sec:699, grp:"Les six paysages",
+  k:["Les 2 fautes de mathématiques sont corrigées, et les 2 couloirs vides aussi — c'est le seul épisode déjà assaini.",
+     "<b>02-idee</b> — « le couloir se referme » : la bande fait 11 px, 4,6 % du repère. Ce n'est pas l'epsilon, c'est la fenêtre en y qui l'écrase.",
+     "<b>05-appliquer</b> et <b>08-rediger</b> — lignes de même rang à des tailles différentes."]},
+ {c:"e6", s:"lim_defi",             d:"480p15", t:"Le défi : le lagon et ses poissons",      sec:718, grp:"Les six paysages",
+  k:["<b>07b-reponse</b> — la bande part de t = 50, la courbe y vaut 463 pour une bande [470 ; 530] : la boîte flotte au-dessus de la courbe. Elle entre à t = 62,7, et la voix dit « à partir de 50 ans ».",
+     "<b>07b-reponse</b> — les deux blocs rouges n'ont pas la même taille (B à 0,75× de C), alors qu'ils sont égaux sur 04b du même épisode.",
+     "<b>03-theoreme</b>, <b>04b-reponse</b>, <b>05-appliquer</b>, <b>08-rediger</b>, <b>09b-correction</b> — dans chacun, la ligne qui porte la règle est la plus petite de son bloc."]},
+ {c:"s1", s:"lim_reference_short",  d:"854p15", t:"Short — la limite, c'est quoi ?",         sec:115, grp:"Les deux shorts dans le plafond",
+  k:["<b>01-image</b> — Ti Margo est posé SUR le texte : on lit « quand🦎x → +∞ ».",
+     "<b>00-accroche</b> — le badge ceinture touche le bas du « 1/x² ». Cause dans le socle short, partagée par les six."]},
+ {c:"s2", s:"lim_operations_short", d:"854p15", t:"Short — ∞ − ∞ fait 0 ?",                  sec:116, grp:"Les deux shorts dans le plafond",
+  k:["<b>01-image</b> — Ti Margo sur « → +∞ » : on lit « → 🦎+∞ ».",
+     "<b>00-accroche</b> — la ceinture blanche monte DANS la ligne du titre. Recouvrement franc.",
+     "<b>02b-reponse</b> — sa tête monte dans le texte sans le recouvrir."]},
+ {c:"s3", s:"lim_infini_short",     d:"854p15", t:"Short — les limites en l'infini",         sec:128, grp:"Gelés : au-dessus du plafond",
+  k:["<b>118,8 s</b> : au-dessus du plafond de 118 s de <b>0,8 seconde seulement</b>. Une respiration et il repasse dessous.",
+     "<b>00-accroche</b> — même badge ceinture que s1 et s2."]},
+ {c:"s4", s:"lim_point_short",      d:"854p15", t:"Short — la limite en un point",           sec:149, grp:"Gelés : au-dessus du plafond",
+  k:["<b>139,6 s</b> : 21,6 s à retirer pour tenir le plafond.",
+     "Un panneau est posé dans la source pour le jour du dégel. C'est un commentaire : l'image de ce rendu est à jour."]},
+ {c:"s5", s:"lim_asymptote_short",  d:"854p15", t:"Short — les asymptotes",                  sec:174, grp:"Gelés : au-dessus du plafond",
+  k:["<b>164,7 s</b> : 46,7 s à retirer. Le plus long des six.",
+     "<b>01-image</b> — couloir vide : la bande part de x = 22, la courbe y vaut 26,6 pour une demi-largeur de 5."]},
+ {c:"s6", s:"lim_defi_short",       d:"854p15", t:"Short — le défi",                         sec:151, grp:"Gelés : au-dessus du plafond",
+  k:["<b>141,4 s</b> : 23,4 s à retirer.",
+     "<b>01-image</b> — couloir vide : la bande part de x = 4, la courbe y vaut 5 pour une demi-largeur de 0,8."]},
+];
+
+const KEY = "apercu-limites-v1";
+const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+const mmss = s => Math.floor(s/60) + " min " + String(s%60).padStart(2,"0") + " s";
+
+let i = 0;
+const nav = document.getElementById("nav");
+let grp = null;
+V.forEach((e, n) => {
+  if (e.grp !== grp) { grp = e.grp;
+    const h = document.createElement("div"); h.className = "grp"; h.textContent = grp; nav.append(h); }
+  const b = document.createElement("button");
+  b.className = "item"; b.dataset.n = n;
+  b.innerHTML = `<span class="cle">${e.c}</span><span class="ttl">${e.t}</span>`
+    + `<span class="vu" data-vu="${n}"></span>`;
+  b.onclick = () => show(n);
+  nav.append(b);
+});
+
+function show(n) {
+  i = n; const e = V[n];
+  document.getElementById("titre").textContent = e.c + " — " + e.t;
+  document.getElementById("meta").textContent =
+    mmss(e.sec) + " · " + e.d.replace("p15", " px, 15 i/s") + " · " + e.s + ".py";
+  document.getElementById("v").src = M + e.s + "/" + e.d + "/" + e.c + "-ql.mp4";
+  document.getElementById("notes").value = (st[e.c] || {}).note || "";
+  const box = document.getElementById("connus");
+  box.innerHTML = e.k.length
+    ? "<h3>Ce que je sais déjà — inutile de le chercher</h3><ul>"
+      + e.k.map(x => "<li>" + x + "</li>").join("") + "</ul>"
+    : "<h3>Ce que je sais déjà</h3><div class='ok'>Aucun défaut franc relevé sur cet épisode.</div>";
+  [...document.querySelectorAll("button.item")]
+    .forEach(b => b.setAttribute("aria-current", b.dataset.n == n));
+  maj();
+}
+function maj() {
+  V.forEach((e, n) => document.querySelector(`[data-vu="${n}"]`).textContent =
+    (st[e.c] || {}).vu ? "✓" : "");
+  const v = V.filter(e => (st[e.c] || {}).vu).length;
+  document.getElementById("cpt").textContent = v + " vue(s) sur 12";
+}
+document.getElementById("bvu").onclick = () => {
+  const c = V[i].c; st[c] = st[c] || {}; st[c].vu = !st[c].vu; save(); maj();
+};
+document.getElementById("notes").oninput = ev => {
+  const c = V[i].c; st[c] = st[c] || {}; st[c].note = ev.target.value; save();
+};
+document.getElementById("bprev").onclick = () => show((i + 11) % 12);
+document.getElementById("bnext").onclick = () => show((i + 1) % 12);
+show(0);
+</script>

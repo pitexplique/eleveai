@@ -24837,5 +24837,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_defi&display=simple"
+ },
+ "terminale-lim-asymptote": {
+  "fichier": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.mp4",
+  "poster": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.png",
+  "vignette": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.vignette.webp",
+  "titre": "Atteindra-t-elle vraiment 100 % ? · Identifier une asymptote à partir d'une limite · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_asymptote&display=simple"
+ },
+ "terminale-lim-defi": {
+  "fichier": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.mp4",
+  "poster": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.png",
+  "vignette": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.vignette.webp",
+  "titre": "Combien de poissons le lagon peut-il nourrir ? · Exercice type bac sur les limites de fonctions · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_defi&display=simple"
+ },
+ "terminale-lim-infini": {
+  "fichier": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.mp4",
+  "poster": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.png",
+  "vignette": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.vignette.webp",
+  "titre": "Son signal arrive-t-il encore ? · Calculer une limite en l'infini · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_infini&display=simple"
+ },
+ "terminale-lim-operations": {
+  "fichier": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.mp4",
+  "poster": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.png",
+  "vignette": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.vignette.webp",
+  "titre": "Le score s'emballe-t-il aussi ? · Utiliser les opérations sur les limites · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_operations&display=simple"
+ },
+ "terminale-lim-operations-short": {
+  "fichier": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.mp4",
+  "poster": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.png",
+  "vignette": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.vignette.webp",
+  "titre": "∞ − ∞ fait 0 ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_operations&display=simple"
+ },
+ "terminale-lim-point": {
+  "fichier": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.mp4",
+  "poster": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.png",
+  "vignette": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.vignette.webp",
+  "titre": "Combien de temps pour remplir ? · Calculer une limite en un point · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_point&display=simple"
+ },
+ "terminale-lim-reference": {
+  "fichier": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.mp4",
+  "poster": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.png",
+  "vignette": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.vignette.webp",
+  "titre": "Quelle taille fait ta part ? · Connaître les limites des fonctions de référence · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_reference&display=simple"
+ },
+ "terminale-lim-reference-short": {
+  "fichier": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.mp4",
+  "poster": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.png",
+  "vignette": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.vignette.webp",
+  "titre": "Où va 1/x² ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_reference&display=simple"
  }
 }

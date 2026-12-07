@@ -1,0 +1,239 @@
+RELECTURE DE e6, s1 ET s2 — 02/12/2026
+=======================================
+⛔ PORTEE : 27 ecrans relus sur 27 (e6 : 15 · s1 : 6 · s2 : 6).
+   Le dossier en contient 102 ; les 75 autres sont a d'autres lecteurs.
+   Un denominateur sans son perimetre fabrique un trou qui n'existe pas.
+
+ETAT : 27 relus sur 27. Lecture seule : rien de corrige, aucun fichier de
+`manim/scripts/` touche.
+
+⚠️ DEUX FICHIERS ECRITS, ET TON ORDRE EN AUTORISAIT UN. Ta regle 1 dit « un seul
+fichier : .relecture-e6-s1-s2.txt », et ton paragraphe « CE QUE TU ME RENDS »
+demande la prediction dans `.prediction-e6-s1-s2.txt`. J'ai ecrit les deux, parce
+que les deux sont dans `manim/poste2/` et qu'une prediction ecrite apres coup ne
+vaut rien. Si tu voulais l'autre lecture, dis-le et je fusionne.
+
+=========================================================================
+LE COMPTE
+=========================================================================
+  FRANCS   : 10 occurrences sur 9 ecrans, en QUATRE causes
+  MINEURS  : 8
+  A LIRE   : 3 (ils appartiennent a Frederic, pas a moi)
+  MATHS    : 0 faute sur 27 valeurs ou enonces RECALCULES
+  INVISIBLES AUX MARQUEURS : 21 sur 21. Aucun des defauts ci-dessous n'etait du
+  ressort d'un instrument, et pour chacun je dis POURQUOI.
+
+=========================================================================
+LES FRANCS — quatre causes, pas dix anecdotes
+=========================================================================
+
+⛔⛔ CAUSE A — UNE LIGNE RAPETISSEE DANS UNE LISTE. 5 ecrans, tous sur e6.
+   Dans une liste dont les elements sont de meme rang, la ligne la PLUS LONGUE est
+   reduite par `col()` / `pile()` pour tenir dans la colonne. L'oeil lit alors une
+   hierarchie qui n'existe pas : l'element rapetisse passe pour une note.
+
+   · e6 03-theoreme — « ③ les ASYMPTOTES : finie au loin → y = L, infinie en a →
+     x = a » est a ~0,75x des trois autres etapes. VOISIN A RETROUVER : ③ se lit
+     comme une annotation de ②, pas comme la 3e des « quatre etapes » du titre.
+   · e6 08-rediger — « l'INTERPRETATION : une phrase, dans les mots de l'enonce »,
+     5e ligne, a ~0,85x des quatre autres. VOISIN : la 4e ligne, juste au-dessus.
+   · e6 04b-reponse — « ② les limites aux bornes » rapetisse au milieu de ①③④, qui
+     sont a pleine taille. C'est le plus visible des cinq : les quatre lignes sont
+     courtes et cote a cote. VOISIN : ① et ③, immediatement au-dessus et en dessous.
+   · e6 05-appliquer — « ÷ t en haut et en bas » et « N(t) = 500/(1 + 4/t) » sont
+     reduits sous « t ≥ 0 », « domaine », « N(0) = 0 ». ⛔ C'est la FORME UTILE,
+     l'etape 3 de la methode, et c'est la ligne la plus petite de l'ecran.
+   · e6 09b-correction — « elle part de 500 et descend vers 300, sans jamais passer
+     en dessous » est la plus petite de l'ecran. ⛔ C'est la phrase d'INTERPRETATION,
+     celle que l'eleve doit recopier sur sa copie.
+
+   ⭐ LA PREUVE QUE LA CAUSE EST LA COLONNE ET NON `t()` : e6 10-finale porte CINQ
+   lignes de longueurs tres differentes, toutes a la MEME taille. `page_finale`
+   offre `larg=10.4`, aucune ligne ne l'atteint, donc aucune n'est reduite.
+   ⛔ INVISIBLE AUX MARQUEURS : `RAPETISSE` ne crie qu'au-dela de son seuil ; ces
+   cinq sont dessous. `BORD` ne voit rien (rien ne depasse — c'est justement parce
+   que ca ne depasse pas que c'est reduit). `RECOUVREMENT` ne voit rien (ils ne se
+   chevauchent pas).
+
+⛔⛔ CAUSE B — UNE CORRECTION APPLIQUEE A UN ECRAN ET PAS A SON JUMEAU. 1 ecran.
+   · e6 07b-reponse — les deux blocs rouges ne sont PAS de la meme taille :
+     « B : 499 n'est pas une limite — / on n'atteint pas, on ne s'ecarte plus » est
+     a ~0,75x de « C : 500t/(t + 4) / n'est pas 500/4 ».
+   ⭐⭐ ET CE N'EST PAS « LA CORRECTION N'A PAS MARCHE » : sur e6 04b-reponse, les
+   deux blocs rouges sont EGAUX. La meme correction a tenu sur un ecran et n'a pas
+   ete portee sur l'autre. Ton releve note e6 07b comme corrige ; a l'image, le
+   rapport est passe de 2,17x a ~1,3x, pas a 1.
+   VOISIN A RETROUVER : le bloc C, juste en dessous.
+
+⛔⛔ CAUSE C — TI MARGO PAR-DESSUS LE TEXTE. 2 ecrans francs + 1 forme douce.
+   · s1 01-image — le margouillat est pose SUR « quand x » : on lit
+     « quand🦎x → +∞ ». Franc et net.
+   · s2 01-image — idem sur « → +∞ » : on lit « → 🦎+∞ ».
+   · s2 02b-reponse — forme douce : sa tete monte dans « A oublie le 2 : il reste
+     la » sans la recouvrir.
+   ⛔⛔ INVISIBLE AUX MARQUEURS, ET JE L'AVAIS ECRIT MOI-MEME dans le bandeau de
+   `dry-limites.sh` : « BAS vit dans `EcransLim.sous()`. Un bloc qui ne passe pas
+   par `sous()` — TOUS ceux des shorts — n'est jamais mesure, et BAS rend 0 pour
+   eux. Son zero sur un short ne vaut donc rien. »
+   ⭐ MESURE : `grep -c 'self.sous('` rend **0** sur `lim_reference_short.py` et
+   **0** sur `lim_operations_short.py`. `BAS` n'a donc mesure AUCUN bloc de ces
+   douze ecrans. Son zero est muet par construction, et les deux Ti Margo le
+   prouvent. C'etait un angle mort theorique ; le voila sur un livrable.
+
+⛔ CAUSE D — LE BADGE DES CEINTURES CHEVAUCHE LE TITRE. 2 ecrans, SOCLE SHORT.
+   · s2 00-accroche — la ceinture blanche monte DANS la ligne de « ∞ − ∞ fait 0 ? ».
+     Recouvrement franc.
+   · s1 00-accroche — meme cause, forme plus douce : le badge touche le bas du
+     « 1/x² » sans le recouvrir.
+   ⭐ CAUSE LUE DANS LA SOURCE : `lim_ecrans_short.py:131` pose
+   `Y_TITRE, Y_BADGE = 3.50, 2.86` — 0,64 d'ecart fixe — et `entete()` met le badge
+   a `config.frame_width * 0.70` de large. Rien ne mesure la hauteur reelle du
+   badge contre celle du titre.
+   ⛔ INVISIBLE AUX MARQUEURS, et C'EST ECRIT DANS LE SOCLE : le commentaire de
+   `entete()` explique que `RAPETISSE` n'y est VOLONTAIREMENT pas branche, parce
+   qu'il criait « facteur 0,37 » sur les six shorts pour un comportement voulu.
+   ⭐ Le raisonnement est juste ; sa consequence est qu'aucun garde ne regarde cet
+   objet. ⛔ C'est du SOCLE SHORT, donc les 6 shorts, donc une decision — pas un
+   geste a chaud.
+
+=========================================================================
+LES MINEURS
+=========================================================================
+  ⚠️ e6 01-situation — « poissons » (nom de l'axe des ordonnees) TOUCHE la
+     graduation « 500 » : on lit « 500 poissons » comme une seule chose.
+     ⭐⭐ VERIFIE DANS LA SOURCE AVANT DE CONCLURE, et ca RENVERSE ma conclusion :
+     `lim_defi.py:223` pose `poi = self.t("poissons", 24, BLEU_CALCUL)` puis
+     `poi.next_to(...)` — **a la main, hors de `_g_etiq`**. Mon registre ne pouvait
+     pas le voir : il n'a jamais ete consulte. ⛔ Ce n'est donc PAS un defaut du
+     socle, c'est un contournement d'episode — « un contournement par episode est
+     un contournement qu'un episode oubliera », et en voila un.
+     VOISIN A RETROUVER : la graduation « 500 », immediatement a gauche.
+
+  ⚠️ e6 02-idee — la lecture « 36 » (violette, posee par `g_marcheur`) et la
+     graduation « 30 » se touchent presque : on lit « 30 36 » comme un bloc.
+     ⭐⭐ ET ICI AUSSI JE M'ETAIS TROMPEE : j'allais accuser `_g_etiq` d'un faux
+     negatif. Calcul fait : la fenetre va de −4 a 42 sur w = 5,4, soit 0,117 Manim
+     par unite ; 30 et 36 sont donc a 0,70 l'un de l'autre, pour deux textes de
+     ~0,30 de large. `_chevauche` exige (0,30 + 0,16) = 0,46 : 0,70 > 0,46, donc
+     **il a raison au sens de son critere**. Le critere `ECART = 0,16` est etalonne
+     pour deux etiquettes quelconques ; il ne sait pas que deux NOMBRES voisins se
+     lisent comme un seul. C'est la cause 3, pas un chevauchement.
+
+  ⚠️ e6 07b-reponse — le couloir ambre passe DEVANT l'axe et sa graduation.
+     ⭐ Meme cas que ton e1 02-idee : classe mineur, non corrigeable a ce stade
+     (`g_couloir` est appele par 10 episodes sur 12). SIGNALE, je n'insiste pas.
+  ⚠️ s1 01-image — idem : la bande recouvre l'axe des abscisses et la graduation
+     « 5 », et mord le « 10 ».
+
+  ⚠️ e6 07b-reponse — l'axe des ordonnees ne porte AUCUNE graduation chiffree,
+     alors que 05-appliquer et 06-piege portent « 250 » et « 500 ». « y = 500 »
+     n'est plus reperable que par le texte. Appauvrissement entre deux ecrans du
+     meme episode.
+
+  ⚠️ e6 09b-correction — le bloc « e^(−0,2t) → 0 en +∞ / donc g(t) → 300 » est
+     aligne en face de « ① le domaine », alors qu'il repond a « ② les limites ».
+     Un lecteur relie ce qui est cote a cote : l'ecran se lit
+     « ① le domaine | e^(−0,2t) → 0 ».
+
+  ⚠️ e6 04-question — « et choisis ! » frole la tete de Ti Margo. Forme la plus
+     douce de la cause C, sur un paysage cette fois.
+
+  ⚠️ s1 et s2 02-question — l'arc du compte a rebours mord le « ! » de
+     « Question ! ».
+     ⭐ Lu dans la source : `q_tete` pose `rebours.next_to(tete, RIGHT, buff=0.22)`
+     puis `pose()` rapetissit le groupe entier — le buff suit. Le debordement vient
+     de l'ARC du `CompteARebours`, qui depasse son cercle de rayon 0,24.
+     ⛔ `CompteARebours` vient de `scripts/stmg/stats_lycee_h2_commun.py` : objet
+     PARTAGE avec toute la maison, hors de ce chantier. Signale, rien d'autre.
+
+=========================================================================
+LES « A LIRE » — ils appartiennent a Frederic
+=========================================================================
+  ⭐ s1 — l'accroche demande « Ou va 1/x² ? », l'image demontre
+    « 1/x² → 0 quand x → +∞ », et la QUESTION porte sur « x² en −∞ ». Autre
+    fonction, autre bout.
+    ⚠️ Je ne le classe PAS comme une faute : le short s'appelle
+    `lim_reference_short` — les limites de REFERENCE, au pluriel. Montrer une
+    reference et en demander une autre est defendable.
+    ⛔ Mais c'est exactement l'angle mort que la note de la derivation nomme :
+    « que l'enonce d'une question dit ce que le manifeste dit. Ce controle manque
+    toujours. » Confronte-le au manifeste des 12 : c'est toi qui l'as.
+
+  ⭐ e6 — la notation `e^(−0,2t)` est ecrite avec un accent circonflexe LITTERAL,
+    en grand et en bleu sur 09-defi, et reprise sur 09b-correction. Ce n'est pas
+    isole : c'est la convention de la maison (la derivation ecrit `3e^(3x)`).
+    ⚠️ Sur un ecran de terminale spe, c'est une notation de CALCULATRICE. Meme
+    famille que ton « 100 fois plus petit » : un choix de registre, pas un calcul.
+
+  ⭐ e6 09-defi — l'ecran de defi ne porte PAS « Mets pause » a l'image, alors que
+    04-question et 07-question en portent un. Seul le compte a rebours est la.
+    ⚠️ Le socle exige que la VOIX de `09-defi` finisse par « Mets pause, et
+    cherche ! » (c'est un controle de `controler-maths-limites.py`), mais rien
+    n'exige que l'ECRAN l'ecrive. Incoherence entre les deux moments de pause du
+    meme episode.
+
+=========================================================================
+LES MATHEMATIQUES — RECALCULEES, PAS RELUES : 0 faute sur 27
+=========================================================================
+N(t) = 500t/(t + 4), t ≥ 0  (e6)
+  N(0) = 0 ✓ · N(1) = 500/5 = 100 ✓ · N(4) = 2000/8 = 250 ✓
+  N(16) = 8000/20 = 400 ✓ · N(36) = 18000/40 = 450 ✓
+  « +150 en 3 ans » : 250 − 100 de t=1 a t=4 ✓
+  « puis +50 en 20 ans » : 450 − 400 de t=16 a t=36 ✓
+  ⚠️ « puis » enchaine deux intervalles NON consecutifs (il manque 4 → 16). Registre.
+  forme utile : 500t/(t+4) = 500/(1 + 4/t) ✓ (division haut et bas par t)
+  lim(+∞) = 500 ✓ · asymptote horizontale y = 500 ✓
+  LA DEMONSTRATION DE 06-piege, refaite entierement :
+    500 − N(t) = [500(t+4) − 500t]/(t+4) = 2000/(t+4) ✓ EXACT
+    > 0 car t ≥ 0 (donc t+4 ≥ 4) ✓ · donc N(t) < 500 ✓ EXACT
+  « B : 499 n'est pas une limite » ✓ (N depasse 499 des que t > 1996)
+  « C : 500t/(t+4) n'est pas 500/4 » ✓ (c'est le piege 500/4 = 125)
+  « il n'y a aucun maximum, N monte toujours » ✓ (N′ = 2000/(t+4)² > 0, bornee
+  par 500 sans l'atteindre)
+  « A : deux valeurs ne disent rien du comportement au loin » ✓
+
+g(t) = 300 + 200e^(−0,2t)  (e6, le defi)
+  g(0) = 300 + 200 = 500 ✓ · e^(−0,2t) → 0 en +∞ ✓ · g(t) → 300 ✓
+  asymptote horizontale y = 300 ✓ · aucune verticale ✓ (exponentielle definie
+  partout, et l'ecran le dit) · domaine t ≥ 0, aucune valeur interdite ✓
+  « elle part de 500 et descend vers 300, sans jamais passer en dessous » ✓
+  (g(t) − 300 = 200e^(−0,2t) > 0, et g′ = −40e^(−0,2t) < 0)
+
+s1 — 1/x² → 0 en +∞ ✓ · la bande `depuis=5` : « elle entre et n'en sort plus » ✓
+  lim(x→−∞) x² = +∞ ✓ → reponse C ✓
+  (−10)² = 100 ✓ · (−1 000)² = 1 000 000 ✓ · « un carre est TOUJOURS positif » ✓
+  1/x³ en +∞ → 0 (question ouverte, reponse non donnee) ✓
+
+s2 — x² − 3x = x(x − 3) ✓ · → +∞ en +∞ ✓ · N(8) : 64 − 24 = 40 ✓ (le marcheur est
+  bien a (8 ; 40) et la graduation « 40 » est a sa hauteur)
+  racines 0 et 3 ✓ (la courbe coupe l'axe en x = 3, graduation presente)
+  minimum en x = 1,5 a −2,25 ✓ (la courbe plonge legerement sous l'axe)
+  « ∞ − ∞ = 0 » ? presente comme une FAUSSE idee ✓
+  lim(x→+∞) 2 + 1/x = 2 ✓ → reponse B ✓ · « A oublie le 2 : il reste la » ✓
+  x² − x³ en +∞ (question ouverte) : vraie forme ∞ − ∞ ✓ coherent avec le theme
+
+=========================================================================
+CE QUE MES PROPRES OBJETS ONT DONNE A L'IMAGE
+=========================================================================
+  ✅ `_g_inscrire` : **0 objet survivant a un effacement, sur 27 ecrans.** Les
+     ecrans de reponse heritent de la figure de leur question (voulu) et rien
+     d'etranger n'y traine. Les ecrans qui changent de repere (e6 05 → 06 → 07b)
+     sont propres. Le registre fait son travail.
+  ✅ `g_marcheur` : 0 defaut. Les lectures sont nettes a l'arret sur les 27 — mais
+     ⛔ ces images ne prouvent RIEN du mouvement : elles sont prises quand l'ecran
+     est complet, et le defaut corrige hier n'existait qu'EN MOUVEMENT.
+  ✅ `g_mur` : aucun mur sur ces 27 ecrans (e6 n'a pas d'asymptote verticale dans
+     son domaine, et c'est juste). Non exerce ici.
+  ✅ `g_fleche_infini` : presente sur e6 02-idee, elle ne mord aucun texte.
+  ⚠️ `g_couloir` : 2 cas de recouvrement d'axe (e6 07b, s1 01). Connu, mineur,
+     non corrigeable a ce stade.
+  ⚠️ `_g_etiq` : 2 voisinages trop serres (e6 01, e6 02) — mais dans un cas
+     l'etiquette ne passait PAS par lui, et dans l'autre son critere est respecte.
+     ⭐ Son angle mort reel est nomme : il separe deux TEXTES, il ne sait pas que
+     deux NOMBRES voisins se lisent comme un seul.
+
+=========================================================================
+⛔ RIEN N'EST CORRIGE. Aucun fichier de `manim/scripts/` touche, socles compris.
+   Une correction non remesuree en cree une autre : la cause B ci-dessus en est la
+   preuve du jour. La liste part a la session qui porte la serie ; c'est elle qui
+   tranche, et le chef apres elle.

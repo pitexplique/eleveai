@@ -1,0 +1,120 @@
+journaux listes : 35
+journaux LUS (sonde armee) : 35 / 35
+gestes de rapetissement lus : 1726  |  ecartes car SANS TEXTE (decor) : 1181
+ECRANS dont l'etendue atteint 1.35x : 26
+
+   1.91x  terminale-der-defi  ecran 04-question
+           le PLUS petit  f=0.458  der_ecrans.py:carte_choix    « A leproduitetlacomposée »
+           le moins       f=0.876  der_ecrans.py:col            « Pourdériver5te^(−t/2), quellesrèglesfaut-il? »
+   1.86x  terminale-espace-vecteurs  ecran 07-question
+           le PLUS petit  f=0.451  espace_ecrans.py:col         « Levecteuruapourcoordonnées 1;2;3, etlevecteurvapourcoord »
+           le moins       f=0.840  espace_ecrans.py:col         « Metspause,etchoisis! »
+   1.59x  terminale-der-somme-produit-quotient  ecran 04-question
+           le PLUS petit  f=0.596  der_ecrans.py:carte_choix    « A 2x×1/x,onmultiplie lesdeuxdérivées »
+           le moins       f=0.947  der_ecrans.py:carte_choix    « B 2xlnx+x »
+   1.56x  terminale-der-tangente  ecran 07-question
+           le PLUS petit  f=0.613  der_ecrans.py:carte_choix    « B y=3x+1,ongarde f(1) »
+           le moins       f=0.956  der_ecrans.py:carte_choix    « A y=3x−2 »
+   1.55x  terminale-der-composee  ecran 07-question
+           le PLUS petit  f=0.611  der_ecrans.py:carte_choix    « C 2x(x²+1)²,ongarde justel'intérieur »
+           le moins       f=0.946  der_ecrans.py:carte_choix    « B 6x(x²+1)² »
+   1.54x  terminale-espace-vecteurs  ecran 07b-reponse
+           le PLUS petit  f=0.603  espace_ecrans.py:gauche      « lemêmefacteurpartout »
+           le moins       f=0.928  espace_ecrans.py:gauche      « 2=2×1 4=2×2 6=2×3 »
+   1.53x  terminale-ln-limite  ecran 10-finale
+           le PLUS petit  f=0.620  ln_ecrans.py:t               « L'asymptoteHORIZONTALEdeexpdevient,aumiroir,celledeln:VE »
+           le moins       f=0.949  ln_ecrans.py:t               « lnx→−∞quandx→0⁺,etlnx→+∞quandx→+∞ »
+   1.49x  terminale-espace-repere-coordonnees  ecran 06-piege
+           le PLUS petit  f=0.650  espace_ecrans.py:col         « etpourtantBest4foisplusloin »
+           le moins       f=0.966  espace_ecrans.py:col         « milieux,colinéarité distances,angles »
+   1.48x  terminale-der-variation  ecran 10-finale
+           le PLUS petit  f=0.646  der_ecrans.py:t              « Lesignedef′donnelesensdef:positiveellemonte,négativeelle »
+           le moins       f=0.959  der_ecrans.py:t              « Làoùf′changedesigne,lacourbechangedesens »
+   1.47x  terminale-tvi-unicite  ecran 07-question
+           le PLUS petit  f=0.612  analyse_ecrans.py:carte_choix « B quefsoitstrictementmonotone »
+           le moins       f=0.897  analyse_ecrans.py:col        « Metspause,etchoisis! »
+   1.46x  terminale-tvi-defi  ecran 06-piege
+           le PLUS petit  f=0.672  analyse_ecrans.py:col        « 2solutions=2démonstrations »
+           le moins       f=0.983  analyse_ecrans.py:col        « etilya2solutions »
+   1.44x  terminale-espace-vecteurs  ecran 04b-reponse
+           le PLUS petit  f=0.679  espace_ecrans.py:col         « A:lasomme,pasladifférence »
+           le moins       f=0.977  espace_ecrans.py:gauche      « 2−2=0 1−1=0 5−0=5 »
+   1.42x  terminale-der-defi  ecran 07-question
+           le PLUS petit  f=0.592  der_ecrans.py:carte_choix    « C positifpuisnégatif »
+           le moins       f=0.840  der_ecrans.py:col            « Metspause,etchoisis! »
+   1.42x  terminale-ln-deriver  ecran 10-finale
+           le PLUS petit  f=0.698  ln_ecrans.py:t               « (lnx)′=1/x—etce1/xestunePENTERETOURNÉE,pasuneformule »
+           le moins       f=0.988  ln_ecrans.py:t               « 1/x>0sur]0;+∞[:lneststrictementcroissante »
+   1.41x  terminale-der-composee  ecran 04-question
+           le PLUS petit  f=0.602  der_ecrans.py:carte_choix    « A e³ˣ,l'exponentielle estsapropredérivée »
+           le moins       f=0.849  der_ecrans.py:col            « Ladérivéedee³ˣvaut: »
+   1.40x  terminale-der-variation  ecran 04-question
+           le PLUS petit  f=0.598  der_ecrans.py:carte_choix    « C croissante,f′mesure lacroissance »
+           le moins       f=0.840  der_ecrans.py:col            « Metspause,etchoisis! »
+   1.40x  terminale-tvi-rediger  ecran 10-finale
+           le PLUS petit  f=0.671  analyse_ecrans.py:t          « Chaquelignerépondàunehypothèse—aucunen'enremplaceuneautr »
+           le moins       f=0.939  analyse_ecrans.py:t          « OnciteleCOROLLAIREquandonconclutàl'unicité »
+   1.40x  terminale-tvi-appliquer  ecran 09b-correction
+           le PLUS petit  f=0.705  analyse_ecrans.py:col        « aumoinsunesolution »
+           le moins       f=0.985  analyse_ecrans.py:col        « polynôme→continue »
+   1.40x  terminale-tvi-defi  ecran 09b-correction
+           le PLUS petit  f=0.679  analyse_ecrans.py:col        « entout:uneseulesolution »
+           le moins       f=0.948  analyse_ecrans.py:col        « [2;3]:de−11à−4 0n'yestpas:AUCUNE »
+   1.39x  terminale-tvi-unicite  ecran 05-appliquer
+           le PLUS petit  f=0.713  analyse_ecrans.py:col        « UNIQUEsolutionα »
+           le moins       f=0.993  analyse_ecrans.py:col        « f′(x)=eˣ+1>0 »
+   1.39x  terminale-trigo-inequation-cos  ecran 07b-reponse
+           le PLUS petit  f=0.705  trigo_ecrans.py:col          « netoucheaucuneborne »
+           le moins       f=0.980  trigo_ecrans.py:col          « unseulmorceau:l'arc »
+   1.39x  terminale-ln-definition  ecran 07b-reponse
+           le PLUS petit  f=0.705  ln_ecrans.py:col             « unehorizontale,même trèsbasse,coupeln enUNseulpoint »
+           le moins       f=0.978  ln_ecrans.py:col             « unehorizontale,même trèsbasse,coupeln enUNseulpoint »
+   1.39x  terminale-espace-repere-coordonnees  ecran 05-appliquer
+           le PLUS petit  f=0.705  espace_ecrans.py:col         « lesquatrediagonales secoupentaucentre »
+           le moins       f=0.978  espace_ecrans.py:col         « lesquatrediagonales secoupentaucentre »
+   1.39x  terminale-espace-repere-coordonnees  ecran 07-question
+           le PLUS petit  f=0.606  espace_ecrans.py:col         « DanslecubeABCDEFGH munidurepèreA,AB,AD,AE, quellessontle »
+           le moins       f=0.840  espace_ecrans.py:col         « Metspause,etchoisis! »
+   1.38x  terminale-espace-plan-equation  ecran 07-question
+           le PLUS petit  f=0.705  espace_ecrans.py:col         « Metspause,etchoisis! »
+           le moins       f=0.970  espace_ecrans.py:carte_choix « A unedroite »
+   1.36x  terminale-der-optimisation  ecran 04-question
+           le PLUS petit  f=0.619  der_ecrans.py:carte_choix    « C f′(x)>0,lafonction monte »
+           le moins       f=0.840  der_ecrans.py:col            « Metspause,etchoisis! »
+
+PAR VIDEO : textes rapetisses · pire facteur · ecrans au-dessus du seuil
+  terminale-continuite-reconnaitre               17  0.655    0
+  terminale-der-composee                         18  0.602    2
+  terminale-der-composee-ecrire                  15  0.649    0
+  terminale-der-defi                             25  0.458    2
+  terminale-der-formules                         14  0.680    0
+  terminale-der-optimisation                     22  0.619    1
+  terminale-der-somme-produit-quotient           17  0.596    1
+  terminale-der-tangente                         14  0.613    1
+  terminale-der-variation                        18  0.598    2
+  terminale-espace-defi                          12  0.747    0
+  terminale-espace-droite-parametrique           19  0.705    0
+  terminale-espace-plan-equation                 23  0.705    1
+  terminale-espace-position-relative             16  0.808    0
+  terminale-espace-repere-coordonnees            30  0.606    3
+  terminale-espace-vecteurs                      26  0.451    3
+  terminale-ln-defi                              17  0.653    0
+  terminale-ln-definition                        13  0.705    1
+  terminale-ln-deriver                           12  0.698    1
+  terminale-ln-equation-inequation               14  0.747    0
+  terminale-ln-limite                            15  0.620    1
+  terminale-ln-proprietes                         8  0.817    0
+  terminale-ps-espace-angle                       4  0.916    0
+  terminale-ps-espace-calculer                    5  0.803    0
+  terminale-ps-espace-defi                        4  0.897    0
+  terminale-ps-espace-norme-distance              4  0.782    0
+  terminale-ps-espace-orthogonalite               4  0.945    0
+  terminale-ps-espace-plan-normal                 3  0.883    0
+  terminale-trigo-equation-cos                   13  0.740    0
+  terminale-trigo-etude-fonction                 17  0.722    0
+  terminale-trigo-inequation-cos                 23  0.705    1
+  terminale-trigo-primitives                     19  0.745    0
+  terminale-tvi-appliquer                        21  0.705    1
+  terminale-tvi-defi                             28  0.653    2
+  terminale-tvi-rediger                          12  0.671    1
+  terminale-tvi-unicite                          23  0.612    2

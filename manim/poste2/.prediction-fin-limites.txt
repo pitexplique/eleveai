@@ -1,0 +1,72 @@
+PREDICTION ECRITE AVANT LES WAV — 05/12/2026
+Regle § 7.3 : un repere ne se transporte pas sans etre remis a l'epreuve. Ecrite
+AVANT de mesurer, parce qu'apres coup un chiffre semble toujours normal.
+
+BASE : etalon MESURE de cette serie, 0,387 s/mot (126 clips, chef-durees-limites.py).
+⛔ C'est une PREDICTION, pas une mesure. Elle se verifie quand les 12 clips de fin
+   seront reenregistres : relancer chef-durees-limites.py et comparer.
+
+Fin actuelle des 12 (13 mots) :
+  « Entraine-toi sur eleveai point fr. Et abonne-toi : arobase eleveai neuf cent
+    soixante-quatorze. »
+Fin cible = standard du 26/11 (15 mots, lu dans 6e-angle-relations-short.json)
+            + le renvoi de la regle du groupe « avec » :
+  « Entraine-toi sur eleveai point f r, ou sur YouTube : eleveai neuf sept quatre !
+    Tu y trouveras l'episode complet sur <sujet>. »
+
+cle   mots act.  mots cible   delta mots   delta s PREDIT   duree PREDITE   plafond
+s1       13         27          +14          +5,42          111,2 s         sous
+s2       13         26          +13          +5,03          111,5 s         sous
+s3       13         25          +12          +4,64          123,4 s         ⛔ +5,4
+
+⭐ A COUPER SUR s3 : 5,4 s (le chef predit 5,3 s par la mesure des clips existants —
+  les deux concordent a 0,1 s pres, et c'est ce qui les rend croyables).
+⭐ Le standard du 26/11 ne pese que +2 mots sur notre fin actuelle : l'essentiel du
+  cout est le RENVOI, pas la phrase YouTube. Mon soupcon de depart etait faux.
+
+
+=====================================================================================
+LA MESURE, 06/12/2026 — ET LA PREDICTION EST FAUSSE DE −2,2 s SUR LES TROIS
+=====================================================================================
+Les 12 WAV refaits (generer-voix.ps1, -Debit -6). Durees du clip de fin, avant/apres :
+
+  clip                            avant   apres    delta   PREDIT   ecart
+  terminale-lim-reference-short    7,94   11,23    +3,29    +5,42   −2,13
+  terminale-lim-operations-short   7,94   10,85    +2,91    +5,03   −2,12
+  terminale-lim-infini-short       7,94   10,27    +2,33    +4,64   −2,31
+  terminale-lim-reference         (7,94)  13,41    +5,47       --      --
+  terminale-lim-operations        (7,94)  13,04    +5,10       --      --
+  terminale-lim-infini            (7,94)  12,44    +4,50       --      --
+  les SIX qui avaient deja le renvoi                −1,84 chacune
+
+⭐⭐ LA CAUSE EST LISIBLE DANS LE TABLEAU, et elle n'est pas un mauvais calcul : mes
+trois nombres predits tombent presque exactement sur les PAYSAGES (+5,42 vs +5,47 ·
++5,03 vs +5,10 · +4,64 vs +4,50). J'avais compte les mots du renvoi PAYSAGE
+(« les autres episodes de cette serie, et de quoi t'entrainer sur X ») en les
+attribuant aux SHORTS, dont le renvoi est plus court (« l'episode complet sur X »).
+⛔ Une prediction juste sur la mauvaise population reste fausse, et elle est PIRE
+qu'une prediction grossiere : ses trois chiffres concordaient entre eux.
+
+⭐⭐ ET UNE SECONDE CAUSE, QUI TOUCHE L'ETALON LUI-MEME. Meme sur les paysages, le
+compte en mots ne tombe juste que par chance : 0,387 s/mot est un etalon de PROSE,
+moyenne sur 126 clips. Ici on ne fait pas qu'AJOUTER des mots, on en RETIRE :
+« arobase eleveai neuf cent soixante-quatorze » part, et ces mots-la sont LENTS
+(chiffres epeles, « arobase »). Les mots qui arrivent sont des mots ordinaires.
+⛔ Un taux moyen ne predit pas une SUBSTITUTION de mots de poids differents.
+⭐ La forme juste : predire le RETIRE et l'AJOUTE separement, ou mesurer.
+
+=====================================================================================
+LE PLAFOND DES 118 s, RECALCULE SUR LA MESURE (somme des clips, hors queue audio)
+=====================================================================================
+  s1 reference-short    105,8 -> 109,1  ✅ sous le plafond
+  s2 operations-short   106,5 -> 109,4  ✅ sous le plafond
+  s3 infini-short       118,8 -> 121,2  ⛔ A COUPER : 3,2 s  (et non 5,4 ni 0,8)
+  s4 point-short        139,6 -> 137,7  ⛔ a couper : 19,7
+  s5 asymptote-short    164,7 -> 162,9  ⛔ a couper : 44,9
+  s6 defi-short         141,4 -> 139,6  ⛔ a couper : 21,6
+  ------------------------------------------------------------------
+  total a couper : 89,4 s  (et non 92,6, et non 105,4)
+
+⚠️ CE SONT DES SOMMES DE CLIPS, PAS DES DUREES DE VIDEO : la queue audio ajoute
++1,65 a +1,67 s sur un short, et les animations peuvent deborder. ⛔ Ne pas lire
+« 109,1 » comme « la video fait 109,1 s ». Le plafond se verifie sur le RENDU.

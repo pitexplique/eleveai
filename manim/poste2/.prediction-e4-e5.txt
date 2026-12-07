@@ -1,0 +1,87 @@
+PREDICTION AVANT LA PREMIERE IMAGE — relecture de e4 et e5 (30 ecrans)
+=======================================================================
+Ecrite le 02/12/2026 par la fille qui a ECRIT e4 et e5 le 01/12, AVANT d'avoir
+ouvert un seul PNG. ⛔ Apres coup, un chiffre semble toujours normal.
+
+CE SUR QUOI JE M'APPUIE, ET QUI N'EST PAS UNE IMAGE
+  · la SOURCE des deux episodes dans son etat du jour (lue, pas vue) ;
+  · mon dry run de la veille : 0 defaut franc sur les 16 familles, 1 PLACE 2/4 ;
+  · le releve de la mere (.relecture-102-limites.txt), qui a DEJA vu et valide a
+    l'image e4 04b, e4 05-appliquer et e5 04-question.
+⚠️ Donc je ne predis PAS ces trois-la en defaut : je predis ce qu'ils ont pu CREER.
+
+1. COMBIEN J'EN VERRAI
+   30 sur 30. Les 30 PNG existent (comptes : e4 = 15, e5 = 15).
+
+2. COMBIEN DE DEFAUTS, ET LESQUELS
+   FRANCS : je predis 2, et je les nomme.
+   ⭐ F1 — UNE TAILLE DIFFERENTE ENTRE DEUX LIGNES VOISINES, sur un ecran de
+      REDACTION a 5 lignes : e4 08-rediger, e5 08-rediger, ou les deux 10-finale.
+      La cause est lue dans la source : chaque ligne est posee par `self.t(s, fs,
+      larg=11.0)` (ou 11,2, ou 10,4 pour `page_finale`), donc chaque ligne est
+      RAPETISSEE INDEPENDAMMENT si elle depasse. La plus longue de e5 08-rediger
+      fait 64 caracteres (« au loin : on divise haut et bas par la plus grande
+      puissance de x ») contre 37 pour la plus courte : si la premiere est reduite
+      et la seconde non, deux lignes voisines d'un meme bloc n'ont pas la meme
+      police. ⛔ C'est la cause n° 2 de la mere, et aucun instrument ne la voit.
+      Meme risque sur e4 03-theoreme et e5 03-theoreme, qui melangent EXPRES des
+      fs de 30, 32 et 34 : la difference voulue et la reduction silencieuse
+      deviennent indiscernables a l'oeil.
+   ⭐ F2 — UN MUR AMBRE CONFONDU AVEC L'AXE DES ORDONNEES, e4 02-idee.
+      `g_mur(G, 0.0)` sur une fenetre `xr = (-0,8 ; 6,6)` : le mur x = 0 tombe
+      EXACTEMENT sur l'axe des ordonnees. Son z_index est -1, donc il passe
+      DERRIERE l'axe (blanc, stroke 2) ; mais il est plus epais (stroke 3) et
+      pointille, donc il devrait depasser de part et d'autre. La voix dit « la
+      droite ambre, en d egale zero, est un mur » : si l'eleve ne distingue pas le
+      mur de l'axe, l'ecran ne montre PAS ce que la voix nomme.
+      ⚠️ Et la fleche `g_fleche_infini(G, "y", 1)` est posee sur CE MEME axe.
+
+   MINEURS : je predis 3.
+   ⭐ m1 — e5 02-idee : la droite y = 100 du couloir traverse la graduation « 100 »
+      de l'axe des ordonnees. Elle part de `c2p(xr[0], 100)` avec xr[0] = -1,2,
+      donc elle passe a GAUCHE de l'axe, la ou la graduation est posee.
+      ⚠️ Le z_index de `g_couloir` est -1 et la graduation n'en a pas (0) : le
+      chiffre reste donc DEVANT, et c'est la raison pour laquelle je classe mineur
+      au lieu de franc. Je predis « lisible, mais un pointille ambre sort des deux
+      cotes du 100 ».
+   ⭐ m2 — e5 06-piege : meme chose, en pire, parce que `grad_y = (2, 3)` et le
+      couloir est centre sur L = 2. La graduation « 2 » est pile sur la droite.
+   ⭐ m3 — e4 05-appliquer : le « 2 » ambre pose par `g_valeur_axe` est sous le mur
+      x = 2, donc le mur pointille le traverse verticalement. La mere l'a deja vu
+      et valide (« la graduation 2 seule sous le mur »), et `_g_etiq` passe par
+      `_lisible` (lisere noir + z_index 10) : le chiffre devrait tenir. Je predis
+      donc « vu, et acceptable » — mais je le regarde, parce qu'un pointille qui
+      coupe un chiffre se lit comme un chiffre barre.
+
+   ⚠️ CE QUE JE PREDIS ABSENT, et c'est aussi une prediction :
+      0 BAS et 0 BORD a l'image (mes quatre gardes mesures les ont deja sortis la
+      veille) · 0 etiquette de courbe traversee par sa courbe dans e4 et e5, parce
+      que ces deux episodes n'appellent JAMAIS `g_etiq_courbe` (verifie par grep :
+      zero occurrence dans les deux fichiers) — c'est la famille n° 4 de la mere,
+      et elle devrait etre vide chez moi.
+
+3. LES MATHEMATIQUES
+   Je predis 0 faute de calcul, et je le dis avec son mode : j'ai recalcule 73
+   valeurs le 01/12 (73 justes). ⛔ MAIS CE CHIFFRE NE VAUT PLUS : la mere a
+   reecrit les CARTES de e4 04-question, e5 04-question et e5 07-question, et les
+   voix des shorts montrent que les justifications des leurres ont ete retirees.
+   ⭐ Donc je predis un risque REEL, et ce n'est pas un calcul :
+      P1 — une CARTE qui ne dit plus ce que la VOIX dit (regle : la question dit a
+      l'ecran exactement ce que la voix dit, mot pour mot). Si la carte a perdu sa
+      justification et que la voix l'a gardee, l'ecran et la voix divergent, et
+      AUCUN instrument ne le voit : `q_montrer_choix` ne cherche que « A : ».
+      Je predis 1 a 3 cartes dans ce cas sur mes six questions.
+      P2 — la devinabilite par la longueur (§ 4.6) a pu basculer : mes leurres
+      portaient leur fausse justification, donc la bonne reponse etait la plus
+      COURTE. Des leurres raccourcis peuvent rendre la bonne reponse la plus
+      LONGUE. Je predis au moins une question dans ce cas.
+
+4. CE QUI RENDRAIT CETTE PREDICTION FAUSSE, ET JE LE VEUX ECRIT
+   · si je trouve plus de 4 francs, c'est que j'ai sous-estime les corrections a
+     chaud : une correction non remesuree en cree une autre, la mere l'a paye 4
+     fois aujourd'hui, et je n'ai pas vu ces corrections ;
+   · si je trouve 0 franc, c'est que la reduction silencieuse de `self.t(larg=)`
+     est moins visible que je ne le crois, et F1 est a retirer de la liste des
+     causes de la serie ;
+   · si P1 est faux (les cartes et les voix concordent), alors la mere a corrige
+     les DEUX cotes, et c'est a dire dans le releve, pas a taire.

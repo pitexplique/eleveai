@@ -59,7 +59,17 @@ while IFS='|' read -r script scene dossier nom cle res; do
   bash manim/poste2/4e_hd.sh "manim/scripts/4e/$script.py" "$scene" "$nom" \
        "manim/scripts/4e/media-hd-$cle" "manim/sorties/$dossier" ${res:+"$res"} < /dev/null || {
     echo "⛔ ECHEC sur $nom — on s'arrête là plutôt que d'enchaîner à l'aveugle"; exit 1; }
-  python manim/poste2/verifier-zone-margo.py "manim/sorties/$dossier/$nom.mp4" --pas 0.4 \
+  # ⛔⛔ `-X utf8` N'EST PAS UNE COQUETTERIE, MESURE LE 01/12/2026 A L'EXECUTION :
+  # `sys.stdout.encoding` vaut `cp1252` ici, et le SEUL `print` de cet outil qui porte un
+  # glyphe hors cp1252 est celui de sa branche d'ALARME (« ⛔ N instants ou quelque chose
+  # recouvre Ti-Margo »). Sans ce drapeau : le cas sain imprime sa ligne rassurante et le
+  # cas FAUTIF meurt avant de l'ecrire, donc `sed -n '2p'` n'affiche RIEN -- et comme la
+  # sortie passe dans un tube, `$?` vaut 0 et le lot enchaine sur le short suivant.
+  # ⭐ Un short HD ou quelque chose recouvre Ti-Margo passait donc en SILENCE.
+  # ⚠️ Le statut reste avale par le tube : c'est la ligne LUE qui alarme, pas le code de
+  #    sortie. Le reparer demanderait de toucher le flot de ce lot, qui sert une serie deja
+  #    rendue -- ce n'est pas fait ici.
+  python -X utf8 manim/poste2/verifier-zone-margo.py "manim/sorties/$dossier/$nom.mp4" --pas 0.4 \
     < /dev/null | sed -n '2p'
 # ⛔ `tr -d` : git livre ce fichier en CRLF, et le 
 # tr -d : git livre ce fichier en CRLF, et le retour chariot se retrouverait dans le

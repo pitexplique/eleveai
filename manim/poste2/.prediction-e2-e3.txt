@@ -1,0 +1,59 @@
+PREDICTION ECRITE AVANT LA PREMIERE IMAGE — relecture e2 + e3 (30 ecrans)
+=========================================================================
+Ecrite par la session qui a ECRIT e2 et e3. Je connais donc mes sources, et
+c'est justement ce qui rend ma prediction interessante : si l'oeil trouve ce
+que l'auteur n'attendait pas, c'est l'oeil qui gagne.
+
+PORTEE PREVUE : 30 ecrans sur 30 (e2-01 a e2-15, e3-01 a e3-15).
+
+COMBIEN J'EN ATTENDS : 4 a 7 defauts, dont 0 a 1 FRANC.
+  Les instruments rendent 0 defaut franc et 17 familles sur 17 ; je m'attends
+  donc a du mineur et a de l'invisible, pas a du grossier.
+
+PAR FAMILLE, DE LA PLUS PROBABLE A LA MOINS :
+
+1) ETIQUETTE TRAVERSEE PAR SA COURBE (famille 4, mineure) — j'en attends 2 a 4.
+   C'est la plus mecanique : `_g_etiq` ne compare qu'aux TEXTES, jamais aux
+   traces, et j'ai pose 9 etiquettes de courbe sur mes deux episodes.
+   Les plus exposees : e2-05-04-question (DEUX courbes, x au carre et 1/x, avec
+   un registre d'etiquettes PARTAGE que j'ai bricole a la main), e3-03-02-idee
+   et e3-07-05-appliquer (hyperboles qui s'aplatissent sous leur etiquette).
+
+2) DEUX BLOCS VOISINS DE TAILLES DIFFERENTES (famille 2) — j'en attends 1 a 2.
+   Le rapetissement est silencieux dans `t(larg=)` / `col()` / `sous()`, et mes
+   ecrans a deux colonnes sont les candidats : e2-06-04b, e2-10-07b, e2-13-09b,
+   e3-06-04b, e3-10-07b, e3-13-09b. Le plus suspect : e2-10-07b-reponse, ou la
+   colonne de gauche porte « racine de x fois (racine de x − 1) » (long) a cote
+   d'un rappel court.
+
+3) UN TEXTE POSE SUR UNE FIGURE (famille 1, FRANC) — j'en attends 0 a 1.
+   Mon seul vrai risque est e2-02-01-situation : c'est le seul ecran ou j'ai
+   DESSINE un objet a moi (le HUD de jeu, trois `SurroundingRectangle` et leurs
+   libelles) au lieu de passer par le socle. Si quelque chose est pose sur autre
+   chose, c'est la. Second candidat : e2-04-03-theoreme, ou la table occupe 4,28
+   de hauteur sur les 4,3 offerts — il reste 0,02 de marge, et rien ne verifie
+   que le titre ne descend pas dedans.
+
+4) DEUX BLOCS QUI SE TOUCHENT (famille 3) — j'en attends 0 a 2.
+   Je n'ai aucune mesure d'espacement VERTICAL entre blocs : j'ai mesure les
+   cotes basses (de −1,68 a −1,91 sur mes six ecrans de question) et jamais les
+   ecarts. La mere a trouve exactement ce defaut sur e1-04b, cree par sa propre
+   correction ; mes `09b-correction` ont la meme forme a deux colonnes.
+
+5) UN ECRAN DE QUESTION QUI DONNE SA REPONSE (famille 5) — j'en attends 0 a 1,
+   et je designe le coupable AVANT de regarder : e3-05-04-question. J'y rappelle
+   volontairement la courbe de (2x + 1)/x avec son couloir ambre en y = 2 et sa
+   graduation « 2 » sur l'axe — alors que la question porte sur (3x² − x)/(x² + 1)
+   et que la bonne reponse est B = 3. Un eleve qui lit « 2 » a l'ecran pendant
+   qu'on lui demande une limite peut tres bien choisir la carte qui porte un 2
+   SANS SAVOIR. J'ai documente ce choix dans l'en-tete du fichier ; l'image dira
+   s'il tient. Si c'est non, c'est MON erreur d'ecriture, pas celle du socle.
+
+CE QUE JE N'ATTENDS PAS, ET QUI SERAIT UNE SURPRISE :
+  - une faute de mathematiques (j'ai recalcule 48 valeurs sur 48 le 01/12, mais
+    ces 48 etaient les valeurs ANNONCEES A LA VOIX ; les nombres qui ne sont
+    qu'a l'ecran — graduations, cotes de `_m_etiq`, cases de la table — n'ont
+    PAS tous ete recalcules. C'est la ou une faute peut dormir) ;
+  - un ecran manquant ou coupe : le dry run rend 15/15 sur les deux.
+
+CHIFFRE UNIQUE, POUR ETRE PRIS AU MOT : 5 defauts, dont 1 franc.

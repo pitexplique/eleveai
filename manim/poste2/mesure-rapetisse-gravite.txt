@@ -1,0 +1,98 @@
+journaux listes : 65
+journaux LUS (sonde armee) : 65 / 65
+gestes lus : 2221
+ECARTES, avec leur raison :
+    1463  decor sans texte
+      30  badge de ceinture (voulu)
+
+serie                      illisible  genant  a surv.   sain
+continuite-TVI                     0       6       52     43
+derivation                         0      18      101     24
+derivation (short)                 0      11       44     16
+espace                             0      18       80     28
+espace (short)                     0       0        6      6
+logarithme                         0       5       52     22
+logarithme (short)                 0       9       26     17
+produit scalaire                   0       0        8     16
+produit scalaire (short)           0       0        7      6
+sinus-cosinus                      0       2       47     23
+sinus-cosinus (short)              0       7       18     10
+TOTAL                              0      76      441    211
+
+TOUS LES CAS SOUS 20 px (76) :
+   14.4 px  f=0.451  terminale-espace-vecteurs  07-question    col           « Levecteuruapourcoordonnées 1;2;3, etlevecteurvapourc »
+   14.4 px  f=0.705  terminale-espace-vecteurs  04b-reponse    col           « A:lasomme,pasladifférence »
+   14.7 px  f=0.458  terminale-der-defi  04-question    carte_choix   « A leproduitetlacomposée »
+   14.8 px  f=0.705  terminale-espace-repere-coordonnees  04b-reponse    col           « A:lasomme,divisionoubliée »
+   15.4 px  f=0.593  terminale-trigo-inequation-cos-short  00-accroche    pose          « Lamoitiéducercle,enuneseconde »
+   15.7 px  f=0.714  terminale-ln-limite-short  02b-reponse    pose          « B:−1/e≈−0,37estunMINIMUM »
+   16.0 px  f=0.729  terminale-ln-deriver-short  02b-reponse    pose          « A:u′nondivisé·C:5sortiduln »
+   16.1 px  f=0.705  terminale-espace-repere-coordonnees  04b-reponse    col           « B:unvecteur,pasunpoint »
+   16.3 px  f=0.652  terminale-trigo-primitives-short  00-accroche    pose          « Primitiver,c'esttourneràl'envers »
+   16.7 px  f=0.521  terminale-der-defi  04-question    carte_choix   « B leproduitseul:e^(−t/2) estsapropredérivée »
+   16.8 px  f=0.646  terminale-trigo-equation-cos-short  02-question    carte_choix   « A deux,commetoujours »
+   16.8 px  f=0.705  terminale-tvi-unicite  06-piege       col           « monotoneSURl'intervalle detravail—ailleurs, çanecomp »
+   16.8 px  f=0.764  terminale-der-composee-ecrire-short  01-image       chaine        « 5 +1 ×2 12 »
+   16.9 px  f=0.766  terminale-der-composee-ecrire-short  01-image       chaine        « 5 ×2 +1 11 »
+   17.0 px  f=0.705  terminale-tvi-appliquer  01-situation   col           « maisonnesaitpasquand »
+   17.1 px  f=0.634  terminale-ln-deriver-short  01-image       pose          « lamontéeestdevenuel'avancée »
+   17.4 px  f=0.705  terminale-espace-vecteurs  07b-reponse    col           « unseulécart,etc'estfini »
+   17.7 px  f=0.680  terminale-der-formules  07b-reponse    t             « enx=1:+1àdroite,+0,5enhaut »
+   17.8 px  f=0.714  terminale-ln-defi-short  01-image       pose          « latangenteestHORIZONTALE »
+   17.8 px  f=0.808  terminale-der-tangente-short  02b-reponse    pose          « A:le(x−2)manque B:penteethauteuréchangées »
+   17.9 px  f=0.894  terminale-der-variation-short  02b-reponse    pose          « Binverselesdeuxsignes C:uneinflexiongardelesigne »
+   18.0 px  f=0.705  terminale-espace-vecteurs  09-defi        col           « Metspause,etcherche! »
+   18.1 px  f=0.602  terminale-trigo-equation-cos-short  00-accroche    pose          « Unedroite,etlecerclerépond »
+   18.1 px  f=0.705  terminale-espace-repere-coordonnees  02-idee        col           « quedeszérosetdesuns »
+   18.3 px  f=0.705  terminale-der-variation  04b-reponse    t             « Cinverse:f′<0mesureuneDÉCROISSANCE »
+   18.3 px  f=0.705  terminale-trigo-inequation-cos  07b-reponse    col           « netoucheaucuneborne »
+   18.3 px  f=0.730  terminale-ln-deriver-short  02b-reponse    pose          « u=5x,u′=5 5/(5x)=1/x:le5DISPARAÎT »
+   18.3 px  f=0.764  terminale-der-composee-short  01-image       pose          « 3×2=6 lesrapportsseMULTIPLIENT »
+   18.5 px  f=0.974  terminale-der-composee-short  02b-reponse    pose          « mais(ln(5x+1))′=5/(5x+1) le5sesimplifie,ilnepartpas »
+   18.6 px  f=0.620  terminale-ln-limite  10-finale      t             « L'asymptoteHORIZONTALEdeexpdevient,aumiroir,celledel »
+   18.6 px  f=0.690  terminale-ln-deriver-short  01-image       pose          « pente≈0,37:presqueplate »
+   18.6 px  f=0.716  terminale-trigo-inequation-cos-short  02b-reponse    pose          « l'arcàDROITEdelaverticale »
+   18.6 px  f=0.774  terminale-ln-defi-short  02b-reponse    pose          « f′(x)=1−1/xs'annuleen1 négativeavant,positiveaprès »
+   18.6 px  f=0.843  terminale-trigo-etude-fonction-short  02b-reponse    pose          « CconfonddérivéeetOPPOSÉ »
+   18.8 px  f=0.725  terminale-der-variation-short  02-question    carte_choix   « C unpointd'inflexion »
+   18.9 px  f=0.705  terminale-continuite-reconnaitre  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-der-optimisation  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-espace-droite-parametrique  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-espace-plan-equation  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-espace-repere-coordonnees  04-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-espace-repere-coordonnees  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-espace-vecteurs  04-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-ln-defi  04-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-ln-limite  07-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-tvi-appliquer  04-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.705  terminale-tvi-unicite  04-question    col           « Metspause,etchoisis! »
+   18.9 px  f=0.729  terminale-der-composee-ecrire  03-theoreme    chaine        « x 3x+1 u u⁴ (3x+1)⁴ »
+   19.0 px  f=0.592  terminale-der-defi  07-question    carte_choix   « C positifpuisnégatif »
+   19.1 px  f=0.596  terminale-der-somme-produit-quotient  04-question    carte_choix   « A 2x×1/x,onmultiplie lesdeuxdérivées »
+   19.1 px  f=0.596  terminale-espace-vecteurs  07-question    carte_choix   « B onnepeutpassavoir »
+   19.1 px  f=0.598  terminale-der-variation  04-question    carte_choix   « C croissante,f′mesure lacroissance »
+   19.2 px  f=0.687  terminale-der-composee-ecrire-short  03-commentaire pose          « Etcelle-là, h(x)=√(x+1) tuladécomposescomment? »
+   19.2 px  f=0.738  terminale-der-composee  04b-reponse    t             « Aoubliel'intérieur:l'erreurn°1duchapitre »
+   19.2 px  f=0.871  terminale-der-optimisation-short  02b-reponse    pose          « A(5)=5×5=25:uncarré »
+   19.3 px  f=0.602  terminale-der-composee  04-question    carte_choix   « A e³ˣ,l'exponentielle estsapropredérivée »
+   19.3 px  f=0.603  terminale-espace-vecteurs  07b-reponse    gauche        « lemêmefacteurpartout »
+   19.3 px  f=0.705  terminale-ln-definition  07b-reponse    col           « unehorizontale,même trèsbasse,coupeln enUNseulpoint »
+   19.3 px  f=0.705  terminale-trigo-inequation-cos  07b-reponse    col           « unseulmorceau:l'arc »
+   19.3 px  f=0.838  terminale-ln-equation-inequation-short  02b-reponse    pose          « C:ln10−ln2=ln5≈1,61 »
+   19.4 px  f=0.606  terminale-espace-repere-coordonnees  07-question    col           « DanslecubeABCDEFGH munidurepèreA,AB,AD,AE, quellesso »
+   19.4 px  f=0.646  terminale-der-variation  10-finale      t             « Lesignedef′donnelesensdef:positiveellemonte,négative »
+   19.4 px  f=0.745  terminale-espace-plan-equation  06-piege       col           « dansl'espace, troisinconnuesdonnentunplan »
+   19.4 px  f=0.810  terminale-ln-proprietes-short  02b-reponse    pose          « A:3²prispour3³—3,30 C:lecarréSURleln—1,21 »
+   19.5 px  f=0.650  terminale-espace-repere-coordonnees  06-piege       col           « etpourtantBest4foisplusloin »
+   19.5 px  f=0.885  terminale-der-defi-short  02b-reponse    pose          « AetCnes'annulentjamais: doncpasdesommet »
+   19.6 px  f=0.611  terminale-der-composee  07-question    carte_choix   « C 2x(x²+1)²,ongarde justel'intérieur »
+   19.6 px  f=0.612  terminale-tvi-unicite  07-question    carte_choix   « B quefsoitstrictementmonotone »
+   19.6 px  f=0.613  terminale-der-tangente  07-question    carte_choix   « B y=3x+1,ongarde f(1) »
+   19.6 px  f=0.653  terminale-ln-defi  10-finale      t             « UnexercicetypebacaveclnsefaitenCINQtemps,etonn'ensau »
+   19.7 px  f=0.756  terminale-trigo-inequation-cos-short  02b-reponse    pose          « A:l'arcdegauche(cos<0) »
+   19.8 px  f=0.619  terminale-der-optimisation  04-question    carte_choix   « C f′(x)>0,lafonction monte »
+   19.8 px  f=0.709  terminale-der-composee-ecrire  09b-correction t             « c'estcettedécompositionquisertàDÉRIVER »
+   19.8 px  f=0.760  terminale-der-formules-short  02b-reponse    pose          « enx=2:40aulieude20 »
+   19.8 px  f=0.760  terminale-der-optimisation  06-piege       col           « sur[0;5]:Amontepartout maxauBORD:x=5,A=150 »
+   19.9 px  f=0.622  terminale-der-defi  07-question    carte_choix   « B négatifpuispositif, commeunminimum »
+   19.9 px  f=0.711  terminale-espace-repere-coordonnees  06-piege       col           « seulementsilerepère »
