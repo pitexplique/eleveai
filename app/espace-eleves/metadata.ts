@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 // La page tient la 2e place de la SERP de marque (constat Bing 25/07) : ce
 // texte est la vitrine « élève » vue des moteurs. Aucune promesse datée.
+// 07/12/2026 : maths seules (plus « cinq coachs »), plus de « gratuit ».
 export const metadata: Metadata = {
-  title: "Apprendre à ton rythme, du CP au Bac",
+  title: "Ton espace élève : coach de maths et tableau de bord, du CP à la Terminale",
   description:
-    "Ton espace EleveAI : cinq coachs (maths, français, anglais, espagnol, IA), la dictée et les mots du jour, des parcours pour faire le point et des machines pour comprendre. Gratuit, du CP au Bac.",
+    "Ton espace EleveAI : le coach de maths de ta classe, les exercices interactifs, les vidéos et ton tableau de bord pour te voir progresser. Du CP à la Terminale.",
   alternates: {
     canonical: "https://www.eleveai.fr/espace-eleves",
   },
@@ -19,12 +20,12 @@ export const metadata: Metadata = {
     siteName: "EleveAI",
     title: "Espace élèves | EleveAI",
     description:
-      "Cinq coachs, des rituels chaque jour, des parcours et des machines pour comprendre — tous tes outils au même endroit, du CP au Bac.",
+      "Le coach de maths de ta classe, les exercices, les vidéos et ton tableau de bord, du CP à la Terminale.",
   },
   twitter: {
     card: "summary",
     title: "Espace élèves | EleveAI",
     description:
-      "Ton coach personnel dans cinq matières. Progresse notion par notion, du CP au Bac.",
+      "Entraîne-toi avec le coach de maths et regarde-toi progresser, du CP à la Terminale.",
   },
 };

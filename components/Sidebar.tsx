@@ -198,7 +198,7 @@ export default function Sidebar({
         kind: "link",
         href: "/espace-eleves",
         label: "Espace Élèves",
-        description: "Méthode encadrée • traces IA • progression réelle.",
+        description: "Le coach, tes exercices, ton tableau de bord.",
         icon: <GraduationCap className="h-4 w-4 text-green-400" />,
       },
       {
