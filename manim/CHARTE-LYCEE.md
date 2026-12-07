@@ -1,4 +1,4 @@
-# Charte des vidéos du LYCÉE (2de → Tle) — BROUILLON à valider par Frédéric
+# Charte des vidéos du LYCÉE (2de → Tle)
 
 Rédigée le 07/12/2026 à sa demande : « il va falloir une charte commune pour les vidéos », puis
 « écris la charte pour le lycée ». Du CP à la 6e, ce sont les dessins animés Ti Margo, qui ont leurs propres règles :
@@ -9,7 +9,7 @@ Une NOUVELLE vidéo de lycée suit cette charte. Les vidéos déjà rendues ne s
 
 ---
 
-## 0. ⏳ LA décision à prendre : le fond
+## 0. Le fond : ARDOISE (✅ choisi par Frédéric le 07/12/2026 : « A, ardoise »)
 
 Aujourd'hui, deux styles coexistent au lycée :
 
@@ -34,7 +34,7 @@ reposant sur téléphone le soir ; on retrouve l'unité de la chaîne, où tout 
 **Proposition (B) : garder le carnet clair** tel qu'il est validé. C'est sérieux, ça fait « manuel », les formules
 LaTeX y sont très nettes. Mais c'est éblouissant une fois projeté.
 
-➡ Frédéric choisit A ou B. Le reste de la charte vaut pour les deux.
+✅ **A choisi le 07/12/2026.** Codé dans `lycee_commun.py` (`STYLE_LYCEE`, ardoise par défaut). Image d'essai : `manim/essai-style-lycee-ardoise.png`. La série primitives / intégrales reste en carnet clair (ses scripts posent `STYLE_LYCEE=clair`).
 
 ---
 
@@ -92,7 +92,6 @@ avant lui. Au lycée, le short compte pour 1/4 de l'effort, le paysage pour 3/4 
 
 ## 5. Ce qui reste à faire une fois la charte validée
 
-- Si A : ajouter un `fond_ardoise()` et la palette ardoise à `lycee_commun.py`, et faire une image d'essai
-  (`EssaiStyleLycee`) à montrer à Frédéric avant toute vidéo.
+- ✅ 07/12 : palette ardoise dans `lycee_commun.py`, image d'essai faite.
 - Mettre une ligne dans `REGLES.md` : « Lycée : voir CHARTE-LYCEE.md » (l'exception au fond noir y est déjà notée).
 - Les prochaines séries de lycée (2de, 1re, Tle) partent toutes de `lycee_commun.py`, plus de `exp_commun.py` seul.

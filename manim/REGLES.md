@@ -86,6 +86,7 @@ Les vidéos sont **muettes** (choix du 13/07 pour produire en volume sans goulot
   4. Correction
   5. À retenir (3 lignes max) + signature `SIGNATURE`
 - **Fond noir** (défaut Manim), textes blancs, français partout.
+- ⛔ **LYCÉE (2de → Tle) : voir `manim/CHARTE-LYCEE.md`** (07/12/2026) : carnet sur fond ARDOISE, socle `scripts/terminale/lycee_commun.py`.
 
 ## ⛔ Les CEINTURES de difficulté — RÈGLE DU 11/10/2026
 
@@ -387,3 +388,16 @@ rencontre la réponse sans avoir rien reçu en échange.
 l'aperçu du lecteur) et `vignette` (le `.webp`, servi dans la galerie `/video` et les
 listes — « la PREMIÈRE chose que l'élève lit, avant d'avoir cliqué »). ⛔ Rien à voir avec
 une miniature YouTube : la publication n'est pas notre affaire.
+
+## ⛔⛔ LES MATHS EN VRAI RENDU LaTeX (Frédéric, 06/12/2026)
+
+Frédéric : « dans les vidéos il est important d'avoir rendu latex vrai ecriture de maths ! » — et : « il y a une commande sur manim ».
+
+- Dans toute NOUVELLE vidéo Manim, une formule (intégrale avec ses bornes, fraction, exposant, exp, ln, dérivée) s'écrit avec
+  `MathTex(...)` (ou `Tex(...)` pour du texte mêlé de maths), plus avec `Text` ni avec le `formule()` de `exp_commun.py`.
+- **Il faut LaTeX sur le poste.** Poste 1 : MiKTeX installé le 06/12/2026. Sur un autre poste (le poste 2), l'installer une fois :
+  `winget install MiKTeX.MiKTeX`, puis vérifier `latex --version` et `dvisvgm --version`. Sans LaTeX, `MathTex` plante au rendu :
+  on le dit à Frédéric, on ne revient pas à `Text` en silence.
+- ⚠️ L'audit de synchro (`AUDIT=1`) ne lit que les `Text` : il ne voit pas les nombres d'un `MathTex`. Le calage mot à mot reste
+  fait à la main (`montrer`, un `MathTex` par morceau dit) et se vérifie sur les images.
+- Les vidéos déjà rendues ne sont pas refaites pour cela.

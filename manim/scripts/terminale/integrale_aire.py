@@ -32,6 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+__import__("os").environ.setdefault("STYLE_LYCEE", "clair")  # série rendue en carnet clair (06/12) : voir CHARTE-LYCEE.md
 from lycee_commun import *  # noqa: E402,F401,F403
 
 # ── les valeurs dites par la voix, vérifiées ────────────────────────────────

@@ -47,6 +47,25 @@ FOND_CARTE_L = "#ffffff"
 FOND_JUSTE_L = "#dcebd0"
 EAU = "#3b82c4"
 MARGO_CORPS, MARGO_TRAIT = "#7f9a4a", "#4d6327"
+
+# ⛔⛔ CHARTE LYCÉE (manim/CHARTE-LYCEE.md) — Frédéric, 07/12/2026 : « A, ardoise ».
+# Même carnet (quadrillage, une encre, un accent, margouillat sur le mur), mais CLAIR SUR SOMBRE :
+# on projette sans éblouir, c'est reposant le soir, et la chaîne garde son fond sombre.
+# Toute NOUVELLE vidéo lycée est en ardoise. La série primitives / intégrales (06/12) a été rendue en
+# carnet clair : ses scripts posent STYLE_LYCEE=clair, pour qu'une correction ne change pas de style en cours de série.
+STYLE_LYCEE = os.environ.get("STYLE_LYCEE", "ardoise")
+if STYLE_LYCEE == "ardoise":
+    PAPIER = "#1b2733"          # le fond ardoise
+    ENCRE = "#eef2f6"           # la craie
+    ACCENT = "#f59e4b"
+    ACCENT_FONCE = "#f59e4b"    # sur l'ardoise, l'accent se lit tel quel
+    GRIS_L = "#9fb0c3"
+    VERT_L = "#7bc96f"
+    ROUGE_L = "#ef6b6b"
+    FOND_CARTE_L = "#243445"    # une carte, un ton au-dessus de l'ardoise
+    FOND_JUSTE_L = "#24402a"
+    EAU = "#5aa7e6"
+    MARGO_CORPS, MARGO_TRAIT = "#93b25a", "#c7dba0"
 MARGO_PLACE = (5.95, 2.95)      # le mur, en haut à droite
 MARGO_ANGLE = 25 * DEGREES
 TITRE_LARG = 10.2              # un titre ne passe jamais sous le margouillat
@@ -266,7 +285,7 @@ class LyceeBase(ExpBase):
         return super().encadrer(mob, color)
 
     def pastille_num(self, k, color=ENCRE, r=0.24):
-        n = _muet(Text(str(k), font_size=30, color=WHITE, weight=BOLD))
+        n = _muet(Text(str(k), font_size=30, color=PAPIER, weight=BOLD))  # la couleur du fond : lisible en clair ET en ardoise
         return VGroup(Circle(radius=r, fill_color=color, fill_opacity=1, stroke_width=0), n)
 
     def morceaux(self, ligne, parts, color=None, weight=NORMAL):
