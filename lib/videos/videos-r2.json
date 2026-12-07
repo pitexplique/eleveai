@@ -8296,6 +8296,24 @@
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
  },
+ "cm1-fraction-disque-lumiere": {
+  "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere.mp4",
+  "poster": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-miniature.png",
+  "vignette": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
+ "cm1-fraction-disque-lumiere-short": {
+  "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short.mp4",
+  "poster": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short-miniature.png",
+  "vignette": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
  "cm1-frac-lire": {
   "fichier": "cm1/maths/fractions/01-lire/eleveai-maths-cm1-frac-lire.mp4",
   "poster": "cm1/maths/fractions/01-lire/eleveai-maths-cm1-frac-lire.png",
@@ -17961,6 +17979,78 @@
   "youtube": "HSWJPC9hEnU",
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=geometrie_espace&microId=espace_vecteurs&display=simple"
  },
+ "terminale-lim-asymptote": {
+  "fichier": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.mp4",
+  "poster": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.png",
+  "vignette": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote.vignette.webp",
+  "titre": "Atteindra-t-elle vraiment 100 % ? · Identifier une asymptote à partir d'une limite · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_asymptote&display=simple"
+ },
+ "terminale-lim-defi": {
+  "fichier": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.mp4",
+  "poster": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.png",
+  "vignette": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi.vignette.webp",
+  "titre": "Combien de poissons le lagon peut-il nourrir ? · Exercice type bac sur les limites de fonctions · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_defi&display=simple"
+ },
+ "terminale-lim-infini": {
+  "fichier": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.mp4",
+  "poster": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.png",
+  "vignette": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini.vignette.webp",
+  "titre": "Son signal arrive-t-il encore ? · Calculer une limite en l'infini · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_infini&display=simple"
+ },
+ "terminale-lim-operations": {
+  "fichier": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.mp4",
+  "poster": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.png",
+  "vignette": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations.vignette.webp",
+  "titre": "Le score s'emballe-t-il aussi ? · Utiliser les opérations sur les limites · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_operations&display=simple"
+ },
+ "terminale-lim-operations-short": {
+  "fichier": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.mp4",
+  "poster": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.png",
+  "vignette": "terminale/maths/analyse/lim-operations/eleveai-maths-terminale-lim-operations-short.vignette.webp",
+  "titre": "∞ − ∞ fait 0 ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_operations&display=simple"
+ },
+ "terminale-lim-point": {
+  "fichier": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.mp4",
+  "poster": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.png",
+  "vignette": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point.vignette.webp",
+  "titre": "Combien de temps pour remplir ? · Calculer une limite en un point · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_point&display=simple"
+ },
+ "terminale-lim-reference": {
+  "fichier": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.mp4",
+  "poster": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.png",
+  "vignette": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference.vignette.webp",
+  "titre": "Quelle taille fait ta part ? · Connaître les limites des fonctions de référence · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_reference&display=simple"
+ },
+ "terminale-lim-reference-short": {
+  "fichier": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.mp4",
+  "poster": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.png",
+  "vignette": "terminale/maths/analyse/lim-reference/eleveai-maths-terminale-lim-reference-short.vignette.webp",
+  "titre": "Où va 1/x² ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_reference&display=simple"
+ },
  "terminale-ln-defi": {
   "fichier": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi.mp4",
   "poster": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi.png",
@@ -22911,5 +23001,1553 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple"
+ },
+ "margo-fra-ce1-partage": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage-miniature.vignette.webp",
+  "titre": "La pizza du pizzaïolo : partager en parts égales — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple"
+ },
+ "margo-fra-ce1-partage-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short-miniature.vignette.webp",
+  "titre": "Le gâteau des deux frères : partager en parts égales — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple"
+ },
+ "margo-fra-ce1-demi": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage-miniature.vignette.webp",
+  "titre": "La baguette du boulanger : un demi, la moitié — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple"
+ },
+ "margo-fra-ce1-demi-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short-miniature.vignette.webp",
+  "titre": "La pomme coupée : un demi, la moitié — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple"
+ },
+ "margo-fra-ce1-quart": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage-miniature.vignette.webp",
+  "titre": "Le potager de la jardinière : un quart — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple"
+ },
+ "margo-fra-ce1-quart-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short-miniature.vignette.webp",
+  "titre": "La pizza en quatre : un quart — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple"
+ },
+ "margo-fra-ce1-tiers": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage-miniature.vignette.webp",
+  "titre": "La planche du menuisier : un tiers — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple"
+ },
+ "margo-fra-ce1-tiers-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short-miniature.vignette.webp",
+  "titre": "Le ruban des cadeaux : un tiers — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple"
+ },
+ "margo-fra-ce1-unitaires": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage-miniature.vignette.webp",
+  "titre": "Les tablettes du chocolatier : cinquième, sixième, dixième… — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple"
+ },
+ "margo-fra-ce1-unitaires-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short-miniature.vignette.webp",
+  "titre": "La galette en six : cinquième, sixième, dixième… — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple"
+ },
+ "margo-fra-ce1-vocabulaire": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage-miniature.vignette.webp",
+  "titre": "La fenêtre du vitrier : numérateur et dénominateur — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple"
+ },
+ "margo-fra-ce1-vocabulaire-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short-miniature.vignette.webp",
+  "titre": "Les cases du jeu : numérateur et dénominateur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple"
+ },
+ "margo-fra-ce1-representer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage-miniature.vignette.webp",
+  "titre": "Le mur de la peintre : dessiner une fraction — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple"
+ },
+ "margo-fra-ce1-representer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short-miniature.vignette.webp",
+  "titre": "Le drapeau à colorier : dessiner une fraction — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple"
+ },
+ "margo-fra-ce1-jusqu-a-un": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage-miniature.vignette.webp",
+  "titre": "La meule de la fromagère : les fractions jusqu'à un — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple"
+ },
+ "margo-fra-ce1-jusqu-a-un-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short-miniature.vignette.webp",
+  "titre": "La tarte entière : les fractions jusqu'à un — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple"
+ },
+ "margo-fra-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les gâteaux du cuisinier : comparer des fractions — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple"
+ },
+ "margo-fra-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Les deux murs peints : comparer des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple"
+ },
+ "margo-fra-ce1-plus-on-partage": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage-miniature.vignette.webp",
+  "titre": "Les crêpes de la crêpière : plus on partage, plus c'est petit — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple"
+ },
+ "margo-fra-ce1-plus-on-partage-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short-miniature.vignette.webp",
+  "titre": "Le chocolat partagé : plus on partage, plus c'est petit — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple"
+ },
+ "margo-fra-ce1-ajouter": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage-miniature.vignette.webp",
+  "titre": "Le muret de la maçonne : ajouter et enlever des fractions — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple"
+ },
+ "margo-fra-ce1-ajouter-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short-miniature.vignette.webp",
+  "titre": "La pizza du soir : ajouter et enlever des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple"
+ },
+ "margo-fra-ce1-complement": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage-miniature.vignette.webp",
+  "titre": "Le champ du maraîcher : ce qui manque pour faire un — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple"
+ },
+ "margo-fra-ce1-complement-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short-miniature.vignette.webp",
+  "titre": "La bouteille de jus : ce qui manque pour faire un — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple"
+ },
+ "margo-fra-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis du glacier : le défi des fractions — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple"
+ },
+ "margo-fra-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short-miniature.vignette.webp",
+  "titre": "La pizza géante : le défi des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple"
+ },
+ "6e-mediatrice-definition": {
+  "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.mp4",
+  "poster": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.png",
+  "vignette": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.vignette.webp",
+  "titre": "La médiatrice d'un segment : par le milieu, à angle droit — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple"
+ },
+ "6e-mediatrice-definition-short": {
+  "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short.mp4",
+  "poster": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short-miniature.vignette.webp",
+  "titre": "Support au milieu mais penché : c'est la médiatrice ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple"
+ },
+ "6e-mediatrice-construire": {
+  "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.mp4",
+  "poster": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.png",
+  "vignette": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.vignette.webp",
+  "titre": "Construire une médiatrice : équerre, compas ou pliage — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple"
+ },
+ "6e-mediatrice-construire-short": {
+  "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short.mp4",
+  "poster": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short-miniature.vignette.webp",
+  "titre": "Segment de 10 cm, compas écarté de 3 cm : ça marche ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple"
+ },
+ "6e-mediatrice-propriete": {
+  "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.mp4",
+  "poster": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.png",
+  "vignette": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.vignette.webp",
+  "titre": "La propriété de la médiatrice : à égale distance des deux bouts — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple"
+ },
+ "6e-mediatrice-propriete-short": {
+  "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short.mp4",
+  "poster": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short-miniature.vignette.webp",
+  "titre": "À 9 m de chaque ballon : forcément au milieu ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple"
+ },
+ "6e-mediatrice-probleme": {
+  "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.mp4",
+  "poster": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.png",
+  "vignette": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.vignette.webp",
+  "titre": "Le centre perdu d'un cercle : la médiatrice d'une corde — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple"
+ },
+ "6e-mediatrice-probleme-short": {
+  "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short.mp4",
+  "poster": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short-miniature.vignette.webp",
+  "titre": "Roue cassée : une seule médiatrice pour trouver le centre ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple"
+ },
+ "6e-mediatrice-defi": {
+  "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.mp4",
+  "poster": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.png",
+  "vignette": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.vignette.webp",
+  "titre": "Défis de médiatrice : la caserne et le triangle isocèle — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple"
+ },
+ "6e-mediatrice-defi-short": {
+  "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short.mp4",
+  "poster": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short-miniature.vignette.webp",
+  "titre": "Le goûter à égale distance de 3 copains : où le poser ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple"
+ },
+ "6e-bissectrice-definition": {
+  "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.mp4",
+  "poster": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.png",
+  "vignette": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.vignette.webp",
+  "titre": "La bissectrice d'un angle : deux angles égaux — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple"
+ },
+ "6e-bissectrice-definition-short": {
+  "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short.mp4",
+  "poster": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short-miniature.vignette.webp",
+  "titre": "Part de tarte de 80° : 50° pour moi, 30° pour toi ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple"
+ },
+ "6e-bissectrice-construire": {
+  "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.mp4",
+  "poster": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.png",
+  "vignette": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.vignette.webp",
+  "titre": "Construire une bissectrice : au rapporteur ou par pliage — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple"
+ },
+ "6e-bissectrice-construire-short": {
+  "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short.mp4",
+  "poster": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short-miniature.vignette.webp",
+  "titre": "Angle de 100° : la bissectrice est toujours à 45° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple"
+ },
+ "6e-bissectrice-probleme": {
+  "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.mp4",
+  "poster": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.png",
+  "vignette": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.vignette.webp",
+  "titre": "Calculer avec une bissectrice : la moitié ou le double — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple"
+ },
+ "6e-bissectrice-probleme-short": {
+  "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short.mp4",
+  "poster": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short-miniature.vignette.webp",
+  "titre": "Bissectrice à 70° du bord : l'éventail ouvert de 35° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple"
+ },
+ "6e-bissectrice-defi": {
+  "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.mp4",
+  "poster": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.png",
+  "vignette": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.vignette.webp",
+  "titre": "Défis de bissectrice : plier, replier, ne pas confondre — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple"
+ },
+ "6e-bissectrice-defi-short": {
+  "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short.mp4",
+  "poster": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short-miniature.vignette.webp",
+  "titre": "180° plié en deux, puis encore en deux : il reste 90° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple"
+ },
+ "6e-angle-relations": {
+  "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.mp4",
+  "poster": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.png",
+  "vignette": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.vignette.webp",
+  "titre": "Angles adjacents, supplémentaires, opposés par le sommet — épisode 7 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple"
+ },
+ "6e-angle-relations-short": {
+  "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short.mp4",
+  "poster": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short-miniature.png",
+  "vignette": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short-miniature.vignette.webp",
+  "titre": "Deux bâtons croisés : 50° ici, donc 130° en face ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple"
+ },
+ "6e-angle-parts-egales": {
+  "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.mp4",
+  "poster": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.png",
+  "vignette": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": null
+ },
+ "6e-angle-parts-egales-short": {
+  "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short.mp4",
+  "poster": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short-miniature.png",
+  "vignette": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": null
+ },
+ "margo-lm-ce1-unites": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage-miniature.vignette.webp",
+  "titre": "La route de la cantonnière : mètre, centimètre, kilomètre — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple"
+ },
+ "margo-lm-ce1-unites-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short-miniature.vignette.webp",
+  "titre": "La corde à sauter : mètre, centimètre, kilomètre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple"
+ },
+ "margo-lm-ce1-mesurer": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage-miniature.vignette.webp",
+  "titre": "Le cuir du cordonnier : mesurer avec une règle — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple"
+ },
+ "margo-lm-ce1-mesurer-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short-miniature.vignette.webp",
+  "titre": "La gomme sur la règle : mesurer avec une règle — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple"
+ },
+ "margo-lm-ce1-choisir-unite": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage-miniature.vignette.webp",
+  "titre": "Les tuyaux du plombier : choisir la bonne unité — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple"
+ },
+ "margo-lm-ce1-choisir-unite-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short-miniature.vignette.webp",
+  "titre": "Le panneau de la randonnée : choisir la bonne unité — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple"
+ },
+ "margo-lm-ce1-convertir": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage-miniature.vignette.webp",
+  "titre": "Les câbles de l'électricienne : 1 m = 100 cm, 1 km = 1 000 m — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple"
+ },
+ "margo-lm-ce1-convertir-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short-miniature.vignette.webp",
+  "titre": "Ma taille sur la porte : 1 m = 100 cm, 1 km = 1 000 m — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple"
+ },
+ "margo-lm-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les barres du forgeron : comparer des longueurs — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple"
+ },
+ "margo-lm-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Le saut en longueur : comparer des longueurs — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple"
+ },
+ "margo-lm-ce1-reperes": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage-miniature.vignette.webp",
+  "titre": "Le jardin du paysagiste : mes repères de longueur — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple"
+ },
+ "margo-lm-ce1-reperes-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short-miniature.vignette.webp",
+  "titre": "La porte de ma chambre : mes repères de longueur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple"
+ },
+ "margo-lm-ce1-estimer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage-miniature.vignette.webp",
+  "titre": "Les vases de la potière : estimer une longueur — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple"
+ },
+ "margo-lm-ce1-estimer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short-miniature.vignette.webp",
+  "titre": "Le bus de l'école : estimer une longueur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple"
+ },
+ "margo-lm-ce1-tracer": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage-miniature.vignette.webp",
+  "titre": "La craie de la couturière : tracer un segment — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple"
+ },
+ "margo-lm-ce1-tracer-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short-miniature.vignette.webp",
+  "titre": "Le mât du drapeau : tracer un segment — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple"
+ },
+ "margo-lm-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les bandes de la tresseuse : le défi des longueurs — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple"
+ },
+ "margo-lm-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short-miniature.vignette.webp",
+  "titre": "La guirlande de la fête : le défi des longueurs — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple"
+ },
+ "margo-lm-ce1-soupeser": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage-miniature.vignette.webp",
+  "titre": "La balance du primeur : trouver le plus lourd — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple"
+ },
+ "margo-lm-ce1-soupeser-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short-miniature.vignette.webp",
+  "titre": "La bascule du parc : trouver le plus lourd — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple"
+ },
+ "margo-lm-ce1-masses": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage-miniature.vignette.webp",
+  "titre": "Les sacs de la meunière : comparer des masses — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple"
+ },
+ "margo-lm-ce1-masses-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short-miniature.vignette.webp",
+  "titre": "Les courses de la semaine : comparer des masses — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple"
+ },
+ "margo-do-ce1-heure": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage-miniature.vignette.webp",
+  "titre": "Les horloges de l'horlogère : lire l'heure — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple"
+ },
+ "margo-do-ce1-heure-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short-miniature.vignette.webp",
+  "titre": "Le réveil du matin : lire l'heure — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple"
+ },
+ "margo-do-ce1-aiguilles": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "La pendule du réparateur de vélos : placer les aiguilles — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-do-ce1-aiguilles-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short-miniature.vignette.webp",
+  "titre": "L'horloge en carton : placer les aiguilles — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-do-ce1-matin-soir": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage-miniature.vignette.webp",
+  "titre": "Les vaches de la fermière : le matin et l'après-midi — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple"
+ },
+ "margo-do-ce1-matin-soir-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short-miniature.vignette.webp",
+  "titre": "L'heure du goûter : le matin et l'après-midi — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple"
+ },
+ "margo-do-ce1-heures-minutes": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage-miniature.vignette.webp",
+  "titre": "Le salon du coiffeur : l'heure et la minute — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple"
+ },
+ "margo-do-ce1-heures-minutes-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short-miniature.vignette.webp",
+  "titre": "Les pâtes de papa : l'heure et la minute — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple"
+ },
+ "margo-do-ce1-duree-ecoulee": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage-miniature.vignette.webp",
+  "titre": "Le garage de la mécanicienne : combien de temps ça dure ? — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple"
+ },
+ "margo-do-ce1-duree-ecoulee-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short-miniature.vignette.webp",
+  "titre": "La récréation : combien de temps ça dure ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple"
+ },
+ "margo-do-ce1-ajouter-durees": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage-miniature.vignette.webp",
+  "titre": "La forêt du bûcheron : ajouter des durées — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple"
+ },
+ "margo-do-ce1-ajouter-durees-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short-miniature.vignette.webp",
+  "titre": "Le toboggan et la balançoire : ajouter des durées — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple"
+ },
+ "margo-do-ce1-calendrier": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage-miniature.vignette.webp",
+  "titre": "Les ruches de l'apicultrice : le calendrier — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple"
+ },
+ "margo-do-ce1-calendrier-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short-miniature.vignette.webp",
+  "titre": "Mon anniversaire : le calendrier — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple"
+ },
+ "margo-do-ce1-duree-defi": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage-miniature.vignette.webp",
+  "titre": "Les confitures de la confiturière : le défi des durées — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple"
+ },
+ "margo-do-ce1-duree-defi-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short-miniature.vignette.webp",
+  "titre": "Le car de la sortie : le défi des durées — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple"
+ },
+ "margo-do-ce1-ordinaux": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage-miniature.vignette.webp",
+  "titre": "Les étages du laveur de vitres : premier, deuxième, troisième — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple"
+ },
+ "margo-do-ce1-ordinaux-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short-miniature.vignette.webp",
+  "titre": "Le cross de l'école : premier, deuxième, troisième — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple"
+ },
+ "margo-do-ce1-rang": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage-miniature.vignette.webp",
+  "titre": "Les boxes de la palefrenière : trouver une place — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple"
+ },
+ "margo-do-ce1-rang-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short-miniature.vignette.webp",
+  "titre": "Les livres de l'étagère : trouver une place — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple"
+ },
+ "margo-do-ce1-file": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage-miniature.vignette.webp",
+  "titre": "Les moutons du berger : la place dans une file — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple"
+ },
+ "margo-do-ce1-file-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short-miniature.vignette.webp",
+  "titre": "Le train numéroté : la place dans une file — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple"
+ },
+ "margo-do-ce1-devant": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage-miniature.vignette.webp",
+  "titre": "La file de la poissonnière : combien devant moi ? — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple"
+ },
+ "margo-do-ce1-devant-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short-miniature.vignette.webp",
+  "titre": "La queue du toboggan : combien devant moi ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple"
+ },
+ "margo-do-ce1-motif": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage-miniature.vignette.webp",
+  "titre": "Le carrelage du carreleur : le motif qui se répète — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple"
+ },
+ "margo-do-ce1-motif-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short-miniature.vignette.webp",
+  "titre": "Le collier de perles : le motif qui se répète — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple"
+ },
+ "6e-circonscrit-concourantes": {
+  "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.mp4",
+  "poster": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.png",
+  "vignette": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.vignette.webp",
+  "titre": "Les trois médiatrices d'un triangle : un seul point commun — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple"
+ },
+ "6e-circonscrit-concourantes-short": {
+  "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short.mp4",
+  "poster": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short-miniature.vignette.webp",
+  "titre": "À égale distance de 3 copains : 2 ou 3 médiatrices ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple"
+ },
+ "6e-circonscrit-construire": {
+  "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.mp4",
+  "poster": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.png",
+  "vignette": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.vignette.webp",
+  "titre": "Construire le cercle circonscrit à un triangle — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple"
+ },
+ "6e-circonscrit-construire-short": {
+  "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short.mp4",
+  "poster": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short-miniature.vignette.webp",
+  "titre": "Un cercle par les 3 sommets : où piquer le compas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple"
+ },
+ "6e-circonscrit-defi": {
+  "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.mp4",
+  "poster": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.png",
+  "vignette": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.vignette.webp",
+  "titre": "Défis du cercle circonscrit : le puits et les points alignés — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple"
+ },
+ "6e-circonscrit-defi-short": {
+  "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short.mp4",
+  "poster": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short-miniature.vignette.webp",
+  "titre": "3 cailloux alignés : un cercle peut-il passer par les trois ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple"
+ },
+ "6e-symetrie-reconnaitre": {
+  "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.mp4",
+  "poster": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.png",
+  "vignette": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.vignette.webp",
+  "titre": "Reconnaître une symétrie axiale : le test du pliage — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple"
+ },
+ "6e-symetrie-reconnaitre-short": {
+  "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short.mp4",
+  "poster": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short-miniature.png",
+  "vignette": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short-miniature.vignette.webp",
+  "titre": "Deux chaussures droites côte à côte : c'est symétrique ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple"
+ },
+ "6e-symetrie-axe": {
+  "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.mp4",
+  "poster": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.png",
+  "vignette": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.vignette.webp",
+  "titre": "Les axes de symétrie : rectangle, carré, triangle, cercle — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple"
+ },
+ "6e-symetrie-axe-short": {
+  "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short.mp4",
+  "poster": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short-miniature.png",
+  "vignette": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short-miniature.vignette.webp",
+  "titre": "Serviette pliée en diagonale : c'est un axe de symétrie ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple"
+ },
+ "6e-symetrie-point": {
+  "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.mp4",
+  "poster": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.png",
+  "vignette": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.vignette.webp",
+  "titre": "Construire le symétrique d'un point : perpendiculaire et même distance — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
+ },
+ "6e-symetrie-point-short": {
+  "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short.mp4",
+  "poster": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short-miniature.png",
+  "vignette": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short-miniature.vignette.webp",
+  "titre": "Un trou à 2 cm du pli : quel écart entre les deux trous ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
+ },
+ "6e-symetrie-figure": {
+  "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.mp4",
+  "poster": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.png",
+  "vignette": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.vignette.webp",
+  "titre": "Construire le symétrique d'une figure : point par point — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-figure-short": {
+  "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short.mp4",
+  "poster": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short-miniature.png",
+  "vignette": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short-miniature.vignette.webp",
+  "titre": "Fanion symétrique : un seul coin, et le reste à l'œil ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-propriete": {
+  "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.mp4",
+  "poster": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.png",
+  "vignette": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.vignette.webp",
+  "titre": "Les propriétés de la symétrie axiale : ce qui est conservé — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple"
+ },
+ "6e-symetrie-propriete-short": {
+  "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short.mp4",
+  "poster": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short-miniature.png",
+  "vignette": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short-miniature.vignette.webp",
+  "titre": "Le symétrique d'un carré de 4 cm est-il plus grand ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple"
+ },
+ "6e-symetrie-defi": {
+  "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.mp4",
+  "poster": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.png",
+  "vignette": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.vignette.webp",
+  "titre": "Défis de symétrie : distances, figures collées à l'axe, périmètres — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple"
+ },
+ "6e-symetrie-defi-short": {
+  "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short.mp4",
+  "poster": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short-miniature.png",
+  "vignette": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short-miniature.vignette.webp",
+  "titre": "Un carré collé à l'axe et son image : quel périmètre ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple"
+ },
+ "margo-rd-ce1-positions": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage-miniature.vignette.webp",
+  "titre": "Les paniers du vannier : sur, sous, devant, entre — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple"
+ },
+ "margo-rd-ce1-positions-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short-miniature.vignette.webp",
+  "titre": "Ma chambre à ranger : sur, sous, devant, entre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple"
+ },
+ "margo-rd-ce1-situer": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage-miniature.vignette.webp",
+  "titre": "Les signes de la grutière : ma droite, ta droite — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple"
+ },
+ "margo-rd-ce1-situer-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short-miniature.vignette.webp",
+  "titre": "Le coucou de mamie : ma droite, ta droite — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple"
+ },
+ "margo-rd-ce1-plan": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage-miniature.vignette.webp",
+  "titre": "Le plan de la factrice : lire un plan — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple"
+ },
+ "margo-rd-ce1-plan-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short-miniature.vignette.webp",
+  "titre": "Le plan du parc : lire un plan — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple"
+ },
+ "margo-rd-ce1-assemblages": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage-miniature.vignette.webp",
+  "titre": "Les blocs du tailleur de pierre : les assemblages de cubes — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple"
+ },
+ "margo-rd-ce1-assemblages-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short-miniature.vignette.webp",
+  "titre": "Ma maison de cubes : les assemblages de cubes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple"
+ },
+ "margo-rd-ce1-cases-noeuds": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage-miniature.vignette.webp",
+  "titre": "La toile de la brodeuse : cases et nœuds — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple"
+ },
+ "margo-rd-ce1-cases-noeuds-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short-miniature.vignette.webp",
+  "titre": "Le point sur le cahier : cases et nœuds — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple"
+ },
+ "margo-rd-ce1-coordonnees": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage-miniature.vignette.webp",
+  "titre": "Les pots du pépiniériste : colonne et ligne — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple"
+ },
+ "margo-rd-ce1-coordonnees-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short-miniature.vignette.webp",
+  "titre": "La bataille navale : colonne et ligne — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple"
+ },
+ "margo-rd-ce1-deplacement": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Le chariot du cariste : décrire un déplacement — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple"
+ },
+ "margo-rd-ce1-deplacement-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short-miniature.vignette.webp",
+  "titre": "Le robot de la classe : décrire un déplacement — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple"
+ },
+ "margo-rd-ce1-reperage-defi": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage-miniature.vignette.webp",
+  "titre": "Le chien de la dresseuse : le défi du repérage — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple"
+ },
+ "margo-rd-ce1-reperage-defi-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short-miniature.vignette.webp",
+  "titre": "Les billes cachées : le défi du repérage — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple"
+ },
+ "margo-rd-ce1-segment": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage-miniature.vignette.webp",
+  "titre": "Les lignes du peintre des routes : segment ou droite ? — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple"
+ },
+ "margo-rd-ce1-segment-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short-miniature.vignette.webp",
+  "titre": "La corde à linge : segment ou droite ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple"
+ },
+ "margo-rd-ce1-alignement": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage-miniature.vignette.webp",
+  "titre": "Les piquets de la vigneronne : des points alignés ? — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple"
+ },
+ "margo-rd-ce1-alignement-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short-miniature.vignette.webp",
+  "titre": "Les plots du sport : des points alignés ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple"
+ },
+ "margo-rd-ce1-tracer": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage-miniature.vignette.webp",
+  "titre": "Les cadres de l'encadreur : tracer un segment — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple"
+ },
+ "margo-rd-ce1-tracer-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short-miniature.vignette.webp",
+  "titre": "La carte de fête : tracer un segment — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple"
+ },
+ "margo-rd-ce1-milieu": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage-miniature.vignette.webp",
+  "titre": "Les cahiers de la relieuse : le milieu par pliage — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple"
+ },
+ "margo-rd-ce1-milieu-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short-miniature.vignette.webp",
+  "titre": "Le ruban partagé : le milieu par pliage — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple"
+ },
+ "margo-rd-ce1-droite-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage-miniature.vignette.webp",
+  "titre": "Le portail du soudeur : le défi des droites — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple"
+ },
+ "margo-rd-ce1-droite-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short-miniature.vignette.webp",
+  "titre": "Mes deux étoiles : le défi des droites — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple"
+ },
+ "terminale-equadiff-y-prime-ay": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.vignette.webp",
+  "titre": "Un virus qui se propage dans un réseau ? — Résoudre y′ = ay · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "terminale-equadiff-y-prime-ay-b": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.vignette.webp",
+  "titre": "Quelle vitesse limite en parachute ? — Résoudre y′ = ay + b · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple"
+ },
+ "terminale-equadiff-cafe-short": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.vignette.webp",
+  "titre": "Café chaud ou tiède : la même température à la fin ? ☕ — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple"
+ },
+ "6e-quadri-vocabulaire": {
+  "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire.mp4",
+  "poster": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-miniature.vignette.webp",
+  "titre": "Nommer un quadrilatère : sommets, côtés, diagonales — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple"
+ },
+ "6e-quadri-vocabulaire-short": {
+  "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short.mp4",
+  "poster": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short-miniature.vignette.webp",
+  "titre": "ACBD ou ABCD : quel nom pour le cerf-volant ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple"
+ },
+ "6e-quadri-nature": {
+  "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature.mp4",
+  "poster": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-miniature.png",
+  "vignette": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-miniature.vignette.webp",
+  "titre": "Carré, rectangle ou losange ? On lit les codages — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple"
+ },
+ "6e-quadri-nature-short": {
+  "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short.mp4",
+  "poster": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short-miniature.vignette.webp",
+  "titre": "Un carreau posé sur la pointe : losange ou carré ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple"
+ },
+ "6e-quadri-distinguer": {
+  "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer.mp4",
+  "poster": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-miniature.png",
+  "vignette": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-miniature.vignette.webp",
+  "titre": "Rectangle, losange, carré : ce qui les distingue — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple"
+ },
+ "6e-quadri-distinguer-short": {
+  "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short.mp4",
+  "poster": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short-miniature.vignette.webp",
+  "titre": "Deux cadres à 4 angles droits : deux carrés ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple"
+ },
+ "6e-quadri-defi": {
+  "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi.mp4",
+  "poster": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-miniature.png",
+  "vignette": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-miniature.vignette.webp",
+  "titre": "Défis : reconnaître un quadrilatère, sans deviner — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple"
+ },
+ "6e-quadri-defi-short": {
+  "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short.mp4",
+  "poster": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short-miniature.vignette.webp",
+  "titre": "Un tapis sans aucun codage : carré ou pas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple"
+ },
+ "6e-quadri-lire": {
+  "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire.mp4",
+  "poster": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-miniature.vignette.webp",
+  "titre": "Lire les propriétés d'un rectangle sur un plan — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple"
+ },
+ "6e-quadri-lire-short": {
+  "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short.mp4",
+  "poster": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short-miniature.vignette.webp",
+  "titre": "Un trait, deux traits : les côtés sont-ils égaux ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple"
+ },
+ "6e-quadri-lien": {
+  "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien.mp4",
+  "poster": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-miniature.png",
+  "vignette": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-miniature.vignette.webp",
+  "titre": "Des propriétés au nom de la figure : ce qui suffit — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple"
+ },
+ "6e-quadri-lien-short": {
+  "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short.mp4",
+  "poster": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short-miniature.vignette.webp",
+  "titre": "4 côtés égaux, rien sur les angles : un carré ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple"
+ },
+ "6e-quadri-conclusion": {
+  "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion.mp4",
+  "poster": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-miniature.png",
+  "vignette": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-miniature.vignette.webp",
+  "titre": "Conclure sur un quadrilatère : les informations suffisent ? — épisode 7 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple"
+ },
+ "6e-quadri-conclusion-short": {
+  "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short.mp4",
+  "poster": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short-miniature.vignette.webp",
+  "titre": "Deux angles droits codés : c'est un rectangle ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple"
+ },
+ "6e-quadri-construire": {
+  "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire.mp4",
+  "poster": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-miniature.vignette.webp",
+  "titre": "Construire un rectangle à la règle et à l'équerre — épisode 8 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple"
+ },
+ "6e-quadri-construire-short": {
+  "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short.mp4",
+  "poster": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short-miniature.vignette.webp",
+  "titre": "Un carré à main levée : quel outil pour les coins ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple"
+ },
+ "6e-quadri-familles": {
+  "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles.mp4",
+  "poster": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-miniature.png",
+  "vignette": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-miniature.vignette.webp",
+  "titre": "Défis : un carré est-il un rectangle ? Les familles — épisode 9 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple"
+ },
+ "6e-quadri-familles-short": {
+  "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short.mp4",
+  "poster": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short-miniature.vignette.webp",
+  "titre": "Un carré chez les rectangles : oui ou non ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple"
+ },
+ "terminale-equadiff-reconnaitre": {
+  "fichier": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.mp4",
+  "poster": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.png",
+  "vignette": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.vignette.webp",
+  "titre": "Et si l'inconnue était une fonction ? — Reconnaître une équation différentielle · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_reconnaitre&display=simple"
+ },
+ "terminale-equadiff-solution-particuliere": {
+  "fichier": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.mp4",
+  "poster": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.png",
+  "vignette": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.vignette.webp",
+  "titre": "Un polluant dans un étang ? — Vérifier une solution particulière · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_solution_particuliere&display=simple"
+ },
+ "terminale-equadiff-condition-initiale": {
+  "fichier": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.mp4",
+  "poster": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.png",
+  "vignette": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.vignette.webp",
+  "titre": "Combien de médicament au bout de 2 heures ? — Condition initiale · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_condition_initiale&display=simple"
+ },
+ "terminale-equadiff-defi": {
+  "fichier": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.mp4",
+  "poster": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.png",
+  "vignette": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.vignette.webp",
+  "titre": "Dater un os au carbone 14 — Défi bac, équations différentielles · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_defi&display=simple"
+ },
+ "terminale-equadiff-nenuphar-short": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.vignette.webp",
+  "titre": "Un nénuphar double chaque jour : la moitié de l'étang, quel jour ? 🪷 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "terminale-primitive-calculer": {
+  "fichier": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.mp4",
+  "poster": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.png",
+  "vignette": "terminale/maths/analyse/primitive-calculer/eleveai-maths-terminale-primitive-calculer.vignette.webp",
+  "titre": "Comment remonter d'une vitesse à une hauteur ? — Trouver une primitive · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=primitive_calculer&display=simple"
+ },
+ "terminale-integrale-regles": {
+  "fichier": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.mp4",
+  "poster": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.png",
+  "vignette": "terminale/maths/analyse/integrale-regles/eleveai-maths-terminale-integrale-regles.vignette.webp",
+  "titre": "Peut-on encadrer une intégrale sans la calculer ? — Chasles, linéarité, positivité · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_proprietes&display=simple"
+ },
+ "terminale-integrale-defi": {
+  "fichier": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.mp4",
+  "poster": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.png",
+  "vignette": "terminale/maths/analyse/integrale-defi/eleveai-maths-terminale-integrale-defi.vignette.webp",
+  "titre": "Quelle surface de bois pour ce panneau ? — Toute la notion sur un exercice de bac · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_defi&display=simple"
+ },
+ "terminale-integrale-par-parties": {
+  "fichier": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.mp4",
+  "poster": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.png",
+  "vignette": "terminale/maths/analyse/integrale-par-parties/eleveai-maths-terminale-integrale-par-parties.vignette.webp",
+  "titre": "Comment intégrer un produit ? — L'intégration par parties · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_ipp_calculer&display=simple"
+ },
+ "terminale-integrale-calculer": {
+  "fichier": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.mp4",
+  "poster": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.png",
+  "vignette": "terminale/maths/analyse/integrale-calculer/eleveai-maths-terminale-integrale-calculer.vignette.webp",
+  "titre": "Combien d'énergie un toit solaire produit-il en une journée ? — Calculer une intégrale · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_calculer&display=simple"
+ },
+ "terminale-integrale-aire": {
+  "fichier": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.mp4",
+  "poster": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.png",
+  "vignette": "terminale/maths/analyse/integrale-aire/eleveai-maths-terminale-integrale-aire.vignette.webp",
+  "titre": "Combien d'eau une pompe envoie-t-elle en 6 heures ? — L'intégrale, une aire · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_aire&display=simple"
  }
 }

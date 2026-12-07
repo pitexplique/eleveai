@@ -853,3 +853,110 @@ redevient un risque et cette ligne est la pour qu'on s'en souvienne.
 aurait pu : j'ai ecrit « mesure sur le rendu reel : 116,93 et 116,20 ». C'etait le
 rendu `-ql`, reel mais pas livre. Le nombre etait juste, sa PORTEE etait fausse —
 « mesure juste, phrase fausse ». Un chiffre de duree se donne avec son FORMAT.
+
+---
+
+# 18. LA MISE EN LIGNE DES HUIT — 06/12, sur la parole de Frederic
+
+⭐ **« Oui, mets-les en ligne »** (Frederic, 06/12). Ce qui suit est fait, et mesure a
+chaque maillon. Rien n'y est un souvenir.
+
+## 18.1 Les huit fichiers, recomptes sur l'etat final avant d'y toucher
+
+| cle | mp4 | duree (ffprobe) | format | Mo | fraicheur |
+|---|---|---|---|---|---|
+| e1 | lim_reference | 644,37 | 1920x1080 | 33,1 | OK |
+| e2 | lim_operations | 645,58 | 1920x1080 | 32,7 | OK |
+| e3 | lim_infini | 637,03 | 1920x1080 | 34,6 | OK |
+| e4 | lim_point | 758,58 | 1920x1080 | 41,3 | OK |
+| e5 | lim_asymptote | 698,03 | 1920x1080 | 38,6 | OK |
+| e6 | lim_defi | 717,18 | 1920x1080 | 39,7 | OK |
+| s1 | lim_reference_short | 117,03 | 1080x1920 | 6,7 | OK |
+| s2 | lim_operations_short | 116,30 | 1080x1920 | 6,8 | OK |
+
+⭐ « Fraicheur OK » est une MESURE, pas une impression : pour chacun, la date du MP4 est
+comparee au dernier commit de son script, de SON socle (paysage ou short), de son JSON de
+voix, et au WAV le plus recent de son dossier `public/sons/`. Un HD ne sait pas que son
+script a bouge — c'est le seul garde-fou qui le dit.
+
+## 18.2 ⭐⭐ LE POSTER NE SE MESURE PAS, IL SE REGARDE — et l'etalon le prouve
+
+`scripts/vignettes-videos.py` prend l'image a **1 s** quand il n'y a pas de poster a cote.
+J'ai voulu savoir ce que la maison fait VRAIMENT, au lieu de le supposer : pour cinq
+videos **deja en ligne**, j'ai compare le PNG publie a toutes les images de SON mp4.
+
+| video deja en ligne | instant retrouve | ecart |
+|---|---|---|
+| der-tangente | **16,0 s** | 0,00 / 255 |
+| der-formules | **14,5 s** | 0,00 |
+| ln-limite | **7,0 s** | 0,00 |
+| der-tangente-short | **7,5 s** | 0,00 |
+| trigo-primitives, tvi-appliquer | aucune image des 40 premieres secondes | — |
+
+⭐ Donc : le poster est **une image PRISE DANS LA VIDEO** (jamais redessinee), a un
+instant **choisi a l'oeil**, et **aucun instant n'est la convention**. 1 s aurait donne
+huit posters a moitie ecrits, et aucun instrument n'aurait sonne.
+
+D'ou `manim/poste2/vignettes-limites.py` : il sort une **planche contact** (paysages par
+pas de 2 s, shorts par pas de 0,5 s), on la REGARDE, puis `--poser <cle> <t>` ecrit le PNG
+pleine resolution et la `.vignette.webp`. Instants retenus, apres lecture des huit
+planches : **e1 26 s · e2 28 s · e3 24 s · e4 24 s · e5 24 s · e6 26 s · s1 5 s · s2 5 s**
+— dans chaque cas la page de garde une fois ENTIEREMENT ecrite (titre, accroche, question,
+ceinture), jamais un texte en cours d'ecriture.
+
+⛔ La fenetre des shorts s'arrete a **10 s** expres : apres, l'ecran question est plus
+rempli, il gagnerait a tout score d'encre, et la vignette **donnerait la reponse**.
+
+## 18.3 Le registre — remis a jour AVANT d'ecrire, et compare
+
+`git checkout origin/main -- lib/videos/videos-r2.json` d'abord, parce que nous etions en
+retard : **2 579 cles chez nous, 2 753 sur `origin/main`**, 174 d'ecart, **0 cle a nous
+que `origin/main` n'avait pas**. Puis les huit ajoutees a la main, a leur place
+alphabetique (entre `terminale-espace-vecteurs` et `terminale-ln-defi`).
+
+⛔⛔ **Jamais `node scripts/generer-videos-r2.mjs`** : il efface du registre toute video
+non declaree. La serialisation a ete apprise du fichier lui-meme (indent 1, CRLF, pas de
+BOM, `ensure_ascii=False`) et verifiee par un aller-retour **octet pour octet** avant
+d'ecrire. Diff final : **+72 lignes, −0**, soit huit entrees de neuf lignes, rien d'autre.
+
+Les titres suivent la convention mesuree sur les series deja servies : pour une paysage,
+la **question de la page de garde** telle qu'elle est ecrite a l'ecran, puis le libelle de
+la micro, puis « Tle spe » ; pour un short, son `entete` et « Tle spe ».
+
+## 18.4 R2 — 24 fichiers nommes, pas un de plus
+
+⛔ **Pas `scripts/r2-videos.ps1 -Envoyer`** : il copie TOUT `manim/sorties`, donc aussi les
+sorties d'une autre session en cours. `manim/poste2/r2-limites.sh` envoie les 24 fichiers
+de la serie un par un, puis **redemande a R2 la taille du fichier SERVI** (Content-Length)
+et la compare a l'octet : **24 servis a la taille exacte, 0 ecart**.
+
+## 18.5 La verification : on appelle les URL, on ne lit pas la base
+
+Serveur de dev isole (`eleveai-3`, port 3300, son propre `.next-3`) :
+- les **huit** pages `/video/<cle>` repondent **200**, avec le bon titre et le lien coach ;
+- `e1` affiche **10:44** dans le lecteur, soit les 644 s du fichier **servi par R2** ;
+- le short s'affiche bien en **9/16** ;
+- les **six** destinations `/coach/serie?...&notion=limite_fonction&microId=...` repondent
+  et le coach prepare une question (fil d'ariane « terminale spe > Maths > Limites de
+  fonctions ») : la combinaison n'est pas refusee. Les six micros ont **10 items** chacun
+  en banque.
+
+⚠️ Et un faux positif a ne pas repeter : un `grep "404"` sur le HTML de ces pages sonne
+sur les SIX. Ce « 404 » est dans la charge RSC du composant `not-found` que Next embarque
+dans **toutes** les pages. Il a fallu REGARDER l'ecran pour voir qu'il n'y avait aucun
+refus. Le HTML ment comme le DOM.
+
+## 18.6 Ce qui n'est PAS fait, et pourquoi
+
+⛔ **Le coach ne montre pas encore ces videos.** Mesure, pas suppose :
+`node scripts/brancher-videos-coach.mjs --classe terminale-spe --notion limite_fonction`
+repond **« 0 a brancher »**. L'outil n'itere pas le registre : il itere
+`manim/manifeste-youtube.json` et `manim/rattachements-videos.json`, et nos huit ne sont
+dans ni l'un ni l'autre. Le lien registre→coach existe (une video R2 sans YouTube y est
+branchee sous `https://www.eleveai.fr/video/<id>`), mais il faut d'abord une entree de
+manifeste. C'est une ecriture en base de PRODUCTION et un fichier partage : ca se signale,
+ca ne se prend pas.
+
+⛔ **Et rien n'est en ligne cote site tant que le registre n'est pas sur `main`.** Les
+objets R2 sont publics des maintenant ; `eleveai.fr` ne les connait pas. Le sixieme maillon
+— la fusion `poste2` → `main` — n'est pas le mien.
