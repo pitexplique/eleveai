@@ -1,0 +1,8 @@
+{
+  "00-garde": "Léa est maraîchère. Sa cuve d'arrosage fait 120 litres. Tu paries qu'un robinet qui goutte la remplit quand même en une heure ?",
+  "01-image": "Avec un débit de d litres par minute, il lui faut 120 sur d minutes. À 10 litres par minute : 12 minutes. À 1 litre : 120 minutes. À 0,1 litre : 1200 minutes !",
+  "02-question": "Question ! Quand d tend vers 0, en restant positif, 120 sur d tend vers : A : plus l'infini. B : 0. C : 120. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. 120 divisé par un nombre positif de plus en plus petit, ça s'envole : plus l'infini. Un robinet qui goutte ne remplit presque rien !",
+  "03-commentaire": "Et toi : 1 sur x moins 4, quand x tend vers 4 par la gauche, ça tend vers quoi ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

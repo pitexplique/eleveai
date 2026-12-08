@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Une courbe qui entre dans une bande autour de son asymptote horizontale, à côté d'une courbe qui longe un mur vertical">
+  <defs>
+    <pattern id="c" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#eef2f6" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="#1b2733"/>
+  <rect width="800" height="500" fill="url(#c)"/>
+  <text x="40" y="62" font-family="Segoe UI, sans-serif" font-size="30" font-weight="800" fill="#eef2f6">La bande et le <tspan fill="#f59e4b">mur</tspan></text>
+  <!-- La bande : limite finie -->
+  <g transform="translate(40 110)">
+    <line x1="0" y1="320" x2="340" y2="320" stroke="#a9b6c4" stroke-width="3"/>
+    <line x1="0" y1="320" x2="0" y2="0" stroke="#a9b6c4" stroke-width="3"/>
+    <rect x="0" y="232" width="340" height="40" fill="#7bc96f" fill-opacity=".18"/>
+    <line x1="0" y1="252" x2="340" y2="252" stroke="#f59e4b" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M0 20 C 60 170, 120 230, 340 250" fill="none" stroke="#5aa7e6" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150 239 C 220 246, 280 249, 340 250" fill="none" stroke="#7bc96f" stroke-width="8" stroke-linecap="round"/>
+    <text x="230" y="222" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#f59e4b">y = 22</text>
+  </g>
+  <!-- Le mur : limite infinie -->
+  <g transform="translate(440 110)">
+    <line x1="0" y1="320" x2="320" y2="320" stroke="#a9b6c4" stroke-width="3"/>
+    <line x1="0" y1="320" x2="0" y2="0" stroke="#f59e4b" stroke-width="6" stroke-dasharray="10 8"/>
+    <line x1="0" y1="90" x2="320" y2="90" stroke="#7bc96f" stroke-width="3"/>
+    <path d="M16 0 C 26 190, 90 280, 320 300" fill="none" stroke="#5aa7e6" stroke-width="6" stroke-linecap="round"/>
+    <text x="14" y="40" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#f59e4b">x = 0</text>
+    <text x="200" y="80" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#7bc96f">plafond</text>
+  </g>
+</svg>

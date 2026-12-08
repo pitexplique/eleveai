@@ -24999,5 +24999,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_reference&display=simple"
+ },
+ "terminale-lim-infini-short": {
+  "fichier": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini-short.mp4",
+  "poster": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini-short.png",
+  "vignette": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini-short.vignette.webp",
+  "titre": "Une baguette finit par ne plus rien coûter ? 🥖 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_infini&display=simple"
+ },
+ "terminale-lim-point-short": {
+  "fichier": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point-short.mp4",
+  "poster": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point-short.png",
+  "vignette": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point-short.vignette.webp",
+  "titre": "Un robinet qui goutte remplit la cuve en 1 h ? 💧 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_point&display=simple"
+ },
+ "terminale-lim-asymptote-short": {
+  "fichier": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote-short.mp4",
+  "poster": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote-short.png",
+  "vignette": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote-short.vignette.webp",
+  "titre": "Le gâteau finit par descendre sous 20 °C ? 🎂 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_asymptote&display=simple"
+ },
+ "terminale-lim-defi-short": {
+  "fichier": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi-short.mp4",
+  "poster": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi-short.png",
+  "vignette": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi-short.vignette.webp",
+  "titre": "10 000 poissons dans le bassin ? 🐟 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_defi&display=simple"
  }
 }

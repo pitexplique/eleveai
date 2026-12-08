@@ -156277,6 +156277,193 @@
         "technologie-ia",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "terminale-lim-infini-short",
+      "notionId": "limite_fonction",
+      "microId": "limite_fonction_infini",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-lim-infini",
+      "fichier": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini-short.mp4",
+      "miniature": "terminale/maths/analyse/lim-infini/eleveai-maths-terminale-lim-infini-short.png",
+      "titre": "Une baguette finit par ne plus rien coûter ? 🥖 — Tle spé #Shorts",
+      "accroche": "Yanis est boulanger : plus il fait de baguettes, moins chacune lui coûte. Le coût d'une baguette vaut (0,4x + 150)/x. Tu paries qu'à la fin, une baguette ne coûte plus rien ?\n\n🥋 Ceinture verte.\n👉 À toi : avec (0,35x + 200)/x, vers quoi tend le coût quand x tend vers +∞ ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_infini&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #limites",
+      "tags": [
+        "limite en l'infini",
+        "fonction rationnelle",
+        "coût moyen",
+        "boulanger",
+        "limites de fonctions",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:25",
+          "question": "Quand x tend vers +∞, le coût (0,4x + 150)/x tend vers :",
+          "choix": [
+            "0",
+            "150",
+            "0,4"
+          ],
+          "reponse": 2,
+          "explication": "On coupe la fraction : 0,4 + 150/x. 150/x tend vers 0, il reste 0,4 : jamais moins de 40 centimes la baguette."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-lim-point-short",
+      "notionId": "limite_fonction",
+      "microId": "limite_fonction_point",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-lim-point",
+      "fichier": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point-short.mp4",
+      "miniature": "terminale/maths/analyse/lim-point/eleveai-maths-terminale-lim-point-short.png",
+      "titre": "Un robinet qui goutte remplit la cuve en 1 h ? 💧 — Tle spé #Shorts",
+      "accroche": "Léa est maraîchère : sa cuve d'arrosage fait 120 litres. Avec un débit de d litres par minute, il lui faut 120/d minutes. Tu paries qu'un robinet qui goutte la remplit quand même en une heure ?\n\n🥋 Ceinture verte.\n👉 À toi : la limite de 1/(x − 4) quand x tend vers 4 par la gauche ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_point&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #limites",
+      "tags": [
+        "limite en un point",
+        "limite infinie",
+        "asymptote verticale",
+        "débit",
+        "maraîchère",
+        "limites de fonctions",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:25",
+          "question": "Quand d tend vers 0 (avec d > 0), 120/d tend vers :",
+          "choix": [
+            "+∞",
+            "0",
+            "120"
+          ],
+          "reponse": 0,
+          "explication": "120 divisé par un nombre positif de plus en plus petit, ça s'envole : +∞. Un robinet qui goutte ne remplit presque rien."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-lim-asymptote-short",
+      "notionId": "limite_fonction",
+      "microId": "limite_fonction_asymptote",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-lim-asymptote",
+      "fichier": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote-short.mp4",
+      "miniature": "terminale/maths/analyse/lim-asymptote/eleveai-maths-terminale-lim-asymptote-short.png",
+      "titre": "Le gâteau finit par descendre sous 20 °C ? 🎂 — Tle spé #Shorts",
+      "accroche": "Noémie est pâtissière : son gâteau sort du four à 180 °C. Sa température vaut T(t) = 22 + 158 e^(−0,05t). Tu paries qu'en attendant assez, il descend sous 20 °C ?\n\n🥋 Ceinture verte.\n👉 À toi : si la cuisine était à 25 °C, quelle serait l'asymptote ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_asymptote&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #limites",
+      "tags": [
+        "asymptote horizontale",
+        "limite en l'infini",
+        "exponentielle",
+        "refroidissement",
+        "pâtissière",
+        "limites de fonctions",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "L'asymptote de la courbe de T(t) = 22 + 158 e^(−0,05t) est la droite :",
+          "choix": [
+            "x = 22",
+            "y = 22",
+            "y = 180"
+          ],
+          "reponse": 1,
+          "explication": "Une limite finie au loin donne une asymptote horizontale, et une horizontale s'écrit y = … : y = 22. Jamais sous 22 °C !"
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-lim-defi-short",
+      "notionId": "limite_fonction",
+      "microId": "limite_fonction_defi",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-lim-defi",
+      "fichier": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi-short.mp4",
+      "miniature": "terminale/maths/analyse/lim-defi/eleveai-maths-terminale-lim-defi-short.png",
+      "titre": "10 000 poissons dans le bassin ? 🐟 — Tle spé #Shorts",
+      "accroche": "Teddy est aquaculteur : dans son bassin, N(t) = 800t/(t + 4) poissons, t en mois. Au bac, on calcule la limite ET on l'interprète. Tu paries qu'un jour, il en aura 10 000 ?\n\n🥋 Ceinture verte.\n👉 À toi : avec 1200t/(t + 5), vers combien de poissons va le bassin ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #limites",
+      "tags": [
+        "exercice type bac",
+        "interpréter une limite",
+        "fonction rationnelle",
+        "population",
+        "aquaculteur",
+        "limites de fonctions",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:23",
+          "question": "La limite de N(t) vaut 800. Au bac, on conclut :",
+          "choix": [
+            "800 poissons dans 800 mois",
+            "l'asymptote x = 800",
+            "à long terme, vers 800 poissons"
+          ],
+          "reponse": 2,
+          "explication": "Une limite s'interprète en mots : à long terme, le bassin se stabilise vers 800 poissons. Et l'asymptote, c'est y = 800, pas x !"
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
     }
   ]
 }

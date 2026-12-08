@@ -341,6 +341,7 @@ const ROUTES: RouteConfig[] = [
   { path: "/fetes/fet-kaf", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/fetes/aid-el-fitr", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-aid-el-fitr", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
+  { path: "/simulateur-limites", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-08") },
   { path: "/simulateur-python", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-07") },
   { path: "/simulateur-integrale", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-05") },
   { path: "/simulateur-nouvel-an-chinois", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },

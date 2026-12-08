@@ -1,0 +1,8 @@
+{
+  "00-garde": "Noémie est pâtissière. Son gâteau sort du four à 180 degrés. Tu paries qu'en attendant assez, il descend sous 20 degrés ?",
+  "01-image": "Sa température, t minutes plus tard : 22 plus 158 fois e puissance moins 0,05 t. Or e puissance moins 0,05 t tend vers 0. La température tend donc vers 22 degrés, celle de la cuisine.",
+  "02-question": "Question ! L'asymptote de la courbe est la droite : A : x égale 22. B : y égale 22. C : y égale 180. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. Une limite finie au loin, c'est une asymptote horizontale, et une horizontale s'écrit y égale. Jamais sous 22 degrés !",
+  "03-commentaire": "Et toi : si la cuisine était à 25 degrés, quelle serait l'asymptote ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

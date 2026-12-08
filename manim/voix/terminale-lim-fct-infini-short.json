@@ -1,0 +1,8 @@
+{
+  "00-garde": "Yanis est boulanger. Plus il fait de baguettes, moins chacune lui coûte. Tu paries qu'à la fin, une baguette ne coûte plus rien ?",
+  "01-image": "Son four et son loyer : 150 euros par jour. Plus 0,40 euro de farine par baguette. Pour x baguettes, une baguette coûte 0,4 x plus 150, sur x.",
+  "02-question": "Question ! Quand x tend vers plus l'infini, ce coût tend vers : A : 0. B : 150. C : 0,4. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. On coupe la fraction : 0,4 plus 150 sur x. 150 sur x tend vers 0, il reste 0,4. Jamais moins de 40 centimes la baguette !",
+  "03-commentaire": "Et toi : avec 0,35 x plus 200, sur x, vers quoi tend le coût ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
