@@ -99,7 +99,7 @@ export const ETATS_UNIS_GRADE_8: ProgrammePays = {
       code: "8.F.A.1", domaine: "Fonctions",
       texte: "Une fonction associe à chaque entrée exactement une sortie ; son graphique est l'ensemble des couples.",
       couverture: "complete",
-      micros: [...m("4e", "fonction_reconnaitre"), ...m("3e", "fonction_vocabulaire", "fonction_image")],
+      micros: [...m("4e", "fonction_reconnaitre"), ...m("3e", "fonction_vocabulaire", "fonction_image", "affine_calcul_image"), ...m("premiere", "auto_fct_appartenance_courbe")],
     },
     {
       code: "8.F.A.2", domaine: "Fonctions",
@@ -111,19 +111,19 @@ export const ETATS_UNIS_GRADE_8: ProgrammePays = {
       code: "8.F.A.3", domaine: "Fonctions",
       texte: "y = mx + b est une fonction linéaire (droite) ; exemples de fonctions non linéaires (aire d'un carré).",
       couverture: "complete",
-      micros: [...m("3e", "affine_reconnaitre", "fonction_affine_lineaire"), ...m("seconde", "reference_carre")],
+      micros: [...m("3e", "affine_reconnaitre", "fonction_affine_lineaire", "affine_tracer", "affine_graphique"), ...m("seconde", "reference_carre")],
     },
     {
       code: "8.F.B.4", domaine: "Fonctions",
       texte: "Modéliser par une fonction linéaire : taux de variation et valeur initiale depuis une phrase, deux points, un tableau, un graphique.",
       couverture: "complete",
-      micros: m("3e", "affine_expression", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_probleme"),
+      micros: m("3e", "affine_expression", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_probleme", "affine_defi"),
     },
     {
       code: "8.F.B.5", domaine: "Fonctions",
       texte: "Décrire qualitativement une relation sur un graphique (croissante, linéaire ou non) ; esquisser le graphique d'une description.",
       couverture: "partielle",
-      micros: [...m("4e", "fonction_graphique_lire"), ...m("3e", "fonction_graphique"), ...m("seconde", "variation_croissance")],
+      micros: [...m("4e", "fonction_graphique_lire"), ...m("3e", "fonction_graphique"), ...m("seconde", "variation_croissance"), ...m("premiere", "auto_fct_lire_croissance", "auto_fct_variations_graphique")],
       note: "Manque le sens inverse : esquisser un graphique à partir d'une histoire (la baignoire qui se remplit puis se vide).",
     },
 
@@ -132,13 +132,13 @@ export const ETATS_UNIS_GRADE_8: ProgrammePays = {
       code: "8.G.A.1", domaine: "Géométrie",
       texte: "Rotations, réflexions et translations conservent droites, longueurs, angles et parallélisme.",
       couverture: "complete",
-      micros: m("4e", "sym_transformation_propriete", "sym_translation", "sym_rotation", "sym_axiale"),
+      micros: [...m("4e", "sym_transformation_propriete", "sym_translation", "sym_rotation", "sym_axiale"), ...m("6e", "sym_propriete", "sym_figure")],
     },
     {
       code: "8.G.A.2", domaine: "Géométrie",
       texte: "Deux figures sont congruentes si une SUITE de rotations, réflexions et translations envoie l'une sur l'autre ; décrire cette suite.",
       couverture: "partielle",
-      micros: m("4e", "triangle_egalite", "sym_transformation_propriete"),
+      micros: [...m("4e", "triangle_egalite", "sym_transformation_propriete"), ...m("6e", "sym_reconnaitre")],
       note: "Manque « décrire la suite de transformations » qui envoie une figure sur l'autre.",
     },
     {
@@ -159,7 +159,7 @@ export const ETATS_UNIS_GRADE_8: ProgrammePays = {
       code: "8.G.A.5", domaine: "Géométrie",
       texte: "Somme des angles d'un triangle, angle extérieur, angles et parallèles, critère angle-angle de similitude.",
       couverture: "partielle",
-      micros: [...m("5e", "triangle_somme_angle", "angle_paralleles"), ...m("4e", "triangle_semblable")],
+      micros: [...m("5e", "triangle_somme_angle", "angle_paralleles"), ...m("4e", "triangle_semblable"), ...m("6e", "angle_relations")],
       note: "L'angle EXTÉRIEUR d'un triangle (somme des deux autres) n'a pas de micro.",
     },
     {

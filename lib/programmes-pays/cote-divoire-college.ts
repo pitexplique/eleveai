@@ -111,7 +111,7 @@ export const COTE_DIVOIRE_6E: ProgrammePays = {
       texte: "Segments : segment, milieu, médiatrice (règle et équerre), report de longueurs au compas.",
       couverture: "complete",
       micros: [
-        ...m("6e", "distance_definition", "distance_milieu", "mediatrice_definition", "mediatrice_construire"),
+        ...m("6e", "distance_definition", "distance_milieu", "distance_defi", "mediatrice_definition", "mediatrice_construire", "mediatrice_defi"),
         ...m("5e", "triangle_construire"),
       ],
     },
@@ -120,7 +120,7 @@ export const COTE_DIVOIRE_6E: ProgrammePays = {
       texte: "Cercles et disques : centre, rayon, diamètre, corde, C(A, r) et D(A, r), AM = r ; périmètre du cercle et aire du disque (valeur exacte en π, valeur approchée).",
       couverture: "complete",
       micros: [
-        ...m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance", "cercle_perimetre"),
+        ...m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance", "cercle_perimetre", "cercle_proportionnel", "cercle_defi"),
         ...m("3e", "aire_disque"),
       ],
     },
@@ -128,7 +128,7 @@ export const COTE_DIVOIRE_6E: ProgrammePays = {
       code: "C3-L4", domaine: GPLAN,
       texte: "Angles : sommet, côtés, angle nul, aigu, droit, obtus, plat ; mesurer, reproduire (rapporteur ou compas), construire ; bissectrice.",
       couverture: "complete",
-      micros: m("6e", "angle_reconnaitre", "angle_droit", "angle_comparer", "angle_mesurer", "angle_tracer", "bissectrice_definition", "bissectrice_construire"),
+      micros: m("6e", "angle_reconnaitre", "angle_droit", "angle_comparer", "angle_mesurer", "angle_tracer", "bissectrice_definition", "bissectrice_construire", "bissectrice_defi"),
     },
     {
       code: "C3-L5", domaine: GPLAN,
@@ -229,14 +229,14 @@ export const COTE_DIVOIRE_5E: ProgrammePays = {
       code: "C3-L1", domaine: GPLAN,
       texte: "Angles : adjacents, complémentaires, supplémentaires, opposés par le sommet ; somme des angles d'un triangle (calculer le troisième angle).",
       couverture: "complete",
-      micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi")],
+      micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "angle_relations", "triangle_angle_manquant", "triangle_propriete_defi")],
     },
     {
       code: "C3-L2", domaine: GPLAN,
       texte: "Segments : caractérisation d'un segment (AM + MB = AB) et de la médiatrice ; médiatrice et milieu à la règle et au compas ; alignement, appartenance à un segment ou à la médiatrice.",
       couverture: "complete",
       micros: [
-        ...m("6e", "distance_inegalite", "mediatrice_propriete", "mediatrice_construire", "mediatrice_probleme"),
+        ...m("6e", "distance_inegalite", "mediatrice_propriete", "mediatrice_construire", "mediatrice_probleme", "mediatrice_defi"),
       ],
     },
     {
@@ -254,7 +254,7 @@ export const COTE_DIVOIRE_5E: ProgrammePays = {
       texte: "Cercles : point intérieur, sur, extérieur ; disque (AM ≤ r) ; cercle circonscrit à un triangle (cas général et triangle rectangle).",
       couverture: "complete",
       micros: [
-        ...m("6e", "cercle_ensemble", "cercle_distance", "circonscrit_concourantes", "circonscrit_construire"),
+        ...m("6e", "cercle_ensemble", "cercle_distance", "circonscrit_concourantes", "circonscrit_construire", "circonscrit_defi"),
         ...m("3e", "triangle_demi_cercle"),
       ],
     },
@@ -264,7 +264,7 @@ export const COTE_DIVOIRE_5E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("5e", "para_cotes_angles", "para_particuliers", "para_construire", "aire_losange"),
-        ...m("6e", "quadrilatere_lien_propriete", "quadrilatere_conclusion"),
+        ...m("6e", "quadrilatere_nommer_vocabulaire", "quadrilatere_lire_propriete", "quadrilatere_distinguer", "quadrilatere_identifier_nature", "quadrilatere_completer_construire", "quadrilatere_lien_propriete", "quadrilatere_conclusion", "quadrilatere_defi", "quadrilatere_propriete_defi"),
       ],
     },
     {
@@ -284,7 +284,7 @@ export const COTE_DIVOIRE_5E: ProgrammePays = {
       texte: "Figures symétriques par rapport à une droite : symétrique d'un point, d'une droite, d'un segment, d'un angle, d'un cercle ; axes de symétrie ; propriétés de conservation ; démontrer avec la symétrie.",
       couverture: "complete",
       micros: [
-        ...m("6e", "sym_reconnaitre", "sym_point", "sym_figure", "sym_propriete", "sym_axe"),
+        ...m("6e", "sym_reconnaitre", "sym_point", "sym_figure", "sym_propriete", "sym_axe", "sym_defi"),
         ...m("4e", "sym_axiale"),
       ],
     },
@@ -364,7 +364,7 @@ export const COTE_DIVOIRE_4E: ProgrammePays = {
       texte: "Distances : distance d'un point à une droite, de deux droites parallèles ; bissectrice (propriété directe et réciproque : équidistance des côtés), construction au compas.",
       couverture: "partielle",
       micros: [
-        ...m("6e", "bissectrice_definition", "bissectrice_construire", "bissectrice_probleme"),
+        ...m("6e", "bissectrice_definition", "bissectrice_construire", "bissectrice_probleme", "bissectrice_defi"),
         ...m("seconde", "geo_projete_orthogonal"),
         ...m("4e", "bissectrice_equidistance", "distance_point_droite", "distance_paralleles"),
       ],
@@ -460,7 +460,7 @@ export const COTE_DIVOIRE_3E: ProgrammePays = {
       code: "C1-L6", domaine: FONC,
       texte: "Applications affines et linéaires : définition, représentation graphique, sens de variation, expression à partir de deux images ou du graphique, image et antécédent (calcul et lecture), proportionnalité et application linéaire.",
       couverture: "complete",
-      micros: m("3e", "fonction_affine_lineaire", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_calcul_image", "affine_expression", "affine_graphique", "affine_tracer", "affine_probleme"),
+      micros: m("3e", "fonction_affine_lineaire", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_calcul_image", "affine_expression", "affine_graphique", "affine_tracer", "affine_probleme", "affine_defi"),
     },
     {
       code: "C2-L1", domaine: DONN,

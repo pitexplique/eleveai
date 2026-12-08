@@ -116,7 +116,7 @@ export const MAROC_1AC: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("cm2", "droite_parallele", "droite_perpendiculaire", "droite_tracer"),
-        ...m("6e", "distance_definition", "quadrilatere_completer_construire", "aire_perimetre_figure", "aire_comparer", "angle_mesurer", "angle_tracer"),
+        ...m("6e", "distance_definition", "distance_milieu", "distance_defi", "quadrilatere_completer_construire", "aire_perimetre_figure", "aire_comparer", "angle_mesurer", "angle_tracer"),
       ],
     },
     {
@@ -124,7 +124,7 @@ export const MAROC_1AC: ProgrammePays = {
       texte: "Le triangle : somme des angles égale à 180°, triangles particuliers ; construire un triangle de côtés connus ; inégalité triangulaire.",
       couverture: "complete",
       micros: [
-        ...m("6e", "triangle_somme_angle", "triangle_angle_manquant", "triangle_possible_ou_non", "triangle_propriete_defi"),
+        ...m("6e", "triangle_somme_angle", "triangle_angle_manquant", "triangle_possible_ou_non", "triangle_propriete_defi", "distance_inegalite"),
         ...m("5e", "triangle_nature", "triangle_inegalite", "triangle_construire"),
       ],
     },
@@ -133,7 +133,7 @@ export const MAROC_1AC: ProgrammePays = {
       texte: "Droites du triangle : médiatrice (propriété caractéristique) et cercle circonscrit ; bissectrice (propriété caractéristique) et cercle inscrit ; hauteurs et orthocentre ; distance d'un point à une droite.",
       couverture: "complete",
       micros: [
-        ...m("6e", "mediatrice_propriete", "mediatrice_construire", "circonscrit_concourantes", "circonscrit_construire", "bissectrice_definition", "bissectrice_construire"),
+        ...m("6e", "mediatrice_definition", "mediatrice_propriete", "mediatrice_construire", "mediatrice_probleme", "mediatrice_defi", "circonscrit_concourantes", "circonscrit_construire", "circonscrit_defi", "bissectrice_definition", "bissectrice_construire", "bissectrice_probleme", "bissectrice_defi"),
         ...m("4e", "triangle_droites", "bissectrice_equidistance", "cercle_inscrit", "orthocentre", "distance_point_droite"),
         ...m("seconde", "geo_projete_orthogonal"),
       ],
@@ -175,7 +175,7 @@ export const MAROC_1AC: ProgrammePays = {
       code: "S2-5", domaine: AG,
       texte: "Quadrilatères particuliers : losange, rectangle, carré ; centre et axes de symétrie de figures simples.",
       couverture: "complete",
-      micros: [...m("5e", "para_particuliers", "para_diagonales"), ...m("6e", "quadrilatere_identifier_nature", "sym_axe")],
+      micros: [...m("5e", "para_particuliers", "para_diagonales"), ...m("6e", "quadrilatere_identifier_nature", "quadrilatere_distinguer", "quadrilatere_nommer_vocabulaire", "quadrilatere_lire_propriete", "quadrilatere_lien_propriete", "quadrilatere_conclusion", "quadrilatere_defi", "quadrilatere_propriete_defi", "sym_axe")],
     },
     {
       code: "S2-6", domaine: AG,
@@ -187,7 +187,7 @@ export const MAROC_1AC: ProgrammePays = {
       code: "S2-7", domaine: AG,
       texte: "Le cercle : centre, corde, diamètre, tangente ; tracer la tangente en un point ; un triangle dont un côté est un diamètre du cercle circonscrit est rectangle.",
       couverture: "partielle",
-      micros: [...m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance"), ...m("3e", "triangle_demi_cercle"), ...m("4e", "tangente_rayon")],
+      micros: [...m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance", "mediatrice_probleme"), ...m("3e", "triangle_demi_cercle"), ...m("4e", "tangente_rayon")],
       note: "Le triangle inscrit dans un demi-cercle et la tangente perpendiculaire au rayon sont couverts ; le tracé de la tangente n'est pas fait aux instruments : on choisit la bonne droite parmi trois.",
     },
     {
@@ -275,7 +275,7 @@ export const MAROC_2AC: ProgrammePays = {
       texte: "Symétrie axiale : symétrique d'un point, d'un segment, d'une droite, d'un angle, d'un cercle ; résoudre des problèmes avec les symétries axiale et centrale et les propriétés du parallélogramme.",
       couverture: "complete",
       micros: [
-        ...m("6e", "sym_point", "sym_figure", "sym_propriete"),
+        ...m("6e", "sym_reconnaitre", "sym_point", "sym_figure", "sym_propriete", "sym_defi"),
         ...m("4e", "sym_axiale", "sym_centrale", "sym_transformation_propriete", "quadrilatere_parallelogramme_propriete"),
       ],
     },
@@ -285,7 +285,7 @@ export const MAROC_2AC: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("4e", "triangle_droites", "mediane_triangle", "centre_gravite"),
-        ...m("6e", "circonscrit_concourantes", "bissectrice_definition"),
+        ...m("6e", "mediatrice_definition", "circonscrit_concourantes", "bissectrice_definition", "bissectrice_probleme"),
       ],
     },
     {
@@ -325,7 +325,7 @@ export const MAROC_2AC: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("4e", "prop_graphique", "prop_relation", "fonction_graphique_lire"),
-        ...m("3e", "prop_vitesse_debit", "fonction_affine_lineaire"),
+        ...m("3e", "prop_vitesse_debit", "fonction_affine_lineaire", "affine_reconnaitre"),
       ],
     },
     {

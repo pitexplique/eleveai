@@ -148,7 +148,7 @@ export const MAROC_3AC: ProgrammePays = {
       texte: "Fonctions linéaires : situation de proportionnalité traduite par f(x) = ax ; image, nombre d'image connue, par le calcul et sur la représentation graphique ; formule à partir d'un nombre et de son image ou d'un point.",
       couverture: "complete",
       micros: [
-        ...m("3e", "fonction_affine_lineaire", "affine_reconnaitre", "affine_calcul_image", "fonction_antecedent", "affine_coeff_directeur", "affine_graphique"),
+        ...m("3e", "fonction_affine_lineaire", "affine_reconnaitre", "affine_calcul_image", "fonction_antecedent", "affine_coeff_directeur", "affine_expression", "affine_graphique"),
         ...m("4e", "prop_graphique"),
       ],
     },
@@ -157,7 +157,7 @@ export const MAROC_3AC: ProgrammePays = {
       texte: "Fonctions affines f(x) = ax + b : image, représentation graphique, formule à partir de deux nombres et leurs images ou de deux points ; problèmes.",
       couverture: "complete",
       micros: [
-        ...m("3e", "affine_ordonnee_origine", "affine_expression", "affine_graphique", "affine_probleme"),
+        ...m("3e", "affine_reconnaitre", "affine_calcul_image", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_expression", "affine_tracer", "affine_graphique", "affine_probleme", "affine_defi"),
         ...m("seconde", "affine_determiner_expression"),
       ],
     },
@@ -193,7 +193,7 @@ export const MAROC_3AC: ProgrammePays = {
       code: "S2-8", domaine: AG,
       texte: "Équation réduite d'une droite ; parallèles si a = a', perpendiculaires si a × a' = −1 ; lien avec les fonctions affines et les systèmes.",
       couverture: "complete",
-      micros: m("seconde", "droite_pente_ordonne", "droite_equation_reduite", "droite_parallelisme", "droite_perpendiculaire_coeff"),
+      micros: [...m("seconde", "droite_pente_ordonne", "droite_equation_reduite", "droite_parallelisme", "droite_perpendiculaire_coeff"), ...m("3e", "affine_coeff_directeur", "affine_ordonnee_origine")],
     },
     {
       code: "S2-9", domaine: AG,

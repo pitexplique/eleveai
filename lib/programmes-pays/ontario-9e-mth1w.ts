@@ -100,7 +100,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "C1.2", domaine: "Algèbre",
       texte: "Créer des expressions algébriques pour généraliser des relations (mots, nombres, représentations visuelles).",
       couverture: "complete",
-      micros: [...m("4e", "litteral_expression_traduire"), ...m("3e", "algo_generaliser")],
+      micros: [...m("4e", "litteral_expression_traduire"), ...m("3e", "algo_generaliser"), ...m("6e", "algebre_motif")],
     },
     {
       code: "C1.3", domaine: "Algèbre",
@@ -134,13 +134,13 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "C2.2", domaine: "Algèbre",
       texte: "Créer du code qui décompose une situation en étapes pour représenter des relations et résoudre des problèmes.",
       couverture: "complete",
-      micros: [...m("4e", "algo_programme_objectif"), ...m("seconde", "python_boucle", "python_fonction")],
+      micros: [...m("4e", "algo_programme_objectif"), ...m("seconde", "python_boucle", "python_fonction"), ...m("6e", "algo_sequence")],
     },
     {
       code: "C2.3", domaine: "Algèbre",
       texte: "Lire du code pour prédire son résultat, et le modifier pour une situation nouvelle.",
       couverture: "complete",
-      micros: [...m("4e", "algo_modifier"), ...m("3e", "algo_programme_calcul", "algo_corriger")],
+      micros: [...m("4e", "algo_modifier"), ...m("3e", "algo_programme_calcul", "algo_corriger"), ...m("6e", "algo_lire_programme")],
     },
     {
       code: "C3.1", domaine: "Algèbre",
@@ -149,7 +149,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       micros: [
         ...m("4e", "fonction_graphique_lire"),
         ...m("seconde", "variation_croissance", "reference_carre"),
-        ...m("premiere", "lin_suite_reconnaitre", "expo_suite_reconnaitre", "lin_suite_variation", "lin_suite_graphique", "expo_suite_variation", "expo_suite_graphique"),
+        ...m("premiere", "lin_suite_reconnaitre", "expo_suite_reconnaitre", "lin_suite_variation", "lin_suite_graphique", "expo_suite_variation", "expo_suite_graphique", "auto_fct_lire_croissance", "auto_fct_variations_graphique"),
       ],
       note: "Les suites sont chez nous en 1re : il faudrait une micro « suite linéaire ou non ? » au niveau collège.",
     },
@@ -157,7 +157,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "C3.2", domaine: "Algèbre",
       texte: "Représenter des relations linéaires (tables, graphiques, équations) : taux de variation et valeur initiale.",
       couverture: "complete",
-      micros: [...m("3e", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_expression"), ...m("4e", "fonction_changer_mode")],
+      micros: [...m("3e", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_expression", "affine_calcul_image", "affine_tracer", "affine_graphique"), ...m("4e", "fonction_changer_mode")],
     },
     {
       code: "C3.3", domaine: "Algèbre",
@@ -169,7 +169,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "C4.1", domaine: "Algèbre",
       texte: "Comparer graphiques, tables et équations de relations linéaires et non linéaires.",
       couverture: "complete",
-      micros: [...m("3e", "fonction_affine_lineaire"), ...m("seconde", "fonction_tableau_graphique", "reference_carre", "reference_inverse")],
+      micros: [...m("3e", "fonction_affine_lineaire", "affine_reconnaitre"), ...m("seconde", "fonction_tableau_graphique", "reference_carre", "reference_inverse")],
     },
     {
       code: "C4.2", domaine: "Algèbre",
@@ -189,7 +189,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "C4.4", domaine: "Algèbre",
       texte: "Équation d'une droite : taux de variation = pente, valeur initiale = ordonnée à l'origine ; problèmes.",
       couverture: "complete",
-      micros: [...m("seconde", "droite_pente_ordonne", "droite_equation_reduite"), ...m("3e", "affine_probleme")],
+      micros: [...m("seconde", "droite_pente_ordonne", "droite_equation_reduite"), ...m("3e", "affine_probleme", "affine_defi")],
     },
 
     // ── D. Données ──────────────────────────────────────────────────────────
@@ -252,7 +252,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       texte: "Créer et analyser des conceptions graphiques avec les propriétés des cercles et des triangles.",
       couverture: "partielle",
       micros: [
-        ...m("6e", "cercle_vocabulaire", "circonscrit_construire"),
+        ...m("6e", "cercle_vocabulaire", "circonscrit_construire", "circonscrit_concourantes", "circonscrit_defi", "mediatrice_probleme", "cercle_defi"),
         ...m("5e", "triangle_somme_angle", "angle_paralleles"),
         ...m("4e", "triangle_semblable"),
         ...m("3e", "angle_inscrit_centre", "angles_inscrits_meme_arc"),
@@ -273,6 +273,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       micros: [
         ...m("4e", "agrandissement_aire", "agrandissement_volume"),
         ...m("3e", "sym_transformation_effet", "volume_agrandissement_reduction", "aire_prisme_droit", "aire_cylindre", "aire_agrandissement_reduction"),
+        ...m("6e", "cercle_proportionnel"),
       ],
     },
     {
@@ -298,7 +299,7 @@ export const ONTARIO_9E_MTH1W: ProgrammePays = {
       code: "F1.2", domaine: "Littératie financière",
       texte: "Appréciation et dépréciation : situations et graphiques associés.",
       couverture: "partielle",
-      micros: [...m("4e", "prop_evolution"), ...m("seconde", "info_taux_evolution", "info_evolutions_successives")],
+      micros: [...m("4e", "prop_evolution"), ...m("seconde", "info_taux_evolution", "info_evolutions_successives"), ...m("premiere", "auto_evo_valeur_finale", "auto_evo_diminution", "auto_evo_additif_multiplicatif", "auto_evo_calculer_taux", "auto_evo_successives")],
       note: "Manque le contexte (voiture qui perd de la valeur, maison qui en prend) lu sur un graphique.",
     },
     {

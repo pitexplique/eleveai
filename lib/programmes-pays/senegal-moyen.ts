@@ -92,7 +92,7 @@ export const SENEGAL_6E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("cm2", "calcul_priorite"),
-        ...m("6e", "algebre_barres"),
+        ...m("6e", "algebre_barres", "algebre_inconnues", "algebre_motif", "algebre_defi"),
         ...m("5e", "litteral_expression_comprendre", "litteral_substituer", "puissance_simple_litteral"),
       ],
     },
@@ -124,14 +124,14 @@ export const SENEGAL_6E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("cm2", "droite_reconnaitre"),
-        ...m("6e", "distance_definition", "distance_milieu", "distance_inegalite", "triangle_possible_ou_non", "aire_longueur_mesurer", "aire_perimetre_comprendre", "aire_perimetre_figure"),
+        ...m("6e", "distance_definition", "distance_milieu", "distance_inegalite", "distance_defi", "triangle_possible_ou_non", "aire_longueur_mesurer", "aire_perimetre_comprendre", "aire_perimetre_figure"),
       ],
     },
     {
       code: "AG 2", domaine: AG,
       texte: "Le cercle : centre, rayon, diamètre, disque, arc, corde, périmètre ; intérieur et extérieur ; cercles sécants, tangents, disjoints.",
       couverture: "complete",
-      micros: m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance", "cercle_perimetre", "cercle_proportionnel"),
+      micros: m("6e", "cercle_vocabulaire", "cercle_ensemble", "cercle_distance", "cercle_perimetre", "cercle_proportionnel", "cercle_defi"),
       note: "La position de deux cercles est dans cercle_distance (★5 : deux points, un seul ou aucun selon AB comparé à r + r′) ; seule la tangence intérieure n'y est pas.",
     },
     {
@@ -140,21 +140,21 @@ export const SENEGAL_6E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("cm2", "droite_parallele", "droite_perpendiculaire", "droite_tracer"),
-        ...m("6e", "mediatrice_definition", "mediatrice_propriete", "mediatrice_construire"),
+        ...m("6e", "mediatrice_definition", "mediatrice_propriete", "mediatrice_construire", "mediatrice_probleme", "mediatrice_defi"),
       ],
     },
     {
       code: "AG 4", domaine: AG,
       texte: "Symétrie orthogonale par rapport à une droite : construction à la règle et au compas, images, axes de symétrie, conservation.",
       couverture: "complete",
-      micros: m("6e", "sym_reconnaitre", "sym_point", "sym_figure", "sym_propriete", "sym_axe"),
+      micros: m("6e", "sym_reconnaitre", "sym_point", "sym_figure", "sym_propriete", "sym_axe", "sym_defi"),
     },
     {
       code: "AG 5", domaine: AG,
       texte: "Angles : vocabulaire, mesure au rapporteur (degré, grade), bissectrice, angles droits, plats, aigus, obtus, complémentaires, supplémentaires ; symétrique d'un angle.",
       couverture: "partielle",
       micros: [
-        ...m("6e", "angle_reconnaitre", "angle_comparer", "angle_mesurer", "angle_tracer", "bissectrice_definition", "bissectrice_construire"),
+        ...m("6e", "angle_reconnaitre", "angle_comparer", "angle_mesurer", "angle_tracer", "angle_relations", "bissectrice_definition", "bissectrice_construire", "bissectrice_probleme", "bissectrice_defi"),
         ...m("5e", "angle_paires"),
       ],
       note: "Le grade (100 grades = 1 angle droit) n'est pas dans le coach.",
@@ -164,7 +164,7 @@ export const SENEGAL_6E: ProgrammePays = {
       texte: "Polygones : triangles (vocabulaire, droites remarquables, triangles particuliers et leurs axes de symétrie) ; parallélogramme, trapèze, rectangle, losange, carré : description, construction.",
       couverture: "complete",
       micros: [
-        ...m("6e", "triangle_nommer", "triangle_sommet_cote", "triangle_type_cote", "triangle_type_angle", "triangle_defi", "quadrilatere_nommer_vocabulaire", "quadrilatere_identifier_nature", "quadrilatere_lire_propriete", "quadrilatere_completer_construire", "sym_axe"),
+        ...m("6e", "triangle_nommer", "triangle_sommet_cote", "triangle_type_cote", "triangle_type_angle", "triangle_defi", "quadrilatere_nommer_vocabulaire", "quadrilatere_identifier_nature", "quadrilatere_lire_propriete", "quadrilatere_completer_construire", "quadrilatere_defi", "sym_axe"),
         ...m("5e", "triangle_construire"),
         ...m("4e", "triangle_droites", "mediane_triangle"),
       ],
@@ -274,7 +274,7 @@ export const SENEGAL_5E: ProgrammePays = {
       code: "AG 2", domaine: AG,
       texte: "Angles : opposés par le sommet, alternes-internes, alternes-externes, correspondants, intérieurs d'un même côté ; symétrique d'un angle par rapport à un point.",
       couverture: "partielle",
-      micros: m("5e", "angle_paires", "angle_paralleles", "sym_centrale_propriete"),
+      micros: [...m("5e", "angle_paires", "angle_paralleles", "sym_centrale_propriete"), ...m("6e", "angle_relations")],
       note: "Alternes-internes, correspondants et intérieurs d'un même côté couverts ; manquent les angles alternes-externes.",
     },
     {
@@ -292,7 +292,7 @@ export const SENEGAL_5E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("5e", "triangle_reconnaitre", "triangle_somme_angle", "triangle_nature", "triangle_construire"),
-        ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi", "circonscrit_concourantes", "circonscrit_construire"),
+        ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi", "circonscrit_concourantes", "circonscrit_construire", "circonscrit_defi"),
         ...m("4e", "triangle_droites", "orthocentre", "triangle_somme_angle"),
       ],
     },
@@ -312,7 +312,7 @@ export const SENEGAL_5E: ProgrammePays = {
       couverture: "complete",
       micros: [
         ...m("5e", "para_particuliers"),
-        ...m("6e", "quadrilatere_lien_propriete", "quadrilatere_conclusion"),
+        ...m("6e", "quadrilatere_lien_propriete", "quadrilatere_conclusion", "quadrilatere_propriete_defi"),
       ],
     },
     {
@@ -529,7 +529,7 @@ export const SENEGAL_3E: ProgrammePays = {
         ...m("3e", "stat_effectif_frequence", "stat_moyenne", "stat_mediane", "stat_interpreter", "stat_lire_graphique", "stat_classes_regrouper", "stat_classe_modale_centre", "stat_moyenne_classes", "stat_effectifs_cumules"),
         ...m("seconde", "stat_moyenne_ponderee", "stat_histogramme", "stat_polygone_cumule", "stat_mediane_estimee"),
         ...m("4e", "stat_histogramme_lire"),
-        ...m("premiere", "auto_stat_moyenne"),
+        ...m("premiere", "auto_stat_moyenne", "auto_stat_lire_histogramme"),
       ],
     },
     {
@@ -537,7 +537,7 @@ export const SENEGAL_3E: ProgrammePays = {
       texte: "Applications affines : définition, application linéaire associée, variation, représentation graphique ; applications affines par intervalles (x ↦ |ax + b|, constantes par intervalles).",
       couverture: "complete",
       micros: [
-        ...m("3e", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_expression", "affine_graphique", "affine_probleme"),
+        ...m("3e", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "affine_expression", "affine_graphique", "affine_calcul_image", "affine_tracer", "affine_probleme", "affine_defi"),
         ...m("seconde", "variation_croissance", "reference_valeur_absolue", "fct_par_intervalles", "abs_affine_morceaux"),
         ...m("premiere", "lin_affine_par_morceaux"),
       ],

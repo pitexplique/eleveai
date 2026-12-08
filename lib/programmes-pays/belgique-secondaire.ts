@@ -57,7 +57,7 @@ export const BELGIQUE_S1: ProgrammePays = {
       code: "1.2 Sv1", domaine: GEO, texte: "Les figures, leurs composantes, caractéristiques et propriétés : triangles, quadrilatères, polygones réguliers, angles particuliers ; médiatrice, bissectrice, droites remarquables du triangle (identifier, définir, propriétés) ; quadrilatères à axe(s) ou centre de symétrie.",
       couverture: "complete",
       micros: [
-        ...m("6e", "triangle_sommet_cote", "triangle_type_cote", "triangle_type_angle", "triangle_defi", "quadrilatere_identifier_nature", "angle_reconnaitre", "mediatrice_definition", "bissectrice_definition", "circonscrit_concourantes", "sym_axe"),
+        ...m("6e", "triangle_sommet_cote", "triangle_type_cote", "triangle_type_angle", "triangle_defi", "quadrilatere_identifier_nature", "angle_reconnaitre", "mediatrice_definition", "bissectrice_definition", "circonscrit_concourantes", "sym_axe", "mediatrice_propriete", "quadrilatere_lien_propriete", "quadrilatere_lire_propriete"),
         ...m("5e", "para_diagonales", "polygone_regulier_reconnaitre", "triangle_reconnaitre", "triangle_defi"),
         ...m("4e", "triangle_droites", "mediane_triangle", "centre_gravite", "orthocentre"),
       ],
@@ -79,23 +79,23 @@ export const BELGIQUE_S1: ProgrammePays = {
     { code: "1.2 C1", domaine: GEO, texte: "Construire une figure complexe dont les étapes sont données ; rédiger les étapes de construction d'une figure complexe.", couverture: "partielle", micros: [...m("4e", "triangle_construire"), ...m("cm2", "figure_programme_construction")], note: "Le programme de construction est travaillé au niveau CM2 et le protocole pour le triangle ; pas de figure complexe." },
     {
       code: "1.3 Sv1", domaine: GEO, texte: "Des mouvements (glisser, pivoter, retourner) vers les isométries : symétrie orthogonale, symétrie centrale, translation, rotation ; leurs éléments caractéristiques et leurs invariants.",
-      couverture: "complete", micros: [...m("6e", "sym_reconnaitre"), ...m("5e", "sym_centrale_reconnaitre"), ...m("4e", "sym_translation", "sym_rotation", "sym_transformation_propriete")],
+      couverture: "complete", micros: [...m("6e", "sym_reconnaitre", "sym_propriete"), ...m("5e", "sym_centrale_reconnaitre"), ...m("4e", "sym_translation", "sym_rotation", "sym_transformation_propriete")],
     },
     {
       code: "1.3 Sv2", domaine: GEO, texte: "Les angles et leurs propriétés : complémentaires, supplémentaires, opposés par le sommet ; somme des angles d'un triangle et d'un quadrilatère.",
-      couverture: "partielle", micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi")], note: "La somme des angles d'un quadrilatère (360°) n'a pas de micro.",
+      couverture: "partielle", micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi", "angle_relations")], note: "La somme des angles d'un quadrilatère (360°) n'a pas de micro.",
     },
     {
       code: "1.3 SF1", domaine: GEO, texte: "Construire l'image d'un triangle ou d'un quadrilatère par les quatre isométries (rotation de ±90°) ; retrouver les éléments caractéristiques quand la figure et son image sont données.",
-      couverture: "partielle", micros: [...m("6e", "sym_figure"), ...m("5e", "sym_centrale_figure"), ...m("4e", "sym_translation", "sym_rotation")],
+      couverture: "partielle", micros: [...m("6e", "sym_figure", "sym_point"), ...m("5e", "sym_centrale_figure"), ...m("4e", "sym_translation", "sym_rotation")],
       note: "On reconnaît une rotation sans en construire l'image ; retrouver l'axe, le centre ou la translation à partir d'une figure et de son image n'est pas entraîné.",
     },
-    { code: "1.3 SF2", domaine: GEO, texte: "Déterminer l'amplitude d'un angle avec les angles complémentaires, supplémentaires, opposés par le sommet et la somme des angles du triangle et du quadrilatère.", couverture: "partielle", micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi")], note: "La somme des angles d'un quadrilatère (360°) n'a pas de micro." },
+    { code: "1.3 SF2", domaine: GEO, texte: "Déterminer l'amplitude d'un angle avec les angles complémentaires, supplémentaires, opposés par le sommet et la somme des angles du triangle et du quadrilatère.", couverture: "partielle", micros: [...m("5e", "angle_paires", "triangle_somme_angle"), ...m("6e", "triangle_angle_manquant", "triangle_propriete_defi", "angle_relations", "bissectrice_probleme")], note: "La somme des angles d'un quadrilatère (360°) n'a pas de micro." },
     { code: "1.3 SF3", domaine: GEO, texte: "Utiliser des propriétés pour construire : terminer une figure sous contraintes (droites remarquables, symétries) ; cercle inscrit et cercle circonscrit à un triangle.", couverture: "partielle", micros: [...m("6e", "circonscrit_construire", "quadrilatere_completer_construire"), ...m("4e", "cercle_inscrit")], note: "Le cercle inscrit s'utilise ; sa construction n'est pas entraînée." },
-    { code: "1.3 SF4", domaine: GEO, texte: "Justifier l'amplitude d'un angle en utilisant des propriétés.", couverture: "partielle", micros: [...m("5e", "angle_paires"), ...m("6e", "bissectrice_probleme")], note: "On calcule l'angle, on ne rédige pas la justification." },
+    { code: "1.3 SF4", domaine: GEO, texte: "Justifier l'amplitude d'un angle en utilisant des propriétés.", couverture: "partielle", micros: [...m("5e", "angle_paires"), ...m("6e", "bissectrice_probleme", "angle_relations")], note: "On calcule l'angle, on ne rédige pas la justification." },
     {
       code: "1.3 C1", domaine: GEO, texte: "Articuler propriétés et constructions : figure dont les axes, le centre, une diagonale, des médiatrices ou des bissectrices sont donnés ; problèmes d'angles et d'isométries justifiés ; montrer que deux figures sont (ou ne sont pas) isométriques.",
-      couverture: "partielle", micros: [...m("6e", "mediatrice_defi", "bissectrice_defi"), ...m("5e", "para_defi", "sym_centrale_defi"), ...m("4e", "sym_transformation_defi")],
+      couverture: "partielle", micros: [...m("6e", "mediatrice_defi", "bissectrice_defi", "circonscrit_defi", "sym_defi"), ...m("5e", "para_defi", "sym_centrale_defi"), ...m("4e", "sym_transformation_defi")],
       note: "Construire à partir d'éléments donnés et montrer que deux figures sont isométriques ne sont pas entraînés.",
     },
     {
@@ -110,7 +110,7 @@ export const BELGIQUE_S1: ProgrammePays = {
     },
     {
       code: "2.1 C1", domaine: GRA, texte: "Résoudre des problèmes d'aire et de périmètre de figures simples ou complexes en contexte ; représenter une figure de même aire qu'une figure donnée.",
-      couverture: "partielle", micros: [...m("6e", "aire_probleme", "aire_perimetre_probleme"), ...m("3e", "aire_figure_composee"), ...m("4e", "quadrilatere_parallelogramme_probleme")], note: "Construire une figure équivalente (même aire) n'est pas entraîné.",
+      couverture: "partielle", micros: [...m("6e", "aire_probleme", "aire_perimetre_probleme", "cercle_defi"), ...m("3e", "aire_figure_composee"), ...m("4e", "quadrilatere_parallelogramme_probleme")], note: "Construire une figure équivalente (même aire) n'est pas entraîné.",
     },
     { code: "2.2 SF1", domaine: GRA, texte: "Exploiter des fractions partages et des pourcentages : additionner deux fractions d'une même grandeur ; calculer un pourcentage en contexte.", couverture: "complete", micros: [...m("6e", "fraction_additionner", "pourcentage_calcul_simple"), ...m("5e", "prop_pourcentage"), ...m("4e", "fraction_quantite")] },
     { code: "2.2 C1", domaine: GRA, texte: "Résoudre des problèmes à deux pourcentages ou plus : comparer des offres, pourcentages successifs (10 % de 30 %, −10 % puis +20 %).", couverture: "complete", micros: [...m("4e", "prop_evolution", "prop_coeff_multiplicateur"), ...m("seconde", "info_pourcentage_de_pourcentage", "info_evolutions_successives"), ...m("5e", "prop_ratio_defi")] },
@@ -129,7 +129,7 @@ export const BELGIQUE_S1: ProgrammePays = {
     { code: "3.1 SF2", domaine: NBR, texte: "Comparer, encadrer (unité, dixième, centième), ordonner des entiers et des rationnels ; les placer sur une droite graduée.", couverture: "complete", micros: [...m("5e", "relatif_comparer", "relatif_placer", "fraction_comparer", "fraction_defi"), ...m("6e", "decimal_encadrer", "abscisse_fraction"), ...m("4e", "abscisse_lire")] },
     {
       code: "3.1 SF3", domaine: NBR, texte: "Généraliser des régularités : suites numériques ou de motifs (rang, terme, relation rang → nombre d'éléments) ; traduire « nombre pair, multiple de… augmenté de… » ; expression algébrique d'un périmètre ou d'une aire.",
-      couverture: "complete", micros: [...m("6e", "algebre_motif"), ...m("5e", "litteral_traduire", "litteral_expression_comprendre"), ...m("seconde", "arith_multiple_diviseur"), ...m("4e", "div_multiple_diviseur")],
+      couverture: "complete", micros: [...m("6e", "algebre_motif", "algebre_defi"), ...m("5e", "litteral_traduire", "litteral_expression_comprendre"), ...m("seconde", "arith_multiple_diviseur"), ...m("4e", "div_multiple_diviseur")],
     },
     {
       code: "3.2 Sv1", domaine: NBR, texte: "Les opérations et leurs propriétés : vocabulaire (terme, facteur, dividende, reste, base, exposant) ; addition d'entiers sur la droite ; règles des signes pour × et ÷ ; puissance à exposant naturel ; commutativité, associativité, neutre, absorbant ; justifier le calcul mental (×5, ×9, ×11) ; carrés jusqu'à 15² ; principes d'équivalence d'une égalité.",
@@ -144,7 +144,7 @@ export const BELGIQUE_S1: ProgrammePays = {
       couverture: "complete", micros: [...m("5e", "fraction_egale", "fraction_simplifier", "litteral_distributivite", "fraction_calcul_defi"), ...m("4e", "relatif_calcul", "relatif_operation_defi", "puissance_calculer"), ...m("5e", "puissance_simple_calculer"), ...m("cm2", "calcul_priorite")],
     },
     { code: "3.2 SF4", domaine: NBR, texte: "Utiliser une calculatrice ; estimer l'ordre de grandeur d'un résultat ; vérifier sa plausibilité.", couverture: "partielle", micros: [...m("4e", "ordre_estimer", "ordre_vraisemblance"), ...m("6e", "entier_calcul_verifier")], note: "L'usage de la calculatrice n'est pas entraîné par le coach." },
-    { code: "3.2 C1", domaine: NBR, texte: "Résoudre des problèmes : traduire par un schéma, une expression ou une équation ; associer une situation à une équation ; rédiger un énoncé.", couverture: "partielle", micros: [...m("6e", "algebre_barres"), ...m("4e", "equation_traduire", "equation_probleme"), ...m("5e", "relatif_probleme")], note: "Rédiger un énoncé n'est pas entraîné." },
+    { code: "3.2 C1", domaine: NBR, texte: "Résoudre des problèmes : traduire par un schéma, une expression ou une équation ; associer une situation à une équation ; rédiger un énoncé.", couverture: "partielle", micros: [...m("6e", "algebre_barres", "algebre_inconnues"), ...m("4e", "equation_traduire", "equation_probleme"), ...m("5e", "relatif_probleme")], note: "Rédiger un énoncé n'est pas entraîné." },
     {
       code: "4.1 Sv1", domaine: STA, texte: "Notions de statistique : population, variable (qualitative ou quantitative), modalités, effectifs, fréquences, étendue ; diagramme en bâtonnets, à bandes, circulaire.",
       couverture: "partielle", micros: [...m("5e", "stat_donnee_organiser", "stat_effectif_frequence", "stat_representation_choisir"), ...m("4e", "stat_etendue")],
@@ -174,7 +174,7 @@ export const BELGIQUE_S2: ProgrammePays = {
     {
       code: "1.2 Sv2", domaine: GEO, texte: "Distances et lieux géométriques : distance entre deux points, entre deux parallèles, d'un point à une droite ; parallèles, médiatrice, bissectrice et cercle définis comme lieux.",
       couverture: "partielle", micros: [
-        ...m("6e", "distance_definition", "mediatrice_propriete", "cercle_ensemble"),
+        ...m("6e", "distance_definition", "mediatrice_propriete", "cercle_ensemble", "distance_defi"),
         ...m("seconde", "geo_projete_orthogonal"),
         ...m("4e", "bissectrice_equidistance", "distance_point_droite", "distance_paralleles"),
       ],
@@ -191,7 +191,7 @@ export const BELGIQUE_S2: ProgrammePays = {
     { code: "2.1 C1", domaine: GRA, texte: "Résoudre des problèmes de volumes de solides simples ou complexes en contexte.", couverture: "complete", micros: [...m("5e", "volume_defi"), ...m("4e", "volume_unite", "volume_defi")] },
     {
       code: "2.2 Sv1", domaine: GRA, texte: "La proportionnalité directe : rôle du coefficient, écriture y = a.x, signe du coefficient et (dé)croissance ; reconnaître et justifier (texte, tableau, graphique, expression analytique).",
-      couverture: "complete", micros: [...m("4e", "prop_relation", "prop_coeff", "prop_graphique"), ...m("3e", "fonction_affine_lineaire")],
+      couverture: "complete", micros: [...m("4e", "prop_relation", "prop_coeff", "prop_graphique"), ...m("3e", "fonction_affine_lineaire", "affine_reconnaitre")],
     },
     { code: "2.2 SF1", domaine: GRA, texte: "Exploiter la proportionnalité : associer tableau, graphique et expression analytique ; calculer avec y = a.x ; construire tableau et graphique ; calculer le coefficient.", couverture: "complete", micros: m("4e", "prop_relation", "prop_graphique", "prop_table", "prop_coeff") },
     { code: "2.2 C1", domaine: GRA, texte: "Résoudre des problèmes de proportionnalité directe par différentes stratégies.", couverture: "complete", micros: m("4e", "prop_probleme", "prop_quatrieme", "prop_ratio_trois", "prop_defi", "prop_ratio_defi") },
@@ -244,7 +244,7 @@ export const BELGIQUE_S3: ProgrammePays = {
   version: VERSION,
   contenus: [
     { code: "1.1 Sv1", domaine: GEO, texte: "Vers les figures semblables : configuration de Thalès, égalités de rapports, parallélisme justifié par des rapports égaux.", couverture: "complete", micros: m("3e", "thales_configuration", "thales_rapport", "thales_reciproque") },
-    { code: "1.1 Sv2", domaine: GEO, texte: "Distances : condition d'existence d'un triangle (inégalité triangulaire), vérifier si trois longueurs conviennent.", couverture: "complete", micros: [...m("3e", "triangle_inegalite", "triangle_construire"), ...m("6e", "triangle_possible_ou_non"), ...m("4e", "triangle_inegalite")] },
+    { code: "1.1 Sv2", domaine: GEO, texte: "Distances : condition d'existence d'un triangle (inégalité triangulaire), vérifier si trois longueurs conviennent.", couverture: "complete", micros: [...m("3e", "triangle_inegalite", "triangle_construire"), ...m("6e", "triangle_possible_ou_non", "distance_inegalite"), ...m("4e", "triangle_inegalite")] },
     { code: "1.1 Sv3", domaine: GEO, texte: "Le théorème de Pythagore : l'énoncer, écrire les relations d'un triangle rectangle donné.", couverture: "complete", micros: [...m("3e", "pythagore_reconnaitre"), ...m("4e", "pythagore_calculer_hypotenuse")] },
     {
       code: "1.1 SF1", domaine: GEO, texte: "Calculer : longueur par Thalès ou triangles semblables ; longueurs possibles du 3e côté ; côtés d'un triangle rectangle ; distance de deux points dans un repère ; diagonale d'un rectangle, d'un cube, d'un pavé.",
@@ -255,16 +255,16 @@ export const BELGIQUE_S3: ProgrammePays = {
     {
       code: "2.1 Sv1", domaine: GRA, texte: "Du proportionnel à la relation entre variables : sur un graphique, image, zéro, ordonnée à l'origine, minimum, maximum, croissance, signe ; fonction du 1er degré : zéro, ordonnée à l'origine, signe et valeur du taux de variation, trois représentations, reconnaître le modèle linéaire.",
       couverture: "complete",
-      micros: [...m("3e", "fonction_graphique", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "prop_reconnaitre", "fonction_defi"), ...m("seconde", "variation_croissance", "variation_extremum", "graph_tableau_signes")],
+      micros: [...m("3e", "fonction_graphique", "affine_reconnaitre", "affine_coeff_directeur", "affine_ordonnee_origine", "prop_reconnaitre", "fonction_defi", "affine_graphique"), ...m("seconde", "variation_croissance", "variation_extremum", "graph_tableau_signes")],
     },
     {
       code: "2.1 SF1", domaine: GRA, texte: "Exploiter des fonctions : lire images, zéros, extremums, intervalles de croissance et de signe ; image et antécédent ; tracer le graphique ; appartenance d'un point ; résoudre graphiquement une équation du 1er degré ; taux de variation ; tableau de signes.",
       couverture: "complete",
-      micros: [...m("3e", "fonction_image", "fonction_antecedent", "affine_calcul_image", "affine_graphique", "affine_tracer", "affine_coeff_directeur", "affine_defi"), ...m("seconde", "graph_resoudre_equation", "affine_signe", "signes_premier_degre")],
+      micros: [...m("3e", "fonction_image", "fonction_antecedent", "affine_calcul_image", "affine_graphique", "affine_tracer", "affine_coeff_directeur", "affine_defi"), ...m("seconde", "graph_resoudre_equation", "affine_signe", "signes_premier_degre"), ...m("premiere", "auto_fct_appartenance_courbe", "auto_fct_variations_graphique"), ...m("stmg", "auto_fct_appartenance_courbe", "auto_fct_variations_graphique")],
     },
     {
       code: "2.1 C1", domaine: GRA, texte: "Modéliser une situation par une fonction du 1er degré, résoudre le problème, chercher l'intersection de deux fonctions (graphiquement, algébriquement), utiliser l'outil informatique.",
-      couverture: "partielle", micros: [...m("3e", "affine_probleme", "affine_expression"), ...m("seconde", "droite_intersection")], note: "L'outil informatique (tableur, grapheur) n'est pas couvert.",
+      couverture: "partielle", micros: [...m("3e", "affine_probleme", "affine_expression", "affine_defi"), ...m("seconde", "droite_intersection")], note: "L'outil informatique (tableur, grapheur) n'est pas couvert.",
     },
     { code: "3.1 Sv1", domaine: NBR, texte: "Des naturels aux réels : placer un rationnel sur la droite par Thalès ; rationnel ou irrationnel ; écriture décimale d'un irrationnel à la calculatrice.", couverture: "partielle", micros: [...m("seconde", "reels_ensembles"), ...m("3e", "fraction_rationnel_reconnaitre")], note: "Placer un rationnel par la construction de Thalès n'est pas entraîné." },
     { code: "3.1 SF1", domaine: NBR, texte: "Comparer, encadrer, ordonner entiers, rationnels et irrationnels ; les placer ; valeur approchée par défaut ou par excès.", couverture: "complete", micros: [...m("3e", "entier_racine_encadrer", "fraction_rationnel_comparer", "fraction_rationnel_defi"), ...m("seconde", "reels_encadrement", "reels_droite_graduee")] },
