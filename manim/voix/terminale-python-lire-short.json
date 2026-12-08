@@ -1,0 +1,8 @@
+{
+  "00-garde": "Python au bac. Une technicienne de piscine tape log pour calculer un pH. Tu paries que c'est le logarithme décimal ?",
+  "01-code": "Le pH utilise le logarithme décimal. Elle écrit : from math import étoile, puis print de log de 10. Avec le logarithme décimal, on lirait 1.",
+  "02-question": "Question ! En Python, log de x, c'est : A : le logarithme décimal. B : ln de x. C : e puissance x. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. log, c'est ln : log de 10 affiche environ 2,30, pas 1. Pour le pH, il faut log10, ou ln de x divisé par ln 10.",
+  "03-commentaire": "Et toi : que s'affiche-t-il pour log de exp de 5 ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

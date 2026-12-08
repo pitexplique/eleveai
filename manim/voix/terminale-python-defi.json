@@ -1,0 +1,20 @@
+{
+  "00-garde": "Algorithmique et Python. Un exercice type bac : une valeur approchée à 10 puissance moins 2 près.",
+  "01-situation": "Voici Chloé. Elle est apicultrice. En hiver, sa ruche perd des abeilles. Le nombre d'abeilles, en milliers, au bout de t semaines, vaut N de t égale 30, plus 20 fois e puissance moins 0,2 t. En dessous de 35 000 abeilles, la ruche est fragile. Chloé veut savoir quand.",
+  "02-modele": "N de 0 égale 30 plus 20 : 50 000 abeilles au départ. La fonction décroît, et se rapproche de 30. On cherche le nombre alpha tel que N de alpha égale 35.",
+  "03-question": "Question ! N de 0 vaut : A : 20. B : 50. C : 30. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B. e puissance 0 égale 1 : N de 0 égale 30 plus 20, soit 50. Donc 50 000 abeilles.",
+  "04-programme": "Au bac, on te donne ce programme, avec des pointillés. from math import étoile. def N, de t : return 30 plus 20 étoile exp de moins 0,2 t. def alpha. u égale 0. Tant que N de u est supérieur à 35 : u égale u plus 0,01. return u. C'est un balayage : on avance de 0,01 en 0,01, et on s'arrête dès que N passe à 35 ou moins.",
+  "05-resultat": "Python affiche 6,9399999. C'est 6,94 : l'ordinateur fait de petites erreurs d'arrondi en ajoutant 0,01. Donc N de 6,93 est encore au-dessus de 35, et N de 6,94 est en dessous. alpha est entre 6,93 et 6,94 : 6,94 est une valeur approchée de alpha à 10 puissance moins 2 près.",
+  "06-question": "Question ! alpha renvoie environ 6,94. On peut affirmer : A : alpha est entre 6,93 et 6,94. B : alpha égale 6,94 exactement. C : N de 6,94 égale 35. Mets pause, et choisis !",
+  "06b-reponse": "Réponse A. Le balayage avance par pas de 0,01 : il s'arrête juste APRÈS alpha. On obtient un encadrement d'amplitude 0,01, pas la valeur exacte.",
+  "07-exact": "On peut vérifier par le calcul. 30 plus 20 e puissance moins 0,2 t égale 35 donne e puissance moins 0,2 t égale 0,25, donc t égale 5 ln 4, environ 6,93. Le programme avait raison.",
+  "08-piege": "Voilà le piège ! Et si on remplace 35 par 30 ? N de t reste toujours au-dessus de 30, sa limite. La condition N de u supérieur à 30 est toujours vraie : la boucle ne s'arrête jamais. Avant de chercher un seuil, regarde la limite.",
+  "09-metier": "Chloé a sa réponse : au bout d'environ 6,94 semaines, presque 7 semaines, la ruche passe sous 35 000 abeilles. Elle prévoit de la nourrir avant.",
+  "10-bac": "La rédaction au bac. On complète le programme : la condition du while, et le pas. On donne la valeur renvoyée, et on dit ce qu'elle signifie : une valeur approchée de alpha à 10 puissance moins 2 près. Et on vérifie que le seuil est atteignable, grâce à la limite.",
+  "11-defi": "À toi de jouer ! Dans alpha, on remplace 0,01 par 0,001. Première étape : quelle précision obtient-on ? Deuxième étape : sachant que alpha vaut environ 6,9315, quelle valeur le programme renvoie-t-il ? Mets pause, et cherche !",
+  "11b-correction": "Correction. Avec un pas de 0,001, on obtient une valeur approchée à 10 puissance moins 3 près. Le balayage s'arrête au premier multiple de 0,001 après alpha : 6,932.",
+  "12-finale": "Ce que tu as appris. Un balayage avance pas à pas avec une boucle while, et s'arrête juste après la solution. Le pas donne la précision : 0,01 pour 10 puissance moins 2. Python fait de petites erreurs d'arrondi. Et si le seuil est au-delà de la limite, la boucle ne s'arrête jamais.",
+  "13-suite": "Tu as fini la notion Algorithmique et Python. Entraîne-toi avec le coach.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

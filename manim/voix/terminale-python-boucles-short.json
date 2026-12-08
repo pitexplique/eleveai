@@ -1,0 +1,8 @@
+{
+  "00-garde": "Une coach d'athlétisme programme les sprints de sa séance. Tu paries que sa boucle en fait 10 ?",
+  "01-code": "for i in range de 2 virgule 10. À chaque tour, l'athlète court un sprint, et on affiche i.",
+  "02-question": "Question ! Combien de sprints ? A : 8. B : 10. C : 9. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. i va de 2 à 9 : le 10 n'est jamais atteint. 10 moins 2 : 8 sprints.",
+  "03-commentaire": "Et toi : combien de sprints pour range de 5 virgule 20 ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

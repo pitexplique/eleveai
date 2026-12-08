@@ -1,0 +1,20 @@
+{
+  "00-garde": "Algorithmique et Python. Variables, boucles, listes et sommes. Que contient la liste renvoyée ?",
+  "01-situation": "Voici Lina. Elle est développeuse de jeux vidéo. Dans son jeu, un sort frappe plusieurs fois : le premier coup fait 100 points de dégâts, et chaque coup suivant fait 80 % du précédent. Lina veut la liste des dégâts cumulés, coup après coup.",
+  "02-variable": "D'abord, les variables. u égale 100 : on range 100 dans la case u. Puis u égale 0,8 étoile u. En maths, ce serait faux. En Python, le signe égal veut dire : prend la valeur. On calcule la droite, 0,8 fois 100, puis on range : u vaut 80.",
+  "03-range": "Ensuite, la boucle for. for i in range de p fait p tours, avec i égale 0, 1, et ainsi de suite jusqu'à p moins 1. Au bac, on voit aussi range de 2 virgule 10 : i commence à 2 et s'arrête AVANT 10. Il prend les valeurs 2, 3, jusqu'à 9.",
+  "04-question": "Question ! for i in range de 2 virgule 10 : combien de tours ? A : 10. B : 8. C : 9. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. i prend les valeurs de 2 à 9 : 10 moins 2, ça fait 8 tours. Le 10 n'est jamais atteint.",
+  "05-programme": "Voici le programme de Lina, comme au bac. def termes, de p. u égale 100. S égale 0 : S est la somme, elle démarre à 0. L égale crochets vides : une liste vide. Pour i dans range de p : S égale S plus u. u égale 0,8 étoile u. L point append de S : on ajoute S au bout de la liste. Et return L.",
+  "06-suivi": "Suivons termes de 3. Tour 0 : S devient 100, u devient 80, et la liste contient 100. Tour 1 : S devient 180, u devient 64, la liste contient 100 et 180. Tour 2 : S devient 244. termes de 3 renvoie la liste 100, 180, 244 : les dégâts cumulés après 1, 2 et 3 coups.",
+  "07-piege": "Voilà le piège ! L'ordre des lignes compte. Si on écrit u égale 0,8 étoile u AVANT S égale S plus u, on ajoute 80 au premier tour, au lieu de 100 : toute la liste est fausse. Dans une somme, on ajoute d'abord le terme actuel, puis on passe au suivant.",
+  "08-question": "Question ! Que renvoie termes de 2 ? A : la liste 100, 80. B : la liste 100. C : la liste 100, 180. Mets pause, et choisis !",
+  "08b-reponse": "Réponse C. Deux tours : la liste reçoit S après chaque tour, d'abord 100, puis 180. Ce sont des sommes cumulées, pas les termes.",
+  "09-metier": "Lina a sa réponse : après 3 coups, son sort a fait 244 points de dégâts. Elle peut régler la puissance du sort pour que le boss tienne le bon nombre de coups.",
+  "10-bac": "Au bac, retiens ceci. Une somme démarre à 0, puis S égale S plus le terme, dans la boucle. Une liste démarre vide, puis L point append ajoute une valeur à chaque tour. Et range de a virgule b va de a jusqu'à b moins 1.",
+  "11-defi": "À toi de jouer ! Une biologiste marine replante des boutures de corail pour sauver un récif. Le mois numéro i, elle replante 20 plus 10 fois i boutures. S égale 0. for i in range de 1 virgule 5 : S égale S plus 20 plus 10 étoile i. print de S. Première étape : quelles valeurs prend i ? Deuxième étape : qu'affiche le programme, et que représente ce nombre ? Mets pause, et cherche !",
+  "11b-correction": "Correction. i prend les valeurs 1, 2, 3 et 4 : le 5 n'est pas atteint. Elle replante 30, puis 40, puis 50, puis 60 boutures. Le programme affiche 180 : en 4 mois, elle a replanté 180 boutures de corail.",
+  "12-finale": "Ce que tu as appris. Le signe égal de Python range une valeur : on calcule la droite, puis on range. range de p fait p tours, range de a virgule b va de a à b moins 1. Une somme démarre à 0, une liste démarre vide et grandit avec append. Et l'ordre des lignes dans la boucle compte.",
+  "13-suite": "Dans l'épisode suivant : programmer les termes d'une suite.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

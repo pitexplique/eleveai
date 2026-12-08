@@ -1,0 +1,20 @@
+{
+  "00-garde": "Algorithmique et Python. Lire et comprendre un programme, comme au bac. Que veut dire la valeur renvoyée ?",
+  "01-situation": "Voici Mathis. Il est maraîcher : il cultive des tomates sous serre. Quand il coupe l'arrosage, le sol sèche. Son capteur d'humidité utilise un petit programme Python, écrit exactement comme ceux du bac. Mathis veut savoir ce qu'il calcule.",
+  "02-math": "Première ligne : from math import étoile. Elle donne à Python les fonctions de maths : exp, pour exponentielle, et log. Attention : en Python, log, c'est le logarithme népérien, ln. Et les puissances s'écrivent avec deux étoiles : x étoile étoile 2, c'est x au carré.",
+  "03-question": "Question ! En Python, log de x désigne : A : le logarithme décimal. B : e puissance x. C : ln de x. Mets pause, et choisis !",
+  "03b-reponse": "Réponse C. Dans le module math, log, c'est ln. C'est le piège classique du bac.",
+  "04-fonction": "Ensuite : def h, de t : return 60 étoile exp de moins 0,1 t. C'est une fonction de maths écrite en Python. En maths, h de t égale 60 fois e puissance moins 0,1 t : l'humidité du sol, en pourcentage, t heures après la coupure.",
+  "05-seuil": "La deuxième fonction : def seuil, de s. t égale 0. Tant que h de t est supérieur à s : t égale t plus 1. return t. Lisons-la avec s égale 30, dans un tableau de suivi. h de 0 vaut 60 : on continue. h de 6 vaut environ 32,9 : encore au-dessus de 30. h de 7 vaut environ 29,8 : la condition devient fausse. La boucle s'arrête, et seuil de 30 renvoie 7.",
+  "06-interpreter": "Au bac, la question qui suit est presque toujours : interpréter cette valeur dans le contexte de l'exercice. Il faut une phrase avec les unités de la situation : 7 heures après la coupure de l'arrosage, l'humidité du sol passe pour la première fois à 30 % ou moins.",
+  "07-piege": "Voilà le piège ! seuil de 30 renvoie un rang, un nombre d'heures : 7. Pas une humidité. Ne réponds jamais l'humidité vaut 7. Et n'oublie pas pour la première fois : à 6 heures, on était encore au-dessus de 30.",
+  "08-question": "Question ! L'appel seuil de 50 renvoie 2. Ça veut dire : A : au bout de 2 heures, l'humidité passe pour la première fois à 50 % ou moins. B : l'humidité vaut 2 %. C : il faut 50 heures. Mets pause, et choisis !",
+  "08b-reponse": "Réponse A. h de 1 vaut environ 54,3, h de 2 environ 49,1 : c'est à 2 heures que l'humidité passe sous 50 %. Le programme renvoie un temps, en heures.",
+  "09-metier": "Mathis a sa réponse. S'il coupe l'arrosage le soir, il doit le relancer moins de 7 heures plus tard, avant que le sol ne descende sous 30 % d'humidité.",
+  "10-bac": "Au bac, pour lire un programme : repère ce que donne from math import, avec log égale ln. Traduis chaque def en écriture mathématique. Fais un tableau de suivi de la boucle. Et interprète la valeur renvoyée par une phrase, avec les unités.",
+  "11-defi": "À toi de jouer ! Une coureuse de trail ralentit au fil des heures. Sa vitesse, en kilomètres par heure, est donnée par : def v, de x : return 12 moins 2 étoile log de x, où x est le temps de course en heures. Première étape : écris v de x en maths. Deuxième étape : que renvoie v de 1, et que signifie ce nombre ? Mets pause, et cherche !",
+  "11b-correction": "Correction. log, c'est ln : v de x égale 12 moins 2 ln x. Et v de 1 égale 12 moins 2 fois ln 1. Comme ln 1 égale 0, v de 1 renvoie 12 : au bout d'une heure de course, elle court à 12 kilomètres par heure.",
+  "12-finale": "Ce que tu as appris. from math import donne exp et log, et en Python, log, c'est ln. Les puissances s'écrivent avec deux étoiles. On traduit chaque fonction en maths, on suit la boucle dans un tableau, et on interprète la valeur renvoyée avec les unités du problème.",
+  "13-suite": "Dans l'épisode suivant : variables, boucles, listes et sommes.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

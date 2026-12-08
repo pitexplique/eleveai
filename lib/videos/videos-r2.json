@@ -18771,6 +18771,96 @@
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_suite&display=simple"
  },
+ "terminale-python-lire": {
+  "fichier": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire.mp4",
+  "poster": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire.png",
+  "vignette": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire.vignette.webp",
+  "titre": "Quand relancer l'arrosage de la serre ? — Lire et comprendre un programme Python · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_lire_algorithme&display=simple"
+ },
+ "terminale-python-lire-short": {
+  "fichier": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire-short.mp4",
+  "poster": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire-short.png",
+  "vignette": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire-short.vignette.webp",
+  "titre": "Le pH de la piscine en Python : log, c'est le log décimal ? 🏊 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_lire_algorithme&display=simple"
+ },
+ "terminale-python-boucles": {
+  "fichier": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles.mp4",
+  "poster": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles.png",
+  "vignette": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles.vignette.webp",
+  "titre": "Les dégâts cumulés d'un sort de jeu vidéo ? — Variables, boucles, listes et sommes en Python · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_variable_boucle&display=simple"
+ },
+ "terminale-python-boucles-short": {
+  "fichier": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles-short.mp4",
+  "poster": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles-short.png",
+  "vignette": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles-short.vignette.webp",
+  "titre": "range(2, 10) : combien de sprints pour l'athlète ? 🏃 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_variable_boucle&display=simple"
+ },
+ "terminale-python-seuil": {
+  "fichier": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil.mp4",
+  "poster": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil.png",
+  "vignette": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil.vignette.webp",
+  "titre": "Quand le chauffage se rallume-t-il ? — Déterminer un seuil en Python · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_seuil&display=simple"
+ },
+ "terminale-python-seuil-short": {
+  "fichier": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil-short.mp4",
+  "poster": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil-short.png",
+  "vignette": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil-short.vignette.webp",
+  "titre": "Le chauffage se rallume au bout de 7… minutes, vraiment ? 🌡️ — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_seuil&display=simple"
+ },
+ "terminale-python-simulation": {
+  "fichier": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation.mp4",
+  "poster": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation.png",
+  "vignette": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation.vignette.webp",
+  "titre": "Combien de pots de yaourt ratés par lot ? — Simuler le hasard en Python · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_simulation_proba&display=simple"
+ },
+ "terminale-python-simulation-short": {
+  "fichier": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation-short.mp4",
+  "poster": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation-short.png",
+  "vignette": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation-short.vignette.webp",
+  "titre": "Un gardien arrête 20 % des penalties : quel test en Python ? ⚽ — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_simulation_proba&display=simple"
+ },
+ "terminale-python-defi": {
+  "fichier": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi.mp4",
+  "poster": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi.png",
+  "vignette": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi.vignette.webp",
+  "titre": "Quand la ruche devient-elle fragile ? — Défi bac, algorithmique et Python · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_defi&display=simple"
+ },
+ "terminale-python-defi-short": {
+  "fichier": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi-short.mp4",
+  "poster": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi-short.png",
+  "vignette": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi-short.vignette.webp",
+  "titre": "Une boucle Python qui ne s'arrête jamais ? La ruche en hiver 🐝 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_defi&display=simple"
+ },
  "terminale-suite-reconnaitre": {
   "fichier": "terminale/maths/suites/28-reconnaitre/eleveai-maths-terminale-suite-reconnaitre.mp4",
   "poster": "terminale/maths/suites/28-reconnaitre/eleveai-maths-terminale-suite-reconnaitre.png",

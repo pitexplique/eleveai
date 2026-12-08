@@ -1,0 +1,8 @@
+{
+  "00-garde": "Un seuil au bac. Tu paries que 7, c'est 7 minutes ?",
+  "01-code": "Une pièce refroidit. n compte des dizaines de minutes. Le programme marche renvoie 7 : c'est quand le chauffage se rallume.",
+  "02-question": "Question ! Le chauffage se rallume au bout de : A : 7 minutes. B : 17 minutes. C : 70 minutes. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. n compte des dizaines de minutes : 7 fois 10, 70 minutes. Au bac, on relit toujours ce que compte n !",
+  "03-commentaire": "Et toi : si n comptait des quarts d'heure, combien de minutes ferait 7 ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

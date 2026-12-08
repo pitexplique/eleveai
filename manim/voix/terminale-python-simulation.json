@@ -1,0 +1,20 @@
+{
+  "00-garde": "Algorithmique et Python. Simuler une expérience aléatoire. Combien de pots ratés dans un lot ?",
+  "01-situation": "Voici Sarah. Elle est contrôleuse qualité dans une usine de yaourts. Sur sa ligne, 4 % des pots sont mal scellés. Les pots partent par lots de 50. Sarah veut savoir à quoi s'attendre : combien de pots ratés dans un lot, et est-ce souvent plus de 3 ?",
+  "02-random": "Python a un outil pour le hasard : random. from random import random. Ensuite, random de rien, avec ses parenthèses vides, donne un nombre au hasard entre 0 et 1. Par exemple 0,73, puis 0,02, puis 0,41. Chaque appel donne un nouveau nombre.",
+  "03-un-pot": "Pour simuler un seul pot : si random est inférieur à 0,04, le pot est raté. Pourquoi ça marche ? Les nombres tombent au hasard entre 0 et 1, et la zone de 0 à 0,04 occupe 4 % de cet intervalle. Le test est donc vrai avec une probabilité de 0,04.",
+  "04-question": "Question ! Pour simuler un événement de probabilité 0,3, on teste : A : random supérieur à 0,3. B : random égal à 0,3. C : random inférieur à 0,3. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C. random inférieur à 0,3 est vrai sur une zone de longueur 0,3 : probabilité 0,3. random supérieur à 0,3 aurait une probabilité de 0,7. Et random égal à 0,3 n'arrive presque jamais.",
+  "05-lot": "Maintenant, un lot entier. def lot, de n. d égale 0. Pour k dans range de n : si random est inférieur à 0,04, d égale d plus 1. return d. lot de 50 compte les pots ratés dans un lot de 50. On le lance : 2. On le relance : 4. Le résultat change à chaque fois : c'est le hasard.",
+  "06-repeter": "Une seule simulation ne dit pas grand-chose. Alors Sarah simule 1 000 lots, et compte ceux qui ont plus de 3 pots ratés. Elle en trouve 141 : une fréquence de 0,141. Avec la loi binomiale de paramètres 50 et 0,04, le calcul donne une probabilité d'environ 0,139. Plus on simule, plus la fréquence s'approche de la probabilité.",
+  "07-piege": "Voilà le piège ! 4 %, c'est 0,04. Si tu écris random inférieur à 4, le test est toujours vrai, car random ne dépasse jamais 1. Tous les pots seraient ratés, et lot de 50 renverrait 50 à chaque fois.",
+  "08-question": "Question ! On lance lot de 50 un très grand nombre de fois. En moyenne, il renvoie environ : A : 2. B : 4. C : 0,04. Mets pause, et choisis !",
+  "08b-reponse": "Réponse A. C'est l'espérance de la loi binomiale : n fois p, 50 fois 0,04, égale 2. En moyenne, 2 pots ratés par lot.",
+  "09-metier": "Sarah a sa réponse. En moyenne, 2 pots ratés par lot. Et environ 14 lots sur 100 en ont plus de 3 : c'est normal. Si elle en voit beaucoup plus, c'est que la machine se dérègle.",
+  "10-bac": "Au bac : on te demande souvent de compléter la ligne du hasard, ou d'expliquer ce que renvoie un programme de simulation. Retiens : random inférieur à p simule un événement de probabilité p. Un compteur dans une boucle compte les succès. Et sur beaucoup de simulations, la fréquence approche la probabilité.",
+  "11-defi": "À toi de jouer ! Une basketteuse réussit 3 lancers francs sur 4. Première étape : quelle ligne écris-tu pour simuler un lancer réussi ? Deuxième étape : en moyenne, combien de paniers sur 20 lancers ? Mets pause, et cherche !",
+  "11b-correction": "Correction. 3 lancers réussis sur 4 : la probabilité vaut trois sur quatre, soit 0,75 : si random est inférieur à 0,75, le panier est marqué. Sur 20 lancers : 20 fois 0,75, égale 15 paniers en moyenne.",
+  "12-finale": "Ce que tu as appris. random donne un nombre au hasard entre 0 et 1. Le test random inférieur à p est vrai avec la probabilité p. Une boucle et un compteur simulent une loi binomiale. Et en répétant la simulation, la fréquence s'approche de la probabilité.",
+  "13-suite": "Dans l'épisode suivant : un exercice type bac complet, avec un balayage en Python.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

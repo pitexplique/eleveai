@@ -1,0 +1,155 @@
+﻿00-garde	0.1014375	Une
+00-garde	0.2964375	apicultrice
+00-garde	1.1314375	suit
+00-garde	1.4314375	sa
+00-garde	1.6314375	ruche
+00-garde	1.9214375	en
+00-garde	2.0114375	hiver
+00-garde	3.4714375	Et
+00-garde	3.6064375	si
+00-garde	3.8464375	sa
+00-garde	4.0364375	boucle
+00-garde	4.3514375	Python
+00-garde	4.7614375	ne
+00-garde	4.9114375	s'arrêtait
+00-garde	5.4764375	jamais
+00-garde	6.7914375	Tu
+00-garde	6.9664375	paries
+01-code	0.1014375	N
+01-code	0.3064375	de
+01-code	0.4664375	t
+01-code	0.9314375	en
+01-code	1.0564375	milliers
+01-code	1.4664375	d'abeilles
+01-code	2.2064375	égale
+01-code	2.5814375	30
+01-code	3.3014375	plus
+01-code	3.6564375	20 fois
+01-code	3.8464375	20 fois
+01-code	4.1864375	e
+01-code	4.3214375	puissance
+01-code	4.9514375	moins
+01-code	5.2164375	0,2 t
+01-code	5.5714375	0,2 t
+01-code	6.0464375	0,2 t
+01-code	6.2164375	0,2 t
+01-code	6.7914375	après
+01-code	7.1214375	t
+01-code	7.3014375	semaines
+01-code	8.7714375	Elle
+01-code	8.9514375	cherche
+01-code	9.3764375	quand
+01-code	9.5864375	la
+01-code	9.7364375	ruche
+01-code	10.0614375	passe
+01-code	10.3514375	sous
+01-code	10.5914375	30 000 abeilles
+01-code	10.9314375	30 000 abeilles
+01-code	11.1764375	30 000 abeilles
+01-code	11.8464375	u
+01-code	11.9764375	égale
+01-code	12.3164375	0
+01-code	13.6564375	Tant
+01-code	13.8814375	que
+01-code	14.0814375	N
+01-code	14.3014375	de
+01-code	14.4814375	u
+01-code	14.6214375	est
+01-code	14.7114375	supérieur
+01-code	15.4014375	à
+01-code	15.4864375	30
+01-code	16.1814375	u
+01-code	16.3164375	égale
+01-code	16.6314375	u
+01-code	16.7464375	plus
+01-code	17.0864375	0,01
+01-code	17.4564375	0,01
+01-code	17.9064375	0,01
+01-code	18.2914375	0,01
+01-code	19.3414375	N
+01-code	19.5514375	de
+01-code	19.7114375	t
+01-code	19.8864375	descend
+01-code	20.5614375	et
+01-code	20.6714375	se
+01-code	20.8914375	rapproche
+01-code	21.3964375	de
+01-code	21.5414375	30
+02-question	0.1014375	Question
+02-question	1.6314375	Ce
+02-question	1.8764375	programme
+02-question	2.7464375	A
+02-question	3.0964375	s'arrête
+02-question	3.5614375	quand
+02-question	3.7764375	u
+02-question	3.9764375	vaut
+02-question	4.1414375	30
+02-question	5.5364375	B
+02-question	5.9864375	s'arrête
+02-question	6.4614375	après
+02-question	6.7564375	100 tours
+02-question	7.0314375	100 tours
+02-question	8.3864375	C
+02-question	8.9114375	ne
+02-question	9.1164375	s'arrête
+02-question	9.5514375	jamais
+02-question	10.8414375	Mets
+02-question	11.0514375	pause
+02-question	11.6814375	et
+02-question	11.7914375	choisis
+02b-reponse	0.1014375	Réponse
+02b-reponse	0.6414375	C
+02b-reponse	0.9214375	e
+02b-reponse	1.0614375	puissance
+02b-reponse	1.6964375	moins
+02b-reponse	1.9614375	0,2 t
+02b-reponse	2.3214375	0,2 t
+02b-reponse	2.8314375	0,2 t
+02b-reponse	3.0014375	0,2 t
+02b-reponse	3.2914375	reste
+02b-reponse	3.6564375	toujours
+02b-reponse	4.0964375	positif
+02b-reponse	5.0564375	la
+02b-reponse	5.2564375	ruche
+02b-reponse	5.6064375	ne
+02b-reponse	5.7564375	descend
+02b-reponse	6.1864375	jamais
+02b-reponse	6.5614375	sous
+02b-reponse	6.7814375	30 000 abeilles
+02b-reponse	7.1214375	30 000 abeilles
+02b-reponse	7.3664375	30 000 abeilles
+02b-reponse	8.7464375	La
+02b-reponse	8.9514375	condition
+02b-reponse	9.6264375	reste
+02b-reponse	10.0014375	vraie
+02b-reponse	10.5114375	la
+02b-reponse	10.6914375	boucle
+02b-reponse	11.0714375	tourne
+02b-reponse	11.3964375	sans
+02b-reponse	11.6264375	fin
+03-commentaire	0.1014375	Et
+03-commentaire	0.2314375	toi
+03-commentaire	0.7264375	avec
+03-commentaire	1.0264375	un
+03-commentaire	1.1414375	seuil
+03-commentaire	1.4914375	à
+03-commentaire	1.5764375	31
+03-commentaire	2.3864375	la
+03-commentaire	2.5664375	boucle
+03-commentaire	2.9264375	s'arrête-t-elle
+03-commentaire	4.7814375	Réponds
+03-commentaire	5.2314375	en
+03-commentaire	5.3564375	commentaire
+04-abonne	0.1014375	Entraîne-toi
+04-abonne	0.8764375	sur
+04-abonne	1.1464375	éleveai
+04-abonne	1.5864375	point
+04-abonne	1.8964375	f
+04-abonne	2.1364375	r
+04-abonne	2.6464375	ou
+04-abonne	2.7364375	sur
+04-abonne	3.0064375	YouTube
+04-abonne	3.8064375	éleveai
+04-abonne	4.2714375	neuf
+04-abonne	4.5064375	sept
+04-abonne	4.8164375	quatre

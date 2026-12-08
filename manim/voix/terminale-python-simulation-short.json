@@ -1,0 +1,8 @@
+{
+  "00-garde": "Un gardien de foot arrête 20 % des penalties. Tu paries sur ce test Python ?",
+  "01-code": "random donne un nombre au hasard entre 0 et 1. Pour simuler un penalty, on teste : random inférieur à 0,2. Si c'est vrai, le gardien l'arrête.",
+  "02-question": "Question ! Ce test est vrai : A : 8 fois sur 10. B : 2 fois sur 10. C : jamais. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. La zone de 0 à 0,2 couvre 20 % de l'intervalle. Le gardien arrête 2 penalties sur 10, en moyenne.",
+  "03-commentaire": "Et toi : random supérieur à 0,2 est vrai combien de fois sur 10 ? Que simule-t-il ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,20 @@
+{
+  "00-garde": "Algorithmique et Python. Déterminer un seuil, comme au bac. Quand le chauffage se remet-il en marche ?",
+  "01-situation": "Voici Karim. Il est plombier-chauffagiste. Il installe un thermostat dans une maison. Quand le chauffage s'arrête, la pièce est à 20 degrés et elle refroidit. Le chauffage se remet en marche dès que la température passe sous 17 degrés. Karim veut savoir au bout de combien de temps.",
+  "02-suite": "On mesure toutes les dix minutes. u indice 0 égale 20, et u indice n plus 1 égale 0,95 fois u indice n, plus 0,5. u indice n est la température après n dizaines de minutes. Elle baisse : 19,5, puis 19,025, et elle se rapproche de 10, la température dehors.",
+  "03-programme": "Voici le programme, numéroté comme au bac. Ligne 1 : def marche. Ligne 2 : n égale 0. Ligne 3 : u égale 20. Les lignes 4, 5 et 6 sont en pointillés : c'est à toi de les compléter. Ligne 7 : return n.",
+  "04-question": "Question ! Ligne 4, la condition du while est : A : u supérieur ou égal à 17. B : u inférieur à 17. C : u égal à 17. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A. La condition du while, c'est le contraire de ce qu'on cherche. On cherche u inférieur à 17, donc on tourne tant que u est supérieur ou égal à 17.",
+  "05-completer": "Ligne 5 : u égale 0,95 étoile u, plus 0,5 : on calcule la température suivante. Ligne 6 : n égale n plus 1 : on compte une dizaine de minutes de plus. Le programme est complet.",
+  "06-suivi": "Lançons marche. Les températures défilent : 20, 19,5, 19,03, 18,57, 18,15, 17,74, 17,35. Toujours 17 ou plus : on continue. Puis 16,98 : sous 17 ! La boucle s'arrête, et la fonction renvoie 7.",
+  "07-piege": "Voilà le piège ! marche renvoie 7, mais 7 quoi ? n compte des dizaines de minutes. 7 dizaines de minutes, c'est 70 minutes, pas 7 minutes. Au bac, on te demande d'interpréter : relis toujours ce que compte n.",
+  "08-question": "Question ! marche renvoie 7. Que faut-il répondre ? A : la température vaut 7 degrés. B : le chauffage se remet en marche au bout de 70 minutes. C : au bout de 7 minutes. Mets pause, et choisis !",
+  "08b-reponse": "Réponse B. n compte des dizaines de minutes : 7 fois 10, 70 minutes. Et c'est le premier instant où la température passe sous 17 degrés.",
+  "09-metier": "Karim a sa réponse : le chauffage se rallume 70 minutes après s'être arrêté. Il peut régler le thermostat en connaissance de cause.",
+  "10-bac": "Au bac, pour un seuil : la condition du while est le contraire du seuil cherché. Dans la boucle, on calcule le terme suivant et on ajoute 1 au compteur. Et on interprète la valeur renvoyée dans le contexte, avec la bonne unité.",
+  "11-defi": "À toi de jouer, comme au bac ! Une joueuse de tennis travaille son premier service. p indice n est la probabilité qu'il passe au match numéro n : p indice 1 égale 0,5, et p indice n plus 1 égale 0,8 p indice n, plus 0,15. def seuil. n égale 1. p égale 0,5. Tant que pointillés : n égale n plus 1, et p égale 0,8 étoile p, plus 0,15. return n. On cherche le premier match où p indice n est supérieur ou égal à 0,6. Première étape : complète la condition du while. Deuxième étape : que renvoie seuil ? Mets pause, et cherche !",
+  "11b-correction": "Correction. On cherche p supérieur ou égal à 0,6, donc on tourne tant que p est inférieur à 0,6. Les valeurs : 0,5, puis 0,55, puis 0,59, encore sous 0,6. Puis 0,622 : c'est franchi, avec n égale 4. seuil renvoie 4 : à partir du match numéro 4, son premier service passe au moins 6 fois sur 10.",
+  "12-finale": "Ce que tu as appris. Pour un seuil : une boucle while et un compteur. La condition du while est le contraire de ce qu'on cherche. À chaque tour : le terme suivant, puis le compteur plus 1. Et on interprète le résultat dans le contexte, avec la bonne unité.",
+  "13-suite": "Dans l'épisode suivant : simuler le hasard avec Python.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

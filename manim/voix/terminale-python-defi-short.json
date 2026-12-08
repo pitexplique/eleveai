@@ -1,0 +1,8 @@
+{
+  "00-garde": "Une apicultrice suit sa ruche en hiver. Et si sa boucle Python ne s'arrêtait jamais ? Tu paries ?",
+  "01-code": "N de t, en milliers d'abeilles, égale 30, plus 20 fois e puissance moins 0,2 t, après t semaines. Elle cherche quand la ruche passe sous 30 000 abeilles : u égale 0. Tant que N de u est supérieur à 30 : u égale u plus 0,01. N de t descend, et se rapproche de 30.",
+  "02-question": "Question ! Ce programme : A : s'arrête quand u vaut 30. B : s'arrête après 100 tours. C : ne s'arrête jamais. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. e puissance moins 0,2 t reste toujours positif : la ruche ne descend jamais sous 30 000 abeilles. La condition reste vraie, la boucle tourne sans fin.",
+  "03-commentaire": "Et toi : avec un seuil à 31, la boucle s'arrête-t-elle ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

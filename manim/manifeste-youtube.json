@@ -91705,6 +91705,817 @@
       ]
     },
     {
+      "id": "terminale-python-lire",
+      "notionId": "algorithmique_python",
+      "microId": "python_lire_algorithme",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "longue",
+      "fichier": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire.mp4",
+      "miniature": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire.png",
+      "titre": "Quand relancer l'arrosage de la serre ? — Lire et comprendre un programme Python · Tle spé",
+      "accroche": "Mathis est maraîcher : il cultive des tomates sous serre. Quand il coupe l'arrosage, le sol sèche, et son capteur d'humidité utilise un petit programme Python, écrit exactement comme ceux du bac. Le programme renvoie 7 : mais 7 quoi ?\n\nDans cette vidéo :\n• la ligne from math import * : exp pour l'exponentielle, et log… qui est ln en Python\n• les puissances avec deux étoiles : x**2, c'est x²\n• traduire def h(t) en maths : h(t) = 60 exp(−0,1t), l'humidité du sol en %\n• le tableau de suivi de la boucle while : h(6) ≈ 32,9, h(7) ≈ 29,8, donc seuil(30) renvoie 7\n• interpréter avec les unités : 7 heures après la coupure, l'humidité passe pour la première fois à 30 % ou moins\n• le piège : seuil(30) renvoie un nombre d'heures, pas une humidité\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une coureuse de trail, def v(x): return 12 - 2*log(x) ; écris v(x) en maths, et que signifie v(1) ? (réponse : v(x) = 12 − 2 ln x, et v(1) = 12 : au bout d'une heure, elle court à 12 km/h).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_lire_algorithme&display=simple\n\n📈 Épisode 1 sur 6 de la série Algorithmique et Python d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Lire et comprendre un programme · Mathis, maraîcher : l'humidité de la serre"
+        ],
+        [
+          "00:29",
+          "from math import * : exp, log et les puissances"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "def h(t) : une fonction de maths écrite en Python"
+        ],
+        [
+          "01:40",
+          "Le tableau de suivi : seuil(30) renvoie 7"
+        ],
+        [
+          "02:14",
+          "Interpréter la valeur renvoyée, avec les unités"
+        ],
+        [
+          "02:33",
+          "Le piège : un nombre d'heures, pas une humidité"
+        ],
+        [
+          "02:50",
+          "Question 2"
+        ],
+        [
+          "03:30",
+          "Mathis a sa réponse : relancer l'arrosage avant 7 heures"
+        ],
+        [
+          "03:42",
+          "Au bac : lire un programme en quatre gestes"
+        ],
+        [
+          "04:01",
+          "À toi de jouer"
+        ],
+        [
+          "04:34",
+          "Correction"
+        ],
+        [
+          "04:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "Python",
+        "lire un programme",
+        "from math import",
+        "log ln",
+        "exponentielle",
+        "boucle while",
+        "tableau de suivi",
+        "interpréter un résultat",
+        "maraîcher",
+        "serre",
+        "algorithmique",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "En Python, log(x) désigne :",
+          "choix": [
+            "le logarithme décimal",
+            "eˣ",
+            "ln x"
+          ],
+          "reponse": 2,
+          "explication": "Dans le module math, log, c'est ln. C'est le piège classique du bac."
+        },
+        {
+          "t": "02:50",
+          "question": "L'appel seuil(50) renvoie 2. Ça veut dire :",
+          "choix": [
+            "au bout de 2 heures, l'humidité passe pour la première fois à 50 % ou moins",
+            "l'humidité vaut 2 %",
+            "il faut 50 heures"
+          ],
+          "reponse": 0,
+          "explication": "h(1) ≈ 54,3 et h(2) ≈ 49,1 : c'est à 2 heures que l'humidité passe sous 50 %. Le programme renvoie un temps, en heures. B confond le rang et l'humidité ; C lit le seuil au lieu de la valeur renvoyée."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "technologie-ia"
+      ],
+      "fiche_exercices": "https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python",
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-lire-short",
+      "notionId": "algorithmique_python",
+      "microId": "python_lire_algorithme",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-python-lire",
+      "fichier": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire-short.mp4",
+      "miniature": "terminale/maths/algorithmique/python-lire/eleveai-maths-terminale-python-lire-short.png",
+      "titre": "Le pH de la piscine en Python : log, c'est le log décimal ? 🏊 — Tle spé #Shorts",
+      "accroche": "Une technicienne de piscine tape log pour calculer un pH, qui utilise le logarithme décimal. Elle écrit from math import *, puis print(log(10)). Avec le logarithme décimal, on lirait 1. Mais en Python, log, c'est ln : l'écran affiche environ 2,30.\n\n🥋 Ceinture verte.\n👉 À toi : que s'affiche-t-il pour log(exp(5)) ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_lire_algorithme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #python",
+      "tags": [
+        "Python",
+        "log ln",
+        "logarithme népérien",
+        "logarithme décimal",
+        "pH",
+        "piscine",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:22",
+          "question": "En Python, log(x), c'est :",
+          "choix": [
+            "le logarithme décimal",
+            "ln x",
+            "eˣ"
+          ],
+          "reponse": 1,
+          "explication": "log, c'est ln : log(10) affiche environ 2,30, pas 1. Pour le pH, il faut log10, ou ln x divisé par ln 10."
+        }
+      ],
+      "centres": [
+        "sciences"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-boucles",
+      "notionId": "algorithmique_python",
+      "microId": "python_variable_boucle",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "longue",
+      "fichier": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles.mp4",
+      "miniature": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles.png",
+      "titre": "Les dégâts cumulés d'un sort de jeu vidéo ? — Variables, boucles, listes et sommes en Python · Tle spé",
+      "accroche": "Lina est développeuse de jeux vidéo. Dans son jeu, un sort frappe plusieurs fois : le premier coup fait 100 points de dégâts, et chaque coup suivant fait 80 % du précédent. Lina veut la liste des dégâts cumulés, coup après coup : une variable, une boucle, une somme et une liste suffisent.\n\nDans cette vidéo :\n• le signe = de Python veut dire « prend la valeur » : u = 0.8 * u range 80 dans u\n• range(p) fait p tours ; range(2, 10) va de 2 à 9, le 10 n'est jamais atteint\n• le programme du bac : S = 0, L = [], puis S = S + u et L.append(S) dans la boucle\n• le tableau de suivi : termes(3) renvoie [100, 180, 244]\n• le piège : l'ordre des lignes compte, on ajoute le terme AVANT de passer au suivant\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une biologiste marine replante 20 + 10 × i boutures de corail le mois numéro i ; S = 0, for i in range(1, 5): S = S + 20 + 10*i, print(S). Quelles valeurs prend i, et qu'affiche le programme ? (réponse : i = 1, 2, 3, 4, et le programme affiche 180 boutures).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_variable_boucle&display=simple\n\n📈 Épisode 2 sur 6 de la série Algorithmique et Python d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Variables, boucles, listes et sommes · Lina, développeuse de jeux vidéo : les dégâts d'un sort"
+        ],
+        [
+          "00:27",
+          "Le = de Python : « prend la valeur »"
+        ],
+        [
+          "00:50",
+          "La boucle for : range(p) et range(a, b)"
+        ],
+        [
+          "01:10",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Le programme de Lina : une somme et une liste"
+        ],
+        [
+          "02:02",
+          "Le tableau de suivi : termes(3) renvoie [100, 180, 244]"
+        ],
+        [
+          "02:30",
+          "Le piège : l'ordre des lignes dans la boucle"
+        ],
+        [
+          "02:50",
+          "Question 2"
+        ],
+        [
+          "03:23",
+          "Lina a sa réponse : 244 points après 3 coups"
+        ],
+        [
+          "03:35",
+          "Au bac : somme, liste et range(a, b)"
+        ],
+        [
+          "03:54",
+          "À toi de jouer"
+        ],
+        [
+          "04:30",
+          "Correction"
+        ],
+        [
+          "04:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "Python",
+        "variable",
+        "affectation",
+        "boucle for",
+        "range",
+        "liste",
+        "append",
+        "somme",
+        "tableau de suivi",
+        "jeu vidéo",
+        "développeuse",
+        "algorithmique",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:10",
+          "question": "for i in range(2, 10): combien de tours ?",
+          "choix": [
+            "10",
+            "8",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "i prend les valeurs de 2 à 9 : 10 − 2, ça fait 8 tours. Le 10 n'est jamais atteint. A croit que range part de 0 ; C compte de 2 à 10 en oubliant que le 10 est exclu."
+        },
+        {
+          "t": "02:50",
+          "question": "Que renvoie termes(2) ?",
+          "choix": [
+            "[100, 80]",
+            "[100]",
+            "[100, 180]"
+          ],
+          "reponse": 2,
+          "explication": "Deux tours : la liste reçoit S après chaque tour, d'abord 100, puis 180. Ce sont des sommes cumulées, pas les termes. A donne les termes ; B oublie le deuxième tour."
+        }
+      ],
+      "centres": [
+        "jeux-video",
+        "technologie-ia"
+      ],
+      "fiche_exercices": "https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python",
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-boucles-short",
+      "notionId": "algorithmique_python",
+      "microId": "python_variable_boucle",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "verte",
+      "type": "short",
+      "renvoie_vers": "terminale-python-boucles",
+      "fichier": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles-short.mp4",
+      "miniature": "terminale/maths/algorithmique/python-boucles/eleveai-maths-terminale-python-boucles-short.png",
+      "titre": "range(2, 10) : combien de sprints pour l'athlète ? 🏃 — Tle spé #Shorts",
+      "accroche": "Une coach d'athlétisme programme les sprints de sa séance : for i in range(2, 10). À chaque tour, l'athlète court un sprint, et on affiche i. Tu paries que sa boucle en fait 10 ?\n\n🥋 Ceinture verte.\n👉 À toi : combien de sprints pour range(5, 20) ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_variable_boucle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #python",
+      "tags": [
+        "Python",
+        "boucle for",
+        "range",
+        "compter les tours",
+        "athlétisme",
+        "sprint",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture verte",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "for i in range(2, 10) : combien de sprints ?",
+          "choix": [
+            "8",
+            "10",
+            "9"
+          ],
+          "reponse": 0,
+          "explication": "i va de 2 à 9 : le 10 n'est jamais atteint. 10 − 2 : 8 sprints."
+        }
+      ],
+      "centres": [
+        "sport"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-seuil",
+      "notionId": "algorithmique_python",
+      "microId": "python_seuil",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "bleue",
+      "type": "longue",
+      "fichier": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil.mp4",
+      "miniature": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil.png",
+      "titre": "Quand le chauffage se rallume-t-il ? — Déterminer un seuil en Python · Tle spé",
+      "accroche": "Karim est plombier-chauffagiste. Il installe un thermostat : quand le chauffage s'arrête, la pièce est à 20 °C et elle refroidit ; il se remet en marche dès que la température passe sous 17 °C. Au bout de combien de temps ? C'est l'exercice de seuil du bac, avec un programme à compléter.\n\nDans cette vidéo :\n• la suite des températures, toutes les dix minutes : u₀ = 20, uₙ₊₁ = 0,95 uₙ + 0,5\n• le programme numéroté comme au bac, avec les lignes 4, 5 et 6 à compléter\n• la condition du while est le contraire du seuil cherché : while u >= 17\n• le tableau de suivi : 20 ; 19,5 ; … ; 17,35 puis 16,98, donc marche() renvoie 7\n• le piège : n compte des dizaines de minutes, 7 dizaines de minutes = 70 minutes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : le premier service d'une joueuse de tennis, p₁ = 0,5 et pₙ₊₁ = 0,8 pₙ + 0,15 ; complète la condition du while pour trouver le premier match où pₙ ≥ 0,6, et dis ce que renvoie seuil() (réponse : while p < 0.6, et seuil() renvoie 4).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_seuil&display=simple\n\n📈 Épisode 4 sur 6 de la série Algorithmique et Python d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Déterminer un seuil · Karim, plombier-chauffagiste : quand le chauffage se rallume"
+        ],
+        [
+          "00:32",
+          "La suite des températures : uₙ₊₁ = 0,95 uₙ + 0,5"
+        ],
+        [
+          "00:58",
+          "Le programme du bac, avec ses pointillés"
+        ],
+        [
+          "01:18",
+          "Question 1"
+        ],
+        [
+          "01:52",
+          "Compléter les lignes 5 et 6"
+        ],
+        [
+          "02:10",
+          "Le tableau de suivi : marche() renvoie 7"
+        ],
+        [
+          "02:38",
+          "Le piège : 7 dizaines de minutes, c'est 70 minutes"
+        ],
+        [
+          "02:57",
+          "Question 2"
+        ],
+        [
+          "03:34",
+          "Karim a sa réponse : 70 minutes"
+        ],
+        [
+          "03:45",
+          "Au bac : la condition du while est le contraire du seuil"
+        ],
+        [
+          "04:02",
+          "À toi de jouer"
+        ],
+        [
+          "04:59",
+          "Correction"
+        ],
+        [
+          "05:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "Python",
+        "seuil",
+        "boucle while",
+        "algorithme de seuil",
+        "suite arithmético-géométrique",
+        "programme à compléter",
+        "thermostat",
+        "plombier-chauffagiste",
+        "algorithmique",
+        "suites",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:18",
+          "question": "Ligne 4, la condition du while est :",
+          "choix": [
+            "u ≥ 17",
+            "u < 17",
+            "u = 17"
+          ],
+          "reponse": 0,
+          "explication": "La condition du while, c'est le contraire de ce qu'on cherche. On cherche u < 17, donc on tourne tant que u ≥ 17. B arrêterait la boucle dès le départ ; C ne serait presque jamais vraie."
+        },
+        {
+          "t": "02:57",
+          "question": "marche() renvoie 7. Que faut-il répondre ?",
+          "choix": [
+            "il fait 7 °C",
+            "le chauffage se remet en marche au bout de 70 minutes",
+            "au bout de 7 minutes"
+          ],
+          "reponse": 1,
+          "explication": "n compte des dizaines de minutes : 7 × 10 = 70 minutes. Et c'est le premier instant où la température passe sous 17 °C. A confond le compteur et la température ; C oublie l'unité de n."
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "fiche_exercices": "https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python",
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-seuil-short",
+      "notionId": "algorithmique_python",
+      "microId": "python_seuil",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "bleue",
+      "type": "short",
+      "renvoie_vers": "terminale-python-seuil",
+      "fichier": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil-short.mp4",
+      "miniature": "terminale/maths/algorithmique/python-seuil/eleveai-maths-terminale-python-seuil-short.png",
+      "titre": "Le chauffage se rallume au bout de 7… minutes, vraiment ? 🌡️ — Tle spé #Shorts",
+      "accroche": "Une pièce refroidit. Le programme marche() renvoie 7 : c'est quand le chauffage se rallume. Mais n compte des dizaines de minutes. Tu paries que 7, c'est 7 minutes ?\n\n🥋 Ceinture bleue.\n👉 À toi : si n comptait des quarts d'heure, combien de minutes ferait 7 ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_seuil&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #python",
+      "tags": [
+        "Python",
+        "seuil",
+        "boucle while",
+        "interpréter un résultat",
+        "unités",
+        "chauffage",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture bleue",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "marche() renvoie 7, et n compte des dizaines de minutes. Le chauffage se rallume au bout de :",
+          "choix": [
+            "7 minutes",
+            "17 minutes",
+            "70 minutes"
+          ],
+          "reponse": 2,
+          "explication": "n compte des dizaines de minutes : 7 × 10 = 70 minutes. Au bac, on relit toujours ce que compte n !"
+        }
+      ],
+      "centres": [
+        "construction"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-simulation",
+      "notionId": "algorithmique_python",
+      "microId": "python_simulation_proba",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "bleue",
+      "type": "longue",
+      "fichier": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation.mp4",
+      "miniature": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation.png",
+      "titre": "Combien de pots de yaourt ratés par lot ? — Simuler le hasard en Python · Tle spé",
+      "accroche": "Sarah est contrôleuse qualité dans une usine de yaourts. Sur sa ligne, 4 % des pots sont mal scellés, et les pots partent par lots de 50. Combien de pots ratés dans un lot, et est-ce souvent plus de 3 ? Python peut simuler la chaîne, et la loi binomiale le confirme.\n\nDans cette vidéo :\n• from random import random : random() donne un nombre au hasard entre 0 et 1\n• if random() < 0.04 : le test est vrai avec une probabilité de 0,04\n• la fonction lot(n) : une boucle et un compteur simulent une loi binomiale\n• 1 000 lots simulés : 141 ont plus de 3 pots ratés, une fréquence de 0,141, proche de P(X > 3) ≈ 0,139 pour B(50 ; 0,04)\n• le piège : 4 %, c'est 0,04 ; random() < 4 est toujours vrai\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : une basketteuse réussit 3 lancers francs sur 4 ; quelle ligne simule un lancer réussi, et combien de paniers en moyenne sur 20 lancers ? (réponse : if random() < 0.75, et 20 × 0,75 = 15 paniers en moyenne).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_simulation_proba&display=simple\n\n📈 Épisode 5 sur 6 de la série Algorithmique et Python d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Simuler une expérience aléatoire · Sarah, contrôleuse qualité : les pots de yaourt"
+        ],
+        [
+          "00:29",
+          "random() : un nombre au hasard entre 0 et 1"
+        ],
+        [
+          "00:53",
+          "Simuler un pot : if random() < 0.04"
+        ],
+        [
+          "01:17",
+          "Question 1"
+        ],
+        [
+          "02:02",
+          "Un lot de 50 pots : la fonction lot(n)"
+        ],
+        [
+          "02:27",
+          "1 000 lots simulés : la fréquence approche la probabilité"
+        ],
+        [
+          "02:57",
+          "Le piège : 4 %, c'est 0,04"
+        ],
+        [
+          "03:16",
+          "Question 2"
+        ],
+        [
+          "03:48",
+          "Sarah a sa réponse : 2 pots ratés en moyenne"
+        ],
+        [
+          "04:04",
+          "Au bac : la ligne du hasard et le compteur"
+        ],
+        [
+          "04:26",
+          "À toi de jouer"
+        ],
+        [
+          "04:50",
+          "Correction"
+        ],
+        [
+          "05:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "Python",
+        "random",
+        "simulation",
+        "expérience aléatoire",
+        "loi binomiale",
+        "espérance",
+        "fréquence",
+        "contrôle qualité",
+        "algorithmique",
+        "probabilités",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:17",
+          "question": "Pour simuler un événement de probabilité 0,3, on teste :",
+          "choix": [
+            "random() > 0.3",
+            "random() == 0.3",
+            "random() < 0.3"
+          ],
+          "reponse": 2,
+          "explication": "random() < 0.3 est vrai sur une zone de longueur 0,3 : probabilité 0,3. random() > 0.3 aurait une probabilité de 0,7, et random() == 0.3 n'arrive presque jamais."
+        },
+        {
+          "t": "03:16",
+          "question": "On lance lot(50) un très grand nombre de fois. En moyenne, il renvoie environ :",
+          "choix": [
+            "2",
+            "4",
+            "0,04"
+          ],
+          "reponse": 0,
+          "explication": "C'est l'espérance de la loi binomiale : n × p = 50 × 0,04 = 2. En moyenne, 2 pots ratés par lot. B confond 4 % et 4 pots ; C donne la probabilité d'un seul pot."
+        }
+      ],
+      "centres": [
+        "cuisine"
+      ],
+      "fiche_exercices": "https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python",
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-simulation-short",
+      "notionId": "algorithmique_python",
+      "microId": "python_simulation_proba",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "bleue",
+      "type": "short",
+      "renvoie_vers": "terminale-python-simulation",
+      "fichier": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation-short.mp4",
+      "miniature": "terminale/maths/algorithmique/python-simulation/eleveai-maths-terminale-python-simulation-short.png",
+      "titre": "Un gardien arrête 20 % des penalties : quel test en Python ? ⚽ — Tle spé #Shorts",
+      "accroche": "Un gardien de foot arrête 20 % des penalties. random() donne un nombre au hasard entre 0 et 1. Pour simuler un penalty, on teste random() < 0.2 : si c'est vrai, le gardien l'arrête. Tu paries sur ce test ?\n\n🥋 Ceinture bleue.\n👉 À toi : random() > 0.2 est vrai combien de fois sur 10 ? Que simule-t-il ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_simulation_proba&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #python",
+      "tags": [
+        "Python",
+        "random",
+        "simulation",
+        "probabilité",
+        "football",
+        "penalty",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture bleue",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Le test random() < 0.2 est vrai :",
+          "choix": [
+            "8 fois sur 10",
+            "2 fois sur 10",
+            "jamais"
+          ],
+          "reponse": 1,
+          "explication": "La zone de 0 à 0,2 couvre 20 % de l'intervalle. Le gardien arrête 2 penalties sur 10, en moyenne."
+        }
+      ],
+      "centres": [
+        "football"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-defi",
+      "notionId": "algorithmique_python",
+      "microId": "python_defi",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "marron",
+      "type": "longue",
+      "fichier": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi.mp4",
+      "miniature": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi.png",
+      "titre": "Quand la ruche devient-elle fragile ? — Défi bac, algorithmique et Python · Tle spé",
+      "accroche": "Chloé est apicultrice. En hiver, sa ruche perd des abeilles : N(t) = 30 + 20 exp(−0,2t), en milliers d'abeilles, au bout de t semaines. En dessous de 35 000 abeilles, la ruche est fragile. Un exercice type bac complet : un balayage en Python, une valeur approchée à 10⁻² près.\n\nDans cette vidéo :\n• le modèle : N(0) = 50, la fonction décroît et se rapproche de 30 ; on cherche α tel que N(α) = 35\n• le programme du bac à compléter : u = 0, while N(u) > 35: u = u + 0.01\n• Python affiche 6,9399999… : c'est 6,94, avec une petite erreur d'arrondi\n• l'encadrement 6,93 < α < 6,94, et la vérification exacte : t = 5 ln 4 ≈ 6,93\n• le piège : avec un seuil de 30, la limite, la boucle ne s'arrête jamais\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture marron.\nUn défi en fin de vidéo, avec sa correction : on remplace le pas 0,01 par 0,001 ; quelle précision obtient-on, et que renvoie le programme, sachant que α ≈ 6,9315 ? (réponse : à 10⁻³ près, il renvoie 6,932).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_defi&display=simple\n\n📈 Épisode 6 sur 6 de la série Algorithmique et Python d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un exercice type bac · Chloé, apicultrice : la ruche en hiver"
+        ],
+        [
+          "00:32",
+          "Le modèle : N(t) = 30 + 20 exp(−0,2t)"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Le programme du bac : un balayage"
+        ],
+        [
+          "01:46",
+          "Le résultat : 6,94, à 10⁻² près"
+        ],
+        [
+          "02:21",
+          "Question 2"
+        ],
+        [
+          "03:06",
+          "La vérification exacte : t = 5 ln 4"
+        ],
+        [
+          "03:26",
+          "Le piège : un seuil égal à la limite"
+        ],
+        [
+          "03:47",
+          "Chloé a sa réponse : environ 6,94 semaines"
+        ],
+        [
+          "04:00",
+          "Au bac : la rédaction"
+        ],
+        [
+          "04:20",
+          "À toi de jouer"
+        ],
+        [
+          "04:48",
+          "Correction"
+        ],
+        [
+          "05:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "Python",
+        "balayage",
+        "boucle while",
+        "valeur approchée",
+        "exercice type bac",
+        "exponentielle",
+        "logarithme",
+        "limite",
+        "apicultrice",
+        "abeilles",
+        "algorithmique",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "N(t) = 30 + 20 exp(−0,2t). N(0) vaut :",
+          "choix": [
+            "20",
+            "50",
+            "30"
+          ],
+          "reponse": 1,
+          "explication": "exp(0) = 1 : N(0) = 30 + 20 = 50, soit 50 000 abeilles. A oublie le 30 ; C confond N(0) et la limite."
+        },
+        {
+          "t": "02:21",
+          "question": "alpha() renvoie environ 6,94. On peut affirmer :",
+          "choix": [
+            "α est entre 6,93 et 6,94",
+            "α = 6,94 exactement",
+            "N(6,94) = 35"
+          ],
+          "reponse": 0,
+          "explication": "Le balayage avance par pas de 0,01 : il s'arrête juste APRÈS α. On obtient un encadrement d'amplitude 0,01, pas la valeur exacte."
+        }
+      ],
+      "centres": [
+        "animaux"
+      ],
+      "fiche_exercices": "https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/algorithmique-python",
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-python-defi-short",
+      "notionId": "algorithmique_python",
+      "microId": "python_defi",
+      "classe": "terminale-spe",
+      "serie": "Maths Tle spé",
+      "ceinture": "marron",
+      "type": "short",
+      "renvoie_vers": "terminale-python-defi",
+      "fichier": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi-short.mp4",
+      "miniature": "terminale/maths/algorithmique/python-defi/eleveai-maths-terminale-python-defi-short.png",
+      "titre": "Une boucle Python qui ne s'arrête jamais ? La ruche en hiver 🐝 — Tle spé #Shorts",
+      "accroche": "Une apicultrice suit sa ruche en hiver : N(t) = 30 + 20 exp(−0,2t), en milliers d'abeilles, après t semaines. Elle cherche quand la ruche passe sous 30 000 abeilles : u = 0, while N(u) > 30: u = u + 0.01. Mais N(t) se rapproche de 30 sans jamais l'atteindre…\n\n🥋 Ceinture marron.\n👉 À toi : avec un seuil à 31, la boucle s'arrête-t-elle ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=algorithmique_python&microId=python_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #python",
+      "tags": [
+        "Python",
+        "boucle while",
+        "boucle infinie",
+        "limite",
+        "exponentielle",
+        "abeilles",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture marron",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "u = 0, puis while N(u) > 30: u = u + 0.01. Ce programme :",
+          "choix": [
+            "s'arrête quand u vaut 30",
+            "s'arrête après 100 tours",
+            "ne s'arrête jamais"
+          ],
+          "reponse": 2,
+          "explication": "exp(−0,2t) reste toujours positif : la ruche ne descend jamais sous 30 000 abeilles. La condition reste vraie, la boucle tourne sans fin."
+        }
+      ],
+      "centres": [
+        "animaux"
+      ],
+      "plus_tard": true
+    },
+    {
       "id": "5e-aire-comprendre",
       "pas_avant": "2027-04-12",
       "notionId": "aire_surface",
