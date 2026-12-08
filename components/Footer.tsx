@@ -187,6 +187,17 @@ const espaces = [
 // ⚠️ La page nomme l'Hôtel Terre-Sainte, et elle est maintenant indexable.
 // Si l'accord écrit n'existe pas, `LIEU.nom = null` dans la page la rend
 // anonyme (« Terre-Sainte, à Saint-Pierre ») sans rien fermer.
+// 08/12/2026 : une adresse par pays proposé, pour que Google les trouve par un
+// lien (voir le bloc « Programmes francophones » plus bas).
+const programmesPays = [
+  { label: "Maths en Suisse romande", href: "/pays/suisse" },
+  { label: "Maths en Belgique", href: "/pays/belgique" },
+  { label: "Maths au Québec", href: "/pays/quebec" },
+  { label: "Maths au Maroc", href: "/pays/maroc" },
+  { label: "Maths au Sénégal", href: "/pays/senegal" },
+  { label: "Maths en Côte d'Ivoire", href: "/pays/cote-divoire" },
+];
+
 const infos = [
   { label: "Pourquoi EleveAI", href: "/pourquoi-eleveai" },
   { label: "Préparer les maths du CRPE", href: "/formation-crpe" },
@@ -447,6 +458,23 @@ export default function Footer() {
             <h3 className="mb-3 mt-6 text-sm font-black text-slate-100">Infos</h3>
             <ul className="space-y-2">
               {infos.map((l) => (
+                <li key={l.href}>
+                  <Link prefetch={false} href={l.href} className="text-sm text-slate-400 transition hover:text-sky-300">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* ⭐ 08/12/2026 — Frédéric : « fait en sorte que les pays soient bien
+                visibles par Google ». Le sélecteur de l'en-tête ne rend ses liens
+                qu'au clic : sans ces liens, les pages /pays/<pays> n'étaient
+                atteintes que par le sitemap. Liste écrite en dur (pas d'import de
+                lib/programmes-pays : les matrices n'ont rien à faire dans le pied
+                de page) ; elle suit PAYS de lib/programmes-pays/pays.ts. */}
+            <h3 className="mb-3 mt-6 text-sm font-black text-slate-100">Programmes francophones</h3>
+            <ul className="space-y-2">
+              {programmesPays.map((l) => (
                 <li key={l.href}>
                   <Link prefetch={false} href={l.href} className="text-sm text-slate-400 transition hover:text-sky-300">
                     {l.label}
