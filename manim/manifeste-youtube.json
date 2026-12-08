@@ -156464,6 +156464,148 @@
         "construction"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "cm1-vie-echelle-univers-short",
+      "notionId": "fraction",
+      "microId": "fraction_decimale",
+      "classe": "cm1",
+      "ceinture": "jaune",
+      "serie": "Maths CM1",
+      "type": "short",
+      "fichier": "clips/01-ligne/eleveai-maths-vie-echelle-univers-primaire-short.mp4",
+      "miniature": "clips/01-ligne/eleveai-maths-vie-echelle-univers-primaire-short-miniature.png",
+      "titre": "Ta vie : la moitié, un dixième… puis une étincelle ✨ — CM1 #Shorts",
+      "accroche": "Ti Margo trace le fil du temps. En rouge, une vie entière : cent ans. Sur 200 ans, elle prend la moitié de la ligne ; sur 1 000 ans, un dixième. Et sur l'âge de l'univers ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n👉 À toi : combien de vies de cent ans tiennent dans mille ans ? Réponds en commentaire !\n\nVue des étoiles, une vie est une étincelle. Elle est courte : respecte-la, et profite de chaque jour.\n\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #fractions #cm1",
+      "tags": [
+        "ta vie",
+        "échelle de l'univers",
+        "fil du temps",
+        "un dixième",
+        "un centième",
+        "la moitié",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Dix mille ans : quelle part de la ligne prend ta vie de cent ans ?",
+          "choix": [
+            "un dixième",
+            "un cinquième",
+            "un centième"
+          ],
+          "reponse": 2,
+          "explication": "Cent ans dans dix mille ans : un centième."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "url": "https://youtube.com/shorts/8v9utsyGH5k"
+    },
+    {
+      "id": "4e-vie-echelle-univers-short",
+      "notionId": "puissance_ecriture",
+      "microId": "puissance_dix",
+      "classe": "4e",
+      "ceinture": "orange",
+      "serie": "Maths 4e",
+      "type": "short",
+      "fichier": "clips/02-college/eleveai-maths-4e-vie-echelle-univers-short.mp4",
+      "miniature": "clips/02-college/eleveai-maths-4e-vie-echelle-univers-short-miniature.png",
+      "titre": "100 ans = 10² ans. Et l'univers ? 10¹⁰ ! ✨ — 4e #Shorts",
+      "accroche": "Une vie entière : 100 ans, 10² ans. Le temps est multiplié par 10, ta part de la ligne est divisée par 10. Jusqu'à l'âge de l'univers : 13,8 milliards d'années.\n\n🥋 Ceinture orange.\n👉 À toi : combien de vies de cent ans tiennent dans l'âge de l'univers ? Réponds en commentaire !\n\nVue des étoiles, une vie est une étincelle. Elle est courte : respecte-la, et profite de chaque jour.\n\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=4e&matiere=maths&notion=puissance_ecriture&microId=puissance_dix&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #puissances #4e",
+      "tags": [
+        "ta vie",
+        "échelle de l'univers",
+        "puissances de 10",
+        "âge de l'univers",
+        "pourcentage",
+        "puissances",
+        "ceinture orange",
+        "maths",
+        "4e",
+        "collège",
+        "cycle 4",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Dix mille ans : quelle part de la ligne prend ta vie de cent ans ?",
+          "choix": [
+            "1 %",
+            "10 %",
+            "5 %"
+          ],
+          "reponse": 0,
+          "explication": "Le temps est multiplié par 10, ta part est divisée par 10 : 1 %."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "url": "https://youtube.com/shorts/8mi3T5qFqlo"
+    },
+    {
+      "id": "terminale-vie-echelle-log-short",
+      "notionId": "fonction_logarithme",
+      "microId": "ln_definition",
+      "classe": "terminale-spe",
+      "ceinture": "orange",
+      "serie": "Maths Tle spé",
+      "type": "short",
+      "fichier": "clips/03-terminale/eleveai-maths-terminale-vie-echelle-log-short.mp4",
+      "miniature": "clips/03-terminale/eleveai-maths-terminale-vie-echelle-log-short-miniature.png",
+      "titre": "13,8 milliards d'années sur une règle de 10 graduations ? 📏 — Tle spé #Shorts",
+      "accroche": "Sur le fil de l'univers, 100/T tend vers 0 : ta vie disparaît. Les astronomes et les géologues font autrement : ils placent log(temps). Log 100 = 2, log 1 000 = 3 : chaque puissance de 10 prend la même place.\n\n🥋 Ceinture orange.\n👉 À toi : un papillon vit environ une semaine. Sur cette échelle, où se place sa vie ? Réponds en commentaire !\n\nTout dépend de l'échelle. Vue des étoiles, une vie est une étincelle ; vue de près, elle remplit le ciel. Respecte-la, et profite de chaque jour.\n\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_definition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #logarithme",
+      "tags": [
+        "ta vie",
+        "échelle de l'univers",
+        "logarithme décimal",
+        "échelle logarithmique",
+        "limite",
+        "âge de l'univers",
+        "fonction logarithme",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI",
+        "ceinture orange",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Sur l'échelle log, où se place l'âge de l'univers, 1,38 × 10¹⁰ ans ?",
+          "choix": [
+            "vers 13,8",
+            "vers 10",
+            "vers 100"
+          ],
+          "reponse": 1,
+          "explication": "log(1,38 × 10¹⁰) ≈ 10,1."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "url": "https://youtube.com/shorts/yK2REmPLbbw"
     }
   ]
 }

@@ -6148,5 +6148,20 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "cm1-vie-echelle-univers-short": {
+    "question": ["Ta vie : 100 ans.", "Et sur 10 000 ans ?"], "accroche": "UNE ÉTINCELLE ?",
+    "calcul": [["100 sur 10 000", "blanc", 150], ["= 1/100 ?", "jaune", 190]],
+    "ceinture": "jaune"
+  },
+  "4e-vie-echelle-univers-short": {
+    "question": ["Ta vie : 10² ans.", "Et l’univers ?"], "accroche": "UNE ÉTINCELLE ?",
+    "calcul": [["10² ans", "rouge", 190], ["10¹⁰ ans ?", "jaune", 190]],
+    "ceinture": "orange", "margo_2d": true, "mention": ""
+  },
+  "terminale-vie-echelle-log-short": {
+    "question": ["L’univers sur une règle", "de 10 graduations ?"], "accroche": "TU PARIES ?",
+    "calcul": [["log(1,38 × 10¹⁰)", "blanc", 130], ["≈ 10 ?", "jaune", 190]],
+    "ceinture": "orange", "margo_2d": true, "mention": ""
   }
 }

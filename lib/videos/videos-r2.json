@@ -25035,5 +25035,32 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_fonction&microId=limite_fonction_defi&display=simple"
+ },
+ "4e-vie-echelle-univers-short": {
+  "fichier": "clips/02-college/eleveai-maths-4e-vie-echelle-univers-short.mp4",
+  "poster": "clips/02-college/eleveai-maths-4e-vie-echelle-univers-short-miniature.png",
+  "vignette": "clips/02-college/eleveai-maths-4e-vie-echelle-univers-short-miniature.vignette.webp",
+  "titre": "100 ans = 10² ans. Et l'univers ? 10¹⁰ ! ✨ — 4e #Shorts",
+  "short": true,
+  "youtube": "8mi3T5qFqlo",
+  "coach": "/coach/serie?classe=4e&matiere=maths&notion=puissance_ecriture&microId=puissance_dix&display=simple"
+ },
+ "cm1-vie-echelle-univers-short": {
+  "fichier": "clips/01-ligne/eleveai-maths-vie-echelle-univers-primaire-short.mp4",
+  "poster": "clips/01-ligne/eleveai-maths-vie-echelle-univers-primaire-short-miniature.png",
+  "vignette": "clips/01-ligne/eleveai-maths-vie-echelle-univers-primaire-short-miniature.vignette.webp",
+  "titre": "Ta vie : la moitié, un dixième… puis une étincelle ✨ — CM1 #Shorts",
+  "short": true,
+  "youtube": "8v9utsyGH5k",
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_decimale&display=simple"
+ },
+ "terminale-vie-echelle-log-short": {
+  "fichier": "clips/03-terminale/eleveai-maths-terminale-vie-echelle-log-short.mp4",
+  "poster": "clips/03-terminale/eleveai-maths-terminale-vie-echelle-log-short-miniature.png",
+  "vignette": "clips/03-terminale/eleveai-maths-terminale-vie-echelle-log-short-miniature.vignette.webp",
+  "titre": "13,8 milliards d'années sur une règle de 10 graduations ? 📏 — Tle spé #Shorts",
+  "short": true,
+  "youtube": "yK2REmPLbbw",
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_definition&display=simple"
  }
 }
