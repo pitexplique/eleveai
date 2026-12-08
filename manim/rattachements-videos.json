@@ -42,5 +42,13 @@
   "maths-premiere-trigonometrie-cercle": { "classe": "premiere-spe", "notionId": "trigonometrie" },
   "maths-premiere-trigonometrie-rouge-vert": { "classe": "premiere-spe", "notionId": "trigonometrie" },
   "maths-premiere-trigonometrie-short-valeurs": { "classe": "premiere-spe", "notionId": "trigonometrie", "microId": "trig_valeurs" },
-  "maths-premiere-trigonometrie-short-vent": { "classe": "premiere-spe", "notionId": "trigonometrie", "microId": "trig_cos_sin" }
+  "maths-premiere-trigonometrie-short-vent": { "classe": "premiere-spe", "notionId": "trigonometrie", "microId": "trig_cos_sin" },
+  "terminale-lim-reference": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_reference" },
+  "terminale-lim-reference-short": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_reference" },
+  "terminale-lim-operations": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_operations" },
+  "terminale-lim-operations-short": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_operations" },
+  "terminale-lim-infini": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_infini" },
+  "terminale-lim-point": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_point" },
+  "terminale-lim-asymptote": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_asymptote" },
+  "terminale-lim-defi": { "classe": "terminale-spe", "notionId": "limite_fonction", "microId": "limite_fonction_defi" }
 }
