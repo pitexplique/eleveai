@@ -38,7 +38,8 @@ import { proportionnaliteBank} from "./proportionnalite.bank"
 import { volumesBank } from "./volumes.bank";
 import { volumesPyramideConeBank } from "./volumes-pyramide-cone.bank";
 import { thalesBank } from "./thales.bank";
-import { statistiquesBank} from "./statistiques.bank"
+// 08/12/2026 : la version VISUELLE (un tableau, un graphique ou une courbe à chaque question) remplace statistiques.bank.ts au coach.
+import { statistiquesVisuelBank } from "./statistiques-visuel.bank";
 import { statHistogrammeBank } from "./stat-histogramme.bank";
 import { algorithmiqueBank } from "./algorithmique.bank";
 import { cosinusBank } from "./cosinus.bank";
@@ -100,7 +101,7 @@ export const maths4eQuestionBank: TutorBankItemV4[] = [
   ...grandeursBank,
   ...fonctionsBank,
   ...thalesBank,
-  ...statistiquesBank,
+  ...statistiquesVisuelBank,
   ...statHistogrammeBank,
   ...algorithmiqueBank,
   ...cosinusBank

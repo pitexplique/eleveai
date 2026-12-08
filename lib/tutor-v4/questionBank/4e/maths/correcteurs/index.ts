@@ -25,6 +25,7 @@ import { CORRECTEURS as pythagore } from "./pythagore";
 import { CORRECTEURS as ratios } from "./ratios";
 import { CORRECTEURS as reperage } from "./reperage";
 import { CORRECTEURS as statistiques } from "./statistiques";
+import { CORRECTEURS as statistiquesVisuel } from "./statistiques-visuel";
 import { CORRECTEURS as thales } from "./thales";
 import { CORRECTEURS as transformations } from "./transformations";
 import { CORRECTEURS as triangles } from "./triangles";
@@ -69,6 +70,7 @@ export const CORRECTEURS_4E: CorrecteursMaths = {
   ...ratios,
   ...reperage,
   ...statistiques,
+  ...statistiquesVisuel,
   ...thales,
   ...transformations,
   ...triangles,
