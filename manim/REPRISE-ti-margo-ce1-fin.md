@@ -113,3 +113,7 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   2afe812b9, ba6d3842a). Gabarit A des 10 shorts (choix raccourcis 02 « 2 triangles rectangles », 04 « sur le coin »), 20 vignettes,
   R2 `ce1/maths/ti-margo/01-ce1-figures` → `10-ce1-figure-defi` (60 fichiers, 0 différence). Dates 09/04 → 18/04/2028.
   Coach : `--ecrire` APRÈS le push (outils `ce1-fin/branchement-fa/`). Relectures : `ce1-fin/relecture-hd-fa.md`.
+- [ ] 08/12 : LOT 7 (le dernier) solides (6) + données (7) + algorithmique (4) : voix écrites `SCRIPTS-ti-margo-ce1-solides-donnees-algo.md`
+  (51 questions : 17 A / 17 B / 17 C, vérifié par script : aucune lettre répétée dans une paysage, aucun doublon, aucun trio chiffré rangé), SOUMISES à Frédéric.
+  Épisodes 01 solides … 17 algo-defi (dossiers R2 `<num>-ce1-<ep>` libres, vérifié). Séries `margo-sda-ce1[-paysage]` libres.
+  YouTube 29/04 → 15/05/2028 réservé. ⛔ Aucun JSON/WAV/rendu avant son « go ».
