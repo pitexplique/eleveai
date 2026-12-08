@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Un programme Python numéroté, la ligne active surlignée, à côté d'un tableau de suivi">
+  <defs>
+    <pattern id="c" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#eef2f6" stroke-opacity=".06"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="#1b2733"/>
+  <rect width="800" height="500" fill="url(#c)"/>
+  <rect x="40" y="70" width="440" height="330" rx="8" fill="#223140" stroke="#3b4d5f" stroke-width="3"/>
+  <rect x="43" y="203" width="434" height="44" fill="#f59e4b" fill-opacity=".22"/>
+  <rect x="43" y="203" width="6" height="44" fill="#f59e4b"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#eef2f6">
+    <g fill="#a9b6c4"><text x="62" y="112">1</text><text x="62" y="156">2</text><text x="62" y="200">3</text><text x="62" y="244">4</text><text x="62" y="288">5</text><text x="62" y="332">6</text><text x="62" y="376">7</text></g>
+    <text x="100" y="112">def marche():</text>
+    <text x="100" y="156">    n = 0</text>
+    <text x="100" y="200">    u = 20</text>
+    <text x="100" y="244" xml:space="preserve">    while <tspan fill="#f59e4b" font-weight="700">u &gt;= 17</tspan>:</text>
+    <text x="100" y="288" xml:space="preserve">        u = <tspan fill="#a9b6c4">..........</tspan></text>
+    <text x="100" y="332" xml:space="preserve">        n = <tspan fill="#a9b6c4">..........</tspan></text>
+    <text x="100" y="376">    return n</text>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="24" text-anchor="middle">
+    <rect x="520" y="70" width="240" height="330" rx="8" fill="#223140" stroke="#3b4d5f" stroke-width="3"/>
+    <text x="580" y="108" fill="#a9b6c4" font-weight="700">n</text><text x="690" y="108" fill="#a9b6c4" font-weight="700">u</text>
+    <g fill="#eef2f6"><text x="580" y="150">0</text><text x="690" y="150">20</text><text x="580" y="190">1</text><text x="690" y="190">19,5</text><text x="580" y="230">2</text><text x="690" y="230">19,03</text><text x="580" y="270">…</text><text x="690" y="270">…</text></g>
+    <text x="580" y="350" fill="#ef6b6b" font-weight="700">7</text><text x="690" y="350" fill="#ef6b6b" font-weight="700">16,98</text>
+  </g>
+  <text x="400" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle" fill="#f59e4b">7 dizaines = 70 minutes</text>
+  <g transform="translate(720,40) rotate(-20)" fill="#7f9a4a" stroke="#4d6327" stroke-width="2.5">
+    <path d="M-16 0C-36 -5 -48 9 -64 2" fill="none" stroke="#6f8a3e" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-11 -8L-21 -19M-11 8L-21 19M10 -8L19 -19M10 8L19 19" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse rx="18" ry="8.5"/><ellipse cx="25" rx="11" ry="8"/>
+  </g>
+</svg>
