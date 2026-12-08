@@ -192,7 +192,7 @@ export const MAROC_TC: ProgrammePays = {
       code: "IV-1", domaine: FN,
       texte: "Généralités : ensemble de définition, égalité de deux fonctions, courbe ; lecture graphique d'images et d'antécédents ; résolution graphique d'équations et d'inéquations.",
       couverture: "complete",
-      micros: m("seconde", "fonction_domaine", "fonction_vocabulaire", "graph_image", "graph_antecedent", "fonction_resolution_graphique", "fonction_comparer_courbes"),
+      micros: [...m("seconde", "fonction_domaine", "fonction_vocabulaire", "graph_image", "graph_antecedent", "fonction_resolution_graphique", "fonction_comparer_courbes"), ...m("premiere", "auto_fct_appartenance_courbe"), ...m("stmg", "auto_fct_appartenance_courbe")],
     },
     {
       code: "IV-2", domaine: FN,
@@ -204,7 +204,7 @@ export const MAROC_TC: ProgrammePays = {
       code: "IV-3", domaine: FN,
       texte: "Variations d'une fonction ; maximum et minimum sur un intervalle, problèmes d'extremum.",
       couverture: "complete",
-      micros: m("seconde", "variation_tableau", "variation_croissance", "variation_extremum", "graph_tableau_variations", "geo_optimisation"),
+      micros: [...m("seconde", "variation_tableau", "variation_croissance", "variation_extremum", "graph_tableau_variations", "geo_optimisation"), ...m("premiere", "auto_fct_variations_graphique"), ...m("stmg", "auto_fct_variations_graphique")],
     },
     {
       code: "IV-4", domaine: FN,
@@ -272,7 +272,7 @@ export const MAROC_TC: ProgrammePays = {
       code: "VI-1", domaine: ST,
       texte: "Statistiques : effectifs et fréquences (simples et cumulés), représentations graphiques, moyenne, médiane, mode, variance et écart type.",
       couverture: "complete",
-      micros: [...m("seconde", "stat_lire_serie", "stat_frequence", "stat_polygone_cumule", "stat_moyenne", "stat_moyenne_ponderee", "stat_mediane_quartiles", "stat_ecart_type", "stat_interpreter"), ...m("5e", "stat_mode")],
+      micros: [...m("seconde", "stat_lire_serie", "stat_frequence", "stat_polygone_cumule", "stat_moyenne", "stat_moyenne_ponderee", "stat_mediane_quartiles", "stat_ecart_type", "stat_interpreter"), ...m("5e", "stat_mode"), ...m("premiere", "auto_stat_lire_histogramme")],
       note: "Page 10 du livret absente de l'extrait diffusé : contenu d'après le résumé de mathtutor.ma, à revérifier.",
     },
   ],
@@ -530,7 +530,7 @@ export const MAROC_2BAC: ProgrammePays = {
       code: "A2-10", domaine: AN,
       texte: "Équation différentielle y' = ay + b, utilisée dans des situations de physique, de chimie et de SVT.",
       couverture: "complete",
-      micros: m("terminale-spe", "equadiff_reconnaitre", "equadiff_y_prime_ay", "equadiff_y_prime_ay_b", "equadiff_condition_initiale"),
+      micros: m("terminale-spe", "equadiff_reconnaitre", "equadiff_solution_particuliere", "equadiff_y_prime_ay", "equadiff_y_prime_ay_b", "equadiff_condition_initiale", "equadiff_defi"),
     },
     {
       code: "A2-11", domaine: AN,
@@ -568,13 +568,13 @@ export const MAROC_2BAC: ProgrammePays = {
       code: "G-1", domaine: AL,
       texte: "Produit scalaire dans l'espace : définition, propriétés, base et repère orthonormés, expression analytique, norme, distance.",
       couverture: "complete",
-      micros: m("terminale-spe", "ps_espace_calculer", "ps_espace_orthogonalite", "ps_espace_norme_distance", "ps_espace_angle"),
+      micros: m("terminale-spe", "espace_repere_coordonnees", "ps_espace_calculer", "ps_espace_orthogonalite", "ps_espace_norme_distance", "ps_espace_angle", "ps_espace_defi"),
     },
     {
       code: "G-2", domaine: AL,
       texte: "Vecteur normal à un plan, équation cartésienne d'un plan par un point et un vecteur normal, droite orthogonale à un plan, distance d'un point à un plan.",
       couverture: "complete",
-      micros: m("terminale-spe", "ps_espace_plan_normal", "espace_plan_equation", "espace_droite_parametrique", "ps_espace_norme_distance"),
+      micros: m("terminale-spe", "ps_espace_plan_normal", "espace_plan_equation", "espace_droite_parametrique", "ps_espace_norme_distance", "espace_defi"),
     },
     {
       code: "G-3", domaine: AL,

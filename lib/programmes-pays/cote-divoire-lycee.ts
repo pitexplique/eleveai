@@ -83,7 +83,7 @@ export const COTE_DIVOIRE_2NDE: ProgrammePays = {
       code: "C1-L5", domaine: FONC,
       texte: "Généralités sur les fonctions : ensemble de définition, image, antécédents, image directe et réciproque d'un intervalle, maximum et minimum, sens de variation (graphique), fonctions égales.",
       couverture: "partielle",
-      micros: m("seconde", "fonction_vocabulaire", "fonction_domaine", "fonction_image_formule", "fonction_antecedent", "graph_image", "graph_antecedent", "graph_tableau_variations", "variation_tableau", "variation_extremum"),
+      micros: [...m("seconde", "fonction_vocabulaire", "fonction_domaine", "fonction_image_formule", "fonction_antecedent", "graph_image", "graph_antecedent", "graph_tableau_variations", "variation_tableau", "variation_extremum"), ...m("premiere", "auto_fct_variations_graphique", "auto_fct_appartenance_courbe")],
       note: "L'image directe et l'image réciproque d'un intervalle n'ont pas de micro.",
     },
     {
@@ -103,7 +103,7 @@ export const COTE_DIVOIRE_2NDE: ProgrammePays = {
         ...m("seconde", "stat_moyenne", "stat_mediane_quartiles", "stat_frequence", "stat_ecart_type", "stat_interpreter", "stat_histogramme", "stat_polygone_cumule", "stat_mediane_estimee"),
         ...m("3e", "stat_classe_modale_centre", "stat_effectifs_cumules"),
         ...m("4e", "stat_histogramme_lire"),
-        ...m("premiere", "auto_stat_moyenne"),
+        ...m("premiere", "auto_stat_moyenne", "auto_stat_lire_histogramme"),
       ],
       note: "Séries en classes et polygones couverts ; reste l'écart moyen.",
     },
@@ -245,7 +245,7 @@ export const COTE_DIVOIRE_1RE: ProgrammePays = {
         ...m("seconde", "stat_moyenne_ponderee", "stat_mediane_quartiles", "stat_ecart_interquartile", "stat_ecart_type", "stat_histogramme", "stat_polygone_cumule", "stat_mediane_estimee"),
         ...m("3e", "stat_classe_modale_centre"),
         ...m("4e", "stat_histogramme_lire"),
-        ...m("premiere", "auto_stat_moyenne"),
+        ...m("premiere", "auto_stat_moyenne", "auto_stat_lire_histogramme"),
       ],
       note: "Histogramme et courbes cumulatives couverts ; reste la densité (classes inégales).",
     },
@@ -286,7 +286,7 @@ export const COTE_DIVOIRE_1RE: ProgrammePays = {
       code: "C3-L3", domaine: GESP,
       texte: "Orthogonalité dans l'espace : droites orthogonales, droite orthogonale à un plan, plans perpendiculaires, projection orthogonale, distance d'un point à un plan.",
       couverture: "partielle",
-      micros: [...m("terminale-spe", "ps_espace_orthogonalite", "ps_espace_norme_distance", "espace_position_relative"), ...m("seconde", "espace_orthogonalite_droite_plan")],
+      micros: [...m("terminale-spe", "ps_espace_orthogonalite", "ps_espace_norme_distance", "ps_espace_plan_normal", "ps_espace_defi", "espace_position_relative"), ...m("seconde", "espace_orthogonalite_droite_plan")],
       note: "Approche sans coordonnées désormais couverte. Manquent la projection orthogonale sur un plan et la distance d'un point à un plan sans coordonnées.",
     },
     {
@@ -349,7 +349,7 @@ export const COTE_DIVOIRE_TLE: ProgrammePays = {
       texte: "Fonctions exponentielles et puissances : exp (propriétés, dérivée, limites), exp∘u, primitives de u′eᵘ ; exponentielle de base a, puissance d'exposant réel ; croissances comparées.",
       couverture: "partielle",
       micros: [
-        ...m("terminale-spe", "exp_definition", "exp_proprietes", "exp_deriver", "exp_equation_inequation", "exp_limite", "expo_ratio_regles", "primitive_calculer", "exp_base_a"),
+        ...m("terminale-spe", "exp_definition", "exp_proprietes", "exp_deriver", "exp_equation_inequation", "exp_limite", "expo_ratio_regles", "primitive_calculer", "exp_base_a", "exp_defi"),
         ...m("stmg", "expoT_reconnaitre", "expoT_sens_selon_a"), ...m("premiere", "expo_fct_prolonger_suite"),
       ],
       note: "Manque x^α pour α réel.",
@@ -358,7 +358,7 @@ export const COTE_DIVOIRE_TLE: ProgrammePays = {
       code: "C1-L7", domaine: FONC,
       texte: "Calcul intégral : intégrale, linéarité, Chasles, positivité, inégalité de la moyenne, valeur moyenne, intégration par parties, changement de variable affine, aire, x ↦ ∫ₐˣ f(t) dt.",
       couverture: "partielle",
-      micros: m("terminale-spe", "integrale_calculer", "integrale_aire", "integrale_valeur_moyenne", "integrale_ipp_choisir", "integrale_ipp_calculer", "integrale_ipp_primitive", "integrale_proprietes", "integrale_encadrer"),
+      micros: m("terminale-spe", "integrale_calculer", "integrale_aire", "integrale_valeur_moyenne", "integrale_ipp_choisir", "integrale_ipp_calculer", "integrale_ipp_primitive", "integrale_proprietes", "integrale_encadrer", "integrale_defi"),
       note: "Intégration par parties et encadrement couverts ; manquent le changement de variable et les fonctions définies par une intégrale.",
     },
     {
@@ -366,7 +366,7 @@ export const COTE_DIVOIRE_TLE: ProgrammePays = {
       texte: "Suites numériques : majorée, minorée, bornée, convergente ; suites monotones ; suites récurrentes uₙ₊₁ = f(uₙ) ; comparaison ; raisonnement par récurrence ; seuils ; suites arithmético-géométriques.",
       couverture: "complete",
       micros: [
-        ...m("terminale-spe", "suite_recurrence_preuve", "suite_bornee", "suite_variation", "limite_suite_calculer", "limite_suite_operations", "limite_suite_comparaison", "limite_suite_monotone_bornee", "python_seuil", "python_suite"),
+        ...m("terminale-spe", "suite_recurrence_preuve", "suite_bornee", "suite_variation", "limite_suite_calculer", "limite_suite_operations", "limite_suite_comparaison", "limite_suite_monotone_bornee", "python_seuil", "python_suite", "python_lire_algorithme", "python_defi"),
         ...m("premiere-spe", "suite_auxiliaire"),
       ],
     },
@@ -374,7 +374,7 @@ export const COTE_DIVOIRE_TLE: ProgrammePays = {
       code: "C1-L9", domaine: FONC,
       texte: "Équations différentielles : f′ + af = 0, f′ + af = b, f″ = 0, f″ + ω²f = 0, f″ − ω²f = 0 ; conditions initiales.",
       couverture: "complete",
-      micros: m("terminale-spe", "equadiff_reconnaitre", "equadiff_y_prime_ay", "equadiff_y_prime_ay_b", "equadiff_condition_initiale", "equadiff_second_ordre", "equadiff_second_ordre_conditions"),
+      micros: m("terminale-spe", "equadiff_reconnaitre", "equadiff_y_prime_ay", "equadiff_y_prime_ay_b", "equadiff_solution_particuliere", "equadiff_condition_initiale", "equadiff_second_ordre", "equadiff_second_ordre_conditions", "equadiff_defi"),
     },
     {
       code: "C2-L1", domaine: DONN,
