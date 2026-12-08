@@ -20,6 +20,7 @@ import {
 import type { Classe, Matiere } from "@/lib/tutor-v4/catalog";
 import type { TutorMode, TutorQuestionOption } from "@/lib/tutor-v4/types";
 import BoutonVideoCompetence from "./BoutonVideoCompetence";
+import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 import AQuoiCaSert from "./AQuoiCaSert";
 import PaveNumerique from "./PaveNumerique";
 import PaveLycee from "./PaveLycee";
@@ -451,6 +452,7 @@ export default function TutorSimpleView({
                  juste enlever une icône que je vois sur la 3e ligne ». */
               <div className="mb-5 flex flex-wrap items-center justify-center gap-2 empty:hidden" data-hors-apercu="">
                 <BoutonVideoCompetence matiere={matiere} classe={classe} microId={currentQuestion.microId} notionId={currentQuestion.notionId} />
+                <BoutonSimulateurCompetence classe={classe} notionId={currentQuestion.notionId} />
                 <AQuoiCaSert matiere={matiere} classe={classe} notionId={currentQuestion.notionId} />
               </div>
             ) : null}

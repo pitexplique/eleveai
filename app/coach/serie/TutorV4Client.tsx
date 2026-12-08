@@ -123,6 +123,7 @@ import {
   questionsOffertesEpuisees,
 } from "@/lib/tutor-v4/questionsOffertes";
 import BoutonVideoCompetence from "./BoutonVideoCompetence";
+import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
 import {
@@ -3193,6 +3194,7 @@ function handleInputKeyDown(
                     microId={currentQuestion.microId}
                     notionId={currentQuestion.notionId}
                   />
+                  <BoutonSimulateurCompetence classe={classe} notionId={currentQuestion.notionId} />
                   <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
                     {stars(currentQuestion.meta.starLevel)}
                   </span>
