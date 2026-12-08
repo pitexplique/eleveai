@@ -1,0 +1,7 @@
+{
+  "voix": "vie-echelle-univers-primaire-short",
+  "sons": "public/sons/vie-echelle-univers-primaire-short",
+  "sortie": "manim/sorties/clips/{num}-{ep}",
+  "nom": "eleveai-maths-vie-echelle-univers-primaire-short",
+  "episodes": { "ligne": "01" }
+}

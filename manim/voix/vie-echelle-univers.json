@@ -1,0 +1,20 @@
+{
+  "00-garde": "Ta vie, à l'échelle de l'univers. Cent ans, c'est long… ou pas ?",
+  "01-ligne": "Voici une ligne : c'est le temps. En rouge, une vie entière, de zéro à cent ans. Ta naissance, ton premier pas, ton premier jour d'école : tout est là.",
+  "02-deux-cents": "Recule un peu. Deux cents ans. Ta vie ne prend plus que la moitié de la ligne : cinquante pour cent.",
+  "03-mille": "Mille ans. Cent sur mille, c'est un dixième : dix pour cent.",
+  "04-question": "Question ! On multiplie le temps par dix : dix mille ans. Quelle part de la ligne prend ta vie ? A : dix pour cent. B : un pour cent. C : cinq pour cent. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. Le temps est multiplié par dix, ta part est divisée par dix : un pour cent. Il y a dix mille ans, les humains semaient leurs premiers champs.",
+  "05-regle": "Voilà la règle : chaque fois qu'on multiplie le temps par dix, ta part est divisée par dix. Cent, c'est dix puissance deux. Mille, dix puissance trois. Dix mille, dix puissance quatre.",
+  "06-sapiens": "Trois cent mille ans : les premiers humains comme nous, Homo sapiens. Ta vie n'est plus qu'un trait fin.",
+  "07-reunion": "Trois millions d'années : un volcan sort de l'océan Indien. C'est la naissance de La Réunion. Ta vie est devenue un point.",
+  "08-dinosaures": "Soixante-six millions d'années : les dinosaures disparaissent. Le point rouge est minuscule.",
+  "09-terre": "Quatre milliards et demi d'années : la Terre se forme. On ne le voit presque plus.",
+  "10-univers": "Treize virgule huit milliards d'années : l'âge de l'univers. Le point rouge a disparu.",
+  "11-question": "Question ! Combien de vies de cent ans tiennent dans l'âge de l'univers ? A : cent trente-huit millions. B : cent trente-huit mille. C : cent trente-huit milliards. Mets pause, et choisis !",
+  "11b-reponse": "Réponse A. Treize virgule huit milliards divisé par cent : cent trente-huit millions. En puissance de dix : un virgule trente-huit fois dix puissance huit.",
+  "12-retour": "Et maintenant, on revient vers toi. La ligne se resserre, le point grandit, et le segment rouge réapparaît : cent ans, ta vie entière.",
+  "13-philosophie": "À l'échelle de l'univers, une vie est un point. Mais ce point, c'est le tien. Elle est courte : respecte-la, la tienne et celle des autres. Et profite de chaque jour.",
+  "14-appris": "Ce que tu as appris : quand le temps est multiplié par dix, ta part est divisée par dix. Les puissances de dix permettent de comparer le tout petit et l'immense.",
+  "15-fin": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
