@@ -25225,15 +25225,6 @@
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_faces&display=simple"
  },
- "margo-sda-ce1-sommets-aretes": {
-  "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage.mp4",
-  "poster": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage-miniature.png",
-  "vignette": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage-miniature.vignette.webp",
-  "titre": "La lanterne de la ferronnière : sommets et arêtes — Ti Margo — épisode 4 · Maths CE1",
-  "short": false,
-  "youtube": null,
-  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple"
- },
  "margo-sda-ce1-sommets-aretes-short": {
   "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short.mp4",
   "poster": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short-miniature.png",
@@ -25242,15 +25233,6 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple"
- },
- "margo-sda-ce1-construire": {
-  "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage.mp4",
-  "poster": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage-miniature.png",
-  "vignette": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage-miniature.vignette.webp",
-  "titre": "Les boîtes du cartonnier : construire un solide — Ti Margo — épisode 5 · Maths CE1",
-  "short": false,
-  "youtube": null,
-  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_construire&display=simple"
  },
  "margo-sda-ce1-construire-short": {
   "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short.mp4",
@@ -25270,15 +25252,6 @@
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_defi&display=simple"
  },
- "margo-sda-ce1-tableau": {
-  "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage.mp4",
-  "poster": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage-miniature.png",
-  "vignette": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage-miniature.vignette.webp",
-  "titre": "Les oiseaux de la garde du parc : lire un tableau — Ti Margo — épisode 7 · Maths CE1",
-  "short": false,
-  "youtube": null,
-  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple"
- },
  "margo-sda-ce1-tableau-short": {
   "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short.mp4",
   "poster": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short-miniature.png",
@@ -25287,15 +25260,6 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple"
- },
- "margo-sda-ce1-double-entree": {
-  "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage.mp4",
-  "poster": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage-miniature.png",
-  "vignette": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage-miniature.vignette.webp",
-  "titre": "Les médailles de la maître-nageuse : le tableau à double entrée — Ti Margo — épisode 8 · Maths CE1",
-  "short": false,
-  "youtube": null,
-  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple"
  },
  "margo-sda-ce1-double-entree-short": {
   "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short.mp4",
