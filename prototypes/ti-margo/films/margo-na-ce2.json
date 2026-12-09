@@ -1,0 +1,21 @@
+{
+  "voix": "margo-na-ce2-{ep}-short",
+  "sons": "public/sons/margo-na-ce2-{ep}-short",
+  "sortie": "manim/sorties/margo-na/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-na-ce2-{ep}-short",
+  "episodes": {
+    "lire-ecrire": "01",
+    "milliers": "02",
+    "decomposer": "03",
+    "comparer": "04",
+    "encadrer": "05",
+    "droite": "06",
+    "nombre-defi": "07",
+    "addition": "08",
+    "soustraction": "09",
+    "somme-difference": "10",
+    "complement": "11",
+    "estimer": "12",
+    "calcul-defi": "13"
+  }
+}

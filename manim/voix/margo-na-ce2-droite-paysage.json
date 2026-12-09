@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maëlle est baliseuse : elle peint des marques sur les arbres pour que les randonneurs ne se perdent pas. Sur sa carte, le sentier est une droite graduée.",
+  "01-pas": "De deux mille à trois mille, il y a dix pas. Dix pas de cent font mille : chaque pas vaut cent.",
+  "02-compter": "Je compte les traits : deux mille cent, deux mille deux cents, deux mille trois cents. La balise est à deux mille trois cents mètres.",
+  "03-astuce": "Ma méthode : d'abord, je trouve le pas. Ensuite, je compte les traits.",
+  "04-question": "Question ! Sur la même droite, un refuge est au septième trait. À combien de mètres ? A : deux mille sept cents. B : sept mille. C : deux mille sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un pas vaut cent. Sept pas après deux mille : deux mille sept cents mètres.",
+  "05-question": "Question ! Sur une autre carte, il y a cinq pas de quatre mille à cinq mille. Combien vaut un pas ? A : cinq cents. B : cent. C : deux cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! J'essaie deux cents : quatre mille deux cents, quatre mille quatre cents, quatre mille six cents, quatre mille huit cents, cinq mille. Cinq pas, pile !",
+  "06-appris": "Sur une droite graduée, je trouve d'abord le pas. Puis je compte les traits : un trait de plus, c'est un pas de plus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

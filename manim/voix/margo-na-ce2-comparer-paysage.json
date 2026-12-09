@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paul est guide de montagne : il emmène des randonneurs vers les sommets. Ce soir, il choisit un refuge.",
+  "01-chiffres": "Pour comparer, je compte d'abord les chiffres. Deux mille huit cent quarante-cinq en a quatre, neuf cent quatre-vingt-cinq en a trois. Le plus grand, c'est deux mille huit cent quarante-cinq.",
+  "02-gauche": "Même nombre de chiffres ? Je compare depuis la gauche. Deux et deux, pareil. Huit et huit, pareil. Quatre et cinq : quatre est plus petit.",
+  "03-signe": "J'écris : deux mille huit cent quarante-cinq, plus petit que deux mille huit cent cinquante-quatre. La pointe montre le plus petit.",
+  "04-question": "Question ! Un refuge est à trois mille quatre-vingt-dix-neuf mètres, l'autre à trois mille cent neuf mètres. Lequel est le plus haut ? A : trois mille quatre-vingt-dix-neuf. B : trois mille cent neuf. C : ils sont aussi hauts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois et trois, pareil. Puis zéro et un : un est plus grand. Trois mille cent neuf mètres, c'est plus haut, même avec des petits chiffres après.",
+  "05-question": "Question ! Lequel de ces trois sommets est le plus bas ? A : quatre mille cent quatre-vingts. B : quatre mille huit cent dix. C : quatre mille quatre-vingt-un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Les milliers sont pareils. Aux centaines : un, huit, et zéro. Zéro est le plus petit : quatre mille quatre-vingt-un est le plus bas.",
+  "06-appris": "Plus de chiffres, c'est plus grand. Avec autant de chiffres, je compare depuis la gauche. Et la pointe du signe montre le plus petit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

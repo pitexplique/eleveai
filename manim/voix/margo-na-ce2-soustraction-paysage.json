@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Claire est ostréicultrice : elle élève des huîtres dans la mer. Elle en a trois mille deux cent cinquante, et elle en vend mille cent soixante-quinze. Combien en reste-t-il ?",
+  "01-poser": "Je pose la soustraction, les unités sous les unités. Je commence par les unités : zéro moins cinq ? Impossible.",
+  "02-casser": "Alors je casse une dizaine : il reste quatre dizaines, et zéro devient dix. Dix moins cinq, cinq.",
+  "03-fin": "Quatre moins sept ? Je casse une centaine : quatorze moins sept, sept. Une centaine moins une, zéro. Trois moins un, deux. Il reste deux mille soixante-quinze huîtres.",
+  "04-question": "Question ! Dans un panier de six cent deux huîtres, Claire en met trois cent quarante-huit en bourriches. Combien en reste-t-il ? A : deux cent soixante-quatre. B : trois cent quarante-six. C : deux cent cinquante-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux moins huit ? Je casse une centaine, puis une dizaine. Douze moins huit, quatre. Neuf moins quatre, cinq. Cinq moins trois, deux. Deux cent cinquante-quatre. Trois cent quarante-six, c'était le calcul à l'envers !",
+  "05-question": "Question ! Pour vérifier que trois mille deux cent cinquante moins mille cent soixante-quinze font deux mille soixante-quinze, quel calcul fait Claire ? A : deux mille soixante-quinze, plus mille cent soixante-quinze. B : deux mille soixante-quinze, moins mille cent soixante-quinze. C : trois mille deux cent cinquante, plus mille cent soixante-quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Ce qui reste, plus ce qui est vendu, redonne le départ : deux mille soixante-quinze, plus mille cent soixante-quinze, trois mille deux cent cinquante.",
+  "06-appris": "Je ne retourne jamais une colonne. Si le chiffre du haut est trop petit, je casse une dizaine, ou une centaine. Et je vérifie avec une addition.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

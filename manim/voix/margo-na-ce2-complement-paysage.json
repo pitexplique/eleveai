@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe est paludière : elle récolte le sel de la mer dans des bassins. Elle remplit un grand sac de mille kilos. Elle en a déjà six cent cinquante.",
+  "01-trou": "Combien de kilos manque-t-il ? Six cent cinquante, plus combien, égale mille ?",
+  "02-sauts": "Je fais des sauts. De six cent cinquante à sept cents : cinquante. De sept cents à mille : trois cents. Cinquante plus trois cents : il manque trois cent cinquante kilos.",
+  "03-inverse": "Je peux aussi faire le chemin inverse : mille moins six cent cinquante, trois cent cinquante.",
+  "04-question": "Question ! Dans un autre sac, il y a quatre cent quatre-vingts kilos. Combien en manque-t-il pour arriver à mille ? A : six cent vingt. B : cinq cent vingt. C : mille quatre cent quatre-vingts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! De quatre cent quatre-vingts à cinq cents : vingt. De cinq cents à mille : cinq cents. Vingt plus cinq cents : cinq cent vingt kilos.",
+  "05-question": "Question ! Agathe a vendu deux cent cinquante kilos de sel. Il lui en reste quatre cent quatre-vingts. Combien en avait-elle au départ ? A : deux cent trente. B : huit cent trente. C : sept cent trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Chemin inverse : ce qui reste, plus ce qui est vendu. Quatre cent quatre-vingts plus deux cent cinquante : sept cent trente kilos.",
+  "06-appris": "Pour compléter, je fais des sauts jusqu'au nombre rond, puis jusqu'au bout. Pour retrouver un nombre caché, je fais le chemin inverse.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

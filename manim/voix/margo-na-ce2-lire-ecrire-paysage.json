@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inès est graveuse : elle grave des numéros sur des plaques en métal. Aujourd'hui, une cliente lui dicte un grand nombre.",
+  "01-places": "Un nombre jusqu'à dix mille a quatre places : les milliers, les centaines, les dizaines, les unités. Quatre mille cinq cent vingt-sept : quatre, cinq, deux, sept.",
+  "02-zero": "Quatre mille sept : il n'y a ni centaine, ni dizaine. Une place vide prend un zéro. Quatre, zéro, zéro, sept.",
+  "03-lire": "Pour lire, je sépare les milliers du reste. Trois, puis deux cent cinquante : trois mille deux cent cinquante.",
+  "04-question": "Question ! La cliente veut le numéro six mille quarante. Quelle plaque Inès doit-elle graver ? A : six, quatre, zéro, zéro. B : six, quatre, zéro. C : six, zéro, quatre, zéro. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six milliers, zéro centaine, quatre dizaines, zéro unité : six, zéro, quatre, zéro. Six mille quarante.",
+  "05-question": "Question ! Sur une vieille plaque, c'est écrit deux, zéro, neuf, zéro. Comment le lire ? A : deux mille quatre-vingt-dix. B : deux mille neuf cents. C : deux cent quatre-vingt-dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux mille, puis zéro, neuf, zéro : quatre-vingt-dix. Deux mille quatre-vingt-dix.",
+  "06-appris": "Un grand nombre a quatre places : milliers, centaines, dizaines, unités. Une place vide prend un zéro. Et pour lire, je dis les milliers, puis le reste.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

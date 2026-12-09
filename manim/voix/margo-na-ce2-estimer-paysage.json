@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bruno est plâtrier : il fait des murs tout lisses avec du plâtre. Lundi, il a reçu deux cent quatre-vingt-dix-huit sacs ; mardi, quatre cent cinq.",
+  "01-presque": "Deux cent quatre-vingt-dix-huit, c'est presque trois cents. Quatre cent cinq, c'est environ quatre cents.",
+  "02-estimer": "Trois cents plus quatre cents, sept cents. Il a environ sept cents sacs. C'est une estimation : pas le résultat exact, mais tout près.",
+  "03-controler": "Son apprenti a calculé, et il trouve mille trois. C'est très loin de sept cents : il s'est trompé ! L'estimation sert à repérer les erreurs.",
+  "04-question": "Question ! Mercredi, six cent trois sacs ; jeudi, cent quatre-vingt-dix-huit. Environ combien en tout ? A : environ neuf cents. B : environ six cents. C : environ huit cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six cent trois, environ six cents. Cent quatre-vingt-dix-huit, environ deux cents. Six cents plus deux cents : environ huit cents.",
+  "05-question": "Question ! L'apprenti calcule quatre cent douze plus deux cent quatre-vingt-neuf, et trouve mille cent un. Qu'en penses-tu ? A : c'est juste. B : c'est faux, c'est environ sept cents. C : c'est faux, c'est environ trois cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Environ quatre cents, plus environ trois cents : environ sept cents. Mille cent un, c'est bien trop loin : il doit refaire son calcul.",
+  "06-appris": "Pour estimer, je remplace chaque nombre par un nombre rond tout proche. Puis je compare avec le résultat : s'il est trop loin, il y a une erreur.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marc est chaudronnier : il assemble de grandes cuves en métal avec des rivets. Il en utilise des milliers !",
+  "01-paquets": "Une caisse, c'est mille rivets. Une boîte, cent. Un sachet, dix. Et un rivet seul, c'est une unité.",
+  "02-stock": "Marc a trois caisses, quatre boîtes, deux sachets et cinq rivets : trois mille quatre cent vingt-cinq rivets.",
+  "03-piege": "Le chiffre des centaines, c'est quatre. Mais si j'ouvre les caisses, chacune donne dix boîtes de cent. Trente boîtes, plus quatre : trente-quatre centaines en tout.",
+  "04-question": "Question ! Une commande de cinq mille huit cent dix-sept rivets. Quel est le chiffre des centaines ? A : huit. B : cinquante-huit. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je compte les places depuis la droite : unités, dizaines, centaines. Le chiffre des centaines, c'est huit.",
+  "05-question": "Question ! Pour cinq mille huit cent dix-sept rivets, combien de boîtes de cent en tout, si Marc ouvre les caisses ? A : cinq cent quatre-vingt-un. B : huit. C : cinquante-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cinq caisses, c'est cinquante boîtes. Plus huit boîtes : cinquante-huit boîtes de cent.",
+  "06-appris": "Un millier, c'est dix centaines. Le chiffre des centaines, c'est une seule place. Le nombre de centaines compte aussi celles cachées dans les milliers.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

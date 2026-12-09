@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Au tournoi de hand, une tache d'eau cache un chiffre sur le tableau : cent quelque chose cinq, plus cinquante, égale deux cent vingt-cinq.",
+  "01-question": "Question ! Quel chiffre est caché ? A : trois. B : deux. C : sept. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Chemin inverse : deux cent vingt-cinq moins cinquante, cent soixante-quinze. Le chiffre caché, c'est sept !",
+  "02-commentaire": "À toi : dans deux cent quelque chose zéro, plus cent, égale trois cent cinquante, quel chiffre est caché ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

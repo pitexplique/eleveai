@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucie est planteuse de vanille : elle cueille les gousses une à une. Elle me lance deux défis.",
+  "01-etape1": "Lundi, elle cueille mille deux cent cinquante gousses ; mardi, huit cent soixante-quinze. D'abord, j'additionne : deux mille cent vingt-cinq gousses.",
+  "02-etape2": "Puis elle en vend mille six cents. Ensuite, je soustrais : deux mille cent vingt-cinq moins mille six cents, il en reste cinq cent vingt-cinq.",
+  "03-verifier": "Je vérifie avec une estimation : environ deux mille cent, moins mille six cents, environ cinq cents. Cinq cent vingt-cinq, c'est tout près : c'est bon !",
+  "04-question": "Question ! Mercredi, Lucie a neuf cent quarante gousses. Elle en cueille trois cent soixante, puis elle en vend cinq cents. Combien en reste-t-il ? A : mille trois cents. B : huit cents. C : mille huit cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! D'abord, neuf cent quarante plus trois cent soixante, mille trois cents. Puis mille trois cents moins cinq cents : huit cents gousses. Mille trois cents, c'était à mi-chemin !",
+  "05-question": "Question ! Sur le carnet de Lucie, une tache cache un chiffre : trois cent quelque chose quatre, plus cent vingt-huit, égale quatre cent quatre-vingt-deux. Quel chiffre est caché ? A : cinq. B : six. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Chemin inverse : quatre cent quatre-vingt-deux moins cent vingt-huit, trois cent cinquante-quatre. Le chiffre caché, c'est cinq.",
+  "06-appris": "Dans un défi, je fais un calcul à la fois, puis je vérifie avec une estimation. Pour un chiffre caché, je fais le chemin inverse.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

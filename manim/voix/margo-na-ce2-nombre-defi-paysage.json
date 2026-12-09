@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est maréchal-ferrant : il fabrique et pose les fers des chevaux. Aujourd'hui, il me lance deux défis.",
+  "01-indices": "Pour un nombre mystère, je range chaque indice à sa place. Deux milliers, une centaine, six dizaines, quatre unités : deux mille cent soixante-quatre.",
+  "02-plus-grand": "Pour faire le plus grand nombre avec des chiffres, je mets le plus gros chiffre à la place la plus forte. Avec quatre, un, sept, deux : sept mille quatre cent vingt et un.",
+  "03-zero": "Et si un indice dit zéro, je n'oublie pas sa case.",
+  "04-question": "Question ! Le code du cadenas : trois unités, sept milliers, cinq dizaines, zéro centaine. Quel est le code ? A : trois mille sept cent cinquante. B : sept mille cinq cent trente. C : sept mille cinquante-trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept aux milliers, zéro aux centaines, cinq aux dizaines, trois aux unités : sept mille cinquante-trois. Le cadenas s'ouvre !",
+  "05-question": "Question ! Avec les chiffres trois, huit, zéro et cinq, quel est le plus grand nombre ? A : huit mille cinq cent trois. B : huit mille cinq cent trente. C : cinq mille huit cent trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Du plus gros au plus petit : huit, cinq, trois, zéro. Huit mille cinq cent trente. Le zéro va aux unités.",
+  "06-appris": "Pour un nombre mystère, je range chaque indice à sa place. Pour le plus grand nombre, je mets le plus gros chiffre à gauche.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

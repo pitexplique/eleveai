@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sonia est chauffeuse routière : elle livre des marchandises avec son gros camion. Regarde son compteur : trois mille quatre cent soixante-huit kilomètres.",
+  "01-milliers": "C'est plus que trois mille, et moins que quatre mille. Trois mille quatre cent soixante-huit est entre trois mille et quatre mille.",
+  "02-centaines": "Entre quelles centaines ? Je garde trois mille quatre cents, et la centaine suivante : trois mille cinq cents.",
+  "03-dizaines": "Et entre quelles dizaines ? Trois mille quatre cent soixante, et trois mille quatre cent soixante-dix.",
+  "04-question": "Question ! Le compteur d'un autre camion marque six mille sept cent vingt-cinq kilomètres. Entre quels milliers ? A : six mille et sept mille. B : six mille sept cents et six mille huit cents. C : sept mille et huit mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six mille sept cent vingt-cinq, c'est plus que six mille, et moins que sept mille. Le choix B, ce sont des centaines !",
+  "05-question": "Question ! Ce mois-ci, Sonia a roulé mille trois cent quatre-vingt-deux kilomètres. Entre quelles centaines ? A : mille et deux mille. B : mille trois cents et mille quatre cents. C : mille trois cent quatre-vingts et mille trois cent quatre-vingt-dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je garde mille trois cents, et la centaine suivante, mille quatre cents. Le choix A, ce sont des milliers ; le choix C, des dizaines.",
+  "06-appris": "Encadrer, c'est trouver le nombre juste en dessous, et celui juste au-dessus. Je regarde bien le rang demandé : milliers, centaines, ou dizaines.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
