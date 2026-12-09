@@ -83,7 +83,7 @@ FILMS['milliers']=function(outils){
   const rd=dit('01b-reponse'); rd(`Réponse B${NBSP}!`);
   const rep=[rd('Unités, dizaines,'),rd(`centaines, milliers${NBSP}:`),rd('le chiffre des milliers,'),rd(`c'est quatre.`)];
 
-  poserMiniature(outils,q-.3,'Le chiffre<br>des milliers&nbsp;?',ardoiseMini([['4 625','#ffd43b'],['46 ? 4 ? 6 ?']]));
+  poserMiniature(outils,q-.3,'Le chiffre<br>des milliers&nbsp;?',ardoiseMini([['4 625','#ffd43b'],['milliers ?']]));
   return { clips,FIN,titre:'La fourmilière',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,

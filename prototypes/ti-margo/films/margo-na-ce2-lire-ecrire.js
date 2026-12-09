@@ -82,7 +82,7 @@ FILMS['lire-ecrire']=function(outils){
   const rd=dit('01b-reponse'); rd(`Réponse B${NBSP}!`);
   const rep=[rd('Trois milliers,'),rd('zéro centaine,'),rd('cinq dizaines,'),rd(`zéro unité${NBSP}:`),phraseE('3'+NBSP+'050',[tTrois2])];
 
-  poserMiniature(outils,q-.3,'Comment<br>l’écrire&nbsp;?',ardoiseMini([['trois mille cinquante','#ffd43b'],['350 ? 3 050 ? 3 005 ?']]));
+  poserMiniature(outils,q-.3,'Comment<br>l’écrire&nbsp;?',ardoiseMini([['trois mille','#ffd43b'],['cinquante ?','#ffd43b']]));
   return { clips,FIN,titre:'Les spectateurs du match',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,
