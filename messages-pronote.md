@@ -88,3 +88,26 @@ Et même sans démarche officielle pour l'instant, **rien ne nous empêche de te
 
 Bien cordialement,
 [Votre nom]
+
+---
+
+## Message aux élèves — Enquête de satisfaction (09/12/2026)
+
+**Objet : Donnez votre avis sur EleveAI (c'est anonyme)**
+
+Bonjour à tous,
+
+Vous utilisez EleveAI en classe et à la maison : le coach, les vidéos de Ti Margo, les exercices.
+**J'ai besoin de votre avis pour l'améliorer.**
+
+👉 Allez sur **eleveai.fr/avis**
+(ou cliquez sur Ti Margo, en bas de la page d'accueil : « Tu penses quoi d'EleveAI ? »)
+
+- Donnez une note de **0 à 5**.
+- Si vous voulez, écrivez **une chose à améliorer**.
+
+🔒 **C'est anonyme** : je ne saurai pas qui a voté quoi. Soyez honnêtes !
+Ça prend **30 secondes**, et vous verrez tout de suite les votes de tout le monde.
+
+Merci à tous,
+M. Lacoste
