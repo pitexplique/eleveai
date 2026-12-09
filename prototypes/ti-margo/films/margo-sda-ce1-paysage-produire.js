@@ -142,9 +142,11 @@ FILMS['produire']=function(outils){
       fruitSda12PE(c,x+24*t,y,28*t,fr); ecrire(c,fr,x+64*t,y,44*t,'#1864ab','left');
       batonsSda12PE(c,x+250*t,y+34*t,VALS[k],{u:nbJusque(k,u),h:68*t,e:22*t}); }); }
   const tableauFruits=(c,G,{lL={},nums=[1,1,1],tn=46,rf=24,dxf=40,dxt=20,tv=62}={})=>tableauSda12PE(c,{...G,lueurL:lL,cell:(c,ri,k,x,y,w)=>{
-    if(k===0){ fruitSda12PE(c,x-w/2+dxf,y,rf,FR[ri]); encreSda12P(c,FR[ri],x+dxt,y,tn,'#1864ab'); return; }
+    if(k===0){ const fx=x-w/2+dxf, g=fx+rf+8; fruitSda12PE(c,fx,y,rf,FR[ri]);   /* HD 09/12 : le nom commence APRÈS le fruit (il mordait sur « pomme ») */
+      c.font=`800 ${tn}px "Segoe UI"`; const tw=c.measureText(FR[ri]).width, t2=Math.min(tn,tn*(x+w/2-8-g)/tw);
+      encreSda12P(c,FR[ri],g,y,t2,'#1864ab','left'); return; }
     const z=nums[ri]; if(z>0) encreSda12P(c,String(VALS[ri]),x,y,tv*Math.min(1.15,z)); }});
-  const icoE=i=>(c,x,y)=>{ fruitSda12PE(c,x-56,y+2,22,FR[i]); ecrire(c,FR[i],x+16,y,36,'#1864ab'); };
+  const icoE=i=>(c,x,y)=>{ fruitSda12PE(c,x-64,y+2,18,FR[i]); ecrire(c,FR[i],x-34,y,32,'#1864ab','left'); };   /* HD 09/12 : le fruit ne touche plus le nom */
   const icoQ=i=>(c,x,y)=>fruitSda12PE(c,x,y+4,22,FR[i]);
   const DE={x0:170,yb:510,pas:62,grad:1,nc:6,vals:VALS,couls:COULS,icones:[0,1,2].map(icoE),noms:FR,lb:120,ecart:56,tn:40,tNom:40};
   const DQ={x0:150,yb:520,pas:58,grad:1,nc:6,vals:VALS,couls:COULS,icones:[0,1,2].map(icoQ),noms:FR,lb:76,ecart:34,tn:36,tNom:36};
