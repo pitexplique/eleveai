@@ -185,8 +185,8 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
         </button>
 
         {/* ===== SECTION 1 : titre + histogramme ===== */}
-        <section className="rounded-t-3xl bg-gradient-to-b from-emerald-50 to-white px-6 pb-5 pt-7">
-          <h2 id="titre-enquete" className="text-center text-2xl font-black tracking-tight">
+        <section className="rounded-t-3xl bg-gradient-to-b from-emerald-50 to-white px-5 pb-4 pt-5 sm:px-6 sm:pb-5 sm:pt-7">
+          <h2 id="titre-enquete" className="px-7 text-center text-xl font-black tracking-tight sm:text-2xl">
             {enquete?.titre ?? (chargement === "erreur" ? "Enquête indisponible" : "…")}
           </h2>
           {enquete?.accroche && (
@@ -197,7 +197,7 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
                 alt="Ti Margo"
                 width={112}
                 height={140}
-                className="h-20 w-auto shrink-0 object-contain"
+                className="h-14 w-auto shrink-0 object-contain sm:h-20"
               />
               <p className="relative mb-2 rounded-2xl rounded-bl-sm border-2 border-amber-300 bg-amber-50 px-3 py-2 text-sm font-bold leading-snug text-amber-950">
                 {enquete.accroche}
@@ -214,7 +214,7 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
                   : `${total} vote${total > 1 ? "s" : ""} · moyenne ${moyenne} / ${enquete!.note_max}`}
           </p>
 
-          <div className="mt-5 flex h-36 items-end justify-between gap-2" aria-label="Répartition des votes">
+          <div className="mt-3 flex h-24 items-end justify-between gap-2 sm:mt-5 sm:h-36" aria-label="Répartition des votes">
             {notes.map((v, k) => {
               const n = comptes?.[k] ?? 0;
               const h = comptes ? Math.max(4, (n / max) * 100) : 4;
@@ -240,7 +240,7 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
 
         {/* ===== SECTION 2 : le choix ===== */}
         {enquete && (
-          <section className="border-t border-slate-100 px-6 pb-7 pt-5">
+          <section className="border-t border-slate-100 px-5 pb-5 pt-4 sm:px-6 sm:pb-7 sm:pt-5">
             {dejaVote !== null ? (
               <div className="text-center">
                 <p className="text-4xl" aria-hidden>🙏</p>

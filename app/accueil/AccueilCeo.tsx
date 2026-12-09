@@ -16,11 +16,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import BandeauNoel from "@/components/accueil/BandeauNoel";
+import BandeauEnquete from "@/components/enquetes/BandeauEnquete";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces from "@/components/accueil/TuilesAcces";
 import Temoignages from "@/components/accueil/Temoignages";
-import BoutonEnquete from "@/components/enquetes/BoutonEnquete";
+import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -136,7 +136,9 @@ export default function AccueilCeo() {
           {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
               29/11, Frédéric doute du fond de nuit étoilée : il n'est plus monté sur l'accueil.
               29/11 soir (« correctif 4 et 5 ») : SOUS les chiffres, pour que la preuve remonte sur téléphone. */}
-          <BandeauNoel />
+          {/* 09/12, Frédéric : le bandeau des fêtes (BandeauNoel) est enlevé de l'accueil ;
+              à sa place, la pilule de l'enquête de satisfaction. RETOUR ARRIÈRE : <BandeauNoel />. */}
+          <BandeauEnquete />
         </div>
       </section>
 
@@ -157,9 +159,10 @@ export default function AccueilCeo() {
         </section>
 
         {/* 4 ter. ENQUÊTE DE SATISFACTION (09/12, Frédéric) : « Tu penses quoi d'EleveAI ? »
-            dit Ti Margo → fenêtre avec l'histogramme des votes 0 à 5 (supabase/enquetes.sql). */}
-        <section className="mt-14" aria-label="Enquête de satisfaction">
-          <BoutonEnquete />
+            dit Ti Margo → fenêtre avec l'histogramme des votes 0 à 5 (supabase/enquetes.sql).
+            Même jour : « une section avis certifiés » → les vrais votes affichés au-dessus du bouton. */}
+        <section className="mt-14" aria-label="Avis certifiés">
+          <AvisCertifies />
         </section>
 
         {/* 5. QUI EST DERRIÈRE — une ligne, sans promesse qu'on ne tient pas. */}
