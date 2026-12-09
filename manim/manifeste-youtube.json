@@ -157173,6 +157173,100 @@
       ]
     },
     {
+      "id": "6e-duree-temps-decimale",
+      "pas_avant": "2028-05-21",
+      "notionId": "duree_temps",
+      "microId": "duree_decimale",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale.mp4",
+      "miniature": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-miniature.png",
+      "titre": "Durées décimales : 1,25 h, c'est combien de minutes ? — épisode 3 · Maths 6e",
+      "accroche": "Léa est coach sportive. Sa montre connectée écrit les durées avec une virgule. Ce matin, elle lit : 1,25 heure de vélo. Combien d'heures et de minutes, en vrai ?\n\nDans cette vidéo :\n• les durées à connaître : 0,5 h = 30 min, 0,25 h = 15 min, 0,75 h = 45 min\n• pour les autres, on multiplie par 60 : 0,1 h = 6 min, donc 0,3 h = 18 min\n• 1,25 h = 1 h + 0,25 h = 1 h 15 min\n• le piège : 1,30 h, ce n'est pas 1 h 30, c'est 1 h 18 min\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la montre de Léa affiche 1,4 heure de natation. Combien d'heures et de minutes ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_decimale&display=simple\n\n📐 Épisode 3 de la série Durées et horaires d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "La coach sportive"
+        ],
+        [
+          "00:25",
+          "Demi-heure et quarts"
+        ],
+        [
+          "00:44",
+          "Les dixièmes"
+        ],
+        [
+          "01:01",
+          "Retour à Léa"
+        ],
+        [
+          "01:17",
+          "Question 1"
+        ],
+        [
+          "01:54",
+          "Le piège"
+        ],
+        [
+          "02:16",
+          "Question 2"
+        ],
+        [
+          "02:53",
+          "À toi de jouer"
+        ],
+        [
+          "03:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "durée décimale",
+        "heures et minutes",
+        "demi-heure",
+        "quart d'heure",
+        "dixième d'heure",
+        "coach sportive",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:17",
+          "question": "La séance de yoga dure 0,75 h. Combien de minutes ?",
+          "choix": [
+            "75 min",
+            "30 min",
+            "45 min"
+          ],
+          "reponse": 2,
+          "explication": "0,75 heure, ce sont trois quarts d'heure. 3 × 15 = 45 minutes."
+        },
+        {
+          "t": "02:16",
+          "question": "Léa court 2 h 30 min. Comment l'écrire avec une virgule ?",
+          "choix": [
+            "2,30 h",
+            "2,5 h",
+            "2,25 h"
+          ],
+          "reponse": 1,
+          "explication": "30 minutes, c'est une demi-heure : 0,5 heure. Donc 2 h 30, c'est 2,5 h."
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
       "id": "6e-duree-temps-decimale-short",
       "pas_avant": "2028-05-21",
       "notionId": "duree_temps",

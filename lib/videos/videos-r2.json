@@ -25422,5 +25422,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_defi&display=simple"
+ },
+ "6e-duree-temps-decimale": {
+  "fichier": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale.mp4",
+  "poster": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-miniature.png",
+  "vignette": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-miniature.vignette.webp",
+  "titre": "Durées décimales : 1,25 h, c'est combien de minutes ? — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_decimale&display=simple"
  }
 }
