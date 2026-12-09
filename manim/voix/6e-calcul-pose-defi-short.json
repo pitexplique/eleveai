@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon club de basket part au tournoi : 50 joueurs. Un minibus a 8 places. Je calcule : 50 divisé par 8, 6, reste 2. Je réserve 6 minibus !",
+  "01-rater": "Le jour du départ… 6 minibus, 48 places. 2 joueurs restent sur le trottoir !",
+  "02-question": "Question ! Combien de minibus fallait-il réserver ? A : 7 minibus. B : 6 minibus. C : 8 minibus. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 6 minibus emmènent 48 joueurs. Il en reste 2 : il faut un minibus de plus. 7 minibus.",
+  "03-ouf": "7 minibus, et tout le monde est à bord. En route pour le tournoi !",
+  "04-commentaire": "À toi : 75 supporters partent en voiture, 4 places par voiture. Combien de voitures faut-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

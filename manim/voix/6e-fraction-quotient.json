@@ -1,0 +1,16 @@
+{
+  "00-garde": "Une fraction est un quotient. 7 sur 4, c'est 7 divisé par 4.",
+  "01-situation": "Voici Malik. Il est charpentier : il construit les charpentes en bois des toits. Il doit couper une poutre de 7 mètres en 4 morceaux égaux. Combien mesure chaque morceau ?",
+  "02-quotient": "Chaque morceau mesure 7 divisé par 4. Ce quotient s'écrit avec une fraction : 7 sur 4 mètres. En haut, 7 : ce qu'on partage. En bas, 4 : le nombre de morceaux.",
+  "03-valeur": "Malik pose la division : 7 divisé par 4, 1,75. Chaque morceau mesure 1,75 mètre. 7 sur 4 et 1,75, c'est le même nombre.",
+  "04-verifier": "On vérifie : 4 fois 7 sur 4, ça redonne 7. Les 4 morceaux bout à bout refont la poutre de 7 mètres. 7 sur 4, c'est le nombre qui, multiplié par 4, donne 7.",
+  "05-question": "Question ! Malik coupe une planche de 3 mètres en 5 morceaux égaux. Combien mesure chaque morceau ? A : 5 sur 3 de mètre. B : 3 sur 8 de mètre. C : 3 sur 5 de mètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. 3 divisé par 5 s'écrit 3 sur 5. On partage 3 mètres : 3 en haut. En 5 morceaux : 5 en bas. Et 3 divisé par 5, 0,6 mètre.",
+  "06-piege": "Attention au piège ! L'ordre compte : 3 divisé par 5, ce n'est pas 5 divisé par 3. Ce qu'on partage va toujours en haut. Et parfois la division ne s'arrête pas : 1 divisé par 3, 0,333… Alors on garde la fraction 1 sur 3 : c'est le nombre exact.",
+  "07-question": "Question ! Malik pose 6 lattes identiques bout à bout. Elles mesurent 5 mètres en tout. Combien mesure une latte ? A : 5 sur 6 de mètre. B : 6 sur 5 de mètre. C : 1 mètre. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 6 fois une latte, 5 mètres : une latte mesure 5 divisé par 6, 5 sur 6 de mètre. Et 6 fois 5 sur 6, 5.",
+  "08-defi": "À toi de jouer ! Malik coupe un liteau de 9 mètres en 4 morceaux égaux. Écris la longueur d'un morceau avec une fraction, puis avec une virgule. Mets pause, et cherche !",
+  "08b-correction": "Correction. 9 divisé par 4 s'écrit 9 sur 4. On pose la division : 9 divisé par 4, 2,25. Chaque morceau mesure 9 sur 4 mètres, soit 2,25 mètres. Et 4 fois 2,25, 9 : c'est juste.",
+  "09-finale": "Ce que tu as appris. Une fraction est un quotient : 7 sur 4, c'est 7 divisé par 4. Ce qu'on partage va en haut. Et 4 fois 7 sur 4 redonne 7.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

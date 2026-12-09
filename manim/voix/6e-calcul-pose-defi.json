@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis de calcul posé. On lit le problème, on choisit l'opération, puis on pose.",
+  "01-situation": "Voici Lison. Elle est maçonne : elle monte des murs en parpaings. Pour un garage, il lui faut 1 250 parpaings. Une palette en contient 40. Combien de palettes faut-il commander ?",
+  "02-choisir": "Quelle opération ? On cherche combien de fois 40 dans 1 250 : c'est une division. Lison pose 1 250 divisé par 40.",
+  "03-reste": "Quotient : 31. Reste : 10. 31 palettes, ça fait 1 240 parpaings : il en manque 10 ! Il faut une palette de plus : 32 palettes.",
+  "04-deux-etapes": "Ensuite, le prix. Une palette coûte 85 euros, la livraison 60 euros. Première étape : 32 fois 85, 2 720 euros. Deuxième étape : plus 60, 2 780 euros.",
+  "05-question": "Question ! Lison a 845 euros pour acheter du ciment. Elle a déjà dépensé 378 euros. Combien lui reste-t-il ? A : 1 223 euros. B : 467 euros. C : 533 euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. « Combien reste-t-il ? » : c'est une soustraction. On pose 845 moins 378 : 467 euros.",
+  "06-piege": "Attention au piège ! Dans une division, le reste compte. 31 palettes ne suffisent pas : il manquerait 10 parpaings. Quand tout doit être livré, on prend une palette de plus.",
+  "07-question": "Question ! Pour un muret, Lison pose 18 rangées de 36 briques. Combien de briques en tout ? A : 54 briques. B : 548 briques. C : 648 briques. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Des rangées identiques : c'est une multiplication. On pose 36 fois 18 : 648 briques.",
+  "08-defi": "À toi de jouer ! Lison achète 7 sacs de ciment à 12 euros et 3 seaux à 9 euros. Elle paie avec 150 euros. Combien lui rend-on ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Les sacs : 7 fois 12, 84 euros. Les seaux : 3 fois 9, 27 euros. En tout : 84 plus 27, 111 euros. On lui rend 150 moins 111 : 39 euros.",
+  "09-finale": "Ce que tu as appris. La question choisit l'opération. Un total : une addition. Ce qui reste : une soustraction. Des paquets identiques : une multiplication. Un partage : une division, et on regarde le reste. On calcule étape par étape.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

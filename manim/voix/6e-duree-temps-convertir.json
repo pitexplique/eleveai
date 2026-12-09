@@ -1,0 +1,16 @@
+{
+  "00-garde": "Convertir des durées. 1 heure, c'est 60 minutes. 1 minute, 60 secondes. 1 jour, 24 heures.",
+  "01-situation": "Voici Maëlle. Elle est boulangère. Sa pâte à pain doit reposer 150 minutes. Pour régler sa minuterie, elle veut le dire en heures et en minutes.",
+  "02-unites": "Les durées ne comptent pas par 10. 1 heure, c'est 60 minutes. 1 minute, c'est 60 secondes. 1 jour, c'est 24 heures. Et 1 semaine, 7 jours.",
+  "03-vers-minutes": "Des heures vers les minutes : on multiplie par 60. Le levain pousse 3 heures 20 minutes. 3 fois 60, 180 minutes, plus 20 : 200 minutes.",
+  "04-vers-heures": "Des minutes vers les heures : on fait des paquets de 60. 150 minutes : 2 paquets de 60, 120 minutes. Il reste 30 minutes. 150 minutes, c'est 2 heures 30 minutes.",
+  "05-question": "Question ! Le four de Maëlle chauffe pendant 900 secondes. Combien de minutes ? A : 9 minutes. B : 15 minutes. C : 90 minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Des secondes vers les minutes : des paquets de 60. 900 divisé par 60, 15 minutes.",
+  "06-piege": "Attention au piège ! 150 minutes, ce n'est pas 1 heure 50. On ne compte pas par 100 : une heure, c'est 60 minutes. 150 minutes, c'est 2 heures 30.",
+  "07-question": "Question ! Le levain de Maëlle se garde 72 heures au frais. Combien de jours ? A : 3 jours. B : 7 jours. C : 2 jours. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 1 jour, c'est 24 heures. 72 divisé par 24, 3 jours.",
+  "08-defi": "À toi de jouer ! La bûche de Noël reste 2 heures 45 au frais, puis Maëlle la décore pendant 35 minutes. Combien de minutes en tout ? Et en heures et minutes ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 2 heures 45 : 2 fois 60, 120, plus 45, 165 minutes. Plus 35 : 200 minutes. 200 minutes : 3 paquets de 60, 180, il reste 20. 3 heures 20 minutes.",
+  "09-finale": "Ce que tu as appris. 1 heure, 60 minutes. 1 minute, 60 secondes. 1 jour, 24 heures. Vers une unité plus petite, on multiplie. Vers une plus grande, on fait des paquets. Jamais par 100.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
