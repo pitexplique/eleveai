@@ -160,14 +160,15 @@ FILMS['programme']=function(outils){
       if(!enR&&T>=tHautQ2){ flecheRD(c,xr+56,yr+24,xr+56,yr-60,{u:entreE(T,tHautQ2,tHautQ2+.4),coul:ORANGE,lw:9}); }
       tab.maj(); return; }
 
-    if(T>=q1){ /* question 1 : cinq cartes ; à la réponse, seules les « avance » comptent */
+    if(T>=q1){ /* HD 09/12 : texte 44 px et ronds à x = 480 (ils mordaient sur « cases ») */
+      /* question 1 : cinq cartes ; à la réponse, seules les « avance » comptent */
       c.fillStyle='#e6fcf5'; c.fillRect(-170,-40,1396,800); const enR=T>=r1;
       const tNb=[tDeuxR,null,tTroisR,null,tUnR];
       P1.forEach(([txt,ic],k)=>{ const av=ic==='a';
-        carte(c,-70,14+k*112,500,100,txt,{icone:ic,taille:50,dos:T<tQ1c[k],z:zoom(T,q1+.2+k*.1,.4),
+        carte(c,-70,14+k*112,500,100,txt,{icone:ic,taille:44,dos:T<tQ1c[k],z:zoom(T,q1+.2+k*.1,.4),
           lueur:enR&&av&&T>=tCompte1?1:0,pale:enR&&!av?entreE(T,tCompte1,tCompte1+.4):0});
-        if(enR&&av&&T>=tNb[k]) rondNombreE(c,['2','','3','','1'][k],472,14+k*112+50,32,{z:zoom(T,tNb[k],.5)}); });
-      if(!enR&&T>=tCombienQ1) rondNombreE(c,'?',472,290,36,{z:zoom(T,tCombienQ1,.5),coul:ORANGE});
+        if(enR&&av&&T>=tNb[k]) rondNombreE(c,['2','','3','','1'][k],480,14+k*112+50,29,{z:zoom(T,tNb[k],.5)}); });
+      if(!enR&&T>=tCombienQ1) rondNombreE(c,'?',480,290,30,{z:zoom(T,tCombienQ1,.5),coul:ORANGE});
       if(enR){ const parts=[['2',tDeuxR,40],['+',tPlus1,105],['3',tTroisR,170],['+',tPlus2,235],['1',tUnR,300],['=',tSixR,365],['6',tSixR,430]];
         parts.forEach(([s,t,x])=>{ if(T>=t) ecrire(c,s,x,665,80*zoom(T,t,.45),s==='6'?'#2b8a3e':'#212529'); });
         if(T>=tSixR) { c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.beginPath(); c.arc(430,665,52,0,7); c.stroke(); } }
