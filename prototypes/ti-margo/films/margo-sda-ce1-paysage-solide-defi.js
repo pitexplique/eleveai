@@ -156,7 +156,7 @@ function salleS6(c,{espaliers=1,tapis=true}={}){ c.fillStyle='#f8f9fa'; c.fillRe
 const hugoS6=(c,x,y,s,T)=>artisanS6(c,x,y,s,{T,peau:'#f1c27d',cheveux:'#868e96',haut:'#e03131',sifflet:true,bras:.6});
 const MOUSSE_S6={cube:'#ff6b6b',pave:'#4dabf7',cyl:'#ffd43b',pyr:'#69db7c',cone:'#b197fc'};
 /* Une petite marque ✓ ou ✗ précédée d'un mot (roule, pointe) */
-function critereS6(c,mot,ok,x,y,z,u){ if(z<=0) return; etiquetteME(c,mot,x-22,y,30,{z}); marqueFA(c,x+54,y,ok,{s:36,u,lw:8}); }
+function critereS6(c,mot,ok,x,y,z,u){ if(z<=0) return; etiquetteME(c,mot,x-30,y,26,{z}); marqueFA(c,x+42,y,ok,{s:30,u,lw:7}); }   /* HD 09/12 : plus étroit (la marque mordait sur « pointe » à côté) */
 
 FILMS['solide-defi']=function(outils){
   const NBSP=' ';
@@ -220,7 +220,7 @@ FILMS['solide-defi']=function(outils){
         if(T>=tPointeA1) critereS6(c,'pointe',false,255,225,zoom(T,tPointeA1,.45),entreE(T,tPointeA1+.2,tPointeA1+.6));
         if(T>=tPointeB1) critereS6(c,'pointe',true,420,225,zoom(T,tPointeB1,.45),entreE(T,tPointeB1+.2,tPointeB1+.6));
         if(T>=tRouleB1) critereS6(c,'roule',false,420,150,zoom(T,tRouleB1,.45),entreE(T,tRouleB1+.2,tRouleB1+.6));
-        if(T>=tDeux1){ critereS6(c,'roule',true,118,150,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); critereS6(c,'pointe',true,118,225,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); } }
+        if(T>=tDeux1){ critereS6(c,'roule',true,100,150,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); critereS6(c,'pointe',true,100,225,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); } }
       tab.maj(); return; }
 
     if(T>=ind){ /* les indices (01) ; la pointe (02) ; les nombres du cube (03) */
