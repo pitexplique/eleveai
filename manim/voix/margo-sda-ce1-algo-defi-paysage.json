@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mila est gardienne du littoral : elle protège la plage. Son robot ramasse les déchets, sans jamais toucher aux nids de tortues. Elle a des défis pour toi !",
+  "01-doigt": "Pour un défi, je joue le programme case par case, avec le doigt.",
+  "02-rappel": "Pivoter, c'est tourner sur place. Et une répétition, je compte chaque tour.",
+  "03-erreur": "Si le robot n'arrive pas au bon endroit, je cherche l'instruction qui cloche.",
+  "04-question": "Question ! Le robot devait ramasser la bouteille, mais il est allé vers le nid ! Quelle instruction faut-il changer ? A : avance de deux cases. B : pivote à gauche. C : avance d'une case. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La bouteille est à droite : il fallait pivoter à droite. Et le nid est protégé !",
+  "05-question": "Question ! Répète trois fois : avance de deux cases, ramasse. De combien de cases le robot avance-t-il en tout ? A : cinq. B : trois. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux, trois fois : deux plus deux plus deux, six cases. Et trois déchets ramassés !",
+  "06-appris": "Je joue le programme case par case. Je cherche l'instruction qui cloche. Et dans une répétition, je compte chaque tour.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Odile est déneigeuse : elle dégage les rues du village avec son chasse-neige. Aujourd'hui, c'est moi qui écris son programme !",
+  "01-ecrire": "Écrire un programme, c'est dire au chasse-neige quoi faire, une instruction à la fois, dans l'ordre.",
+  "02-sa-place": "Attention : je me mets à sa place. Quand il regarde vers moi, sa droite n'est pas ma droite !",
+  "03-exemple": "La boulangerie est deux cases devant lui : j'écris « avance de deux cases ».",
+  "04-question": "Question ! Le chasse-neige regarde vers le haut. L'école est trois cases plus haut. Quel programme écrire ? A : avance de trois cases. B : pivote à droite, avance de trois cases. C : avance de deux cases. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! L'école est droit devant : avance de trois cases.",
+  "05-question": "Question ! Quel programme l'amène à la mairie ? A : avance de deux, avance de deux. B : avance de deux, pivote à droite, avance de deux. C : avance de deux, pivote à gauche, avance de deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux cases vers le haut, il pivote vers la droite, deux cases : la mairie !",
+  "06-appris": "J'écris une instruction à la fois, dans l'ordre. Je me mets à la place du véhicule. Et je joue mon programme pour vérifier.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

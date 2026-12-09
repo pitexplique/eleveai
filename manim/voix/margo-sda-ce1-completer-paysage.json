@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Margaux est agricultrice. Cette semaine, elle a ramassé des bottes de foin. Mais une case de son tableau est restée vide !",
+  "01-total": "En bas, le total : toutes les bottes ensemble. Ici, douze.",
+  "02-enlever": "Le total est connu : j'enlève ce qui est déjà écrit. Douze moins huit : quatre.",
+  "03-verifier": "Je vérifie : huit plus quatre, douze. C'est juste !",
+  "04-question": "Question ! Lundi, huit bottes. Mercredi, cinq. En tout, vingt. Combien de bottes mardi ? A : treize. B : sept. C : vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit plus cinq, treize. Vingt moins treize : sept. Je vérifie : huit, plus sept, plus cinq, vingt !",
+  "05-question": "Question ! Jeudi, Margaux ramasse encore quatre bottes. Quel est le nouveau total ? A : vingt. B : quatre. C : vingt-quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Vingt, plus les quatre bottes de jeudi : vingt-quatre.",
+  "06-appris": "Le total, c'est tout ensemble. Si le total est connu, j'enlève ce qui est déjà écrit. Et je vérifie en additionnant.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

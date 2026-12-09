@@ -1,0 +1,25 @@
+{
+  "voix": "margo-sda-ce1-{ep}-short",
+  "sons": "public/sons/margo-sda-ce1-{ep}-short",
+  "sortie": "manim/sorties/margo-sda/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-sda-ce1-{ep}-short",
+  "episodes": {
+    "solides": "01",
+    "nommer": "02",
+    "faces": "03",
+    "sommets-aretes": "04",
+    "construire": "05",
+    "solide-defi": "06",
+    "tableau": "07",
+    "double-entree": "08",
+    "diagramme": "09",
+    "interpreter": "10",
+    "completer": "11",
+    "produire": "12",
+    "donnees-defi": "13",
+    "programme": "14",
+    "coder": "15",
+    "repetition": "16",
+    "algo-defi": "17"
+  }
+}

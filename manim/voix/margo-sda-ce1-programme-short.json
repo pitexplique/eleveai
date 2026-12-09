@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon robot ramasse les balles de tennis. Il regarde vers le haut.",
+  "01-question": "Question ! Avance de trois cases, pivote à gauche, avance de deux cases. Quelle balle ramasse-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Trois cases vers le haut, il pivote vers la gauche, deux cases : la balle A !",
+  "02-commentaire": "À toi : de combien de cases le robot a-t-il avancé en tout ? Dis-le à voix haute, ou réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

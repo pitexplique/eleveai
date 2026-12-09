@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est moniteur de gym. Dans sa salle, il y a des blocs en mousse de toutes les formes. Il a des défis pour toi !",
+  "01-indices": "Pour une devinette, je vérifie chaque indice : est-ce qu'il roule ? A-t-il une pointe ? Des faces plates ?",
+  "02-pointe": "Le cône et la pyramide ont une pointe. Mais le cône peut rouler, et la pyramide, non.",
+  "03-nombres": "Et je n'oublie pas : le cube a six faces, huit sommets, et douze arêtes.",
+  "04-question": "Question ! Devinette d'Hugo : je roule, et j'ai une pointe. Qui suis-je ? A : le cône. B : le cylindre. C : la pyramide. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le cylindre roule, mais il n'a pas de pointe. La pyramide a une pointe, mais elle ne roule pas. Le cône fait les deux !",
+  "05-question": "Question ! Hugo pose deux blocs cubes, séparés. Combien de faces en tout ? A : six. B : douze. C : dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six faces pour chaque cube. Six plus six : douze faces.",
+  "06-appris": "Pour une devinette, je vérifie chaque indice. Le cône roule et a une pointe. Et le cube a six faces, huit sommets, douze arêtes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

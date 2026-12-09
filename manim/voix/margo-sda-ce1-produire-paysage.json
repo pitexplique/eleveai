@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est cuisinier à la cantine. Il veut savoir quel fruit les enfants préfèrent. Il fait une enquête !",
+  "01-batons": "Chaque enfant dit son fruit préféré. Karim fait un bâton par réponse.",
+  "02-tableau": "Il compte les bâtons, et il écrit les nombres dans un tableau. Pomme : six. Banane : trois. Mangue : cinq.",
+  "03-diagramme": "Puis il dessine le diagramme : une barre par fruit, pas une barre par enfant. La barre des pommes monte jusqu'à six.",
+  "04-question": "Question ! Combien de barres Karim doit-il dessiner ? A : trois. B : quatorze. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Une barre par fruit : pomme, banane, mangue. Trois barres. Pas quatorze : on ne fait pas une barre par enfant !",
+  "05-question": "Question ! Quel diagramme est juste ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Pomme six, banane trois, mangue cinq : chaque barre a la bonne hauteur.",
+  "06-appris": "Un bâton par réponse. Je compte, et je remplis le tableau. Puis une barre pour chaque réponse possible, à la bonne hauteur.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

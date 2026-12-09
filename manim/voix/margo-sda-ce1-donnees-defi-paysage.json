@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sonia entraîne une équipe de basket. Après le match, elle regarde le diagramme des paniers de chaque joueur. Elle a des défis pour toi !",
+  "01-lire": "D'abord, je lis chaque barre, jusqu'à l'axe. Zoé : huit. Adam : cinq. Lou : trois.",
+  "02-ensemble": "Adam et Lou ensemble : cinq plus trois, huit. Autant que Zoé toute seule !",
+  "03-equipe": "Pour toute l'équipe, j'additionne toutes les barres : huit plus cinq plus trois, seize paniers.",
+  "04-question": "Question ! Nora a marqué six paniers. Combien de paniers de plus que Lou ? A : six. B : neuf. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six moins trois : Nora a marqué trois paniers de plus que Lou.",
+  "05-question": "Question ! Avec Nora, combien de paniers pour toute l'équipe ? A : vingt-deux. B : six. C : seize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Seize, plus les six paniers de Nora : vingt-deux paniers !",
+  "06-appris": "Je lis chaque barre. Pour ensemble, j'additionne. Pour combien de plus, je calcule l'écart.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

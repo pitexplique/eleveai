@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bruno est forestier. Cette semaine, son équipe a planté des arbres. Il montre tout sur un diagramme en barres.",
+  "01-barres": "Une barre pour chaque sorte d'arbre. Plus la barre est haute, plus il y a d'arbres.",
+  "02-axe": "Attention, je lis l'axe sur le côté : il va de cinq en cinq. Zéro, cinq, dix, quinze, vingt.",
+  "03-lire": "Les pins : je vais du haut de la barre jusqu'à l'axe, bien droit. Quinze pins ! Pas trois : chaque carreau vaut cinq.",
+  "04-question": "Question ! Combien de chênes l'équipe a-t-elle plantés ? A : dix. B : deux. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Du haut de la barre jusqu'à l'axe : dix. Pas deux : deux carreaux, c'est cinq plus cinq.",
+  "05-question": "Question ! Quel arbre l'équipe a-t-elle planté le plus ? A : le pin. B : le chêne. C : le hêtre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! La barre la plus haute, c'est celle du hêtre : vingt arbres.",
+  "06-appris": "Je regarde de combien en combien va l'axe. Je vais du haut de la barre jusqu'à l'axe. La barre la plus haute, c'est le plus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

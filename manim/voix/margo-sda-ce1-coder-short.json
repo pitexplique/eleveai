@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Cette fourmi regarde vers la droite. Elle veut le sucre !",
+  "01-question": "Question ! Quel programme l'amène au sucre ? A : avance de un, pivote à droite, avance de deux. B : avance de deux, pivote à gauche, avance de un. C : avance de un, pivote à gauche, avance de deux. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Une case, elle pivote à gauche, elle regarde vers le haut, deux cases. Le sucre !",
+  "02-commentaire": "À toi : la fourmi regarde vers le haut et pivote à gauche. Vers où regarde-t-elle ? Dis-le à voix haute, ou réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

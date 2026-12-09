@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est tourneur sur bois : il façonne des objets en bois. Aujourd'hui, il range ses solides sur l'étagère.",
+  "01-six": "Voici six solides. Le cube, le pavé, la pyramide. La boule, le cylindre, et le cône.",
+  "02-plat-rond": "Le cube, le pavé et la pyramide n'ont que des faces plates. La boule, le cylindre et le cône ont des parties rondes : ils peuvent rouler.",
+  "03-boule-cylindre": "La boule roule dans tous les sens. Le cylindre roule tout droit : il a deux disques plats, un à chaque bout.",
+  "04-question": "Question ! Bastien a tourné un rouleau à pâtisserie. Quel solide est-ce ? A : une boule. B : un cône. C : un cylindre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Il a deux disques plats, un à chaque bout, et il roule tout droit : c'est un cylindre.",
+  "05-question": "Question ! Lequel n'a aucune face plate ? A : le cylindre. B : la boule. C : le cône. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La boule est ronde partout : elle n'a aucune face plate. Le cylindre et le cône ont un disque plat.",
+  "06-appris": "Le cube, le pavé et la pyramide n'ont que des faces plates. La boule, le cylindre et le cône ont des parties rondes. Et la boule n'a aucune face plate.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

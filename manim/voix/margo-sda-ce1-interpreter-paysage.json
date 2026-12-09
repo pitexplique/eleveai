@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis est pisciculteur : il élève des truites dans des bassins. Son diagramme lui dit combien il y a de truites dans chacun.",
+  "01-plus-haute": "La barre la plus haute, c'est là qu'il y a le plus de truites.",
+  "02-autant": "Les bassins un et trois ont des barres de même hauteur : douze et douze. Ils ont autant de truites.",
+  "03-de-plus": "Combien de truites de plus dans le bassin un que dans le bassin deux ? Je calcule l'écart : douze moins sept, cinq.",
+  "04-question": "Question ! Le bassin quatre a dix truites. Combien de truites de plus que le bassin deux ? A : dix. B : dix-sept. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Dix moins sept : trois truites de plus. Dix-sept, c'est les deux ensemble, pas l'écart.",
+  "05-question": "Question ! Yanis ajoute des truites dans le bassin qui en a le moins. Lequel ? A : le bassin deux. B : le bassin quatre. C : le bassin un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La barre la plus basse, c'est le bassin deux : sept truites.",
+  "06-appris": "La barre la plus haute, c'est le plus. La plus basse, le moins. Même hauteur : autant. Et combien de plus ? Je calcule l'écart.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

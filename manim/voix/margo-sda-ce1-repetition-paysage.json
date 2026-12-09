@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paulo est jardinier du stade : il entretient la pelouse. Sa tondeuse-robot suit un programme.",
+  "01-long": "Pour tondre une bande, il pourrait écrire : avance de deux cases, avance de deux cases, avance de deux cases. C'est long !",
+  "02-repete": "Il écrit plus court : répète trois fois, avance de deux cases. Une répétition !",
+  "03-total": "La tondeuse avance de deux, de deux, et encore de deux : six cases. Pas cinq !",
+  "04-question": "Question ! Répète quatre fois : avance de trois cases. De combien de cases la tondeuse avance-t-elle ? A : sept. B : quatre. C : douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois, quatre fois : trois plus trois plus trois plus trois, douze cases.",
+  "05-question": "Question ! Répète quatre fois : avance de deux cases, pivote à droite. Quelle figure la tondeuse dessine-t-elle sur la pelouse ? A : un carré. B : un triangle. C : une ligne droite. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre côtés pareils, quatre quarts de tour : la tondeuse revient au départ. Un carré !",
+  "06-appris": "Une répétition, c'est plus court à écrire. Répète trois fois, avance de deux : six cases. Je compte chaque tour.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

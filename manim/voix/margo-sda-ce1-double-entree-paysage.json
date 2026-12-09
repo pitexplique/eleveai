@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chloé est maître-nageuse. Après la course de son club, elle range les médailles dans un tableau.",
+  "01-deux": "Ce tableau a des lignes : filles, garçons. Et des colonnes : or, argent.",
+  "02-croiser": "Combien de médailles d'or pour les filles ? Je suis la ligne des filles, et je descends la colonne de l'or. Là où elles se croisent : quatre.",
+  "03-ligne": "Pour toutes les médailles des garçons, j'additionne leur ligne : cinq plus trois, huit.",
+  "04-question": "Question ! Combien de médailles d'argent pour les garçons ? A : six. B : trois. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La ligne des garçons, la colonne de l'argent : elles se croisent sur trois.",
+  "05-question": "Question ! Combien de médailles en tout pour les filles ? A : dix. B : quatre. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! J'additionne la ligne des filles : quatre plus six, dix médailles.",
+  "06-appris": "Je suis la ligne, puis je descends la colonne. La réponse est là où elles se croisent. Et pour toute une ligne, j'additionne.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

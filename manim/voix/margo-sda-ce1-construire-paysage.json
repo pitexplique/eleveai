@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik est cartonnier : il fabrique des boîtes en carton, en assemblant des morceaux.",
+  "01-cube": "Pour construire un cube, il faut six faces : six carrés pareils.",
+  "02-pave": "Pour un pavé, il faut six rectangles, pareils deux par deux : le dessus et le dessous, le devant et le derrière, les deux côtés.",
+  "03-pyramide": "Pour une pyramide, il faut un carré en bas, et quatre triangles qui se rejoignent en haut.",
+  "04-question": "Question ! Malik a déjà découpé quatre carrés pour une boîte cube. Combien de carrés doit-il encore découper ? A : quatre. B : deux. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Un cube a six faces. Il en a quatre : quatre plus deux, six. Encore deux carrés !",
+  "05-question": "Question ! Pour sa boîte pyramide, combien de triangles Malik doit-il découper ? A : trois. B : cinq. C : quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un triangle sur chaque côté du carré : quatre triangles.",
+  "06-appris": "Pour un cube, six carrés. Pour un pavé, six rectangles. Pour une pyramide, un carré et quatre triangles.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

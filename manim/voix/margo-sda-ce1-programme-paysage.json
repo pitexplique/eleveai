@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théo est horticulteur : il fait pousser des plantes dans sa serre. Son robot arroseur suit un programme.",
+  "01-programme": "Le robot lit le programme dans l'ordre, une instruction à la fois.",
+  "02-pivoter": "Pivoter, c'est tourner sur place. Le robot change de direction, mais il n'avance pas d'une seule case.",
+  "03-jouer": "Je joue le programme : deux cases, il pivote, une case. Il arrose le plant !",
+  "04-question": "Question ! Avance de deux cases, pivote à droite, avance de trois cases, pivote à gauche, avance d'une case. De combien de cases le robot avance-t-il en tout ? A : huit. B : cinq. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Je ne compte que les « avance » : deux plus trois plus un, six cases. Pivoter ne fait pas avancer !",
+  "05-question": "Question ! Le robot regarde vers le haut. Avance de deux cases, pivote à droite, avance d'une case. Quel plant arrose-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux cases vers le haut, il pivote vers la droite, une case : le plant B.",
+  "06-appris": "Je lis le programme dans l'ordre. Pivoter, c'est tourner sur place. Pour les cases, je ne compte que les « avance ».",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
