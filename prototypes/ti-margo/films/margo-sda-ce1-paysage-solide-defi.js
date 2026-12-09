@@ -220,7 +220,7 @@ FILMS['solide-defi']=function(outils){
         if(T>=tPointeA1) critereS6(c,'pointe',false,255,225,zoom(T,tPointeA1,.45),entreE(T,tPointeA1+.2,tPointeA1+.6));
         if(T>=tPointeB1) critereS6(c,'pointe',true,420,225,zoom(T,tPointeB1,.45),entreE(T,tPointeB1+.2,tPointeB1+.6));
         if(T>=tRouleB1) critereS6(c,'roule',false,420,150,zoom(T,tRouleB1,.45),entreE(T,tRouleB1+.2,tRouleB1+.6));
-        if(T>=tDeux1){ critereS6(c,'roule',true,90,150,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); critereS6(c,'pointe',true,90,225,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); } }
+        if(T>=tDeux1){ critereS6(c,'roule',true,118,150,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); critereS6(c,'pointe',true,118,225,zoom(T,tDeux1,.45),entreE(T,tDeux1+.2,tDeux1+.6)); } }
       tab.maj(); return; }
 
     if(T>=ind){ /* les indices (01) ; la pointe (02) ; les nombres du cube (03) */
