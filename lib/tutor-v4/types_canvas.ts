@@ -771,6 +771,8 @@ export type TableauDonneesCanvasData = {
   title?: string;
   caption?: string;
   headers: string[];
+  /** Le coin haut gauche quand les lignes ont un libellé. Par défaut « Données ». */
+  coin?: string;
   rows: {
     label?: string;
     values: (string | number)[];
