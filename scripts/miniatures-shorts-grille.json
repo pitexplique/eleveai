@@ -6163,5 +6163,124 @@
     "question": ["L’univers sur une règle", "de 10 graduations ?"], "accroche": "TU PARIES ?",
     "calcul": [["log(1,38 × 10¹⁰)", "blanc", 130], ["≈ 10 ?", "jaune", 190]],
     "ceinture": "orange", "margo_2d": true, "mention": ""
+  },
+  "6e-fraction-quotient-short": {
+    "margo": [
+      350,
+      770,
+      420
+    ],
+    "question": [
+      "3 pizzas, 4 copains :",
+      "combien chacun ?"
+    ],
+    "calcul": [
+      [
+        "3 pizzas ÷ 4",
+        "blanc",
+        170
+      ],
+      [
+        "4/3 de pizza ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-calcul-pose-defi-short": {
+    "question": [
+      "50 joueurs,",
+      "6 minibus ?"
+    ],
+    "calcul": [
+      [
+        "50 ÷ 8 = 6, reste 2",
+        "blanc",
+        150
+      ],
+      [
+        "6 minibus ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-aire-longueur-convertir-short": {
+    "question": [
+      "2,5 m…",
+      "25 cm ?"
+    ],
+    "calcul": [
+      [
+        "Une planche de 2,5 m",
+        "blanc",
+        150
+      ],
+      [
+        "= 25 cm ?",
+        "rouge",
+        180
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-duree-temps-calculer-short": {
+    "question": [
+      "16 h 50 + 1 h 30 :",
+      "fin du match ?"
+    ],
+    "calcul": [
+      [
+        "16 h 50 + 1 h 30",
+        "blanc",
+        160
+      ],
+      [
+        "= 17 h 80 ?",
+        "rouge",
+        180
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-duree-temps-decimale-short": {
+    "question": [
+      "1,5 heure",
+      "de console :"
+    ],
+    "calcul": [
+      [
+        "1,5 h",
+        "blanc",
+        190
+      ],
+      [
+        "= 1 h 50 ?",
+        "rouge",
+        180
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-duree-temps-probleme-short": {
+    "question": [
+      "Le car de 15 h 35…",
+      "il est 15 h 40 !"
+    ],
+    "calcul": [
+      [
+        "Je l'attends ?",
+        "blanc",
+        170
+      ],
+      [
+        "Prochain : 16 h 05",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

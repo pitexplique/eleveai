@@ -25062,5 +25062,113 @@
   "short": true,
   "youtube": "yK2REmPLbbw",
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_definition&display=simple"
+ },
+ "6e-fraction-quotient": {
+  "fichier": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient.mp4",
+  "poster": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-miniature.png",
+  "vignette": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-miniature.vignette.webp",
+  "titre": "Une fraction est un quotient : 7/4, c'est 7 ÷ 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=fraction_nombre&microId=fraction_quotient&display=simple"
+ },
+ "6e-fraction-quotient-short": {
+  "fichier": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-short.mp4",
+  "poster": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-short-miniature.png",
+  "vignette": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-short-miniature.vignette.webp",
+  "titre": "3 pizzas pour 4 copains : 4/3 de pizza chacun ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=fraction_nombre&microId=fraction_quotient&display=simple"
+ },
+ "6e-calcul-pose-defi": {
+  "fichier": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi.mp4",
+  "poster": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-miniature.png",
+  "vignette": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-miniature.vignette.webp",
+  "titre": "Défis de calcul posé : choisir l'opération, regarder le reste · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=entier_calcul_pose&microId=entier_calcul_pose_defi&display=simple"
+ },
+ "6e-calcul-pose-defi-short": {
+  "fichier": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-short.mp4",
+  "poster": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-short-miniature.png",
+  "vignette": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-short-miniature.vignette.webp",
+  "titre": "50 joueurs, minibus de 8 places : 6 minibus suffisent ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=entier_calcul_pose&microId=entier_calcul_pose_defi&display=simple"
+ },
+ "6e-aire-longueur-convertir-short": {
+  "fichier": "6e/maths/restes/03-aire-longueur-convertir/eleveai-maths-6e-aire-longueur-convertir-short.mp4",
+  "poster": "6e/maths/restes/03-aire-longueur-convertir/eleveai-maths-6e-aire-longueur-convertir-short-miniature.png",
+  "vignette": "6e/maths/restes/03-aire-longueur-convertir/eleveai-maths-6e-aire-longueur-convertir-short-miniature.vignette.webp",
+  "titre": "2,5 mètres = 25 centimètres ? La cabane minuscule — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_convertir&display=simple"
+ },
+ "6e-duree-temps-calculer": {
+  "fichier": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer.mp4",
+  "poster": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-miniature.png",
+  "vignette": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-miniature.vignette.webp",
+  "titre": "Calculer une durée : l'heure ronde, la retenue de 60 — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_calculer&display=simple"
+ },
+ "6e-duree-temps-calculer-short": {
+  "fichier": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-short.mp4",
+  "poster": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-short-miniature.png",
+  "vignette": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-short-miniature.vignette.webp",
+  "titre": "Match à 16 h 50, il dure 1 h 30 : fin à 17 h 80 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_calculer&display=simple"
+ },
+ "6e-duree-temps-convertir": {
+  "fichier": "6e/maths/duree/02-convertir/eleveai-maths-6e-duree-temps-convertir.mp4",
+  "poster": "6e/maths/duree/02-convertir/eleveai-maths-6e-duree-temps-convertir-miniature.png",
+  "vignette": "6e/maths/duree/02-convertir/eleveai-maths-6e-duree-temps-convertir-miniature.vignette.webp",
+  "titre": "Convertir des durées : heures, minutes, secondes, jours — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_convertir&display=simple"
+ },
+ "6e-duree-temps-decimale-short": {
+  "fichier": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-short.mp4",
+  "poster": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-short-miniature.png",
+  "vignette": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-short-miniature.vignette.webp",
+  "titre": "1,5 heure de console : ça fait 1 h 50 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_decimale&display=simple"
+ },
+ "6e-duree-temps-probleme": {
+  "fichier": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme.mp4",
+  "poster": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-miniature.png",
+  "vignette": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-miniature.vignette.webp",
+  "titre": "Résoudre un problème d'horaires : le tableau du car — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_probleme&display=simple"
+ },
+ "6e-duree-temps-probleme-short": {
+  "fichier": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-short.mp4",
+  "poster": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-short-miniature.png",
+  "vignette": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-short-miniature.vignette.webp",
+  "titre": "Le car de 15 h 35… il est 15 h 40 : je l'attends ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_probleme&display=simple"
+ },
+ "6e-duree-temps-defi": {
+  "fichier": "6e/maths/duree/05-defi/eleveai-maths-6e-duree-temps-defi.mp4",
+  "poster": "6e/maths/duree/05-defi/eleveai-maths-6e-duree-temps-defi-miniature.png",
+  "vignette": "6e/maths/duree/05-defi/eleveai-maths-6e-duree-temps-defi-miniature.vignette.webp",
+  "titre": "Défi sur les horaires : passer minuit, changer de jour — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_defi&display=simple"
  }
 }

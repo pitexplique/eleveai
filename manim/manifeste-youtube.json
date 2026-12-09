@@ -156606,6 +156606,852 @@
         "nature-ecologie"
       ],
       "url": "https://youtube.com/shorts/yK2REmPLbbw"
+    },
+    {
+      "id": "6e-fraction-quotient",
+      "pas_avant": "2028-05-16",
+      "notionId": "fraction_nombre",
+      "microId": "fraction_quotient",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient.mp4",
+      "miniature": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-miniature.png",
+      "titre": "Une fraction est un quotient : 7/4, c'est 7 ÷ 4 · Maths 6e",
+      "accroche": "Malik est charpentier : il construit les charpentes en bois des toits. Il doit couper une poutre de 7 mètres en 4 morceaux égaux. Combien mesure chaque morceau ?\n\nDans cette vidéo :\n• chaque morceau mesure 7 ÷ 4, un quotient qui s'écrit avec une fraction : 7/4 de mètre\n• en haut, 7 : ce qu'on partage ; en bas, 4 : le nombre de morceaux\n• on pose la division : 7 ÷ 4 = 1,75 ; 7/4 et 1,75, c'est le même nombre\n• on vérifie : 4 × 7/4 = 7, les 4 morceaux bout à bout refont la poutre\n• le piège : 3 ÷ 5 n'est pas 5 ÷ 3, et quand la division ne s'arrête pas (1 ÷ 3), on garde la fraction\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Malik coupe un liteau de 9 mètres en 4 morceaux égaux. Écris la longueur d'un morceau avec une fraction, puis avec une virgule.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=fraction_nombre&microId=fraction_quotient&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : les fractions.",
+      "chapitres": [
+        [
+          "00:00",
+          "Malik le charpentier"
+        ],
+        [
+          "00:21",
+          "7 ÷ 4, une fraction"
+        ],
+        [
+          "00:38",
+          "La valeur décimale"
+        ],
+        [
+          "00:54",
+          "On vérifie"
+        ],
+        [
+          "01:10",
+          "Question 1"
+        ],
+        [
+          "01:54",
+          "Le piège"
+        ],
+        [
+          "02:18",
+          "Question 2"
+        ],
+        [
+          "02:59",
+          "À toi de jouer"
+        ],
+        [
+          "03:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction",
+        "quotient",
+        "fraction et division",
+        "partage",
+        "charpentier",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:10",
+          "question": "Malik coupe une planche de 3 mètres en 5 morceaux égaux. Combien mesure chaque morceau ?",
+          "choix": [
+            "5/3 de mètre",
+            "3/8 de mètre",
+            "3/5 de mètre"
+          ],
+          "reponse": 2,
+          "explication": "3 ÷ 5 s'écrit 3/5 : on partage 3 mètres (en haut) en 5 morceaux (en bas). Et 3 ÷ 5 = 0,6 mètre."
+        },
+        {
+          "t": "02:18",
+          "question": "Malik pose 6 lattes identiques bout à bout. Elles mesurent 5 mètres en tout. Combien mesure une latte ?",
+          "choix": [
+            "5/6 de mètre",
+            "6/5 de mètre",
+            "1 mètre"
+          ],
+          "reponse": 0,
+          "explication": "6 lattes font 5 mètres : une latte mesure 5 ÷ 6, soit 5/6 de mètre. Et 6 × 5/6 = 5."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-fraction-quotient-short",
+      "pas_avant": "2028-05-16",
+      "notionId": "fraction_nombre",
+      "microId": "fraction_quotient",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-fraction-quotient",
+      "fichier": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-short.mp4",
+      "miniature": "6e/maths/restes/01-fraction-quotient/eleveai-maths-6e-fraction-quotient-short-miniature.png",
+      "titre": "3 pizzas pour 4 copains : 4/3 de pizza chacun ? — 6e #Shorts",
+      "accroche": "Après le match de foot, Ti Margo partage 3 pizzas entre 4 copains. Il calcule : chacun aura 4/3 de pizza ! Hum… 4/3, c'est plus qu'une pizza entière. Avec 3 pizzas pour 4, personne n'a une pizza entière !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : on partage 5 litres de jus entre 8 joueurs. Quelle fraction de litre pour chacun ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=fraction_nombre&microId=fraction_quotient&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #6e",
+      "tags": [
+        "fraction",
+        "quotient",
+        "partage",
+        "pizza",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Quelle part de pizza a chaque copain ?",
+          "choix": [
+            "4/3 de pizza",
+            "3/4 de pizza",
+            "3/7 de pizza"
+          ],
+          "reponse": 1,
+          "explication": "3 pizzas ÷ 4 : 3/4 de pizza chacun. Ce qu'on partage va en haut. Et 4 × 3/4 = 3 pizzas."
+        }
+      ],
+      "centres": [
+        "sport",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "6e-calcul-pose-defi",
+      "pas_avant": "2028-05-17",
+      "notionId": "entier_calcul_pose",
+      "microId": "entier_calcul_pose_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi.mp4",
+      "miniature": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-miniature.png",
+      "titre": "Défis de calcul posé : choisir l'opération, regarder le reste · Maths 6e",
+      "accroche": "Lison est maçonne : elle monte des murs en parpaings. Pour un garage, il lui faut 1 250 parpaings, et une palette en contient 40. Combien de palettes commander ?\n\nDans cette vidéo :\n• la question choisit l'opération : combien de fois 40 dans 1 250, c'est une division\n• on pose 1 250 ÷ 40 : quotient 31, reste 10 ; 31 palettes, il manque 10 parpaings, donc 32 palettes\n• un calcul en deux étapes : 32 × 85 = 2 720 €, plus 60 € de livraison, 2 780 €\n• le piège : dans une division, le reste compte\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Lison achète 7 sacs de ciment à 12 € et 3 seaux à 9 €. Elle paie avec 150 €. Combien lui rend-on ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=entier_calcul_pose&microId=entier_calcul_pose_defi&display=simple\n\n📐 Une vidéo de la série Maths 6e d'EleveAI : le calcul posé.",
+      "chapitres": [
+        [
+          "00:00",
+          "Lison la maçonne"
+        ],
+        [
+          "00:24",
+          "Quelle opération ?"
+        ],
+        [
+          "00:37",
+          "Le reste compte"
+        ],
+        [
+          "00:52",
+          "Deux étapes"
+        ],
+        [
+          "01:11",
+          "Question 1"
+        ],
+        [
+          "01:56",
+          "Le piège"
+        ],
+        [
+          "02:11",
+          "Question 2"
+        ],
+        [
+          "02:51",
+          "À toi de jouer"
+        ],
+        [
+          "03:30",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul posé",
+        "division posée",
+        "reste",
+        "choisir l'opération",
+        "problème",
+        "maçonne",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:11",
+          "question": "Lison a 845 euros pour acheter du ciment. Elle a déjà dépensé 378 euros. Combien lui reste-t-il ?",
+          "choix": [
+            "1 223 €",
+            "467 €",
+            "533 €"
+          ],
+          "reponse": 1,
+          "explication": "« Combien reste-t-il ? » : c'est une soustraction. On pose 845 − 378 = 467 euros."
+        },
+        {
+          "t": "02:11",
+          "question": "Pour un muret, Lison pose 18 rangées de 36 briques. Combien de briques en tout ?",
+          "choix": [
+            "54 briques",
+            "548 briques",
+            "648 briques"
+          ],
+          "reponse": 2,
+          "explication": "Des rangées identiques : c'est une multiplication. On pose 36 × 18 = 648 briques."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-calcul-pose-defi-short",
+      "pas_avant": "2028-05-17",
+      "notionId": "entier_calcul_pose",
+      "microId": "entier_calcul_pose_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-calcul-pose-defi",
+      "fichier": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-short.mp4",
+      "miniature": "6e/maths/restes/02-calcul-pose-defi/eleveai-maths-6e-calcul-pose-defi-short-miniature.png",
+      "titre": "50 joueurs, minibus de 8 places : 6 minibus suffisent ? — 6e #Shorts",
+      "accroche": "Le club de basket de Ti Margo part au tournoi : 50 joueurs, et un minibus a 8 places. Il calcule : 50 ÷ 8 = 6, reste 2. Il réserve 6 minibus ! Le jour du départ… 6 minibus, 48 places : 2 joueurs restent sur le trottoir !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 75 supporters partent en voiture, 4 places par voiture. Combien de voitures faut-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=entier_calcul_pose&microId=entier_calcul_pose_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #6e",
+      "tags": [
+        "division",
+        "reste",
+        "problème",
+        "minibus",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:24",
+          "question": "Combien de minibus fallait-il réserver ?",
+          "choix": [
+            "7 minibus",
+            "6 minibus",
+            "8 minibus"
+          ],
+          "reponse": 0,
+          "explication": "6 minibus emmènent 48 joueurs. Il en reste 2 : il faut un minibus de plus, 7 minibus."
+        }
+      ],
+      "centres": [
+        "sport",
+        "transports"
+      ]
+    },
+    {
+      "id": "6e-aire-longueur-convertir-short",
+      "pas_avant": "2028-05-18",
+      "notionId": "aire_longueur",
+      "microId": "aire_longueur_convertir",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-aire-longueur-convertir-diagonale",
+      "fichier": "6e/maths/restes/03-aire-longueur-convertir/eleveai-maths-6e-aire-longueur-convertir-short.mp4",
+      "miniature": "6e/maths/restes/03-aire-longueur-convertir/eleveai-maths-6e-aire-longueur-convertir-short-miniature.png",
+      "titre": "2,5 mètres = 25 centimètres ? La cabane minuscule — 6e #Shorts",
+      "accroche": "Ti Margo construit une cabane dans un arbre. Il lui faut une planche de 2,5 mètres. Il convertit : 2,5 mètres, c'est 25 centimètres. Il scie ! Hum… sa planche est grande comme sa main. La cabane est minuscule !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une corde d'escalade mesure 3,2 mètres. Combien de centimètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=aire_longueur&microId=aire_longueur_convertir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #mesures #6e",
+      "tags": [
+        "convertir des longueurs",
+        "mètre",
+        "centimètre",
+        "cabane",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Combien de centimètres dans 2,5 mètres ?",
+          "choix": [
+            "25 centimètres",
+            "2 500 centimètres",
+            "250 centimètres"
+          ],
+          "reponse": 2,
+          "explication": "1 mètre, c'est 100 centimètres. 2,5 × 100 = 250 centimètres."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-calculer",
+      "pas_avant": "2028-05-19",
+      "notionId": "duree_temps",
+      "microId": "duree_calculer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer.mp4",
+      "miniature": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-miniature.png",
+      "titre": "Calculer une durée : l'heure ronde, la retenue de 60 — épisode 1 · Maths 6e",
+      "accroche": "Enzo est pilote de rallye. La course part à 8 h 50, il passe la ligne d'arrivée à 11 h 25. Combien de temps a duré sa course ?\n\nDans cette vidéo :\n• 1re méthode, l'heure ronde : 8 h 50 → 9 h (10 min) → 11 h (2 h) → 11 h 25 (25 min), en tout 2 h 35 min\n• 2e méthode, on pose : heures sous heures, minutes sous minutes\n• 25 − 50, impossible : on casse 1 heure en 60 minutes, 11 h 25 devient 10 h 85\n• le piège : 1 heure, ce n'est pas 100 minutes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une étape part à 16 h 35. Enzo met 2 h 48 min. À quelle heure arrive-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_calculer&display=simple\n\n📐 Épisode 1 de la série Durées et horaires d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pilote de rallye"
+        ],
+        [
+          "00:23",
+          "1re méthode : l'heure ronde"
+        ],
+        [
+          "00:41",
+          "2e méthode : on pose"
+        ],
+        [
+          "00:56",
+          "La retenue de 60"
+        ],
+        [
+          "01:15",
+          "Question 1"
+        ],
+        [
+          "01:57",
+          "Le piège"
+        ],
+        [
+          "02:15",
+          "Question 2"
+        ],
+        [
+          "02:58",
+          "À toi de jouer"
+        ],
+        [
+          "03:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer une durée",
+        "horaire",
+        "heure ronde",
+        "heures et minutes",
+        "retenue de 60",
+        "pilote de rallye",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:15",
+          "question": "Une épreuve spéciale part à 14 h 45. Elle dure 50 min. À quelle heure finit-elle ?",
+          "choix": [
+            "15 h 45",
+            "15 h 35",
+            "14 h 95"
+          ],
+          "reponse": 1,
+          "explication": "45 + 50 = 95 minutes, c'est 1 h 35. 14 h + 1 h 35 = 15 h 35."
+        },
+        {
+          "t": "02:15",
+          "question": "Enzo part à 9 h 35 et arrive à 13 h 10. Combien de temps a-t-il roulé ?",
+          "choix": [
+            "3 h 75 min",
+            "4 h 25 min",
+            "3 h 35 min"
+          ],
+          "reponse": 2,
+          "explication": "On casse 1 heure : 13 h 10 devient 12 h 70. 70 − 35 = 35 minutes, 12 − 9 = 3 heures : 3 h 35 min."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-calculer-short",
+      "pas_avant": "2028-05-19",
+      "notionId": "duree_temps",
+      "microId": "duree_calculer",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-duree-temps-calculer",
+      "fichier": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-short.mp4",
+      "miniature": "6e/maths/duree/01-calculer/eleveai-maths-6e-duree-temps-calculer-short-miniature.png",
+      "titre": "Match à 16 h 50, il dure 1 h 30 : fin à 17 h 80 ? — 6e #Shorts",
+      "accroche": "Le match de foot de Ti Margo commence à 16 h 50 et dure 1 h 30. Il calcule : 16 + 1 = 17, 50 + 30 = 80. Rendez-vous à 17 h 80 ! Son entraîneur rigole : 80 minutes, c'est plus d'une heure !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un film commence à 20 h 45 et dure 1 h 50. À quelle heure finit-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #6e",
+      "tags": [
+        "calculer une durée",
+        "horaire",
+        "retenue de 60",
+        "foot",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "À quelle heure finit mon match ?",
+          "choix": [
+            "18 h 20",
+            "18 h 30",
+            "17 h 20"
+          ],
+          "reponse": 0,
+          "explication": "80 minutes, c'est 1 h 20 : 17 h + 1 h 20 = 18 h 20."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-convertir",
+      "pas_avant": "2028-05-20",
+      "notionId": "duree_temps",
+      "microId": "duree_convertir",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/duree/02-convertir/eleveai-maths-6e-duree-temps-convertir.mp4",
+      "miniature": "6e/maths/duree/02-convertir/eleveai-maths-6e-duree-temps-convertir-miniature.png",
+      "titre": "Convertir des durées : heures, minutes, secondes, jours — épisode 2 · Maths 6e",
+      "accroche": "Maëlle est boulangère. Sa pâte à pain doit reposer 150 minutes : pour régler sa minuterie, elle veut le dire en heures et en minutes.\n\nDans cette vidéo :\n• les durées ne comptent pas par 10 : 1 h = 60 min, 1 min = 60 s, 1 jour = 24 h, 1 semaine = 7 jours\n• des heures vers les minutes, on multiplie par 60 : 3 h 20 min = 180 + 20 = 200 min\n• des minutes vers les heures, on fait des paquets de 60 : 150 min = 2 h 30 min\n• le piège : 150 minutes, ce n'est pas 1 h 50\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la bûche de Noël reste 2 h 45 au frais, puis Maëlle la décore pendant 35 minutes. Combien de minutes en tout ? Et en heures et minutes ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_convertir&display=simple\n\n📐 Épisode 2 de la série Durées et horaires d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "La boulangère"
+        ],
+        [
+          "00:25",
+          "Les unités de durée"
+        ],
+        [
+          "00:40",
+          "Vers les minutes"
+        ],
+        [
+          "00:55",
+          "Vers les heures"
+        ],
+        [
+          "01:12",
+          "Question 1"
+        ],
+        [
+          "01:48",
+          "Le piège"
+        ],
+        [
+          "02:04",
+          "Question 2"
+        ],
+        [
+          "02:38",
+          "À toi de jouer"
+        ],
+        [
+          "03:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "convertir des durées",
+        "heures et minutes",
+        "secondes",
+        "jours",
+        "boulangère",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:12",
+          "question": "Le four de Maëlle chauffe pendant 900 s. Combien de minutes ?",
+          "choix": [
+            "9 min",
+            "15 min",
+            "90 min"
+          ],
+          "reponse": 1,
+          "explication": "Des secondes vers les minutes : des paquets de 60. 900 ÷ 60 = 15 minutes."
+        },
+        {
+          "t": "02:04",
+          "question": "Le levain de Maëlle se garde 72 h au frais. Combien de jours ?",
+          "choix": [
+            "3 jours",
+            "7 jours",
+            "2 jours"
+          ],
+          "reponse": 0,
+          "explication": "1 jour, c'est 24 heures. 72 ÷ 24 = 3 jours."
+        }
+      ],
+      "centres": [
+        "cuisine"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-decimale-short",
+      "pas_avant": "2028-05-21",
+      "notionId": "duree_temps",
+      "microId": "duree_decimale",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-duree-temps-decimale",
+      "fichier": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-short.mp4",
+      "miniature": "6e/maths/duree/03-decimale/eleveai-maths-6e-duree-temps-decimale-short-miniature.png",
+      "titre": "1,5 heure de console : ça fait 1 h 50 ? — 6e #Shorts",
+      "accroche": "Maman a dit à Ti Margo : 1,5 heure de console, pas plus. Il commence à 14 h. 1,5 heure, c'est 1 h 50… donc il arrête à 15 h 50 ! Hmm… Après la virgule, ce ne sont pas des minutes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un film dure 2,25 heures. Combien d'heures et de minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_decimale&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #6e",
+      "tags": [
+        "durée décimale",
+        "heures et minutes",
+        "demi-heure",
+        "console",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:24",
+          "question": "Combien dure 1,5 h ?",
+          "choix": [
+            "1 h 50",
+            "1 h 5",
+            "1 h 30"
+          ],
+          "reponse": 2,
+          "explication": "0,5 heure, c'est la moitié d'une heure : 30 minutes. 1,5 heure = 1 h 30."
+        }
+      ],
+      "centres": [
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-probleme",
+      "pas_avant": "2028-05-22",
+      "notionId": "duree_temps",
+      "microId": "duree_probleme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme.mp4",
+      "miniature": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-miniature.png",
+      "titre": "Résoudre un problème d'horaires : le tableau du car — épisode 4 · Maths 6e",
+      "accroche": "Ismaël est chauffeur du car jaune, à La Réunion. Chaque matin, il conduit les élèves jusqu'au collège ; à chaque arrêt, un tableau donne les horaires de passage.\n\nDans cette vidéo :\n• lire le tableau : chaque ligne est un arrêt, chaque colonne est un car\n• la durée du trajet par l'heure ronde : 6 h 52 → 7 h (8 min) → 7 h 41 (41 min), en tout 49 min\n• Lina arrive à la mairie à 7 h 10 : on prend le premier horaire APRÈS 7 h 10, le car 2 à 7 h 35\n• le piège : un horaire dit QUAND, une durée dit COMBIEN DE TEMPS\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : les cours commencent à 8 h 15, et les élèves doivent arriver au moins 10 minutes avant. Le car 1 arrive à 7 h 41, le car 2 à 8 h 11. Quel car prendre ? Combien de minutes d'avance ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_probleme&display=simple\n\n📐 Épisode 4 de la série Durées et horaires d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chauffeur de car"
+        ],
+        [
+          "00:25",
+          "Lire le tableau"
+        ],
+        [
+          "00:47",
+          "Durée du trajet"
+        ],
+        [
+          "01:05",
+          "Le prochain car"
+        ],
+        [
+          "01:21",
+          "Question 1"
+        ],
+        [
+          "02:01",
+          "Le piège"
+        ],
+        [
+          "02:19",
+          "Question 2"
+        ],
+        [
+          "03:07",
+          "À toi de jouer"
+        ],
+        [
+          "03:58",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème d'horaires",
+        "tableau d'horaires",
+        "calculer une durée",
+        "car",
+        "chauffeur de car",
+        "La Réunion",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:21",
+          "question": "Avec le car 2, combien dure le trajet de la mairie au collège ? Il part à 7 h 35 et arrive à 8 h 11.",
+          "choix": [
+            "36 min",
+            "76 min",
+            "24 min"
+          ],
+          "reponse": 0,
+          "explication": "De 7 h 35 à 8 h : 25 minutes. Puis 11 minutes. En tout : 36 minutes."
+        },
+        {
+          "t": "02:19",
+          "question": "Il est 7 h 12. Zoé est à 14 min à pied de l'arrêt Marché. Le car 1 y passe à 7 h 18. Peut-elle le prendre ?",
+          "choix": [
+            "oui, à 7 h 16",
+            "non, à 7 h 26",
+            "oui, à 7 h 26"
+          ],
+          "reponse": 1,
+          "explication": "7 h 12 + 14 min = 7 h 26 : c'est après 7 h 18, trop tard. Zoé prendra le car 2, à 7 h 48."
+        }
+      ],
+      "centres": [
+        "transports"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-probleme-short",
+      "pas_avant": "2028-05-22",
+      "notionId": "duree_temps",
+      "microId": "duree_probleme",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-duree-temps-probleme",
+      "fichier": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-short.mp4",
+      "miniature": "6e/maths/duree/04-probleme/eleveai-maths-6e-duree-temps-probleme-short-miniature.png",
+      "titre": "Le car de 15 h 35… il est 15 h 40 : je l'attends ? — 6e #Shorts",
+      "accroche": "Ti Margo est à l'arrêt à 15 h 40. Le tableau dit : un car à 15 h 35, puis un à 16 h 05. Le car de 15 h 35 ? Il l'attend ! Il attend… il attend… Mais 15 h 35, c'est AVANT 15 h 40 : il est déjà parti !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : il est 11 h 50. Le prochain car passe à 12 h 15. Combien de temps d'attente ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #6e",
+      "tags": [
+        "horaires",
+        "calculer une durée",
+        "temps d'attente",
+        "car",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:23",
+          "question": "Combien de temps vais-je attendre le prochain car ?",
+          "choix": [
+            "25 min",
+            "65 min",
+            "35 min"
+          ],
+          "reponse": 0,
+          "explication": "De 15 h 40 à 16 h : 20 minutes. Puis 5 minutes. En tout : 25 minutes."
+        }
+      ],
+      "centres": [
+        "transports",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-duree-temps-defi",
+      "pas_avant": "2028-05-23",
+      "notionId": "duree_temps",
+      "microId": "duree_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/duree/05-defi/eleveai-maths-6e-duree-temps-defi.mp4",
+      "miniature": "6e/maths/duree/05-defi/eleveai-maths-6e-duree-temps-defi-miniature.png",
+      "titre": "Défi sur les horaires : passer minuit, changer de jour — épisode 5 · Maths 6e",
+      "accroche": "Océane est organisatrice de festival. Le dernier concert de la grande scène commence à 22 h 40 et dure 2 h 35. À quelle heure les lumières s'éteignent-elles ?\n\nDans cette vidéo :\n• l'heure ronde, puis minuit : 22 h 40 → 23 h (20 min) → minuit (1 h), déjà 1 h 20\n• après minuit, l'heure repart de 0 : il reste 1 h 15, le concert finit à 1 h 15 du matin, le lendemain\n• on vérifie en posant : 22 h 40 + 2 h 35 = 25 h 15… mais une journée n'a que 24 heures\n• le piège : 25 h 15, ça n'existe pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : le festival ouvre à 16 h 45. Il y a 6 concerts de 40 minutes, avec 10 minutes de pause entre deux concerts. À quelle heure finit le dernier concert ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_defi&display=simple\n\n📐 Épisode 5 de la série Durées et horaires d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'organisatrice de festival"
+        ],
+        [
+          "00:30",
+          "Jusqu'à minuit"
+        ],
+        [
+          "00:45",
+          "Après minuit"
+        ],
+        [
+          "00:58",
+          "On vérifie en posant"
+        ],
+        [
+          "01:19",
+          "Question 1"
+        ],
+        [
+          "02:03",
+          "Le piège"
+        ],
+        [
+          "02:17",
+          "Question 2"
+        ],
+        [
+          "03:02",
+          "À toi de jouer"
+        ],
+        [
+          "03:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "horaires",
+        "passer minuit",
+        "calculer une durée",
+        "reculer dans le temps",
+        "festival",
+        "organisatrice de festival",
+        "grandeurs et mesures",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:19",
+          "question": "Le groupe 1 joue de 19 h 30 à 20 h 25. Puis 15 min de pause. Puis le groupe 2 joue 50 min. À quelle heure finit le groupe 2 ?",
+          "choix": [
+            "22 h 30",
+            "21 h 30",
+            "21 h 15"
+          ],
+          "reponse": 1,
+          "explication": "20 h 25 + 15 min de pause = 20 h 40. Plus 50 min : 21 h 30."
+        },
+        {
+          "t": "02:17",
+          "question": "Les techniciens finissent de ranger à 2 h 10 du matin. Ils ont travaillé 3 h 30. À quelle heure ont-ils commencé ?",
+          "choix": [
+            "22 h 40",
+            "23 h 40",
+            "5 h 40"
+          ],
+          "reponse": 0,
+          "explication": "De 2 h 10, on recule jusqu'à minuit : 2 h 10. Il reste 1 h 20 à reculer : minuit − 1 h 20 = 22 h 40, la veille."
+        }
+      ],
+      "centres": [
+        "musique"
+      ]
     }
   ]
 }
