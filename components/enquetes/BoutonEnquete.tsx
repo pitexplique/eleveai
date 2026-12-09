@@ -17,8 +17,12 @@ export default function BoutonEnquete({ slug = "avis-eleveai" }: { slug?: string
 
   return (
     <>
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-3xl border-2 border-amber-200 bg-gradient-to-r from-amber-50 to-emerald-50 p-5 sm:flex-row sm:p-6">
-        <div className="flex items-end gap-3">
+      {/* Toute la carte est cliquable (Ti Margo compris) ; le bouton reste le point d'entrée clavier. */}
+      <div
+        onClick={() => setOuverte(true)}
+        className="group mx-auto flex max-w-3xl cursor-pointer flex-col items-center gap-4 rounded-3xl border-2 border-amber-200 bg-gradient-to-r from-amber-50 to-emerald-50 p-5 transition hover:-translate-y-0.5 hover:shadow-lg sm:flex-row sm:p-6"
+      >
+        <div className="flex items-end gap-3 transition group-hover:scale-[1.02]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/cahier-vacances/ti-margo.png"
@@ -34,7 +38,10 @@ export default function BoutonEnquete({ slug = "avis-eleveai" }: { slug?: string
         <button
           ref={bouton}
           type="button"
-          onClick={() => setOuverte(true)}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOuverte(true);
+          }}
           className="shrink-0 rounded-full bg-emerald-600 px-6 py-3 text-lg font-black text-white shadow-md transition hover:bg-emerald-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300 sm:ml-auto"
         >
           ⭐ Donne ton avis
