@@ -205,10 +205,10 @@ FILMS['construire']=function(outils){
       atelierS5(c,{piles:0,etabli:false,tapis:true}); const enR=T>=r2;
       plat(c,carreS5(220,330,150),{z:zoom(T,q2,.4)});
       if(enR) for(let k=0;k<4;k++){ const t=tTri2+k*.35; if(T>=t) plat(c,triPyr(220,330,150,k),{coul:'#ffd43b',z:zoom(T,t,.4),lueur:T<t+.5?1:0}); }
-      if(enR&&T>=tQuatre2) polyedreS5(c,405,600,pyramideS5(120,130),{ry:-.5,rx:.3,coul:'#ffd43b',lw:5,z:zoom(T,tQuatre2,.4)});
+      if(enR&&T>=tQuatre2) polyedreS5(c,440,600,pyramideS5(120,130),{ry:-.5,rx:.3,coul:'#ffd43b',lw:5,z:zoom(T,tQuatre2,.4)});
       if(!enR&&T>=tPyrQ2) etiquetteME(c,'le carré du fond',220,140,40,{z:zoom(T,tPyrQ2,.45),coul:BLEU});
       if(!enR&&T>=tCombienQ2) rondNombreE(c,'?',440,500,46,{z:zoom(T,tCombienQ2,.5),coul:ORANGE});
-      if(enR&&T>=tQuatre2) etiquetteME(c,'4 triangles',220,630,46,{z:zoom(T,tQuatre2,.45),coul:VERT});
+      if(enR&&T>=tQuatre2) etiquetteME(c,'4 triangles',190,635,44,{z:zoom(T,tQuatre2,.45),coul:VERT});   /* HD 09/12 : la petite pyramide (x = 440) ne touche plus l'étiquette */
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 4 carrés déjà découpés pour une boîte cube ; réponse : encore 2 */
