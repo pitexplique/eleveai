@@ -10,7 +10,7 @@ Modèle : la fin du CE1, `REPRISE-ti-margo-ce1-fin.md` (même chaîne, mêmes ou
 | Lot | Domaine | Micros | Nb | Script | Séries | Dates YouTube |
 |---|---|---|---|---|---|---|
 | 1 | Nombres jusqu'à 10 000 + addition-soustraction | `ce2_entier_*` (7), `ce2_addition_posee`, `ce2_soustraction_posee`, `ce2_add_sous_*` (4) | 13 | `SCRIPTS-ti-margo-ce2-nombres-addition.md` | `margo-na-ce2[-paysage]` | 24/05 → 05/06/2028 (réservé 09/12) |
-| 2 | Multiplication + division + calcul multiplicatif | `ce2_tables_*` (2), `ce2_multiplication_*` (5), `ce2_division_*` (5), `ce2_calcul_doubles_moities`, `ce2_calcul_multiplier_4_8`, `ce2_calcul_multiples_25`, `ce2_calcul_distributivite` | 16 | | | |
+| 2 | Multiplication + division + calcul multiplicatif | `ce2_tables_*` (2), `ce2_multiplication_*` (5), `ce2_division_*` (5), `ce2_calcul_doubles_moities`, `ce2_calcul_multiplier_4_8`, `ce2_calcul_multiples_25`, `ce2_calcul_distributivite` | 16 | `SCRIPTS-ti-margo-ce2-multiplication-division.md` | `margo-md-ce2[-paysage]` | 06/06 → 21/06/2028 (réservé 09/12) |
 | 3 | Fractions + calcul mental additif | `ce2_fraction_*` (10), `ce2_calcul_complements`, `ce2_calcul_decomposer`, `ce2_calcul_ajouter_9_19`, `ce2_calcul_soustraire_9_19`, `ce2_calcul_dizaines_entieres`, `ce2_calcul_fluence`, `ce2_calcul_defi` | 17 | | | |
 | 4 | Durées + données | `ce2_duree_*` (6), `ce2_donnees_*` (8) | 14 | | | |
 | 5 | Droites, angles et figures planes | `ce2_droite_*`, `ce2_angle_*`, `ce2_segments_codage` (6), `ce2_figure_*` (7) | 13 | | | |
@@ -37,3 +37,5 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   aucun trio chiffré rangé, aucun doublon), SOUMISES à Frédéric. YouTube 24/05 → 05/06/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
 - [x] 09/12 : lot 1 « go » de Frédéric. Socle e2370bfa8 (26 JSON, 195 WAV ignorés, instants, séries `margo-na-ce2[-paysage]`, sorties `manim/sorties/margo-na/`,
   dessins communs `films/margo-dessins-ce2-nombres.js` : mcduNA, poseeNA, droiteNA). Outils `ce2-fin/` ; filles A 01-07 et B 08-13 lancées.
+- [ ] 09/12 soir (mère relève) : voix du lot 2 écrites (16 micros, n° 14 à 29, 48 questions : 16 A / 16 B / 16 C, vérifié par script),
+  SOUMISES à Frédéric. YouTube 06/06 → 21/06/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
