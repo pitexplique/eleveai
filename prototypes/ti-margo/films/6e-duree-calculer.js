@@ -48,10 +48,10 @@ FILMS['calculer']=function(outils){
       scBallon(c,90,560,55);
       duHorloge(c,190,250,150,16,50,{z:alAp(T,finTitre,.5)});
       duPose(c,T,XP,YP+20,{taille:70,pas:115,entete:finTitre+.2,lignes:[{h:16,m:50,t:Math.max(finTitre+.3,m0(6))},{s:'+',h:1,m:30,t:m0(11)}],trait:m0(14),
-        res:{h:17,m:80,th:m0(19),tm:m0(23),coul:enReg?DU_FAUX:DU_BLANC,mB:enReg?[m1(12),'20']:null}});
+        res:{h:17,m:80,th:m0(19),tm:m0(23),coul:enReg?DU_FAUX:DU_BLANC,mB:enReg?[m1(12),'20',135]:null}});
       if(T>=m0(24)&&!enReg) etiqCraie(c,'Rendez-vous : 17 h 80 !',540,555,52*alZ(T,m0(24)),DU_DUREE);
-      if(enReg){ if(T>=m1(3)) etiqCraie(c,'80 min > 1 h !',360,540,50*alZ(T,m1(3)),DU_FAUX);
-        if(T>=m1(9)) etiqCraie(c,'80 min = 1 h 20',790,555,48*alZ(T,m1(9)),DU_OK);
+      if(enReg){ if(T>=m1(3)) etiqCraie(c,'80 min > 1 h !',360,615,50*alZ(T,m1(3)),DU_FAUX);
+        if(T>=m1(9)) etiqCraie(c,'80 min = 1 h 20',790,630,48*alZ(T,m1(9)),DU_OK);
         if(T>=m1(16)) ecrire(c,'+ 1',XP-1.5*70,YP+20-82,54*alZ(T,m1(16)),DU_RET); }
       tab.maj(); return; }
     tab.maj();

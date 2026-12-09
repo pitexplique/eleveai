@@ -90,7 +90,7 @@ function duPose(c,T,x,y,o){ const {lignes=[],trait=null,res=null,taille=64,pas=9
   const cell=(s,xd,yy,coul,t,barre,unite,coulU)=>{ if(t!=null&&T<t) return; const z=t!=null?alZ(T,t):1;
     ecrire(c,s,xd,yy,taille*z,coul,'right'); if(unite) ecrire(c,unite,xd+taille*.16,yy+taille*.1,taille*.6*z,coulU||coul,'left');
     if(barre&&T>=barre[0]){ c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width;
-      alBarreTrait(c,T,barre[0],xd-w/2,yy,w+8); if(T>=barre[0]+.3) ecrire(c,barre[1],xd-w/2,yy-taille*.86,taille*.66*alZ(T,barre[0]+.3),DU_RET); } };
+      alBarreTrait(c,T,barre[0],xd-w/2,yy,w+8); if(T>=barre[0]+.3) ecrire(c,barre[1],xd-w/2,yy-taille*.86+(barre[2]||0),taille*.66*alZ(T,barre[0]+.3),DU_RET); } };
   lignes.forEach((L,i)=>{ const yy=yL(i);
     if(L.s&&(L.t==null||T>=L.t)) ecrire(c,L.s,x-wH-taille*.55,yy,taille,DU_BLANC);
     cell(String(L.h),x-wH*.42,yy,DU_BLANC,L.t,L.hB,uniteH,DU_H);

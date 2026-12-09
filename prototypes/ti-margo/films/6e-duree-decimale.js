@@ -42,7 +42,7 @@ FILMS['decimale']=function(outils){
       duHorloge(c,200,230,160,15,50,{z:alAp(T,ouf+.1,.4)});
       if(T>=m3(2)) etiqCraie(c,'15 h 50',200,440,60*alZ(T,m3(2)),DU_FAUX);
       if(T>=m3(5)) duPerso(c,680,640,1.05,{peau:'#c68e5a',cheveux:'#3b2412',coiffure:'long',haut:'#e64980',bas:'#343a40',T,bras:'leve'});
-      if(T>=m3(8)){ sdManette(c,880,330,190); if(T>=m3(12)) etiqCraie(c,'confisquée !',850,460,48*alZ(T,m3(12)),DU_FAUX); }
+      if(T>=m3(8)){ sdManette(c,880,330,190); if(T>=m3(12)) etiqCraie(c,'confisquée !',885,440,40*alZ(T,m3(12)),DU_FAUX); }
       tab.maj(); return; }
     if(T>=finR) { tab.maj(); return; }
     if(T<q){ /* la console, l'horloge à 14 h ; « 1,5 h = 1 h 50 » … puis la moitié du cadran */

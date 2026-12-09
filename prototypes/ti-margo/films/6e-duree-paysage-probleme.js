@@ -115,9 +115,9 @@ FILMS['probleme']=function(outils){
         if(T>=k(26)) ecrire(c,'un car passé ne revient pas !',700,640,50*zz(T,k(26)),DU_FAUX);
         return; }
       if(T>=S.q1){ /* question 1 : car 2, mairie 7 h 35 → collège 8 h 11 ; 25 + 11 = 36 min */
-        const k=i=>K('05-question',i), kr=i=>K('05b-reponse',i), FY=380, J=[45,310,460];
-        duFrise(c,T,{x1:-90,x2:500,y:FY,u:ap(T,S.q1+.2,.5),taille:52,tailleB:50,
-          jalons:[{x:J[0],txt:'7 h 35',t:k(17)},{x:J[1],txt:'8 h',t:kr(7)},{x:J[2],txt:'8 h 11',t:k(23),dy:60}],
+        const k=i=>K('05-question',i), kr=i=>K('05b-reponse',i), FY=380, J=[40,245,430];
+        duFrise(c,T,{x1:-90,x2:500,y:FY,u:ap(T,S.q1+.2,.5),taille:46,tailleB:50,
+          jalons:[{x:J[0],txt:'7 h 35',t:k(17)},{x:J[1],txt:'8 h',t:kr(7)},{x:J[2],txt:'8 h 11',t:k(23)}],
           bonds:T>=S.r1?[{a:J[0],b:J[1],h:90,t:kr(2),tt:kr(9),txt:'+ 25 min'},{a:J[1],b:J[2],h:60,t:kr(11),tt:kr(12),txt:'+ 11',taille:40}]:[]});
         if(T>=k(1)) ecrire(c,'car 2 : mairie → collège',215,130,38*zz(T,k(1)),'#a5d8ff');
         if(T<S.r1){ if(T>=k(5)) etiqCraie(c,'durée ?',210,600,70*zz(T,k(5)),DU_DUREE); return; }

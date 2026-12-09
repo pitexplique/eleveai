@@ -49,8 +49,8 @@ FILMS['decimale']=function(outils){
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : les trois cadrans, le dixième, le piège */
         const k9=i=>K('09-finale',i), t1=S.ap+.1;
-        [[30,'0,5 h = 30 min',k9(5)],[15,'0,25 h = 15 min',k9(10)],[45,'0,75 h = 45 min',k9(16)]].forEach(([m,s,t],i)=>{ const tt=i?t:t1, x=130+i*392;
-          part(c,T,x,220,125,m,tt,[DU_H,DU_OK,DU_BOND][i],0,1); if(T>=t) ecrire(c,s,x,i==1?440:390,42*zz(T,t),DU_BLANC); });
+        [[30,'0,5 h = 30 min',k9(5)],[15,'0,25 h = 15 min',k9(10)],[45,'0,75 h = 45 min',k9(16)]].forEach(([m,s,t],i)=>{ const tt=i?t:t1, x=150+i*370;
+          part(c,T,x,220,125,m,tt,[DU_H,DU_OK,DU_BOND][i],0,1); if(T>=t) ecrire(c,s,x,385,38*zz(T,t),DU_BLANC); });
         if(T>=k9(20)) ecrire(c,'les autres : × 60',528,465,58*zz(T,k9(20)),DU_DUREE);
         if(T>=k9(27)) etiqCraie(c,'0,1 h = 6 min',528,560,62*zz(T,k9(27)),DU_OK);
         if(T>=k9(32)) alTexteBarre(c,T,k9(34),'1,30 h = 1 h 30',528,655,58,DU_BLANC);
