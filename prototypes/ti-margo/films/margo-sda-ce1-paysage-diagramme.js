@@ -97,7 +97,7 @@ FILMS['diagramme']=function(outils){
   const finTitre=tBruno0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
   const SORTES=['pin','chene','hetre'], NOMS=['pin','chêne','hêtre'], VALS=[15,10,20], COULS=['#2b8a3e','#82c91e','#40c057'];
-  const ico=i=>(c,x,y)=>{ arbreSda9PE(c,x-52,y+22,58,SORTES[i]); ecrire(c,NOMS[i],x+16,y,38,'#1864ab'); };
+  const ico=i=>(c,x,y)=>{ arbreSda9PE(c,x-74,y+22,52,SORTES[i]); ecrire(c,NOMS[i],x+22,y,36,'#1864ab'); };   /* HD 09/12 : l'arbre ne touche plus « chêne » */
   /* le diagramme des explications et celui des questions (x < 512) */
   const DE={x0:160,yb:500,pas:90,grad:5,nc:4,vals:VALS,couls:COULS,noms:NOMS,icones:[ico(0),ico(1),ico(2)],lb:130,ecart:56,tn:46,tNom:46};
   const DQ={x0:142,yb:516,pas:88,grad:5,nc:4,vals:VALS,couls:COULS,noms:NOMS,lb:84,ecart:28,tn:40,tNom:34};
