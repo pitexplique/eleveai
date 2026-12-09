@@ -5,15 +5,15 @@
 //   1. en haut, le titre et l'histogramme des votes (on espère voir
 //      apparaître une belle courbe en cloche… bien décalée vers le haut !) ;
 //   2. en bas, le choix de la note (0 à 5 par défaut) et une ligne
-//      facultative de conseil.
+//      facultative de proposition.
 // Ouvert à tous, connectés ou non. Un vote par enquête et par navigateur
 // (localStorage). Les enquêtes vivent dans Supabase : supabase/enquetes.sql.
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import { createClient } from "@/lib/supabase/client";
 
-type Profil = "eleve" | "prof" | "parent";
+type Profil = "eleve" | "prof" | "parent" | "visiteur";
 
 type Enquete = {
   slug: string;
@@ -24,7 +24,7 @@ type Enquete = {
   note_max: number;
   libelle_min: string | null;
   libelle_max: string | null;
-  question_conseil: string | null;
+  question_proposition: string | null;
   ouverte: boolean;
 };
 
@@ -32,7 +32,32 @@ const PROFILS: { id: Profil; label: string }[] = [
   { id: "eleve", label: "🎒 Élève" },
   { id: "prof", label: "🧑‍🏫 Prof" },
   { id: "parent", label: "👨‍👩‍👧 Parent" },
+  { id: "visiteur", label: "👋 Visiteur" },
 ];
+
+// Identifiant ALÉATOIRE du navigateur (un vote par navigateur et par enquête).
+// Il ne dit rien de la personne : le vote reste anonyme.
+function idNavigateur() {
+  const cle = "eleveai-id-navigateur";
+  let id = window.localStorage.getItem(cle);
+  if (!id) {
+    id = crypto.randomUUID();
+    window.localStorage.setItem(cle, id);
+  }
+  return id;
+}
+
+// Page d'où vient le vote : la page en cours (fenêtre ouverte depuis l'accueil),
+// ou la page précédente quand on est arrivé sur /avis ou /enquetes/….
+function pageDuVote() {
+  const ici = window.location.pathname;
+  if (!ici.startsWith("/avis") && !ici.startsWith("/enquetes")) return ici;
+  try {
+    return document.referrer ? new URL(document.referrer).pathname : ici;
+  } catch {
+    return ici;
+  }
+}
 
 // Couleur d'une note : du rouge doux (la plus basse) au vert (la plus haute).
 function couleur(k: number, n: number) {
@@ -49,12 +74,12 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
   const [chargement, setChargement] = useState<"en-cours" | "ok" | "erreur">("en-cours");
   const [note, setNote] = useState<number | null>(null);
   const [profil, setProfil] = useState<Profil | null>(null);
-  const [conseil, setConseil] = useState("");
+  const [proposition, setProposition] = useState("");
   const [hp, setHp] = useState("");
   const [dejaVote, setDejaVote] = useState<number | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [authUserId, setAuthUserId] = useState("");
+  const [connecteEmail, setConnecteEmail] = useState(false);
 
   useEffect(() => {
     fetch(`/api/enquetes/${slug}`)
@@ -70,7 +95,7 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
     if (v !== null && /^-?\d+$/.test(v)) setDejaVote(Number(v));
     createClient()
       .auth.getUser()
-      .then(({ data }) => data.user && setAuthUserId(data.user.id))
+      .then(({ data }) => setConnecteEmail(!!data.user))
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
@@ -78,6 +103,12 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
   useEffect(() => {
     if (eleve) setProfil((p) => p ?? "eleve");
   }, [eleve]);
+
+  // Le clavier entre dans la fenêtre à l'ouverture.
+  const panneau = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    panneau.current?.focus();
+  }, []);
 
   // Échap ferme la fenêtre.
   useEffect(() => {
@@ -98,11 +129,12 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
           hp,
           note,
           profil: profil ?? "",
-          conseil,
-          page: document.referrer ? new URL(document.referrer).pathname : window.location.pathname,
-          auth_user_id: authUserId,
-          code_etablissement: eleve?.code_etablissement ?? "",
-          code_eleve: eleve?.code_eleve ?? "",
+          proposition,
+          page: pageDuVote(),
+          // Anonyme : on dit seulement si la personne est connectée, et sa classe.
+          connecte: !!eleve || connecteEmail,
+          classe: eleve?.classe ?? "",
+          id_navigateur: idNavigateur(),
         }),
       });
       const d = await res.json().catch(() => ({}));
@@ -138,7 +170,9 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
       aria-labelledby="titre-enquete"
     >
       <div
-        className="relative max-h-[95vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-2xl"
+        ref={panneau}
+        tabIndex={-1}
+        className="relative max-h-[95vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white text-slate-900 shadow-2xl outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -279,18 +313,18 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
                   ))}
                 </div>
 
-                {enquete.question_conseil && (
+                {enquete.question_proposition && (
                   <>
-                    <label htmlFor="conseil-enquete" className="mt-4 block text-sm font-semibold text-slate-700">
-                      {enquete.question_conseil}{" "}
+                    <label htmlFor="proposition-enquete" className="mt-4 block text-sm font-semibold text-slate-700">
+                      {enquete.question_proposition}{" "}
                       <span className="font-normal text-slate-400">(facultatif)</span>
                     </label>
                     <input
-                      id="conseil-enquete"
+                      id="proposition-enquete"
                       type="text"
-                      value={conseil}
+                      value={proposition}
                       maxLength={300}
-                      onChange={(e) => setConseil(e.target.value)}
+                      onChange={(e) => setProposition(e.target.value)}
                       placeholder="En une phrase…"
                       className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
                     />
@@ -309,6 +343,7 @@ export default function ModaleEnquete({ slug, onClose }: { slug: string; onClose
                 >
                   {envoi ? "Envoi…" : "Voter"}
                 </button>
+                <p className="mt-2 text-center text-xs text-slate-400">🔒 Ton vote est anonyme.</p>
               </>
             )}
           </section>

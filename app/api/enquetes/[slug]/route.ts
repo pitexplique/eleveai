@@ -1,17 +1,14 @@
 // app/api/enquetes/[slug]/route.ts — enquêtes EleveAI (09/12/2026).
 // GET  : l'enquête (titre, question, échelle) + l'histogramme public.
-// POST : enregistre un vote (+ profil et conseil facultatifs). Ouvert à tous.
+// POST : enregistre un vote ANONYME (+ profil et proposition facultatifs). Ouvert à tous.
 // Tables : supabase/enquetes.sql.
 
 import { NextResponse } from "next/server";
-import { createHash } from "crypto";
 import { createClient } from "@supabase/supabase-js";
 
-const PROFILS = new Set(["eleve", "prof", "parent"]);
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PROFILS = new Set(["eleve", "prof", "parent", "visiteur"]);
+const ID_NAV_RE = /^[0-9a-f-]{16,40}$/i;
 const SLUG_RE = /^[a-z0-9-]{1,60}$/;
-// Une classe entière vote souvent derrière la même adresse IP : plafond large.
-const MAX_PAR_IP_24H = 80;
 
 type Enquete = {
   slug: string;
@@ -22,7 +19,7 @@ type Enquete = {
   note_max: number;
   libelle_min: string | null;
   libelle_max: string | null;
-  question_conseil: string | null;
+  question_proposition: string | null;
   ouverte: boolean;
 };
 
@@ -44,7 +41,7 @@ function erreur(message: string, status = 400) {
 async function lireEnquete(supabase: ReturnType<typeof serviceClient>, slug: string) {
   const { data } = await supabase
     .from("enquetes")
-    .select("slug, titre, accroche, question, note_min, note_max, libelle_min, libelle_max, question_conseil, ouverte")
+    .select("slug, titre, accroche, question, note_min, note_max, libelle_min, libelle_max, question_proposition, ouverte")
     .eq("slug", slug)
     .maybeSingle();
   return (data as Enquete | null) ?? null;
@@ -89,48 +86,31 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
     const note = Number(body.note);
     const profil = asString(body.profil);
-    const conseil = enquete.question_conseil ? asString(body.conseil).slice(0, 300) : "";
+    const proposition = enquete.question_proposition ? asString(body.proposition).slice(0, 300) : "";
     const page = asString(body.page).slice(0, 200);
-    const authUserId = asString(body.auth_user_id);
+    const connecte = body.connecte === true;
+    const classe = connecte ? asString(body.classe).slice(0, 20) : "";
+    const idNavigateur = asString(body.id_navigateur);
 
     if (!(Number.isInteger(note) && note >= enquete.note_min && note <= enquete.note_max)) {
       return erreur(`Choisis une note de ${enquete.note_min} à ${enquete.note_max}.`);
     }
     if (profil && !PROFILS.has(profil)) return erreur("Profil invalide");
-    if (authUserId && !UUID_RE.test(authUserId)) return erreur("Identifiant invalide");
+    if (!ID_NAV_RE.test(idNavigateur)) return erreur("Vote invalide");
 
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "";
-    const ipHash = ip
-      ? createHash("sha256").update(`enquete:${ip}`).digest("hex").slice(0, 32)
-      : null;
-
-    if (ipHash) {
-      const depuis = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const { count } = await supabase
-        .from("enquetes_reponses")
-        .select("id", { count: "exact", head: true })
-        .eq("enquete", slug)
-        .eq("ip_hash", ipHash)
-        .gte("created_at", depuis);
-      if ((count ?? 0) >= MAX_PAR_IP_24H) {
-        return erreur("Beaucoup de votes depuis ce réseau aujourd'hui. Réessaie demain.", 429);
-      }
-    }
-
+    // Réponse ANONYME : ni nom, ni e-mail, ni code élève, ni adresse IP.
     const { error } = await supabase.from("enquetes_reponses").insert({
       enquete: slug,
       note,
       profil: profil || null,
-      conseil: conseil || null,
+      connecte,
+      classe: classe || null,
+      proposition: proposition || null,
       page: page || null,
-      ip_hash: ipHash,
-      auth_user_id: authUserId || null,
-      code_etablissement: asString(body.code_etablissement).slice(0, 50) || null,
-      code_eleve: asString(body.code_eleve).slice(0, 50) || null,
+      id_navigateur: idNavigateur,
     });
+    // Un vote par navigateur (index unique enquete + id_navigateur).
+    if (error?.code === "23505") return erreur("Tu as déjà voté. Merci !", 409);
     if (error) throw error;
 
     return NextResponse.json({ ok: true });

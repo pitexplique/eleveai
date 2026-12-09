@@ -1,6 +1,6 @@
 // app/api/admin/enquetes/route.ts — admin seulement.
 // GET              -> liste des enquêtes
-// GET ?slug=xxx    -> les réponses d'une enquête (note, profil, conseil, page, date)
+// GET ?slug=xxx    -> les réponses d'une enquête (note, profil, connecté, classe, proposition, page, date)
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
@@ -20,15 +20,15 @@ export async function GET(req: Request) {
   if (!slug) {
     const { data, error } = await supabase
       .from("enquetes")
-      .select("slug, titre, question, note_min, note_max, ouverte, created_at")
-      .order("created_at", { ascending: false });
+      .select("numero, slug, titre, question, note_min, note_max, ouverte, created_at")
+      .order("numero", { ascending: false });
     if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
     return NextResponse.json({ ok: true, enquetes: data ?? [] });
   }
 
   const { data, error } = await supabase
     .from("enquetes_reponses")
-    .select("id, note, profil, conseil, page, created_at")
+    .select("id, note, profil, connecte, classe, proposition, page, created_at")
     .eq("enquete", slug)
     .order("created_at", { ascending: false })
     .limit(1000);

@@ -3,23 +3,25 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-type Enquete = { slug: string; titre: string; note_min: number; note_max: number; ouverte: boolean };
+type Enquete = { numero: number; slug: string; titre: string; note_min: number; note_max: number; ouverte: boolean };
 type Reponse = {
   id: string;
   note: number;
-  profil: "eleve" | "prof" | "parent" | null;
-  conseil: string | null;
+  profil: "eleve" | "prof" | "parent" | "visiteur" | null;
+  connecte: boolean;
+  classe: string | null;
+  proposition: string | null;
   page: string | null;
   created_at: string;
 };
 
-const PROFIL: Record<string, string> = { eleve: "🎒 Élève", prof: "🧑‍🏫 Prof", parent: "👨‍👩‍👧 Parent" };
+const PROFIL: Record<string, string> = { eleve: "🎒 Élève", prof: "🧑‍🏫 Prof", parent: "👨‍👩‍👧 Parent", visiteur: "👋 Visiteur" };
 
 export default function AdminEnquetesClient() {
   const [enquetes, setEnquetes] = useState<Enquete[] | null>(null);
   const [slug, setSlug] = useState<string | null>(null);
   const [reponses, setReponses] = useState<Reponse[] | null>(null);
-  const [seulementConseils, setSeulementConseils] = useState(false);
+  const [seulementPropositions, setSeulementPropositions] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function AdminEnquetesClient() {
   }, [slug]);
 
   const enquete = enquetes?.find((e) => e.slug === slug) ?? null;
-  const liste = (reponses ?? []).filter((r) => !seulementConseils || r.conseil);
+  const liste = (reponses ?? []).filter((r) => !seulementPropositions || r.proposition);
   const total = reponses?.length ?? 0;
   const moyenne = total
     ? (reponses!.reduce((s, r) => s + r.note, 0) / total).toFixed(2).replace(".", ",")
@@ -69,7 +71,7 @@ export default function AdminEnquetesClient() {
                 slug === e.slug ? "bg-emerald-600 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200"
               }`}
             >
-              {e.titre} {e.ouverte ? "" : "(fermée)"}
+              n° {e.numero} · {e.titre} {e.ouverte ? "" : "(fermée)"}
             </button>
           ))}
         </div>
@@ -82,8 +84,8 @@ export default function AdminEnquetesClient() {
             </span>
             <span>{total} vote{total > 1 ? "s" : ""} · moyenne <b>{moyenne}</b> / {enquete.note_max}</span>
             <label className="ml-auto flex items-center gap-2">
-              <input type="checkbox" checked={seulementConseils} onChange={(e) => setSeulementConseils(e.target.checked)} />
-              seulement les conseils
+              <input type="checkbox" checked={seulementPropositions} onChange={(e) => setSeulementPropositions(e.target.checked)} />
+              seulement les propositions d&apos;amélioration
             </label>
           </div>
         )}
@@ -96,12 +98,15 @@ export default function AdminEnquetesClient() {
               <div className="flex flex-wrap items-center gap-3 text-sm">
                 <span className="rounded-lg bg-slate-900 px-2 py-0.5 font-black text-white">{r.note}</span>
                 <span>{r.profil ? PROFIL[r.profil] : "—"}</span>
+                <span className="text-xs text-slate-500">
+                  {r.connecte ? `connecté${r.classe ? ` · ${r.classe}` : ""}` : "non connecté"}
+                </span>
                 {r.page && <span className="text-xs text-slate-400">depuis {r.page}</span>}
                 <span className="ml-auto text-xs text-slate-400">
                   {new Date(r.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
                 </span>
               </div>
-              {r.conseil && <p className="mt-2 leading-7">{r.conseil}</p>}
+              {r.proposition && <p className="mt-2 leading-7">{r.proposition}</p>}
             </li>
           ))}
         </ul>

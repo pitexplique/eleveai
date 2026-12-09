@@ -20,6 +20,7 @@ import BandeauNoel from "@/components/accueil/BandeauNoel";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces from "@/components/accueil/TuilesAcces";
 import Temoignages from "@/components/accueil/Temoignages";
+import BoutonEnquete from "@/components/enquetes/BoutonEnquete";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -153,6 +154,12 @@ export default function AccueilCeo() {
         {/* 4 bis. ILS EN PARLENT (03/12) : seulement de vrais témoignages, anonymisés (lib/temoignages.ts). */}
         <section className="mt-14" aria-label="Témoignages">
           <Temoignages />
+        </section>
+
+        {/* 4 ter. ENQUÊTE DE SATISFACTION (09/12, Frédéric) : « Tu penses quoi d'EleveAI ? »
+            dit Ti Margo → fenêtre avec l'histogramme des votes 0 à 5 (supabase/enquetes.sql). */}
+        <section className="mt-14" aria-label="Enquête de satisfaction">
+          <BoutonEnquete />
         </section>
 
         {/* 5. QUI EST DERRIÈRE — une ligne, sans promesse qu'on ne tient pas. */}
