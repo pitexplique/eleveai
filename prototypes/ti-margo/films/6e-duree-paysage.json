@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "6e-duree-temps-{ep}",
+  "sons": "public/sons/6e-duree-temps-{ep}",
+  "sortie": "manim/sorties/6e/maths/duree/{num}-{ep}",
+  "nom": "eleveai-maths-6e-duree-temps-{ep}",
+  "episodes": { "calculer": "01", "convertir": "02", "decimale": "03", "probleme": "04", "defi": "05" }
+}
