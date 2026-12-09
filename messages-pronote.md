@@ -104,7 +104,7 @@ Vous utilisez EleveAI en classe et à la maison : le coach, les vidéos de Ti Ma
 (ou cliquez sur Ti Margo, en bas de la page d'accueil : « Tu penses quoi d'EleveAI ? »)
 
 - Donnez une note de **0 à 5**.
-- Si vous voulez, écrivez **une chose à améliorer**.
+- Vous pouvez aussi donner **des pistes d'amélioration** : ce qui vous manque, ce que vous changeriez.
 
 🔒 **C'est anonyme** : je ne saurai pas qui a voté quoi. Soyez honnêtes !
 Ça prend **30 secondes**, et vous verrez tout de suite les votes de tout le monde.
