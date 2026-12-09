@@ -6282,5 +6282,435 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sda-ce1-solides-short": {
+    "question": [
+      "Ma boîte de balles",
+      "de tennis toute neuve :"
+    ],
+    "accroche": "QUELLE FORME ?",
+    "calcul": [
+      [
+        "un cylindre ?",
+        "jaune",
+        85
+      ],
+      [
+        "un pavé ?",
+        "jaune",
+        85
+      ],
+      [
+        "une pyramide ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-nommer-short": {
+    "question": [
+      "Le marchand de glaces",
+      "me donne un cornet :"
+    ],
+    "accroche": "QUEL SOLIDE ?",
+    "calcul": [
+      [
+        "une pyramide ?",
+        "jaune",
+        85
+      ],
+      [
+        "un cône ?",
+        "jaune",
+        85
+      ],
+      [
+        "un cylindre ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-faces-short": {
+    "question": [
+      "Mon paquet",
+      "de céréales :"
+    ],
+    "accroche": "COMBIEN DE FACES ?",
+    "calcul": [
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-sommets-aretes-short": {
+    "question": [
+      "Ma tente de camping :",
+      "une pyramide"
+    ],
+    "accroche": "COMBIEN DE SOMMETS ?",
+    "calcul": [
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-construire-short": {
+    "question": [
+      "Mon cube en pailles :",
+      "une paille par arête"
+    ],
+    "accroche": "COMBIEN DE PAILLES ?",
+    "calcul": [
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-solide-defi-short": {
+    "question": [
+      "6 faces rectangles,",
+      "et je ne roule pas :"
+    ],
+    "accroche": "QUI SUIS-JE ?",
+    "calcul": [
+      [
+        "le cylindre ?",
+        "jaune",
+        85
+      ],
+      [
+        "la pyramide ?",
+        "jaune",
+        85
+      ],
+      [
+        "le pavé ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-tableau-short": {
+    "question": [
+      "Mes buts du match :",
+      "Léa 3, Tom 5, Sami 2"
+    ],
+    "accroche": "QUI EN A LE PLUS ?",
+    "calcul": [
+      [
+        "Tom ?",
+        "jaune",
+        110
+      ],
+      [
+        "Léa ?",
+        "jaune",
+        110
+      ],
+      [
+        "Sami ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-double-entree-short": {
+    "question": [
+      "Mes escargots",
+      "et mes limaces :"
+    ],
+    "accroche": "COMBIEN LE SOIR ?",
+    "calcul": [
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "margo": [
+      190,
+      1010,
+      700
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-diagramme-short": {
+    "question": [
+      "Mes papillons :",
+      "un carreau vaut 2"
+    ],
+    "accroche": "COMBIEN MERCREDI ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-interpreter-short": {
+    "question": [
+      "Nos coquillages :",
+      "Nina 6, Ti Margo 9, Léo 6"
+    ],
+    "accroche": "QUI EN A AUTANT ?",
+    "calcul": [
+      [
+        "Ti Margo ?",
+        "jaune",
+        110
+      ],
+      [
+        "Léo ?",
+        "jaune",
+        110
+      ],
+      [
+        "personne ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-completer-short": {
+    "question": [
+      "10 tours en 2 jours,",
+      "lundi 6 tours :"
+    ],
+    "accroche": "COMBIEN MARDI ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-produire-short": {
+    "question": [
+      "Les bâtons du judo :",
+      "IIII"
+    ],
+    "accroche": "JUSQU'OÙ VA LA BARRE ?",
+    "calcul": [
+      [
+        "à 2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "à 5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "à 4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-donnees-defi-short": {
+    "question": [
+      "Mes pommes de pin :",
+      "Lili et Noé ensemble"
+    ],
+    "accroche": "AUTANT QUE MOI ?",
+    "calcul": [
+      [
+        "non, moins ?",
+        "jaune",
+        85
+      ],
+      [
+        "oui, autant ?",
+        "jaune",
+        85
+      ],
+      [
+        "non, plus ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-programme-short": {
+    "question": [
+      "Mon robot ramasse",
+      "les balles de tennis :"
+    ],
+    "accroche": "QUELLE BALLE ?",
+    "calcul": [
+      [
+        "Balle A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Balle B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Balle C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-coder-short": {
+    "question": [
+      "Ma fourmi",
+      "veut le sucre !"
+    ],
+    "accroche": "QUEL PROGRAMME ?",
+    "calcul": [
+      [
+        "1, droite, 2 ?",
+        "jaune",
+        85
+      ],
+      [
+        "2, gauche, 1 ?",
+        "jaune",
+        85
+      ],
+      [
+        "1, gauche, 2 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-repetition-short": {
+    "question": [
+      "Répète 3 fois :",
+      "saute de 2 cailloux"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sda-ce1-algo-defi-short": {
+    "question": [
+      "Mon robot veut",
+      "le coquillage :"
+    ],
+    "accroche": "QUEL PROGRAMME ?",
+    "calcul": [
+      [
+        "Répète 3 fois : 1 ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 case, 1 case ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 cases, 1 case ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

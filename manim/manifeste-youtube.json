@@ -157452,6 +157452,1816 @@
       "centres": [
         "musique"
       ]
+    },
+    {
+      "id": "margo-sda-ce1-solides",
+      "pas_avant": "2028-04-29",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_reconnaitre",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-paysage-miniature.png",
+      "titre": "L'atelier du tourneur sur bois : reconnaître les solides — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Bastien est tourneur sur bois : il façonne des objets en bois. Aujourd'hui, il range ses solides sur l'étagère.\n\nDans cette vidéo :\n• le cube, le pavé et la pyramide n'ont que des faces plates\n• la boule, le cylindre et le cône ont des parties rondes\n• et la boule n'a aucune face plate\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_reconnaitre&display=simple\n\n🦎 Épisode 1 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'atelier du tourneur sur bois"
+        ],
+        [
+          "00:11",
+          "Les 6 solides"
+        ],
+        [
+          "00:21",
+          "Faces plates ou faces rondes"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reconnaître les solides",
+        "cube, boule, cylindre",
+        "tourneur sur bois",
+        "toupie",
+        "balles de tennis",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Bastien a tourné un rouleau à pâtisserie. Quel solide est-ce ?",
+          "choix": [
+            "une boule",
+            "un cône",
+            "un cylindre"
+          ],
+          "reponse": 2,
+          "explication": "Il a 2 disques plats, un à chaque bout, et il roule tout droit : c'est un cylindre."
+        },
+        {
+          "t": "01:13",
+          "question": "Lequel n'a aucune face plate ?",
+          "choix": [
+            "le cylindre",
+            "la boule",
+            "le cône"
+          ],
+          "reponse": 1,
+          "explication": "La boule est ronde partout : elle n'a aucune face plate. Le cylindre et le cône ont un disque plat."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-solides-short",
+      "pas_avant": "2028-04-29",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-solides",
+      "fichier": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-short-miniature.png",
+      "titre": "La boîte de balles de tennis : reconnaître les solides — CE1 #Shorts",
+      "accroche": "Je vais jouer au tennis. J'ouvre ma boîte de balles toute neuve.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cite un objet en forme de cylindre, dans ta cuisine. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "reconnaître les solides",
+        "cube, boule, cylindre",
+        "tourneur sur bois",
+        "toupie",
+        "balles de tennis",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je vais jouer au tennis. J'ouvre ma boîte de balles toute neuve. Quelle forme a la boîte des balles ?",
+          "choix": [
+            "un cylindre",
+            "un pavé",
+            "une pyramide"
+          ],
+          "reponse": 0,
+          "explication": "2 disques plats aux bouts, et elle roule tout droit : un cylindre. Et les balles ? Des boules !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-nommer",
+      "pas_avant": "2028-04-30",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_nommer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-paysage-miniature.png",
+      "titre": "Les bougies de Lina : nommer les solides — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Lina fabrique des bougies. Elle coule la cire dans des moules de toutes les formes.\n\nDans cette vidéo :\n• le cube a des faces carrées, toutes pareilles\n• le pavé a des faces rectangles\n• la pyramide a une pointe et des triangles\n• le cône a une pointe et un fond rond\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_nommer&display=simple\n\n🦎 Épisode 2 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bougies de Lina"
+        ],
+        [
+          "00:20",
+          "La pyramide et le cône"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nommer les solides",
+        "pyramide et cône",
+        "fabricante de bougies",
+        "bougies",
+        "cornet de glace",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Lina démoule une bougie avec une pointe et 4 faces en triangle. Quel est son nom ?",
+          "choix": [
+            "une pyramide",
+            "un cône",
+            "un cube"
+          ],
+          "reponse": 0,
+          "explication": "Une pointe et des faces en triangle : c'est une pyramide."
+        },
+        {
+          "t": "01:13",
+          "question": "Devinette de Lina : toutes mes faces sont des carrés pareils. Qui suis-je ?",
+          "choix": [
+            "une pyramide",
+            "une boule",
+            "un cube"
+          ],
+          "reponse": 2,
+          "explication": "Des faces carrées, toutes pareilles, comme un dé : c'est un cube."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-nommer-short",
+      "pas_avant": "2028-04-30",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_nommer",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-nommer",
+      "fichier": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-short-miniature.png",
+      "titre": "Le cornet de glace : nommer les solides — CE1 #Shorts",
+      "accroche": "Il fait chaud. Le marchand de glaces me donne un cornet !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un dé à jouer, c'est quel solide ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_nommer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "nommer les solides",
+        "pyramide et cône",
+        "fabricante de bougies",
+        "bougies",
+        "cornet de glace",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Il fait chaud. Le marchand de glaces me donne un cornet ! Le cornet a la forme de quel solide ?",
+          "choix": [
+            "une pyramide",
+            "un cône",
+            "un cylindre"
+          ],
+          "reponse": 1,
+          "explication": "Une pointe, et un bord tout rond : c'est un cône. Miam !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-faces",
+      "pas_avant": "2028-05-01",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_faces",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-paysage-miniature.png",
+      "titre": "Les briques de Rose : les faces d'un solide — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Rose est briquetière : elle moule des briques en terre, puis elle les cuit au four.\n\nDans cette vidéo :\n• une face, c'est une partie plate\n• je compte aussi les faces cachées\n• le cube a 6 faces carrées\n• le pavé a 6 faces rectangles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_faces&display=simple\n\n🦎 Épisode 3 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les briques de Rose"
+        ],
+        [
+          "00:13",
+          "Je compte aussi les faces cachées"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "les faces",
+        "faces cachées",
+        "briquetière",
+        "briques",
+        "paquet de céréales",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Sur le dessin, on voit 3 faces de la brique. Combien de faces a la brique en tout ?",
+          "choix": [
+            "3",
+            "6",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "On en voit 3, mais 3 autres sont cachées derrière. 3 + 3 : 6 faces."
+        },
+        {
+          "t": "01:09",
+          "question": "Rose moule un pot en forme de cube. De quelle forme sont ses faces ?",
+          "choix": [
+            "des carrés",
+            "des triangles",
+            "des disques"
+          ],
+          "reponse": 0,
+          "explication": "Les 6 faces d'un cube sont des carrés, tous pareils."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-faces-short",
+      "pas_avant": "2028-05-01",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_faces",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-faces",
+      "fichier": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-short-miniature.png",
+      "titre": "Le paquet de céréales : les faces d'un solide — CE1 #Shorts",
+      "accroche": "Avant le sport, je prends mes céréales. Regarde mon paquet.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : de quelle forme sont les faces d'une boîte de mouchoirs ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_faces&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "les faces",
+        "faces cachées",
+        "briquetière",
+        "briques",
+        "paquet de céréales",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Avant le sport, je prends mes céréales. Regarde mon paquet. Combien de faces a mon paquet de céréales ?",
+          "choix": [
+            "5",
+            "4",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "Devant, derrière, dessus, dessous, et les 2 côtés : 6 faces. Le dessous compte aussi !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-sommets-aretes",
+      "pas_avant": "2028-05-02",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_sommets_aretes",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage-miniature.png",
+      "titre": "La lanterne de la ferronnière : sommets et arêtes — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Jeanne est ferronnière : elle soude des barres de fer. Aujourd'hui, elle fabrique une lanterne en forme de cube.\n\nDans cette vidéo :\n• une arête est un bord droit\n• un sommet est un coin\n• le cube a 6 faces, 8 sommets, et 12 arêtes : 3 nombres différents\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple\n\n🦎 Épisode 4 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La lanterne de la ferronnière"
+        ],
+        [
+          "00:10",
+          "Une arête : un bord droit"
+        ],
+        [
+          "00:23",
+          "Je compte les arêtes"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sommets et arêtes",
+        "arête",
+        "ferronnière",
+        "lanterne",
+        "tente de camping",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Combien de barres faut-il à Jeanne pour une lanterne en forme de cube ?",
+          "choix": [
+            "8",
+            "6",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "Une barre par arête : 12. 8, c'est le nombre de sommets. 6, c'est le nombre de faces."
+        },
+        {
+          "t": "01:10",
+          "question": "La lanterne cube est finie. Jeanne fait une soudure à chaque sommet. Combien de soudures ?",
+          "choix": [
+            "8",
+            "12",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "4 sommets en haut, 4 en bas : 8 soudures."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-sommets-aretes-short",
+      "pas_avant": "2028-05-02",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_sommets_aretes",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-sommets-aretes",
+      "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short-miniature.png",
+      "titre": "La tente du camping : sommets et arêtes — CE1 #Shorts",
+      "accroche": "Au camping, ma tente a la forme d'une pyramide.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'arêtes a une boîte à chaussures ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "sommets et arêtes",
+        "arête",
+        "ferronnière",
+        "lanterne",
+        "tente de camping",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Au camping, ma tente a la forme d'une pyramide. Combien de sommets a ma tente ?",
+          "choix": [
+            "6",
+            "5",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "4 coins au sol, et la pointe en haut : 5 sommets."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-construire",
+      "pas_avant": "2028-05-03",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_construire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage-miniature.png",
+      "titre": "Les boîtes du cartonnier : construire un solide — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Malik est cartonnier : il fabrique des boîtes en carton, en assemblant des morceaux.\n\nDans cette vidéo :\n• pour un cube, 6 carrés\n• pour un pavé, 6 rectangles\n• pour une pyramide, un carré et 4 triangles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_construire&display=simple\n\n🦎 Épisode 5 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boîtes du cartonnier"
+        ],
+        [
+          "00:14",
+          "Le pavé : 6 rectangles"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "construire un solide",
+        "assembler des faces",
+        "cartonnier",
+        "boîtes en carton",
+        "pailles",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Malik a déjà découpé 4 carrés pour une boîte cube. Combien de carrés doit-il encore découper ?",
+          "choix": [
+            "4",
+            "2",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "Un cube a 6 faces. Il en a 4 : 4 + 2, 6. Encore 2 carrés !"
+        },
+        {
+          "t": "01:08",
+          "question": "Pour sa boîte pyramide, Malik a déjà découpé le carré du fond. Combien de triangles doit-il découper ?",
+          "choix": [
+            "3",
+            "5",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Un triangle sur chaque côté du carré : 4 triangles."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-construire-short",
+      "pas_avant": "2028-05-03",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_construire",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-construire",
+      "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short-miniature.png",
+      "titre": "Le cube en pailles : construire un solide — CE1 #Shorts",
+      "accroche": "Je construis un cube avec des pailles et des boules de pâte. Une paille pour chaque arête.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une boule de pâte à chaque sommet. Combien de boules faut-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "construire un solide",
+        "assembler des faces",
+        "cartonnier",
+        "boîtes en carton",
+        "pailles",
+        "solides",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je construis un cube avec des pailles et des boules de pâte. Une paille pour chaque arête. Combien de pailles me faut-il ?",
+          "choix": [
+            "12",
+            "6",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "4 en bas, 4 en haut, 4 qui montent : 12 pailles, une par arête."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-solide-defi-short",
+      "pas_avant": "2028-05-04",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_defi",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-solide-defi",
+      "fichier": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-short-miniature.png",
+      "titre": "La devinette du gymnase : le défi des solides — CE1 #Shorts",
+      "accroche": "Devinette du gymnase : j'ai 6 faces rectangles, et je ne roule pas.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un cube et une pyramide. Combien de sommets en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #ce1",
+      "tags": [
+        "défi",
+        "devinette",
+        "solides",
+        "moniteur de gym",
+        "blocs de mousse",
+        "gymnase",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Devinette du gymnase : j'ai 6 faces rectangles, et je ne roule pas. Qui suis-je ?",
+          "choix": [
+            "le cylindre",
+            "la pyramide",
+            "le pavé"
+          ],
+          "reponse": 2,
+          "explication": "Le cylindre roule. La pyramide a des triangles. 6 faces rectangles : c'est le pavé !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-tableau",
+      "pas_avant": "2028-05-05",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_lire_tableau",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage-miniature.png",
+      "titre": "Les oiseaux de la garde du parc : lire un tableau — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Inès est garde dans un parc naturel. Ce matin, elle a compté les oiseaux, et elle a tout noté dans un tableau.\n\nDans cette vidéo :\n• je cherche la ligne, puis je lis le nombre\n• le plus, c'est le plus grand nombre\n• le moins, c'est le plus petit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple\n\n🦎 Épisode 7 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les oiseaux de la garde du parc"
+        ],
+        [
+          "00:11",
+          "Les colonnes du tableau"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire un tableau",
+        "tableau",
+        "garde du parc",
+        "oiseaux",
+        "match de foot",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Le tableau d'Inès : merle 7, mésange 12, pigeon 9. Combien de pigeons Inès a-t-elle vus ?",
+          "choix": [
+            "7",
+            "12",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "Je cherche la ligne des pigeons, puis je lis : 9."
+        },
+        {
+          "t": "01:04",
+          "question": "Le tableau d'Inès : merle 7, mésange 12, pigeon 9. Quel oiseau Inès a-t-elle vu le moins ?",
+          "choix": [
+            "la mésange",
+            "le merle",
+            "le pigeon"
+          ],
+          "reponse": 1,
+          "explication": "7, 9, 12 : 7 est le plus petit. Le merle !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-tableau-short",
+      "pas_avant": "2028-05-05",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_lire_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-tableau",
+      "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short-miniature.png",
+      "titre": "Les buts du match : lire un tableau — CE1 #Shorts",
+      "accroche": "Après le match de foot, j'ai noté les buts de chaque joueur dans un tableau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de buts en tout pour l'équipe ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "lire un tableau",
+        "tableau",
+        "garde du parc",
+        "oiseaux",
+        "match de foot",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Après le match de foot, j'ai noté les buts de chaque joueur dans un tableau. Mon tableau des buts : Léa 3, Tom 5, Sami 2. Qui a marqué le plus de buts ?",
+          "choix": [
+            "Tom",
+            "Léa",
+            "Sami"
+          ],
+          "reponse": 0,
+          "explication": "3, 5, 2 : 5 est le plus grand. C'est Tom !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-double-entree",
+      "pas_avant": "2028-05-06",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_double_entree",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage-miniature.png",
+      "titre": "Les médailles de la maître-nageuse : le tableau à double entrée — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Chloé est maître-nageuse. Après la course de son club, elle range les médailles dans un tableau.\n\nDans cette vidéo :\n• je suis la ligne, puis je descends la colonne\n• la réponse est là où elles se croisent\n• et pour toute une ligne, j'additionne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple\n\n🦎 Épisode 8 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les médailles de la maître-nageuse"
+        ],
+        [
+          "00:17",
+          "Je suis la ligne, je descends la colonne"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tableau à double entrée",
+        "ligne et colonne",
+        "maître-nageuse",
+        "médailles",
+        "escargots",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Le tableau de Chloé : filles : or 4, argent 6 ; garçons : or 5, argent 3. Combien de médailles d'argent pour les garçons ?",
+          "choix": [
+            "6",
+            "3",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "La ligne des garçons, la colonne de l'argent : elles se croisent sur 3."
+        },
+        {
+          "t": "01:05",
+          "question": "Le tableau de Chloé : filles : or 4, argent 6 ; garçons : or 5, argent 3. Combien de médailles en tout pour les filles ?",
+          "choix": [
+            "10",
+            "4",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "J'additionne la ligne des filles : 4 + 6, 10 médailles."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-double-entree-short",
+      "pas_avant": "2028-05-06",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_double_entree",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-double-entree",
+      "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short-miniature.png",
+      "titre": "Les escargots du jardin : le tableau à double entrée — CE1 #Shorts",
+      "accroche": "Après la pluie, j'ai compté les escargots et les limaces du jardin, le matin et le soir.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'escargots en tout, matin et soir ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "tableau à double entrée",
+        "ligne et colonne",
+        "maître-nageuse",
+        "médailles",
+        "escargots",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Après la pluie, j'ai compté les escargots et les limaces du jardin, le matin et le soir. Mon tableau : matin : escargots 8, limaces 2 ; soir : escargots 5, limaces 7. Combien de limaces le soir ?",
+          "choix": [
+            "5",
+            "2",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "La ligne du soir, la colonne des limaces : 7."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-diagramme-short",
+      "pas_avant": "2028-05-07",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_lire_graphique",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-diagramme",
+      "fichier": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-short-miniature.png",
+      "titre": "Les papillons du jardin : lire un diagramme en barres — CE1 #Shorts",
+      "accroche": "J'ai compté les papillons du jardin. Mon axe va de 2 en 2.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de papillons mardi ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_graphique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "diagramme en barres",
+        "axe gradué",
+        "forestier",
+        "arbres",
+        "papillons",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'ai compté les papillons du jardin. Mon axe va de 2 en 2. Un carreau vaut 2. La barre de lundi monte à 3 carreaux, celle de mardi à 2 carreaux, celle de mercredi à 4 carreaux. Combien de papillons mercredi ?",
+          "choix": [
+            "4",
+            "8",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "Du haut de la barre jusqu'à l'axe : 8. 4 carreaux, mais chaque carreau vaut 2 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-interpreter-short",
+      "pas_avant": "2028-05-08",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_interpreter",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-interpreter",
+      "fichier": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-short-miniature.png",
+      "titre": "Les coquillages de la plage : interpréter un diagramme — CE1 #Shorts",
+      "accroche": "Avec mes cousins, on a ramassé des coquillages sur la plage. Voici notre diagramme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de coquillages de plus pour Ti Margo que pour Nina ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_interpreter&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "interpréter un diagramme",
+        "combien de plus",
+        "pisciculteur",
+        "truites",
+        "coquillages",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Avec mes cousins, on a ramassé des coquillages sur la plage. Voici notre diagramme. Notre diagramme : Nina 6, Ti Margo 9, Léo 6. Qui a ramassé autant de coquillages que Nina ?",
+          "choix": [
+            "Ti Margo",
+            "Léo",
+            "personne"
+          ],
+          "reponse": 1,
+          "explication": "Nina et Léo : 6 et 6, la même hauteur. Autant !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-completer",
+      "pas_avant": "2028-05-09",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_completer_tableau",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-paysage-miniature.png",
+      "titre": "Les bottes de foin de l'agricultrice : compléter un tableau — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "Margaux est agricultrice. Cette semaine, elle a ramassé des bottes de foin. Mais une case de son tableau est restée vide !\n\nDans cette vidéo :\n• le total, c'est tout ensemble\n• si le total est connu, j'enlève ce qui est déjà écrit\n• et je vérifie en additionnant\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_completer_tableau&display=simple\n\n🦎 Épisode 11 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bottes de foin de l'agricultrice"
+        ],
+        [
+          "00:12",
+          "Le total, en bas"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter un tableau",
+        "le total",
+        "agricultrice",
+        "bottes de foin",
+        "tours de piste",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Lundi, 8 bottes. Mercredi, 5. En tout, 20. Combien de bottes mardi ?",
+          "choix": [
+            "13",
+            "7",
+            "20"
+          ],
+          "reponse": 1,
+          "explication": "8 + 5, 13. 20 − 13 : 7. Je vérifie : 8 + 7 + 5, 20 !"
+        },
+        {
+          "t": "01:12",
+          "question": "Le tableau de Margaux : lundi 8, mardi 7, mercredi 5 : en tout, 20 bottes. Jeudi, Margaux ramasse encore 4 bottes. Quel est le nouveau total ?",
+          "choix": [
+            "20",
+            "4",
+            "24"
+          ],
+          "reponse": 2,
+          "explication": "20, plus les 4 bottes de jeudi : 24."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-completer-short",
+      "pas_avant": "2028-05-09",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_completer_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-completer",
+      "fichier": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-short-miniature.png",
+      "titre": "Les tours de piste : compléter un tableau — CE1 #Shorts",
+      "accroche": "Je m'entraîne à la course. En 2 jours, j'ai fait 10 tours de piste.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mercredi, je fais 5 tours de plus. Quel est le nouveau total ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_completer_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "compléter un tableau",
+        "le total",
+        "agricultrice",
+        "bottes de foin",
+        "tours de piste",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je m'entraîne à la course. En 2 jours, j'ai fait 10 tours de piste. Lundi, 6 tours. Combien de tours mardi ?",
+          "choix": [
+            "4",
+            "16",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "10 − 6 : 4 tours. Je vérifie : 6 + 4, 10 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-produire-short",
+      "pas_avant": "2028-05-10",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_produire",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-produire",
+      "fichier": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-short-miniature.png",
+      "titre": "Le sport préféré : faire un diagramme — CE1 #Shorts",
+      "accroche": "J'ai demandé à mes copains leur sport préféré. Je fais le diagramme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel est ton sport préféré ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_produire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "enquête",
+        "bâtons",
+        "faire un diagramme",
+        "cuisinier de cantine",
+        "fruits",
+        "sport préféré",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'ai demandé à mes copains leur sport préféré. Je fais le diagramme. Les bâtons du judo : IIII. Compte-les. Jusqu'où doit monter sa barre ?",
+          "choix": [
+            "à 2",
+            "à 5",
+            "à 4"
+          ],
+          "reponse": 2,
+          "explication": "1, 2, 3, 4 bâtons : la barre monte jusqu'à 4."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-donnees-defi-short",
+      "pas_avant": "2028-05-11",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_defi",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-donnees-defi",
+      "fichier": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-short-miniature.png",
+      "titre": "Les pommes de pin : le défi des données — CE1 #Shorts",
+      "accroche": "En forêt, on a ramassé des pommes de pin. Voici notre diagramme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de pommes de pin en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce1",
+      "tags": [
+        "défi",
+        "diagramme en barres",
+        "entraîneuse de basket",
+        "paniers",
+        "pommes de pin",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "En forêt, on a ramassé des pommes de pin. Voici notre diagramme. Notre diagramme : Ti Margo 7, Lili 4, Noé 3. Lili et Noé ensemble, ont-ils autant de pommes de pin que moi ?",
+          "choix": [
+            "non, moins",
+            "oui, autant",
+            "non, plus"
+          ],
+          "reponse": 1,
+          "explication": "4 + 3, 7 : autant que moi !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-programme-short",
+      "pas_avant": "2028-05-12",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_instruction",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-programme",
+      "fichier": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-short.mp4",
+      "miniature": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-short-miniature.png",
+      "titre": "Le robot ramasseur de balles : suivre un programme — CE1 #Shorts",
+      "accroche": "Mon robot ramasse les balles de tennis. Il regarde vers le haut.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : de combien de cases le robot a-t-il avancé en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_instruction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce1",
+      "tags": [
+        "suivre un programme",
+        "pivoter",
+        "horticulteur",
+        "robot",
+        "balles de tennis",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon robot ramasse les balles de tennis. Il regarde vers le haut. Balle A : 3 cases plus haut, puis 2 cases à gauche. Balle B : 3 cases plus haut, puis 2 cases à droite. Balle C : 5 cases plus haut. Avance de 3 cases, pivote à gauche, avance de 2 cases. Quelle balle ramasse-t-il ?",
+          "choix": [
+            "la balle A",
+            "la balle B",
+            "la balle C"
+          ],
+          "reponse": 0,
+          "explication": "3 cases vers le haut, il pivote vers la gauche, 2 cases : la balle A !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-coder",
+      "pas_avant": "2028-05-13",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_deplacement",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-paysage-miniature.png",
+      "titre": "Le chasse-neige de la déneigeuse : écrire un programme — Ti Margo — épisode 15 · Maths CE1",
+      "accroche": "Odile est déneigeuse : elle dégage les rues du village avec son chasse-neige. Aujourd'hui, c'est moi qui écris son programme !\n\nDans cette vidéo :\n• j'écris une instruction à la fois, dans l'ordre\n• je me mets à la place du véhicule\n• et je joue mon programme pour vérifier\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_deplacement&display=simple\n\n🦎 Épisode 15 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chasse-neige de la déneigeuse"
+        ],
+        [
+          "00:11",
+          "Une instruction à la fois"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "écrire un programme",
+        "déplacement",
+        "déneigeuse",
+        "chasse-neige",
+        "fourmi",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Le chasse-neige regarde vers le haut. L'école est 3 cases plus haut. Quel programme écrire ?",
+          "choix": [
+            "avance de 3 cases",
+            "pivote à droite, avance de 3 cases",
+            "avance de 2 cases"
+          ],
+          "reponse": 0,
+          "explication": "L'école est droit devant : avance de 3 cases."
+        },
+        {
+          "t": "01:10",
+          "question": "Le chasse-neige regarde vers le haut. La mairie est 2 cases plus haut, puis 2 cases à droite. Quel programme l'amène à la mairie ?",
+          "choix": [
+            "avance de 2, avance de 2",
+            "avance de 2, pivote à droite, avance de 2",
+            "avance de 2, pivote à gauche, avance de 2"
+          ],
+          "reponse": 1,
+          "explication": "2 cases vers le haut, il pivote vers la droite, 2 cases : la mairie !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-coder-short",
+      "pas_avant": "2028-05-13",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-coder",
+      "fichier": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-short.mp4",
+      "miniature": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-short-miniature.png",
+      "titre": "La fourmi et le sucre : écrire un programme — CE1 #Shorts",
+      "accroche": "Cette fourmi regarde vers la droite. Elle veut le sucre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la fourmi regarde vers le haut et pivote à gauche. Vers où regarde-t-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce1",
+      "tags": [
+        "écrire un programme",
+        "déplacement",
+        "déneigeuse",
+        "chasse-neige",
+        "fourmi",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Cette fourmi regarde vers la droite. Elle veut le sucre ! Le sucre est 1 case à droite, puis 2 cases plus haut. Quel programme l'amène au sucre ?",
+          "choix": [
+            "avance de 1, pivote à droite, avance de 2",
+            "avance de 2, pivote à gauche, avance de 1",
+            "avance de 1, pivote à gauche, avance de 2"
+          ],
+          "reponse": 2,
+          "explication": "Une case, elle pivote à gauche, elle regarde vers le haut, 2 cases. Le sucre !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-repetition",
+      "pas_avant": "2028-05-14",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_repetition",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-paysage-miniature.png",
+      "titre": "La tondeuse du jardinier du stade : la répétition — Ti Margo — épisode 16 · Maths CE1",
+      "accroche": "Paulo est jardinier du stade : il entretient la pelouse. Sa tondeuse-robot suit un programme.\n\nDans cette vidéo :\n• une répétition, c'est plus court à écrire\n• répète 3 fois, avance de 2 : 6 cases\n• je compte chaque tour\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_repetition&display=simple\n\n🦎 Épisode 16 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La tondeuse du jardinier du stade"
+        ],
+        [
+          "00:10",
+          "Le programme long"
+        ],
+        [
+          "00:20",
+          "Répète : plus court"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "répétition",
+        "répète",
+        "jardinier du stade",
+        "tondeuse",
+        "grenouille",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Répète 4 fois : avance de 3 cases. De combien de cases la tondeuse avance-t-elle ?",
+          "choix": [
+            "7",
+            "4",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "3, 4 fois : 3 + 3 + 3 + 3, 12 cases."
+        },
+        {
+          "t": "01:08",
+          "question": "Répète 4 fois : avance de 2 cases, pivote à droite. Quelle figure la tondeuse dessine-t-elle sur la pelouse ?",
+          "choix": [
+            "un carré",
+            "un triangle",
+            "une ligne droite"
+          ],
+          "reponse": 0,
+          "explication": "4 côtés pareils, 4 quarts de tour : la tondeuse revient au départ. Un carré !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-repetition-short",
+      "pas_avant": "2028-05-14",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_repetition",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-repetition",
+      "fichier": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-short.mp4",
+      "miniature": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-short-miniature.png",
+      "titre": "La grenouille du ruisseau : la répétition — CE1 #Shorts",
+      "accroche": "Ma grenouille traverse le ruisseau. Son programme : répète 3 fois, saute de 2 cailloux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : répète 4 fois, saute de 2 cailloux. Combien de cailloux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_repetition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce1",
+      "tags": [
+        "répétition",
+        "répète",
+        "jardinier du stade",
+        "tondeuse",
+        "grenouille",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ma grenouille traverse le ruisseau. Son programme : répète 3 fois, saute de 2 cailloux. De combien de cailloux avance-t-elle en tout ?",
+          "choix": [
+            "5",
+            "6",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "2, 3 fois : 2 + 2 + 2, 6 cailloux. Plouf, elle est arrivée !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-algo-defi",
+      "pas_avant": "2028-05-15",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-paysage-miniature.png",
+      "titre": "Le robot de la gardienne du littoral : le défi d'algorithmique — Ti Margo — épisode 17 · Maths CE1",
+      "accroche": "Mila est gardienne du littoral : elle protège la plage. Son robot ramasse les déchets, sans jamais toucher aux nids de tortues. Elle a des défis pour toi !\n\nDans cette vidéo :\n• je joue le programme case par case\n• je cherche l'instruction qui cloche\n• et dans une répétition, je compte chaque tour\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_defi&display=simple\n\n🦎 Épisode 17 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot de la gardienne du littoral"
+        ],
+        [
+          "00:14",
+          "Case par case, avec le doigt"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "programme",
+        "gardienne du littoral",
+        "robot",
+        "coquillage",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Le robot regarde vers le haut. La bouteille est 2 cases plus haut, puis 1 case à droite ; le nid est à gauche. Son programme : avance de 2 cases, pivote à gauche, avance d'une case. Il est allé vers le nid ! Quelle instruction faut-il changer ?",
+          "choix": [
+            "avance de 2 cases",
+            "pivote à gauche",
+            "avance de 1 case"
+          ],
+          "reponse": 1,
+          "explication": "La bouteille est à droite : il fallait pivoter à droite. Et le nid est protégé !"
+        },
+        {
+          "t": "01:11",
+          "question": "Répète 3 fois : avance de 2 cases, ramasse. De combien de cases le robot avance-t-il en tout ?",
+          "choix": [
+            "5",
+            "3",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "2, 3 fois : 2 + 2 + 2, 6 cases. Et 3 déchets ramassés !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-algo-defi-short",
+      "pas_avant": "2028-05-15",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_defi",
+      "type": "short",
+      "renvoie_vers": "margo-sda-ce1-algo-defi",
+      "fichier": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-short-miniature.png",
+      "titre": "Le robot et le coquillage : le défi d'algorithmique — CE1 #Shorts",
+      "accroche": "Mon robot veut le coquillage, 3 cases devant lui.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris un programme encore plus court, avec une seule instruction. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce1",
+      "tags": [
+        "défi",
+        "programme",
+        "gardienne du littoral",
+        "robot",
+        "coquillage",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Mon robot veut le coquillage, 3 cases devant lui. Quel programme l'amène au coquillage ?",
+          "choix": [
+            "répète 3 fois : avance d'1 case",
+            "avance d'1 case, avance d'1 case",
+            "avance de 3 cases, avance d'1 case"
+          ],
+          "reponse": 0,
+          "explication": "Une case, 3 fois : 3 cases. B s'arrête trop tôt, C va trop loin."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
     }
   ]
 }

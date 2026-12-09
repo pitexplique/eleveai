@@ -25170,5 +25170,257 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_defi&display=simple"
+ },
+ "margo-sda-ce1-solides": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-paysage-miniature.vignette.webp",
+  "titre": "L'atelier du tourneur sur bois : reconnaître les solides — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_reconnaitre&display=simple"
+ },
+ "margo-sda-ce1-solides-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-solides/eleveai-maths-margo-sda-ce1-solides-short-miniature.vignette.webp",
+  "titre": "La boîte de balles de tennis : reconnaître les solides — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_reconnaitre&display=simple"
+ },
+ "margo-sda-ce1-nommer": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-paysage-miniature.vignette.webp",
+  "titre": "Les bougies de Lina : nommer les solides — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_nommer&display=simple"
+ },
+ "margo-sda-ce1-nommer-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-nommer/eleveai-maths-margo-sda-ce1-nommer-short-miniature.vignette.webp",
+  "titre": "Le cornet de glace : nommer les solides — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_nommer&display=simple"
+ },
+ "margo-sda-ce1-faces": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-paysage-miniature.vignette.webp",
+  "titre": "Les briques de Rose : les faces d'un solide — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_faces&display=simple"
+ },
+ "margo-sda-ce1-faces-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-faces/eleveai-maths-margo-sda-ce1-faces-short-miniature.vignette.webp",
+  "titre": "Le paquet de céréales : les faces d'un solide — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_faces&display=simple"
+ },
+ "margo-sda-ce1-sommets-aretes": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-paysage-miniature.vignette.webp",
+  "titre": "La lanterne de la ferronnière : sommets et arêtes — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple"
+ },
+ "margo-sda-ce1-sommets-aretes-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-sommets-aretes/eleveai-maths-margo-sda-ce1-sommets-aretes-short-miniature.vignette.webp",
+  "titre": "La tente du camping : sommets et arêtes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_sommets_aretes&display=simple"
+ },
+ "margo-sda-ce1-construire": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-paysage-miniature.vignette.webp",
+  "titre": "Les boîtes du cartonnier : construire un solide — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_construire&display=simple"
+ },
+ "margo-sda-ce1-construire-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-construire/eleveai-maths-margo-sda-ce1-construire-short-miniature.vignette.webp",
+  "titre": "Le cube en pailles : construire un solide — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_construire&display=simple"
+ },
+ "margo-sda-ce1-solide-defi-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-short-miniature.vignette.webp",
+  "titre": "La devinette du gymnase : le défi des solides — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_defi&display=simple"
+ },
+ "margo-sda-ce1-tableau": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-paysage-miniature.vignette.webp",
+  "titre": "Les oiseaux de la garde du parc : lire un tableau — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple"
+ },
+ "margo-sda-ce1-tableau-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-tableau/eleveai-maths-margo-sda-ce1-tableau-short-miniature.vignette.webp",
+  "titre": "Les buts du match : lire un tableau — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_tableau&display=simple"
+ },
+ "margo-sda-ce1-double-entree": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-paysage-miniature.vignette.webp",
+  "titre": "Les médailles de la maître-nageuse : le tableau à double entrée — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple"
+ },
+ "margo-sda-ce1-double-entree-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-double-entree/eleveai-maths-margo-sda-ce1-double-entree-short-miniature.vignette.webp",
+  "titre": "Les escargots du jardin : le tableau à double entrée — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple"
+ },
+ "margo-sda-ce1-diagramme-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-short-miniature.vignette.webp",
+  "titre": "Les papillons du jardin : lire un diagramme en barres — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_graphique&display=simple"
+ },
+ "margo-sda-ce1-interpreter-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-short-miniature.vignette.webp",
+  "titre": "Les coquillages de la plage : interpréter un diagramme — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_interpreter&display=simple"
+ },
+ "margo-sda-ce1-completer": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-paysage-miniature.vignette.webp",
+  "titre": "Les bottes de foin de l'agricultrice : compléter un tableau — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_completer_tableau&display=simple"
+ },
+ "margo-sda-ce1-completer-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-completer/eleveai-maths-margo-sda-ce1-completer-short-miniature.vignette.webp",
+  "titre": "Les tours de piste : compléter un tableau — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_completer_tableau&display=simple"
+ },
+ "margo-sda-ce1-produire-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-short-miniature.vignette.webp",
+  "titre": "Le sport préféré : faire un diagramme — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_produire&display=simple"
+ },
+ "margo-sda-ce1-donnees-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-short-miniature.vignette.webp",
+  "titre": "Les pommes de pin : le défi des données — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_defi&display=simple"
+ },
+ "margo-sda-ce1-programme-short": {
+  "fichier": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-short.mp4",
+  "poster": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-short-miniature.vignette.webp",
+  "titre": "Le robot ramasseur de balles : suivre un programme — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_instruction&display=simple"
+ },
+ "margo-sda-ce1-coder": {
+  "fichier": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-paysage-miniature.vignette.webp",
+  "titre": "Le chasse-neige de la déneigeuse : écrire un programme — Ti Margo — épisode 15 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_deplacement&display=simple"
+ },
+ "margo-sda-ce1-coder-short": {
+  "fichier": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-short.mp4",
+  "poster": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/15-ce1-coder/eleveai-maths-margo-sda-ce1-coder-short-miniature.vignette.webp",
+  "titre": "La fourmi et le sucre : écrire un programme — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_deplacement&display=simple"
+ },
+ "margo-sda-ce1-repetition": {
+  "fichier": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-paysage-miniature.vignette.webp",
+  "titre": "La tondeuse du jardinier du stade : la répétition — Ti Margo — épisode 16 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_repetition&display=simple"
+ },
+ "margo-sda-ce1-repetition-short": {
+  "fichier": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-short.mp4",
+  "poster": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/16-ce1-repetition/eleveai-maths-margo-sda-ce1-repetition-short-miniature.vignette.webp",
+  "titre": "La grenouille du ruisseau : la répétition — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_repetition&display=simple"
+ },
+ "margo-sda-ce1-algo-defi": {
+  "fichier": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-paysage-miniature.vignette.webp",
+  "titre": "Le robot de la gardienne du littoral : le défi d'algorithmique — Ti Margo — épisode 17 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_defi&display=simple"
+ },
+ "margo-sda-ce1-algo-defi-short": {
+  "fichier": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/17-ce1-algo-defi/eleveai-maths-margo-sda-ce1-algo-defi-short-miniature.vignette.webp",
+  "titre": "Le robot et le coquillage : le défi d'algorithmique — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_defi&display=simple"
  }
 }
