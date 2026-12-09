@@ -212,17 +212,18 @@ FILMS['sommets-aretes']=function(outils){
       if(enR&&T>=tHuit2) etiquetteME(c,'8 soudures',250,600,50,{z:zoom(T,tHuit2,.45),coul:VERT});
       tab.maj(); return; }
 
-    if(T>=q1){ /* question 1 : la lanterne à faire, en pointillés ; réponse : une barre par arête */
+    if(T>=q1){ /* HD 09/12 : cube 240 descendu, étiquettes « 8 : les sommets » / « 6 : les faces » au-dessus (elles mordaient sur le cube) */
+      /* question 1 : la lanterne à faire, en pointillés ; réponse : une barre par arête */
       forgeS4(c,{foyer:0}); const enR=T>=r1;
       const la={}; if(enR&&T>=tBarre1&&T<tHuit1) for(let k=0;k<12;k++){ const t=tBarre1+k*.11; if(T>=t) la[k]=unS4(T,t,.15); }
       const tous=(n,v)=>Object.fromEntries([...Array(n).keys()].map(k=>[k,v]));
-      lanterneS4(c,250,320,{S:paveS4(270,270,270),bougie:false,alpha:enR?1:.6,lueurAretes:la,lueurSommets:enR&&T>=tHuit1&&T<tSix1?tous(8,1):{},lueurFaces:enR&&T>=tSix1?tous(6,.6):{}});
+      lanterneS4(c,250,350,{S:paveS4(240,240,240),bougie:false,alpha:enR?1:.6,lueurAretes:la,lueurSommets:enR&&T>=tHuit1&&T<tSix1?tous(8,1):{},lueurFaces:enR&&T>=tSix1?tous(6,.6):{}});
       if(!enR){ c.save(); c.translate(250,600); c.rotate(-.08); c.fillStyle='#495057'; for(let k=0;k<6;k++) c.fillRect(-190,-14+k*9-30,380,7); c.restore();
         if(T>=tBarresQ1) etiquetteME(c,'des barres de fer',250,90,40,{z:zoom(T,tBarresQ1,.45),coul:BLEU}); }
       if(!enR&&T>=tCubeQ1) rondNombreE(c,'?',470,300,38,{z:zoom(T,tCubeQ1,.5),coul:ORANGE});
       if(enR&&T>=tDouze1) etiquetteME(c,'12 arêtes',250,600,50,{z:zoom(T,tDouze1,.45),coul:VERT});
-      if(enR&&T>=tHuit1){ etiquetteME(c,'8'+NBSP+': les sommets',185,90,36,{z:zoom(T,tHuit1,.45),coul:ROSE}); marqueFA(c,365,90,false,{s:44,u:entreE(T,tHuit1+.3,tHuit1+.7)}); }
-      if(enR&&T>=tSix1){ etiquetteME(c,'6'+NBSP+': les faces',185,170,36,{z:zoom(T,tSix1,.45),coul:ROSE}); marqueFA(c,365,170,false,{s:44,u:entreE(T,tSix1+.3,tSix1+.7)}); }
+      if(enR&&T>=tHuit1){ etiquetteME(c,'8'+NBSP+': les sommets',185,80,34,{z:zoom(T,tHuit1,.45),coul:ROSE}); marqueFA(c,365,80,false,{s:44,u:entreE(T,tHuit1+.3,tHuit1+.7)}); }
+      if(enR&&T>=tSix1){ etiquetteME(c,'6'+NBSP+': les faces',185,140,34,{z:zoom(T,tSix1,.45),coul:ROSE}); marqueFA(c,365,140,false,{s:44,u:entreE(T,tSix1+.3,tSix1+.7)}); }
       tab.maj(); return; }
 
     if(T>=ar){ /* une arête (01), un sommet (02), on compte (03) */
@@ -233,8 +234,8 @@ FILMS['sommets-aretes']=function(outils){
       else { const aretes=T<tCoins3; if(aretes){ la={...groupeA(T,tQ1,[4,5,6,7]),...groupeA(T,tQ2,[0,1,2,3]),...groupeA(T,tQ3,[8,9,10,11])}; }
         else ls={...groupeA(T,tQ4,[4,5,6,7]),...groupeA(T,tQ5,[0,1,2,3])}; }
       lanterneS4(c,720,370,{lueurAretes:la,lueurSommets:ls,lueurFaces:lf,sommets:som});
-      if(!som&&T>=tArete1) etiquette2S4(c,'une arête'+NBSP+': un bord droit,','là où deux faces se touchent',255,250,36,{z:zoom(T,tArete1,.45),coul:BLEU});
-      if(som&&!cpt&&T>=tSommet2) etiquette2S4(c,'un sommet'+NBSP+': un coin,','où les arêtes se rejoignent',255,250,36,{z:zoom(T,tSommet2,.45),coul:ROSE});
+      if(!som&&T>=tArete1) etiquette2S4(c,'une arête'+NBSP+': un bord droit,','là où deux faces se touchent',228,250,32,{z:zoom(T,tArete1,.45),coul:BLEU});
+      if(som&&!cpt&&T>=tSommet2) etiquette2S4(c,'un sommet'+NBSP+': un coin,','où les arêtes se rejoignent',228,250,32,{z:zoom(T,tSommet2,.45),coul:ROSE});
       if(cpt){ const E=[[tQ1,'4 en haut',BLEU,0],[tQ2,'4 en bas',BLEU,1],[tQ3,'4 qui montent',BLEU,2],[tDouze3,'12 arêtes',VERT,3]], S=[[tQ4,'4 en haut',ROSE,0],[tQ5,'4 en bas',ROSE,1],[tHuit3,'8 sommets',VERT,2]];
         (T<tCoins3?E:S).forEach(([t,s,col,i])=>{ if(T>=t) etiquetteME(c,s,200,170+i*100,42,{z:zoom(T,t,.45),coul:col}); });
         if(T>=tCoins3) etiquetteME(c,'12 arêtes',200,560,36,{coul:'#868e96'}); }
