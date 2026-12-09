@@ -171,10 +171,11 @@ FILMS['interpreter']=function(outils){
     /* l'accroche : la pisciculture, Yanis jette du grain ; puis le diagramme */
     piscicultureSda10PE(c,{T,lueurs:T>=tBassins0&&T<tDiagramme0?[1,1,1]:[]});
     yanisSda10PE(c,860,650,.95,{T,jette:T>=tPisci0&&T<tDiagramme0?1:0});
-    if(T>=tTruites0) for(let k=0;k<2;k++){ const p=((T-tTruites0)*.7+k*.5)%1; truiteSda10PE(c,120+k*260,500-160*Math.sin(p*Math.PI),.9,k?-1:1,T); }
-    if(T>=tYanis0) etiquetteME(c,'Yanis',560,100,56,{z:zoom(T,tYanis0,.45),coul:BLEU});
-    if(T>=tPisci0) etiquetteME(c,'pisciculteur',560,190,46,{z:zoom(T,tPisci0,.45),coul:VERT});
-    if(T>=tTruites0) etiquetteME(c,'des truites',240,250,48,{z:zoom(T,tTruites0,.45),coul:ROSE});
+    const avantD=T<tDiagramme0;   /* HD 09/12 : étiquettes et truites effacées sous le diagramme (elles transparaissaient derrière les « 12 ») */
+    if(T>=tTruites0&&avantD) for(let k=0;k<2;k++){ const p=((T-tTruites0)*.7+k*.5)%1; truiteSda10PE(c,120+k*260,500-160*Math.sin(p*Math.PI),.9,k?-1:1,T); }
+    if(T>=tYanis0&&avantD) etiquetteME(c,'Yanis',560,100,56,{z:zoom(T,tYanis0,.45),coul:BLEU});
+    if(T>=tPisci0&&avantD) etiquetteME(c,'pisciculteur',560,190,46,{z:zoom(T,tPisci0,.45),coul:VERT});
+    if(T>=tTruites0&&avantD) etiquetteME(c,'des truites',240,250,48,{z:zoom(T,tTruites0,.45),coul:ROSE});
     if(T>=tDiagramme0){ c.fillStyle=`rgba(255,255,255,${.5*Math.min(1,entreE(T,tDiagramme0,tDiagramme0+.3))})`; c.fillRect(-170,-40,1396,800);
       const z=Math.min(1,zoom(T,tDiagramme0,.45)); c.save(); c.translate(450,320); c.scale(z,z); c.translate(-450,-320); diag(c,DE); c.restore(); }
     tab.maj();
