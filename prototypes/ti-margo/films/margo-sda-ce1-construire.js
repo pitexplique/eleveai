@@ -204,7 +204,7 @@ FILMS['construire']=function(outils){
 
     /* l'accroche : la table, les pailles et les boules de pâte, un carré déjà fait */
     tableS5(c); tasS5(c,230,560);
-    if(T>=tPailles0-.2) pailleCubeS5(c,700,470,{posees:tout(4,1),boules:{0:1,1:1,2:1,3:1},k:1.25});
+    if(T>=tPailles0-.2) pailleCubeS5(c,640,430,{posees:tout(4,1),boules:{0:1,1:1,2:1,3:1},k:1.1});
     if(T>=tPailles0) etiquetteME(c,'des pailles',230,400,52,{z:zoom(T,tPailles0,.45),coul:BLEU});
     if(T>=tPate0) etiquetteME(c,'des boules de pâte',300,690,48,{z:zoom(T,tPate0,.45),coul:ORANGE});
     if(T>=tArete0) etiquetteME(c,'une paille pour chaque arête',528,80,50,{z:zoom(T,tArete0,.45),coul:ROSE});
