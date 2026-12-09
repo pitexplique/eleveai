@@ -117,7 +117,7 @@ FILMS['donnees-defi']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc)=>{ if(T>=t) ecrire(c,txt,x,y,50*zoom(T,t,.4),coul,'left'); };
       L(tLisA,'je lis chaque barre',180,230);
-      L(tEnsA,`ensemble${NBSP}:`,180,350); L(tAddA,`j'additionne`,450,350,CRAIE.jaune);
+      L(tEnsA,`ensemble${NBSP}:`,180,350); L(tAddA,`j'additionne`,472,350,CRAIE.jaune);   /* HD 09/12 : collé à « ensemble : » */
       L(tPlusA,`de plus${NBSP}:`,180,470); L(tEcartA,`je calcule l'écart`,420,470,CRAIE.jaune);
       tab.maj(); return; }
 
