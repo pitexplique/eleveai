@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "6e-{ep}",
+  "sons": "public/sons/6e-{ep}",
+  "sortie": "manim/sorties/6e/maths/restes/{num}-{ep}",
+  "nom": "eleveai-maths-6e-{ep}",
+  "episodes": { "fraction-quotient": "01", "calcul-pose-defi": "02" }
+}
