@@ -35,3 +35,5 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
 ## État
 - [ ] 09/12 : inventaire, 6 lots, voix du lot 1 écrites (39 questions : 13 A / 13 B / 13 C, vérifié par script : aucune lettre répétée dans un épisode,
   aucun trio chiffré rangé, aucun doublon), SOUMISES à Frédéric. YouTube 24/05 → 05/06/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [x] 09/12 : lot 1 « go » de Frédéric. Socle e2370bfa8 (26 JSON, 195 WAV ignorés, instants, séries `margo-na-ce2[-paysage]`, sorties `manim/sorties/margo-na/`,
+  dessins communs `films/margo-dessins-ce2-nombres.js` : mcduNA, poseeNA, droiteNA). Outils `ce2-fin/` ; filles A 01-07 et B 08-13 lancées.
