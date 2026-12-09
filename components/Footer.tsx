@@ -203,6 +203,8 @@ const infos = [
   { label: "Préparer les maths du CRPE", href: "/formation-crpe" },
   // 28/10 : sortis du menu du compte, ils vivent ici (pages ouvertes à tous).
   { label: "Donner mon avis", href: "/votre-avis" },
+  // 09/12 : vote ouvert à tous (enquête « avis-eleveai », supabase/enquetes.sql).
+  { label: "Noter EleveAI de 0 à 5", href: "/avis" },
   { label: "Signaler une erreur", href: "/signaler-une-erreur" },
   { label: "Devenir bêta testeur", href: "/devenir-beta-testeur" },
   { label: "Qui sommes-nous", href: "/qui-sommes-nous" },
