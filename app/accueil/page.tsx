@@ -123,5 +123,7 @@ export default function AccueilPage() {
   // comptées (lib/videos/compteur.ts) + « le coach qui suit et aide votre
   // enfant », avec les exercices et les visiteurs de la semaine
   // (lib/accueil/chiffres-semaine.ts, à mettre à jour chaque semaine).
-  return <AccueilCeo />;
+  // 10/12/2026, Frédéric (« Oui, et commite ») : le bloc « ChatGPT / EleveAI » de sa
+  // maquette, vérifié sur /accueil-3 (page d'essai supprimée). RETOUR ARRIÈRE : <AccueilCeo />.
+  return <AccueilCeo blocChatGPT />;
 }

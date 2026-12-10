@@ -21,6 +21,7 @@ import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces from "@/components/accueil/TuilesAcces";
 import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
+import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -71,7 +72,8 @@ const PASTILLE: Record<string, string> = {
 
 
 
-export default function AccueilCeo() {
+/** `blocChatGPT` : la comparaison « ChatGPT / EleveAI » (maquette du 10/12), validée le 10/12 et montée par app/accueil/page.tsx (pas par /accueil/nouvelle ni /accueil-2). */
+export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: boolean } = {}) {
   // PHRASE_ESSAI = « 10 questions offertes chaque jour, sans compte. Les fiches… »
   const [essai, ...libres] = PHRASE_ESSAI.split(". ");
 
@@ -148,6 +150,11 @@ export default function AccueilCeo() {
           <EncartsFamilleProf />
         </section>
 
+        {blocChatGPT && (
+          <section className="mt-14" aria-label="La différence avec ChatGPT">
+            <DifferenceChatGPT />
+          </section>
+        )}
         {/* 4. CHOISIS TA CLASSE */}
         <section id="classes" className="mt-14 scroll-mt-24">
           <ChoisisTaClasse />
