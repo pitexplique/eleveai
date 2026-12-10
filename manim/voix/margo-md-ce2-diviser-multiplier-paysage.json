@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est savonnier : il fabrique des savons et les range par boîtes de six. Il a cinquante-quatre savons.",
+  "01-chercher": "Cinquante-quatre divisé par six ? Je cherche dans la table de six : six fois combien, cinquante-quatre ?",
+  "02-table": "Six fois neuf, cinquante-quatre. Donc cinquante-quatre divisé par six, neuf boîtes.",
+  "03-famille": "Une multiplication donne deux divisions : cinquante-quatre divisé par six, neuf ; et cinquante-quatre divisé par neuf, six.",
+  "04-question": "Question ! Hugo sait que sept fois huit font cinquante-six. Combien font cinquante-six divisé par huit ? A : quarante-huit. B : sept. C : soixante-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Sept fois huit, cinquante-six : donc cinquante-six divisé par huit, sept. La multiplication donne la réponse toute faite !",
+  "05-question": "Question ! Trente-cinq savons, en boîtes de cinq. Quelle égalité aide à trouver le nombre de boîtes ? A : cinq fois sept, trente-cinq. B : trente-cinq fois cinq. C : cinq plus trente, trente-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinq fois sept, trente-cinq : donc trente-cinq divisé par cinq, sept boîtes.",
+  "06-appris": "Pour diviser, je cherche dans la table : six fois combien font cinquante-quatre ? Et une multiplication donne deux divisions.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

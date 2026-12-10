@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est aviculteur : il élève des poules, et range leurs œufs dans des boîtes de six. Ce matin, vingt-six œufs.",
+  "01-boites": "Je remplis : quatre boîtes pleines. Quatre fois six, vingt-quatre. Il reste deux œufs.",
+  "02-reste": "Vingt-six, c'est quatre fois six, plus deux. Deux, c'est le reste : il est plus petit que six, je ne peux pas remplir une boîte de plus.",
+  "03-plus-grand": "Je cherche le plus grand résultat de la table de six qui ne dépasse pas vingt-six : vingt-quatre. Trente, c'est trop.",
+  "04-question": "Question ! Trente-huit œufs, dans des boîtes de six. A : cinq boîtes, et il reste huit œufs. B : sept boîtes, et il ne reste rien. C : six boîtes, et il reste deux œufs. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six fois six, trente-six ; il reste deux œufs. Avec un reste de huit, je pouvais encore remplir une boîte !",
+  "05-question": "Question ! Karim partage dix-neuf œufs entre quatre voisins : quatre œufs chacun, et il en reste trois. Le partage est-il fini ? A : oui, trois est plus petit que quatre. B : non, il peut redonner un œuf à chacun. C : non, il en manque trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre fois quatre, seize ; il reste trois œufs. Pour redonner un œuf à chacun, il en faudrait quatre : le partage est fini.",
+  "06-appris": "Le reste, c'est ce qui ne suffit pas pour un paquet de plus. Il est toujours plus petit que le paquet.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

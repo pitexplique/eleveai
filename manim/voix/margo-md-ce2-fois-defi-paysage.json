@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sarah est tapissière : elle recouvre les fauteuils de tissu, et le tient avec de petits clous dorés.",
+  "01-un-fauteuil": "Un fauteuil : quatre côtés de quinze clous. Quatre fois quinze, soixante clous.",
+  "02-tous": "Elle a six fauteuils à couvrir : six fois soixante, trois cent soixante clous.",
+  "03-etapes": "Un défi en deux étapes : d'abord un seul fauteuil, puis tous les fauteuils.",
+  "04-question": "Question ! Sarah a trois boîtes de cent clous. Elle couvre quatre fauteuils de soixante clous. Combien de clous lui reste-t-il ? A : deux cent quarante. B : soixante. C : cinq cent quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois fois cent, trois cents clous. Quatre fois soixante, deux cent quarante. Trois cents moins deux cent quarante, soixante. Deux cent quarante, c'étaient les clous utilisés !",
+  "05-question": "Question ! Une chaise demande trente-deux clous, un tabouret dix-huit. Sarah couvre trois chaises et deux tabourets. Combien de clous ? A : cent trente-deux. B : cinquante. C : quatre-vingt-seize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois fois trente-deux, quatre-vingt-seize. Deux fois dix-huit, trente-six. Quatre-vingt-seize plus trente-six, cent trente-deux.",
+  "06-appris": "Je découpe le défi en étapes, une multiplication à chaque étape. Et à la fin, je relis la question : qu'est-ce qu'on cherche ?",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

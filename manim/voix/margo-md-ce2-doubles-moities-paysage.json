@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Louis est scieur : il découpe les troncs en planches. Cette planche mesure cent quarante centimètres, et il la coupe en deux parts égales.",
+  "01-moitie": "La moitié de cent quarante ? Je coupe en morceaux faciles : la moitié de cent, cinquante ; la moitié de quarante, vingt. Soixante-dix centimètres.",
+  "02-double": "Et le double de trente-sept ? Double de trente, soixante ; double de sept, quatorze. Soixante-quatorze.",
+  "03-defaire": "Le double et la moitié se défont : la moitié de soixante-quatorze, trente-sept.",
+  "04-question": "Question ! Louis commande le double de quarante-huit planches. Combien de planches ? A : quatre-vingt-six. B : vingt-quatre. C : quatre-vingt-seize. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Double de quarante, quatre-vingts ; double de huit, seize. Quatre-vingt-seize. Vingt-quatre, c'était la moitié !",
+  "05-question": "Question ! Une planche de trois cent soixante centimètres, coupée en deux parts égales. Combien mesure chaque part ? A : cent quatre-vingts. B : sept cent vingt. C : cent cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La moitié de trois cents, cent cinquante ; la moitié de soixante, trente. Cent quatre-vingts centimètres. Sept cent vingt, c'était le double !",
+  "06-appris": "Pour un double ou une moitié, je coupe le nombre en morceaux faciles. Et le double et la moitié se défont.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

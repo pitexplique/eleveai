@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik pose les voies du train : sous les rails, il cale des traverses en bois. Un tronçon de voie en compte vingt-quatre. Et pour trois tronçons ?",
+  "01-unites": "Je pose la multiplication. Je commence par les unités : trois fois quatre, douze. J'écris deux, et je retiens un.",
+  "02-dizaines": "Trois fois deux, six, plus la retenue, sept. Soixante-douze traverses.",
+  "03-deux-lignes": "Pour treize tronçons, deux lignes. Vingt-quatre fois trois, soixante-douze. Puis vingt-quatre fois dix : j'écris un zéro, deux cent quarante. Soixante-douze plus deux cent quarante, trois cent douze.",
+  "04-question": "Question ! Quatre tronçons de trente-six traverses. Combien de traverses ? A : cent vingt-quatre. B : mille deux cent vingt-quatre. C : cent quarante-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre fois six, vingt-quatre : j'écris quatre, je retiens deux. Quatre fois trois, douze, plus deux, quatorze. Cent quarante-quatre. Cent vingt-quatre, c'était la retenue oubliée !",
+  "05-question": "Question ! Malik pose trente-deux fois quatorze. Première ligne : cent vingt-huit. Que vaut la deuxième ligne ? A : trois cent vingt. B : trente-deux. C : trois mille deux cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le un de quatorze vaut une dizaine : trente-deux fois dix, trois cent vingt. Cent vingt-huit plus trois cent vingt, quatre cent quarante-huit.",
+  "06-appris": "Je commence par les unités, et je retiens quand ça dépasse neuf. Par un nombre à deux chiffres : deux lignes, et la deuxième commence par un zéro.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

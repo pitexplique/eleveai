@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Manon est reboiseuse : elle replante des arbres sur les collines. Ses jeunes plants arrivent en plateaux de dix.",
+  "01-fois-10": "Vingt-trois plateaux de dix : vingt-trois fois dix. Chaque chiffre monte d'une colonne : deux cent trente plants.",
+  "02-fois-100": "Ses graines vont par sachets de cent. Vingt-trois sachets : vingt-trois fois cent. Chaque chiffre monte de deux colonnes : deux mille trois cents.",
+  "03-colonnes": "Et quarante fois dix ? Le quatre monte, le zéro monte : quatre cents. Je ne compte pas les zéros, je regarde les colonnes.",
+  "04-question": "Question ! Manon plante cinquante-six plateaux de dix plants. Combien de plants ? A : cinq cent soixante. B : cinq mille six cents. C : cinq cent six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Fois dix, chaque chiffre monte d'une colonne : cinq cent soixante. Cinq mille six cents, c'était fois cent !",
+  "05-question": "Question ! Trente sachets de cent graines. Combien de graines ? A : trois cents. B : cent trente. C : trois mille. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Fois cent, chaque chiffre monte de deux colonnes : trois mille. Trois cents, c'était fois dix !",
+  "06-appris": "Fois dix, chaque chiffre monte d'une colonne. Fois cent, de deux colonnes. Je ne compte pas les zéros : je regarde les colonnes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Antoine est tondeur de moutons : il leur coupe la laine. Il tond vingt-cinq moutons par jour.",
+  "01-quatre": "Je compte de vingt-cinq en vingt-cinq : vingt-cinq, cinquante, soixante-quinze, cent. Quatre fois vingt-cinq, cent !",
+  "02-huit": "En huit jours ? Huit jours, c'est deux fois quatre jours : cent plus cent, deux cents moutons.",
+  "03-dans-100": "Dans cent, il y a quatre fois vingt-cinq. Dans trois cents, trois fois plus : douze fois vingt-cinq.",
+  "04-question": "Question ! En douze jours, combien de moutons tondus ? A : trois cents. B : trente-sept. C : deux cent cinquante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Douze jours, c'est trois fois quatre jours : cent, plus cent, plus cent, trois cents.",
+  "05-question": "Question ! Antoine doit tondre cent soixante-quinze moutons. Combien de jours lui faut-il ? A : six. B : huit. C : sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cent moutons, quatre jours. Soixante-quinze moutons, trois jours. Quatre plus trois, sept jours.",
+  "06-appris": "Je compte de vingt-cinq en vingt-cinq : vingt-cinq, cinquante, soixante-quinze, cent. Quatre fois vingt-cinq, cent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

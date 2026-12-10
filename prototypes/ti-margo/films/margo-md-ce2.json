@@ -1,0 +1,24 @@
+{
+  "voix": "margo-md-ce2-{ep}-short",
+  "sons": "public/sons/margo-md-ce2-{ep}-short",
+  "sortie": "manim/sorties/margo-md/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-md-ce2-{ep}-short",
+  "episodes": {
+    "tables-2-10": "14",
+    "tables-6-9": "15",
+    "fois-sens": "16",
+    "facteur-produit": "17",
+    "fois-10-100": "18",
+    "fois-posee": "19",
+    "fois-defi": "20",
+    "partage": "21",
+    "diviser-multiplier": "22",
+    "reste": "23",
+    "division-probleme": "24",
+    "division-defi": "25",
+    "doubles-moities": "26",
+    "fois-4-8": "27",
+    "multiples-25": "28",
+    "decomposer-produit": "29"
+  }
+}

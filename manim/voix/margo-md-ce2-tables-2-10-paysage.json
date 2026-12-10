@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léa est chaisière : elle fabrique des chaises et des tabourets. Un tabouret a trois pieds, une chaise en a quatre. Combien de pieds doit-elle tailler ?",
+  "01-table-3": "Cinq tabourets de trois pieds. Je compte de trois en trois : trois, six, neuf, douze, quinze. Cinq fois trois, quinze.",
+  "02-table-4": "Six chaises de quatre pieds : six fois quatre, vingt-quatre. Mon astuce : six fois deux, douze, et le double de douze, vingt-quatre. Fois quatre, c'est le double du double !",
+  "03-tables-5-10": "Les vis vont par boîtes de dix : sept fois dix, soixante-dix. Par boîtes de cinq, c'est la moitié : sept fois cinq, trente-cinq.",
+  "04-question": "Question ! Léa fabrique huit tabourets. Combien de pieds faut-il ? A : onze. B : vingt-quatre. C : vingt et un. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois, six, neuf, douze, quinze, dix-huit, vingt et un, vingt-quatre. Huit fois trois, vingt-quatre. Onze, c'était huit plus trois !",
+  "05-question": "Question ! Léa a taillé quarante pieds, juste ce qu'il faut pour des chaises. Combien de chaises peut-elle faire ? A : huit. B : trente-six. C : dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Dix fois quatre, quarante : dix chaises.",
+  "06-appris": "Fois deux, c'est le double. Fois quatre, le double du double. Et fois cinq, c'est la moitié de fois dix.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

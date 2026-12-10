@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Victor est charron : il fabrique des roues en bois pour les charrettes. Chaque charrette a quatre roues.",
+  "01-fois-4": "Vingt-trois charrettes : vingt-trois fois quatre. Fois quatre, c'est doubler deux fois : quarante-six, puis quatre-vingt-douze.",
+  "02-fois-8": "Chaque roue a huit rayons. Pour douze roues : fois huit, c'est doubler trois fois, car deux fois deux fois deux, huit. Vingt-quatre, quarante-huit, quatre-vingt-seize.",
+  "03-compter": "Fois quatre : deux doubles. Fois huit : trois doubles.",
+  "04-question": "Question ! Quinze charrettes, quatre roues chacune. Combien de roues ? A : quarante-cinq. B : soixante. C : dix-neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je double : trente. Je double encore : soixante roues. Dix-neuf, c'était quinze plus quatre !",
+  "05-question": "Question ! Onze roues, huit rayons chacune. Combien de rayons ? A : quarante-quatre. B : dix-neuf. C : quatre-vingt-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois doubles : vingt-deux, quarante-quatre, quatre-vingt-huit. Quarante-quatre, c'était un double oublié !",
+  "06-appris": "Pour multiplier par quatre, je double deux fois. Pour multiplier par huit, je double trois fois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

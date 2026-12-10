@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Camille cultive la lavande. Elle coupe des brins, et fait des bottes de vingt-trois brins. Quatre bottes : combien de brins ?",
+  "01-couper": "Vingt-trois fois quatre, c'est dur d'un coup. Je coupe vingt-trois : vingt, plus trois.",
+  "02-morceaux": "Vingt fois quatre, quatre-vingts. Trois fois quatre, douze.",
+  "03-rassembler": "J'ajoute les deux morceaux : quatre-vingt-douze brins.",
+  "04-question": "Question ! Six bottes de seize brins. Combien de brins ? A : soixante-six. B : quatre-vingt-seize. C : vingt-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Dix fois six, soixante. Six fois six, trente-six. Quatre-vingt-seize. Soixante-six : on avait oublié de multiplier les six unités !",
+  "05-question": "Question ! Sept bottes de onze brins. Combien de brins ? A : soixante-dix-sept. B : dix-huit. C : soixante-dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Onze fois, c'est dix fois plus une fois : soixante-dix, plus sept, soixante-dix-sept.",
+  "06-appris": "Je coupe le nombre en dizaines et unités. Je multiplie chaque morceau. Puis j'ajoute les deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

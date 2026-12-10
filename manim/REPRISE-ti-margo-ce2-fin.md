@@ -37,5 +37,7 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   aucun trio chiffré rangé, aucun doublon), SOUMISES à Frédéric. YouTube 24/05 → 05/06/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
 - [x] 09/12 : lot 1 « go » de Frédéric. Socle e2370bfa8 (26 JSON, 195 WAV ignorés, instants, séries `margo-na-ce2[-paysage]`, sorties `manim/sorties/margo-na/`,
   dessins communs `films/margo-dessins-ce2-nombres.js` : mcduNA, poseeNA, droiteNA). Outils `ce2-fin/` ; filles A 01-07 et B 08-13 lancées.
-- [ ] 09/12 soir (mère relève) : voix du lot 2 écrites (16 micros, n° 14 à 29, 48 questions : 16 A / 16 B / 16 C, vérifié par script),
-  SOUMISES à Frédéric. YouTube 06/06 → 21/06/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [x] 09/12 soir (mère relève) : voix du lot 2 écrites (16 micros, n° 14 à 29, 48 questions : 16 A / 16 B / 16 C, vérifié par script),
+  SOUMISES à Frédéric. YouTube 06/06 → 21/06/2028 réservé.
+- [x] 10/12 matin : lot 2 « go » de Frédéric. Socle (32 JSON, 240 WAV ignorés, instants, séries `margo-md-ce2[-paysage]`,
+  sorties `manim/sorties/margo-md/`) ; outils `ce2-fin/md2json-md.py`, `voix-md.sh`. Filles du lot 2 : feu vert du chef d'abord.
