@@ -144,13 +144,13 @@ FILMS['fois-defi']=function(outils){
   function question1(c,T){ const enR=T>=r1;
     if(!enR){
       [100,250,400].forEach((x,i)=>{ const t=tTroisQ+i*.12; if(T>=t) boiteMd20PE(c,x,160,135,'100',{z:zoom(T,t,.4)}); });
-      [85,200,315,430].forEach((x,i)=>{ const t=tQuatreQ+i*.12; if(T<t) return; fauteuilMd20PE(c,x,400,82,{z:zoom(T,t,.4),clous:1,nCote:6});
+      [70,180,290,400].forEach((x,i)=>{ const t=tQuatreQ+i*.12; if(T<t) return; fauteuilMd20PE(c,x,400,70,{z:zoom(T,t,.4),clous:1,nCote:6});
         if(T>=t60Q) ecrire(c,'60',x,520,50,OR); });
       if(T>=tCombienQ) etiquetteME(c,`il en reste combien${NBSP}?`,256,640,46,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1});
       return; }
-    formuleMd20PE(c,T,256,120,['3','×','100','=','300'],[tT1,tF1,tC1,t300,t300],66,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
-    formuleMd20PE(c,T,256,250,['4','×','60','=','240'],[tQ1,tF1b,tS1,t240,t240],66,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
-    formuleMd20PE(c,T,256,380,['300','−','240','=','60'],[tT1c,tMoins1,t240b,t60r,t60r],66,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    formuleMd20PE(c,T,240,120,['3','×','100','=','300'],[tT1,tF1,tC1,t300,t300],60,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
+    formuleMd20PE(c,T,240,250,['4','×','60','=','240'],[tQ1,tF1b,tS1,t240,t240],60,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
+    formuleMd20PE(c,T,240,380,['300','−','240','=','60'],[tT1c,tMoins1,t240b,t60r,t60r],60,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     if(T>=t60r+.3) etiquetteME(c,'il reste 60 clous',256,490,48,{z:zoom(T,t60r+.3,.45),coul:VERT,lueur:1});
     if(T>=t240c){ const X=formuleMd20PE(c,T,110,620,['240'],[t240c],66,[CRAIE.faux]);
       if(T>=tUtil) etiquetteME(c,'clous utilisés',375,620,44,{z:zoom(T,tUtil,.45),coul:'#c92a2a'});
@@ -159,21 +159,21 @@ FILMS['fois-defi']=function(outils){
   /* Q2 : chaise 32, tabouret 18 ; 3 chaises et 2 tabourets ; 96 + 36 = 132 */
   function question2(c,T){ const enR=T>=r2;
     if(!enR){
-      if(T>=tChaiseQ) chaiseMd20PE(c,120,330,210,{z:zoom(T,tChaiseQ,.4)});
-      if(T>=t32Q) etiquetteME(c,'32 clous',120,70,48,{z:zoom(T,t32Q,.45),coul:OR});
-      if(T>=tTabQ) tabouretMd20PE(c,380,330,180,{z:zoom(T,tTabQ,.4)});
-      if(T>=t18Q) etiquetteME(c,'18 clous',380,70,48,{z:zoom(T,t18Q,.45),coul:OR});
-      if(T>=tTroisQ2) etiquetteME(c,'3 chaises',118,420,40,{z:zoom(T,tTroisQ2,.45),coul:'#1c7ed6'});
-      if(T>=tChaisesQ) [50,140,230].forEach((x,i)=>chaiseMd20PE(c,x,600,130,{z:zoom(T,tChaisesQ+i*.1,.4)}));
-      if(T>=tDeuxQ2) etiquetteME(c,'2 tabourets',405,420,40,{z:zoom(T,tDeuxQ2,.45),coul:VERT});
-      if(T>=tTabsQ) [345,445].forEach((x,i)=>tabouretMd20PE(c,x,600,115,{z:zoom(T,tTabsQ+i*.1,.4)}));
-      if(T>=tCombienQ2) etiquetteME(c,`combien de clous${NBSP}?`,256,670,46,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
+      if(T>=tChaiseQ) chaiseMd20PE(c,100,330,200,{z:zoom(T,tChaiseQ,.4)});
+      if(T>=t32Q) etiquetteME(c,'32 clous',100,70,48,{z:zoom(T,t32Q,.45),coul:OR});
+      if(T>=tTabQ) tabouretMd20PE(c,340,330,160,{z:zoom(T,tTabQ,.4)});
+      if(T>=t18Q) etiquetteME(c,'18 clous',340,70,48,{z:zoom(T,t18Q,.45),coul:OR});
+      if(T>=tTroisQ2) etiquetteME(c,'3 chaises',100,420,40,{z:zoom(T,tTroisQ2,.45),coul:'#1c7ed6'});
+      if(T>=tChaisesQ) [30,110,190].forEach((x,i)=>chaiseMd20PE(c,x,600,120,{z:zoom(T,tChaisesQ+i*.1,.4)}));
+      if(T>=tDeuxQ2) etiquetteME(c,'2 tabourets',360,420,40,{z:zoom(T,tDeuxQ2,.45),coul:VERT});
+      if(T>=tTabsQ) [315,405].forEach((x,i)=>tabouretMd20PE(c,x,600,105,{z:zoom(T,tTabsQ+i*.1,.4)}));
+      if(T>=tCombienQ2) etiquetteME(c,`combien de clous${NBSP}?`,230,670,46,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       return; }
-    formuleMd20PE(c,T,256,150,['3','×','32','=','96'],[tT2,tF2,t32,t96,t96],72,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
+    formuleMd20PE(c,T,256,150,['3','×','32','=','96'],[tT2,tF2,t32,t96,t96],66,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
     if(T>=t96) ecrire(c,'les chaises',256,238,52,'#74c0fc');
-    formuleMd20PE(c,T,256,340,['2','×','18','=','36'],[tD2,tF2b,t18,t36,t36],72,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
+    formuleMd20PE(c,T,256,340,['2','×','18','=','36'],[tD2,tF2b,t18,t36,t36],66,[CRAIE.blanc,CRAIE.jaune,OR,CRAIE.blanc,CRAIE.blanc]);
     if(T>=t36) ecrire(c,'les tabourets',256,428,52,'#8ce99a');
-    formuleMd20PE(c,T,256,540,['96','+','36','=','132'],[t96b,tPlus2,t36b,t132,t132],72,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    formuleMd20PE(c,T,256,540,['96','+','36','=','132'],[t96b,tPlus2,t36b,t132,t132],66,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     if(T>=t132+.6) etiquetteME(c,'132 clous',256,650,50,{z:zoom(T,t132+.6,.45),coul:VERT,lueur:1});
   }
 
