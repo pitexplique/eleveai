@@ -123,7 +123,9 @@ FILMS['soustraction']=function(outils){
       if(T>=tVerifQ2) etiquetteME(c,`vérifier${NBSP}?`,160,380,60,{z:zoom(T,tVerifQ2,.45),coul:'#c2255c'});
       if(T>=tQuelQ2) ecrire(c,'?',170,540,130*(.92+.08*Math.sin(T*4))*zoom(T,tQuelQ2,.5),CRAIE.jaune);
       return; }
-    formuleE(c,T,213,62,[n('3 250'),'−',n('1 175'),'=',n('2 075')],[r2,r2,r2,r2,r2],58,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
+    { const TL=56, toks=[n('3 250'),'−',n('1 175'),'=',n('2 075')], cols=[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc];
+      c.save(); c.font=`800 ${TL}px "Segoe UI"`; const w=toks.map(t=>c.measureText(t).width); c.restore(); const g=TL*.32, L=w.reduce((a,b)=>a+b,0)+g*4; let x=213-L/2;
+      toks.forEach((t,k)=>{ ecrire(c,t,x,62,TL,cols[k],'left'); x+=w[k]+g; }); }
     /* ce qui reste + ce qui est vendu : les huîtres vendues reviennent dans le parc */
     const p=douxE(entreE(T,tVenduR2,tDepartR2));
     if(T>=tResteR2){ for(let i=0;i<6;i++) huitreNa09PE(c,0+(i%3)*90,180+Math.floor(i/3)*80,46,(i%3-1)*.25); etiquetteME(c,'ce qui reste',90,330,44,{z:zoom(T,tResteR2,.45),coul:'#1864ab'}); }
