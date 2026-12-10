@@ -107,12 +107,12 @@ FILMS['somme-difference']=function(outils){
 
   function question1(c,T){ const enR=T>=r1, X=centres(215,['=','473'],88), X1=X[1];
     rangeeNa10PE(c,90,690,3,85,120,(c,x,y,h)=>verreNa10PE(c,x,y,h,BLEU)); rangeeNa10PE(c,380,690,2,85,120,(c,x,y,h)=>verreNa10PE(c,x,y,h,VERT));
-    if(T>=t345Q) formuleE(c,T,215,140,['345','+','128'],enR?[0,0,0]:[t345Q,tPlusQ,t128Q],88,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
-    if(enR||T>=tEgaleQ) { if(enR||T>=tEgaleQ) ecrire(c,'=',X1-152,300,88*(enR?1:zoom(T,tEgaleQ,.4)),CRAIE.jaune); if(enR||T>=t473Q) formuleE(c,T,X1,300,['473'],enR?[0,0]:[t473Q],88,[enR?CRAIE.ok:CRAIE.blanc]); }
-    if(!enR){ if(T>=t473Q2) cercle(c,X1,300,98,CRAIE.jaune,entreE(T,t473Q2,t473Q2+.4)); if(T>=tAppelleQ) ecrire(c,'?',X1+160,300,110*(.92+.08*Math.sin(T*4))*zoom(T,tAppelleQ,.5),CRAIE.jaune); return; }
-    lueurE(c,X1,300,100,66,1); cercle(c,X1,300,98,CRAIE.ok,1);
-    if(T>=tAddR) etiquetteME(c,`résultat d'une addition`,215,428,44,{z:zoom(T,tAddR,.45),coul:'#1c7ed6'});
-    if(T>=tSommeR){ etiquetteME(c,'la somme',215,493,52,{z:zoom(T,tSommeR,.45),coul:'#2b8a3e',lueur:1}); }
+    if(T>=t345Q) formuleE(c,T,215,110,['345','+','128'],enR?[0,0,0]:[t345Q,tPlusQ,t128Q],88,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
+    if(enR||T>=tEgaleQ) { if(enR||T>=tEgaleQ) ecrire(c,'=',X1-152,262,88*(enR?1:zoom(T,tEgaleQ,.4)),CRAIE.jaune); if(enR||T>=t473Q) formuleE(c,T,X1,262,['473'],enR?[0,0]:[t473Q],88,[enR?CRAIE.ok:CRAIE.blanc]); }
+    if(!enR){ if(T>=t473Q2) cercle(c,X1,262,98,CRAIE.jaune,entreE(T,t473Q2,t473Q2+.4)); if(T>=tAppelleQ) ecrire(c,'?',X1+160,262,110*(.92+.08*Math.sin(T*4))*zoom(T,tAppelleQ,.5),CRAIE.jaune); return; }
+    c.fillStyle='rgba(140,233,154,.22)'; c.beginPath(); c.arc(X1,262,94,0,7); c.fill(); cercle(c,X1,262,98,CRAIE.ok,1);
+    if(T>=tAddR) etiquetteME(c,`résultat d'une addition`,215,418,44,{z:zoom(T,tAddR,.45),coul:'#1c7ed6'});
+    if(T>=tSommeR){ etiquetteME(c,'la somme',215,505,50,{z:zoom(T,tSommeR,.45),coul:'#2b8a3e'}); }
   }
 
   function question2(c,T){ const enR=T>=r2;

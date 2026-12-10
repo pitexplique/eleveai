@@ -72,7 +72,7 @@ FILMS['estimer']=function(outils){
       if(T>=tEnvQ) etiquetteME(c,`environ combien${NBSP}?`,528,420,56,{z:zoom(T,tEnvQ,.45),coul:'#c2255c',lueur:T>=tToutQ?1:0});
       tab.maj(); return; }
     /* la réponse : des nombres ronds tout proches */
-    c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(20,20,1016,680,26); c.fill();
+    c.fillStyle='#1f3b2c'; c.fillRect(-200,-200,1456,1120);
     const L=(t1,t2,a,b,y)=>{ if(T<t1) return; ecrire(c,a,260,y,96*zoom(T,t1,.4),CRAIE.blanc); if(T>=t2){ ecrire(c,'→',470,y,90,CRAIE.jaune); ecrire(c,ENV(b),760,y,80*zoom(T,t2,.4),CRAIE.ok); } };
     L(t512R,t500R,'512','500',130); L(t289R,t300R,'289','300',300);
     if(T>=tEnv3) formuleE(c,T,528,500,['500','+','300','≈','800'],[tEnv3,tEnv3,tEnv3,t800R,t800R],96);

@@ -57,7 +57,7 @@ FILMS['somme-difference']=function(outils){
       formuleE(c,T,528,400,['de 250','et','250','?'],[t250a,tEtC,t250b,t250b+.5],84,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
       tab.maj(); return; }
 
-    gymnaseNa10E(c,T);
+    if(T<r) gymnaseNa10E(c,T);
     if(T<q){ /* l'accroche : fin du match, le tableau d'affichage */
       affichageNa10E(c,460,300,600,T>=t62?62:'',T>=t48?48:'',{z:zoom(T,tFin0,.4),lueur:{nous:T>=tNous0&&T<tEux0?1:0,eux:T>=tEux0?1:0}});
       ballonNa10E(c,910,600,60+4*Math.sin(T*6));
@@ -69,7 +69,7 @@ FILMS['somme-difference']=function(outils){
       if(T>=tDiffQ) etiquetteME(c,`la différence${NBSP}?`,460,620,54,{z:zoom(T,tDiffQ,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     /* la réponse : 62 − 48 posée ; je casse une dizaine */
-    c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(20,20,1016,680,26); c.fill();
+    c.fillStyle='#1f3b2c'; c.fillRect(-200,-200,1456,1120);
     affichageNa10E(c,200,150,300,62,48,{});
     if(T>=tDiffR) etiquetteME(c,'la différence',200,330,40,{z:zoom(T,tDiffR,.45),coul:'#c2255c'});
     if(T>=t62R) poseeNA(c,T,720,230,62,T>=t48R?48:'',{taille:120,signe:T>=tMoinsR?'−':'',res:14,tRes:[t14,t14+.25],z:zoom(T,t62R,.4),

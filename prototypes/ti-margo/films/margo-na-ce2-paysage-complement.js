@@ -117,9 +117,9 @@ FILMS['complement']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tSautsA){ ecrire(c,`je fais des sauts jusqu'au nombre rond`,0,180,54*zoom(T,tSautsA,.4),'#74c0fc','left');
-        friseNa11PE(c,T,100,860,470,{taille:60,reperes:[{x:100,txt:'650',t:0},{x:300,txt:'700',t:0},{x:860,txt:MIL,t:0}],sauts:[{xa:100,xb:300,txt:'+ 50',t:0},{xa:300,xb:860,txt:'+ 300',t:0,coul:'#4dabf7'}]}); }
-      if(T>=tCacheA) ecrire(c,`nombre caché${NBSP}: le chemin inverse`,0,630,54*zoom(T,tCacheA,.4),CRAIE.ret,'left');
+      if(T>=tSautsA){ ecrire(c,`je fais des sauts`,0,105,56*zoom(T,tSautsA,.4),'#74c0fc','left'); ecrire(c,`jusqu'au nombre rond`,0,172,56*zoom(T,tSautsA,.4),'#74c0fc','left');
+        friseNa11PE(c,T,100,860,505,{taille:60,reperes:[{x:100,txt:'650',t:0},{x:300,txt:'700',t:0},{x:860,txt:MIL,t:0}],sauts:[{xa:100,xb:300,txt:'+ 50',t:0},{xa:300,xb:860,txt:'+ 300',t:0,coul:'#4dabf7'}]}); }
+      if(T>=tCacheA) ecrire(c,`nombre caché${NBSP}: le chemin inverse`,0,650,50*zoom(T,tCacheA,.4),CRAIE.ret,'left');
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
