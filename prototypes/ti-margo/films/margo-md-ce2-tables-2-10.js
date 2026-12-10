@@ -30,8 +30,8 @@ function plageMd14E(c,T=0,{flaque=1}={}){ c.fillStyle='#74c0fc'; c.fillRect(-60,
 /* Le seau de Ti Margo : (x, yBas), h */
 function seauMd14E(c,x,yBas,h){ const w=h*.9; c.fillStyle='#fab005'; c.beginPath(); c.moveTo(x-w/2,yBas-h); c.lineTo(x+w/2,yBas-h); c.lineTo(x+w*.38,yBas); c.lineTo(x-w*.38,yBas); c.closePath(); c.fill();
   c.fillStyle='#e67700'; c.fillRect(x-w/2,yBas-h,w,h*.14); c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.arc(x,yBas-h,w*.5,Math.PI,2*Math.PI); c.stroke(); }
-/* Un trait rouge qui barre un calcul sans le cacher : (x, y) le centre, w la largeur, u (0 → 1) */
-function barreMd14E(c,x,y,w,u=1){ if(u<=0) return; c.strokeStyle=CRAIE.faux; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+14); c.lineTo(x-w/2+w*Math.min(1,u),y+14-28*Math.min(1,u)); c.stroke(); }
+/* Un trait rouge horizontal qui barre un nombre sans le cacher : (x, y) le centre, w la largeur, u (0 → 1) */
+function barreMd14E(c,x,y,w,u=1){ if(u<=0) return; c.strokeStyle=CRAIE.faux; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y); c.lineTo(x-w/2+w*Math.min(1,u),y); c.stroke(); }
 
 FILMS['tables-2-10']=function(outils){
   const NBSP=' ';
@@ -41,7 +41,7 @@ FILMS['tables-2-10']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
 
@@ -87,7 +87,7 @@ FILMS['tables-2-10']=function(outils){
       if(T>=tBrasR&&T<tDouze) etiquetteME(c,'35 bras',528,640,58,{z:zoom(T,tBrasR,.45),coul:'#2b8a3e',lueur:1});
       if(T>=tDouze){ c.fillStyle='rgba(33,37,41,.85)'; c.beginPath(); c.roundRect(268,595,520,96,24); c.fill();
         formuleE(c,T,528,643,['12','=','7','+','5'],[tDouze,tSeptR2,tSeptR2,tPlusR,tCinqR2],72,[CRAIE.faux,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
-        barreMd14E(c,528,643,470,entreE(T,tCinqR2+.2,tCinqR2+.7)); }
+        barreMd14E(c,383,643,92,entreE(T,tCinqR2+.2,tCinqR2+.7)); }
     }
     tab.maj();
   }

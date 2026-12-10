@@ -11,8 +11,9 @@
 /* Une formule écrite mot à mot (comme formuleE), mais chaque morceau prend au moins sa vraie largeur */
 function formuleMd14PE(c,T,x0,y,toks,ts,taille=90,cols=null){ c.font=`800 ${taille}px "Segoe UI"`;
   const w=toks.map(s=>Math.max(s.length>1?taille*(.42+.5*s.length):taille*.98,c.measureText(s).width+taille*.32)), L=w.reduce((a,b)=>a+b,0);
-  let x=x0-L/2; toks.forEach((s,k)=>{ const cx=x+w[k]/2; x+=w[k]; if(T<ts[k]) return; const fin=k===toks.length-1;
-    ecrire(c,s,cx,y,taille*(fin?1.08*zoom(T,ts[k],.4):1),cols?cols[k]:(fin?CRAIE.ok:CRAIE.blanc)); }); }
+  let x=x0-L/2; const X=[]; toks.forEach((s,k)=>{ const cx=x+w[k]/2; X.push(cx); x+=w[k]; if(T<ts[k]) return; const fin=k===toks.length-1;
+    ecrire(c,s,cx,y,taille*(fin?1.08*zoom(T,ts[k],.4):1),cols?cols[k]:(fin?CRAIE.ok:CRAIE.blanc)); }); return X; }
+
 /* Un tabouret à TROIS pieds : (x, yBas), h la hauteur ; lueur (0 → 1) */
 function tabouretMd14PE(c,x,yBas,h,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.12,z); c.save(); c.translate(x,yBas); c.scale(k,k);
   const rx=h*.4, ry=h*.11, ys=-h;
@@ -72,7 +73,7 @@ function atelierMd14PE(c,T=0){ c.fillStyle='#e8c99b'; c.fillRect(-120,-60,1300,8
   c.fillStyle='#b08050'; c.fillRect(-120,640,1300,120);
   c.strokeStyle='#f3d9a4'; c.lineWidth=4; for(let k=0;k<22;k++){ const xx=-60+(k*97)%1200, yy=660+(k*37)%50; c.beginPath(); c.arc(xx,yy,9,0,Math.PI*1.5); c.stroke(); } }
 /* Un trait rouge qui barre un calcul sans le cacher : (x, y) le centre, w la largeur, u (0 → 1) */
-function barreMd14PE(c,x,y,w,u=1){ if(u<=0) return; c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+12); c.lineTo(x-w/2+w*Math.min(1,u),y+12-24*Math.min(1,u)); c.stroke(); }
+function barreMd14PE(c,x,y,w,u=1){ if(u<=0) return; c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y); c.lineTo(x-w/2+w*Math.min(1,u),y); c.stroke(); }
 
 FILMS['tables-2-10']=function(outils){
   const NBSP=' ';
@@ -142,8 +143,8 @@ FILMS['tables-2-10']=function(outils){
       if(T>=tCombienQ) etiquetteME(c,`combien de pieds${NBSP}?`,245,655,52,{z:zoom(T,tCombienQ,.45),coul:'#c2255c',lueur:1});
       return; }
     if(T>=tHuitR) formuleMd14PE(c,T,245,565,['8','×','3','=','24'],[tHuitR,tFoisR,tTroisR,t24R,t24R],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-    if(T>=tOnze){ formuleMd14PE(c,T,245,660,['11','=','8','+','3'],[tOnze,tHuitR2,tHuitR2,tPlusR,tTroisR2],62,[CRAIE.faux,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
-      barreMd14PE(c,245,660,360,entreE(T,tTroisR2+.2,tTroisR2+.7)); }
+    if(T>=tOnze){ const X=formuleMd14PE(c,T,245,660,['11','=','8','+','3'],[tOnze,tHuitR2,tHuitR2,tPlusR,tTroisR2],62,[CRAIE.faux,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
+      barreMd14PE(c,X[0],660,82,entreE(T,tTroisR2+.2,tTroisR2+.7)); }
   }
   /* Q2 : 40 pieds, des chaises de 4 pieds ; réponse : 10 chaises */
   const CH10=[]; for(let j=0;j<2;j++) for(let i=0;i<5;i++) CH10.push([42+103*i,j?400:210]);
