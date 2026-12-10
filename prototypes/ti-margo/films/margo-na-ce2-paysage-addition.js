@@ -121,7 +121,7 @@ FILMS['addition']=function(outils){
     poseeNA(c,T,X0,Y0,2346,'',{taille:TA,res:dec<.01?2404:null,tRes:[tQuatreR2b,tCentR2,tQuatreR2a,t2404],
       retenues:T>=tAvecR2?[{col:'d',t:tAvecR2+.2},{col:'c',t:tRetR2}]:[],lueurs:{d:T>=tCinqR2&&T<tHuitR2?1:0,u:T>=tHuitR2&&T<tAvecR2?1:0}});
     { const col=TA*.8; ecrire(c,'5',X0-col-dec*col,Y0+TA*1.15,TA,CRAIE.blanc); ecrire(c,'8',X0-dec*col,Y0+TA*1.15,TA,CRAIE.blanc); }
-    if(T>=tAvecR2&&T<t8146){ const L=[[tAvecR2+.2,'6 + 8 = 14',515],[tRetR2,'4 + 5 + 1 = 10',570],[t2404,'3 + 1 = 4',625],[tQuatreR2a,'2',680]];
+    if(T>=tAvecR2&&T<t8146){ const L=[[tAvecR2+.2,'6 + 8 = 14',515],[tRetR2,'4 + 5 + 1 = 10',570],[t2404,'3 + 1 = 4',625],[tQuatreR2a,'2 + 0 = 2',680]];
       for(const [t,s,y] of L) if(T>=t) ecrire(c,s,130,y,48*zoom(T,t,.4),CRAIE.blanc,'left'); }
     if(T>=t8146){ c.save(); c.globalAlpha=.75; poseeNA(c,T,X0,520,2346,58,{taille:60,decalBas:2,res:8146,tRes:[t8146,t8146,t8146,t8146],entetes:false,coulRes:CRAIE.faux}); c.restore();
       { const u=entreE(T,tDecale-.2,tDecale+.5); if(u>0){ c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(X0-3*48-38,658); c.lineTo(X0-3*48-38+(3*48+76)*Math.min(1,u),658); c.stroke(); } } }
