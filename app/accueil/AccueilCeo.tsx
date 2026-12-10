@@ -22,6 +22,7 @@ import TuilesAcces from "@/components/accueil/TuilesAcces";
 import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
+import { BilanDimanche, EspaceProfNuit, OffresNuit, TroisEtapes } from "@/components/accueil/BlocsNuit";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -145,14 +146,20 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
       </section>
 
       <main className="mx-auto max-w-6xl px-4 pb-16">
-        {/* 3. FAMILLE À GAUCHE, PROF À DROITE */}
-        <section className="mt-10" aria-label="Pour les familles et les professeurs">
-          <EncartsFamilleProf />
-        </section>
-
-        {blocChatGPT && (
-          <section className="mt-14" aria-label="La différence avec ChatGPT">
-            <DifferenceChatGPT />
+        {/* 3. FAMILLE À GAUCHE, PROF À DROITE — 10/12 : sur /accueil, remplacés par les
+            panneaux BLEU NUIT de la maquette de Frédéric (« j'adore ») ; les encarts
+            restent sur /accueil-2 et /accueil/nouvelle. */}
+        {blocChatGPT ? (
+          <div className="mt-10 space-y-8">
+            <section aria-label="Trois étapes"><TroisEtapes /></section>
+            <section aria-label="Le bilan du dimanche"><BilanDimanche /></section>
+            <section aria-label="Pour les professeurs"><EspaceProfNuit /></section>
+            <section aria-label="La différence avec ChatGPT"><DifferenceChatGPT /></section>
+            <section aria-label="Commencer gratuitement"><OffresNuit /></section>
+          </div>
+        ) : (
+          <section className="mt-10" aria-label="Pour les familles et les professeurs">
+            <EncartsFamilleProf />
           </section>
         )}
         {/* 4. CHOISIS TA CLASSE */}

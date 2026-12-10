@@ -3,6 +3,9 @@
 // 10/12/2026 : bloc repris de la maquette « nouvelle page d'accueil » que
 // Frédéric a préparée en voiture (canevas Claude). C'est la vraie objection des
 // parents : « je demande déjà des exercices à ChatGPT ».
+// Même jour, sur une capture de sa maquette : « on pourrait sur certaines
+// rubriques mettre dans cette forme » → panneau BLEU NUIT, titre à gauche,
+// carte EleveAI bordée de vert. Le reste de l'accueil reste clair.
 // ⛔ Ne rien promettre qui ne soit pas codé : ni « bilan chiffré » (le courriel
 // du dimanche ne voit pas le carnet), ni « diagnostic », ni aucun prix ici.
 
@@ -24,29 +27,28 @@ const ELEVEAI = [
 
 export default function DifferenceChatGPT() {
   return (
-    <div className="mx-auto max-w-4xl">
-      <h2 className="text-center text-2xl font-black leading-tight sm:text-3xl">
-        « Je demande déjà des exercices à ChatGPT. »{" "}
-        <span className="whitespace-nowrap text-teal-800">Voici la différence.</span>
+    <div className="rounded-3xl bg-[#13243F] px-5 py-8 text-slate-100 ring-1 ring-[#2A4A75] sm:px-8 sm:py-12">
+      <h2 className="max-w-2xl text-2xl font-black leading-tight text-white sm:text-4xl">
+        « Je demande déjà des exercices à ChatGPT. » Voici la différence.
       </h2>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
-          <p className="text-lg font-black text-slate-600">Un chatbot généraliste</p>
-          <ul className="mt-3 space-y-2">
+      <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
+        <div className="rounded-2xl p-5 ring-1 ring-[#2A4A75] sm:p-6">
+          <p className="text-lg font-black text-slate-300">Un chatbot généraliste</p>
+          <ul className="mt-3 space-y-2.5">
             {CHATBOT.map((t) => (
-              <li key={t} className="flex gap-2 font-bold text-slate-600">
-                <X className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+              <li key={t} className="flex gap-2 font-semibold text-slate-300">
+                <X className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl bg-emerald-50 p-5 ring-2 ring-emerald-500">
-          <p className="text-lg font-black text-emerald-800">EleveAI</p>
-          <ul className="mt-3 space-y-2">
+        <div className="rounded-2xl bg-[#1A2F52] p-5 ring-2 ring-emerald-400 sm:p-6">
+          <p className="text-lg font-black text-emerald-300">EleveAI</p>
+          <ul className="mt-3 space-y-2.5">
             {ELEVEAI.map((t) => (
-              <li key={t} className="flex gap-2 font-bold text-slate-800">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <li key={t} className="flex gap-2 font-semibold text-white">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span>{t}</span>
               </li>
             ))}
