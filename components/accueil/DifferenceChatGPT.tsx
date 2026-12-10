@@ -10,6 +10,8 @@
 // du dimanche ne voit pas le carnet), ni « diagnostic », ni aucun prix ici.
 
 import { Check, X } from "lucide-react";
+import { PanneauNuit } from "@/components/accueil/BlocsNuit";
+import TiMargoGeste from "@/components/accueil/TiMargoGeste";
 
 const CHATBOT = [
   "Donne la réponse dès qu'on la demande.",
@@ -26,13 +28,18 @@ const ELEVEAI = [
 ];
 
 export default function DifferenceChatGPT() {
+  // 10/12, « rien ne doit être froid » : même panneau chaud que BlocsNuit, Ti Margo
+  // qui réfléchit à la question des parents, puis applaudit sur la carte EleveAI.
   return (
-    <div className="rounded-3xl bg-[#13243F] px-5 py-8 text-slate-100 ring-1 ring-[#2A4A75] sm:px-8 sm:py-12">
-      <h2 className="max-w-2xl text-2xl font-black leading-tight text-white sm:text-4xl">
-        « Je demande déjà des exercices à ChatGPT. » Voici la différence.
-      </h2>
+    <PanneauNuit>
+      <div className="flex items-center gap-3 sm:gap-4">
+        <TiMargoGeste geste="attente" taille={112} className="hidden sm:block" />
+        <h2 className="max-w-2xl text-2xl font-black leading-tight text-white sm:text-4xl">
+          «&nbsp;Je demande déjà des exercices à ChatGPT.&nbsp;» Voici la différence.
+        </h2>
+      </div>
       <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
-        <div className="rounded-2xl p-5 ring-1 ring-[#2A4A75] sm:p-6">
+        <div className="rounded-3xl bg-white/5 p-5 ring-1 ring-slate-500/40 sm:p-6">
           <p className="text-lg font-black text-slate-300">Un chatbot généraliste</p>
           <ul className="mt-3 space-y-2.5">
             {CHATBOT.map((t) => (
@@ -43,8 +50,11 @@ export default function DifferenceChatGPT() {
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl bg-[#1A2F52] p-5 ring-2 ring-emerald-400 sm:p-6">
-          <p className="text-lg font-black text-emerald-300">EleveAI</p>
+        <div className="relative rounded-3xl bg-[#1A2F52] p-5 ring-2 ring-emerald-400 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-lg font-black text-emerald-300">EleveAI, avec Ti Margo</p>
+            <TiMargoGeste geste="bravo" taille={92} className="-my-3" />
+          </div>
           <ul className="mt-3 space-y-2.5">
             {ELEVEAI.map((t) => (
               <li key={t} className="flex gap-2 font-semibold text-white">
@@ -55,6 +65,6 @@ export default function DifferenceChatGPT() {
           </ul>
         </div>
       </div>
-    </div>
+    </PanneauNuit>
   );
 }
