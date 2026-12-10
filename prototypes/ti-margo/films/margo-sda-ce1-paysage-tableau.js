@@ -119,12 +119,12 @@ FILMS['tableau']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
   const OI=[['merle','merle',7],['mésange','mesange',12],['pigeon','pigeon',9]];
   /* le tableau des explications (01 à 03) et celui des questions (x < 512) */
-  const TE={x:170,y:96,lc:[320,200],lh:[96,114,114,114]}, TQ={x:80,y:170,lc:[270,150],lh:[84,100,100,100]};
+  const TE={x:170,y:96,lc:[320,200],lh:[96,114,114,114]}, TQ={x:20,y:150,lc:[330,150],lh:[84,108,108,108]};   /* HD 09/12 : tableau des questions agrandi (libellés trop petits) */
   function tableauOiseaux(c,G,{lL={},lC={},lK={},gros={},dim={},t=1}={}){ const k0=G.lh[1]/114;
     return tableauSda7PE(c,{...G,lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y,w)=>{
-      if(ri===0){ encreSda7P(c,k?'nombre':'oiseau',x,y,(k?42:48)*t,'#1864ab'); return; }
+      if(ri===0){ encreSda7P(c,k?'nombre':'oiseau',x,y,(k?36:48)*t,'#1864ab'); return; }
       const [nom,ty,n]=OI[ri-1]; c.save(); c.globalAlpha=dim[ri]?.35:1;
-      if(k===0){ oiseauSda7PE(c,x-w/2+46*k0,y+6,26*k0,ty); encreSda7P(c,nom,x-w/2+86*k0,y,50*t,'#212529','left'); }
+      if(k===0){ oiseauSda7PE(c,x-w/2+58*k0,y+6,26*k0,ty); encreSda7P(c,nom,x-w/2+106*k0,y,46*t,'#212529','left');   /* HD 09/12 : le nom ne touche plus l'oiseau */ }
       else encreSda7P(c,String(n),x,y,64*t*(gros[ri]||1),gros[ri]>1?ROUGE:'#212529');
       c.restore(); }}); }
   /* le doigt : il descend la 1re colonne jusqu'à la ligne ri (u1 de 0 à 1), puis va à droite jusqu'au nombre (u2) */
@@ -145,16 +145,16 @@ FILMS['tableau']=function(outils){
       const lK={}, gros={};
       if(enR){ [[tSept2,1],[tNeuf2,3],[tDouze2r,2]].forEach(([t,ri])=>{ if(T>=t) lK[ri+',1']=Math.min(1,entreE(T,t,t+.25)); });
         if(T>=tPetit2-.6){ lK['2,1']=.2; lK['3,1']=.2; gros[1]=1+.35*douxE(entreE(T,tPetit2-.6,tPetit2)); } }
-      tableauOiseaux(c,TQ,{lK,gros,lL:enR&&T>=tMerle2?{1:1}:{},t:.8});
+      tableauOiseaux(c,TQ,{lK,gros,lL:enR&&T>=tMerle2?{1:1}:{},t:.95});
       if(!enR&&T>=tMoinsQ2) etiquetteME(c,'le moins',300,100,56,{z:zoom(T,tMoinsQ2,.45),coul:ROSE});
       if(enR&&T>=tPetit2-.6) etiquetteME(c,'le plus petit',300,100,52,{z:zoom(T,tPetit2-.6,.45),coul:ROUGE});
-      if(enR&&T>=tMerle2) etiquetteME(c,`le merle${NBSP}!`,300,600,52,{z:zoom(T,tMerle2,.45),coul:VERT,lueur:1});
+      if(enR&&T>=tMerle2) etiquetteME(c,`le merle${NBSP}!`,260,608,50,{z:zoom(T,tMerle2,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : combien de pigeons ? réponse : le doigt trouve la ligne des pigeons, puis le 9 */
       parcSda7PE(c); c.fillStyle='rgba(255,255,255,.35)'; c.fillRect(-170,-40,1396,800); const enR=T>=r1;
       const lK=enR&&T>=tNeuf4?{'3,1':1}:{}, lL=enR&&T>=tPigeons4?{3:.6}:{};
-      const R=tableauOiseaux(c,TQ,{lK,lL,t:.8});
+      const R=tableauOiseaux(c,TQ,{lK,lL,t:.95});
       if(!enR&&T>=tPigeonsQ1){ oiseauSda7PE(c,200,95,34,'pigeon'); rondNombreE(c,'?',330,95,44,{z:zoom(T,tPigeonsQ1,.5),coul:ORANGE}); }
       if(enR){ c.save(); c.globalAlpha=1-entreE(T,tNeuf4+.4,tNeuf4+.9); doigtLigne(c,R,TQ,3,entreE(T,tCherche4,tPigeons4+.3),entreE(T,tLis4-.1,tNeuf4),.6); c.restore();
         if(T>=tNeuf4) etiquetteME(c,`9 pigeons`,300,100,56,{z:zoom(T,tNeuf4,.45),coul:VERT,lueur:1}); }
