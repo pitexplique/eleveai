@@ -9,10 +9,10 @@
    ============================================================ */
 
 /* Les centres d'une formule mot à mot, et la formule */
-function centresMd17PE(c,x0,toks,taille){ c.font=`800 ${taille}px "Segoe UI"`;
+function centresMd17PE(c,x0,toks,taille,ecart=0){ c.font=`800 ${taille}px "Segoe UI"`;
   const w=toks.map(s=>Math.max(s.length>1?taille*(.42+.5*s.length):taille*.98,c.measureText(s).width+taille*.32)), L=w.reduce((a,b)=>a+b,0);
-  let x=x0-L/2; return w.map(v=>{ const cx=x+v/2; x+=v; return cx; }); }
-function formuleMd17PE(c,T,x0,y,toks,ts,taille=90,cols=null){ const X=centresMd17PE(c,x0,toks,taille);
+  let x=x0-(L+ecart)/2; return w.map((v,k)=>{ if(k===w.length-1) x+=ecart; const cx=x+v/2; x+=v; return cx; }); }
+function formuleMd17PE(c,T,x0,y,toks,ts,taille=90,cols=null,ecart=0){ const X=centresMd17PE(c,x0,toks,taille,ecart);
   toks.forEach((s,k)=>{ if(T<ts[k]) return; const fin=k===toks.length-1; ecrire(c,s,X[k],y,taille*(fin?1.08*zoom(T,ts[k],.4):1),cols?cols[k]:(fin?CRAIE.ok:CRAIE.blanc)); }); }
 /* Un biscuit rond : (x, y), r */
 function biscuitMd17PE(c,x,y,r){ c.fillStyle='#e0a458'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.strokeStyle='#b07030'; c.lineWidth=Math.max(2,r*.1); c.stroke();
@@ -102,11 +102,11 @@ FILMS['facteur-produit']=function(outils){
   }
 
   /* Q1 : une plaque de 4 rangées de 9 ; 4 × 9 = 36 */
-  function question1(c,T){ const enR=T>=r1, toks=['4','×','9','=','36'], X=centresMd17PE(c,257,toks,88);
+  function question1(c,T){ const enR=T>=r1, toks=['4','×','9','=','36'], X=centresMd17PE(c,235,toks,80,26);
     plaqueMd17PE(c,30,60,9,4,48,{opts:(i,j)=>enR||T>=tQuatreQ+j*.12});
-    formuleMd17PE(c,T,257,370,toks,enR?[0,0,0,0,0]:[tQuatreQ,tFoisQ,tNeufQ,t36Q,t36Q],88,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,enR?CRAIE.ok:CRAIE.blanc]);
-    if(!enR){ if(T>=t36Q2) cercle(c,X[4],370,74,CRAIE.jaune,entreE(T,t36Q2,t36Q2+.4)); if(T>=tAppelle) ecrire(c,'?',X[4],500,110*(.92+.08*Math.sin(T*4))*zoom(T,tAppelle,.5),CRAIE.jaune); return; }
-    c.fillStyle='rgba(140,233,154,.22)'; c.beginPath(); c.arc(X[4],370,72,0,7); c.fill(); cercle(c,X[4],370,74,CRAIE.ok,1);
+    formuleMd17PE(c,T,235,370,toks,enR?[0,0,0,0,0]:[tQuatreQ,tFoisQ,tNeufQ,t36Q,t36Q],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,enR?CRAIE.ok:CRAIE.blanc],26);
+    if(!enR){ if(T>=t36Q2) cercle(c,X[4],370,70,CRAIE.jaune,entreE(T,t36Q2,t36Q2+.4)); if(T>=tAppelle) ecrire(c,'?',X[4],500,110*(.92+.08*Math.sin(T*4))*zoom(T,tAppelle,.5),CRAIE.jaune); return; }
+    c.fillStyle='rgba(140,233,154,.22)'; c.beginPath(); c.arc(X[4],370,68,0,7); c.fill(); cercle(c,X[4],370,70,CRAIE.ok,1);
     if(T>=tProduitR){ etiquetteME(c,'le produit',360,640,54,{z:zoom(T,tProduitR,.45),coul:'#2b8a3e',lueur:1}); flecheMd17PE(c,X[4],600,X[4],450,VE,entreE(T,tProduitR,tProduitR+.5)); }
     if(T>=tFacteursR){ const xm=(X[0]+X[2])/2, u=entreE(T,tFacteursR,tFacteursR+.5); etiquetteME(c,'facteurs',xm,520,54,{z:zoom(T,tFacteursR,.45),coul:'#1864ab'});
       flecheMd17PE(c,xm-60,480,X[0],420,BL,u); flecheMd17PE(c,xm+60,480,X[2],420,BL,u); }
@@ -127,9 +127,9 @@ FILMS['facteur-produit']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tFacteursA){ ecrire(c,`facteurs${NBSP}:`,0,175,60*zoom(T,tFacteursA,.4),BL,'left'); ecrire(c,`les nombres qu'on multiplie`,60,250,50,CRAIE.blanc,'left'); }
+      if(T>=tFacteursA){ ecrire(c,`facteurs${NBSP}:`,0,175,60*zoom(T,tFacteursA,.4),BL,'left'); ecrire(c,`les nombres qu'on multiplie`,60,250,62,CRAIE.blanc,'left'); }
       if(T>=tProduitA) ecrire(c,`produit${NBSP}: le résultat`,0,380,60*zoom(T,tProduitA,.4),VE,'left');
-      if(T>=tMultA){ ecrire(c,`multiple de 4${NBSP}:`,0,505,60*zoom(T,tMultA,.4),CRAIE.jaune,'left'); ecrire(c,'dans la table de 4',60,580,50,CRAIE.blanc,'left'); }
+      if(T>=tMultA){ ecrire(c,`multiple de 4${NBSP}:`,0,505,60*zoom(T,tMultA,.4),CRAIE.jaune,'left'); ecrire(c,'dans la table de 4',60,580,62,CRAIE.blanc,'left'); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }

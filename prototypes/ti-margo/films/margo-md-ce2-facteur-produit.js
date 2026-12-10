@@ -53,7 +53,6 @@ FILMS['facteur-produit']=function(outils){
     const enR=T>=r;
     if(enR){ /* la réponse : tableau opaque ; facteurs et produit */
       c.fillStyle='#1f3b2c'; c.fillRect(-200,-200,1456,1120);
-      cibleMd17E(c,120,590,80); for(const [dx,dy,a] of [[-6,-4,-.5],[6,4,-.2],[0,-10,-.8]]) flecheArcMd17E(c,120+dx,590+dy,a-Math.PI*.85,90);
       formuleE(c,T,528,250,TOK,[0,0,0,0,0],TA,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       if(T>=tFacteursR){ const u=entreE(T,tFacteursR,tFacteursR+.5), xm=(XC[0]+XC[2])/2;
         c.fillStyle='rgba(116,192,252,.22)'; for(const k of [0,2]){ c.beginPath(); c.arc(XC[k],250,82,0,7); c.fill(); }
