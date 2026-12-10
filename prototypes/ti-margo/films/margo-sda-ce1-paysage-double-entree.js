@@ -100,12 +100,12 @@ FILMS['double-entree']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
   const V=[[4,6],[5,3]];
   /* le tableau des explications (01 à 03) et celui des questions (x < 512) */
-  const TE={x:170,y:70,lc:[270,230,230],lh:[120,124,124]}, TQ={x:60,y:160,lc:[175,135,135],lh:[130,140,140],t:.75,kn:1.25};
+  const TE={x:170,y:70,lc:[270,230,230],lh:[120,124,124]}, TQ={x:14,y:160,lc:[215,138,138],lh:[130,140,140],t:.95,kn:1.05,tn:42,th:36};   /* HD 09/12 : libellés des questions agrandis (39 → 49 px) */
   function tableauMed(c,G,{lL={},lC={},lK={},dimL=0}={}){ const t=G.t??G.lc[1]/230;
     return tableau8(c,{...G,entete:'deux',lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y,w,h)=>{
       if(ri===0&&k===0) return;
-      if(ri===0){ medailleSda8PE(c,x,y-2*t,24*t,k===1?'or':'argent'); encreSda8P(c,k===1?'or':'argent',x,y+h/2-22*t,46*t,'#1864ab'); return; }
-      if(k===0){ encreSda8P(c,ri===1?'filles':'garçons',x,y,52*t,'#1864ab'); return; }
+      if(ri===0){ medailleSda8PE(c,x,y-2*t,24*t,k===1?'or':'argent'); encreSda8P(c,k===1?'or':'argent',x,y+h/2-(G.th?26:22*t),G.th??46*t,'#1864ab'); return; }
+      if(k===0){ encreSda8P(c,ri===1?'filles':'garçons',x,y,G.tn??52*t,'#1864ab'); return; }
       encreSda8P(c,String(V[ri-1][k-1]),x,y,72*t*(G.kn||1)); }}); }
   function tableau8(c,o){ return tableauSda8PE(c,o); }
   /* les deux doigts : l'un suit la ligne ri (u1), l'autre descend la colonne k (u2) ; ils s'arrêtent au bord de la case */
