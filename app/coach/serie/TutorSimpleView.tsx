@@ -24,6 +24,7 @@ import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 import AQuoiCaSert from "./AQuoiCaSert";
 import PaveNumerique from "./PaveNumerique";
 import PaveLycee from "./PaveLycee";
+import ScenePlanche from "./ScenePlanche";
 import { clavierReponse, paveLycee } from "@/lib/tutor-v4/paveNumerique";
 
 type TutorSimpleViewProps = {
@@ -259,6 +260,185 @@ export default function TutorSimpleView({
     </button>
   );
 
+  /* ⭐ 10/12/2026 — la scène planche : symétrie axiale de 6e (essai en
+     classe), ou partout avec `?planche=1` ; `?planche=0` la coupe. */
+  const [plancheUrl, setPlancheUrl] = useState<string | null>(null);
+  useEffect(() => {
+    setPlancheUrl(new URLSearchParams(window.location.search).get("planche"));
+  }, []);
+  const planche =
+    plancheUrl === "1" ||
+    (plancheUrl !== "0" && classe === "6e" && currentQuestion?.notionId === "sym_axiale");
+
+  /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle
+     et à la scène planche (ScenePlanche.tsx, 10/12/2026). */
+  const renderReponse = (currentQuestion: TutorQuestionOption, planche: boolean) =>
+    currentQuestion.format === "qcm" && currentQuestion.choices?.length ? (
+                  <div
+                    /* ⭐ 14/11/2026 — Frédéric : « les rangées verticales prennent
+                       beaucoup de place, remplace-les par des lignes ». Des choix
+                       courts (un nombre, « 12 € », « un cube ») se posent côte à
+                       côte : 2 par ligne au téléphone, tous sur une ligne dès
+                       qu'il y a la place. Une phrase longue garde sa ligne. */
+                    ref={grilleChoixRef}
+                    className="group/choix grid gap-3"
+                    data-colonnes={colonnesChoix}
+                    style={{ gridTemplateColumns: `repeat(${colonnesChoix}, minmax(0, 1fr))` }}
+                    role="group"
+                    aria-label="Réponses possibles : utilise Tab pour les parcourir, Entrée pour choisir"
+                  >
+                    {currentQuestion.choices.map((choice, index) => {
+                      const lettre = ["A", "B", "C", "D", "E", "F"][index] ?? `${index + 1}`;
+                      /* ⭐ LE CHOIX CLIQUÉ S'ALLUME AU CLIC (14/09/2026).
+                         Frédéric : « quand je clique je dois cliquer plusieurs
+                         fois ». Le premier clic partait bien, mais pendant la
+                         seconde de correction les quatre boutons se grisaient
+                         pareil : rien ne disait LEQUEL avait été pris, donc on
+                         recliquait. Le choix envoyé reste plein et cerclé,
+                         les autres s'effacent. `answer` porte déjà ce choix
+                         (handleQcmClick), aucun état en plus. */
+                      const enCours = busy && answer === choice;
+                      /* ⭐ COACH SONORE (08/10/2026) — la voix dit « Réponse A,
+                         … » : la lettre doit donc SE VOIR sur le bouton, sinon
+                         l'élève qui ne lit pas ne sait pas lequel est « A ».
+                         Et chaque choix s'écoute seul (🔊 à sa droite), pour
+                         réentendre une réponse sans relancer toute la question. */
+                      return (
+                        <div
+                          key={`${choice}-${index}`}
+                          data-choix-planche={planche ? "" : undefined}
+                          style={planche ? { animationDelay: `${0.25 + index * 0.35}s` } : undefined}
+                          className="flex min-w-0 items-stretch gap-2"
+                        >
+                          <button
+                            type="button"
+                            data-choix=""
+                            onClick={() => onQcmClick(choice)}
+                            disabled={busy}
+                            aria-label={`Réponse ${lettre} : ${choice}`}
+                            aria-busy={enCours || undefined}
+                            className={`flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border px-4 text-left font-semibold text-slate-900 shadow-sm ${boardChoiceClass} ${
+                              enCours
+                                ? "border-sky-500 bg-sky-50 ring-2 ring-sky-400"
+                                : "border-slate-300 bg-white hover:bg-sky-50 disabled:opacity-50"
+                            }`}
+                          >
+                            <span className="flex min-w-0 items-center gap-3">
+                              <span
+                                aria-hidden="true"
+                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-base font-black text-sky-700"
+                              >
+                                {lettre}
+                              </span>
+                              <span
+                                data-choix-texte=""
+                                className="min-w-0 group-data-[colonnes=1]/choix:hyphens-auto group-data-[colonnes=1]/choix:[overflow-wrap:anywhere]"
+                              >
+                                <MarkdownMath inline>{choice}</MarkdownMath>
+                              </span>
+                            </span>
+                            {enCours ? (
+                              <span
+                                aria-hidden="true"
+                                className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-sky-500 border-t-transparent"
+                              />
+                            ) : null}
+                          </button>
+                          {speechOk ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                speakText(
+                                  // « A : … » se dit dans toutes les langues du coach.
+                                  `${lettre} : ${textePourLaVoix(choice, speechLang)}`,
+                                  speechLang,
+                                )
+                              }
+                              aria-label={`Écouter la réponse ${lettre}`}
+                              title={`Écouter la réponse ${lettre}`}
+                              className="flex w-12 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-xl text-sky-700 shadow-sm hover:bg-sky-100"
+                            >
+                              🔊
+                            </button>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : currentQuestion.format === "short" && paveLycee(classe, currentQuestion.expected[0]) ? (
+                  /* ⭐ 26/11/2026 — le pavé du lycée (« − », « eˣ »). Voir PaveLycee.tsx. */
+                  <PaveLycee
+                    key={currentQuestion.id}
+                    exp={paveLycee(classe, currentQuestion.expected[0])?.exp ?? false}
+                    saisie={answer}
+                    setSaisie={setAnswer}
+                    onEnvoyer={onQcmClick}
+                    disabled={busy}
+                    grand={classBoard}
+                  />
+                ) : currentQuestion.format === "short" && currentQuestion.saisie === "pave" ? (
+                  /* ⭐ 14/11/2026 — le pavé numérique enfant (façon IXL) : on
+                     clique, on ne tape pas. Voir PaveNumerique.tsx. */
+                  <PaveNumerique
+                    key={currentQuestion.id}
+                    attendue={currentQuestion.expected[0]}
+                    classe={classe}
+                    saisie={answer}
+                    setSaisie={setAnswer}
+                    onEnvoyer={onQcmClick}
+                    disabled={busy}
+                    grand={classBoard}
+                  />
+                ) : currentQuestion.format === "open" ? (
+                  <div className="space-y-4">
+                    <textarea
+                      value={answer}
+                      onChange={(event) => setAnswer(event.target.value)}
+                      onKeyDown={onInputKeyDown}
+                      disabled={busy}
+                      rows={5}
+                      aria-label="Ta réponse"
+                      className={`w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-sky-500 ${boardInputClass}`}
+                      placeholder="Ta réponse..."
+                    />
+                    <button
+                      type="button"
+                      onClick={onSubmit}
+                      disabled={busy}
+                      className="rounded-md bg-lime-500 px-8 py-3 text-base font-black text-white shadow-sm hover:bg-lime-600 disabled:opacity-60"
+                    >
+                      Valider
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <input
+                      value={answer}
+                      onChange={(event) => setAnswer(event.target.value)}
+                      onKeyDown={onInputKeyDown}
+                      disabled={busy}
+                      aria-label="Ta réponse"
+                      // Réponse = un nombre : clavier chiffres avec la virgule
+                      // (voir clavierReponse, parcours élève du 24/11).
+                      inputMode={clavierReponse(currentQuestion.expected[0])}
+                      enterKeyHint="send"
+                      autoComplete="off"
+                      className={`w-full max-w-sm rounded-md border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-sky-500 ${boardShortInputClass}`}
+                      placeholder="Réponse"
+                    />
+                    <div>
+                      <button
+                        type="button"
+                        onClick={onSubmit}
+                        disabled={busy}
+                        className="rounded-md bg-lime-500 px-8 py-3 text-base font-black text-white shadow-sm hover:bg-lime-600 disabled:opacity-60"
+                      >
+                        Valider
+                      </button>
+                    </div>
+                  </div>
+                );
+
   return (
     <main
       /* ⭐ Voir TutorV4Client : le cycle 2 lit dans la police de l'école. */
@@ -459,6 +639,87 @@ export default function TutorSimpleView({
 
             {wrongAnswerPanelOpen ? (
               wrongAnswerPanel
+            ) : currentQuestion && planche ? (
+              /* ⭐ 10/12/2026 — la question posée comme une image de la planche
+                 Ti Margo (voir ScenePlanche.tsx). */
+              <div className="mx-auto max-w-6xl">
+                <div className="mb-5 flex flex-wrap items-center gap-2 text-sm font-bold text-slate-500">
+                  <span className="rounded-full bg-amber-100 px-3 py-1 text-amber-800">
+                    Niveau {currentQuestion.meta.starLevel}
+                  </span>
+                  {ficheLink}
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-700">
+                    {microLabel ?? "Entraînement"}
+                  </span>
+                </div>
+
+                <ScenePlanche
+                  grand={classBoard}
+                  tableau={
+                    currentQuestion.canvas ? (
+                      <div className="max-w-full overflow-x-auto rounded-lg bg-white p-2 shadow-md">
+                        {renderCanvas(currentQuestion)}
+                      </div>
+                    ) : (
+                      /* Sans dessin, l'énoncé s'écrit à la craie au tableau. */
+                      <MarkdownMath className={`text-center font-black text-white ${classBoard ? "text-4xl" : "text-2xl sm:text-3xl"}`}>
+                        {currentQuestion.text}
+                      </MarkdownMath>
+                    )
+                  }
+                  carte={
+                    <>
+                      <div
+                        ref={questionRef}
+                        tabIndex={-1}
+                        role="group"
+                        aria-label={`Question. ${readableQuestion}`}
+                        className="outline-none"
+                      >
+                        {currentQuestion.canvas ? (
+                          <MarkdownMath className={`mb-3 text-center font-bold text-slate-950 ${classBoard ? "text-2xl leading-snug" : "text-lg leading-snug"}`}>
+                            {currentQuestion.text}
+                          </MarkdownMath>
+                        ) : null}
+                      </div>
+                      {questionListenButton ? (
+                        <div className="mb-4 flex justify-center">{questionListenButton}</div>
+                      ) : null}
+                      {currentQuestion.audioSrc ? (
+                        <div className="mb-4">
+                          <AudioBoost
+                            key={currentQuestion.audioSrc}
+                            src={currentQuestion.audioSrc}
+                            autoPlay
+                            autoPlayDelay={autoRead ? 2600 : 120}
+                            gain={3.5}
+                          />
+                        </div>
+                      ) : null}
+                      {currentQuestion.aDicter && speechOk ? (
+                        <div className="mb-4 flex justify-center">
+                          <button
+                            type="button"
+                            onClick={() => speakText(currentQuestion.aDicter ?? "", "fr", { rate: 0.8 })}
+                            className="rounded-2xl border-2 border-sky-300 bg-sky-50 px-5 py-3 text-lg font-bold text-sky-700 shadow-sm hover:bg-sky-100"
+                          >
+                            🔊 Écoute le mot
+                          </button>
+                        </div>
+                      ) : null}
+                      {renderReponse(currentQuestion, true)}
+                    </>
+                  }
+                />
+
+                <div role="status" aria-live="assertive" className="mt-5">
+                  {feedback ? (
+                    <div className="rounded-lg bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
+                      <MarkdownMath>{feedback}</MarkdownMath>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             ) : currentQuestion ? (
               <div className="mx-auto max-w-3xl">
                 <div className="mb-5 flex flex-wrap items-center gap-2 text-sm font-bold text-slate-500">
@@ -530,166 +791,7 @@ export default function TutorSimpleView({
                   </div>
                 ) : null}
 
-                {currentQuestion.format === "qcm" && currentQuestion.choices?.length ? (
-                  <div
-                    /* ⭐ 14/11/2026 — Frédéric : « les rangées verticales prennent
-                       beaucoup de place, remplace-les par des lignes ». Des choix
-                       courts (un nombre, « 12 € », « un cube ») se posent côte à
-                       côte : 2 par ligne au téléphone, tous sur une ligne dès
-                       qu'il y a la place. Une phrase longue garde sa ligne. */
-                    ref={grilleChoixRef}
-                    className="group/choix grid gap-3"
-                    data-colonnes={colonnesChoix}
-                    style={{ gridTemplateColumns: `repeat(${colonnesChoix}, minmax(0, 1fr))` }}
-                    role="group"
-                    aria-label="Réponses possibles : utilise Tab pour les parcourir, Entrée pour choisir"
-                  >
-                    {currentQuestion.choices.map((choice, index) => {
-                      const lettre = ["A", "B", "C", "D", "E", "F"][index] ?? `${index + 1}`;
-                      /* ⭐ LE CHOIX CLIQUÉ S'ALLUME AU CLIC (14/09/2026).
-                         Frédéric : « quand je clique je dois cliquer plusieurs
-                         fois ». Le premier clic partait bien, mais pendant la
-                         seconde de correction les quatre boutons se grisaient
-                         pareil : rien ne disait LEQUEL avait été pris, donc on
-                         recliquait. Le choix envoyé reste plein et cerclé,
-                         les autres s'effacent. `answer` porte déjà ce choix
-                         (handleQcmClick), aucun état en plus. */
-                      const enCours = busy && answer === choice;
-                      /* ⭐ COACH SONORE (08/10/2026) — la voix dit « Réponse A,
-                         … » : la lettre doit donc SE VOIR sur le bouton, sinon
-                         l'élève qui ne lit pas ne sait pas lequel est « A ».
-                         Et chaque choix s'écoute seul (🔊 à sa droite), pour
-                         réentendre une réponse sans relancer toute la question. */
-                      return (
-                        <div key={`${choice}-${index}`} className="flex min-w-0 items-stretch gap-2">
-                          <button
-                            type="button"
-                            data-choix=""
-                            onClick={() => onQcmClick(choice)}
-                            disabled={busy}
-                            aria-label={`Réponse ${lettre} : ${choice}`}
-                            aria-busy={enCours || undefined}
-                            className={`flex min-w-0 flex-1 items-center justify-between gap-3 rounded-lg border px-4 text-left font-semibold text-slate-900 shadow-sm ${boardChoiceClass} ${
-                              enCours
-                                ? "border-sky-500 bg-sky-50 ring-2 ring-sky-400"
-                                : "border-slate-300 bg-white hover:bg-sky-50 disabled:opacity-50"
-                            }`}
-                          >
-                            <span className="flex min-w-0 items-center gap-3">
-                              <span
-                                aria-hidden="true"
-                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-base font-black text-sky-700"
-                              >
-                                {lettre}
-                              </span>
-                              <span
-                                data-choix-texte=""
-                                className="min-w-0 group-data-[colonnes=1]/choix:hyphens-auto group-data-[colonnes=1]/choix:[overflow-wrap:anywhere]"
-                              >
-                                <MarkdownMath inline>{choice}</MarkdownMath>
-                              </span>
-                            </span>
-                            {enCours ? (
-                              <span
-                                aria-hidden="true"
-                                className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-sky-500 border-t-transparent"
-                              />
-                            ) : null}
-                          </button>
-                          {speechOk ? (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                speakText(
-                                  // « A : … » se dit dans toutes les langues du coach.
-                                  `${lettre} : ${textePourLaVoix(choice, speechLang)}`,
-                                  speechLang,
-                                )
-                              }
-                              aria-label={`Écouter la réponse ${lettre}`}
-                              title={`Écouter la réponse ${lettre}`}
-                              className="flex w-12 shrink-0 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-xl text-sky-700 shadow-sm hover:bg-sky-100"
-                            >
-                              🔊
-                            </button>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ) : currentQuestion.format === "short" && paveLycee(classe, currentQuestion.expected[0]) ? (
-                  /* ⭐ 26/11/2026 — le pavé du lycée (« − », « eˣ »). Voir PaveLycee.tsx. */
-                  <PaveLycee
-                    key={currentQuestion.id}
-                    exp={paveLycee(classe, currentQuestion.expected[0])?.exp ?? false}
-                    saisie={answer}
-                    setSaisie={setAnswer}
-                    onEnvoyer={onQcmClick}
-                    disabled={busy}
-                    grand={classBoard}
-                  />
-                ) : currentQuestion.format === "short" && currentQuestion.saisie === "pave" ? (
-                  /* ⭐ 14/11/2026 — le pavé numérique enfant (façon IXL) : on
-                     clique, on ne tape pas. Voir PaveNumerique.tsx. */
-                  <PaveNumerique
-                    key={currentQuestion.id}
-                    attendue={currentQuestion.expected[0]}
-                    classe={classe}
-                    saisie={answer}
-                    setSaisie={setAnswer}
-                    onEnvoyer={onQcmClick}
-                    disabled={busy}
-                    grand={classBoard}
-                  />
-                ) : currentQuestion.format === "open" ? (
-                  <div className="space-y-4">
-                    <textarea
-                      value={answer}
-                      onChange={(event) => setAnswer(event.target.value)}
-                      onKeyDown={onInputKeyDown}
-                      disabled={busy}
-                      rows={5}
-                      aria-label="Ta réponse"
-                      className={`w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-sky-500 ${boardInputClass}`}
-                      placeholder="Ta réponse..."
-                    />
-                    <button
-                      type="button"
-                      onClick={onSubmit}
-                      disabled={busy}
-                      className="rounded-md bg-lime-500 px-8 py-3 text-base font-black text-white shadow-sm hover:bg-lime-600 disabled:opacity-60"
-                    >
-                      Valider
-                    </button>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <input
-                      value={answer}
-                      onChange={(event) => setAnswer(event.target.value)}
-                      onKeyDown={onInputKeyDown}
-                      disabled={busy}
-                      aria-label="Ta réponse"
-                      // Réponse = un nombre : clavier chiffres avec la virgule
-                      // (voir clavierReponse, parcours élève du 24/11).
-                      inputMode={clavierReponse(currentQuestion.expected[0])}
-                      enterKeyHint="send"
-                      autoComplete="off"
-                      className={`w-full max-w-sm rounded-md border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none focus:border-sky-500 ${boardShortInputClass}`}
-                      placeholder="Réponse"
-                    />
-                    <div>
-                      <button
-                        type="button"
-                        onClick={onSubmit}
-                        disabled={busy}
-                        className="rounded-md bg-lime-500 px-8 py-3 text-base font-black text-white shadow-sm hover:bg-lime-600 disabled:opacity-60"
-                      >
-                        Valider
-                      </button>
-                    </div>
-                  </div>
-                )}
+                {renderReponse(currentQuestion, false)}
 
                 {/* Région live : le lecteur d'écran annonce le résultat tout seul.
                     Toujours présente dans le DOM pour que le changement soit lu. */}
