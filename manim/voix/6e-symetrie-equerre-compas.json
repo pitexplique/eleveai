@@ -1,0 +1,17 @@
+{
+  "00-garde": "Tracer le symétrique sur papier blanc. Avec l'équerre, puis le compas.",
+  "01-situation": "Voici Elio. Il est menuisier : il fabrique des portes de placard en bois. Sur sa planche, pas de carreaux. Il doit tracer l'image de la poignée A par rapport à la droite d.",
+  "02-equerre": "Étape 1, l'équerre. On pose un côté de l'angle droit le long de l'axe d. On fait glisser l'équerre jusqu'au point A. On trace la perpendiculaire à d qui passe par A. Elle coupe l'axe au point H.",
+  "03-compas": "Étape 2, le compas. On pique la pointe sur H. On ouvre jusqu'au point A. On tourne de l'autre côté de l'axe et on coupe la perpendiculaire. C'est A prime.",
+  "04-pourquoi": "Le compas garde la même ouverture : H A et H A prime sont égaux. Pas besoin de mesurer.",
+  "05-question": "Question ! Pour tracer la perpendiculaire à l'axe qui passe par A, quel outil prend-on ? A : l'équerre. B : le compas. C : le rapporteur. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. L'angle droit de l'équerre trace la perpendiculaire. Le compas sert ensuite à reporter la distance.",
+  "06-piege": "Attention au piège ! Ici, la pointe du compas est piquée sur A. L'arc reste du mauvais côté de l'axe. On pique toujours sur l'axe, au point H.",
+  "07-figure": "Pour un triangle, on refait les deux étapes pour chaque sommet. Puis on relie A prime, B prime et C prime à la règle.",
+  "08-question": "Question ! Pour tracer le symétrique d'un triangle sur papier blanc, combien de reports au compas fait-on ? A : 1 seul. B : 3, un par sommet. C : aucun. Mets pause, et choisis !",
+  "08b-reponse": "Réponse B. Un sommet, une perpendiculaire, un report au compas. 3 sommets, 3 reports.",
+  "09-defi": "À toi de jouer ! La porte d'Elio fait 50 centimètres de large. L'axe d est au milieu. La poignée A est à 7 centimètres de l'axe, à gauche. À combien de centimètres du bord droit est la poignée A prime ? Mets pause, et cherche !",
+  "09b-correction": "Correction. L'axe est au milieu : 25 centimètres de chaque côté. A prime est à 7 centimètres de l'axe, à droite. 25 moins 7, 18 centimètres du bord droit.",
+  "10-finale": "Ce que tu as appris. Sur papier blanc, l'équerre trace la perpendiculaire à l'axe par le point. Le compas, pointe sur l'axe, reporte la distance de l'autre côté.",
+  "11-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,17 @@
+{
+  "00-garde": "Tracer le symétrique sur un quadrillage. On compte les carreaux depuis l'axe.",
+  "01-situation": "Voici Soline. Elle est carreleuse : elle pose des mosaïques dans les salles de bain. Sa mosaïque est dessinée à gauche d'une ligne rouge, l'axe d. Elle doit poser la même, retournée, à droite.",
+  "02-compter": "Le coin A est à 3 carreaux de l'axe. On compte 3 carreaux de l'autre côté de l'axe, sur la même ligne. On pose A prime.",
+  "03-sommets": "On fait pareil pour chaque sommet. B est à 1 carreau de l'axe : B prime aussi. C est à 4 carreaux : C prime aussi. Puis on relie A prime, B prime et C prime.",
+  "04-verifier": "Pour vérifier, on plie le long de l'axe : la figure et son image se superposent.",
+  "05-question": "Question ! Le point E est à 5 carreaux à gauche de l'axe. Où est E prime ? A : à 5 carreaux à gauche de l'axe, plus haut. B : à 5 carreaux à droite de l'axe, sur la même ligne. C : à 10 carreaux à droite de l'axe. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Même ligne, même nombre de carreaux, de l'autre côté de l'axe.",
+  "06-piege": "Attention au piège ! Ici, on a compté 3 carreaux depuis le point A. A prime est trop près de l'axe. On compte toujours depuis l'axe.",
+  "07-axe-penche": "Et si l'axe est penché, sur la diagonale des carreaux ? On ne suit plus les lignes. On suit les diagonales des carreaux, à angle droit avec l'axe. A est à 2 diagonales de l'axe : A prime aussi.",
+  "08-question": "Question ! L'axe suit la diagonale des carreaux. Pour placer l'image d'un point, comment avance-t-on ? A : tout droit, sur la ligne. B : tout droit, vers le bas. C : en diagonale des carreaux, à angle droit avec l'axe. Mets pause, et choisis !",
+  "08b-reponse": "Réponse C. On avance toujours à angle droit avec l'axe. Ici, en diagonale des carreaux.",
+  "09-defi": "À toi de jouer ! À gauche de l'axe, Soline a posé 9 carreaux bleus. Sur l'axe, 3 carreaux bleus. Combien de carreaux bleus en tout, une fois l'image posée ? Mets pause, et cherche !",
+  "09b-correction": "Correction. Les 9 carreaux de gauche ont 9 images à droite. Les 3 carreaux de l'axe sont leur propre image. 9 plus 9 plus 3, 21 carreaux bleus.",
+  "10-finale": "Ce que tu as appris. Sur un quadrillage, on compte les carreaux entre le point et l'axe. On en compte autant de l'autre côté, à angle droit avec l'axe. Chaque sommet, puis on relie.",
+  "11-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace le plan du terrain de foot de l'école, sur une feuille blanche. Le point de penalty de gauche est placé. Celui de droite… je le mets à l'œil !",
+  "01-tester": "Je plie le plan pour vérifier… Raté ! Mon point de penalty est à côté.",
+  "02-question": "Question ! Sur une feuille blanche, quels outils faut-il pour placer le symétrique d'un point ? A : le crayon et la gomme. B : seulement la règle. C : l'équerre, puis le compas. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! L'équerre trace la perpendiculaire à la ligne du milieu. Le compas, pointe sur cette ligne, reporte la distance.",
+  "03-ouf": "Équerre, compas… Je plie : pile dessus ! Le match peut commencer.",
+  "04-commentaire": "À toi : sur le plan, le point de penalty est à 8 centimètres de la ligne du milieu. Quelle ouverture de compas pour placer l'autre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

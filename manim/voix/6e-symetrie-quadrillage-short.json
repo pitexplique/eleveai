@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je dessine un papillon sur mon cahier à carreaux. L'aile gauche est finie. Pour l'aile droite, je compte 3 carreaux depuis le point A !",
+  "01-tester": "Je plie pour vérifier… Les ailes ne se superposent pas ! Mon papillon est tout tordu.",
+  "02-question": "Question ! Le point A est à 3 carreaux de l'axe. Depuis où compte-t-on les 3 carreaux pour placer A prime ? A : depuis l'axe. B : depuis le point A. C : depuis le bord du cahier. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! On compte depuis l'axe, de l'autre côté, sur la même ligne.",
+  "03-ouf": "3 carreaux depuis l'axe… Je plie : les ailes se superposent. Mon papillon s'envole !",
+  "04-commentaire": "À toi : un point est à 7 carreaux de l'axe. À combien de carreaux de ce point est son image ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
