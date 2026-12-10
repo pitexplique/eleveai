@@ -100,8 +100,8 @@ FILMS['tables-6-9']=function(outils){
       return; }
     if(T>=tSixR) formuleMd15PE(c,T,257,515,['6','×','7','=','42'],[tSixR,tFoisR,tSeptR,t42R,t42R],76,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     if(T>=tSeptR2) formuleMd15PE(c,T,257,595,['7','×','6','=','42'],[tSeptR2,tFoisR2,tSixR2,tPareil,tPareil],76,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-    if(T>=t13){ const X=formuleMd15PE(c,T,257,670,['13','=','6','+','7'],[t13,tSixR3,tSixR3,tPlusR,tSeptR3],54,[CRAIE.faux,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
-      barreMd15PE(c,X[0],670,73,entreE(T,tSeptR3+.2,tSeptR3+.7)); }
+    if(T>=t13){ const X=formuleMd15PE(c,T,257,675,['13','=','6','+','7'],[t13,tSixR3,tSixR3,tPlusR,tSeptR3],70,[CRAIE.faux,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
+      barreMd15PE(c,X[0],675,95,entreE(T,tSeptR3+.2,tSeptR3+.7)); }
   }
   /* Q2 : 8 rangées de 9 ; réponse : 8 × 10 = 80, une colonne de 8 s'efface */
   function question2(c,T){ const enR=T>=r2;
@@ -113,15 +113,15 @@ FILMS['tables-6-9']=function(outils){
     if(T>=tEnleveR){ const u=entreE(T,tEnleveR,tEnleveR+.6); c.strokeStyle=CRAIE.faux; c.lineWidth=6; c.setLineDash([12,8]); c.globalAlpha=u; c.strokeRect(32+9*44-3,57,50,342); c.setLineDash([]); c.globalAlpha=1; }
     if(T>=tHuitR) formuleMd15PE(c,T,257,480,['8','×','10','=','80'],[tHuitR,tFoisR3,tDixR,t80,t80],76,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,BL]);
     if(T>=tEnleveR) formuleMd15PE(c,T,257,570,['80','−','8','=','72'],[tEnleveR,tEnleveR,tHuitR2,t72,t72],76,[CRAIE.blanc,CRAIE.faux,CRAIE.faux,CRAIE.blanc,CRAIE.ok]);
-    if(T>=t80b) etiquetteME(c,`80${NBSP}: sans${NBSP}−${NBSP}8`,257,660,50,{z:zoom(T,t80b,.45),coul:'#c92a2a'});
+    if(T>=t80b) etiquetteME(c,`80${NBSP}: sans enlever le${NBSP}8`,257,662,42,{z:zoom(T,t80b,.45),coul:'#c92a2a'});
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tOrdreA) ecrire(c,`l'ordre ne change rien${NBSP}:`,0,200,58*zoom(T,tOrdreA,.4),BL,'left');
-      if(T>=tRienA) ecrire(c,'6 × 7 = 7 × 6',60,290,58*zoom(T,tRienA,.4),BL,'left');
-      if(T>=t56A) ecrire(c,'56 = 7 × 8',0,420,58*zoom(T,t56A,.4),CRAIE.jaune,'left');
-      if(T>=tNeufA) ecrire(c,`9 fois${NBSP}: 10 fois, moins 1 fois`,0,550,54*zoom(T,tNeufA,.4),CRAIE.ok,'left');
+      if(T>=tOrdreA) ecrire(c,`l'ordre ne change rien${NBSP}:`,0,200,64*zoom(T,tOrdreA,.4),BL,'left');
+      if(T>=tRienA) ecrire(c,'6 × 7 = 7 × 6',60,290,64*zoom(T,tRienA,.4),BL,'left');
+      if(T>=t56A) ecrire(c,'56 = 7 × 8',0,420,64*zoom(T,t56A,.4),CRAIE.jaune,'left');
+      if(T>=tNeufA) ecrire(c,`9 fois${NBSP}: 10 fois, moins 1 fois`,0,550,62*zoom(T,tNeufA,.4),CRAIE.ok,'left');
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
