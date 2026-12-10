@@ -39,7 +39,7 @@ FILMS['fois-sens']=function(outils){
   const finTitre=tAvant0-.08;
 
   /* 5 rangées de 4 plots */
-  const PL=[]; for(let j=0;j<5;j++) for(let i=0;i<4;i++) PL.push([235+175*i,225+92*j,j]);
+  const PL=[]; for(let j=0;j<5;j++) for(let i=0;i<4;i++) PL.push([235+175*i,215+84*j,j]);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : 6 rangées de 3 plots, 6 × 3 = ? */
@@ -53,7 +53,7 @@ FILMS['fois-sens']=function(outils){
     const enR=T>=r;
     PL.forEach(([x,y,j],k)=>{ const t=tPlots0+k*.06; if(T<t) return;
       plotMd16E(c,x,y,76,{z:zoom(T,t,.4),lueur:enR&&T>=tRangees+j*.15&&T<tCinqR2?.8:0}); });
-    if(enR&&T>=tRangees) for(let j=0;j<5;j++){ const t=tRangees+j*.15; if(T>=t) rondNombreE(c,'4',950,225+92*j-34,38,{z:zoom(T,t,.5)}); }
+    if(enR&&T>=tRangees) for(let j=0;j<5;j++){ const t=tRangees+j*.15; if(T>=t) rondNombreE(c,'4',950,215+84*j-34,38,{z:zoom(T,t,.5)}); }
     if(!enR){
       if(T>=tCinq0){ bandeauE(c,528,85,760,120,entreE(T,tCinq0-.2,tCinq0+.1)); ecrire(c,T>=tQuatre0?'5 rangées de 4 plots':'5 rangées',528,85,68*zoom(T,tCinq0,.4),CRAIE.blanc); }
       if(T>=tQuelle) etiquetteME(c,`quelle multiplication${NBSP}?`,528,652,52,{z:zoom(T,tQuelle,.45),coul:'#c2255c',lueur:1});

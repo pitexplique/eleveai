@@ -104,10 +104,10 @@ FILMS['fois-sens']=function(outils){
       if(T>=tSeptQ) etiquetteME(c,'3 rangées de 7',257,430,56,{z:zoom(T,tSeptQ,.45),coul:'#1864ab'});
       if(T>=tQuelleQ) etiquetteME(c,`quelle multiplication${NBSP}?`,257,540,46,{z:zoom(T,tQuelleQ,.45),coul:'#c2255c',lueur:1});
       return; }
-    formuleMd16PE(c,T,257,420,['7','+','7','+','7','=','21'],[t7s[0],tPlusR[0],t7s[1],tPlusR[1],t7s[2],t21,t21],64);
-    if(T>=tTroisR) formuleMd16PE(c,T,257,525,['3','×','7','=','21'],[tTroisR,tFoisR,tSeptR4,t21,t21],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-    if(T>=tTroisR2){ formuleMd16PE(c,T,125,640,['3','+','7'],[tTroisR2,tPlusR3,tSeptR5],76,[CRAIE.faux,CRAIE.jaune,CRAIE.faux]); barreMd16PE(c,125,640,210,entreE(T,tSeptR5+.2,tSeptR5+.7));
-      if(T>=tAddR) etiquetteME(c,'une addition',405,640,42,{z:zoom(T,tAddR,.45),coul:'#e67700'}); }
+    formuleMd16PE(c,T,257,390,['7','+','7','+','7','=','21'],[t7s[0],tPlusR[0],t7s[1],tPlusR[1],t7s[2],t21,t21],64);
+    if(T>=tTroisR) formuleMd16PE(c,T,257,485,['3','×','7','=','21'],[tTroisR,tFoisR,tSeptR4,t21,t21],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    if(T>=tTroisR2){ formuleMd16PE(c,T,257,592,['3','+','7'],[tTroisR2,tPlusR3,tSeptR5],84,[CRAIE.faux,CRAIE.jaune,CRAIE.faux]); barreMd16PE(c,257,592,235,entreE(T,tSeptR5+.2,tSeptR5+.7));
+      if(T>=tAddR) etiquetteME(c,'une addition',257,672,54,{z:zoom(T,tAddR,.45),coul:'#e67700'}); }
   }
   /* Q2 : trois piles de 5, 5 et 4 */
   const PX=[95,255,415], PN=[5,5,4];
