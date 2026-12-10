@@ -97,20 +97,20 @@ FILMS['fois-10-100']=function(outils){
 
   /* 01 : 23 × 10 = 230 (c d u) */
   function fois10(c,T){
-    if(T>=tPlat1) plateauMd18PE(c,105,640,170,{z:zoom(T,tPlat1,.4)});
-    if(T>=tPlat1) etiquetteME(c,'10 plants',105,520,50,{z:zoom(T,tPlat1+.2,.45),coul:'#2b8a3e'});
-    if(T>=t23b) formuleMd18PE(c,T,560,95,['23','×','10','=','230'],[t23b,tFois1,tDix1,tDeux1,tDeux1],100,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-    colonnesMd18PE(c,T,600,430,200,['c','d','u'],[
+    if(T>=tPlat1) plateauMd18PE(c,165,600,250,{z:zoom(T,tPlat1,.4)});
+    if(T>=tPlat1) etiquetteME(c,'10 plants',165,360,54,{z:zoom(T,tPlat1+.2,.45),coul:'#2b8a3e'});
+    if(T>=t23b) formuleMd18PE(c,T,640,95,['23','×','10','=','230'],[t23b,tFois1,tDix1,tDeux1,tDeux1],100,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    colonnesMd18PE(c,T,650,410,200,['c','d','u'],[
       {s:'2',de:1,a:0,tVu:t23a,t0:tMonte1,t1:tColonne1},{s:'3',de:2,a:1,tVu:t23a,t0:tMonte1,t1:tColonne1},{s:'0',de:2,tVu:tColonne1+.15,coul:'#ff922b'}],
       {z:T>=t23a?zoom(T,t23a,.4):0});
-    if(T>=tPlants1) etiquetteME(c,'230 plants',600,665,58,{z:zoom(T,tPlants1,.45),coul:'#2b8a3e',lueur:1});
+    if(T>=tPlants1) etiquetteME(c,'230 plants',650,630,58,{z:zoom(T,tPlants1,.45),coul:'#2b8a3e',lueur:1});
   }
   /* 02 : 23 × 100 = 2 300 (m c d u) */
   function fois100(c,T){
-    if(T>=tSachets2) sachetMd18PE(c,95,640,170,'100',{z:zoom(T,tSachets2,.4)});
-    if(T>=tCent2) etiquetteME(c,'100 graines',95,330,50,{z:zoom(T,tCent2,.45),coul:'#8a5a2b'});
-    if(T>=t23d) formuleMd18PE(c,T,620,95,['23','×','100','=','2'+NBSP+'300'],[t23d,tFois2,tCent2b,tDeux2,tDeux2],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-    colonnesMd18PE(c,T,640,440,175,['m','c','d','u'],[
+    if(T>=tSachets2) sachetMd18PE(c,145,620,230,'100',{z:zoom(T,tSachets2,.4)});
+    if(T>=tCent2) etiquetteME(c,'100 graines',145,300,46,{z:zoom(T,tCent2,.45),coul:'#8a5a2b'});
+    if(T>=t23d) formuleMd18PE(c,T,690,95,['23','×','100','=','2'+NBSP+'300'],[t23d,tFois2,tCent2b,tDeux2,tDeux2],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    colonnesMd18PE(c,T,690,440,160,['m','c','d','u'],[
       {s:'2',de:2,a:0,tVu:t23c,t0:tMonte2,t1:tColonnes2},{s:'3',de:3,a:1,tVu:t23c,t0:tMonte2,t1:tColonnes2},
       {s:'0',de:2,tVu:tColonnes2+.15,coul:'#ff922b'},{s:'0',de:3,tVu:tColonnes2+.15,coul:'#ff922b'}],
       {z:T>=t23c?zoom(T,t23c,.4):0});
@@ -132,7 +132,7 @@ FILMS['fois-10-100']=function(outils){
       if(T>=tDixQ) etiquetteME(c,'de 10 plants',250,540,56,{z:zoom(T,tDixQ,.45),coul:'#2b8a3e'});
       if(T>=tCombienQ) etiquetteME(c,`combien de plants${NBSP}?`,250,640,52,{z:zoom(T,tCombienQ,.45),coul:'#c2255c',lueur:1});
       return; }
-    formuleMd18PE(c,T,250,95,['56','×','10','=','560'],[r1,tFoisR,tDixR,tCinqR,tCinqR],74,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    formuleMd18PE(c,T,240,95,['56','×','10','=','560'],[r1,tFoisR,tDixR,tCinqR,tCinqR],64,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     colonnesMd18PE(c,T,250,360,150,['c','d','u'],[
       {s:'5',de:1,a:0,tVu:r1,t0:tMonteR,t1:tColonneR},{s:'6',de:2,a:1,tVu:r1,t0:tMonteR,t1:tColonneR},{s:'0',de:2,tVu:tColonneR+.15,coul:'#ff922b'}]);
     if(T>=tCinqR2){ const X=formuleMd18PE(c,T,250,600,['5'+NBSP+'600',':','×','100'],[tCinqR2,tFoisR2,tFoisR2,tCentR],72,[CRAIE.faux,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
@@ -146,7 +146,7 @@ FILMS['fois-10-100']=function(outils){
       if(T>=tCentQ) etiquetteME(c,'de 100 graines',250,560,56,{z:zoom(T,tCentQ,.45),coul:'#8a5a2b'});
       if(T>=tCombienQ2) etiquetteME(c,`combien de graines${NBSP}?`,250,655,52,{z:zoom(T,tCombienQ2,.45),coul:'#c2255c',lueur:1});
       return; }
-    formuleMd18PE(c,T,250,95,['30','×','100','=','3'+NBSP+'000'],[r2,tFoisS,tCentS,tTroisS,tTroisS],64,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+    formuleMd18PE(c,T,245,95,['30','×','100','=','3'+NBSP+'000'],[r2,tFoisS,tCentS,tTroisS,tTroisS],54,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     colonnesMd18PE(c,T,250,360,115,['m','c','d','u'],[
       {s:'3',de:2,a:0,tVu:r2,t0:tMonteS,t1:tColonnesS},{s:'0',de:3,a:1,tVu:r2,t0:tMonteS,t1:tColonnesS},
       {s:'0',de:2,tVu:tColonnesS+.15,coul:'#ff922b'},{s:'0',de:3,tVu:tColonnesS+.15,coul:'#ff922b'}]);
