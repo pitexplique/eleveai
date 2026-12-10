@@ -25395,5 +25395,59 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=duree_temps&microId=duree_decimale&display=simple"
+ },
+ "margo-sda-ce1-solide-defi": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-paysage-miniature.vignette.webp",
+  "titre": "Les blocs du moniteur de gym : le défi des solides — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_defi&display=simple"
+ },
+ "margo-sda-ce1-diagramme": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-paysage-miniature.vignette.webp",
+  "titre": "Les arbres du forestier : lire un diagramme en barres — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_graphique&display=simple"
+ },
+ "margo-sda-ce1-interpreter": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-paysage-miniature.vignette.webp",
+  "titre": "Les truites du pisciculteur : interpréter un diagramme — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_interpreter&display=simple"
+ },
+ "margo-sda-ce1-produire": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-paysage-miniature.vignette.webp",
+  "titre": "L'enquête du cuisinier de la cantine : faire un diagramme — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_produire&display=simple"
+ },
+ "margo-sda-ce1-donnees-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-paysage-miniature.vignette.webp",
+  "titre": "Les paniers de l'entraîneuse : le défi des données — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_defi&display=simple"
+ },
+ "margo-sda-ce1-programme": {
+  "fichier": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-paysage-miniature.vignette.webp",
+  "titre": "Le robot de l'horticulteur : suivre un programme — Ti Margo — épisode 14 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_instruction&display=simple"
  }
 }

@@ -159020,6 +159020,513 @@
         "nature-ecologie",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-sda-ce1-solide-defi",
+      "pas_avant": "2028-05-04",
+      "notionId": "solides",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_solide_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-solide-defi/eleveai-maths-margo-sda-ce1-solide-defi-paysage-miniature.png",
+      "titre": "Les blocs du moniteur de gym : le défi des solides — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Hugo est moniteur de gym. Dans sa salle, il y a des blocs en mousse de toutes les formes. Il a des défis pour toi !\n\nDans cette vidéo :\n• pour une devinette, je vérifie chaque indice\n• le cône roule et a une pointe\n• et le cube a 6 faces, 8 sommets, 12 arêtes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=solides&microId=ce1_solide_defi&display=simple\n\n🦎 Épisode 6 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les blocs du moniteur de gym"
+        ],
+        [
+          "00:11",
+          "Je vérifie chaque indice"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "devinette",
+        "solides",
+        "moniteur de gym",
+        "blocs de mousse",
+        "gymnase",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Devinette d'Hugo : je roule, et j'ai une pointe. Qui suis-je ?",
+          "choix": [
+            "le cône",
+            "le cylindre",
+            "la pyramide"
+          ],
+          "reponse": 0,
+          "explication": "Le cylindre roule, mais il n'a pas de pointe. La pyramide a une pointe, mais elle ne roule pas. Le cône fait les 2 !"
+        },
+        {
+          "t": "01:13",
+          "question": "Hugo pose 2 blocs cubes, séparés. Combien de faces en tout ?",
+          "choix": [
+            "6",
+            "12",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "6 faces pour chaque cube. 6 + 6 : 12 faces."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-diagramme",
+      "pas_avant": "2028-05-07",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_lire_graphique",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-diagramme/eleveai-maths-margo-sda-ce1-diagramme-paysage-miniature.png",
+      "titre": "Les arbres du forestier : lire un diagramme en barres — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Bruno est forestier. Cette semaine, son équipe a planté des arbres. Il montre tout sur un diagramme en barres.\n\nDans cette vidéo :\n• je regarde de combien en combien va l'axe\n• je vais du haut de la barre jusqu'à l'axe\n• la barre la plus haute, c'est le plus\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_lire_graphique&display=simple\n\n🦎 Épisode 9 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les arbres du forestier"
+        ],
+        [
+          "00:12",
+          "Une barre par arbre"
+        ],
+        [
+          "00:29",
+          "Du haut de la barre jusqu'à l'axe"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diagramme en barres",
+        "axe gradué",
+        "forestier",
+        "arbres",
+        "papillons",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Le diagramme de Bruno va de 5 en 5 : un carreau vaut 5. La barre du pin monte à 3 carreaux, celle du chêne à 2 carreaux, celle du hêtre à 4 carreaux. Combien de chênes l'équipe a-t-elle plantés ?",
+          "choix": [
+            "10",
+            "2",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "Du haut de la barre jusqu'à l'axe : 10. Pas 2 : 2 carreaux, c'est 5 + 5."
+        },
+        {
+          "t": "01:10",
+          "question": "Le diagramme de Bruno va de 5 en 5 : un carreau vaut 5. La barre du pin monte à 3 carreaux, celle du chêne à 2 carreaux, celle du hêtre à 4 carreaux. Quel arbre l'équipe a-t-elle planté le plus ?",
+          "choix": [
+            "le pin",
+            "le chêne",
+            "le hêtre"
+          ],
+          "reponse": 2,
+          "explication": "La barre la plus haute, c'est celle du hêtre : 20 arbres."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-interpreter",
+      "pas_avant": "2028-05-08",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_interpreter",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-interpreter/eleveai-maths-margo-sda-ce1-interpreter-paysage-miniature.png",
+      "titre": "Les truites du pisciculteur : interpréter un diagramme — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Yanis est pisciculteur : il élève des truites dans des bassins. Son diagramme lui dit combien il y a de truites dans chacun.\n\nDans cette vidéo :\n• la barre la plus haute, c'est le plus\n• la plus basse, le moins\n• même hauteur : autant\n• et combien de plus ?\n• je calcule l'écart\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_interpreter&display=simple\n\n🦎 Épisode 10 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les truites du pisciculteur"
+        ],
+        [
+          "00:11",
+          "La barre la plus haute"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "interpréter un diagramme",
+        "combien de plus",
+        "pisciculteur",
+        "truites",
+        "coquillages",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Le diagramme de Yanis : bassin 1 : 12 truites, bassin 2 : 7, bassin 3 : 12. Le bassin 4 a 10 truites. Combien de truites de plus que le bassin 2 ?",
+          "choix": [
+            "10",
+            "17",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "10 − 7 : 3 truites de plus. 17, c'est les 2 ensemble, pas l'écart."
+        },
+        {
+          "t": "01:08",
+          "question": "Le diagramme de Yanis : bassin 1 : 12 truites, bassin 2 : 7, bassin 3 : 12, bassin 4 : 10. Yanis ajoute des truites dans le bassin qui en a le moins. Lequel ?",
+          "choix": [
+            "le bassin 2",
+            "le bassin 4",
+            "le bassin 1"
+          ],
+          "reponse": 0,
+          "explication": "La barre la plus basse, c'est le bassin 2 : 7 truites."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-produire",
+      "pas_avant": "2028-05-10",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_produire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-produire/eleveai-maths-margo-sda-ce1-produire-paysage-miniature.png",
+      "titre": "L'enquête du cuisinier de la cantine : faire un diagramme — Ti Margo — épisode 12 · Maths CE1",
+      "accroche": "Karim est cuisinier à la cantine. Il veut savoir quel fruit les enfants préfèrent. Il fait une enquête !\n\nDans cette vidéo :\n• un bâton par réponse\n• je compte, et je remplis le tableau\n• puis une barre pour chaque réponse possible, à la bonne hauteur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_produire&display=simple\n\n🦎 Épisode 12 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'enquête du cuisinier de la cantine"
+        ],
+        [
+          "00:11",
+          "Un bâton par réponse"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "enquête",
+        "bâtons",
+        "faire un diagramme",
+        "cuisinier de cantine",
+        "fruits",
+        "sport préféré",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Le tableau de Karim : pomme 6, banane 3, mangue 5 ; 14 enfants en tout. Combien de barres Karim doit-il dessiner ?",
+          "choix": [
+            "3",
+            "14",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "Une barre par fruit : pomme, banane, mangue. 3 barres. Pas 14 : on ne fait pas une barre par enfant !"
+        },
+        {
+          "t": "01:13",
+          "question": "Le tableau de Karim : pomme 6, banane 3, mangue 5. Quel diagramme est juste ?",
+          "choix": [
+            "pomme 6, banane 5, mangue 5",
+            "pomme 6, banane 3, mangue 5",
+            "pomme 6, banane 3, mangue 3"
+          ],
+          "reponse": 1,
+          "explication": "Pomme 6, banane 3, mangue 5 : chaque barre a la bonne hauteur."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-donnees-defi",
+      "pas_avant": "2028-05-11",
+      "notionId": "donnees",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_donnees_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-donnees-defi/eleveai-maths-margo-sda-ce1-donnees-defi-paysage-miniature.png",
+      "titre": "Les paniers de l'entraîneuse : le défi des données — Ti Margo — épisode 13 · Maths CE1",
+      "accroche": "Sonia entraîne une équipe de basket. Après le match, elle regarde le diagramme des paniers de chaque joueur. Elle a des défis pour toi !\n\nDans cette vidéo :\n• je lis chaque barre\n• pour ensemble, j'additionne\n• pour combien de plus, je calcule l'écart\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_defi&display=simple\n\n🦎 Épisode 13 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les paniers de l'entraîneuse"
+        ],
+        [
+          "00:13",
+          "Je lis chaque barre"
+        ],
+        [
+          "00:23",
+          "Ensemble : j'additionne"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "diagramme en barres",
+        "entraîneuse de basket",
+        "paniers",
+        "pommes de pin",
+        "tableaux et diagrammes",
+        "données",
+        "organisation de données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Le diagramme de Sonia : Zoé 8 paniers, Adam 5, Lou 3. Nora a marqué 6 paniers. Combien de paniers de plus que Lou ?",
+          "choix": [
+            "6",
+            "9",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "6 − 3 : Nora a marqué 3 paniers de plus que Lou."
+        },
+        {
+          "t": "01:09",
+          "question": "Le diagramme de Sonia : Zoé 8 paniers, Adam 5, Lou 3, et Nora 6. Avec Nora, combien de paniers pour toute l'équipe ?",
+          "choix": [
+            "22",
+            "6",
+            "16"
+          ],
+          "reponse": 0,
+          "explication": "16, plus les 6 paniers de Nora : 22 paniers !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sda-ce1-programme",
+      "pas_avant": "2028-05-12",
+      "notionId": "algorithmique",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_algo_instruction",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/14-ce1-programme/eleveai-maths-margo-sda-ce1-programme-paysage-miniature.png",
+      "titre": "Le robot de l'horticulteur : suivre un programme — Ti Margo — épisode 14 · Maths CE1",
+      "accroche": "Théo est horticulteur : il fait pousser des plantes dans sa serre. Son robot arroseur suit un programme.\n\nDans cette vidéo :\n• je lis le programme dans l'ordre\n• pivoter, c'est tourner sur place\n• pour les cases, je ne compte que les « avance »\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=algorithmique&microId=ce1_algo_instruction&display=simple\n\n🦎 Épisode 14 de la série Les solides, les données et l'algorithmique de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot de l'horticulteur"
+        ],
+        [
+          "00:10",
+          "Le programme, dans l'ordre"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suivre un programme",
+        "pivoter",
+        "horticulteur",
+        "robot",
+        "balles de tennis",
+        "algorithmique",
+        "programmation",
+        "se repérer",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Avance de 2 cases, pivote à droite, avance de 3 cases, pivote à gauche, avance d'une case. De combien de cases le robot avance-t-il en tout ?",
+          "choix": [
+            "8",
+            "5",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "Je ne compte que les « avance » : 2 + 3 + 1, 6 cases. Pivoter ne fait pas avancer !"
+        },
+        {
+          "t": "01:13",
+          "question": "Le robot regarde vers le haut. Plant A : 2 cases plus haut, puis 1 case à gauche. Plant B : 2 cases plus haut, puis 1 case à droite. Plant C : 3 cases plus haut. Avance de 2 cases, pivote à droite, avance d'une case. Quel plant arrose-t-il ?",
+          "choix": [
+            "le plant A",
+            "le plant B",
+            "le plant C"
+          ],
+          "reponse": 1,
+          "explication": "2 cases vers le haut, il pivote vers la droite, une case : le plant B."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
     }
   ]
 }
