@@ -3,5 +3,14 @@
   "sons": "public/sons/6e-symetrie-{ep}-short",
   "sortie": "manim/sorties/6e/maths/symetrie/{num}-{ep}",
   "nom": "eleveai-maths-6e-symetrie-{ep}-short",
-  "episodes": { "reconnaitre": "01", "axe": "02", "point": "03", "figure": "04", "propriete": "05", "defi": "06" }
+  "episodes": {
+    "reconnaitre": "01",
+    "axe": "02",
+    "point": "03",
+    "figure": "04",
+    "propriete": "05",
+    "defi": "06",
+    "quadrillage": "07",
+    "equerre-compas": "08"
+  }
 }

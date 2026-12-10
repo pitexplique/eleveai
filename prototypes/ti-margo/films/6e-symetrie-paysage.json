@@ -1,0 +1,11 @@
+{
+  "format": "paysage",
+  "voix": "6e-symetrie-{ep}",
+  "sons": "public/sons/6e-symetrie-{ep}",
+  "sortie": "manim/sorties/6e/maths/symetrie/{num}-{ep}",
+  "nom": "eleveai-maths-6e-symetrie-{ep}",
+  "episodes": {
+    "quadrillage": "07",
+    "equerre-compas": "08"
+  }
+}
