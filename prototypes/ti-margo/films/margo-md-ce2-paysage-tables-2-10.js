@@ -113,12 +113,12 @@ FILMS['tables-2-10']=function(outils){
   }
   /* 02 : six chaises ; 6 × 4 = 24 ; 6 × 2 = 12 ; le double de 12 = 24 */
   function table4(c,T){
-    for(let k=0;k<6;k++){ const x=95+172*k, t=tSix2+k*.12; if(T>=t) chaiseMd14PE(c,x,700,210,{z:zoom(T,t,.4)}); }
+    for(let k=0;k<6;k++){ const x=95+172*k, t=tSix2+k*.12; if(T>=t) chaiseMd14PE(c,x,705,185,{z:zoom(T,t,.4)}); }
     if(T<tSix2b){ if(T>=tSix2) etiquetteME(c,`6 chaises de 4 pieds`,528,95,58,{z:zoom(T,tSix2,.45),coul:'#8a5a2b'}); }
     else formuleMd14PE(c,T,528,95,['6','×','4','=','24'],[tSix2b,tFois2,tQuatre2,t24a,t24a],92,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     if(T>=tSix2c) formuleMd14PE(c,T,528,215,['6','×','2','=','12'],[tSix2c,tFois2b,tDeux2,t12a,t12a],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,'#74c0fc']);
     if(T>=tDouble2) formuleMd14PE(c,T,528,330,['double de 12','=','24'],[tDouble2,t24b,t24b],80,['#74c0fc',CRAIE.blanc,CRAIE.ok]);
-    if(T>=tFois2c) etiquetteME(c,`× 4${NBSP}: le double du double${NBSP}!`,528,440,52,{z:zoom(T,tFois2c,.45),coul:'#e67700',lueur:T>=tDD2?1:0});
+    if(T>=tFois2c) etiquetteME(c,`× 4${NBSP}: le double du double${NBSP}!`,528,422,50,{z:zoom(T,tFois2c,.45),coul:'#e67700',lueur:T>=tDD2?1:0});
   }
   /* 03 : boîtes de 10 vis, boîtes de 5 vis */
   function tables5_10(c,T){
@@ -147,14 +147,14 @@ FILMS['tables-2-10']=function(outils){
       barreMd14PE(c,X[0],660,82,entreE(T,tTroisR2+.2,tTroisR2+.7)); }
   }
   /* Q2 : 40 pieds, des chaises de 4 pieds ; réponse : 10 chaises */
-  const CH10=[]; for(let j=0;j<2;j++) for(let i=0;i<5;i++) CH10.push([42+103*i,j?400:210]);
+  const CH10=[]; for(let j=0;j<2;j++) for(let i=0;i<5;i++) CH10.push([40+100*i,j?400:210]);
   function question2(c,T){ const enR=T>=r2;
     if(!enR){
       if(T>=t40Q){ fagotMd14PE(c,170,420,26,{z:zoom(T,t40Q,.4)}); etiquetteME(c,'40 pieds',170,490,58,{z:zoom(T,t40Q,.45),coul:'#8a5a2b'}); }
       if(T>=tChaisesQ){ chaiseMd14PE(c,405,440,260,{z:zoom(T,tChaisesQ,.4)}); etiquetteME(c,'4 pieds',420,110,56,{z:zoom(T,tChaisesQ,.45),coul:'#1864ab'}); }
       if(T>=tCombienQ2) etiquetteME(c,`combien de chaises${NBSP}?`,245,630,52,{z:zoom(T,tCombienQ2,.45),coul:'#c2255c',lueur:1});
       return; }
-    CH10.forEach(([x,y],k)=>{ const t=tDixR+k*.06; if(T>=t) chaiseMd14PE(c,x,y,150,{z:zoom(T,t,.4)}); });
+    CH10.forEach(([x,y],k)=>{ const t=tDixR+k*.06; if(T>=t) chaiseMd14PE(c,x,y,104,{z:zoom(T,t,.4)}); });
     if(T>=tDixR) formuleMd14PE(c,T,245,500,['10','×','4','=','40'],[tDixR,tFoisR2,tQuatreR2,t40R,t40R],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     if(T>=tChaisesR) etiquetteME(c,'10 chaises',245,620,58,{z:zoom(T,tChaisesR,.45),coul:'#2b8a3e',lueur:1});
   }
