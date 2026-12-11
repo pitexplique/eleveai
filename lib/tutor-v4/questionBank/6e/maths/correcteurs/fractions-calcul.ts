@@ -1,6 +1,6 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
-import { fractionsDe, verifierAttendu } from "./fractions";
+import { fractionsDe, entiersDe, verifierAttendu } from "./fractions";
 
 // Les correcteurs de fractions-calcul.bank.ts (06/10/2026, voir types.ts).
 // Chacun relit les fractions et les entiers DANS LE TEXTE vu par l'élève et
@@ -63,7 +63,53 @@ function resteDuTotal(q: TutorGeneratedQuestionV4, nbFractions: number): string[
   return [...p, ...verifierAttendu(q, reste)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres (ou la
+// grille) et la phrase, on refait le calcul, on décide nous-mêmes.
+function corrVfCalcul(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "fraction") return ["il faut un dessin de fraction"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const fr = fractionsDe(t);
+  const ent = entiersDe(t);
+  const eg = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  let vrai: boolean | null = null;
+  if (cv.model === "compare") {
+    const dessin = (cv.fractions ?? []).map((f: any) => [f.numerator, f.denominator]);
+    if (/×/.test(t)) {
+      if (fr.length !== 2 || ent.length !== 1 || ent[0] !== 2) return [...p, `« 2 × n/d = r » attendu : ${t}`];
+      if (JSON.stringify(dessin) !== JSON.stringify([fr[0], fr[0]])) p.push("les deux barres ne montrent pas la fraction multipliée");
+      vrai = eg(2 * v(fr[0]), v(fr[1]));
+    } else {
+      if (fr.length !== 3 || ent.length) return [...p, `« a + b = r » attendu : ${t}`];
+      if (JSON.stringify(dessin) !== JSON.stringify(fr.slice(0, 2))) p.push("les barres ne montrent pas les fractions additionnées");
+      if (!multiples(fr[0][1], fr[1][1])) p.push("dénominateurs non multiples");
+      if (v(fr[0]) + v(fr[1]) > 1 + 1e-9) p.push("la somme dépasse une barre");
+      vrai = eg(v(fr[0]) + v(fr[1]), v(fr[2]));
+    }
+  } else if (cv.model === "grid" && cv.grid) {
+    const { rows, cols, shaded } = cv.grid;
+    if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    if (fr.length !== 1 || ent.length !== 2) return [...p, `« n/d de T, c'est x » attendu : ${t}`];
+    const [[n, d]] = fr;
+    const [T, dit] = ent;
+    if (rows * cols !== T) p.push(`la grille a ${rows * cols} cases, pas ${T}`);
+    if (rows !== d) p.push(`la grille n'est pas rangée en ${d} lignes`);
+    if (shaded !== (T / d) * n) p.push("les cases coloriées ne sont pas les n/d du total");
+    vrai = dit === (T * n) / d;
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  fraction_additionner_tpl_vf_dessin: corrVfCalcul,
+  fraction_additionner_tpl_vf_multiples: corrVfCalcul,
+  fraction_multiplier_entier_tpl_vf_dessin: corrVfCalcul,
+  fraction_quantite_tpl_vf_dessin: corrVfCalcul,
   fraction_calcul_defi_tpl_1: (q) => resteDuTotal(q, 1),
   fraction_calcul_defi_tpl_deux_fractions: (q) => resteDuTotal(q, 2),
   fraction_calcul_defi_tpl_2: (q) => {

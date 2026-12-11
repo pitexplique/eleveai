@@ -28,7 +28,7 @@
 // pas de LaTeX : un `$` avalé disparaît sans laisser de trace
 // (scripts/verifier-latex.ts).
 
-import type { TutorBankItemV4, FractionCanvasData } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, FractionCanvasData, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 // ⭐ 06/10/2026 — varier la PHRASE (situation × tournure × prénom), pas seulement
 // les nombres : mêmes prénoms et mêmes partages que fractions.bank.ts. Chaque
 // gabarit a son correcteur dans correcteurs/fractions-calcul.ts.
@@ -203,7 +203,119 @@ function questionProduit(k: number, n: number, d: number) {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme fraction_nombre, décimaux).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase courte, la
+// réponse se lit sur les barres ou la grille. Les pièges sont les erreurs
+// classiques : additionner les dénominateurs, multiplier aussi le dénominateur,
+// oublier de prendre n parts. Correcteur : correcteurs/fractions-calcul.ts (corrVfCalcul).
+// =====================================================================
+type QVfC = TutorGeneratedQuestionV4;
+function vfCalc(text: string, vrai: boolean, explication: string, canvas: FractionCanvasData): QVfC {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+/** Deux barres étiquetées (les fractions de la phrase), le résultat jamais écrit. */
+function barresVf(a: [number, number], b: [number, number]): FractionCanvasData {
+  return {
+    kind: "fraction",
+    model: "compare",
+    fractions: [
+      { numerator: a[0], denominator: a[1], label: `${a[0]}/${a[1]}`, color: "#3b82f6" },
+      { numerator: b[0], denominator: b[1], label: `${b[0]}/${b[1]}`, color: "#10b981" },
+    ],
+    display: { showLabel: true, showFraction: true, showParts: true },
+    size: { width: 320, height: 200 },
+  };
+}
+const vfMot = (v: boolean) => (v ? "vrai" : "faux");
+/** ★1 : a/d + b/d = ? Piège : (a + b)/(d + d). */
+function genVfAdditionner(): QVfC {
+  const d = randomInt(4, 9);
+  const a = randomInt(1, d - 2);
+  const b = randomInt(1, d - 1 - a);
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = [[a + b, 2 * d], [a + b, 2 * d], [a + b + 1, d], [a + b - 1, d]].filter(
+    ([n, q]) => n >= 1 && Math.abs(n / q - (a + b) / d) > 1e-9,
+  ) as [number, number][];
+  const [n, q] = vrai ? [a + b, d] : tirer(pieges);
+  return vfCalc(
+    tirer([`Vrai ou faux : ${a}/${d} + ${b}/${d} = ${n}/${q}.`, `Vrai ou faux : ${a}/${d} plus ${b}/${d} font ${n}/${q}.`]),
+    vrai,
+    `Méthode : même dénominateur, on compte les parts coloriées des deux barres ; le dénominateur ne change pas.\n\nCalcul : ${a}/${d} + ${b}/${d} = ${a + b}/${d}.\n\nConclusion : ${vfMot(vrai)}.`,
+    barresVf([a, d], [b, d]),
+  );
+}
+/** ★2 : a/d + b/2d = ? (dénominateurs multiples). Pièges : (a + b)/(d + 2d), (a + b)/2d. */
+function genVfAdditionnerMultiples(): QVfC {
+  const d = randomInt(2, 5);
+  const D = 2 * d;
+  const a = randomInt(1, d - 1);
+  const b = randomInt(1, D - 2 * a);
+  const juste = (2 * a + b) / D;
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = ([[a + b, d + D], [a + b, D], [a + b, D]] as [number, number][]).filter(
+    ([n, q]) => Math.abs(n / q - juste) > 1e-9,
+  );
+  const [n, q] = vrai ? [2 * a + b, D] : tirer(pieges);
+  return vfCalc(
+    tirer([`Vrai ou faux : ${a}/${d} + ${b}/${D} = ${n}/${q}.`, `Vrai ou faux : ${a}/${d} plus ${b}/${D} font ${n}/${q}.`]),
+    vrai,
+    `Méthode : on écrit les deux fractions en ${nomDen(D)} : ${a}/${d} = ${2 * a}/${D} (regarde les barres).\n\nCalcul : ${2 * a}/${D} + ${b}/${D} = ${2 * a + b}/${D}.\n\nConclusion : ${vfMot(vrai)}.`,
+    barresVf([a, d], [b, D]),
+  );
+}
+/** ★1 : 2 × n/d, les deux barres de n/d. Pièges : multiplier aussi le dénominateur, n + 2. */
+function genVfMultiplier(): QVfC {
+  const d = randomInt(4, 9);
+  const n = randomInt(1, Math.floor(d / 2));
+  const juste = (2 * n) / d;
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = ([[2 * n, 2 * d], [2 * n, 2 * d], [n, 2 * d], [n + 2, d]] as [number, number][]).filter(
+    ([x, q]) => Math.abs(x / q - juste) > 1e-9,
+  );
+  const [x, q] = vrai ? [2 * n, d] : tirer(pieges);
+  return vfCalc(
+    tirer([`Vrai ou faux : 2 × ${n}/${d} = ${x}/${q}.`, `Vrai ou faux : ${n}/${d} × 2 = ${x}/${q}.`]),
+    vrai,
+    `Méthode : 2 × ${n}/${d}, c'est ${n}/${d} + ${n}/${d} : compte les parts coloriées des deux barres. Le dénominateur ne change pas.\n\nCalcul : 2 × ${n}/${d} = ${2 * n}/${d}.\n\nConclusion : ${vfMot(vrai)}.`,
+    barresVf([n, d], [n, d]),
+  );
+}
+/** ★1 : n/d de T, sur une grille de d lignes : n lignes coloriées. Pièges : une seule part, la partie blanche. */
+function genVfQuantite(): QVfC {
+  const d = randomInt(2, 5);
+  const c = randomInt(2, 5);
+  const n = randomInt(1, d - 1);
+  const T = d * c;
+  const juste = n * c;
+  const vrai = Math.random() < 0.5;
+  const pieges = [c, T - juste, juste + c, juste - 1].filter((x) => x > 0 && x !== juste);
+  const dit = vrai ? juste : tirer(pieges);
+  return vfCalc(
+    tirer([`Vrai ou faux : ${n}/${d} de ${T}, c'est ${dit}.`, `Vrai ou faux : les ${n}/${d} de ${T} font ${dit}.`]),
+    vrai,
+    `Méthode : les ${T} cases sont rangées en ${d} lignes égales ; une ligne, c'est 1/${d} de ${T}, soit ${c} cases.\n\nCalcul : ${n}/${d} de ${T}, c'est ${n} lignes : ${n} × ${c} = ${juste}.\n\nConclusion : ${vfMot(vrai)}.`,
+    { kind: "fraction", model: "grid", grid: { rows: d, cols: c, shaded: juste }, display: { showFraction: false, showLabel: false } },
+  );
+}
+function gabVfC(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfC): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "fraction_calcul", microId, difficulty, theme: "neutral", hint, tags: ["fraction_calcul", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fractionsCalculBank: TutorBankItemV4[] = [
+  gabVfC("fraction_additionner_tpl_vf_dessin", "fraction_additionner", 1, "Compte les parts coloriées des deux barres. Le dénominateur ne change pas.", genVfAdditionner),
+  gabVfC("fraction_additionner_tpl_vf_multiples", "fraction_additionner", 2, "Écris d'abord les deux fractions avec le même dénominateur.", genVfAdditionnerMultiples),
+  gabVfC("fraction_multiplier_entier_tpl_vf_dessin", "fraction_multiplier_entier", 1, "2 fois la fraction : compte les parts des deux barres.", genVfMultiplier),
+  gabVfC("fraction_quantite_tpl_vf_dessin", "fraction_quantite", 1, "Une ligne de la grille, c'est une part. Compte les cases coloriées.", genVfQuantite),
   // =========================
   // FRACTION_QUANTITE — le niveau du BO (2/5 de 60)
   // =========================
@@ -377,7 +489,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
       "Les deux fractions ont le même dénominateur : 1 cinquième plus 2 cinquièmes font 3 cinquièmes. 1/5 + 2/5 = 3/5."
     ),
     tags: ["fraction_calcul", "addition", "canvas"],
-    canvas: deuxBarres([1, 5], [2, 5], "1/5 et 2/5"),
+    canvas: barresVf([1, 5], [2, 5], "1/5 et 2/5"),
   },
   {
     kind: "fixed",
@@ -431,7 +543,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
       "1/2 = 2/4, car on multiplie numérateur et dénominateur par 2. Donc 1/2 + 1/4 = 2/4 + 1/4 = 3/4."
     ),
     tags: ["fraction_calcul", "addition", "canvas"],
-    canvas: deuxBarres([1, 2], [1, 4], "1/2 et 1/4"),
+    canvas: barresVf([1, 2], [1, 4], "1/2 et 1/4"),
   },
   {
     kind: "fixed",
@@ -586,7 +698,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
         expected: attendusFraction(a + b, d),
         comparator: "fraction_decimal_equivalent",
         explanation: expl(`${a}/${d} + ${b}/${d} = (${a} + ${b})/${d} = ${a + b}/${d}.`),
-        canvas: deuxBarres([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
+        canvas: barresVf([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
       };
     },
   },
@@ -1257,7 +1369,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
           `Pris : ${a}/${d} + ${b}/${d} = ${a + b}/${d}. Le tout vaut ${d}/${d} : il reste ${d}/${d} − ${a + b}/${d} = ${n}/${d}.`
         ),
         // Les deux parts prises, côte à côte ; le reste, c'est à l'élève de le trouver.
-        canvas: deuxBarres([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
+        canvas: barresVf([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
       };
     },
   },
