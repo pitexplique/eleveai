@@ -25,6 +25,7 @@
 // Les réponses numériques en `short` deviennent cliquables toutes seules —
 // l'unité écrite après le nombre est conservée par le convertisseur.
 
+import * as V from "./vrai-faux-ce1";
 import type { NumberLineCanvasData, ObjetId, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -1528,3 +1529,31 @@ export const longueurBank: TutorBankItemV4[] = [
   },
   ...GABARITS,
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// La règle de 0 à 15 cm, le début et la fin du segment marqués ; la longueur
+// n'est pas écrite. Pièges : un cm de trop ou de moins, des mètres pour un petit
+// segment, lire le bout quand on ne part pas de 0.
+// Correcteurs : correcteurs/longueur.ts (relisent début et fin sur la règle).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 mesurer à partir de 0. Pièges : ± 1 cm, des mètres. */
+function vfRegle() {
+  const f = V.ri(3, 14), vrai = V.pile();
+  const d = vrai ? `${f} cm` : V.rc([`${f + 1} cm`, `${f - 1} cm`, `${f} m`]);
+  return V.vf(`Vrai ou faux : le segment mesure ${d}.`, vrai, `On part de 0, le bout est sur ${f} : ${f} cm.`,
+    regle([{ value: 0, label: "début", color: "#2563eb" }, { value: f, label: "fin", color: "#ef4444" }]));
+}
+/** ★2 le segment ne part pas de 0. Piège : lire le bout. */
+function vfDecale() {
+  const a = V.ri(1, 5), L = V.ri(2, 9), b = a + L, vrai = V.pile();
+  const d = vrai ? L : V.piege(L, [b, L + 1, L - 1]);
+  return V.vf(`Vrai ou faux : le segment mesure ${d} cm.`, vrai, `Il part de ${a} et finit à ${b} : ${b} − ${a} = ${L} cm.`,
+    regle([{ value: a, label: "début", color: "#2563eb" }, { value: b, label: "fin", color: "#ef4444" }]));
+}
+longueurBank.push(
+  V.gabVf("longueur", "ce1_longueur_mesurer_cm_m", "ce1_longueur_mesurer_cm_m_tpl_vf_regle", 1, "Pars du 0 et lis la graduation au bout.", vfRegle),
+  V.gabVf("longueur", "ce1_longueur_mesurer_cm_m", "ce1_longueur_mesurer_cm_m_tpl_vf_decale", 2, "Le début n'est pas sur 0 : compte les centimètres entre les deux.", vfDecale),
+);
