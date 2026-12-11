@@ -17,6 +17,8 @@
 // nulle part ailleurs dans le coach.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
+import { courbeBrisee, dessinBrisee } from "./automatismes-graphiques.bank";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -175,7 +177,158 @@ const GRANDEURS = [
   { nom: "la température d'une chambre froide", unite: "°C", variable: "la durée en heures", parUnite: "par heure", taux: [-3, -2, -1.5, 1.5, 2, 3] },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La réponse se LIT sur la courbe ou le
+// tableau de variations. Correcteur : correcteurs/vf-fonctions-representation.ts.
+// =====================================================================
+const gabVfRep = gabaritVf("stmg", "fct_representation");
+const gabVfMono = gabaritVf("stmg", "fct_monotonie");
+const gabVfTaux = gabaritVf("stmg", "fct_taux_variation");
+
+/** Une parabole f(x) = ±(x − s)² + t, sommet entier, valeurs entières aux entiers. */
+function paraboleVf() {
+  const al = un([1, -1]);
+  const s = ent(-2, 2);
+  const t = al === 1 ? ent(-4, 0) : ent(0, 4);
+  const f = (x: number) => al * (x - s) ** 2 + t;
+  const cv = { ...repere(-5, 5, -6, 6, [{ id: "f", type: "quadratique", a: al, b: -2 * al * s, c: al * s * s + t, couleur: BLEU }]), titre: "Courbe de f" } as CanvasFigure;
+  return { s, t, f, cv };
+}
+/** Une abscisse entière où la parabole reste dans le cadre. */
+const xLisible = (f: (x: number) => number) => un([-4, -3, -2, -1, 0, 1, 2, 3, 4].filter((x) => Math.abs(f(x)) <= 5));
+/** ★1 : f(a) = b ? Pièges : l'abscisse, une graduation de trop. */
+function genVfRepImage() {
+  const { f, cv } = paraboleVf();
+  const a = xLisible(f);
+  const vrai = pile();
+  const b = vrai ? f(a) : un([f(a) + 1, f(a) - 1, a].filter((v) => v !== f(a)));
+  return vf(`Vrai ou faux : $f(${nbL(a)}) = ${nbL(b)}$.`, vrai, `Au-dessus de $x = ${nbL(a)}$, la courbe est à la hauteur $${nbL(f(a))}$ : $f(${nbL(a)}) = ${nbL(f(a))}$.`, cv);
+}
+/** ★1 : le point (a ; b) est-il sur la courbe ? Piège : coordonnées inversées. */
+function genVfRepPoint() {
+  for (;;) {
+    const { f, cv } = paraboleVf();
+    const a = xLisible(f);
+    if (f(a) === a) continue;
+    const vrai = pile();
+    const [x, y] = vrai ? [a, f(a)] : un([[f(a), a], [a, f(a) + 1]].filter(([u, v]) => Math.abs(u) <= 5 && f(u) !== v));
+    return vf(`Vrai ou faux : le point $(${nbL(x)}\\,;${nbL(y)})$ est sur la courbe de $f$.`, vrai, `Abscisse d'abord : au-dessus de $x = ${nbL(x)}$, la courbe est à la hauteur $${nbL(f(x))}$.`, cv);
+  }
+}
+/** ★2 : a est-il un antécédent de k ? Deux antécédents sur une parabole : le symétrique est vrai aussi. */
+function genVfRepAntecedent() {
+  for (;;) {
+    const { s, f, cv } = paraboleVf();
+    const a = xLisible(f);
+    if (a === s) continue;
+    const k = f(a);
+    const vrai = pile();
+    const x = vrai ? un([a, 2 * s - a].filter((u) => Math.abs(u) <= 5)) : un([k, a + 1, a - 1].filter((u) => Math.abs(u) <= 5 && f(u) !== k));
+    return vf(`Vrai ou faux : $${nbL(x)}$ est un antécédent de $${nbL(k)}$ par $f$.`, vrai, `On cherche les $x$ dont l'image est $${nbL(k)}$ : la droite horizontale à la hauteur $${nbL(k)}$ coupe la courbe en $x = ${nbL(Math.min(a, 2 * s - a))}$ et $x = ${nbL(Math.max(a, 2 * s - a))}$.`, cv);
+  }
+}
+
+/** Un tableau de variations à 3 ou 4 bornes entières (valeurs entières alternées). */
+function tableauVar() {
+  const n = un([3, 4]);
+  const bornes: number[] = [ent(-6, -4)];
+  for (let i = 1; i < n; i++) bornes.push(bornes[i - 1] + ent(2, 4));
+  let v = ent(-3, 3);
+  const monte = pile();
+  const vals = bornes.map((_, i) => {
+    if (i > 0) v = ((i % 2 === 1) === monte) ? v + ent(2, 5) : v - ent(2, 5);
+    return v;
+  });
+  const cv = { kind: "tableau_variations", bornes: bornes.map(nbL), variations: { label: "f(x)", valeurs: vals.map(nbL) } } as CanvasFigure;
+  return { bornes, vals, cv };
+}
+/** ★1 : f décroissante (croissante) sur [a ; b], a et b des bornes voisines. Piège : lire les valeurs au lieu des flèches. */
+function genVfRepSensTableau() {
+  const { bornes, vals, cv } = tableauVar();
+  const i = ent(0, bornes.length - 2);
+  const monte = vals[i + 1] > vals[i];
+  const vrai = pile();
+  const mot = (vrai === monte) ? "croissante" : "décroissante";
+  return vf(`Vrai ou faux : $f$ est ${mot} sur $[${nbL(bornes[i])}\\,;${nbL(bornes[i + 1])}]$.`, vrai, `Entre $${nbL(bornes[i])}$ et $${nbL(bornes[i + 1])}$, la flèche ${monte ? "monte" : "descend"} : $f$ y est ${monte ? "croissante" : "décroissante"}.`, cv);
+}
+/** ★2 : comparer f(a) et f(b), a < b sur une même flèche. Piège : comparer a et b au lieu de leurs images. */
+function genVfRepComparer() {
+  for (;;) {
+    const { bornes, vals, cv } = tableauVar();
+    const i = ent(0, bornes.length - 2);
+    if (bornes[i + 1] - bornes[i] < 2) continue;
+    const a = ent(bornes[i], bornes[i + 1] - 1);
+    const b = ent(a + 1, bornes[i + 1]);
+    const monte = vals[i + 1] > vals[i];
+    const op = un(["<", ">"]);
+    const vrai = (op === "<") === monte;
+    return vf(`Vrai ou faux : $f(${nbL(a)}) ${op} f(${nbL(b)})$.`, vrai, `$${nbL(a)}$ et $${nbL(b)}$ sont sur la même flèche, qui ${monte ? "monte" : "descend"} : $f(${nbL(a)}) ${monte ? "<" : ">"} f(${nbL(b)})$.`, cv);
+  }
+}
+/** ★1 : croissante (décroissante) sur [a ; b] lu sur la courbe. */
+function genVfRepSensCourbe() {
+  for (;;) {
+    const { s } = courbeBrisee();
+    const sens = un([1, -1]);
+    const vrai = pile();
+    const c: [number, number][] = [];
+    for (let a = -4; a < 4; a++)
+      for (let b = a + 1; b <= Math.min(4, a + 3); b++) {
+        const ok = s.filter((p) => p.x >= a && p.x <= b).every((p, k, t) => k === 0 || sens * (p.y - t[k - 1].y) > 0);
+        if (ok === vrai) c.push([a, b]);
+      }
+    if (!c.length) continue;
+    const [a, b] = un(c);
+    return vf(`Vrai ou faux : $f$ est ${sens === 1 ? "croissante" : "décroissante"} sur $[${nbL(a)}\\,;${nbL(b)}]$.`, vrai, `On suit la courbe de $x = ${nbL(a)}$ à $x = ${nbL(b)}$ : elle doit ${sens === 1 ? "monter" : "descendre"} TOUT le long.`, dessinBrisee(s));
+  }
+}
+/** Le taux de variation entre a et b sur la ligne brisée (deux sommets). */
+function tauxBrisee() {
+  for (;;) {
+    const { s, f } = courbeBrisee();
+    const a = ent(-4, 2);
+    const b = a + un([1, 2]);
+    const t = (f(b) - f(a)) / (b - a);
+    if (t === 0) continue;
+    return { s, f, a, b, t };
+  }
+}
+/** ★1 : le taux de variation. Pièges : la différence des images sans diviser, à l'envers. */
+function genVfRepTaux() {
+  const { s, f, a, b, t } = tauxBrisee();
+  const vrai = pile();
+  const v = vrai ? t : un([f(b) - f(a), -t, (b - a) / (f(b) - f(a))].filter((u) => u !== t && Number.isInteger(u * 2)));
+  return vf(`Vrai ou faux : le taux de variation de $f$ sur $[${nbL(a)}\\,;${nbL(b)}]$ est $${nbL(v)}$.`, vrai, `Taux $= \\dfrac{f(${nbL(b)}) - f(${nbL(a)})}{${nbL(b)} - ${a < 0 ? `(${nbL(a)})` : nbL(a)}} = \\dfrac{${nbL(f(b))} - (${nbL(f(a))})}{${nbL(b - a)}} = ${nbL(t)}$.`, dessinBrisee(s));
+}
+/** ★2 : la pente de la sécante (AB), A et B posés sur la courbe. */
+function genVfRepSecante() {
+  const { s, f, a, b, t } = tauxBrisee();
+  const vrai = pile();
+  const v = vrai ? t : un([-t, f(b) - f(a), t + 1].filter((u) => u !== t && Number.isInteger(u * 2)));
+  const cv = { ...dessinBrisee(s), points: [{ x: a, y: f(a), label: "A" }, { x: b, y: f(b), label: "B" }] } as CanvasFigure;
+  return vf(`Vrai ou faux : le coefficient directeur de la droite $(AB)$ est $${nbL(v)}$.`, vrai, `De $A$ à $B$ : on avance de $${nbL(b - a)}$ et on ${f(b) > f(a) ? "monte" : "descend"} de $${nbL(Math.abs(f(b) - f(a)))}$, donc $${nbL(f(b) - f(a))} \\div ${nbL(b - a)} = ${nbL(t)}$.`, cv);
+}
+/** ★1 : le signe du taux. Piège : le signe de f(b) au lieu de celui de f(b) − f(a). */
+function genVfRepTauxSigne() {
+  const { s, f, a, b, t } = tauxBrisee();
+  const mot = un(["positif", "négatif"]);
+  const vrai = (mot === "positif") === t > 0;
+  return vf(`Vrai ou faux : le taux de variation de $f$ sur $[${nbL(a)}\\,;${nbL(b)}]$ est ${mot}.`, vrai, `De $x = ${nbL(a)}$ à $x = ${nbL(b)}$, la courbe ${t > 0 ? "monte" : "descend"} ($${nbL(f(a))}$ puis $${nbL(f(b))}$) : le taux est ${t > 0 ? "positif" : "négatif"}.`, dessinBrisee(s));
+}
+
 export const fonctionsRepresentationBank: TutorBankItemV4[] = [
+  gabVfRep("stmg_fct_rep_tpl_vf_image", "fct_rep_notations", 1, "f(a) est la hauteur de la courbe au-dessus de a.", genVfRepImage),
+  gabVfRep("stmg_fct_rep_tpl_vf_point", "fct_rep_modes", 1, "Abscisse d'abord, ordonnée ensuite.", genVfRepPoint),
+  gabVfRep("stmg_fct_rep_tpl_vf_antecedent", "fct_rep_modeliser", 2, "Un antécédent de k : un x dont l'image est k. Il peut y en avoir deux.", genVfRepAntecedent),
+  gabVfMono("stmg_fct_rep_tpl_vf_sens_tableau", "fct_mono_tableau", 1, "Regarde la flèche : elle monte ou elle descend ?", genVfRepSensTableau),
+  gabVfMono("stmg_fct_rep_tpl_vf_comparer", "fct_mono_comparer_images", 2, "Sur une flèche qui monte, les images sont rangées dans le même ordre que les x.", genVfRepComparer),
+  gabVfMono("stmg_fct_rep_tpl_vf_sens_courbe", "fct_mono_signe_taux", 1, "Croissante : la courbe monte tout le long de l'intervalle.", genVfRepSensCourbe),
+  gabVfTaux("stmg_fct_rep_tpl_vf_taux", "fct_taux_calculer", 1, "Taux = (f(b) − f(a)) ÷ (b − a).", genVfRepTaux),
+  gabVfTaux("stmg_fct_rep_tpl_vf_secante", "fct_taux_secante", 2, "Coefficient directeur de (AB) = ce qu'on monte ÷ ce qu'on avance.", genVfRepSecante),
+  gabVfTaux("stmg_fct_rep_tpl_vf_taux_signe", "fct_taux_interpreter", 1, "La courbe monte de a à b : taux positif.", genVfRepTauxSigne),
   /* ═══════════════════ fct_rep_modes ═══════════════════ */
 
   {
