@@ -515,7 +515,82 @@ function corrCCalcul(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On remesure les angles sur les coordonnées, on relit codages et mesures
+// écrites, et on juge la phrase nous-mêmes.
+function vfBisBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  return p;
+}
+const vfBis = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+/** L'angle U S V et la demi-droite [SW) d'une figure `construction` : mesures et marques. */
+function lireBis(q: Q) {
+  const c = q.canvas as any;
+  if (c?.kind !== "construction" || c.points.length !== 4) return null;
+  const [S, V, U, W] = c.points;
+  const dir = (P: any) => (Math.atan2(P.y - S.y, P.x - S.x) * 180) / Math.PI;
+  const ecart = (A: any, B: any) => { let d = Math.abs(dir(A) - dir(B)); if (d > 180) d = 360 - d; return d; };
+  const marque = (de: string, vers: string) => (c.angles ?? []).find((a: any) => a.sommet === S.id && ((a.de === de && a.vers === vers) || (a.de === vers && a.vers === de)));
+  const mUW = marque(U.id, W.id), mWV = marque(W.id, V.id), mTot = marque(U.id, V.id);
+  return { S, V, U, W, total: ecart(U, V), uw: ecart(U, W), wv: ecart(W, V), mUW, mWV, mTot, nom: `${U.id}${S.id}${V.id}` };
+}
+const memeNomAngle = (x: string, y: string) => x[1] === y[1] && ((x[0] === y[0] && x[2] === y[2]) || (x[0] === y[2] && x[2] === y[0]));
+/** Les codages et les mesures écrites disent-ils vrai ? */
+function bisHonnete(b: NonNullable<ReturnType<typeof lireBis>>, p: string[]) {
+  if (Math.abs(b.uw + b.wv - b.total) > 0.1) p.push("[SW) n’est pas dans l’angle");
+  const [c1, c2] = [b.mUW?.code, b.mWV?.code];
+  if (c1 && c1 === c2 && Math.abs(b.uw - b.wv) > 0.1) p.push("angles codés égaux mais dessinés inégaux");
+  if (c1 && c2 && c1 !== c2 && Math.abs(b.uw - b.wv) < 15) p.push("angles codés différents mais presque égaux");
+  for (const [m, v] of [[b.mUW, b.uw], [b.mWV, b.wv], [b.mTot, b.total]] as const) {
+    const t = m?.texte && anglesLus(String(m.texte))[0];
+    if (t != null && t !== "" && Math.abs(Number(t) - v) > 0.1) p.push(`angle écrit ${m.texte}, dessiné ${v.toFixed(1)}°`);
+  }
+}
+function corrVfBisCodes(q: Q): string[] {
+  const p = vfBisBase(q);
+  const b = lireBis(q);
+  const m = q.text.match(/^Vrai ou faux : \[([A-Z])([A-Z])\) est la bissectrice de ([A-Z]{3})\.$/);
+  if (!b || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  if (m[1] !== b.S.id || m[2] !== b.W.id || !memeNomAngle(m[3], b.nom)) p.push(`noms du texte ≠ figure (${b.nom})`);
+  if (b.mUW?.texte || b.mWV?.texte || b.mTot) p.push("le dessin écrit des mesures");
+  bisHonnete(b, p);
+  const egaux = !!b.mUW?.code && b.mUW.code === b.mWV?.code;
+  return [...p, ...vfBis(q, egaux, `codes ${b.mUW?.code} et ${b.mWV?.code}`)];
+}
+function corrVfBisMesure(q: Q): string[] {
+  const p = vfBisBase(q);
+  const b = lireBis(q);
+  const m = q.text.match(/^Vrai ou faux : l’angle ([A-Z]{3}) mesure (\d+)°\.$/);
+  if (!b || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  bisHonnete(b, p);
+  if (!b.mUW?.code || b.mUW.code !== b.mWV?.code) return [...p, "il faut la bissectrice codée"];
+  // Ce que le dessin DONNE : l'angle entier ou une moitié, écrit.
+  const ecrits = [b.mUW?.texte, b.mWV?.texte, b.mTot?.texte].filter(Boolean);
+  if (ecrits.length !== 1) return [...p, "il faut une seule mesure écrite"];
+  const v = Number(m[2]);
+  const n = m[1];
+  const juste = memeNomAngle(n, b.nom) ? b.total : memeNomAngle(n, `${b.U.id}${b.S.id}${b.W.id}`) ? b.uw : memeNomAngle(n, `${b.W.id}${b.S.id}${b.V.id}`) ? b.wv : NaN;
+  if (Number.isNaN(juste)) return [...p, `angle ${n} absent de la figure`];
+  if ((memeNomAngle(n, b.nom) && b.mTot) || (!memeNomAngle(n, b.nom) && (b.mUW?.texte || b.mWV?.texte))) p.push("le dessin écrit la mesure demandée");
+  return [...p, ...vfBis(q, Math.abs(v - juste) < 0.1, `${juste.toFixed(0)}°`)];
+}
+function corrVfBisGraduation(q: Q): string[] {
+  const p = vfBisBase(q);
+  const c = q.canvas as any;
+  const m = q.text.match(/^Vrai ou faux : pour la bissectrice, on vise (\d+)°\.$/);
+  if (c?.kind !== "angle" || !c.angle.display?.showProtractor || !m) return [...p, `phrase ou rapporteur non lus : ${q.text}`];
+  if (c.angle.display.showMeasure) p.push("le rapporteur écrit la mesure");
+  return [...p, ...vfBis(q, Number(m[1]) === c.angle.angleDeg / 2, `${c.angle.angleDeg / 2}°`)];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  bissectrice_definition_tpl_vf_codes: corrVfBisCodes,
+  bissectrice_definition_tpl_vf_moitie: corrVfBisMesure,
+  bissectrice_definition_tpl_vf_double: corrVfBisMesure,
+  bissectrice_construire_tpl_vf_graduation: corrVfBisGraduation,
   bissectrice_definition_tpl_connaitre: corrigerConnaitre,
   bissectrice_definition_tpl_1: corrigerMoitie,
   bissectrice_definition_tpl_situation: corrigerMoitie,

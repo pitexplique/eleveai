@@ -32,6 +32,7 @@
 // l'intitulé même de l'objectif.
 
 import type { TutorBankItemV4, DroitesCanvasData, AngleCanvasData, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import type { ConstructionCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { PRENOMS, type Prenom } from "./entiers.bank";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -962,7 +963,100 @@ const gabBis = (id: string, microId: string, difficulty: 1 | 2, hint: string, ge
   kind: "template", id, niveau: "6e", matiere: "maths", notionId: "bissectrice_angle", microId, difficulty, theme: "neutral", hint, tags: ["bissectrice_angle", "template"], generate,
 });
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 7 à 10 mots, la réponse se LIT sur le dessin
+// (codages des angles, mesure écrite, rapporteur). Pièges : deux angles codés
+// différemment, l'angle entier pris pour la moitié (ou l'inverse), la
+// graduation de l'angle visée au lieu de sa moitié.
+// Correcteurs : correcteurs/bissectrice.ts (corrVfBis…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfB(text: string, vrai: boolean, explication: string, canvas: ConstructionCanvasData | AngleCanvasData): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** L'angle U S V (V à 0°, U à `total`°) et la demi-droite [SW) à `partage`° ; codes et textes des deux parts, texte de l'angle entier. */
+function figBis(n: ReturnType<typeof nomsAngle>, total: number, partage: number, o: { codes?: [number, number]; textes?: [string?, string?]; texteTotal?: string } = {}): ConstructionCanvasData {
+  const r = (x: number) => Math.round(x * 1000) / 1000;
+  const pt = (d: number) => ({ x: r(4 * Math.cos((d * Math.PI) / 180)), y: r(4 * Math.sin((d * Math.PI) / 180)) });
+  const angles: NonNullable<ConstructionCanvasData["angles"]> = [
+    { sommet: n.s, de: n.w, vers: n.u, ...(o.codes ? { code: o.codes[0] } : {}), ...(o.textes?.[0] ? { texte: o.textes[0] } : {}) },
+    { sommet: n.s, de: n.v, vers: n.w, ...(o.codes ? { code: o.codes[1] } : {}), ...(o.textes?.[1] ? { texte: o.textes[1] } : {}) },
+  ];
+  if (o.texteTotal) angles.push({ sommet: n.s, de: n.v, vers: n.u, texte: o.texteTotal, couleur: "#2563eb", rayon: 70 });
+  return {
+    kind: "construction",
+    points: [{ id: n.s, x: 0, y: 0 }, { id: n.v, ...pt(0) }, { id: n.u, ...pt(total) }, { id: n.w, ...pt(partage), couleur: "#2563eb" }],
+    segments: [{ a: n.s, b: n.v }, { a: n.s, b: n.u }, { a: n.s, b: n.w, couleur: "#2563eb", pointille: true }],
+    angles,
+    description: "Un angle et une demi-droite de même sommet",
+  };
+}
+/** ★1 : les deux parts portent-elles le même codage ? */
+function genVfBisCodes(): Q {
+  const n = nomsAngle();
+  const total = mesureRonde(70, 150);
+  const vrai = Math.random() < 0.5;
+  const partage = vrai ? total / 2 : total * pick([0.3, 0.35, 0.65, 0.7]);
+  return vfB(
+    `Vrai ou faux : [${n.s}${n.w}) est la bissectrice de ${n.nom}.`,
+    vrai,
+    vrai ? `Les deux angles portent le même codage : ils sont égaux, [${n.s}${n.w}) est la bissectrice.` : `Les deux angles n’ont pas le même codage : ils ne sont pas égaux, ce n’est pas la bissectrice.`,
+    figBis(n, total, partage, { codes: vrai ? [1, 1] : [1, 2] }),
+  );
+}
+/** ★1 : l'angle entier est écrit, la bissectrice codée : chaque moitié ? */
+function genVfBisMoitie(): Q {
+  const n = nomsAngle();
+  const total = mesureRonde(60, 160);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? total / 2 : pick([total, total / 2 + 10, total / 2 - 10, 2 * total]);
+  const { uw, wv } = partsDe(n);
+  return vfB(
+    `Vrai ou faux : l’angle ${pick([uw, wv])} mesure ${dit}°.`,
+    vrai,
+    `[${n.s}${n.w}) est la bissectrice (les deux angles sont codés égaux) : chaque moitié mesure ${total} ÷ 2 = ${total / 2}°.`,
+    figBis(n, total, total / 2, { codes: [1, 1], texteTotal: `${total}°` }),
+  );
+}
+/** ★2 : une moitié est écrite : l'angle entier ? */
+function genVfBisDouble(): Q {
+  const n = nomsAngle();
+  const m = 5 * randomInt(5, 17);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? 2 * m : pick([m, m + 10, 2 * m + 10, 180 - m].filter((x) => x !== 2 * m));
+  return vfB(
+    `Vrai ou faux : l’angle ${n.nom} mesure ${dit}°.`,
+    vrai,
+    `Les deux angles sont codés égaux : ${m}° chacun. L’angle entier mesure ${m} × 2 = ${2 * m}°.`,
+    figBis(n, 2 * m, m, { codes: [1, 1], textes: Math.random() < 0.5 ? [`${m}°`, undefined] : [undefined, `${m}°`] }),
+  );
+}
+/** ★2 : construire au rapporteur : quelle graduation viser ? */
+function genVfBisGraduation(): Q {
+  const n = nomsAngle();
+  const total = 10 * pick([4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? total / 2 : pick([total, 180 - total / 2, total / 2 + 10].filter((x) => x !== total / 2));
+  return vfB(
+    `Vrai ou faux : pour la bissectrice, on vise ${dit}°.`,
+    vrai,
+    `Le rapporteur donne ${n.nom} = ${total}°. La bissectrice est à la moitié : ${total} ÷ 2 = ${total / 2}°.`,
+    {
+      kind: "angle",
+      size: { width: 320, height: 240 },
+      angle: { angleDeg: total, labels: { vertex: n.s, left: n.u, right: n.v }, display: { showLabels: true, showMeasure: false, showArc: true, showProtractor: true, protractorScale: "simple" } },
+    },
+  );
+}
+
 export const bissectriceBank: TutorBankItemV4[] = [
+  gabBis("bissectrice_definition_tpl_vf_codes", "bissectrice_definition", 1, "Même codage : angles égaux.", genVfBisCodes),
+  gabBis("bissectrice_definition_tpl_vf_moitie", "bissectrice_definition", 1, "La bissectrice coupe l’angle en deux moitiés égales.", genVfBisMoitie),
+  gabBis("bissectrice_definition_tpl_vf_double", "bissectrice_definition", 2, "L’angle entier vaut deux moitiés.", genVfBisDouble),
+  gabBis("bissectrice_construire_tpl_vf_graduation", "bissectrice_construire", 2, "Lis l’angle, puis prends la moitié.", genVfBisGraduation),
   // =========================
   // BISSECTRICE_DEFINITION
   // =========================
