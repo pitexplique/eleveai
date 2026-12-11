@@ -2,6 +2,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { atelier, qcm, qcmN, tournure } from "../../cm1/maths/trous-outils";
+import { vfNombreEntierCm2 } from "./vf-nombre-entier";
 import {
   PAQUETS, PRENOMS, RANGS, VIE, arrondi, barrePaquets, chiffreDe, classes, decomposition, droiteN, entre, enLettres, etapes,
   explComparer, explEcrire, explLire, fauxEcrits, fr, melange, nombre, nombreClasses, singulier, tab, tabClasses, tabNum, tableDe, termes, un, voisins,
@@ -872,6 +873,7 @@ function ajoutRetenue() {
 }
 
 export const nombresEntiersBank: TutorBankItemV4[] = [
+  ...vfNombreEntierCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-nombre-entier.ts)
   ...entierLireGab,
   ...entierComparerGab,
   ...entierDecomposerGab,
