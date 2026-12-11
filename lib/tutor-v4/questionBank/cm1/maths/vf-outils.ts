@@ -36,3 +36,24 @@ export function vf(text: string, vrai: boolean, explication: string, canvas: unk
 export function gabVf(notionId: string, id: string, microId: string, difficulty: 1 | 2, hint: string, generate: () => QVf): TutorBankItemV4 {
   return { kind: "template", id: `cm1_vf_${id}`, niveau: "cm1", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
 }
+
+/** Un rectangle de r rangées de c carreaux, tous coloriés (tables, multiplication, division). */
+export const rectangle = (r: number, c: number, shaded = r * c) => ({
+  kind: "fraction", model: "grid", grid: { rows: r, cols: c, shaded }, display: { showLabel: false, showFraction: false }, size: { width: 300, height: 260 },
+});
+/** Une opération posée AVEC un résultat proposé, juste ou tombé dans l'erreur classique. */
+export function pose(op: "addition" | "soustraction" | "multiplication" | "division", a: number, b: number, result: string, division?: { quotient: string; reste: string }) {
+  return {
+    kind: "calcul_pose", operation: op, numbers: [nb(a), nb(b)],
+    ...(op === "division" ? { division: { dividende: nb(a), diviseur: nb(b), ...division } } : { result }),
+    display: { showResult: true, showRetenues: false },
+  };
+}
+const chiffres = (n: number) => String(n).split("").reverse().map(Number);
+/** a + b sans reporter les retenues. */
+export const addOubli = (a: number, b: number) => { const x = chiffres(a), y = chiffres(b); return Number(Array.from({ length: Math.max(x.length, y.length) }, (_, i) => ((x[i] ?? 0) + (y[i] ?? 0)) % 10).reverse().join("")); };
+/** a − b en ôtant toujours le petit chiffre du grand. */
+export const petitDuGrand = (a: number, b: number) => { const x = chiffres(a), y = chiffres(b); return Number(x.map((c, i) => Math.abs(c - (y[i] ?? 0))).reverse().join("")); };
+/** a × k (k à un chiffre) sans reporter les retenues. */
+export const mulOubli = (a: number, k: number) => { const x = chiffres(a); return Number(x.map((c, i) => (i === x.length - 1 ? c * k : (c * k) % 10)).reverse().join("")); };
+export const PHRASES_POSE = ["ce calcul posé est juste.", "ce résultat est juste.", "l’opération posée est juste."];

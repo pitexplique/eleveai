@@ -6,6 +6,7 @@ import { applyMathsKeyboardFree } from "../../mathsKeyboardFreeTransform";
 import { trierClasserBank } from "./trier-classer.bank";
 // ⭐ 11/12/2026 : vrai ou faux courts sur le dessin (vf-outils.ts), une banque par notion.
 import { vfFractionsBank } from "./vf-fractions.bank";
+import { vfTablesBank } from "./vf-tables.bank";
 import { vfEntiersBank } from "./vf-entiers.bank";
 import { vfDecimauxBank } from "./vf-decimaux.bank";
 
@@ -79,6 +80,7 @@ export const mathsCm1QuestionBank: TutorBankItemV4[] = choixDistinctsParValeur([
   ...geometrieTrousBank,
   ...trierClasserBank,
   ...vfFractionsBank,
+  ...vfTablesBank,
   ...vfEntiersBank,
   ...vfDecimauxBank,
 ]);
