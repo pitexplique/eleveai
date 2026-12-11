@@ -27,6 +27,7 @@
 // écarts — et on le fait manipuler, sans démonstration.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -431,7 +432,176 @@ function canvasTableauCV(s: ContexteCV, xs: number[], ys: number[], titre: strin
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur le nuage (et sur la droite d'ajustement tracée). Aides :
+// ../../seconde/maths/vf-dessin.ts ; correcteur :
+// correcteurs/vf-statistique-deux-variables.ts.
+// =====================================================================
+const gabVfNuage = gabaritVf("stmg", "stat_nuage");
+const gabVfAjust = gabaritVf("stmg", "stat_ajustement");
+const gabVfInterp = gabaritVf("stmg", "stat_interpoler");
+type PtVf = { x: number; y: number };
+type DroiteVf = { a: number; b: number };
+/** Une droite lisible (pente ±0,5 ou ±1) qui reste dans le repère 0 → 10 pour x de 1 à 8. */
+function droiteVf(): DroiteVf {
+  return un([{ a: 0.5, b: ent(1, 4) }, { a: 1, b: ent(0, 1) }, { a: -0.5, b: ent(6, 9) }, { a: -1, b: ent(9, 10) }]);
+}
+/** Le coefficient de corrélation d'un nuage (pour garder des tendances nettes). */
+function rVf(p: PtVf[]): number {
+  const n = p.length, mx = p.reduce((s, q) => s + q.x, 0) / n, my = p.reduce((s, q) => s + q.y, 0) / n;
+  const c = p.reduce((s, q) => s + (q.x - mx) * (q.y - my), 0), vx = p.reduce((s, q) => s + (q.x - mx) ** 2, 0), vy = p.reduce((s, q) => s + (q.y - my) ** 2, 0);
+  return vy === 0 ? 0 : c / Math.sqrt(vx * vy);
+}
+/** Un nuage de n points d'abscisses entières distinctes (1 à 8), autour de la droite d, à tendance nette. */
+function nuageVf(d: DroiteVf, n = ent(5, 7)): PtVf[] {
+  for (;;) {
+    const xs = [1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5).slice(0, n).sort((u, v) => u - v);
+    const p = xs.map((x) => ({ x, y: Math.min(10, Math.max(0, Math.round(d.a * x + d.b) + un([-1, 0, 0, 1]))) }));
+    if (Math.abs(rVf(p)) >= 0.8 && Math.sign(rVf(p)) === Math.sign(d.a)) return p;
+  }
+}
+const dessinNuageVf = (p: PtVf[], d?: DroiteVf) =>
+  ({
+    ...repere(0, 10, 0, 10, d ? [{ id: "d", type: "affine", a: d.a, b: d.b, couleur: ORANGE }] : [], p.map((q) => ({ x: q.x, y: q.y, couleur: BLEU }))),
+    titre: d ? "Nuage de points et droite d'ajustement" : "Nuage de points",
+  }) as CanvasFigure;
+/** y = ax + b écrit en LaTeX, sans « 1x » ni « + - ». */
+function eqVf(a: number, b: number): string {
+  const ax = a === 1 ? "x" : a === -1 ? "-x" : `${nbL(a)}x`;
+  return b === 0 ? ax : `${ax} ${b > 0 ? "+" : "-"} ${nbL(Math.abs(b))}`;
+}
+/** ★1 : l'ordonnée d'un point du nuage. Pièges : la graduation voisine, l'abscisse, l'ordonnée d'un autre point. */
+function genVfNuageLire() {
+  const p = nuageVf(droiteVf());
+  const q = un(p);
+  const faux = [q.y + 1, q.y - 1, q.x, un(p.filter((r) => r !== q)).y].filter((v) => v !== q.y && v >= 0 && v <= 10);
+  const vrai = pile() || !faux.length;
+  const b = vrai ? q.y : un(faux);
+  return vf(`Vrai ou faux : le point d'abscisse $${q.x}$ a pour ordonnée $${b}$.`, vrai, `Au-dessus de $x = ${q.x}$, le point est à la hauteur $${q.y}$.`, dessinNuageVf(p));
+}
+/** ★1 : un point (a ; b) fait-il partie du nuage ? Piège : les coordonnées échangées. */
+function genVfNuagePoint() {
+  const p = nuageVf(droiteVf());
+  const q = un(p);
+  const dans = (x: number, y: number) => p.some((r) => r.x === x && r.y === y);
+  const faux = [{ x: q.y, y: q.x }, { x: q.x, y: q.y + 1 }, { x: q.x, y: q.y - 1 }].filter((r) => !dans(r.x, r.y) && r.x >= 0 && r.x <= 10 && r.y >= 0 && r.y <= 10);
+  const vrai = pile() || !faux.length;
+  const r = vrai ? q : un(faux);
+  return vf(`Vrai ou faux : le point $(${r.x}\\,;${r.y})$ fait partie du nuage.`, vrai, `On lit d'abord l'abscisse (axe horizontal), puis l'ordonnée. Le point d'abscisse $${q.x}$ du nuage est $(${q.x}\\,;${q.y})$.`, dessinNuageVf(p));
+}
+/** ★1 : la tendance du nuage. */
+function genVfNuageTendance() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const mot = pile() ? "augmenter" : "diminuer";
+  const vrai = (mot === "augmenter") === d.a > 0;
+  return vf(`Vrai ou faux : quand $x$ augmente, $y$ a tendance à ${mot}.`, vrai, `De gauche à droite, les points ${d.a > 0 ? "montent" : "descendent"} : $y$ a tendance à ${d.a > 0 ? "augmenter" : "diminuer"}.`, dessinNuageVf(p));
+}
+/** ★2 : l'équation de la droite tracée. Pièges : a et b échangés, le signe de a, b décalé. */
+function genVfAjustEquation() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const faux = [{ a: d.b, b: d.a }, { a: -d.a, b: d.b }, { a: d.a, b: d.b + 1 }, { a: d.a, b: d.b - 1 }].filter((e) => e.a !== 0 && !(e.a === d.a && e.b === d.b));
+  const vrai = pile();
+  const e = vrai ? d : un(faux);
+  return vf(
+    `Vrai ou faux : la droite tracée a pour équation $y = ${eqVf(e.a, e.b)}$.`,
+    vrai,
+    `La droite coupe l'axe des ordonnées en $${nbL(d.b)}$ ; quand $x$ augmente de $1$, $y$ ${d.a > 0 ? "augmente" : "diminue"} de $${nbL(Math.abs(d.a))}$. Équation : $y = ${eqVf(d.a, d.b)}$.`,
+    dessinNuageVf(p, d),
+  );
+}
+/** ★1 : la droite tracée ajuste-t-elle bien le nuage ? Mauvaise droite : pente du mauvais signe, ou décalée. */
+function genVfAjustJuge() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const n = p.length, gx = p.reduce((s, q) => s + q.x, 0) / n, gy = p.reduce((s, q) => s + q.y, 0) / n;
+  const vrai = pile();
+  const e = vrai ? d : pile() ? { a: -d.a, b: Math.round(gy + d.a * gx) } : { a: d.a, b: d.b + (gy > 5 ? -4 : 4) };
+  return vf(
+    `Vrai ou faux : la droite tracée ajuste bien le nuage.`,
+    vrai,
+    vrai ? `La droite suit la tendance des points et passe au milieu d'eux.` : `La droite ${e.a !== d.a ? "ne suit pas le sens du nuage" : "passe loin des points"} : elle ajuste mal le nuage.`,
+    dessinNuageVf(p, e),
+  );
+}
+/** ★2 : le point moyen G (moyennes entières). Pièges : coordonnées échangées, une moyenne décalée. */
+function genVfAjustPointMoyen() {
+  for (;;) {
+    const n = ent(4, 5);
+    const p = nuageVf(droiteVf(), n);
+    const sx = p.reduce((s, q) => s + q.x, 0), sy = p.reduce((s, q) => s + q.y, 0);
+    if (sx % n || sy % n) continue;
+    const gx = sx / n, gy = sy / n;
+    const faux = [{ x: gy, y: gx }, { x: gx, y: gy + 1 }, { x: gx + 1, y: gy }, { x: gx, y: gy - 1 }].filter((g) => !(g.x === gx && g.y === gy));
+    const vrai = pile();
+    const g = vrai ? { x: gx, y: gy } : un(faux);
+    return vf(
+      `Vrai ou faux : le point moyen du nuage est $G(${g.x}\\,;${g.y})$.`,
+      vrai,
+      `$x_{G}$ = moyenne des abscisses $= \\dfrac{${sx}}{${n}} = ${gx}$ ; $y_{G}$ = moyenne des ordonnées $= \\dfrac{${sy}}{${n}} = ${gy}$.`,
+      dessinNuageVf(p),
+    );
+  }
+}
+/** Une abscisse x0 du nuage où la droite donne une ordonnée entière. */
+function x0Vf(d: DroiteVf, p: PtVf[]): number {
+  const xs = [];
+  for (let x = p[0].x; x <= p[p.length - 1].x; x++) if (Number.isInteger(d.a * x + d.b)) xs.push(x);
+  return un(xs);
+}
+/** ★1 : interpoler, lire y sur la droite. Pièges : la graduation voisine, la valeur de x. */
+function genVfInterpoler() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const x0 = x0Vf(d, p);
+  const juste = d.a * x0 + d.b;
+  const faux = [juste + 1, juste - 1, x0].filter((v) => v !== juste && v >= 0 && v <= 10);
+  const vrai = pile() || !faux.length;
+  const y = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : pour $x = ${x0}$, la droite donne $y = ${nbL(y)}$.`, vrai, `On part de $x = ${x0}$, on monte jusqu'à la droite orange et on lit $y = ${nbL(juste)}$.`, dessinNuageVf(p, d));
+}
+/** ★2 : lire à l'envers, quel x pour atteindre y ? Pièges : x et y échangés, l'abscisse voisine. */
+function genVfInterpAntecedent() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const x0 = x0Vf(d, p);
+  const y0 = d.a * x0 + d.b;
+  const faux = [y0, x0 + 1, x0 - 1, x0 + 2].filter((v) => v !== x0 && v >= 0 && v <= 10 && d.a * v + d.b !== y0);
+  const vrai = pile() || !faux.length;
+  const x = vrai ? x0 : un(faux);
+  return vf(`Vrai ou faux : la droite atteint $y = ${nbL(y0)}$ pour $x = ${x}$.`, vrai, `On part de $y = ${nbL(y0)}$ sur l'axe vertical, on va jusqu'à la droite et on descend : $x = ${x0}$.`, dessinNuageVf(p, d));
+}
+/** ★2 : interpolation ou extrapolation ? On regarde si x est entre la plus petite et la plus grande abscisse du nuage. */
+function genVfExtrapoler() {
+  const d = droiteVf();
+  const p = nuageVf(d);
+  const x0 = ent(0, 10);
+  const xmin = p[0].x, xmax = p[p.length - 1].x;
+  const dedans = x0 >= xmin && x0 <= xmax;
+  const mot = pile() ? "interpolation" : "extrapolation";
+  return vf(
+    `Vrai ou faux : estimer $y$ pour $x = ${x0}$ est une ${mot}.`,
+    (mot === "interpolation") === dedans,
+    `Les abscisses du nuage vont de $${xmin}$ à $${xmax}$ : $x = ${x0}$ est ${dedans ? "dedans, c'est une interpolation" : "en dehors, c'est une extrapolation"}.`,
+    dessinNuageVf(p, d),
+  );
+}
+
 export const statistiqueDeuxVariablesBank: TutorBankItemV4[] = [
+  gabVfNuage("stmg_stat_nuage_lire_tpl_vf_ordonnee", "statT_nuage_lire", 1, "Pars de l'abscisse sur l'axe horizontal, monte jusqu'au point, lis sa hauteur.", genVfNuageLire),
+  gabVfNuage("stmg_stat_nuage_representer_tpl_vf_point", "statT_nuage_representer", 1, "Un point (x ; y) : d'abord l'abscisse (horizontal), puis l'ordonnée (vertical).", genVfNuagePoint),
+  gabVfNuage("stmg_stat_nuage_tendance_tpl_vf_tendance", "statT_nuage_tendance", 1, "Regarde les points de gauche à droite : montent-ils ou descendent-ils ?", genVfNuageTendance),
+  gabVfAjust("stmg_stat_equation_tpl_vf_equation", "statT_ajust_equation", 2, "b : là où la droite coupe l'axe vertical ; a : de combien y change quand x augmente de 1.", genVfAjustEquation),
+  gabVfAjust("stmg_stat_au_juge_tpl_vf_juge", "statT_ajust_au_juge", 1, "Une bonne droite d'ajustement suit le sens du nuage et passe au milieu des points.", genVfAjustJuge),
+  gabVfAjust("stmg_stat_ajust_calculer_tpl_vf_point_moyen", "statT_ajust_calculer", 2, "G a pour coordonnées la moyenne des abscisses et la moyenne des ordonnées.", genVfAjustPointMoyen),
+  gabVfInterp("stmg_stat_interpoler_tpl_vf_lire", "statT_interpoler", 1, "Pars de x, monte jusqu'à la droite, lis y.", genVfInterpoler),
+  gabVfInterp("stmg_stat_interpoler_tpl_vf_antecedent", "statT_interpoler", 2, "Pars de y sur l'axe vertical, va jusqu'à la droite, descends lire x.", genVfInterpAntecedent),
+  gabVfInterp("stmg_stat_extrapoler_tpl_vf_extra", "statT_extrapoler", 2, "Entre la plus petite et la plus grande abscisse du nuage : interpolation ; en dehors : extrapolation.", genVfExtrapoler),
   /* ═══════════════ statT_nuage_representer ═══════════════ */
 
   {
