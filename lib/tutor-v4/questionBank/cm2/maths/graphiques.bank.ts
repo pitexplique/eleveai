@@ -1,5 +1,6 @@
 // lib/tutor-v4/question-banks/maths/cm2/graphiques.bank.ts
 
+import { vfGraphiqueCm2 } from "./vf-graphique";
 import type {
   TutorBankItemV4,
   StatGraphCanvasData,
@@ -2013,6 +2014,7 @@ function gQEcart() {
 // ============================================================
 
 export const graphiquesBank: TutorBankItemV4[] = [
+  ...vfGraphiqueCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-graphique.ts)
   // ============================================================
   // GRAPHIQUE_LIRE
   // ============================================================
