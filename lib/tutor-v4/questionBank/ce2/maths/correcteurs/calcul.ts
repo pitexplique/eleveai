@@ -5,7 +5,7 @@ import { lireObjets, lireRangees, verdict } from "../vrai-faux/outils-vf-ce2";
 const N = (s: string) => Number(s);
 function corr(q: any): string[] {
   const t: string = q.text, c = q.canvas;
-  let m;
+  let m: RegExpMatchArray | null;
   const o = lireObjets(c), g = lireRangees(c);
   const cad = c?.kind === "base_dix" && c.variante === "cadres" ? { n: c.nombre ?? 0, aj: c.ajout ?? 0, k: c.cadres ?? 1 } : null;
   if (cad && cad.n + cad.aj > cad.k * 10) return verdict(q, "jetons hors des cadres");

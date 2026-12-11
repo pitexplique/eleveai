@@ -30,7 +30,7 @@ function heureDe(t: string): [number, number] | null {
 
 function corr(q: any): string[] {
   const t: string = q.text, c = q.canvas;
-  let m;
+  let m: RegExpMatchArray | null;
   switch (c?.kind) {
     case "fraction": {
       if (c.display?.showFraction !== false || c.display?.showLabel !== false) return verdict(q, "la fraction est écrite sur le dessin");

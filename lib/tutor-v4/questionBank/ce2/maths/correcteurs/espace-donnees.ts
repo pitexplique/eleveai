@@ -24,7 +24,7 @@ function executer(blocks: any[]): number {
 
 function corr(q: any): string[] {
   const t: string = q.text, c = q.canvas;
-  let m;
+  let m: RegExpMatchArray | null;
   switch (c?.kind) {
     case "quadrilatere": {
       if ((m = t.match(/cette figure est un (carré|rectangle|losange)\./))) {
