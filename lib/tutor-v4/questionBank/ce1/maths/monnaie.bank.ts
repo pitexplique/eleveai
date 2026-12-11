@@ -36,6 +36,8 @@
 // `format: "open"`. Un CE1 clique, il ne tape pas. Les réponses en euros sont
 // donc écrites en `qcm` quand elles portent une virgule.
 
+import * as N from "./outils-nombres-ce1";
+import * as V from "./vrai-faux-ce1";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import {
   BILLETS,
@@ -1552,3 +1554,50 @@ export const monnaieBank: TutorBankItemV4[] = [
       ]),
   },
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// Des pièces et des billets dessinés ; la somme n'est jamais écrite.
+// Pièges : compter les pièces au lieu des euros, plus de pièces = plus d'argent,
+// rendre le prix au lieu de la différence.
+// Correcteurs : correcteurs/monnaie.ts (ajoutent les pièces et billets du dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 la somme d'un tas. Piège : le nombre de pièces et billets. */
+function vfSomme() {
+  for (;;) {
+    const t = N.tasAuHasard(V.ri(3, 6), V.pile(), 10);
+    const s = N.somme(t);
+    if (s > 30 || s === t.length) continue;
+    const vrai = V.pile();
+    const d = vrai ? s : V.piege(s, [t.length, s + 1, s - 1, s + 2]);
+    return V.vf(`Vrai ou faux : il y a ${d} € en tout.`, vrai, `On ajoute : ${t.join(" + ")} = ${s} €.`, N.monnaie(N.tas(t)));
+  }
+}
+/** ★1 qui a le plus d'argent ? Piège : celui qui a le plus de pièces. */
+function vfPlusRiche() {
+  for (;;) {
+    const a = V.rc(["Lou", "Nina", "Inès", "Jade", "Léa"]), b = V.rc(["Téo", "Malo", "Sacha", "Tom", "Amir"]);
+    const ta = N.tasAuHasard(V.ri(2, 5), V.pile(), 10), tb = N.tasAuHasard(V.ri(2, 5), V.pile(), 10);
+    const sa = N.somme(ta), sb = N.somme(tb);
+    if (sa === sb || ta.length === tb.length) continue;
+    const ditA = V.pile();
+    const [x, y, sx, sy] = ditA ? [a, b, sa, sb] : [b, a, sb, sa];
+    const fig = N.porteMonnaies([{ nom: a, valeurs: ta }, { nom: b, valeurs: tb }]);
+    return V.vf(`Vrai ou faux : ${x} a plus d'argent que ${y}.`, sx > sy, `${a} : ${sa} €. ${b} : ${sb} €. On compte les euros, pas les pièces.`, fig);
+  }
+}
+/** ★2 rendre la monnaie sur un billet. Piège : le prix, un de trop. */
+function vfRendre() {
+  const billet = V.rc([5, 10, 10, 20]);
+  const prix = V.ri(1, billet - 1), r = billet - prix;
+  const vrai = V.pile();
+  const d = vrai ? r : V.piege(r, [prix, r + 1, r - 1, billet]);
+  return V.vf(`Vrai ou faux : pour ${prix} €, on rend ${d} €.`, vrai, `On paie avec ${billet} €. ${prix} + ${r} = ${billet} : on rend ${r} €.`, N.monnaie(N.tas([billet])));
+}
+monnaieBank.push(
+  V.gabVf("monnaie", "ce1_monnaie_valeur_ensemble", "ce1_monnaie_valeur_ensemble_tpl_vf_somme", 1, "Ajoute la valeur de chaque billet et de chaque pièce.", vfSomme),
+  V.gabVf("monnaie", "ce1_monnaie_comparer_ensembles", "ce1_monnaie_comparer_ensembles_tpl_vf_riche", 1, "Compte les euros de chacun, pas les pièces.", vfPlusRiche),
+  V.gabVf("monnaie", "ce1_monnaie_rendre", "ce1_monnaie_rendre_tpl_vf_rendre", 2, "Avance du prix jusqu'au billet.", vfRendre),
+);
