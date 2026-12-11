@@ -907,7 +907,57 @@ function corrigerDeuxSomme(q: Q): string[] {
   return attendu(q, r[0] + r[1] + d, "cm");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure (nature du
+// segment par ses coordonnées, longueur cotée, distance du point au centre) et
+// on décide nous-mêmes si la phrase est vraie.
+function corrVfCercle(q: Q): string[] {
+  const d = dessin(q);
+  if (!d) return ["il faut la figure du cercle"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const segs: any[] = d.c.segments ?? [];
+  let vrai: boolean | null = null;
+  const m = t.match(/est (un rayon|un diamètre|une corde)\./);
+  const mm = t.match(/le (diamètre|rayon) mesure (\d+) cm/);
+  const mp = t.match(/le point ([A-Z]) est (sur le cercle|à l’intérieur du disque|à l’extérieur du disque)/);
+  const mt = t.match(/le tour mesure environ (\d+(?:,\d+)?) cm/);
+  if (m) {
+    if (segs.length !== 1) return [...p, `un seul segment attendu, ${segs.length}`];
+    if (segs[0].label) p.push("le segment porte un texte");
+    const A = d.parId.get(segs[0].from), B = d.parId.get(segs[0].to);
+    let n: string = d.natureSeg(segs[0]);
+    if (n === "autre" && A && B && d.surCercle(A) && d.surCercle(B) && !d.estCentre(A) && !d.estCentre(B)) n = "corde";
+    vrai = { "un rayon": "rayon", "un diamètre": "diametre", "une corde": "corde" }[m[1]] === n;
+  } else if (mm || mt) {
+    if (segs.length !== 1 || !segs[0].label) return [...p, "un segment coté attendu"];
+    const v = nombreFr(String(segs[0].label).replace(/ cm$/, ""));
+    const n = d.natureSeg(segs[0]);
+    if (n === "autre") return [...p, "segment coté ni rayon ni diamètre"];
+    const diam = n === "rayon" ? 2 * v : v;
+    if (mm) {
+      if ((mm[1] === "rayon") === (n === "rayon")) p.push("le dessin cote déjà la longueur demandée");
+      vrai = egal(Number(mm[2]), mm[1] === "rayon" ? diam / 2 : diam);
+    } else vrai = egal(nombreFr(mt![1]), Math.round(3.14 * diam * 100) / 100);
+  } else if (mp) {
+    const P = d.parId.get(mp[1]);
+    if (!P) return [...p, `point ${mp[1]} absent du dessin`];
+    const r = d.dist(P, d.O) / d.R;
+    const ou = Math.abs(r - 1) < 0.03 ? "sur le cercle" : r < 1 ? "à l’intérieur du disque" : "à l’extérieur du disque";
+    if (Math.abs(r - 1) >= 0.03 && Math.abs(r - 1) < 0.2) p.push(`point trop près du cercle pour juger à l’œil (${r.toFixed(2)})`);
+    vrai = ou === mp[2];
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  cercle_vocabulaire_tpl_vf_nature: corrVfCercle,
+  cercle_vocabulaire_tpl_vf_mesure: corrVfCercle,
+  cercle_ensemble_tpl_vf_point: corrVfCercle,
+  cercle_perimetre_tpl_vf_tour: corrVfCercle,
+
   cercle_distance_tpl_deux_plus_grande: corrigerDeuxExtreme,
   cercle_distance_tpl_deux_plus_petite: corrigerDeuxExtreme,
   cercle_distance_tpl_deux_touche: corrigerDeuxTouche,

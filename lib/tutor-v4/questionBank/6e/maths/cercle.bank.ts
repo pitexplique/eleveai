@@ -1632,7 +1632,83 @@ function genDeuxSomme(): G {
   return lg(text, a + b + c, "cm", `${M}${A} = ${a} cm et ${M}${B} = ${b} cm sont des rayons : ${a} + ${b} + ${c} = ${a + b + c} cm.`, deuxCercles(A, B, a, b, c, { M, AB: true }));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une figure, une phrase de 6 à 9 mots, la réponse se LIT sur
+// le dessin (qui ne l'écrit pas). Pièges : corde prise pour un diamètre,
+// diamètre = rayon, point dedans dit « sur le cercle », tour = π × r.
+// Correcteurs : correcteurs/cercle.ts (corrVfCercle, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfC(text: string, vrai: boolean, calcul: string, canvas: unknown): G {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(calcul), canvas } as G;
+}
+const autreQueC = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && Math.abs(x - juste) > 1e-9); return f[randomInt(0, f.length - 1)]; };
+/** ★1 : un seul segment tracé : rayon, diamètre ou corde ? */
+function genVfCercleNature(): G {
+  const a = randomInt(0, 60);
+  const nature = pick(["rayon", "diametre", "corde"] as const);
+  const fig = nature === "rayon"
+    ? figureCercle("_0", [{ id: "_1", angle: a }], [{ kind: "rayon", from: "_0", to: "_1" }])
+    : nature === "diametre"
+      ? figureCercle("_0", [{ id: "_1", angle: a + 180 }, { id: "_2", angle: a }], [{ kind: "diametre", from: "_1", to: "_2" }])
+      : figureCercle("_0", [{ id: "_1", angle: a + randomInt(80, 130) }, { id: "_2", angle: a }], [{ kind: "corde", from: "_1", to: "_2" }]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? nature : pick((["rayon", "diametre", "corde"] as const).filter((x) => x !== nature));
+  const nom = { rayon: "un rayon", diametre: "un diamètre", corde: "une corde" };
+  const pourquoi = { rayon: "Il part du centre et va jusqu’au cercle : c’est un rayon.", diametre: "Il joint deux points du cercle en passant par le centre : c’est un diamètre.", corde: "Il joint deux points du cercle SANS passer par le centre : c’est une corde." };
+  return vfC(pick([`Vrai ou faux : le segment tracé est ${nom[dit]}.`, `Vrai ou faux : ce segment est ${nom[dit]}.`]), vrai, pourquoi[nature], fig);
+}
+/** ★1 : le rayon (ou le diamètre) est coté : on vérifie l'autre. */
+function genVfCercleRayonDiametre(): G {
+  const r = randomInt(2, 12), d = 2 * r;
+  const vrai = Math.random() < 0.5;
+  if (Math.random() < 0.5) {
+    const dit = vrai ? d : autreQueC(d, [r, r + 2, 4 * r]);
+    return vfC(`Vrai ou faux : le diamètre mesure ${dit} cm.`, vrai, `Le segment tracé est un rayon : d = 2 × ${r} = ${d} cm.`, figureDonnee("rayon", `${r} cm`));
+  }
+  const dit = vrai ? r : autreQueC(r, [d, 2 * d, r + 1]);
+  return vfC(`Vrai ou faux : le rayon mesure ${dit} cm.`, vrai, `Le segment tracé est un diamètre : r = ${d} ÷ 2 = ${r} cm.`, figureDonnee("diametre", `${d} cm`));
+}
+/** ★1 : un point M dedans, sur le cercle ou dehors. */
+function genVfCerclePoint(): G {
+  const [M] = lettres(1);
+  const ou = pick(["sur", "dans", "hors"] as const);
+  const distance = ou === "sur" ? 1 : ou === "dans" ? pick([0.45, 0.6, 0.7]) : pick([1.35, 1.45]);
+  const fig = figureCercle("_0", [{ id: M, angle: randomInt(0, 359), distance, highlight: true }], []);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? ou : pick((["sur", "dans", "hors"] as const).filter((x) => x !== ou));
+  const phrase = { sur: "est sur le cercle", dans: "est à l’intérieur du disque", hors: "est à l’extérieur du disque" };
+  const pourquoi = { sur: `${M} est sur le tour : il est à un rayon du centre.`, dans: `${M} est plus près du centre qu’un rayon : il est dedans, pas sur le cercle.`, hors: `${M} est plus loin du centre qu’un rayon : il est dehors.` };
+  return vfC(`Vrai ou faux : le point ${M} ${phrase[dit]}.`, vrai, pourquoi[ou], fig);
+}
+/** ★2 : le tour d'un disque coté, avec π ≈ 3,14 ; piège π × r. */
+function genVfCerclePerimetre(): G {
+  const parRayon = Math.random() < 0.5;
+  const v = randomInt(2, 10);
+  const d = parRayon ? 2 * v : v;
+  const P = Math.round(3.14 * d * 100) / 100;
+  const vrai = Math.random() < 0.5;
+  // Pièges : π × rayon, 2 × d, π × 2 × d (jamais « 3 × d » : avec « environ », ce serait presque vrai).
+  const dit = vrai ? P : autreQueC(P, [Math.round(3.14 * (d / 2) * 100) / 100, 2 * d, Math.round(3.14 * 2 * d * 100) / 100]);
+  return vfC(
+    `Vrai ou faux : le tour mesure environ ${fr(dit)} cm.`,
+    vrai,
+    parRayon ? `Le rayon mesure ${v} cm, donc d = ${d} cm. P = 3,14 × ${d} = ${fr(P)} cm.` : `P = 3,14 × ${d} = ${fr(P)} cm.`,
+    figureDonnee(parRayon ? "rayon" : "diametre", `${v} cm`),
+  );
+}
+function gabVfC(id: string, microId: string, difficulty: number, hint: string, generate: () => G): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "cercle_disque", microId, difficulty, theme: "neutral", hint, tags: ["cercle_disque", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const cercleBank: TutorBankItemV4[] = [
+  gabVfC("cercle_vocabulaire_tpl_vf_nature", "cercle_vocabulaire", 1, "Rayon : part du centre. Diamètre : passe par le centre. Corde : ne passe pas par le centre.", genVfCercleNature),
+  gabVfC("cercle_vocabulaire_tpl_vf_mesure", "cercle_vocabulaire", 1, "Le diamètre vaut deux rayons.", genVfCercleRayonDiametre),
+  gabVfC("cercle_ensemble_tpl_vf_point", "cercle_ensemble", 1, "Sur le cercle = exactement à un rayon du centre.", genVfCerclePoint),
+  gabVfC("cercle_perimetre_tpl_vf_tour", "cercle_perimetre", 2, "P = 3,14 × diamètre (pas le rayon).", genVfCerclePerimetre),
+
   // =========================
   // CERCLE_VOCABULAIRE
   // =========================
