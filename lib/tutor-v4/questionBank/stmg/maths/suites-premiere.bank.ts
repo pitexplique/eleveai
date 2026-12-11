@@ -26,6 +26,7 @@
 // deux cases.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ROUGE, ent, gabaritVf, nbL, nbT, pile, r6, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -226,7 +227,175 @@ function contexteGeo(hausse: boolean): ContexteGeo {
   return hausse ? pick(CONTEXTES_GEO_HAUSSE) : pick(CONTEXTES_GEO);
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La suite est DESSINÉE (nuage de
+// points (n ; u_n), frise des termes, colonne de tableur) et la phrase, courte,
+// se vérifie en la lisant. Aides : ../../seconde/maths/vf-dessin.ts ;
+// correcteur : correcteurs/vf-suites-premiere.ts.
+// =====================================================================
+const gabVfRep = gabaritVf("stmg", "suite_representation");
+const gabVfArith = gabaritVf("stmg", "suite_arithmetique");
+const gabVfGeo = gabaritVf("stmg", "suite_geometrique");
+const gabVfSeuil = gabaritVf("stmg", "suite_seuil");
+const gabVfTermes = gabaritVf("stmg", "suite_termes");
+/** Une suite arithmétique de 7 termes entiers entre 0 et 14. */
+function arithVf(): number[] {
+  for (;;) {
+    const u0 = ent(0, 14), r = un([-2, -1, 1, 2]);
+    const u = [0, 1, 2, 3, 4, 5, 6].map((n) => u0 + r * n);
+    if (u.every((v) => v >= 0 && v <= 14)) return u;
+  }
+}
+/** Une suite monotone non arithmétique (écarts qui changent). */
+function nonArithVf(): number[] {
+  for (;;) {
+    const e = [0, 1, 2, 3, 4, 5].map(() => ent(0, 3));
+    if (new Set(e).size === 1) continue;
+    const u = [ent(0, 3)];
+    for (const d of e) u.push(u[u.length - 1] + d);
+    if (u[6] <= 14) return pile() ? u : u.reverse();
+  }
+}
+/** Le nuage (n ; u_n) : des points isolés, sans nom ni valeur écrite. */
+function nuageSuiteVf(u: number[], seuil?: number): CanvasFigure {
+  const cv: any = { ...repere(0, u.length - 1, 0, Math.max(...u, seuil ?? 0) + 2, [], u.map((v, n) => ({ x: n, y: v, couleur: BLEU }))), titre: "Les points (n ; uₙ)" };
+  if (seuil !== undefined) cv.misesEnEvidence = [{ horizontale: { y: seuil, couleur: ROUGE } }];
+  return cv as CanvasFigure;
+}
+/** La frise des termes, à partir de u₀. */
+const friseVf = (u: number[]): CanvasFigure => ({ kind: "suite", titre: "Les premiers termes", premierRang: 0, terms: u.map((v) => (v < 0 ? `−${-v}` : nbT(v))), display: { showLabels: true, showArrows: false } }) as CanvasFigure;
+/** ★1 : lire u_k sur le nuage. Pièges : le rang voisin, le rang lui-même. */
+function genVfRepLire() {
+  const u = pile() ? arithVf() : nonArithVf();
+  const k = ent(1, 5);
+  const faux = [u[k + 1], u[k - 1], k].filter((v) => v !== u[k]);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? u[k] : un(faux);
+  return vf(`Vrai ou faux : $u_{${k}} = ${v}$.`, vrai, `Au-dessus de $n = ${k}$, le point est à la hauteur $${u[k]}$ : $u_{${k}} = ${u[k]}$.`, nuageSuiteVf(u));
+}
+/** ★1 : croissante ou décroissante, sur le nuage. */
+function genVfRepSens() {
+  let u = pile() ? arithVf() : nonArithVf();
+  while (u.some((v, n) => n > 0 && v === u[n - 1])) u = pile() ? arithVf() : nonArithVf();
+  const monte = u[1] > u[0];
+  const mot = pile() ? "croissante" : "décroissante";
+  return vf(`Vrai ou faux : la suite semble ${mot}.`, (mot === "croissante") === monte, `Les points ${monte ? "montent" : "descendent"} de gauche à droite : la suite semble ${monte ? "croissante" : "décroissante"}.`, nuageSuiteVf(u));
+}
+/** ★1 : arithmétique ⇔ points alignés (écart constant). */
+function genVfArithReconnaitre() {
+  const vrai = pile();
+  const u = vrai ? arithVf() : nonArithVf();
+  return vf(
+    `Vrai ou faux : cette suite semble arithmétique.`,
+    vrai,
+    vrai ? `Les points sont alignés : on ajoute toujours $${u[1] - u[0]}$.` : `Les points ne sont pas alignés : l'écart d'un terme au suivant change.`,
+    nuageSuiteVf(u),
+  );
+}
+/** ★2 : la raison d'une suite arithmétique sur le nuage. Pièges : le signe, u₀. */
+function genVfArithRaison() {
+  const u = arithVf();
+  const r = u[1] - u[0];
+  const faux = [-r, u[0], r * 2].filter((v) => v !== r);
+  const vrai = pile();
+  const v = vrai ? r : un(faux);
+  return vf(`Vrai ou faux : la raison de cette suite arithmétique est $${v}$.`, vrai, `D'un point au suivant, on ${r > 0 ? "monte" : "descend"} de $${Math.abs(r)}$ : $r = ${r}$.`, nuageSuiteVf(u));
+}
+/** Une suite géométrique entière de 5 termes. */
+function geoVf(): { u: number[]; q: number } {
+  const [u0, q] = un([[1, 2], [2, 2], [3, 2], [5, 2], [1, 3], [2, 3], [64, 0.5], [80, 0.5], [48, 0.5], [160, 0.5]] as const);
+  return { u: [0, 1, 2, 3, 4].map((n) => u0 * q ** n), q };
+}
+/** ★1 : géométrique (rapport constant) ou non (écart constant) sur la frise. */
+function genVfGeoReconnaitre() {
+  const vrai = pile();
+  let u: number[];
+  if (vrai) u = geoVf().u;
+  else {
+    const u0 = ent(1, 6), r = ent(2, 6);
+    u = [0, 1, 2, 3, 4].map((n) => u0 + r * n);
+  }
+  return vf(
+    `Vrai ou faux : cette suite est géométrique.`,
+    vrai,
+    vrai ? `On multiplie toujours par le même nombre $${nbL(u[1] / u[0])}$ : elle est géométrique.` : `On ajoute toujours $${u[1] - u[0]}$, mais le rapport change ($${nbL(u[1])} \\div ${nbL(u[0])} \\neq ${nbL(u[2])} \\div ${nbL(u[1])}$) : elle n'est pas géométrique.`,
+    friseVf(u),
+  );
+}
+/** ★2 : la raison q sur la frise. Pièges : l'écart u₁ − u₀, l'inverse. */
+function genVfGeoRaison() {
+  const { u, q } = geoVf();
+  const faux = [u[1] - u[0], r6(1 / q)].filter((v) => v !== q);
+  const vrai = pile();
+  const v = vrai ? q : un(faux);
+  return vf(`Vrai ou faux : cette suite géométrique a pour raison $${nbL(v)}$.`, vrai, `$q = \\dfrac{u_{1}}{u_{0}} = \\dfrac{${nbL(u[1])}}{${nbL(u[0])}} = ${nbL(q)}$.`, friseVf(u));
+}
+/** ★2 : premier rang où le nuage passe au-dessus de la ligne rouge. Pièges : le rang d'avant, d'après. */
+function genVfSeuilGraph() {
+  for (;;) {
+    const u = nonArithVf();
+    if (u[6] <= u[0]) continue;
+    const S = ent(u[0] + 1, u[6] - 1);
+    if (u.includes(S)) continue;
+    const k = u.findIndex((v) => v > S);
+    const faux = [k - 1, k + 1].filter((v) => v >= 0 && v <= 6);
+    const vrai = pile();
+    const n = vrai ? k : un(faux);
+    return vf(
+      `Vrai ou faux : $u_{n} > ${S}$ pour la première fois au rang $${n}$.`,
+      vrai,
+      `Le premier point au-dessus de la ligne rouge ($y = ${S}$) est celui de $n = ${k}$.`,
+      nuageSuiteVf(u, S),
+    );
+  }
+}
+/** ★1 : premier rang du tableau où u_n dépasse le seuil (suite croissante). Pièges : le rang d'avant, d'après. */
+function genVfSeuilTableau() {
+  for (;;) {
+    const u0 = 10 * ent(5, 20), q = un([1.1, 1.2, 1.5]);
+    const u = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => Math.round(u0 * q ** n));
+    const S = 10 * ent(Math.ceil(u[2] / 10), Math.floor(u[6] / 10));
+    if (u.includes(S) || S <= u[1]) continue;
+    const k = u.findIndex((v) => v > S);
+    const vrai = pile();
+    const n = vrai ? k : un([k - 1, k + 1]);
+    return vf(
+      `Vrai ou faux : le premier rang où $u_{n} > ${S}$ est $${n}$.`,
+      vrai,
+      `Dans la colonne, $u_{${k - 1}} = ${u[k - 1]}$ ne dépasse pas $${S}$ et $u_{${k}} = ${u[k]}$ le dépasse : rang $${k}$.`,
+      {
+        kind: "tableau_donnees",
+        title: "Tableur (valeurs arrondies)",
+        headers: ["n", "uₙ"],
+        rows: u.map((v, i) => ({ values: [String(i), String(v)] })),
+      } as CanvasFigure,
+    );
+  }
+}
+/** ★1 : u_k sur la frise qui commence à u₀. Piège : le k-ième terme (décalage d'un rang). */
+function genVfTermeFrise() {
+  const u0 = ent(1, 9), r = ent(2, 7);
+  const u = pile() ? geoVf().u : [0, 1, 2, 3, 4].map((n) => u0 + r * n);
+  const k = ent(1, 3);
+  const faux = [u[k - 1], u[k + 1]].filter((v) => v !== u[k]);
+  const vrai = pile();
+  const v = vrai ? u[k] : un(faux);
+  return vf(`Vrai ou faux : $u_{${k}} = ${nbL(v)}$.`, vrai, `La frise commence à $u_{0}$ : $u_{${k}}$ est le terme n° $${k + 1}$, il vaut $${nbL(u[k])}$.`, friseVf(u));
+}
+
 export const suitesPremiereBank: TutorBankItemV4[] = [
+  gabVfRep("stmg_suite_rep_lire_tpl_vf_terme", "suite_rep_lire", 1, "u_k : la hauteur du point au-dessus de n = k.", genVfRepLire),
+  gabVfRep("stmg_suite_rep_conjecturer_tpl_vf_sens", "suite_rep_conjecturer", 1, "Les points montent de gauche à droite : croissante ; ils descendent : décroissante.", genVfRepSens),
+  gabVfArith("stmg_suite_arith_reconnaitre_tpl_vf_alignes", "suite_arith_reconnaitre", 1, "Suite arithmétique : on ajoute toujours le même nombre, les points sont alignés.", genVfArithReconnaitre),
+  gabVfArith("stmg_suite_arith_variation_tpl_vf_raison", "suite_arith_variation", 2, "La raison r : de combien on monte (ou descend) d'un point au suivant.", genVfArithRaison),
+  gabVfGeo("stmg_suite_geo_reconnaitre_tpl_vf_frise", "suite_geo_reconnaitre", 1, "Géométrique : on multiplie toujours par le même nombre (rapports égaux).", genVfGeoReconnaitre),
+  gabVfGeo("stmg_suite_geo_recurrence_tpl_vf_raison", "suite_geo_recurrence", 2, "q = u₁ ÷ u₀ : on divise, on ne soustrait pas.", genVfGeoRaison),
+  gabVfSeuil("stmg_suite_seuil_graphique_tpl_vf_rang", "suite_seuil_graphique", 2, "Cherche le premier point au-dessus de la ligne rouge et lis son rang n.", genVfSeuilGraph),
+  gabVfSeuil("stmg_suite_seuil_tableau_tpl_vf_rang", "suite_seuil_tableau", 1, "Descends la colonne : le premier uₙ plus grand que le seuil donne le rang.", genVfSeuilTableau),
+  gabVfTermes("stmg_suite_terme_rang_tpl_vf_frise", "suite_gen_terme_rang", 1, "La frise commence à u₀ : u₃ est le QUATRIÈME terme.", genVfTermeFrise),
   /* ═══════════════════ suite_gen_notation ═══════════════════ */
 
   {
