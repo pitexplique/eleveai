@@ -52,6 +52,7 @@
 // =========================================================================
 
 import type { TutorBankItemV4, CanvasFigure, DifficultyLevel, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1043,7 +1044,92 @@ const FIGES: TutorBankItemV4[] = [
    LES GABARITS
 ========================================================================= */
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur l'arbre pondéré ou le tableau croisé. Pas de formule des probabilités
+ * totales : on additionne les CHEMINS. Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-probabilites-conditionnelles.ts.
+ * ===================================================================== */
+const gabVfPc = V.gabaritVf("seconde", "probabilites_conditionnelles_2de");
+const virgVf = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
+const r2Vf = (x: number) => Math.round(x * 100) / 100;
+/** Un arbre A / Ā puis B / B̄, probabilités au dixième ; pb (sous A) et pc (sous Ā) distincts. */
+function arbreVf() {
+  const pa = V.ent(1, 9) / 10;
+  const pb = V.ent(1, 9) / 10;
+  let pc = V.ent(1, 9) / 10;
+  while (pc === pb) pc = V.ent(1, 9) / 10;
+  const sous = (x: number) => [{ label: "B", proba: virgVf(x) }, { label: "B̄", proba: virgVf(1 - x) }];
+  const canvas = { kind: "arbre_proba", racineEnfants: [{ label: "A", proba: virgVf(pa), enfants: sous(pb) }, { label: "Ā", proba: virgVf(1 - pa), enfants: sous(pc) }], size: { width: 320, height: 220 } } as CanvasFigure;
+  return { pa, pb, pc, canvas };
+}
+/** ★1 : P_A(B) = x ou P_Ā(B) = x ? On lit la branche du second niveau. Pièges : l'autre nœud, P(A), le complément. */
+function genVfPcLire() {
+  const { pa, pb, pc, canvas } = arbreVf();
+  const sousA = V.pile();
+  const juste = sousA ? pb : pc;
+  const faux = [sousA ? pc : pb, sousA ? pa : r2Vf(1 - pa), r2Vf(1 - juste)].filter((v) => v !== juste);
+  const vrai = V.pile();
+  const v = vrai ? juste : V.un(faux);
+  const cond = sousA ? "A" : "\\overline{A}";
+  return V.vf(`Vrai ou faux : $P_{${cond}}(B) = ${V.nbL(v)}$.`, vrai, `$P_{${cond}}(B)$ se lit sur la branche qui mène à $B$ en partant de $${cond}$ : $${V.nbL(juste)}$.`, canvas);
+}
+/** ★1 : P(A ∩ B) = x ? On multiplie le long du chemin. Pièges : P_A(B) seule, la somme, l'autre feuille. */
+function genVfPcChemin() {
+  const { pa, pb, canvas } = arbreVf();
+  const juste = r2Vf(pa * pb);
+  const faux = [pb, r2Vf(pa + pb), r2Vf(pa * (1 - pb))].filter((v) => v !== juste && v < 1);
+  const vrai = V.pile() || !faux.length;
+  const v = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : $P(A \\cap B) = ${V.nbL(v)}$.`, vrai, `On suit le chemin $A$ puis $B$ et on multiplie : $${V.nbL(pa)} \\times ${V.nbL(pb)} = ${V.nbL(juste)}$.`, canvas);
+}
+/** ★2 : P(B) = x ? On additionne les deux chemins qui mènent à B. Pièges : un seul chemin, la somme des branches B. */
+function genVfPcTotale() {
+  const { pa, pb, pc, canvas } = arbreVf();
+  const c1 = r2Vf(pa * pb);
+  const c2 = r2Vf((1 - pa) * pc);
+  const juste = r2Vf(c1 + c2);
+  const faux = [c1, c2, r2Vf(pb + pc), pb].filter((v) => v !== juste && v < 1);
+  const vrai = V.pile() || !faux.length;
+  const v = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : $P(B) = ${V.nbL(v)}$.`,
+    vrai,
+    `Deux chemins mènent à $B$ : $${V.nbL(pa)} \\times ${V.nbL(pb)} = ${V.nbL(c1)}$ et $${V.nbL(r2Vf(1 - pa))} \\times ${V.nbL(pc)} = ${V.nbL(c2)}$. On les additionne : $P(B) = ${V.nbL(juste)}$.`,
+    canvas,
+  );
+}
+/** ★2 : tableau croisé, P_A(B) = a/(total de A) ? Pièges : sur l'effectif total, sur le total de B, P_B(A) à l'envers. */
+function genVfPcTableau() {
+  const a = V.ent(5, 40), b = V.ent(5, 40), c = V.ent(5, 40), d = V.ent(5, 40);
+  const lA = a + b, lnA = c + d, cB = a + c, cnB = b + d, N = lA + lnA;
+  const canvas = {
+    kind: "tableau_donnees",
+    coin: "",
+    headers: ["", "B", "B̄", "Total"],
+    rows: [{ values: ["A", a, b, lA] }, { values: ["Ā", c, d, lnA] }, { values: ["Total", cB, cnB, N] }],
+    display: { compact: true },
+  } as CanvasFigure;
+  const juste: [number, number] = [a, lA];
+  const faux: [number, number][] = [[a, N], [a, cB], [b, lA]].filter(([x, y]) => x * lA !== a * y) as [number, number][];
+  const vrai = V.pile() || !faux.length;
+  const [x, y] = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : $P_A(B) = \\dfrac{${x}}{${y}}$.`,
+    vrai,
+    `Sachant $A$, on se limite à la ligne $A$ (total $${lA}$) : $${a}$ sont dans $B$, donc $P_A(B) = \\dfrac{${a}}{${lA}}$.`,
+    canvas,
+  );
+}
+
 const GABARITS: TutorBankItemV4[] = [
+  gabVfPc("seconde_pcond_tpl_vf_lire", "proba_arbre_pondere", 1, "P_A(B) se lit sur la branche qui va de A à B.", genVfPcLire),
+  gabVfPc("seconde_pcond_tpl_vf_chemin", "proba_arbre_chemins", 1, "P(A ∩ B) : on multiplie le long du chemin A puis B.", genVfPcChemin),
+  gabVfPc("seconde_pcond_tpl_vf_totale", "proba_conditionnelle", 2, "Additionne les chemins qui mènent à B.", genVfPcTotale),
+  gabVfPc("seconde_pcond_tpl_vf_tableau", "proba_tableau_croise", 2, "Sachant A : on ne regarde que la ligne A.", genVfPcTableau),
   // ============================================================
   // proba_conditionnelle — la notation PA(B) et son calcul
   // ============================================================
