@@ -40,7 +40,178 @@ function transformationCanvas(
   };
 }
 
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». En 3e on monte d'un
+   cran : l'HOMOTHÉTIE (reconnaître, signe du rapport, valeur du rapport).
+   Le dessin n'écrit jamais la réponse (pas de nom de transformation, pas de k).
+   Pièges = les erreurs classiques : glissement pris pour un miroir, homothétie
+   prise pour une translation, signe du rapport oublié, rapport inversé (1/k).
+   Correcteur : correcteurs/transformations.ts (corrVfTransfo3e, corrVfHomo3e).
+=========================================================================== */
+type PtVf = { x: number; y: number };
+const FIGURES_VF: PtVf[][] = [
+  [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 2, y: 1 }, { x: 1, y: 1 }, { x: 1, y: 3 }, { x: 0, y: 3 }],
+  [{ x: 0, y: 0 }, { x: 3, y: 0 }, { x: 0, y: 2 }],
+  [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 2 }, { x: 0, y: 1 }],
+  [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 2 }, { x: 3, y: 2 }, { x: 3, y: 3 }, { x: 0, y: 3 }],
+];
+/** Décale tous les points pour qu'ils commencent à 1, et rend la taille du quadrillage. */
+function cadrerVf(groupes: PtVf[][]): { g: PtVf[][]; cols: number; rows: number } {
+  const tous = groupes.flat();
+  const minX = Math.min(...tous.map((p) => p.x)), minY = Math.min(...tous.map((p) => p.y));
+  const g = groupes.map((pts) => pts.map((p) => ({ x: p.x - minX + 1, y: p.y - minY + 1 })));
+  const t = g.flat();
+  return { g, cols: Math.max(...t.map((p) => p.x)) + 1, rows: Math.max(...t.map((p) => p.y)) + 1 };
+}
+type TransfoVf3e = "translation" | "symetrie_axiale" | "symetrie_centrale" | "rotation" | "homothetie";
+const NOM_VF3E: Record<TransfoVf3e, string> = {
+  translation: "une translation",
+  symetrie_axiale: "une symétrie axiale",
+  symetrie_centrale: "une symétrie centrale",
+  rotation: "une rotation",
+  homothetie: "une homothétie",
+};
+function imageVf3e(src: PtVf[], t: TransfoVf3e): PtVf[] {
+  const maxX = Math.max(...src.map((p) => p.x)), maxY = Math.max(...src.map((p) => p.y));
+  if (t === "translation") {
+    const [dx, dy] = randomChoice([[maxX + 2, 0], [maxX + 2, 1], [maxX + 2, -1], [0, maxY + 2], [maxX + 2, maxY + 1]]);
+    return src.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+  }
+  if (t === "symetrie_axiale") {
+    const a = maxX + randomInt(1, 2);
+    return src.map((p) => ({ x: 2 * a - p.x, y: p.y }));
+  }
+  if (t === "symetrie_centrale") {
+    const c = { x: maxX + 1, y: randomInt(0, maxY) };
+    return src.map((p) => ({ x: 2 * c.x - p.x, y: 2 * c.y - p.y }));
+  }
+  if (t === "rotation") {
+    const c = { x: maxX + 1, y: randomInt(0, maxY) }, s = randomChoice([1, -1]);
+    return src.map((p) => ({ x: c.x - s * (p.y - c.y), y: c.y + s * (p.x - c.x) }));
+  }
+  // Homothétie de rapport 2 (agrandissement) ou −2, centre posé à côté de la figure.
+  const k = randomChoice([2, -2]);
+  const c = { x: maxX + 2, y: maxY + 1 };
+  return src.map((p) => ({ x: c.x + k * (p.x - c.x), y: c.y + k * (p.y - c.y) }));
+}
+function questionVfTransfo3e(nommee: TransfoVf3e, reelle: TransfoVf3e) {
+  const fig = randomChoice(FIGURES_VF);
+  const vrai = nommee === reelle;
+  const { g, cols, rows } = cadrerVf([fig, imageVf3e(fig, reelle)]);
+  return {
+    text: `Vrai ou faux : F' est l'image de F par ${NOM_VF3E[nommee]}.`,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Définition : une translation fait glisser la figure ; une symétrie axiale la retourne comme un miroir ; une symétrie centrale lui fait faire un demi-tour ; une rotation la fait tourner ; une homothétie l'agrandit ou la réduit depuis un centre.\n\n" +
+      "Méthode : on compare la taille de F et de F', puis on regarde si F' est glissée, retournée ou tournée.\n\n" +
+      `Calcul : ici, F' est obtenue par ${NOM_VF3E[reelle]}${reelle === "homothetie" ? " (F' est plus grande que F)" : ""}.\n\n` +
+      `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    canvas: transformationCanvas({
+      transformation: reelle,
+      grid: { rows, cols },
+      source: { label: "F", points: g[0] },
+      image: { label: "F'", points: g[1] },
+      display: { showGrid: true, showLabels: true, showPoints: false, showDashedLinks: false, showTransformationInfo: false },
+    }),
+  };
+}
+// ★1 : symétries, translation, rotation (sans homothétie : une symétrie
+// centrale EST une homothétie de rapport −1, on ne la mélange pas ici).
+// ⚠️ Une symétrie centrale EST aussi une rotation (de 180°) : quand la phrase
+// dit « une rotation », le piège n'est jamais une symétrie centrale.
+function genVfFigure3e() {
+  const noms: TransfoVf3e[] = ["translation", "symetrie_axiale", "symetrie_centrale", "rotation"];
+  const nommee = randomChoice(noms);
+  const vrai = randomChoice([true, false]);
+  const pieges = noms.filter((n) => n !== nommee && !(nommee === "rotation" && n === "symetrie_centrale"));
+  return questionVfTransfo3e(nommee, vrai ? nommee : randomChoice(pieges));
+}
+// ★1 : homothétie ou pas ? Pièges : translation et symétrie axiale (jamais la
+// symétrie centrale, qui serait une homothétie de rapport −1 : « vrai » aussi).
+function genVfHomoReconnaitre() {
+  const vrai = randomChoice([true, false]);
+  return questionVfTransfo3e("homothetie", vrai ? "homothetie" : randomChoice<TransfoVf3e>(["translation", "symetrie_axiale"]));
+}
+/** Rapport écrit à la française : 0,5 ; −2. */
+const kTexte = (k: number) => (k < 0 ? "−" : "") + String(Math.abs(k)).replace(".", ",");
+const TRI_HOMO: PtVf[][] = [
+  [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }],
+  [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 0, y: 1 }],
+  [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 2 }],
+];
+/** Homothétie sur son propre canvas (droites issues de O) : centre O, triangle F, rapport k. */
+function canvasHomoVf(k: number) {
+  // Les coordonnées relatives au centre sont paires si |k| = 0,5 : l'image reste sur les nœuds.
+  const m = Math.abs(k) < 1 ? 2 : 1;
+  const sx = randomChoice([1, -1]), sy = randomChoice([1, -1]);
+  const base = { x: randomInt(1, 2) * sx, y: randomInt(1, 2) * sy };
+  const tri = randomChoice(TRI_HOMO);
+  const rel = tri.map((p) => ({ x: m * (base.x + sx * p.x), y: m * (base.y + sy * p.y) }));
+  const img = rel.map((p) => ({ x: k * p.x, y: k * p.y }));
+  const { g, cols, rows } = cadrerVf([[{ x: 0, y: 0 }], rel, img]);
+  return {
+    kind: "homothetie" as const,
+    centre: { ...g[0][0], label: "O" },
+    rapport: k,
+    source: { points: g[1], label: "F" },
+    image: { label: "F'" },
+    grid: { rows, cols },
+    display: { showGrid: true, showRayons: true, showLabels: true, showInfo: false },
+  };
+}
+// ★1 : le signe du rapport se lit sur le dessin (F' du même côté de O, ou de l'autre).
+function genVfHomoSigne() {
+  const k = randomChoice([2, 3, 0.5, -2, -3, -0.5]);
+  const vrai = k < 0;
+  return {
+    text: "Vrai ou faux : le rapport de l'homothétie est négatif.",
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Définition : si le rapport k est négatif, l'image F' est de l'AUTRE côté du centre O ; s'il est positif, F' est du même côté que F.\n\n" +
+      "Méthode : on regarde si F et F' sont du même côté de O.\n\n" +
+      `Calcul : ici, F' est ${vrai ? "de l'autre côté de O" : "du même côté que F"}, le rapport vaut ${kTexte(k)}.\n\n` +
+      `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    canvas: canvasHomoVf(k),
+  };
+}
+// ★2 : la valeur du rapport, lue en comptant les carreaux (OA' et OA).
+// Pièges : le signe oublié (−k), le rapport inversé (1/k), un de trop (k + 1).
+function genVfHomoValeur() {
+  const k = randomChoice([2, 3, 0.5, -2, -3, -0.5]);
+  const vrai = randomChoice([true, false]);
+  const pieges = [-k, 1 / k, k > 0 ? k + 1 : k - 1].filter((x) => x !== k && Number.isInteger(x * 2));
+  const dit = vrai ? k : randomChoice(pieges);
+  return {
+    text: `Vrai ou faux : le rapport de l'homothétie est ${kTexte(dit)}.`,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Définition : dans une homothétie de centre O et de rapport k, OA' = |k| × OA ; k est négatif si A' est de l'autre côté de O.\n\n" +
+      "Méthode : on compte les carreaux de O à un sommet de F, puis de O au sommet correspondant de F', et on regarde le côté.\n\n" +
+      `Calcul : ici, F' est ${Math.abs(k) > 1 ? `${Math.abs(k)} fois plus grande` : "2 fois plus petite"}${k < 0 ? ", de l'autre côté de O" : ", du même côté que F"} : k = ${kTexte(k)}.\n\n` +
+      `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    canvas: canvasHomoVf(k),
+  };
+}
+function gabVf3e(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "sym_transformation", microId, difficulty, theme: "neutral", hint, tags: ["sym_transformation", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const transformationsBank: TutorBankItemV4[] = [
+  gabVf3e("3e_sym_symetrie_translation_rotation_tpl_vf_figure", "sym_symetrie_translation_rotation", 1, "Glissée, retournée comme dans un miroir, ou tournée ?", genVfFigure3e),
+  gabVf3e("3e_sym_homothetie_reconnaitre_tpl_vf_figure", "sym_homothetie_reconnaitre", 1, "Une homothétie agrandit ou réduit la figure : compare les tailles de F et F'.", genVfHomoReconnaitre),
+  gabVf3e("3e_sym_homothetie_rapport_tpl_vf_signe", "sym_homothetie_rapport", 1, "Rapport négatif : F' est de l'autre côté du centre O.", genVfHomoSigne),
+  gabVf3e("3e_sym_homothetie_rapport_tpl_vf_valeur", "sym_homothetie_rapport", 2, "Compte les carreaux de O à un sommet de F, puis de O au sommet de F'. Et regarde le côté !", genVfHomoValeur),
   /* =========================
      TRANSFO_SYMETRIE_TRANSLATION_ROTATION
   ========================= */
