@@ -23,6 +23,7 @@
 import type { CanvasFigure, TransformationCanvasData, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { cap, melange, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfSymetrie } from "./vrai-faux/espace-donnees";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1331,7 +1332,7 @@ function nouveau(id: string, microId: string, difficulty: 1 | 2 | 3 | 4 | 5): Tu
   };
 }
 
-export const symetrieBank: TutorBankItemV4[] = [
+export const symetrieBank: TutorBankItemV4[] = [...vfSymetrie, 
   ...symetrieBase.map((it): TutorBankItemV4 => {
     if (it.kind !== "template" || !RICHE[it.microId]) return it;
     const ancien = it.generate;

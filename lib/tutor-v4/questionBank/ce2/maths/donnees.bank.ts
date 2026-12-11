@@ -28,6 +28,7 @@ import type {
   TutorBankItemV4,
 } from "@/lib/tutor-v4/types";
 import { choix, de, gabarit, maj, pick, pl, PRENOMS, quelquun, rint, shuffle, tirer, type Etoile, type Q } from "./outils-mesures-ce2";
+import { vfDonnees } from "./vrai-faux/espace-donnees";
 
 function tableau(data: Omit<TableauDonneesCanvasData, "kind">): TableauDonneesCanvasData {
   return { kind: "tableau_donnees", ...data };
@@ -64,7 +65,7 @@ Conclusion : ${conclusion}`;
 }
 
 
-export const donneesBank: TutorBankItemV4[] = [
+export const donneesBank: TutorBankItemV4[] = [...vfDonnees, 
   /* =========================================================
      CE2_DONNEES_LIRE_TABLEAU — lire une ligne, une colonne
   ========================================================= */

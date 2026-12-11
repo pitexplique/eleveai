@@ -5,9 +5,11 @@ import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/corr
 import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
 import { CORRECTEURS as calcul } from "./calcul";
 import { CORRECTEURS as grandeurs } from "./grandeurs";
+import { CORRECTEURS as espaceDonnees } from "./espace-donnees";
 
 export const CORRECTEURS_CE2: CorrecteursMaths = {
   ...nombresEntiers,
   ...calcul,
   ...grandeurs,
+  ...espaceDonnees,
 };

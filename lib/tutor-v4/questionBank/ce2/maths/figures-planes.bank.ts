@@ -32,6 +32,7 @@ import type {
 } from "@/lib/tutor-v4/types";
 import { atelier, cap, entre, melange, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfFigures } from "./vrai-faux/espace-donnees";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1927,4 +1928,4 @@ const FIGES: TutorBankItemV4[] = [
   },
 ];
 
-export const figuresPlanesBank: TutorBankItemV4[] = [...FIGES, ...GABARITS];
+export const figuresPlanesBank: TutorBankItemV4[] = [...vfFigures, ...FIGES, ...GABARITS];

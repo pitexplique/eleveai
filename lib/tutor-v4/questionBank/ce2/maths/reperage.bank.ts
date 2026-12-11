@@ -39,6 +39,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { cap, entre, etapes, LETTRES, melange, qcm, un } from "../../cm1/maths/trous-outils";
+import { vfReperage } from "./vrai-faux/espace-donnees";
 
 function reperage(data: Omit<ReperageCanvasData, "kind">): ReperageCanvasData {
   return {
@@ -1140,7 +1141,7 @@ const FIGES: TutorBankItemV4[] = [
   },
 ];
 
-export const reperageBank: TutorBankItemV4[] = [
+export const reperageBank: TutorBankItemV4[] = [...vfReperage, 
   ...FIGES,
   ...GAB_COORDONNEES,
   ...GAB_COORDONNEES_3_4,

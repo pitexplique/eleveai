@@ -50,6 +50,7 @@ import {
   rint,
   shuffle,
 } from "./outils-calcul-ce2";
+import { vfProbleme } from "./vrai-faux/espace-donnees";
 
 /* =========================================================
    LES ITEMS FIGÉS (gardés tels quels)
@@ -996,4 +997,4 @@ const GABARITS: TutorBankItemV4[] = [
   g("ce2_probleme_defi_tpl_003_reste_selon_histoire", "ce2_probleme_defi", 5, "Personne ne reste sur le trottoir.", ["defi"], () => defiReste(3)),
 ];
 
-export const problemeBank: TutorBankItemV4[] = [...FIXES, ...GABARITS];
+export const problemeBank: TutorBankItemV4[] = [...vfProbleme, ...FIXES, ...GABARITS];

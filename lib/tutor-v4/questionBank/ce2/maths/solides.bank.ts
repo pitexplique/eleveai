@@ -43,6 +43,7 @@ import type {
 import type { PatronsCubeCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { cap, melange, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfSolides } from "./vrai-faux/espace-donnees";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1787,7 +1788,7 @@ function nouveau(id: string, microId: string, difficulty: 1 | 2 | 3 | 4 | 5): Tu
   };
 }
 
-export const solidesBank: TutorBankItemV4[] = [
+export const solidesBank: TutorBankItemV4[] = [...vfSolides, 
   ...solidesBase.map((it): TutorBankItemV4 => {
     if (it.kind !== "template" || !RICHE[it.microId]) return it;
     const ancien = it.generate;

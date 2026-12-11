@@ -30,6 +30,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { atelier, cap, entre, melange, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
+import { vfDroitesAngles } from "./vrai-faux/espace-donnees";
 
 function droites(data: Omit<DroitesCanvasData, "kind">): DroitesCanvasData {
   return {
@@ -1224,7 +1225,7 @@ const SC = G("ce2_segments_codage");
 const PP = G("ce2_droite_perpendiculaire");
 const DF = G("ce2_droite_defi");
 
-export const droitesAnglesBank: TutorBankItemV4[] = [
+export const droitesAnglesBank: TutorBankItemV4[] = [...vfDroitesAngles, 
   {
     kind: "fixed",
     id: "ce2_droite_alignement_fixed_1",

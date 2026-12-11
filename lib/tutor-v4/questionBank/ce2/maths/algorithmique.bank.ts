@@ -40,6 +40,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { cap, entre, etapes, melange, qcm, un } from "../../cm1/maths/trous-outils";
+import { vfAlgorithmique } from "./vrai-faux/espace-donnees";
 
 function programme(titre: string, blocks: ScratchCanvasData["blocks"]): ScratchCanvasData {
   return {
@@ -1258,7 +1259,7 @@ const FIGES: TutorBankItemV4[] = [
   },
 ];
 
-export const algorithmiqueBank: TutorBankItemV4[] = [
+export const algorithmiqueBank: TutorBankItemV4[] = [...vfAlgorithmique, 
   ...FIGES,
   ...GAB_INSTRUCTION,
   ...GAB_INSTRUCTION_3_4,
