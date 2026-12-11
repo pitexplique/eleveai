@@ -81,3 +81,6 @@ export function rangees(quoi: ObjetId, r: number, c: number): ObjetsCanvasData {
 export function gabVf(notionId: string, microId: string, id: string, difficulty: DifficultyLevel, hint: string, generate: () => Q): TutorBankItemV4 {
   return { kind: "template", id, niveau: "ce1", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: ["ce1", notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
 }
+
+/** « de pommes », « d'oranges », « d'ours ». */
+export const de = (mot: string) => (/^[aeiouyéèh]/i.test(mot) ? `d'${mot}` : `de ${mot}`);

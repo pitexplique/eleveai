@@ -31,6 +31,7 @@
 // Les décors restent ceux de tous les jours, pas enfantins : cuisine, magasin,
 // sport, bibliothèque, potager… La Réunion n'en est qu'un parmi d'autres.
 
+import * as V from "./vrai-faux-ce1";
 import type {
   BaseDixCanvasData,
   MonnaieCanvasData,
@@ -2589,3 +2590,65 @@ function familleParite(min: number, max: number): Q {
     },
   ]);
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des rangées égales d'objets
+// calmes (5 au plus par rangée) ; le total n'est jamais écrit sur le dessin.
+// Pièges : ajouter les rangées et les colonnes (3 + 4), une rangée de trop ou de
+// moins, le dernier objet seul oublié (pair / impair).
+// Correcteurs : correcteurs/multiplication.ts (recomptent rangées et objets).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 le signe × : r rangées de c. Piège : r + c. */
+function vfSymbole() {
+  const o = V.uneChose();
+  const r = V.ri(2, 5), c = V.ri(2, 5);
+  const vrai = V.pile();
+  const [a, b] = V.pile() ? [r, c] : [c, r];
+  const txt = vrai ? `${a} × ${b}` : V.rc([`${a} + ${b}`, `${r} × ${c + 1}`, `${r + 1} × ${c}`]);
+  return V.vf(`Vrai ou faux : il y a ${txt} ${o.pl}.`, vrai, `${r} rangées de ${c} : c'est ${r} × ${c} = ${r * c}.`, V.rangees(o.quoi, r, c));
+}
+/** ★1 le total des rangées. Pièges : r + c, une rangée de plus ou de moins. */
+function vfTotal() {
+  const o = V.uneChose();
+  const r = V.ri(2, 5), c = V.ri(2, 5), t = r * c;
+  const vrai = V.pile();
+  const d = vrai ? t : V.piege(t, [r + c, t + c, t - c, t + 1, t - 1]);
+  return V.vf(`Vrai ou faux : en tout, il y a ${d} ${o.pl}.`, vrai, `${r} rangées de ${c} : ${r} × ${c} = ${t}.`, V.rangees(o.quoi, r, c));
+}
+/** ★1 pair ou impair : les objets rangés par deux. */
+function vfPair() {
+  const o = V.uneChose();
+  const n = V.ri(5, 15), pair = n % 2 === 0;
+  const ditPair = V.pile();
+  const fig = V.rangees(o.quoi, Math.floor(n / 2), 2);
+  if (!pair) fig.elements.push({ quoi: o.quoi, nombre: 1 });
+  return V.vf(`Vrai ou faux : le nombre ${V.de(o.pl)} est ${ditPair ? "pair" : "impair"}.`, ditPair === pair,
+    `Rangés par deux, il ${pair ? "ne reste aucun objet seul" : "reste un objet seul"} : ${n} est ${pair ? "pair" : "impair"}.`, fig);
+}
+/** ★1 tables de 2 et de 5 : r rangées de 2 ou de 5. Pièges : r + k, une rangée en trop. */
+function vfTable(k: 2 | 5) {
+  return () => {
+    const o = V.uneChose();
+    const r = V.ri(2, k === 2 ? 9 : 6), p = r * k;
+    const vrai = V.pile();
+    const d = vrai ? p : V.piege(p, [r + k, p + k, p - k, p + 1]);
+    return V.vf(`Vrai ou faux : ${r} × ${k} = ${d}.`, vrai, `${r} rangées de ${k} : on compte de ${k} en ${k}, ${p}.`, V.rangees(o.quoi, r, k));
+  };
+}
+/** ★1 table de 10 : r barres de dix. Piège : r + 10, un zéro oublié. */
+function vfTable10() {
+  const r = V.ri(2, 9), p = 10 * r;
+  const vrai = V.pile();
+  const d = vrai ? p : V.piege(p, [r + 10, r, p + 10, p - 10, p + 1]);
+  return V.vf(`Vrai ou faux : ${r} × 10 = ${d}.`, vrai, `${r} barres de dix : ${r} dizaines, c'est ${p}.`, { kind: "base_dix", dizaines: r, size: { width: 300 } } as any);
+}
+multiplicationBank.push(
+  V.gabVf("multiplication", "ce1_multiplication_symbole", "ce1_multiplication_symbole_tpl_vf_rangees", 1, "Compte les rangées, puis les objets d'une rangée.", vfSymbole),
+  V.gabVf("multiplication", "ce1_multiplication_calculer", "ce1_multiplication_calculer_tpl_vf_total", 1, "Ajoute une rangée après l'autre.", vfTotal),
+  V.gabVf("multiplication", "ce1_nombre_parite", "ce1_nombre_parite_tpl_vf_pair", 1, "Range par deux : reste-t-il un objet seul ?", vfPair),
+  V.gabVf("multiplication", "ce1_table_2", "ce1_table_2_tpl_vf_rangees", 1, "Compte de 2 en 2.", vfTable(2)),
+  V.gabVf("multiplication", "ce1_table_5", "ce1_table_5_tpl_vf_rangees", 1, "Compte de 5 en 5.", vfTable(5)),
+  V.gabVf("multiplication", "ce1_table_10", "ce1_table_10_tpl_vf_barres", 1, "Une barre vaut 10 : compte de 10 en 10.", vfTable10),
+);
