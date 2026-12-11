@@ -25,6 +25,7 @@
 // intérêts simples et composés, taux équivalent et taux proportionnel.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, ent, gabaritVf, nbT, pile, r6, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -109,7 +110,142 @@ const GRANDEURS_GEO = [
   { sujet: "le nombre de commandes en ligne", unite: "commandes" },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Les suites sont DESSINÉES (points
+// bleus et orange, frise à partir de u₀) : comparer, reconnaître la formule,
+// sommer, intercaler. Aides : ../../seconde/maths/vf-dessin.ts ; correcteur :
+// correcteurs/vf-suites-terminale.ts.
+// =====================================================================
+const gabVfComparer = gabaritVf("stmg", "suite_comparer");
+const gabVfTermeGen = gabaritVf("stmg", "suite_terme_general");
+const gabVfSomme = gabaritVf("stmg", "suite_somme");
+const gabVfMoy = gabaritVf("stmg", "suite_moyennes");
+/** u arithmétique (bleue) et v géométrique (orange) qui se croisent une fois, sur n = 0 → 6. */
+function deuxSuitesVf() {
+  for (;;) {
+    const u0 = ent(3, 8), r = ent(1, 2), v0 = un([1, 2]), q = un([1.5, 2]);
+    const u = [0, 1, 2, 3, 4, 5, 6].map((n) => u0 + r * n);
+    const v = [0, 1, 2, 3, 4, 5, 6].map((n) => r6(v0 * q ** n));
+    const signes = u.map((x, n) => Math.sign(v[n] - x));
+    const k = signes.findIndex((s) => s > 0);
+    if (k < 2 || k > 5 || signes.slice(0, k).some((s) => s >= 0) || signes.slice(k).some((s) => s <= 0)) continue;
+    if (u.some((x, n) => Math.abs(x - v[n]) < 0.8) || Math.max(...v) > 30) continue;
+    return { u, v, k };
+  }
+}
+const dessinDeuxVf = (u: number[], v: number[], titre = "u en bleu, v en orange") =>
+  ({
+    ...repere(0, 6, 0, Math.ceil(Math.max(...u, ...v)) + 2, [], [...u.map((y, n) => ({ x: n, y, couleur: BLEU })), ...v.map((y, n) => ({ x: n, y, couleur: ORANGE }))]),
+    titre,
+  }) as CanvasFigure;
+/** ★1 : au rang k, quelle suite est au-dessus ? */
+function genVfComparerRang() {
+  const { u, v } = deuxSuitesVf();
+  const k = ent(0, 6);
+  const [a, b] = pile() ? ["u", "v"] : ["v", "u"];
+  const ua = a === "u" ? u[k] : v[k], ub = a === "u" ? v[k] : u[k];
+  return vf(`Vrai ou faux : $${a}_{${k}} > ${b}_{${k}}$.`, ua > ub, `Au-dessus de $n = ${k}$, le point bleu ($u$) est ${u[k] > v[k] ? "plus haut" : "plus bas"} que le point orange ($v$).`, dessinDeuxVf(u, v));
+}
+/** ★2 : à partir de quel rang la géométrique dépasse-t-elle l'arithmétique ? Pièges : le rang d'avant, d'après. */
+function genVfComparerDepasse() {
+  const { u, v, k } = deuxSuitesVf();
+  const vrai = pile();
+  const n = vrai ? k : un([k - 1, k + 1]);
+  return vf(`Vrai ou faux : à partir du rang $${n}$, $v_{n} > u_{n}$.`, vrai, `Les points orange passent au-dessus des bleus à $n = ${k}$ et y restent.`, dessinDeuxVf(u, v));
+}
+/** ★1 : intérêts simples (points alignés) ou composés (points qui s'écartent de plus en plus) ? */
+function genVfInterets() {
+  const c = 100 * ent(1, 3), t = un([0.1, 0.2]);
+  const s = [0, 1, 2, 3, 4, 5, 6].map((n) => r6((c * (1 + t * n)) / 100));
+  const co = [0, 1, 2, 3, 4, 5, 6].map((n) => r6((c * (1 + t) ** n) / 100));
+  const bleusSimples = pile();
+  const [u, v] = bleusSimples ? [s, co] : [co, s];
+  const mot = pile() ? "simples" : "composés";
+  return vf(
+    `Vrai ou faux : les points bleus montrent des intérêts ${mot}.`,
+    (mot === "simples") === bleusSimples,
+    `Intérêts simples : on ajoute la même somme, les points sont alignés. Ici, les points ${bleusSimples ? "bleus" : "orange"} sont alignés.`,
+    dessinDeuxVf(u, v, "Capital (centaines d'euros)"),
+  );
+}
+/** u0 + rn écrit sans « + - ». */
+const affVf = (a: number, b: number) => `${a} ${b < 0 ? "-" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}n`;
+/** ★2 : la formule explicite d'une suite arithmétique dessinée. Pièges : u₀ et r échangés, le signe, u₁ pris pour u₀. */
+function genVfArithExplicite() {
+  const u0 = ent(2, 12), r = un([-2, -1, 1, 2, 3]);
+  const u = [0, 1, 2, 3, 4, 5, 6].map((n) => u0 + r * n);
+  if (u.some((x) => x < 0)) return genVfArithExplicite();
+  const faux = [[r, u0], [u0, -r], [u0 + r, r]].filter(([a, b]) => !(a === u0 && b === r) && b !== 0);
+  const vrai = pile();
+  const [a, b] = vrai ? [u0, r] : un(faux);
+  return vf(
+    `Vrai ou faux : $u_{n} = ${affVf(a, b)}$.`,
+    vrai,
+    `Le premier point donne $u_{0} = ${u0}$ ; d'un point au suivant on ${r > 0 ? "monte" : "descend"} de $${Math.abs(r)}$ : $u_{n} = ${affVf(u0, r)}$.`,
+    { ...repere(0, 6, 0, Math.max(...u) + 2, [], u.map((y, n) => ({ x: n, y, couleur: BLEU }))), titre: "Les points (n ; uₙ)" } as CanvasFigure,
+  );
+}
+const friseVfT = (u: (number | string)[]): CanvasFigure => ({ kind: "suite", titre: "Les premiers termes", premierRang: 0, terms: u.map((v) => (typeof v === "number" ? nbT(v) : v)), display: { showLabels: true, showArrows: false } }) as CanvasFigure;
+/** ★2 : la formule explicite d'une suite géométrique sur la frise. Pièges : u₀ et q échangés, u₁ pris pour u₀. */
+function genVfGeoExplicite() {
+  const [u0, q] = un([[3, 2], [5, 2], [2, 3], [4, 3], [1, 4], [3, 4], [2, 5]] as const);
+  const u = [0, 1, 2, 3, 4].map((n) => u0 * q ** n);
+  const faux = [[q, u0], [u0 * q, q]].filter(([a, b]) => !(a === u0 && b === q));
+  const vrai = pile();
+  const [a, b] = vrai ? [u0, q] : un(faux);
+  return vf(
+    `Vrai ou faux : $u_{n} = ${a} \\times ${b}^{n}$.`,
+    vrai,
+    `$u_{0} = ${u0}$ et on multiplie par $${q}$ à chaque rang : $u_{n} = ${u0} \\times ${q}^{n}$.`,
+    friseVfT(u),
+  );
+}
+/** ★1 : la somme des termes de la frise. Pièges : un terme oublié, un terme de trop. */
+function genVfSommeFrise(geo: boolean) {
+  return () => {
+    const u = geo ? (([u0, q]) => [0, 1, 2, 3, 4, 5].map((n) => u0 * q ** n))(un([[1, 2], [2, 2], [3, 2], [1, 3], [2, 3]] as const)) : (([u0, r]) => [0, 1, 2, 3, 4, 5].map((n) => u0 + r * n))([ent(1, 10), ent(2, 6)]);
+    const k = ent(3, 4);
+    const S = u.slice(0, k + 1).reduce((s, x) => s + x, 0);
+    const vrai = pile();
+    const v = vrai ? S : un([S - u[k], S + u[k + 1]]);
+    return vf(
+      `Vrai ou faux : $u_{0} + u_{1} + \\dots + u_{${k}} = ${v}$.`,
+      vrai,
+      `De $u_{0}$ à $u_{${k}}$, il y a $${k + 1}$ termes : $${u.slice(0, k + 1).join(" + ")} = ${S}$.`,
+      friseVfT(u),
+    );
+  };
+}
+/** ★2 : le terme intercalé : moyenne arithmétique (a + c) ÷ 2 ou géométrique √(ac). Piège : l'autre moyenne. */
+function genVfIntercaler() {
+  for (;;) {
+    const a = ent(1, 12), c = ent(a + 2, 40);
+    const ar = (a + c) / 2, ge = Math.sqrt(a * c);
+    if (!Number.isInteger(ar) || !Number.isInteger(ge) || ar === ge) continue;
+    const arith = pile();
+    const vrai = pile();
+    const m = vrai === arith ? ar : ge;
+    return vf(
+      `Vrai ou faux : la suite est ${arith ? "arithmétique" : "géométrique"} ; le terme « ? » vaut $${m}$.`,
+      vrai,
+      arith ? `Arithmétique : le terme du milieu est la moyenne $\\dfrac{${a} + ${c}}{2} = ${ar}$.` : `Géométrique : le terme du milieu est $\\sqrt{${a} \\times ${c}} = ${ge}$.`,
+      friseVfT([a, "?", c]),
+    );
+  }
+}
+
 export const suitesTerminaleBank: TutorBankItemV4[] = [
+  gabVfComparer("stmg_suiteT_comparer_arith_geo_tpl_vf_rang", "suiteT_comparer_arith_geo", 1, "Au rang k, le point le plus haut est le plus grand terme.", genVfComparerRang),
+  gabVfComparer("stmg_suiteT_comparer_arith_geo_tpl_vf_depasse", "suiteT_comparer_arith_geo", 2, "Cherche le premier rang où les points orange passent au-dessus des bleus.", genVfComparerDepasse),
+  gabVfComparer("stmg_suiteT_interets_tpl_vf_simples", "suiteT_interets_simples_composes", 1, "Intérêts simples : points alignés ; composés : l'écart grandit à chaque rang.", genVfInterets),
+  gabVfTermeGen("stmg_suiteT_arith_explicite_tpl_vf_formule", "suiteT_arith_explicite", 2, "u₀ : le premier point ; r : la montée d'un point au suivant ; uₙ = u₀ + rn.", genVfArithExplicite),
+  gabVfTermeGen("stmg_suiteT_geo_explicite_tpl_vf_formule", "suiteT_geo_explicite", 2, "uₙ = u₀ × qⁿ : u₀ le premier terme, q ce par quoi on multiplie.", genVfGeoExplicite),
+  gabVfSomme("stmg_suiteT_somme_arith_tpl_vf_frise", "suiteT_somme_arithmetique", 1, "De u₀ à u_k il y a k + 1 termes : n'en oublie aucun.", genVfSommeFrise(false)),
+  gabVfSomme("stmg_suiteT_somme_geo_tpl_vf_frise", "suiteT_somme_geometrique", 1, "De u₀ à u_k il y a k + 1 termes : n'en oublie aucun.", genVfSommeFrise(true)),
+  gabVfMoy("stmg_suiteT_intercaler_tpl_vf_milieu", "suiteT_moyenne_intercaler", 2, "Arithmétique : (a + c) ÷ 2 ; géométrique : √(a × c).", genVfIntercaler),
   /* ═══════════════ suiteT_arith_explicite ═══════════════ */
 
   {
