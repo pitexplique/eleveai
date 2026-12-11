@@ -16,6 +16,7 @@
 //   reference_resoudre — Resoudre f(x)=k pour une fonction de reference
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import { ORANGE, courbePoints, ent, gabaritVf, ligneBrisee, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -145,7 +146,109 @@ function droiteDistance(centre: number, rayon: number): CanvasFigure {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la courbe de référence tracée. Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-fonctions-reference.ts.
+// =====================================================================
+const gabVfRef = gabaritVf("seconde", "fonctions_reference_2de");
+const dessinCarre = () => ({ ...repere(-4, 4, -2, 9, [{ id: "f", type: "quadratique", a: 1, b: 0, c: 0 }]), titre: "Courbe de la fonction carré" }) as CanvasFigure;
+/** ★1 : la fonction carré est croissante (décroissante) sur [a ; b] ? Piège : croissante partout, ou sur [−3 ; −1]. */
+function genVfRefCarreSens() {
+  const vrai = pile();
+  for (;;) {
+    const a = ent(-3, 2), b = ent(a + 1, 3);
+    const mot = un(["croissante", "décroissante"]);
+    const ok = mot === "croissante" ? a >= 0 : b <= 0;
+    if (ok !== vrai) continue;
+    return vf(
+      `Vrai ou faux : la fonction carré est ${mot} sur $[${nbL(a)} ; ${nbL(b)}]$.`,
+      vrai,
+      `La parabole descend jusqu'en $0$ puis remonte : la fonction carré est décroissante sur $]-\\infty ; 0]$ et croissante sur $[0 ; +\\infty[$.`,
+      dessinCarre(),
+    );
+  }
+}
+/** ★1 : x² = k a n solutions ? Pièges : k négatif (aucune), k = 0 (une seule). */
+function genVfRefCarreResoudre() {
+  const k = un([-4, -1, 0, 1, 4, 9, 2, 5]);
+  const juste = k > 0 ? 2 : k === 0 ? 1 : 0;
+  const vrai = pile();
+  const n = vrai ? juste : un([0, 1, 2].filter((v) => v !== juste));
+  return vf(
+    `Vrai ou faux : l'équation $x^2 = ${nbL(k)}$ a ${n === 0 ? "aucune solution" : n === 1 ? "une seule solution" : "deux solutions"}.`,
+    vrai,
+    `La droite horizontale à la hauteur $${nbL(k)}$ coupe la parabole en ${juste === 0 ? "aucun point" : juste === 1 ? "un seul point (le sommet)" : "deux points"}.`,
+    dessinCarre(),
+  );
+}
+/** ★2 : comparer f(a) et f(b) pour la fonction inverse. Piège : a et b de signes différents. */
+function genVfRefInverse() {
+  const a = un([-4, -2, -1, -0.5, 0.5, 1, 2, 4]);
+  const b = un([-4, -2, -1, -0.5, 0.5, 1, 2, 4].filter((v) => v !== a));
+  const sig = pile() ? "<" : ">";
+  const vrai = sig === "<" ? 1 / a < 1 / b : 1 / a > 1 / b;
+  const cv = {
+    ...repere(-5, 5, -5, 5, [courbePoints("f1", (x) => 1 / x, -5, -0.2), courbePoints("f2", (x) => 1 / x, 0.2, 5)]),
+    titre: "Courbe de la fonction inverse f",
+  } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : $f(${nbL(a)}) ${sig} f(${nbL(b)})$.`,
+    vrai,
+    `Sur la courbe, $f(${nbL(a)}) = ${nbL(1 / a)}$ et $f(${nbL(b)}) = ${nbL(1 / b)}$.${a * b > 0 ? " D'un même côté de $0$, la fonction inverse est décroissante : elle renverse l'ordre." : " Un nombre négatif a une image négative, un positif une image positive."}`,
+    cv,
+  );
+}
+/** ★2 : √a > a ? On compare la courbe racine et la droite y = x. Piège : « la racine est toujours plus petite ». */
+function genVfRefRacineComparer() {
+  const a = un([0.25, 0.5, 2, 3, 4]);
+  const sig = pile() ? "<" : ">";
+  const vrai = sig === "<" ? Math.sqrt(a) < a : Math.sqrt(a) > a;
+  const cv = {
+    ...repere(0, 5, 0, 5, [courbePoints("r", Math.sqrt, 0, 5), { id: "i", type: "lineaire", a: 1, couleur: ORANGE }]),
+    titre: "racine en bleu, y = x en orange",
+  } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : $\\sqrt{${nbL(a)}} ${sig} ${nbL(a)}$.`,
+    vrai,
+    `Entre $0$ et $1$, la courbe racine (bleue) est au-dessus de la droite $y = x$ ; après $1$, elle est en dessous. Ici $x = ${nbL(a)}$.`,
+    cv,
+  );
+}
+/** ★1 : signe ou ordre des images par la fonction cube. Piège : penser que le cube d'un négatif est positif. */
+function genVfRefCube() {
+  const vals = [-1.5, -1, -0.5, 0.5, 1, 1.5];
+  const cv = { ...repere(-2, 2, -4, 4, [courbePoints("f", (x) => x * x * x, -1.6, 1.6)]), titre: "Courbe de la fonction cube f" } as CanvasFigure;
+  const sig = pile() ? "<" : ">";
+  if (pile()) {
+    const a = un(vals);
+    const vrai = sig === "<" ? a < 0 : a > 0;
+    return vf(`Vrai ou faux : $f(${nbL(a)}) ${sig} 0$.`, vrai, `La courbe du cube est sous l'axe pour $x < 0$ et au-dessus pour $x > 0$ : $f(${nbL(a)}) = ${nbL(a * a * a)}$.`, cv);
+  }
+  const a = un(vals.filter((v) => v < 0)), b = un(vals.filter((v) => v !== a));
+  const vrai = sig === "<" ? a < b : a > b;
+  return vf(`Vrai ou faux : $f(${nbL(a)}) ${sig} f(${nbL(b)})$.`, vrai, `La fonction cube est croissante sur tout $\\mathbb{R}$ : elle garde l'ordre.`, cv);
+}
+/** ★1 : |a| = k ? Pièges : |−3| = −3, |3| = −3. */
+function genVfRefAbs() {
+  const a = un([-5, -4, -3, -2, -1, 1, 2, 3, 4]);
+  const juste = Math.abs(a);
+  const vrai = pile();
+  const k = vrai ? juste : -juste;
+  const cv = { ...repere(-5, 5, -2, 5, [ligneBrisee("f", [{ x: -5, y: 5 }, { x: 0, y: 0 }, { x: 5, y: 5 }])]), titre: "Courbe de la fonction valeur absolue" } as CanvasFigure;
+  return vf(`Vrai ou faux : $|${nbL(a)}| = ${nbL(k)}$.`, vrai, `Au-dessus de $x = ${nbL(a)}$, la courbe est à la hauteur $${nbL(juste)}$ : une valeur absolue n'est jamais négative.`, cv);
+}
+
 export const fonctionsReferenceBank: TutorBankItemV4[] = [
+  gabVfRef("seconde_ref_tpl_vf_carre_sens", "reference_carre", 1, "Suis la parabole de gauche à droite : elle descend jusqu'en 0, puis remonte.", genVfRefCarreSens),
+  gabVfRef("seconde_ref_tpl_vf_carre_resoudre", "reference_resoudre", 1, "Trace la droite horizontale à la hauteur k et compte ses points communs avec la parabole.", genVfRefCarreResoudre),
+  gabVfRef("seconde_ref_tpl_vf_inverse", "reference_inverse", 2, "Lis les deux hauteurs sur la courbe et compare-les.", genVfRefInverse),
+  gabVfRef("seconde_ref_tpl_vf_racine_comparer", "reference_comparer", 2, "Au-dessus de x, quelle courbe est la plus haute : la racine ou la droite y = x ?", genVfRefRacineComparer),
+  gabVfRef("seconde_ref_tpl_vf_cube", "reference_cube", 1, "La courbe du cube monte tout le long ; elle est sous l'axe pour x négatif.", genVfRefCube),
+  gabVfRef("seconde_ref_tpl_vf_abs", "reference_valeur_absolue", 1, "Lis la hauteur de la courbe au-dessus de x : elle n'est jamais sous l'axe.", genVfRefAbs),
   /* ===================== REFERENCE_CARRE ===================== */
 
   {
