@@ -575,7 +575,72 @@ const CONVERSIONS_DEFI: { u: UniteCle; grand: number; petit: number; vals: numbe
   { u: "hertz", grand: 3, petit: 0, vals: [2, 3, 4, 5, 6, 7, 8, 9], t: (v) => `Un haut-parleur émet un son de ${v}.` },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». L'axe des préfixes
+// (exposants de trois en trois) et une droite graduée de 0 à 1 000. Pièges :
+// kilo = 10⁻³ (sens inversé), 1 km = 10³ mm (on ne compte qu'un préfixe),
+// la mauvaise centaine.
+// Correcteur : correcteurs/ordres-grandeur.ts (corrVfOrdre).
+// =====================================================================
+function vfOrdre(text: string, vrai: boolean, calcul: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: `Méthode : on lit le dessin.\n\nCalcul : ${calcul}\n\nConclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    canvas: canvas as any,
+  };
+}
+/** ★1 : « kilo vaut 10³ » ? On lit l'exposant sous le préfixe. Pièges : le signe, le préfixe voisin. */
+function genVfOrdrePrefixe() {
+  const p = randomChoice(PREFIXES);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? p.exposant : randomChoice([-p.exposant, -p.exposant, p.exposant + 3, p.exposant - 3].filter((x) => x !== p.exposant && x !== 0));
+  return vfOrdre(`Vrai ou faux : « ${p.nom} » vaut 10${sup(dit)}.`, vrai, `Sur l'axe, « ${p.nom} » est sous la graduation ${p.exposant} : ${p.nom} = 10${sup(p.exposant)} (${p.mot}).`, axePrefixes(p.exposant));
+}
+/** ★2 : « 1 km = 10⁶ mm » ? On compte l'écart des exposants sur l'axe. Piège : 10³ (un seul préfixe compté). */
+function genVfOrdreEcart() {
+  const U = randomChoice([{ s: "m", nom: "mètre" }, { s: "g", nom: "gramme" }, { s: "o", nom: "octet" }] as const);
+  const ex = [-9, -6, -3, 0, 3, 6, 9];
+  let a = randomChoice(ex), b = randomChoice(ex);
+  while (a <= b) { a = randomChoice(ex); b = randomChoice(ex); }
+  const juste = a - b;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([3, juste - 3, juste + 3, a + b].filter((x) => x !== juste && x > 0));
+  const sym = (e: number) => prefixe(e).symbole + U.s;
+  return vfOrdre(`Vrai ou faux : 1 ${sym(a)} = 10${sup(dit)} ${sym(b)}.`, vrai, `Sur l'axe, ${sym(a)} est à l'exposant ${a} et ${sym(b)} à l'exposant ${b} : l'écart est ${a} − (${b}) = ${juste}. 1 ${sym(a)} = 10${sup(juste)} ${sym(b)}.`, axePrefixes());
+}
+/** ★1 : le point A d'une droite de 0 à 1 000 : « A vaut environ 300 » ? On cherche la centaine la plus proche. */
+function genVfOrdreDroite() {
+  const c = randomInt(1, 8);
+  const v = c * 100 + randomChoice([10, 20, 30, 40, 60, 70, 80, 90]);
+  const juste = Math.round(v / 100) * 100;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([juste + 100, juste - 100, v % 100 < 50 ? juste + 100 : juste - 100].filter((x) => x !== juste && x > 0 && x < 1000));
+  return vfOrdre(
+    `Vrai ou faux : A vaut environ ${dit}.`,
+    vrai,
+    `De 0 à 1 000, une graduation vaut 100. A est entre ${c * 100} et ${c * 100 + 100}, plus près de ${juste} : A ≈ ${juste}.`,
+    {
+      kind: "number_line", min: 0, max: 1000, step: 100, minorStep: 10, valeursEcrites: [0, 500, 1000],
+      points: [{ value: v, label: "A" }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 360, height: 120 },
+    },
+  );
+}
+function gabVfOrdre(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "ordre_grandeur", microId, difficulty, theme: "neutral", hint, tags: ["ordre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const ordresGrandeurBank: TutorBankItemV4[] = [
+  gabVfOrdre("4e_ordre_prefixe_tpl_vf_axe", "ordre_prefixe", 1, "Lis la graduation sous le préfixe : c'est l'exposant de 10.", genVfOrdrePrefixe),
+  gabVfOrdre("4e_ordre_prefixe_tpl_vf_ecart", "ordre_prefixe", 2, "Compte l'écart entre les deux exposants sur l'axe.", genVfOrdreEcart),
+  gabVfOrdre("4e_ordre_estimer_tpl_vf_droite", "ordre_estimer", 1, "Une graduation vaut 100 : de quelle centaine A est-il le plus près ?", genVfOrdreDroite),
   /* =========================================================================
      ORDRE_PREFIXE — nano, micro, milli, kilo, méga, giga
   ========================================================================= */

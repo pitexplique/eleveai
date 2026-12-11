@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE ordres-grandeur.bank.ts (notion ordre_grandeur, 08/10/2026).
 // Ils relisent dans le TEXTE les mesures écrites avec leur préfixe (« 6 kilomètres »,
@@ -519,7 +520,50 @@ function corrigerConversionDefi(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit l'axe (préfixes posés
+// sur leur exposant) ou la droite (point A), et on décide nous-mêmes.
+const SUP_VF = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const lireSupVf = (s: string) => Number(s.split("").map((c) => (c === "⁻" ? "-" : String(SUP_VF.indexOf(c)))).join(""));
+const SYMBOLES_VF: Record<string, string> = { n: "nano", "µ": "micro", m: "milli", k: "kilo", M: "méga", G: "giga" };
+function corrVfOrdre(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "number_line") return ["il faut une droite graduée"];
+  const p = choixVraiFaux(q);
+  const pts: any[] = cv.points ?? [];
+  // L'exposant d'un préfixe se LIT sur l'axe : le point qui porte son nom.
+  const surAxe = (nom: string): number | null => {
+    if (nom === "") return 0;
+    const x = pts.find((pt) => String(pt.label).replace(/ ←$/, "") === nom);
+    return x ? x.value : null;
+  };
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/« (\S+) » vaut 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)\./))) {
+    const e = surAxe(m[1]);
+    if (e === null) return [...p, `${m[1]} n'est pas sur l'axe`];
+    vrai = e === lireSupVf(m[2]);
+  } else if ((m = t.match(/1 (\S+) = 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) (\S+)\./))) {
+    const u = m[1].slice(-1);
+    if (m[3].slice(-1) !== u) p.push("deux unités différentes");
+    const pre = (s: string) => (s.length > 1 ? SYMBOLES_VF[s.slice(0, -1)] ?? "?" : "");
+    const a = surAxe(pre(m[1])), b = surAxe(pre(m[3]));
+    if (a === null || b === null) return [...p, `préfixe absent de l'axe : ${t}`];
+    vrai = a - b === lireSupVf(m[2]);
+  } else if ((m = t.match(/A vaut environ (\d+)\./))) {
+    const A = pts.find((pt) => pt.label === "A");
+    if (!A) return [...p, "pas de point A"];
+    if (cv.step !== 100 || (cv.valeursEcrites ?? []).includes(A.value)) p.push("graduation ou valeur écrite inattendue");
+    if (A.value % 100 === 50) p.push("A est au milieu : pas de centaine la plus proche");
+    vrai = Math.round(A.value / 100) * 100 === Number(m[1]);
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 const CORRIGER: CorrecteursMaths = {
+  "4e_ordre_prefixe_tpl_vf_axe": corrVfOrdre,
+  "4e_ordre_prefixe_tpl_vf_ecart": corrVfOrdre,
+  "4e_ordre_estimer_tpl_vf_droite": corrVfOrdre,
   "4e_ordre_prefixe_tpl_1_puissance": corrigerPuissance,
   "4e_ordre_prefixe_tpl_2_convertir": corrigerConvertirSci,
   "4e_ordre_prefixe_tpl_3_comparer": corrigerComparerPrefixes,
