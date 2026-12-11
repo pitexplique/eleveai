@@ -1148,7 +1148,104 @@ function tableauNu() {
   return { a, b, xs, ys: xs.map((x) => a * x + b) };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Un tableau de valeurs ou un
+// nuage de points, aucune formule ni trait de lecture : l'élève LIT. Pièges
+// des 4e : lire dans le mauvais sens (la ligne du bas prise pour celle du
+// haut, l'ordonnée pour l'abscisse), la colonne ou le point voisin.
+// Correcteur : correcteurs/fonctions.ts (corrVfFonction).
+// =====================================================================
+type QVfFn = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfFn(text: string, vrai: boolean, explication: string, canvas: unknown): QVfFn {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfFn = (v: boolean) => (v ? "Vrai" : "Faux");
+/** ★1 : lire une image dans un tableau de valeurs. Pièges : la colonne voisine, le tableau lu à l'envers. */
+function genVfFnTableau(): QVfFn {
+  for (;;) {
+    const a = randomInt(2, 5), b = randomInt(1, 6);
+    const xs = [...new Set(Array.from({ length: 5 }, () => randomInt(0, 9)))].sort((u, v) => u - v);
+    if (xs.length < 4) continue;
+    const ys = xs.map((x) => a * x + b);
+    const i = randomInt(0, xs.length - 1);
+    const j = i === 0 ? 1 : i - 1;
+    const vrai = Math.random() < 0.5;
+    const envers = !vrai && Math.random() < 0.4 && !xs.includes(ys[i]);
+    const text = envers
+      ? `Vrai ou faux : pour ${ys[i]}, on obtient ${xs[i]}.`
+      : `Vrai ou faux : pour ${xs[i]}, on obtient ${vrai ? ys[i] : ys[j]}.`;
+    return vfFn(
+      text,
+      vrai,
+      `On cherche ${xs[i]} sur la ligne du HAUT, on lit en dessous : ${ys[i]}. Pour ${xs[i]}, on obtient ${ys[i]}.` + (envers ? ` La phrase lit le tableau à l’envers.` : "") + ` ${motVfFn(vrai)}.`,
+      { kind: "fonction_tableau", xValues: xs, yValues: ys, etiquettes: { x: "nombre de départ", y: "résultat" }, size: { width: 320, height: 170 } },
+    );
+  }
+}
+/** Un nuage de points d'abscisses 0 à 6, sans formule, ordonnées entières de 1 à 9. */
+function nuageVfFn() {
+  const pts = Array.from({ length: 7 }, (_, x) => ({ x, y: randomInt(1, 9) }));
+  return { pts, canvas: graphiquePoints({ points: pts, xmax: 7, ymax: 10 }) };
+}
+/** ★1 : lire une ordonnée sur le nuage. Pièges : abscisse et ordonnée inversées, le point voisin. */
+function genVfFnLire(): QVfFn {
+  for (;;) {
+    const { pts, canvas } = nuageVfFn();
+    const x0 = randomInt(1, 6);
+    const y0 = pts[x0].y;
+    const voisin = pts[x0 - 1].y;
+    if (y0 === x0 || voisin === y0) continue;
+    const vrai = Math.random() < 0.5;
+    const envers = !vrai && Math.random() < 0.5 && y0 <= 6 && pts[y0].y !== x0;
+    const text = envers ? `Vrai ou faux : pour ${y0}, on lit ${x0}.` : `Vrai ou faux : pour ${x0}, on lit ${vrai ? y0 : voisin}.`;
+    return vfFn(
+      text,
+      vrai,
+      `On part de ${x0} sur l’axe HORIZONTAL, on monte jusqu’au point, on lit sur l’axe vertical : ${y0}.` + (envers ? " La phrase échange les deux axes." : "") + ` ${motVfFn(vrai)}.`,
+      canvas,
+    );
+  }
+}
+/** ★2 : remonter du résultat au nombre de départ. Pièges : un point de même hauteur… n'existe pas ici ; le point voisin, l'inversion. */
+function genVfFnAntecedent(): QVfFn {
+  for (;;) {
+    const { pts, canvas } = nuageVfFn();
+    const x0 = randomInt(0, 6);
+    const y0 = pts[x0].y;
+    if (pts.filter((p) => p.y === y0).length !== 1) continue;
+    const vrai = Math.random() < 0.5;
+    const autres = pts.filter((p) => p.x !== x0 && Math.abs(p.x - x0) <= 2).map((p) => p.x);
+    const envers = !vrai && Math.random() < 0.4 && y0 !== x0 && y0 <= 6 && pts[y0].y !== x0;
+    if (!vrai && !envers && !autres.length) continue;
+    const text = envers
+      ? `Vrai ou faux : on obtient ${x0} en partant de ${y0}.`
+      : `Vrai ou faux : on obtient ${y0} en partant de ${vrai ? x0 : randomChoice(autres)}.`;
+    return vfFn(
+      text,
+      vrai,
+      `On cherche ${y0} sur l’axe VERTICAL, on va jusqu’au point, on descend : on part de ${x0}.` + (envers ? " La phrase échange les deux axes." : "") + ` ${motVfFn(vrai)}.`,
+      canvas,
+    );
+  }
+}
+function gabVfFn(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfFn): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "fonction_dependance", microId, difficulty, theme: "neutral", hint, tags: ["fonction_dependance", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fonctionsBank: TutorBankItemV4[] = [
+  gabVfFn("4e_fonction_tableau_lire_tpl_vf_tableau", "fonction_tableau_lire", 1, "Le nombre de départ est sur la ligne du haut, le résultat juste en dessous.", genVfFnTableau),
+  gabVfFn("4e_fonction_graphique_lire_tpl_vf_nuage", "fonction_graphique_lire", 1, "Pars de l'axe horizontal, monte jusqu'au point, lis sur l'axe vertical.", genVfFnLire),
+  gabVfFn("4e_fonction_graphique_lire_tpl_vf_remonter", "fonction_graphique_lire", 2, "Pars de l'axe vertical, va jusqu'au point, descends sur l'axe horizontal.", genVfFnAntecedent),
   /* =========================================================================
      FONCTION_RECONNAITRE — une grandeur en détermine-t-elle une autre ?
   ========================================================================= */

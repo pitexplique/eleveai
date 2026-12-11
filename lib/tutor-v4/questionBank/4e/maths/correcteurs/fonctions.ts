@@ -576,7 +576,47 @@ function corrigerProportionnel(q: Q): string[] {
   return qcmUnique(q, (c) => c === (prop ? "il y a dépendance et proportionnalité" : "il y a dépendance, mais pas proportionnalité"));
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le tableau de valeurs
+// ou le nuage de points, et la phrase (toujours « départ → résultat ») ; on
+// décide nous-mêmes. Le dessin ne doit porter ni formule ni trait de lecture.
+function corrVfFonction(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv) return [...p, "il faut un dessin"];
+  let couples: { x: number; y: number }[] = [];
+  if (cv.kind === "fonction_tableau") {
+    if (cv.missing) p.push("une case cachée dans un vrai ou faux");
+    couples = cv.xValues.map((x: number, i: number) => ({ x, y: cv.yValues[i] }));
+  } else if (cv.kind === "fonctionGraphique") {
+    if ((cv.misesEnEvidence ?? []).length) p.push("un trait de lecture écrit la réponse");
+    const c = (cv.courbes ?? [])[0];
+    if (!c || c.type !== "points") return [...p, "un nuage de points attendu"];
+    couples = c.points;
+    if (couples.some((pt) => pt.x < cv.xmin || pt.x > cv.xmax || pt.y < cv.ymin || pt.y > cv.ymax)) p.push("un point hors du cadre");
+  } else return [...p, "tableau ou nuage attendu"];
+  if (new Set(couples.map((c) => c.x)).size !== couples.length) p.push("deux résultats pour un même départ");
+  let m: RegExpMatchArray | null;
+  let depart: number, resultat: number;
+  if ((m = t.match(/pour (\d+), on (?:obtient|lit) (\d+)\.$/))) [depart, resultat] = [Number(m[1]), Number(m[2])];
+  else if ((m = t.match(/on obtient (\d+) en partant de (\d+)\.$/))) [resultat, depart] = [Number(m[1]), Number(m[2])];
+  else return [...p, `phrase non lue : ${t}`];
+  if (/on lit|en partant/.test(t) !== (cv.kind === "fonctionGraphique")) p.push("tournure du graphique sur un tableau, ou l'inverse");
+  const c = couples.find((u) => u.x === depart);
+  const vrai = !!c && c.y === resultat;
+  if (!c && !couples.some((u) => u.y === depart)) p.push("le départ de la phrase n'est nulle part sur le dessin");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_fonction_tableau_lire_tpl_vf_tableau": corrVfFonction,
+  "4e_fonction_graphique_lire_tpl_vf_nuage": corrVfFonction,
+  "4e_fonction_graphique_lire_tpl_vf_remonter": corrVfFonction,
   "4e_fonction_reconnaitre_tpl_1": corrigerDepend,
   "4e_fonction_reconnaitre_tpl_3_laquelle": corrigerLaquelle,
   "4e_fonction_reconnaitre_tpl_2_intruse": corrigerIntruse,
