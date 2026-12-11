@@ -36,6 +36,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import { collections, deuxChoses, gabVf, piege, pile, rc, ri, uneChose, vf } from "./vrai-faux-ce1";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import type { PersonnageCanvasData, PersonnageId } from "@/lib/tutor-v4/types_canvas";
 import {
@@ -3246,3 +3247,54 @@ export const nombresEntiersBank: TutorBankItemV4[] = [
   },
 ];
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des objets rangés par 5, ou le
+// matériel de numération ; le nombre n'est jamais écrit sur le dessin.
+// Pièges : un objet compté deux fois ou oublié, une rangée de 5 oubliée,
+// dizaines et unités inversées, le chiffre des unités pris pour les dizaines.
+// Correcteurs : correcteurs/nombres-entiers.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 dénombrer : une collection rangée par 5. */
+function vfCompter() {
+  const c = uneChose();
+  const n = ri(8, 20);
+  const vrai = pile();
+  const d = vrai ? n : piege(n, [n + 1, n - 1, n + 2, n - 2, n - 5]);
+  return vf(`Vrai ou faux : il y a ${d} ${c.pl}.`, vrai, `On compte par rangées de 5 : il y a ${n} ${c.pl}.`, collections([{ quoi: c.quoi, n }]));
+}
+/** ★1 comparer : deux collections. */
+function vfPlus() {
+  const [a, b] = deuxChoses();
+  const na = ri(4, 15);
+  let nb = ri(4, 15);
+  while (nb === na) nb = ri(4, 15);
+  const fig = pile() ? collections([{ quoi: a.quoi, n: na }, { quoi: b.quoi, n: nb }]) : collections([{ quoi: b.quoi, n: nb }, { quoi: a.quoi, n: na }]);
+  const deB = /^[aeiouéh]/i.test(b.pl) ? `d'${b.pl}` : `de ${b.pl}`;
+  return vf(`Vrai ou faux : il y a plus de ${a.pl} que ${deB}.`, na > nb, `${na} ${a.pl} et ${nb} ${b.pl} : ${na > nb ? `${na} est plus grand que ${nb}` : `${na} est plus petit que ${nb}`}.`, fig);
+}
+/** ★1 représentations : barres de dix et cubes. Piège : dizaines et unités inversées. */
+function vfMateriel() {
+  const d = ri(1, 9), u = ri(1, 9);
+  const n = 10 * d + u;
+  const vrai = pile();
+  const x = vrai ? n : piege(n, [10 * u + d, n + 10, n - 10, n + 1, n - 1]);
+  return vf(`Vrai ou faux : ce nombre est ${x}.`, vrai, `${d} barres de dix et ${u} cubes : ${d} dizaines et ${u} unités, c'est ${n}.`,
+    { kind: "base_dix", dizaines: d, unites: u, size: { width: 300 } } as any);
+}
+/** ★2 valeur de position : le chiffre des dizaines. Piège : celui des unités ou des centaines. */
+function vfDizaines() {
+  const c = ri(1, 3), d = ri(1, 8), u = ri(1, 9);
+  const vrai = pile();
+  const k = vrai ? d : piege(d, [u, c, d + 1, d - 1]);
+  return vf(`Vrai ou faux : le chiffre des dizaines est ${k}.`, vrai, `${c} plaques, ${d} barres, ${u} cubes : c'est ${100 * c + 10 * d + u}. Le chiffre des dizaines est ${d}.`,
+    { kind: "base_dix", centaines: c, dizaines: d, unites: u, size: { width: 340 } } as any);
+}
+nombresEntiersBank.push(
+  gabVf("nombre_entier", "ce1_entier_denombrer", "ce1_entier_denombrer_tpl_vf_compter", 1, "Compte rangée par rangée : 5, 10, 15…", vfCompter),
+  gabVf("nombre_entier", "ce1_entier_comparer", "ce1_entier_comparer_tpl_vf_plus", 1, "Compte chaque collection, puis compare.", vfPlus),
+  gabVf("nombre_entier", "ce1_entier_representations", "ce1_entier_representations_tpl_vf_materiel", 1, "Une barre vaut 10, un cube vaut 1.", vfMateriel),
+  gabVf("nombre_entier", "ce1_entier_valeur_position", "ce1_entier_valeur_position_tpl_vf_dizaines", 2, "Les barres de dix donnent le chiffre des dizaines.", vfDizaines),
+);
