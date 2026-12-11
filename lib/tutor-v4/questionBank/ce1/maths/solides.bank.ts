@@ -25,6 +25,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { DifficultyLevel, Solide3DCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { type Solide, cap, dessinSolide, entre, etapes, gab, prenom, qcm, qcmN, tournure, un } from "./geo-outils-ce1";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
@@ -822,3 +823,47 @@ const nouveaux: TutorBankItemV4[] = [
 ];
 
 export const solidesBank: TutorBankItemV4[] = [...anciens.filter((i) => i.kind !== "template"), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Un solide seul, sans nom ni
+// nombre. Pièges : le pavé pris pour un cube, le cône et la pyramide (une
+// pointe), le cône qui roule aussi, les 3 faces qu'on voit, la face du dessous
+// oubliée, sommets et arêtes confondus, les 4 coins de devant.
+// ⛔ Jamais « ce cube est un pavé » : c'est vrai en maths.
+// Correcteurs : correcteurs/solides.ts (reconnaissent le solide sur le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+const FAUX_SOLIDE: Record<string, Solide[]> = { cube: ["pyramide", "cylindre"], pave_droit: ["cube", "cube", "pyramide"], boule: ["cylindre", "cone"], cylindre: ["cone", "boule"], cone: ["pyramide", "pyramide", "cylindre"], pyramide: ["cone", "cone", "cube"] };
+/** ★1 le nom du solide. */
+function vfNomSolide() {
+  const s = un(LES6), dit = V.pile() ? s : un(FAUX_SOLIDE[s]);
+  return V.vf(`Vrai ou faux : ce solide est ${NOM[dit]}.`, dit === s, `C'est ${NOM[s]}.`, dessinSolide(s));
+}
+/** ★1 il roule ou pas. Piège : le cône roule aussi ; la pyramide a une pointe mais ne roule pas. */
+function vfRoule() {
+  const s = un<Solide>(["boule", "cylindre", "cone", "cone", "cube", "pave_droit", "pyramide", "pyramide"]);
+  const roule = s === "boule" || s === "cylindre" || s === "cone";
+  return V.vf("Vrai ou faux : ce solide peut rouler sur la table.", roule, roule ? "Il a une partie courbe : il peut rouler." : "Il n'a que des faces plates : il ne roule pas.", dessinSolide(s));
+}
+/** ★1 le nombre de faces. Pièges : les 3 faces qu'on voit, la face du dessous oubliée, ± 1. */
+function vfFaces() {
+  const s = un<Solide>(["cube", "pave_droit", "pyramide", "cylindre", "cone"]);
+  const plates = s === "cylindre" || s === "cone", n = plates ? PLATES[s] : FACES[s];
+  const vrai = V.pile(), d = vrai ? n : V.piege(n, plates ? [n + 1, n - 1] : s === "pyramide" ? [4, 4, 6] : [3, 3, 4, 5, 8]);
+  const mot = plates ? (d > 1 ? "faces plates" : "face plate") : "faces";
+  return V.vf(`Vrai ou faux : ${LE_S[s]} a ${d} ${mot}.`, vrai, s === "pyramide" ? "4 triangles autour et le carré dessous : 5 faces." : plates ? (s === "cylindre" ? "Un disque en haut, un disque en bas : 2 faces plates." : "Un disque dessous : 1 face plate.") : "Devant, derrière, dessus, dessous, à gauche, à droite : 6 faces.", dessinSolide(s));
+}
+/** ★2 sommets ou arêtes. Pièges : l'un pris pour l'autre, les 4 coins de devant, ± 1. */
+function vfSommetsAretes() {
+  const s = un(POLY), quoi = V.pile() ? "sommets" : "arêtes";
+  const n = quoi === "sommets" ? SOMMETS[s] : ARETES[s], autre = quoi === "sommets" ? ARETES[s] : SOMMETS[s];
+  const vrai = V.pile(), d = vrai ? n : V.piege(n, [autre, autre, quoi === "sommets" ? 4 : n - 3, n + 1]);
+  return V.vf(`Vrai ou faux : ${LE_S[s]} a ${d} ${quoi}.`, vrai, s === "pyramide" ? (quoi === "sommets" ? "4 coins en bas et la pointe : 5 sommets." : "4 arêtes en bas et 4 qui montent : 8 arêtes.") : quoi === "sommets" ? "4 coins devant et 4 derrière : 8 sommets." : "4 devant, 4 derrière, 4 qui les relient : 12 arêtes.", dessinSolide(s));
+}
+solidesBank.push(
+  V.gabVf(NS, SN, "ce1_solide_nommer_tpl_vf_nom", 1, "Regarde ses faces, et s'il a une pointe.", vfNomSolide),
+  V.gabVf(NS, SR, "ce1_solide_reconnaitre_tpl_vf_roule", 1, "Un solide roule s'il a une partie courbe.", vfRoule),
+  V.gabVf(NS, SF, "ce1_solide_faces_tpl_vf_faces", 1, "N'oublie pas les faces cachées, derrière et dessous.", vfFaces),
+  V.gabVf(NS, SA, "ce1_solide_sommets_aretes_tpl_vf_compter", 2, "Sommet = coin. Arête = trait.", vfSommetsAretes),
+);
