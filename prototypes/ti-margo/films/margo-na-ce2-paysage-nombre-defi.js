@@ -99,8 +99,8 @@ FILMS['nombre-defi']=function(outils){
       if(rep&&T>=tGros2r){ etiquetteME(c,'du plus gros',215,68,52,{z:zoom(T,tGros2r,.45),coul:ORANGE}); etiquetteME(c,'au plus petit',215,165,52,{z:zoom(T,tGros2r,.45),coul:ORANGE}); }
       ch.forEach((s,i)=>{ if(T<tF2q[i]) return; const u=rep?entreE(T,tR2[slot[i]],tR2[slot[i]]+.6):0;
         ferNa07P(c,lerp(X(i)+40,X(slot[i])+40,u),340-Math.sin(u*Math.PI)*90,64*zoom(T,tF2q[i],.4),s,{lueur:rep&&T>=tZero2r&&s==='0'?1:(rep&&u>0&&u<1?1:0)}); });
-      if(rep&&T>=tRes2r) etiquetteME(c,N('8 530'),215,578,86,{z:zoom(T,tRes2r,.45),coul:VERT,lueur:1});
-      if(rep&&T>=tZero2r) etiquetteME(c,'0 aux unités',330,455,46,{z:zoom(T,tZero2r,.45),coul:CRAIE.jaune});
+      if(rep&&T>=tRes2r) etiquetteME(c,N('8 530'),215,618,80,{z:zoom(T,tRes2r,.45),coul:VERT,lueur:1});
+      if(rep&&T>=tZero2r) etiquetteME(c,'0 aux unités',280,496,52,{z:zoom(T,tZero2r,.45),coul:'#e67700'});
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : le cadenas et ses quatre indices ; réponse : M C D U = 7, 0, 5, 3 */
@@ -157,9 +157,9 @@ FILMS['nombre-defi']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); const phrase1=[qa(`Le code du cadenas${NBSP}:`),qa('trois unités, sept milliers,'),qa('cinq dizaines, zéro centaine.'),qa(`Quel est le code${NBSP}?`)];
+  qa(`Question${NBSP}!`); const phrase1=[qa(`Le code du cadenas${NBSP}:`),qa('trois unités,'),qa('sept milliers,'),qa('cinq dizaines,'),qa('zéro centaine.'),qa(`Quel est le code${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Avec les chiffres'),qb('trois, huit, zéro et cinq,'),qb(`quel est le plus grand nombre${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('Avec les chiffres'),qb('trois, huit,'),qb('zéro et cinq,'),qb('quel est le plus'),qb(`grand nombre${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   /* deux morceaux sur UNE ligne de la carte (pas de nombre seul sur sa ligne) */
   const lie07=(a,b)=>[a[0],b[1],a[2]+' '+b[2],a[3].concat(b[3])];
