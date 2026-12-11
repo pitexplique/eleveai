@@ -706,7 +706,73 @@ function genReduireFigure(avecSituation: boolean): TutorGeneratedQuestionV4 {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une barre faite de
+// morceaux « x » et d'un morceau chiffré : on lit 3x + 2 sur le dessin.
+// Pièges : 3x + 2 = 5x, x + x + x = x³, 3x pour x = 4 lu « 34 ».
+// Correcteur : correcteurs/expressions-litterales.ts (corrVfExpr).
+// =====================================================================
+function vfExpr(text: string, vrai: boolean, def: string, calcul: string, l: string, k: number, c: number): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: `${def}Méthode : on lit la barre morceau par morceau.\n\nCalcul : ${calcul}\n\nConclusion : c’est ${vrai ? "vrai" : "faux"}.`,
+    canvas: {
+      kind: "schema_barre",
+      total: "?",
+      parts: [...Array.from({ length: k }, () => ({ label: "", value: l })), ...(c ? [{ label: "", value: String(c) }] : [])],
+      size: { width: 340, height: 170 },
+    } as any,
+  };
+}
+const exprVf = (l: string, k: number, c: number) => `${k === 1 ? "" : k}${l}${c ? ` + ${c}` : ""}`;
+const sommeVf = (l: string, k: number, c: number) => [...Array(k).fill(l), ...(c ? [String(c)] : [])].join(" + ");
+const lettreVf = () => randomChoice(["x", "x", "a", "n"] as const);
+/** ★1 : la barre « x, x, x, 2 » mesure-t-elle 3x + 2 ? Pièges : 5x, x + 5, 3(x + 2). */
+function genVfExprTraduire(): TutorGeneratedQuestionV4 {
+  const l = lettreVf(), k = randomInt(2, 4), c = randomInt(1, 9);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? exprVf(l, k, c) : randomChoice([`${k + c}${l}`, `${k + c}${l}`, `${l} + ${k + c}`, `${k}(${l} + ${c})`]);
+  return vfExpr(`Vrai ou faux : la barre mesure ${dit}.`, vrai, DEF_TRADUIRE, `${sommeVf(l, k, c)} = ${exprVf(l, k, c)}. On ne peut pas ajouter ${k}${l} et ${c} : ce ne sont pas des termes semblables.`, l, k, c);
+}
+/** ★1 : la barre « x, x, x » mesure-t-elle 3x ? Pièges : x³, 4x. */
+function genVfExprReduire(): TutorGeneratedQuestionV4 {
+  const l = lettreVf(), k = randomInt(2, 5);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${k}${l}` : k <= 3 && Math.random() < 0.7 ? `${l}${k === 2 ? "²" : "³"}` : `${k + 1}${l}`;
+  return vfExpr(`Vrai ou faux : la barre mesure ${dit}.`, vrai, DEF_REDUIRE, `${sommeVf(l, k, 0)} = ${k}${l} (${k} fois ${l}). ${l}${k === 2 ? "²" : k === 3 ? "³" : ""}${k <= 3 ? `, c’est ${Array(k).fill(l).join(" × ")} : un produit, pas une somme.` : ""}`.replace(/\. $/, "."), l, k, 0);
+}
+/** ★1 : le coefficient de x dans la barre « x, x, x, 2 ». Pièges : le nombre seul, la somme des deux. */
+function genVfExprCoef(): TutorGeneratedQuestionV4 {
+  const l = lettreVf(), k = randomInt(2, 5);
+  let c = randomInt(1, 9);
+  if (c === k) c = k + 1;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice([c, c, k + c, 1]);
+  return vfExpr(`Vrai ou faux : le coefficient de ${l} est ${dit}.`, vrai, DEF_EXPR, `La barre mesure ${exprVf(l, k, c)} : ${k} morceaux ${l}, le coefficient de ${l} est ${k}. Le ${c} est un nombre seul.`, l, k, c);
+}
+/** ★2 : pour x = 4, la barre « x, x, x, 2 » mesure-t-elle 14 ? Pièges : 3x lu « 34 », 3 + 4 + 2, ± 1. */
+function genVfExprSubstituer(): TutorGeneratedQuestionV4 {
+  const l = lettreVf(), k = randomInt(2, 4), c = randomInt(1, 9), v = randomInt(2, 9);
+  const juste = k * v + c;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([10 * k + v + c, 10 * k + v + c, k + v + c, juste + 1].filter((x) => x !== juste));
+  return vfExpr(`Vrai ou faux : pour ${l} = ${v}, la barre mesure ${dit}.`, vrai, DEF_SUBST, `${exprVf(l, k, c)} pour ${l} = ${v} : ${k} × ${v} + ${c} = ${juste}. ${k}${l} veut dire ${k} × ${l}.`, l, k, c);
+}
+function gabVfExpr(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "litteral_expression", microId, difficulty, theme: "neutral", hint, tags: ["litteral_expression", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const expressionsLitteralesBank: TutorBankItemV4[] = [
+  gabVfExpr("litteral_expression_traduire_tpl_vf_barre", "litteral_expression_traduire", 1, "Compte les morceaux lettre, puis le morceau nombre.", genVfExprTraduire),
+  gabVfExpr("litteral_expression_reduire_tpl_vf_barre", "litteral_expression_reduire", 1, "x + x + x : combien de fois x ?", genVfExprReduire),
+  gabVfExpr("litteral_expression_comprendre_tpl_vf_coef", "litteral_expression_comprendre", 1, "Le coefficient est le nombre de morceaux lettre.", genVfExprCoef),
+  gabVfExpr("litteral_expression_substituer_tpl_vf_barre", "litteral_expression_substituer", 2, "Remplace chaque morceau lettre par sa valeur, puis additionne.", genVfExprSubstituer),
   // =========================
   // EXPR_LITTERALE_COMPRENDRE
   // =========================

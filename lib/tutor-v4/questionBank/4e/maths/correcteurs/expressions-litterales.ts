@@ -2,6 +2,7 @@ import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { estFactorisee, estReduite } from "@/lib/tutor/evaluation/expressionAlgebrique";
 import { qcmUnique as qcmUniqueBrut, sansMotCleNumerique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DU CALCUL LITTÉRAL DE 4e (08/10/2026, voir 6e/maths/correcteurs/types.ts).
 // Ce fichier porte aussi les OUTILS communs aux quatre banques du calcul
@@ -738,7 +739,43 @@ function cDeuxFormules(q: Q): string[] {
   return [...p, ...qcmUnique(q, (c) => c === bon)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la barre (morceaux
+// lettre, morceaux chiffrés) et la phrase, et on décide nous-mêmes.
+/** La barre lue : la lettre, le nombre de morceaux lettre et la somme des morceaux chiffrés. */
+export function lireBarreLitterale(cv: any): { l: string; k: number; c: number } | null {
+  if (cv?.kind !== "schema_barre") return null;
+  const vals: string[] = (cv.parts ?? []).map((x: any) => String(x.value ?? ""));
+  const lettres = [...new Set(vals.filter((v) => /^[a-z]$/.test(v)))];
+  if (lettres.length !== 1 || vals.some((v) => !/^[a-z]$|^\d+$/.test(v))) return null;
+  return { l: lettres[0], k: vals.filter((v) => v === lettres[0]).length, c: vals.filter((v) => /^\d+$/.test(v)).reduce((a, v) => a + Number(v), 0) };
+}
+function corrVfExpr(q: Q): string[] {
+  const b = lireBarreLitterale(q.canvas);
+  if (!b) return ["il faut une barre de morceaux lettre et nombre"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  const juste = `${b.k}${b.l}${b.c ? ` + ${b.c}` : ""}`;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/pour ([a-z]) = (\d+), la barre mesure (\d+)\./))) {
+    if (m[1] !== b.l) p.push(`la phrase parle de ${m[1]}, la barre de ${b.l}`);
+    vrai = b.k * Number(m[2]) + b.c === Number(m[3]);
+  } else if ((m = t.match(/la barre mesure (.+)\.$/))) {
+    const E = poly(m[1]);
+    if (!E) return [...p, `expression illisible : ${m[1]}`];
+    vrai = equiv(m[1], juste);
+  } else if ((m = t.match(/le coefficient de ([a-z]) est (\d+)\./))) {
+    if (m[1] !== b.l) p.push(`la phrase parle de ${m[1]}, la barre de ${b.l}`);
+    vrai = Number(m[2]) === b.k;
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecReglesLitteral({
+  litteral_expression_traduire_tpl_vf_barre: corrVfExpr,
+  litteral_expression_reduire_tpl_vf_barre: corrVfExpr,
+  litteral_expression_comprendre_tpl_vf_coef: corrVfExpr,
+  litteral_expression_substituer_tpl_vf_barre: corrVfExpr,
   litteral_expression_defi_open_1: cRoleDesNombres,
   litteral_expression_defi_tpl_2: cSituationPuisValeur,
   litteral_expression_defi_tpl_3: cRelation,
