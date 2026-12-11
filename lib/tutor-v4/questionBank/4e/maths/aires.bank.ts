@@ -4561,9 +4561,99 @@ function avecUniteAire(q: Q): Q {
   return { ...q, expected: formes.flatMap((f) => nombres.map((v) => (f ? `${v} ${f}` : v))) };
 }
 
-export const airesBank: TutorBankItemV4[] = ITEMS.map((it) =>
-  it.kind === "template"
-    ? { ...it, generate: () => peutEtrePave(avecUniteAire(it.generate()), it.difficulty) }
-    : // Les items figés aussi : « (en cm²) » → « 36 cm² ».
-      ({ ...it, expected: avecUniteAire(it as unknown as Q).expected } as TutorBankItemV4)
-);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». La figure porte ses mesures,
+// la phrase tient en 5 à 9 mots. Hors de ITEMS : ni unité ajoutée à « vrai »,
+// ni pavé numérique (voir `airesBank` plus bas).
+// Correcteur : correcteurs/aires.ts (corrVfAire, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfAi(text: string, vrai: boolean, explication: string, canvas: unknown): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as Q;
+}
+const autreVf = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && x !== juste));
+/** ★1 : compter les carreaux ; pièges : un de plus ou de moins, le contour. */
+function genVfAireCarreaux(): Q {
+  const a = randomInt(3, 5), b = randomInt(4, 6), cw = randomInt(1, b - 2), chh = randomInt(1, a - 1);
+  const cells = lShapeCells(a, b, cw, chh);
+  const n = cells.length;
+  const contour = 2 * (a + b);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreVf(n, [n + 1, n - 1, contour, a * b]);
+  return vfAi(
+    `Vrai ou faux : l'aire vaut ${dit} carreaux.`,
+    vrai,
+    `L'aire, c'est la surface : on compte les carreaux coloriés, ligne par ligne. Il y en a ${n}.` + (dit === contour ? ` ${contour}, c'est le tour (le périmètre).` : ""),
+    figureLibreFromCells(a, b, cells),
+  );
+}
+/** ★1 : rectangle ; pièges : le périmètre, la somme des côtés. */
+function genVfAireRect(): Q {
+  const nom = randomChoice(NOMS4);
+  const L = randomInt(4, 12);
+  let l = randomInt(2, 8);
+  while (l === L) l = randomInt(2, 8);
+  const juste = L * l;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVf(juste, [2 * (L + l), L + l, juste + L]);
+  return vfAi(
+    `Vrai ou faux : l'aire de ${nom} vaut ${dit} cm².`,
+    vrai,
+    `Aire du rectangle = longueur × largeur = ${L} × ${l} = ${juste} cm². (${2 * (L + l)} cm serait son périmètre.)`,
+    rectCanvas(L, l, "cm", nom),
+  );
+}
+/** ★1 : carré ; pièges : 4 × côté, 2 × côté. */
+function genVfAireCarre(): Q {
+  const nom = randomChoice(NOMS4);
+  const c = randomInt(3, 12);
+  const juste = c * c;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVf(juste, [4 * c, 2 * c, c * c + c]);
+  return vfAi(
+    `Vrai ou faux : l'aire de ${nom} vaut ${dit} cm².`,
+    vrai,
+    `Aire du carré = côté × côté = ${c} × ${c} = ${juste} cm². (${4 * c} cm serait son périmètre, ${2 * c} c'est « côté × 2 ».)`,
+    rectCanvas(c, c, "cm", nom, true),
+  );
+}
+/** ★2 : triangle ; pièges : oublier ÷ 2, prendre le côté penché. */
+function genVfAireTriangle(): Q {
+  const nom = randomChoice(NOMS3);
+  for (;;) {
+    const b = randomInt(4, 12), h = randomInt(3, 9), dec = randomInt(1, b - 1);
+    if ((b * h) % 2) continue;
+    const obl = Math.round(Math.hypot(dec, h));
+    const juste = (b * h) / 2;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : autreVf(juste, [b * h, (b * obl) / 2, b * obl].filter(Number.isInteger));
+    if (dit === undefined) continue;
+    return vfAi(
+      `Vrai ou faux : l'aire de ${nom} vaut ${dit} cm².`,
+      vrai,
+      `Aire du triangle = base × hauteur ÷ 2, avec la hauteur en pointillés (pas le côté penché) : ${b} × ${h} ÷ 2 = ${juste} cm².`,
+      triCanvas(b, h, dec, "cm", nom, { oblique: obl }),
+    );
+  }
+}
+function gabVfAi(id: string, microId: string, difficulty: number, hint: string, generate: () => Q): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "aire_surface", microId, difficulty, theme: "neutral", hint, tags: ["aire_surface", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+const VF_AIRES: TutorBankItemV4[] = [
+  gabVfAi("aire_comprendre_tpl_vf_carreaux", "aire_comprendre", 1, "Compte les carreaux coloriés, pas le tour.", genVfAireCarreaux),
+  gabVfAi("aire_rectangle_tpl_vf_aire", "aire_rectangle", 1, "Longueur × largeur.", genVfAireRect),
+  gabVfAi("aire_carre_tpl_vf_aire", "aire_carre", 1, "Côté × côté.", genVfAireCarre),
+  gabVfAi("aire_triangle_tpl_vf_hauteur", "aire_triangle", 2, "Base × hauteur ÷ 2, avec la hauteur en pointillés.", genVfAireTriangle),
+];
+
+export const airesBank: TutorBankItemV4[] = [
+  ...VF_AIRES,
+  ...ITEMS.map((it) =>
+    it.kind === "template"
+      ? { ...it, generate: () => peutEtrePave(avecUniteAire(it.generate()), it.difficulty) }
+      : // Les items figés aussi : « (en cm²) » → « 36 cm² ».
+        ({ ...it, expected: avecUniteAire(it as unknown as Q).expected } as TutorBankItemV4)
+  ),
+];

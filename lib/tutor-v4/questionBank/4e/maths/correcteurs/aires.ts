@@ -730,7 +730,52 @@ function corrigerLitterale(q: Q): string[] {
   return verifier(q, A, "cm²");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure du canvas
+// (carreaux, côtés, hauteur) et on recalcule l'aire nous-mêmes.
+function corrVfAire(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const val = (s: unknown) => (/^\d+(?:,\d+)? cm$/.test(String(s ?? "")) ? Number(String(s).replace(" cm", "").replace(",", ".")) : NaN);
+  const t = q.text;
+  let m: RegExpMatchArray | null;
+  let juste: number;
+  let dit: number;
+  if ((m = t.match(/^Vrai ou faux : l'aire vaut (\d+) carreaux\.$/))) {
+    if (cv?.kind !== "figure_libre" || !cv.grid?.filledCells) return [...p, "il faut le quadrillage"];
+    if (cv.display?.showCellLabels) p.push("le dessin numérote les carreaux");
+    juste = new Set(cv.grid.filledCells.map((c: number[]) => c.join(","))).size;
+    dit = Number(m[1]);
+  } else if ((m = t.match(/^Vrai ou faux : l'aire de ([A-Z]{3,4}) vaut (\d+) cm²\.$/))) {
+    dit = Number(m[2]);
+    const nom = Object.values(cv?.labels ?? {}).join("");
+    if (nom !== m[1]) return [...p, `nom ${m[1]} ≠ ${nom}`];
+    if (cv.kind === "quadrilatere") {
+      if (cv.marks?.rightAnglesAt?.length !== 4) return [...p, "pas de rectangle codé"];
+      const L = val(cv.sideLabels?.AB);
+      const l = cv.sideLabels?.BC != null ? val(cv.sideLabels.BC) : cv.marks?.equalSides?.length === 3 ? L : NaN;
+      if (Number.isNaN(L) || Number.isNaN(l)) return [...p, "côtés non lus"];
+      const P = cv.points;
+      const r = Math.hypot(P.B.x - P.A.x, P.B.y - P.A.y) / Math.hypot(P.C.x - P.B.x, P.C.y - P.B.y);
+      if (Math.abs(r - L / l) > 0.02 && Math.min(L / l, l / L) > 1 / 3) p.push("le dessin ne respecte pas les longueurs");
+      juste = L * l;
+    } else if (cv.kind === "triangle") {
+      const b = val(cv.sideLabels?.AB), h = val(cv.height?.label);
+      if (Number.isNaN(b) || Number.isNaN(h) || cv.height?.fromVertex !== "C") return [...p, "base ou hauteur non lue"];
+      juste = (b * h) / 2;
+    } else return [...p, "figure inattendue"];
+  } else return [...p, `phrase non lue : ${t}`];
+  const vrai = dit === juste;
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${juste})`);
+  return p;
+}
+
 const CORRIGER: CorrecteursMaths = {
+  aire_comprendre_tpl_vf_carreaux: corrVfAire,
+  aire_rectangle_tpl_vf_aire: corrVfAire,
+  aire_carre_tpl_vf_aire: corrVfAire,
+  aire_triangle_tpl_vf_hauteur: corrVfAire,
   aire_probleme_tpl_1: corrigerPeinture,
   aire_probleme_tpl_2: corrigerTriReel,
   "4e_aire_probleme_x1_peinture": corrigerQuantite,
