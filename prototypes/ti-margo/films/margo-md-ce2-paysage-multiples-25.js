@@ -137,15 +137,17 @@ FILMS['multiples-25']=function(outils){
       for(let i=0;i<12;i++){ const t=t12Q+i*.05; if(T>=t) jourMd28PE(c,85+(i%4)*114,230+Math.floor(i/4)*118,86,{z:zoom(T,t,.4)}); }
       if(T>=tCombienQ) etiquetteME(c,'? moutons',256,610,58,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1});
       return; }
-    ligneMd28PE(c,T,256,75,[['12 jours',tDouzeR,B],['=',tTroisR,B],['3',tTroisR,OK],['×',tFoisR,J],['4 jours',tQuatreR,B]],66,480);
+    /* sur deux lignes : en une seule, la ligne tombait à ≈ 36 px (relecture HD mère 11/12) */
+    ligneMd28PE(c,T,256,55,[['12 jours',tDouzeR,B],['=',tTroisR,B]],66,480);
+    ligneMd28PE(c,T,256,125,[['3',tTroisR,OK],['×',tFoisR,J],['4 jours',tQuatreR,B]],66,480);
     /* les 3 « 100 » posés en colonne : 100 + 100 + 100 = 300 (addition posée, comme la voix) */
     const cents=[tC1,tC2,tC3], plus=[0,tP1,tP2], cols=['#e03131',BLEU,VERT];
-    for(let l=0;l<3;l++){ const y=200+l*100;
+    for(let l=0;l<3;l++){ const y=225+l*92;
       for(let i=0;i<4;i++) jourMd28PE(c,40+i*76,y,60,{coul:cols[l]});
       if(l>0&&T>=plus[l]) ecrire(c,'+',345,y,64,J);
       if(T>=cents[l]) ecrire(c,'100',438,y,72*Math.min(1.05,zoom(T,cents[l],.4)),B); }
-    if(T>=t300R){ c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(325,452); c.lineTo(505,452); c.stroke();
-      ecrire(c,'300',438,510,80*Math.min(1.05,zoom(T,t300R,.4)),OK); }
+    if(T>=t300R){ c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(325,462); c.lineTo(505,462); c.stroke();
+      ecrire(c,'300',438,515,80*Math.min(1.05,zoom(T,t300R,.4)),OK); }
     if(T>=t300R) etiquetteME(c,'300 moutons',256,628,56,{z:zoom(T,t300R,.45),coul:VERT,lueur:1});
   }
   /* Q2 : 175 moutons ; réponse : 100 : 4 jours ; 75 : 3 jours ; 4 + 3 = 7 */
