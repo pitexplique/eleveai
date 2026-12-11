@@ -35,6 +35,7 @@ import {
   shuffle,
   tirer,
 } from "./outils-nombres-ce2";
+import { vfNombresEntiers } from "./vrai-faux/nombres-entiers";
 
 // ============================================================
 // ÉCRITURE EN LETTRES — jusqu'à 10 000
@@ -1505,6 +1506,7 @@ const item = (id: string, microId: string, difficulty: Etoile, hint: string, gen
   gabarit({ id, notionId: NOTION, microId, difficulty, hint, tags: ["nombres_entiers", ...tags] }, () => gen(difficulty));
 
 export const nombresEntiersBank: TutorBankItemV4[] = [
+  ...vfNombresEntiers,
   item("ce2_entier_lire_fixed_001_zero_intercale", "ce2_entier_lire_ecrire", 2, "Il y a quatre places : milliers, centaines, dizaines, unités. Une place vide prend un zéro.", genLire, ["lecture", "zero"]),
   item("ce2_entier_lire_fixed_002_quatre_vingts", "ce2_entier_lire_ecrire", 3, "« mille » ne prend jamais de « s », et quatre-vingts prend un « s » quand rien ne le suit.", genLire, ["lecture", "orthographe"]),
   item("ce2_entier_lire_tpl_001_chiffres_vers_lettres", "ce2_entier_lire_ecrire", 2, "Lis d'abord les milliers, puis les centaines, les dizaines et les unités.", genLire, ["lecture"]),
