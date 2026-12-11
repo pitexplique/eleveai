@@ -102,7 +102,75 @@ const prismeVarie = (t: string) => {
 };
 const NOMS_BASE = ["ABC", "DEF", "RST", "KLM", "PQR", "UVW", "XYZ", "EFG"];
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e → la 4e). Frédéric :
+// « trop de phrases, il manque des questions courtes, vrai ou faux, avec
+// dessin » ; « il y a des élèves faibles ». Les cotes sont SUR le solide, la
+// phrase ne dit que l'aire proposée. Pièges : le volume à la place de l'aire,
+// π × r² pour la sphère, la hauteur du cône prise pour sa génératrice, l'aire
+// totale sans le × 2. Correcteur : correcteurs/aires-solides.ts (corrVfAireSolide).
+// ═══════════════════════════════════════════════════════════════════════════
+const vfAire = (text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) => ({
+  text,
+  format: "qcm",
+  choices: vrai ? un([["vrai", "faux"], ["faux", "vrai"]]) : un([["faux", "vrai"], ["vrai", "faux"]]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact",
+  explanation: explication,
+  canvas,
+});
+const autreAire = (juste: number, xs: number[]) => un(xs.filter((x) => x > 0 && Number.isInteger(x) && x !== juste));
+const gabVfAire = (micro: string, quoi: string, difficulty: number, hint: string, generate: () => any) => ({ ...tpl(micro, 0, difficulty, hint, generate), id: `${micro}_tpl_vf_${quoi}`, tags: ["aire", "solide", "vrai_faux", "canvas", "template"] }) as ReturnType<typeof tpl>;
+/** ★1 : aire latérale du cylindre, en π : 2 × π × r × h. */
+function genVfAireCylindre() {
+  const r = entre(2, 6), h = entre(2, 9);
+  const juste = 2 * r * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreAire(juste, [r * r * h, r * h, 2 * r * h + 2 * r * r]);
+  return vfAire(`Vrai ou faux : son aire latérale est ${dit}π cm².`, vrai,
+    `Aire latérale du cylindre = 2 × π × r × h = 2 × π × ${r} × ${h} = ${juste}π cm² (π × r × r × h, c’est le volume).`,
+    figCylindre(r, h, "cm"));
+}
+/** ★1 : aire de la sphère, en π : 4 × π × r². */
+function genVfAireSphere() {
+  const r = entre(2, 9);
+  const juste = 4 * r * r;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreAire(juste, [r * r, 2 * r * r, (4 * r * r * r) / 3, 4 * r]);
+  return vfAire(`Vrai ou faux : son aire est ${dit}π cm².`, vrai,
+    `Aire de la sphère = 4 × π × r × r = 4 × π × ${r} × ${r} = ${juste}π cm² (π × r × r, c’est l’aire d’un seul disque).`,
+    figBoule(r, "cm"));
+}
+/** ★2 : aire totale d'un pavé droit (un prisme droit) : 2 × (ab + ac + bc). */
+function genVfAirePave() {
+  const a = entre(3, 9), b = entre(2, a - 1), c = entre(2, 8);
+  const juste = 2 * (a * b + a * c + b * c);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreAire(juste, [a * b + a * c + b * c, a * b * c, 2 * (a + b) * c]);
+  return vfAire(`Vrai ou faux : son aire totale est ${dit} cm².`, vrai,
+    `Six faces, deux par deux identiques : 2 × (${a} × ${b} + ${a} × ${c} + ${b} × ${c}) = 2 × ${a * b + a * c + b * c} = ${juste} cm².`,
+    fig({ solide: "pave_droit", dimensions: { longueur: a, largeur: b, hauteur: c }, labels: { longueur: `${a} cm`, largeur: `${b} cm`, hauteur: `${c} cm` }, highlight: { base: false }, display: { showLabels: false, showDimensions: true } }));
+}
+/** ★2 : aire latérale du cône, en π : π × r × génératrice (Pythagore d'abord). */
+function genVfAireCone() {
+  const [p, q, g] = un(TRIPLETS);
+  const [r, h] = un([[p, q], [q, p]]);
+  const juste = r * g;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreAire(juste, [r * h, r * g + r * r, 2 * r * g]);
+  return vfAire(`Vrai ou faux : son aire latérale est ${dit}π cm².`, vrai,
+    `La génératrice n’est pas la hauteur : g² = ${r}² + ${h}² = ${g * g}, donc g = ${g} cm. Aire latérale = π × r × g = π × ${r} × ${g} = ${juste}π cm².`,
+    figCone(r, h, "cm"));
+}
+const VF_AIRES_SOLIDES = [
+  gabVfAire("aire_cylindre", "laterale", 1, "2 × π × rayon × hauteur.", genVfAireCylindre),
+  gabVfAire("aire_sphere", "quatre", 1, "4 × π × rayon × rayon.", genVfAireSphere),
+  gabVfAire("aire_prisme_droit", "totale", 2, "Six faces, deux par deux identiques.", genVfAirePave),
+  gabVfAire("aire_pyramide_cone", "generatrice", 2, "π × rayon × génératrice ; la génératrice se calcule avec Pythagore.", genVfAireCone),
+];
+
 export const airesSolidesBank = [
+  ...VF_AIRES_SOLIDES,
   /* ===== PRISME DROIT ===== */
 
   tpl("aire_prisme_droit", 1, 1, "Aire latérale = périmètre de la base × hauteur.", () => {

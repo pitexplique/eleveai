@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { formeVraiFaux, verdict } from "./vf-commun";
 import { airesDe, longueursDe, mesuresDe, reponseLongueur, reponsePi, reponseQcm } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 
 // LES CORRECTEURS DE aires-solides.bank.ts (05/11/2026) : ils relisent les mesures du
@@ -114,7 +115,40 @@ function effetSphere(q: Q) {
   return k ? reponseLongueur(q, A.v * k * k, A.u) : ["changement illisible"];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les cotes écrites sur le solide,
+// puis l'aire proposée, et on refait le calcul (la génératrice du cône par Pythagore).
+function corrVfAireSolide(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p = formeVraiFaux(q);
+  if (cv?.kind !== "solide_3d") return [...p, "il faut un solide dessiné"];
+  const cote = (cle: string) => {
+    const m = String(cv.labels?.[cle] ?? "").match(/^(\d+) cm$/);
+    if (!m) { p.push(`cote ${cle} illisible`); return NaN; }
+    if (cv.dimensions?.[cle] !== undefined && cv.dimensions[cle] !== Number(m[1])) p.push(`cote ${cle} écrite ≠ dessinée`);
+    return Number(m[1]);
+  };
+  const m = q.text.match(/^Vrai ou faux : son aire (latérale |totale )?est (\d+)(π?) cm²\.$/);
+  if (!m) return [...p, ...verdict(q, null)];
+  const quoi = (m[1] ?? "").trim(), dit = Number(m[2]), pi = m[3] === "π";
+  let juste: number;
+  if (cv.solide === "cylindre" && quoi === "latérale" && pi) juste = 2 * cote("rayon") * cote("hauteur");
+  else if (cv.solide === "boule" && quoi === "" && pi) juste = 4 * cote("rayon") ** 2;
+  else if (cv.solide === "pave_droit" && quoi === "totale" && !pi) {
+    const [a, b, c] = [cote("longueur"), cote("largeur"), cote("hauteur")];
+    juste = 2 * (a * b + a * c + b * c);
+  } else if (cv.solide === "cone" && quoi === "latérale" && pi) {
+    const r = cote("rayon"), h = cote("hauteur");
+    juste = r * Math.hypot(r, h);
+    if (!Number.isInteger(juste)) p.push("génératrice non entière");
+  } else return [...p, `cas inattendu : ${cv.solide} ${quoi}`];
+  return [...p, ...verdict(q, dit === juste)];
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  aire_cylindre_tpl_vf_laterale: corrVfAireSolide,
+  aire_sphere_tpl_vf_quatre: corrVfAireSolide,
+  aire_prisme_droit_tpl_vf_totale: corrVfAireSolide,
+  aire_pyramide_cone_tpl_vf_generatrice: corrVfAireSolide,
   aire_prisme_droit_tpl_1: avecRetrait(([p, h]) => p * h, "²"),
   aire_prisme_droit_tpl_2: calculPrisme,
   aire_prisme_droit_tpl_3: triangleBase,
