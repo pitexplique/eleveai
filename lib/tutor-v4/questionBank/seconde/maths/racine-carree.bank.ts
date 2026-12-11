@@ -16,6 +16,7 @@
 //   racine_simplification— Simplifier une racine (racine de 50 = 5 racine de 2)
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import { courbePoints, gabaritVf, ligneBrisee, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 /**
  * La courbe de la fonction racine carree.
@@ -84,7 +85,86 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la courbe de la racine ou sur la figure. Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-racine-carree.ts.
+// =====================================================================
+const gabVfRac = gabaritVf("seconde", "racine_carree_2de");
+/** √n en LaTeX, entier s'il tombe juste : \sqrt{13} ; 5. */
+const racL = (n: number) => (Number.isInteger(Math.sqrt(n)) ? nbL(Math.sqrt(n)) : `\\sqrt{${n}}`);
+/** ★1 : √k est entre n et n + 1 ? Lu sur la courbe. Pièges : un cran à côté, k/2. */
+function genVfRacEncadrer() {
+  const k = un([2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15]);
+  const juste = Math.floor(Math.sqrt(k));
+  const faux = [juste + 1, juste - 1, Math.floor(k / 2)].filter((v) => v !== juste && v >= 0);
+  const vrai = pile();
+  const n = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : $\\sqrt{${k}}$ est entre $${n}$ et $${n + 1}$.`,
+    vrai,
+    `Au-dessus de $x = ${k}$, la courbe est entre les hauteurs $${juste}$ et $${juste + 1}$ : $${juste * juste} < ${k} < ${(juste + 1) * (juste + 1)}$.`,
+    { ...repere(0, 16, 0, 5, [courbePoints("r", Math.sqrt, 0, 16, undefined, 96)]), titre: "Courbe de la fonction racine carrée" } as CanvasFigure,
+  );
+}
+/** ★1 : √a existe ? La courbe ne commence qu'en 0. Piège : √(−4) = −2. */
+function genVfRacDomaine() {
+  const vrai = pile();
+  const a = vrai ? un([0, 1, 2, 4, 5, 9]) : un([-1, -2, -4, -9]);
+  return vf(
+    `Vrai ou faux : $\\sqrt{${nbL(a)}}$ existe.`,
+    vrai,
+    `La courbe de la racine ne commence qu'en $x = 0$ : $\\sqrt{a}$ n'existe que pour $a \\geq 0$. Ici $a = ${nbL(a)}$.`,
+    { ...repere(-5, 9, -1, 4, [courbePoints("r", Math.sqrt, 0, 9, undefined, 90)]), titre: "Courbe de la fonction racine carrée" } as CanvasFigure,
+  );
+}
+/** ★2 : √(a²) = |a|, lu sur la courbe de x ↦ √(x²). Piège : √((−3)²) = −3. */
+function genVfRacCarreA2() {
+  const a = un([-5, -4, -3, -2, -1, 2, 3]);
+  const juste = Math.abs(a);
+  const vrai = pile();
+  const k = vrai ? juste : a < 0 ? a : -a;
+  const carre = a < 0 ? `(${a})^2` : `${a}^2`;
+  return vf(
+    `Vrai ou faux : $\\sqrt{${carre}} = ${nbL(k)}$.`,
+    vrai,
+    `Au-dessus de $x = ${a}$, la courbe est à la hauteur $${juste}$ : $\\sqrt{${carre}} = \\sqrt{${a * a}} = ${juste}$. Une racine n'est jamais négative.`,
+    { ...repere(-5, 5, -1, 5, [ligneBrisee("f", [{ x: -5, y: 5 }, { x: 0, y: 0 }, { x: 5, y: 5 }])]), titre: "Courbe de x ↦ √(x²)" } as CanvasFigure,
+  );
+}
+/** ★2 : OB dans le triangle rectangle OAB du quadrillage. Pièges : OB = a + b, OB = √(a + b). */
+function genVfRacSomme() {
+  const a = un([1, 2, 3, 4]), b = un([1, 2, 3, 4]);
+  const n = a * a + b * b;
+  const juste = Math.sqrt(n);
+  const faux = [`${a + b}`, `\\sqrt{${a + b}}`].filter((s, i) => (i === 0 ? a + b : Math.sqrt(a + b)) !== juste);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? racL(n) : un(faux);
+  const cv = {
+    ...repere(0, 5, 0, 5, [ligneBrisee("t", [{ x: 0, y: 0 }, { x: a, y: 0 }, { x: a, y: b }, { x: 0, y: 0 }])]),
+    points: [
+      { x: 0, y: 0, label: "O" },
+      { x: a, y: 0, label: "A" },
+      { x: a, y: b, label: "B" },
+    ],
+    titre: "Triangle OAB rectangle en A",
+  } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : $OB = ${v}$.`,
+    vrai,
+    `$OA = ${a}$ et $AB = ${b}$ (on compte les carreaux), donc $OB^2 = ${a}^2 + ${b}^2 = ${n}$ et $OB = ${racL(n)}$. Attention : $\\sqrt{${a}^2 + ${b}^2} \\neq ${a} + ${b}$.`,
+    cv,
+  );
+}
+
 export const racineCarreeBank: TutorBankItemV4[] = [
+  gabVfRac("seconde_racine_tpl_vf_encadrer", "racine_calcul", 1, "Monte de x jusqu'à la courbe : entre quelles graduations tombe la hauteur ?", genVfRacEncadrer),
+  gabVfRac("seconde_racine_tpl_vf_domaine", "racine_domaine", 1, "La courbe de la racine n'existe que pour x positif ou nul.", genVfRacDomaine),
+  gabVfRac("seconde_racine_tpl_vf_carre_a2", "racine_carre_de_a2", 2, "Une racine carrée n'est jamais négative : √(a²) = |a|.", genVfRacCarreA2),
+  gabVfRac("seconde_racine_tpl_vf_somme", "racine_somme", 2, "Pythagore dans OAB, puis la racine. La racine d'une somme n'est pas la somme des racines.", genVfRacSomme),
   /* ===================== RACINE_CALCUL ===================== */
 
   {
