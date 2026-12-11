@@ -35,6 +35,7 @@
 // `format: "open"` — sauf ceux qui demandent quelle opération choisir. On écrit
 // quand même en QCM : c'est plus sûr, et cela se clique aussi bien.
 
+import * as V from "./vrai-faux-ce1";
 import type { SchemaBarreCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 
 function randomInt(min: number, max: number) {
@@ -1335,3 +1336,42 @@ export const problemeBank: TutorBankItemV4[] = [
     },
   },
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// Deux collections nommées (des prénoms, jamais un nombre sur le dessin).
+// Pièges : le total au lieu de l'écart, l'écart au lieu du total, un de trop.
+// Correcteurs : correcteurs/probleme.ts (recomptent les deux collections).
+// ═══════════════════════════════════════════════════════════════════════════
+const PRENOMS_VF = ["Lou", "Téo", "Nina", "Malo", "Inès", "Sacha", "Jade", "Tom", "Léa", "Amir"];
+function deuxEnfantsEtLeursObjets() {
+  const a = V.rc(PRENOMS_VF);
+  let b = V.rc(PRENOMS_VF);
+  while (b === a) b = V.rc(PRENOMS_VF);
+  const o = V.uneChose();
+  const na = V.ri(4, 15);
+  let nb = V.ri(3, 15);
+  while (nb === na) nb = V.ri(3, 15);
+  return { a, b, o, na, nb, fig: V.collections([{ quoi: o.quoi, n: na, label: a }, { quoi: o.quoi, n: nb, label: b }]) };
+}
+/** ★1 comparaison : combien de plus. Piège : le total. */
+function vfDePlus() {
+  const s = deuxEnfantsEtLeursObjets();
+  const [g, p, ng, np] = s.na > s.nb ? [s.a, s.b, s.na, s.nb] : [s.b, s.a, s.nb, s.na];
+  const e = ng - np, vrai = V.pile();
+  const d = vrai ? e : V.piege(e, [ng + np, e + 1, e - 1, ng]);
+  return V.vf(`Vrai ou faux : ${g} a ${d} ${s.o.pl} de plus que ${p}.`, vrai, `${ng} − ${np} = ${e} : ${g} en a ${e} de plus.`, s.fig);
+}
+/** ★1 réunir : ensemble. Piège : l'écart. */
+function vfEnsemble() {
+  const s = deuxEnfantsEtLeursObjets();
+  const t = s.na + s.nb, vrai = V.pile();
+  const d = vrai ? t : V.piege(t, [Math.abs(s.na - s.nb), t + 1, t - 1, t + 10]);
+  return V.vf(`Vrai ou faux : à eux deux, il y a ${d} ${s.o.pl}.`, vrai, `${s.na} + ${s.nb} = ${t}.`, s.fig);
+}
+problemeBank.push(
+  V.gabVf("probleme", "ce1_probleme_comparaison", "ce1_probleme_comparaison_tpl_vf_deplus", 1, "Compte les deux collections, puis cherche l'écart.", vfDePlus),
+  V.gabVf("probleme", "ce1_probleme_add_sous", "ce1_probleme_add_sous_tpl_vf_ensemble", 1, "Ensemble : on ajoute les deux collections.", vfEnsemble),
+);
