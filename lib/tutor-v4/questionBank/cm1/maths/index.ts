@@ -4,6 +4,8 @@ import { choixDistinctsParValeur } from "../../choixDistinctsParValeur";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { applyMathsKeyboardFree } from "../../mathsKeyboardFreeTransform";
 import { trierClasserBank } from "./trier-classer.bank";
+// ⭐ 11/12/2026 : vrai ou faux courts sur le dessin (vf-outils.ts), une banque par notion.
+import { vfFractionsBank } from "./vf-fractions.bank";
 
 import { nombresEntiersBank } from "./nombres-entiers.bank";
 import { suitesBank } from "./suites.bank";
@@ -74,6 +76,7 @@ export const mathsCm1QuestionBank: TutorBankItemV4[] = choixDistinctsParValeur([
   ...calculTrousBank,
   ...geometrieTrousBank,
   ...trierClasserBank,
+  ...vfFractionsBank,
 ]);
 
 export function getMathCm1QuestionBank(args?: {
