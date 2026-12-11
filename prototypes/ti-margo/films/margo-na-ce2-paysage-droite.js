@@ -73,21 +73,21 @@ FILMS['droite']=function(outils){
       ardoise(c); const rep=T>=r2;
       if(T>=tCarteQ2) etiquetteME(c,'une autre carte',215,80,56,{z:zoom(T,tCarteQ2,.45),coul:BLEU});
       const ec={}; if(T>=tQuatreQ2) ec[0]=N('4 000'); if(T>=tCinqQ2) ec[5]=N('5 000');
-      const xs=droiteNA(c,T,30,440,370,5,{ecrits:ec,taille:50,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
+      const xs=droiteNA(c,T,-10,448,370,5,{ecrits:ec,taille:62,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
       if(!rep&&T>=tCombienQ2) etiquetteME(c,`1 pas = ?`,215,570,62,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       if(rep){ if(T>=tEssaie) etiquetteME(c,`1 pas = 200${NBSP}?`,215,592,58,{z:zoom(T,tEssaie,.45),coul:'#e67700'});
-        [[tQ1,'4 200',1],[tQ2,'4 400',2],[tQ4,'4 600',3],[tQ5,'4 800',4]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i%2?290:215,50));
+        [[tQ1,'4 200',1],[tQ2,'4 400',2],[tQ4,'4 600',3],[tQ5,'4 800',4]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i%2?292:212,56));
         if(T>=tPile) etiquetteME(c,`pile${NBSP}!`,232,474,50,{z:zoom(T,tPile,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : un refuge au 7e trait ; réponse : 7 pas de 100 après 2 000 */
       ardoise(c); const rep=T>=r1;
-      const xs=droiteNA(c,T,30,440,380,10,{ecrits:{0:N('2 000'),10:N('3 000')},taille:50,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
-      if(T>=tRefugeQ) refugeNa06P(c,xs(7),rep?380:310,1.2);
-      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),335,44,'#adb5bd'); }
+      const xs=droiteNA(c,T,-10,448,380,10,{ecrits:{0:N('2 000'),10:N('3 000')},taille:62,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
+      if(T>=tRefugeQ) refugeNa06P(c,xs(7),rep?380:300,1.5);
+      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),328,54,'#dee2e6'); }
       if(!rep&&T>=tDroiteQ) etiquetteME(c,'la même droite',215,100,56,{z:zoom(T,tDroiteQ,.45),coul:BLEU});
       if(rep){ if(T>=tCent1r) etiquetteME(c,'1 pas = 100',215,100,60,{z:zoom(T,tCent1r,.45),coul:'#e67700'});
-        if(T>=tSept1) ecrire(c,'7 pas',xs(3.5),300,56*zoom(T,tSept1,.4),CRAIE.jaune);
+        if(T>=tSept1) ecrire(c,'7 pas',xs(3.5),290,64*zoom(T,tSept1,.4),CRAIE.jaune);
         if(T>=tDeux1r) etiquetteME(c,N('2 700 m'),xs(7)-40,570,64,{z:zoom(T,tDeux1r,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
@@ -129,12 +129,14 @@ FILMS['droite']=function(outils){
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const ra=dit('04b-reponse'); ra(`Réponse A${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse C${NBSP}!`);
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
+  /* deux morceaux sur UNE ligne de la carte (pas de nombre seul sur sa ligne) */
+  const lie06=(a,b)=>[a[0],b[1],a[2]+' '+b[2],a[3].concat(b[3])];
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[N('2 700'),tqa('A'),tqa('cents')],[N('7 000'),tqa('B'),tqa('mille',2)],[N('2 007'),tqa('C'),tqa('sept',3)]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
-      reponse:[ra('Un pas vaut cent.'),ra('Sept pas après'),phraseE(N('2 000')+NBSP+':',[mr1('deux')]),phraseE(N('2 700 m.'),[tDeux1r])],suite:[] },
+      reponse:[ra('Un pas vaut cent.'),ra('Sept pas après'),lie06(phraseE(N('2 000')+NBSP+':',[mr1('deux')]),phraseE(N('2 700')+NBSP+'m.',[tDeux1r]))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['500',tqb('A'),tqb('cents')],['100',tqb('B'),tqb('cent')],['200',tqb('C'),tqb('cents',2)]],
