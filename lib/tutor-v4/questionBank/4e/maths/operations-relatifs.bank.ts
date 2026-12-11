@@ -1798,7 +1798,80 @@ function genManquant0(): Q {
   );
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Deux points A et B
+// sur une droite graduée de 1 en 1 : l'élève lit leurs valeurs, puis juge le
+// calcul. Correcteur : correcteurs/operations-relatifs.ts (corrVfRelatifs).
+// =====================================================================
+function vfRelOp(text: string, vrai: boolean, explanation: string, a: number, b: number): Q {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation,
+    canvas: {
+      kind: "number_line", min: -8, max: 8, step: 1,
+      points: [{ value: a, label: "A" }, { value: b, label: "B" }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 380, height: 120 },
+    } as Q["canvas"],
+  };
+}
+/** Deux relatifs non nuls, distincts, au moins un négatif (sinon ce n'est plus la 4e). */
+function deuxPoints(max = 7): [number, number] {
+  let a = 0, b = 0;
+  do { a = nz(1, max); b = nz(1, max); } while (a === b || (a > 0 && b > 0));
+  return [a, b];
+}
+const leurre = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x !== juste));
+/** ★1 : A + B. Pièges : les distances ajoutées, le mauvais signe. */
+function genVfRelAddition(): Q {
+  const [a, b] = deuxPoints();
+  const juste = a + b, vrai = randomChoice([true, false]);
+  const dit = vrai ? juste : leurre(juste, [-juste, abs(a) + abs(b), -(abs(a) + abs(b)), a - b]);
+  return vfRelOp(`Vrai ou faux : A + B = ${fr(dit)}.`, vrai,
+    expl("on lit A et B sur la droite, puis on additionne.", "ajouter un nombre positif, c'est avancer vers la droite ; ajouter un négatif, reculer vers la gauche.",
+      `A = ${fr(a)} et B = ${fr(b)}, donc A + B = ${t0(a)} + ${p(b)} = ${fr(juste)}.`, `A + B = ${fr(juste)}${vrai ? "" : `, pas ${fr(dit)}`}.`), a, b);
+}
+/** ★1 : B − A, le chemin de A à B. Pièges : A − B, la somme. */
+function genVfRelSoustraction(): Q {
+  const [a, b] = deuxPoints();
+  const juste = b - a, vrai = randomChoice([true, false]);
+  const dit = vrai ? juste : leurre(juste, [a - b, a + b, abs(b) - abs(a)]);
+  return vfRelOp(`Vrai ou faux : B − A = ${fr(dit)}.`, vrai,
+    expl("soustraire un nombre, c'est ajouter son opposé.", "B − A, c'est le chemin pour aller de A à B : vers la droite, c'est positif.",
+      `A = ${fr(a)} et B = ${fr(b)}, donc B − A = ${t0(b)} − ${p(a)} = ${t0(b)} + ${p(-a)} = ${fr(juste)}.`, `B − A = ${fr(juste)}${vrai ? "" : `, pas ${fr(dit)}`}.`), a, b);
+}
+/** ★1 : le produit A × B est-il positif ? La règle des signes, lue sur le dessin. */
+function genVfRelSigne(): Q {
+  const [a, b] = deuxPoints();
+  const dit = randomChoice(["positif", "négatif"] as const), juste = signe(a * b);
+  return vfRelOp(`Vrai ou faux : A × B est ${dit}.`, dit === juste,
+    expl("le produit de deux nombres de même signe est positif ; de signes contraires, il est négatif.", "on regarde de quel côté de 0 sont A et B.",
+      `A est ${signe(a)} et B est ${signe(b)} : ${signe(a) === signe(b) ? "même signe" : "signes contraires"}.`, `A × B est ${juste}.`), a, b);
+}
+/** ★2 : A × B. Pièges : le mauvais signe, la somme. */
+function genVfRelProduit(): Q {
+  const [a, b] = deuxPoints(6);
+  const juste = a * b, vrai = randomChoice([true, false]);
+  const dit = vrai ? juste : leurre(juste, [-juste, -juste, a + b]);
+  return vfRelOp(`Vrai ou faux : A × B = ${fr(dit)}.`, vrai,
+    expl("on multiplie les distances à zéro, puis on applique la règle des signes.", "même signe : positif ; signes contraires : négatif.",
+      `A = ${fr(a)} et B = ${fr(b)}, donc A × B = ${t0(a)} × ${p(b)} = ${fr(juste)}.`, `A × B = ${fr(juste)}${vrai ? "" : `, pas ${fr(dit)}`}.`), a, b);
+}
+function gabVfRelOp(id: string, microId: string, difficulty: number, hint: string, generate: () => Q): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "relatif_operation", microId, difficulty, theme: "neutral", hint, tags: ["relatif_operation", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 const banqueRelatifs: TutorBankItemV4[] = [
+  gabVfRelOp("relatif_addition_tpl_vf_droite", "relatif_addition", 1, "Lis A et B sur la droite, puis additionne.", genVfRelAddition),
+  gabVfRelOp("relatif_soustraction_tpl_vf_droite", "relatif_soustraction", 1, "B − A : le chemin pour aller de A à B.", genVfRelSoustraction),
+  gabVfRelOp("relatif_multiplication_tpl_vf_signe", "relatif_multiplication", 1, "A et B sont-ils du même côté de 0 ?", genVfRelSigne),
+  gabVfRelOp("relatif_multiplication_tpl_vf_produit", "relatif_multiplication", 2, "Multiplie les distances à 0, puis la règle des signes.", genVfRelProduit),
   {
     kind: "template",
     id: "relatif_addition_tpl_situation",

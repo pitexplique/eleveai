@@ -415,7 +415,38 @@ const IDS_NOMBRE = [
   "relatif_division_tpl_situation", "relatif_probleme_tpl_situation_3",
 ];
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit A et B sur la droite
+// graduée et la phrase, et on refait le calcul.
+function corrVfRelatifs(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "number_line") return ["il faut la droite graduée"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const A = cv.points?.find((x: any) => x.label === "A")?.value, B = cv.points?.find((x: any) => x.label === "B")?.value;
+  if (typeof A !== "number" || typeof B !== "number") return [...p, "points A et B illisibles"];
+  for (const v of [A, B]) if (!Number.isInteger(v) || v < cv.min || v > cv.max || v === 0) p.push(`point mal placé : ${v}`);
+  if (cv.step !== 1) p.push("la droite doit être graduée de 1 en 1");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(new RegExp(`^Vrai ou faux : (A \\+ B|B − A|A × B) = (${NB})\\.$`)))) {
+    const juste = m[1] === "A + B" ? A + B : m[1] === "B − A" ? B - A : A * B;
+    vrai = juste === lireN(m[2]);
+    if (/-/.test(t)) p.push("tiret au lieu du signe moins");
+  } else if ((m = t.match(/^Vrai ou faux : A × B est (positif|négatif)\.$/))) {
+    vrai = (A * B > 0) === (m[1] === "positif");
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  relatif_addition_tpl_vf_droite: corrVfRelatifs,
+  relatif_soustraction_tpl_vf_droite: corrVfRelatifs,
+  relatif_multiplication_tpl_vf_signe: corrVfRelatifs,
+  relatif_multiplication_tpl_vf_produit: corrVfRelatifs,
   ...Object.fromEntries(IDS_NOMBRE.map((id) => [id, corrigerNombre])),
   relatif_multiplication_tpl_3: corrigerSigne,
   relatif_division_tpl_3: corrigerSigne,
