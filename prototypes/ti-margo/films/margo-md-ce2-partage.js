@@ -67,8 +67,8 @@ FILMS['partage']=function(outils){
     if(!enR){
       if(T>=t28_0){ const deux=T>=tQuatre0; bandeauE(c,528,85,deux?940:560,120,entreE(T,t28_0-.2,t28_0+.1));
         ecrire(c,deux?`28 enfants, 4 équipes`:'28 enfants',528,85,(deux?66:76)*Math.min(1.04,zoom(T,deux?tQuatre0:t28_0,.4)),CRAIE.blanc); }
-      if(T<q&&T>=tPareilles0) etiquetteME(c,'pareilles',528,172,46,{z:zoom(T,tPareilles0,.45),coul:'#c2255c'});
-      if(T>=q&&T>=tChaqueQ) etiquetteME(c,`combien par équipe${NBSP}?`,528,170,42,{z:zoom(T,tChaqueQ,.45),coul:'#c2255c',lueur:1});
+      if(T<q&&T>=tPareilles0) etiquetteME(c,'pareilles',528,197,46,{z:zoom(T,tPareilles0,.45),coul:'#c2255c'});
+      if(T>=q&&T>=tChaqueQ) etiquetteME(c,`combien par équipe${NBSP}?`,528,195,42,{z:zoom(T,tChaqueQ,.45),coul:'#c2255c',lueur:1});
     } else {
       bandeauE(c,528,85,720,120,1);
       if(T<tCar) formuleE(c,T,528,85,['28','÷','4','=','7'],[t28R,tDivR,tQuatreR,tSeptR,tSeptR],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
