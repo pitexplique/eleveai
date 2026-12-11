@@ -33,11 +33,13 @@
 // `types_canvas.ts`) : le type du motif se déduit donc de l'objet littéral.
 import type {
   TutorBankItemV4,
+  TutorGeneratedQuestionV4,
   SchemaBarreCanvasData,
   TableauDonneesCanvasData,
 } from "@/lib/tutor-v4/types";
 import { PRENOMS, tirer, deuxPrenoms, il, Il, deP, Maj } from "./fractions.bank";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfQcm, barreVf, proposer } from "./calcul-mental.bank";
 
 function shuffle<T>(arr: T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -182,7 +184,85 @@ const MOTIFS: { nom: string; unite: string }[] = [
   { nom: "pyramides de gobelets", unite: "gobelets" },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie, fractions,
+// décimaux et durées 6e). Frédéric : « trop de phrases ; il manque des
+// questions courtes, style vrai ou faux, avec dessin » ; « il y a des élèves
+// faibles ». Le schéma en barres (vfQcm, barreVf, proposer : calcul-mental.bank.ts)
+// et le motif en cases portent tout ; pas de prénom, pas de situation.
+// Pièges : oublier d'enlever la part connue, oublier de partager, ajouter le
+// pas une fois de trop. Correcteurs : correcteurs/algebre.ts (corrVfAlgebre).
+// =====================================================================
+/** ★1 : k parts égales cachées, le total est donné. Pièges : ±1, total − k. */
+function genVfAlgBarres(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 4), v = randomInt(4, 15);
+  const t = k * v;
+  const dit = proposer(v, [v + 1, v - 1, t - k], Math.random() < 0.5);
+  return vfQcm(
+    `Vrai ou faux : chaque « ? » vaut ${dit}.`,
+    dit === v,
+    expl(`${k} parts égales font ${t} : une part vaut ${t} ÷ ${k} = ${v}. On vérifie : ${k} × ${v} = ${t}.`),
+    barreVf(t, Array(k).fill(null)),
+  );
+}
+/** ★2 : deux parts égales cachées et une part connue. Pièges : garder la part connue, ne pas partager. */
+function genVfAlgInconnues(): TutorGeneratedQuestionV4 {
+  const v = randomInt(4, 20), c = randomInt(2, 12);
+  const t = 2 * v + c;
+  const pieges = [t - c, v + c, ...(t % 2 === 0 ? [t / 2] : []), ...((t + c) % 2 === 0 ? [(t + c) / 2] : [])];
+  const dit = proposer(v, pieges, Math.random() < 0.5);
+  return vfQcm(
+    `Vrai ou faux : chaque « ? » vaut ${dit}.`,
+    dit === v,
+    expl(`On enlève d'abord la part connue : ${t} − ${c} = ${2 * v}. Il reste deux parts égales : ${2 * v} ÷ 2 = ${v}.`),
+    barreVf(t, [null, null, c]),
+  );
+}
+/** Un motif de nombres : n termes, la dernière case « ? ». */
+function motifVf(termes: (number | string)[], pas: number, fleches: boolean) {
+  return {
+    kind: "suite" as const,
+    theme: "nombre" as const,
+    terms: termes,
+    missingIndex: termes.indexOf("?") >= 0 ? termes.indexOf("?") : undefined,
+    arrows: Array(termes.length - 1).fill(`+${pas}`),
+    display: { showArrows: fleches, showRule: false, showLabels: true },
+  };
+}
+/** ★1 : la case « ? » du motif (flèches +p dessinées). Pièges : ±1, le pas ajouté deux fois. */
+function genVfAlgMotif(): TutorGeneratedQuestionV4 {
+  const a = randomInt(1, 12), pas = randomInt(2, 9);
+  const t = [a, a + pas, a + 2 * pas, a + 3 * pas];
+  const juste = a + 4 * pas;
+  const dit = proposer(juste, [juste + 1, juste - 1, juste + pas], Math.random() < 0.5);
+  return vfQcm(
+    `Vrai ou faux : la case « ? » vaut ${dit}.`,
+    dit === juste,
+    expl(`On ajoute ${pas} à chaque fois : ${a + 3 * pas} + ${pas} = ${juste}.`),
+    motifVf([...t, "?"], pas, true),
+  );
+}
+/** ★2 : le pas du motif, flèches cachées. Pièges : ±1, le premier nombre. */
+function genVfAlgPas(): TutorGeneratedQuestionV4 {
+  const a = randomInt(1, 12), pas = randomInt(2, 9);
+  const t = [a, a + pas, a + 2 * pas, a + 3 * pas, a + 4 * pas];
+  const dit = proposer(pas, [pas + 1, pas - 1, a], Math.random() < 0.5);
+  return vfQcm(
+    `Vrai ou faux : on ajoute ${dit} à chaque fois.`,
+    dit === pas,
+    expl(`D'une case à la suivante : ${t[1]} − ${t[0]} = ${pas}, ${t[2]} − ${t[1]} = ${pas}… On ajoute ${pas} à chaque fois.`),
+    motifVf(t, pas, false),
+  );
+}
+function gabVfAlg(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "algebre_probleme", microId, difficulty, theme: "neutral", hint, tags: ["algebre_probleme", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const algebreBank: TutorBankItemV4[] = [
+  gabVfAlg("algebre_barres_tpl_vf_dessin", "algebre_barres", 1, "Le total ÷ le nombre de parts égales.", genVfAlgBarres),
+  gabVfAlg("algebre_inconnues_tpl_vf_dessin", "algebre_inconnues", 2, "Enlève d’abord la part connue, puis partage le reste.", genVfAlgInconnues),
+  gabVfAlg("algebre_motif_tpl_vf_dessin", "algebre_motif", 1, "Regarde la flèche : on ajoute le même nombre à chaque fois.", genVfAlgMotif),
+  gabVfAlg("algebre_motif_tpl_vf_pas", "algebre_motif", 2, "Calcule l’écart entre deux cases voisines.", genVfAlgPas),
   // =========================
   // ALGEBRE_BARRES — dessiner la relation avant de calculer
   // =========================

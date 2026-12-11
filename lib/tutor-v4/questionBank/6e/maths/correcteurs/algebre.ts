@@ -1,6 +1,8 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { PRENOMS } from "../fractions.bank";
+import { corrVfBarre } from "./calcul-mental";
+import { choixVraiFaux, verdictVraiFaux } from "./entiers";
 
 // Les correcteurs de algebre.bank.ts (06/10/2026, voir types.ts).
 // Chacun relit les nombres DANS LE TEXTE vu par l'élève et refait le
@@ -178,7 +180,36 @@ function lireMotif(t: string) {
   return { pas, etapes, autres };
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : le schéma en barres se relit
+// avec corrVfBarre (calcul mental) ; le motif, en refaisant les écarts.
+function corrVfAlgebre(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind === "schema_barre") return corrVfBarre(q);
+  if (cv?.kind !== "suite") return ["il faut un schéma ou un motif"];
+  const p = choixVraiFaux(q);
+  const termes: (number | string)[] = cv.terms ?? [];
+  const connus = termes.filter((x): x is number => typeof x === "number");
+  const ecarts = connus.slice(1).map((x, i) => x - connus[i]);
+  if (connus.length < 3 || ecarts.some((e) => e !== ecarts[0])) return [...p, `motif irrégulier : ${termes.join(", ")}`];
+  const pas = ecarts[0];
+  if (cv.display?.showRule) p.push("le dessin écrit la règle");
+  const n = (q.text.match(/\d+/g) ?? []).map(Number);
+  let vrai: boolean | null = null;
+  if (/case « \? » vaut/.test(q.text)) {
+    if (termes[termes.length - 1] !== "?" || termes.filter((x) => x === "?").length !== 1) p.push("la case « ? » n'est pas la dernière");
+    vrai = n[0] === connus[connus.length - 1] + pas;
+  } else if (/on ajoute (\d+) à chaque fois/.test(q.text)) {
+    if (cv.display?.showArrows !== false) p.push("les flèches écrivent le pas");
+    vrai = n[0] === pas;
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  algebre_barres_tpl_vf_dessin: corrVfAlgebre,
+  algebre_inconnues_tpl_vf_dessin: corrVfAlgebre,
+  algebre_motif_tpl_vf_dessin: corrVfAlgebre,
+  algebre_motif_tpl_vf_pas: corrVfAlgebre,
   // Étape n = départ + (n − 1) × pas.
   algebre_motif_tpl_1: avecBarre((q) => {
     const { pas, etapes, autres } = lireMotif(q.text);
