@@ -348,7 +348,60 @@ function corrSupport(q: Q): string[] {
   return [...p, ...qcmUnique(q, (c) => c === juste)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les points nommés de la
+// droite graduée ou du repère, et la phrase ; on décide nous-mêmes. Sur la
+// droite, seuls 0 et 1 sont écrits (l'abscisse du point ne l'est pas).
+function corrVfReperage(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv) return [...p, "il faut un dessin"];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "number_line" && (m = t.match(/abscisse de ([A-Z]) est ([−-]?\d+)\.$/))) {
+    const pt = (cv.points ?? []).find((x: any) => x.label === m![1]);
+    if (!pt) return [...p, "point absent de la droite"];
+    if (!(cv.valeursEcrites ?? []).length || cv.valeursEcrites.includes(pt.value)) p.push("la droite écrit l'abscisse du point");
+    if (pt.value < cv.min || pt.value > cv.max) p.push("point hors de la droite");
+    vrai = nb(m[2]) === pt.value;
+  } else if (cv.kind === "fonctionGraphique") {
+    const pts: { x: number; y: number; label: string }[] = cv.points ?? [];
+    if (new Set(pts.map((x) => x.label)).size !== pts.length) p.push("deux points de même nom");
+    if (new Set(pts.map((x) => `${x.x};${x.y}`)).size !== pts.length) p.push("deux points confondus");
+    if (pts.some((x) => x.x < cv.xmin || x.x > cv.xmax || x.y < cv.ymin || x.y > cv.ymax)) p.push("un point hors du cadre");
+    if (cv.xmin >= 0 || cv.ymin >= 0) p.push("le repère doit montrer les relatifs");
+    if ((m = t.match(/: ([A-Z]) a pour coordonnées (\(.+\))\.$/))) {
+      const pt = pts.find((x) => x.label === m![1]);
+      if (!pt) return [...p, "point absent"];
+      vrai = memeCoord(coord(m[2]), [pt.x, pt.y]);
+    } else if ((m = t.match(/: ([A-Z]) est le point (\(.+\))\.$/))) {
+      const c = coord(m[2]);
+      const pt = pts.find((x) => x.label === m![1]);
+      if (!pt || !c) return [...p, "point ou coordonnées illisibles"];
+      if (!pts.some((x) => memeCoord([x.x, x.y], c))) p.push("aucun point du dessin n'a ces coordonnées");
+      vrai = memeCoord(c, [pt.x, pt.y]);
+    } else if ((m = t.match(/l’(abscisse|ordonnée) de ([A-Z]) est (négative|positive)\.$/))) {
+      const pt = pts.find((x) => x.label === m![2]);
+      if (!pt) return [...p, "point absent"];
+      const v = m[1] === "abscisse" ? pt.x : pt.y;
+      if (v === 0) p.push("coordonnée nulle : ni positive ni négative");
+      vrai = m[3] === "négative" ? v < 0 : v > 0;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_abscisse_lire_tpl_vf_droite": corrVfReperage,
+  "4e_repere_plan_tpl_vf_lire": corrVfReperage,
+  "4e_repere_plan_tpl_vf_trouver": corrVfReperage,
+  "4e_repere_plan_tpl_vf_signe": corrVfReperage,
   "4e_abscisse_lire_tpl_1_entier": corrLireAbscisse,
   "4e_abscisse_lire_tpl_2_deux_points": corrDistance,
   "4e_abscisse_placer_tpl_1_ou": corrOuPlacer,

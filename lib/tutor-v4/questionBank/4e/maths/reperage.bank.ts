@@ -222,7 +222,118 @@ const VILLES = [
   { nom: "Marseille", lat: "43° 18′ NORD", lon: "5° 22′ EST", hemisphere: "nord", latDeg: 43 },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une droite graduée (seuls 0
+// et 1 écrits : on compte) ou un repère du plan aux quatre quarts, avec des
+// points nommés. Pièges des 4e : abscisse et ordonnée INVERSÉES, l'oubli du
+// signe moins, une graduation de trop. Correcteur : correcteurs/reperage.ts
+// (corrVfReperage).
+// =====================================================================
+type QVfRp = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfRp(text: string, vrai: boolean, explication: string, canvas: unknown): QVfRp {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfRp = (v: boolean) => (v ? "Vrai" : "Faux");
+/** Un relatif écrit avec le vrai signe moins. */
+const relVf = (n: number) => (n < 0 ? `−${-n}` : String(n));
+const coordVf = (x: number, y: number) => `(${relVf(x)} ; ${relVf(y)})`;
+/** Le repère du plan de −5 à 5, axes par l'origine, quadrillage d'une unité. */
+function repereVfRp(points: { x: number; y: number; label: string }[]) {
+  return {
+    kind: "fonctionGraphique" as const,
+    xmin: -5,
+    xmax: 5,
+    ymin: -5,
+    ymax: 5,
+    grille: true,
+    courbes: [],
+    points: points.map((p) => ({ ...p, couleur: "#2563eb" })),
+    size: { width: 300, height: 300 },
+  };
+}
+/** Deux coordonnées non nulles, de valeurs absolues différentes, de −4 à 4. */
+function tirerXYVf(): [number, number] {
+  for (;;) {
+    const x = randomChoice([-1, 1]) * randomInt(1, 4), y = randomChoice([-1, 1]) * randomInt(1, 4);
+    if (Math.abs(x) !== Math.abs(y)) return [x, y];
+  }
+}
+/** ★1 : l'abscisse d'un point sur une droite graduée (seuls 0 et 1 écrits). Pièges : le signe oublié, une graduation de trop. */
+function genVfRpAbscisse(): QVfRp {
+  const v = randomChoice([-1, 1]) * randomInt(2, 5);
+  const nom = randomChoice(NOMS_POINTS);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? v : randomChoice([-v, -v, v + 1, v - 1]);
+  return vfRp(
+    `Vrai ou faux : l’abscisse de ${nom} est ${relVf(dit)}.`,
+    vrai,
+    `On compte les graduations depuis 0 : ${Math.abs(v)} vers la ${v < 0 ? "gauche" : "droite"}. L’abscisse de ${nom} est ${relVf(v)}. ${motVfRp(vrai)}.`,
+    { kind: "number_line", min: -6, max: 6, step: 1, valeursEcrites: [0, 1], points: [{ value: v, label: nom, color: "#0f172a" }], display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true }, size: { width: 320, height: 140 } },
+  );
+}
+/** ★1 : les coordonnées d'un point. Pièges : (y ; x), un signe oublié. */
+function genVfRpLire(): QVfRp {
+  const [x, y] = tirerXYVf();
+  const nom = randomChoice(NOMS_POINTS);
+  const vrai = Math.random() < 0.5;
+  const [dx, dy] = vrai ? [x, y] : randomChoice([[y, x], [y, x], [-x, y], [x, -y]] as [number, number][]);
+  return vfRp(
+    `Vrai ou faux : ${nom} a pour coordonnées ${coordVf(dx, dy)}.`,
+    vrai,
+    `L’abscisse D’ABORD : on descend de ${nom} sur l’axe horizontal, on lit ${relVf(x)} ; puis l’ordonnée sur l’axe vertical : ${relVf(y)}. ${nom}${coordVf(x, y)}. ${motVfRp(vrai)}.`,
+    repereVfRp([{ x, y, label: nom }]),
+  );
+}
+/** ★1 : quel point a ces coordonnées ? Trois points : le bon, l'inversé (y ; x), le symétrique de signe. */
+function genVfRpTrouver(): QVfRp {
+  const [x, y] = tirerXYVf();
+  const noms = shuffle(["A", "B", "C"]);
+  const pts = [{ x, y, label: noms[0] }, { x: y, y: x, label: noms[1] }, { x: -x, y, label: noms[2] }];
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? noms[0] : randomChoice([noms[1], noms[1], noms[2]]);
+  return vfRp(
+    `Vrai ou faux : ${dit} est le point ${coordVf(x, y)}.`,
+    vrai,
+    `${relVf(x)} sur l’axe horizontal (l’abscisse), puis ${relVf(y)} sur l’axe vertical (l’ordonnée) : c’est le point ${noms[0]}. ${motVfRp(vrai)}.`,
+    repereVfRp(pts),
+  );
+}
+/** ★2 : le signe d'une coordonnée. Piège : regarder l'autre coordonnée (abscisse et ordonnée de signes contraires). */
+function genVfRpSigne(): QVfRp {
+  const [x0, y0] = tirerXYVf();
+  const x = Math.abs(x0) * (Math.random() < 0.5 ? -1 : 1);
+  const y = -Math.sign(x) * Math.abs(y0);
+  const nom = randomChoice(NOMS_POINTS);
+  const quoi = randomChoice(["abscisse", "ordonnée"] as const);
+  const v = quoi === "abscisse" ? x : y;
+  const vrai = Math.random() < 0.5;
+  const ditNeg = vrai ? v < 0 : v > 0;
+  return vfRp(
+    `Vrai ou faux : l’${quoi} de ${nom} est ${ditNeg ? "négative" : "positive"}.`,
+    vrai,
+    `L’abscisse se lit sur l’axe HORIZONTAL (${relVf(x)}), l’ordonnée sur l’axe VERTICAL (${relVf(y)}). L’${quoi} de ${nom} est ${relVf(v)} : ${v < 0 ? "négative" : "positive"}. ${motVfRp(vrai)}.`,
+    repereVfRp([{ x, y, label: nom }]),
+  );
+}
+function gabVfRp(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfRp): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "reperage", microId, difficulty, theme: "neutral", hint, tags: ["reperage", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const reperageBank: TutorBankItemV4[] = [
+  gabVfRp("4e_abscisse_lire_tpl_vf_droite", "abscisse_lire", 1, "Compte les graduations depuis 0, et regarde de quel côté.", genVfRpAbscisse),
+  gabVfRp("4e_repere_plan_tpl_vf_lire", "repere_plan", 1, "L'abscisse d'abord (axe horizontal), puis l'ordonnée (axe vertical).", genVfRpLire),
+  gabVfRp("4e_repere_plan_tpl_vf_trouver", "repere_plan", 1, "Pars de l'origine : d'abord à droite ou à gauche, puis en haut ou en bas.", genVfRpTrouver),
+  gabVfRp("4e_repere_plan_tpl_vf_signe", "repere_plan", 2, "L'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical.", genVfRpSigne),
   /* =========================================================================
      ABSCISSE_LIRE — réactivation 6e
   ========================================================================= */
