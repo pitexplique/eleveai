@@ -531,7 +531,102 @@ const PARTAGES3: readonly Partage3[] = [
 
 const valeurPart = (v: readonly [number, number, number]) => randomStep(v[0], v[1], v[2]);
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une barre de cases égales,
+// bleues et orange, rien d'écrit dedans : l'élève COMPTE les cases. Pièges des
+// 4e : le ratio à l'envers, une part comparée au TOTAL, une seule part au lieu
+// de toutes. Correcteur : correcteurs/ratios.ts (corrVfRatio).
+// =====================================================================
+type QVfRa = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+const BLEU_VF = "#3b82f6";
+const ORANGE_VF = "#f97316";
+function vfRa(text: string, vrai: boolean, explication: string, canvas: unknown): QVfRa {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfRa = (v: boolean) => (v ? "Vrai" : "Faux");
+/** a cases bleues puis b cases orange, égales, sans nombre ; le total écrit au-dessus si on le donne. */
+function barreVfRa(a: number, b: number, total?: number): SchemaBarreCanvasData {
+  return {
+    kind: "schema_barre",
+    ...(total !== undefined ? { total: String(total) } : {}),
+    parts: [...Array(a).fill(BLEU_VF), ...Array(b).fill(ORANGE_VF)].map((color) => ({ label: "", color })),
+    display: { showTotal: total !== undefined, showPartLabels: false, showValues: false, showQuestion: false },
+    size: { width: 300, height: 200 },
+  };
+}
+/** ★1 : le ratio bleu : orange, en comptant les cases. Pièges : à l'envers, une part sur le total, une case de trop. */
+function genVfRaCompter(): QVfRa {
+  for (;;) {
+    const a = randomInt(1, 6), b = randomInt(1, 6);
+    if (a === b || a + b > 10) continue;
+    const vrai = Math.random() < 0.5;
+    const pieges: [number, number][] = [[b, a], [b, a], [a, a + b], [a + 1, b], [a, b + 1]];
+    const dit = vrai ? [a, b] : randomChoice(pieges.filter(([x, y]) => x * b !== y * a));
+    return vfRa(
+      `Vrai ou faux : bleu : orange est ${dit[0]} : ${dit[1]}.`,
+      vrai,
+      `On compte : ${a} cases bleues, ${b} cases orange. Le ratio bleu : orange est ${a} : ${b} (le bleu d’abord, comme dans la phrase). ${motVfRa(vrai)}.`,
+      barreVfRa(a, b),
+    );
+  }
+}
+/** ★2 : le ratio SIMPLIFIÉ. Pièges : à l'envers, ajouter ou retirer le même nombre, une part sur le total. */
+function genVfRaSimplifier(): QVfRa {
+  for (;;) {
+    const a0 = randomInt(1, 4), b0 = randomInt(1, 4);
+    if (a0 === b0 || pgcd(a0, b0) !== 1) continue;
+    const k = randomInt(2, 3);
+    const a = k * a0, b = k * b0;
+    if (a + b > 12) continue;
+    const vrai = Math.random() < 0.5;
+    const pieges: [number, number][] = [[b0, a0], [b0, a0], [a - 1, b - 1], [a0, a0 + b0], [a0 + 1, b0 + 1]];
+    const ok = pieges.filter(([x, y]) => x > 0 && y > 0 && x * b !== y * a);
+    const dit = vrai ? [a0, b0] : randomChoice(ok);
+    return vfRa(
+      `Vrai ou faux : bleu : orange est ${dit[0]} : ${dit[1]}.`,
+      vrai,
+      `${a} cases bleues, ${b} orange : ${a} : ${b}. On divise les deux par ${k} : ${a0} : ${b0}. ${motVfRa(vrai)}.`,
+      barreVfRa(a, b),
+    );
+  }
+}
+/** ★2 : partager le total écrit au-dessus selon les cases. Pièges : une seule case, la part orange, total ÷ bleu. */
+function genVfRaPartager(): QVfRa {
+  for (;;) {
+    const a = randomInt(1, 5), b = randomInt(1, 5);
+    if (a === b || a + b > 8) continue;
+    const u = randomChoice([3, 4, 5, 6, 8, 10, 12, 15]);
+    const total = u * (a + b);
+    const juste = u * a;
+    const vrai = Math.random() < 0.5;
+    const pieges = [u, u * b, u * b, total - u].filter((x) => x !== juste);
+    const dit = vrai ? juste : randomChoice(pieges);
+    return vfRa(
+      `Vrai ou faux : la part bleue vaut ${dit}.`,
+      vrai,
+      `${a + b} cases en tout : une case vaut ${total} ÷ ${a + b} = ${u}. Les ${a} cases bleues valent ${a} × ${u} = ${juste}. ${motVfRa(vrai)}.`,
+      barreVfRa(a, b, total),
+    );
+  }
+}
+function gabVfRa(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfRa): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "prop_ratio", microId, difficulty, theme: "neutral", hint, tags: ["prop_ratio", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const ratiosBank: TutorBankItemV4[] = [
+  gabVfRa("4e_prop_rapport_tpl_vf_compter", "prop_rapport", 1, "Compte les cases bleues, puis les orange : le bleu d'abord.", genVfRaCompter),
+  gabVfRa("4e_prop_ratio_quotients_tpl_vf_simplifier", "prop_ratio_quotients", 2, "Divise le nombre de cases bleues et d'orange par le même nombre.", genVfRaSimplifier),
+  gabVfRa("4e_prop_ratio_partager_tpl_vf_barre", "prop_ratio_partager", 2, "Combien vaut une case ? Divise le total par le nombre de cases.", genVfRaPartager),
   /* =========================================================================
      PROP_RAPPORT — exprimer un ratio, et le simplifier
   ========================================================================= */

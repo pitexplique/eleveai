@@ -445,7 +445,43 @@ function corrigerAjouter(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on compte nous-mêmes les cases
+// bleues et orange de la barre, on relit la phrase, on refait le calcul.
+const BLEU_VF = "#3b82f6";
+const ORANGE_VF = "#f97316";
+function corrVfRatio(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv || cv.kind !== "schema_barre") return [...p, "il faut une barre"];
+  if (cv.display?.showValues !== false || cv.parts.some((x: any) => x.value || x.label)) p.push("le dessin écrit des nombres dans les cases");
+  const a = cv.parts.filter((x: any) => x.color === BLEU_VF).length;
+  const b = cv.parts.filter((x: any) => x.color === ORANGE_VF).length;
+  if (a + b !== cv.parts.length || !a || !b) return [...p, "des cases ni bleues ni orange"];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/bleu : orange est (\d+) : (\d+)\.$/))) {
+    if (cv.total) p.push("un total inutile");
+    vrai = Number(m[1]) * b === Number(m[2]) * a;
+  } else if ((m = t.match(/part bleue vaut (\d+)\.$/))) {
+    const total = num(String(cv.total ?? ""));
+    if (!cv.display?.showTotal || !(total > 0)) return [...p, "le total doit être écrit"];
+    if (!entier(total / (a + b))) p.push("une case ne tombe pas juste");
+    vrai = egal(Number(m[1]), (total * a) / (a + b));
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_prop_rapport_tpl_vf_compter": corrVfRatio,
+  "4e_prop_ratio_quotients_tpl_vf_simplifier": corrVfRatio,
+  "4e_prop_ratio_partager_tpl_vf_barre": corrVfRatio,
   "4e_prop_ratio_defi_tpl_4_ecart": corrigerEcart,
   "4e_prop_ratio_defi_tpl_5_enchainer": corrigerEnchainer,
   "4e_prop_ratio_defi_tpl_6_ajouter": corrigerAjouter,
