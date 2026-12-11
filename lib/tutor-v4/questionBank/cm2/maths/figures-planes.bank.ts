@@ -1,5 +1,8 @@
 // lib/tutor-v4/question-banks/maths/cm2/figures-planes.bank.ts
 
+import { vfTriangleCm2 } from "./vf-triangle";
+import { vfQuadrilatereCm2 } from "./vf-quadrilatere";
+import { vfCercleCm2 } from "./vf-cercle";
 import type {
   TutorBankItemV4,
   TriangleCanvasData,
@@ -352,6 +355,9 @@ function figureLibreRectangle(): FigureLibreCanvasData {
 // ============================================================
 
 export const figuresPlanesBank: TutorBankItemV4[] = [
+  ...vfTriangleCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-triangle.ts)
+  ...vfQuadrilatereCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-quadrilatere.ts)
+  ...vfCercleCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-cercle.ts)
   // ============================================================
   // FIGURE_RECONNAITRE
   // ============================================================
