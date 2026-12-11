@@ -37,6 +37,8 @@ FILMS['milliers']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
+  /* le pot de plante de la classe, coupé au bord droit derrière la carte : retiré (relecture HD de la mère) */
+  try{ scene3d.children.forEach(o=>{ if(Math.abs(o.position.x-3.1)<.05&&Math.abs(o.position.z+2.2)<.05) o.visible=false; }); }catch(e){}
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:90px;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tDans0=m0('Dans'), tFourm0=m0('fourmilière'), tGarde0=m0('garde'), tQuatre0=m0('quatre');
@@ -63,16 +65,16 @@ FILMS['milliers']=function(outils){
       c.fillStyle='rgba(31,59,44,.96)'; c.beginPath(); c.roundRect(70,60,916,620,28); c.fill();
       const L=(a,b)=>T>=a&&T<b?.9:0;
       const X=mcduNA(c,T,528,280,200,['4','6','2','5'],{lueurs:{u:L(tU,tD),d:L(tD,tC),c:L(tC,tM),m:T>=tM?.9:0}});
-      [['unités',tU,'u',CRAIE.r0],['dizaines',tD,'d',CRAIE.r1],['centaines',tC,'c',CRAIE.r2],['milliers',tM,'m',CRAIE.r3]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],i%2?495:450,48*zoom(T,t,.4),col); });
+      [['unités',tU,'u',CRAIE.r0],['dizaines',tD,'d',CRAIE.r1],['centaines',tC,'c',CRAIE.r2],['milliers',tM,'m',CRAIE.r3]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],i%2?488:440,48*zoom(T,t,.4),col); });
       if(T>=tU){ const u=entreE(T,tU,tM+.3), xa=X.u+80, xb=xa-(X.u-X.m+160)*u; c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=8;
-        c.beginPath(); c.moveTo(xa,545); c.lineTo(xb,545); c.stroke(); c.beginPath(); c.moveTo(xb-16,545); c.lineTo(xb+6,529); c.lineTo(xb+6,561); c.closePath(); c.fill(); }
-      if(T>=tQuatreR){ bandeauE(c,528,622,560,84,1); ecrire(c,`milliers${NBSP}: 4`,528,624,58*zoom(T,tQuatreR,.4),CRAIE.ok); }
+        c.beginPath(); c.moveTo(xa,555); c.lineTo(xb,555); c.stroke(); c.beginPath(); c.moveTo(xb-16,555); c.lineTo(xb+6,539); c.lineTo(xb+6,571); c.closePath(); c.fill(); }
+      if(T>=tQuatreR){ bandeauE(c,528,632,560,84,1); ecrire(c,`milliers${NBSP}: 4`,528,634,58*zoom(T,tQuatreR,.4),CRAIE.ok); }
       tab.maj(); return; }
 
     /* l'accroche : le sous-bois, la fourmilière ; le panneau du garde : 4 625 fourmis */
     sousBoisNa02(c,T,{txt:T>=tQuatre0?N:'',tz:zoom(T,tQuatre0,.4)});
-    if(T>=tFourm0) etiquetteME(c,'une fourmilière',700,110,52,{z:zoom(T,tFourm0,.45),coul:'#2b8a3e'});
-    if(T>=tGarde0&&T<tQuatre0) etiquetteME(c,'le garde a compté',220,110,44,{z:zoom(T,tGarde0,.45),coul:'#1c7ed6'});
+    if(T>=tFourm0) etiquetteME(c,'une fourmilière',790,110,52,{z:zoom(T,tFourm0,.45),coul:'#2b8a3e'});
+    if(T>=tGarde0&&T<tQuatre0) { const z=zoom(T,tGarde0,.4); ecrire(c,'le garde',220,238,54*z,'#1864ab'); ecrire(c,'a compté',220,300,54*z,'#1864ab'); }
     tab.maj();
   }
 
