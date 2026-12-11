@@ -1,3 +1,4 @@
+import { vfAlgorithmiqueCm2 } from "./vf-algorithmique";
 import type {
   TutorBankItemV4,
   ScratchCanvasData,
@@ -63,6 +64,7 @@ function scratchCanvas(
 }
 
 export const algorithmiqueBank: TutorBankItemV4[] = [
+  ...vfAlgorithmiqueCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-algorithmique.ts)
   /* ============================================================
      ALGO_INSTRUCTION
   ============================================================ */
