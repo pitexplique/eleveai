@@ -26,6 +26,8 @@
 // l'équation $x^3 = c$ avec la racine cubique.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, courbePoints, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
+import { coefX, terme as termeVf } from "./automatismes-graphiques.bank";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -198,7 +200,276 @@ function canvasParabole(
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La parabole (ou la cubique) est
+// tracée, rien n'est écrit dessus : sommet, racines, signe, forme se LISENT.
+// Correcteur : correcteurs/vf-fonctions-polynomes.ts (moteur commun).
+// =====================================================================
+const gabVfD2c = gabaritVf("stmg", "fct_degre2_courbe");
+const gabVfD2f = gabaritVf("stmg", "fct_degre2_factorisee");
+const gabVfD2r = gabaritVf("stmg", "fct_degre2_factoriser");
+const gabVfD2s = gabaritVf("stmg", "fct_degre2_symetrie");
+const gabVfD3 = gabaritVf("stmg", "fct_degre3");
+const gabVfPui = gabaritVf("stmg", "fct_equations_puissance");
+
+/** (x − r) en LaTeX : x, (x - 2), (x + 3). */
+const xm = (r: number) => (r === 0 ? "x" : `(x ${r > 0 ? "-" : "+"} ${nbL(Math.abs(r))})`);
+const carre = (r: number) => (r === 0 ? "x^{2}" : `${xm(r)}^{2}`);
+/** Un terme en x à la suite : « + 2x », « - x ». */
+const termeX = (b: number) => (b === 0 ? "" : b > 0 ? ` + ${coefX(b)}` : ` - ${coefX(-b)}`);
+const developpee = (a: number, b: number, c: number) => `${coefX(a, "x^{2}")}${termeX(b)}${termeVf(c)}`;
+const canonique = (a: number, s: number, t: number) => `${coefX(a, carre(s))}${termeVf(t)}`;
+const factorisee = (a: number, r1: number, r2: number) => `${coefX(a, xm(r1) + xm(r2))}`;
+/** Une parabole tracée (type quadratique) : f(x) = a(x − s)² + t. */
+const dessinPara = (a: number, s: number, t: number) =>
+  ({ ...repere(-5, 5, -6, 6, [{ id: "f", type: "quadratique", a, b: -2 * a * s, c: a * s * s + t, couleur: BLEU }]), titre: "Courbe de f" }) as CanvasFigure;
+/** Sommet entier, a = ±1 : la courbe reste lisible. */
+function paraCanon() {
+  const a = un([1, -1]);
+  const s = ent(-2, 2);
+  const t = ent(-4, 4);
+  return { a, s, t, f: (x: number) => a * (x - s) ** 2 + t, cv: dessinPara(a, s, t) };
+}
+/** Une expression fausse : celle des pièges qui ne coïncide pas avec f. */
+function piegeExpr(f: (x: number) => number, pieges: [string, (x: number) => number][]): string {
+  const ok = pieges.filter(([, g]) => [-2, -1, 0, 1, 3].some((x) => Math.abs(g(x) - f(x)) > 1e-9));
+  return un(ok)[0];
+}
+
+/** ★1 : le signe de a. Piège : « la courbe est au-dessus de l'axe ». */
+function genVfPolySigneA() {
+  const { a, cv } = paraCanon();
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === a > 0;
+  return vf(`Vrai ou faux : dans $f(x) = ax^{2} + bx + c$, on a $a ${op} 0$.`, vrai, `La parabole est tournée vers le ${a > 0 ? "haut (en U)" : "bas (en ∩)"} : $a ${a > 0 ? ">" : "<"} 0$.`, cv);
+}
+/** ★1 : le sommet. Pièges : coordonnées inversées, le signe de l'abscisse. */
+function genVfPolySommet() {
+  const { a, s, t, cv } = paraCanon();
+  const vrai = pile();
+  const [x, y] = vrai ? [s, t] : un([[t, s], [-s, t], [s, -t], [s, t + 1]].filter(([u, v]) => u !== s || v !== t));
+  return vf(`Vrai ou faux : le sommet de la courbe est $(${nbL(x)}\\,;${nbL(y)})$.`, vrai, `Le sommet est le point le plus ${a > 0 ? "bas" : "haut"} de la parabole : $(${nbL(s)}\\,;${nbL(t)})$.`, cv);
+}
+/** ★2 : la forme canonique. Pièges : le signe dans la parenthèse, le signe de t, le signe de a. */
+function genVfPolyCanonique() {
+  const { a, s, t, f, cv } = paraCanon();
+  const vrai = pile();
+  const e = vrai
+    ? canonique(a, s, t)
+    : piegeExpr(f, [
+        [canonique(a, -s, t), (x) => a * (x + s) ** 2 + t],
+        [canonique(a, s, -t), (x) => a * (x - s) ** 2 - t],
+        [canonique(-a, s, t), (x) => -a * (x - s) ** 2 + t],
+      ]);
+  return vf(`Vrai ou faux : la courbe est celle de $f(x) = ${e}$.`, vrai, `Sommet $(${nbL(s)}\\,;${nbL(t)})$, parabole ${a > 0 ? "en U" : "en ∩"} : $f(x) = ${canonique(a, s, t)}$.`, cv);
+}
+
+/** Deux racines entières, a = ±1 ou ±½, sommet dans le cadre. */
+function paraRacines() {
+  for (;;) {
+    const a = un([1, -1, 0.5, -0.5]);
+    const r1 = ent(-4, 2);
+    const r2 = r1 + ent(2, 4);
+    if (r2 > 4) continue;
+    const f = (x: number) => a * (x - r1) * (x - r2);
+    const s = (r1 + r2) / 2;
+    if (Math.abs(f(s)) > 5) continue;
+    const cv = { ...repere(-5, 5, -6, 6, [{ id: "f", type: "quadratique", a, b: -a * (r1 + r2), c: a * r1 * r2, couleur: BLEU }]), titre: "Courbe de f" } as CanvasFigure;
+    return { a, r1, r2, f, cv };
+  }
+}
+/** ★1 : les racines. Pièges : les signes changés, l'ordonnée à l'origine. */
+function genVfPolyRacines() {
+  const { a, r1, r2, f, cv } = paraRacines();
+  const vrai = pile();
+  const [u, v] = vrai ? [r1, r2] : un([[-r1, -r2], [r1, r2 + 1], [r1 - 1, r2]].filter(([p, q]) => !(Math.abs(f(p)) < 1e-9 && Math.abs(f(q)) < 1e-9 && p !== q)));
+  void a;
+  return vf(`Vrai ou faux : les racines de $f$ sont $${nbL(u)}$ et $${nbL(v)}$.`, vrai, `Les racines sont les abscisses des points où la courbe coupe l'axe des abscisses : $${nbL(r1)}$ et $${nbL(r2)}$.`, cv);
+}
+/** ★2 : le signe entre (ou hors) des racines. */
+function genVfPolySigne() {
+  const { a, r1, r2, cv } = paraRacines();
+  const op = un([">", "<"]);
+  const dedans = pile();
+  const inter = dedans ? `]${nbL(r1)}\\,;${nbL(r2)}[` : un([`]${nbL(r2)}\\,;5]`, `[-5\\,;${nbL(r1)}[`]);
+  const signeDedans = a > 0 ? "<" : ">";
+  const vrai = dedans ? op === signeDedans : op !== signeDedans;
+  return vf(`Vrai ou faux : $f(x) ${op} 0$ pour tout $x$ de $${inter}$.`, vrai, `Sur cet intervalle, la courbe est ${(dedans ? signeDedans : signeDedans === "<" ? ">" : "<") === ">" ? "au-dessus" : "en dessous"} de l'axe des abscisses.`, cv);
+}
+/** ★2 : la forme factorisée. Pièges : les signes des racines, le signe de a. */
+function genVfPolyFactorisee() {
+  const { a, r1, r2, f, cv } = paraRacines();
+  const vrai = pile();
+  const e = vrai
+    ? factorisee(a, r1, r2)
+    : piegeExpr(f, [
+        [factorisee(a, -r1, -r2), (x) => a * (x + r1) * (x + r2)],
+        [factorisee(-a, r1, r2), (x) => -a * (x - r1) * (x - r2)],
+      ]);
+  return vf(`Vrai ou faux : la courbe est celle de $f(x) = ${e}$.`, vrai, `Racines $${nbL(r1)}$ et $${nbL(r2)}$, parabole ${a > 0 ? "en U" : "en ∩"}, et $f(${nbL(r1 + 1)}) = ${nbL(f(r1 + 1))}$ : $f(x) = ${factorisee(a, r1, r2)}$.`, cv);
+}
+/** ★1 : r est-il une racine ? Pièges : l'opposé, l'abscisse du sommet. */
+function genVfPolyRacine() {
+  const { r1, r2, f, cv } = paraRacines();
+  const vrai = pile();
+  const x = vrai ? un([r1, r2]) : un([-r1, -r2, (r1 + r2) / 2, r2 + 1].filter((u) => Math.abs(f(u)) > 1e-9 && Math.abs(u) <= 5));
+  return vf(`Vrai ou faux : $${nbL(x)}$ est une racine de $f$.`, vrai, `Une racine est une abscisse où la courbe coupe l'axe des abscisses : ici $${nbL(r1)}$ et $${nbL(r2)}$.`, cv);
+}
+/** ★1 : le nombre de racines (0, 1 ou 2). */
+function genVfPolyNbRacines() {
+  const { a, t, cv } = paraCanon();
+  const juste = t === 0 ? 1 : (t > 0) === (a < 0) ? 2 : 0;
+  const vrai = pile();
+  const n = vrai ? juste : un([0, 1, 2].filter((k) => k !== juste));
+  return vf(`Vrai ou faux : $f$ a ${n} racine${n > 1 ? "s" : ""}.`, vrai, `On compte les points où la courbe touche l'axe des abscisses : ${juste}.`, cv);
+}
+/** ★2 : la forme développée. Pièges : le signe de c, le signe de b. */
+function genVfPolyDeveloppee() {
+  const { a, r1, r2, f, cv } = paraRacines();
+  const b = -a * (r1 + r2), c = a * r1 * r2;
+  const vrai = pile();
+  const e = vrai
+    ? developpee(a, b, c)
+    : piegeExpr(f, [
+        [developpee(a, b, -c), (x) => a * x * x + b * x - c],
+        [developpee(a, -b, c), (x) => a * x * x - b * x + c],
+      ]);
+  return vf(`Vrai ou faux : la courbe est celle de $f(x) = ${e}$.`, vrai, `La courbe coupe l'axe des ordonnées en $${nbL(c)}$ (c'est $f(0) = c$) ; ses racines sont $${nbL(r1)}$ et $${nbL(r2)}$ : $f(x) = ${developpee(a, b, c)}$.`, cv);
+}
+
+/** ★1 : l'axe de symétrie. Pièges : x = t, le signe. */
+function genVfPolyAxe() {
+  const { s, t, cv } = paraCanon();
+  const vrai = pile();
+  const x = vrai ? s : un([t, -s, s + 1].filter((u) => u !== s));
+  return vf(`Vrai ou faux : l'axe de symétrie de la courbe est la droite $x = ${nbL(x)}$.`, vrai, `L'axe de symétrie est la droite verticale qui passe par le sommet $(${nbL(s)}\\,;${nbL(t)})$ : $x = ${nbL(s)}$.`, cv);
+}
+/** ★2 : f(a) = f(b) ? Vrai si a et b sont symétriques par rapport à l'axe. Piège : symétriques par rapport à 0. */
+function genVfPolyImages() {
+  for (;;) {
+    const { s, f, cv } = paraCanon();
+    const d = ent(1, 3);
+    const a = s - d;
+    const vrai = pile();
+    const b = vrai ? s + d : un([s + d + 1, -a].filter((u) => Math.abs(u) <= 5 && f(u) !== f(a)));
+    if (b === undefined) continue;
+    return vf(`Vrai ou faux : $f(${nbL(a)}) = f(${nbL(b)})$.`, vrai, `$f(${nbL(a)}) = f(${nbL(b)})$ si $${nbL(a)}$ et $${nbL(b)}$ sont symétriques par rapport à l'axe $x = ${nbL(s)}$, c'est-à-dire si leur milieu est $${nbL(s)}$.`, cv);
+  }
+}
+/** ★1 : l'extremum. Pièges : maximum au lieu de minimum, l'abscisse du sommet. */
+function genVfPolyExtremum() {
+  const { a, s, t, cv } = paraCanon();
+  const vrai = pile();
+  const bon = a > 0 ? "minimum" : "maximum";
+  const [mot, v] = (vrai ? [bon, t] : un([[bon === "minimum" ? "maximum" : "minimum", t], [bon, s], [bon, t + 1]].filter(([m, u]) => !(m === bon && u === t)))) as [string, number];
+  return vf(`Vrai ou faux : le ${mot} de $f$ est $${nbL(v)}$.`, vrai, `La parabole est ${a > 0 ? "en U : elle a un minimum" : "en ∩ : elle a un maximum"}, l'ordonnée du sommet : $${nbL(t)}$.`, cv);
+}
+
+/** Une cubique ½(x − r1)(x − r2)(x − r3), racines entières proches. */
+function cubique() {
+  const a = un([0.5, -0.5]);
+  const r1 = ent(-3, 0);
+  const r2 = r1 + ent(1, 2);
+  const r3 = r2 + ent(1, 2);
+  const f = (x: number) => a * (x - r1) * (x - r2) * (x - r3);
+  const x0 = r1 - 0.5, x1 = r3 + 0.5;
+  const c = courbePoints("f", f, x0, x1, BLEU, Math.round((x1 - x0) * 20));
+  const ys = c.points!.map((p) => p.y);
+  const cv = { ...repere(Math.floor(x0) - 1, Math.ceil(x1) + 1, Math.floor(Math.min(...ys)) - 1, Math.ceil(Math.max(...ys)) + 1, [c]), titre: "Courbe de f" } as CanvasFigure;
+  return { a, r: [r1, r2, r3], f, cv, x0, x1 };
+}
+/** ★1 : r est-il une racine de la cubique ? */
+function genVfPolyD3Racine() {
+  const { r, f, cv, x0, x1 } = cubique();
+  const vrai = pile();
+  const cand: number[] = [];
+  for (let x = x0; x <= x1 + 1e-9; x += 0.5) if (Math.abs(f(x)) > 1e-9) cand.push(x);
+  const x = vrai ? un(r) : un(cand);
+  return vf(`Vrai ou faux : $${nbL(x)}$ est une racine de $f$.`, vrai, `La courbe coupe l'axe des abscisses en $${nbL(r[0])}$, $${nbL(r[1])}$ et $${nbL(r[2])}$ : ce sont les racines.`, cv);
+}
+/** ★1 : f(a) > 0 ou < 0, a demi-entier hors des racines. */
+function genVfPolyD3Image() {
+  const { f, cv, x0, x1 } = cubique();
+  const cand: number[] = [];
+  for (let x = x0; x <= x1 + 1e-9; x += 0.5) if (Math.abs(f(x)) > 1e-9) cand.push(x);
+  const x = un(cand);
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === f(x) > 0;
+  return vf(`Vrai ou faux : $f(${nbL(x)}) ${op} 0$.`, vrai, `Au-dessus de $x = ${nbL(x)}$, la courbe est ${f(x) > 0 ? "au-dessus" : "en dessous"} de l'axe des abscisses.`, cv);
+}
+/** ★2 : le signe entre deux racines voisines. */
+function genVfPolyD3Signe() {
+  const { a, r, cv } = cubique();
+  const i = un([0, 1]);
+  const op = un([">", "<"]);
+  // entre r1 et r2 : signe de a ; entre r2 et r3 : signe de −a
+  const positif = i === 0 ? a > 0 : a < 0;
+  const vrai = (op === ">") === positif;
+  return vf(`Vrai ou faux : $f(x) ${op} 0$ pour tout $x$ de $]${nbL(r[i])}\\,;${nbL(r[i + 1])}[$.`, vrai, `Entre $${nbL(r[i])}$ et $${nbL(r[i + 1])}$, la courbe est ${positif ? "au-dessus" : "en dessous"} de l'axe des abscisses.`, cv);
+}
+
+/** La courbe de x ↦ x² et la droite y = k. */
+function dessinCarre(k: number) {
+  return { ...repere(-4, 4, -3, 10, [{ id: "f", type: "quadratique", a: 1, b: 0, c: 0, couleur: BLEU }, { id: "k", type: "affine", a: 0, b: k, couleur: ORANGE }]), titre: "Courbe de x ↦ x², droite horizontale" } as CanvasFigure;
+}
+function dessinCube(k: number) {
+  return { ...repere(-3, 3, -11, 11, [courbePoints("f", (x) => x ** 3, -2.2, 2.2, BLEU, 88), { id: "k", type: "affine", a: 0, b: k, couleur: ORANGE }]), titre: "Courbe de x ↦ x³, droite horizontale" } as CanvasFigure;
+}
+/** ★1 : x² = k a 0, 1 ou 2 solutions. Piège : « un carré = k donne toujours 2 solutions ». */
+function genVfPolyCarreNb() {
+  const k = un([-2, -1, 0, 1, 2, 4, 5, 9]);
+  const juste = k < 0 ? 0 : k === 0 ? 1 : 2;
+  const vrai = pile();
+  const n = vrai ? juste : un([0, 1, 2].filter((u) => u !== juste));
+  return vf(`Vrai ou faux : l'équation $x^{2} = ${nbL(k)}$ a ${n} solution${n > 1 ? "s" : ""}.`, vrai, `La droite horizontale à la hauteur $${nbL(k)}$ coupe la parabole en ${juste} point${juste > 1 ? "s" : ""}.`, dessinCarre(k));
+}
+/** ★2 : les deux solutions de x² = k. Pièges : oublier la négative, k au lieu de √k. */
+function genVfPolyCarreSol() {
+  const r = un([1, 2, 3]);
+  const k = r * r;
+  const vrai = pile();
+  const [u, v] = vrai ? [-r, r] : un([[-k, k], [0, r], [r, r + 1]].filter(([p, q]) => !(p === -r && q === r)));
+  return vf(`Vrai ou faux : les solutions de $x^{2} = ${nbL(k)}$ sont $${nbL(u)}$ et $${nbL(v)}$.`, vrai, `La droite $y = ${nbL(k)}$ coupe la parabole en $x = ${nbL(-r)}$ et $x = ${nbL(r)}$ : $(${nbL(-r)})^{2} = ${nbL(r)}^{2} = ${nbL(k)}$.`, dessinCarre(k));
+}
+/** ★1 : la solution de x³ = k. Pièges : l'opposé, k ÷ 3. */
+function genVfPolyCubeSol() {
+  const r = un([-2, -1, 0, 1, 2]);
+  const k = r ** 3;
+  const vrai = pile();
+  const x = vrai ? r : un([-r, k / 3, r + 1].filter((u) => u !== r && Number.isInteger(u) && Math.abs(u) <= 2));
+  return vf(`Vrai ou faux : l'équation $x^{3} = ${nbL(k)}$ a pour solution $${nbL(x)}$.`, vrai, `La droite $y = ${nbL(k)}$ coupe la courbe de $x^{3}$ en un seul point, d'abscisse $${nbL(r)}$ : $${r < 0 ? `(${nbL(r)})` : nbL(r)}^{3} = ${nbL(k)}$.`, dessinCube(k));
+}
+/** ★1 : x³ = k a toujours UNE solution. Piège : « deux, comme pour le carré ». */
+function genVfPolyCubeNb() {
+  const k = un([-8, -5, -1, 0, 1, 3, 8]);
+  const vrai = pile();
+  const n = vrai ? 1 : un([0, 2, 3]);
+  return vf(`Vrai ou faux : l'équation $x^{3} = ${nbL(k)}$ a ${n} solution${n > 1 ? "s" : ""}.`, vrai, `La courbe de $x^{3}$ monte toujours : la droite $y = ${nbL(k)}$ la coupe en un seul point.`, dessinCube(k));
+}
+
 export const fonctionsPolynomesBank: TutorBankItemV4[] = [
+  gabVfD2c("stmg_poly_tpl_vf_signe_a", "fct_d2_role_a", 1, "Parabole en U : a > 0 ; en ∩ : a < 0.", genVfPolySigneA),
+  gabVfD2c("stmg_poly_tpl_vf_sommet", "fct_d2_translation", 1, "Le sommet est le point le plus haut ou le plus bas.", genVfPolySommet),
+  gabVfD2c("stmg_poly_tpl_vf_canonique", "fct_d2_associer", 2, "f(x) = a(x − s)² + t : sommet (s ; t).", genVfPolyCanonique),
+  gabVfD2f("stmg_poly_tpl_vf_racines", "fct_d2_racines_factorisee", 1, "Les racines : où la courbe coupe l'axe des abscisses.", genVfPolyRacines),
+  gabVfD2f("stmg_poly_tpl_vf_signe", "fct_d2_inequation", 2, "f(x) > 0 quand la courbe est au-dessus de l'axe des abscisses.", genVfPolySigne),
+  gabVfD2f("stmg_poly_tpl_vf_factorisee", "fct_d2_signe_tableau", 2, "f(x) = a(x − x₁)(x − x₂) : regarde les racines et le sens de la parabole.", genVfPolyFactorisee),
+  gabVfD2r("stmg_poly_tpl_vf_racine", "fct_d2_verifier_racine", 1, "Une racine : la courbe coupe l'axe des abscisses à cet endroit.", genVfPolyRacine),
+  gabVfD2r("stmg_poly_tpl_vf_nb_racines", "fct_d2_factoriser_racine_connue", 1, "Compte les points où la courbe touche l'axe des abscisses.", genVfPolyNbRacines),
+  gabVfD2r("stmg_poly_tpl_vf_developpee", "fct_d2_verifier_developpee", 2, "c = f(0) : où la courbe coupe l'axe des ordonnées.", genVfPolyDeveloppee),
+  gabVfD2s("stmg_poly_tpl_vf_axe", "fct_d2_axe_symetrie", 1, "L'axe de symétrie passe par le sommet.", genVfPolyAxe),
+  gabVfD2s("stmg_poly_tpl_vf_images", "fct_d2_symetrie_images", 2, "Deux nombres symétriques par rapport à l'axe ont la même image.", genVfPolyImages),
+  gabVfD2s("stmg_poly_tpl_vf_extremum", "fct_d2_extremum", 1, "En U : un minimum ; en ∩ : un maximum. C'est l'ordonnée du sommet.", genVfPolyExtremum),
+  gabVfD3("stmg_poly_tpl_vf_d3_racine", "fct_d3_racines", 1, "Une racine : la courbe coupe l'axe des abscisses.", genVfPolyD3Racine),
+  gabVfD3("stmg_poly_tpl_vf_d3_image", "fct_d3_courbes", 1, "f(a) > 0 si la courbe est au-dessus de l'axe en a.", genVfPolyD3Image),
+  gabVfD3("stmg_poly_tpl_vf_d3_signe", "fct_d3_signe", 2, "Regarde la courbe entre les deux racines.", genVfPolyD3Signe),
+  gabVfPui("stmg_poly_tpl_vf_carre_nb", "fct_eq_carre", 1, "Compte les points communs à la parabole et à la droite horizontale.", genVfPolyCarreNb),
+  gabVfPui("stmg_poly_tpl_vf_carre_sol", "fct_eq_carre", 2, "x² = k (k > 0) : deux solutions opposées.", genVfPolyCarreSol),
+  gabVfPui("stmg_poly_tpl_vf_cube_sol", "fct_eq_cube", 1, "Lis l'abscisse du point commun à la courbe et à la droite.", genVfPolyCubeSol),
+  gabVfPui("stmg_poly_tpl_vf_cube_nb", "fct_eq_racine_cubique", 1, "La courbe de x³ monte toujours.", genVfPolyCubeNb),
   /* ═══════════════════ fct_d2_associer ═══════════════════ */
 
   {
