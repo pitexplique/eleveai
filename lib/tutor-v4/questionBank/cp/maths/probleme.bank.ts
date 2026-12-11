@@ -55,6 +55,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, collections, entre, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -361,7 +362,37 @@ function enVrac(quoi: ObjetId, n: number): ObjetsCanvasData {
 const sansRetenueMoins = (a: number, b: number) => a % 10 >= b % 10;
 const sansRetenuePlus = (a: number, b: number) => (a % 10) + (b % 10) <= 9;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le problème est DANS le dessin
+// (des paquets pareils, un tas à partager) ; la phrase fait 5 ou 6 mots.
+// Pièges : 3 paquets de 4 lus « 3 + 4 », le partage oublié (le tout).
+// Correcteurs : correcteurs/probleme.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★2 multiplicatif : g paquets pareils de k ; « en tout, il y a n billes ». Pièges : g + k, ± k. */
+function genVfPaquets() {
+  const o = objetCp();
+  const g = entre(2, 4), k = entre(2, 5);
+  const vrai = pileOuFace();
+  const dit = vrai ? g * k : autreQue(g * k, [g + k, g * k + k, g * k - k, g * k + 1]);
+  return vfCp(`en tout, il y a ${dit} ${o.mots}.`, vrai, `${g} paquets de ${k} ${o.mots} : ${Array(g).fill(k).join(" + ")} = ${g * k}.`,
+    collections(Array.from({ length: g }, () => ({ quoi: o.quoi, nombre: k }))));
+}
+/** ★2 partage : un tas pour 2 ou 3 enfants ; « 4 chacun ». Pièges : le tout, ± 1. */
+function genVfPartage() {
+  const o = objetCp();
+  const e = pileOuFace() ? 2 : 3;
+  const k = entre(2, e === 2 ? 7 : 5);
+  const vrai = pileOuFace();
+  const dit = vrai ? k : autreQue(k, [e * k, k + 1, k - 1]);
+  return vfCp(`pour ${e} enfants : ${dit} chacun.`, vrai, `${e * k} ${o.mots} en ${e} parts égales : ${Array(e).fill(k).join(" + ")} = ${e * k}. Chacun en a ${k}.`,
+    collections([{ quoi: o.quoi, nombre: e * k }]));
+}
+
 export const problemeBank: TutorBankItemV4[] = [
+  gabVfCp("cp_probleme_multiplicatif_tpl_vf_paquets", "probleme", "cp_probleme_multiplicatif", 2, "Compte paquet par paquet.", genVfPaquets),
+  gabVfCp("cp_probleme_partage_tpl_vf_chacun", "probleme", "cp_probleme_partage", 2, "Distribue un par un, chacun son tour.", genVfPartage),
   /* =========================================================
      CP_PROBLEME_IDENTIFIER — comprendre ce qu'on cherche
      La phase que le BO dit « particulièrement importante ».
