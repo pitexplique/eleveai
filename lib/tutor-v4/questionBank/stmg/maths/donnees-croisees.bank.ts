@@ -27,6 +27,7 @@
 // renvoie l'arbre et les probabilités totales à la terminale.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, nbL, pile, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -384,7 +385,182 @@ function tirerTableauMargesDistinctes(): Tableau {
   return { ctx, a, b, c, d, ligne1: 90, ligne2: 110, col1: 80, col2: 120, total: 200 };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Le dessin est le tableau croisé ; la
+// phrase, courte, se vérifie en le LISANT (une case, une marge, une fréquence,
+// un filtre ET / OU / NON). Aides : ../../seconde/maths/vf-dessin.ts ;
+// correcteur : correcteurs/vf-donnees-croisees.ts.
+// =====================================================================
+const gabVfTab = gabaritVf("stmg", "donnees_tableau_croise");
+const gabVfFreq = gabaritVf("stmg", "donnees_frequences");
+const gabVfFiltre = gabaritVf("stmg", "donnees_filtres");
+const CTX_VF = [
+  { sujet: "Élèves", ind: "élèves", lignes: ["Fille", "Garçon"], cols: ["Externe", "Demi-pensionnaire", "Interne"] },
+  { sujet: "Salariés", ind: "salariés", lignes: ["Cadre", "Employé"], cols: ["Train", "Voiture", "Vélo"] },
+  { sujet: "Clients", ind: "clients", lignes: ["Homme", "Femme"], cols: ["Abonné", "Non-abonné"] },
+  { sujet: "Inscrits", ind: "élèves", lignes: ["Seconde", "Première"], cols: ["Sport", "Musique", "Théâtre"] },
+];
+type TabVf = { ctx: (typeof CTX_VF)[number]; v: number[][]; lt: number[]; ct: number[]; g: number };
+function tabVf(): TabVf {
+  const ctx = un(CTX_VF);
+  const v = ctx.lignes.map(() => ctx.cols.map(() => 5 * ent(1, 12)));
+  const lt = v.map((l) => l.reduce((s, x) => s + x, 0));
+  const ct = ctx.cols.map((_, j) => v[0][j] + v[1][j]);
+  return { ctx, v, lt, ct, g: lt[0] + lt[1] };
+}
+/** Le tableau dessiné : avec ou sans marges, une case éventuellement cachée par « ? ». */
+function dessinTabVf(t: TabVf, marges = true, cache?: [number, number]): CanvasFigure {
+  const c = (i: number, j: number) => (cache && cache[0] === i && cache[1] === j ? "?" : String(t.v[i][j]));
+  return {
+    kind: "tableau_donnees",
+    title: t.ctx.sujet,
+    headers: [t.ctx.sujet, ...t.ctx.cols, ...(marges ? ["Total"] : [])],
+    rows: [
+      ...t.ctx.lignes.map((l, i) => ({ label: l, values: [...t.ctx.cols.map((_, j) => c(i, j)), ...(marges ? [String(t.lt[i])] : [])] })),
+      ...(marges ? [{ label: "Total", values: [...t.ct.map(String), String(t.g)] }] : []),
+    ],
+  } as CanvasFigure;
+}
+/** Une fréquence écrite avec au plus deux décimales ? */
+const netVf = (x: number) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 && x > 0 && x < 1;
+const choixVf = (juste: number, faux: number[]) => {
+  const f = faux.filter((x) => x !== juste);
+  const vrai = pile() || !f.length;
+  return { vrai, n: vrai ? juste : un(f) };
+};
+/** ★1 : lire une case. Pièges : la case voisine, les modalités croisées à l'envers. */
+function genVfTabLire() {
+  const t = tabVf();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const { vrai, n } = choixVf(t.v[i][j], [t.v[1 - i][j], t.v[i][(j + 1) % t.ctx.cols.length], t.lt[i]]);
+  return vf(
+    `Vrai ou faux : la case « ${t.ctx.lignes[i]} », « ${t.ctx.cols[j]} » contient $${n}$.`,
+    vrai,
+    `On croise la ligne « ${t.ctx.lignes[i]} » et la colonne « ${t.ctx.cols[j]} » : $${t.v[i][j]}$.`,
+    dessinTabVf(t),
+  );
+}
+/** ★1 : une marge, sans la ligne ni la colonne des totaux. Pièges : une seule case, l'autre marge. */
+function genVfTabMarge() {
+  const t = tabVf();
+  const ligne = pile();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const nom = ligne ? t.ctx.lignes[i] : t.ctx.cols[j];
+  const juste = ligne ? t.lt[i] : t.ct[j];
+  const { vrai, n } = choixVf(juste, ligne ? [t.lt[1 - i], t.v[i][0], juste + 5, juste - 5] : [t.ct[(j + 1) % t.ctx.cols.length], t.v[0][j], juste + 5, juste - 5]);
+  return vf(
+    `Vrai ou faux : au total, $${n}$ ${t.ctx.ind} sont « ${nom} ».`,
+    vrai,
+    `On additionne ${ligne ? "la ligne" : "la colonne"} « ${nom} » : ${(ligne ? t.v[i] : [t.v[0][j], t.v[1][j]]).join(" + ")} = ${juste}.`,
+    dessinTabVf(t, false),
+  );
+}
+/** ★2 : la case cachée. Pièges : oublier une case, le total de la ligne, une erreur de 5. */
+function genVfTabCompleter() {
+  const t = tabVf();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const juste = t.v[i][j];
+  const { vrai, n } = choixVf(juste, [juste + 5, juste - 5, t.lt[i], t.ct[j]].filter((x) => x > 0));
+  return vf(
+    `Vrai ou faux : la case « ? » vaut $${n}$.`,
+    vrai,
+    `Sur la ligne « ${t.ctx.lignes[i]} », le total est $${t.lt[i]}$ : on retire les autres cases, il reste $${juste}$.`,
+    dessinTabVf(t, true, [i, j]),
+  );
+}
+/** Un tableau tiré jusqu'à ce que la fréquence voulue tombe juste (deux décimales). */
+function tabFreqVf(ok: (t: TabVf, i: number, j: number) => boolean) {
+  for (;;) {
+    const t = tabVf();
+    const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+    if (ok(t, i, j)) return { t, i, j };
+  }
+}
+/** ★1 : fréquence marginale = total de la colonne ÷ effectif total. Pièges : une case ÷ total, l'autre colonne. */
+function genVfFreqMarginale() {
+  const { t, j } = tabFreqVf((t, _i, j) => netVf(t.ct[j] / t.g));
+  const juste = t.ct[j] / t.g;
+  const { vrai, n } = choixVf(juste, [t.v[0][j] / t.g, t.v[1][j] / t.g, t.ct[(j + 1) % t.ctx.cols.length] / t.g].filter(netVf));
+  return vf(
+    `Vrai ou faux : la fréquence des « ${t.ctx.cols[j]} » est $${nbL(n)}$.`,
+    vrai,
+    `$\\dfrac{${t.ct[j]}}{${t.g}} = ${nbL(juste)}$ (total de la colonne ÷ effectif total).`,
+    dessinTabVf(t),
+  );
+}
+/** ★2 : fréquence conditionnelle = case ÷ total de la ligne. Pièges : ÷ total de la colonne, ÷ effectif total. */
+function genVfFreqConditionnelle() {
+  const { t, i, j } = tabFreqVf((t, i, j) => netVf(t.v[i][j] / t.lt[i]) && (netVf(t.v[i][j] / t.ct[j]) || netVf(t.v[i][j] / t.g)));
+  const juste = t.v[i][j] / t.lt[i];
+  const { vrai, n } = choixVf(juste, [t.v[i][j] / t.ct[j], t.v[i][j] / t.g].filter(netVf));
+  return vf(
+    `Vrai ou faux : parmi les « ${t.ctx.lignes[i]} », la fréquence des « ${t.ctx.cols[j]} » est $${nbL(n)}$.`,
+    vrai,
+    `Parmi les $${t.lt[i]}$ « ${t.ctx.lignes[i]} », $${t.v[i][j]}$ sont « ${t.ctx.cols[j]} » : $\\dfrac{${t.v[i][j]}}{${t.lt[i]}} = ${nbL(juste)}$.`,
+    dessinTabVf(t),
+  );
+}
+/** ★2 : fréquence de « r et c » = case ÷ effectif total. Pièges : ÷ total de la ligne, ÷ total de la colonne. */
+function genVfFreqEt() {
+  const { t, i, j } = tabFreqVf((t, i, j) => netVf(t.v[i][j] / t.g) && (netVf(t.v[i][j] / t.lt[i]) || netVf(t.v[i][j] / t.ct[j])));
+  const juste = t.v[i][j] / t.g;
+  const { vrai, n } = choixVf(juste, [t.v[i][j] / t.lt[i], t.v[i][j] / t.ct[j]].filter(netVf));
+  return vf(
+    `Vrai ou faux : la fréquence des « ${t.ctx.lignes[i]} » et « ${t.ctx.cols[j]} » est $${nbL(n)}$.`,
+    vrai,
+    `La case vaut $${t.v[i][j]}$ sur un total de $${t.g}$ : $\\dfrac{${t.v[i][j]}}{${t.g}} = ${nbL(juste)}$.`,
+    dessinTabVf(t),
+  );
+}
+/** ★1 : filtre ET = une case. Pièges : le total de la ligne, de la colonne. */
+function genVfFiltreEt() {
+  const t = tabVf();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const { vrai, n } = choixVf(t.v[i][j], [t.lt[i], t.ct[j], t.v[1 - i][j]]);
+  return vf(
+    `Vrai ou faux : $${n}$ ${t.ctx.ind} sont « ${t.ctx.lignes[i]} » et « ${t.ctx.cols[j]} ».`,
+    vrai,
+    `« ET » : les deux à la fois, c'est la case au croisement : $${t.v[i][j]}$.`,
+    dessinTabVf(t),
+  );
+}
+/** ★2 : filtre OU = ligne + colonne − case. Piège : compter la case deux fois. */
+function genVfFiltreOu() {
+  const t = tabVf();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const juste = t.lt[i] + t.ct[j] - t.v[i][j];
+  const { vrai, n } = choixVf(juste, [t.lt[i] + t.ct[j], t.v[i][j], t.g]);
+  return vf(
+    `Vrai ou faux : $${n}$ ${t.ctx.ind} sont « ${t.ctx.lignes[i]} » ou « ${t.ctx.cols[j]} ».`,
+    vrai,
+    `« OU » : $${t.lt[i]} + ${t.ct[j]} - ${t.v[i][j]} = ${juste}$ (la case commune ne se compte qu'une fois).`,
+    dessinTabVf(t),
+  );
+}
+/** ★1 : filtre NON = total − marge. Pièges : la marge elle-même, l'effectif total. */
+function genVfFiltreNon() {
+  const t = tabVf();
+  const ligne = pile();
+  const i = ent(0, 1), j = ent(0, t.ctx.cols.length - 1);
+  const nom = ligne ? t.ctx.lignes[i] : t.ctx.cols[j];
+  const m = ligne ? t.lt[i] : t.ct[j];
+  const { vrai, n } = choixVf(t.g - m, [m, t.g, t.g - m + 5]);
+  return vf(`Vrai ou faux : $${n}$ ${t.ctx.ind} ne sont pas « ${nom} ».`, vrai, `$${t.g} - ${m} = ${t.g - m}$ : l'effectif total moins les « ${nom} ».`, dessinTabVf(t));
+}
+
 export const donneesCroiseesBank: TutorBankItemV4[] = [
+  gabVfTab("stmg_don_tab_lire_tpl_vf_case", "don_tab_lire", 1, "Croise la ligne et la colonne : la réponse est dans la case commune.", genVfTabLire),
+  gabVfTab("stmg_don_tab_marges_tpl_vf_marge", "don_tab_marges", 1, "Une marge = la somme de toute la ligne (ou de toute la colonne).", genVfTabMarge),
+  gabVfTab("stmg_don_tab_completer_tpl_vf_case", "don_tab_completer", 2, "Total de la ligne moins les autres cases de la ligne.", genVfTabCompleter),
+  gabVfFreq("stmg_don_freq_marginale_tpl_vf_freq", "don_freq_marginale", 1, "Fréquence = total de la colonne ÷ effectif total.", genVfFreqMarginale),
+  gabVfFreq("stmg_don_freq_conditionnelle_tpl_vf_freq", "don_freq_conditionnelle", 2, "« Parmi les … » : on divise par le total de CETTE ligne.", genVfFreqConditionnelle),
+  gabVfFreq("stmg_don_freq_interpreter_tpl_vf_et", "don_freq_interpreter", 2, "« … et … » : la case divisée par l'effectif total.", genVfFreqEt),
+  gabVfFiltre("stmg_don_filtre_et_tpl_vf_et", "don_filtre_et", 1, "ET : les deux à la fois, c'est la case au croisement.", genVfFiltreEt),
+  gabVfFiltre("stmg_don_filtre_ou_tpl_vf_ou", "don_filtre_ou", 2, "OU : total de la ligne + total de la colonne − la case commune.", genVfFiltreOu),
+  gabVfFiltre("stmg_don_filtre_non_tpl_vf_non", "don_filtre_non", 1, "NON : effectif total moins ceux qui ont la modalité.", genVfFiltreNon),
   /* ═══════════════════ don_tab_lire ═══════════════════ */
 
   {
