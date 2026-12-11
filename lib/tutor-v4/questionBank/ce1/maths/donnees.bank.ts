@@ -23,6 +23,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type {
   CanvasFigure,
   DifficultyLevel,
@@ -867,3 +868,44 @@ const nouveaux: TutorBankItemV4[] = [
 
 const GARDES = new Set(["ce1_donnees_lire_tableau_tpl_1", "ce1_donnees_lire_tableau_tpl_2"]);
 export const donneesBank: TutorBankItemV4[] = [...anciens.filter((i) => i.kind !== "template" || GARDES.has(i.id)), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// Des fruits rangés en lignes (pictogramme) ou un diagramme en barres sans
+// valeur écrite. Pièges : lire la barre voisine, une graduation de trop, le
+// total au lieu de l'écart.
+// Correcteurs : correcteurs/donnees.ts (recomptent le pictogramme, relisent les barres).
+// ═══════════════════════════════════════════════════════════════════════════
+const FRUITS_VF = V.A_COMPTER.filter((c) => ["pomme", "orange", "fraise", "banane", "ananas"].includes(c.quoi));
+function troisFruits() {
+  const f = V.shuffleVf(FRUITS_VF).slice(0, 3);
+  const ns = V.shuffleVf([V.ri(2, 4), V.ri(5, 7), V.ri(8, 10)]);
+  return f.map((c, i) => ({ c, n: ns[i] }));
+}
+const barresFruits = (t: { c: V.Chose; n: number }[]) =>
+  ({ kind: "stat_graph", graphType: "barres", title: "Les fruits de la classe", data: t.map((x) => ({ label: x.c.pl, value: x.n })), display: { showValues: false, showLabels: true, showAxis: true, step: 1, axeY: "fruits" } }) as CanvasFigure;
+/** ★1 lire une barre. Pièges : ± 1, la barre voisine. */
+function vfLireBarre() {
+  const t = troisFruits(), x = V.rc(t), vrai = V.pile();
+  const d = vrai ? x.n : V.piege(x.n, [x.n + 1, x.n - 1, ...t.map((y) => y.n)]);
+  return V.vf(`Vrai ou faux : il y a ${d} ${x.c.pl}.`, vrai, `Le haut de la barre des ${x.c.pl} est sur ${x.n}.`, barresFruits(t));
+}
+/** ★1 pictogramme : quels fruits sont les plus nombreux ? */
+function vfPlusNombreux() {
+  const t = troisFruits(), x = V.rc(t), max = Math.max(...t.map((y) => y.n));
+  return V.vf(`Vrai ou faux : les ${x.c.pl} sont les plus ${x.c.f ? "nombreuses" : "nombreux"}.`, x.n === max,
+    t.map((y) => `${y.n} ${y.c.pl}`).join(", ") + ".", V.collections(t.map((y) => ({ quoi: y.c.quoi, n: y.n }))));
+}
+/** ★2 l'écart entre deux barres. Piège : le total. */
+function vfEcart() {
+  const t = troisFruits(), [a, b] = [...t].sort((u, v) => v.n - u.n), e = a.n - b.n, vrai = V.pile();
+  const d = vrai ? e : V.piege(e, [a.n + b.n, e + 1, e - 1, a.n]);
+  return V.vf(`Vrai ou faux : il y a ${d} ${a.c.pl} de plus.`, vrai, `${a.n} ${a.c.pl} et ${b.n} ${b.c.pl} : ${a.n} − ${b.n} = ${e} de plus que les ${b.c.pl}.`, barresFruits(t));
+}
+donneesBank.push(
+  V.gabVf("donnees", "ce1_donnees_lire_graphique", "ce1_donnees_lire_graphique_tpl_vf_barre", 1, "Suis le haut de la barre jusqu'aux nombres.", vfLireBarre),
+  V.gabVf("donnees", "ce1_donnees_interpreter", "ce1_donnees_interpreter_tpl_vf_nombreux", 1, "Compte chaque ligne de fruits.", vfPlusNombreux),
+  V.gabVf("donnees", "ce1_donnees_lire_graphique", "ce1_donnees_lire_graphique_tpl_vf_ecart", 2, "Lis les deux plus grandes barres, puis fais la différence.", vfEcart),
+);
