@@ -30,6 +30,7 @@
 
 import type { DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { atelier, fr, qcm, qcmN } from "../../cm1/maths/trous-outils";
+import { vfSymetrieCm2 } from "./vf-symetrie";
 import {
   LIEUX, MEME, OPPOSE, USUELLES, VERDICT, VERDICT_OBLIQUE,
   aire, boite, bouge, cadre, candidat, candidatOblique, cap, car, defiDebut, dessin, dessinUsuelle, entre,
@@ -958,6 +959,7 @@ const PIEGES = ["rectangle", "losange", "parallelogramme", "equilateral", "cercl
 const USUELLES_SIMPLES = ["carre", "rectangle", "isocele", "trapeze", "equilateral"];
 
 export const symetrieBank: TutorBankItemV4[] = [
+  ...vfSymetrieCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-symetrie.ts)
   /* ── SYMETRIE_AXE (★1-★4) ── */
   fixe({
     id: "cm2_symetrie_axe_fixed_1_definition",
