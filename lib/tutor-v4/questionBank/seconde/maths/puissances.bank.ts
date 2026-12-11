@@ -15,9 +15,10 @@
 //   puiss_puissance_puissance  — Puissance d'une puissance
 //   puiss_exposant_negatif     — Exposant negatif (a^-n = 1/a^n)
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { puissancesRenfort2de } from "./puissances-renfort";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import * as V from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -1525,7 +1526,119 @@ const puissancesAnciens: TutorBankItemV4[] = [
 // sur 20. Les anciens gabarits (une phrase chacun) sont retirés ; les figés
 // (valeurs remarquables, définitions, l'erreur a^{15/2}…) restent. Le gros
 // vient de ./puissances-renfort.ts (générateurs communs 3e → 1re).
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une droite graduée de 10ⁿ en 10ⁿ,
+ * un quadrillage à compter, un carré coupé en deux, puis encore en deux… :
+ * la puissance se LIT sur le dessin. Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-puissances.ts.
+ * ===================================================================== */
+const gabVfPu = V.gabaritVf("seconde", "puissances_2de");
+/** ★1 : le point A, sur une droite de 0 à 10ⁿ⁺¹ (seuls 0 et la fin écrits), a pour abscisse k × 10ⁿ ? Pièges : un exposant de trop ou de moins, une graduation à côté. */
+function genVfPuScientifique() {
+  const n = V.ent(2, 4);
+  const k = V.ent(2, 9);
+  const pas = 10 ** n;
+  const cv = {
+    kind: "number_line",
+    min: 0,
+    max: 10 * pas,
+    step: pas,
+    valeursEcrites: [0, 10 * pas],
+    points: [{ value: k * pas, label: "A", color: "#dc2626" }],
+    display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true },
+    size: { width: 360, height: 90 },
+  } as CanvasFigure;
+  const faux: [number, number][] = [[k, n + 1], [k, n - 1], [k - 1, n], [k === 9 ? 8 : k + 1, n]];
+  const vrai = V.pile();
+  const [kk, e] = vrai ? [k, n] : V.un(faux.filter(([a, b]) => a * 10 ** b !== k * pas));
+  return V.vf(
+    `Vrai ou faux : $A$ a pour abscisse $${kk} \\times 10^{${e}}$.`,
+    vrai,
+    `De $0$ à $10^{${n + 1}}$, il y a $10$ graduations : chacune vaut $10^{${n}}$. $A$ est sur la $${k}$e : son abscisse est $${k} \\times 10^{${n}}$.`,
+    cv,
+  );
+}
+/** Un carré de côté c, quadrillé en petits carreaux (lignes intérieures tracées). */
+function quadrillage(c: number): CanvasFigure {
+  const points = [
+    { id: "O", x: 0, y: 0, cache: true },
+    { id: "P", x: c, y: 0, cache: true },
+    { id: "Q", x: c, y: c, cache: true },
+    { id: "R", x: 0, y: c, cache: true },
+  ];
+  const segments: { a: string; b: string; couleur: string }[] = [];
+  for (let i = 1; i < c; i++) {
+    points.push({ id: `H${i}a`, x: 0, y: i, cache: true }, { id: `H${i}b`, x: c, y: i, cache: true }, { id: `V${i}a`, x: i, y: 0, cache: true }, { id: `V${i}b`, x: i, y: c, cache: true });
+    segments.push({ a: `H${i}a`, b: `H${i}b`, couleur: "#94a3b8" }, { a: `V${i}a`, b: `V${i}b`, couleur: "#94a3b8" });
+  }
+  return { kind: "construction", points, polygones: [{ sommets: ["O", "P", "Q", "R"], fond: "#dbeafe" }], segments, largeur: 260, hauteurMax: 240, description: "Un carré quadrillé" } as CanvasFigure;
+}
+/** ★2 : le carré de côté bᵏ compte b^(2k) carreaux ? Pièges : b^(k + 2), b^(2k ± 1). */
+function genVfPuCarreaux() {
+  const [b, k] = V.un<[number, number]>([[2, 2], [2, 3], [3, 2]]);
+  const c = b ** k;
+  const e0 = 2 * k;
+  const faux = [k + 2, e0 + 1, e0 - 1, k + 1].filter((e) => e !== e0);
+  const vrai = V.pile();
+  const e = vrai ? e0 : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : le carré compte $${b}^{${e}}$ carreaux.`,
+    vrai,
+    `Le côté compte $${c} = ${b}^{${k}}$ carreaux : le carré en compte $(${b}^{${k}})^2 = ${b}^{${e0}} = ${c * c}$.`,
+    quadrillage(c),
+  );
+}
+/** ★2 : un carré coupé en deux, la moitié encore en deux… n fois : la part bleue vaut 2⁻ⁿ ? Pièges : 2⁻⁽ⁿ⁺¹⁾, 2⁻⁽ⁿ⁻¹⁾, 2ⁿ, −2ⁿ. */
+function genVfPuMoities() {
+  const n = V.ent(2, 5);
+  let [x0, x1, y0, y1] = [0, 8, 0, 8];
+  const points = [
+    { id: "O", x: 0, y: 0, cache: true },
+    { id: "P", x: 8, y: 0, cache: true },
+    { id: "Q", x: 8, y: 8, cache: true },
+    { id: "R", x: 0, y: 8, cache: true },
+  ];
+  const segments: { a: string; b: string }[] = [];
+  for (let i = 0; i < n; i++) {
+    if (i % 2 === 0) {
+      const xm = (x0 + x1) / 2;
+      points.push({ id: `C${i}a`, x: xm, y: y0, cache: true }, { id: `C${i}b`, x: xm, y: y1, cache: true });
+      x1 = xm;
+    } else {
+      const ym = (y0 + y1) / 2;
+      points.push({ id: `C${i}a`, x: x0, y: ym, cache: true }, { id: `C${i}b`, x: x1, y: ym, cache: true });
+      y0 = ym;
+    }
+    segments.push({ a: `C${i}a`, b: `C${i}b` });
+  }
+  points.push({ id: "B0", x: x0, y: y0, cache: true }, { id: "B1", x: x1, y: y0, cache: true }, { id: "B2", x: x1, y: y1, cache: true }, { id: "B3", x: x0, y: y1, cache: true });
+  const cv = {
+    kind: "construction",
+    points,
+    polygones: [{ sommets: ["O", "P", "Q", "R"], fond: "#ffffff" }, { sommets: ["B0", "B1", "B2", "B3"], fond: "#93c5fd" }],
+    segments,
+    largeur: 260,
+    hauteurMax: 240,
+    description: "Un carré coupé en deux plusieurs fois",
+  } as CanvasFigure;
+  const faux = [`2^{-${n + 1}}`, `2^{-${n - 1}}`, `2^{${n}}`, `-2^{${n}}`];
+  const vrai = V.pile();
+  const e = vrai ? `2^{-${n}}` : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : la part bleue vaut $${e}$ du carré.`,
+    vrai,
+    `On a coupé $${n}$ fois en deux : la part bleue vaut $\\dfrac{1}{2^{${n}}} = 2^{-${n}}$ du carré.`,
+    cv,
+  );
+}
+
 export const puissancesBank: TutorBankItemV4[] = [
+  gabVfPu("seconde_puiss_tpl_vf_scientifique", "puiss_notation_scientifique", 1, "Dix graduations de 0 à la fin : que vaut une graduation ?", genVfPuScientifique),
+  gabVfPu("seconde_puiss_tpl_vf_carreaux", "puiss_puissance_puissance", 2, "Compte les carreaux d'un côté, écris-le en puissance, puis élève au carré.", genVfPuCarreaux),
+  gabVfPu("seconde_puiss_tpl_vf_moities", "puiss_exposant_negatif", 2, "Compte les coupes en deux : n coupes donnent 1/2ⁿ = 2⁻ⁿ.", genVfPuMoities),
   ...puissancesAnciens.filter((i) => i.kind === "fixed"),
   ...puissancesRenfort2de,
 ];
