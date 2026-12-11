@@ -38,6 +38,7 @@
 
 import type { MasseCanvasData, MasseCanvasObject, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { gabVfCp, vfCp } from "./vrai-faux-cp";
 
 function randomChoice<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
@@ -186,7 +187,32 @@ const PETITS_LOURDS = [
   { un: "un petit boulon en fer", le: "le boulon", label: "boulon", icon: "🔩" },
 ] as const;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une balance qui penche, aucune
+// masse écrite, une phrase de 5 à 7 mots. Piège : le plateau du HAUT cru le
+// plus lourd ; « plus léger » au lieu de « plus lourd ».
+// Correcteurs : correcteurs/masse.ts (relisent la balance).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 comparer à la balance : « la pomme est plus lourde » (ou « plus légère »). */
+function genVfBalance() {
+  const [a, b] = paire(1);
+  const ga = GRAMMES[a.palier], gb = GRAMMES[b.palier];
+  const x = Math.random() < 0.5 ? a : b;
+  const gx = x === a ? ga : gb, gy = x === a ? gb : ga;
+  const lourd = Math.random() < 0.5;
+  const f = x.un.startsWith("une ");
+  const mot = lourd ? (f ? "lourde" : "lourd") : f ? "légère" : "léger";
+  const vrai = lourd ? gx > gy : gx < gy;
+  const lePlus = ga > gb ? a : b;
+  return vfCp(`${x.le} est plus ${mot}.`, vrai,
+    `Le plateau le plus lourd descend. Ici, c'est ${lePlus.le} qui descend : c'est l'objet le plus lourd.`,
+    balance(carte(a), carte(b), ga, gb));
+}
+
 export const masseBank: TutorBankItemV4[] = [
+  gabVfCp("cp_masse_comparer_tpl_vf_balance", "masse_contenance", "cp_masse_comparer", 1, "Le côté qui descend est le plus lourd.", genVfBalance),
   /* =========================================================
      CP_MASSE_LEXIQUE — lourd et léger
   ========================================================= */

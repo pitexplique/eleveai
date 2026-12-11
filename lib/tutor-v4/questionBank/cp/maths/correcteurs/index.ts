@@ -8,6 +8,7 @@ import { CORRECTEURS as additionSoustraction } from "./addition-soustraction";
 import { CORRECTEURS as probleme } from "./probleme";
 import { CORRECTEURS as monnaie } from "./monnaie";
 import { CORRECTEURS as duree } from "./duree";
+import { CORRECTEURS as masse } from "./masse";
 
 export const CORRECTEURS_CP: CorrecteursMaths = {
   ...nombresEntiers,
@@ -16,4 +17,5 @@ export const CORRECTEURS_CP: CorrecteursMaths = {
   ...probleme,
   ...monnaie,
   ...duree,
+  ...masse,
 };
