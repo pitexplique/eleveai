@@ -14,7 +14,9 @@
 //   logique_negation_contre_exemple— Negation, contre-exemple
 //   logique_implication_reciproque — Implication, equivalence, reciproque
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { planEnsembles } from "@/lib/canvas/ensembles";
+import * as V from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copie = [...arr];
@@ -80,7 +82,119 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Deux ensembles dessinés (A, B), ou
+ * deux intervalles sur la droite graduée : ∈, ⊂, ∩, ∪ se LISENT sur le dessin.
+ * Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-logique-ensembles.ts.
+ * ===================================================================== */
+const gabVfLe = V.gabaritVf("seconde", "logique_ensembles");
+/** Deux ensembles A et B, 7 ou 8 nombres : au moins deux dans A seul, B seul, A ∩ B ; un ou deux dehors. */
+function ensemblesVf() {
+  for (;;) {
+    const nombres = new Set<number>();
+    const k = V.ent(7, 8);
+    while (nombres.size < k) nombres.add(V.ent(1, 30));
+    const ns = [...nombres];
+    const zones: number[][] = [[0], [0], [1], [1], [0, 1], [0, 1], []];
+    while (zones.length < k) zones.push(V.un([[0], [1], [0, 1], []]));
+    const melange = zones.sort(() => Math.random() - 0.5);
+    const elements = ns.map((n, i) => ({ nom: String(n), dans: melange[i] }));
+    const fig = { ensembles: ["A", "B"], elements };
+    if (!planEnsembles(fig).elements.every((e) => e.place)) continue;
+    const dans = (i: number) => elements.filter((e) => e.dans.includes(i)).map((e) => Number(e.nom));
+    return { elements, A: dans(0), B: dans(1), cv: { kind: "ensembles", ...fig, description: "Deux ensembles A et B" } as CanvasFigure };
+  }
+}
+const ensL = (t: number[]) => `\\{${[...t].sort((a, b) => a - b).join("\\,;")}\\}`;
+/** ★1 : n ∈ A, n ∉ B ? Pièges : un nombre de l'autre ensemble, un nombre du dehors. */
+function genVfLeAppartient() {
+  const e = ensemblesVf();
+  const el = V.un(e.elements);
+  const n = Number(el.nom);
+  const nom = V.un(["A", "B"]);
+  const pas = V.pile();
+  const dedans = (nom === "A" ? e.A : e.B).includes(n);
+  const vrai = pas ? !dedans : dedans;
+  return V.vf(
+    `Vrai ou faux : $${n} ${pas ? "\\notin" : "\\in"} ${nom}$.`,
+    vrai,
+    `$${n}$ est ${dedans ? "à l'intérieur" : "en dehors"} du cercle $${nom}$ : $${n} ${dedans ? "\\in" : "\\notin"} ${nom}$.`,
+    e.cv,
+  );
+}
+/** ★1 : A ∩ B = {…} ? Pièges : la réunion, A tout entier, un élément de trop ou en moins. */
+function genVfLeInter() {
+  const e = ensemblesVf();
+  const inter = e.A.filter((n) => e.B.includes(n));
+  const union = [...new Set([...e.A, ...e.B])];
+  const aSeul = e.A.filter((n) => !e.B.includes(n));
+  const faux = [union, e.A, e.B, [...inter, aSeul[0]], inter.slice(1)];
+  const vrai = V.pile();
+  const dit = vrai ? inter : V.un(faux);
+  return V.vf(`Vrai ou faux : $A \\cap B = ${ensL(dit)}$.`, vrai, `$A \\cap B$ : les nombres dans les deux cercles à la fois, $${ensL(inter)}$.`, e.cv);
+}
+/** ★2 : {a ; b} ⊂ A ? Piège : un des deux nombres hors de A (dans B seul ou dehors). */
+function genVfLeInclus() {
+  const e = ensemblesVf();
+  const nom = V.un(["A", "B"]);
+  const X = nom === "A" ? e.A : e.B;
+  const hors = e.elements.map((x) => Number(x.nom)).filter((n) => !X.includes(n));
+  const vrai = V.pile();
+  const [p, q] = [...X].sort(() => Math.random() - 0.5);
+  const paire = vrai ? [p, q] : [p, V.un(hors)];
+  const manque = paire.filter((n) => !X.includes(n));
+  return V.vf(
+    `Vrai ou faux : $${ensL(paire)} \\subset ${nom}$.`,
+    vrai,
+    vrai ? `$${paire[0]}$ et $${paire[1]}$ sont tous deux dans le cercle $${nom}$.` : `$${manque[0]}$ n'est pas dans le cercle $${nom}$ : l'inclusion est fausse.`,
+    e.cv,
+  );
+}
+type IvLe = { de: number; a: number; deInclus: boolean; aInclus: boolean };
+const ecritIvLe = (iv: IvLe) => `${iv.deInclus ? "[" : "]"}${iv.de}\\,;${iv.a}${iv.aInclus ? "]" : "["}`;
+/** ★2 : deux intervalles I (bleu) et J (orange) qui se chevauchent : I ∩ J ou I ∪ J ? Pièges : l'un pour l'autre, un crochet retourné, une borne. */
+function genVfLeIntervalles() {
+  const a = V.ent(-6, 0);
+  const c = a + V.ent(1, 3);
+  const b = c + V.ent(1, 3);
+  const d = b + V.ent(1, 3);
+  const I: IvLe = { de: a, a: b, deInclus: V.pile(), aInclus: V.pile() };
+  const J: IvLe = { de: c, a: d, deInclus: V.pile(), aInclus: V.pile() };
+  const inter: IvLe = { de: c, a: b, deInclus: J.deInclus, aInclus: I.aInclus };
+  const union: IvLe = { de: a, a: d, deInclus: I.deInclus, aInclus: J.aInclus };
+  const cv = {
+    kind: "number_line",
+    min: a - 1,
+    max: d + 1,
+    step: 1,
+    intervalles: [{ ...I, color: "#2563eb", label: "I" }, { ...J, color: "#b45309", label: "J" }],
+    display: { showTicks: true, showValues: true, showZero: true },
+    size: { width: 360, height: 110 },
+  } as CanvasFigure;
+  const op = V.pile() ? "cap" : "cup";
+  const juste = op === "cap" ? inter : union;
+  const autre = op === "cap" ? union : inter;
+  const faux = [autre, { ...juste, deInclus: !juste.deInclus }, { ...juste, aInclus: !juste.aInclus }, op === "cap" ? { ...juste, de: a, deInclus: I.deInclus } : { ...juste, a: b, aInclus: I.aInclus }];
+  const vrai = V.pile();
+  const dit = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : $I \\${op} J = ${ecritIvLe(dit)}$.`,
+    vrai,
+    op === "cap"
+      ? `$I \\cap J$ : la partie commune aux deux bandes, de $${c}$ (crochet de $J$) à $${b}$ (crochet de $I$) : $${ecritIvLe(inter)}$.`
+      : `$I \\cup J$ : tout ce qui est coloré, de $${a}$ (crochet de $I$) à $${d}$ (crochet de $J$) : $${ecritIvLe(union)}$.`,
+    cv,
+  );
+}
+
 export const logiqueEnsemblesBank: TutorBankItemV4[] = [
+  gabVfLe("seconde_log_tpl_vf_appartient", "logique_appartenance_inclusion", 1, "Le nombre est-il à l'intérieur du cercle ?", genVfLeAppartient),
+  gabVfLe("seconde_log_tpl_vf_inter", "logique_union_intersection", 1, "A ∩ B : les nombres dans les deux cercles à la fois.", genVfLeInter),
+  gabVfLe("seconde_log_tpl_vf_inclus", "logique_appartenance_inclusion", 2, "Inclus : CHAQUE nombre de l'ensemble est dans le cercle.", genVfLeInclus),
+  gabVfLe("seconde_log_tpl_vf_intervalles", "logique_union_intersection", 2, "∩ : la partie commune aux deux bandes ; ∪ : tout ce qui est coloré.", genVfLeIntervalles),
   /* ===================== LOGIQUE_APPARTENANCE_INCLUSION ===================== */
 
   {
