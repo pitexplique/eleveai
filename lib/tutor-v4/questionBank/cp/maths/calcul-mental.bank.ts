@@ -54,6 +54,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, collections, entre, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -329,7 +330,45 @@ function gabarit(
   return { kind: "template", id, ...COMMUN, microId, difficulty, hint, tags: ["cp", "calcul_mental", ...tags, "template"], generate };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des objets ou des jetons, une
+// phrase de 5 ou 6 mots, le résultat jamais écrit. Pièges : le double pris pour
+// « + 2 », le nombre de jetons au lieu de ce qui manque, la moitié prise pour le
+// tout. Correcteurs : correcteurs/calcul-mental.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 doubles : deux collections pareilles de k ; « le double de k fait 2k ». */
+function genVfDouble() {
+  const o = objetCp();
+  const k = entre(2, 7);
+  const vrai = pileOuFace();
+  const dit = vrai ? 2 * k : autreQue(2 * k, [k + 2, 2 * k + 1, 2 * k - 1, k + 1]);
+  return vfCp(`le double de ${k} fait ${dit}.`, vrai, `${k} ${o.mots} et encore ${k} ${o.mots} : ${k} + ${k} = ${2 * k}.`,
+    collections([{ quoi: o.quoi, nombre: k }, { quoi: o.quoi, nombre: k }]));
+}
+/** ★1 compléments à 10 : un cadre de dix ; « il en manque 3 pour 10 ». Piège : le nombre de jetons. */
+function genVfComplement() {
+  const n = entre(3, 9);
+  const vrai = pileOuFace();
+  const dit = vrai ? 10 - n : autreQue(10 - n, [n, 11 - n, 9 - n]);
+  return vfCp(`il en manque ${dit} pour 10.`, vrai, `Il y a ${n} jetons. On compte les cases vides : ${10 - n}. ${n} + ${10 - n} = 10.`,
+    { kind: "base_dix", variante: "cadres", nombre: n, cadres: 1 });
+}
+/** ★2 moitié : une collection paire ; « la moitié, c'est k pommes ». Pièges : le tout, k ± 1. */
+function genVfMoitie() {
+  const o = objetCp();
+  const k = entre(2, 7);
+  const vrai = pileOuFace();
+  const dit = vrai ? k : autreQue(k, [2 * k, k + 1, k - 1]);
+  return vfCp(`la moitié, c'est ${dit} ${o.mots}.`, vrai, `${2 * k} ${o.mots} en deux parts égales : ${k} et ${k}. La moitié, c'est ${k}.`,
+    collections([{ quoi: o.quoi, nombre: 2 * k }]));
+}
+
 export const calculMentalBank: TutorBankItemV4[] = [
+  gabVfCp("cp_calcul_doubles_tpl_vf_double", "calcul_mental", "cp_calcul_doubles", 1, "Le double : le même nombre, deux fois.", genVfDouble),
+  gabVfCp("cp_calcul_complements_10_tpl_vf_manque", "calcul_mental", "cp_calcul_complements_10", 1, "Compte les cases vides.", genVfComplement),
+  gabVfCp("cp_calcul_moitie_tpl_vf_moitie", "calcul_mental", "cp_calcul_moitie", 2, "Fais deux parts égales.", genVfMoitie),
   /* =========================================================
      CP_CALCUL_TABLES_ADDITION — dans les deux sens
      Le BO insiste sur « les deux sens » : A + B = C, mais aussi
