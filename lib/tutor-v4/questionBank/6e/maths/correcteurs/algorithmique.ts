@@ -368,7 +368,39 @@ function figure(prog: L[]) {
 
 /* ---------- Les correcteurs, un par gabarit ---------- */
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LES BLOCS : on relit les blocs Scratch du
+// canvas, on les exécute, et on décide nous-mêmes si la phrase est vraie.
+function corrVfAlgo(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  if (programmes(t).length) p.push("le programme est recopié dans le texte");
+  const ps = programmesDuCanvas(q);
+  if (ps.length !== 1) return [...p, `un programme attendu dans les blocs, lu ${ps.length}`];
+  if (ps[0].lignes.some((l) => /illisible/.test(l))) return [...p, "bloc illisible"];
+  const e = executer(ps[0].prog);
+  let vrai: boolean;
+  const md = t.match(/(?:avance de|fait) (\d+) pas/);
+  const ma = t.match(/tourne de (\d+)°/);
+  const mf = t.match(/trace (un [a-zé ]+?)\./);
+  if (md) vrai = Number(md[1]) === e.dist;
+  else if (ma) vrai = Number(ma[1]) === e.angle;
+  else if (mf) {
+    const f = figure(ps[0].prog);
+    if (["rien", "ouverte", "repassée", "croisée", "autre"].includes(f.nom)) return [...p, `figure tracée : ${f.nom}`];
+    vrai = f.nom === mf[1];
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  algo_sequence_tpl_vf_distance: corrVfAlgo,
+  algo_repetition_tpl_vf_repeter: corrVfAlgo,
+  algo_deplacement_tpl_vf_virages: corrVfAlgo,
+  algo_figure_tpl_vf_figure: corrVfAlgo,
+
   /* ===== algo_sequence ===== */
   "6e_algo_sequence_tpl_1_compter_instructions": (q) => {
     const { prog } = programme(q);

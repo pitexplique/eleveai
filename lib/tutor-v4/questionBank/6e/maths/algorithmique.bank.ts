@@ -619,7 +619,76 @@ function questionRang(lignes: string[], court: false | "bloc" | "étape" = false
   };
 }
 
+/* =========================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LES BLOCS (comme symétrie, fractions,
+   décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+   manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+   élèves faibles ». Le programme est dans les blocs Scratch, la phrase fait 6 à
+   9 mots. Pièges : le bloc « répéter » oublié (on compte le corps une fois),
+   un bloc oublié dans la somme, les virages comptés une seule fois, le mauvais
+   polygone. Correcteurs : correcteurs/algorithmique.ts (corrVfAlgo, exécute les blocs).
+========================= */
+function vfAlgo(text: string, vrai: boolean, obs: string, canvas: ScratchCanvasData) {
+  return {
+    text, format: "qcm" as const, choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact" as const,
+    explanation: ae("un programme exécute ses blocs dans l’ordre, de haut en bas.", "on suit les blocs un par un, en refaisant chaque bloc « répéter » le bon nombre de fois.", obs, `la phrase est ${vrai ? "vraie" : "fausse"}.`),
+    canvas,
+  };
+}
+const autreQueAlgo = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && x !== juste); return f[randomInt(0, f.length - 1)]; };
+/** ★1 algo_sequence : 2 ou 3 blocs « avancer » (et un virage) ; la distance en tout. */
+function genVfAlgoSequence() {
+  const ns = Array.from({ length: randomInt(2, 3) }, () => randomChoice([10, 20, 30, 40, 50]));
+  const prog: Ins[] = [];
+  ns.forEach((n, i) => { prog.push({ t: "av", n }); if (i < ns.length - 1 && Math.random() < 0.5) prog.push({ t: "tg", a: 90, sens: randomChoice(["d", "g"] as const) }); });
+  const tot = ns.reduce((a, b) => a + b, 0);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? tot : autreQueAlgo(tot, [tot - ns[ns.length - 1], tot + 10, tot - 10, Math.max(...ns)]);
+  return vfAlgo(randomChoice([`Vrai ou faux : le lutin avance de ${dit} pas en tout.`, `Vrai ou faux : en tout, le lutin fait ${dit} pas.`]), vrai,
+    `on additionne les blocs « avancer » : ${ns.join(" + ")} = ${tot} pas (les virages n’avancent pas).`, canvasDe(prog, "pas", "Le programme")!);
+}
+/** ★1 algo_repetition : répéter k fois « avancer de n » ; piège = n (le répéter oublié). */
+function genVfAlgoRepeter() {
+  const k = randomInt(2, 5), n = randomChoice([10, 20, 25, 30, 50]);
+  const avecVirage = Math.random() < 0.5;
+  const prog: Ins[] = [{ t: "rep", k, corps: avecVirage ? [{ t: "av", n }, { t: "tg", a: 90 }] : [{ t: "av", n }] }];
+  const tot = k * n;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? tot : autreQueAlgo(tot, [n, n + k, tot + n, tot - n]);
+  return vfAlgo(randomChoice([`Vrai ou faux : le lutin avance de ${dit} pas en tout.`, `Vrai ou faux : en tout, le lutin fait ${dit} pas.`]), vrai,
+    `le bloc est répété ${k} fois : ${k} × ${n} = ${tot} pas.`, canvasDe(prog, "pas", "Le programme")!);
+}
+/** ★1 algo_deplacement : des virages de 90° à droite ; de combien le lutin tourne-t-il en tout ? */
+function genVfAlgoVirages() {
+  const nb = randomInt(1, 3);
+  const repete = nb >= 2 && Math.random() < 0.5;
+  const prog: Ins[] = repete
+    ? [{ t: "rep", k: nb, corps: [{ t: "av", n: randomChoice([20, 30, 40]) }, { t: "tg", a: 90 }] }]
+    : Array.from({ length: nb }, (): Ins[] => [{ t: "av", n: randomChoice([20, 30, 40]) }, { t: "tg", a: 90 }]).flat();
+  const tot = 90 * nb;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? tot : autreQueAlgo(tot, [90, tot + 90, tot - 90, 360].filter((x) => x <= 360));
+  return vfAlgo(randomChoice([`Vrai ou faux : le lutin tourne de ${dit}° en tout.`, `Vrai ou faux : en tout, le lutin tourne de ${dit}°.`]), vrai,
+    `${nb} virage${nb > 1 ? "s" : ""} de 90° : ${nb} × 90 = ${tot}°.`, canvasDe(prog, "pas", "Le programme")!);
+}
+/** ★2 algo_figure : stylo posé, répéter k fois ; quelle figure ? */
+function genVfAlgoFigure() {
+  const f = programmeFigure("pas", ["un carré", "un triangle équilatéral", "un rectangle", "un hexagone"]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? f.nom : randomChoice(["un carré", "un rectangle", "un triangle équilatéral", "un pentagone", "un hexagone"].filter((x) => x !== f.nom));
+  return vfAlgo(`Vrai ou faux : ce programme trace ${dit}.`, vrai,
+    f.nom === "un rectangle" ? `deux longueurs différentes, quatre virages de 90° : un rectangle.` : `${f.cotes} côtés égaux, ${f.cotes} virages pareils : ${f.nom}.`, canvasDe(f.prog, "pas", "Le programme")!);
+}
+function gabVfAlgo(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "algo_programmation", microId, difficulty, theme: "neutral", hint, tags: ["algo_programmation", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const algorithmiqueBank: TutorBankItemV4[] = [
+  gabVfAlgo("algo_sequence_tpl_vf_distance", "algo_sequence", 1, "Additionne tous les blocs « avancer ».", genVfAlgoSequence),
+  gabVfAlgo("algo_repetition_tpl_vf_repeter", "algo_repetition", 1, "Ce qui est dans « répéter » se fait plusieurs fois.", genVfAlgoRepeter),
+  gabVfAlgo("algo_deplacement_tpl_vf_virages", "algo_deplacement", 1, "Compte chaque virage, même ceux qui sont répétés.", genVfAlgoVirages),
+  gabVfAlgo("algo_figure_tpl_vf_figure", "algo_figure", 2, "Compte les côtés tracés et regarde s’ils sont égaux.", genVfAlgoFigure),
+
   /* =========================
      ALGO_SEQUENCE
   ========================= */
