@@ -943,7 +943,129 @@ const corrDistFigure: CorrecteurMaths = (q) => {
   return [...problemes, ...uneSeule(q, (x) => x === nature, `la nature (${nature})`)];
 };
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On relit le dessin (noms dans l'ordre du tour, codages des côtés, des angles,
+// des diagonales) et on juge la phrase nous-mêmes.
+function vfQuadBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  if (!q.canvas) p.push("il faut un dessin");
+  return p;
+}
+const vfQuad = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+/** Le tour des sommets d'un canvas quadrilatère : ses noms affichés, A → D. */
+const tourAffiche = (cv: any): string[] => SOMMETS.map((k) => cv.labels?.[k] ?? k);
+const corrVfQuadSegment: CorrecteurMaths = (q) => {
+  const p = vfQuadBase(q);
+  const cv = figureDe(q);
+  if (!cv) return [...p, "il faut un quadrilatère"];
+  const c = tourAffiche(cv);
+  const sg = segs(q.text);
+  if (sg.length !== 1 || !sg[0].split("").every((l) => c.includes(l))) return [...p, `segment non lu : ${q.text}`];
+  if (/diagonale\./.test(q.text)) return [...p, ...vfQuad(q, estDiagonale(c, sg[0]), c.join(""))];
+  if (/un côté\./.test(q.text)) return [...p, ...vfQuad(q, estCote(c, sg[0]), c.join(""))];
+  return [...p, NON_RECONNUE(q.text)[0]];
+};
+const corrVfQuadNom: CorrecteurMaths = (q) => {
+  const p = vfQuadBase(q);
+  const cv = figureDe(q);
+  if (!cv) return [...p, "il faut un quadrilatère"];
+  const c = tourAffiche(cv);
+  const n = [...q.text.matchAll(/(?<![A-Za-zÀ-ÿ])([A-Z]{4})(?![A-Za-zÀ-ÿ])/g)].map((m) => m[1]);
+  if (n.length !== 1 || !estPermutation(n[0], c)) return [...p, `nom non lu : ${q.text}`];
+  return [...p, ...vfQuad(q, estNomJuste(n[0], c), `tour ${c.join("")}`)];
+};
+const corrVfQuadCodages: CorrecteurMaths = (q) => {
+  const p = vfQuadBase(q);
+  const cv = figureDe(q);
+  if (!cv) return [...p, "il faut un quadrilatère"];
+  const { nature, problemes } = lireCodages(cv);
+  p.push(...problemes);
+  // Sans codage, le dessin ne doit pas tromper : angles loin de 90°, côtés franchement inégaux.
+  if (nature === "aucune" || nature === "losange") {
+    const P = cv.points;
+    for (let i = 0; i < 4; i++) {
+      const a = P[SOMMETS[(i + 3) % 4]], o = P[SOMMETS[i]], b = P[SOMMETS[(i + 1) % 4]];
+      const cos = ((a.x - o.x) * (b.x - o.x) + (a.y - o.y) * (b.y - o.y)) / Math.hypot(a.x - o.x, a.y - o.y) / Math.hypot(b.x - o.x, b.y - o.y);
+      if (nature === "losange" && Math.abs(cos) < 0.17) p.push(`angle non codé presque droit en ${SOMMETS[i]}`);
+    }
+  }
+  if (/a 4 angles droits\./.test(q.text)) return [...p, ...vfQuad(q, nature === "carré" || nature === "rectangle", nature)];
+  if (/a 4 côtés égaux\./.test(q.text)) return [...p, ...vfQuad(q, nature === "carré" || nature === "losange", nature)];
+  return [...p, NON_RECONNUE(q.text)[0]];
+};
+/** Lecture d'une figure `construction` des propriétés : sommets (les 4 premiers points), codages, diagonales coupées en « _i ». */
+function lireFigProps(q: Q) {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "construction") return null;
+  const pts: Record<string, { x: number; y: number }> = Object.fromEntries(cv.points.map((x: any) => [x.id, x]));
+  const s: string[] = cv.points.slice(0, 4).map((x: any) => x.id);
+  const segsC: any[] = cv.segments ?? [];
+  const L = (a: string, b: string) => Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y);
+  const p: string[] = [];
+  const codeCote = (i: number) => segsC.find((g) => (g.a === s[i] && g.b === s[(i + 1) % 4]) || (g.b === s[i] && g.a === s[(i + 1) % 4]))?.code;
+  const cc = [0, 1, 2, 3].map(codeCote);
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (cc[i] && cc[i] === cc[j] && Math.abs(L(s[i], s[(i + 1) % 4]) - L(s[j], s[(j + 1) % 4])) > 0.05) p.push("côtés codés égaux mais dessinés inégaux");
+  const angles: any[] = cv.angles ?? [];
+  const droits = s.filter((x) => angles.some((a) => a.sommet === x && a.droit));
+  for (const x of droits) {
+    const i = s.indexOf(x);
+    const a = pts[s[(i + 3) % 4]], o = pts[x], b = pts[s[(i + 1) % 4]];
+    if (Math.abs((a.x - o.x) * (b.x - o.x) + (a.y - o.y) * (b.y - o.y)) > 0.05) p.push(`angle codé droit en ${x} mais pas droit`);
+  }
+  const quatreEgaux = cc.every((k) => k && k === cc[0]);
+  const voisinsEgaux = [0, 1, 2, 3].some((i) => cc[i] && cc[i] === cc[(i + 1) % 4]);
+  const natCotes = droits.length >= 3 && (quatreEgaux || voisinsEgaux) ? "carré" : droits.length >= 3 ? "rectangle" : quatreEgaux && droits.length >= 1 ? "carré" : quatreEgaux ? "losange" : "aucune";
+  // Diagonales
+  const demi = (x: string) => segsC.find((g) => (g.a === x && g.b === "_i") || (g.b === x && g.a === "_i"));
+  const aDiag = !!pts._i && s.every((x) => demi(x));
+  const dc = s.map((x) => demi(x)?.code);
+  const milieu = aDiag && !!dc[0] && dc[0] === dc[2] && !!dc[1] && dc[1] === dc[3];
+  const egales = milieu && dc[0] === dc[1];
+  const perp = aDiag && angles.some((a) => a.sommet === "_i" && a.droit);
+  if (aDiag) {
+    for (const [i, j] of [[0, 2], [1, 3], [0, 1]]) if (dc[i] && dc[i] === dc[j] && Math.abs(L(s[i], "_i") - L(s[j], "_i")) > 0.05) p.push("demi-diagonales codées égales mais dessinées inégales");
+    const u = { x: pts[s[0]].x - pts._i.x, y: pts[s[0]].y - pts._i.y }, v = { x: pts[s[1]].x - pts._i.x, y: pts[s[1]].y - pts._i.y };
+    const cos = Math.abs(u.x * v.x + u.y * v.y) / Math.hypot(u.x, u.y) / Math.hypot(v.x, v.y);
+    if (perp && cos > 0.02) p.push("diagonales codées perpendiculaires mais pas perpendiculaires");
+    if (!perp && cos < 0.26) p.push("diagonales presque perpendiculaires sans codage");
+    if (!egales && Math.abs(L(s[0], s[2]) - L(s[1], s[3])) < 0.1 * Math.max(L(s[0], s[2]), L(s[1], s[3]))) p.push("diagonales presque égales sans codage");
+  }
+  const natDiag = milieu && egales && perp ? "carré" : milieu && egales ? "rectangle" : milieu && perp ? "losange" : "aucune";
+  if (cv.points.some((x: any) => x.nom)) p.push("le dessin nomme des sommets que le texte ne donne pas");
+  return { p, natCotes, natDiag, aDiag, egales, perp };
+}
+const estUn = (nat: string, dit: string) => nat === dit || (nat === "carré" && (dit === "rectangle" || dit === "losange"));
+const corrVfQuadDiagonales: CorrecteurMaths = (q) => {
+  const p = vfQuadBase(q);
+  const f = lireFigProps(q);
+  if (!f || !f.aDiag) return [...p, "il faut les diagonales codées"];
+  p.push(...f.p);
+  if (/ont la même longueur\./.test(q.text)) return [...p, ...vfQuad(q, f.egales, "codages des diagonales")];
+  if (/sont perpendiculaires\./.test(q.text)) return [...p, ...vfQuad(q, f.perp, "angle au croisement")];
+  return [...p, NON_RECONNUE(q.text)[0]];
+};
+const corrVfQuadNature = (parDiag: boolean): CorrecteurMaths => (q) => {
+  const p = vfQuadBase(q);
+  const f = lireFigProps(q);
+  if (!f || f.aDiag !== parDiag) return [...p, parDiag ? "il faut les diagonales codées" : "il faut les côtés codés, sans diagonales"];
+  p.push(...f.p);
+  const nat = parDiag ? f.natDiag : f.natCotes;
+  if (nat === "aucune") return [...p, "le codage ne donne aucune nature"];
+  const dit = q.text.match(/est un (carré|rectangle|losange)\./)?.[1];
+  if (!dit) return [...p, NON_RECONNUE(q.text)[0]];
+  return [...p, ...vfQuad(q, estUn(nat, dit), nat)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = {
+  quadrilatere_nommer_vocabulaire_tpl_vf_segment: corrVfQuadSegment,
+  quadrilatere_nommer_vocabulaire_tpl_vf_nom: corrVfQuadNom,
+  quadrilatere_distinguer_tpl_vf_codages: corrVfQuadCodages,
+  quadrilatere_lire_propriete_tpl_vf_diagonales: corrVfQuadDiagonales,
+  quadrilatere_lien_propriete_tpl_vf_diagonales: corrVfQuadNature(true),
+  quadrilatere_conclusion_tpl_vf_codages: corrVfQuadNature(false),
   quadrilatere_identifier_nature_tpl_n1_lire: corrIdLire,
   quadrilatere_identifier_nature_tpl_n1_ouinon: corrIdOuiNon,
   quadrilatere_identifier_nature_tpl_n1_compter: corrIdCompter,

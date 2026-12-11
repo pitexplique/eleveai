@@ -1756,7 +1756,119 @@ function gq(id: string, notionId: string, microId: string, difficulty: number, h
   return { kind: "template", id, niveau: "6e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags, generate } as TutorBankItemV4;
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e ; genIdOuiNon le faisait déjà pour
+// la nature). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase
+// de 6 à 9 mots, la réponse se LIT sur le dessin (noms, codages des côtés, des
+// angles, des diagonales). Pièges : deux sommets voisins pris pour une diagonale,
+// le nom qui saute un sommet, le rectangle pris pour un losange, l'inclusion
+// (un carré EST un rectangle et un losange).
+// Correcteurs : correcteurs/quadrilateres.ts (corrVfQuad…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfQ(text: string, vrai: boolean, explication: string, canvas: FigQ): QG {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★1 : [XY] est-il un côté ou une diagonale ? */
+function genVfQuadSegment(): QG {
+  const s = sommetsQuadrilatere();
+  const k = randomInt(0, 3);
+  const diag = Math.random() < 0.5;
+  const [X, Y] = [s[k], s[(k + (diag ? 2 : 1)) % 4]];
+  const dit = pick(["diagonale", "côté"] as const);
+  const vrai = (dit === "diagonale") === diag;
+  return vfQ(
+    dit === "diagonale" ? `Vrai ou faux : ${seg(X, Y)} est une diagonale.` : `Vrai ou faux : ${seg(X, Y)} est un côté.`,
+    vrai,
+    diag ? `${X} et ${Y} sont opposés : ${seg(X, Y)} relie deux sommets qui ne se suivent pas, c’est une diagonale.` : `${X} et ${Y} se suivent dans le tour : ${seg(X, Y)} est un côté.`,
+    dessinQuad(pick(["rectangle", "losange", "quelconque"] as const), s, Math.random() < 0.4),
+  );
+}
+/** ★2 : le nom fait-il le tour, ou saute-t-il un sommet ? */
+function genVfQuadNom(): QG {
+  const s = sommetsQuadrilatere();
+  const vrai = Math.random() < 0.5;
+  const nom = pick(vrai ? nomsJustes(s).filter((n) => n !== s.join("")) : nomsFaux(s));
+  return vfQ(
+    pick([`Vrai ou faux : ce quadrilatère s’appelle ${nom}.`, `Vrai ou faux : on peut le nommer ${nom}.`]),
+    vrai,
+    `On lit les sommets dans l’ordre du tour, en partant de n’importe lequel : ${s.join("")}, ${tour(s, 1, -1).join("")}…${vrai ? "" : ` Dans ${nom}, deux sommets opposés se suivent.`}`,
+    dessinQuad(pick(["carré", "rectangle", "losange", "quelconque"] as const), s, Math.random() < 0.4),
+  );
+}
+/** ★1 : 4 angles droits ? 4 côtés égaux ? lus sur les codages. */
+function genVfQuadCodages(): QG {
+  const nature = pick(["carré", "rectangle", "losange", "quelconque"] as const);
+  const dit = pick(["4 angles droits", "4 côtés égaux"] as const);
+  const vrai = dit === "4 angles droits" ? nature === "carré" || nature === "rectangle" : nature === "carré" || nature === "losange";
+  return vfQ(
+    pick([`Vrai ou faux : cette figure a ${dit}.`, `Vrai ou faux : ce quadrilatère a ${dit}.`]),
+    vrai,
+    `${PREUVE[nature]} Petit carré : angle droit. Même petit trait : côtés égaux.`,
+    figureCodee(nature, sommetsQuadrilatere(), Math.random() < 0.4),
+  );
+}
+const DIAG_DE: Record<Nat, Prop[]> = { rectangle: ["DEM"], losange: ["DPM"], carré: ["DEPM"] };
+/** ★1 : les diagonales codées : même longueur ? perpendiculaires ? */
+function genVfQuadDiagonales(): QG {
+  const dit = pick(["ont la même longueur", "sont perpendiculaires"] as const);
+  const vrai = Math.random() < 0.5;
+  const nat: Nat = dit === "ont la même longueur" ? (vrai ? pick(["rectangle", "carré"] as const) : "losange") : vrai ? pick(["losange", "carré"] as const) : "rectangle";
+  return vfQ(
+    `Vrai ou faux : les diagonales ${dit}.`,
+    vrai,
+    dit === "ont la même longueur" ? `${vrai ? "Les quatre moitiés portent le même codage" : "Les deux diagonales n’ont pas le même codage"} : elles ${vrai ? "ont" : "n’ont pas"} la même longueur.` : `${vrai ? "Un petit carré au croisement" : "Pas de petit carré au croisement"} : elles ${vrai ? "sont" : "ne sont pas"} perpendiculaires.`,
+    figProps(nat, sommetsQuadrilatere(), DIAG_DE[nat], { noms: false }),
+  );
+}
+/** ★2 : la nature, déduite des diagonales codées (un carré est aussi rectangle et losange). */
+function genVfQuadLienDiag(): QG {
+  const dit = pick(["rectangle", "losange", "carré"] as const);
+  const vrai = Math.random() < 0.5;
+  // Un carré EST un rectangle et un losange : il rend vraies les trois phrases.
+  const nat: Nat = vrai ? (dit === "carré" ? "carré" : pick([dit, "carré"])) : dit === "carré" ? pick(["rectangle", "losange"] as const) : dit === "rectangle" ? "losange" : "rectangle";
+  const pourquoi: Record<Nat, string> = {
+    rectangle: "Diagonales de même longueur qui se coupent en leur milieu : c’est un rectangle.",
+    losange: "Diagonales perpendiculaires qui se coupent en leur milieu : c’est un losange.",
+    carré: "Diagonales de même longueur, perpendiculaires, qui se coupent en leur milieu : c’est un carré, donc aussi un rectangle et un losange.",
+  };
+  return vfQ(
+    `Vrai ou faux : ce quadrilatère est un ${dit}.`,
+    vrai,
+    pourquoi[nat],
+    figProps(nat, sommetsQuadrilatere(), DIAG_DE[nat], { noms: false }),
+  );
+}
+const CONCLUSIONS: { props: Prop[]; nat: Nat }[] = [
+  { props: ["L"], nat: "losange" },
+  { props: ["L", "A1"], nat: "carré" },
+  { props: ["R"], nat: "rectangle" },
+  { props: ["R", "C2"], nat: "carré" },
+];
+/** ★2 : un losange à un angle droit, un rectangle à deux côtés voisins égaux : des carrés. */
+function genVfQuadConclusion(): QG {
+  const dit = pick(["carré", "carré", "rectangle", "losange"] as const);
+  const vrai = Math.random() < 0.5;
+  const c = pick(CONCLUSIONS.filter((x) => (x.nat === dit || x.nat === "carré") === vrai));
+  const lu = c.props.includes("L") ? "4 côtés égaux" : "4 angles droits";
+  const plus = c.props.includes("A1") ? " et un angle droit" : c.props.includes("C2") ? " et deux côtés voisins égaux" : "";
+  return vfQ(
+    `Vrai ou faux : ce quadrilatère est un ${dit}.`,
+    vrai,
+    `Les codages : ${lu}${plus}. C’est un ${c.nat}${c.nat === "carré" ? ", donc aussi un rectangle et un losange" : ""}.`,
+    figProps(c.nat, sommetsQuadrilatere(), c.props, { noms: false }),
+  );
+}
+
 export const quadrilateresBank: TutorBankItemV4[] = [
+  gq("quadrilatere_nommer_vocabulaire_tpl_vf_segment", "quadrilatere_figure", "quadrilatere_nommer_vocabulaire", 1, "Un côté relie deux sommets qui se suivent.", ["quadrilatere_figure", "vrai_faux", "canvas", "template"], genVfQuadSegment),
+  gq("quadrilatere_nommer_vocabulaire_tpl_vf_nom", "quadrilatere_figure", "quadrilatere_nommer_vocabulaire", 2, "On lit les sommets dans l’ordre du tour.", ["quadrilatere_figure", "vrai_faux", "canvas", "template"], genVfQuadNom),
+  gq("quadrilatere_distinguer_tpl_vf_codages", "quadrilatere_figure", "quadrilatere_distinguer", 1, "Petit carré : angle droit. Même petit trait : côtés égaux.", ["quadrilatere_figure", "vrai_faux", "canvas", "template"], genVfQuadCodages),
+  gq("quadrilatere_lire_propriete_tpl_vf_diagonales", "quadrilatere_propriete", "quadrilatere_lire_propriete", 1, "Même codage : même longueur. Petit carré : perpendiculaires.", ["quadrilatere_propriete", "vrai_faux", "canvas", "template"], genVfQuadDiagonales),
+  gq("quadrilatere_lien_propriete_tpl_vf_diagonales", "quadrilatere_propriete", "quadrilatere_lien_propriete", 2, "Même longueur : rectangle. Perpendiculaires : losange. Les deux : carré.", ["quadrilatere_propriete", "vrai_faux", "canvas", "template"], genVfQuadLienDiag),
+  gq("quadrilatere_conclusion_tpl_vf_codages", "quadrilatere_propriete", "quadrilatere_conclusion", 2, "Un carré est aussi un rectangle et un losange.", ["quadrilatere_propriete", "vrai_faux", "canvas", "template"], genVfQuadConclusion),
   // =========================
   // QUADRILATERE_NOMMER_VOCABULAIRE
   // =========================
