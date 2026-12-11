@@ -32,6 +32,7 @@
 // L × l, l'unité non convertie, un côté compté deux fois, les traits du dedans).
 // ⛔ Division : « ÷ ». Nombres : virgule française (fr), jamais « 3.5 ».
 
+import { vfPerimetreCm2 } from "./vf-perimetre";
 import type { DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import type { ConstructionCanvasData, FigureLibreCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { cap, entre, fr, melange, net, un } from "./trous-outils";
@@ -2727,4 +2728,6 @@ const defiItems: TutorBankItemV4[] = [
   }),
 ];
 
-export const perimetresBank: TutorBankItemV4[] = [...comprendreItems, ...triangleItems, ...quadrilatereItems, ...polygoneItems, ...defiItems];
+export const perimetresBank: TutorBankItemV4[] = [
+  ...vfPerimetreCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-perimetre.ts)
+  ...comprendreItems, ...triangleItems, ...quadrilatereItems, ...polygoneItems, ...defiItems];
