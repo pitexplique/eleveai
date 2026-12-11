@@ -42,7 +42,10 @@ export function corrVfBarre(q: Q): string[] {
   } else if ((m = t.match(new RegExp(`chaque (?:part|morceau) vaut ${NBRE}`)))) {
     if (connus.length || c.total === "?") p.push("les parts doivent être inconnues, le total écrit");
     vrai = proche(lire(m[1]) * inconnus, lire(c.total));
-  } else if ((m = t.match(new RegExp(`le morceau « \? » vaut ${NBRE}`)))) {
+  } else if ((m = t.match(new RegExp(`chaque « [?] » vaut ${NBRE}`)))) {
+    if (inconnus < 2 || !connus.length || c.total === "?") p.push("plusieurs « ? », un morceau connu et le total écrit");
+    vrai = proche((lire(c.total) - connus.reduce((s, x) => s + x, 0)) / inconnus, lire(m[1]));
+  } else if ((m = t.match(new RegExp(`(?:le morceau « [?] »|le nombre caché) vaut ${NBRE}`)))) {
     if (inconnus !== 1 || c.total === "?") p.push("un seul morceau inconnu et le total écrit");
     vrai = proche(lire(c.total) - connus.reduce((s, x) => s + x, 0), lire(m[1]));
   }
