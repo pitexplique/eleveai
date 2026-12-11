@@ -143,11 +143,11 @@ FILMS['fois-4-8']=function(outils){
       for(let i=0;i<11;i++){ const t=t11Q+i*.06; if(T>=t) roueMd27PE(c,i<8?91+(i%4)*110:146+(i-8)*110,300+Math.floor(i/4)*108,46,8,{z:zoom(T,t,.4)}); }
       if(T>=tCombienQ2) etiquetteME(c,`? rayons`,256,615,56,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       return; }
-    if(T>=tTroisR) etiquetteME(c,'je double 3 fois',256,70,50,{z:zoom(T,tTroisR,.45),coul:ORANGE});
-    [['11',r2+.1,t22R,'22'],['22',t44R,t44R,'44'],['44',t88R,t88R,'88']].forEach(([a,ta,tb,b],i)=>ligneMd27PE(c,T,256,165+i*105,[[a,ta,B],['×',tb,J],['2',tb,B],['=',tb,B],[b,tb,i===2?OK:B]],80,480));
-    if(T>=t88R) etiquetteME(c,'88 rayons',256,456,54,{z:zoom(T,t88R,.45),coul:VERT,lueur:1});
-    if(T>=t44R2){ const X=ligneMd27PE(c,T,256,565,[['44',t44R2,RG]],80,470); barreMd27PE(c,X[0][0],X[0][1],565,(T-tOublieR)/.4); }
-    if(T>=tOublieR) etiquetteME(c,'un double oublié',256,645,50,{z:zoom(T,tOublieR,.45),coul:ROSE});
+    if(T>=tTroisR) etiquetteME(c,'je double 3 fois',256,60,48,{z:zoom(T,tTroisR,.45),coul:ORANGE});
+    [['11',r2+.1,t22R,'22'],['22',t44R,t44R,'44'],['44',t88R,t88R,'88']].forEach(([a,ta,tb,b],i)=>ligneMd27PE(c,T,256,160+i*100,[[a,ta,B],['×',tb,J],['2',tb,B],['=',tb,B],[b,tb,i===2?OK:B]],80,480));
+    if(T>=t88R) etiquetteME(c,'88 rayons',256,464,54,{z:zoom(T,t88R,.45),coul:VERT,lueur:1});
+    if(T>=t44R2){ const X=ligneMd27PE(c,T,256,566,[['44',t44R2,RG]],76,470); barreMd27PE(c,X[0][0],X[0][1],566,(T-tOublieR)/.4); }
+    if(T>=tOublieR) etiquetteME(c,'un double oublié',256,660,50,{z:zoom(T,tOublieR,.45),coul:ROSE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
