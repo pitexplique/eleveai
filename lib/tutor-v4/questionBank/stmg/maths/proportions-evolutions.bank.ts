@@ -28,6 +28,7 @@
 
 import { fusionnerRenfort, renfortStmg } from "@/lib/tutor-v4/questionBank/seconde/maths/evolutions-lycee-renfort";
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, nbL, pile, r6, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -1972,4 +1973,163 @@ const GABARITS_GARDES = [
   "stmg_indice_calculer_tpl_2",
   "stmg_indice_vers_taux_tpl_1",
 ];
-export const proportionsEvolutionsBank: TutorBankItemV4[] = fusionnerRenfort(anciens, renfortStmg, GABARITS_GARDES);
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Les valeurs sont DESSINÉES en barres
+// (axe gradué de 20 en 20, rien d'écrit sur les barres) : on les lit, puis on
+// juge la phrase (variation absolue, taux, coefficient, indice, part).
+// Aides : ../../seconde/maths/vf-dessin.ts ; correcteur :
+// correcteurs/vf-proportions-evolutions.ts.
+// =====================================================================
+const gabVfTaux = gabaritVf("stmg", "auto_evo_taux");
+const gabVfCoef = gabaritVf("stmg", "auto_evo_coefficient");
+const gabVfIndice = gabaritVf("stmg", "auto_indice");
+const gabVfProp = gabaritVf("stmg", "auto_proportion");
+const TITRES_EVO_VF = ["Chiffre d'affaires (milliers d'euros)", "Nombre d'abonnés", "Production (tonnes)", "Nombre de visiteurs (milliers)"];
+/** Des barres par année, axe gradué de 20 en 20, valeurs non écrites. */
+function barresEvoVf(an0: number, v: number[], titre: string): CanvasFigure {
+  return {
+    kind: "stat_graph",
+    graphType: "barres",
+    title: titre,
+    data: v.map((y, i) => ({ label: String(an0 + i), value: y })),
+    display: { showValues: false, showLabels: true, showAxis: true, step: 20 },
+  } as CanvasFigure;
+}
+/** Quatre valeurs (multiples de 20) et deux années i < j dont le taux d'évolution est un pourcentage entier non nul. */
+function evoVf(ok: (a: number, b: number) => boolean = () => true) {
+  for (;;) {
+    const v = [0, 0, 0, 0].map(() => 20 * ent(2, 10));
+    const i = ent(0, 2), j = ent(i + 1, 3);
+    const t = ((v[j] - v[i]) / v[i]) * 100;
+    if (v[j] !== v[i] && Number.isInteger(r6(t)) && ok(v[i], v[j])) return { v, i, j, t: r6(t), an0: ent(2019, 2022) };
+  }
+}
+/** ★1 : variation absolue. Pièges : la valeur d'arrivée, le mauvais sens, 20 de trop. */
+function genVfEvoAbsolue() {
+  const { v, i, j, an0 } = evoVf();
+  const d = v[j] - v[i];
+  const vrai = pile();
+  let sens = d > 0 ? "augmenté" : "diminué", n = Math.abs(d);
+  if (!vrai) {
+    const k = ent(0, 2);
+    if (k === 0) n = v[j];
+    else if (k === 1) sens = d > 0 ? "diminué" : "augmenté";
+    else n = Math.abs(d) + 20;
+  }
+  return vf(
+    `Vrai ou faux : de ${an0 + i} à ${an0 + j}, la valeur a ${sens} de $${n}$.`,
+    sens === (d > 0 ? "augmenté" : "diminué") && n === Math.abs(d),
+    `On lit $${v[i]}$ puis $${v[j]}$ : $${v[j]} - ${v[i]} = ${d}$, la valeur a ${d > 0 ? "augmenté" : "diminué"} de $${Math.abs(d)}$.`,
+    barresEvoVf(an0, v, un(TITRES_EVO_VF)),
+  );
+}
+const motEvoVf = (t: number) => (t > 0 ? "hausse" : "baisse");
+/** ★2 : taux d'évolution. Pièges : l'écart pris pour un pourcentage, diviser par la valeur d'arrivée. */
+function genVfEvoTaux() {
+  const { v, i, j, t, an0 } = evoVf();
+  const faux = [Math.abs(v[j] - v[i]), r6(Math.abs(((v[j] - v[i]) / v[j]) * 100))].filter((x) => x !== Math.abs(t) && Number.isInteger(x));
+  const vrai = pile() || !faux.length;
+  const n = vrai ? Math.abs(t) : un(faux);
+  return vf(
+    `Vrai ou faux : de ${an0 + i} à ${an0 + j}, ${motEvoVf(t)} de $${n}\\,\\%$.`,
+    vrai,
+    `$\\dfrac{${v[j]} - ${v[i]}}{${v[i]}} = ${nbL(t / 100)}$, soit une ${motEvoVf(t)} de $${Math.abs(t)}\\,\\%$.`,
+    barresEvoVf(an0, v, un(TITRES_EVO_VF)),
+  );
+}
+/** ★2 : coefficient multiplicateur = arrivée ÷ départ. Pièges : départ ÷ arrivée, 1 + écart/100. */
+function genVfEvoCoef() {
+  const { v, i, j, an0 } = evoVf((a, b) => Number.isInteger(r6((b / a) * 100)));
+  const k = r6(v[j] / v[i]);
+  const faux = [r6(v[i] / v[j]), r6(1 + (v[j] - v[i]) / 100)].filter((x) => x !== k && x > 0 && Number.isInteger(r6(x * 100)));
+  const vrai = pile() || !faux.length;
+  const n = vrai ? k : un(faux);
+  return vf(
+    `Vrai ou faux : de ${an0 + i} à ${an0 + j}, la valeur est multipliée par $${nbL(n)}$.`,
+    vrai,
+    `Coefficient multiplicateur : $\\dfrac{${v[j]}}{${v[i]}} = ${nbL(k)}$.`,
+    barresEvoVf(an0, v, un(TITRES_EVO_VF)),
+  );
+}
+/** Des indices base 100 la première année (multiples de 20). */
+function indicesVf(): { v: number[]; an0: number } {
+  const v = [100, 0, 0, 0].map((x) => x || 20 * ent(3, 9));
+  return { v, an0: ent(2019, 2022) };
+}
+const dessinIndicesVf = (an0: number, v: number[]) => barresEvoVf(an0, v, `Indice (base 100 en ${an0})`);
+/** ★1 : depuis l'année de base, taux = indice − 100. Pièges : l'indice lui-même, le mauvais sens. */
+function genVfIndiceLire() {
+  let { v, an0 } = indicesVf();
+  while (v.slice(1).every((x) => x === 100)) ({ v, an0 } = indicesVf());
+  const j = un([1, 2, 3].filter((k) => v[k] !== 100));
+  const t = v[j] - 100;
+  const vrai = pile();
+  const n = vrai ? Math.abs(t) : v[j];
+  const mot = vrai || pile() ? motEvoVf(t) : motEvoVf(-t);
+  const juste = mot === motEvoVf(t) && n === Math.abs(t);
+  return vf(
+    `Vrai ou faux : de ${an0} à ${an0 + j}, ${mot} de $${n}\\,\\%$.`,
+    juste,
+    `Depuis l'année de base (indice $100$), l'indice $${v[j]}$ donne une ${motEvoVf(t)} de $${Math.abs(t)}\\,\\%$.`,
+    dessinIndicesVf(an0, v),
+  );
+}
+/** ★2 : entre deux années hors base, l'écart des indices n'est PAS le taux. */
+function genVfIndiceTaux() {
+  for (;;) {
+    const { v, an0 } = indicesVf();
+    const i = ent(1, 2), j = ent(i + 1, 3);
+    const t = r6(((v[j] - v[i]) / v[i]) * 100);
+    if (v[i] === 100 || v[j] === v[i] || !Number.isInteger(t) || Math.abs(t) === Math.abs(v[j] - v[i])) continue;
+    const vrai = pile();
+    const n = vrai ? Math.abs(t) : Math.abs(v[j] - v[i]);
+    return vf(
+      `Vrai ou faux : de ${an0 + i} à ${an0 + j}, ${motEvoVf(t)} de $${n}\\,\\%$.`,
+      vrai,
+      `L'écart des indices n'est un pourcentage que depuis l'année de base : $\\dfrac{${v[j]} - ${v[i]}}{${v[i]}} = ${nbL(t / 100)}$, soit $${Math.abs(t)}\\,\\%$.`,
+      dessinIndicesVf(an0, v),
+    );
+  }
+}
+/** ★1 : la part d'une catégorie dans un camembert (effectifs écrits). Pièges : l'effectif pris pour un %, une autre part. */
+function genVfPropPart() {
+  for (;;) {
+    const cats = un([["Train", "Voiture", "Vélo", "À pied"], ["Sport", "Musique", "Théâtre", "Dessin"], ["Vêtements", "Livres", "Jeux", "Musique"]]);
+    const v = cats.map(() => 5 * ent(1, 12));
+    const tot = v.reduce((s, x) => s + x, 0);
+    const k = ent(0, 3);
+    const p = r6((v[k] / tot) * 100);
+    if (!Number.isInteger(p)) continue;
+    const faux = [v[k], r6((v[(k + 1) % 4] / tot) * 100)].filter((x) => x !== p && Number.isInteger(x) && x < 100);
+    const vrai = pile() || !faux.length;
+    const n = vrai ? p : un(faux);
+    return vf(
+      `Vrai ou faux : « ${cats[k]} » représente $${n}\\,\\%$ du total.`,
+      vrai,
+      `Total : $${tot}$ ; part de « ${cats[k]} » : $\\dfrac{${v[k]}}{${tot}} = ${nbL(p / 100)}$, soit $${p}\\,\\%$.`,
+      {
+        kind: "stat_graph",
+        graphType: "camembert",
+        title: "Répartition (effectifs)",
+        data: cats.map((c, i) => ({ label: c, value: v[i] })),
+        display: { showLabels: true, valeursParts: true },
+      } as CanvasFigure,
+    );
+  }
+}
+// ⭐ 11/12/2026 — vrai/faux sur le dessin, mis devant la fusion avec le renfort
+// (fusionnerRenfort écarterait des gabarits d'une micro renforcée).
+const GABARITS_VF_EVO: TutorBankItemV4[] = [
+  gabVfTaux("stmg_evo_absolue_relative_tpl_vf_absolue", "auto_evo_absolue_relative", 1, "Variation absolue = valeur d'arrivée − valeur de départ.", genVfEvoAbsolue),
+  gabVfTaux("stmg_evo_taux_tpl_vf_taux", "auto_evo_calculer_taux", 2, "Taux = (arrivée − départ) ÷ départ.", genVfEvoTaux),
+  gabVfCoef("stmg_evo_additif_tpl_vf_coef", "auto_evo_additif_multiplicatif", 2, "Coefficient multiplicateur = arrivée ÷ départ.", genVfEvoCoef),
+  gabVfIndice("stmg_indice_interpreter_tpl_vf_base", "auto_indice_interpreter", 1, "Depuis l'année de base (indice 100), le taux vaut indice − 100.", genVfIndiceLire),
+  gabVfIndice("stmg_indice_vers_taux_tpl_vf_hors_base", "auto_indice_vers_taux", 2, "Entre deux indices qui ne partent pas de 100 : taux = (arrivée − départ) ÷ départ.", genVfIndiceTaux),
+  gabVfProp("stmg_prop_calculer_tpl_vf_part", "auto_prop_calculer", 1, "Part = effectif ÷ total, puis × 100 pour le pourcentage.", genVfPropPart),
+];
+
+export const proportionsEvolutionsBank: TutorBankItemV4[] = [...GABARITS_VF_EVO, ...fusionnerRenfort(anciens, renfortStmg, GABARITS_GARDES)];
+
