@@ -265,7 +265,42 @@ function cMoyenne(q: Q): string[] {
   return verifierReponse(q, somme(xs) / xs.length, u, "moyenne");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le diagramme (sans
+// valeur écrite sur les barres) ou le tableau, puis la phrase, et on décide.
+function corrVfStat(q: Q): string[] {
+  const d = donneesCanvas(q);
+  if (!d) return ["diagramme ou tableau absent"];
+  const p: string[] = [...sansSurlignage(q)];
+  const c = q.canvas as any;
+  if (c.kind === "stat_graph" && (c.display?.showValues !== false || !c.display?.showAxis)) p.push("le diagramme doit se lire sur l'axe, sans valeur écrite");
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const eff = d.eff.map(Number);
+  const t = q.text;
+  const cit = citees(t);
+  const n = (t.match(/(\d+)\.$/) ?? [])[1];
+  let vrai: boolean | null = null;
+  if (/plus choisie|plus grand effectif/.test(t) && cit.length === 1) {
+    const i = d.cats.indexOf(cit[0]);
+    if (i < 0) return [...p, `« ${cit[0]} » absent`];
+    if (eff.filter((x) => x === Math.max(...eff)).length !== 1) p.push("deux plus grands effectifs");
+    vrai = eff[i] === Math.max(...eff);
+  } else if (/effectif/.test(t) && cit.length === 1 && n) {
+    const i = d.cats.indexOf(cit[0]);
+    if (i < 0) return [...p, `« ${cit[0]} » absent`];
+    vrai = eff[i] === Number(n);
+  } else if (/effectif total|en tout/.test(t) && n) vrai = somme(eff) === Number(n);
+  else if (/moyenne/.test(t) && n) vrai = egal(somme(eff) / eff.length, Number(n));
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  stat_lire_graphique_tpl_vf_dessin: corrVfStat,
+  stat_lire_tableau_tpl_vf_dessin: corrVfStat,
+  stat_effectif_frequence_tpl_vf_dessin: corrVfStat,
+  stat_moyenne_tpl_vf_dessin: corrVfStat,
   stat_donnee_organiser_tpl_1: cOrganiser,
   stat_donnee_organiser_tpl_2: cOrganiser,
   stat_donnee_organiser_tpl_e1: cOrganiser,

@@ -743,7 +743,108 @@ function genNouvelleMoyenne() {
   }
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une phrase courte, la réponse se LIT sur le diagramme
+// (axe gradué de 1 en 1, aucune valeur écrite sur les barres) ou le tableau.
+// Correcteur : correcteurs/statistiques.ts (corrVfStat).
+// =====================================================================
+function vfStat(text: string, vrai: boolean, explication: string, canvas: StatGraphCanvasData | TableauDonneesCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(explication),
+    canvas,
+  };
+}
+/** Des barres SANS valeur écrite : l'élève lit l'axe, gradué de 1 en 1. */
+function barresMuettes(cats: string[], eff: number[]): StatGraphCanvasData {
+  return {
+    kind: "stat_graph",
+    graphType: "barres",
+    data: cats.map((label, i) => ({ label, value: eff[i] })),
+    display: { showLabels: true, showValues: false, showAxis: true, step: 1 },
+    size: { width: 320, height: 220 },
+  };
+}
+/** 4 catégories courtes, effectifs tous différents entre 1 et 9. */
+function enqueteCourte(n = 4) {
+  let t = tirerEnquete(n, 1, 9);
+  while (t.cats.some((c) => c.length > 10) || t.cats.length < n) t = tirerEnquete(n, 1, 9);
+  return t;
+}
+/** ★1 : « Judo » a-t-il un effectif de 6 ? Pièges : la barre voisine, une graduation de trop ou de moins. */
+function genVfStatLire() {
+  const { cats, eff } = enqueteCourte();
+  const i = randomInt(0, cats.length - 1);
+  const vrai = Math.random() < 0.5;
+  const faux = [eff[(i + 1) % eff.length], eff[i] + 1, eff[i] - 1].filter((x) => x !== eff[i] && x >= 1);
+  const dit = vrai ? eff[i] : randomChoice(faux);
+  return vfStat(
+    randomChoice([`Vrai ou faux : « ${cats[i]} » a un effectif de ${dit}.`, `Vrai ou faux : l’effectif de « ${cats[i]} » est ${dit}.`]),
+    vrai,
+    `On suit le haut de la barre « ${cats[i]} » jusqu’à l’axe : ${eff[i]}.`,
+    barresMuettes(cats, eff),
+  );
+}
+/** ★1 : dans le tableau, « Judo » est-il le plus choisi ? Faux : une autre catégorie (souvent la deuxième). */
+function genVfStatTableau() {
+  const { e, cats, eff } = enqueteCourte();
+  const iMax = eff.indexOf(Math.max(...eff));
+  const vrai = Math.random() < 0.5;
+  const tri = [...eff].sort((a, b) => b - a);
+  const i = vrai ? iMax : Math.random() < 0.6 ? eff.indexOf(tri[1]) : randomChoice(cats.map((_, k) => k).filter((k) => k !== iMax));
+  return vfStat(
+    randomChoice([`Vrai ou faux : « ${cats[i]} » est la réponse la plus choisie.`, `Vrai ou faux : « ${cats[i]} » a le plus grand effectif.`]),
+    vrai,
+    `Le plus grand effectif du tableau est ${eff[iMax]}, celui de « ${cats[iMax]} ».`,
+    tableauEffectifs(e, cats, eff),
+  );
+}
+/** ★2 : l'effectif total est-il 20 ? Pièges : une barre oubliée, le plus grand effectif, ±1. */
+function genVfStatTotal() {
+  const { cats, eff, total } = enqueteCourte(randomInt(3, 4));
+  const vrai = Math.random() < 0.5;
+  const faux = [total - eff[randomInt(0, eff.length - 1)], total + 1, total - 1, Math.max(...eff)].filter((x) => x !== total);
+  const dit = vrai ? total : randomChoice(faux);
+  return vfStat(
+    randomChoice([`Vrai ou faux : l’effectif total est ${dit}.`, `Vrai ou faux : en tout, l’effectif est ${dit}.`]),
+    vrai,
+    `On lit chaque barre et on ajoute : ${eff.join(" + ")} = ${total}.`,
+    barresMuettes(cats, eff),
+  );
+}
+/** ★2 : trois barres, la moyenne est-elle 5 ? Pièges : ±1, la plus haute barre. */
+function genVfStatMoyenne() {
+  // moy − a, moy + b, moy + a − b : la somme fait 3 × moy, la moyenne est entière.
+  const moy = randomInt(3, 7);
+  const a = randomInt(1, 2), b = randomChoice([1, 2].filter((x) => x !== a));
+  const vals = shuffle([moy - a, moy + b, moy + a - b]);
+  const vrai = Math.random() < 0.5;
+  const faux = [moy + 1, moy - 1, Math.max(...vals)].filter((x) => x !== moy);
+  const dit = vrai ? moy : randomChoice(faux);
+  return vfStat(
+    randomChoice([`Vrai ou faux : la moyenne des trois barres est ${dit}.`, `Vrai ou faux : en moyenne, une barre vaut ${dit}.`]),
+    vrai,
+    `On lit les barres et on ajoute : ${vals.join(" + ")} = ${sum(vals)}. On partage en 3 : ${sum(vals)} ÷ 3 = ${moy}.`,
+    barresMuettes(["Lundi", "Mardi", "Mercredi"], vals),
+  );
+}
+function gabVfStat(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "stat_statistique", microId, difficulty, theme: "neutral", hint, tags: ["statistiques", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const statistiquesBank: TutorBankItemV4[] = [
+  gabVfStat("stat_lire_graphique_tpl_vf_dessin", "stat_lire_graphique", 1, "Suis le haut de la barre jusqu’à l’axe.", genVfStatLire),
+  gabVfStat("stat_lire_tableau_tpl_vf_dessin", "stat_lire_tableau", 1, "Cherche le plus grand nombre de la ligne Effectif.", genVfStatTableau),
+  gabVfStat("stat_effectif_frequence_tpl_vf_dessin", "stat_effectif_frequence", 2, "Lis chaque barre, puis ajoute tout.", genVfStatTotal),
+  gabVfStat("stat_moyenne_tpl_vf_dessin", "stat_moyenne", 2, "Ajoute les trois barres, puis partage en 3.", genVfStatMoyenne),
   /* =========================
      STAT_ORGANISER_DONNEES
   ========================= */
