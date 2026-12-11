@@ -15,7 +15,7 @@ function poseeMulMd19PE(c,T,x,y,taille,haut,bas,{nCol=3,lignes=[],plus=null,somm
   c.save(); c.globalAlpha=Math.min(1,z);
   const nL=lignes.length+(somme?1:0), hTot=pasY*(2+nL)+taille*.4;
   R.slice(0,nCol).forEach((r,i)=>{ const l=lueurs[r]||0; if(l>0){ c.fillStyle=`rgba(255,212,59,${.28*l})`; c.beginPath(); c.roundRect(X(i)-col*.48,y-taille*1.45,col*.96,hTot+taille*.6,16); c.fill(); }
-    if(entetes) ecrire(c,r,X(i),y-taille*1.15,taille*.45,coulRangNA(r)); });
+    if(entetes) ecrire(c,r,X(i),y-taille*1.5,taille*.62,coulRangNA(r)); });
   const chiffres=(s,yy,ts=null,coul=CRAIE.blanc,orange=[])=>{ const t=String(s).split('').reverse(); t.forEach((ch,i)=>{ if(ts&&ts[i]!=null&&T<ts[i]) return;
     ecrire(c,ch,X(i),yy,taille*(ts&&ts[i]!=null?Math.min(1.1,zoom(T,ts[i],.4)):1),orange.includes(i)?'#ff922b':coul); }); };
   chiffres(haut,y); if(T>=tBas){ chiffres(bas,y+pasY); ecrire(c,'×',X(nCol-1)-col*.95,y+pasY,taille*.9,CRAIE.jaune); }
@@ -87,7 +87,7 @@ FILMS['fois-posee']=function(outils){
 
   /* 01 + 02 : 24 × 3 posée (unités, puis dizaines) */
   function posee24x3(c,T){
-    poseeMulMd19PE(c,T,330,230,120,'24','3',{nCol:3,lignes:[{s:'72',ts:[tDeux1,tSept2],coul:T>=t72?CRAIE.ok:CRAIE.blanc}],retenues:[{col:'d',v:'1',t:tUn1}],
+    poseeMulMd19PE(c,T,330,258,120,'24','3',{nCol:3,lignes:[{s:'72',ts:[tDeux1,tSept2],coul:T>=t72?CRAIE.ok:CRAIE.blanc}],retenues:[{col:'d',v:'1',t:tUn1}],
       lueurs:{u:T>=tUnites1&&T<tT2?1:0,d:T>=tT2&&T<t72?1:0},z:zoom(T,tPose1,.4)});
     const X0=780, G=80;
     formuleMd19PE(c,T,X0,200,['3','×','4','=','12'],[tT1,tF1,tQ1,t12,t12],G,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,'#ff922b']);
@@ -98,7 +98,7 @@ FILMS['fois-posee']=function(outils){
   }
   /* 03 : 24 × 13 : deux lignes */
   function posee24x13(c,T){
-    poseeMulMd19PE(c,T,420,170,90,'24','13',{nCol:3,
+    poseeMulMd19PE(c,T,420,205,90,'24','13',{nCol:3,
       lignes:[{s:'72',ts:[t72a,t72a]},{s:'240',ts:[tZero3,tD3,tD3],orange:[0]}],plus:tPlus3,
       somme:{s:'312',ts:[tT3b,tT3b,tT3b],trait:tPlus3},z:zoom(T,tTreize,.4),
       lueurs:{u:T>=t24a&&T<t24b?1:0}});
@@ -110,8 +110,7 @@ FILMS['fois-posee']=function(outils){
 
   /* Q1 : 36 × 4 ; réponse : 144 ; 124 c'était la retenue oubliée */
   function question1(c,T){ const enR=T>=r1;
-    if(T>=tQuatreQ) etiquetteME(c,'4 tronçons de 36',250,42,46,{z:zoom(T,tQuatreQ,.45),coul:'#8a5a2b'});
-    poseeMulMd19PE(c,T,330,232,105,'36','4',{nCol:3,
+    poseeMulMd19PE(c,T,330,250,105,'36','4',{nCol:3,
       lignes:enR?[{s:'144',ts:[tQ4b,t14R,t14R],coul:T>=tCentR?CRAIE.ok:CRAIE.blanc}]:[],
       retenues:enR?[{col:'d',v:'2',t:tDeuxR}]:[],z:zoom(T,t36Q,.4),
       lueurs:enR?{u:T>=tQ4&&T<tQ4c?1:0,d:T>=tQ4c&&T<tCentR?1:0}:{}});
@@ -119,23 +118,23 @@ FILMS['fois-posee']=function(outils){
     /* le calcul du moment, sous l'opération */
     if(T<tQ4c) formuleMd19PE(c,T,250,604,['4','×','6','=','24'],[tQ4,tFR,tSixR,t24R,t24R],66,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,'#ff922b']);
     else if(T<tPlusR) formuleMd19PE(c,T,250,604,['4','×','3','=','12'],[tQ4c,tFR2,tTroisR,t12R,t12R],66,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
-    else formuleMd19PE(c,T,250,604,['12','+','2','=','14'],[tPlusR,tPlusR,tDeuxR2,t14R,t14R],66,[CRAIE.blanc,CRAIE.jaune,'#ff922b',CRAIE.blanc,CRAIE.blanc]);
-    if(T>=tCentR2){ const X=formuleMd19PE(c,T,95,676,['124'],[tCentR2],66,[CRAIE.faux]);
-      if(T>=tOubliee) etiquetteME(c,'retenue oubliée',375,676,44,{z:zoom(T,tOubliee,.45),coul:'#c92a2a'});
-      barreMd19PE(c,X[0],676,130,entreE(T,tOubliee+.3,tOubliee+.8)); }
+    else if(T<tCentR2) formuleMd19PE(c,T,250,610,['12','+','2','=','14'],[tPlusR,tPlusR,tDeuxR2,t14R,t14R],66,[CRAIE.blanc,CRAIE.jaune,'#ff922b',CRAIE.blanc,CRAIE.blanc]);
+    if(T>=tCentR2){ const X=formuleMd19PE(c,T,95,615,['124'],[tCentR2],66,[CRAIE.faux]);
+      if(T>=tOubliee) etiquetteME(c,'retenue oubliée',375,615,44,{z:zoom(T,tOubliee,.45),coul:'#c92a2a'});
+      barreMd19PE(c,X[0],615,130,entreE(T,tOubliee+.3,tOubliee+.8)); }
   }
   /* Q2 : 32 × 14, 1re ligne 128 ; la 2e ligne 320 ; 128 + 320 = 448 */
   function question2(c,T){ const enR=T>=r2;
-    const P=poseeMulMd19PE(c,T,270,240,86,'32','14',{nCol:3,tBas:tFQ,
+    const P=poseeMulMd19PE(c,T,255,262,86,'32','14',{nCol:3,tBas:tFQ,
       lignes:[{s:'128',ts:[tCentQ,tCentQ,tCentQ]},enR?{s:'320',ts:[tTroisS,tTroisS,tTroisS],orange:[0]}:{s:'?',ts:[tDeuxiemeQ],coul:CRAIE.jaune}],
       plus:enR?tPlusS:null,somme:enR&&T>=tCentS2?{s:'448',ts:[tQuatreS,tQuatreS,tQuatreS],trait:tPlusS}:null,z:zoom(T,t32Q,.4)});
-    if(!enR){ if(T>=tDeuxiemeQ) etiquetteME(c,`2e ligne${NBSP}?`,88,lignesY(1),40,{z:zoom(T,tDeuxiemeQ,.45),coul:'#c2255c',lueur:1}); return; }
+    if(!enR){ if(T>=tDeuxiemeQ) etiquetteME(c,`2e ligne${NBSP}?`,200,lignesY(1)+82,50,{z:zoom(T,tDeuxiemeQ,.45),coul:'#c2255c',lueur:1}); return; }
     /* le 1 de 14 s'éclaire : une dizaine */
-    if(T>=tUnR){ const x=P.X(1), y=240+P.pasY; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.beginPath(); c.arc(x,y,40*Math.min(1.1,zoom(T,tUnR,.4)),0,7); c.stroke(); }
-    if(T>=tDizaine) etiquetteME(c,'= 10',428,240+P.pasY,44,{z:zoom(T,tDizaine,.45),coul:'#e67700'});
-    if(T>=t32R) formuleMd19PE(c,T,250,70,['32','×','10','=','320'],[t32R,tFS,tDixS,tTroisS,tTroisS],56,[CRAIE.blanc,CRAIE.jaune,'#ff922b',CRAIE.blanc,CRAIE.ok]);
+    if(T>=tUnR){ const x=P.X(1), y=262+P.pasY; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.beginPath(); c.arc(x,y,40*Math.min(1.1,zoom(T,tUnR,.4)),0,7); c.stroke(); }
+    if(T>=tDizaine) etiquetteME(c,'= 10',420,262+P.pasY,52,{z:zoom(T,tDizaine,.45),coul:'#e67700'});
+    if(T>=t32R) formuleMd19PE(c,T,250,56,['32','×','10','=','320'],[t32R,tFS,tDixS,tTroisS,tTroisS],50,[CRAIE.blanc,CRAIE.jaune,'#ff922b',CRAIE.blanc,CRAIE.ok]);
   }
-  const lignesY=k=>240+86*1.12*(2.15+k);
+  const lignesY=k=>262+86*1.12*(2.15+k);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
