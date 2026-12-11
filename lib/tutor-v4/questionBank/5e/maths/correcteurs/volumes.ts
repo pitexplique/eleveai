@@ -252,7 +252,57 @@ function remplissage(q: Q): string[] {
   return reponse(q, (d.L * d.l * d.h) / 1000 / num(deb[1]), "min");
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+const etiq = (s: unknown, u: string) => { const m = String(s ?? "").match(new RegExp(`^(\\d+) ${u}$`)); return m ? Number(m[1]) : null; };
+const corrVfCubes = (q: Q): string[] => {
+  const cv = q.canvas as any;
+  if (!cv?.cubes?.length) return ["pas de cubes"];
+  const p: string[] = [];
+  const n = new Set(cv.cubes.map((c: any) => `${c.x};${c.y};${c.z}`)).size;
+  if (n !== cv.cubes.length) p.push("cubes en double");
+  const max = (k: string) => Math.max(...cv.cubes.map((c: any) => c[k])) + 1;
+  if (max("x") * max("y") * max("z") !== n) p.push("ce n'est pas un pavé plein");
+  const m = q.text.match(/(\d+) cubes\.$/);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfReponse(q, Number(m[1]) === n, `${n} cubes`)];
+};
+const corrVfPave = (q: Q): string[] => {
+  const cv = q.canvas as any;
+  const L = etiq(cv?.labels?.longueur, "cm"), l = etiq(cv?.labels?.largeur, "cm"), h = etiq(cv?.labels?.hauteur, "cm");
+  if (cv?.solide !== "pave_droit" || L == null || l == null || h == null) return ["pavé ou mesures absents"];
+  const p: string[] = [];
+  const d = cv.dimensions ?? {};
+  if (d.longueur !== L || d.largeur !== l || d.hauteur !== h) p.push("dimensions dessinées ≠ étiquettes");
+  if (cv.labels.aireBase || cv.labels.volume || cv.display?.showFormulaHint) p.push("le dessin donne un calcul");
+  const m = q.text.match(/(\d+) cm³\.$/);
+  if (!m || !/pavé/.test(q.text)) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfReponse(q, Number(m[1]) === L * l * h, `${L * l * h} cm³`)];
+};
+const corrVfBaseHauteur = (q: Q): string[] => {
+  const cv = q.canvas as any;
+  const B = etiq(cv?.labels?.aireBase, "cm²"), h = etiq(cv?.labels?.hauteur, "cm");
+  if (B == null || h == null) return ["aire de base ou hauteur absente"];
+  const p: string[] = [];
+  if (!new RegExp(cv.solide).test(q.text)) p.push(`le texte ne parle pas du ${cv.solide} dessiné`);
+  if (cv.labels.volume || cv.display?.showFormulaHint) p.push("le dessin donne le calcul");
+  const m = q.text.match(/(\d+) cm³\.$/);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfReponse(q, Number(m[1]) === B * h, `${B * h} cm³`)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "5e_volume_comprendre_tpl_vf_dessin": corrVfCubes,
+  "5e_volume_pave_tpl_vf_dessin": corrVfPave,
+  "5e_volume_prisme_tpl_vf_dessin": corrVfBaseHauteur,
+  "5e_volume_cylindre_tpl_vf_dessin": corrVfBaseHauteur,
   "5e_volume_defi_tpl_1": contenanceLitres,
   "5e_volume_defi_tpl_2": paveOuCylindre,
   "5e_volume_defi_tpl_3": cylindrePlusPrisme,

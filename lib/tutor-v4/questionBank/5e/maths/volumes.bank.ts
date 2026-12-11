@@ -187,7 +187,83 @@ function cubesPave(a: number, b: number, c: number) {
   return cubes;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; les cubes se comptent, les mesures sont écrites
+// sur le solide. Correcteurs : correcteurs/volumes.ts (corrVf…).
+function vfVol(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(`${explication} ${vrai ? "Vrai." : "Faux."}`),
+    canvas,
+  };
+}
+const autreQueV = (juste: number, faux: number[]) => pick(faux.filter((x) => x > 0 && x !== juste));
+/** ★1 : un pavé de cubes ; les cubes cachés comptent aussi. */
+function genVfVolCubes() {
+  const L = rnd(2, 4), l = rnd(2, 3), h = rnd(1, 3);
+  const n = L * l * h;
+  const visibles = L * h + l * h + L * l - L - l - h + 1;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreQueV(n, [visibles, L * l, L + l + h, n + L]);
+  return vfVol(
+    pick([`Vrai ou faux : ce pavé est fait de ${dit} cubes.`, `Vrai ou faux : le volume vaut ${dit} cubes.`]),
+    vrai,
+    `${L} × ${l} cubes par étage, ${h} étage${h > 1 ? "s" : ""} : ${L} × ${l} × ${h} = ${n} cubes, avec ceux qu’on ne voit pas.`,
+    solideCanvas({ solide: "assemblage_cubes", cubes: cubesPave(L, l, h), display: { showLabels: false } }),
+  );
+}
+/** ★1 : longueur, largeur, hauteur écrites ; le piège : l'aire de la base, ou la somme. */
+function genVfVolPave() {
+  const L = rnd(3, 8), l = rnd(2, 5), h = rnd(2, 6);
+  const v = L * l * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? v : autreQueV(v, [L * l, L + l + h, L * l + h, v + L * l]);
+  return vfVol(
+    pick([`Vrai ou faux : le volume du pavé vaut ${dit} cm³.`, `Vrai ou faux : ce pavé a un volume de ${dit} cm³.`]),
+    vrai,
+    `Volume du pavé = longueur × largeur × hauteur = ${L} × ${l} × ${h} = ${v} cm³.`,
+    solideCanvas({
+      solide: "pave_droit",
+      dimensions: { longueur: L, largeur: l, hauteur: h },
+      labels: { longueur: `${L} cm`, largeur: `${l} cm`, hauteur: `${h} cm` },
+      highlight: { base: true, hauteur: true },
+      display: { showLabels: true, showDimensions: true, showFormulaHint: false },
+    }),
+  );
+}
+/** ★2 : prisme ou cylindre, aire de la base et hauteur écrites ; le piège : ÷ 2, ÷ 3, ou additionner. */
+function genVfVolBaseHauteur(solide: "prisme" | "cylindre") {
+  const B = rnd(4, 15), h = 3 * rnd(1, 4);
+  const v = B * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? v : autreQueV(v, [B + h, solide === "prisme" ? v / 2 : v / 3, v + B].filter(Number.isInteger));
+  const nom = solide === "prisme" ? "prisme" : "cylindre";
+  return vfVol(
+    pick([`Vrai ou faux : le volume du ${nom} vaut ${dit} cm³.`, `Vrai ou faux : ce ${nom} a un volume de ${dit} cm³.`]),
+    vrai,
+    `Volume = aire de la base × hauteur = ${B} × ${h} = ${v} cm³.`,
+    solideCanvas({ solide, labels: { aireBase: `${B} cm²`, hauteur: `${h} cm` }, highlight: { base: true, hauteur: true }, display: { showLabels: true, showDimensions: true, showFormulaHint: false } }),
+  );
+}
+function gabV(id: string, microId: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfVol>): TutorBankItemV4 {
+  return {
+    kind: "template", id, niveau: "5e", matiere: "maths", notionId: "volume_solide", microId, difficulty, theme: "neutral", hint,
+    tags: ["volume_solide", microId.replace("volume_", ""), "template", "canvas", "vrai_faux"], generate,
+  } as TutorBankItemV4;
+}
+
 export const volumesBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabV("5e_volume_comprendre_tpl_vf_dessin", "volume_comprendre", 1, "Compte aussi les cubes cachés : étage par étage.", genVfVolCubes),
+  gabV("5e_volume_pave_tpl_vf_dessin", "volume_pave", 1, "Longueur × largeur × hauteur.", genVfVolPave),
+  gabV("5e_volume_prisme_tpl_vf_dessin", "volume_prisme", 2, "Aire de la base × hauteur.", () => genVfVolBaseHauteur("prisme")),
+  gabV("5e_volume_cylindre_tpl_vf_dessin", "volume_cylindre", 2, "Aire de la base × hauteur.", () => genVfVolBaseHauteur("cylindre")),
   /* =========================
      VOLUME_COMPRENDRE
   ========================= */
