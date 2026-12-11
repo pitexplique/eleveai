@@ -42,7 +42,118 @@ function formatNumber(n: number) {
     : String(rounded).replace(".", ",");
 }
 
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». La figure porte ses mesures,
+   la phrase tient en 5 à 9 mots. Pièges : les carreaux comptés pour le tour,
+   la figure en L « plus petite » que son rectangle (même tour !), longueur +
+   largeur sans × 2, l'aire pour le périmètre, le diamètre pris pour le rayon.
+   Correcteur : correcteurs/perimetres.ts (corrVfPerimetre3e, relit le canvas).
+=========================================================================== */
+type QVfPe = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfPe3e(text: string, vrai: boolean, explanation: string, canvas: unknown): QVfPe {
+  return { text, format: "qcm", choices: shuffle(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas: canvas as any };
+}
+const autrePe = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && x !== juste));
+const motPe = (v: boolean) => (v ? "c'est vrai" : "c'est faux");
+/** ★1 : le tour d'une figure en L, en côtés de carreau. Pièges : les carreaux (l'aire), le tour ± 2. */
+function genVfPerimCarreaux3e(): QVfPe {
+  const a = randomInt(3, 5), b = randomInt(4, 6), cw = randomInt(1, b - 2), ch = randomInt(1, a - 1);
+  const cells: Array<[number, number]> = [];
+  for (let r = 0; r < a; r++) for (let c = 0; c < b; c++) if (!(r >= a - ch && c >= b - cw)) cells.push([r, c]);
+  const juste = 2 * (a + b), n = cells.length;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autrePe(juste, [n, juste - 2, juste + 2, juste - 2 * Math.min(cw, ch)]);
+  return vfPe3e(
+    `Vrai ou faux : le tour vaut ${dit} côtés de carreau.`,
+    vrai,
+    "Définition : le périmètre est la longueur du TOUR ; l'aire, ce sont les carreaux.\n\n" +
+      "Méthode : on suit le bord et on compte les côtés de carreau, sans oublier ceux du « creux ».\n\n" +
+      `Calcul : ${juste} côtés de carreau (${n} carreaux, c'est l'aire).\n\n` +
+      `Conclusion : ${motPe(vrai)}.`,
+    {
+      kind: "figure_libre",
+      grid: { rows: a, cols: b, filledCells: cells },
+      display: { showGrid: true, showFilled: true, showCellLabels: false, showPerimeter: false, showVertices: false, showVertexLabels: false },
+      size: { cellSize: 28, padding: 16 },
+    },
+  );
+}
+const NOMS_RECT_PE = ["ABCD", "EFGH", "MNOP", "RSTU"];
+/** ★1 : rectangle, deux côtés écrits. Pièges : L + l (on oublie × 2), L × l (l'aire), 2L + l. */
+function genVfPerimRect3e(): QVfPe {
+  const nom = randomChoice(NOMS_RECT_PE);
+  const L = randomInt(4, 12);
+  let l = randomInt(2, 8);
+  while (l === L) l = randomInt(2, 8);
+  const juste = 2 * (L + l);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autrePe(juste, [L + l, L * l, 2 * L + l]);
+  const ratio = Math.min(Math.max(L, l) / Math.min(L, l), 3), grand = Math.min(210, 130 * ratio), petit = grand / ratio;
+  const w = L >= l ? grand : petit, h = L >= l ? petit : grand;
+  return vfPe3e(
+    `Vrai ou faux : le périmètre de ${nom} vaut ${dit} cm.`,
+    vrai,
+    "Définition : périmètre du rectangle = 2 × (longueur + largeur) : il y a QUATRE côtés.\n\n" +
+      "Méthode : on ajoute les quatre côtés (deux longueurs, deux largeurs).\n\n" +
+      `Calcul : 2 × (${L} + ${l}) = ${juste} cm${dit === L * l ? ` (${L * l} cm², c'est l'aire)` : ""}.\n\n` +
+      `Conclusion : ${motPe(vrai)}.`,
+    {
+      kind: "quadrilatere",
+      points: { A: { x: 50, y: 40 }, B: { x: 50 + w, y: 40 }, C: { x: 50 + w, y: 40 + h }, D: { x: 50, y: 40 + h } },
+      labels: { A: nom[0], B: nom[1], C: nom[2], D: nom[3] },
+      sideLabels: { AB: `${L} cm`, BC: `${l} cm` },
+      display: { showPoints: true, showLabels: true, showSides: true, showAngles: false, showDiagonals: false },
+      marks: { rightAnglesAt: ["A", "B", "C", "D"] },
+      size: { width: Math.round(w + 100), height: Math.round(h + 80) },
+    },
+  );
+}
+/** ★2 : longueur du cercle arrondie à l'unité. Pièges : π × r (oublier × 2), πr² (l'aire), le diamètre pris pour le rayon. */
+function genVfPerimCercle3e(): QVfPe {
+  for (;;) {
+    const r = randomInt(2, 7), diametre = Math.random() < 0.5;
+    const juste = Math.round(2 * Math.PI * r);
+    const pieges = [Math.round(Math.PI * r), Math.round(Math.PI * r * r), Math.round(4 * Math.PI * r)].filter((x) => x !== juste);
+    if (!pieges.length) continue;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : randomChoice(pieges);
+    const L = diametre ? 2 * r : r;
+    return vfPe3e(
+      `Vrai ou faux : le cercle mesure environ ${dit} cm.`,
+      vrai,
+      "Définition : longueur du cercle = 2 × π × rayon = π × diamètre (π × rayon × rayon, c'est l'aire du disque).\n\n" +
+        `Méthode : on lit ${diametre ? `le DIAMÈTRE, ${2 * r} cm` : `le rayon, ${r} cm`}.\n\n` +
+        `Calcul : 2 × π × ${r} ≈ ${juste} cm.\n\n` +
+        `Conclusion : ${motPe(vrai)}.`,
+      {
+        kind: "cercle",
+        size: { width: 260, height: 220 },
+        circle: { cx: 130, cy: 110, r: 80, showCircle: true, showDisk: false },
+        points: [
+          { id: "O", x: 130, y: 110, label: "O" },
+          { id: "A", x: 210, y: 110, label: "A" },
+          ...(diametre ? [{ id: "B", x: 50, y: 110, label: "B" }] : []),
+        ],
+        segments: [
+          diametre
+            ? { id: "d", kind: "diametre", from: "B", to: "A", label: `${L} cm` }
+            : { id: "r", kind: "rayon", from: "O", to: "A", label: `${L} cm` },
+        ],
+        display: { showLabels: true, showPoints: true, showCenter: true, showDisk: false, showRadius: !diametre, showDiameter: diametre },
+      },
+    );
+  }
+}
+function gabVfPe3e(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfPe): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "aire_perimetre", microId, difficulty, theme: "neutral", hint, tags: ["aire_perimetre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const perimetresBank: TutorBankItemV4[] = [
+  gabVfPe3e("3e_aire_perimetre_comprendre_tpl_vf_carreaux", "aire_perimetre_comprendre", 1, "Suis le bord et compte les côtés de carreau, pas les carreaux.", genVfPerimCarreaux3e),
+  gabVfPe3e("3e_aire_perimetre_polygone_tpl_vf_rectangle", "aire_perimetre_polygone", 1, "Un rectangle a QUATRE côtés : 2 × (longueur + largeur).", genVfPerimRect3e),
+  gabVfPe3e("3e_aire_perimetre_cercle_tpl_vf_rayon", "aire_perimetre_cercle", 2, "2 × π × rayon. Attention : diamètre ou rayon ?", genVfPerimCercle3e),
   /* =========================
      PERIMETRE_COMPRENDRE
   ========================= */
