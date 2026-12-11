@@ -13,6 +13,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { BLEU, ROUGE, ent, gabaritVf, ligneBrisee, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -74,7 +75,114 @@ function reperePoint(x: number, y: number, label: string): CanvasFigure {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur le repère gradué (points à coordonnées entières). Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-repere-coordonnees.ts.
+// =====================================================================
+const gabVfRep = gabaritVf("seconde", "repere_coordonnees");
+type PtVf = { x: number; y: number };
+const coVf = (x: number, y: number) => `(${nbL(x)}\\,;${nbL(y)})`;
+const dansVf = (p: PtVf, m = 4) => Math.abs(p.x) <= m && Math.abs(p.y) <= m;
+const ptRouge = (p: PtVf, label: string) => ({ x: p.x, y: p.y, label, couleur: ROUGE });
+/** ★1 : A a-t-il pour coordonnées (x ; y) ? Pièges : abscisse et ordonnée échangées, un signe, une case. */
+function genVfRepLire() {
+  for (;;) {
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    if (A.x === A.y || !A.x || !A.y) continue;
+    const faux = [{ x: A.y, y: A.x }, { x: -A.x, y: A.y }, { x: A.x, y: -A.y }, { x: A.x + 1, y: A.y }, { x: A.x, y: A.y - 1 }];
+    const vrai = pile();
+    const P = vrai ? A : un(faux);
+    return vf(
+      `Vrai ou faux : le point $A$ a pour coordonnées $${coVf(P.x, P.y)}$.`,
+      vrai,
+      `On lit d'abord l'abscisse sur l'axe horizontal, puis l'ordonnée sur l'axe vertical : $A${coVf(A.x, A.y)}$.`,
+      repere(-5, 5, -5, 5, [], [ptRouge(A, "A")]),
+    );
+  }
+}
+/** ★2 : M est-il le milieu de [AB] ? Pièges : la demi-différence, un point décalé d'une case. */
+function genVfRepMilieu() {
+  for (;;) {
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    const p = ent(-3, 3), q = ent(-3, 3);
+    if (!p && !q) continue;
+    const B = { x: A.x + 2 * p, y: A.y + 2 * q };
+    if (!dansVf(B)) continue;
+    const I = { x: A.x + p, y: A.y + q };
+    const faux = [{ x: p, y: q }, { x: I.x + 1, y: I.y }, { x: I.x, y: I.y + 1 }, { x: I.x - 1, y: I.y }].filter(
+      (M) => dansVf(M) && !(M.x === I.x && M.y === I.y) && !(M.x === A.x && M.y === A.y) && !(M.x === B.x && M.y === B.y),
+    );
+    if (!faux.length) continue;
+    const vrai = pile();
+    const M = vrai ? I : un(faux);
+    return vf(
+      `Vrai ou faux : $M$ est le milieu de $[AB]$.`,
+      vrai,
+      `Le milieu a pour coordonnées les moyennes : $\\left(\\dfrac{${nbL(A.x)} + ${nbL(B.x)}}{2}\\,;\\dfrac{${nbL(A.y)} + ${nbL(B.y)}}{2}\\right) = ${coVf(I.x, I.y)}$, et $M${coVf(M.x, M.y)}$.`.replace(/\+ -/g, "- "),
+      repere(-5, 5, -5, 5, [ligneBrisee("s", [A, B])], [ptRouge(A, "A"), ptRouge(B, "B"), { x: M.x, y: M.y, label: "M", couleur: BLEU }]),
+    );
+  }
+}
+/** Une distance écrite à partir de son carré : 5 ou √13. */
+function distL(c: number) {
+  const r = Math.round(Math.sqrt(c));
+  return r * r === c ? nbL(r) : `\\sqrt{${c}}`;
+}
+/** ★2 : AB = d ? Pièges : ajouter les écarts, oublier la racine. */
+function genVfRepDistance() {
+  for (;;) {
+    const [u, v] = un([[3, 4], [4, 3], [1, 2], [2, 1], [2, 3], [3, 2], [1, 3], [3, 1], [2, 2], [1, 1], [0, 3], [4, 0]]);
+    const dx = pile() ? u : -u, dy = pile() ? v : -v;
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    const B = { x: A.x + dx, y: A.y + dy };
+    if (!dansVf(B)) continue;
+    const c = u * u + v * v;
+    const faux = [(u + v) * (u + v), c * c, c + 1].filter((k) => k !== c);
+    const vrai = pile();
+    const k = vrai ? c : un(faux);
+    return vf(
+      `Vrai ou faux : $AB = ${distL(k)}$.`,
+      vrai,
+      `Sur le quadrillage, on avance de $${nbL(u)}$ et on monte de $${nbL(v)}$ : $AB = \\sqrt{${nbL(u)}^2 + ${nbL(v)}^2} = ${distL(c)}$.`,
+      repere(-5, 5, -5, 5, [ligneBrisee("s", [A, B])], [ptRouge(A, "A"), ptRouge(B, "B")]),
+    );
+  }
+}
+/** ★2 : ABC est-il rectangle en A ? Le faux décale C d'une case (presque droit). */
+function genVfRepRectangle() {
+  for (;;) {
+    const A = { x: ent(-3, 3), y: ent(-3, 3) };
+    const p = ent(-3, 3), q = ent(-3, 3);
+    if (!p && !q) continue;
+    const k = un([1, -1, 2, -2]);
+    const B = { x: A.x + p, y: A.y + q };
+    const C0 = { x: A.x - k * q, y: A.y + k * p };
+    const vrai = pile();
+    const C = vrai ? C0 : un([{ x: C0.x + 1, y: C0.y }, { x: C0.x, y: C0.y + 1 }, { x: C0.x - 1, y: C0.y }]);
+    if (![B, C].every((P) => dansVf(P))) continue;
+    const ps = (B.x - A.x) * (C.x - A.x) + (B.y - A.y) * (C.y - A.y);
+    if (!vrai && (ps === 0 || (B.x - A.x) * (C.y - A.y) === (B.y - A.y) * (C.x - A.x))) continue;
+    if (Math.hypot(C.x - A.x, C.y - A.y) < 1.5 || Math.hypot(p, q) < 1.5) continue;
+    const d2 = (P: PtVf, Q: PtVf) => (P.x - Q.x) ** 2 + (P.y - Q.y) ** 2;
+    const ab2 = d2(A, B), ac2 = d2(A, C), bc2 = d2(B, C);
+    return vf(
+      `Vrai ou faux : le triangle $ABC$ est rectangle en $A$.`,
+      vrai,
+      `Avec le quadrillage : $AB^2 = ${nbL(ab2)}$, $AC^2 = ${nbL(ac2)}$ et $BC^2 = ${nbL(bc2)}$. ${ab2 + ac2 === bc2 ? "On a bien" : "On n'a pas"} $AB^2 + AC^2 = BC^2$ : ${ab2 + ac2 === bc2 ? "rectangle en $A$ (réciproque de Pythagore)" : "l'angle en $A$ n'est pas droit"}.`,
+      repere(-5, 5, -5, 5, [ligneBrisee("t", [A, B, C, A])], [ptRouge(A, "A"), ptRouge(B, "B"), ptRouge(C, "C")]),
+    );
+  }
+}
+
 export const repereCoordonneesBank: TutorBankItemV4[] = [
+  gabVfRep("seconde_repere_tpl_vf_lire", "repere_coordonnees_point", 1, "D'abord l'abscisse (axe horizontal), puis l'ordonnée (axe vertical).", genVfRepLire),
+  gabVfRep("seconde_repere_tpl_vf_milieu", "repere_milieu", 2, "Le milieu a pour coordonnées les moyennes des coordonnées de A et de B.", genVfRepMilieu),
+  gabVfRep("seconde_repere_tpl_vf_distance", "repere_distance", 2, "Compte les cases horizontales et verticales, puis applique Pythagore.", genVfRepDistance),
+  gabVfRep("seconde_repere_tpl_vf_rectangle", "repere_configuration", 2, "Calcule AB², AC² et BC² avec le quadrillage, puis teste Pythagore.", genVfRepRectangle),
   /* ===================== REPERE_COORDONNEES_POINT ===================== */
 
   {
