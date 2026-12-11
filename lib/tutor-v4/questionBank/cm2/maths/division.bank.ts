@@ -1,5 +1,7 @@
 // lib/tutor-v4/question-banks/maths/cm2/division.bank.ts
 
+import { vfDivisionCm2 } from "./vf-division";
+import { vfDivisionMentalCm2 } from "./vf-division-mental";
 import type {
   TutorBankItemV4,
   CalculPoseCanvasData,
@@ -2592,6 +2594,8 @@ const GABARITS_CM2: TutorBankItemV4[] = [
 ];
 
 export const divisionBank: TutorBankItemV4[] = [
+  ...vfDivisionCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-division.ts)
+  ...vfDivisionMentalCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-division-mental.ts)
   // ============================================================
   // DIVISION_SENS
   // ============================================================
