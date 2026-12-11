@@ -5,6 +5,7 @@
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, qcm, un } from "../../lycee-commun";
 import { gabaritsContraposee } from "../../lycee-logique-commun";
+import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, vf } from "../../seconde/maths/vf-dessin";
 
 const tplF = fabrique("stmg", "fct_degre2_symetrie", "stmg_");
 const tplL = fabrique("stmg", "logique_raisonnement", "stmg_");
@@ -68,7 +69,70 @@ function benef() {
 }
 const BEN = (e: ReturnType<typeof benef>) => `${e.e.s} modélise son activité par $B(x) = ${trinome(e.a, e.b, e.c)}$, où $x$ est le nombre de ${e.e.x} et $B(x)$ le ${e.e.y}.`;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Deux points de MÊME hauteur sont
+// marqués sur la parabole : l'axe passe au milieu (programme 2026 : l'axe « en
+// résolvant f(x) = c », sans formule). Correcteur : correcteurs/vf-parabole-image-egale.ts.
+// (La contraposée de cette banque, logique pure, n'a pas de vrai/faux sur le dessin.)
+// =====================================================================
+const gabVfPie = gabaritVf("stmg", "fct_degre2_symetrie");
+/** Parabole a(x − s)² + t (a = ±1 ou ±½), sommet entier, tracée en quadratique. */
+function paraPie() {
+  const a = [1, -1, 0.5, -0.5][ent(0, 3)];
+  const s = ent(-2, 2);
+  const t = a > 0 ? ent(-5, -1) : ent(1, 5);
+  const f = (x: number) => a * (x - s) ** 2 + t;
+  const courbe = { id: "f", type: "quadratique" as const, a, b: -2 * a * s, c: a * s * s + t, couleur: BLEU };
+  return { a, s, t, f, courbe };
+}
+/** ★1 : deux points A et B de même hauteur → l'axe passe par le milieu de leurs abscisses. Pièges : la somme, la hauteur, l'abscisse de A. */
+function genVfPieAxe() {
+  for (;;) {
+    const { s, f, courbe } = paraPie();
+    const d = ent(1, 3);
+    const xa = s - d, xb = s + d;
+    if (Math.abs(f(xa)) > 5) continue;
+    const cv = { ...repere(-6, 6, -6, 6, [courbe], [{ x: xa, y: f(xa), label: "A", couleur: ORANGE }, { x: xb, y: f(xb), label: "B", couleur: ORANGE }]), titre: "Courbe de f" } as CanvasFigure;
+    const vrai = pile();
+    const fx = [xa + xb, f(xa), xa, s + 1].filter((u) => u !== s);
+    const x = vrai ? s : fx[ent(0, fx.length - 1)];
+    return vf(`Vrai ou faux : l'axe de symétrie de la courbe est la droite $x = ${nbL(x)}$.`, vrai, `$A$ et $B$ ont la même hauteur : l'axe passe au milieu de leurs abscisses, $\\dfrac{${nbL(xa)} + ${xb < 0 ? `(${nbL(xb)})` : nbL(xb)}}{2} = ${nbL(s)}$.`, cv);
+  }
+}
+/** ★1 : f(0) = f(2s) — la courbe recoupe la hauteur c = f(0) au symétrique de 0. Piège : en −2s, ou en s. */
+function genVfPieImageEgale() {
+  for (;;) {
+    const { s, f, courbe } = paraPie();
+    if (s === 0 || Math.abs(f(0)) > 5) continue;
+    const cv = { ...repere(-6, 6, -6, 6, [courbe], [{ x: 0, y: f(0), label: "C", couleur: ORANGE }]), titre: "Courbe de f" } as CanvasFigure;
+    const vrai = pile();
+    const fx = [-2 * s, s, 2 * s + 1];
+    const x = vrai ? 2 * s : fx[ent(0, 2)];
+    return vf(`Vrai ou faux : $f(0) = f(${nbL(x)})$.`, vrai, `L'axe est $x = ${nbL(s)}$ ; le symétrique de $0$ par rapport à cet axe est $${nbL(2 * s)}$, donc $f(0) = f(${nbL(2 * s)})$.`, cv);
+  }
+}
+/** ★2 : le symétrique d'un point de la courbe. Pièges : symétrique par rapport à l'axe des ordonnées, hauteur changée. */
+function genVfPieSymetrique() {
+  for (;;) {
+    const { s, f, courbe } = paraPie();
+    const xa = s + [-3, -2, -1, 1, 2, 3][ent(0, 5)];
+    if (Math.abs(f(xa)) > 5 || xa === -xa) continue;
+    const cv = { ...repere(-6, 6, -6, 6, [courbe], [{ x: xa, y: f(xa), label: "A", couleur: ORANGE }]), titre: "Courbe de f" } as CanvasFigure;
+    const juste = 2 * s - xa;
+    const vrai = pile();
+    const pieges: [number, number][] = ([[-xa, f(xa)], [juste, f(xa) + 1], [juste + 1, f(xa)]] as [number, number][]).filter(([u, v]) => Math.abs(f(u) - v) > 1e-9 && Math.abs(u) <= 6);
+    const [x, y] = vrai ? [juste, f(xa)] : pieges[ent(0, pieges.length - 1)];
+    return vf(`Vrai ou faux : le point $(${nbL(x)}\\,;${nbL(y)})$ est sur la courbe de $f$.`, vrai, `Le symétrique de $A$ par rapport à l'axe $x = ${nbL(s)}$ a la même hauteur $${nbL(f(xa))}$ et l'abscisse $${nbL(juste)}$.`, cv);
+  }
+}
+
 export const parabolesImageEgaleBank: TutorBankItemV4[] = [
+  gabVfPie("stmg_parab_tpl_vf_axe", "fct_d2_axe_par_image_egale", 1, "Deux points de même hauteur : l'axe passe au milieu de leurs abscisses.", genVfPieAxe),
+  gabVfPie("stmg_parab_tpl_vf_image_egale", "fct_d2_axe_par_image_egale", 1, "f(0) = f(x) quand x est le symétrique de 0 par rapport à l'axe.", genVfPieImageEgale),
+  gabVfPie("stmg_parab_tpl_vf_symetrique", "fct_d2_sommet_general", 2, "Le symétrique d'un point de la courbe a la même hauteur.", genVfPieSymetrique),
   /* ===== fct_d2_axe_par_image_egale ===== */
   tplF("fct_d2_axe_par_image_egale", 1, 1, "Remplace x par 0 : il ne reste que le nombre seul.", () => {
     const p = para();
