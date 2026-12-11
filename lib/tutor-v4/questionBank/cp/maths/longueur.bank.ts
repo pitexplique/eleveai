@@ -48,6 +48,7 @@ import type {
   TutorBankItemV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { gabVfCp, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -169,7 +170,54 @@ const OBJETS_REGLE = [
   "le ver de terre", "la fourchette", "le bâton", "la sucette",
 ] as const;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des rubans en carreaux ou une
+// règle, une phrase de 4 à 7 mots, la longueur jamais écrite. Pièges : le ruban
+// qui dépasse à droite cru le plus long ; un carreau de trop ; la règle lue au
+// bout du crayon quand il ne part pas du 0.
+// Correcteurs : correcteurs/longueur.ts (recomptent les carreaux, relisent la règle).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 comparer : deux rubans, le plus court parfois décalé à droite ; « le ruban du haut est plus long ». */
+function genVfRubans() {
+  const c = randomChoice(CHOSES.filter((x) => !x.le.includes(" de ")));
+  const a = randomInt(4, 10);
+  let b = a + randomChoice([-3, -2, -1, 1, 2, 3]);
+  if (b < 3) b = a + 2;
+  const court = a < b ? 0 : 1;
+  const decal = randomInt(0, 1) ? Math.abs(a - b) + randomInt(1, 2) : 0;
+  const haut = randomInt(0, 1) === 1;
+  const vrai = haut ? a > b : b > a;
+  const long = c.f ? "longue" : "long";
+  return vfCp(`${c.le} du ${haut ? "haut" : "bas"} est plus ${long}.`, vrai,
+    `On compte les carreaux : ${a} en haut, ${b} en bas. ${c.f ? "Celle" : "Celui"} du ${a > b ? "haut" : "bas"} est plus ${long}${decal ? ", même si l'autre dépasse à droite" : ""}.`,
+    deuxRubans(a, b, court === 0 ? decal : 0, court === 1 ? decal : 0));
+}
+/** ★1 mesurer avec une unité : une bande de carreaux ; « la bande mesure 7 carreaux ». Pièges : ± 1, ± 2. */
+function genVfCarreaux() {
+  const n = randomInt(4, 12);
+  const vrai = randomInt(0, 1) === 1;
+  const dit = vrai ? n : randomChoice([n + 1, n - 1, n + 2, n - 2]);
+  return vfCp(`la bande mesure ${dit} carreaux.`, vrai, `On compte les carreaux un par un : ${n} carreaux.`, rangee(n));
+}
+/** ★2 la règle : le segment ne part pas toujours du 0 ; « le crayon mesure 6 cm ». Piège : lire le bout. */
+function genVfRegle() {
+  const o = randomChoice(OBJETS_REGLE);
+  const debut = randomInt(0, 3);
+  const l = randomInt(3, 8);
+  const fin = debut + l;
+  const vrai = randomInt(0, 1) === 1;
+  const dit = vrai ? l : debut ? randomChoice([fin, l + 1, l - 1]) : randomChoice([l + 1, l - 1]);
+  return vfCp(`${o} mesure ${dit} cm.`, vrai,
+    debut ? `Il part du ${debut} et finit au ${fin} : ${fin} − ${debut} = ${l} cm. On ne lit pas seulement le bout.` : `Il part du 0 et finit au ${fin} : ${l} cm.`,
+    regle(debut, fin));
+}
+
 export const longueurBank: TutorBankItemV4[] = [
+  gabVfCp("cp_longueur_comparer_tpl_vf_rubans", "longueur", "cp_longueur_comparer", 1, "Compte les carreaux de chaque ruban.", genVfRubans),
+  gabVfCp("cp_longueur_mesurer_unite_tpl_vf_carreaux", "longueur", "cp_longueur_mesurer_unite", 1, "Compte les carreaux un par un.", genVfCarreaux),
+  gabVfCp("cp_longueur_regle_tpl_vf_cm", "longueur", "cp_longueur_regle", 2, "Regarde où il commence sur la règle.", genVfRegle),
   /* =========================================================
      CP_LONGUEUR_LEXIQUE — long, court, près, loin
   ========================================================= */
