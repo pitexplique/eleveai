@@ -10,8 +10,10 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { suiteContinuerGabarits, suiteCroissanteGabarits, suiteDefiGabarits, suiteRegleGabarits } from "./suites-outils";
+import { vfSuiteCm2 } from "./vf-suite";
 
 export const suitesBank: TutorBankItemV4[] = [
+  ...vfSuiteCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-suite.ts)
   ...suiteContinuerGabarits,
   ...suiteRegleGabarits,
   ...suiteCroissanteGabarits,

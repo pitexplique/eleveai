@@ -50,6 +50,7 @@ import { CORRECTEURS as vfSymetrie } from "./vf-symetrie";
 import { CORRECTEURS as vfReperage } from "./vf-reperage";
 import { CORRECTEURS as vfDroite } from "./vf-droite";
 import { CORRECTEURS as vfSolide } from "./vf-solide";
+import { CORRECTEURS as vfSuite } from "./vf-suite";
 
 export const CORRECTEURS_CM2: CorrecteursMaths = {
   ...calculRapide,
@@ -98,4 +99,5 @@ export const CORRECTEURS_CM2: CorrecteursMaths = {
   ...vfReperage,
   ...vfDroite,
   ...vfSolide,
+  ...vfSuite,
 };
