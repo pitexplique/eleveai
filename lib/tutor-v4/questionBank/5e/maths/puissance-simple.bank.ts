@@ -1132,7 +1132,68 @@ const AIDE_V = "Le carré d'un nombre, c'est ce nombre multiplié par lui-même.
 const AIDE_E = "Cherche le nombre répété dans le produit.";
 const AIDE_L = "Remplace la lettre par le nombre, puis calcule la puissance d'abord.";
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Un carré de n × n carreaux montre n² ; un cube de
+// n × n × n petits cubes montre n³. Le piège : 5² = 10, 3³ = 9.
+// Correcteur : correcteurs/puissance-simple.ts (corrVfPuissance).
+// =====================================================================
+const vfPui = (text: string, vrai: boolean, explanation: string, canvas: unknown) =>
+  ({ text, format: "qcm" as const, choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact" as const, explanation, canvas: canvas as any });
+/** r rangées de c carreaux, tous coloriés, sans nombre écrit. */
+const carreaux = (r: number, c: number) => ({ kind: "fraction", model: "grid", grid: { rows: r, cols: c, shaded: r * c }, display: { showFraction: false, showLabel: false } });
+const gabVfPui = (id: string, microId: string, difficulty: 1 | 2, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ kind: "template", id, niveau: "5e", matiere: "maths", notionId: NOTION, microId, difficulty, theme: "neutral", hint, tags: [NOTION, microId, "vrai_faux", "canvas", "template"], generate }) as TutorBankItemV4;
+/** ★1 : un carré de n × n carreaux : n² carreaux ? Pièges : 2 × n, n + n, n² ± n. */
+function genVfPuiCarreaux() {
+  const n = entre(3, 7);
+  const vrai = Math.random() < 0.5;
+  const faux = [2 * n, n * n + n, n * n - n].filter((x) => x !== n * n);
+  const dit = vrai ? n * n : un(faux);
+  return vfPui(
+    un([`Vrai ou faux : ce carré a ${dit} carreaux.`, `Vrai ou faux : il y a ${dit} carreaux.`]),
+    vrai,
+    etapes("un carré de n rangées de n carreaux a n × n = n² carreaux.", `${n} rangées de ${n} : ${e(`${n}² = ${n} × ${n}`)} = ${n * n}.`, `${vrai ? "vrai" : `faux : ${n * n} carreaux, pas ${dit}`}.`),
+    carreaux(n, n),
+  );
+}
+/** ★1 : « il y a 4² carreaux » ? Faux : un rectangle (4 × 5), ou le cube 4³ au lieu du carré. */
+function genVfPuiNotation() {
+  const n = entre(3, 6);
+  const vrai = Math.random() < 0.5;
+  const rect = !vrai && Math.random() < 0.5;
+  const exp = !vrai && !rect ? "³" : "²";
+  const [r, c] = rect ? [n, n + 1] : [n, n];
+  return vfPui(
+    un([`Vrai ou faux : il y a ${n}${exp} carreaux.`, `Vrai ou faux : ce dessin montre ${n}${exp} carreaux.`]),
+    vrai,
+    etapes("n² = n × n : n rangées de n carreaux, un carré.", `${r} rangées de ${c} carreaux : ${e(`${r} × ${c}`)} = ${r * c}.${rect ? ` Ce n'est pas un carré : ${n}² = ${n * n}.` : exp === "³" ? ` ${n}³ = ${e(`${n} × ${n} × ${n}`)} = ${n ** 3}.` : ""}`, `${vrai ? "vrai" : "faux"}.`),
+    carreaux(r, c),
+  );
+}
+/** ★2 : un cube de n × n × n petits cubes : n³ ? Pièges : 3 × n, n², n³ ± n². */
+function genVfPuiCube() {
+  const n = entre(2, 4);
+  const cubes: { x: number; y: number; z: number }[] = [];
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) cubes.push({ x, y, z });
+  const vrai = Math.random() < 0.5;
+  const faux = [3 * n, n * n, n ** 3 - n * n].filter((x) => x !== n ** 3 && x > 0);
+  const dit = vrai ? n ** 3 : un(faux);
+  return vfPui(
+    un([`Vrai ou faux : ce cube compte ${dit} petits cubes.`, `Vrai ou faux : il y a ${dit} petits cubes.`]),
+    vrai,
+    etapes("un cube d'arête n contient n × n × n = n³ petits cubes (même ceux qu'on ne voit pas).", `${n} couches de ${n} × ${n} : ${e(`${n}³ = ${n} × ${n} × ${n}`)} = ${n ** 3}.`, `${vrai ? "vrai" : "faux"}.`),
+    { kind: "solide_3d", solide: "assemblage_cubes", cubes, display: { showLabels: false, showUnitCubes: true } },
+  );
+}
+
 export const puissanceSimpleBank: TutorBankItemV4[] = [
+  gabVfPui("puissance_simple_valeurs_tpl_vf_dessin", "puissance_simple_valeurs", 1, "Compte les rangées et les carreaux d’une rangée, puis multiplie.", genVfPuiCarreaux),
+  gabVfPui("puissance_simple_notation_tpl_vf_dessin", "puissance_simple_notation", 1, "n² : n rangées de n carreaux, un carré.", genVfPuiNotation),
+  gabVfPui("puissance_simple_calculer_tpl_vf_dessin", "puissance_simple_calculer", 2, "Un cube : n × n × n petits cubes, même ceux cachés.", genVfPuiCube),
   MN(1, 1, AIDE_N, nDevelopper),
   MN(2, 1, AIDE_N, nCondenser),
   MN(3, 1, "L'exposant 2 se lit « au carré », l'exposant 3 « au cube ».", nLire),

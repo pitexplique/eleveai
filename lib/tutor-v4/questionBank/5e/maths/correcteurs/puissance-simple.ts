@@ -468,7 +468,43 @@ const V = "puissance_simple_valeurs_tpl_";
 const E = "puissance_simple_ecrire_tpl_";
 const C = "puissance_simple_calculer_tpl_";
 const L = "puissance_simple_litteral_tpl_";
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte les carreaux (rangées
+// × colonnes, tous coloriés) ou les petits cubes, on lit la phrase, on décide.
+const EXPOSANTS: Record<string, number> = { "²": 2, "³": 3 };
+function corrVfPuissance(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c) return ["dessin absent"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  let compte: number | null = null;
+  let carre = false;
+  if (c.kind === "fraction" && c.grid) {
+    if (c.grid.shaded !== c.grid.rows * c.grid.cols) p.push("tous les carreaux ne sont pas coloriés");
+    if (c.display?.showFraction === true) p.push("le dessin écrit le nombre");
+    compte = c.grid.shaded;
+    carre = c.grid.rows === c.grid.cols;
+  } else if (c.kind === "solide_3d" && Array.isArray(c.cubes)) {
+    if (c.display?.showLabels) p.push("le dessin écrit le nombre de cubes");
+    compte = c.cubes.length;
+    const cote = (k: "x" | "y" | "z") => new Set(c.cubes.map((u: any) => u[k])).size;
+    if (!(cote("x") === cote("y") && cote("y") === cote("z") && cote("x") ** 3 === compte)) p.push("ce n'est pas un cube plein");
+  }
+  if (compte === null) return [...p, "dessin illisible"];
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/(\d+)([²³]) carreaux/))) vrai = Number(m[1]) ** EXPOSANTS[m[2]] === compte && (m[2] === "³" || carre);
+  else if ((m = t.match(/(\d+) (?:petits cubes|carreaux)/))) vrai = Number(m[1]) === compte;
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  puissance_simple_valeurs_tpl_vf_dessin: corrVfPuissance,
+  puissance_simple_notation_tpl_vf_dessin: corrVfPuissance,
+  puissance_simple_calculer_tpl_vf_dessin: corrVfPuissance,
   [`${N}1`]: nDevelopper,
   [`${N}2`]: nCondenser,
   [`${N}3`]: nLire,
