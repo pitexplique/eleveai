@@ -567,7 +567,102 @@ function genCoherence(niveau: 1 | 2 | 3) {
   };
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux, durées). Frédéric : « trop de phrases ; il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ;
+// « fais pareil pour la 5e ». La réponse se lit sur la règle, la frise ou la
+// barre ; la phrase propose un résultat juste ou tombé dans le piège classique
+// (1 h = 100 min, 3,7 cm = 370 mm, des unités ajoutées sans conversion).
+// Correcteur : correcteurs/conversions.ts (corrVfConv).
+// =====================================================================
+function vfConv(text: string, vrai: boolean, calcul: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: `Méthode : on lit le dessin, puis on convertit avant de comparer.\n\nCalcul : ${calcul}\n\nConclusion : ${vrai ? "vrai" : "faux"}.`,
+    canvas: canvas as any,
+  };
+}
+const fauxDe = (juste: number, pieges: number[]) => {
+  const f = [...new Set(pieges.map(r3))].filter((x) => x !== r3(juste) && x > 0);
+  return f[rint(0, f.length - 1)];
+};
+const minTxt = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, "0")} min` : ""}`);
+/** ★1 : une règle graduée en cm (les mm sans nombre) : A est-il à 37 mm de 0 ? Pièges : × 100, un mm de trop ou de moins. */
+function genVfConvRegle() {
+  const e = rint(1, 5), j = rint(1, 9);
+  const x = r3(e + j / 10), mm = 10 * e + j;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? mm : fauxDe(mm, [100 * x, mm + 1, mm - 1, mm + 10]);
+  return vfConv(
+    `Vrai ou faux : graduée en cm, A est à ${nb(dit)} mm de 0.`,
+    vrai,
+    `A est à ${nb(x)} cm. 1 cm = 10 mm, donc ${nb(x)} cm = ${mm} mm.`,
+    {
+      kind: "number_line", min: 0, max: 6, step: 0.1, valeursEcrites: [0, 1, 2, 3, 4, 5, 6],
+      points: [{ value: x, label: "A" }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 380, height: 110 },
+    },
+  );
+}
+/** ★1 : une frise « 1 h, 1 h, 45 min » : en tout, 165 min ? Piège : 1 h = 100 min. */
+function genVfConvFrise() {
+  const n = rint(1, 3), plus = randomChoice([15, 20, 30, 40, 45]);
+  const total = 60 * n + plus;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? total : fauxDe(total, [100 * n + plus, 100 * n + plus, total + 10, total - 10]);
+  const steps = [...Array.from({ length: n }, () => ({ label: "1 h", minutes: 60 })), { label: `${plus} min`, minutes: plus }];
+  return vfConv(
+    randomChoice([`Vrai ou faux : en tout, la frise dure ${dit} min.`, `Vrai ou faux : cette frise dure ${dit} min.`]),
+    vrai,
+    `1 h = 60 min, pas 100 min. ${n} × 60 min + ${plus} min = ${total} min.`,
+    { kind: "duree", variant: "frise", frise: { startLabel: "début", endLabel: "fin", steps } },
+  );
+}
+/** ★2 : heure décimale : « 1,25 h = 1 h 15 min » ? Piège : 1,25 h lu « 1 h 25 min ». */
+function genVfConvDecimale() {
+  const n = rint(0, 3);
+  const [dec, min] = randomChoice([[5, 30], [25, 15], [75, 45]] as const);
+  const vrai = Math.random() < 0.5;
+  const fauxMin = dec === 5 ? 50 : dec;
+  const dit = vrai ? 60 * n + min : 60 * n + fauxMin;
+  const steps = [...Array.from({ length: n }, () => ({ label: "1 h", minutes: 60 })), { label: `0,${dec} h`, minutes: min }];
+  return vfConv(
+    `Vrai ou faux : ${n},${dec} h = ${minTxt(dit)}.`,
+    vrai,
+    `0,${dec} h, c’est ${dec === 5 ? "une demi-heure" : dec === 25 ? "un quart d’heure" : "trois quarts d’heure"} : ${min} min. Donc ${n},${dec} h = ${minTxt(60 * n + min)}.`,
+    { kind: "duree", variant: "frise", frise: { startLabel: "0", endLabel: `${n},${dec} h`, steps } },
+  );
+}
+/** ★2 : une barre « 1,2 m » + « 30 cm » : 150 cm en tout ? Piège : ajouter sans convertir (31,2 ; 42). */
+function genVfConvBarre() {
+  const m = randomChoice([1.2, 1.5, 2.4, 0.8, 1.6, 2.5, 3.2]);
+  const cm = 10 * rint(1, 9);
+  const total = r3(100 * m + cm);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? total : fauxDe(total, [m + cm, 10 * m + cm, total + 10]);
+  return vfConv(
+    randomChoice([`Vrai ou faux : la barre entière mesure ${nb(dit)} cm.`, `Vrai ou faux : le tout mesure ${nb(dit)} cm.`]),
+    vrai,
+    `On convertit d’abord : ${nb(m)} m = ${nb(100 * m)} cm. Puis ${nb(100 * m)} cm + ${cm} cm = ${nb(total)} cm.`,
+    { kind: "schema_barre", total: "?", parts: [{ label: "", value: `${nb(m)} m` }, { label: "", value: `${cm} cm` }], size: { width: 320, height: 170 } },
+  );
+}
+function gabVfConv(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "grandeur_conversion", microId, difficulty, theme: "neutral", hint, tags: ["grandeur_conversion", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const conversionsBank: TutorBankItemV4[] = [
+  gabVfConv("conversion_decimal_tpl_vf_regle", "conversion_decimal", 1, "1 cm = 10 mm : compte les cm, puis les petits traits.", genVfConvRegle),
+  gabVfConv("conversion_duree_tpl_vf_frise", "conversion_duree", 1, "1 h = 60 min, pas 100 min.", genVfConvFrise),
+  gabVfConv("conversion_duree_tpl_vf_decimale", "conversion_duree", 2, "0,5 h est une demi-heure : 30 min.", genVfConvDecimale),
+  gabVfConv("conversion_avant_calcul_tpl_vf_barre", "conversion_avant_calcul", 2, "Convertis d’abord dans la même unité, puis ajoute.", genVfConvBarre),
   /* ══════════════════════════════════════════════════════════════════════
      conversion_decimal — longueurs, masses, contenances
      ══════════════════════════════════════════════════════════════════════ */

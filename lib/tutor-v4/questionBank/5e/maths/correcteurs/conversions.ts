@@ -195,7 +195,51 @@ function cCoherence(q: Q): string[] {
   });
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la règle (point A), la
+// frise (ses étapes en minutes) ou la barre (ses mesures), on convertit nous-mêmes.
+function corrVfConv(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c) return ["dessin absent"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (c.kind === "number_line" && (m = t.match(/A est à (\d+(?:,\d+)?) mm/))) {
+    const A = (c.points ?? []).find((x: any) => x.label === "A");
+    if (!A) return [...p, "pas de point A"];
+    if ((c.valeursEcrites ?? []).some((v: number) => !Number.isInteger(v))) p.push("un mm est écrit sous la règle");
+    vrai = egal(num(m[1]), conv(A.value, "cm", "mm"));
+  } else if (c.kind === "duree" && c.variant === "frise") {
+    const total = (c.frise?.steps ?? []).reduce((s: number, x: any) => s + x.minutes, 0);
+    for (const s of c.frise?.steps ?? []) {
+      const l = String(s.label);
+      const lu = /^(\d+) h$/.test(l) ? 60 * Number(l.match(/\d+/)![0]) : /^(\d+) min$/.test(l) ? Number(l.match(/\d+/)![0]) : /^0,(\d+) h$/.test(l) ? 60 * num(l.replace(" h", "")) : NaN;
+      if (!egal(lu, s.minutes)) p.push(`étape « ${l} » ≠ ${s.minutes} min`);
+    }
+    if ((m = t.match(/dure (\d+) min/))) vrai = Number(m[1]) === total;
+    else if ((m = t.match(/(\d+,\d+) h = (?:(\d+) h(?: (\d+) min)?|(\d+) min)\./))) {
+      const dit = m[4] != null ? Number(m[4]) : 60 * Number(m[2]) + Number(m[3] ?? 0);
+      if (!egal(num(m[1]) * 60, total)) p.push("la frise ne montre pas la durée de la phrase");
+      vrai = egal(dit, num(m[1]) * 60);
+    }
+  } else if (c.kind === "schema_barre" && (m = t.match(/mesure (\d+(?:,\d+)?) cm/))) {
+    if (c.total !== "?") p.push("le total est écrit");
+    const parts = (c.parts ?? []).map((x: any) => mesures(String(x.value))[0]);
+    if (parts.some((x: any) => !x)) return [...p, "une part sans unité"];
+    vrai = egal(num(m[1]), parts.reduce((s: number, x: any) => s + conv(x.v, x.u, "cm"), 0));
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  conversion_decimal_tpl_vf_regle: corrVfConv,
+  conversion_duree_tpl_vf_frise: corrVfConv,
+  conversion_duree_tpl_vf_decimale: corrVfConv,
+  conversion_avant_calcul_tpl_vf_barre: corrVfConv,
   "5e_conversion_decimal_tpl_1_longueurs": cConvDecimal,
   "5e_conversion_decimal_tpl_e3": cConvDecimal,
   "5e_conversion_duree_tpl_1_minutes_vers_heures": cDuree,
