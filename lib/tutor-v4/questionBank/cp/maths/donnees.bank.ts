@@ -38,6 +38,7 @@ import type {
   TutorBankItemV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { collections, gabVfCp, OBJETS_CP, vfCp, type ObjCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -228,7 +229,50 @@ function doubleEntree(nbLignes = 3, nbCols = 3) {
   return { famille, lignes, cols };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». ⛔ CP : des OBJETS dessinés.
+// La récolte du jour en PICTOGRAMMES : trois sortes d'objets, chacune rangée
+// par cinq, aucun nombre écrit ; une phrase de 4 ou 5 mots. Pièges : la
+// collection voisine ; la deuxième plus nombreuse.
+// Correcteurs : correcteurs/donnees.ts (recomptent chaque collection).
+// ═══════════════════════════════════════════════════════════════════════════
+const RECOLTES: readonly ObjCp[][] = [
+  OBJETS_CP.filter((o) => ["pomme", "orange", "fraise", "banane", "ananas"].includes(o.quoi)),
+  OBJETS_CP.filter((o) => ["coquillage", "poisson", "etoile"].includes(o.quoi)),
+  OBJETS_CP.filter((o) => ["bille", "ballon", "ours"].includes(o.quoi)),
+];
+/** Trois collections d'objets différents, d'effectifs tous différents (2 à 12). */
+function recolte() {
+  const sortes = shuffle(randomChoice(RECOLTES)).slice(0, 3);
+  const ns = shuffle(Array.from({ length: 11 }, (_, i) => i + 2)).slice(0, 3);
+  return { sortes, ns, canvas: collections(sortes.map((o, i) => ({ quoi: o.quoi, nombre: ns[i] }))) };
+}
+/** ★1 interpréter : « les fraises sont les plus nombreuses ». Piège : la deuxième. */
+function genVfPlusNombreux() {
+  const { sortes, ns, canvas } = recolte();
+  const max = ns.indexOf(Math.max(...ns));
+  const ordre = [0, 1, 2].sort((a, b) => ns[b] - ns[a]);
+  const i = randomInt(0, 1) ? max : ordre[1];
+  const o = sortes[i];
+  const f = o.le.startsWith("la ") || ["orange", "etoile"].includes(o.quoi);
+  return vfCp(`les ${o.mots} sont les plus ${f ? "nombreuses" : "nombreux"}.`, i === max,
+    `On compte chaque sorte : ${sortes.map((s, k) => `${ns[k]} ${s.mots}`).join(", ")}. Il y a le plus ${sortes[max].de}.`, canvas);
+}
+/** ★1 lire : « il y a 5 fraises ». Piège : le nombre d'une collection voisine. */
+function genVfLireSorte() {
+  const { sortes, ns, canvas } = recolte();
+  const i = randomInt(0, 2);
+  const vrai = randomInt(0, 1) === 1;
+  const autres = ns.filter((_, k) => k !== i);
+  const dit = vrai ? ns[i] : randomChoice([...autres, ns[i] + 1]);
+  return vfCp(`il y a ${dit} ${sortes[i].mots}.`, vrai, `On compte seulement les ${sortes[i].mots} : il y en a ${ns[i]}.`, canvas);
+}
+
 export const donneesBank: TutorBankItemV4[] = [
+  gabVfCp("cp_donnees_interpreter_tpl_vf_plus_nombreux", "donnees", "cp_donnees_interpreter", 1, "Compte chaque sorte, puis compare.", genVfPlusNombreux),
+  gabVfCp("cp_donnees_interpreter_tpl_vf_sorte", "donnees", "cp_donnees_interpreter", 1, "Compte seulement cette sorte-là.", genVfLireSorte),
   /* =========================================================
      CP_DONNEES_LIRE_TABLEAU — lire une valeur dans un tableau
   ========================================================= */

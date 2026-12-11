@@ -12,6 +12,7 @@ import { CORRECTEURS as masse } from "./masse";
 import { CORRECTEURS as longueur } from "./longueur";
 import { CORRECTEURS as reperage } from "./reperage";
 import { CORRECTEURS as figuresSolides } from "./figures-solides";
+import { CORRECTEURS as donnees } from "./donnees";
 
 export const CORRECTEURS_CP: CorrecteursMaths = {
   ...nombresEntiers,
@@ -24,4 +25,5 @@ export const CORRECTEURS_CP: CorrecteursMaths = {
   ...longueur,
   ...reperage,
   ...figuresSolides,
+  ...donnees,
 };
