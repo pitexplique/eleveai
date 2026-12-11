@@ -33,6 +33,7 @@
 
 import type { DureeCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { gabVfCp, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -170,7 +171,41 @@ const DU_MOMENT: Record<Moment, string> = {
 /** « Il est 7 heures du matin », « Il est midi ». */
 const ilEst = (h: number, m: Moment) => (m === "à midi" ? "Il est midi" : `Il est ${heures(h)} ${DU_MOMENT[m]}`);
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une horloge sans heure écrite
+// en chiffres, une phrase de 4 ou 5 mots. Pièges : la grande aiguille lue comme
+// l'heure (« 12 heures »), l'heure d'à côté ; l'horloge de droite crue plus tard.
+// Correcteurs : correcteurs/duree.ts (relisent les aiguilles).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 lire l'heure pile : « il est 3 heures ». Pièges : 12 heures, h ± 1. */
+function genVfHeure() {
+  const h = 1 + Math.floor(Math.random() * 11); // 1 à 11 : la grande aiguille sur 12 sert de piège
+  const vrai = Math.random() < 0.5;
+  const faux = [12, suivante(h), precedente(h)];
+  const dit = vrai ? h : faux[Math.floor(Math.random() * faux.length)];
+  return vfCp(`il est ${heures(dit)}.`, vrai,
+    `La petite aiguille montre le ${h}, la grande est sur le 12 : il est ${heures(h)}.`, horloge(h));
+}
+const PRENOMS_VF = ["Lou", "Téo", "Nina", "Zoé", "Ravi", "Malo", "Jade", "Tom"] as const;
+/** ★2 ordonner : deux réveils du matin ; « Lou se lève avant Téo ». Piège : l'horloge de droite crue plus tard. */
+function genVfAvant() {
+  const a = PRENOMS_VF[Math.floor(Math.random() * PRENOMS_VF.length)];
+  let b = a;
+  while (b === a) b = PRENOMS_VF[Math.floor(Math.random() * PRENOMS_VF.length)];
+  const ha = 6 + Math.floor(Math.random() * 5);
+  let hb = 6 + Math.floor(Math.random() * 5);
+  if (hb === ha) hb = ha === 10 ? 7 : ha + 1;
+  const [g, d] = Math.random() < 0.5 ? [[a, ha], [b, hb]] as const : [[b, hb], [a, ha]] as const;
+  return vfCp(`${a} se lève avant ${b}.`, ha < hb,
+    `${a} se lève à ${heures(ha)}, ${b} à ${heures(hb)}. ${ha < hb ? a : b} se lève en premier.`,
+    deuxHorloges(g[1], g[0], d[1], d[0]));
+}
+
 export const dureeBank: TutorBankItemV4[] = [
+  gabVfCp("cp_duree_lire_heure_tpl_vf_heure", "duree", "cp_duree_lire_heure", 1, "La petite aiguille montre l'heure.", genVfHeure),
+  gabVfCp("cp_duree_ordonner_tpl_vf_avant", "duree", "cp_duree_ordonner", 2, "Lis l'heure de chaque réveil.", genVfAvant),
   /* =========================================================
      CP_DUREE_LIRE_HEURE — LE piège de la notion
      La grande aiguille attire l'œil ; c'est la petite qui parle.
