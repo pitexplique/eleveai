@@ -212,4 +212,50 @@ const reduction: TutorBankItemV4[] = [
   }),
 ];
 
-export const volumesPyramideConeBank: TutorBankItemV4[] = [...fabriquerPyramideCone("3e"), ...reduction];
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN, 3e (la 4e a les siens, hors de la
+// fabrique). Frédéric : « trop de phrases, il manque des questions courtes,
+// vrai ou faux, avec dessin » ; « il y a des élèves faibles ». L'aire de la base
+// et la hauteur sont SUR la pyramide ; le piège : oublier le ÷ 3 (le prisme).
+// Correcteur : correcteurs/volumes-pyramide-cone.ts (corrVfPyramide3e).
+// ═══════════════════════════════════════════════════════════════════════════
+function genVfPyramide3e() {
+  const B = entre(4, 15) * 2, h = 3 * entre(1, 5);
+  const juste = (B * h) / 3;
+  const vrai = Math.random() < 0.5;
+  const pieges = [B * h, (B * h) / 2, B + h].filter((x) => Number.isInteger(x) && x !== juste);
+  const dit = vrai ? juste : un(pieges);
+  return {
+    text: `Vrai ou faux : son volume est ${dit} cm³.`,
+    format: "qcm",
+    choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: `Volume de la pyramide = aire de la base × hauteur ÷ 3 = ${B} × ${h} ÷ 3 = ${juste} cm³. Sans le ÷ 3, on aurait le volume du prisme.`,
+    canvas: {
+      kind: "solide_3d",
+      solide: "pyramide",
+      dimensions: { hauteur: h, aireBase: B },
+      labels: { hauteur: `${h} cm`, aireBase: `${B} cm²` },
+      highlight: { base: true, hauteur: true },
+      display: { showLabels: true, showDimensions: true },
+    } as Solide3DCanvasData,
+  };
+}
+const VF_PYRAMIDE_3E: TutorBankItemV4[] = [
+  {
+    kind: "template",
+    id: "3e_volume_pyramide_tpl_vf_tiers",
+    niveau: "3e",
+    matiere: "maths",
+    notionId: "volume_solide",
+    microId: "volume_pyramide",
+    difficulty: 2,
+    theme: "neutral",
+    hint: "Aire de la base × hauteur ÷ 3.",
+    tags: ["volume", "vrai_faux", "canvas", "template"],
+    generate: genVfPyramide3e,
+  } as TutorBankItemV4,
+];
+
+export const volumesPyramideConeBank: TutorBankItemV4[] = [...VF_PYRAMIDE_3E, ...fabriquerPyramideCone("3e"), ...reduction];

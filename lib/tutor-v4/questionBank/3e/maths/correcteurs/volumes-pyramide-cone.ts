@@ -3,6 +3,7 @@ import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
 import { NB, num, verifierReponse } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/grandeurs";
 import { correcteursPyramideCone } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/volumes-pyramide-cone";
+import { formeVraiFaux, verdict } from "./vf-commun";
 
 // La réduction : relit le volume et le rapport dans le TEXTE, refait k³. Vide = juste.
 type Q = TutorGeneratedQuestionV4;
@@ -58,8 +59,23 @@ function rapport(q: Q) {
   return Math.abs(Number(q.expected[0]) - juste) < 1e-9 ? [] : [`attendu ${q.expected[0]}, juste ${juste}`];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit l'aire de la base et la hauteur
+// écrites sur la pyramide, et on refait B × h ÷ 3.
+function corrVfPyramide3e(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p = formeVraiFaux(q);
+  if (cv?.kind !== "solide_3d" || cv.solide !== "pyramide") return [...p, "il faut la pyramide dessinée"];
+  if (cv.labels?.volume || cv.display?.showFormulaHint) p.push("le dessin écrit le volume ou la formule");
+  const B = String(cv.labels?.aireBase ?? "").match(/^(\d+) cm²$/)?.[1];
+  const h = String(cv.labels?.hauteur ?? "").match(/^(\d+) cm$/)?.[1];
+  const m = q.text.match(/^Vrai ou faux : son volume est (\d+) cm³\.$/);
+  if (!B || !h) return [...p, "aire de base ou hauteur illisibles"];
+  return [...p, ...verdict(q, m ? Number(m[1]) * 3 === Number(B) * Number(h) : null)];
+}
+
 const P = "3e_volume_pyramide_cone_reduction_tpl_";
 export const CORRECTEURS: CorrecteursMaths = {
+  "3e_volume_pyramide_tpl_vf_tiers": corrVfPyramide3e,
   ...correcteursPyramideCone("3e_"),
   [`${P}1`]: reduit,
   [`${P}2`]: diviseQuand,

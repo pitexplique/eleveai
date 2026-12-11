@@ -92,7 +92,92 @@ function solideCanvas(
   };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e → la 4e). Frédéric :
+// « trop de phrases, il manque des questions courtes, vrai ou faux, avec
+// dessin » ; « il y a des élèves faibles ». Les cotes sont SUR le dessin, la
+// phrase ne dit que le volume proposé. Pièges : additionner les dimensions,
+// l'aire d'une face, le volume × k au lieu de × k³, le diamètre pris pour le
+// rayon. La pyramide (oublier le ÷ 3) est dans volumes-pyramide-cone.bank.ts.
+// Correcteur : correcteurs/volumes.ts (corrVfVolume).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfVol(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: explication,
+    canvas,
+  };
+}
+const autreVol = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && Number.isInteger(x) && x !== juste));
+/** ★1 : pavé droit coté : L × l × h. */
+function genVfVolPave() {
+  const L = randomInt(3, 9), l = randomInt(2, L - 1), h = randomInt(2, 8);
+  const juste = L * l * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVol(juste, [L + l + h, L * l, 2 * (L * l + L * h + l * h), L * l + h]);
+  return vfVol(
+    `Vrai ou faux : son volume est ${dit} cm³.`,
+    vrai,
+    `Volume du pavé = longueur × largeur × hauteur = ${L} × ${l} × ${h} = ${juste} cm³.`,
+    solideCanvas({
+      solide: "pave_droit",
+      dimensions: { longueur: L, largeur: l, hauteur: h },
+      labels: { longueur: `${L} cm`, largeur: `${l} cm`, hauteur: `${h} cm` },
+      highlight: { base: false },
+      display: { showLabels: false, showDimensions: true },
+    }),
+  );
+}
+/** ★2 : cylindre coté, en π : π × r × r × h. */
+function genVfVolCylindre() {
+  const r = randomInt(2, 5), h = randomInt(2, 9);
+  const juste = r * r * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVol(juste, [2 * r * h, r * h, 4 * r * r * h, 2 * r * r * h]);
+  return vfVol(
+    `Vrai ou faux : son volume est ${dit}π cm³.`,
+    vrai,
+    `Volume du cylindre = π × r × r × h = π × ${r} × ${r} × ${h} = ${juste}π cm³ (2 × π × r × h, c’est l’aire latérale).`,
+    solideCanvas({
+      solide: "cylindre",
+      dimensions: { rayon: r, hauteur: h },
+      labels: { rayon: `${r} cm`, hauteur: `${h} cm` },
+      highlight: { base: false, hauteur: true },
+      display: { showLabels: false, showDimensions: true },
+    }),
+  );
+}
+/** ★2 : agrandissement : côté × k, volume × k³ (on compte les petits cubes). */
+function genVfVolAgrandissement() {
+  const k = randomChoice([2, 3]);
+  const juste = k * k * k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVol(juste, [k, k * k, 2 * k]);
+  const cubes: { x: number; y: number; z: number }[] = [];
+  for (let x = 0; x < k; x++) for (let y = 0; y < k; y++) for (let z = 0; z < k; z++) cubes.push({ x, y, z });
+  const text = randomChoice([
+    `Vrai ou faux : ce grand cube contient ${dit} petits cubes.`,
+    `Vrai ou faux : côté ${k === 2 ? "doublé" : "triplé"}, volume multiplié par ${dit}.`,
+  ]);
+  return vfVol(
+    text,
+    vrai,
+    `Le côté du grand cube vaut ${k} petits cubes : ${k} × ${k} × ${k} = ${juste} petits cubes. Les longueurs sont multipliées par ${k}, le volume par ${k}³ = ${juste}, pas par ${k}.`,
+    solideCanvas({ solide: "assemblage_cubes", cubes, highlight: { base: false }, display: { showLabels: false } }),
+  );
+}
+function gabVfVol(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "volume_solide", microId, difficulty, theme: "neutral", hint, tags: ["volume", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const volumesBank: TutorBankItemV4[] = [
+  gabVfVol("3e_volume_pave_tpl_vf_produit", "volume_pave", 1, "Longueur × largeur × hauteur.", genVfVolPave),
+  gabVfVol("3e_volume_cylindre_tpl_vf_pi", "volume_cylindre", 2, "π × rayon × rayon × hauteur.", genVfVolCylindre),
+  gabVfVol("3e_volume_agrandissement_reduction_tpl_vf_cubes", "volume_agrandissement_reduction", 2, "Côté × k : volume × k × k × k.", genVfVolAgrandissement),
   /* =========================
      VOLUME_COMPRENDRE
   ========================= */
