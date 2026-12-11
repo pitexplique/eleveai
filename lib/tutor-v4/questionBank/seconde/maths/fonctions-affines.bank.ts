@@ -14,6 +14,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { ent, gabaritVf, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -73,7 +74,97 @@ function droiteCanvas(a: number, b: number, points?: { x: number; y: number; lab
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la droite tracée (rien n'est écrit dessus). Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-fonctions-affines.ts.
+// =====================================================================
+const gabVfAff = gabaritVf("seconde", "fonctions_affines_2de");
+/** Le coefficient a en LaTeX : 2 ; -3 ; \dfrac{1}{2}. */
+const coefL = (a: number) => (Math.abs(a) === 0.5 ? `${a < 0 ? "-" : ""}\\dfrac{1}{2}` : nbL(a));
+/** L'expression ax + b en LaTeX : 2x - 3 ; -x + 1 ; \dfrac{1}{2}x + 2. */
+function exprAff(a: number, b: number): string {
+  const ax = a === 1 ? "x" : a === -1 ? "-x" : `${coefL(a)}x`;
+  return b === 0 ? ax : `${ax} ${b > 0 ? "+" : "-"} ${nbL(Math.abs(b))}`;
+}
+/** Une droite lisible : a dans ±{1, 2, 3, 1/2}, une racine entière r, b = −a·r entier entre −5 et 5. */
+function droiteAff(bNonNul = false): { a: number; b: number; r: number } {
+  for (;;) {
+    const a = un([1, 2, 3, -1, -2, -3, 0.5, -0.5]);
+    const r = ent(-3, 3);
+    const b = -a * r;
+    if (Number.isInteger(b) && Math.abs(b) <= 5 && (!bNonNul || b !== 0)) return { a, b: b + 0, r };
+  }
+}
+const dessinAff = (a: number, b: number) => ({ ...repere(-5, 5, -5, 5, [{ id: "f", type: "affine", a, b }]), titre: "Droite de f" }) as CanvasFigure;
+/** ★1 : f(x0) = k lu sur la droite ? Pièges : une case à côté, le signe, x0 lui-même. */
+function genVfAffImage() {
+  const { a, b } = droiteAff();
+  const xs = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].filter((x) => Number.isInteger(a * x + b) && Math.abs(a * x + b) <= 5);
+  const x0 = un(xs);
+  const juste = a * x0 + b + 0;
+  const faux = [juste + 1, juste - 1, -juste, x0].filter((v) => v !== juste && Math.abs(v) <= 5);
+  const vrai = pile();
+  const k = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : $f(${nbL(x0)}) = ${nbL(k)}$.`, vrai, `Au-dessus de $x = ${nbL(x0)}$, la droite passe à la hauteur $${nbL(juste)}$ : $f(${nbL(x0)}) = ${nbL(juste)}$.`, dessinAff(a, b));
+}
+/** ★2 : le coefficient directeur vaut m ? Pièges : le signe, l'ordonnée à l'origine, l'inverse. */
+function genVfAffCoef() {
+  const { a, b } = droiteAff(true);
+  const faux = [-a, b, 1 / a].filter((v) => v !== a && (Number.isInteger(v) || Math.abs(v) === 0.5));
+  const vrai = pile();
+  const m = vrai ? a : un(faux);
+  return vf(
+    `Vrai ou faux : le coefficient directeur de la droite est $${coefL(m)}$.`,
+    vrai,
+    `Quand $x$ augmente de $${Math.abs(a) === 0.5 ? 2 : 1}$, la droite ${a > 0 ? "monte" : "descend"} de $${Math.abs(a) === 0.5 ? 1 : nbL(Math.abs(a))}$ : le coefficient directeur est $${coefL(a)}$.`,
+    dessinAff(a, b),
+  );
+}
+/** ★2 : la droite est-elle celle de f(x) = mx + p ? Pièges : a et b échangés, un signe changé. */
+function genVfAffExpression() {
+  const { a, b } = droiteAff(true);
+  const faux: [number, number][] = [[a, -b], [-a, b]];
+  if (Number.isInteger(a) && b !== a) faux.push([b, a]);
+  const vrai = pile();
+  const [m, p] = vrai ? [a, b] : un(faux);
+  return vf(
+    `Vrai ou faux : c'est la droite de $f(x) = ${exprAff(m, p)}$.`,
+    vrai,
+    `La droite coupe l'axe vertical en $${nbL(b)}$ (l'ordonnée à l'origine) et son coefficient directeur est $${coefL(a)}$ : $f(x) = ${exprAff(a, b)}$.`,
+    dessinAff(a, b),
+  );
+}
+/** ★1 : f(x) > 0 (ou < 0) pour tout x > r (ou x < r) ? Pièges : le mauvais côté, la mauvaise racine. */
+function genVfAffSigne() {
+  const { a, b, r: r0 } = droiteAff();
+  const vrai = pile();
+  for (;;) {
+    const r = un([r0, r0, r0 + 1, r0 - 1, b]);
+    const cote = un([">", "<"]);
+    const sig = un([">", "<"]);
+    const d = cote === ">" ? 1 : -1;
+    const s = sig === ">" ? 1 : -1;
+    const ok = a * d * s > 0 && (a * r + b) * s >= 0;
+    if (ok !== vrai) continue;
+    const signeDroite = a > 0 ? "<" : ">";
+    return vf(
+      `Vrai ou faux : $f(x) ${sig} 0$ pour tout $x ${cote} ${nbL(r)}$.`,
+      vrai,
+      `La droite coupe l'axe horizontal en $x = ${nbL(r0)}$ et ${a > 0 ? "monte" : "descend"} : $f(x) > 0$ pour $x ${a > 0 ? ">" : "<"} ${nbL(r0)}$ et $f(x) < 0$ pour $x ${signeDroite} ${nbL(r0)}$.`,
+      dessinAff(a, b),
+    );
+  }
+}
+
 export const fonctionsAffinesBank: TutorBankItemV4[] = [
+  gabVfAff("seconde_aff_tpl_vf_image", "affine_calculer_image", 1, "Pars de x sur l'axe horizontal, monte jusqu'à la droite, lis la hauteur.", genVfAffImage),
+  gabVfAff("seconde_aff_tpl_vf_coef", "affine_determiner_expression", 2, "Avance de 1 vers la droite : de combien la droite monte-t-elle (ou descend-elle) ?", genVfAffCoef),
+  gabVfAff("seconde_aff_tpl_vf_expression", "affine_forme", 2, "b se lit sur l'axe vertical, a est la pente de la droite.", genVfAffExpression),
+  gabVfAff("seconde_aff_tpl_vf_signe", "affine_signe", 1, "f(x) > 0 là où la droite est au-dessus de l'axe horizontal.", genVfAffSigne),
   /* ===================== AFFINE_FORME ===================== */
 
   {
