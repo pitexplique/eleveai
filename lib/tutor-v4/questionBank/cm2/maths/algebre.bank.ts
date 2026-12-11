@@ -6,6 +6,7 @@
 // margouillats de la vidéo (manim/scripts/cm2/algebre.py). L'item « requin »
 // (3e contexte réunionnais de la micro relation) est retiré : Réunion ≤ 4 %.
 
+import { vfAlgebreCm2 } from "./vf-algebre";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { algebreGabaritsCm2 } from "./algebre-outils";
 
@@ -63,6 +64,7 @@ function algebreCanvas(data: {
 }
 
 export const algebreBank: TutorBankItemV4[] = [
+  ...vfAlgebreCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-algebre.ts)
   // ============================================================
   // ALGEBRE_EGALITE
   // ============================================================
