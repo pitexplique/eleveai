@@ -5,6 +5,8 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, qcm, un } from "../../lycee-commun";
+import type { CanvasFigure } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, gabaritVf, pile, repere, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "systemes_determinant", "2de_");
 const M1 = "systeme_determinant";
@@ -172,7 +174,93 @@ const Q_PARA = [
 
 /* ───────────────── banque ───────────────── */
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ───────────────── */
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou
+// faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même système
+// de la terminale jusqu'au CP ». Les deux équations sont tracées : deux droites
+// sécantes (une solution, lue au croisement), ou parallèles (déterminant nul).
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-systemes-determinant.ts.
+const gabVfSd = gabaritVf("seconde", "systemes_determinant");
+type EqVf = { a: number; b: number; c: number };
+const TITRE_SD = "1re équation en bleu, 2e en orange";
+const sysVf = (e: EqVf, f: EqVf) => accolade(eq(e.a, e.b, e.c, "x", "y"), eq(f.a, f.b, f.c, "x", "y"));
+/** Les deux droites : a x + b y = c, soit y = (c − a x) ÷ b. */
+const dessinSd = (e: EqVf, f: EqVf) =>
+  ({
+    ...repere(-5, 5, -5, 5, [
+      { id: "d1", type: "affine", a: -e.a / e.b, b: e.c / e.b, couleur: BLEU },
+      { id: "d2", type: "affine", a: -f.a / f.b, b: f.c / f.b, couleur: ORANGE },
+    ]),
+    size: { width: 300, height: 300 },
+    titre: TITRE_SD,
+  }) as CanvasFigure;
+/** Deux droites sécantes en un nœud (x0 ; y0) du quadrillage, bien visibles dans le cadre. */
+function secantesVf() {
+  for (;;) {
+    const x0 = entre(-3, 3), y0 = entre(-3, 3);
+    const e = { a: nz(-3, 3), b: nz(-3, 3), c: 0 }, f = { a: nz(-3, 3), b: nz(-3, 3), c: 0 };
+    if (e.a * f.b === e.b * f.a) continue;
+    e.c = e.a * x0 + e.b * y0;
+    f.c = f.a * x0 + f.b * y0;
+    // Pentes raisonnables : la droite traverse le cadre en biais.
+    if ([e, f].some((g) => Math.abs(g.a / g.b) > 3 || Math.abs(g.c / g.b) > 6)) continue;
+    return { e, f, x0, y0 };
+  }
+}
+/** Deux droites parallèles distinctes, dans le cadre. */
+function parallelesVf() {
+  for (;;) {
+    const e = { a: nz(-3, 3), b: nz(-3, 3), c: entre(-6, 6) };
+    const k = un([1, 2, -1, -2]);
+    const f = { a: k * e.a, b: k * e.b, c: entre(-6, 6) };
+    if (f.c === k * e.c || Math.abs(e.a / e.b) > 3 || Math.abs(e.c / e.b) > 4 || Math.abs(f.c / f.b) > 4) continue;
+    return { e, f };
+  }
+}
+/** ★1 : la solution lue au croisement. Pièges : coordonnées échangées, un nœud voisin. */
+function genVfSdSolution() {
+  for (;;) {
+    const { e, f, x0, y0 } = secantesVf();
+    const faux = [[y0, x0], [x0 + 1, y0], [x0, y0 - 1]].filter(([x, y]) => x !== x0 || y !== y0);
+    const vrai = pile();
+    const [x, y] = vrai ? [x0, y0] : un(faux);
+    return vf(
+      `Vrai ou faux : $${sysVf(e, f)}$ a pour solution $(${x}\\,;${y})$.`,
+      vrai,
+      `Les deux droites se croisent au point $(${x0}\\,;${y0})$ : c'est l'unique solution (on peut vérifier en remplaçant dans les deux équations).`,
+      dessinSd(e, f),
+    );
+  }
+}
+/** ★1 : une seule solution, ou aucune ? Sécantes : une seule ; parallèles distinctes : aucune. */
+function genVfSdNombre() {
+  const sec = pile();
+  const { e, f } = sec ? secantesVf() : parallelesVf();
+  const dit = un(["une seule solution", "aucune solution"]);
+  return vf(
+    `Vrai ou faux : $${sysVf(e, f)}$ ${dit === "aucune solution" ? "n'a" : "a"} ${dit}.`,
+    (dit === "une seule solution") === sec,
+    sec ? "Les deux droites se coupent en un point : une seule solution." : "Les deux droites sont parallèles et distinctes : aucun point commun, aucune solution.",
+    dessinSd(e, f),
+  );
+}
+/** ★2 : le déterminant est-il nul ? Nul ⇔ droites parallèles. */
+function genVfSdDeterminant() {
+  const sec = pile();
+  const { e, f } = sec ? secantesVf() : parallelesVf();
+  const d = e.a * f.b - e.b * f.a;
+  return vf(
+    `Vrai ou faux : le déterminant de $${sysVf(e, f)}$ est nul.`,
+    !sec,
+    `Déterminant : $${e.a} \\times ${pm(f.b)} - ${pm(e.b)} \\times ${pm(f.a)} = ${d}$. ${sec ? "Non nul : les droites sont sécantes." : "Nul : les droites sont parallèles, comme sur le dessin."}`,
+    dessinSd(e, f),
+  );
+}
+
 export const systemesDeterminantBank: TutorBankItemV4[] = [
+  gabVfSd("2de_systeme_cramer_tpl_vf_solution", M2, 1, "La solution du système, c'est le point où les deux droites se croisent.", genVfSdSolution),
+  gabVfSd("2de_systeme_determinant_tpl_vf_nombre", M1, 1, "Droites sécantes : une solution. Parallèles distinctes : aucune.", genVfSdNombre),
+  gabVfSd("2de_systeme_determinant_tpl_vf_determinant", M1, 2, "Déterminant nul ⇔ droites parallèles (ou confondues).", genVfSdDeterminant),
   /* ─────────────── systeme_determinant ─────────────── */
   tpl(M1, 1, 1, "Fais a × b' − a' × b avec les coefficients des inconnues, sans toucher aux seconds membres.", () => {
     const s = quelconque();
