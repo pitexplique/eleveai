@@ -5,6 +5,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, qcm, un } from "../../lycee-commun";
+import { courbePoints, gabaritVf, nbL, pile, repere as repereVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "polynomes_division", "2de_");
 const M1 = "poly_racine_factoriser";
@@ -145,7 +146,102 @@ const CALCS = [
 
 /* ───────────────── banque ───────────────── */
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». La courbe d'un polynôme de degré 3 : ses racines (là où
+   elle coupe l'axe), son signe, le reste P(a) se LISENT. Aides : ./vf-dessin.ts ;
+   correcteur : correcteurs/vf-polynomes-division.ts. */
+
+const gabVfPd = gabaritVf("seconde", "polynomes_division");
+/**
+ * P(x) = k(x − r1)(x − r2)(x − r3), racines entières distinctes de −4 à 4, tracée
+ * de r1 − 1 à r3 + 1, dix points par unité (chaque entier est un point du tracé) ;
+ * k choisi pour que la courbe tienne dans le cadre et que ses bosses se voient.
+ */
+function cubiqueVf() {
+  for (;;) {
+    const rs = [...new Set([entre(-4, 4), entre(-4, 4), entre(-4, 4)])].sort((p, q) => p - q);
+    if (rs.length < 3 || rs[2] - rs[0] > 7) continue;
+    const a = rs[0] - 1, b = rs[2] + 1;
+    const s = un([1, -1]);
+    for (const k0 of [1, 0.5, 0.25]) {
+      const k = s * k0;
+      const f = (x: number) => k * (x - rs[0]) * (x - rs[1]) * (x - rs[2]);
+      const ys = Array.from({ length: 10 * (b - a) + 1 }, (_, i) => f(a + i / 10));
+      const bosse = Math.max(...ys.filter((_, i) => a + i / 10 > rs[0] && a + i / 10 < rs[2]).map(Math.abs));
+      if (Math.max(...ys.map(Math.abs)) > 7 || bosse < 1) continue;
+      const cv = { ...repereVf(-6, 6, -8, 8, [courbePoints("P", f, a, b, undefined, 10 * (b - a))]), titre: "Courbe de P" } as CanvasFigure;
+      return { rs, a, b, f, cv };
+    }
+  }
+}
+/** ★1 : v est-il une racine ? Pièges : −r, P(0), un entier voisin. */
+function genVfPdRacine() {
+  const { rs, a, b, f, cv } = cubiqueVf();
+  const r = un(rs);
+  const pieges = [-r, f(0), r + 1, r - 1, a, b].filter((v) => Number.isInteger(v) && v >= a && v <= b && !rs.includes(v));
+  const vrai = pile();
+  const v = vrai ? r : un(pieges);
+  return vf(`Vrai ou faux : $${nbL(v)}$ est une racine de $P$.`, vrai, `Les racines sont les abscisses où la courbe coupe l'axe horizontal : $${rs.join("$, $")}$.`, cv);
+}
+/** ★1 : x − a facteur de P(x) ? Piège : le signe (x + r au lieu de x − r). */
+function genVfPdFacteur() {
+  for (;;) {
+    const { rs, a, b, cv } = cubiqueVf();
+    const r = un(rs);
+    if (r === 0) continue;
+    const pieges = [-r, r + 1, r - 1, a, b].filter((v) => v !== 0 && v >= a && v <= b && !rs.includes(v));
+    const vrai = pile();
+    const t = vrai ? r : un(pieges);
+    return vf(
+      `Vrai ou faux : $${D1(t)}$ est un facteur de $P(x)$.`,
+      vrai,
+      `$${D1(t)}$ est un facteur exactement quand $P(${t}) = 0$, c'est-à-dire quand la courbe coupe l'axe en $x = ${t}$. Les racines sont $${rs.join("$, $")}$.`,
+      cv,
+    );
+  }
+}
+/** ★2 : le signe de P entre deux racines voisines. */
+function genVfPdSigne() {
+  const { rs, f, cv } = cubiqueVf();
+  const i = entre(0, 1);
+  const g = rs[i], d = rs[i + 1];
+  const pos = f((g + d) / 2) > 0;
+  const vrai = pile();
+  const sup = pos === vrai;
+  return vf(
+    `Vrai ou faux : $P(x) ${sup ? ">" : "<"} 0$ sur $]${g}\\,;${d}[$.`,
+    vrai,
+    `Entre $${g}$ et $${d}$, la courbe est ${pos ? "au-dessus" : "au-dessous"} de l'axe horizontal : $P(x) ${pos ? ">" : "<"} 0$.`,
+    cv,
+  );
+}
+/** ★2 : le reste de la division par x − a vaut P(a), lu sur la courbe. Pièges : P(−a), 0, une case à côté. */
+function genVfPdReste() {
+  for (;;) {
+    const { rs, a, b, f, cv } = cubiqueVf();
+    const xs = Array.from({ length: b - a + 1 }, (_, i) => a + i).filter((x) => x !== 0 && !rs.includes(x) && Number.isInteger(f(x)));
+    if (!xs.length) continue;
+    const t = un(xs);
+    const juste = f(t);
+    const pieges = [-t >= a && -t <= b ? f(-t) : NaN, 0, juste + 1, juste - 1].filter((v) => Number.isInteger(v) && v !== juste);
+    const vrai = pile();
+    const v = vrai ? juste : un(pieges);
+    return vf(
+      `Vrai ou faux : le reste de la division de $P$ par $${D1(t)}$ vaut $${nbL(v)}$.`,
+      vrai,
+      `Le reste de la division par $${D1(t)}$ vaut $P(${t})$ : au-dessus de $x = ${t}$, la courbe est à la hauteur $${nbL(juste)}$.`,
+      cv,
+    );
+  }
+}
+
 export const polynomesDivisionBank: TutorBankItemV4[] = [
+  gabVfPd("2de_poly_racine_factoriser_tpl_vf_racine", M1, 1, "Une racine est une abscisse où la courbe coupe l'axe horizontal.", genVfPdRacine),
+  gabVfPd("2de_poly_racine_factoriser_tpl_vf_facteur", M1, 1, "x − a est un facteur quand P(a) = 0 : regarde si la courbe coupe l'axe en a (attention au signe).", genVfPdFacteur),
+  gabVfPd("2de_poly_racine_factoriser_tpl_vf_signe", M1, 2, "Au-dessus de l'axe, P(x) > 0 ; au-dessous, P(x) < 0.", genVfPdSigne),
+  gabVfPd("2de_poly_division_tpl_vf_reste", M2, 2, "Le reste de la division par x − a vaut P(a) : lis la hauteur de la courbe en a.", genVfPdReste),
   /* ─────────────── poly_racine_factoriser ─────────────── */
   tpl(M1, 1, 1, "Remplace chaque x par le nombre, en commençant par les puissances.", () => {
     const n = NOM();
