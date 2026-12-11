@@ -479,7 +479,65 @@ function corrigerProbleme(q: Q): string[] {
 }
 
 const C = corrigerCalcul;
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le triangle du canvas
+// (noms, angle droit, longueurs écrites) et on refait la phrase nous-mêmes.
+function corrVfCos(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "triangle" || !cv.labels || !cv.marks?.rightAngleAt) return ["il faut le triangle rectangle dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const nomDe: Record<string, string> = cv.labels;
+  const pointDe = (n: string) => Object.keys(nomDe).find((k) => nomDe[k] === n);
+  const ra = cv.marks.rightAngleAt as string;
+  const sl = cv.sideLabels ?? {};
+  for (const v of Object.values(sl)) if (/hyp|adj|opp/i.test(String(v))) p.push(`le dessin nomme un côté : ${v}`);
+  const cleCote = (s: string) => {
+    const [a, b] = [pointDe(s[0]), pointDe(s[1])];
+    if (!a || !b || a === b) return null;
+    return [a, b].sort().join("") as string;
+  };
+  const longueur = (s: string) => {
+    const k = cleCote(s);
+    if (!k) return NaN;
+    const v = k === "AB" ? sl.AB : k === "BC" ? sl.BC : sl.CA;
+    return Number(String(v ?? "").replace(",", "."));
+  };
+  const estHyp = (s: string) => { const k = cleCote(s); return !!k && !k.includes(ra); };
+  const t = sansLatex(q.text);
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : \[([A-Z]{2})\] est l'hypoténuse\.$/))) vrai = estHyp(m[1]);
+  else if ((m = t.match(/^Vrai ou faux : \[([A-Z]{2})\] est adjacent à ∠([A-Z])\.$/))) {
+    const S = pointDe(m[2]);
+    if (!S || S === ra) return [...p, `angle ${m[2]} pas aigu`];
+    vrai = !estHyp(m[1]) && m[1].includes(m[2]);
+  } else if ((m = t.match(/^Vrai ou faux : cos ∠([A-Z]) = ([A-Z0-9]+)\/([A-Z0-9]+)\.$/))) {
+    const S = m[1];
+    if (!pointDe(S) || pointDe(S) === ra) return [...p, `angle ${S} pas aigu`];
+    const autre = Object.values(nomDe).find((n) => n !== S && pointDe(n) !== ra)!;
+    const adj = S + nomDe[ra], hyp = S + autre;
+    if (/^[A-Z]{2}$/.test(m[2])) {
+      vrai = !!cleCote(m[2]) && cleCote(m[2]) === cleCote(adj) && cleCote(m[3]) === cleCote(hyp);
+      if (Object.values(sl).some((v) => String(v).trim())) p.push("le dessin écrit des longueurs");
+    } else {
+      const [n, d] = [Number(m[2]), Number(m[3])];
+      const [la, lh] = [longueur(adj), longueur(hyp)];
+      if (Number.isNaN(la) || Number.isNaN(lh)) return [...p, "longueurs non lues sur le dessin"];
+      const lo = longueur(nomDe[ra] + autre);
+      if (Math.abs(la * la + lo * lo - lh * lh) > 1e-9) p.push(`triangle non rectangle : ${la}, ${lo}, ${lh}`);
+      vrai = n === la && d === lh;
+    }
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_cos_cotes_tpl_vf_hyp": corrVfCos,
+  "4e_cos_cotes_tpl_vf_adjacent": corrVfCos,
+  "4e_cos_definition_tpl_vf_formule": corrVfCos,
+  "4e_cos_definition_tpl_vf_valeurs": corrVfCos,
   // Côtés
   "4e_cos_cotes_tpl_1": corrigerCotes,
   "4e_cos_cotes_tpl_3_angle_droit": corrigerCotes,

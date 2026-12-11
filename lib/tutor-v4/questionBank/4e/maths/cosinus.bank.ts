@@ -1486,7 +1486,83 @@ function genDefiPerimetre() {
    BANK
 ========================= */
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le triangle est dessiné, les
+// côtés ne portent AUCUN nom (« hypoténuse »…) : l'élève lit l'angle droit.
+// Correcteur : correcteurs/cosinus.ts (corrVfCos, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfCos(text: string, vrai: boolean, explication: string, canvas: unknown) {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas };
+}
+const segVf = (s: string) => `$[${s}]$`;
+/** ★1 : l'hypoténuse = le côté en face de l'angle droit. */
+function genVfCosHyp() {
+  const t = tirerTriangle();
+  const c = configurer(t);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? c.hyp : randomChoice([c.adj, c.opp]);
+  return vfCos(
+    `Vrai ou faux : ${segVf(dit)} est l'hypoténuse.`,
+    vrai,
+    `L'angle droit est en $${t.A}$ (le petit carré). L'hypoténuse est le côté en face : ${segVf(c.hyp)}.` +
+      (vrai ? "" : ` ${segVf(dit)} part de $${t.A}$ : c'est un côté de l'angle droit.`),
+    figure(c, {}),
+  );
+}
+/** ★1 : le côté adjacent touche l'angle ET n'est pas l'hypoténuse. */
+function genVfCosAdjacent() {
+  const t = tirerTriangle();
+  const c = configurer(t);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? c.adj : randomChoice([c.hyp, c.opp]);
+  return vfCos(
+    `Vrai ou faux : ${segVf(dit)} est adjacent à $\\widehat{${c.S}}$.`,
+    vrai,
+    `Le côté adjacent à $\\widehat{${c.S}}$ part de $${c.S}$ et n'est pas l'hypoténuse : c'est ${segVf(c.adj)}. ` +
+      `${segVf(c.hyp)} est l'hypoténuse (en face de l'angle droit), ${segVf(c.opp)} est l'opposé.`,
+    figure(c, {}),
+  );
+}
+/** ★2 : la formule, lettres seulement : adjacent ÷ hypoténuse. */
+function genVfCosFormule() {
+  const t = tirerTriangle();
+  const c = configurer(t);
+  const vrai = Math.random() < 0.5;
+  const [n, d] = vrai ? [c.adj, c.hyp] : randomChoice([[c.opp, c.hyp], [c.hyp, c.adj], [c.adj, c.opp]]);
+  return vfCos(
+    `Vrai ou faux : $\\cos \\widehat{${c.S}} = \\dfrac{${n}}{${d}}$.`,
+    vrai,
+    `cos = adjacent ÷ hypoténuse. Pour $\\widehat{${c.S}}$ : l'adjacent est ${segVf(c.adj)}, l'hypoténuse ${segVf(c.hyp)}, donc $\\cos \\widehat{${c.S}} = \\dfrac{${c.adj}}{${c.hyp}}$.`,
+    figure(c, {}),
+  );
+}
+/** ★2 : les trois longueurs sont écrites : quel quotient est le cosinus ? */
+function genVfCosValeurs() {
+  const t = tirerTriangle();
+  const c = configurer(t);
+  const [p, q, r] = randomChoice(TRIPLETS.slice(0, 3));
+  const [a, o] = Math.random() < 0.5 ? [p, q] : [q, p];
+  const vrai = Math.random() < 0.5;
+  const [n, d] = vrai ? [a, r] : randomChoice([[o, r], [r, a], [a, o]]);
+  return vfCos(
+    `Vrai ou faux : $\\cos \\widehat{${c.S}} = \\dfrac{${n}}{${d}}$.`,
+    vrai,
+    `L'adjacent à $\\widehat{${c.S}}$ mesure ${a}, l'hypoténuse ${r} : $\\cos \\widehat{${c.S}} = \\dfrac{${a}}{${r}}$.`,
+    figure(c, { adj: String(a), opp: String(o), hyp: String(r) }),
+  );
+}
+function gabVfCos(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "trigo_cosinus", microId, difficulty, theme: "neutral", hint, tags: ["trigo_cosinus", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const cosinusBank: TutorBankItemV4[] = [
+  gabVfCos("4e_cos_cotes_tpl_vf_hyp", "cos_cotes", 1, "L'hypoténuse est en face de l'angle droit.", genVfCosHyp),
+  gabVfCos("4e_cos_cotes_tpl_vf_adjacent", "cos_cotes", 1, "L'adjacent touche l'angle et n'est pas l'hypoténuse.", genVfCosAdjacent),
+  gabVfCos("4e_cos_definition_tpl_vf_formule", "cos_definition", 2, "cos = adjacent ÷ hypoténuse.", genVfCosFormule),
+  gabVfCos("4e_cos_definition_tpl_vf_valeurs", "cos_definition", 2, "Repère l'adjacent et l'hypoténuse sur le dessin.", genVfCosValeurs),
   /* =========================
      COS_COTES
   ========================= */
