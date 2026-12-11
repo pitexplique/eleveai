@@ -43,7 +43,49 @@ function figCylindre(r: number, h: number, u: string, inconnue: "longueur" | "la
   return figure([P], "Le patron d'un cylindre : un rectangle et deux disques");
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// UN dépliage dessiné, juste ou avec un défaut ; la phrase tient en 8 mots.
+// ★1 : défauts visibles d'un coup d'œil (deux disques du même côté, une face
+// qui manque) ; ★2 : défauts de mesure (rectangle trop court, triangle faux).
+// Ids écrits en dur : `tpl` numérote dans l'ordre, on n'y touche pas.
+// Correcteurs : correcteurs/patron-prisme-cylindre.ts (corrVf…).
+const vfPatron = (text: string, vrai: boolean, explanation: string, canvas: ReturnType<typeof figure>) =>
+  ({ text, format: "qcm", choices: un([["vrai", "faux"], ["faux", "vrai"]]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas }) as ReturnType<typeof court>;
+function genVfPatronCylindre(etoile: 1 | 2) {
+  const r = entre(2, 5), h = entre(r + 2, 3 * r);
+  const vrai = Math.random() < 0.5;
+  const defaut = un(etoile === 1 ? (["disques_meme_cote", "disque_manquant"] as const) : (["rectangle_diametre", "rectangle_demi_perimetre", "disque_trop_grand"] as const));
+  const P = vrai ? patronCylindre(r, h, { decalageHaut: un([0, 0.5, 1]), decalageBas: un([0, 0.5, 1]) }) : patronCylindre(r, h, { defaut });
+  return vfPatron(
+    un(["Vrai ou faux : ce dépliage est un patron de cylindre.", "Vrai ou faux : ce dépliage se plie en cylindre."]),
+    vrai,
+    expliquer(DEF_C, "on vérifie un disque de chaque côté, et la longueur du rectangle : le tour du disque.", `rayon ${r} cm : la longueur doit valoir 2 × 3,14 × ${r} ≈ ${fr(peri(r))} cm.`, vrai ? "Vrai." : "Faux."),
+    figure([P], `Un dépliage : rayon ${r} cm, hauteur ${h} cm`),
+  );
+}
+function genVfPatronPrisme(etoile: 1 | 2) {
+  const { a, b, c, h } = dimsP();
+  const vrai = Math.random() < 0.5;
+  const defaut = un(etoile === 1 ? (["deux_triangles_meme_cote", "rectangle_manquant"] as const) : (["rectangle_trop_large", "triangle_faux"] as const));
+  const P = vrai ? patronPrisme(a, b, c, h) : patronPrisme(a, b, c, h, { defaut });
+  return vfPatron(
+    un(["Vrai ou faux : ce dépliage est un patron de prisme.", "Vrai ou faux : ce dépliage se plie en prisme."]),
+    vrai,
+    expliquer(DEF_P, "on vérifie trois rectangles, un triangle de chaque côté de la bande, et les longueurs qui se touchent.", `base ${a} cm, ${b} cm, ${c} cm ; hauteur ${h} cm.`, vrai ? "Vrai." : "Faux."),
+    figure([P], `Un dépliage : base triangle ${a} cm, ${b} cm, ${c} cm ; hauteur ${h} cm`),
+  );
+}
+const gabPC = (id: string, difficulty: number, hint: string, generate: () => ReturnType<typeof court>) =>
+  ({ kind: "template", id, niveau: "5e", matiere: "maths", notionId: "volume_solide", microId: "patron_prisme_cylindre", difficulty, theme: "neutral", hint, tags: ["patron", "espace", "template", "vrai_faux"], generate }) as unknown as ReturnType<typeof tpl>;
+
 export const patronPrismeCylindreBank = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabPC("patron_prisme_cylindre_tpl_vf_dessin", 1, "Un disque de chaque côté du rectangle.", () => genVfPatronCylindre(1)),
+  gabPC("patron_prisme_cylindre_tpl_vf_dessin_2", 2, "La longueur du rectangle fait le tour du disque.", () => genVfPatronCylindre(2)),
+  gabPC("patron_prisme_cylindre_tpl_vf_dessin_3", 1, "Trois rectangles et un triangle de chaque côté.", () => genVfPatronPrisme(1)),
+  gabPC("patron_prisme_cylindre_tpl_vf_dessin_4", 2, "Chaque rectangle a la largeur d’un côté du triangle.", () => genVfPatronPrisme(2)),
   tpl(1, "La longueur du rectangle s'enroule autour du disque : c'est son périmètre.", () => {
     const { r, h, u } = dimsC();
     const L = peri(r);

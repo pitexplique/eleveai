@@ -2,7 +2,7 @@ import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
 import { longueursDe, reponseLongueur, reponseQcm } from "@/lib/tutor-v4/questionBank/outils-geometrie";
-import { cotesVraies, estPatronCylindre, estPatronPrisme, longueurInconnue, texteNet, unSeulVrai } from "@/lib/tutor-v4/questionBank/patrons-outils";
+import { cotesVraies, estPatronCylindre, estPatronPrisme, longueurInconnue, panneauxDe, texteNet, unSeulVrai } from "@/lib/tutor-v4/questionBank/patrons-outils";
 
 // LES CORRECTEURS DE patron-prisme-cylindre.bank.ts (06/11/2026) : dimensions relues dans le
 // TEXTE, périmètre recalculé, dépliages jugés sur leurs pièces. Vide = juste.
@@ -18,7 +18,35 @@ const aire = (q: Q, x: number, u: string) => {
 };
 const nombreSeul = (q: Q, x: number) => (Number(q.expected[0]) === x ? [] : [`attendu ${q.expected[0]}, juste ${x}`]);
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Les mesures sont relues dans la légende du dessin (« rayon 3 cm, hauteur 7 cm »).
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 12) p.push(`phrase trop longue : ${q.text}`);
+  return p;
+}
+const legendeNombres = (q: Q) => [...String((q.canvas as any)?.description ?? "").matchAll(/(\d+) cm/g)].map((m) => Number(m[1]));
+const corrVfPatronCylindre = (q: Q) => {
+  const pan = panneauxDe(q);
+  const [r, h] = legendeNombres(q);
+  if (pan.length !== 1 || !r || !h || !/cylindre/.test(q.text)) return ["un seul dépliage, rayon et hauteur attendus"];
+  return vfReponse(q, estPatronCylindre(pan[0], r, h), "dépliage relu");
+};
+const corrVfPatronPrisme = (q: Q) => {
+  const pan = panneauxDe(q);
+  const [a, b, c, h] = legendeNombres(q);
+  if (pan.length !== 1 || !h || !/prisme/.test(q.text)) return ["un seul dépliage, base et hauteur attendues"];
+  return vfReponse(q, estPatronPrisme(pan[0], a, b, c, h), "dépliage relu");
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  patron_prisme_cylindre_tpl_vf_dessin: corrVfPatronCylindre,
+  patron_prisme_cylindre_tpl_vf_dessin_2: corrVfPatronCylindre,
+  patron_prisme_cylindre_tpl_vf_dessin_3: corrVfPatronPrisme,
+  patron_prisme_cylindre_tpl_vf_dessin_4: corrVfPatronPrisme,
   patron_prisme_cylindre_tpl_1: (q) => {
     const [r] = l(q);
     return [...cotesVraies({ ...q, canvas: undefined } as Q), ...reponseLongueur(q, P(r.v), r.u)];
