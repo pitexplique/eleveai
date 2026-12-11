@@ -489,7 +489,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
       "Les deux fractions ont le même dénominateur : 1 cinquième plus 2 cinquièmes font 3 cinquièmes. 1/5 + 2/5 = 3/5."
     ),
     tags: ["fraction_calcul", "addition", "canvas"],
-    canvas: barresVf([1, 5], [2, 5], "1/5 et 2/5"),
+    canvas: barresVf([1, 5], [2, 5]),
   },
   {
     kind: "fixed",
@@ -543,7 +543,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
       "1/2 = 2/4, car on multiplie numérateur et dénominateur par 2. Donc 1/2 + 1/4 = 2/4 + 1/4 = 3/4."
     ),
     tags: ["fraction_calcul", "addition", "canvas"],
-    canvas: barresVf([1, 2], [1, 4], "1/2 et 1/4"),
+    canvas: barresVf([1, 2], [1, 4]),
   },
   {
     kind: "fixed",
@@ -698,7 +698,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
         expected: attendusFraction(a + b, d),
         comparator: "fraction_decimal_equivalent",
         explanation: expl(`${a}/${d} + ${b}/${d} = (${a} + ${b})/${d} = ${a + b}/${d}.`),
-        canvas: barresVf([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
+        canvas: barresVf([a, d], [b, d]),
       };
     },
   },
@@ -1369,7 +1369,7 @@ export const fractionsCalculBank: TutorBankItemV4[] = [
           `Pris : ${a}/${d} + ${b}/${d} = ${a + b}/${d}. Le tout vaut ${d}/${d} : il reste ${d}/${d} − ${a + b}/${d} = ${n}/${d}.`
         ),
         // Les deux parts prises, côte à côte ; le reste, c'est à l'élève de le trouver.
-        canvas: barresVf([a, d], [b, d], `${a}/${d} et ${b}/${d}`),
+        canvas: barresVf([a, d], [b, d]),
       };
     },
   },

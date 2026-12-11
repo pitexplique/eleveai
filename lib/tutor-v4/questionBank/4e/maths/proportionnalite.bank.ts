@@ -3389,7 +3389,7 @@ function genVfPctGrille(): QVfPr {
 /** ★2 : p % de N, sur une grille de N cases rangées en lignes égales. Pièges : la partie blanche, une ligne de trop ou de moins, p. */
 function genVfPctDe(): QVfPr {
   const [rows, ps] = randomChoice([[10, [10, 20, 30, 40, 60, 70, 80, 90]], [4, [25, 75]], [5, [20, 40, 60, 80]]] as const);
-  const p = randomChoice(ps as readonly number[]);
+  const p = randomChoice([...ps] as number[]);
   const cols = randomInt(2, 8);
   const N = rows * cols;
   const juste = (p * N) / 100;
