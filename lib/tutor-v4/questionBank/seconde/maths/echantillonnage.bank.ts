@@ -13,7 +13,8 @@
 //   simulation_frequence           — Simuler et observer les frequences
 //   echantillon_interpreter        — Interpreter un resultat de simulation
 
-import type { DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 import { PRENOMS } from "@/lib/tutor-v4/questionBank/6e/maths/entiers.bank";
 
 /* =========================================================================
@@ -142,7 +143,90 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur le graphique de la simulation (rien d'écrit sur les barres). Aides :
+ * ./vf-dessin.ts ; correcteur : correcteurs/vf-echantillonnage.ts.
+ * ===================================================================== */
+const gabVfEc = V.gabaritVf("seconde", "echantillonnage_simulation");
+const grapheEc = (type: "barres" | "courbe", labels: string[], valeurs: number[], step: number, axeY: string, title: string): CanvasFigure =>
+  ({
+    kind: "stat_graph",
+    graphType: type,
+    title,
+    data: labels.map((label, i) => ({ label, value: valeurs[i] })),
+    display: { showLabels: true, showValues: false, showAxis: true, step, axeY },
+    size: { width: 340, height: 230 },
+  }) as CanvasFigure;
+/** ★1 : la fréquence de « Pile » (ou d'une face du dé) est f ? Pièges : une graduation de trop, l'autre issue, l'effectif sur 100. */
+function genVfEcFrequence() {
+  for (;;) {
+    const piece = V.pile();
+    const issues = piece ? ["Pile", "Face"] : ["1", "2", "3", "4", "5", "6"];
+    const N = piece ? V.un([20, 40, 50]) : V.un([50, 60]);
+    const pas = piece ? (N === 50 ? 5 : 2) : 2;
+    const eff = issues.map(() => pas * V.ent(1, piece ? 15 : 7));
+    eff[eff.length - 1] = N - eff.slice(0, -1).reduce((a, b) => a + b, 0);
+    if (eff[eff.length - 1] < pas || eff.some((e) => e > 30) || new Set(eff).size < eff.length) continue;
+    const i = V.ent(0, issues.length - 1);
+    const f = (n: number) => Math.round((n / N) * 100) / 100;
+    if (issues.some((_, k) => !Number.isInteger((eff[k] / N) * 100))) continue;
+    const juste = f(eff[i]);
+    const faux = [f(eff[i] + pas), f(eff[i] - pas), f(eff[(i + 1) % issues.length]), eff[i] / 100].filter((x) => x !== juste && x > 0 && x < 1);
+    const vrai = V.pile();
+    const x = vrai ? juste : V.un(faux);
+    const nom = piece ? `« ${issues[i]} »` : `la face $${issues[i]}$`;
+    return V.vf(
+      `Vrai ou faux : la fréquence de ${nom} est $${V.nbL(x)}$.`,
+      vrai,
+      `On lit $${eff[i]}$ pour ${nom} sur $${N}$ lancers : $\\dfrac{${eff[i]}}{${N}} = ${V.nbL(juste)}$.`,
+      grapheEc("barres", issues, eff, pas, "effectif", `${N} lancers ${piece ? "d'une pièce" : "d'un dé"}`),
+    );
+  }
+}
+/** ★1 : k échantillons sur 8 dépassent 50 % ? On compte les barres au-dessus de 50. Pièges : un de plus ou de moins, ceux du dessous. */
+function genVfEcFluctuation() {
+  for (;;) {
+    const v = Array.from({ length: 8 }, () => V.un([20, 30, 40, 60, 70, 80]));
+    const juste = v.filter((x) => x > 50).length;
+    if (juste === 4 || juste === 0 || juste === 8) continue;
+    const faux = [juste + 1, juste - 1, 8 - juste].filter((k) => k !== juste && k >= 0 && k <= 8);
+    const vrai = V.pile();
+    const k = vrai ? juste : V.un(faux);
+    return V.vf(
+      `Vrai ou faux : $${k}$ échantillons sur $8$ dépassent $50$ %.`,
+      vrai,
+      `On compte les barres qui montent au-dessus de la graduation $50$ : il y en a $${juste}$.`,
+      grapheEc("barres", v.map((_, i) => `n°${i + 1}`), v, 10, "fréquence (%)", "Fréquence de « Pile » dans 8 échantillons"),
+    );
+  }
+}
+/** ★2 : la fréquence se stabilise autour de p % ? On regarde la fin de la courbe. Pièges : le début de la courbe, ±20. */
+function genVfEcGrandsNombres() {
+  for (;;) {
+    const p = V.un([20, 30, 40, 60, 70, 80]);
+    const n = [10, 20, 50, 100, 200, 500, 1000, 2000];
+    const ecarts = [V.ent(15, 25) * (V.pile() ? 1 : -1), V.ent(-12, 12), V.ent(-8, 8), V.ent(-5, 5), V.ent(-3, 3), V.ent(-2, 2), V.ent(-1, 1), 0];
+    const f = ecarts.map((e) => p + e);
+    if (f.some((x) => x < 0 || x > 100)) continue;
+    const vrai = V.pile();
+    const x = vrai ? p : V.un([p + 20, p - 20, f[0]].filter((y) => Math.abs(y - p) >= 10 && y >= 0 && y <= 100));
+    return V.vf(
+      `Vrai ou faux : la fréquence se stabilise autour de $${x}$ %.`,
+      vrai,
+      `Quand le nombre de lancers devient grand (à droite), la courbe reste près de $${p}$ % : c'est la loi des grands nombres. Le début de la courbe ne compte pas.`,
+      grapheEc("courbe", n.map(String), f, 10, "fréquence (%)", "Fréquence selon le nombre de lancers"),
+    );
+  }
+}
+
 export const echantillonnageBank: TutorBankItemV4[] = [
+  gabVfEc("seconde_ech_tpl_vf_frequence", "simulation_frequence", 1, "Fréquence = effectif lu ÷ nombre total de lancers.", genVfEcFrequence),
+  gabVfEc("seconde_ech_tpl_vf_fluctuation", "echantillon_fluctuation", 1, "Compte les barres qui dépassent la graduation 50.", genVfEcFluctuation),
+  gabVfEc("seconde_ech_tpl_vf_grands_nombres", "echantillon_loi_grands_nombres", 2, "Regarde la fin de la courbe, quand le nombre de lancers est grand.", genVfEcGrandsNombres),
   /* ===================== ECHANTILLON_FLUCTUATION ===================== */
 
   {
