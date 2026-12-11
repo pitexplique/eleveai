@@ -65,7 +65,8 @@ function verifierFigAngle(q: Q, f: FigAngle): string[] {
   }
   // Une mesure écrite dans le texte pour cet angle = la mesure dessinée.
   const m = q.text.match(/angle [A-Z]{3} mesure (\d+)°/);
-  if (m && num(m[1]) !== f.a) p.push(`le texte dit ${m[1]}°, la figure dessine ${f.a}°`);
+  // Sauf en vrai / faux (11/12/2026) : là, la phrase peut être fausse exprès.
+  if (m && num(m[1]) !== f.a && !/^Vrai ou faux : /.test(q.text)) p.push(`le texte dit ${m[1]}°, la figure dessine ${f.a}°`);
   return p;
 }
 
@@ -414,7 +415,60 @@ function corrigerParalleles(q: Q): string[] {
   return [...p, ...degresAttendus(q, v, `angle ${cherche} lu sur la figure`)];
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+const corrVfNature = (q: Q): string[] => {
+  const f = figAngle(q);
+  if (!f) return ["pas d’angle dessiné"];
+  const p = verifierFigAngle(q, f);
+  if (f.c.angle.display?.showMeasure || f.c.angle.display?.showProtractor) p.push("le dessin écrit la mesure");
+  if (f.a !== 90 && Math.abs(f.a - 90) < 25) p.push(`angle de ${f.a}° trop proche de l’angle droit pour l’œil`);
+  const m = q.text.match(/(?:l’angle ([A-Z]{3}) est|([A-Z]{3}) est un angle) (aigu|droit|obtus)\./);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  const nom = m[1] ?? m[2];
+  if (nom !== `${f.g}${f.s}${f.d}` && nom !== `${f.d}${f.s}${f.g}`) p.push(`angle ${nom} absent de la figure`);
+  return [...p, ...vfReponse(q, nature(f.a) === m[3], nature(f.a))];
+};
+const corrVfNom = (q: Q): string[] => {
+  const f = figAngle(q);
+  if (!f) return ["pas d’angle dessiné"];
+  const m = q.text.match(/(?:se nomme|est l’angle) ([A-Z])([A-Z])([A-Z])\./);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  if ([m[1], m[2], m[3]].sort().join("") !== [f.s, f.g, f.d].sort().join("")) return ["lettres du texte ≠ lettres de la figure"];
+  return vfReponse(q, m[2] === f.s, `sommet ${f.s}`);
+};
+const corrVfRapporteur = (q: Q): string[] => {
+  const f = figAngle(q);
+  if (!f) return ["pas d’angle dessiné"];
+  const p = verifierFigAngle(q, f);
+  if (!f.c.angle.display?.showProtractor) p.push("pas de rapporteur sur la figure");
+  if (f.c.angle.display?.showMeasure) p.push("le dessin écrit la mesure");
+  const m = q.text.match(/mesure (\d+)°\./);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfReponse(q, num(m[1]) === f.a, `${f.a}°`)];
+};
+const corrVfOpposes = (q: Q): string[] => {
+  const f = figPara(q);
+  if (typeof f === "string") return [f];
+  const m = q.text.match(/([A-Z]{3}) et ([A-Z]{3}) sont opposés par le sommet\./);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  const r = relation(f, m[1], m[2]);
+  if (r === "illisible") return [`angles ${m[1]}, ${m[2]} introuvables sur la figure`];
+  return vfReponse(q, r === "opposés par le sommet", r);
+};
+
 export const CORRECTEURS: CorrecteursMaths = {
+  angle_lire_tpl_vf_dessin: corrVfNature,
+  angle_lire_tpl_vf_dessin_2: corrVfNom,
+  angle_mesurer_tpl_vf_dessin: corrVfRapporteur,
+  angle_paires_tpl_vf_dessin: corrVfOpposes,
   angle_paralleles_tpl_1: corrigerParalleles,
   angle_paralleles_tpl_2: corrigerParalleles,
   angle_paralleles_tpl_3: corrigerParalleles,

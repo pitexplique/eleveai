@@ -954,7 +954,81 @@ function genMesurer(etoile: 2 | 3): Gen {
   };
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le dessin (l'ouverture,
+// les lettres, le rapporteur). Correcteurs : correcteurs/angles.ts (corrVf…).
+function vfAng(text: string, vrai: boolean, explication: string, canvas: Gen["canvas"]): Gen {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(`${explication} ${vrai ? "Vrai." : "Faux."}`),
+    canvas,
+  };
+}
+/** La nature vue sur le dessin, sans mesure écrite : loin de 90° (sauf l'angle droit, codé). */
+function genVfNature(): Gen {
+  const n = troisPoints();
+  const a = pick([pick([30, 40, 50, 60]), 90, pick([120, 130, 140, 150])]);
+  const vrai = pick([true, false]);
+  const nat = angleType(a);
+  const dit = vrai ? nat : pick(["aigu", "droit", "obtus"].filter((x) => x !== nat));
+  return vfAng(
+    pick([`Vrai ou faux : l’angle ${n.nom} est ${dit}.`, `Vrai ou faux : ${n.nom} est un angle ${dit}.`]),
+    vrai,
+    `On compare l’ouverture à l’angle droit (le coin d’une feuille) : l’angle ${n.nom} est ${nat}.`,
+    figureAngle(a, n),
+  );
+}
+/** Le nom de l'angle : le sommet au MILIEU. Le piège : le sommet au bout. */
+function genVfNom(): Gen {
+  const n = troisPoints();
+  const vrai = pick([true, false]);
+  const nom = vrai ? pick([n.nom, `${n.d}${n.s}${n.g}`]) : pick([`${n.s}${n.g}${n.d}`, `${n.g}${n.d}${n.s}`, `${n.s}${n.d}${n.g}`, `${n.d}${n.g}${n.s}`]);
+  return vfAng(
+    pick([`Vrai ou faux : cet angle se nomme ${nom}.`, `Vrai ou faux : l’angle dessiné est l’angle ${nom}.`]),
+    vrai,
+    `Le sommet de l’angle est ${n.s} : on l’écrit au milieu, ${n.nom} ou ${n.d}${n.s}${n.g}.`,
+    figureAngle(pick([40, 55, 70, 110, 125, 140]), n),
+  );
+}
+/** ★2 : le rapporteur double posé sur l'angle. Le piège : lire la mauvaise graduation (180 − a). */
+function genVfRapporteur(): Gen {
+  const n = troisPoints();
+  const a = pick([20, 30, 40, 50, 60, 70, 110, 120, 130, 140, 150, 160]);
+  const vrai = pick([true, false]);
+  const dit = vrai ? a : pick([180 - a, 180 - a, a + 10, a - 10]);
+  return vfAng(
+    pick([`Vrai ou faux : l’angle ${n.nom} mesure ${dit}°.`, `Vrai ou faux : ${n.nom} mesure ${dit}°.`]),
+    vrai,
+    `On part du 0 posé sur [${n.s}${n.d}) et on suit cette graduation : l’angle est ${angleType(a)}, il mesure ${a}°.`,
+    figureAngle(a, n, { rapporteur: "double" }),
+  );
+}
+/** ★2 : deux droites sécantes (la figure des parallèles) : opposés par le sommet, ou pas ? */
+function genVfOpposes(): Gen {
+  const F = figureParalleles(ri(40, 75));
+  const vrai = pick([true, false]);
+  const [u, v] = vrai ? pick(OPPOSES) : pick([...CORRESPONDANTS, ...ALTERNES, ["mf", "fb"], ["fb", "be"], ["ah", "hn"], ["ng", "ga"]] as [string, string][]);
+  const [x, y] = shuffle([F.angles[u as keyof typeof F.angles], F.angles[v as keyof typeof F.angles]]);
+  return vfAng(
+    pick([`Vrai ou faux : ${x} et ${y} sont opposés par le sommet.`, `Vrai ou faux : les angles ${x} et ${y} sont opposés par le sommet.`]),
+    vrai,
+    "Deux angles opposés par le sommet ont le même sommet, et leurs côtés se prolongent l’un l’autre.",
+    F.canvas,
+  );
+}
+
 export const anglesBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  tpl("angle_lire_tpl_vf_dessin", "angle_lire", 1, "Compare avec le coin d’une feuille : l’angle droit.", genVfNature),
+  tpl("angle_lire_tpl_vf_dessin_2", "angle_lire", 1, "Le sommet s’écrit au milieu du nom.", genVfNom),
+  tpl("angle_mesurer_tpl_vf_dessin", "angle_mesurer", 2, "Lis la graduation qui part de 0 sur un côté.", genVfRapporteur),
+  tpl("angle_paires_tpl_vf_dessin", "angle_paires", 2, "Opposés par le sommet : même sommet, côtés prolongés.", genVfOpposes),
   // =========================
   // ANGLE_LIRE
   // =========================
