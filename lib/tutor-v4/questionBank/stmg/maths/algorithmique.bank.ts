@@ -28,6 +28,7 @@
 // de filtres en analyse de données sont l'occasion de travailler la logique. »
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, pile, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -123,7 +124,84 @@ const GRANDEURS = [
   { nom: "stocks", variable: "stocks", unite: "unités" },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Ici le dessin est la FEUILLE DE
+// CALCUL (colonnes A, B ; lignes 1, 2, 3…) : lire une cellule, juger une
+// formule. Le reste de l'algorithmique n'a pas de dessin qui ait du sens.
+// Aides : ../../seconde/maths/vf-dessin.ts ; correcteur : correcteurs/vf-algorithmique.ts.
+// =====================================================================
+const gabVfTabF = gabaritVf("stmg", "tableur_formules");
+const gabVfTabR = gabaritVf("stmg", "tableur_recopie");
+/** Une feuille : A = n (0 à 5), B = u(n), arithmétique (+r) ou géométrique (×q). */
+function feuilleVf(geo = pile()) {
+  const u0 = geo ? ent(1, 5) : ent(2, 30), k = geo ? un([2, 3]) : un([3, 4, 5, 7, 10, 12]);
+  const u = [0, 1, 2, 3, 4, 5].map((n) => (geo ? u0 * k ** n : u0 + k * n));
+  const cv = {
+    kind: "tableau_donnees",
+    title: "Feuille de calcul",
+    headers: ["", "A", "B"],
+    rows: [{ label: "1", values: ["n", "u(n)"] }, ...u.map((v, n) => ({ label: String(n + 2), values: [String(n), String(v)] }))],
+  } as CanvasFigure;
+  return { u, k, geo, cv };
+}
+/** ★1 : lire une cellule. Pièges : la ligne voisine, la colonne A, la ligne lue comme le rang. */
+function genVfTabLire() {
+  const { u, cv } = feuilleVf();
+  const l = ent(3, 6);
+  const juste = u[l - 2];
+  const faux = [u[l - 1], u[l - 3], l - 2, u[l]].filter((v) => v !== undefined && v !== juste);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : la cellule B${l} contient $${v}$.`, vrai, `B${l} : colonne B, ligne ${l}. On y lit $${juste}$.`, cv);
+}
+/** ★1 : l'adresse d'une valeur. Pièges : la ligne voisine, le rang n pris pour le numéro de ligne. */
+function genVfTabAdresse() {
+  const { u, cv } = feuilleVf();
+  const n = ent(1, 4);
+  const vrai = pile();
+  const l = vrai ? n + 2 : un([n + 1, n + 3]);
+  return vf(`Vrai ou faux : la valeur $${u[n]}$ est dans la cellule B${l}.`, vrai, `$${u[n]}$ est en colonne B, ligne ${n + 2} : cellule B${n + 2}.`, cv);
+}
+/** ★1 : une formule pour une cellule. Pièges : le mauvais nombre, × au lieu de +, la cellule elle-même, la mauvaise ligne. */
+function genVfTabEcrire() {
+  const { u, k, geo, cv } = feuilleVf();
+  const l = ent(3, 7);
+  const op = geo ? "*" : "+";
+  const juste = `=B${l - 1}${op}${k}`;
+  const vrai = pile();
+  const prec = u[l - 3];
+  const f = vrai
+    ? juste
+    : un([`=B${l - 1}${op}${k + 1}`, `=B${l}${op}${k}`, `=B${l - 2 >= 2 ? l - 2 : l + 1}${op}${k}`, ...(prec * k !== prec + k ? [`=B${l - 1}${geo ? "+" : "*"}${k}`] : [])]);
+  return vf(`Vrai ou faux : en B${l}, on peut écrire « ${f} ».`, vrai, `On passe d'une ligne à la suivante en ${geo ? `multipliant par $${k}$` : `ajoutant $${k}$`} : en B${l}, « ${juste} ».`, cv);
+}
+/** ★2 : une formule recopiée vers le bas redonne-t-elle toute la colonne ? Pièges : + au lieu de ×, le mauvais nombre. */
+function genVfTabRecopie() {
+  const { k, geo, cv } = feuilleVf();
+  const op = geo ? "*" : "+";
+  const vrai = pile();
+  const f = vrai ? `=B2${op}${k}` : un([`=B2${geo ? "+" : "*"}${k}`, `=B2${op}${k + 1}`]);
+  return vf(`Vrai ou faux : « ${f} » en B3, recopiée vers le bas, donne la colonne B.`, vrai, `Chaque ligne s'obtient en ${geo ? `multipliant la précédente par $${k}$` : `ajoutant $${k}$ à la précédente`} : « =B2${op}${k} ».`, cv);
+}
+/** ★2 : =SOMME sur une plage. Pièges : une cellule de plus, une de moins. */
+function genVfTabSomme() {
+  const { u, cv } = feuilleVf(false);
+  const a = ent(2, 3), b = ent(a + 2, 7);
+  const S = u.slice(a - 2, b - 1).reduce((s, x) => s + x, 0);
+  const vrai = pile();
+  const v = vrai ? S : un([S - u[b - 2], S + (b < 7 ? u[b - 1] : u[a - 3] ?? 1)]);
+  return vf(`Vrai ou faux : « =SOMME(B${a}:B${b}) » affiche $${v}$.`, vrai, `B${a}:B${b} : de la ligne ${a} à la ligne ${b} comprises, $${u.slice(a - 2, b - 1).join(" + ")} = ${S}$.`, cv);
+}
+
 export const algorithmiqueBank: TutorBankItemV4[] = [
+  gabVfTabF("stmg_tab_lire_tpl_vf_cellule", "tab_lire", 1, "B4 : colonne B, ligne 4.", genVfTabLire),
+  gabVfTabF("stmg_tab_ecrire_tpl_vf_formule", "tab_ecrire_formule", 1, "La formule part de la cellule du DESSUS, avec le bon nombre et la bonne opération.", genVfTabEcrire),
+  gabVfTabF("stmg_tab_comprendre_tpl_vf_recopie", "tab_comprendre_formule", 2, "Recopiée vers le bas, B2 devient B3, B4… : vérifie chaque ligne.", genVfTabRecopie),
+  gabVfTabR("stmg_tab_adressage_tpl_vf_adresse", "tab_adressage", 1, "L'adresse : la lettre de la colonne, puis le numéro de la ligne (à gauche).", genVfTabAdresse),
+  gabVfTabR("stmg_tab_exploiter_tpl_vf_somme", "tab_exploiter_colonne", 2, "B2:B5 : de B2 à B5 COMPRIS, soit 4 cellules.", genVfTabSomme),
   /* ═══════════════════ algo_affectation ═══════════════════ */
 
   {
