@@ -336,7 +336,37 @@ function compareQuotients(q: Q): string[] {
   return texteJuste(q, m[0] < m[1] ? "<" : ">");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le point A de la droite
+// (et que seuls les entiers y sont écrits), puis la phrase, et on décide.
+function corrVfApprox(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "number_line") return ["droite graduée absente"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!(c.valeursEcrites ?? []).every((v: number) => Number.isInteger(v))) p.push("un nombre décimal est écrit sous la droite");
+  const A = (c.points ?? []).find((x: any) => x.label === "A")?.value as number | undefined;
+  if (A == null) return [...p, "pas de point A"];
+  const e = Math.floor(A + 1e-9);
+  if (Number.isInteger(A) || Math.abs(A - e - 0.5) < 1e-9) p.push(`A = ${A} : arrondi ambigu ou entier`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/arrondi.* (\d+)\.$/))) vrai = Number(m[1]) === Math.round(A);
+  else if ((m = t.match(/(\d+) est la valeur de A (par défaut|par excès)/))) vrai = Number(m[1]) === (m[2] === "par défaut" ? e : e + 1);
+  else if ((m = t.match(/(\d+) < A < (\d+)|A est entre (\d+) et (\d+)/))) {
+    const [g, d] = [Number(m[1] ?? m[3]), Number(m[2] ?? m[4])];
+    vrai = g < A && A < d;
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  approx_troncature_arrondi_tpl_vf_dessin: corrVfApprox,
+  approx_defaut_exces_tpl_vf_dessin: corrVfApprox,
+  approx_encadrer_quotient_tpl_vf_dessin: corrVfApprox,
   approx_defaut_exces_tpl_1: valeurSens,
   approx_defaut_exces_tpl_2: valeurSensQcm,
   approx_defaut_exces_tpl_3: reconnaitreSens,

@@ -751,4 +751,81 @@ const encadrerQuotient: TutorBankItemV4[] = [
   }),
 ];
 
-export const valeursApprocheesBank: TutorBankItemV4[] = [...defautExces, ...troncatureArrondi, ...encadrerQuotient];
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Le point A est sur une droite graduée de 0,1 en 0,1 ;
+// seuls les deux entiers qui l'entourent sont écrits : l'élève voit duquel A est
+// le plus proche. Correcteur : correcteurs/valeurs-approchees.ts (corrVfApprox).
+// =====================================================================
+const vfApprox = (text: string, vrai: boolean, explanation: string, e: number, x: number) => ({
+  text,
+  format: "qcm" as const,
+  choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact" as const,
+  explanation,
+  canvas: {
+    kind: "number_line", min: e - 1, max: e + 2, step: 0.1, valeursEcrites: [e - 1, e, e + 1, e + 2],
+    points: [{ value: x, label: "A" }],
+    display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+    size: { width: 380, height: 110 },
+  } as NumberLineCanvasData,
+});
+/** A = e + j/10, sans tomber sur 5 dixièmes (★1 : l'arrondi se voit). */
+const pointA = () => {
+  const e = entre(1, 8);
+  const j = un([1, 2, 3, 4, 6, 7, 8, 9]);
+  return { e, j, x: Math.round((e + j / 10) * 10) / 10 };
+};
+const vfGab = (id: string, micro: Micro, difficulty: DifficultyLevel, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ ...tpl(micro, 0, difficulty, hint, generate), id, tags: ["valeur approchée", micro, "vrai_faux", "canvas", "template"] }) as TutorBankItemV4;
+/** ★1 : l'arrondi de A à l'unité. Piège : la troncature (l'entier juste avant), ou l'entier d'après. */
+function genVfArrondi() {
+  const { e, j, x } = pointA();
+  const juste = j > 5 ? e + 1 : e;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : juste === e ? e + 1 : e;
+  return vfApprox(
+    un([`Vrai ou faux : l’arrondi de A à l’unité est ${dit}.`, `Vrai ou faux : arrondi à l’unité, A vaut ${dit}.`]),
+    vrai,
+    expl(DEF_TR, "on regarde l’entier le plus proche de A sur la droite.", `A = ${fr(x)} est à ${j} graduation${j > 1 ? "s" : ""} de ${e} et à ${10 - j} de ${e + 1} : l’arrondi est ${juste}.`, `${vrai ? "vrai" : "faux"}.`),
+    e, x,
+  );
+}
+/** ★1 : par défaut ou par excès à l'unité ? Piège : on échange les deux sens. */
+function genVfDefautExces() {
+  const { e, x } = pointA();
+  const sens = un(SENS);
+  const vrai = Math.random() < 0.5;
+  const juste = sens === "par défaut" ? e : e + 1;
+  const dit = vrai ? juste : juste === e ? e + 1 : e;
+  return vfApprox(
+    `Vrai ou faux : ${dit} est la valeur de A ${sens} à l’unité.`,
+    vrai,
+    expl(DEF_DE, "par défaut : l’entier juste avant A ; par excès : l’entier juste après.", `A = ${fr(x)} est entre ${e} et ${e + 1} : ${sens}, c’est ${juste}.`, `${vrai ? "vrai" : "faux"}.`),
+    e, x,
+  );
+}
+/** ★2 : un encadrement de A entre deux entiers. Pièges : un cran trop haut ou trop bas. */
+function genVfEncadrer() {
+  const { e, x } = pointA();
+  const vrai = Math.random() < 0.5;
+  const g = vrai ? e : un([e - 1, e + 1]);
+  return vfApprox(
+    un([`Vrai ou faux : ${g} < A < ${g + 1}.`, `Vrai ou faux : A est entre ${g} et ${g + 1}.`]),
+    vrai,
+    expl(DEF_EN, "on lit les deux entiers écrits de part et d’autre de A.", `A = ${fr(x)} : ${e} < A < ${e + 1}.`, `${vrai ? "vrai" : "faux"}.`),
+    e, x,
+  );
+}
+
+const vraiFauxDessin: TutorBankItemV4[] = [
+  vfGab("approx_troncature_arrondi_tpl_vf_dessin", "approx_troncature_arrondi", 1, "Regarde de quel entier A est le plus proche.", genVfArrondi),
+  vfGab("approx_defaut_exces_tpl_vf_dessin", "approx_defaut_exces", 1, "Par défaut : l’entier juste avant A. Par excès : celui juste après.", genVfDefautExces),
+  vfGab("approx_encadrer_quotient_tpl_vf_dessin", "approx_encadrer_quotient", 2, "Lis les deux entiers écrits de chaque côté de A.", genVfEncadrer),
+];
+
+export const valeursApprocheesBank: TutorBankItemV4[] = [...vraiFauxDessin, ...defautExces, ...troncatureArrondi, ...encadrerQuotient];
