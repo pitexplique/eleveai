@@ -728,7 +728,52 @@ function corrMultiplier(q: Q): string[] {
   return verifier(q, kb * kh, "");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le quadrilatère du
+// canvas (points, longueurs, angle, hauteur) et on refait la phrase.
+function corrVfPara(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "quadrilatere" || !cv.labels || !cv.points) return ["il faut le quadrilatère dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const nomDe: Record<string, string> = cv.labels;
+  const pt = (c: string) => Object.keys(nomDe).find((k) => nomDe[k] === c) ?? "?";
+  const val = (s: unknown) => Number(String(s ?? "").replace(/ ?(cm|°)$/, "").replace(",", "."));
+  const P = cv.points;
+  const estPara = Math.abs(P.A.x + P.C.x - P.B.x - P.D.x) < 1 && Math.abs(P.A.y + P.C.y - P.B.y - P.D.y) < 1;
+  const t = q.text;
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : ([A-Z]{4}) est un parallélogramme\.$/))) {
+    if (m[1] !== ["A", "B", "C", "D"].map((k) => nomDe[k]).join("")) return [...p, `nom ${m[1]}`];
+    vrai = estPara;
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z]{2}) = (\d+) cm\.$/))) {
+    if (!estPara) p.push("la figure n'est pas un parallélogramme");
+    const k = [pt(m[1][0]), pt(m[1][1])].join("");
+    const OPP: Record<string, string> = { CD: "AB", DC: "AB", DA: "BC", AD: "BC" };
+    if (!OPP[k]) return [...p, `côté ${m[1]}`];
+    if (cv.sideLabels?.[k === "DC" ? "CD" : k === "AD" ? "DA" : k]) p.push("le dessin écrit la réponse");
+    vrai = val(cv.sideLabels?.[OPP[k]]) === Number(m[2]);
+  } else if ((m = t.match(/^Vrai ou faux : l'angle en ([A-Z]) mesure (\d+)°\.$/))) {
+    const a = val(cv.angleLabels?.A);
+    if (Number.isNaN(a)) return [...p, "angle en A non lu"];
+    const k = pt(m[1]);
+    if (k === "A") p.push("le dessin écrit la réponse");
+    vrai = Number(m[2]) === (k === "C" || k === "A" ? a : 180 - a);
+  } else if ((m = t.match(/^Vrai ou faux : l'aire de ([A-Z]{4}) vaut (\d+(?:,\d+)?) cm²\.$/))) {
+    const b = val(cv.sideLabels?.AB), h = val(cv.height?.label);
+    if (Number.isNaN(b) || Number.isNaN(h) || cv.height?.onSide !== "AB") return [...p, "base ou hauteur non lue"];
+    vrai = Math.abs(Number(m[2].replace(",", ".")) - b * h) < 1e-9;
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  quadrilatere_parallelogramme_reconnaitre_tpl_vf_codage: corrVfPara,
+  quadrilatere_parallelogramme_propriete_tpl_vf_cotes: corrVfPara,
+  quadrilatere_parallelogramme_propriete_tpl_vf_angles: corrVfPara,
+  quadrilatere_parallelogramme_aire_tpl_vf_hauteur: corrVfPara,
   quadrilatere_parallelogramme_reconnaitre_tpl_1: corrCodage,
   quadrilatere_parallelogramme_reconnaitre_tpl_2: corrFamille,
   quadrilatere_parallelogramme_reconnaitre_tpl_3: corrToujours,

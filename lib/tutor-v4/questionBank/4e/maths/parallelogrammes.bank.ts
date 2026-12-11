@@ -383,7 +383,93 @@ const FORME_DE: Record<Famille, Forme> = { rectangle: "rect", losange: "losange"
 --------------------------------------------------------------------------- */
 const DEF = "Définition : un parallélogramme est un quadrilatère dont les côtés opposés sont parallèles deux à deux.\n\n";
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le quadrilatère est dessiné et
+// codé ; la phrase tient en 5 à 9 mots, sans situation.
+// Correcteur : correcteurs/parallelogrammes.ts (corrVfPara, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfPa(text: string, vrai: boolean, explication: string, canvas: QuadrilatereCanvasData) {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas };
+}
+/** ★1 : reconnaître au codage ; pièges : trapèze (une seule paire), cerf-volant. */
+function genVfParaReconnaitre() {
+  const n = tirerNom();
+  const vrai = Math.random() < 0.5;
+  const forme: Forme = vrai ? randomChoice(["para", "paraG", "rect", "losange", "carre"] as Forme[]) : randomChoice(["trapeze", "trapeze", "cerfvolant", "quelconque"] as Forme[]);
+  const pourquoi: Record<Forme, string> = {
+    para: "ses côtés opposés sont parallèles deux à deux",
+    paraG: "ses côtés opposés sont parallèles deux à deux",
+    losange: "ses côtés opposés sont parallèles deux à deux (c'est un losange)",
+    rect: "c'est un rectangle : un rectangle est un parallélogramme",
+    carre: "c'est un carré : un carré est un parallélogramme",
+    trapeze: "une seule paire de côtés est parallèle : c'est un trapèze",
+    cerfvolant: "les côtés égaux sont voisins, pas opposés : c'est un cerf-volant",
+    quelconque: "aucun côté n'est parallèle à son opposé",
+  };
+  return vfPa(`Vrai ou faux : ${n.nom} est un parallélogramme.`, vrai, `${DEF}${cap1(pourquoi[forme])}.`, figure(n, forme));
+}
+const cap1 = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** ★1 : les côtés opposés ont la même longueur ; piège : le côté voisin. */
+function genVfParaCotes() {
+  const n = tirerNom();
+  const ab = randomInt(6, 12);
+  let bc = randomInt(3, 9);
+  while (bc === ab) bc = randomInt(3, 9);
+  const vrai = Math.random() < 0.5;
+  const [cote, vaut] = randomChoice<[Cote, number]>([["CD", ab], ["DA", bc]]);
+  const dit = vrai ? vaut : vaut === ab ? bc : ab;
+  return vfPa(
+    `Vrai ou faux : ${sg(n, cote)} = ${dit} cm.`,
+    vrai,
+    `${DEF}Les côtés opposés ont la même longueur : ${sg(n, "CD")} = ${sg(n, "AB")} = ${ab} cm et ${sg(n, "DA")} = ${sg(n, "BC")} = ${bc} cm.`,
+    figure(n, "para", { cotes: { AB: `${ab} cm`, BC: `${bc} cm` } }),
+  );
+}
+/** ★2 : angles opposés égaux, angles voisins de somme 180°. */
+function genVfParaAngles() {
+  const n = tirerNom();
+  const a = randomChoice([55, 60, 65, 70, 75, 110, 115, 120, 125]);
+  const k = randomChoice<Sommet>(["C", "C", "B", "D"]);
+  const juste = k === "C" ? a : 180 - a;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : juste === a ? 180 - a : a;
+  return vfPa(
+    `Vrai ou faux : l'angle en ${n[k]} mesure ${dit}°.`,
+    vrai,
+    `${DEF}Les angles opposés sont égaux : l'angle en ${n.C} mesure ${a}° comme en ${n.A}. Deux angles voisins font 180° : en ${n.B} et en ${n.D}, 180° − ${a}° = ${180 - a}°.`,
+    figure(n, a < 90 ? "para" : "paraG", { angles: { A: `${a}°` } }),
+  );
+}
+/** ★2 : l'aire = base × hauteur ; pièges : le côté oblique, la moitié. */
+function genVfParaAire() {
+  const n = tirerNom();
+  for (;;) {
+    const b = randomInt(5, 12), h = randomInt(3, 7), ad = h + randomInt(1, 3);
+    const juste = b * h;
+    const pieges = [b * ad, (b * h) / 2, 2 * (b + ad)].filter((x) => Number.isInteger(x) && x !== juste);
+    if (!pieges.length) continue;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : randomChoice(pieges);
+    return vfPa(
+      `Vrai ou faux : l'aire de ${n.nom} vaut ${dit} cm².`,
+      vrai,
+      `Aire d'un parallélogramme = base × hauteur (la hauteur en pointillés, pas le côté penché) : ${b} × ${h} = ${juste} cm².`,
+      figure(n, "para", { cotes: { AB: `${b} cm`, BC: `${ad} cm` }, hauteur: `${h} cm` }),
+    );
+  }
+}
+function gabVfPa(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "quadrilatere_parallelogramme", microId, difficulty, theme: "neutral", hint, tags: ["parallelogramme", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const parallelogrammesBank: TutorBankItemV4[] = [
+  gabVfPa("quadrilatere_parallelogramme_reconnaitre_tpl_vf_codage", "quadrilatere_parallelogramme_reconnaitre", 1, "Côtés opposés parallèles deux à deux ?", genVfParaReconnaitre),
+  gabVfPa("quadrilatere_parallelogramme_propriete_tpl_vf_cotes", "quadrilatere_parallelogramme_propriete", 1, "Les côtés OPPOSÉS ont la même longueur.", genVfParaCotes),
+  gabVfPa("quadrilatere_parallelogramme_propriete_tpl_vf_angles", "quadrilatere_parallelogramme_propriete", 2, "Opposés égaux ; voisins : 180° à deux.", genVfParaAngles),
+  gabVfPa("quadrilatere_parallelogramme_aire_tpl_vf_hauteur", "quadrilatere_parallelogramme_aire", 2, "Base × hauteur, pas base × côté penché.", genVfParaAire),
   // =========================
   // PARA_RECONNAITRE
   // =========================
