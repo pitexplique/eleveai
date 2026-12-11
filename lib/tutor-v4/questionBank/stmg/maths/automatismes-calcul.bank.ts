@@ -14,7 +14,8 @@
 // valeurs purement numériques, elles, passent en `short` — le comparateur
 // `number_equal` accepte la virgule comme le point.
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ent, gabaritVf, pile, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -125,7 +126,64 @@ const FRACTIONS_A_SITUER = [
   { n: 9, d: 10 },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une fraction se LIT sur une droite
+// graduée (seuls 0, 1, 2 sont écrits) ou sur un disque partagé. Les ordres de
+// grandeur, conversions et calcul mental (auto_ordres_unites) sont du calcul
+// pur : pas de vrai/faux sur le dessin. Correcteur : correcteurs/vf-automatismes-calcul.ts.
+// =====================================================================
+const gabVfFrac = gabaritVf("stmg", "auto_fractions_puissances");
+const fracL = (n: number, d: number) => `\\dfrac{${n}}{${d}}`;
+/** Une droite graduée de 0 à 2 en d-ièmes, le point A en n/d. */
+function droiteFraction() {
+  const d = un([3, 4, 5, 6, 8, 10]);
+  const n = ent(1, 2 * d - 1);
+  const cv = { kind: "number_line", min: 0, max: 2, step: 1, minorStep: 1 / d, valeursEcrites: [0, 1, 2], points: [{ value: n / d, label: "A", color: BLEU }] } as CanvasFigure;
+  return { n, d, cv };
+}
+/** ★1 : l'abscisse de A en d-ièmes. Pièges : compter les traits au lieu des intervalles, un d-ième à côté. */
+function genVfNumAbscisse() {
+  const { n, d, cv } = droiteFraction();
+  const vrai = pile();
+  const [p, q] = vrai ? [n, d] : un(([[n, d + 1], [n + 1, d], [n - 1, d]] as [number, number][]).filter(([a, b]) => a > 0 && a * d !== n * b));
+  return vf(`Vrai ou faux : le point $A$ a pour abscisse $${fracL(p, q)}$.`, vrai, `L'unité est partagée en $${d}$ parts égales ; on compte $${n}$ parts depuis $0$ : $A$ est en $${fracL(n, d)}$.`, cv);
+}
+/** ★2 : la même abscisse écrite autrement (fraction égale). Pièges : simplifier seulement le numérateur, doubler un seul terme. */
+function genVfNumEgale() {
+  for (;;) {
+    const { n, d, cv } = droiteFraction();
+    const g = [2, 3, 5].find((k) => n % k === 0 && d % k === 0);
+    const vrai = pile();
+    let p: number, q: number;
+    if (vrai) [p, q] = g ? [n / g, d / g] : [2 * n, 2 * d];
+    else [p, q] = un(([[2 * n, d], [n, 2 * d], ...(g ? [[n / g, d] as [number, number]] : []), [n + 1, d + 1]] as [number, number][]).filter(([a, b]) => a * d !== n * b && a > 0));
+    if (p === n && q === d) continue;
+    return vf(`Vrai ou faux : le point $A$ a pour abscisse $${fracL(p, q)}$.`, vrai, `$A$ est en $${fracL(n, d)}$ ; une fraction égale s'obtient en multipliant (ou divisant) le numérateur ET le dénominateur par le même nombre.`, cv);
+  }
+}
+/** ★1 : la part bleue d'un disque partagé en parts égales. Pièges : bleu sur blanc, la part blanche. */
+function genVfNumDisque() {
+  const n = un([3, 4, 5, 6, 8, 10]);
+  const k = ent(1, n - 1);
+  const cv = {
+    kind: "stat_graph",
+    graphType: "camembert",
+    data: Array.from({ length: n }, (_, i) => ({ label: `part ${i + 1}`, value: 1, color: i < k ? BLEU : "#e5e7eb" })),
+    display: { showLabels: false, showValues: false },
+    size: { width: 240, height: 220 },
+  } as CanvasFigure;
+  const vrai = pile();
+  const [p, q] = vrai ? [k, n] : un(([[k, n - k], [n - k, n], [k, n + 1]] as [number, number][]).filter(([a, b]) => a < b && a * n !== k * b));
+  return vf(`Vrai ou faux : la partie bleue représente $${fracL(p, q)}$ du disque.`, vrai, `Le disque est partagé en $${n}$ parts égales, dont $${k}$ bleues : $${fracL(k, n)}$ du disque.`, cv);
+}
+
 export const automatismesCalculBank: TutorBankItemV4[] = [
+  gabVfFrac("stmg_num_tpl_vf_abscisse", "auto_num_fractions_comparer", 1, "Compte les parts entre 0 et 1, puis les parts jusqu'à A.", genVfNumAbscisse),
+  gabVfFrac("stmg_num_tpl_vf_egale", "auto_num_ecritures", 2, "Deux fractions sont égales si on passe de l'une à l'autre en multipliant haut ET bas par le même nombre.", genVfNumEgale),
+  gabVfFrac("stmg_num_tpl_vf_disque", "auto_num_fractions_operations", 1, "Nombre de parts bleues sur nombre total de parts égales.", genVfNumDisque),
   /* ═══════════════ auto_num_fractions_operations ═══════════════ */
 
   {
