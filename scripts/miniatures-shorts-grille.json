@@ -6712,5 +6712,43 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-symetrie-quadrillage-short": {
+    "question": [
+      "Papillon à carreaux :",
+      "compter depuis où ?"
+    ],
+    "calcul": [
+      [
+        "3 carreaux depuis A",
+        "rouge",
+        160
+      ],
+      [
+        "ça se superpose ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-equerre-compas-short": {
+    "question": [
+      "Point de penalty :",
+      "quels outils ?"
+    ],
+    "calcul": [
+      [
+        "placé à l'œil",
+        "rouge",
+        170
+      ],
+      [
+        "on plie : raté ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

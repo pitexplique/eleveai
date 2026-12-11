@@ -159863,6 +159863,300 @@
         "animaux",
         "nature-ecologie"
       ]
+    },
+    {
+      "id": "6e-symetrie-quadrillage",
+      "pas_avant": "2028-06-22",
+      "notionId": "sym_axiale",
+      "microId": "sym_figure",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage.mp4",
+      "miniature": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-miniature.png",
+      "titre": "Tracer le symétrique sur un quadrillage : compter depuis l'axe — épisode 7 · Maths 6e",
+      "accroche": "Soline est carreleuse : elle pose des mosaïques dans les salles de bain. Sa mosaïque est dessinée à gauche d'une ligne rouge, l'axe d ; elle doit poser la même, retournée, à droite.\n\nDans cette vidéo :\n• on compte les carreaux entre le point et l'axe : A est à 3 carreaux, A' aussi, de l'autre côté, sur la même ligne\n• chaque sommet, puis on relie ; on plie le long de l'axe pour vérifier\n• l'axe penché sur la diagonale des carreaux : on avance en diagonale, à angle droit avec l'axe\n• le piège : compter les carreaux depuis le point A au lieu de les compter depuis l'axe\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : à gauche de l'axe, Soline a posé 9 carreaux bleus, et 3 sur l'axe. Combien de carreaux bleus en tout, une fois l'image posée ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple\n\n📐 Épisode 7 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Soline et sa mosaïque"
+        ],
+        [
+          "00:22",
+          "Compter les carreaux depuis l'axe"
+        ],
+        [
+          "00:33",
+          "Chaque sommet, puis on relie"
+        ],
+        [
+          "00:53",
+          "Un axe penché"
+        ],
+        [
+          "01:09",
+          "Question 1"
+        ],
+        [
+          "01:46",
+          "Attention au piège"
+        ],
+        [
+          "01:58",
+          "Question 2"
+        ],
+        [
+          "02:37",
+          "À toi de jouer"
+        ],
+        [
+          "02:57",
+          "Correction"
+        ],
+        [
+          "03:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique sur quadrillage",
+        "construire le symétrique",
+        "quadrillage",
+        "compter les carreaux",
+        "axe de symétrie",
+        "mosaïque",
+        "carreleuse",
+        "symétrie axiale",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:09",
+          "question": "Le point E est à 5 carreaux à gauche de l'axe. Où est son symétrique E' ?",
+          "choix": [
+            "5 carreaux à gauche, plus haut",
+            "5 carreaux à droite, même ligne",
+            "10 carreaux à droite"
+          ],
+          "reponse": 1,
+          "explication": "Même ligne, même nombre de carreaux, de l'autre côté de l'axe : 5 carreaux à droite."
+        },
+        {
+          "t": "01:58",
+          "question": "L'axe suit la diagonale des carreaux. Pour placer l'image d'un point, comment avance-t-on ?",
+          "choix": [
+            "tout droit, sur la ligne",
+            "tout droit, vers le bas",
+            "en diagonale, à angle droit"
+          ],
+          "reponse": 2,
+          "explication": "On avance toujours à angle droit avec l'axe : ici, en diagonale des carreaux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-quadrillage-short",
+      "pas_avant": "2028-06-22",
+      "notionId": "sym_axiale",
+      "microId": "sym_figure",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-quadrillage",
+      "fichier": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-short.mp4",
+      "miniature": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-short-miniature.png",
+      "titre": "Un papillon sur un cahier à carreaux : 3 carreaux depuis A ? — 6e #Shorts",
+      "accroche": "Ti Margo dessine un papillon sur son cahier à carreaux. L'aile gauche est finie ; pour l'aile droite, il compte 3 carreaux depuis le point A. Il plie pour vérifier… les ailes ne se superposent pas, son papillon est tout tordu !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un point est à 7 carreaux de l'axe. À combien de carreaux de ce point est son image ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "quadrillage",
+        "symétrique",
+        "papillon",
+        "axe de symétrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "Le point A est à 3 carreaux de l'axe. Depuis où compte-t-on les 3 carreaux pour placer A' ?",
+          "choix": [
+            "depuis l’axe",
+            "depuis le point A",
+            "depuis le bord du cahier"
+          ],
+          "reponse": 0,
+          "explication": "On compte 3 carreaux depuis l'axe, de l'autre côté, sur la même ligne : les ailes se superposent."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-symetrie-equerre-compas",
+      "pas_avant": "2028-06-23",
+      "notionId": "sym_axiale",
+      "microId": "sym_point",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas.mp4",
+      "miniature": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-miniature.png",
+      "titre": "Tracer le symétrique d'un point avec l'équerre et le compas — épisode 8 · Maths 6e",
+      "accroche": "Elio est menuisier : il fabrique des portes de placard en bois. Sur sa planche, pas de carreaux : il doit tracer l'image de la poignée A par rapport à la droite d.\n\nDans cette vidéo :\n• étape 1, l'équerre : un côté de l'angle droit le long de l'axe, on glisse jusqu'à A, on trace la perpendiculaire ; elle coupe l'axe en H\n• étape 2, le compas : pointe sur H, ouverture jusqu'à A, on coupe la perpendiculaire de l'autre côté : c'est A'\n• HA = HA' sans mesurer ; pour un triangle, on refait les deux étapes à chaque sommet\n• le piège : la pointe du compas sur A, l'arc reste du mauvais côté de l'axe\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : la porte d'Elio fait 50 cm de large et l'axe d est au milieu ; la poignée A est à 7 cm de l'axe, à gauche. À combien de centimètres du bord droit est la poignée A' ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple\n\n📐 Épisode 8 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Elio et sa porte de placard"
+        ],
+        [
+          "00:21",
+          "Étape 1 : l'équerre"
+        ],
+        [
+          "00:38",
+          "Étape 2 : le compas, puis le triangle"
+        ],
+        [
+          "01:09",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Attention au piège"
+        ],
+        [
+          "01:58",
+          "Question 2"
+        ],
+        [
+          "02:33",
+          "À toi de jouer"
+        ],
+        [
+          "02:58",
+          "Correction"
+        ],
+        [
+          "03:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'un point",
+        "construire le symétrique",
+        "équerre",
+        "compas",
+        "perpendiculaire",
+        "porte de placard",
+        "menuisier",
+        "symétrie axiale",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:09",
+          "question": "Pour tracer la perpendiculaire à l'axe qui passe par A, quel outil prend-on ?",
+          "choix": [
+            "l’équerre",
+            "le compas",
+            "le rapporteur"
+          ],
+          "reponse": 0,
+          "explication": "L'angle droit de l'équerre trace la perpendiculaire ; le compas sert ensuite à reporter la distance."
+        },
+        {
+          "t": "01:58",
+          "question": "Pour tracer le symétrique d'un triangle sur papier blanc, combien de reports au compas fait-on ?",
+          "choix": [
+            "1 seul",
+            "3, un par sommet",
+            "aucun"
+          ],
+          "reponse": 1,
+          "explication": "Un sommet, une perpendiculaire, un report au compas : 3 sommets, 3 reports."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-equerre-compas-short",
+      "pas_avant": "2028-06-23",
+      "notionId": "sym_axiale",
+      "microId": "sym_point",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-equerre-compas",
+      "fichier": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-short.mp4",
+      "miniature": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-short-miniature.png",
+      "titre": "Le point de penalty placé à l'œil : quels outils pour le symétrique ? — 6e #Shorts",
+      "accroche": "Ti Margo trace le plan du terrain de foot de l'école, sur une feuille blanche. Le point de penalty de gauche est placé ; celui de droite, il le met à l'œil. Il plie le plan pour vérifier… raté, son point de penalty est à côté !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur le plan, le point de penalty est à 8 cm de la ligne du milieu. Quelle ouverture de compas pour placer l'autre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "équerre",
+        "compas",
+        "symétrique d'un point",
+        "terrain de foot",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Sur une feuille blanche, quels outils faut-il pour placer le symétrique d'un point ?",
+          "choix": [
+            "le crayon et la gomme",
+            "seulement la règle",
+            "l’équerre, puis le compas"
+          ],
+          "reponse": 2,
+          "explication": "L'équerre trace la perpendiculaire à la ligne du milieu ; le compas, pointe sur cette ligne, reporte la distance."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
     }
   ]
 }

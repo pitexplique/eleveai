@@ -25485,5 +25485,41 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=donnees&microId=ce1_donnees_double_entree&display=simple"
+ },
+ "6e-symetrie-quadrillage": {
+  "fichier": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage.mp4",
+  "poster": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-miniature.png",
+  "vignette": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-miniature.vignette.webp",
+  "titre": "Tracer le symétrique sur un quadrillage : compter depuis l'axe — épisode 7 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-quadrillage-short": {
+  "fichier": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-short.mp4",
+  "poster": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-short-miniature.png",
+  "vignette": "6e/maths/symetrie/07-quadrillage/eleveai-maths-6e-symetrie-quadrillage-short-miniature.vignette.webp",
+  "titre": "Un papillon sur un cahier à carreaux : 3 carreaux depuis A ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-equerre-compas": {
+  "fichier": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas.mp4",
+  "poster": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-miniature.png",
+  "vignette": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-miniature.vignette.webp",
+  "titre": "Tracer le symétrique d'un point avec l'équerre et le compas — épisode 8 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
+ },
+ "6e-symetrie-equerre-compas-short": {
+  "fichier": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-short.mp4",
+  "poster": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-short-miniature.png",
+  "vignette": "6e/maths/symetrie/08-equerre-compas/eleveai-maths-6e-symetrie-equerre-compas-short-miniature.vignette.webp",
+  "titre": "Le point de penalty placé à l'œil : quels outils pour le symétrique ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
  }
 }

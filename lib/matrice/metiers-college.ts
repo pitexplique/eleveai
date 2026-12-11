@@ -235,6 +235,9 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     F("peintre-decor", "peint le triangle symétrique de l'autre côté de la porte, sommet par sommet.", V),
     M("architecte", "dessine une façade symétrique : la fenêtre image garde ses 120 cm de large et ses angles droits.", V),
     F("macon", "bâtit un muret sur l'axe du jardin : une dalle de 3 m sur 2 m et son image font 3 m sur 4 m.", V),
+    // + `V` « tracer » : épisodes 07 quadrillage et 08 équerre-compas (11/12/2026).
+    F("carreleur", "compte les carreaux depuis l'axe pour poser la mosaïque retournée de l'autre côté.", V),
+    M("menuisier", "trace la poignée symétrique sur la porte : l'équerre pour la perpendiculaire, puis le compas pointé sur l'axe.", V),
     F("styliste", "plie le tissu en deux pour couper les deux côtés d'une robe identiques."),
     F("photographe", "cadre un lac calme où la montagne se reflète comme dans un miroir."),
   ],
