@@ -58,6 +58,7 @@ import {
   rint,
   tIl,
 } from "./outils-calcul-ce2";
+import { vfDivision } from "./vrai-faux/calcul";
 
 /* =========================================================
    LES ITEMS FIGÉS (gardés tels quels)
@@ -994,4 +995,4 @@ const GABARITS: TutorBankItemV4[] = [
   g("ce2_division_defi_tpl_2", "ce2_division_defi", 5, "Les paquets complets d'abord, le reste ensuite.", ["defi", "reste"], () => (Math.random() < 0.5 ? boitesCompletes() : interpreterReste())),
 ];
 
-export const divisionBank: TutorBankItemV4[] = [...FIXES, ...GABARITS];
+export const divisionBank: TutorBankItemV4[] = [...vfDivision, ...FIXES, ...GABARITS];

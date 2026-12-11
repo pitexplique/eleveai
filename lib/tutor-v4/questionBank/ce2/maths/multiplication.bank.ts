@@ -31,6 +31,7 @@
 import type { CalculPoseCanvasData, NumberLineCanvasData, ObjetId, ObjetsCanvasData, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { barre, barreEgale, baseDix } from "./outils-calcul-ce2";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfMultiplication } from "./vrai-faux/calcul";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -511,6 +512,7 @@ function parfois(p: number, f: () => Canvas | undefined): { canvas?: Canvas } {
 }
 
 export const multiplicationBank: TutorBankItemV4[] = [
+  ...vfMultiplication,
   /* =========================================================
      CE2_TABLES_2_3_4_5_10 — les tables faciles
      Elles s'appuient sur des gestes connus : doubler, compter

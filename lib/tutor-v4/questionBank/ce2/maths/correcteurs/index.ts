@@ -3,7 +3,9 @@
 // vrai ou faux sur le dessin (dossier ../vrai-faux) ; vérifiés sur 500 tirages.
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
+import { CORRECTEURS as calcul } from "./calcul";
 
 export const CORRECTEURS_CE2: CorrecteursMaths = {
   ...nombresEntiers,
+  ...calcul,
 };

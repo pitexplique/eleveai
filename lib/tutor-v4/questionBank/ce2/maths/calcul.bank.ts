@@ -42,6 +42,7 @@ import {
   rint,
   tIl,
 } from "./outils-calcul-ce2";
+import { vfCalculMental } from "./vrai-faux/calcul";
 
 /* =========================================================
    LES ITEMS FIGÉS (gardés tels quels)
@@ -990,4 +991,4 @@ const GABARITS: TutorBankItemV4[] = [
   ),
 ];
 
-export const calculBank: TutorBankItemV4[] = [...FIXES, ...GABARITS];
+export const calculBank: TutorBankItemV4[] = [...vfCalculMental, ...FIXES, ...GABARITS];

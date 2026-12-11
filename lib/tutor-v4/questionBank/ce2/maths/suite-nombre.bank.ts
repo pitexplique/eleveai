@@ -30,6 +30,7 @@
 import type { NumberLineCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import type { SuiteCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { type Etoile, type Q, choix, exp, fmt, gabarit, pick, quelquun, rint, shuffle, tirer } from "./outils-nombres-ce2";
+import { vfSuites } from "./vrai-faux/calcul";
 
 const NOTION = "suite_nombre";
 
@@ -675,6 +676,7 @@ const item = (id: string, microId: string, difficulty: Etoile, hint: string, gen
   gabarit({ id, notionId: NOTION, microId, difficulty, hint, tags }, () => gen(difficulty));
 
 export const suiteNombreBank: TutorBankItemV4[] = [
+  ...vfSuites,
   item("ce2_suite_continuer_fixed_1", "ce2_suite_continuer", 2, "Calcule l'écart entre deux nombres voisins.", genContinuer, ["continuer"]),
   item("ce2_suite_continuer_fixed_2", "ce2_suite_continuer", 4, "Vérifie l'écart sur TOUS les nombres, pas seulement les premiers.", genContinuer, ["continuer", "piege"]),
   item("ce2_suite_continuer_fixed_3", "ce2_suite_continuer", 3, "Les nombres montent ou descendent ? Cherche ce qu'on ajoute, ou ce qu'on enlève.", genContinuer, ["continuer"]),

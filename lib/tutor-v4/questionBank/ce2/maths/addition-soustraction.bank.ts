@@ -50,6 +50,7 @@ import {
   rint,
   tIl,
 } from "./outils-calcul-ce2";
+import { vfAdditionSoustraction } from "./vrai-faux/calcul";
 
 function calculPose(data: Omit<CalculPoseCanvasData, "kind">): CalculPoseCanvasData {
   return { kind: "calcul_pose", ...data };
@@ -1103,4 +1104,4 @@ const GABARITS: TutorBankItemV4[] = [
   g("ce2_add_sous_defi_tpl_2", "ce2_add_sous_defi", 5, "Additionne ce qui part, puis enlève-le.", ["defi"], () => (Math.random() < 0.7 ? deuxEtapes() : completerMoins())),
 ];
 
-export const additionSoustractionBank: TutorBankItemV4[] = [...FIXES, ...GABARITS];
+export const additionSoustractionBank: TutorBankItemV4[] = [...vfAdditionSoustraction, ...FIXES, ...GABARITS];
