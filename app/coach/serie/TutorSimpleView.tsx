@@ -89,8 +89,8 @@ type TutorSimpleViewProps = {
 
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
 /** Les notions de 6e posées en scène planche (ScenePlanche.tsx) : symétrie
-    (10/12), fractions et nombres décimaux (11/12). */
-const NOTIONS_PLANCHE_6E = new Set(["sym_axiale", "fraction_nombre", "decimal_nombre"]);
+    (10/12), fractions, nombres décimaux et durées (11/12). */
+const NOTIONS_PLANCHE_6E = new Set(["sym_axiale", "fraction_nombre", "decimal_nombre", "duree_temps"]);
 
 function classLabel(classe: Classe) {
   return classe === "terminale-spe" ? "Terminale spé" : classe.toUpperCase();

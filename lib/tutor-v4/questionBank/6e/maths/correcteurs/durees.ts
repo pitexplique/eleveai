@@ -296,7 +296,46 @@ function corrigerJours(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les deux horloges ou la
+// frise, puis la phrase, et on décide nous-mêmes si elle est vraie.
+function corrVfDuree(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  if (!cv || cv.kind !== "duree") return ["il faut deux horloges ou une frise"];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let dessin: number;
+  if (cv.variant === "double_horloge") dessin = cv.end.hour * 60 + cv.end.minute - (cv.start.hour * 60 + cv.start.minute);
+  else if (cv.variant === "frise") dessin = cv.frise.steps.reduce((a: number, e: any) => a + e.minutes, 0);
+  else return [...p, `dessin ${cv.variant} inattendu`];
+  let vrai: boolean;
+  const dec = t.match(/(\d+),(\d+) h = /);
+  const egalite = t.match(/ = | c’est /);
+  const ds = dureesDuTexte(t);
+  if (dec) {
+    const gauche = Math.round((Number(dec[1]) + Number(`0.${dec[2]}`)) * 60);
+    if (gauche !== dessin) p.push(`la frise (${dessin} min) ne montre pas ${dec[1]},${dec[2]} h`);
+    const droite = dureesDuTexte(t.slice((dec.index ?? 0) + dec[0].length));
+    if (droite.length !== 1) return [...p, `durée de droite illisible : ${t}`];
+    vrai = droite[0].v === gauche;
+  } else if (egalite) {
+    if (ds.length !== 2) return [...p, `deux durées attendues : ${t}`];
+    if (ds[0].v !== dessin) p.push(`la frise (${dessin} min) ne montre pas la durée de gauche (${ds[0].v} min)`);
+    vrai = ds[0].v === ds[1].v;
+  } else {
+    if (ds.length !== 1) return [...p, `une durée attendue : ${t}`];
+    vrai = ds[0].v === dessin;
+  }
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  duree_calculer_tpl_vf_horloges: corrVfDuree,
+  duree_calculer_tpl_vf_frise: corrVfDuree,
+  duree_convertir_tpl_vf_frise: corrVfDuree,
+  duree_decimale_tpl_vf_frise: corrVfDuree,
   duree_defi_tpl_1: corrigerMinuit,
   duree_defi_tpl_2: corrigerRepete,
   duree_defi_tpl_ouverte: corrigerJours,

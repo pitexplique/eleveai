@@ -944,7 +944,106 @@ function genDefiJours() {
   }
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions et
+// décimaux 6e). Frédéric : « trop de phrases ; il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Deux horloges ou une frise, et une phrase courte. Conventions d'écriture du
+// correcteur : « 1 h 05 min », « 45 min », « 2 heures ».
+// Correcteurs : correcteurs/durees.ts (corrVfDuree).
+// =====================================================================
+type QD = ReturnType<typeof vfDuree>;
+function vfDuree(text: string, vrai: boolean, calcul: string, canvas: DureeCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(calcul),
+    canvas,
+  };
+}
+/** 45 → « 45 min » ; 120 → « 2 heures » ; 65 → « 1 h 05 min ». */
+function dTxt(m: number) {
+  if (m < 60) return `${m} min`;
+  if (m % 60 === 0) return `${m / 60} heure${m >= 120 ? "s" : ""}`;
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
+}
+/** ★1 : deux horloges, la durée écoulée. Pièges : ± 15 min, ± 1 h, la « base 100 ». */
+function genVfDureeHorloges(): QD {
+  for (;;) {
+    const h = randomInt(7, 16), m = 5 * randomInt(0, 11);
+    const d = 5 * randomInt(3, 23); // de 15 min à 1 h 55 min
+    const fin = h * 60 + m + d;
+    if (fin >= 20 * 60) continue;
+    const vrai = Math.random() < 0.5;
+    const faux = [d + 15, d - 15, d + 60, d - 60, d + 40].filter((x) => x >= 5 && x !== d);
+    const dit = vrai ? d : faux[randomInt(0, faux.length - 1)];
+    return vfDuree(
+      pick([`Vrai ou faux : il s’est passé ${dTxt(dit)}.`, `Vrai ou faux : entre les deux horloges, ${dTxt(dit)}.`, `Vrai ou faux : la durée est de ${dTxt(dit)}.`]),
+      vrai,
+      `De ${hhmm(h, m)} à ${hhmm(Math.floor(fin / 60), fin % 60)}, il s’écoule ${dTxt(d)}. ${vrai ? "Vrai." : "Faux."}`,
+      deuxHorloges({ h, m }, { h: Math.floor(fin / 60), m: fin % 60 }),
+    );
+  }
+}
+/** ★1 : une frise en étapes : la durée totale. */
+function genVfDureeFrise(): QD {
+  const etapes = [5 * randomInt(2, 11), 5 * randomInt(2, 11), ...(Math.random() < 0.5 ? [60] : [])];
+  const total = etapes.reduce((a, b) => a + b, 0);
+  const vrai = Math.random() < 0.5;
+  const faux = [total + 10, total - 10, total + 60, total - 30].filter((x) => x > 0 && x !== total);
+  const dit = vrai ? total : faux[randomInt(0, faux.length - 1)];
+  return vfDuree(
+    pick([`Vrai ou faux : en tout, cela dure ${dTxt(dit)}.`, `Vrai ou faux : la frise dure ${dTxt(dit)} en tout.`]),
+    vrai,
+    `On ajoute les étapes : ${etapes.map(dTxt).join(" + ")} = ${dTxt(total)}. ${vrai ? "Vrai." : "Faux."}`,
+    frise("début", "fin", etapes.map((x) => ({ label: dTxt(x), minutes: x }))),
+  );
+}
+/** ★1 : « 2 heures = 120 min » sur une frise d'heures. Piège : 1 h = 100 min. */
+function genVfDureeConvertir(): QD {
+  const n = randomInt(1, 4);
+  const plus = pick([0, 0, 15, 30, 45]);
+  const total = 60 * n + plus;
+  const vrai = Math.random() < 0.5;
+  const faux = [100 * n + plus, total + 10, total - 10, 60 * n + plus + 30].filter((x) => x !== total);
+  const dit = vrai ? total : faux[randomInt(0, faux.length - 1)];
+  const etapes = [...Array.from({ length: n }, () => ({ label: "1 h", minutes: 60 })), ...(plus ? [{ label: `${plus} min`, minutes: plus }] : [])];
+  return vfDuree(
+    pick([`Vrai ou faux : ${dTxt(total)} = ${dit} min.`, `Vrai ou faux : ${dTxt(total)}, c’est ${dit} min.`]),
+    vrai,
+    `1 h = 60 min, pas 100 min. ${dTxt(total)} = ${n} × 60 min${plus ? ` + ${plus} min` : ""} = ${total} min. ${vrai ? "Vrai." : "Faux."}`,
+    frise("0", dTxt(total), etapes),
+  );
+}
+/** ★2 : heure décimale. « 1,5 h = 1 h 30 min » ; le piège « 1,5 h = 1 h 50 min ». */
+function genVfDureeDecimale(): QD {
+  const n = randomInt(0, 3);
+  const [dec, min] = pick([[5, 30], [25, 15], [75, 45]] as const);
+  const total = 60 * n + min;
+  const vrai = Math.random() < 0.5;
+  const fauxMin = dec === 5 ? 50 : dec; // 1,5 h lu « 1 h 50 », 0,25 h lu « 25 min »
+  const dit = vrai ? total : 60 * n + fauxMin;
+  const etapes = [...Array.from({ length: n }, () => ({ label: "1 h", minutes: 60 })), { label: `0,${dec} h`, minutes: min }];
+  return vfDuree(
+    `Vrai ou faux : ${n},${dec} h = ${dTxt(dit)}.`,
+    vrai,
+    `0,${dec} h, c’est ${dec === 5 ? "une demi-heure" : dec === 25 ? "un quart d’heure" : "trois quarts d’heure"} : ${min} min. Donc ${n},${dec} h = ${dTxt(total)}. ${vrai ? "Vrai." : "Faux."}`,
+    frise("0", `${n},${dec} h`, etapes),
+  );
+}
+function gabVfDuree(id: string, microId: string, difficulty: number, hint: string, generate: () => QD): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "duree_temps", microId, difficulty, theme: "neutral", hint, tags: ["duree_temps", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const dureesBank: TutorBankItemV4[] = [
+  gabVfDuree("duree_calculer_tpl_vf_horloges", "duree_calculer", 1, "Compte d’abord jusqu’à l’heure ronde.", genVfDureeHorloges),
+  gabVfDuree("duree_calculer_tpl_vf_frise", "duree_calculer", 1, "Ajoute les étapes de la frise.", genVfDureeFrise),
+  gabVfDuree("duree_convertir_tpl_vf_frise", "duree_convertir", 1, "1 h = 60 min, pas 100 min.", genVfDureeConvertir),
+  gabVfDuree("duree_decimale_tpl_vf_frise", "duree_decimale", 2, "0,5 h est une demi-heure : 30 min.", genVfDureeDecimale),
   // =========================
   // DUREE_CALCULER — un instant, une durée, l'autre instant
   // =========================
