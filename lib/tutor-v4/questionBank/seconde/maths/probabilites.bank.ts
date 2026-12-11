@@ -16,6 +16,7 @@
 //   proba_tableau_arbre      — Organiser avec un tableau ou un arbre
 
 import type { TutorBankItemV4, TutorGeneratedQuestionV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -52,7 +53,106 @@ function billesCanvas(rouges: number, bleues: number, vertes = 0): CanvasFigure 
   };
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur le dessin (sac de billes, dé, arbre). Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-probabilites.ts.
+ * ===================================================================== */
+const gabVfPr = V.gabaritVf("seconde", "probabilites_ensemble_fini");
+const HEX_VF: Record<string, string> = { rouge: "#ef4444", bleu: "#3b82f6", vert: "#22c55e" };
+/** Un sac de 2 ou 3 couleurs, 6 à 12 billes, effectifs distincts, billes mélangées. */
+function sacVf() {
+  for (;;) {
+    const cs = V.pile() ? ["rouge", "bleu"] : ["rouge", "bleu", "vert"];
+    const ns = cs.map(() => V.ent(1, 6));
+    const T = ns.reduce((a, b) => a + b, 0);
+    if (T < 6 || T > 12 || new Set(ns).size !== ns.length) continue;
+    const el = cs.flatMap((c, i) => Array.from({ length: ns[i] }, () => ({ couleur: HEX_VF[c] })));
+    for (let i = el.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [el[i], el[j]] = [el[j], el[i]];
+    }
+    const canvas = { kind: "probabilites", variant: "billes", billes: { elements: el }, size: { width: 300, height: 140 } } as CanvasFigure;
+    return { cs, ns, T, canvas };
+  }
+}
+const frVf = (a: number, b: number) => `\\dfrac{${a}}{${b}}`;
+/** ★1 : P(rouge) = n/T ? Pièges : sur les autres billes, une autre couleur, une bille de plus. */
+function genVfPrBilles() {
+  const { cs, ns, T, canvas } = sacVf();
+  const i = V.ent(0, cs.length - 1);
+  const juste: [number, number] = [ns[i], T];
+  const faux: [number, number][] = [[ns[i], T - ns[i]], [ns[(i + 1) % cs.length], T], [ns[i] + 1, T]];
+  const vrai = V.pile();
+  const [a, b] = vrai ? juste : V.un(faux.filter(([x, y]) => x * T !== ns[i] * y && x < y));
+  return V.vf(`Vrai ou faux : $P(\\text{${cs[i]}}) = ${frVf(a, b)}$.`, vrai, `On compte $${ns[i]}$ billes ${cs[i]}${ns[i] > 1 ? "s" : ""} sur $${T}$ billes en tout : $P(\\text{${cs[i]}}) = ${frVf(ns[i], T)}$.`, canvas);
+}
+/** ★1 : P(pas rouge) = (T − n)/T ? Pièges : P(rouge), une seule des autres couleurs, sur les rouges. */
+function genVfPrContraire() {
+  const { cs, ns, T, canvas } = sacVf();
+  const i = V.ent(0, cs.length - 1);
+  const reste = T - ns[i];
+  const faux: [number, number][] = [[ns[i], T], [reste, ns[i]], ...cs.map((_, k) => [ns[k], T] as [number, number]).filter((_, k) => k !== i)];
+  const vrai = V.pile();
+  const [a, b] = vrai ? [reste, T] : V.un(faux.filter(([x, y]) => x * T !== reste * y && x < y));
+  return V.vf(
+    `Vrai ou faux : la probabilité de ne pas tirer ${cs[i]} est $${frVf(a, b)}$.`,
+    vrai,
+    `Les billes qui ne sont pas ${cs[i]}${ns[i] > 1 ? "s" : ""} : $${T} - ${ns[i]} = ${reste}$ sur $${T}$. Donc $1 - ${frVf(ns[i], T)} = ${frVf(reste, T)}$.`,
+    canvas,
+  );
+}
+/** ★2 : un dé, « pair ou ≥ 4 », « impair et multiple de 3 »… Pièges : compter deux fois l'intersection, confondre « ou » et « et ». */
+function genVfPrDe() {
+  const A = V.un([["pair", [2, 4, 6]], ["impair", [1, 3, 5]]] as [string, number[]][]);
+  const k = V.ent(3, 5);
+  const B = V.un([[`$\\geqslant ${k}$`, [1, 2, 3, 4, 5, 6].filter((x) => x >= k)], ["multiple de $3$", [3, 6]]] as [string, number[]][]);
+  const ou = V.pile();
+  const union = [1, 2, 3, 4, 5, 6].filter((x) => A[1].includes(x) || B[1].includes(x)).length;
+  const inter = A[1].filter((x) => B[1].includes(x)).length;
+  const juste = ou ? union : inter;
+  const faux = (ou ? [A[1].length + B[1].length, inter, union + 1] : [union, A[1].length, inter + 1]).filter((n) => n !== juste && n >= 0 && n <= 6);
+  const vrai = V.pile() || !faux.length;
+  const n = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : la probabilité d'un nombre ${A[0]} ${ou ? "ou" : "et"} ${B[0]} est $${frVf(n, 6)}$.`,
+    vrai,
+    ou
+      ? `Les nombres ${A[0]}s ou ${B[0]} : $${[1, 2, 3, 4, 5, 6].filter((x) => A[1].includes(x) || B[1].includes(x)).join(" ; ")}$, soit $${union}$ faces sur $6$ (chacune comptée une seule fois).`
+      : `Les nombres à la fois ${A[0]}s et ${B[0]} : ${inter ? `$${A[1].filter((x) => B[1].includes(x)).join(" ; ")}$` : "aucune"}, soit $${inter}$ face${inter > 1 ? "s" : ""} sur $6$.`,
+    deCanvas([]),
+  );
+}
+/** ★2 : deux tirages avec remise sur un arbre pondéré : P(R puis B) = produit. Pièges : la somme, une seule branche. */
+function genVfPrArbre() {
+  const r = V.ent(1, 8) / 10;
+  const b = Math.round((1 - r) * 10) / 10;
+  const p = (x: number) => String(x).replace(".", ",");
+  const niveau2 = () => [{ label: "R", proba: p(r) }, { label: "B", proba: p(b) }];
+  const canvas = { kind: "arbre_proba", titre: "Deux tirages avec remise", racineEnfants: [{ label: "R", proba: p(r), enfants: niveau2() }, { label: "B", proba: p(b), enfants: niveau2() }], size: { width: 320, height: 220 } } as CanvasFigure;
+  const [x, y] = V.un([["R", "B"], ["B", "R"], ["R", "R"], ["B", "B"]] as [string, string][]);
+  const px = x === "R" ? r : b;
+  const py = y === "R" ? r : b;
+  const juste = Math.round(px * py * 100) / 100;
+  const faux = [Math.round((px + py) * 10) / 10, px, py, Math.round(px * (1 - py) * 100) / 100].filter((v) => Math.abs(v - juste) > 1e-9 && v < 1);
+  const vrai = V.pile() || !faux.length;
+  const v = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : la probabilité de « ${x} puis ${y} » est $${V.nbL(v)}$.`,
+    vrai,
+    `On suit le chemin ${x} puis ${y} et on MULTIPLIE les probabilités des branches : $${V.nbL(px)} \\times ${V.nbL(py)} = ${V.nbL(juste)}$.`,
+    canvas,
+  );
+}
+
 export const probabilitesBank: TutorBankItemV4[] = [
+  gabVfPr("seconde_proba_tpl_vf_billes", "proba_calculer", 1, "Compte les billes de la couleur, puis toutes les billes.", genVfPrBilles),
+  gabVfPr("seconde_proba_tpl_vf_contraire", "proba_evenement_contraire", 1, "Ne pas tirer rouge : compte toutes les billes qui ne sont pas rouges.", genVfPrContraire),
+  gabVfPr("seconde_proba_tpl_vf_de", "proba_reunion_intersection", 2, "Dé équilibré : écris les faces qui conviennent, sans compter deux fois la même.", genVfPrDe),
+  gabVfPr("seconde_proba_tpl_vf_arbre", "proba_tableau_arbre", 2, "Sur un chemin de l'arbre, on multiplie les probabilités des branches.", genVfPrArbre),
   /* ===================== PROBA_VOCABULAIRE ===================== */
 
   {
