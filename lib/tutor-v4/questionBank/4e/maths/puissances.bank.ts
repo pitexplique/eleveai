@@ -256,7 +256,87 @@ const FAITS_DIX_NEGATIF: { k: number; f: (n: string) => string }[] = [
   { k: 6, f: (n) => `Une petite bactérie mesure environ ${n} mètre.` },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un carré de n × n
+// carreaux montre n², un cube de n × n × n petits cubes montre n³, la grille de
+// 100 montre 10² et sa case 10⁻². Pièges : 5² = 10, 2³ = 6, 10⁻² = −100.
+// Correcteur : correcteurs/puissances.ts (corrVfPuissance).
+// =====================================================================
+function vfPuis(text: string, vrai: boolean, calcul: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: EXPLIQUE(calcul, vrai ? "c’est vrai." : "c’est faux."),
+    canvas: canvas as any,
+  };
+}
+/** r rangées de c carreaux, k coloriés, sans rien d'écrit. */
+const carreauxPuis = (r: number, c: number, k = r * c) => ({ kind: "fraction", model: "grid", grid: { rows: r, cols: c, shaded: k }, display: { showFraction: false, showLabel: false } });
+/** ★1 : un carré de n × n carreaux : n² = ? Pièges : 2 × n (5² = 10), n + 2, n² ± n. */
+function genVfPuisCarre() {
+  const n = randomInt(3, 7);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n * n : randomChoice([2 * n, 2 * n, n + 2, n * n + n, n * n - n].filter((x) => x !== n * n));
+  return vfPuis(
+    `Vrai ou faux : ce carré montre ${puiss(n, 2)} = ${dit}.`,
+    vrai,
+    `${n} rangées de ${n} carreaux : ${puiss(n, 2)} = ${n} × ${n} = ${n * n}${vrai ? "" : `, pas ${dit} (${puiss(n, 2)} n’est pas ${n} × 2)`}.`,
+    carreauxPuis(n, n),
+  );
+}
+/** ★1 : un cube de n × n × n petits cubes : n³ = ? Pièges : 3 × n (2³ = 6), n², n³ − n². */
+function genVfPuisCube() {
+  const n = randomInt(2, 4);
+  const cubes: { x: number; y: number; z: number }[] = [];
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) cubes.push({ x, y, z });
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n ** 3 : randomChoice([3 * n, 3 * n, n * n, n ** 3 - n * n].filter((x) => x !== n ** 3 && x > 0));
+  return vfPuis(
+    `Vrai ou faux : ce cube compte ${puiss(n, 3)} = ${dit} petits cubes.`,
+    vrai,
+    `${n} couches de ${n} × ${n} petits cubes (même ceux qu’on ne voit pas) : ${puiss(n, 3)} = ${n} × ${n} × ${n} = ${n ** 3}${vrai ? "" : `, pas ${dit}`}.`,
+    { kind: "solide_3d", solide: "assemblage_cubes", cubes, display: { showLabels: false, showUnitCubes: true } },
+  );
+}
+/** ★1 : une bande de 10 (10¹) ou une grille de 100 (10²) : il y a 10ᵏ carreaux ? Piège : l'exposant d'à côté. */
+function genVfPuisDix() {
+  const k = randomChoice([1, 2, 2]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice([k + 1, k === 1 ? 2 : 1, 3].filter((x) => x !== k));
+  return vfPuis(
+    `Vrai ou faux : il y a ${dix(dit)} carreaux.`,
+    vrai,
+    `${k === 1 ? "Une bande de 10 carreaux : 10 = 10¹" : "10 rangées de 10 carreaux : 10 × 10 = 100 = 10²"}. ${dix(dit)} = ${fr(10 ** dit)}.`,
+    k === 1 ? carreauxPuis(1, 10) : carreauxPuis(10, 10),
+  );
+}
+/** ★2 : la grille (ou la bande) vaut 1 ; une case coloriée vaut 10⁻² (ou 10⁻¹). Pièges : −100, l'autre exposant. */
+function genVfPuisNegatif() {
+  const k = randomChoice([1, 2, 2]);
+  const vrai = Math.random() < 0.5;
+  const juste = `10${exposant(-k)}`;
+  const dit = vrai ? juste : randomChoice([`10${exposant(k === 1 ? -2 : -1)}`, `−${fr(10 ** k)}`, `−${fr(10 ** k)}`]);
+  return vfPuis(
+    `Vrai ou faux : la case coloriée vaut ${dit}.`,
+    vrai,
+    `La ${k === 1 ? "bande" : "grille"} entière vaut 1 et compte ${fr(10 ** k)} cases : une case vaut 1 ÷ ${fr(10 ** k)} = ${petitDecimal(k)} = ${juste}. Un exposant négatif ne rend pas le nombre négatif.`,
+    k === 1 ? carreauxPuis(1, 10, 1) : carreauxPuis(10, 10, 1),
+  );
+}
+function gabVfPuis(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "puissance_ecriture", microId, difficulty, theme: "neutral", hint, tags: ["puissance", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const puissancesBank: TutorBankItemV4[] = [
+  gabVfPuis("4e_puissance_comprendre_tpl_vf_carre", "puissance_comprendre", 1, "n² = n × n : compte les rangées et les carreaux d’une rangée.", genVfPuisCarre),
+  gabVfPuis("4e_puissance_calculer_tpl_vf_cube", "puissance_calculer", 1, "n³ = n × n × n : couches × rangées × cubes d’une rangée.", genVfPuisCube),
+  gabVfPuis("4e_puissance_dix_tpl_vf_grille", "puissance_dix", 1, "10² = 10 × 10 : dix rangées de dix.", genVfPuisDix),
+  gabVfPuis("4e_puissance_exposant_negatif_tpl_vf_case", "puissance_exposant_negatif", 2, "Toute la grille vaut 1 : combien vaut une case ?", genVfPuisNegatif),
   /* =========================================================================
      PUISSANCE_COMPRENDRE — l'écriture, et les deux valeurs particulières
   ========================================================================= */

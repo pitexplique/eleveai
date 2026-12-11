@@ -1,5 +1,6 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE puissances.bank.ts (notion puissance_ecriture, 08/10/2026).
 // Ils relisent dans le TEXTE l'écriture à calculer (« 5³ + 3² », « −4² »,
@@ -477,7 +478,47 @@ function corrigerPliage(q: Q): string[] {
   return qcm(q, memeValeur(2 ** n), `2${sup(n)} = ${2 ** n}`);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le dessin (carreaux de
+// la grille, petits cubes) et la phrase, et on décide nous-mêmes.
+const lireSup = (s: string) => Number(s.split("").map((c) => (c === "⁻" ? "-" : String(SUP.indexOf(c)))).join(""));
+function corrVfPuissance(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (!cv) return ["il faut un dessin"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "fraction" && cv.grid) {
+    if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    const { rows, cols, shaded } = cv.grid;
+    if ((m = t.match(/carré montre (\d+)² = (\d+)\./))) {
+      if (rows !== cols || rows !== Number(m[1]) || shaded !== rows * cols) p.push(`le dessin n'est pas un carré de ${m[1]} × ${m[1]}`);
+      vrai = Number(m[2]) === rows * cols;
+    } else if ((m = t.match(/il y a 10([⁰¹²³⁴⁵⁶⁷⁸⁹]*) carreaux\./))) {
+      if (shaded !== rows * cols) p.push("tous les carreaux doivent être coloriés");
+      vrai = 10 ** (m[1] ? lireSup(m[1]) : 1) === rows * cols;
+    } else if ((m = t.match(/case coloriée vaut (10[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+|−[\d ]+)\./))) {
+      if (shaded !== 1) p.push("une seule case doit être coloriée");
+      const v = m[1].startsWith("10") ? 10 ** lireSup(m[1].slice(2)) : -Number(m[1].slice(1).replace(/ /g, ""));
+      vrai = egalRel(v, 1 / (rows * cols));
+    }
+  } else if (cv.kind === "solide_3d" && cv.solide === "assemblage_cubes") {
+    const cubes = cv.cubes ?? [];
+    const n = Math.max(...cubes.map((c: any) => c.x)) + 1;
+    if (cubes.length !== n ** 3) p.push("le dessin n'est pas un cube plein");
+    if ((m = t.match(/cube compte (\d+)³ = (\d+) petits cubes/))) {
+      if (Number(m[1]) !== n) p.push(`la phrase parle de ${m[1]}³, le cube a une arête de ${n}`);
+      vrai = Number(m[2]) === cubes.length;
+    }
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  "4e_puissance_comprendre_tpl_vf_carre": corrVfPuissance,
+  "4e_puissance_calculer_tpl_vf_cube": corrVfPuissance,
+  "4e_puissance_dix_tpl_vf_grille": corrVfPuissance,
+  "4e_puissance_exposant_negatif_tpl_vf_case": corrVfPuissance,
   "4e_puissance_comprendre_tpl_1_developper": corrigerDevelopper,
   "4e_puissance_comprendre_tpl_2_condenser": corrigerCondenser,
   "4e_puissance_calculer_tpl_1": corrigerCalculer,
