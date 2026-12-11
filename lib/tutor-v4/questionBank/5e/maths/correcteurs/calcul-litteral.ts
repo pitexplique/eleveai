@@ -11,6 +11,7 @@ import {
   valeursDonnees,
   plusLongue,
   poly,
+  polyEgaux,
   qcmExpression,
   reponseExpression,
   reponseNombre,
@@ -352,7 +353,34 @@ function cDistributivite(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la barre (morceaux « x »
+// et nombres), on écrit nous-mêmes son expression, on compare à la phrase.
+function corrVfLitteral(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "schema_barre") return ["barre absente"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (c.total !== "?") p.push("le total est écrit");
+  const somme = (c.parts ?? []).map((x: any) => String(x.value)).join(" + ");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/pour x = (\d+), la barre vaut (\d+)\.$/))) vrai = valeur(somme, { x: Number(m[1]) }) === Number(m[2]);
+  else if ((m = t.match(/la barre vaut (.+)\.$/))) {
+    const a = poly(m[1]), b = poly(somme);
+    if (!a || !b) return [...p, `expression illisible : ${m[1]}`];
+    vrai = polyEgaux(a, b);
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegles({
+  litteral_traduire_tpl_vf_dessin: corrVfLitteral,
+  litteral_reduire_tpl_vf_dessin: corrVfLitteral,
+  litteral_substituer_tpl_vf_dessin: corrVfLitteral,
   litteral_defi_tpl_1: cDefi,
   litteral_defi_tpl_2: cDefi,
   litteral_defi_tpl_3: cDefi,

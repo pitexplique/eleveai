@@ -966,7 +966,63 @@ function valeurPhrase(rep: string, l: string, v: number): number {
   return Function(`return (${s});`)() as number;
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une barre faite de morceaux « x » et d'un nombre : on
+// lit 3x + 2 sur le dessin. Pièges : 3x + 2 = 5x, x + x + x = x³, 3x pour
+// x = 4 lu « 34 ». Correcteur : correcteurs/calcul-litteral.ts (corrVfLitteral).
+// =====================================================================
+function vfLit(text: string, vrai: boolean, explication: string, k: number, c: number): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: melangeEnPlace([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: {
+      kind: "schema_barre",
+      total: "?",
+      parts: [...Array.from({ length: k }, () => ({ label: "", value: "x" })), ...(c ? [{ label: "", value: String(c) }] : [])],
+      size: { width: 340, height: 170 },
+    } as any,
+  };
+}
+const exprLit = (k: number, c: number) => `${k === 1 ? "" : k}x${c ? ` + ${c}` : ""}`;
+/** ★1 : la barre « x, x, x, 2 » vaut-elle 3x + 2 ? Pièges : 5x, x + 5, 3x + 3. */
+function genVfLitTraduire(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 4), c = randomInt(1, 9);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? exprLit(k, c) : randomChoice([`${k + c}x`, `${k + c}x`, `x + ${k + c}`, exprLit(k, c + 1)]);
+  return vfLit(`Vrai ou faux : la barre vaut ${dit}.`, vrai, `${k} morceaux x et un morceau ${c} : ${Array(k).fill("x").join(" + ")} + ${c} = ${exprLit(k, c)}. On ne peut pas ajouter ${k}x et ${c}.`, k, c);
+}
+/** ★1 : la barre « x, x, x » vaut-elle 3x ? Pièges : x³, 4x. */
+function genVfLitReduire(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 3); // x² et x³ : les deux pièges de 5e
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${k}x` : randomChoice([`x${"²³⁴⁵"[k - 2]}`, `x${"²³⁴⁵"[k - 2]}`, `${k + 1}x`]);
+  return vfLit(`Vrai ou faux : la barre vaut ${dit}.`, vrai, `${Array(k).fill("x").join(" + ")} = ${k}x (${k} fois x). x${"²³⁴⁵"[k - 2]}, c’est ${Array(k).fill("x").join(" × ")} : un produit, pas une somme.`, k, 0);
+}
+/** ★2 : pour x = 4, la barre « x, x, x, 2 » vaut-elle 14 ? Pièges : 3x lu « 34 », 3 + 4 + 2. */
+function genVfLitSubstituer(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 4), c = randomInt(1, 9), v = randomInt(2, 9);
+  const juste = k * v + c;
+  const vrai = Math.random() < 0.5;
+  const faux = [10 * k + v + c, k + v + c, juste + 1, juste - 1].filter((x) => x !== juste);
+  const dit = vrai ? juste : randomChoice(faux);
+  return vfLit(`Vrai ou faux : pour x = ${v}, la barre vaut ${dit}.`, vrai, `${exprLit(k, c)} pour x = ${v} : ${k} × ${v} + ${c} = ${juste}. ${k}x veut dire ${k} × x.`, k, c);
+}
+function gabVfLit(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "litteral_calcul", microId, difficulty, theme: "neutral", hint, tags: ["litteral_calcul", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const calculLitteralBank: TutorBankItemV4[] = [
+  gabVfLit("litteral_traduire_tpl_vf_dessin", "litteral_traduire", 1, "Compte les morceaux x, puis ajoute le nombre.", genVfLitTraduire),
+  gabVfLit("litteral_reduire_tpl_vf_dessin", "litteral_reduire", 1, "x + x + x = 3x : on compte les x.", genVfLitReduire),
+  gabVfLit("litteral_substituer_tpl_vf_dessin", "litteral_substituer", 2, "Remplace chaque x par sa valeur : 3x = 3 × x.", genVfLitSubstituer),
   // =========================
   // LITTERAL_EXPRESSION
   // =========================
