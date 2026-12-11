@@ -40,6 +40,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { DifficultyLevel, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import {
   type Q,
@@ -2153,3 +2154,45 @@ export const calculMentalBank: TutorBankItemV4[] = [
     },
   ),
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des objets calmes rangés par 5 ;
+// le résultat n'est jamais écrit sur le dessin. Outils : vrai-faux-ce1.ts.
+// Pièges : le double pris pour « + 1 » ou « + 2 », la moitié qui garde le nombre,
+// + 10 au lieu de + 9.
+// Correcteurs : correcteurs/calcul-mental.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 double : deux tas égaux. */
+function vfDouble() {
+  const c = V.uneChose();
+  const a = V.ri(2, 10), d2 = 2 * a;
+  const vrai = V.pile();
+  const d = vrai ? d2 : V.piege(d2, [a + 2, a + 1, d2 + 1, d2 - 1, a]);
+  return V.vf(`Vrai ou faux : le double de ${a}, c'est ${d}.`, vrai, `${a} + ${a} = ${d2} : le double de ${a}, c'est ${d2}.`,
+    V.collections([{ quoi: c.quoi, n: a }, { quoi: c.quoi, n: a }]));
+}
+/** ★1 moitié d'un nombre pair : on partage la collection en deux. */
+function vfMoitie() {
+  const c = V.uneChose();
+  const m = V.ri(2, 10), n = 2 * m;
+  const vrai = V.pile();
+  const d = vrai ? m : V.piege(m, [m + 1, m - 1, n, n - 2, m + 2]);
+  return V.vf(`Vrai ou faux : la moitié de ${n}, c'est ${d}.`, vrai, `${m} + ${m} = ${n} : la moitié de ${n}, c'est ${m}.`,
+    V.collections([{ quoi: c.quoi, n }]));
+}
+/** ★2 ajouter 9 : un tas, puis 9 de plus. Piège : + 10. */
+function vfPlus9() {
+  const c = V.uneChose();
+  const n = V.ri(5, 20), s = n + 9;
+  const vrai = V.pile();
+  const d = vrai ? s : V.piege(s, [s + 1, s - 1, s - 10]);
+  return V.vf(`Vrai ou faux : ${n} + 9 = ${d}.`, vrai, `Ajouter 9, c'est ajouter 10 puis enlever 1 : ${n} + 10 = ${n + 10}, puis ${s}.`,
+    V.collections([{ quoi: c.quoi, n }, { quoi: c.quoi, n: 9 }]));
+}
+calculMentalBank.push(
+  V.gabVf("calcul_mental", "ce1_calcul_doubles_moities", "ce1_calcul_doubles_moities_tpl_vf_double", 1, "Le double, c'est deux fois le même nombre.", vfDouble),
+  V.gabVf("calcul_mental", "ce1_calcul_moitie_nombre_pair", "ce1_calcul_moitie_nombre_pair_tpl_vf_moitie", 1, "Partage les objets en deux tas égaux.", vfMoitie),
+  V.gabVf("calcul_mental", "ce1_calcul_ajouter_9_19_29_39", "ce1_calcul_ajouter_9_19_29_39_tpl_vf_plus9", 2, "+ 9, c'est + 10 puis − 1.", vfPlus9),
+);
