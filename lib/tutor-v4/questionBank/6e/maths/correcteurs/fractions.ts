@@ -220,7 +220,42 @@ function natureDuCalcul(n: number, d: number, n2: number, d2: number): "juste" |
   return null;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure (canvas) et la
+// phrase, et on décide nous-mêmes si elle est vraie.
+function corrVfFraction(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  if (!cv || cv.kind !== "fraction") return ["il faut un dessin de fraction"];
+  const ch = (q.choices ?? []).map((c) => c.trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  const fr = fractionsDe(t);
+  if (cv.fraction) {
+    const { numerator: n, denominator: d } = cv.fraction;
+    if (cv.display?.showFraction !== false || cv.display?.showLabel !== false) p.push("le dessin écrit la fraction : la réponse est donnée");
+    const inegal = !!cv.display?.unequalParts;
+    let m: RegExpMatchArray | null;
+    if (/parts égales/.test(t) || /chaque part est/.test(t)) vrai = !inegal && (!fr.length || egal(fr[0][0] / fr[0][1], 1 / d));
+    else if ((m = t.match(/le (dénominateur|numérateur) (?:est|vaut) (\d+)/))) vrai = !inegal && Number(m[2]) === (m[1] === "dénominateur" ? d : n);
+    else if (fr.length === 1 && /colori/.test(t)) vrai = !inegal && egal(fr[0][0] / fr[0][1], n / d);
+  } else if (cv.model === "compare" && fr.length === 2) {
+    const dessin = (cv.fractions ?? []).map((f: any) => [f.numerator, f.denominator]);
+    if (JSON.stringify(dessin) !== JSON.stringify(fr)) p.push("les barres ne montrent pas les fractions du texte");
+    const [x, y] = fr.map(([a, b]) => a / b);
+    if (/plus grand|>/.test(t)) vrai = x > y + 1e-9;
+    else if (/=|égales/.test(t)) vrai = egal(x, y);
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  fraction_representer_tpl_vf_dessin: corrVfFraction,
+  fraction_lire_ecrire_tpl_vf_dessin: corrVfFraction,
+  fraction_comparer_tpl_vf_dessin: corrVfFraction,
+  fraction_egale_tpl_vf_dessin: corrVfFraction,
   fraction_egale_tpl_regle: (q) => {
     const fr = fractionsDe(q.text);
     if (fr.length !== 1) return ["une seule fraction attendue dans l'énoncé"];

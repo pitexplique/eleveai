@@ -400,7 +400,108 @@ export {
   FIGURES, GESTES, partageF, ppF, ppFs, parts, nomDen, fractionEnMots,
 };
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase de 6 à 9
+// mots, la réponse se lit sur la figure. Le dessin n'écrit pas la fraction.
+// Correcteurs : correcteurs/fractions.ts (corrVfFraction).
+// =====================================================================
+type QVf = TutorGeneratedQuestionV4;
+function vfFrac(text: string, vrai: boolean, explication: string, canvas: FractionCanvasData): QVf {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+const SANS_ECRIT = { showFraction: false, showLabel: false } as const;
+/** ★1 : la partie coloriée est-elle n/d ? Les pièges : la partie blanche, les parts inégales, n/(d−n). */
+function genVfRepresenter(): QVf {
+  const den = entierMixte(2, 8);
+  const num = entierMixte(1, den - 1);
+  const model = tirer(["bar", "circle"] as const);
+  const vrai = Math.random() < 0.5;
+  const piege = tirer(["blanc", "inegal", "rapport"] as const);
+  if (!vrai && piege === "inegal") {
+    return vfFrac(
+      tirer([`Vrai ou faux : chaque part est 1/${den}.`, `Vrai ou faux : la figure est partagée en ${den} parts égales.`]),
+      false,
+      `Définition : une fraction partage un tout en parts ÉGALES.\n\nObservation : ici les ${den} parts n’ont pas la même taille.\n\nConclusion : faux.`,
+      fractionCanvas({ model: "bar", fraction: { numerator: num, denominator: den }, display: { ...SANS_ECRIT, unequalParts: true } }),
+    );
+  }
+  let [a, b] = [num, den];
+  if (!vrai) {
+    if (piege === "blanc" && den - num !== num) [a, b] = [den - num, den];
+    else if (num !== den - num && den - num > 1) [a, b] = [num, den - num];
+    else [a, b] = [num, den + 1];
+  }
+  return vfFrac(
+    tirer([`Vrai ou faux : la partie coloriée est ${a}/${b}.`, `Vrai ou faux : on a colorié ${a}/${b} de la figure.`, `Vrai ou faux : ${a}/${b} de la figure est colorié.`]),
+    vrai,
+    `Méthode : en bas, toutes les parts (${den}) ; en haut, les parts coloriées (${num}).\n\nCalcul : la partie coloriée est ${num}/${den}.\n\nConclusion : ${vrai ? "vrai" : "faux"}.`,
+    fractionCanvas({ model, fraction: { numerator: num, denominator: den }, display: SANS_ECRIT }),
+  );
+}
+/** ★1 : le dénominateur, le numérateur, lus sur la figure. */
+function genVfLire(): QVf {
+  const den = entierMixte(3, 9);
+  const num = entierMixte(1, den - 1);
+  const quoi = tirer(["dénominateur", "numérateur"] as const);
+  const juste = quoi === "dénominateur" ? den : num;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : tirer([quoi === "dénominateur" ? num : den, juste + 1, juste - 1].filter((x) => x >= 1 && x !== juste));
+  return vfFrac(
+    tirer([`Vrai ou faux : le ${quoi} est ${dit}.`, `Vrai ou faux : ici, le ${quoi} vaut ${dit}.`]),
+    vrai,
+    `Méthode : le dénominateur compte toutes les parts (${den}), le numérateur les parts coloriées (${num}).\n\nConclusion : le ${quoi} est ${juste} : ${vrai ? "vrai" : "faux"}.`,
+    fractionCanvas({ model: tirer(["bar", "circle"] as const), fraction: { numerator: num, denominator: den }, display: SANS_ECRIT }),
+  );
+}
+/** ★2 : deux barres de même dénominateur : la plus grande ? */
+function genVfComparer(): QVf {
+  const d = entierMixte(3, 9);
+  let a = entierMixte(1, d - 1), b = entierMixte(1, d - 1);
+  while (b === a) b = entierMixte(1, d - 1);
+  const vrai = Math.random() < 0.5;
+  const [x, y] = vrai === a > b ? [a, b] : [b, a];
+  return vfFrac(
+    tirer([`Vrai ou faux : ${x}/${d} est plus grand que ${y}/${d}.`, `Vrai ou faux : ${x}/${d} > ${y}/${d}.`]),
+    x > y,
+    `Méthode : même dénominateur, on compare les parts coloriées.\n\nCalcul : ${Math.max(x, y)} parts, c’est plus que ${Math.min(x, y)} parts.\n\nConclusion : ${x > y ? "vrai" : "faux"}.`,
+    fractionCanvas({ model: "compare", fractions: [{ numerator: x, denominator: d, label: `${x}/${d}` }, { numerator: y, denominator: d, label: `${y}/${d}` }] }),
+  );
+}
+/** ★2 : deux barres : les fractions sont-elles égales ? */
+function genVfEgale(): QVf {
+  const base = tirer([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5]] as const);
+  const k = tirer([2, 3]);
+  const vrai = Math.random() < 0.5;
+  const [a, b] = base;
+  const c = vrai ? a * k : a * k + tirer([1, -1]);
+  const d = b * k;
+  return vfFrac(
+    tirer([`Vrai ou faux : ${a}/${b} = ${c}/${d}.`, `Vrai ou faux : ${a}/${b} et ${c}/${d} sont égales.`]),
+    vrai,
+    `Méthode : on regarde si les deux barres sont coloriées sur la même longueur.\n\nCalcul : ${a}/${b} = ${a * k}/${d}.\n\nConclusion : ${vrai ? "vrai" : "faux"}.`,
+    fractionCanvas({ model: "compare", fractions: [{ numerator: a, denominator: b, label: `${a}/${b}` }, { numerator: c, denominator: d, label: `${c}/${d}` }] }),
+  );
+}
+function gabVf(id: string, microId: string, difficulty: number, hint: string, generate: () => QVf): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "fraction_nombre", microId, difficulty, theme: "neutral", hint, tags: ["fraction_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fractionsBank: TutorBankItemV4[] = [
+  gabVf("fraction_representer_tpl_vf_dessin", "fraction_representer", 1, "En bas : toutes les parts. En haut : les parts coloriées.", genVfRepresenter),
+  gabVf("fraction_lire_ecrire_tpl_vf_dessin", "fraction_lire_ecrire", 1, "Le dénominateur compte toutes les parts.", genVfLire),
+  gabVf("fraction_comparer_tpl_vf_dessin", "fraction_comparer", 2, "Même dénominateur : compare les parts coloriées.", genVfComparer),
+  gabVf("fraction_egale_tpl_vf_dessin", "fraction_egale", 2, "Regarde si les deux barres sont coloriées pareil.", genVfEgale),
   // =========================
   // FRACTION_LIRE_ECRIRE
   // =========================

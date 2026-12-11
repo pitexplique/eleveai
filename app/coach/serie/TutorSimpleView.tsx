@@ -88,6 +88,9 @@ type TutorSimpleViewProps = {
 };
 
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
+/** Les notions de 6e posées en scène planche (ScenePlanche.tsx) : symétrie
+    (10/12), fractions (11/12). */
+const NOTIONS_PLANCHE_6E = new Set(["sym_axiale", "fraction_nombre"]);
 
 function classLabel(classe: Classe) {
   return classe === "terminale-spe" ? "Terminale spé" : classe.toUpperCase();
@@ -260,15 +263,15 @@ export default function TutorSimpleView({
     </button>
   );
 
-  /* ⭐ 10/12/2026 — la scène planche : symétrie axiale de 6e (essai en
-     classe), ou partout avec `?planche=1` ; `?planche=0` la coupe. */
+  /* ⭐ 10/12/2026 — la scène planche : les notions de NOTIONS_PLANCHE_6E
+     (essai en classe), ou partout avec `?planche=1` ; `?planche=0` la coupe. */
   const [plancheUrl, setPlancheUrl] = useState<string | null>(null);
   useEffect(() => {
     setPlancheUrl(new URLSearchParams(window.location.search).get("planche"));
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && classe === "6e" && currentQuestion?.notionId === "sym_axiale");
+    (plancheUrl !== "0" && classe === "6e" && NOTIONS_PLANCHE_6E.has(currentQuestion?.notionId ?? ""));
 
   /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle
      et à la scène planche (ScenePlanche.tsx, 10/12/2026). */
