@@ -1,5 +1,6 @@
 // lib/tutor-v4/question-banks/maths/cm2/masses.bank.ts
 
+import { vfMasseCm2 } from "./vf-masse";
 import type {
   MasseCanvasData,
   MasseCanvasObject,
@@ -2387,6 +2388,7 @@ const GARDES = new Set([
 ]);
 
 export const massesBank: TutorBankItemV4[] = [
+  ...vfMasseCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-masse.ts)
   ...anciensItems.filter((i) => GARDES.has(i.id)),
   ...masseComparerGabarits,
   ...masseEstimerGabarits,

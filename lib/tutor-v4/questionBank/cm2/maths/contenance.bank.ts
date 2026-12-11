@@ -9,6 +9,7 @@
 // canvas « comparaison » qui donnait la réponse, et les anciens gabarits
 // (15 à 28 squelettes par micro).
 
+import { vfContenanceCm2 } from "./vf-masse";
 import type { TutorBankItemV4, ContenanceCanvasData } from "@/lib/tutor-v4/types";
 import {
   contenanceComparerGabarits,
@@ -155,6 +156,7 @@ const itemsFiges: TutorBankItemV4[] = [
 ];
 
 export const contenancesBank: TutorBankItemV4[] = [
+  ...vfContenanceCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-masse.ts)
   ...itemsFiges,
   ...contenanceComparerGabarits,
   ...contenanceConvertirGabarits,
