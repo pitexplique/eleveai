@@ -704,7 +704,57 @@ function francais(q: Q): string[] {
   return m ? [`élision fautive : « ${m[0]} »`] : [];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte les billes (par
+// couleur dessinée), les secteurs de la roue, et on relit la phrase.
+const COUL_VF: Record<string, string> = { "#ef4444": "rouge", "#3b82f6": "bleu", "#22c55e": "vert", "#eab308": "jaune", "#a855f7": "violet", "#f97316": "orange", "#ec4899": "rose" };
+function cVfDessin(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "probabilites") return ["il faut le dessin"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.variant === "billes") {
+    const nb: Record<string, number> = {};
+    for (const b of cv.billes?.elements ?? []) {
+      const c = COUL_VF[b.couleur];
+      if (!c) return [...p, `couleur inconnue ${b.couleur}`];
+      if (b.label) p.push("une bille porte une étiquette");
+      nb[c] = (nb[c] ?? 0) + 1;
+    }
+    const T = Object.values(nb).reduce((s, x) => s + x, 0);
+    if ((m = t.match(/^Vrai ou faux : P\(([a-zé]+)\) = (\d+)\/(\d+)\.$/))) {
+      if (!nb[m[1]]) return [...p, `pas de bille ${m[1]}`];
+      vrai = nb[m[1]] * Number(m[3]) === Number(m[2]) * T;
+    } else if ((m = t.match(/^Vrai ou faux : (?:le |l')([a-zé]+) est plus probable que (?:le |l')([a-zé]+)\.$/))) {
+      if (!nb[m[1]] || !nb[m[2]]) return [...p, "couleur absente du sac"];
+      if (nb[m[1]] === nb[m[2]]) p.push("deux couleurs à égalité");
+      vrai = nb[m[1]] > nb[m[2]];
+    }
+  } else if (cv.variant === "roue") {
+    const seg = cv.roue?.segments ?? [];
+    if (seg.some((s: any, k: number) => s.label !== String(k + 1))) p.push("numéros de la roue");
+    const egale = seg.every((s: any) => s.poids === seg[0].poids);
+    if (t === "Vrai ou faux : chaque numéro a la même chance.") vrai = egale;
+    else if (t === "Vrai ou faux : un numéro a plus de chances.") vrai = !egale;
+    else if ((m = t.match(/^Vrai ou faux : P\(numéro pair\) = (\d+)\/(\d+)\.$/))) {
+      if (!egale) return [...p, "roue non équiprobable"];
+      const pairs = seg.filter((s: any) => Number(s.label) % 2 === 0).length;
+      vrai = pairs * Number(m[2]) === Number(m[1]) * seg.length;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const BASE_MAP: CorrecteursMaths = avecRegleMotsCles({
+  proba_calculer_fraction_tpl_vf_billes: cVfDessin,
+  proba_comparer_tpl_vf_billes: cVfDessin,
+  proba_equiprobabilite_tpl_vf_roue: cVfDessin,
+  proba_calculer_fraction_tpl_vf_roue: cVfDessin,
   proba_vocabulaire_tpl_1: cVocabNature,
   proba_vocabulaire_tpl_2: cProba01,
   proba_vocabulaire_tpl_3: cAleatoire,

@@ -2700,7 +2700,87 @@ function genDefiTroisieme(): Genere {
 /* ===========================================================================
    LA BANQUE
 =========================================================================== */
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et 5e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». Un sac de billes ou
+   une roue, une phrase courte ; la réponse se lit sur le dessin.
+   Correcteur : correcteurs/probabilites.ts (cVfDessin).
+=========================================================================== */
+function vfProba(text: string, vrai: boolean, explanation: string, canvas: CanvasProbabilitesData): Genere {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation,
+    canvas,
+  };
+}
+/** Un sac de 2 ou 3 couleurs, 5 à 10 billes, effectifs distincts. */
+function sacVf() {
+  const k = randomInt(2, 3);
+  const cs = shuffle(COULEURS.filter((c) => !["blanc", "gris", "noir"].includes(c.ms))).slice(0, k);
+  let ns: number[];
+  do ns = cs.map(() => randomInt(1, 5)); while (new Set(ns).size < k || ns.reduce((s, x) => s + x, 0) < 5);
+  const T = ns.reduce((s, x) => s + x, 0);
+  return { cs, ns, T, canvas: billesCanvas(shuffle(cs.flatMap((c, i) => Array.from({ length: ns[i] }, () => ({ couleur: c.hex }))))) };
+}
+/** ★1 : P(rouge) = 3/8 ? Pièges : rouges sur autres, le nombre d'une autre couleur. */
+function genVfProbaBilles(): Genere {
+  const { cs, ns, T, canvas } = sacVf();
+  const i = randomInt(0, cs.length - 1);
+  const juste = ns[i] / T, vrai = randomChoice([true, false]);
+  const pieges: [number, number][] = [[ns[i], T - ns[i]], ...ns.map((n, j): [number, number] => [n, T]).filter((_, j) => j !== i)];
+  const [n, d] = vrai ? [ns[i], T] : randomChoice(pieges.filter(([a, b]) => Math.abs(a / b - juste) > 1e-9));
+  const v = Math.abs(n / d - juste) < 1e-9;
+  return vfProba(`Vrai ou faux : P(${cs[i].ms}) = ${n}/${d}.`, v,
+    expl("la probabilité d'une couleur = nombre de billes de cette couleur ÷ nombre total de billes.", "on compte les billes de la couleur, puis toutes les billes.",
+      `${ns[i]} billes ${ns[i] > 1 ? cs[i].fp : cs[i].fs} sur ${T} billes : P(${cs[i].ms}) = ${ns[i]}/${T}.`, v ? "c'est vrai." : "c'est faux."), canvas);
+}
+/** ★1 : « rouge est plus probable que bleu » : la couleur qui a le plus de billes. */
+function genVfProbaComparer(): Genere {
+  const { cs, ns, canvas } = sacVf();
+  const [i, j] = shuffle(cs.map((_, k) => k)).slice(0, 2);
+  const v = ns[i] > ns[j];
+  return vfProba(`Vrai ou faux : ${leCoul(cs[i])} est plus probable que ${leCoul(cs[j])}.`, v,
+    expl("plus une couleur a de billes, plus elle a de chances de sortir.", "on compte les billes de chaque couleur.",
+      `${ns[i]} ${ns[i] > 1 ? cs[i].fp : cs[i].fs} contre ${ns[j]} ${ns[j] > 1 ? cs[j].fp : cs[j].fs}.`, v ? "c'est vrai." : "c'est faux."), canvas);
+}
+/** ★1 : la roue est-elle équiprobable ? Piège : même nombre de secteurs n'est pas même taille. */
+function genVfProbaRoue(): Genere {
+  const n = randomInt(3, 6);
+  const egale = randomChoice([true, false]);
+  let poids = Array.from({ length: n }, () => 1);
+  if (!egale) { poids = Array.from({ length: n }, () => randomInt(1, 3)); while (new Set(poids).size < 2) poids[0] = poids[0] === 1 ? 3 : 1; }
+  const canvas = roueCanvas(poids.map((p, k) => ({ label: String(k + 1), poids: p, couleur: PALETTE[k % 5] })));
+  const dit = randomChoice([true, false]);
+  return vfProba(dit ? "Vrai ou faux : chaque numéro a la même chance." : "Vrai ou faux : un numéro a plus de chances.", dit === egale,
+    expl("les issues sont équiprobables quand elles ont toutes la même chance : ici, des secteurs de même taille.", "on compare la taille des secteurs.",
+      egale ? "tous les secteurs ont la même taille." : "les secteurs n'ont pas tous la même taille : le plus grand a plus de chances.",
+      dit === egale ? "c'est vrai." : "c'est faux."), canvas);
+}
+/** ★2 : P(numéro pair) sur une roue à secteurs égaux. Piège : compter les secteurs impairs, ou n/(n-k). */
+function genVfProbaRouePair(): Genere {
+  const n = randomInt(4, 8);
+  const pairs = Math.floor(n / 2), vrai = randomChoice([true, false]);
+  const pieges: [number, number][] = [[pairs, n - pairs], [n - pairs, n], [pairs, n + 1]];
+  const [a, b] = vrai ? [pairs, n] : randomChoice(pieges.filter(([x, y]) => x * n !== pairs * y));
+  const v = a * n === pairs * b;
+  return vfProba(`Vrai ou faux : P(numéro pair) = ${a}/${b}.`, v,
+    expl("roue à secteurs égaux : P = issues favorables ÷ issues possibles.", "on compte les numéros pairs, puis tous les numéros.",
+      `${pairs} numéros pairs sur ${n} : P(numéro pair) = ${pairs}/${n}.`, v ? "c'est vrai." : "c'est faux."), roueNumCanvas(n));
+}
+function gabVfProba(id: string, microId: string, difficulty: number, hint: string, generate: () => Genere): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "proba_experience", microId, difficulty, theme: "neutral", hint, tags: ["proba_experience", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const probabilitesBank: TutorBankItemV4[] = [
+  gabVfProba("proba_calculer_fraction_tpl_vf_billes", "proba_calculer_fraction", 1, "Compte les billes de la couleur, puis toutes les billes.", genVfProbaBilles),
+  gabVfProba("proba_comparer_tpl_vf_billes", "proba_comparer", 1, "La couleur qui a le plus de billes a le plus de chances.", genVfProbaComparer),
+  gabVfProba("proba_equiprobabilite_tpl_vf_roue", "proba_equiprobabilite", 1, "Les secteurs ont-ils tous la même taille ?", genVfProbaRoue),
+  gabVfProba("proba_calculer_fraction_tpl_vf_roue", "proba_calculer_fraction", 2, "Compte les numéros pairs, puis tous les numéros.", genVfProbaRouePair),
   // =========================
   // VOCABULAIRE
   // =========================
