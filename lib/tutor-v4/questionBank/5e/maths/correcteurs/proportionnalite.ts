@@ -359,7 +359,48 @@ function cEvolutionPrix(q: Q): string[] {
   return verifierReponse(q, V * (s === "hausse" ? 1 + pcts[0] / 100 : 1 - pcts[0] / 100), "€", "nouveau prix");
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le tableau (ou la grille
+// de 100) et la phrase, et on décide nous-mêmes.
+function corrVfProp(q: Q): string[] {
+  const c = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+
+  let vrai: boolean | null = null;
+  if (c?.kind === "fraction" && c.grid) {
+    if (c.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    const m = t.match(/(\d+) %/);
+    if (m) vrai = Number(m[1]) === (c.grid.shaded * 100) / (c.grid.rows * c.grid.cols);
+  } else {
+    const g = grilleCanvas(q);
+    if (!g || g.length !== 2) return [...p, "tableau à deux lignes absent"];
+    const [A, B] = g;
+    const pleines = A.map((a, i) => [a, B[i]]).filter(([a, b]) => a != null && b != null) as [number, number][];
+    if (!pleines.length) return [...p, "aucune colonne complète"];
+    const k = pleines[0][1] / pleines[0][0];
+    const prop = pleines.every(([a, b]) => egal(b, a * k));
+    const m = t.match(/(\d+)\.$/);
+    if (/proportionnel|proportionnalité/.test(t)) vrai = prop;
+    else if (/coefficient|multiplie par/.test(t) && m) vrai = prop && egal(k, Number(m[1]));
+    else if (/« \? »|case vide/.test(t) && m) {
+      const trous = B.map((b, i) => (b == null ? i : -1)).filter((i) => i >= 0);
+      if (trous.length !== 1 || !prop) return [...p, "un seul « ? » attendu, tableau proportionnel"];
+      vrai = egal(Number(m[1]), (A[trous[0]] as number) * k);
+    }
+  }
+
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  prop_reconnaitre_tpl_vf_dessin: corrVfProp,
+  prop_coeff_tpl_vf_dessin: corrVfProp,
+  prop_quatrieme_tpl_vf_dessin: corrVfProp,
+  prop_pourcentage_tpl_vf_dessin: corrVfProp,
   prop_rapport_tpl_1: cRapport,
   prop_rapport_tpl_x1: cRapport,
   prop_rapport_tpl_e2: cRapport,

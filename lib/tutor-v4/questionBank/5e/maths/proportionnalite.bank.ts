@@ -1294,7 +1294,111 @@ function genRatioDefi(niveau: 4 | 5) {
   };
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une phrase courte, la réponse se lit sur le tableau ou
+// la grille de 100. Correcteur : correcteurs/proportionnalite.ts (corrVfProp).
+// =====================================================================
+function vfProp(text: string, vrai: boolean, explication: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const LIGNES_VF: [string, string][] = [["Masse (kg)", "Prix (€)"], ["Objets", "Prix (€)"], ["Litres", "Kilomètres"], ["Heures", "Kilomètres"], ["Paquets", "Biscuits"]];
+/** Trois nombres distincts croissants de la première ligne. */
+const ligneVf = () => {
+  const s = new Set<number>();
+  while (s.size < 3) s.add(rint(1, 10));
+  return [...s].sort((a, b) => a - b);
+};
+/** ★1 : ce tableau est-il proportionnel ? Pièges : on AJOUTE le même nombre, une case fausse. */
+function genVfPropReconnaitre() {
+  const A = ligneVf();
+  const k = rint(2, 6);
+  const vrai = Math.random() < 0.5;
+  let B = A.map((a) => a * k);
+  let pourquoi = `on multiplie toujours par ${k} : ${A.map((a, i) => `${a} × ${k} = ${B[i]}`).join(" ; ")}.`;
+  if (!vrai) {
+    if (Math.random() < 0.5) {
+      const c = A[0] * (k - 1); // la première colonne tombe juste : le piège est dans les suivantes
+      B = A.map((a) => a + c);
+      pourquoi = `on AJOUTE ${c} à chaque fois : ${A[0]} × ${k} = ${B[0]}, mais ${A[1]} × ${k} = ${A[1] * k}, pas ${B[1]}.`;
+    } else {
+      const j = rint(1, 2);
+      B[j] += randomChoice([1, -1]);
+      pourquoi = `${A[0]} × ${k} = ${B[0]}, mais ${A[j]} × ${k} = ${A[j] * k}, pas ${B[j]}.`;
+    }
+  }
+  return vfProp(
+    randomChoice([`Vrai ou faux : ce tableau est proportionnel.`, `Vrai ou faux : c’est un tableau de proportionnalité.`]),
+    vrai,
+    explique("on cherche un même nombre par lequel multiplier chaque nombre du haut.", pourquoi, vrai ? "vrai." : "faux : le tableau n’est pas proportionnel."),
+    tableauCanvas(randomChoice(LIGNES_VF), [A.map(String), B.map(String)]),
+  );
+}
+/** ★1 : le coefficient est-il 4 ? Pièges : la différence, ±1. */
+function genVfPropCoeff() {
+  const A = ligneVf();
+  const k = rint(2, 9);
+  const B = A.map((a) => a * k);
+  const vrai = Math.random() < 0.5;
+  const faux = [B[0] - A[0], k + 1, k - 1].filter((x) => x !== k && x > 1);
+  const dit = vrai ? k : randomChoice(faux);
+  return vfProp(
+    randomChoice([`Vrai ou faux : le coefficient est ${dit}.`, `Vrai ou faux : on multiplie par ${dit}.`]),
+    vrai,
+    explique("on divise un nombre du bas par celui du dessus.", `${B[0]} ÷ ${A[0]} = ${k}, et ${A[1]} × ${k} = ${B[1]}.`, `le coefficient est ${k} : ${vrai ? "vrai" : "faux"}.`),
+    tableauCanvas(randomChoice(LIGNES_VF), [A.map(String), B.map(String)]),
+  );
+}
+/** ★2 : la case « ? » vaut-elle 20 ? Pièges : on ajoute la différence, une fois k de trop ou de moins. */
+function genVfPropQuatrieme() {
+  const A = ligneVf();
+  const k = rint(2, 6);
+  const B = A.map((a) => a * k);
+  const j = rint(1, 2);
+  const juste = B[j];
+  const vrai = Math.random() < 0.5;
+  const faux = [A[j] + (B[0] - A[0]), juste + k, juste - k].filter((x) => x !== juste && x > 0);
+  const dit = vrai ? juste : randomChoice(faux);
+  return vfProp(
+    randomChoice([`Vrai ou faux : le « ? » vaut ${dit}.`, `Vrai ou faux : la case vide vaut ${dit}.`]),
+    vrai,
+    explique("on trouve le coefficient avec une colonne complète.", `${B[0]} ÷ ${A[0]} = ${k}, donc ? = ${A[j]} × ${k} = ${juste}.`, `${vrai ? "vrai" : "faux"}.`),
+    tableauCanvas(randomChoice(LIGNES_VF), [A.map(String), B.map((b, i) => (i === j ? "?" : String(b)))]),
+  );
+}
+/** ★1 : une grille de 100 cases : 35 % coloriés ? Pièges : la partie blanche, une rangée de plus ou de moins. */
+function genVfPropPourcentage() {
+  const k = rint(11, 89);
+  const vrai = Math.random() < 0.5;
+  const faux = [100 - k, k + 10, k - 10].filter((x) => x !== k && x > 0 && x < 100);
+  const dit = vrai ? k : randomChoice(faux);
+  return vfProp(
+    randomChoice([`Vrai ou faux : ${dit} % de la grille est colorié.`, `Vrai ou faux : on a colorié ${dit} % de la grille.`]),
+    vrai,
+    explique("la grille a 100 cases : une case = 1 %.", `${k} cases coloriées sur 100 : ${k} %.`, `${vrai ? "vrai" : "faux"}.`),
+    { kind: "fraction", model: "grid", grid: { rows: 10, cols: 10, shaded: k }, display: { showFraction: false, showLabel: false } },
+  );
+}
+function gabVfProp(id: string, notionId: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const proportionnaliteBank: TutorBankItemV4[] = [
+  gabVfProp("prop_reconnaitre_tpl_vf_dessin", "prop_proportionnalite", "prop_reconnaitre", 1, "Cherche un même nombre par lequel multiplier toute la ligne du haut.", genVfPropReconnaitre),
+  gabVfProp("prop_coeff_tpl_vf_dessin", "prop_proportionnalite", "prop_coeff", 1, "Divise un nombre du bas par celui du dessus.", genVfPropCoeff),
+  gabVfProp("prop_quatrieme_tpl_vf_dessin", "prop_proportionnalite", "prop_quatrieme", 2, "Trouve le coefficient avec une colonne complète.", genVfPropQuatrieme),
+  gabVfProp("prop_pourcentage_tpl_vf_dessin", "prop_ratio_pourcentage", "prop_pourcentage", 1, "100 cases : une case coloriée = 1 %.", genVfPropPourcentage),
   // =========================
   // PROP_RECONNAITRE
   // =========================
