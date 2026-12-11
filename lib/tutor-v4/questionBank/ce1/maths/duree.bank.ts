@@ -25,6 +25,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { DureeCanvasData, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -1685,3 +1686,37 @@ export const dureeBank: TutorBankItemV4[] = [
   },
   ...GABARITS,
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// L'horloge à aiguilles, sans heure écrite. Pièges : lire la grande aiguille
+// comme les heures, l'heure suivante pour « et demie », l'heure de fin prise
+// pour la durée. Correcteurs : correcteurs/duree.ts (relisent les aiguilles).
+// ═══════════════════════════════════════════════════════════════════════════
+const aiguilles = (h: number, m: number): DureeCanvasData => dureeCanvas({ variant: "horloge", time: { hour: h, minute: m }, display: { showNumbers: true, showMinuteTicks: true, showDigital: false } });
+/** ★1 heure pile. Pièges : 12 h (la grande aiguille), une heure de plus ou de moins. */
+function vfPile() {
+  const h = V.ri(1, 11), vrai = V.pile();
+  const d = vrai ? h : V.piege(h, [12, h + 1, h - 1]);
+  return V.vf(`Vrai ou faux : il est ${d} h.`, vrai, `La petite aiguille montre ${h}, la grande est sur 12 : il est ${h} h.`, aiguilles(h, 0));
+}
+/** ★1 et demie. Pièges : l'heure suivante, 6 (la grande aiguille). */
+function vfDemie() {
+  const h = V.ri(1, 11), vrai = V.pile();
+  const d = vrai ? h : V.piege(h, [h + 1, 6, h - 1].filter((x) => x <= 12));
+  return V.vf(`Vrai ou faux : il est ${d} h et demie.`, vrai, `La grande aiguille est sur 6 : et demie. La petite est passée après ${h} : il est ${h} h et demie.`, aiguilles(h, 30));
+}
+/** ★2 une durée en heures entre deux horloges. Piège : l'heure de fin. */
+function vfDuree() {
+  const h1 = V.ri(1, 8), n = V.ri(1, 4), h2 = h1 + n, vrai = V.pile();
+  const d = vrai ? n : V.piege(n, [h2, n + 1, n - 1]);
+  return V.vf(`Vrai ou faux : cela dure ${d} ${d === 1 ? "heure" : "heures"}.`, vrai, `De ${h1} h à ${h2} h : ${h2} − ${h1} = ${n}. Cela dure ${n} ${n === 1 ? "heure" : "heures"}.`,
+    dureeCanvas({ variant: "double_horloge", start: { hour: h1, minute: 0, label: "Début" }, end: { hour: h2, minute: 0, label: "Fin" }, display: { showNumbers: true, showMinuteTicks: true, showDigital: false } }));
+}
+dureeBank.push(
+  V.gabVf("duree", "ce1_duree_lire_heure_demi", "ce1_duree_lire_heure_demi_tpl_vf_pile", 1, "La petite aiguille montre les heures.", vfPile),
+  V.gabVf("duree", "ce1_duree_lire_heure_demi", "ce1_duree_lire_heure_demi_tpl_vf_demie", 1, "Grande aiguille sur 6 : et demie. Regarde où est passée la petite.", vfDemie),
+  V.gabVf("duree", "ce1_duree_calculer_simple", "ce1_duree_calculer_simple_tpl_vf_duree", 2, "Compte les heures du début à la fin.", vfDuree),
+);
