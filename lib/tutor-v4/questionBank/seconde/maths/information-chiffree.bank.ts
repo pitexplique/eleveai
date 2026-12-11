@@ -18,6 +18,7 @@
 
 import { fusionnerRenfort, renfortSeconde } from "@/lib/tutor-v4/questionBank/seconde/maths/evolutions-lycee-renfort";
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1684,4 +1685,102 @@ const anciens: TutorBankItemV4[] = [
 
 // 28/10 : les micros de proportions et d'évolutions sont renforcées (générateurs
 // à nombreuses tournures) ; leurs anciens gabarits et leurs « open » sont retirés.
-export const informationChiffreeBank: TutorBankItemV4[] = fusionnerRenfort(anciens, renfortSeconde);
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, les valeurs se
+ * LISENT sur l'axe du graphique (rien d'écrit sur les barres). Aides :
+ * ./vf-dessin.ts ; correcteur : correcteurs/vf-information-chiffree.ts.
+ * ===================================================================== */
+const gabVfIc = V.gabaritVf("seconde", "information_chiffree_evolutions");
+const graphVf = (type: "barres" | "courbe", labels: string[], valeurs: number[], step: number, axeY: string): CanvasFigure =>
+  ({
+    kind: "stat_graph",
+    graphType: type,
+    data: labels.map((label, i) => ({ label, value: valeurs[i] })),
+    display: { showLabels: true, showValues: false, showAxis: true, step, axeY },
+    size: { width: 340, height: 230 },
+  }) as CanvasFigure;
+const AXES_VF = ["ventes", "abonnés", "visiteurs", "colis", "repas servis"];
+/** Deux années lues sur un graphique en barres, valeurs multiples de 20, taux entier. */
+function deuxAnneesVf() {
+  for (;;) {
+    const a = 20 * V.ent(2, 10);
+    const b = 20 * V.ent(2, 10);
+    const t = ((b - a) / a) * 100;
+    if (a === b || !Number.isInteger(t)) continue;
+    const an = V.ent(2018, 2024);
+    return { a, b, t, an, cv: graphVf("barres", [String(an), String(an + 1)], [a, b], 20, V.un(AXES_VF)) };
+  }
+}
+/** ★1 : la variation absolue vaut d ? Pièges : le signe, une graduation de trop, la valeur d'arrivée. */
+function genVfIcVariation() {
+  const { a, b, an, cv } = deuxAnneesVf();
+  const juste = b - a;
+  const faux = [-juste, juste + 20, juste - 20, b].filter((d) => d !== juste && d !== 0);
+  const vrai = V.pile();
+  const d = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : de ${an} à ${an + 1}, la variation absolue vaut $${d}$.`, vrai, `On lit $${a}$ puis $${b}$ : variation absolue $= ${b} - ${a} = ${juste}$.`, cv);
+}
+/** ★1 : le taux d'évolution vaut t % ? Pièges : la différence prise pour un pourcentage, le signe, diviser par l'arrivée. */
+function genVfIcTaux() {
+  const { a, b, t, an, cv } = deuxAnneesVf();
+  const parArrivee = ((b - a) / b) * 100;
+  const faux = [b - a, -t, Number.isInteger(parArrivee) ? parArrivee : t + 10].filter((x) => x !== t);
+  const vrai = V.pile();
+  const x = vrai ? t : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : de ${an} à ${an + 1}, le taux d'évolution vaut $${x}$ %.`,
+    vrai,
+    `On lit $${a}$ puis $${b}$ : $\\dfrac{${b} - ${a}}{${a}} = ${V.nbL((b - a) / a)}$, soit $${t}$ % (on divise par la valeur de DÉPART).`,
+    cv,
+  );
+}
+/** ★2 : une catégorie représente p % du total ? Pièges : l'effectif lu, une autre catégorie, une graduation de trop. */
+function genVfIcProportion() {
+  const cats = V.un([["Bus", "Vélo", "Voiture", "Marche"], ["Lait", "Pain", "Fruits", "Œufs"], ["Foot", "Judo", "Danse", "Tennis"], ["Maths", "Anglais", "Histoire", "Sport"]]);
+  for (;;) {
+    const T = V.un([50, 200]);
+    const pas = T === 50 ? 5 : 20;
+    const v = cats.map(() => pas * V.ent(1, T === 50 ? 4 : 4));
+    v[3] = T - v[0] - v[1] - v[2];
+    if (v[3] < pas || v[3] > 4 * pas || new Set(v).size < 4) continue;
+    const i = V.ent(0, 3);
+    const juste = (100 * v[i]) / T;
+    const faux = [v[i], (100 * v[(i + 1) % 4]) / T, juste + 10, juste - 10].filter((p) => p !== juste && p > 0);
+    const vrai = V.pile();
+    const p = vrai ? juste : V.un(faux);
+    return V.vf(
+      `Vrai ou faux : « ${cats[i]} » représente $${p}$ % du total.`,
+      vrai,
+      `On lit $${v[i]}$ pour « ${cats[i]} » et le total vaut $${v.join(" + ")} = ${T}$ : $\\dfrac{${v[i]}}{${T}} = ${V.nbL(v[i] / T)}$, soit $${juste}$ %.`,
+      graphVf("barres", cats, v, pas, "effectif"),
+    );
+  }
+}
+/** ★2 : deux évolutions successives, taux global ? Piège : additionner les deux taux. */
+function genVfIcSuccessives() {
+  for (;;) {
+    const a = 20 * V.ent(2, 10), b = 20 * V.ent(2, 10), c = 20 * V.ent(2, 10);
+    const t1 = ((b - a) / a) * 100, t2 = ((c - b) / b) * 100, g = ((c - a) / a) * 100;
+    if (a === b || b === c || a === c || ![t1, t2, g].every(Number.isInteger) || t1 + t2 === g) continue;
+    const an = V.ent(2018, 2023);
+    const vrai = V.pile();
+    const x = vrai ? g : V.un([t1 + t2, t2, -g].filter((y) => y !== g));
+    return V.vf(
+      `Vrai ou faux : de ${an} à ${an + 2}, le taux d'évolution global vaut $${x}$ %.`,
+      vrai,
+      `On lit $${a}$ en ${an} et $${c}$ en ${an + 2} : $\\dfrac{${c} - ${a}}{${a}} = ${V.nbL((c - a) / a)}$, soit $${g}$ %. Les taux ne s'additionnent pas : $${t1}$ % puis $${t2}$ % ne font pas $${t1 + t2}$ %.`,
+      graphVf("courbe", [String(an), String(an + 1), String(an + 2)], [a, b, c], 20, V.un(AXES_VF)),
+    );
+  }
+}
+
+export const informationChiffreeBank: TutorBankItemV4[] = [
+  gabVfIc("seconde_info_tpl_vf_variation", "info_variation_absolue_relative", 1, "Variation absolue = valeur d'arrivée − valeur de départ.", genVfIcVariation),
+  gabVfIc("seconde_info_tpl_vf_taux", "info_taux_evolution", 1, "Taux = (arrivée − départ) ÷ départ.", genVfIcTaux),
+  gabVfIc("seconde_info_tpl_vf_proportion", "info_proportion", 2, "Proportion = effectif de la catégorie ÷ total de toutes les barres.", genVfIcProportion),
+  gabVfIc("seconde_info_tpl_vf_successives", "info_evolutions_successives", 2, "Taux global : compare directement la dernière valeur à la première.", genVfIcSuccessives),
+  ...fusionnerRenfort(anciens, renfortSeconde),
+];
