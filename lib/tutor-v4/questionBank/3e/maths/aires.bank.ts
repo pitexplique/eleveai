@@ -69,7 +69,150 @@ function figureLibreCanvas(params: {
   } as any;
 }
 
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». La figure porte ses mesures,
+   la phrase tient en 5 à 9 mots. En 3e on monte d'un cran : le DISQUE et
+   l'AGRANDISSEMENT (aire × k²). Pièges : le tour compté pour la surface,
+   oublier ÷ 2, le côté penché, le diamètre pris pour le rayon, 2πr pour πr²,
+   aire × k au lieu de × k².
+   Correcteur : correcteurs/aires.ts (corrVfAire3e, relit le canvas).
+=========================================================================== */
+type QVfAi = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfAi3e(text: string, vrai: boolean, explanation: string, canvas: unknown): QVfAi {
+  return { text, format: "qcm", choices: shuffle(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas: canvas as any };
+}
+const autreAi = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && x !== juste));
+const motAi = (v: boolean) => (v ? "c'est vrai" : "c'est faux");
+/** Un quadrillage, des carreaux coloriés, rien d'écrit. */
+function quadrillageAi(rows: number, cols: number, filledCells: Array<[number, number]>) {
+  const c = figureLibreCanvas({ rows, cols, filledCells, showCellLabels: false, showPerimeter: false });
+  c.display.showVertices = false;
+  c.display.showVertexLabels = false;
+  return c;
+}
+/** ★1 : compter les carreaux d'une figure en L ; pièges : un de plus ou de moins, le tour, le rectangle entier. */
+function genVfAireCarreaux3e(): QVfAi {
+  const a = randomInt(3, 5), b = randomInt(4, 6), cw = randomInt(1, b - 2), ch = randomInt(1, a - 1);
+  const cells: Array<[number, number]> = [];
+  for (let r = 0; r < a; r++) for (let c = 0; c < b; c++) if (!(r >= a - ch && c >= b - cw)) cells.push([r, c]);
+  const n = cells.length, tour = 2 * (a + b);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreAi(n, [n + 1, n - 1, tour, a * b]);
+  return vfAi3e(
+    `Vrai ou faux : l'aire vaut ${dit} carreaux.`,
+    vrai,
+    "Définition : l'aire mesure la SURFACE ; le périmètre mesure le TOUR.\n\n" +
+      "Méthode : on compte les carreaux coloriés, ligne par ligne.\n\n" +
+      `Calcul : ${n} carreaux${dit === tour ? ` (${tour}, c'est le tour, le périmètre)` : ""}.\n\n` +
+      `Conclusion : ${motAi(vrai)}.`,
+    quadrillageAi(a, b, cells),
+  );
+}
+const NOMS_TRI_AI = ["ABC", "DEF", "MNP", "RST"];
+/** ★1 : triangle ; pièges : oublier ÷ 2, prendre le côté penché. */
+function genVfAireTriangle3e(): QVfAi {
+  for (;;) {
+    const nom = randomChoice(NOMS_TRI_AI);
+    const b = randomInt(4, 12), h = randomInt(3, 9), dec = randomInt(1, b - 1);
+    if ((b * h) % 2) continue;
+    const obl = Math.round(Math.hypot(dec, h));
+    if (obl === h) continue;
+    const juste = (b * h) / 2;
+    const vrai = Math.random() < 0.5;
+    const pieges = [b * h, (b * obl) / 2, b * obl].filter((x) => Number.isInteger(x) && x !== juste);
+    const dit = vrai ? juste : randomChoice(pieges);
+    const minx = 0, maxx = b, k = Math.min(210 / (maxx - minx), 130 / h);
+    const X = (x: number) => 40 + (x - minx) * k, yb = 40 + h * k;
+    return vfAi3e(
+      `Vrai ou faux : l'aire de ${nom} vaut ${dit} cm².`,
+      vrai,
+      "Définition : aire du triangle = base × hauteur ÷ 2 ; la hauteur est en pointillés, perpendiculaire à la base.\n\n" +
+        "Méthode : on prend la base et la HAUTEUR (pas le côté penché), sans oublier ÷ 2.\n\n" +
+        `Calcul : ${b} × ${h} ÷ 2 = ${juste} cm².\n\n` +
+        `Conclusion : ${motAi(vrai)}.`,
+      {
+        kind: "triangle",
+        points: { A: { x: X(0), y: yb }, B: { x: X(b), y: yb }, C: { x: X(dec), y: 40 } },
+        labels: { A: nom[0], B: nom[1], C: nom[2] },
+        sideLabels: { AB: `${b} cm`, CA: `${obl} cm` },
+        angleLabels: {},
+        display: { showPoints: true, showLabels: true, showSides: true, showAngles: false },
+        height: { fromVertex: "C", label: `${h} cm` },
+        size: { width: Math.round((maxx - minx) * k + 80), height: Math.round(h * k + 80) },
+      },
+    );
+  }
+}
+/** Disque de centre O, rayon [OA] ou diamètre [BA] écrit. */
+function disqueAi(longueur: number, diametre: boolean) {
+  return {
+    kind: "cercle",
+    size: { width: 260, height: 220 },
+    circle: { cx: 130, cy: 110, r: 80, showCircle: true, showDisk: true },
+    points: [
+      { id: "O", x: 130, y: 110, label: "O" },
+      { id: "A", x: 210, y: 110, label: "A" },
+      ...(diametre ? [{ id: "B", x: 50, y: 110, label: "B" }] : []),
+    ],
+    segments: [
+      diametre
+        ? { id: "d", kind: "diametre", from: "B", to: "A", label: `${longueur} cm` }
+        : { id: "r", kind: "rayon", from: "O", to: "A", label: `${longueur} cm` },
+    ],
+    display: { showLabels: true, showPoints: true, showCenter: true, showDisk: true, showRadius: !diametre, showDiameter: diametre },
+  };
+}
+/** ★2 : aire du disque arrondie à l'unité ; pièges : 2πr (le périmètre), le diamètre pris pour le rayon, π × r × 2. */
+function genVfAireDisque3e(): QVfAi {
+  for (;;) {
+    const r = randomInt(2, 7), diametre = Math.random() < 0.5;
+    const juste = Math.round(Math.PI * r * r);
+    const vrai = Math.random() < 0.5;
+    const pieges = [Math.round(2 * Math.PI * r), Math.round(Math.PI * 4 * r * r), Math.round(Math.PI * r)].filter((x) => x !== juste);
+    if (!pieges.length) continue;
+    const dit = vrai ? juste : randomChoice(pieges);
+    return vfAi3e(
+      `Vrai ou faux : l'aire du disque vaut environ ${dit} cm².`,
+      vrai,
+      "Définition : aire du disque = π × rayon × rayon (2 × π × rayon, c'est le périmètre).\n\n" +
+        `Méthode : on lit ${diametre ? `le DIAMÈTRE, ${2 * r} cm : le rayon en est la moitié, ${r} cm` : `le rayon, ${r} cm`}.\n\n` +
+        `Calcul : π × ${r} × ${r} ≈ ${juste} cm².\n\n` +
+        `Conclusion : ${motAi(vrai)}.`,
+      disqueAi(diametre ? 2 * r : r, diametre),
+    );
+  }
+}
+/** ★2 : une figure et son agrandissement de rapport k sur le quadrillage ; l'aire est × k². Pièges : × k, × 2k, × (k² + 1). */
+function genVfAireAgrandi3e(): QVfAi {
+  const k = randomChoice([2, 3]);
+  const a = k === 2 ? randomInt(1, 3) : 1, b = k === 2 ? randomInt(1, 3) : randomInt(1, 2);
+  const cells: Array<[number, number]> = [];
+  for (let r = 0; r < a; r++) for (let c = 0; c < b; c++) cells.push([r, c]);
+  const x0 = b + 1;
+  for (let r = 0; r < k * a; r++) for (let c = 0; c < k * b; c++) cells.push([r, x0 + c]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k * k : autreAi(k * k, [k, 2 * k, k * k + 1]);
+  return vfAi3e(
+    `Vrai ou faux : la grande aire = ${dit} × la petite.`,
+    vrai,
+    `Définition : dans un agrandissement de rapport k, les longueurs sont × k et les aires × k².\n\n` +
+      `Méthode : on compte les carreaux des deux figures, ou on regarde les côtés : ils sont × ${k}.\n\n` +
+      `Calcul : ${a * b} carreaux, puis ${k * a * k * b} carreaux : × ${k * k} = ${k} × ${k}.\n\n` +
+      `Conclusion : ${motAi(vrai)}.`,
+    quadrillageAi(k * a, x0 + k * b, cells),
+  );
+}
+function gabVfAi3e(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfAi): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "aire_surface", microId, difficulty, theme: "neutral", hint, tags: ["aire_surface", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const airesBank: TutorBankItemV4[] = [
+  gabVfAi3e("3e_aire_comprendre_tpl_vf_carreaux", "aire_comprendre", 1, "Compte les carreaux coloriés, pas le tour.", genVfAireCarreaux3e),
+  gabVfAi3e("3e_aire_triangle_tpl_vf_hauteur", "aire_triangle", 1, "Base × hauteur ÷ 2, avec la hauteur en pointillés.", genVfAireTriangle3e),
+  gabVfAi3e("3e_aire_disque_tpl_vf_rayon", "aire_disque", 2, "π × rayon × rayon. Attention : diamètre ou rayon ?", genVfAireDisque3e),
+  gabVfAi3e("3e_aire_agrandissement_reduction_tpl_vf_k2", "aire_agrandissement_reduction", 2, "Compte les carreaux des deux figures.", genVfAireAgrandi3e),
   /* =========================
      AIRE_COMPRENDRE
   ========================= */
