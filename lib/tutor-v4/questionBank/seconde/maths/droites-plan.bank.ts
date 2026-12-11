@@ -17,6 +17,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -62,7 +63,110 @@ function droiteCanvas(a: number, b: number): CanvasFigure {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La droite est tracée sur un repère
+// gradué : on LIT la pente (on avance, on monte) et l'ordonnée à l'origine.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-droites-plan.ts.
+// =====================================================================
+const gabVfDr = gabaritVf("seconde", "droites_plan");
+/** Une pente p/q (q = 1 ou 2) écrite en LaTeX. */
+const penteL = (p: number, q: number) => (q === 1 ? nbL(p) : `${p < 0 ? "-" : ""}\\dfrac{${Math.abs(p)}}{${q}}`);
+/** « y = 2x - 1 », « y = -\dfrac{1}{2}x + 3 », « y = x ». */
+function eqDr(p: number, q: number, b: number) {
+  const a = q === 1 && Math.abs(p) === 1 ? (p < 0 ? "-" : "") : penteL(p, q);
+  return `y = ${a}x${b ? ` ${b < 0 ? "-" : "+"} ${nbL(Math.abs(b))}` : ""}`;
+}
+const PENTES: [number, number][] = [[1, 1], [2, 1], [3, 1], [-1, 1], [-2, 1], [-3, 1], [1, 2], [-1, 2]];
+const droiteVf = (id: string, a: number, b: number, couleur = BLEU) => ({ id, type: "affine" as const, a, b, couleur });
+const unDessin = (a: number, b: number) => ({ ...repere(-5, 5, -5, 5, [droiteVf("d", a, b)]), titre: "Droite d" }) as CanvasFigure;
+const deuxDessin = (a: number, b: number, a2: number, b2: number) =>
+  ({ ...repere(-5, 5, -5, 5, [droiteVf("d", a, b, BLEU), droiteVf("d'", a2, b2, ORANGE)]), titre: "d en bleu, d' en orange" }) as CanvasFigure;
+/** ★1 : le coefficient directeur lu sur la droite. Pièges : le signe, l'ordonnée à l'origine, l'inverse. */
+function genVfDrPente() {
+  for (;;) {
+    const [p, q] = un(PENTES);
+    const b = ent(-3, 3);
+    const juste = p / q;
+    const faux = ([[-p, q], [b, 1], [q * Math.sign(p), Math.abs(p)]] as [number, number][]).filter(([x, y]) => x / y !== juste && y >= 1 && y <= 2);
+    if (!faux.length) continue;
+    const vrai = pile();
+    const [fp, fq] = vrai ? [p, q] : un(faux);
+    return vf(
+      `Vrai ou faux : le coefficient directeur de $d$ est $${penteL(fp, fq)}$.`,
+      vrai,
+      `Sur la droite, quand on avance de $${q}$ vers la droite, on ${p > 0 ? "monte" : "descend"} de $${Math.abs(p)}$ : le coefficient directeur est $${penteL(p, q)}$.`,
+      unDessin(juste, b),
+    );
+  }
+}
+/** ★1 : d et d' parallèles ? Faux : des pentes proches. */
+function genVfDrParalleles() {
+  for (;;) {
+    const [p, q] = un(PENTES);
+    const a = p / q;
+    const b = ent(-3, 3);
+    const vrai = pile();
+    const a2 = vrai ? a : a + un([0.5, -0.5, 1, -1]);
+    const b2 = b + un([-3, -2, 2, 3]);
+    if (!a2 || Math.abs(b2) > 4) continue;
+    const a2L = Number.isInteger(a2) ? nbL(a2) : penteL(a2 * 2, 2);
+    return vf(
+      `Vrai ou faux : les droites $d$ et $d'$ sont parallèles.`,
+      vrai,
+      vrai
+        ? `Les deux droites ont le même coefficient directeur ($${penteL(p, q)}$) : elles montent pareil, elles sont parallèles.`
+        : `Leurs coefficients directeurs sont différents ($${penteL(p, q)}$ et $${a2L}$) : elles finissent par se couper.`,
+      deuxDessin(a, b, a2, b2),
+    );
+  }
+}
+/** ★2 : l'équation réduite de d. Pièges : a et b échangés, le signe de a, le signe de b. */
+function genVfDrReduite() {
+  for (;;) {
+    const [p, q] = un(PENTES);
+    const b = ent(-3, 3);
+    if (!b) continue;
+    const faux: [number, number, number][] = [[-p, q, b], [p, q, -b]];
+    if (q === 1 && b !== p) faux.push([b, 1, p]);
+    const vrai = pile();
+    const [fp, fq, fb] = vrai ? [p, q, b] : un(faux);
+    return vf(
+      `Vrai ou faux : $d$ a pour équation $${eqDr(fp, fq, fb)}$.`,
+      vrai,
+      `La droite coupe l'axe vertical en $${nbL(b)}$ (ordonnée à l'origine) et son coefficient directeur est $${penteL(p, q)}$ : $${eqDr(p, q, b)}$.`,
+      unDessin(p / q, b),
+    );
+  }
+}
+/** ★2 : le point d'intersection lu sur le quadrillage. Pièges : coordonnées échangées, le point où d coupe l'axe vertical. */
+function genVfDrIntersection() {
+  for (;;) {
+    const x0 = ent(-3, 3), y0 = ent(-3, 3);
+    const a = un([1, 2, -1, -2, 3, -3]);
+    const a2 = un([1, 2, -1, -2, 3, -3]);
+    if (a === a2) continue;
+    const b = y0 - a * x0, b2 = y0 - a2 * x0;
+    if (Math.abs(b) > 5 || Math.abs(b2) > 5) continue;
+    const faux = [{ x: y0, y: x0 }, { x: 0, y: b }, { x: x0, y: y0 + 1 }].filter((P) => !(P.x === x0 && P.y === y0));
+    const vrai = pile();
+    const P = vrai ? { x: x0, y: y0 } : un(faux);
+    return vf(
+      `Vrai ou faux : $d$ et $d'$ se coupent au point $(${nbL(P.x)}\\,;${nbL(P.y)})$.`,
+      vrai,
+      `Les deux droites se croisent sur un nœud du quadrillage : le point $(${nbL(x0)}\\,;${nbL(y0)})$.`,
+      deuxDessin(a, b, a2, b2),
+    );
+  }
+}
+
 export const droitesPlanBank: TutorBankItemV4[] = [
+  gabVfDr("seconde_droite_tpl_vf_pente", "droite_pente_ordonne", 1, "Avance d'une case (ou de deux) vers la droite : de combien la droite monte-t-elle ?", genVfDrPente),
+  gabVfDr("seconde_droite_tpl_vf_paralleles", "droite_parallelisme", 1, "Deux droites parallèles ont le même coefficient directeur.", genVfDrParalleles),
+  gabVfDr("seconde_droite_tpl_vf_reduite", "droite_equation_reduite", 2, "y = ax + b : a est la pente, b l'ordonnée où la droite coupe l'axe vertical.", genVfDrReduite),
+  gabVfDr("seconde_droite_tpl_vf_intersection", "droite_intersection", 2, "Cherche le nœud du quadrillage où les deux droites se croisent.", genVfDrIntersection),
   /* ===================== DROITE_PENTE_ORDONNE ===================== */
 
   {
