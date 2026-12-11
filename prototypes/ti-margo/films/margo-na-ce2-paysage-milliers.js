@@ -106,22 +106,22 @@ FILMS['milliers']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,'left'); };
-      L(tMillierA,'1 millier',90,165,CRAIE.r3); L(tDixA,`= 10 centaines`,360,165,CRAIE.r2);
-      L(tChiffreA,`le chiffre des centaines${NBSP}:`,90,285); L(tPlaceA,'une seule place',190,365,CRAIE.jaune);
-      L(tNombreA,`le nombre de centaines${NBSP}:`,90,485); L(tCellesA,'aussi celles',190,565,CRAIE.jaune); L(tMilliersA,'des milliers',540,565,CRAIE.r3);
+      L(tMillierA,'1 millier',90,150,CRAIE.r3,54); L(tDixA,`= 10 centaines`,410,150,CRAIE.r2,54);
+      L(tChiffreA,`le chiffre des centaines${NBSP}:`,90,285,CRAIE.blanc,54); L(tPlaceA,'une seule place',190,370,CRAIE.jaune,54);
+      L(tNombreA,`le nombre de centaines${NBSP}:`,90,505,CRAIE.blanc,54); L(tCellesA,'aussi celles',190,590,CRAIE.jaune,54); L(tMilliersA,'des milliers',600,590,CRAIE.r3,54);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : 5 caisses et 8 boîtes ; réponse : les caisses s'ouvrent, 50 boîtes ; 50 + 8 = 58 */
       etabliNa02P(c); const rep=T>=r2;
-      if(T>=tCinqQ2) ecrire(c,'5'+NBSP+'817 rivets',215,70,64*zoom(T,tCinqQ2,.4),'#212529');
+      if(T>=tCinqQ2) ecrire(c,'5'+NBSP+'817 rivets',215,70,70*zoom(T,tCinqQ2,.4),'#212529');
       const ouv=rep?entreE(T,tCinq2r,tCinq2r+.6):0, lB=rep&&T>=t50&&T<tPlus2?1:(rep&&T>=t58?.6:0);
-      [[60,300],[215,300],[370,300],[135,470],[295,470]].forEach(([x,y])=>caisseNa02P(c,x,y,130,{ouvre:ouv,lueurB:lB}));
+      [[55,365],[215,365],[375,365],[135,525],[295,525]].forEach(([x,y])=>caisseNa02P(c,x,y,148,{ouvre:ouv,lueurB:lB}));
       const lb=rep&&T>=tHuit2?1:0;
-      [[ -30,640],[40,640],[110,640],[180,640],[250,640],[320,640],[390,640],[460,640]].forEach(([x,y])=>boiteNa02P(c,x,y,58,{lueur:lb}));
-      if(!rep&&T>=tToutQ2) etiquetteME(c,`boîtes de 100${NBSP}?`,215,150,44,{z:zoom(T,tToutQ2,.45),coul:ROSE,lueur:1});
-      if(rep){ if(T>=t50) etiquetteME(c,'50',482,215,50,{z:zoom(T,t50,.45),coul:VIOLET,lueur:T<tPlus2?1:0});
-        if(T>=tPlus2) etiquetteME(c,`+${NBSP}8`,470,560,46,{z:zoom(T,tPlus2,.45),coul:'#c2255c'});
-        if(T>=t58){ bandeauE(c,215,150,440,90,1); ecrire(c,`50 + 8 = 58`,215,152,56*zoom(T,t58,.4),CRAIE.ok); } }
+      [-35,35,105,175,245,315,385,455].forEach(x=>boiteNa02P(c,x,675,64,{lueur:lb}));
+      if(!rep&&T>=tToutQ2) etiquetteME(c,`boîtes de 100${NBSP}?`,215,160,56,{z:zoom(T,tToutQ2,.45),coul:ROSE,lueur:1});
+      if(rep){ if(T>=t50&&T<t58) etiquetteME(c,'50 boîtes',215,160,60,{z:zoom(T,t50,.45),coul:VIOLET,lueur:T<tPlus2?1:0});
+        if(T>=tPlus2) etiquetteME(c,`+${NBSP}8 boîtes`,215,578,54,{z:zoom(T,tPlus2,.45),coul:'#c2255c'});
+        if(T>=t58){ bandeauE(c,215,160,500,100,1); ecrire(c,`50 + 8 = 58`,215,162,72*zoom(T,t58,.4),CRAIE.ok); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le bon de commande 5 817 ; réponse : M C D U, je compte depuis la droite */
@@ -131,36 +131,36 @@ FILMS['milliers']=function(outils){
         if(T>=tCommandeQ) ecrire(c,'Commande',215,125,52*zoom(T,tCommandeQ,.4),BLEU);
         if(T>=tCinqQ) ecrire(c,'5'+NBSP+'817',215,280,130*zoom(T,tCinqQ,.4),'#212529');
         if(T>=tCinqQ) ecrire(c,'rivets',215,400,56*zoom(T,tCinqQ,.4),'#495057');
-        if(T>=tQuelQ) etiquetteME(c,`chiffre des centaines${NBSP}?`,215,580,44,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1});
+        if(T>=tQuelQ){ etiquetteME(c,'chiffre des',215,565,54,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1}); etiquetteME(c,`centaines${NBSP}?`,215,650,54,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1}); }
         tab.maj(); return; }
       c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-60,40,560,640,28); c.fill();
       const X=mcduNA(c,T,220,240,132,['5','8','1','7'],{lueurs:{u:lu(T,tU1,tD1),d:lu(T,tD1,tC1),c:T>=tC1?.9:0}});
       if(T>=tDroite1){ const u=entreE(T,tDroite1,tC1); c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=7; const xa=X.u+40, xb=xa-(X.u-X.c+80)*u;
         c.beginPath(); c.moveTo(xa,400); c.lineTo(xb,400); c.stroke(); c.beginPath(); c.moveTo(xb-14,400); c.lineTo(xb+6,386); c.lineTo(xb+6,414); c.closePath(); c.fill(); }
-      [['unités',tU1,'u',CRAIE.r0],['dizaines',tD1,'d',CRAIE.r1],['centaines',tC1,'c',CRAIE.r2]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],445+i*44,44*zoom(T,t,.4),col); });
-      if(T>=tHuit1){ bandeauE(c,220,632,480,84,1); ecrire(c,`centaines${NBSP}: 8`,220,634,54*zoom(T,tHuit1,.4),CRAIE.ok); }
+      [['unités',tU1,'u',CRAIE.r0],['dizaines',tD1,'d',CRAIE.r1],['centaines',tC1,'c',CRAIE.r2]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],447+i*55,48*zoom(T,t,.4),col); });
+      if(T>=tHuit1){ bandeauE(c,220,640,500,84,1); ecrire(c,`centaines${NBSP}: 8`,220,642,60*zoom(T,tHuit1,.4),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=pi){ /* 03 : le chiffre des centaines (4) ; j'ouvre les 3 caisses : 30 boîtes, + 4 = 34 centaines */
       etabliNa02P(c);
-      graverChiffresNa02P(c,T,250,80,100,['3','4','2','5'],T>=tChiffre3?1:-1);
-      if(T>=tChiffre3) etiquetteME(c,`chiffre des centaines${NBSP}: 4`,720,80,46,{z:zoom(T,tChiffre3,.45),coul:ROSE,lueur:T>=tQuatre3&&T<tOuvre3?1:0});
+      graverChiffresNa02P(c,T,190,95,124,['3','4','2','5'],T>=tChiffre3?1:-1);
+      if(T>=tChiffre3) etiquetteME(c,`chiffre des centaines${NBSP}: 4`,715,95,50,{z:zoom(T,tChiffre3,.45),coul:ROSE,lueur:T>=tQuatre3&&T<tOuvre3?1:0});
       const ouv=entreE(T,tDix3-.3,tDix3+.4), lB=T>=tTrente3&&T<tPlus3+.2?1:0;
-      [150,400,650].forEach(x=>caisseNa02P(c,x,470,200,{ouvre:T>=tOuvre3?ouv:0,lueurB:lB}));
-      for(let i=0;i<4;i++) boiteNa02P(c,860+(i%2)*110,i<2?470:345,92,{lueur:T>=tQuatre3b&&T<t34?1:0});
-      if(T>=tTrente3) ecrire(c,'30',400,520,56*zoom(T,tTrente3,.4),VIOLET);
-      if(T>=tPlus3) ecrire(c,`+${NBSP}4`,915,520,56*zoom(T,tPlus3,.4),ROSE);
-      if(T>=t34) etiquetteME(c,`30 + 4 = 34`,330,630,50,{z:zoom(T,t34,.45),coul:VERT,lueur:1});
-      if(T>=tCent3) etiquetteME(c,'34 centaines en tout',800,630,46,{z:zoom(T,tCent3,.45),coul:VERT});
+      [135,395,655].forEach(x=>caisseNa02P(c,x,480,230,{ouvre:T>=tOuvre3?ouv:0,lueurB:lB}));
+      for(let i=0;i<4;i++) boiteNa02P(c,880+(i%2)*122,i<2?480:340,110,{lueur:T>=tQuatre3b&&T<t34?1:0});
+      if(T>=tTrente3) ecrire(c,'30',395,535,80*zoom(T,tTrente3,.4),VIOLET);
+      if(T>=tPlus3) ecrire(c,`+${NBSP}4`,940,535,80*zoom(T,tPlus3,.4),ROSE);
+      if(T>=t34) etiquetteME(c,`30 + 4 = 34`,255,640,64,{z:zoom(T,t34,.45),coul:VERT,lueur:1});
+      if(T>=tCent3) etiquetteME(c,'34 centaines en tout',790,640,50,{z:zoom(T,tCent3,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=st){ /* 02 : 3 caisses, 4 boîtes, 2 sachets, 5 rivets ; M C D U 3 4 2 5 ; 3 425 */
       etabliNa02P(c);
-      const X={m:210,c:410,d:610,u:810};
-      if(T>=tTrois2){ const z=zoom(T,tTrois2,.4), l=lu(T,tTrois2,tQuatre2); caisseNa02P(c,X.m-48,250,92,{z,lueur:l}); caisseNa02P(c,X.m+48,250,92,{z,lueur:l}); caisseNa02P(c,X.m,180,92,{z,lueur:l}); }
-      if(T>=tQuatre2){ const z=zoom(T,tQuatre2,.4), l=lu(T,tQuatre2,tDeux2); [[-45,250],[45,250],[-45,165],[45,165]].forEach(([dx,y])=>boiteNa02P(c,X.c+dx,y,80,{z,lueur:l})); }
-      if(T>=tDeux2){ const z=zoom(T,tDeux2,.4), l=lu(T,tDeux2,tCinq2); sachetNa02P(c,X.d-45,250,80,{z,lueur:l}); sachetNa02P(c,X.d+45,250,80,{z,lueur:l}); }
-      if(T>=tCinq2){ const l=lu(T,tCinq2,tTrois2b); [[-50,130],[50,130],[0,165],[-50,200],[50,200]].forEach(([dx,y])=>rivetNa02P(c,X.u+dx,y,22,{lueur:l})); }
+      const X={m:170,c:420,d:650,u:870};
+      if(T>=tTrois2){ const z=zoom(T,tTrois2,.4), l=lu(T,tTrois2,tQuatre2); caisseNa02P(c,X.m-62,270,120,{z,lueur:l}); caisseNa02P(c,X.m+62,270,120,{z,lueur:l}); caisseNa02P(c,X.m,180,120,{z,lueur:l}); }
+      if(T>=tQuatre2){ const z=zoom(T,tQuatre2,.4), l=lu(T,tQuatre2,tDeux2); [[-56,270],[56,270],[-56,165],[56,165]].forEach(([dx,y])=>boiteNa02P(c,X.c+dx,y,102,{z,lueur:l})); }
+      if(T>=tDeux2){ const z=zoom(T,tDeux2,.4), l=lu(T,tDeux2,tCinq2); sachetNa02P(c,X.d-56,270,96,{z,lueur:l}); sachetNa02P(c,X.d+56,270,96,{z,lueur:l}); }
+      if(T>=tCinq2){ const l=lu(T,tCinq2,tTrois2b); [[-62,115],[62,115],[0,165],[-62,215],[62,215]].forEach(([dx,y])=>rivetNa02P(c,X.u+dx,y,30,{lueur:l})); }
       c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(80,318,860,370,26); c.fill();
       mcduNA(c,T,510,540,200,['3','4','2','5'],{tCh:[tTrois2,tQuatre2,tDeux2,tCinq2],lueurs:{m:lu(T,tTrois2,tQuatre2),c:lu(T,tQuatre2,tDeux2),d:lu(T,tDeux2,tCinq2),u:lu(T,tCinq2,tTrois2b)}});
       if(T>=tTrois2b){ bandeauE(c,510,282,420,64,1); ecrire(c,'3'+NBSP+'425 rivets',510,284,52*zoom(T,tTrois2b,.4),CRAIE.ok); }
@@ -168,11 +168,11 @@ FILMS['milliers']=function(outils){
 
     if(T>=pq){ /* 01 : une caisse = 1 000, une boîte = 100, un sachet = 10, un rivet = 1 */
       etabliNa02P(c);
-      if(T>=tCaisse1) caisseNa02P(c,150,520,240,{z:zoom(T,tCaisse1,.4),etiq:T>=tMille1?'1'+NBSP+'000':'',tEtiq:52,lueur:lu(T,tMille1,tBoite1)});
-      if(T>=tBoite1) boiteNa02P(c,430,520,200,{z:zoom(T,tBoite1,.4),etiq:T>=tCent1?'100':'',tEtiq:56,lueur:lu(T,tCent1,tSachet1)});
-      if(T>=tSachet1) sachetNa02P(c,680,520,150,{z:zoom(T,tSachet1,.4),etiq:T>=tDix1?'10':'',tEtiq:44,lueur:lu(T,tDix1,tRivet1)});
-      if(T>=tRivet1){ rivetNa02P(c,900,410,46,{lueur:T>=tUnite1?1:0}); }
-      if(T>=tUnite1) etiquetteME(c,'1',900,600,52,{z:zoom(T,tUnite1,.45),coul:BLEU});
+      if(T>=tCaisse1) caisseNa02P(c,135,545,320,{z:zoom(T,tCaisse1,.4),etiq:T>=tMille1?'1'+NBSP+'000':'',tEtiq:70,lueur:lu(T,tMille1,tBoite1)});
+      if(T>=tBoite1) boiteNa02P(c,470,545,260,{z:zoom(T,tBoite1,.4),etiq:T>=tCent1?'100':'',tEtiq:70,lueur:lu(T,tCent1,tSachet1)});
+      if(T>=tSachet1) sachetNa02P(c,760,545,190,{z:zoom(T,tSachet1,.4),etiq:T>=tDix1?'10':'',tEtiq:62,lueur:lu(T,tDix1,tRivet1)});
+      if(T>=tRivet1){ rivetNa02P(c,975,400,62,{lueur:T>=tUnite1?1:0}); }
+      if(T>=tUnite1) etiquetteME(c,'1',975,610,70,{z:zoom(T,tUnite1,.45),coul:BLEU});
       tab.maj(); return; }
 
     /* l'accroche : l'atelier ; Marc assemble la cuve en cuivre avec des rivets ; des caisses sur l'étagère */
