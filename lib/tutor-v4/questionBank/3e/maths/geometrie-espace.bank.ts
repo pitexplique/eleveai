@@ -152,7 +152,7 @@ function genVfGeFaces() {
 function genVfGeAretes() {
   const s = randomChoice(SOLIDES_VF_GE.filter((x) => x.fsa));
   const [f, so, a] = s.fsa!;
-  const quoi = randomChoice(["arêtes", "sommets"] as const);
+  const quoi = randomChoice<"arêtes" | "sommets">(["arêtes", "sommets"]);
   const juste = quoi === "arêtes" ? a : so;
   const vrai = pileOuFace();
   const dit = vrai ? juste : randomChoice([f, quoi === "arêtes" ? so : a].filter((n) => n !== juste));
