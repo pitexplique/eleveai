@@ -48,7 +48,9 @@ function reglesCommunes(q: TutorGeneratedQuestionV4): string[] {
     p.push(`la réponse attendue « ${q.expected[0]} » est refusée par son comparateur (${q.comparator})`);
   if (q.format === "qcm") {
     const c = q.choices ?? [];
-    if (c.length !== 4) p.push(`QCM à ${c.length} propositions`);
+    // ⭐ 11/12/2026 : les vrai/faux sur le dessin (Frédéric) ont deux propositions.
+    const vraiFaux = c.length === 2 && [...c].map((x) => x.trim()).sort().join("|") === "faux|vrai";
+    if (c.length !== 4 && !vraiFaux) p.push(`QCM à ${c.length} propositions`);
     if (new Set(c.map((x) => x.trim())).size !== c.length) p.push("deux propositions identiques");
     const justes = c.filter((x) => compareAnswer({ comparator: q.comparator, answer: x, expected: q.expected }));
     if (justes.length !== 1) p.push(`${justes.length} propositions acceptées`);
