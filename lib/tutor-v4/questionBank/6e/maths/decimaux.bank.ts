@@ -1,5 +1,6 @@
 import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfQcm, barreVf, proposer } from "./calcul-mental.bank";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // LES GÉNÉRATEURS VARIÉS (06/10/2026)
@@ -1802,11 +1803,86 @@ function gabVfDec(id: string, microId: string, difficulty: number, hint: string,
   return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "decimal_nombre", microId, difficulty, theme: "neutral", hint, tags: ["decimal_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN, CALCULS DÉCIMAUX (decimal_calcul),
+// comme pour decimal_nombre ci-dessus. Le schéma en barres porte les nombres
+// (vfQcm, barreVf, proposer viennent de calcul-mental.bank.ts) ; l'arrondi se
+// lit sur la droite graduée. Pièges : « 2,5 + 1,7 = 3,12 », la virgule qui
+// glisse (3 × 0,4 = 0,12), l'arrondi coupé au lieu d'arrondi.
+// Correcteurs : correcteurs/decimaux.ts (corrVfDecCalcul).
+// =====================================================================
+/** ★1 : a + b, les dixièmes dépassent 10. Pièges : « 3,12 », retenue oubliée. */
+function genVfDcAddition(): TutorGeneratedQuestionV4 {
+  const [e1, e2] = [entierAleatoire(1, 9), entierAleatoire(1, 9)];
+  const d1 = entierAleatoire(2, 9), d2 = entierAleatoire(11 - d1, 9);
+  const [a, b] = [r(e1 + d1 / 10), r(e2 + d2 / 10)];
+  const s = r(a + b);
+  const dit = proposer(s, [r(e1 + e2 + (d1 + d2) / 100), r(e1 + e2 + (d1 + d2 - 10) / 10), r(s + 1)], Math.random() < 0.5);
+  return vfQcm(
+    choix([`Vrai ou faux : le tout vaut ${virg(dit)}.`, `Vrai ou faux : la barre entière vaut ${virg(dit)}.`]),
+    dit === s,
+    explDecimal(`On aligne les virgules : ${virg(a)} + ${virg(b)}. Dixièmes : ${d1} + ${d2} = ${d1 + d2} dixièmes = 1 unité et ${d1 + d2 - 10} dixièmes. Unités : ${e1} + ${e2} + 1 = ${e1 + e2 + 1}. Le tout vaut ${virg(s)}.`),
+    barreVf(null, [a, b]),
+  );
+}
+/** ★1 : arrondi à l'unité, lu sur la droite. Piège : couper au lieu d'arrondir. */
+function genVfDcArrondi(): TutorGeneratedQuestionV4 {
+  const e = entierAleatoire(0, 8);
+  const k = choix([1, 2, 3, 4, 6, 7, 8, 9]);
+  const x = r(e + k / 10);
+  const juste = k > 5 ? e + 1 : e;
+  const dit = Math.random() < 0.5 ? juste : k > 5 ? e : e + 1;
+  return vfQcm(
+    choix([`Vrai ou faux : ${virg(x)} arrondi à l’unité donne ${dit}.`, `Vrai ou faux : l’arrondi à l’unité de ${virg(x)} est ${dit}.`]),
+    dit === juste,
+    explDecimal(`Sur la droite, ${virg(x)} est entre ${e} et ${e + 1}, plus près de ${juste} : ${k} dixièmes, c'est ${k > 5 ? "plus" : "moins"} que la moitié (5 dixièmes). L'arrondi à l'unité est ${juste}.`),
+    {
+      kind: "number_line", min: e, max: e + 1, step: 0.1, valeursEcrites: [e, e + 1],
+      points: [{ value: x, label: virg(x) }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 340, height: 120 },
+    },
+  );
+}
+/** ★2 : k parts égales de v (un décimal) : le tout vaut k × v. Pièges : virgule qui glisse. */
+function genVfDcMultiplier(): TutorGeneratedQuestionV4 {
+  const k = entierAleatoire(2, 5);
+  const v = choix([r(entierAleatoire(1, 9) / 10), r(entierAleatoire(1, 3) + entierAleatoire(1, 9) / 10)]);
+  const s = r(k * v);
+  const dit = proposer(s, [r(s / 10), r(s * 10), r(k + v)], Math.random() < 0.5);
+  return vfQcm(
+    choix([`Vrai ou faux : le tout vaut ${virg(dit)}.`, `Vrai ou faux : la barre entière vaut ${virg(dit)}.`]),
+    dit === s,
+    explDecimal(`Il y a ${k} parts de ${virg(v)} : ${k} × ${virg(v)} = ${virg(s)}. On peut compter en dixièmes : ${k} × ${Math.round(v * 10)} dixièmes = ${Math.round(s * 10)} dixièmes = ${virg(s)}.`),
+    barreVf(null, Array(k).fill(v)),
+  );
+}
+/** ★2 : un décimal partagé en k parts égales. Pièges : virgule qui glisse, 0,1 de trop. */
+function genVfDcDiviser(): TutorGeneratedQuestionV4 {
+  const k = entierAleatoire(2, 5);
+  const v = r(entierAleatoire(1, 4) + entierAleatoire(1, 9) / 10);
+  const t = r(k * v);
+  const dit = proposer(v, [r(v * 10), r(v / 10), r(v + 0.1)], Math.random() < 0.5);
+  return vfQcm(
+    choix([`Vrai ou faux : chaque « ? » vaut ${virg(dit)}.`, `Vrai ou faux : une part vaut ${virg(dit)}.`]),
+    dit === v,
+    explDecimal(`${virg(t)} partagé en ${k} parts égales : ${virg(t)} ÷ ${k} = ${virg(v)}. On vérifie : ${k} × ${virg(v)} = ${virg(t)}.`),
+    barreVf(t, Array(k).fill(null)),
+  );
+}
+function gabVfDc(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "decimal_calcul", microId, difficulty, theme: "neutral", hint, tags: ["decimal_calcul", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const decimauxBank: TutorBankItemV4[] = [
   gabVfDec("decimal_lire_ecrire_tpl_vf_dessin", "decimal_lire_ecrire", 1, "Compte les cases coloriées, puis regarde combien il y en a en tout.", genVfDecColorie),
   gabVfDec("decimal_rang_tpl_vf_dessin", "decimal_rang", 1, "10 cases : des dixièmes. 100 cases : des centièmes.", genVfDecRang),
   gabVfDec("decimal_comparer_tpl_vf_dessin", "decimal_comparer", 1, "Sur la droite, le plus grand est le plus à droite.", genVfDecComparer),
   gabVfDec("decimal_encadrer_tpl_vf_dessin", "decimal_encadrer", 2, "Compte les graduations : chacune vaut 0,1.", genVfDecDroite),
+  gabVfDc("decimal_additionner_tpl_vf_dessin", "decimal_additionner", 1, "Ajoute les dixièmes : 10 dixièmes font 1 unité.", genVfDcAddition),
+  gabVfDc("decimal_arrondir_tpl_vf_dessin", "decimal_arrondir", 1, "Sur la droite, de quel entier le nombre est-il le plus près ?", genVfDcArrondi),
+  gabVfDc("decimal_multiplier_tpl_vf_dessin", "decimal_multiplier", 2, "Compte les parts, puis multiplie : compte en dixièmes.", genVfDcMultiplier),
+  gabVfDc("decimal_diviser_par_entier_tpl_vf_dessin", "decimal_diviser_par_entier", 2, "Le tout ÷ le nombre de parts. Vérifie avec une multiplication.", genVfDcDiviser),
   // =========================
   // DECIMAL_LIRE_ECRIRE
   // =========================

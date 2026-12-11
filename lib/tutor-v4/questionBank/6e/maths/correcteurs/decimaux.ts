@@ -1,5 +1,7 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import { corrVfBarre } from "./calcul-mental";
+import { choixVraiFaux, verdictVraiFaux } from "./entiers";
 
 // LES CORRECTEURS DE decimaux.bank.ts (06/10/2026, voir types.ts).
 // Chacun relit les NOMBRES DU TEXTE que voit l'élève et refait le calcul, sans
@@ -532,7 +534,28 @@ function corrVfDecimal(q: TutorGeneratedQuestionV4): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN, CALCULS DÉCIMAUX : le schéma en
+// barres se relit avec corrVfBarre (calcul mental) ; l'arrondi, sur la droite.
+function corrVfDecCalcul(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind === "schema_barre") return corrVfBarre(q);
+  if (cv?.kind !== "number_line") return ["il faut un schéma ou une droite graduée"];
+  const p = choixVraiFaux(q);
+  const m = q.text.match(/(\d+,\d+) arrondi à l’unité donne (\d+)|l’arrondi à l’unité de (\d+,\d+) est (\d+)/);
+  if (!m) return verdictVraiFaux(q, null, p);
+  const x = lireNombre(m[1] ?? m[3])!, n = Number(m[2] ?? m[4]);
+  const pt = (cv.points ?? []).find((y: any) => Math.abs(y.value - x) < 1e-9 && lireNombre(String(y.label)) === x);
+  if (!pt) p.push(`${m[1] ?? m[3]} n'est pas placé sur la droite`);
+  if (!(cv.min < x && x < cv.max)) p.push("le nombre sort de la droite");
+  if (Math.abs(x - Math.floor(x) - 0.5) < 1e-9) p.push("pile au milieu : arrondi ambigu en 6e");
+  return verdictVraiFaux(q, Math.round(x) === n, p);
+}
+
 const BASE: CorrecteursMaths = {
+  decimal_additionner_tpl_vf_dessin: corrVfDecCalcul,
+  decimal_arrondir_tpl_vf_dessin: corrVfDecCalcul,
+  decimal_multiplier_tpl_vf_dessin: corrVfDecCalcul,
+  decimal_diviser_par_entier_tpl_vf_dessin: corrVfDecCalcul,
   decimal_lire_ecrire_tpl_vf_dessin: corrVfDecimal,
   decimal_rang_tpl_vf_dessin: corrVfDecimal,
   decimal_comparer_tpl_vf_dessin: corrVfDecimal,
