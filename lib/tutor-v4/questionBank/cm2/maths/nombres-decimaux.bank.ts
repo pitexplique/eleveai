@@ -3,6 +3,7 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { gabaritsDecimalDroite } from "../../cm1/maths/decimal-droite.gen";
 import { gabaritsDecimauxCm2 } from "./nombres-decimaux-outils";
+import { vfNombreDecimalCm2 } from "./vf-nombre-decimal";
 
 function formatComma(n: number | string) {
   return String(n).replace(".", ",");
@@ -54,6 +55,7 @@ function numberLineCanvas(data: {
 }
 
 export const nombresDecimauxBank: TutorBankItemV4[] = [
+  ...vfNombreDecimalCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-nombre-decimal.ts)
   // ============================================================
   // DECIMAL_LIRE
   // ============================================================
