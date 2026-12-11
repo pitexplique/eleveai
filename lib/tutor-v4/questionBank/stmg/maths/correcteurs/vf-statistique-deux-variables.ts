@@ -72,7 +72,54 @@ function corrVfStat2(q: Q): string[] {
   return conclure(q, vrai);
 }
 
+// ⭐ 11/12/2026 (suite) — Moindres carrés : on relit le nuage, la (ou les) droite(s)
+// et les segments verts des écarts ; on recalcule écarts et sommes de carrés.
+function corrVfMc(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "fonctionGraphique") return ["il faut un repère avec le nuage"];
+  const p: P[] = (cv.points ?? []).map((k: any) => ({ x: k.x, y: k.y }));
+  if (p.length < 4) return ["il faut un nuage d'au moins 4 points"];
+  if ((cv.points ?? []).some((k: any) => k.label)) return ["le nuage ne doit pas écrire de nom ni de valeur"];
+  const pb: string[] = [];
+  const t = q.text;
+  let m: RegExpMatchArray | null;
+  const S = (f: (x: number) => number) => p.reduce((s, r) => s + (r.y - f(r.x)) ** 2, 0);
+  if ((m = t.match(/la droite (orange|verte) ajuste mieux le nuage que l'autre/))) {
+    const fo = fonctionDeCourbe(cv, "orange"), fv = fonctionDeCourbe(cv, "verte");
+    if (!fo || !fv) return ["il faut la droite orange et la droite verte"];
+    const so = S(fo), sv = S(fv);
+    if (Math.abs(so - sv) < 2) return conclure(q, null, ["sommes trop proches pour se voir"]);
+    return conclure(q, (m[1] === "orange") === so < sv);
+  }
+  const d = fonctionDeCourbe(cv, "d");
+  if (!d) return ["pas de droite tracée"];
+  // Les segments verts : chacun relie un point du nuage à la droite, à la verticale ; un par point hors de la droite.
+  const segs = (cv.courbes ?? []).filter((c: any) => String(c.id).startsWith("ecart"));
+  for (const s of segs) {
+    const [u, v] = s.points;
+    if (u.x !== v.x || !p.some((r) => eg(r.x, u.x) && eg(r.y, u.y)) || !eg(v.y, d(v.x))) pb.push(`segment ${s.id} mal placé`);
+  }
+  if (segs.length !== p.filter((r) => !eg(r.y, d(r.x))).length) pb.push("il manque des écarts dessinés");
+  const pointEn = (x: number) => p.filter((r) => eg(r.x, x));
+  if ((m = t.match(new RegExp(`le point d'abscisse \\$${N}\\$ est (au-dessus|au-dessous) de la droite`)))) {
+    const r = pointEn(nb(m[1]));
+    if (r.length !== 1 || eg(r[0].y, d(r[0].x))) return conclure(q, null, [...pb, "point introuvable ou sur la droite"]);
+    return conclure(q, (m[2] === "au-dessus") === r[0].y > d(r[0].x), pb);
+  }
+  if ((m = t.match(new RegExp(`l'écart vertical en \\$x = ${N}\\$ vaut \\$${N}\\$`)))) {
+    const r = pointEn(nb(m[1]));
+    if (r.length !== 1) return conclure(q, null, [...pb, "point introuvable"]);
+    return conclure(q, eg(Math.abs(r[0].y - d(r[0].x)), nb(m[2])), pb);
+  }
+  if ((m = t.match(new RegExp(`la somme des carrés des écarts vaut \\$${N}\\$`)))) return conclure(q, eg(S(d), nb(m[1])), pb);
+  return conclure(q, null, pb);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  stmg_stat_mc_principe_tpl_vf_dessus: corrVfMc,
+  stmg_stat_mc_principe_tpl_vf_ecart: corrVfMc,
+  stmg_stat_mc_calculer_tpl_vf_somme: corrVfMc,
+  stmg_stat_mc_comparer_tpl_vf_meilleure: corrVfMc,
   stmg_stat_nuage_lire_tpl_vf_ordonnee: corrVfStat2,
   stmg_stat_nuage_representer_tpl_vf_point: corrVfStat2,
   stmg_stat_nuage_tendance_tpl_vf_tendance: corrVfStat2,

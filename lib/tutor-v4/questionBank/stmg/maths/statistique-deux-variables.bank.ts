@@ -27,7 +27,7 @@
 // écarts — et on le fait manipuler, sans démonstration.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
-import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
+import { BLEU, ORANGE, VERT, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -591,8 +591,112 @@ function genVfExtrapoler() {
     dessinNuageVf(p, d),
   );
 }
+// ⭐ 11/12/2026 (suite) — MOINDRES CARRÉS : les écarts verticaux sont DESSINÉS
+// (segments verts du point à la droite), entiers, de −2 à 2 ; on les lit, on les
+// élève au carré. Le changement de variable reste sans vrai/faux : son nuage
+// transformé ne se lit pas sans calcul (log, inverse), rien de court à y voir.
+const gabVfMc = gabaritVf("stmg", "stat_moindres_carres");
+type NuageMc = { d: DroiteVf; p: PtVf[]; e: number[] };
+/** Cinq points d'abscisses entières distinctes, d : y = ±x + b, écarts verticaux entiers de −2 à 2 (au moins deux non nuls). */
+function nuageMcVf(): NuageMc {
+  for (;;) {
+    const a = un([1, -1]);
+    const b = a === 1 ? ent(0, 2) : ent(9, 11);
+    const xs = [1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5).slice(0, 5).sort((u, v) => u - v);
+    const e = xs.map(() => un([-2, -1, -1, 0, 1, 1, 2]));
+    const p = xs.map((x, i) => ({ x, y: a * x + b + e[i] }));
+    if (p.some((q) => q.y < 0 || q.y > 10) || e.filter((v) => v !== 0).length < 2) continue;
+    return { d: { a, b }, p, e };
+  }
+}
+/** Le nuage, sa droite et (si demandé) les écarts verticaux en vert. */
+const dessinMcVf = (n: NuageMc, ecarts: boolean, autre?: DroiteVf) =>
+  ({
+    ...repere(
+      0,
+      10,
+      0,
+      10,
+      [
+        { id: autre ? "orange" : "d", type: "affine", a: n.d.a, b: n.d.b, couleur: ORANGE },
+        ...(autre ? [{ id: "verte", type: "affine" as const, a: autre.a, b: autre.b, couleur: VERT }] : []),
+        ...(ecarts ? n.p.filter((_, i) => n.e[i] !== 0).map((q, i) => ({ id: `ecart${i}`, type: "points" as const, couleur: VERT, points: [{ x: q.x, y: q.y }, { x: q.x, y: n.d.a * q.x + n.d.b }] })) : []),
+      ],
+      n.p.map((q) => ({ x: q.x, y: q.y, couleur: BLEU })),
+    ),
+    titre: autre ? "Nuage et deux droites d'ajustement" : "Nuage, droite et écarts verticaux (en vert)",
+  }) as CanvasFigure;
+/** ★1 : le point est-il au-dessus de la droite ? (le signe de l'écart). */
+function genVfMcDessus() {
+  const n = nuageMcVf();
+  const i = un(n.e.map((_, k) => k).filter((k) => n.e[k] !== 0));
+  const x = n.p[i].x;
+  const mot = pile() ? "au-dessus" : "au-dessous";
+  return vf(
+    `Vrai ou faux : le point d'abscisse $${x}$ est ${mot} de la droite.`,
+    (mot === "au-dessus") === n.e[i] > 0,
+    `En $x = ${x}$, le point est à la hauteur $${n.p[i].y}$ et la droite à $${n.d.a * x + n.d.b}$ : le point est ${n.e[i] > 0 ? "au-dessus" : "au-dessous"}.`,
+    dessinMcVf(n, true),
+  );
+}
+/** ★1 : la longueur d'un écart vertical. Pièges : l'ordonnée du point, l'écart ± 1. */
+function genVfMcEcart() {
+  const n = nuageMcVf();
+  const i = un(n.e.map((_, k) => k).filter((k) => n.e[k] !== 0));
+  const x = n.p[i].x;
+  const juste = Math.abs(n.e[i]);
+  const faux = [n.p[i].y, juste + 1, juste - 1].filter((v) => v !== juste && v > 0);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : l'écart vertical en $x = ${x}$ vaut $${v}$.`,
+    vrai,
+    `Le segment vert va du point (hauteur $${n.p[i].y}$) à la droite (hauteur $${n.d.a * x + n.d.b}$) : il mesure $${juste}$.`,
+    dessinMcVf(n, true),
+  );
+}
+/** ★2 : la somme des carrés des écarts. Pièges : la somme des écarts sans carré, la somme avec les signes, ± 1. */
+function genVfMcSomme() {
+  const n = nuageMcVf();
+  const juste = n.e.reduce((s, v) => s + v * v, 0);
+  const faux = [n.e.reduce((s, v) => s + Math.abs(v), 0), n.e.reduce((s, v) => s + v, 0), juste + 1, juste - 1].filter((v) => v !== juste && v >= 0);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : la somme des carrés des écarts vaut $${v}$.`,
+    vrai,
+    `Les écarts verts mesurent $${n.e.filter((x) => x !== 0).map((x) => Math.abs(x)).join("$, $")}$ : $${n.e.filter((x) => x !== 0).map((x) => `${Math.abs(x)}^{2}`).join(" + ")} = ${juste}$.`,
+    dessinMcVf(n, true),
+  );
+}
+/** ★2 : de deux droites, la meilleure au sens des moindres carrés (la verte décalée de 2, ou de pente opposée). */
+function genVfMcComparer() {
+  for (;;) {
+    const n = nuageMcVf();
+    const autre = pile() ? { a: n.d.a, b: n.d.b + un([-2, 2]) } : { a: -n.d.a, b: Math.round(n.d.b + n.d.a * 2 * (n.p.reduce((s, q) => s + q.x, 0) / 5)) };
+    const S = (d: DroiteVf) => n.p.reduce((s, q) => s + (q.y - d.a * q.x - d.b) ** 2, 0);
+    const s1 = S(n.d), s2 = S(autre);
+    if (Math.abs(s1 - s2) < 4) continue;
+    // Une fois sur deux, la bonne droite est la verte : on échange les couleurs.
+    const bonneOrange = pile();
+    const nn = bonneOrange ? n : { ...n, d: autre };
+    const vert = bonneOrange ? autre : n.d;
+    const mot = pile() ? "orange" : "verte";
+    const orangeMieux = S(nn.d) < S(vert);
+    return vf(
+      `Vrai ou faux : la droite ${mot} ajuste mieux le nuage que l'autre.`,
+      (mot === "orange") === orangeMieux,
+      `La droite ${orangeMieux ? "orange" : "verte"} passe au plus près des points : la somme des carrés des écarts vaut $${Math.min(s1, s2)}$ pour elle, contre $${Math.max(s1, s2)}$ pour l'autre.`,
+      dessinMcVf(nn, false, vert),
+    );
+  }
+}
 
 export const statistiqueDeuxVariablesBank: TutorBankItemV4[] = [
+  gabVfMc("stmg_stat_mc_principe_tpl_vf_dessus", "statT_mc_principe", 1, "Compare la hauteur du point à celle de la droite, à la même abscisse.", genVfMcDessus),
+  gabVfMc("stmg_stat_mc_principe_tpl_vf_ecart", "statT_mc_principe", 1, "L'écart vertical : la longueur du segment vert, comptée en carreaux.", genVfMcEcart),
+  gabVfMc("stmg_stat_mc_calculer_tpl_vf_somme", "statT_mc_calculer", 2, "Lis chaque segment vert, élève-le au carré, puis additionne.", genVfMcSomme),
+  gabVfMc("stmg_stat_mc_comparer_tpl_vf_meilleure", "statT_mc_comparer", 2, "La meilleure droite : la plus petite somme des carrés des écarts.", genVfMcComparer),
   gabVfNuage("stmg_stat_nuage_lire_tpl_vf_ordonnee", "statT_nuage_lire", 1, "Pars de l'abscisse sur l'axe horizontal, monte jusqu'au point, lis sa hauteur.", genVfNuageLire),
   gabVfNuage("stmg_stat_nuage_representer_tpl_vf_point", "statT_nuage_representer", 1, "Un point (x ; y) : d'abord l'abscisse (horizontal), puis l'ordonnée (vertical).", genVfNuagePoint),
   gabVfNuage("stmg_stat_nuage_tendance_tpl_vf_tendance", "statT_nuage_tendance", 1, "Regarde les points de gauche à droite : montent-ils ou descendent-ils ?", genVfNuageTendance),
