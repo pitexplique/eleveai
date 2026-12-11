@@ -1574,7 +1574,82 @@ function genVolumeLireOuiNon() {
   };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Des cubes tous visibles (murs posés à plat devant), ou un
+// pavé coté ; une phrase de 6 à 9 mots. Pièges : compter les colonnes, cm² au
+// lieu de cm³, a × b au lieu de a + b, « même forme = même volume ».
+// Correcteurs : correcteurs/volumes.ts (corrVfVolume, recompte les cubes).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfVol(text: string, vrai: boolean, calcul: string, canvas: unknown) {
+  return { text, format: "qcm" as const, choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact" as const, explanation: expl(calcul), canvas };
+}
+const autreQueVol = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && x !== juste); return f[randomInt(0, f.length - 1)]; };
+/** Deux murs de cubes côte à côte, séparés d'une place vide, cadrés ; undefined s'ils ne tiennent pas. */
+function deuxMurs(a: number, wa: number, b: number, wb: number) {
+  return cubesCadres([...mur(a, wa, 0), ...mur(b, wb, wa + 1)]);
+}
+/** ★1 volume_compter : un mur de cubes, tous visibles. */
+function genVfVolumeMur(): any {
+  for (;;) {
+    const w = randomInt(2, 5);
+    const n = randomInt(w + 1, Math.min(3 * w, 12));
+    const fig = cubesCadres(mur(n, w));
+    if (!fig) continue;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? n : autreQueVol(n, [n + 1, n - 1, w, Math.ceil(n / w)]);
+    return vfVol(pick([`Vrai ou faux : le volume est de ${dit} cubes.`, `Vrai ou faux : ce solide fait ${dit} cubes.`]), vrai,
+      `On compte rangée par rangée : ${n} cubes. Le volume est ${n} cubes.`, fig);
+  }
+}
+/** ★1 volume_unite : un pavé coté ; quelle unité pour son volume ? */
+function genVfVolumeUnite(): any {
+  const u = pick(["cm", "m", "dm"]);
+  const L = randomInt(4, 9), l = randomInt(2, 4), h = randomInt(2, L - 1);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${u}³` : pick([`${u}²`, u]);
+  return vfVol(`Vrai ou faux : son volume se mesure en ${dit}.`, vrai,
+    `Les longueurs sont en ${u} : le volume se mesure en ${u}³ (des cubes de 1 ${u} d’arête). ${u}² : une aire ; ${u} : une longueur.`, dessinPave(L, l, h, u));
+}
+/** ★2 volume_assemblage : deux morceaux ; on les réunit. Piège : a × b. */
+function genVfVolumeEnsemble(): any {
+  for (;;) {
+    const a = randomInt(2, 7), b = randomInt(2, 7);
+    const fig = deuxMurs(a, Math.min(a, randomInt(2, 4)), b, Math.min(b, randomInt(2, 4)));
+    if (!fig) continue;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? a + b : autreQueVol(a + b, [a * b, a + b + 1, a + b - 1, Math.max(a, b)]);
+    return vfVol(pick([`Vrai ou faux : ensemble, ils font ${dit} cubes.`, `Vrai ou faux : les deux réunis font ${dit} cubes.`]), vrai,
+      `${a} cubes + ${b} cubes = ${a + b} cubes.`, fig);
+  }
+}
+/** ★2 volume_comparer : deux formes différentes, même volume ou pas ? */
+function genVfVolumeMeme(): any {
+  for (;;) {
+    const a = randomInt(3, 8); // 17 cubes au plus en tout (compterFigure : 18 au plus)
+    const vrai = Math.random() < 0.5;
+    const b = vrai ? a : a + pick([-1, 1]);
+    const wa = randomInt(2, 4);
+    let wb = randomInt(1, 4);
+    if (wb === wa) wb = wa === 4 ? 2 : wa + 1;
+    const fig = deuxMurs(a, Math.min(a, wa), b, Math.min(b, wb));
+    if (!fig) continue;
+    return vfVol(pick([`Vrai ou faux : les deux solides ont le même volume.`, `Vrai ou faux : ces deux solides ont le même volume.`]), vrai,
+      `À gauche : ${a} cubes. À droite : ${b} cubes. ${vrai ? "Même volume, même si les formes sont différentes." : "Les volumes sont différents."}`, fig);
+  }
+}
+function gabVfVol(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "volume_solide", microId, difficulty, theme: "neutral", hint, tags: ["volume_solide", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const volumesBank: TutorBankItemV4[] = [
+  gabVfVol("volume_compter_tpl_vf_mur", "volume_compter", 1, "Compte les cubes rangée par rangée.", genVfVolumeMur),
+  gabVfVol("volume_unite_tpl_vf_pave", "volume_unite", 1, "Un volume se mesure avec des cubes : cm³, m³…", genVfVolumeUnite),
+  gabVfVol("volume_assemblage_tpl_vf_ensemble", "volume_assemblage", 2, "Réunir deux solides : on ADDITIONNE les cubes.", genVfVolumeEnsemble),
+  gabVfVol("volume_comparer_tpl_vf_meme", "volume_comparer", 2, "Compte les cubes de chaque solide.", genVfVolumeMeme),
+
   // =========================
   // VOLUME_UNITE
   // =========================

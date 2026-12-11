@@ -499,7 +499,60 @@ function corrigerLireOuiNon(q: Q): string[] {
   return q.expected[0] === juste ? [] : [`attendu « ${q.expected[0]} », il faut « ${juste} »`];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte les cubes (en
+// morceaux d'un seul tenant) ou on relit les cotes du pavé, et on décide.
+function corrVfVolume(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const c = q.canvas as any;
+  let vrai: boolean;
+  if (c?.solide === "pave_droit") {
+    const us = Object.values(c.labels ?? {}).map((s) => String(s).match(/^\d+(?:,\d+)? (cm|dm|m)$/)?.[1]);
+    if (us.length !== 3 || us.some((u) => !u) || new Set(us).size !== 1) return [...p, "cotes du pavé illisibles"];
+    const m = t.match(/se mesure en ([a-z]+[²³]?)\./);
+    if (!m) return [...p, `phrase non lue : ${t}`];
+    vrai = m[1] === `${us[0]}³`;
+  } else {
+    const f = compterFigure(q);
+    if (Number.isNaN(f.n)) return [...p, ...f.p];
+    const cubes: { x: number; y: number; z: number }[] = c.cubes;
+    // Les murs sont dans UN plan (y constant, décalé par le cadrage) : aucun cube ne peut
+    // en cacher un autre, la règle « y ≠ 0 et z ≠ 0 » de compterFigure ne s’applique pas.
+    const unPlan = new Set(cubes.map((k) => k.y)).size === 1;
+    if (!unPlan) p.push("cubes sur plusieurs plans : certains peuvent être cachés");
+    p.push(...f.p.filter((x) => !(unPlan && /caché/.test(x))));
+    // Morceaux : colonnes x voisines (les murs sont dans le plan y = constante).
+    const xs = [...new Set(cubes.map((k) => k.x))].sort((u, v) => u - v);
+    const blocs: number[] = [];
+    xs.forEach((x, i) => {
+      const n = cubes.filter((k) => k.x === x).length;
+      if (i && x === xs[i - 1] + 1) blocs[blocs.length - 1] += n;
+      else blocs.push(n);
+    });
+    const dit = Number(t.match(/(\d+) cubes/)?.[1] ?? NaN);
+    if (/même volume/.test(t)) {
+      if (blocs.length !== 2) return [...p, `deux solides attendus, lu ${blocs.length}`];
+      vrai = blocs[0] === blocs[1];
+    } else if (/ensemble|réunis/.test(t)) {
+      if (blocs.length !== 2) return [...p, `deux solides attendus, lu ${blocs.length}`];
+      vrai = dit === blocs[0] + blocs[1];
+    } else if (/volume est de|ce solide fait/.test(t)) {
+      if (blocs.length !== 1) return [...p, `un seul solide attendu, lu ${blocs.length}`];
+      vrai = dit === f.n;
+    } else return [...p, `phrase non lue : ${t}`];
+  }
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  volume_compter_tpl_vf_mur: corrVfVolume,
+  volume_unite_tpl_vf_pave: corrVfVolume,
+  volume_assemblage_tpl_vf_ensemble: corrVfVolume,
+  volume_comparer_tpl_vf_meme: corrVfVolume,
+
   volume_comparer_tpl_1: corrigerComparerDeux,
   volume_comparer_qcm_tpl_1: corrigerComparerPiles,
   volume_lire_tpl_e1: corrigerLireMesures,
