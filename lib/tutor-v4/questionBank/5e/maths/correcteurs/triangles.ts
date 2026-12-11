@@ -409,7 +409,85 @@ function corrigerDefiTri(q: Q): string[] {
   return [...p, ...attendu(q, juste, "°", `angle en ${cherche}`)];
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+/** La nature lue sur les CODAGES (et vérifiée sur les longueurs et angles du dessin). */
+const corrVfNature = (q: Q): string[] => {
+  const F = lireFig(q);
+  if (!F) return ["pas de triangle"];
+  const p: string[] = [];
+  const m = F.f.marks ?? {};
+  const c = cotesFig(F.f);
+  for (const [u, v] of m.equalSides ?? []) if (Math.abs(c[u as keyof typeof c] - c[v as keyof typeof c]) > 0.02 * c[u as keyof typeof c]) p.push(`codage ${u} = ${v} faux sur le dessin`);
+  if (m.rightAngleAt && Math.abs(F.ang[m.rightAngleAt] - 90) > 1) p.push("angle droit codé faux");
+  if (F.f.sideLabels || F.f.angleLabels) p.push("le dessin écrit des mesures");
+  const egaux = new Set((m.equalSides ?? []).flat()).size;
+  const natures = new Set<string>();
+  if (egaux === 3) natures.add("équilatéral").add("isocèle");
+  else if (egaux === 2) natures.add("isocèle");
+  if (m.rightAngleAt) natures.add("rectangle");
+  if (!natures.size) {
+    natures.add("quelconque");
+    const a = Object.values(F.ang), l = Object.values(c);
+    if (a.some((x) => Math.abs(x - 90) < 8) || l.some((x, i) => l.some((y, j) => j > i && Math.abs(x - y) < 0.06 * x))) p.push("triangle sans codage qui a l'air particulier");
+  }
+  const nom = q.text.match(/(?:triangle ([A-Z]{3}) est|([A-Z]{3}) est un triangle) (équilatéral|isocèle|rectangle|quelconque)\./);
+  if (!nom) return [...p, `phrase non lue : ${q.text}`];
+  const n = nom[1] ?? nom[2];
+  if ([...n].sort().join("") !== Object.values(F.nom).sort().join("")) p.push(`texte ${n}, figure ${Object.values(F.nom).join("")}`);
+  if (nom[3] === "quelconque" && natures.has("rectangle")) p.push("« quelconque » sur un triangle rectangle : ambigu");
+  return [...p, ...vfReponse(q, natures.has(nom[3]), [...natures].join(", "))];
+};
+/** L'angle « ? » : 180 moins les angles écrits ; un isocèle codé donne l'angle de base manquant. */
+const corrVfAngle = (q: Q): string[] => {
+  const F = lireFig(q);
+  if (!F) return ["pas de triangle"];
+  const p: string[] = [];
+  const lab = F.f.angleLabels ?? {};
+  const inc = CLES.filter((k) => lab[k] === "?");
+  if (inc.length !== 1) return ["il faut un seul angle « ? »"];
+  const connus: Record<string, number> = {};
+  for (const k of CLES) if (lab[k] && lab[k] !== "?") {
+    connus[k] = num(lab[k]!.replace("°", ""));
+    if (Math.abs(connus[k] - F.ang[k]) > 1) p.push(`angle écrit ${lab[k]} en ${F.nom[k]}, dessiné ${F.ang[k].toFixed(1)}°`);
+  }
+  // Un isocèle codé : l'angle non écrit de la base est égal à l'angle écrit.
+  for (const [u, v] of F.f.marks?.equalSides ?? []) {
+    const commun = COTE_CLE[u].find((x) => COTE_CLE[v].includes(x))!;
+    const base = CLES.filter((k) => k !== commun);
+    const [k1, k2] = base;
+    if (connus[k1] !== undefined && connus[k2] === undefined && lab[k2] !== "?") connus[k2] = connus[k1];
+    if (connus[k2] !== undefined && connus[k1] === undefined && lab[k1] !== "?") connus[k1] = connus[k2];
+  }
+  if (Object.keys(connus).length !== 2) return [...p, "angles connus illisibles"];
+  const juste = 180 - Object.values(connus).reduce((a, b) => a + b, 0);
+  const m = q.text.match(/l’angle (?:en ([A-Z])|« \? ») mesure (\d+)°\./);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  if (m[1] && F.cle[m[1]] !== inc[0]) p.push(`la phrase parle de l'angle en ${m[1]}, le « ? » est en ${F.nom[inc[0]]}`);
+  return [...p, ...vfReponse(q, Number(m[2]) === juste, `${juste}°`)];
+};
+const corrVfOppose = (q: Q): string[] => {
+  const F = lireFig(q);
+  if (!F) return ["pas de triangle"];
+  const m = q.text.match(/\[([A-Z])([A-Z])\] est le côté opposé à ([A-Z])\.|le côté opposé à ([A-Z]) est \[([A-Z])([A-Z])\]\./);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  const [x, y, s] = m[1] ? [m[1], m[2], m[3]] : [m[5], m[6], m[4]];
+  if (![x, y, s].every((l) => F.cle[l])) return ["lettres absentes de la figure"];
+  return vfReponse(q, x !== s && y !== s && x !== y, `opposé à ${s}`);
+};
+
 export const CORRECTEURS: CorrecteursMaths = {
+  triangle_nature_tpl_vf_dessin: corrVfNature,
+  triangle_somme_angle_tpl_vf_dessin: corrVfAngle,
+  triangle_somme_angle_tpl_vf_dessin_2: corrVfAngle,
+  triangle_reconnaitre_tpl_vf_dessin: corrVfOppose,
   triangle_defi_tpl_1: corrigerDefiTri,
   triangle_defi_tpl_2: corrigerDefiTri,
   triangle_defi_tpl_3: corrigerDefiTri,

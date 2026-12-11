@@ -793,7 +793,113 @@ function genReconnaitre(etoile: 1 | 2 | 3): Gen {
   );
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le dessin (codages, angles
+// écrits). Correcteurs : correcteurs/triangles.ts (corrVf…).
+function vfTri(text: string, vrai: boolean, explication: string, canvas: TriangleCanvasData): Gen {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(`${explication} ${vrai ? "Vrai." : "Faux."}`),
+    canvas,
+  };
+}
+type NatTri = "équilatéral" | "isocèle" | "rectangle" | "quelconque";
+/** La figure d'une nature, dessinée juste et CODÉE (traits égaux, angle droit) ; jamais les longueurs. */
+function figNature(nat: NatTri, noms: string[]): TriangleCanvasData {
+  if (nat === "équilatéral") return figAngles(noms, 60, 60, { marks: { equalSides: [["AB", "BC"], ["BC", "CA"]] } });
+  if (nat === "isocèle") {
+    const a = pick([30, 35, 40, 50, 55, 70, 75]);
+    return figAngles(noms, a, a, { marks: { equalSides: [["BC", "CA"]] } });
+  }
+  if (nat === "rectangle") return figAngles(noms, 90, pick([30, 35, 40, 50, 55, 60]), { marks: { rightAngleAt: "A" } });
+  for (;;) {
+    const a = ri(35, 75), b = ri(35, 75), c = 180 - a - b;
+    const t = [a, b, c];
+    if (t.every((x, i) => Math.abs(x - 90) > 12 && t.every((y, j) => j <= i || Math.abs(x - y) > 10))) return figAngles(noms, a, b);
+  }
+}
+function genVfNature(): Gen {
+  const noms = lettres(3);
+  const nom = noms.join("");
+  const nat = pick(["équilatéral", "isocèle", "rectangle", "quelconque"] as NatTri[]);
+  const vrai = pick([true, false]);
+  // Un équilatéral EST isocèle ; un rectangle n'est pas « quelconque » : ces phrases-là sont écartées.
+  const fausses: Record<NatTri, NatTri[]> = {
+    équilatéral: ["rectangle", "quelconque"],
+    isocèle: ["équilatéral", "rectangle", "quelconque"],
+    rectangle: ["isocèle", "équilatéral"],
+    quelconque: ["isocèle", "équilatéral", "rectangle"],
+  };
+  const dit = vrai ? nat : pick(fausses[nat]);
+  const lu = { équilatéral: "trois côtés codés égaux", isocèle: "deux côtés codés égaux", rectangle: "un angle droit codé", quelconque: "aucun codage : ni côtés égaux, ni angle droit" }[nat];
+  return vfTri(
+    pick([`Vrai ou faux : le triangle ${nom} est ${dit}.`, `Vrai ou faux : ${nom} est un triangle ${dit}.`]),
+    vrai,
+    `On lit les codages : ${lu}. Le triangle est ${nat}.`,
+    figNature(nat, noms),
+  );
+}
+/** Deux angles écrits, le troisième « ? » : la phrase donne sa mesure, juste ou avec un piège (oubli d'un angle, 360°, la somme). */
+function genVfSomme(): Gen {
+  for (;;) {
+    const noms = lettres(3);
+    const a = 5 * ri(6, 16), b = 5 * ri(6, 16), c = 180 - a - b;
+    if (c < 25) continue;
+    const vrai = pick([true, false]);
+    const piege = pick([180 - a, 360 - a - b, a + b, c + 10, c - 10]);
+    const dit = vrai ? c : piege;
+    if (!vrai && (dit === c || dit <= 0)) continue;
+    return vfTri(
+      pick([`Vrai ou faux : l’angle en ${noms[2]} mesure ${dit}°.`, `Vrai ou faux : l’angle « ? » mesure ${dit}°.`]),
+      vrai,
+      `La somme des trois angles vaut 180° : 180 − ${a} − ${b} = ${c}, donc l’angle en ${noms[2]} mesure ${c}°.`,
+      figAngles(noms, a, b, { angleLabels: { A: `${a}°`, B: `${b}°`, C: "?" } }),
+    );
+  }
+}
+/** ★2 : un triangle isocèle codé, UN angle de la base écrit ; l'angle au sommet principal vaut 180 − 2 × base. */
+function genVfIsoceleAngle(): Gen {
+  for (;;) {
+    const noms = lettres(3);
+    const a = 5 * ri(7, 16);
+    const c = 180 - 2 * a;
+    const vrai = pick([true, false]);
+    const dit = vrai ? c : pick([180 - a, a, c + 20]);
+    if ((!vrai && dit === c) || c === a || c === 90) continue;
+    return vfTri(
+      pick([`Vrai ou faux : l’angle en ${noms[2]} mesure ${dit}°.`, `Vrai ou faux : l’angle « ? » mesure ${dit}°.`]),
+      vrai,
+      `Le triangle est isocèle en ${noms[2]} : les deux angles de la base mesurent ${a}°. 180 − ${a} − ${a} = ${c}.`,
+      figAngles(noms, a, a, { angleLabels: { A: `${a}°`, C: "?" }, marks: { equalSides: [["BC", "CA"]] } }),
+    );
+  }
+}
+/** Vocabulaire lu sur la figure : le côté opposé à un sommet ne passe pas par ce sommet. */
+function genVfOppose(): Gen {
+  const noms = lettres(3);
+  const [S, U, V] = shuffle(noms);
+  const vrai = pick([true, false]);
+  const cote = vrai ? seg(U, V) : seg(S, pick([U, V]));
+  return vfTri(
+    pick([`Vrai ou faux : ${cote} est le côté opposé à ${S}.`, `Vrai ou faux : le côté opposé à ${S} est ${cote}.`]),
+    vrai,
+    `Le côté opposé à ${S} est celui qui ne touche pas ${S} : ${seg(U, V)}.`,
+    figAngles(noms, ri(45, 75), ri(45, 75)),
+  );
+}
+
 export const trianglesBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  tpl("triangle_nature_tpl_vf_dessin", "triangle_nature", 1, "Lis les codages : traits égaux, angle droit.", genVfNature),
+  tpl("triangle_somme_angle_tpl_vf_dessin", "triangle_somme_angle", 1, "Les trois angles font 180° en tout.", genVfSomme),
+  tpl("triangle_somme_angle_tpl_vf_dessin_2", "triangle_somme_angle", 2, "Isocèle : les deux angles de la base sont égaux.", genVfIsoceleAngle),
+  tpl("triangle_reconnaitre_tpl_vf_dessin", "triangle_reconnaitre", 1, "Le côté opposé ne touche pas le sommet.", genVfOppose),
   // =========================
   // TRIANGLE_RECONNAITRE
   // =========================
