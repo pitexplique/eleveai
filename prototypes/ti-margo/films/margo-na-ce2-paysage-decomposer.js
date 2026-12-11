@@ -18,6 +18,15 @@ function bobineNa03P(c,x,yBas,w,{z=1,lueur=0,etiq='',tEtiq=40,coul='#e8c170'}={}
   c.strokeStyle='rgba(122,74,30,.5)'; c.lineWidth=Math.max(1.5,w*.018); for(let i=0;i<9;i++){ const yy=-h*.88+(i+.5)*h*.76/9; c.beginPath(); c.moveTo(-w/2+w*.14,yy-h*.03); c.lineTo(w/2-w*.14,yy+h*.03); c.stroke(); }
   if(etiq){ c.fillStyle='#fff9db'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(-w*.34,-h*.66,w*.68,h*.34,8); c.fill(); c.stroke(); ecrire(c,etiq,0,-h*.49,tEtiq,'#1864ab'); }
   c.restore(); }
+/* Le GRAND tableau M C D U des réponses (colonnes w, en-tête 85, cases 210) : (x0, yHaut) = le coin haut gauche ; chiffres au mot (tCh) */
+function mcduGrandNa03P(c,T,x0,yH,w,chiffres,{tCh=[0,0,0,0],lueurs={}}={}){ const X={}, hE=85, h=210; c.save();
+  ['m','c','d','u'].forEach((r,i)=>{ X[r]=x0+w*(i+.5); const l=lueurs[r]||0;
+    c.fillStyle='rgba(255,255,255,.07)'; c.fillRect(x0+i*w,yH+hE,w,h);
+    if(l>0){ c.fillStyle=`rgba(255,212,59,${.32*l})`; c.fillRect(x0+i*w,yH,w,hE+h); }
+    ecrire(c,r.toUpperCase(),X[r],yH+hE/2,58,coulRangNA(r)); if(T>=tCh[i]) ecrire(c,chiffres[i],X[r],yH+hE+h/2+4,140*zoom(T,tCh[i],.4),coulRangNA(r)); });
+  c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.strokeRect(x0,yH,4*w,hE+h);
+  c.beginPath(); c.moveTo(x0,yH+hE); c.lineTo(x0+4*w,yH+hE); for(let i=1;i<4;i++){ c.moveTo(x0+i*w,yH); c.lineTo(x0+i*w,yH+hE+h); } c.stroke();
+  c.restore(); return X; }
 /* Un BOUT de corde d'un mètre : un petit rouleau couché ; (x, y) = le centre, w */
 function boutNa03P(c,x,y,w,{lueur=0,z=1}={}){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(Math.min(1.1,z),Math.min(1.1,z));
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(0,0,w*.72,w*.42,0,0,7); c.fill(); }
@@ -100,11 +109,11 @@ FILMS['decomposer']=function(outils){
         if(T>=tSeptQ2){ c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(-10,310,450,160,16); c.fill(); c.stroke(); ecrire(c,'7'+NBSP+'093 m',215,392,96*zoom(T,tSeptQ2,.4),'#1864ab'); }
         if(T>=tQuelleQ2){ etiquetteME(c,'la bonne',215,70,54,{z:zoom(T,tQuelleQ2,.45),coul:ROSE,lueur:1}); etiquetteME(c,`décomposition${NBSP}?`,215,160,54,{z:zoom(T,tQuelleQ2,.45),coul:ROSE,lueur:1}); }
         tab.maj(); return; }
-      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-60,40,560,640,28); c.fill();
-      mcduNA(c,T,220,225,135,['7','0','9','3'],{tCh:[tSept2,tZero2,tNeuf2,tTrois2r],lueurs:{m:lu(T,tSept2,tZero2),c:T>=tZero2?.9:0,d:lu(T,tNeuf2,tTrois2r),u:lu(T,tTrois2r,tSept2b)}});
-      if(T>=tSept2b){ ecrire(c,'7'+NBSP+'000',85,500,84*zoom(T,tSept2b,.4),CRAIE.r3); }
-      if(T>=tPlus2){ ecrire(c,'+'+NBSP+'90',335,500,84*zoom(T,tPlus2,.4),CRAIE.r1); }
-      if(T>=tPlus2b){ ecrire(c,'+'+NBSP+'3',335,600,84*zoom(T,tPlus2b,.4),CRAIE.r0); }
+      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-75,28,585,664,28); c.fill();
+      mcduGrandNa03P(c,T,-50,50,135,['7','0','9','3'],{tCh:[tSept2,tZero2,tNeuf2,tTrois2r],lueurs:{m:lu(T,tSept2,tZero2),c:T>=tZero2?.9:0,d:lu(T,tNeuf2,tTrois2r),u:lu(T,tTrois2r,tSept2b)}});
+      if(T>=tSept2b){ ecrire(c,'7'+NBSP+'000',67,500,70*zoom(T,tSept2b,.4),CRAIE.r3); }
+      if(T>=tPlus2){ ecrire(c,'+'+NBSP+'90',255,500,70*zoom(T,tPlus2,.4),CRAIE.r1); }
+      if(T>=tPlus2b){ ecrire(c,'+'+NBSP+'3',402,500,70*zoom(T,tPlus2b,.4),CRAIE.r0); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : un bateau commande 6 000 + 400 + 9 ; réponse : M C D U 6 4 0 9 */
@@ -116,9 +125,9 @@ FILMS['decomposer']=function(outils){
         if(T>=tPlusQ2) ecrire(c,'+'+NBSP+'9',335,500,84*zoom(T,tPlusQ2,.4),BLEU);
         if(T>=tCombienQ) etiquetteME(c,`combien de mètres${NBSP}?`,215,630,54,{z:zoom(T,tCombienQ,.45),coul:ORANGE,lueur:1});
         tab.maj(); return; }
-      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-60,40,560,640,28); c.fill();
-      mcduNA(c,T,220,235,135,['6','4','0','9'],{tCh:[tSix1,tQuatre1,tZero1,tNeuf1],lueurs:{m:lu(T,tSix1,tQuatre1),c:lu(T,tQuatre1,tZero1),d:T>=tZero1?.9:0,u:lu(T,tNeuf1,tSix1b)}});
-      if(T>=tSix1b){ bandeauE(c,220,520,420,130,1); ecrire(c,'6'+NBSP+'409 m',220,522,86*zoom(T,tSix1b,.4),CRAIE.ok); }
+      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-75,28,585,664,28); c.fill();
+      mcduGrandNa03P(c,T,-50,50,135,['6','4','0','9'],{tCh:[tSix1,tQuatre1,tZero1,tNeuf1],lueurs:{m:lu(T,tSix1,tQuatre1),c:lu(T,tQuatre1,tZero1),d:T>=tZero1?.9:0,u:lu(T,tNeuf1,tSix1b)}});
+      if(T>=tSix1b){ bandeauE(c,220,520,440,130,1); ecrire(c,'6'+NBSP+'409 m',220,522,86*zoom(T,tSix1b,.4),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=ze){ /* 03 : 5 grandes, pas de moyenne, 3 petites, 8 bouts : 5 000 + 30 + 8 = 5 038 */
@@ -144,9 +153,13 @@ FILMS['decomposer']=function(outils){
 
     if(T>=bo){ /* 01 : grande 1 000 m, moyenne 100 m, petite 10 m, un bout 1 m */
       fondClairNa03P(c);
-      if(T>=tGrande1) bobineNa03P(c,120,650,360,{z:zoom(T,tGrande1,.4),etiq:T>=tMille1?'1'+NBSP+'000 m':'',tEtiq:62,lueur:lu(T,tMille1,tMoy1)});
-      if(T>=tMoy1) bobineNa03P(c,470,650,280,{z:zoom(T,tMoy1,.4),etiq:T>=tCent1?'100 m':'',tEtiq:58,coul:CORDE.m,lueur:lu(T,tCent1,tPetite1)});
-      if(T>=tPetite1) bobineNa03P(c,765,650,210,{z:zoom(T,tPetite1,.4),etiq:T>=tDix1?'10 m':'',tEtiq:54,coul:CORDE.p,lueur:lu(T,tDix1,tBout1)});
+      if(T>=tGrande1) bobineNa03P(c,120,650,360,{z:zoom(T,tGrande1,.4),lueur:lu(T,tMille1,tMoy1)});
+      if(T>=tMoy1) bobineNa03P(c,470,650,280,{z:zoom(T,tMoy1,.4),coul:CORDE.m,lueur:lu(T,tCent1,tPetite1)});
+      if(T>=tPetite1) bobineNa03P(c,765,650,210,{z:zoom(T,tPetite1,.4),coul:CORDE.p,lueur:lu(T,tDix1,tBout1)});
+      /* les étiquettes AU-DESSUS des bobines, avec du jour */
+      if(T>=tMille1) etiquetteME(c,'1'+NBSP+'000 m',120,245,62,{z:zoom(T,tMille1,.45),coul:'#1864ab'});
+      if(T>=tCent1) etiquetteME(c,'100 m',470,320,60,{z:zoom(T,tCent1,.45),coul:'#1864ab'});
+      if(T>=tDix1) etiquetteME(c,'10 m',765,385,58,{z:zoom(T,tDix1,.45),coul:'#1864ab'});
       if(T>=tBout1) boutNa03P(c,980,580,200,{z:zoom(T,tBout1,.4),lueur:T>=tUn1?1:0});
       if(T>=tUn1) etiquetteME(c,'1 m',980,440,62,{z:zoom(T,tUn1,.45),coul:BLEU});
       tab.maj(); return; }

@@ -31,6 +31,15 @@ function boiteNa02P(c,x,yBas,w,{z=1,lueur=0,etiq='',tEtiq=50,mini=false}={}){ if
   c.fillStyle='rgba(138,90,43,.5)'; c.fillRect(-w*.06,-h,w*.12,h);
   if(etiq){ c.fillStyle='#fff9db'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(-w*.36,-h*.7,w*.72,h*.45,8); c.fill(); c.stroke(); ecrire(c,etiq,0,-h*.47,tEtiq,'#c2255c'); }
   c.restore(); }
+/* Le GRAND tableau M C D U de la réponse Q1 (colonnes w, en-tête 85, cases 210) : (x0, yHaut) = le coin haut gauche ; renvoie le milieu des colonnes */
+function mcduGrandNa02P(c,x0,yH,w,chiffres,lueurs={}){ const X={}, hE=85, h=210; c.save();
+  ['m','c','d','u'].forEach((r,i)=>{ X[r]=x0+w*(i+.5); const l=lueurs[r]||0;
+    c.fillStyle='rgba(255,255,255,.07)'; c.fillRect(x0+i*w,yH+hE,w,h);
+    if(l>0){ c.fillStyle=`rgba(255,212,59,${.32*l})`; c.fillRect(x0+i*w,yH,w,hE+h); }
+    ecrire(c,r.toUpperCase(),X[r],yH+hE/2,58,coulRangNA(r)); ecrire(c,chiffres[i],X[r],yH+hE+h/2+4,140,coulRangNA(r)); });
+  c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.strokeRect(x0,yH,4*w,hE+h);
+  c.beginPath(); c.moveTo(x0,yH+hE); c.lineTo(x0+4*w,yH+hE); for(let i=1;i<4;i++){ c.moveTo(x0+i*w,yH); c.lineTo(x0+i*w,yH+hE+h); } c.stroke();
+  c.restore(); return X; }
 /* Un RIVET : la tête bombée et la tige ; (x, y) = le haut de la tête ; r = le rayon de la tête */
 function rivetNa02P(c,x,y,r,{lueur=0}={}){ c.save(); if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.arc(x,y+r*.8,r*1.6,0,7); c.fill(); }
   c.fillStyle='#868e96'; c.strokeStyle='#343a40'; c.lineWidth=Math.max(2,r*.1); c.beginPath(); c.rect(x-r*.32,y+r*.55,r*.64,r*1.5); c.fill(); c.stroke();
@@ -113,15 +122,15 @@ FILMS['milliers']=function(outils){
 
     if(T>=q2){ /* question 2 : 5 caisses et 8 boîtes ; réponse : les caisses s'ouvrent, 50 boîtes ; 50 + 8 = 58 */
       etabliNa02P(c); const rep=T>=r2;
-      if(T>=tCinqQ2) ecrire(c,'5'+NBSP+'817 rivets',215,70,70*zoom(T,tCinqQ2,.4),'#212529');
+      if(T>=tCinqQ2) ecrire(c,'5'+NBSP+'817 rivets',215,60,68*zoom(T,tCinqQ2,.4),'#212529');
       const ouv=rep?entreE(T,tCinq2r,tCinq2r+.6):0, lB=rep&&T>=t50&&T<tPlus2?1:(rep&&T>=t58?.6:0);
-      [[55,365],[215,365],[375,365],[135,525],[295,525]].forEach(([x,y])=>caisseNa02P(c,x,y,148,{ouvre:ouv,lueurB:lB}));
+      [[55,355],[215,355],[375,355],[135,505],[295,505]].forEach(([x,y])=>caisseNa02P(c,x,y,140,{ouvre:ouv,lueurB:lB}));
       const lb=rep&&T>=tHuit2?1:0;
-      [-35,35,105,175,245,315,385,455].forEach(x=>boiteNa02P(c,x,675,64,{lueur:lb}));
+      [-35,35,105,175,245,315,385,455].forEach(x=>boiteNa02P(c,x,688,64,{lueur:lb}));
       if(!rep&&T>=tToutQ2) etiquetteME(c,`boîtes de 100${NBSP}?`,215,160,56,{z:zoom(T,tToutQ2,.45),coul:ROSE,lueur:1});
-      if(rep){ if(T>=t50&&T<t58) etiquetteME(c,'50 boîtes',215,160,60,{z:zoom(T,t50,.45),coul:VIOLET,lueur:T<tPlus2?1:0});
-        if(T>=tPlus2) etiquetteME(c,`+${NBSP}8 boîtes`,215,578,54,{z:zoom(T,tPlus2,.45),coul:'#c2255c'});
-        if(T>=t58){ bandeauE(c,215,160,500,100,1); ecrire(c,`50 + 8 = 58`,215,162,72*zoom(T,t58,.4),CRAIE.ok); } }
+      if(rep){ if(T>=t50&&T<t58) etiquetteME(c,'50 boîtes',215,148,58,{z:zoom(T,t50,.45),coul:VIOLET,lueur:T<tPlus2?1:0});
+        if(T>=tPlus2) etiquetteME(c,`+${NBSP}8 boîtes`,215,570,52,{z:zoom(T,tPlus2,.45),coul:'#c2255c'});
+        if(T>=t58){ bandeauE(c,215,150,500,90,1); ecrire(c,`50 + 8 = 58`,215,152,70*zoom(T,t58,.4),CRAIE.ok); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le bon de commande 5 817 ; réponse : M C D U, je compte depuis la droite */
@@ -133,11 +142,11 @@ FILMS['milliers']=function(outils){
         if(T>=tCinqQ) ecrire(c,'rivets',215,400,56*zoom(T,tCinqQ,.4),'#495057');
         if(T>=tQuelQ){ etiquetteME(c,'chiffre des',215,565,54,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1}); etiquetteME(c,`centaines${NBSP}?`,215,650,54,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1}); }
         tab.maj(); return; }
-      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-60,40,560,640,28); c.fill();
-      const X=mcduNA(c,T,220,240,132,['5','8','1','7'],{lueurs:{u:lu(T,tU1,tD1),d:lu(T,tD1,tC1),c:T>=tC1?.9:0}});
-      if(T>=tDroite1){ const u=entreE(T,tDroite1,tC1); c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=7; const xa=X.u+40, xb=xa-(X.u-X.c+80)*u;
-        c.beginPath(); c.moveTo(xa,400); c.lineTo(xb,400); c.stroke(); c.beginPath(); c.moveTo(xb-14,400); c.lineTo(xb+6,386); c.lineTo(xb+6,414); c.closePath(); c.fill(); }
-      [['unités',tU1,'u',CRAIE.r0],['dizaines',tD1,'d',CRAIE.r1],['centaines',tC1,'c',CRAIE.r2]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],447+i*55,48*zoom(T,t,.4),col); });
+      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(-74,28,586,664,28); c.fill();
+      const X=mcduGrandNa02P(c,-50,50,135,['5','8','1','7'],{u:lu(T,tU1,tD1),d:lu(T,tD1,tC1),c:T>=tC1?.9:0});
+      if(T>=tDroite1){ const u=entreE(T,tDroite1,tC1); c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=7; const xa=X.u+45, xb=xa-(X.u-X.c+90)*u;
+        c.beginPath(); c.moveTo(xa,378); c.lineTo(xb,378); c.stroke(); c.beginPath(); c.moveTo(xb-16,378); c.lineTo(xb+6,362); c.lineTo(xb+6,394); c.closePath(); c.fill(); }
+      [['unités',tU1,390,CRAIE.r0],['dizaines',tD1,X.d,CRAIE.r1],['centaines',tC1,X.c,CRAIE.r2]].forEach(([s,t,x,col],i)=>{ if(T>=t) ecrire(c,s,x,430+i*60,56*zoom(T,t,.4),col); });
       if(T>=tHuit1){ bandeauE(c,220,640,500,84,1); ecrire(c,`centaines${NBSP}: 8`,220,642,60*zoom(T,tHuit1,.4),CRAIE.ok); }
       tab.maj(); return; }
 
@@ -157,13 +166,13 @@ FILMS['milliers']=function(outils){
     if(T>=st){ /* 02 : 3 caisses, 4 boîtes, 2 sachets, 5 rivets ; M C D U 3 4 2 5 ; 3 425 */
       etabliNa02P(c);
       const X={m:170,c:420,d:650,u:870};
-      if(T>=tTrois2){ const z=zoom(T,tTrois2,.4), l=lu(T,tTrois2,tQuatre2); caisseNa02P(c,X.m-62,270,120,{z,lueur:l}); caisseNa02P(c,X.m+62,270,120,{z,lueur:l}); caisseNa02P(c,X.m,180,120,{z,lueur:l}); }
-      if(T>=tQuatre2){ const z=zoom(T,tQuatre2,.4), l=lu(T,tQuatre2,tDeux2); [[-56,270],[56,270],[-56,165],[56,165]].forEach(([dx,y])=>boiteNa02P(c,X.c+dx,y,102,{z,lueur:l})); }
-      if(T>=tDeux2){ const z=zoom(T,tDeux2,.4), l=lu(T,tDeux2,tCinq2); sachetNa02P(c,X.d-56,270,96,{z,lueur:l}); sachetNa02P(c,X.d+56,270,96,{z,lueur:l}); }
-      if(T>=tCinq2){ const l=lu(T,tCinq2,tTrois2b); [[-62,115],[62,115],[0,165],[-62,215],[62,215]].forEach(([dx,y])=>rivetNa02P(c,X.u+dx,y,30,{lueur:l})); }
-      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(80,318,860,370,26); c.fill();
-      mcduNA(c,T,510,540,200,['3','4','2','5'],{tCh:[tTrois2,tQuatre2,tDeux2,tCinq2],lueurs:{m:lu(T,tTrois2,tQuatre2),c:lu(T,tQuatre2,tDeux2),d:lu(T,tDeux2,tCinq2),u:lu(T,tCinq2,tTrois2b)}});
-      if(T>=tTrois2b){ bandeauE(c,510,282,420,64,1); ecrire(c,'3'+NBSP+'425 rivets',510,284,52*zoom(T,tTrois2b,.4),CRAIE.ok); }
+      if(T>=tTrois2){ const z=zoom(T,tTrois2,.4), l=lu(T,tTrois2,tQuatre2); caisseNa02P(c,X.m-62,215,120,{z,lueur:l}); caisseNa02P(c,X.m+62,215,120,{z,lueur:l}); caisseNa02P(c,X.m,125,120,{z,lueur:l}); }
+      if(T>=tQuatre2){ const z=zoom(T,tQuatre2,.4), l=lu(T,tQuatre2,tDeux2); [[-56,215],[56,215],[-56,110],[56,110]].forEach(([dx,y])=>boiteNa02P(c,X.c+dx,y,102,{z,lueur:l})); }
+      if(T>=tDeux2){ const z=zoom(T,tDeux2,.4), l=lu(T,tDeux2,tCinq2); sachetNa02P(c,X.d-56,215,96,{z,lueur:l}); sachetNa02P(c,X.d+56,215,96,{z,lueur:l}); }
+      if(T>=tCinq2){ const l=lu(T,tCinq2,tTrois2b); [[-62,60],[62,60],[0,110],[-62,160],[62,160]].forEach(([dx,y])=>rivetNa02P(c,X.u+dx,y,30,{lueur:l})); }
+      c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(110,350,800,332,26); c.fill();
+      mcduNA(c,T,510,572,180,['3','4','2','5'],{tCh:[tTrois2,tQuatre2,tDeux2,tCinq2],lueurs:{m:lu(T,tTrois2,tQuatre2),c:lu(T,tQuatre2,tDeux2),d:lu(T,tDeux2,tCinq2),u:lu(T,tCinq2,tTrois2b)}});
+      if(T>=tTrois2b){ bandeauE(c,510,280,420,64,1); ecrire(c,'3'+NBSP+'425 rivets',510,282,52*zoom(T,tTrois2b,.4),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=pq){ /* 01 : une caisse = 1 000, une boîte = 100, un sachet = 10, un rivet = 1 */
