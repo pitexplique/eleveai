@@ -2104,6 +2104,68 @@ function genBrevetDeuxTriangles(): Q {
 }
 
 /* =========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». Le triangle est dessiné À
+   L'ÉCHELLE ; la phrase tient en 5 à 9 mots, sans situation, et le dessin
+   n'écrit jamais la réponse (la longueur cherchée porte « ? »).
+   Correcteur : correcteurs/pythagore.ts (corrVfPythagore, relit le canvas).
+========================================================================= */
+function vfPy(text: string, vrai: boolean, explication: string, canvas: TriangleCanvasData): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as Q;
+}
+/** ★1 : l'hypoténuse, en face de l'angle droit. Piège : le côté le plus long… à l'œil, ou un côté de l'angle droit. */
+function genVfPyHypotenuse(): Q {
+  const t = tirerTriangle();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? t.hyp : randomChoice([t.c1, t.c2]);
+  return vfPy(
+    `Vrai ou faux : l’hypoténuse est [${dit}].`,
+    vrai,
+    `Le petit carré code l’angle droit en ${t.droit}. L’hypoténuse est le côté en face de l’angle droit : [${t.hyp}].`,
+    figureRectangleNue(t),
+  );
+}
+/** ★1 : l'égalité de Pythagore en lettres. Piège : le carré d'un côté de l'angle droit seul à gauche. */
+function genVfPyEgalite(): Q {
+  const t = tirerTriangle();
+  const vrai = Math.random() < 0.5;
+  const [x, y] = shuffle([t.c1, t.c2]);
+  const dit = vrai ? `${t.hyp}² = ${x}² + ${y}²` : randomChoice([`${x}² = ${t.hyp}² + ${y}²`, `${x}² = ${y}² + ${t.hyp}²`]);
+  return vfPy(
+    `Vrai ou faux : ${dit}.`,
+    vrai,
+    `Le triangle est rectangle en ${t.droit}. Le carré de l’hypoténuse [${t.hyp}] est égal à la somme des carrés des deux autres côtés : ${t.hyp}² = ${t.c1}² + ${t.c2}².`,
+    figureRectangleNue(t),
+  );
+}
+/** ★2 : l'hypoténuse calculée. Pièges : ajouter les côtés, oublier la racine carrée. */
+function genVfPyLongueur(): Q {
+  const t = tirerTriangle();
+  const [a, b, c] = tirerTriplet("simple");
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? c : randomChoice([a + b, sq(a) + sq(b)]);
+  return vfPy(
+    `Vrai ou faux : ${t.hyp} = ${fr(dit)} cm.`,
+    vrai,
+    `${t.hyp}² = ${t.c1}² + ${t.c2}² = ${fr(a)}² + ${fr(b)}² = ${fr(sq(a))} + ${fr(sq(b))} = ${fr(sq(a) + sq(b))}, donc ${t.hyp} = √${fr(sq(a) + sq(b))} = ${fr(c)} cm. On n’ajoute pas les côtés, et on n’oublie pas la racine carrée.`,
+    figureALEchelle({ labels: t.labels, AB: a, CA: b, BC: c, angleDroitEnA: true, sideLabels: { AB: `${fr(a)} cm`, CA: `${fr(b)} cm`, BC: "?" } }),
+  );
+}
+/** ★2 : la réciproque, trois longueurs écrites, pas de codage. Piège : un triangle « presque » rectangle. */
+function genVfPyReciproque(): Q {
+  const t = tirerTriangle();
+  const rect = Math.random() < 0.5;
+  const [a, b, c] = longueursReciproque(rect, "simple");
+  return vfPy(
+    `Vrai ou faux : le triangle ${t.nom} est rectangle.`,
+    egal(sq(c), sq(a) + sq(b)),
+    `On compare le carré du plus grand côté à la somme des carrés des deux autres : ${redactionReciproque(t, a, b, c)}`,
+    figureALEchelle({ labels: t.labels, AB: a, CA: b, BC: c, sideLabels: { AB: `${fr(a)} cm`, CA: `${fr(b)} cm`, BC: `${fr(c)} cm` } }),
+  );
+}
+
+/* =========================================================================
    LA BANQUE
 ========================================================================= */
 
@@ -2119,6 +2181,10 @@ function gabarit(
 }
 
 export const pythagore3eBank: TutorBankItemV4[] = [
+  gabarit("pythagore_theoreme_reconnaitre_tpl_vf_hypotenuse", "pythagore_reconnaitre", 1, "L’hypoténuse est en face de l’angle droit.", ["pythagore_theoreme", "vrai_faux", "canvas", "template"], genVfPyHypotenuse),
+  gabarit("pythagore_theoreme_reconnaitre_tpl_vf_egalite", "pythagore_reconnaitre", 1, "Seule l’hypoténuse est au carré à gauche.", ["pythagore_theoreme", "vrai_faux", "canvas", "template"], genVfPyEgalite),
+  gabarit("pythagore_theoreme_calculer_hypotenuse_tpl_vf_longueur", "pythagore_calculer_hypotenuse", 2, "Carrés, somme, puis racine carrée.", ["pythagore_theoreme", "vrai_faux", "canvas", "template"], genVfPyLongueur),
+  gabarit("pythagore_theoreme_reciproque_tpl_vf_rectangle", "pythagore_reciproque", 2, "Compare le carré du plus grand côté à la somme des deux autres carrés.", ["pythagore_theoreme", "vrai_faux", "canvas", "template"], genVfPyReciproque),
   // =========================
   // RECONNAÎTRE
   // =========================
