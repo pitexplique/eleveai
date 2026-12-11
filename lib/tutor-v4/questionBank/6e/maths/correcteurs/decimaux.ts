@@ -497,7 +497,46 @@ function corrigerFois01(q: TutorGeneratedQuestionV4): string[] {
   return [...p, ...verifierUnite(q, rep)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le dessin (cases
+// coloriées, points de la droite) et la phrase, et on décide nous-mêmes.
+function corrVfDecimal(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  if (!cv) return ["il faut un dessin"];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const eg = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "fraction" && cv.grid) {
+    const total = cv.grid.rows * cv.grid.cols, k = cv.grid.shaded;
+    if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    if ((m = t.match(/(\d+) (dixièmes|centièmes)/))) vrai = eg(Number(m[1]) / (m[2] === "dixièmes" ? 10 : 100), k / total);
+    else if ((m = t.match(/(?:vaut|colorié) (\d+(?:,\d+)?)/))) vrai = eg(lireNombre(m[1]) ?? NaN, k / total);
+  } else if (cv.kind === "number_line") {
+    const pts = cv.points ?? [];
+    if ((m = t.match(/point A vaut (\d+(?:,\d+)?)|A est placé à (\d+(?:,\d+)?)/))) {
+      const A = pts.find((x: any) => x.label === "A");
+      if (!A) return [...p, "pas de point A"];
+      vrai = eg(lireNombre(m[1] ?? m[2]) ?? NaN, A.value);
+    } else {
+      const ns = nombres(t);
+      if (ns.length !== 2) return [...p, `deux nombres attendus : ${t}`];
+      for (const n of ns) if (!pts.some((x: any) => eg(x.value, n) && lireNombre(String(x.label)) === n)) p.push(`${n} n'est pas placé sur la droite`);
+      if (/>|plus grand/.test(t)) vrai = ns[0] > ns[1];
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const BASE: CorrecteursMaths = {
+  decimal_lire_ecrire_tpl_vf_dessin: corrVfDecimal,
+  decimal_rang_tpl_vf_dessin: corrVfDecimal,
+  decimal_comparer_tpl_vf_dessin: corrVfDecimal,
+  decimal_encadrer_tpl_vf_dessin: corrVfDecimal,
   decimal_mult01_tpl_et2: corrigerFois01,
   decimal_mult01_tpl_1: corrigerFois01,
   decimal_mult01_tpl_ouverte: corrigerFois01,

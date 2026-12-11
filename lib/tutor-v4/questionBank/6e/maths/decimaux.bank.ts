@@ -1698,7 +1698,115 @@ function genFois01(etoile: 2 | 3 | 4): TutorGeneratedQuestionV4 {
   return courte(text, r, explFois01(n, F), uF);
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie et fractions 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase courte, la
+// réponse se lit sur le dessin (bande de 10, grille de 100, droite graduée).
+// Correcteurs : correcteurs/decimaux.ts (corrVfDecimal).
+// =====================================================================
+const r = (x: number) => Math.round(x * 1000) / 1000;
+function vfDec(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explDecimal(explication),
+    canvas: canvas as any,
+  };
+}
+/** Une bande de 10 (dixièmes) ou une grille de 100 (centièmes), sans rien d'écrit. */
+function dessinCases(cases: 10 | 100, colorie: number) {
+  return {
+    kind: "fraction" as const,
+    model: "grid" as const,
+    grid: cases === 10 ? { rows: 1, cols: 10, shaded: colorie } : { rows: 10, cols: 10, shaded: colorie },
+    display: { showFraction: false, showLabel: false },
+  };
+}
+/** ★1 : la partie coloriée vaut-elle 0,3 ? Pièges : 3 au lieu de 0,3, la partie blanche, dixièmes/centièmes. */
+function genVfDecColorie(): TutorGeneratedQuestionV4 {
+  const cases = Math.random() < 0.6 ? 10 : 100;
+  const k = cases === 10 ? entierAleatoire(1, 9) : entierAleatoire(11, 89);
+  const juste = r(k / cases);
+  const vrai = Math.random() < 0.5;
+  const faux = [r((cases - k) / cases), cases === 10 ? r(k / 100) : r(k / 1000), k].filter((x) => x !== juste);
+  const dit = vrai ? juste : faux[entierAleatoire(0, faux.length - 1)];
+  return vfDec(
+    choix([`Vrai ou faux : la partie coloriée vaut ${virg(dit)}.`, `Vrai ou faux : on a colorié ${virg(dit)} de la ${cases === 10 ? "bande" : "grille"}.`]),
+    vrai,
+    `La ${cases === 10 ? "bande" : "grille"} a ${cases} cases : une case vaut ${virg(1 / cases)}. ${k} cases coloriées : ${k} ${cases === 10 ? "dixièmes" : "centièmes"} = ${virg(juste)}.`,
+    dessinCases(cases, k),
+  );
+}
+/** ★1 : « 3 dixièmes », « 45 centièmes » sur le dessin. */
+function genVfDecRang(): TutorGeneratedQuestionV4 {
+  const cases = Math.random() < 0.6 ? 10 : 100;
+  const k = cases === 10 ? entierAleatoire(1, 9) : entierAleatoire(11, 89);
+  const vrai = Math.random() < 0.5;
+  const unite = cases === 10 ? "dixièmes" : "centièmes";
+  // Pièges : l'autre unité, ou la partie blanche (sauf si elle est aussi grande que la coloriée).
+  const autreUnite = cases === 10 ? "centièmes" : "dixièmes";
+  const [n, u] = vrai ? [k, unite] : Math.random() < 0.5 || cases - k === k ? [k, autreUnite] : [cases - k, unite];
+  return vfDec(
+    choix([`Vrai ou faux : on a colorié ${n} ${u}.`, `Vrai ou faux : la partie coloriée fait ${n} ${u}.`]),
+    vrai,
+    `La ${cases === 10 ? "bande" : "grille"} a ${cases} cases : une case est un ${unite.slice(0, -1)}. On a colorié ${k} cases : ${k} ${unite}.`,
+    dessinCases(cases, k),
+  );
+}
+/** ★1 : deux points placés sur une droite graduée en dixièmes : lequel est le plus grand ? */
+function genVfDecComparer(): TutorGeneratedQuestionV4 {
+  const e = entierAleatoire(0, 2);
+  let a = entierAleatoire(1, 9), b = entierAleatoire(1, 9);
+  while (Math.abs(b - a) < 2) b = entierAleatoire(1, 9); // étiquettes lisibles
+  const [x, y] = [r(e + a / 10), r(e + b / 10)];
+  const vrai = Math.random() < 0.5;
+  const [g, d] = vrai === x > y ? [x, y] : [y, x];
+  return vfDec(
+    choix([`Vrai ou faux : ${virg(g)} > ${virg(d)}.`, `Vrai ou faux : ${virg(g)} est plus grand que ${virg(d)}.`]),
+    g > d,
+    `Sur la droite graduée, le plus grand nombre est le plus à droite : ${virg(Math.max(x, y))} > ${virg(Math.min(x, y))}.`,
+    {
+      kind: "number_line", min: e, max: e + 1, step: 0.1, valeursEcrites: [e, e + 1],
+      points: [{ value: x, label: virg(x) }, { value: y, label: virg(y) }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 340, height: 120 },
+    },
+  );
+}
+/** ★2 : le point A de la droite graduée vaut-il 2,6 ? */
+function genVfDecDroite(): TutorGeneratedQuestionV4 {
+  const e = entierAleatoire(0, 5);
+  const k = entierAleatoire(1, 9);
+  const juste = r(e + k / 10);
+  const vrai = Math.random() < 0.5;
+  const faux = [r(e + (k + 1) / 10), r(e + (k - 1) / 10), r(e + k / 100), r(e + 1 + k / 10)].filter((x) => x !== juste && x > e - 1e-9);
+  const dit = vrai ? juste : faux[entierAleatoire(0, faux.length - 1)];
+  return vfDec(
+    choix([`Vrai ou faux : le point A vaut ${virg(dit)}.`, `Vrai ou faux : A est placé à ${virg(dit)}.`]),
+    vrai,
+    `De ${e} à ${e + 1}, il y a 10 graduations : chacune vaut 0,1. A est à ${k} graduations après ${e} : A = ${virg(juste)}.`,
+    {
+      kind: "number_line", min: e, max: e + 1, step: 0.1, valeursEcrites: [e, e + 1],
+      points: [{ value: juste, label: "A" }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 340, height: 120 },
+    },
+  );
+}
+function gabVfDec(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "decimal_nombre", microId, difficulty, theme: "neutral", hint, tags: ["decimal_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const decimauxBank: TutorBankItemV4[] = [
+  gabVfDec("decimal_lire_ecrire_tpl_vf_dessin", "decimal_lire_ecrire", 1, "Compte les cases coloriées, puis regarde combien il y en a en tout.", genVfDecColorie),
+  gabVfDec("decimal_rang_tpl_vf_dessin", "decimal_rang", 1, "10 cases : des dixièmes. 100 cases : des centièmes.", genVfDecRang),
+  gabVfDec("decimal_comparer_tpl_vf_dessin", "decimal_comparer", 1, "Sur la droite, le plus grand est le plus à droite.", genVfDecComparer),
+  gabVfDec("decimal_encadrer_tpl_vf_dessin", "decimal_encadrer", 2, "Compte les graduations : chacune vaut 0,1.", genVfDecDroite),
   // =========================
   // DECIMAL_LIRE_ECRIRE
   // =========================
