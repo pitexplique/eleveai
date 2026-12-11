@@ -566,7 +566,50 @@ const corrAxeVerite: CorrecteurMaths = (q) => {
   return vraiFaux(q, dit === k, `${k} axes`);
 };
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+/** F' est-elle l'image de F ? vrai seulement si chaque sommet rouge est le reflet d'un sommet bleu. */
+const corrVfDessinImage: CorrecteurMaths = (q) => {
+  const f = figureEtImage(q);
+  if (Array.isArray(f)) return f;
+  const juste = memeEnsemble(f.src.map((a) => reflechir(a, f.axe)), f.img);
+  return [...f.p, ...vraiFaux(q, juste, juste ? "image juste" : "image fausse")];
+};
+const corrVfDessinPoint: CorrecteurMaths = (q) => {
+  const f = figureEtImage(q);
+  if (Array.isArray(f)) return f;
+  if (f.src.length !== 1) return [...f.p, "il faut un seul point"];
+  const M = (q.canvas as any).source.label;
+  for (const m of q.text.matchAll(/\b([A-Z])'/g)) if (m[1] !== M) f.p.push(`le texte parle de ${m[1]}', le dessin de ${M}'`);
+  const juste = memePoint(f.img[0], reflechir(f.src[0], f.axe));
+  return [...f.p, ...vraiFaux(q, juste, juste ? "point juste" : "point faux")];
+};
+const corrVfDessinAxe: CorrecteurMaths = (q) => {
+  const c = lireCanvas(q);
+  if (!c || !c.axe || c.img) return ["il faut la figure bleue et (d), sans image"];
+  const estAxe = cle(c.src.map((s) => reflechir(s, c.axe))) === cle(c.src);
+  return [...c.problemes, ...vraiFaux(q, estAxe, estAxe ? "un vrai axe" : "un faux axe")];
+};
+/** Ce que dit la phrase, relu au texte (sans emprunter la table du gabarit). */
+const VF_LUES: [RegExp, boolean][] = [
+  [/même aire/, true], [/même périmètre/, true], [/mêmes angles/, true], [/retournée/, true], [/mêmes longueurs/, true],
+  [/plus grande|plus petite|aire plus grande/, false], [/sommet de plus/, false], [/même côté/, false],
+];
+const corrVfDessinPropriete: CorrecteurMaths = (q) => {
+  const f = figureEtImage(q);
+  if (Array.isArray(f)) return f;
+  if (!memeEnsemble(f.src.map((a) => reflechir(a, f.axe)), f.img)) f.p.push("F' dessinée n'est pas l'image de F");
+  const l = VF_LUES.find(([re]) => re.test(q.text));
+  if (!l) return [...f.p, `phrase non lue : ${q.text}`];
+  return [...f.p, ...vraiFaux(q, l[1], q.text)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = {
+  "6e_sym_reconnaitre_tpl_vf_dessin": corrVfDessinImage,
+  "6e_sym_reconnaitre_tpl_vf_dessin_2": corrVfDessinImage,
+  "6e_sym_point_tpl_vf_dessin": corrVfDessinPoint,
+  "6e_sym_point_tpl_vf_dessin_2": corrVfDessinPoint,
+  "6e_sym_axe_tpl_vf_dessin": corrVfDessinAxe,
+  "6e_sym_propriete_tpl_vf_dessin": corrVfDessinPropriete,
   "6e_sym_reconnaitre_tpl_glissement": corrRecGlissement,
   "6e_sym_reconnaitre_tpl_cote_image": corrRecCote,
   "6e_sym_reconnaitre_tpl_vrai_faux": corrRecVraiFaux,

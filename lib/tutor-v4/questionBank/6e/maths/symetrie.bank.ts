@@ -1636,6 +1636,89 @@ function genAxeVerite(): QS {
   );
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « j'aime le style mais il y a trop de
+// phrases ; il manque des questions courtes, style vrai ou faux, avec dessin ».
+// Une phrase de 5 à 9 mots, et la réponse se LIT sur le quadrillage.
+// Correcteurs : correcteurs/symetrie.ts (corrVfDessin…).
+const vfdS = (text: string, vrai: boolean, ex: Expl, canvas: TransformationCanvasData) =>
+  qcS(text, vrai ? "vrai" : "faux", [vrai ? "faux" : "vrai"], ex, canvas);
+
+function genVfDessinImage(etoile: 1 | 2): QS {
+  for (;;) {
+    const { src, axe, n, m } = tirerFigure(etoile === 1 ? ["vertical"] : ["vertical", "horizontal"]);
+    const vrai = pick([true, false]);
+    const defaut: Defaut = vrai ? "aucun" : pick(etoile === 1 ? (["glisse", "distance"] as Defaut[]) : (["glisse", "distance", "sommet"] as Defaut[]));
+    const img = imageDessinee(src, axe, defaut, n, m);
+    if (!img) continue;
+    return vfdS(
+      pick([
+        "Vrai ou faux : F' est le symétrique de F.",
+        "Vrai ou faux : le rouge est l’image du bleu.",
+        "Vrai ou faux : F et F' sont symétriques par (d).",
+        "Vrai ou faux : F' est le reflet de F.",
+      ]),
+      vrai,
+      [DEF_IMAGE, "on vérifie chaque sommet : de l’autre côté, en face, à la même distance.", POURQUOI_DEFAUT[defaut], vrai ? "Vrai." : "Faux."],
+      cvS(src, n, m, axeCanvas(axe, n), img),
+    );
+  }
+}
+function genVfDessinPoint(etoile: 1 | 2): QS {
+  const vrai = pick([true, false]);
+  const cas: CasPoint = vrai ? "juste" : pick(["distance", "decale", "memeCote"] as CasPoint[]);
+  const { pt, img, axe, n, m } = tirerPointImage(etoile === 1 ? ["vertical"] : ["vertical", "horizontal"], cas);
+  const M = LETTRE();
+  return vfdS(
+    pick([
+      `Vrai ou faux : ${M}' est le symétrique de ${M}.`,
+      `Vrai ou faux : ${M}' est l’image de ${M} par (d).`,
+      `Vrai ou faux : ${M} et ${M}' sont symétriques.`,
+    ]),
+    vrai,
+    [DEF_IMAGE, "on compte les carreaux de chaque point jusqu’à (d), et on regarde s’ils sont en face.", POURQUOI_POINT(M)[cas], vrai ? "Vrai." : "Faux."],
+    cvS([pt], n, m, axeCanvas(axe, n), [img], [M, `${M}'`]),
+  );
+}
+function genVfDessinAxe(): QS {
+  const { n, m, pts, vrais, faux } = placerAxe();
+  const vrai = vrais.length > 0 && pick([true, false]);
+  return vfdS(
+    pick([
+      "Vrai ou faux : (d) est un axe de symétrie.",
+      "Vrai ou faux : (d) coupe la figure en deux moitiés pareilles.",
+      "Vrai ou faux : plier le long de (d) superpose les deux moitiés.",
+    ]),
+    vrai,
+    [DEF_AXE, "on prend chaque sommet et on cherche, en face de (d), un sommet à la même distance.", vrai ? "Chaque sommet a son correspondant de l’autre côté de (d)." : "Un sommet au moins n’a pas de correspondant en face.", vrai ? "Vrai." : "Faux."],
+    transformationCanvas({ transformation: "symetrie_axiale", grid: { rows: m, cols: n }, source: { label: "F", points: pts }, axis: vrai ? pick(vrais) : pick(faux), display: { showTransformationInfo: false } }),
+  );
+}
+/** Des phrases sur F et son image F' : la symétrie conserve tout, sauf le sens. */
+export const VF_PROPRIETES: { t: string; vrai: boolean }[] = [
+  { t: "F et F' ont la même aire.", vrai: true },
+  { t: "F et F' ont le même périmètre.", vrai: true },
+  { t: "F et F' ont les mêmes angles.", vrai: true },
+  { t: "F' est retournée par rapport à F.", vrai: true },
+  { t: "F' a les mêmes longueurs que F.", vrai: true },
+  { t: "F' est plus grande que F.", vrai: false },
+  { t: "F' est plus petite que F.", vrai: false },
+  { t: "F' a un sommet de plus que F.", vrai: false },
+  { t: "F et F' sont du même côté de (d).", vrai: false },
+  { t: "F' a une aire plus grande que F.", vrai: false },
+];
+function genVfDessinPropriete(): QS {
+  const { src, axe, n, m } = tirerFigure(["vertical", "horizontal"]);
+  const vrai = pick([true, false]);
+  const ph = pick(VF_PROPRIETES.filter((x) => x.vrai === vrai));
+  return vfdS(
+    `Vrai ou faux : ${ph.t}`,
+    vrai,
+    [DEF_CONSERVE, "on compare F et son image F' : même forme, mêmes mesures, de l’autre côté de (d), retournée.", vrai ? "La phrase dit ce que la symétrie conserve." : "La symétrie ne change ni la taille ni le nombre de sommets, et l’image est de l’autre côté.", vrai ? "Vrai." : "Faux."],
+    cvS(src, n, m, axeCanvas(axe, n), src.map((p) => refl(p, axe))),
+  );
+}
+
 function gabS(id: string, microId: string, difficulty: number, hint: string, tags: string[], generate: () => QS): TutorBankItemV4 {
   return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "sym_axiale", microId, difficulty, theme: "neutral", hint, tags: ["sym_axiale", ...tags, "template"], generate } as TutorBankItemV4;
 }
@@ -2894,6 +2977,8 @@ export const symetrieBank: TutorBankItemV4[] = [
   gabS("6e_sym_reconnaitre_tpl_compter_bons", "sym_reconnaitre", 2, "Un sommet à la fois : compte les carreaux jusqu’à (d).", ["reconnaitre", "canvas"], genRecCompterBons),
   gabS("6e_sym_reconnaitre_tpl_vrai_faux_2", "sym_reconnaitre", 2, "L’axe est perpendiculaire au segment entre un point et son image.", ["reconnaitre"], () => genRecVraiFaux(2)),
   gabS("6e_sym_reconnaitre_tpl_axe_cache", "sym_reconnaitre", 2, "L’axe est perpendiculaire aux pointillés.", ["reconnaitre", "canvas"], genRecAxeCache),
+  gabS("6e_sym_reconnaitre_tpl_vf_dessin", "sym_reconnaitre", 1, "Vérifie chaque sommet : en face, à la même distance.", ["reconnaitre", "canvas", "vrai_faux"], () => genVfDessinImage(1)),
+  gabS("6e_sym_reconnaitre_tpl_vf_dessin_2", "sym_reconnaitre", 2, "Vérifie chaque sommet : en face, à la même distance.", ["reconnaitre", "canvas", "vrai_faux"], () => genVfDessinImage(2)),
 
   gabS("6e_sym_point_tpl_cote", "sym_point", 2, "Compte les carreaux, puis passe de l’autre côté de (d).", ["point", "canvas"], genPointCote),
   gabS("6e_sym_point_tpl_sans_figure", "sym_point", 2, "Même nombre de carreaux, de l’autre côté.", ["point"], genPointSansFigure),
@@ -2901,6 +2986,8 @@ export const symetrieBank: TutorBankItemV4[] = [
   gabS("6e_sym_point_tpl_centimetres_2", "sym_point", 2, "Même distance de chaque côté de l’axe.", ["point"], genPointCm),
   gabS("6e_sym_point_tpl_confondu", "sym_point", 2, "Regarde si le point est sur (d).", ["point", "canvas"], genPointConfondu),
   gabS("6e_sym_point_tpl_verif", "sym_point", 2, "De l’autre côté de (d), en face, à la même distance.", ["point", "canvas"], () => genPointVerif("deux")),
+  gabS("6e_sym_point_tpl_vf_dessin", "sym_point", 1, "Compte les carreaux jusqu’à (d), de chaque côté.", ["point", "canvas", "vrai_faux"], () => genVfDessinPoint(1)),
+  gabS("6e_sym_point_tpl_vf_dessin_2", "sym_point", 2, "Compte les carreaux jusqu’à (d), de chaque côté.", ["point", "canvas", "vrai_faux"], () => genVfDessinPoint(2)),
 
   gabS("6e_sym_propriete_tpl_change", "sym_propriete", 2, "L’image se superpose à la figure.", ["proprietes"], genPropChange),
   gabS("6e_sym_propriete_tpl_mesure_image", "sym_propriete", 2, "La symétrie ne change pas les mesures.", ["proprietes"], genPropMesure),
@@ -2908,6 +2995,7 @@ export const symetrieBank: TutorBankItemV4[] = [
   gabS("6e_sym_propriete_tpl_verifier", "sym_propriete", 2, "L’image a les mêmes mesures que la figure.", ["proprietes"], genPropVerifier),
   gabS("6e_sym_propriete_tpl_correspondant", "sym_propriete", 2, "Suis les lettres : A devient A'.", ["proprietes"], genPropCorrespondant),
   gabS("6e_sym_propriete_tpl_retour", "sym_propriete", 2, "Mêmes mesures, dans les deux sens.", ["proprietes"], genPropRetour),
+  gabS("6e_sym_propriete_tpl_vf_dessin", "sym_propriete", 1, "La symétrie ne change ni la forme ni les mesures.", ["proprietes", "canvas", "vrai_faux"], genVfDessinPropriete),
 
   gabS("6e_sym_axe_tpl_lettre", "sym_axe", 1, "Imagine la lettre en majuscule et plie-la.", ["axe"], genAxeLettre),
   gabS("6e_sym_axe_tpl_figure_nommee", "sym_axe", 1, "Imagine les pliages possibles.", ["axe"], genAxeFigureNommee),
@@ -2919,4 +3007,5 @@ export const symetrieBank: TutorBankItemV4[] = [
   gabS("6e_sym_axe_tpl_diagonale", "sym_axe", 2, "Imagine le pli le long de la diagonale.", ["axe"], genAxeDiagonale),
   gabS("6e_sym_axe_tpl_comparer", "sym_axe", 2, "Compte les axes de chaque figure.", ["axe"], genAxeComparer),
   gabS("6e_sym_axe_tpl_verite", "sym_axe", 2, "Compte les pliages possibles.", ["axe"], genAxeVerite),
+  gabS("6e_sym_axe_tpl_vf_dessin", "sym_axe", 1, "Imagine le pli le long de (d).", ["axe", "canvas", "vrai_faux"], genVfDessinAxe),
 ]
