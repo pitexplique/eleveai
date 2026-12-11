@@ -35,6 +35,7 @@
 //     convertisseur ne fabrique des propositions que pour des NOMBRES : « 3/4 »
 //     ne se convertit pas. Les réponses entières restent en `short`.
 
+import * as V from "./vrai-faux-ce1";
 import type { FractionCanvasData, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -1593,3 +1594,38 @@ export const fractionBank: TutorBankItemV4[] = [
   },
   ...GABARITS,
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// Des fruits entourés, une barre coloriée ; la fraction n'est écrite qu'en mots
+// (« un tiers »), jamais sur le dessin. Pièges : une moitié à un fruit près,
+// tiers et quart confondus, des parts inégales.
+// Correcteurs : correcteurs/fraction.ts (recomptent fruits et parts).
+// ═══════════════════════════════════════════════════════════════════════════
+const NOM_UNITAIRE: Record<number, string> = { 2: "un demi", 3: "un tiers", 4: "un quart" };
+/** ★1 la moitié d'une collection est-elle entourée ? */
+function vfMoitieEntouree() {
+  const o = V.uneChose(), m = V.ri(2, 6), n = 2 * m;
+  const k = V.pile() ? m : V.piege(m, [m + 1, m - 1]);
+  return V.vf(`Vrai ou faux : la moitié des ${o.pl} est entourée.`, k === m, `${n} ${o.pl} : la moitié, c'est ${m}. Ici, ${k} sont entourées.`,
+    V.collections([{ quoi: o.quoi, n: n - k }, { quoi: o.quoi, n: k, marque: true }]));
+}
+/** ★1 un demi, un tiers, un quart colorié. Piège : tiers et quart confondus. */
+function vfColorie() {
+  const d = V.rc([2, 3, 4]), dit = V.pile() ? d : V.rc([2, 3, 4].filter((x) => x !== d));
+  return V.vf(`Vrai ou faux : ${NOM_UNITAIRE[dit]} est colorié.`, dit === d, `La barre a ${d} parts égales, une est coloriée : ${NOM_UNITAIRE[d]}.`,
+    fractionCanvas({ model: V.pile() ? "bar" : "circle", fraction: { numerator: 1, denominator: d }, display: { showFraction: false, showLabel: false, showParts: true } }));
+}
+/** ★1 parts égales ou non ? Piège : le bon nombre de parts, mais inégales. */
+function vfEgales() {
+  const d = V.rc([2, 3, 4]), egales = V.pile();
+  return V.vf(`Vrai ou faux : les ${d} parts sont égales.`, egales, egales ? `Les ${d} parts ont la même taille.` : `Les parts n'ont pas la même taille : ce ne sont pas des parts égales.`,
+    fractionCanvas({ model: "bar", fraction: { numerator: 1, denominator: d }, display: { showFraction: false, showLabel: false, showParts: true, unequalParts: !egales } }));
+}
+fractionBank.push(
+  V.gabVf("fraction", "ce1_fraction_demi", "ce1_fraction_demi_tpl_vf_moitie", 1, "La moitié : autant d'entourés que de non entourés.", vfMoitieEntouree),
+  V.gabVf("fraction", "ce1_fraction_unitaires", "ce1_fraction_unitaires_tpl_vf_colorie", 1, "Compte les parts : 2, un demi ; 3, un tiers ; 4, un quart.", vfColorie),
+  V.gabVf("fraction", "ce1_fraction_partage", "ce1_fraction_partage_tpl_vf_egales", 1, "Des parts égales ont toutes la même taille.", vfEgales),
+);

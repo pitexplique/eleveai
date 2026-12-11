@@ -84,3 +84,9 @@ export function gabVf(notionId: string, microId: string, id: string, difficulty:
 
 /** « de pommes », « d'oranges », « d'ours ». */
 export const de = (mot: string) => (/^[aeiouyéèh]/i.test(mot) ? `d'${mot}` : `de ${mot}`);
+
+export function shuffleVf<T>(t: readonly T[]): T[] {
+  const a = [...t];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}

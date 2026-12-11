@@ -5,6 +5,7 @@
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import { CORRECTEURS as trierClasser } from "./trier-classer";
 import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
+import { CORRECTEURS as fraction } from "./fraction";
 import { CORRECTEURS as longueur } from "./longueur";
 import { CORRECTEURS as masse } from "./masse";
 import { CORRECTEURS as duree } from "./duree";
@@ -19,6 +20,7 @@ import { CORRECTEURS as additionSoustraction } from "./addition-soustraction";
 export const CORRECTEURS_CE1: CorrecteursMaths = {
   ...trierClasser,
   ...nombresEntiers,
+  ...fraction,
   ...longueur,
   ...masse,
   ...duree,
