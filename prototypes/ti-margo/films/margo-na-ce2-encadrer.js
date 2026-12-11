@@ -11,7 +11,7 @@ function montreNa05(c,x,y,w,txt,{z=1,tz=1}={}){ if(z<=0) return; const k=Math.mi
   c.fillStyle='#e8590c'; c.fillRect(-w*.22,-w*.75,w*.44,w*1.5);
   c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-w/2,-w*.38,w,w*.76,w*.16); c.fill();
   c.fillStyle='#000'; c.beginPath(); c.roundRect(-w*.42,-w*.28,w*.84,w*.56,w*.1); c.fill();
-  if(txt&&tz>0){ ecrire(c,txt,-w*.06,-w*.02,w*.2*tz,'#8ce99a'); ecrire(c,'m',w*.31,w*.0,w*.13,'#ced4da'); }
+  if(txt&&tz>0){ ecrire(c,txt,-w*.09,-w*.02,w*.19*tz,'#8ce99a'); ecrire(c,'m',w*.31,w*.0,w*.13,'#ced4da'); }
   c.restore(); }
 /* TI MARGO qui court (dessin 2D, de profil vers la droite) : (x, yBas), s (≈ 210 px de haut à s = 1) ; court = jambes et bras qui bougent */
 function tiMargoCourtNa05(c,x,yBas,s,T,court=1){ c.save(); c.translate(x,yBas); c.scale(s,s); const a=court*Math.sin(T*12)*.7;
@@ -58,7 +58,7 @@ FILMS['encadrer']=function(outils){
   /* le pot de plante de la classe, coupé au bord droit derrière la carte : retiré */
   try{ scene3d.children.forEach(o=>{ if(Math.abs(o.position.x-3.1)<.05&&Math.abs(o.position.z+2.2)<.05) o.visible=false; }); }catch(e){}
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:46px!important;min-height:84px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:46px!important;min-height:84px;} #carte .q{margin-bottom:36px!important;}'; document.head.append(css);
   const N=s=>s.replace(' ',NBSP);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJe0=m0('Je'), tCourir0=m0('courir'), tMontre0=m0('montre'), tDeux0=m0('deux');
@@ -102,7 +102,9 @@ FILMS['encadrer']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse C${NBSP}!`);
-  const rep=[rd('Plus que'),phraseE(N('2 000,'),[tDeux]),rd.saute(2)&&rd('moins que'),phraseE(N('3 000.'),[tTrois]),rd.saute(2)&&rd('Le choix A,'),rd('ce sont des centaines.')];
+  /* deux morceaux sur UNE ligne de la carte (pas de nombre seul sur sa ligne) */
+  const lie05=(a,b)=>[a[0],b[1],a[2]+' '+b[2],a[3].concat(b[3])];
+  const rep=[lie05(rd('Plus que'),phraseE(N('2 000,'),[tDeux])),lie05(rd.saute(2)&&rd('moins que'),phraseE(N('3 000.'),[tTrois])),rd.saute(2)&&rd('Le choix A,'),rd('ce sont des centaines.')];
 
   poserMiniature(outils,q-.3,'Entre quels<br>milliers&nbsp;?',ardoiseMini([['2 730 m','#ffd43b'],['entre … ?']]));
   return { clips,FIN,titre:'Ma course',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
