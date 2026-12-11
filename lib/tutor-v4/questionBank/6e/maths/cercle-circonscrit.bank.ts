@@ -1228,7 +1228,79 @@ function genK5Rayon(): G {
   ]), figCC({ a, b, c, o }, { centre: true, dist: [r, r, autre], rayons: { [a]: `${r} cm`, [b]: `${r} cm`, [c]: `${autre} cm` } }));
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 6 à 9 mots, la réponse se LIT sur le dessin
+// (médiatrices codées, rayons écrits). La notion commence à ★2 : les vrai/faux
+// sont à ★2. Pièges : un point sur UNE seule médiatrice, le milieu d'un côté
+// pris pour le centre, trois rayons presque égaux.
+// Correcteurs : correcteurs/cercle-circonscrit.ts (corrVfCc…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfCc(text: string, vrai: boolean, explication: string, canvas: ConstructionCanvasData): G {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★2 : O sur deux médiatrices (ou une seule), OA écrit : OC vaut-il pareil ? */
+function genVfCcRayon(): G {
+  const t = tri();
+  const r = randomInt(3, 5);
+  const vrai = Math.random() < 0.5;
+  const uneSeule = !vrai && Math.random() < 0.5;
+  const dc = uneSeule ? Math.round(r * 14) / 10 : r;
+  const dit = vrai || uneSeule ? r : pick([r + 1, r - 1, 2 * r]);
+  const canvas = figCC(t, { centre: true, meds: uneSeule ? ["ab"] : ["ab", "bc"], dist: [r, r, dc], rayons: { [t.a]: `${r} cm`, [t.c]: true } });
+  return vfCc(
+    `Vrai ou faux : ${t.o}${t.c} = ${dit} cm.`,
+    vrai,
+    uneSeule ? `${t.o} est sur la médiatrice de [${t.a}${t.b}] seulement : il est à égale distance de ${t.a} et ${t.b}, pas forcément de ${t.c}.` : `${t.o} est sur deux médiatrices : c’est le centre du cercle circonscrit, à égale distance des trois sommets. ${t.o}${t.c} = ${t.o}${t.a} = ${r} cm.`,
+    canvas,
+  );
+}
+/** ★2 : trois rayons écrits : O est-il le centre ? */
+function genVfCcTroisRayons(): G {
+  const t = tri();
+  const r = randomInt(3, 5);
+  const vrai = Math.random() < 0.5;
+  const ds: [number, number, number] = vrai ? [r, r, r] : (shuffle([r, r, r + pick([1, 2])]) as [number, number, number]);
+  const canvas = figCC(t, { centre: true, dist: ds, rayons: { [t.a]: `${ds[0]} cm`, [t.b]: `${ds[1]} cm`, [t.c]: `${ds[2]} cm` } });
+  return vfCc(
+    `Vrai ou faux : ${t.o} est le centre du cercle circonscrit.`,
+    vrai,
+    vrai ? `${t.o} est à ${r} cm des trois sommets : c’est le centre du cercle circonscrit.` : `${t.o} n’est pas à la même distance des trois sommets (${ds.join(" cm, ")} cm) : ce n’est pas le centre.`,
+    canvas,
+  );
+}
+/** ★2 : deux médiatrices tracées : le point marqué est-il leur croisement ? */
+function genVfCcConstruire(): G {
+  const t = tri();
+  const X = lettres(8).find((l) => ![t.a, t.b, t.c, t.o].includes(l))!;
+  const cas = pick(["croisement", "croisement", "une", "milieu"] as const);
+  const canvas = figCC(t, { meds: ["ab", "bc"] });
+  const P = Object.fromEntries(canvas.points.map((p) => [p.id, p]));
+  // Le croisement des médiatrices : le centre O (0 ; 0) de figCC.
+  let x = 0, y = 0;
+  if (cas === "une") {
+    // Sur la médiatrice de [ab] (qui passe par le centre), à 1,5 du centre.
+    const m = P._mab, n = P._nab;
+    const l = Math.hypot(n.x - m.x, n.y - m.y);
+    const k = pick([-1.5, 1.5]);
+    [x, y] = [((n.x - m.x) / l) * k, ((n.y - m.y) / l) * k];
+  } else if (cas === "milieu") [x, y] = [P._mab.x, P._mab.y]; // [ab] : sa corde est loin du centre (angle au centre ≤ 140°)
+  canvas.points.push({ id: X, x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000, couleur: "#dc2626" });
+  return vfCc(
+    `Vrai ou faux : ${X} est le centre du cercle circonscrit.`,
+    cas === "croisement",
+    cas === "croisement" ? `${X} est au croisement des deux médiatrices : c’est le centre du cercle circonscrit.` : cas === "une" ? `${X} est sur une seule médiatrice : il n’est pas à égale distance des trois sommets.` : `${X} est le milieu d’un côté, pas le croisement des médiatrices.`,
+    canvas,
+  );
+}
+
 export const cercleCirconscritBank: TutorBankItemV4[] = [
+  gab("circonscrit_concourantes_tpl_vf_rayon", "circonscrit_concourantes", 2, "Sur deux médiatrices : à égale distance des trois sommets.", ["cercle_circonscrit", "vrai_faux", "canvas", "template"], genVfCcRayon),
+  gab("circonscrit_concourantes_tpl_vf_trois_rayons", "circonscrit_concourantes", 2, "Le centre est à la même distance des trois sommets.", ["cercle_circonscrit", "vrai_faux", "canvas", "template"], genVfCcTroisRayons),
+  gab("circonscrit_construire_tpl_vf_croisement", "circonscrit_construire", 2, "Le centre est au croisement des médiatrices.", ["cercle_circonscrit", "vrai_faux", "canvas", "template"], genVfCcConstruire),
   // =========================
   // CIRCONSCRIT_CONCOURANTES — le résultat, et sa preuve
   // =========================

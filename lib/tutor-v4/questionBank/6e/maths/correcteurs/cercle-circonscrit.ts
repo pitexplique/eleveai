@@ -968,7 +968,91 @@ const K5_CERCLES = parRegles([
   [/^Le cercle de centre ([A-Z]) passant par ([A-Z]) passe aussi par ([A-Z])\. \1 est-il sur la médiatrice de \[\2\3\] \?$/, oui],
 ]);
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On relit la figure `construction` (sommets, médiatrices tracées, rayons
+// écrits), on vérifie que le dessin dit vrai, puis on juge la phrase nous-mêmes.
+function vfCcBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  return p;
+}
+const vfCcJuge = (q: Q, estVrai: boolean, pourquoi: string) => (q.expected[0] === (estVrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${estVrai ? "vraie" : "fausse"} (${pourquoi})`]);
+function lireCc(q: Q) {
+  const c = q.canvas as any;
+  if (c?.kind !== "construction") return null;
+  const P: Record<string, PtC> = Object.fromEntries(c.points.map((x: PtC) => [x.id, x]));
+  const d = (a: PtC, b: PtC) => Math.hypot(a.x - b.x, a.y - b.y);
+  /** Les sommets : les extrémités des côtés ou des demi-côtés codés. */
+  const sommets = [...new Set((c.segments ?? []).filter((s: any) => !s.pointille).flatMap((s: any) => [s.a, s.b]).filter((id: string) => !id.startsWith("_")))] as string[];
+  /** Les médiatrices tracées : chaque droite et la paire de sommets dont elle est la médiatrice. */
+  const meds = (c.droites ?? []).map((dr: any) => {
+    const [m, n] = [P[dr.a], P[dr.b]];
+    const paire = sommets.flatMap((u, i) => sommets.slice(i + 1).map((v) => [u, v])).find(([u, v]) => Math.abs(d(m, P[u]) - d(m, P[v])) < 1e-3 && Math.abs(d(n, P[u]) - d(n, P[v])) < 1e-3);
+    return { m, n, paire };
+  });
+  const surDroite = (X: PtC, md: { m: PtC; n: PtC }) => Math.abs((md.n.x - md.m.x) * (X.y - md.m.y) - (md.n.y - md.m.y) * (X.x - md.m.x)) / d(md.m, md.n) < 1e-3;
+  const rayonTexte = (O: string, S: string) => (c.segments ?? []).find((s: any) => s.pointille && ((s.a === O && s.b === S) || (s.a === S && s.b === O)));
+  return { c, P, d, sommets, meds, surDroite, rayonTexte };
+}
+const cmLu = (t?: string) => { const m = String(t ?? "").match(/^(\d+(?:,\d+)?) cm$/); return m ? nombreFr(m[1]) : null; };
+function corrVfCcRayon(q: Q): string[] {
+  const p = vfCcBase(q);
+  const L = lireCc(q);
+  const m = q.text.match(/^Vrai ou faux : ([A-Z])([A-Z]) = (\d+) cm\.$/);
+  if (!L || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const [O, C, v] = [L.P[m[1]], L.P[m[2]], Number(m[3])];
+  if (!O || !C || L.sommets.length !== 3 || !L.sommets.includes(C.id)) return [...p, "points du texte absents de la figure"];
+  if (L.meds.some((md: any) => !md.paire)) p.push("une droite tracée n’est pas une médiatrice");
+  const passe = L.meds.filter((md: any) => L.surDroite(O, md));
+  if (passe.length !== L.meds.length) p.push(`${O.id} n’est pas sur toutes les médiatrices tracées`);
+  if (L.rayonTexte(O.id, C.id)?.texte) p.push("le dessin écrit la longueur demandée");
+  const donne = L.sommets.filter((s) => s !== C.id).map((s) => ({ s, l: cmLu(L.rayonTexte(O.id, s)?.texte) })).find((x) => x.l != null);
+  if (!donne) return [...p, "aucun rayon écrit"];
+  if (Math.abs(donne.l! - L.d(O, L.P[donne.s])) > 1e-3) p.push("rayon écrit ≠ dessiné");
+  if (!L.meds.some((md: any) => md.paire?.includes(donne.s))) p.push("le rayon écrit n’est relié à C par aucune médiatrice");
+  const centre = passe.length >= 2;
+  if (centre && Math.abs(L.d(O, C) - donne.l!) > 1e-3) p.push("O au croisement de deux médiatrices mais OC ≠ OA");
+  if (!centre && Math.abs(L.d(O, C) - donne.l!) < 0.8) p.push("O sur une seule médiatrice mais OC presque égal");
+  return [...p, ...vfCcJuge(q, Math.abs(L.d(O, C) - v) < 1e-3, `${O.id}${C.id} ≈ ${L.d(O, C).toFixed(2)}`)];
+}
+function corrVfCcTroisRayons(q: Q): string[] {
+  const p = vfCcBase(q);
+  const L = lireCc(q);
+  const m = q.text.match(/^Vrai ou faux : (?:([A-Z]) est le centre du cercle circonscrit|le cercle de centre ([A-Z]) passe par les trois sommets)\.$/);
+  if (!L || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const O = L.P[m[1] ?? m[2]];
+  if (!O || L.sommets.length !== 3) return [...p, "centre ou triangle absents"];
+  const ls = L.sommets.map((s) => cmLu(L.rayonTexte(O.id, s)?.texte));
+  if (ls.some((x) => x == null)) return [...p, "il faut les trois rayons écrits"];
+  L.sommets.forEach((s, i) => { if (Math.abs(ls[i]! - L.d(O, L.P[s])) > 1e-3) p.push(`rayon vers ${s} écrit ${ls[i]}, dessiné ${L.d(O, L.P[s]).toFixed(2)}`); });
+  if ((L.c.cercles ?? []).length || L.meds.length) p.push("le dessin trace le cercle ou les médiatrices");
+  return [...p, ...vfCcJuge(q, ls.every((x) => x === ls[0]), ls.join(", "))];
+}
+function corrVfCcConstruire(q: Q): string[] {
+  const p = vfCcBase(q);
+  const L = lireCc(q);
+  const m = q.text.match(/^Vrai ou faux : ([A-Z]) est le centre du cercle circonscrit\.$/);
+  if (!L || !m || !L.P[m[1]]) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const X = L.P[m[1]];
+  if (L.meds.length !== 2 || L.meds.some((md: any) => !md.paire)) return [...p, "il faut deux médiatrices tracées"];
+  // Le croisement des deux droites tracées.
+  const [a, b] = L.meds;
+  const [ux, uy, vx, vy] = [a.n.x - a.m.x, a.n.y - a.m.y, b.n.x - b.m.x, b.n.y - b.m.y];
+  const den = ux * vy - uy * vx;
+  if (Math.abs(den) < 1e-6) return [...p, "médiatrices parallèles"];
+  const t = ((b.m.x - a.m.x) * vy - (b.m.y - a.m.y) * vx) / den;
+  const I = { id: "_I", x: a.m.x + t * ux, y: a.m.y + t * uy };
+  const dist = L.d(X, I);
+  if (dist > 1e-2 && dist < 0.8) p.push("point marqué trop près du croisement");
+  return [...p, ...vfCcJuge(q, dist < 1e-2, `à ${dist.toFixed(2)} du croisement`)];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  circonscrit_concourantes_tpl_vf_rayon: corrVfCcRayon,
+  circonscrit_concourantes_tpl_vf_trois_rayons: corrVfCcTroisRayons,
+  circonscrit_construire_tpl_vf_croisement: corrVfCcConstruire,
   circonscrit_concourantes_tpl_inegalite: C4_INEGALITE,
   circonscrit_concourantes_tpl_deux_points: DEUX_POINTS,
   circonscrit_concourantes_tpl_cas: C5_CAS,
