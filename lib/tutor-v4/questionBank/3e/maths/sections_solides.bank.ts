@@ -48,7 +48,96 @@ function sectionSolideCanvas(
   };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e → la 4e). Frédéric :
+// « trop de phrases, il manque des questions courtes, vrai ou faux, avec
+// dessin » ; « il y a des élèves faibles ». Le solide coupé est dessiné, la
+// section coloriée mais JAMAIS nommée (showSectionName: false). Pièges : la
+// section diagonale d'un cube prise pour un carré, l'ovale de la perspective
+// pris pour la forme vraie, le triangle du cône coupé par son sommet.
+// Correcteur : correcteurs/sections-solides.ts (corrVfSection).
+// ═══════════════════════════════════════════════════════════════════════════
+type CoupeVf = { solide: SectionSolideCanvasData["solide"]; section: SectionSolideCanvasData["section"] };
+function figVfSection(c: CoupeVf): SectionSolideCanvasData {
+  return { kind: "section_solide", solide: c.solide, section: c.section, display: { showLabels: true, showSectionName: false, showPlane: true } };
+}
+function vfSection(text: string, vrai: boolean, explication: string, canvas: SectionSolideCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: explication,
+    canvas,
+  };
+}
+/** Une coupe, la forme vraie de sa section, et les pièges de la phrase. */
+function vfSectionForme(coupe: CoupeVf, juste: string, pieges: string[], pourquoi: string) {
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice(pieges.filter((x) => x !== juste));
+  return vfSection(`Vrai ou faux : la section ${dit}.`, vrai, `La section ${juste}. ${pourquoi}`, figVfSection(coupe));
+}
+/** ★1 : cube ou pavé droit. */
+function genVfSectionPave() {
+  const cas = randomChoice([
+    { c: { solide: "cube", section: "parallele_face" }, juste: "est un carré", pieges: ["est un rectangle non carré", "est un triangle"], pourquoi: "Parallèle à une face du cube : on retrouve la face, un carré." },
+    { c: { solide: "cube", section: "horizontale" }, juste: "est un carré", pieges: ["est un triangle", "est un disque"], pourquoi: "Parallèle à une face du cube : on retrouve la face, un carré." },
+    { c: { solide: "cube", section: "diagonale" }, juste: "est un rectangle non carré", pieges: ["est un carré"], pourquoi: "Le plan passe par deux arêtes opposées : un côté est une arête, l’autre une diagonale de face, plus longue. Ce n’est pas un carré." },
+    { c: { solide: "pave_droit", section: "parallele_face" }, juste: "est un rectangle", pieges: ["est un triangle", "est un disque"], pourquoi: "Parallèle à une face du pavé : on retrouve cette face, un rectangle." },
+    { c: { solide: "pave_droit", section: "diagonale" }, juste: "est un rectangle", pieges: ["est un triangle", "est un losange"], pourquoi: "Le plan passe par deux arêtes opposées : la section est un rectangle." },
+  ] as const);
+  return vfSectionForme(cas.c, cas.juste, [...cas.pieges], cas.pourquoi);
+}
+/** ★1 : cylindre (piège : l'ovale de la perspective). */
+function genVfSectionCylindre() {
+  const cas = randomChoice([
+    { c: { solide: "cylindre", section: "parallele_base" }, juste: "est un disque", pieges: ["est un ovale", "est un rectangle"], pourquoi: "Parallèle à la base, on retrouve la base : un disque. On le voit en ovale à cause de la perspective." },
+    { c: { solide: "cylindre", section: "parallele_axe" }, juste: "est un rectangle", pieges: ["est un disque", "est un triangle"], pourquoi: "Parallèle à l’axe, on coupe le cylindre dans sa hauteur : un rectangle." },
+  ] as const);
+  return vfSectionForme(cas.c, cas.juste, [...cas.pieges], cas.pourquoi);
+}
+/** ★2 : cône et pyramide (piège : un triangle partout). */
+function genVfSectionConePyramide() {
+  const cas = randomChoice([
+    { c: { solide: "cone", section: "parallele_base" }, juste: "est un disque", pieges: ["est un triangle", "est un ovale"], pourquoi: "Parallèle à la base, on obtient un disque plus petit que la base (une réduction)." },
+    { c: { solide: "cone", section: "verticale" }, juste: "est un triangle", pieges: ["est un disque", "a la forme de la base"], pourquoi: "Le plan passe par le sommet et l’axe : un triangle." },
+    { c: { solide: "pyramide", section: "parallele_base" }, juste: "a la forme de la base", pieges: ["est un triangle"], pourquoi: "Parallèle à la base, on obtient une réduction de la base : même forme, plus petite." },
+    { c: { solide: "pyramide", section: "verticale" }, juste: "est un triangle", pieges: ["a la forme de la base"], pourquoi: "Le plan passe par le sommet : un triangle." },
+  ] as const);
+  return vfSectionForme(cas.c, cas.juste, [...cas.pieges], cas.pourquoi);
+}
+/** ★1 : la position du plan, lue sur le dessin. */
+function genVfSectionPlan() {
+  const c = randomChoice([
+    { solide: "cylindre", section: "parallele_base" },
+    { solide: "cylindre", section: "parallele_axe" },
+    { solide: "cone", section: "parallele_base" },
+    { solide: "cone", section: "verticale" },
+    { solide: "pyramide", section: "parallele_base" },
+    { solide: "pyramide", section: "verticale" },
+  ] as const);
+  const parallele = c.section === "parallele_base";
+  const ditParallele = Math.random() < 0.5;
+  const vrai = ditParallele === parallele;
+  return vfSection(
+    ditParallele ? "Vrai ou faux : le plan est parallèle à la base." : "Vrai ou faux : le plan est perpendiculaire à la base.",
+    vrai,
+    parallele
+      ? "Le plan coupe le solide « à plat » : il est parallèle à la base, la section a la forme de la base."
+      : "Le plan coupe le solide « debout » : il est perpendiculaire à la base.",
+    figVfSection(c),
+  );
+}
+function gabVfSection(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "sections_solides", microId, difficulty, theme: "neutral", hint, tags: ["sections_solides", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const sectionsSolidesBank: TutorBankItemV4[] = [
+  gabVfSection("3e_section_reconnaitre_tpl_vf_plan", "section_reconnaitre", 1, "Le plan est-il « à plat » ou « debout » ?", genVfSectionPlan),
+  gabVfSection("3e_section_pave_cube_tpl_vf_forme", "section_pave_cube", 1, "Parallèle à une face, on retrouve la face.", genVfSectionPave),
+  gabVfSection("3e_section_cylindre_tpl_vf_forme", "section_cylindre", 1, "Parallèle à la base : un disque ; parallèle à l’axe : un rectangle.", genVfSectionCylindre),
+  gabVfSection("3e_section_cone_pyramide_tpl_vf_forme", "section_cone_pyramide", 2, "Parallèle à la base : une réduction de la base. Par le sommet : un triangle.", genVfSectionConePyramide),
   /* =========================
      SECTION_RECONNAITRE
   ========================= */
