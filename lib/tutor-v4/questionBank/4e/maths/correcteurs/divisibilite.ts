@@ -2,6 +2,7 @@ import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
 import { diviseurs, entiers, pgcd } from "./nombres-premiers";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE divisibilite.bank.ts (notion divisibilite, 08/10/2026).
 // Ils relisent les nombres DANS LE TEXTE et JUGENT CHAQUE PROPOSITION par le
@@ -323,7 +324,29 @@ function corrigerVraiFaux(q: Q): string[] {
   return qcmUnique(q, (c) => c === (v ? "vrai" : "faux"));
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les jetons (n coloriés,
+// k par rangée) et la phrase, et on décide nous-mêmes.
+function corrVfDiv(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv?.grid) return ["il faut un dessin de jetons"];
+  const p = choixVraiFaux(q);
+  if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+  const n = cv.grid.shaded, k = cv.grid.cols;
+  if (cv.grid.rows !== Math.ceil(n / k)) p.push("nombre de rangées faux");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  const memes = (a: string, b: string) => { if (Number(a) !== n || Number(b) !== k) p.push(`la phrase (${a}, ${b}) ne parle pas du dessin (${n} jetons par ${k})`); };
+  if ((m = t.match(/(\d+) divise (\d+)\./))) { memes(m[2], m[1]); vrai = n % k === 0; }
+  else if ((m = t.match(/(\d+) est (?:un multiple de|divisible par) (\d+)\./))) { memes(m[1], m[2]); vrai = n % k === 0; }
+  else if ((m = t.match(/(\d+) ÷ (\d+) a pour reste (\d+)\./))) { memes(m[1], m[2]); vrai = n % k === Number(m[3]); }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_div_multiple_diviseur_tpl_vf_jetons": corrVfDiv,
+  "4e_div_critere_2_5_10_tpl_vf_jetons": corrVfDiv,
+  "4e_div_euclidienne_tpl_vf_reste": corrVfDiv,
   "4e_div_multiple_diviseur_tpl_1_reconnaitre": corrigerReconnaitre,
   "4e_div_multiple_diviseur_tpl_2_tester": corrigerTesterMultiple,
   "4e_div_critere_2_5_10_tpl_1_lequel": corrigerCriteres([2, 5, 10]),

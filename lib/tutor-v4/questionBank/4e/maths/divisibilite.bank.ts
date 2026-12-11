@@ -155,7 +155,70 @@ const complets = (p: Partage) => (p.fem ? "complètes" : "complets");
 const faits = (p: Partage) => (p.fem ? "faites" : "faits");
 const lesquels = (p: Partage) => (p.fem ? "lesquelles" : "lesquels");
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Les n jetons sont
+// rangés par rangées de k : si la dernière rangée est pleine, k divise n ;
+// sinon, les jetons de la dernière rangée sont le reste.
+// Correcteur : correcteurs/divisibilite.ts (corrVfDiv).
+// =====================================================================
+function vfDiv(text: string, vrai: boolean, calcul: string, n: number, k: number) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Méthode : on range les jetons par rangées de même taille ; si la dernière rangée est pleine, la division tombe juste.\n\n" +
+      `Calcul : ${calcul}\n\n` +
+      `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    // n cases coloriées, k par rangée : la dernière rangée montre le reste.
+    canvas: { kind: "fraction", model: "grid", grid: { rows: Math.ceil(n / k), cols: k, shaded: n }, display: { showFraction: false, showLabel: false } } as any,
+  };
+}
+const rangeesDiv = (n: number, k: number) => {
+  const q = Math.floor(n / k), r = n % k;
+  return r === 0
+    ? `${n} jetons rangés par ${k} : ${q} rangées pleines, il ne reste rien. ${n} = ${k} × ${q}.`
+    : `${n} jetons rangés par ${k} : ${q} rangées pleines et il reste ${r} jeton${r > 1 ? "s" : ""}. ${n} = ${k} × ${q} + ${r}.`;
+};
+/** n = k × q (vrai) ou k × q + r avec 0 < r < k (faux). */
+function tirerDiv(k: number, qMax: number) {
+  const q = randomInt(2, qMax);
+  const vrai = Math.random() < 0.5;
+  return { n: k * q + (vrai ? 0 : randomInt(1, k - 1)), vrai };
+}
+/** ★1 : « 4 divise 14 » ? La dernière rangée incomplète se voit. */
+function genVfDivDiviseur() {
+  const k = randomChoice([3, 4, 6, 7, 8]);
+  const { n, vrai } = tirerDiv(k, 6);
+  return vfDiv(randomChoice([`Vrai ou faux : ${k} divise ${n}.`, `Vrai ou faux : ${n} est un multiple de ${k}.`]), vrai, rangeesDiv(n, k), n, k);
+}
+/** ★1 : divisible par 2, 5 ou 10 ? Les jetons rangés par 2, par 5 ou par 10. */
+function genVfDivCritere() {
+  const k = randomChoice([2, 5, 10]);
+  const { n, vrai } = tirerDiv(k, k === 10 ? 5 : 7);
+  return vfDiv(`Vrai ou faux : ${n} est divisible par ${k}.`, vrai, `${rangeesDiv(n, k)} On le voit aussi au chiffre des unités de ${n}.`, n, k);
+}
+/** ★2 : le reste de n ÷ k. Pièges : le reste d'à côté, ce qui MANQUE pour finir la rangée, 0. */
+function genVfDivReste() {
+  const k = randomChoice([3, 4, 5, 6, 7]);
+  const n = k * randomInt(2, 5) + randomInt(1, k - 1);
+  const r = n % k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? r : randomChoice([k - r, k - r, r + 1, r - 1, 0].filter((x) => x !== r && x >= 0 && x < k));
+  return vfDiv(`Vrai ou faux : ${n} ÷ ${k} a pour reste ${dit}.`, vrai, `${rangeesDiv(n, k)} Le reste est ${r}${vrai ? "" : `, pas ${dit}`} (les jetons de la dernière rangée).`, n, k);
+}
+function gabVfDiv(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "divisibilite", microId, difficulty, theme: "neutral", hint, tags: ["divisibilite", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const divisibiliteBank: TutorBankItemV4[] = [
+  gabVfDiv("4e_div_multiple_diviseur_tpl_vf_jetons", "div_multiple_diviseur", 1, "La dernière rangée est-elle pleine ?", genVfDivDiviseur),
+  gabVfDiv("4e_div_critere_2_5_10_tpl_vf_jetons", "div_critere_2_5_10", 1, "Les jetons sont rangés par rangées égales : reste-t-il des jetons ?", genVfDivCritere),
+  gabVfDiv("4e_div_euclidienne_tpl_vf_reste", "div_euclidienne", 2, "Le reste, ce sont les jetons de la dernière rangée, pas ceux qui manquent.", genVfDivReste),
   /* =========================================================================
      DIV_MULTIPLE_DIVISEUR — réactivation 5e
   ========================================================================= */
