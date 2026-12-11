@@ -89,7 +89,8 @@ type TutorSimpleViewProps = {
 
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
 /* ⭐ 11/12/2026 — Frédéric : « fais pareil pour toutes les notions de 6e » :
-   la scène planche (ScenePlanche.tsx) vaut pour TOUTE la 6e. */
+   la scène planche (ScenePlanche.tsx) vaut pour TOUTE la 6e ; puis « fais
+   pareil pour la 5e » : toute la 5e aussi. */
 
 function classLabel(classe: Classe) {
   return classe === "terminale-spe" ? "Terminale spé" : classe.toUpperCase();
@@ -270,7 +271,7 @@ export default function TutorSimpleView({
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && classe === "6e");
+    (plancheUrl !== "0" && (classe === "6e" || classe === "5e"));
 
   /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle
      et à la scène planche (ScenePlanche.tsx, 10/12/2026). */
