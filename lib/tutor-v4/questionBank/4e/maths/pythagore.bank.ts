@@ -2245,7 +2245,93 @@ function genDefiExplique(): Q {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase courte, la
+// réponse se lit sur la figure (codage de l'angle droit, longueurs écrites).
+// Correcteur : correcteurs/pythagore.ts (corrVfPythagore).
+// =====================================================================
+function vfPyth(text: string, vrai: boolean, explanation: string, canvas: TriangleCanvasData): Q {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation,
+    canvas,
+  };
+}
+/** ★1 : [XY] est-il l'hypoténuse ? Piège : un côté de l'angle droit (souvent le plus « en bas »). */
+function genVfPythHyp(): Q {
+  const t = tirerTriangle();
+  const vrai = randomChoice([true, false]);
+  const cote = vrai ? t.hyp : randomChoice([t.c1, t.c2]);
+  return vfPyth(
+    randomChoice([`Vrai ou faux : [${cote}] est l’hypoténuse.`, `Vrai ou faux : l’hypoténuse est [${cote}].`]),
+    vrai,
+    explHypotenuse(t),
+    figureRectangleNue(t),
+  );
+}
+/** ★1 : le triangle est-il rectangle en X ? Le codage se lit sur la figure. */
+function genVfPythSommet(): Q {
+  const t = tirerTriangle();
+  const vrai = randomChoice([true, false]);
+  const s = vrai ? t.droit : randomChoice([t.p, t.q]);
+  return vfPyth(
+    randomChoice([`Vrai ou faux : ${t.nom} est rectangle en ${s}.`, `Vrai ou faux : l’angle droit est en ${s}.`]),
+    vrai,
+    "Définition : le petit carré code l’angle droit.\n\n" +
+      "Méthode : on cherche le sommet où est dessiné le petit carré.\n\n" +
+      `Calcul : le petit carré est en ${t.droit}.\n\n` +
+      `Conclusion : ${t.nom} est rectangle en ${t.droit}${vrai ? "" : `, pas en ${s}`}.`,
+    figureRectangleNue(t),
+  );
+}
+/** ★2 : l'hypoténuse mesure-t-elle 5 ? Pièges : a + b, a² + b² sans la racine, un côté +1. */
+function genVfPythCalcul(): Q {
+  const t = tirerTriangle();
+  const [x1, x2, h] = tirerTriplet("simple");
+  const vrai = randomChoice([true, false]);
+  const faux = [x1 + x2, sq(x1) + sq(x2), h + 1, h - 1].filter((x) => x !== h && x > Math.max(x1, x2));
+  const dit = vrai ? h : randomChoice(faux);
+  return vfPyth(
+    randomChoice([`Vrai ou faux : ${t.hyp} = ${fr(dit)}.`, `Vrai ou faux : l’hypoténuse ${t.hyp} mesure ${fr(dit)}.`]),
+    vrai,
+    "Définition : dans un triangle rectangle, le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.\n\n" +
+      `Méthode : ${t.hyp}² = ${t.c1}² + ${t.c2}², puis on prend la racine carrée.\n\n` +
+      `Calcul : ${t.hyp}² = ${fr(x1)}² + ${fr(x2)}² = ${fr(sq(x1))} + ${fr(sq(x2))} = ${fr(sq(h))}, donc ${t.hyp} = √${fr(sq(h))} = ${fr(h)}.\n\n` +
+      `Conclusion : ${t.hyp} = ${fr(h)}${vrai ? "" : `, et non ${fr(dit)}`}.`,
+    figureALEchelle({ labels: t.labels, AB: x1, CA: x2, BC: h, angleDroitEnA: true, sideLabels: { AB: fr(x1), CA: fr(x2), BC: "?" } }),
+  );
+}
+/** ★2 : le triangle (sans codage) est-il rectangle ? Piège : « presque » rectangle, qui en a l'air. */
+function genVfPythReciproque(): Q {
+  const t = tirerTriangle();
+  const rect = randomChoice([true, false]);
+  const [a, b, c] = longueursReciproque(rect, "simple");
+  const affirme = randomChoice([true, false]);
+  return vfPyth(
+    affirme ? `Vrai ou faux : ${t.nom} est rectangle.` : `Vrai ou faux : ${t.nom} n’est pas rectangle.`,
+    affirme === rect,
+    "Définition : si le carré du plus grand côté est égal à la somme des carrés des deux autres, le triangle est rectangle ; sinon, il ne l’est pas.\n\n" +
+      "Méthode : on calcule séparément, « d’une part », « d’autre part ».\n\n" +
+      `Calcul : ${redactionReciproque(t, a, b, c)}\n\n` +
+      `Conclusion : ${rect ? `${t.nom} est rectangle en ${t.droit}` : `${t.nom} n’est pas rectangle`}.`,
+    figureALEchelle({ labels: t.labels, AB: a, CA: b, BC: c, sideLabels: { AB: fr(a), CA: fr(b), BC: fr(c) } }),
+  );
+}
+function gabVfPyth(id: string, microId: string, difficulty: number, hint: string, generate: () => Q): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "pythagore_theoreme", microId, difficulty, theme: "neutral", hint, tags: ["pythagore_theoreme", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const pythagoreBank: TutorBankItemV4[] = [
+  gabVfPyth("pythagore_theoreme_reconnaitre_tpl_vf_hyp", "pythagore_reconnaitre", 1, "L’hypoténuse est en face du petit carré.", genVfPythHyp),
+  gabVfPyth("pythagore_theoreme_reconnaitre_tpl_vf_sommet", "pythagore_reconnaitre", 1, "Cherche le petit carré sur la figure.", genVfPythSommet),
+  gabVfPyth("pythagore_theoreme_hypotenuse_tpl_vf_calcul", "pythagore_calculer_hypotenuse", 2, "Additionne les carrés des deux côtés de l’angle droit, puis prends la racine.", genVfPythCalcul),
+  gabVfPyth("pythagore_theoreme_reciproque_tpl_vf_rectangle", "pythagore_reciproque_verifier", 2, "Compare le carré du plus grand côté à la somme des carrés des deux autres.", genVfPythReciproque),
   // =========================
   // CARRÉS ET RACINES
   // =========================

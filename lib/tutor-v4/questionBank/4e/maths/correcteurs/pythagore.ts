@@ -935,7 +935,57 @@ function corrigerQuellePropriete(q: Q): string[] {
   return [...p, ...qcmUnique(q, (c) => c === "la réciproque du théorème de Pythagore")];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure (codage de
+// l'angle droit, longueurs écrites, côtés dessinés) et la phrase, et on décide.
+function corrVfPythagore(q: Q): string[] {
+  const c = q.canvas as FigTri | undefined;
+  if (!c || c.kind !== "triangle" || !c.labels || !c.points) return ["il faut la figure du triangle"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const nomFig = c.labels.A + c.labels.B + c.labels.C;
+  const k = c.marks?.rightAngleAt;
+  if (k && Math.abs(cosDessine(c, k)) > 0.03) p.push("l'angle codé droit n'est pas droit sur le dessin");
+  const seg = (x: "A" | "B" | "C", y: "A" | "B" | "C") => cle(c.labels![x] + c.labels![y]);
+  const sl = (c.sideLabels ?? {}) as Record<string, string>;
+  const cotes = ([["AB", "A", "B"], ["BC", "B", "C"], ["CA", "C", "A"]] as const).map(([s, x, y]) => ({ seg: seg(x, y), lab: String(sl[s] ?? "").trim(), opp: (["A", "B", "C"] as const).find((z) => z !== x && z !== y)! }));
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : (?:\[([A-Z]{2})\] est l’hypoténuse|l’hypoténuse est \[([A-Z]{2})\])\.$/))) {
+    if (!k) return [...p, "pas d'angle droit codé"];
+    if (cotes.some((x) => x.lab)) p.push("la figure écrit des longueurs inutiles");
+    vrai = cle(m[1] ?? m[2]) === cotes.find((x) => x.opp === k)!.seg;
+  } else if ((m = t.match(/^Vrai ou faux : (?:([A-Z]{3}) est rectangle en|l’angle droit est en) ([A-Z])\.$/))) {
+    if (!k) return [...p, "pas d'angle droit codé"];
+    if (m[1] && cle(m[1]) !== cle(nomFig)) p.push(`triangle ${m[1]} au lieu de ${nomFig}`);
+    vrai = m[2] === c.labels[k];
+  } else if ((m = t.match(/^Vrai ou faux : (?:l’hypoténuse )?([A-Z]{2})(?: =| mesure) (\S+)\.$/))) {
+    if (!k) return [...p, "pas d'angle droit codé"];
+    const hyp = cotes.find((x) => x.opp === k)!;
+    if (cle(m[1]) !== hyp.seg) p.push(`[${m[1]}] n'est pas l'hypoténuse dessinée`);
+    if (hyp.lab !== "?") p.push("l'hypoténuse devrait porter « ? »");
+    const jambes = cotes.filter((x) => x.opp !== k).map((x) => num(x.lab));
+    if (jambes.some((x) => !Number.isFinite(x) || x <= 0)) return [...p, "côtés de l'angle droit illisibles"];
+    vrai = proche(Math.sqrt(carre(jambes[0]) + carre(jambes[1])), num(m[2]), 1e-6);
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z]{3}) (est|n’est pas) rectangle\.$/))) {
+    if (k) p.push("un angle droit est codé : la réponse se lit sans calcul");
+    if (cle(m[1]) !== cle(nomFig)) p.push(`triangle ${m[1]} au lieu de ${nomFig}`);
+    const v = cotes.map((x) => num(x.lab));
+    if (v.some((x) => !Number.isFinite(x) || x <= 0)) return [...p, "longueurs illisibles"];
+    if (!triangleExiste(v[0], v[1], v[2])) p.push("ce triangle n'existe pas");
+    vrai = estRectangle(v) === (m[2] === "est");
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  pythagore_theoreme_reconnaitre_tpl_vf_hyp: corrVfPythagore,
+  pythagore_theoreme_reconnaitre_tpl_vf_sommet: corrVfPythagore,
+  pythagore_theoreme_hypotenuse_tpl_vf_calcul: corrVfPythagore,
+  pythagore_theoreme_reciproque_tpl_vf_rectangle: corrVfPythagore,
   // Carrés et racines
   pythagore_theoreme_carre_racine_tpl_2: corrigerCarreRacine,
   pythagore_theoreme_carre_racine_tpl_6: corrigerCarreRacine,
