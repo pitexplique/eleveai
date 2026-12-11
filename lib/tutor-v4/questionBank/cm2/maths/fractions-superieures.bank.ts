@@ -35,6 +35,7 @@ import {
   type Prenom, tirer, entre, deuxPrenoms, il, Il, deP, parts, enParts, choix, dec, fabriqueGabarit,
 } from "./fractions-cm2-outils";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfFractionMixteCm2 } from "./vf-fraction-mixte";
 
 const gabarit = fabriqueGabarit("fraction_mixte");
 
@@ -168,6 +169,7 @@ function figureMixte(e: number, r: number, d: number) {
 }
 
 export const fractionsSuperieuresBank: TutorBankItemV4[] = [
+  ...vfFractionMixteCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-fraction-mixte.ts)
   // =========================
   // FRACTION_MIXTE_ECRIRE — de la fraction vers « entier + fraction »
   // =========================

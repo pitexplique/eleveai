@@ -51,6 +51,7 @@ import { CORRECTEURS as vfReperage } from "./vf-reperage";
 import { CORRECTEURS as vfDroite } from "./vf-droite";
 import { CORRECTEURS as vfSolide } from "./vf-solide";
 import { CORRECTEURS as vfSuite } from "./vf-suite";
+import { CORRECTEURS as vfFractionMixte } from "./vf-fraction-mixte";
 
 export const CORRECTEURS_CM2: CorrecteursMaths = {
   ...calculRapide,
@@ -100,4 +101,5 @@ export const CORRECTEURS_CM2: CorrecteursMaths = {
   ...vfDroite,
   ...vfSolide,
   ...vfSuite,
+  ...vfFractionMixte,
 };
