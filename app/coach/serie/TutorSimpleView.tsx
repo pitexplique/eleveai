@@ -87,6 +87,10 @@ type TutorSimpleViewProps = {
   bravoResultats?: boolean;
 };
 
+/* ⭐ 11/12/2026 — Frédéric : « adapte le même système de la terminale jusqu'au CP » :
+   la scène planche dans toutes les classes ; au lycée, Ti Margo sobre (petit, immobile). */
+const CLASSES_PLANCHE = new Set(["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
+const CLASSES_LYCEE = new Set(["seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
 /* ⭐ 11/12/2026 — Frédéric : « fais pareil pour toutes les notions de 6e » :
    la scène planche (ScenePlanche.tsx) vaut pour TOUTE la 6e ; puis « fais
@@ -271,7 +275,7 @@ export default function TutorSimpleView({
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && ["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e"].includes(classe));
+    (plancheUrl !== "0" && CLASSES_PLANCHE.has(classe));
   // ⭐ 11/12/2026 — le CM2 aussi (Frédéric : « allume la planche pour le CM2 »),
   // puis du CP au CM1 (« Oui, allume ») : toute l'école et le collège jusqu'à la 4e.
 
@@ -660,6 +664,7 @@ export default function TutorSimpleView({
 
                 <ScenePlanche
                   grand={classBoard}
+                  sobre={CLASSES_LYCEE.has(classe)}
                   tableau={
                     currentQuestion.canvas ? (
                       <div className="max-w-full overflow-x-auto rounded-lg bg-white p-2 shadow-md">

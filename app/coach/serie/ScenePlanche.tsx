@@ -20,6 +20,7 @@ export default function ScenePlanche({
   carte,
   grand = false,
   personnage = "/cahier-vacances/ti-margo.png",
+  sobre = false,
 }: {
   /** Ce qui s'affiche au tableau vert : le dessin, ou l'énoncé à la craie. */
   tableau: ReactNode;
@@ -29,6 +30,9 @@ export default function ScenePlanche({
   grand?: boolean;
   /** L'image du personnage devant le tableau : Ti Margo, du CP à la 4e (11/12/2026 : la version ado écartée). */
   personnage?: string;
+  /** Lycée (11/12/2026, « de la terminale jusqu'au CP ») : comme dans la charte des vidéos lycée,
+   *  Ti Margo devient une signature, plus petit et immobile dans le coin, sans se balancer. */
+  sobre?: boolean;
 }) {
   return (
     <div
@@ -69,8 +73,8 @@ export default function ScenePlanche({
             aria-hidden="true"
             width={112}
             height={140}
-            className={`absolute bottom-[-12px] left-[-8px] z-10 hidden w-auto object-contain drop-shadow-md md:block ${grand ? "h-64" : "h-52 lg:h-60"}`}
-            style={{ animation: "planche-margo 3.2s ease-in-out infinite", transformOrigin: "bottom center" }}
+            className={`absolute bottom-[-12px] left-[-8px] z-10 hidden w-auto object-contain drop-shadow-md md:block ${sobre ? (grand ? "h-44" : "h-32 lg:h-36") : grand ? "h-64" : "h-52 lg:h-60"}`}
+            style={sobre ? undefined : { animation: "planche-margo 3.2s ease-in-out infinite", transformOrigin: "bottom center" }}
           />
           <div
             className="flex min-h-[260px] w-full items-center justify-center rounded-xl border-[10px] border-amber-800 p-3 shadow-[inset_0_0_30px_rgba(0,0,0,.35)] sm:min-h-[320px] sm:p-4"
