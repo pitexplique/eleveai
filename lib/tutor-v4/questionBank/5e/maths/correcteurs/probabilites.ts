@@ -265,7 +265,50 @@ function corrigerDefi(q: Q): string[] {
   return corrigerProbabilite(q);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le sac (billes comptées
+// par leur lettre), la roue (taille des parts) ou le dé, puis la phrase.
+function corrVfProba(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "probabilites") return ["dessin de probabilités absent"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const coul = (t.match(/(rouge|bleu|vert|jaune)/) ?? [])[1];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (c.variant === "billes") {
+    const el: { label?: string }[] = c.billes?.elements ?? [];
+    const n = coul ? el.filter((b) => b.label === coul[0].toUpperCase()).length : -1;
+    if ((m = t.match(/= (\d+)\/(\d+)\.$/))) vrai = coul != null && egal(Number(m[1]) / Number(m[2]), n / el.length);
+    else if (/possible|on peut tirer/.test(t) && coul) vrai = n > 0;
+  } else if (c.variant === "roue") {
+    const poids: number[] = (c.roue?.segments ?? []).map((s: any) => s.poids);
+    if (/même chance|équiprobables/.test(t)) vrai = poids.every((x) => x === poids[0]);
+  } else if (c.variant === "de") {
+    const faces: number[] = c.de?.faces ?? [];
+    if (c.de?.surligne?.length) p.push("le dé surligne des faces");
+    const ok = (f: (x: number) => boolean) => faces.filter(f).length;
+    let ev: ((x: number) => boolean) | null = null;
+    if ((m = t.match(/obtenir moins de (\d+)/))) { const k = Number(m[1]); ev = (x) => x < k; }
+    else if ((m = t.match(/obtenir (\d+) est/))) { const k = Number(m[1]); ev = (x) => x === k; }
+    if (ev) {
+      const k = ok(ev);
+      if (/impossible/.test(t)) vrai = k === 0;
+      else if (/certain/.test(t)) vrai = k === faces.length;
+      else if (/possible/.test(t)) vrai = k > 0;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  proba_issue_tpl_vf_dessin: corrVfProba,
+  proba_calculer_tpl_vf_dessin: corrVfProba,
+  proba_equiprobabilite_tpl_vf_dessin: corrVfProba,
+  proba_vocabulaire_tpl_vf_dessin: corrVfProba,
   proba_issue_tpl_1: corrigerNbIssues,
   proba_issue_tpl_2: corrigerNbFavorables,
   proba_calculer_tpl_1: corrigerProbabilite,

@@ -586,7 +586,107 @@ function genDefiProba(star: 4 | 5) {
   };
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une phrase courte, la réponse se LIT sur le sac de
+// billes, la roue ou le dé. Correcteur : correcteurs/probabilites.ts (corrVfProba).
+// =====================================================================
+function vfProba(text: string, vrai: boolean, explication: string, canvas: CanvasProbabilitesData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Définition : une probabilité mesure la chance qu’un événement se produise entre 0 et 1.\n\n" +
+      "Méthode : on lit le dessin, on compte les issues favorables et les issues possibles.\n\nCalcul : " +
+      explication +
+      `\n\nConclusion : ${vrai ? "vrai" : "faux"}.`,
+    canvas,
+  };
+}
+const COULEURS_VF = ["rouge", "bleu", "vert", "jaune"] as const;
+type CouleurVf = (typeof COULEURS_VF)[number];
+/** Accordé à « bille » : « une bille bleue », « des billes vertes ». */
+const fem = (c: CouleurVf, pl = false) => ({ rouge: "rouge", bleu: "bleue", vert: "verte", jaune: "jaune" })[c] + (pl ? "s" : "");
+/** Un sac de 2 ou 3 couleurs (1 à 6 billes chacune) ; la lettre sur la bille = l'initiale de sa couleur. */
+function sacVf(nbCouleurs: number) {
+  const cs = shuffle([...COULEURS_VF]).slice(0, nbCouleurs) as CouleurVf[];
+  const nb = cs.map(() => randomInt(1, 6));
+  const elements = shuffle(cs.flatMap((c, i) => Array.from({ length: nb[i] }, () => ({ couleur: couleurs[c], label: c[0].toUpperCase() }))));
+  return { cs, nb, total: nb.reduce((a, b) => a + b, 0), canvas: billesCanvas(elements) };
+}
+/** ★1 : « vert » est-il une issue possible ? Faux : une couleur absente du sac. */
+function genVfProbaIssue() {
+  const { cs, canvas } = sacVf(randomInt(2, 3));
+  const vrai = Math.random() < 0.5;
+  const c = vrai ? randomChoice(cs) : randomChoice(COULEURS_VF.filter((x) => !cs.includes(x)));
+  return vfProba(
+    randomChoice([`Vrai ou faux : tirer une bille ${fem(c)} est possible.`, `Vrai ou faux : on peut tirer une bille ${fem(c)}.`]),
+    vrai,
+    `Le sac contient des billes ${cs.map((x) => fem(x, true)).join(", ")}. ${vrai ? `Il y a des billes ${fem(c, true)} : c’est possible.` : `Il n’y a aucune bille ${fem(c)} : c’est impossible.`}`,
+    canvas,
+  );
+}
+/** ★1 : la probabilité de tirer rouge est-elle 3/10 ? Pièges : rouge sur les autres, une autre couleur, 1 sur le nombre de couleurs. */
+function genVfProbaCalculer() {
+  let s = sacVf(randomInt(2, 3));
+  while (s.total < 4 || s.total > 12) s = sacVf(randomInt(2, 3));
+  const { cs, nb, total, canvas } = s;
+  const i = randomInt(0, cs.length - 1);
+  const vrai = Math.random() < 0.5;
+  const juste = nb[i] / total;
+  const faux = [`${nb[i]}/${total - nb[i]}`, `${nb[(i + 1) % nb.length]}/${total}`, `1/${cs.length}`, `${nb[i]}/${total + 1}`].filter((f) => {
+    const [a, b] = f.split("/").map(Number);
+    return b > 0 && Math.abs(a / b - juste) > 1e-9;
+  });
+  const dit = vrai ? `${nb[i]}/${total}` : randomChoice(faux);
+  return vfProba(
+    randomChoice([`Vrai ou faux : P(${cs[i]}) = ${dit}.`, `Vrai ou faux : P(bille ${fem(cs[i])}) = ${dit}.`]),
+    vrai,
+    `Il y a ${total} billes en tout, dont ${nb[i]} ${fem(cs[i], nb[i] > 1)} : la probabilité est ${nb[i]}/${total}.`,
+    canvas,
+  );
+}
+/** ★2 : la roue : chaque couleur a-t-elle la même chance ? Faux : une part plus grande. */
+function genVfProbaEquiprobable() {
+  const cs = shuffle([...COULEURS_VF]).slice(0, randomInt(2, 4)) as CouleurVf[];
+  const vrai = Math.random() < 0.5;
+  const poids = cs.map(() => 1);
+  if (!vrai) poids[randomInt(0, cs.length - 1)] = randomInt(2, 3);
+  return vfProba(
+    randomChoice([`Vrai ou faux : chaque couleur a la même chance.`, `Vrai ou faux : les couleurs sont équiprobables.`]),
+    vrai,
+    vrai ? `Les ${cs.length} parts de la roue ont la même taille : chaque couleur a 1 chance sur ${cs.length}.` : `Une part de la roue est plus grande que les autres : sa couleur a plus de chances.`,
+    roueCanvas(cs.map((c, i) => ({ label: c[0].toUpperCase() + c.slice(1), poids: poids[i], couleur: couleurs[c] }))),
+  );
+}
+/** ★1 : un dé à 6 faces : impossible, certain ou possible ? Moitié vraies. */
+function genVfProbaVocabulaire() {
+  const k = randomInt(1, 6);
+  const cas = randomChoice([
+    { t: `obtenir ${randomInt(7, 9)} est impossible`, v: true, e: "Les faces vont de 1 à 6 : ce nombre n’y est pas, c’est impossible." },
+    { t: `obtenir ${k} est impossible`, v: false, e: `${k} est sur une face du dé : c’est possible, pas impossible.` },
+    { t: `obtenir moins de 7 est certain`, v: true, e: "Toutes les faces (1 à 6) sont inférieures à 7 : c’est certain." },
+    { t: `obtenir ${k} est certain`, v: false, e: `On peut obtenir une autre face que ${k} : ce n’est pas certain.` },
+    { t: `obtenir ${k} est possible`, v: true, e: `${k} est sur une face du dé : c’est possible.` },
+    { t: `obtenir 0 est possible`, v: false, e: "Aucune face ne porte 0 : c’est impossible." },
+  ]);
+  return vfProba(`Vrai ou faux : ${cas.t}.`, cas.v, cas.e, deCanvas());
+}
+function gabVfProba(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "proba_experience", microId, difficulty, theme: "neutral", hint, tags: ["proba_experience", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const probabilitesBank: TutorBankItemV4[] = [
+  gabVfProba("proba_issue_tpl_vf_dessin", "proba_issue", 1, "Regarde les couleurs qui sont dans le sac.", genVfProbaIssue),
+  gabVfProba("proba_calculer_tpl_vf_dessin", "proba_calculer", 1, "En haut : les billes de la couleur. En bas : toutes les billes.", genVfProbaCalculer),
+  gabVfProba("proba_equiprobabilite_tpl_vf_dessin", "proba_equiprobabilite", 2, "Les parts de la roue ont-elles toutes la même taille ?", genVfProbaEquiprobable),
+  gabVfProba("proba_vocabulaire_tpl_vf_dessin", "proba_vocabulaire", 1, "Regarde les six faces du dé.", genVfProbaVocabulaire),
   // =========================
   // PROBA_VOCABULAIRE
   // =========================
