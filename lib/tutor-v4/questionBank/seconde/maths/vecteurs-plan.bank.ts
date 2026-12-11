@@ -17,6 +17,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { BLEU, ORANGE, ROUGE, ent, gabaritVf, nbL, pile, r6, repere, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -80,7 +81,132 @@ function deuxPoints(xa: number, ya: number, xb: number, yb: number): CanvasFigur
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Les vecteurs sont des flèches entre
+// points nommés d'un repère gradué : on LIT les déplacements sur le quadrillage.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-vecteurs-plan.ts.
+// =====================================================================
+type PtVf = { x: number; y: number };
+/**
+ * Une flèche de P vers Q tracée comme une courbe par points : [P, Q, pointe, Q, pointe].
+ * Les deux premiers points sont l'origine et l'extrémité (les correcteurs les relisent).
+ */
+export function fleche(id: string, P: PtVf, Q: PtVf, couleur = BLEU) {
+  const L = Math.hypot(Q.x - P.x, Q.y - P.y) || 1;
+  const ux = (Q.x - P.x) / L, uy = (Q.y - P.y) / L;
+  const tip = (s: number) => {
+    const c = Math.cos((s * 25 * Math.PI) / 180), si = Math.sin((s * 25 * Math.PI) / 180);
+    const dx = -(ux * c - uy * si) * 0.4, dy = -(uy * c + ux * si) * 0.4;
+    return { x: r6(Q.x + dx), y: r6(Q.y + dy) };
+  };
+  return { id, type: "points" as const, couleur, points: [{ x: P.x, y: P.y }, { x: Q.x, y: Q.y }, tip(1), { x: Q.x, y: Q.y }, tip(-1)] };
+}
+const gabVfVec = gabaritVf("seconde", "vecteurs_plan");
+const coVf = (x: number, y: number) => `(${nbL(x)}\\,;${nbL(y)})`;
+const dansVf = (p: PtVf, m = 4) => Math.abs(p.x) <= m && Math.abs(p.y) <= m;
+const ptVf = (p: PtVf, label: string, couleur = ROUGE) => ({ x: p.x, y: p.y, label, couleur });
+const memeVf = (a: PtVf, b: PtVf) => a.x === b.x && a.y === b.y;
+const pmL = (x: number) => (x < 0 ? `(${nbL(x)})` : nbL(x));
+const vecL = (n: string) => `\\overrightarrow{${n}}`;
+/** Un point entier du cadre et un déplacement entier non nul qui reste dans le cadre. */
+function segmentVf(maxD = 4): [PtVf, PtVf] {
+  for (;;) {
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    const B = { x: A.x + ent(-maxD, maxD), y: A.y + ent(-maxD, maxD) };
+    if (!memeVf(A, B) && dansVf(B) && Math.hypot(B.x - A.x, B.y - A.y) >= 2) return [A, B];
+  }
+}
+/** ★1 : les coordonnées de AB. Pièges : B − A à l'envers, abscisse et ordonnée échangées, les coordonnées de B. */
+function genVfVecCoord() {
+  for (;;) {
+    const [A, B] = segmentVf();
+    const u = { x: B.x - A.x, y: B.y - A.y };
+    if (!u.x || !u.y || u.x === u.y) continue;
+    const faux = [{ x: -u.x, y: -u.y }, { x: u.y, y: u.x }, B].filter((v) => !memeVf(v, u));
+    const vrai = pile();
+    const v = vrai ? u : un(faux);
+    return vf(
+      `Vrai ou faux : $${vecL("AB")}$ a pour coordonnées $${coVf(v.x, v.y)}$.`,
+      vrai,
+      `De $A$ à $B$, on se déplace de $${nbL(u.x)}$ horizontalement et de $${nbL(u.y)}$ verticalement : $${vecL("AB")}${coVf(u.x, u.y)}$ (extrémité moins origine).`,
+      { ...repere(-5, 5, -5, 5, [fleche("AB", A, B)], [ptVf(A, "A"), ptVf(B, "B")]) } as CanvasFigure,
+    );
+  }
+}
+/** ★1 : AB = CD ? Pièges : la flèche dans l'autre sens (opposé), une case de décalage. */
+function genVfVecEgalite() {
+  for (;;) {
+    const [A, B] = segmentVf(3);
+    const u = { x: B.x - A.x, y: B.y - A.y };
+    const C = { x: ent(-4, 4), y: ent(-4, 4) };
+    const vrai = pile();
+    const w = vrai ? u : un([{ x: -u.x, y: -u.y }, { x: u.x + 1, y: u.y }, { x: u.x, y: u.y - 1 }].filter((v) => !memeVf(v, u) && (v.x || v.y)));
+    const D = { x: C.x + w.x, y: C.y + w.y };
+    if (!dansVf(D) || [A, B].some((P) => memeVf(P, C) || memeVf(P, D))) continue;
+    // Les deux flèches ne se chevauchent pas : C n'est pas sur la droite (AB).
+    if ((B.x - A.x) * (C.y - A.y) === (B.y - A.y) * (C.x - A.x)) continue;
+    return vf(
+      `Vrai ou faux : $${vecL("AB")} = ${vecL("CD")}$.`,
+      vrai,
+      `$${vecL("AB")}${coVf(u.x, u.y)}$ et $${vecL("CD")}${coVf(w.x, w.y)}$ : deux vecteurs sont égaux s'ils ont même direction, même sens et même longueur, c'est-à-dire les mêmes coordonnées.`,
+      repere(-5, 5, -5, 5, [fleche("AB", A, B, BLEU), fleche("CD", C, D, ORANGE)], [ptVf(A, "A"), ptVf(B, "B"), ptVf(C, "C"), ptVf(D, "D")]),
+    );
+  }
+}
+/** ★2 : AB et CD colinéaires ? Faux : une case de décalage sur l'extrémité. */
+function genVfVecColineaires() {
+  for (;;) {
+    const u = { x: ent(-2, 2), y: ent(-2, 2) };
+    if (!u.x && !u.y) continue;
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    const B = { x: A.x + u.x, y: A.y + u.y };
+    const k = un([2, -1, -2, 3]);
+    const C = { x: ent(-4, 4), y: ent(-4, 4) };
+    const vrai = pile();
+    let w = { x: k * u.x, y: k * u.y };
+    if (!vrai) w = un([{ x: w.x + 1, y: w.y }, { x: w.x, y: w.y + 1 }, { x: w.x - 1, y: w.y }]);
+    const D = { x: C.x + w.x, y: C.y + w.y };
+    const det = u.x * w.y - u.y * w.x;
+    if (!dansVf(B) || !dansVf(D) || (!vrai && (det === 0 || !(w.x || w.y)))) continue;
+    if ([A, B].some((P) => memeVf(P, C) || memeVf(P, D))) continue;
+    if ((B.x - A.x) * (C.y - A.y) === (B.y - A.y) * (C.x - A.x)) continue;
+    return vf(
+      `Vrai ou faux : $${vecL("AB")}$ et $${vecL("CD")}$ sont colinéaires.`,
+      vrai,
+      `$${vecL("AB")}${coVf(u.x, u.y)}$ et $${vecL("CD")}${coVf(w.x, w.y)}$ : ${det === 0 ? `$${vecL("CD")} = ${k === -1 ? "-" : nbL(k)}${vecL("AB")}$, ils sont colinéaires (même direction)` : `$${pmL(u.x)} \\times ${pmL(w.y)} - ${pmL(u.y)} \\times ${pmL(w.x)} = ${nbL(det)}$, non nul : ils ne sont pas colinéaires`}.`,
+      repere(-5, 5, -5, 5, [fleche("AB", A, B, BLEU), fleche("CD", C, D, ORANGE)], [ptVf(A, "A"), ptVf(B, "B"), ptVf(C, "C"), ptVf(D, "D")]),
+    );
+  }
+}
+/** ★2 : AB + BC a pour coordonnées… Pièges : la différence, les coordonnées de C, abscisse et ordonnée échangées. */
+function genVfVecSomme() {
+  for (;;) {
+    const [A, B] = segmentVf(3);
+    const C = { x: B.x + ent(-3, 3), y: B.y + ent(-3, 3) };
+    if (!dansVf(C) || memeVf(B, C) || memeVf(A, C)) continue;
+    const s = { x: C.x - A.x, y: C.y - A.y };
+    const u = { x: B.x - A.x, y: B.y - A.y }, v = { x: C.x - B.x, y: C.y - B.y };
+    const faux = [{ x: u.x - v.x, y: u.y - v.y }, C, { x: s.y, y: s.x }].filter((w) => !memeVf(w, s));
+    if (!faux.length) continue;
+    const vrai = pile();
+    const w = vrai ? s : un(faux);
+    return vf(
+      `Vrai ou faux : $${vecL("AB")} + ${vecL("BC")}$ a pour coordonnées $${coVf(w.x, w.y)}$.`,
+      vrai,
+      `Relation de Chasles : $${vecL("AB")} + ${vecL("BC")} = ${vecL("AC")}$, et de $A$ à $C$ on lit $${coVf(s.x, s.y)}$.`,
+      repere(-5, 5, -5, 5, [fleche("AB", A, B, BLEU), fleche("BC", B, C, ORANGE)], [ptVf(A, "A"), ptVf(B, "B"), ptVf(C, "C")]),
+    );
+  }
+}
+
 export const vecteursPlanBank: TutorBankItemV4[] = [
+  gabVfVec("seconde_vect_tpl_vf_coordonnees", "vecteur_coordonnees", 1, "Compte le déplacement de A vers B : d'abord horizontal, puis vertical.", genVfVecCoord),
+  gabVfVec("seconde_vect_tpl_vf_egalite", "vecteur_egalite", 1, "Deux vecteurs égaux : même direction, même sens, même longueur.", genVfVecEgalite),
+  gabVfVec("seconde_vect_tpl_vf_colineaires", "vecteur_colinearite", 2, "Lis les coordonnées des deux vecteurs : l'un est-il un multiple de l'autre ?", genVfVecColineaires),
+  gabVfVec("seconde_vect_tpl_vf_somme", "vecteur_somme", 2, "Relation de Chasles : AB + BC = AC.", genVfVecSomme),
   /* ===================== VECTEUR_DEFINITION ===================== */
 
   {
