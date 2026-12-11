@@ -102,7 +102,64 @@ const extremeQcm = (q: Q, grand: boolean) => {
   return choix(q, ls[vs.indexOf(cible)]);
 };
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres (sans valeur
+// écrite, lues sur l'axe) ou le tableau, puis la phrase ; on refait le calcul.
+function vfVisuel(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  const cv = q.canvas as any;
+  const g = graphe(q);
+  if (g) {
+    if (cv.display?.showValues !== false || !cv.display?.showAxis) p.push("les valeurs doivent se lire sur l'axe");
+    const st = cv.display?.step ?? 1;
+    if (g.vals.some((v) => !Number.isInteger(v / st))) p.push("une barre entre deux graduations");
+  }
+  const xs = valeurs(q);
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  const cat = guillemets(t)[0];
+  if (g && cat !== undefined && (m = t.match(/a un effectif de (\d+)\.$/))) {
+    const i = g.labels.indexOf(cat);
+    if (i < 0) return [...p, "catégorie absente"];
+    vrai = g.vals[i] === num(m[1]);
+  } else if (g && cat !== undefined && /est le plus choisi\.$/.test(t)) {
+    const mx = Math.max(...g.vals);
+    if (g.vals.filter((v) => v === mx).length !== 1) return [...p, "deux barres à égalité"];
+    vrai = g.vals[g.labels.indexOf(cat)] === mx;
+  } else if (cat !== undefined && (m = t.match(/fait ([\d,]+) % du total\.$/))) {
+    const tb = table(q);
+    if (!tb) return [...p, "tableau attendu"];
+    const i = tb.headers.indexOf(cat);
+    const iT = tb.headers.indexOf("Total");
+    const v = tb.rows[0].values.map(num);
+    if (i < 0 || iT < 0) return [...p, "catégorie ou total absent"];
+    if (somme(v.filter((_, k) => k !== iT)) !== v[iT]) p.push("le total est faux");
+    vrai = egal(num(m[1]), (v[i] * 100) / v[iT]);
+  } else if ((m = t.match(/étendue de la série est (\d+)\.$/))) {
+    vrai = etendue(xs) === num(m[1]);
+  } else if ((m = t.match(/moyenne de ces barres est ([\d,]+)\.$/))) {
+    vrai = egal(somme(xs) / xs.length, num(m[1]));
+  } else if ((m = t.match(/médiane de cette série est ([\d,]+)\.$/))) {
+    const s = [...xs].sort((a, b) => a - b);
+    if (s.every((x, k) => x === xs[k])) p.push("la série est déjà rangée : le piège n'existe plus");
+    vrai = egal(med(xs), num(m[1]));
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const C: Record<string, (q: Q) => string[]> = {
+  stat_lire_graphique_tpl_vf_barre: vfVisuel,
+  stat_lire_graphique_tpl_vf_max: vfVisuel,
+  stat_frequence_tpl_vf_pct: vfVisuel,
+  stat_etendue_tpl_vf_barres: vfVisuel,
+  stat_moyenne_tpl_vf_barres: vfVisuel,
+  stat_mediane_tpl_vf_tableau: vfVisuel,
   lire_tableau_1: (q) => rep(q, valeurDe(q, guillemets(q.text)[0]), "effectif lu"),
   lire_tableau_max: (q) => extremeQcm(q, /plus grand/.test(q.text)),
   lire_tableau_double: (q) => rep(q, valeurDe(q, guillemets(q.text)[0], /garçons/.test(q.text) ? 1 : 0), "case croisée"),

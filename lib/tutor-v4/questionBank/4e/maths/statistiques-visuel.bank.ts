@@ -1060,7 +1060,143 @@ function tpl(
 const D = "stat_donnee" as const;
 const S = "stat_statistique" as const;
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». Une phrase de 5 à 9 mots, la
+   réponse se LIT sur les barres (sans valeur écrite) ou dans le tableau.
+   Pièges des 4e : la barre voisine, la deuxième plus haute, l'effectif lu comme
+   un pourcentage, l'étendue = le maximum, la médiane prise au milieu de la
+   série NON rangée. Correcteur : correcteurs/statistiques-visuel.ts (vfVisuel).
+   ═══════════════════════════════════════════════════════════════════════════ */
+function vfSv(text: string, vrai: boolean, explication: string, canvas: Canvas): QG {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+/** Comme `valeursLisibles`, mais chaque barre tombe SUR une graduation de l'axe (pas de pasPour(max)). */
+function valeursSurGraduations(k: number): number[] {
+  for (;;) {
+    const vals = valeursLisibles(k);
+    const pas = pasPour(Math.max(...vals));
+    if (vals.every((v) => v % pas === 0)) return vals;
+  }
+}
+const motVfSv = (v: boolean) => (v ? "Vrai" : "Faux");
+/** ★1 : l'effectif d'une barre. Pièges : la barre voisine, une graduation de plus ou de moins. */
+function genVfSvBarre(): QG {
+  const C = pick(CAT_NEUTRES);
+  const labels = shuffle(C.labels).slice(0, 4);
+  const vals = valeursSurGraduations(4);
+  const i = ri(0, 3);
+  const j = i === 0 ? 1 : i - 1;
+  const vrai = Math.random() < 0.5;
+  const d = vrai ? vals[i] : pick([vals[j], vals[j], vals[i] + pasPour(Math.max(...vals))].filter((x) => x !== vals[i]));
+  return vfSv(
+    `Vrai ou faux : « ${labels[i]} » a un effectif de ${d}.`,
+    vrai,
+    `On suit le haut de la barre « ${labels[i]} » jusqu’à l’axe : ${vals[i]}. ${motVfSv(vrai)}.`,
+    graphe("barres", C.titre, labels, vals, { lire: true, axeY: "effectif" }),
+  );
+}
+/** ★1 : la catégorie la plus choisie. Pièges : la deuxième barre, la plus basse. */
+function genVfSvMax(): QG {
+  const C = pick(CAT_NEUTRES);
+  const labels = shuffle(C.labels).slice(0, 4);
+  const vals = valeursSurGraduations(4);
+  const ordre = [0, 1, 2, 3].sort((a, b) => vals[b] - vals[a]);
+  const vrai = Math.random() < 0.5;
+  const d = vrai ? ordre[0] : pick([ordre[1], ordre[1], ordre[3]]);
+  return vfSv(
+    `Vrai ou faux : « ${labels[d]} » est le plus choisi.`,
+    vrai,
+    `La plus haute barre est « ${labels[ordre[0]]} » (${vals[ordre[0]]}). ${motVfSv(vrai)}.`,
+    graphe("barres", C.titre, labels, vals, { lire: true, axeY: "effectif" }),
+  );
+}
+/** ★2 : le pourcentage d'une catégorie (total 20, 25 ou 50). Pièges : l'effectif pris pour un %, une autre catégorie. */
+function genVfSvPct(): QG {
+  for (;;) {
+    const C = pick(CAT_NEUTRES);
+    const labels = shuffle(C.labels).slice(0, 3);
+    const { T, vals } = tirerFreq(3);
+    const i = ri(0, 2);
+    const juste = (vals[i] * 100) / T;
+    const autre = (vals[(i + 1) % 3] * 100) / T;
+    const pieges = [vals[i], vals[i], autre].filter((x) => x !== juste);
+    if (!pieges.length) continue;
+    const vrai = Math.random() < 0.5;
+    const d = vrai ? juste : pick(pieges);
+    return vfSv(
+      `Vrai ou faux : « ${labels[i]} » fait ${fr(d)} % du total.`,
+      vrai,
+      `${vals[i]} sur ${T} : ${vals[i]} ÷ ${T} = ${fr(vals[i] / T)}, soit ${fr(juste)} %. ${motVfSv(vrai)}.`,
+      tableau(C.titre, C.coin, [...labels, "Total"], [{ label: "Effectif", values: [...vals, T] }]),
+    );
+  }
+}
+/** ★1 : l'étendue sur des barres. Pièges : le maximum seul, max + min. */
+function genVfSvEtendue(): QG {
+  const labels = LETTRES.slice(0, 5);
+  const vals = valeursSurGraduations(5);
+  const e = Math.max(...vals) - Math.min(...vals);
+  const vrai = Math.random() < 0.5;
+  const d = vrai ? e : pick([Math.max(...vals), Math.max(...vals), Math.max(...vals) + Math.min(...vals)].filter((x) => x !== e));
+  return vfSv(
+    `Vrai ou faux : l’étendue de la série est ${d}.`,
+    vrai,
+    `Plus haute barre ${Math.max(...vals)}, plus basse ${Math.min(...vals)} : ${Math.max(...vals)} − ${Math.min(...vals)} = ${e}. ${motVfSv(vrai)}.`,
+    graphe("barres", "Série", labels, vals, { lire: true }),
+  );
+}
+/** ★2 : la moyenne de barres. Pièges : la somme, la médiane, la barre du milieu. */
+function genVfSvMoyenne(): QG {
+  for (;;) {
+    const labels = LETTRES.slice(0, 4);
+    const vals = valeursSurGraduations(4);
+    const m = somme(vals) / 4;
+    if (!Number.isInteger(m)) continue;
+    const pieges = [somme(vals), mediane(vals), vals[1]].filter((x) => x !== m);
+    const vrai = Math.random() < 0.5;
+    const d = vrai ? m : pick(pieges);
+    return vfSv(
+      `Vrai ou faux : la moyenne de ces barres est ${fr(d)}.`,
+      vrai,
+      `${vals.join(" + ")} = ${somme(vals)}, puis ÷ 4 = ${m}. ${motVfSv(vrai)}.`,
+      graphe("barres", "Série", labels, vals, { lire: true }),
+    );
+  }
+}
+/** ★2 : la médiane de 5 valeurs non rangées. Piège roi : la valeur du milieu SANS ranger. */
+function genVfSvMediane(): QG {
+  for (;;) {
+    const xs = distincts(5, 2, 30);
+    const med = mediane(xs);
+    if (xs[2] === med) continue;
+    const vrai = Math.random() < 0.5;
+    const d = vrai ? med : pick([xs[2], xs[2], somme(xs) / 5].filter((x) => Number.isInteger(x) && x !== med));
+    return vfSv(
+      `Vrai ou faux : la médiane de cette série est ${d}.`,
+      vrai,
+      `On RANGE d’abord : ${[...xs].sort((a, b) => a - b).join(" ; ")}. La 3e valeur est ${med}. ${motVfSv(vrai)}.`,
+      tableau(undefined, "Série", LETTRES.slice(0, 5), [{ label: "Valeur", values: xs }]),
+    );
+  }
+}
+
 export const statistiquesVisuelBank: TutorBankItemV4[] = [
+  tpl("stat_lire_graphique_tpl_vf_barre", D, "stat_lire_graphique", 1, "Suis le haut de la barre jusqu'à l'axe gradué.", genVfSvBarre, ["graphique", "vrai_faux"]),
+  tpl("stat_lire_graphique_tpl_vf_max", D, "stat_lire_graphique", 1, "Cherche la plus haute barre.", genVfSvMax, ["graphique", "vrai_faux"]),
+  tpl("stat_frequence_tpl_vf_pct", D, "stat_frequence", 2, "Effectif ÷ total, puis × 100.", genVfSvPct, ["tableau", "vrai_faux"]),
+  tpl("stat_etendue_tpl_vf_barres", S, "stat_etendue", 1, "Plus haute barre − plus basse barre.", genVfSvEtendue, ["graphique", "vrai_faux"]),
+  tpl("stat_moyenne_tpl_vf_barres", S, "stat_moyenne", 2, "Additionne les barres, puis divise par leur nombre.", genVfSvMoyenne, ["graphique", "vrai_faux"]),
+  tpl("stat_mediane_tpl_vf_tableau", S, "stat_mediane", 2, "Range d'abord les valeurs, puis prends celle du milieu.", genVfSvMediane, ["tableau", "vrai_faux"]),
   // Lire un tableau
   tpl("lire_tableau_1", D, "stat_lire_tableau", 1, "Cherche la colonne, puis lis le nombre en dessous.", genLireTableau1, ["tableau"]),
   tpl("lire_tableau_max", D, "stat_lire_tableau", 1, "Compare les nombres de la ligne « Effectif ».", genLireTableauMax, ["tableau", "qcm"]),
