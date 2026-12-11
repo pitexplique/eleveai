@@ -179,7 +179,85 @@ const PROGRAMMES = ["On note x un nombre.", "Une joueuse pense à un nombre x.",
 /** Les trois tirages de ★3 : une limite atteinte sans tomber juste à chaque fois. */
 const tirageABC = (o: { a: [number, number]; b: [number, number]; c: [number, number] }) => ({ a: entre(o.a[0], o.a[1]), b: entre(o.b[0], o.b[1]), c: entre(o.c[0], o.c[1]) });
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». La droite graduée
+// porte les solutions en couleur (crochet tourné vers l'intérieur : la borne
+// est comprise) ou deux nombres placés. Pièges : la borne d'une inégalité
+// stricte, le sens inversé, −5 > −2.
+// Correcteur : correcteurs/ordre-inequations.ts (corrVfIneq).
+// =====================================================================
+const rel = (n: number) => (n < 0 ? `−${-n}` : String(n));
+function vfIneq(text: string, vrai: boolean, methode: string, calcul: string, canvas: NumberLineCanvasData) {
+  return { text, format: "qcm", choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", canvas, explanation: expliquer(DEF_I, methode, calcul, `c’est ${vrai ? "vrai" : "faux"}.`) };
+}
+const droiteSolutions = (val: number, versDroite: boolean, inclus: boolean): NumberLineCanvasData => ({
+  kind: "number_line",
+  size: { width: 360, height: 90 },
+  min: -8,
+  max: 8,
+  step: 1,
+  intervalles: [versDroite ? { de: val, deInclus: inclus, color: "#dc2626" } : { a: val, aInclus: inclus, color: "#dc2626" }],
+  display: { showTicks: true, showValues: true, showPoints: false, showZero: true },
+});
+const symbole = (versDroite: boolean, inclus: boolean) => (versDroite ? (inclus ? "≥" : ">") : inclus ? "≤" : "<");
+/** ★1 : « 3 est une solution » ? Le nombre est la borne (piège de la stricte), juste dedans ou juste dehors. */
+function genVfIneqSolution() {
+  const val = entre(-5, 5), versDroite = Math.random() < 0.5, inclus = Math.random() < 0.5;
+  const dedans = (n: number) => (versDroite ? n > val || (n === val && inclus) : n < val || (n === val && inclus));
+  const vrai = Math.random() < 0.5;
+  const candidats = [val, val, val - 2, val - 1, val + 1, val + 2].filter((n) => dedans(n) === vrai);
+  const n = un(candidats);
+  return vfIneq(
+    `Vrai ou faux : ${rel(n)} est une solution.`,
+    vrai,
+    `la partie en couleur montre les solutions : x ${symbole(versDroite, inclus)} ${rel(val)}. Le crochet ${inclus ? "tourné vers la couleur : la borne est comprise" : "tourné vers l’extérieur : la borne n’est pas comprise"}.`,
+    `${rel(n)} ${dedans(n) ? "est" : "n’est pas"} dans la partie en couleur.`,
+    droiteSolutions(val, versDroite, inclus),
+  );
+}
+/** ★2 : « le dessin montre x ≤ 3 » ? Pièges : le sens inversé, strict au lieu de large. */
+function genVfIneqLire() {
+  const val = entre(-5, 5), versDroite = Math.random() < 0.5, inclus = Math.random() < 0.5;
+  const vrai = Math.random() < 0.5;
+  const [d, i] = vrai ? [versDroite, inclus] : un([[!versDroite, inclus], [!versDroite, inclus], [versDroite, !inclus]] as [boolean, boolean][]);
+  const L = un(UNE);
+  return vfIneq(
+    `Vrai ou faux : le dessin montre ${L} ${symbole(d, i)} ${rel(val)}.`,
+    vrai,
+    `la couleur part de ${rel(val)} vers la ${versDroite ? "droite (les nombres plus grands)" : "gauche (les nombres plus petits)"} ; le crochet dit si ${rel(val)} est compris.`,
+    `le dessin montre ${L} ${symbole(versDroite, inclus)} ${rel(val)}.`,
+    droiteSolutions(val, versDroite, inclus),
+  );
+}
+/** ★1 : deux nombres placés sur la droite : « −5 > −2 » ? Le plus grand est le plus à droite. */
+function genVfOrdreDroite() {
+  const a = entre(-7, 3);
+  let b = entre(-7, 7);
+  while (Math.abs(b - a) < 2 || (a >= 0 && b >= 0)) b = entre(-7, 7);
+  const vrai = Math.random() < 0.5;
+  const [g, d] = vrai === a > b ? [a, b] : [b, a];
+  return vfIneq(
+    `Vrai ou faux : ${rel(g)} > ${rel(d)}.`,
+    g > d,
+    "sur la droite graduée, le plus grand nombre est le plus à droite.",
+    `${rel(Math.max(a, b))} est à droite de ${rel(Math.min(a, b))} : ${rel(Math.max(a, b))} > ${rel(Math.min(a, b))}.`,
+    {
+      kind: "number_line", size: { width: 360, height: 110 }, min: -8, max: 8, step: 1, valeursEcrites: [0],
+      points: [{ value: a, label: rel(a) }, { value: b, label: rel(b) }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+    },
+  );
+}
+function gabVfIneq(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown) {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "ordre_inequations", microId, difficulty, theme: "neutral", hint, tags: ["inégalité", "inéquation", "ordre", "vrai_faux", "canvas", "template"], generate };
+}
+
 export const ordreInequationsBank = [
+  gabVfIneq("ordre_regles_tpl_vf_droite", "ordre_regles", 1, "Sur la droite, le plus grand est le plus à droite.", genVfOrdreDroite),
+  gabVfIneq("inequation_college_tpl_vf_solution", "inequation_college", 1, "Le nombre est-il dans la partie en couleur ? Regarde bien le crochet.", genVfIneqSolution),
+  gabVfIneq("inequation_college_tpl_vf_lire", "inequation_college", 2, "Vers où va la couleur ? Le crochet comprend-il la borne ?", genVfIneqLire),
   /* ===== LES RÈGLES ===== */
 
   tpl("ordre_regles", 1, 1, "Ajouter ou soustraire un même nombre aux deux membres garde le sens.", () => {

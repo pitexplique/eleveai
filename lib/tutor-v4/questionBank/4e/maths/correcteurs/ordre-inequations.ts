@@ -4,6 +4,7 @@ import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
 import { reponseQcm } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 import { texteLu } from "../outils-insecables";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE ordre-inequations.bank.ts (06/11/2026). Ils lisent chaque formule en
 // (coefficient, constante), appliquent la règle du signe, et testent CHAQUE proposition :
@@ -251,7 +252,40 @@ function traduction(q: Q) {
   });
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la droite (la partie
+// en couleur et ses crochets, ou les nombres placés) et la phrase.
+const relVf = (s: string) => Number(s.replace(/[−–]/g, "-"));
+function corrVfIneq(q: Q): string[] {
+  const cv = q.canvas as NumberLineCanvasData | undefined;
+  if (cv?.kind !== "number_line") return ["il faut une droite graduée"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  const I = cv.intervalles?.[0];
+  const dedans = (n: number) =>
+    !!I && (I.de === undefined || n > I.de || (n === I.de && !!I.deInclus)) && (I.a === undefined || n < I.a || (n === I.a && !!I.aInclus));
+  if ((m = t.match(/: ([−-]?\d+) est une solution\./))) {
+    if (!I || cv.intervalles!.length !== 1) return [...p, "il faut une seule partie en couleur"];
+    vrai = dedans(relVf(m[1]));
+  } else if ((m = t.match(/le dessin montre [a-z] ([<>≤≥]) ([−-]?\d+)\./))) {
+    if (!I || cv.intervalles!.length !== 1) return [...p, "il faut une seule partie en couleur"];
+    const v = relVf(m[2]);
+    const s = m[1];
+    const droite = s === ">" || s === "≥", large = s === "≤" || s === "≥";
+    vrai = droite ? I.de === v && I.a === undefined && !!I.deInclus === large : I.a === v && I.de === undefined && !!I.aInclus === large;
+  } else if ((m = t.match(/: ([−-]?\d+) > ([−-]?\d+)\./))) {
+    const [g, d] = [relVf(m[1]), relVf(m[2])];
+    for (const n of [g, d]) if (!(cv.points ?? []).some((x) => x.value === n && relVf(String(x.label)) === n)) p.push(`${n} n'est pas placé sur la droite`);
+    vrai = g > d;
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  ordre_regles_tpl_vf_droite: corrVfIneq,
+  inequation_college_tpl_vf_solution: corrVfIneq,
+  inequation_college_tpl_vf_lire: corrVfIneq,
   ordre_regles_tpl_1: regleLettres,
   ordre_regles_tpl_2: regleLettres,
   ordre_regles_tpl_3: regleLettres,
