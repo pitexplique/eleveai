@@ -455,7 +455,80 @@ function corrMilFigureCote(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On remesure sur le canvas (règle, segment coté, chemin A → B → C) et on juge
+// la phrase nous-mêmes.
+function vfDistBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  if (!q.canvas) p.push("il faut un dessin");
+  return p;
+}
+const vfDist = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+/** « XY = 4 cm », « la distance XY vaut 4 cm », « XY mesure 4 cm » → [XY, 4]. */
+const egaliteLue = (t: string) => {
+  const m = t.match(/\b([A-Z]{2}) (?:=|vaut|mesure) (\d+(?:,\d+)?) cm\./);
+  return m ? { s: m[1], v: val(m[2]) } : null;
+};
+function corrVfDistRegle(q: Q): string[] {
+  const p = vfDistBase(q);
+  const c = q.canvas as any;
+  if (c?.kind !== "number_line" || c.step !== 1 || c.min !== 0) return [...p, "il faut une règle graduée en cm depuis 0"];
+  const e = egaliteLue(q.text);
+  if (!e) return [...p, `égalité non lue : ${q.text}`];
+  const pos = (l: string) => c.points.find((x: any) => x.label === l)?.value;
+  const [a, b] = [pos(e.s[0]), pos(e.s[1])];
+  if (a == null || b == null) return [...p, `points ${e.s} absents de la règle`];
+  if (c.points.some((x: any) => x.below)) p.push("le dessin écrit une valeur sous un point");
+  return [...p, ...vfDist(q, egal(e.v, Math.abs(b - a)), `${Math.abs(b - a)} cm`)];
+}
+function corrVfDistMilieu(q: Q): string[] {
+  const p = vfDistBase(q);
+  const c = q.canvas as any;
+  if (c?.kind !== "droites") return [...p, "il faut le segment"];
+  const seg = c.lines.find((l: any) => l.id === "AB");
+  const cote = c.lines.find((l: any) => l.id === "cote");
+  const L = cote && mesures(String(cote.label), LONGUEUR)[0];
+  const tout = String(cote?.label ?? "").match(/^([A-Z]{2}) = /)?.[1];
+  if (!seg || !L || !tout) return [...p, "longueur du segment non lue"];
+  const [xa, xb] = [seg.from.x, seg.to.x];
+  const pt = (l: string) => c.points.find((x: any) => x.label === l);
+  const e = egaliteLue(q.text);
+  if (!e) return [...p, `égalité non lue : ${q.text}`];
+  const [X, Y] = [pt(e.s[0]), pt(e.s[1])];
+  if (!X || !Y) return [...p, `points ${e.s} absents du dessin`];
+  if (!pt(tout[0]) || !pt(tout[1]) || pt(tout[0]).x !== xa && pt(tout[1]).x !== xa) p.push("la cote ne porte pas les extrémités du segment");
+  const d = (Math.abs(X.x - Y.x) / Math.abs(xb - xa)) * L.v;
+  if (c.points.length !== 3) p.push("il faut un seul point sur le segment");
+  return [...p, ...vfDist(q, egal(e.v, d), `${d} ${L.u}`)];
+}
+function corrVfDistInegalite(q: Q): string[] {
+  const p = vfDistBase(q);
+  const c = q.canvas as any;
+  if (c?.kind !== "droites" || c.points.length !== 3) return [...p, "il faut trois points"];
+  const e = egaliteLue(q.text);
+  if (!e) return [...p, `égalité non lue : ${q.text}`];
+  const [A, B, C] = c.points;
+  if (A.label !== e.s[0] || C.label !== e.s[1]) return [...p, `${e.s} : extrémités du chemin ${A.label}${C.label}`];
+  const lab = (id: string) => mesures(String(c.lines.find((l: any) => l.id === id)?.label ?? ""), LONGUEUR)[0]?.v;
+  const [ab, bc] = [lab("AB"), lab("BC")];
+  if (ab == null || bc == null) return [...p, "longueurs AB, BC non lues"];
+  const d = (u: any, v: any) => Math.hypot(u.x - v.x, u.y - v.y);
+  const k = d(A, B) / ab;
+  if (Math.abs(d(B, C) / bc - k) > 0.05 * k) p.push("BC pas à l’échelle de AB");
+  const ac = d(A, C) / k;
+  if (c.lines.some((l: any) => l.id === "AC" && l.display?.showLabel)) p.push("le dessin écrit AC");
+  const surLeChemin = Math.abs(d(A, B) + d(B, C) - d(A, C)) < 1;
+  if (!surLeChemin && ab + bc - ac < 0.8) p.push(`le détour par B se voit mal (${ac.toFixed(1)} cm contre ${ab + bc})`);
+  return [...p, ...vfDist(q, Math.abs(ac - e.v) < 0.1, `AC ≈ ${ac.toFixed(1)} cm`)];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  distance_definition_tpl_vf_regle: corrVfDistRegle,
+  distance_milieu_tpl_vf_moitie: corrVfDistMilieu,
+  distance_inegalite_tpl_vf_chemin: corrVfDistInegalite,
   distance_milieu_tpl_e1: corrigerMilieu,
   distance_milieu_tpl_1: corrigerMilieu,
   distance_milieu_tpl_e3: corrigerEstMilieu,

@@ -27,7 +27,7 @@
 // triangle se construit. Le BO les range dans deux chapitres différents, et
 // l'élève ne les rencontre pas au même moment de l'année.
 
-import type { TutorBankItemV4, TutorGeneratedQuestionV4, DroitesCanvasData } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4, DroitesCanvasData, NumberLineCanvasData } from "@/lib/tutor-v4/types";
 import { PRENOMS, pick, de, il, Il, nf, avecUnite, deuxPrenoms, type Prenom } from "./aires.bank";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -877,7 +877,91 @@ const gabMilieu = (id: string, difficulty: 1 | 2, hint: string, generate: () => 
   kind: "template", id, niveau: "6e", matiere: "maths", notionId: "distance_segment", microId: "distance_milieu", difficulty, theme: "neutral", hint, tags: ["distance_segment", "milieu", "template"], generate,
 });
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 6 à 8 mots, la réponse se LIT sur le dessin.
+// Pièges : lire la graduation de B au lieu de compter de A à B (règle qui ne
+// commence pas à 0), prendre le segment entier pour la moitié, croire que
+// AC = AB + BC quand B n'est pas sur [AC].
+// Correcteurs : correcteurs/distances.ts (corrVfDist…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+type FigDist = DroitesCanvasData | NumberLineCanvasData;
+function vfD(text: string, vrai: boolean, explication: string, canvas: FigDist): G {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★1 : deux points sur une règle graduée en cm ; A n'est pas toujours au 0. */
+function genVfDistRegle(): G {
+  const [A, B] = lettres(2);
+  const a = randomInt(1, 5), b = randomInt(a + 2, 10);
+  const d = b - a;
+  const vrai = Math.random() < 0.5;
+  const pieges = [b, d + 1, d - 1, a + b].filter((x) => x > 0 && x !== d);
+  const dit = vrai ? d : Math.random() < 0.5 ? b : pick(pieges);
+  return vfD(
+    pick([`Vrai ou faux : ${A}${B} = ${dit} cm.`, `Vrai ou faux : la distance ${A}${B} vaut ${dit} cm.`]),
+    vrai,
+    `${A} est à ${a}, ${B} est à ${b} : on compte les centimètres de ${A} à ${B}, ${b} − ${a} = ${d} cm.`,
+    {
+      kind: "number_line", min: 0, max: 11, step: 1,
+      points: [{ value: a, label: A }, { value: b, label: B }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 340, height: 120 },
+    },
+  );
+}
+/** ★1 : [AB] mesure L, M au milieu : AM vaut-il L ÷ 2 ? */
+function genVfDistMilieu(): G {
+  const [A, B] = lettres(2);
+  const M = pick(LETTRES_MILIEU);
+  const L = 2 * randomInt(3, 10);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? L / 2 : pick([L, 2 * L, L / 2 + 1, L / 2 - 1]);
+  const moitie = pick([`${A}${M}`, `${M}${B}`]);
+  return vfD(
+    `Vrai ou faux : ${moitie} = ${dit} cm.`,
+    vrai,
+    `${M} est au milieu de [${A}${B}] : chaque moitié mesure ${L} ÷ 2 = ${L / 2} cm.`,
+    segmentPoints(A, B, [{ label: M, frac: 0.5 }], { de: 0, a: 1, texte: `${A}${B} = ${L} cm` }),
+  );
+}
+/** ★2 : AB et BC écrits ; AC = AB + BC seulement si B est sur [AC]. */
+function genVfDistInegalite(): G {
+  const [A, B, C] = lettres(3);
+  const ab = randomInt(3, 6), bc = randomInt(2, 5);
+  const aligne = Math.random() < 0.5;
+  const k = 26; // pixels par cm
+  const P = { x: 40, y: 150 };
+  const ang = aligne ? 0 : (pick([90, 100, 110, 120]) * Math.PI) / 180;
+  const Q = { x: P.x + ab * k, y: P.y };
+  const R = { x: Math.round(Q.x + bc * k * Math.cos(ang)), y: Math.round(Q.y - bc * k * Math.sin(ang)) };
+  return vfD(
+    pick([`Vrai ou faux : ${A}${C} = ${ab + bc} cm.`, `Vrai ou faux : ${A}${C} mesure ${ab + bc} cm.`]),
+    aligne,
+    aligne ? `${B} est sur [${A}${C}] : ${A}${C} = ${A}${B} + ${B}${C} = ${ab} + ${bc} = ${ab + bc} cm.` : `${B} n’est pas sur [${A}${C}] : le chemin par ${B} est plus long que le segment, ${A}${C} < ${ab} + ${bc} = ${ab + bc} cm.`,
+    {
+      kind: "droites",
+      size: { width: 340, height: 200 },
+      lines: [
+        { id: "AB", type: "segment", from: P, to: Q, label: `${ab} cm`, display: { showLabel: true } },
+        { id: "BC", type: "segment", from: Q, to: R, label: `${bc} cm`, display: { showLabel: true } },
+        ...(aligne ? [] : [{ id: "AC", type: "segment" as const, from: P, to: R, dashed: true, color: "#ef4444", display: { showLabel: false } }]),
+      ],
+      points: [{ ...P, label: A }, { ...Q, label: B }, { ...R, label: C }],
+      display: { showLabels: true, showPoints: true },
+    },
+  );
+}
+const gabVfD = (id: string, microId: string, difficulty: 1 | 2, hint: string, generate: () => G): TutorBankItemV4 => ({
+  kind: "template", id, niveau: "6e", matiere: "maths", notionId: "distance_segment", microId, difficulty, theme: "neutral", hint, tags: ["distance_segment", "vrai_faux", "canvas", "template"], generate,
+});
+
 export const distancesBank: TutorBankItemV4[] = [
+  gabVfD("distance_definition_tpl_vf_regle", "distance_definition", 1, "Compte les centimètres de la première lettre à la deuxième.", genVfDistRegle),
+  gabVfD("distance_milieu_tpl_vf_moitie", "distance_milieu", 1, "Le milieu coupe le segment en deux moitiés égales.", genVfDistMilieu),
+  gabVfD("distance_inegalite_tpl_vf_chemin", "distance_inegalite", 2, "Le point du milieu est-il sur le segment ?", genVfDistInegalite),
   // =========================
   // DISTANCE_DEFINITION — l'objet et sa mesure
   // =========================
