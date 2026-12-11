@@ -3,6 +3,8 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, nL, qcm, un } from "../../lycee-commun";
+import { BLEU, ORANGE, VERT, ent as entVf, gabaritVf, nbL, repere, vf } from "./vf-dessin";
+import { fleche } from "./vecteurs-plan.bank";
 
 const tpl = fabrique("seconde", "vecteurs_plan", "2de_");
 
@@ -58,7 +60,113 @@ const ecrit = (a: number, b: number, x: string, y: string) => {
   return `$${t(a, x)} ${sb} ${t(Math.abs(b), y)}$`;
 };
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Les vecteurs u, v, w sont des flèches
+// de couleur sur un repère gradué : on LIT leurs déplacements sur le quadrillage.
+// Aides : ./vf-dessin.ts, fleche() de ./vecteurs-plan.bank ; correcteur :
+// correcteurs/vf-vecteur-combinaison.ts.
+// =====================================================================
+const gabVfComb = gabaritVf("seconde", "vecteurs_plan");
+const MC = "vecteur_combinaison_lineaire";
+type VcVf = { x: number; y: number };
+const TITRE_UVW = "u en bleu, v en orange, w en vert";
+const petitVf = (): VcVf => {
+  for (;;) {
+    const v = { x: entVf(-2, 2), y: entVf(-2, 2) };
+    if (v.x || v.y) return v;
+  }
+};
+const coVcVf = (v: VcVf) => `(${nbL(v.x)}\\,;${nbL(v.y)})`;
+/** Les flèches posées dans le cadre [−6 ; 6], à des départs bien séparés. */
+function flechesVf(vs: [string, VcVf, string][]) {
+  for (;;) {
+    const departs = vs.map(() => ({ x: entVf(-5, 5), y: entVf(-5, 5) }));
+    const ok = vs.every(([, v], i) => Math.abs(departs[i].x + v.x) <= 6 && Math.abs(departs[i].y + v.y) <= 6);
+    const loin = departs.every((a, i) => departs.every((b, j) => i >= j || Math.hypot(a.x - b.x, a.y - b.y) >= 3));
+    if (ok && loin) return { ...repere(-6, 6, -6, 6, vs.map(([id, v, c], i) => fleche(id, departs[i], { x: departs[i].x + v.x, y: departs[i].y + v.y }, c))), titre: TITRE_UVW } as CanvasFigure;
+  }
+}
+const kU = (k: number) => `${k === 1 ? "" : k === -1 ? "-" : k}\\vec{u}`;
+/** ★1 : w = k u ? Pièges : le sens (−k), un coefficient voisin. */
+function genVfCombMultiple() {
+  for (;;) {
+    const u = petitVf();
+    const k = un([2, 3, -1, -2]);
+    const w = { x: k * u.x, y: k * u.y };
+    if (Math.abs(w.x) > 6 || Math.abs(w.y) > 6) continue;
+    const vrai = Math.random() < 0.5;
+    const c = vrai ? k : un([-k, k + 1, k - 1].filter((x) => x && x !== k));
+    return vf(
+      `Vrai ou faux : $\\vec{w} = ${kU(c)}$.`,
+      vrai,
+      `$\\vec{u}\\,${coVcVf(u)}$ et $\\vec{w}\\,${coVcVf(w)}$ : chaque coordonnée de $\\vec{w}$ est celle de $\\vec{u}$ multipliée par $${k}$, donc $\\vec{w} = ${kU(k)}$.`,
+      flechesVf([["u", u, BLEU], ["w", w, VERT]]),
+    );
+  }
+}
+/** ★1 : w = u + v ? Pièges : la différence u − v, ou v − u. */
+function genVfCombSomme() {
+  for (;;) {
+    const u = petitVf(), v = petitVf();
+    const s = { x: u.x + v.x, y: u.y + v.y };
+    const vrai = Math.random() < 0.5;
+    const w = vrai ? s : un([{ x: u.x - v.x, y: u.y - v.y }, { x: v.x - u.x, y: v.y - u.y }]);
+    if ((!w.x && !w.y) || (!vrai && w.x === s.x && w.y === s.y)) continue;
+    return vf(
+      `Vrai ou faux : $\\vec{w} = \\vec{u} + \\vec{v}$.`,
+      vrai,
+      `$\\vec{u}\\,${coVcVf(u)}$ et $\\vec{v}\\,${coVcVf(v)}$ donnent $\\vec{u} + \\vec{v}\\,${coVcVf(s)}$ ; on lit $\\vec{w}\\,${coVcVf(w)}$.`,
+      flechesVf([["u", u, BLEU], ["v", v, ORANGE], ["w", w, VERT]]),
+    );
+  }
+}
+/** ★2 : w = a u + b v ? Pièges : les coefficients échangés, le signe de b. */
+function genVfCombCombinaison() {
+  for (;;) {
+    const u = petitVf(), v = petitVf();
+    if (u.x * v.y === u.y * v.x) continue;
+    const a = un([1, 2, -1, -2]), b = un([1, 2, -1, -2]);
+    const w = { x: a * u.x + b * v.x, y: a * u.y + b * v.y };
+    if (Math.abs(w.x) > 6 || Math.abs(w.y) > 6 || (!w.x && !w.y)) continue;
+    const vrai = Math.random() < 0.5;
+    const faux: [number, number][] = [[a, -b]];
+    if (a !== b) faux.push([b, a]);
+    const [ca, cb] = vrai ? [a, b] : un(faux);
+    return vf(
+      `Vrai ou faux : $\\vec{w} = ${comb(ca, cb)}$.`,
+      vrai,
+      `$${comb(a, b)}$ a pour coordonnées $${coVcVf(w)}$ : ce sont celles de $\\vec{w}$ lues sur le dessin, donc $\\vec{w} = ${comb(a, b)}$.`,
+      flechesVf([["u", u, BLEU], ["v", v, ORANGE], ["w", w, VERT]]),
+    );
+  }
+}
+/** ★2 : les coordonnées de a u + b v. Pièges : le signe de b, abscisse et ordonnée échangées. */
+function genVfCombCoordonnees() {
+  for (;;) {
+    const u = petitVf(), v = petitVf();
+    const a = un([2, -1, -2, 3]), b = un([1, -1, 2]);
+    const w = { x: a * u.x + b * v.x, y: a * u.y + b * v.y };
+    const faux = [{ x: a * u.x - b * v.x, y: a * u.y - b * v.y }, { x: w.y, y: w.x }, { x: u.x + v.x, y: u.y + v.y }].filter((z) => z.x !== w.x || z.y !== w.y);
+    if (!faux.length) continue;
+    const vrai = Math.random() < 0.5;
+    const z = vrai ? w : un(faux);
+    return vf(
+      `Vrai ou faux : $${comb(a, b)}$ a pour coordonnées $${coVcVf(z)}$.`,
+      vrai,
+      `On lit $\\vec{u}\\,${coVcVf(u)}$ et $\\vec{v}\\,${coVcVf(v)}$, puis on multiplie et on ajoute coordonnée par coordonnée : $${comb(a, b)}\\,${coVcVf(w)}$.`,
+      flechesVf([["u", u, BLEU], ["v", v, ORANGE]]),
+    );
+  }
+}
+
 export const vecteurCombinaisonBank: TutorBankItemV4[] = [
+  gabVfComb("2de_vecteur_combinaison_lineaire_tpl_vf_multiple", MC, 1, "Compare les déplacements de w et de u : combien de fois u, et dans quel sens ?", genVfCombMultiple),
+  gabVfComb("2de_vecteur_combinaison_lineaire_tpl_vf_somme", MC, 1, "Lis les coordonnées de u et de v, ajoute-les, compare avec w.", genVfCombSomme),
+  gabVfComb("2de_vecteur_combinaison_lineaire_tpl_vf_combinaison", MC, 2, "Calcule les coordonnées de la combinaison et compare avec celles de w.", genVfCombCombinaison),
+  gabVfComb("2de_vecteur_combinaison_lineaire_tpl_vf_coordonnees", MC, 2, "Lis u et v sur le quadrillage, puis multiplie et ajoute coordonnée par coordonnée.", genVfCombCoordonnees),
   tpl("vecteur_combinaison_lineaire", 1, 1, "Multiplie chaque coordonnée, puis additionne.", () => {
     const { u, v } = base();
     const l = nz(-4, 4);
