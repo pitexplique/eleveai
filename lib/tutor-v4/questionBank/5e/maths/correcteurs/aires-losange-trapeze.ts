@@ -102,7 +102,47 @@ const calculTrapeze = (q: Q) => {
   return B && b && h ? reponseQcm(q, `(${B} + ${b}) × ${h} ÷ 2`) : ["longueurs illisibles"];
 };
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+const aireDite = (t: string) => { const m = t.match(/(\d+(?:,\d+)?) cm²\.$/); return m ? Number(m[1].replace(",", ".")) : null; };
+const corrVfLosange = (q: Q): string[] => {
+  const c = q.canvas as any;
+  const a = legende(c?.sideLabels?.AC), b = legende(c?.sideLabels?.BD), cote = legende(c?.sideLabels?.AB);
+  if (!a || !b || !/losange/.test(q.text)) return ["diagonales absentes ou phrase sans losange"];
+  const p: string[] = [];
+  if (cote && Math.abs(4 * cote.x * cote.x - a.x * a.x - b.x * b.x) > 1e-6) p.push(`côté ${cote.x} incompatible avec les diagonales`);
+  const P = c.points;
+  if (Math.abs(P.A.x - P.C.x) > 0.5 || Math.abs(P.B.y - P.D.y) > 0.5) p.push("diagonales non perpendiculaires sur le dessin");
+  const d = aireDite(q.text);
+  if (d == null) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfReponse(q, Math.abs(d - (a.x * b.x) / 2) < 1e-9, `${(a.x * b.x) / 2} cm²`)];
+};
+const corrVfTrapeze = (q: Q): string[] => {
+  const c = q.canvas as any;
+  const B = legende(c?.sideLabels?.CD), b = legende(c?.sideLabels?.AB), h = legende(c?.height?.label), o = legende(c?.sideLabels?.BC);
+  if (!B || !b || !h || !/trapèze/.test(q.text)) return ["bases ou hauteur absentes"];
+  const p: string[] = [];
+  if (b.x >= B.x) p.push("petite base ≥ grande base");
+  if (o && o.x <= h.x) p.push("côté oblique plus court que la hauteur");
+  if (Math.abs(c.points.A.y - c.points.B.y) > 0.5 || Math.abs(c.points.C.y - c.points.D.y) > 0.5) p.push("bases non parallèles sur le dessin");
+  const d = aireDite(q.text);
+  if (d == null) return [...p, `phrase non lue : ${q.text}`];
+  const juste = ((B.x + b.x) * h.x) / 2;
+  return [...p, ...vfReponse(q, Math.abs(d - juste) < 1e-9, `${juste} cm²`)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  aire_losange_tpl_vf_dessin: corrVfLosange,
+  aire_losange_tpl_vf_dessin_2: corrVfLosange,
+  aire_trapeze_tpl_vf_dessin: corrVfTrapeze,
+  aire_trapeze_tpl_vf_dessin_2: corrVfTrapeze,
   aire_losange_tpl_1: aireDepuis(([D, d]) => (D * d) / 2),
   aire_losange_tpl_2: calculLosange,
   aire_losange_tpl_3: losangeFigure,

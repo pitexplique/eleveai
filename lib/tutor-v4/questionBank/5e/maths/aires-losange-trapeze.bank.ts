@@ -7,6 +7,7 @@
 // ⛔ ★1-★2 : phrase courte, sans contexte. ★3 : retrouver une dimension, figures en contexte.
 
 import type { QuadrilatereCanvasData } from "@/lib/tutor-v4/types_canvas";
+import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { entre, expliquer, fabriqueGabarits, fr, mesure, qcm, un, UNITES } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 
 const tpl = fabriqueGabarits("5e", "aire_surface", ["aire", "quadrilatere", "canvas"]);
@@ -132,7 +133,71 @@ const TRAPEZES: { nom: string; u: string; B: [number, number]; h: [number, numbe
 
 const ajuster = (x: number, pair: boolean) => (pair && x % 2 ? x + 1 : x);
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; les mesures sont ÉCRITES sur la figure, la phrase
+// donne l'aire, juste ou avec l'erreur classique. Correcteurs :
+// correcteurs/aires-losange-trapeze.ts (corrVf…).
+function vfLT(text: string, vrai: boolean, def: string, calcul: string, canvas: QuadrilatereCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: qcm(vrai ? "vrai" : "faux", [vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expliquer(def, "on lit les mesures sur la figure.", calcul, vrai ? "Vrai." : "Faux."),
+    canvas,
+  };
+}
+/** Losange, diagonales écrites ; ★2 : le côté aussi (le piège : côté × côté, comme un carré). */
+const LOSANGES_COTE: [number, number, number][] = [[8, 6, 5], [16, 12, 10], [24, 10, 13], [30, 16, 17], [24, 18, 15]];
+function genVfLosange(etoile: 1 | 2) {
+  for (;;) {
+    const [D, d, c] = etoile === 1 ? [...diagonales(14), 0] : un(LOSANGES_COTE);
+    const juste = (D * d) / 2;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : etoile === 1 ? un([D * d, D + d, 2 * (D + d)]) : un([c * c, D * d, c * D]);
+    if (!vrai && dit === juste) continue;
+    const fig = figLosange(D, d, { ac: `${D} cm`, bd: `${d} cm` });
+    if (c) fig.sideLabels = { ...fig.sideLabels, AB: `${c} cm` };
+    return vfLT(
+      un([`Vrai ou faux : l’aire du losange vaut ${fr(dit)} cm².`, `Vrai ou faux : ce losange a une aire de ${fr(dit)} cm².`]),
+      vrai,
+      DEF_L,
+      `${D} × ${d} ÷ 2 = ${fr(juste)} cm².`,
+      fig,
+    );
+  }
+}
+/** Trapèze, bases et hauteur écrites ; ★2 : le côté oblique aussi (le piège : le prendre pour la hauteur). */
+function genVfTrapeze(etoile: 1 | 2) {
+  for (;;) {
+    const [B, b, h] = trapeze();
+    if (B > 14 || h > 10) continue;
+    const o = h + entre(1, 3);
+    const juste = ((B + b) * h) / 2;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : etoile === 1 ? un([(B + b) * h, B * h, (B * b * h) / 2]) : un([((B + b) * o) / 2, (B + b) * h]);
+    if (!vrai && (dit === juste || !Number.isInteger(2 * dit))) continue;
+    return vfLT(
+      un([`Vrai ou faux : l’aire du trapèze vaut ${fr(dit)} cm².`, `Vrai ou faux : ce trapèze a une aire de ${fr(dit)} cm².`]),
+      vrai,
+      DEF_T,
+      `(${B} + ${b}) × ${h} ÷ 2 = ${fr(juste)} cm².`,
+      figTrapeze(B, b, h, { B: `${B} cm`, b: `${b} cm`, h: `${h} cm`, ...(etoile === 2 ? { oblique: `${o} cm` } : {}) }),
+    );
+  }
+}
+const gabLT = (microId: string, suffixe: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfLT>) =>
+  ({ kind: "template", id: `${microId}_tpl_${suffixe}`, niveau: "5e", matiere: "maths", notionId: "aire_surface", microId, difficulty, theme: "neutral", hint, tags: ["aire", "quadrilatere", "canvas", "vrai_faux", "template"], generate }) as TutorBankItemV4;
+
 export const airesLosangeTrapezeBank = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabLT("aire_losange", "vf_dessin", 1, "Diagonale × diagonale ÷ 2.", () => genVfLosange(1)),
+  gabLT("aire_losange", "vf_dessin_2", 2, "Les diagonales, pas le côté : D × d ÷ 2.", () => genVfLosange(2)),
+  gabLT("aire_trapeze", "vf_dessin", 1, "(grande base + petite base) × hauteur ÷ 2.", () => genVfTrapeze(1)),
+  gabLT("aire_trapeze", "vf_dessin_2", 2, "La hauteur est le trait droit, pas le côté penché.", () => genVfTrapeze(2)),
   /* ===== AIRE DU LOSANGE ===== */
 
   tpl("aire_losange", 1, 1, "Aire du losange = diagonale × diagonale ÷ 2.", () => {
