@@ -50,6 +50,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, collections, deuxObjetsCp, entre, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -399,7 +400,49 @@ function histoirePose(n: readonly number[]) {
   return `${s.qui} ${n.map((x, i) => `${x} ${s.pl} ${jours[i]}`).join(n.length === 2 ? " et " : ", ").replace(/, ([^,]*)$/, " et $1")}. ${fin}`;
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Deux collections d'objets, une
+// phrase courte, le résultat jamais écrit. Pièges : un de trop ou de moins, le
+// plus grand groupe pris pour le total, le total pris pour l'écart.
+// Correcteurs : correcteurs/addition-soustraction.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 sens de l'addition : deux collections du même objet ; « en tout, il y a n pommes ». */
+function genVfEnTout() {
+  const o = objetCp();
+  const a = entre(2, 7), b = entre(2, 7);
+  const vrai = pileOuFace();
+  const dit = vrai ? a + b : autreQue(a + b, [a + b + 1, a + b - 1, Math.max(a, b)]);
+  return vfCp(`en tout, il y a ${dit} ${o.mots}.`, vrai, `${a} ${o.mots} et ${b} ${o.mots} : ${a} + ${b} = ${a + b}.`,
+    collections([{ quoi: o.quoi, nombre: a }, { quoi: o.quoi, nombre: b }]));
+}
+/** ★1 signe égal : deux collections ; « 4 + 3 = 7 ». Pièges : ± 1, a + b + 2. */
+function genVfEgalite() {
+  const o = objetCp();
+  const a = entre(2, 7), b = entre(2, 7);
+  const vrai = pileOuFace();
+  const dit = vrai ? a + b : autreQue(a + b, [a + b + 1, a + b - 1, a + b + 2]);
+  return vfCp(`${a} + ${b} = ${dit}.`, vrai, `${a} ${o.mots} et ${b} ${o.mots}, cela fait ${a + b} ${o.mots} : ${a} + ${b} = ${a + b}.`,
+    collections([{ quoi: o.quoi, nombre: a }, { quoi: o.quoi, nombre: b }]));
+}
+/** ★2 l'écart : deux collections ; « il y a 2 pommes de plus ». Pièges : le total, le grand nombre, ± 1. */
+function genVfDePlus() {
+  const [x, y] = deuxObjetsCp();
+  const ny = entre(2, 8);
+  const nx = ny + entre(1, 4);
+  const e = nx - ny;
+  const vrai = pileOuFace();
+  const dit = vrai ? e : autreQue(e, [nx + ny, nx, e + 1, e - 1]);
+  const groupes = [{ quoi: x.quoi, nombre: nx }, { quoi: y.quoi, nombre: ny }];
+  return vfCp(`il y a ${dit} ${x.mots} de plus.`, vrai, `${nx} ${x.mots} et ${ny} ${y.mots} : ${nx} − ${ny} = ${e}. Il y a ${e} ${x.mots} de plus.`,
+    collections(pileOuFace() ? groupes : groupes.reverse()));
+}
+
 export const additionSoustractionBank: TutorBankItemV4[] = [
+  gabVfCp("cp_add_sens_tpl_vf_en_tout", "addition_soustraction", "cp_add_sens", 1, "Compte les deux groupes ensemble.", genVfEnTout),
+  gabVfCp("cp_signe_egal_tpl_vf_egalite", "addition_soustraction", "cp_signe_egal", 1, "Compte tous les objets.", genVfEgalite),
+  gabVfCp("cp_sous_sens_tpl_vf_de_plus", "addition_soustraction", "cp_sous_sens", 2, "Fais des paires : combien restent seuls ?", genVfDePlus),
   /* =========================================================
      CP_ADD_SENS — ce que veut dire additionner
   ========================================================= */

@@ -4,8 +4,10 @@
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
 import { CORRECTEURS as calculMental } from "./calcul-mental";
+import { CORRECTEURS as additionSoustraction } from "./addition-soustraction";
 
 export const CORRECTEURS_CP: CorrecteursMaths = {
   ...nombresEntiers,
   ...calculMental,
+  ...additionSoustraction,
 };
