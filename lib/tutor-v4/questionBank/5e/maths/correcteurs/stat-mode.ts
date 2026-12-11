@@ -53,7 +53,32 @@ const modeEnMot = (q: Q) => {
   return pb ? [pb] : [...sansSurlignage(q), ...reponseQcm(q, String(modes(s)[0]))];
 };
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les bâtons et on décide.
+const corrVfMode = (q: Q): string[] => {
+  const s = figure(q);
+  const c = q.canvas as any;
+  const p: string[] = [...sansSurlignage(q)];
+  if (c?.kind !== "stat_graph" || c.display?.showValues !== false || !c.display?.showAxis) p.push("bâtons sans valeur écrite, axe gradué attendus");
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const m = modes(s);
+  let vrai: boolean | null = null;
+  let r: RegExpMatchArray | null;
+  if (/deux modes/.test(q.text)) vrai = m.length === 2;
+  else if ((r = q.text.match(/mode est « ([^»]+) »|mode est (\d+)|: (\d+) est le mode/))) {
+    if (m.length !== 1) p.push(modeUnique(s)!);
+    const dit = r[1] ?? Number(r[2] ?? r[3]);
+    vrai = m.length === 1 && m[0] === dit;
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${q.text}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  stat_mode_tpl_vf_nombre: corrVfMode,
+  stat_mode_tpl_vf_mot: corrVfMode,
+  stat_mode_tpl_vf_deux: corrVfMode,
   stat_mode_tpl_1: modeNumerique(vrac),
   stat_mode_tpl_2: modeNumerique(figure),
   stat_mode_tpl_3: modeNumerique(figure),

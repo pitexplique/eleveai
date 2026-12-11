@@ -92,7 +92,49 @@ const CTX_MOT = [
   { t: "Un club de lecture note la langue des livres lus.", c: ["Français", "Anglais", "Arabe", "Espagnol", "Italien"], q: "Quelle langue est le mode ?" },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e). Frédéric : « trop de
+// phrases ; il manque des questions courtes, style vrai ou faux, avec dessin » ;
+// « fais pareil pour la 5e ». Le mode se LIT sur les bâtons (axe gradué, aucune
+// valeur écrite). Ids écrits en toutes lettres : `tpl()` numérote les autres.
+// Correcteur : correcteurs/stat-mode.ts (corrVfMode).
+// =====================================================================
+const vfMode = (text: string, vrai: boolean, explanation: string, canvas: CanvasFigure) =>
+  ({ text, format: "qcm", choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas }) as TutorGeneratedQuestionV4;
+const gabVfMode = (id: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 =>
+  ({ kind: "template", id, niveau: "5e", matiere: "maths", notionId: "stat_statistique", microId: "stat_mode", difficulty, theme: "neutral", hint, tags: ["statistiques", "mode", "vrai_faux", "canvas", "template"], generate }) as unknown as TutorBankItemV4;
+/** ★1 : le mode est-il 7 ? Pièges : l'effectif du mode, la plus grande valeur, une autre valeur. */
+function genVfModeNombre(): TutorGeneratedQuestionV4 {
+  const v = valeurs(entre(4, 5), 1, 15);
+  const e = effectifs(v.length, 1, entre(4, 7));
+  const j = leMode(v, e) as number;
+  const vrai = Math.random() < 0.5;
+  const faux = [Math.max(...e), Math.max(...v), un(v)].filter((x) => x !== j);
+  const dit = vrai ? j : un(faux);
+  return vfMode(un([`Vrai ou faux : le mode est ${dit}.`, `Vrai ou faux : ${dit} est le mode.`]), vrai, expliquer(DEF, "le plus haut bâton montre le plus grand effectif ; le mode est la valeur écrite dessous.", dire(v, e, j), `le mode est ${j} : ${vrai ? "vrai" : "faux"}.`), baton(v, e));
+}
+/** ★1 : le mode est-il « bleu » ? Piège : une autre réponse. */
+function genVfModeMot(): TutorGeneratedQuestionV4 {
+  const c = un(CATEGORIES).slice(0, entre(3, 5));
+  const e = effectifs(c.length, 1, entre(4, 7));
+  const j = leMode(c, e) as string;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? j : un(c.filter((x) => x !== j));
+  return vfMode(`Vrai ou faux : le mode est « ${dit} ».`, vrai, expliquer(DEF, "le mode existe aussi quand les réponses sont des mots : la plus haute barre.", dire(c, e, j), `le mode est « ${j} » : ${vrai ? "vrai" : "faux"}.`), baton(c, e, "barres"));
+}
+/** ★2 : la série a-t-elle deux modes ? Deux bâtons à égalité tout en haut, ou un seul. */
+function genVfModeDeux(): TutorGeneratedQuestionV4 {
+  const v = valeurs(entre(4, 5), 1, 15);
+  const vrai = Math.random() < 0.5;
+  const e = effectifs(v.length, vrai ? 2 : 1, entre(4, 7));
+  const m = v.filter((_, i) => e[i] === Math.max(...e));
+  return vfMode(un([`Vrai ou faux : cette série a deux modes.`, `Vrai ou faux : il y a deux modes ici.`]), vrai, expliquer(DEF, "on regarde combien de bâtons atteignent la plus grande hauteur.", `le plus grand effectif est ${Math.max(...e)} : ${m.length === 2 ? `${m[0]} et ${m[1]} l'atteignent, deux modes` : `seul ${m[0]} l'atteint, un seul mode`}.`, vrai ? "vrai." : "faux."), baton(v, e));
+}
+
 export const statModeBank: TutorBankItemV4[] = [
+  gabVfMode("stat_mode_tpl_vf_nombre", 1, "Le mode est sous le plus haut bâton.", genVfModeNombre),
+  gabVfMode("stat_mode_tpl_vf_mot", 1, "Le mode : la réponse de la plus haute barre.", genVfModeMot),
+  gabVfMode("stat_mode_tpl_vf_deux", 2, "Combien de bâtons montent tout en haut ?", genVfModeDeux),
   tpl(1, "Le mode : la valeur qui revient le plus souvent.", () => {
     const v = valeurs(entre(4, 5), 1, 20);
     const e = effectifs(v.length, 1, entre(3, 5));
