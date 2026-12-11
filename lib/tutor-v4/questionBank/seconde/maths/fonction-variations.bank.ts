@@ -12,6 +12,7 @@
 //   variation_extremum  — Identifier minimum et maximum
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, ligneBrisee, nbL, pile, repere, sommetsAuHasard, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copie = [...arr];
@@ -81,7 +82,107 @@ function parabole(
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la courbe (ligne brisée à sommets entiers) ou sur le tableau de variations.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-fonction-variations.ts.
+// =====================================================================
+const gabVfVar = gabaritVf("seconde", "fonction_variations_extremums");
+type Sommet = { x: number; y: number };
+const dessinVar = (s: Sommet[]) => ({ ...repere(-5, 5, -5, 5, [ligneBrisee("f", s)]), titre: "Courbe de f" }) as CanvasFigure;
+/** Le sens de la ligne brisée entre a et b : « croissante », « décroissante » ou « aucun ». */
+function sensBrisee(s: Sommet[], a: number, b: number): string {
+  const y = (x: number) => s.find((p) => p.x === x)!.y;
+  const pas: number[] = [];
+  for (let x = a; x < b; x++) pas.push(y(x + 1) - y(x));
+  return pas.every((d) => d > 0) ? "croissante" : pas.every((d) => d < 0) ? "décroissante" : "aucun";
+}
+/** ★1 : f croissante (ou décroissante) sur [a ; b] ? Pièges : le sens contraire, un intervalle qui passe un sommet. */
+function genVfVarSens() {
+  const s = sommetsAuHasard(-4, 4, -5, 5);
+  const cas: { a: number; b: number; sens: string }[] = [];
+  for (let a = -4; a <= 3; a++) for (let b = a + 1; b <= Math.min(4, a + 3); b++) cas.push({ a, b, sens: sensBrisee(s, a, b) });
+  const vrai = pile();
+  const c = vrai ? un(cas.filter((k) => k.sens !== "aucun")) : un(cas);
+  const mot = vrai ? c.sens : c.sens === "croissante" ? "décroissante" : c.sens === "décroissante" ? "croissante" : un(["croissante", "décroissante"]);
+  const dit = c.sens === "aucun" ? "monte puis descend (ou l'inverse)" : c.sens === "croissante" ? "monte tout le long" : "descend tout le long";
+  return vf(`Vrai ou faux : $f$ est ${mot} sur $[${nbL(c.a)} ; ${nbL(c.b)}]$.`, vrai, `De $x = ${nbL(c.a)}$ à $x = ${nbL(c.b)}$, la courbe ${dit}.`, dessinVar(s));
+}
+/** ★1-★2 : le maximum (minimum) vaut k ? atteint en x = a ? Pièges : l'abscisse pour la valeur, l'autre extremum. */
+function genVfVarExtremum() {
+  const s = sommetsAuHasard(-4, 4, -5, 5);
+  const ys = s.map((p) => p.y);
+  const max = pile();
+  const mot = max ? "maximum" : "minimum";
+  const juste = max ? Math.max(...ys) : Math.min(...ys);
+  const autre = max ? Math.min(...ys) : Math.max(...ys);
+  const ou = s.filter((p) => p.y === juste).map((p) => p.x);
+  const vrai = pile();
+  const expl = `Le point le plus ${max ? "haut" : "bas"} de la courbe a pour ordonnée $${nbL(juste)}$, atteinte en $x = ${ou.map(nbL).join("$ et $x = ")}$.`;
+  if (pile()) {
+    // La valeur du maximum.
+    const faux = [ou[0], autre, max ? juste - 1 : juste + 1].filter((v) => v !== juste);
+    const k = vrai ? juste : un(faux);
+    return vf(`Vrai ou faux : le ${mot} de $f$ sur $[-4 ; 4]$ est $${nbL(k)}$.`, vrai, expl, dessinVar(s));
+  }
+  // Où il est atteint.
+  const faux = [juste, ...s.filter((p) => p.y === autre).map((p) => p.x), ent(-4, 4)].filter((x) => Math.abs(x) <= 4 && !ou.includes(x));
+  const a = vrai || !faux.length ? un(ou) : un(faux);
+  return vf(`Vrai ou faux : $f$ atteint son ${mot} en $x = ${nbL(a)}$.`, ou.includes(a), expl, dessinVar(s));
+}
+/** Un tableau de variations à 4 bornes, sens alternés. */
+function tableauVar() {
+  const bornes = [-5, ent(-3, -1), ent(1, 3), 5];
+  let v = ent(-3, 3);
+  const monte0 = pile();
+  const valeurs = [v];
+  for (let i = 0; i < 3; i++) {
+    const monte = i % 2 === 0 ? monte0 : !monte0;
+    v = monte ? v + ent(2, 5) : v - ent(2, 5);
+    valeurs.push(v);
+  }
+  const cv = { kind: "tableau_variations", titre: "Variations de f", bornes: bornes.map(nbL), variations: { label: "f(x)", valeurs: valeurs.map(nbL) } } as CanvasFigure;
+  return { bornes, valeurs, cv };
+}
+/** ★1 : lire le sens sur le tableau. Piège : le sens contraire. */
+function genVfVarTabSens() {
+  const { bornes, valeurs, cv } = tableauVar();
+  const i = ent(0, 2);
+  const sens = valeurs[i + 1] > valeurs[i] ? "croissante" : "décroissante";
+  const vrai = pile();
+  const mot = vrai ? sens : sens === "croissante" ? "décroissante" : "croissante";
+  return vf(
+    `Vrai ou faux : $f$ est ${mot} sur $[${nbL(bornes[i])} ; ${nbL(bornes[i + 1])}]$.`,
+    vrai,
+    `Sur $[${nbL(bornes[i])} ; ${nbL(bornes[i + 1])}]$, la flèche ${sens === "croissante" ? "monte" : "descend"} : $f$ y est ${sens}.`,
+    cv,
+  );
+}
+/** ★2 : comparer f(u) et f(w) dans un même intervalle. Piège : garder l'ordre quand f décroît. */
+function genVfVarTabComparer() {
+  const { bornes, valeurs, cv } = tableauVar();
+  const i = ent(0, 2);
+  const u = ent(bornes[i], bornes[i + 1] - 1);
+  const w = ent(u + 1, bornes[i + 1]);
+  const monte = valeurs[i + 1] > valeurs[i];
+  const signe = pile() ? "<" : ">";
+  const vrai = signe === "<" ? monte : !monte;
+  return vf(
+    `Vrai ou faux : $f(${nbL(u)}) ${signe} f(${nbL(w)})$.`,
+    vrai,
+    `$${nbL(u)}$ et $${nbL(w)}$ sont dans $[${nbL(bornes[i])} ; ${nbL(bornes[i + 1])}]$, où $f$ est ${monte ? "croissante : elle garde l'ordre, $f(" + nbL(u) + ") < f(" + nbL(w) + ")$" : "décroissante : elle renverse l'ordre, $f(" + nbL(u) + ") > f(" + nbL(w) + ")$"}.`,
+    cv,
+  );
+}
+
 export const fonctionVariationsBank: TutorBankItemV4[] = [
+  gabVfVar("seconde_var_tpl_vf_sens", "variation_croissance", 1, "Suis la courbe de gauche à droite : si elle monte tout le long, f est croissante.", genVfVarSens),
+  gabVfVar("seconde_var_tpl_vf_extremum", "variation_extremum", 2, "Le maximum est l'ordonnée du point le plus haut ; il est atteint à son abscisse.", genVfVarExtremum),
+  gabVfVar("seconde_var_tpl_vf_tab_sens", "variation_tableau", 1, "Une flèche qui monte : f est croissante sur cet intervalle.", genVfVarTabSens),
+  gabVfVar("seconde_var_tpl_vf_tab_comparer", "variation_tableau", 2, "Croissante : l'ordre est gardé. Décroissante : l'ordre est renversé.", genVfVarTabComparer),
   /* ===================== VARIATION_TABLEAU ===================== */
 
   {
