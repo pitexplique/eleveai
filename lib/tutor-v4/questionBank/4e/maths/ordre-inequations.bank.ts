@@ -11,6 +11,7 @@
 
 import { entre, expliquer, melange, qcm, un } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 import type { NumberLineCanvasData } from "@/lib/tutor-v4/types_canvas";
+import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { fabriqueInsecable } from "./outils-insecables";
 
 const tpl = fabriqueInsecable("ordre_inequations", ["inégalité", "inéquation", "ordre"]);
@@ -250,8 +251,8 @@ function genVfOrdreDroite() {
     },
   );
 }
-function gabVfIneq(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown) {
-  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "ordre_inequations", microId, difficulty, theme: "neutral", hint, tags: ["inégalité", "inéquation", "ordre", "vrai_faux", "canvas", "template"], generate };
+function gabVfIneq(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "ordre_inequations", microId, difficulty, theme: "neutral", hint, tags: ["inégalité", "inéquation", "ordre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
 }
 
 export const ordreInequationsBank = [
