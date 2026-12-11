@@ -40,7 +40,7 @@ function genMax(): QVf {
   const i = v.indexOf(Math.max(...v));
   const vrai = pile();
   const k = vrai ? i : un([0, 1, 2, 3].filter((j) => j !== i));
-  return vf(`${x.lignes[k].toLowerCase()}, il y a eu le plus de ${x.unite}.`, vrai, `Méthode : on cherche le plus grand nombre du tableau.\n\nC’est ${v[i]}, le ${x.lignes[i].toLowerCase()}.`, tab(x.titre, [x.entete], x.lignes.map((label, j) => ({ label, values: [v[j]] }))));
+  return vf(`${x.lignes[k].toLowerCase()}, il y a eu le plus ${/^[aeiouéè]/.test(x.unite) ? "d’" : "de "}${x.unite}.`, vrai, `Méthode : on cherche le plus grand nombre du tableau.\n\nC’est ${v[i]}, le ${x.lignes[i].toLowerCase()}.`, tab(x.titre, [x.entete], x.lignes.map((label, j) => ({ label, values: [v[j]] }))));
 }
 /** ★1 tableau_completer : le total (non écrit). Pièges : ± 1, ± 10. */
 function genTotal(): QVf {

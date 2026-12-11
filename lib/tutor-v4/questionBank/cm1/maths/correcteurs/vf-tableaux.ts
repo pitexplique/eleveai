@@ -18,7 +18,7 @@ function corrVfTableau(q: Q): string[] {
     if (!r || k < 0) return [...p, "ligne ou colonne absente"];
     if (new Set(rows.flatMap((x) => x.values)).size !== rows.length * c.headers.length) p.push("deux cases égales : la lecture est ambiguë");
     vrai = r.values[k] === Number(m[1]);
-  } else if ((m = t.match(/: ([a-z]+), il y a eu le plus de [a-z]+\.$/))) {
+  } else if ((m = t.match(/: ([a-z]+), il y a eu le plus (?:de |d’)[a-z]+\.$/))) {
     const r = ligne(m[1]);
     if (!r) return [...p, "jour absent"];
     if (new Set(col1).size !== col1.length) p.push("deux jours égaux");
