@@ -27,6 +27,8 @@
 
 import type { TutorBankItemV4, TutorGeneratedQuestionV4, CanvasFigure } from "@/lib/tutor-v4/types";
 
+import * as V from "./vf-dessin";
+
 type Q = TutorGeneratedQuestionV4;
 type Etoile = 1 | 2 | 3 | 4 | 5;
 
@@ -2003,7 +2005,97 @@ const LINEARITE: TutorBankItemV4[] = [
   }),
 ];
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur le diagramme (aucune valeur écrite dessus). Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-statistiques-descriptives.ts.
+ * ===================================================================== */
+const gabVfSd = V.gabaritVf("seconde", "statistiques_descriptives");
+/** Un diagramme en bâtons : valeurs entières consécutives, effectifs lus sur l'axe. */
+function vfBatons() {
+  const v0 = V.ent(0, 12);
+  const k = V.ent(5, 6);
+  const valeurs = Array.from({ length: k }, (_, i) => v0 + i);
+  const eff = valeurs.map(() => V.ent(1, 9));
+  const cv = {
+    kind: "stat_graph",
+    graphType: "batons",
+    title: "Effectif de chaque valeur",
+    data: valeurs.map((v, i) => ({ label: String(v), value: eff[i] })),
+    display: { showLabels: true, showValues: false, showAxis: true, step: 1, axeY: "effectif" },
+    size: { width: 340, height: 230 },
+  } as CanvasFigure;
+  return { valeurs, eff, cv };
+}
+/** ★1 : la valeur v a-t-elle l'effectif n ? Pièges : une graduation de trop, le bâton voisin, la valeur elle-même. */
+function genVfSdBaton() {
+  const { valeurs, eff, cv } = vfBatons();
+  const i = V.ent(0, valeurs.length - 1);
+  const juste = eff[i];
+  const faux = [juste + 1, juste - 1, eff[i - 1], eff[i + 1], valeurs[i]].filter((n): n is number => n !== undefined && n !== juste && n >= 1 && n <= 9);
+  const vrai = V.pile() || !faux.length;
+  const n = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : la valeur $${valeurs[i]}$ a pour effectif $${n}$.`, vrai, `Le bâton de la valeur $${valeurs[i]}$ monte jusqu'à $${juste}$ sur l'axe vertical : son effectif est $${juste}$.`, cv);
+}
+/** Une boîte à moustaches lisible : cinq nombres multiples de 5, axe gradué de 5 en 5. */
+function vfBoite() {
+  const min = 5 * V.ent(0, 8);
+  const q1 = min + 5 * V.ent(1, 2);
+  const med = q1 + 5 * V.ent(1, 2);
+  const q3 = med + 5 * V.ent(1, 2);
+  const max = q3 + 5 * V.ent(1, 2);
+  const cv = {
+    kind: "diagramme_boite",
+    series: [{ min, q1, mediane: med, q3, max, couleur: "#2563eb" }],
+    min: min - 5,
+    max: max + 5,
+    step: 5,
+    display: { showAxis: true, showValues: false, showInfo: false },
+    size: { width: 340 },
+  } as CanvasFigure;
+  return { min, q1, med, q3, max, cv };
+}
+/** ★1 : la médiane vaut m ? Pièges : Q1, Q3, le milieu des moustaches. */
+function genVfSdMediane() {
+  const b = vfBoite();
+  const faux = [b.q1, b.q3, (b.min + b.max) / 2, b.med + 5].filter((m) => m !== b.med && Number.isInteger(m));
+  const vrai = V.pile();
+  const m = vrai ? b.med : V.un(faux);
+  return V.vf(`Vrai ou faux : la médiane vaut $${m}$.`, vrai, `La médiane est le trait à l'intérieur de la boîte : il est à $${b.med}$ sur l'axe.`, b.cv);
+}
+/** ★2 : l'écart interquartile vaut e ? Pièges : l'étendue, une demi-boîte. */
+function genVfSdEiq() {
+  const b = vfBoite();
+  const juste = b.q3 - b.q1;
+  const faux = [b.max - b.min, b.q3 - b.med, b.med - b.q1, juste + 5].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'écart interquartile vaut $${e}$.`, vrai, `La boîte va de $Q_1 = ${b.q1}$ à $Q_3 = ${b.q3}$ : l'écart interquartile est $${b.q3} - ${b.q1} = ${juste}$ (la longueur de la boîte, pas celle des moustaches).`, b.cv);
+}
+/** ★2 : au moins p % des valeurs sont ≤ v ? On lit Q1 (25 %), la médiane (50 %), Q3 (75 %). */
+function genVfSdPourcent() {
+  const b = vfBoite();
+  const reperes: [number, number, string][] = [[b.q1, 25, "Q_1"], [b.med, 50, "la médiane"], [b.q3, 75, "Q_3"]];
+  const vrai = V.pile();
+  const [v, g, nom] = vrai ? V.un(reperes) : V.un(reperes.slice(0, 2));
+  const p = vrai ? g : V.un([25, 50, 75].filter((x) => x > g));
+  const nomL = nom === "la médiane" ? "la médiane" : `$${nom}$`;
+  return V.vf(
+    `Vrai ou faux : au moins $${p}$ % des valeurs sont $\\leqslant ${v}$.`,
+    vrai,
+    `$${v}$ est ${nomL} : au moins $${g}$ % des valeurs lui sont inférieures ou égales${vrai ? "" : `, on ne peut pas en garantir $${p}$ %`}.`,
+    b.cv,
+  );
+}
+
 export const statistiquesDescriptivesBank: TutorBankItemV4[] = [
+  gabVfSd("seconde_stat_tpl_vf_baton", "stat_lire_serie", 1, "Lis la hauteur du bâton sur l'axe vertical.", genVfSdBaton),
+  gabVfSd("seconde_stat_tpl_vf_mediane", "stat_mediane_quartiles", 1, "La médiane est le trait dans la boîte.", genVfSdMediane),
+  gabVfSd("seconde_stat_tpl_vf_eiq", "stat_ecart_interquartile", 2, "Écart interquartile = Q3 − Q1 : la longueur de la boîte.", genVfSdEiq),
+  gabVfSd("seconde_stat_tpl_vf_pourcent", "stat_interpreter", 2, "Q1 : 25 % ; médiane : 50 % ; Q3 : 75 % des valeurs au plus.", genVfSdPourcent),
   ...LIRE,
   ...MOYENNE,
   ...PONDEREE,
