@@ -1038,7 +1038,75 @@ function corrRelNeuf(q: Q): string[] {
   return INCONNUE;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On remesure l'angle sur les coordonnées du canvas et on juge la phrase nous-mêmes.
+/** L'angle (en degrés, 0 → 180) de sommet s entre les points a et b d'un canvas construction. */
+function angleConstruction(q: Q, s: string, a: string, b: string): number | null {
+  const c = q.canvas as any;
+  if (c?.kind !== "construction") return null;
+  const P = (id: string) => c.points.find((p: any) => p.id === id);
+  const [S, A, B] = [P(s), P(a), P(b)];
+  if (!S || !A || !B) return null;
+  const u = { x: A.x - S.x, y: A.y - S.y }, v = { x: B.x - S.x, y: B.y - S.y };
+  const cos = (u.x * v.x + u.y * v.y) / (Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y));
+  return (Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI;
+}
+function vfBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  const c = q.canvas as any;
+  if (!c) p.push("il faut un dessin");
+  if (c?.kind === "construction" && (c.angles ?? []).some((x: any) => x.droit || (x.texte && x.texte !== ""))) p.push("le dessin écrit une mesure ou un petit carré");
+  return p;
+}
+const vfAttendu = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+function corrVfAngleNature(q: Q): string[] {
+  const p = vfBase(q);
+  const v = angleConstruction(q, "S", "D", "G");
+  if (v === null) return [...p, "il faut un angle tracé S, D, G"];
+  const dit = natureLue(q.text);
+  if (dit !== "aigu" && dit !== "obtus") return [...p, `nature non lue : ${q.text}`];
+  if (Math.abs(v - 90) < 15) p.push(`angle trop proche de 90° pour l’œil (${v.toFixed(0)}°)`);
+  return [...p, ...vfAttendu(q, (v < 90 ? "aigu" : "obtus") === dit, `${v.toFixed(0)}°`)];
+}
+function corrVfAngleDroit(q: Q): string[] {
+  const p = vfBase(q);
+  const v = angleConstruction(q, "S", "D", "G");
+  if (v === null) return [...p, "il faut un angle tracé S, D, G"];
+  if (!/est droit\.$/.test(q.text)) return [...p, `phrase non lue : ${q.text}`];
+  const droit = Math.abs(v - 90) < 0.5;
+  if (!droit && Math.abs(v - 90) < 20) p.push(`un faux droit trop proche de 90° (${v.toFixed(0)}°)`);
+  return [...p, ...vfAttendu(q, droit, `${v.toFixed(0)}°`)];
+}
+function corrVfAngleRapporteur(q: Q): string[] {
+  const p = vfBase(q);
+  const c = q.canvas as any;
+  if (c?.kind !== "angle" || !c.angle.display?.showProtractor) return [...p, "il faut un angle sur son rapporteur"];
+  if (c.angle.display.showMeasure) p.push("le rapporteur écrit la mesure");
+  p.push(...canvasAngle(q));
+  const n = q.text.match(/\b([A-Z]{3})\b/)?.[1];
+  const l = c.angle.labels;
+  if (!n || n[1] !== l.vertex || !((n[0] === l.left && n[2] === l.right) || (n[0] === l.right && n[2] === l.left))) p.push(`nom de l’énoncé ${n}, dessin ${l.left}${l.vertex}${l.right}`);
+  const d = degres(q.text);
+  if (d.length !== 1) return [...p, `mesure non lue : ${q.text}`];
+  return [...p, ...vfAttendu(q, d[0] === c.angle.angleDeg, `${c.angle.angleDeg}°`)];
+}
+function corrVfAngleComparer(q: Q): string[] {
+  const p = vfBase(q);
+  const a = angleConstruction(q, "S1", "D1", "G1"), b = angleConstruction(q, "S2", "D2", "G2");
+  if (a === null || b === null) return [...p, "il faut deux angles"];
+  if (Math.abs(a - b) < 25) p.push(`deux angles trop proches pour l’œil (${a.toFixed(0)}° et ${b.toFixed(0)}°)`);
+  const cote = q.text.match(/angle de (gauche|droite) est le plus grand/)?.[1];
+  if (!cote) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfAttendu(q, cote === "gauche" ? a > b : b > a, `${a.toFixed(0)}° à gauche, ${b.toFixed(0)}° à droite`)];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  angle_reconnaitre_tpl_vf_nature: corrVfAngleNature, angle_droit_tpl_vf_oeil: corrVfAngleDroit,
+  angle_mesurer_tpl_vf_rapporteur: corrVfAngleRapporteur, angle_mesurer_tpl_vf_rapporteur_double: corrVfAngleRapporteur,
+  angle_comparer_tpl_vf_deux: corrVfAngleComparer,
   angle_reconnaitre_tpl_sommet_figure: nu(corrRec1), angle_reconnaitre_tpl_sommet_nom: nu(corrRec1), angle_reconnaitre_tpl_nom_figure: nu(corrRec1), angle_reconnaitre_tpl_cotes: nu(corrRec1), angle_reconnaitre_tpl_verdict: nu(corrRec1),
   angle_reconnaitre_tpl_nature_mesure: nu(corrRec2), angle_reconnaitre_tpl_nature_figure: nu(corrRec2), angle_reconnaitre_tpl_mesure_pour_nature: nu(corrRec2), angle_reconnaitre_tpl_intervalle: nu(corrRec2), angle_reconnaitre_tpl_compter_nature: nu(corrRec2), angle_reconnaitre_tpl_origine: nu(corrRec2),
   angle_droit_tpl_codage: nu(corrDroit1), angle_droit_tpl_mesure_verdict: nu(corrDroit1), angle_droit_tpl_signe: nu(corrDroit1), angle_droit_tpl_outil: nu(corrDroit1), angle_droit_tpl_trouver: nu(corrDroit1),

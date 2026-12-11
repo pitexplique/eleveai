@@ -1952,7 +1952,82 @@ function genRelTourComplet(): G {
   ]), r, `Un tour complet fait 360°. 360 − ${x} − ${y} = ${r}°.`, fig);
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 6 à 8 mots, la réponse se LIT sur le dessin, qui
+// ne l'écrit jamais (ni mesure, ni petit carré). Pièges : la mauvaise graduation
+// du rapporteur (180 − v), les longs côtés pris pour un grand angle.
+// Correcteurs : correcteurs/angles.ts (corrVfAngle…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfA(text: string, vrai: boolean, explication: string, canvas: FigAngle): G {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★1 : aigu ou obtus, à l'œil. */
+function genVfAngleNature(): G {
+  const v = mesureFranche();
+  const juste = v < 90 ? "aigu" : "obtus";
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : juste === "aigu" ? "obtus" : "aigu";
+  return vfA(
+    pick([`Vrai ou faux : cet angle est ${dit}.`, `Vrai ou faux : l’angle dessiné est ${dit}.`]),
+    vrai,
+    `L’angle est ${v < 90 ? "plus fermé" : "plus ouvert"} que le coin de l’équerre : il est ${juste}. ${REGLE_NATURE}`,
+    angleTrace(v, null, "", { mesure: "rien" }),
+  );
+}
+/** ★1 : droit ou pas, à l'œil (pas de petit carré). */
+function genVfAngleDroit(): G {
+  const droit = Math.random() < 0.5;
+  const v = droit ? 90 : pick([50, 55, 60, 65, 115, 120, 125, 130]);
+  return vfA(
+    pick(["Vrai ou faux : cet angle est droit.", "Vrai ou faux : l’angle dessiné est droit."]),
+    droit,
+    droit ? "Le coin de l’équerre colle aux deux côtés : l’angle est droit." : `Le coin de l’équerre ne colle pas : l’angle est ${v < 90 ? "trop fermé (aigu)" : "trop ouvert (obtus)"}.`,
+    angleTrace(v, null, "", { mesure: "rien" }),
+  );
+}
+/** ★1 (graduation simple) et ★2 (double) : la mesure lue sur le rapporteur. */
+function genVfAngleRapporteur(double: boolean): G {
+  const v = 10 * pick([2, 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 16]);
+  const n = nomAngle();
+  const vrai = Math.random() < 0.5;
+  const pieges = [...new Set([180 - v, v + 10, v - 10])].filter((x) => x !== v && x > 0 && x < 180);
+  const dit = vrai ? v : double && Math.random() < 0.6 ? 180 - v : pick(pieges);
+  return vfA(
+    pick([`Vrai ou faux : l’angle ${n.nom} mesure ${dit}°.`, `Vrai ou faux : ${n.nom} mesure ${dit}°.`]),
+    vrai,
+    `On part du 0 posé sur un côté et on suit la graduation jusqu’à l’autre côté : ${v}°. L’angle est ${v < 90 ? "aigu" : "obtus"}, donc pas ${180 - v}°.`,
+    angleAuRapporteur(v, { sommet: n.s, gauche: n.g, droite: n.d }, double ? "double" : "simple"),
+  );
+}
+/** ★1 : deux angles ; parfois le plus petit a les plus longs côtés (le piège). */
+function genVfAngleComparer(): G {
+  let a = mesure5(25, 150), b = mesure5(25, 150);
+  while (Math.abs(a - b) < 30) b = mesure5(25, 150);
+  const piege = Math.random() < 0.5;
+  const longs: [number, number] = piege ? (a > b ? [2.4, 4.6] : [4.6, 2.4]) : [3.6, 3.6];
+  const cote = pick(["gauche", "droite"] as const);
+  const vrai = cote === "gauche" ? a > b : b > a;
+  return vfA(
+    `Vrai ou faux : l’angle de ${cote} est le plus grand.`,
+    vrai,
+    `On compare l’ouverture, pas la longueur des côtés : l’angle de ${a > b ? "gauche" : "droite"} est le plus ouvert.`,
+    deuxAngles(a, b, { longs }),
+  );
+}
+function gabVfA(id: string, microId: string, difficulty: number, hint: string, generate: () => G): TutorBankItemV4 {
+  return gabarit(id, microId, difficulty, hint, ["angle_mesure", "vrai_faux", "canvas", "template"], generate);
+}
+
 export const anglesBank: TutorBankItemV4[] = [
+  gabVfA("angle_reconnaitre_tpl_vf_nature", "angle_reconnaitre", 1, "Compare au coin de ton équerre.", genVfAngleNature),
+  gabVfA("angle_droit_tpl_vf_oeil", "angle_droit", 1, "Pose le coin de l’équerre sur le sommet.", genVfAngleDroit),
+  gabVfA("angle_mesurer_tpl_vf_rapporteur", "angle_mesurer", 1, "Pars du 0, suis la graduation jusqu’à l’autre côté.", () => genVfAngleRapporteur(false)),
+  gabVfA("angle_mesurer_tpl_vf_rapporteur_double", "angle_mesurer", 2, "Aigu ou obtus ? Cela écarte la mauvaise graduation.", () => genVfAngleRapporteur(true)),
+  gabVfA("angle_comparer_tpl_vf_deux", "angle_comparer", 1, "Regarde l’ouverture, pas la longueur des côtés.", genVfAngleComparer),
   // =========================
   // ANGLE_RECONNAITRE
   // =========================
