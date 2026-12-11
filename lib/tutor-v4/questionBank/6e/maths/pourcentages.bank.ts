@@ -351,7 +351,101 @@ function genQuantite(ps: readonly number[], table: readonly SitQte[] = QUANTITES
   }
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en fractions et décimaux 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une grille de 100
+// cases (ou de N cases) coloriée, rien d'écrit dessus ; une phrase courte.
+// Pièges : la partie blanche, 25 % = 1/25, 35 % = 3,5, oublier de multiplier.
+// Correcteur : correcteurs/pourcentages.ts (corrVfPourcentage).
+// =====================================================================
+type QVfP = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfPct(text: string, vrai: boolean, explication: string, canvas: unknown): QVfP {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: canvas as any,
+  };
+}
+/** Une grille rows × cols, `colorie` cases coloriées, rien d'écrit. */
+function grillePct(rows: number, cols: number, colorie: number) {
+  return { kind: "fraction" as const, model: "grid" as const, grid: { rows, cols, shaded: colorie }, display: { showFraction: false, showLabel: false } };
+}
+const vfMotP = (v: boolean) => (v ? "vrai" : "faux");
+const virgP = (x: number) => formatComma(String(Number(x.toFixed(4))));
+/** ★1 : la grille de 100 : combien de % coloriés ? Pièges : la partie blanche, ± 10. */
+function genVfPctColorie(): QVfP {
+  const k = randomInt(1, 9) * 10 + (Math.random() < 0.5 ? 0 : randomInt(1, 9));
+  const vrai = Math.random() < 0.5;
+  const pieges = [100 - k, 100 - k, k + 10, k - 10].filter((x) => x > 0 && x < 100 && x !== k);
+  const dit = vrai ? k : pick(pieges);
+  return vfPct(
+    pick([`Vrai ou faux : on a colorié ${dit} % de la grille.`, `Vrai ou faux : ${dit} % de la grille est colorié.`]),
+    vrai,
+    `La grille a 100 cases : une case, c’est 1 %. On a colorié ${k} cases : ${k} %. ${vrai ? "Vrai" : "Faux"}.`,
+    grillePct(10, 10, k),
+  );
+}
+const PCT_FRACTIONS: readonly [number, number, number][] = [[50, 1, 2], [25, 1, 4], [75, 3, 4], [10, 1, 10], [20, 1, 5]];
+/** ★1 : la grille de 100 : la partie coloriée fait-elle 1/4 ? Piège : 25 % = 1/25. */
+function genVfPctFraction(): QVfP {
+  const [k, a, b] = pick(PCT_FRACTIONS);
+  const vrai = Math.random() < 0.5;
+  let [n, d] = [a, b];
+  if (!vrai) {
+    const autres = PCT_FRACTIONS.filter(([x]) => x !== k).map(([, x, y]) => [x, y] as [number, number]);
+    [n, d] = Math.random() < 0.5 && a === 1 && b !== k ? [1, k] : pick(autres);
+  }
+  return vfPct(
+    pick([`Vrai ou faux : on a colorié ${n}/${d} de la grille.`, `Vrai ou faux : la partie coloriée fait ${n}/${d}.`]),
+    vrai,
+    `On a colorié ${k} cases sur 100 : ${k} % = ${k}/100 = ${a}/${b}. ${vrai ? "Vrai" : "Faux"}.`,
+    grillePct(10, 10, k),
+  );
+}
+/** ★1 : « 35 %, c'est 0,35 » sur la grille de 100. Pièges : 3,5 ; 0,035 ; 35. */
+function genVfPctDecimal(): QVfP {
+  const k = randomInt(1, 9) * 10 + randomInt(1, 9);
+  const juste = k / 100;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : pick([k / 10, k / 1000, k]);
+  return vfPct(
+    pick([`Vrai ou faux : ${k} %, c’est ${virgP(dit)}.`, `Vrai ou faux : ${k} % = ${virgP(dit)}.`]),
+    vrai,
+    `${k} % = ${k} centièmes : ${k} cases sur 100 (regarde la grille) = ${virgP(juste)}. ${vrai ? "Vrai" : "Faux"}.`,
+    grillePct(10, 10, k),
+  );
+}
+const PCT_SIMPLES: readonly [number, number][] = [[50, 2], [25, 4], [75, 4], [10, 10], [20, 5]];
+/** ★2 : p % de N sur une grille de N cases rangées en lignes égales. Pièges : la partie blanche, p, une ligne. */
+function genVfPctDe(): QVfP {
+  const [p, lignes] = pick(PCT_SIMPLES);
+  const c = randomInt(2, lignes === 10 ? 4 : 5);
+  const N = lignes * c;
+  const juste = (p * N) / 100;
+  const vrai = Math.random() < 0.5;
+  const pieges = [N - juste, p, c, juste + c].filter((x) => x > 0 && x !== juste && x !== N);
+  const dit = vrai ? juste : pick(pieges);
+  return vfPct(
+    pick([`Vrai ou faux : ${p} % de ${N}, c’est ${dit}.`, `Vrai ou faux : ${p} % de ${N} font ${dit}.`]),
+    vrai,
+    `${methodePourcentage(p, N)} Sur la grille de ${N} cases, ce sont les cases coloriées. ${vrai ? "Vrai" : "Faux"}.`,
+    grillePct(lignes, c, juste),
+  );
+}
+function gabVfPct(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfP): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "pourcentage_nombre", microId, difficulty, theme: "neutral", hint, tags: ["pourcentage_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const pourcentagesBank: TutorBankItemV4[] = [
+  gabVfPct("pourcentage_comprendre_tpl_vf_dessin", "pourcentage_comprendre", 1, "La grille a 100 cases : une case, c'est 1 %.", genVfPctColorie),
+  gabVfPct("pourcentage_fraction_tpl_vf_dessin", "pourcentage_fraction", 1, "Compte les cases coloriées sur 100, puis simplifie.", genVfPctFraction),
+  gabVfPct("pourcentage_decimal_tpl_vf_dessin", "pourcentage_decimal", 1, "Un pourcentage, ce sont des centièmes.", genVfPctDecimal),
+  gabVfPct("pourcentage_calcul_simple_tpl_vf_dessin", "pourcentage_calcul_simple", 2, "Compte les cases coloriées de la grille.", genVfPctDe),
   // =========================
   // POURCENTAGE_COMPRENDRE
   // =========================

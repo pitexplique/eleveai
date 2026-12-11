@@ -391,7 +391,48 @@ function corrigerComparer(q: TutorGeneratedQuestionV4): string[] {
   return qcmUnique(q, (x) => x === juste);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la grille (cases et
+// cases coloriées) et la phrase, on refait le calcul, on décide nous-mêmes.
+function corrVfPourcentage(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "fraction" || !cv.grid) return ["il faut une grille coloriée"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+  const { rows, cols, shaded } = cv.grid;
+  const total = rows * cols;
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/(\d+)\/(\d+)/))) {
+    if (total !== 100) p.push("une grille de 100 cases attendue");
+    vrai = egal(Number(m[1]) / Number(m[2]), shaded / total);
+  } else if ((m = t.match(/(\d+) % de (\d+)(?:,| font)/))) {
+    const [pc, N] = [Number(m[1]), Number(m[2])];
+    const dit = nombres(t.slice(m.index! + m[0].length));
+    if (dit.length !== 1) return [...p, `un résultat attendu : ${t}`];
+    if (total !== N) p.push(`la grille a ${total} cases, pas ${N}`);
+    if (!egal(shaded, (pc * N) / 100)) p.push("les cases coloriées ne sont pas les p % de la grille");
+    if (!Number.isInteger((rows * pc) / 100)) p.push("les cases coloriées ne font pas des lignes entières");
+    vrai = egal(dit[0], (pc * N) / 100);
+  } else if ((m = t.match(/^Vrai ou faux : (\d+) %(?:, c’est| =) (\d+(?:,\d+)?)\.$/))) {
+    if (total !== 100 || shaded !== Number(m[1])) p.push("la grille ne montre pas le pourcentage de la phrase");
+    vrai = egal(lireNombre(m[2]), Number(m[1]) / 100);
+  } else if ((m = t.match(/(\d+) % de la grille/))) {
+    if (total !== 100) p.push("une grille de 100 cases attendue");
+    vrai = Number(m[1]) === shaded;
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  pourcentage_comprendre_tpl_vf_dessin: corrVfPourcentage,
+  pourcentage_fraction_tpl_vf_dessin: corrVfPourcentage,
+  pourcentage_decimal_tpl_vf_dessin: corrVfPourcentage,
+  pourcentage_calcul_simple_tpl_vf_dessin: corrVfPourcentage,
   pourcentage_defi_tpl_1: corrigerPartEnMots,
   pourcentage_defi_qcm_tpl_1: corrigerAvantRemise,
   pourcentage_defi_tpl_complement_pct: corrigerPctDemande,
