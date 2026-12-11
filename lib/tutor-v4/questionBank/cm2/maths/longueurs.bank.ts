@@ -21,6 +21,7 @@
 //    3 005 m, 75 m = 0,75 km, un zéro de trop ou de moins, oublier une étape.
 // ⛔ Division : « ÷ ». La Réunion ≈ 2 % (un contexte sur une quarantaine).
 
+import { vfLongueurCm2 } from "./vf-longueur";
 import type { DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import type { ObjetId, ObjetsCanvasData, SchemaBarreCanvasData, TableauDonneesCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { cap, entre, fr, melange, net, un } from "./trous-outils";
@@ -1534,4 +1535,6 @@ const defiItems: TutorBankItemV4[] = [
   DEFI("file", 5, "n objets en file : n − 1 espaces.", defiFile),
 ];
 
-export const longueursBank: TutorBankItemV4[] = [...comparerItems, ...convertirItems, ...estimerItems, ...defiItems];
+export const longueursBank: TutorBankItemV4[] = [
+  ...vfLongueurCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-longueur.ts)
+  ...comparerItems, ...convertirItems, ...estimerItems, ...defiItems];
