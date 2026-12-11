@@ -271,8 +271,9 @@ export default function TutorSimpleView({
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && (classe === "6e" || classe === "5e" || classe === "4e" || classe === "cm2"));
-  // ⭐ 11/12/2026 — le CM2 aussi (Frédéric : « allume la planche pour le CM2 »).
+    (plancheUrl !== "0" && ["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e"].includes(classe));
+  // ⭐ 11/12/2026 — le CM2 aussi (Frédéric : « allume la planche pour le CM2 »),
+  // puis du CP au CM1 (« Oui, allume ») : toute l'école et le collège jusqu'à la 4e.
 
   /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle
      et à la scène planche (ScenePlanche.tsx, 10/12/2026). */
