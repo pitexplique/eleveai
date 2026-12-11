@@ -25665,5 +25665,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_sens&display=simple"
+ },
+ "margo-na-ce2-lire-ecrire": {
+  "fichier": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-paysage-miniature.vignette.webp",
+  "titre": "Les plaques de la graveuse : lire et écrire les grands nombres — Ti Margo — épisode 1 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_lire_ecrire&display=simple"
+ },
+ "margo-na-ce2-lire-ecrire-short": {
+  "fichier": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-short.mp4",
+  "poster": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/01-ce2-lire-ecrire/eleveai-maths-margo-na-ce2-lire-ecrire-short-miniature.vignette.webp",
+  "titre": "Les spectateurs du match : lire et écrire les grands nombres — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_lire_ecrire&display=simple"
+ },
+ "margo-na-ce2-milliers": {
+  "fichier": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-paysage-miniature.vignette.webp",
+  "titre": "Les rivets du chaudronnier : milliers et centaines — Ti Margo — épisode 2 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_milliers&display=simple"
+ },
+ "margo-na-ce2-milliers-short": {
+  "fichier": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-short.mp4",
+  "poster": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/02-ce2-milliers/eleveai-maths-margo-na-ce2-milliers-short-miniature.vignette.webp",
+  "titre": "La fourmilière : milliers et centaines — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_milliers&display=simple"
+ },
+ "margo-na-ce2-decomposer": {
+  "fichier": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-paysage-miniature.vignette.webp",
+  "titre": "Les cordes de la cordière : décomposer un nombre — Ti Margo — épisode 3 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_decomposer&display=simple"
+ },
+ "margo-na-ce2-decomposer-short": {
+  "fichier": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-short.mp4",
+  "poster": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/03-ce2-decomposer/eleveai-maths-margo-na-ce2-decomposer-short-miniature.vignette.webp",
+  "titre": "Le chemin de la cascade : décomposer un nombre — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_decomposer&display=simple"
+ },
+ "margo-na-ce2-comparer": {
+  "fichier": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les refuges du guide de montagne : comparer des nombres — Ti Margo — épisode 4 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_comparer&display=simple"
+ },
+ "margo-na-ce2-comparer-short": {
+  "fichier": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-short.mp4",
+  "poster": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/04-ce2-comparer/eleveai-maths-margo-na-ce2-comparer-short-miniature.vignette.webp",
+  "titre": "Les deux stades : comparer des nombres — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_comparer&display=simple"
+ },
+ "margo-na-ce2-encadrer": {
+  "fichier": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-paysage-miniature.vignette.webp",
+  "titre": "Le camion de la chauffeuse routière : encadrer un nombre — Ti Margo — épisode 5 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_encadrer&display=simple"
+ },
+ "margo-na-ce2-encadrer-short": {
+  "fichier": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-short.mp4",
+  "poster": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/05-ce2-encadrer/eleveai-maths-margo-na-ce2-encadrer-short-miniature.vignette.webp",
+  "titre": "Ma course : encadrer un nombre — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_encadrer&display=simple"
+ },
+ "margo-na-ce2-droite": {
+  "fichier": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-paysage-miniature.vignette.webp",
+  "titre": "Les balises de la baliseuse : la droite graduée — Ti Margo — épisode 6 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_droite&display=simple"
+ },
+ "margo-na-ce2-droite-short": {
+  "fichier": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-short.mp4",
+  "poster": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/06-ce2-droite/eleveai-maths-margo-na-ce2-droite-short-miniature.vignette.webp",
+  "titre": "Le 5 000 mètres : la droite graduée — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_droite&display=simple"
+ },
+ "margo-na-ce2-nombre-defi": {
+  "fichier": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-paysage-miniature.vignette.webp",
+  "titre": "Les fers du maréchal-ferrant : le défi des nombres — Ti Margo — épisode 7 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_defi&display=simple"
+ },
+ "margo-na-ce2-nombre-defi-short": {
+  "fichier": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/07-ce2-nombre-defi/eleveai-maths-margo-na-ce2-nombre-defi-short-miniature.vignette.webp",
+  "titre": "Le dossard mystère : le défi des nombres — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=nombre_entier&microId=ce2_entier_defi&display=simple"
+ },
+ "margo-na-ce2-addition": {
+  "fichier": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-paysage-miniature.vignette.webp",
+  "titre": "Les pavés du paveur : poser une addition — Ti Margo — épisode 8 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_addition_posee&display=simple"
+ },
+ "margo-na-ce2-addition-short": {
+  "fichier": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-short.mp4",
+  "poster": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/08-ce2-addition/eleveai-maths-margo-na-ce2-addition-short-miniature.vignette.webp",
+  "titre": "Les cigognes : poser une addition — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_addition_posee&display=simple"
+ },
+ "margo-na-ce2-soustraction": {
+  "fichier": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-paysage-miniature.vignette.webp",
+  "titre": "Les huîtres de l'ostréicultrice : poser une soustraction — Ti Margo — épisode 9 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_soustraction_posee&display=simple"
+ },
+ "margo-na-ce2-soustraction-short": {
+  "fichier": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-short.mp4",
+  "poster": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/09-ce2-soustraction/eleveai-maths-margo-na-ce2-soustraction-short-miniature.vignette.webp",
+  "titre": "Le tour du lac à vélo : poser une soustraction — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_soustraction_posee&display=simple"
+ },
+ "margo-na-ce2-somme-difference": {
+  "fichier": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-paysage-miniature.vignette.webp",
+  "titre": "Les verres du souffleur de verre : terme, somme et différence — Ti Margo — épisode 10 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_vocabulaire&display=simple"
+ },
+ "margo-na-ce2-somme-difference-short": {
+  "fichier": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-short.mp4",
+  "poster": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/10-ce2-somme-difference/eleveai-maths-margo-na-ce2-somme-difference-short-miniature.vignette.webp",
+  "titre": "Le match de basket : terme, somme et différence — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_vocabulaire&display=simple"
+ },
+ "margo-na-ce2-complement": {
+  "fichier": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-paysage-miniature.vignette.webp",
+  "titre": "Le sel de la paludière : compléter une égalité — Ti Margo — épisode 11 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_complement&display=simple"
+ },
+ "margo-na-ce2-complement-short": {
+  "fichier": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-short.mp4",
+  "poster": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/11-ce2-complement/eleveai-maths-margo-na-ce2-complement-short-miniature.vignette.webp",
+  "titre": "La course cycliste : compléter une égalité — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_complement&display=simple"
+ },
+ "margo-na-ce2-estimer": {
+  "fichier": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-paysage-miniature.vignette.webp",
+  "titre": "Les sacs du plâtrier : estimer un résultat — Ti Margo — épisode 12 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_estimer&display=simple"
+ },
+ "margo-na-ce2-estimer-short": {
+  "fichier": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-short.mp4",
+  "poster": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/12-ce2-estimer/eleveai-maths-margo-na-ce2-estimer-short-miniature.vignette.webp",
+  "titre": "Les supporters : estimer un résultat — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_estimer&display=simple"
+ },
+ "margo-na-ce2-calcul-defi": {
+  "fichier": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-paysage-miniature.vignette.webp",
+  "titre": "La vanille de la planteuse : le défi des calculs — Ti Margo — épisode 13 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_defi&display=simple"
+ },
+ "margo-na-ce2-calcul-defi-short": {
+  "fichier": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/13-ce2-calcul-defi/eleveai-maths-margo-na-ce2-calcul-defi-short-miniature.vignette.webp",
+  "titre": "Le tableau du tournoi : le défi des calculs — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_defi&display=simple"
  }
 }

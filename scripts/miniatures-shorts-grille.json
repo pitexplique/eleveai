@@ -6955,5 +6955,328 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-na-ce2-lire-ecrire-short": {
+    "question": [
+      "« trois mille",
+      "cinquante » :"
+    ],
+    "accroche": "EN CHIFFRES ?",
+    "calcul": [
+      [
+        "350 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 050 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 005 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-milliers-short": {
+    "question": [
+      "4 625 fourmis :",
+      "le chiffre des milliers ?"
+    ],
+    "accroche": "QUEL CHIFFRE ?",
+    "calcul": [
+      [
+        "46 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-decomposer-short": {
+    "question": [
+      "Cascade",
+      "à 2 075 m :"
+    ],
+    "accroche": "QUELLE DÉCOMPOSITION ?",
+    "calcul": [
+      [
+        "2 000 + 700 + 5 ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 000 + 70 + 5 ?",
+        "jaune",
+        85
+      ],
+      [
+        "200 + 70 + 5 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-comparer-short": {
+    "question": [
+      "Rouge : 7 980 places",
+      "Bleu : 8 012 places"
+    ],
+    "accroche": "LE PLUS GRAND ?",
+    "calcul": [
+      [
+        "le stade bleu ?",
+        "jaune",
+        85
+      ],
+      [
+        "le stade rouge ?",
+        "jaune",
+        85
+      ],
+      [
+        "autant ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-encadrer-short": {
+    "question": [
+      "2 730 m :",
+      "entre quels milliers ?"
+    ],
+    "accroche": "ENTRE QUOI ?",
+    "calcul": [
+      [
+        "2 700 et 2 800 ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 000 et 2 000 ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 000 et 3 000 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-droite-short": {
+    "question": [
+      "De 0 à 5 000 en 10 pas :",
+      "le sixième trait ?"
+    ],
+    "accroche": "OÙ SUIS-JE ?",
+    "calcul": [
+      [
+        "600 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 000 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 500 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-nombre-defi-short": {
+    "question": [
+      "Avec 1, 9, 2 et 6 :",
+      "le plus petit nombre ?"
+    ],
+    "accroche": "QUEL DOSSARD ?",
+    "calcul": [
+      [
+        "1 269 ?",
+        "jaune",
+        110
+      ],
+      [
+        "9 621 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 296 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-addition-short": {
+    "question": [
+      "Samedi : 2 475",
+      "Dimanche : 1 386"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "3 861 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 751 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 851 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-soustraction-short": {
+    "question": [
+      "Tour du lac : 5 000 m",
+      "déjà fait : 2 650 m"
+    ],
+    "accroche": "COMBIEN IL RESTE ?",
+    "calcul": [
+      [
+        "2 450 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 350 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 650 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-somme-difference-short": {
+    "question": [
+      "Nous : 62 points",
+      "Eux : 48 points"
+    ],
+    "accroche": "QUELLE DIFFÉRENCE ?",
+    "calcul": [
+      [
+        "26 ?",
+        "jaune",
+        110
+      ],
+      [
+        "110 ?",
+        "jaune",
+        110
+      ],
+      [
+        "14 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-complement-short": {
+    "question": [
+      "64 + … = 100"
+    ],
+    "accroche": "COMBIEN IL MANQUE ?",
+    "calcul": [
+      [
+        "36 ?",
+        "jaune",
+        110
+      ],
+      [
+        "164 ?",
+        "jaune",
+        110
+      ],
+      [
+        "46 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-estimer-short": {
+    "question": [
+      "En car : 512",
+      "En train : 289"
+    ],
+    "accroche": "ENVIRON COMBIEN ?",
+    "calcul": [
+      [
+        "environ 800 ?",
+        "jaune",
+        85
+      ],
+      [
+        "environ 1 200 ?",
+        "jaune",
+        85
+      ],
+      [
+        "environ 700 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-na-ce2-calcul-defi-short": {
+    "question": [
+      "1?5 + 50 = 225"
+    ],
+    "accroche": "QUEL CHIFFRE CACHÉ ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
