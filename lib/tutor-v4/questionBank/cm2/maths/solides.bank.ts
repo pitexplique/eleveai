@@ -13,6 +13,7 @@ import type {
   Solide3DCanvasData,
 } from "@/lib/tutor-v4/types";
 import { solidesGabarits } from "./solides-outils";
+import { vfSolideCm2 } from "./vf-solide";
 
 function solideCanvas(
   data: Omit<Solide3DCanvasData, "kind">
@@ -184,6 +185,7 @@ function assemblageCubesCanvas(): Solide3DCanvasData {
 // ============================================================
 
 export const solidesBank: TutorBankItemV4[] = [
+  ...vfSolideCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-solide.ts)
   // ============================================================
   // SOLIDE_RECONNAITRE
   // ============================================================

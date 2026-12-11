@@ -889,7 +889,7 @@ function hexomino(): Case[] {
   }
 }
 const forme = (cs: Case[]) => cs.map(kc).sort().join(";");
-function unPatron(valide: boolean, eviter: string[] = []): Case[] {
+export function unPatron(valide: boolean, eviter: string[] = []): Case[] {
   for (;;) {
     const h = hexomino();
     if ((plier(h) !== null) === valide && !eviter.includes(forme(h))) return h;
@@ -897,7 +897,7 @@ function unPatron(valide: boolean, eviter: string[] = []): Case[] {
 }
 const patrons = (liste: PatronsCubeCanvasData["patrons"]): CanvasFigure => ({ kind: "patrons_cube", patrons: liste }) as CanvasFigure;
 /** Un patron seul se dessine en grand sur le quadrillage (le canvas des patrons le rendait à 112 px). */
-const surQuadrillage = (cs: Case[]): CanvasFigure => {
+export const surQuadrillage = (cs: Case[]): CanvasFigure => {
   const h = Math.max(...cs.map((c) => c[0])) + 1;
   const w = Math.max(...cs.map((c) => c[1])) + 1;
   const f: FigureLibreCanvasData = {
