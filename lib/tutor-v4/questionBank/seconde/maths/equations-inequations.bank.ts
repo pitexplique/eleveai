@@ -17,6 +17,8 @@
 //   comparer_difference_quotient — Comparer deux quantites (difference / quotient)
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, un, vf } from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -31,7 +33,123 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur les droites ou sur la droite graduée. Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-equations-inequations.ts.
+// =====================================================================
+const gabVfEq = gabaritVf("seconde", "equations_inequations_1er_degre");
+/** Deux droites f (bleue) et g (orange) qui se coupent au point entier (s ; t). */
+function deuxDroites() {
+  const s = ent(-3, 3), t = ent(-3, 3);
+  const a1 = un([1, 2, -1, -2]);
+  const a2 = un([0, 1, -1, 2, -2].filter((a) => a !== a1));
+  const f = { a: a1, b: t - a1 * s + 0 }, g = { a: a2, b: t - a2 * s + 0 };
+  const cv = {
+    ...repere(-5, 5, -5, 5, [
+      { id: "f", type: "affine", a: f.a, b: f.b, couleur: BLEU },
+      { id: "g", type: "affine", a: g.a, b: g.b, couleur: ORANGE },
+    ]),
+    titre: "f en bleu, g en orange",
+  } as CanvasFigure;
+  return { s, t, f, g, cv };
+}
+/** ★1 : f(x) = g(x) a pour solution x = v ? Pièges : l'ordonnée du point commun, une case à côté. */
+function genVfEqInter() {
+  const { s, t, cv } = deuxDroites();
+  const faux = [t, s + 1, s - 1].filter((v) => v !== s);
+  const vrai = pile();
+  const v = vrai ? s : un(faux);
+  return vf(
+    `Vrai ou faux : $f(x) = g(x)$ a pour solution $x = ${nbL(v)}$.`,
+    vrai,
+    `Les droites se coupent au point de coordonnées $(${nbL(s)} ; ${nbL(t)})$ : la solution est son abscisse, $x = ${nbL(s)}$.`,
+    cv,
+  );
+}
+/** ★2 : f(x) > g(x) pour tout x > r (ou x < r) ? Pièges : le mauvais côté du point commun. */
+function genVfEqIneq() {
+  const { s, f, g, cv } = deuxDroites();
+  const h = (x: number) => f.a * x + f.b - (g.a * x + g.b);
+  const vrai = pile();
+  for (;;) {
+    const r = un([s, s, s + 1, s - 1]);
+    const cote = un([">", "<"]);
+    const sig = un([">", "<"]);
+    const d = cote === ">" ? 1 : -1, e = sig === ">" ? 1 : -1;
+    const ok = (f.a - g.a) * d * e > 0 && h(r) * e >= 0;
+    if (ok !== vrai) continue;
+    const audessus = f.a > g.a ? ">" : "<";
+    return vf(
+      `Vrai ou faux : $f(x) ${sig} g(x)$ pour tout $x ${cote} ${nbL(r)}$.`,
+      vrai,
+      `Les droites se coupent en $x = ${nbL(s)}$. La bleue ($f$) est au-dessus de l'orange ($g$) pour $x ${audessus} ${nbL(s)}$ : $f(x) > g(x)$ seulement là.`,
+      cv,
+    );
+  }
+}
+/** L'intervalle en LaTeX. */
+function intervalleL(de: number | undefined, a: number | undefined, deIn: boolean, aIn: boolean) {
+  const g = de === undefined ? "]-\\infty" : `${deIn ? "[" : "]"}${nbL(de)}`;
+  const d = a === undefined ? "+\\infty[" : `${nbL(a)}${aIn ? "]" : "["}`;
+  return `${g} ; ${d}`;
+}
+/** ★1 : la partie colorée de la droite graduée est-elle l'intervalle écrit ? Pièges : le crochet, le sens, la borne. */
+function genVfEqIntervalle() {
+  const b = ent(-3, 3);
+  const versGauche = pile();
+  const inclus = pile();
+  const iv = versGauche ? { a: b, aInclus: inclus } : { de: b, deInclus: inclus };
+  const juste = versGauche ? intervalleL(undefined, b, false, inclus) : intervalleL(b, undefined, inclus, false);
+  const pieges = [
+    versGauche ? intervalleL(undefined, b, false, !inclus) : intervalleL(b, undefined, !inclus, false),
+    versGauche ? intervalleL(b, undefined, inclus, false) : intervalleL(undefined, b, false, inclus),
+    versGauche ? intervalleL(undefined, b + 1, false, inclus) : intervalleL(b - 1, undefined, inclus, false),
+  ];
+  const vrai = pile();
+  const ecrit = vrai ? juste : un(pieges);
+  const cv = { kind: "number_line", min: -5, max: 5, step: 1, intervalles: [{ ...iv, color: BLEU }] } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : la partie en bleu est $${ecrit}$.`,
+    vrai,
+    `La partie bleue va ${versGauche ? "vers la gauche, sans fin" : "vers la droite, sans fin"}, à partir de $${nbL(b)}$ ${inclus ? "compris (crochet tourné vers le nombre)" : "exclu (crochet tourné vers l'extérieur)"} : $${juste}$.`,
+    cv,
+  );
+}
+/** ★1 : a − b > 0 pour deux points a et b de la droite graduée. Piège : le signe de la différence. */
+function genVfEqDifference() {
+  const a = ent(-4, 4);
+  let b = ent(-4, 4);
+  while (b === a) b = ent(-4, 4);
+  const sig = pile() ? ">" : "<";
+  const vrai = sig === ">" ? a - b > 0 : a - b < 0;
+  const cv = {
+    kind: "number_line",
+    min: -5,
+    max: 5,
+    step: 1,
+    valeursEcrites: [0],
+    points: [
+      { value: a, label: "a", color: BLEU },
+      { value: b, label: "b", color: ORANGE },
+    ],
+  } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : $a - b ${sig} 0$.`,
+    vrai,
+    `$a$ est ${a > b ? "à droite" : "à gauche"} de $b$, donc $a ${a > b ? ">" : "<"} b$ et $a - b$ est ${a > b ? "positif" : "négatif"}.`,
+    cv,
+  );
+}
+
 export const equationsInequationsBank: TutorBankItemV4[] = [
+  gabVfEq("seconde_eq_tpl_vf_inter", "equation_resoudre", 1, "La solution de f(x) = g(x) est l'abscisse du point où les droites se coupent.", genVfEqInter),
+  gabVfEq("seconde_eq_tpl_vf_ineq", "inequation_resoudre", 2, "f(x) > g(x) là où la droite bleue est au-dessus de l'orange.", genVfEqIneq),
+  gabVfEq("seconde_eq_tpl_vf_intervalle", "inequation_intervalle", 1, "Regarde vers où va la partie bleue, et si la borne est comprise.", genVfEqIntervalle),
+  gabVfEq("seconde_eq_tpl_vf_difference", "comparer_difference_quotient", 1, "a − b > 0 exactement quand a est à droite de b.", genVfEqDifference),
   /* ===================== EQUATION_RESOUDRE ===================== */
 
   // fixed : definition / cas de depart
