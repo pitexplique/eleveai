@@ -48,6 +48,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import type { ReperageStep } from "@/lib/tutor-v4/types_canvas";
+import { deuxObjetsCp, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -318,7 +319,34 @@ const INSTRUCTIONS = [
   { carte: "descendre d'une case", sens: "il va une case vers le bas" },
 ] as const;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une file d'objets qui suit un
+// motif (AB, ABC, AAB, ABB), montré au moins deux fois ; une phrase de 4 mots.
+// Pièges : recopier le dernier objet ; recommencer au début du motif.
+// Correcteurs : correcteurs/algorithmique.ts (retrouvent le motif dans la file).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 suite logique : « ensuite vient la pomme ». */
+function genVfMotif() {
+  const [a, b] = deuxObjetsCp();
+  let c = objetCp();
+  while (c.quoi === a.quoi || c.quoi === b.quoi) c = objetCp();
+  const motif = [[a, b], [a, b, c], [a, a, b], [a, b, b]][Math.floor(Math.random() * 4)];
+  const p = motif.length;
+  const k = Math.floor(Math.random() * p); // morceau du motif après deux tours
+  const file = [...motif, ...motif, ...motif.slice(0, k)];
+  const suivant = motif[k];
+  const vrai = pileOuFace();
+  const pieges = [file[file.length - 1], motif[0], ...motif].filter((o) => o.quoi !== suivant.quoi);
+  const dit = vrai ? suivant : pieges[Math.floor(Math.random() * pieges.length)];
+  return vfCp(`ensuite vient ${dit.le}.`, vrai,
+    `Le motif se répète : ${motif.map((o) => o.le).join(", ")}. Après la file, il faut ${suivant.le}.`,
+    { kind: "objets", mode: "couleur", colonnes: file.length, size: { width: 70 * file.length }, elements: file.map((o) => ({ quoi: o.quoi })) });
+}
+
 export const algorithmiqueBank: TutorBankItemV4[] = [
+  gabVfCp("cp_algo_suite_logique_tpl_vf_motif", "algorithmique", "cp_algo_suite_logique", 1, "Trouve ce qui se répète.", genVfMotif),
   /* =========================================================
      CP_ALGO_INSTRUCTION — suivre les instructions, dans l'ordre
   ========================================================= */
