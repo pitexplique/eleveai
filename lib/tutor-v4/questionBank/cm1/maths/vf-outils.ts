@@ -63,3 +63,4 @@ export const barre = (total: string, parts: (number | null)[]) => ({
   parts: parts.map((v) => (v === null ? { label: "", unknown: true } : { label: "", value: nb(v) })),
   display: { showTotal: true, showPartLabels: false, showValues: true, showQuestion: false },
 });
+export const melange = <T,>(t: T[]): T[] => melangeEnPlace([...t]);
