@@ -63,7 +63,7 @@ FILMS['droite']=function(outils){
   const LAB=['500','1 000','1 500','2 000','2 500','3 000'].map(N);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    pisteNa06(c); c.fillStyle='rgba(31,59,44,.93)'; c.beginPath(); c.roundRect(20,150,1016,430,26); c.fill();
+    pisteNa06(c); c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(20,150,1016,430,26); c.fill();
     const ec={0:'0',10:N('5 000')}; if(T<com&&T<q){ if(T<tZero0) delete ec[0]; if(T<tCinq0b) delete ec[10]; }
     const enQ=T>=q&&T<com, enR=T>=r&&T<com, k=enR?tL.filter(t=>T>=t).length:0;
     const xs=droiteNA(c,T,85,950,400,10,{ecrits:T>=tDroite0?ec:{},taille:48,z:T>=tDroite0?1:0,lueurs:enQ?{6:1}:(T>=com?{8:1}:{}),
