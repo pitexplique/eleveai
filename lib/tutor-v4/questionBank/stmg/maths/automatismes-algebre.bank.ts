@@ -22,6 +22,7 @@
 // mentale de la courbe représentative de la fonction correspondante ».
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -119,7 +120,109 @@ const FORMULES = [
   },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Signes et équations se LISENT sur une
+// droite, une parabole ou un tableau de signes. Développer, factoriser et les
+// formules (auto_developper_factoriser, auto_formules) sont du calcul pur :
+// pas de vrai/faux sur le dessin pour elles. Correcteur : correcteurs/vf-automatismes-algebre.ts.
+// =====================================================================
+const gabVfSig = gabaritVf("stmg", "auto_signes");
+const gabVfEq = gabaritVf("stmg", "auto_equations");
+
+/** La droite de f(x) = a(x − r), racine entière r. */
+function droiteRacine() {
+  const a = un([1, -1, 2, -2, 0.5, -0.5]);
+  const r = ent(-3, 3);
+  const cv = { ...repere(-5, 5, -6, 6, [{ id: "f", type: "affine", a, b: -a * r, couleur: BLEU }]), titre: "Droite de f" } as CanvasFigure;
+  return { a, r, f: (x: number) => a * (x - r), cv };
+}
+/** ★1 : le signe de f(x) d'un côté de la racine. Piège : le signe de x au lieu de celui de f(x). */
+function genVfAlgSigneDroite() {
+  const { a, r, cv } = droiteRacine();
+  const droite = pile();
+  const inter = droite ? `]${nbL(r)}\\,;5]` : `[-5\\,;${nbL(r)}[`;
+  const positif = droite === a > 0;
+  const op = un([">", "<"]);
+  return vf(`Vrai ou faux : $f(x) ${op} 0$ pour tout $x$ de $${inter}$.`, (op === ">") === positif, `La droite coupe l'axe des abscisses en $x = ${nbL(r)}$ ; sur cet intervalle elle est ${positif ? "au-dessus" : "en dessous"} de l'axe.`, cv);
+}
+/** (x − r) écrit en LaTeX. */
+const xmA = (r: number) => (r === 0 ? "x" : `x ${r > 0 ? "-" : "+"} ${nbL(Math.abs(r))}`);
+/** Le tableau de signes de (x − r1)(x − r2). */
+function tableauProduit() {
+  const r1 = ent(-4, 1);
+  const r2 = r1 + ent(1, 4);
+  const e = `(${xmA(r1)})(${xmA(r2)})`;
+  const cv = {
+    kind: "tableau_signes",
+    bornes: ["-∞", nbL(r1), nbL(r2), "+∞"],
+    lignes: [
+      { label: xmA(r1), signes: ["-", "+", "+"], marques: ["0", ""] },
+      { label: xmA(r2), signes: ["-", "-", "+"], marques: ["", "0"] },
+      { label: e, signes: ["+", "-", "+"], marques: ["0", "0"] },
+    ],
+  } as CanvasFigure;
+  return { r1, r2, e, cv };
+}
+/** ★1 : le signe du produit pour une valeur de x, lu dans le tableau. */
+function genVfAlgSigneTableau() {
+  const { r1, r2, e, cv } = tableauProduit();
+  const x = un([r1 - ent(1, 3), ...(r2 - r1 > 1 ? [r1 + 1] : []), r2 + ent(1, 3)]);
+  const positif = x < r1 || x > r2;
+  const op = un([">", "<"]);
+  return vf(`Vrai ou faux : $${e} ${op} 0$ pour $x = ${nbL(x)}$.`, (op === ">") === positif, `$${nbL(x)}$ est ${positif ? "en dehors des" : "entre les"} racines $${nbL(r1)}$ et $${nbL(r2)}$ : la dernière ligne du tableau donne le signe ${positif ? "+" : "−"}.`, cv);
+}
+/** ★2 : le signe du produit sur un intervalle. Piège : « négatif à gauche des racines ». */
+function genVfAlgSigneIntervalle() {
+  const { r1, r2, e, cv } = tableauProduit();
+  const [inter, positif] = un([[`]${nbL(r1)}\\,;${nbL(r2)}[`, false], [`]${nbL(r2)}\\,;+\\infty[`, true], [`]-\\infty\\,;${nbL(r1)}[`, true]] as [string, boolean][]);
+  const op = un([">", "<"]);
+  return vf(`Vrai ou faux : $${e} ${op} 0$ pour tout $x$ de $${inter}$.`, (op === ">") === positif, `On lit la dernière ligne du tableau sur cet intervalle : signe ${positif ? "+" : "−"}.`, cv);
+}
+/** ★1 : la solution de f(x) = 0. Pièges : l'opposé, l'ordonnée à l'origine. */
+function genVfAlgEquationZero() {
+  const { a, r, cv } = droiteRacine();
+  const vrai = pile();
+  const x = vrai ? r : un([-r, -a * r, r + 1].filter((u) => u !== r && Number.isInteger(u)));
+  return vf(`Vrai ou faux : l'équation $f(x) = 0$ a pour solution $${nbL(x)}$.`, vrai, `La droite coupe l'axe des abscisses en $x = ${nbL(r)}$ : c'est la solution.`, cv);
+}
+/** ★2 : la solution de f(x) = k. Pièges : f(k) au lieu de l'antécédent, une graduation à côté. */
+function genVfAlgEquationK() {
+  for (;;) {
+    const { a, r, f, cv } = droiteRacine();
+    const x0 = ent(-4, 4);
+    const k = f(x0);
+    if (!Number.isInteger(k) || Math.abs(k) > 5 || k === 0) continue;
+    const vrai = pile();
+    const x = vrai ? x0 : un([f(k), x0 + 1, k].filter((u) => u !== x0 && Number.isInteger(u)));
+    void a; void r;
+    return vf(`Vrai ou faux : l'équation $f(x) = ${nbL(k)}$ a pour solution $${nbL(x)}$.`, vrai, `On part de la hauteur $${nbL(k)}$ sur l'axe des ordonnées, on va jusqu'à la droite et on descend : $x = ${nbL(x0)}$.`, cv);
+  }
+}
+/** ★1 : équation produit nul, lue sur la parabole. Pièges : les signes changés. */
+function genVfAlgProduitNul() {
+  for (;;) {
+    const p = ent(-4, 2), q = p + ent(1, 5);
+    if (q > 4) continue;
+    const al = un([1, -1, 0.5]);
+    const f = (x: number) => al * (x - p) * (x - q);
+    if (Math.abs(f((p + q) / 2)) > 5.5) continue;
+    const cv = { ...repere(-5, 5, -6, 6, [{ id: "f", type: "quadratique", a: al, b: -al * (p + q), c: al * p * q, couleur: BLEU }]), titre: "Courbe de f" } as CanvasFigure;
+    const vrai = pile();
+    const [u, v] = vrai ? [p, q] : un(([[-p, -q], [p, q + 1], [0, q]] as [number, number][]).filter(([a, b]) => !(Math.abs(f(a)) < 1e-9 && Math.abs(f(b)) < 1e-9 && a !== b)));
+    return vf(`Vrai ou faux : les solutions de $f(x) = 0$ sont $${nbL(u)}$ et $${nbL(v)}$.`, vrai, `La courbe coupe l'axe des abscisses en $x = ${nbL(p)}$ et $x = ${nbL(q)}$.`, cv);
+  }
+}
+
 export const automatismesAlgebreBank: TutorBankItemV4[] = [
+  gabVfSig("stmg_alg_tpl_vf_signe_droite", "auto_alg_signe_premier_degre", 1, "f(x) > 0 là où la droite est au-dessus de l'axe des abscisses.", genVfAlgSigneDroite),
+  gabVfSig("stmg_alg_tpl_vf_signe_tableau", "auto_alg_tableau_signes", 1, "Repère où est x par rapport aux racines, puis lis la dernière ligne.", genVfAlgSigneTableau),
+  gabVfSig("stmg_alg_tpl_vf_signe_intervalle", "auto_alg_signe_factorisee", 2, "La dernière ligne du tableau donne le signe du produit.", genVfAlgSigneIntervalle),
+  gabVfEq("stmg_alg_tpl_vf_equation_zero", "auto_alg_equation_premier_degre", 1, "f(x) = 0 : où la droite coupe l'axe des abscisses.", genVfAlgEquationZero),
+  gabVfEq("stmg_alg_tpl_vf_equation_k", "auto_alg_equation_premier_degre", 2, "f(x) = k : pars de la hauteur k, va jusqu'à la droite, descends.", genVfAlgEquationK),
+  gabVfEq("stmg_alg_tpl_vf_produit_nul", "auto_alg_produit_nul", 1, "Les solutions de f(x) = 0 : où la courbe coupe l'axe des abscisses.", genVfAlgProduitNul),
   /* ═══════════════════ auto_alg_developper ═══════════════════ */
 
   {
