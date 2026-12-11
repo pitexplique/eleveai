@@ -9,6 +9,7 @@ import type {
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 import { cap, entre, fr, un } from "./trous-outils";
+import { vfDureeCm2 } from "./vf-duree";
 
 function exp(
   definition: string,
@@ -1526,6 +1527,7 @@ const GABARITS_DUREE_CM2: TutorBankItemV4[] = [
 ];
 
 export const dureesBank: TutorBankItemV4[] = [
+  ...vfDureeCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-duree.ts)
   // ============================================================
   // DUREE_LIRE
   // ============================================================
