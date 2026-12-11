@@ -34,6 +34,8 @@ FILMS['nombre-defi']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
+  /* le pot de plante de la classe, coupé au bord droit derrière la carte : retiré (relecture HD de la mère) */
+  try{ scene3d.children.forEach(o=>{ if(Math.abs(o.position.x-3.1)<.05&&Math.abs(o.position.z+2.2)<.05) o.visible=false; }); }catch(e){}
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:90px;}'; document.head.append(css);
   const N=s=>s.replace(' ',NBSP);
 
@@ -64,11 +66,11 @@ FILMS['nombre-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd(`Question${NBSP}!`); const phraseQ=[qd('Quel est le plus petit nombre'),qd(`avec un, neuf, deux et six${NBSP}?`)];
+  qd(`Question${NBSP}!`); const phraseQ=[qd('Quel est le plus petit'),qd('nombre avec un, neuf,'),qd(`deux et six${NBSP}?`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse A${NBSP}!`);
-  const rep=[rd('Pour le plus petit,'),rd('je mets le plus petit chiffre'),rd(`à gauche${NBSP}:`),phraseE('1, 2, 6, 9.',tR)]; rd.saute(4);
+  const rep=[rd('Pour le plus petit,'),rd('je mets le plus petit'),rd(`chiffre à gauche${NBSP}:`),phraseE('1, 2, 6, 9.',tR)]; rd.saute(4);
   rep.push(phraseE(N('1 269')+NBSP+'!',[tMille]));
 
   poserMiniature(outils,q-.3,'Le plus petit&nbsp;?',ardoiseMini([['1 9 2 6','#ffd43b'],['plus petit ?']]));
