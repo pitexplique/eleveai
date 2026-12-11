@@ -263,15 +263,15 @@ export default function TutorSimpleView({
     </button>
   );
 
-  /* ⭐ 10/12/2026 — la scène planche : toute la 6e (11/12), ou partout avec
-     `?planche=1` ; `?planche=0` la coupe. */
+  /* ⭐ 10/12/2026 — la scène planche : toute la 6e et la 5e (11/12), la 4e aussi
+     (11/12, le même Ti Margo, préféré par sa fille à la version ado), ou partout avec `?planche=1` ; `?planche=0` la coupe. */
   const [plancheUrl, setPlancheUrl] = useState<string | null>(null);
   useEffect(() => {
     setPlancheUrl(new URLSearchParams(window.location.search).get("planche"));
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && (classe === "6e" || classe === "5e" || classe === "cm2"));
+    (plancheUrl !== "0" && (classe === "6e" || classe === "5e" || classe === "4e" || classe === "cm2"));
   // ⭐ 11/12/2026 — le CM2 aussi (Frédéric : « allume la planche pour le CM2 »).
 
   /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle

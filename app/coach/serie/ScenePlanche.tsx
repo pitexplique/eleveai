@@ -27,7 +27,7 @@ export default function ScenePlanche({
   carte: ReactNode;
   /** Affichage classe (projection). */
   grand?: boolean;
-  /** L'image du personnage devant le tableau : Ti Margo (CP → 5e), Ti Margo ado (4e, 11/12/2026). */
+  /** L'image du personnage devant le tableau : Ti Margo, du CP à la 4e (11/12/2026 : la version ado écartée). */
   personnage?: string;
 }) {
   return (
