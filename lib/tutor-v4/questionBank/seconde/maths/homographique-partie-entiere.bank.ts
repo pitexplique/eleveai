@@ -6,6 +6,7 @@
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, fr, nL, phrase, qcm, un } from "../../lycee-commun";
 import { aff, BLEU, fracL, interL, nz, repere, versMoins, versPlus, type Pt } from "./themes-3-pays-ecritures";
+import { courbePoints, gabaritVf, nbL, pile, repere as repereVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "homographique_partie_entiere", "2de_");
 const MH = "fct_homographique";
@@ -179,7 +180,65 @@ const AGES = [
   "Un formulaire demande l'âge en années révolues.",
 ];
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». L'hyperbole f(x) = β + k/(x − α) en deux branches, ou
+   l'escalier de la partie entière : la réponse se LIT. Aides : ./vf-dessin.ts ;
+   correcteur : correcteurs/vf-homographique-partie-entiere.ts. */
+
+const gabVfHom = gabaritVf("seconde", "homographique_partie_entiere");
+/** Une hyperbole β + k/(x − α), α et β entiers, branches tracées à partir de |x − α| = 0,5. */
+function hyperbole() {
+  const al = entre(-2, 2), be = entre(-2, 2), k = un([-2, -1, 1, 2]);
+  const f = (x: number) => be + k / (x - al);
+  const cv = {
+    ...repereVf(al - 5, al + 5, be - 5, be + 5, [courbePoints("f1", f, al - 4, al - 0.5, undefined, 56), courbePoints("f2", f, al + 0.5, al + 4, undefined, 56)]),
+    titre: "Courbe de f",
+  } as CanvasFigure;
+  return { al, be, k, f, cv };
+}
+/** ★1 : f n'est pas définie en x = v ? Pièges : β (l'asymptote horizontale), −α. */
+function genVfHomInterdite() {
+  const { al, be, cv } = hyperbole();
+  const pieges = [be, -al, al + 1].filter((v) => v !== al);
+  const vrai = pile();
+  const v = vrai ? al : un(pieges);
+  return vf(
+    `Vrai ou faux : $f$ n'est pas définie en $x = ${nbL(v)}$.`,
+    vrai,
+    `La courbe se coupe en deux branches de part et d'autre de $x = ${nbL(al)}$ : c'est la valeur interdite, celle qui annule le dénominateur.`,
+    cv,
+  );
+}
+/** ★1 : f(x0) = y lu sur la branche. Pièges : une case à côté, le signe. */
+function genVfHomImage() {
+  const { al, k, f, cv } = hyperbole();
+  const x0 = al + un([-2, -1, 1, 2].filter((d) => Number.isInteger(k / d)));
+  const juste = f(x0);
+  const vrai = pile();
+  const y = vrai ? juste : un([juste + 1, juste - 1, -juste].filter((v) => v !== juste));
+  return vf(`Vrai ou faux : $f(${nbL(x0)}) = ${nbL(y)}$.`, vrai, `Au-dessus de $x = ${nbL(x0)}$, la courbe passe à la hauteur $${nbL(juste)}$.`, cv);
+}
+/** ★1 : E(v) = n lu sur l'escalier. Pièges : tronquer un négatif (E(−1,5) = −1), arrondir. */
+function genVfPartieEntiere() {
+  const v = un([-3.5, -2.5, -1.5, -0.5, -2.7, -1.2, 0.5, 1.5, 2.3, 2.8, 3.5, 1.9]);
+  const juste = Math.floor(v);
+  const pieges = [Math.trunc(v), Math.round(v), juste + 1].filter((n) => n !== juste);
+  const vrai = pile();
+  const n = vrai ? juste : un(pieges);
+  return vf(
+    `Vrai ou faux : $E(${nbL(v)}) = ${nbL(n)}$.`,
+    vrai,
+    `$${nbL(v)}$ est sur la marche qui commence en $x = ${juste}$ (point plein) : sa hauteur est $${juste}$. $E(x)$ est l'entier juste en dessous de $x$, même pour un négatif.`,
+    figureE(Math.floor, 1, -4, 4, -5, 5),
+  );
+}
+
 export const homographiquePartieEntiereBank: TutorBankItemV4[] = [
+  gabVfHom("2de_fct_homographique_tpl_vf_interdite", MH, 1, "Là où la courbe se coupe en deux branches, f n'est pas définie.", genVfHomInterdite),
+  gabVfHom("2de_fct_homographique_tpl_vf_image", MH, 1, "Pars de x sur l'axe horizontal, monte jusqu'à la courbe, lis la hauteur.", genVfHomImage),
+  gabVfHom("2de_fct_partie_entiere_tpl_vf_lire", ME, 1, "Trouve la marche au-dessus de x : sa hauteur est E(x) (point plein à gauche, creux à droite).", genVfPartieEntiere),
   /* ═════════════════ fct_homographique ═════════════════ */
   tpl(MH, 1, 1, "Cherche la valeur qui annule le dénominateur.", () => {
     const n = un(NOMS);
