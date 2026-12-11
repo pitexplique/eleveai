@@ -793,7 +793,66 @@ function corrigerTester(q: Q): string[] {
   }
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+/** Vrai / faux : propositions, réponse, phrase courte, et pas de programme écrit dans le texte. */
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », les blocs disent « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.replace(/^Vrai ou faux : /, "").split(/\s+/).length > 11) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  if (/«/.test(q.text)) p.push("le programme est écrit dans le texte : il doit être sur le dessin seulement");
+  return p;
+}
+/** Les blocs du canvas, exécutés. */
+function vfExec(q: Q): { prog: Ins[]; st: Etat } | string {
+  try {
+    const prog = depuisCanvas(q);
+    if (!prog || !prog.length) return "pas de blocs Scratch";
+    return { prog, st: executer(prog) };
+  } catch (e) {
+    return (e as Error).message;
+  }
+}
+const corrVfValeur = (q: Q): string[] => {
+  const r = vfExec(q);
+  if (typeof r === "string") return [r];
+  const m = q.text.match(/à la fin, ([\p{L}]+) vaut (\d+)\.$/u);
+  if (!m || !(m[1] in r.st.env)) return [`phrase non lue : ${q.text}`];
+  return vfReponse(q, r.st.env[m[1]] === num(m[2]), `${m[1]} = ${r.st.env[m[1]]}`);
+};
+const corrVfDistance = (q: Q): string[] => {
+  const r = vfExec(q);
+  if (typeof r === "string") return [r];
+  const m = q.text.match(/avance de (\d+) pas en tout/);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  return vfReponse(q, r.st.dist === num(m[1]), `${r.st.dist} pas`);
+};
+const corrVfDit = (q: Q): string[] => {
+  const r = vfExec(q);
+  if (typeof r === "string") return [r];
+  const m = q.text.match(/le lutin dit “([^”]+)”/);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  if (r.st.dits.length !== 1) return [`le lutin dit ${r.st.dits.length} choses`];
+  return vfReponse(q, r.st.dits[0] === m[1], `il dit “${r.st.dits[0]}”`);
+};
+const corrVfPolygone = (q: Q): string[] => {
+  const r = vfExec(q);
+  if (typeof r === "string") return [r];
+  const m = q.text.match(/trace (un [^.]+)\.$/);
+  if (!m || !COTES[m[1]]) return [`polygone non lu : ${q.text}`];
+  const rep = r.prog.find((i) => i.k === "rep") as Extract<Ins, { k: "rep" }> | undefined;
+  const t = rep?.corps.find((i) => i.k === "tourner") as { n: number } | undefined;
+  if (!rep || !t || rep.n * t.n !== 360) return ["la boucle ne fait pas un tour complet"];
+  return vfReponse(q, tracePolygone(r.prog, m[1]).length === 0, `${rep.n} côtés`);
+};
+
 const CORRIGER: CorrecteursMaths = {
+  // ⭐ 11/12/2026 — vrai ou faux sur le dessin
+  "5e_algo_sequence_tpl_vf_dessin": corrVfValeur,
+  "5e_algo_boucle_tpl_vf_dessin": corrVfDistance,
+  "5e_algo_test_condition_tpl_vf_dessin": corrVfDit,
+  "5e_algo_boucle_tpl_vf_dessin_2": corrVfPolygone,
   // algo_construire_defi
   "5e_algo_defi_tpl_2_erreur_logique": corrigerErreurPolygone,
   "5e_algo_construire_defi_tpl_3_completer": corrigerCompleter,

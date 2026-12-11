@@ -2234,7 +2234,94 @@ function genSeqTrace() {
   });
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Le programme n'est QUE dans les blocs dessinés ; la phrase fait 5 à 9 mots,
+// sans prénom ni situation. Correcteurs : correcteurs/algorithmique.ts (corrVf…),
+// qui réexécutent les blocs du canvas avec leur propre interpréteur.
+const vfAlgo = (text: string, vrai: boolean, explication: string, canvas: ReturnType<typeof canvasProg>) => ({
+  text,
+  format: "qcm" as const,
+  choices: shuffle(["vrai", "faux"]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact" as const,
+  explanation: `${explication} ${vrai ? "Vrai." : "Faux."}`,
+  canvas,
+});
+const VF_VARS = ["score", "x", "n", "points", "a"] as const;
+/** Séquence : mettre v à a ; ajouter b ; ajouter c. Pièges : oublier le départ, oublier un bloc. */
+function genVfSequence() {
+  return tirer(() => {
+    const v = pick([...VF_VARS]);
+    const a = entre(2, 15), b = entre(2, 9), c = entre(2, 9);
+    const prog: Ins[] = [{ k: "set", v, e: a }, { k: "add", v, n: b }, { k: "add", v, n: c }];
+    const juste = a + b + c;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : pick([b + c, a + b, a + c, juste + 1].filter((x) => x !== juste));
+    return vfAlgo(
+      `Vrai ou faux : à la fin, ${v} vaut ${dit}.`,
+      vrai,
+      `On suit les blocs dans l’ordre : ${v} = ${a}, puis ${a} + ${b} = ${a + b}, puis ${a + b} + ${c} = ${juste}.`,
+      canvasProg("Le programme", prog),
+    );
+  });
+}
+/** Boucle : répéter n fois [avancer de d pas]. Pièges : un seul tour (d), n + d. */
+function genVfBoucle() {
+  return tirer(() => {
+    const n = entre(2, 6), d = pick([10, 20, 25, 30, 50]);
+    const juste = n * d;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : pick([d, n + d, (n + 1) * d].filter((x) => x !== juste));
+    return vfAlgo(
+      `Vrai ou faux : le lutin avance de ${dit} pas en tout.`,
+      vrai,
+      `Le bloc « avancer de ${d} pas » est répété ${n} fois : ${n} × ${d} = ${juste} pas.`,
+      canvasProg("Le programme", [{ k: "rep", n, corps: [{ k: "avancer", n: d }] }]),
+    );
+  });
+}
+/** Test : mettre x à v ; si x > s alors dire “Bravo” sinon dire “Rejoue”. Piège : x = s (« > » est strict). */
+function genVfTest() {
+  const v = pick([...VF_VARS]);
+  const s = entre(5, 20);
+  const x = pick([s - entre(1, 4), s, s, s + entre(1, 4)]);
+  const op = pick([">", "<"] as const);
+  const prog: Ins[] = [
+    { k: "set", v, e: x },
+    { k: "si", c: { v, op, s }, alors: [{ k: "dire", t: "Bravo" }], sinon: [{ k: "dire", t: "Rejoue" }] },
+  ];
+  const ok = op === ">" ? x > s : x < s;
+  const ditBravo = Math.random() < 0.5;
+  return vfAlgo(
+    `Vrai ou faux : le lutin dit “${ditBravo ? "Bravo" : "Rejoue"}”.`,
+    ditBravo === ok,
+    `${v} vaut ${x} ; le test « ${v} ${op} ${s} » est ${ok ? "vrai" : "faux"}${x === s ? ` (${x} n’est ni plus grand ni plus petit que ${s})` : ""} : le lutin dit “${ok ? "Bravo" : "Rejoue"}”.`,
+    canvasProg("Le programme", prog),
+  );
+}
+/** Polygone : répéter n fois [avancer ; tourner de 360 ÷ n]. Piège : le nom voisin. */
+const VF_POLY: [number, string][] = [[3, "un triangle équilatéral"], [4, "un carré"], [5, "un pentagone régulier"], [6, "un hexagone régulier"], [8, "un octogone régulier"]];
+function genVfPolygone() {
+  const [n, nom] = pick(VF_POLY);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? nom : pick(VF_POLY.filter(([m]) => m !== n))[1];
+  return vfAlgo(
+    `Vrai ou faux : ce programme trace ${dit}.`,
+    vrai,
+    `La boucle tourne ${n} fois, de ${360 / n}° à chaque fois (${n} × ${360 / n} = 360°) : ${n} côtés égaux, c’est ${nom}.`,
+    canvasProg("Le programme", [{ k: "stylo" }, { k: "rep", n, corps: [{ k: "avancer", n: pick([40, 50, 60, 80]) }, { k: "tourner", n: 360 / n }] }]),
+  );
+}
+
 export const algorithmiqueBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabarit("5e_algo_sequence_tpl_vf_dessin", "algo_programmation", "algo_sequence", 1, "Suis les blocs un par un, du haut vers le bas.", ["vrai_faux", "canvas"], genVfSequence),
+  gabarit("5e_algo_boucle_tpl_vf_dessin", "algo_construire", "algo_boucle", 1, "Ce qui est dans la boucle est fait plusieurs fois.", ["vrai_faux", "canvas"], genVfBoucle),
+  gabarit("5e_algo_test_condition_tpl_vf_dessin", "algo_construire", "algo_test_condition", 2, "Teste la condition avec la valeur de la variable.", ["vrai_faux", "canvas"], genVfTest),
+  gabarit("5e_algo_boucle_tpl_vf_dessin_2", "algo_construire", "algo_boucle", 2, "Compte les tours de boucle : un côté par tour.", ["vrai_faux", "canvas"], genVfPolygone),
+
   /* =========================
      ALGO_SEQUENCE
   ========================= */
