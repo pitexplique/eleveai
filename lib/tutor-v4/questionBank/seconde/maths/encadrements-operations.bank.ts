@@ -2,8 +2,9 @@
 // Hors programme français comme savoir-faire nommé (registre `hors_france`). Lignes visées : Maroc 3AC S1-4 et
 // TC I-3c, Sénégal 2nde AN 2, Côte d'Ivoire 3e C1-L3. `reels_encadrement` encadre UN réel ; ici on opère.
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, fr, nL, phrase, qcm, un } from "../../lycee-commun";
+import * as V from "./vf-dessin";
 
 const tpl = fabrique("seconde", "encadrements_operations", "2de_");
 const M = "encadrer_somme_produit";
@@ -94,7 +95,71 @@ const encRacine = (n: number) => {
 
 /* ───────────────── banque ───────────────── */
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Les encadrements de x (bleu) et de y
+ * (orange) se LISENT sur la droite graduée ; on juge celui de x + y, x − y, xy.
+ * Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-encadrements-operations.ts.
+ * ===================================================================== */
+const gabVfEo = V.gabaritVf("seconde", "encadrements_operations");
+/** x ∈ [a ; b] en bleu, y ∈ [c ; d] en orange, bornes entières comprises. */
+function deuxEnc(pos: boolean) {
+  const a = pos ? V.ent(1, 4) : V.ent(-4, 3);
+  const b = a + V.ent(1, 3);
+  const c = pos ? V.ent(1, 5) : V.ent(-4, 4);
+  const d = c + V.ent(1, 3);
+  const cv = {
+    kind: "number_line",
+    min: Math.min(a, c, 0) - 1,
+    max: Math.max(b, d) + 1,
+    step: 1,
+    intervalles: [{ de: a, a: b, deInclus: true, aInclus: true, color: "#2563eb", label: "x" }, { de: c, a: d, deInclus: true, aInclus: true, color: "#b45309", label: "y" }],
+    display: { showTicks: true, showValues: true, showZero: true },
+    size: { width: 360, height: 110 },
+  } as CanvasFigure;
+  return { a, b, c, d, cv };
+}
+const encL = (g: number, E: string, d: number) => `${g} \\leqslant ${E} \\leqslant ${d}`;
+const par = (v: number) => (v < 0 ? `(${v})` : String(v));
+/** ★1 : a + c ≤ x + y ≤ b + d ? Pièges : mélanger les bornes, une borne non ajoutée. */
+function genVfEoSomme() {
+  const { a, b, c, d, cv } = deuxEnc(false);
+  const juste: [number, number] = [a + c, b + d];
+  const faux = ([[a + d, b + c], [a + c, b + c], [a + d, b + d], [a, b + d]] as [number, number][]).filter(([g, h]) => g < h && (g !== juste[0] || h !== juste[1]));
+  const vrai = V.pile() || !faux.length;
+  const [g, h] = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : $${encL(g, "x + y", h)}$.`, vrai, `On lit $${encL(a, "x", b)}$ et $${encL(c, "y", d)}$. On ajoute gauche avec gauche, droite avec droite : $${encL(a + c, "x + y", b + d)}$.`, cv);
+}
+/** ★2 : a − d ≤ x − y ≤ b − c ? Piège classique : soustraire gauche avec gauche (a − c, b − d). */
+function genVfEoDiff() {
+  const { a, b, c, d, cv } = deuxEnc(false);
+  const juste: [number, number] = [a - d, b - c];
+  const faux = ([[a - c, b - d], [a - c, b - c], [a - d, b - d]] as [number, number][]).filter(([g, h]) => g < h && (g !== juste[0] || h !== juste[1]));
+  const vrai = V.pile() || !faux.length;
+  const [g, h] = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : $${encL(g, "x - y", h)}$.`,
+    vrai,
+    `On lit $${encL(a, "x", b)}$ et $${encL(c, "y", d)}$, donc $${encL(-d, "-y", -c)}$. On ajoute : $${encL(a - d, "x - y", b - c)}$ ($${a} - ${par(d)}$ à gauche, $${b} - ${par(c)}$ à droite).`,
+    cv,
+  );
+}
+/** ★2 : nombres positifs, ac ≤ xy ≤ bd ? Pièges : multiplier en croix, additionner. */
+function genVfEoProduit() {
+  const { a, b, c, d, cv } = deuxEnc(true);
+  const juste: [number, number] = [a * c, b * d];
+  const faux = ([[a * d, b * c], [a + c, b + d], [a * c, b * c], [a * d, b * d]] as [number, number][]).filter(([g, h]) => g < h && (g !== juste[0] || h !== juste[1]));
+  const vrai = V.pile() || !faux.length;
+  const [g, h] = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : $${encL(g, "xy", h)}$.`, vrai, `On lit $${encL(a, "x", b)}$ et $${encL(c, "y", d)}$, tout est positif : on multiplie gauche avec gauche, droite avec droite, $${encL(a * c, "xy", b * d)}$.`, cv);
+}
+
 export const encadrementsOperationsBank: TutorBankItemV4[] = [
+  gabVfEo("2de_encadrer_tpl_vf_somme", M, 1, "Lis les bornes de x et de y, puis ajoute gauche avec gauche, droite avec droite.", genVfEoSomme),
+  gabVfEo("2de_encadrer_tpl_vf_diff", M, 2, "x − y = x + (−y) : encadre d'abord −y, les bornes s'échangent.", genVfEoDiff),
+  gabVfEo("2de_encadrer_tpl_vf_produit", M, 2, "Nombres positifs : on multiplie gauche avec gauche, droite avec droite.", genVfEoProduit),
   /* ─────────── ★1 : somme, produit de positifs ─────────── */
   tpl(M, 1, 1, "Pour une somme, on ajoute les bornes de gauche entre elles, puis celles de droite.", () => {
     const [x, y] = un(PAIRES);
