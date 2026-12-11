@@ -62,7 +62,7 @@ FILMS['milliers']=function(outils){
       if(!enR){ if(T>=tQuatreQ){ c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(258,170,540,230,30); c.fill(); ecrire(c,N,528,290,170*zoom(T,tQuatreQ,.4),'#212529'); }
         if(T>=tChiffreQ) etiquetteME(c,`chiffre des milliers${NBSP}?`,528,500,54,{z:zoom(T,tChiffreQ,.45),coul:ROSE,lueur:1});
         tab.maj(); return; }
-      c.fillStyle='rgba(31,59,44,.96)'; c.beginPath(); c.roundRect(70,60,916,620,28); c.fill();
+      c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(70,60,916,620,28); c.fill();
       const L=(a,b)=>T>=a&&T<b?.9:0;
       const X=mcduNA(c,T,528,280,200,['4','6','2','5'],{lueurs:{u:L(tU,tD),d:L(tD,tC),c:L(tC,tM),m:T>=tM?.9:0}});
       [['unités',tU,'u',CRAIE.r0],['dizaines',tD,'d',CRAIE.r1],['centaines',tC,'c',CRAIE.r2],['milliers',tM,'m',CRAIE.r3]].forEach(([s,t,k,col],i)=>{ if(T>=t) ecrire(c,s,X[k],i%2?488:440,48*zoom(T,t,.4),col); });
