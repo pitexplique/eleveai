@@ -15,7 +15,8 @@
 //
 // Conventions : LaTeX ($...$), regle QCM (expression -> qcm, numerique pur -> short).
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -30,7 +31,112 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Des points rangés par rangées, un
+ * quadrillage, une bande partagée : multiple, diviseur, fraction irréductible
+ * se LISENT sur le dessin. Le nombre premier n'a pas de dessin qui aide : pas
+ * de vrai/faux dessiné pour lui. Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-arithmetique-entiers.ts.
+ * ===================================================================== */
+const gabVfAr = V.gabaritVf("seconde", "arithmetique_entiers");
+const pgcdAr = (a: number, b: number): number => (b ? pgcdAr(b, a % b) : a);
+/** ★1 : n points rangés par rangées de k ; n est-il un multiple de k ? (dernière rangée complète ou non) */
+function genVfArMultiple() {
+  const k = V.ent(2, 6);
+  const vrai = V.pile();
+  let n = V.ent(2 * k + 1, 8 * k);
+  while ((n % k === 0) !== vrai) n = V.ent(2 * k + 1, 8 * k);
+  const points: { id: string; x: number; y: number; cache: boolean }[] = [];
+  const cercles: { centre: string; rayon: number; fond: string; couleur: string }[] = [];
+  for (let i = 0; i < n; i++) {
+    points.push({ id: `D${i}`, x: i % k, y: -Math.floor(i / k), cache: true });
+    cercles.push({ centre: `D${i}`, rayon: 0.3, fond: "#2563eb", couleur: "#2563eb" });
+  }
+  const cv = { kind: "construction", points, cercles, largeur: 260, hauteurMax: 240, description: "Des points rangés par rangées" } as CanvasFigure;
+  const q = Math.floor(n / k), r = n % k;
+  return V.vf(
+    `Vrai ou faux : le nombre de points est un multiple de $${k}$.`,
+    vrai,
+    r === 0 ? `Les $${n}$ points font $${q}$ rangées complètes de $${k}$ : $${n} = ${k} \\times ${q}$.` : `Les $${n}$ points font $${q}$ rangées de $${k}$ et il en reste $${r}$ : $${n} = ${k} \\times ${q} + ${r}$, pas un multiple.`,
+    cv,
+  );
+}
+/** Un rectangle r × c quadrillé (lignes intérieures tracées). */
+function rectQuadrille(r: number, c: number): CanvasFigure {
+  const points = [
+    { id: "O", x: 0, y: 0, cache: true },
+    { id: "P", x: c, y: 0, cache: true },
+    { id: "Q", x: c, y: r, cache: true },
+    { id: "R", x: 0, y: r, cache: true },
+  ];
+  const segments: { a: string; b: string; couleur: string }[] = [];
+  for (let i = 1; i < r; i++) {
+    points.push({ id: `H${i}a`, x: 0, y: i, cache: true }, { id: `H${i}b`, x: c, y: i, cache: true });
+    segments.push({ a: `H${i}a`, b: `H${i}b`, couleur: "#94a3b8" });
+  }
+  for (let j = 1; j < c; j++) {
+    points.push({ id: `V${j}a`, x: j, y: 0, cache: true }, { id: `V${j}b`, x: j, y: r, cache: true });
+    segments.push({ a: `V${j}a`, b: `V${j}b`, couleur: "#94a3b8" });
+  }
+  return { kind: "construction", points, polygones: [{ sommets: ["O", "P", "Q", "R"], fond: "#dbeafe" }], segments, largeur: 280, hauteurMax: 220, description: "Un rectangle quadrillé" } as CanvasFigure;
+}
+/** ★1 : d est-il un diviseur du nombre de carreaux du rectangle r × c ? Pièges : r + 1, c + 1, r + c (qui ne divisent pas). */
+function genVfArDiviseur() {
+  const r = V.ent(2, 5);
+  const c = V.ent(3, 8);
+  const n = r * c;
+  const faux = [r + 1, c + 1, r + c, c - 1, 2 * c + 1].filter((d) => d > 1 && n % d !== 0);
+  const vrai = V.pile() || !faux.length;
+  const d = vrai ? V.un([r, c]) : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : $${d}$ est un diviseur du nombre de carreaux.`,
+    vrai,
+    `Le rectangle a $${r}$ rangées de $${c}$ carreaux : $${n} = ${r} \\times ${c}$. ${vrai ? `$${d}$ divise donc $${n}$.` : `$${n} \\div ${d}$ ne tombe pas juste : $${d}$ ne divise pas $${n}$.`}`,
+    rectQuadrille(r, c),
+  );
+}
+/** ★2 : une bande partagée en q parts égales, p en bleu (p/q simplifiable) ; la part bleue vaut a/b irréductible ? Pièges : l'inverse, la part blanche, bleu sur blanc. */
+function genVfArFraction() {
+  let q = 0, p = 0;
+  do {
+    q = V.un([4, 6, 8, 9, 10, 12]);
+    p = V.ent(2, q - 1);
+  } while (pgcdAr(p, q) === 1);
+  const red = (a: number, b: number) => {
+    const g = pgcdAr(a, b);
+    return [a / g, b / g] as [number, number];
+  };
+  const juste = red(p, q);
+  const faux = [red(q - p, q), [juste[1], juste[0]] as [number, number], red(p, q - p), [juste[0], juste[1] + 1] as [number, number]].filter(([a, b]) => a * juste[1] !== b * juste[0] && pgcdAr(a, b) === 1 && b > 1);
+  const vrai = V.pile();
+  const [a, b] = vrai ? juste : V.un(faux);
+  const points: { id: string; x: number; y: number; cache: boolean }[] = [];
+  for (let i = 0; i <= q; i++) points.push({ id: `B${i}`, x: i, y: 0, cache: true }, { id: `T${i}`, x: i, y: 2, cache: true });
+  const bleues = new Set(melangeAr(Array.from({ length: q }, (_, i) => i)).slice(0, p));
+  const polygones = Array.from({ length: q }, (_, i) => ({ sommets: [`B${i}`, `B${i + 1}`, `T${i + 1}`, `T${i}`], fond: bleues.has(i) ? "#93c5fd" : "#ffffff" }));
+  const cv = { kind: "construction", points, polygones, largeur: 320, hauteurMax: 120, description: "Une bande partagée en parts égales" } as CanvasFigure;
+  return V.vf(
+    `Vrai ou faux : la part bleue vaut $\\dfrac{${a}}{${b}}$.`,
+    vrai,
+    `$${p}$ parts bleues sur $${q}$ : $\\dfrac{${p}}{${q}} = \\dfrac{${juste[0]}}{${juste[1]}}$ (on divise en haut et en bas par $${pgcdAr(p, q)}$).`,
+    cv,
+  );
+}
+function melangeAr<T>(t: T[]): T[] {
+  for (let i = t.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [t[i], t[j]] = [t[j], t[i]];
+  }
+  return t;
+}
+
 export const arithmetiqueEntiersBank: TutorBankItemV4[] = [
+  gabVfAr("seconde_arith_tpl_vf_multiple", "arith_multiple_diviseur", 1, "Les rangées sont-elles toutes complètes ?", genVfArMultiple),
+  gabVfAr("seconde_arith_tpl_vf_diviseur", "arith_multiple_diviseur", 1, "Nombre de carreaux = rangées × colonnes. Ta division tombe-t-elle juste ?", genVfArDiviseur),
+  gabVfAr("seconde_arith_tpl_vf_fraction", "arith_fraction_irreductible", 2, "Compte les parts bleues et toutes les parts, puis simplifie.", genVfArFraction),
   /* =========================================================
      ARITH_MULTIPLE_DIVISEUR — multiple, diviseur, pair, impair
   ========================================================= */
