@@ -624,7 +624,261 @@ function genVfBernReconnaitre() {
   );
 }
 
+// ⭐ 11/12/2026 (suite) — Échantillonnage, loi binomiale, coefficients : les trous
+// laissés le même jour. L'échantillonnage se LIT sur les fréquences de huit
+// échantillons (bâtons, axe gradué de 0,05 en 0,05, rien d'écrit) ; la loi
+// binomiale sur l'ARBRE à trois épreuves (on compte les chemins, on multiplie le
+// long d'un chemin) ou sur son diagramme en barres (n se lit : n + 1 barres).
+const gabVfEch = gabaritVf("stmg", "va_echantillonnage");
+const gabVfBinR = gabaritVf("stmg", "va_binomiale_reconnaitre");
+const gabVfBinCoef = gabaritVf("stmg", "va_binomiale_coefficients");
+const gabVfBinCalc = gabaritVf("stmg", "va_binomiale_calcul");
+type EchVf = { n: number; p: number; f: number[] };
+/** Huit échantillons de taille n : fréquences = p + 0,05 × d, d entier de −4 à 4, sauf les écarts interdits. */
+function echVf(n: number, interdits: number[] = []): EchVf {
+  const p = un([0.3, 0.4, 0.5, 0.6]);
+  const d = Array.from({ length: 8 }, () => {
+    let v = ent(-4, 4);
+    while (interdits.includes(Math.abs(v))) v = ent(-4, 4);
+    return v;
+  });
+  return { n, p, f: d.map((v) => r6(p + 0.05 * v)) };
+}
+const dessinEchVf = (e: EchVf): CanvasFigure =>
+  ({
+    kind: "stat_graph",
+    graphType: "batons",
+    title: `8 échantillons de taille ${e.n} ; p = ${fr(e.p)}`,
+    data: e.f.map((v, i) => ({ label: `n°${i + 1}`, value: v })),
+    display: { showValues: false, showLabels: true, showAxis: true, step: 0.05, axeY: "fréquence observée" },
+    size: { width: 340, height: 240 },
+  }) as CanvasFigure;
+/** ★1 : lire la fréquence d'un échantillon. Pièges : une graduation de plus ou de moins, l'échantillon voisin. */
+function genVfEchLire() {
+  const e = echVf(un([50, 100, 200]));
+  const k = ent(0, 7);
+  const juste = e.f[k];
+  const faux = [r6(juste + 0.05), r6(juste - 0.05), e.f[(k + 1) % 8]].filter((v) => v !== juste && v > 0 && v < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : l'échantillon n°$${k + 1}$ donne la fréquence $${nbL(v)}$.`, vrai, `Le bâton n°$${k + 1}$ monte jusqu'à $${nbL(juste)}$ (l'axe est gradué de $0{,}05$ en $0{,}05$).`, dessinEchVf(e));
+}
+/** ★1 : l'écart entre la fréquence d'un échantillon et p. Pièges : la fréquence elle-même, ±0,05. */
+function genVfEchEcart() {
+  for (;;) {
+    const e = echVf(100);
+    const k = ent(0, 7);
+    const juste = r6(Math.abs(e.f[k] - e.p));
+    if (juste === 0) continue;
+    const faux = [e.f[k], r6(juste + 0.05), r6(juste - 0.05)].filter((v) => v !== juste && v > 0);
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    return vf(
+      `Vrai ou faux : l'échantillon n°$${k + 1}$ s'écarte de $p$ de $${nbL(v)}$.`,
+      vrai,
+      `On lit $f = ${nbL(e.f[k])}$ et $p = ${nbL(e.p)}$ : l'écart vaut $|${nbL(e.f[k])} - ${nbL(e.p)}| = ${nbL(juste)}$.`,
+      dessinEchVf(e),
+    );
+  }
+}
+/** ★2 : l'écart dépasse-t-il la marge 1/√n ? La même fréquence est banale pour n = 25, rare pour n = 400. */
+function genVfEchMarge() {
+  for (;;) {
+    const n = un([25, 100, 400]);
+    const m = 1 / Math.sqrt(n);
+    const e = echVf(n, [Math.round(m / 0.05)]);
+    const vrai = pile();
+    const ks = e.f.map((_, i) => i).filter((i) => Math.abs(e.f[i] - e.p) > m === vrai);
+    if (!ks.length) continue;
+    const k = un(ks);
+    const ec = r6(Math.abs(e.f[k] - e.p));
+    return vf(
+      `Vrai ou faux : l'échantillon n°$${k + 1}$ s'écarte de $p$ de plus de $\\dfrac{1}{\\sqrt{${n}}}$.`,
+      vrai,
+      `$\\dfrac{1}{\\sqrt{${n}}} = ${nbL(m)}$ ; l'échantillon n°$${k + 1}$ donne $${nbL(e.f[k])}$, à $${nbL(ec)}$ de $p = ${nbL(e.p)}$ : l'écart est ${vrai ? "plus grand, ce résultat est rare" : "plus petit, ce résultat est courant"}.`,
+      dessinEchVf(e),
+    );
+  }
+}
+/** L'arbre de trois épreuves ; `probaS(chemin)` = la probabilité de S après ce chemin (« », « S », « SE »…). */
+function arbreBinVf(probaS: (chemin: string) => number, n = 3): CanvasFigure {
+  const noeud = (chemin: string): any[] => {
+    const p = probaS(chemin);
+    const fin = chemin.length + 1 === n;
+    return [
+      { label: "S", proba: fr(p), ...(fin ? {} : { enfants: noeud(chemin + "S") }) },
+      { label: "E", proba: fr(r6(1 - p)), ...(fin ? {} : { enfants: noeud(chemin + "E") }) },
+    ];
+  };
+  return { kind: "arbre_proba", titre: "X compte les succès S", racineEnfants: noeud("") } as CanvasFigure;
+}
+const pBinVf = () => un([0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9]);
+const fmtBin = (n: number, p: number) => `\\mathcal{B}(${n}\\,;\\,${nbL(p)})`;
+/** ★1 : les paramètres lus sur l'arbre. Pièges : p de E, n = 2 (les niveaux mal comptés), n = 8 (les feuilles). */
+function genVfBinParam() {
+  const p = pBinVf();
+  const vrai = pile();
+  const [n, q] = vrai ? [3, p] : un([[3, r6(1 - p)], [2, p], [8, p]] as [number, number][]);
+  return vf(
+    `Vrai ou faux : $X$ suit la loi $${fmtBin(n, q)}$.`,
+    vrai,
+    `Trois épreuves identiques et indépendantes, succès S de probabilité $${nbL(p)}$ : $X$ suit $${fmtBin(3, p)}$.`,
+    arbreBinVf(() => p),
+  );
+}
+/** ★2 : la probabilité d'un chemin = le produit des probabilités le long du chemin. Pièges : S et E échangés, les seuls S, tout en S. */
+function genVfBinChemin() {
+  for (;;) {
+    const p = pBinVf();
+    const ch = Array.from({ length: 3 }, () => (pile() ? "S" : "E"));
+    const k = ch.filter((c) => c === "S").length;
+    if (k === 0 || k === 3) continue;
+    const juste = r6(p ** k * (1 - p) ** (3 - k));
+    const faux = [r6((1 - p) ** k * p ** (3 - k)), r6(p ** k), r6(p ** 3)].filter((v) => v !== juste);
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    const facteurs = ch.map((c) => nbL(c === "S" ? p : r6(1 - p))).join(" \\times ");
+    return vf(
+      `Vrai ou faux : le chemin $${ch.join("\\,")}$ a pour probabilité $${nbL(v)}$.`,
+      vrai,
+      `On multiplie le long du chemin : $${facteurs} = ${nbL(juste)}$.`,
+      arbreBinVf(() => p),
+    );
+  }
+}
+/** ★2 : loi binomiale seulement si les trois épreuves sont identiques (même p à chaque niveau, quel que soit le chemin). */
+function genVfBinIdentiques() {
+  const p = un([0.3, 0.4, 0.6, 0.7]);
+  const vrai = pile();
+  const autre = un([0.2, 0.5, 0.8].filter((q) => q !== p));
+  const probaS = vrai ? () => p : pile() ? (c: string) => (c.length === 1 ? autre : p) : (c: string) => r6(p - 0.1 * [...c].filter((x) => x === "S").length);
+  return vf(
+    `Vrai ou faux : $X$ suit une loi binomiale.`,
+    vrai,
+    vrai ? `Partout, S a la probabilité $${nbL(p)}$ : épreuves identiques et indépendantes, $X$ suit $${fmtBin(3, p)}$.` : `La probabilité de S change d'une branche à l'autre : les épreuves ne sont pas identiques et indépendantes, ce n'est pas une loi binomiale.`,
+    arbreBinVf(probaS),
+  );
+}
+/** ★1 : compter les chemins à exactement j succès. Pièges : toutes les feuilles, j lui-même, 3 au lieu de 1. */
+function genVfBinChemins() {
+  const p = pBinVf();
+  const j = ent(0, 3);
+  const juste = binom(3, j);
+  const faux = [8, j, juste === 1 ? 3 : 1, 6].filter((v) => v !== juste);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : $${v}$ chemin${v > 1 ? "s" : ""} donne${v > 1 ? "nt" : ""} exactement $${j}$ succès.`,
+    vrai,
+    `On compte les chemins de l'arbre qui passent $${j}$ fois par S : il y en a $${juste}$.`,
+    arbreBinVf(() => p),
+  );
+}
+/** ★1 : \binom{3}{j} = le nombre de chemins à j succès sur l'arbre. Pièges : 2³ = 8, j, 3 × j. */
+function genVfBinCoef() {
+  const p = pBinVf();
+  const j = ent(1, 2);
+  const juste = binom(3, j);
+  const faux = [8, j, 3 * j, 1].filter((v) => v !== juste);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : d'après l'arbre, $\\binom{3}{${j}} = ${v}$.`,
+    vrai,
+    `$\\binom{3}{${j}}$ est le nombre de chemins à exactement $${j}$ succès : on en compte $${juste}$.`,
+    arbreBinVf(() => p),
+  );
+}
+/** ★1 : P(X = 3) = p³ et P(X = 0) = (1 − p)³, un seul chemin. Pièges : l'autre extrême, 3p, p². */
+function genVfBinExtremes() {
+  const p = pBinVf();
+  const k = un([0, 3]);
+  const q = k === 3 ? p : r6(1 - p);
+  const juste = r6(q ** 3);
+  const faux = [r6((1 - q) ** 3), r6(q ** 2), r6(3 * q)].filter((v) => v !== juste && v < 1);
+  const vrai = pile();
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : $P(X = ${k}) = ${nbL(v)}$.`,
+    vrai,
+    `Un seul chemin, ${k === 3 ? "S S S" : "E E E"} : $P(X = ${k}) = ${nbL(q)}^{3} = ${nbL(juste)}$.`,
+    arbreBinVf(() => p),
+  );
+}
+/** Le diagramme en barres d'une loi binomiale : n + 1 barres (0 à n), p dans le titre, rien d'écrit sur les barres. */
+function diagBinVf(n: number, p: number): CanvasFigure {
+  return {
+    kind: "stat_graph",
+    graphType: "barres",
+    title: `Loi binomiale de X, p = ${fr(p)}`,
+    data: Array.from({ length: n + 1 }, (_, k) => ({ label: String(k), value: r6(loiBinomiale(n, p, k)) })),
+    display: { showValues: false, showLabels: true, showAxis: true, step: 0.05, axeY: "P(X = k)" },
+  } as CanvasFigure;
+}
+const loiBinVf = (n: number, p: number) => Array.from({ length: n + 1 }, (_, k) => loiBinomiale(n, p, k));
+/** ★1 : la valeur la plus probable = la plus haute barre. Pièges : les barres voisines. */
+function genVfBinMode() {
+  for (;;) {
+    const n = ent(4, 6);
+    const p = un([0.2, 0.3, 0.4, 0.6, 0.7, 0.8]);
+    const l = loiBinVf(n, p);
+    const tri = [...l].sort((a, b) => b - a);
+    if (tri[0] - tri[1] < 0.02) continue;
+    const mode = l.indexOf(tri[0]);
+    const faux = [mode - 1, mode + 1].filter((k) => k >= 0 && k <= n);
+    const vrai = pile();
+    const k = vrai ? mode : un(faux);
+    return vf(`Vrai ou faux : la valeur la plus probable de $X$ est $${k}$.`, vrai, `La barre la plus haute est celle de $${mode}$ : $X = ${mode}$ est la valeur la plus probable.`, diagBinVf(n, p));
+  }
+}
+/** ★2 : P(X ⩽ k) ou P(X ⩾ k) dépasse-t-elle 0,5 ? On additionne les barres, k COMPRIS. */
+function genVfBinMoitie() {
+  for (;;) {
+    const n = ent(4, 6);
+    const p = un([0.2, 0.3, 0.4, 0.6, 0.7, 0.8]);
+    const l = loiBinVf(n, p);
+    const k = ent(1, n - 1);
+    const inf = pile();
+    const ks = l.map((_, i) => i).filter((i) => (inf ? i <= k : i >= k));
+    const s = ks.reduce((t, i) => t + l[i], 0);
+    if (Math.abs(s - 0.5) < 0.08) continue;
+    const plus = pile();
+    const r2 = Math.round(s * 100) / 100;
+    return vf(
+      `Vrai ou faux : $P(X ${inf ? "\\leqslant" : "\\geqslant"} ${k}) ${plus ? ">" : "<"} 0{,}5$.`,
+      plus === s > 0.5,
+      `On additionne les barres de $${ks[0]}$ à $${ks[ks.length - 1]}$ compris : $P(X ${inf ? "\\leqslant" : "\\geqslant"} ${k}) \\approx ${nbL(r2)}$, ${s > 0.5 ? "plus" : "moins"} que $0{,}5$.`,
+      diagBinVf(n, p),
+    );
+  }
+}
+/** ★2 : E(X) = np, n lu sur le diagramme (n + 1 barres). Pièges : (n + 1)p, n(1 − p), n/2. */
+function genVfBinEsp() {
+  for (;;) {
+    const n = ent(4, 6);
+    const p = un([0.2, 0.3, 0.4, 0.6, 0.7, 0.8]);
+    const juste = r6(n * p);
+    const faux = [r6((n + 1) * p), r6(n * (1 - p)), n / 2].filter((v) => v !== juste);
+    if (!faux.length) continue;
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    return vf(`Vrai ou faux : $E(X) = ${nbL(v)}$.`, vrai, `Les barres vont de $0$ à $${n}$ : $n = ${n}$, et $p = ${nbL(p)}$. $E(X) = np = ${n} \\times ${nbL(p)} = ${nbL(juste)}$.`, diagBinVf(n, p));
+  }
+}
+
 export const variablesAleatoiresBank: TutorBankItemV4[] = [
+  gabVfEch("stmg_va_ech_fluctuation_tpl_vf_lire", "va_ech_fluctuation", 1, "Monte en haut du bâton et lis sa hauteur sur l'axe (pas de 0,05).", genVfEchLire),
+  gabVfEch("stmg_va_ech_distance_tpl_vf_ecart", "va_ech_distance", 1, "L'écart : la distance entre la fréquence lue et p, sans signe.", genVfEchEcart),
+  gabVfEch("stmg_va_ech_rare_tpl_vf_marge", "va_ech_rare_ou_frequent", 2, "Calcule 1/√n, puis compare-le à l'écart entre la fréquence lue et p.", genVfEchMarge),
+  gabVfBinR("stmg_vaT_bin_parametres_tpl_vf_param", "vaT_bin_parametres", 1, "n = le nombre de NIVEAUX de l'arbre ; p = la probabilité de S.", genVfBinParam),
+  gabVfBinR("stmg_vaT_bin_arbre_tpl_vf_chemin", "vaT_bin_arbre", 2, "Le long d'un chemin, on MULTIPLIE les probabilités.", genVfBinChemin),
+  gabVfBinR("stmg_vaT_bin_contre_tpl_vf_identiques", "vaT_bin_contre_exemple", 2, "Binomiale : S a la MÊME probabilité sur toutes les branches.", genVfBinIdentiques),
+  gabVfBinCoef("stmg_vaT_denombrer_tpl_vf_chemins", "vaT_coef_denombrer", 1, "Suis chaque chemin et compte ses S.", genVfBinChemins),
+  gabVfBinCoef("stmg_vaT_coef_def_tpl_vf_binom", "vaT_coef_definition", 1, "« k parmi 3 » = le nombre de chemins à exactement k succès.", genVfBinCoef),
+  gabVfBinCalc("stmg_vaT_bin_extremes_tpl_vf_extreme", "vaT_bin_extremes", 1, "X = 3 : un seul chemin, S S S ; X = 0 : E E E.", genVfBinExtremes),
+  gabVfBinCalc("stmg_vaT_bin_pk_tpl_vf_mode", "vaT_bin_pk", 1, "La valeur la plus probable : la barre la plus haute.", genVfBinMode),
+  gabVfBinCalc("stmg_vaT_bin_reunion_tpl_vf_moitie", "vaT_bin_reunion", 2, "On additionne les barres concernées, k COMPRIS.", genVfBinMoitie),
+  gabVfBinCalc("stmg_vaT_bin_esperance_tpl_vf_esp", "vaT_bin_esperance", 2, "n + 1 barres (de 0 à n) ; E(X) = n × p.", genVfBinEsp),
   gabVfLoi("stmg_va_ecritures_tpl_vf_lire", "va_ecritures", 1, "P(X = k) : la hauteur de la barre de k.", genVfLoiLire),
   gabVfLoi("stmg_va_calculer_tpl_vf_inf", "va_calculer_probabilites", 2, "X ⩽ k : on additionne les barres jusqu'à k COMPRIS.", genVfLoiInf),
   gabVfLoi("stmg_va_somme_un_tpl_vf_manque", "va_somme_un", 1, "Les probabilités d'une loi font 1 en tout.", genVfLoiManque),
