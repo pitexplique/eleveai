@@ -49,6 +49,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import type { ReperageStep } from "@/lib/tutor-v4/types_canvas";
+import { deuxObjetsCp, gabVfCp, pileOuFace, vfCp, type ObjCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -386,7 +387,41 @@ function tirerChemin(morceaux: number): { depart: Pos; pas: Pas[] } {
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Deux objets côte à côte ou
+// l'un sur l'autre, une phrase de 4 ou 5 mots. Piège : gauche et droite
+// échangées (la droite de l'élève, pas celle d'un personnage en face).
+// Correcteurs : correcteurs/reperage.ts (relisent la place des objets).
+// ═══════════════════════════════════════════════════════════════════════════
+function deuxPlaces(colonnes: 1 | 2): { canvas: ObjetsCanvasData; x: ObjCp; premier: boolean } {
+  const [a, b] = deuxObjetsCp();
+  const x = pileOuFace() ? a : b;
+  return {
+    canvas: { kind: "objets", mode: "couleur", colonnes, size: { width: colonnes === 2 ? 260 : 140 }, elements: [{ quoi: a.quoi }, { quoi: b.quoi }] },
+    x,
+    premier: x === a,
+  };
+}
+const maj = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** ★1 gauche ou droite : « la pomme est à gauche ». */
+function genVfGaucheDroite() {
+  const { canvas, x, premier } = deuxPlaces(2);
+  const gauche = pileOuFace();
+  return vfCp(`${x.le} est à ${gauche ? "gauche" : "droite"}.`, gauche === premier,
+    `${maj(x.le)} est à ${premier ? "gauche" : "droite"} : du côté de ta main ${premier ? "gauche" : "droite"}.`, canvas);
+}
+/** ★1 en haut ou en bas : « l'ours est en haut ». */
+function genVfHautBas() {
+  const { canvas, x, premier } = deuxPlaces(1);
+  const haut = pileOuFace();
+  return vfCp(`${x.le} est en ${haut ? "haut" : "bas"}.`, haut === premier, `${maj(x.le)} est en ${premier ? "haut" : "bas"}.`, canvas);
+}
+
 export const reperageBank: TutorBankItemV4[] = [
+  gabVfCp("cp_reperage_gauche_droite_tpl_vf_cote", "reperage", "cp_reperage_gauche_droite", 1, "Montre ta main gauche, puis regarde.", genVfGaucheDroite),
+  gabVfCp("cp_reperage_vocabulaire_tpl_vf_haut_bas", "reperage", "cp_reperage_vocabulaire", 1, "Le haut, c'est vers le ciel.", genVfHautBas),
   /* =========================================================
      CP_REPERAGE_VOCABULAIRE — sur, sous, entre, devant, derrière
   ========================================================= */

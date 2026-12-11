@@ -10,6 +10,7 @@ import { CORRECTEURS as monnaie } from "./monnaie";
 import { CORRECTEURS as duree } from "./duree";
 import { CORRECTEURS as masse } from "./masse";
 import { CORRECTEURS as longueur } from "./longueur";
+import { CORRECTEURS as reperage } from "./reperage";
 
 export const CORRECTEURS_CP: CorrecteursMaths = {
   ...nombresEntiers,
@@ -20,4 +21,5 @@ export const CORRECTEURS_CP: CorrecteursMaths = {
   ...duree,
   ...masse,
   ...longueur,
+  ...reperage,
 };
