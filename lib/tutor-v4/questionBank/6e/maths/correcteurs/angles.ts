@@ -1098,7 +1098,7 @@ function corrVfAngleComparer(q: Q): string[] {
   const a = angleConstruction(q, "S1", "D1", "G1"), b = angleConstruction(q, "S2", "D2", "G2");
   if (a === null || b === null) return [...p, "il faut deux angles"];
   if (Math.abs(a - b) < 25) p.push(`deux angles trop proches pour l’œil (${a.toFixed(0)}° et ${b.toFixed(0)}°)`);
-  const cote = q.text.match(/angle de (gauche|droite) est le plus grand/)?.[1];
+  const cote = q.text.match(/angle de (gauche|droite) est (?:le )?plus grand\./)?.[1];
   if (!cote) return [...p, `phrase non lue : ${q.text}`];
   return [...p, ...vfAttendu(q, cote === "gauche" ? a > b : b > a, `${a.toFixed(0)}° à gauche, ${b.toFixed(0)}° à droite`)];
 }

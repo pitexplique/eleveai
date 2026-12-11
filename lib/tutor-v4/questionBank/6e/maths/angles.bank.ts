@@ -2012,7 +2012,7 @@ function genVfAngleComparer(): G {
   const cote = pick(["gauche", "droite"] as const);
   const vrai = cote === "gauche" ? a > b : b > a;
   return vfA(
-    `Vrai ou faux : l’angle de ${cote} est le plus grand.`,
+    `Vrai ou faux : l’angle de ${cote} est plus grand.`,
     vrai,
     `On compare l’ouverture, pas la longueur des côtés : l’angle de ${a > b ? "gauche" : "droite"} est le plus ouvert.`,
     deuxAngles(a, b, { longs }),
