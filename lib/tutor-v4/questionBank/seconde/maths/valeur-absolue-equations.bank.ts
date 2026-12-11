@@ -5,6 +5,8 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, qcm, un } from "../../lycee-commun";
 import { aff, ensL, fracL, interL, nz, REELS, va, versMoins, versPlus, VIDE } from "./themes-3-pays-ecritures";
+import type { CanvasFigure } from "@/lib/tutor-v4/types";
+import { ORANGE, gabaritVf, ligneBrisee, nbL, pile, repere as repereVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "valeur_absolue_equations", "2de_");
 const ME = "va_equation_affine";
@@ -107,7 +109,68 @@ function solIneq(p: number, q: number, rel: Rel) {
 }
 const inverse: Record<Rel, Rel> = { "\\leq": ">", "<": "\\geq", "\\geq": "<", ">": "\\leq" };
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». Le V de x ↦ |x − a| (bleu) et la droite y = r (orange) :
+   les solutions se LISENT aux points communs. Aides : ./vf-dessin.ts ;
+   correcteur : correcteurs/vf-valeur-absolue-equations.ts. */
+
+const gabVfVa = gabaritVf("seconde", "valeur_absolue_equations");
+/** x − a en LaTeX : x - 2 ; x + 3 ; x. */
+const xMoins = (a: number) => (a === 0 ? "x" : a > 0 ? `x - ${a}` : `x + ${-a}`);
+/** Le V de |x − a| et la droite y = r. */
+const dessinVa = (a: number, r: number) =>
+  ({
+    ...repereVf(-7, 7, -3, 6, [ligneBrisee("v", [{ x: a - 6, y: 6 }, { x: a, y: 0 }, { x: a + 6, y: 6 }]), { id: "r", type: "affine", a: 0, b: r, couleur: ORANGE }]),
+    titre: `|${xMoins(a)}| en bleu, y = ${r} en orange`,
+  }) as CanvasFigure;
+/** ★1 : x = s est-il solution de |x − a| = r ? Pièges : ±r sans a, −a ± r, a lui-même. */
+function genVfVaSolution() {
+  const a = entre(-2, 2), r = entre(1, 4);
+  const justes = [a - r, a + r];
+  const pieges = [r, -r, -a + r, -a - r, a].filter((v) => !justes.includes(v));
+  const vrai = pile();
+  const s = vrai ? un(justes) : un(pieges);
+  return vf(
+    `Vrai ou faux : $x = ${nbL(s)}$ est solution de $|${xMoins(a)}| = ${r}$.`,
+    vrai,
+    `Le V et la droite orange se coupent en $x = ${nbL(a - r)}$ et $x = ${nbL(a + r)}$ : les nombres à la distance $${r}$ de $${nbL(a)}$.`,
+    dessinVa(a, r),
+  );
+}
+/** ★1 : |x − a| = r a-t-elle 0, 1 ou 2 solutions ? Pièges : r négatif, r = 0. */
+function genVfVaNombre() {
+  const a = entre(-2, 2), r = un([-2, -1, 0, 1, 2, 3]);
+  const juste = r > 0 ? 2 : r === 0 ? 1 : 0;
+  const vrai = pile();
+  const n = vrai ? juste : un([0, 1, 2].filter((v) => v !== juste));
+  return vf(
+    `Vrai ou faux : $|${xMoins(a)}| = ${nbL(r)}$ a ${n === 0 ? "aucune solution" : n === 1 ? "une seule solution" : "deux solutions"}.`,
+    vrai,
+    `La droite orange $y = ${nbL(r)}$ coupe le V en ${juste === 0 ? "aucun point (une valeur absolue n'est jamais négative)" : juste === 1 ? "un seul point, sa pointe" : "deux points"}.`,
+    dessinVa(a, r),
+  );
+}
+/** ★2 : s est-il solution de |x − a| < r (ou ≤ r) ? Pièges : la borne avec <, un point dehors. */
+function genVfVaInequation() {
+  const a = entre(-2, 2), r = entre(1, 3);
+  const strict = pile();
+  const s = un([a, a + 1, a - 1, a + r, a - r, a + r + 1, a - r - 1].filter((v) => Math.abs(v - a) <= r + 1));
+  const d = Math.abs(s - a);
+  const vrai = strict ? d < r : d <= r;
+  return vf(
+    `Vrai ou faux : $${nbL(s)}$ est solution de $|${xMoins(a)}| ${strict ? "<" : "\\leq"} ${r}$.`,
+    vrai,
+    `Au-dessus de $x = ${nbL(s)}$, le V est à la hauteur $${d}$, ${d < r ? "sous" : d === r ? "exactement sur" : "au-dessus de"} la droite orange $y = ${r}$.${d === r ? (strict ? " L'inégalité est stricte : la borne n'est pas solution." : " L'inégalité est large : la borne est solution.") : ""}`,
+    dessinVa(a, r),
+  );
+}
+
 export const valeurAbsolueEquationsBank: TutorBankItemV4[] = [
+  gabVfVa("2de_va_equation_affine_tpl_vf_solution", ME, 1, "Les solutions sont les abscisses des points communs au V et à la droite orange.", genVfVaSolution),
+  gabVfVa("2de_va_equation_affine_tpl_vf_nombre", ME, 1, "Compte les points communs au V et à la droite orange.", genVfVaNombre),
+  gabVfVa("2de_va_inequation_affine_tpl_vf_solution", MI, 2, "|x − a| < r : là où le V est SOUS la droite orange (la borne seulement avec ≤).", genVfVaInequation),
   /* ═════════════════ va_equation_affine ═════════════════ */
   tpl(ME, 1, 1, "Sépare en deux équations : ax + b = c ou ax + b = −c.", () => {
     const v = un(LETTRES);
