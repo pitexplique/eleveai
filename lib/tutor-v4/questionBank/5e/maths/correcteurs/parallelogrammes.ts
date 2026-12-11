@@ -710,7 +710,82 @@ function corrDefiSuffit(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+/** La figure relue (codages, parallèles) sans le texte ; puis les étiquettes comparées au DESSIN. */
+function vfFigure(q: Q) {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "quadrilatere") return null;
+  const p = verifierFigure({ ...q, canvas: { ...c, sideLabels: undefined, angleLabels: undefined } } as Q, null);
+  const P = c.points;
+  const nom = K4.map((k) => c.labels?.[k] ?? k).join("");
+  const cotes = COTES4.map((s, i) => ({ i, v: etiq(c.sideLabels?.[s]), l: lgr(P[s[0]], P[s[1]]) })).filter((x) => x.v != null);
+  for (const a of cotes) for (const b of cotes) if (Math.abs(a.v! / b.v! / (a.l / b.l) - 1) > 0.02) p.push("étiquettes de côtés sans rapport avec le dessin");
+  for (let i = 0; i < 4; i++) {
+    const v = etiq(c.angleLabels?.[K4[i]]);
+    if (v != null && Math.abs(angleAu(P, i) - v) > 1.5) p.push(`angle en ${nom[i]} étiqueté ${v}°, dessiné ${angleAu(P, i).toFixed(0)}°`);
+  }
+  return { c, P, nom, p, para: figureEstPara(c) && (c.marks?.parallelSides?.length ?? 0) === 2 };
+}
+const corrVfParaCote = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de quadrilatère"];
+  if (!f.para) f.p.push("ce n'est pas un parallélogramme codé");
+  const m = q.text.match(/\[([A-Z])([A-Z])\] mesure (\d+) cm\./);
+  if (!m) return [...f.p, `phrase non lue : ${q.text}`];
+  const i = COTES4.findIndex((_, k) => memeSeg(f.nom[k] + f.nom[(k + 1) % 4], m[1] + m[2]));
+  if (i < 0) return [...f.p, `côté ${m[1]}${m[2]} absent`];
+  if (f.c.sideLabels?.[COTES4[i]]) f.p.push("le côté demandé est écrit sur le dessin");
+  const opp = etiq(f.c.sideLabels?.[COTES4[(i + 2) % 4]]);
+  if (opp == null) return [...f.p, "le côté opposé n'est pas écrit"];
+  return [...f.p, ...vfReponse(q, num(m[3]) === opp, `${opp} cm`)];
+};
+const corrVfParaAngle = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de quadrilatère"];
+  if (!f.para) f.p.push("ce n'est pas un parallélogramme codé");
+  const m = q.text.match(/l’angle en ([A-Z]) mesure (\d+)°\./);
+  if (!m) return [...f.p, `phrase non lue : ${q.text}`];
+  const k = f.nom.indexOf(m[1]);
+  const connus = [0, 1, 2, 3].filter((i) => etiq(f.c.angleLabels?.[K4[i]]) != null);
+  if (k < 0 || connus.length !== 1 || connus[0] === k) return [...f.p, "angle demandé ou angle écrit illisible"];
+  const a = etiq(f.c.angleLabels?.[K4[connus[0]]])!;
+  const juste = (k - connus[0] + 4) % 4 === 2 ? a : 180 - a;
+  return [...f.p, ...vfReponse(q, num(m[2]) === juste, `${juste}°`)];
+};
+const corrVfParaReconnaitre = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de quadrilatère"];
+  const m = q.text.match(/([A-Z]{4}) est un parallélogramme\./);
+  if (!m || m[1] !== f.nom) return [...f.p, `nom du texte ≠ ${f.nom}`];
+  return [...f.p, ...vfReponse(q, f.para, f.para ? "deux paires parallèles" : "une seule paire")];
+};
+const corrVfParaParticulier = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de quadrilatère"];
+  if (!f.para) f.p.push("ce n'est pas un parallélogramme codé");
+  const m = q.text.match(/([A-Z]{4}) est un (losange|rectangle|carré)\./);
+  if (!m || m[1] !== f.nom) return [...f.p, `phrase non lue : ${q.text}`];
+  const egaux = new Set((f.c.marks?.equalSides ?? []).flat()).size === 4;
+  const droits = (f.c.marks?.rightAnglesAt ?? []).length === 4;
+  if (!egaux) { const l = COTES4.map((s) => lgr(f.P[s[0]], f.P[s[1]])); if (Math.abs(l[0] / l[1] - 1) < 0.15) f.p.push("côtés voisins presque égaux sans codage"); }
+  if (!droits && Math.abs(angleAu(f.P, 0) - 90) < 15) f.p.push("angle presque droit sans codage");
+  const vrai = m[2] === "losange" ? egaux : m[2] === "rectangle" ? droits : egaux && droits;
+  return [...f.p, ...vfReponse(q, vrai, `${egaux ? "côtés égaux" : ""} ${droits ? "angles droits" : ""}`)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  para_cotes_angles_tpl_vf_dessin: corrVfParaCote,
+  para_cotes_angles_tpl_vf_dessin_2: corrVfParaAngle,
+  para_reconnaitre_tpl_vf_dessin: corrVfParaReconnaitre,
+  para_particuliers_tpl_vf_dessin: corrVfParaParticulier,
   para_defi_tpl_1: corrDefiMesures,
   para_defi_tpl_2: corrDefiSuffit,
   para_construire_tpl_1: corrConstruire,

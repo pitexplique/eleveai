@@ -687,7 +687,99 @@ function genDefiSuffit() {
   return { text, format: "qcm" as const, choices: [o, n], expected: [cas.oui ? o : n], comparator: "mcq_exact" as const, explanation: expl(`${cas.oui ? "Oui" : "Non"} : ${cas.pourquoi}`) };
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le dessin (codages, mesures
+// écrites). Correcteurs : correcteurs/parallelogrammes.ts (corrVf…).
+function vfPara(text: string, vrai: boolean, explication: string, canvas: QuadrilatereCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(`${explication} ${vrai ? "Vrai." : "Faux."}`),
+    canvas,
+  };
+}
+/** Deux côtés voisins écrits ; la phrase parle d'un des deux autres. Le piège : prendre la longueur du côté voisin. */
+function genVfParaCote() {
+  const s = nomPara();
+  const ab = randomInt(5, 9), ad = randomInt(2, ab - 2);
+  const i = randomInt(2, 3) as 2 | 3; // le côté demandé : s2s3 (opposé à s0s1) ou s3s0 (opposé à s1s2)
+  const juste = i === 2 ? ab : ad;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : juste === ab ? ad : ab;
+  const cote = seg(s[i], s[(i + 1) % 4]);
+  return vfPara(
+    randomChoice([`Vrai ou faux : ${cote} mesure ${dit} cm.`, `Vrai ou faux : le côté ${cote} mesure ${dit} cm.`]),
+    vrai,
+    `Dans un parallélogramme, les côtés opposés ont la même longueur : ${cote} mesure comme le côté qui lui fait face, ${juste} cm.`,
+    figurePara(s, { long: [ab * 0.25, ad * 0.25], angle0: angleNonDroit(), cotes: { 0: `${ab} cm`, 1: `${ad} cm` } }),
+  );
+}
+/** L'angle en s0 écrit ; la phrase donne un autre angle. Opposés : égaux ; consécutifs : 180° à deux. */
+function genVfParaAngle() {
+  for (;;) {
+    const s = nomPara();
+    const a = 5 * randomInt(8, 26);
+    if (a >= 85 && a <= 95) continue;
+    const k = randomInt(1, 3);
+    const juste = k === 2 ? a : 180 - a;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : juste === a ? 180 - a : a;
+    return vfPara(
+      `Vrai ou faux : l’angle en ${s[k]} mesure ${dit}°.`,
+      vrai,
+      k === 2 ? `Les angles opposés d’un parallélogramme sont égaux : l’angle en ${s[2]} mesure ${a}°.` : `Deux angles consécutifs font 180° à eux deux : 180 − ${a} = ${180 - a}°.`,
+      figurePara(s, { angle0: a, angles: { 0: `${a}°` } }),
+    );
+  }
+}
+/** Parallélogramme ou pas ? Le piège : un trapèze (une seule paire de côtés parallèles codée). */
+function genVfParaReconnaitre() {
+  const s = nomPara();
+  const vrai = Math.random() < 0.5;
+  return vfPara(
+    randomChoice([`Vrai ou faux : ${s.join("")} est un parallélogramme.`, `Vrai ou faux : le quadrilatère ${s.join("")} est un parallélogramme.`]),
+    vrai,
+    vrai ? "Les codages montrent deux paires de côtés parallèles." : "Une seule paire de côtés est parallèle : c’est un trapèze.",
+    figurePara(s, { angle0: angleNonDroit(), variante: vrai ? "quelconque" : "trapeze" }),
+  );
+}
+/** ★2 : losange, rectangle, carré lus sur les codages. Un carré EST un losange et un rectangle. */
+const PARTICULIERS = { quelconque: [], losange: ["losange"], rectangle: ["rectangle"], carre: ["carré", "losange", "rectangle"] } as const;
+function genVfParaParticulier() {
+  const s = nomPara();
+  const vrai = Math.random() < 0.5;
+  const v = randomChoice((vrai ? ["losange", "rectangle", "carre"] : ["quelconque", "losange", "rectangle", "carre"]) as (keyof typeof PARTICULIERS)[]);
+  const vraies: readonly string[] = PARTICULIERS[v];
+  const dit = randomChoice(["losange", "rectangle", "carré"].filter((n) => vraies.includes(n) === vrai));
+  if (!dit) return genVfParaParticulier();
+  return vfPara(
+    `Vrai ou faux : ${s.join("")} est un ${dit}.`,
+    vrai,
+    v === "carre" ? "Quatre côtés égaux et quatre angles droits : c’est un carré, donc aussi un losange et un rectangle."
+      : v === "losange" ? "Quatre côtés codés égaux, sans angle droit : c’est un losange."
+      : v === "rectangle" ? "Quatre angles droits, côtés voisins différents : c’est un rectangle."
+      : "Ni côtés tous égaux, ni angle droit : un parallélogramme quelconque.",
+    figurePara(s, { long: [1.6, 1], angle0: v === "losange" ? randomChoice([55, 60, 65, 120]) : randomChoice([50, 55, 60, 65, 70, 110, 115, 120, 125]), variante: v }),
+  );
+}
+function gabP(id: string, microId: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfPara>): TutorBankItemV4 {
+  return {
+    kind: "template", id, niveau: "5e", matiere: "maths", notionId: "parallelogramme", microId, difficulty, theme: "neutral", hint,
+    tags: ["parallelogramme", microId.replace("para_", ""), "template", "canvas", "vrai_faux"], generate,
+  } as TutorBankItemV4;
+}
+
 export const parallelogrammesBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabP("para_cotes_angles_tpl_vf_dessin", "para_cotes_angles", 1, "Les côtés opposés ont la même longueur.", genVfParaCote),
+  gabP("para_cotes_angles_tpl_vf_dessin_2", "para_cotes_angles", 2, "Angles opposés égaux ; deux angles voisins font 180°.", genVfParaAngle),
+  gabP("para_reconnaitre_tpl_vf_dessin", "para_reconnaitre", 1, "Compte les paires de côtés parallèles codées.", genVfParaReconnaitre),
+  gabP("para_particuliers_tpl_vf_dessin", "para_particuliers", 2, "Lis les codages : côtés égaux, angles droits.", genVfParaParticulier),
   /* ===== PARA_RECONNAITRE ===== */
   {
     kind: "fixed",
