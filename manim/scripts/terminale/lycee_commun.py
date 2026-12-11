@@ -68,6 +68,9 @@ if STYLE_LYCEE == "ardoise":
     MARGO_CORPS, MARGO_TRAIT = "#93b25a", "#c7dba0"
 MARGO_PLACE = (5.95, 2.95)      # le mur, en haut à droite
 MARGO_ANGLE = 25 * DEGREES
+# ⭐ Ti Margo LYCÉE (Frédéric, 11/12) : « ti margo tienne le globe sur sa main gauche et un stylo de la main
+# droite », « par petite touche ». Une série déjà rendue sans eux pose MARGO_OBJETS=0 (comme STYLE_LYCEE=clair).
+MARGO_OBJETS = os.environ.get("MARGO_OBJETS", "1") != "0"
 TITRE_LARG = 10.2              # un titre ne passe jamais sous le margouillat
 POLICE = "Segoe UI"            # l'écriture du carnet : une linéale, comme le prototype
 Text.set_default(font=POLICE)
@@ -139,8 +142,10 @@ def fond_papier():
     return _muet(g)
 
 
-def margouillat(s=1.0):
-    """Le margouillat vu de dessus, tête vers la droite, long de 1,2 × s."""
+def margouillat(s=1.0, objets=None):
+    """Le margouillat vu de dessus, tête vers la droite, long de 1,2 × s. `objets` : le globe (main
+    gauche) et le stylo (main droite) de Ti Margo lycée ; par défaut, MARGO_OBJETS."""
+    objets = MARGO_OBJETS if objets is None else objets
     patte = lambda x, sy: VGroup(  # noqa: E731
         Line(P(x, 0.09 * sy), P(x + (0.10 if x > 0 else -0.12), 0.22 * sy)),
         *[Line(P(x + (0.10 if x > 0 else -0.12), 0.22 * sy),
@@ -152,7 +157,38 @@ def margouillat(s=1.0):
                    stroke_width=2).move_to(P(0.30, 0))
     yeux = VGroup(*[Dot(P(0.35, 0.055 * sy), radius=0.026, color="#1d1c16") for sy in (1, -1)])
     g = VGroup(queue, patte(-0.14, 1), patte(-0.14, -1), patte(0.12, 1), patte(0.12, -1), corps, tete, yeux)
+    if objets:
+        g.add(globe_lycee(), stylo_lycee())
     return _muet(g.scale(s))
+
+
+def globe_lycee():
+    """⭐ Ti Margo LYCÉE (Frédéric, 11/12) : le globe posé sur sa main GAUCHE (patte avant, côté haut,
+    tête vers la droite). Un globe terrestre à la craie : océan, deux parallèles, un méridien, un continent."""
+    c, r = P(0.26, 0.385), 0.12
+    mer = Circle(radius=r, fill_color=EAU, fill_opacity=0.9, stroke_color=ENCRE, stroke_width=2).move_to(c)
+    terre = VGroup(
+        Polygon(c + P(-0.06, 0.05), c + P(0.00, 0.08), c + P(0.04, 0.03), c + P(0.00, -0.02), c + P(-0.05, -0.01),
+                fill_color=MARGO_CORPS, fill_opacity=1, stroke_width=0),
+        Polygon(c + P(0.03, -0.03), c + P(0.07, -0.02), c + P(0.06, -0.07), c + P(0.02, -0.07),
+                fill_color=MARGO_CORPS, fill_opacity=1, stroke_width=0),
+    )
+    lignes = VGroup(
+        Ellipse(width=0.09, height=2 * r, stroke_color=ENCRE, stroke_width=1.2, stroke_opacity=0.7).move_to(c),
+        *[Line(c + P(-np.sqrt(r * r - y * y), y), c + P(np.sqrt(r * r - y * y), y), stroke_color=ENCRE,
+               stroke_width=1.2, stroke_opacity=0.7) for y in (0.045, -0.045)],
+    )
+    return VGroup(mer, terre, lignes)
+
+
+def stylo_lycee():
+    """⭐ Ti Margo LYCÉE (Frédéric, 11/12) : le stylo dans sa main DROITE (patte avant, côté bas),
+    pointe vers l'avant, à l'encre avec l'accent au bout."""
+    a, b = P(0.10, -0.36), P(0.38, -0.20)        # le haut du stylo, la pointe
+    u = (b - a) / np.linalg.norm(b - a)
+    corps = Line(a, b - 0.08 * u, stroke_color=ENCRE, stroke_width=8)
+    pointe = Line(b - 0.08 * u, b, stroke_color=ACCENT, stroke_width=6)
+    return VGroup(corps, pointe)
 
 
 class CompteAReboursClair(VGroup):
