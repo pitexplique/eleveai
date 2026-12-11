@@ -539,7 +539,53 @@ function corrigerDuree(q: Q): string[] {
   return [...(entier(mn) ? [] : [`${mn} min : pas un nombre entier de minutes`]), ...verifierReponse(q, mn, "min")];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la courbe (étiquettes
+// « n h » et distances) ou les en-têtes du tableau « Nom (unité) », on calcule
+// nous-mêmes l'unité (produit ou quotient) et la valeur.
+const UNITE_PRODUIT: Record<string, string> = { "kW×h": "kWh", "m×m": "m²", "L/min×min": "L", "km/h×h": "km" };
+function corrVfGrandeur(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv) return [...p, "il faut un dessin"];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "stat_graph" && (m = t.match(/la vitesse est (\d+) km\/h\.$/))) {
+    if (cv.display?.showValues !== false || !cv.display?.showAxis) p.push("les distances doivent se lire sur l'axe");
+    const pts = (cv.data ?? []).map((d: any) => ({ h: Number(String(d.label).replace(/ h$/, "")), d: d.value }));
+    if (pts.some((x: any) => !Number.isFinite(x.h))) return [...p, "durées illisibles"];
+    if (pts[0].h !== 0 || pts[0].d !== 0) p.push("le graphique ne part pas de 0");
+    const v = pts[1].d / pts[1].h;
+    if (pts.some((x: any) => !egal(x.d, v * x.h))) p.push("la vitesse n'est pas constante");
+    const st = cv.display?.step ?? 1;
+    if (!Number.isInteger(v / (st / 2)) && !Number.isInteger(v / st)) p.push("la distance en 1 h ne tombe pas sur une graduation ou une demi-graduation");
+    vrai = egal(Number(m[1]), v);
+  } else if (cv.kind === "tableau_donnees" && cv.headers?.length === 2) {
+    const h = cv.headers.map((x: string) => String(x).match(/^(.+) \((.+)\)$/));
+    if (h.some((x: any) => !x)) return [...p, "en-têtes sans unité"];
+    const [ua, ub] = [h[0][2], h[1][2]];
+    const [va, vb] = cv.rows[0].values.map(Number);
+    if ((m = t.match(/ s’exprime en (\S+)\.$/))) {
+      vrai = m[1] === `${ua}/${ub}`;
+    } else if ((m = t.match(/ vaut (\d+) (\S+)\.$/))) {
+      const u = UNITE_PRODUIT[`${ua}×${ub}`];
+      if (!u) return [...p, `produit d'unités inconnu : ${ua} × ${ub}`];
+      vrai = Number(m[1]) === va * vb && m[2] === u;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_grandeur_quotient_tpl_vf_courbe": corrVfGrandeur,
+  "4e_grandeur_unite_composee_tpl_vf_tableau": corrVfGrandeur,
+  "4e_grandeur_produit_tpl_vf_tableau": corrVfGrandeur,
   "4e_grandeur_produit_tpl_1_reconnaitre": corrigerReconnaitre,
   "4e_grandeur_produit_tpl_3_operation": corrigerOperation,
   "4e_grandeur_produit_tpl_2_calculer": corrigerProduitCalculer,

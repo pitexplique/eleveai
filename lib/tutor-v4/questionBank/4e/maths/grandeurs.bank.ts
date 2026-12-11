@@ -430,7 +430,101 @@ const UNITES_LEURRES = ["L/min", "km/h", "€/kg", "m²", "kWh", "kg/m³", "m/s"
    LA BANQUE
 =========================================================================== */
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Un graphique distance-durée
+// sans valeur écrite sur la courbe (on lit sur l'axe), ou un petit tableau dont
+// les EN-TÊTES portent les unités. Pièges des 4e : la distance totale prise pour
+// la vitesse, l'unité à l'envers (h/km), un produit écrit comme un quotient
+// (kW/h), additionner au lieu de multiplier. Correcteur :
+// correcteurs/grandeurs.ts (corrVfGrandeur).
+// =====================================================================
+type QVfGr = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfGr(text: string, vrai: boolean, explication: string, canvas: unknown): QVfGr {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfGr = (v: boolean) => (v ? "Vrai" : "Faux");
+function randIntVfGr(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+/** ★1 : la vitesse lue sur le graphique distance-durée. Pièges : la distance totale, une graduation à côté, le double. */
+function genVfGrVitesse(): QVfGr {
+  const v = randomChoice([20, 30, 40, 50, 60, 80, 90]);
+  const n = randIntVfGr(3, 4);
+  const juste = v;
+  const vrai = Math.random() < 0.5;
+  const pieges = [v * n, v * n, v + 10, 2 * v].filter((x) => x !== juste);
+  const dit = vrai ? juste : randomChoice(pieges);
+  return vfGr(
+    `Vrai ou faux : la vitesse est ${dit} km/h.`,
+    vrai,
+    `En 1 h, on lit ${v} km ; en ${n} h, ${v * n} km. La vitesse est la distance parcourue en 1 h : ${v * n} ÷ ${n} = ${v} km/h. ${motVfGr(vrai)}.`,
+    {
+      kind: "stat_graph",
+      graphType: "courbe",
+      data: Array.from({ length: n + 1 }, (_, h) => ({ label: `${h} h`, value: v * h })),
+      display: { showValues: false, showLabels: true, showAxis: true, step: v, axeY: "distance (km)" },
+    },
+  );
+}
+/** Grandeurs PRODUIT du tableau : le nom, l'unité juste et l'unité piège. */
+const PRODUITS_VF = [
+  { a: "Puissance (kW)", b: "Durée (h)", nom: "l’énergie", u: "kWh", piege: "kW/h", va: [2, 3, 4, 5], vb: [2, 3, 4, 5, 6] },
+  { a: "Longueur (m)", b: "Largeur (m)", nom: "l’aire", u: "m²", piege: "m", va: [4, 5, 6, 7, 8], vb: [2, 3, 4] },
+  { a: "Débit (L/min)", b: "Durée (min)", nom: "le volume", u: "L", piege: "L/min", va: [5, 6, 8, 10, 12], vb: [3, 4, 5, 6] },
+  { a: "Vitesse (km/h)", b: "Durée (h)", nom: "la distance", u: "km", piege: "km/h", va: [40, 50, 60, 80], vb: [2, 3, 4] },
+] as const;
+/** ★2 : une grandeur produit, valeur ET unité. Pièges : l'unité en quotient, additionner. */
+function genVfGrProduit(): QVfGr {
+  const f = randomChoice(PRODUITS_VF);
+  const x = randomChoice(f.va), y = randomChoice(f.vb);
+  const juste = x * y;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? { v: juste, u: f.u } : randomChoice([{ v: juste, u: f.piege as string }, { v: juste, u: f.piege as string }, ...(x + y !== juste ? [{ v: x + y, u: f.u as string }] : [])]);
+  return vfGr(
+    `Vrai ou faux : ${f.nom} vaut ${dit.v} ${dit.u}.`,
+    vrai,
+    `On MULTIPLIE les deux nombres du tableau : ${x} × ${y} = ${juste}, et les unités aussi : ${f.nom.replace(/^l’|^l'|^le |^la /, "")} s’écrit en ${f.u}. ${motVfGr(vrai)}.`,
+    { kind: "tableau_donnees", headers: [f.a, f.b], rows: [{ values: [x, y] }], display: { compact: true, striped: true } },
+  );
+}
+/** Grandeurs QUOTIENT du tableau : l'unité juste, l'unité à l'envers. */
+const QUOTIENTS_VF = [
+  { a: "Distance (km)", b: "Durée (h)", nom: "la vitesse", u: "km/h", inv: "h/km", seul: "km", va: [120, 150, 180], vb: [2, 3] },
+  { a: "Volume (L)", b: "Durée (min)", nom: "le débit", u: "L/min", inv: "min/L", seul: "L", va: [30, 40, 60], vb: [5, 10] },
+  { a: "Prix (€)", b: "Masse (kg)", nom: "le prix au kilo", u: "€/kg", inv: "kg/€", seul: "€", va: [12, 18, 24], vb: [2, 3] },
+  { a: "Masse (g)", b: "Volume (cm³)", nom: "la masse volumique", u: "g/cm³", inv: "cm³/g", seul: "g", va: [27, 54, 81], vb: [10, 20] },
+] as const;
+/** ★1 : l'unité d'une grandeur quotient, lue dans les en-têtes. Pièges : à l'envers, le numérateur seul. */
+function genVfGrUnite(): QVfGr {
+  const f = randomChoice(QUOTIENTS_VF);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? f.u : randomChoice([f.inv, f.inv, f.seul]);
+  const ua = f.a.match(/\((.+)\)/)![1], ub = f.b.match(/\((.+)\)/)![1];
+  return vfGr(
+    `Vrai ou faux : ${f.nom} s’exprime en ${dit}.`,
+    vrai,
+    `${f.nom.charAt(0).toUpperCase() + f.nom.slice(1)} = ${f.a.replace(/ \(.+/, "").toLowerCase()} ÷ ${f.b.replace(/ \(.+/, "").toLowerCase()}. Les unités se divisent aussi : ${ua} ÷ ${ub} = ${f.u}. ${motVfGr(vrai)}.`,
+    { kind: "tableau_donnees", headers: [f.a, f.b], rows: [{ values: [randomChoice(f.va), randomChoice(f.vb)] }], display: { compact: true, striped: true } },
+  );
+}
+function gabVfGr(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfGr): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "grandeur_composee", microId, difficulty, theme: "neutral", hint, tags: ["grandeur_composee", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const grandeursBank: TutorBankItemV4[] = [
+  gabVfGr("4e_grandeur_quotient_tpl_vf_courbe", "grandeur_quotient", 1, "Quelle distance parcourt-on en 1 h ? Lis-la sur l'axe.", genVfGrVitesse),
+  gabVfGr("4e_grandeur_unite_composee_tpl_vf_tableau", "grandeur_unite_composee", 1, "Regarde les unités dans le tableau : on divise la première par la seconde.", genVfGrUnite),
+  gabVfGr("4e_grandeur_produit_tpl_vf_tableau", "grandeur_produit", 2, "On multiplie les nombres, et les unités aussi.", genVfGrProduit),
   /* =========================================================================
      GRANDEUR_PRODUIT
   ========================================================================= */
