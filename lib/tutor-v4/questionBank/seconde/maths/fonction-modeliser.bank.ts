@@ -3,6 +3,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, de, entre, expl, fabrique, qcm, un } from "../../lycee-commun";
+import { BLEU as BLEU_VF, gabaritVf, ligneBrisee, ORANGE, pile, repere as repereVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "fonction_vocabulaire_2de", "2de_");
 
@@ -49,7 +50,97 @@ const parabole = (P: number): CanvasFigure => {
   } as CanvasFigure;
 };
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». La droite du coût, la parabole de l'aire, deux tarifs
+   qui se croisent : la réponse se LIT. Aides : ./vf-dessin.ts ;
+   correcteur : correcteurs/vf-fonction-modeliser.ts. */
+
+const gabVfFm = gabaritVf("seconde", "fonction_vocabulaire_2de");
+const MM = "fonction_modeliser";
+/** La droite du coût f(x) = F + Ux, de 0 à 8 unités. */
+function tarifVf() {
+  const F = entre(2, 8);
+  let U = entre(1, 3);
+  if (U === F) U++;
+  const cv = {
+    ...repereVf(-1, 9, -2, F + 8 * U + 2, [ligneBrisee("f", [{ x: 0, y: F }, { x: 8, y: F + 8 * U }])]),
+    titre: "Coût f(x), en €, pour x unités",
+  } as CanvasFigure;
+  return { F, U, cv };
+}
+/** ★1 : le montant fixe se lit en x = 0. Pièges : le prix unitaire, le coût d'une unité. */
+function genVfFmFixe() {
+  const { F, U, cv } = tarifVf();
+  const pieges = [U, F + U, F - U].filter((v) => v > 0 && v !== F);
+  const vrai = pile();
+  const v = vrai ? F : un(pieges);
+  return vf(`Vrai ou faux : le montant fixe vaut $${v}$ €.`, vrai, `Pour $x = 0$ unité, on paie déjà $${F}$ € : la droite part de $${F}$ sur l'axe vertical.`, cv);
+}
+/** ★1 : f(x0) lu sur la droite. Pièges : le fixe oublié, une unité de plus ou de moins. */
+function genVfFmCout() {
+  const { F, U, cv } = tarifVf();
+  const x0 = entre(2, 7);
+  const juste = F + U * x0;
+  const pieges = [U * x0, juste + U, juste - U, F * x0 + U].filter((v) => v !== juste);
+  const vrai = pile();
+  const v = vrai ? juste : un(pieges);
+  return vf(`Vrai ou faux : $f(${x0}) = ${v}$.`, vrai, `Au-dessus de $x = ${x0}$, la droite passe à la hauteur $${juste}$ : $${F} + ${U} \\times ${x0} = ${juste}$.`, cv);
+}
+/** ★2 : le sommet de la parabole de l'aire. Pièges : abscisse et ordonnée mélangées, le demi-périmètre. */
+function genVfFmAire() {
+  const P = un([8, 12, 16, 20]);
+  const d = P / 2, m = P / 4, y = m * m;
+  const cv = { ...parabole(P), titre: "Aire A(x), en m², pour un côté de x m" } as CanvasFigure;
+  const ou = pile();
+  const juste = ou ? m : y;
+  const pieges = (ou ? [y, d, m + 1] : [m, d, y - 1]).filter((v) => v !== juste);
+  const vrai = pile();
+  const v = vrai ? juste : un(pieges);
+  return vf(
+    ou ? `Vrai ou faux : l'aire est maximale pour $x = ${v}$.` : `Vrai ou faux : l'aire maximale vaut $${v}$ m².`,
+    vrai,
+    `Le sommet de la courbe est le point $(${m}\\,;${y})$ : l'aire est la plus grande, $${y}$ m², pour $x = ${m}$.`,
+    cv,
+  );
+}
+/** ★2 : deux formules, A avec un fixe, B sans. Où se croisent-elles, laquelle est moins chère ? */
+function genVfFmComparer() {
+  const U2 = entre(2, 4), U1 = entre(1, U2 - 1), xs = entre(2, 6);
+  const F = (U2 - U1) * xs;
+  const A = (x: number) => F + U1 * x, B = (x: number) => U2 * x;
+  const cv = {
+    ...repereVf(
+      -1,
+      9,
+      -2,
+      Math.max(A(8), B(8)) + 2,
+      [ligneBrisee("A", [{ x: 0, y: F }, { x: 8, y: A(8) }], BLEU_VF), ligneBrisee("B", [{ x: 0, y: 0 }, { x: 8, y: B(8) }], ORANGE)],
+      [{ x: 8, y: A(8), label: "A", couleur: BLEU_VF }, { x: 8, y: B(8), label: "B", couleur: ORANGE }],
+    ),
+    titre: "Coût en € pour x unités, formules A et B",
+  } as CanvasFigure;
+  const vrai = pile();
+  if (pile()) {
+    const v = vrai ? xs : un([B(xs), xs + 1, xs - 1].filter((k) => k !== xs));
+    return vf(`Vrai ou faux : les deux formules coûtent autant pour $x = ${v}$.`, vrai, `Les droites se croisent au-dessus de $x = ${xs}$ : $${A(xs)}$ € avec chaque formule.`, cv);
+  }
+  // A est moins chère après le croisement, plus chère avant.
+  const n = vrai ? entre(xs + 1, 8) : entre(1, xs - 1);
+  return vf(
+    `Vrai ou faux : pour $x = ${n}$, la formule A est moins chère.`,
+    vrai,
+    `Au-dessus de $x = ${n}$, la droite A est ${vrai ? "en dessous" : "au-dessus"} de la droite B : A coûte $${A(n)}$ €, B coûte $${B(n)}$ €.`,
+    cv,
+  );
+}
+
 export const fonctionModeliserBank: TutorBankItemV4[] = [
+  gabVfFm("2de_fonction_modeliser_tpl_vf_fixe", MM, 1, "Le montant fixe, c'est le coût pour 0 unité : là où la droite coupe l'axe vertical.", genVfFmFixe),
+  gabVfFm("2de_fonction_modeliser_tpl_vf_cout", MM, 1, "Pars de x sur l'axe horizontal, monte jusqu'à la droite, lis le coût.", genVfFmCout),
+  gabVfFm("2de_fonction_modeliser_tpl_vf_aire", MM, 2, "L'aire la plus grande est au sommet de la courbe : son abscisse, puis sa hauteur.", genVfFmAire),
+  gabVfFm("2de_fonction_modeliser_tpl_vf_comparer", MM, 2, "Le croisement des droites donne le même prix ; la droite la plus basse est la moins chère.", genVfFmComparer),
   tpl("fonction_modeliser", 1, 1, "Ce qui est payé une fois reste seul ; ce qui est payé à l'unité est multiplié par x.", () => {
     const t = un(TARIFS);
     const F = entre(5, 60);
