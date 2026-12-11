@@ -51,7 +51,7 @@ FILMS['droite']=function(outils){
   /* le pot de plante de la classe, coupé au bord droit derrière la carte : retiré */
   try{ scene3d.children.forEach(o=>{ if(Math.abs(o.position.x-3.1)<.05&&Math.abs(o.position.z+2.2)<.05) o.visible=false; }); }catch(e){}
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:90px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:90px;} #carte .q{margin-bottom:36px!important;}'; document.head.append(css);
   const N=s=>s.replace(' ',NBSP);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tJe0=m0('Je'), tCinq0=m0('cinq'), tDroite0=m0('droite'), tZero0=m0('zéro'), tCinq0b=m0('cinq',2), tDix0=m0('dix');
