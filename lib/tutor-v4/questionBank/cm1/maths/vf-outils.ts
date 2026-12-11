@@ -64,3 +64,20 @@ export const barre = (total: string, parts: (number | null)[]) => ({
   display: { showTotal: true, showPartLabels: false, showValues: true, showQuestion: false },
 });
 export const melange = <T,>(t: T[]): T[] => melangeEnPlace([...t]);
+/** k carreaux d'un seul tenant dans une grille 6 × 6. */
+export function polyomino(k: number): [number, number][] {
+  const cells: [number, number][] = [[hasard(1, 4), hasard(1, 4)]];
+  const pris = new Set([cells[0].join(",")]);
+  while (cells.length < k) {
+    const [r, c] = un(cells);
+    const [dr, dc] = un([[0, 1], [1, 0], [0, -1], [-1, 0]]);
+    const [nr, nc] = [r + dr, c + dc];
+    if (nr < 0 || nr > 5 || nc < 0 || nc > 5 || pris.has(`${nr},${nc}`)) continue;
+    pris.add(`${nr},${nc}`);
+    cells.push([nr, nc]);
+  }
+  return cells;
+}
+/** Un rectangle r × c de carreaux posé dans une grille. */
+export const rectCarreaux = (r: number, c: number, r0 = 0, c0 = 0) => Array.from({ length: r * c }, (_, i) => [r0 + Math.floor(i / c), c0 + (i % c)] as [number, number]);
+export const quadrillage = (cells: [number, number][], rows = 6, cols = 6) => ({ kind: "figure_libre", grid: { rows, cols, filledCells: cells }, display: { showGrid: true, showFilled: true, showPerimeter: true } });

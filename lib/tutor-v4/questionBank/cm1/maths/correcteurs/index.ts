@@ -9,6 +9,8 @@ import { CORRECTEURS as calcul } from "./calcul-trous";
 import { CORRECTEURS as geometrie } from "./geometrie-trous";
 import { CORRECTEURS as trierClasser } from "./trier-classer";
 import { CORRECTEURS as vfFractions } from "./vf-fractions";
+import { CORRECTEURS as vfAires } from "./vf-aires";
+import { CORRECTEURS as vfPerimetres } from "./vf-perimetres";
 import { CORRECTEURS as vfDurees } from "./vf-durees";
 import { CORRECTEURS as vfContenance } from "./vf-contenance";
 import { CORRECTEURS as vfMasse } from "./vf-masse";
@@ -34,6 +36,8 @@ export const CORRECTEURS_CM1: CorrecteursMaths = {
   ...geometrie,
   ...trierClasser,
   ...vfFractions,
+  ...vfAires,
+  ...vfPerimetres,
   ...vfDurees,
   ...vfContenance,
   ...vfMasse,

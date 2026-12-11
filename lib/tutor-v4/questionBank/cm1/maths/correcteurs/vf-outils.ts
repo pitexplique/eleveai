@@ -51,3 +51,14 @@ export function corrVfBarre(q: Q): string[] {
   }
   return verdictVraiFaux(q, vrai, p);
 }
+/** Les carreaux d'une figure_libre : leur nombre (l'aire) et les côtés de carreau du contour. */
+export function carreaux(c: any): { aire: number; tour: number; connexe: boolean } {
+  const cells: [number, number][] = c?.grid?.filledCells ?? [];
+  const s = new Set(cells.map(([r, k]) => `${r},${k}`));
+  let tour = 0;
+  for (const [r, k] of cells) for (const [dr, dk] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) if (!s.has(`${r + dr},${k + dk}`)) tour++;
+  const vus = new Set<string>();
+  const pile = cells.length ? [cells[0].join(",")] : [];
+  while (pile.length) { const x = pile.pop()!; if (vus.has(x) || !s.has(x)) continue; vus.add(x); const [r, k] = x.split(",").map(Number); pile.push(`${r + 1},${k}`, `${r - 1},${k}`, `${r},${k + 1}`, `${r},${k - 1}`); }
+  return { aire: s.size, tour, connexe: vus.size === s.size && s.size === cells.length };
+}
