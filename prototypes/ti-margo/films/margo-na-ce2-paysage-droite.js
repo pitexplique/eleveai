@@ -61,6 +61,10 @@ FILMS['droite']=function(outils){
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
   const lab=(c,T,t,txt,x,y,tt=40,coul=CRAIE.jaune)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul); };
 
+  /* La droite des questions : à gauche de la carte (−60 → 500), puis sur toute la largeur quand la carte s'en va ;
+     les nombres des bouts sont SOUS les bouts, calés vers l'intérieur, pour laisser toute la place à la droite */
+  const large06=(T,tF)=>{ const u=Math.max(0,Math.min(1,(T-tF)/.5)); return [-60+u*100,490+u*490]; };
+  const bouts06=(c,xs,n,y,a,b,t)=>{ ecrire(c,a,xs(0)-30,y+22+t*.75,t,CRAIE.blanc,'left'); ecrire(c,b,xs(n)+30,y+22+t*.75,t,CRAIE.blanc,'right'); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,'left'); };
@@ -73,7 +77,8 @@ FILMS['droite']=function(outils){
       ardoise(c); const rep=T>=r2;
       if(T>=tCarteQ2) etiquetteME(c,'une autre carte',215,80,56,{z:zoom(T,tCarteQ2,.45),coul:BLEU});
       const ec={}; if(T>=tQuatreQ2) ec[0]=N('4 000'); if(T>=tCinqQ2) ec[5]=N('5 000');
-      const xs=droiteNA(c,T,-10,448,370,5,{ecrits:ec,taille:62,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
+      const [g2,d2]=large06(T,fin('05b-reponse')+.8), xs=droiteNA(c,T,g2,d2,370,5,{ecrits:{0:' ',5:' '},taille:62,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
+      bouts06(c,xs,5,370,ec[0]||'',ec[5]||'',64);
       if(!rep&&T>=tCombienQ2) etiquetteME(c,`1 pas = ?`,215,570,62,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       if(rep){ if(T>=tEssaie) etiquetteME(c,`1 pas = 200${NBSP}?`,215,592,58,{z:zoom(T,tEssaie,.45),coul:'#e67700'});
         [[tQ1,'4 200',1],[tQ2,'4 400',2],[tQ4,'4 600',3],[tQ5,'4 800',4]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i%2?292:212,56));
@@ -82,9 +87,10 @@ FILMS['droite']=function(outils){
 
     if(T>=q1){ /* question 1 : un refuge au 7e trait ; réponse : 7 pas de 100 après 2 000 */
       ardoise(c); const rep=T>=r1;
-      const xs=droiteNA(c,T,-10,448,380,10,{ecrits:{0:N('2 000'),10:N('3 000')},taille:62,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
+      const [g1,d1]=large06(T,fin('04b-reponse')+.8), xs=droiteNA(c,T,g1,d1,380,10,{ecrits:{0:' ',10:' '},taille:62,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
+      bouts06(c,xs,10,380,N('2 000'),N('3 000'),64);
       if(T>=tRefugeQ) refugeNa06P(c,xs(7),rep?380:300,1.5);
-      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),328,54,'#dee2e6'); }
+      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),322,62,'#dee2e6'); }
       if(!rep&&T>=tDroiteQ) etiquetteME(c,'la même droite',215,100,56,{z:zoom(T,tDroiteQ,.45),coul:BLEU});
       if(rep){ if(T>=tCent1r) etiquetteME(c,'1 pas = 100',215,100,60,{z:zoom(T,tCent1r,.45),coul:'#e67700'});
         if(T>=tSept1) ecrire(c,'7 pas',xs(3.5),290,64*zoom(T,tSept1,.4),CRAIE.jaune);
