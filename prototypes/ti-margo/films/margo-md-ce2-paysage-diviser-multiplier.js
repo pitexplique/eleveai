@@ -54,6 +54,12 @@ function painSavonMd22PE(c,x,yBas,w){ const h=w*.45; c.fillStyle='#e599f7'; c.st
 /* Une ardoise de bois : (x, y, w, h) */
 function ardoiseMd22PE(c,x,y,w,h){ c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-12,y-12,w+24,h+24,18); c.fill();
   c.fillStyle='#2b3a33'; c.beginPath(); c.roundRect(x,y,w,h,10); c.fill(); }
+/* Une étiquette à une ou deux lignes dans UN seul cadre (x, y) le centre */
+function etiquette2Md22PE(c,lignes,x,y,taille,{coul='#212529',z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.08,z), t=taille*k;
+  c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`; const lh=t*1.2, w=Math.max(...lignes.map(l=>c.measureText(l).width))+t*.8, h=lh*lignes.length+t*.45;
+  if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.45*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x-w/2-12,y-h/2-12,w+24,h+24,t*.4); c.fill(); }
+  c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; lignes.forEach((l,i)=>c.fillText(l,x,y-h/2+t*.225+lh*(i+.5)+t*.04)); c.restore(); }
 /* Une flèche courbe de (x0, y0) à (x1, y1), u (0 → 1) */
 function flecheMd22PE(c,x0,y0,x1,y1,coul,u=1){ if(u<=0) return; const xe=x0+(x1-x0)*u, ye=y0+(y1-y0)*u; c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=7; c.lineCap='round';
   c.beginPath(); c.moveTo(x0,y0); c.lineTo(xe,ye); c.stroke(); if(u<.95) return; const a=Math.atan2(y1-y0,x1-x0);
@@ -136,13 +142,12 @@ FILMS['diviser-multiplier']=function(outils){
   }
   /* Q1 : l'ardoise d'Hugo : 7 × 8 = 56 ; 56 ÷ 8 = ? ; réponse : 7 */
   function question1(c,T){ const enR=T>=r1;
-    ardoiseMd22PE(c,30,170,460,360);
-    if(T>=tHugoQ) etiquetteME(c,'Hugo sait :',260,85,52,{z:zoom(T,tHugoQ,.45),coul:BLEU});
-    formuleMd22PE(c,T,260,270,['7','×','8','=','56'],[tSeptQ,tFoisQ,tHuitQ,t56Q,t56Q],80,FB);
-    const X=formuleMd22PE(c,T,260,440,['56','÷','8','=',enR&&T>=tSeptR2?'7':'?'],[t56Q2,tDivQ,tHuitQ2,tHuitQ2+.3,enR&&T>=tSeptR2?tSeptR2:tHuitQ2+.3],80,enR&&T>=tSeptR2?FB:FQ);
-    if(enR){ flecheMd22PE(c,440,310,440,395,'#ffd43b',entreE(T,tDoncR-.1,tDoncR+.4));
-      if(T>=tLaR) etiquetteME(c,'la réponse',260,605,56,{z:zoom(T,tLaR,.45),coul:VERT});
-      if(T>=tTouteR) etiquetteME(c,`toute faite${NBSP}!`,260,680,56,{z:zoom(T,tTouteR,.45),coul:VERT,lueur:1}); }
+    ardoiseMd22PE(c,30,150,460,340);
+    if(T>=tHugoQ) etiquetteME(c,'Hugo sait :',260,72,52,{z:zoom(T,tHugoQ,.45),coul:BLEU});
+    formuleMd22PE(c,T,260,250,['7','×','8','=','56'],[tSeptQ,tFoisQ,tHuitQ,t56Q,t56Q],80,FB);
+    const X=formuleMd22PE(c,T,260,410,['56','÷','8','=',enR&&T>=tSeptR2?'7':'?'],[t56Q2,tDivQ,tHuitQ2,tHuitQ2+.3,enR&&T>=tSeptR2?tSeptR2:tHuitQ2+.3],80,enR&&T>=tSeptR2?FB:FQ);
+    if(enR){ flecheMd22PE(c,440,292,440,368,'#ffd43b',entreE(T,tDoncR-.1,tDoncR+.4));
+      if(T>=tLaR) etiquette2Md22PE(c,T>=tTouteR?['la réponse',`toute faite${NBSP}!`]:['la réponse'],260,T>=tTouteR?598:562,50,{z:zoom(T,tLaR,.45),coul:VERT,lueur:T>=tTouteR?1:0}); }
   }
   /* Q2 : 35 savons, boîtes de 5 ; réponse : 5 × 7 = 35, donc 35 ÷ 5 = 7 boîtes */
   const TAS=[7,7,6,6,5,4];
