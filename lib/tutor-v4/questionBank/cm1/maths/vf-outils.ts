@@ -57,3 +57,9 @@ export const petitDuGrand = (a: number, b: number) => { const x = chiffres(a), y
 /** a × k (k à un chiffre) sans reporter les retenues. */
 export const mulOubli = (a: number, k: number) => { const x = chiffres(a); return Number(x.map((c, i) => (i === x.length - 1 ? c * k : (c * k) % 10)).reverse().join("")); };
 export const PHRASES_POSE = ["ce calcul posé est juste.", "ce résultat est juste.", "l’opération posée est juste."];
+/** Une barre : des morceaux connus (valeur écrite) ou inconnus (« ? »), le total écrit ou « ? ». */
+export const barre = (total: string, parts: (number | null)[]) => ({
+  kind: "schema_barre", total,
+  parts: parts.map((v) => (v === null ? { label: "", unknown: true } : { label: "", value: nb(v) })),
+  display: { showTotal: true, showPartLabels: false, showValues: true, showQuestion: false },
+});
