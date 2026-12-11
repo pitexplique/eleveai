@@ -5,6 +5,7 @@ import type {
   FractionCanvasData,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfFractionCm2 } from "./vf-fraction";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -89,6 +90,7 @@ function numberLineCanvas(data: {
 }
 
 export const fractionsBank: TutorBankItemV4[] = [
+  ...vfFractionCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-fraction.ts)
   // ============================================================
   // FRACTION_LIRE
   // ============================================================
