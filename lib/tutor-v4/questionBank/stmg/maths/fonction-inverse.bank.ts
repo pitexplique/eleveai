@@ -20,6 +20,7 @@
 // $a + \dfrac{b}{x}$.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, courbePoints, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -99,7 +100,95 @@ function canvasCourbePoints(
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La courbe de k/x (x > 0) est tracée ;
+// image, sens, pente de la tangente se LISENT. Correcteur : correcteurs/vf-fonction-inverse.ts.
+// =====================================================================
+const gabVfInv = gabaritVf("stmg", "fct_inverse");
+const gabVfInvD = gabaritVf("stmg", "fct_inverse_derivee");
+
+/** f(x) = k/x sur [x0 ; 6], échantillonnée au pas de 0,05 (les entiers et les demis sont des points de la courbe). */
+function inverse(k: number) {
+  const x0 = Math.max(0.2, Math.ceil((Math.abs(k) / 6.5) * 20) / 20);
+  const f = (x: number) => k / x;
+  const c = courbePoints("f", f, x0, 6, BLEU, Math.round((6 - x0) * 20));
+  const ymin = k > 0 ? -1 : -7, ymax = k > 0 ? 7 : 1;
+  return { f, x0, c, cv: { ...repere(0, 7, ymin, ymax, [c]), titre: "Courbe de f" } as CanvasFigure };
+}
+/** Une abscisse où k/x se lit (entier ou demi) dans le tracé. */
+function xLisibleInv(k: number, x0: number) {
+  return un([0.5, 1, 2, 3, 4, 5, 6].filter((x) => x >= x0 && Number.isInteger((2 * k) / x)));
+}
+/** ★1 : f(a) = b. Pièges : x lui-même, k × x, b ± 1. */
+function genVfInvImage() {
+  const k = un([1, 2, 3, 4, 6]);
+  const { f, x0, cv } = inverse(k);
+  const a = xLisibleInv(k, x0);
+  const vrai = pile();
+  const b = vrai ? f(a) : un([a, k * a, f(a) + 1].filter((u) => u !== f(a)));
+  return vf(`Vrai ou faux : $f(${nbL(a)}) = ${nbL(b)}$.`, vrai, `Au-dessus de $x = ${nbL(a)}$, la courbe est à la hauteur $${nbL(f(a))}$.`, cv);
+}
+/** ★1 : le sens de variation sur ]0 ; +∞[. Piège : « une fonction qui baisse moins vite est croissante ». */
+function genVfInvSens() {
+  const k = un([1, 2, 3, 4, 6]);
+  const { cv } = inverse(k);
+  const vrai = pile();
+  return vf(`Vrai ou faux : $f$ est ${vrai ? "décroissante" : "croissante"} sur $]0\\,;+\\infty[$.`, vrai, `Quand $x$ augmente, la courbe DESCEND : $f$ est décroissante sur $]0\\,;+\\infty[$.`, cv);
+}
+/** ★2 : antécédent. Piège : image et antécédent échangés. */
+function genVfInvAntecedent() {
+  for (;;) {
+    const k = un([2, 3, 4, 6]);
+    const { f, x0, cv } = inverse(k);
+    const a = xLisibleInv(k, x0);
+    if (f(a) === a) continue;
+    const vrai = pile();
+    const x = vrai ? a : un([f(a), a + 1].filter((u) => u >= x0 && u <= 6 && f(u) !== f(a)));
+    if (x === undefined) continue;
+    return vf(`Vrai ou faux : $${nbL(x)}$ est un antécédent de $${nbL(f(a))}$ par $f$.`, vrai, `On cherche $x$ tel que $f(x) = ${nbL(f(a))}$ : la courbe est à cette hauteur en $x = ${nbL(a)}$.`, cv);
+  }
+}
+/** Couples (k ; a) où f'(a) = −k/a² est simple. */
+const TANGENTES_INV: [number, number][] = [[1, 1], [2, 1], [4, 2], [6, 2], [3, 1], [2, 2], [-2, 1], [-4, 2], [-1, 1], [-2, 2]];
+/** ★2 : f'(a), lu sur la tangente tracée. Pièges : f(a), le signe, k. */
+function genVfInvDerivee() {
+  const [k, a] = un(TANGENTES_INV);
+  const { f, cv } = inverse(k);
+  const m = -k / (a * a);
+  const vrai = pile();
+  const v = vrai ? m : un([f(a), -m, k].filter((u) => u !== m));
+  const dessin = { ...cv, titre: "Courbe de f et tangente en A", points: [{ x: a, y: f(a), label: "A" }] } as any;
+  dessin.courbes = [...dessin.courbes, { id: "T", type: "affine", a: m, b: f(a) - m * a, couleur: ORANGE }];
+  return vf(`Vrai ou faux : $f'(${nbL(a)}) = ${nbL(v)}$.`, vrai, `$f'(${nbL(a)})$ est la pente de la tangente en $A$ ; avec $f'(x) = -\\dfrac{${nbL(k)}}{x^{2}}$ : $f'(${nbL(a)}) = ${nbL(m)}$.`, dessin as CanvasFigure);
+}
+/** ★1 : le signe de f'(x) sur ]0 ; +∞[ (selon le signe de k). */
+function genVfInvSigneDerivee() {
+  const k = un([2, 4, -2, -4]);
+  const { cv } = inverse(k);
+  const op = un([">", "<"]);
+  const vrai = (op === "<") === k > 0;
+  return vf(`Vrai ou faux : $f'(x) ${op} 0$ pour tout $x$ de $]0\\,;+\\infty[$.`, vrai, `La courbe ${k > 0 ? "descend" : "monte"} sur tout l'intervalle : $f'(x) ${k > 0 ? "<" : ">"} 0$.`, cv);
+}
+/** ★2 : reconnaître k/x. Pièges : x/k, −k/x, (k + 1)/x. */
+function genVfInvExpression() {
+  const k = un([1, 2, 3, 4, 6, -2, -4]);
+  const { cv } = inverse(k);
+  const ecrire = (n: number) => `${n < 0 ? "-" : ""}\\dfrac{${nbL(Math.abs(n))}}{x}`;
+  const vrai = pile();
+  const e = vrai ? ecrire(k) : un([`\\dfrac{x}{${nbL(Math.abs(k))}}`, ecrire(-k), ecrire(k > 0 ? k + 1 : k - 1)].filter((s) => !(k === 1 && s === "\\dfrac{x}{1}")));
+  return vf(`Vrai ou faux : la courbe est celle de $f(x) = ${e}$.`, vrai, `La courbe passe par $(1\\,;${nbL(k)})$ : $f(1) = ${nbL(k)}$, donc $f(x) = ${ecrire(k)}$.`, cv);
+}
+
 export const fonctionInverseBank: TutorBankItemV4[] = [
+  gabVfInv("stmg_inv_tpl_vf_image", "fctT_inverse_courbe", 1, "f(a) est la hauteur de la courbe au-dessus de a.", genVfInvImage),
+  gabVfInv("stmg_inv_tpl_vf_sens", "fctT_inverse_bornes", 1, "Quand x augmente, la courbe monte-t-elle ou descend-elle ?", genVfInvSens),
+  gabVfInv("stmg_inv_tpl_vf_antecedent", "fctT_inverse_cout_moyen", 2, "Un antécédent de k : un x dont l'image est k.", genVfInvAntecedent),
+  gabVfInvD("stmg_inv_tpl_vf_derivee", "fctT_inverse_derivee", 2, "f'(a) est le coefficient directeur de la tangente en A.", genVfInvDerivee),
+  gabVfInvD("stmg_inv_tpl_vf_signe_derivee", "fctT_inverse_variations", 1, "La courbe descend : f'(x) < 0.", genVfInvSigneDerivee),
+  gabVfInvD("stmg_inv_tpl_vf_expression", "fctT_inverse_combinaison", 2, "Lis f(1) sur la courbe : f(x) = k/x avec k = f(1).", genVfInvExpression),
   /* ═══════════════ fctT_inverse_courbe ═══════════════ */
 
   {
