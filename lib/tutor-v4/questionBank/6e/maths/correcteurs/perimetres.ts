@@ -281,7 +281,54 @@ function corrigerMemePerimetre(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les côtés écrits sur la
+// figure (ou on compte le contour des carreaux) et on décide nous-mêmes.
+function corrVfPerimetre(q: Q): string[] {
+  const p = communes(q);
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const c = q.canvas as any;
+  let vrai: boolean;
+  if (c?.kind === "figure_libre") {
+    const cells: [number, number][] = c.grid?.filledCells ?? [];
+    const s = new Set(cells.map((x) => x.join(",")));
+    let n = 0;
+    for (const [r, k] of cells) for (const [dr, dk] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) if (!s.has(`${r + dr},${k + dk}`)) n++;
+    const m = t.match(/(\d+) côtés de carreau/);
+    if (!m) return [...p, `phrase non lue : ${t}`];
+    vrai = Number(m[1]) === n;
+  } else {
+    const dit = longueursDuTexte(t);
+    if (dit.length !== 1) return [...p, `une longueur attendue dans la phrase, lu ${dit.length}`];
+    let cotes: { v: number; u: string }[] | null;
+    if (c?.kind === "triangle") cotes = longueursDuDessin(q, p);
+    else if (c?.kind === "quadrilatere") {
+      const ls = Object.values(c.sideLabels ?? {}).map((x) => longueurAttendue(String(x)));
+      if (ls.some((x) => !x) || !ls.length) return [...p, "côtés illisibles"];
+      const w = Math.abs(c.points.B.x - c.points.A.x), h = Math.abs(c.points.C.y - c.points.B.y);
+      if (ls.length === 1) {
+        if (w !== h || !/carré/.test(t)) p.push("un seul côté écrit : il faut un carré dessiné et nommé");
+        cotes = [ls[0]!, ls[0]!, ls[0]!, ls[0]!];
+      } else {
+        if (/carré/.test(t)) p.push("carré dans le texte, rectangle sur le dessin");
+        cotes = [ls[0]!, ls[1]!, ls[0]!, ls[1]!];
+      }
+    } else return [...p, "il faut une figure"];
+    if (!cotes) return [...p, "côtés illisibles"];
+    if (c.kind === "triangle" && !/triangle|son périmètre/.test(t)) p.push("figure non nommée");
+    vrai = egal(enM(dit[0]), cotes.reduce((a, b) => a + enM(b), 0));
+  }
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  aire_perimetre_carre_tpl_vf_tour: corrVfPerimetre,
+  aire_perimetre_rectangle_tpl_vf_tour: corrVfPerimetre,
+  aire_perimetre_figure_tpl_vf_triangle: corrVfPerimetre,
+  aire_perimetre_comprendre_tpl_vf_carreaux: corrVfPerimetre,
+
   aire_perimetre_probleme_tpl_1: corrigerProbleme,
   aire_perimetre_probleme_tpl_2: corrigerProbleme,
   aire_perimetre_probleme_tpl_3: corrigerProbleme,

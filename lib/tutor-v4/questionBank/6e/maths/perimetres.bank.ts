@@ -983,7 +983,67 @@ const gabaritFigure1 = (id: string, hint: string, generate: () => any): TutorBan
   kind: "template", id, niveau: "6e", matiere: "maths", notionId: "aire_perimetre", microId: "aire_perimetre_figure", difficulty: 1, theme: "neutral", hint, tags: ["aire_perimetre", "figure", "template"], generate,
 });
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une figure cotée, une phrase de 6 à 9 mots. Pièges : l'aire
+// à la place du périmètre, L + l (la moitié du tour), un côté oublié.
+// Correcteurs : correcteurs/perimetres.ts (corrVfPerimetre, relit la figure).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfP(text: string, vrai: boolean, calcul: string, canvas: unknown) {
+  return { text, format: "qcm" as const, choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact" as const, explanation: expl(calcul), canvas };
+}
+const autreQueP = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && x !== juste); return f[randomInt(0, f.length - 1)]; };
+/** ★1 : le carré coté ; pièges = c × c (l'aire), 2 × c. */
+function genVfPerimCarre() {
+  const u: U = pick(["cm", "m"]);
+  const c = randomInt(2, 9);
+  const P = 4 * c;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? P : autreQueP(P, [c * c, 2 * c, 3 * c]);
+  return vfP(pick([`Vrai ou faux : le périmètre du carré est ${L(dit, u)}.`, `Vrai ou faux : le tour du carré mesure ${L(dit, u)}.`]), vrai,
+    `Le carré a 4 côtés de ${L(c, u)} : 4 × ${c} = ${L(P, u)}.`, rectangleCote(c, c, u, true));
+}
+/** ★1 : le rectangle coté ; pièges = L + l (la moitié), L × l (l'aire). */
+function genVfPerimRectangle() {
+  const u: U = pick(["cm", "m"]);
+  const Lg = randomInt(4, 9), l = randomInt(2, Lg - 1);
+  const P = 2 * (Lg + l);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? P : autreQueP(P, [Lg + l, Lg * l, 2 * Lg + l]);
+  return vfP(pick([`Vrai ou faux : son périmètre est ${L(dit, u)}.`, `Vrai ou faux : le tour du rectangle mesure ${L(dit, u)}.`]), vrai,
+    `On fait le tour : ${Lg} + ${l} + ${Lg} + ${l} = ${L(P, u)}.`, rectangleCote(Lg, l, u, false));
+}
+/** ★1 : le triangle coté ; piège = un côté oublié. */
+function genVfPerimTriangle() {
+  const f = triangleDessine();
+  const P = f.vals.reduce((a, b) => a + b, 0);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? P : autreQueP(P, [P - f.vals[1], P - f.vals[2], P + 1, P - 1]);
+  return vfP(pick([`Vrai ou faux : le périmètre du triangle est ${L(dit, f.u)}.`, `Vrai ou faux : son périmètre est ${L(dit, f.u)}.`]), vrai,
+    `On additionne les 3 côtés : ${f.vals.join(" + ")} = ${L(P, f.u)}.`, f.canvas);
+}
+/** ★2 : une figure de carreaux ; piège = le nombre de carreaux (l'aire). */
+function genVfPerimCarreaux() {
+  const cells = polyomino(randomInt(3, 6));
+  const P = perimetreCarreaux(cells);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? P : autreQueP(P, [cells.length, P + 2, P - 2]);
+  return vfP(pick([`Vrai ou faux : le tour fait ${dit} côtés de carreau.`, `Vrai ou faux : le contour compte ${dit} côtés de carreau.`]), vrai,
+    `On compte les côtés de carreau sur le contour : ${P}. (${cells.length} carreaux, c’est l’aire.)`,
+    { kind: "figure_libre" as const, grid: { rows: 6, cols: 6, filledCells: cells }, display: { showGrid: true, showFilled: true, showPerimeter: true } });
+}
+function gabVfP(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "aire_perimetre", microId, difficulty, theme: "neutral", hint, tags: ["aire_perimetre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const perimetresBank: TutorBankItemV4[] = [
+  gabVfP("aire_perimetre_carre_tpl_vf_tour", "aire_perimetre_carre", 1, "Le carré a 4 côtés égaux.", genVfPerimCarre),
+  gabVfP("aire_perimetre_rectangle_tpl_vf_tour", "aire_perimetre_rectangle", 1, "Fais tout le tour : 4 côtés.", genVfPerimRectangle),
+  gabVfP("aire_perimetre_figure_tpl_vf_triangle", "aire_perimetre_figure", 1, "Additionne les 3 côtés.", genVfPerimTriangle),
+  gabVfP("aire_perimetre_comprendre_tpl_vf_carreaux", "aire_perimetre_comprendre", 2, "Le périmètre se compte sur le bord, pas à l’intérieur.", genVfPerimCarreaux),
+
   // =========================
   // PERIM_COMPRENDRE
   // =========================
