@@ -56,7 +56,122 @@ function sectionCanvas(
   };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e → la 4e). Frédéric :
+// « trop de phrases, il manque des questions courtes, vrai ou faux, avec
+// dessin » ; « il y a des élèves faibles ». Le solide est dessiné SANS son nom
+// ni ses cotes ; la phrase fait 5 à 7 mots. Pièges : le nom d'une figure plane
+// (carré, disque), le cône pris pour une pyramide, les sommets comptés pour
+// des faces, la base oubliée. Correcteur : correcteurs/geometrie-espace.ts.
+// ═══════════════════════════════════════════════════════════════════════════
+type SolideVfGe = {
+  kind: Solide3DCanvasData["solide"];
+  tri?: boolean;
+  nom: string;
+  pieges: string[];
+  /** faces, sommets, arêtes (polyèdres seulement) */
+  fsa?: [number, number, number];
+  /** nombre de bases (solides « à bases » seulement) */
+  bases?: number;
+};
+const SOLIDES_VF_GE: SolideVfGe[] = [
+  { kind: "cube", nom: "un cube", pieges: ["un carré", "une pyramide"], fsa: [6, 8, 12] },
+  { kind: "pave_droit", nom: "un pavé droit", pieges: ["un cube", "un rectangle"], fsa: [6, 8, 12] },
+  { kind: "prisme", nom: "un prisme droit", pieges: ["une pyramide", "un triangle"], fsa: [5, 6, 9], bases: 2 },
+  { kind: "pyramide", nom: "une pyramide", pieges: ["un cône", "un prisme droit"], fsa: [5, 5, 8], bases: 1 },
+  { kind: "pyramide", tri: true, nom: "une pyramide", pieges: ["un prisme droit", "un triangle"], fsa: [4, 4, 6], bases: 1 },
+  { kind: "cylindre", nom: "un cylindre", pieges: ["un cône", "un disque"], bases: 2 },
+  { kind: "cone", nom: "un cône", pieges: ["une pyramide", "un cylindre", "un triangle"], bases: 1 },
+  { kind: "boule", nom: "une boule", pieges: ["un disque", "un cercle", "un cylindre"], bases: 0 },
+];
+function figVfGe(s: SolideVfGe): Solide3DCanvasData {
+  return {
+    kind: "solide_3d",
+    solide: s.kind,
+    ...(s.tri ? { baseTriangulaire: true } : {}),
+    highlight: { base: false, hauteur: false },
+    display: { showLabels: false, showDimensions: false },
+  };
+}
+function vfGe(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: explication,
+    canvas,
+  };
+}
+const pileOuFace = () => Math.random() < 0.5;
+/** ★1 : le nom du solide dessiné. */
+function genVfGeNom() {
+  const s = randomChoice(SOLIDES_VF_GE);
+  const vrai = pileOuFace();
+  const dit = vrai ? s.nom : randomChoice(s.pieges);
+  return vfGe(
+    `Vrai ou faux : ce solide est ${dit}.`,
+    vrai,
+    `Le dessin montre ${s.nom}.` +
+      (s.kind === "boule" ? " Un disque ou un cercle sont des figures planes : la boule est un solide." : "") +
+      (s.kind === "cone" ? " Une base ronde et une pointe : c’est un cône (une pyramide a une base polygonale)." : "") +
+      (s.kind === "pyramide" ? " Une base polygonale et des faces triangulaires qui se rejoignent en un sommet." : ""),
+    figVfGe(s),
+  );
+}
+const MOTS_BASES = ["aucune base", "une seule base", "deux bases"];
+/** ★1 : le nombre de bases (cylindre, prisme : 2 ; cône, pyramide : 1 ; boule : 0). */
+function genVfGeBases() {
+  const s = randomChoice(SOLIDES_VF_GE.filter((x) => x.bases !== undefined));
+  const juste = s.bases!;
+  const vrai = pileOuFace();
+  const dit = vrai ? juste : randomChoice([0, 1, 2].filter((n) => n !== juste && (n !== 0 || s.kind === "boule" || juste === 1)));
+  return vfGe(
+    dit === 0 ? "Vrai ou faux : ce solide n’a aucune base." : `Vrai ou faux : ce solide a ${MOTS_BASES[dit]}.`,
+    vrai,
+    `C’est ${s.nom} : ${juste === 0 ? "pas de base" : MOTS_BASES[juste]}.` +
+      (juste === 2 ? " Deux bases identiques et parallèles." : juste === 1 ? " Une base, et toutes les autres faces montent vers le sommet." : " Aucune face plane."),
+    figVfGe(s),
+  );
+}
+/** ★1 : le nombre de faces d'un polyèdre (pièges : les sommets, la base oubliée). */
+function genVfGeFaces() {
+  const s = randomChoice(SOLIDES_VF_GE.filter((x) => x.fsa));
+  const [f, so, a] = s.fsa!;
+  const vrai = pileOuFace();
+  const dit = vrai ? f : randomChoice([so, a, f - 1].filter((n) => n !== f));
+  return vfGe(
+    `Vrai ou faux : ce solide a ${dit} faces.`,
+    vrai,
+    `C’est ${s.nom} : ${f} faces (la base compte), ${so} sommets et ${a} arêtes.`,
+    figVfGe(s),
+  );
+}
+/** ★2 : arêtes ou sommets (pièges : l'autre compte, les faces). */
+function genVfGeAretes() {
+  const s = randomChoice(SOLIDES_VF_GE.filter((x) => x.fsa));
+  const [f, so, a] = s.fsa!;
+  const quoi = randomChoice(["arêtes", "sommets"] as const);
+  const juste = quoi === "arêtes" ? a : so;
+  const vrai = pileOuFace();
+  const dit = vrai ? juste : randomChoice([f, quoi === "arêtes" ? so : a].filter((n) => n !== juste));
+  return vfGe(
+    `Vrai ou faux : ce solide a ${dit} ${quoi}.`,
+    vrai,
+    `C’est ${s.nom} : ${so} sommets (les « coins »), ${a} arêtes (les segments) et ${f} faces. On compte aussi ce qui est caché derrière.`,
+    figVfGe(s),
+  );
+}
+function gabVfGe(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "volume_geometrie_espace", microId, difficulty, theme: "neutral", hint, tags: ["geometrie_espace", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const geometrieEspaceBank: TutorBankItemV4[] = [
+  gabVfGe("3e_volume_solide_reconnaitre_tpl_vf_nom", "volume_solide_reconnaitre", 1, "Regarde les bases : rondes ou polygonales ? Y a-t-il une pointe ?", genVfGeNom),
+  gabVfGe("3e_volume_solide_reconnaitre_tpl_vf_bases", "volume_solide_reconnaitre", 1, "Cylindre et prisme : deux bases. Cône et pyramide : une seule.", genVfGeBases),
+  gabVfGe("3e_volume_representation_tpl_vf_faces", "volume_representation", 1, "Compte toutes les faces, la base aussi.", genVfGeFaces),
+  gabVfGe("3e_volume_representation_tpl_vf_aretes", "volume_representation", 2, "Sommet = un coin ; arête = un segment ; face = une surface plane.", genVfGeAretes),
   /* =========================
      VOLUME_SOLIDE_RECONNAITRE
   ========================= */
