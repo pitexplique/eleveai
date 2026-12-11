@@ -6,6 +6,8 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, fr, qcm, un } from "../../lycee-commun";
 import { BLEU, droiteL, fracL, nz, repere, type Pt } from "./themes-3-pays-ecritures";
+import { ORANGE, ent as entVf, gabaritVf, nbL, pile, repere as repereVf, vf } from "./vf-dessin";
+import type { CanvasFigure } from "@/lib/tutor-v4/types";
 
 const tpl = fabrique("seconde", "droites_perpendiculaires", "2de_");
 const M = "droite_perpendiculaire_coeff";
@@ -125,7 +127,78 @@ const CTX_TRI = [
   "Trois stations de mesure",
 ];
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Les droites sont tracées dans un repère
+// orthonormé (cadre carré) : on LIT les pentes, on teste a × a' = −1.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-droites-perpendiculaires.ts.
+// =====================================================================
+const gabVfPerp = gabaritVf("seconde", "droites_perpendiculaires");
+const PENTES_VF = [1, -1, 2, -2, 0.5, -0.5];
+/** Une pente écrite en LaTeX : 2, −1, \dfrac{1}{2}, −\dfrac{1}{2}. */
+const penteVf = (a: number) => (Number.isInteger(a) ? nbL(a) : `${a < 0 ? "-" : ""}\\dfrac{1}{${Math.round(1 / Math.abs(a))}}`);
+const ligneVf = (id: string, a: number, b: number, couleur: string) => ({ id, type: "affine" as const, a, b, couleur });
+/** Le repère orthonormé carré : les angles droits se voient vraiment droits. */
+const carreVf = (courbes: ReturnType<typeof ligneVf>[], titre: string, points: { x: number; y: number; label: string; couleur: string }[] = []) =>
+  ({ ...repereVf(-5, 5, -5, 5, courbes, points), size: { width: 300, height: 300 }, titre }) as CanvasFigure;
+const TITRE_DD = "d en bleu, d' en orange";
+/** ★1 : d et d' perpendiculaires ? Pièges : pentes opposées (figure en V), pentes inverses. */
+function genVfPerpLues() {
+  for (;;) {
+    const a = un(PENTES_VF);
+    const vrai = pile();
+    const a2 = vrai ? -1 / a : un([-a, 1 / a].filter((x) => x !== -1 / a));
+    const b = entVf(-2, 2), b2 = entVf(-2, 2);
+    if (a2 === a) continue;
+    return vf(
+      `Vrai ou faux : les droites $d$ et $d'$ sont perpendiculaires.`,
+      vrai,
+      `On lit les coefficients directeurs : $${penteVf(a)}$ et $${penteVf(a2)}$. Leur produit vaut $${nbL(a * a2)}$ ; perpendiculaires seulement si le produit vaut $-1$.`,
+      carreVf([ligneVf("d", a, b, BLEU), ligneVf("d'", a2, b2, ORANGE)], TITRE_DD),
+    );
+  }
+}
+/** ★2 : la pente d'une perpendiculaire à d. Pièges : l'opposé, l'inverse, la même pente. */
+function genVfPerpPente() {
+  const a = un(PENTES_VF);
+  const juste = -1 / a;
+  const vrai = pile();
+  const c = vrai ? juste : un([-a, 1 / a, a].filter((x) => x !== juste));
+  return vf(
+    `Vrai ou faux : une perpendiculaire à $d$ a pour coefficient directeur $${penteVf(c)}$.`,
+    vrai,
+    `On lit le coefficient directeur de $d$ : $${penteVf(a)}$. Une perpendiculaire a pour coefficient $a'$ tel que $${penteVf(a)} \\times a' = -1$, donc $a' = ${penteVf(juste)}$.`,
+    carreVf([ligneVf("d", a, entVf(-2, 2), BLEU)], "La droite d"),
+  );
+}
+/** ★2 : d' est-elle la perpendiculaire à d passant par A ? Pièges : la bonne direction mais décalée, la pente opposée par A. */
+function genVfPerpParA() {
+  for (;;) {
+    const a = un([1, -1, 2, -2]);
+    const ap = -1 / a;
+    const A = { x: 2 * entVf(-2, 2), y: entVf(-3, 3) };
+    const bp = A.y - ap * A.x;
+    const b = entVf(-3, 3);
+    const vrai = pile();
+    const [a2, b2] = vrai ? [ap, bp] : un([[ap, bp + un([-2, 2])], [-a, A.y + a * A.x]] as [number, number][]);
+    if (Math.abs(b2) > 5 || Math.abs(bp) > 5 || (a2 === a && b2 === b) || (!vrai && a2 === ap && b2 === bp)) continue;
+    // A n'est pas sur d (sinon la figure se lit mal).
+    if (a * A.x + b === A.y) continue;
+    return vf(
+      `Vrai ou faux : $d'$ est la perpendiculaire à $d$ passant par $A$.`,
+      vrai,
+      `La perpendiculaire à $d$ a pour coefficient $${penteVf(ap)}$ (produit $-1$ avec $${penteVf(a)}$) et doit passer par $A(${nbL(A.x)}\\,;${nbL(A.y)})$. ${vrai ? "C'est le cas de $d'$." : a2 === ap ? "$d'$ a la bonne direction mais ne passe pas par $A$." : "$d'$ passe par $A$ mais son coefficient n'est pas le bon."}`,
+      carreVf([ligneVf("d", a, b, BLEU), ligneVf("d'", a2, b2, ORANGE)], TITRE_DD, [{ x: A.x, y: A.y, label: "A", couleur: "#dc2626" }]),
+    );
+  }
+}
 export const droitesPerpendiculairesBank: TutorBankItemV4[] = [
+  gabVfPerp("2de_droite_perpendiculaire_coeff_tpl_vf_lues", M, 1, "Lis les deux coefficients directeurs et fais leur produit : −1 signifie perpendiculaires.", genVfPerpLues),
+  gabVfPerp("2de_droite_perpendiculaire_coeff_tpl_vf_pente", M, 2, "Lis a sur la droite ; une perpendiculaire a pour coefficient −1 ÷ a.", genVfPerpPente),
+  gabVfPerp("2de_droite_perpendiculaire_coeff_tpl_vf_par_a", M, 2, "Deux conditions : le produit des coefficients vaut −1, et la droite passe par A.", genVfPerpParA),
   /* ─────────── ★1 ─────────── */
   tpl(M, 1, 1, "Multiplie les deux coefficients directeurs : −1 signifie perpendiculaires.", () => {
     const [n1, n2] = un(LETTRES);
