@@ -41,6 +41,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, entre, gabVfCp, pileOuFace, unDe, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -219,7 +220,47 @@ function achatPour(prix: number, sauf?: string) {
   return ok.length ? randomChoice(ok) : { quoi: "un cadeau", ou: "au magasin", min: 1, max: 100 };
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des pièces et des billets
+// dessinés, une phrase de 4 mots, la somme jamais écrite. Pièges : compter les
+// pièces au lieu des euros ; « plus de pièces, donc plus d'argent ».
+// Correcteurs : correcteurs/monnaie.ts (refont la somme du dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+const TROUPE_VF = ["Lou", "Téo", "Nina", "Zoé", "Ravi", "Malo", "Jade", "Tom"] as const;
+const sommeTas = (t: Tas) => t.reduce((s, [v, n]) => s + v * n, 0);
+/** ★1 valeur : pièces de 1 € et de 2 € (parfois un billet de 5 €) ; « il y a 7 euros ». Piège : le nombre de pièces. */
+function genVfSomme() {
+  let tas: Tas;
+  do tas = [[1, entre(0, 3)], [2, entre(1, 3)], [5, pileOuFace() ? 1 : 0]];
+  while (sommeTas(tas) < 4 || nbObjets(tas) < 2);
+  const s = sommeTas(tas);
+  const vrai = pileOuFace();
+  const dit = vrai ? s : autreQue(s, [nbObjets(tas), s + 1, s - 1, s + 2].filter((x) => x >= 2));
+  return vfCp(`il y a ${dit} euros.`, vrai, `On ajoute la valeur de chaque pièce et billet : ${decrire(tas)}, cela fait ${s} euros.`, dessin(tas));
+}
+/** ★2 comparer : deux porte-monnaie ; « Lou a plus d'argent ». Piège : celui qui a le plus de pièces. */
+function genVfPlusArgent() {
+  for (;;) {
+    const a = unDe(TROUPE_VF);
+    let b = unDe(TROUPE_VF);
+    if (b === a) continue;
+    // Beaucoup de petites pièces contre peu de grosses : le nombre de pièces trompe.
+    const petit: Tas = [[1, entre(3, 6)]];
+    const gros: Tas = pileOuFace() ? [[2, entre(1, 3)]] : [[5, 1], [2, entre(0, 1)]];
+    if (sommeTas(petit) === sommeTas(gros) || nbObjets(petit) <= nbObjets(gros)) continue;
+    const [ta, tb] = pileOuFace() ? [petit, gros] : [gros, petit];
+    const vrai = sommeTas(ta) > sommeTas(tb);
+    return vfCp(`${a} a plus d'argent.`, vrai,
+      `${a} a ${sommeTas(ta)} euros, ${b} a ${sommeTas(tb)} euros. Ce n'est pas le nombre de pièces qui compte, c'est leur valeur.`,
+      deuxTas({ nom: a, tas: ta }, { nom: b, tas: tb }));
+  }
+}
+
 export const monnaieBank: TutorBankItemV4[] = [
+  gabVfCp("cp_monnaie_valeur_tpl_vf_somme", "monnaie", "cp_monnaie_valeur", 1, "Ajoute la valeur de chaque pièce.", genVfSomme),
+  gabVfCp("cp_monnaie_comparer_tpl_vf_plus", "monnaie", "cp_monnaie_comparer", 2, "Compte les euros, pas les pièces.", genVfPlusArgent),
   /* =========================================================
      CP_MONNAIE_RECONNAITRE — pièces et billets
   ========================================================= */
