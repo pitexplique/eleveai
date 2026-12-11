@@ -36,6 +36,7 @@
 // transforme les `short` numériques en QCM cliquables. Les questions de méthode
 // sont donc posées en QCM, avec le raisonnement dans les propositions.
 
+import { vfFractionCalculCm2 } from "./vf-fraction-calcul";
 import type { TutorBankItemV4, SchemaBarreCanvasData, FractionCanvasData } from "@/lib/tutor-v4/types";
 import {
   type Prenom, tirer, entre, deuxPrenoms, il, Il, deP, pgcd, simplifiee, parts, enParts,
@@ -241,6 +242,7 @@ function barrePartage(totalLabel: string, parts: number, prises: number, questio
 }
 
 export const fractionsCalculCm2Bank: TutorBankItemV4[] = [
+  ...vfFractionCalculCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-fraction-calcul.ts)
   // =========================
   // FRACTION_ADDITIONNER — additionner et soustraire
   // =========================
