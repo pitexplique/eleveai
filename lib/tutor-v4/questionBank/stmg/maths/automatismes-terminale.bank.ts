@@ -22,6 +22,8 @@
 // L'exception est déclarée dans scripts/verifier-canvas.mjs, avec sa raison.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
+import { dessinTg, paraTangente } from "./derivation.bank";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -114,7 +116,97 @@ const SITUATIONS_ARITHMETIQUES = [
   "un compteur qui avance de 120 unités par jour",
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Tangente tracée (pente = f'(a)) et
+// nuage des premiers termes d'une suite : tout se LIT sur le dessin.
+// Correcteur : correcteurs/vf-automatismes-terminale.ts.
+// =====================================================================
+const gabVfAtD = gabaritVf("stmg", "auto_terminale_derivee");
+const gabVfAtR = gabaritVf("stmg", "auto_terminale_reconnaitre");
+
+/** ★1 : f'(a) lu comme la pente de la tangente. Pièges : f(a), le signe. */
+function genVfAtDerivee() {
+  const o = paraTangente();
+  const vrai = pile();
+  const v = vrai ? o.m : un([o.f(o.a), -o.m, o.m + 1].filter((u) => u !== o.m));
+  return vf(`Vrai ou faux : $f'(${nbL(o.a)}) = ${nbL(v)}$.`, vrai, `$f'(${nbL(o.a)})$ est le coefficient directeur de la tangente en $A$ : $${nbL(o.m)}$.`, dessinTg(o));
+}
+/** ★1 : le coefficient directeur de la tangente. Piège : l'ordonnée à l'origine de la tangente. */
+function genVfAtCoef() {
+  const o = paraTangente();
+  const vrai = pile();
+  const v = vrai ? o.m : un([o.p, -o.m, o.m - 1].filter((u) => u !== o.m && Number.isInteger(2 * u)));
+  return vf(`Vrai ou faux : le coefficient directeur de la tangente en $A$ est $${nbL(v)}$.`, vrai, `Sur la tangente, quand on avance de $1$, on ${o.m >= 0 ? "monte" : "descend"} de $${nbL(Math.abs(o.m))}$ : coefficient directeur $${nbL(o.m)}$.`, dessinTg(o));
+}
+/** ★1 : le signe de f'(a). */
+function genVfAtSigne() {
+  const o = paraTangente(false);
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === o.m > 0;
+  return vf(`Vrai ou faux : $f'(${nbL(o.a)}) ${op} 0$.`, vrai, `La tangente en $A$ ${o.m > 0 ? "monte" : "descend"} : $f'(${nbL(o.a)}) ${o.m > 0 ? ">" : "<"} 0$.`, dessinTg(o));
+}
+
+/** Les termes u₀ … u_N d'une suite géométrique ou arithmétique, en nuage de points. */
+function suiteVf(geo = pile()) {
+  let u: number[];
+  let q = 0, r = 0;
+  if (geo) {
+    const [u0, qq, n] = un([[1, 2, 5], [2, 2, 4], [3, 2, 3], [16, 0.5, 5], [8, 0.5, 4], [1, 3, 4], [24, 0.5, 4]] as [number, number, number][]);
+    q = qq;
+    u = Array.from({ length: n }, (_, i) => u0 * q ** i);
+  } else {
+    const u0 = ent(0, 6);
+    r = un([2, 3, -2, 4]);
+    u = Array.from({ length: 5 }, (_, i) => u0 + r * i);
+    if (r < 0) u = u.map((v) => v + 8);
+  }
+  const ymin = Math.min(0, ...u) - 1, ymax = Math.max(...u) + 2;
+  const cv = { ...repere(-1, u.length, ymin, ymax, [], u.map((y, x) => ({ x, y, couleur: BLEU }))), titre: "Premiers termes de la suite (u_n)" } as CanvasFigure;
+  return { u, geo, q, r, cv };
+}
+/** ★1 : lire u_n. Pièges : u_{n+1}, n lui-même. */
+function genVfAtTerme() {
+  const { u, cv } = suiteVf();
+  const n = ent(0, u.length - 1);
+  const vrai = pile();
+  const v = vrai ? u[n] : un([u[(n + 1) % u.length], n, u[n] + 1].filter((w) => w !== u[n]));
+  return vf(`Vrai ou faux : $u_{${n}} = ${nbL(v)}$.`, vrai, `Le point d'abscisse $${n}$ est à la hauteur $${nbL(u[n])}$ : $u_{${n}} = ${nbL(u[n])}$.`, cv);
+}
+/** ★1 : la suite est-elle croissante ? */
+function genVfAtSens() {
+  const { u, cv } = suiteVf();
+  const monte = u[1] > u[0];
+  const mot = un(["croissante", "décroissante"]);
+  return vf(`Vrai ou faux : la suite $(u_n)$ est ${mot}.`, (mot === "croissante") === monte, `Les points ${monte ? "montent" : "descendent"} de gauche à droite : la suite est ${monte ? "croissante" : "décroissante"}.`, cv);
+}
+/** ★2 : géométrique de raison q ? Pièges : une suite arithmétique, la raison inverse. */
+function genVfAtGeo() {
+  const s = suiteVf();
+  const vrai = pile();
+  let q: number;
+  if (s.geo) q = vrai ? s.q : un([1 / s.q, s.q + 1, s.u[1] - s.u[0]].filter((w) => w !== s.q && w > 0));
+  else q = un([2, 3]);
+  const juste = s.geo && q === s.q;
+  return vf(
+    `Vrai ou faux : la suite est géométrique de raison $${nbL(q)}$.`,
+    juste,
+    s.geo
+      ? `On passe d'un terme au suivant en multipliant par $${nbL(s.q)}$ ($${nbL(s.u[0])}$, $${nbL(s.u[1])}$, $${nbL(s.u[2])}$…).`
+      : `On passe d'un terme au suivant en ${s.r > 0 ? "ajoutant" : "retirant"} $${nbL(Math.abs(s.r))}$ : la suite est arithmétique, pas géométrique.`,
+    s.cv,
+  );
+}
+
 export const automatismesTerminaleBank: TutorBankItemV4[] = [
+  gabVfAtD("stmg_autoT_tpl_vf_derivee", "autoT_coefficient_tangente_graphique", 1, "f'(a) est le coefficient directeur de la tangente en A.", genVfAtDerivee),
+  gabVfAtD("stmg_autoT_tpl_vf_coef", "autoT_coefficient_tangente_derivee", 1, "Avance de 1 sur la tangente : de combien monte-t-elle ?", genVfAtCoef),
+  gabVfAtD("stmg_autoT_tpl_vf_signe", "autoT_derivee_polynome", 1, "La tangente monte : f'(a) > 0.", genVfAtSigne),
+  gabVfAtR("stmg_autoT_tpl_vf_terme", "autoT_signe_image_mentale", 1, "u_n est la hauteur du point d'abscisse n.", genVfAtTerme),
+  gabVfAtR("stmg_autoT_tpl_vf_sens", "autoT_suite_geo_reconnaitre", 1, "Les points montent : suite croissante.", genVfAtSens),
+  gabVfAtR("stmg_autoT_tpl_vf_geo", "autoT_suite_geo_raison", 2, "Géométrique : on multiplie toujours par le même nombre.", genVfAtGeo),
   /* ═══════════ autoT_suite_geo_reconnaitre ═══════════ */
 
   {
