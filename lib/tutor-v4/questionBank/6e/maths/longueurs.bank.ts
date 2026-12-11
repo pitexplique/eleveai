@@ -824,7 +824,74 @@ function genDefiTours() {
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Des barres À L'ÉCHELLE, une phrase de 6 à 9 mots. Pièges :
+// compter les traits au lieu des intervalles, 150 cm « plus long » que 2 m,
+// 3 m = 30 cm, un morceau oublié dans la somme.
+// Correcteurs : correcteurs/longueurs.ts (corrVfLongueur, relit les barres).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfL(text: string, vrai: boolean, calcul: string, canvas: ConstructionCanvasData) {
+  return { text, format: "qcm" as const, choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact" as const, explanation: expl(calcul), canvas };
+}
+const autreQueL = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && Math.abs(x - juste) > 1e-9); return f[randomInt(0, f.length - 1)]; };
+/** ★1 mesurer : le segment bleu au-dessus d'une règle en morceaux de 1 cm. */
+function genVfLongueurRegle() {
+  const n = randomInt(3, 8);
+  const m = n + randomInt(1, 3);
+  const regle: Morceau[] = Array.from({ length: m }, (_, i) => ({ de: i, a: i + 1, epais: false, ...(i === 0 ? { texte: "1 cm" } : {}) }));
+  const fig = barres([[{ de: 0, a: n, couleur: BLEU_INCONNU }], regle], "Un segment bleu et une règle en centimètres");
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreQueL(n, [n + 1, n - 1, m]);
+  return vfL(pick([`Vrai ou faux : le segment bleu mesure ${dit} cm.`, `Vrai ou faux : le trait bleu fait ${dit} cm.`]), vrai,
+    `On compte les espaces de 1 cm sous le segment bleu (pas les traits) : ${n} cm.`, fig);
+}
+/** ★1 comparer : deux barres à l'échelle, dans deux unités ; le plus grand nombre n'est pas toujours la plus grande longueur. */
+function genVfLongueurComparer() {
+  const [g, p, k] = pick([["m", "cm", 100], ["cm", "mm", 10], ["km", "m", 1000]] as const);
+  const a = randomInt(1, 4);
+  let b = 0;
+  while (!b || b === a * k) b = Math.random() < 0.6 ? randomInt(a * k - (k * 9) / 10, a * k - k / 10) : randomInt(a * k + k / 10, a * k + (k * 9) / 10);
+  b = Math.round(b / (k / 10)) * (k / 10);
+  if (b === a * k) b += k / 10;
+  const fig = barres([[{ de: 0, a: a * k, texte: L(a, g) }], [{ de: 0, a: b, texte: L(b, p) }]], "Deux longueurs à la même échelle");
+  const grandDabord = Math.random() < 0.5;
+  const [x, y] = grandDabord ? [L(a, g), L(b, p)] : [L(b, p), L(a, g)];
+  const vrai = grandDabord ? a * k > b : b > a * k;
+  return vfL(`Vrai ou faux : ${x} est plus long que ${y}.`, vrai,
+    `On met tout en ${p} : ${L(a, g)} = ${L(a * k, p)}, à comparer à ${L(b, p)}. ${a * k > b ? L(a, g) : L(b, p)} est le plus long, comme sur le dessin.`, fig);
+}
+/** ★2 convertir : un segment coté ; on vérifie sa longueur dans une autre unité. */
+function genVfLongueurConvertir() {
+  const [de_, vers] = pick([["m", "cm"], ["cm", "mm"], ["km", "m"], ["m", "mm"]] as [Unite, Unite][]);
+  const v = randomInt(2, 9);
+  const juste = convertir(v, de_, vers);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreQueL(juste, [juste / 10, juste * 10]);
+  return vfL(`Vrai ou faux : ce segment mesure ${L(dit, vers)}.`, vrai, phraseConversion(v, de_, vers), segmentCote(L(v, de_)));
+}
+/** ★2 problème : des morceaux bout à bout ; un morceau oublié est le piège. */
+function genVfLongueurSomme() {
+  const u: Unite = pick(["cm", "m"]);
+  const vals = Array.from({ length: randomInt(2, 3) }, () => randomInt(2, 9));
+  const tot = vals.reduce((s, x) => s + x, 0);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? tot : autreQueL(tot, [tot - vals[vals.length - 1], tot + 1, tot - 1, tot + vals[0]]);
+  return vfL(pick([`Vrai ou faux : la longueur totale est ${L(dit, u)}.`, `Vrai ou faux : bout à bout, cela fait ${L(dit, u)}.`]), vrai,
+    `On additionne les morceaux : ${vals.join(" + ")} = ${L(tot, u)}.`, barreSomme(vals, vals.map((x) => L(x, u))));
+}
+function gabVfL(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "aire_longueur", microId, difficulty, theme: "neutral", hint, tags: ["aire_longueur", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const longueursBank: TutorBankItemV4[] = [
+  gabVfL("aire_longueur_mesurer_tpl_vf_regle", "aire_longueur_mesurer", 1, "Compte les espaces de 1 cm, pas les traits.", genVfLongueurRegle),
+  gabVfL("aire_longueur_comparer_tpl_vf_barres", "aire_longueur_comparer", 1, "Regarde les barres, ou mets tout dans la même unité.", genVfLongueurComparer),
+  gabVfL("aire_longueur_convertir_tpl_vf_segment", "aire_longueur_convertir", 2, "1 m = 100 cm ; 1 cm = 10 mm ; 1 km = 1 000 m.", genVfLongueurConvertir),
+  gabVfL("aire_longueur_probleme_tpl_vf_somme", "aire_longueur_probleme", 2, "Additionne TOUS les morceaux.", genVfLongueurSomme),
+
   // =========================
   // LONGUEUR_MESURER
   // =========================

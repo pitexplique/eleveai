@@ -292,7 +292,68 @@ function corrigerTours(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres du canvas
+// (rangées, longueurs, textes), on vérifie l'échelle et on décide nous-mêmes.
+type BarreLue = { y: number; de: number; a: number; texte?: string; couleur?: string };
+function barresDuDessin(q: Q): BarreLue[][] | null {
+  const c = q.canvas as any;
+  if (c?.kind !== "construction") return null;
+  const pts = new Map<string, { x: number; y: number }>((c.points ?? []).map((p: any) => [p.id, p]));
+  const ms: BarreLue[] = (c.segments ?? []).filter((s: any) => s.epais !== undefined).map((s: any) => {
+    const A = pts.get(s.a)!, B = pts.get(s.b)!;
+    return { y: A.y, de: Math.min(A.x, B.x), a: Math.max(A.x, B.x), texte: s.texte, couleur: s.couleur };
+  });
+  const ys = [...new Set(ms.map((m) => m.y))].sort((u, v) => v - u);
+  return ys.map((y) => ms.filter((m) => m.y === y).sort((u, v) => u.de - v.de));
+}
+function corrVfLongueur(q: Q): string[] {
+  const p = communes(q);
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const r = barresDuDessin(q);
+  if (!r) return [...p, "il faut des barres dessinées"];
+  const t = q.text;
+  const dit = longueursDuTexte(t);
+  let vrai: boolean;
+  if (/segment bleu|trait bleu/.test(t)) {
+    if (r.length !== 2 || r[0].length !== 1 || r[0][0].texte) return [...p, "il faut un segment bleu sans texte et une règle"];
+    const unite = r[1].find((m) => m.texte === "1 cm");
+    if (!unite || r[1].some((m) => Math.abs(m.a - m.de - (unite.a - unite.de)) > 1e-9)) return [...p, "règle illisible"];
+    if (dit.length !== 1 || dit[0].u !== "cm") return [...p, "longueur dite illisible"];
+    vrai = egal(dit[0].v, (r[0][0].a - r[0][0].de) / (unite.a - unite.de));
+  } else if (/plus long que/.test(t)) {
+    if (dit.length !== 2 || r.length !== 2) return [...p, "deux longueurs et deux barres attendues"];
+    const lus = r.map((ra) => ({ l: longueurAttendue(String(ra[0].texte ?? "")), px: ra[0].a - ra[0].de }));
+    if (lus.some((x) => !x.l)) return [...p, "barre sans longueur"];
+    const k = lus.map((x) => x.px / enMetres(x.l!));
+    if (Math.abs(k[0] / k[1] - 1) > 1e-6) p.push("barres pas à la même échelle");
+    for (const d of dit) if (!lus.some((x) => egal(enMetres(x.l!), enMetres(d)) && x.l!.u === d.u)) p.push(`${d.v} ${d.u} absent du dessin`);
+    vrai = enMetres(dit[0]) > enMetres(dit[1]);
+  } else if (/ce segment mesure/.test(t)) {
+    if (r.length !== 1 || r[0].length !== 1) return [...p, "un seul segment attendu"];
+    const l = longueurAttendue(String(r[0][0].texte ?? ""));
+    if (!l || dit.length !== 1) return [...p, "longueurs illisibles"];
+    if (l.u === dit[0].u) p.push("même unité : rien à convertir");
+    vrai = egal(enMetres(l), enMetres(dit[0]));
+  } else if (/totale|bout à bout/.test(t)) {
+    if (r.length !== 2 || r[0].length !== 1 || r[0][0].texte !== "?") return [...p, "il faut le total « ? » au-dessus"];
+    const ls = r[1].map((m) => ({ l: longueurAttendue(String(m.texte ?? "")), px: m.a - m.de }));
+    if (ls.some((x) => !x.l)) return [...p, "morceau sans longueur"];
+    for (let i = 1; i < ls.length; i++) if (!egal(ls[i].px / ls[i].l!.v, ls[0].px / ls[0].l!.v)) p.push("morceaux pas à l’échelle");
+    if (!egal(r[0][0].a - r[0][0].de, r[1].reduce((s, m) => s + m.a - m.de, 0))) p.push("le total dessiné n’est pas la somme");
+    if (dit.length !== 1) return [...p, "longueur dite illisible"];
+    vrai = egal(enMetres(dit[0]), ls.reduce((s, x) => s + enMetres(x.l!), 0));
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  aire_longueur_mesurer_tpl_vf_regle: corrVfLongueur,
+  aire_longueur_comparer_tpl_vf_barres: corrVfLongueur,
+  aire_longueur_convertir_tpl_vf_segment: corrVfLongueur,
+  aire_longueur_probleme_tpl_vf_somme: corrVfLongueur,
+
   aire_longueur_defi_tpl_1: corrigerEncadrement,
   aire_longueur_defi_tpl_2: corrigerTours,
   aire_longueur_defi_tpl_3: corrigerDeuxUnites,
