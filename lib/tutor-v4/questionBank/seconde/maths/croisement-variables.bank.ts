@@ -119,7 +119,39 @@ function genVfCvConditionnelle() {
   }
 }
 
+/**
+ * ⭐ 11/12/2026 (suite) — ★2 : « les A sont plus souvent C que les B » ? On compare
+ * deux fréquences CONDITIONNELLES (chaque case sur le total de SA ligne), pas les
+ * effectifs. Une fois sur deux, les effectifs disent l'inverse : c'est le piège.
+ */
+const LIGNES_COURTES = (x: Ctx) => x.l.every((l) => !/^(à |de |payées)/.test(l));
+function genVfCvComparer() {
+  const piege = V.pile();
+  for (;;) {
+    const t = tableau();
+    if (!LIGNES_COURTES(t.x)) continue;
+    const j = entre(0, 1);
+    const fA = t.m[0][j] / t.ligne[0];
+    const fB = t.m[1][j] / t.ligne[1];
+    if (Math.abs(fA - fB) < 0.05 || t.m[0][j] === t.m[1][j]) continue;
+    // Le piège : les effectifs se comparent dans l'autre sens que les fréquences.
+    if ((t.m[0][j] > t.m[1][j] !== fA > fB) !== piege) continue;
+    const i = entre(0, 1);
+    const text = `Vrai ou faux : les ${t.x.pop} ${t.x.l[i]} sont plus souvent ${t.x.c[j]} que les ${t.x.l[1 - i]}.`;
+    if (motsVf(text) > 14) continue;
+    const f = [fA, fB];
+    const p = [pctPropre(t.m[0][j], t.ligne[0])!, pctPropre(t.m[1][j], t.ligne[1])!];
+    return V.vf(
+      text,
+      f[i] > f[1 - i],
+      `On compare les fréquences, pas les effectifs : parmi les ${t.x.l[i]}, $\\dfrac{${t.m[i][j]}}{${t.ligne[i]}}$ soit $${nL(p[i])}$ % ; parmi les ${t.x.l[1 - i]}, $\\dfrac{${t.m[1 - i][j]}}{${t.ligne[1 - i]}}$ soit $${nL(p[1 - i])}$ %.`,
+      fig(t),
+    );
+  }
+}
+
 export const croisementVariablesBank: TutorBankItemV4[] = [
+  gabVfCv("2de_croise_tpl_vf_comparer", "croise_frequence_conditionnelle", 2, "Compare les pourcentages DANS chaque ligne (case ÷ total de la ligne), pas les effectifs.", genVfCvComparer),
   gabVfCv("2de_croise_tpl_vf_case", "croise_completer_tableau", 1, "Dans une ligne : case + case = total.", genVfCvCase),
   gabVfCv("2de_croise_tpl_vf_marginale", "croise_frequence_marginale", 1, "Fréquence marginale = total de la ligne (ou colonne) ÷ effectif total.", genVfCvMarginale),
   gabVfCv("2de_croise_tpl_vf_conditionnelle", "croise_frequence_conditionnelle", 2, "« Parmi les A » : on divise par le total de la ligne A, pas par l'effectif total.", genVfCvConditionnelle),

@@ -41,6 +41,17 @@ function corrVfCroise(q: Q): string[] {
     if (iCond < 0 && iLig >= 0) return conclure(q, eg(dit, (100 * v[iLig][2]) / v[2][2]), p);
     if (iCond < 0 && jCol >= 0) return conclure(q, eg(dit, (100 * v[2][jCol]) / v[2][2]), p);
   }
+  // ⭐ 11/12/2026 (suite) — « les A sont plus souvent C que les B » : deux fréquences conditionnelles.
+  if ((m = t.match(/^Vrai ou faux : les (.+) sont plus souvent (.+) que les (.+)\.$/))) {
+    const cand = lignes.map((l, i) => [l, i] as const).filter(([l]) => m![1].endsWith(" " + l)).sort((a, b) => b[0].length - a[0].length);
+    const iA = cand.length ? cand[0][1] : -1;
+    const iB = lignes.indexOf(m[3]);
+    const j = cols.indexOf(m[2]);
+    if (iA < 0 || iB < 0 || iA === iB || j < 0) return conclure(q, null, [...p, "lignes ou colonne introuvables"]);
+    const fA = v[iA][j] / v[iA][2], fB = v[iB][j] / v[iB][2];
+    if (Math.abs(fA - fB) < 0.02) return conclure(q, null, [...p, "fréquences trop proches"]);
+    return conclure(q, fA > fB, p);
+  }
   return conclure(q, null, p);
 }
 
@@ -48,4 +59,5 @@ export const CORRECTEURS: CorrecteursMaths = {
   "2de_croise_tpl_vf_case": corrVfCroise,
   "2de_croise_tpl_vf_marginale": corrVfCroise,
   "2de_croise_tpl_vf_conditionnelle": corrVfCroise,
+  "2de_croise_tpl_vf_comparer": corrVfCroise,
 };
