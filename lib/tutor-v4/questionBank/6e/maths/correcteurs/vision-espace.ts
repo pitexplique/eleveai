@@ -210,7 +210,32 @@ const corrDefi: CorrecteurMaths = (q) => {
   return [...p, ...reponse(q, v, "cube")];
 };
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte les cubes du canvas
+// et on refait les vues nous-mêmes.
+function corrVfVision(q: Q): string[] {
+  const c = cubesDuCanvas(q);
+  if (!c) return ["il faut un assemblage de cubes"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if ((q.canvas as any).display?.showLabels) p.push("le dessin écrit le nombre de cubes");
+  const n = Number(q.text.match(/(\d+) (?:cubes|carreaux)/)?.[1] ?? NaN);
+  if (Number.isNaN(n)) return [...p, `nombre non lu : ${q.text}`];
+  const cle = (k: Cube, a: "x" | "y" | "z", b: "x" | "y" | "z") => `${k[a]},${k[b]}`;
+  const vue = /vue de dessus/.test(q.text) ? new Set(c.map((k) => cle(k, "x", "y"))).size
+    : /vue de face/.test(q.text) ? new Set(c.map((k) => cle(k, "x", "z"))).size
+    : /vue de droite/.test(q.text) ? new Set(c.map((k) => cle(k, "y", "z"))).size
+    : c.length;
+  const vrai = n === vue;
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${vue})`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  vision_denombrer_tpl_vf_colonnes: corrVfVision,
+  vision_denombrer_tpl_vf_pave: corrVfVision,
+  vision_vues_tpl_vf_pave: corrVfVision,
+  vision_vues_tpl_vf_colonnes: corrVfVision,
   vision_vues_tpl_1: corrVues,
   vision_vues_tpl_pave: corrVues,
   vision_vues_tpl_ouverte: corrVues,

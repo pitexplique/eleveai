@@ -487,7 +487,91 @@ function genVisionDefi(): QV {
   );
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées 6e). Frédéric : « trop de phrases ; il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Ici les énoncés décrivaient l'assemblage en phrases (14 mots en moyenne à
+// ★1-★2) : le vrai/faux montre les cubes et pose une phrase de 6 à 9 mots.
+// Correcteurs : correcteurs/vision-espace.ts (corrVfVision, recompte le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfV(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData): QV {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+const autreQue = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && x !== juste); return f[randomInt(0, f.length - 1)]; };
+/** ★1 : une rangée de colonnes, tous les cubes se voient. */
+function genVfVisionColonnes(): QV {
+  const r = Array.from({ length: randomInt(3, 5) }, () => randomInt(1, 3));
+  const total = r.reduce((a, b) => a + b, 0);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? total : autreQue(total, [total + 1, total - 1, total + 2, r.length]);
+  const cubes: Cube[] = [];
+  r.forEach((k, x) => { for (let z = 0; z < k; z++) cubes.push({ x, y: 0, z }); });
+  return vfV(
+    pickV([`Vrai ou faux : il y a ${dit} cubes.`, `Vrai ou faux : cet assemblage a ${dit} cubes.`]),
+    vrai,
+    `On compte colonne par colonne : ${r.join(" + ")} = ${total} cubes.`,
+    assemblage(cubes),
+  );
+}
+/** ★1 : un pavé plein : les cubes cachés comptent aussi. */
+function genVfVisionPave(): QV {
+  const L = randomInt(2, 4), l = randomInt(1, 2), h = randomInt(1, 3);
+  const total = L * l * h;
+  const vrai = Math.random() < 0.5;
+  const visibles = L * h + l * h + L * l - L - l - h + 1; // les cubes qu'on voit
+  const dit = vrai ? total : autreQue(total, [visibles, total + L, total - L, L + l + h]);
+  return vfV(
+    pickV([`Vrai ou faux : ce pavé a ${dit} cubes.`, `Vrai ou faux : il faut ${dit} cubes pour ce pavé.`]),
+    vrai,
+    `${L} cubes de long, ${l} de large, ${h} de haut : ${L} × ${l} × ${h} = ${total} cubes, en comptant ceux qu’on ne voit pas.`,
+    assemblage(pave(L, l, h)),
+  );
+}
+/** ★2 : la vue d'un pavé : combien de carreaux ? */
+function genVfVisionVuePave(): QV {
+  for (;;) {
+    const L = randomInt(2, 4), l = randomInt(2, 3), h = randomInt(1, 3);
+    const dims = [L, l, h];
+    const ns = VUES.map((w) => dims[w.a] * dims[w.b]);
+    if (new Set(ns).size < 3) continue;
+    const i = randomInt(0, 2);
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? ns[i] : autreQue(ns[i], [...ns, L * l * h]);
+    return vfV(
+      `Vrai ou faux : la vue ${VUES[i].nom} a ${dit} carreaux.`,
+      vrai,
+      `Vue de dessus : ${L} × ${l} = ${ns[0]}. Vue de face : ${L} × ${h} = ${ns[1]}. Vue de droite : ${l} × ${h} = ${ns[2]}.`,
+      assemblage(pave(L, l, h)),
+    );
+  }
+}
+/** ★2 : une rangée de colonnes : la vue de dessus ne compte pas la hauteur. */
+function genVfVisionVueColonnes(): QV {
+  const r = Array.from({ length: randomInt(3, 5) }, () => randomInt(1, 3));
+  const cubes: Cube[] = [];
+  r.forEach((k, x) => { for (let z = 0; z < k; z++) cubes.push({ x, y: 0, z }); });
+  const total = r.reduce((a, b) => a + b, 0);
+  const [nom, n] = pickV([["de dessus", r.length], ["de face", total]] as const);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreQue(n, nom === "de dessus" ? [total, n + 1] : [r.length, n - 1, n + 1]);
+  return vfV(
+    `Vrai ou faux : la vue ${nom} a ${dit} carreaux.`,
+    vrai,
+    nom === "de dessus" ? `De dessus, chaque colonne donne UN carreau : ${r.length} carreaux.` : `De face, on voit tous les cubes : ${r.join(" + ")} = ${total} carreaux.`,
+    assemblage(cubes),
+  );
+}
+function gabVfV(id: string, microId: string, difficulty: number, hint: string, generate: () => QV): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "vision_espace", microId, difficulty, theme: "neutral", hint, tags: ["vision_espace", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const visionEspaceBank: TutorBankItemV4[] = [
+  gabVfV("vision_denombrer_tpl_vf_colonnes", "vision_denombrer", 1, "Compte colonne par colonne.", genVfVisionColonnes),
+  gabVfV("vision_denombrer_tpl_vf_pave", "vision_denombrer", 1, "Longueur × largeur × hauteur : les cubes cachés comptent.", genVfVisionPave),
+  gabVfV("vision_vues_tpl_vf_pave", "vision_vues", 2, "Une vue montre deux dimensions sur trois.", genVfVisionVuePave),
+  gabVfV("vision_vues_tpl_vf_colonnes", "vision_vues", 1, "De dessus, une colonne = un carreau.", genVfVisionVueColonnes),
   // =========================
   // VISION_VUES — dessus, face, gauche, droite
   // =========================
