@@ -4388,6 +4388,93 @@ function avecPave(q: Q, etoiles: number): Q {
 }
 
 /** Chaque question chiffrée dit son unité (voir `avecUnite`). */
-export const perimetresBank: TutorBankItemV4[] = ITEMS.map((it) =>
-  it.kind === "template" ? { ...it, generate: () => avecPave(avecUnite(it.generate()), it.difficulty) } : it
-);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». La figure porte ses mesures,
+// la phrase tient en 5 à 9 mots. Hors de ITEMS : ni unité ajoutée à « vrai »,
+// ni pavé numérique (voir `perimetresBank` plus bas).
+// Correcteur : correcteurs/perimetres.ts (corrVfPerimetre, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfPe(text: string, vrai: boolean, explication: string, canvas: unknown): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as Q;
+}
+const autreVfP = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && x !== juste));
+/** ★1 : le tour d'une figure sur quadrillage ; piège : compter les carreaux (l'aire). */
+function genVfPerimCarreaux(): Q {
+  const a = randomInt(3, 5), b = randomInt(4, 6), cw = randomInt(1, b - 2), chh = randomInt(1, a - 1);
+  const cells = lShapeCells(a, b, cw, chh);
+  const p = computeGridPerimeter(cells);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? p : autreVfP(p, [cells.length, p - 2, p + 2]);
+  return vfPe(
+    `Vrai ou faux : le périmètre vaut ${dit} côtés de carreau.`,
+    vrai,
+    `Le périmètre, c'est le TOUR (en rouge) : on compte les côtés de carreau sur le contour. Il y en a ${p}.` + (dit === cells.length ? ` ${cells.length}, c'est le nombre de carreaux : l'aire.` : ""),
+    figureLibreFromCells(a, b, cells),
+  );
+}
+/** ★1 : rectangle ; pièges : la moitié du tour, l'aire. */
+function genVfPerimRect(): Q {
+  const nom = randomChoice(RECT_NOMS);
+  const L = randomInt(5, 14);
+  let l = randomInt(2, 9);
+  while (l >= L) l = randomInt(2, 9);
+  const juste = 2 * (L + l);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfP(juste, [L + l, L * l, 2 * L + l]);
+  return vfPe(
+    `Vrai ou faux : le périmètre de ${nom} vaut ${dit} cm.`,
+    vrai,
+    `Le tour du rectangle : deux longueurs et deux largeurs. ${L} + ${l} + ${L} + ${l} = ${juste} cm.`,
+    rectCanvas(nom, L, l, `${L} cm`, `${l} cm`),
+  );
+}
+/** ★1 : carré ; pièges : côté × côté, deux côtés seulement. */
+function genVfPerimCarre(): Q {
+  const nom = randomChoice(RECT_NOMS);
+  const c = randomInt(3, 12);
+  const juste = 4 * c;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfP(juste, [c * c, 2 * c, 3 * c]);
+  return vfPe(
+    `Vrai ou faux : le périmètre de ${nom} vaut ${dit} cm.`,
+    vrai,
+    `Les 4 côtés du carré sont égaux (codage) : 4 × ${c} = ${juste} cm.`,
+    carreCanvas(nom, `${c} cm`),
+  );
+}
+/** ★2 : triangle isocèle codé : le côté non écrit compte aussi. */
+function genVfPerimIsocele(): Q {
+  const nom = randomChoice(TRI_NOMS);
+  for (;;) {
+    const ab = randomInt(3, 10), cote = randomInt(4, 10);
+    if (ab >= 2 * cote || ab === cote) continue;
+    const juste = ab + 2 * cote;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : autreVfP(juste, [ab + cote, 2 * ab + cote, juste + 1]);
+    return vfPe(
+      `Vrai ou faux : le périmètre de ${nom} vaut ${dit} cm.`,
+      vrai,
+      `Le codage dit que ${nom[1]}${nom[2]} = ${nom[2]}${nom[0]} = ${cote} cm. Le tour : ${ab} + ${cote} + ${cote} = ${juste} cm.`,
+      triCanvas(nom, ab, cote, cote, { AB: `${ab} cm`, BC: `${cote} cm` }, [["BC", "CA"]]),
+    );
+  }
+}
+function gabVfPe(id: string, microId: string, difficulty: number, hint: string, generate: () => Q): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "aire_perimetre", microId, difficulty, theme: "neutral", hint, tags: ["aire_perimetre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+const VF_PERIMETRES: TutorBankItemV4[] = [
+  gabVfPe("4e_aire_perimetre_comprendre_tpl_vf_carreaux", "aire_perimetre_comprendre", 1, "Le tour, pas les carreaux.", genVfPerimCarreaux),
+  gabVfPe("4e_aire_perimetre_rectangle_tpl_vf_tour", "aire_perimetre_rectangle", 1, "Deux longueurs + deux largeurs.", genVfPerimRect),
+  gabVfPe("4e_aire_perimetre_carre_tpl_vf_tour", "aire_perimetre_carre", 1, "4 côtés égaux.", genVfPerimCarre),
+  gabVfPe("4e_aire_perimetre_triangle_tpl_vf_isocele", "aire_perimetre_triangle", 2, "Le côté codé compte aussi.", genVfPerimIsocele),
+];
+
+export const perimetresBank: TutorBankItemV4[] = [
+  ...VF_PERIMETRES,
+  ...ITEMS.map((it) =>
+    it.kind === "template" ? { ...it, generate: () => avecPave(avecUnite(it.generate()), it.difficulty) } : it
+  ),
+];

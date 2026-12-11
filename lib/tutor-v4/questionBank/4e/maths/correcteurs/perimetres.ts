@@ -752,7 +752,60 @@ function corrigerEgal(q: Q): string[] {
   return [...p, ...verifierMesure(q, res, u), ...ditUnite(t, u)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure du canvas
+// (carreaux, côtés écrits, codages) et on recalcule le périmètre nous-mêmes.
+function corrVfPerimetre(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const val = (s: unknown) => (/^\d+ cm$/.test(String(s ?? "")) ? Number(String(s).replace(" cm", "")) : NaN);
+  const t = q.text;
+  let m: RegExpMatchArray | null;
+  let juste: number;
+  let dit: number;
+  if ((m = t.match(/^Vrai ou faux : le périmètre vaut (\d+) côtés de carreau\.$/))) {
+    if (cv?.kind !== "figure_libre" || !cv.grid?.filledCells) return [...p, "il faut le quadrillage"];
+    const pleines = new Set(cv.grid.filledCells.map((c: number[]) => c.join(",")));
+    juste = 0;
+    for (const c of cv.grid.filledCells as number[][])
+      for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!pleines.has(`${c[0] + dr},${c[1] + dc}`)) juste++;
+    dit = Number(m[1]);
+  } else if ((m = t.match(/^Vrai ou faux : le périmètre de ([A-Z]{3,4}) vaut (\d+) cm\.$/))) {
+    dit = Number(m[2]);
+    const nom = Object.values(cv?.labels ?? {}).join("");
+    if (nom !== m[1]) return [...p, `nom ${m[1]} ≠ ${nom}`];
+    const sl = cv.sideLabels ?? {};
+    const eg: [string, string][] = cv.marks?.equalSides ?? [];
+    const cotes = cv.kind === "quadrilatere" ? ["AB", "BC", "CD", "DA"] : cv.kind === "triangle" ? ["AB", "BC", "CA"] : [];
+    if (!cotes.length) return [...p, "figure inattendue"];
+    if (cv.kind === "quadrilatere" && cv.marks?.rightAnglesAt?.length !== 4) return [...p, "pas d'angles droits codés"];
+    // chaque côté : écrit, ou codé égal à un côté écrit, ou opposé dans un rectangle
+    const L: Record<string, number> = {};
+    for (const c of cotes) if (!Number.isNaN(val(sl[c]))) L[c] = val(sl[c]);
+    for (let k = 0; k < 4; k++) {
+      for (const [x, y] of eg) {
+        if (L[x] != null && L[y] == null) L[y] = L[x];
+        if (L[y] != null && L[x] == null) L[x] = L[y];
+      }
+      if (cv.kind === "quadrilatere") for (const [x, y] of [["AB", "CD"], ["BC", "DA"]]) {
+        if (L[x] != null && L[y] == null) L[y] = L[x];
+        if (L[y] != null && L[x] == null) L[x] = L[y];
+      }
+    }
+    if (cotes.some((c) => L[c] == null)) return [...p, "un côté reste inconnu"];
+    juste = cotes.reduce((s, c) => s + L[c], 0);
+  } else return [...p, `phrase non lue : ${t}`];
+  const vrai = dit === juste;
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${juste})`);
+  return p;
+}
+
 const CORRIGER: CorrecteursMaths = {
+  "4e_aire_perimetre_comprendre_tpl_vf_carreaux": corrVfPerimetre,
+  "4e_aire_perimetre_rectangle_tpl_vf_tour": corrVfPerimetre,
+  "4e_aire_perimetre_carre_tpl_vf_tour": corrVfPerimetre,
+  "4e_aire_perimetre_triangle_tpl_vf_isocele": corrVfPerimetre,
   aire_perimetre_probleme_tpl_1: corrigerTours,
   aire_perimetre_probleme_tpl_2: corrigerProbTriangle,
   "4e_aire_perimetre_probleme_x1": corrigerPortail,
