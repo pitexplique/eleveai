@@ -271,7 +271,8 @@ export default function TutorSimpleView({
   }, []);
   const planche =
     plancheUrl === "1" ||
-    (plancheUrl !== "0" && (classe === "6e" || classe === "5e"));
+    (plancheUrl !== "0" && (classe === "6e" || classe === "5e" || classe === "cm2"));
+  // ⭐ 11/12/2026 — le CM2 aussi (Frédéric : « allume la planche pour le CM2 »).
 
   /* La zone de réponse (QCM, pavés, saisie), commune à la page habituelle
      et à la scène planche (ScenePlanche.tsx, 10/12/2026). */
