@@ -4,6 +4,7 @@
 
 import type { TableauDonneesCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, de, entre, expl, fabrique, fr, mil, nL, phrase, qcm, un } from "../../lycee-commun";
+import * as V from "./vf-dessin";
 
 const tpl = fabrique("seconde", "croisement_variables_2de", "2de_");
 
@@ -58,7 +59,70 @@ const DEF_MARG = "une fréquence marginale compare le total d'une ligne ou d'une
 const DEF_COND = "la fréquence conditionnelle de $B$ parmi $A$ est l'effectif de « $A$ et $B$ » divisé par l'effectif de $A$.";
 const pct = (v: number) => [`${fr(v * 100)} %`, `${fr(v * 100)}%`];
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * dans le tableau croisé. Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-croisement-variables.ts.
+ * ===================================================================== */
+const gabVfCv = V.gabaritVf("seconde", "croisement_variables_2de");
+/** Un pourcentage « propre » (au plus une décimale), sinon null. */
+const pctPropre = (n: number, d: number) => {
+  const p = (n / d) * 100;
+  return Math.abs(p * 10 - Math.round(p * 10)) < 1e-9 ? Math.round(p * 10) / 10 : null;
+};
+/** Une phrase courte (au plus 14 mots hors formules) : on retire tant qu'elle est trop longue. */
+const motsVf = (s: string) => s.replace(/\$[^$]*\$/g, "F").split(/\s+/).filter((w) => /\w/.test(w)).length;
+/** ★1 : la case « ? » vaut n ? Pièges : la case voisine, la case du dessous, le total de la ligne. */
+function genVfCvCase() {
+  const t = tableau();
+  const r = entre(0, 1);
+  const c = entre(0, 1);
+  const juste = t.m[r][c];
+  const faux = [t.m[r][1 - c], t.m[1 - r][c], t.ligne[r]].filter((n) => n !== juste);
+  const vrai = V.pile();
+  const n = vrai ? juste : un(faux);
+  return V.vf(`Vrai ou faux : la case « ? » vaut $${n}$.`, vrai, `Dans la ligne « ${cap(t.x.l[r])} », total $${t.ligne[r]}$ : la case « ? » vaut $${t.ligne[r]} - ${t.m[r][1 - c]} = ${juste}$.`, fig(t, [r, c]));
+}
+/** ★1 : p % des individus sont X ? Fréquence marginale. Pièges : l'autre total, une seule case, le complément. */
+function genVfCvMarginale() {
+  for (;;) {
+    const t = tableau();
+    const ligne = V.pile();
+    const i = entre(0, 1);
+    const eff = ligne ? t.ligne[i] : t.col[i];
+    const nom = ligne ? t.x.l[i] : t.x.c[i];
+    const juste = pctPropre(eff, t.N)!;
+    const faux = [pctPropre(ligne ? t.col[i] : t.ligne[i], t.N), pctPropre(ligne ? t.m[i][0] : t.m[0][i], t.N), 100 - juste].filter((p): p is number => p !== null && p !== juste);
+    const vrai = V.pile() || !faux.length;
+    const p = vrai ? juste : un(faux);
+    const text = `Vrai ou faux : $${nL(p)}$ % des ${t.x.pop} sont ${nom}.`;
+    if (motsVf(text) > 14) continue;
+    return V.vf(text, vrai, `Fréquence marginale : $\\dfrac{${eff}}{${t.N}} = ${nL(juste / 100)}$, soit $${nL(juste)}$ % (total de la ${ligne ? "ligne" : "colonne"} sur l'effectif total).`, fig(t));
+  }
+}
+/** ★2 : p % des individus A sont B ? Fréquence conditionnelle. Pièges : sur l'effectif total, sur le total de la colonne. */
+function genVfCvConditionnelle() {
+  for (;;) {
+    const t = tableau();
+    const i = entre(0, 1);
+    const j = entre(0, 1);
+    const juste = pctPropre(t.m[i][j], t.ligne[i])!;
+    const faux = [pctPropre(t.m[i][j], t.N), pctPropre(t.m[i][j], t.col[j]), 100 - juste].filter((p): p is number => p !== null && p !== juste);
+    const vrai = V.pile() || !faux.length;
+    const p = vrai ? juste : un(faux);
+    const text = `Vrai ou faux : $${nL(p)}$ % des ${t.x.pop} ${t.x.l[i]} sont ${t.x.c[j]}.`;
+    if (motsVf(text) > 14) continue;
+    return V.vf(text, vrai, `Parmi les ${t.x.pop} ${t.x.l[i]} (total $${t.ligne[i]}$), $${t.m[i][j]}$ sont ${t.x.c[j]} : $\\dfrac{${t.m[i][j]}}{${t.ligne[i]}} = ${nL(juste / 100)}$, soit $${nL(juste)}$ %.`, fig(t));
+  }
+}
+
 export const croisementVariablesBank: TutorBankItemV4[] = [
+  gabVfCv("2de_croise_tpl_vf_case", "croise_completer_tableau", 1, "Dans une ligne : case + case = total.", genVfCvCase),
+  gabVfCv("2de_croise_tpl_vf_marginale", "croise_frequence_marginale", 1, "Fréquence marginale = total de la ligne (ou colonne) ÷ effectif total.", genVfCvMarginale),
+  gabVfCv("2de_croise_tpl_vf_conditionnelle", "croise_frequence_conditionnelle", 2, "« Parmi les A » : on divise par le total de la ligne A, pas par l'effectif total.", genVfCvConditionnelle),
   /* ===== croise_completer_tableau ===== */
   tpl("croise_completer_tableau", 1, 1, "Dans une ligne, cellule + cellule = total.", () => {
     const t = tableau();
