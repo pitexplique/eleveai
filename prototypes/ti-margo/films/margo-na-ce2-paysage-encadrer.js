@@ -133,12 +133,14 @@ FILMS['encadrer']=function(outils){
   const ra=dit('04b-reponse'); ra(`Réponse A${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse B${NBSP}!`);
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   ra.saute(5); rb.jusque('Le');
+  /* deux morceaux sur UNE ligne de la carte (pas de nombre seul sur sa ligne) */
+  const lie05=(a,b)=>[a[0],b[1],a[2]+' '+b[2],a[3].concat(b[3])];
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[N('6 000')+' et '+N('7 000'),tqa('A'),tqa('mille',3)],[N('6 700')+' et '+N('6 800'),tqa('B'),tqa('cents',2)],[N('7 000')+' et '+N('8 000'),tqa('C'),tqa('mille',7)]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
-      reponse:[ra(`c'est plus que`),phraseE(N('6 000,'),[mr1('six',2)]),ra.saute(2)&&ra('et moins que'),phraseE(N('7 000.'),[mr1('sept',2)]),ra.saute(2)&&ra('Le choix B,'),ra('ce sont des centaines${NBSP}!'.replace('${NBSP}',NBSP))],suite:[] },
+      reponse:[lie05(ra(`c'est plus que`),phraseE(N('6 000,'),[mr1('six',2)])),lie05(ra.saute(2)&&ra('et moins que'),phraseE(N('7 000.'),[mr1('sept',2)])),ra.saute(2)&&ra('Le choix B,'),ra('ce sont des centaines${NBSP}!'.replace('${NBSP}',NBSP))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[N('1 000')+' et '+N('2 000'),tqb('A'),tqb('mille',3)],[N('1 300')+' et '+N('1 400'),tqb('B'),tqb('cents',2)],[N('1 380')+' et '+N('1 390'),tqb('C'),tqb('quatre-vingt-dix')]],
