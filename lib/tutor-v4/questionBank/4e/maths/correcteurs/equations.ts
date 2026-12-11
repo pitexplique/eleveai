@@ -1,6 +1,8 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
+import { equiv, lireBarreLitterale } from "./expressions-litterales";
 
 // LES CORRECTEURS DE equations.bank.ts (notion equation_resolution, 08/10/2026).
 //
@@ -430,7 +432,36 @@ function corrigerProbleme(q: Q): string[] {
 }
 
 const RESOUDRE = corrigerResoudre;
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la barre (morceaux
+// lettre, morceau nombre, total) et la phrase, on résout, et on décide.
+function corrVfEquation(q: Q): string[] {
+  const cv = q.canvas as any;
+  const b = lireBarreLitterale(cv);
+  const N = Number(cv?.total);
+  if (!b || !Number.isFinite(N)) return ["il faut la barre avec son total"];
+  const p = choixVraiFaux(q);
+  const sol = (N - b.c) / b.k;
+  if (!Number.isInteger(sol) || sol <= 0) p.push(`solution non entière : ${sol}`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/la barre donne (.+) = (\d+)\./))) {
+    vrai = equiv(m[1], `${b.k}${b.l} + ${b.c}`) && Number(m[2]) === N;
+    if (!vrai && equiv(`${m[1]} - ${m[2]}`, `${b.k}${b.l} + ${b.c} - ${N}`)) p.push(`« ${m[1]} = ${m[2]} » est équivalente : phrase ambiguë`);
+  } else if ((m = t.match(/: ([a-z]) = (\d+) est solution\./))) {
+    if (m[1] !== b.l) p.push(`la phrase parle de ${m[1]}, la barre de ${b.l}`);
+    vrai = b.k * Number(m[2]) + b.c === N;
+  } else if ((m = t.match(/d’après la barre, (\d+)([a-z]) = (\d+)\./))) {
+    if (Number(m[1]) !== b.k || m[2] !== b.l) p.push(`la phrase parle de ${m[1]}${m[2]}`);
+    vrai = Number(m[3]) === N - b.c;
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  equation_traduire_tpl_vf_barre: corrVfEquation,
+  equation_verifier_tpl_vf_barre: corrVfEquation,
+  equation_resoudre_simple_tpl_vf_barre: corrVfEquation,
   equation_reconnaitre_tpl_1: corrigerReconnaitre,
   equation_reconnaitre_tpl_2: corrigerReconnaitre,
   equation_reconnaitre_tpl_3: corrigerReconnaitre,

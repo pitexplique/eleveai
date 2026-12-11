@@ -1697,7 +1697,73 @@ function genDeuxMembres(): Q {
 // LA BANQUE
 // =========================================================
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». La barre « x, x, x,
+// 2 » mesure 14 en tout : c'est l'équation 3x + 2 = 14, qu'on lit et qu'on
+// résout sur le dessin (on enlève le 2, on partage le reste en 3). Pièges :
+// 3x = 16 (le 2 ajouté au lieu d'être enlevé), x = 12 (on oublie de partager),
+// 5x = 14.
+// Correcteur : correcteurs/equations.ts (corrVfEquation).
+// =====================================================================
+function vfEq(text: string, vrai: boolean, L: string, k: number, c: number, N: number): TutorGeneratedQuestionV4 {
+  const s = (N - c) / k;
+  return {
+    text,
+    format: "qcm",
+    choices: melanger([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation:
+      `Définition : la barre traduit l’équation ${k}${L} + ${c} = ${N}.\n\n` +
+      `Méthode : on enlève le morceau ${c} des deux côtés, puis on partage ce qui reste en ${k} morceaux égaux.\n\n` +
+      `Calcul : ${k}${L} = ${N} − ${c} = ${N - c}, puis ${L} = ${N - c} ÷ ${k} = ${s}. Vérification : ${k} × ${s} + ${c} = ${N}.\n\n` +
+      `Conclusion : c’est ${vrai ? "vrai" : "faux"}.`,
+    canvas: {
+      kind: "schema_barre",
+      total: String(N),
+      parts: [...Array.from({ length: k }, () => ({ label: "", value: L })), { label: "", value: String(c) }],
+      display: { showTotal: true, showValues: true },
+      size: { width: 340, height: 170 },
+    } as any,
+  };
+}
+function tirerEq() {
+  const L = randomChoice(["x", "x", "y", "n", "a"]);
+  const k = randomInt(2, 4), sol = randomInt(2, 9), c = randomInt(1, 9);
+  return { L, k, sol, c, N: k * sol + c };
+}
+/** ★1 : « la barre donne 3x + 2 = 14 » ? Pièges : 5x = 14, x + 2 = 14, 3x = 14 + 2. */
+function genVfEqTraduire(): TutorGeneratedQuestionV4 {
+  const { L, k, c, N } = tirerEq();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${k}${L} + ${c} = ${N}` : randomChoice([`${k + c}${L} = ${N}`, `${L} + ${c} = ${N}`, `${k}${L} = ${N + c}`]);
+  return vfEq(`Vrai ou faux : la barre donne ${dit}.`, vrai, L, k, c, N);
+}
+/** ★1 : « x = 4 est solution » ? Pièges : on oublie de partager (12), on ajoute au lieu d'enlever, ± 1. */
+function genVfEqSolution(): TutorGeneratedQuestionV4 {
+  const { L, k, sol, c, N } = tirerEq();
+  const vrai = Math.random() < 0.5;
+  const fausses = [N - c, (N + c) / k, sol + 1, sol - 1].filter((x) => Number.isInteger(x) && x !== sol && x > 0);
+  const dit = vrai ? sol : randomChoice(fausses);
+  return vfEq(`Vrai ou faux : ${L} = ${dit} est solution.`, vrai, L, k, c, N);
+}
+/** ★2 : la première étape : « 3x = 12 » ? Pièges : 3x = 16 (le 2 ajouté), 3x = 14 (le 2 oublié). */
+function genVfEqEtape(): TutorGeneratedQuestionV4 {
+  const { L, k, c, N } = tirerEq();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? N - c : randomChoice([N + c, N + c, N]);
+  return vfEq(`Vrai ou faux : d’après la barre, ${k}${L} = ${dit}.`, vrai, L, k, c, N);
+}
+function gabVfEq(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "equation_resolution", microId, difficulty, theme: "neutral", hint, tags: ["equation_resolution", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const equationsBank: TutorBankItemV4[] = [
+  gabVfEq("equation_traduire_tpl_vf_barre", "equation_traduire", 1, "Les morceaux lettre, le morceau nombre, et le total au-dessus.", genVfEqTraduire),
+  gabVfEq("equation_verifier_tpl_vf_barre", "equation_verifier", 1, "Remplace la lettre par le nombre : retrouves-tu le total ?", genVfEqSolution),
+  gabVfEq("equation_resoudre_simple_tpl_vf_barre", "equation_resoudre_simple", 2, "Enlève le morceau nombre du total : il reste les morceaux lettre.", genVfEqEtape),
   // =========================
   // EQUATION_RECONNAITRE
   // =========================
