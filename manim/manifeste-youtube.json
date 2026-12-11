@@ -163084,6 +163084,1094 @@
         "nature-ecologie",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-md-ce2-diviser-multiplier",
+      "pas_avant": "2028-06-14",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_lien_multiplication",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-paysage-miniature.png",
+      "titre": "Les savons du savonnier : diviser avec la table — Ti Margo — épisode 22 · Maths CE2",
+      "accroche": "Hugo est savonnier : il fabrique des savons et les range par boîtes de 6. Il a 54 savons.\n\nDans cette vidéo :\n• pour diviser, je cherche dans la table : 6 fois combien font 54 ?\n• et une multiplication donne 2 divisions\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_lien_multiplication&display=simple\n\n🦎 Épisode 22 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les savons du savonnier"
+        ],
+        [
+          "00:10",
+          "Je cherche dans la table"
+        ],
+        [
+          "00:28",
+          "Une multiplication, deux divisions"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "division",
+        "table de multiplication",
+        "savonnier",
+        "savons",
+        "fleurs",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Hugo sait que 7 × 8 font 56. Combien font 56 ÷ 8 ?",
+          "choix": [
+            "48",
+            "7",
+            "64"
+          ],
+          "reponse": 1,
+          "explication": "7 × 8, 56 : donc 56 ÷ 8, 7. La multiplication donne la réponse toute faite !"
+        },
+        {
+          "t": "01:16",
+          "question": "35 savons, en boîtes de 5. Quelle égalité aide à trouver le nombre de boîtes ?",
+          "choix": [
+            "5 × 7 = 35",
+            "35 × 5",
+            "5 + 30 = 35"
+          ],
+          "reponse": 0,
+          "explication": "5 × 7, 35 : donc 35 ÷ 5, 7 boîtes."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-diviser-multiplier-short",
+      "pas_avant": "2028-06-14",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_lien_multiplication",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-diviser-multiplier",
+      "fichier": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-short.mp4",
+      "miniature": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-short-miniature.png",
+      "titre": "Les pétales des fleurs : diviser avec la table — CE2 #Shorts",
+      "accroche": "Dans le pré, les fleurs ont 5 pétales chacune. J'ai compté 40 pétales.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 63 ÷ 9 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_lien_multiplication&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #ce2",
+      "tags": [
+        "division",
+        "table de multiplication",
+        "savonnier",
+        "savons",
+        "fleurs",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Dans le pré, les fleurs ont 5 pétales chacune. J'ai compté 40 pétales. Combien y a-t-il de fleurs ?",
+          "choix": [
+            "35",
+            "45",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "5 × 8, 40 : donc 40 ÷ 5, 8 fleurs."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-reste",
+      "pas_avant": "2028-06-15",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_reste",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-paysage-miniature.png",
+      "titre": "Les œufs de l'aviculteur : le reste d'une division — Ti Margo — épisode 23 · Maths CE2",
+      "accroche": "Karim est aviculteur : il élève des poules, et range leurs œufs dans des boîtes de 6. Ce matin, 26 œufs.\n\nDans cette vidéo :\n• le reste, c'est ce qui ne suffit pas pour un paquet de plus\n• il est toujours plus petit que le paquet\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_reste&display=simple\n\n🦎 Épisode 23 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les œufs de l'aviculteur"
+        ],
+        [
+          "00:11",
+          "Je remplis les boîtes"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reste",
+        "division avec reste",
+        "aviculteur",
+        "œufs",
+        "écureuils",
+        "noisettes",
+        "division",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "38 œufs, dans des boîtes de 6.",
+          "choix": [
+            "5 boîtes, reste 8",
+            "7 boîtes, reste 0",
+            "6 boîtes, reste 2"
+          ],
+          "reponse": 2,
+          "explication": "6 × 6, 36 ; il reste 2 œufs. Avec un reste de 8, je pouvais encore remplir une boîte !"
+        },
+        {
+          "t": "01:20",
+          "question": "Karim partage 19 œufs entre 4 voisins : 4 œufs chacun, et il en reste 3. Le partage est-il fini ?",
+          "choix": [
+            "oui : 3 est plus petit que 4",
+            "non : il redonne un œuf à chacun",
+            "non : il en manque 3"
+          ],
+          "reponse": 0,
+          "explication": "4 × 4, 16 ; il reste 3 œufs. Pour redonner un œuf à chacun, il en faudrait 4 : le partage est fini."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-reste-short",
+      "pas_avant": "2028-06-15",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_reste",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-reste",
+      "fichier": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-short.mp4",
+      "miniature": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-short-miniature.png",
+      "titre": "Les noisettes des écureuils : le reste d'une division — CE2 #Shorts",
+      "accroche": "J'ai trouvé 26 noisettes. Je les partage entre 3 écureuils, autant à chacun.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 17 noisettes pour 5 écureuils, combien chacun, et combien de reste ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_reste&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #ce2",
+      "tags": [
+        "reste",
+        "division avec reste",
+        "aviculteur",
+        "œufs",
+        "écureuils",
+        "noisettes",
+        "division",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai trouvé 26 noisettes. Je les partage entre 3 écureuils, autant à chacun. Combien chacun ?",
+          "choix": [
+            "9 chacun",
+            "8 chacun, reste 2",
+            "7 chacun, reste 5"
+          ],
+          "reponse": 1,
+          "explication": "3 × 8, 24 : 8 chacun, et il reste 2 noisettes. 9 chacun, il en faudrait 27 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-division-probleme",
+      "pas_avant": "2028-06-16",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_probleme",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-paysage-miniature.png",
+      "titre": "Les fraises de la cueilleuse : la division dans un problème — Ti Margo — épisode 24 · Maths CE2",
+      "accroche": "Julie est cueilleuse de fraises. Elle a cueilli 48 fraises, et elle remplit des barquettes de 6.\n\nDans cette vidéo :\n• des parts égales, ou des paquets égaux : c'est une division\n• je cherche combien de fois le paquet tient dans le total, et je vérifie avec une multiplication\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_probleme&display=simple\n\n🦎 Épisode 24 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fraises de la cueilleuse"
+        ],
+        [
+          "00:10",
+          "Ce que je cherche"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "division",
+        "problème",
+        "cueilleuse de fraises",
+        "barquettes",
+        "canoës",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "63 fraises, dans des barquettes de 9. Combien de barquettes ?",
+          "choix": [
+            "54",
+            "7",
+            "72"
+          ],
+          "reponse": 1,
+          "explication": "9 × 7, 63 : 7 barquettes."
+        },
+        {
+          "t": "01:07",
+          "question": "Julie met 32 fraises dans des sachets de 4. Quel calcul donne le nombre de sachets ?",
+          "choix": [
+            "32 × 4",
+            "32 − 4",
+            "32 ÷ 4"
+          ],
+          "reponse": 2,
+          "explication": "32 ÷ 4, 8 sachets. Car 4 × 8, 32."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-division-probleme-short",
+      "pas_avant": "2028-06-16",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-division-probleme",
+      "fichier": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-short-miniature.png",
+      "titre": "Les canoës : la division dans un problème — CE2 #Shorts",
+      "accroche": "Sortie canoë : nous sommes 27 enfants, et on monte à 3 par canoë.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 36 enfants, 4 par canoë : combien de canoës ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #ce2",
+      "tags": [
+        "division",
+        "problème",
+        "cueilleuse de fraises",
+        "barquettes",
+        "canoës",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Sortie canoë : nous sommes 27 enfants, et on monte à 3 par canoë. Combien de canoës faut-il ?",
+          "choix": [
+            "9",
+            "30",
+            "24"
+          ],
+          "reponse": 0,
+          "explication": "3 × 9, 27 : 27 ÷ 3, 9 canoës."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-division-defi",
+      "pas_avant": "2028-06-17",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-paysage-miniature.png",
+      "titre": "Le bac du batelier : le défi de la division — Ti Margo — épisode 25 · Maths CE2",
+      "accroche": "Paul est batelier : sur son bac, il fait traverser la rivière. Le bac a 8 places, et 30 personnes attendent.\n\nDans cette vidéo :\n• je relis la question\n• si personne ne doit rester, le reste demande un voyage de plus\n• si on veut des paquets complets, le reste ne compte pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_defi&display=simple\n\n🦎 Épisode 25 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le bac du batelier"
+        ],
+        [
+          "00:11",
+          "Les voyages pleins"
+        ],
+        [
+          "00:29",
+          "Avec un bac plus grand"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "division",
+        "reste",
+        "batelier",
+        "bac",
+        "télésiège",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "22 cyclistes et leurs vélos, 5 par voyage. Combien de voyages ?",
+          "choix": [
+            "5",
+            "4",
+            "17"
+          ],
+          "reponse": 0,
+          "explication": "4 × 5, 20 : il reste 2 cyclistes, il faut un voyage de plus. 5 voyages. 4, c'était oublier le reste !"
+        },
+        {
+          "t": "01:18",
+          "question": "Paul range 47 tickets en carnets de 10. Combien de carnets complets ?",
+          "choix": [
+            "5",
+            "4",
+            "7"
+          ],
+          "reponse": 1,
+          "explication": "4 × 10, 40 : 4 carnets complets. Les 7 tickets qui restent ne font pas un carnet. Cette fois, le reste ne compte pas !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-division-defi-short",
+      "pas_avant": "2028-06-17",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_defi",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-division-defi",
+      "fichier": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-short-miniature.png",
+      "titre": "Le télésiège : le défi de la division — CE2 #Shorts",
+      "accroche": "Au ski, le télésiège a 4 places. Nous sommes 30 skieurs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 45 skieurs, 6 places par siège : combien de sièges ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #ce2",
+      "tags": [
+        "défi",
+        "division",
+        "reste",
+        "batelier",
+        "bac",
+        "télésiège",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au ski, le télésiège a 4 places. Nous sommes 30 skieurs. Combien de sièges faut-il pour monter tout le monde ?",
+          "choix": [
+            "7",
+            "26",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "4 × 7, 28 : il reste 2 skieurs, il faut un siège de plus. 8 sièges !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-doubles-moities",
+      "pas_avant": "2028-06-18",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_doubles_moities",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-paysage-miniature.png",
+      "titre": "Les planches du scieur : doubles et moitiés — Ti Margo — épisode 26 · Maths CE2",
+      "accroche": "Louis est scieur : il découpe les troncs en planches. Cette planche mesure 140 cm, et il la coupe en deux parts égales.\n\nDans cette vidéo :\n• pour un double ou une moitié, je coupe le nombre en morceaux faciles\n• et le double et la moitié se défont\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_doubles_moities&display=simple\n\n🦎 Épisode 26 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les planches du scieur"
+        ],
+        [
+          "00:12",
+          "La moitié en morceaux faciles"
+        ],
+        [
+          "00:25",
+          "Le double, morceau par morceau"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "doubles",
+        "moitiés",
+        "calcul mental",
+        "scieur",
+        "planches",
+        "mi-temps",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Louis commande le double de 48 planches. Combien de planches ?",
+          "choix": [
+            "86",
+            "24",
+            "96"
+          ],
+          "reponse": 2,
+          "explication": "Double de 40, 80 ; double de 8, 16. 96. 24, c'était la moitié !"
+        },
+        {
+          "t": "01:20",
+          "question": "Une planche de 360 cm, coupée en deux parts égales. Combien mesure chaque part ?",
+          "choix": [
+            "180",
+            "720",
+            "150"
+          ],
+          "reponse": 0,
+          "explication": "La moitié de 300, 150 ; la moitié de 60, 30. 180 cm. 720, c'était le double !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-doubles-moities-short",
+      "pas_avant": "2028-06-18",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_doubles_moities",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-doubles-moities",
+      "fichier": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-short.mp4",
+      "miniature": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-short-miniature.png",
+      "titre": "Les deux mi-temps : doubles et moitiés — CE2 #Shorts",
+      "accroche": "Aujourd'hui, j'arbitre ! Un match de foot dure 90 minutes, en 2 mi-temps égales.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle est la moitié de 70 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_doubles_moities&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "doubles",
+        "moitiés",
+        "calcul mental",
+        "scieur",
+        "planches",
+        "mi-temps",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Aujourd'hui, j'arbitre ! Un match de foot dure 90 minutes, en 2 mi-temps égales. Combien de minutes dure une mi-temps ?",
+          "choix": [
+            "180",
+            "45",
+            "60"
+          ],
+          "reponse": 1,
+          "explication": "La moitié de 80, 40 ; la moitié de 10, 5. 45 minutes ! 180, c'était le double !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-4-8",
+      "pas_avant": "2028-06-19",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_multiplier_4_8",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-paysage-miniature.png",
+      "titre": "Les roues du charron : multiplier par 4 ou par 8 — Ti Margo — épisode 27 · Maths CE2",
+      "accroche": "Victor est charron : il fabrique des roues en bois pour les charrettes. Chaque charrette a 4 roues.\n\nDans cette vidéo :\n• pour multiplier par 4, je double 2 fois\n• pour multiplier par 8, je double 3 fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiplier_4_8&display=simple\n\n🦎 Épisode 27 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les roues du charron"
+        ],
+        [
+          "00:20",
+          "× 8 : je double 3 fois"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par 4",
+        "multiplier par 8",
+        "doubler",
+        "charron",
+        "roues",
+        "rollers",
+        "calcul mental",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "15 charrettes, 4 roues chacune. Combien de roues ?",
+          "choix": [
+            "45",
+            "60",
+            "19"
+          ],
+          "reponse": 1,
+          "explication": "Je double : 30. Je double encore : 60 roues. 19, c'était 15 + 4 !"
+        },
+        {
+          "t": "01:15",
+          "question": "11 roues, 8 rayons chacune. Combien de rayons ?",
+          "choix": [
+            "44",
+            "19",
+            "88"
+          ],
+          "reponse": 2,
+          "explication": "3 doubles : 22, 44, 88. 44, c'était un double oublié !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-4-8-short",
+      "pas_avant": "2028-06-19",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_multiplier_4_8",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-fois-4-8",
+      "fichier": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-short.mp4",
+      "miniature": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-short-miniature.png",
+      "titre": "Les rollers : multiplier par 4 ou par 8 — CE2 #Shorts",
+      "accroche": "Au club de roller, une paire de rollers a 8 roues.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 13 × 4 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiplier_4_8&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "multiplier par 4",
+        "multiplier par 8",
+        "doubler",
+        "charron",
+        "roues",
+        "rollers",
+        "calcul mental",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Au club de roller, une paire de rollers a 8 roues. 9 paires de rollers : combien de roues ?",
+          "choix": [
+            "72",
+            "17",
+            "36"
+          ],
+          "reponse": 0,
+          "explication": "Je double 3 fois : 18, 36, 72 roues ! 36, c'était un double oublié !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-multiples-25",
+      "pas_avant": "2028-06-20",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_multiples_25",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-paysage-miniature.png",
+      "titre": "Les moutons du tondeur : les multiples de 25 — Ti Margo — épisode 28 · Maths CE2",
+      "accroche": "Antoine est tondeur de moutons : il leur coupe la laine. Il tond 25 moutons par jour.\n\nDans cette vidéo :\n• je compte de 25 en 25 : 25, 50, 75, 100\n• 4 × 25, 100\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiples_25&display=simple\n\n🦎 Épisode 28 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les moutons du tondeur"
+        ],
+        [
+          "00:20",
+          "8 jours : 2 fois 4 jours"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiples de 25",
+        "calcul mental",
+        "tondeur de moutons",
+        "moutons",
+        "piscine",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Antoine tond 25 moutons par jour. En 12 jours, combien de moutons tondus ?",
+          "choix": [
+            "300",
+            "37",
+            "250"
+          ],
+          "reponse": 0,
+          "explication": "12 jours, c'est 3 × 4 jours : 100 + 100 + 100, 300."
+        },
+        {
+          "t": "01:08",
+          "question": "Antoine tond 25 moutons par jour. Il doit tondre 175 moutons. Combien de jours lui faut-il ?",
+          "choix": [
+            "6",
+            "8",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "100 moutons, 4 jours. 75 moutons, 3 jours. 4 + 3, 7 jours."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-multiples-25-short",
+      "pas_avant": "2028-06-20",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_multiples_25",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-multiples-25",
+      "fichier": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-short.mp4",
+      "miniature": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-short-miniature.png",
+      "titre": "Les longueurs de piscine : les multiples de 25 — CE2 #Shorts",
+      "accroche": "À la piscine, une longueur fait 25 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 10 longueurs, combien de mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiples_25&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "multiples de 25",
+        "calcul mental",
+        "tondeur de moutons",
+        "moutons",
+        "piscine",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "À la piscine, une longueur fait 25 m. Je nage 6 longueurs. Combien de mètres ?",
+          "choix": [
+            "125",
+            "150",
+            "31"
+          ],
+          "reponse": 1,
+          "explication": "4 longueurs, 100 m ; 2 de plus, 50. 150 m !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-decomposer-produit",
+      "pas_avant": "2028-06-21",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_distributivite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-paysage-miniature.png",
+      "titre": "La lavande de la cultivatrice : multiplier en décomposant — Ti Margo — épisode 29 · Maths CE2",
+      "accroche": "Camille cultive la lavande. Elle coupe des brins, et fait des bottes de 23 brins. 4 bottes : combien de brins ?\n\nDans cette vidéo :\n• je coupe le nombre en dizaines et unités\n• je multiplie chaque morceau\n• puis j'ajoute les deux\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_distributivite&display=simple\n\n🦎 Épisode 29 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La lavande de la cultivatrice"
+        ],
+        [
+          "00:12",
+          "Je coupe 23 en 20 + 3"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier en décomposant",
+        "calcul mental",
+        "cultivatrice de lavande",
+        "lavande",
+        "gradins",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "6 bottes de 16 brins. Combien de brins ?",
+          "choix": [
+            "66",
+            "96",
+            "22"
+          ],
+          "reponse": 1,
+          "explication": "10 × 6, 60. 6 × 6, 36. 96. 66 : on avait oublié de multiplier les 6 unités !"
+        },
+        {
+          "t": "01:10",
+          "question": "7 bottes de 11 brins. Combien de brins ?",
+          "choix": [
+            "77",
+            "18",
+            "70"
+          ],
+          "reponse": 0,
+          "explication": "11 fois, c'est 10 fois plus une fois : 70 + 7, 77."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-decomposer-produit-short",
+      "pas_avant": "2028-06-21",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_distributivite",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-decomposer-produit",
+      "fichier": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-short.mp4",
+      "miniature": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-short-miniature.png",
+      "titre": "Les gradins du gymnase : multiplier en décomposant — CE2 #Shorts",
+      "accroche": "Pour le match de volley, les gradins ont 3 rangées de 34 places.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 21 × 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_distributivite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "multiplier en décomposant",
+        "calcul mental",
+        "cultivatrice de lavande",
+        "lavande",
+        "gradins",
+        "multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour le match de volley, les gradins ont 3 rangées de 34 places. Combien de places en tout ?",
+          "choix": [
+            "94",
+            "37",
+            "102"
+          ],
+          "reponse": 2,
+          "explication": "30 × 3, 90. 4 × 3, 12. 102 places !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
     }
   ]
 }

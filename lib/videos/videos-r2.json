@@ -25899,5 +25899,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=addition_soustraction&microId=ce2_add_sous_defi&display=simple"
+ },
+ "margo-md-ce2-diviser-multiplier": {
+  "fichier": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-paysage-miniature.vignette.webp",
+  "titre": "Les savons du savonnier : diviser avec la table — Ti Margo — épisode 22 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_lien_multiplication&display=simple"
+ },
+ "margo-md-ce2-diviser-multiplier-short": {
+  "fichier": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-short.mp4",
+  "poster": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/22-ce2-diviser-multiplier/eleveai-maths-margo-md-ce2-diviser-multiplier-short-miniature.vignette.webp",
+  "titre": "Les pétales des fleurs : diviser avec la table — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_lien_multiplication&display=simple"
+ },
+ "margo-md-ce2-reste": {
+  "fichier": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-paysage-miniature.vignette.webp",
+  "titre": "Les œufs de l'aviculteur : le reste d'une division — Ti Margo — épisode 23 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_reste&display=simple"
+ },
+ "margo-md-ce2-reste-short": {
+  "fichier": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-short.mp4",
+  "poster": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/23-ce2-reste/eleveai-maths-margo-md-ce2-reste-short-miniature.vignette.webp",
+  "titre": "Les noisettes des écureuils : le reste d'une division — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_reste&display=simple"
+ },
+ "margo-md-ce2-division-probleme": {
+  "fichier": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-paysage-miniature.vignette.webp",
+  "titre": "Les fraises de la cueilleuse : la division dans un problème — Ti Margo — épisode 24 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_probleme&display=simple"
+ },
+ "margo-md-ce2-division-probleme-short": {
+  "fichier": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-short.mp4",
+  "poster": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/24-ce2-division-probleme/eleveai-maths-margo-md-ce2-division-probleme-short-miniature.vignette.webp",
+  "titre": "Les canoës : la division dans un problème — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_probleme&display=simple"
+ },
+ "margo-md-ce2-division-defi": {
+  "fichier": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-paysage-miniature.vignette.webp",
+  "titre": "Le bac du batelier : le défi de la division — Ti Margo — épisode 25 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_defi&display=simple"
+ },
+ "margo-md-ce2-division-defi-short": {
+  "fichier": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/25-ce2-division-defi/eleveai-maths-margo-md-ce2-division-defi-short-miniature.vignette.webp",
+  "titre": "Le télésiège : le défi de la division — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_defi&display=simple"
+ },
+ "margo-md-ce2-doubles-moities": {
+  "fichier": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-paysage-miniature.vignette.webp",
+  "titre": "Les planches du scieur : doubles et moitiés — Ti Margo — épisode 26 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_doubles_moities&display=simple"
+ },
+ "margo-md-ce2-doubles-moities-short": {
+  "fichier": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-short.mp4",
+  "poster": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/26-ce2-doubles-moities/eleveai-maths-margo-md-ce2-doubles-moities-short-miniature.vignette.webp",
+  "titre": "Les deux mi-temps : doubles et moitiés — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_doubles_moities&display=simple"
+ },
+ "margo-md-ce2-fois-4-8": {
+  "fichier": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-paysage-miniature.vignette.webp",
+  "titre": "Les roues du charron : multiplier par 4 ou par 8 — Ti Margo — épisode 27 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiplier_4_8&display=simple"
+ },
+ "margo-md-ce2-fois-4-8-short": {
+  "fichier": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-short.mp4",
+  "poster": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/27-ce2-fois-4-8/eleveai-maths-margo-md-ce2-fois-4-8-short-miniature.vignette.webp",
+  "titre": "Les rollers : multiplier par 4 ou par 8 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiplier_4_8&display=simple"
+ },
+ "margo-md-ce2-multiples-25": {
+  "fichier": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-paysage-miniature.vignette.webp",
+  "titre": "Les moutons du tondeur : les multiples de 25 — Ti Margo — épisode 28 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiples_25&display=simple"
+ },
+ "margo-md-ce2-multiples-25-short": {
+  "fichier": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-short.mp4",
+  "poster": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/28-ce2-multiples-25/eleveai-maths-margo-md-ce2-multiples-25-short-miniature.vignette.webp",
+  "titre": "Les longueurs de piscine : les multiples de 25 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_multiples_25&display=simple"
+ },
+ "margo-md-ce2-decomposer-produit": {
+  "fichier": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-paysage-miniature.vignette.webp",
+  "titre": "La lavande de la cultivatrice : multiplier en décomposant — Ti Margo — épisode 29 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_distributivite&display=simple"
+ },
+ "margo-md-ce2-decomposer-produit-short": {
+  "fichier": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-short.mp4",
+  "poster": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/29-ce2-decomposer-produit/eleveai-maths-margo-md-ce2-decomposer-produit-short-miniature.vignette.webp",
+  "titre": "Les gradins du gymnase : multiplier en décomposant — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_distributivite&display=simple"
  }
 }

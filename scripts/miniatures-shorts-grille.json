@@ -7278,5 +7278,205 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-md-ce2-diviser-multiplier-short": {
+    "question": [
+      "40 pétales,",
+      "5 par fleur :"
+    ],
+    "accroche": "COMBIEN DE FLEURS ?",
+    "calcul": [
+      [
+        "35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "45 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-reste-short": {
+    "question": [
+      "26 noisettes,",
+      "3 écureuils :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "9 chacun ?",
+        "jaune",
+        85
+      ],
+      [
+        "8, reste 2 ?",
+        "jaune",
+        85
+      ],
+      [
+        "7, reste 5 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-division-probleme-short": {
+    "question": [
+      "27 enfants,",
+      "3 par canoë :"
+    ],
+    "accroche": "COMBIEN DE CANOËS ?",
+    "calcul": [
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "30 ?",
+        "jaune",
+        110
+      ],
+      [
+        "24 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-division-defi-short": {
+    "question": [
+      "30 skieurs,",
+      "4 places par siège :"
+    ],
+    "accroche": "COMBIEN DE SIÈGES ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "26 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-doubles-moities-short": {
+    "question": [
+      "Un match de foot :",
+      "90 minutes"
+    ],
+    "accroche": "ET UNE MI-TEMPS ?",
+    "calcul": [
+      [
+        "180 ?",
+        "jaune",
+        110
+      ],
+      [
+        "45 ?",
+        "jaune",
+        110
+      ],
+      [
+        "60 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-fois-4-8-short": {
+    "question": [
+      "9 paires de rollers,",
+      "8 roues par paire :"
+    ],
+    "accroche": "COMBIEN DE ROUES ?",
+    "calcul": [
+      [
+        "72 ?",
+        "jaune",
+        110
+      ],
+      [
+        "17 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-multiples-25-short": {
+    "question": [
+      "6 longueurs",
+      "de 25 m :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "125 ?",
+        "jaune",
+        110
+      ],
+      [
+        "150 ?",
+        "jaune",
+        110
+      ],
+      [
+        "31 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-decomposer-produit-short": {
+    "question": [
+      "3 rangées",
+      "de 34 places :"
+    ],
+    "accroche": "COMBIEN DE PLACES ?",
+    "calcul": [
+      [
+        "94 ?",
+        "jaune",
+        110
+      ],
+      [
+        "37 ?",
+        "jaune",
+        110
+      ],
+      [
+        "102 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
