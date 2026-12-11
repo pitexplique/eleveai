@@ -1,6 +1,6 @@
 // lib/tutor-v4/question-banks/maths/3e/triangles.bank.ts
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
 /* =========================
@@ -72,7 +72,115 @@ function triangleCanvas(params: {
   } as any;
 }
 
+/* =========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». Le triangle est dessiné À
+   L'ÉCHELLE de ses angles ; la phrase tient en 5 à 9 mots, sans situation ;
+   la mesure cherchée porte « ? » sur le dessin.
+   Correcteur : correcteurs/triangles.ts (corrVfTriangle, relit le canvas).
+========================================================================= */
+type Pt = { x: number; y: number };
+const NOMS_VF_TRI = ["ABC", "RST", "KLM", "EFG", "MNP", "DEF", "UVW", "PQR", "XYZ", "JKL"];
+const nomsVfTri = () => { const n = randomChoice(NOMS_VF_TRI); return { nom: n, A: n[0], B: n[1], C: n[2] }; };
+/** Le triangle d'angles α en A et β en B, base [AB] en bas, mis à l'échelle dans 280 × 230. */
+function pointsParAngles(alpha: number, beta: number): { A: Pt; B: Pt; C: Pt } {
+  const ra = (alpha * Math.PI) / 180, rb = (beta * Math.PI) / 180;
+  const xc = Math.sin(rb) * Math.cos(ra) / Math.sin(ra + rb);
+  const yc = Math.sin(ra) * Math.sin(rb) / Math.sin(ra + rb);
+  const minX = Math.min(0, xc), maxX = Math.max(1, xc);
+  const s = Math.min(196 / (maxX - minX), 146 / Math.max(yc, 1e-9));
+  const ox = (280 - (maxX - minX) * s) / 2 - minX * s, oy = 230 - (230 - yc * s) / 2;
+  const P = (x: number, y: number) => ({ x: Math.round((ox + x * s) * 10) / 10, y: Math.round((oy - y * s) * 10) / 10 });
+  return { A: P(0, 0), B: P(1, 0), C: P(xc, yc) };
+}
+function figVfTri(n: ReturnType<typeof nomsVfTri>, alpha: number, beta: number, extra: Record<string, unknown> = {}) {
+  return { kind: "triangle", points: pointsParAngles(alpha, beta), labels: { A: n.A, B: n.B, C: n.C }, display: { showPoints: true, showLabels: true, showSides: true, showAngles: true }, size: { width: 280, height: 230 }, ...extra } as any;
+}
+function vfTri(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as TutorGeneratedQuestionV4;
+}
+/** ★1 : le troisième angle. Pièges : 360° au lieu de 180°, la somme des deux angles, 180° moins un seul angle. */
+function genVfTriManquant(): TutorGeneratedQuestionV4 {
+  const n = nomsVfTri();
+  for (;;) {
+    const a = randomInt(4, 13) * 5, b = randomInt(4, 13) * 5, c = 180 - a - b;
+    if (c < 25 || c === a || c === b) continue;
+    const pieges = [360 - a - b, a + b, 180 - a, 180 - b].filter((x) => x > 0 && x < 180 && x !== c);
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? c : randomChoice(pieges);
+    return vfTri(
+      `Vrai ou faux : l’angle en ${n.C} mesure ${dit}°.`,
+      vrai,
+      `La somme des angles d’un triangle vaut 180° : 180 − ${a} − ${b} = ${c}. L’angle en ${n.C} mesure ${c}°.`,
+      figVfTri(n, a, b, { angleLabels: { A: `${a}°`, B: `${b}°`, C: "?" } }),
+    );
+  }
+}
+/** ★1 : la nature lue sur les codages. Pièges : isocèle pris pour équilatéral, codage d'angle droit oublié. */
+function genVfTriNature(): TutorGeneratedQuestionV4 {
+  const n = nomsVfTri();
+  const sorte = randomChoice(["isocele", "equilateral", "rectangle"] as const);
+  const fig =
+    sorte === "equilateral" ? figVfTri(n, 60, 60, { marks: { equalSides: [["AB", "BC"], ["BC", "CA"]] } })
+    : sorte === "isocele" ? (() => { const base = randomChoice([35, 40, 50, 55, 65, 70, 75]); return figVfTri(n, base, base, { marks: { equalSides: [["BC", "CA"]] } }); })()
+    : (() => { const a = randomChoice([30, 35, 40, 50, 55, 60]); return figVfTri(n, 90, a, { marks: { rightAngleAt: "A" } }); })();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? sorte : randomChoice((["isocele", "equilateral", "rectangle"] as const).filter((s) => s !== sorte && !(sorte === "equilateral" && s === "isocele")));
+  const mot = { isocele: "isocèle", equilateral: "équilatéral", rectangle: "rectangle" };
+  const lu = { isocele: "deux côtés de même longueur (mêmes petits traits)", equilateral: "trois côtés de même longueur", rectangle: `un angle droit en ${n.A} (petit carré)` };
+  return vfTri(
+    `Vrai ou faux : le triangle ${n.nom} est ${mot[dit]}.`,
+    vrai,
+    `Les codages montrent ${lu[sorte]} : le triangle ${n.nom} est ${mot[sorte]}.`,
+    fig,
+  );
+}
+/** ★2 : un angle à la base d'un triangle isocèle. Pièges : oublier de diviser par 2, 180° moins le sommet seul. */
+function genVfTriIsocele(): TutorGeneratedQuestionV4 {
+  const n = nomsVfTri();
+  for (;;) {
+    const sommet = randomInt(4, 28) * 5;
+    const base = (180 - sommet) / 2;
+    if (!Number.isInteger(base) || base === sommet) continue;
+    const pieges = [180 - sommet, sommet, 90 - sommet].filter((x) => x > 0 && x !== base);
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? base : randomChoice(pieges);
+    return vfTri(
+      `Vrai ou faux : l’angle en ${n.B} mesure ${dit}°.`,
+      vrai,
+      `Le triangle est isocèle en ${n.C} : ses deux angles à la base sont égaux. (180 − ${sommet}) ÷ 2 = ${180 - sommet} ÷ 2 = ${base}. L’angle en ${n.B} mesure ${base}°.`,
+      figVfTri(n, base, base, { marks: { equalSides: [["BC", "CA"]] }, angleLabels: { C: `${sommet}°`, B: "?" } }),
+    );
+  }
+}
+/** ★2 : l'inégalité triangulaire. Pièges : un troisième côté trop long ou trop court. */
+function genVfTriInegalite(): TutorGeneratedQuestionV4 {
+  const n = nomsVfTri();
+  for (;;) {
+    const ab = randomInt(3, 12), ac = randomInt(3, 12);
+    if (ab === ac) continue;
+    const mini = Math.abs(ab - ac), maxi = ab + ac;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? randomInt(mini + 1, maxi - 1) : randomChoice([maxi + randomInt(1, 4), ...(mini > 1 ? [randomInt(1, mini - 1)] : [])]);
+    // la figure : BC = le plus long des deux côtés donnés, pour ne rien trahir
+    const bc = Math.max(ab, ac);
+    const cosA = (ab * ab + ac * ac - bc * bc) / (2 * ab * ac), cosB = (ab * ab + bc * bc - ac * ac) / (2 * ab * bc);
+    const alpha = (Math.acos(cosA) * 180) / Math.PI, beta = (Math.acos(cosB) * 180) / Math.PI;
+    return vfTri(
+      `Vrai ou faux : ${n.B}${n.C} peut mesurer ${dit} cm.`,
+      vrai,
+      `Chaque côté doit être plus court que la somme des deux autres : ${n.B}${n.C} doit être entre ${Math.max(ab, ac)} − ${Math.min(ab, ac)} = ${mini} cm et ${ab} + ${ac} = ${maxi} cm (bornes exclues). ${dit} cm ${vrai ? "convient" : "ne convient pas"}.`,
+      figVfTri(n, alpha, beta, { sideLabels: { AB: `${ab} cm`, CA: `${ac} cm`, BC: "?" } }),
+    );
+  }
+}
+
 export const trianglesBank: TutorBankItemV4[] = [
+  { kind: "template", id: "3e_triangle_angle_tpl_vf_manquant", niveau: "3e", matiere: "maths", notionId: "triangle_figure", microId: "triangle_angle", difficulty: 1, theme: "neutral", hint: "La somme des angles d’un triangle vaut 180°.", tags: ["triangle_figure", "vrai_faux", "canvas", "template"], generate: genVfTriManquant },
+  { kind: "template", id: "3e_triangle_reconnaitre_tpl_vf_nature", niveau: "3e", matiere: "maths", notionId: "triangle_figure", microId: "triangle_reconnaitre", difficulty: 1, theme: "neutral", hint: "Lis les codages : petits traits et petit carré.", tags: ["triangle_figure", "vrai_faux", "canvas", "template"], generate: genVfTriNature },
+  { kind: "template", id: "3e_triangle_angle_tpl_vf_isocele", niveau: "3e", matiere: "maths", notionId: "triangle_figure", microId: "triangle_angle", difficulty: 2, theme: "neutral", hint: "Dans un triangle isocèle, les deux angles à la base sont égaux.", tags: ["triangle_figure", "vrai_faux", "canvas", "template"], generate: genVfTriIsocele },
+  { kind: "template", id: "3e_triangle_inegalite_tpl_vf_troisieme", niveau: "3e", matiere: "maths", notionId: "triangle_figure", microId: "triangle_inegalite", difficulty: 2, theme: "neutral", hint: "Le troisième côté est entre la différence et la somme des deux autres.", tags: ["triangle_figure", "vrai_faux", "canvas", "template"], generate: genVfTriInegalite },
   /* =========================
      TRIANGLE_RECONNAITRE
   ========================= */
