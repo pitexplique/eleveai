@@ -7,6 +7,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl as explBrut, fabrique, fr, qcm, un } from "../../lycee-commun";
+import { BLEU, ROUGE, ent as entVf, gabaritVf, ligneBrisee, nbL, pile, repere, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "projection_droite", "2de_");
 const M = "projection_parallele";
@@ -151,7 +152,96 @@ const CONSERVE = [
 const OUI = "Oui, toujours";
 const NON = "Non, pas en général";
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Sur un repère quadrillé : (d) en bleu,
+// la direction (δ) en rouge ; on suit la parallèle à (δ) case par case.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-projection-droite.ts.
+// =====================================================================
+const gabVfProj = gabaritVf("seconde", "projection_droite");
+type PVf = { x: number; y: number };
+const TITRE_PROJ = "(d) en bleu, direction (δ) en rouge";
+const C_D = -4;
+/** La direction (δ) : un pas de p en abscisse pour q en ordonnée (q = 1 ou 2). */
+const DIRS_VF: [number, number][] = [[1, 1], [-1, 1], [2, 1], [-2, 1], [1, 2], [-1, 2], [3, 2], [-3, 2]];
+/** L'image de P : on descend le long de (δ) jusqu'à la droite y = −4. */
+const imageVf = (P: PVf, p: number, q: number): PVf => ({ x: P.x - ((P.y - C_D) * p) / q, y: C_D });
+/** Le dessin : (d) horizontale en bas, (δ) en haut à droite, les points nommés. */
+function dessinProj(p: number, q: number, points: { x: number; y: number; label: string; couleur: string }[]) {
+  const L = 2 / q;
+  const xs = p > 0 ? 5 - p * L : 5;
+  const delta = ligneBrisee("delta", [{ x: xs, y: 3 }, { x: xs + p * L, y: 5 }], ROUGE);
+  const d = ligneBrisee("d", [{ x: -5, y: C_D }, { x: 5, y: C_D }], BLEU);
+  return { ...repere(-5, 5, -5, 5, [d, delta], points), size: { width: 300, height: 300 }, titre: TITRE_PROJ } as CanvasFigure;
+}
+const entierVf = (P: PVf) => Number.isInteger(P.x) && Math.abs(P.x) <= 5;
+/** ★1 : M' est-il le projeté de M ? Pièges : le pied de la perpendiculaire, le symétrique. */
+function genVfProjImage() {
+  for (;;) {
+    const [p, q] = un(DIRS_VF);
+    const M = { x: entVf(-4, 4), y: entVf(-2, 2) };
+    const J = imageVf(M, p, q);
+    if (!entierVf(J)) continue;
+    const faux = [{ x: M.x, y: C_D }, { x: 2 * M.x - J.x, y: C_D }].filter((P) => entierVf(P) && P.x !== J.x);
+    if (!faux.length) continue;
+    const vrai = pile();
+    const P = vrai ? J : un(faux);
+    return vf(
+      `Vrai ou faux : $M'$ est le projeté de $M$ sur $(d)$ parallèlement à $(\\delta)$.`,
+      vrai,
+      `Depuis $M$, on suit la direction de $(\\delta)$ (${Math.abs(p)} case${Math.abs(p) > 1 ? "s" : ""} ${p > 0 ? "à droite" : "à gauche"} pour ${q} vers le haut, donc l'inverse en descendant) jusqu'à $(d)$ : on arrive en $(${nbL(J.x)}\\,;${nbL(C_D)})$.`,
+      dessinProj(p, q, [{ x: M.x, y: M.y, label: "M", couleur: ROUGE }, { x: P.x, y: P.y, label: "M'", couleur: BLEU }]),
+    );
+  }
+}
+/** ★2 : A et B ont-ils le même projeté ? Vrai si (AB) est parallèle à (δ). Piège : une case de décalage. */
+function genVfProjMeme() {
+  for (;;) {
+    const [p, q] = un(DIRS_VF);
+    const A = { x: entVf(-4, 4), y: entVf(-2, 0) };
+    const k = un([1, 2]);
+    const B0 = { x: A.x + (p * k * 2) / q / 2, y: A.y + k };
+    if (!Number.isInteger(B0.x) || B0.y > 2 || Math.abs(B0.x) > 4) continue;
+    const vrai = pile();
+    const B = vrai ? B0 : { x: B0.x + un([1, -1]), y: B0.y };
+    if (Math.abs(B.x) > 4) continue;
+    return vf(
+      `Vrai ou faux : $A$ et $B$ ont le même projeté sur $(d)$.`,
+      vrai,
+      vrai
+        ? `La droite $(AB)$ est parallèle à $(\\delta)$ : en suivant $(\\delta)$, $A$ et $B$ arrivent au même point de $(d)$.`
+        : `$(AB)$ n'est pas parallèle à $(\\delta)$ : les parallèles à $(\\delta)$ issues de $A$ et de $B$ coupent $(d)$ en deux points différents.`,
+      dessinProj(p, q, [{ x: A.x, y: A.y, label: "A", couleur: ROUGE }, { x: B.x, y: B.y, label: "B", couleur: ROUGE }]),
+    );
+  }
+}
+/** ★2 : la longueur A'B' entre les projetés. Pièges : l'écart des abscisses de A et B (projection orthogonale), une case. */
+function genVfProjLongueur() {
+  for (;;) {
+    const [p, q] = un(DIRS_VF);
+    const A = { x: entVf(-4, 4), y: entVf(-2, 2) }, B = { x: entVf(-4, 4), y: entVf(-2, 2) };
+    const A1 = imageVf(A, p, q), B1 = imageVf(B, p, q);
+    if (!entierVf(A1) || !entierVf(B1) || A.y === B.y || A1.x === B1.x) continue;
+    const L = Math.abs(A1.x - B1.x);
+    const faux = [Math.abs(A.x - B.x), L + 1, L - 1].filter((v) => v > 0 && v !== L);
+    if (!faux.length) continue;
+    const vrai = pile();
+    const v = vrai ? L : un(faux);
+    return vf(
+      `Vrai ou faux : les projetés de $A$ et $B$ sont distants de $${nbL(v)}$.`,
+      vrai,
+      `En suivant $(\\delta)$ jusqu'à $(d)$ : $A'(${nbL(A1.x)}\\,;${nbL(C_D)})$ et $B'(${nbL(B1.x)}\\,;${nbL(C_D)})$, donc $A'B' = ${nbL(L)}$.`,
+      dessinProj(p, q, [{ x: A.x, y: A.y, label: "A", couleur: ROUGE }, { x: B.x, y: B.y, label: "B", couleur: ROUGE }]),
+    );
+  }
+}
+
 export const projectionDroiteBank: TutorBankItemV4[] = [
+  gabVfProj("2de_projection_parallele_tpl_vf_image", M, 1, "Depuis M, suis la direction de (δ) case par case jusqu'à (d).", genVfProjImage),
+  gabVfProj("2de_projection_parallele_tpl_vf_meme", M, 2, "Deux points ont le même projeté quand la droite qui les relie est parallèle à (δ).", genVfProjMeme),
+  gabVfProj("2de_projection_parallele_tpl_vf_longueur", M, 2, "Projette A puis B en suivant (δ), puis compte les cases entre A' et B'.", genVfProjLongueur),
   tpl(M, 1, 1, "Trace mentalement la parallèle à (δ) qui passe par le point : où coupe-t-elle (d) ?", () => {
     const nom = un(["A", "B", "M", "N", "E"]);
     const { fig, juste, noms } = figureCandidats(nom, un([["P", "Q", "R", "S"], ["F", "G", "H", "K"], ["T", "U", "V", "W"], ["I", "J", "K", "L"]]));
