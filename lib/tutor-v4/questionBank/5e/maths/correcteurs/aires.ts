@@ -298,7 +298,46 @@ function prixSurface(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.split(/\s+/).length > 14) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+const dit = (t: string) => t.match(/(\d+(?:,\d+)?) (carreaux|cm²)\.$/);
+const cm = (s: unknown) => { const m = String(s ?? "").match(/^(\d+(?:,\d+)?) cm$/); return m ? num(m[1]) : null; };
+const corrVfCases = (q: Q): string[] => {
+  const n = cases(q);
+  if (n == null || n < 0) return ["quadrillage illisible"];
+  const m = dit(q.text);
+  if (!m || m[2] !== "carreaux") return [`phrase non lue : ${q.text}`];
+  return vfReponse(q, num(m[1]) === n, `${n} carreaux`);
+};
+const corrVfTriangle = (q: Q): string[] => {
+  const cv = q.canvas as any;
+  const b = cm(cv?.sideLabels?.AB), h = cm(cv?.height?.label);
+  if (b == null || h == null) return ["base ou hauteur non écrite"];
+  const m = dit(q.text);
+  if (!m || m[2] !== "cm²") return [`phrase non lue : ${q.text}`];
+  return [...dessinTriangle(q, b, h, "cm"), ...vfReponse(q, egal(num(m[1]), (b * h) / 2), `${(b * h) / 2} cm²`)];
+};
+const corrVfPara = (q: Q): string[] => {
+  const cv = q.canvas as any;
+  const b = cm(cv?.sideLabels?.AB), h = cm(cv?.height?.label), c = cm(cv?.sideLabels?.DA);
+  if (b == null || h == null) return ["base ou hauteur non écrite"];
+  const m = dit(q.text);
+  if (!m || m[2] !== "cm²") return [`phrase non lue : ${q.text}`];
+  return [...dessinPara(q, b, h, "cm", c), ...vfReponse(q, egal(num(m[1]), b * h), `${b * h} cm²`)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "5e_aire_comprendre_tpl_vf_dessin": corrVfCases,
+  "5e_aire_composer_tpl_vf_dessin": corrVfCases,
+  "5e_aire_triangle_tpl_vf_dessin": corrVfTriangle,
+  "5e_aire_parallelogramme_tpl_vf_dessin": corrVfPara,
   "5e_aire_composer_tpl_1_deux_rectangles": figureEnL,
   "5e_aire_composer_tpl_2_rectangle_triangle": maisonTriangle,
   "5e_aire_composer_tpl_3_qcm_piege": sommeDeuxAires,

@@ -439,7 +439,93 @@ function baseHauteurPara(N: string[], b: string, h: string, u: string) {
 const Q_AIRE = (nom: string) =>
   pick(["Quelle est son aire ?", `Calcule l’aire du ${nom}.`, `Combien mesure l’aire du ${nom} ?`, `Quelle est l’aire du ${nom} ?`]);
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le dessin (cases à compter,
+// base et hauteur écrites). Correcteurs : correcteurs/aires.ts (corrVf…).
+function vfAire(text: string, vrai: boolean, explication: string, canvas: CanvasFigure) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: `${explication} ${vrai ? "Vrai." : "Faux."}`,
+    canvas,
+  };
+}
+/** Le nombre de côtés de carreau sur le bord : le piège « périmètre au lieu de l'aire ». */
+function bordCases(cells: [number, number][]) {
+  const k = new Set(cells.map(([r, c]) => `${r};${c}`));
+  let n = 0;
+  for (const [r, c] of cells) for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!k.has(`${r + dr};${c + dc}`)) n++;
+  return n;
+}
+/** ★1 : compter les carreaux d'une figure tirée (★2 : une figure en L plus grande). */
+function genVfAireCases(etoile: 1 | 2) {
+  for (;;) {
+    const cells = etoile === 1 ? polyomino(rnd(5, 9), 4, 5) : casesL(rnd(4, 6), rnd(2, 3), rnd(2, 3), rnd(2, 3));
+    const n = cells.length;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? n : pick([bordCases(cells), n + 1, n - 1, n + 2]);
+    if (!vrai && dit === n) continue;
+    return vfAire(
+      pick([`Vrai ou faux : la figure a une aire de ${dit} carreaux.`, `Vrai ou faux : l’aire de la figure vaut ${dit} carreaux.`]),
+      vrai,
+      `On compte les carreaux à l’intérieur (pas les côtés du bord) : ${n} carreaux.`,
+      figureLibreAireComposeeCanvas(cells),
+    );
+  }
+}
+/** Base et hauteur écrites ; le piège : oublier de diviser par 2, ou ajouter. */
+function genVfAireTriangle() {
+  for (;;) {
+    const N = sommets(3);
+    const b = 2 * rnd(2, 6), h = rnd(3, 8);
+    const juste = (b * h) / 2;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : pick([b * h, b + h, juste + 2]);
+    if (!vrai && dit === juste) continue;
+    return vfAire(
+      pick([`Vrai ou faux : l’aire du triangle ${N.join("")} vaut ${dit} cm².`, `Vrai ou faux : le triangle ${N.join("")} a une aire de ${dit} cm².`]),
+      vrai,
+      `Aire du triangle = base × hauteur ÷ 2 = ${b} × ${h} ÷ 2 = ${juste} cm².`,
+      triangleMesure(b, h, { noms: N, base: `${b} cm`, haut: `${h} cm` }),
+    );
+  }
+}
+/** Base, hauteur et côté oblique écrits ; le piège : prendre le côté oblique, ou diviser par 2. */
+function genVfAirePara() {
+  for (;;) {
+    const N = sommets(4);
+    const b = rnd(4, 9), h = rnd(3, 6), c = h + rnd(1, 2);
+    const d = Math.sqrt(c * c - h * h);
+    const juste = b * h;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : pick([b * c, (b * h) / 2, b * c]);
+    if (!vrai && (dit === juste || !Number.isInteger(dit))) continue;
+    return vfAire(
+      pick([`Vrai ou faux : l’aire du parallélogramme ${N.join("")} vaut ${dit} cm².`, `Vrai ou faux : le parallélogramme ${N.join("")} a une aire de ${dit} cm².`]),
+      vrai,
+      `Aire du parallélogramme = base × hauteur = ${b} × ${h} = ${juste} cm² (pas le côté penché).`,
+      paraMesure(b, h, { noms: N, base: `${b} cm`, haut: `${h} cm`, d, cote: `${c} cm` }),
+    );
+  }
+}
+function gabA(id: string, microId: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfAire>): TutorBankItemV4 {
+  return {
+    kind: "template", id, niveau: "5e", matiere: "maths", notionId: "aire_surface", microId, difficulty, theme: "neutral", hint,
+    tags: ["aire_surface", microId.replace("aire_", ""), "template", "canvas", "vrai_faux"], generate,
+  } as TutorBankItemV4;
+}
+
 export const airesBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabA("5e_aire_comprendre_tpl_vf_dessin", "aire_comprendre", 1, "Compte les carreaux à l’intérieur, pas le bord.", () => genVfAireCases(1)),
+  gabA("5e_aire_composer_tpl_vf_dessin", "aire_composer", 2, "Compte ligne par ligne les carreaux de la figure.", () => genVfAireCases(2)),
+  gabA("5e_aire_triangle_tpl_vf_dessin", "aire_triangle", 1, "Base × hauteur, puis ÷ 2.", genVfAireTriangle),
+  gabA("5e_aire_parallelogramme_tpl_vf_dessin", "aire_parallelogramme", 1, "Base × hauteur : la hauteur, pas le côté penché.", genVfAirePara),
   /* =========================
      AIRE_COMPRENDRE
   ========================= */
