@@ -23,6 +23,7 @@
 // relire le graphique.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, ORANGE, ent, gabaritVf, ligneBrisee, nbL, pile, repere, sommetsAuHasard, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -404,7 +405,244 @@ function amorceBoite(c: ContexteBoite): string {
   ]);
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur le dessin (courbe à sommets entiers, droite, diagramme sans valeurs
+// écrites). Aides : seconde/maths/vf-dessin.ts ; correcteur (et moteur commun
+// des banques de fonctions STMG) : correcteurs/vf-automatismes-graphiques.ts.
+// Les aides exportées ici (affL, courbeBrisee…) servent aux autres banques STMG.
+// =====================================================================
+const gabVfLec = gabaritVf("stmg", "auto_lecture_graphique");
+const gabVfRes = gabaritVf("stmg", "auto_resolution_graphique");
+const gabVfDr = gabaritVf("stmg", "auto_droites");
+const gabVfDon = gabaritVf("stmg", "auto_donnees_graphiques");
+
+/** Le coefficient devant x, écrit en LaTeX : x, -x, 2x, \dfrac{1}{2}x. */
+export function coefX(a: number, x = "x"): string {
+  if (a === 1) return x;
+  if (a === -1) return `-${x}`;
+  if (Math.abs(a) === 0.5) return `${a < 0 ? "-" : ""}\\dfrac{1}{2}${x}`;
+  return `${nbL(a)}${x}`;
+}
+/** « + 3 », « - 2 », « » : un terme constant à la suite. */
+export const terme = (b: number) => (b === 0 ? "" : b > 0 ? ` + ${nbL(b)}` : ` - ${nbL(-b)}`);
+/** ax + b en LaTeX. */
+export const affL = (a: number, b: number) => (a === 0 ? nbL(b) : `${coefX(a)}${terme(b)}`);
+/** Un nombre, en fraction si c'est une moitié (½ s'écrit \dfrac{1}{2}). */
+export const nbF = (x: number) => (Math.abs(x) === 0.5 ? `${x < 0 ? "-" : ""}\\dfrac{1}{2}` : nbL(x));
+
+/** Une courbe en ligne brisée à sommets entiers sur [-4 ; 4] et sa fonction aux entiers. */
+export function courbeBrisee() {
+  const s = sommetsAuHasard(-4, 4, -5, 5);
+  return { s, f: (x: number) => s.find((p) => p.x === x)!.y };
+}
+export const dessinBrisee = (s: { x: number; y: number }[]) => ({ ...repere(-5, 5, -5, 5, [ligneBrisee("f", s)]), titre: "Courbe de f" }) as CanvasFigure;
+const crochets = (a: number, b: number) => `[${nbL(a)}\\,;${nbL(b)}]`;
+
+/** ★1 lecture : f(a) = b ? Pièges : la graduation voisine, l'abscisse au lieu de l'ordonnée. */
+function genVfGrImage() {
+  const { s, f } = courbeBrisee();
+  const a = ent(-4, 4);
+  const juste = f(a);
+  const faux = [juste + 1, juste - 1, a, f(Math.min(4, a + 1))].filter((v) => v !== juste && Math.abs(v) <= 5);
+  const vrai = pile();
+  const b = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : $f(${nbL(a)}) = ${nbL(b)}$.`, vrai, `On part de $x = ${nbL(a)}$, on monte jusqu'à la courbe et on lit l'ordonnée : $f(${nbL(a)}) = ${nbL(juste)}$.`, dessinBrisee(s));
+}
+/** ★1 : a est-il un antécédent de k ? Piège : image et antécédent échangés. */
+function genVfGrAntecedent() {
+  const { s, f } = courbeBrisee();
+  let a = ent(-4, 4);
+  if (f(a) === a) a = a === 4 ? 3 : a + 1;
+  const vrai = pile();
+  const k = vrai ? f(a) : un([f(a) + 1, f(a) - 1, a].filter((v) => v !== f(a) && Math.abs(v) <= 5));
+  return vf(`Vrai ou faux : $${nbL(a)}$ est un antécédent de $${nbL(k)}$ par $f$.`, vrai, `$${nbL(a)}$ est un antécédent de $${nbL(k)}$ si $f(${nbL(a)}) = ${nbL(k)}$. Sur la courbe, $f(${nbL(a)}) = ${nbL(f(a))}$.`, dessinBrisee(s));
+}
+/** ★1 : le point (a ; b) est-il sur la courbe ? Piège : coordonnées inversées. */
+function genVfGrPoint() {
+  const { s, f } = courbeBrisee();
+  let a = ent(-4, 4);
+  if (f(a) === a) a = a === 4 ? 3 : a + 1;
+  const vrai = pile();
+  const [x, y] = vrai ? [a, f(a)] : un([[f(a), a], [a, f(a) + 1], [a, f(a) - 1]].filter(([u, v]) => Math.abs(u) <= 4 && Math.abs(v) <= 5 && f(u) !== v));
+  return vf(`Vrai ou faux : le point $(${nbL(x)}\\,;${nbL(y)})$ est sur la courbe de $f$.`, vrai, `Abscisse d'abord, ordonnée ensuite : au-dessus de $x = ${nbL(x)}$, la courbe est à la hauteur $${nbL(f(x))}$.`, dessinBrisee(s));
+}
+/** Tous les sommets de [a ; b] sont-ils au-dessus (ou en dessous) de k ? */
+const auDessus = (s: { x: number; y: number }[], a: number, b: number, k: number, op: ">" | "<" | "\\geq") =>
+  s.filter((p) => p.x >= a && p.x <= b).every((p) => (op === ">" ? p.y > k : op === "<" ? p.y < k : p.y >= k));
+/** Un intervalle [a ; b] de sommets où la condition vaut `vrai` (ou null). */
+function intervalleOu(s: { x: number; y: number }[], cond: (a: number, b: number) => boolean, vrai: boolean): [number, number] | null {
+  const c: [number, number][] = [];
+  for (let a = -4; a < 4; a++) for (let b = a + 1; b <= Math.min(4, a + 3); b++) if (cond(a, b) === vrai) c.push([a, b]);
+  return c.length ? un(c) : null;
+}
+/** ★2 seuil : f(x) ≥ k sur [a ; b] ? */
+function genVfGrSeuil() {
+  for (;;) {
+    const { s } = courbeBrisee();
+    const k = ent(-2, 2);
+    const vrai = pile();
+    const ab = intervalleOu(s, (a, b) => auDessus(s, a, b, k, "\\geq"), vrai);
+    if (!ab) continue;
+    return vf(`Vrai ou faux : $f(x) \\geq ${nbL(k)}$ pour tout $x$ de $${crochets(ab[0], ab[1])}$.`, vrai, `On regarde la courbe entre $x = ${nbL(ab[0])}$ et $x = ${nbL(ab[1])}$ : ${vrai ? "elle ne descend jamais sous" : "elle passe sous"} la hauteur $${nbL(k)}$.`, dessinBrisee(s));
+  }
+}
+/** Le nombre de solutions de f(x) = k pour une ligne brisée sans palier. */
+function nbSol(s: { x: number; y: number }[], k: number) {
+  let n = s.filter((p) => p.y === k).length;
+  for (let i = 0; i + 1 < s.length; i++) if ((s[i].y - k) * (s[i + 1].y - k) < 0) n++;
+  return n;
+}
+/** ★2 : f(x) = k a-t-elle n solutions ? */
+function genVfGrSolutions() {
+  const { s } = courbeBrisee();
+  const k = ent(-3, 3);
+  const juste = nbSol(s, k);
+  const vrai = pile();
+  const n = vrai ? juste : un([juste + 1, juste - 1, juste + 2].filter((v) => v >= 0 && v !== juste));
+  return vf(`Vrai ou faux : l'équation $f(x) = ${nbL(k)}$ a ${n} solution${n > 1 ? "s" : ""}.`, vrai, `La droite horizontale à la hauteur $${nbL(k)}$ coupe la courbe en ${juste} point${juste > 1 ? "s" : ""}.`, dessinBrisee(s));
+}
+/** ★1 signe : f(x) > 0 (ou < 0) sur [a ; b] ? Piège : regarder l'axe des abscisses au lieu de la courbe. */
+function genVfGrSigne() {
+  for (;;) {
+    const { s } = courbeBrisee();
+    const op = un([">", "<"] as const);
+    const vrai = pile();
+    const ab = intervalleOu(s, (a, b) => auDessus(s, a, b, 0, op), vrai);
+    if (!ab) continue;
+    return vf(`Vrai ou faux : $f(x) ${op} 0$ pour tout $x$ de $${crochets(ab[0], ab[1])}$.`, vrai, `$f(x) ${op} 0$ quand la courbe est ${op === ">" ? "au-dessus" : "en dessous"} de l'axe des abscisses ; on regarde entre $x = ${nbL(ab[0])}$ et $x = ${nbL(ab[1])}$.`, dessinBrisee(s));
+  }
+}
+const monotone = (s: { x: number; y: number }[], a: number, b: number, sens: 1 | -1) => s.filter((p) => p.x >= a && p.x <= b).every((p, i, t) => i === 0 || sens * (p.y - t[i - 1].y) > 0);
+/** ★2 variations : f croissante (décroissante) sur [a ; b] ? */
+function genVfGrVariations() {
+  for (;;) {
+    const { s } = courbeBrisee();
+    const sens = un([1, -1] as const);
+    const vrai = pile();
+    const ab = intervalleOu(s, (a, b) => monotone(s, a, b, sens), vrai);
+    if (!ab) continue;
+    const mot = sens === 1 ? "croissante" : "décroissante";
+    return vf(`Vrai ou faux : $f$ est ${mot} sur $${crochets(ab[0], ab[1])}$.`, vrai, `${mot === "croissante" ? "Croissante : la courbe MONTE" : "Décroissante : la courbe DESCEND"} de gauche à droite sur tout l'intervalle. On suit la courbe de $x = ${nbL(ab[0])}$ à $x = ${nbL(ab[1])}$.`, dessinBrisee(s));
+  }
+}
+
+/** Une droite y = ax + b lisible sur le quadrillage. */
+function droite() {
+  const a = un([-3, -2, -1, -0.5, 0.5, 1, 2, 3]);
+  const b = ent(-3, 3);
+  return { a, b, cv: { ...repere(-5, 5, -6, 6, [{ id: "d", type: "affine", a, b, couleur: BLEU }]), titre: "Droite d" } as CanvasFigure };
+}
+/** ★1 : l'ordonnée à l'origine. Pièges : le coefficient, b ± 1, où la droite coupe l'axe des abscisses. */
+function genVfGrOrdonnee() {
+  const { a, b, cv } = droite();
+  const vrai = pile();
+  const v = vrai ? b : un([a, b + 1, b - 1, -b / a].filter((u) => u !== b && Number.isInteger(u)));
+  return vf(`Vrai ou faux : l'ordonnée à l'origine de la droite est $${nbL(v)}$.`, vrai, `L'ordonnée à l'origine se lit où la droite coupe l'axe des ordonnées (en $x = 0$) : $${nbL(b)}$.`, cv);
+}
+/** ★2 : le coefficient directeur. Pièges : le signe, l'inverse, l'ordonnée à l'origine. */
+function genVfGrCoef() {
+  const { a, b, cv } = droite();
+  const vrai = pile();
+  const v = vrai ? a : un([-a, 1 / a, b].filter((u) => u !== a && (Number.isInteger(u) || Math.abs(u) === 0.5)));
+  return vf(`Vrai ou faux : le coefficient directeur de la droite est $${nbF(v)}$.`, vrai, `Quand $x$ augmente de $1$, la droite ${a > 0 ? "monte" : "descend"} de $${nbL(Math.abs(a))}$ : le coefficient directeur est $${nbF(a)}$.`, cv);
+}
+/** ★2 : l'équation réduite. Pièges : a et b échangés, un signe. */
+function genVfGrEquation() {
+  const { a, b, cv } = droite();
+  const vrai = pile();
+  const [u, v] = vrai ? [a, b] : un([[b, a], [-a, b], [a, -b]].filter(([p, r]) => p !== 0 && (Number.isInteger(p) || Math.abs(p) === 0.5) && !(p === a && r === b)));
+  return vf(`Vrai ou faux : la droite a pour équation $y = ${affL(u, v)}$.`, vrai, `Ordonnée à l'origine $${nbL(b)}$ (en $x = 0$), coefficient directeur $${nbF(a)}$ : $y = ${affL(a, b)}$.`, cv);
+}
+/** ★1 : un point de la droite. Pièges : coordonnées inversées, une graduation de trop. */
+function genVfGrPointDroite() {
+  const { a, b, cv } = droite();
+  const xs = [-4, -3, -2, -1, 0, 1, 2, 3, 4].filter((x) => Number.isInteger(a * x + b) && Math.abs(a * x + b) <= 5);
+  const x = un(xs);
+  const y = a * x + b;
+  const vrai = pile();
+  const [p, r] = vrai ? [x, y] : un([[y, x], [x, y + 1], [x, y - 1]].filter(([u, w]) => Math.abs(u) <= 5 && Math.abs(a * u + b - w) > 1e-9));
+  return vf(`Vrai ou faux : le point $(${nbL(p)}\\,;${nbL(r)})$ est sur la droite.`, vrai, `Au-dessus de $x = ${nbL(p)}$, la droite est à la hauteur $${nbL(a * p + b)}$.`, cv);
+}
+
+const CATEGORIES_VF = [
+  ["Bus", "Vélo", "Voiture", "Marche", "Train"],
+  ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+  ["Janvier", "Février", "Mars", "Avril", "Mai"],
+  ["Rayon A", "Rayon B", "Rayon C", "Rayon D"],
+  ["Site 1", "Site 2", "Site 3", "Site 4"],
+];
+/** Un diagramme en barres, valeurs non écrites, axe gradué de 2 en 2. */
+function barres() {
+  const noms = un(CATEGORIES_VF);
+  const vals = noms.map(() => 2 * ent(1, 10));
+  return { noms, vals, cv: { kind: "stat_graph", graphType: "barres", title: "Effectifs", data: noms.map((label, i) => ({ label, value: vals[i] })), display: { showValues: false, showAxis: true, step: 2, showLabels: true } } as CanvasFigure };
+}
+/** ★1 : la hauteur d'une barre. Pièges : la barre voisine, une graduation de trop. */
+function genVfGrBarre() {
+  const { noms, vals, cv } = barres();
+  const i = ent(0, noms.length - 1);
+  const vrai = pile();
+  const v = vrai ? vals[i] : un([vals[i] + 2, vals[i] - 2, vals[(i + 1) % noms.length]].filter((u) => u !== vals[i] && u > 0));
+  return vf(`Vrai ou faux : la barre « ${noms[i]} » monte à $${nbL(v)}$.`, vrai, `On suit le haut de la barre « ${noms[i]} » jusqu'à l'axe gradué : $${nbL(vals[i])}$.`, cv);
+}
+/** ★1 : la barre la plus haute. */
+function genVfGrBarreMax() {
+  for (;;) {
+    const { noms, vals, cv } = barres();
+    const max = Math.max(...vals);
+    if (vals.filter((v) => v === max).length > 1) continue;
+    const iMax = vals.indexOf(max);
+    const vrai = pile();
+    const i = vrai ? iMax : un(noms.map((_, k) => k).filter((k) => k !== iMax));
+    return vf(`Vrai ou faux : la barre la plus haute est « ${noms[i]} ».`, vrai, `La barre la plus haute est « ${noms[iMax]} » ($${nbL(max)}$).`, cv);
+  }
+}
+/** Un diagramme en boîte à cinq nombres entiers, rien d'écrit. */
+function boite() {
+  const min = ent(0, 4);
+  const q1 = min + ent(1, 4);
+  const me = q1 + ent(1, 4);
+  const q3 = me + ent(1, 4);
+  const max = q3 + ent(1, 4);
+  return { s: { min, q1, mediane: me, q3, max }, cv: { kind: "diagramme_boite", titre: "Une série", series: [{ min, q1, mediane: me, q3, max, couleur: BLEU }], min: 0, max: 20, step: 1, size: { width: 320 }, display: { showAxis: true, showValues: false } } as CanvasFigure };
+}
+/** ★1 : la médiane. Pièges : un quartile, le milieu des extrêmes. */
+function genVfGrMediane() {
+  const { s, cv } = boite();
+  const vrai = pile();
+  const v = vrai ? s.mediane : un([s.q1, s.q3, (s.min + s.max) / 2].filter((u) => u !== s.mediane && Number.isInteger(u)));
+  return vf(`Vrai ou faux : la médiane vaut $${nbL(v)}$.`, vrai, `La médiane est le trait DANS la boîte : $${nbL(s.mediane)}$.`, cv);
+}
+/** ★2 : l'écart interquartile. Pièges : l'étendue, Q3 seul. */
+function genVfGrEcartIq() {
+  const { s, cv } = boite();
+  const juste = s.q3 - s.q1;
+  const vrai = pile();
+  const v = vrai ? juste : un([s.max - s.min, s.q3, juste + 1].filter((u) => u !== juste));
+  return vf(`Vrai ou faux : l'écart interquartile vaut $${nbL(v)}$.`, vrai, `Écart interquartile = $Q_3 - Q_1 = ${nbL(s.q3)} - ${nbL(s.q1)} = ${nbL(juste)}$ : la longueur de la boîte.`, cv);
+}
+void ORANGE;
+
 export const automatismesGraphiquesBank: TutorBankItemV4[] = [
+  gabVfLec("stmg_graph_tpl_vf_image", "auto_fct_image_antecedent", 1, "Pars de x, monte jusqu'à la courbe, lis la hauteur.", genVfGrImage),
+  gabVfLec("stmg_graph_tpl_vf_antecedent", "auto_fct_image_antecedent", 1, "a est un antécédent de k si f(a) = k.", genVfGrAntecedent),
+  gabVfLec("stmg_graph_tpl_vf_point", "auto_fct_appartenance_courbe", 1, "Abscisse d'abord, ordonnée ensuite.", genVfGrPoint),
+  gabVfLec("stmg_graph_tpl_vf_seuil", "auto_fct_estimer_seuil", 2, "Regarde si la courbe reste au-dessus de la hauteur k sur tout l'intervalle.", genVfGrSeuil),
+  gabVfRes("stmg_graph_tpl_vf_solutions", "auto_fct_resoudre_graphiquement", 2, "Trace la droite horizontale à la hauteur k et compte les points d'intersection.", genVfGrSolutions),
+  gabVfRes("stmg_graph_tpl_vf_signe", "auto_fct_signe_graphique", 1, "f(x) > 0 quand la courbe est au-dessus de l'axe des abscisses.", genVfGrSigne),
+  gabVfRes("stmg_graph_tpl_vf_variations", "auto_fct_variations_graphique", 2, "Croissante : la courbe monte de gauche à droite.", genVfGrVariations),
+  gabVfDr("stmg_graph_tpl_vf_ordonnee", "auto_fct_lire_equation_reduite", 1, "Regarde où la droite coupe l'axe des ordonnées.", genVfGrOrdonnee),
+  gabVfDr("stmg_graph_tpl_vf_coef", "auto_fct_coefficient_directeur", 2, "Avance de 1 vers la droite : de combien la droite monte-t-elle ?", genVfGrCoef),
+  gabVfDr("stmg_graph_tpl_vf_equation", "auto_fct_lire_equation_reduite", 2, "y = (coefficient directeur) x + (ordonnée à l'origine).", genVfGrEquation),
+  gabVfDr("stmg_graph_tpl_vf_point_droite", "auto_fct_tracer_droite", 1, "Monte au-dessus de x jusqu'à la droite.", genVfGrPointDroite),
+  gabVfDon("stmg_graph_tpl_vf_barre", "auto_stat_lire_graphique", 1, "Suis le haut de la barre jusqu'à l'axe gradué.", genVfGrBarre),
+  gabVfDon("stmg_graph_tpl_vf_barre_max", "auto_stat_diagrammes_usuels", 1, "Compare les hauteurs des barres.", genVfGrBarreMax),
+  gabVfDon("stmg_graph_tpl_vf_mediane", "auto_stat_boite", 1, "La médiane est le trait à l'intérieur de la boîte.", genVfGrMediane),
+  gabVfDon("stmg_graph_tpl_vf_ecart_iq", "auto_stat_boite", 2, "Écart interquartile = Q3 − Q1, la longueur de la boîte.", genVfGrEcartIq),
   /* ═══════════════ auto_fct_image_antecedent ═══════════════ */
 
   {
