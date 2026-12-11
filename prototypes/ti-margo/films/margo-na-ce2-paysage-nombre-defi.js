@@ -161,12 +161,14 @@ FILMS['nombre-defi']=function(outils){
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`); const phrase2=[qb('Avec les chiffres'),qb('trois, huit, zéro et cinq,'),qb(`quel est le plus grand nombre${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
+  /* deux morceaux sur UNE ligne de la carte (pas de nombre seul sur sa ligne) */
+  const lie07=(a,b)=>[a[0],b[1],a[2]+' '+b[2],a[3].concat(b[3])];
   const ra=dit('04b-reponse'); ra(`Réponse C${NBSP}!`);
-  const rep1=[ra('Sept aux milliers,'),ra('zéro aux centaines,'),ra('cinq aux dizaines,'),ra(`trois aux unités${NBSP}:`),phraseE(N('7 053.'),[tRes1])];
-  ra.saute(3); rep1.push(ra(`Le cadenas s'ouvre${NBSP}!`));
+  const rep1=[ra('Sept aux milliers,'),ra('zéro aux centaines,'),ra('cinq aux dizaines,'),ra(`trois aux unités${NBSP}:`)]; const r1_053=phraseE(N('7 053.'),[tRes1]);
+  ra.saute(3); rep1.push(lie07(r1_053,ra('Le cadenas')),ra(`s'ouvre${NBSP}!`));
   const rb=dit('05b-reponse'); rb(`Réponse B${NBSP}!`);
-  const rep2=[rb(`Du plus gros au plus petit${NBSP}:`),phraseE('8, 5, 3, 0.',tR2)]; rb.saute(4);
-  rep2.push(phraseE(N('8 530.'),[tRes2r])); rb.saute(5); rep2.push(rb('Le zéro va aux unités.'));
+  const rep2=[rb('Du plus gros'),rb(`au plus petit${NBSP}:`)]; const r2_8530=phraseE('8, 5, 3, 0'+NBSP+':',tR2); rb.saute(4);
+  rep2.push(lie07(r2_8530,phraseE(N('8 530.'),[tRes2r]))); rb.saute(5); rep2.push(rb('Le zéro va aux unités.'));
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1r-r1,
