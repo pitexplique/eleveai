@@ -30,6 +30,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { DifficultyLevel, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import {
   type Q,
@@ -941,3 +942,46 @@ export const additionSoustractionBank: TutorBankItemV4[] = [
     },
   ),
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des objets calmes rangés par 5 ;
+// le résultat n'est jamais écrit sur le dessin. Outils : vrai-faux-ce1.ts.
+// Pièges : un objet compté deux fois, oublier d'enlever, compter les entourées,
+// donner le nombre d'objets au lieu de ce qui manque.
+// Correcteurs : correcteurs/addition-soustraction.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 addition : deux tas du même objet. */
+function vfEnsemble() {
+  const c = V.uneChose();
+  const a = V.ri(3, 12), b = V.ri(3, 12), s = a + b;
+  const vrai = V.pile();
+  const d = vrai ? s : V.piege(s, [s + 1, s - 1, Math.abs(a - b), s + 10, s - 2]);
+  return V.vf(`Vrai ou faux : en tout, il y a ${d} ${c.pl}.`, vrai, `${a} + ${b} = ${s} : il y a ${s} ${c.pl} en tout.`,
+    V.collections([{ quoi: c.quoi, n: a }, { quoi: c.quoi, n: b }]));
+}
+/** ★1 soustraction : on enlève les objets entourés. */
+function vfReste() {
+  const c = V.uneChose();
+  const n = V.ri(7, 18), m = V.ri(2, Math.min(9, n - 3)), r = n - m;
+  const vrai = V.pile();
+  const d = vrai ? r : V.piege(r, [n, m, r + 1, r - 1, n + m]);
+  return V.vf(`Vrai ou faux : sans les entourées, il en reste ${d}.`, vrai, `${n} − ${m} = ${r} : il en reste ${r}.`,
+    V.collections([{ quoi: c.quoi, n: r }, { quoi: c.quoi, n: m, marque: true }]));
+}
+/** ★1 complément à 10 ou à 20. */
+function vfManque() {
+  const c = V.uneChose();
+  const cible = V.pile() ? 10 : 20;
+  const n = V.ri(cible - 8, cible - 1), k = cible - n;
+  const vrai = V.pile();
+  const d = vrai ? k : V.piege(k, [n, k + 1, k - 1, k + 2]);
+  return V.vf(`Vrai ou faux : il en manque ${d} pour faire ${cible}.`, vrai, `${n} + ${k} = ${cible} : il en manque ${k}.`,
+    V.collections([{ quoi: c.quoi, n }]));
+}
+additionSoustractionBank.push(
+  V.gabVf("addition_soustraction", "ce1_addition_posee", "ce1_addition_posee_tpl_vf_ensemble", 1, "Compte les deux tas, puis ajoute.", vfEnsemble),
+  V.gabVf("addition_soustraction", "ce1_soustraction_posee", "ce1_soustraction_posee_tpl_vf_reste", 1, "Compte seulement les objets qui ne sont pas entourés.", vfReste),
+  V.gabVf("addition_soustraction", "ce1_add_sous_complement", "ce1_add_sous_complement_tpl_vf_manque", 1, "Compte les objets, puis avance jusqu'au nombre demandé.", vfManque),
+);
