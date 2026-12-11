@@ -329,7 +329,93 @@ export function leurresLecture(d: DroiteDecimale, v: number): number[] {
   return Array.from(new Set(cands.filter((x) => x !== v && x !== 0)));
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une phrase courte, la réponse se LIT sur la droite
+// graduée (seuls 0 et 1 sont écrits : l'élève compte). Correcteur :
+// correcteurs/nombres-relatifs.ts (corrVfRelatif).
+// =====================================================================
+function vfRel(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: canvas as any,
+  };
+}
+/** Une droite de −6 à 6, de 1 en 1 ; seuls 0 et 1 sont écrits. */
+const droiteVf = (points: { value: number; label: string }[]) => ({ ...numberLine(points, -6, 6, [0, 1]), size: { width: 360, height: 120 } });
+/** ★1 : le point A vaut-il −3 ? Pièges : l'opposé (on oublie le signe), une graduation de trop ou de moins. */
+function genVfRelPlacer(): TutorGeneratedQuestionV4 {
+  const a = Math.random() < 0.7 ? -randInt(1, 5) : randInt(1, 5);
+  const vrai = Math.random() < 0.5;
+  const faux = [-a, a + 1, a - 1, -a, -a].filter((x) => x !== a && x !== 0);
+  const dit = vrai ? a : choix(faux);
+  return vfRel(
+    choix([`Vrai ou faux : le point A vaut ${rel(dit, false)}.`, `Vrai ou faux : A est placé à ${rel(dit, false)}.`]),
+    vrai,
+    `On part de 0 et on compte les graduations jusqu’à A : ${Math.abs(a)} vers la ${a < 0 ? "gauche" : "droite"}. A = ${rel(a, false)}.`,
+    droiteVf([{ value: a, label: "A" }]),
+  );
+}
+/** ★1 : « −4 > −2 » ? Les deux nombres sont placés sur la droite. Piège : « 4 > 2 donc −4 > −2 ». */
+function genVfRelComparer(): TutorGeneratedQuestionV4 {
+  const x = nonNul(5);
+  let y = nonNul(5);
+  while (y === x || (x > 0 && y > 0)) y = nonNul(5); // au moins un négatif
+  const vrai = Math.random() < 0.5;
+  // Sur deux négatifs, la phrase piège met le plus loin de 0 en premier.
+  const [g, d] = vrai === x > y ? [x, y] : [y, x];
+  return vfRel(
+    choix([`Vrai ou faux : ${rel(g, false)} > ${rel(d, false)}.`, `Vrai ou faux : ${rel(g, false)} est plus grand que ${rel(d, false)}.`]),
+    g > d,
+    `Sur la droite graduée, le plus grand est le plus à droite : ${rel(Math.max(x, y), false)} > ${rel(Math.min(x, y), false)}.`,
+    droiteVf([{ value: x, label: rel(x, false) }, { value: y, label: rel(y, false) }]),
+  );
+}
+/** ★1 : A et B sont-ils opposés ? Faux : un point de trop d'un côté, ou les deux du même côté. */
+function genVfRelOppose(): TutorGeneratedQuestionV4 {
+  const a = nonNul(5);
+  const vrai = Math.random() < 0.5;
+  const faux = [-a + 1, -a - 1, a > 0 ? a - 2 : a + 2].filter((x) => x !== -a && x !== a && x !== 0 && Math.abs(x) <= 6);
+  const b = vrai ? -a : choix(faux);
+  const [A, B] = Math.random() < 0.5 ? [a, b] : [b, a];
+  return vfRel(
+    choix([`Vrai ou faux : A et B sont opposés.`, `Vrai ou faux : B est l’opposé de A.`]),
+    vrai,
+    `Deux nombres opposés sont de part et d’autre de 0, à la même distance. A = ${rel(A, false)} et B = ${rel(B, false)} : ${vrai ? "ils sont opposés" : "ils ne sont pas opposés"}.`,
+    droiteVf([{ value: A, label: "A" }, { value: B, label: "B" }]),
+  );
+}
+/** ★2 : A est-il plus loin de 0 que B ? Piège : le négatif semble « plus petit », donc « plus près ». */
+function genVfRelDistance(): TutorGeneratedQuestionV4 {
+  const a = randInt(1, 5);
+  let b = randInt(1, 5);
+  while (b === a) b = randInt(1, 5);
+  const [A, B] = Math.random() < 0.5 ? [-a, b] : [a, -b];
+  const vrai = Math.abs(A) > Math.abs(B);
+  return vfRel(
+    choix([`Vrai ou faux : A est plus loin de 0 que B.`, `Vrai ou faux : A est plus éloigné de 0 que B.`]),
+    vrai,
+    `On compte les graduations jusqu’à 0 : A est à ${Math.abs(A)}, B est à ${Math.abs(B)}. Le signe ne compte pas pour la distance.`,
+    droiteVf([{ value: A, label: "A" }, { value: B, label: "B" }]),
+  );
+}
+function gabVfRel(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "relatif_nombre", microId, difficulty, theme: "neutral", hint, tags: ["relatif", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 const nombresRelatifsBrut: TutorBankItemV4[] = [
+  gabVfRel("relatif_placer_tpl_vf_dessin", "relatif_placer", 1, "Pars de 0 et compte les graduations : à gauche, c’est négatif.", genVfRelPlacer),
+  gabVfRel("relatif_comparer_tpl_vf_dessin", "relatif_comparer", 1, "Sur la droite, le plus grand est le plus à droite.", genVfRelComparer),
+  gabVfRel("relatif_oppose_tpl_vf_dessin", "relatif_oppose", 1, "Deux opposés : de chaque côté de 0, à la même distance.", genVfRelOppose),
+  gabVfRel("relatif_valeur_absolue_tpl_vf_dessin", "relatif_valeur_absolue", 2, "Compte les graduations jusqu’à 0, sans regarder le signe.", genVfRelDistance),
   // =========================
   // RELATIF_LIRE
   // =========================

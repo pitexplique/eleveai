@@ -356,9 +356,53 @@ function corrigerEcart(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la droite graduée (les
+// points, et que seuls 0 et 1 y sont écrits) et la phrase, et on décide nous-mêmes.
+function corrVfRelatif(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "number_line") return ["droite graduée absente"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const ecrites: number[] = c.valeursEcrites ?? [];
+  if (ecrites.length !== 2 || !ecrites.includes(0) || !ecrites.includes(1)) p.push(`seuls 0 et 1 doivent être écrits : ${ecrites}`);
+  const pts: { value: number; label: string }[] = c.points ?? [];
+  for (const pt of pts) if (!Number.isInteger(pt.value) || pt.value < c.min || pt.value > c.max) p.push(`point ${pt.label} hors graduation`);
+  const pt = (l: string) => pts.find((x) => x.label === l);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/point A vaut ([−+]?\d+)|A est placé à ([−+]?\d+)/))) {
+    const A = pt("A");
+    if (!A) return [...p, "pas de point A"];
+    vrai = valeur(m[1] ?? m[2]) === A.value;
+  } else if (/opposés|l’opposé de A/.test(t)) {
+    const A = pt("A"), B = pt("B");
+    if (!A || !B) return [...p, "A ou B manque"];
+    vrai = A.value === -B.value;
+  } else if (/loin de 0|éloigné de 0/.test(t)) {
+    const A = pt("A"), B = pt("B");
+    if (!A || !B) return [...p, "A ou B manque"];
+    if (Math.abs(A.value) === Math.abs(B.value)) p.push("A et B à la même distance");
+    vrai = Math.abs(A.value) > Math.abs(B.value);
+  } else if (/>|plus grand/.test(t)) {
+    const ns = relatifs(t.replace(/^[^:]*:/, ""));
+    if (ns.length !== 2) return [...p, `deux nombres attendus : ${t}`];
+    for (const n of ns) if (!pts.some((x) => x.value === n && valeur(x.label) === n)) p.push(`${n} n'est pas placé sur la droite`);
+    vrai = ns[0] > ns[1];
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = Object.fromEntries(
   Object.entries(
     avecRegleMotsCles({
+      relatif_placer_tpl_vf_dessin: corrVfRelatif,
+      relatif_comparer_tpl_vf_dessin: corrVfRelatif,
+      relatif_oppose_tpl_vf_dessin: corrVfRelatif,
+      relatif_valeur_absolue_tpl_vf_dessin: corrVfRelatif,
       relatif_lire_tpl_1: corrigerLire,
       relatif_lire_tpl_2: corrigerLireInverse,
       relatif_signe_tpl_1: corrigerSigne,
