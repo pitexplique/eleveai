@@ -26,6 +26,8 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
+import * as G from "./geo-outils-ce1";
 import type {
   CanvasFigure,
   DifficultyLevel,
@@ -1570,3 +1572,38 @@ const nouveaux: TutorBankItemV4[] = [
 ];
 
 export const figuresPlanesBank: TutorBankItemV4[] = [...anciens.filter((i) => i.kind !== "template"), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une figure seule, parfois
+// penchée, sans nom ni codage. Pièges : rectangle pris pour un carré, losange
+// penché pris pour un carré, un côté oublié, l'angle droit d'une figure penchée.
+// ⛔ Jamais « ce carré est un rectangle / un losange » : c'est vrai en maths.
+// Correcteurs : correcteurs/figures-planes.ts (mesurent côtés et angles du dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+const figureSeule = (f: G.Forme) => G.dessin([G.piece(f, { penche: V.pile(), fond: "#bfdbfe" })], "Une figure.", 260);
+const FAUX_NOMS: Partial<Record<G.Forme, G.Forme[]>> = { carre: ["triangle"], rectangle: ["carre", "triangle"], losange: ["carre", "triangle"], triangle: ["carre", "rectangle"] };
+/** ★1 reconnaître la figure. */
+function vfNomFigure() {
+  const f = V.rc(["carre", "rectangle", "losange", "triangle"] as G.Forme[]);
+  const dit = V.pile() ? f : V.rc(FAUX_NOMS[f]!);
+  return V.vf(`Vrai ou faux : cette figure est ${G.NOM_FORME[dit]}.`, dit === f, `C'est ${G.NOM_FORME[f]}.`, figureSeule(f));
+}
+/** ★1 le nombre de côtés. Pièges : ± 1. */
+function vfCotes() {
+  const f = V.rc(["triangle", "carre", "rectangle", "pentagone", "hexagone"] as G.Forme[]), k = G.COTES[f];
+  const vrai = V.pile(), d = vrai ? k : V.piege(k, [k + 1, k - 1]);
+  return V.vf(`Vrai ou faux : cette figure a ${d} côtés.`, vrai, `On compte les côtés en faisant le tour : ${k}.`, figureSeule(f));
+}
+/** ★2 le nombre d'angles droits, sans codage. Pièges : 4 pour un triangle rectangle, 1 pour un carré penché. */
+function vfAnglesDroits() {
+  const f = V.rc(["carre", "rectangle", "triangle_rectangle"] as G.Forme[]), k = G.ANGLES_DROITS[f];
+  const vrai = V.pile(), d = vrai ? k : V.piege(k, [k === 4 ? 1 : 4, k === 4 ? 2 : 2, k + 1]);
+  return V.vf(`Vrai ou faux : elle a ${d} ${d === 1 ? "angle droit" : "angles droits"}.`, vrai, `Avec l'équerre, on trouve ${k} ${k === 1 ? "angle droit" : "angles droits"}.`, figureSeule(f));
+}
+figuresPlanesBank.push(
+  V.gabVf("figures_planes", "ce1_figure_reconnaitre", "ce1_figure_reconnaitre_tpl_vf_nom", 1, "Compte les côtés, regarde s'ils sont égaux et si les angles sont droits.", vfNomFigure),
+  V.gabVf("figures_planes", "ce1_figure_proprietes", "ce1_figure_proprietes_tpl_vf_cotes", 1, "Fais le tour de la figure en comptant les côtés.", vfCotes),
+  V.gabVf("figures_planes", "ce1_angle_droit", "ce1_angle_droit_tpl_vf_compter", 2, "Pose le coin de l'équerre dans chaque angle.", vfAnglesDroits),
+);
