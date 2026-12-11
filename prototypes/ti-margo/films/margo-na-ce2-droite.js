@@ -6,15 +6,35 @@
    Seules les graduations dites sont écrites. Ceinture blanche. Dessins propres à l'épisode (suffixe Na06).
    ============================================================ */
 
-/* Un petit coureur au dossard (silhouette) : (x, yBas), s */
-function coureurNa06(c,x,yBas,s,T,court=1){ c.save(); c.translate(x,yBas); c.scale(s,s); const a=court*Math.sin(T*12)*.6;
-  c.strokeStyle='#1864ab'; c.lineWidth=12; c.lineCap='round';
-  c.beginPath(); c.moveTo(0,-60); c.lineTo(Math.sin(a)*30,-30); c.lineTo(Math.sin(a)*30-8,0); c.stroke();
-  c.beginPath(); c.moveTo(0,-60); c.lineTo(-Math.sin(a)*30,-30); c.lineTo(-Math.sin(a)*30+8,0); c.stroke();
-  c.strokeStyle='#ff6b6b'; c.lineWidth=20; c.beginPath(); c.moveTo(0,-60); c.lineTo(4,-110); c.stroke();
-  c.fillStyle='#fff'; c.fillRect(-8,-100,22,22);
-  c.lineWidth=9; c.beginPath(); c.moveTo(2,-100); c.lineTo(-24*Math.cos(a),-80); c.moveTo(2,-100); c.lineTo(24*Math.cos(a),-80); c.stroke();
-  c.fillStyle='#ffd8a8'; c.beginPath(); c.arc(6,-130,17,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(12,-134,3,0,7); c.fill(); c.restore(); }
+/* TI MARGO qui court (dessin 2D, de profil vers la droite) : (x, yBas), s (≈ 210 px de haut à s = 1) ; court = jambes et bras qui bougent */
+function tiMargoCourtNa06(c,x,yBas,s,T,court=1){ c.save(); c.translate(x,yBas); c.scale(s,s); const a=court*Math.sin(T*12)*.7;
+  const V='#7cc242', VF='#2b8a3e', JA='#ffe066';
+  c.lineCap='round'; c.lineJoin='round';
+  /* la queue, enroulée derrière */
+  c.strokeStyle=V; c.lineWidth=18; c.beginPath(); c.moveTo(-22,-70); c.quadraticCurveTo(-95,-60,-100,-20); c.quadraticCurveTo(-102,6,-76,4); c.stroke();
+  c.strokeStyle=VF; c.lineWidth=3; c.beginPath(); c.moveTo(-22,-80); c.quadraticCurveTo(-106,-70,-110,-20); c.stroke();
+  /* les jambes */
+  for(const [sg,coul] of [[-1,VF],[1,V]]){ const b=sg*a; c.strokeStyle=coul; c.lineWidth=17;
+    c.beginPath(); c.moveTo(0,-62); c.lineTo(Math.sin(b)*34,-32); c.lineTo(Math.sin(b)*34+10,-4); c.stroke();
+    c.fillStyle=coul; c.beginPath(); c.ellipse(Math.sin(b)*34+18,-4,16,7,0,0,7); c.fill(); }
+  /* le bras de derrière */
+  c.strokeStyle=VF; c.lineWidth=13; c.beginPath(); c.moveTo(8,-118); c.lineTo(8-28*Math.cos(a),-92); c.stroke();
+  /* le sac à dos bleu */
+  c.fillStyle='#1c5fb8'; c.strokeStyle='#0b3d7a'; c.lineWidth=4; c.beginPath(); c.roundRect(-46,-140,30,64,10); c.fill(); c.stroke();
+  /* le corps et le ventre jaune */
+  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(0,-98,34,50,.12,0,7); c.fill(); c.stroke();
+  c.fillStyle=JA; c.beginPath(); c.ellipse(14,-94,15,36,.12,0,7); c.fill();
+  c.strokeStyle='#0b3d7a'; c.lineWidth=7; c.beginPath(); c.moveTo(-18,-138); c.lineTo(8,-82); c.stroke();
+  c.fillStyle=VF; for(const [px,py] of [[-14,-108],[-4,-70],[-20,-80]]){ c.beginPath(); c.arc(px,py,4,0,7); c.fill(); }
+  /* le bras de devant */
+  c.strokeStyle=V; c.lineWidth=13; c.beginPath(); c.moveTo(10,-118); c.lineTo(10+30*Math.cos(a),-94); c.stroke();
+  /* la tête, les gros yeux, le sourire */
+  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(22,-166,44,34,0,0,7); c.fill(); c.stroke();
+  for(const [ex,ey] of [[6,-196],[40,-194]]){ c.fillStyle=V; c.beginPath(); c.arc(ex,ey,17,0,7); c.fill(); c.stroke();
+    c.fillStyle='#fff'; c.beginPath(); c.arc(ex,ey-1,12,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(ex+3,ey,7,0,7); c.fill();
+    c.fillStyle='#fff'; c.beginPath(); c.arc(ex+5,ey-3,2.5,0,7); c.fill(); }
+  c.strokeStyle='#5c1f0e'; c.lineWidth=5; c.beginPath(); c.arc(38,-160,18,.1*Math.PI,.7*Math.PI); c.stroke();
+  c.restore(); }
 /* La piste d'athlétisme */
 function pisteNa06(c){ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#69db7c'; c.fillRect(0,300,1056,420);
   c.fillStyle='#e8590c'; c.fillRect(0,470,1056,250); c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=4; for(const y of [530,590,650]){ c.beginPath(); c.moveTo(0,y); c.lineTo(1056,y); c.stroke(); } }
@@ -28,6 +48,8 @@ FILMS['droite']=function(outils){
   const fin=x=>A[x]+DUR[x];
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  /* le pot de plante de la classe, coupé au bord droit derrière la carte : retiré */
+  try{ scene3d.children.forEach(o=>{ if(Math.abs(o.position.x-3.1)<.05&&Math.abs(o.position.z+2.2)<.05) o.visible=false; }); }catch(e){}
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:90px;}'; document.head.append(css);
   const N=s=>s.replace(' ',NBSP);
@@ -41,14 +63,14 @@ FILMS['droite']=function(outils){
   const LAB=['500','1 000','1 500','2 000','2 500','3 000'].map(N);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    pisteNa06(c); c.fillStyle='rgba(31,59,44,.93)'; c.beginPath(); c.roundRect(20,150,1016,400,26); c.fill();
+    pisteNa06(c); c.fillStyle='rgba(31,59,44,.93)'; c.beginPath(); c.roundRect(20,150,1016,430,26); c.fill();
     const ec={0:'0',10:N('5 000')}; if(T<com&&T<q){ if(T<tZero0) delete ec[0]; if(T<tCinq0b) delete ec[10]; }
     const enQ=T>=q&&T<com, enR=T>=r&&T<com, k=enR?tL.filter(t=>T>=t).length:0;
-    const xs=droiteNA(c,T,80,980,400,10,{ecrits:T>=tDroite0?ec:{},taille:48,z:T>=tDroite0?1:0,lueurs:enQ?{6:1}:(T>=com?{8:1}:{}),
+    const xs=droiteNA(c,T,85,950,400,10,{ecrits:T>=tDroite0?ec:{},taille:48,z:T>=tDroite0?1:0,lueurs:enQ?{6:1}:(T>=com?{8:1}:{}),
       pasLueur:enR?(i=>i<k?.8:(T>=tCents&&T<tL[0]?.5:0)):(T<q?(i=>T>=tDix0+i*.1?.5:0):null)});
     if(T<q){ if(T>=tCinq0) etiquetteME(c,'le '+N('5 000')+' mètres',528,80,56,{z:zoom(T,tCinq0,.45),coul:'#1c7ed6'});
       if(T>=tDix0) etiquetteME(c,'10 pas',528,640,56,{z:zoom(T,tDix0,.45),coul:ORANGE});
-      coureurNa06(c,80,388,1.4,T,1);
+      tiMargoCourtNa06(c,90,388,1.1,T,1);
       tab.maj(); return; }
     if(T>=com){ /* à toi : le 8e trait */
       c.fillStyle=CRAIE.jaune; c.beginPath(); c.moveTo(xs(8),330); c.lineTo(xs(8)-20,280); c.lineTo(xs(8)+20,280); c.closePath(); c.fill();
@@ -57,11 +79,11 @@ FILMS['droite']=function(outils){
       if(T>=tHuitC) etiquetteME(c,'le 8e trait',700,80,54,{z:zoom(T,tHuitC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
     /* la question : je suis au 6e trait ; la réponse : 1 pas = 500, je compte 6 pas */
-    coureurNa06(c,xs(6),388,enR?.9:1.15,T,0);
-    if(!enR){ for(let i=1;i<=6;i++) if(T>=tSixiemeQ+i*.08) ecrire(c,String(i),xs(i),470,40,'#adb5bd');
+    tiMargoCourtNa06(c,xs(6)-10,388,enR?.8:.95,T,0);
+    if(!enR){ for(let i=1;i<=6;i++) if(T>=tSixiemeQ+i*.08) ecrire(c,String(i),xs(i),480,54,'#dee2e6');
       if(T>=tOuQ) etiquetteME(c,`où suis-je${NBSP}?`,528,80,56,{z:zoom(T,tOuQ,.45),coul:ROSE,lueur:1}); }
-    else { if(T>=tMille) etiquetteME(c,'10 pas de 500 = '+N('5 000'),528,80,52,{z:zoom(T,tMille,.45),coul:'#1c7ed6'});
-      LAB.forEach((s,i)=>{ if(T>=tL[i]) ecrire(c,s,xs(i+1),i%2?178:232,54*zoom(T,tL[i],.4),i===5?CRAIE.ok:CRAIE.jaune); });
+    else { if(T>=tMille) etiquetteME(c,'10 pas de 500 = '+N('5 000'),528,80,62,{z:zoom(T,tMille,.45),coul:'#1c7ed6'});
+      LAB.forEach((s,i)=>{ if(T>=tL[i]) ecrire(c,s,xs(i+1),i%2?535:470,50*zoom(T,tL[i],.4),i===5?CRAIE.ok:CRAIE.jaune); });
       if(T>=tL[5]) etiquetteME(c,N('3 000 m'),528,640,58,{z:zoom(T,tL[5],.45),coul:'#2b8a3e',lueur:1}); }
     tab.maj();
   }

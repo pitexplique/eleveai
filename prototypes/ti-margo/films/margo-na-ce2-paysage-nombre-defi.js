@@ -89,69 +89,69 @@ FILMS['nombre-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,'left'); };
-      L(tRangeA,'1. je range chaque indice',90,200,CRAIE.jaune); L(tRangeA+.6,'à sa place',150,280);
-      L(tGrosA,'2. le plus grand nombre :',90,420,CRAIE.jaune); L(tGaucheA,'le plus gros chiffre à gauche',150,500,CRAIE.ok);
+      L(tRangeA,'1. je range chaque indice',90,160,CRAIE.jaune,54); L(tRangeA+.6,'à sa place',150,260,CRAIE.blanc,54);
+      L(tGrosA,'2. le plus grand nombre :',90,440,CRAIE.jaune,54); L(tGaucheA,'le plus gros chiffre à gauche',150,550,CRAIE.ok,54);
       tab.maj(); return; }
 
     if(T>=q2){ /* Q2 : les fers 3, 8, 0, 5 ; réponse : rangés 8, 5, 3, 0 */
-      ardoise(c); const rep=T>=r2; const ch=['3','8','0','5'], slot=[2,0,3,1], X=i=>-20+i*140;
-      if(!rep&&T>=tGrandQ2) etiquetteME(c,`le plus grand${NBSP}?`,215,110,52,{z:zoom(T,tGrandQ2,.45),coul:ROSE,lueur:1});
-      if(rep&&T>=tGros2r) etiquetteME(c,'du plus gros au plus petit',215,110,38,{z:zoom(T,tGros2r,.45),coul:ORANGE});
+      ardoise(c); const rep=T>=r2; const ch=['3','8','0','5'], slot=[2,0,3,1], X=i=>-37+i*146;
+      if(!rep&&T>=tGrandQ2) etiquetteME(c,`le plus grand${NBSP}?`,215,110,62,{z:zoom(T,tGrandQ2,.45),coul:ROSE,lueur:1});
+      if(rep&&T>=tGros2r){ etiquetteME(c,'du plus gros',215,68,52,{z:zoom(T,tGros2r,.45),coul:ORANGE}); etiquetteME(c,'au plus petit',215,165,52,{z:zoom(T,tGros2r,.45),coul:ORANGE}); }
       ch.forEach((s,i)=>{ if(T<tF2q[i]) return; const u=rep?entreE(T,tR2[slot[i]],tR2[slot[i]]+.6):0;
-        ferNa07P(c,lerp(X(i)+40,X(slot[i])+40,u),330-Math.sin(u*Math.PI)*90,66*zoom(T,tF2q[i],.4),s,{lueur:rep&&T>=tZero2r&&s==='0'?1:(rep&&u>0&&u<1?1:0)}); });
-      if(rep&&T>=tRes2r) etiquetteME(c,N('8 530'),215,520,76,{z:zoom(T,tRes2r,.45),coul:VERT,lueur:1});
-      if(rep&&T>=tZero2r) etiquetteME(c,'0 aux unités',X(3)+10,430,40,{z:zoom(T,tZero2r,.45),coul:CRAIE.jaune});
+        ferNa07P(c,lerp(X(i)+40,X(slot[i])+40,u),340-Math.sin(u*Math.PI)*90,64*zoom(T,tF2q[i],.4),s,{lueur:rep&&T>=tZero2r&&s==='0'?1:(rep&&u>0&&u<1?1:0)}); });
+      if(rep&&T>=tRes2r) etiquetteME(c,N('8 530'),215,578,86,{z:zoom(T,tRes2r,.45),coul:VERT,lueur:1});
+      if(rep&&T>=tZero2r) etiquetteME(c,'0 aux unités',330,455,46,{z:zoom(T,tZero2r,.45),coul:CRAIE.jaune});
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : le cadenas et ses quatre indices ; réponse : M C D U = 7, 0, 5, 3 */
       ardoise(c); const rep=T>=r1;
-      const pos=[[90,80],[340,80],[90,160],[340,160]], txt=['3 unités','7 milliers','5 dizaines','0 centaine'], col=[CRAIE.r0,CRAIE.r3,CRAIE.r1,CRAIE.r2];
-      const X=mcduNA(c,T,215,rep?300:-999,115,['7','0','5','3'],{tCh:[tR1[0]+.7,tR1[1]+.7,tR1[2]+.7,tR1[3]+.7],z:rep?1:0,
+      const pos=[[80,68],[370,68],[80,165],[370,165]], txt=['3 unités','7 milliers','5 dizaines','0 centaine'], col=[CRAIE.r0,CRAIE.r3,CRAIE.r1,CRAIE.r2];
+      const X=mcduNA(c,T,215,rep?300:-999,128,['7','0','5','3'],{tCh:[tR1[0]+.7,tR1[1]+.7,tR1[2]+.7,tR1[3]+.7],z:rep?1:0,
         lueurs:rep?{m:T>=tR1[0]&&T<tR1[1]?1:0,c:T>=tR1[1]&&T<tR1[2]?1:0,d:T>=tR1[2]&&T<tR1[3]?1:0,u:T>=tR1[3]&&T<tRes1?1:0}:{}});
       const cible={0:'u',1:'m',2:'d',3:'c'}, ordre={0:3,1:0,2:2,3:1};
-      txt.forEach((s,i)=>{ if(!rep){ if(T>=tI1[i]) etiquetteME(c,s,pos[i][0],pos[i][1],40,{z:zoom(T,tI1[i],.45),coul:col[i]}); }
-        else indice(c,T,r1,tR1[ordre[i]],s,pos[i][0],pos[i][1],X[cible[i]],300,40,col[i]); });
+      txt.forEach((s,i)=>{ if(!rep){ if(T>=tI1[i]) etiquetteME(c,s,pos[i][0],pos[i][1],48,{z:zoom(T,tI1[i],.45),coul:col[i]}); }
+        else indice(c,T,r1,tR1[ordre[i]],s,pos[i][0],pos[i][1],X[cible[i]],300,48,col[i]); });
       const code=rep?['7','0','5','3'].map((s,i)=>T>=tR1[i]+.7?s:'?'):['?','?','?','?'];
-      if(T>=tCadQ) cadenasNa07P(c,rep?170:215,rep?600:470,rep?230:260,code,{ouvert:rep?entreE(T,tOuvre,tOuvre+.6):0,lueur:rep&&T>=tOuvre?1:0});
-      if(rep&&T>=tRes1) etiquetteME(c,N('7 053'),400,600,60,{z:zoom(T,tRes1,.45),coul:VERT,lueur:1});
-      if(!rep&&T>=tQuelQ) etiquetteME(c,`le code${NBSP}?`,215,640,48,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1});
+      if(T>=tCadQ) cadenasNa07P(c,rep?120:215,rep?600:470,rep?230:260,code,{ouvert:rep?entreE(T,tOuvre,tOuvre+.6):0,lueur:rep&&T>=tOuvre?1:0});
+      if(rep&&T>=tRes1) etiquetteME(c,N('7 053'),392,600,64,{z:zoom(T,tRes1,.45),coul:VERT,lueur:1});
+      if(!rep&&T>=tQuelQ) etiquetteME(c,`le code${NBSP}?`,215,645,60,{z:zoom(T,tQuelQ,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=ze){ /* 03 : un indice « 0 centaine » garde sa case */
       ardoise(c);
       if(T>=tZero3) etiquetteME(c,'0 centaine',510,110,56,{z:zoom(T,tZero3,.45),coul:CRAIE.r2});
       mcduNA(c,T,510,420,190,['','0','',''],{tCh:[0,tCase3,0,0],lueurs:{c:T>=tZero3?1:0}});
-      if(T>=tCase3) etiquetteME(c,'la case garde son 0',510,640,46,{z:zoom(T,tCase3,.45),coul:CRAIE.ok});
+      if(T>=tCase3) etiquetteME(c,'la case garde son 0',510,645,58,{z:zoom(T,tCase3,.45),coul:CRAIE.ok});
       tab.maj(); return; }
 
     if(T>=pg){ /* 02 : les fers 4, 1, 7, 2 se rangent : 7, 4, 2, 1 */
       ardoise(c); const ch=['4','1','7','2'], slot=[1,3,0,2], X=i=>180+i*220;
-      if(T>=pg+.6) etiquetteME(c,'le plus grand nombre',510,80,56,{z:zoom(T,pg+.6,.45),coul:ROSE,lueur:1});
-      if(T>=tGros2) etiquetteME(c,'le plus gros chiffre',510,170,48,{z:zoom(T,tGros2,.45),coul:ORANGE});
-      if(T>=tForte2) etiquetteME(c,'à la place la plus forte',510,240,44,{z:zoom(T,tForte2,.45),coul:BLEU});
+      if(T>=pg+.6) etiquetteME(c,'le plus grand nombre',510,55,56,{z:zoom(T,pg+.6,.45),coul:ROSE,lueur:1});
+      if(T>=tGros2) etiquetteME(c,'le plus gros chiffre',510,145,50,{z:zoom(T,tGros2,.45),coul:ORANGE});
+      if(T>=tForte2) etiquetteME(c,'à la place la plus forte',510,230,50,{z:zoom(T,tForte2,.45),coul:BLEU});
       ch.forEach((s,i)=>{ if(T<tF2[i]) return; const u=entreE(T,tRes2-.2+slot[i]*.15,tRes2+.5+slot[i]*.15);
-        ferNa07P(c,lerp(X(i),X(slot[i]),u),430-Math.sin(u*Math.PI)*110,80*zoom(T,tF2[i],.4),s,{lueur:T<tRes2&&T<tF2[i]+.8?1:0}); });
-      if(T>=tRes2) etiquetteME(c,N('7 421'),510,630,80,{z:zoom(T,tRes2+.6,.45),coul:VERT,lueur:1});
+        ferNa07P(c,lerp(X(i),X(slot[i]),u),450-Math.sin(u*Math.PI)*90,100*zoom(T,tF2[i],.4),s,{lueur:T<tRes2&&T<tF2[i]+.8?1:0}); });
+      if(T>=tRes2) etiquetteME(c,N('7 421'),510,635,94,{z:zoom(T,tRes2+.6,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
     if(T>=ind){ /* 01 : quatre indices en désordre ; chacun file dans sa case M C D U → 2 164 */
       ardoise(c);
-      const X=mcduNA(c,T,510,430,200,['2','1','6','4'],{tCh:[tM1+.7,tC1+.7,tD1+.7,tU1+.7],
+      const X=mcduNA(c,T,510,452,200,['2','1','6','4'],{tCh:[tM1+.7,tC1+.7,tD1+.7,tU1+.7],
         lueurs:{m:T>=tM1&&T<tC1?1:0,c:T>=tC1&&T<tD1?1:0,d:T>=tD1&&T<tU1?1:0,u:T>=tU1&&T<tNb1?1:0}});
-      const cartes=[['6 dizaines',60,110,'d',tD1,CRAIE.r1],['2 milliers',350,70,'m',tM1,CRAIE.r3],['4 unités',660,120,'u',tU1,CRAIE.r0],['1 centaine',960,80,'c',tC1,CRAIE.r2]];
-      cartes.forEach(([s,x,y,r,t,coul],i)=>indice(c,T,ind+.3+i*.25,t,s,x,y,X[r],430,50,coul));
-      if(T>=tRange1&&T<tM1) etiquetteME(c,'chaque indice à sa place',510,655,50,{z:zoom(T,tRange1,.45),coul:BLEU});
-      if(T>=tNb1) etiquetteME(c,N('2 164'),510,660,76,{z:zoom(T,tNb1,.45),coul:VERT,lueur:1});
+      const cartes=[['6 dizaines',120,62,'d',tD1,CRAIE.r1],['2 milliers',390,172,'m',tM1,CRAIE.r3],['4 unités',650,62,'u',tU1,CRAIE.r0],['1 centaine',900,172,'c',tC1,CRAIE.r2]];
+      cartes.forEach(([s,x,y,r,t,coul],i)=>indice(c,T,ind+.3+i*.25,t,s,x,y,X[r],452,58,coul));
+      if(T>=tRange1&&T<tM1) etiquetteME(c,'chaque indice à sa place',510,655,58,{z:zoom(T,tRange1,.45),coul:BLEU});
+      if(T>=tNb1) etiquetteME(c,N('2 164'),510,655,90,{z:zoom(T,tNb1,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
     /* l'accroche : la forge, Karim et un cheval calme, l'armoire au cadenas */
     forgeNa07P(c,T);
-    cadenasNa07P(c,910,400,110,['?','?','?','?']);
+    cadenasNa07P(c,920,420,150,['?','?','?','?']);
     chevalNa07P(c,430,690,1,T);
     karimNa07P(c,150,700,.95,{T,frappe:T<tFers0+1.5?1:0});
     if(T>=tKarim0) etiquetteME(c,'Karim',560,90,56,{z:zoom(T,tKarim0,.45),coul:BLEU});
     if(T>=tMar0) etiquetteME(c,'maréchal-ferrant',560,175,48,{z:zoom(T,tMar0,.45),coul:VERT});
-    if(T>=tFers0) ferNa07P(c,690,300,54,null,{lueur:T<tFers0+1.2?1:0});
+    if(T>=tFers0) ferNa07P(c,690,300,70,null,{lueur:T<tFers0+1.2?1:0});
     if(T>=tDefis0) etiquetteME(c,`2 défis${NBSP}!`,910,120,56,{z:zoom(T,tDefis0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
