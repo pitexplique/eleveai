@@ -139,7 +139,7 @@ FILMS['division-defi']=function(outils){
     if(T>=tMoins3) etiquetteME(c,'moins de voyages',528,660,58,{z:zoom(T,tMoins3,.45),coul:BLEU,lueur:1});
   }
   /* Q1 : 22 cyclistes, 5 par voyage ; réponse : 4 voyages pleins, reste 2, un voyage de plus : 5 voyages */
-  const XB1=[[132,295],[382,295],[132,435],[382,435],[140,558]];
+  const XB1=[[128,286],[384,286],[128,436],[384,436],[128,586]];
   function question1(c,T){ const enR=T>=r1;
     if(!enR){
       for(let n=0;n<22;n++){ const t=t22Q+n*.03; if(T>=t) personneMd25PE(c,256+((n%8)-3.5)*60,282+Math.floor(n/8)*112,88,{k:n,velo:true}); }
@@ -147,14 +147,16 @@ FILMS['division-defi']=function(outils){
       if(T>=tCinqQ) bacMd25PE(c,256,592,380,{places:5,n:0,z:zoom(T,tCinqQ,.4),h:90});
       if(T>=tVoyQ) etiquetteME(c,'5 par voyage',256,672,52,{z:zoom(T,tVoyQ,.45),coul:ORANGE});
       return; }
-    formuleMd25PE(c,T,256,52,['4','×','5','=','20'],[tQuatreR,tFoisR,tCinqR,tVingtR,tVingtR],70,FB);
-    formuleMd25PE(c,T,256,138,['22','−','20','=','2'],[tResteR,tResteR,tResteR,tResteR,tDeuxR],70,FB);
-    for(let k=0;k<5;k++){ const cinq=k===4, t=cinq?tUnR:r1+.3+k*.2; if(T>=t) bacMd25PE(c,XB1[k][0],XB1[k][1],236,{places:5,n:cinq?2:5,z:zoom(T,t,.4),h:86,velo:true,lueur:cinq&&T<tCinqR2?1:0}); }
-    if(T>=tCinqR2) etiquetteME(c,'5 voyages',140,662,50,{z:zoom(T,tCinqR2,.45),coul:VERT,lueur:T<tQuatreR2?1:0});
-    if(T>=tQuatreR2){ ecrire(c,'4 voyages',378,560,48*Math.min(1.06,zoom(T,tQuatreR2,.4)),CRAIE.faux); barreMd25PE(c,378,560,205,entreE(T,tOublier,tOublier+.5)); }
+    formuleMd25PE(c,T,256,46,['4','×','5','=','20'],[tQuatreR,tFoisR,tCinqR,tVingtR,tVingtR],64,FB);
+    formuleMd25PE(c,T,256,118,['22','−','20','=','2'],[tResteR,tResteR,tResteR,tResteR,tDeuxR],64,FB);
+    for(let k=0;k<5;k++){ const cinq=k===4, t=cinq?tUnR:r1+.3+k*.2; if(T>=t) bacMd25PE(c,XB1[k][0],XB1[k][1],250,{places:5,n:cinq?2:5,z:zoom(T,t,.4),h:104,velo:true,lueur:cinq&&T<tCinqR2?1:0}); }
+    if(T>=tCinqR2) etiquetteME(c,'5 voyages',378,516,46,{z:zoom(T,tCinqR2,.45),coul:VERT,lueur:T<tQuatreR2?1:0});
+    if(T>=tQuatreR2){ ecrire(c,'4 voyages',378,622,48*Math.min(1.06,zoom(T,tQuatreR2,.4)),CRAIE.faux); barreMd25PE(c,378,622,205,entreE(T,tOublier,tOublier+.5)); }
   }
   /* Q2 : 47 tickets en carnets de 10 ; réponse : 4 carnets complets ; 7 tickets ne font pas un carnet */
-  function question2(c,T){ const enR=T>=r2;
+  const F2=fin('05b-reponse')+.8;
+  function question2(c,T){ const enR=T>=r2; c.save(); c.translate(272*entreE(T,F2,F2+.45),0); question2b(c,T,enR); c.restore(); }
+  function question2b(c,T,enR){
     if(!enR){ let n=0;
       [10,10,9,9,9].forEach((nb,rg)=>{ for(let i=0;i<nb;i++){ const t=t47Q+n*.02; if(T>=t) ticketMd25PE(c,256+(i-(nb-1)/2)*48+(rg%2?8:0),470-rg*48,44,['#ffd43b','#ffa8a8','#a5d8ff'][n%3]); n++; } });
       if(T>=t47Q) etiquetteME(c,'47 tickets',256,70,58,{z:zoom(T,t47Q,.45),coul:ROSE});
@@ -162,11 +164,11 @@ FILMS['division-defi']=function(outils){
       if(T>=tDixQ) etiquetteME(c,'carnets de 10',256,170,54,{z:zoom(T,tDixQ,.45),coul:ORANGE});
       return; }
     formuleMd25PE(c,T,256,70,['4','×','10','=','40'],[tQuatreS,tFoisS,tDixS,t40S,t40S],76,FB);
-    for(let k=0;k<4;k++){ const t=tQuatreS+k*.15; if(T>=t) carnetMd25PE(c,70+k*122,300,112,{z:zoom(T,t,.4)}); }
-    if(T>=tCarnetsS) etiquetteME(c,'4 carnets complets',256,385,52,{z:zoom(T,tCarnetsS,.45),coul:VERT,lueur:T<tSeptS?1:0});
-    if(T>=tSeptS){ for(let i=0;i<7;i++) ticketMd25PE(c,256+(i-3)*66,472,56,['#ffd43b','#ffa8a8','#a5d8ff'][i%3]);
-      etiquetteME(c,'7 tickets',256,552,52,{z:zoom(T,tSeptS,.45),coul:ORANGE}); }
-    if(T>=tFontS) etiquetteME(c,'pas un carnet',256,645,52,{z:zoom(T,tFontS,.45),coul:'#c92a2a',lueur:T>=tCette?1:0});
+    for(let k=0;k<4;k++){ const t=tQuatreS+k*.15; if(T>=t) carnetMd25PE(c,62+k*122,290,112,{z:zoom(T,t,.4)}); }
+    if(T>=tCarnetsS) etiquetteME(c,'4 carnets complets',250,372,48,{z:zoom(T,tCarnetsS,.45),coul:VERT,lueur:T<tSeptS?1:0});
+    if(T>=tSeptS){ for(let i=0;i<7;i++) ticketMd25PE(c,256+(i-3)*66,452,56,['#ffd43b','#ffa8a8','#a5d8ff'][i%3]);
+      etiquetteME(c,'7 tickets',256,525,52,{z:zoom(T,tSeptS,.45),coul:ORANGE}); }
+    if(T>=tFontS) etiquetteME(c,'pas un carnet',256,650,52,{z:zoom(T,tFontS,.45),coul:'#c92a2a',lueur:T>=tCette?1:0});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
