@@ -1,6 +1,6 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
-import { reglesEcriture } from "./entiers";
+import { reglesEcriture, choixVraiFaux, verdictVraiFaux } from "./entiers";
 import { corrigerCalcul, nombresDecimaux, val, evaluer } from "./calcul-mental";
 
 // Rempli par la réparation du 06/10/2026 (voir types.ts).
@@ -165,7 +165,37 @@ function corrigerDeuxEtapes(q: TutorGeneratedQuestionV4): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR L'OPÉRATION POSÉE : le dessin montre un
+// résultat ; on relit les nombres posés, on refait l'opération et on décide.
+export function corrVfPose(q: TutorGeneratedQuestionV4): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "calcul_pose") return ["il faut une opération posée"];
+  const p = choixVraiFaux(q);
+  if (c.display?.showRetenues) p.push("le dessin montre des retenues");
+  if (/\d/.test(q.text)) p.push("la phrase recopie des nombres : tout se lit sur le dessin");
+  const [a, b] = (c.numbers ?? []).map(val);
+  let vrai: boolean | null = null;
+  if (c.operation === "division") {
+    const d = c.division ?? {};
+    if (val(d.dividende) !== a || val(d.diviseur) !== b) p.push("la potence ne reprend pas les nombres posés");
+    if (d.quotient === undefined || d.reste === undefined) return [...p, "quotient ou reste absent"];
+    const [qq, r] = [val(d.quotient), val(d.reste)];
+    vrai = b * qq + r === a && r < b && r >= 0;
+  } else {
+    if (c.result === undefined) return [...p, "pas de résultat à vérifier"];
+    const juste = { addition: a + b, soustraction: a - b, multiplication: a * b }[c.operation as "addition"];
+    if (juste === undefined) return [...p, `opération inconnue ${c.operation}`];
+    vrai = proche(val(c.result), juste);
+  }
+  if (/division/.test(q.text) !== (c.operation === "division")) p.push("la phrase ne nomme pas l'opération dessinée");
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  entier_addition_posee_tpl_vf_dessin: corrVfPose,
+  entier_soustraction_posee_tpl_vf_dessin: corrVfPose,
+  entier_multiplication_posee_tpl_vf_dessin: corrVfPose,
+  entier_division_posee_tpl_vf_dessin: corrVfPose,
   "6e_entier_division_posee_tpl_1_sans_reste": corrigerPose("quotient"),
   "6e_entier_division_posee_tpl_2_avec_reste": corrigerEuclide,
   "6e_entier_division_posee_tpl_3_verification": corrigerEgalites(/ × .* \+ /),

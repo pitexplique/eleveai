@@ -2,6 +2,7 @@
 
 import type {
   TutorBankItemV4,
+  TutorGeneratedQuestionV4,
   CalculPoseCanvasData,
 } from "@/lib/tutor-v4/types";
 
@@ -37,7 +38,7 @@ function cpe(def: string, meth: string, calc: string, ccl: string) {
 // nombres changeaient). La division s'écrit « ÷ », jamais « / ».
 // Correcteurs : correcteurs/calcul-pose.ts.
 import { PRENOMS, pick, de, voyelle, type Prenom } from "./entiers.bank";
-import { nb, attendus, il, Il, situOk, type Situ2 } from "./calcul-mental.bank";
+import { nb, attendus, il, Il, situOk, type Situ2, vfQcm, proposer } from "./calcul-mental.bank";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
 const TITRES: Record<"addition" | "soustraction" | "multiplication" | "division", string> = {
@@ -795,7 +796,91 @@ function genDeuxEtapesPose() {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie, fractions,
+// décimaux et durées 6e). Frédéric : « trop de phrases ; il manque des
+// questions courtes, style vrai ou faux, avec dessin » ; « il y a des élèves
+// faibles ». Ici le dessin est l'opération posée AVEC un résultat : juste, ou
+// tombé dans l'erreur classique (retenue oubliée, « le petit chiffre ôté du
+// grand », reste plus grand que le diviseur). L'élève vérifie, il ne recopie pas.
+// Correcteurs : correcteurs/calcul-pose.ts (corrVfPose).
+// =====================================================================
+const vfChiffres = (n: number) => String(n).split("").reverse().map(Number);
+/** a + b colonne par colonne, sans reporter les retenues. */
+function vfAddOubli(a: number, b: number) {
+  const x = vfChiffres(a), y = vfChiffres(b);
+  return Number(Array.from({ length: Math.max(x.length, y.length) }, (_, i) => ((x[i] ?? 0) + (y[i] ?? 0)) % 10).reverse().join(""));
+}
+/** a − b en ôtant toujours le petit chiffre du grand. */
+function vfPetitDuGrand(a: number, b: number) {
+  const x = vfChiffres(a), y = vfChiffres(b);
+  return Number(x.map((c, i) => Math.abs(c - (y[i] ?? 0))).reverse().join(""));
+}
+/** a × k (k à un chiffre) sans reporter les retenues. */
+function vfMulOubli(a: number, k: number) {
+  const x = vfChiffres(a);
+  return Number(x.map((c, i) => (i === x.length - 1 ? c * k : (c * k) % 10)).reverse().join(""));
+}
+function poseVf(op: Op, a: number, b: number, result: string, division?: { quotient: string; reste: string }) {
+  return calculPoseCanvas({
+    operation: op,
+    title: TITRES[op],
+    numbers: [nb(a), nb(b)],
+    ...(op === "division" ? { division: { dividende: nb(a), diviseur: nb(b), ...division } } : { result }),
+    display: { showResult: true, showRetenues: false },
+  });
+}
+const PHRASES_POSE = ["Vrai ou faux : ce calcul posé est juste.", "Vrai ou faux : ce résultat est juste.", "Vrai ou faux : l’opération posée est juste."];
+/** ★1 : addition posée, au moins une retenue. Piège : retenue oubliée. */
+function genVfPoseAddition(): TutorGeneratedQuestionV4 {
+  let a = 0, b = 0;
+  do { a = randomInt(105, 789); b = randomInt(105, 789); } while (vfAddOubli(a, b) === a + b || a + b > 999);
+  const s = a + b;
+  const dit = proposer(s, [vfAddOubli(a, b), vfAddOubli(a, b), s + 10, s - 10], Math.random() < 0.5);
+  return vfQcm(pick(PHRASES_POSE), dit === s,
+    cpe("on additionne colonne par colonne, en partant des unités.", "quand une colonne dépasse 9, on écrit les unités et on retient 1 dans la colonne suivante.", `${nb(a)} + ${nb(b)} = ${nb(s)}${dit !== s ? `, et non ${nb(dit)}` : ""}.`, dit === s ? "le calcul est juste." : "le calcul est faux : une retenue a été oubliée ou mal reportée."),
+    poseVf("addition", a, b, nb(dit)));
+}
+/** ★1 : soustraction posée avec une retenue. Piège : ôter le petit chiffre du grand. */
+function genVfPoseSoustraction(): TutorGeneratedQuestionV4 {
+  let a = 0, b = 0;
+  do { a = randomInt(312, 987); b = randomInt(105, a - 100); } while (vfPetitDuGrand(a, b) === a - b);
+  const d = a - b;
+  const dit = proposer(d, [vfPetitDuGrand(a, b), vfPetitDuGrand(a, b), d + 10], Math.random() < 0.5);
+  return vfQcm(pick(PHRASES_POSE), dit === d,
+    cpe("on soustrait colonne par colonne, en partant des unités.", "si le chiffre du haut est trop petit, on ajoute 10 en haut et 1 au chiffre du bas de la colonne suivante.", `${nb(a)} − ${nb(b)} = ${nb(d)}${dit !== d ? `, et non ${nb(dit)}` : ""}. On vérifie : ${nb(d)} + ${nb(b)} = ${nb(a)}.`, dit === d ? "le calcul est juste." : "le calcul est faux : on n'ôte pas le petit chiffre du grand, on fait une retenue."),
+    poseVf("soustraction", a, b, nb(dit)));
+}
+/** ★2 : multiplication par un chiffre. Pièges : retenues oubliées, une fois de trop. */
+function genVfPoseMultiplication(): TutorGeneratedQuestionV4 {
+  let a = 0, k = 0;
+  do { a = randomInt(23, 389); k = randomInt(3, 9); } while (vfMulOubli(a, k) === a * k);
+  const s = a * k;
+  const dit = proposer(s, [vfMulOubli(a, k), vfMulOubli(a, k), s + a, s - a], Math.random() < 0.5);
+  return vfQcm(pick(PHRASES_POSE), dit === s,
+    cpe("on multiplie chaque chiffre, en partant des unités.", "on ajoute la retenue au produit de la colonne suivante.", `${nb(a)} × ${k} = ${nb(s)}${dit !== s ? `, et non ${nb(dit)}` : ""}.`, dit === s ? "le calcul est juste." : "le calcul est faux."),
+    poseVf("multiplication", a, k, nb(dit)));
+}
+/** ★2 : division posée. Pièges : reste plus grand que le diviseur, quotient de 1 de trop. */
+function genVfPoseDivision(): TutorGeneratedQuestionV4 {
+  const d = randomInt(3, 9), q = randomInt(12, 99), r = randomInt(0, d - 1);
+  const a = d * q + r;
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = [[q - 1, r + d], [q + 1, r]];
+  const [qd, rd] = vrai ? [q, r] : pick(pieges);
+  return vfQcm(pick(["Vrai ou faux : cette division est juste.", "Vrai ou faux : cette division posée est juste."]), vrai,
+    cpe("dans une division euclidienne, dividende = diviseur × quotient + reste, avec un reste plus petit que le diviseur.", "on vérifie l'égalité, puis on regarde le reste.", `${nb(a)} = ${d} × ${q} + ${r}, et ${r} < ${d}.${vrai ? "" : ` Avec quotient ${qd} et reste ${rd} : ${d} × ${qd} + ${rd} = ${nb(d * qd + rd)}${rd >= d ? `, mais le reste ${rd} n'est pas plus petit que ${d}` : ""}.`}`, vrai ? "la division est juste." : "la division est fausse."),
+    poseVf("division", a, d, "", { quotient: nb(qd), reste: nb(rd) }));
+}
+function gabVfPose(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "entier_calcul_pose", microId, difficulty, theme: "neutral", hint, tags: ["entier_calcul_pose", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const calculPoseBank: TutorBankItemV4[] = [
+  gabVfPose("entier_addition_posee_tpl_vf_dessin", "entier_addition_posee", 1, "Refais l’addition colonne par colonne : as-tu une retenue ?", genVfPoseAddition),
+  gabVfPose("entier_soustraction_posee_tpl_vf_dessin", "entier_soustraction_posee", 1, "Vérifie : le résultat + le nombre du bas doit redonner le nombre du haut.", genVfPoseSoustraction),
+  gabVfPose("entier_multiplication_posee_tpl_vf_dessin", "entier_multiplication_posee", 2, "Refais la multiplication en partant des unités, avec les retenues.", genVfPoseMultiplication),
+  gabVfPose("entier_division_posee_tpl_vf_dessin", "entier_division_posee", 2, "Diviseur × quotient + reste = dividende ? Et le reste est-il plus petit que le diviseur ?", genVfPoseDivision),
   /* =========================
      POSE_ADDITION
   ========================= */
