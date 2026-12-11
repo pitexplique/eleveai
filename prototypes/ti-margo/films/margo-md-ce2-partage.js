@@ -24,9 +24,7 @@ function ballonMd21E(c,x,y,r){ c.fillStyle='#fab005'; c.strokeStyle='#e67700'; c
 /* Le gymnase : mur, but de handball au fond, parquet et ses lignes */
 function gymnaseMd21E(c){ c.fillStyle='#e9ecef'; c.fillRect(-200,-200,1456,420); c.fillStyle='#ced4da'; for(let k=0;k<10;k++) c.fillRect(-40+k*120,-200,6,420);
   c.fillStyle='#e8a86b'; c.fillRect(-200,220,1456,700); c.strokeStyle='rgba(138,90,43,.3)'; c.lineWidth=3; for(let y=260;y<760;y+=48){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); }
-  c.strokeStyle='#1c7ed6'; c.lineWidth=7; c.beginPath(); c.ellipse(528,230,330,120,0,0,Math.PI); c.stroke();
-  c.strokeStyle='#e03131'; c.lineWidth=10; c.strokeRect(640,60,256,160); c.strokeStyle='rgba(73,80,87,.35)'; c.lineWidth=2;
-  for(let x=660;x<896;x+=22){ c.beginPath(); c.moveTo(x,64); c.lineTo(x,216); c.stroke(); } for(let y=82;y<216;y+=22){ c.beginPath(); c.moveTo(644,y); c.lineTo(892,y); c.stroke(); } }
+ }
 
 FILMS['partage']=function(outils){
   const NBSP=' ';
@@ -48,7 +46,7 @@ FILMS['partage']=function(outils){
   const finTitre=tAu0-.08;
 
   /* 28 joueurs mélangés (7 colonnes × 4 rangées) ; à la réponse, chacun rejoint la rangée de sa couleur */
-  const COUL=['#e03131','#1c7ed6','#2b8a3e','#f59f00'], XJ=j=>95+j*125, YR=[330,430,530,630], HJ=92;
+  const COUL=['#e03131','#1c7ed6','#2b8a3e','#f59f00'], XJ=j=>95+j*125, YR=[352,446,540,634], HJ=90;
   const J=[]; const vus=[0,0,0,0];
   for(let k=0;k<28;k++){ const g=(3*k)%4, i=k%7, rg=Math.floor(k/7); J.push({g,x0:XJ(i),y0:YR[rg],x1:XJ(vus[g]),y1:YR[g],k}); vus[g]++; }
 
@@ -69,8 +67,8 @@ FILMS['partage']=function(outils){
     if(!enR){
       if(T>=t28_0){ const deux=T>=tQuatre0; bandeauE(c,528,85,deux?940:560,120,entreE(T,t28_0-.2,t28_0+.1));
         ecrire(c,deux?`28 enfants, 4 équipes`:'28 enfants',528,85,(deux?66:76)*Math.min(1.04,zoom(T,deux?tQuatre0:t28_0,.4)),CRAIE.blanc); }
-      if(T<q&&T>=tPareilles0) etiquetteME(c,'pareilles',300,178,50,{z:zoom(T,tPareilles0,.45),coul:'#c2255c'});
-      if(T>=q&&T>=tChaqueQ) etiquetteME(c,`combien par équipe${NBSP}?`,310,178,44,{z:zoom(T,tChaqueQ,.45),coul:'#c2255c',lueur:1});
+      if(T<q&&T>=tPareilles0) etiquetteME(c,'pareilles',528,172,46,{z:zoom(T,tPareilles0,.45),coul:'#c2255c'});
+      if(T>=q&&T>=tChaqueQ) etiquetteME(c,`combien par équipe${NBSP}?`,528,170,42,{z:zoom(T,tChaqueQ,.45),coul:'#c2255c',lueur:1});
     } else {
       bandeauE(c,528,85,720,120,1);
       if(T<tCar) formuleE(c,T,528,85,['28','÷','4','=','7'],[t28R,tDivR,tQuatreR,tSeptR,tSeptR],84,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);

@@ -168,7 +168,7 @@ FILMS['partage']=function(outils){
       for(let k=0;k<30;k++){ const t=t30Q+k*.03; if(T>=t) poissonMd21PE(c,70+(k%6)*74,110+Math.floor(k/6)*48,54); }
       if(T>=t30Q) etiquetteME(c,'30 poissons',256,48,48,{z:zoom(T,t30Q,.45),coul:BLEU});
       if(T>=tSeauxQ) seauMd21PE(c,180,590,130,'5',{z:zoom(T,tSeauxQ,.4),poissons:5});
-      if(T>=tCinqQ) etiquetteME(c,'seaux de 5',405,520,46,{z:zoom(T,tCinqQ,.45),coul:ORANGE});
+      if(T>=tCinqQ) etiquetteME(c,'seaux de 5',365,520,40,{z:zoom(T,tCinqQ,.45),coul:ORANGE});
       if(T>=tCombienQ2) etiquetteME(c,`combien de seaux${NBSP}?`,256,668,44,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
     formuleMd21PE(c,T,256,70,['30','÷','5','=','6'],[t30R,tDivR2,tCinqR,tSixS,tSixS],72,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     for(let i=0;i<6;i++){ const t=r2+.3+i*((tSixS-r2-.4)/6); if(T>=t) seauMd21PE(c,90+(i%3)*165,i<3?340:540,96,'5',{z:zoom(T,t,.4),poissons:5,lueur:T>=tSixS&&T<tCar2?.7:0}); }
