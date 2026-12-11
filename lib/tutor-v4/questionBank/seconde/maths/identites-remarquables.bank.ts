@@ -11,8 +11,9 @@
 // Niveau 5 etoiles : items avec racines carrees (certains profs les introduisent ici).
 // PERIMETRE BO. Conventions : LaTeX, regle QCM.
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import * as V from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -44,7 +45,128 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Un carré découpé en morceaux, les
+ * côtés écrits ; l'aire d'une couleur se LIT sur le dessin (aucune aire écrite).
+ * Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-identites-remarquables.ts.
+ * Les aides d'aires (grilleAires, polyL) servent aussi aux banques
+ * developpement-factorisation et expressions-litterales.
+ * ===================================================================== */
+export const FOND_AIRE = { bleue: "#bfdbfe", orange: "#fed7aa", verte: "#bbf7d0", blanche: "#ffffff" } as const;
+/**
+ * Un rectangle découpé en grille : colonnes (largeur dessinée, côté écrit dessous),
+ * lignes de haut en bas (hauteur dessinée, côté écrit à gauche), un fond par case.
+ * Les côtés s'écrivent en texte (« x − 3 ») ; aucune aire n'est écrite.
+ */
+export function grilleAires(cols: { l: string; w: number }[], rows: { l: string; h: number }[], fonds: string[][], description = "Un carré découpé"): CanvasFigure {
+  const xs = [0];
+  for (const c of cols) xs.push(V.r6(xs[xs.length - 1] + c.w));
+  const ys = [V.r6(rows.reduce((s, r) => s + r.h, 0))];
+  for (const r of rows) ys.push(V.r6(ys[ys.length - 1] - r.h));
+  const id = (i: number, j: number) => `G${i}_${j}`;
+  const points = ys.flatMap((y, i) => xs.map((x, j) => ({ id: id(i, j), x, y, cache: true })));
+  const polygones = rows.flatMap((_, i) => cols.map((_, j) => ({ sommets: [id(i, j), id(i, j + 1), id(i + 1, j + 1), id(i + 1, j)], fond: fonds[i][j] })));
+  const n = rows.length;
+  const segments = [
+    ...cols.map((c, j) => ({ a: id(n, j), b: id(n, j + 1), texte: c.l, sansTrait: true })),
+    ...rows.map((r, i) => ({ a: id(i, 0), b: id(i + 1, 0), texte: r.l, sansTrait: true })),
+  ];
+  return { kind: "construction", points, polygones, segments, largeur: 300, hauteurMax: 260, description } as CanvasFigure;
+}
+/** Un polynôme a·x² + b·x + c écrit en LaTeX : « x^2 + 6x + 9 », « x^2 - 9 », « 3x ». */
+export function polyL(a: number, b: number, c: number): string {
+  const t: string[] = [];
+  const terme = (k: number, corps: string) => {
+    if (k === 0) return;
+    const abs = Math.abs(k);
+    const ecrit = corps && abs === 1 ? corps : `${abs}${corps}`;
+    t.push(t.length ? `${k < 0 ? "-" : "+"} ${ecrit}` : `${k < 0 ? "-" : ""}${ecrit}`);
+  };
+  terme(a, "x^2");
+  terme(b, "x");
+  terme(c, "");
+  return t.length ? t.join(" ") : "0";
+}
+const gabVfIr = V.gabaritVf("seconde", "identites_remarquables_2de");
+/** Le carré de côté x + k découpé : x² en bleu, les deux rectangles kx en orange, k² en vert. */
+function carreSomme() {
+  const k = V.ent(1, 6);
+  const wk = V.r6(1 + 0.4 * k);
+  const cols = [{ l: "x", w: 5 }, { l: String(k), w: wk }];
+  const rows = [{ l: String(k), h: wk }, { l: "x", h: 5 }];
+  const F = FOND_AIRE;
+  return { k, cv: grilleAires(cols, rows, [[F.orange, F.verte], [F.bleue, F.orange]]) };
+}
+/** ★1 : l'aire orange (les deux rectangles) vaut 2kx ? Pièges : un seul rectangle, x + k, k². */
+function genVfIrRect() {
+  const { k, cv } = carreSomme();
+  const juste = polyL(0, 2 * k, 0);
+  const faux = [polyL(0, k, 0), `x + ${k}`, polyL(0, 0, k * k), polyL(0, 2, k), polyL(k, 0, 0)].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire orange vaut $${e}$.`, vrai, `Chaque rectangle orange mesure $x$ sur $${k}$ : son aire est $${polyL(0, k, 0)}$. Les deux ensemble : $${juste}$.`, cv);
+}
+/** ★1 : l'aire totale (x + k)² vaut x² + 2kx + k² ? Pièges : oublier le double produit, ne le compter qu'une fois, k au lieu de k². */
+function genVfIrSomme() {
+  const { k, cv } = carreSomme();
+  const juste = polyL(1, 2 * k, k * k);
+  const faux = [polyL(1, 0, k * k), polyL(1, k, k * k), polyL(1, 2 * k, k), polyL(1, 2 * k, 2 * k)].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : l'aire totale vaut $${e}$.`,
+    vrai,
+    `Le carré bleu fait $x^2$, les deux rectangles orange $${polyL(0, 2 * k, 0)}$, le carré vert $${k * k}$ : $(x + ${k})^2 = ${juste}$.`,
+    cv,
+  );
+}
+/** ★2 : dans le carré de côté x, le carré bleu de côté x − k a pour aire x² − 2kx + k² ? Pièges : x² − k², le signe de k², un seul produit. */
+function genVfIrDiff() {
+  const k = V.ent(1, 5);
+  const wk = V.r6(1 + 0.3 * k);
+  const F = FOND_AIRE;
+  const cv = grilleAires(
+    [{ l: `x − ${k}`, w: 5 }, { l: String(k), w: wk }],
+    [{ l: String(k), h: wk }, { l: `x − ${k}`, h: 5 }],
+    [[F.blanche, F.blanche], [F.bleue, F.blanche]],
+  );
+  const juste = polyL(1, -2 * k, k * k);
+  const faux = [polyL(1, 0, -k * k), polyL(1, -2 * k, -k * k), polyL(1, -k, k * k), polyL(1, 2 * k, k * k)].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire bleue vaut $${e}$.`, vrai, `Le carré bleu a pour côté $x - ${k}$ : son aire est $(x - ${k})^2 = ${juste}$.`, cv);
+}
+/** ★2 : le carré de côté x privé d'un carré de côté k (en orange) vaut (x − k)(x + k) ? Pièges : (x − k)², (x + k)², x² − k. */
+function genVfIrDiffCarres() {
+  const k = V.ent(2, 5);
+  const wk = V.r6(1 + 0.3 * k);
+  const F = FOND_AIRE;
+  const cv = grilleAires(
+    [{ l: `x − ${k}`, w: 5 }, { l: String(k), w: wk }],
+    [{ l: String(k), h: wk }, { l: `x − ${k}`, h: 5 }],
+    [[F.orange, F.blanche], [F.orange, F.orange]],
+    "Un carré dont on a retiré un coin",
+  );
+  const juste = `(x - ${k})(x + ${k})`;
+  const faux = [`(x - ${k})^2`, `(x + ${k})^2`, `x^2 - ${k}`, `(x - ${k})(x + ${2 * k})`];
+  const vrai = V.pile();
+  const e = vrai ? (V.pile() ? juste : polyL(1, 0, -k * k)) : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : l'aire orange vaut $${e}$.`,
+    vrai,
+    `Le grand carré a pour côté $x$, le coin blanc retiré $${k}$ : l'aire orange est $x^2 - ${k * k} = (x - ${k})(x + ${k})$.`,
+    cv,
+  );
+}
+
 export const identitesRemarquablesBank: TutorBankItemV4[] = [
+  gabVfIr("seconde_ir_tpl_vf_rect", "ir_carre_somme", 1, "Chaque rectangle orange : longueur × largeur, lues sur les côtés.", genVfIrRect),
+  gabVfIr("seconde_ir_tpl_vf_somme", "ir_carre_somme", 1, "Additionne les quatre morceaux : un carré, deux rectangles, un carré.", genVfIrSomme),
+  gabVfIr("seconde_ir_tpl_vf_diff", "ir_carre_difference", 2, "Le carré bleu a pour côté x − k : (x − k)² = x² − 2kx + k².", genVfIrDiff),
+  gabVfIr("seconde_ir_tpl_vf_diffcarres", "ir_difference_carres", 2, "Grand carré moins le coin blanc : x² − k² = (x − k)(x + k).", genVfIrDiffCarres),
   /* ===================== IR_CARRE_SOMME — (a+b)^2 ===================== */
 
   {
