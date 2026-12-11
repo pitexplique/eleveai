@@ -1,5 +1,6 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
+import type { ConstructionCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { avecRegleMotsCles } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
 import { airesDe, degresDe, estMilieuSurFigure, longueursDe, perpendiculaireSurFigure, reponseDegres, reponseLongueur, reponseQcm, sommetsDe } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 
@@ -206,7 +207,91 @@ function deuxHauteurs(q: Q) {
   return reponseLongueur(q, (l[0].v * l[1].v) / l[2].v, l[0].u);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le canvas (triangle, segments
+// bleus, codages des milieux, angles droits, angles égaux), on reconnaît chaque droite
+// d'après son CODAGE, on contrôle ce codage sur les coordonnées, et on refait la phrase.
+function corrVfPoints(q: Q): string[] {
+  const cv = q.canvas as ConstructionCanvasData | undefined;
+  if (cv?.kind !== "construction" || !cv.polygones?.[0]) return ["il faut le triangle dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = String(q.text).replace(/\u00a0/g, " ");
+  const pt = (id: string) => cv.points.find((x) => x.id === id);
+  const segs = cv.segments ?? [];
+  const seg = (x: string, y: string) => segs.find((s) => (s.a === x && s.b === y) || (s.a === y && s.b === x));
+  const sommets = cv.polygones[0].sommets;
+  const angleEn = (s: string, x: string, y: string) => {
+    const [ps, px, py] = [pt(s)!, pt(x)!, pt(y)!];
+    const u = { x: px.x - ps.x, y: px.y - ps.y };
+    const v = { x: py.x - ps.x, y: py.y - ps.y };
+    return Math.acos((u.x * v.x + u.y * v.y) / (Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y)));
+  };
+  const aligne = (x: string, y: string, z: string) => {
+    const [a, b, c] = [pt(x)!, pt(y)!, pt(z)!];
+    return Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) < 1e-9 * Math.hypot(b.x - a.x, b.y - a.y) * Math.hypot(c.x - a.x, c.y - a.y);
+  };
+  const milieuCode = (m: string, x: string, y: string) => {
+    const c1 = seg(x, m)?.code;
+    return !!c1 && c1 === seg(m, y)?.code && estMilieuSurFigure(q, m, x, y);
+  };
+  const droitEn = (f: string) => (cv.angles ?? []).some((a) => a.sommet === f && a.droit);
+  /** La sorte d'un segment bleu, lue sur son codage puis contrôlée sur les coordonnées. */
+  const sorte = (s: { a: string; b: string }): string | null => {
+    for (const [V, F] of [[s.a, s.b], [s.b, s.a]]) {
+      if (!pt(V) || !pt(F)) return null;
+      if (sommets.includes(V)) {
+        const [U, W] = sommets.filter((x) => x !== V);
+        if (!aligne(U, W, F)) continue;
+        if (milieuCode(F, U, W)) return "mediane";
+        if (droitEn(F)) return Math.abs(angleEn(F, U, V) - Math.PI / 2) < 1e-9 ? "hauteur" : "angle droit faux";
+        const egaux = (cv.angles ?? []).filter((a) => a.sommet === V && a.code);
+        if (egaux.length === 2 && egaux[0].code === egaux[1].code) return Math.abs(angleEn(V, U, F) - angleEn(V, F, W)) < 1e-9 ? "bissectrice" : "angles égaux faux";
+      } else {
+        const cote = sommets.map((U, i) => [U, sommets[(i + 1) % 3]]).find(([U, W]) => milieuCode(F, U, W));
+        if (cote && droitEn(F)) return Math.abs(angleEn(F, cote[0], V) - Math.PI / 2) < 1e-9 ? "mediatrice" : "angle droit faux";
+      }
+    }
+    return null;
+  };
+  const bleus = segs.filter((s) => s.couleur === "#2563eb");
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : ([A-Z]) est (le centre de gravité|l’orthocentre)\.$/))) {
+    const x = m[1];
+    if (!pt(x)) return [...p, "point commun absent"];
+    const sortes = bleus.map(sorte);
+    if (bleus.length !== 3 || new Set(sortes).size !== 1 || !["mediane", "hauteur", "mediatrice"].includes(String(sortes[0]))) return [...p, `droites illisibles : ${sortes.join(", ")}`];
+    if (!bleus.every((s) => aligne(s.a, s.b, x))) p.push(`${x} n’est pas sur les trois droites`);
+    vrai = sortes[0] === (m[2] === "le centre de gravité" ? "mediane" : "hauteur");
+  } else if ((m = t.match(/^Vrai ou faux : \[([A-Z])([A-Z])\] est une médiane\.$/))) {
+    const s = seg(m[1], m[2]);
+    if (!s || s.couleur !== "#2563eb" || bleus.length !== 1) return [...p, "segment bleu absent"];
+    const so = sorte(s);
+    if (!so || !["mediane", "hauteur", "bissectrice"].includes(so)) return [...p, `codage illisible : ${so}`];
+    vrai = so === "mediane";
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z])([A-Z]) mesure (\d+(?:,\d+)?) (mm|cm|dm|m)\.$/))) {
+    const [A, G] = [m[1], m[2]];
+    const ecrit = segs.filter((s) => s.texte);
+    const med = ecrit[0];
+    const L = String(med?.texte ?? "").match(/^(\d+(?:,\d+)?) (mm|cm|dm|m)$/);
+    if (ecrit.length !== 1 || !L || (med.a !== A && med.b !== A)) return [...p, "médiane écrite illisible"];
+    if (sorte(med) !== "mediane" || bleus.length !== 3 || !bleus.every((s) => sorte(s) === "mediane")) return [...p, "les trois médianes ne sont pas codées"];
+    const [a, b, c] = sommets.map((s) => pt(s)!);
+    const g = pt(G);
+    if (!g || Math.hypot(g.x - (a.x + b.x + c.x) / 3, g.y - (a.y + b.y + c.y) / 3) > 1e-9) return [...p, `${G} n’est pas le centre de gravité`];
+    if (L[2] !== m[4]) p.push(`unité ${m[4]} au lieu de ${L[2]}`);
+    vrai = Math.abs(Number(m[3].replace(",", ".")) - (2 / 3) * Number(L[1].replace(",", "."))) < 1e-9;
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  mediane_triangle_tpl_vf_mediane: corrVfPoints,
+  centre_gravite_tpl_vf_point: corrVfPoints,
+  centre_gravite_tpl_vf_deux_tiers: corrVfPoints,
+  orthocentre_tpl_vf_point: corrVfPoints,
   mediane_triangle_tpl_1: medianeNommee,
   mediane_triangle_tpl_2: medianeArrive,
   mediane_triangle_tpl_3: surLongueur((v) => v / 2),

@@ -223,7 +223,153 @@ const TOITS = [
 
 /* ───────────────────────── les gabarits ───────────────────────── */
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Les droites sont dessinées AVEC
+// leur codage (milieux, angles droits, angles égaux), la phrase tient en 5 à 9 mots.
+// Pièges : confondre médianes, hauteurs, médiatrices et bissectrices.
+// Correcteur : correcteurs/points-remarquables.ts (corrVfPoints, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+const vfPts = (text: string, vrai: boolean, explanation: string, canvas: ReturnType<typeof figureConstruction>) => ({
+  text, format: "qcm", choices: melange(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas,
+});
+const gabVfPts = (id: string, microId: string, difficulty: number, hint: string, generate: () => Record<string, unknown>) => ({
+  ...tpl(microId, 0, difficulty, hint, generate),
+  id,
+  tags: ["triangle", "points_remarquables", "canvas", "vrai_faux", "template"],
+});
+
+/** Un triangle aigu aux trois côtés bien différents : médiane, hauteur et bissectrice ne se confondent pas. */
+function triangleQuelconque(): Triangle {
+  for (;;) {
+    const t = triangleAigu();
+    const l = [dist(t.B, t.C), dist(t.A, t.C), dist(t.A, t.B)].sort((x, y) => x - y);
+    if (l[1] - l[0] > 0.1 * l[2] && l[2] - l[1] > 0.1 * l[2]) return t;
+  }
+}
+
+type Sorte = "mediane" | "hauteur" | "bissectrice" | "mediatrice";
+const NOM_SORTE: Record<Sorte, string> = { mediane: "une médiane", hauteur: "une hauteur", bissectrice: "une bissectrice", mediatrice: "une médiatrice" };
+
+/** Les trois droites d'une sorte, codées, et leur point commun nommé x (null : sans le point). */
+function figTroisDroites(a: string, b: string, c: string, t: Triangle, sorte: Exclude<Sorte, "bissectrice">, x: string | null) {
+  const S = [[a, t.A], [b, t.B], [c, t.C]] as [string, P][];
+  const centre = sorte === "mediane" ? centreGravite(t) : sorte === "hauteur" ? orthocentre(t) : centreCirconscrit(t);
+  const pts: Record<string, P> = { [a]: t.A, [b]: t.B, [c]: t.C, ...(x ? { [x]: centre } : {}) };
+  const cache: string[] = [];
+  const segments: NonNullable<ReturnType<typeof figureConstruction>["segments"]> = [];
+  const angles: NonNullable<ReturnType<typeof figureConstruction>["angles"]> = [];
+  S.forEach(([s, ps], k) => {
+    const [[u, pu], [v, pv]] = S.filter((_, j) => j !== k);
+    const pied = `p${k}`;
+    cache.push(pied);
+    if (sorte === "mediane") {
+      pts[pied] = milieu(pu, pv);
+      segments.push({ a: u, b: pied, code: k + 1 }, { a: pied, b: v, code: k + 1 }, { a: s, b: pied, couleur: "#2563eb" });
+    } else if (sorte === "hauteur") {
+      pts[pied] = piedPerpendiculaire(ps, pu, pv);
+      segments.push({ a: s, b: pied, couleur: "#2563eb" });
+      angles.push({ sommet: pied, de: u, vers: s, droit: true });
+    } else {
+      const mi = milieu(pu, pv);
+      const bout = `q${k}`;
+      pts[pied] = mi;
+      pts[bout] = point(mi.x + 1.35 * (centre.x - mi.x), mi.y + 1.35 * (centre.y - mi.y));
+      cache.push(bout);
+      segments.push({ a: u, b: pied, code: k + 1 }, { a: pied, b: v, code: k + 1 }, { a: pied, b: bout, couleur: "#2563eb" });
+      angles.push({ sommet: pied, de: u, vers: bout, droit: true });
+    }
+  });
+  return figureConstruction(pts, { polygones: [contour(a, b, c)], segments, angles, description: "Un triangle, trois droites codées et leur point commun" }, cache);
+}
+
+const CODAGE: Record<Sorte, string> = {
+  mediane: "chaque droite part d’un sommet et arrive au milieu du côté opposé (les tirets) : ce sont des médianes",
+  hauteur: "chaque droite part d’un sommet et arrive à angle droit sur le côté opposé : ce sont des hauteurs",
+  mediatrice: "chaque droite coupe un côté en son milieu, à angle droit : ce sont des médiatrices",
+  bissectrice: "chaque droite coupe un angle en deux angles égaux : ce sont des bissectrices",
+};
+const CENTRE: Record<Exclude<Sorte, "bissectrice">, string> = { mediane: "le centre de gravité", hauteur: "l’orthocentre", mediatrice: "le centre du cercle circonscrit" };
+
+/** ★1 : le point commun est-il le centre cherché ? Pièges : les deux autres sortes de droites. */
+function genVfPointCommun(cherche: "mediane" | "hauteur") {
+  const { a, b, c } = tirage();
+  const t = triangleQuelconque();
+  const [x] = nomsLibres([a, b, c], 1);
+  const vrai = Math.random() < 0.5;
+  const sorte = vrai ? cherche : un((["mediane", "hauteur", "mediatrice"] as const).filter((s) => s !== cherche));
+  return vfPts(
+    `Vrai ou faux : ${x} est ${CENTRE[cherche]}.`,
+    vrai,
+    `Sur le dessin, ${CODAGE[sorte]}. Leur point commun ${x} est donc ${CENTRE[sorte]}.` + (vrai ? "" : ` ${cap(CENTRE[cherche])} est le point commun des ${cherche === "mediane" ? "médianes" : "hauteurs"}.`),
+    figTroisDroites(a, b, c, t, sorte, x),
+  );
+}
+
+/** ★1 : le segment bleu est-il une médiane ? Pièges : la hauteur et la bissectrice. */
+function genVfMediane() {
+  const { a, b, c } = tirage();
+  const t = triangleQuelconque();
+  const [d] = nomsLibres([a, b, c], 1);
+  const vrai = Math.random() < 0.5;
+  const sorte: Sorte = vrai ? "mediane" : un(["hauteur", "bissectrice"] as const);
+  const pied = sorte === "mediane" ? milieu(t.B, t.C) : sorte === "hauteur" ? piedPerpendiculaire(t.A, t.B, t.C) : piedBissectrice(t.A, t.B, t.C);
+  const canvas = figureConstruction(
+    { [a]: t.A, [b]: t.B, [c]: t.C, [d]: pied },
+    {
+      polygones: [contour(a, b, c)],
+      segments: [{ a, b: d, couleur: "#2563eb", epais: true }, ...(sorte === "mediane" ? [{ a: b, b: d, code: 1 }, { a: d, b: c, code: 1 }] : [])],
+      angles:
+        sorte === "hauteur" ? [{ sommet: d, de: b, vers: a, droit: true }]
+        : sorte === "bissectrice" ? [{ sommet: a, de: b, vers: d, code: 1, couleur: "#2563eb" }, { sommet: a, de: d, vers: c, code: 1, couleur: "#2563eb" }]
+        : [],
+      description: "Un triangle et un segment codé issu d’un sommet",
+    },
+  );
+  return vfPts(
+    `Vrai ou faux : [${a}${d}] est une médiane.`,
+    vrai,
+    `Une médiane arrive au MILIEU du côté opposé. ` +
+      (sorte === "mediane" ? `Les tirets disent que ${d} est le milieu de [${b}${c}] : [${a}${d}] est une médiane.` : sorte === "hauteur" ? `Ici, le codage est un angle droit : [${a}${d}] est une hauteur, pas une médiane.` : `Ici, le codage dit deux angles égaux en ${a} : [${a}${d}] est une bissectrice, pas une médiane.`),
+    canvas,
+  );
+}
+
+/** ★2 : AG = les deux tiers de la médiane ; pièges : la moitié, le tiers, la médiane entière. */
+function genVfDeuxTiers() {
+  const { a, b, c } = tirage();
+  const t = triangleQuelconque();
+  const [g, m] = nomsLibres([a, b, c], 2);
+  const u = un(UNITES);
+  const k = entre(2, 8);
+  const v = 3 * k;
+  const juste = 2 * k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : un([k, v, ...(v % 2 === 0 ? [v / 2] : [])].filter((x) => x !== juste));
+  const base = figTroisDroites(a, b, c, t, "mediane", g);
+  // La médiane issue de a arrive en p0 : on la nomme m et on écrit sa longueur.
+  const canvas = {
+    ...base,
+    points: base.points.map((p) => (p.id === "p0" ? { id: m, x: p.x, y: p.y } : p)),
+    segments: (base.segments ?? []).map((s) => {
+      const r = { ...s, a: s.a === "p0" ? m : s.a, b: s.b === "p0" ? m : s.b };
+      return r.a === a && r.b === m ? { ...r, texte: `${v} ${u}` } : r;
+    }),
+  };
+  return vfPts(
+    `Vrai ou faux : ${a}${g} mesure ${dit} ${u}.`,
+    vrai,
+    `${g} est le centre de gravité (les trois médianes). Il est aux deux tiers de la médiane en partant du sommet : ${v} ÷ 3 = ${k}, et 2 × ${k} = ${juste}. Donc ${a}${g} = ${juste} ${u}.`,
+    canvas,
+  );
+}
+
 export const pointsRemarquablesBank = [
+  gabVfPts("mediane_triangle_tpl_vf_mediane", "mediane_triangle", 1, "Une médiane arrive au milieu du côté opposé : cherche les tirets.", genVfMediane),
+  gabVfPts("centre_gravite_tpl_vf_point", "centre_gravite", 1, "Centre de gravité = point commun des médianes (sommet → milieu).", () => genVfPointCommun("mediane")),
+  gabVfPts("centre_gravite_tpl_vf_deux_tiers", "centre_gravite", 2, "Du sommet au centre de gravité : les deux tiers de la médiane.", genVfDeuxTiers),
+  gabVfPts("orthocentre_tpl_vf_point", "orthocentre", 1, "Orthocentre = point commun des hauteurs (sommet → angle droit).", () => genVfPointCommun("hauteur")),
   /* ===== MÉDIANE ===== */
 
   tpl("mediane_triangle", 1, 1, "Une médiane part d’un sommet et rejoint le milieu du côté opposé.", () => {
