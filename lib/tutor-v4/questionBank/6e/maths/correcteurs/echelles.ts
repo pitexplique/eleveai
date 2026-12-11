@@ -191,7 +191,41 @@ function corrigerFermee(q: TutorGeneratedQuestionV4): string[] {
   return ["QCM illisible"];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit l'échelle et la mesure
+// écrites sur le dessin, puis la phrase, on refait le calcul, on décide nous-mêmes.
+function corrVfEchelle(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "echelle") return ["il faut un dessin d'échelle"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const e = String(cv.echelleLabel ?? "").match(/^1 cm pour (\d+) (m|km)$/);
+  if (!e) return [...p, `échelle illisible : ${cv.echelleLabel}`];
+  const [k, u] = [num(e[1]), e[2]];
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.variant === "correspondance") {
+    if (cv.reelLabel !== `${k} ${u}` || cv.planLabel !== "1 cm") p.push("le dessin ne montre pas l'échelle");
+    if ((m = t.match(new RegExp(`2 cm(?: représentent|, c’est) ${NB} (m|km)`)))) vrai = m[2] === u && egal(num(m[1]), 2 * k);
+  } else if (cv.variant === "distance_reelle") {
+    const n = String(cv.planDistance ?? "").match(/^(\d+) cm$/);
+    if (!n || cv.reelDistance !== "?") return [...p, "la mesure du plan est illisible, ou la vraie est écrite"];
+    if ((m = t.match(new RegExp(`${NB} (m|km)`)))) vrai = m[2] === u && egal(num(m[1]), num(n[1]) * k);
+  } else if (cv.variant === "distance_plan") {
+    const r = String(cv.reelDistance ?? "").match(new RegExp(`^${NB} (m|km)$`));
+    if (!r || r[2] !== u || cv.planDistance !== "?") return [...p, "la vraie mesure est illisible, ou celle du plan est écrite"];
+    if ((m = t.match(new RegExp(`${NB} cm`)))) vrai = egal(num(m[1]), num(r[1]) / k);
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  echelle_comprendre_tpl_vf_dessin: corrVfEchelle,
+  echelle_distance_reelle_tpl_vf_dessin: corrVfEchelle,
+  echelle_distance_plan_tpl_vf_dessin: corrVfEchelle,
   "6e_echelle_comprendre_tpl_1": corrigerVersReel,
   "6e_echelle_comprendre_tpl_lire": corrigerVersReel,
   "6e_echelle_comprendre_tpl_lire_situation": corrigerVersReel,

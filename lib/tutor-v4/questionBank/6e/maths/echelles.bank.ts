@@ -189,7 +189,81 @@ const PAPIERS_SIMPLES: readonly { un: string; court: string; u: "m" | "km"; ks: 
   { un: "une maquette", court: "la maquette", u: "m", ks: [1, 2, 5] },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en fractions et décimaux 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Le dessin porte
+// l'échelle (« 1 cm pour 50 m ») et la mesure connue ; l'autre est « ? ».
+// Pièges : AJOUTER au lieu de multiplier, oublier l'échelle, multiplier au lieu
+// de diviser. Correcteur : correcteurs/echelles.ts (corrVfEchelle).
+// =====================================================================
+type QVfE = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfEch(text: string, vrai: boolean, explication: string, canvas: EchelleCanvasData): QVfE {
+  return {
+    text,
+    format: "qcm",
+    choices: melangeEnPlace([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+const ECH_VF: readonly { k: number; u: "m" | "km" }[] = [
+  { k: 2, u: "m" }, { k: 5, u: "m" }, { k: 10, u: "m" }, { k: 20, u: "m" }, { k: 50, u: "m" }, { k: 100, u: "m" },
+  { k: 2, u: "km" }, { k: 5, u: "km" }, { k: 10, u: "km" },
+];
+const tirerVf = <T,>(a: readonly T[]): T => a[randomInt(0, a.length - 1)];
+const vfMotE = (v: boolean) => (v ? "Vrai" : "Faux");
+/** ★1 : 1 cm pour k ; 2 cm pour combien ? Pièges : k + 1, k (rien changé), k ÷ 2. */
+function genVfEchDouble(): QVfE {
+  const { k, u } = tirerVf(ECH_VF);
+  const juste = 2 * k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : tirerVf([k + 2, k + 1, k, k / 2].filter((x) => x !== juste));
+  return vfEch(
+    tirerVf([`Vrai ou faux : 2 cm représentent ${nombre(dit)} ${u}.`, `Vrai ou faux : 2 cm, c’est ${nombre(dit)} ${u} en vrai.`]),
+    vrai,
+    ex("l’échelle dit qu’1 cm sur le plan représente " + `${k} ${u} en vrai.`, "2 cm, c’est 2 fois plus.", `2 × ${k} = ${juste} ${u}.`, `${vfMotE(vrai)}.`),
+    echelleCanvas({ variant: "correspondance", title: "Lire l’échelle", echelleLabel: `1 cm pour ${k} ${u}`, planLabel: "1 cm", reelLabel: `${k} ${u}` }),
+  );
+}
+/** ★1 : AB mesure n cm sur le plan ; en vrai ? Pièges : n + k, k, n × k ± k. */
+function genVfEchReelle(): QVfE {
+  const { k, u } = tirerVf(ECH_VF);
+  const n = randomInt(3, 9);
+  const juste = n * k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : tirerVf([n + k, n + k, k, juste + k, juste - k].filter((x) => x > 0 && x !== juste));
+  return vfEch(
+    tirerVf([`Vrai ou faux : AB mesure ${nombre(dit)} ${u} en vrai.`, `Vrai ou faux : en vrai, AB fait ${nombre(dit)} ${u}.`]),
+    vrai,
+    ex(`1 cm sur le plan représente ${k} ${u} en vrai.`, `AB mesure ${n} cm sur le plan : ${n} fois ${k} ${u}.`, `${n} × ${k} = ${juste} ${u}.`, `${vfMotE(vrai)}.`),
+    echelleCanvas({ variant: "distance_reelle", title: "Du plan vers la réalité", echelleLabel: `1 cm pour ${k} ${u}`, planDistance: `${n} cm`, reelDistance: "?" }),
+  );
+}
+/** ★2 : AB mesure R en vrai ; sur le plan ? Pièges : multiplier au lieu de diviser, ± 1. */
+function genVfEchPlan(): QVfE {
+  const { k, u } = tirerVf(ECH_VF);
+  const n = randomInt(2, 9);
+  const R = n * k;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : tirerVf([R * k, n + 1, n - 1, R].filter((x) => x > 0 && x !== n));
+  return vfEch(
+    tirerVf([`Vrai ou faux : sur le plan, AB mesure ${nombre(dit)} cm.`, `Vrai ou faux : AB fait ${nombre(dit)} cm sur le plan.`]),
+    vrai,
+    ex(`1 cm sur le plan représente ${k} ${u} en vrai.`, `On cherche combien de fois ${k} ${u} il y a dans ${R} ${u}.`, `${R} ÷ ${k} = ${n} cm.`, `${vfMotE(vrai)}.`),
+    echelleCanvas({ variant: "distance_plan", title: "De la réalité vers le plan", echelleLabel: `1 cm pour ${k} ${u}`, planDistance: "?", reelDistance: `${R} ${u}` }),
+  );
+}
+function gabVfEch(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfE): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "prop_echelle", microId, difficulty, theme: "neutral", hint, tags: ["prop_echelle", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const echelles6eBank: TutorBankItemV4[] = [
+  gabVfEch("echelle_comprendre_tpl_vf_dessin", "echelle_comprendre", 1, "2 cm, c'est 2 fois 1 cm.", genVfEchDouble),
+  gabVfEch("echelle_distance_reelle_tpl_vf_dessin", "echelle_distance_reelle", 1, "Chaque centimètre du plan vaut ce que dit l'échelle.", genVfEchReelle),
+  gabVfEch("echelle_distance_plan_tpl_vf_dessin", "echelle_distance_plan", 2, "Combien de fois l'échelle dans la longueur vraie ?", genVfEchPlan),
   // =========================
   // ECHELLE_COMPRENDRE — ce que dit une échelle
   // =========================
