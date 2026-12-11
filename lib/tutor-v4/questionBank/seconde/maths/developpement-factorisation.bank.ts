@@ -12,6 +12,8 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import * as V from "./vf-dessin";
+import { FOND_AIRE, grilleAires, polyL } from "./identites-remarquables.bank";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -49,7 +51,85 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Un rectangle découpé, les côtés
+ * écrits : développer = additionner les morceaux, factoriser = lire les côtés
+ * du grand rectangle. Aides : ./vf-dessin.ts, grilleAires et polyL de
+ * ./identites-remarquables.bank.ts ; correcteur : correcteurs/vf-developpement-factorisation.ts.
+ * ===================================================================== */
+const gabVfDf = V.gabaritVf("seconde", "developpement_factorisation_2de");
+/** Le rectangle de hauteur k et de largeur x + b, coupé en deux : kx en bleu, kb en orange. */
+function rectSimple() {
+  const k = V.ent(2, 7);
+  const b = V.ent(1, 8);
+  const cv = grilleAires([{ l: "x", w: 5 }, { l: String(b), w: V.r6(1 + 0.35 * b) }], [{ l: String(k), h: V.r6(1.2 + 0.3 * k) }], [[FOND_AIRE.bleue, FOND_AIRE.orange]], "Un rectangle découpé");
+  return { k, b, cv };
+}
+/** ★1 : l'aire totale k(x + b) vaut kx + kb ? Pièges : oublier de multiplier b, oublier de multiplier x, ajouter k. */
+function genVfDfSimple() {
+  const { k, b, cv } = rectSimple();
+  const juste = polyL(0, k, k * b);
+  const faux = [polyL(0, k, b), polyL(0, 1, k * b), polyL(0, k, k + b), polyL(0, k + b, 0)].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire totale vaut $${e}$.`, vrai, `Le morceau bleu fait $${polyL(0, k, 0)}$, le morceau orange $${k} \\times ${b} = ${k * b}$ : en tout $${juste}$.`, cv);
+}
+/** ★2 : l'aire totale s'écrit k(x + b) ? Pièges : k(x + kb), kx(x + b), b(x + k). */
+function genVfDfFacteur() {
+  const { k, b, cv } = rectSimple();
+  const juste = `${k}(x + ${b})`;
+  const faux = [`${k}(x + ${k * b})`, `${k}x(x + ${b})`, `${b}(x + ${k})`, `(x + ${k})(x + ${b})`].filter((e) => e !== juste && !(b === k && e === `${b}(x + ${k})`));
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire totale vaut $${e}$.`, vrai, `Le grand rectangle a pour côtés $${k}$ et $x + ${b}$ : son aire est $${juste} = ${polyL(0, k, k * b)}$.`, cv);
+}
+/** Le rectangle (x + a)(x + b) en quatre morceaux. */
+function rectDouble(orange: [number, number] | null) {
+  const a = V.ent(1, 6);
+  const b = V.ent(1, 6);
+  const F = FOND_AIRE;
+  const fonds = [[F.bleue, F.bleue], [F.bleue, F.bleue]];
+  if (orange) fonds[orange[0]][orange[1]] = F.orange;
+  const cv = grilleAires([{ l: "x", w: 5 }, { l: String(b), w: V.r6(1 + 0.4 * b) }], [{ l: String(a), h: V.r6(1 + 0.4 * a) }, { l: "x", h: 5 }], fonds, "Un rectangle découpé");
+  return { a, b, cv };
+}
+/** ★2 : (x + a)(x + b) = x² + (a + b)x + ab ? Pièges : oublier les rectangles du milieu, inverser somme et produit. */
+function genVfDfDouble() {
+  const { a, b, cv } = rectDouble(null);
+  const juste = polyL(1, a + b, a * b);
+  const faux = [polyL(1, 0, a * b), polyL(1, a * b, a + b), polyL(1, a + b, a + b), polyL(1, Math.max(a, b), a * b)].filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : l'aire totale vaut $${e}$.`,
+    vrai,
+    `Quatre morceaux : $x^2$, $${polyL(0, b, 0)}$, $${polyL(0, a, 0)}$ et $${a * b}$. $(x + ${a})(x + ${b}) = ${juste}$.`,
+    cv,
+  );
+}
+/** ★1 : l'aire du morceau orange (un des quatre) ? Pièges : la somme des côtés au lieu du produit, le carré x². */
+function genVfDfMorceau() {
+  const coin = V.un<[number, number]>([[0, 0], [0, 1], [1, 1]]);
+  const { a, b, cv } = rectDouble(coin);
+  // [0,0] : x sur a ; [0,1] : b sur a ; [1,1] : b sur x.
+  const [p, q] = coin[0] === 0 && coin[1] === 0 ? ["x", String(a)] : coin[0] === 0 ? [String(b), String(a)] : [String(b), "x"];
+  const num = p !== "x" && q !== "x";
+  const juste = num ? String(a * b) : polyL(0, Number(p === "x" ? q : p), 0);
+  const autre = Number(p === "x" ? q : p);
+  const faux = (num ? [String(a + b), polyL(0, a * b, 0), String(a * b + 1)] : [`x + ${autre}`, polyL(1, 0, 0), String(autre * autre), polyL(0, autre + 1, 0)]).filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire orange vaut $${e}$.`, vrai, `Le morceau orange mesure $${p}$ sur $${q}$ : son aire est $${p} \\times ${q} = ${juste}$.`, cv);
+}
+
 export const developpementFactorisationBank: TutorBankItemV4[] = [
+  gabVfDf("seconde_dev_tpl_vf_simple", "devfac_developper_simple", 1, "Additionne l'aire des deux morceaux : k × x et k × b.", genVfDfSimple),
+  gabVfDf("seconde_dev_tpl_vf_facteur", "devfac_facteur_commun", 2, "Le grand rectangle : hauteur × largeur totale, lues sur les côtés.", genVfDfFacteur),
+  gabVfDf("seconde_dev_tpl_vf_double", "devfac_developper_double", 2, "Additionne les quatre morceaux : x², deux rectangles, un petit rectangle.", genVfDfDouble),
+  gabVfDf("seconde_dev_tpl_vf_morceau", "devfac_developper_double", 1, "Un morceau : ses deux côtés multipliés.", genVfDfMorceau),
   /* ===================== DEVFAC_DEVELOPPER_SIMPLE — k(a+b) ===================== */
 
   {
