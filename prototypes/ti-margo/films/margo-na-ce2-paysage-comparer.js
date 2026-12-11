@@ -83,37 +83,40 @@ FILMS['comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,'left'); };
-      L(tChiffresA,`plus de chiffres${NBSP}:`,90,165); L(tGrandA,'plus grand',570,165,CRAIE.jaune);
-      L(tAutantA,`autant de chiffres${NBSP}:`,90,285); L(tGaucheA,'je compare depuis la gauche',190,365,CRAIE.jaune);
-      L(tPointeA,'la pointe du signe <',90,485); L(tPetitA,'montre le plus petit',190,565,CRAIE.jaune);
+      L(tChiffresA,`plus de chiffres${NBSP}:`,90,150,CRAIE.blanc,54); L(tGrandA,'plus grand',650,150,CRAIE.jaune,54);
+      L(tAutantA,`autant de chiffres${NBSP}:`,90,280,CRAIE.blanc,54); L(tGaucheA,'je compare depuis la gauche',190,365,CRAIE.jaune,54);
+      L(tPointeA,'la pointe du signe <',90,500,CRAIE.blanc,54); L(tPetitA,'montre le plus petit',190,585,CRAIE.jaune,54);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : trois sommets ; réponse : en colonnes, milliers pareils, aux centaines 1, 8, 0 */
       montagneNa04P(c); c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(-120,0,1300,720); const rep=T>=r2;
       const S=[['A','4'+NBSP+'180',tAQ2],['B','4'+NBSP+'810',tBQ2],['C','4'+NBSP+'081',tCQ2]];
-      const yS=rep?680:640, hS=rep?150:300;
-      if(T>=tSommetsQ2) S.forEach(([l,n,t],i)=>{ const x=50+i*175; sommetNa04P(c,x,yS,170,hS,{txt:T>=t?n:'',tz:zoom(T,t,.45),tt:rep?40:52,dy:i===1&&!rep?66:0,lueur:rep&&i===2&&T>=tBas2?1:0});
+      const yS=rep?690:640, hS=rep?120:300;
+      if(T>=tSommetsQ2) S.forEach(([l,n,t],i)=>{ const x=50+i*175; sommetNa04P(c,x,yS,170,hS,{txt:T>=t?n:'',tz:zoom(T,t,.45),tt:rep?44:52,dy:i===1&&!rep?90:0,lueur:rep&&i===2&&T>=tBas2?1:0});
         if(T>=t) rondNombreE(c,l,x,yS-26,26,{z:zoom(T,t,.45)}); });
-      if(!rep&&T>=tBasQ2) etiquetteME(c,`le plus bas${NBSP}?`,215,70,48,{z:zoom(T,tBasQ2,.45),coul:ROSE,lueur:1});
+      if(!rep&&T>=tBasQ2) etiquetteME(c,`le plus bas${NBSP}?`,215,70,62,{z:zoom(T,tBasQ2,.45),coul:ROSE,lueur:1});
       if(rep){ const X=[60,190,290,390], ys=[110,215,320];
-        c.fillStyle='rgba(255,255,255,.9)'; c.beginPath(); c.roundRect(-40,40,500,395,22); c.fill();
+        c.fillStyle='rgba(255,255,255,.9)'; c.beginPath(); c.roundRect(-40,40,500,442,22); c.fill();
         colonnesNa04P(c,['4180','4810','4081'],X,ys,88,{lu:(i,col)=>col===0&&T>=tMil2&&T<tCent2?.8:(col===1?(T>=[tUn2,tHuit2r,tZero2][i]?(i===2&&T>=tZero2b?1:.45):0):0),
           coul:(i,col)=>col===1&&i===2&&T>=tZero2b?ROUGE:'#212529'});
-        if(T>=tPareils2) ecrire(c,'pareils',X[0],372,38*zoom(T,tPareils2,.4),VERT);
-        if(T>=tCent2) ecrire(c,'centaines',X[1]+20,412,38*zoom(T,tCent2,.4),ROSE); }
+        if(T>=tPareils2) ecrire(c,'pareils',X[0]+35,398,52*zoom(T,tPareils2,.4),VERT);
+        if(T>=tCent2) ecrire(c,'centaines',X[1]+30,452,52*zoom(T,tCent2,.4),ROSE); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : deux refuges 3 099 m et 3 109 m ; réponse : en colonnes, 3 et 3 pareil, puis 0 et 1 */
       montagneNa04P(c); c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(-120,0,1300,720); const rep=T>=r1;
-      const mt=rep?40*entreE(T,tTrois1c,tTrois1c+.8):0;
-      refugeNa04P(c,80,rep?660:560,rep?190:250,{txt:T>=tTroisQ?'3'+NBSP+'099 m':'',tz:zoom(T,tTroisQ,.4),tt:rep?38:46});
-      refugeNa04P(c,345,(rep?660:560)-mt,rep?190:250,{txt:T>=tTroisQb?'3'+NBSP+'109 m':'',tz:zoom(T,tTroisQb,.4),tt:rep?38:46,lueur:rep&&T>=tTrois1c?1:0});
-      if(!rep&&T>=tHautQ) etiquetteME(c,`le plus haut${NBSP}?`,215,90,50,{z:zoom(T,tHautQ,.45),coul:ROSE,lueur:1});
+      const mt=rep?25*entreE(T,tTrois1c,tTrois1c+.8):0;
+      /* deux refuges bien séparés ; leur altitude AU-DESSUS du toit, avec du jour */
+      const yR=rep?690:600, wR=rep?170:210;
+      refugeNa04P(c,70,yR,wR); refugeNa04P(c,360,yR-mt,wR,{lueur:rep&&T>=tTrois1c?1:0});
+      if(T>=tTroisQ) etiquetteME(c,'3'+NBSP+'099 m',70,rep?470:320,rep?46:52,{z:zoom(T,tTroisQ,.45),coul:'#1864ab'});
+      if(T>=tTroisQb) etiquetteME(c,'3'+NBSP+'109 m',360,(rep?470:320)-mt,rep?46:52,{z:zoom(T,tTroisQb,.45),coul:'#1864ab'});
+      if(!rep&&T>=tHautQ) etiquetteME(c,`le plus haut${NBSP}?`,215,90,62,{z:zoom(T,tHautQ,.45),coul:ROSE,lueur:1});
       if(rep){ const X=[90,210,300,390], ys=[110,215];
-        c.fillStyle='rgba(255,255,255,.9)'; c.beginPath(); c.roundRect(-30,40,490,320,22); c.fill();
+        c.fillStyle='rgba(255,255,255,.9)'; c.beginPath(); c.roundRect(-30,40,490,355,22); c.fill();
         colonnesNa04P(c,['3099','3109'],X,ys,90,{lu:(i,col)=>col===0&&T>=tTrois1r&&T<tZero1?.8:(col===1&&T>=(i?tUn1:tZero1)?(i?1:.45):0),coul:(i,col)=>col===1&&i===1&&T>=tGrand1r?VERT:'#212529'});
-        if(T>=tPareil1) ecrire(c,'pareil',X[0],310,36*zoom(T,tPareil1,.4),VERT);
-        if(T>=tGrand1r) ecrire(c,'plus grand',X[1]+60,310,36*zoom(T,tGrand1r,.4),VERT); }
+        if(T>=tPareil1) ecrire(c,'pareil',X[0],300,52*zoom(T,tPareil1,.4),VERT);
+        if(T>=tGrand1r) ecrire(c,'plus grand',X[1]+60,365,52*zoom(T,tGrand1r,.4),VERT); }
       tab.maj(); return; }
 
     if(T>=si){ /* 03 : 2 845 < 2 854 ; la pointe montre le plus petit */
@@ -133,9 +136,9 @@ FILMS['comparer']=function(outils){
         c.beginPath(); c.moveTo(200,110); c.lineTo(xb,110); c.stroke(); c.beginPath(); c.moveTo(xb+22,110); c.lineTo(xb,92); c.lineTo(xb,128); c.closePath(); c.fill(); }
       colonnesNa04P(c,['2845','2854'],X,ys,130,{lu:(i,col)=>col===0?lu(T,tDeux2,tHuit2):col===1?lu(T,tHuit2,tQuatre2):col===2&&T>=tQuatre2?(i===0?1:.45):0,
         coul:(i,col)=>col===2&&i===0&&T>=tPetit2?VERT:'#212529',z:zoom(T,tMeme2,.4)});
-      if(T>=tPareil2) ecrire(c,'pareil',X[0],520,46*zoom(T,tPareil2,.4),VERT);
-      if(T>=tPareil2b) ecrire(c,'pareil',X[1],520,46*zoom(T,tPareil2b,.4),VERT);
-      if(T>=tPetit2) etiquetteME(c,'plus petit',X[2],600,50,{z:zoom(T,tPetit2,.45),coul:VERT,lueur:1});
+      if(T>=tPareil2) ecrire(c,'pareil',X[0],525,58*zoom(T,tPareil2,.4),VERT);
+      if(T>=tPareil2b) ecrire(c,'pareil',X[1]+20,525,58*zoom(T,tPareil2b,.4),VERT);
+      if(T>=tPetit2) etiquetteME(c,'plus petit',X[2],620,60,{z:zoom(T,tPetit2,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
     if(T>=ch){ /* 01 : je compte d'abord les chiffres ; 2 845 en a 4, 985 en a 3 */
@@ -154,9 +157,9 @@ FILMS['comparer']=function(outils){
     montagneNa04P(c);
     refugeNa04P(c,140,600,180); refugeNa04P(c,420,520,130);
     paulNa04P(c,820,690,1,{T});
-    if(T>=tPaul0) etiquetteME(c,'Paul',560,250,56,{z:zoom(T,tPaul0,.45),coul:BLEU});
-    if(T>=tGuide0) etiquetteME(c,'guide de montagne',560,340,46,{z:zoom(T,tGuide0,.45),coul:VERT});
-    if(T>=tRefuge0) etiquetteME(c,'un refuge',140,280,50,{z:zoom(T,tRefuge0,.45),coul:ROSE,lueur:1});
+    if(T>=tPaul0) etiquetteME(c,'Paul',495,240,56,{z:zoom(T,tPaul0,.45),coul:BLEU});
+    if(T>=tGuide0) etiquetteME(c,'guide de montagne',495,345,46,{z:zoom(T,tGuide0,.45),coul:VERT});
+    if(T>=tRefuge0) etiquetteME(c,'un refuge',140,245,50,{z:zoom(T,tRefuge0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
 

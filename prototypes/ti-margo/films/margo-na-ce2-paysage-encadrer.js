@@ -27,13 +27,13 @@ function compteurNa05P(c,x,y,w,txt,{z=1,tz=1}={}){ if(z<=0) return; const k=Math
   ecrire(c,'km',w*.38,w*.23,w*.07,'#adb5bd'); c.restore(); }
 /* La FRISE : de a à b (textes), entre x1 et x2, à la hauteur y ; pos (0 → 1) = où se pose le petit camion ; lab = son nombre ;
    ta, tb = instants des deux bornes ; tc = instant du camion ; la, lb = lueurs des bornes */
-function friseNa05P(c,T,x1,x2,y,a,b,{ta=0,tb=0,tc=0,pos=.5,lab='',la=0,lb=0,taille=52,tl=50}={}){ c.save();
-  c.strokeStyle='#343a40'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(x1-30,y); c.lineTo(x2+30,y); c.stroke();
-  for(const [x,txt,t,l] of [[x1,a,ta,la],[x2,b,tb,lb]]){ c.strokeStyle='#343a40'; c.lineWidth=7; c.beginPath(); c.moveTo(x,y-26); c.lineTo(x,y+26); c.stroke();
-    if(T>=t){ if(l>0) etiquetteME(c,txt,x,y+76,taille,{z:zoom(T,t,.45),coul:'#212529',lueur:l}); else ecrire(c,txt,x,y+76,taille*zoom(T,t,.4),'#212529'); } }
-  if(T>=tc){ const xc=x1+(x2-x1)*pos*entreE(T,tc,tc+.8); camionNa05P(c,xc,y-14,170,{T,roule:T<tc+.8?1:0});
-    c.strokeStyle='#e67700'; c.lineWidth=5; c.beginPath(); c.moveTo(xc,y-12); c.lineTo(xc,y+18); c.stroke();
-    if(lab&&T>=tc+.8) etiquetteME(c,lab,xc,y-150,tl,{z:zoom(T,tc+.8,.45),coul:'#e67700'}); }
+function friseNa05P(c,T,x1,x2,y,a,b,{ta=0,tb=0,tc=0,pos=.5,lab='',la=0,lb=0,taille=80,tl=66,cw=300}={}){ c.save();
+  c.strokeStyle='#343a40'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(x1-30,y); c.lineTo(x2+30,y); c.stroke();
+  for(const [x,txt,t,l] of [[x1,a,ta,la],[x2,b,tb,lb]]){ c.strokeStyle='#343a40'; c.lineWidth=9; c.beginPath(); c.moveTo(x,y-36); c.lineTo(x,y+36); c.stroke();
+    if(T>=t){ if(l>0) etiquetteME(c,txt,x,y+40+taille*.75,taille,{z:zoom(T,t,.45),coul:'#212529',lueur:l}); else ecrire(c,txt,x,y+40+taille*.75,taille*zoom(T,t,.4),'#212529'); } }
+  if(T>=tc){ const xc=x1+(x2-x1)*pos*entreE(T,tc,tc+.8); camionNa05P(c,xc,y-18,cw,{T,roule:T<tc+.8?1:0});
+    c.strokeStyle='#e67700'; c.lineWidth=7; c.beginPath(); c.moveTo(xc,y-16); c.lineTo(xc,y+26); c.stroke();
+    if(lab&&T>=tc+.8) etiquetteME(c,lab,xc,y-cw*.5-95,tl,{z:zoom(T,tc+.8,.45),coul:'#e67700'}); }
   c.restore(); }
 /* La route et le paysage */
 function routeNa05P(c){ c.fillStyle='#d0ebff'; c.fillRect(-120,0,1300,720); c.fillStyle='#b2f2bb'; c.beginPath(); c.moveTo(-120,420); c.quadraticCurveTo(500,330,1180,410); c.lineTo(1180,720); c.lineTo(-120,720); c.closePath(); c.fill();
@@ -71,11 +71,11 @@ FILMS['encadrer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52,al='left')=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,al); };
-      L(tEncA,`encadrer${NBSP}:`,90,160,CRAIE.jaune);
-      L(tDessousA,N('3 000')+' < '+N('3 468')+' < '+N('4 000'),150,260,CRAIE.blanc,56);
-      L(tDessusA,N('3 400')+' < '+N('3 468')+' < '+N('3 500'),150,350,CRAIE.blanc,56);
-      L(tRangA,`je regarde le rang demandé${NBSP}:`,90,470);
-      L(tMilA,'milliers,',150,555,CRAIE.r3); L(tCenA,'centaines,',400,555,CRAIE.r2); L(tDizA,'ou dizaines',680,555,CRAIE.r1);
+      L(tEncA,`encadrer${NBSP}:`,90,150,CRAIE.jaune,54);
+      L(tDessousA,N('3 000')+' < '+N('3 468')+' < '+N('4 000'),150,255,CRAIE.blanc,60);
+      L(tDessusA,N('3 400')+' < '+N('3 468')+' < '+N('3 500'),150,350,CRAIE.blanc,60);
+      L(tRangA,`je regarde le rang demandé${NBSP}:`,90,480,CRAIE.blanc,54);
+      L(tMilA,'milliers,',150,580,CRAIE.r3,54); L(tCenA,'centaines,',420,580,CRAIE.r2,54); L(tDizA,'ou dizaines',720,580,CRAIE.r1,54);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le carnet, 1 382 km ce mois-ci ; réponse : la frise de 1 300 à 1 400 */
@@ -84,36 +84,36 @@ FILMS['encadrer']=function(outils){
         c.strokeStyle='#a5d8ff'; c.lineWidth=3; for(let y=180;y<450;y+=60){ c.beginPath(); c.moveTo(0,y); c.lineTo(420,y); c.stroke(); }
         if(T>=tMoisQ2) ecrire(c,`ce mois-ci${NBSP}:`,210,175,50*zoom(T,tMoisQ2,.4),BLEU);
         if(T>=tMilleQ2) ecrire(c,N('1 382 km'),210,320,96*zoom(T,tMilleQ2,.4),'#212529');
-        if(T>=tCentQ2) etiquetteME(c,`entre quelles centaines${NBSP}?`,215,580,38,{z:zoom(T,tCentQ2,.45),coul:ROSE,lueur:1});
+        if(T>=tCentQ2){ etiquetteME(c,'entre quelles',215,546,54,{z:zoom(T,tCentQ2,.45),coul:ROSE,lueur:1}); etiquetteME(c,`centaines${NBSP}?`,215,642,54,{z:zoom(T,tCentQ2,.45),coul:ROSE,lueur:1}); }
         tab.maj(); return; }
-      friseNa05P(c,T,0,430,330,N('1 300'),N('1 400'),{ta:tMille2,tb:tMille2b,tc:r2+.3,pos:.82,lab:N('1 382'),la:lu(T,tMille2,tMille2b),lb:lu(T,tMille2b,tMille2b+1),taille:54,tl:50});
-      if(T>=tMil2) etiquetteME(c,`A${NBSP}: des milliers`,215,560,40,{z:zoom(T,tMil2,.45),coul:'#868e96'});
-      if(T>=tDiz2) etiquetteME(c,`C${NBSP}: des dizaines`,215,645,40,{z:zoom(T,tDiz2,.45),coul:'#868e96'});
+      friseNa05P(c,T,25,405,340,N('1 300'),N('1 400'),{ta:tMille2,tb:tMille2b,tc:r2+.3,pos:.82,lab:N('1 382'),la:lu(T,tMille2,tMille2b),lb:lu(T,tMille2b,tMille2b+1),taille:64,tl:62,cw:220});
+      if(T>=tMil2) etiquetteME(c,`A${NBSP}: des milliers`,215,548,50,{z:zoom(T,tMil2,.45),coul:'#868e96'});
+      if(T>=tDiz2) etiquetteME(c,`C${NBSP}: des dizaines`,215,640,50,{z:zoom(T,tDiz2,.45),coul:'#868e96'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le compteur d'un autre camion, 6 725 km ; réponse : la frise de 6 000 à 7 000 */
       routeNa05P(c); c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(-120,0,1300,720); const rep=T>=r1;
       if(!rep){ camionNa05P(c,215,640,440,{T,z:zoom(T,tCompteurQ-.3,.4)});
-        compteurNa05P(c,215,230,430,T>=tSixQ?N('6 725'):'',{z:zoom(T,tCompteurQ,.4),tz:zoom(T,tSixQ,.4)});
-        if(T>=tMilliersQ) etiquetteME(c,`entre quels milliers${NBSP}?`,215,70,42,{z:zoom(T,tMilliersQ,.45),coul:ROSE,lueur:1});
+        compteurNa05P(c,215,275,430,T>=tSixQ?N('6 725'):'',{z:zoom(T,tCompteurQ,.4),tz:zoom(T,tSixQ,.4)});
+        if(T>=tMilliersQ){ etiquetteME(c,`entre quels milliers${NBSP}?`,215,55,48,{z:zoom(T,tMilliersQ,.45),coul:ROSE,lueur:1}); }
         tab.maj(); return; }
-      friseNa05P(c,T,0,430,330,N('6 000'),N('7 000'),{ta:r1,tb:r1,tc:r1+.3,pos:.725,lab:N('6 725'),la:lu(T,tPlus1r,tMoins1r),lb:lu(T,tMoins1r,tCent1r),taille:54,tl:50});
-      if(T>=tCent1r) etiquetteME(c,`B${NBSP}: des centaines`,215,580,42,{z:zoom(T,tCent1r,.45),coul:'#868e96'});
+      friseNa05P(c,T,25,405,340,N('6 000'),N('7 000'),{ta:r1,tb:r1,tc:r1+.3,pos:.725,lab:N('6 725'),la:lu(T,tPlus1r,tMoins1r),lb:lu(T,tMoins1r,tCent1r),taille:64,tl:62,cw:220});
+      if(T>=tCent1r) etiquetteME(c,`B${NBSP}: des centaines`,215,600,52,{z:zoom(T,tCent1r,.45),coul:'#868e96'});
       tab.maj(); return; }
 
     if(T>=ce){ /* 02-03 : la frise zoome, 3 400 et 3 500, puis 3 460 et 3 470 */
       fondClairNa05P(c);
-      if(T<di){ friseNa05P(c,T,120,900,360,N('3 400'),N('3 500'),{ta:tTrois2,tb:tTrois2b,tc:ce,pos:.68,lab:N('3 468'),lb:lu(T,tSuiv2,tSuiv2+2)});
-        if(T>=tCent2) etiquetteME(c,`entre quelles centaines${NBSP}?`,510,80,50,{z:zoom(T,tCent2,.45),coul:ROSE});
-        if(T>=tSuiv2) etiquetteME(c,'la centaine suivante',900,560,40,{z:zoom(T,tSuiv2,.45),coul:VERT}); }
-      else { friseNa05P(c,T,120,900,360,N('3 460'),N('3 470'),{ta:tTrois3,tb:tTrois3b,tc:di,pos:.8,lab:N('3 468')});
-        if(T>=tDiz3) etiquetteME(c,`entre quelles dizaines${NBSP}?`,510,80,50,{z:zoom(T,tDiz3,.45),coul:ROSE}); }
+      if(T<di){ friseNa05P(c,T,60,960,400,N('3 400'),N('3 500'),{ta:tTrois2,tb:tTrois2b,tc:ce,pos:.68,lab:N('3 468'),lb:lu(T,tSuiv2,tSuiv2+2)});
+        if(T>=tCent2) etiquetteME(c,`entre quelles centaines${NBSP}?`,510,50,54,{z:zoom(T,tCent2,.45),coul:ROSE});
+        if(T>=tSuiv2) etiquetteME(c,'la centaine suivante',760,640,54,{z:zoom(T,tSuiv2,.45),coul:VERT}); }
+      else { friseNa05P(c,T,60,960,400,N('3 460'),N('3 470'),{ta:tTrois3,tb:tTrois3b,tc:di,pos:.8,lab:N('3 468')});
+        if(T>=tDiz3) etiquetteME(c,`entre quelles dizaines${NBSP}?`,510,50,54,{z:zoom(T,tDiz3,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     if(T>=mi){ /* 01 : plus que 3 000, moins que 4 000 */
       fondClairNa05P(c);
-      friseNa05P(c,T,120,900,360,N('3 000'),N('4 000'),{ta:tTrois1,tb:tQuatre1,tc:tTrois1b,pos:.468,lab:N('3 468'),la:lu(T,tPlus1,tMoins1),lb:lu(T,tMoins1,tTrois1b)});
-      if(T>=tEntre1){ etiquetteME(c,N('3 000')+' < '+N('3 468')+' < '+N('4 000'),510,580,56,{z:zoom(T,tEntre1,.45),coul:VERT,lueur:1}); }
+      friseNa05P(c,T,60,960,400,N('3 000'),N('4 000'),{ta:tTrois1,tb:tQuatre1,tc:tTrois1b,pos:.468,lab:N('3 468'),la:lu(T,tPlus1,tMoins1),lb:lu(T,tMoins1,tTrois1b)});
+      if(T>=tEntre1){ etiquetteME(c,N('3 000')+' < '+N('3 468')+' < '+N('4 000'),510,630,64,{z:zoom(T,tEntre1,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     /* l'accroche : la route ; Sonia au volant de son gros camion ; son compteur */

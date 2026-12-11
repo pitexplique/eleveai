@@ -64,31 +64,31 @@ FILMS['droite']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=(t,txt,x,y,coul=CRAIE.blanc,tt=52)=>{ if(T>=t) ecrire(c,txt,x,y,tt*zoom(T,t,.4),coul,'left'); };
-      L(tPasA,"1. d'abord, je trouve le pas",90,190,CRAIE.jaune);
-      L(tTraitsA,'2. puis je compte les traits',90,320,CRAIE.jaune);
-      L(tTraitA,'un trait de plus',150,450); L(tPlusA,'= un pas de plus',190,530,CRAIE.ok);
+      L(tPasA,"1. d'abord, je trouve le pas",90,150,CRAIE.jaune,54);
+      L(tTraitsA,'2. puis je compte les traits',90,290,CRAIE.jaune,54);
+      L(tTraitA,'un trait de plus',150,450,CRAIE.blanc,54); L(tPlusA,'= un pas de plus',190,560,CRAIE.ok,54);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : de 4 000 à 5 000 en 5 pas ; réponse : j'essaie 200 */
       ardoise(c); const rep=T>=r2;
-      if(T>=tCarteQ2) etiquetteME(c,'une autre carte',215,80,44,{z:zoom(T,tCarteQ2,.45),coul:BLEU});
+      if(T>=tCarteQ2) etiquetteME(c,'une autre carte',215,80,56,{z:zoom(T,tCarteQ2,.45),coul:BLEU});
       const ec={}; if(T>=tQuatreQ2) ec[0]=N('4 000'); if(T>=tCinqQ2) ec[5]=N('5 000');
-      const xs=droiteNA(c,T,20,450,360,5,{ecrits:ec,taille:38,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
-      if(!rep&&T>=tCombienQ2) etiquetteME(c,`1 pas = ?`,215,560,52,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
-      if(rep){ if(T>=tEssaie) etiquetteME(c,`1 pas = 200${NBSP}?`,215,560,48,{z:zoom(T,tEssaie,.45),coul:'#e67700'});
-        [[tQ1,'4 200',1],[tQ2,'4 400',2],[tQ4,'4 600',3],[tQ5,'4 800',4]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i%2?290:225,42));
-        if(T>=tPile) etiquetteME(c,`pile${NBSP}!`,350,460,48,{z:zoom(T,tPile,.45),coul:VERT,lueur:1}); }
+      const xs=droiteNA(c,T,30,440,370,5,{ecrits:ec,taille:50,lueurs:rep&&T>=tCinq2?{5:1}:{},pasLueur:rep?(i=>T>=[tQ1,tQ2,tQ4,tQ5,tCinq2][i]?.8:0):(i=>T>=mq2('pas')?.5:0)});
+      if(!rep&&T>=tCombienQ2) etiquetteME(c,`1 pas = ?`,215,570,62,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
+      if(rep){ if(T>=tEssaie) etiquetteME(c,`1 pas = 200${NBSP}?`,215,592,58,{z:zoom(T,tEssaie,.45),coul:'#e67700'});
+        [[tQ1,'4 200',1],[tQ2,'4 400',2],[tQ4,'4 600',3],[tQ5,'4 800',4]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i%2?290:215,50));
+        if(T>=tPile) etiquetteME(c,`pile${NBSP}!`,232,474,50,{z:zoom(T,tPile,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : un refuge au 7e trait ; réponse : 7 pas de 100 après 2 000 */
       ardoise(c); const rep=T>=r1;
-      const xs=droiteNA(c,T,20,450,380,10,{ecrits:{0:N('2 000'),10:N('3 000')},taille:36,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
+      const xs=droiteNA(c,T,30,440,380,10,{ecrits:{0:N('2 000'),10:N('3 000')},taille:50,lueurs:{7:T>=tRefugeQ?1:0},pasLueur:rep?(i=>i<7&&T>=tSept1+(tApres1+.6-tSept1)*i/7?.8:0):null});
       if(T>=tRefugeQ) refugeNa06P(c,xs(7),rep?380:310,1.2);
-      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),340,32,'#adb5bd'); }
-      if(!rep&&T>=tDroiteQ) etiquetteME(c,'la même droite',215,110,44,{z:zoom(T,tDroiteQ,.45),coul:BLEU});
-      if(rep){ if(T>=tCent1r) etiquetteME(c,'1 pas = 100',215,110,48,{z:zoom(T,tCent1r,.45),coul:'#e67700'});
-        if(T>=tSept1) ecrire(c,'7 pas',xs(3.5),300,40*zoom(T,tSept1,.4),CRAIE.jaune);
-        if(T>=tDeux1r) etiquetteME(c,N('2 700 m'),xs(7),560,52,{z:zoom(T,tDeux1r,.45),coul:VERT,lueur:1}); }
+      if(!rep&&T>=tTraitQ){ for(let i=1;i<=7;i++) if(T>=tTraitQ+i*.08) ecrire(c,String(i),xs(i),335,44,'#adb5bd'); }
+      if(!rep&&T>=tDroiteQ) etiquetteME(c,'la même droite',215,100,56,{z:zoom(T,tDroiteQ,.45),coul:BLEU});
+      if(rep){ if(T>=tCent1r) etiquetteME(c,'1 pas = 100',215,100,60,{z:zoom(T,tCent1r,.45),coul:'#e67700'});
+        if(T>=tSept1) ecrire(c,'7 pas',xs(3.5),300,56*zoom(T,tSept1,.4),CRAIE.jaune);
+        if(T>=tDeux1r) etiquetteME(c,N('2 700 m'),xs(7)-40,570,64,{z:zoom(T,tDeux1r,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     if(T>=as){ /* 03 : ma méthode */
@@ -100,14 +100,14 @@ FILMS['droite']=function(outils){
     if(T>=pa){ /* 01-02 : de 2 000 à 3 000 en 10 pas ; un pas vaut 100 ; je compte les traits */
       ardoise(c); const ec={}; if(T>=tDeux1) ec[0]=N('2 000'); if(T>=tTrois1) ec[10]=N('3 000');
       const enC=T>=co, k=enC?[tD1,tD2,tD3].filter(t=>T>=t).length:0;
-      const xs=droiteNA(c,T,110,910,380,10,{ecrits:ec,taille:46,lueurs:enC&&k?{[k]:1}:{},
+      const xs=droiteNA(c,T,0,1040,380,10,{ecrits:ec,taille:64,lueurs:enC&&k?{[k]:1}:{},
         pasLueur:enC?(i=>i<k?.8:0):(i=>T>=tDix1+i*.12&&T<tCent1+2?.7:0)});
-      if(!enC){ if(T>=tMille1) etiquetteME(c,'10 pas de 100 = '+N('1 000'),510,130,48,{z:zoom(T,tMille1,.45),coul:BLEU});
-        if(T>=tCent1) etiquetteME(c,'1 pas = 100',510,580,56,{z:zoom(T,tCent1,.45),coul:'#e67700',lueur:1}); }
-      else { [[tD1,'2 100',1],[tD2,'2 200',2],[tD3,'2 300',3]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i===2?470:525,48));
+      if(!enC){ if(T>=tMille1) etiquetteME(c,'10 pas de 100 = '+N('1 000'),510,130,62,{z:zoom(T,tMille1,.45),coul:BLEU});
+        if(T>=tCent1) etiquetteME(c,'1 pas = 100',510,590,66,{z:zoom(T,tCent1,.45),coul:'#e67700',lueur:1}); }
+      else { [[tD1,'2 100',1],[tD2,'2 200',2],[tD3,'2 300',3]].forEach(([t,s,i])=>lab(c,T,t,N(s),xs(i),i===2?480:560,60));
         if(T>=tD1&&T<tBalise2){ const xi=xs(Math.max(1,k)); c.fillStyle=CRAIE.jaune; c.beginPath(); c.moveTo(xi,350); c.lineTo(xi-18,305); c.lineTo(xi+18,305); c.closePath(); c.fill(); }
         if(T>=tBalise2) baliseNa06P(c,xs(3),340,zoom(T,tBalise2,.4));
-        if(T>=tD4) etiquetteME(c,N('2 300 m'),xs(3)+220,580,52,{z:zoom(T,tD4,.45),coul:VERT,lueur:1}); }
+        if(T>=tD4) etiquetteME(c,N('2 300 m'),xs(3)+300,600,64,{z:zoom(T,tD4,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     /* l'accroche : la forêt ; Maëlle peint une marque jaune ; sa carte, une droite graduée */
@@ -115,10 +115,10 @@ FILMS['droite']=function(outils){
     maelleNa06P(c,330,690,1,{T,peint:T<tCarte0?1:0});
     if(T>=tMaelle0) etiquetteME(c,'Maëlle',760,180,56,{z:zoom(T,tMaelle0,.45),coul:BLEU});
     if(T>=tBalis0) etiquetteME(c,'baliseuse',760,270,50,{z:zoom(T,tBalis0,.45),coul:VERT});
-    if(T>=tCarte0){ const z=zoom(T,tCarte0,.4); c.save(); c.fillStyle='#fff3bf'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(600,360,460,240,14); c.fill(); c.stroke(); c.restore();
-      if(T>=tDroite0){ c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.moveTo(630,480); c.lineTo(1030,480); c.stroke(); for(let i=0;i<=10;i++){ c.beginPath(); c.moveTo(640+i*38,466); c.lineTo(640+i*38,494); c.stroke(); }
-        etiquetteME(c,'une droite graduée',830,540,36,{z:zoom(T,tDroite0,.45),coul:ROSE}); }
-      etiquetteME(c,'sa carte',830,400,40,{z,coul:'#495057'}); }
+    if(T>=tCarte0){ const z=zoom(T,tCarte0,.4); c.save(); c.fillStyle='#fff3bf'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(560,330,530,290,14); c.fill(); c.stroke(); c.restore();
+      if(T>=tDroite0){ c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.moveTo(590,480); c.lineTo(1060,480); c.stroke(); for(let i=0;i<=10;i++){ c.beginPath(); c.moveTo(605+i*44,462); c.lineTo(605+i*44,498); c.stroke(); }
+        etiquetteME(c,'une droite graduée',825,565,48,{z:zoom(T,tDroite0,.45),coul:ROSE}); }
+      etiquetteME(c,'sa carte',825,385,50,{z,coul:'#495057'}); }
     tab.maj();
   }
 
