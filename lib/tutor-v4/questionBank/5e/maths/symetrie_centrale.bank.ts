@@ -276,7 +276,118 @@ const CTX_POINT: ((p: Prenom, A: string, C: string) => string)[] = [
   (p, A, C) => `Sur une broderie, ${p.nom} place une perle en ${A} et une autre en ${A}', le symétrique de ${A} par rapport à ${C}.`,
 ];
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le quadrillage (on compte
+// les carreaux jusqu'au centre). Correcteurs : correcteurs/symetrie_centrale.ts (corrVf…).
+function vfSC(text: string, vrai: boolean, explication: string, canvas: TransformationCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle(["vrai", "faux"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(`${explication} ${vrai ? "Vrai." : "Faux."}`),
+    canvas,
+  };
+}
+/** F' image de F ? ★1 : le piège du pliage (miroir) ou d'un sommet décalé ; ★2 : un seul sommet décalé d'un carreau. */
+function genVfScImage(etoile: 1 | 2) {
+  const C = centre();
+  const F = nomFigure(C);
+  const vrai = pick([true, false]);
+  const { c, src, img, faute } = figureSym(etoile === 1 ? 3 : 4, vrai, etoile === 2);
+  return vfSC(
+    pick([
+      `Vrai ou faux : ${F}' est le symétrique de ${F} par rapport à ${C}.`,
+      `Vrai ou faux : ${F}' est l’image de ${F}, centre ${C}.`,
+      `Vrai ou faux : ${F}' est ${F} tournée d’un demi-tour autour de ${C}.`,
+    ]),
+    vrai,
+    vrai
+      ? `chaque sommet de ${F} et son correspondant sont alignés avec ${C}, à la même distance de chaque côté.`
+      : faute === "sommet"
+        ? `un sommet rouge est décalé d’un carreau : ${C} n’est pas au milieu.`
+        : `${F}' est retournée comme dans un miroir : c’est un pliage, pas un demi-tour autour de ${C}.`,
+    canvasSym(src, img, c, F, C),
+  );
+}
+/** A' symétrique de A ? Les pièges : même côté que A, distance différente, pliage (une seule coordonnée change). */
+function genVfScPoint() {
+  for (;;) {
+    const C = centre();
+    const A = lettre([C]);
+    const c = { x: rnd(4, 6), y: rnd(4, 6) };
+    const a = { x: c.x + pick([-1, 1]) * rnd(1, 3), y: c.y + pick([-1, 0, 1]) * rnd(1, 3) };
+    const bon = symC(a, c);
+    const vrai = pick([true, false]);
+    const piege = pick(["cote", "distance", "pliage"] as const);
+    const img = vrai
+      ? bon
+      : piege === "cote" ? { x: 2 * a.x - c.x, y: 2 * a.y - c.y }
+      : piege === "distance" ? { x: c.x + Math.sign(bon.x - c.x) * (Math.abs(bon.x - c.x) + 1), y: c.y + Math.sign(bon.y - c.y) * (Math.abs(bon.y - c.y) + (bon.y === c.y ? 0 : 1)) }
+      : { x: bon.x, y: a.y };
+    if (!dansGrille(img) || !dansGrille(a) || egalPt(img, a) || egalPt(img, c) || (!vrai && egalPt(img, bon))) continue;
+    const pourquoi = vrai
+      ? `${A}, ${C} et ${A}' sont alignés, et ${C} est au milieu : autant de carreaux de chaque côté.`
+      : piege === "cote" ? `${A}' est du même côté de ${C} que ${A} : il faut passer de l’autre côté.`
+      : piege === "distance" ? `${A}' est trop loin : ${C} n’est pas au milieu de [${A}${A}'].`
+      : `${A}, ${C} et ${A}' ne sont pas alignés : ${A}' n’a pas fait un demi-tour.`;
+    return vfSC(
+      pick([
+        `Vrai ou faux : ${A}' est le symétrique de ${A} par rapport à ${C}.`,
+        `Vrai ou faux : ${C} est le milieu de [${A}${A}'].`,
+        `Vrai ou faux : ${A}' est l’image de ${A}, centre ${C}.`,
+      ]),
+      vrai,
+      pourquoi,
+      canvasSym([a], [img], c, A, C),
+    );
+  }
+}
+/** Ce que conserve la symétrie centrale : tout, et le sens de la figure (ce n'est PAS un miroir). */
+export const VF_SC_PROPRIETES: { t: (F: string, C: string) => string; vrai: boolean }[] = [
+  { t: (F) => `${F} et ${F}' ont la même aire.`, vrai: true },
+  { t: (F) => `${F} et ${F}' ont le même périmètre.`, vrai: true },
+  { t: (F) => `${F} et ${F}' ont les mêmes angles.`, vrai: true },
+  { t: (F) => `${F}' a les mêmes longueurs que ${F}.`, vrai: true },
+  { t: (F, C) => `${F}' est ${F} après un demi-tour autour de ${C}.`, vrai: true },
+  { t: (F) => `${F}' est plus grande que ${F}.`, vrai: false },
+  { t: (F) => `${F}' est plus petite que ${F}.`, vrai: false },
+  { t: (F) => `${F}' a un sommet de plus que ${F}.`, vrai: false },
+  { t: (F, C) => `${F} et ${F}' sont du même côté de ${C}.`, vrai: false },
+  { t: (F) => `${F}' est ${F} retournée comme dans un miroir.`, vrai: false },
+];
+function genVfScPropriete() {
+  const C = centre();
+  const F = nomFigure(C);
+  const { c, src, img } = figureSym(pick([3, 4] as const), true);
+  const vrai = pick([true, false]);
+  const ph = pick(VF_SC_PROPRIETES.filter((x) => x.vrai === vrai));
+  return vfSC(
+    `Vrai ou faux : ${ph.t(F, C)}`,
+    vrai,
+    vrai
+      ? `la symétrie de centre ${C} est un demi-tour : même forme, mêmes mesures.`
+      : `un demi-tour ne change ni la taille ni le nombre de sommets ; ${F}' passe de l’autre côté de ${C}, sans être retournée comme dans un miroir.`,
+    canvasSym(src, img, c, F, C),
+  );
+}
+function gabSC(id: string, microId: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfSC>): TutorBankItemV4 {
+  return {
+    kind: "template", id, niveau: "5e", matiere: "maths", notionId: "sym_centrale", microId, difficulty, theme: "neutral", hint,
+    tags: ["sym_centrale", "template", "canvas", "vrai_faux"], generate,
+  } as TutorBankItemV4;
+}
+
 export const symetrieCentraleBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabSC("5e_sym_centrale_reconnaitre_tpl_vf_dessin", "sym_centrale_reconnaitre", 1, "Un demi-tour, pas un miroir : regarde chaque sommet.", () => genVfScImage(1)),
+  gabSC("5e_sym_centrale_point_tpl_vf_dessin", "sym_centrale_point", 1, "Compte les carreaux de chaque côté du centre.", genVfScPoint),
+  gabSC("5e_sym_centrale_figure_tpl_vf_dessin", "sym_centrale_figure", 2, "Le centre est au milieu de chaque sommet et de son image.", () => genVfScImage(2)),
+  gabSC("5e_sym_centrale_propriete_tpl_vf_dessin", "sym_centrale_propriete", 1, "Un demi-tour garde la forme et les mesures.", genVfScPropriete),
+
   /* =========================
      SYM_CENTRALE_RECONNAITRE
   ========================= */

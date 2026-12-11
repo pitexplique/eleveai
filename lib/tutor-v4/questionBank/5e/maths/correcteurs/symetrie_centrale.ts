@@ -318,7 +318,65 @@ function francais(c: CorrecteursMaths): CorrecteursMaths {
   );
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+/** Vrai / faux : propositions, réponse, phrase courte. */
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », le dessin dit « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  const mots = q.text.replace(/^Vrai ou faux : /, "").split(/\s+/).length;
+  if (!/^Vrai ou faux : /.test(q.text) || mots > 11) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+/** Le dessin du vrai / faux : centre, figure bleue, figure rouge, tous nommés comme dans le texte. */
+function vfFigure(q: Q, nommerCentre = true) {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "transformation" || cv.transformation !== "symetrie_centrale" || !cv.center || !cv.image) return null;
+  const p: string[] = [];
+  const C: string = cv.center.label, F: string = cv.source.label;
+  if (cv.image.label !== `${F}'`) p.push(`image nommée ${cv.image.label}`);
+  if (!q.text.includes(`${F}'`)) p.push(`${F}' absent du texte`);
+  if (nommerCentre && !new RegExp(`(?<![A-Za-z])${C}(?![A-Za-z'])`).test(q.text)) p.push(`centre ${C} absent du texte`);
+  const ct = centreTexte(q.text);
+  if (ct && ct !== C) p.push(`centre du texte ${ct} ≠ ${C}`);
+  for (const pt of [...cv.source.points, ...cv.image.points, cv.center.point])
+    if (pt.x < 0 || pt.y < 0 || pt.x > cv.grid.cols || pt.y > cv.grid.rows) p.push("point hors du quadrillage");
+  return { c: cv.center.point as Pt, src: cv.source.points as Pt[], img: cv.image.points as Pt[], C, F, p };
+}
+const corrVfScImage = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de figure de symétrie centrale"];
+  const juste = memeEnsemble(f.img, imageJuste(f.src, f.c));
+  return [...f.p, ...vfReponse(q, juste, juste ? "image juste" : "image fausse")];
+};
+const corrVfScPoint = (q: Q): string[] => {
+  const f = vfFigure(q);
+  if (!f) return ["pas de figure de symétrie centrale"];
+  if (f.src.length !== 1 || f.img.length !== 1) return [...f.p, "il faut un seul point et son image"];
+  if (egalPt(f.img[0], f.src[0]) || egalPt(f.img[0], f.c)) f.p.push("image confondue avec le point ou le centre");
+  const juste = egalPt(f.img[0], imageJuste(f.src, f.c)[0]);
+  return [...f.p, ...vfReponse(q, juste, juste ? "point juste" : "point faux")];
+};
+/** La phrase sur F et F', relue au texte : la symétrie centrale conserve tout, sans retourner la figure. */
+const VF_SC_LUES: [RegExp, boolean][] = [
+  [/même aire/, true], [/même périmètre/, true], [/mêmes angles/, true], [/mêmes longueurs/, true], [/demi-tour autour/, true],
+  [/plus grande|plus petite/, false], [/sommet de plus/, false], [/même côté/, false], [/miroir/, false],
+];
+const corrVfScPropriete = (q: Q): string[] => {
+  const f = vfFigure(q, false);
+  if (!f) return ["pas de figure de symétrie centrale"];
+  if (!memeEnsemble(f.img, imageJuste(f.src, f.c))) f.p.push(`${f.F}' dessinée n'est pas l'image de ${f.F}`);
+  const l = VF_SC_LUES.filter(([re]) => re.test(q.text));
+  if (l.length !== 1) return [...f.p, `phrase non lue : ${q.text}`];
+  return [...f.p, ...vfReponse(q, l[0][1], q.text)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = francais(avecRegleMotsCles({
+  "5e_sym_centrale_reconnaitre_tpl_vf_dessin": corrVfScImage,
+  "5e_sym_centrale_figure_tpl_vf_dessin": corrVfScImage,
+  "5e_sym_centrale_point_tpl_vf_dessin": corrVfScPoint,
+  "5e_sym_centrale_propriete_tpl_vf_dessin": corrVfScPropriete,
   "5e_sym_centrale_defi_tpl_1_reunion": milieuSegment,
   "5e_sym_centrale_defi_tpl_2_canvas": ouiNonFigure,
   "5e_sym_centrale_defi_tpl_3_erreur_eleve": constructionEleve,
