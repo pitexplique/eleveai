@@ -12,6 +12,7 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { reperageGabarits } from "./reperage-outils";
+import { vfReperageCm2 } from "./vf-reperage";
 
 /* =========================
    HELPERS
@@ -83,6 +84,7 @@ function reperageCanvas(data: {
 }
 
 export const reperageBank: TutorBankItemV4[] = [
+  ...vfReperageCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-reperage.ts)
   // ============================================================
   // REPERAGE_QUADRILLAGE
   // ============================================================
