@@ -5,6 +5,7 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { entre, expl, fabrique, phrase, qcm, un } from "../../lycee-commun";
 import { gabaritsContraposee } from "../../lycee-logique-commun";
+import * as V from "./vf-dessin";
 
 const tpl = fabrique("seconde", "logique_ensembles", "2de_");
 
@@ -72,7 +73,78 @@ const TRAD: Array<() => { fr: string; juste: string; faux: string[] }> = [
   () => ({ fr: "au moins un train est en retard", juste: "il existe un train en retard", faux: ["tous les trains sont en retard", "aucun train n'est en retard", "il existe un train qui n'est pas en retard"] }),
 ];
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une courbe sur [−4 ; 4] : « pour
+ * tout », « il existe », le contre-exemple se LISENT sur le dessin.
+ * Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-logique-raisonnement.ts.
+ * ===================================================================== */
+const gabVfLr = V.gabaritVf("seconde", "logique_ensembles");
+/** Une ligne brisée sur [−4 ; 4], sommets entiers entre −3 et 3. */
+function courbeVf() {
+  const s = V.sommetsAuHasard(-4, 4, -4, 4, 2);
+  const ys = s.map((p) => p.y);
+  return { s, min: Math.min(...ys), max: Math.max(...ys), cv: V.repere(-5, 5, -4, 4, [V.ligneBrisee("f", s)]) };
+}
+const REL: [string, (u: number, c: number) => boolean, string][] = [
+  ["\\geqslant", (u, c) => u >= c, "au-dessus de la droite y = c ou dessus"],
+  [">", (u, c) => u > c, "strictement au-dessus"],
+  ["\\leqslant", (u, c) => u <= c, "au-dessous ou dessus"],
+  ["<", (u, c) => u < c, "strictement au-dessous"],
+];
+/** ★1 : x = a est-il un contre-exemple à « f(x) R c pour tout x » ? Piège : un x où la propriété est vraie. */
+function genVfLrContre() {
+  for (;;) {
+    const { s, cv } = courbeVf();
+    const [r, ok] = V.un(REL);
+    const c = V.ent(-2, 2);
+    const bons = s.filter((p) => ok(p.y, c));
+    const mauvais = s.filter((p) => !ok(p.y, c));
+    if (!bons.length || !mauvais.length) continue;
+    const vrai = V.pile();
+    const p = vrai ? V.un(mauvais) : V.un(bons);
+    return V.vf(
+      `Vrai ou faux : $x = ${p.x}$ est un contre-exemple à « $f(x) ${r} ${c}$ pour tout $x$ ».`,
+      vrai,
+      `On lit $f(${p.x}) = ${p.y}$. ${vrai ? `$${p.y} ${r} ${c}$ est faux : ce $x$ contredit la phrase, c'est un contre-exemple.` : `$${p.y} ${r} ${c}$ est vrai : ce $x$ ne contredit rien.`}`,
+      cv,
+    );
+  }
+}
+/** ★2 : pour tout x de [−4 ; 4], f(x) R c ? On lit le point le plus bas (ou le plus haut). Piège : c égal au minimum avec une inégalité stricte. */
+function genVfLrPourTout() {
+  const { min, max, cv } = courbeVf();
+  const bas = V.pile();
+  const [r, ok] = bas ? V.un(REL.slice(0, 2)) : V.un(REL.slice(2));
+  const ext = bas ? min : max;
+  const c = ext + V.un([-1, 0, 0, 1]);
+  const vrai = ok(ext, c);
+  return V.vf(
+    `Vrai ou faux : pour tout $x$ de $[-4\\,;4]$, $f(x) ${r} ${c}$.`,
+    vrai,
+    `Le point le plus ${bas ? "bas" : "haut"} de la courbe est à $y = ${ext}$. ${vrai ? "Toute la courbe vérifie l'inégalité." : `En ce point, $${ext} ${r} ${c}$ est faux : un contre-exemple suffit.`}`,
+    cv,
+  );
+}
+/** ★2 : il existe x de [−4 ; 4] tel que f(x) = c ? Vrai si c est entre le minimum et le maximum (la courbe est d'un seul tenant). */
+function genVfLrExiste() {
+  const { min, max, cv } = courbeVf();
+  const vrai = V.pile();
+  const c = vrai ? V.ent(min, max) : V.un([min - 1, max + 1]);
+  return V.vf(
+    `Vrai ou faux : il existe $x$ de $[-4\\,;4]$ tel que $f(x) = ${c}$.`,
+    vrai,
+    `La courbe descend jusqu'à $${min}$ et monte jusqu'à $${max}$, sans saut. ${vrai ? `La droite $y = ${c}$ la coupe : un tel $x$ existe.` : `La droite $y = ${c}$ ne la coupe pas : aucun $x$ ne convient.`}`,
+    cv,
+  );
+}
+
 export const logiqueRaisonnementBank: TutorBankItemV4[] = [
+  gabVfLr("2de_logique_tpl_vf_contre", "logique_negation_contre_exemple", 1, "Lis f(x) à cette abscisse : l'inégalité est-elle fausse en ce point ?", genVfLrContre),
+  gabVfLr("2de_logique_tpl_vf_pourtout", "logique_quantificateurs", 2, "Pour tout : regarde le point le plus bas (ou le plus haut) de la courbe.", genVfLrPourTout),
+  gabVfLr("2de_logique_tpl_vf_existe", "logique_quantificateurs", 2, "Il existe : la droite y = c coupe-t-elle la courbe ?", genVfLrExiste),
   ...gabaritsContraposee(tpl),
 
   /* ===== logique_raisonnement_type ===== */
