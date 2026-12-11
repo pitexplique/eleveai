@@ -568,7 +568,92 @@ const SITU_FACTO_ACHAT: SituFacto[] = [
    LA BANQUE
    ========================================================= */
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un rectangle de
+// carreaux découpé en deux (ou en quatre) montre k × (a + b) = k × a + k × b ;
+// une barre « x, 2, x, 2, x, 2 » montre 3(x + 2) = 3x + 6. Pièges : le facteur
+// oublié sur le second terme (3x + 2), deux produits sur quatre.
+// Correcteur : correcteurs/distributivite.ts (corrVfDistrib).
+// =====================================================================
+function vfDistrib(text: string, vrai: boolean, methode: string, calcul: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expli(methode, calcul, `c’est ${vrai ? "vrai" : "faux"}.`),
+    canvas: canvas as any,
+  };
+}
+/** Un rectangle de carreaux, sans nombre écrit ; les blocs [r0, c0, r1, c1[ sont coloriés. */
+export function rectangleDecoupe(rows: number, cols: number, blocs: [number, number, number, number][]) {
+  const filledCells: [number, number][] = [];
+  for (const [r0, c0, r1, c1] of blocs) for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) filledCells.push([r, c]);
+  return {
+    kind: "figure_libre",
+    grid: { rows, cols, filledCells },
+    display: { showGrid: true, showFilled: true, showCellLabels: false, showPerimeter: false, showVertices: false, showVertexLabels: false },
+    colors: { filled: "#93c5fd", grid: "#64748b", border: "#0f172a" },
+    size: { cellSize: 26, padding: 16, width: cols * 26 + 32, height: rows * 26 + 32 },
+  };
+}
+/** ★1 : un rectangle k × (a + b), la partie a coloriée. Piège : k × a + b (le k oublié). */
+function genVfDistribRectangle(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 5), a = randomInt(2, 5), b = randomInt(1, 4);
+  const vrai = Math.random() < 0.5;
+  const droite = vrai ? `${k} × ${a} + ${k} × ${b}` : randomChoice([`${k} × ${a} + ${b}`, `${k} × ${a} + ${b}`, ...(k + a * b !== k * (a + b) ? [`${k} + ${a} × ${b}`] : [])]);
+  return vfDistrib(
+    `Vrai ou faux : ${k} × (${a} + ${b}) = ${droite}.`,
+    vrai,
+    "le rectangle a k rangées ; on compte la partie coloriée, puis la partie blanche.",
+    `${k} rangées de ${a} + ${b} carreaux : ${k} × ${a} = ${k * a} coloriés et ${k} × ${b} = ${k * b} blancs. ${k} × (${a} + ${b}) = ${k * a} + ${k * b} = ${k * (a + b)}.`,
+    rectangleDecoupe(k, a + b, [[0, 0, k, a]]),
+  );
+}
+/** ★1 : la barre « x, 2, x, 2, x, 2 » mesure-t-elle 3x + 6 ? Pièges : 3x + 2, x + 6, 3x + 5. */
+function genVfDistribBarre(): TutorGeneratedQuestionV4 {
+  const l = randomChoice(LETTRES_SITUATION), k = randomInt(2, 4), c = randomInt(2, 6);
+  const juste = `${k}${l} + ${k * c}`;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([`${k}${l} + ${c}`, `${k}${l} + ${c}`, `${l} + ${k * c}`, ...(k + c !== k * c ? [`${k}${l} + ${k + c}`] : [])]);
+  return vfDistrib(
+    `Vrai ou faux : la barre mesure ${dit}.`,
+    vrai,
+    `la barre répète ${k} fois le bloc « ${l} + ${c} » : c’est ${k}(${l} + ${c}). Le ${k} multiplie ${l} ET ${c}.`,
+    `${k}(${l} + ${c}) = ${k} × ${l} + ${k} × ${c} = ${juste}.`,
+    {
+      kind: "schema_barre",
+      total: "?",
+      parts: Array.from({ length: k }, () => [{ label: "", value: l }, { label: "", value: String(c) }]).flat(),
+      size: { width: 360, height: 170 },
+    },
+  );
+}
+/** ★2 : un rectangle (a + b) × (c + d) en quatre morceaux. Piège : deux produits sur quatre. */
+function genVfDistribDouble(): TutorGeneratedQuestionV4 {
+  const a = randomInt(2, 4), b = randomInt(1, 3), c = randomInt(2, 5), d = randomInt(1, 3);
+  const quatre = [a * c, a * d, b * c, b * d];
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? quatre : randomChoice([[a * c, b * d], [a * c, b * d], [a * c, a * d, b * c]]);
+  return vfDistrib(
+    `Vrai ou faux : (${a} + ${b}) × (${c} + ${d}) = ${dit.join(" + ")}.`,
+    vrai,
+    "le rectangle est découpé en QUATRE morceaux : chaque terme de la première parenthèse multiplie chaque terme de la seconde.",
+    `(${a} + ${b}) × (${c} + ${d}) = ${a} × ${c} + ${a} × ${d} + ${b} × ${c} + ${b} × ${d} = ${quatre.join(" + ")} = ${(a + b) * (c + d)}.`,
+    rectangleDecoupe(a + b, c + d, [[0, 0, a, c], [a, c, a + b, c + d]]),
+  );
+}
+function gabVfDistrib(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "litteral_distributivite", microId, difficulty, theme: "neutral", hint, tags: ["litteral_distributivite", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const distributiviteBank: TutorBankItemV4[] = [
+  gabVfDistrib("litteral_distributivite_reconnaitre_tpl_vf_rectangle", "litteral_distributivite_reconnaitre", 1, "Compte les carreaux coloriés, puis les blancs.", genVfDistribRectangle),
+  gabVfDistrib("litteral_distributivite_simple_tpl_vf_barre", "litteral_distributivite_simple", 1, "Le nombre devant la parenthèse multiplie les DEUX termes.", genVfDistribBarre),
+  gabVfDistrib("litteral_distributivite_double_tpl_vf_rectangle", "litteral_distributivite_double", 2, "Combien de morceaux dans le rectangle ? Autant de produits.", genVfDistribDouble),
   // =========================
   // DISTRIB_SIMPLE
   // =========================

@@ -16,6 +16,8 @@ import {
   reponseExpression,
   texteLisible,
 } from "./expressions-litterales";
+import { lireBarreLitterale } from "./expressions-litterales";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE distributivite.bank.ts (08/10/2026, voir 6e/maths/correcteurs/types.ts).
 // Les outils (lecture des expressions du texte, polynômes, forme réduite ou
@@ -203,7 +205,66 @@ function cDevelopper(q: Q): string[] {
   return cReduire(q);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le rectangle de
+// carreaux (ou la barre) et la phrase, on calcule les deux membres, et on
+// décide nous-mêmes. Outils partagés avec factorisation et identités.
+/** Un calcul sans lettre : « 3 × (4 + 2) », « (2 + 3)(4 + 1) », « 3² ». null si illisible. */
+export function calculVf(s0: string): number | null {
+  const s = s0.replace(/×/g, "*").replace(/[−–]/g, "-").replace(/²/g, "**2").replace(/\)\s*\(/g, ")*(").replace(/(\d)\s*\(/g, "$1*(");
+  if (!/^[\d\s+\-*()]+$/.test(s)) return null;
+  try {
+    const v = Function(`"use strict"; return (${s});`)();
+    return typeof v === "number" && Number.isFinite(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+/** Le rectangle de carreaux : rangées, colonnes, carreaux coloriés. */
+export function lireRectangleVf(cv: any): { R: number; C: number; F: Set<string> } | null {
+  if (cv?.kind !== "figure_libre" || !cv.grid) return null;
+  if (cv.display?.showCellLabels) return null;
+  return { R: cv.grid.rows, C: cv.grid.cols, F: new Set((cv.grid.filledCells ?? []).map(([r, c]: number[]) => `${r},${c}`)) };
+}
+/** Le bloc [r0, r1[ × [c0, c1[ est-il entièrement colorié ? */
+export const blocPlein = (F: Set<string>, r0: number, c0: number, r1: number, c1: number) => {
+  for (let r = r0; r < r1; r++) for (let c = c0; c < c1; c++) if (!F.has(`${r},${c}`)) return false;
+  return true;
+};
+function corrVfDistrib(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  const rect = lireRectangleVf(cv);
+  const barre = lireBarreLitterale(cv);
+  if (rect && (m = t.match(/^Vrai ou faux : (.+?) = (.+)\.$/))) {
+    const g = calculVf(m[1]), d = calculVf(m[2]);
+    if (g === null || d === null) return [...p, `calcul illisible : ${t}`];
+    if (g !== rect.R * rect.C) p.push(`le membre de gauche (${g}) n'est pas le rectangle (${rect.R} × ${rect.C})`);
+    let x: RegExpMatchArray | null;
+    if ((x = m[1].match(/^(\d+) × \((\d+) \+ (\d+)\)$/))) {
+      const [k, a, b] = x.slice(1).map(Number);
+      if (rect.R !== k || rect.C !== a + b || rect.F.size !== k * a || !blocPlein(rect.F, 0, 0, k, a)) p.push("le dessin ne montre pas k × (a + b) avec la partie a coloriée");
+    } else if ((x = m[1].match(/^\((\d+) \+ (\d+)\) × \((\d+) \+ (\d+)\)$/))) {
+      const [a, b, c, d2] = x.slice(1).map(Number);
+      if (rect.R !== a + b || rect.C !== c + d2 || rect.F.size !== a * c + b * d2 || !blocPlein(rect.F, 0, 0, a, c) || !blocPlein(rect.F, a, c, a + b, c + d2)) p.push("le dessin ne montre pas les quatre morceaux");
+    } else p.push(`membre de gauche inattendu : ${m[1]}`);
+    vrai = g === d;
+  } else if (barre && (m = t.match(/la barre mesure (.+)\.$/))) {
+    const vals = (cv.parts ?? []).map((x: any) => String(x.value));
+    const nombres = vals.filter((v: string) => /^\d+$/.test(v));
+    if (nombres.length !== barre.k || new Set(nombres).size !== 1) p.push("la barre doit répéter le bloc lettre + nombre");
+    if (!poly(m[1])) return [...p, `expression illisible : ${m[1]}`];
+    vrai = equiv(m[1], `${barre.k}${barre.l} + ${barre.c}`);
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecReglesLitteral({
+  litteral_distributivite_reconnaitre_tpl_vf_rectangle: corrVfDistrib,
+  litteral_distributivite_simple_tpl_vf_barre: corrVfDistrib,
+  litteral_distributivite_double_tpl_vf_rectangle: corrVfDistrib,
   // simple
   litteral_distributivite_simple_tpl_formel_1: cDevelopper,
   litteral_distributivite_simple_tpl_formel_2: cDevelopper,
