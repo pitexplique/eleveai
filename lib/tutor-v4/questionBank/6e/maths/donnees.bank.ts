@@ -1663,7 +1663,142 @@ function qControleSomme(): Q {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en fractions et décimaux 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un diagramme ou un
+// tableau, une phrase courte qui se vérifie en LISANT le dessin. Les valeurs
+// des barres ne sont pas écrites : on lit l'axe gradué. Pièges : la graduation
+// d'à côté, la valeur d'une autre barre, un total faux.
+// Correcteur : correcteurs/donnees.ts (corrVfDonnees).
+// =====================================================================
+const FRUITS_VF = ["Pomme", "Banane", "Mangue", "Kiwi", "Ananas", "Litchi"];
+const JOURS_VF = ["Lundi", "Mardi", "Jeudi", "Vendredi"];
+const vfD = (v: boolean) => (v ? "Vrai" : "Faux");
+function vfDon(text: string, vrai: boolean, explication: string, canvas: TableauDonneesCanvasData | StatGraphCanvasData): Q {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+/** Des barres sur un axe gradué de 2 en 2 : valeurs distinctes, paires, NON écrites. */
+function barresVf(n: number) {
+  const cats = tirerSans(FRUITS_VF, n);
+  const v = shuffle(tirerSans([2, 4, 6, 8, 10, 12, 14], n));
+  const canvas = statGraphCanvas({
+    graphType: "barres",
+    title: "Fruits préférés",
+    data: cats.map((label, i) => ({ label, value: v[i] })),
+    display: { showLabels: true, showValues: false, showAxis: true, step: 2, axeY: "élèves" },
+  });
+  return { cats, v, canvas };
+}
+/** ★1 : la hauteur d'une barre, lue sur l'axe. Pièges : la graduation voisine, une autre barre. */
+function genVfLireBarre(): Q {
+  const { cats, v, canvas } = barresVf(4);
+  const i = entre(0, 3);
+  const vrai = Math.random() < 0.5;
+  const pieges = [v[i] + 2, v[i] - 2, ...v.filter((_, j) => j !== i)].filter((x) => x > 0 && x !== v[i]);
+  const dit = vrai ? v[i] : randomChoice(pieges);
+  return vfDon(
+    randomChoice([`Vrai ou faux : la barre ${cats[i]} vaut ${dit}.`, `Vrai ou faux : ${dit} élèves ont choisi ${cats[i]}.`]),
+    vrai,
+    se("un diagramme en barres montre chaque effectif par la hauteur de sa barre.", "on suit le haut de la barre jusqu’à l’axe gradué (de 2 en 2).", `la barre ${cats[i]} monte à ${v[i]}.`, `${vfD(vrai)}.`),
+    canvas,
+  );
+}
+/** ★1 : quelle barre est la plus haute ? */
+function genVfComparerBarres(): Q {
+  const { cats, v, canvas } = barresVf(4);
+  const [i, j] = shuffle(tirerSans([0, 1, 2, 3], 2));
+  const vrai = v[i] > v[j];
+  return vfDon(
+    randomChoice([`Vrai ou faux : ${cats[i]} a plus d’élèves que ${cats[j]}.`, `Vrai ou faux : la barre ${cats[i]} dépasse la barre ${cats[j]}.`]),
+    vrai,
+    se("plus la barre est haute, plus l’effectif est grand.", "on compare la hauteur des deux barres.", `${cats[i]} : ${v[i]} ; ${cats[j]} : ${v[j]}.`, `${vfD(vrai)}.`),
+    canvas,
+  );
+}
+/** ★1 : le diagramme circulaire : la moitié, le quart. Les parts ne sont pas écrites. */
+function genVfCirculaire(): Q {
+  const T = randomChoice([8, 12, 16, 20]);
+  const reste = T / 4;
+  const a = entre(1, reste - 1);
+  const v = [T / 2, T / 4, a, reste - a];
+  const cats = tirerSans(FRUITS_VF, 4);
+  const ordre = shuffle([0, 1, 2, 3]);
+  const data = ordre.map((k) => ({ label: cats[k], value: v[k] }));
+  const mot = randomChoice(["la moitié", "le quart"] as const);
+  const vrai = Math.random() < 0.5;
+  const cible = mot === "la moitié" ? 0 : 1;
+  const k = vrai ? cible : randomChoice([0, 1, 2, 3].filter((x) => x !== cible && v[x] !== v[cible]));
+  return vfDon(
+    `Vrai ou faux : ${cats[k]} occupe ${mot} du disque.`,
+    vrai,
+    se("dans un diagramme circulaire, la part du disque montre la part de l’effectif.", "la moitié est un demi-disque ; le quart, un coin droit.", `${cats[0]} occupe la moitié, ${cats[1]} le quart.`, `${vfD(vrai)}.`),
+    statGraphCanvas({ graphType: "camembert", title: "Fruits préférés", data, display: { showLabels: true, showValues: false } }),
+  );
+}
+/** Le tableau d'une seule colonne : une valeur par ligne. */
+function tableauVf(title: string, entete: string, labels: string[], v: (number | string)[], caption: string) {
+  return tableauDonneesCanvas({ title, headers: [entete], rows: labels.map((label, i) => ({ label, values: [v[i]] })), caption });
+}
+/** ★1 : lire une case du tableau. Pièges : la ligne d'à côté, ± 1. */
+function genVfLireTableau(): Q {
+  const v = valeursDistinctes(4, 2, 9);
+  const i = entre(0, 3);
+  const vrai = Math.random() < 0.5;
+  const pieges = [v[(i + 1) % 4], v[(i + 3) % 4], v[i] + 1].filter((x) => x !== v[i]);
+  const dit = vrai ? v[i] : randomChoice(pieges);
+  return vfDon(
+    randomChoice([`Vrai ou faux : ${JOURS_VF[i].toLowerCase()}, il y a ${dit} absents.`, `Vrai ou faux : ${dit} élèves absents le ${JOURS_VF[i].toLowerCase()}.`]),
+    vrai,
+    se("un tableau range les données en lignes et en colonnes.", `on cherche la ligne ${JOURS_VF[i]}.`, `on y lit ${v[i]}.`, `${vfD(vrai)}.`),
+    tableauVf("Élèves absents", "Absents", JOURS_VF, v, "Relevé de la semaine."),
+  );
+}
+/** ★1 : le total du tableau est-il juste ? Pièges : ± 1, ± 10. */
+function genVfTotal(): Q {
+  const v = valeursDistinctes(3, 3, 15);
+  const T = v.reduce((a, x) => a + x, 0);
+  const vrai = Math.random() < 0.5;
+  const ecrit = vrai ? T : T + randomChoice([1, -1, 10, -10]);
+  const labels = tirerSans(FRUITS_VF, 3);
+  return vfDon(
+    randomChoice(["Vrai ou faux : le total du tableau est juste.", "Vrai ou faux : la ligne Total est bien calculée."]),
+    vrai,
+    se("le total est la somme de toutes les valeurs.", "on additionne les lignes et on compare.", `${v.join(" + ")} = ${T}, et le tableau écrit ${ecrit}.`, `${vfD(vrai)}.`),
+    tableauVf("Fruits préférés", "Élèves", [...labels, "Total"], [...v, ecrit], "Tableau des effectifs."),
+  );
+}
+/** ★2 : le plus grand dans un tableau de mesures (cm). Piège : 1,5 m écrit en cm ? Non : on compare des nombres proches. */
+function genVfMesures(): Q {
+  const v = valeursDistinctes(4, 138, 162);
+  const noms = ["Élève A", "Élève B", "Élève C", "Élève D"];
+  const g = v.indexOf(Math.max(...v));
+  const vrai = Math.random() < 0.5;
+  const k = vrai ? g : randomChoice([0, 1, 2, 3].filter((x) => x !== g));
+  const mot = noms[k].replace("Élève", "l’élève");
+  return vfDon(
+    randomChoice([`Vrai ou faux : ${mot} est le plus grand.`, `Vrai ou faux : ${mot} a la plus grande taille.`]),
+    vrai,
+    se("mesurer, c’est relever un nombre avec son unité.", "on compare les tailles du tableau, toutes en cm.", `la plus grande taille est ${v[g]} cm : ${noms[g]}.`, `${vfD(vrai)}.`),
+    tableauVf("Tailles mesurées", "Taille (cm)", noms, v, "Mesures en centimètres."),
+  );
+}
+
 export const donneesBank: TutorBankItemV4[] = [
+  gab("stat_donnee_lire_graphique_tpl_vf_dessin", "stat_donnee", "stat_donnee_lire_graphique", 1, "Suis le haut de la barre jusqu'à l'axe.", ["stat_donnee", "vrai_faux", "canvas", "template"], genVfLireBarre),
+  gab("stat_donnee_comparer_tpl_vf_dessin", "stat_donnee", "stat_donnee_comparer", 1, "Compare la hauteur des deux barres.", ["stat_donnee", "vrai_faux", "canvas", "template"], genVfComparerBarres),
+  gab("stat_donnee_lire_circulaire_tpl_vf_dessin", "stat_donnee", "stat_donnee_lire_circulaire", 1, "La moitié : un demi-disque. Le quart : un coin droit.", ["stat_donnee", "vrai_faux", "canvas", "template"], genVfCirculaire),
+  gab("stat_donnee_lire_tableau_tpl_vf_dessin", "stat_enquete", "stat_donnee_lire_tableau", 1, "Cherche la bonne ligne du tableau.", ["stat_enquete", "vrai_faux", "canvas", "template"], genVfLireTableau),
+  gab("stat_construire_tableau_tpl_vf_dessin", "stat_enquete", "stat_construire_tableau", 1, "Additionne les lignes, puis compare au total.", ["stat_enquete", "vrai_faux", "canvas", "template"], genVfTotal),
+  gab("stat_enquete_mesurer_tpl_vf_dessin", "stat_enquete", "stat_enquete_mesurer", 2, "Toutes les tailles sont en cm : compare les nombres.", ["stat_enquete", "vrai_faux", "canvas", "template"], genVfMesures),
   /* =========================
      DATA_LIRE_TABLEAU
   ========================= */

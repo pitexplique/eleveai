@@ -327,7 +327,74 @@ function corrigerControleSomme(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le diagramme (barres,
+// parts du disque) ou le tableau, puis la phrase, et on décide nous-mêmes.
+function corrVfDonnees(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv) return ["il faut un dessin"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "stat_graph") {
+    const data: { label: string; value: number }[] = cv.data ?? [];
+    const val = (l: string) => data.find((d) => d.label === l)?.value;
+    if (cv.display?.showValues !== false) p.push("le dessin écrit les valeurs");
+    if (cv.graphType === "barres") {
+      const step = cv.display?.step;
+      if (!cv.display?.showAxis || !step) p.push("barres sans axe gradué : illisibles");
+      for (const d of data) if (step && d.value % step) p.push(`${d.label} tombe entre deux graduations`);
+      if ((m = t.match(/la barre (\S+) vaut (\d+)|(\d+) élèves ont choisi (\S+)\./))) {
+        const [l, n] = m[1] ? [m[1], m[2]] : [m[4], m[3]];
+        if (val(l) == null) return [...p, `pas de barre ${l}`];
+        vrai = val(l) === Number(n);
+      } else if ((m = t.match(/(?:la barre )?(\S+) (?:a plus d’élèves que|dépasse la barre) (\S+)\./))) {
+        if (val(m[1]) == null || val(m[2]) == null) return [...p, "barre introuvable"];
+        vrai = val(m[1])! > val(m[2])!;
+      }
+    } else if (cv.graphType === "camembert") {
+      const T = data.reduce((a, d) => a + d.value, 0);
+      if ((m = t.match(/(\S+) occupe (la moitié|le quart) du disque/))) {
+        if (val(m[1]) == null) return [...p, `pas de part ${m[1]}`];
+        vrai = val(m[1])! * (m[2] === "la moitié" ? 2 : 4) === T;
+      }
+    }
+  } else if (cv.kind === "tableau_donnees") {
+    const rows: { label: string; values: (string | number)[] }[] = cv.rows ?? [];
+    const v = (l: string) => {
+      const r = rows.find((x) => x.label.toLowerCase() === l.toLowerCase());
+      return r ? Number(r.values[0]) : undefined;
+    };
+    if (/total/i.test(t)) {
+      const tot = rows.find((r) => r.label === "Total");
+      if (!tot) return [...p, "pas de ligne Total"];
+      const somme = rows.filter((r) => r !== tot).reduce((a, r) => a + Number(r.values[0]), 0);
+      vrai = Number(tot.values[0]) === somme;
+    } else if ((m = t.match(/(lundi|mardi|jeudi|vendredi), il y a (\d+) absents|(\d+) élèves absents le (lundi|mardi|jeudi|vendredi)/))) {
+      const [j, n] = m[1] ? [m[1], m[2]] : [m[4], m[3]];
+      if (v(j) == null) return [...p, `pas de ligne ${j}`];
+      vrai = v(j) === Number(n);
+    } else if ((m = t.match(/l’élève ([A-D]) (?:est le plus grand|a la plus grande taille)/))) {
+      const tailles = rows.map((r) => Number(r.values[0]));
+      const max = Math.max(...tailles);
+      if (tailles.filter((x) => x === max).length !== 1) p.push("deux plus grands à égalité");
+      vrai = v(`Élève ${m[1]}`) === max;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  stat_donnee_lire_graphique_tpl_vf_dessin: corrVfDonnees,
+  stat_donnee_comparer_tpl_vf_dessin: corrVfDonnees,
+  stat_donnee_lire_circulaire_tpl_vf_dessin: corrVfDonnees,
+  stat_donnee_lire_tableau_tpl_vf_dessin: corrVfDonnees,
+  stat_construire_tableau_tpl_vf_dessin: corrVfDonnees,
+  stat_enquete_mesurer_tpl_vf_dessin: corrVfDonnees,
   // stat_enquete_planifier
   stat_enquete_planifier_tpl_e2: corrigerQuestionEnquete,
   stat_enquete_planifier_tpl_1: corrigerQuiInterroger,
