@@ -26,6 +26,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { MasseCanvasData, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -1206,3 +1207,32 @@ export const masseBank: TutorBankItemV4[] = [
   },
   ...GABARITS,
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// La balance et l'objet dessinés, aucune masse écrite. Pièges : le plateau du
+// haut pris pour le plus lourd, un objet lourd pesé en grammes.
+// Correcteurs : correcteurs/masse.ts (relisent la balance et la liste CHOSES).
+// ═══════════════════════════════════════════════════════════════════════════
+const lourd = (c: Chose) => (/^une /.test(c.le) ? "lourde" : "lourd");
+/** ★1 la balance penche du côté le plus lourd. */
+function vfBalance() {
+  const [a, b] = deuxChoses();
+  const [g, d] = V.pile() ? [a, b] : [b, a];
+  const nomme = V.pile() ? a : b, autre = nomme === a ? b : a;
+  return V.vf(`Vrai ou faux : ${leLa(nomme.le)} est plus ${lourd(nomme)}.`, nomme.g > autre.g,
+    `Le plateau qui descend porte le plus lourd : ${leLa((a.g > b.g ? a : b).le)}.`, balance(g, d));
+}
+/** ★1 kg ou g ? Piège : un objet lourd en grammes, un léger en kilos. */
+function vfUnite() {
+  const c = V.rc(CHOSES), dit = V.pile() ? c.u : c.u === "kg" ? "g" : "kg";
+  return V.vf(`Vrai ou faux : ${leLa(c.le)} se pèse en ${dit}.`, dit === c.u, c.u === "kg" ? `C'est lourd : on le pèse en kilogrammes (kg).` : `C'est léger : on le pèse en grammes (g).`,
+    cartes([{ label: sansArticle(c.le), icon: c.icon }], false));
+}
+masseBank.push(
+  V.gabVf("masse", "ce1_masse_comparer", "ce1_masse_comparer_tpl_vf_balance", 1, "Le plateau qui descend porte l'objet le plus lourd.", vfBalance),
+  V.gabVf("masse", "ce1_masse_kg_g", "ce1_masse_kg_g_tpl_vf_unite", 1, "Léger : en grammes. Lourd : en kilos.", vfUnite),
+);
+export const CHOSES_MASSE_CE1 = CHOSES;
