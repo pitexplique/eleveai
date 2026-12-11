@@ -26,6 +26,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import {
   baseDix,
@@ -548,3 +549,37 @@ function explique(n: number, v: number) {
     `C'est ${n + v}.`,
   );
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Outils : vrai-faux-ce1.ts.
+// Des rangées d'objets qui grandissent toujours du même nombre ; aucun nombre
+// écrit. Pièges : ajouter 1 au lieu du pas, recopier la dernière rangée, sauter
+// une rangée. Correcteurs : correcteurs/suite-nombre.ts (recomptent les rangées).
+// ═══════════════════════════════════════════════════════════════════════════
+function rangeesQuiGrandissent() {
+  const o = V.uneChose();
+  const p = V.rc([1, 2, 2, 3]);
+  const a = V.ri(1, 20 - 3 * p >= 4 ? 4 : 1);
+  const ns = [a, a + p, a + 2 * p];
+  return { o, p, ns, next: a + 3 * p, fig: V.collections(ns.map((n) => ({ quoi: o.quoi, n }))) };
+}
+/** ★1 la rangée suivante. */
+function vfSuivante() {
+  const s = rangeesQuiGrandissent();
+  const vrai = V.pile();
+  const d = vrai ? s.next : V.piege(s.next, [s.ns[2] + 1, s.ns[2], s.next + s.p, s.next - 1]);
+  return V.vf(`Vrai ou faux : la rangée suivante aura ${d} ${s.o.pl}.`, vrai, `${s.ns.join(", ")} : on ajoute ${s.p} à chaque fois. Puis ${s.next}.`, s.fig);
+}
+/** ★1 le pas de la suite. */
+function vfPas() {
+  const s = rangeesQuiGrandissent();
+  const vrai = V.pile();
+  const d = vrai ? s.p : V.piege(s.p, [s.p + 1, s.p - 1, s.ns[0]]);
+  return V.vf(`Vrai ou faux : on ajoute ${d} à chaque rangée.`, vrai, `${s.ns.join(", ")} : chaque rangée a ${s.p} de plus que la précédente.`, s.fig);
+}
+suiteNombreBank.push(
+  V.gabVf("suite_nombre", "ce1_suite_continuer", "ce1_suite_continuer_tpl_vf_suivante", 1, "Compte chaque rangée : de combien grandit-elle ?", vfSuivante),
+  V.gabVf("suite_nombre", "ce1_suite_pas", "ce1_suite_pas_tpl_vf_pas", 1, "Compare une rangée à la suivante.", vfPas),
+);
