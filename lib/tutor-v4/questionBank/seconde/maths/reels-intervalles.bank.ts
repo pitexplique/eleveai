@@ -17,6 +17,7 @@
 // - Canvas "number_line" pour illustrer la droite graduée.
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import * as V from "./vf-dessin";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -113,7 +114,96 @@ function droiteGraduee(
   };
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur la droite graduée (crochets, bornes, point). Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-reels-intervalles.ts.
+ * ===================================================================== */
+const gabVfRi = V.gabaritVf("seconde", "reels_intervalles");
+type IvVf = { de?: number; a?: number; deInclus?: boolean; aInclus?: boolean };
+/** Un intervalle dessiné sur une droite de −6 à 6 : borné le plus souvent, parfois vers l'infini. */
+function intervalleVf(): { iv: IvVf; cv: CanvasFigure } {
+  const de = V.ent(-5, 2);
+  const a = de + V.ent(2, 4);
+  const forme = V.un(["borne", "borne", "borne", "-inf", "+inf"]);
+  const iv: IvVf =
+    forme === "-inf" ? { a, aInclus: V.pile() } : forme === "+inf" ? { de, deInclus: V.pile() } : { de, a, deInclus: V.pile(), aInclus: V.pile() };
+  const cv = { kind: "number_line", min: -6, max: 6, step: 1, intervalles: [{ ...iv, color: "#2563eb", label: "I" }], display: { showTicks: true, showValues: true, showZero: true }, size: { width: 360, height: 90 } } as CanvasFigure;
+  return { iv, cv };
+}
+const ecritIv = (iv: IvVf) =>
+  `${iv.de === undefined ? "]-\\infty" : `${iv.deInclus ? "[" : "]"}${iv.de}`}\\,;${iv.a === undefined ? "+\\infty[" : `${iv.a}${iv.aInclus ? "]" : "["}`}`;
+const dansIv = (iv: IvVf, x: number) =>
+  (iv.de === undefined || x > iv.de || (x === iv.de && !!iv.deInclus)) && (iv.a === undefined || x < iv.a || (x === iv.a && !!iv.aInclus));
+/** ★1 : x ∈ I ? Le piège : une borne, crochet ouvert ou fermé. */
+function genVfRiAppartient() {
+  const { iv, cv } = intervalleVf();
+  const bornes = [iv.de, iv.a].filter((b): b is number => b !== undefined);
+  const x = V.pile() ? V.un(bornes) : V.ent(-6, 6);
+  const vrai = dansIv(iv, x);
+  const borne = bornes.includes(x);
+  return V.vf(
+    `Vrai ou faux : $${x} \\in I$.`,
+    vrai,
+    `$I = ${ecritIv(iv)}$. ${borne ? `$${x}$ est une borne : le crochet est ${vrai ? "tourné vers l'intérieur, elle est comprise" : "tourné vers l'extérieur, elle est exclue"}.` : `$${x}$ est ${vrai ? "sur" : "en dehors du"} segment bleu.`}`,
+    cv,
+  );
+}
+/** ★1 : l'intervalle dessiné s'écrit … ? Pièges : un crochet retourné, une borne décalée, l'infini fermé. */
+function genVfRiEcriture() {
+  const { iv, cv } = intervalleVf();
+  const fautes: IvVf[] = [];
+  if (iv.de !== undefined) fautes.push({ ...iv, deInclus: !iv.deInclus }, { ...iv, de: iv.de - 1 });
+  if (iv.a !== undefined) fautes.push({ ...iv, aInclus: !iv.aInclus }, { ...iv, a: iv.a + 1 });
+  const vrai = V.pile();
+  const dit = vrai ? iv : V.un(fautes);
+  return V.vf(`Vrai ou faux : l'intervalle bleu est $${ecritIv(dit)}$.`, vrai, `Le dessin donne $${ecritIv(iv)}$ : crochet vers l'intérieur = borne comprise, vers l'extérieur = borne exclue ; vers l'infini, toujours ouvert.`, cv);
+}
+/** ★1 : le point A a pour abscisse x ? Les petites graduations valent 0,5, 0,25 ou 0,2. Pièges : une graduation à côté, compter les graduations comme des dixièmes. */
+function genVfRiAbscisse() {
+  for (;;) {
+    const pas = V.un([0.5, 0.25, 0.2]);
+    const parUnite = Math.round(1 / pas);
+    const e = V.ent(-2, 2);
+    const k = V.ent(1, parUnite - 1);
+    const x = V.r6(e + k * pas);
+    const faux = [V.r6(x + pas), V.r6(x - pas), V.r6(e + k / 10)].filter((y) => Math.abs(y - x) > 1e-9);
+    const vrai = V.pile();
+    const y = vrai ? x : V.un(faux);
+    const cv = { kind: "number_line", min: -3, max: 3, step: 1, minorStep: pas, points: [{ value: x, label: "A", color: "#dc2626" }], display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true }, size: { width: 360, height: 90 } } as CanvasFigure;
+    return V.vf(
+      `Vrai ou faux : le point $A$ a pour abscisse $${V.nbL(y)}$.`,
+      vrai,
+      `Une unité est partagée en $${parUnite}$ : chaque petite graduation vaut $${V.nbL(pas)}$. $A$ est à $${k}$ graduation${k > 1 ? "s" : ""} après $${e}$ : $${e} + ${k} \\times ${V.nbL(pas)} = ${V.nbL(x)}$.`,
+      cv,
+    );
+  }
+}
+/** ★2 : l'intervalle [c − r ; c + r] est-il l'ensemble des x tels que |x − c| ≤ r ? Pièges : le signe du centre, le rayon doublé, le centre décalé. */
+function genVfRiAbsolue() {
+  let c = V.ent(-3, 3);
+  while (c === 0) c = V.ent(-3, 3);
+  const r = V.ent(1, 2);
+  const cv = { kind: "number_line", min: -6, max: 6, step: 1, intervalles: [{ de: c - r, a: c + r, deInclus: true, aInclus: true, color: "#2563eb" }], display: { showTicks: true, showValues: true, showZero: true }, size: { width: 360, height: 90 } } as CanvasFigure;
+  const vrai = V.pile();
+  const [cd, rd] = vrai ? [c, r] : V.un([[-c, r], [c, 2 * r], [c + 1, r]] as [number, number][]);
+  const abs = (cc: number, rr: number) => `|x ${cc > 0 ? "-" : "+"} ${Math.abs(cc)}| \\leqslant ${rr}`;
+  return V.vf(
+    `Vrai ou faux : le segment bleu, ce sont les $x$ tels que $${abs(cd, rd)}$.`,
+    vrai,
+    `Le segment va de $${c - r}$ à $${c + r}$ : son centre est $${c}$ et son rayon $${r}$. Ce sont les $x$ à une distance au plus $${r}$ de $${c}$ : $${abs(c, r)}$.`,
+    cv,
+  );
+}
+
 export const reelsIntervallesBank: TutorBankItemV4[] = [
+  gabVfRi("seconde_reels_tpl_vf_appartient", "intervalle_appartenance", 1, "Regarde le crochet à la borne : vers l'intérieur, elle est comprise.", genVfRiAppartient),
+  gabVfRi("seconde_reels_tpl_vf_ecriture", "intervalle_representer", 1, "Crochet vers l'intérieur = borne comprise ; vers l'infini, toujours ouvert.", genVfRiEcriture),
+  gabVfRi("seconde_reels_tpl_vf_abscisse", "reels_droite_graduee", 1, "Compte en combien de parts une unité est coupée.", genVfRiAbscisse),
+  gabVfRi("seconde_reels_tpl_vf_absolue", "valeur_absolue_distance", 2, "|x − c| ≤ r : les x à distance au plus r de c.", genVfRiAbsolue),
   /* =========================================================
      REELS_ENSEMBLES — Distinguer N, Z, D, Q, R
   ========================================================= */
