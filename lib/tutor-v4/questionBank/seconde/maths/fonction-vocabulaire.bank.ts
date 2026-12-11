@@ -16,6 +16,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { BLEU, ORANGE, ent, gabaritVf, ligneBrisee, nbL, pile, repere, sommetsAuHasard, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -155,7 +156,77 @@ function courbeAffine(a: number, b: number, points?: { x: number; y: number; lab
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la courbe (ligne brisée à sommets entiers). Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-fonction-vocabulaire.ts.
+// =====================================================================
+const gabVfFv = gabaritVf("seconde", "fonction_vocabulaire_2de");
+function courbeF(): { s: { x: number; y: number }[]; f: (x: number) => number } {
+  const s = sommetsAuHasard(-4, 4, -5, 5);
+  return { s, f: (x: number) => s.find((p) => p.x === x)!.y };
+}
+const dessinF = (s: { x: number; y: number }[]) => ({ ...repere(-5, 5, -5, 5, [ligneBrisee("f", s)]), titre: "Courbe de f" }) as CanvasFigure;
+/** ★1 : f(a) = b ? Pièges : la mauvaise graduation, l'abscisse au lieu de l'ordonnée. */
+function genVfFvImage() {
+  const { s, f } = courbeF();
+  const a = ent(-4, 4);
+  const juste = f(a);
+  const faux = [juste + 1, juste - 1, a, f(Math.min(4, a + 1))].filter((v) => v !== juste && Math.abs(v) <= 5);
+  const vrai = pile() || !faux.length;
+  const b = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : $f(${nbL(a)}) = ${nbL(b)}$.`, vrai, `On part de $x = ${nbL(a)}$ sur l'axe horizontal, on monte jusqu'à la courbe et on lit l'ordonnée : $f(${nbL(a)}) = ${nbL(juste)}$.`, dessinF(s));
+}
+/** ★1 : a est-il un antécédent de k ? Piège : confondre image et antécédent. */
+function genVfFvAntecedent() {
+  const { s, f } = courbeF();
+  const a = ent(-4, 4);
+  const vrai = pile();
+  const k = vrai ? f(a) : un([f(a) + 1, f(a) - 1, a].filter((v) => v !== f(a) && Math.abs(v) <= 5));
+  return vf(`Vrai ou faux : $${nbL(a)}$ est un antécédent de $${nbL(k)}$ par $f$.`, vrai, `$${nbL(a)}$ est un antécédent de $${nbL(k)}$ si $f(${nbL(a)}) = ${nbL(k)}$. Sur la courbe, $f(${nbL(a)}) = ${nbL(f(a))}$.`, dessinF(s));
+}
+/** Le nombre de solutions de f(x) = k pour une ligne brisée sans palier. */
+function nbSolutionsBrisee(s: { x: number; y: number }[], k: number) {
+  let n = s.filter((p) => p.y === k).length;
+  for (let i = 0; i + 1 < s.length; i++) if ((s[i].y - k) * (s[i + 1].y - k) < 0) n++;
+  return n;
+}
+/** ★2 : f(x) = k a-t-elle n solutions ? On compte les points de la courbe à la hauteur k. */
+function genVfFvSolutions() {
+  const { s } = courbeF();
+  const k = ent(-3, 3);
+  const juste = nbSolutionsBrisee(s, k);
+  const vrai = pile();
+  const n = vrai ? juste : un([juste + 1, juste - 1, juste + 2].filter((v) => v >= 0 && v !== juste));
+  return vf(
+    `Vrai ou faux : l'équation $f(x) = ${nbL(k)}$ a ${n} solution${n > 1 ? "s" : ""}.`,
+    vrai,
+    `On trace la droite horizontale à la hauteur $${nbL(k)}$ : elle coupe la courbe en ${juste} point${juste > 1 ? "s" : ""}, donc ${juste} solution${juste > 1 ? "s" : ""}.`,
+    dessinF(s),
+  );
+}
+/** ★2 : deux courbes, f(a) > g(a) ? On compare les hauteurs au-dessus de a. */
+function genVfFvComparer() {
+  const s = sommetsAuHasard(-4, 4, -5, 5);
+  let t = sommetsAuHasard(-4, 4, -5, 5);
+  const a = ent(-4, 4);
+  const fa = s.find((p) => p.x === a)!.y;
+  if (t.find((p) => p.x === a)!.y === fa) t = t.map((p) => (p.x === a ? { ...p, y: fa > 0 ? fa - 2 : fa + 2 } : p));
+  const ga = t.find((p) => p.x === a)!.y;
+  const [g1, g2] = pile() ? ["f", "g"] : ["g", "f"];
+  const vrai = g1 === "f" ? fa > ga : ga > fa;
+  const cv = { ...repere(-5, 5, -5, 5, [ligneBrisee("f", s, BLEU), ligneBrisee("g", t, ORANGE)]), titre: "f en bleu, g en orange" } as CanvasFigure;
+  return vf(`Vrai ou faux : $${g1}(${nbL(a)}) > ${g2}(${nbL(a)})$.`, vrai, `Au-dessus de $x = ${nbL(a)}$ : $f(${nbL(a)}) = ${nbL(fa)}$ (courbe bleue) et $g(${nbL(a)}) = ${nbL(ga)}$ (courbe orange).`, cv);
+}
+
 export const fonctionVocabulaireBank: TutorBankItemV4[] = [
+  gabVfFv("seconde_fct_voc_tpl_vf_image", "fonction_vocabulaire", 1, "Pars de x sur l'axe horizontal, monte jusqu'à la courbe, lis la hauteur.", genVfFvImage),
+  gabVfFv("seconde_fct_voc_tpl_vf_antecedent", "fonction_antecedent", 1, "a est un antécédent de k si f(a) = k.", genVfFvAntecedent),
+  gabVfFv("seconde_fct_voc_tpl_vf_solutions", "fonction_resolution_graphique", 2, "Trace la droite horizontale à la hauteur k et compte les points d'intersection.", genVfFvSolutions),
+  gabVfFv("seconde_fct_voc_tpl_vf_comparer", "fonction_comparer_courbes", 2, "Au-dessus de x, la courbe la plus haute a la plus grande image.", genVfFvComparer),
   /* ===================== FONCTION_VOCABULAIRE ===================== */
 
   {
