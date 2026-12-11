@@ -25,6 +25,7 @@
 // pour un entier, le nombre de chiffres de son écriture décimale ».
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, courbePoints, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -135,7 +136,69 @@ const PLACEMENTS = [
   { sujet: "la population d'une commune", unite: "habitants" },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La courbe de log est tracée sur
+// [0,1 ; 12] ; log 1 = 0, log 10 = 1, le sens, le signe se LISENT. Les
+// propriétés et les applications (log_proprietes, log_applications) sont du
+// calcul pur : pas de vrai/faux sur le dessin. Correcteur : correcteurs/vf-logarithme.ts.
+// =====================================================================
+const gabVfLogD = gabaritVf("stmg", "log_definition");
+const gabVfLogE = gabaritVf("stmg", "log_equations");
+/** La courbe de log au pas de 0,05 : 1 et 10 sont des points de la courbe. */
+const dessinLog = () => ({ ...repere(0, 12, -2, 2, [courbePoints("f", (x) => Math.log10(x), 0.1, 12, BLEU, 238)]), titre: "Courbe de f : x ↦ log(x)" }) as CanvasFigure;
+/** ★1 : log 1 = 0, log 10 = 1. Pièges : log 1 = 1, log 10 = 10. */
+function genVfLogValeur() {
+  const x = un([1, 10]);
+  const juste = x === 1 ? 0 : 1;
+  const vrai = pile();
+  const v = vrai ? juste : un(x === 1 ? [1, 10] : [10, 0, 2]);
+  return vf(`Vrai ou faux : $f(${nbL(x)}) = ${nbL(v)}$.`, vrai, `La courbe passe par $(${nbL(x)}\\,;${nbL(juste)})$ : $\\log(${nbL(x)}) = ${nbL(juste)}$.`, dessinLog());
+}
+/** ★1 : log est croissante. */
+function genVfLogSens() {
+  const vrai = pile();
+  return vf(`Vrai ou faux : $f$ est ${vrai ? "croissante" : "décroissante"} sur $]0\\,;+\\infty[$.`, vrai, `La courbe monte de gauche à droite : $\\log$ est croissante sur $]0\\,;+\\infty[$.`, dessinLog());
+}
+/** ★2 : antécédent. Piège : image et antécédent échangés. */
+function genVfLogAntecedent() {
+  const [x, y] = un([[1, 0], [10, 1]]);
+  const vrai = pile();
+  const [a, b] = vrai ? [x, y] : un([[y, x], [x, x], [x + 1, y]].filter(([u, w]) => !(u === x && w === y)));
+  return vf(`Vrai ou faux : $${nbL(a)}$ est un antécédent de $${nbL(b)}$ par $f$.`, vrai, `On cherche $x$ tel que $\\log(x) = ${nbL(b)}$ : sur la courbe, $\\log(${nbL(x)}) = ${nbL(y)}$.`, dessinLog());
+}
+/** ★2 : le signe de log sur ]0 ; 1[ et sur ]1 ; 12]. */
+function genVfLogSigne() {
+  const [inter, positif] = un([["]0\\,;1[", false], ["]1\\,;12]", true]] as [string, boolean][]);
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === positif;
+  return vf(`Vrai ou faux : $f(x) ${op} 0$ pour tout $x$ de $${inter}$.`, vrai, `La courbe est ${positif ? "au-dessus" : "en dessous"} de l'axe des abscisses sur cet intervalle : elle coupe l'axe en $x = 1$.`, dessinLog());
+}
+/** ★1 : la solution de log(x) = k (k = 0 ou 1). Pièges : x = k, 1 et 10 échangés. */
+function genVfLogEquation() {
+  const k = un([0, 1]);
+  const juste = k === 0 ? 1 : 10;
+  const vrai = pile();
+  const x = vrai ? juste : un(k === 0 ? [0, 10] : [1, 0]);
+  return vf(`Vrai ou faux : l'équation $f(x) = ${nbL(k)}$ a pour solution $${nbL(x)}$.`, vrai, `La droite horizontale à la hauteur $${nbL(k)}$ coupe la courbe en $x = ${nbL(juste)}$ : $\\log(${nbL(juste)}) = ${nbL(k)}$.`, dessinLog());
+}
+/** ★1 : log(x) = k a une seule solution. Piège : « pas de solution si k < 0 ». */
+function genVfLogNbSolutions() {
+  const k = un([-0.5, 0, 0.5, 1]);
+  const vrai = pile();
+  const n = vrai ? 1 : un([0, 2]);
+  return vf(`Vrai ou faux : l'équation $f(x) = ${nbL(k)}$ a ${n} solution${n > 1 ? "s" : ""}.`, vrai, `La courbe monte toujours : la droite horizontale à la hauteur $${nbL(k)}$ la coupe en un seul point${k < 0 ? ", même si la hauteur est négative" : ""}.`, dessinLog());
+}
+
 export const logarithmeBank: TutorBankItemV4[] = [
+  gabVfLogD("stmg_log_tpl_vf_valeur", "logT_valeurs_remarquables", 1, "Lis la hauteur de la courbe en x = 1 et en x = 10.", genVfLogValeur),
+  gabVfLogD("stmg_log_tpl_vf_sens", "logT_sens_variation", 1, "La courbe monte-t-elle ou descend-elle ?", genVfLogSens),
+  gabVfLogD("stmg_log_tpl_vf_antecedent", "logT_definition", 2, "Un antécédent de k : un x tel que log(x) = k.", genVfLogAntecedent),
+  gabVfLogE("stmg_log_tpl_vf_signe", "logT_inequation", 2, "log(x) < 0 sur ]0 ; 1[, log(x) > 0 pour x > 1.", genVfLogSigne),
+  gabVfLogE("stmg_log_tpl_vf_equation", "logT_resoudre_exponentielle", 1, "Lis l'abscisse du point de la courbe à la hauteur k.", genVfLogEquation),
+  gabVfLogE("stmg_log_tpl_vf_nb_solutions", "logT_resoudre_puissance", 1, "La courbe monte toujours : une seule solution.", genVfLogNbSolutions),
   /* ═══════════════════ logT_definition ═══════════════════ */
 
   {
