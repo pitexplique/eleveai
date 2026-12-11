@@ -1,0 +1,9 @@
+// Correcteurs des gabarits de maths du CP (11/12/2026) : seuls les vrai ou faux
+// courts sur le dessin en ont (scripts/verifier-correcteurs-maths-cp.ts).
+// Même contrat que la 6e : lib/tutor-v4/questionBank/6e/maths/correcteurs/types.ts.
+import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
+import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
+
+export const CORRECTEURS_CP: CorrecteursMaths = {
+  ...nombresEntiers,
+};

@@ -45,6 +45,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, collections, deuxObjetsCp, entre, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -536,7 +537,50 @@ function cartes(k: number, grand: boolean): Q {
       `${tri[0]} aux dizaines, ${tri[1]} aux unités : ${bon}.`, `C'est ${bon}.`));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des objets rangés par cinq, une
+// phrase de 5 mots, le nombre jamais écrit sur le dessin. Pièges : un de trop ou
+// de moins, la collection qui paraît plus grande, dizaines et unités inversées.
+// Correcteurs : correcteurs/nombres-entiers.ts (recomptent le dessin).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 dénombrer : une collection ; « il y a n pommes ». Pièges : n ± 1, n ± 2. */
+function genVfDenombre() {
+  const o = objetCp();
+  const n = entre(4, 15);
+  const vrai = pileOuFace();
+  const dit = vrai ? n : autreQue(n, [n + 1, n - 1, n + 2, n - 2]);
+  return vfCp(`il y a ${dit} ${o.mots}.`, vrai, `On compte par lignes de cinq : il y a ${n} ${o.mots}.`, collections([{ quoi: o.quoi, nombre: n }]));
+}
+/** ★1 comparer : deux collections ; « il y a plus de pommes ». Écart de 1 à 3. */
+function genVfComparer() {
+  const [a, b] = deuxObjetsCp();
+  const na = entre(3, 12);
+  let nb = na + (pileOuFace() ? 1 : -1) * entre(1, 3);
+  if (nb < 2 || nb > 14) nb = na + (na > 8 ? -2 : 2);
+  const [x, y] = pileOuFace() ? [a, b] : [b, a];
+  const nx = x === a ? na : nb;
+  const ny = x === a ? nb : na;
+  return vfCp(`il y a plus ${x.de}.`, nx > ny, `${nx} ${x.mots} et ${ny} ${y.mots} : il y a plus ${nx > ny ? x.de : y.de}.`,
+    collections([{ quoi: a.quoi, nombre: na }, { quoi: b.quoi, nombre: nb }]));
+}
+/** ★2 dizaines et unités : barres de dix et cubes ; « il y a 34 cubes ». Pièges : 43, d + u. */
+function genVfDizaines() {
+  const d = entre(1, 6);
+  let u = entre(1, 9);
+  if (u === d) u = d === 9 ? 8 : d + 1;
+  const n = 10 * d + u;
+  const vrai = pileOuFace();
+  const dit = vrai ? n : autreQue(n, [10 * u + d, d + u, n + 10, n - 10]);
+  return vfCp(`il y a ${dit} cubes.`, vrai, `${d} barre${d > 1 ? "s" : ""} de dix et ${u} cube${u > 1 ? "s" : ""} seul${u > 1 ? "s" : ""} : ${n} cubes.`,
+    { kind: "base_dix", dizaines: d, unites: u });
+}
+
 export const nombresEntiersBank: TutorBankItemV4[] = [
+  gabVfCp("cp_entier_denombre_tpl_vf_il_y_a", "nombre_entier", "cp_entier_denombre", 1, "Compte par lignes de cinq.", genVfDenombre),
+  gabVfCp("cp_entier_comparer_tpl_vf_plus", "nombre_entier", "cp_entier_comparer", 1, "Compte chaque groupe, puis compare.", genVfComparer),
+  gabVfCp("cp_entier_dizaine_unite_tpl_vf_cubes", "nombre_entier", "cp_entier_dizaine_unite", 2, "Une barre, c'est dix cubes.", genVfDizaines),
   /* =========================================================
      CP_ENTIER_DENOMBRE — dénombrer en organisant
      Le BO insiste : on ne compte pas un par un, on groupe par
