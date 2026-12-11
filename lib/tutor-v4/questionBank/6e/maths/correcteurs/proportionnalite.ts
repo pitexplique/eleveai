@@ -118,7 +118,49 @@ function corrigerOffres(q: TutorGeneratedQuestionV4): string[] {
   return qcmUnique(q, (c) => c === juste);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le tableau (les deux
+// lignes, la case « ? ») et la phrase, on refait le calcul, on décide nous-mêmes.
+function corrVfProp(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "tableau_proportionnalite") return ["il faut un tableau"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if ((cv.missing ?? []).length) p.push("une case à remplir dans un vrai ou faux");
+  const haut: number[] = cv.values[0].map((x: string) => lireNombre(x));
+  const bas: (number | null)[] = cv.values[1].map((x: string) => (x === "?" ? null : lireNombre(x)));
+  if (haut.some((x) => x == null)) return [...p, "ligne du haut illisible"];
+  const t = q.text;
+  const tousFois = (k: number) => bas.every((y, i) => y == null || egal(y, k * haut[i]));
+  const k0 = bas[0] != null ? bas[0]! / haut[0] : NaN;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (/proportionnalité|même nombre/.test(t)) {
+    if (bas.some((y) => y == null)) p.push("case cachée dans un tableau à reconnaître");
+    vrai = tousFois(k0);
+  } else if ((m = t.match(/(?:coefficient vaut|c’est|multiplie par) (\d+)/))) {
+    vrai = tousFois(Number(m[1]));
+  } else if ((m = t.match(/(?:caché vaut|écrire) (\d+)/))) {
+    const j = bas.indexOf(null);
+    if (j < 1 || bas.filter((y) => y == null).length !== 1) return [...p, "une seule case cachée attendue, pas la première"];
+    if (!tousFois(k0)) p.push("les cases connues ne sont pas proportionnelles");
+    if (!(cv.highlightedCells ?? []).some((c: any) => c.row === 1 && c.col === j)) p.push("la case cachée n'est pas surlignée");
+    vrai = egal(Number(m[1]), k0 * haut[j]);
+  } else if ((m = t.match(/(?:un|1) objet coûte (\d+) €/))) {
+    if (!/Prix/.test(String(cv.rowLabels?.[1] ?? ""))) p.push("la ligne des prix n'est pas nommée");
+    if (!tousFois(k0)) p.push("les prix ne sont pas proportionnels");
+    vrai = tousFois(Number(m[1]));
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  prop_reconnaitre_tpl_vf_dessin: corrVfProp,
+  prop_coeff_tpl_vf_dessin: corrVfProp,
+  prop_table_tpl_vf_dessin: corrVfProp,
+  prop_unite_tpl_vf_dessin: corrVfProp,
   prop_defi_tpl_1: corrigerValeur,
   prop_defi_tpl_unite3: corrigerValeur,
   prop_defi_qcm_tpl_1: corrigerValeur,

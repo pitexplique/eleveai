@@ -437,7 +437,119 @@ function coefficientSimple() {
   return { text, t, n1, x1: n1 * t, explication: `Pour 1 : ${fr(n1 * t)} ÷ ${fr(n1)} = ${fr(t)}. On multiplie toujours par ${fr(t)} : ${fr(n1)} × ${fr(t)} = ${fr(n1 * t)}. Le coefficient est ${fr(t)}.` };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en fractions et décimaux 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un tableau de deux
+// lignes, une phrase courte. Piège roi : AJOUTER au lieu de MULTIPLIER
+// (3 → 12, 5 → 14 : « on ajoute 9 »). La case cachée est écrite « ? » (pas de
+// champ à remplir : on répond vrai ou faux). Correcteur :
+// correcteurs/proportionnalite.ts (corrVfProp).
+// =====================================================================
+type QVfPr = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfProp(text: string, vrai: boolean, explication: string, canvas: unknown): QVfPr {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: canvas as any,
+  };
+}
+/** Trois (ou deux) nombres distincts, rangés, entre 1 et 10. */
+function hautsProp(n = 3): number[] {
+  const s = new Set<number>();
+  while (s.size < n) s.add(randomInt(1, 10));
+  return [...s].sort((a, b) => a - b);
+}
+/** Le tableau de deux lignes ; « ? » dans une case : elle est surlignée, sans champ. */
+function tableauProp(haut: number[], bas: (number | "?")[], rowLabels?: string[]) {
+  const cache = bas.indexOf("?");
+  return {
+    kind: "tableau_proportionnalite" as const,
+    rows: 2,
+    cols: haut.length,
+    ...(rowLabels ? { rowLabels } : {}),
+    values: [haut.map(fr), bas.map((x) => (x === "?" ? "?" : fr(x)))],
+    missing: [],
+    ...(cache >= 0 ? { highlightedCells: [{ row: 1, col: cache }] } : {}),
+    display: { showRowLabels: !!rowLabels, showColLabels: false, showMissing: false, showGrid: true },
+  };
+}
+const vfMotPr = (v: boolean) => (v ? "vrai" : "faux");
+/** ★1 : ce tableau est-il de proportionnalité ? Pièges : on ajoute, une case fausse. */
+function genVfPropReconnaitre(): QVfPr {
+  const h = hautsProp();
+  const k = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  let b = h.map((x) => k * x);
+  if (!vrai) {
+    if (Math.random() < 0.6) b = h.map((x) => x + (k - 1) * h[0]); // on ajoute toujours le même nombre
+    else { const j = randomInt(1, 2); b[j] += randomChoice([-1, 1]); }
+  }
+  return vfProp(
+    randomChoice(["Vrai ou faux : ce tableau est de proportionnalité.", "Vrai ou faux : on multiplie toujours par le même nombre."]),
+    vrai,
+    `On divise chaque nombre du bas par celui du haut : ${h.map((x, i) => `${fr(b[i])} ÷ ${x} = ${fr(b[i] / x)}`).join(" ; ")}. ` +
+      (vrai ? `Toujours ${k} : c’est un tableau de proportionnalité. Vrai.` : `Ce n’est pas toujours le même nombre : faux.`),
+    tableauProp(h, b),
+  );
+}
+/** ★1 : le coefficient du tableau. Pièges : k ± 1, la différence (ajouter). */
+function genVfPropCoeff(): QVfPr {
+  const h = hautsProp();
+  const k = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  const pieges = [k + 1, k - 1, k * h[0] - h[0], k * h[0] - h[0]].filter((x) => x > 1 && x !== k);
+  const dit = vrai ? k : randomChoice(pieges);
+  return vfProp(
+    randomChoice([`Vrai ou faux : le coefficient vaut ${dit}.`, `Vrai ou faux : en bas, c’est ${dit} fois plus.`, `Vrai ou faux : on multiplie par ${dit}.`]),
+    vrai,
+    `${h[0]} × ${k} = ${k * h[0]}, ${h[1]} × ${k} = ${k * h[1]}, ${h[2]} × ${k} = ${k * h[2]} : on multiplie par ${k}. ${vrai ? "Vrai" : "Faux"}.`,
+    tableauProp(h, h.map((x) => k * x)),
+  );
+}
+/** ★1 : la case « ? » du tableau. Pièges : on ajoute, une fois k de trop ou de moins. */
+function genVfPropCase(): QVfPr {
+  const h = hautsProp();
+  const k = randomInt(2, 9);
+  const j = randomInt(1, 2);
+  const juste = k * h[j];
+  const vrai = Math.random() < 0.5;
+  const pieges = [h[j] + (k - 1) * h[0], h[j] + (k - 1) * h[0], juste + k, juste - k].filter((x) => x > 0 && x !== juste);
+  const dit = vrai ? juste : randomChoice(pieges);
+  return vfProp(
+    randomChoice([`Vrai ou faux : le nombre caché vaut ${dit}.`, `Vrai ou faux : il faut écrire ${dit} dans la case jaune.`]),
+    vrai,
+    `${h[0]} × ${k} = ${k * h[0]} : on multiplie par ${k}. Donc ${h[j]} × ${k} = ${juste}. ${vrai ? "Vrai" : "Faux"}.`,
+    tableauProp(h, h.map((x, i) => (i === j ? "?" : k * x))),
+  );
+}
+/** ★2 : le prix d'un objet, lu dans un tableau. Pièges : la différence, ± 1. */
+function genVfPropUnite(): QVfPr {
+  const h = hautsProp(2).map((x) => x + 1);
+  const p = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  const pieges = [p * h[0] - h[0], p + 1, p - 1].filter((x) => x > 0 && x !== p);
+  const dit = vrai ? p : randomChoice(pieges);
+  return vfProp(
+    randomChoice([`Vrai ou faux : un objet coûte ${dit} €.`, `Vrai ou faux : 1 objet coûte ${dit} €.`]),
+    vrai,
+    `Prix d’un objet : ${fr(p * h[0])} € ÷ ${h[0]} = ${p} € (et ${fr(p * h[1])} € ÷ ${h[1]} = ${p} €). ${vrai ? "Vrai" : "Faux"}.`,
+    tableauProp(h, h.map((x) => p * x), ["Nombre d’objets", "Prix (€)"]),
+  );
+}
+function gabVfProp(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfPr): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "prop_proportionnalite", microId, difficulty, theme: "neutral", hint, tags: ["prop_proportionnalite", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const proportionnaliteBank: TutorBankItemV4[] = [
+  gabVfProp("prop_reconnaitre_tpl_vf_dessin", "prop_reconnaitre", 1, "Divise chaque nombre du bas par celui du haut : est-ce toujours pareil ?", genVfPropReconnaitre),
+  gabVfProp("prop_coeff_tpl_vf_dessin", "prop_coeff", 1, "Par combien multiplie-t-on le haut pour avoir le bas ?", genVfPropCoeff),
+  gabVfProp("prop_table_tpl_vf_dessin", "prop_table", 1, "Trouve d'abord par combien on multiplie.", genVfPropCase),
+  gabVfProp("prop_unite_tpl_vf_dessin", "prop_unite", 2, "Divise un prix par son nombre d'objets.", genVfPropUnite),
   // =========================
   // PROP_RECONNAITRE
   // =========================
