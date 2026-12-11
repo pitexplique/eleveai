@@ -426,7 +426,59 @@ function corrEnchainement(q: Q): string[] {
   return ["mesure illisible"];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit F et F' (sommets dans
+// l'ordre) et on cherche NOUS-MÊMES quelle transformation envoie l'une sur l'autre.
+type P2 = { x: number; y: number };
+function transfoDe(A: P2[], B: P2[]): Set<string> {
+  const s = new Set<string>();
+  const n = A.length, eq = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  const tous = (f: (a: P2, b: P2) => boolean) => A.every((a, i) => f(a, B[i]));
+  const d0 = { x: B[0].x - A[0].x, y: B[0].y - A[0].y };
+  if (!(eq(d0.x, 0) && eq(d0.y, 0)) && tous((a, b) => eq(b.x - a.x, d0.x) && eq(b.y - a.y, d0.y))) s.add("translation");
+  const m0 = { x: A[0].x + B[0].x, y: A[0].y + B[0].y };
+  if (tous((a, b) => eq(a.x + b.x, m0.x) && eq(a.y + b.y, m0.y))) s.add("symetrie_centrale");
+  for (const k of [1, -1]) {
+    // P' − c = R(P − c), R(x, y) = (−k·y, k·x) : on résout c avec le premier sommet.
+    const r = { x: -k * A[0].y, y: k * A[0].x };
+    const u = B[0].x - r.x, v = B[0].y - r.y; // (I − R)c = (u, v), I − R = [[1, k], [−k, 1]]
+    const c = { x: (u - k * v) / 2, y: (k * u + v) / 2 };
+    if (tous((a, b) => eq(b.x - c.x, -k * (a.y - c.y)) && eq(b.y - c.y, k * (a.x - c.x)))) s.add("rotation");
+  }
+  // Miroir : chaque segment [PP'] a sa médiatrice commune (P ≠ P' pour au moins un sommet).
+  const i = A.findIndex((a, j) => !(eq(a.x, B[j].x) && eq(a.y, B[j].y)));
+  if (i >= 0 && n >= 3) {
+    const u = { x: B[i].x - A[i].x, y: B[i].y - A[i].y }, m = { x: (A[i].x + B[i].x) / 2, y: (A[i].y + B[i].y) / 2 };
+    const refl = (p: P2) => { const t = ((p.x - m.x) * u.x + (p.y - m.y) * u.y) / (u.x * u.x + u.y * u.y); return { x: p.x - 2 * t * u.x, y: p.y - 2 * t * u.y }; };
+    if (tous((a, b) => { const r = refl(a); return eq(r.x, b.x) && eq(r.y, b.y); })) s.add("symetrie_axiale");
+  }
+  return s;
+}
+function corrVfTransfo(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "transformation") return ["il faut la figure"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (cv.axis || cv.center || cv.vector) p.push("le dessin montre l'axe, le centre ou la flèche");
+  if (cv.display?.showTransformationInfo !== false) p.push("le dessin écrit le nom de la transformation");
+  const A: P2[] = cv.source?.points ?? [], B: P2[] = cv.image?.points ?? [];
+  if (A.length < 3 || A.length !== B.length) return [...p, "F et F' illisibles"];
+  for (const pt of [...A, ...B]) if (pt.x < 0 || pt.y < 0 || pt.x > cv.grid.cols || pt.y > cv.grid.rows) p.push("sommet hors du quadrillage");
+  const noms: Record<string, string> = { "une translation": "translation", "une symétrie axiale": "symetrie_axiale", "une symétrie centrale": "symetrie_centrale", "une rotation de 90°": "rotation" };
+  const m = q.text.match(/^Vrai ou faux : F' est l'image de F par (.+)\.$/);
+  if (!m || !noms[m[1]]) return [...p, `phrase non lue : ${q.text}`];
+  const s = transfoDe(A, B);
+  if (s.size !== 1) p.push(`transformations trouvées : ${[...s].join(", ") || "aucune"}`);
+  const vrai = s.has(noms[m[1]]);
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_sym_translation_tpl_vf_figure": corrVfTransfo,
+  "4e_sym_axiale_tpl_vf_figure": corrVfTransfo,
+  "4e_sym_centrale_tpl_vf_figure": corrVfTransfo,
+  "4e_sym_rotation_tpl_vf_figure": corrVfTransfo,
   "4e_sym_axiale_tpl_1": corrMiroir,
   "4e_sym_axiale_tpl_2_axe_horizontal": corrMiroir,
   "4e_sym_axiale_tpl_3": corrReflet,

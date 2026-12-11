@@ -434,7 +434,77 @@ function questionDistanceRotation(tournures: (O: string, P: string) => string[])
   };
 }
 
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et 5e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». F et F' sur un
+   quadrillage, SANS axe, centre ni flèche : l'élève reconnaît la
+   transformation. Pièges = les confusions classiques (glissement pris pour
+   un miroir, demi-tour pris pour un quart de tour…).
+   Correcteur : correcteurs/transformations.ts (corrVfTransfo).
+=========================================================================== */
+type TransfoVf = "translation" | "symetrie_axiale" | "symetrie_centrale" | "rotation";
+const NOM_VF: Record<TransfoVf, string> = {
+  translation: "une translation",
+  symetrie_axiale: "une symétrie axiale",
+  symetrie_centrale: "une symétrie centrale",
+  rotation: "une rotation de 90°",
+};
+function imageVf(src: Pt[], t: TransfoVf): Pt[] {
+  const xs = src.map((p) => p.x), ys = src.map((p) => p.y);
+  const maxX = Math.max(...xs), maxY = Math.max(...ys);
+  if (t === "translation") {
+    const [dx, dy] = randomChoice([[maxX + 2, 0], [maxX + 2, 1], [maxX + 2, -1], [0, maxY + 2], [maxX + 2, maxY + 1]]);
+    return src.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+  }
+  if (t === "symetrie_axiale") {
+    const a = maxX + randomInt(1, 2);
+    return src.map((p) => ({ x: 2 * a - p.x, y: p.y }));
+  }
+  if (t === "symetrie_centrale") {
+    const c = { x: maxX + 1, y: randomInt(0, maxY) };
+    return src.map((p) => ({ x: 2 * c.x - p.x, y: 2 * c.y - p.y }));
+  }
+  const c = { x: maxX + 1, y: randomInt(0, maxY) }, s = randomChoice([1, -1]);
+  return src.map((p) => ({ x: c.x - s * (p.y - c.y), y: c.y + s * (p.x - c.x) }));
+}
+function genVfTransfo(micro: TransfoVf): () => TutorGeneratedQuestionV4 {
+  return () => {
+    const fig = randomChoice(FIGURES_SYM);
+    const vrai = randomChoice([true, false]);
+    const autres = (Object.keys(NOM_VF) as TransfoVf[]).filter((x) => x !== micro);
+    const reelle = vrai ? micro : randomChoice(autres);
+    const { g, cols, rows } = cadrer([fig.points, imageVf(fig.points, reelle)]);
+    return {
+      text: `Vrai ou faux : F' est l'image de F par ${NOM_VF[micro]}.`,
+      format: "qcm",
+      choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+      expected: [vrai ? "vrai" : "faux"],
+      comparator: "mcq_exact",
+      explanation:
+        "Définition : une translation fait glisser la figure ; une symétrie axiale la retourne comme un miroir ; une symétrie centrale lui fait faire un demi-tour ; une rotation de 90° un quart de tour.\n\n" +
+        "Méthode : on regarde si F' est retournée (miroir), tournée (demi-tour ou quart de tour) ou seulement glissée.\n\n" +
+        `Calcul : ici, F' est obtenue par ${NOM_VF[reelle]}.\n\n` +
+        `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+      canvas: transformationCanvas({
+        transformation: reelle,
+        grid: { rows: rows + 1, cols: cols + 1 },
+        source: { label: "F", points: g[0] },
+        image: { label: "F'", points: g[1] },
+        display: { showGrid: true, showLabels: true, showPoints: false, showDashedLinks: false, showTransformationInfo: false },
+      }),
+    };
+  };
+}
+function gabVfTransfo(micro: TransfoVf, microId: string, difficulty: number, hint: string): TutorBankItemV4 {
+  return { kind: "template", id: `4e_${microId}_tpl_vf_figure`, niveau: "4e", matiere: "maths", notionId: "sym_transformation", microId, difficulty, theme: "neutral", hint, tags: ["sym_transformation", "vrai_faux", "canvas", "template"], generate: genVfTransfo(micro) } as TutorBankItemV4;
+}
+
 export const transformationsBank: TutorBankItemV4[] = [
+  gabVfTransfo("translation", "sym_translation", 1, "Une translation fait seulement glisser la figure, sans la tourner ni la retourner."),
+  gabVfTransfo("symetrie_axiale", "sym_axiale", 1, "Une symétrie axiale retourne la figure, comme un miroir."),
+  gabVfTransfo("symetrie_centrale", "sym_centrale", 1, "Une symétrie centrale fait faire un demi-tour à la figure."),
+  gabVfTransfo("rotation", "sym_rotation", 2, "Une rotation de 90° fait faire un quart de tour à la figure."),
   /* =========================
      TRANSFO_SYMETRIE_AXIALE
   ========================= */
