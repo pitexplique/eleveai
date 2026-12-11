@@ -91,7 +91,7 @@ function rectDouble(orange: [number, number] | null) {
   const a = V.ent(1, 6);
   const b = V.ent(1, 6);
   const F = FOND_AIRE;
-  const fonds = [[F.bleue, F.bleue], [F.bleue, F.bleue]];
+  const fonds: string[][] = [[F.bleue, F.bleue], [F.bleue, F.bleue]];
   if (orange) fonds[orange[0]][orange[1]] = F.orange;
   const cv = grilleAires([{ l: "x", w: 5 }, { l: String(b), w: V.r6(1 + 0.4 * b) }], [{ l: String(a), h: V.r6(1 + 0.4 * a) }, { l: "x", h: 5 }], fonds, "Un rectangle découpé");
   return { a, b, cv };
