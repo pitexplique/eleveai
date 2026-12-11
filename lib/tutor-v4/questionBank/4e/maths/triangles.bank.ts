@@ -422,7 +422,94 @@ function genManquant(simple: boolean): TutorGeneratedQuestionV4 {
       };
     }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le triangle est dessiné, la
+// phrase tient en 5 à 9 mots, sans situation.
+// Correcteur : correcteurs/triangles.ts (corrVfTriangle, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfTr(text: string, vrai: boolean, explication: string, canvas: TriangleCanvasData): TutorGeneratedQuestionV4 {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as TutorGeneratedQuestionV4;
+}
+/** ★1 : le troisième angle ; pièges : 180 − un seul angle, 360 − les deux. */
+function genVfTrSomme(): TutorGeneratedQuestionV4 {
+  const t = tri();
+  const [k1, k2, k3] = shuffle<K>(["A", "B", "C"]);
+  const a = randomInt(3, 8) * 10, b = randomInt(3, 14 - a / 10) * 10;
+  const c = 180 - a - b;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? c : randomChoice([180 - a, 180 - b, 360 - a - b, c + 10, c - 10].filter((x) => x > 0 && x !== c));
+  return vfTr(
+    `Vrai ou faux : l'angle en ${t[k3]} mesure ${dit}°.`,
+    vrai,
+    `Les trois angles font 180° : ${a} + ${b} = ${a + b}, et 180 − ${a + b} = ${c}. L'angle en ${t[k3]} mesure ${c}°.`,
+    triangle({
+      labels: lettres(t),
+      display: { showPoints: true, showLabels: true, showSides: false, showAngles: true },
+      angleLabels: parSommet([[k1, `${a}°`], [k2, `${b}°`], [k3, "?"]]),
+    }),
+  );
+}
+/** ★2 : triangle isocèle codé : les deux angles de la base sont égaux. */
+function genVfTrIsocele(): TutorGeneratedQuestionV4 {
+  const t = tri();
+  const a = randomChoice([70, 80, 90, 100, 110, 120]);
+  const base = (180 - a) / 2;
+  const k = randomChoice<K>(["A", "B"]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? base : randomChoice([180 - a, a, base + 10].filter((x) => x !== base));
+  const h = 90 / Math.tan((a / 2) * RAD);
+  return vfTr(
+    `Vrai ou faux : l'angle en ${t[k]} mesure ${dit}°.`,
+    vrai,
+    `${t.C}${t.A} = ${t.C}${t.B} : le triangle est isocèle en ${t.C}, ses deux angles de base sont égaux. 180 − ${a} = ${180 - a}, et ${180 - a} ÷ 2 = ${base}°.`,
+    triangle({
+      points: { A: { x: 30, y: 150 }, B: { x: 210, y: 150 }, C: { x: 120, y: Math.round((150 - h) * 10) / 10 } },
+      labels: lettres(t),
+      display: { showPoints: true, showLabels: true, showSides: false, showAngles: true },
+      angleLabels: { C: `${a}°` },
+      marks: { equalSides: [["CA", "BC"]] },
+    }),
+  );
+}
+/** ★1 : la hauteur part d'un sommet et tombe à angle droit sur le côté opposé. */
+function genVfTrHauteur(): TutorGeneratedQuestionV4 {
+  const t = tri();
+  const k = randomChoice<K>(["A", "B", "C"]);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice(autres(k));
+  return vfTr(
+    `Vrai ou faux : en pointillés, la hauteur issue de ${t[dit]}.`,
+    vrai,
+    `Les pointillés partent de ${t[k]} et arrivent à angle droit sur le côté opposé : c'est la hauteur issue de ${t[k]}.`,
+    triangle({ labels: lettres(t), display: { showPoints: true, showLabels: true, showSides: false }, height: { fromVertex: k } }),
+  );
+}
+/** ★2 : le troisième côté : plus court que la somme des deux autres (l'égalité donne un triangle plat). */
+function genVfTrInegalite(): TutorGeneratedQuestionV4 {
+  const t = tri();
+  const x = randomInt(4, 9), y = randomInt(3, 8);
+  const vrai = Math.random() < 0.5;
+  const z = vrai ? randomInt(Math.abs(x - y) + 1, x + y - 1) : randomChoice([x + y, x + y + 1, x + y + 2, Math.abs(x - y)].filter((v) => v > 0));
+  return vfTr(
+    `Vrai ou faux : ${t.B}${t.C} peut mesurer ${z} cm.`,
+    vrai,
+    `${t.B}${t.C} doit être plus petit que ${x} + ${y} = ${x + y} et plus grand que ${Math.max(x, y)} − ${Math.min(x, y)} = ${Math.abs(x - y)}. ` +
+      (vrai ? `${z} cm convient.` : `${z} cm ne convient pas (avec l'égalité, le triangle serait aplati).`),
+    triangle({ labels: lettres(t), display: { showPoints: true, showLabels: true, showSides: true }, sideLabels: { AB: `${x} cm`, CA: `${y} cm`, BC: "?" } }),
+  );
+}
+function gabVfTr(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "triangle_figure", microId, difficulty, theme: "neutral", hint, tags: ["triangle", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const trianglesBank: TutorBankItemV4[] = [
+  gabVfTr("4e_triangle_somme_angle_tpl_vf_manquant", "triangle_somme_angle", 1, "Les trois angles font 180°.", genVfTrSomme),
+  gabVfTr("4e_triangle_somme_angle_tpl_vf_isocele", "triangle_somme_angle", 2, "Isocèle : les deux angles de la base sont égaux.", genVfTrIsocele),
+  gabVfTr("4e_triangle_droites_tpl_vf_hauteur", "triangle_droites", 1, "D'où partent les pointillés ?", genVfTrHauteur),
+  gabVfTr("4e_triangle_inegalite_tpl_vf_troisieme", "triangle_inegalite", 2, "Plus petit que la somme des deux autres côtés.", genVfTrInegalite),
   /* =========================================================================
      TRIANGLE_INEGALITE — réactivation 5e, énoncés de 4e
   ========================================================================= */

@@ -494,7 +494,59 @@ function corrDemontrer(q: Q): string[] {
   return [...p, ...qcmUnique(q, (c) => c === juste)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le triangle du canvas
+// (angles, côtés, codage, hauteur) et on refait la phrase.
+function corrVfTriangle(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "triangle" || !cv.labels || !cv.points) return ["il faut le triangle dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const nomDe: Record<string, string> = cv.labels;
+  const pt = (c: string) => Object.keys(nomDe).find((k) => nomDe[k] === c) ?? "?";
+  const val = (s: unknown) => (/^\d+(?:,\d+)?(?: cm|°)$/.test(String(s ?? "").trim()) ? Number(String(s).replace(/ ?(cm|°)$/, "").replace(",", ".")) : NaN);
+  const t = q.text;
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : l'angle en ([A-Z]) mesure (\d+)°\.$/))) {
+    const k = pt(m[1]);
+    const al: Record<string, string> = cv.angleLabels ?? {};
+    if (al[k] && al[k] !== "?") p.push("le dessin écrit la réponse");
+    const connus = Object.entries(al).filter(([x]) => x !== k).map(([, v]) => val(v));
+    let juste: number;
+    if (connus.length === 2 && connus.every((v) => !Number.isNaN(v))) juste = 180 - connus[0] - connus[1];
+    else if (connus.length === 1 && !Number.isNaN(connus[0]) && cv.marks?.equalSides?.length === 1) {
+      // isocèle : les deux côtés codés égaux partent du sommet principal
+      const [s1, s2] = cv.marks.equalSides[0] as [string, string];
+      const apex = [...s1].find((c) => s2.includes(c));
+      const d = (a: string, b: string) => Math.hypot(cv.points[a].x - cv.points[b].x, cv.points[a].y - cv.points[b].y);
+      if (!apex || Math.abs(d(s1[0], s1[1]) - d(s2[0], s2[1])) > 1) return [...p, "codage isocèle faux"];
+      if (al[apex] == null || k === apex) return [...p, "angle au sommet non lu"];
+      juste = (180 - connus[0]) / 2;
+    } else return [...p, "angles non lus"];
+    vrai = Number(m[2]) === juste;
+  } else if ((m = t.match(/^Vrai ou faux : en pointillés, la hauteur issue de ([A-Z])\.$/))) {
+    if (!cv.height?.fromVertex) return [...p, "pas de hauteur dessinée"];
+    vrai = pt(m[1]) === cv.height.fromVertex;
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z]{2}) peut mesurer (\d+) cm\.$/))) {
+    const k = [pt(m[1][0]), pt(m[1][1])].sort().join("");
+    const cle = k === "AC" ? "CA" : k;
+    const sl: Record<string, string> = cv.sideLabels ?? {};
+    if (sl[cle] !== "?") p.push("le côté demandé n'est pas « ? »");
+    const autres = ["AB", "BC", "CA"].filter((s) => s !== cle).map((s) => val(sl[s]));
+    if (autres.some(Number.isNaN)) return [...p, "côtés non lus"];
+    const z = Number(m[2]);
+    vrai = z < autres[0] + autres[1] && z > Math.abs(autres[0] - autres[1]);
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_triangle_somme_angle_tpl_vf_manquant": corrVfTriangle,
+  "4e_triangle_somme_angle_tpl_vf_isocele": corrVfTriangle,
+  "4e_triangle_droites_tpl_vf_hauteur": corrVfTriangle,
+  "4e_triangle_inegalite_tpl_vf_troisieme": corrVfTriangle,
   "4e_triangle_inegalite_tpl_1_constructible": corrConstructible,
   // 03/11/2026 : la même question, portée par un projet (★3).
   "4e_triangle_inegalite_tpl_3_constructible_projet": corrConstructible,
