@@ -126,7 +126,40 @@ function grandeurQuotient(q: Q) {
 }
 
 const I = "quotient_decimaux_tpl_";
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la barre (sa longueur,
+// ses morceaux égaux), la phrase, et on refait la division.
+function corrVfQuotient(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "schema_barre") return ["barre absente"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const a = num(String(c.total));
+  const parts = (c.parts ?? []).map((x: any) => num(String(x.value)));
+  const k = parts.length;
+  if (new Set(parts).size !== 1) return [...p, "morceaux inégaux"];
+  const b = parts[0];
+  if (!egal(arr(k * b), arr(a))) p.push(`${k} × ${b} ≠ ${a}`);
+  const t = q.text.replace(/\u00a0/g, " ");
+  const d = lireDiv(t);
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (d && (!egal(d.a, a) || !egal(d.b, b))) p.push("la division ne parle pas de la barre");
+  if (d && (m = t.match(new RegExp(`= ${NB}\.$`)))) vrai = egal(num(m[1]), a / b);
+  else if (d && (m = t.match(/est plus (grand|petit) que/))) vrai = m[1] === "grand" ? a / b > a : a / b < a;
+  else if ((m = t.match(new RegExp(`il y a ${NB} fois ${NB} dans ${NB}\.`)))) {
+    if (!egal(num(m[2]), b) || !egal(num(m[3]), a)) p.push("la phrase ne parle pas de la barre");
+    vrai = egal(num(m[1]), num(m[3]) / num(m[2]));
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  quotient_decimaux_tpl_vf_egal: corrVfQuotient,
+  quotient_decimaux_tpl_vf_fois: corrVfQuotient,
+  quotient_decimaux_tpl_vf_compare: corrVfQuotient,
   [`${I}1`]: facteur,
   [`${I}2`]: divisionEgale,
   [`${I}3`]: trou,

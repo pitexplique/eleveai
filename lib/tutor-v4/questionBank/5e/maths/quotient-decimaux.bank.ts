@@ -12,7 +12,7 @@
 // Les calculs se tapent au clavier : un QCM donnerait la réponse sans le geste.
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
-import { atelier, entre, etapes, fr, qcm, qcmN, tournure, un } from "../../cm1/maths/trous-outils";
+import { atelier, entre, etapes, fr, melange, qcm, qcmN, tournure, un } from "../../cm1/maths/trous-outils";
 
 const M = atelier("5e", "decimal_quotient", "quotient_decimaux");
 const arr = (v: number) => Math.round(v * 100000) / 100000;
@@ -314,7 +314,74 @@ function grandeurQuotient() {
   };
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». La barre de longueur a est faite de k morceaux de b :
+// a ÷ b = k se COMPTE. Pièges : a × b, le quotient décalé d'un rang (0,6 ; 60).
+// Correcteur : correcteurs/quotient-decimaux.ts (corrVfQuotient).
+// =====================================================================
+const vfQ = (text: string, vrai: boolean, explanation: string, a: number, b: number, k: number) => ({
+  text,
+  format: "qcm" as const,
+  choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact" as const,
+  explanation,
+  canvas: { kind: "schema_barre", total: fr(a), parts: Array.from({ length: k }, () => ({ label: "", value: fr(b) })), size: { width: 340, height: 170 } } as any,
+});
+/** a = k × b, b décimal plus petit que 1 (0,5 ; 0,2 ; 0,25 ; 0,4…), k de 3 à 8. */
+function barreQ() {
+  const b = un([0.5, 0.2, 0.25, 0.4, 0.3, 0.6, 0.75, 1.5]);
+  const k = entre(3, 8);
+  return { a: arr(k * b), b, k };
+}
+const gabVfQ = (id: string, difficulty: 1 | 2, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ ...M(0, difficulty, hint, generate), id, tags: ["decimal_quotient", "quotient_decimaux", "vrai_faux", "canvas", "template"] }) as TutorBankItemV4;
+/** ★1 : « 3 ÷ 0,5 = 6 » ? On compte les morceaux. */
+function genVfQEgal() {
+  const { a, b, k } = barreQ();
+  const vrai = Math.random() < 0.5;
+  const faux = [arr(a * b), arr(k / 10), k * 10, k + 1, k - 1].filter((x) => x !== k && x > 0);
+  const dit = vrai ? k : un(faux);
+  return vfQ(
+    `Vrai ou faux : ${paire(a, b)} = ${fr(dit)}.`,
+    vrai,
+    etapes("on compte combien de fois le morceau entre dans la barre.", `La barre de ${fr(a)} est faite de ${k} morceaux de ${fr(b)} : ${paire(a, b)} = ${k}. On vérifie : ${k} × ${fr(b)} = ${fr(a)}.`, `${vrai ? "vrai" : "faux"}.`),
+    a, b, k,
+  );
+}
+/** ★1 : « il y a 6 fois 0,5 dans 3 » ? */
+function genVfQFois() {
+  const { a, b, k } = barreQ();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : un([k + 1, k - 1, k * 10].filter((x) => x !== k && x > 0));
+  return vfQ(
+    `Vrai ou faux : il y a ${dit} fois ${fr(b)} dans ${fr(a)}.`,
+    vrai,
+    etapes("on compte les morceaux de la barre.", `${k} morceaux de ${fr(b)} font ${fr(a)} : ${paire(a, b)} = ${k}.`, `${vrai ? "vrai" : "faux"}.`),
+    a, b, k,
+  );
+}
+/** ★2 : « 3 ÷ 0,5 est plus petit que 3 » ? Diviser par moins de 1 donne PLUS. */
+function genVfQCompare() {
+  const { a, b, k } = barreQ();
+  const plusGrand = Math.random() < 0.5;
+  const vrai = plusGrand === k > a;
+  return vfQ(
+    `Vrai ou faux : ${paire(a, b)} est plus ${plusGrand ? "grand" : "petit"} que ${fr(a)}.`,
+    vrai,
+    etapes("diviser par un nombre plus petit que 1 donne un résultat plus grand ; par un nombre plus grand que 1, plus petit.", `${paire(a, b)} = ${k} (${k} morceaux), et ${k} ${k > a ? ">" : "<"} ${fr(a)}.`, `${vrai ? "vrai" : "faux"}.`),
+    a, b, k,
+  );
+}
+
 export const quotientDecimauxBank: TutorBankItemV4[] = [
+  gabVfQ("quotient_decimaux_tpl_vf_egal", 1, "Compte les morceaux de la barre.", genVfQEgal),
+  gabVfQ("quotient_decimaux_tpl_vf_fois", 1, "Combien de morceaux dans la barre ?", genVfQFois),
+  gabVfQ("quotient_decimaux_tpl_vf_compare", 2, "Compte les morceaux, puis compare avec la longueur de la barre.", genVfQCompare),
   M(1, 1, HINT, facteur),
   M(2, 1, HINT, divisionEgale),
   M(3, 1, HINT, trou),
