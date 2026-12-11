@@ -6750,5 +6750,210 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-md-ce2-tables-2-10-short": {
+    "question": [
+      "7 étoiles de mer,",
+      "5 bras chacune :"
+    ],
+    "accroche": "COMBIEN DE BRAS ?",
+    "calcul": [
+      [
+        "35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "30 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-tables-6-9-short": {
+    "question": [
+      "6 pieuvres,",
+      "8 bras chacune :"
+    ],
+    "accroche": "COMBIEN DE BRAS ?",
+    "calcul": [
+      [
+        "42 ?",
+        "jaune",
+        110
+      ],
+      [
+        "14 ?",
+        "jaune",
+        110
+      ],
+      [
+        "48 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-fois-sens-short": {
+    "question": [
+      "5 rangées",
+      "de 4 plots :"
+    ],
+    "accroche": "QUELLE MULTIPLICATION ?",
+    "calcul": [
+      [
+        "5 + 4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 × 4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 × 4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-facteur-produit-short": {
+    "question": [
+      "3 × 10 = 30 :",
+      "3 et 10, ce sont…"
+    ],
+    "accroche": "QUEL NOM ?",
+    "calcul": [
+      [
+        "les produits ?",
+        "jaune",
+        85
+      ],
+      [
+        "les termes ?",
+        "jaune",
+        85
+      ],
+      [
+        "les facteurs ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-fois-10-100-short": {
+    "question": [
+      "7 tortues,",
+      "100 œufs chacune :"
+    ],
+    "accroche": "COMBIEN D'ŒUFS ?",
+    "calcul": [
+      [
+        "107 ?",
+        "jaune",
+        110
+      ],
+      [
+        "700 ?",
+        "jaune",
+        110
+      ],
+      [
+        "70 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-fois-posee-short": {
+    "question": [
+      "128 marches,",
+      "je monte 3 fois :"
+    ],
+    "accroche": "COMBIEN DE MARCHES ?",
+    "calcul": [
+      [
+        "364 ?",
+        "jaune",
+        110
+      ],
+      [
+        "384 ?",
+        "jaune",
+        110
+      ],
+      [
+        "131 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-fois-defi-short": {
+    "question": [
+      "7 victoires,",
+      "2 matchs nuls :"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "21 ?",
+        "jaune",
+        110
+      ],
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "23 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "margo": [
+      150,
+      1000,
+      700
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-md-ce2-partage-short": {
+    "question": [
+      "28 enfants,",
+      "4 équipes pareilles :"
+    ],
+    "accroche": "COMBIEN PAR ÉQUIPE ?",
+    "calcul": [
+      [
+        "24 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "32 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

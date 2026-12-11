@@ -160157,6 +160157,1120 @@
         "sport",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-md-ce2-tables-2-10",
+      "pas_avant": "2028-06-06",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_tables_2_3_4_5_10",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/14-ce2-tables-2-10/eleveai-maths-margo-md-ce2-tables-2-10-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/14-ce2-tables-2-10/eleveai-maths-margo-md-ce2-tables-2-10-paysage-miniature.png",
+      "titre": "Les tabourets de la chaisière : les tables de 2, 3, 4, 5 et 10 — Ti Margo — épisode 14 · Maths CE2",
+      "accroche": "Léa est chaisière : elle fabrique des chaises et des tabourets. Un tabouret a 3 pieds, une chaise en a 4. Combien de pieds doit-elle tailler ?\n\nDans cette vidéo :\n• fois 2, c'est le double\n• fois 4, le double du double\n• et fois 5, c'est la moitié de fois 10\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_tables_2_3_4_5_10&display=simple\n\n🦎 Épisode 14 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tabourets de la chaisière"
+        ],
+        [
+          "00:13",
+          "La table de 3, de 3 en 3"
+        ],
+        [
+          "00:25",
+          "× 4 : le double du double"
+        ],
+        [
+          "00:40",
+          "× 5 : la moitié de × 10"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables de 2, 3, 4, 5 et 10",
+        "table de 3",
+        "chaisière",
+        "tabourets",
+        "étoiles de mer",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Un tabouret a 3 pieds. Léa fabrique 8 tabourets. Combien de pieds faut-il ?",
+          "choix": [
+            "11",
+            "24",
+            "21"
+          ],
+          "reponse": 1,
+          "explication": "3, 6, 9, 12, 15, 18, 21, 24. 8 × 3, 24. 11, c'était 8 + 3 !"
+        },
+        {
+          "t": "01:30",
+          "question": "Léa a taillé 40 pieds, juste ce qu'il faut pour des chaises de 4 pieds. Combien de chaises peut-elle faire ?",
+          "choix": [
+            "8",
+            "36",
+            "10"
+          ],
+          "reponse": 2,
+          "explication": "10 × 4, 40 : 10 chaises."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-tables-2-10-short",
+      "pas_avant": "2028-06-06",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_tables_2_3_4_5_10",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-tables-2-10",
+      "fichier": "ce2/maths/ti-margo/14-ce2-tables-2-10/eleveai-maths-margo-md-ce2-tables-2-10-short.mp4",
+      "miniature": "ce2/maths/ti-margo/14-ce2-tables-2-10/eleveai-maths-margo-md-ce2-tables-2-10-short-miniature.png",
+      "titre": "Les étoiles de mer : les tables de 2, 3, 4, 5 et 10 — CE2 #Shorts",
+      "accroche": "Dans cette flaque, je vois des étoiles de mer. Chacune a 5 bras.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 9 × 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_tables_2_3_4_5_10&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "tables de 2, 3, 4, 5 et 10",
+        "table de 3",
+        "chaisière",
+        "tabourets",
+        "étoiles de mer",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Dans cette flaque, je vois des étoiles de mer. Chacune a 5 bras. 7 étoiles de mer : combien de bras en tout ?",
+          "choix": [
+            "35",
+            "12",
+            "30"
+          ],
+          "reponse": 0,
+          "explication": "5, 10, 15, 20, 25, 30, 35. 7 × 5, 35 bras ! 12, c'était 7 + 5 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-tables-6-9",
+      "pas_avant": "2028-06-07",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_tables_6_7_8_9",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/15-ce2-tables-6-9/eleveai-maths-margo-md-ce2-tables-6-9-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/15-ce2-tables-6-9/eleveai-maths-margo-md-ce2-tables-6-9-paysage-miniature.png",
+      "titre": "Les panneaux de l'installatrice : les tables de 6, 7, 8 et 9 — Ti Margo — épisode 15 · Maths CE2",
+      "accroche": "Nora installe des panneaux solaires sur les toits, attachée par un harnais. Sur ce toit : 7 rangées de 8 panneaux.\n\nDans cette vidéo :\n• l'ordre ne change rien\n• 56 = 7 × 8\n• et 9 fois, c'est 10 fois, moins une fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_tables_6_7_8_9&display=simple\n\n🦎 Épisode 15 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les panneaux de l'installatrice"
+        ],
+        [
+          "00:11",
+          "7 × 8, le résultat oublié"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables de 6, 7, 8 et 9",
+        "7 × 8 = 56",
+        "installatrice de panneaux solaires",
+        "panneaux solaires",
+        "pieuvres",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Sur un autre toit, 6 rangées de 7 panneaux. Combien de panneaux ?",
+          "choix": [
+            "42",
+            "13",
+            "48"
+          ],
+          "reponse": 0,
+          "explication": "6 × 7, 42. Et 7 × 6, c'est pareil. 13, c'était 6 + 7 !"
+        },
+        {
+          "t": "01:11",
+          "question": "Nora pose 8 rangées de 9 panneaux. Combien de panneaux ?",
+          "choix": [
+            "80",
+            "72",
+            "81"
+          ],
+          "reponse": 1,
+          "explication": "8 × 10, 80 ; j'enlève un 8 : 72. 80, c'était sans enlever le 8 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-tables-6-9-short",
+      "pas_avant": "2028-06-07",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_tables_6_7_8_9",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-tables-6-9",
+      "fichier": "ce2/maths/ti-margo/15-ce2-tables-6-9/eleveai-maths-margo-md-ce2-tables-6-9-short.mp4",
+      "miniature": "ce2/maths/ti-margo/15-ce2-tables-6-9/eleveai-maths-margo-md-ce2-tables-6-9-short-miniature.png",
+      "titre": "Les pieuvres : les tables de 6, 7, 8 et 9 — CE2 #Shorts",
+      "accroche": "Je nage avec un masque, et je vois des pieuvres. Chacune a 8 bras.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 7 × 9 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_tables_6_7_8_9&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "tables de 6, 7, 8 et 9",
+        "7 × 8 = 56",
+        "installatrice de panneaux solaires",
+        "panneaux solaires",
+        "pieuvres",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je nage avec un masque, et je vois des pieuvres. Chacune a 8 bras. 6 pieuvres : combien de bras en tout ?",
+          "choix": [
+            "42",
+            "14",
+            "48"
+          ],
+          "reponse": 2,
+          "explication": "5 × 8, 40 ; plus 8, 48 bras. 14, c'était 6 + 8 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-sens",
+      "pas_avant": "2028-06-08",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_sens",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/16-ce2-fois-sens/eleveai-maths-margo-md-ce2-fois-sens-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/16-ce2-fois-sens/eleveai-maths-margo-md-ce2-fois-sens-paysage-miniature.png",
+      "titre": "Les cartons de la préparatrice : le sens de la multiplication — Ti Margo — épisode 16 · Maths CE2",
+      "accroche": "Inès est préparatrice de commandes : elle empile les cartons sur des palettes. Ici, 4 rangées de 6 cartons.\n\nDans cette vidéo :\n• des paquets tous pareils, c'est une multiplication\n• 6 + 6 + 6 + 6, c'est 4 × 6\n• et l'ordre ne change rien\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_sens&display=simple\n\n🦎 Épisode 16 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cartons de la préparatrice"
+        ],
+        [
+          "00:11",
+          "J'additionne les rangées"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sens de la multiplication",
+        "paquets égaux",
+        "rangées",
+        "préparatrice de commandes",
+        "cartons",
+        "plots",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "3 rangées de 7 cartons. Quelle multiplication donne le nombre de cartons ?",
+          "choix": [
+            "3 + 7",
+            "3 × 3",
+            "3 × 7"
+          ],
+          "reponse": 2,
+          "explication": "7 + 7 + 7 : c'est 3 × 7, 21. 3 + 7, c'était une addition !"
+        },
+        {
+          "t": "01:10",
+          "question": "3 piles : 5 cartons, 5 cartons, et 4 cartons. Quelle multiplication ?",
+          "choix": [
+            "aucune : pas pareilles",
+            "3 × 5",
+            "5 × 4"
+          ],
+          "reponse": 0,
+          "explication": "La troisième pile n'a que 4 cartons. La multiplication, c'est pour des paquets tous pareils. Ici, j'additionne : 5 + 5 + 4, 14."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-sens-short",
+      "pas_avant": "2028-06-08",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_sens",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-fois-sens",
+      "fichier": "ce2/maths/ti-margo/16-ce2-fois-sens/eleveai-maths-margo-md-ce2-fois-sens-short.mp4",
+      "miniature": "ce2/maths/ti-margo/16-ce2-fois-sens/eleveai-maths-margo-md-ce2-fois-sens-short-miniature.png",
+      "titre": "Les plots du terrain : le sens de la multiplication — CE2 #Shorts",
+      "accroche": "Avant l'entraînement, je pose des plots : 5 rangées de 4 plots.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 6 rangées de 3 plots, combien de plots ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "sens de la multiplication",
+        "paquets égaux",
+        "rangées",
+        "préparatrice de commandes",
+        "cartons",
+        "plots",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Avant l'entraînement, je pose des plots : 5 rangées de 4 plots. Quelle multiplication donne le nombre de plots ?",
+          "choix": [
+            "5 + 4",
+            "5 × 4",
+            "4 × 4"
+          ],
+          "reponse": 1,
+          "explication": "5 rangées de 4 : 5 × 4, 20 plots. 5 + 4, c'était une addition !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-facteur-produit",
+      "pas_avant": "2028-06-09",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_vocabulaire",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/17-ce2-facteur-produit/eleveai-maths-margo-md-ce2-facteur-produit-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/17-ce2-facteur-produit/eleveai-maths-margo-md-ce2-facteur-produit-paysage-miniature.png",
+      "titre": "Les biscuits de la biscuitière : facteur, produit et multiple — Ti Margo — épisode 17 · Maths CE2",
+      "accroche": "Chloé est biscuitière : elle fait cuire des biscuits sur de grandes plaques. 5 rangées de 6 biscuits.\n\nDans cette vidéo :\n• les facteurs sont les nombres qu'on multiplie\n• le produit est le résultat\n• et un multiple de 4 est dans la table de 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_vocabulaire&display=simple\n\n🦎 Épisode 17 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les biscuits de la biscuitière"
+        ],
+        [
+          "00:10",
+          "Les facteurs et le produit"
+        ],
+        [
+          "00:23",
+          "Un multiple : dans la table"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "facteur",
+        "produit",
+        "multiple",
+        "biscuitière",
+        "biscuits",
+        "tir à l'arc",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "4 × 9, 36. Comment s'appelle 36 ?",
+          "choix": [
+            "un facteur",
+            "le produit",
+            "un terme"
+          ],
+          "reponse": 1,
+          "explication": "36 est le résultat de la multiplication : c'est le produit. 4 et 9 sont les facteurs."
+        },
+        {
+          "t": "01:15",
+          "question": "Les boîtes contiennent 4 biscuits. Quel nombre est un multiple de 4 ?",
+          "choix": [
+            "28",
+            "30",
+            "18"
+          ],
+          "reponse": 0,
+          "explication": "4 × 7, 28 : 7 boîtes pleines. Avec 30 ou 18, il reste 2 biscuits."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-facteur-produit-short",
+      "pas_avant": "2028-06-09",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_vocabulaire",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-facteur-produit",
+      "fichier": "ce2/maths/ti-margo/17-ce2-facteur-produit/eleveai-maths-margo-md-ce2-facteur-produit-short.mp4",
+      "miniature": "ce2/maths/ti-margo/17-ce2-facteur-produit/eleveai-maths-margo-md-ce2-facteur-produit-short-miniature.png",
+      "titre": "Le tir à l'arc : facteur, produit et multiple — CE2 #Shorts",
+      "accroche": "Au tir à l'arc, le centre de la cible vaut 10 points. J'ai mis 3 flèches au centre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 30 est-il un multiple de 3 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_vocabulaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "facteur",
+        "produit",
+        "multiple",
+        "biscuitière",
+        "biscuits",
+        "tir à l'arc",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au tir à l'arc, le centre de la cible vaut 10 points. J'ai mis 3 flèches au centre ! 3 × 10, 30. Comment s'appellent 3 et 10 ?",
+          "choix": [
+            "les produits",
+            "les termes",
+            "les facteurs"
+          ],
+          "reponse": 2,
+          "explication": "3 et 10 sont les facteurs ; 30, mes points, c'est le produit !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-10-100",
+      "pas_avant": "2028-06-10",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_10_100",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/18-ce2-fois-10-100/eleveai-maths-margo-md-ce2-fois-10-100-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/18-ce2-fois-10-100/eleveai-maths-margo-md-ce2-fois-10-100-paysage-miniature.png",
+      "titre": "Les plants de la reboiseuse : multiplier par 10 ou par 100 — Ti Margo — épisode 18 · Maths CE2",
+      "accroche": "Manon est reboiseuse : elle replante des arbres sur les collines. Ses jeunes plants arrivent en plateaux de 10.\n\nDans cette vidéo :\n• fois 10, chaque chiffre monte d'une colonne\n• fois 100, de 2 colonnes\n• je ne compte pas les zéros : je regarde les colonnes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_10_100&display=simple\n\n🦎 Épisode 18 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plants de la reboiseuse"
+        ],
+        [
+          "00:10",
+          "× 10 : une colonne de plus"
+        ],
+        [
+          "00:32",
+          "Je regarde les colonnes"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "colonnes",
+        "reboiseuse",
+        "jeunes arbres",
+        "tortues de mer",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Manon plante 56 plateaux de 10 plants. Combien de plants ?",
+          "choix": [
+            "560",
+            "5 600",
+            "506"
+          ],
+          "reponse": 0,
+          "explication": "Fois 10, chaque chiffre monte d'une colonne : 560. 5 600, c'était fois 100 !"
+        },
+        {
+          "t": "01:20",
+          "question": "30 sachets de 100 graines. Combien de graines ?",
+          "choix": [
+            "300",
+            "130",
+            "3 000"
+          ],
+          "reponse": 2,
+          "explication": "Fois 100, chaque chiffre monte de 2 colonnes : 3 000. 300, c'était fois 10 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-10-100-short",
+      "pas_avant": "2028-06-10",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_10_100",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-fois-10-100",
+      "fichier": "ce2/maths/ti-margo/18-ce2-fois-10-100/eleveai-maths-margo-md-ce2-fois-10-100-short.mp4",
+      "miniature": "ce2/maths/ti-margo/18-ce2-fois-10-100/eleveai-maths-margo-md-ce2-fois-10-100-short-miniature.png",
+      "titre": "Les tortues de mer : multiplier par 10 ou par 100 — CE2 #Shorts",
+      "accroche": "Cette nuit, les tortues de mer pondent sur la plage. Chaque tortue pond environ 100 œufs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 45 × 10 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_10_100&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "colonnes",
+        "reboiseuse",
+        "jeunes arbres",
+        "tortues de mer",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Cette nuit, les tortues de mer pondent sur la plage. Chaque tortue pond environ 100 œufs. 7 tortues pondent 100 œufs chacune. Combien d'œufs ?",
+          "choix": [
+            "107",
+            "700",
+            "70"
+          ],
+          "reponse": 1,
+          "explication": "7 × 100 : le 7 monte de 2 colonnes. 700 œufs ! 107, c'était 7 + 100 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-posee",
+      "pas_avant": "2028-06-11",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_posee",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/19-ce2-fois-posee/eleveai-maths-margo-md-ce2-fois-posee-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/19-ce2-fois-posee/eleveai-maths-margo-md-ce2-fois-posee-paysage-miniature.png",
+      "titre": "Les traverses du poseur de voies : poser une multiplication — Ti Margo — épisode 19 · Maths CE2",
+      "accroche": "Malik pose les voies du train : sous les rails, il cale des traverses en bois. Un tronçon de voie en compte 24. Et pour 3 tronçons ?\n\nDans cette vidéo :\n• je commence par les unités, et je retiens quand ça dépasse 9\n• par un nombre à 2 chiffres : 2 lignes, et la deuxième commence par un 0\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_posee&display=simple\n\n🦎 Épisode 19 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les traverses du poseur de voies"
+        ],
+        [
+          "00:13",
+          "D'abord les unités"
+        ],
+        [
+          "00:24",
+          "Les dizaines, avec la retenue"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication posée",
+        "retenue",
+        "poseur de voies",
+        "traverses",
+        "phare",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "4 tronçons de 36 traverses. Combien de traverses ?",
+          "choix": [
+            "124",
+            "1 224",
+            "144"
+          ],
+          "reponse": 2,
+          "explication": "4 × 6, 24 : j'écris 4, je retiens 2. 4 × 3, 12 + 2, 14. 144. 124, c'était la retenue oubliée !"
+        },
+        {
+          "t": "01:32",
+          "question": "Malik pose 32 × 14. Première ligne : 128. Que vaut la deuxième ligne ?",
+          "choix": [
+            "320",
+            "32",
+            "3 200"
+          ],
+          "reponse": 0,
+          "explication": "Le un de 14 vaut une dizaine : 32 × 10, 320. 128 + 320, 448."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-posee-short",
+      "pas_avant": "2028-06-11",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_posee",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-fois-posee",
+      "fichier": "ce2/maths/ti-margo/19-ce2-fois-posee/eleveai-maths-margo-md-ce2-fois-posee-short.mp4",
+      "miniature": "ce2/maths/ti-margo/19-ce2-fois-posee/eleveai-maths-margo-md-ce2-fois-posee-short-miniature.png",
+      "titre": "Les marches du phare : poser une multiplication — CE2 #Shorts",
+      "accroche": "Pour m'entraîner, je monte les marches du phare : 128 marches. Je monte 3 fois !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pose 42 × 2. Combien trouves-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "multiplication posée",
+        "retenue",
+        "poseur de voies",
+        "traverses",
+        "phare",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Pour m'entraîner, je monte les marches du phare : 128 marches. Je monte 3 fois ! Combien de marches en tout ?",
+          "choix": [
+            "364",
+            "384",
+            "131"
+          ],
+          "reponse": 1,
+          "explication": "3 × 8, 24 : je retiens 2. 3 × 2, 6 + 2, 8. 3 × 1, 3. 384 marches !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-defi",
+      "pas_avant": "2028-06-12",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/20-ce2-fois-defi/eleveai-maths-margo-md-ce2-fois-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/20-ce2-fois-defi/eleveai-maths-margo-md-ce2-fois-defi-paysage-miniature.png",
+      "titre": "Les clous de la tapissière : le défi de la multiplication — Ti Margo — épisode 20 · Maths CE2",
+      "accroche": "Sarah est tapissière : elle recouvre les fauteuils de tissu, et le tient avec de petits clous dorés.\n\nDans cette vidéo :\n• je découpe le défi en étapes, une multiplication à chaque étape\n• et à la fin, je relis la question : qu'est-ce qu'on cherche ?\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_defi&display=simple\n\n🦎 Épisode 20 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les clous de la tapissière"
+        ],
+        [
+          "00:16",
+          "Puis tous les fauteuils"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "problème en deux étapes",
+        "tapissière",
+        "fauteuils",
+        "clous",
+        "championnat",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Sarah a 3 boîtes de 100 clous. Elle couvre 4 fauteuils de 60 clous. Combien de clous lui reste-t-il ?",
+          "choix": [
+            "240",
+            "60",
+            "540"
+          ],
+          "reponse": 1,
+          "explication": "3 × 100, 300 clous. 4 × 60, 240. 300 − 240, 60. 240, c'étaient les clous utilisés !"
+        },
+        {
+          "t": "01:15",
+          "question": "Une chaise demande 32 clous, un tabouret 18. Sarah couvre 3 chaises et 2 tabourets. Combien de clous ?",
+          "choix": [
+            "132",
+            "50",
+            "96"
+          ],
+          "reponse": 0,
+          "explication": "3 × 32, 96. 2 × 18, 36. 96 + 36, 132."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-fois-defi-short",
+      "pas_avant": "2028-06-12",
+      "notionId": "multiplication",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_multiplication_defi",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-fois-defi",
+      "fichier": "ce2/maths/ti-margo/20-ce2-fois-defi/eleveai-maths-margo-md-ce2-fois-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/20-ce2-fois-defi/eleveai-maths-margo-md-ce2-fois-defi-short-miniature.png",
+      "titre": "Les points du championnat : le défi de la multiplication — CE2 #Shorts",
+      "accroche": "Dans notre championnat, une victoire rapporte 3 points, et un match nul, un point.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 5 victoires et 4 matchs nuls, combien de points ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=multiplication&microId=ce2_multiplication_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce2",
+      "tags": [
+        "défi",
+        "problème en deux étapes",
+        "tapissière",
+        "fauteuils",
+        "clous",
+        "championnat",
+        "multiplication",
+        "tables de multiplication",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Dans notre championnat, une victoire rapporte 3 points, et un match nul, un point. Mon équipe a 7 victoires et 2 matchs nuls. Combien de points ?",
+          "choix": [
+            "21",
+            "9",
+            "23"
+          ],
+          "reponse": 2,
+          "explication": "7 × 3, 21. 2 × 1, 2. 23 points ! 21, c'était sans les matchs nuls !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-partage",
+      "pas_avant": "2028-06-13",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_sens",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/21-ce2-partage/eleveai-maths-margo-md-ce2-partage-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/21-ce2-partage/eleveai-maths-margo-md-ce2-partage-paysage-miniature.png",
+      "titre": "Les poissons du soigneur : le sens de la division — Ti Margo — épisode 21 · Maths CE2",
+      "accroche": "Théo est soigneur : il nourrit les animaux. Il a 24 poissons pour ses 4 phoques, et chacun doit avoir pareil.\n\nDans cette vidéo :\n• diviser, c'est partager en parts égales, ou faire des paquets égaux\n• et je vérifie avec une multiplication\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_sens&display=simple\n\n🦎 Épisode 21 de Ti Margo d'EleveAI en CE2, série « La multiplication et la division ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les poissons du soigneur"
+        ],
+        [
+          "00:11",
+          "Je partage un par un"
+        ],
+        [
+          "00:30",
+          "Diviser, c'est aussi faire des paquets"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sens de la division",
+        "partage",
+        "signe ÷",
+        "soigneur",
+        "phoques",
+        "poissons",
+        "handball",
+        "division",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Théo partage 18 poissons entre 3 manchots. Quel calcul donne la part de chacun ?",
+          "choix": [
+            "18 ÷ 3",
+            "18 − 3",
+            "18 × 3"
+          ],
+          "reponse": 0,
+          "explication": "18 ÷ 3, 6 poissons chacun. Car 3 × 6, 18."
+        },
+        {
+          "t": "01:17",
+          "question": "30 poissons, rangés dans des seaux de 5. Combien de seaux ?",
+          "choix": [
+            "25",
+            "35",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "30 ÷ 5, 6 seaux. Car 6 × 5, 30."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-md-ce2-partage-short",
+      "pas_avant": "2028-06-13",
+      "notionId": "division",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_division_sens",
+      "type": "short",
+      "renvoie_vers": "margo-md-ce2-partage",
+      "fichier": "ce2/maths/ti-margo/21-ce2-partage/eleveai-maths-margo-md-ce2-partage-short.mp4",
+      "miniature": "ce2/maths/ti-margo/21-ce2-partage/eleveai-maths-margo-md-ce2-partage-short-miniature.png",
+      "titre": "Les équipes de handball : le sens de la division — CE2 #Shorts",
+      "accroche": "Au handball, nous sommes 28 enfants. On fait 4 équipes pareilles.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 20 ÷ 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=division&microId=ce2_division_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #ce2",
+      "tags": [
+        "sens de la division",
+        "partage",
+        "signe ÷",
+        "soigneur",
+        "phoques",
+        "poissons",
+        "handball",
+        "division",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au handball, nous sommes 28 enfants. On fait 4 équipes pareilles. Combien d'enfants dans chaque équipe ?",
+          "choix": [
+            "24",
+            "7",
+            "32"
+          ],
+          "reponse": 1,
+          "explication": "28 ÷ 4, 7. Car 4 × 7, 28."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
     }
   ]
 }
