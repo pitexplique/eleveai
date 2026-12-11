@@ -8,11 +8,11 @@ import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 type Q = TutorGeneratedQuestionV4;
 type Verdict = { p: string[]; vrai: boolean | null };
 
-const lu = (s: string) => Number(String(s).trim().replace("{,}", ".").replace(",", "."));
-const eg = (a: number, b: number) => Math.abs(a - b) < 1e-4;
+export const lu = (s: string) => Number(String(s).trim().replace("{,}", ".").replace(",", "."));
+export const eg = (a: number, b: number) => Math.abs(a - b) < 1e-4;
 
 /** Le cadre commun : un dessin, deux choix, l'attendu conforme à la vérité recalculée. */
-function corr(lire: (q: Q, cv: any) => Verdict) {
+export function corr(lire: (q: Q, cv: any) => Verdict) {
   return (q: Q): string[] => {
     const cv = q.canvas as any;
     if (!cv) return ["il faut un dessin"];
@@ -117,16 +117,16 @@ function courbure(pts: { x: number; y: number }[], u: number, v: number): number
   return 0;
 }
 
-const cDerTableau = corr((q, cv) => lireTabVar(q, cv, true));
-const cDerSigne = corr((q, cv) => lireTabVar(q, cv, false));
-const cDerTangente = corr((q, cv) => {
+export const cDerTableau = corr((q, cv) => lireTabVar(q, cv, true));
+export const cDerSigne = corr((q, cv) => lireTabVar(q, cv, false));
+export const cDerTangente = corr((q, cv) => {
   const { T, A, p } = paraboleTangente(cv);
   const m = q.text.match(/\$f'\((-?\d+)\) = (-?[\d{},]+)\$/);
   if (!m) return { p, vrai: null };
   if (Number(m[1]) !== A.x) p.push("la phrase ne parle pas de l'abscisse de A");
   return { p, vrai: eg(lu(m[2]), T.a) };
 });
-const cDerCourbe = corr((q, cv) => {
+export const cDerCourbe = corr((q, cv) => {
   const [u, v] = intervalle(q.text);
   const s = sensCourbe(branches(cv)[0] ?? [], u, v);
   if (!s) return { p: ["la courbe n'a pas de sens net sur l'intervalle (ou sort du cadre)"], vrai: null };
@@ -188,7 +188,7 @@ const termes = (cv: any): number[] => [...(cv.points ?? [])].sort((a: any, b: an
   if (t.label) throw new Error("un point est étiqueté");
   return t.y;
 });
-const cSuiteVar = corr((q, cv) => {
+export const cSuiteVar = corr((q, cv) => {
   const u = termes(cv);
   const croit = u.every((x, i) => i === 0 || x > u[i - 1]);
   const decroit = u.every((x, i) => i === 0 || x < u[i - 1]);
@@ -196,14 +196,14 @@ const cSuiteVar = corr((q, cv) => {
   const dit = sensDit(q.text);
   return { p: [], vrai: dit === null ? null : dit === croit };
 });
-const cSuiteTerme = corr((q, cv) => {
+export const cSuiteTerme = corr((q, cv) => {
   const u = termes(cv);
   const m = q.text.match(/\$u_\{(\d+)\} = (-?\d+)\$/);
   if (!m) return { p: [], vrai: null };
   const n = Number(m[1]);
   return { p: u.every(Number.isInteger) ? [] : ["termes non entiers"], vrai: eg(u[n], Number(m[2])) };
 });
-const cSuiteArith = corr((q, cv) => {
+export const cSuiteArith = corr((q, cv) => {
   const u = termes(cv);
   const arith = u.every((x, i) => i < 2 || eg(x - u[i - 1], u[1] - u[0]));
   return { p: [], vrai: /est arithmétique/.test(q.text) ? arith : null };
@@ -280,7 +280,7 @@ const cBinCumul = corr((q, cv) => {
   const s = l.slice(0, Number(m[1]) + 1).reduce((x, y) => x + y, 0);
   return { p: [], vrai: eg(lu(m[2]), s) };
 });
-const cBinArbre = corr((q, cv) => {
+export const cBinArbre = corr((q, cv) => {
   if (cv.kind !== "arbre_proba") return { p: ["pas d'arbre"], vrai: null };
   const [S, E] = cv.racineEnfants;
   const p: string[] = [];
@@ -310,17 +310,17 @@ function arbreAB(cv: any) {
   for (const n of [A, nA]) if (!eg(lu(n.enfants[0].proba) + lu(n.enfants[1].proba), 1)) p.push("branches de somme ≠ 1");
   return { a, q, r, p };
 }
-const cPcLire = corr((qq, cv) => {
+export const cPcLire = corr((qq, cv) => {
   const { q, r, p } = arbreAB(cv);
   const m = qq.text.match(/\$P_(A|\{\\bar\{A\}\})\(B\) = ([\d{},]+)\$/);
   return { p, vrai: m ? eg(lu(m[2]), m[1] === "A" ? q : r) : null };
 });
-const cPcInter = corr((qq, cv) => {
+export const cPcInter = corr((qq, cv) => {
   const { a, q, p } = arbreAB(cv);
   const m = qq.text.match(/\$P\(A \\cap B\) = ([\d{},]+)\$/);
   return { p, vrai: m ? eg(lu(m[1]), a * q) : null };
 });
-const cPcTotales = corr((qq, cv) => {
+export const cPcTotales = corr((qq, cv) => {
   const { a, q, r, p } = arbreAB(cv);
   const m = qq.text.match(/\$P\(B\) = ([\d{},]+)\$/);
   return { p, vrai: m ? eg(lu(m[1]), a * q + (1 - a) * r) : null };

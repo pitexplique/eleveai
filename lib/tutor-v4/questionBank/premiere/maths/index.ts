@@ -70,8 +70,11 @@ import { paraboleBank } from "./parabole.bank";
 import { probabilitesConditionnellesBank } from "./probabilites-conditionnelles.bank";
 import { arbresPonderesBank } from "./arbres-ponderes.bank";
 import { bernoulliBank } from "./bernoulli.bank";
+// ⭐ 11/12/2026 : vrai ou faux courts sur le dessin (Frédéric), en tête de chaque notion.
+import { vraiFauxDessinPremiereBank } from "./vrai-faux-dessin.bank";
 
 export const mathsPremiereQuestionBank: TutorBankItemV4[] = [
+  ...vraiFauxDessinPremiereBank,
   // === AUTOMATISMES ===
   ...automatismesCalculBank, // comparer · fractions et puissances · ordres et unités
   // 29/11 (lot 3) : les SECONDS items des 8 micros du calcul numérique — un

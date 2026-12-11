@@ -17,7 +17,7 @@ import { figureCube } from "./espace-figures";
 type Q = TutorGeneratedQuestionV4;
 const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
 
-function vf(text: string, vrai: boolean, explanation: string, canvas: CanvasFigure | unknown): Q {
+export function vf(text: string, vrai: boolean, explanation: string, canvas: CanvasFigure | unknown): Q {
   return {
     text,
     format: "qcm",
@@ -29,7 +29,7 @@ function vf(text: string, vrai: boolean, explanation: string, canvas: CanvasFigu
   };
 }
 /** La valeur dite : la juste si vrai, sinon un piège DIFFÉRENT de la juste. */
-function dite(vrai: boolean, juste: number, pieges: number[]): number {
+export function dite(vrai: boolean, juste: number, pieges: number[]): number {
   if (vrai) return juste;
   const l = [...new Set(pieges.map(r6))].filter((x) => Math.abs(x - juste) > 1e-9 && Number.isFinite(x));
   return l.length ? un(l) : r6(juste + 1);
@@ -58,7 +58,7 @@ function tableauVar(avecDerivee: boolean) {
   };
   return { bornes, signes, canvas };
 }
-function genVfDerTableau(): Q {
+export function genVfDerTableau(): Q {
   const { bornes, signes, canvas } = tableauVar(true);
   const i = entre(0, 2);
   const vrai = Math.random() < 0.5;
@@ -71,7 +71,7 @@ function genVfDerTableau(): Q {
     canvas,
   );
 }
-function genVfDerSigne(): Q {
+export function genVfDerSigne(): Q {
   const { bornes, signes, canvas } = tableauVar(false);
   const i = entre(0, 2);
   const vrai = Math.random() < 0.5;
@@ -108,7 +108,7 @@ function parabolePlusTangente() {
     return { p, a, fa, m, canvas };
   }
 }
-function genVfDerTangente(): Q {
+export function genVfDerTangente(): Q {
   const { a, fa, m, canvas } = parabolePlusTangente();
   const vrai = Math.random() < 0.5;
   const d = dite(vrai, m, [-m, fa, m === 0 ? 1 : 0]);
@@ -120,7 +120,7 @@ function genVfDerTangente(): Q {
   );
 }
 /** Une cubique de dérivée $k(x - p)(x - q)$ : décroissante entre p et q si k > 0. */
-function genVfDerCourbe(): Q {
+export function genVfDerCourbe(): Q {
   const p = entre(-3, 0);
   const q = p + un([2, 3]);
   const sens = un([1, -1]);
@@ -305,7 +305,7 @@ function nuage(u: number[], ligne?: number): CanvasFigure {
     ...(ligne !== undefined ? { droites: [{ a: 0, b: ligne, couleur: VERT, id: "limite" }] } : {}),
   });
 }
-function genVfSuiteVariation(): Q {
+export function genVfSuiteVariation(): Q {
   const croit = Math.random() < 0.5;
   const u0 = croit ? entre(-2, 1) : entre(3, 6);
   const u: number[] = [u0];
@@ -319,7 +319,7 @@ function genVfSuiteVariation(): Q {
     nuage(u),
   );
 }
-function genVfSuiteTerme(): Q {
+export function genVfSuiteTerme(): Q {
   const u = [entre(0, 6)];
   for (let n = 1; n < 7; n++) {
     let v = u[n - 1];
@@ -336,7 +336,7 @@ function genVfSuiteTerme(): Q {
     nuage(u),
   );
 }
-function genVfSuiteArith(): Q {
+export function genVfSuiteArith(): Q {
   const vrai = Math.random() < 0.5;
   const arith = vrai;
   const u0 = entre(-1, 2);
@@ -496,7 +496,7 @@ function genVfBinCumul(): Q {
     diagramme(l, true),
   );
 }
-function genVfBinArbre(): Q {
+export function genVfBinArbre(): Q {
   const p = un([0.1, 0.2, 0.3, 0.4, 0.6, 0.7]);
   const q = r6(1 - p);
   const k = entre(0, 2);
@@ -536,7 +536,7 @@ function arbreAB() {
     },
   };
 }
-function genVfPcLire(): Q {
+export function genVfPcLire(): Q {
   const { a, q, r, canvas } = arbreAB();
   const surA = Math.random() < 0.5;
   const juste = surA ? q : r;
@@ -550,7 +550,7 @@ function genVfPcLire(): Q {
     canvas,
   );
 }
-function genVfPcInter(): Q {
+export function genVfPcInter(): Q {
   const { a, q, r, canvas } = arbreAB();
   const juste = r6(a * q);
   const vrai = Math.random() < 0.5;
@@ -562,7 +562,7 @@ function genVfPcInter(): Q {
     canvas,
   );
 }
-function genVfPcTotales(): Q {
+export function genVfPcTotales(): Q {
   const { a, q, r, canvas } = arbreAB();
   const juste = r6(a * q + (1 - a) * r);
   const vrai = Math.random() < 0.5;
