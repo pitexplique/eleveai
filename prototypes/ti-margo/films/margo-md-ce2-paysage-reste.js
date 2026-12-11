@@ -158,30 +158,32 @@ FILMS['reste']=function(outils){
       return; }
     formuleMd23PE(c,T,256,70,['6','×','6','=','36'],[tSixR,tFoisR,tSixR2,t36R,t36R],76,FB);
     formuleMd23PE(c,T,256,170,['38','−','36','=','2'],[tResteR,tResteR,tResteR,tResteR,tDeuxR],76,FB);
-    for(let k=0;k<6;k++){ const t=r1+.3+k*.15; if(T>=t) boiteOeufsMd23PE(c,95+(k%3)*162,300+Math.floor(k/3)*118,140,6,{z:zoom(T,t,.4)}); }
-    if(T>=tResteR){ oeufMd23PE(c,95,525,24,{z:zoom(T,tResteR,.4)}); oeufMd23PE(c,160,525,24,{z:zoom(T,tResteR+.1,.4)}); }
-    if(T>=tDeuxR) etiquetteME(c,'reste 2',340,525,52,{z:zoom(T,tDeuxR,.45),coul:VERT,lueur:1});
-    if(T>=tHuitR){ ecrire(c,'reste 8',256,640,60*Math.min(1.06,zoom(T,tHuitR,.4)),CRAIE.faux); barreMd23PE(c,256,640,240,entreE(T,tRemplirR,tRemplirR+.5)); }
+    for(let k=0;k<6;k++){ const t=r1+.3+k*.15; if(T>=t) boiteOeufsMd23PE(c,87+(k%3)*169,290+Math.floor(k/3)*115,160,6,{z:zoom(T,t,.4)}); }
+    if(T>=tResteR){ oeufMd23PE(c,90,535,30,{z:zoom(T,tResteR,.4)}); oeufMd23PE(c,165,535,30,{z:zoom(T,tResteR+.1,.4)}); }
+    if(T>=tDeuxR) etiquetteME(c,'reste 2',335,535,52,{z:zoom(T,tDeuxR,.45),coul:VERT,lueur:1});
+    if(T>=tHuitR){ ecrire(c,'reste 8',256,622,58*Math.min(1.06,zoom(T,tHuitR,.4)),CRAIE.faux); barreMd23PE(c,256,622,235,entreE(T,tRemplirR,tRemplirR+.5)); }
   }
   /* Q2 : 19 œufs, 4 voisins, 4 chacun, reste 3 ; réponse : 4 × 4 = 16, 19 − 16 = 3 ; il en faudrait 4 */
   const XV=[75,195,315,435], COULV=['#1c7ed6','#e64980','#f59f00','#7048e8'];
-  function question2(c,T){ const enR=T>=r2;
+  const F2=fin('05b-reponse')+.8;
+  function question2(c,T){ const enR=T>=r2; c.save(); c.translate(272*entreE(T,F2,F2+.7),0); question2b(c,T,enR); c.restore(); }
+  function question2b(c,T,enR){
     XV.forEach((x,i)=>{ const t=enR?0:tVoisinsQ+i*.1; if(T<t) return;
-      voisinMd23PE(c,x,400,150,COULV[i],{k:i,z:enR?1:zoom(T,t,.4),rouge:enR&&i===3&&T>=tRedonner+.6&&T<tPartageS?1:0});
-      if(T>=(enR?0:tChacunQ)) for(let j=0;j<4;j++) oeufMd23PE(c,x+((j%2)-.5)*40,445+Math.floor(j/2)*44,15); });
+      voisinMd23PE(c,x,400,190,COULV[i],{k:i,z:enR?1:zoom(T,t,.4),rouge:enR&&i===3&&T>=tRedonner+.6&&T<tPartageS?1:0});
+      if(T>=(enR?0:tChacunQ)) for(let j=0;j<4;j++) oeufMd23PE(c,x+((j%2)-.5)*56,438+Math.floor(j/2)*54,21); });
     /* les 3 œufs à côté : à la réponse, ils vont devant les 3 premiers voisins */
     const u=enR?entreE(T,tRedonner,tRedonner+.6):0;
-    if(T>=(enR?0:tResteQ)) for(let j=0;j<3;j++){ const x0=110+j*56, y0=570, x1=XV[j], y1=535; oeufMd23PE(c,x0+(x1-x0)*u,y0+(y1-y0)*u,22); }
+    if(T>=(enR?0:tResteQ)) for(let j=0;j<3;j++){ const x0=100+j*62, y0=575, x1=XV[j], y1=562; oeufMd23PE(c,x0+(x1-x0)*u,y0+(y1-y0)*u,24); }
     if(!enR){
-      if(T>=t19Q) etiquetteME(c,'19 œufs',256,70,58,{z:zoom(T,t19Q,.45),coul:ROSE});
-      if(T>=tVoisinsQ) etiquetteME(c,'4 voisins',256,170,50,{z:zoom(T,tVoisinsQ,.45),coul:BLEU});
-      if(T>=tTroisQ) etiquetteME(c,'reste 3',405,570,50,{z:zoom(T,tTroisQ,.45),coul:ORANGE});
-      if(T>=tFiniQ) etiquetteME(c,`partage fini${NBSP}?`,256,662,50,{z:zoom(T,tFiniQ,.45),coul:ROSE,lueur:1});
+      if(T>=t19Q) etiquetteME(c,'19 œufs',256,58,56,{z:zoom(T,t19Q,.45),coul:ROSE});
+      if(T>=tVoisinsQ) etiquetteME(c,'4 voisins',256,145,50,{z:zoom(T,tVoisinsQ,.45),coul:BLEU});
+      if(T>=tTroisQ) etiquetteME(c,'reste 3',395,575,50,{z:zoom(T,tTroisQ,.45),coul:ORANGE});
+      if(T>=tFiniQ) etiquetteME(c,`partage fini${NBSP}?`,256,655,48,{z:zoom(T,tFiniQ,.45),coul:ROSE,lueur:1});
       return; }
-    formuleMd23PE(c,T,256,70,['4','×','4','=','16'],[tQuatreS,tFoisS,tQuatreS2,tSeize,tSeize],76,FB);
-    formuleMd23PE(c,T,256,170,['19','−','16','=','3'],[tResteS,tResteS,tResteS,tResteS,tTroisS],76,FB);
-    if(T>=tFaudrait&&T<tPartageS) etiquetteME(c,'il en faudrait 4',256,640,50,{z:zoom(T,tFaudrait,.45),coul:'#c92a2a'});
-    if(T>=tPartageS) etiquetteME(c,'partage fini',256,640,54,{z:zoom(T,tPartageS,.45),coul:VERT,lueur:1});
+    formuleMd23PE(c,T,256,55,['4','×','4','=','16'],[tQuatreS,tFoisS,tQuatreS2,tSeize,tSeize],70,FB);
+    formuleMd23PE(c,T,256,140,['19','−','16','=','3'],[tResteS,tResteS,tResteS,tResteS,tTroisS],70,FB);
+    if(T>=tFaudrait&&T<tPartageS) etiquetteME(c,'il en faudrait 4',256,650,50,{z:zoom(T,tFaudrait,.45),coul:'#c92a2a'});
+    if(T>=tPartageS) etiquetteME(c,'partage fini',256,650,54,{z:zoom(T,tPartageS,.45),coul:VERT,lueur:1});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
