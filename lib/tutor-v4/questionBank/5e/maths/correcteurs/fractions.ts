@@ -538,7 +538,46 @@ function cCalculDefi(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres et la phrase,
+// on décide nous-mêmes ; une barre seule n'écrit pas sa fraction.
+function corrVfFraction5e(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "fraction") return ["il faut un dessin de fraction"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const fs = fractionsDuTexte(t);
+  const v = ([n, d]: Fr) => n / d;
+  let vrai: boolean | null = null;
+  if (c.fraction) {
+    if (c.display?.showFraction !== false || c.display?.showLabel !== false) p.push("le dessin écrit la fraction : la réponse est donnée");
+    if (fs.length === 1 && /colori/.test(t)) vrai = memeValeur(fs[0], [c.fraction.numerator, c.fraction.denominator]);
+  } else if (c.model === "compare") {
+    const barres: Fr[] = (c.fractions ?? []).map((x: any) => [x.numerator, x.denominator]);
+    if (barres.length !== 2) return [...p, "deux barres attendues"];
+    if (/\+|ensemble/.test(t)) {
+      const r = fs[fs.length - 1];
+      if (/\+/.test(t) && (fs.length !== 3 || ecrire(fs[0]) !== ecrire(barres[0]) || ecrire(fs[1]) !== ecrire(barres[1]))) p.push("les barres ne montrent pas les termes");
+      vrai = egal(v(r), v(barres[0]) + v(barres[1])) && r[1] === barres[0][1];
+      if (barres[0][1] !== barres[1][1]) p.push("dénominateurs différents");
+    } else {
+      p.push(...figureConforme(q, fs));
+      if (fs.length !== 2) return [...p, "deux fractions attendues"];
+      if (/>|plus grand/.test(t)) vrai = v(fs[0]) > v(fs[1]) + 1e-9;
+      else if (/=|égales/.test(t)) vrai = memeValeur(fs[0], fs[1]);
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegles({
+  fraction_egale_tpl_vf_dessin: corrVfFraction5e,
+  fraction_comparer_tpl_vf_dessin: corrVfFraction5e,
+  fraction_simplifier_tpl_vf_dessin: corrVfFraction5e,
+  fraction_additionner_tpl_vf_dessin: corrVfFraction5e,
   fraction_defi_tpl_1: cCalculDefi,
   fraction_calcul_defi_tpl_s4: cCalculDefi,
   fraction_quantite_tpl_1: cQuantite,

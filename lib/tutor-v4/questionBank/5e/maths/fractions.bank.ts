@@ -1519,7 +1519,96 @@ function genSimplifierMix(star: 1 | 2 | 3): Genere {
   return genSimplifier(star, r < 0.65 ? "court" : "qcm");
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Une phrase courte, la réponse se lit sur les barres.
+// Correcteur : correcteurs/fractions.ts (corrVfFraction5e).
+// =====================================================================
+function vfFr(text: string, vrai: boolean, explication: string, canvas: FractionCanvasData): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+const deuxBarres = (a: Fr, b: Fr) => fractionCanvas({ model: "compare", fractions: [{ numerator: a[0], denominator: a[1], label: tape(a) }, { numerator: b[0], denominator: b[1], label: tape(b) }] });
+/** ★1 : deux barres, fractions égales ? Piège : un numérateur à une part près. */
+function genVfFrEgale(): TutorGeneratedQuestionV4 {
+  const [a, b] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [1, 5]] as Fr[]);
+  const k = pick([2, 3]);
+  const vrai = Math.random() < 0.5;
+  const c = vrai ? a * k : a * k + (a * k + 1 < b * k ? pick([1, -1]) : -1);
+  const g: Fr = [a, b], d: Fr = [c, b * k];
+  return vfFr(
+    pick([`Vrai ou faux : $${tf(g)} = ${tf(d)}$.`, `Vrai ou faux : $${tf(g)}$ et $${tf(d)}$ sont égales.`]),
+    vrai,
+    ex("deux fractions égales colorient la même longueur de barre.", "on compare les longueurs coloriées.", `${tape(g)} = ${a * k}/${b * k} (on multiplie en haut et en bas par ${k}).`, vrai ? "vrai." : `${c}/${b * k} n’est pas égal à ${tape(g)} : faux.`),
+    deuxBarres(g, d),
+  );
+}
+/** ★2 : deux barres, dénominateurs multiples. Piège : « 3/8 > 1/2 car 3 > 1 et 8 > 2 ». */
+function genVfFrComparer(): TutorGeneratedQuestionV4 {
+  const d = pick([2, 3, 4, 5]);
+  const k = pick([2, 3]);
+  const a = rnd(1, d - 1);
+  let c = rnd(1, d * k - 1);
+  while (c === a * k) c = rnd(1, d * k - 1);
+  const x: Fr = [a, d], y: Fr = [c, d * k];
+  const plusX = a * k > c;
+  const vrai = Math.random() < 0.5;
+  const [g, dr] = vrai === plusX ? [x, y] : [y, x];
+  return vfFr(
+    pick([`Vrai ou faux : $${tf(g)} > ${tf(dr)}$.`, `Vrai ou faux : $${tf(g)}$ est plus grand que $${tf(dr)}$.`]),
+    vrai,
+    ex("la plus grande fraction colorie la plus longue partie de la barre.", "on met au même dénominateur.", `${tape(x)} = ${a * k}/${d * k} ; on compare ${a * k}/${d * k} et ${c}/${d * k}.`, vrai ? "vrai." : "faux."),
+    deuxBarres(g, dr),
+  );
+}
+/** ★2 : une barre coloriée (sans fraction écrite) : vaut-elle aussi 1/2 ? Pièges : une part de plus ou de moins. */
+function genVfFrSimplifier(): TutorGeneratedQuestionV4 {
+  const [a, b] = pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5]] as Fr[]);
+  const k = pick([2, 3]);
+  const vrai = Math.random() < 0.5;
+  const pieges = ([[a + 1, b], [a, b + 1], [a - 1, b], [a * k, b]] as Fr[]).filter((f) => f[0] >= 1 && f[0] < f[1] && !memeValeur(f, [a, b]));
+  const dit: Fr = vrai ? [a, b] : pick(pieges);
+  return vfFr(
+    pick([`Vrai ou faux : la partie coloriée vaut $${tf(dit)}$.`, `Vrai ou faux : on a colorié $${tf(dit)}$ de la barre.`]),
+    vrai,
+    ex("une fraction simplifiée colorie la même longueur.", "on compte les parts coloriées et toutes les parts, puis on simplifie.", `${a * k}/${b * k} = ${a}/${b} (on divise en haut et en bas par ${k}).`, vrai ? "vrai." : `${tape(dit)} n’est pas égal à ${a}/${b} : faux.`),
+    fractionCanvas({ model: "bar", fraction: { numerator: a * k, denominator: b * k }, display: { showFraction: false, showLabel: false } }),
+  );
+}
+/** ★1 : deux barres de même dénominateur : 2/7 + 3/7 = 5/7 ? Piège : on ajoute aussi les dénominateurs. */
+function genVfFrAdditionner(): TutorGeneratedQuestionV4 {
+  const d = rnd(4, 9);
+  const a = rnd(1, d - 2);
+  const b = rnd(1, d - 1 - a);
+  const vrai = Math.random() < 0.5;
+  const piege: Fr = Math.random() < 0.7 ? [a + b, 2 * d] : [a + b + pick([1, -1]), d];
+  const r: Fr = vrai ? [a + b, d] : piege;
+  return vfFr(
+    pick([`Vrai ou faux : $${tf([a, d])} + ${tf([b, d])} = ${tf(r)}$.`, `Vrai ou faux : les deux barres font $${tf(r)}$ ensemble.`]),
+    vrai,
+    ex("avec le même dénominateur, on ajoute les parts coloriées ; la taille des parts ne change pas.", "on garde le dénominateur.", `${a}/${d} + ${b}/${d} = ${a + b}/${d}.`, vrai ? "vrai." : "faux."),
+    deuxBarres([a, d], [b, d]),
+  );
+}
+function gabVfFr(id: string, notionId: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fractionsBank: TutorBankItemV4[] = [
+  gabVfFr("fraction_egale_tpl_vf_dessin", "fraction_nombre", "fraction_egale", 1, "Regarde si les deux barres sont coloriées sur la même longueur.", genVfFrEgale),
+  gabVfFr("fraction_comparer_tpl_vf_dessin", "fraction_nombre", "fraction_comparer", 2, "La plus grande fraction colorie la plus longue partie.", genVfFrComparer),
+  gabVfFr("fraction_simplifier_tpl_vf_dessin", "fraction_nombre", "fraction_simplifier", 2, "Compte les parts coloriées et toutes les parts, puis simplifie.", genVfFrSimplifier),
+  gabVfFr("fraction_additionner_tpl_vf_dessin", "fraction_calcul", "fraction_additionner", 1, "Même dénominateur : on ajoute seulement les parts coloriées.", genVfFrAdditionner),
   // =========================
   // FRACTION_EGALES
   // =========================
