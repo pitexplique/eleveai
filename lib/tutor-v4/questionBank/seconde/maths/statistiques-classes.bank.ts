@@ -5,7 +5,8 @@
 
 import type { StatGraphCanvasData, TableauDonneesCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, nL, qcm, un } from "../../lycee-commun";
-import { CTX_STATS, classeL, gabaritsHistogramme, inf, unCar, type CtxStat } from "../../lycee-stats-commun";
+import { CTX_STATS, classeL, gabaritsHistogramme, histo, inf, serieClasses, unCar, type CtxStat } from "../../lycee-stats-commun";
+import * as V from "./vf-dessin";
 
 const tpl = fabrique("seconde", "statistiques_descriptives", "2de_");
 
@@ -75,7 +76,72 @@ const explM = (s: Med) =>
     `la médiane estimée est $${nL(s.med)}$ ${s.c.u}.`,
   );
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+ * sur l'histogramme, le polygone ou le tableau. Aides : ./vf-dessin.ts ;
+ * correcteur : correcteurs/vf-statistiques-classes.ts.
+ * ===================================================================== */
+const gabVfSc = V.gabaritVf("seconde", "statistiques_descriptives");
+/** ★1 : la classe [a ; b[ a l'effectif n ? Pièges : une graduation de trop, la barre voisine. */
+function genVfScHisto() {
+  const s = serieClasses();
+  const i = entre(0, s.eff.length - 1);
+  const juste = s.eff[i];
+  const faux = [juste + s.pas, juste - s.pas, s.eff[i - 1], s.eff[i + 1]].filter((n): n is number => n !== undefined && n > 0 && n !== juste);
+  const vrai = V.pile();
+  const n = vrai ? juste : un(faux);
+  return V.vf(`Vrai ou faux : la classe ${classeL(s.bornes[i], s.bornes[i + 1])} a pour effectif $${n}$.`, vrai, `La barre de la classe ${classeL(s.bornes[i], s.bornes[i + 1])} monte jusqu'à $${juste}$ sur l'axe : son effectif est $${juste}$.`, histo(s));
+}
+/** ★1 : la classe [a ; b[ est-elle la plus nombreuse ? On cherche la barre la plus haute. */
+function genVfScMax() {
+  const s = serieClasses();
+  const iMax = s.eff.indexOf(Math.max(...s.eff));
+  const vrai = V.pile();
+  const i = vrai ? iMax : un(s.eff.map((_, k) => k).filter((k) => k !== iMax));
+  return V.vf(`Vrai ou faux : la classe ${classeL(s.bornes[i], s.bornes[i + 1])} a le plus grand effectif.`, vrai, `La barre la plus haute est celle de la classe ${classeL(s.bornes[iMax], s.bornes[iMax + 1])}.`, histo(s));
+}
+/** ★1 : F % des valeurs sont inférieures à x ? Pièges : le sommet voisin, le complément à 100. */
+function genVfScPoly() {
+  const p = polygone([]);
+  const i = entre(1, p.F.length - 2);
+  const juste = p.F[i];
+  const faux = [p.F[i - 1], p.F[i + 1], 100 - juste].filter((f) => f !== juste && f > 0 && f < 100);
+  const vrai = V.pile() || !faux.length;
+  const f = vrai ? juste : un(faux);
+  return V.vf(`Vrai ou faux : $${f}$ % des valeurs sont inférieures à $${p.b[i]}$.`, vrai, `Le point du polygone d'abscisse $${p.b[i]}$ a pour ordonnée $${juste}$ % : $${juste}$ % des valeurs sont inférieures à $${p.b[i]}$.`, figPoly(p));
+}
+/** ★2 : la médiane estimée vaut x ? On lit l'abscisse du point d'ordonnée 50 %. Pièges : les sommets voisins. */
+function genVfScPolyMed() {
+  const p = polygone([50]);
+  const i = p.F.indexOf(50);
+  const vrai = V.pile();
+  const x = vrai ? p.b[i] : un([p.b[i - 1], p.b[i + 1]]);
+  return V.vf(`Vrai ou faux : la médiane estimée vaut $${x}$.`, vrai, `La médiane se lit à $50$ % : le point d'ordonnée $50$ % a pour abscisse $${p.b[i]}$.`, figPoly(p));
+}
+/** ★2 : la classe médiane est [a ; b[ ? Pièges : la classe la plus nombreuse, les classes voisines. */
+function genVfScClasseMed() {
+  const s = serieMediane();
+  const iMax = s.e.indexOf(Math.max(...s.e));
+  const faux = [iMax, s.k - 1, s.k + 1].filter((k) => k !== s.k && k >= 0 && k < s.e.length);
+  const vrai = V.pile();
+  const k = vrai ? s.k : un(faux);
+  return V.vf(
+    `Vrai ou faux : la classe médiane est ${classeL(s.b[k], s.b[k + 1])}.`,
+    vrai,
+    `La moitié de l'effectif total est $${s.N / 2}$. Avant la classe ${classeL(s.b[s.k], s.b[s.k + 1])} on compte $${s.avant}$ valeurs, avec elle $${s.avant + s.e[s.k]}$ : c'est elle qui contient la valeur du milieu.`,
+    tableM(s),
+  );
+}
+
 export const statistiquesClassesBank: TutorBankItemV4[] = [
+  gabVfSc("2de_stat_classes_tpl_vf_histo", "stat_histogramme", 1, "Lis la hauteur de la barre sur l'axe gradué.", genVfScHisto),
+  gabVfSc("2de_stat_classes_tpl_vf_max", "stat_histogramme", 1, "La classe la plus nombreuse a la barre la plus haute.", genVfScMax),
+  gabVfSc("2de_stat_classes_tpl_vf_poly", "stat_polygone_cumule", 1, "Lis l'ordonnée du point du polygone au-dessus de x.", genVfScPoly),
+  gabVfSc("2de_stat_classes_tpl_vf_polymed", "stat_polygone_cumule", 2, "La médiane est l'abscisse du point d'ordonnée 50 %.", genVfScPolyMed),
+  gabVfSc("2de_stat_classes_tpl_vf_classemed", "stat_mediane_estimee", 2, "Cumule les effectifs jusqu'à dépasser la moitié de l'effectif total.", genVfScClasseMed),
   ...gabaritsHistogramme(tpl, "stat_histogramme"),
 
   /* ===== stat_polygone_cumule ===== */
