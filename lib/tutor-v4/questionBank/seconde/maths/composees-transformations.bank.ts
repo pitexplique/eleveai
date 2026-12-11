@@ -6,6 +6,8 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl as explBrut, fabrique, fr, melange, qcm, un } from "../../lycee-commun";
+import { gabaritVf, ligneBrisee, pile, repere as repereVf, vf } from "./vf-dessin";
+import { fleche } from "./vecteurs-plan.bank";
 
 const tpl = fabrique("seconde", "composees_transformations", "2de_");
 const S = "composee_symetries";
@@ -129,7 +131,126 @@ const SIMILAIRES = [
 
 /* ───────────────── symétries ───────────────── */
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ───────────────── */
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou
+// faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même système
+// de la terminale jusqu'au CP ». Centres, axes et points sur un repère quadrillé :
+// on construit les images case par case et on LIT où arrive le point.
+// Aides : ./vf-dessin.ts, fleche() de ./vecteurs-plan.bank ; correcteur :
+// correcteurs/vf-composees-transformations.ts.
+const gabVfComp = gabaritVf("seconde", "composees_transformations");
+type PcVf = { x: number; y: number };
+const dansC = (p: PcVf) => Math.abs(p.x) <= 5 && Math.abs(p.y) <= 5;
+const distincts = (l: PcVf[]) => l.every((a, i) => l.every((b, j) => i >= j || a.x !== b.x || a.y !== b.y));
+const ptC = (p: PcVf, label: string, couleur = "#dc2626") => ({ x: p.x, y: p.y, label, couleur });
+const carreC = (courbes: Parameters<typeof repereVf>[4], points: Parameters<typeof repereVf>[5], titre: string) =>
+  ({ ...repereVf(-6, 6, -6, 6, courbes, points), size: { width: 300, height: 300 }, titre }) as CanvasFigure;
+const TITRE_IJ = "s_I puis s_J : symétries de centres I puis J";
+/** Deux centres proches et un point M ; N0 = M + 2 IJ. */
+function centresVf() {
+  for (;;) {
+    const I = { x: entre(-3, 3), y: entre(-3, 3) };
+    const J = { x: I.x + entre(-2, 2), y: I.y + entre(-2, 2) };
+    const M = { x: entre(-5, 5), y: entre(-5, 5) };
+    const N0 = { x: M.x + 2 * (J.x - I.x), y: M.y + 2 * (J.y - I.y) };
+    if (!distincts([I, J, M, N0]) || !dansC(J) || !dansC(N0)) continue;
+    return { I, J, M, N0 };
+  }
+}
+/** ★1 : s_J ∘ s_I envoie-t-elle M sur N ? Pièges : le vecteur IJ (pas 2 IJ), l'ordre inversé, le seul symétrique par J. */
+function genVfCompCentres() {
+  for (;;) {
+    const { I, J, M, N0 } = centresVf();
+    const faux = [
+      { x: M.x + J.x - I.x, y: M.y + J.y - I.y },
+      { x: M.x - 2 * (J.x - I.x), y: M.y - 2 * (J.y - I.y) },
+      { x: 2 * J.x - M.x, y: 2 * J.y - M.y },
+    ].filter((P) => dansC(P) && distincts([I, J, M, P]) && (P.x !== N0.x || P.y !== N0.y));
+    if (!faux.length) continue;
+    const vrai = pile();
+    const N = vrai ? N0 : un(faux);
+    const M1 = { x: 2 * I.x - M.x, y: 2 * I.y - M.y };
+    return vf(
+      `Vrai ou faux : $s_J \\circ s_I$ envoie $M$ sur $N$.`,
+      vrai,
+      `D'abord le symétrique de $M$ par rapport à $I$ : $(${M1.x}\\,;${M1.y})$ ; puis son symétrique par rapport à $J$ : $(${N0.x}\\,;${N0.y})$. C'est la translation de vecteur $2\\overrightarrow{IJ}$.`,
+      carreC([], [ptC(I, "I", "#2563eb"), ptC(J, "J", "#2563eb"), ptC(M, "M"), ptC(N, "N", "#059669")], TITRE_IJ),
+    );
+  }
+}
+/** ★2 : s_J ∘ s_I est-elle la translation de vecteur u ? Pièges : u = IJ, u = 2 JI. */
+function genVfCompTranslation() {
+  for (;;) {
+    const I = { x: entre(-4, 1), y: entre(-4, 1) };
+    const v = { x: entre(-2, 2), y: entre(-2, 2) };
+    if (!v.x && !v.y) continue;
+    const J = { x: I.x + v.x, y: I.y + v.y };
+    const vrai = pile();
+    const u = vrai ? { x: 2 * v.x, y: 2 * v.y } : un([v, { x: -2 * v.x, y: -2 * v.y }]);
+    const D = { x: entre(-5, 5), y: entre(-5, 5) };
+    const F = { x: D.x + u.x, y: D.y + u.y };
+    if (!dansC(J) || !dansC(F) || !distincts([I, J, D, F])) continue;
+    return vf(
+      `Vrai ou faux : $s_J \\circ s_I$ est la translation de vecteur $\\vec{u}$.`,
+      vrai,
+      `La composée de deux symétries centrales est la translation de vecteur $2\\overrightarrow{IJ}$ : ici $(${2 * v.x}\\,;${2 * v.y})$. On lit $\\vec{u}\\,(${u.x}\\,;${u.y})$.`,
+      carreC([fleche("u", D, F, "#059669")], [ptC(I, "I", "#2563eb"), ptC(J, "J", "#2563eb")], `${TITRE_IJ} ; u en vert`),
+    );
+  }
+}
+const TITRE_AXES = "s_d puis s_d' : d en bleu, d' en orange";
+/** ★2 : deux axes parallèles (verticaux) : s_d' ∘ s_d envoie-t-elle M sur N ? Pièges : l'écart simple, le mauvais sens. */
+function genVfCompAxes() {
+  for (;;) {
+    const a = entre(-3, 2), b = a + un([-2, -1, 1, 2]);
+    const M = { x: entre(-5, 5), y: entre(-4, 4) };
+    const N0 = { x: M.x + 2 * (b - a), y: M.y };
+    const faux = [{ x: M.x + (b - a), y: M.y }, { x: M.x - 2 * (b - a), y: M.y }].filter(dansC);
+    if (!dansC(N0) || !faux.length || M.x === a || M.x === b) continue;
+    const vrai = pile();
+    const N = vrai ? N0 : un(faux);
+    if (N.x === a || N.x === b) continue;
+    return vf(
+      `Vrai ou faux : $s_{d'} \\circ s_d$ envoie $M$ sur $N$.`,
+      vrai,
+      `Deux symétries d'axes parallèles donnent une translation perpendiculaire aux axes, du double de l'écart : de $d$ vers $d'$, $2 \\times (${b} - ${a}) = ${2 * (b - a)}$ cases. $M$ arrive en $(${N0.x}\\,;${N0.y})$.`.replace(/- -/g, "+ "),
+      carreC(
+        [ligneBrisee("d", [{ x: a, y: -6 }, { x: a, y: 6 }], "#2563eb"), ligneBrisee("d'", [{ x: b, y: -6 }, { x: b, y: 6 }], "#b45309")],
+        [ptC(M, "M"), ptC(N, "N", "#059669")],
+        TITRE_AXES,
+      ),
+    );
+  }
+}
+/** ★2 : deux homothéties de même centre O : h₂ ∘ h₁ envoie-t-elle M sur N ? Pièges : ajouter les rapports, oublier un signe. */
+function genVfCompHomotheties() {
+  for (;;) {
+    const k1 = un([2, -2, -1, 3]), k2 = un([2, -2, -1, 3]);
+    const k = k1 * k2;
+    if (Math.abs(k) > 6 || k === 1) continue;
+    const O = { x: entre(-1, 1), y: entre(-1, 1) };
+    const v = { x: entre(-1, 1), y: entre(-1, 1) };
+    if (!v.x && !v.y) continue;
+    const M = { x: O.x + v.x, y: O.y + v.y };
+    const N0 = { x: O.x + k * v.x, y: O.y + k * v.y };
+    const faux = [k1 + k2, -k, k1].filter((c) => c !== k && c !== 1 && c !== 0).map((c) => ({ x: O.x + c * v.x, y: O.y + c * v.y })).filter(dansC);
+    if (!dansC(N0) || !faux.length) continue;
+    const vrai = pile();
+    const N = vrai ? N0 : un(faux);
+    return vf(
+      `Vrai ou faux : $h_2 \\circ h_1$ envoie $M$ sur $N$.`,
+      vrai,
+      `Deux homothéties de même centre $O$ se composent en multipliant les rapports : $${k1} \\times ${k2 < 0 ? `(${k2})` : k2} = ${k}$. Donc l'image $M''$ vérifie $\\overrightarrow{OM''} = ${k}\\,\\overrightarrow{OM}$ : c'est $(${N0.x}\\,;${N0.y})$.`,
+      carreC([], [ptC(O, "O", "#2563eb"), ptC(M, "M"), ptC(N, "N", "#059669")], `h₁ : centre O, rapport ${k1} ; h₂ : centre O, rapport ${k2}`.replace(/-/g, "−")),
+    );
+  }
+}
+
 export const composeesTransformationsBank: TutorBankItemV4[] = [
+  gabVfComp("2de_composee_symetries_tpl_vf_centres", S, 1, "Construis d'abord le symétrique de M par rapport à I, puis celui-ci par rapport à J.", genVfCompCentres),
+  gabVfComp("2de_composee_symetries_tpl_vf_translation", S, 2, "Deux symétries centrales, I puis J : la translation de vecteur 2 IJ.", genVfCompTranslation),
+  gabVfComp("2de_composee_symetries_tpl_vf_axes", S, 2, "Axes parallèles : une translation, perpendiculaire aux axes, du double de l'écart, de d vers d'.", genVfCompAxes),
+  gabVfComp("2de_composee_homotheties_tpl_vf_homotheties", H, 2, "Même centre : on multiplie les rapports.", genVfCompHomotheties),
   tpl(S, 1, 1, "Fais le trajet d'un point : où arrive-t-il après les deux symétries ?", () => {
     const c = un(CAS);
     const q = un(["Quelle transformation obtient-on ?", "Quelle est la transformation composée ?", "Par quelle unique transformation peut-on remplacer ces deux-là ?", "Quel est le résultat de ces deux transformations ?", "Quelle transformation unique fait le même effet ?", "Comment s'appelle la transformation obtenue ?"]);
