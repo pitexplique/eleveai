@@ -9,6 +9,7 @@ import { CORRECTEURS as calcul } from "./calcul-trous";
 import { CORRECTEURS as geometrie } from "./geometrie-trous";
 import { CORRECTEURS as trierClasser } from "./trier-classer";
 import { CORRECTEURS as vfFractions } from "./vf-fractions";
+import { CORRECTEURS as vfSolides } from "./vf-solides";
 import { CORRECTEURS as vfFiguresPlanes } from "./vf-figures-planes";
 import { CORRECTEURS as vfSymetrie } from "./vf-symetrie";
 import { CORRECTEURS as vfProbabilites } from "./vf-probabilites";
@@ -44,6 +45,7 @@ export const CORRECTEURS_CM1: CorrecteursMaths = {
   ...geometrie,
   ...trierClasser,
   ...vfFractions,
+  ...vfSolides,
   ...vfFiguresPlanes,
   ...vfSymetrie,
   ...vfProbabilites,
