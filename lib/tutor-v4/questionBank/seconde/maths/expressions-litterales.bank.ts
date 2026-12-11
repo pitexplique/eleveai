@@ -11,6 +11,8 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import * as V from "./vf-dessin";
+import { FOND_AIRE, grilleAires, polyL } from "./identites-remarquables.bank";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -42,7 +44,65 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
   );
 }
 
+/* =====================================================================
+ * ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+ * Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+ * ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+ * système de la terminale jusqu'au CP ». Un rectangle dont les côtés sont des
+ * expressions ; périmètre, aire, valeur pour un x donné se LISENT sur le dessin.
+ * Aides : ./vf-dessin.ts, grilleAires et polyL de ./identites-remarquables.bank.ts ;
+ * correcteur : correcteurs/vf-expressions-litterales.ts.
+ * ===================================================================== */
+const gabVfEl = V.gabaritVf("seconde", "expressions_litterales_2de");
+/** Un rectangle de côtés x + k et (x ou m). */
+function rectExpr(hauteurX: boolean) {
+  const k = V.ent(1, 7);
+  const m = V.ent(2, 6);
+  const cv = grilleAires([{ l: `x + ${k}`, w: 6 }], [{ l: hauteurX ? "x" : String(m), h: hauteurX ? 4 : V.r6(1.5 + 0.4 * m) }], [[FOND_AIRE.bleue]], "Un rectangle");
+  return { k, m, cv };
+}
+/** ★1 : le périmètre ? Pièges : le demi-périmètre, un côté compté une seule fois. */
+function genVfElPerimetre() {
+  const hx = V.pile();
+  const { k, m, cv } = rectExpr(hx);
+  const juste = hx ? polyL(0, 4, 2 * k) : polyL(0, 2, 2 * k + 2 * m);
+  const faux = (hx ? [polyL(0, 2, k), polyL(0, 4, k), polyL(0, 2, 2 * k), polyL(1, k, 0)] : [polyL(0, 1, k + m), polyL(0, 2, k + m), polyL(0, 2, 2 * k + m), polyL(0, m, m * k)]).filter((e) => e !== juste);
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  const h = hx ? "x" : String(m);
+  return V.vf(`Vrai ou faux : le périmètre vaut $${e}$.`, vrai, `Le périmètre fait le tour : $2 \\times (x + ${k}) + 2 \\times ${h} = ${juste}$.`, cv);
+}
+/** ★1 : l'aire m(x + k) ? Pièges : ne multiplier qu'un terme, additionner les côtés. */
+function genVfElAire() {
+  const { k, m, cv } = rectExpr(false);
+  const juste = V.pile() ? polyL(0, m, m * k) : `${m}(x + ${k})`;
+  const faux = [polyL(0, m, k), polyL(0, 1, m * k), polyL(0, 1, k + m), polyL(0, 2, 2 * k + 2 * m)];
+  const vrai = V.pile();
+  const e = vrai ? juste : V.un(faux);
+  return V.vf(`Vrai ou faux : l'aire vaut $${e}$.`, vrai, `L'aire est longueur × largeur : $${m}(x + ${k}) = ${polyL(0, m, m * k)}$.`, cv);
+}
+/** ★2 : pour x = v, l'aire vaut A ? Pièges : le périmètre, oublier les parenthèses (v + k × h), additionner. */
+function genVfElValeur() {
+  const hx = V.pile();
+  const { k, m, cv } = rectExpr(hx);
+  const v = V.ent(2, 6);
+  const h = hx ? v : m;
+  const juste = (v + k) * h;
+  const faux = [2 * (v + k + h), v + k * h, v + k + h, v * h + k].filter((n) => n !== juste);
+  const vrai = V.pile();
+  const n = vrai ? juste : V.un(faux);
+  return V.vf(
+    `Vrai ou faux : pour $x = ${v}$, l'aire vaut $${n}$.`,
+    vrai,
+    `Pour $x = ${v}$ : les côtés mesurent $${v} + ${k} = ${v + k}$ et $${h}$, l'aire vaut $${v + k} \\times ${h} = ${juste}$.`,
+    cv,
+  );
+}
+
 export const expressionsLitteralesBank: TutorBankItemV4[] = [
+  gabVfEl("seconde_expr_tpl_vf_perimetre", "expr_modeliser", 1, "Le périmètre : deux longueurs + deux largeurs.", genVfElPerimetre),
+  gabVfEl("seconde_expr_tpl_vf_aire", "expr_modeliser", 1, "L'aire : longueur × largeur, avec des parenthèses.", genVfElAire),
+  gabVfEl("seconde_expr_tpl_vf_valeur", "expr_reduire_substituer", 2, "Remplace x par sa valeur dans chaque côté, puis multiplie.", genVfElValeur),
   /* ===================== EXPR_MODELISER ===================== */
 
   {
