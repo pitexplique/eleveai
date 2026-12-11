@@ -1,4 +1,5 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
 function randomInt(min: number, max: number) {
@@ -96,7 +97,103 @@ const NOMS_THALES: { A: string; B: string; C: string; M: string; N: string }[] =
   { A: "E", B: "X", C: "Y", M: "G", N: "H" },
 ];
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». La figure de Thalès est
+// dessinée (triangle ou papillon), SANS la formule ; la phrase tient en 5 à 9
+// mots, sans situation. Correcteur : correcteurs/thales.ts (corrVfThales).
+// ═══════════════════════════════════════════════════════════════════════════
+type NomsTh = (typeof NOMS_THALES)[number];
+const Lth = (n: NomsTh, s: string) => s.split("").map((c) => n[c as keyof NomsTh]).join("");
+function figVfTh(n: NomsTh, sideLabels: Record<string, string> = {}, marques = true, variant: "triangle" | "papillon" = "triangle") {
+  return thalesCanvas({ labels: n, sideLabels, variant, showFormula: false, showParallelMarks: marques, highlightParallel: marques });
+}
+function vfTh(text: string, vrai: boolean, explication: string, canvas: ReturnType<typeof thalesCanvas>): TutorGeneratedQuestionV4 {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as TutorGeneratedQuestionV4;
+}
+/** ★1 : quelle droite est parallèle à (MN) ? Les flèches le montrent. */
+function genVfThParallele(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_THALES);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? "BC" : randomChoice(["AB", "AC"]);
+  return vfTh(
+    `Vrai ou faux : (${Lth(n, "MN")}) est parallèle à (${Lth(n, dit)}).`,
+    vrai,
+    `Les petites flèches rouges marquent les droites parallèles : (${Lth(n, "MN")}) et (${Lth(n, "BC")}).` +
+      (vrai ? "" : ` (${Lth(n, dit)}) coupe (${Lth(n, "MN")}) en ${Lth(n, dit === "AB" ? "M" : "N")} : elles ne sont pas parallèles.`),
+    figVfTh(n),
+  );
+}
+/** ★1 : l'égalité de Thalès en lettres, triangle ou papillon. Pièges : rapport inversé, croisé, morceau MB. */
+function genVfThRapports(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_THALES);
+  const papillon = Math.random() < 0.5;
+  const RAPP: [string, string][] = papillon ? [["AB", "AC"], ["AM", "AN"], ["BM", "CN"]] : [["AM", "AB"], ["AN", "AC"], ["MN", "BC"]];
+  const r = (x: string, y: string) => `${Lth(n, x)} / ${Lth(n, y)}`;
+  const [[ni, di], [nj, dj]] = shuffle(RAPP).slice(0, 2);
+  const vrai = Math.random() < 0.5;
+  const morceaux: Record<string, string> = papillon ? { AB: "BC", AM: "MN", BM: "AB" } : { AM: "MB", AN: "NC", MN: "AB" };
+  const dit = vrai
+    ? `${r(ni, di)} = ${r(nj, dj)}`
+    : randomChoice([`${r(di, ni)} = ${r(nj, dj)}`, `${r(ni, dj)} = ${r(nj, di)}`, `${r(ni, morceaux[ni])} = ${r(nj, dj)}`]);
+  const chaine = RAPP.map(([a, b]) => r(a, b)).join(" = ");
+  return vfTh(
+    `Vrai ou faux : ${dit}.`,
+    vrai,
+    (papillon
+      ? `Dans le papillon, les deux triangles se correspondent par le sommet ${Lth(n, "A")} : `
+      : `Chaque rapport met un côté du petit triangle sur le côté qui lui correspond dans le grand : `) + `${chaine}.`,
+    figVfTh(n, {}, true, papillon ? "papillon" : "triangle"),
+  );
+}
+/** ★2 : une longueur : les côtés sont multipliés, pas augmentés. */
+function genVfThLongueur(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_THALES);
+  for (;;) {
+    const am = randomInt(2, 6), an = randomInt(2, 7), k = randomChoice([2, 3, 1.5]);
+    const ab = am * k, juste = an * k;
+    if (!Number.isInteger(ab) || am === an) continue;
+    const pieges = [an + ab - am, (an * am) / ab, an + ab, juste + an].filter((x) => x > 0 && Math.abs(x - juste) > 1e-9 && Number.isInteger(x * 10));
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? juste : randomChoice(pieges);
+    return vfTh(
+      `Vrai ou faux : ${Lth(n, "AC")} = ${formatNumber(dit)} cm.`,
+      vrai,
+      `${Lth(n, "AB")} = ${formatNumber(ab)} = ${formatNumber(k)} × ${am} : le grand triangle est ${formatNumber(k)} fois plus grand. ${Lth(n, "AC")} = ${formatNumber(k)} × ${an} = ${formatNumber(juste)} cm (on multiplie, on n'ajoute pas).`,
+      figVfTh(n, { AM: `${am} cm`, AB: `${formatNumber(ab)} cm`, AN: `${an} cm` }),
+    );
+  }
+}
+/** ★2 : la réciproque : des rapports égaux, pas des écarts égaux. */
+function genVfThReciproque(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_THALES);
+  for (;;) {
+    const am = randomInt(2, 6), an = randomInt(2, 6), k = randomChoice([2, 3]);
+    if (am === an) continue;
+    const ab = am * k;
+    const vrai = Math.random() < 0.5;
+    const ac = vrai ? an * k : randomChoice([an + ab - am, an * k + 1, an * k - 1]);
+    if (ac <= an || (!vrai && ac * am === an * ab)) continue;
+    const egal = ac * am === an * ab;
+    return vfTh(
+      `Vrai ou faux : (${Lth(n, "MN")}) et (${Lth(n, "BC")}) sont parallèles.`,
+      egal,
+      `${Lth(n, "AB")} ÷ ${Lth(n, "AM")} = ${ab} ÷ ${am} = ${k} ; ${Lth(n, "AC")} ÷ ${Lth(n, "AN")} = ${ac} ÷ ${an} = ${formatNumber(Math.round((ac / an) * 100) / 100)}${Number.isInteger((ac / an) * 100) ? "" : "…"}. ` +
+        (egal ? "Les rapports sont égaux et les points sont dans le même ordre : les droites sont parallèles." : "Les rapports ne sont pas égaux : les droites ne sont pas parallèles."),
+      figVfTh(n, { AM: `${am} cm`, AB: `${ab} cm`, AN: `${an} cm`, AC: `${ac} cm` }, false),
+    );
+  }
+}
+function gabVfTh(id: string, microId: string, difficulty: 1 | 2, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "thales_theoreme", microId, difficulty, theme: "neutral", hint, tags: ["thales_theoreme", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const thalesBank: TutorBankItemV4[] = [
+  gabVfTh("3e_thales_theoreme_configuration_tpl_vf_parallele", "thales_configuration", 1, "Les petites flèches marquent les parallèles.", genVfThParallele),
+  gabVfTh("3e_thales_theoreme_rapport_tpl_vf_lettres", "thales_rapport", 1, "Un côté d’un triangle sur le côté qui lui correspond dans l’autre.", genVfThRapports),
+  gabVfTh("3e_thales_theoreme_calculer_longueur_tpl_vf_fois", "thales_calculer_longueur", 2, "Le grand triangle est k fois plus grand : on multiplie.", genVfThLongueur),
+  gabVfTh("3e_thales_theoreme_reciproque_tpl_vf_rapports", "thales_reciproque", 2, "Compare les rapports, pas les différences.", genVfThReciproque),
 
   /* =========================
      THALES_CONFIGURATION
