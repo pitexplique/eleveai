@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE nombres-premiers.bank.ts (notion nombre_premier, 08/10/2026).
 // Ils relisent les nombres DANS LE TEXTE (et le tableau de divisions quand il y en
@@ -221,7 +222,38 @@ function corrigerReconstituer(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les jetons (n coloriés,
+// k par rangée) et la phrase, et on décide nous-mêmes.
+function corrVfPremier(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (!cv?.grid) return ["il faut un dessin de jetons"];
+  const p = choixVraiFaux(q);
+  if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+  const n = cv.grid.shaded, k = cv.grid.cols;
+  if (cv.grid.rows !== Math.ceil(n / k)) p.push("nombre de rangées faux");
+  const plein = n % k === 0 && k >= 2 && n / k >= 2;
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/rangement prouve que (\d+) n'est pas premier\./))) {
+    if (Number(m[1]) !== n) p.push(`la phrase parle de ${m[1]}, le dessin de ${n}`);
+    vrai = plein;
+  } else if ((m = t.match(/(\d+) est un nombre premier\./))) {
+    if (Number(m[1]) !== n) p.push(`la phrase parle de ${m[1]}, le dessin de ${n}`);
+    vrai = estPremier(n);
+    if (!vrai && !plein) p.push("le dessin doit montrer le rectangle qui prouve que le nombre n'est pas premier");
+    if (vrai && n % k === 0) p.push("un nombre premier rangé sans reste ?");
+  } else if ((m = t.match(/(\d+) = ([\d × ]+), en facteurs premiers\./))) {
+    if (Number(m[1]) !== n || !plein) p.push(`le rectangle (${n} jetons) ne correspond pas à ${m[1]}`);
+    vrai = decompositionJuste(lireProduit(m[2]), n);
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  "4e_premier_definition_tpl_vf_rectangle": corrVfPremier,
+  "4e_premier_determiner_tpl_vf_impair": corrVfPremier,
+  "4e_premier_decomposer_tpl_vf_produit": corrVfPremier,
   "4e_premier_definition_tpl_1_est_premier": corrigerEstPremier,
   "4e_premier_definition_tpl_2_liste_30": corrigerListe,
   "4e_premier_determiner_tpl_1_tester": corrigerTester,

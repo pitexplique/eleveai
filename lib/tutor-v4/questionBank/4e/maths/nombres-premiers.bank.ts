@@ -248,7 +248,69 @@ const AFFIRMATIONS: readonly { phrase: string; vrai: boolean; pourquoi: string }
   { phrase: "Un nombre qui a exactement trois diviseurs est premier.", vrai: false, pourquoi: "un nombre premier en a exactement deux ; 4 en a trois (1, 2, 4) et n'est pas premier." },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Les n jetons rangés
+// en un vrai rectangle (au moins 2 rangées pleines de 2 au moins) prouvent que
+// n n'est pas premier. Pièges : « impair donc premier » (21, 27, 49…), une
+// décomposition avec un facteur qui n'est pas premier (4 × 5).
+// Correcteur : correcteurs/nombres-premiers.ts (corrVfPremier).
+// =====================================================================
+function vfPrem(text: string, vrai: boolean, calcul: string, n: number, k: number) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation:
+      "Définition : un nombre premier a EXACTEMENT deux diviseurs, 1 et lui-même : ses jetons ne se rangent jamais en un rectangle d'au moins 2 rangées de 2.\n\n" +
+      `Calcul : ${calcul}\n\n` +
+      `Conclusion : c'est ${vrai ? "vrai" : "faux"}.`,
+    canvas: { kind: "fraction", model: "grid", grid: { rows: Math.ceil(n / k), cols: k, shaded: n }, display: { showFraction: false, showLabel: false } } as any,
+  };
+}
+const rangeesPrem = (n: number, k: number) =>
+  n % k === 0 ? `${n} jetons rangés par ${k} : ${n / k} rangées pleines, ${n} = ${k} × ${n / k}.` : `${n} jetons rangés par ${k} : ${Math.floor(n / k)} rangées pleines et il reste ${n % k} jeton${n % k > 1 ? "s" : ""}.`;
+/** ★1 : « ce rangement prouve que n n'est pas premier » : vrai si toutes les rangées sont pleines. */
+function genVfPremRectangle() {
+  const k = randomChoice([2, 3, 4, 5]);
+  const q = randomInt(2, 7);
+  const vrai = Math.random() < 0.5;
+  const n = k * q + (vrai ? 0 : randomInt(1, k - 1));
+  return vfPrem(`Vrai ou faux : ce rangement prouve que ${n} n'est pas premier.`, vrai, `${rangeesPrem(n, k)} ${vrai ? `${k} est un diviseur de ${n} autre que 1 et ${n}.` : `Ce rangement ne prouve rien : la dernière rangée n'est pas pleine.`}`, n, k);
+}
+/** ★1 : « n est premier » ? Faux : un impair qui n'est pas premier, rangé en rectangle. Vrai : un premier, sa dernière rangée incomplète. */
+function genVfPremEstPremier() {
+  const vrai = Math.random() < 0.5;
+  const n = vrai ? randomChoice(PREMIERS.filter((p) => p >= 11 && p <= 47)) : randomChoice([9, 15, 21, 25, 27, 33, 35, 39, 45, 49]);
+  const k = vrai ? randomChoice([2, 3, 4]) : plusPetitDiviseur(n);
+  return vfPrem(`Vrai ou faux : ${n} est un nombre premier.`, vrai, vrai ? `${rangeesPrem(n, k)} ${n} n'est divisible ni par 2, ni par 3, ni par 5 : il est premier.` : `${rangeesPrem(n, k)} ${n} est impair mais divisible par ${k} : il n'est pas premier.`, n, k);
+}
+/** ★2 : un rectangle a × b ; « n = 2 × 2 × 5, en facteurs premiers » ? Pièges : un facteur oublié, a × b avec a non premier. */
+function genVfPremDecomposer() {
+  const [a, b] = randomChoice([[4, 3], [4, 5], [6, 5], [4, 7], [6, 7], [9, 2], [9, 5], [10, 3], [6, 4], [8, 3]] as const);
+  const n = a * b;
+  const juste = decomposer(n);
+  const vrai = Math.random() < 0.5;
+  const fauxListe = [juste.slice(1), [a, b], [...juste, 2]].filter((f) => f.join(" × ") !== juste.join(" × "));
+  const dit = vrai ? juste : randomChoice(fauxListe);
+  return vfPrem(
+    `Vrai ou faux : ${n} = ${dit.join(" × ")}, en facteurs premiers.`,
+    vrai,
+    `Le rectangle a ${a} rangées de ${b} : ${n} = ${a} × ${b}. On décompose jusqu'aux nombres premiers : ${n} = ${juste.join(" × ")}.${vrai ? "" : dit.join(" × ") === `${a} × ${b}` ? ` ${a} n'est pas premier.` : ` ${dit.join(" × ")} = ${dit.reduce((x, y) => x * y, 1)}, pas ${n}.`}`,
+    n, b,
+  );
+}
+function gabVfPrem(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "nombre_premier", microId, difficulty, theme: "neutral", hint, tags: ["nombre_premier", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const nombresPremiersBank: TutorBankItemV4[] = [
+  gabVfPrem("4e_premier_definition_tpl_vf_rectangle", "premier_definition", 1, "Toutes les rangées sont-elles pleines ?", genVfPremRectangle),
+  gabVfPrem("4e_premier_determiner_tpl_vf_impair", "premier_determiner", 1, "Impair ne veut pas dire premier : regarde le rangement.", genVfPremEstPremier),
+  gabVfPrem("4e_premier_decomposer_tpl_vf_produit", "premier_decomposer", 2, "Chaque facteur doit être premier, et leur produit doit redonner le nombre.", genVfPremDecomposer),
   /* =========================================================================
      PREMIER_DEFINITION — la définition, et la liste jusqu'à 30
   ========================================================================= */
