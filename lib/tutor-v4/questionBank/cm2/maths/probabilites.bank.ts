@@ -1,5 +1,6 @@
 // lib/tutor-v4/question-banks/maths/cm2/probabilites.bank.ts
 
+import { vfProbabiliteCm2 } from "./vf-probabilite";
 import type {
   TutorBankItemV4,
   TutorGeneratedQuestionV4,
@@ -1704,6 +1705,7 @@ function gabCm2(
 // ============================================================
 
 export const probabilitesBank: TutorBankItemV4[] = [
+  ...vfProbabiliteCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-probabilite.ts)
   // ============================================================
   // PROBABILITE_VOCABULAIRE
   // ============================================================
