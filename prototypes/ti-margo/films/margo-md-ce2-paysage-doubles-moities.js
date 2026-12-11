@@ -145,27 +145,34 @@ FILMS['doubles-moities']=function(outils){
       if(T>=t48Q){ ecrire(c,'48',140,530,64,B); if(T>=t48Q+.3) ecrire(c,'48',375,530,64,B); }
       if(T>=tCombienQ) etiquetteME(c,`? planches`,256,615,56,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1});
       return; }
-    ligneMd26PE(c,T,256,90,[['double de',tDbR,J],['40',t40R,B],['=',t80R,B],['80',t80R,OK]],84,500);
-    ligneMd26PE(c,T,256,215,[['double de',tDbR2,J],['8',t8R,B],['=',t16R,B],['16',t16R,OK]],84,500);
-    ligneMd26PE(c,T,256,345,[['80',t96R,B],['+',t96R,B],['16',t96R,B],['=',t96R,B],['96',t96R,OK]],90,500);
-    if(T>=t96R) etiquetteME(c,'96 planches',256,458,60,{z:zoom(T,t96R,.45),coul:VERT,lueur:1});
-    if(T>=t24R){ const X=ligneMd26PE(c,T,120,575,[['24',t24R,RG]],84,470); barreMd26PE(c,X[0][0],X[0][1],575,(T-t24R)/.4); }
-    if(T>=tMoR) etiquetteME(c,'la moitié',365,575,54,{z:zoom(T,tMoR,.45),coul:ROSE});
+    /* chaque calcul sur deux lignes, en grand (« double de 40 » puis « = 80 ») */
+    ligneMd26PE(c,T,256,62,[['double de',tDbR,J],['40',t40R,B]],82,480);
+    ligneMd26PE(c,T,300,140,[['=',t80R,B],['80',t80R,OK]],88);
+    ligneMd26PE(c,T,256,232,[['double de',tDbR2,J],['8',t8R,B]],82,480);
+    ligneMd26PE(c,T,300,314,[['=',t16R,B],['16',t16R,OK]],88);
+    ligneMd26PE(c,T,256,418,[['80',t96R,B],['+',t96R,B],['16',t96R,B],['=',t96R,B],['96',t96R,OK]],84,480);
+    if(T>=t96R) etiquetteME(c,'96 planches',256,522,54,{z:zoom(T,t96R,.45),coul:VERT,lueur:1});
+    if(T>=t24R){ const X=ligneMd26PE(c,T,120,640,[['24',t24R,RG]],76,470); barreMd26PE(c,X[0][0],X[0][1],640,(T-t24R)/.4); }
+    if(T>=tMoR) etiquetteME(c,'la moitié',345,640,52,{z:zoom(T,tMoR,.45),coul:ROSE});
   }
   /* Q2 : une planche de 360 cm en deux parts égales ; réponse : 150 + 30 = 180 */
-  function question2(c,T){ const enR=T>=r2;
+  const F2=fin('05b-reponse')+.8;
+  function question2(c,T){ const enR=T>=r2; c.save(); c.translate(272*entreE(T,F2,F2+.45),0); question2b(c,T,enR); c.restore(); }
+  function question2b(c,T,enR){
     if(!enR){
       if(T>=tPlancheQ2) plancheMd26PE(c,30,480,300,70,{coupe:T>=tCoupeeQ?255:null});
       if(T>=t360Q) etiquetteME(c,'360 cm',255,190,64,{z:zoom(T,t360Q,.45),coul:ROSE});
       if(T>=tDeuxQ){ etiquetteME(c,'1 part',142,470,52,{z:zoom(T,tDeuxQ,.45),coul:BLEU}); etiquetteME(c,'1 part',368,470,52,{z:zoom(T,tDeuxQ+.15,.45),coul:BLEU}); }
       if(T>=tCombienQ2){ ecrire(c,'? cm',142,580,64*zoom(T,tCombienQ2,.4),J); ecrire(c,'? cm',368,580,64*zoom(T,tCombienQ2+.1,.4),J); }
       return; }
-    ligneMd26PE(c,T,256,90,[['moitié de',tMoR2,BL],['300',t300R,B],['=',t150R,B],['150',t150R,OK]],84,500);
-    ligneMd26PE(c,T,256,215,[['moitié de',tMoR2b,BL],['60',t60R,B],['=',t30R,B],['30',t30R,OK]],84,500);
-    if(T>=t180R){ plancheMd26PE(c,40,470,300,56,{coupe:255,ecart:24,lueur:.7});
-      ecrire(c,'180 cm',140,425,54*zoom(T,t180R,.4),OK); ecrire(c,'180 cm',372,425,54*zoom(T,t180R+.1,.4),OK); }
-    if(T>=t720R){ const X=ligneMd26PE(c,T,120,555,[['720',t720R,RG]],84,470); barreMd26PE(c,X[0][0],X[0][1],555,(T-t720R)/.4); }
-    if(T>=tDbR3) etiquetteME(c,'le double',372,555,52,{z:zoom(T,tDbR3,.45),coul:ROSE});
+    ligneMd26PE(c,T,256,58,[['moitié de',tMoR2,BL],['300',t300R,B]],84,490);
+    ligneMd26PE(c,T,300,140,[['=',t150R,B],['150',t150R,OK]],88);
+    ligneMd26PE(c,T,256,232,[['moitié de',tMoR2b,BL],['60',t60R,B]],84,490);
+    ligneMd26PE(c,T,300,314,[['=',t30R,B],['30',t30R,OK]],88);
+    if(T>=t180R){ plancheMd26PE(c,30,480,392,72,{coupe:255,ecart:28,lueur:.7});
+      ecrire(c,'180 cm',128,522,60*Math.min(1.05,zoom(T,t180R,.4)),OK); ecrire(c,'180 cm',382,522,60*Math.min(1.05,zoom(T,t180R+.1,.4)),OK); }
+    if(T>=t720R){ const X=ligneMd26PE(c,T,120,640,[['720',t720R,RG]],80,470); barreMd26PE(c,X[0][0],X[0][1],640,(T-t720R)/.4); }
+    if(T>=tDbR3) etiquetteME(c,'le double',372,640,52,{z:zoom(T,tDbR3,.45),coul:ROSE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
