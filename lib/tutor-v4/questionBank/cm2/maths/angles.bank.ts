@@ -5,6 +5,7 @@ import { anglesRepereDroit } from "@/lib/tutor-v4/questionBank/cm2/maths/angles-
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 import { angleMesurerGabarits } from "./angles-cm2-outils";
+import { vfAngleCm2 } from "./vf-angle";
 
 function shuffle<T>(arr: T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -45,6 +46,7 @@ function exp(
 }
 
 export const anglesBank: TutorBankItemV4[] = [
+  ...vfAngleCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-angle.ts)
   // ============================================================
   // ANGLE_RECONNAITRE
   // ============================================================
