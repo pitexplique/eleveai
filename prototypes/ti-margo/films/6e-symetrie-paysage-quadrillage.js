@@ -73,9 +73,9 @@ FILMS['quadrillage']=function(outils){
         if(T>=t1) syCompte(c,T,t1,[-20,380],R,3,60,cf);
         if(T>=t2){ syCompte(c,T,t2,[160,380],R,3,60,cf); if(T>=t2+.9) syPoint(c,340,380,'A′',SY_IMG,0,-50); }
         if(T>=t3) angleDroitCraie(c,160,380,1,0,0,-1,28,CRAIE.blanc);
-        if(T>=t1) ecrire(c,'On compte depuis l’axe',790,220,52*zz(T,t1),SY_EGAL);
-        if(T>=t2) ecrire(c,'Autant de l’autre côté,',790,330,52*zz(T,t2),SY_IMG);
-        if(T>=t3) ecrire(c,'à angle droit avec l’axe',790,405,52*zz(T,t3),CRAIE.blanc);
+        if(T>=t1) ecrire(c,'On compte depuis l’axe',780,220,48*zz(T,t1),SY_EGAL);
+        if(T>=t2) ecrire(c,'Autant de l’autre côté,',780,330,48*zz(T,t2),SY_IMG);
+        if(T>=t3) ecrire(c,'à angle droit avec l’axe',780,405,48*zz(T,t3),CRAIE.blanc);
         if(T>=t4){ ecrire(c,'Chaque sommet,',790,520,52*zz(T,t4),CRAIE.jaune); ecrire(c,'puis on relie',790,595,52*zz(T,t4),CRAIE.jaune); }
         return; }
       if(T>=S.co){ /* correction : les 9 images (bleues, bord orange), les 3 de l'axe brillent, 9 + 9 + 3 = 21 */
@@ -87,8 +87,8 @@ FILMS['quadrillage']=function(outils){
         ecrire(c,'9',95,265,70,SY_FIG); if(T>=ti) ecrire(c,'9',961,265,70*zz(T,ti),SY_IMG);
         if(T>=ta) ecrire(c,'3',SL_XA,475,64*zz(T,ta),CRAIE.jaune);
         const e=K('08b-correction',20), f=K('08b-correction',22), g3=K('08b-correction',24), h=K('08b-correction',25);
-        if(T>=e) meProg(c,[[e,'9 +'],[f,'9 + 9 +'],[g3,'9 + 9 + 3'],[h,'9 + 9 + 3 = 21']],T,528,620,72,CRAIE.blanc);
-        if(T>=h) ecrire(c,'21 carreaux bleus ✓',528,705,50*zz(T,h),SY_EGAL);
+        if(T>=e) meProg(c,[[e,'9 +'],[f,'9 + 9 +'],[g3,'9 + 9 + 3'],[h,'9 + 9 + 3 = 21']],T,528,598,72,CRAIE.blanc);
+        if(T>=h) ecrire(c,'21 carreaux bleus ✓',528,676,50*zz(T,h),SY_EGAL);
         return; }
       if(T>=S.de){ /* le défi : le cœur de Soline, 9 à gauche, 3 sur l'axe ; l'autre moitié est à trouver */
         qdBandeauDefi(c,T,S.de);
@@ -116,7 +116,8 @@ FILMS['quadrillage']=function(outils){
         const A=[SL_XA-2*SL_U,370]; syPoint(c,...A,'A',SY_FIG,-44,-4);
         const tf=K('06-piege',7), tF=K('06-piege',13), tx=K('06-piege',16), tb=K('06-piege',20), tv=K('06-piege',23);
         if(T>=tf&&T<tb) syCompte(c,T,tf,A,R,3,SL_U,{coul:SY_FAUX,cote:HAUT,dec:34,pas:.28});
-        if(T>=tF){ const F=[SL_XA+SL_U,370]; c.save(); if(T>=tb) c.globalAlpha=1-.7*ap(T,tb,.5);
+        /* après la recompte depuis l'axe, le faux A′ s'efface EN ENTIER (sinon sa croix passe sous les chiffres « 1 2 » de droite) */
+        if(T>=tF&&T<tb+.5){ const F=[SL_XA+SL_U,370]; c.save(); if(T>=tb) c.globalAlpha=Math.max(0,1-ap(T,tb,.5));
           croixCraie(c,...F,'',SY_FAUX,0,0,12); ecrire(c,'A′ ?',F[0]+10,F[1]+90,46,SY_FAUX); syFaux(c,T,tx,F[0],F[1],38); c.restore(); }
         if(T>=tx&&T<tb) ecrire(c,'trop près !',820,290,52*zz(T,tx),SY_FAUX);
         if(T>=K('06-piege',9)) syTexteBarre(c,T,tx,'depuis A',250,620,52,CRAIE.blanc);

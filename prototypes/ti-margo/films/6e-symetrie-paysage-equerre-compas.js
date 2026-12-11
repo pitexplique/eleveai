@@ -99,7 +99,7 @@ FILMS['equerre-compas']=function(outils){
         if(T>=t3+.8){ elCroix(c,Af2,'A′',EL_IMG,[40,26]); codageCraie(c,...Hf,...Af,2,EL_EGAL); codageCraie(c,...Hf,...Af2,2,EL_EGAL); }
         if(T>=t1){ ecrire(c,'L’équerre :',790,200,52*zz(T,t1),CRAIE.jaune); ecrire(c,'la perpendiculaire',790,270,52*zz(T,t1),CRAIE.blanc); }
         if(T>=t2){ ecrire(c,'Le compas,',790,400,52*zz(T,t2),CRAIE.jaune); ecrire(c,'pointe sur l’axe :',790,470,52*zz(T,t2),CRAIE.blanc); }
-        if(T>=t3) ecrire(c,'il reporte la distance',790,560,52*zz(T,t3),SY_EGAL);
+        if(T>=t3) ecrire(c,'il reporte la distance',780,560,48*zz(T,t3),SY_EGAL);
         return; }
       const X0=168, W=720, Y0=130, HT=450, CM=W/50, XA=X0+W/2, YP=360, PA=[XA-7*CM,YP], PA2=[XA+7*CM,YP];
       if(T>=S.co){ /* correction : 25 cm de chaque côté ; A′ à 7 cm à droite ; 25 − 7 = 18 cm */
@@ -120,8 +120,8 @@ FILMS['equerre-compas']=function(outils){
         if(T>=td){ axeCraie(c,XA,Y0,Y0+HT,ap(T,td,.6),true,EL_AXE,6); if(T>=td+.6) ecrire(c,'d',XA+26,Y0+HT-30,42,EL_AXE); }
         if(T>=tA){ elPoignee(c,PA); ecrire(c,'A',PA[0],PA[1]-44,48,EL_ENCRE); }
         if(T>=t7) elCote(c,PA[0],XA,YP+60,'7 cm',EL_ENCRE,40,38);
-        if(T>=tq){ ecrire(c,'bord droit',X0+W+120,Y0+HT-60,44*zz(T,tq),CRAIE.jaune); segCraie(c,X0+W+6,Y0,X0+W+6,Y0+HT,1,CRAIE.jaune,6);
-          ecrire(c,'A′ : ? cm',X0+W+130,YP,52*zz(T,tq),CRAIE.jaune); }
+        if(T>=tq){ ecrire(c,'bord droit',X0+W+138,Y0+HT-60,40*zz(T,tq),CRAIE.jaune); segCraie(c,X0+W+6,Y0,X0+W+6,Y0+HT,1,CRAIE.jaune,6);
+          ecrire(c,'A′ : ? cm',X0+W+138,YP,50*zz(T,tq),CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : un triangle à gauche de l'axe ; la réponse : 3 perpendiculaires, 3 arcs, 3 images */
         papierQ(c); elAxe(c,-260,260,1,Oq,6,true);
@@ -129,7 +129,7 @@ FILMS['equerre-compas']=function(outils){
         polyCraie(c,Pq,EL_FIG,.25,5); ['A','B','C'].forEach((n,i)=>ecrire(c,n,Pq[i][0]-34,Pq[i][1]-24,44,EL_FIG));
         if(T>=tr){ Pq.forEach((p,i)=>{ const t=tr+.5+i*.6; if(T<t) return; const q=Qq[i], a=elAng(EL_N), r=-T3[i][1];
             elPointille(c,p,elAdd(q,EL_N,30),1,EL_TRAIT,3); arcCraie(c,...Hq3[i],r,a-.35,a+.35,ap(T,t,.4),EL_IMG,4);
-            if(T>=t+.4){ elCroix(c,q,'',EL_IMG,[0,0],9); ecrire(c,String(i+1),q[0]+30,q[1]-26,36,EL_EGAL); } });
+            if(T>=t+.4){ elCroix(c,q,'',EL_IMG,[0,0],9); /* le 3 (C′, en bas) va SOUS la croix, hors du triangle image */ ecrire(c,String(i+1),q[0]+(i===2?-28:30),q[1]+(i===2?34:-26),36,EL_EGAL); } });
           if(T>=tr+2.4) polyCraie(c,Qq,EL_IMG,.2,4); }
         else if(T>=K('07-question',12)) ecrire(c,'?',360,280,72,EL_ENCRE);
         return; }
@@ -185,7 +185,7 @@ FILMS['equerre-compas']=function(outils){
         if(T>=tA) elCroix(c,A2,'A′',EL_IMG,[48,10]);
         if(T>=tg){ segCraie(c,...H,...A,1,EL_EGAL,6); segCraie(c,...H,...A2,1,EL_EGAL,6); codageCraie(c,...H,...A,2,EL_EGAL); codageCraie(c,...H,...A2,2,EL_EGAL);
           ecrire(c,'HA = HA′',190,560,60*zz(T,tg),EL_EGAL); }
-        if(T>=k(44)) ecrire(c,'Pas besoin de mesurer',850,665,44*zz(T,k(44)),EL_ENCRE);
+        if(T>=k(44)) ecrire(c,'Pas besoin de mesurer',815,665,40*zz(T,k(44)),EL_ENCRE);
         return; }
       if(T>=S.e1){ /* étape 1 : l'équerre le long de d, on la glisse jusqu'à A, on trace la perpendiculaire, pied H */
         elAxe(c); elCroix(c,A,'A',EL_FIG,[-40,-30]);
