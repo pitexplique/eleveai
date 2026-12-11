@@ -142,7 +142,46 @@ function barreEffacee(q: Q): string[] {
   return [...p, ...rep(q, r)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres de
+// l'histogramme (bornes, hauteurs, sans valeur écrite) et la phrase.
+function corrVfHisto(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv || cv.kind !== "stat_graph" || cv.graphType !== "histogramme") return [...p, "il faut un histogramme"];
+  if (cv.display?.showValues !== false || !cv.display?.showAxis) p.push("les effectifs doivent se lire sur l'axe");
+  const B: number[] = cv.bornes ?? [];
+  const E: number[] = (cv.data ?? []).map((d: any) => d.value);
+  if (B.length !== E.length + 1) return [...p, "bornes et barres incohérentes"];
+  const st = cv.display?.step ?? 1;
+  if (E.some((e) => Math.abs(e / st - Math.round(e / st)) > 1e-9)) p.push("une barre entre deux graduations");
+  const S = (l: number[]) => l.reduce((s, x) => s + x, 0);
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/: (\d+) valeurs entre (\d+) et (\d+)\.$/))) {
+    const i = B.indexOf(Number(m[2]));
+    if (i < 0 || B[i + 1] !== Number(m[3])) return [...p, "classe absente de l'histogramme"];
+    vrai = E[i] === Number(m[1]);
+  } else if ((m = t.match(/effectif total est (\d+)\.$/))) {
+    vrai = S(E) === Number(m[1]);
+  } else if ((m = t.match(/: (\d+) valeurs sont inférieures à (\d+)\.$/))) {
+    const s = B.indexOf(Number(m[2]));
+    if (s <= 0) return [...p, "seuil hors des bornes"];
+    vrai = S(E.slice(0, s)) === Number(m[1]);
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  stat_histogramme_lire_tpl_vf_classe: corrVfHisto,
+  stat_histogramme_lire_tpl_vf_total: corrVfHisto,
+  stat_histogramme_lire_tpl_vf_seuil: corrVfHisto,
   stat_histogramme_lire_tpl_1: effectifClasse,
   stat_histogramme_lire_tpl_2: extreme,
   stat_histogramme_lire_tpl_3: nombreClasses,

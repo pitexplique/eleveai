@@ -140,7 +140,83 @@ const tpl = (n: number, difficulty: DifficultyLevel, hint: string, generate: () 
 
 /* ───────────────────────── les gabarits ───────────────────────── */
 
+/* ───────────────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────
+   Comme en 6e et en 5e. Frédéric : « trop de phrases, il manque des questions
+   courtes, vrai ou faux, avec dessin » ; « il y a des élèves faibles ». Un
+   histogramme neutre, sans valeur écrite sur les barres : on lit sur l'axe.
+   Pièges des 4e : la barre voisine, une graduation de trop, le NOMBRE de
+   classes pris pour l'effectif total, la classe suivante comptée « sous » un
+   seuil. Correcteur : correcteurs/stat-histogramme.ts (corrVfHisto). */
+function vfHi(text: string, vrai: boolean, explication: string, fig: StatGraphCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: explication,
+    canvas: fig,
+  };
+}
+const motVfHi = (v: boolean) => (v ? "Vrai" : "Faux");
+/** ★1 : l'effectif d'une classe. Pièges : la barre voisine, une graduation de plus ou de moins. */
+function genVfHiClasse() {
+  for (;;) {
+    const { nb, bornes, effs, step, fig } = neutre();
+    const i = entre(0, nb - 1);
+    const j = i === 0 ? 1 : i - 1;
+    const juste = effs[i];
+    const vrai = Math.random() < 0.5;
+    const pieges = [effs[j], effs[j], juste + step, juste - step].filter((x) => x > 1 && x !== juste);
+    if (juste < 2 || !pieges.length) continue;
+    const d = vrai ? juste : un(pieges);
+    return vfHi(
+      `Vrai ou faux : ${d} valeurs entre ${bornes[i]} et ${bornes[i + 1]}.`,
+      vrai,
+      `La barre de ${bornes[i]} à ${bornes[i + 1]} monte jusqu’à ${juste} sur l’axe : ${juste} valeurs. ${motVfHi(vrai)}.`,
+      fig,
+    );
+  }
+}
+/** ★1 : l'effectif total. Pièges : le nombre de classes, la plus haute barre, une barre oubliée. */
+function genVfHiTotal() {
+  const { nb, effs, fig } = neutre();
+  const T = somme(effs);
+  const vrai = Math.random() < 0.5;
+  const pieges = [nb, Math.max(...effs), T - effs[0], T - effs[nb - 1]].filter((x) => x !== T);
+  const d = vrai ? T : un(pieges);
+  return vfHi(
+    `Vrai ou faux : l’effectif total est ${d}.`,
+    vrai,
+    `On ADDITIONNE les hauteurs de toutes les barres : ${effs.join(" + ")} = ${T}. ${motVfHi(vrai)}.`,
+    fig,
+  );
+}
+/** ★2 : combien de valeurs sous un seuil (une borne). Pièges : une classe de trop, la seule dernière classe. */
+function genVfHiSeuil() {
+  for (;;) {
+    const { nb, bornes, effs, fig } = neutre();
+    const s = entre(2, nb - 1);
+    const juste = somme(effs.slice(0, s));
+    const vrai = Math.random() < 0.5;
+    const pieges = [juste + effs[s], juste + effs[s], effs[s - 1]].filter((x) => x !== juste);
+    if (!pieges.length) continue;
+    const d = vrai ? juste : un(pieges);
+    return vfHi(
+      `Vrai ou faux : ${d} valeurs sont inférieures à ${bornes[s]}.`,
+      vrai,
+      `Sous ${bornes[s]}, il y a les ${s} premières barres : ${effs.slice(0, s).join(" + ")} = ${juste}. ${motVfHi(vrai)}.`,
+      fig,
+    );
+  }
+}
+const gabVfHi = (id: string, difficulty: DifficultyLevel, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ kind: "template", id, niveau: "4e", matiere: "maths", notionId: "stat_donnee", microId: "stat_histogramme_lire", difficulty, theme: "neutral", hint, tags: ["stat_donnee", "histogramme", "vrai_faux", "canvas", "template"], generate }) as TutorBankItemV4;
+
 export const statHistogrammeBank: TutorBankItemV4[] = [
+  gabVfHi("stat_histogramme_lire_tpl_vf_classe", 1, "Va en haut de la barre, puis lis l'axe vertical.", genVfHiClasse),
+  gabVfHi("stat_histogramme_lire_tpl_vf_total", 1, "Additionne les hauteurs de toutes les barres.", genVfHiTotal),
+  gabVfHi("stat_histogramme_lire_tpl_vf_seuil", 2, "Additionne les barres qui sont avant le seuil.", genVfHiSeuil),
   // ★1 : l'effectif d'une classe.
   tpl(1, 1, "Repère la barre, puis lis sa hauteur sur l’axe.", () => {
     const { nb, bornes, effs, fig } = neutre();
