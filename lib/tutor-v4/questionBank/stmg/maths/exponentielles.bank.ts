@@ -23,6 +23,7 @@
 // paramètre pas, il se raconte.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { BLEU, courbePoints, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -114,7 +115,88 @@ const EVOLUTIONS = [
   { sujet: "le stock d'invendus", unite: "articles", e: "" },
 ] as const;
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La courbe de k × aˣ est tracée, rien
+// d'écrit dessus. Les propriétés algébriques et les taux (expo_proprietes,
+// expo_taux_moyen, expo_taux_equivalent) sont du calcul pur : pas de vrai/faux
+// sur le dessin pour elles. Correcteur : correcteurs/vf-exponentielles.ts.
+// =====================================================================
+const gabVfExpD = gabaritVf("stmg", "expo_definition");
+const gabVfExpV = gabaritVf("stmg", "expo_variations");
+
+/** f(x) = k × aˣ tracée au pas de 0,05 sur [x0 ; x1] ⊂ [−3 ; 3], hauteur au plus 9. */
+function expoVf(a = un([2, 3, 0.5]), k = un([1, 1, 2, 3])) {
+  if (a === 3) k = 1;
+  const f = (x: number) => k * a ** x;
+  let x0 = -3, x1 = 3;
+  while (f(x1) > 9) x1--;
+  while (f(x0) > 9) x0++;
+  const c = courbePoints("f", f, x0, x1, BLEU, (x1 - x0) * 20);
+  return { a, k, f, x0, x1, cv: { ...repere(x0 - 1, x1 + 1, -1, 10, [c]), titre: "Courbe de f" } as CanvasFigure };
+}
+/** k × aˣ en LaTeX : 2^{x}, 3 \times 0{,}5^{x}. */
+const expoL = (k: number, a: number) => `${k === 1 ? "" : `${nbL(k)} \\times `}${nbL(a)}^{x}`;
+/** ★1 : f(n) = b, n entier, valeur lisible. Pièges : penser « k × a × n », b ± 1. */
+function genVfExpImage() {
+  for (;;) {
+    const { a, k, f, x0, x1, cv } = expoVf();
+    const n = un([-2, -1, 0, 1, 2, 3].filter((x) => x >= x0 && x <= x1 && f(x) >= 0.5 && Number.isInteger(2 * f(x))));
+    if (n === undefined) continue;
+    const vrai = pile();
+    const v = vrai ? f(n) : un([k * a * n, f(n) + 1, a * n].filter((u) => u !== f(n) && Number.isInteger(2 * u)));
+    if (v === undefined) continue;
+    return vf(`Vrai ou faux : $f(${nbL(n)}) = ${nbL(v)}$.`, vrai, `Au-dessus de $x = ${nbL(n)}$, la courbe est à la hauteur $${nbL(f(n))}$ (et $${expoL(k, a).replace("^{x}", `^{${nbL(n)}}`)} = ${nbL(f(n))}$).`, cv);
+  }
+}
+/** ★1 : le point (0 ; k). Pièges : (0 ; a), (0 ; 0), coordonnées inversées. */
+function genVfExpPointZero() {
+  const { a, k, cv } = expoVf();
+  const vrai = pile();
+  const [x, y] = vrai ? [0, k] : un([[0, 0], [0, k + 1], [k, 0], ...(a !== k ? [[0, a]] : [])].filter(([u, v]) => !(u === 0 && v === k)));
+  return vf(`Vrai ou faux : le point $(${nbL(x)}\\,;${nbL(y)})$ est sur la courbe de $f$.`, vrai, `$a^{0} = 1$, donc $f(0) = ${nbL(k)}$ : la courbe coupe l'axe des ordonnées en $(0\\,;${nbL(k)})$.`, cv);
+}
+/** ★2 : reconnaître k × aˣ. Pièges : a et 1/a, k et a échangés, k + 1. */
+function genVfExpExpression() {
+  const { a, k, f, cv } = expoVf();
+  const vrai = pile();
+  const pieges: [number, number][] = [[k, 1 / a], [k + 1, a], ...(k !== 1 && k !== a ? ([[a, k]] as [number, number][]) : [])];
+  const [kk, aa] = vrai ? [k, a] : un(pieges.filter(([p, r]) => [-1, 0, 1, 2].some((x) => Math.abs(p * r ** x - f(x)) > 1e-9) && Number.isInteger(r * 2)));
+  return vf(`Vrai ou faux : la courbe est celle de $f(x) = ${expoL(kk, aa)}$.`, vrai, `$f(0) = ${nbL(k)}$ (en $x = 0$) et de $x$ à $x + 1$ la hauteur est multipliée par $${nbL(a)}$ : $f(x) = ${expoL(k, a)}$.`, cv);
+}
+/** ★1 : croissante ou décroissante selon a. Piège : 0,5ˣ « monte ». */
+function genVfExpSens() {
+  const { a, x0, x1, cv } = expoVf();
+  const mot = un(["croissante", "décroissante"]);
+  const vrai = (mot === "croissante") === a > 1;
+  return vf(`Vrai ou faux : $f$ est ${mot} sur $[${nbL(x0)}\\,;${nbL(x1)}]$.`, vrai, `${a > 1 ? `$a = ${nbL(a)} > 1$ : la courbe monte` : `$a = ${nbL(a)} < 1$ : la courbe descend`} de gauche à droite.`, cv);
+}
+/** ★1 : le signe et la position par rapport à k. Une exponentielle reste au-dessus de l'axe. */
+function genVfExpSigne() {
+  const { a, k, x0, x1, cv } = expoVf();
+  const cote = a > 1 ? `[0\\,;${nbL(x1)}]` : `[${nbL(x0)}\\,;0]`;
+  const autre = a > 1 ? `[${nbL(x0)}\\,;0]` : `[0\\,;${nbL(x1)}]`;
+  const vrai = pile();
+  const [op, b, inter] = vrai ? un([[">", 0, `[${nbL(x0)}\\,;${nbL(x1)}]`], ["\\geq", k, cote]] as [string, number, string][]) : un([["<", 0, `[${nbL(x0)}\\,;${nbL(x1)}]`], ["\\geq", k, autre]] as [string, number, string][]);
+  return vf(`Vrai ou faux : $f(x) ${op} ${nbL(b)}$ pour tout $x$ de $${inter}$.`, vrai, `La courbe reste au-dessus de l'axe des abscisses ($f(x) > 0$) ; elle passe à la hauteur $${nbL(k)}$ en $x = 0$ et ${a > 1 ? "monte" : "descend"} ensuite.`, cv);
+}
+/** ★1 : f(0) = k, rôle du coefficient. Pièges : 1, a. */
+function genVfExpRoleK() {
+  const { a, k, cv } = expoVf(un([2, 0.5]), un([2, 3]));
+  const vrai = pile();
+  const v = vrai ? k : un([1, a, k * a].filter((u) => u !== k));
+  return vf(`Vrai ou faux : $f(0) = ${nbL(v)}$.`, vrai, `La courbe coupe l'axe des ordonnées à la hauteur $${nbL(k)}$ : $f(0) = ${nbL(k)}$, le coefficient devant $${nbL(a)}^{x}$.`, cv);
+}
+
 export const exponentiellesBank: TutorBankItemV4[] = [
+  gabVfExpD("stmg_expo_tpl_vf_image", "expoT_calculer_image", 1, "f(n) est la hauteur de la courbe au-dessus de n.", genVfExpImage),
+  gabVfExpD("stmg_expo_tpl_vf_point_zero", "expoT_exposant_negatif", 1, "a⁰ = 1 : f(0) = k.", genVfExpPointZero),
+  gabVfExpD("stmg_expo_tpl_vf_expression", "expoT_reconnaitre", 2, "f(0) donne k ; d'une graduation à la suivante, la hauteur est multipliée par a.", genVfExpExpression),
+  gabVfExpV("stmg_expo_tpl_vf_sens", "expoT_sens_selon_a", 1, "a > 1 : croissante ; 0 < a < 1 : décroissante.", genVfExpSens),
+  gabVfExpV("stmg_expo_tpl_vf_signe", "expoT_allure", 1, "Une exponentielle reste toujours au-dessus de l'axe des abscisses.", genVfExpSigne),
+  gabVfExpV("stmg_expo_tpl_vf_role_k", "expoT_role_k", 1, "En x = 0, la courbe est à la hauteur k.", genVfExpRoleK),
   /* ═══════════════════ expoT_reconnaitre ═══════════════════ */
 
   {
