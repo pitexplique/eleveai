@@ -15,6 +15,8 @@ import {
   texteLisible,
   valeur,
 } from "./expressions-litterales";
+import { blocPlein, calculVf, lireRectangleVf } from "./distributivite";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE identites-remarquables.bank.ts (08/10/2026, voir 6e/maths/correcteurs/types.ts).
 // ⛔ Décision de Frédéric (4e) : PAS de formule a² + 2ab + b² — un carré
@@ -330,7 +332,33 @@ function cCorriger(q: Q): string[] {
   return [...p, ...reponseExpression(q, e[0], `${e[0]} développée`)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le carré découpé
+// (carré a² et carré b² coloriés, deux rectangles blancs) et la phrase.
+function corrVfCarre(q: Q): string[] {
+  const r = lireRectangleVf(q.canvas);
+  if (!r) return ["il faut le carré de carreaux"];
+  const p = choixVraiFaux(q);
+  const n = r.R;
+  let a = 0;
+  while (a < n && r.F.has(`0,${a}`)) a++;
+  const b = n - a;
+  if (r.C !== n || a < 1 || b < 1 || r.F.size !== a * a + b * b || !blocPlein(r.F, 0, 0, a, a) || !blocPlein(r.F, a, a, n, n)) p.push("le dessin n'est pas le carré a + b découpé");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : (\((\d+) \+ (\d+)\)²) = (.+)\.$/))) {
+    if (Number(m[2]) !== a || Number(m[3]) !== b) p.push(`la phrase parle de (${m[2]} + ${m[3]})², le dessin de (${a} + ${b})²`);
+    const g = calculVf(m[1]), d = calculVf(m[4]);
+    if (g === null || d === null) return [...p, `calcul illisible : ${t}`];
+    vrai = g === d;
+  } else if ((m = t.match(/la partie blanche compte (\d+) carreaux\./))) vrai = Number(m[1]) === n * n - r.F.size;
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecReglesLitteral({
+  litteral_identite_developper_tpl_vf_quatre: corrVfCarre,
+  litteral_identite_lier_distributivite_tpl_vf_blanc: corrVfCarre,
+  litteral_identite_developper_tpl_vf_compact: corrVfCarre,
   litteral_identite_lier_litteral_distributivite_tpl_ecrire_produit_1: cEcrireProduit,
   litteral_identite_lier_litteral_distributivite_tpl_premiere_etape_1: cPremiereEtape,
   litteral_identite_lier_litteral_distributivite_tpl_1: cEcrireProduit,

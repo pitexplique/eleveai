@@ -1183,7 +1183,72 @@ function genDefiDev(): TutorGeneratedQuestionV4 {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un carré de côté
+// a + b, découpé en quatre : le carré a², le carré b² (coloriés) et DEUX
+// rectangles a × b (blancs). Piège : (3 + 2)² = 3² + 2², les rectangles
+// oubliés ; ou un seul rectangle compté. On reste dans la décision de
+// Frédéric : quatre produits, jamais de formule.
+// Correcteur : correcteurs/identites-remarquables.ts (corrVfCarre).
+// =====================================================================
+function vfCarre(text: string, vrai: boolean, calculs: string, a: number, b: number): TutorGeneratedQuestionV4 {
+  const n = a + b;
+  const filledCells: [number, number][] = [];
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if ((r < a && c < a) || (r >= a && c >= a)) filledCells.push([r, c]);
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: `${METHODE_CARRE}\n\nCalcul : ${calculs}\n\nConclusion : c’est ${vrai ? "vrai" : "faux"}.`,
+    canvas: {
+      kind: "figure_libre",
+      grid: { rows: n, cols: n, filledCells },
+      display: { showGrid: true, showFilled: true, showCellLabels: false, showPerimeter: false, showVertices: false, showVertexLabels: false },
+      colors: { filled: "#93c5fd", grid: "#64748b", border: "#0f172a" },
+      size: { cellSize: 24, padding: 16, width: n * 24 + 32, height: n * 24 + 32 },
+    } as any,
+  };
+}
+const quatreMorceaux = (a: number, b: number) =>
+  `le carré a pour côté ${a} + ${b} = ${a + b}. Il se découpe en un carré ${a} × ${a} = ${a * a}, un carré ${b} × ${b} = ${b * b} et DEUX rectangles ${a} × ${b} = ${a * b}. (${a} + ${b})² = (${a} + ${b}) × (${a} + ${b}) = ${a * a} + ${a * b} + ${a * b} + ${b * b} = ${(a + b) ** 2}.`;
+const tirerCarre = () => {
+  const a = randomInt(3, 5);
+  return { a, b: randomInt(1, Math.min(3, a - 1)) };
+};
+/** ★1 : « (3 + 2)² = 9 + 6 + 6 + 4 » ? Pièges : 9 + 4 (les rectangles oubliés), 9 + 6 + 4 (un seul). */
+function genVfCarreQuatre(): TutorGeneratedQuestionV4 {
+  const { a, b } = tirerCarre();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? [a * a, a * b, a * b, b * b] : randomChoice([[a * a, b * b], [a * a, b * b], [a * a, a * b, b * b]]);
+  return vfCarre(`Vrai ou faux : (${a} + ${b})² = ${dit.join(" + ")}.`, vrai, quatreMorceaux(a, b), a, b);
+}
+/** ★1 : la partie blanche (les deux rectangles) compte 2 × a × b carreaux. Piège : un seul rectangle. */
+function genVfCarreBlanc(): TutorGeneratedQuestionV4 {
+  const { a, b } = tirerCarre();
+  const juste = 2 * a * b;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([a * b, a * b, juste + a, juste - b].filter((x) => x !== juste));
+  return vfCarre(`Vrai ou faux : la partie blanche compte ${dit} carreaux.`, vrai, `${quatreMorceaux(a, b)} La partie blanche : ${a * b} + ${a * b} = ${juste} carreaux.`, a, b);
+}
+/** ★2 : « (3 + 2)² = 3² + 2² + 12 » ? Piège : + 6 (un seul rectangle), rien du tout. */
+function genVfCarreCompact(): TutorGeneratedQuestionV4 {
+  const { a, b } = tirerCarre();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? 2 * a * b : randomChoice([a * b, a * b, a + b]);
+  return vfCarre(`Vrai ou faux : (${a} + ${b})² = ${a}² + ${b}² + ${dit}.`, vrai, `${quatreMorceaux(a, b)} Les deux rectangles font ${a * b} + ${a * b} = ${2 * a * b}.`, a, b);
+}
+function gabVfCarre(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "litteral_identite_remarquable", microId, difficulty, theme: "neutral", hint, tags: ["litteral_identite_remarquable", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const identitesRemarquablesBank: TutorBankItemV4[] = [
+  gabVfCarre("litteral_identite_developper_tpl_vf_quatre", "litteral_identite_developper", 1, "Le grand carré est découpé en quatre morceaux : compte-les tous.", genVfCarreQuatre),
+  gabVfCarre("litteral_identite_lier_distributivite_tpl_vf_blanc", "litteral_identite_lier_distributivite", 1, "Il y a deux rectangles blancs, pareils.", genVfCarreBlanc),
+  gabVfCarre("litteral_identite_developper_tpl_vf_compact", "litteral_identite_developper", 2, "Les deux carrés coloriés, puis les deux rectangles blancs.", genVfCarreCompact),
   // =========================
   // IR_LIER_DISTRIBUTIVITE
   // =========================
