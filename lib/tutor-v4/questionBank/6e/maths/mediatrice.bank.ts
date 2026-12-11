@@ -1544,7 +1544,94 @@ function genConsArcs(): Q {
 const gabarit = (microId: string, id: string, difficulty: number, hint: string, tag: string, generate: () => Q) =>
   ({ kind: "template", id, niveau: "6e", matiere: "maths", notionId: "mediatrice_segment", microId, difficulty, theme: "neutral", hint, tags: ["mediatrice_segment", tag, "template"], generate }) as TutorBankItemV4;
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 7 à 9 mots, la réponse se LIT sur le dessin
+// (codages du milieu, petit carré, longueurs écrites). Pièges : la droite
+// perpendiculaire mais à côté du milieu, celle qui passe par le milieu en biais,
+// un point hors de la médiatrice, une seule condition remplie.
+// Correcteurs : correcteurs/mediatrice.ts (corrVfMed…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfM(text: string, vrai: boolean, explication: string, canvas: ConstructionCanvasData): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★1 : la droite (d) est-elle la médiatrice ? milieu codé ET petit carré. */
+function genVfMedDefinition(): Q {
+  const [E, F] = lettres(2);
+  const cas = pick(["oui", "oui", "biais", "cote"] as const);
+  const s = `[${E}${F}]`;
+  const canvas = figMed({
+    E, F,
+    K: { nom: "", x: cas === "cote" ? pick([-1.3, 1.3]) : 0 },
+    med: { nom: "(d)", angle: cas === "biais" ? pick([55, 125]) : 90 },
+    codes: cas !== "cote",
+  });
+  return vfM(
+    pick([`Vrai ou faux : (d) est la médiatrice de ${s}.`, `Vrai ou faux : (d) est médiatrice de ${s}.`]),
+    cas === "oui",
+    cas === "oui" ? `(d) passe par le milieu de ${s} (les codages) et lui est perpendiculaire (le petit carré) : c’est la médiatrice.` : cas === "biais" ? `(d) passe par le milieu, mais en biais : pas de petit carré, ce n’est pas la médiatrice.` : `(d) est perpendiculaire à ${s}, mais pas en son milieu : ce n’est pas la médiatrice.`,
+    canvas,
+  );
+}
+/** ★1 : P sur la médiatrice, PE écrit : PF vaut-il pareil ? */
+function genVfMedPropriete(): Q {
+  const [E, F, P] = lettres(3);
+  const a = randomInt(4, 7);
+  const vrai = Math.random() < 0.5;
+  const dessus = vrai || Math.random() < 0.4;
+  const b = dessus ? a : pick([a + 2, a - 1]);
+  const dit = vrai ? a : dessus ? pick([a + 1, a - 1]) : a;
+  const canvas = figMed({ E, F, K: { nom: "" }, med: { nom: "(d)" }, codes: true, pts: [{ nom: P, p: ptDistances(3, a, b), texteE: `${a} cm` }] });
+  return vfM(
+    `Vrai ou faux : ${P}${F} = ${dit} cm.`,
+    vrai,
+    dessus ? `${P} est sur la médiatrice (d) de [${E}${F}] : il est à la même distance de ${E} et de ${F}, ${P}${F} = ${P}${E} = ${a} cm.` : `${P} n’est pas sur la médiatrice (d) : il est plus près d’une extrémité, ${P}${F} n’est pas ${a} cm.`,
+    canvas,
+  );
+}
+/** ★2 : la réciproque : PE et PF écrits, P est-il sur la médiatrice ? */
+function genVfMedReciproque(): Q {
+  const [E, F, P] = lettres(3);
+  const a = randomInt(4, 7);
+  const vrai = Math.random() < 0.5;
+  const b = vrai ? a : pick([a + 1, a + 2, a - 1]);
+  const canvas = figMed({ E, F, pts: [{ nom: P, p: ptDistances(3, a, b), texteE: `${a} cm`, texteF: `${b} cm` }] });
+  return vfM(
+    `Vrai ou faux : ${P} est sur la médiatrice de [${E}${F}].`,
+    vrai,
+    vrai ? `${P}${E} = ${P}${F} = ${a} cm : ${P} est à égale distance de ${E} et ${F}, il est sur la médiatrice.` : `${P}${E} = ${a} cm et ${P}${F} = ${b} cm : pas la même distance, ${P} n’est pas sur la médiatrice.`,
+    canvas,
+  );
+}
+/** ★1 : deux points codés à égale distance de E et F : (PR) est la médiatrice. */
+function genVfMedConstruire(): Q {
+  const [E, F, P, R] = lettres(4);
+  const vrai = Math.random() < 0.5;
+  const a = randomInt(4, 6), c = randomInt(4, 6);
+  const piege = vrai ? null : pick(["P", "R"] as const);
+  const pts: FigMedPoint[] = [
+    { nom: P, p: ptDistances(3, a, piege === "P" ? a + 2 : a), code: piege === "P" ? undefined : 1 },
+    { nom: R, p: ptDistances(3, c, piege === "R" ? c + 2 : c, false), code: piege === "R" ? undefined : 2 },
+  ];
+  const canvas = figMed({ E, F, pts });
+  canvas.droites = [...(canvas.droites ?? []), { a: P, b: R, couleur: "#2563eb" }];
+  const X = piege === "P" ? P : R;
+  return vfM(
+    `Vrai ou faux : (${P}${R}) est la médiatrice de [${E}${F}].`,
+    vrai,
+    vrai ? `${P} et ${R} sont chacun à égale distance de ${E} et ${F} (les codages) : ils sont sur la médiatrice, donc (${P}${R}) est la médiatrice.` : `${X} n’est pas codé à égale distance de ${E} et ${F} : il n’est pas sur la médiatrice, (${P}${R}) ne l’est pas.`,
+    canvas,
+  );
+}
+
 export const mediatriceBank: TutorBankItemV4[] = [
+  gabarit("mediatrice_definition", "mediatrice_definition_tpl_vf_figure", 1, "Il faut les deux : le milieu codé ET le petit carré.", "vrai_faux", genVfMedDefinition),
+  gabarit("mediatrice_propriete", "mediatrice_propriete_tpl_vf_point", 1, "Un point de la médiatrice est à égale distance des deux extrémités.", "vrai_faux", genVfMedPropriete),
+  gabarit("mediatrice_propriete", "mediatrice_propriete_tpl_vf_reciproque", 2, "Même distance des deux extrémités : le point est sur la médiatrice.", "vrai_faux", genVfMedReciproque),
+  gabarit("mediatrice_construire", "mediatrice_construire_tpl_vf_deux_points", 1, "Deux points chacun à égale distance des extrémités suffisent.", "vrai_faux", genVfMedConstruire),
   // =========================
   // MEDIATRICE_DEFINITION — les DEUX conditions
   // =========================

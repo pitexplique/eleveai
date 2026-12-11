@@ -895,7 +895,106 @@ function corrigerConsArcs(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On relit la figure `construction` (points, codages, petit carré, longueurs
+// écrites), on vérifie que le dessin dit vrai, puis on juge la phrase nous-mêmes.
+function vfMedBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  return p;
+}
+const vfMed = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+function lireConstr(q: Q) {
+  const c = q.canvas as any;
+  if (c?.kind !== "construction") return null;
+  const P: Record<string, Pt> = Object.fromEntries(c.points.map((x: any) => [x.id, x]));
+  const d = (a: string, b: string) => Math.hypot(P[a].x - P[b].x, P[a].y - P[b].y);
+  const seg = (a: string, b: string) => (c.segments ?? []).find((s: any) => !s.sansTrait && ((s.a === a && s.b === b) || (s.a === b && s.b === a)));
+  /** Équidistant d'après les codages : les deux traits portent le même code. */
+  const code = (X: string, E: string, F: string) => { const u = seg(X, E)?.code, v = seg(X, F)?.code; return !!u && u === v; };
+  return { c, P, d, seg, code };
+}
+/** Le dessin respecte ses codages d'égalité, et n'en fait pas croire de faux. */
+function codesHonnetes(L: NonNullable<ReturnType<typeof lireConstr>>, X: string, E: string, F: string, p: string[]) {
+  const ecart = Math.abs(L.d(X, E) - L.d(X, F));
+  if (L.code(X, E, F) && ecart > 0.02) p.push(`${X} codé à égale distance mais dessiné à ${L.d(X, E).toFixed(2)} et ${L.d(X, F).toFixed(2)}`);
+  if (!L.code(X, E, F) && ecart < 0.6) p.push(`${X} non codé mais presque à égale distance`);
+}
+function corrVfMedDefinition(q: Q): string[] {
+  const p = vfMedBase(q);
+  const L = lireConstr(q);
+  const s = segmentDe(q.text);
+  if (!L || !s || !/^Vrai ou faux : \(d\) est (?:la )?médiatrice de \[[A-Z]{2}\]\.$/.test(q.text)) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const [E, F] = s;
+  const dr = (L.c.droites ?? [])[0];
+  if (!dr) return [...p, "il faut la droite (d)"];
+  const K = dr.a;
+  const [hE, hF] = [L.seg(E, K), L.seg(K, F)];
+  if (!hE || !hF) return [...p, "il faut les deux morceaux de [EF]"];
+  const milieuCode = !!hE.code && hE.code === hF.code;
+  const vraiMilieu = Math.abs(L.d(E, K) - L.d(K, F)) < 0.02;
+  if (milieuCode !== vraiMilieu) p.push(`codage du milieu ${milieuCode ? "présent" : "absent"}, point ${vraiMilieu ? "au" : "hors du"} milieu`);
+  const a = L.P[dr.b], k = L.P[K], f = L.P[F], e = L.P[E];
+  const cos = Math.abs((a.x - k.x) * (f.x - e.x) + (a.y - k.y) * (f.y - e.y)) / (Math.hypot(a.x - k.x, a.y - k.y) * Math.hypot(f.x - e.x, f.y - e.y));
+  const carre = (L.c.angles ?? []).some((x: any) => x.sommet === K && x.droit);
+  if (carre !== cos < 0.01) p.push(`petit carré ${carre ? "présent" : "absent"}, droite ${cos < 0.01 ? "" : "non "}perpendiculaire`);
+  if (!carre && cos < 0.4) p.push("un biais trop faible pour se voir");
+  if ((L.c.angles ?? []).some((x: any) => x.texte)) p.push("le dessin écrit un angle");
+  return [...p, ...vfMed(q, milieuCode && carre, `${milieuCode ? "milieu" : "hors milieu"}, ${carre ? "perpendiculaire" : "en biais"}`)];
+}
+/** « PF = 5 cm » → [P, F, 5]. */
+const egaliteMed = (t: string) => { const m = t.match(/\b([A-Z])([A-Z]) = (\d+(?:,\d+)?) cm\.$/); return m ? { X: m[1], Y: m[2], v: num(m[3]) } : null; };
+function corrVfMedPropriete(q: Q): string[] {
+  const p = vfMedBase(q);
+  const L = lireConstr(q);
+  const e = egaliteMed(q.text);
+  if (!L || !e) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const autres = L.c.points.filter((x: any) => !x.cache && x.id !== e.X).map((x: any) => x.id);
+  if (autres.length !== 2 || !autres.includes(e.Y)) return [...p, "extrémités du segment non lues"];
+  const E = autres.find((x: string) => x !== e.Y)!;
+  const tE = L.seg(e.X, E)?.texte, tF = L.seg(e.X, e.Y)?.texte;
+  if (tF) p.push("le dessin écrit la longueur demandée");
+  const a = longueursLues(String(tE ?? ""))[0]?.v;
+  if (a == null || Math.abs(a - L.d(e.X, E)) > 0.02) return [...p, `${e.X}${E} écrit ${tE}, dessiné ${L.d(e.X, E).toFixed(2)}`];
+  // La médiatrice dessinée : passe par le milieu codé, petit carré. P est-il dessus ?
+  const dr = (L.c.droites ?? [])[0];
+  if (!dr || !(L.c.angles ?? []).some((x: any) => x.droit)) return [...p, "il faut la médiatrice codée"];
+  const sur = Math.abs(L.d(e.X, E) - L.d(e.X, e.Y)) < 0.02;
+  if (!sur && Math.abs(L.d(e.X, E) - L.d(e.X, e.Y)) < 0.6) p.push("point presque sur la médiatrice");
+  return [...p, ...vfMed(q, egal(e.v, L.d(e.X, e.Y)) && sur, `${e.X}${e.Y} ≈ ${L.d(e.X, e.Y).toFixed(2)} cm`)];
+}
+function corrVfMedReciproque(q: Q): string[] {
+  const p = vfMedBase(q);
+  const L = lireConstr(q);
+  const m = q.text.match(/^Vrai ou faux : ([A-Z]) est sur la médiatrice de \[([A-Z])([A-Z])\]\.$/);
+  if (!L || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const [, X, E, F] = m;
+  const [a, b] = [longueursLues(String(L.seg(X, E)?.texte ?? ""))[0]?.v, longueursLues(String(L.seg(X, F)?.texte ?? ""))[0]?.v];
+  if (a == null || b == null) return [...p, "les deux longueurs doivent être écrites"];
+  if (Math.abs(a - L.d(X, E)) > 0.02 || Math.abs(b - L.d(X, F)) > 0.02) p.push("longueurs écrites ≠ dessinées");
+  if ((L.c.droites ?? []).length) p.push("la médiatrice est dessinée : la réponse se voit sans raisonner");
+  return [...p, ...vfMed(q, egal(a, b), `${a} et ${b}`)];
+}
+function corrVfMedConstruire(q: Q): string[] {
+  const p = vfMedBase(q);
+  const L = lireConstr(q);
+  const m = q.text.match(/^Vrai ou faux : \(([A-Z])([A-Z])\) est la médiatrice de \[([A-Z])([A-Z])\]\.$/);
+  if (!L || !m) return [...p, `phrase ou figure non lues : ${q.text}`];
+  const [, X, Y, E, F] = m;
+  if (!(L.c.droites ?? []).some((d: any) => (d.a === X && d.b === Y) || (d.a === Y && d.b === X))) p.push(`la droite (${X}${Y}) n’est pas tracée`);
+  codesHonnetes(L, X, E, F, p);
+  codesHonnetes(L, Y, E, F, p);
+  if (L.code(X, E, F) && L.code(Y, E, F) && L.seg(X, E)?.code === L.seg(Y, E)?.code) p.push("les deux points ont le même codage");
+  return [...p, ...vfMed(q, L.code(X, E, F) && L.code(Y, E, F), "codages")];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  mediatrice_definition_tpl_vf_figure: corrVfMedDefinition,
+  mediatrice_propriete_tpl_vf_point: corrVfMedPropriete,
+  mediatrice_propriete_tpl_vf_reciproque: corrVfMedReciproque,
+  mediatrice_construire_tpl_vf_deux_points: corrVfMedConstruire,
   mediatrice_definition_tpl_vrai_faux: corrigerDefVraiFaux,
   mediatrice_definition_tpl_completer: corrigerDefCompleter,
   mediatrice_definition_tpl_trois_droites: corrigerDefTroisDroites,
