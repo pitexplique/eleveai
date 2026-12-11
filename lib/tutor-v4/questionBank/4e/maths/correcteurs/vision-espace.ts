@@ -691,7 +691,58 @@ function corrigerCompleter(q: Q): string[] {
   return [...hauteursCoherentes(q), ...nombreAttendu(q, plein - c.length)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le solide du canvas
+// (sa sorte, ses pointillés, ses cubes) et on refait la phrase.
+const VF_NOMS: Record<string, string> = { "un cube": "cube", "un pavé droit": "pave_droit", "un prisme droit": "prisme", "une pyramide": "pyramide", "un cylindre": "cylindre", "un cône": "cone", "une boule": "boule" };
+const VF_COMPTES: Record<string, Record<string, number>> = {
+  cube: { faces: 6, arêtes: 12, sommets: 8 },
+  pave_droit: { faces: 6, arêtes: 12, sommets: 8 },
+  prisme: { faces: 5, arêtes: 9, sommets: 6 },
+  pyramide: { faces: 5, arêtes: 8, sommets: 5 },
+  "pyramide-tri": { faces: 4, arêtes: 6, sommets: 4 },
+};
+function corrVfVision4e(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : ce solide est (.+)\.$/))) {
+    if (cv?.kind !== "solide_3d" || cv.display?.showLabels) return [...p, "il faut le solide, sans légende"];
+    const k = VF_NOMS[m[1]];
+    if (!k) return [...p, `solide ${m[1]}`];
+    // un cube est aussi un pavé et un prisme : la phrase serait vraie des deux façons
+    if (cv.solide === "cube" && (k === "pave_droit" || k === "prisme")) return [...p, "phrase ambiguë (un cube est un pavé)"];
+    vrai = k === cv.solide;
+  } else if ((m = t.match(/^Vrai ou faux : ce solide a (\d+) (faces|arêtes|sommets)\.$/))) {
+    if (cv?.kind !== "solide_3d") return [...p, "il faut le solide dessiné"];
+    const n = VF_COMPTES[cv.solide === "pyramide" && cv.baseTriangulaire ? "pyramide-tri" : cv.solide];
+    if (!n) return [...p, `solide ${cv.solide} sans faces planes`];
+    vrai = Number(m[1]) === n[m[2]];
+  } else if ((m = t.match(/^Vrai ou faux : \[([A-Z])([A-Z])\] est une arête cachée\.$/))) {
+    if (cv?.kind !== "repere3d") return [...p, "il faut la perspective"];
+    const i = cv.points.findIndex((x: any) => x.label === m![1]), j = cv.points.findIndex((x: any) => x.label === m![2]);
+    const s = cv.segments.find((x: any) => (x.de === i && x.a === j) || (x.de === j && x.a === i));
+    if (!s) return [...p, `[${m[1]}${m[2]}] n'est pas une arête dessinée`];
+    vrai = !!s.pointille;
+  } else if ((m = t.match(/^Vrai ou faux : la vue (de dessus|de face) a (\d+) carreaux\.$/))) {
+    if (cv?.solide !== "assemblage_cubes" || !cv.cubes) return [...p, "il faut un assemblage de cubes"];
+    if (cv.display?.showLabels) p.push("le dessin écrit le nombre de cubes");
+    const c = cv.cubes as { x: number; y: number; z: number }[];
+    const n = new Set(c.map((k) => (m![1] === "de dessus" ? `${k.x},${k.y}` : `${k.x},${k.z}`))).size;
+    vrai = Number(m[2]) === n;
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  vision_reconnaitre_tpl_vf_nom: corrVfVision4e,
+  vision_reconnaitre_tpl_vf_compter: corrVfVision4e,
+  vision_representation_tpl_vf_cachee: corrVfVision4e,
+  vision_vues_tpl_vf_carreaux: corrVfVision4e,
   "4e_vision_reconnaitre_tpl_1_nommer": corrigerNommer,
   // 03/11/2026 : le même dessin, en situation (★3).
   "4e_vision_reconnaitre_tpl_4_nommer_situation": corrigerNommer,

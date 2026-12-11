@@ -408,7 +408,87 @@ const EXPL_SECTION_MESURE = (calc: string, rep: string) =>
   `Calcul : ${calc}.\n\n` +
   `Conclusion : la réponse est ${rep}. ⚠️ Pour un cône ou une pyramide, la section garde la forme de la base mais RÉTRÉCIT en montant.`;
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le solide est dessiné, la
+// phrase tient en 5 à 9 mots.
+// Correcteur : correcteurs/vision-espace.ts (corrVfVision4e, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfVi(text: string, vrai: boolean, explication: string, canvas: unknown) {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas };
+}
+/** Les confusions classiques : pyramide/cône, prisme/pavé, cylindre/prisme, boule/cylindre. */
+const CONFUSIONS: Record<string, SolideKind[]> = {
+  cube: ["pyramide", "cylindre"],
+  pave_droit: ["cube", "pyramide"],
+  prisme: ["pyramide", "pave_droit"],
+  pyramide: ["cone", "prisme"],
+  cylindre: ["cone", "prisme"],
+  cone: ["pyramide", "cylindre"],
+  boule: ["cylindre", "cone"],
+};
+const NOM_VF: Record<string, string> = { cube: "un cube", pave_droit: "un pavé droit", prisme: "un prisme droit", pyramide: "une pyramide", cylindre: "un cylindre", cone: "un cône", boule: "une boule" };
+/** ★1 : nommer le solide dessiné. */
+function genVfVisionNom() {
+  const k = randomChoice(Object.keys(CONFUSIONS)) as SolideKind;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice(CONFUSIONS[k]);
+  return vfVi(
+    `Vrai ou faux : ce solide est ${NOM_VF[dit]}.`,
+    vrai,
+    `C'est ${NOM_VF[k]} : ${parKind(k).signe}.`,
+    dessine(k),
+  );
+}
+/** ★1 : compter faces, arêtes, sommets ; pièges : un autre compte du même solide, les seuls visibles. */
+function genVfVisionCompter() {
+  const s = randomChoice(A_COMPTER);
+  const quoi = randomChoice(["faces", "arêtes", "sommets"]);
+  const juste = s.n[quoi];
+  const vrai = Math.random() < 0.5;
+  const pieges = [...Object.values(s.n), juste - 1, juste - 2].filter((x) => x > 0 && x !== juste);
+  const dit = vrai ? juste : randomChoice(pieges);
+  return vfVi(`Vrai ou faux : ce solide a ${dit} ${quoi}.`, vrai, EXPL_COMPTER(s.detail, juste, quoi), dessine(s.kind, s.tri));
+}
+/** ★2 : perspective cavalière : une arête cachée est en pointillés. */
+function genVfVisionCachee() {
+  const p = perspective();
+  const cachees = p.segs.filter((x) => x.cachee), vues = p.segs.filter((x) => !x.cachee);
+  const vrai = Math.random() < 0.5;
+  const s = randomChoice(vrai ? cachees : vues);
+  return vfVi(
+    `Vrai ou faux : ${nomArete(p, s)} est une arête cachée.`,
+    vrai,
+    `En perspective cavalière, les arêtes cachées sont en POINTILLÉS. ${nomArete(p, s)} est ${vrai ? "en pointillés : elle est cachée" : "en trait plein : on la voit"}.`,
+    p.canvas,
+  );
+}
+/** ★1 : la vue de dessus d'un assemblage : une colonne = un carreau. */
+function genVfVisionVue() {
+  const h = Array.from({ length: entre(1, 2) }, () => Array.from({ length: entre(2, 4) }, () => entre(1, 3)));
+  const c = colonnes(h);
+  const v = vuesCubes(c);
+  const [nom, n] = randomChoice([["de dessus", v.dessus], ["de face", v.face]] as const);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : randomChoice([v.total, n + 1, n - 1, nom === "de dessus" ? v.face : v.dessus].filter((x) => x > 0 && x !== n));
+  return vfVi(
+    `Vrai ou faux : la vue ${nom} a ${dit} carreaux.`,
+    vrai,
+    nom === "de dessus" ? `De dessus, chaque colonne donne UN carreau, quelle que soit sa hauteur : ${n} carreaux.` : `De face, on voit le plus haut cube de chaque rangée : ${n} carreaux.`,
+    assemblage(c),
+  );
+}
+function gabVfVi(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "vision_espace", microId, difficulty, theme: "neutral", hint, tags: ["vision_espace", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const visionEspaceBank: TutorBankItemV4[] = [
+  gabVfVi("vision_reconnaitre_tpl_vf_nom", "vision_reconnaitre", 1, "Regarde les faces : planes ou courbes, base et sommet.", genVfVisionNom),
+  gabVfVi("vision_reconnaitre_tpl_vf_compter", "vision_reconnaitre", 1, "Compte par groupes : dessous, dessus, tour.", genVfVisionCompter),
+  gabVfVi("vision_representation_tpl_vf_cachee", "vision_representation", 2, "Caché = en pointillés.", genVfVisionCachee),
+  gabVfVi("vision_vues_tpl_vf_carreaux", "vision_vues", 1, "De dessus, une colonne = un carreau.", genVfVisionVue),
   /* =========================================================================
      VISION_RECONNAITRE — la puce 4e-D-espace-4
   ========================================================================= */
