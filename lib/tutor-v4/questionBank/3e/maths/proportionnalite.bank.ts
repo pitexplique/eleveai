@@ -1795,9 +1795,172 @@ ${x2} → ?`,
   tags: ["prop_proportionnalite", "defi", "evolution", "short"],
 },
 ];
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». En 3e on monte d'un cran :
+// FONCTION LINÉAIRE (droite par l'origine, image lue sur la droite) et
+// POURCENTAGES D'ÉVOLUTION (taux et coefficient multiplicateur lus sur deux
+// barres). Le dessin n'écrit pas la réponse. Pièges : droite qui ne passe pas
+// par l'origine, ajouter au lieu de multiplier, l'écart lu comme un %, × 1,02
+// au lieu de × 1,2, le mauvais sens. Correcteur : correcteurs/proportionnalite.ts.
+// =====================================================================
+type QVf3e = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfPr3e(text: string, vrai: boolean, explanation: string, canvas: unknown): QVf3e {
+  return { text, format: "qcm", choices: shuffle(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas: canvas as any };
+}
+/** Un nombre à la française, arrondi au centième : 7,5. */
+const frPr = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
+const motPr = (v: boolean) => (v ? "c'est vrai" : "c'est faux");
+/** Le repère du coach, sans titre ; bas = −pas des graduations (sinon les nombres sortent du cadre). */
+function repere3e(points: { x: number; y: number }[], droite?: { a: number; b: number }, verticale?: number) {
+  const xmax = Math.max(...points.map((p) => p.x)) + 1;
+  const ymax = Math.min(32, Math.max(...points.map((p) => p.y), droite ? droite.a * xmax + droite.b : 0) + 2);
+  let ymin = -1;
+  for (let pas = 1; pas <= 4; pas++) {
+    const ecart = 240 / Math.max(1, ymax + pas);
+    if (Math.max(1, Math.ceil(16 / ecart)) === pas) { ymin = -pas; break; }
+  }
+  return {
+    kind: "fonctionGraphique" as const,
+    xmin: -1, xmax, ymin, ymax,
+    grille: true,
+    courbes: droite ? [{ id: "d", type: droite.b === 0 ? ("lineaire" as const) : ("affine" as const), a: droite.a, b: droite.b, couleur: "#94a3b8" }] : [],
+    points: points.map((p) => ({ x: p.x, y: p.y, couleur: "#2563eb" })),
+    misesEnEvidence: verticale !== undefined ? [{ verticale: { x: verticale, couleur: "#dc2626" } }] : undefined,
+    size: { width: 320, height: 240 },
+  };
+}
+/** ★1 : fonction linéaire ou pas ? Pièges : droite qui ne passe pas par l'origine, points non alignés. */
+function genVfLineaire3e(): QVf3e {
+  const forme = randomChoice(["lin", "lin", "lin", "affine", "affine", "courbe"] as const);
+  const vrai = forme === "lin";
+  let pts: { x: number; y: number }[];
+  let droite: { a: number; b: number } | undefined;
+  let b = 0;
+  if (forme === "courbe") pts = Array.from({ length: randomChoice([4, 5]) + 1 }, (_, x) => ({ x, y: x * x }));
+  else {
+    const k = randomInt(2, 4);
+    b = forme === "lin" ? 0 : randomInt(2, 4);
+    const n = Math.min(6, Math.floor((28 - b) / k));
+    pts = Array.from({ length: n + 1 }, (_, x) => ({ x, y: k * x + b }));
+    droite = { a: k, b };
+  }
+  return vfPr3e(
+    "Vrai ou faux : ce graphique représente une fonction linéaire.",
+    vrai,
+    "Définition : une fonction linéaire x ↦ ax se représente par une DROITE qui passe par l'ORIGINE.\n\n" +
+      "Méthode : on vérifie que les points sont alignés, puis que la droite passe par (0 ; 0).\n\n" +
+      (forme === "lin" ? "Calcul : les points sont alignés sur une droite qui passe par l'origine.\n\n"
+        : forme === "affine" ? `Calcul : les points sont alignés, mais pour 0 on lit ${b} : la droite ne passe pas par l'origine (fonction affine).\n\n`
+        : "Calcul : le graphique passe par l'origine, mais les points ne sont pas alignés.\n\n") +
+      `Conclusion : ${motPr(vrai)}.`,
+    repere3e(pts, droite),
+  );
+}
+/** ★1 : tableau de proportionnalité à coefficient décimal ? Pièges : ajouter toujours le même nombre, une case fausse. */
+function genVfTableau3e(): QVf3e {
+  const s = new Set<number>();
+  while (s.size < 3) s.add(2 * randomInt(1, 6));
+  const h = [...s].sort((a, b) => a - b);
+  const k = randomChoice([1.5, 2.5, 0.5, 3, 4, 1.2]);
+  const vrai = Math.random() < 0.5;
+  let bas = h.map((x) => Math.round(k * x * 100) / 100);
+  if (!vrai) {
+    if (Math.random() < 0.6) bas = h.map((x) => Math.round((x + (k - 1) * h[0]) * 100) / 100);
+    else { const j = randomInt(1, 2); bas[j] += randomChoice([-1, 1]); }
+  }
+  // Le piège « ajouter » peut retomber sur un tableau juste (k = 1) : jamais ici, k ≠ 1 et h[0] < h[1].
+  return vfPr3e(
+    "Vrai ou faux : ce tableau est de proportionnalité.",
+    vrai,
+    "Définition : un tableau est de proportionnalité quand on passe du haut au bas en multipliant TOUJOURS par le même nombre.\n\n" +
+      "Méthode : on divise chaque nombre du bas par celui du haut.\n\n" +
+      `Calcul : ${h.map((x, i) => `${frPr(bas[i])} ÷ ${x} = ${frPr(bas[i] / x)}`).join(" ; ")}.\n\n` +
+      `Conclusion : ${vrai ? "toujours le même nombre" : "pas toujours le même nombre"}, ${motPr(vrai)}.`,
+    {
+      kind: "tableau_proportionnalite",
+      rows: 2,
+      cols: 3,
+      values: [h.map(frPr), bas.map(frPr)],
+      missing: [],
+      display: { showRowLabels: false, showColLabels: false, showMissing: false, showGrid: true },
+    },
+  );
+}
+/** ★2 : image lue sur la droite d'une fonction linéaire (trait rouge). Pièges : la graduation voisine, ajouter au lieu de multiplier. */
+function genVfImage3e(): QVf3e {
+  const k = randomInt(2, 4);
+  const n = Math.min(7, Math.floor(28 / k));
+  const x0 = randomInt(2, n - 1);
+  const juste = k * x0;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([juste + k, juste - k, x0 + k].filter((y) => y > 0 && y !== juste));
+  return vfPr3e(
+    `Vrai ou faux : l'image de ${x0} est ${dit}.`,
+    vrai,
+    "Définition : l'image de x se lit sur l'axe VERTICAL, au point de la droite d'abscisse x.\n\n" +
+      `Méthode : on part de ${x0} sur l'axe horizontal (le trait rouge), on monte jusqu'à la droite, on lit sur l'axe vertical.\n\n` +
+      `Calcul : la fonction est x ↦ ${k}x : ${k} × ${x0} = ${juste}.\n\n` +
+      `Conclusion : ${motPr(vrai)}.`,
+    repere3e(Array.from({ length: n + 1 }, (_, x) => ({ x, y: k * x })), { a: k, b: 0 }, x0),
+  );
+}
+/** ★2 : évolution lue sur deux barres, en % ou en coefficient multiplicateur. */
+function genVfEvolution3e(): QVf3e {
+  for (;;) {
+    const avant = randomChoice([20, 40, 50, 60, 80, 100]);
+    const p = randomChoice([10, 20, 25, 50]);
+    const hausse = Math.random() < 0.5;
+    const d = (avant * p) / 100;
+    if (!Number.isInteger(d / 5)) continue;
+    const apres = hausse ? avant + d : avant - d;
+    const step = avant % 10 === 0 && apres % 10 === 0 ? 10 : 5;
+    if (Math.max(avant, apres) / step > 24) continue;
+    const vrai = Math.random() < 0.5;
+    const coeff = 1 + (hausse ? p : -p) / 100;
+    let text: string;
+    if (Math.random() < 0.5) {
+      // Taux : pièges = l'écart lu comme un %, le mauvais sens.
+      const pieges = [{ h: hausse, v: d }, { h: !hausse, v: p }].filter((x) => !(x.h === hausse && x.v === p));
+      const dit = vrai ? { h: hausse, v: p } : randomChoice(pieges);
+      text = `Vrai ou faux : la valeur ${dit.h ? "augmente" : "diminue"} de ${dit.v} %.`;
+    } else {
+      // Coefficient : pièges = le mauvais sens (1 − t au lieu de 1 + t), × t seul, × 1,0t.
+      const pieges = [1 - (hausse ? p : -p) / 100, p / 100, ...(p % 10 === 0 ? [1 + (hausse ? p : -p) / 1000] : [])].filter((c) => Math.abs(c - coeff) > 1e-9);
+      const dit = vrai ? coeff : randomChoice(pieges);
+      text = `Vrai ou faux : on a multiplié par ${frPr(dit)}.`;
+    }
+    return vfPr3e(
+      text,
+      vrai,
+      "Définition : évoluer de t % revient à multiplier par 1 + t/100 (hausse) ou 1 − t/100 (baisse) ; le taux se calcule sur la valeur de DÉPART.\n\n" +
+        "Méthode : on lit les deux barres, on calcule l'écart, puis écart ÷ valeur de départ.\n\n" +
+        `Calcul : ${avant} → ${apres}, écart ${d} ; ${d} ÷ ${avant} = ${frPr(d / avant)}, soit ${hausse ? "+" : "−"}${p} %, coefficient ${frPr(coeff)}.\n\n` +
+        `Conclusion : ${motPr(vrai)}.`,
+      {
+        kind: "stat_graph",
+        graphType: "barres",
+        data: [{ label: "Avant", value: avant }, { label: "Après", value: apres }],
+        display: { showValues: false, showLabels: true, showAxis: true, step },
+      },
+    );
+  }
+}
+function gabVfPr3e(id: string, microId: string, difficulty: number, hint: string, generate: () => QVf3e): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "prop_proportionnalite", microId, difficulty, theme: "neutral", hint, tags: ["prop_proportionnalite", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+const VF_PROPORTIONNALITE_3E: TutorBankItemV4[] = [
+  gabVfPr3e("3e_prop_reconnaitre_tpl_vf_lineaire", "prop_reconnaitre", 1, "Une droite qui passe par l'origine ?", genVfLineaire3e),
+  gabVfPr3e("3e_prop_table_tpl_vf_tableau", "prop_table", 1, "Divise chaque nombre du bas par celui du haut : est-ce toujours pareil ?", genVfTableau3e),
+  gabVfPr3e("3e_prop_quatrieme_tpl_vf_image", "prop_quatrieme", 2, "Pars du trait rouge, monte jusqu'à la droite, lis sur l'axe vertical.", genVfImage3e),
+  gabVfPr3e("3e_prop_evolution_tpl_vf_barres", "prop_evolution", 2, "Lis les deux barres ; l'écart se compare à la valeur de DÉPART.", genVfEvolution3e),
+];
+
 // 28/10 : les anciens gabarits (1 ou 2 phrases chacun) sont remplacés par le
 // renfort ; on garde les items figés.
 export const proportionnaliteBank: TutorBankItemV4[] = [
+  ...VF_PROPORTIONNALITE_3E,
   ...anciens3e.filter((item) => item.kind === "fixed"),
   ...proportionnaliteRenfort3e,
 ];
