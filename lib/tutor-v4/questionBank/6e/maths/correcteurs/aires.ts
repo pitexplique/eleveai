@@ -1112,7 +1112,57 @@ function corrigerProblemeNeuf(q: Q): string[] {
   return inconnue(q);
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte les carreaux du
+// quadrillage ou on relit les côtés du rectangle, et on décide nous-mêmes.
+function corrVfAire(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const c = q.canvas as any;
+  let vrai: boolean | null = null;
+  if (c?.kind === "figure_libre") {
+    if (c.display?.showCellLabels) p.push("le dessin écrit les nombres");
+    const cs = casesFig(q) ?? [];
+    if (new Set(cs.map((x) => x.join(","))).size !== cs.length) p.push("deux cases au même endroit");
+    const mc = t.match(/(\d+) carreaux/);
+    const md = t.match(/1 dm² (?:=|vaut) (\d+) cm²/);
+    if (/même aire/.test(t)) {
+      const ms = morceaux(cs);
+      if (ms.length !== 2) return [...p, `deux figures attendues, lu ${ms.length}`];
+      vrai = ms[0].length === ms[1].length;
+    } else if (md) {
+      if (c.grid.rows !== 10 || c.grid.cols !== 10 || cs.length) p.push("il faut le carré de 10 × 10 vide");
+      vrai = Number(md[1]) === c.grid.rows * c.grid.cols;
+    } else if (mc) {
+      if (morceaux(cs).length !== 1) p.push("figure en plusieurs morceaux");
+      vrai = Number(mc[1]) === cs.length;
+    } else return [...p, `phrase non lue : ${t}`];
+  } else if (c?.kind === "quadrilatere") {
+    const k = cotesQuad(q);
+    if (!k) return [...p, "côtés illisibles"];
+    p.push(...formeDessinee(q, k.carre));
+    const mu = t.match(/se mesure en ([a-z]+[²³]?)\./);
+    const ma = t.match(/(\d+) (cm|m|dm)²/);
+    if (mu) vrai = mu[1] === `${k.u}²`;
+    else if (ma) {
+      if (/carré/.test(t) !== k.carre) p.push("carré dans le texte et pas sur le dessin (ou l’inverse)");
+      if (ma[2] !== k.u) p.push(`unité ${ma[2]}² pour des côtés en ${k.u}`);
+      vrai = Number(ma[1]) === k.L * k.l;
+    } else return [...p, `phrase non lue : ${t}`];
+  } else return ["il faut un quadrillage ou un rectangle coté"];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  aire_compter_tpl_vf_carreaux: corrVfAire,
+  aire_comprendre_tpl_vf_unite: corrVfAire,
+  aire_convertir_tpl_vf_dm2: corrVfAire,
+  aire_rectangle_tpl_vf_aire: corrVfAire,
+  aire_carre_tpl_vf_aire: corrVfAire,
+  aire_comparer_tpl_vf_meme: corrVfAire,
+
   // ⭐ 07/11/2026
   aire_comprendre_tpl_e1_mesure: corrigerComprendreSens,
   aire_comprendre_tpl_e1_vrai: corrigerComprendreSens,

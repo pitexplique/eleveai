@@ -2684,7 +2684,121 @@ function gabaritAire(id: string, notionId: string, microId: string, difficulty: 
   return { kind: "template", id, niveau: "6e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "template"], generate } as TutorBankItemV4;
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une figure, une phrase de 6 à 9 mots, la réponse se LIT sur
+// le dessin (qui ne l'écrit pas). Pièges : l'aire confondue avec le périmètre,
+// L + l, 4 × c pour le carré, cm au lieu de cm², 1 dm² = 10 cm².
+// Correcteurs : correcteurs/aires.ts (corrVfAire, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfDessinA(text: string, vrai: boolean, calcul: string, canvas: unknown): QAire {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(calcul), canvas } as QAire;
+}
+const autreQueA = (juste: number, faux: number[]) => { const f = faux.filter((x) => x > 0 && x !== juste); return f[randomInt(0, f.length - 1)]; };
+/** Le périmètre (en côtés de carreau) d'un ensemble de cases. */
+function perimetreCases(cs: [number, number][]) {
+  const s = new Set(cs.map((c) => c.join(",")));
+  let n = 0;
+  for (const [r, c] of cs) for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!s.has(`${r + dr},${c + dc}`)) n++;
+  return n;
+}
+/** ★1 aire_compter : des rangées de carreaux ; piège = le périmètre. */
+function genVfAireCarreaux(): QAire {
+  const lignes = Array.from({ length: randomInt(2, 4) }, () => randomInt(2, 7));
+  const fig = lignesDeCarreaux(lignes);
+  const n = lignes.reduce((a, b) => a + b, 0);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreQueA(n, [perimetreCases(fig.grid.filledCells as [number, number][]), n + 1, n - 1, n + 2]);
+  return vfDessinA(
+    pick([`Vrai ou faux : l’aire est de ${dit} carreaux.`, `Vrai ou faux : cette figure couvre ${dit} carreaux.`]),
+    vrai,
+    `On compte les carreaux rangée par rangée : ${lignes.join(" + ")} = ${n} carreaux. (Le tour de la figure, c’est le périmètre.)`,
+    fig,
+  );
+}
+/** ★1 aire_comprendre : quelle unité pour l'aire de ce rectangle coté ? */
+function genVfAireUnite(): QAire {
+  const u = pick(["cm", "m", "dm"]);
+  const L = randomInt(3, 9), l = randomInt(2, L - 1);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${u}²` : pick([u, `${u}³`]);
+  return vfDessinA(
+    `Vrai ou faux : son aire se mesure en ${dit}.`,
+    vrai,
+    `Les côtés sont en ${u} : l’aire se mesure en ${u}² (des carrés de 1 ${u} de côté). Le ${u} sert aux longueurs, le ${u}³ aux volumes.`,
+    rectangleCote(L, l, u, false),
+  );
+}
+/** ★2 aire_convertir : le carré de 1 dm partagé en 100 carrés de 1 cm. */
+function genVfAireDm2(): QAire {
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? 100 : pick([10, 1000]);
+  return vfDessinA(
+    pick([`Vrai ou faux : 1 dm² = ${dit} cm².`, `Vrai ou faux : 1 dm² vaut ${dit} cm².`]),
+    vrai,
+    `Le carré de 1 dm de côté a 10 rangées de 10 carrés de 1 cm : 10 × 10 = 100. Donc 1 dm² = 100 cm².`,
+    carreDecoupe([]),
+  );
+}
+/** ★1 aire_rectangle : L × l ; pièges = périmètre, L + l. */
+function genVfAireRectangle(): QAire {
+  const u = pick(["cm", "m"]);
+  const L = randomInt(3, 9), l = randomInt(2, L - 1);
+  const A = L * l;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? A : autreQueA(A, [2 * (L + l), L + l, A + L]);
+  return vfDessinA(
+    pick([`Vrai ou faux : son aire est ${dit} ${u}².`, `Vrai ou faux : l’aire du rectangle est ${dit} ${u}².`]),
+    vrai,
+    `Aire = longueur × largeur = ${L} × ${l} = ${A} ${u}².`,
+    rectangleCote(L, l, u, false),
+  );
+}
+/** ★1 aire_carre : c × c ; pièges = 4 × c, 2 × c. */
+function genVfAireCarre(): QAire {
+  const u = pick(["cm", "m"]);
+  const c = randomInt(2, 9);
+  const A = c * c;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? A : autreQueA(A, [4 * c, 2 * c, A + c]);
+  return vfDessinA(
+    pick([`Vrai ou faux : l’aire du carré est ${dit} ${u}².`, `Vrai ou faux : ce carré mesure ${dit} ${u}².`]),
+    vrai,
+    `Aire = côté × côté = ${c} × ${c} = ${A} ${u}². (4 × ${c} = ${4 * c} ${u}, c’est le périmètre.)`,
+    rectangleCote(c, c, u, true),
+  );
+}
+/** ★2 aire_comparer : deux rectangles de carreaux, même aire ou pas ? */
+function genVfAireMeme(): QAire {
+  const [a, b, c, d] = pick([[2, 6, 3, 4], [2, 4, 1, 8], [3, 6, 2, 9], [2, 8, 4, 4], [2, 3, 1, 6], [2, 5, 1, 10], [3, 4, 2, 6]] as const);
+  const vrai = Math.random() < 0.5;
+  const cases: [number, number][] = [];
+  for (let r = 0; r < a; r++) for (let k = 0; k < b; k++) cases.push([r, k]);
+  const droite: [number, number][] = [];
+  for (let r = 0; r < c; r++) for (let k = 0; k < d; k++) droite.push([r, b + 1 + k]);
+  if (!vrai) {
+    if (Math.random() < 0.5) droite.pop();
+    else droite.push([c, b + 1]);
+  }
+  const n2 = droite.length;
+  return vfDessinA(
+    pick([`Vrai ou faux : les deux figures ont la même aire.`, `Vrai ou faux : ces deux figures ont la même aire.`]),
+    vrai,
+    `À gauche : ${a} × ${b} = ${a * b} carreaux. À droite : ${n2} carreaux. ${vrai ? "Même aire, même si les formes sont différentes." : "Les aires sont différentes."}`,
+    { kind: "figure_libre" as const, grid: { rows: Math.max(a, c + 1) + 1, cols: b + 1 + d + 1, filledCells: [...cases, ...droite] }, display: { showGrid: true, showFilled: true, showPerimeter: true }, size: { cellSize: 24, padding: 14 } },
+  );
+}
+
 export const airesBank: TutorBankItemV4[] = [
+  gabaritAire("aire_compter_tpl_vf_carreaux", "aire_unite", "aire_compter", 1, "Compte les carreaux, pas les côtés du tour.", genVfAireCarreaux),
+  gabaritAire("aire_comprendre_tpl_vf_unite", "aire_unite", "aire_comprendre", 1, "Une aire se mesure avec des carrés : cm², m²…", genVfAireUnite),
+  gabaritAire("aire_convertir_tpl_vf_dm2", "aire_unite", "aire_convertir", 2, "Compte les rangées du grand carré, et les carrés par rangée.", genVfAireDm2),
+  gabaritAire("aire_rectangle_tpl_vf_aire", "aire_surface", "aire_rectangle", 1, "Aire du rectangle = longueur × largeur.", genVfAireRectangle),
+  gabaritAire("aire_carre_tpl_vf_aire", "aire_surface", "aire_carre", 1, "Aire du carré = côté × côté.", genVfAireCarre),
+  gabaritAire("aire_comparer_tpl_vf_meme", "aire_surface", "aire_comparer", 2, "Compte les carreaux de chaque figure.", genVfAireMeme),
+
   // =========================
   // AREA_COMPRENDRE
   // =========================
