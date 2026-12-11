@@ -30,6 +30,7 @@
 // le coefficient se COMPTE avant de se lire dans un triangle.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, nbL, nbT, pile, r6, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -480,7 +481,158 @@ function decorSchema(ep: Epreuve, n: number): string {
   ]);
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La loi de X est DESSINÉE en
+// diagramme en bâtons, axe gradué de 0,1 en 0,1, sans valeur écrite sur les
+// barres : on la LIT. Aides : ../../seconde/maths/vf-dessin.ts ; correcteur :
+// correcteurs/vf-variables-aleatoires.ts.
+// =====================================================================
+const gabVfLoi = gabaritVf("stmg", "va_loi_probabilite");
+const gabVfEsp = gabaritVf("stmg", "va_esperance");
+const gabVfBern = gabaritVf("stmg", "va_bernoulli");
+type LoiVf = { x: number[]; p: number[] };
+/** Une loi : n valeurs entières croissantes, des probabilités en dixièmes (≥ 0,1) de somme 1. */
+function loiVf(n = ent(3, 4), xmin = -3, xmax = 6): LoiVf {
+  const xs = new Set<number>();
+  while (xs.size < n) xs.add(ent(xmin, xmax));
+  const x = [...xs].sort((a, b) => a - b);
+  const p = x.map(() => 1);
+  for (let k = n; k < 10; k++) p[ent(0, n - 1)]++;
+  return { x, p: p.map((v) => v / 10) };
+}
+const espVf = (l: LoiVf) => r6(l.x.reduce((s, v, i) => s + v * l.p[i], 0));
+/** Le diagramme de la loi : une barre par valeur, hauteur = P(X = valeur), rien d'écrit sur les barres. */
+function diagLoiVf(l: LoiVf): CanvasFigure {
+  return {
+    kind: "stat_graph",
+    graphType: "barres",
+    title: "Loi de probabilité de X",
+    data: l.x.map((v, i) => ({ label: v < 0 ? `−${-v}` : String(v), value: l.p[i] })),
+    display: { showValues: false, showLabels: true, showAxis: true, step: 0.1, axeY: "P(X = k)" },
+  } as CanvasFigure;
+}
+/** ★1 : lire P(X = k). Pièges : la barre voisine, ±0,1. */
+function genVfLoiLire() {
+  const l = loiVf();
+  const i = ent(0, l.x.length - 1);
+  const juste = l.p[i];
+  const faux = [l.p[(i + 1) % l.x.length], r6(juste + 0.1), r6(juste - 0.1)].filter((v) => v !== juste && v > 0 && v < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : $P(X = ${l.x[i]}) = ${nbL(v)}$.`, vrai, `La barre de $${l.x[i]}$ monte jusqu'à $${nbL(juste)}$.`, diagLoiVf(l));
+}
+/** ★2 : P(X ⩽ k). Pièges : l'inégalité stricte, la barre seule, le contraire. */
+function genVfLoiInf() {
+  const l = loiVf(4);
+  const i = ent(1, 2);
+  const juste = r6(l.p.slice(0, i + 1).reduce((s, v) => s + v, 0));
+  const faux = [r6(juste - l.p[i]), l.p[i], r6(1 - juste)].filter((v) => v !== juste && v > 0 && v < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : $P(X \\leqslant ${l.x[i]}) = ${nbL(v)}$.`,
+    vrai,
+    `On additionne les barres de $${l.x[0]}$ à $${l.x[i]}$ compris : $${l.p.slice(0, i + 1).map(nbL).join(" + ")} = ${nbL(juste)}$.`,
+    diagLoiVf(l),
+  );
+}
+/** ★1 : la probabilité manquante du tableau = 1 − la somme des autres. Pièges : la somme des autres, ±0,1. */
+function genVfLoiManque() {
+  const l = loiVf();
+  const i = ent(0, l.x.length - 1);
+  const juste = l.p[i];
+  const autres = r6(1 - juste);
+  const faux = [autres, r6(juste + 0.1), r6(juste - 0.1)].filter((v) => v !== juste && v > 0 && v < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : la probabilité manquante vaut $${nbL(v)}$.`,
+    vrai,
+    `Les probabilités d'une loi font $1$ en tout : $1 - ${nbL(autres)} = ${nbL(juste)}$.`,
+    {
+      kind: "tableau_donnees",
+      title: "Loi de probabilité de X",
+      headers: ["xᵢ", ...l.x.map((v) => (v < 0 ? `−${-v}` : String(v)))],
+      rows: [{ label: "P(X = xᵢ)", values: l.p.map((v, k) => (k === i ? "?" : nbT(v))) }],
+    } as CanvasFigure,
+  );
+}
+/** ★2 : E(X). Pièges : la moyenne des valeurs sans les probabilités, ±1. */
+function genVfEsperance() {
+  for (;;) {
+    const l = loiVf(3, -2, 6);
+    const juste = espVf(l);
+    const moy = r6(l.x.reduce((s, v) => s + v, 0) / l.x.length);
+    const faux = [moy, r6(juste + 1), r6(juste - 1)].filter((v) => v !== juste && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9);
+    if (!faux.length) continue;
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    return vf(
+      `Vrai ou faux : $E(X) = ${nbL(v)}$.`,
+      vrai,
+      `$E(X) = ${l.x.map((x, i) => `${x < 0 ? `(${x})` : x} \\times ${nbL(l.p[i])}`).join(" + ")} = ${nbL(juste)}$.`,
+      diagLoiVf(l),
+    );
+  }
+}
+/** ★2 : X = gain du joueur ; favorable si E(X) > 0. */
+function genVfEspJeu() {
+  for (;;) {
+    const l = loiVf(3, -5, 5);
+    const e = espVf(l);
+    if (e === 0 || !l.x.some((v) => v < 0)) continue;
+    const mot = pile() ? "favorable" : "défavorable";
+    return vf(
+      `Vrai ou faux : $X$ est le gain ; le jeu est ${mot} au joueur.`,
+      (mot === "favorable") === e > 0,
+      `$E(X) = ${nbL(e)}$ : ${e > 0 ? "positive, le jeu est favorable" : "négative, le jeu est défavorable"} au joueur.`,
+      diagLoiVf(l),
+    );
+  }
+}
+/** Une loi de Bernoulli de paramètre p (dixièmes). */
+const bernVf = (p: number): LoiVf => ({ x: [0, 1], p: [r6(1 - p), p] });
+/** ★1 : le paramètre = P(X = 1). Piège : P(X = 0). */
+function genVfBernParam() {
+  let p = ent(1, 9) / 10;
+  if (p === 0.5) p = un([0.3, 0.7]);
+  const vrai = pile();
+  const v = vrai ? p : r6(1 - p);
+  return vf(`Vrai ou faux : $X$ suit la loi de Bernoulli de paramètre $${nbL(v)}$.`, vrai, `Le paramètre est $P(X = 1) = ${nbL(p)}$ (la barre de $1$).`, diagLoiVf(bernVf(p)));
+}
+/** ★1 : E(X) = p pour une loi de Bernoulli. Pièges : 1 − p, 0,5. */
+function genVfBernEsp() {
+  let p = ent(1, 9) / 10;
+  if (p === 0.5) p = un([0.2, 0.8]);
+  const vrai = pile();
+  const v = vrai ? p : un([r6(1 - p), 0.5]);
+  return vf(`Vrai ou faux : $E(X) = ${nbL(v)}$.`, vrai, `Pour une loi de Bernoulli, $E(X) = p = P(X = 1) = ${nbL(p)}$.`, diagLoiVf(bernVf(p)));
+}
+/** ★2 : ce diagramme est-il celui d'une loi de Bernoulli ? Non si les valeurs ne sont pas 0 et 1, ou s'il y en a trois. */
+function genVfBernReconnaitre() {
+  const p = ent(1, 9) / 10;
+  const vrai = pile();
+  const l = vrai ? bernVf(p) : pile() ? { x: [1, 2], p: [r6(1 - p), p] } : loiVf(3, 0, 2);
+  return vf(
+    `Vrai ou faux : ce diagramme est celui d'une loi de Bernoulli.`,
+    vrai,
+    vrai ? `Deux valeurs, $0$ et $1$, de probabilités $${nbL(r6(1 - p))}$ et $${nbL(p)}$ : c'est une loi de Bernoulli.` : `Une loi de Bernoulli ne prend que les valeurs $0$ et $1$ ; ici les valeurs sont $${l.x.join("$, $")}$.`,
+    diagLoiVf(l),
+  );
+}
+
 export const variablesAleatoiresBank: TutorBankItemV4[] = [
+  gabVfLoi("stmg_va_ecritures_tpl_vf_lire", "va_ecritures", 1, "P(X = k) : la hauteur de la barre de k.", genVfLoiLire),
+  gabVfLoi("stmg_va_calculer_tpl_vf_inf", "va_calculer_probabilites", 2, "X ⩽ k : on additionne les barres jusqu'à k COMPRIS.", genVfLoiInf),
+  gabVfLoi("stmg_va_somme_un_tpl_vf_manque", "va_somme_un", 1, "Les probabilités d'une loi font 1 en tout.", genVfLoiManque),
+  gabVfEsp("stmg_va_esp_calculer_tpl_vf_esperance", "va_esp_calculer", 2, "E(X) : chaque valeur fois sa probabilité, puis on additionne.", genVfEsperance),
+  gabVfEsp("stmg_va_esp_equitable_tpl_vf_jeu", "va_esp_jeu_equitable", 2, "Calcule E(X) : positive, le jeu est favorable ; négative, défavorable.", genVfEspJeu),
+  gabVfBern("stmg_va_bern_reconnaitre_tpl_vf_param", "va_bern_reconnaitre", 1, "Le paramètre d'une loi de Bernoulli est P(X = 1).", genVfBernParam),
+  gabVfBern("stmg_va_bern_esperance_tpl_vf_esp", "va_bern_esperance", 1, "Pour une loi de Bernoulli, E(X) = p = P(X = 1).", genVfBernEsp),
+  gabVfBern("stmg_va_bern_representer_tpl_vf_diag", "va_bern_representer", 2, "Une loi de Bernoulli : deux valeurs seulement, 0 et 1.", genVfBernReconnaitre),
   /* ═══════════════════ va_ecritures ═══════════════════ */
 
   {
