@@ -779,7 +779,101 @@ function genEffectif(simple: boolean): TutorGeneratedQuestionV4 {
       };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Des barres SANS valeur écrite
+// (on lit sur l'axe), ou la courbe des fréquences qui se stabilise. Pièges des
+// 4e : favorables sur défavorables (12/8 au lieu de 12/20), l'autre issue, la
+// deuxième plus haute barre, la PREMIÈRE fréquence prise pour la limite.
+// Correcteur : correcteurs/frequences.ts (corrVfFrequence).
+// =====================================================================
+function vfFq(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfFq = (v: boolean) => (v ? "Vrai" : "Faux");
+function barresVfFq(data: { label: string; value: number }[], step: number): StatGraphCanvasData {
+  return { kind: "stat_graph", graphType: "barres", data, display: { showValues: false, showLabels: true, showAxis: true, step, axeY: "effectif" }, size: { width: 300, height: 200 } };
+}
+/** ★1 : la fréquence de Pile, lue sur deux barres. Pièges : Pile sur Face, Face sur le total. */
+function genVfFqPile(): TutorGeneratedQuestionV4 {
+  for (;;) {
+    const [n, step] = randomChoice([[20, 2], [40, 5], [50, 5]] as const);
+    const k = step * randomInt(2, n / step - 2);
+    if (2 * k === n) continue;
+    const issue = randomChoice(["Pile", "Face"]);
+    const kIssue = issue === "Pile" ? k : n - k;
+    const vrai = Math.random() < 0.5;
+    const pieges: [number, number][] = [[kIssue, n - kIssue], [kIssue, n - kIssue], [n - kIssue, n]];
+    const dit = vrai ? [kIssue, n] : randomChoice(pieges);
+    return vfFq(
+      `Vrai ou faux : la fréquence de ${issue} est ${dit[0]}/${dit[1]}.`,
+      vrai,
+      `On lit ${k} Pile et ${n - k} Face : ${n} lancers en tout. Fréquence de ${issue} = ${kIssue} ÷ ${n}, soit ${kIssue}/${n} (sur le TOTAL des lancers). ${motVfFq(vrai)}.`,
+      barresVfFq([{ label: "Pile", value: k }, { label: "Face", value: n - k }], step),
+    );
+  }
+}
+/** ★1 : la face la plus fréquente d'un dé. Pièges : la deuxième barre, la plus basse. */
+function genVfFqFace(): TutorGeneratedQuestionV4 {
+  for (;;) {
+    const v = Array.from({ length: 6 }, () => 2 * randomInt(2, 10));
+    const tri = [...v].sort((a, b) => b - a);
+    if (tri[0] - tri[1] < 2) continue;
+    const max = v.indexOf(tri[0]) + 1;
+    const second = v.indexOf(tri[1]) + 1;
+    const min = v.indexOf(tri[5]) + 1;
+    const vrai = Math.random() < 0.5;
+    const dit = vrai ? max : randomChoice([second, second, min].filter((f) => f !== max));
+    return vfFq(
+      `Vrai ou faux : la face ${dit} est la plus fréquente.`,
+      vrai,
+      `La plus haute barre est celle de la face ${max} (${tri[0]} fois) : c’est la plus fréquente. ${motVfFq(vrai)}.`,
+      barresVfFq(v.map((x, i) => ({ label: String(i + 1), value: x })), 2),
+    );
+  }
+}
+/** ★2 : la fréquence qui se stabilise quand on répète. Pièges : la première fréquence, une valeur loin de la courbe. */
+function genVfFqStabilise(): TutorGeneratedQuestionV4 {
+  for (;;) {
+    const T = randomChoice([50, 50, 25, 20, 17, 30]);
+    const premier = T + randomChoice([-1, 1]) * randomInt(15, 25);
+    if (premier <= 0 || premier >= 100) continue;
+    const ecarts = [premier - T, randomInt(-9, 9), randomInt(-5, 5), randomInt(-2, 2), randomInt(-1, 1)];
+    const vals = ecarts.map((e, i) => (i === 0 ? premier : T + e));
+    const vrai = Math.random() < 0.5;
+    const pieges = [premier, T + 20, T - 15].filter((x) => x > 0 && x < 100 && Math.abs(x - T) >= 10);
+    const dit = vrai ? T : randomChoice(pieges);
+    return vfFq(
+      `Vrai ou faux : la fréquence se stabilise vers ${dit} %.`,
+      vrai,
+      `Au début, la fréquence saute (${premier} % pour 10 essais). Quand on répète beaucoup, elle se colle à ${T} % : c’est vers ${T} % qu’elle se stabilise. ${motVfFq(vrai)}.`,
+      {
+        kind: "stat_graph",
+        graphType: "courbe",
+        data: ["10", "50", "100", "500", "1 000"].map((label, i) => ({ label, value: vals[i] })),
+        display: { showValues: false, showLabels: true, showAxis: true, step: 10, axeY: "fréquence (%)" },
+        size: { width: 300, height: 200 },
+      },
+    );
+  }
+}
+function gabVfFq(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "proba_frequence", microId, difficulty, theme: "neutral", hint, tags: ["proba_frequence", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const frequencesBank: TutorBankItemV4[] = [
+  gabVfFq("4e_proba_frequence_calculer_tpl_vf_barres", "proba_frequence_calculer", 1, "Fréquence = nombre de fois ÷ nombre TOTAL de lancers.", genVfFqPile),
+  gabVfFq("4e_proba_frequence_comparer_tpl_vf_barres", "proba_frequence_comparer", 1, "Cherche la plus haute barre.", genVfFqFace),
+  gabVfFq("4e_proba_frequence_repeter_tpl_vf_courbe", "proba_frequence_repeter", 2, "Regarde la fin de la courbe, quand on a fait beaucoup d'essais.", genVfFqStabilise),
   /* =========================================================================
      PROBA_FREQUENCE_CALCULER — réactivation 6e, énoncés de 4e
   ========================================================================= */

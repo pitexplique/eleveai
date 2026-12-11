@@ -526,7 +526,52 @@ function cPrevoir(q: Q): string[] {
   return [...pb, ...reponse(q, prevu, "prévision")];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les barres (sans valeur
+// écrite) ou la courbe des fréquences, et la phrase ; on décide nous-mêmes.
+function corrVfFrequence(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv || cv.kind !== "stat_graph") return [...p, "il faut un graphique"];
+  if (cv.display?.showValues !== false || !cv.display?.showAxis) p.push("les valeurs doivent se lire sur l'axe");
+  const d: { label: string; value: number }[] = cv.data ?? [];
+  const st = cv.display?.step ?? 1;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/la fréquence de (Pile|Face) est (\d+)\/(\d+)\.$/))) {
+    if (d.map((x) => x.label).join() !== "Pile,Face") return [...p, "barres Pile et Face attendues"];
+    if (d.some((x) => !entier(x.value / st))) p.push("une barre entre deux graduations");
+    const n = d[0].value + d[1].value;
+    const k = d.find((x) => x.label === m![1])!.value;
+    vrai = egal(Number(m[2]) / Number(m[3]), k / n);
+  } else if ((m = t.match(/la face (\d) est la plus fréquente\.$/))) {
+    if (d.map((x) => x.label).join() !== "1,2,3,4,5,6") return [...p, "six faces attendues"];
+    const mx = Math.max(...d.map((x) => x.value));
+    const hauts = d.filter((x) => x.value === mx);
+    if (hauts.length !== 1) return [...p, "deux faces à égalité"];
+    if (d.some((x) => x.value !== mx && mx - x.value < 2)) p.push("la plus haute barre ne se distingue pas");
+    vrai = hauts[0].label === m[1];
+  } else if ((m = t.match(/se stabilise vers (\d+) %\.$/))) {
+    if (cv.graphType !== "courbe" || d.length < 4) return [...p, "une courbe attendue"];
+    const fin = d[d.length - 1].value, avant = d[d.length - 2].value;
+    if (Math.abs(fin - avant) > 3) p.push("la courbe ne se stabilise pas");
+    const dit = Number(m[1]);
+    if (Math.abs(dit - fin) > 2 && Math.abs(dit - fin) < 8) p.push("valeur ambiguë, trop près de la courbe");
+    vrai = Math.abs(dit - fin) <= 2;
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const BASE: CorrecteursMaths = avecRegleMotsCles({
+  "4e_proba_frequence_calculer_tpl_vf_barres": corrVfFrequence,
+  "4e_proba_frequence_comparer_tpl_vf_barres": corrVfFrequence,
+  "4e_proba_frequence_repeter_tpl_vf_courbe": corrVfFrequence,
   "4e_proba_frequence_comparer_tpl_1": cHasard,
   "4e_proba_frequence_comparer_tpl_2_ecart": cEcart,
   "4e_proba_frequence_comparer_tpl_3_situer": cSituer,
