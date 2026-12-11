@@ -7,6 +7,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, melange, qcm, un } from "../../lycee-commun";
+import { gabaritVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "espace_position_2de", "2de_");
 const M1 = "espace_positions_relatives";
@@ -824,4 +825,95 @@ function espaceP(X: string, s: Sol, L: number, l: number, h: number): [V, V] {
 }
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-export const espacePositionBank: TutorBankItemV4[] = [...positionsBank, ...orthoBank];
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ───────────────── */
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou
+// faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même système
+// de la terminale jusqu'au CP ». Un cube ou un pavé en perspective, deux droites
+// en couleur : la réponse se LIT sur la figure. Piège classique : deux arêtes
+// qui SEMBLENT se couper sur le dessin mais ne sont pas dans un même plan.
+// Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-espace-position.ts.
+const gabVfEsp = gabaritVf("seconde", "espace_position_2de");
+const boiteVf = () => (Math.random() < 0.5 ? cube() : pave());
+/** Les arêtes et les diagonales des faces d'une boîte. */
+const diagonalesVf = (s: Sol) => s.faces.flatMap((f) => [f[0] + f[2], f[1] + f[3]]);
+/** Deux droites (parmi `l`) dont la relation est (ou n'est pas) `r`, tirées au hasard. */
+function paireVf(s: Sol, l: string[], test: (a: string, b: string) => boolean): [string, string] {
+  const p: [string, string][] = [];
+  for (const a of l) for (const b of l) if (a < b && test(a, b)) p.push([a, b]);
+  return un(p);
+}
+/** ★1 : deux arêtes parallèles ? Faux : sécantes ou non coplanaires. */
+function genVfEspParalleles() {
+  const s = boiteVf();
+  const vrai = Math.random() < 0.5;
+  const [a, b] = paireVf(s, s.aretes, (x, y) => (relD(s, x, y) === "parallele") === vrai);
+  const [l1, l2] = [ordre(a), ordre(b)];
+  return vf(
+    `Vrai ou faux : (${l1}) et (${l2}) sont parallèles.`,
+    vrai,
+    `${dit(s, a, b)} ${vrai ? "Elles sont parallèles." : relD(s, a, b) === "secante" ? "Elles sont sécantes." : "Elles ne sont pas coplanaires, donc pas parallèles."}`,
+    figure(s, { rouge: a, bleu: b }),
+  );
+}
+/** ★2 : deux droites sécantes ? Piège : non coplanaires, alors qu'elles semblent se croiser sur le dessin. */
+function genVfEspSecantes() {
+  const s = boiteVf();
+  const vrai = Math.random() < 0.5;
+  const l = [...s.aretes, ...diagonalesVf(s)];
+  const [a, b] = paireVf(s, l, (x, y) => relD(s, x, y) === (vrai ? "secante" : "noncop"));
+  const [l1, l2] = [ordre(a), ordre(b)];
+  return vf(
+    `Vrai ou faux : (${l1}) et (${l2}) sont sécantes.`,
+    vrai,
+    `${dit(s, a, b)} ${vrai ? "Elles sont sécantes." : "Elles ne se coupent pas : on ne se fie pas au croisement apparent du dessin."}`,
+    figure(s, { rouge: a, bleu: b }),
+  );
+}
+/** ★2 : une arête parallèle à une face ? Faux : l'arête perce la face (sécante). Jamais une droite contenue dans le plan. */
+function genVfEspDroitePlan() {
+  const s = boiteVf();
+  const vrai = Math.random() < 0.5;
+  const choix: [string, string][] = [];
+  for (const l of s.aretes) for (const f of s.faces) {
+    const r = relDP(s, l, f);
+    if (r !== "contenue" && (r === "parallele") === vrai) choix.push([l, f]);
+  }
+  const [l, f] = un(choix);
+  const pl = nomPlan(f);
+  return vf(
+    `Vrai ou faux : (${ordre(l)}) est parallèle au plan (${pl}).`,
+    vrai,
+    vrai
+      ? `(${l}) est parallèle à une droite du plan (${pl}) et n'a aucun point commun avec lui : elle est parallèle au plan.`
+      : `(${l}) traverse le plan (${pl}) en un point : elle lui est sécante.`,
+    figure(s, { rouge: l, plan: f }),
+  );
+}
+/** ★2 : deux droites orthogonales ? Arêtes et diagonales des faces ; piège : une diagonale qui n'est pas perpendiculaire. */
+function genVfEspOrthogonales() {
+  const s = boiteVf();
+  const vrai = Math.random() < 0.5;
+  const l = [...s.aretes, ...diagonalesVf(s)];
+  const [a, b] = paireVf(s, l, (x, y) => {
+    const ps = Math.abs(dot(dirL(s, x), dirL(s, y)));
+    // Pas deux diagonales : au moins une arête.
+    return relD(s, x, y) !== "confondue" && (ps < 1e-9) === vrai && (s.aretes.includes(x) || s.aretes.includes(y));
+  });
+  return vf(
+    `Vrai ou faux : (${ordre(a)}) est orthogonale à (${ordre(b)}).`,
+    vrai,
+    vrai
+      ? `La parallèle à (${b}) menée par un point de (${a}) lui est perpendiculaire : les deux droites sont orthogonales.`
+      : `La parallèle à (${b}) menée par un point de (${a}) ne fait pas un angle droit avec elle : elles ne sont pas orthogonales.`,
+    figure(s, { rouge: a, bleu: b }),
+  );
+}
+
+const vfEspBank: TutorBankItemV4[] = [
+  gabVfEsp("2de_espace_positions_relatives_tpl_vf_paralleles", M1, 1, "Deux droites parallèles sont dans un même plan et ne se coupent pas.", genVfEspParalleles),
+  gabVfEsp("2de_espace_positions_relatives_tpl_vf_secantes", M1, 2, "Sécantes = un point commun. Sur le dessin, un croisement peut être trompeur : cherche un plan qui contient les deux.", genVfEspSecantes),
+  gabVfEsp("2de_espace_positions_relatives_tpl_vf_droite_plan", M1, 2, "Parallèle au plan : aucun point commun. Sécante : elle traverse la face.", genVfEspDroitePlan),
+  gabVfEsp("2de_espace_orthogonalite_droite_plan_tpl_vf_orthogonales", M2, 2, "Orthogonales : la parallèle à l'une menée par un point de l'autre fait un angle droit.", genVfEspOrthogonales),
+];
+
+export const espacePositionBank: TutorBankItemV4[] = [...vfEspBank, ...positionsBank, ...orthoBank];
