@@ -1679,7 +1679,87 @@ const HAUSSES: Hausse[] = [
   { sujet: "Un chef de chantier étudie les durées de ses chantiers, en jours.", u: "jours", min: 20, max: 80, pas: 4, ps: [5, 10, 20, 25, 50], hausse: (p) => `À cause de la pluie, chaque durée s'allonge de ${p} %.` },
 ];
 
+/* =========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». Un diagramme en
+   bâtons (valeurs en bas, effectifs sur l'axe gradué, rien écrit sur les
+   bâtons) ; la réponse se LIT et se compte sur le dessin.
+   Correcteurs : correcteurs/statistiques.ts.
+========================================================================= */
+function vfStat(text: string, vrai: boolean, explanation: string, canvas: StatGraphCanvasData): Q {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation,
+    canvas,
+  } as Q;
+}
+/** Une série : k valeurs entières qui se suivent, chacune avec un effectif de 1 à 6. */
+function vfSerie(k = rnd(4, 5), impair = false) {
+  for (;;) {
+    const v0 = rnd(1, 12);
+    const vals = Array.from({ length: k }, (_, j) => v0 + j);
+    const effs = vals.map(() => rnd(1, 6));
+    if (new Set(effs).size < 3) continue;
+    if (impair && somme(effs) % 2 === 0) continue;
+    return { vals, effs, dessin: graphe(vals.map(String), effs, { type: "batons", axe: { step: 1, axeY: "effectif" } }) };
+  }
+}
+/** Médiane d'une série donnée par valeurs et effectifs. */
+function vfMediane(vals: number[], effs: number[]) {
+  return medianeDe(vals.flatMap((v, j) => Array(effs[j]).fill(v)));
+}
+const vfStatDit = (vrai: boolean, juste: number, pieges: number[]) => (vrai ? juste : pick(pieges.filter((x) => x !== juste)));
+
+const vfStatistiques: TutorBankItemV4[] = [
+  /** ★1 : l'effectif d'une valeur, lu sur l'axe. Pièges : le bâton voisin, une graduation de trop. */
+  gab("lire_graphique_vf_effectif", MICRO_LG, 1, "Monte en haut du bâton, puis lis l'axe gradué.", ["graphique", "vrai_faux", "canvas"], () => {
+    const { vals, effs, dessin } = vfSerie();
+    const i = rnd(0, vals.length - 1);
+    const vrai = Math.random() < 0.5;
+    const voisin = effs[i === vals.length - 1 ? i - 1 : i + 1];
+    const dit = vfStatDit(vrai, effs[i], [voisin, effs[i] + 1, effs[i] > 1 ? effs[i] - 1 : effs[i] + 2]);
+    return vfStat(`Vrai ou faux : la valeur ${vals[i]} a un effectif de ${dit}.`, vrai, `Le bâton de la valeur ${vals[i]} monte jusqu'à la graduation ${effs[i]} : son effectif est ${effs[i]}.`, dessin);
+  }),
+  /** ★1 : l'effectif total = la somme des hauteurs. Pièges : le nombre de bâtons, la somme des valeurs. */
+  gab("effectif_frequence_vf_total", MICRO_EF, 1, "Additionne les hauteurs de tous les bâtons.", ["effectif_total", "vrai_faux", "canvas"], () => {
+    const { vals, effs, dessin } = vfSerie();
+    const juste = somme(effs);
+    const vrai = Math.random() < 0.5;
+    const dit = vfStatDit(vrai, juste, [vals.length, somme(vals), juste + 1, juste - 1]);
+    return vfStat(`Vrai ou faux : l'effectif total vaut ${dit}.`, vrai, `On additionne les hauteurs des bâtons : ${effs.join(" + ")} = ${juste}.`, dessin);
+  }),
+  /** ★1 : l'étendue = plus grande valeur − plus petite. Pièges : l'écart des effectifs, la plus grande valeur. */
+  gab("etendue_vf_batons", MICRO_ET, 1, "Les valeurs sont en bas : la plus grande moins la plus petite.", ["etendue", "vrai_faux", "canvas"], () => {
+    const { vals, effs, dessin } = vfSerie();
+    const juste = vals[vals.length - 1] - vals[0];
+    const vrai = Math.random() < 0.5;
+    const dit = vfStatDit(vrai, juste, [Math.max(...effs) - Math.min(...effs), vals[vals.length - 1], juste + 1]);
+    return vfStat(`Vrai ou faux : l'étendue de cette série vaut ${dit}.`, vrai, `L'étendue se calcule avec les VALEURS (en bas), pas avec les effectifs : ${vals[vals.length - 1]} − ${vals[0]} = ${juste}.`, dessin);
+  }),
+  /** ★2 : la médiane. Pièges : la valeur du milieu de l'axe, la valeur la plus fréquente. */
+  gab("mediane_vf_batons", MICRO_ME, 2, "Compte l'effectif total, cherche le rang du milieu, puis avance de bâton en bâton.", ["mediane", "vrai_faux", "canvas"], () => {
+    for (;;) {
+      const { vals, effs, dessin } = vfSerie(5, true);
+      const juste = vfMediane(vals, effs);
+      const milieu = vals[2];
+      const mode = vals[effs.indexOf(Math.max(...effs))];
+      const pieges = [milieu, mode].filter((x) => x !== juste);
+      if (!pieges.length) continue;
+      const vrai = Math.random() < 0.5;
+      const dit = vfStatDit(vrai, juste, pieges);
+      const N = somme(effs);
+      return vfStat(`Vrai ou faux : la médiane de cette série vaut ${dit}.`, vrai, `Effectif total : ${effs.join(" + ")} = ${N}. La médiane est la ${ieme((N + 1) / 2)} valeur : en comptant de bâton en bâton, c'est ${juste}.`, dessin);
+    }
+  }),
+];
+
 export const statistiquesBank: TutorBankItemV4[] = [
+  ...vfStatistiques,
   ...lireTableau,
   ...lireGraphique,
   ...effectifFrequence,
