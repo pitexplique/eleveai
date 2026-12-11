@@ -311,7 +311,73 @@ function corrigerCouvrir(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit l'échelle et la longueur
+// donnée sur le dessin (l'autre doit rester « ? »), ou on compte nous-mêmes les
+// carreaux des deux rectangles ; puis on refait le calcul.
+const EN_M: Record<string, number> = { m: 1, km: 1000 };
+function corrVfEchelle(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv) return [...p, "il faut un dessin"];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "echelle") {
+    const e = String(cv.echelleLabel ?? "").match(/^1 cm pour (\d+) (m|km)$/);
+    if (!e) return [...p, `échelle illisible : ${cv.echelleLabel}`];
+    const unCm = Number(e[1]) * EN_M[e[2]];
+    const lire = (s: string) => {
+      const x = String(s ?? "").match(/^(\d+) (cm|m|km)$/);
+      return x ? (x[2] === "cm" ? { cm: Number(x[1]) } : { m: Number(x[1]) * EN_M[x[2]] }) : null;
+    };
+    if (cv.variant === "distance_reelle" && (m = t.match(/en vrai, AB mesure (\d+) (m|km)\.$/))) {
+      if (cv.reelDistance !== "?") p.push("le dessin écrit la longueur en vrai");
+      const pl = lire(cv.planDistance);
+      if (!pl || pl.cm === undefined) return [...p, "longueur du plan illisible"];
+      vrai = egal(Number(m[1]) * EN_M[m[2]], pl.cm * unCm);
+    } else if (cv.variant === "distance_plan" && (m = t.match(/sur le plan, AB mesure (\d+) cm\.$/))) {
+      if (cv.planDistance !== "?") p.push("le dessin écrit la longueur du plan");
+      const re = lire(cv.reelDistance);
+      if (!re || re.m === undefined) return [...p, "longueur en vrai illisible"];
+      if (!entier(re.m / unCm)) p.push("la longueur du plan ne tombe pas juste");
+      vrai = egal(Number(m[1]) * unCm, re.m);
+    }
+  } else if (cv.kind === "figure_libre") {
+    const cases: [number, number][] = cv.grid.filledCells;
+    const cols = [...new Set(cases.map((c) => c[1]))].sort((x, y) => x - y);
+    const trou = cols.findIndex((c, i) => i > 0 && c !== cols[i - 1] + 1);
+    if (trou < 0) return [...p, "deux rectangles séparés attendus"];
+    const boite = (cs: [number, number][]) => {
+      const rs = cs.map((c) => c[0]), ks = cs.map((c) => c[1]);
+      const w = Math.max(...ks) - Math.min(...ks) + 1, h = Math.max(...rs) - Math.min(...rs) + 1;
+      return { w, h, plein: w * h === cs.length };
+    };
+    const g = boite(cases.filter((c) => c[1] < cols[trou]));
+    const d = boite(cases.filter((c) => c[1] >= cols[trou]));
+    if (!g.plein || !d.plein) p.push("une figure n'est pas un rectangle plein");
+    if (d.w * d.h <= g.w * g.h) p.push("le grand rectangle n'est pas à droite");
+    if ((m = t.match(/longueurs sont multipliées par (\d+)\.$/))) {
+      const k = Number(m[1]);
+      vrai = d.w === k * g.w && d.h === k * g.h;
+    } else if ((m = t.match(/aire est multipliée par (\d+)\.$/))) {
+      if (!(entier(d.w / g.w) && d.w / g.w === d.h / g.h)) p.push("le grand rectangle n'est pas un agrandissement");
+      vrai = d.w * d.h === Number(m[1]) * g.w * g.h;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const CORRIGER: CorrecteursMaths = {
+  "4e_echelle_distance_reelle_tpl_vf_plan": corrVfEchelle,
+  "4e_echelle_distance_plan_tpl_vf_plan": corrVfEchelle,
+  "4e_agrandissement_rapport_tpl_vf_grille": corrVfEchelle,
+  "4e_agrandissement_aire_tpl_vf_grille": corrVfEchelle,
   "4e_echelle_comprendre_tpl_1_lire": corrigerLire,
   "4e_echelle_comprendre_tpl_2_comparer": corrigerComparer,
   "4e_echelle_distance_reelle_tpl_1": corrigerVersReel,

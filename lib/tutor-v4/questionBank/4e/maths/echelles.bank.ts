@@ -257,7 +257,115 @@ const carreDouble: FigureLibreCanvasData = {
   size: { cellSize: 34, padding: 16 },
 };
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le dessin donne l'échelle et
+// UNE longueur (l'autre est le « ? » en pointillés), ou deux rectangles sur un
+// quadrillage, sans nombre : l'élève COMPTE les carreaux. Pièges des 4e :
+// ajouter au lieu de multiplier, oublier la conversion, l'aire multipliée par k
+// (et non k²), un « agrandissement » déformé. Correcteur : correcteurs/echelles.ts
+// (corrVfEchelle).
+// =====================================================================
+type QVfEc = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfEc(text: string, vrai: boolean, explication: string, canvas: unknown): QVfEc {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfEc = (v: boolean) => (v ? "Vrai" : "Faux");
+/** Une échelle « 1 cm pour k m » (ou km) et une longueur sur le plan, entière. */
+function tirerVfEc() {
+  for (;;) {
+    const [k, u] = randomChoice([[50, "m"], [100, "m"], [200, "m"], [250, "m"], [1, "km"], [2, "km"], [5, "km"], [10, "km"]] as const);
+    const d = randomInt(2, 9);
+    if (u === "m" && d * k > 900) continue;
+    return { k, u, d, R: d * k };
+  }
+}
+/** ★1 : la longueur en vrai. Pièges : ajouter, un seul centimètre, une conversion ratée (× 10). */
+function genVfEcReelle(): QVfEc {
+  const { k, u, d, R } = tirerVfEc();
+  const vrai = Math.random() < 0.5;
+  const pieges = [d + k, k, R * 10, d + k].filter((x) => x !== R && !(u === "m" && x >= 1000));
+  const dit = vrai ? R : randomChoice(pieges);
+  return vfEc(
+    `Vrai ou faux : en vrai, AB mesure ${dit} ${u}.`,
+    vrai,
+    `1 cm sur le plan représente ${k} ${u} en vrai. AB mesure ${d} cm sur le plan : ${d} × ${k} = ${R} ${u}. ${motVfEc(vrai)}.`,
+    { kind: "echelle", variant: "distance_reelle", echelleLabel: `1 cm pour ${k} ${u}`, planLabel: "sur le plan", reelLabel: "en vrai", planDistance: `${d} cm`, reelDistance: "?", display: { showEchelle: true, showLabels: true, showQuestion: false }, size: { width: 300, height: 200 } },
+  );
+}
+/** ★2 : la longueur sur le plan. Pièges : un centimètre de trop ou de moins, × 10, la longueur en vrai elle-même. */
+function genVfEcPlan(): QVfEc {
+  const { k, u, d, R } = tirerVfEc();
+  const vrai = Math.random() < 0.5;
+  const pieges = [d + 1, d - 1, d * 10, d + 1].filter((x) => x > 0 && x !== d);
+  const dit = vrai ? d : randomChoice(pieges);
+  return vfEc(
+    `Vrai ou faux : sur le plan, AB mesure ${dit} cm.`,
+    vrai,
+    `1 cm sur le plan représente ${k} ${u} en vrai. En vrai, AB mesure ${R} ${u} : ${R} ÷ ${k} = ${d} cm sur le plan. ${motVfEc(vrai)}.`,
+    { kind: "echelle", variant: "distance_plan", echelleLabel: `1 cm pour ${k} ${u}`, planLabel: "sur le plan", reelLabel: "en vrai", planDistance: "?", reelDistance: `${R} ${u}`, display: { showEchelle: true, showLabels: true, showQuestion: false }, size: { width: 300, height: 200 } },
+  );
+}
+/** Deux rectangles pleins sur un quadrillage, posés sur la même ligne, séparés d'une colonne vide. */
+function deuxRectanglesVfEc(a: number, b: number, A: number, B: number): FigureLibreCanvasData {
+  const R = Math.max(b, B);
+  const cases: [number, number][] = [];
+  for (let r = R - b; r < R; r++) for (let c = 0; c < a; c++) cases.push([r, c]);
+  for (let r = R - B; r < R; r++) for (let c = a + 1; c < a + 1 + A; c++) cases.push([r, c]);
+  return {
+    kind: "figure_libre",
+    grid: { rows: R, cols: a + 1 + A, filledCells: cases as any },
+    display: { showGrid: true, showFilled: true, showPerimeter: false },
+    colors: { filled: "#bfdbfe", grid: "#94a3b8" },
+    size: { cellSize: 26, padding: 14 },
+  };
+}
+/** ★1 : le rapport d'agrandissement des longueurs. Pièges : k², k + 1, un grand rectangle DÉFORMÉ. */
+function genVfEcRapport(): QVfEc {
+  const a = randomInt(1, 2), b = randomInt(1, 2), k = randomInt(2, 3);
+  const vrai = Math.random() < 0.5;
+  const deforme = !vrai && Math.random() < 0.35;
+  const A = k * a, B = deforme ? k * b + 1 : k * b;
+  const dit = vrai || deforme ? k : randomChoice([k * k, k + 1, k * k].filter((x) => x !== k));
+  return vfEc(
+    `Vrai ou faux : les longueurs sont multipliées par ${dit}.`,
+    vrai,
+    deforme
+      ? `La largeur passe de ${a} à ${A} carreaux (× ${k}), mais la hauteur de ${b} à ${B} : pas × ${k}. Ce n’est pas un agrandissement de rapport ${k}. Faux.`
+      : `La largeur passe de ${a} à ${A} carreaux, la hauteur de ${b} à ${B} : les longueurs sont multipliées par ${k}. ${motVfEc(vrai)}.`,
+    deuxRectanglesVfEc(a, b, A, B),
+  );
+}
+/** ★2 : l'aire, en comptant les carreaux. Piège roi : l'aire multipliée par k (et non k²). */
+function genVfEcAire(): QVfEc {
+  const a = randomInt(1, 2), b = randomInt(1, 2), k = randomInt(2, 3);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k * k : randomChoice([k, k, 2 * k, k * k * k].filter((x) => x !== k * k));
+  return vfEc(
+    `Vrai ou faux : l’aire est multipliée par ${dit}.`,
+    vrai,
+    `Les longueurs sont multipliées par ${k}. On compte : ${a * b} carreau${a * b > 1 ? "x" : ""} pour le petit, ${k * k * a * b} pour le grand. L’aire est multipliée par ${k} × ${k} = ${k * k}. ${motVfEc(vrai)}.`,
+    deuxRectanglesVfEc(a, b, k * a, k * b),
+  );
+}
+function gabVfEc(id: string, microId: string, difficulty: number, hint: string, generate: () => QVfEc): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "prop_echelle", microId, difficulty, theme: "neutral", hint, tags: ["prop_echelle", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const echellesBank: TutorBankItemV4[] = [
+  gabVfEc("4e_echelle_distance_reelle_tpl_vf_plan", "echelle_distance_reelle", 1, "1 cm sur le plan, c'est combien en vrai ? Multiplie.", genVfEcReelle),
+  gabVfEc("4e_echelle_distance_plan_tpl_vf_plan", "echelle_distance_plan", 2, "Combien de fois la longueur d'1 cm tient-elle dans la longueur en vrai ?", genVfEcPlan),
+  gabVfEc("4e_agrandissement_rapport_tpl_vf_grille", "agrandissement_rapport", 1, "Compte les carreaux de la largeur, puis de la hauteur, sur les deux rectangles.", genVfEcRapport),
+  gabVfEc("4e_agrandissement_aire_tpl_vf_grille", "agrandissement_aire", 2, "Compte les carreaux du petit rectangle, puis du grand.", genVfEcAire),
   /* =========================================================================
      ECHELLE_COMPRENDRE — réactivation de la 6e, énoncés de 4e
   ========================================================================= */
