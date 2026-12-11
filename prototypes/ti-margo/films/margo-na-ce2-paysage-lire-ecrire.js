@@ -201,7 +201,7 @@ FILMS['lire-ecrire']=function(outils){
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const rep1=[ra('Six milliers,'),ra('zéro centaine,'),ra('quatre dizaines,'),ra(`zéro unité${NBSP}:`)]; ra.saute(4); rep1.push(ra('Six mille quarante.'));
   const NBH='‑'; const rep2=[rb('Deux mille,'),rb('puis zéro, neuf,'),rb(`zéro${NBSP}:`),rb(`quatre${NBH}vingt${NBH}dix.`)];
-  const ch2=(a,b)=>`<span style="font-size:40px;line-height:1.05;display:inline-block">${a}<br>${b.replace(/-/g,'‑')}</span>`;
+  const ch2=(a,b)=>`<span style="font-size:48px;line-height:1.05;display:inline-block">${a}<br>${b.replace(/-/g,'‑')}</span>`;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
