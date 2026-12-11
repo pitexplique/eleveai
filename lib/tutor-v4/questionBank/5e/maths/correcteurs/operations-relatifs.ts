@@ -147,9 +147,36 @@ function corrigerProgramme(q: Q): string[] {
   return attendu(q) === v ? [] : [`attendu ${q.expected[0]}, le programme donne ${v}`];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit A et B sur la droite
+// (seuls 0 et 1 écrits), puis l'égalité de la phrase, et on décide.
+function corrVfOpRelatif(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "number_line") return ["droite graduée absente"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (JSON.stringify(c.valeursEcrites) !== "[0,1]") p.push("seuls 0 et 1 doivent être écrits");
+  const pt = (l: string) => (c.points ?? []).find((x: any) => x.label === l)?.value as number | undefined;
+  const A = pt("A"), B = pt("B");
+  if (A == null || B == null) return [...p, "A ou B manque"];
+  for (const v of [A, B]) if (!Number.isInteger(v) || v < c.min || v > c.max) p.push(`point ${v} hors graduation`);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/B = A \+ \(?([−+]?\d+)\)?\.$/))) vrai = B - A === valeur(m[1]);
+  else if ((m = t.match(/B − A = ([−+]?\d+)\.$/))) vrai = B - A === valeur(m[1]);
+  else if ((m = t.match(/A \+ B = ([−+]?\d+)\.$/))) vrai = A + B === valeur(m[1]);
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = Object.fromEntries(
   Object.entries(
     avecRegleMotsCles({
+      relatif_addition_tpl_vf_dessin: corrVfOpRelatif,
+      relatif_soustraction_tpl_vf_dessin: corrVfOpRelatif,
+      relatif_calcul_tpl_vf_dessin: corrVfOpRelatif,
       relatif_addition_tpl_1: corrigerOperation,
       relatif_addition_tpl_x1: corrigerOperation,
       relatif_addition_tpl_2_simple: corrigerOperation,

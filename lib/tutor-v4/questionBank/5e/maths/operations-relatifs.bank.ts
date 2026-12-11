@@ -1,4 +1,4 @@
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 
 function shuffle<T>(arr: T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -234,7 +234,85 @@ function variationTiree() {
   return { ...r, ecart: Math.abs(r.e - r.s), calcul: `${rel(Math.max(r.s, r.e))} − ${par(Math.min(r.s, r.e), true)}` };
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». A et B sont posés sur une droite graduée (seuls 0 et 1
+// écrits) : l'élève les lit, compte les graduations, puis juge l'égalité.
+// Correcteur : correcteurs/operations-relatifs.ts (corrVfOpRelatif).
+// =====================================================================
+function vfOpRel(text: string, vrai: boolean, explication: string, A: number, B: number): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: {
+      kind: "number_line", min: -8, max: 8, step: 1, valeursEcrites: [0, 1],
+      points: [{ value: A, label: "A" }, { value: B, label: "B" }],
+      display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+      size: { width: 380, height: 120 },
+    } as any,
+  };
+}
+/** Deux points distincts de −7 à 7, au moins un négatif, à 2 graduations au moins l'un de l'autre. */
+function deuxPointsVf(): [number, number] {
+  for (;;) {
+    const A = randInt(-7, 7), B = randInt(-7, 7);
+    if (Math.abs(A - B) >= 2 && Math.min(A, B) < 0 && A !== 0 && B !== 0) return [A, B];
+  }
+}
+/** ★1 : B = A + 4 ? Pièges : le mauvais sens (B = A + (−4)), une graduation de trop ou de moins. */
+function genVfOpAddition(): TutorGeneratedQuestionV4 {
+  const [A, B] = deuxPointsVf();
+  const d = B - A;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? d : choix([-d, -d, d + 1, d - 1].filter((x) => x !== d && x !== 0));
+  return vfOpRel(
+    `Vrai ou faux : B = A + ${par(dit)}.`,
+    vrai,
+    `A = ${relSigne(A, false)} et B = ${relSigne(B, false)}. Pour aller de A à B, on avance de ${Math.abs(d)} graduations vers la ${d > 0 ? "droite" : "gauche"} : B = A + ${par(d)}.`,
+    A, B,
+  );
+}
+/** ★2 : B − A = 5 ? Pièges : A − B (le signe), une graduation de trop. */
+function genVfOpSoustraction(): TutorGeneratedQuestionV4 {
+  const [A, B] = deuxPointsVf();
+  const d = B - A;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? d : choix([-d, -d, d + 1, d - 1].filter((x) => x !== d));
+  return vfOpRel(
+    `Vrai ou faux : B − A = ${relSigne(dit, false)}.`,
+    vrai,
+    `A = ${relSigne(A, false)} et B = ${relSigne(B, false)}. B − A = ${relSigne(B, false)} − ${par(A)} = ${relSigne(d, false)} : de A à B, ${Math.abs(d)} graduations vers la ${d > 0 ? "droite" : "gauche"}.`,
+    A, B,
+  );
+}
+/** ★2 : A + B = −2 ? Pièges : les distances ajoutées, le signe oublié, A − B. */
+function genVfOpCalcul(): TutorGeneratedQuestionV4 {
+  const [A, B] = deuxPointsVf();
+  const s = A + B;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? s : choix([Math.abs(A) + Math.abs(B), -(Math.abs(A) + Math.abs(B)), -s, A - B].filter((x) => x !== s));
+  return vfOpRel(
+    `Vrai ou faux : A + B = ${relSigne(dit, false)}.`,
+    vrai,
+    `A = ${relSigne(A, false)} et B = ${relSigne(B, false)}. A + B = ${relSigne(A, false)} + ${par(B)} = ${relSigne(s, false)}.`,
+    A, B,
+  );
+}
+function gabVfOpRel(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "relatif_operation", microId, difficulty, theme: "neutral", hint, tags: ["relatif", "operation", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 const operationsRelatifsBrut: TutorBankItemV4[] = [
+  gabVfOpRel("relatif_addition_tpl_vf_dessin", "relatif_addition", 1, "Compte les graduations de A à B : vers la droite, on ajoute un positif.", genVfOpAddition),
+  gabVfOpRel("relatif_soustraction_tpl_vf_dessin", "relatif_soustraction", 2, "B − A : le chemin de A jusqu’à B, avec son sens.", genVfOpSoustraction),
+  gabVfOpRel("relatif_calcul_tpl_vf_dessin", "relatif_calcul", 2, "Lis A et B sur la droite, puis calcule A + B.", genVfOpCalcul),
   // =========================
   // RELATIF_ADDITION
   // =========================
