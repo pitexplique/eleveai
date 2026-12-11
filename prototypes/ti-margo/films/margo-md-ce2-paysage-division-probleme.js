@@ -164,7 +164,7 @@ FILMS['division-probleme']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); const phrase1=[phraseE('63 fraises,',[t63Q,tFraisesQ]),phraseE('dans des barquettes de 9.',[tDansQ,tDesQ,tBarqQ,tDeQ,tNeufQ])];
+  qa(`Question${NBSP}!`); const phrase1=[phraseE('63 fraises,',[t63Q,tFraisesQ]),phraseE('dans des',[tDansQ,tDesQ]),phraseE('barquettes de 9.',[tBarqQ,tDeQ,tNeufQ])];
   qa.jusque('Combien'); phrase1.push(qa(`Combien de barquettes${NBSP}?`));
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`); const phrase2=[phraseE('Julie met 32 fraises',[tJulieQ,tMetQ,t32Q,tFraisesQ2]),phraseE('dans des sachets de 4.',[tDansQ2,tDesQ2,tSachetsQ,tDeQ2,tQuatreQ])];
