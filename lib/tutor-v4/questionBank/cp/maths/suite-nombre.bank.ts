@@ -36,6 +36,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { autreQue, collections, entre, gabVfCp, objetCp, pileOuFace, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -199,7 +200,30 @@ const REBOURS: readonly ((p: Prenom) => string)[] = [
 const avecSituation = (t: string, p: Prenom) =>
   Math.random() < 0.5 && !t.includes(p.nom) && !t.startsWith("Pic") ? `${randomChoice(COMPTEURS)(p)} ${t}` : t;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». ⛔ CP : des OBJETS dessinés.
+// Des paquets pareils de 2, de 5 ou de 10 : on compte de 2 en 2, de 5 en 5, de
+// 10 en 10. Une phrase de 5 ou 6 mots. Pièges : le nombre de paquets, un
+// paquet de trop ou de moins.
+// Correcteurs : correcteurs/suite-nombre.ts (recomptent les paquets).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★2 compter de 2 en 2, 5 en 5, 10 en 10 : « en tout, il y a 15 fraises ». */
+function genVfDeNenN() {
+  const o = objetCp();
+  const pas = [2, 5, 10][Math.floor(Math.random() * 3)];
+  const k = pas === 10 ? entre(2, 3) : pas === 5 ? entre(2, 5) : entre(3, 6);
+  const n = pas * k;
+  const vrai = pileOuFace();
+  const dit = vrai ? n : autreQue(n, [k, n + pas, n - pas, n + 1]);
+  const suite = Array.from({ length: k }, (_, i) => pas * (i + 1)).join(", ");
+  return vfCp(`en tout, il y a ${dit} ${o.mots}.`, vrai, `${k} paquets de ${pas} : on compte de ${pas} en ${pas}, ${suite}. Il y a ${n} ${o.mots}.`,
+    collections(Array.from({ length: k }, () => ({ quoi: o.quoi, nombre: pas }))));
+}
+
 export const suiteNombreBank: TutorBankItemV4[] = [
+  gabVfCp("cp_suite_2_5_10_tpl_vf_paquets", "suite_nombre", "cp_suite_2_5_10", 2, "Compte paquet par paquet : de 2 en 2, de 5 en 5…", genVfDeNenN),
   /* =========================================================
      CP_SUITE_COMPTER_AVANT — le nombre qui suit
      Le passage de la dizaine : après 69 vient 70, pas 60.

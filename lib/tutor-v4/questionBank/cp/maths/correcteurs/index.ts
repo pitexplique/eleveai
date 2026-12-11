@@ -14,6 +14,7 @@ import { CORRECTEURS as reperage } from "./reperage";
 import { CORRECTEURS as figuresSolides } from "./figures-solides";
 import { CORRECTEURS as donnees } from "./donnees";
 import { CORRECTEURS as algorithmique } from "./algorithmique";
+import { CORRECTEURS as suiteNombre } from "./suite-nombre";
 
 export const CORRECTEURS_CP: CorrecteursMaths = {
   ...nombresEntiers,
@@ -28,4 +29,5 @@ export const CORRECTEURS_CP: CorrecteursMaths = {
   ...figuresSolides,
   ...donnees,
   ...algorithmique,
+  ...suiteNombre,
 };
