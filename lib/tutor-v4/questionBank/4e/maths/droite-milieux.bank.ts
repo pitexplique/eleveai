@@ -145,7 +145,92 @@ const PENTES: { o: string; p: string; pc: string; u: string; h: [number, number]
   { o: "Un tapis roulant de chantier", p: "un support", pc: "ce support", u: "dm", h: [10, 40] },
 ];
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le triangle et ses milieux codés
+// sont dessinés, la phrase tient en 5 à 9 mots, sans situation.
+// Correcteur : correcteurs/droite-milieux.ts (corrVfMilieux, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+const vfMil = (text: string, vrai: boolean, explanation: string, canvas: ReturnType<typeof figureConstruction>) => ({
+  text, format: "qcm", choices: melange(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas,
+});
+const gabVfMil = (id: string, microId: string, difficulty: number, hint: string, generate: () => Record<string, unknown>) => ({
+  ...tpl(microId, 0, difficulty, hint, generate),
+  id,
+  tags: ["milieu", "triangle", "parallèle", "canvas", "vrai_faux", "template"],
+});
+
+/** ★1 : [MN] vaut la moitié de [BC] ; pièges : BC lui-même, le double, ± 1. */
+function genVfMilMoitie() {
+  const n = noms();
+  const u = un(UNITES);
+  const v = 2 * entre(3, 15);
+  const juste = v / 2;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : un([v, 2 * v, juste + 1, juste - 1].filter((x) => x > 0 && x !== juste));
+  return vfMil(
+    `Vrai ou faux : ${n.M}${n.N} mesure ${dit} ${u}.`,
+    vrai,
+    `${n.M} et ${n.N} sont les milieux de [${n.A}${n.B}] et [${n.A}${n.C}] (les codages) : [${n.M}${n.N}] mesure la moitié de [${n.B}${n.C}]. ${v} ÷ 2 = ${juste}, donc ${n.M}${n.N} = ${juste} ${u}.`,
+    figMilieux(n, { L: v, texteBC: `${v} ${u}` }),
+  );
+}
+/** ★1 : [BC] vaut le double de [MN] ; pièges : MN lui-même, la moitié, + 2. */
+function genVfMilDouble() {
+  const n = noms();
+  const u = un(UNITES);
+  const w = entre(3, 15);
+  const juste = 2 * w;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : un([w, ...(w % 2 === 0 ? [w / 2] : []), w + 2, juste + 2].filter((x) => x > 0 && x !== juste));
+  return vfMil(
+    `Vrai ou faux : ${n.B}${n.C} mesure ${dit} ${u}.`,
+    vrai,
+    `[${n.M}${n.N}] joint les milieux de deux côtés : il mesure la moitié de [${n.B}${n.C}]. Donc ${n.B}${n.C} = 2 × ${w} = ${juste} ${u}.`,
+    figMilieux(n, { L: juste, texteMN: `${w} ${u}` }),
+  );
+}
+/** ★1 : (MN) est parallèle au troisième côté ; piège : un côté qui porte un milieu. */
+function genVfMilParallele() {
+  const n = noms();
+  const vrai = Math.random() < 0.5;
+  const cote = vrai ? `${n.B}${n.C}` : un([`${n.A}${n.B}`, `${n.A}${n.C}`]);
+  return vfMil(
+    `Vrai ou faux : (${n.M}${n.N}) est parallèle à (${cote}).`,
+    vrai,
+    `${n.M} est sur [${n.A}${n.B}], ${n.N} sur [${n.A}${n.C}] : la droite des milieux est parallèle au troisième côté, (${n.B}${n.C}).` + (vrai ? "" : ` Elle coupe (${cote}).`),
+    figMilieux(n, {}),
+  );
+}
+/** ★2 : la réciproque. Les angles codés égaux disent (MN) // (BC) ; N est le milieu seulement si M l'est. */
+function genVfMilReciproque() {
+  const n = noms();
+  const vrai = Math.random() < 0.5;
+  const k = vrai ? 0.5 : un([0.3, 0.33, 0.67, 0.7]);
+  const tr = sommetsTriangle(10);
+  const m = point(tr.a.x + (tr.b.x - tr.a.x) * k, tr.a.y + (tr.b.y - tr.a.y) * k);
+  const nn = point(tr.a.x + (tr.c.x - tr.a.x) * k, tr.a.y + (tr.c.y - tr.a.y) * k);
+  const canvas = figureConstruction(tourner({ [n.A]: tr.a, [n.B]: tr.b, [n.C]: tr.c, [n.M]: m, [n.N]: nn }, un([0, 0, -9, 9])), {
+    polygones: [{ sommets: [n.A, n.B, n.C] }],
+    segments: [...(vrai ? [{ a: n.A, b: n.M, code: 1 }, { a: n.M, b: n.B, code: 1 }] : []), { a: n.M, b: n.N, couleur: "#dc2626" }],
+    angles: [{ sommet: n.B, de: n.A, vers: n.C, code: 1 }, { sommet: n.M, de: n.A, vers: n.N, code: 1 }],
+    description: `Le triangle ${n.T} et une parallèle à (${n.B}${n.C})`,
+  });
+  return vfMil(
+    `Vrai ou faux : ${n.N} est le milieu de [${n.A}${n.C}].`,
+    vrai,
+    `Les angles codés égaux disent que (${n.M}${n.N}) est parallèle à (${n.B}${n.C}). ` +
+      (vrai ? `${n.M} est le milieu de [${n.A}${n.B}] (le codage) : la parallèle arrive au milieu de [${n.A}${n.C}].` : `Mais ${n.M} n’est pas le milieu de [${n.A}${n.B}] : ${n.N} n’est donc pas le milieu de [${n.A}${n.C}].`),
+    canvas,
+  );
+}
+
 export const droiteMilieuxBank = [
+  gabVfMil("milieux_droite_tpl_vf_moitie", "milieux_droite", 1, "Regarde les codages : deux milieux, la moitié du troisième côté.", genVfMilMoitie),
+  gabVfMil("milieux_droite_tpl_vf_double", "milieux_droite", 1, "Le troisième côté vaut le double du segment rouge.", genVfMilDouble),
+  gabVfMil("milieux_droite_tpl_vf_parallele", "milieux_droite", 1, "La droite des milieux est parallèle au côté qu’elle ne touche pas.", genVfMilParallele),
+  gabVfMil("milieux_reciproque_tpl_vf_milieu", "milieux_reciproque", 2, "Il faut une parallèle ET un point de départ au milieu.", genVfMilReciproque),
   /* ===== LE THÉORÈME ===== */
 
   tpl("milieux_droite", 1, 1, "Le segment qui joint les milieux mesure la moitié du troisième côté.", () => {

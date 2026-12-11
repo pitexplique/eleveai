@@ -281,7 +281,93 @@ function trapeze(q: Q) {
   return [...p, ...reponseLongueur(q, juste, ab.u)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le canvas (triangle, codages,
+// segment rouge, textes des côtés, angles codés) et on refait la phrase.
+function corrVfMilieux(q: Q): string[] {
+  const cv = q.canvas as ConstructionCanvasData | undefined;
+  if (cv?.kind !== "construction" || !cv.polygones?.[0]) return ["il faut le triangle dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = texteLu(q);
+  const pt = (id: string) => cv.points.find((x) => x.id === id);
+  const segs = cv.segments ?? [];
+  const seg = (x: string, y: string) => segs.find((s) => (s.a === x && s.b === y) || (s.a === y && s.b === x));
+  const [A0, B0, C0] = cv.polygones[0].sommets;
+  /** m est-il le milieu de [x y], et codé comme tel ? */
+  const milieuCode = (m: string, x: string, y: string) => {
+    const c1 = seg(x, m)?.code;
+    return !!c1 && c1 === seg(m, y)?.code && estMilieuSurFigure(q, m, x, y);
+  };
+  const para = (a: string, b: string, c: string, d: string) => {
+    const [pa, pb, pc, pd] = [pt(a), pt(b), pt(c), pt(d)];
+    if (!pa || !pb || !pc || !pd) return false;
+    const u = { x: pb.x - pa.x, y: pb.y - pa.y };
+    const v = { x: pd.x - pc.x, y: pd.y - pc.y };
+    return Math.abs(u.x * v.y - u.y * v.x) < 1e-9 * Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
+  };
+  const rouge = segs.find((s) => s.couleur === "#dc2626");
+  if (!rouge) return [...p, "pas de segment rouge"];
+  const [M, N] = [rouge.a, rouge.b];
+  // Le sommet commun et le troisième côté.
+  const config = [A0, B0, C0].map((A) => {
+    const [X, Y] = [A0, B0, C0].filter((s) => s !== A);
+    if (milieuCode(M, A, X) && milieuCode(N, A, Y)) return { A, X, Y };
+    if (milieuCode(M, A, Y) && milieuCode(N, A, X)) return { A, X: Y, Y: X };
+    return null;
+  }).find(Boolean);
+  const lire = (s: string | undefined) => {
+    const m = String(s ?? "").match(/^(\d+(?:,\d+)?) (mm|cm|dm|m)$/);
+    return m ? { v: Number(m[1].replace(",", ".")), u: m[2] } : null;
+  };
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : ([A-Z])([A-Z]) mesure (\d+(?:,\d+)?) (mm|cm|dm|m)\.$/))) {
+    if (!config) return [...p, "milieux codés illisibles"];
+    const dit = Number(m[3].replace(",", "."));
+    const cote = seg(config.X, config.Y);
+    const demande = [m[1], m[2]].sort().join("");
+    let juste: number;
+    let u: string;
+    if (demande === [M, N].sort().join("")) {
+      const L = lire(cote?.texte);
+      if (!L) return [...p, "troisième côté non écrit"];
+      if (rouge.texte) p.push("le dessin écrit la réponse");
+      juste = L.v / 2;
+      u = L.u;
+    } else if (demande === [config.X, config.Y].sort().join("")) {
+      const L = lire(rouge.texte);
+      if (!L) return [...p, "segment rouge non écrit"];
+      if (cote?.texte) p.push("le dessin écrit la réponse");
+      juste = 2 * L.v;
+      u = L.u;
+    } else return [...p, `segment demandé inconnu : ${demande}`];
+    if (u !== m[4]) p.push(`unité ${m[4]} au lieu de ${u}`);
+    vrai = Math.abs(dit - juste) < 1e-9;
+  } else if ((m = t.match(/^Vrai ou faux : \(([A-Z]{2})\) est parallèle à \(([A-Z]{2})\)\.$/))) {
+    if (!config) return [...p, "milieux codés illisibles"];
+    if (m[1] !== `${M}${N}`) return [...p, "la droite n’est pas celle des milieux"];
+    vrai = para(M, N, m[2][0], m[2][1]);
+    if (vrai !== ([m[2][0], m[2][1]].sort().join("") === [config.X, config.Y].sort().join(""))) p.push("le théorème et la figure ne disent pas la même chose");
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z]) est le milieu de \[([A-Z])([A-Z])\]\.$/))) {
+    const [Nq, Aq, Cq] = [m[1], m[2], m[3]];
+    if (Nq !== N || seg(Aq, Nq)?.code || seg(Nq, Cq)?.code) return [...p, "le dessin code déjà la réponse"];
+    const Bq = [A0, B0, C0].find((s) => s !== Aq && s !== Cq)!;
+    // Les angles codés égaux en B et en M disent la parallèle ; la figure doit la montrer.
+    const codes = (cv.angles ?? []).filter((a) => a.code === 1).map((a) => a.sommet).sort().join("");
+    if (codes !== [Bq, M].sort().join("") || !para(M, N, Bq, Cq)) return [...p, "la parallèle n’est pas donnée par le dessin"];
+    vrai = estMilieuSurFigure(q, N, Aq, Cq);
+    if (vrai !== milieuCode(M, Aq, Bq)) p.push("le codage de M contredit la figure");
+  } else return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  milieux_droite_tpl_vf_moitie: corrVfMilieux,
+  milieux_droite_tpl_vf_double: corrVfMilieux,
+  milieux_droite_tpl_vf_parallele: corrVfMilieux,
+  milieux_reciproque_tpl_vf_milieu: corrVfMilieux,
   milieux_droite_tpl_1: moitieDuTroisieme,
   milieux_droite_tpl_2: doubleDuSegment,
   milieux_droite_tpl_3: positionDesDroites,
