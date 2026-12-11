@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE algorithmique.bank.ts (notion algo_programmation, 08/10/2026).
 //
@@ -868,5 +869,32 @@ function corrigerSiModifie(q: Q): string[] {
     return [(e as Error).message];
   }
 }
+
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on exécute le programme du
+// canvas et on relit la phrase.
+const COTES_VF: Record<string, number> = { "un carré": 4, "un triangle équilatéral": 3, "un hexagone régulier": 6 };
+function corrVfAlgo(q: Q): string[] {
+  const prog = depuisCanvas(q);
+  if (!prog) return ["il faut le programme Scratch"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/le lutin dit (.+)\.$/))) {
+    const st = executer(prog);
+    if (st.dits.length !== 1) return [...p, `le lutin parle ${st.dits.length} fois`];
+    vrai = norm(st.dits[0]) === norm(m[1].replace(/^«\s*|\s*»$/g, ""));
+  } else if ((m = t.match(/ce programme trace (.+)\.$/))) {
+    const n = COTES_VF[m[1]];
+    const r = prog[0];
+    if (!n || prog.length !== 1 || r.k !== "rep" || r.corps.length !== 2 || r.corps[0].k !== "avancer" || r.corps[1].k !== "tourner") return [...p, `programme ou figure inattendus : ${m[1]}`];
+    vrai = r.n === n && r.corps[1].n === 360 / n;
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+CORRIGER["4e_algo_variable_tpl_vf_dit"] = corrVfAlgo;
+CORRIGER["4e_algo_programme_objectif_tpl_vf_figure"] = corrVfAlgo;
+CORRIGER["4e_algo_instruction_conditionnelle_tpl_vf_si"] = corrVfAlgo;
+CORRIGER["4e_algo_variable_tpl_vf_boucle"] = corrVfAlgo;
 
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles(CORRIGER);

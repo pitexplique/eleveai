@@ -2241,7 +2241,80 @@ function genValeurQuiRevele() {
    LES GABARITS (ids, micros et étoiles d'origine conservés)
 =========================================================================== */
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Le dessin est le
+// programme Scratch lui-même : on l'exécute bloc par bloc. Pièges : la valeur
+// de départ (le bloc « ajouter » oublié), un tour de boucle en trop ou en
+// moins, la borne d'un test strict, tourner de 60° pour un triangle.
+// Correcteur : correcteurs/algorithmique.ts (corrVfAlgo).
+// =====================================================================
+function vfAlgo(text: string, vrai: boolean, methode: string, trace: string, titre: string, p: Ins[]) {
+  return {
+    text,
+    ...reponseQcm(vrai ? "vrai" : "faux", shuffle(["vrai", "faux"])),
+    explanation: expl("un programme s’exécute bloc par bloc, de haut en bas.", methode, [trace], `c’est ${vrai ? "vrai" : "faux"}.`),
+    canvas: canvasDe(titre, p),
+  };
+}
+const VARS_VF = ["score", "points", "vies", "n", "total"];
+/** ★1 : « mettre score à 7 ; ajouter 5 à score ; dire score » : le lutin dit 12 ? Pièges : 7 (l'ajout oublié), 5, 13. */
+function genVfAlgoVariable() {
+  const v = randomChoice(VARS_VF), a = randomInt(2, 15), b = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? a + b : randomChoice([a, a, b, a + b + 1].filter((x) => x !== a + b));
+  return vfAlgo(`Vrai ou faux : le lutin dit ${dit}.`, vrai, "on suit la valeur de la variable après chaque bloc.", `${v} = ${a}, puis ${a} + ${b} = ${a + b} ; le lutin dit ${a + b}`, "Une variable", [{ k: "set", v, n: a }, { k: "add", v, n: b }, { k: "direv", v }]);
+}
+/** ★2 : une boucle « répéter k fois : ajouter b » : le lutin dit a + k × b ? Pièges : un seul tour, un tour de trop ou de moins. */
+function genVfAlgoBoucle() {
+  const v = randomChoice(VARS_VF), a = randomInt(0, 10), b = randomInt(2, 6), k = randomInt(3, 5);
+  const juste = a + k * b;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : randomChoice([a + b, a + b, juste + b, juste - b].filter((x) => x !== juste));
+  return vfAlgo(`Vrai ou faux : le lutin dit ${dit}.`, vrai, `la boucle fait ${k} tours ; à chaque tour, ${v} augmente de ${b}.`, `${v} = ${a}, puis ${Array.from({ length: k }, (_, i) => a + (i + 1) * b).join(", ")} ; le lutin dit ${juste}`, "Une boucle", [{ k: "set", v, n: a }, { k: "rep", n: k, corps: [{ k: "add", v, n: b }] }, { k: "direv", v }]);
+}
+/** ★2 : si … sinon : le lutin dit « Bravo » ? Pièges : la valeur ÉGALE au seuil d'un test strict. */
+function genVfAlgoSi() {
+  const v = randomChoice(VARS_VF), s = randomInt(5, 15);
+  const op = randomChoice([">", "<"] as const);
+  const a = randomChoice([s, s, s - randomInt(1, 3), s + randomInt(1, 3)]);
+  const teste = op === ">" ? a > s : a < s;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai === teste ? "Bravo" : "Encore";
+  return vfAlgo(
+    `Vrai ou faux : le lutin dit « ${dit} ».`,
+    (dit === "Bravo") === teste,
+    `on remplace ${v} par sa valeur, puis on teste. « ${op} » est strict : l’égalité ne suffit pas.`,
+    `${v} = ${a} ; ${a} ${op} ${s} est ${teste ? "vrai" : "faux"} ; le lutin dit « ${teste ? "Bravo" : "Encore"} »`,
+    "Un test",
+    [{ k: "set", v, n: a }, { k: "si", c: { v, op, s }, alors: [{ k: "dire", t: "Bravo" }], sinon: [{ k: "dire", t: "Encore" }] }],
+  );
+}
+/** ★1 : « répéter n fois : avancer, tourner de b » trace-t-il un carré, un triangle équilatéral ? Piège : tourner de 60° pour un triangle. */
+function genVfAlgoFigure() {
+  const FIG = [{ nom: "un carré", n: 4 }, { nom: "un triangle équilatéral", n: 3 }, { nom: "un hexagone régulier", n: 6 }];
+  const f = randomChoice(FIG);
+  const vrai = Math.random() < 0.5;
+  const [n, b] = vrai
+    ? [f.n, 360 / f.n]
+    : randomChoice([[f.n, 180 - 360 / f.n], [f.n === 4 ? 3 : 4, 360 / f.n], [f.n, 360 / f.n + 30]].filter(([x, y]) => !(x === f.n && y === 360 / f.n)));
+  const d = randomChoice([50, 60, 80, 100]);
+  return vfAlgo(
+    `Vrai ou faux : ce programme trace ${f.nom}.`,
+    vrai,
+    `pour revenir au départ après ${f.n} côtés, le lutin doit tourner en tout de 360° : ${f.n} × ${360 / f.n}° = 360°.`,
+    `${n} côtés, ${n} × ${b}° = ${n * b}°${n * b === 360 ? " : la figure se ferme" : " : la figure ne se ferme pas"}${n === f.n ? "" : ` ; et il faudrait ${f.n} côtés`}`,
+    "Tracer une figure",
+    [{ k: "rep", n, corps: [{ k: "avancer", n: d }, { k: "tourner", n: b }] }],
+  );
+}
+
 const GABARITS: TutorBankItemV4[] = [
+  gabarit("4e_algo_variable_tpl_vf_dit", "algo_variable", 1, "Suis la valeur de la variable après chaque bloc.", ["variable", "vrai_faux", "canvas"], genVfAlgoVariable),
+  gabarit("4e_algo_programme_objectif_tpl_vf_figure", "algo_programme_objectif", 1, "Combien de côtés ? De combien tourne le lutin à chaque fois ?", ["figure", "vrai_faux", "canvas"], genVfAlgoFigure),
+  gabarit("4e_algo_instruction_conditionnelle_tpl_vf_si", "algo_instruction_conditionnelle", 2, "> et < sont stricts : l’égalité ne suffit pas.", ["conditionnelle", "vrai_faux", "canvas"], genVfAlgoSi),
+  gabarit("4e_algo_variable_tpl_vf_boucle", "algo_variable", 2, "Compte les tours de la boucle.", ["variable", "boucle", "vrai_faux", "canvas"], genVfAlgoBoucle),
   // ---------- ALGO_CONDITION ----------
   gabarit("4e_algo_condition_tpl_1_comparaison_superieur", "algo_condition", 1, "Remplace la variable par sa valeur, puis compare.", ["condition", "comparaison", "canvas"], genConditionSimple),
   gabarit("4e_algo_condition_tpl_7_lire_symbole", "algo_condition", 1, "> et < sont stricts ; ≥ et ≤ incluent l’égalité.", ["condition", "symbole"], genConditionLire),
