@@ -8,6 +8,7 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import type { DemiPlanCanvasData, DemiPlanDroite } from "@/lib/tutor-v4/types_canvas";
 import { T, court, entre, expl, fabrique, melange, pgcd, phrase, qcm, somme, un } from "../../lycee-commun";
+import { gabaritVf, pile, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "demi_plans_systemes", "2de_");
 
@@ -180,7 +181,72 @@ const explProg = (g: Prog) =>
 
 /* ───────────────── gabarits ───────────────── */
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ───────────────── */
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou
+// faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même système
+// de la terminale jusqu'au CP ». La zone hachurée est dessinée : on LIT si un
+// point y est, si la frontière est pleine ou en pointillés, quelle inégalité
+// elle représente. Aides : ./vf-dessin.ts ; correcteur :
+// correcteurs/vf-demi-plans-systemes.ts.
+const gabVfDp = gabaritVf("seconde", "demi_plans_systemes");
+const LARGE_STRICT: Record<Sens, Sens> = { "\\leq": "<", "\\geq": ">", "<": "\\leq", ">": "\\geq" };
+/** ★1 : le point A est-il dans la zone des solutions ? */
+function genVfDpPoint() {
+  const d = droite();
+  const s = un(SENS);
+  const { oui, non } = partage((x, y) => verifie(d, s, x, y), (x, y) => val(d, x, y) === 0, 4);
+  const vrai = pile();
+  const [x, y] = (vrai ? oui : non)[0];
+  return vf(
+    `Vrai ou faux : le point $A$ est dans la zone des solutions.`,
+    vrai,
+    `La zone des solutions est la zone hachurée. $A(${x}\\,;${y})$ est ${vrai ? "dedans" : "de l'autre côté de la droite"}.`,
+    canvas([hachure(d, s)], { points: [{ x, y, nom: "A" }], legende: LEGENDE }),
+  );
+}
+/** ★1 : les points de la frontière sont-ils solutions ? Trait plein : oui (≤, ≥) ; pointillés : non (<, >). */
+function genVfDpFrontiere() {
+  const d = droite();
+  const s = un(SENS);
+  const large = !estStrict(s);
+  return vf(
+    `Vrai ou faux : les points de la droite frontière sont solutions.`,
+    large,
+    large ? "La frontière est en trait plein : l'inégalité est large, ses points sont solutions." : "La frontière est en pointillés : l'inégalité est stricte, ses points ne sont pas solutions.",
+    canvas([hachure(d, s)], { legende: LEGENDE }),
+  );
+}
+/** ★2 : la zone hachurée représente-t-elle cette inéquation ? Pièges : le mauvais côté, large au lieu de strict. */
+function genVfDpInequation() {
+  const d = droite();
+  const s = un(SENS);
+  const vrai = pile();
+  const s2 = vrai ? s : un([INVERSE[s], LARGE_STRICT[s], CONTRAIRE[s]]);
+  return vf(
+    `Vrai ou faux : la zone hachurée représente $${ecrire(d, s2)}$.`,
+    vrai,
+    `On teste un point de la zone hachurée dans l'inégalité, et on regarde la frontière : ${estStrict(s) ? "en pointillés, l'inégalité est stricte" : "en trait plein, l'inégalité est large"}. La zone représente $${ecrire(d, s, "canon")}$.`,
+    canvas([hachure(d, s)], { legende: LEGENDE }),
+  );
+}
+/** ★2 : un couple est-il solution du système ? On place le point et on regarde s'il est dans la zone commune. */
+function genVfDpSysteme() {
+  const { d1, d2, s1, s2, oui, non } = deuxDroites(SENS);
+  const vrai = pile();
+  const [x, y] = (vrai ? oui : non)[0];
+  return vf(
+    `Vrai ou faux : le couple $${couple(x, y)}$ est solution du système.`,
+    vrai,
+    `On place le point $(${x}\\,;${y})$ : il est ${vrai ? "dans" : "hors de"} la zone hachurée commune, ${vrai ? "il vérifie les deux inégalités" : "il ne vérifie pas les deux inégalités à la fois"}.`,
+    canvas([{ ...hachure(d1, s1), nom: "d₁" }, { ...hachure(d2, s2), nom: "d₂" }], { zone: "commune", legende: "Zone hachurée : les solutions du système" }),
+  );
+}
+
 export const demiPlansSystemesBank: TutorBankItemV4[] = [
+  gabVfDp("2de_demi_plan_couple_solution_tpl_vf_point", "demi_plan_couple_solution", 1, "La zone hachurée, ce sont les solutions : A est-il dedans ?", genVfDpPoint),
+  gabVfDp("2de_demi_plan_representer_tpl_vf_frontiere", "demi_plan_representer", 1, "Trait plein : inégalité large (≤, ≥) ; pointillés : inégalité stricte (<, >).", genVfDpFrontiere),
+  gabVfDp("2de_demi_plan_representer_tpl_vf_inequation", "demi_plan_representer", 2, "Teste un point de la zone hachurée dans l'inégalité, et regarde si la frontière est pleine.", genVfDpInequation),
+  gabVfDp("2de_demi_plan_systeme_tpl_vf_couple", "demi_plan_systeme", 2, "Place le point sur le repère : est-il dans la zone hachurée commune ?", genVfDpSysteme),
   /* ===== demi_plan_couple_solution ===== */
   tpl("demi_plan_couple_solution", 1, 1, "Remplace x et y par les coordonnées, puis regarde si l'inégalité est vraie.", () => {
     const d = droite();
