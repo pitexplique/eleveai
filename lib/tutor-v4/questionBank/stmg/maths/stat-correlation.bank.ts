@@ -6,6 +6,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { T, court, entre, expl, fabrique, fr, nL, phrase, qcm, somme, un } from "../../lycee-commun";
+import { BLEU, ORANGE, ROUGE, ent, gabaritVf, pile, repere, vf } from "../../seconde/maths/vf-dessin";
 
 const tpl = fabrique("stmg", "stat_correlation", "stmg_");
 const M1 = "stat_covariance";
@@ -124,7 +125,99 @@ const INTERPRETES = [
   "Un directeur des ressources humaines compare deux mesures.",
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Le signe de la covariance, le
+// coefficient r, la droite de régression : tout se LIT sur le nuage. Aides :
+// ../../seconde/maths/vf-dessin.ts ; correcteur : correcteurs/vf-stat-correlation.ts.
+// =====================================================================
+const gabVfCor = gabaritVf("stmg", "stat_correlation");
+type PtVfC = { x: number; y: number };
+function rVfC(p: PtVfC[]): number {
+  const n = p.length, mx = p.reduce((s, q) => s + q.x, 0) / n, my = p.reduce((s, q) => s + q.y, 0) / n;
+  const c = p.reduce((s, q) => s + (q.x - mx) * (q.y - my), 0), vx = p.reduce((s, q) => s + (q.x - mx) ** 2, 0), vy = p.reduce((s, q) => s + (q.y - my) ** 2, 0);
+  return vy === 0 ? 0 : c / Math.sqrt(vx * vy);
+}
+/** Un nuage de n points (abscisses 1 à 8 distinctes) autour de y = ax + b, bruit au plus `bruit`. */
+function nuageVfC(a: number, b: number, n: number, bruit: number): PtVfC[] {
+  const xs = [1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5).slice(0, n).sort((u, v) => u - v);
+  return xs.map((x) => ({ x, y: Math.min(10, Math.max(0, Math.round(a * x + b) + ent(-bruit, bruit))) }));
+}
+/** Un nuage à tendance nette (|r| ≥ 0,8), croissant ou décroissant. */
+function nuageNetVfC(): { p: PtVfC[]; a: number; b: number } {
+  for (;;) {
+    const { a, b } = un([{ a: 0.5, b: ent(1, 4) }, { a: 1, b: ent(0, 1) }, { a: -0.5, b: ent(6, 9) }, { a: -1, b: ent(9, 10) }]);
+    const p = nuageVfC(a, b, ent(5, 7), 1);
+    const r = rVfC(p);
+    if (Math.abs(r) >= 0.8 && Math.sign(r) === Math.sign(a)) return { p, a, b };
+  }
+}
+const dessinVfC = (p: PtVfC[], extra: Partial<{ courbes: any[]; points: any[] }> = {}) =>
+  ({ ...repere(0, 10, 0, 10, extra.courbes ?? [], [...p.map((q) => ({ x: q.x, y: q.y, couleur: BLEU })), ...(extra.points ?? [])]), titre: "Nuage de points" }) as CanvasFigure;
+/** ★1 : le signe de la covariance, lu sur la tendance du nuage. */
+function genVfCovSigne() {
+  const { p, a } = nuageNetVfC();
+  const mot = pile() ? "positive" : "négative";
+  return vf(
+    `Vrai ou faux : $\\mathrm{cov}(x,y)$ est ${mot}.`,
+    (mot === "positive") === a > 0,
+    `Le nuage ${a > 0 ? "monte" : "descend"} de gauche à droite : la covariance est ${a > 0 ? "positive" : "négative"}.`,
+    dessinVfC(p),
+  );
+}
+/** ★1 : le signe de r. */
+function genVfRSigne() {
+  const { p, a } = nuageNetVfC();
+  const mot = pile() ? "positif" : "négatif";
+  return vf(`Vrai ou faux : le coefficient $r$ est ${mot}.`, (mot === "positif") === a > 0, `$r$ a le signe de la covariance : le nuage ${a > 0 ? "monte, $r > 0$" : "descend, $r < 0$"}.`, dessinVfC(p));
+}
+/** ★2 : r proche de 1, de −1 ou de 0 ? Nuage aligné (r = ±1) ou dispersé (|r| < 0,3). */
+function genVfRProche() {
+  let p: PtVfC[];
+  let r: number;
+  if (pile()) {
+    const { a, b } = un([{ a: 1, b: ent(0, 2) }, { a: -1, b: ent(9, 10) }, { a: 0.5, b: ent(1, 5) }, { a: -0.5, b: ent(5, 9) }]);
+    const xs = [2, 4, 6, 8].concat(pile() ? [] : [0]);
+    p = xs.sort((u, v) => u - v).map((x) => ({ x, y: a * x + b }));
+    r = Math.sign(a);
+  } else {
+    do {
+      p = [1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5).slice(0, 7).sort((u, v) => u - v).map((x) => ({ x, y: ent(1, 9) }));
+      r = rVfC(p);
+    } while (Math.abs(r) >= 0.3);
+    r = 0;
+  }
+  const v = un([1, -1, 0]);
+  const juste = r === 1 ? "de $1$ : les points sont alignés sur une droite qui monte" : r === -1 ? "de $-1$ : les points sont alignés sur une droite qui descend" : "de $0$ : les points sont dispersés, sans tendance";
+  return vf(`Vrai ou faux : $r$ est proche de $${v}$.`, v === r, `$r$ est proche ${juste}.`, dessinVfC(p));
+}
+/** ★2 : la droite tracée peut-elle être la droite de régression ? Elle doit passer par le point moyen G. */
+function genVfRegG() {
+  for (;;) {
+    const { p, a, b } = nuageNetVfC();
+    const n = p.length, sx = p.reduce((s, q) => s + q.x, 0), sy = p.reduce((s, q) => s + q.y, 0);
+    if (sx % n || sy % n) continue;
+    const gx = sx / n, gy = sy / n;
+    const bG = gy - a * gx;
+    if (!Number.isInteger(bG * 2) || Math.abs(bG - b) > 1.5) continue;
+    const vrai = pile();
+    const bt = vrai ? bG : bG + (gy > 5 ? -2 : 2);
+    return vf(
+      `Vrai ou faux : la droite tracée peut être la droite de régression.`,
+      vrai,
+      `La droite de régression passe toujours par le point moyen $G(${gx}\\,;${gy})$. La droite tracée ${vrai ? "passe par $G$ et suit le nuage" : "ne passe pas par $G$"}.`,
+      dessinVfC(p, { courbes: [{ id: "d", type: "affine", a, b: bt, couleur: ORANGE }], points: [{ x: gx, y: gy, label: "G", couleur: ROUGE }] }),
+    );
+  }
+}
+
 export const statCorrelationBank: TutorBankItemV4[] = [
+  gabVfCor("stmg_stat_covariance_tpl_vf_signe", "stat_covariance", 1, "Le nuage monte de gauche à droite : covariance positive ; il descend : négative.", genVfCovSigne),
+  gabVfCor("stmg_stat_correlation_r_tpl_vf_signe", "stat_correlation_r", 1, "r a le signe de la covariance : nuage qui monte, r > 0.", genVfRSigne),
+  gabVfCor("stmg_stat_correlation_r_tpl_vf_proche", "stat_correlation_r", 2, "Points alignés : r proche de 1 ou de −1 (selon le sens) ; points dispersés : r proche de 0.", genVfRProche),
+  gabVfCor("stmg_stat_regression_formules_tpl_vf_point_moyen", "stat_regression_formules", 2, "La droite de régression passe toujours par le point moyen G.", genVfRegG),
   /* ═══════════ Covariance ═══════════ */
   tpl(M1, 1, 1, "Multiplie les valeurs deux à deux, additionne, puis divise par le nombre de points.", () => {
     const s = serie({ court: true });
