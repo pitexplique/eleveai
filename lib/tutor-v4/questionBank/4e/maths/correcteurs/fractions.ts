@@ -565,7 +565,46 @@ function corrigerRegleOubliee(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les bandes (ou la
+// grille) et la phrase, et on refait la comparaison ou le calcul.
+function corrVfFractions(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "fraction") return ["il faut le dessin des fractions"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const fs = fractionsDe(t);
+  const eg = (a: [number, number], b: [number, number]) => a[0] * b[1] === b[0] * a[1];
+  let vrai: boolean | null = null;
+  if (cv.model === "grid") {
+    if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    const g = cv.grid;
+    if (fs.length !== 1 || !/^Vrai ou faux : on a colorié \$[^$]+\$ de la grille\.$/.test(t)) return [...p, `phrase non lue : ${t}`];
+    vrai = eg(fs[0], [g.shaded, g.rows * g.cols]);
+  } else if (cv.model === "compare") {
+    const bs: [number, number][] = (cv.fractions ?? []).map((f: any) => [f.numerator, f.denominator]);
+    for (const f of cv.fractions ?? []) if (f.label && f.label !== `${f.numerator}/${f.denominator}`) p.push(`étiquette ${f.label}`);
+    if (bs.length !== 2 || bs.some(([n, d]) => !(n > 0 && n <= d))) return [...p, "deux bandes attendues"];
+    const s = plain(t);
+    if (/^Vrai ou faux : \(\d+\/\d+\) [=>] \(\d+\/\d+\)\.$/.test(s) && fs.length === 2) {
+      if (!eg(bs[0], fs[0]) || !eg(bs[1], fs[1]) || bs[0][1] !== fs[0][1] || bs[1][1] !== fs[1][1]) p.push("les bandes ne montrent pas les fractions de la phrase");
+      vrai = s.includes(" = ") ? eg(fs[0], fs[1]) : fs[0][0] * fs[1][1] > fs[1][0] * fs[0][1];
+    } else if (/^Vrai ou faux : \(\d+\/\d+\) \+ \(\d+\/\d+\) = \(\d+\/\d+\)\.$/.test(s) && fs.length === 3) {
+      if (bs[0][1] !== fs[0][1] || bs[0][0] !== fs[0][0] || bs[1][0] !== fs[1][0] || bs[1][1] !== fs[1][1]) p.push("les bandes ne montrent pas les termes de la somme");
+      vrai = eg([fs[0][0] * fs[1][1] + fs[1][0] * fs[0][1], fs[0][1] * fs[1][1]], fs[2]);
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  fraction_egale_tpl_vf_bandes: corrVfFractions,
+  fraction_comparer_tpl_vf_bandes: corrVfFractions,
+  fraction_simplifier_tpl_vf_grille: corrVfFractions,
+  fraction_additionner_tpl_vf_bandes: corrVfFractions,
   // égalité, simplification
   fraction_egale_tpl_1: corrigerEgaleQcm,
   fraction_egale_tpl_2: corrigerEgaleQcm,

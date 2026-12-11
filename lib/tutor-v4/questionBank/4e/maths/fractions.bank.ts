@@ -2745,7 +2745,110 @@ function genDefiResteQuantite(): Genere {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase courte, la
+// réponse se lit sur les bandes ou la grille coloriées.
+// Correcteur : correcteurs/fractions.ts (corrVfFractions).
+// =====================================================================
+function vfFrac(text: string, vrai: boolean, explanation: string, canvas: FractionCanvasData): Genere {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation,
+    canvas,
+  };
+}
+const bandes = (xs: Q[]) =>
+  fractionCanvas({ model: "compare", fractions: xs.map((x) => ({ numerator: x.n, denominator: x.d, label: `${x.n}/${x.d}` })) });
+/** Une fraction écrite non réduite (pour l'énoncé). */
+const brute = (n: number, d: number): Q => ({ n, d });
+/** ★1 : 2/3 = 4/6 ? Pièges : ajouter le même nombre en haut et en bas, multiplier seulement le numérateur. */
+function genVfFracEgale(): Genere {
+  const f = tirerFraction(5);
+  const k = randomInt(2, 3);
+  const vrai = randomChoice([true, false]);
+  const pieges = [brute(f.n + k, f.d + k), brute(f.n * k, f.d + k), brute(f.n + 1, f.d * k)].filter((g) => g.n < g.d && !memeValeur(g, f));
+  const g = vrai || !pieges.length ? brute(f.n * k, f.d * k) : randomChoice(pieges);
+  const v = memeValeur(g, f);
+  return vfFrac(
+    `Vrai ou faux : ${$m(`${tq(f)} = ${tq(g)}`)}.`,
+    v,
+    expl("deux fractions sont égales quand elles colorient la même longueur de bande.",
+      "on multiplie (ou on divise) le numérateur ET le dénominateur par le même nombre.",
+      v ? `$${tq(f)} = \\frac{${f.n} \\times ${k}}{${f.d} \\times ${k}} = ${tq(g)}$.` : `$${tq(g)}$ ne s'obtient pas en multipliant ${f.n} et ${f.d} par le même nombre : les bandes ne sont pas coloriées pareil.`,
+      v ? "c'est vrai." : "c'est faux."),
+    bandes([f, g]),
+  );
+}
+/** ★1 : 3/5 > 2/3 ? Piège : le plus grand dénominateur n'est pas la plus grande fraction. */
+function genVfFracComparer(): Genere {
+  let a = tirerFraction(8), b = tirerFraction(8);
+  while (a.d === b.d || memeValeur(a, b)) b = tirerFraction(8);
+  if (randomChoice([true, false])) [a, b] = [b, a];
+  const v = a.n * b.d > b.n * a.d;
+  return vfFrac(
+    `Vrai ou faux : ${$m(`${tq(a)} > ${tq(b)}`)}.`,
+    v,
+    expl("de deux fractions, la plus grande colorie la plus longue partie de bande.",
+      "on compare les bandes, ou on écrit les deux fractions avec le même dénominateur.",
+      `$${tq(a)} = ${tf(a.n * b.d, a.d * b.d)}$ et $${tq(b)} = ${tf(b.n * a.d, a.d * b.d)}$.`,
+      v ? "c'est vrai." : "c'est faux."),
+    bandes([a, b]),
+  );
+}
+/** ★1 : la grille coloriée vaut-elle 3/4 ? Pièges : coloriées sur blanches, la partie blanche. */
+function genVfFracGrille(): Genere {
+  const [rows, cols] = randomChoice([[2, 4], [3, 4], [2, 5], [2, 3], [3, 3], [2, 6], [4, 4]] as [number, number][]);
+  const total = rows * cols;
+  let k = randomInt(1, total - 1);
+  while (pgcd(k, total) === 1) k = randomInt(1, total - 1);
+  const juste = q(k, total);
+  const vrai = randomChoice([true, false]);
+  const pieges = [q(k, total - k), q(total - k, total)].filter((g) => g.n > 0 && g.n < g.d && !memeValeur(g, juste));
+  const dit = vrai || !pieges.length ? juste : randomChoice(pieges);
+  const v = memeValeur(dit, juste);
+  return vfFrac(
+    `Vrai ou faux : on a colorié ${$m(tq(dit))} de la grille.`,
+    v,
+    expl("la fraction coloriée = cases coloriées ÷ cases en tout.",
+      "on compte les cases, puis on simplifie.",
+      `${k} cases sur ${total} : $${tf(k, total)} = ${tq(juste)}$.`,
+      v ? "c'est vrai." : `on a colorié $${tq(juste)}$ : c'est faux.`),
+    fractionCanvas({ model: "grid", grid: { rows, cols, shaded: k }, display: { showFraction: false, showLabel: false } }),
+  );
+}
+/** ★2 : 1/5 + 2/5 = 3/10 ? Piège : additionner aussi les dénominateurs. */
+function genVfFracSomme(): Genere {
+  const d = randomInt(4, 9);
+  const a = randomInt(1, d - 2), b = randomInt(1, d - 1 - a);
+  const juste = brute(a + b, d);
+  const vrai = randomChoice([true, false]);
+  const dit = vrai ? juste : randomChoice([brute(a + b, 2 * d), brute(a * b, d)].filter((g) => !memeValeur(g, juste)));
+  const v = memeValeur(dit, juste);
+  return vfFrac(
+    `Vrai ou faux : ${$m(`${tf(a, d)} + ${tf(b, d)} = ${tq(dit)}`)}.`,
+    v,
+    expl("on additionne des parts de même taille : les dénominateurs ne s'ajoutent pas.",
+      "même dénominateur : on additionne les numérateurs et on garde le dénominateur.",
+      `$${tf(a, d)} + ${tf(b, d)} = ${tf(a + b, d)}$.`,
+      v ? "c'est vrai." : "c'est faux."),
+    bandes([brute(a, d), brute(b, d)]),
+  );
+}
+function gabVfFrac(id: string, microId: string, difficulty: number, hint: string, generate: () => Genere): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "fraction_nombre", microId, difficulty, theme: "neutral", hint, tags: ["fraction_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fractionsBank: TutorBankItemV4[] = [
+  gabVfFrac("fraction_egale_tpl_vf_bandes", "fraction_egale", 1, "Compare les longueurs coloriées des deux bandes.", genVfFracEgale),
+  gabVfFrac("fraction_comparer_tpl_vf_bandes", "fraction_comparer", 1, "La plus grande fraction colorie la plus longue partie.", genVfFracComparer),
+  gabVfFrac("fraction_simplifier_tpl_vf_grille", "fraction_simplifier", 1, "Compte les cases coloriées et les cases en tout, puis simplifie.", genVfFracGrille),
+  { ...gabVfFrac("fraction_additionner_tpl_vf_bandes", "fraction_additionner", 2, "Même dénominateur : on additionne seulement les numérateurs.", genVfFracSomme), notionId: "fraction_calcul", tags: ["fraction_calcul", "vrai_faux", "canvas", "template"] } as TutorBankItemV4,
   // =========================
   // FRACTION_EGALES
   // =========================
