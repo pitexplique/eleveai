@@ -19,6 +19,7 @@ export default function ScenePlanche({
   tableau,
   carte,
   grand = false,
+  personnage = "/cahier-vacances/ti-margo.png",
 }: {
   /** Ce qui s'affiche au tableau vert : le dessin, ou l'énoncé à la craie. */
   tableau: ReactNode;
@@ -26,6 +27,8 @@ export default function ScenePlanche({
   carte: ReactNode;
   /** Affichage classe (projection). */
   grand?: boolean;
+  /** L'image du personnage devant le tableau : Ti Margo (CP → 5e), Ti Margo ado (4e, 11/12/2026). */
+  personnage?: string;
 }) {
   return (
     <div
@@ -61,7 +64,7 @@ export default function ScenePlanche({
         <div className="relative flex items-end md:pl-24 lg:pl-28">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/cahier-vacances/ti-margo.png"
+            src={personnage}
             alt=""
             aria-hidden="true"
             width={112}
