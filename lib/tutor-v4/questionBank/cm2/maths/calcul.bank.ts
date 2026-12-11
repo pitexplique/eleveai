@@ -6,6 +6,9 @@
 // (leurs id aussi) ; les gabarits figés sur cinq paires de nombres, les
 // « open » et le défi à la Réunion une fois sur deux sont partis.
 
+import { vfCalculDecimalCm2 } from "./vf-calcul-decimal";
+import { vfCalculMentalCm2 } from "./vf-calcul-mental";
+import { vfCalculCm2 } from "./vf-calcul";
 import type {
   CalculPoseCanvasData,
   CanvasFigure,
@@ -2089,6 +2092,9 @@ const DEF_ITEMS: TutorBankItemV4[] = [
 /* ═════════════════════ LA BANQUE ═════════════════════ */
 
 export const calculBank: TutorBankItemV4[] = [
+  ...vfCalculDecimalCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-calcul-decimal.ts)
+  ...vfCalculMentalCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-calcul-mental.ts)
+  ...vfCalculCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-calcul.ts)
   ...FIGES,
   ...MEN_ITEMS,
   ...ADD_ITEMS,
