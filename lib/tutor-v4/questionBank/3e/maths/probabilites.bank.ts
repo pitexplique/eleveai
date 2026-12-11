@@ -2847,7 +2847,105 @@ const EV = "proba_evenement";
 const CT = "proba_evenement_contraire";
 const DE = "proba_deux_epreuve";
 
+/* ===========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». En 3e on monte d'un
+   cran : l'ARBRE et les DEUX ÉPREUVES. La réponse se lit sur le dessin (sac de
+   billes, arbre) ; pièges = les erreurs classiques (couleur sur les autres
+   couleurs, oublier le contraire, ADDITIONNER au lieu de multiplier le long
+   d'une branche, compter les branches au lieu des issues).
+   Correcteur : correcteurs/probabilites.ts (corrVfBilles3e, corrVfArbre3e).
+=========================================================================== */
+function vfProba3e(text: string, vrai: boolean, explanation: string, canvas: Q["canvas"]): Q {
+  return { text, format: "qcm", choices: melange(["vrai", "faux"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation, canvas };
+}
+const COUL_VF: { nom: keyof typeof HEX }[] = [{ nom: "rouge" }, { nom: "bleu" }, { nom: "vert" }, { nom: "jaune" }];
+/** Un sac de 2 ou 3 couleurs, 6 à 12 billes, effectifs distincts. */
+function sacVf3e() {
+  const k = ri(2, 3);
+  const cs = melange(COUL_VF).slice(0, k).map((c) => c.nom);
+  let ns: number[];
+  do ns = cs.map(() => ri(1, 5)); while (new Set(ns).size < k || ns.reduce((s, x) => s + x, 0) < 6);
+  const T = ns.reduce((s, x) => s + x, 0);
+  return { cs, ns, T, canvas: billesCanvas(melange(cs.flatMap((c, i) => Array.from({ length: ns[i] }, () => ({ couleur: HEX[c] }))))) };
+}
+const memeFr = (a: number, b: number, c: number, d: number) => a * d === b * c;
+/** ★1 : P(rouge) = 3/8 ? Pièges : rouges sur les autres billes, une autre couleur. */
+function genVfBilles3e(): Q {
+  const { cs, ns, T, canvas } = sacVf3e();
+  const i = ri(0, cs.length - 1), vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = [[ns[i], T - ns[i]], ...ns.map((n): [number, number] => [n, T])];
+  const [a, b] = vrai ? [ns[i], T] : pick(pieges.filter(([x, y]) => !memeFr(x, y, ns[i], T)));
+  const v = memeFr(a, b, ns[i], T);
+  return vfProba3e(`Vrai ou faux : P(${cs[i]}) = ${tf(a, b)}.`, v,
+    "Définition : probabilité d'une couleur = nombre de billes de cette couleur ÷ nombre total de billes.\n\n" +
+      "Méthode : on compte les billes de la couleur, puis TOUTES les billes.\n\n" +
+      `Calcul : ${ns[i]} sur ${T} billes, donc P(${cs[i]}) = ${tf(ns[i], T)}.\n\n` +
+      `Conclusion : c'est ${v ? "vrai" : "faux"}.`, canvas);
+}
+/** ★1 : P(non rouge) ? Pièges : P(rouge) lui-même, autres sur rouges. */
+function genVfContraire3e(): Q {
+  const { cs, ns, T, canvas } = sacVf3e();
+  const i = ri(0, cs.length - 1), vrai = Math.random() < 0.5;
+  const reste = T - ns[i];
+  const pieges: [number, number][] = [[ns[i], T], [reste, ns[i]], [reste - 1, T], [reste + 1, T]];
+  const [a, b] = vrai ? [reste, T] : pick(pieges.filter(([x, y]) => x > 0 && !memeFr(x, y, reste, T)));
+  const v = memeFr(a, b, reste, T);
+  return vfProba3e(`Vrai ou faux : P(non ${cs[i]}) = ${tf(a, b)}.`, v,
+    "Définition : l'événement contraire « non rouge » est réalisé par toutes les autres billes ; P(non A) = 1 − P(A).\n\n" +
+      "Méthode : on compte les billes qui ne sont PAS de cette couleur, puis toutes les billes.\n\n" +
+      `Calcul : ${T} − ${ns[i]} = ${reste} billes sur ${T} : P(non ${cs[i]}) = ${tf(reste, T)}.\n\n` +
+      `Conclusion : c'est ${v ? "vrai" : "faux"}.`, canvas);
+}
+const N1_VF = [["P", "F"], ["R", "B"], ["R", "B", "V"]];
+const N2_VF = [["1", "2"], ["1", "2", "3"], ["P", "F"]];
+/** ★1 : nombre d'issues d'un arbre à deux épreuves. Piège : additionner (2 + 3) au lieu de multiplier. */
+function genVfArbreIssues3e(): Q {
+  const e1 = pick(N1_VF), e2 = pick(N2_VF.filter((e) => e[0] !== e1[0]));
+  const juste = e1.length * e2.length, vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : pick([e1.length + e2.length, juste + 1, juste - 1, e1.length + e2.length + 1].filter((x) => x !== juste && x > 1));
+  return vfProba3e(`Vrai ou faux : il y a ${dit} issues.`, dit === juste,
+    "Définition : une issue d'une expérience à deux épreuves = un chemin complet de l'arbre (une branche du bout).\n\n" +
+      "Méthode : on compte les chemins jusqu'au bout de l'arbre, ou on multiplie.\n\n" +
+      `Calcul : ${e1.length} × ${e2.length} = ${juste} issues.\n\n` +
+      `Conclusion : c'est ${dit === juste ? "vrai" : "faux"}.`,
+    arbre(e1.map((a) => ({ label: a, enfants: [...e2] }))));
+}
+const dixiemes = (n: number) => `0,${n}`;
+const centiemes = (n: number) => (n % 10 === 0 ? `0,${n / 10}` : `0,${String(n).padStart(2, "0")}`);
+/** ★2 : arbre pondéré, P(A puis 1) = produit des branches. Pièges : la somme, l'autre branche. */
+function genVfArbreProduit3e(): Q {
+  // en dixièmes ; jamais 0,5 : le piège « autre branche » retomberait sur la bonne valeur.
+  const p = pick([2, 3, 4, 6, 7, 8]), q = pick([2, 3, 4, 6, 7, 8]);
+  const n1 = ["A", "B"], n2 = ["1", "2"];
+  const i = ri(0, 1), j = ri(0, 1);
+  const pi = i === 0 ? p : 10 - p, qj = j === 0 ? q : 10 - q; // dixièmes
+  const juste = pi * qj; // centièmes
+  const vrai = Math.random() < 0.5;
+  const pieges = [(pi + qj) * 10, pi * (10 - qj), (10 - pi) * qj].filter((x) => x !== juste && x > 0 && x < 100);
+  const dit = vrai ? juste : pick(pieges);
+  const canvas: ArbreProbabilitesCanvasData = {
+    kind: "arbre_proba",
+    racineEnfants: n1.map((a, ia) => ({
+      label: a,
+      proba: dixiemes(ia === 0 ? p : 10 - p),
+      enfants: n2.map((b, ib) => ({ label: b, proba: dixiemes(ib === 0 ? q : 10 - q) })),
+    })),
+  };
+  return vfProba3e(`Vrai ou faux : P(${n1[i]} puis ${n2[j]}) = ${centiemes(dit)}.`, dit === juste,
+    "Définition : sur un arbre pondéré, la probabilité d'un chemin est le PRODUIT des probabilités de ses branches.\n\n" +
+      `Méthode : on suit le chemin ${n1[i]} puis ${n2[j]} et on multiplie (on n'additionne pas).\n\n` +
+      `Calcul : ${dixiemes(pi)} × ${dixiemes(qj)} = ${centiemes(juste)}.\n\n` +
+      `Conclusion : c'est ${dit === juste ? "vrai" : "faux"}.`, canvas);
+}
+
 const GABARITS: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux sur le dessin
+  gab("3e_proba_calculer_tpl_vf_billes", "proba_calculer", 1, "Compte les billes de la couleur, puis toutes les billes.", ["vrai_faux", "canvas"], genVfBilles3e),
+  gab("3e_proba_evenement_contraire_tpl_vf_billes", CT, 1, "« Non rouge » : compte toutes les billes qui ne sont pas rouges.", ["vrai_faux", "canvas"], genVfContraire3e),
+  gab("3e_proba_deux_epreuve_tpl_vf_issues", DE, 1, "Compte les chemins jusqu'au bout de l'arbre.", ["vrai_faux", "canvas", "arbre"], genVfArbreIssues3e),
+  gab("3e_proba_deux_epreuve_tpl_vf_produit", DE, 2, "Le long d'un chemin, on MULTIPLIE les probabilités.", ["vrai_faux", "canvas", "arbre"], genVfArbreProduit3e),
   // VOCABULAIRE
   gab("3e_proba_vocabulaire_tpl_3_certain_impossible", V, 1, "Cherche les issues qui réalisent l’événement : toutes, aucune, ou seulement certaines ?", ["vocabulaire", "certain", "impossible", "qcm"], vocCertainImpossible),
   gab("3e_proba_vocabulaire_tpl_4_bornes", V, 1, "Une probabilité est toujours comprise entre 0 et 1.", ["vocabulaire", "bornes", "qcm"], vocBornes),
