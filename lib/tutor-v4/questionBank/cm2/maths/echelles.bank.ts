@@ -1,5 +1,6 @@
 // lib/tutor-v4/question-banks/maths/cm2/echelles.bank.ts
 
+import { vfEchelleCm2 } from "./vf-echelle";
 import { renfortEchellesCM2 } from "@/lib/tutor-v4/questionBank/cm2/maths/proportionnalite-cm-renfort";
 import type {
   EchelleCanvasData,
@@ -2240,6 +2241,7 @@ const anciens: TutorBankItemV4[] = [
 // sont remplacés par le renfort (QCM ou réponse courte) ; on garde les items
 // figés, sauf les « open ».
 export const echellesBank: TutorBankItemV4[] = [
+  ...vfEchelleCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-echelle.ts)
   ...anciens.filter((item) => item.kind === "fixed" && (item as any).format !== "open"),
   ...renfortEchellesCM2,
 ];
