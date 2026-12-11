@@ -891,7 +891,148 @@ function poserComparaison(texte: string, canvas: CanvasProbabilitesData | undefi
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en fractions et décimaux 6e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Un sac de billes, une
+// roue, un tableau de lancers ; on compte sur le dessin. Pièges : compter les
+// secteurs au lieu des issues, favorables sur défavorables (3/5 au lieu de
+// 3/8), l'effectif de l'autre issue. Correcteur : correcteurs/probabilites.ts
+// (corrVfProba).
+// =====================================================================
+type QVfPb = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfPb(text: string, vrai: boolean, explication: string, canvas: CanvasProbabilitesData): QVfPb {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas,
+  };
+}
+const COUL_VF = ["rouge", "bleu", "vert", "jaune"] as const;
+type CoulVf = (typeof COUL_VF)[number];
+/** Le sac : les billes dessinées, mélangées, sans étiquette. */
+function sacVf(ns: [CoulVf, number][]): CanvasProbabilitesData {
+  return probabilitesCanvas({ variant: "billes", billes: { elements: shuffle(ns.flatMap(([c, n]) => Array.from({ length: n }, () => ({ couleur: c })))) } });
+}
+/** k couleurs, des effectifs DISTINCTS de 1 à 6. */
+function contenuVf(k: number): [CoulVf, number][] {
+  const cs = shuffle(COUL_VF).slice(0, k);
+  const ns = shuffle([1, 2, 3, 4, 5, 6]).slice(0, k);
+  return cs.map((c, i) => [c, ns[i]]);
+}
+const VF = (v: boolean) => (v ? "vrai" : "faux");
+/** ★1 : combien d'issues donne la roue ? Piège : compter les secteurs. */
+function genVfProbaIssues(): QVfPb {
+  const k = ri(2, 4);
+  const lettres = ["A", "B", "C", "D"].slice(0, k);
+  const n = ri(k + 2, 8);
+  const labels = shuffle([...lettres, ...Array.from({ length: n - k }, () => randomChoice(lettres))]);
+  const COUL: Record<string, string> = { A: "#3b82f6", B: "#f97316", C: "#22c55e", D: "#a855f7" };
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice([n, n, k + 1, k - 1].filter((x) => x >= 2 && x !== k));
+  return vfPb(
+    randomChoice([`Vrai ou faux : cette roue donne ${dit} issues différentes.`, `Vrai ou faux : il y a ${dit} issues possibles.`]),
+    vrai,
+    pe("une issue est un résultat possible.", "on compte les LETTRES différentes, pas les secteurs.", `la roue a ${n} secteurs, mais seulement ${k} lettres : ${lettres.join(", ")}.`, `${k} issues : ${VF(vrai)}.`),
+    probabilitesCanvas({ variant: "roue", roue: { segments: labels.map((l) => ({ label: l, poids: 1, couleur: COUL[l] })) } }),
+  );
+}
+const ACC_VF: Record<CoulVf, string> = { rouge: "rouge", bleu: "bleue", vert: "verte", jaune: "jaune" };
+/** ★1 : impossible ou certain ? On regarde le sac. */
+function genVfProbaVocabulaire(): QVfPb {
+  const vrai = Math.random() < 0.5;
+  const mot = randomChoice(["impossible", "certain"] as const);
+  let contenu: [CoulVf, number][];
+  let c: CoulVf;
+  if (mot === "impossible") {
+    contenu = contenuVf(ri(2, 3));
+    c = vrai ? randomChoice(COUL_VF.filter((x) => !contenu.some(([y]) => y === x))) : randomChoice(contenu)[0];
+  } else {
+    const seule = randomChoice(COUL_VF);
+    contenu = vrai ? [[seule, ri(3, 7)]] : contenuVf(2);
+    c = vrai ? seule : randomChoice(contenu)[0];
+  }
+  const n = contenu.find(([x]) => x === c)?.[1] ?? 0;
+  const N = contenu.reduce((a, [, x]) => a + x, 0);
+  return vfPb(
+    `Vrai ou faux : tirer une bille ${ACC_VF[c]} est ${mot}.`,
+    vrai,
+    pe("impossible : ça ne peut pas arriver ; certain : ça arrive à coup sûr.", "on compte les billes de cette couleur dans le sac.", `il y a ${n} bille${n > 1 ? "s" : ""} ${ACC_VF[c]}${n > 1 ? "s" : ""} sur ${N}.`, `${VF(vrai)}.`),
+    sacVf(contenu),
+  );
+}
+/** ★1 : quelle couleur a le plus de chances ? On compte. */
+function genVfProbaComparer(): QVfPb {
+  const contenu = contenuVf(ri(2, 3));
+  const [a, b] = shuffle(contenu).slice(0, 2);
+  const vrai = a[1] > b[1];
+  return vfPb(
+    randomChoice([`Vrai ou faux : ${a[0]} a plus de chances que ${b[0]}.`, `Vrai ou faux : tirer ${a[0]} est plus probable que ${b[0]}.`]),
+    vrai,
+    pe("la couleur la plus présente a le plus de chances.", "on compte les billes de chaque couleur.", `${a[1]} billes ${ACC_VF[a[0]]}s contre ${b[1]} ${ACC_VF[b[0]]}s.`, `${VF(vrai)}.`),
+    sacVf(contenu),
+  );
+}
+/** ★2 : la probabilité de tirer une couleur. Pièges : favorables sur défavorables, l'autre couleur. */
+function genVfProbaLire(): QVfPb {
+  const contenu = contenuVf(ri(2, 3));
+  const [c, n] = randomChoice(contenu);
+  const N = contenu.reduce((a, [, x]) => a + x, 0);
+  const vrai = Math.random() < 0.5;
+  const autre = contenu.find(([x]) => x !== c)![1];
+  const pieges: [number, number][] = ([[n, N - n], [n, N - n], [autre, N], [1, N]] as [number, number][]).filter(([x, y]) => Math.abs(x / y - n / N) > 1e-9);
+  const [x, y] = vrai ? [n, N] : randomChoice(pieges);
+  return vfPb(
+    `Vrai ou faux : la probabilité de tirer ${c} est ${x}/${y}.`,
+    vrai,
+    pe("probabilité = nombre de billes de la couleur ÷ nombre total de billes.", "on compte les billes de la couleur, puis toutes les billes.", `${n} billes ${ACC_VF[c]}${n > 1 ? "s" : ""} sur ${N} billes en tout : ${n}/${N}.`, `${VF(vrai)}.`),
+    sacVf(contenu),
+  );
+}
+/** ★2 : la fréquence de Pile, lue dans le tableau. Pièges : Pile sur Face, la fréquence de Face. */
+function genVfFreqCalculer(): QVfPb {
+  const N = randomChoice([10, 20, 25, 50]);
+  const p = ri(Math.ceil(N * 0.3), Math.floor(N * 0.7));
+  const f = N - p;
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = ([[p, f], [f, N], [p, f]] as [number, number][]).filter(([x, y]) => Math.abs(x / y - p / N) > 1e-9);
+  const [x, y] = vrai ? [p, N] : randomChoice(pieges);
+  return vfPb(
+    `Vrai ou faux : la fréquence de Pile est ${x}/${y}.`,
+    vrai,
+    pe("fréquence = nombre de fois où l’issue sort ÷ nombre total de lancers.", "on additionne le tableau pour trouver le nombre de lancers.", `${p} + ${f} = ${N} lancers ; Pile est sorti ${p} fois : ${p}/${N}.`, `${VF(vrai)}.`),
+    probabilitesCanvas({ variant: "tableau", tableau: { entetes: ["Pile", "Face"], lignes: [[String(p), String(f)]] } }),
+  );
+}
+/** ★1 : le tableau de 60 lancers de dé : quelle face est sortie le plus ? */
+function genVfFreqComparer(): QVfPb {
+  let eff: number[];
+  do eff = Array.from({ length: 6 }, () => ri(5, 15)); while (eff.filter((x) => x === Math.max(...eff)).length > 1);
+  const max = eff.indexOf(Math.max(...eff)) + 1;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? max : randomChoice([1, 2, 3, 4, 5, 6].filter((x) => x !== max));
+  return vfPb(
+    randomChoice([`Vrai ou faux : le ${dit} est sorti le plus souvent.`, `Vrai ou faux : la face ${dit} a la plus grande fréquence.`]),
+    vrai,
+    pe("la fréquence la plus grande est celle de l’issue sortie le plus souvent.", "on cherche le plus grand nombre du tableau.", `le plus grand effectif est ${eff[max - 1]}, pour la face ${max}.`, `${VF(vrai)}.`),
+    probabilitesCanvas({ variant: "tableau", tableau: { entetes: ["1", "2", "3", "4", "5", "6"], lignes: [eff.map(String)] } }),
+  );
+}
+function gabVfPb(id: string, notionId: string, microId: string, difficulty: number, hint: string, generate: () => QVfPb): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const probabilitesBank: TutorBankItemV4[] = [
+  gabVfPb("proba_issue_tpl_vf_dessin", "proba_experience", "proba_issue", 1, "Compte les lettres différentes, pas les secteurs.", genVfProbaIssues),
+  gabVfPb("proba_vocabulaire_tpl_vf_dessin", "proba_experience", "proba_vocabulaire", 1, "Regarde s'il y a des billes de cette couleur dans le sac.", genVfProbaVocabulaire),
+  gabVfPb("proba_comparer_tpl_vf_dessin", "proba_experience", "proba_comparer", 1, "Compte les billes de chaque couleur.", genVfProbaComparer),
+  gabVfPb("proba_lire_tpl_vf_dessin", "proba_experience", "proba_lire", 2, "Billes de la couleur ÷ toutes les billes.", genVfProbaLire),
+  gabVfPb("proba_frequence_calculer_tpl_vf_dessin", "proba_frequence", "proba_frequence_calculer", 2, "Additionne le tableau : c'est le nombre de lancers.", genVfFreqCalculer),
+  gabVfPb("proba_frequence_comparer_tpl_vf_dessin", "proba_frequence", "proba_frequence_comparer", 1, "Cherche le plus grand nombre du tableau.", genVfFreqComparer),
   /* =========================
      PROBA_VOCABULAIRE
   ========================= */

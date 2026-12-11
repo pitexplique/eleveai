@@ -865,7 +865,67 @@ function corrigerSansMemoire(q: Q): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on recompte le sac (billes par
+// couleur), la roue (lettres) ou le tableau, on relit la phrase, on décide nous-mêmes.
+function corrVfProba(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "probabilites") return ["il faut un dessin"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const COUL: Record<string, string> = { rouge: "rouge", bleu: "bleu", bleue: "bleu", vert: "vert", verte: "vert", jaune: "jaune" };
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.variant === "billes") {
+    const compte: Record<string, number> = {};
+    for (const b of cv.billes?.elements ?? []) {
+      if (b.label) p.push("une bille porte une étiquette");
+      compte[b.couleur] = (compte[b.couleur] ?? 0) + 1;
+    }
+    const N = Object.values(compte).reduce((a, x) => a + x, 0);
+    const n = (c: string) => compte[COUL[c] ?? "?"] ?? 0;
+    if ((m = t.match(/bille (\w+) est (impossible|certain)/))) vrai = m[2] === "impossible" ? n(m[1]) === 0 : n(m[1]) === N;
+    else if ((m = t.match(/(\w+) (?:a plus de chances que|est plus probable que) (\w+)\./))) {
+      if (!n(m[1]) || !n(m[2])) p.push("une couleur comparée n'est pas dans le sac");
+      vrai = n(m[1]) > n(m[2]);
+    } else if ((m = t.match(/probabilité de tirer (\w+) est (\d+)\/(\d+)/))) vrai = egal(Number(m[2]) / Number(m[3]), n(m[1]) / N);
+  } else if (cv.variant === "roue") {
+    const lettres = new Set((cv.roue?.segments ?? []).map((s: any) => s.label));
+    const couleurs = new Map<string, string>();
+    for (const s of cv.roue?.segments ?? []) {
+      if (couleurs.has(s.label) && couleurs.get(s.label) !== s.couleur) p.push(`la lettre ${s.label} a deux couleurs`);
+      couleurs.set(s.label, s.couleur);
+    }
+    if ((m = t.match(/(\d+) issues/))) vrai = Number(m[1]) === lettres.size;
+  } else if (cv.variant === "tableau") {
+    const ent: string[] = cv.tableau?.entetes ?? [];
+    const eff: number[] = (cv.tableau?.lignes?.[0] ?? []).map(Number);
+    if (eff.length !== ent.length || eff.some((x) => !(x >= 0))) return [...p, "tableau illisible"];
+    const N = eff.reduce((a, x) => a + x, 0);
+    if ((m = t.match(/fréquence de (\w+) est (\d+)\/(\d+)/))) {
+      const i = ent.indexOf(m[1]);
+      if (i < 0) return [...p, `${m[1]} n'est pas dans le tableau`];
+      vrai = egal(Number(m[2]) / Number(m[3]), eff[i] / N);
+    } else if ((m = t.match(/(?:le|la face) (\d) (?:est sorti le plus souvent|a la plus grande fréquence)/))) {
+      const i = ent.indexOf(m[1]);
+      const max = Math.max(...eff);
+      if (eff.filter((x) => x === max).length !== 1) p.push("deux faces à égalité");
+      vrai = i >= 0 && eff[i] === max;
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  proba_issue_tpl_vf_dessin: corrVfProba,
+  proba_vocabulaire_tpl_vf_dessin: corrVfProba,
+  proba_comparer_tpl_vf_dessin: corrVfProba,
+  proba_lire_tpl_vf_dessin: corrVfProba,
+  proba_frequence_calculer_tpl_vf_dessin: corrVfProba,
+  proba_frequence_comparer_tpl_vf_dessin: corrVfProba,
   proba_frequence_repeter_tpl_2_confiance: corrigerConfiance,
   proba_frequence_repeter_tpl_1: corrigerRapproche,
   proba_frequence_repeter_tpl_ouverte: corrigerSansMemoire,
