@@ -170,7 +170,54 @@ const CENTRES_SPHERE = ["O", "C", "S", "K", "P", "T"];
 /** Nomme le centre de la sphère dans la phrase, si elle ne le nomme pas déjà. */
 const sphereNommee = (t: string, c: string) => (/centre [A-Z]|de O\b/.test(t) ? t : t.replace(/sphère/, `sphère de centre ${c}`));
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». Le cercle et les angles sont
+   dessinés ; l'angle connu est écrit, l'angle cherché porte « ? ».
+   Correcteur : correcteurs/angles-cercle.ts (corrVfCercle, relit la figure).
+═══════════════════════════════════════════════════════════════════════════ */
+const vfAc = (text: string, vrai: boolean, explication: string, canvas: unknown) => ({
+  text, format: "qcm", choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas,
+});
+const gabVfAc = (id: string, microId: string, difficulty: number, hint: string, generate: () => Record<string, unknown>) => ({ ...(tpl(microId, 0, difficulty, hint, generate) as object), id, tags: ["angle", "cercle", "vrai_faux", "canvas", "template"] }) as unknown as ReturnType<typeof tpl>;
+/** ★1 : l'angle inscrit, moitié de l'angle au centre. Pièges : le même angle, 180° moins l'angle. */
+function vfAcMoitie() {
+  const { a, b, m, o } = nomsCercle();
+  const c = 2 * entre(20, 75);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? c / 2 : un([c, 180 - c, 90 - c / 2].filter((x) => x > 0 && x !== c / 2));
+  return vfAc(`Vrai ou faux : ${ang(a, m, b)} = ${dit}°.`, vrai, expliquer(DEF_INSCRIT, `${ang(a, m, b)} et l’angle au centre ${ang(a, o, b)} interceptent le même arc.`, `${c} ÷ 2 = ${c / 2}.`, `${ang(a, m, b)} = ${c / 2}°.`), figInscrit({ a, b, m, o }, config(c), { texteCentre: `${c}°`, texteInscrit: "?" }));
+}
+/** ★2 : l'angle au centre, double de l'angle inscrit. Pièges : le même angle, la moitié. */
+function vfAcDouble() {
+  const { a, b, m, o } = nomsCercle();
+  const i = entre(20, 75);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? 2 * i : un([i, 180 - i, ...(i % 2 === 0 ? [i / 2] : [])].filter((x) => x !== 2 * i));
+  return vfAc(`Vrai ou faux : ${ang(a, o, b)} = ${dit}°.`, vrai, expliquer(DEF_INSCRIT, `l’angle au centre ${ang(a, o, b)} intercepte le même arc que ${ang(a, m, b)}.`, `2 × ${i} = ${2 * i}.`, `${ang(a, o, b)} = ${2 * i}°.`), figInscrit({ a, b, m, o }, config(2 * i), { texteCentre: "?", texteInscrit: `${i}°` }));
+}
+/** ★1 : deux angles inscrits sur le même arc. Pièges : le double, la moitié, le supplémentaire. */
+function vfAcMemeArc() {
+  const { a, b, m, n, o } = nomsCercle();
+  const i = entre(20, 80);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? i : un([2 * i, 180 - i, ...(i % 2 === 0 ? [i / 2] : [])].filter((x) => x !== i));
+  return vfAc(`Vrai ou faux : ${ang(a, n, b)} = ${dit}°.`, vrai, expliquer(DEF_MEME_ARC, `${ang(a, m, b)} et ${ang(a, n, b)} interceptent le même arc ${a}${b}.`, `${ang(a, n, b)} = ${ang(a, m, b)}.`, `${ang(a, n, b)} = ${i}°.`), figMemeArc(a, b, m, n, o, config(2 * i), `${i}°`));
+}
+/** ★1 : le triangle dans le demi-cercle. Piège : l'angle droit placé sur le diamètre. */
+function vfAcDemi() {
+  const { a, b, m, o } = nomsCercle();
+  const vrai = Math.random() < 0.5;
+  const s = vrai ? m : un([a, b]);
+  return vfAc(`Vrai ou faux : ${a}${b}${m} est rectangle en ${s}.`, vrai, expliquer(DEF_DEMI, `[${a}${b}] passe par le centre ${o} : c’est un diamètre.`, `le sommet qui n’est pas sur le diamètre est ${m}.`, `le triangle ${a}${b}${m} est rectangle en ${m}.`), figDemi(a, b, m, o, un([40, 55, 70, 110, 125, 140])));
+}
+
 export const anglesCercleBank = [
+  gabVfAc("angle_inscrit_centre_tpl_vf_moitie", "angle_inscrit_centre", 1, "L’angle inscrit vaut la moitié de l’angle au centre.", vfAcMoitie),
+  gabVfAc("angle_inscrit_centre_tpl_vf_double", "angle_inscrit_centre", 2, "L’angle au centre vaut le double de l’angle inscrit.", vfAcDouble),
+  gabVfAc("angles_inscrits_meme_arc_tpl_vf_egal", "angles_inscrits_meme_arc", 1, "Même arc, même angle.", vfAcMemeArc),
+  gabVfAc("triangle_demi_cercle_tpl_vf_droit", "triangle_demi_cercle", 1, "L’angle droit est en face du diamètre.", vfAcDemi),
   /* ===== ANGLE INSCRIT ET ANGLE AU CENTRE ===== */
 
   tpl("angle_inscrit_centre", 1, 1, "L’angle inscrit vaut la moitié de l’angle au centre.", () => {

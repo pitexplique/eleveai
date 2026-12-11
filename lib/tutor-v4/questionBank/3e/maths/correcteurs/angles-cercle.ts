@@ -91,7 +91,52 @@ function aireSection(q: Q) {
   return R && d ? reponsePi(q, R.v ** 2 - d.v ** 2, `${R.u}²`) : ["longueurs illisibles"];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on MESURE les angles sur la figure
+// (points calculés sur le cercle), on vérifie l'angle écrit et le « ? », et on refait la phrase.
+function corrVfCercle(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "construction" || !cv.cercles?.length) return ["il faut le cercle"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const P: Record<string, { x: number; y: number }> = Object.fromEntries((cv.points ?? []).map((x: { id: string; x: number; y: number }) => [x.id, x]));
+  const mesureAngle = (a: string, s: string, b: string) => {
+    if (!P[a] || !P[s] || !P[b]) return NaN;
+    const u = { x: P[a].x - P[s].x, y: P[a].y - P[s].y }, v = { x: P[b].x - P[s].x, y: P[b].y - P[s].y };
+    return (Math.acos((u.x * v.x + u.y * v.y) / (Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y))) * 180) / Math.PI;
+  };
+  const angles: { sommet: string; de: string; vers: string; texte?: string }[] = cv.angles ?? [];
+  for (const g of angles) {
+    const m = String(g.texte ?? "").match(/^(\d+)°$/);
+    if (m && Math.abs(mesureAngle(g.de, g.sommet, g.vers) - Number(m[1])) > 0.5) p.push(`l’angle en ${g.sommet} écrit ${m[1]}° n’est pas à l’échelle`);
+  }
+  const t = q.text;
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/^Vrai ou faux : \$\\widehat\{([A-Z])([A-Z])([A-Z])\}\$ = (\d+)°\.$/))) {
+    const g = angles.find((x) => x.sommet === m![2]);
+    if (!g) return [...p, "angle demandé absent du dessin"];
+    if (g.texte && g.texte !== "?") p.push("le dessin écrit l’angle demandé");
+    if (!angles.some((x) => x !== g && /^\d+°$/.test(String(x.texte ?? "")))) p.push("aucun angle connu écrit");
+    vrai = Math.abs(mesureAngle(m[1], m[2], m[3]) - Number(m[4])) < 0.5;
+  } else if ((m = t.match(/^Vrai ou faux : ([A-Z])([A-Z])([A-Z]) est rectangle en ([A-Z])\.$/))) {
+    if (angles.some((x: any) => x.droit)) p.push("le dessin code déjà l’angle droit");
+    const s = m[4], [x, y] = [m[1], m[2], m[3]].filter((c) => c !== s);
+    if (![m[1], m[2], m[3]].includes(s)) return [...p, "sommet inconnu"];
+    vrai = Math.abs(mesureAngle(x, s, y) - 90) < 0.5;
+  } else return [...p, `phrase non lue : ${t}`];
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).length;
+  if (mots > 9) p.push(`phrase trop longue (${mots} mots)`);
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  angle_inscrit_centre_tpl_vf_moitie: corrVfCercle,
+  angle_inscrit_centre_tpl_vf_double: corrVfCercle,
+  angles_inscrits_meme_arc_tpl_vf_egal: corrVfCercle,
+  triangle_demi_cercle_tpl_vf_droit: corrVfCercle,
+
   angle_inscrit_centre_tpl_1: surDegres(([c]) => c / 2),
   angle_inscrit_centre_tpl_2: surDegres(([i]) => 2 * i),
   angle_inscrit_centre_tpl_3: angleCentreOuInscrit,
