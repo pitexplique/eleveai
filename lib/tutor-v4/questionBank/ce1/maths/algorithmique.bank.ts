@@ -23,6 +23,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { CanvasFigure, DifficultyLevel, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { cap, entre, etapes, gab, prenom, qcm, qcmN, un } from "./geo-outils-ce1";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
@@ -625,3 +626,55 @@ const nouveaux: TutorBankItemV4[] = [
 ];
 
 export const algorithmiqueBank: TutorBankItemV4[] = [...anciens.filter((i) => i.kind !== "template"), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le programme en blocs ou le
+// chemin fléché sur le quadrillage ; le total n'est jamais écrit. Pièges : les
+// virages comptés comme des cases, une flèche par trait au lieu d'une par case,
+// la première flèche dans le mauvais sens, « répéter 3 fois avancer de 4 »
+// lu 3 + 4, ± 1.
+// Correcteurs : correcteurs/algorithmique.ts (relisent les blocs et le chemin).
+// ═══════════════════════════════════════════════════════════════════════════
+const grilleChemin = (start: { x: number; y: number }, steps: { direction: Dir; count: number }[], fin: { x: number; y: number }, h: string): CanvasFigure =>
+  ({ kind: "reperage", grid: { rows: 6, cols: 7 }, path: { start: { ...start, label: h }, steps, showArrows: true }, target: { ...fin, label: "★", hidden: false }, display: { showAxes: false, showCoordinates: false } }) as CanvasFigure;
+/** ★1 les cases avancées. Pièges : les virages comptés comme des cases, ± 1. */
+function vfCasesProgramme() {
+  const n = entre(2, 3), pas = Array.from({ length: n }, () => entre(1, 4));
+  const blocs: Bloc[] = [];
+  pas.forEach((p, k) => { blocs.push(avance(p)); if (k < n - 1) blocs.push(tourne(un(["droite", "gauche"] as const))); });
+  const total = pas.reduce((a, b) => a + b, 0);
+  const vrai = V.pile(), d = vrai ? total : V.piege(total, [total + n - 1, total + n - 1, total + 1, total - 1]);
+  return V.vf(`Vrai ou faux : le robot avance de ${d} cases en tout.`, vrai, `On additionne les « avancer » : ${pas.join(" + ")} = ${total}. Tourner ne fait pas avancer.`, programme(blocs));
+}
+/** ★1 le nombre de flèches du code. Pièges : une flèche par trait, ± 1. */
+function vfFleches() {
+  const { start, steps, fin } = cheminFleche(entre(2, 3)), n = steps.reduce((a, s) => a + s.count, 0);
+  const vrai = V.pile(), d = vrai ? n : V.piege(n, [steps.length, steps.length, n + 1, n - 1]);
+  return V.vf(`Vrai ou faux : il faut ${d} flèches pour ce chemin.`, vrai, `Une flèche par case : ${steps.map((s) => s.count).join(" + ")} = ${n} flèches.`, grilleChemin(start, steps, fin, "Pic"));
+}
+/** ★2 le code du chemin. Pièges : la première flèche à l'envers, une case de trop, l'ordre inversé. */
+function vfCode() {
+  const { start, steps, fin } = cheminFleche(2), juste = code(steps);
+  const inv: Record<Dir, Dir> = { haut: "bas", bas: "haut", gauche: "droite", droite: "gauche" };
+  const faux = [
+    code(steps.map((s, k) => (k === 0 ? { ...s, direction: inv[s.direction] } : s))),
+    code(steps.map((s, k) => (k === steps.length - 1 ? { ...s, count: s.count + 1 } : s))),
+    code([...steps].reverse()),
+  ];
+  const vrai = V.pile(), d = vrai ? juste : un(faux);
+  return V.vf(`Vrai ou faux : le code du chemin est ${d}.`, vrai, `Une flèche par case, dans le sens du chemin : ${juste}.`, grilleChemin(start, steps, fin, "Pic"));
+}
+/** ★2 « répéter ». Pièges : fois + pas, un seul tour, un tour de trop. */
+function vfRepeter() {
+  const fois = entre(2, 4), a = entre(2, 4), n = fois * a;
+  const vrai = V.pile(), d = vrai ? n : V.piege(n, [fois + a, fois + a, a, n + a]);
+  return V.vf(`Vrai ou faux : le robot avance de ${d} cases.`, vrai, `${fois} fois ${a} cases : ${Array.from({ length: fois }, () => a).join(" + ")} = ${n}.`, programme([{ type: "repeat", times: fois, children: [avance(a)] }]));
+}
+algorithmiqueBank.push(
+  V.gabVf(NA, AI, "ce1_algo_instruction_tpl_vf_cases", 1, "Additionne les « avancer » ; tourner ne fait pas avancer.", vfCasesProgramme),
+  V.gabVf(NA, AD, "ce1_algo_deplacement_tpl_vf_fleches", 1, "Une flèche pour chaque case du chemin.", vfFleches),
+  V.gabVf(NA, AD, "ce1_algo_deplacement_tpl_vf_code", 2, "Suis le chemin depuis Pic, case par case.", vfCode),
+  V.gabVf(NA, AR, "ce1_algo_repetition_tpl_vf_repeter", 2, "« Répéter 3 fois », c'est faire 3 fois la même chose.", vfRepeter),
+);
