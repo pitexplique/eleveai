@@ -619,7 +619,89 @@ function cDepart(q: Q): string[] {
 
 // ─── Table : un correcteur par gabarit ─────────────────────────────────────
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le dessin (tableau,
+// points du repère, trait rouge, grille, barres) et la phrase, on refait le
+// calcul, on décide nous-mêmes. Le dessin ne doit pas écrire la réponse.
+function corrVfProp4e(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const t = q.text;
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  if (!/^Vrai ou faux : /.test(t) || mots < 3 || mots > 9) p.push(`phrase de ${mots} mots (après « Vrai ou faux : ») ou mal tournée`);
+  if (!cv) return [...p, "il faut un dessin"];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "tableau_proportionnalite") {
+    if ((cv.missing ?? []).length) p.push("une case à remplir dans un vrai ou faux");
+    const haut: number[] = cv.values[0].map((x: string) => lireNombre(x));
+    const bas: number[] = cv.values[1].map((x: string) => lireNombre(x));
+    if ([...haut, ...bas].some((x) => x == null || !Number.isFinite(x))) return [...p, "tableau illisible"];
+    const fois = (k: number) => bas.every((y, i) => egal(y, k * haut[i]));
+    if (/de proportionnalité/.test(t)) vrai = fois(bas[0] / haut[0]);
+    else if ((m = t.match(/(?:coefficient vaut|multiplie par) (\d+)/))) {
+      if (!fois(bas[0] / haut[0])) p.push("le tableau n'est pas de proportionnalité");
+      vrai = fois(Number(m[1]));
+    }
+  } else if (cv.kind === "fonctionGraphique") {
+    const pts: { x: number; y: number }[] = cv.points ?? [];
+    if (pts.length < 3) return [...p, "trop peu de points"];
+    if (cv.titre) p.push("un titre inutile sur le repère");
+    if (pts.some((pt) => pt.x < cv.xmin || pt.x > cv.xmax || pt.y < cv.ymin || pt.y > cv.ymax)) p.push("un point hors du cadre");
+    const d = (cv.courbes ?? [])[0];
+    const surDroite = (a: number, b: number) => pts.every((pt) => egal(pt.y, a * pt.x + b));
+    if (d && !surDroite(d.a, d.b ?? 0)) p.push("les points ne sont pas sur la droite tracée");
+    const a0 = pts[1].x !== pts[0].x ? (pts[1].y - pts[0].y) / (pts[1].x - pts[0].x) : NaN;
+    const alignes = surDroite(a0, pts[0].y - a0 * pts[0].x);
+    const parOrigine = alignes && egal(pts[0].y - a0 * pts[0].x, 0);
+    if (/traduit une proportionnalité|montre une proportionnalité/.test(t)) vrai = parOrigine;
+    else if ((m = t.match(/pour (\d+), on lit (\d+)\.$/))) {
+      if (!parOrigine) p.push("la droite n'est pas de proportionnalité");
+      const [X, Y] = [Number(m[1]), Number(m[2])];
+      const v = (cv.misesEnEvidence ?? [])[0]?.verticale?.x;
+      if (v !== undefined && v !== X) p.push(`trait rouge en ${v}, phrase en ${X}`);
+      vrai = egal(Y, a0 * X);
+    }
+  } else if (cv.kind === "fraction" && cv.grid) {
+    if (cv.display?.showFraction !== false) p.push("le dessin écrit la réponse");
+    const { rows, cols, shaded } = cv.grid;
+    const N = rows * cols;
+    if ((m = t.match(/(\d+) % de (\d+) font (\d+)\.$/))) {
+      const [pc, NN, dit] = m.slice(1).map(Number);
+      if (N !== NN) p.push(`la grille a ${N} cases, pas ${NN}`);
+      if (!egal(shaded, (pc * N) / 100)) p.push("les cases coloriées ne sont pas les p % de la grille");
+      if (!entier((rows * pc) / 100)) p.push("les cases coloriées ne font pas des lignes entières");
+      vrai = egal(dit, (pc * NN) / 100);
+    } else if ((m = t.match(/(\d+) % de la grille/))) {
+      if (N !== 100) p.push("une grille de 100 cases attendue");
+      vrai = Number(m[1]) === shaded;
+    }
+  } else if (cv.kind === "stat_graph") {
+    const dt = cv.data ?? [];
+    if (cv.display?.showValues !== false || !cv.display?.showAxis) p.push("les valeurs doivent se lire sur l'axe, pas sur les barres");
+    if (dt.length !== 2 || dt[0].label !== "Avant" || dt[1].label !== "Après") return [...p, "deux barres Avant / Après attendues"];
+    const st = cv.display?.step ?? 1;
+    if (dt.some((b: any) => !entier(b.value / st))) p.push("une barre entre deux graduations");
+    if ((m = t.match(/(augmente|diminue) de (\d+) %/))) {
+      const [a, b] = [dt[0].value, dt[1].value];
+      const hausse = b > a;
+      vrai = (m[1] === "augmente") === hausse && egal((Math.abs(b - a) / a) * 100, Number(m[2]));
+    }
+  }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  prop_reconnaitre_tpl_vf_tableau: corrVfProp4e,
+  prop_coeff_tpl_vf_tableau: corrVfProp4e,
+  prop_graphique_tpl_vf_origine: corrVfProp4e,
+  prop_graphique_tpl_vf_lire: corrVfProp4e,
+  prop_pourcentage_tpl_vf_grille: corrVfProp4e,
+  prop_pourcentage_mental_tpl_vf_grille: corrVfProp4e,
+  prop_evolution_tpl_vf_barres: corrVfProp4e,
   // Reconnaître
   prop_reconnaitre_tpl_1: cReconnaitre,
   prop_reconnaitre_tpl_2: cReconnaitre,

@@ -3239,7 +3239,214 @@ export function genNouvelleValeurSimple(taux: number[]) {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une phrase de 5 à 9 mots, la
+// réponse se LIT sur le tableau, le graphique, la grille ou les barres ; le
+// dessin ne l'écrit pas. Pièges des 4e : AJOUTER au lieu de multiplier, une
+// droite qui ne passe pas par l'origine, des points alignés avec l'origine mais
+// pas sur une droite, la partie blanche, la différence lue comme un
+// pourcentage. Correcteur : correcteurs/proportionnalite.ts (corrVfProp4e).
+// =====================================================================
+type QVfPr = import("@/lib/tutor-v4/types").TutorGeneratedQuestionV4;
+function vfPr(text: string, vrai: boolean, explication: string, canvas: unknown): QVfPr {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+const motVfPr = (v: boolean) => (v ? "Vrai" : "Faux");
+/** Trois nombres distincts, rangés, entre 1 et 10. */
+function hautsVfPr(): number[] {
+  const s = new Set<number>();
+  while (s.size < 3) s.add(randomInt(1, 10));
+  return [...s].sort((a, b) => a - b);
+}
+/** Un tableau de deux lignes, sans case à remplir. */
+function tableauVfPr(haut: number[], bas: number[]): TableauProportionnaliteCanvasData {
+  return {
+    kind: "tableau_proportionnalite",
+    rows: 2,
+    cols: haut.length,
+    values: [haut.map(fr), bas.map(fr)],
+    missing: [],
+    display: { showRowLabels: false, showColLabels: false, showMissing: false, showGrid: true },
+  };
+}
+/** Un repère sans titre (le repère du coach : quadrillage d'une unité par case). */
+function repereVfPr(points: { x: number; y: number }[], droite?: { a: number; b: number }, verticale?: number): FonctionGraphiqueCanvasData {
+  const xmax = Math.max(...points.map((p) => p.x)) + 1;
+  const c = repereProp({ ...SITUATIONS_GRAPH[0], xmax }, points, droite, verticale !== undefined ? { x: verticale } : undefined);
+  delete c.titre;
+  return c;
+}
+/** ★1 : ce tableau est-il de proportionnalité ? Pièges : on ajoute toujours le même nombre, une case fausse. */
+function genVfPrTableau(): QVfPr {
+  const h = hautsVfPr();
+  const k = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  let b = h.map((x) => k * x);
+  if (!vrai) {
+    if (Math.random() < 0.6) b = h.map((x) => x + (k - 1) * h[0]);
+    else { const j = randomInt(1, 2); b[j] += randomChoice([-1, 1]); }
+  }
+  return vfPr(
+    "Vrai ou faux : ce tableau est de proportionnalité.",
+    vrai,
+    `On divise chaque nombre du bas par celui du haut : ${h.map((x, i) => `${fr(b[i])} ÷ ${x} = ${fr(Math.round((b[i] / x) * 100) / 100)}`).join(" ; ")}. ` +
+      (vrai ? `Toujours ${k} : c’est un tableau de proportionnalité. Vrai.` : `Ce n’est pas toujours le même nombre : ajouter le même nombre ne suffit pas. Faux.`),
+    tableauVfPr(h, b),
+  );
+}
+/** ★1 : le coefficient du tableau. Pièges : k ± 1, ce qu'on AJOUTE dans la première colonne. */
+function genVfPrCoeff(): QVfPr {
+  const h = hautsVfPr();
+  const k = randomInt(2, 9);
+  const vrai = Math.random() < 0.5;
+  const pieges = [k + 1, k - 1, (k - 1) * h[0], (k - 1) * h[0]].filter((x) => x > 1 && x !== k);
+  const dit = vrai ? k : randomChoice(pieges);
+  return vfPr(
+    randomChoice([`Vrai ou faux : le coefficient vaut ${dit}.`, `Vrai ou faux : on multiplie par ${dit}.`]),
+    vrai,
+    `${h.map((x) => `${x} × ${k} = ${k * x}`).join(", ")} : on multiplie toujours par ${k}, le coefficient est ${k}. ${motVfPr(vrai)}.`,
+    tableauVfPr(h, h.map((x) => k * x)),
+  );
+}
+/** ★1 : le graphique traduit-il une proportionnalité ? Pièges : droite sans l'origine, points non alignés. */
+function genVfPrGraphique(): QVfPr {
+  const forme = randomChoice(["prop", "prop", "prop", "affine", "affine", "courbe"] as const);
+  const vrai = forme === "prop";
+  let pts: { x: number; y: number }[];
+  let droite: { a: number; b: number } | undefined;
+  let k = 0, b = 0;
+  if (forme === "courbe") {
+    const n = randomChoice([4, 5]);
+    pts = Array.from({ length: n + 1 }, (_, x) => ({ x, y: x * x }));
+  } else {
+    k = randomInt(2, 4);
+    b = forme === "prop" ? 0 : randomInt(2, 4);
+    const n = Math.min(6, Math.floor((28 - b) / k));
+    pts = Array.from({ length: n + 1 }, (_, x) => ({ x, y: k * x + b }));
+    droite = { a: k, b };
+  }
+  return vfPr(
+    randomChoice(["Vrai ou faux : ce graphique traduit une proportionnalité.", "Vrai ou faux : ce graphique montre une proportionnalité."]),
+    vrai,
+    forme === "prop"
+      ? `Les points sont alignés sur une droite qui passe par l’origine (0 ; 0) : c’est une proportionnalité. Vrai.`
+      : forme === "affine"
+        ? `Les points sont alignés, mais la droite ne passe pas par l’origine : pour 0, on lit ${b}. Ce n’est pas une proportionnalité. Faux.`
+        : `Le graphique passe par l’origine, mais les points ne sont pas alignés sur une droite : ce n’est pas une proportionnalité. Faux.`,
+    repereVfPr(pts, droite),
+  );
+}
+/** ★2 : lire une ordonnée sur la droite de proportionnalité. Pièges : le point voisin, ajouter, l'abscisse et l'ordonnée inversées. */
+function genVfPrLire(): QVfPr {
+  for (;;) {
+    const k = randomInt(2, 4);
+    const n = Math.min(7, Math.floor(28 / k));
+    const x0 = randomInt(2, n - 1);
+    const juste = k * x0;
+    const vrai = Math.random() < 0.5;
+    const pieges = [juste + k, juste - k, x0 + k, juste + k].filter((y) => y > 0 && y !== juste);
+    const dit = vrai ? juste : randomChoice(pieges);
+    const inverse = !vrai && Math.random() < 0.3 && juste !== x0;
+    const pts = Array.from({ length: n + 1 }, (_, x) => ({ x, y: k * x }));
+    return vfPr(
+      inverse ? `Vrai ou faux : pour ${juste}, on lit ${x0}.` : `Vrai ou faux : pour ${x0}, on lit ${dit}.`,
+      vrai,
+      inverse
+        ? `On part TOUJOURS de l’axe horizontal : pour ${x0}, on lit ${juste}. La phrase inverse les deux axes : pour ${juste}, on lirait ${k * juste}. Faux.`
+        : `On part de ${x0} sur l’axe horizontal (le trait rouge), on monte jusqu’à la droite, puis on lit sur l’axe vertical : ${juste}. ${motVfPr(vrai)}.`,
+      repereVfPr(pts, { a: k, b: 0 }, inverse ? undefined : x0),
+    );
+  }
+}
+/** Une grille rows × cols, `colorie` cases coloriées, rien d'écrit. */
+function grilleVfPr(rows: number, cols: number, colorie: number) {
+  return { kind: "fraction" as const, model: "grid" as const, grid: { rows, cols, shaded: colorie }, display: { showFraction: false, showLabel: false } };
+}
+/** ★1 : combien de % de la grille de 100 ? Pièges : la partie blanche, ± 10. */
+function genVfPctGrille(): QVfPr {
+  let k = randomInt(6, 94);
+  while (k === 50) k = randomInt(6, 94);
+  const vrai = Math.random() < 0.5;
+  const pieges = [100 - k, 100 - k, k + 10, k - 10].filter((x) => x > 0 && x < 100 && x !== k);
+  const dit = vrai ? k : randomChoice(pieges);
+  return vfPr(
+    randomChoice([`Vrai ou faux : ${dit} % de la grille est colorié.`, `Vrai ou faux : on a colorié ${dit} % de la grille.`]),
+    vrai,
+    `La grille a 100 cases : une case, c’est 1 %. ${k} cases sont coloriées : ${k} % (les cases blanches font ${100 - k} %). ${motVfPr(vrai)}.`,
+    grilleVfPr(10, 10, k),
+  );
+}
+/** ★2 : p % de N, sur une grille de N cases rangées en lignes égales. Pièges : la partie blanche, une ligne de trop ou de moins, p. */
+function genVfPctDe(): QVfPr {
+  const [rows, ps] = randomChoice([[10, [10, 20, 30, 40, 60, 70, 80, 90]], [4, [25, 75]], [5, [20, 40, 60, 80]]] as const);
+  const p = randomChoice(ps as readonly number[]);
+  const cols = randomInt(2, 8);
+  const N = rows * cols;
+  const juste = (p * N) / 100;
+  const vrai = Math.random() < 0.5;
+  const pieges = [N - juste, juste + cols, juste - cols, p].filter((x) => x > 0 && x !== juste);
+  const dit = vrai ? juste : randomChoice(pieges);
+  return vfPr(
+    `Vrai ou faux : ${p} % de ${N} font ${dit}.`,
+    vrai,
+    `La grille a ${N} cases ; ${p} % de ses ${rows} lignes sont coloriées : ${(p * rows) / 100} lignes de ${cols} cases, soit ${juste} cases. ${p} % de ${N} font ${juste}. ${motVfPr(vrai)}.`,
+    grilleVfPr(rows, cols, juste),
+  );
+}
+/** ★2 : une évolution lue sur deux barres. Pièges : la différence lue comme un %, le mauvais sens, le % calculé sur l'arrivée. */
+function genVfPctEvolution(): QVfPr {
+  for (;;) {
+    const avant = randomChoice([20, 40, 50, 60, 80, 100]);
+    const p = randomChoice([10, 20, 25, 50]);
+    const hausse = Math.random() < 0.5;
+    const d = (avant * p) / 100;
+    if (!Number.isInteger(d / 5)) continue;
+    const apres = hausse ? avant + d : avant - d;
+    const step = avant % 10 === 0 && apres % 10 === 0 ? 10 : 5;
+    if (Math.max(avant, apres) / step > 24) continue;
+    const vrai = Math.random() < 0.5;
+    const surArrivee = (d * 100) / apres;
+    const pieges: { h: boolean; v: number }[] = [
+      { h: hausse, v: d },
+      { h: !hausse, v: p },
+      ...(Number.isInteger(surArrivee) ? [{ h: hausse, v: surArrivee }] : []),
+    ].filter((x) => !(x.h === hausse && x.v === p));
+    const dit = vrai ? { h: hausse, v: p } : randomChoice(pieges);
+    return vfPr(
+      `Vrai ou faux : la valeur ${dit.h ? "augmente" : "diminue"} de ${dit.v} %.`,
+      vrai,
+      `On lit ${avant} avant et ${apres} après : ${hausse ? "elle augmente" : "elle diminue"} de ${d}. Rapporté à la valeur de départ : ${d} ÷ ${avant} = ${fr(d / avant)} = ${p} %. ${motVfPr(vrai)}.`,
+      {
+        kind: "stat_graph",
+        graphType: "barres",
+        data: [{ label: "Avant", value: avant }, { label: "Après", value: apres }],
+        display: { showValues: false, showLabels: true, showAxis: true, step },
+      },
+    );
+  }
+}
+function gabVfPr(id: string, notionId: string, microId: string, difficulty: number, hint: string, generate: () => QVfPr): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId, microId, difficulty, theme: "neutral", hint, tags: [notionId, "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const proportionnaliteBank: TutorBankItemV4[] = [
+  gabVfPr("prop_reconnaitre_tpl_vf_tableau", "prop_proportionnalite", "prop_reconnaitre", 1, "Divise chaque nombre du bas par celui du haut : est-ce toujours pareil ?", genVfPrTableau),
+  gabVfPr("prop_coeff_tpl_vf_tableau", "prop_proportionnalite", "prop_coeff", 1, "Par combien multiplie-t-on le haut pour avoir le bas ?", genVfPrCoeff),
+  gabVfPr("prop_graphique_tpl_vf_origine", "prop_proportionnalite", "prop_graphique", 1, "Les points sont-ils sur une droite qui passe par l'origine ?", genVfPrGraphique),
+  gabVfPr("prop_graphique_tpl_vf_lire", "prop_proportionnalite", "prop_graphique", 2, "Pars de l'axe horizontal, monte jusqu'à la droite, lis sur l'axe vertical.", genVfPrLire),
+  gabVfPr("prop_pourcentage_tpl_vf_grille", "prop_pourcentages", "prop_pourcentage", 1, "La grille a 100 cases : une case, c'est 1 %.", genVfPctGrille),
+  gabVfPr("prop_pourcentage_mental_tpl_vf_grille", "prop_pourcentages", "prop_pourcentage_mental", 2, "Compte les cases coloriées de la grille.", genVfPctDe),
+  gabVfPr("prop_evolution_tpl_vf_barres", "prop_pourcentages", "prop_evolution", 2, "Lis les deux barres, puis compare l'écart à la valeur de départ.", genVfPctEvolution),
   // =========================
   // PROP_RECONNAITRE
   // =========================
