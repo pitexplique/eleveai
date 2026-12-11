@@ -26,6 +26,7 @@
 //   signes_resoudre_inequation — Resoudre f(x) > 0, tableau OU courbe
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, ligneBrisee, nbL, pile, repere, sommetsAuHasard, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copie = [...arr];
@@ -106,7 +107,132 @@ function tableauSignes(
   return { kind: "tableau_signes", titre, bornes, lignes };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte, la réponse se LIT
+// sur la courbe ou sur le tableau de signes (le tableau ne donne jamais la
+// ligne demandée). Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-signes-expression.ts.
+// =====================================================================
+const gabVfSig = gabaritVf("seconde", "signes_expression_2de");
+/** Le facteur x − r en LaTeX : x - 3 ; x + 2. */
+const facteurL = (r: number) => (r > 0 ? `x - ${r}` : `x + ${-r}`);
+/** ax + b en LaTeX (a entier non nul) : 2x - 6 ; -x + 3. */
+function exprSig(a: number, b: number): string {
+  const ax = a === 1 ? "x" : a === -1 ? "-x" : `${a}x`;
+  return b === 0 ? ax : `${ax} ${b > 0 ? "+" : "-"} ${Math.abs(b)}`;
+}
+const INF = ["$-\\infty$", "$+\\infty$"];
+/** La ligne de signes du facteur x − r dans un tableau aux bornes r1 < r2. */
+function ligneFacteur(r: number, r1: number, r2: number) {
+  // Le signe au milieu de chaque intervalle.
+  const milieux = [r1 - 1, (r1 + r2) / 2, r2 + 1];
+  const s = milieux.map((x) => (x - r > 0 ? "+" : "-")) as ("+" | "-")[];
+  return { label: `$${facteurL(r)}$`, signes: s, marques: [r === r1 ? "0" : "", r === r2 ? "0" : ""] as ("0" | "")[] };
+}
+/** Les deux racines entières distinctes non nulles, rangées. */
+function deuxRacines(): [number, number] {
+  const r1 = un([-4, -3, -2, -1, 1, 2, 3]);
+  const r2 = un([-3, -2, -1, 1, 2, 3, 4].filter((r) => r > r1));
+  return [r1, r2];
+}
+/** Les trois intervalles ouverts d'un tableau aux bornes r1 < r2, en LaTeX. */
+const intervalles = (r1: number, r2: number) => [`]-\\infty ; ${nbL(r1)}[`, `]${nbL(r1)} ; ${nbL(r2)}[`, `]${nbL(r2)} ; +\\infty[`];
+
+/** ★1 : f(x) > 0 (ou < 0) sur [a ; b], lu sur la courbe. Piège : un intervalle où la courbe traverse l'axe. */
+function genVfSigCourbe() {
+  for (;;) {
+    const s = sommetsAuHasard(-4, 4, -5, 5);
+    const y = (x: number) => s.find((p) => p.x === x)!.y;
+    const cas: { a: number; b: number; signe: string }[] = [];
+    for (let a = -4; a <= 3; a++)
+      for (let b = a + 1; b <= Math.min(4, a + 3); b++) {
+        const v = s.filter((p) => p.x >= a && p.x <= b).map((p) => p.y);
+        cas.push({ a, b, signe: v.every((k) => k > 0) ? ">" : v.every((k) => k < 0) ? "<" : "mixte" });
+      }
+    const nets = cas.filter((c) => c.signe !== "mixte");
+    if (!nets.length) continue;
+    const vrai = pile();
+    const c = vrai ? un(nets) : un(cas);
+    const sig = vrai ? c.signe : c.signe === ">" ? "<" : c.signe === "<" ? ">" : un([">", "<"]);
+    const dit = c.signe === "mixte" ? "touche ou traverse l'axe horizontal" : c.signe === ">" ? "reste au-dessus de l'axe horizontal" : "reste sous l'axe horizontal";
+    return vf(
+      `Vrai ou faux : $f(x) ${sig} 0$ pour tout $x$ de $[${nbL(c.a)} ; ${nbL(c.b)}]$.`,
+      vrai,
+      `De $x = ${nbL(c.a)}$ à $x = ${nbL(c.b)}$, la courbe ${dit} (en $x = ${nbL(c.a)}$, $f(x) = ${nbL(y(c.a))}$).`,
+      { ...repere(-5, 5, -5, 5, [ligneBrisee("f", s)]), titre: "Courbe de f" } as CanvasFigure,
+    );
+  }
+}
+/** ★2 : ce tableau est-il celui de ax + b ? Pièges : les signes inversés (a < 0), la racine de signe faux. */
+function genVfSigPremierDegre() {
+  const a = un([1, 2, 3, -1, -2, -3]);
+  const r = un([-3, -2, -1, 1, 2, 3]);
+  const b = -a * r;
+  const vrai = pile();
+  const piege = vrai ? "aucun" : un(["signes", "racine"]);
+  const rt = piege === "racine" ? -r : r;
+  const avant = (a > 0) !== (piege === "signes") ? "-" : "+";
+  const cv = {
+    kind: "tableau_signes",
+    bornes: [INF[0], `$${nbL(rt)}$`, INF[1]],
+    lignes: [{ label: `$${exprSig(a, b)}$`, signes: [avant, avant === "-" ? "+" : "-"], marques: ["0"] }],
+  } as CanvasFigure;
+  return vf(
+    `Vrai ou faux : ce tableau donne le signe de $${exprSig(a, b)}$.`,
+    vrai,
+    `$${exprSig(a, b)} = 0$ pour $x = ${nbL(r)}$, et comme $a = ${a}$ est ${a > 0 ? "positif" : "négatif"}, le signe est « ${a > 0 ? "−" : "+"} » avant $${nbL(r)}$ et « ${a > 0 ? "+" : "−"} » après.`,
+    cv,
+  );
+}
+/** ★2 : le signe du produit sur un intervalle, à partir des deux lignes. Piège : lire une seule ligne. */
+function genVfSigProduit() {
+  const [r1, r2] = deuxRacines();
+  const i = ent(0, 2);
+  const juste = i === 1 ? "<" : ">";
+  const sig = pile() ? "<" : ">";
+  const cv = { kind: "tableau_signes", bornes: [INF[0], `$${nbL(r1)}$`, `$${nbL(r2)}$`, INF[1]], lignes: [ligneFacteur(r1, r1, r2), ligneFacteur(r2, r1, r2)] } as CanvasFigure;
+  const I = intervalles(r1, r2)[i];
+  return vf(
+    `Vrai ou faux : $(${facteurL(r1)})(${facteurL(r2)}) ${sig} 0$ sur $${I}$.`,
+    sig === juste,
+    `Sur $${I}$, les deux facteurs sont ${i === 0 ? "négatifs" : i === 2 ? "positifs" : "de signes contraires"} : le produit est ${juste === ">" ? "positif" : "négatif"} (règle des signes).`,
+    cv,
+  );
+}
+/** ★2 : le signe d'un quotient, ou son zéro. Piège : la valeur qui annule le dénominateur. */
+function genVfSigQuotient() {
+  const [r1, r2] = deuxRacines();
+  const [n, d] = pile() ? [r1, r2] : [r2, r1];
+  const Q = `\\dfrac{${facteurL(n)}}{${facteurL(d)}}`;
+  const cv = { kind: "tableau_signes", bornes: [INF[0], `$${nbL(r1)}$`, `$${nbL(r2)}$`, INF[1]], lignes: [ligneFacteur(n, r1, r2), ligneFacteur(d, r1, r2)] } as CanvasFigure;
+  if (pile()) {
+    const c = pile() ? n : d;
+    return vf(
+      `Vrai ou faux : $${Q} = 0$ pour $x = ${nbL(c)}$.`,
+      c === n,
+      `Un quotient est nul quand son numérateur est nul : $x = ${nbL(n)}$. En $x = ${nbL(d)}$, le dénominateur est nul : c'est une valeur interdite.`,
+      cv,
+    );
+  }
+  const i = ent(0, 2);
+  const juste = i === 1 ? "<" : ">";
+  const sig = pile() ? "<" : ">";
+  const I = intervalles(r1, r2)[i];
+  return vf(
+    `Vrai ou faux : $${Q} ${sig} 0$ sur $${I}$.`,
+    sig === juste,
+    `Sur $${I}$, le numérateur et le dénominateur sont ${i === 1 ? "de signes contraires" : "de même signe"} : le quotient est ${juste === ">" ? "positif" : "négatif"}.`,
+    cv,
+  );
+}
+
 export const signesExpressionBank: TutorBankItemV4[] = [
+  gabVfSig("seconde_fct_sig_tpl_vf_courbe", "signes_resoudre_inequation", 1, "f(x) > 0 là où la courbe est au-dessus de l'axe horizontal.", genVfSigCourbe),
+  gabVfSig("seconde_fct_sig_tpl_vf_premier_degre", "signes_premier_degre", 2, "Cherche où ax + b s'annule, puis regarde le signe de a.", genVfSigPremierDegre),
+  gabVfSig("seconde_fct_sig_tpl_vf_produit", "signes_produit", 2, "Dans la colonne de l'intervalle, multiplie les signes des deux lignes.", genVfSigProduit),
+  gabVfSig("seconde_fct_sig_tpl_vf_quotient", "signes_quotient", 2, "Un quotient est nul quand son numérateur est nul ; le dénominateur, lui, ne peut pas être nul.", genVfSigQuotient),
   {
     kind: "fixed",
     id: "seconde_fct_sig_fixed_1",
