@@ -146,7 +146,70 @@ const pan = (q: Q) => {
   return l.length === 2 ? reponseLongueur(q, Math.sqrt(l[0].v * l[1].v), l[0].u) : ["deux longueurs attendues"];
 };
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit la figure (angles droits,
+// noms, longueurs écrites sur les segments) et on refait la phrase.
+function corrVfMetrique(q: Q): string[] {
+  const cv = q.canvas as ConstructionCanvasData & { segments?: { a: string; b: string; texte?: string }[]; angles?: { sommet: string; droit?: boolean }[]; polygones?: { sommets: string[] }[] };
+  if (cv?.kind !== "construction") return ["il faut la figure"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const tri = cv.polygones?.[0]?.sommets ?? [];
+  const droits = (cv.angles ?? []).filter((x) => x.droit).map((x) => x.sommet);
+  const a = tri.find((s) => droits.includes(s));
+  const h = droits.find((s) => !tri.includes(s));
+  if (!a || !h || tri.length !== 3) return [...p, "triangle ou hauteur non lus"];
+  const [b, c] = tri.filter((s) => s !== a);
+  const P = Object.fromEntries((cv.points ?? []).map((x: { id: string; x: number; y: number }) => [x.id, x]));
+  const d = (u: string, v: string) => Math.hypot(P[u].x - P[v].x, P[u].y - P[v].y);
+  if (Math.abs((P[b].x - P[a].x) * (P[c].x - P[a].x) + (P[b].y - P[a].y) * (P[c].y - P[a].y)) > 1e-6 * d(a, b) * d(a, c)) p.push("l’angle en A n’est pas droit");
+  // les longueurs écrites, par paire de points
+  const ecrit: Record<string, number> = {};
+  for (const s of cv.segments ?? []) {
+    const m = String(s.texte ?? "").match(/^(\d+(?:,\d+)?) cm$/);
+    if (m) ecrit[[s.a, s.b].sort().join("")] = Number(m[1].replace(",", "."));
+  }
+  const cle = (s: string) => [...s].sort().join("");
+  // un triangle cohérent avec les longueurs écrites
+  let L: Record<string, number> | null = null;
+  const [ab, ac, bc, hb, hc] = [ecrit[cle(a + b)], ecrit[cle(a + c)], ecrit[cle(b + c)], ecrit[cle(h + b)], ecrit[cle(h + c)]];
+  if (ab && ac && bc) {
+    if (Math.abs(ab * ab + ac * ac - bc * bc) > 1e-6) p.push("les trois côtés ne font pas un triangle rectangle");
+    L = { [cle(a + b)]: ab, [cle(a + c)]: ac, [cle(b + c)]: bc, [cle(a + h)]: (ab * ac) / bc, [cle(h + b)]: (ab * ab) / bc, [cle(h + c)]: (ac * ac) / bc };
+  } else if (hb && hc) {
+    const ah = Math.sqrt(hb * hc);
+    L = { [cle(a + h)]: ah, [cle(h + b)]: hb, [cle(h + c)]: hc, [cle(b + c)]: hb + hc, [cle(a + b)]: Math.sqrt(hb * (hb + hc)), [cle(a + c)]: Math.sqrt(hc * (hb + hc)) };
+  }
+  if (cle(a + h) in ecrit) p.push("le dessin écrit la hauteur");
+  // sans longueur : un triangle témoin (3, 4, 5) suffit, les égalités sont générales
+  const temoin = (x: number, y: number) => { const z = Math.hypot(x, y); return { [cle(a + b)]: x, [cle(a + c)]: y, [cle(b + c)]: z, [cle(a + h)]: (x * y) / z, [cle(h + b)]: (x * x) / z, [cle(h + c)]: (y * y) / z }; };
+  const t = q.text.replace(/ /g, " ");
+  let vrai: boolean;
+  let m: RegExpMatchArray | null;
+  const val = (T: Record<string, number>, s: string) => { const k = cle(s); if (!(k in T)) throw new Error(s); return T[k]; };
+  try {
+    if ((m = t.match(/^Vrai ou faux : ([A-Z]{2}) × ([A-Z]{2}) = ([A-Z]{2}) × ([A-Z]{2})\.$/))) {
+      vrai = [temoin(3, 4), temoin(5, 12), temoin(2, 7)].every((T) => Math.abs(val(T, m![1]) * val(T, m![2]) - val(T, m![3]) * val(T, m![4])) < 1e-9);
+    } else if ((m = t.match(/^Vrai ou faux : ([A-Z]{2})² = ([A-Z]{2}) × ([A-Z]{2})\.$/))) {
+      vrai = [temoin(3, 4), temoin(5, 12), temoin(2, 7)].every((T) => Math.abs(val(T, m![1]) ** 2 - val(T, m![2]) * val(T, m![3])) < 1e-9);
+    } else if ((m = t.match(/^Vrai ou faux : ([A-Z])H = (\d+(?:,\d+)?) cm\.$/))) {
+      if (m[1] !== a || !L) return [...p, "longueurs non lues"];
+      vrai = Math.abs(L[cle(a + h)] - Number(m[2].replace(",", "."))) < 1e-6;
+    } else return [...p, `phrase non lue : ${t}`];
+  } catch (e) {
+    return [...p, `segment inconnu : ${(e as Error).message}`];
+  }
+  const mots = t.replace(/^Vrai ou faux : /, "").split(/\s+/).length;
+  if (mots > 9) p.push(`phrase trop longue (${mots} mots)`);
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 const PAR_GABARIT: CorrecteursMaths = avecRegleMotsCles({
+  metrique_produit_tpl_vf_egalite: corrVfMetrique,
+  metrique_carre_tpl_vf_egalite: corrVfMetrique,
+  metrique_carre_tpl_vf_hauteur: corrVfMetrique,
+  metrique_produit_tpl_vf_valeur: corrVfMetrique,
   metrique_produit_tpl_1: produitHauteur,
   metrique_produit_tpl_2: egaliteProduit,
   metrique_produit_tpl_3: hauteurFigure,

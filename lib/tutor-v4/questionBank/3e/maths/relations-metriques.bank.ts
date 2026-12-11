@@ -8,7 +8,7 @@
 // H se CALCULE : tout tombe juste, et la figure dit la vérité. La réponse n'y est jamais écrite.
 
 import { figureConstruction, point } from "@/lib/canvas/construction";
-import { entre, expliquer, fabriqueGabarits, fr, mesure, nomsTriangle, qcm, un, UNITES } from "@/lib/tutor-v4/questionBank/outils-geometrie";
+import { entre, expliquer, fabriqueGabarits, fr, melange, mesure, nomsTriangle, qcm, un, UNITES } from "@/lib/tutor-v4/questionBank/outils-geometrie";
 
 const gabarit = fabriqueGabarits("3e", "relations_metriques", ["triangle_rectangle", "hauteur", "canvas"]);
 
@@ -171,7 +171,60 @@ const PANS: { o: string; b: string; q: string; u: string; k: number; max: number
   { o: "Un terrain triangulaire à angle droit", b: "long", q: "Quelle est la longueur de la clôture de ce côté ?", u: "m", k: 5, max: 200 },
 ];
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+   Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles ». Le triangle et sa hauteur
+   sont dessinés ; la phrase tient en 5 à 9 mots ; la réponse n'est jamais écrite.
+   Correcteur : correcteurs/relations-metriques.ts (corrVfMetrique, relit le canvas).
+═══════════════════════════════════════════════════════════════════════════ */
+const vfRm = (text: string, vrai: boolean, explication: string, canvas: unknown) => ({
+  text, format: "qcm", choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas,
+});
+const gabVf = (id: string, microId: string, difficulty: number, hint: string, generate: () => Record<string, unknown>) => ({ ...(tpl(microId, 0, difficulty, hint, generate) as object), id, tags: ["relations_metriques", "vrai_faux", "canvas", "template"] }) as unknown as ReturnType<typeof gabarit>;
+/** ★1 : AH × BC = AB × AC. Pièges : la hauteur avec un côté de l'angle droit. */
+function vfRmProduit() {
+  const [a, b, c] = nomsTriangle();
+  const t = triangle();
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${a}H × ${b}${c} = ${a}${b} × ${a}${c}` : un([`${a}H × ${a}${b} = ${b}${c} × ${a}${c}`, `${a}H × ${a}${c} = ${a}${b} × ${b}${c}`, `${a}${b} × ${b}${c} = ${a}H × ${a}${c}`]);
+  return vfRm(`Vrai ou faux : ${dit}.`, vrai, expliquer(DEF_P, "l’aire vaut base × hauteur ÷ 2, de deux façons.", `${b}${c} × ${a}H ÷ 2 = ${a}${b} × ${a}${c} ÷ 2.`, `${a}H × ${b}${c} = ${a}${b} × ${a}${c}.`), figure({ a, b, c }, t.hb, t.hc));
+}
+/** ★1 : les égalités des carrés. Pièges : la mauvaise projection, la hauteur avec les côtés. */
+function vfRmCarre() {
+  const [a, b, c] = nomsTriangle();
+  const t = triangle();
+  const vrai = Math.random() < 0.5;
+  const justes = [`${a}H² = H${b} × H${c}`, `${a}${b}² = ${b}H × ${b}${c}`, `${a}${c}² = ${c}H × ${c}${b}`];
+  const faux = [`${a}H² = ${a}${b} × ${a}${c}`, `${a}${b}² = ${c}H × ${c}${b}`, `${a}${c}² = ${b}H × ${b}${c}`, `${a}${b}² = H${b} × H${c}`];
+  const dit = vrai ? un(justes) : un(faux);
+  return vfRm(`Vrai ou faux : ${dit}.`, vrai, expliquer(DEF_C, "chaque côté de l’angle droit va avec SA projection, celle qui le touche.", justes.join(" ; ") + ".", vrai ? "L’égalité est juste." : "L’égalité est fausse."), figure({ a, b, c }, t.hb, t.hc));
+}
+/** ★2 : AH à partir de HB et HC. Pièges : oublier la racine, la moyenne, la différence. */
+function vfRmHauteur() {
+  const [a, b, c] = nomsTriangle();
+  const [hb, hc] = couple();
+  const ah = Math.sqrt(hb * hc);
+  const pieges = [hb * hc, (hb + hc) / 2, Math.abs(hb - hc)].filter((x) => x > 0 && x !== ah);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? ah : un(pieges);
+  return vfRm(`Vrai ou faux : ${a}H = ${fr(dit)} cm.`, vrai, expliquer(DEF_C, `${a}H² = H${b} × H${c}.`, `${a}H² = ${hb} × ${hc} = ${hb * hc}, donc ${a}H = √${hb * hc} = ${fr(ah)}.`, `${a}H mesure ${fr(ah)} cm.`), figure({ a, b, c }, hb, hc, { hb: `${hb} cm`, hc: `${hc} cm` }));
+}
+/** ★2 : AH à partir des trois côtés. Pièges : oublier de diviser, la moitié de l'hypoténuse. */
+function vfRmProduitValeur() {
+  const [a, b, c] = nomsTriangle();
+  const t = triangle(50);
+  const pieges = [t.ab * t.ac, t.bc / 2, t.ab + t.ac - t.bc].filter((x) => x > 0 && Math.abs(x - t.ah) > 1e-9);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? t.ah : un(pieges);
+  return vfRm(`Vrai ou faux : ${a}H = ${fr(dit)} cm.`, vrai, expliquer(DEF_P, `${a}H × ${b}${c} = ${a}${b} × ${a}${c}.`, `${a}H = ${t.ab} × ${t.ac} ÷ ${t.bc} = ${fr(t.ah)}.`, `${a}H mesure ${fr(t.ah)} cm.`), figure({ a, b, c }, t.hb, t.hc, { ab: `${t.ab} cm`, ac: `${t.ac} cm`, bc: `${t.bc} cm` }));
+}
+
 export const relationsMetriquesBank = [
+  gabVf("metrique_produit_tpl_vf_egalite", "metrique_produit", 1, "Hypoténuse × hauteur = côté × côté de l’angle droit.", vfRmProduit),
+  gabVf("metrique_carre_tpl_vf_egalite", "metrique_carre", 1, "Chaque côté de l’angle droit va avec la projection qui le touche.", vfRmCarre),
+  gabVf("metrique_carre_tpl_vf_hauteur", "metrique_carre", 2, "AH² = HB × HC, puis la racine carrée.", vfRmHauteur),
+  gabVf("metrique_produit_tpl_vf_valeur", "metrique_produit", 2, "AH = AB × AC ÷ BC.", vfRmProduitValeur),
   /* ===== AH × BC = AB × AC ===== */
 
   tpl("metrique_produit", 1, 1, "AH × BC = AB × AC, donc AH = AB × AC ÷ BC.", () => {
