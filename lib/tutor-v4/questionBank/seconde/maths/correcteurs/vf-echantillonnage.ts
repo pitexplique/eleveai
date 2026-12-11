@@ -37,6 +37,30 @@ function corrVfEc(q: Q): string[] {
     if (n.some((x, i) => i && x <= n[i - 1])) p.push("nombres de lancers non croissants");
     return conclure(q, ecart <= 3, p);
   }
+  // ⭐ 11/12/2026 (suite) — interpréter : surprenant si |f − 50 %| > 100/√n points.
+  if ((m = t.match(/^Vrai ou faux : l'échantillon n°\$(\d+)\$ est surprenant pour une pièce équilibrée\.$/))) {
+    const ti = String(cv.title ?? "").match(/dans (\d+) échantillons de (\d+) lancers$/);
+    if (!ti) return conclure(q, null, [...p, "titre sans la taille des échantillons"]);
+    if (data.length !== Number(ti[1])) p.push("nombre d'échantillons faux");
+    const d = data.find((x) => x.label === `n°${m![1]}`);
+    if (!d) return conclure(q, null, [...p, "échantillon introuvable"]);
+    if (d.value % step) p.push("une barre entre deux graduations");
+    const marge = 100 / Math.sqrt(Number(ti[2]));
+    if (eg(Math.abs(d.value - 50), marge)) return conclure(q, null, [...p, "fréquence pile sur la borne"]);
+    return conclure(q, Math.abs(d.value - 50) > marge, p);
+  }
+  if ((m = t.match(/^Vrai ou faux : sur \$(\d+)\$ lancers, cette pièce semble truquée\.$/))) {
+    if (!String(cv.title ?? "").startsWith(`${m[1]} lancers`)) p.push("le titre doit annoncer le même nombre de lancers");
+    const pileF = data.find((x) => x.label === "Pile");
+    const face = data.find((x) => x.label === "Face");
+    if (!pileF || !face || pileF.value + face.value !== 100) return conclure(q, null, [...p, "Pile et Face doivent faire 100 %"]);
+    if (pileF.value % step) p.push("la barre tombe entre deux graduations");
+    const n = Number(m[1]);
+    if (!Number.isInteger((pileF.value * n) / 100)) p.push("fréquence impossible sur ce nombre de lancers");
+    const marge = 100 / Math.sqrt(n);
+    if (eg(Math.abs(pileF.value - 50), marge)) return conclure(q, null, [...p, "fréquence pile sur la borne"]);
+    return conclure(q, Math.abs(pileF.value - 50) > marge, p);
+  }
   return conclure(q, null, p);
 }
 
@@ -44,4 +68,6 @@ export const CORRECTEURS: CorrecteursMaths = {
   seconde_ech_tpl_vf_frequence: corrVfEc,
   seconde_ech_tpl_vf_fluctuation: corrVfEc,
   seconde_ech_tpl_vf_grands_nombres: corrVfEc,
+  seconde_ech_tpl_vf_surprenant: corrVfEc,
+  seconde_ech_tpl_vf_truquee: corrVfEc,
 };

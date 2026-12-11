@@ -223,7 +223,46 @@ function genVfEcGrandsNombres() {
   }
 }
 
+// ⭐ 11/12/2026 (suite) — INTERPRÉTER : une fréquence est surprenante si elle
+// sort de [p − 1/√n ; p + 1/√n]. On la LIT sur le graphique (barres en %, rien
+// d'écrit) ; la même fréquence est banale sur 25 lancers, suspecte sur 400.
+/** ★1 : échantillons de 100 lancers d'une pièce : n°k surprenant ? (hors de [40 % ; 60 %]). Jamais pile sur 40 ou 60. */
+function genVfEcSurprenant() {
+  for (;;) {
+    const v = Array.from({ length: 8 }, () => V.un([25, 30, 35, 45, 50, 55, 65, 70, 75]));
+    const vrai = V.pile();
+    const ks = v.map((_, i) => i).filter((i) => Math.abs(v[i] - 50) > 10 === vrai);
+    if (!ks.length) continue;
+    const k = V.un(ks);
+    return V.vf(
+      `Vrai ou faux : l'échantillon n°$${k + 1}$ est surprenant pour une pièce équilibrée.`,
+      vrai,
+      `Sur $100$ lancers, $\\dfrac{1}{\\sqrt{100}} = 0{,}1$ : on attend une fréquence entre $40$ % et $60$ %. Le n°$${k + 1}$ donne $${v[k]}$ % : ${vrai ? "il en sort, c'est surprenant" : "il y est, rien de surprenant"}.`,
+      grapheEc("barres", v.map((_, i) => `n°${i + 1}`), v, 5, "fréquence de Pile (%)", "Fréquence de « Pile » dans 8 échantillons de 100 lancers"),
+    );
+  }
+}
+/** ★2 : sur N lancers, Pile sort f % : la pièce semble-t-elle truquée ? Hors de [50 − 100/√N ; 50 + 100/√N] (en %). */
+function genVfEcTruquee() {
+  for (;;) {
+    const N = V.un([25, 100, 400]);
+    const marge = 100 / Math.sqrt(N); // 20, 10 ou 5 points
+    const pas = N === 25 ? 4 : N === 100 ? 5 : 2;
+    const f = 50 + pas * V.ent(-6, 6);
+    if (f <= 0 || f >= 100 || f === 50 || Math.abs(f - 50) === marge || !Number.isInteger((f * N) / 100)) continue;
+    const truquee = Math.abs(f - 50) > marge;
+    return V.vf(
+      `Vrai ou faux : sur $${N}$ lancers, cette pièce semble truquée.`,
+      truquee,
+      `$\\dfrac{1}{\\sqrt{${N}}} = ${V.nbL(marge / 100)}$ : on attend « Pile » entre $${50 - marge}$ % et $${50 + marge}$ %. On lit $${f}$ % : ${truquee ? "c'est en dehors, la pièce semble truquée" : "c'est dedans, rien ne permet de la dire truquée"}.`,
+      grapheEc("barres", ["Pile", "Face"], [f, 100 - f], pas, "fréquence (%)", `${N} lancers d'une pièce`),
+    );
+  }
+}
+
 export const echantillonnageBank: TutorBankItemV4[] = [
+  gabVfEc("seconde_ech_tpl_vf_surprenant", "echantillon_interpreter", 1, "Sur 100 lancers : surprenant si la fréquence sort de [40 % ; 60 %].", genVfEcSurprenant),
+  gabVfEc("seconde_ech_tpl_vf_truquee", "echantillon_interpreter", 2, "Calcule 1/√N, puis regarde si la fréquence lue s'écarte de 50 % de plus que ça.", genVfEcTruquee),
   gabVfEc("seconde_ech_tpl_vf_frequence", "simulation_frequence", 1, "Fréquence = effectif lu ÷ nombre total de lancers.", genVfEcFrequence),
   gabVfEc("seconde_ech_tpl_vf_fluctuation", "echantillon_fluctuation", 1, "Compte les barres qui dépassent la graduation 50.", genVfEcFluctuation),
   gabVfEc("seconde_ech_tpl_vf_grands_nombres", "echantillon_loi_grands_nombres", 2, "Regarde la fin de la courbe, quand le nombre de lancers est grand.", genVfEcGrandsNombres),
