@@ -20,6 +20,9 @@ import {
   texteLisible,
   type Poly,
 } from "./expressions-litterales";
+import { lireBarreLitterale } from "./expressions-litterales";
+import { blocPlein, calculVf, lireRectangleVf } from "./distributivite";
+import { choixVraiFaux, verdictVraiFaux } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/entiers";
 
 // LES CORRECTEURS DE factorisation.bank.ts (08/10/2026, voir 6e/maths/correcteurs/types.ts).
 // Chacun relit la SOMME écrite dans le texte (ou la situation « k groupes de
@@ -188,7 +191,44 @@ function cQcmNegatif(q: Q): string[] {
   return [...p, ...qcmExpression(q, S)];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le rectangle ou la
+// barre et la phrase, on calcule, et on décide nous-mêmes.
+function corrVfFacto(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  const rect = lireRectangleVf(cv);
+  const barre = lireBarreLitterale(cv);
+  if (rect && (m = t.match(/^Vrai ou faux : (\d+) × (\d+) \+ (\d+) × (\d+) = (.+)\.$/))) {
+    const [k, a, k2, b] = m.slice(1, 5).map(Number);
+    if (k !== k2 || rect.R !== k || rect.C !== a + b || rect.F.size !== k * a || !blocPlein(rect.F, 0, 0, k, a)) p.push("le dessin ne montre pas k × a + k × b");
+    const d = calculVf(m[5]);
+    if (d === null) return [...p, `calcul illisible : ${m[5]}`];
+    vrai = d === k * a + k * b && /^\d+ × \(\d+ \+ \d+\)$/.test(m[5]);
+    if (d === k * a + k * b && !vrai) p.push(`égalité vraie mais pas factorisée : ${m[5]}`);
+  } else if (barre) {
+    const vals = (cv.parts ?? []).map((x: any) => String(x.value));
+    const nombres = vals.filter((v: string) => /^\d+$/.test(v));
+    if (nombres.length !== barre.k || new Set(nombres).size !== 1) p.push("la barre doit répéter le bloc lettre + nombre");
+    const juste = `${barre.k}${barre.l} + ${barre.c}`;
+    if ((m = t.match(/la barre mesure (.+)\.$/))) {
+      if (!poly(m[1])) return [...p, `expression illisible : ${m[1]}`];
+      vrai = equiv(m[1], juste);
+    } else if ((m = t.match(/le facteur commun est (\d+)\./))) {
+      const n = Number(m[1]);
+      vrai = n > 1 && barre.k % n === 0 && barre.c % n === 0 && n === barre.k;
+      if (n > 1 && n < barre.k && barre.k % n === 0 && barre.c % n === 0) p.push(`${n} est aussi un facteur commun : phrase ambiguë`);
+    }
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecReglesLitteral({
+  litteral_factoriser_simple_tpl_vf_rectangle: corrVfFacto,
+  litteral_factoriser_simple_tpl_vf_barre: corrVfFacto,
+  litteral_facteur_commun_tpl_vf_barre: corrVfFacto,
   litteral_facteur_commun_tpl_1: cLeFacteurCommun,
   litteral_facteur_commun_tpl_2: cLeFacteurCommun,
   litteral_facteur_commun_tpl_3: cLeFacteurCommun,

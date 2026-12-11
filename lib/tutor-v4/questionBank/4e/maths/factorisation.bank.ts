@@ -439,7 +439,91 @@ const STEM_NEG_MAX_LETTRE: Array<(e: string) => string> = [
    LA BANQUE
    ========================================================= */
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e et en 5e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Le chemin inverse de
+// la distributivité : le rectangle k × a + k × b se lit k × (a + b) ; la barre
+// « x, 2, x, 2, x, 2 » se lit 3(x + 2). Pièges : 3(x + 6) (le produit gardé
+// dans la parenthèse), (3 + 3) × (4 + 2) (le facteur gardé deux fois).
+// Correcteur : correcteurs/factorisation.ts (corrVfFacto).
+// =====================================================================
+function vfFacto(text: string, vrai: boolean, methode: string, calcul: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: `${DEF}\n\nMéthode : ${methode}\n\nCalcul : ${calcul}\n\nConclusion : c’est ${vrai ? "vrai" : "faux"}.`,
+    canvas: canvas as any,
+  };
+}
+const barreFacto = (l: string, k: number, c: number) => ({
+  kind: "schema_barre",
+  total: "?",
+  parts: Array.from({ length: k }, () => [{ label: "", value: l }, { label: "", value: String(c) }]).flat(),
+  size: { width: 360, height: 170 },
+});
+/** ★1 : un rectangle k × a colorié + k × b blanc : « k × a + k × b = k × (a + b) » ? Pièges : (k + k) × (a + b), k × a × b. */
+function genVfFactoRectangle(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 5), a = randomInt(2, 5), b = randomInt(1, 4);
+  const vrai = Math.random() < 0.5;
+  const droite = vrai ? `${k} × (${a} + ${b})` : randomChoice([`(${k} + ${k}) × (${a} + ${b})`, `(${k} + ${k}) × (${a} + ${b})`, ...(a * b !== a + b ? [`${k} × ${a} × ${b}`] : [])]);
+  const filledCells: [number, number][] = [];
+  for (let r = 0; r < k; r++) for (let c = 0; c < a; c++) filledCells.push([r, c]);
+  return vfFacto(
+    `Vrai ou faux : ${k} × ${a} + ${k} × ${b} = ${droite}.`,
+    vrai,
+    `les deux morceaux ont ${k} rangées : ${k} est le facteur commun, on l’écrit UNE fois devant la parenthèse.`,
+    `${k} × ${a} + ${k} × ${b} = ${k} × (${a} + ${b}) = ${k} × ${a + b} = ${k * (a + b)} : tout le rectangle.`,
+    {
+      kind: "figure_libre",
+      grid: { rows: k, cols: a + b, filledCells },
+      display: { showGrid: true, showFilled: true, showCellLabels: false, showPerimeter: false, showVertices: false, showVertexLabels: false },
+      colors: { filled: "#93c5fd", grid: "#64748b", border: "#0f172a" },
+      size: { cellSize: 26, padding: 16, width: (a + b) * 26 + 32, height: k * 26 + 32 },
+    },
+  );
+}
+/** ★1 : la barre « x, 2, x, 2, x, 2 » mesure-t-elle 3(x + 2) ? Pièges : 3(x + 6), 2(x + 3). */
+function genVfFactoBarre(): TutorGeneratedQuestionV4 {
+  const l = randomChoice(LETTRES_SITUATION), k = randomInt(2, 4);
+  let c = randomInt(2, 6);
+  if (c === k) c = k + 1;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? `${k}(${l} + ${c})` : randomChoice([`${k}(${l} + ${k * c})`, `${k}(${l} + ${k * c})`, `${c}(${l} + ${k})`]);
+  return vfFacto(
+    `Vrai ou faux : la barre mesure ${dit}.`,
+    vrai,
+    `la barre répète ${k} fois le même bloc « ${l} + ${c} ».`,
+    `${k}${l} + ${k * c} = ${k} × ${l} + ${k} × ${c} = ${k}(${l} + ${c}).`,
+    barreFacto(l, k, c),
+  );
+}
+/** ★1 : le facteur commun de la barre : le nombre de blocs. Pièges : le nombre du bloc, le total des nombres. */
+function genVfFactoCommun(): TutorGeneratedQuestionV4 {
+  const l = randomChoice(LETTRES_SITUATION), k = randomInt(2, 4);
+  let c = randomInt(2, 6);
+  if (c === k) c = k + 1;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? k : randomChoice([...(k % c !== 0 ? [c, c] : []), k * c]);
+  return vfFacto(
+    `Vrai ou faux : le facteur commun est ${dit}.`,
+    vrai,
+    `la barre mesure ${k}${l} + ${k * c} ; on cherche ce qui se répète.`,
+    `${k}${l} + ${k * c} = ${k} × ${l} + ${k} × ${c} : le facteur commun est ${k} (le nombre de blocs).`,
+    barreFacto(l, k, c),
+  );
+}
+function gabVfFacto(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "litteral_factorisation", microId, difficulty, theme: "neutral", hint, tags: ["litteral_factorisation", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const factorisationBank: TutorBankItemV4[] = [
+  gabVfFacto("litteral_factoriser_simple_tpl_vf_rectangle", "litteral_factoriser_simple", 1, "Les deux morceaux ont le même nombre de rangées.", genVfFactoRectangle),
+  gabVfFacto("litteral_factoriser_simple_tpl_vf_barre", "litteral_factoriser_simple", 1, "Combien de fois le même bloc se répète-t-il ?", genVfFactoBarre),
+  gabVfFacto("litteral_facteur_commun_tpl_vf_barre", "litteral_facteur_commun", 1, "Le facteur commun, c’est ce qui multiplie chaque terme.", genVfFactoCommun),
   // =========================
   // FACTEUR_COMMUN
   // =========================
