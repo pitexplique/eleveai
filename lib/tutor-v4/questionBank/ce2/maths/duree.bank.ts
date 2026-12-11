@@ -26,6 +26,7 @@
 
 import type { DureeCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { choix, deuxPersonnes, gabarit, pick, quelquun, rint, tirer, type Etoile, type Q } from "./outils-mesures-ce2";
+import { vfDuree } from "./vrai-faux/grandeurs";
 
 function dureeCanvas(data: Omit<DureeCanvasData, "kind">): DureeCanvasData {
   return { kind: "duree", ...data };
@@ -47,6 +48,7 @@ Conclusion : ${conclusion}`;
 }
 
 export const dureeBank: TutorBankItemV4[] = [
+  ...vfDuree,
   /* =========================================================
      CE2_DUREE_LIRE_HEURE — lire l'horloge à aiguilles
      Le piège de la petite aiguille est ici, et il revient

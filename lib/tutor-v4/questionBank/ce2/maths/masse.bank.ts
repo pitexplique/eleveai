@@ -25,6 +25,7 @@
 import type { MasseCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { choix, gabarit, maj, pick, pl, quelquun, rint, type Etoile, type Q } from "./outils-mesures-ce2";
 import { choisirUnite, comparer, ecrire, estimer, relations, unites, type Grandeur } from "./grandeurs-ce2";
+import { vfMasse } from "./vrai-faux/grandeurs";
 
 function masseCanvas(data: Omit<MasseCanvasData, "kind">): MasseCanvasData {
   return { kind: "masse", ...data };
@@ -41,6 +42,7 @@ Conclusion : ${conclusion}`;
 }
 
 export const masseBank: TutorBankItemV4[] = [
+  ...vfMasse,
   /* =========================================================
      CE2_MASSE_UNITES — connaître g, kg et t
      Trois unités seulement au cycle 2, et le même « kilo »

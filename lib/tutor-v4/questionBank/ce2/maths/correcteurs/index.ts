@@ -4,8 +4,10 @@
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import { CORRECTEURS as nombresEntiers } from "./nombres-entiers";
 import { CORRECTEURS as calcul } from "./calcul";
+import { CORRECTEURS as grandeurs } from "./grandeurs";
 
 export const CORRECTEURS_CE2: CorrecteursMaths = {
   ...nombresEntiers,
   ...calcul,
+  ...grandeurs,
 };

@@ -30,6 +30,7 @@
 
 import type { FractionCanvasData, NumberLineCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { type Etoile, type Q, choix as choixBrut, de, deuxPersonnes, exp, gabarit, maj, pick, quelquun, rint, shuffle, tirer } from "./outils-nombres-ce2";
+import { vfFraction } from "./vrai-faux/grandeurs";
 
 const NOTION = "fraction";
 
@@ -1484,6 +1485,7 @@ const item = (id: string, microId: string, difficulty: Etoile, hint: string, gen
   gabarit({ id, notionId: NOTION, microId, difficulty, hint, tags: ["fraction", ...tags] }, () => gen(difficulty));
 
 export const fractionBank: TutorBankItemV4[] = [
+  ...vfFraction,
   item("ce2_fraction_unite_fixed_1", "ce2_fraction_unite", 1, "Pour une fraction, les parts doivent être toutes égales.", genUnite, ["unite"]),
   item("ce2_fraction_unite_fixed_2", "ce2_fraction_unite", 2, "Compte les parts égales : leur nombre donne le nom de la part.", genUnite, ["unite"]),
   item("ce2_fraction_unite_fixed_3", "ce2_fraction_unite", 3, "Combien de parts égales forment le tout ?", genUnite, ["unite"]),

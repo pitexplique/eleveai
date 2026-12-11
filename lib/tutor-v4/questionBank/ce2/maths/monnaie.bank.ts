@@ -26,6 +26,7 @@
 import type { MonnaieCanvasData, MonnaieElement, MonnaieValeur, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { type Etoile, type Q, type Prenom, choix, de, deuxPersonnes, exp, gabarit, ils, maj, pick, quelquun, rint, shuffle, tirer } from "./outils-nombres-ce2";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfMonnaie } from "./vrai-faux/grandeurs";
 
 const NOTION = "monnaie";
 
@@ -1167,6 +1168,7 @@ const item = (id: string, microId: string, difficulty: Etoile, hint: string, gen
   gabarit({ id, notionId: NOTION, microId, difficulty, hint, tags: ["monnaie", ...tags] }, () => gen(difficulty));
 
 export const monnaieBank: TutorBankItemV4[] = [
+  ...vfMonnaie,
   item("ce2_monnaie_ecriture_virgule_fixed_1", "ce2_monnaie_ecriture_virgule", 1, "1 euro = 100 centimes.", genEcriture, ["virgule"]),
   item("ce2_monnaie_ecriture_virgule_fixed_2", "ce2_monnaie_ecriture_virgule", 3, "Après la virgule, il y a toujours deux chiffres.", genEcriture, ["virgule", "piege"]),
   item("ce2_monnaie_ecriture_virgule_fixed_3", "ce2_monnaie_ecriture_virgule", 2, "Avant la virgule, les euros ; après, les centimes.", genEcriture, ["virgule"]),

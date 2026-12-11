@@ -25,6 +25,7 @@
 import type { CanvasFigure, NumberLineCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { choix, deuxPersonnes, gabarit, maj, pick, pl, quelquun, rint, troisPersonnes, type Etoile, type Q } from "./outils-mesures-ce2";
 import { choisirUnite, comparer, estimer, relations, unites, type Grandeur } from "./grandeurs-ce2";
+import { vfLongueur } from "./vrai-faux/grandeurs";
 
 function numberLine(data: Omit<NumberLineCanvasData, "kind">): NumberLineCanvasData {
   return { kind: "number_line", ...data };
@@ -41,6 +42,7 @@ Conclusion : ${conclusion}`;
 }
 
 export const longueurBank: TutorBankItemV4[] = [
+  ...vfLongueur,
   /* =========================================================
      CE2_LONGUEUR_UNITES — connaître km, m, dm, cm, mm
      Ce qui se joue ici : savoir laquelle est grande, laquelle

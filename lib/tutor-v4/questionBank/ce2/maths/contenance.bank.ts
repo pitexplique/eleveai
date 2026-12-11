@@ -30,6 +30,7 @@
 import type { ContenanceCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { choix, de, gabarit, maj, pick, pl, quelquun, rint, type Etoile, type Q } from "./outils-mesures-ce2";
 import { comparer, estimer, relations, sansArticle, unites, type Grandeur } from "./grandeurs-ce2";
+import { vfContenance } from "./vrai-faux/grandeurs";
 
 function contenanceCanvas(
   data: Omit<ContenanceCanvasData, "kind">,
@@ -48,6 +49,7 @@ Conclusion : ${conclusion}`;
 }
 
 export const contenanceBank: TutorBankItemV4[] = [
+  ...vfContenance,
   /* =========================================================
      CE2_CONTENANCE_UNITES — connaître L, dL et cL
   ========================================================= */

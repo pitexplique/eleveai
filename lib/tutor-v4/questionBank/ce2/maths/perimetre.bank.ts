@@ -53,6 +53,7 @@ import type {
   QuadrilatereCanvasData,
 } from "@/lib/tutor-v4/types_canvas";
 import { cap, entre, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
+import { vfPerimetre } from "./vrai-faux/grandeurs";
 
 type Gen = TutorGeneratedQuestionV4;
 
@@ -1571,4 +1572,4 @@ const defiItems: TutorBankItemV4[] = [
   }),
 ];
 
-export const perimetreBank: TutorBankItemV4[] = [...comprendreItems, ...polygoneItems, ...comparerItems, ...rectangleItems, ...defiItems];
+export const perimetreBank: TutorBankItemV4[] = [...vfPerimetre, ...comprendreItems, ...polygoneItems, ...comparerItems, ...rectangleItems, ...defiItems];
