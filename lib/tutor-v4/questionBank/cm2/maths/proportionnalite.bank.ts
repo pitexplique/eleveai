@@ -1,3 +1,4 @@
+import { vfProportionnaliteCm2 } from "./vf-proportionnalite";
 import { renfortPropCM } from "@/lib/tutor-v4/questionBank/cm2/maths/proportionnalite-cm-renfort";
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 
@@ -422,6 +423,7 @@ const anciens: TutorBankItemV4[] = [
 // sont remplacés par le renfort (QCM ou réponse courte) ; on garde les items
 // figés, sauf les « open ».
 export const proportionnaliteBank: TutorBankItemV4[] = [
+  ...vfProportionnaliteCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-proportionnalite.ts)
   ...anciens.filter((item) => item.kind === "fixed" && (item as any).format !== "open"),
   ...renfortPropCM("cm2"),
 ];
