@@ -1,6 +1,6 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
-import { reglesEcriture, nombresDuTexte } from "./entiers";
+import { reglesEcriture, nombresDuTexte, choixVraiFaux, verdictVraiFaux } from "./entiers";
 
 // Rempli par la réparation du 06/10/2026 (voir types.ts).
 // Chaque correcteur relit le TEXTE que voit l'élève : s'il y a une écriture
@@ -130,7 +130,37 @@ function corrigerStrategie(q: TutorGeneratedQuestionV4): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE SCHÉMA EN BARRES : on relit le schéma
+// (parts connues, parts « ? », total) et la phrase, et on refait le calcul.
+// Exporté : decimaux.ts (decimal_calcul) et algebre.ts s'en servent aussi.
+export function corrVfBarre(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "schema_barre") return ["il faut un schéma en barres"];
+  const p = choixVraiFaux(q);
+  const parts: any[] = cv.parts ?? [];
+  const inconnues = parts.filter((x) => x.unknown);
+  if (inconnues.some((x) => x.value !== undefined)) p.push("une part « ? » écrit sa valeur");
+  const connues = parts.filter((x) => !x.unknown).map((x) => val(x.value));
+  const somme = connues.reduce((s, x) => s + x, 0);
+  const n = nombresDecimaux(q.text);
+  if (n.length !== 1) return [...p, `un seul nombre attendu dans la phrase : ${q.text}`];
+  let juste: number | null = null;
+  if (cv.total === "?") {
+    if (inconnues.length) p.push("le total et une part sont inconnus");
+    if (/tout|barre entière/.test(q.text)) juste = somme;
+  } else {
+    const T = val(cv.total);
+    if (!inconnues.length) p.push("aucune part « ? »");
+    else if (/« \? »|cachée|une part/.test(q.text)) juste = (T - somme) / inconnues.length;
+  }
+  return verdictVraiFaux(q, juste === null ? null : proche(n[0], juste), p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  entier_addition_mentale_tpl_vf_dessin: corrVfBarre,
+  entier_soustraction_mentale_tpl_vf_dessin: corrVfBarre,
+  entier_multiplication_mentale_tpl_vf_dessin: corrVfBarre,
+  entier_division_mentale_tpl_vf_dessin: corrVfBarre,
   entier_calcul_mental_defi_tpl_1: corrigerCalcul("somme", { entier: true }),
   entier_calcul_mental_defi_tpl_2: corrigerCalcul("produit", { entier: true }),
   entier_calcul_mental_defi_aire_longueur_tpl_1: corrigerCalcul("somme", { entier: true }),

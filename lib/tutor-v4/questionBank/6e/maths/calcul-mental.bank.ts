@@ -1,4 +1,4 @@
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 
 function shuffle<T>(arr: T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -668,7 +668,101 @@ function genDeuxEtapes() {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie, fractions,
+// décimaux et durées 6e). Frédéric : « trop de phrases ; il manque des
+// questions courtes, style vrai ou faux, avec dessin » ; « il y a des élèves
+// faibles ». Le schéma en barres porte les nombres ; la phrase propose un
+// résultat, juste ou tombé dans une erreur classique (retenue oubliée…).
+// Exporté : decimaux.bank.ts (decimal_calcul) et algebre.bank.ts s'en servent.
+// Correcteurs : correcteurs/calcul-mental.ts (corrVfBarre).
+// =====================================================================
+export function vfQcm(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: explication,
+    canvas: canvas as any,
+  };
+}
+/** Un schéma en barres : `null` = une part inconnue (« ? »), le total vaut « ? » s'il n'est pas donné. */
+export function barreVf(total: number | null, parts: (number | null)[]) {
+  return {
+    kind: "schema_barre" as const,
+    total: total === null ? "?" : nb(total),
+    parts: parts.map((v) => (v === null ? { label: "", unknown: true } : { label: "", value: nb(v) })),
+    size: { width: 320, height: 170 },
+  };
+}
+/** Un résultat proposé : le juste, ou un piège tiré parmi ceux qui diffèrent du juste. */
+export function proposer(juste: number, pieges: number[], vrai: boolean): number {
+  const r = (x: number) => Math.round(x * 1000) / 1000;
+  const faux = [...new Set(pieges.map(r))].filter((x) => x !== r(juste) && x > 0);
+  return vrai || !faux.length ? juste : pick(faux);
+}
+/** ★1 : addition, une retenue aux unités. Pièges : retenue oubliée, ±10, ±1. */
+function genVfCmAddition(): TutorGeneratedQuestionV4 {
+  let a = 0, b = 0;
+  do { a = randomInt(15, 79); b = randomInt(12, 79); } while ((a % 10) + (b % 10) < 10 || a + b >= 100);
+  const s = a + b;
+  const dit = proposer(s, [s - 10, s + 10, s - 1, s + 1], Math.random() < 0.5);
+  return vfQcm(
+    pick([`Vrai ou faux : le tout vaut ${nb(dit)}.`, `Vrai ou faux : la barre entière vaut ${nb(dit)}.`]),
+    dit === s,
+    expl(`Le tout = ${a} + ${b}. ${a} + ${b - (b % 10)} = ${a + b - (b % 10)}, puis + ${b % 10} = ${s}. Attention à la retenue : ${a % 10} + ${b % 10} = ${(a % 10) + (b % 10)}.`),
+    barreVf(null, [a, b]),
+  );
+}
+/** ★1 : soustraction, une part cachée. Pièges : « le petit chiffre au grand », tout + part, ±10. */
+function genVfCmSoustraction(): TutorGeneratedQuestionV4 {
+  let t = 0, a = 0;
+  do { t = randomInt(41, 99); a = randomInt(12, t - 12); } while (t % 10 >= a % 10);
+  const r = t - a;
+  const petitAuGrand = 10 * (Math.floor(t / 10) - Math.floor(a / 10)) + Math.abs((t % 10) - (a % 10));
+  const dit = proposer(r, [petitAuGrand, r + 10, r - 10], Math.random() < 0.5);
+  return vfQcm(
+    pick([`Vrai ou faux : le « ? » vaut ${nb(dit)}.`, `Vrai ou faux : la part cachée vaut ${nb(dit)}.`]),
+    dit === r,
+    expl(`La part cachée = ${t} − ${a} = ${r}. On vérifie : ${a} + ${r} = ${t}.`),
+    barreVf(t, [a, null]),
+  );
+}
+/** ★1 : k parts égales : le tout vaut k × v. Pièges : k + v, une part de trop ou de moins. */
+function genVfCmMultiplication(): TutorGeneratedQuestionV4 {
+  const k = randomInt(3, 5), v = pick([11, 12, 15, 20, 21, 25, 30, 13, 14, 22]);
+  const s = k * v;
+  const dit = proposer(s, [k + v, (k - 1) * v, (k + 1) * v], Math.random() < 0.5);
+  return vfQcm(
+    pick([`Vrai ou faux : le tout vaut ${nb(dit)}.`, `Vrai ou faux : la barre entière vaut ${nb(dit)}.`]),
+    dit === s,
+    expl(`Il y a ${k} parts de ${v} : ${k} × ${v} = ${s}.`),
+    barreVf(null, Array(k).fill(v)),
+  );
+}
+/** ★2 : le tout partagé en k parts égales. Pièges : ±1, tout − k. */
+function genVfCmDivision(): TutorGeneratedQuestionV4 {
+  const k = randomInt(2, 5), v = randomInt(6, 25);
+  const t = k * v;
+  const dit = proposer(v, [v + 1, v - 1, t - k, v + k], Math.random() < 0.5);
+  return vfQcm(
+    pick([`Vrai ou faux : chaque « ? » vaut ${nb(dit)}.`, `Vrai ou faux : une part vaut ${nb(dit)}.`]),
+    dit === v,
+    expl(`${t} partagé en ${k} parts égales : ${t} ÷ ${k} = ${v}. On vérifie : ${k} × ${v} = ${t}.`),
+    barreVf(t, Array(k).fill(null)),
+  );
+}
+function gabVfCm(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "entier_calcul_mental", microId, difficulty, theme: "neutral", hint, tags: ["entier_calcul_mental", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const calculMentalBank: TutorBankItemV4[] = [
+  gabVfCm("entier_addition_mentale_tpl_vf_dessin", "entier_addition_mentale", 1, "Ajoute les deux parts. N’oublie pas la retenue.", genVfCmAddition),
+  gabVfCm("entier_soustraction_mentale_tpl_vf_dessin", "entier_soustraction_mentale", 1, "La part cachée = le tout − la part connue.", genVfCmSoustraction),
+  gabVfCm("entier_multiplication_mentale_tpl_vf_dessin", "entier_multiplication_mentale", 1, "Compte les parts, puis multiplie.", genVfCmMultiplication),
+  gabVfCm("entier_division_mentale_tpl_vf_dessin", "entier_division_mentale", 2, "Le tout ÷ le nombre de parts.", genVfCmDivision),
   // =========================
   // MENTAL_ADDITION
   // =========================
