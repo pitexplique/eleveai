@@ -156,7 +156,111 @@ function nettoyerItem(it: TutorBankItemV4): TutorBankItemV4 {
   return nettoyerQuestion(x);
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une droite seule sur
+// quadrillage, rien d'écrit dessus : la réponse se LIT sur le dessin.
+// Correcteurs : correcteurs/affine.ts.
+// =====================================================================
+const vfAffSigne = (x: number) => (x < 0 ? `−${-x}` : String(x));
+/** 2x + 1, −x − 3, 3x : l'écriture propre d'une fonction affine. */
+function vfAffExpr(a: number, b: number) {
+  const ax = a === 1 ? "x" : a === -1 ? "−x" : `${vfAffSigne(a)}x`;
+  return b === 0 ? ax : `${ax} ${b > 0 ? "+" : "−"} ${Math.abs(b)}`;
+}
+function vfAff(text: string, vrai: boolean, explanation: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation,
+    canvas: canvas as any,
+  };
+}
+function vfAffDessin(courbe: Record<string, unknown>) {
+  return {
+    kind: "fonctionGraphique",
+    xmin: -4, xmax: 4, ymin: -6, ymax: 6, grille: true,
+    courbes: [{ id: "courbe_f", couleur: "#2563eb", ...courbe }],
+    points: [],
+    misesEnEvidence: [],
+    size: { width: 340, height: 280 },
+  };
+}
+const vfAffA = () => randomChoice([-3, -2, -1, 1, 2, 3]);
+/** ★1 : l'ordonnée à l'origine se lit où la droite coupe l'axe VERTICAL. Pièges : l'axe horizontal, la case voisine. */
+function genVfAffOrdonnee() {
+  const a = vfAffA(), b = randomInt(-4, 4);
+  const vrai = Math.random() < 0.5;
+  const x0 = -b / a;
+  const pieges = [Number.isInteger(x0) && x0 !== 0 ? x0 : b + 1, b - 1, b + 1].filter((v) => v !== b);
+  const dit = vrai ? b : randomChoice(pieges);
+  return vfAff(
+    `Vrai ou faux : l'ordonnée à l'origine vaut ${vfAffSigne(dit)}.`,
+    vrai,
+    `L'ordonnée à l'origine se lit là où la droite coupe l'axe VERTICAL : en ${vfAffSigne(b)}. Ici f(x) = ${vfAffExpr(a, b)}.`,
+    vfAffDessin({ type: b === 0 ? "lineaire" : "affine", a, b }),
+  );
+}
+/** ★2 : le coefficient directeur = on avance de 1, de combien on monte (ou descend). Pièges : le signe, l'ordonnée à l'origine. */
+function genVfAffCoeff() {
+  const a = vfAffA(), b = randomInt(-3, 3);
+  const vrai = Math.random() < 0.5;
+  const pieges = [-a, b, a > 0 ? a + 1 : a - 1].filter((v) => v !== a);
+  const dit = vrai ? a : randomChoice(pieges);
+  return vfAff(
+    `Vrai ou faux : le coefficient directeur vaut ${vfAffSigne(dit)}.`,
+    vrai,
+    `Quand on avance de 1 vers la droite, la droite ${a > 0 ? "monte" : "descend"} de ${Math.abs(a)} : le coefficient directeur vaut ${vfAffSigne(a)}.`,
+    vfAffDessin({ type: b === 0 ? "lineaire" : "affine", a, b }),
+  );
+}
+/** ★2 : cette droite est-elle celle de f(x) = ax + b ? Pièges : a et b échangés, un signe oublié. */
+function genVfAffExpression() {
+  const a = vfAffA(), b = randomChoice([-3, -2, -1, 1, 2, 3]);
+  const vrai = Math.random() < 0.5;
+  const pieges: [number, number][] = [[-a, b], [a, -b]];
+  if (b !== a && b !== 0) pieges.push([b, a]);
+  const [da, db] = vrai ? [a, b] : randomChoice(pieges.filter(([x, y]) => !(x === a && y === b) && x !== 0));
+  return vfAff(
+    `Vrai ou faux : cette droite représente f(x) = ${vfAffExpr(da, db)}.`,
+    vrai,
+    `La droite coupe l'axe vertical en ${vfAffSigne(b)} (c'est b) et ${a > 0 ? "monte" : "descend"} de ${Math.abs(a)} quand on avance de 1 (c'est a) : f(x) = ${vfAffExpr(a, b)}.`,
+    vfAffDessin({ type: "affine", a, b }),
+  );
+}
+/** ★1 : affine = une DROITE. Pièges : la parabole, la ligne brisée ; une linéaire est aussi affine. */
+function genVfAffReconnaitre() {
+  const cas = randomChoice(["affine", "lineaire", "parabole", "brisee"] as const);
+  const a = vfAffA(), b = randomChoice([-2, -1, 1, 2]);
+  const affine = cas === "affine" || cas === "lineaire";
+  const vrai = Math.random() < 0.5;
+  const dit = vrai === affine;
+  const courbe =
+    cas === "affine" ? { type: "affine", a, b }
+    : cas === "lineaire" ? { type: "lineaire", a }
+    : cas === "parabole" ? { type: "quadratique", a: randomChoice([1, -1]), b: 0, c: b }
+    : { type: "points", points: [{ x: -4, y: -3 }, { x: -1, y: 2 }, { x: 1, y: -1 }, { x: 4, y: 4 }] };
+  return vfAff(
+    dit ? `Vrai ou faux : cette fonction est affine.` : `Vrai ou faux : cette fonction n'est pas affine.`,
+    vrai,
+    `Une fonction affine se dessine par une DROITE (si elle passe par l'origine, elle est aussi linéaire). ${affine ? "Ici c'est une droite : elle est affine." : "Ici ce n'est pas une droite : elle n'est pas affine."}`,
+    vfAffDessin(courbe),
+  );
+}
+function gabVfAff(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "affine_fonction", microId, difficulty, theme: "neutral", hint, tags: ["affine", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 const affineBankBrut: TutorBankItemV4[] = [
+  gabVfAff("affine_ordonnee_origine_tpl_vf_lire", "affine_ordonnee_origine", 1, "Regarde où la droite coupe l'axe VERTICAL.", genVfAffOrdonnee),
+  gabVfAff("affine_coeff_directeur_tpl_vf_lire", "affine_coeff_directeur", 2, "Avance de 1 carreau vers la droite : de combien la droite monte-t-elle ?", genVfAffCoeff),
+  gabVfAff("affine_expression_tpl_vf_droite", "affine_expression", 2, "b : où la droite coupe l'axe vertical. a : de combien elle monte quand on avance de 1.", genVfAffExpression),
+  gabVfAff("affine_reconnaitre_tpl_vf_droite", "affine_reconnaitre", 1, "Une fonction affine se dessine par une droite.", genVfAffReconnaitre),
+
   /* =========================
      AFFINE_RECONNAITRE
   ========================= */
