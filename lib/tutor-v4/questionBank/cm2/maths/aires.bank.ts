@@ -37,6 +37,7 @@
 //    ajouter le trou, diviser par 4 l'aire d'un carré…
 // ⛔ Division : « ÷ ».
 
+import { vfAireCm2 } from "./vf-aire";
 import type { CanvasFigure, DifficultyLevel, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import type { ConstructionCanvasData, FigureLibreCanvasData } from "@/lib/tutor-v4/types_canvas";
 import { cap, entre, etapes, fr, melange, qcm, qcmN, un } from "../../cm1/maths/trous-outils";
@@ -1688,4 +1689,6 @@ const aireDefi: TutorBankItemV4[] = [
   }),
 ];
 
-export const airesBank: TutorBankItemV4[] = [...aireComprendre, ...aireCarreRectangle, ...aireTriangleRectangle, ...aireComposer, ...aireDefi];
+export const airesBank: TutorBankItemV4[] = [
+  ...vfAireCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-aire.ts)
+  ...aireComprendre, ...aireCarreRectangle, ...aireTriangleRectangle, ...aireComposer, ...aireDefi];
