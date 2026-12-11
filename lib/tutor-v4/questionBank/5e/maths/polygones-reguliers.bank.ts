@@ -112,7 +112,85 @@ const PAVAGES = [
   { o: "Une cuisine", q: "tomettes" },
 ];
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 9 mots ; la réponse se LIT sur le dessin (on compte les côtés,
+// les parts jaunes, on regarde l'angle bleu). Correcteurs : correcteurs/polygones-reguliers.ts (corrVf…).
+const vfPoly = (text: string, vrai: boolean, explication: string, canvas: ReturnType<typeof figPolygone>) => ({
+  text,
+  format: "qcm" as const,
+  choices: melange(["vrai", "faux"]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact" as const,
+  explanation: `${cap(explication)} ${vrai ? "Vrai." : "Faux."}`,
+  canvas,
+});
+/** Régulier ou non ? Le piège : avoir n côtés ne suffit pas. */
+function genVfPolyRegulier() {
+  const n = un([5, 6, 8] as const);
+  const regulier = Math.random() < 0.5;
+  const vrai = Math.random() < 0.5;
+  const text = vrai === regulier
+    ? un([`Vrai ou faux : ce polygone est régulier.`, `Vrai ou faux : ses côtés ont tous la même longueur.`])
+    : un([`Vrai ou faux : ce polygone n’est pas régulier.`, `Vrai ou faux : ses côtés ne sont pas tous égaux.`]);
+  return vfPoly(
+    text,
+    vrai,
+    regulier ? "tous ses côtés et tous ses angles sont égaux : il est régulier." : "certains côtés sont plus longs que d’autres : il n’est pas régulier.",
+    regulier ? figPolygone(n) : figIrreguliere(n),
+  );
+}
+/** Le nom d'après le nombre de côtés : le piège = le nom voisin (hexagone pour 8 côtés…). */
+function genVfPolyNom() {
+  const n = un([5, 6, 8, 10] as const);
+  const vrai = Math.random() < 0.5;
+  const m = vrai ? n : un([5, 6, 8, 10].filter((x) => x !== n));
+  const text = un([`Vrai ou faux : c’est un ${NOM[m]}.`, `Vrai ou faux : ce polygone régulier a ${m} côtés.`]);
+  return vfPoly(text, vrai, `on compte ${n} côtés égaux : c’est un ${NOM[n]}.`, figPolygone(n));
+}
+/** L'angle au centre bleu : 360° ÷ n ; pièges ci-dessous. */
+function genVfPolyAngle() {
+  const n = un([5, 6, 8, 9, 10, 12] as const);
+  const juste = 360 / n;
+  const vrai = Math.random() < 0.5;
+  // Les pièges : l'angle intérieur (180° − angle au centre), le double, 180° ÷ n (la moitié du tour).
+  const pieges = [180 - juste, 2 * juste, 180 / n].filter((x) => Number.isInteger(x) && x !== juste);
+  const a = vrai ? juste : un(pieges);
+  return vfPoly(
+    un([`Vrai ou faux : l’angle bleu mesure ${a}°.`, `Vrai ou faux : l’angle bleu fait ${a}°.`]),
+    vrai,
+    `${n} angles au centre égaux font le tour : 360° ÷ ${n} = ${juste}°.`,
+    figPolygone(n, { angleCentre: "?" }),
+  );
+}
+/** La part jaune : la moitié, le tiers, le quart du polygone ? On compte les triangles jaunes sur les n. */
+const VF_PARTS: { mot: string; d: number }[] = [{ mot: "la moitié", d: 2 }, { mot: "le tiers", d: 3 }, { mot: "le quart", d: 4 }];
+function genVfPolyParts() {
+  for (;;) {
+    const n = un([6, 8, 12] as const);
+    const f = un(VF_PARTS.filter((x) => n % x.d === 0));
+    const vrai = Math.random() < 0.5;
+    const k = vrai ? n / f.d : un([1, 2, 3, 4, 5, 6].filter((x) => x < n && x !== n / f.d));
+    if (!k) continue;
+    return vfPoly(
+      un([`Vrai ou faux : le jaune est ${f.mot} du polygone.`, `Vrai ou faux : la partie jaune fait ${f.mot} du polygone.`]),
+      vrai,
+      `le polygone est fait de ${n} triangles égaux ; ${k} sont jaunes, et ${f.mot} de ${n}, c’est ${n / f.d}.`,
+      figPolygone(n, { parts: k }),
+    );
+  }
+}
+const gabPoly = (id: string, microId: string, difficulty: number, hint: string, generate: () => ReturnType<typeof vfPoly>) =>
+  ({ kind: "template", id, niveau: "5e", matiere: "maths", notionId: "polygones_reguliers", microId, difficulty, theme: "neutral", hint, tags: ["polygone_regulier", "canvas", "template", "vrai_faux"], generate }) as unknown as ReturnType<typeof tpl>;
+
 export const polygonesReguliersBank = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabPoly("polygone_regulier_reconnaitre_tpl_vf_dessin", "polygone_regulier_reconnaitre", 1, "Compare les côtés : sont-ils tous égaux ?", genVfPolyRegulier),
+  gabPoly("polygone_regulier_reconnaitre_tpl_vf_dessin_2", "polygone_regulier_reconnaitre", 1, "Compte les côtés : 5 pentagone, 6 hexagone, 8 octogone, 10 décagone.", genVfPolyNom),
+  gabPoly("polygone_regulier_angles_tpl_vf_dessin", "polygone_regulier_angles", 2, "Les angles au centre font le tour : 360° ÷ nombre de côtés.", genVfPolyAngle),
+  gabPoly("polygone_regulier_aire_tpl_vf_dessin", "polygone_regulier_aire", 1, "Compte les triangles jaunes et tous les triangles.", genVfPolyParts),
+
   /* ===== RECONNAÎTRE, CÔTÉS, PÉRIMÈTRE ===== */
 
   tpl("polygone_regulier_reconnaitre", 1, 1, "Compte les côtés : 5 pentagone, 6 hexagone, 8 octogone, 10 décagone, 12 dodécagone.", () => {
