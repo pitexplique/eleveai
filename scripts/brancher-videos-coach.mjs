@@ -40,6 +40,8 @@ const ECRIRE = args.includes("--ecrire");
 // --remplacer : une micro occupée par la vidéo YouTube d'une AUTRE classe (ex. la
 // 4e sur la micro de 6e) reçoit la vidéo R2 faite pour SA classe, à sa ceinture.
 const REMPLACER = args.includes("--remplacer");
+// --remplacer-meme-classe (avec --id) : la vidéo choisie remplace celle de la MÊME classe sur sa micro (décision de Frédéric, ex. symétrie 6e « tracer » à la place du lot 3, 11/12).
+const REMPLACER_MEME = args.includes("--remplacer-meme-classe");
 const TOUT = args.includes("--tout");
 const F_CLASSE = option("--classe");
 const F_NOTION = option("--notion");
@@ -190,7 +192,7 @@ for (const v of manifeste.videos) {
   const rivale = (ligne.micro_id || v._r2) && (parPlace.get(cle(ligne)) ?? []).find((u) => estShort(u) === short);
   if (rivale) {
     const autre = classeYoutube.get(idYoutube(rivale));
-    const remplacable = v._r2 && autre && autre !== (v.fichier ?? "").split("/")[0];
+    const remplacable = (v._r2 && autre && autre !== (v.fichier ?? "").split("/")[0]) || (REMPLACER_MEME && !!F_IDS?.includes(v.id));
     occupees.push({ v, short, ligne, rivale, remplacable, autre });
     continue;
   }
@@ -216,7 +218,7 @@ async function rendreCompte() {
     for (const b of occupees) console.log(`  ${b.remplacable ? "↻" : " "} ${genre(b)}  ${place(b.ligne)}  ${b.v.id}  (en place : ${b.rivale}${b.autre ? ", vidéo " + b.autre : ""})`);
     const aRemplacer = occupees.filter((b) => b.remplacable);
     if (aRemplacer.length) console.log(`  ↻ = vidéo d'une autre classe, remplaçable par la vidéo R2 de la classe (${aRemplacer.length}) : --remplacer`);
-    if (REMPLACER && ECRIRE) {
+    if ((REMPLACER || REMPLACER_MEME) && ECRIRE) {
       for (const b of aRemplacer) {
         const { error: e } = await db.from("notion_ressources")
           .update({ url: b.ligne.url, titre: b.ligne.titre })
