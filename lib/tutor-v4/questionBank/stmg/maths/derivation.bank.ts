@@ -28,6 +28,8 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { renfortDerivation } from "./derivation-renfort";
+import { BLEU, ORANGE, ent, gabaritVf, nbL, pile, repere, un, vf } from "../../seconde/maths/vf-dessin";
+import { affL } from "./automatismes-graphiques.bank";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -3162,7 +3164,258 @@ const GARDES = new Set([
   "stmg_der_v_extremum_tpl_1",
 ]);
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La tangente, la sécante, le tableau
+// sont DESSINÉS ; f'(a) se lit comme une pente. Les formules de dérivation et
+// les dérivées de polynômes (der_formules, der_polynome) sont du calcul pur :
+// pas de vrai/faux sur le dessin pour elles. Correcteur : correcteurs/vf-derivation.ts.
+// =====================================================================
+const gabVfNd = gabaritVf("stmg", "der_nombre_derive");
+const gabVfSt = gabaritVf("stmg", "der_secante_tangente");
+const gabVfTg = gabaritVf("stmg", "der_tangente_equation");
+const gabVfVar = gabaritVf("stmg", "der_variations");
+const gabVfOpt = gabaritVf("stmg", "der_optimisation");
+
+/** Une parabole f(x) = α(x − s)² + t et un point A d'abscisse entière, pente f'(a) entière et lisible. */
+export function paraTangente(pentePossibleNulle = true) {
+  for (;;) {
+    const al = un([1, -1, 0.5, -0.5]);
+    const s = ent(-2, 2);
+    const t = al > 0 ? ent(-4, 0) : ent(0, 4);
+    const f = (x: number) => al * (x - s) ** 2 + t;
+    const a = ent(-3, 3);
+    const m = 2 * al * (a - s);
+    if (Math.abs(m) > 3 || Math.abs(f(a)) > 5 || (!pentePossibleNulle && m === 0)) continue;
+    const p = f(a) - m * a;
+    const courbe = { id: "f", type: "quadratique" as const, a: al, b: -2 * al * s, c: al * s * s + t, couleur: BLEU };
+    return { al, s, t, f, a, m, p, courbe };
+  }
+}
+/** Le dessin : la courbe, le point A, et la tangente T en A si on la trace. */
+export function dessinTg(o: ReturnType<typeof paraTangente>, tangente = true) {
+  const courbes: any[] = [o.courbe];
+  if (tangente) courbes.push({ id: "T", type: "affine", a: o.m, b: o.p, couleur: ORANGE });
+  return { ...repere(-5, 5, -6, 6, courbes, [{ x: o.a, y: o.f(o.a), label: "A" }]), titre: tangente ? "Courbe de f et tangente en A" : "Courbe de f" } as CanvasFigure;
+}
+/** ★1 : f'(a) = m, lu sur la tangente. Pièges : f(a), le signe, m ± 1. */
+function genVfDerLire() {
+  const o = paraTangente();
+  const vrai = pile();
+  const v = vrai ? o.m : un([o.f(o.a), -o.m, o.m + 1, o.m - 1].filter((u) => u !== o.m));
+  return vf(`Vrai ou faux : $f'(${nbL(o.a)}) = ${nbL(v)}$.`, vrai, `$f'(${nbL(o.a)})$ est le coefficient directeur de la tangente en $A$ : quand on avance de $1$, elle ${o.m > 0 ? "monte" : o.m < 0 ? "descend" : "reste à la même hauteur"}${o.m ? ` de $${nbL(Math.abs(o.m))}$` : ""}. Donc $f'(${nbL(o.a)}) = ${nbL(o.m)}$.`, dessinTg(o));
+}
+/** ★1 : le signe de f'(a). Piège : le signe de f(a). */
+function genVfDerSigne() {
+  const o = paraTangente(false);
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === o.m > 0;
+  return vf(`Vrai ou faux : $f'(${nbL(o.a)}) ${op} 0$.`, vrai, `La tangente en $A$ ${o.m > 0 ? "monte" : "descend"} : $f'(${nbL(o.a)}) ${o.m > 0 ? ">" : "<"} 0$ (peu importe le signe de $f(${nbL(o.a)})$).`, dessinTg(o));
+}
+/** ★1 : tangente horizontale (au sommet seulement). */
+function genVfDerHorizontale() {
+  const o = paraTangente();
+  return vf(`Vrai ou faux : la tangente en $A$ est horizontale.`, o.m === 0, `La tangente est horizontale quand $f'(${nbL(o.a)}) = 0$, au sommet de la parabole. Ici $f'(${nbL(o.a)}) = ${nbL(o.m)}$.`, dessinTg(o));
+}
+/** ★1 : la droite tracée est-elle la tangente en A, ou une sécante ? */
+function genVfDerReconnaitre() {
+  for (;;) {
+    const o = paraTangente(false);
+    const vrai = pile();
+    let a = o.m, b = o.p;
+    if (!vrai) {
+      const xb = o.a + un([-2, -1, 1, 2]);
+      if (xb === 2 * o.s - o.a) continue; // sécante horizontale par le symétrique : trop proche d'une tangente au sommet
+      a = (o.f(xb) - o.f(o.a)) / (xb - o.a);
+      b = o.f(o.a) - a * o.a;
+    }
+    const cv = { ...dessinTg(o, false), titre: "Courbe de f et une droite" } as any;
+    cv.courbes.push({ id: "d", type: "affine", a, b, couleur: ORANGE });
+    return vf(`Vrai ou faux : la droite tracée est la tangente en $A$.`, vrai, vrai ? `La droite touche la courbe en $A$ sans la traverser, avec la pente $f'(${nbL(o.a)}) = ${nbL(o.m)}$ : c'est la tangente.` : `La droite recoupe la courbe en un second point : c'est une sécante, pas la tangente.`, cv as CanvasFigure);
+  }
+}
+/** ★1 : la pente de la sécante (AB). Pièges : le signe, la différence des images seule. */
+function genVfDerSecante() {
+  for (;;) {
+    const o = paraTangente();
+    const b = o.a + un([1, 2, -1, -2]);
+    if (Math.abs(b) > 4 || Math.abs(o.f(b)) > 5) continue;
+    const t = (o.f(b) - o.f(o.a)) / (b - o.a);
+    const vrai = pile();
+    const v = vrai ? t : un([-t, o.f(b) - o.f(o.a), t + 1].filter((u) => u !== t));
+    const cv = { ...dessinTg(o, false), points: [{ x: o.a, y: o.f(o.a), label: "A" }, { x: b, y: o.f(b), label: "B" }] } as CanvasFigure;
+    return vf(`Vrai ou faux : le coefficient directeur de la droite $(AB)$ est $${nbL(v)}$.`, vrai, `De $A$ à $B$ : $\\dfrac{${nbL(o.f(b))} - (${nbL(o.f(o.a))})}{${nbL(b)} - (${nbL(o.a)})} = ${nbL(t)}$.`, cv);
+  }
+}
+/** ★2 : le taux de variation sur [a ; b], vu sur la courbe. */
+function genVfDerTaux() {
+  for (;;) {
+    const o = paraTangente();
+    const b = o.a + un([1, 2]);
+    if (b > 4 || Math.abs(o.f(b)) > 5) continue;
+    const t = (o.f(b) - o.f(o.a)) / (b - o.a);
+    if (t === 0) continue;
+    const vrai = pile();
+    const v = vrai ? t : un([o.m, -t, t + 1].filter((u) => u !== t));
+    return vf(`Vrai ou faux : le taux de variation de $f$ sur $[${nbL(o.a)}\\,;${nbL(b)}]$ est $${nbL(v)}$.`, vrai, `Taux $= \\dfrac{f(${nbL(b)}) - f(${nbL(o.a)})}{${nbL(b - o.a)}} = \\dfrac{${nbL(o.f(b) - o.f(o.a))}}{${nbL(b - o.a)}} = ${nbL(t)}$ ; ce n'est pas $f'(${nbL(o.a)})$, la pente de la tangente.`, dessinTg(o, false));
+  }
+}
+/** ★2 : l'équation de la tangente. Pièges : f(a) et f'(a) échangés, oublier de recaler l'ordonnée. */
+function genVfDerEquation() {
+  for (;;) {
+    const o = paraTangente(false);
+    const vrai = pile();
+    const pieges: [number, number][] = [[o.f(o.a), o.m], [o.m, o.f(o.a)], [-o.m, o.p]];
+    const [u, v] = vrai ? [o.m, o.p] : un(pieges.filter(([x, y]) => x !== 0 && !(x === o.m && y === o.p)));
+    if (!Number.isInteger(u * 2) || !Number.isInteger(v * 2)) continue;
+    return vf(`Vrai ou faux : la tangente en $A$ a pour équation $y = ${affL(u, v)}$.`, vrai, `Pente $f'(${nbL(o.a)}) = ${nbL(o.m)}$, et la tangente coupe l'axe des ordonnées en $${nbL(o.p)}$ : $y = ${affL(o.m, o.p)}$.`, dessinTg(o));
+  }
+}
+/** ★1 : un point de la tangente. Pièges : le point de la courbe, une graduation de trop. */
+function genVfDerPointTg() {
+  for (;;) {
+    const o = paraTangente(false);
+    const xs = [-4, -3, -2, -1, 0, 1, 2, 3, 4].filter((x) => x !== o.a && Number.isInteger(o.m * x + o.p) && Math.abs(o.m * x + o.p) <= 5);
+    if (!xs.length) continue;
+    const x = un(xs);
+    const y = o.m * x + o.p;
+    const vrai = pile();
+    const yy = vrai ? y : un([y + 1, y - 1, o.f(x)].filter((u) => u !== y));
+    return vf(`Vrai ou faux : le point $(${nbL(x)}\\,;${nbL(yy)})$ est sur la tangente en $A$.`, vrai, `Au-dessus de $x = ${nbL(x)}$, la tangente (pas la courbe) est à la hauteur $${nbL(y)}$.`, dessinTg(o));
+  }
+}
+/** ★1 : le coefficient directeur de la tangente. Pièges : l'ordonnée à l'origine, f(a). */
+function genVfDerCoefTg() {
+  const o = paraTangente();
+  const vrai = pile();
+  const v = vrai ? o.m : un([o.p, o.f(o.a), -o.m, o.m + 1].filter((u) => u !== o.m && Number.isInteger(u * 2)));
+  return vf(`Vrai ou faux : le coefficient directeur de la tangente en $A$ est $${nbL(v)}$.`, vrai, `On avance de $1$ sur la tangente : elle ${o.m > 0 ? "monte" : o.m < 0 ? "descend" : "ne bouge pas"}${o.m ? ` de $${nbL(Math.abs(o.m))}$` : ""}. Coefficient directeur : $${nbL(o.m)}$.`, dessinTg(o));
+}
+
+/** Bornes entières croissantes et alternance des signes de f'. */
+function bornesAlternees() {
+  const n = un([3, 4]);
+  const bornes: number[] = [ent(-6, -4)];
+  for (let i = 1; i < n; i++) bornes.push(bornes[i - 1] + ent(2, 4));
+  const premier = pile();
+  return { bornes, signes: bornes.slice(1).map((_, i) => ((i % 2 === 0) === premier ? "+" : "-")) as ("+" | "-")[] };
+}
+/** ★1 : f croissante sur un intervalle, lu sur le signe de f'. Piège : confondre f' > 0 et f > 0. */
+function genVfDerSigneTableau() {
+  const { bornes, signes } = bornesAlternees();
+  const cv = { kind: "tableau_signes", bornes: bornes.map(nbL), lignes: [{ label: "f'(x)", signes, marques: bornes.slice(2).map(() => "0") }] } as CanvasFigure;
+  const i = ent(0, signes.length - 1);
+  const vrai = pile();
+  const croit = signes[i] === "+";
+  const mot = vrai === croit ? "croissante" : "décroissante";
+  return vf(`Vrai ou faux : $f$ est ${mot} sur $[${nbL(bornes[i])}\\,;${nbL(bornes[i + 1])}]$.`, vrai, `Sur cet intervalle, $f'(x)$ est ${croit ? "positive" : "négative"}, donc $f$ est ${croit ? "croissante" : "décroissante"}.`, cv);
+}
+/** Un tableau de variations (valeurs entières alternées) avec la ligne de f'. */
+function tableauVarDer() {
+  const { bornes, signes } = bornesAlternees();
+  let v = ent(-3, 3);
+  const vals = bornes.map((_, i) => {
+    if (i > 0) v = signes[i - 1] === "+" ? v + ent(2, 5) : v - ent(2, 5);
+    return v;
+  });
+  const cv = {
+    kind: "tableau_variations",
+    bornes: bornes.map(nbL),
+    derivee: { label: "f'(x)", signes, marques: bornes.slice(2).map(() => "0") },
+    variations: { label: "f(x)", valeurs: vals.map(nbL) },
+  } as CanvasFigure;
+  return { bornes, vals, cv };
+}
+/** ★1 : le maximum (minimum) de f. Pièges : l'abscisse où il est atteint, une autre valeur. */
+function genVfDerMaxTableau() {
+  for (;;) {
+    const { bornes, vals, cv } = tableauVarDer();
+    const mot = un(["maximum", "minimum"]);
+    const e = mot === "maximum" ? Math.max(...vals) : Math.min(...vals);
+    if (vals.filter((u) => u === e).length > 1) continue;
+    const vrai = pile();
+    const v = vrai ? e : un([bornes[vals.indexOf(e)], ...vals.filter((u) => u !== e)].filter((u) => u !== e));
+    return vf(`Vrai ou faux : le ${mot} de $f$ est $${nbL(v)}$.`, vrai, `On lit la ${mot === "maximum" ? "plus grande" : "plus petite"} valeur de la ligne de $f(x)$ : $${nbL(e)}$, atteinte en $x = ${nbL(bornes[vals.indexOf(e)])}$.`, cv);
+  }
+}
+/** ★2 : où f atteint son maximum (minimum). Piège : donner la valeur au lieu de x. */
+function genVfDerExtremumTableau() {
+  for (;;) {
+    const { bornes, vals, cv } = tableauVarDer();
+    const mot = un(["maximum", "minimum"]);
+    const e = mot === "maximum" ? Math.max(...vals) : Math.min(...vals);
+    if (vals.filter((u) => u === e).length > 1) continue;
+    const xe = bornes[vals.indexOf(e)];
+    const vrai = pile();
+    const x = vrai ? xe : un([e, ...bornes].filter((u) => u !== xe));
+    return vf(`Vrai ou faux : $f$ admet un ${mot} en $x = ${nbL(x)}$.`, vrai, `Le ${mot} de $f$ est $${nbL(e)}$, atteint en $x = ${nbL(xe)}$ (on lit $x$ sur la première ligne).`, cv);
+  }
+}
+/** ★2 : signe de f'(x) sur un intervalle, lu sur la courbe. */
+function genVfDerSigneCourbe() {
+  const al = un([1, -1, 0.5, -0.5]);
+  const s = ent(-2, 2);
+  const t = al > 0 ? ent(-4, 0) : ent(0, 4);
+  const cv = { ...repere(-5, 5, -6, 6, [{ id: "f", type: "quadratique", a: al, b: -2 * al * s, c: al * s * s + t, couleur: BLEU }]), titre: "Courbe de f" } as CanvasFigure;
+  const op = un([">", "<"]);
+  const droite = pile();
+  const [u, v] = droite ? [s, s + ent(1, 3)] : [s - ent(1, 3), s];
+  // à droite du sommet : f' du signe de α
+  const positif = droite === al > 0;
+  const vrai = (op === ">") === positif;
+  return vf(`Vrai ou faux : $f'(x) ${op} 0$ pour tout $x$ de $]${nbL(u)}\\,;${nbL(v)}[$.`, vrai, `Sur cet intervalle, la courbe ${positif ? "monte" : "descend"} : $f'(x) ${positif ? ">" : "<"} 0$.`, cv);
+}
+
+/** Une courbe de bénéfice en ∩, maximum entier dans le cadre. */
+function benefice() {
+  const al = un([-0.5, -1]);
+  const s = ent(2, 8);
+  const t = ent(4, 10);
+  const cv = { ...repere(0, 10, -2, 12, [{ id: "f", type: "quadratique", a: al, b: -2 * al * s, c: al * s * s + t, couleur: BLEU }]), titre: "Bénéfice f(x), en centaines d'euros" } as CanvasFigure;
+  return { al, s, t, cv };
+}
+/** ★1 : pour quelle production le bénéfice est-il maximal ? Pièges : la valeur du maximum, une graduation à côté. */
+function genVfDerOptX() {
+  const { s, t, cv } = benefice();
+  const vrai = pile();
+  const x = vrai ? s : un([t, s + 1, s - 1].filter((u) => u !== s));
+  return vf(`Vrai ou faux : $f$ admet un maximum en $x = ${nbL(x)}$.`, vrai, `Le sommet de la courbe est $(${nbL(s)}\\,;${nbL(t)})$ : le bénéfice est maximal pour $x = ${nbL(s)}$.`, cv);
+}
+/** ★1 : le bénéfice maximal. Piège : l'abscisse du sommet. */
+function genVfDerOptMax() {
+  const { s, t, cv } = benefice();
+  const vrai = pile();
+  const v = vrai ? t : un([s, t + 1, t - 1].filter((u) => u !== t));
+  return vf(`Vrai ou faux : le maximum de $f$ est $${nbL(v)}$.`, vrai, `Le plus haut point de la courbe est à la hauteur $${nbL(t)}$ (atteint en $x = ${nbL(s)}$).`, cv);
+}
+/** ★2 : le signe de f'(x) avant / après le sommet. */
+function genVfDerOptSigne() {
+  const { s, cv } = benefice();
+  const x = un([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((u) => u !== s));
+  const op = un([">", "<"]);
+  const vrai = (op === ">") === x < s;
+  return vf(`Vrai ou faux : $f'(${nbL(x)}) ${op} 0$.`, vrai, `${x < s ? "Avant" : "Après"} le sommet ($x = ${nbL(s)}$), la courbe ${x < s ? "monte" : "descend"} : $f'(${nbL(x)}) ${x < s ? ">" : "<"} 0$.`, cv);
+}
+
 export const derivationBank: TutorBankItemV4[] = [
+  gabVfNd("stmg_der_tpl_vf_lire", "der_nd_lire_graphique", 1, "f'(a) est le coefficient directeur de la tangente en A.", genVfDerLire),
+  gabVfNd("stmg_der_tpl_vf_signe", "der_nd_geometrique", 1, "La tangente monte : f'(a) > 0 ; elle descend : f'(a) < 0.", genVfDerSigne),
+  gabVfNd("stmg_der_tpl_vf_horizontale", "der_nd_definition", 1, "Tangente horizontale ⇔ f'(a) = 0.", genVfDerHorizontale),
+  gabVfSt("stmg_der_tpl_vf_reconnaitre", "der_tangente_reconnaitre", 1, "La tangente touche la courbe en A ; une sécante la recoupe.", genVfDerReconnaitre),
+  gabVfSt("stmg_der_tpl_vf_secante", "der_secante_tracer", 1, "Coefficient directeur de (AB) = ce qu'on monte ÷ ce qu'on avance.", genVfDerSecante),
+  gabVfSt("stmg_der_tpl_vf_taux", "der_tangente_limite", 2, "Taux = (f(b) − f(a)) ÷ (b − a) : la pente de la sécante.", genVfDerTaux),
+  gabVfTg("stmg_der_tpl_vf_equation", "der_tg_equation_reduite", 2, "y = (pente f'(a)) x + (où la tangente coupe l'axe des ordonnées).", genVfDerEquation),
+  gabVfTg("stmg_der_tpl_vf_point_tg", "der_tg_verifier_point", 1, "Lis la hauteur de la TANGENTE, pas celle de la courbe.", genVfDerPointTg),
+  gabVfTg("stmg_der_tpl_vf_coef_tg", "der_tg_construire", 1, "Avance de 1 sur la tangente : de combien monte-t-elle ?", genVfDerCoefTg),
+  gabVfVar("stmg_der_tpl_vf_signe_tableau", "der_v_signe_derivee", 1, "f' > 0 : f croissante ; f' < 0 : f décroissante.", genVfDerSigneTableau),
+  gabVfVar("stmg_der_tpl_vf_max_tableau", "der_v_tableau", 1, "Le maximum est la plus grande valeur de la ligne f(x).", genVfDerMaxTableau),
+  gabVfVar("stmg_der_tpl_vf_extremum", "der_v_extremum", 2, "On donne l'endroit x où l'extremum est atteint, pas sa valeur.", genVfDerExtremumTableau),
+  gabVfVar("stmg_der_tpl_vf_signe_courbe", "der_v_lien_signe", 2, "La courbe monte : f'(x) > 0.", genVfDerSigneCourbe),
+  gabVfOpt("stmg_der_tpl_vf_opt_x", "der_o_benefice", 1, "Le maximum est atteint à l'abscisse du sommet.", genVfDerOptX),
+  gabVfOpt("stmg_der_tpl_vf_opt_max", "der_o_cout", 1, "Le maximum est la hauteur du sommet.", genVfDerOptMax),
+  gabVfOpt("stmg_der_tpl_vf_opt_signe", "der_o_conclure", 2, "Avant le sommet la courbe monte (f' > 0), après elle descend.", genVfDerOptSigne),
   ...anciens.filter((i) => GARDES.has(i.id)),
   ...renfortDerivation,
 ];
