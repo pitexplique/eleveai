@@ -153,7 +153,45 @@ function nombreAppuis(q: Q): string[] {
   return rep(q, n);
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+/** Vrai / faux : propositions, réponse, phrase courte. */
+function vfReponse(q: Q, vrai: boolean, quoi: string): string[] {
+  const p: string[] = [];
+  if (JSON.stringify([...(q.choices ?? [])].sort()) !== JSON.stringify(["faux", "vrai"])) p.push("propositions autres que vrai / faux");
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu « ${q.expected[0]} », les scripts disent « ${vrai ? "vrai" : "faux"} » (${quoi})`);
+  if (q.comparator !== "mcq_exact") p.push(`comparateur ${q.comparator}`);
+  if (!/^Vrai ou faux : /.test(q.text) || q.text.replace(/^Vrai ou faux : /, "").split(/\s+/).length > 12) p.push(`phrase trop longue ou mal tournée : ${q.text}`);
+  return p;
+}
+const corrVfLance = (q: Q): string[] => {
+  const s = scripts(q);
+  if (s.length !== 1) return ["un script attendu"];
+  const e = evDeTexte(q.text.replace(/cliquer sur le lutin/, "clic sur le lutin"));
+  if (!e) return [`événement non lu : ${q.text}`];
+  return vfReponse(q, e === s[0].ev, `chapeau : ${s[0].ev}`);
+};
+const corrVfAction = (q: Q): string[] => {
+  const m = q.text.match(/^Vrai ou faux : avec (.+?), le lutin (.+)\.$/);
+  if (!m) return [`phrase non lue : ${q.text}`];
+  const e = evDeTexte(m[1]);
+  if (!e) return [`événement non lu : ${m[1]}`];
+  const s = scripts(q);
+  if (s.length !== 2 || s[0].ev === s[1].ev) return ["deux scripts de chapeaux différents attendus"];
+  const faits = s.filter((x) => x.ev === e).flatMap((x) => x.blocs.map(phrase));
+  return vfReponse(q, faits.includes(`Il ${m[2]}.`), faits.join(" ") || "rien");
+};
+const corrVfCompteur = (q: Q): string[] => {
+  const m = q.text.match(new RegExp(`drapeau puis (\\d+) fois (${K}), ([\\p{L}]+) vaut (\\d+)\\.$`, "u"));
+  if (!m) return [`phrase non lue : ${q.text}`];
+  const { env, p } = executer(q, ["drapeau", ...Array(Number(m[1])).fill(m[2])]);
+  if (!(m[3] in env)) return [...p, `${m[3]} absente des scripts`];
+  return [...p, ...vfReponse(q, env[m[3]] === Number(m[4]), `${m[3]} = ${env[m[3]]}`)];
+};
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  algo_evenement_tpl_vf_dessin: corrVfLance,
+  algo_evenement_tpl_vf_dessin_2: corrVfAction,
+  algo_evenement_tpl_vf_dessin_3: corrVfCompteur,
   algo_evenement_tpl_1: quelEvenement,
   algo_evenement_tpl_2: demarre,
   algo_evenement_tpl_3: quelBloc,

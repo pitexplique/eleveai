@@ -141,7 +141,75 @@ const tpl = (n: number, difficulty: DifficultyLevel, hint: string, generate: () 
 
 /* ───────────────────────── les gabarits ───────────────────────── */
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// Frédéric, sur la scène planche : « trop de phrases, il manque des questions
+// courtes, style vrai ou faux, avec dessin » ; « il y a des élèves faibles ».
+// Une phrase de 5 à 10 mots, sans prénom ni situation ; la réponse se LIT sur les
+// scripts dessinés. Correcteurs : correcteurs/algo-evenement.ts (corrVf…).
+const vfEv = (text: string, vrai: boolean, explication: string, canvas: ReturnType<typeof figure>) => ({
+  text,
+  format: "qcm" as const,
+  choices: melange(["vrai", "faux"]),
+  expected: [vrai ? "vrai" : "faux"],
+  comparator: "mcq_exact" as const,
+  explanation: `${explication} ${vrai ? "Vrai." : "Faux."}`,
+  canvas,
+});
+/** Quel événement lance le script ? Le piège : un autre geste. */
+function genVfEvLance() {
+  const e = un(EVENEMENTS);
+  const vrai = Math.random() < 0.5;
+  const g = vrai ? e : un(EVENEMENTS.filter((x) => x !== e));
+  return vfEv(
+    `Vrai ou faux : ${g === "clic" ? "cliquer sur le lutin" : nomEv(g)} lance ce script.`,
+    vrai,
+    `Le chapeau du script dit « ${blocEv(e)} » : c’est ${nomEv(e)} qui le lance.`,
+    figure(script(e, [action().bloc])),
+  );
+}
+/** Deux scripts : que fait le lutin avec ce geste ? Le piège : l'action de l'autre script. */
+function genVfEvAction() {
+  const [e1, e2] = deuxEv();
+  const [A, B] = deuxActions();
+  const vrai = Math.random() < 0.5;
+  const dite = (vrai ? A : B).phrase.replace(/^Il /, "le lutin ").replace(/\.$/, "");
+  return vfEv(
+    `Vrai ou faux : avec ${nomEv(e1)}, ${dite}.`,
+    vrai,
+    `${cap(nomEv(e1))} lance seulement le script « ${blocEv(e1)} » : ${A.phrase.replace(/^Il /, "le lutin ").replace(/\.$/, "")}.`,
+    figure(...melange([script(e1, [A.bloc]), script(e2, [B.bloc])])),
+  );
+}
+/** Drapeau puis n appuis : la variable. Pièges : oublier le départ, un seul appui, un appui de trop. */
+function genVfEvCompteur() {
+  for (;;) {
+    const k = un(TOUCHES);
+    const v = un(VARIABLES);
+    const d = entre(1, 6), a = entre(2, 9), n = entre(2, 4);
+    const juste = d + n * a;
+    const vrai = Math.random() < 0.5;
+    const x = vrai ? juste : un([n * a, d + a, d + (n + 1) * a].filter((y) => y !== juste));
+    if (x === undefined) continue;
+    return vfEv(
+      `Vrai ou faux : drapeau puis ${n} fois ${k}, ${v} vaut ${x}.`,
+      vrai,
+      `Le drapeau met ${v} à ${d}, puis chaque appui sur ${k} ajoute ${a} : ${d} + ${n} × ${a} = ${juste}.`,
+      figure(script("drapeau", [{ type: "set_variable", variable: v, value: d }]), script(k, [{ type: "change_variable", variable: v, value: a }])),
+    );
+  }
+}
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const gabEv = (id: string, difficulty: DifficultyLevel, hint: string, generate: () => ReturnType<typeof vfEv>): TutorBankItemV4 =>
+  ({
+    kind: "template", id, niveau: "5e", matiere: "maths", notionId: "algo_programmation", microId: "algo_evenement", difficulty, theme: "neutral", hint,
+    tags: ["algorithmique", "scratch", "evenement", "template", "vrai_faux"], generate,
+  }) as TutorBankItemV4;
+
 export const algoEvenementBank: TutorBankItemV4[] = [
+  // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (★1-★2), en tête.
+  gabEv("algo_evenement_tpl_vf_dessin", 1, "Lis le chapeau jaune, tout en haut du script.", genVfEvLance),
+  gabEv("algo_evenement_tpl_vf_dessin_2", 1, "Seul le script dont le chapeau correspond au geste s’exécute.", genVfEvAction),
+  gabEv("algo_evenement_tpl_vf_dessin_3", 2, "Le drapeau donne la valeur de départ ; chaque appui ajoute.", genVfEvCompteur),
   // ★1 : quel événement ?
   tpl(1, 1, "Regarde le tout premier bloc, le chapeau jaune.", () => {
     const e = un(EVENEMENTS);
