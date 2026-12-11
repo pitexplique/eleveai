@@ -6,6 +6,7 @@
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, melange, nL, qcm, un } from "../../lycee-commun";
+import { gabaritVf, pile, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "courbes_associees", "2de_");
 const M1 = "courbe_translation";
@@ -145,7 +146,99 @@ const SITS: Sit[] = [
 
 /* ───────────────── banque ───────────────── */
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». Cf en noir, la courbe g en bleu ; une phrase courte
+   « g(x) = … ». Aides : ./vf-dessin.ts ; correcteur : correcteurs/vf-courbes-associees.ts. */
+
+const gabVfCa = gabaritVf("seconde", "courbes_associees");
+type Transfo = { t: "plus" | "dans" | "moins" | "abs" | "neg_x" | "fois" | "dans_fois"; k?: number };
+/** La courbe transformée, sommets compris (|f| ajoute les points où f s'annule). */
+function transformer(f: Pt[], tr: Transfo): Pt[] {
+  const k = tr.k ?? 0;
+  switch (tr.t) {
+    case "plus": return f.map((p) => ({ x: p.x, y: p.y + k }));
+    case "dans": return f.map((p) => ({ x: p.x - k, y: p.y }));
+    case "moins": return f.map((p) => ({ x: p.x, y: -p.y + 0 }));
+    case "neg_x": return [...f].reverse().map((p) => ({ x: -p.x + 0, y: p.y }));
+    case "fois": return f.map((p) => ({ x: p.x, y: k * p.y + 0 }));
+    case "dans_fois": return f.map((p) => ({ x: p.x / k, y: p.y }));
+    case "abs": {
+      const r: Pt[] = [];
+      f.forEach((p, i) => {
+        if (i > 0 && f[i - 1].y * p.y < 0) {
+          const q = f[i - 1];
+          r.push({ x: q.x + ((p.x - q.x) * -q.y) / (p.y - q.y), y: 0 });
+        }
+        r.push({ x: p.x, y: Math.abs(p.y) });
+      });
+      return r;
+    }
+  }
+}
+/** L'écriture de g(x) : f(x) + 2 ; f(x - 1) ; -f(x) ; |f(x)| ; f(-x) ; 2f(x) ; f(2x). */
+function ecrire(tr: Transfo): string {
+  const k = tr.k ?? 0;
+  switch (tr.t) {
+    case "plus": return `f(x) ${signe(k)}`;
+    case "dans": return `f(x ${signe(k)})`;
+    case "moins": return "-f(x)";
+    case "neg_x": return "f(-x)";
+    case "fois": return `${k}f(x)`;
+    case "dans_fois": return `f(${k}x)`;
+    case "abs": return "|f(x)|";
+  }
+}
+/** Deux lignes brisées sont-elles la même courbe (même domaine, mêmes hauteurs) ? */
+function memeCourbe(p: Pt[], q: Pt[]): boolean {
+  const h = (c: Pt[], x: number) => {
+    for (let i = 0; i + 1 < c.length; i++) if (x >= c[i].x - 1e-9 && x <= c[i + 1].x + 1e-9) return c[i].y + ((c[i + 1].y - c[i].y) * (x - c[i].x)) / (c[i + 1].x - c[i].x);
+    return NaN;
+  };
+  const a = p[0].x, b = p[p.length - 1].x;
+  if (Math.abs(a - q[0].x) > 1e-9 || Math.abs(b - q[q.length - 1].x) > 1e-9) return false;
+  for (let i = 0; i <= 120; i++) {
+    const x = a + ((b - a) * i) / 120;
+    if (Math.abs(h(p, x) - h(q, x)) > 1e-6) return false;
+  }
+  return true;
+}
+/** Une question : g tracée par `vraie`, la phrase dit `dite`. */
+function vfCa(f: Pt[], vraie: Transfo, pieges: Transfo[], aide: string) {
+  const g = transformer(f, vraie);
+  const dite = pile() ? vraie : un(pieges);
+  const juste = memeCourbe(g, transformer(f, dite));
+  return vf(`Vrai ou faux : $g(x) = ${ecrire(dite)}$.`, juste, `La courbe bleue est celle de $g(x) = ${ecrire(vraie)}$ : ${aide}`, figure(f, "f", [{ id: "g", pts: g }]));
+}
+/** ★1 : f(x) + k, la courbe monte ou descend. Pièges : le signe, f(x + k). */
+function genVfCaVertical() {
+  const k = un([-3, -2, -1, 1, 2, 3]);
+  return vfCa(tirerF(), { t: "plus", k }, [{ t: "plus", k: -k }, { t: "dans", k }], `Cf est ${k > 0 ? "montée" : "descendue"} de ${Math.abs(k)} ${Math.abs(k) === 1 ? "unité" : "unités"}.`);
+}
+/** ★2 : f(x + k), la courbe glisse à gauche si k > 0. Pièges : le sens, f(x) + k. */
+function genVfCaHorizontal() {
+  const k = un([-3, -2, -1, 1, 2, 3]);
+  return vfCa(tirerF(), { t: "dans", k }, [{ t: "dans", k: -k }, { t: "plus", k }], `Cf a glissé de ${Math.abs(k)} ${Math.abs(k) === 1 ? "unité" : "unités"} vers la ${k > 0 ? "gauche" : "droite"} (un + dans la parenthèse fait aller à gauche).`);
+}
+/** ★1 : −f(x), |f(x)| ou f(−x). Pièges : les deux autres. */
+function genVfCaSymetrie() {
+  const tous: Transfo[] = [{ t: "moins" }, { t: "abs" }, { t: "neg_x" }];
+  const vraie = un(tous);
+  const aide = { moins: "symétrique de Cf par rapport à l'axe des abscisses.", abs: "la partie de Cf sous l'axe est remontée au-dessus, le reste ne bouge pas.", neg_x: "symétrique de Cf par rapport à l'axe des ordonnées." }[vraie.t as "moins" | "abs" | "neg_x"];
+  return vfCa(tirerF({ deuxSignes: true }), vraie, tous.filter((t) => t.t !== vraie.t), aide);
+}
+/** ★2 : 2f(x), les hauteurs doublent. Pièges : f(x) + 2, f(2x), -2f(x). */
+function genVfCaDilatation() {
+  const k = un([2, -2]);
+  return vfCa(tirerF({ deuxSignes: true }), { t: "fois", k }, [{ t: "fois", k: -k }, { t: "plus", k }, { t: "dans_fois", k: Math.abs(k) }], `chaque hauteur de Cf est multipliée par $${k}$ (les points sur l'axe ne bougent pas).`);
+}
+
 export const courbesAssocieesBank: TutorBankItemV4[] = [
+  gabVfCa("2de_courbe_translation_tpl_vf_vertical", M1, 1, "f(x) + k : la courbe monte de k (descend si k est négatif).", genVfCaVertical),
+  gabVfCa("2de_courbe_translation_tpl_vf_horizontal", M1, 2, "f(x + k) : la courbe glisse de k vers la GAUCHE si k > 0.", genVfCaHorizontal),
+  gabVfCa("2de_courbe_dilatation_abs_tpl_vf_symetrie", M2, 1, "-f(x) : miroir horizontal ; f(-x) : miroir vertical ; |f(x)| : on remonte ce qui est sous l'axe.", genVfCaSymetrie),
+  gabVfCa("2de_courbe_dilatation_abs_tpl_vf_dilatation", M2, 2, "k f(x) : chaque hauteur est multipliée par k.", genVfCaDilatation),
   /* ─────────────── courbe_translation ─────────────── */
   tpl(M1, 1, 1, "Un + hors de la parenthèse monte ; un + dans la parenthèse fait aller à gauche.", () => {
     const [f, g] = un(NOMS);
