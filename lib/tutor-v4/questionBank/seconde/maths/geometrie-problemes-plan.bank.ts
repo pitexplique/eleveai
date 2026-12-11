@@ -15,6 +15,7 @@
 
 import type { TutorBankItemV4, CanvasFigure } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { BLEU, ROUGE, ent, gabaritVf, ligneBrisee, nbL, pile, r6, repere, un, vf } from "./vf-dessin";
 
 function shuffle<T>(arr: readonly T[]): T[] {
   return melangeEnPlace([...arr]);
@@ -63,7 +64,128 @@ function triangleRectangle(ab: string, bc: string, ca: string): CanvasFigure {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». Une phrase courte ; la réponse se LIT
+// sur le dessin : aire et projeté sur un repère gradué, côtés et rapports
+// trigonométriques sur un triangle rectangle tracé. Aides : ./vf-dessin.ts ;
+// correcteur : correcteurs/vf-geometrie-problemes-plan.ts.
+// =====================================================================
+const gabVfGeo = gabaritVf("seconde", "geometrie_problemes_plan");
+type PtVf = { x: number; y: number };
+const ptVfGeo = (p: PtVf, label: string, couleur = ROUGE) => ({ x: p.x, y: p.y, label, couleur });
+/** ★1 : l'aire d'un triangle rectangle dont les côtés de l'angle droit suivent le quadrillage. Pièges : oublier de diviser par 2, ajouter. */
+function genVfGeoAire() {
+  for (;;) {
+    const p = un([2, 3, 4, 5, -2, -3, -4, -5]), q = un([2, 3, 4, 5, -2, -3, -4, -5]);
+    const A = { x: ent(-4, 4), y: ent(-4, 4) };
+    const B = { x: A.x + p, y: A.y }, C = { x: A.x, y: A.y + q };
+    if (Math.abs(B.x) > 4 || Math.abs(C.y) > 4) continue;
+    const juste = (Math.abs(p) * Math.abs(q)) / 2;
+    const faux = [Math.abs(p * q), Math.abs(p) + Math.abs(q), juste + 1].filter((v) => v !== juste);
+    const vrai = pile();
+    const s = vrai ? juste : un(faux);
+    return vf(
+      `Vrai ou faux : l'aire du triangle $ABC$ est $${nbL(s)}$.`,
+      vrai,
+      `Le triangle est rectangle en $A$, de côtés $${Math.abs(p)}$ et $${Math.abs(q)}$ (on compte les carreaux) : aire $= \\dfrac{${Math.abs(p)} \\times ${Math.abs(q)}}{2} = ${nbL(juste)}$.`,
+      repere(-5, 5, -5, 5, [ligneBrisee("t", [A, B, C, A])], [ptVfGeo(A, "A"), ptVfGeo(B, "B"), ptVfGeo(C, "C")]),
+    );
+  }
+}
+/** Un triangle rectangle en A, tourné au hasard : AB = a, AC = b (unités du dessin). */
+function triangleVf(a: number, b: number, textes?: [string, string, string]) {
+  const t = (ent(0, 359) * Math.PI) / 180;
+  const s = 4 / Math.max(a, b);
+  const rot = (x: number, y: number) => ({ x: r6(x * Math.cos(t) - y * Math.sin(t)), y: r6(x * Math.sin(t) + y * Math.cos(t)) });
+  const [A, B, C] = [rot(0, 0), rot(a * s, 0), rot(0, b * s)];
+  return {
+    kind: "construction",
+    points: [{ id: "A", ...A }, { id: "B", ...B }, { id: "C", ...C }],
+    segments: [
+      { a: "A", b: "B", ...(textes ? { texte: textes[0] } : {}) },
+      { a: "A", b: "C", ...(textes ? { texte: textes[1] } : {}) },
+      { a: "B", b: "C", ...(textes ? { texte: textes[2] } : {}) },
+    ],
+    angles: [{ sommet: "A", de: "B", vers: "C", droit: true }, { sommet: "B", de: "A", vers: "C", code: 1, couleur: BLEU }],
+    description: "Un triangle ABC rectangle en A ; l'angle en B est marqué.",
+  } as CanvasFigure;
+}
+const ROLES = ["l'hypoténuse", "le côté adjacent à l'angle $\\widehat{B}$", "le côté opposé à l'angle $\\widehat{B}$"] as const;
+/** ★1 : nommer un côté par rapport à l'angle B. Pièges : adjacent et opposé échangés, l'hypoténuse. */
+function genVfGeoCote() {
+  const cotes = ["[BC]", "[AB]", "[AC]"]; // dans l'ordre des rôles
+  const i = ent(0, 2);
+  const vrai = pile();
+  const j = vrai ? i : un([0, 1, 2].filter((k) => k !== i));
+  const a = un([3, 4, 5]), b = un([3, 4, 5]);
+  return vf(
+    `Vrai ou faux : $${cotes[j]}$ est ${ROLES[i]}.`,
+    vrai,
+    `L'hypoténuse $[BC]$ est en face de l'angle droit ; le côté adjacent à $\\widehat{B}$ touche $B$ : c'est $[AB]$ ; le côté opposé ne touche pas $B$ : c'est $[AC]$.`,
+    triangleVf(a, b),
+  );
+}
+const TRIPLETS_VF: [number, number, number][] = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17], [6, 8, 10], [8, 6, 10]];
+/** ★2 : cos, sin ou tan de B avec les longueurs écrites. Pièges : la mauvaise fonction, le rapport à l'envers. */
+function genVfGeoRapport() {
+  const [ab, ac, bc] = un(TRIPLETS_VF);
+  // Pour l'angle B : adjacent AB, opposé AC, hypoténuse BC.
+  const R = { cos: [ab, bc], sin: [ac, bc], tan: [ac, ab] } as Record<string, [number, number]>;
+  const f = un(["cos", "sin", "tan"]);
+  const [n, d] = R[f];
+  const vrai = pile();
+  const autres = Object.entries(R).filter(([k]) => k !== f).map(([, v]) => v);
+  const [fn, fd] = vrai ? [n, d] : un([...autres, [d, n]].filter(([x, y]) => x * d !== y * n));
+  return vf(
+    `Vrai ou faux : $\\${f}\\widehat{B} = \\dfrac{${fn}}{${fd}}$.`,
+    vrai,
+    `Pour l'angle $\\widehat{B}$ : adjacent $AB = ${ab}$, opposé $AC = ${ac}$, hypoténuse $BC = ${bc}$. Donc $\\${f}\\widehat{B} = \\dfrac{${n}}{${d}}$.`,
+    triangleVf(ab, ac, [String(ab), String(ac), String(bc)]),
+  );
+}
+/** Les deux bouts, dans le cadre [−5 ; 5], de la droite passant par H de direction (p ; q). */
+function droiteDansCadre(H: PtVf, p: number, q: number): [PtVf, PtVf] {
+  let t0 = -Infinity, t1 = Infinity;
+  for (const [h, d] of [[H.x, p], [H.y, q]]) {
+    if (!d) continue;
+    const [u, v] = [(-5 - h) / d, (5 - h) / d].sort((x, y) => x - y);
+    t0 = Math.max(t0, u);
+    t1 = Math.min(t1, v);
+  }
+  return [{ x: r6(H.x + t0 * p), y: r6(H.y + t0 * q) }, { x: r6(H.x + t1 * p), y: r6(H.y + t1 * q) }];
+}
+/** ★2 : H est-il le projeté orthogonal de M sur d ? Pièges : un point de d décalé, le pied vertical (pas perpendiculaire). */
+function genVfGeoProjete() {
+  for (;;) {
+    const [p, q] = un([[1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2], [1, 0]]);
+    const H0 = { x: ent(-2, 2), y: ent(-2, 2) };
+    const k = un([1, 2, -1, -2]);
+    const M = { x: H0.x - k * q, y: H0.y + k * p };
+    if (Math.abs(M.x) > 4 || Math.abs(M.y) > 4) continue;
+    const faux = [{ x: H0.x + p, y: H0.y + q }, { x: H0.x - p, y: H0.y - q }];
+    // Le pied « vertical » : le point de d de même abscisse que M, s'il tombe sur un nœud.
+    if (p && Number.isInteger(((M.x - H0.x) * q) / p)) faux.push({ x: M.x, y: H0.y + ((M.x - H0.x) * q) / p });
+    const vrai = pile();
+    const H = vrai ? H0 : un(faux.filter((P) => (P.x !== H0.x || P.y !== H0.y) && (P.x !== M.x || P.y !== M.y) && Math.abs(P.x) <= 4 && Math.abs(P.y) <= 4));
+    if (!H) continue;
+    const ext = droiteDansCadre(H0, p, q);
+    return vf(
+      `Vrai ou faux : $H$ est le projeté orthogonal de $M$ sur $d$.`,
+      vrai,
+      `Le projeté orthogonal est le point de $d$ tel que $(MH)$ soit perpendiculaire à $d$ : sur le quadrillage, c'est le point $(${nbL(H0.x)}\\,;${nbL(H0.y)})$${vrai ? ", c'est bien $H$" : `, pas $H(${nbL(H.x)}\\,;${nbL(H.y)})$`}.`,
+      { ...repere(-5, 5, -5, 5, [ligneBrisee("d", ext)], [ptVfGeo(M, "M"), ptVfGeo(H, "H", BLEU)]), titre: "La droite d en bleu" } as CanvasFigure,
+    );
+  }
+}
+
 export const geometrieProblemesPlanBank: TutorBankItemV4[] = [
+  gabVfGeo("seconde_geo_tpl_vf_aire", "geo_longueurs_aires", 1, "Compte les carreaux des deux côtés de l'angle droit, puis base × hauteur ÷ 2.", genVfGeoAire),
+  gabVfGeo("seconde_geo_tpl_vf_cote", "geo_trigonometrie", 1, "L'hypoténuse est en face de l'angle droit ; le côté adjacent touche l'angle.", genVfGeoCote),
+  gabVfGeo("seconde_geo_tpl_vf_rapport", "geo_trigonometrie", 2, "CAH SOH TOA : cos = adjacent ÷ hypoténuse, sin = opposé ÷ hypoténuse, tan = opposé ÷ adjacent.", genVfGeoRapport),
+  gabVfGeo("seconde_geo_tpl_vf_projete", "geo_projete_orthogonal", 2, "Le projeté orthogonal H est sur d, et (MH) coupe d à angle droit.", genVfGeoProjete),
   /* ===================== GEO_PROJETE_ORTHOGONAL ===================== */
 
   {
