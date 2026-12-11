@@ -2,6 +2,7 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { gabaritsDroitesCm2 } from "./droites-outils";
+import { vfDroiteCm2 } from "./vf-droite";
 
 function exp(
   definition: string,
@@ -113,6 +114,7 @@ function droitesCanvas(data: {
 }
 
 export const droitesBank: TutorBankItemV4[] = [
+  ...vfDroiteCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-droite.ts)
   // ============================================================
   // DROITE_RECONNAITRE
   // ============================================================
