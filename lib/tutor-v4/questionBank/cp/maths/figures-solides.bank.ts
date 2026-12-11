@@ -52,6 +52,7 @@ import type {
   TutorBankItemV4,
 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { gabVfCp, vfCp } from "./vrai-faux-cp";
 
 function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -466,7 +467,48 @@ function dessinDeCarreaux(n: number): [number, number][] {
   return [...pris.values()];
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (voir ./vrai-faux-cp.ts).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». La figure ou le solide sans
+// nom ni mesure, une phrase de 3 à 5 mots. Pièges : carré et rectangle, un
+// carré penché, triangle à 4 côtés, cube et pavé, cylindre et cône.
+// Correcteurs : correcteurs/figures-solides.ts (reconnaissent eux-mêmes la forme).
+// ═══════════════════════════════════════════════════════════════════════════
+const PIEGE_FIG: Record<FigPlane, FigPlane[]> = {
+  carre: ["rectangle"], rectangle: ["carre"], triangle: ["carre", "rectangle"], disque: ["carre", "triangle"],
+};
+/** ★1 reconnaître : « c'est un carré ». Pièges : carré ↔ rectangle, le carré penché. */
+function genVfFigure() {
+  const fig = randomChoice(TOUTES_FIGS);
+  const vrai = randomInt(0, 1) === 1;
+  const dit = vrai ? fig : randomChoice(PIEGE_FIG[fig]);
+  const angle = fig === "carre" && randomInt(0, 2) === 0 ? grandAngle() : petitAngle();
+  return vfCp(`c'est ${NOM_FIG[dit]}.`, vrai, `C'est ${NOM_FIG[fig]} : ${DESCRIPTION[fig]}${angle && fig !== "disque" ? ", même penché" : ""}.`, figurePlane(fig, angle));
+}
+/** ★1 décrire : « cette figure a 4 côtés ». Pièges : 3 ↔ 4, 5. */
+function genVfCotes() {
+  const fig = randomChoice(["carre", "rectangle", "triangle"] as const);
+  const n = COTES[fig];
+  const vrai = randomInt(0, 1) === 1;
+  const dit = vrai ? n : n === 3 ? randomChoice([4, 2]) : randomChoice([3, 5]);
+  return vfCp(`cette figure a ${dit} côtés.`, vrai, `On compte les côtés en suivant le bord : ${n} côtés. C'est ${NOM_FIG[fig]}.`, figurePlane(fig, petitAngle()));
+}
+const PIEGE_SOL: Record<Sol, Sol[]> = {
+  cube: ["pave_droit"], pave_droit: ["cube"], cylindre: ["cone", "boule"], cone: ["cylindre"], boule: ["cylindre", "cube"],
+};
+/** ★1 reconnaître un solide : « c'est un cube ». Pièges : cube ↔ pavé, cylindre ↔ cône. */
+function genVfSolide() {
+  const s = randomChoice(TOUS_SOL);
+  const vrai = randomInt(0, 1) === 1;
+  const dit = vrai ? s : randomChoice(PIEGE_SOL[s]);
+  return vfCp(`c'est ${NOM_SOL[dit]}.`, vrai, `C'est ${NOM_SOL[s]}.`, solide(s));
+}
+
 export const figuresSolidesBank: TutorBankItemV4[] = [
+  gabVfCp("cp_figure_reconnaitre_tpl_vf_nom", "figures_solides", "cp_figure_reconnaitre", 1, "Regarde les côtés : combien, et pareils ?", genVfFigure),
+  gabVfCp("cp_figure_decrire_tpl_vf_cotes", "figures_solides", "cp_figure_decrire", 1, "Suis le bord avec ton doigt.", genVfCotes),
+  gabVfCp("cp_solide_reconnaitre_tpl_vf_nom", "figures_solides", "cp_solide_reconnaitre", 1, "Regarde ses faces : rondes ou plates ?", genVfSolide),
   /* =========================================================
      CP_FIGURE_RECONNAITRE — disque, carré, rectangle, triangle
      ★2 : la figure bien posée · ★3 : la description · ★4 : penchée
