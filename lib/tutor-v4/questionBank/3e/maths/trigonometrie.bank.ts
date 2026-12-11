@@ -1,6 +1,6 @@
 // lib/tutor-v4/question-banks/maths/3e/trigonometrie.bank.ts
 
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
 // Les propositions d'un gabarit sont écrites à la main, et deux d'entre elles
@@ -135,7 +135,119 @@ function triangleTrigoCanvas(params?: {
    BANK
 ========================= */
 
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e, la 5e et la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le triangle rectangle est
+// dessiné avec l'angle θ marqué ; les côtés ne portent JAMAIS les mots
+// « adjacent », « opposé », « hypoténuse » (ce serait la réponse).
+// Correcteur : correcteurs/trigonometrie.ts (corrVfTrigo, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+type NomsTr = (typeof NOMS_TRIANGLE)[number];
+type Cote = "AB" | "CA" | "BC";
+const nomCote = (n: NomsTr, c: Cote) => (c === "AB" ? n.A + n.B : c === "CA" ? n.A + n.C : n.B + n.C);
+const rolesTr = (en: "B" | "C") => ({ adj: (en === "B" ? "AB" : "CA") as Cote, opp: (en === "B" ? "CA" : "AB") as Cote, hyp: "BC" as Cote });
+const PAIRE: Record<"cos" | "sin" | "tan", ["adj" | "opp", "hyp" | "adj"]> = { cos: ["adj", "hyp"], sin: ["opp", "hyp"], tan: ["opp", "adj"] };
+const frTr = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
+const deuxDec = (x: number) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9;
+function vfTr(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas } as TutorGeneratedQuestionV4;
+}
+const RAPPEL = "cos θ = adjacent ÷ hypoténuse ; sin θ = opposé ÷ hypoténuse ; tan θ = opposé ÷ adjacent";
+/** ★1 : nommer un côté par rapport à θ. Pièges : adjacent et opposé échangés, l'hypoténuse prise pour l'adjacent. */
+function genVfTrCote(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_TRIANGLE);
+  const en = randomChoice(["B", "C"] as const);
+  const r = rolesTr(en);
+  const role = randomChoice(["adj", "opp", "hyp"] as const);
+  const vrai = Math.random() < 0.5;
+  const dit: Cote = vrai ? r[role] : randomChoice((["AB", "CA", "BC"] as Cote[]).filter((c) => c !== r[role]));
+  const mot = role === "hyp" ? "l’hypoténuse" : role === "adj" ? "le côté adjacent à θ" : "le côté opposé à θ";
+  return vfTr(
+    `Vrai ou faux : [${nomCote(n, dit)}] est ${mot}.`,
+    vrai,
+    `L’hypoténuse [${nomCote(n, "BC")}] est en face de l’angle droit. [${nomCote(n, r.adj)}] touche l’angle θ : c’est le côté adjacent. [${nomCote(n, r.opp)}] est en face de θ : c’est le côté opposé.`,
+    triangleTrigoCanvas({ angleAt: en, noms: n, sideLabels: {} }),
+  );
+}
+/** ★1 : la bonne formule, lue sur le dessin. Pièges : cos et sin échangés, rapport à l'envers. */
+function genVfTrFormule(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_TRIANGLE);
+  const en = randomChoice(["B", "C"] as const);
+  const r = rolesTr(en);
+  const f = randomChoice(["cos", "sin", "tan"] as const);
+  const [h, b] = PAIRE[f];
+  const vrai = Math.random() < 0.5;
+  let haut: Cote = r[h], bas: Cote = r[b];
+  if (!vrai) {
+    const autre = randomChoice((["cos", "sin", "tan"] as const).filter((g) => g !== f));
+    const piege = randomChoice(["inverse", "autre"]);
+    if (piege === "inverse") [haut, bas] = [r[b], r[h]];
+    else [haut, bas] = [r[PAIRE[autre][0]], r[PAIRE[autre][1]]];
+  }
+  return vfTr(
+    `Vrai ou faux : ${f} θ = ${nomCote(n, haut)} / ${nomCote(n, bas)}.`,
+    vrai,
+    `${RAPPEL}. Ici, ${f} θ = ${nomCote(n, r[h])} / ${nomCote(n, r[b])}.`,
+    triangleTrigoCanvas({ angleAt: en, noms: n, sideLabels: {} }),
+  );
+}
+/** ★2 : quel rapport pour la longueur cherchée ? Les deux côtés utilisés le disent. */
+function genVfTrChoisir(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_TRIANGLE);
+  const en = randomChoice(["B", "C"] as const);
+  const r = rolesTr(en);
+  const f = randomChoice(["cos", "sin", "tan"] as const);
+  const [connu, cherche] = shuffle([...PAIRE[f]]) as ("adj" | "opp" | "hyp")[];
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? f : randomChoice((["cos", "sin", "tan"] as const).filter((g) => g !== f));
+  const nomF = { cos: "le cosinus", sin: "le sinus", tan: "la tangente" };
+  const angle = randomInt(25, 65);
+  const lg = randomInt(4, 15);
+  const sl: Partial<Record<Cote, string>> = { [r[connu]]: `${lg} cm`, [r[cherche]]: "?" };
+  return vfTr(
+    `Vrai ou faux : on calcule ${nomCote(n, r[cherche])} avec ${nomF[dit]}.`,
+    vrai,
+    `On connaît θ, ${connu === "hyp" ? "l’hypoténuse" : connu === "adj" ? "le côté adjacent" : "le côté opposé"} et on cherche ${cherche === "hyp" ? "l’hypoténuse" : cherche === "adj" ? "le côté adjacent" : "le côté opposé"} : la formule qui relie ces deux côtés est ${nomF[f]} (${RAPPEL}).`,
+    triangleTrigoCanvas({ angleAt: en, noms: n, sideLabels: sl, angleLabel: `${angle}°` }),
+  );
+}
+/** ★2 : la valeur d'un rapport, deux longueurs écrites. Pièges : le rapport à l'envers, la mauvaise fonction. */
+function genVfTrValeur(): TutorGeneratedQuestionV4 {
+  const n = randomChoice(NOMS_TRIANGLE);
+  const en = randomChoice(["B", "C"] as const);
+  const r = rolesTr(en);
+  for (;;) {
+    const f = randomChoice(["cos", "sin", "tan"] as const);
+    const [h, b] = PAIRE[f];
+    const den = randomChoice([4, 5, 8, 10, 20]);
+    const num = randomInt(1, f === "tan" ? den * 2 : den - 1);
+    if (num === den || !deuxDec(num / den)) continue;
+    const juste = num / den;
+    const vrai = Math.random() < 0.5;
+    let g: "cos" | "sin" | "tan" = f, val = juste;
+    if (!vrai) {
+      if (Math.random() < 0.5 && deuxDec(den / num)) val = den / num;
+      else g = randomChoice((["cos", "sin", "tan"] as const).filter((x) => x !== f));
+    }
+    const sl: Partial<Record<Cote, string>> = { [r[h]]: `${num} cm`, [r[b]]: `${den} cm` };
+    return vfTr(
+      `Vrai ou faux : ${g} θ = ${frTr(val)}.`,
+      vrai,
+      `${RAPPEL}. Ici, ${f} θ = ${nomCote(n, r[h])} ÷ ${nomCote(n, r[b])} = ${num} ÷ ${den} = ${frTr(juste)}.`,
+      triangleTrigoCanvas({ angleAt: en, noms: n, sideLabels: sl }),
+    );
+  }
+}
+function gabVfTr(id: string, microId: string, difficulty: 1 | 2, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "trigo_trigonometrie", microId, difficulty, theme: "neutral", hint, tags: ["trigo_trigonometrie", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const trigonometrieBank: TutorBankItemV4[] = [
+  gabVfTr("3e_trigo_triangle_rectangle_tpl_vf_cote", "trigo_triangle_rectangle", 1, "L’hypoténuse est en face de l’angle droit ; l’adjacent touche θ.", genVfTrCote),
+  gabVfTr("3e_trigo_choisir_rapport_tpl_vf_formule", "trigo_choisir_rapport", 1, "CAH SOH TOA : cos = A ÷ H, sin = O ÷ H, tan = O ÷ A.", genVfTrFormule),
+  gabVfTr("3e_trigo_calculer_longueur_tpl_vf_rapport", "trigo_calculer_longueur", 2, "Repère le côté connu et le côté cherché par rapport à θ.", genVfTrChoisir),
+  gabVfTr("3e_trigo_calculer_angle_tpl_vf_valeur", "trigo_calculer_angle", 2, "Divise les deux longueurs dans le bon ordre.", genVfTrValeur),
   /* =========================
      TRIGO_TRIANGLE_RECTANGLE
   ========================= */
