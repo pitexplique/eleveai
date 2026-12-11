@@ -28,6 +28,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { CanvasFigure, DifficultyLevel, ObjetId, ReperageCanvasData, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import type { ReperageStep } from "@/lib/tutor-v4/types_canvas";
 import { entre, etapes, gab, melange, prenom, qcm, qcmN, un } from "./geo-outils-ce1";
@@ -978,3 +979,62 @@ const nouveaux: TutorBankItemV4[] = [
 
 const REMPLACES = new Set(nouveaux.map((i) => i.id).concat(["ce1_espace_assemblages_tpl_1", "ce1_reperage_cases_tpl_1", "ce1_reperage_coordonnees_tpl_1", "ce1_reperage_deplacement_tpl_1", "ce1_reperage_defi_tpl_1"]));
 export const reperageBank: TutorBankItemV4[] = [...anciens.filter((i) => !REMPLACES.has(i.id)), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Deux objets, des cubes, un
+// quadrillage ; la réponse n'est jamais écrite. Pièges : la gauche et la droite
+// (le haut et le bas) inversées, un cube oublié ou compté deux fois, le nœud et
+// la case, les nœuds comptés au lieu des cases, la colonne ou la ligne voisine.
+// Correcteurs : correcteurs/reperage.ts (relisent l'ordre des objets, les cubes,
+// le point, la flèche, les lettres et les nombres du quadrillage).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 deux objets : à gauche, à droite, au-dessus, en dessous. Piège : le sens inversé. */
+function vfPosition() {
+  const [a, b] = shuffle(OBJ_POS).slice(0, 2), colonne = V.pile();
+  const [cible, ref] = V.pile() ? [a, b] : [b, a];
+  const vrai = V.pile(), avant = (cible === a) === vrai;
+  const prep = colonne ? (avant ? "au-dessus de" : "en dessous de") : avant ? "à gauche de" : "à droite de";
+  return V.vf(`Vrai ou faux : ${cible.nom} est ${rel(prep, ref.nom)}.`, vrai, `Sur le dessin, ${cible.nom} est ${rel(colonne ? (cible === a ? "au-dessus de" : "en dessous de") : cible === a ? "à gauche de" : "à droite de", ref.nom)}.`, deuxObjets([a, b], colonne));
+}
+/** ★1 compter les cubes. Pièges : ± 1, les colonnes comptées au lieu des cubes. */
+function vfCubes() {
+  const n = entre(2, 4), h = Array.from({ length: n }, () => entre(1, 3)), total = h.reduce((x, y) => x + y, 0);
+  const vrai = V.pile(), d = vrai ? total : V.piege(total, [total + 1, total - 1, n]);
+  return V.vf(`Vrai ou faux : il y a ${d} cubes en tout.`, vrai, `Colonne par colonne : ${h.join(" + ")} = ${total} cubes.`, rangee(h));
+}
+/** ★1 sur un nœud ou dans une case. */
+function vfNoeud() {
+  const surNoeud = V.pile(), h = un(HEROS);
+  const x = entre(1, 4) + (surNoeud ? 0 : 0.5), y = entre(1, 3) + (surNoeud ? 0 : 0.5);
+  const dit = V.pile() ? "sur un nœud" : "dans une case";
+  return V.vf(`Vrai ou faux : ${h} est ${dit}.`, (dit === "sur un nœud") === surNoeud, surNoeud ? `${h} est là où deux traits se croisent : sur un nœud.` : `${h} est au milieu d'un petit carré : dans une case.`, { kind: "reperage", grid: { rows: 4, cols: 5 }, points: [{ x, y, label: h, color: "#ef4444" }], display: { showCoordinates: false, showAxes: false } } as CanvasFigure);
+}
+/** ★1 une flèche. Pièges : un de plus (les nœuds comptés), le sens inversé. */
+function vfFleche() {
+  const h = un(HEROS), dir = un(["haut", "bas", "gauche", "droite"] as const), c = entre(2, 4);
+  const depart = { x: dir === "gauche" ? entre(c, 6) : dir === "droite" ? entre(0, 6 - c) : entre(0, 6), y: dir === "bas" ? entre(c, 5) : dir === "haut" ? entre(0, 5 - c) : entre(0, 5) };
+  const inverse = { haut: "bas", bas: "haut", gauche: "droite", droite: "gauche" } as const;
+  const vrai = V.pile(), sens = !vrai && V.pile();
+  const dc = vrai || sens ? c : V.piege(c, [c + 1, c + 1, c - 1]), dd = sens ? inverse[dir] : dir;
+  return V.vf(`Vrai ou faux : ${h} va ${dc} cases ${FLECHE[dd]}.`, vrai, `On compte les cases le long de la flèche : ${c} cases ${FLECHE[dir]}.`, { kind: "reperage", grid: { rows: 5, cols: 6 }, path: { start: { ...depart, label: h }, steps: [{ direction: dir, count: c }], showArrows: true }, points: [], display: { showAxes: false } } as CanvasFigure);
+}
+/** ★2 la place sur le quadrillage. Pièges : la colonne ou la ligne voisine. */
+function vfPlace() {
+  const { persos, canvas } = carte(2), c = un(persos);
+  const vrai = V.pile();
+  let [x, y] = [c.x, c.y];
+  if (!vrai) {
+    if (V.pile()) x = c.x === 0 ? 1 : c.x === 5 ? 4 : c.x + V.rc([1, -1]);
+    else y = c.y === 1 ? 2 : c.y === 4 ? 3 : c.y + V.rc([1, -1]);
+  }
+  return V.vf(`Vrai ou faux : ${c.label} est en ${nomCase(x, y)}.`, vrai, `${c.label} est sur la colonne ${COLS[c.x]} et la ligne ${c.y}.`, canvas);
+}
+reperageBank.push(
+  V.gabVf(NR, "ce1_espace_positions", "ce1_espace_positions_tpl_vf_position", 1, "Regarde où est le premier objet par rapport à l'autre.", vfPosition),
+  V.gabVf(NR, RA, "ce1_espace_assemblages_tpl_vf_cubes", 1, "Compte colonne par colonne, de bas en haut.", vfCubes),
+  V.gabVf(NR, RC, "ce1_reperage_cases_noeuds_tpl_vf_noeud", 1, "Un nœud est là où deux traits se croisent.", vfNoeud),
+  V.gabVf(NR, RM, "ce1_reperage_deplacement_tpl_vf_fleche", 1, "Compte les cases le long de la flèche.", vfFleche),
+  V.gabVf(NR, RD, "ce1_reperage_coordonnees_tpl_vf_place", 2, "Descends jusqu'à la lettre, puis va à gauche jusqu'au nombre.", vfPlace),
+);
