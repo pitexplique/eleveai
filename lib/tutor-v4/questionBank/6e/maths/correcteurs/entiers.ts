@@ -306,7 +306,55 @@ function corrigerLireEcrire(q: TutorGeneratedQuestionV4): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le dessin (matériel de
+// numération, points de la droite) et la phrase, et on décide nous-mêmes.
+export function choixVraiFaux(q: TutorGeneratedQuestionV4): string[] {
+  const ch = (q.choices ?? []).map((c) => String(c).trim()).sort().join("|");
+  return ch === "faux|vrai" ? [] : [`choix : ${ch}`];
+}
+export function verdictVraiFaux(q: TutorGeneratedQuestionV4, vrai: boolean | null, p: string[]): string[] {
+  if (vrai === null) return [...p, `phrase non lue : ${q.text}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  const mots = q.text.replace(/^Vrai ou faux :\s*/, "").replace(/(\d)[  ](?=\d{3})/g, "$1").split(/\s+/).filter((x) => /[\p{L}\d]/u.test(x)).length;
+  if (!/^Vrai ou faux : /.test(q.text) || mots > 9) p.push(`phrase trop longue (${mots} mots) : ${q.text}`);
+  return p;
+}
+function corrVfEntier(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv) return ["il faut un dessin"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  const n = nombresDuTexte(t);
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if (cv.kind === "base_dix") {
+    if (cv.consigne || cv.variante === "cadres") p.push("le dessin écrit quelque chose");
+    const k = { milliers: cv.milliers ?? 0, centaines: cv.centaines ?? 0, dizaines: cv.dizaines ?? 0, unités: cv.unites ?? 0 };
+    if (Object.values(k).some((x) => x > 9)) p.push("un groupe dépasse 9 : le chiffre ne se lit plus");
+    const total = 1000 * k.milliers + 100 * k.centaines + 10 * k.dizaines + k.unités;
+    if ((m = t.match(/chiffre des (centaines|dizaines|unités) est (\d+)/))) vrai = Number(m[2]) === k[m[1] as keyof typeof k];
+    else if (/montre|représente/.test(t) && n.length === 1) vrai = n[0] === total;
+  } else if (cv.kind === "number_line") {
+    const pts = cv.points ?? [];
+    if ((m = t.match(/A est entre/))) {
+      const A = pts.find((x: any) => x.label === "A");
+      if (!A || n.length !== 2) return [...p, "pas de point A ou pas deux bornes"];
+      if (n[1] - n[0] !== cv.step) p.push(`${n[0]} et ${n[1]} ne sont pas deux graduations voisines`);
+      if (Number.isInteger((A.value - cv.min) / cv.step)) p.push("A est sur une graduation");
+      vrai = n[0] < A.value && A.value < n[1];
+    } else if (n.length === 2) {
+      for (const x of n) if (!pts.some((pt: any) => pt.value === x && nombresDuTexte(String(pt.label))[0] === x)) p.push(`${x} n'est pas placé sur la droite`);
+      if (/>|plus grand/.test(t)) vrai = n[0] > n[1];
+    }
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  entier_lire_ecrire_tpl_vf_dessin: corrVfEntier,
+  entier_rang_tpl_vf_dessin: corrVfEntier,
+  entier_comparer_tpl_vf_dessin: corrVfEntier,
+  entier_encadrer_tpl_vf_dessin: corrVfEntier,
   entier_lire_ecrire_tpl_1: corrigerLireEcrire,
   entier_lire_ecrire_qcm_tpl_1: corrigerLireEcrire,
   entier_defi_tpl_1: corrigerDevinette,

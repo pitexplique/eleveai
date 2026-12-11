@@ -1,4 +1,4 @@
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
 // Les propositions d'un gabarit sont écrites à la main, et deux d'entre elles
@@ -854,7 +854,108 @@ function numberToFrenchWords(n: number): string {
   return `${thousandPart} ${numberBelow1000ToFrench(rest)}`;
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie, fractions,
+// décimaux et durées 6e). Frédéric : « trop de phrases ; il manque des
+// questions courtes, style vrai ou faux, avec dessin » ; « il y a des élèves
+// faibles ». Une phrase courte, la réponse se LIT sur le dessin (matériel de
+// numération, droite graduée), qui n'écrit jamais le nombre cherché.
+// Correcteurs : correcteurs/entiers.ts (corrVfEntier).
+// =====================================================================
+function vfEnt(text: string, vrai: boolean, explication: string, canvas: unknown): TutorGeneratedQuestionV4 {
+  return {
+    text,
+    format: "qcm",
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact",
+    explanation: expl(explication),
+    canvas: canvas as any,
+  };
+}
+/** Le matériel : c plaques, d barres, u cubes, avec « centaines, dizaines, unités » écrits (jamais le nombre). */
+function vfMateriel(): { c: number; d: number; u: number; n: number; canvas: unknown } {
+  const c = randomInt(1, 9), d = randomInt(0, 9), u = randomInt(d === 0 ? 1 : 0, 9);
+  return { c, d, u, n: 100 * c + 10 * d + u, canvas: { kind: "base_dix", centaines: c, dizaines: d, unites: u, etiquettes: true } };
+}
+/** ★1 : le dessin montre-t-il 347 ? Pièges : chiffres à l'envers, dizaines et unités échangées, le nombre d'objets. */
+function genVfEntLire(): TutorGeneratedQuestionV4 {
+  const { c, d, u, n, canvas } = vfMateriel();
+  const vrai = Math.random() < 0.5;
+  const faux = [100 * u + 10 * d + c, 100 * c + 10 * u + d, 100 * d + 10 * c + u, c + d + u].filter((x) => x !== n && x > 0);
+  const dit = vrai || !faux.length ? n : pick(faux);
+  return vfEnt(
+    pick([`Vrai ou faux : le dessin montre ${fmt(dit)}.`, `Vrai ou faux : ce dessin représente ${fmt(dit)}.`]),
+    dit === n,
+    `Une plaque vaut 100, une barre vaut 10, un cube vaut 1. ${c} plaque${c > 1 ? "s" : ""}, ${d} barre${d > 1 ? "s" : ""}, ${u} cube${u > 1 ? "s" : ""} : ${100 * c} + ${10 * d} + ${u} = ${fmt(n)}.`,
+    canvas,
+  );
+}
+/** ★1 : « le chiffre des dizaines est 4 » sur le matériel. Piège : le nombre d'un autre groupe. */
+function genVfEntRang(): TutorGeneratedQuestionV4 {
+  const { c, d, u, n, canvas } = vfMateriel();
+  const rangs: [string, number][] = [["centaines", c], ["dizaines", d], ["unités", u]];
+  const [nom, juste] = pick(rangs);
+  const vrai = Math.random() < 0.5;
+  const faux = [...new Set([...rangs.map(([, k]) => k), juste + 1, juste - 1])].filter((k) => k !== juste && k >= 0 && k <= 9);
+  const dit = vrai ? juste : pick(faux);
+  return vfEnt(
+    `Vrai ou faux : le chiffre des ${nom} est ${dit}.`,
+    dit === juste,
+    `Le dessin montre ${c} centaine${c > 1 ? "s" : ""} (plaques), ${d} dizaine${d > 1 ? "s" : ""} (barres) et ${u} unité${u > 1 ? "s" : ""} (cubes) : c'est ${fmt(n)}. Le chiffre des ${nom} est ${juste}.`,
+    canvas,
+  );
+}
+/** Une droite de 0 à 10 graduations de u en u, seuls 0 et la fin écrits. */
+function vfDroiteEnt(min: number, max: number, pas: number, ecrites: number[], points: { value: number; label: string }[]) {
+  return {
+    kind: "number_line", min, max, step: pas, valeursEcrites: ecrites, points,
+    display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+    size: { width: 340, height: 120 },
+  };
+}
+/** ★1 : deux nombres placés sur la droite : le plus grand est le plus à droite. */
+function genVfEntComparer(): TutorGeneratedQuestionV4 {
+  const u = pick([10, 100, 1000]);
+  let a = randomInt(10, 90), b = randomInt(10, 90);
+  while (Math.abs(a - b) < 20) b = randomInt(10, 90); // étiquettes lisibles
+  const [x, y] = [(a * u) / 10, (b * u) / 10];
+  const vrai = Math.random() < 0.5;
+  const [g, d] = vrai === x > y ? [x, y] : [y, x];
+  return vfEnt(
+    pick([`Vrai ou faux : ${fmt(g)} > ${fmt(d)}.`, `Vrai ou faux : ${fmt(g)} est plus grand que ${fmt(d)}.`]),
+    g > d,
+    `Sur la droite graduée, le plus grand nombre est le plus à droite : ${fmt(Math.max(x, y))} > ${fmt(Math.min(x, y))}.`,
+    vfDroiteEnt(0, 10 * u, u, [0, 10 * u], [{ value: x, label: fmt(x) }, { value: y, label: fmt(y) }]),
+  );
+}
+/** ★2 : A est entre deux graduations : « A est entre 300 et 400 ». Piège : l'intervalle voisin. */
+function genVfEntEncadrer(): TutorGeneratedQuestionV4 {
+  const u = pick([10, 100, 1000]);
+  const debut = randomInt(0, 15) * u;
+  const k = randomInt(0, 4); // A dans le k-ième intervalle
+  const A = debut + k * u + u / 2;
+  const vrai = Math.random() < 0.5;
+  const voisins = [k - 1, k + 1].filter((j) => j >= 0 && j <= 4);
+  const j = vrai ? k : pick(voisins);
+  const [bas, haut] = [debut + j * u, debut + (j + 1) * u];
+  const ecrites = Array.from({ length: 6 }, (_, i) => debut + i * u);
+  return vfEnt(
+    pick([`Vrai ou faux : A est entre ${fmt(bas)} et ${fmt(haut)}.`, `Vrai ou faux : le point A est entre ${fmt(bas)} et ${fmt(haut)}.`]),
+    j === k,
+    `A est juste après la graduation ${fmt(debut + k * u)} et avant ${fmt(debut + (k + 1) * u)} : ${fmt(debut + k * u)} < A < ${fmt(debut + (k + 1) * u)}.`,
+    vfDroiteEnt(debut, debut + 5 * u, u, ecrites, [{ value: A, label: "A" }]),
+  );
+}
+function gabVfEnt(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "entier_nombre", microId, difficulty, theme: "neutral", hint, tags: ["entier_nombre", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const entiersBank: TutorBankItemV4[] = [
+  gabVfEnt("entier_lire_ecrire_tpl_vf_dessin", "entier_lire_ecrire", 1, "Une plaque = 100, une barre = 10, un cube = 1.", genVfEntLire),
+  gabVfEnt("entier_rang_tpl_vf_dessin", "entier_rang", 1, "Compte les plaques, les barres, puis les cubes.", genVfEntRang),
+  gabVfEnt("entier_comparer_tpl_vf_dessin", "entier_comparer", 1, "Sur la droite, le plus grand est le plus à droite.", genVfEntComparer),
+  gabVfEnt("entier_encadrer_tpl_vf_dessin", "entier_encadrer", 2, "Regarde les deux graduations de part et d’autre de A.", genVfEntEncadrer),
   // =========================
   // ENTIER_LIRE_ECRIRE
   // =========================
