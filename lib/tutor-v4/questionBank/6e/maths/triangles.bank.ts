@@ -3718,7 +3718,146 @@ const GABARITS_07_11: TutorBankItemV4[] = [
   gabarit("triangle_defi_tpl_deduire", F, "triangle_defi", 2, "Cherche le troisième angle : les trois font 180°.", ["defi", "angle_mesure"], genDefiDeduire),
 ];
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme symétrie, fractions,
+// décimaux, durées, vision dans l'espace 6e). Frédéric : « trop de phrases ; il
+// manque des questions courtes, style vrai ou faux, avec dessin » ; « il y a des
+// élèves faibles ». Une phrase de 6 à 9 mots, la réponse se LIT sur le dessin
+// (codages, petit carré, mesures données), qui ne l'écrit jamais. Pièges : une
+// lettre étrangère dans le nom, l'équilatéral pris pour quelconque, l'angle
+// manquant sans enlever les deux angles (180 − a), le cas plat (a + b = c).
+// Correcteurs : correcteurs/triangles.ts (corrVfTri…, relisent le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfT(text: string, vrai: boolean, explication: string, canvas: TriangleCanvasData | DroitesCanvasData): Q {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: expl(explication), canvas };
+}
+/** ★1 : le nom du triangle, ou un nom avec une lettre étrangère. */
+function genVfTriNom(): Q {
+  const noms = sommetsTriangle();
+  const vrai = Math.random() < 0.5;
+  const lu = shuffle([...noms]);
+  if (!vrai) lu[randomInt(0, 2)] = autreLettre(noms);
+  const nom = lu.join("");
+  return vfT(
+    pick([`Vrai ou faux : ce triangle s’appelle ${nom}.`, `Vrai ou faux : c’est le triangle ${nom}.`]),
+    vrai,
+    `Les trois sommets sont ${noms.join(", ")} : le triangle s’appelle ${noms.join("")}, dans n’importe quel ordre.${vrai ? "" : ` ${nom} a une lettre qui n’est pas un sommet.`}`,
+    dessinQuelconque(shuffle([...noms]) as [string, string, string]),
+  );
+}
+/** ★2 : le côté opposé à un sommet. */
+function genVfTriOppose(): Q {
+  const noms = sommetsTriangle();
+  const Z = pick(noms);
+  const vrai = Math.random() < 0.5;
+  const [X, Y] = vrai ? noms.filter((l) => l !== Z) : [Z, pick(noms.filter((l) => l !== Z))];
+  const juste = seg(...(noms.filter((l) => l !== Z) as [string, string]));
+  return vfT(
+    `Vrai ou faux : ${seg(X, Y)} est le côté opposé à ${Z}.`,
+    vrai,
+    `Le côté opposé à ${Z} ne touche pas ${Z} : c’est ${juste}.`,
+    dessinQuelconque(shuffle([...noms]) as [string, string, string]),
+  );
+}
+type NatCodee = "équilatéral" | "isocèle" | "quelconque";
+/** Un triangle codé (sans longueur écrite) de la nature voulue. */
+function triangleCode(n: NatCodee, noms: [string, string, string]): TriangleCanvasData {
+  if (n === "équilatéral") return figure(pointsParCotes(1, 1, 1), noms, { marks: { equalSides: [["AB", "BC"], ["BC", "CA"]] } });
+  if (n === "isocèle") {
+    const base = pick([3, 4, 5, 7, 8]);
+    const cote = 6;
+    const k = randomInt(0, 2);
+    // k = 0 : CA = BC (sommet C) ; 1 : AB = CA (sommet A) ; 2 : AB = BC (sommet B).
+    const [c, a, b] = k === 0 ? [base, cote, cote] : k === 1 ? [cote, base, cote] : [cote, cote, base];
+    const paire: ["AB" | "BC" | "CA", "AB" | "BC" | "CA"] = k === 0 ? ["BC", "CA"] : k === 1 ? ["AB", "CA"] : ["AB", "BC"];
+    return figure(pointsParCotes(c, a, b), noms, { marks: { equalSides: [paire] } });
+  }
+  const [c, a, b] = longueurs({ nom: "", u: "cm", min: 3, max: 9 }, "quelconque");
+  return figure(pointsParCotes(c, a, b), noms);
+}
+/** ★1 : la nature par les côtés, lue sur les codages. */
+function genVfTriCodage(): Q {
+  const n = pick(["équilatéral", "isocèle", "quelconque"] as const);
+  const vrai = Math.random() < 0.5;
+  // Un équilatéral EST isocèle : on ne le dit jamais « faux ».
+  const autres = (n === "équilatéral" ? ["quelconque"] : n === "isocèle" ? ["équilatéral", "quelconque"] : ["isocèle", "équilatéral"]) as NatCodee[];
+  const dit = vrai ? n : pick(autres);
+  const regle = "Mêmes petits traits = mêmes longueurs. Équilatéral : 3 côtés égaux. Isocèle : 2. Quelconque : aucun.";
+  return vfT(
+    pick([`Vrai ou faux : ce triangle est ${dit}.`, `Vrai ou faux : le triangle dessiné est ${dit}.`]),
+    vrai,
+    `${n === "équilatéral" ? "Les trois côtés sont codés égaux" : n === "isocèle" ? "Deux côtés sont codés égaux" : "Aucun côté n’est codé égal à un autre"} : il est ${n}. ${regle}`,
+    triangleCode(n, sommetsTriangle()),
+  );
+}
+type NatAngleVf = "rectangle" | "obtus" | "aigu";
+/** Les angles (en A et en B) d'un triangle de la nature voulue, nets à l'œil. */
+function anglesVf(n: NatAngleVf): [number, number] {
+  if (n === "rectangle") return pick([[90, 5 * randomInt(6, 12)], [5 * randomInt(6, 12), 90]] as [number, number][]);
+  if (n === "obtus") return Math.random() < 0.5 ? [5 * randomInt(23, 27), 5 * randomInt(4, 7)] : [5 * randomInt(4, 7), 5 * randomInt(23, 27)];
+  for (;;) {
+    const a = 5 * randomInt(10, 14), b = 5 * randomInt(10, 14);
+    if (180 - a - b >= 50 && 180 - a - b <= 70) return [a, b];
+  }
+}
+/** ★1 : rectangle (petit carré) ou angle obtus, lus sur la figure. */
+function genVfTriAngle(): Q {
+  const dit = pick(["rectangle", "obtus"] as const);
+  const vrai = Math.random() < 0.5;
+  const n: NatAngleVf = vrai ? dit : pick((["rectangle", "obtus", "aigu"] as NatAngleVf[]).filter((x) => x !== dit));
+  const [a, b] = anglesVf(n);
+  return vfT(
+    dit === "rectangle" ? pick(["Vrai ou faux : ce triangle est rectangle.", "Vrai ou faux : ce triangle a un angle droit."]) : "Vrai ou faux : ce triangle a un angle obtus.",
+    vrai,
+    n === "rectangle" ? "Le petit carré marque un angle droit : le triangle est rectangle, ses deux autres angles sont aigus." : n === "obtus" ? "Un angle est plus ouvert que le coin de l’équerre : il est obtus. Pas de petit carré : pas d’angle droit." : "Les trois angles sont plus fermés que le coin de l’équerre : ni droit, ni obtus.",
+    figureAngles(a, b, sommetsTriangle(), {}),
+  );
+}
+/** ★1 (deux angles quelconques) ou ★2 (triangle rectangle : le 90° compte) : l'angle « ? ». */
+function genVfTriManquant(rectangle: boolean): Q {
+  const noms = sommetsTriangle();
+  let a: number, b: number;
+  if (rectangle) [a, b] = [90, 5 * randomInt(5, 13)];
+  else for (;;) { a = 5 * randomInt(6, 16); b = 5 * randomInt(6, 16); if (180 - a - b >= 30) break; }
+  const r = 180 - a - b;
+  const vrai = Math.random() < 0.5;
+  const pieges = [180 - a, 180 - b, r + 10, r - 10, rectangle ? 90 - r : a + b].filter((x) => x > 0 && x < 180 && x !== r);
+  const dit = vrai ? r : pick(pieges);
+  const [A, B] = shuffle([a, b]);
+  return vfT(
+    pick([`Vrai ou faux : l’angle marqué « ? » mesure ${dit}°.`, `Vrai ou faux : le « ? » vaut ${dit}°.`]),
+    vrai,
+    `Les trois angles font 180° : 180 − ${a} − ${b} = ${r}°.`,
+    figureAngles(A, B, noms, { ...(A === 90 ? {} : { A: `${A}°` }), ...(B === 90 ? {} : { B: `${B}°` }), C: "?" }),
+  );
+}
+/** ★1 : trois baguettes, leurs longueurs écrites. */
+function genVfTriBaguettes(): Q {
+  const vrai = Math.random() < 0.5;
+  let ls: number[];
+  for (;;) {
+    const p = randomInt(2, 7), q = randomInt(2, 7);
+    const g = vrai ? randomInt(Math.max(p, q) + 1, p + q - 1) : pick([p + q, p + q + randomInt(1, 3)]);
+    if (g > Math.max(p, q) && g <= 12) { ls = shuffle([p, q, g]); break; }
+  }
+  const [p, q, g] = [...ls].sort((u, v) => u - v);
+  return vfT(
+    pick(["Vrai ou faux : ces baguettes forment un triangle.", "Vrai ou faux : on peut faire un triangle."]),
+    vrai,
+    `Les deux petites : ${p} + ${q} = ${p + q} cm. ${p + q > g ? `C’est plus que ${g} cm : le triangle se ferme.` : p + q === g ? `C’est juste ${g} cm : les baguettes restent à plat.` : `C’est moins que ${g} cm : elles ne se rejoignent pas.`}`,
+    baguettes(ls, "cm"),
+  );
+}
+
 export const trianglesBank: TutorBankItemV4[] = [
+  gabarit("triangle_nommer_tpl_vf_nom", F, "triangle_nommer", 1, "Les trois lettres du nom sont les trois sommets.", ["vrai_faux", "canvas"], genVfTriNom),
+  gabarit("triangle_sommet_cote_tpl_vf_oppose", F, "triangle_sommet_cote", 2, "Le côté opposé ne touche pas le sommet.", ["vrai_faux", "canvas"], genVfTriOppose),
+  gabarit("triangle_type_cote_tpl_vf_codage", F, "triangle_type_cote", 1, "Compte les côtés codés égaux : 3, 2 ou aucun.", ["vrai_faux", "canvas"], genVfTriCodage),
+  gabarit("triangle_type_angle_tpl_vf_figure", F, "triangle_type_angle", 1, "Petit carré : angle droit. Plus ouvert que l’équerre : obtus.", ["vrai_faux", "canvas"], genVfTriAngle),
+  gabarit("triangle_angle_manquant_tpl_vf_figure", P_, "triangle_angle_manquant", 1, "Les trois angles font 180°.", ["vrai_faux", "canvas"], () => genVfTriManquant(false)),
+  gabarit("triangle_angle_manquant_tpl_vf_rectangle", P_, "triangle_angle_manquant", 2, "Le petit carré compte : 90°.", ["vrai_faux", "canvas"], () => genVfTriManquant(true)),
+  gabarit("triangle_possible_ou_non_tpl_vf_baguettes", P_, "triangle_possible_ou_non", 1, "Les 2 petites doivent faire plus que la grande.", ["vrai_faux", "canvas"], genVfTriBaguettes),
   // =========================
   // TRIANGLE_NOMMER
   // =========================

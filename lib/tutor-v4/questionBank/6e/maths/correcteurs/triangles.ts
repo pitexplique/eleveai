@@ -1756,7 +1756,114 @@ function corrigerTypeAngleMetier(q: Q): string[] {
   return p;
 }
 
+// ─── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────────────────
+// On relit le triangle dessiné (sommets, codages, petit carré, angles écrits,
+// baguettes) et on juge la phrase nous-mêmes.
+function vfTriBase(q: Q): string[] {
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (!q.text.startsWith("Vrai ou faux : ")) p.push("le texte ne commence pas par « Vrai ou faux : »");
+  if (!q.canvas) p.push("il faut un dessin");
+  return p;
+}
+const vfTri = (q: Q, vrai: boolean, pourquoi: string) => (q.expected[0] === (vrai ? "vrai" : "faux") ? [] : [`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${pourquoi})`]);
+function corrVfTriNom(q: Q): string[] {
+  const p = vfTriBase(q);
+  const f = fig(q);
+  if (!f) return [...p, "il faut un triangle"];
+  const nom = q.text.match(/\b([A-Z]{3})\b/)?.[1];
+  if (!nom) return [...p, `nom non lu : ${q.text}`];
+  if (!sansRepetition(nom)) p.push(`lettre répétée : ${nom}`);
+  return [...p, ...vfTri(q, memeEnsemble(nom.split(""), nomsFig(f)), `sommets ${nomsFig(f).join("")}`)];
+}
+function corrVfTriOppose(q: Q): string[] {
+  const p = vfTriBase(q);
+  const f = fig(q);
+  const m = q.text.match(/\[([A-Z])([A-Z])\] est le côté opposé à ([A-Z])\./);
+  if (!f || !m) return [...p, `phrase ou triangle non lus : ${q.text}`];
+  const n = nomsFig(f);
+  if (![m[1], m[2], m[3]].every((l) => n.includes(l)) || m[1] === m[2]) p.push(`lettres hors du triangle : ${m[0]}`);
+  return [...p, ...vfTri(q, m[1] !== m[3] && m[2] !== m[3], m[0])];
+}
+function corrVfTriCodage(q: Q): string[] {
+  const p = vfTriBase(q);
+  const f = fig(q);
+  if (!f) return [...p, "il faut un triangle"];
+  if (f.sideLabels && Object.keys(f.sideLabels).length) p.push("le dessin écrit des longueurs");
+  const nat = natureDeLaFigure(f, p);
+  // Le dessin doit montrer ce que disent les codages : côtés non codés franchement différents.
+  const g = cotesFig(f);
+  const codes = new Set((f.marks?.equalSides ?? []).flat());
+  const libres = (["AB", "BC", "CA"] as const).filter((k) => !codes.has(k));
+  const ks = (["AB", "BC", "CA"] as const);
+  for (const u of ks) for (const v of ks) if (u < v && !(codes.has(u) && codes.has(v)) && (libres.includes(u) || libres.includes(v)) && Math.abs(g[u] - g[v]) < 0.1 * Math.max(g[u], g[v])) p.push(`${u} et ${v} semblent égaux sans codage`);
+  const dit = q.text.match(/est (équilatéral|isocèle|quelconque)\./)?.[1];
+  if (!dit) return [...p, `nature non lue : ${q.text}`];
+  if (nat === "équilatéral" && dit === "isocèle") p.push("un équilatéral est aussi isocèle : question piège");
+  return [...p, ...vfTri(q, dit === nat, nat)];
+}
+function corrVfTriAngle(q: Q): string[] {
+  const p = vfTriBase(q);
+  const f = fig(q);
+  if (!f) return [...p, "il faut un triangle"];
+  const as = anglesFig(f);
+  const vals = [as.A, as.B, as.C];
+  const droitEn = (["A", "B", "C"] as const).find((k) => Math.abs(as[k] - 90) < 0.6);
+  if (droitEn && f.marks?.rightAngleAt !== droitEn) p.push(`angle droit en ${droitEn} sans petit carré`);
+  if (!droitEn && f.marks?.rightAngleAt) p.push("petit carré sur un angle qui n’est pas droit");
+  const max = Math.max(...vals);
+  if (!droitEn && Math.abs(max - 90) < 18) p.push(`plus grand angle trop proche de 90° pour l’œil (${max.toFixed(0)}°)`);
+  if (Object.values(f.angleLabels ?? {}).some(Boolean)) p.push("le dessin écrit des mesures");
+  if (/est rectangle\.|a un angle droit\./.test(q.text)) return [...p, ...vfTri(q, !!droitEn, `${vals.map((v) => v.toFixed(0)).join(", ")}`)];
+  if (/a un angle obtus\./.test(q.text)) return [...p, ...vfTri(q, max > 90.5, `${max.toFixed(0)}°`)];
+  return [...p, `phrase non lue : ${q.text}`];
+}
+function corrVfTriManquant(q: Q): string[] {
+  const p = vfTriBase(q);
+  const f = fig(q);
+  if (!f) return [...p, "il faut un triangle"];
+  const as = anglesFig(f);
+  const lab = f.angleLabels ?? {};
+  const inc = (["A", "B", "C"] as const).filter((k) => lab[k] === "?");
+  if (inc.length !== 1) return [...p, "il faut un seul angle « ? »"];
+  let donne = 0;
+  for (const k of ["A", "B", "C"] as const) {
+    if (k === inc[0]) continue;
+    const l = lab[k];
+    if (l) {
+      const v = anglesLus(String(l))[0];
+      if (Math.abs(v - as[k]) > 0.6) p.push(`angle ${k} écrit ${v}°, dessiné ${as[k].toFixed(1)}°`);
+      donne += v;
+    } else if (f.marks?.rightAngleAt === k && Math.abs(as[k] - 90) < 0.6) donne += 90;
+    else return [...p, `angle ${k} ni écrit ni codé`];
+  }
+  const r = 180 - donne;
+  if (Math.abs(r - as[inc[0]]) > 0.6) p.push(`l’angle « ? » est dessiné à ${as[inc[0]].toFixed(1)}°, il vaut ${r}°`);
+  const d = anglesLus(q.text);
+  if (d.length !== 1) return [...p, `mesure non lue : ${q.text}`];
+  return [...p, ...vfTri(q, d[0] === r, `${r}°`)];
+}
+function corrVfTriBaguettes(q: Q): string[] {
+  const p = vfTriBase(q);
+  const c = q.canvas as any;
+  if (c?.kind !== "droites" || c.lines.length !== 3) return [...p, "il faut trois baguettes"];
+  const ls = c.lines.map((l: any) => longueursLues(String(l.label))[0]?.v);
+  if (ls.some((x: any) => x === undefined)) return [...p, "longueur de baguette non lue"];
+  const k = (l: any) => Math.hypot(l.to.x - l.from.x, l.to.y - l.from.y);
+  c.lines.forEach((l: any, i: number) => { if (Math.abs(k(l) / ls[i] - k(c.lines[0]) / ls[0]) > 0.5) p.push("baguettes pas à l’échelle"); });
+  if (!/forment un triangle\.|faire un triangle\./.test(q.text)) return [...p, `phrase non lue : ${q.text}`];
+  return [...p, ...vfTri(q, existe(ls), ls.join(", "))];
+}
+
 export const CORRECTEURS: CorrecteursMaths = {
+  triangle_nommer_tpl_vf_nom: corrVfTriNom,
+  triangle_sommet_cote_tpl_vf_oppose: corrVfTriOppose,
+  triangle_type_cote_tpl_vf_codage: corrVfTriCodage,
+  triangle_type_angle_tpl_vf_figure: corrVfTriAngle,
+  triangle_angle_manquant_tpl_vf_figure: corrVfTriManquant,
+  triangle_angle_manquant_tpl_vf_rectangle: corrVfTriManquant,
+  triangle_possible_ou_non_tpl_vf_baguettes: corrVfTriBaguettes,
   triangle_possible_ou_non_tpl_simple: corrigerPossible,
   triangle_possible_ou_non_tpl_1: corrigerPossible,
   triangle_possible_ou_non_tpl_2: corrigerTroisiemeCote,
