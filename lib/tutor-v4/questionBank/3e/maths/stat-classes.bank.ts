@@ -773,4 +773,70 @@ const effectifsCumules: TutorBankItemV4[] = [
   }),
 ];
 
-export const statClassesBank: TutorBankItemV4[] = [...regrouper, ...modaleCentre, ...moyenneClasses, ...effectifsCumules];
+/* =========================================================================
+   ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+   ou faux, avec dessin » ; « il y a des élèves faibles ». Un histogramme sans
+   effectif écrit sur les barres : la réponse se LIT sur l'axe et les bornes.
+   Correcteurs : correcteurs/stat-classes.ts (VF_CLASSES).
+========================================================================= */
+function vfCl(text: string, vrai: boolean, explanation: string, canvas: StatGraphCanvasData) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation,
+    canvas,
+  };
+}
+const vfClDit = <T,>(vrai: boolean, juste: T, pieges: T[]) => (vrai ? juste : un(pieges));
+const gabVfCl = (id: string, micro: Micro, difficulty: DifficultyLevel, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ kind: "template", id, niveau: "3e", matiere: "maths", notionId: "stat_classes", microId: micro, difficulty, theme: "neutral", hint, tags: ["statistiques", "classes", "vrai_faux", "canvas", "template"], generate }) as TutorBankItemV4;
+const vfClDonnees = () => {
+  const nb = entre(4, 5);
+  const B = bornes(nb);
+  const E = effectifs(nb);
+  return { nb, B, E, h: histogramme(B, E, 1) };
+};
+
+const vfClasses: TutorBankItemV4[] = [
+  /** ★1 : la classe modale = la barre la plus haute. Pièges : la plus basse, la voisine. */
+  gabVfCl("stat_classe_modale_centre_tpl_vf_modale", "stat_classe_modale_centre", 1, "La classe modale : la barre la plus haute.", () => {
+    const { B, E, h } = vfClDonnees();
+    const i = E.indexOf(Math.max(...E));
+    const vrai = Math.random() < 0.5;
+    const j = vfClDit(vrai, i, [E.indexOf(Math.min(...E)), i === 0 ? 1 : i - 1]);
+    return vfCl(`Vrai ou faux : la classe modale va de ${fr(B[j])} à ${fr(B[j + 1])}.`, vrai, expl(DEF_M, "on cherche la barre la plus haute.", `elle monte à ${E[i]}.`, `la classe modale est ${CL(B, i)}.`), h);
+  }),
+  /** ★1 : l'effectif d'une classe lu sur l'axe. Pièges : la barre voisine, une graduation de trop. */
+  gabVfCl("stat_classes_regrouper_tpl_vf_effectif", "stat_classes_regrouper", 1, "Monte en haut de la barre, puis lis l'axe gradué.", () => {
+    const { B, E, h } = vfClDonnees();
+    const i = entre(0, E.length - 1);
+    const vrai = Math.random() < 0.5;
+    const voisin = E[i === E.length - 1 ? i - 1 : i + 1];
+    const dit = vfClDit(vrai, E[i], [voisin, E[i] + 1].filter((x) => x !== E[i]));
+    return vfCl(`Vrai ou faux : la classe de ${fr(B[i])} à ${fr(B[i + 1])} contient ${dit} valeurs.`, vrai, expl(DEF_C, "on lit la hauteur de la barre de cette classe sur l'axe.", `la barre monte à ${E[i]}.`, `${E[i]} valeurs sont ${CL(B, i)}.`), h);
+  }),
+  /** ★2 : le centre de la classe modale. Pièges : une de ses bornes. */
+  gabVfCl("stat_classe_modale_centre_tpl_vf_centre", "stat_classe_modale_centre", 2, "Trouve la barre la plus haute, puis le milieu de ses deux bornes.", () => {
+    const { B, E, h } = vfClDonnees();
+    const i = E.indexOf(Math.max(...E));
+    const c = centre(B, i);
+    const vrai = Math.random() < 0.5;
+    const dit = vfClDit(vrai, c, [B[i], B[i + 1]]);
+    return vfCl(`Vrai ou faux : le centre de la classe modale vaut ${fr(dit)}.`, vrai, expl(DEF_M, "la classe modale est celle de la barre la plus haute ; son centre est le milieu de ses bornes.", `(${fr(B[i])} + ${fr(B[i + 1])}) ÷ 2 = ${fr(c)}.`, `le centre vaut ${fr(c)}.`), h);
+  }),
+  /** ★2 : combien de valeurs sous une borne (cumul). Pièges : une seule barre, une barre de trop. */
+  gabVfCl("stat_effectifs_cumules_tpl_vf_sous_borne", "stat_effectifs_cumules", 2, "Additionne les barres qui sont à gauche de cette borne.", () => {
+    const { B, E, h } = vfClDonnees();
+    const k = entre(2, E.length - 1); // borne B[k] : les classes 0..k−1 sont dessous
+    const juste = somme(E.slice(0, k));
+    const vrai = Math.random() < 0.5;
+    const dit = vfClDit(vrai, juste, [E[k - 1], somme(E.slice(0, k + 1))].filter((x) => x !== juste));
+    return vfCl(`Vrai ou faux : ${dit} valeurs sont inférieures à ${fr(B[k])}.`, vrai, expl(DEF_K, `on additionne les barres à gauche de ${fr(B[k])}.`, `${E.slice(0, k).join(" + ")} = ${juste}.`, `${juste} valeurs sont inférieures à ${fr(B[k])}.`), h);
+  }),
+];
+
+export const statClassesBank: TutorBankItemV4[] = [...vfClasses, ...regrouper, ...modaleCentre, ...moyenneClasses, ...effectifsCumules];

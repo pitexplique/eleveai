@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "@/lib/tutor-v4/questionBank/4e/maths/correcteurs/types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { avecRegleMotsCles, qcmUnique } from "@/lib/tutor-v4/questionBank/6e/maths/correcteurs/pourcentages";
+import { formeVraiFaux, verdict, nb as nbVf, NB as NB_VF, egal as egalVf } from "./vf-commun";
 
 // LES CORRECTEURS DE stat-classes.bank.ts (05/11/2026). Bornes, effectifs et cumuls se
 // relisent DANS LA FIGURE (tableau, histogramme, polygone), la classe ou le seuil DANS
@@ -424,7 +425,45 @@ function entreDeuxBornes(q: Q) {
   return [...p, ...rep(q, K[j - 1] - K[i - 1])];
 }
 
-export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit l'histogramme (bornes,
+// hauteurs), puis la phrase, et on refait le calcul. Ajoutés à CORRECTEURS plus bas.
+function corrVfClasses(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  const p = formeVraiFaux(q);
+  if (!cv) return p;
+  if (cv.kind !== "stat_graph" || cv.graphType !== "histogramme") return [...p, "histogramme attendu"];
+  if (cv.display?.showValues) p.push("les effectifs sont écrits sur les barres");
+  const B: number[] = cv.bornes, E: number[] = cv.data.map((d: any) => d.value);
+  if (B.length !== E.length + 1) return [...p, "bornes et barres ne vont pas ensemble"];
+  const tot = (k: number) => E.slice(0, k).reduce((s, e) => s + e, 0);
+  const iMax = E.indexOf(Math.max(...E));
+  if (E.filter((e) => e === E[iMax]).length > 1) p.push("deux classes modales");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(new RegExp(String.raw`la classe modale va de (${NB_VF}) à (${NB_VF})\.$`)))) {
+    vrai = egalVf(nbVf(m[1]), B[iMax]) && egalVf(nbVf(m[2]), B[iMax + 1]);
+  } else if ((m = t.match(new RegExp(String.raw`la classe de (${NB_VF}) à (${NB_VF}) contient (${NB_VF}) valeurs\.$`)))) {
+    const i = B.findIndex((b) => egalVf(b, nbVf(m![1])));
+    if (i < 0 || i >= E.length || !egalVf(B[i + 1], nbVf(m[2]))) return [...p, "classe absente du dessin"];
+    vrai = egalVf(E[i], nbVf(m[3]));
+  } else if ((m = t.match(new RegExp(String.raw`le centre de la classe modale vaut (${NB_VF})\.$`)))) {
+    vrai = egalVf(nbVf(m[1]), (B[iMax] + B[iMax + 1]) / 2);
+  } else if ((m = t.match(new RegExp(String.raw`^Vrai ou faux : (${NB_VF}) valeurs sont inférieures à (${NB_VF})\.$`)))) {
+    const k = B.findIndex((b) => egalVf(b, nbVf(m![2])));
+    if (k <= 0) return [...p, "borne absente du dessin"];
+    vrai = egalVf(tot(k), nbVf(m[1]));
+  }
+  return [...p, ...verdict(q, vrai)];
+}
+const VF_CLASSES: CorrecteursMaths = {
+  stat_classe_modale_centre_tpl_vf_modale: corrVfClasses,
+  stat_classes_regrouper_tpl_vf_effectif: corrVfClasses,
+  stat_classe_modale_centre_tpl_vf_centre: corrVfClasses,
+  stat_effectifs_cumules_tpl_vf_sous_borne: corrVfClasses,
+};
+
+const ANCIENS: CorrecteursMaths = avecRegleMotsCles({
   stat_classes_regrouper_tpl_1: amplitudeTexte,
   stat_classes_regrouper_tpl_2: rangerValeur,
   stat_classes_regrouper_tpl_3: effectifDeClasse,
@@ -492,3 +531,5 @@ export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
   stat_effectifs_cumules_tpl_15: decroissant,
   stat_effectifs_cumules_tpl_16: entreDeuxBornes,
 });
+
+export const CORRECTEURS: CorrecteursMaths = { ...ANCIENS, ...VF_CLASSES };
