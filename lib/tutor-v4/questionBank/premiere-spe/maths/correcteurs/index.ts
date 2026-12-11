@@ -10,6 +10,7 @@ import { CORRECTEURS as tangenteReel } from "./tangente-reel";
 import { CORRECTEURS as trigoEquationsFormes } from "./trigo-equations-formes";
 import { CORRECTEURS as barycentre } from "./barycentre";
 import { CORRECTEURS as suites } from "./suites";
+import { CORRECTEURS as vraiFauxDessin } from "./vrai-faux-dessin";
 
 export const CORRECTEURS_PREMIERE_SPE: CorrecteursMaths = {
   ...bernoulliRepetition,
@@ -21,4 +22,5 @@ export const CORRECTEURS_PREMIERE_SPE: CorrecteursMaths = {
   ...trigoEquationsFormes,
   ...barycentre,
   ...suites,
+  ...vraiFauxDessin,
 };

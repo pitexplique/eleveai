@@ -8,6 +8,7 @@ import { anglesOrientesBank } from "./angles-orientes.bank";
 import { tangenteReelBank } from "./tangente-reel.bank";
 import { trigoEquationsFormesBank } from "./trigo-equations-formes.bank";
 import { barycentreBank } from "./barycentre.bank";
+import { vraiFauxDessinPremiereSpeBank } from "./vrai-faux-dessin.bank";
 
 // --- Banques par notion (1 banque par notion, standard seconde/terminale, >=10 items/micro) ---
 import { suitesBank } from "./suites.bank";
@@ -25,6 +26,8 @@ import { algorithmiqueBank } from "./algorithmique.bank";
 import { logiqueEnsemblesBank } from "./logique-ensembles.bank";
 
 export const mathsPremiereSpeQuestionBank: TutorBankItemV4[] = [
+  // ⭐ 11/12 : vrai ou faux courts sur le dessin, en tête de chaque notion.
+  ...vraiFauxDessinPremiereSpeBank,
   // === ALGÈBRE ===
   ...suitesBank,
   ...secondDegreBank,
