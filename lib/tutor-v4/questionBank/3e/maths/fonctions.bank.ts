@@ -96,7 +96,136 @@ function fonctionGraphiqueCanvas(params: {
   } as any;
 }
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme de la 6e à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles ». Une phrase courte, la
+// réponse se LIT sur la courbe ou le tableau, rien n'y est écrit d'avance.
+// Correcteurs : correcteurs/fonctions.ts.
+// =====================================================================
+const vfSigne = (x: number) => (x < 0 ? `−${-x}` : String(x));
+function vfFonc(text: string, vrai: boolean, explanation: string, canvas: unknown) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation,
+    canvas: canvas as any,
+  };
+}
+/** Une courbe seule sur quadrillage : parabole a x² + c (valeurs entières aux x entiers) ou droite. */
+function vfCourbe(courbe: { type: "quadratique" | "affine" | "lineaire"; a: number; b?: number; c?: number }, verticaleX?: number) {
+  return {
+    kind: "fonctionGraphique",
+    xmin: -4, xmax: 4, ymin: -6, ymax: 6, grille: true,
+    courbes: [{ id: "courbe_f", couleur: "#2563eb", ...courbe }],
+    points: [],
+    misesEnEvidence: verticaleX !== undefined ? [{ verticale: { x: verticaleX } }] : [],
+    size: { width: 340, height: 280 },
+  };
+}
+/** Parabole qui reste dans le cadre pour x de −3 à 3 : f(x) = a x² + c. */
+function vfParabole() {
+  for (;;) {
+    const a = randomChoice([1, -1]);
+    const c = a === 1 ? randomInt(-5, -3) : randomInt(3, 5);
+    const f = (x: number) => a * x * x + c;
+    if ([-3, 3].every((x) => Math.abs(f(x)) <= 6) || [-2, 2].every((x) => Math.abs(f(x)) <= 6)) {
+      const xs = [-3, -2, -1, 0, 1, 2, 3].filter((x) => Math.abs(f(x)) <= 6);
+      return { a, c, f, xs };
+    }
+  }
+}
+/** ★1 : l'image de x lue sur la courbe. Pièges : lire à l'envers (antécédent), la case voisine. */
+function genVfFoncImage() {
+  const { a, c, f, xs } = vfParabole();
+  const x = randomChoice(xs.filter((v) => v !== 0 && Math.abs(f(v)) <= 6 && f(v) !== v));
+  const juste = f(x);
+  const vrai = Math.random() < 0.5;
+  const pieges = [f(x) + 1, f(x) - 1, c].filter((y) => y !== juste && Math.abs(y) <= 6);
+  if (!vrai && Math.abs(juste) <= 3 && f(juste) !== x && Math.random() < 0.5) {
+    // Piège : x et f(x) échangés.
+    return vfFonc(
+      `Vrai ou faux : f(${vfSigne(juste)}) = ${vfSigne(x)}.`,
+      false,
+      `On part de ${vfSigne(juste)} sur l'axe horizontal, on monte jusqu'à la courbe et on lit sur l'axe vertical : f(${vfSigne(juste)}) n'est pas ${vfSigne(x)}. Attention à l'ordre : f(${vfSigne(x)}) = ${vfSigne(juste)}.`,
+      vfCourbe({ type: "quadratique", a, b: 0, c }),
+    );
+  }
+  const dit = vrai ? juste : randomChoice(pieges);
+  return vfFonc(
+    randomChoice([`Vrai ou faux : f(${vfSigne(x)}) = ${vfSigne(dit)}.`, `Vrai ou faux : l'image de ${vfSigne(x)} est ${vfSigne(dit)}.`]),
+    vrai,
+    `On part de ${vfSigne(x)} sur l'axe horizontal, on va jusqu'à la courbe, puis on lit sur l'axe vertical : f(${vfSigne(x)}) = ${vfSigne(juste)}.`,
+    vfCourbe({ type: "quadratique", a, b: 0, c }, x),
+  );
+}
+/** ★2 : un antécédent lu sur la courbe. Pièges : l'image prise pour l'antécédent. */
+function genVfFoncAntecedent() {
+  const { a, c, f, xs } = vfParabole();
+  const x = randomChoice(xs.filter((v) => v !== 0 && f(v) !== v && Math.abs(f(v)) <= 6));
+  const y = f(x);
+  const vrai = Math.random() < 0.5;
+  const faux = [y, x + 1 === 0 ? x - 1 : x + 1].filter((v) => f(v) !== y && Math.abs(v) <= 4);
+  const dit = vrai ? randomChoice([x, -x]) : randomChoice(faux);
+  return vfFonc(
+    `Vrai ou faux : ${vfSigne(dit)} est un antécédent de ${vfSigne(y)}.`,
+    vrai,
+    `Un antécédent de ${vfSigne(y)} : on part de ${vfSigne(y)} sur l'axe VERTICAL, on va jusqu'à la courbe, on lit sur l'axe horizontal. Ici, ${vfSigne(y)} a deux antécédents : ${vfSigne(-Math.abs(x))} et ${vfSigne(Math.abs(x))}.`,
+    vfCourbe({ type: "quadratique", a, b: 0, c }),
+  );
+}
+/** ★1 : lire un tableau de valeurs. Pièges : à l'envers, la colonne voisine. */
+function genVfFoncTableau() {
+  const a = randomInt(2, 4), b = randomInt(-3, 3);
+  const xs = [-2, -1, 0, 1, 2, 3];
+  const ys = xs.map((x) => a * x + b);
+  const i = randomInt(0, xs.length - 1);
+  const x = xs[i], y = ys[i];
+  const vrai = Math.random() < 0.5;
+  let text: string;
+  if (vrai) text = `Vrai ou faux : f(${vfSigne(x)}) = ${vfSigne(y)}.`;
+  else {
+    const j = i === xs.length - 1 ? i - 1 : i + 1;
+    const pieges = [`Vrai ou faux : f(${vfSigne(y)}) = ${vfSigne(x)}.`, `Vrai ou faux : f(${vfSigne(x)}) = ${vfSigne(ys[j])}.`];
+    text = randomChoice(x === y || xs.includes(y) ? [pieges[1]] : pieges);
+  }
+  return vfFonc(
+    text,
+    vrai,
+    `Dans le tableau, la ligne du haut donne x, celle du bas f(x) : sous ${vfSigne(x)} on lit ${vfSigne(y)}, donc f(${vfSigne(x)}) = ${vfSigne(y)}.`,
+    fonctionTableauCanvas({ titre: "Tableau de valeurs de f", xValues: xs, yValues: ys }),
+  );
+}
+/** ★1 : linéaire = droite qui passe par l'origine. Pièges : droite décalée, parabole. */
+function genVfFoncLineaire() {
+  const cas = randomChoice(["lineaire", "affine", "parabole"] as const);
+  const a = randomChoice([-2, -1, 1, 2]);
+  const b = randomChoice([-3, -2, 2, 3]);
+  const lineaire = cas === "lineaire";
+  const vrai = Math.random() < 0.5;
+  const dit = vrai === lineaire ? "linéaire" : "non linéaire";
+  const courbe = cas === "lineaire" ? { type: "lineaire" as const, a } : cas === "affine" ? { type: "affine" as const, a, b } : { type: "quadratique" as const, a: 1, b: 0, c: -4 };
+  return vfFonc(
+    dit === "linéaire" ? `Vrai ou faux : cette fonction est linéaire.` : `Vrai ou faux : cette fonction n'est pas linéaire.`,
+    vrai,
+    `Une fonction linéaire se dessine par une DROITE qui passe par l'origine (0 ; 0). ${cas === "lineaire" ? "C'est le cas ici : elle est linéaire." : cas === "affine" ? "Ici la droite ne passe pas par l'origine : elle n'est pas linéaire." : "Ici ce n'est pas une droite : elle n'est pas linéaire."}`,
+    vfCourbe(courbe),
+  );
+}
+function gabVfFonc(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "3e", matiere: "maths", notionId: "fonction_generalite", microId, difficulty, theme: "neutral", hint, tags: ["fonction", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const fonctionsBank: TutorBankItemV4[] = [
+  gabVfFonc("fonction_graphique_tpl_vf_image", "fonction_graphique", 1, "Pars de x sur l'axe horizontal, va jusqu'à la courbe, lis sur l'axe vertical.", genVfFoncImage),
+  gabVfFonc("fonction_antecedent_tpl_vf_courbe", "fonction_antecedent", 2, "Un antécédent : on part de l'axe VERTICAL.", genVfFoncAntecedent),
+  gabVfFonc("fonction_tableau_tpl_vf_lire", "fonction_tableau", 1, "Ligne du haut : x. Ligne du bas : f(x).", genVfFoncTableau),
+  gabVfFonc("fonction_affine_lineaire_tpl_vf_origine", "fonction_affine_lineaire", 1, "Linéaire : une droite qui passe par l'origine.", genVfFoncLineaire),
+
 /* =========================
    VOCABULAIRE
 ========================= */
