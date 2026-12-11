@@ -1,6 +1,7 @@
 import type { CorrecteursMaths } from "./types";
 import type { TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { attendu, deuxDecimalesEnSituation, egal, lireNombre, nombres, qcmUnique, uniteAttendue } from "./decimaux";
+import { choixVraiFaux, verdictVraiFaux } from "./entiers";
 
 // LES CORRECTEURS DE demi-droite.bank.ts (06/10/2026, voir types.ts).
 // Ils relisent la FIGURE (graduations, points et leurs noms) et le texte, puis
@@ -136,7 +137,46 @@ function corrigerGraduer(q: TutorGeneratedQuestionV4): string[] {
   return p;
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LA DEMI-DROITE : on relit les graduations,
+// les points et la phrase, et on décide nous-mêmes. Le point cherché ne doit
+// jamais tomber sur une graduation écrite (l'élève lirait au lieu de compter).
+function corrVfDroite(q: TutorGeneratedQuestionV4): string[] {
+  const cv = q.canvas as any;
+  if (!cv || cv.kind !== "number_line") return ["il faut une demi-droite graduée"];
+  const p = choixVraiFaux(q);
+  const t = q.text;
+  const ecrites: number[] = cv.valeursEcrites ?? [];
+  if (!ecrites.length) p.push("toutes les graduations sont écrites");
+  const ecrite = (x: number) => ecrites.some((v) => Math.abs(v - x) < 1e-9);
+  const nombre = (s: string) => (s.includes("/") ? Number(s.split("/")[0]) / Number(s.split("/")[1]) : lireNombre(s) ?? NaN);
+  const pts: any[] = cv.points ?? [];
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/A a pour abscisse (\d+(?:[/,]\d+)?)|le point A est à (\d+(?:[/,]\d+)?)/))) {
+    const A = pts.find((x) => x.label === "A");
+    if (!A) return [...p, "pas de point A"];
+    if (ecrite(A.value)) p.push("A est sur une graduation écrite");
+    if (!Number.isInteger(Math.round((A.value - cv.min) / cv.step * 1e6) / 1e6)) p.push("A n'est pas sur une graduation");
+    vrai = Math.abs(nombre(m[1] ?? m[2]) - A.value) < 1e-6;
+  } else if ((m = t.match(/une graduation vaut (\d+(?:,\d+)?)|on avance de (\d+(?:,\d+)?) par graduation/))) {
+    if (ecrite(cv.step) || ecrites.length !== 2) p.push("le pas se lit directement sur la droite");
+    vrai = Math.abs(nombre(m[1] ?? m[2]) - cv.step) < 1e-6;
+  } else if ((m = t.match(/le point d’abscisse (\d+) est ([A-Z])/))) {
+    const x = Number(m[1]);
+    const P = pts.find((y) => Math.abs(y.value - x) < 1e-9);
+    if (!P) return [...p, `aucun point à ${x}`];
+    if (ecrite(x)) p.push(`${x} est écrit sur la droite`);
+    if (!pts.some((y) => y.label === m![2])) p.push(`pas de point ${m[2]}`);
+    vrai = P.label === m[2];
+  }
+  return verdictVraiFaux(q, vrai, p);
+}
+
 const BASE: CorrecteursMaths = {
+  abscisse_lire_tpl_vf_dessin: corrVfDroite,
+  abscisse_graduer_tpl_vf_dessin: corrVfDroite,
+  abscisse_placer_tpl_vf_dessin: corrVfDroite,
+  abscisse_fraction_tpl_vf_dessin: corrVfDroite,
   abscisse_lire_tpl_et2: corrigerLire,
   abscisse_lire_tpl_1: corrigerLire,
   abscisse_lire_tpl_ouverte: corrigerLire,

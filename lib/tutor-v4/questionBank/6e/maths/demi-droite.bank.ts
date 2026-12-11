@@ -32,6 +32,7 @@
 
 import type { TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { vfQcm, proposer } from "./calcul-mental.bank";
 
 function entierAleatoire(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -577,7 +578,87 @@ function genGraduer(etoile: 2 | 3 | 4): TutorGeneratedQuestionV4 {
   };
 }
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en symétrie, fractions,
+// décimaux et durées 6e). Frédéric : « trop de phrases ; il manque des
+// questions courtes, style vrai ou faux, avec dessin » ; « il y a des élèves
+// faibles ». La demi-droite porte des graduations MUETTES (`valeursEcrites`) :
+// l'élève compte, il ne lit pas. Pièges : compter les traits au lieu des
+// intervalles, oublier le pas, « 3/5 » pour 3 parts sur 4.
+// Correcteurs : correcteurs/demi-droite.ts (corrVfDroite).
+// =====================================================================
+function droiteVf(max: number, pas: number, ecrites: number[], points: { value: number; label: string }[]) {
+  return {
+    kind: "number_line" as const, min: 0, max, step: pas, valeursEcrites: ecrites, points,
+    display: { showTicks: true, showValues: true, showPoints: true, showPointLabels: true, showZero: true },
+    size: { width: 340, height: 120 },
+  };
+}
+const pasFmt = (x: number) => virgule(rond(x));
+/** ★1 : A sur une graduation : « A a pour abscisse 7 ». Pièges : une graduation de trop ou de moins, oublier le pas. */
+function genVfDdLire(): TutorGeneratedQuestionV4 {
+  const s = choix([1, 1, 10]);
+  const k = choix([1, 2, 3, 4, 6, 7, 8, 9]);
+  const juste = k * s;
+  const dit = proposer(juste, [(k + 1) * s, (k - 1) * s, k], Math.random() < 0.5);
+  return vfQcm(
+    choix([`Vrai ou faux : A a pour abscisse ${dit}.`, `Vrai ou faux : le point A est à ${dit}.`]),
+    dit === juste,
+    explDroite(`Une graduation vaut ${s}. De 0 jusqu'à A, on compte ${k} intervalles : ${k} × ${s} = ${juste}.`),
+    droiteVf(10 * s, s, [0, 5 * s, 10 * s], [{ value: juste, label: "A" }]),
+  );
+}
+/** ★1 : que vaut une graduation ? Pièges : 1, ou le nombre d'intervalles. */
+function genVfDdGraduer(): TutorGeneratedQuestionV4 {
+  const s = choix([2, 5, 10, 20, 0.5]);
+  const n = choix([4, 5]);
+  const dit = proposer(s, [1, n, rond(s * 2), rond((n * s) / (n + 1))].filter((x) => Number.isInteger(x * 10)), Math.random() < 0.5);
+  return vfQcm(
+    choix([`Vrai ou faux : une graduation vaut ${pasFmt(dit)}.`, `Vrai ou faux : on avance de ${pasFmt(dit)} par graduation.`]),
+    dit === s,
+    explDroite(`De 0 à ${pasFmt(n * s)}, il y a ${n} intervalles (on compte les espaces, pas les traits) : ${pasFmt(n * s)} ÷ ${n} = ${pasFmt(s)}.`),
+    droiteVf(rond(n * s), s, [0, rond(n * s)], []),
+  );
+}
+/** ★2 : trois points ; « le point d'abscisse 12 est B ». Piège : un point voisin. */
+function genVfDdPlacer(): TutorGeneratedQuestionV4 {
+  const s = choix([2, 5, 10]);
+  const rangs = melange([1, 2, 3, 4, 5]).slice(0, 3).sort((a, b) => a - b);
+  const noms = choix([["A", "B", "C"], ["M", "N", "P"], ["R", "S", "T"]]);
+  const points = rangs.map((k, i) => ({ value: k * s, label: noms[i] }));
+  const cible = choix(points);
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? cible.label : choix(points.filter((p) => p !== cible)).label;
+  return vfQcm(
+    `Vrai ou faux : le point d’abscisse ${cible.value} est ${dit}.`,
+    vrai,
+    explDroite(`De 0 à ${6 * s}, il y a 6 intervalles : une graduation vaut ${s}. ${cible.value} = ${cible.value / s} × ${s} : on compte ${cible.value / s} graduations depuis 0, on tombe sur ${cible.label}.`),
+    droiteVf(6 * s, s, [0, 6 * s], points),
+  );
+}
+/** ★2 : A a-t-il pour abscisse 3/4 ? Pièges : compter les traits (3/5), une part de trop. */
+function genVfDdFraction(): TutorGeneratedQuestionV4 {
+  const d = choix([2, 4, 4, 5, 8, 10]);
+  const k = entierAleatoire(1, d - 1);
+  const vrai = Math.random() < 0.5;
+  const faux: [number, number][] = [[k, d + 1], [k + 1, d], [k - 1, d]].filter(([a, b]) => a >= 1 && a < b) as [number, number][];
+  const [n, dd] = vrai ? [k, d] : choix(faux);
+  return vfQcm(
+    choix([`Vrai ou faux : A a pour abscisse ${n}/${dd}.`, `Vrai ou faux : le point A est à ${n}/${dd}.`]),
+    vrai,
+    explDroite(`De 0 à 1, l'unité est partagée en ${d} parts égales : chaque graduation vaut 1/${d}. De 0 jusqu'à A, on compte ${k} parts : A a pour abscisse ${k}/${d}.`),
+    droiteVf(1, rond(1 / d), [0, 1], [{ value: rond(k / d), label: "A" }]),
+  );
+}
+function gabVfDd(id: string, microId: string, difficulty: number, hint: string, generate: () => TutorGeneratedQuestionV4): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "6e", matiere: "maths", notionId: "demi_droite_graduee", microId, difficulty, theme: "neutral", hint, tags: ["demi_droite_graduee", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const demiDroiteBank: TutorBankItemV4[] = [
+  gabVfDd("abscisse_lire_tpl_vf_dessin", "abscisse_lire", 1, "Compte les intervalles depuis 0, pas les traits.", genVfDdLire),
+  gabVfDd("abscisse_graduer_tpl_vf_dessin", "abscisse_graduer", 1, "Compte les espaces entre 0 et le nombre écrit, puis divise.", genVfDdGraduer),
+  gabVfDd("abscisse_placer_tpl_vf_dessin", "abscisse_placer", 2, "Trouve d’abord ce que vaut une graduation.", genVfDdPlacer),
+  gabVfDd("abscisse_fraction_tpl_vf_dessin", "abscisse_fraction", 2, "En combien de parts l’unité est-elle partagée ?", genVfDdFraction),
   // =========================
   // ABSCISSE_LIRE — lire l'abscisse d'un point marqué
   // =========================
