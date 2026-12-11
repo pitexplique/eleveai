@@ -189,4 +189,27 @@ export const correcteursPyramideCone = (pref: string): CorrecteursMaths =>
     [`${pref}volume_cone_tpl_12`]: qcmCone,
   });
 
-export const CORRECTEURS = correcteursPyramideCone("");
+
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (4e) : on relit la pyramide ou le
+// cône du canvas et on recalcule le volume, ÷ 3 compris.
+function corrVfPyrCone(q: Q): string[] {
+  const cv = q.canvas as any;
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (cv?.kind !== "solide_3d") return [...p, "il faut le solide dessiné"];
+  const lb = cv.labels ?? {};
+  if (lb.volume) p.push("le dessin écrit le volume");
+  const val = (s: unknown, u: string) => (new RegExp(`^\\d+ ${u}$`).test(String(s ?? "")) ? Number(String(s).split(" ")[0]) : NaN);
+  const m = q.text.match(/^Vrai ou faux : le volume vaut (\d+)(π?) cm³\.$/);
+  if (!m) return [...p, `phrase non lue : ${q.text}`];
+  let juste: number;
+  if (cv.solide === "pyramide" && !m[2]) juste = (val(lb.aireBase, "cm²") * val(lb.hauteur, "cm")) / 3;
+  else if (cv.solide === "cone" && m[2]) juste = (val(lb.rayon, "cm") ** 2 * val(lb.hauteur, "cm")) / 3;
+  else return [...p, `solide ${cv.solide} inattendu`];
+  if (Number.isNaN(juste)) return [...p, "cotes non lues"];
+  const vrai = Number(m[1]) === juste;
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${juste})`);
+  return p;
+}
+export const CORRECTEURS = { ...correcteursPyramideCone(""), ...avecRegleMotsCles({ volume_pyramide_tpl_vf_tiers: corrVfPyrCone, volume_cone_tpl_vf_tiers: corrVfPyrCone }) };

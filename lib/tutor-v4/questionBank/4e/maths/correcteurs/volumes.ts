@@ -567,7 +567,57 @@ export const CORRECTEURS_C: CorrecteursMaths = {
   volume_defi_tpl_6: corrigerRangement,
 };
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit le solide du canvas
+// (cubes, cotes écrites) et on recalcule le volume nous-mêmes.
+function corrVfVolume(q: Q): string[] {
+  const cv = q.canvas as any;
+  if (cv?.kind !== "solide_3d") return ["il faut le solide dessiné"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  const lb = cv.labels ?? {};
+  if (lb.volume) p.push("le dessin écrit le volume");
+  const val = (s: unknown, u: string) => (new RegExp(`^\\d+ ${u}$`).test(String(s ?? "")) ? Number(String(s).split(" ")[0]) : NaN);
+  const t = q.text;
+  let m: RegExpMatchArray | null;
+  let juste: number;
+  let dit: number;
+  if ((m = t.match(/^Vrai ou faux : ce solide a (\d+) cubes\.$/))) {
+    if (cv.solide !== "assemblage_cubes" || !cv.cubes) return [...p, "il faut un assemblage de cubes"];
+    if (cv.display?.showLabels) p.push("le dessin écrit le nombre de cubes");
+    const cubes = cv.cubes as { x: number; y: number; z: number }[];
+    const ici = new Set(cubes.map((c) => `${c.x},${c.y},${c.z}`));
+    if (ici.size !== cubes.length) p.push("cube en double");
+    if (cubes.some((c) => c.z > 0 && !ici.has(`${c.x},${c.y},${c.z - 1}`))) p.push("un cube flotte");
+    juste = ici.size;
+    dit = Number(m[1]);
+  } else if ((m = t.match(/^Vrai ou faux : le volume vaut (\d+)(π?) cm³\.$/))) {
+    dit = Number(m[1]);
+    const pi = m[2] === "π";
+    if (cv.solide === "pave_droit" && !pi) {
+      const [L, l, h] = [val(lb.longueur, "cm"), val(lb.largeur, "cm"), val(lb.hauteur, "cm")];
+      if ([L, l, h].some(Number.isNaN)) return [...p, "cotes du pavé non lues"];
+      juste = L * l * h;
+    } else if (cv.solide === "prisme" && !pi) {
+      const [A, h] = [val(lb.aireBase, "cm²"), val(lb.hauteur, "cm")];
+      if ([A, h].some(Number.isNaN)) return [...p, "aire de base ou hauteur non lue"];
+      juste = A * h;
+    } else if (cv.solide === "cylindre" && pi) {
+      const [r, h] = [val(lb.rayon, "cm"), val(lb.hauteur, "cm")];
+      if ([r, h].some(Number.isNaN)) return [...p, "rayon ou hauteur non lu"];
+      juste = r * r * h;
+    } else return [...p, `solide ${cv.solide} inattendu`];
+  } else return [...p, `phrase non lue : ${t}`];
+  const vrai = dit === juste;
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"} (${juste})`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  volume_comprendre_tpl_vf_cubes: corrVfVolume,
+  volume_pave_tpl_vf_produit: corrVfVolume,
+  volume_prisme_tpl_vf_base: corrVfVolume,
+  volume_cylindre_tpl_vf_pi: corrVfVolume,
   ...CORRECTEURS_A,
   ...CORRECTEURS_B,
   ...CORRECTEURS_C,

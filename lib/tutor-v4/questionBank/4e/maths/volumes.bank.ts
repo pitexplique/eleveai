@@ -600,7 +600,80 @@ function conversionCourte(de: string, vers: string, x: number) {
   };
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme la 6e et la 5e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Le solide porte ses mesures,
+// la phrase tient en 5 à 9 mots, sans situation.
+// Correcteur : correcteurs/volumes.ts (corrVfVolume, relit le canvas).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfVo(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) {
+  return { text, format: "qcm", choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas };
+}
+const autreVfV = (juste: number, xs: number[]) => randomChoice(xs.filter((x) => x > 0 && Number.isInteger(x) && x !== juste));
+/** ★1 : compter les cubes, ceux qu'on ne voit pas compris. */
+function genVfVolCubes() {
+  const cols = randomInt(2, 4), rows = randomInt(2, 3), layers = randomInt(2, 3);
+  const cubes = blocCubes(cols, rows, layers, randomInt(0, 2));
+  const n = cubes.length;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? n : autreVfV(n, [cols * rows, n + 1, n - 1, n - cols * rows]);
+  return vfVo(
+    `Vrai ou faux : ce solide a ${dit} cubes.`,
+    vrai,
+    `On compte étage par étage, cubes cachés compris : ${cols} × ${rows} = ${cols * rows} par étage plein ; en tout ${n} cubes.`,
+    solideCanvas({ solide: "assemblage_cubes", cubes, display: { showLabels: false } }),
+  );
+}
+/** ★1 : pavé droit ; pièges : additionner, l'aire de la base seule. */
+function genVfVolPave() {
+  const L = randomInt(3, 9), l = randomInt(2, 6), h = randomInt(2, 8);
+  const juste = L * l * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfV(juste, [L + l + h, L * l, 2 * (L * l + L * h + l * h)]);
+  return vfVo(
+    `Vrai ou faux : le volume vaut ${dit} cm³.`,
+    vrai,
+    `Volume du pavé = longueur × largeur × hauteur = ${L} × ${l} × ${h} = ${juste} cm³.`,
+    figurePaveDroit(L, l, h, "cm", false),
+  );
+}
+/** ★2 : prisme droit : aire de la base × hauteur ; pièges : + au lieu de ×, ÷ 3. */
+function genVfVolPrisme() {
+  const A = randomInt(4, 15), h = randomInt(3, 10);
+  const juste = A * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfV(juste, [A + h, (A * h) / 3, (A * h) / 2, 2 * A * h]);
+  return vfVo(
+    `Vrai ou faux : le volume vaut ${dit} cm³.`,
+    vrai,
+    `Volume du prisme = aire de la base × hauteur = ${A} × ${h} = ${juste} cm³.`,
+    figureBase("prisme", A, h, "cm"),
+  );
+}
+/** ★2 : cylindre, en π ; pièges : 2 × r au lieu de r², le diamètre au carré. */
+function genVfVolCylindre() {
+  const r = randomInt(2, 6), h = randomInt(2, 9);
+  const juste = r * r * h;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfV(juste, [2 * r * h, 4 * r * r * h, r * h]);
+  return vfVo(
+    `Vrai ou faux : le volume vaut ${dit}π cm³.`,
+    vrai,
+    `Volume du cylindre = π × r² × h = π × ${r} × ${r} × ${h} = ${juste}π cm³ (r² = r × r, pas 2 × r).`,
+    figCylindre(r, h, "cm"),
+  );
+}
+function gabVfVo(id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "4e", matiere: "maths", notionId: "volume_solide", microId, difficulty, theme: "neutral", hint, tags: ["volume_solide", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const volumesBank: TutorBankItemV4[] = [
+  gabVfVo("volume_comprendre_tpl_vf_cubes", "volume_comprendre", 1, "Les cubes cachés comptent aussi.", genVfVolCubes),
+  gabVfVo("volume_pave_tpl_vf_produit", "volume_pave", 1, "Longueur × largeur × hauteur.", genVfVolPave),
+  gabVfVo("volume_prisme_tpl_vf_base", "volume_prisme", 2, "Aire de la base × hauteur.", genVfVolPrisme),
+  gabVfVo("volume_cylindre_tpl_vf_pi", "volume_cylindre", 2, "π × r × r × h.", genVfVolCylindre),
   /* =========================
      VOLUME_COMPRENDRE
   ========================= */

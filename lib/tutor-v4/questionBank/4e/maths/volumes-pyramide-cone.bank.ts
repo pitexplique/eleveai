@@ -831,4 +831,42 @@ export function fabriquerPyramideCone(niveau: "4e" | "3e"): TutorBankItemV4[] {
   }
 }
 
-export const volumesPyramideConeBank = fabriquerPyramideCone("4e");
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN, 4e SEULEMENT (la fabrique sert
+// aussi la 3e). Frédéric : « trop de phrases, il manque des questions courtes,
+// vrai ou faux, avec dessin » ; « il y a des élèves faibles ». Le piège : oublier
+// de diviser par 3. Correcteur : correcteurs/volumes-pyramide-cone.ts (corrVfPyrCone).
+// ═══════════════════════════════════════════════════════════════════════════
+function vfPc(text: string, vrai: boolean, explication: string, canvas: Solide3DCanvasData) {
+  return { text, format: "qcm", choices: melange([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]), expected: [vrai ? "vrai" : "faux"], comparator: "mcq_exact", explanation: explication, canvas };
+}
+const autreVfPc = (juste: number, xs: number[]) => un(xs.filter((x) => x > 0 && Number.isInteger(x) && x !== juste));
+/** ★1 : pyramide : aire de la base × hauteur ÷ 3. */
+function genVfPyramide() {
+  const A = entre(4, 20), h = 3 * entre(1, 5);
+  const juste = (A * h) / 3;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfPc(juste, [A * h, (A * h) / 2, A + h]);
+  return vfPc(`Vrai ou faux : le volume vaut ${dit} cm³.`, vrai,
+    `Volume de la pyramide = aire de la base × hauteur ÷ 3 = ${A} × ${h} ÷ 3 = ${juste} cm³ (sans le ÷ 3, c'est le prisme).`,
+    figPyramide(h, "cm", `${A} cm²`));
+}
+/** ★2 : cône, en π : π × r × r × h ÷ 3. */
+function genVfCone() {
+  const r = entre(2, 6), h = 3 * entre(1, 4);
+  const juste = (r * r * h) / 3;
+  const vrai = Math.random() < 0.5;
+  const dit = vrai ? juste : autreVfPc(juste, [r * r * h, (2 * r * h) / 3, 2 * r * h]);
+  return vfPc(`Vrai ou faux : le volume vaut ${dit}π cm³.`, vrai,
+    `Volume du cône = π × r × r × h ÷ 3 = π × ${r} × ${r} × ${h} ÷ 3 = ${juste}π cm³.`,
+    figCone(r, h, "cm"));
+}
+const gabVfPc = (id: string, microId: string, difficulty: number, hint: string, generate: () => any): TutorBankItemV4 =>
+  ({ kind: "template", id, niveau: "4e", matiere: "maths", notionId: "volume_solide", microId, difficulty, theme: "neutral", hint, tags: ["volume", "vrai_faux", "canvas", "template"], generate }) as TutorBankItemV4;
+const VF_PYRAMIDE_CONE: TutorBankItemV4[] = [
+  gabVfPc("volume_pyramide_tpl_vf_tiers", "volume_pyramide", 1, "Aire de la base × hauteur ÷ 3.", genVfPyramide),
+  gabVfPc("volume_cone_tpl_vf_tiers", "volume_cone", 2, "π × r × r × h ÷ 3.", genVfCone),
+];
+
+export const volumesPyramideConeBank: TutorBankItemV4[] = [...VF_PYRAMIDE_CONE, ...fabriquerPyramideCone("4e")];
