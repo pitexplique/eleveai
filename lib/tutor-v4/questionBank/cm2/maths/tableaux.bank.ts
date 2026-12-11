@@ -1,5 +1,6 @@
 // lib/tutor-v4/question-banks/maths/cm2/tableaux.bank.ts
 
+import { vfTableauCm2 } from "./vf-tableau";
 import type {
   TutorBankItemV4,
   TableauDonneesCanvasData,
@@ -1236,6 +1237,7 @@ function tpl(
 // ============================================================
 
 export const tableauxBank: TutorBankItemV4[] = [
+  ...vfTableauCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-tableau.ts)
   // ============================================================
   // TABLEAU_LIRE
   // ============================================================
