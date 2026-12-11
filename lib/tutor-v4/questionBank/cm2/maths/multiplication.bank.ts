@@ -1,5 +1,7 @@
 // lib/tutor-v4/question-banks/maths/cm2/multiplication.bank.ts
 
+import { vfMultiplicationCm2 } from "./vf-multiplication";
+import { vfMultiplicationMentalCm2 } from "./vf-multiplication-mental";
 import type {
   TutorBankItemV4,
   TutorGeneratedQuestionV4,
@@ -1582,6 +1584,8 @@ function qEstimation(): Q {
 }
 
 export const multiplicationBank: TutorBankItemV4[] = [
+  ...vfMultiplicationCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-multiplication.ts)
+  ...vfMultiplicationMentalCm2, // ⭐ 11/12/2026 — vrai ou faux courts sur le dessin (vf-multiplication-mental.ts)
   // ============================================================
   // MULTIPLICATION_TABLE
   // ============================================================
