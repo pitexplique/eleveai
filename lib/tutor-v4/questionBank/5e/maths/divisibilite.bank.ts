@@ -92,7 +92,79 @@ const PARTAGES: Partage[] = [
   { max: 60, phrase: (p, n, d) => `${p.nom} a ${n} poissons rouges à répartir dans des aquariums, ${d} par aquarium.` },
 ];
 
+
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme en 6e : symétrie, fractions,
+// décimaux). Frédéric : « trop de phrases ; il manque des questions courtes,
+// style vrai ou faux, avec dessin » ; « il y a des élèves faibles » ; « fais
+// pareil pour la 5e ». Les n jetons sont rangés par rangées de k : si la
+// dernière rangée est pleine, k divise n ; sinon il reste des jetons.
+// Correcteur : correcteurs/divisibilite.ts (corrVfDiv).
+// =====================================================================
+function vfDiv(text: string, vrai: boolean, explication: string, n: number, k: number) {
+  return {
+    text,
+    format: "qcm" as const,
+    choices: shuffle([vrai ? "vrai" : "faux", vrai ? "faux" : "vrai"]),
+    expected: [vrai ? "vrai" : "faux"],
+    comparator: "mcq_exact" as const,
+    explanation: expl(explication),
+    // n cases coloriées, k par rangée : la dernière rangée montre le reste.
+    canvas: { kind: "fraction", model: "grid", grid: { rows: Math.ceil(n / k), cols: k, shaded: n }, display: { showFraction: false, showLabel: false } } as any,
+  };
+}
+/** n = k × q (vrai) ou k × q + r, 0 < r < k (faux). */
+function tirerNk(k: number, qMax: number) {
+  const q = randInt(2, qMax);
+  const vrai = Math.random() < 0.5;
+  const r = vrai ? 0 : randInt(1, k - 1);
+  return { n: k * q + r, q, r, vrai };
+}
+const pourquoiDiv = (n: number, k: number, q: number, r: number) =>
+  r === 0
+    ? `${n} jetons rangés par ${k} : ${q} rangées pleines, il ne reste rien. ${n} = ${k} × ${q}.`
+    : `${n} jetons rangés par ${k} : ${q} rangées pleines et il reste ${r} jeton${r > 1 ? "s" : ""}. ${n} = ${k} × ${q} + ${r}.`;
+/** ★1 : « 4 divise 14 » ? Le dessin montre la rangée incomplète. */
+function genVfDivDiviseur() {
+  const k = randomChoice([3, 4, 6, 7]);
+  const { n, q, r, vrai } = tirerNk(k, 6);
+  return vfDiv(
+    randomChoice([`Vrai ou faux : ${k} divise ${n}.`, `Vrai ou faux : ${n} est un multiple de ${k}.`]),
+    vrai,
+    pourquoiDiv(n, k, q, r),
+    n, k,
+  );
+}
+/** ★1 : divisible par 2, 5 ou 10 ? Les jetons rangés par 2, par 5 ou par 10. */
+function genVfDivCritere() {
+  const k = randomChoice([2, 5, 10]);
+  const { n, q, r, vrai } = tirerNk(k, k === 10 ? 5 : 7);
+  return vfDiv(
+    `Vrai ou faux : ${n} est divisible par ${k}.`,
+    vrai,
+    `${pourquoiDiv(n, k, q, r)} On le voit aussi au dernier chiffre de ${n}.`,
+    n, k,
+  );
+}
+/** ★2 : « 14 = 4 × 3 » ? Piège : on oublie le reste (les jetons de la dernière rangée). */
+function genVfDivEgalite() {
+  const k = randomChoice([3, 4, 5, 6]);
+  const { n, q, r, vrai } = tirerNk(k, 6);
+  return vfDiv(
+    `Vrai ou faux : ${n} = ${k} × ${q}.`,
+    vrai,
+    `${pourquoiDiv(n, k, q, r)} ${vrai ? "" : `${k} × ${q} = ${k * q}, pas ${n}.`}`.trim(),
+    n, k,
+  );
+}
+function gabVfDiv(id: string, microId: string, difficulty: number, hint: string, generate: () => unknown): TutorBankItemV4 {
+  return { kind: "template", id, niveau: "5e", matiere: "maths", notionId: "divisibilite", microId, difficulty, theme: "neutral", hint, tags: ["divisibilite", "vrai_faux", "canvas", "template"], generate } as TutorBankItemV4;
+}
+
 export const divisibiliteBank: TutorBankItemV4[] = [
+  gabVfDiv("div_multiple_diviseur_tpl_vf_dessin", "div_multiple_diviseur", 1, "Regarde la dernière rangée : est-elle pleine ?", genVfDivDiviseur),
+  gabVfDiv("div_critere_2_5_10_tpl_vf_dessin", "div_critere_2_5_10", 1, "Les jetons sont rangés par 2, 5 ou 10 : reste-t-il des jetons ?", genVfDivCritere),
+  gabVfDiv("div_lister_diviseurs_tpl_vf_dessin", "div_lister_diviseurs", 2, "Compte les rangées pleines, puis regarde s’il reste des jetons.", genVfDivEgalite),
   /* ===== DIV_MULTIPLE_DIVISEUR ===== */
   {
     kind: "fixed",

@@ -292,7 +292,32 @@ function corrigerChiffreCache(q: Q): string[] {
   return attenduNb(q) === valides[0] ? [] : [`attendu ${q.expected[0]}, le seul chiffre possible est ${valides[0]}`];
 }
 
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN : on relit les jetons (n coloriés,
+// k par rangée), la phrase, et on refait la division.
+function corrVfDiv(q: Q): string[] {
+  const c = q.canvas as any;
+  if (!c || c.kind !== "fraction" || !c.grid) return ["jetons absents"];
+  const p: string[] = [];
+  const ch = (q.choices ?? []).map((x) => String(x).trim()).sort().join("|");
+  if (ch !== "faux|vrai") p.push(`choix : ${ch}`);
+  if (c.display?.showFraction === true) p.push("le dessin écrit un nombre");
+  const n = c.grid.shaded, k = c.grid.cols;
+  if (c.grid.rows !== Math.ceil(n / k)) p.push("trop ou pas assez de rangées");
+  const t = q.text;
+  let vrai: boolean | null = null;
+  let m: RegExpMatchArray | null;
+  if ((m = t.match(/(\d+) divise (\d+)\./))) { if (Number(m[1]) !== k || Number(m[2]) !== n) p.push("le texte ne parle pas du dessin"); vrai = Number(m[2]) % Number(m[1]) === 0; }
+  else if ((m = t.match(/(\d+) est (?:un multiple de|divisible par) (\d+)\./))) { if (Number(m[2]) !== k || Number(m[1]) !== n) p.push("le texte ne parle pas du dessin"); vrai = Number(m[1]) % Number(m[2]) === 0; }
+  else if ((m = t.match(/(\d+) = (\d+) × (\d+)\./))) { if (Number(m[1]) !== n || Number(m[2]) !== k) p.push("le texte ne parle pas du dessin"); vrai = Number(m[1]) === Number(m[2]) * Number(m[3]); }
+  if (vrai === null) return [...p, `phrase non lue : ${t}`];
+  if (q.expected[0] !== (vrai ? "vrai" : "faux")) p.push(`attendu ${q.expected[0]}, la phrase est ${vrai ? "vraie" : "fausse"}`);
+  return p;
+}
+
 export const CORRECTEURS: CorrecteursMaths = avecRegleMotsCles({
+  div_multiple_diviseur_tpl_vf_dessin: corrVfDiv,
+  div_critere_2_5_10_tpl_vf_dessin: corrVfDiv,
+  div_lister_diviseurs_tpl_vf_dessin: corrVfDiv,
   div_defi_tpl_1: corrigerUnCoup,
   div_defi_tpl_2: corrigerDiviseLesDeux,
   div_defi_tpl_3_groupes: corrigerGroupes,
