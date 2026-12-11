@@ -19,6 +19,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { CanvasFigure, DifficultyLevel, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { cap, entre, etapes, gab, lettres, melange, prenom, qcm, qcmN, tournure, un } from "./geo-outils-ce1";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
@@ -693,3 +694,56 @@ const nouveaux: TutorBankItemV4[] = [
 ];
 
 export const droitesSegmentsBank: TutorBankItemV4[] = [...anciens.filter((i) => i.kind !== "template"), ...nouveaux];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Un trait, trois points ou une
+// règle ; la réponse n'est jamais écrite. Pièges : la droite prise pour un
+// segment, trois points presque alignés (l'écart se voit), ± 1 cm, le nombre du
+// bout lu quand le segment ne part pas du 0, le milieu décalé d'un cran.
+// Correcteurs : correcteurs/droites-segments.ts (relisent traits, points, règle).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 segment ou droite : un trait rouge, un trait bleu. */
+function vfTrait() {
+  const segRouge = V.pile();
+  const pts: P[] = [...cadre(), { id: "A", x: 1.8, y: 1.2, cache: true }, { id: "B", x: 5.8, y: 1.2 + V.rc([0.4, -0.3, 0.8]), cache: true }, { id: "C", x: 2.4, y: 3.6, cache: true }, { id: "D", x: 5.2, y: 3.6 + V.rc([0.5, -0.5]), cache: true }];
+  const [bas, haut] = V.pile() ? (["A", "C"] as const) : (["C", "A"] as const);
+  const fin = (x: string) => (x === "A" ? "B" : "D");
+  const segment = { a: bas, b: fin(bas), couleur: segRouge ? ROUGE : BLEU, epais: true };
+  const droite = { a: haut, b: fin(haut), couleur: segRouge ? BLEU : ROUGE };
+  // Les deux bouts du segment se voient : deux points sans nom.
+  for (const q of pts) if (q.id === bas || q.id === fin(bas)) { q.cache = false; q.nom = " "; }
+  const couleur = V.pile() ? "rouge" : "bleu", estSeg = (couleur === "rouge") === segRouge;
+  const dit = V.pile() ? "un segment" : "une droite";
+  const vrai = (dit === "un segment") === estSeg;
+  return V.vf(`Vrai ou faux : le trait ${couleur} est ${dit}.`, vrai, estSeg ? `Le trait ${couleur} s'arrête à ses deux bouts : c'est un segment.` : `Le trait ${couleur} traverse tout le dessin : c'est une droite.`, fig(pts, { segments: [segment], droites: [droite] }, "Un trait rouge et un trait bleu."));
+}
+/** ★1 trois points alignés ou pas (l'écart se voit). */
+function vfAlignes() {
+  const [A, B, C] = lettres(3), alignes = V.pile();
+  const pente = V.rc([0, 0.3, -0.25, 0.5]), xs = [0.5, V.rc([3, 3.5, 4]), 7], ecart = V.rc([1.1, -1.1, 1.4]);
+  const pts: P[] = xs.map((x, k) => ({ id: `p${k}`, x, y: Math.round((2 + pente * x + (k === 1 && !alignes ? ecart : 0)) * 100) / 100, nom: [A, B, C][k] }));
+  return V.vf(`Vrai ou faux : les points ${A}, ${B} et ${C} sont alignés.`, alignes, `On pose la règle sur ${A} et ${C} : ${B} ${alignes ? "touche le bord de la règle, ils sont alignés" : "reste à côté, ils ne sont pas alignés"}.`, fig([...cadre(7.5, 4.5).map((q) => ({ ...q, y: q.y - 0.4 })), ...pts], {}, "Trois points nommés."));
+}
+/** ★1 / ★2 la longueur lue sur la règle. ★1 depuis le 0 (piège ± 1) ; ★2 pas depuis le 0 (piège : le nombre du bout). */
+function vfLongueur(zero: boolean) {
+  const [A, B] = lettres(2);
+  const a = zero ? 0 : entre(1, 5), b = a + entre(zero ? 2 : 3, 12 - a - (zero ? 0 : 1)), L = b - a;
+  const vrai = V.pile(), d = vrai ? L : zero ? V.piege(L, [L + 1, L - 1]) : V.piege(L, [b, b, L + 1, L - 1]);
+  return V.vf(`Vrai ou faux : le segment de ${A} à ${B} mesure ${d} cm.`, vrai, zero ? `${B} est sur le ${b} : le segment mesure ${L} cm.` : `On compte les centimètres de ${a} à ${b} : ${b} − ${a} = ${L} cm.`, regle([{ value: a, label: A }, { value: b, label: B }]));
+}
+/** ★2 le milieu sur la règle. Piège : le milieu décalé d'un centimètre. */
+function vfMilieu() {
+  const [A, M, B] = lettres(3);
+  const a = entre(0, 4), L = 2 * entre(2, 4), b = a + L, m = a + L / 2;
+  const vrai = V.pile(), x = vrai ? m : m + V.rc([1, -1]);
+  return V.vf(`Vrai ou faux : ${M} est le milieu du segment.`, vrai, `De ${A} à ${M} : ${x - a} cm ; de ${M} à ${B} : ${b - x} cm. ${vrai ? `C'est pareil : ${M} est le milieu.` : `Ce n'est pas pareil : ${M} n'est pas le milieu.`}`, regle([{ value: a, label: A }, { value: x, label: M }, { value: b, label: B }]));
+}
+droitesSegmentsBank.push(
+  V.gabVf(ND, DR, "ce1_droite_segment_reconnaitre_tpl_vf_trait", 1, "Un segment s'arrête à ses deux bouts. Une droite traverse tout.", vfTrait),
+  V.gabVf(ND, DA, "ce1_droite_alignement_regle_tpl_vf_alignes", 1, "Pose le bord de la règle sur les deux points du bout.", vfAlignes),
+  V.gabVf(ND, DT, "ce1_droite_segment_tracer_tpl_vf_longueur", 1, "Le segment part du 0 : lis le nombre au bout.", () => vfLongueur(true)),
+  V.gabVf(ND, DT, "ce1_droite_segment_tracer_tpl_vf_regle", 2, "Le segment ne part pas du 0 : compte les centimètres.", () => vfLongueur(false)),
+  V.gabVf(ND, DM, "ce1_droite_milieu_tpl_vf_milieu", 2, "Le milieu est à la même distance des deux bouts.", vfMilieu),
+);
