@@ -30,6 +30,7 @@
 // différence entre $P_A(B)$ et $P_B(A)$.
 
 import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { ent, gabaritVf, nbL, nbT, pile, r6, un, vf } from "../../seconde/maths/vf-dessin";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
@@ -584,7 +585,235 @@ const TESTS: readonly TestDiag[] = [
   { sujet: "Détecteur de pannes de smartphones", objets: "smartphones", mal: "En panne", bien: "En état", sig: "Renvoyé à l'atelier", nonSig: "Vendu", fp: "renvoyés à l'atelier alors qu'ils marchent", fn: "vendus alors qu'ils sont en panne", vp: "en panne et bien renvoyés", signales: "renvoyés à l'atelier", pct: "est réellement en panne" },
 ];
 
+// =====================================================================
+// ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN (comme du CP à la 4e).
+// Frédéric : « trop de phrases ; il manque des questions courtes, style vrai
+// ou faux, avec dessin » ; « il y a des élèves faibles » ; « adapte le même
+// système de la terminale jusqu'au CP ». La phrase, courte, se vérifie en
+// LISANT l'arbre pondéré (ou le tableau d'effectifs) : P_A(B) n'est pas
+// P(A ∩ B), une branche qui manque, un chemin, les probabilités totales,
+// l'indépendance. Aides : ../../seconde/maths/vf-dessin.ts ; correcteur :
+// correcteurs/vf-probabilites-conditionnelles.ts.
+// =====================================================================
+const gabVfArbre = gabaritVf("stmg", "proba_arbre");
+const gabVfChemin = gabaritVf("stmg", "proba_arbre_calcul");
+const gabVfIndep = gabaritVf("stmg", "proba_independance");
+const gabVfCondTab = gabaritVf("stmg", "proba_conditionnelle_tableau");
+const gabVfEpreuves = gabaritVf("stmg", "proba_epreuves_independantes");
+/** Le trait des contraires sur l'arbre (texte) : A̅ ; dans les phrases : $\bar{A}$. */
+const BARRE_VF = "̄";
+const barL = (x: string) => `\\bar{${x}}`;
+const dixiemeVf = () => ent(1, 9) / 10;
+/** Les six probabilités d'un arbre à deux niveaux : [P(X), P(X̄), P_X(Y), P_X(Ȳ), P_X̄(Y), P_X̄(Ȳ)]. */
+function sixVf(pX: number, pYX: number, pYnX: number): number[] {
+  return [pX, 1 - pX, pYX, 1 - pYX, pYnX, 1 - pYnX].map(r6);
+}
+/** L'arbre dessiné ; `cache` = l'indice (0 à 5) de la branche remplacée par « ? ». */
+function arbreVf(p: number[], X = "A", Y = "B", cache = -1): CanvasFigure {
+  const w = (k: number) => (k === cache ? "?" : nbT(p[k]));
+  const fils = (k: number) => [
+    { label: Y, proba: w(k) },
+    { label: Y + BARRE_VF, proba: w(k + 1) },
+  ];
+  return {
+    kind: "arbre_proba",
+    titre: "Arbre pondéré",
+    racineEnfants: [
+      { label: X, proba: w(0), enfants: fils(2) },
+      { label: X + BARRE_VF, proba: w(1), enfants: fils(4) },
+    ],
+  } as CanvasFigure;
+}
+/** ★1 : ce que porte une branche du second niveau. Pièges : P(X ∩ Y), P(Y), P_Y(X). */
+function genVfArbreNotation() {
+  const p = sixVf(dixiemeVf(), dixiemeVf(), dixiemeVf());
+  const X = pile() ? "A" : barL("A");
+  const Y = pile() ? "B" : barL("B");
+  const juste = `P_{${X}}(${Y})`;
+  const vrai = pile();
+  const n = vrai ? juste : un([`P(${X} \\cap ${Y})`, `P(${Y})`, `P_{${Y}}(${X})`]);
+  return vf(
+    `Vrai ou faux : la branche de $${X}$ vers $${Y}$ porte $${n}$.`,
+    vrai,
+    `Une branche du second niveau porte une probabilité conditionnelle : celle de $${Y}$ sachant $${X}$, notée $${juste}$.`,
+    arbreVf(p),
+  );
+}
+/** ★1 : la branche « ? » = 1 − sa sœur. Pièges : la sœur elle-même, ±0,1. */
+function genVfArbreCompleter() {
+  const p = sixVf(dixiemeVf(), dixiemeVf(), dixiemeVf());
+  const k = ent(0, 5);
+  const soeur = k % 2 ? k - 1 : k + 1;
+  const juste = p[k];
+  const faux = [p[soeur], r6(juste + 0.1), r6(juste - 0.1)].filter((x) => x !== juste && x > 0 && x < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : la branche « ? » porte $${nbL(v)}$.`,
+    vrai,
+    `Les branches issues d'un même nœud ont pour somme $1$ : $1 - ${nbL(p[soeur])} = ${nbL(juste)}$.`,
+    arbreVf(p, "A", "B", k),
+  );
+}
+/** ★1 : l'arbre est-il bien pondéré (chaque nœud : somme 1) ? */
+function genVfArbrePondere() {
+  const p = sixVf(dixiemeVf(), dixiemeVf(), dixiemeVf());
+  const vrai = pile();
+  if (!vrai) {
+    const k = ent(0, 5);
+    p[k] = r6(p[k] + (p[k] >= 0.9 ? -0.1 : p[k] <= 0.1 ? 0.1 : un([0.1, -0.1])));
+  }
+  return vf(
+    `Vrai ou faux : les probabilités de cet arbre sont cohérentes.`,
+    vrai,
+    vrai ? `Sur chaque nœud, les branches font $1$ en tout : l'arbre est bien pondéré.` : `Sur un des nœuds, les deux branches ne font pas $1$ en tout.`,
+    arbreVf(p),
+  );
+}
+/** ★1 : la probabilité d'un chemin = produit des branches. Pièges : la somme, la branche seule. */
+function genVfChemin() {
+  const p = sixVf(dixiemeVf(), dixiemeVf(), dixiemeVf());
+  const i = ent(0, 1), j = ent(0, 1);
+  const X = i ? barL("A") : "A", Y = j ? barL("B") : "B";
+  const a = p[i], b = p[2 + 2 * i + j];
+  const juste = r6(a * b);
+  const faux = [r6(a + b), b, a].filter((x) => x !== juste && x < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(`Vrai ou faux : $P(${X} \\cap ${Y}) = ${nbL(v)}$.`, vrai, `On multiplie les branches du chemin : $${nbL(a)} \\times ${nbL(b)} = ${nbL(juste)}$.`, arbreVf(p));
+}
+/** ★2 : probabilités totales. Pièges : additionner les branches seules, un seul chemin. */
+function genVfTotales(contraire: boolean) {
+  return () => {
+    const p = sixVf(dixiemeVf(), dixiemeVf(), dixiemeVf());
+    const j = contraire ? 1 : 0;
+    const Y = contraire ? barL("B") : "B";
+    const c1 = r6(p[0] * p[2 + j]), c2 = r6(p[1] * p[4 + j]);
+    const juste = r6(c1 + c2);
+    const faux = [r6(p[2 + j] + p[4 + j]), c1, c2].filter((x) => x !== juste && x > 0 && x < 1);
+    const vrai = pile() || !faux.length;
+    const v = vrai ? juste : un(faux);
+    return vf(
+      `Vrai ou faux : $P(${Y}) = ${nbL(v)}$.`,
+      vrai,
+      `Deux chemins mènent à $${Y}$ : $${nbL(p[0])} \\times ${nbL(p[2 + j])} + ${nbL(p[1])} \\times ${nbL(p[4 + j])} = ${nbL(juste)}$.`,
+      arbreVf(p),
+    );
+  };
+}
+/** ★2 : indépendance lue sur l'arbre : P_A(B) = P_Ā(B) ? */
+function genVfIndepArbre() {
+  const pYX = dixiemeVf();
+  const vrai = pile();
+  let pYnX = vrai ? pYX : dixiemeVf();
+  while (!vrai && pYnX === pYX) pYnX = dixiemeVf();
+  const p = sixVf(dixiemeVf(), pYX, pYnX);
+  return vf(
+    `Vrai ou faux : sur cet arbre, $A$ et $B$ sont indépendants.`,
+    vrai,
+    `$P_{A}(B) = ${nbL(pYX)}$ et $P_{\\bar{A}}(B) = ${nbL(pYnX)}$ : ${vrai ? "égales, donc savoir $A$ ne change rien à $B$" : "différentes, donc savoir $A$ change la probabilité de $B$"}.`,
+    arbreVf(p),
+  );
+}
+/** Le tableau d'effectifs A / Ā × B / B̄, avec ses totaux. */
+function tableauVfP(a: number, b: number, c: number, d: number): CanvasFigure {
+  return {
+    kind: "tableau_donnees",
+    title: "Effectifs",
+    headers: ["", "B", "B" + BARRE_VF, "Total"],
+    rows: [
+      { label: "A", values: [a, b, a + b].map(String) },
+      { label: "A" + BARRE_VF, values: [c, d, c + d].map(String) },
+      { label: "Total", values: [a + c, b + d, a + b + c + d].map(String) },
+    ],
+  } as CanvasFigure;
+}
+/** ★2 : indépendance lue sur le tableau (proportions de B égales dans A et dans Ā). */
+function genVfIndepTableau() {
+  const r1 = 10 * ent(2, 6), r2 = 10 * ent(2, 6), qq = ent(2, 8) / 10;
+  let a = r6(r1 * qq), b = r1 - a;
+  const c = r6(r2 * qq), d = r2 - c;
+  const vrai = pile();
+  if (!vrai) {
+    const e = b > 5 ? 5 : -5;
+    a += e;
+    b -= e;
+  }
+  return vf(
+    `Vrai ou faux : $A$ et $B$ sont indépendants.`,
+    vrai,
+    `$P_{A}(B) = \\dfrac{${a}}{${a + b}}$ et $P_{\\bar{A}}(B) = \\dfrac{${c}}{${c + d}}$ : ${vrai ? "égales, $A$ et $B$ sont indépendants" : "différentes, $A$ et $B$ ne sont pas indépendants"}.`,
+    tableauVfP(a, b, c, d),
+  );
+}
+const net2Vf = (x: number) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-9 && x > 0 && x < 1;
+/** ★2 : P_A(B) sur le tableau = case ÷ total de la ligne A. Pièges : P_B(A), P(A ∩ B). */
+function genVfCondTableau() {
+  for (;;) {
+    const [a, b, c, d] = [0, 0, 0, 0].map(() => 5 * ent(1, 12));
+    const juste = a / (a + b);
+    const faux = [a / (a + c), a / (a + b + c + d)].filter((x) => net2Vf(x) && Math.abs(x - juste) > 1e-9);
+    if (!net2Vf(juste) || !faux.length) continue;
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    return vf(`Vrai ou faux : $P_{A}(B) = ${nbL(v)}$.`, vrai, `Parmi les $${a + b}$ de $A$, $${a}$ sont dans $B$ : $P_{A}(B) = \\dfrac{${a}}{${a + b}} = ${nbL(juste)}$.`, tableauVfP(a, b, c, d));
+  }
+}
+/** ★1 : P(A ∩ B) sur le tableau = case ÷ effectif total. Piège : ÷ total de la ligne. */
+function genVfInterTableau() {
+  for (;;) {
+    const [a, b, c, d] = [0, 0, 0, 0].map(() => 5 * ent(1, 12));
+    const g = a + b + c + d;
+    const juste = a / g;
+    const faux = [a / (a + b), a / (a + c)].filter((x) => net2Vf(x) && Math.abs(x - juste) > 1e-9);
+    if (!net2Vf(juste) || !faux.length) continue;
+    const vrai = pile();
+    const v = vrai ? juste : un(faux);
+    return vf(`Vrai ou faux : $P(A \\cap B) = ${nbL(v)}$.`, vrai, `$${a}$ individus sont à la fois dans $A$ et dans $B$, sur $${g}$ : $\\dfrac{${a}}{${g}} = ${nbL(juste)}$.`, tableauVfP(a, b, c, d));
+  }
+}
+/** ★1 : deux épreuves identiques indépendantes, une issue = produit. Pièges : la somme, une seule branche. */
+function genVfEpreuvesIssue() {
+  const s = dixiemeVf();
+  const p = sixVf(s, s, s);
+  const i = ent(0, 1), j = ent(0, 1);
+  const a = p[i], b = p[2 + 2 * i + j];
+  const juste = r6(a * b);
+  const faux = [r6(a + b), a, b].filter((x) => x !== juste && x < 1);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  const issue = `${i ? barL("S") : "S"}${j ? barL("S") : "S"}`;
+  return vf(`Vrai ou faux : l'issue $${issue}$ a pour probabilité $${nbL(v)}$.`, vrai, `On multiplie le long du chemin : $${nbL(a)} \\times ${nbL(b)} = ${nbL(juste)}$.`, arbreVf(p, "S", "S"));
+}
+/** ★2 : exactement un succès sur deux épreuves = 2p(1 − p). Piège : un seul des deux chemins. */
+function genVfEpreuvesUn() {
+  const s = dixiemeVf();
+  const p = sixVf(s, s, s);
+  const juste = r6(2 * s * (1 - s));
+  const faux = [r6(s * (1 - s)), r6(s * s), r6((1 - s) * (1 - s))].filter((x) => x !== juste);
+  const vrai = pile() || !faux.length;
+  const v = vrai ? juste : un(faux);
+  return vf(
+    `Vrai ou faux : obtenir exactement un $S$ a pour probabilité $${nbL(v)}$.`,
+    vrai,
+    `Deux chemins : $S\\bar{S}$ et $\\bar{S}S$, chacun $${nbL(s)} \\times ${nbL(r6(1 - s))} = ${nbL(r6(s * (1 - s)))}$ ; en tout $${nbL(juste)}$.`,
+    arbreVf(p, "S", "S"),
+  );
+}
+
 export const probabilitesConditionnellesBank: TutorBankItemV4[] = [
+  gabVfArbre("stmg_probaT_interpreter_tpl_vf_notation", "probaT_arbre_interpreter", 1, "Une branche du second niveau porte une probabilité « sachant » : P_A(B).", genVfArbreNotation),
+  gabVfArbre("stmg_probaT_completer_tpl_vf_manque", "probaT_arbre_completer", 1, "Les branches issues d'un même nœud font 1 en tout.", genVfArbreCompleter),
+  gabVfArbre("stmg_probaT_ponderer_tpl_vf_coherent", "probaT_arbre_ponderer", 1, "Vérifie chaque nœud : ses branches doivent faire 1 en tout.", genVfArbrePondere),
+  gabVfChemin("stmg_probaT_chemin_tpl_vf_produit", "probaT_chemin", 1, "La probabilité d'un chemin : on MULTIPLIE les branches.", genVfChemin),
+  gabVfChemin("stmg_probaT_totales_tpl_vf_totales", "probaT_probabilites_totales", 2, "Additionne les chemins qui mènent à l'événement.", genVfTotales(false)),
+  gabVfChemin("stmg_probaT_somme_tpl_vf_contraire", "probaT_somme_chemins", 2, "Repère tous les chemins qui finissent par B barre et additionne-les.", genVfTotales(true)),
+  gabVfIndep("stmg_probaT_indep_def_tpl_vf_arbre", "probaT_indep_definition", 2, "Indépendants : la probabilité de B est la même sachant A ou sachant A barre.", genVfIndepArbre),
+  gabVfIndep("stmg_probaT_indep_justifier_tpl_vf_tableau", "probaT_indep_justifier", 2, "Compare la proportion de B dans la ligne A et dans la ligne A barre.", genVfIndepTableau),
+  gabVfCondTab("stmg_probaC_calculer_tpl_vf_sachant", "probaC_calculer_tableau", 2, "P_A(B) : la case A et B divisée par le total de la ligne A.", genVfCondTableau),
+  gabVfCondTab("stmg_probaC_notation_tpl_vf_inter", "probaC_notation", 1, "P(A ∩ B) : la case A et B divisée par l'effectif total.", genVfInterTableau),
+  gabVfEpreuves("stmg_probaI_produit_tpl_vf_issue", "probaI_produit", 1, "Épreuves indépendantes : on multiplie le long du chemin.", genVfEpreuvesIssue),
+  gabVfEpreuves("stmg_probaI_bernoulli_tpl_vf_un", "probaI_bernoulli_repetition", 2, "Exactement un succès : deux chemins, on les additionne.", genVfEpreuvesUn),
   /* ═══════════════════ probaC_reconnaitre ═══════════════════ */
 
   {
