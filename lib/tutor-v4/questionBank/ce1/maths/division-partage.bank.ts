@@ -31,6 +31,7 @@
 // ⚠️ PAS DE QUESTION À RÉDIGER : `applyMathsKeyboardFree` retire les items
 // `format: "open"`. Un CE1 clique, il ne tape pas.
 
+import * as V from "./vrai-faux-ce1";
 import type { DifficultyLevel, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import {
   type Q,
@@ -663,3 +664,41 @@ export const divisionPartageBank: TutorBankItemV4[] = [
     },
   ),
 ];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ⭐ 11/12/2026 — VRAI OU FAUX COURTS SUR LE DESSIN (comme la 6e, la 5e, la 4e).
+// Frédéric : « trop de phrases, il manque des questions courtes, vrai ou faux,
+// avec dessin » ; « il y a des élèves faibles ». Une collection rangée par 5 ;
+// la part ni le reste ne sont écrits. Pièges : donner le nombre d'enfants,
+// une part de trop, le quotient pris pour le reste.
+// Correcteurs : correcteurs/division-partage.ts (recomptent la collection).
+// ═══════════════════════════════════════════════════════════════════════════
+/** ★1 partage en parts égales. */
+function vfChacun() {
+  const o = V.uneChose();
+  const k = V.ri(2, 4), p = V.ri(2, 5), n = k * p;
+  const vrai = V.pile();
+  const d = vrai ? p : V.piege(p, [k, p + 1, p - 1, n - k]);
+  return V.vf(`Vrai ou faux : partagé entre ${k}, chacun en a ${d}.`, vrai, `${n} partagé en ${k} parts égales : ${p} chacun, car ${k} × ${p} = ${n}.`, V.collections([{ quoi: o.quoi, n }]));
+}
+/** ★1 groupement : des paquets de 2, 5 ou 10. */
+function vfPaquets() {
+  const o = V.uneChose();
+  const g = V.rc([2, 5, 10]), p = V.ri(2, g === 10 ? 2 : g === 5 ? 4 : 8), n = g * p;
+  const vrai = V.pile();
+  const d = vrai ? p : V.piege(p, [p + 1, p - 1, n - g, g === 2 ? p + 2 : p * 2]);
+  return V.vf(`Vrai ou faux : on fait ${d} paquets de ${g}.`, vrai, `${p} paquets de ${g} : ${p} × ${g} = ${n}.`, V.collections([{ quoi: o.quoi, n }]));
+}
+/** ★2 le reste du partage. Pièges : la part, un de plus. */
+function vfReste() {
+  const o = V.uneChose();
+  const k = V.ri(2, 4), p = V.ri(2, 4), r = V.ri(1, k - 1), n = k * p + r;
+  const vrai = V.pile();
+  const d = vrai ? r : V.piege(r, [p, r + 1, k - r, k]);
+  return V.vf(`Vrai ou faux : partagé entre ${k}, il en reste ${d}.`, vrai, `${k} × ${p} = ${k * p}, et ${n} − ${k * p} = ${r} : il en reste ${r}.`, V.collections([{ quoi: o.quoi, n }]));
+}
+divisionPartageBank.push(
+  V.gabVf("division_partage", "ce1_division_partage", "ce1_division_partage_tpl_vf_chacun", 1, "Distribue un par un, chacun son tour.", vfChacun),
+  V.gabVf("division_partage", "ce1_division_groupement", "ce1_division_groupement_tpl_vf_paquets", 1, "Entoure les paquets dans ta tête, puis compte-les.", vfPaquets),
+  V.gabVf("division_partage", "ce1_division_reste", "ce1_division_reste_tpl_vf_reste", 2, "Distribue autant que possible : ce qui ne suffit plus, c'est le reste.", vfReste),
+);
