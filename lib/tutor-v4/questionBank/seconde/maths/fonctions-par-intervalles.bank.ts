@@ -7,6 +7,7 @@ import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { court, entre, expl, fabrique, nL, qcm, un } from "../../lycee-commun";
 import { aff, BLEU, droiteL, fracL, interL, nz, repere, va, type Pt } from "./themes-3-pays-ecritures";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
+import { gabaritVf, ligneBrisee, nbL, pile, repere as repereVf, vf } from "./vf-dessin";
 
 const tpl = fabrique("seconde", "fonctions_par_intervalles", "2de_");
 const MP = "fct_par_intervalles";
@@ -135,7 +136,123 @@ const MOBS: Mob[] = [
   { d: (a, b) => `Un ascenseur passe devant le palier d'un étage. Sa distance à ce palier, en m, après $t$ secondes, est $d(t) = ${va(`${a}t - ${b}`)}$.`, u: "secondes" },
 ];
 
+/* ───────────────── ⭐ 11/12/2026 — VRAI OU FAUX SUR LE DESSIN ─────────────────
+   Frédéric : « trop de phrases ; il manque des questions courtes, style vrai ou faux,
+   avec dessin » ; « il y a des élèves faibles » ; « adapte le même système de la
+   terminale jusqu'au CP ». La ligne brisée, l'escalier (point plein, point creux) ou
+   le V de |ax + b| : la réponse se LIT. Aides : ./vf-dessin.ts ;
+   correcteur : correcteurs/vf-fonctions-par-intervalles.ts. */
+
+const gabVfPi = gabaritVf("seconde", "fonctions_par_intervalles");
+const COURBE_F = "Courbe de f";
+/** La valeur de la ligne brisée en x (NaN hors du tracé). */
+function surBrisee(pts: Pt[], x: number): number {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const a = pts[i], b = pts[i + 1];
+    if (x >= a.x && x <= b.x) return a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x);
+  }
+  return NaN;
+}
+const figVfB = (pts: Pt[]) => ({ ...repereVf(-6, 6, -6, 6, [ligneBrisee("f", pts)]), titre: COURBE_F }) as CanvasFigure;
+/** L'escalier : un palier par courbe, creux à gauche, plein à droite (tranche commencée). */
+function figVfEsc(e: Esc): CanvasFigure {
+  const courbes = e.vals.map((y, i) => ligneBrisee(`p${i}`, [{ x: e.bornes[i], y }, { x: e.bornes[i + 1], y }]));
+  const points = e.vals.flatMap((y, i) => [{ x: e.bornes[i], y, ouvert: true, couleur: BLEU }, { x: e.bornes[i + 1], y, couleur: BLEU }]);
+  return { ...repereVf(-1, Math.max(...e.bornes) + 1, -1, 9, courbes, points), titre: COURBE_F } as CanvasFigure;
+}
+/** ★1 : f(x0) = y lu sur la ligne brisée. Pièges : une case à côté, f(−x0), l'abscisse prise pour l'ordonnée. */
+function genVfPiImage() {
+  for (;;) {
+    const pts = brisee();
+    const xs = [-4, -3, -2, -1, 0, 1, 2, 3, 4].filter((x) => Number.isInteger(surBrisee(pts, x)));
+    if (!xs.length) continue;
+    const x0 = un(xs);
+    const juste = surBrisee(pts, x0);
+    const pieges = [juste + 1, juste - 1, surBrisee(pts, -x0), x0].filter((v) => Number.isInteger(v) && v !== juste && Math.abs(v) <= 6);
+    const vrai = pile();
+    const y = vrai ? juste : un(pieges);
+    return vf(`Vrai ou faux : $f(${nbL(x0)}) = ${nbL(y)}$.`, vrai, `Au-dessus (ou au-dessous) de $x = ${nbL(x0)}$, la ligne passe à la hauteur $${nbL(juste)}$.`, figVfB(pts));
+  }
+}
+/** ★1 : f(x) lu sur l'escalier, souvent à une borne. Piège : le palier du point creux. */
+function genVfPiPalier() {
+  const e = escalier();
+  const n = e.vals.length;
+  const borne = Math.random() < 0.7;
+  const k = entre(1, n);
+  const x = borne ? e.bornes[k] : e.bornes[k - 1] + (e.bornes[k] - e.bornes[k - 1]) / 2;
+  const juste = e.vals[k - 1];
+  const pieges = [...(borne && k < n ? [e.vals[k]] : []), juste + 1, juste - 1].filter((v) => v !== juste && v >= 0);
+  const vrai = pile();
+  const y = vrai ? juste : un(pieges);
+  return vf(
+    `Vrai ou faux : $f(${nbL(x)}) = ${y}$.`,
+    vrai,
+    borne
+      ? `En $x = ${nbL(x)}$, le point plein est sur le palier de hauteur $${juste}$ ; un point creux n'appartient pas à la courbe.`
+      : `$${nbL(x)}$ est sous le palier de hauteur $${juste}$ : $f$ y est constante.`,
+    figVfEsc(e),
+  );
+}
+/** ★2 : coefficient directeur d'un segment. Pièges : le signe, l'inverse Δx/Δy, Δy seul. */
+function genVfPiCoef() {
+  const pts = brisee();
+  const i = entre(0, pts.length - 2);
+  const A = pts[i], B = pts[i + 1];
+  const dx = B.x - A.x, dy = B.y - A.y;
+  const m = dy / dx;
+  const pieges = [-m, dx / dy, dy, m + 1].filter((v) => Number.isFinite(v) && Number.isInteger(v * 2) && v !== m);
+  const vrai = pile();
+  const v = vrai ? m : un(pieges);
+  return vf(
+    `Vrai ou faux : sur $[${A.x}\\,;${B.x}]$, le coefficient directeur vaut $${nbL(v)}$.`,
+    vrai,
+    `De $x = ${A.x}$ à $x = ${B.x}$, on avance de $${dx}$ et la hauteur change de $${dy}$ : $${dy} \\div ${dx} = ${nbL(m)}$.`,
+    figVfB(pts),
+  );
+}
+/** Le V de c + a|x − k|, découpé au cadre. */
+const figVfV = (a: number, k: number, c: number) => ({ ...repereVf(-7, 7, -5, 7, [ligneBrisee("f", VVV(a, k, c))]), titre: COURBE_F }) as CanvasFigure;
+/** ★1 : le minimum du V, son abscisse ou sa valeur. Pièges : l'une pour l'autre, −k, une case à côté. */
+function genVfAbsSommet() {
+  for (;;) {
+    const a = un([1, 2, 3]), k = nz(-4, 4), c = entre(-3, 3);
+    if (c === k) continue;
+    const ou = pile();
+    const juste = ou ? k : c;
+    const pieges = (ou ? [c, -k, k + 1] : [k, c + 1, c - 1]).filter((v) => v !== juste);
+    const vrai = pile();
+    const v = vrai ? juste : un(pieges);
+    return vf(
+      ou ? `Vrai ou faux : $f$ atteint son minimum en $x = ${v}$.` : `Vrai ou faux : le minimum de $f$ vaut $${v}$.`,
+      vrai,
+      `La pointe du V est le point $(${k}\\,;${c})$ : le minimum vaut $${c}$, atteint en $x = ${k}$.`,
+      figVfV(a, k, c),
+    );
+  }
+}
+/** |a x + b| écrit : « |2x - 6| ». */
+const absL = (a: number, b: number) => `|${a === 1 ? "" : a}x ${b < 0 ? "-" : "+"} ${Math.abs(b)}|`;
+/** ★2 : f(x) = |ax + b| ? Pièges : le signe de b (pointe en −k), la pente oubliée, une pente de trop. */
+function genVfAbsExpression() {
+  const a = un([1, 2, 3]), k = nz(-4, 4), b = -a * k;
+  const pieges: [number, number][] = [[a, -b], a === 1 ? [2, -2 * k] : [1, -k], [a + 1, -(a + 1) * k]];
+  const vrai = pile();
+  const [p, q] = vrai ? [a, b] : un(pieges);
+  return vf(
+    `Vrai ou faux : $f(x) = ${absL(p, q)}$.`,
+    vrai,
+    `La pointe est en $x = ${k}$, là où $${absL(a, b).slice(1, -1)} = 0$, et chaque branche monte de $${a}$ quand on s'éloigne de $1$ : $f(x) = ${absL(a, b)}$.`,
+    figVfV(a, k, 0),
+  );
+}
+
 export const fonctionsParIntervallesBank: TutorBankItemV4[] = [
+  gabVfPi("2de_fct_par_intervalles_tpl_vf_image", MP, 1, "Pars de x, monte ou descends jusqu'à la ligne, lis la hauteur.", genVfPiImage),
+  gabVfPi("2de_fct_par_intervalles_tpl_vf_palier", MP, 1, "À une borne, seul le point plein compte : le point creux n'appartient pas au palier.", genVfPiPalier),
+  gabVfPi("2de_fct_par_intervalles_tpl_vf_coef", MP, 2, "Sur le segment : de combien la hauteur change-t-elle quand x avance de 1 ?", genVfPiCoef),
+  gabVfPi("2de_abs_affine_morceaux_tpl_vf_sommet", MA, 1, "Le minimum, c'est la pointe du V : son abscisse, puis sa hauteur.", genVfAbsSommet),
+  gabVfPi("2de_abs_affine_morceaux_tpl_vf_expression", MA, 2, "La pointe est là où le contenu s'annule ; la pente d'une branche donne le coefficient de x.", genVfAbsExpression),
   /* ═════════════════ fct_par_intervalles ═════════════════ */
   tpl(MP, 1, 1, "Regarde d'abord dans quel intervalle se trouve x.", () => {
     const n = un(NOMS);
