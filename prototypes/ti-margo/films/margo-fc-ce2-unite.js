@@ -45,7 +45,9 @@ function terrainFc30E(c){ c.fillStyle='#a5d8ff'; c.fillRect(-200,-200,1456,1120)
 function gateauFc30E(c,x,y,r,n,z=1){ if(z<=0) return;
   disquePartsE(c,x,y,r,n,0,{fond:'#a0622d',bord:'#fff4e6',z,garniture:(c,cx,cy,R,a0,da)=>{ const am=a0+da/2;
     c.fillStyle='#fff4e6'; c.beginPath(); c.arc(cx+Math.cos(am)*R*.7,cy+Math.sin(am)*R*.7,R*.07,0,7); c.fill();
-    c.fillStyle='#e03131'; c.beginPath(); c.arc(cx+Math.cos(am)*R*.7,cy+Math.sin(am)*R*.7-R*.05,R*.04,0,7); c.fill(); }}); }
+    c.fillStyle='#e03131'; c.beginPath(); c.arc(cx+Math.cos(am)*R*.7,cy+Math.sin(am)*R*.7-R*.05,R*.04,0,7); c.fill(); }});
+  if(n>1){ const R=r*Math.min(1.15,z); c.strokeStyle='#fff4e6'; c.lineWidth=Math.max(8,R*.06); c.lineCap='round'; c.beginPath();
+    for(let i=0;i<n;i++){ const a=-Math.PI/2+i*2*Math.PI/n; c.moveTo(x,y); c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R); } c.stroke(); } }
 
 FILMS['unite']=function(outils){
   const NBSP=' ';
