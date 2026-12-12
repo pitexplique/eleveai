@@ -12,7 +12,7 @@ Modèle : la fin du CE1, `REPRISE-ti-margo-ce1-fin.md` (même chaîne, mêmes ou
 | 1 | Nombres jusqu'à 10 000 + addition-soustraction | `ce2_entier_*` (7), `ce2_addition_posee`, `ce2_soustraction_posee`, `ce2_add_sous_*` (4) | 13 | `SCRIPTS-ti-margo-ce2-nombres-addition.md` | `margo-na-ce2[-paysage]` | 24/05 → 05/06/2028 (réservé 09/12) |
 | 2 | Multiplication + division + calcul multiplicatif | `ce2_tables_*` (2), `ce2_multiplication_*` (5), `ce2_division_*` (5), `ce2_calcul_doubles_moities`, `ce2_calcul_multiplier_4_8`, `ce2_calcul_multiples_25`, `ce2_calcul_distributivite` | 16 | `SCRIPTS-ti-margo-ce2-multiplication-division.md` | `margo-md-ce2[-paysage]` | 06/06 → 21/06/2028 (réservé 09/12) |
 | 3 | Fractions + calcul mental additif | `ce2_fraction_*` (10), `ce2_calcul_complements`, `ce2_calcul_decomposer`, `ce2_calcul_ajouter_9_19`, `ce2_calcul_soustraire_9_19`, `ce2_calcul_dizaines_entieres`, `ce2_calcul_fluence`, `ce2_calcul_defi` | 17 | `SCRIPTS-ti-margo-ce2-fractions-calcul.md` | `margo-fc-ce2[-paysage]` | 24/06 → 10/07/2028 (réservé 12/12) |
-| 4 | Durées + données | `ce2_duree_*` (6), `ce2_donnees_*` (8) | 14 | | | |
+| 4 | Durées + données | `ce2_duree_*` (6), `ce2_donnees_*` (8) | 14 | `SCRIPTS-ti-margo-ce2-durees-donnees.md` | `margo-dd-ce2[-paysage]` | 11/07 → 24/07/2028 (réservé 12/12) |
 | 5 | Droites, angles et figures planes | `ce2_droite_*`, `ce2_angle_*`, `ce2_segments_codage` (6), `ce2_figure_*` (7) | 13 | | | |
 | 6 | Repérage, symétrie et algorithmique | `ce2_reperage_*` (4), `ce2_symetrie_*` (4), `ce2_algo_*` (5) | 13 | | | |
 
@@ -48,3 +48,6 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   préambule du script). Socle : 34 JSON `manim/voix/margo-fc-ce2-*`, 255 WAV, instants `films/margo-fc-ce2[-paysage]-cues.js`, séries
   `films/margo-fc-ce2[-paysage].json/.js`, sorties `manim/sorties/margo-fc/<num>-ce2-<ep>/`. Consignes des filles, durées, état :
   dossier de notes local_f3c4484b…/ce2-fin/ (consignes-filles-lot3.md, durees-wav-fc.json, filles-etat-lot3.md). Filles : après le feu vert du chef.
+- [ ] 12/12 après-midi (relève de la mère, local_8925737b) : voix du lot 4 écrites (14 micros, n° 47 à 60, 42 questions : 14 A / 14 B / 14 C,
+  vérifié par `verifier-voix.py` : aucune erreur). 14 métiers manuels absents du TEXTE ENTIER des 17 scripts Ti Margo. YouTube 11/07 → 24/07/2028
+  réservé. À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
