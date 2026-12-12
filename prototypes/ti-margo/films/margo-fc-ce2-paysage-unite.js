@@ -157,10 +157,10 @@ FILMS['unite']=function(outils){
     tab.maj();
   }
   /* Q1 : trois quiches l'une sous l'autre à gauche, A (6 égales), B (6 pas égales), C (5 égales) ; les réponses à droite de chacune */
-  function question1(c,T){ const enR=T>=r1, Y=[190,395,600], r=97, x=enR?165:192;
+  function question1(c,T){ const enR=T>=r1, Y=[190,397,604], r=93, x=enR?165:192;
     const lu=(k)=>enR&&((k===0&&T>=tSixR&&T<tBR)||(k===1&&T>=tBR&&T<tCR)||(k===2&&T>=tCR));
     [[Q6,'A'],[Q6i,'B'],[Q5,'C']].forEach(([ang,L],k)=>{ if(T>=mq1(L)||enR){ quicheFc30PE(c,x,Y[k],r,ang,{z:enR?1:zoom(T,mq1(L),.4),lueur:()=>lu(k)?.9:0}); lettreFc30PE(c,L,enR?18:54,Y[k],{lueur:lu(k)}); } });
-    if(!enR){ if(T>=tSixiemesQ) etiquetteME(c,'en sixièmes ?',270,52,50,{z:zoom(T,tSixiemesQ,.45),coul:ROSE,lueur:1}); return; }
+    if(!enR){ if(T>=tSixiemesQ) etiquetteME(c,'en sixièmes ?',270,42,46,{z:zoom(T,tSixiemesQ,.45),coul:ROSE,lueur:1}); return; }
     const zz=(t)=>Math.min(1.06,zoom(T,t,.4));
     if(T>=tSixR){ ecrire(c,'6 parts',352,Y[0]-26,42*zz(tSixR),OK); ecrire(c,'égales',352,Y[0]+26,42*zz(tEgalesR),OK); }
     if(T>=tSixiemeR) fractionE(c,1,6,468,Y[0],44,{coul:J,z:zoom(T,tSixiemeR,.4)});

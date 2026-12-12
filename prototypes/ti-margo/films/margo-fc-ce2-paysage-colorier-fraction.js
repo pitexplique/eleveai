@@ -158,9 +158,9 @@ FILMS['colorier-fraction']=function(outils){
     commandeFc32PE(c,T,256,100,7,10,tSeptQ,tDixiemesQ,tBleuQ2,{w:460});
     const nb=(i)=>{ if(i<4) return T>=tQuatreQ||enR?1:0; if(i<7&&enR) return entreE(T,tTroisR2+(i-4)*.2,tTroisR2+(i-4)*.2+.25); return 0; };
     if(T>=mq2('Ici')||enR) grilleFc32PE(c,270,320,450,220,5,2,nb,{z:enR?1:zoom(T,mq2('Ici'),.4),lueur:(i)=>enR&&T>=tSixR&&i>=4?.8:(T>=tQuatreQ&&!enR&&i<4?.6:0)});
-    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'encore ? carrés bleus',262,540,54,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
+    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'encore ? carrés bleus',226,540,50,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
     ligneFc32PE(c,T,256,520,[['4',tQuatre2R,BLc],['+',tPlusR,B],['3',tTroisR2,OK],['=',tSept3R,B],['7',tSept3R,BLc]],88,480);
-    if(T>=tSixR){ const X=ligneFc32PE(c,T,256,650,[['6',tSixR,RG],['les carrés blancs',tBlancsR,RG]],58,480); barreFc32PE(c,X[0][0]-8,650,X[0][1]+8,650,(T-tSixR)/.4); }
+    if(T>=tSixR){ const X=ligneFc32PE(c,T,256,650,[['6',tSixR,RG],[' les carrés blancs',tBlancsR,RG]],58,500); barreFc32PE(c,X[0][0]-6,650,X[0][1]+6,650,(T-tSixR)/.4); }
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
