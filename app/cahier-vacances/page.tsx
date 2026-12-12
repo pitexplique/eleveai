@@ -78,6 +78,37 @@ export default function CahiersVacancesIndexPage() {
           </p>
         </header>
 
+        {/* Le cahier de Noël (12/12/2026) : 6e ULIS / niveau CP-CE1, un PDF direct
+            (`python manim/cahier_noel_ulis.py`). ⚠️ Un <a> et non un Link : c'est un
+            fichier statique, le routeur ne doit pas tenter d'y naviguer. */}
+        <a
+          href="/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf"
+          target="_blank"
+          rel="noopener"
+          className="group relative mt-10 flex flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 to-green-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
+        >
+          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
+          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🎄</span>
+          <div className="relative z-10 flex-1">
+            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+              Spécial Noël · niveau CP-CE1 · ULIS
+            </span>
+            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances de Noël</h2>
+            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
+              Pour réussir et prendre confiance : compter, ajouter, les formes, les euros, l&apos;heure,
+              tracer les lettres en cursive et lire ses premiers mots, avec Ti Margo. Une médaille
+              chaque semaine et un diplôme à la fin.
+            </p>
+            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
+              24 jours · 6 semaines · 33 pages
+            </p>
+          </div>
+          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
+            <Download className="h-4 w-4" />
+            Ouvrir le PDF
+          </span>
+        </a>
+
         {/* Cartes des cahiers.
             ⚠️ `LienPrefetchSurvol` ET NON `Link` : 15 cartes préchargées d'office,
             c'était ~1,1 Mo par visite et 15 lectures ISR facturées pour un seul
