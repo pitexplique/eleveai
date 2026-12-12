@@ -83,8 +83,8 @@ FILMS['fraction-droite']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:96px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
-  const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:130px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:1.05em;padding:2px 0"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tMargaux0=m0('Margaux'), tMonteuse0=m0('monteuse'), tCables0=m0('câbles'), tZero0=m0('zéro'), tUn0=m0('un'), tPlante0=m0('plante'), tPiquets0=m0('piquets');
   const m1=(w,k=1)=>mot('01-partage',w,k), tZero1=m1('zéro'), tUn1=m1('un'), tQuatre1=m1('quatre'), tParts1=m1('parts'), tEgales1=m1('égales');

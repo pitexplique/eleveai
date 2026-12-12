@@ -14,6 +14,9 @@ function ligneFc36E(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "S
 /* Un bandeau sombre OPAQUE */
 function bandeauFc36E(c,x,y,w,h){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,h/2); c.fill(); }
 /* L'escargot, tourné vers la droite : (x, yBas) = le milieu du pied, posé sur la branche */
+/* Le repère orange sur la graduation : un trait et un point, le pied de l'escargot s'arrête pile dessus */
+function repereFc36E(c,x,y,s=1){ c.strokeStyle='#f76707'; c.lineWidth=9*s; c.lineCap='round'; c.beginPath(); c.moveTo(x,y-46*s); c.lineTo(x,y+34*s); c.stroke();
+  c.fillStyle='#f76707'; c.strokeStyle='#fff'; c.lineWidth=4; c.beginPath(); c.arc(x,y,15*s,0,7); c.fill(); c.stroke(); }
 function escargotFc36E(c,x,yBas,s=1,T=0){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
   const v=Math.sin(T*3)*3;
   /* le pied */
@@ -58,8 +61,8 @@ FILMS['fraction-droite']=function(outils){
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:48px!important;} #carte .choix{min-height:118px;}'; document.head.append(css);
-  const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:48px!important;} #carte .choix{min-height:150px;}'; document.head.append(css);
+  const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:1.3em;padding:4px 0"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tUn0=m0('Un'), tEscargot0=m0('escargot'), tAvance0=m0('avance'), tBranche0=m0('branche'), tPartagee0=m0('partagée'),
     tQuatre0=m0('quatre'), tParts0=m0('parts'), tEgales0=m0('égales'), tZero0=m0('zéro'), tUn0b=m0('un',2);
@@ -82,7 +85,7 @@ FILMS['fraction-droite']=function(outils){
         ecrire(c,'0',xDe(0),560,64,BL); ecrire(c,'1',xDe(10),560,64,BL);
         const v=T>=tSeptC?Math.min(7,(T-tSeptC)/.18):0;
         for(let i=0;i<7;i++) bondFc36E(c,xDe(i),xDe(i+1),448,v-i,84);
-        escargotFc36E(c,xDe(0)+(xDe(7)-xDe(0))*douxE(Math.min(1,v/7)),454,.8,T);
+        escargotFc36E(c,xDe(0)+(xDe(7)-64-xDe(0))*douxE(Math.min(1,v/7)),454,.8,T); if(v>=7) repereFc36E(c,xDe(7),470,.85);
         if(T>=tBondsC) etiquetteME(c,'7 bonds',380,200,56,{z:zoom(T,tBondsC,.45),coul:ORG});
         if(T>=tOuC) etiquetteME(c,'?',xDe(7),270,64,{z:zoom(T,tOuC,.45),coul:'#c2255c',lueur:1}); }
       tab.maj(); return; }
@@ -94,11 +97,11 @@ FILMS['fraction-droite']=function(outils){
     if(T>=tUn0b||T>=q) ecrire(c,'1',xDe(4),Y+86,76,NOIR);
     /* l'escargot : avance un peu à l'accroche, puis jusqu'au 3e trait au début de la question */
     let xs=xDe(0)+30*entreE(T,tAvance0,tAvance0+2);
-    if(T>=q) xs=xDe(0)+30+(xDe(3)-xDe(0)-30)*douxE(entreE(T,q+.2,tOuQ));
-    if(T>=tEscargot0) escargotFc36E(c,xs,Y-16,1,T);
+    if(T>=q) xs=xDe(0)+30+(xDe(3)-80-xDe(0)-30)*douxE(entreE(T,q+.2,tOuQ));
+    if(T>=tEscargot0&&T<r){ escargotFc36E(c,xs,Y-16,1,T); if(T>=tOuQ) repereFc36E(c,xDe(3),Y); }
     /* les 3 bonds de la réponse (sous l'escargot, qui reste devant) */
     if(T>=r){ for(let i=0;i<3;i++) bondFc36E(c,xDe(i),xDe(i+1),Y-18,entreE(T,tTroisR+i*.25,tTroisR+i*.25+.35),104);
-      escargotFc36E(c,xDe(3),Y-16,1,T); }
+      escargotFc36E(c,xDe(3)-80,Y-16,1,T); repereFc36E(c,xDe(3),Y); }
 
     /* le haut : « 4 parts égales », puis « 3 bonds depuis 0 » */
     if(T<tTroisR){ if(T>=tQuatre0){ bandeauFc36E(c,528,75,640,100); ligneFc36E(c,T,528,77,[['4',tQuatre0,BL],['parts',tParts0,BL],['égales',tEgales0,'#8ce99a']],68,600); } }
