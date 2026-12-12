@@ -108,7 +108,7 @@ FILMS['unite']=function(outils){
   const finTitre=tAgathe0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', VERT='#2b8a3e', BLEU='#1c7ed6';
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787';
-  const Q4=[90,90,90,90], Q6=[60,60,60,60,60,60], Q6i=[110,30,80,40,70,30], Q5=[72,72,72,72,72], Q8=[45,45,45,45,45,45,45,45];
+  const Q4=[90,90,90,90], Q6=[60,60,60,60,60,60], Q6i=[150,20,95,25,50,20], Q5=[72,72,72,72,72], Q8=[45,45,45,45,45,45,45,45];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -157,16 +157,16 @@ FILMS['unite']=function(outils){
     tab.maj();
   }
   /* Q1 : trois quiches l'une sous l'autre à gauche, A (6 égales), B (6 pas égales), C (5 égales) ; les réponses à droite de chacune */
-  function question1(c,T){ const enR=T>=r1, Y=[190,395,600], r=92, x=190;
+  function question1(c,T){ const enR=T>=r1, Y=[190,395,600], r=97, x=enR?165:192;
     const lu=(k)=>enR&&((k===0&&T>=tSixR&&T<tBR)||(k===1&&T>=tBR&&T<tCR)||(k===2&&T>=tCR));
-    [[Q6,'A'],[Q6i,'B'],[Q5,'C']].forEach(([ang,L],k)=>{ if(T>=mq1(L)||enR){ quicheFc30PE(c,x,Y[k],r,ang,{z:enR?1:zoom(T,mq1(L),.4),lueur:()=>lu(k)?.9:0}); lettreFc30PE(c,L,54,Y[k],{lueur:lu(k)}); } });
+    [[Q6,'A'],[Q6i,'B'],[Q5,'C']].forEach(([ang,L],k)=>{ if(T>=mq1(L)||enR){ quicheFc30PE(c,x,Y[k],r,ang,{z:enR?1:zoom(T,mq1(L),.4),lueur:()=>lu(k)?.9:0}); lettreFc30PE(c,L,enR?18:54,Y[k],{lueur:lu(k)}); } });
     if(!enR){ if(T>=tSixiemesQ) etiquetteME(c,'en sixièmes ?',270,52,50,{z:zoom(T,tSixiemesQ,.45),coul:ROSE,lueur:1}); return; }
     const zz=(t)=>Math.min(1.06,zoom(T,t,.4));
-    if(T>=tSixR){ ecrire(c,'6 parts',378,Y[0]-28,46*zz(tSixR),OK); ecrire(c,'égales',378,Y[0]+28,46*zz(tEgalesR),OK); }
-    if(T>=tSixiemeR) fractionE(c,1,6,503,Y[0],46,{coul:J,z:zoom(T,tSixiemeR,.4)});
-    if(T>=tPasR){ ecrire(c,'pas',378,Y[1]-28,46*zz(tPasR),RG); ecrire(c,'égales',378,Y[1]+28,46*zz(tPasR),RG); }
-    if(T>=tCinqR) ecrire(c,'5 parts',378,Y[2],46*zz(tCinqR),RG);
-    if(T>=tCinquiemesR) fractionE(c,1,5,503,Y[2],46,{coul:J,z:zoom(T,tCinquiemesR,.4)});
+    if(T>=tSixR){ ecrire(c,'6 parts',352,Y[0]-26,42*zz(tSixR),OK); ecrire(c,'égales',352,Y[0]+26,42*zz(tEgalesR),OK); }
+    if(T>=tSixiemeR) fractionE(c,1,6,468,Y[0],44,{coul:J,z:zoom(T,tSixiemeR,.4)});
+    if(T>=tPasR){ ecrire(c,'pas',352,Y[1]-26,42*zz(tPasR),RG); ecrire(c,'égales',352,Y[1]+26,42*zz(tPasR),RG); }
+    if(T>=tCinqR) ecrire(c,'5 parts',352,Y[2],42*zz(tCinqR),RG);
+    if(T>=tCinquiemesR) fractionE(c,1,5,468,Y[2],44,{coul:J,z:zoom(T,tCinquiemesR,.4)});
   }
   /* Q2 : la quiche en huitièmes, 3 parts dans les assiettes, 5 sur le plat ; réponse : 3 + 5 = 8 */
   const PL=[[108,588],[270,588],[432,588]];
