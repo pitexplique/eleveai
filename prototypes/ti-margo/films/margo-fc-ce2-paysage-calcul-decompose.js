@@ -8,9 +8,9 @@
 
 /* Une ligne écrite morceau par morceau : parts = [[texte, instant, couleur], …], centrée en cx, réduite si plus large que maxW */
 function ligneFc41PE(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "Segoe UI"`; const esp=taille*.3;
-  let W=parts.reduce((a,[s])=>a+c.measureText(s).width,0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; W*=k;
+  let W=parts.reduce((a,[s])=>a+c.measureText(s).width+(s==='✗'?esp:0),0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; W*=k;
   c.font=`800 ${taille}px "Segoe UI"`; let x=cx-W/2; const X=[];
-  parts.forEach(([s,t,coul])=>{ const w=c.measureText(s).width; X.push([x,x+w]); if(T>=t) ecrire(c,s,x+w/2,y,taille,coul); x+=w+esp*k; }); return X; }
+  parts.forEach(([s,t,coul])=>{ const w=c.measureText(s).width; X.push([x,x+w]); if(T>=t) ecrire(c,s,x+w/2,y,taille,coul); x+=w+esp*k*(s==='✗'?2:1); }); return X; }
 /* La droite des nombres de a à b, de X0 à X1, graduée de 10 en 10 : marques = [[v, texte, couleur, instant]] ; renvoie x(v) */
 function droiteFc41PE(c,X0,X1,Y,a,b,marques,T,taille=50){ const xv=v=>X0+(X1-X0)*(v-a)/(b-a);
   c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0-20,Y); c.lineTo(X1+20,Y); c.stroke();
@@ -133,7 +133,7 @@ FILMS['calcul-decompose']=function(outils){
     if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? bûches en tout',210,400,46,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); if(T>=t58Q) tasFc41PE(c,210,700,3,36); return; }
     bondFc41PE(c,xv,260,58,78,U(T,tPlusR,t20R+.3),'+ 20',70,54); bondFc41PE(c,xv,260,78,82,U(T,tPlusR2,t4R+.3),'+ 4',45,54);
     ligneFc41PE(c,T,210,560,[['58',tPlusR,BL],['+',tPlusR,B],['20',t20R,OR],['+',tPlusR2,B],['4',t4R,OR],['=',t82R,B],['82',t82R,OK]],70,470);
-    if(T>=t72R) ligneFc41PE(c,T,210,640,[['72',t72R,RG],[':',tDizR,B],['8',t8R,B],['+',tPlusR3,B],['4',t4R2,B],['=',t12R,B],['12',t12R,J]],60,470);
+    if(T>=t72R) ligneFc41PE(c,T,210,640,[['72',t72R,RG],['✗',tDizR,RG],['8',t8R,B],['+',tPlusR3,B],['4',t4R2,B],['=',t12R,B],['12',t12R,J]],60,470);
   }
   /* Q2 : 93 − 47 ; réponse 93 − 40 − 7 = 46 ; 54 = 7 − 3 à l'envers */
   function question2(c,T){ const enR=T>=r2;
@@ -143,7 +143,7 @@ FILMS['calcul-decompose']=function(outils){
     if(!enR){ if(T>=tCamionQ) camionFc41PE(c,240,704,1.1); if(T>=tCombienQ2) etiquetteME(c,'? bûches restent',210,398,46,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
     bondFc41PE(c,xv,260,93,53,U(T,tMoinsR,t40R+.3),'− 40',70,54); bondFc41PE(c,xv,260,53,46,U(T,tMoinsR2,t7R+.3),'− 7',45,54);
     ligneFc41PE(c,T,210,560,[['93',tMoinsR,BL],['−',tMoinsR,B],['40',t40R,OR],['−',tMoinsR2,B],['7',t7R,OR],['=',t46R,B],['46',t46R,OK]],70,470);
-    if(T>=t54R) ligneFc41PE(c,T,210,640,[['54',t54R,RG],[':',t7R2,B],['7',t7R2,B],['−',tMoinsR3,B],['3',t3R,B],["à l'envers",tEnversR,RG]],56,470);
+    if(T>=t54R) ligneFc41PE(c,T,210,640,[['54',t54R,RG],['✗',t7R2,RG],['7',t7R2,B],['−',tMoinsR3,B],['3',t3R,B],["à l'envers",tEnversR,RG]],56,470);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
