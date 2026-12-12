@@ -18,7 +18,8 @@ import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
 import BandeauEnquete from "@/components/enquetes/BandeauEnquete";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
-import TuilesAcces from "@/components/accueil/TuilesAcces";
+import TuilesAcces, { ACCES_CAHIERS } from "@/components/accueil/TuilesAcces";
+import PastilleCahiers from "@/components/accueil/PastilleCahiers";
 import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
@@ -142,6 +143,8 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
           {/* 09/12, Frédéric : le bandeau des fêtes (BandeauNoel) est enlevé de l'accueil ;
               à sa place, la pilule de l'enquête de satisfaction. RETOUR ARRIÈRE : <BandeauNoel />. */}
           <BandeauEnquete />
+          {/* 12/12 (« 1 2 et 3 ») : les cahiers de vacances, seulement pendant les vacances. */}
+          <PastilleCahiers />
         </div>
       </section>
 
@@ -165,6 +168,14 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
         {/* 4. CHOISIS TA CLASSE */}
         <section id="classes" className="mt-14 scroll-mt-24">
           <ChoisisTaClasse />
+        </section>
+
+        {/* 4 quater. LES CAHIERS DE VACANCES (12/12, Frédéric : « 1 2 et 3 ») — toute l'année :
+            c'est la porte d'entrée n°1 des visites (stats). */}
+        <section className="mt-14" aria-label="Cahiers de vacances">
+          <h2 className="text-center text-3xl font-black sm:text-4xl">Les cahiers de vacances</h2>
+          <p className="mt-2 text-center font-bold text-slate-600">Une page par jour, à imprimer, gratuits.</p>
+          <TuilesAcces className="mx-auto mt-6 max-w-5xl" acces={ACCES_CAHIERS} titre="Cahiers de vacances" />
         </section>
 
         {/* 4 bis. ILS EN PARLENT (03/12) : seulement de vrais témoignages, anonymisés (lib/temoignages.ts). */}
@@ -215,6 +226,7 @@ export function ChoisisTaClasse() {
       apercu: [...new Set(siennes.map((n) => n.label.toLowerCase()))].slice(0, 4),
       exercices: comptes.exercices[c.slug] ?? 0,
       enigmes: comptes.enigmes[c.slug] ?? 0,
+      cahier: c.cahierSlug,
     };
   }).filter((c) => c.micros > 0);
 
@@ -261,6 +273,12 @@ export function ChoisisTaClasse() {
                     {c.enigmes} énigmes ›
                   </Link>
                 </>
+              )}
+              {/* 12/12 (« 1 2 et 3 ») : le cahier de vacances de la classe. */}
+              {c.cahier && (
+                <Link href={`/cahier-vacances/${c.cahier}`} className="text-sky-700 hover:underline">
+                  Cahier de vacances ›
+                </Link>
               )}
             </div>
           </div>

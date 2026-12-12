@@ -49,6 +49,14 @@ const cahiers = [
   { slug: "aider-mon-enfant",  niveau: "Pour les parents",   titre: "Aider mon enfant",  theme: "(Re)découvrir l'école d'aujourd'hui pour mieux l'accompagner", emoji: "👨‍👩‍👧", grad: "from-teal-500 to-slate-700", duree: "15 jours · 3 semaines" },
 ];
 
+/* Les ancres des tuiles de l'accueil (12/12/2026, `ACCES_CAHIERS`) : la première
+   carte de chaque groupe porte l'ancre du groupe. */
+const ANCRES: Record<string, string> = {
+  "vers-le-cp": "ecole",
+  "vers-la-5e": "college",
+  "vers-la-premiere": "lycee",
+};
+
 export default function CahiersVacancesIndexPage() {
   return (
     <main className="min-h-screen bg-[#f8f6ff] text-slate-800">
@@ -82,10 +90,11 @@ export default function CahiersVacancesIndexPage() {
             (`python manim/cahier_noel_ulis.py`). ⚠️ Un <a> et non un Link : c'est un
             fichier statique, le routeur ne doit pas tenter d'y naviguer. */}
         <a
+          id="noel"
           href="/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf"
           target="_blank"
           rel="noopener"
-          className="group relative mt-10 flex flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 to-green-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
+          className="group relative mt-10 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 to-green-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
         >
           <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
           <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🎄</span>
@@ -116,10 +125,10 @@ export default function CahiersVacancesIndexPage() {
             dans Vercel. Le composant précharge au survol. Voir son en-tête. */}
         <section className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cahiers.map((c) => (
+            <div key={c.slug} id={ANCRES[c.slug]} className="flex scroll-mt-24">
             <LienPrefetchSurvol
-              key={c.slug}
               href={`/cahier-vacances/${c.slug}`}
-              className={`group relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1.5deg] hover:scale-[1.03] hover:shadow-2xl`}
+              className={`group relative flex w-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:rotate-[-1.5deg] hover:scale-[1.03] hover:shadow-2xl`}
             >
               <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
               <div className="relative z-10 flex items-start justify-between gap-3">
@@ -144,6 +153,7 @@ export default function CahiersVacancesIndexPage() {
                 <span className="transition-transform group-hover:translate-x-1">→</span>
               </span>
             </LienPrefetchSurvol>
+            </div>
           ))}
         </section>
 

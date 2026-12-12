@@ -4,7 +4,7 @@
 // des élèves sur le tableau de bord »). Une seule liste pour les deux pages.
 
 import Link from "next/link";
-import { Brain, ClipboardList, FileText, Map, PenLine, PlayCircle, Puzzle, Sun, Target, Tornado, Zap } from "lucide-react";
+import { Backpack, Brain, ClipboardList, FileText, Gift, GraduationCap, Map, PenLine, PlayCircle, Puzzle, School, Sun, Target, Tornado, Zap } from "lucide-react";
 
 /* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
    notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
@@ -35,15 +35,27 @@ export const ACCES_PROF = [
   { href: "/defis-du-jour", label: "Défis du jour", Icone: Target, couleur: "text-teal-700", fond: "bg-teal-100" },
 ];
 
+/* 12/12/2026 — les CAHIERS DE VACANCES sur l'accueil (Frédéric : « 1 2 et 3 »), mêmes
+   tuiles pastel, sous « Tout ce qu'il y a dans ta classe ». Tout ouvre le hub
+   /cahier-vacances (ancres) : un Link vers un PDF ferait naviguer le routeur dans le vide. */
+export const ACCES_CAHIERS = [
+  { href: "/cahier-vacances#noel", label: "Le cahier de Noël (CP-CE1)", Icone: Gift, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+  { href: "/cahier-vacances#ecole", label: "École : CP → 6ᵉ", Icone: Backpack, couleur: "text-rose-600", fond: "bg-rose-100" },
+  { href: "/cahier-vacances#college", label: "Collège : 6ᵉ → 2ⁿᵈᵉ", Icone: School, couleur: "text-sky-600", fond: "bg-sky-100" },
+  { href: "/cahier-vacances#lycee", label: "Lycée → Bac +1", Icone: GraduationCap, couleur: "text-violet-700", fond: "bg-violet-100" },
+];
+
 export default function TuilesAcces({
   className = "",
   acces = ACCES_DIRECTS,
+  titre = "Accès directs",
 }: {
   className?: string;
   acces?: typeof ACCES_DIRECTS;
+  titre?: string;
 }) {
   return (
-    <nav aria-label="Accès directs" className={className}>
+    <nav aria-label={titre} className={className}>
       {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
           le nom à gauche, une grande icône sur une carte inclinée à droite. */}
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
