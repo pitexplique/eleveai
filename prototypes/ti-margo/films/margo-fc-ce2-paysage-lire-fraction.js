@@ -74,7 +74,7 @@ FILMS['lire-fraction']=function(outils){
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:56px!important;min-height:104px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.8em;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:1.15em;padding:4px 0;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tRomane0=m0('Romane'), tBachiere0=m0('bâchière'), tCoud0=m0('coud'), tCette0=m0('Cette'), tBandes0=m0('bandes'), tRouges0=m0('rouges');
@@ -132,14 +132,14 @@ FILMS['lire-fraction']=function(outils){
     if(!enR){ if(T>=tBacheQ) bacheFc31PE(c,255,340,480,320,8,col,{z:zoom(T,tBacheQ,.4),lueur:(i)=>T>=tBleueQ&&i<3?.8:0}); return; }
     bacheFc31PE(c,255,215,480,250,8,col,{numeros:T>=tHuitR?Math.min(8,Math.floor((T-tHuitR)/.08)+1):0,
       lueur:(i)=>(T>=tTroisR&&T<tCinqR&&i<3)||(T>=tCinqR&&T<tTrois3R&&i>=3)?.9:0});
-    if(T>=tHuitR) fractionE(c,T>=tTroisR?3:null,8,40,500,80,{coulNum:BLc,coulDen:J,z:zoom(T,tHuitR,.4)});
-    if(T>=tBleuesR) ecrire(c,'bleues',40,650,50,BLc);
-    if(T>=tCinqR) fractionE(c,5,8,270,500,80,{coulNum:B,coulDen:J,z:zoom(T,tCinqR,.4)});
-    if(T>=tBlanchesR) ecrire(c,'blanches',270,650,50,B);
-    if(T>=tTrois3R){ fractionE(c,3,5,465,500,80,{coul:RG,z:zoom(T,tTrois3R,.4)}); barreFc31PE(c,425,565,505,435,(T-tMelangeR)/.4); }
+    if(T>=tHuitR) fractionE(c,T>=tTroisR?3:null,8,5,500,80,{coulNum:BLc,coulDen:J,z:zoom(T,tHuitR,.4)});
+    if(T>=tBleuesR) ecrire(c,'bleues',5,640,42,BLc);
+    if(T>=tCinqR) fractionE(c,5,8,225,500,80,{coulNum:B,coulDen:J,z:zoom(T,tCinqR,.4)});
+    if(T>=tBlanchesR) ecrire(c,'blanches',225,640,42,B);
+    if(T>=tTrois3R){ fractionE(c,3,5,410,500,80,{coul:RG,z:zoom(T,tTrois3R,.4)}); barreFc31PE(c,370,565,450,435,(T-tMelangeR)/.4); }
   }
   /* Q2 : la commande « 4/6 en rouge » ; trois bâches A, B, C */
-  function question2(c,T){ const enR=T>=r2, Y=[300,465,630], X=280, W=320, H=120;
+  function question2(c,T){ const enR=T>=r2, Y=[300,465,630], X=enR?268:280, W=320, H=120;
     /* l'étiquette de la commande */
     if(T>=tCommandeQ){ const z=zoom(T,tCommandeQ,.4), k=Math.min(1.05,z);
       c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(256-230*k,20,460*k,180,18); c.fill(); c.stroke();
@@ -152,7 +152,7 @@ FILMS['lire-fraction']=function(outils){
       const lu=enR&&((k===0&&T>=tA2&&T<tBR)||(k===1&&T>=tBR));
       bacheFc31PE(c,X,Y[k],W,H,n,(i)=>i<p?ROUGE:BLANC,{z:enR?1:zoom(T,mq2(L),.4),lueur:()=>lu?.75:0});
       lettreFc31PE(c,L,62,Y[k],{lueur:lu}); });
-    if(enR&&T>=tDeuxR) fractionE(c,2,T>=tSixiemesR?6:null,482,Y[1],42,{coul:RG,z:zoom(T,tDeuxR,.4)});
+    if(enR&&T>=tDeuxR) fractionE(c,2,T>=tSixiemesR?6:null,476,Y[1],58,{coul:RG,z:zoom(T,tDeuxR,.4)});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
