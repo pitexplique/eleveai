@@ -25,12 +25,12 @@ function bondFc40PE(c,xv,Y,va,vb,u,txt,h=80,taille=46){ if(u<=0) return; const x
   if(u>=1){ c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16,Y-28); c.lineTo(xb+6,Y-30); c.closePath(); c.fill();
     ecrire(c,txt,xm,Y-h-34,taille,'#ffa94d'); } }
 /* Le toit en ardoises, posées jusqu'à la part u (0..1) */
-function toitFc40PE(c,x0,y0,w,h,u){ c.fillStyle='#f1e3c6'; c.fillRect(x0+w*.08,y0+h,w*.84,170);
+function toitFc40PE(c,x0,y0,w,h,u,murH=170){ c.fillStyle='#f1e3c6'; c.fillRect(x0+w*.08,y0+h,w*.84,murH);
   c.fillStyle='#8d6e4a'; c.beginPath(); c.moveTo(x0,y0+h); c.lineTo(x0+w/2,y0); c.lineTo(x0+w,y0+h); c.closePath(); c.fill();
   const rangs=7; let n=0, tot=0; for(let r=0;r<rangs;r++) tot+=Math.floor((r+1)*w/rangs/38);
   for(let r=0;r<rangs;r++){ const yy=y0+(r+.5)*h/rangs, lw=(r+1)/rangs*w, nb=Math.floor(lw/38);
     for(let i=0;i<nb;i++){ n++; if(n/tot>u) continue; c.fillStyle=(i+r)%2?'#495057':'#5c6670'; c.beginPath(); c.roundRect(x0+w/2-lw/2+i*38+(r%2)*6+4,yy-h/rangs/2+3,32,h/rangs-4,4); c.fill(); } }
-  c.fillStyle='#a5d8ff'; c.fillRect(x0+w*.42,y0+h+40,w*.16,80); c.strokeStyle='#6b4423'; c.lineWidth=5; c.strokeRect(x0+w*.42,y0+h+40,w*.16,80); }
+  const fy=murH>=150?40:20, fh=murH>=150?80:murH-40; c.fillStyle='#a5d8ff'; c.fillRect(x0+w*.42,y0+h+fy,w*.16,fh); c.strokeStyle='#6b4423'; c.lineWidth=5; c.strokeRect(x0+w*.42,y0+h+fy,w*.16,fh); }
 /* THÉO, l'ardoisier : bleu de travail, harnais orange, une ardoise à la main */
 function theoFc40PE(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); const PEAU='#c68642';
   c.fillStyle='#364fc7'; c.beginPath(); c.roundRect(-40,-230,36,200,8); c.roundRect(4,-230,36,200,8); c.fill();
@@ -94,13 +94,13 @@ FILMS['complements']=function(outils){
       tab.maj(); return; }
     if(T>=c2){ /* 02 : 650 + ? = 1 000 via 700 */
       ligneFc40PE(c,T,500,80,[['650',t650_2,BL],['+',tMille2,B],['?',tMille2,RG],['=',tMille2,B],[MILLE,tMille2,OK]],88,900);
-      const xv=droiteFc40PE(c,80,900,400,600,1000,[[650,'650',BL,t650_2],[700,'700',J,t700_2,46],[1000,MILLE,OK,tMille2]],T,56);
+      const xv=droiteFc40PE(c,80,900,400,600,1000,[[650,'650',BL,t650_2],[700,'700',J,t700_2,46],[1000,MILLE,OK,tMille2]],T,60);
       bondFc40PE(c,xv,400,650,700,U(T,tPlus2,t50_2+.3),'+ 50',70,56); bondFc40PE(c,xv,400,700,1000,U(T,tPlus2b,t300_2+.4),'+ 300',110,56);
       if(T>=tManque2) ligneFc40PE(c,T,500,600,[['il en manque',tManque2,B],['350',t350_2,OR]],80,900);
       tab.maj(); return; }
     if(T>=c1){ /* 01 : 64 + ? = 100 via 70 */
       ligneFc40PE(c,T,500,80,[['64',t64_1,BL],['+',t64_1+.3,B],['?',t64_1+.3,RG],['=',t64_1+.3,B],['100',t64_1+.3,OK]],88,900);
-      const xv=droiteFc40PE(c,80,900,400,60,100,[[64,'64',BL,t64_1],[70,'70',J,t70_1],[100,'100',OK,tCent1b]],T,56);
+      const xv=droiteFc40PE(c,80,900,400,60,100,[[64,'64',BL,t64_1],[70,'70',J,t70_1],[100,'100',OK,tCent1b]],T,60);
       if(T>=tDizaine1&&T<t70_1) etiquetteME(c,'la dizaine ronde',300,250,52,{z:zoom(T,tDizaine1,.45),coul:ORANGE});
       bondFc40PE(c,xv,400,64,70,U(T,tPlus1,tSix1+.3),'+ 6',70,56); bondFc40PE(c,xv,400,70,100,U(T,tPlus1b,t30_1+.4),'+ 30',110,56);
       if(T>=tSix1b) ligneFc40PE(c,T,500,600,[['6',tSix1b,OR],['+',tPlus1c,B],['30',t30_1b,OR],['=',t36_1,B],['36',t36_1,OK]],88,900);
@@ -117,9 +117,9 @@ FILMS['complements']=function(outils){
   function question1(c,T){ const enR=T>=r1;
     if(T>=t820Q||enR) ligneFc40PE(c,T,210,80,[['820',enR?r1:t820Q,BL],['+',enR?r1:tMilleQ,B],['?',enR?r1:tMilleQ,RG],['=',enR?r1:tMilleQ,B],[MILLE,enR?r1:tMilleQ,OK]],76,540);
     const marques=[[820,'820',BL,enR?r1:t820Q],[1000,MILLE,OK,enR?r1:tMilleQ]]; if(enR) marques.push([900,'900',J,t900R]);
-    const xv=droiteFc40PE(c,-20,410,340,800,1000,marques,T,50);
-    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? ardoises',200,540,50,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
-    bondFc40PE(c,xv,340,820,900,U(T,tPlusR,t80R+.3),'+ 80',60,50); bondFc40PE(c,xv,340,900,1000,U(T,tPlusR2,t100R+.3),'+ 100',100,50);
+    const xv=droiteFc40PE(c,-50,440,340,800,1000,marques,T,60);
+    if(!enR){ if(T>=t820Q) toitFc40PE(c,-75,440,390,140,.82,105); if(T>=tCombienQ) etiquetteME(c,'? ardoises',385,478,44,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
+    bondFc40PE(c,xv,340,820,900,U(T,tPlusR,t80R+.3),'+ 80',60,54); bondFc40PE(c,xv,340,900,1000,U(T,tPlusR2,t100R+.3),'+ 100',100,54);
     if(T>=t80Rb&&T<tAvecR) ligneFc40PE(c,T,200,520,[['80',t80Rb,OR],['+',tPlusR3,B],['100',t180R-.3,OR],['=',t180R,B],['180',t180R,OK]],76,500);
     if(T>=tAvecR){ ligneFc40PE(c,T,200,520,[['80',r1,OR],['+',r1,B],['100',r1,OR],['=',r1,B],['180',r1,OK]],62,440);
       ligneFc40PE(c,T,200,605,[['820',t280R,B],['+',t280R,B],['280',t280R,RG],['=',t1100R,B],[`1${NBSP}100`,t1100R,RG]],60,440);
@@ -128,10 +128,10 @@ FILMS['complements']=function(outils){
   /* Q2 : 45 + ? = 100 ; réponse + 5 → 50, + 50 → 100 ; 5 + 50 = 55 ; 45 + 65 = 110 : on dépasse */
   function question2(c,T){ const enR=T>=r2;
     if(T>=t45Q2||enR) ligneFc40PE(c,T,210,80,[['45',enR?r2:t45Q2,BL],['+',enR?r2:t45Q2+.3,B],['?',enR?r2:t45Q2+.3,RG],['=',enR?r2:t45Q2+.3,B],['100',enR?r2:t45Q2+.3,OK]],80,500);
-    const marques=[[45,'45',BL,enR?r2:t45Q2],[100,'100',OK,enR?r2:tCentQ2]]; if(enR) marques.push([50,'50',J,t50R2,50]);
-    const xv=droiteFc40PE(c,0,410,340,40,100,marques,T,50);
-    if(!enR){ if(T>=tCombienQ2) etiquetteME(c,'? ardoises',200,540,50,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
-    bondFc40PE(c,xv,340,45,50,U(T,tPlusR2a,t5R2+.3),'+ 5',40,46); bondFc40PE(c,xv,340,50,100,U(T,tPlusR2b,t50R2b+.3),'+ 50',100,50);
+    const marques=[[45,'45',BL,enR?r2:t45Q2],[100,'100',OK,enR?r2:tCentQ2]]; if(enR) marques.push([50,'50',J,t50R2,70]);
+    const xv=droiteFc40PE(c,-50,460,340,40,100,marques,T,60);
+    if(!enR){ if(T>=t45Q2) toitFc40PE(c,-75,440,390,140,.45,105); if(T>=tCombienQ2) etiquetteME(c,'? ardoises',385,478,44,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
+    bondFc40PE(c,xv,340,45,50,U(T,tPlusR2a,t5R2+.3),'+ 5',45,54); bondFc40PE(c,xv,340,50,100,U(T,tPlusR2b,t50R2b+.3),'+ 50',100,54);
     if(T>=t5R2b&&T<tAvecR2) ligneFc40PE(c,T,200,560,[['5',t5R2b,OR],['+',tPlusR2c,B],['50',t50R2c,OR],['=',t55R2,B],['55',t55R2,OK]],80,460);
     if(T>=tAvecR2){ ligneFc40PE(c,T,200,540,[['5',r2,OR],['+',r2,B],['50',r2,OR],['=',r2,B],['55',r2,OK]],62,440);
       ligneFc40PE(c,T,200,615,[['45',t65R2,B],['+',t65R2,B],['65',t65R2,RG],['=',t110R2,B],['110',t110R2,RG]],62,440);
