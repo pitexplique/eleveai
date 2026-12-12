@@ -114,26 +114,26 @@ FILMS['bande-unite']=function(outils){
     tab.maj();
   }
   /* Q1 : bande en 3, lanière sur 2 parts ; réponse 2/3 u, la part non couverte = 1/3 */
-  function question1(c,T){ const enR=T>=r1, x0=enR?40:90, x1=enR?470:490, l=(x1-x0)/3;
-    if(enR&&T>=tTroisR) etiquetteME(c,'3 parts égales',x0+1.5*l,70,46,{z:zoom(T,tTroisR,.45),coul:BLEU});
-    bandeFc35PE(c,x0,x1,220,130,3,{lueur:(i)=>enR&&T>=tCouvreR&&T<tUnR&&i<2?.85:(enR&&T>=tUnR&&i===2?.8:0)});
-    if(T>=tLaniereQ||enR){ laniereFc35PE(c,x0,x0+2*l,380,56,{z:enR?1:(T-tLaniereQ)/.6}); if(enR||T>=tLaniereQ+.6) reperesFc35PE(c,[x0,x0+2*l],285,352); }
-    if(enR){ fracUFc35PE(c,T,2,3,x0+l-30,560,66,tDeuxR,OK);
-      if(T>=tUnR) fractionE(c,1,3,x0+2.5*l,560,56,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)}); }
+  function question1(c,T){ const enR=T>=r1, x0=-60, x1=495, l=(x1-x0)/3;
+    if(enR&&T>=tTroisR) etiquetteME(c,'3 parts égales',x0+1.5*l,62,50,{z:zoom(T,tTroisR,.45),coul:BLEU});
+    bandeFc35PE(c,x0,x1,225,170,3,{lueur:(i)=>enR&&T>=tCouvreR&&T<tUnR&&i<2?.85:(enR&&T>=tUnR&&i===2?.8:0)});
+    if(T>=tLaniereQ||enR){ laniereFc35PE(c,x0,x0+2*l,400,68,{z:enR?1:(T-tLaniereQ)/.6}); if(enR||T>=tLaniereQ+.6) reperesFc35PE(c,[x0,x0+2*l],310,366); }
+    if(enR){ fracUFc35PE(c,T,2,3,x0+l-30,580,72,tDeuxR,OK);
+      if(T>=tUnR) fractionE(c,1,3,x0+2.5*l,580,66,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)}); }
   }
   /* Q2 : « 1/2 u » demandé ; bande pliée en 6 ; réponse : 3 parts sur 6, 3/6 = 1/2 ; une seule part = 1/6 */
-  function question2(c,T){ const enR=T>=r2, x0=enR?40:90, x1=enR?470:490, l=(x1-x0)/6;
+  function question2(c,T){ const enR=T>=r2, x0=-60, x1=495, l=(x1-x0)/6;
     if(T>=tDemiQ){ c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x0+40,10,250,140,18); c.fill(); c.stroke();
       fractionE(c,1,2,x0+125,80,50,{coul:'#212529',coulNum:'#c92a2a',z:zoom(T,tDemiQ,.4)}); ecrire(c,'u',x0+200,84,56,'#212529'); }
-    if(T>=tSixQ||enR) bandeFc35PE(c,x0,x1,250,120,6,{z:enR?1:zoom(T,tSixQ,.4),
+    if(T>=tSixQ||enR) bandeFc35PE(c,x0,x1,262,150,6,{z:enR?1:zoom(T,tSixQ,.4),
       lueur:(i)=>enR&&T>=tTrois2R&&T<tSeuleR&&i<3?.85:(enR&&T>=tSeuleR&&i===5?.9:0)});
     if(enR){
-      if(T>=tTrois2R){ laniereFc35PE(c,x0,x0+3*l,400,56,{z:(T-tTrois2R)/.6}); reperesFc35PE(c,[x0+3*l],318,372); }
-      if(T>=tMoitieR&&T<tTrois2R+.3){ const u=Math.min(1,(T-tMoitieR)/.4); c.strokeStyle='#ffd43b'; c.lineWidth=9; c.setLineDash([18,10]); c.beginPath(); c.moveTo(x0+3*l,170); c.lineTo(x0+3*l,170+170*u); c.stroke(); c.setLineDash([]); }
-      if(T>=tSixiemesR) fractionE(c,3,6,x0+90,590,60,{coulNum:OK,coulDen:J,z:zoom(T,tSixiemesR,.4)});
-      if(T>=tEgaleR) ecrire(c,'=',x0+190,594,64,B);
-      if(T>=tDemiR) fractionE(c,1,2,x0+290,590,60,{coulNum:OK,coulDen:J,z:zoom(T,tDemiR,.4)});
-      if(T>=tSixiemeR) fractionE(c,1,6,x0+5.5*l,420,44,{coulNum:RG,coulDen:J,z:zoom(T,tSixiemeR,.4)}); }
+      if(T>=tTrois2R){ laniereFc35PE(c,x0,x0+3*l,425,68,{z:(T-tTrois2R)/.6}); reperesFc35PE(c,[x0+3*l],340,392); }
+      if(T>=tMoitieR&&T<tTrois2R+.3){ const u=Math.min(1,(T-tMoitieR)/.4); c.strokeStyle='#ffd43b'; c.lineWidth=9; c.setLineDash([18,10]); c.beginPath(); c.moveTo(x0+3*l,170); c.lineTo(x0+3*l,170+190*u); c.stroke(); c.setLineDash([]); }
+      if(T>=tSixiemesR) fractionE(c,3,6,x0+90,610,68,{coulNum:OK,coulDen:J,z:zoom(T,tSixiemesR,.4)});
+      if(T>=tEgaleR) ecrire(c,'=',x0+200,614,68,B);
+      if(T>=tDemiR) fractionE(c,1,2,x0+310,610,68,{coulNum:OK,coulDen:J,z:zoom(T,tDemiR,.4)});
+      if(T>=tSixiemeR) fractionE(c,1,6,x0+5.5*l,440,58,{coulNum:RG,coulDen:J,z:zoom(T,tSixiemeR,.4)}); }
   }
 
   const qa=dit('04-question'), qb=dit('05-question');

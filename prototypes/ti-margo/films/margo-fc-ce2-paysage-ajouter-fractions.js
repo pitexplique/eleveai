@@ -120,27 +120,27 @@ FILMS['ajouter-fractions']=function(outils){
     tab.maj();
   }
   /* Q1 : 8 sections, 3 lundi (clair), 4 mardi (foncé) ; réponse 3/8 + 4/8 = 7/8, la dernière reste */
-  function question1(c,T){ const enR=T>=r1, x0=70, x1=490, l=(x1-x0)/8;
+  function question1(c,T){ const enR=T>=r1, x0=-70, x1=500, l=(x1-x0)/8;
     const etat=(i)=>i<3&&T>=tTroisQ?1:(i>=3&&i<7&&T>=tQuatreQ?2:0);
-    clotureFc34PE(c,x0,x1,300,170,8,etat,{lueur:(i)=>enR&&T>=tUnR&&T<tHuitR&&i===7?1:0});
-    if(T>=tLundiQ) etiquetteME(c,'lundi',x0+1.5*l,70,44,{z:zoom(T,tLundiQ,.45),coul:ORANGE});
-    if(T>=tMardiQ) etiquetteME(c,'mardi',x0+5*l,70,44,{z:zoom(T,tMardiQ,.45),coul:'#5c3a1a'});
-    if(T>=tTroisQ) fractionE(c,3,T>=mq1('huitièmes')?8:null,x0+1.5*l,410,50,{coulNum:CL,coulDen:J,z:enR?1:zoom(T,tTroisQ,.4)});
-    if(T>=tQuatreQ) fractionE(c,4,T>=mq1('huitièmes',2)?8:null,x0+5*l,410,50,{coulNum:FO,coulDen:J,z:enR?1:zoom(T,tQuatreQ,.4)});
+    clotureFc34PE(c,x0,x1,330,230,8,etat,{lueur:(i)=>enR&&T>=tUnR&&T<tHuitR&&i===7?1:0});
+    if(T>=tLundiQ) etiquetteME(c,'lundi',x0+1.5*l,50,46,{z:zoom(T,tLundiQ,.45),coul:ORANGE});
+    if(T>=tMardiQ) etiquetteME(c,'mardi',x0+5*l,50,46,{z:zoom(T,tMardiQ,.45),coul:'#5c3a1a'});
+    if(T>=tTroisQ) fractionE(c,3,T>=mq1('huitièmes')?8:null,x0+1.5*l,452,66,{coulNum:CL,coulDen:J,z:enR?1:zoom(T,tTroisQ,.4)});
+    if(T>=tQuatreQ) fractionE(c,4,T>=mq1('huitièmes',2)?8:null,x0+5*l,452,66,{coulNum:FO,coulDen:J,z:enR?1:zoom(T,tQuatreQ,.4)});
     if(enR){
-      if(T>=tUnR) fractionE(c,1,8,x0+7.5*l,414,50,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)});
-      if(T>=tBasR&&T<tUnR){ c.fillStyle='rgba(255,212,59,.3)'; c.beginPath(); c.roundRect(10,620,500,74,20); c.fill(); }
-      ligneFc34PE(c,T,255,600,[[3,8,tTroisR,CL],['+',tQuatreR],[4,8,tQuatreR,FO],['=',tSeptR],[7,8,tHuitiemesR,OK]],52,104); }
+      if(T>=tUnR) fractionE(c,1,8,x0+7.5*l,452,62,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)});
+      if(T>=tBasR&&T<tUnR){ c.fillStyle='rgba(255,212,59,.3)'; c.beginPath(); c.roundRect(-60,580,560,120,24); c.fill(); }
+      ligneFc34PE(c,T,215,640,[[3,8,tTroisR,CL],['+',tQuatreR],[4,8,tQuatreR,FO],['=',tSeptR],[7,8,tHuitiemesR,OK]],64,112); }
   }
   /* Q2 : 4 sections ; 1/2 posé (2 sections claires), puis 1/4 (1 foncée) ; réponse 1/2 = 2/4, 2/4 + 1/4 = 3/4, 2/6 barré */
-  function question2(c,T){ const enR=T>=r2, x0=70, x1=490, l=(x1-x0)/4;
+  function question2(c,T){ const enR=T>=r2, x0=-70, x1=500, l=(x1-x0)/4;
     const etat=(i)=>i<2&&T>=tDemiQ?1:(i===2&&T>=tQuartQ?2:0);
-    clotureFc34PE(c,x0,x1,300,170,4,etat,{lueur:(i)=>enR&&T>=tDemiR&&T<tDeuxR&&i<2?.9:0});
-    if(!enR){ if(T>=tDemiQ) fractionE(c,1,2,x0+l,420,52,{coulNum:CL,coulDen:J,z:zoom(T,tDemiQ,.4)});
-      if(T>=tQuartQ) fractionE(c,1,4,x0+2.5*l,420,52,{coulNum:FO,coulDen:J,z:zoom(T,tQuartQ,.4)}); return; }
-    ligneFc34PE(c,T,190,440,[[1,2,tDemiR,CL],['=',tQuartsR],[2,4,tQuartsR,CL]],50,100);
-    if(T>=tSixiemesR){ fractionE(c,2,6,440,440,50,{coulNum:RG,coulDen:RG,coul:RG,z:zoom(T,tSixiemesR,.4)}); barreFc34PE(c,402,500,478,380,(T-tFauxR)/.4); }
-    ligneFc34PE(c,T,265,620,[[2,4,tDeuxR,CL],['+',tPlusR],[1,4,tQuartR,FO],['=',tTroisR2],[3,4,tQuartsR3,OK]],50,100);
+    clotureFc34PE(c,x0,x1,330,230,4,etat,{lueur:(i)=>enR&&T>=tDemiR&&T<tDeuxR&&i<2?.9:0});
+    if(!enR){ if(T>=tDemiQ) fractionE(c,1,2,x0+l,452,66,{coulNum:CL,coulDen:J,z:zoom(T,tDemiQ,.4)});
+      if(T>=tQuartQ) fractionE(c,1,4,x0+2.5*l,452,66,{coulNum:FO,coulDen:J,z:zoom(T,tQuartQ,.4)}); return; }
+    ligneFc34PE(c,T,120,452,[[1,2,tDemiR,CL],['=',tQuartsR],[2,4,tQuartsR,CL]],64,112);
+    if(T>=tSixiemesR){ fractionE(c,2,6,410,452,64,{coulNum:RG,coulDen:RG,coul:RG,z:zoom(T,tSixiemesR,.4)}); barreFc34PE(c,370,522,450,382,(T-tFauxR)/.4); }
+    ligneFc34PE(c,T,215,640,[[2,4,tDeuxR,CL],['+',tPlusR],[1,4,tQuartR,FO],['=',tTroisR2],[3,4,tQuartsR3,OK]],64,112);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
