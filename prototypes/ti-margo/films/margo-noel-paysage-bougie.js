@@ -47,8 +47,8 @@ FILMS['bougie']=function(outils){
   const nuitFond=(c)=>{ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#0a1330'); g.addColorStop(1,'#1b2b55'); c.fillStyle=g; c.fillRect(-130,-20,1320,760); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=le){ /* 13 : la leçon, sur le village qui brille */
-      cielNoelN(c,T,{lueur:.8}); villageN(c,T,{electrique:.35,bougies:64});
+    if(T>=le){ /* 13 : la leçon, sur le village qui brille (12/12 HD : sans lune, elle chevauchait « donner ») */
+      cielNoelN(c,T,{lueur:.8,lune:0}); villageN(c,T,{electrique:.35,bougies:64});
       c.fillStyle='rgba(5,10,30,.55)'; c.fillRect(-130,40,1320,300);
       if(T<tCeL-.1){ cursiveN(c,'Une flamme ne perd rien',528,110,64,(T-tUneL)/.6); cursiveN(c,'à en allumer une autre.',528,195,64,(T-tAllumerL)/.6);
         cursiveN(c,'La joie non plus.',528,290,58,(T-tJoieL)/.6,'255,200,220'); }
@@ -146,7 +146,7 @@ FILMS['bougie']=function(outils){
   const phrase1=[P('07-question','Au bout de 3 minutes,',[['Au'],['bout'],['de'],['trois'],['minutes']]),qa.saute(5),qa('combien de bougies'),qa(`brillent dans le village${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`);
-  const phrase2=[P('09-question',`Il y a 1${NBSP}000 fenêtres.`,[['Il'],['y'],['a'],['mille'],['mille'],['fenêtres']]),qb.saute(5),qb('Au bout de combien'),qb('de minutes tout le village'),qb(`brille-t-il${NBSP}?`)];
+  const phrase2=[P('09-question',`Il y a 1${NBSP}000 fenêtres.`,[['Il'],['y'],['a'],['mille'],['mille'],['fenêtres']]),qb.saute(5),qb('Au bout de combien'),qb('de minutes tout le'),qb(`village brille-t-il${NBSP}?`)] /* 12/12 HD : coupe à la main, « village » restait seul */;
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('07-question',w,k)-q1, tqb=(w,k=1)=>mot('09-question',w,k)-q2;
   const questions=[

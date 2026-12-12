@@ -28,8 +28,8 @@ FILMS['bougie']=function(outils){
   const nuitFond=(c)=>{ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#0a1330'); g.addColorStop(1,'#1b2b55'); c.fillStyle=g; c.fillRect(-20,-20,1100,760); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=com){ /* 05 : le village qui brille ; à qui vas-tu donner ta lumière ? */
-      cielNoelN(c,T,{lueur:.8}); villageN(c,T,{electrique:.3,bougies:64});
+    if(T>=com){ /* 05 : le village qui brille ; à qui vas-tu donner ta lumière ? (12/12 HD : sans lune, elle chevauchait « donner ») */
+      cielNoelN(c,T,{lueur:.8,lune:0}); villageN(c,T,{electrique:.3,bougies:64});
       c.fillStyle='rgba(5,10,30,.6)'; c.fillRect(-20,30,1100,250);
       cursiveN(c,'À qui vas-tu donner',528,100,62,(T-tToiC)/.6); cursiveN(c,`un peu de ta lumière${NBSP}?`,528,200,62,(T-tDonnerC)/.6);
       if(T>=tRepondsC) cartoucheN(c,`Réponds en commentaire${NBSP}!`,528,640,50,{z:zoom(T,tRepondsC,.45)});
@@ -45,7 +45,7 @@ FILMS['bougie']=function(outils){
     if(T>=r){ /* 03b : 10 minutes ; 512 → 1 024 ; le village se rallume */
       const n=Math.round(8+56*douxE(entreE(T,tCinqR-.3,tMilleR+.6)));
       cielNoelN(c,T,{lueur:n/90}); villageN(c,T,{bougies:n});
-      c.fillStyle='rgba(5,10,30,.55)'; c.fillRect(-20,20,1100,250);
+      c.fillStyle='rgba(5,10,30,.55)'; c.fillRect(-20,20,1100,290); /* 12/12 HD : la bande couvre aussi « × 2 : ça grandit très vite ! » */
       if(T>=tDixR) cartoucheN(c,`10${NBSP}minutes${NBSP}!`,528,70,60,{z:zoom(T,tDixR,.45),fond:'#d3f9d8'});
       ligneN(c,T,528,170,[['512',tCinqR,J],['→',tPuisR,B],[`1${NBSP}024`,tMilleR,OK]],80);
       if(T>=tDoublantR) ligneN(c,T,528,250,[['× 2 :',tDoublantR,OR],['ça grandit',tGranditR,OR],[`très vite${NBSP}!`,tGranditR+.3,OR]],50);

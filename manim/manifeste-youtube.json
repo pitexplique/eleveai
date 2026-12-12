@@ -164172,6 +164172,153 @@
         "nature-ecologie",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-noel-bougie",
+      "pas_avant": "2026-12-21",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "jaune",
+      "serie": "Maths CM2",
+      "type": "longue",
+      "fichier": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-paysage.mp4",
+      "miniature": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-paysage-miniature.png",
+      "titre": "Une bougie en allume une autre : le Noël de Ti Margo 🦎",
+      "accroche": "C'est la nuit de Noël. La neige tombe sans bruit sur le village ; mille fenêtres brillent… et tout s'éteint. Inès l'électricienne répare la ligne, mais il lui faudra jusqu'à minuit. Ti Margo n'a qu'une bougie. Derrière sa vitre, Mamie Rose est seule, et elle a peur du noir.\n\nTi Margo lui donne sa flamme, et sa flamme brûle toujours. Alors tout le village se fait une promesse : chaque minute, chaque bougie allumée en allume une autre.\n\nDans cette vidéo :\n• doubler à chaque fois : 1, 2, 4, 8, 16…\n• doubler n'est pas ajouter : 2, 4, 6, c'est + 2 ; 2, 4, 8, c'est × 2\n• en doublant, on dépasse 1 000 en dix étapes : 1 024\n• une par une, il aurait fallu 1 000 minutes, plus de seize heures\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune, du CM2 à la 6e.\n\n✨ Une flamme ne perd rien à en allumer une autre. La joie non plus.\n👉 À qui vas-tu donner un peu de ta lumière ce Noël ? Réponds en commentaire !\n\nEntraîne-toi sur https://www.eleveai.fr\n\n🦎 Joyeux Noël de la part de Ti Margo et d'EleveAI. Fait à La Réunion 🌋 — Frédéric Lacoste",
+      "chapitres": [
+        [
+          "00:00",
+          "La nuit de Noël"
+        ],
+        [
+          "00:25",
+          "Mamie Rose"
+        ],
+        [
+          "00:49",
+          "La promesse des bougies"
+        ],
+        [
+          "01:01",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Ça double"
+        ],
+        [
+          "01:52",
+          "Question 2"
+        ],
+        [
+          "02:36",
+          "Ce que tu as appris"
+        ],
+        [
+          "02:46",
+          "Minuit"
+        ],
+        [
+          "02:59",
+          "Une flamme ne perd rien"
+        ]
+      ],
+      "tags": [
+        "Noël",
+        "conte de Noël",
+        "bougie",
+        "doubler",
+        "puissances de 2",
+        "suite qui double",
+        "1 024",
+        "calcul mental",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM2",
+        "6e",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:01",
+          "question": "Au bout de 3 minutes, combien de bougies brillent dans le village ?",
+          "choix": [
+            "6",
+            "8",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "Chaque bougie en allume une autre : on double. 2 × 2 = 4, 4 × 2 = 8. Six, c'est ajouter 2 à chaque fois."
+        },
+        {
+          "t": "01:52",
+          "question": "Il y a 1 000 fenêtres. Au bout de combien de minutes tout le village brille-t-il ?",
+          "choix": [
+            "10 minutes",
+            "1 000 minutes",
+            "100 minutes"
+          ],
+          "reponse": 0,
+          "explication": "128, 256, 512… et à la dixième minute, 1 024 bougies : plus que 1 000 fenêtres."
+        }
+      ],
+      "centres": [
+        "construction",
+        "jeux-defis"
+      ],
+      "url": "https://youtu.be/c1_BsVqGb4M"
+    },
+    {
+      "id": "margo-noel-bougie-short",
+      "pas_avant": "2026-12-19",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "jaune",
+      "serie": "Maths CM2",
+      "type": "short",
+      "fichier": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-short.mp4",
+      "miniature": "margo-noel/01-bougie/eleveai-maths-margo-noel-bougie-short-miniature.png",
+      "titre": "Une bougie peut-elle éclairer 1 000 fenêtres ? Ti Margo de Noël 🦎 #Shorts",
+      "accroche": "Nuit de Noël. La neige a coupé le courant, et il ne reste qu'une bougie. Chaque minute, chaque bougie allumée en allume une autre : une, deux, quatre, huit… Combien de minutes pour dépasser mille fenêtres ?\n\nUne flamme ne perd rien à en allumer une autre.\n\n👉 Et toi, à qui vas-tu donner un peu de ta lumière ce Noël ? Réponds en commentaire !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune : doubler, du CM2 à la 6e.\n🎄 L'épisode complet sort le lundi 21 décembre sur la chaîne.\n\nEntraîne-toi sur https://www.eleveai.fr\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #noël #cm2 #6e",
+      "tags": [
+        "Noël",
+        "conte de Noël",
+        "bougie",
+        "doubler",
+        "puissances de 2",
+        "suite qui double",
+        "1 024",
+        "calcul mental",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM2",
+        "6e",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:21",
+          "question": "Combien de minutes pour dépasser 1 000 ?",
+          "choix": [
+            "10 minutes",
+            "100 minutes",
+            "1 000 minutes"
+          ],
+          "reponse": 0,
+          "explication": "512, puis 1 024 à la dixième minute : en doublant, ça grandit très vite."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ],
+      "url": "https://youtube.com/shorts/Qpr-GoL9AXY"
     }
   ]
 }
