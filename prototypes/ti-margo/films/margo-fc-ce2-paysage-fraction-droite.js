@@ -20,7 +20,7 @@ function droiteFc36PE(c,x0,x1,y,n,{ecrits={},taille=72,lueurPas=null,lueurPasCou
   for(const i in ecrits) ecrire(c,ecrits[i],xDe(+i),y+32+taille*.72,taille,CRAIE.blanc);
   return xDe; }
 /* Un bond orange au-dessus de la droite, de xa à xb ; u de 0 à 1 */
-function bondFc36PE(c,xa,xb,y,u=1,h=90){ if(u<=0) return; u=Math.min(1,u); const N=24, k=Math.ceil(N*u);
+function bondFc36PE(c,xa,xb,y,u=1,h=90,dessous=false){ if(u<=0) return; if(dessous){ c.save(); c.translate(0,2*y); c.scale(1,-1); bondFc36PE(c,xa,xb,y,u,h); c.restore(); return; } u=Math.min(1,u); const N=24, k=Math.ceil(N*u);
   c.strokeStyle='#ff922b'; c.lineWidth=9; c.lineCap='round'; c.beginPath();
   for(let j=0;j<=k;j++){ const s=j/N, px=xa+(xb-xa)*s, py=y-4*h*s*(1-s); j===0?c.moveTo(px,py):c.lineTo(px,py); } c.stroke();
   if(u>=1){ c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(xb,y-6); c.lineTo(xb-22,y-32); c.lineTo(xb+4,y-36); c.closePath(); c.fill(); } }
@@ -142,8 +142,8 @@ FILMS['fraction-droite']=function(outils){
     tab.maj();
   }
   /* Q1 : droite en 6 à gauche, un panneau sur le 5e trait ; réponse : 6 parts, 5 bonds, 5/6 sur le panneau, 1/6 = le bout qui reste */
-  function question1(c,T){ const enR=T>=r1, X0=-20, X1=470, Y=470;
-    const xDe=droiteFc36PE(c,X0,X1,Y,6,{ecrits:{0:'0',6:'1'},taille:64,
+  function question1(c,T){ const enR=T>=r1, X0=-55, X1=480, Y=470;
+    const xDe=droiteFc36PE(c,X0,X1,Y,6,{ecrits:{0:'0',6:'1'},taille:78,
       lueurPas:enR?(i=>{ if(T>=tUnR2) return i===5?1:0; const t=tSixR+i*.2; return T>=t&&T<tCinqR?1:0; }):null,
       lueurPasCoul:enR&&T>=tUnR2?'116,192,252':'255,212,59'});
     if(enR) for(let i=0;i<5;i++) bondFc36PE(c,xDe(i),xDe(i+1),Y-4,entreE(T,tCinqR+i*.16,tCinqR+i*.16+.3),78);
@@ -152,26 +152,28 @@ FILMS['fraction-droite']=function(outils){
       if(enR&&T>=tSixiemesR) fractionE(c,5,6,xp,Y-195,54,{coulNum:'#e8590c',coulDen:'#1864ab',coul:'#212529',z:zoom(T,tSixiemesR,.4)});
       else if(T>=tQuelleQ) ecrire(c,'?',xp,Y-193,90,'#c2255c'); }
     if(!enR&&T>=tIciQ) etiquetteME(c,'ici',xp-170,Y-200,54,{z:zoom(T,tIciQ,.45),coul:ROSE,lueur:1});
-    if(enR&&T>=tSixR) ligneFc36PE(c,T,220,80,[['6',tSixR,BL],['parts',tPartsR,B],['entre',tZeroR,B],['0',tZeroR,B],['et',tUnR,B],['1',tUnR,B]],62,480);
+    if(enR&&T>=tSixR) ligneFc36PE(c,T,205,80,[['6',tSixR,BL],['parts',tPartsR,B],['entre',tZeroR,B],['0',tZeroR,B],['et',tUnR,B],['1',tUnR,B]],62,560);
     if(enR&&T>=tCinqR) ligneFc36PE(c,T,170,180,[['5',tCinqR,OR],['bonds',tBondsR,B]],62,400);
-    if(enR&&T>=tSixiemeR){ const xm=(xDe(5)+xDe(6))/2; fractionE(c,1,6,xm-6,Y+160,56,{coul:BL,z:zoom(T,tSixiemeR,.4)});
-      if(T>=tResteR) etiquetteME(c,'le bout qui reste',150,Y+175,46,{z:zoom(T,tResteR,.45),coul:'#1864ab'}); }
+    if(enR&&T>=tSixiemeR){ const xm=(xDe(5)+xDe(6))/2; fractionE(c,1,6,xm-16,Y+180,56,{coul:BL,z:zoom(T,tSixiemeR,.4)});
+      if(T>=tResteR) etiquetteME(c,'le bout qui reste',150,Y+190,46,{z:zoom(T,tResteR,.45),coul:'#1864ab'}); }
   }
   /* Q2 : droite en 8 en haut, piquets A (3e), B (4e), C (5e) ; réponse : 3 bonds → A = 3/8 ; B = 4/8 (zéro compté) ; C = 5/8 */
-  function question2(c,T){ const enR=T>=r2, X0=-20, X1=470, Y=250;
-    const xDe=droiteFc36PE(c,X0,X1,Y,8,{ecrits:{0:'0',8:'1'},taille:60,rouge:enR&&T>=tTraitR2&&T<tCR2?0:-1});
-    if(enR) for(let i=0;i<3;i++) bondFc36PE(c,xDe(i),xDe(i+1),Y-4,entreE(T,tTroisR2+i*.22,tTroisR2+i*.22+.3),64);
+  function question2(c,T){ const enR=T>=r2, X0=-55, X1=480, Y=262;
+    const xDe=droiteFc36PE(c,X0,X1,Y,8,{rouge:enR&&T>=tTraitR2&&T<tCR2?0:-1});
+    /* 0 et 1 un peu en dehors de leur trait : les bonds passent SOUS la droite sans les toucher ni passer sur le piquet A */
+    ecrire(c,'0',xDe(0)-8,Y+86,72,B); ecrire(c,'1',xDe(8)+8,Y+86,72,B);
+    if(enR) for(let i=0;i<3;i++) bondFc36PE(c,xDe(i),xDe(i+1),Y+8,entreE(T,tTroisR2+i*.22,tTroisR2+i*.22+.3),48,true);
     const lu=k=>enR&&((k===0&&T>=tTroisR2+.8&&T<tBR2)||(k===1&&T>=tBR2&&T<tCR2)||(k===2&&T>=tCR2));
-    [['A',3,tAQ2],['B',4,tBQ2],['C',5,tCQ2]].forEach(([L,g,t],k)=>{ if(T>=t||enR) piquetFc36PE(c,xDe(g),Y,k===1?128:72,{lettre:L,lueur:lu(k)?1:0}); });
+    [['A',3,tAQ2],['B',4,tBQ2],['C',5,tCQ2]].forEach(([L,g,t],k)=>{ if(T>=t||enR) piquetFc36PE(c,xDe(g),Y,k===1?165:80,{lettre:L,lueur:lu(k)?1:0}); });
     if(!enR){ if(T>=tTroisQ2){ ecrire(c,'le piquet de',230,450,58,B); fractionE(c,3,8,230,580,74,{coulNum:OR,coulDen:BL,z:zoom(T,tTroisQ2,.4),lueur:1}); } return; }
     /* les trois lignes de la réponse, sous la droite */
     const ligne=(y,L,n,t,coulL,txt,tTxt,coulTxt)=>{ if(T<t) return; const z=zoom(T,t,.4);
       c.fillStyle=coulL; c.beginPath(); c.arc(10,y,30,0,7); c.fill(); c.strokeStyle='#212529'; c.lineWidth=4; c.stroke(); ecrire(c,L,10,y+2,40,'#212529');
       fractionE(c,n,8,105,y,48,{coulNum:OR,coulDen:BL,z});
       if(txt&&T>=tTxt) ecrire(c,txt,310,y,46*Math.min(1.06,zoom(T,tTxt,.4)),coulTxt); };
-    ligne(410,'A',3,tBondsR2,'#ffd43b',`3${NBSP}bonds`,tBondsR2,OK);
-    ligne(525,'B',4,tHuitiemesR2,'#f5a50a','le 0 compté',tCompteR2,RG);
-    ligne(640,'C',5,tHuitiemesR2b,'#f5a50a','',0,B);
+    ligne(425,'A',3,tBondsR2,'#ffd43b',`3${NBSP}bonds`,tBondsR2,OK);
+    ligne(535,'B',4,tHuitiemesR2,'#f5a50a','le 0 compté',tCompteR2,RG);
+    ligne(645,'C',5,tHuitiemesR2b,'#f5a50a','',0,B);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
