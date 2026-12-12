@@ -11,7 +11,7 @@ Modèle : la fin du CE1, `REPRISE-ti-margo-ce1-fin.md` (même chaîne, mêmes ou
 |---|---|---|---|---|---|---|
 | 1 | Nombres jusqu'à 10 000 + addition-soustraction | `ce2_entier_*` (7), `ce2_addition_posee`, `ce2_soustraction_posee`, `ce2_add_sous_*` (4) | 13 | `SCRIPTS-ti-margo-ce2-nombres-addition.md` | `margo-na-ce2[-paysage]` | 24/05 → 05/06/2028 (réservé 09/12) |
 | 2 | Multiplication + division + calcul multiplicatif | `ce2_tables_*` (2), `ce2_multiplication_*` (5), `ce2_division_*` (5), `ce2_calcul_doubles_moities`, `ce2_calcul_multiplier_4_8`, `ce2_calcul_multiples_25`, `ce2_calcul_distributivite` | 16 | `SCRIPTS-ti-margo-ce2-multiplication-division.md` | `margo-md-ce2[-paysage]` | 06/06 → 21/06/2028 (réservé 09/12) |
-| 3 | Fractions + calcul mental additif | `ce2_fraction_*` (10), `ce2_calcul_complements`, `ce2_calcul_decomposer`, `ce2_calcul_ajouter_9_19`, `ce2_calcul_soustraire_9_19`, `ce2_calcul_dizaines_entieres`, `ce2_calcul_fluence`, `ce2_calcul_defi` | 17 | | | |
+| 3 | Fractions + calcul mental additif | `ce2_fraction_*` (10), `ce2_calcul_complements`, `ce2_calcul_decomposer`, `ce2_calcul_ajouter_9_19`, `ce2_calcul_soustraire_9_19`, `ce2_calcul_dizaines_entieres`, `ce2_calcul_fluence`, `ce2_calcul_defi` | 17 | `SCRIPTS-ti-margo-ce2-fractions-calcul.md` | `margo-fc-ce2[-paysage]` | 24/06 → 10/07/2028 (réservé 12/12) |
 | 4 | Durées + données | `ce2_duree_*` (6), `ce2_donnees_*` (8) | 14 | | | |
 | 5 | Droites, angles et figures planes | `ce2_droite_*`, `ce2_angle_*`, `ce2_segments_codage` (6), `ce2_figure_*` (7) | 13 | | | |
 | 6 | Repérage, symétrie et algorithmique | `ce2_reperage_*` (4), `ce2_symetrie_*` (4), `ce2_algo_*` (5) | 13 | | | |
@@ -41,3 +41,6 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   SOUMISES à Frédéric. YouTube 06/06 → 21/06/2028 réservé.
 - [x] 10/12 matin : lot 2 « go » de Frédéric. Socle (32 JSON, 240 WAV ignorés, instants, séries `margo-md-ce2[-paysage]`,
   sorties `manim/sorties/margo-md/`) ; outils `ce2-fin/md2json-md.py`, `voix-md.sh`. Filles du lot 2 : feu vert du chef d'abord.
+- [ ] 12/12 (mère lots 3-6, local_f3c4484b) : voix du lot 3 écrites (17 micros, n° 30 à 46, 51 questions : 17 A / 17 B / 17 C, vérifié par
+  `ce2-fin/verifier-voix.py` du dossier de notes local_f3c4484b : aucune lettre répétée, aucun trio chiffré rangé, aucun doublon), SOUMISES à Frédéric.
+  YouTube 24/06 → 10/07/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
