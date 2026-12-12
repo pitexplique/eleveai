@@ -64,7 +64,7 @@ FILMS['comparer-a-un']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:130px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:130px;} #carte .q{font-size:42px!important;line-height:1.1;}'; document.head.append(css);
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:1.05em;padding:2px 0"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tSalome0=m0('Salomé'), tConductrice0=m0('conductrice'), tPelleteuse0=m0('pelleteuse'), tBidons0=m0('bidons'), tParts0=m0('parts'), tEgales0=m0('égales');
@@ -121,23 +121,23 @@ FILMS['comparer-a-un']=function(outils){
     tab.maj();
   }
   /* Q1 : trois bidons fermés A 8/8, B 3/4, C 7/8 ; à la réponse, on voit l'huile : A plein, C il manque une part */
-  function question1(c,T){ const enR=T>=r1, X=[75,240,405], Y=600;
+  function question1(c,T){ const enR=T>=r1, X=[0,205,410], Y=624;
     const plein=k=>enR?[8,3,7][k]:0;
     [['A',8,tAQ,tHuitQ],['B',4,tBQ,tQuartsQ],['C',8,tCQ,tSeptQ]].forEach(([L,n,tl,tf],k)=>{ if(T<tl&&!enR) return;
-      bidonFc38PE(c,X[k],Y,130,320,n,plein(k),{z:enR?1:zoom(T,tl,.4),
+      bidonFc38PE(c,X[k],Y,169,416,n,plein(k),{z:enR?1:zoom(T,tl,.4),
         lueurPart:enR?(i=>(k===0&&T>=tPleinesR&&T<tSeptR)?1:(k===2&&T>=tManqueR&&i===7?clign(T,tManqueR):0)):null,coulPart:k===2?'255,135,135':'255,212,59'});
-      lettreFc38PE(c,L,X[k],Y+62,{lueur:enR&&k===0&&T>=tA1?1:0});
-      if(T>=tf||enR) fractionE(c,[8,3,7][k],n,X[k],108,70,{coulNum:OR,coulDen:BL,z:enR?1:zoom(T,tf,.4),lueur:enR&&k===0&&T>=tHuitR&&T<tPleinesR?1:0}); });
-    if(enR&&T>=tUnR){ ecrire(c,"= 1",X[0],205,62*zz(T,tUnR),OK); }
+      lettreFc38PE(c,L,X[k],Y+54,{lueur:enR&&k===0&&T>=tA1?1:0});
+      if(T>=tf||enR) fractionE(c,[8,3,7][k],n,X[k],88,66,{coulNum:OR,coulDen:BL,z:enR?1:zoom(T,tf,.4),lueur:enR&&k===0&&T>=tHuitR&&T<tPleinesR?1:0}); });
+    if(enR&&T>=tUnR){ ecrire(c,"= 1",X[0]+88,88,62*zz(T,tUnR),OK); }
   }
   /* Q2 : un bidon en 6, rempli à 5/6 ; la pelleteuse demande 1 bidon ; réponse : 1 = 6/6 ; 6 − 5 = 1 ; il manque 1/6 */
-  function question2(c,T){ const enR=T>=r2, xb=95, yb=610;
+  function question2(c,T){ const enR=T>=r2, xb=10, yb=610;
     if(T>=tSalomeQ2||enR) bidonFc38PE(c,xb,yb,160,350,6,5,{z:enR?1:zoom(T,tSalomeQ2,.4),lueurPart:i=>enR&&T>=tManqueR2&&i===5?clign(T,tManqueR2):0,coulPart:'255,135,135'});
     if(T>=tSixQ2||enR) fractionE(c,5,6,xb,140,72,{coulNum:OR,coulDen:BL,z:enR?1:zoom(T,tSixQ2,.4)});
     if(!enR){
-      if(T>=tPelleteuseQ2) pelleteuseFc38PE(c,365,640,.5);
-      if(T>=tEntierQ2) etiquetteME(c,`1${NBSP}bidon entier`,345,320,46,{z:zoom(T,tEntierQ2,.45),coul:BLEU});
-      if(T>=tCombienQ2) etiquetteME(c,"? sixièmes",350,450,50,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
+      if(T>=tPelleteuseQ2) pelleteuseFc38PE(c,300,650,.75);
+      if(T>=tEntierQ2) etiquetteME(c,`1${NBSP}bidon entier`,330,380,42,{z:zoom(T,tEntierQ2,.45),coul:BLEU});
+      if(T>=tCombienQ2) etiquetteME(c,"? sixièmes",330,220,50,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       return; }
     if(T>=tEntierR2) ecrire(c,'1',330,190,76*zz(T,tEntierR2),OK);
     if(T>=tSixR2) ecrire(c,'=',390,190,70,B);
@@ -149,7 +149,7 @@ FILMS['comparer-a-un']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Salomé doit prendre'),qa('un bidon plein.'),qa(`Lequel${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('La pelleteuse demande'),qb('un bidon entier.'),qb('Salomé a cinq sixièmes'),qb('de bidon. Combien'),qb('de sixièmes'),qb(`lui manque-t-il${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('La pelleteuse demande un'),qb('bidon entier. Salomé a'),qb('cinq sixièmes de bidon.'),qb('Combien de sixièmes'),qb(`lui manque-t-il${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
