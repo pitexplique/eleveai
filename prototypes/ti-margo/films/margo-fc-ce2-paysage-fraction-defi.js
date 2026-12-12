@@ -138,22 +138,22 @@ FILMS['fraction-defi']=function(outils){
     tab.maj();
   }
   /* Q1 : un sac de 12 kg, on en vend 1/3 ; réponse : 3 parts égales de 4 kg ; 12 ÷ 3 = 4 ; le 3 du bas = le partage */
-  function question1(c,T){ const enR=T>=r1, x=140, yb=640;
-    if(T>=tJoachimQ||enR) sacFc39PE(c,x,yb,210,420,enR&&T>=tPartsR?3:1,{z:enR?1:zoom(T,tJoachimQ,.4),coulPart:i=>enR&&T>=tQuatreR&&i===0?'#ffd43b':null,lueurPart:i=>enR&&T>=tQuatreR&&i===0?1:0});
-    if(enR&&T>=tPartsR) for(let p=0;p<3;p++){ const y0=yb-(p+.5)*140; if(T>=tPartsR+p*.2) for(let j=0;j<4;j++) poidsFc39PE(c,x-60+j*40,y0+10,1); }
-    if(T>=tDouzeQ||enR) etiquetteME(c,'12 kg',x,150,54,{z:enR?1:zoom(T,tDouzeQ,.45),coul:BLEU});
-    if(T>=tTiersQ||enR) fractionE(c,1,3,360,220,76,{coulNum:OR,coulDen:BL,z:enR?1:zoom(T,tTiersQ,.4),lueur:enR&&T>=tTroisR3&&T<tReponseR?clign(T,tTroisR3):0});
-    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? kg vendus',370,420,46,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
-    if(T>=tPartageR&&T<tDouzeR2) etiquetteME(c,'3 parts égales',370,420,44,{z:zoom(T,tPartageR,.45),coul:VERT});
-    if(T>=tDouzeR2) ligneFc39PE(c,T,390,420,[['12',tDouzeR2,J],['÷',tDiviseR,B],['3',tTroisR2,BL],['=',tQuatreR,B],['4',tQuatreR,OK]],76,230);
-    if(T>=tQuatreR) etiquetteME(c,'4 kg',x+180,yb-70,42,{z:zoom(T,tQuatreR,.45),coul:VERT,lueur:1});
-    if(T>=tBasR) etiquetteME(c,'3 : le partage',390,345,40,{z:zoom(T,tBasR,.45),coul:'#1864ab'});
+  function question1(c,T){ const enR=T>=r1, x=115, yb=650, SW=220, SH=450;
+    if(T>=tJoachimQ||enR) sacFc39PE(c,x,yb,SW,SH,enR&&T>=tPartsR?3:1,{z:enR?1:zoom(T,tJoachimQ,.4),coulPart:i=>enR&&T>=tQuatreR&&i===0?'#ffd43b':null,lueurPart:i=>enR&&T>=tQuatreR&&i===0?1:0});
+    if(enR&&T>=tPartsR) for(let p=0;p<3;p++){ const y0=yb-(p+.5)*SH/3; if(T>=tPartsR+p*.2) for(let j=0;j<4;j++) poidsFc39PE(c,x-66+j*44,y0+10,1.1); }
+    if(T>=tDouzeQ||enR) etiquetteME(c,'12 kg',x,138,54,{z:enR?1:zoom(T,tDouzeQ,.45),coul:BLEU});
+    if(T>=tTiersQ||enR) fractionE(c,1,3,388,190,76,{coulNum:OR,coulDen:BL,z:enR?1:zoom(T,tTiersQ,.4),lueur:enR&&T>=tTroisR3&&T<tReponseR?clign(T,tTroisR3):0});
+    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? kg vendus',388,420,38,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); return; }
+    if(T>=tPartageR&&T<tDouzeR2) etiquetteME(c,'3 parts égales',388,420,32,{z:zoom(T,tPartageR,.45),coul:VERT});
+    if(T>=tDouzeR2) ligneFc39PE(c,T,388,430,[['12',tDouzeR2,J],['÷',tDiviseR,B],['3',tTroisR2,BL],['=',tQuatreR,B],['4',tQuatreR,OK]],76,230);
+    if(T>=tQuatreR) etiquetteME(c,'4 kg',x+200,yb-75,42,{z:zoom(T,tQuatreR,.45),coul:VERT,lueur:1});
+    if(T>=tBasR) etiquetteME(c,'3 : le partage',388,330,32,{z:zoom(T,tBasR,.45),coul:'#1864ab'});
   }
   /* Q2 : deux galettes pareilles, l'une en 3, l'autre en 5 ; la part la plus grosse : 1/3 > 1/5 */
-  function question2(c,T){ const enR=T>=r2, Y=330, R=118, X=[110,370];
+  function question2(c,T){ const enR=T>=r2, Y=320, R=140, X=[45,360];
     [[3,tTroisQ2,'3 apprentis'],[5,tCinqQ2,'5 apprentis']].forEach(([n,t,lib],k)=>{ if(T<tGalettesQ&&!enR) return;
       galetteFc39PE(c,X[k],Y,R,T>=t||enR?n:1,{z:enR?1:zoom(T,tGalettesQ+k*.15,.4),pris:enR&&T>=tGrosseR2?1:0,lueur:enR&&k===0&&T>=tGrosseR2?1:0});
-      if(T>=t||enR) etiquetteME(c,lib,X[k],Y+175,40,{z:enR?1:zoom(T,t,.45),coul:k?ORANGE:BLEU}); });
+      if(T>=t||enR) etiquetteME(c,lib,X[k],Y+195,38,{z:enR?1:zoom(T,t,.45),coul:k?ORANGE:BLEU}); });
     if(!enR){ if(T>=tGrosseQ2) etiquetteME(c,'la part la plus grosse ?',240,640,40,{z:zoom(T,tGrosseQ2,.45),coul:ROSE,lueur:1}); return; }
     if(T>=tNombreuxR2&&T<tTiersR2) etiquetteME(c,'moins nombreux → plus grosse',240,640,36,{z:zoom(T,tNombreuxR2,.45),coul:VERT});
     if(T>=tTiersR2) fractionE(c,1,3,150,640,60,{coul:OK,z:zoom(T,tTiersR2,.4)});
