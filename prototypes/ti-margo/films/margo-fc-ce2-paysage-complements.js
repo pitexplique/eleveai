@@ -58,7 +58,7 @@ FILMS['complements']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:96px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:96px;} #carte .q{font-size:40px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tTheo0=m0('Théo'), tArdoisier0=m0('ardoisier'), tPose0=m0('pose'), tMille0=m0('mille'), tArdoises0=m0('ardoises',2);
   const m1=(w,k=1)=>mot('01-a-100',w,k), tCent1=m1('cent'), t64_1=m1('soixante-quatre'), tDizaine1=m1('dizaine'), t70_1=m1('soixante-dix'), tPlus1=m1('plus'), tSix1=m1('six'),
@@ -139,9 +139,9 @@ FILMS['complements']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); const phrase1=[qa('Sur un autre toit,'),qa('Théo a posé'),qa('huit cent vingt ardoises'),qa('sur mille.'),qa('Combien lui en'),qa(`manque-t-il${NBSP}?`)];
+  qa(`Question${NBSP}!`); const phrase1=[qa('Sur un autre toit, Théo'),qa('a posé huit cent vingt'),qa('ardoises sur mille.'),qa('Combien lui en'),qa(`manque-t-il${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Sur une rangée'),qb('de cent ardoises,'),qb('Théo en a posé'),qb('quarante-cinq.'),qb('Combien en'),qb(`manque-t-il${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('Sur une rangée de cent'),qb('ardoises, Théo en a posé'),qb('quarante-cinq. Combien'),qb(`en manque-t-il${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[

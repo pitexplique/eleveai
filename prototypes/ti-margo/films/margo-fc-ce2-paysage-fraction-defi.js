@@ -64,7 +64,7 @@ FILMS['fraction-defi']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;min-height:96px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;min-height:96px;} #carte .q{font-size:40px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tJoachim0=m0('Joachim'), tGrainetier0=m0('grainetier'), tSacs0=m0('sacs'), tDefis0=m0('défis');
   const m1=(w,k=1)=>mot('01-defi',w,k), tMoitie1=m1('moitié'), tFermiere1=m1('fermière'), tQuart1=m1('quart'), tJardinier1=m1('jardinier'), tQuelle1=m1('Quelle'), tReste1=m1('reste-t-il'),
@@ -164,7 +164,7 @@ FILMS['fraction-defi']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Joachim vend un tiers'),qa('d\'un sac de douze kilos.'),qa('Combien de kilos'),qa(`vend-il${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Deux galettes pareilles :'),qb("l'une est partagée"),qb('entre trois apprentis,'),qb("l'autre entre cinq."),qb('Où la part est-elle'),qb(`la plus grosse${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('Deux galettes pareilles :'),qb("l'une est partagée entre"),qb("trois apprentis, l'autre"),qb('entre cinq. Où la part'),qb(`est-elle la plus grosse${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[

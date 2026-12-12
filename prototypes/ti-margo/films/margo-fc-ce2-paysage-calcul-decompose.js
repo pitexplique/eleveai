@@ -65,7 +65,7 @@ FILMS['calcul-decompose']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:96px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:96px;} #carte .q{font-size:40px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tMaud0=m0('Maud'), tLivreuse0=m0('livreuse'), tTas0=m0('tas'), tLivre0=m0('livre');
   const m1=(w,k=1)=>mot('01-somme',w,k), t47_1=m1('quarante-sept'), t35_1=m1('trente-cinq'), tDiz1=m1('dizaines'), t47_1b=m1('quarante-sept',2), tPlus1=m1('plus'), t30_1=m1('trente'), t77_1=m1('soixante-dix-sept'),
@@ -149,7 +149,7 @@ FILMS['calcul-decompose']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Maud empile'),qa('cinquante-huit bûches,'),qa('puis vingt-quatre.'),qa(`Combien en tout${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Maud a'),qb('quatre-vingt-treize bûches.'),qb('Un camion en emporte'),qb('quarante-sept.'),qb('Combien en'),qb(`reste-t-il${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('Maud a quatre-vingt-treize'),qb('bûches. Un camion en'),qb('emporte quarante-sept.'),qb(`Combien en reste-t-il${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
