@@ -89,18 +89,22 @@ FILMS['comparer-fractions']=function(outils){
     parcFc37E(c);
     const enQ=T>=q, enR=T>=r;
     const n1=enQ&&T>=tCinqQ?5:0, n2=enQ&&T>=tTiersQ?3:0;
-    const lu1=enR?(i=>{ if(T>=tCinqR) return i===0?1:(i<2&&T<tCinqR?1:0); return T>=tDeuxR&&i<2?1:0; }):null;
-    const lu2=enR?(i=>{ if(T>=tTiersR) return i===0?1:0; return T>=tDeuxR&&i<2?1:0; }):null;
-    couloirFc37E(c,X0,X1,Y1,n1,{lueur:lu1,coulLueur:enR&&T>=tCinqR?'116,192,252':'255,212,59'});
-    couloirFc37E(c,X0,X1,Y2,n2,{lueur:lu2,coulLueur:enR&&T>=tTiersR?'140,233,154':'255,212,59'});
+    /* les 2 parts jaunes restent jusqu'à la fin ; la comparaison « une part » (bleu 1/5, vert 1/3) se pose PAR-DESSUS la 1re part seulement */
+    const luJ=enR?(i=>T>=tDeuxR&&i<2?1:0):null;
+    couloirFc37E(c,X0,X1,Y1,n1,{lueur:luJ}); couloirFc37E(c,X0,X1,Y2,n2,{lueur:luJ});
+    const unePart=(y,n,coul)=>{ c.fillStyle=coul; c.fillRect(X0+4,y-24,(X1-X0)/n-8,48); c.strokeStyle='#f8f9fa'; c.lineWidth=8; c.beginPath(); c.moveTo(X0+(X1-X0)/n,y-28); c.lineTo(X0+(X1-X0)/n,y+28); c.stroke(); };
+    if(enR&&T>=tCinqR) unePart(Y1,5,'#339af0');
+    if(enR&&T>=tTiersR) unePart(Y2,3,'#37b24d');
     arriveeFc37E(c,X1-28,Y1-28,Y1+28); arriveeFc37E(c,X1-28,Y2-28,Y2+28);
     /* les tiers sont plus grands : un trait pointillé au bout du premier tiers, à travers les deux couloirs */
-    if(enR&&T>=tGrandsR){ const xt=X0+(X1-X0)/3; c.strokeStyle='#212529'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(xt,Y1-60); c.lineTo(xt,Y2+30); c.stroke(); c.setLineDash([]); }
+    /* 12/12 relève : le pointillé marque le bout des 2 parts de chaque couloir (2/5 en haut, 2/3 en bas), là où sont ma sœur et mon frère */
     /* les coureurs : au départ, puis ma sœur aux 2/5, mon frère aux 2/3 */
     const u1=enQ?douxE(entreE(T,tDeuxQ,tCinqQ+.9)):0, u2=enQ?douxE(entreE(T,tDeuxQ2,tTiersQ+.9)):0;
     const xs=X0-20+(X0+(X1-X0)*2/5-X0+20)*u1, xf=X0-20+(X0+(X1-X0)*2/3-X0+20)*u2;
     if(T>=tSoeur0) margoCourtFc37E(c,xs,Y1+10,.75,T,u1>0&&u1<1?1:0,ROSE);
     if(T>=tFrere0) margoCourtFc37E(c,xf,Y2+10,.75,T,u2>0&&u2<1?1:0,VERT);
+    if(enR&&T>=tGrandsR){ c.strokeStyle='#212529'; c.lineWidth=7; c.setLineDash([16,10]); c.beginPath();
+      for(const [y,k] of [[Y1,2/5],[Y2,2/3]]){ const xt=X0+(X1-X0)*k; c.moveTo(xt,y-80); c.lineTo(xt,y+48); } c.stroke(); c.setLineDash([]); }
     /* les noms, au-dessus des couloirs, à droite */
     if(T>=tSoeur0) etiquetteME(c,'ma sœur',890,Y1+72,40,{z:enQ?1:zoom(T,tSoeur0,.45),coul:'#862e9c'});
     if(T>=tFrere0) etiquetteME(c,'mon frère',890,Y2+72,40,{z:enQ?1:zoom(T,tFrere0,.45),coul:'#1b5e20'});
