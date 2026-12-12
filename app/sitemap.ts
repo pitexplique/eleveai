@@ -1391,12 +1391,13 @@ const VIDEOS_UNE: VideoSitemap[] = (UNE_COURANTE?.diapos ?? [])
    Frédéric : « écris le sitemap de Google pour qu'il sache qu'on fait
    programme francophone, Maroc, etc. ». Une adresse par pays proposé (Suisse
    romande, Belgique, Québec, Maroc, Sénégal, Côte d'Ivoire), puis une par
-   classe qui a sa matrice (/pays/<pays>?classe=<clé>, l'adresse canonique de
-   la page). Les classes grisées, sans matrice, n'y sont pas (noindex). La
+   classe qui a sa matrice (/pays/<pays>/<clé>, l'adresse canonique de la
+   page ; plus de « ?classe= » depuis le 12/12/2026). Les classes grisées, sans matrice, n'y sont pas (noindex). La
    liste suit lib/programmes-pays : un pays ajouté entre seul au sitemap. */
 // 08/12/2026 : les matrices reçoivent les vidéos du 22/11 au 08/12 (796 renvois) ;
 // à avancer à chaque mise à jour des matrices, pour que Google repasse.
-const LASTMOD_PAYS = new Date("2026-12-08");
+// 12/12/2026 : nouvelles adresses /pays/<pays>/<classe>.
+const LASTMOD_PAYS = new Date("2026-12-12");
 
 /* ⭐ 27/10/2026 — Frédéric : « rajouter cartes-mentales maths dans sitemaps ».
    Le hub, puis une adresse par notion du coach (lib/videos/bilans-notions.json,
@@ -1423,7 +1424,7 @@ const paysRoutes: RouteConfig[] = PAYS.flatMap((info) => [
   ...programmesDuPays(info.slug)
     .slice(1) // la première classe est déjà servie par /pays/<pays>
     .map((p) => ({
-      path: `/pays/${info.slug}?classe=${encodeURIComponent(p.cle)}`,
+      path: `/pays/${info.slug}/${encodeURIComponent(p.cle)}`,
       priority: 0.7,
       changeFrequency: "weekly" as const,
       lastMod: LASTMOD_PAYS,
