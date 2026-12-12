@@ -65,7 +65,7 @@ FILMS['comparer-fractions']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:130px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:130px;} #carte .q{font-size:38px!important;line-height:1.1;}'; document.head.append(css);
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:1.05em;padding:2px 0"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tAurelien0=m0('Aurélien'), tCidrier0=m0('cidrier'), tPommiers0=m0('pommiers'), tJus0=m0('jus'), tDeux0=m0('deux'), tCuves0=m0('cuves'), tMeme0=m0('même'), tTaille0=m0('taille');
@@ -156,7 +156,7 @@ FILMS['comparer-fractions']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); const phrase1=[qa('Une cuve est remplie'),qa('aux quatre dixièmes,'),qa("l'autre aux sept dixièmes."),qa('Laquelle contient'),qa(`le plus de jus${NBSP}?`)];
+  qa(`Question${NBSP}!`); const phrase1=[qa('Une cuve est remplie aux'),qa("quatre dixièmes, l'autre"),qa(`aux sept dixièmes. Laquelle`),qa(`contient le plus de jus${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`); const phrase2=[qb('Une cuve est remplie'),qb('à un quart,'),qb("l'autre à un cinquième."),qb('Laquelle contient'),qb(`le plus de jus${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
