@@ -48,6 +48,6 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   préambule du script). Socle : 34 JSON `manim/voix/margo-fc-ce2-*`, 255 WAV, instants `films/margo-fc-ce2[-paysage]-cues.js`, séries
   `films/margo-fc-ce2[-paysage].json/.js`, sorties `manim/sorties/margo-fc/<num>-ce2-<ep>/`. Consignes des filles, durées, état :
   dossier de notes local_f3c4484b…/ce2-fin/ (consignes-filles-lot3.md, durees-wav-fc.json, filles-etat-lot3.md). Filles : après le feu vert du chef.
-- [ ] 12/12 après-midi (relève de la mère, local_8925737b) : voix du lot 4 écrites (14 micros, n° 47 à 60, 42 questions : 14 A / 14 B / 14 C,
+- [ ] 12/12 après-midi (relève de la mère, local_a495cf7d) : voix du lot 4 écrites (14 micros, n° 47 à 60, 42 questions : 14 A / 14 B / 14 C,
   vérifié par `verifier-voix.py` : aucune erreur). 14 métiers manuels absents du TEXTE ENTIER des 17 scripts Ti Margo. YouTube 11/07 → 24/07/2028
   réservé. À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
