@@ -74,7 +74,7 @@ FILMS['fractions-egales']=function(outils){
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:56px!important;min-height:104px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.8em;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:1.15em;padding:4px 0;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tClemence0=m0('Clémence'), tRosieriste0=m0('rosiériste'), tCultive0=m0('cultive'), tDeux0=m0('deux'), tTaille0=m0('taille');
@@ -133,7 +133,7 @@ FILMS['fractions-egales']=function(outils){
     tab.maj();
   }
   /* Q1 : trois massifs A 4/8, B 2/8, C 3/4 ; réponse : A = moitié (4/8 = 1/2), B = 2/8 = 1/4 */
-  function question1(c,T){ const enR=T>=r1, Y=[180,390,600], X=enR?215:255, W=enR?300:380, H=140;
+  function question1(c,T){ const enR=T>=r1, Y=[180,390,600], X=enR?185:275, W=enR?270:330, H=140;
     if(!enR&&T>=tMoitieQ) etiquetteME(c,`à moitié${NBSP}?`,280,52,48,{z:zoom(T,tMoitieQ,.45),coul:'#c92a2a'});
     const ch=[[8,4,'A',mq1('quatre')],[8,2,'B',mq1('deux')],[4,3,'C',mq1('trois')]];
     ch.forEach(([n,p,L,tL],k)=>{ if(!enR&&T<mq1(L)) return;
@@ -141,19 +141,19 @@ FILMS['fractions-egales']=function(outils){
       massifFc33PE(c,X,Y[k],W,H,n,(i)=>i<p?1:0,{z:enR?1:zoom(T,mq1(L),.4),lueur:lu?.8:0});
       if(k===0&&enR&&T>=tMoitieR){ const x0=X-W/2, u=Math.min(1,(T-tMoitieR)/.4); c.strokeStyle='#ffd43b'; c.lineWidth=9; c.setLineDash([18,10]);
         c.beginPath(); c.moveTo(X,Y[k]-H/2-14); c.lineTo(X,Y[k]-H/2-14+(H+28)*u); c.stroke(); c.setLineDash([]); }
-      lettreFc33PE(c,L,enR?22:70,Y[k],{lueur:lu});
-      const xf=enR?395:483;
-      if(T>=tL) fractionE(c,p,n,xf,Y[k],44,{coulNum:ROSE,coulDen:J,z:enR?1:zoom(T,tL,.4)}); });
+      lettreFc33PE(c,L,enR?8:60,Y[k],{lueur:lu});
+      const xf=enR?362:484;
+      if(T>=tL) fractionE(c,p,n,xf,Y[k],56,{coulNum:ROSE,coulDen:J,z:enR?1:zoom(T,tL,.4)}); });
     if(enR){
-      if(T>=tEgaleR){ ecrire(c,'=',445,Y[0]+4,44,B); fractionE(c,1,2,492,Y[0],42,{coulNum:ROSE,coulDen:J,z:zoom(T,tDemiR,.4)}); }
-      if(T>=tQuartR){ ecrire(c,'=',445,Y[1]+4,44,B); fractionE(c,1,4,492,Y[1],42,{coulNum:RG,coulDen:J,z:zoom(T,tQuartR,.4)}); } }
+      if(T>=tEgaleR){ ecrire(c,'=',414,Y[0]+4,56,B); fractionE(c,1,2,466,Y[0],56,{coulNum:ROSE,coulDen:J,z:zoom(T,tDemiR,.4)}); }
+      if(T>=tQuartR){ ecrire(c,'=',414,Y[1]+4,56,B); fractionE(c,1,4,466,Y[1],56,{coulNum:RG,coulDen:J,z:zoom(T,tQuartR,.4)}); } }
   }
   /* Q2 : un massif en 3 parts, 1 en roses jaunes ; « 1/3 = ?/6 » ; réponse : chaque tiers coupé en 2, 2 parts jaunes sur 6 */
   function question2(c,T){ const enR=T>=r2, n=enR&&T>=tCoupeR?6:3, p=n===6?2:1;
-    if(T>=tTiersQ||enR) massifFc33PE(c,enR?225:265,220,enR?370:430,230,n,(i)=>i<p&&(enR||T>=tJaunesQ)?1:0,{rose:'#fcc419',z:enR?1:zoom(T,tTiersQ,.4),
+    if(T>=tTiersQ||enR) massifFc33PE(c,enR?195:265,220,enR?320:430,230,n,(i)=>i<p&&(enR||T>=tJaunesQ)?1:0,{rose:'#fcc419',z:enR?1:zoom(T,tTiersQ,.4),
       lueur:enR&&T>=tDeux2R&&T<tEgale2R?.8:0});
-    if(enR&&T>=tSixiemeR){ massifFc33PE(c,470,220,370/6,230,1,()=>1,{rose:'#fcc419',z:zoom(T,tSixiemeR,.4),lueur:1});
-      fractionE(c,1,6,470,440,40,{coulNum:RG,coulDen:J,z:zoom(T,tSixiemeR,.4)}); }
+    if(enR&&T>=tSixiemeR){ massifFc33PE(c,425,220,320/6,230,1,()=>1,{rose:'#fcc419',z:zoom(T,tSixiemeR,.4),lueur:1});
+      fractionE(c,1,6,425,440,54,{coulNum:RG,coulDen:J,z:zoom(T,tSixiemeR,.4)}); }
     const y=580;
     if(T>=tTiersQ) fractionE(c,1,3,110,y,66,{coulNum:'#ffd43b',coulDen:J,z:enR?1:zoom(T,tTiersQ,.4)});
     if(T>=tCombienQ){ ecrire(c,'=',220,y+4,64,B);
