@@ -95,14 +95,14 @@ FILMS['calcul-decompose']=function(outils){
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=dr){ /* 03 : 56 + 8 par 60 */
       ligneFc41PE(c,T,500,80,[['56',t56_3,BL],['+',t56_3,B],['8',t56_3,OR],['=',t64_3,B],['64',t64_3,OK]],92,900);
-      const xv=droiteFc41PE(c,80,900,400,50,70,[[56,'56',BL,t56_3],[60,'60',J,t60_3],[64,'64',OK,t64_3]],T,56);
+      const xv=droiteFc41PE(c,80,900,400,50,70,[[56,'56',BL,t56_3],[60,'60',J,t60_3],[64,'64',OK,t64_3]],T,60);
       bondFc41PE(c,xv,400,56,60,U(T,tPlus3,t4_3+.3),'+ 4',70,56); bondFc41PE(c,xv,400,60,64,U(T,tEncore3,t4_3b+.3),'+ 4',70,56);
       if(T>=t60_3&&T<tPlus3) etiquetteME(c,'la dizaine ronde',500,240,54,{z:zoom(T,t60_3,.45),coul:ORANGE});
       ligneFc41PE(c,T,500,600,[['56',tPlus3,BL],['+',tPlus3,B],['4',t4_3,OR],['+',tEncore3,B],['4',t4_3b,OR],['=',t64_3,B],['64',t64_3,OK]],88,900);
       tab.maj(); return; }
     if(T>=di){ /* 02 : 82 − 26 = 82 − 20 − 6 = 56 */
       ligneFc41PE(c,T,500,80,[['82',di,BL],['−',t26_2,B],['26',t26_2,OR],['=',t56_2,B],['56',t56_2,OK]],92,900);
-      const xv=droiteFc41PE(c,80,900,400,50,90,[[82,'82',BL,di],[62,'62',J,t62_2],[56,'56',OK,t56_2,46]],T,56);
+      const xv=droiteFc41PE(c,80,900,400,50,90,[[82,'82',BL,di],[62,'62',J,t62_2],[56,'56',OK,t56_2,46]],T,60);
       bondFc41PE(c,xv,400,82,62,U(T,tMoins2,t20_2+.3),'− 20',100,56); bondFc41PE(c,xv,400,62,56,U(T,tMoins2b,t6_2+.3),'− 6',60,56);
       if(T>=tDiz2&&T<tUnit2) etiquetteME(c,"d'abord les dizaines",500,168,48,{z:zoom(T,tDiz2,.45),coul:BLEU});
       if(T>=tUnit2) etiquetteME(c,'puis les unités',500,168,48,{z:zoom(T,tUnit2,.45),coul:ORANGE});
@@ -110,7 +110,7 @@ FILMS['calcul-decompose']=function(outils){
       tab.maj(); return; }
     if(T>=so){ /* 01 : 47 + 35 = 47 + 30 + 5 = 82 */
       ligneFc41PE(c,T,500,80,[['47',t47_1,BL],['+',t35_1,B],['35',t35_1,OR],['=',t82_1,B],['82',t82_1,OK]],92,900);
-      const xv=droiteFc41PE(c,80,900,400,40,90,[[47,'47',BL,t47_1b],[77,'77',J,t77_1],[82,'82',OK,t82_1,46]],T,56);
+      const xv=droiteFc41PE(c,80,900,400,40,90,[[47,'47',BL,t47_1b],[77,'77',J,t77_1],[82,'82',OK,t82_1,46]],T,60);
       bondFc41PE(c,xv,400,47,77,U(T,tPlus1,t30_1+.3),'+ 30',100,56); bondFc41PE(c,xv,400,77,82,U(T,tPlus1b,t5_1+.3),'+ 5',60,56);
       if(T>=tDiz1&&T<tUnit1) etiquetteME(c,"d'abord les dizaines",500,168,48,{z:zoom(T,tDiz1,.45),coul:BLEU});
       if(T>=tUnit1) etiquetteME(c,'puis les unités',500,168,48,{z:zoom(T,tUnit1,.45),coul:ORANGE});
@@ -128,20 +128,20 @@ FILMS['calcul-decompose']=function(outils){
   /* Q1 : 58 + 24 ; réponse 58 + 20 + 4 = 82 ; 72 = oublier la dizaine de 8 + 4 = 12 */
   function question1(c,T){ const enR=T>=r1;
     if(enR||T>=t58Q){ ligneFc41PE(c,T,210,80,[['58',enR?r1:t58Q,BL],['+',enR?r1:t24Q,B],['24',enR?r1:t24Q,OR],['=',enR?r1:tCombienQ,B],['?',enR?r1:tCombienQ,RG]],80,480); }
-    const marques=[[58,'58',BL,enR?r1:t58Q]]; if(enR){ marques.push([78,'78',J,t78R]); marques.push([82,'82',OK,t82R,55]); }
-    const xv=droiteFc41PE(c,0,420,340,50,90,marques,T,48);
-    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? bûches en tout',210,540,46,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); if(T>=t58Q) tasFc41PE(c,210,690,2,22); return; }
-    bondFc41PE(c,xv,340,58,78,U(T,tPlusR,t20R+.3),'+ 20',100,50); bondFc41PE(c,xv,340,78,82,U(T,tPlusR2,t4R+.3),'+ 4',60,50);
+    const marques=[[58,'58',BL,enR?r1:t58Q]]; if(enR){ marques.push([78,'78',J,t78R]); marques.push([82,'82',OK,t82R,70]); }
+    const xv=droiteFc41PE(c,-50,460,260,50,90,marques,T,60);
+    if(!enR){ if(T>=tCombienQ) etiquetteME(c,'? bûches en tout',210,400,46,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); if(T>=t58Q) tasFc41PE(c,210,700,3,36); return; }
+    bondFc41PE(c,xv,260,58,78,U(T,tPlusR,t20R+.3),'+ 20',70,54); bondFc41PE(c,xv,260,78,82,U(T,tPlusR2,t4R+.3),'+ 4',45,54);
     ligneFc41PE(c,T,210,560,[['58',tPlusR,BL],['+',tPlusR,B],['20',t20R,OR],['+',tPlusR2,B],['4',t4R,OR],['=',t82R,B],['82',t82R,OK]],70,470);
     if(T>=t72R) ligneFc41PE(c,T,210,640,[['72',t72R,RG],[':',tDizR,B],['8',t8R,B],['+',tPlusR3,B],['4',t4R2,B],['=',t12R,B],['12',t12R,J]],60,470);
   }
   /* Q2 : 93 − 47 ; réponse 93 − 40 − 7 = 46 ; 54 = 7 − 3 à l'envers */
   function question2(c,T){ const enR=T>=r2;
     if(enR||T>=t93Q){ ligneFc41PE(c,T,210,80,[['93',enR?r2:t93Q,BL],['−',enR?r2:t47Q,B],['47',enR?r2:t47Q,OR],['=',enR?r2:tCombienQ2,B],['?',enR?r2:tCombienQ2,RG]],80,480); }
-    const marques=[[93,'93',BL,enR?r2:t93Q]]; if(enR){ marques.push([53,'53',J,t53R]); marques.push([46,'46',OK,t46R,55]); }
-    const xv=droiteFc41PE(c,0,420,340,40,100,marques,T,48);
-    if(!enR){ if(T>=tCamionQ) camionFc41PE(c,240,700,.6); if(T>=tCombienQ2) etiquetteME(c,'? bûches restent',210,470,46,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
-    bondFc41PE(c,xv,340,93,53,U(T,tMoinsR,t40R+.3),'− 40',110,50); bondFc41PE(c,xv,340,53,46,U(T,tMoinsR2,t7R+.3),'− 7',60,50);
+    const marques=[[93,'93',BL,enR?r2:t93Q]]; if(enR){ marques.push([53,'53',J,t53R]); marques.push([46,'46',OK,t46R,70]); }
+    const xv=droiteFc41PE(c,-50,460,260,40,100,marques,T,60);
+    if(!enR){ if(T>=tCamionQ) camionFc41PE(c,240,704,1.1); if(T>=tCombienQ2) etiquetteME(c,'? bûches restent',210,398,46,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); return; }
+    bondFc41PE(c,xv,260,93,53,U(T,tMoinsR,t40R+.3),'− 40',70,54); bondFc41PE(c,xv,260,53,46,U(T,tMoinsR2,t7R+.3),'− 7',45,54);
     ligneFc41PE(c,T,210,560,[['93',tMoinsR,BL],['−',tMoinsR,B],['40',t40R,OR],['−',tMoinsR2,B],['7',t7R,OR],['=',t46R,B],['46',t46R,OK]],70,470);
     if(T>=t54R) ligneFc41PE(c,T,210,640,[['54',t54R,RG],[':',t7R2,B],['7',t7R2,B],['−',tMoinsR3,B],['3',t3R,B],["à l'envers",tEnversR,RG]],56,470);
   }
