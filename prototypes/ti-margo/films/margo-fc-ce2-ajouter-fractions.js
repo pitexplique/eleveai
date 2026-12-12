@@ -44,7 +44,7 @@ FILMS['ajouter-fractions']=function(outils){
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:112px;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.9em;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:1em;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tBalade0=m0('balade'), tVelo0=m0('vélo'), tChemin0=m0('chemin'), tDix0=m0('dix'), tEgales0=m0('égales');
@@ -65,7 +65,7 @@ FILMS['ajouter-fractions']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); campagneFc34E(c);
     if(T>=com){ /* à toi : 2/5 + 2/5 = ? */
       panneauFc34E(c,528,82,330,100,30); ecrire(c,`À toi${NBSP}!`,528,84,60,OR);
-      panneauFc34E(c,528,400,760,260,40);
+      if(T>=tDeuxC) panneauFc34E(c,528,400,760,260,40);
       ligne(c,T,400,[[2,5,tDeuxC,OR],['+',tPlusC],[2,5,tDeux2C,OR],['=',tCinquiemes2C],['?',null,tCinquiemes2C+.15,'#ffd43b']],66,150);
       tab.maj(); return; }
 
@@ -82,9 +82,9 @@ FILMS['ajouter-fractions']=function(outils){
       if(T>=tResteQ&&!enR) ecrire(c,'?',X0+8.5*L,175,90,'#c92a2a'); }
     if(enR){
       if(T>=tResteR) fractionE(c,3,10,X0+8.5*L,170,52,{coul:'#212529',coulNum:'#2b8a3e',z:zoom(T,tResteR,.4)});
-      if(T>=tQuatreR){ panneauFc34E(c,528,575,1000,290,40);
-        ligne(c,T,500,[[4,10,tQuatreR,OR],['+',tTroisR],[3,10,tTroisR,BLE],['=',tSeptR],[7,10,tDixiemesR,BL]]);
-        if(T>=tDixR) ligne(c,T,650,[[10,10,tDixR,BL],['−',tSept2R],[7,10,tSept2R,BL],['=',tTrois2R],[3,10,tDixiemes2R,OK]]); } }
+      if(T>=tQuatreR){ panneauFc34E(c,528,584,1000,272,40);
+        ligne(c,T,510,[[4,10,tQuatreR,OR],['+',tTroisR],[3,10,tTroisR,BLE],['=',tSeptR],[7,10,tDixiemesR,BL]]);
+        if(T>=tDixR) ligne(c,T,654,[[10,10,tDixR,BL],['−',tSept2R],[7,10,tSept2R,BL],['=',tTrois2R],[3,10,tDixiemes2R,OK]]); } }
     tab.maj();
   }
 

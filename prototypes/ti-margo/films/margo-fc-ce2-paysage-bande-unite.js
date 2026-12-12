@@ -64,7 +64,7 @@ FILMS['bande-unite']=function(outils){
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:56px!important;min-height:104px;} #carte .q{font-size:44px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.8em;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:1.15em;padding:4px 0;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tGaspard0=m0('Gaspard'), tMaroquinier0=m0('maroquinier'), tCoupe0=m0('coupe'), tBande0=m0('bande'), tUnite0=m0('unité');

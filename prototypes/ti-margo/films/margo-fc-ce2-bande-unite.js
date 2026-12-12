@@ -33,8 +33,9 @@ function chenilleFc35E(c,x0,x1,y,{z=1,t=0}={}){ if(z<=0) return; const r=30, n=M
   c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(hx+10,hy+8,8,.1*Math.PI,.8*Math.PI); c.stroke();
   c.lineWidth=4; c.beginPath(); c.moveTo(hx-4,hy-r); c.lineTo(hx-12,hy-r-24); c.moveTo(hx+10,hy-r); c.lineTo(hx+18,hy-r-24); c.stroke(); }
 /* Une brindille brune : de x0 à x1, centre y */
-function brindilleFc35E(c,x0,x1,y){ c.strokeStyle='#8b5a2b'; c.lineWidth=18; c.lineCap='round'; c.beginPath(); c.moveTo(x0+9,y); c.lineTo(x1-9,y); c.stroke();
-  c.lineWidth=8; c.beginPath(); c.moveTo(x0+120,y); c.lineTo(x0+160,y-34); c.moveTo(x0+330,y); c.lineTo(x0+370,y+30); c.stroke(); }
+function brindilleFc35E(c,x0,x1,y){ c.lineCap='round'; c.strokeStyle='#5c3a17'; c.lineWidth=36; c.beginPath(); c.moveTo(x0+16,y); c.lineTo(x1-16,y); c.stroke();
+  c.strokeStyle='#a0692e'; c.lineWidth=26; c.beginPath(); c.moveTo(x0+16,y); c.lineTo(x1-16,y); c.stroke();
+  c.strokeStyle='#5c3a17'; c.lineWidth=12; c.beginPath(); c.moveTo(x0+120,y); c.lineTo(x0+160,y-34); c.moveTo(x0+330,y); c.lineTo(x0+370,y+30); c.stroke(); }
 
 FILMS['bande-unite']=function(outils){
   const NBSP=' ';
@@ -47,7 +48,7 @@ FILMS['bande-unite']=function(outils){
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent=`#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:112px;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.9em;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:1.2em;padding:4px 0;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tMesure0=m0('mesure'), tChenille0=m0('chenille'), tBande0=m0('bande'), tUnite0=m0('unité'), tPliee0=m0('pliée'), tCinq0=m0('cinq'), tEgales0=m0('égales');

@@ -66,8 +66,8 @@ FILMS['ajouter-fractions']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:56px!important;min-height:104px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}
-    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.8em;}
+  const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:56px!important;min-height:104px;} #carte .q{font-size:48px!important;line-height:1.02;} #carte #pause{font-size:40px!important;}
+    .frFc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.02;font-size:.9em;}
     .frFc span:first-child{border-bottom:5px solid currentColor;padding:0 10px 2px;} .frFc span:last-child{padding-top:2px;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tYanis0=m0('Yanis'), tPose0=m0('pose'), tSix0=m0('six'), tChaque0=m0('chaque'), tSixieme0=m0('sixième');
@@ -128,7 +128,7 @@ FILMS['ajouter-fractions']=function(outils){
     if(T>=tTroisQ) fractionE(c,3,T>=mq1('huitièmes')?8:null,x0+1.5*l,410,50,{coulNum:CL,coulDen:J,z:enR?1:zoom(T,tTroisQ,.4)});
     if(T>=tQuatreQ) fractionE(c,4,T>=mq1('huitièmes',2)?8:null,x0+5*l,410,50,{coulNum:FO,coulDen:J,z:enR?1:zoom(T,tQuatreQ,.4)});
     if(enR){
-      if(T>=tUnR) fractionE(c,1,8,x0+7.5*l,410,40,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)});
+      if(T>=tUnR) fractionE(c,1,8,x0+7.5*l,414,50,{coulNum:RG,coulDen:J,z:zoom(T,tUnR,.4)});
       if(T>=tBasR&&T<tUnR){ c.fillStyle='rgba(255,212,59,.3)'; c.beginPath(); c.roundRect(10,620,500,74,20); c.fill(); }
       ligneFc34PE(c,T,255,600,[[3,8,tTroisR,CL],['+',tQuatreR],[4,8,tQuatreR,FO],['=',tSeptR],[7,8,tHuitiemesR,OK]],52,104); }
   }
