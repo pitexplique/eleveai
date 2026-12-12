@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Margaux est monteuse de lignes : elle installe les câbles du téléphone le long des routes. Entre la borne zéro et la borne un kilomètre, elle plante des petits piquets.",
+  "01-partage": "Elle partage le chemin de zéro à un en quatre parts égales.",
+  "02-placer": "Le premier piquet est à un quart. Puis deux quarts, trois quarts, et quatre quarts, c'est le un !",
+  "03-compter": "Pour lire un point, je compte les parts entre zéro et un, puis les bonds depuis zéro. Trois bonds sur cinq parts : trois cinquièmes.",
+  "04-question": "Question ! Margaux plante un panneau ici. Quelle fraction écrit-elle dessus ? A : quatre sixièmes. B : un sixième. C : cinq sixièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Six parts entre zéro et un, cinq bonds depuis zéro : cinq sixièmes. Un sixième, c'est le bout qui reste jusqu'au un !",
+  "05-question": "Question ! Où Margaux doit-elle planter le piquet de trois huitièmes ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je pars de zéro et je fais trois bonds. Le B, c'est quatre huitièmes : on a compté le trait du zéro comme un bond ! Et le C est à cinq huitièmes.",
+  "06-appris": "Le nombre du bas dit en combien de parts on partage de zéro à un. Le nombre du haut dit combien de bonds je fais depuis zéro.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

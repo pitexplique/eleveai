@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Romane est bâchière : elle coud les grandes bâches des camions et des marchés. Cette bâche est faite de bandes égales, et certaines sont rouges.",
+  "01-lire": "Cinq bandes égales : la bâche est partagée en cinquièmes. Deux bandes sont rouges : deux cinquièmes de la bâche sont rouges.",
+  "02-bas-haut": "Le nombre du bas dit en combien de parts égales on a partagé. Le nombre du haut dit combien de parts on prend.",
+  "03-noms": "Deux parts, des demis. Trois, des tiers. Quatre, des quarts. Ensuite, on dit des cinquièmes, des sixièmes, et ainsi de suite.",
+  "04-question": "Question ! Quelle fraction de cette bâche est bleue ? A : trois cinquièmes. B : cinq huitièmes. C : trois huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Huit bandes égales, trois bleues : trois huitièmes. Cinq huitièmes, ce sont les bandes blanches. Et trois cinquièmes mélange les bleues et les blanches !",
+  "05-question": "Question ! Sur la commande, Romane lit : quatre sixièmes en rouge. Quelle bâche est juste ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six en bas : six bandes égales. Quatre en haut : quatre bandes rouges. La B n'en a que deux rouges : c'est deux sixièmes !",
+  "06-appris": "Le nombre du bas dit le partage, celui du haut les parts prises. Trois en haut, huit en bas : trois huitièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

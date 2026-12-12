@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Joachim est grainetier : il vend des graines en sacs. Aujourd'hui, j'ai des défis de fractions pour toi !",
+  "01-defi": "Défi un : Joachim donne la moitié d'un sac à la fermière, et un quart au jardinier. Quelle part du sac lui reste-t-il ? Je partage le sac en quatre : la moitié, c'est deux quarts.",
+  "02-reste": "Deux quarts plus un quart : trois quarts sont partis. Quatre quarts moins trois quarts : il reste un quart du sac.",
+  "03-relire": "Dans un défi, je relis toujours la question : est-ce qu'on cherche ce qui part, ou ce qui reste ?",
+  "04-question": "Question ! Joachim vend un tiers d'un sac de douze kilos. Combien de kilos vend-il ? A : trois kilos. B : neuf kilos. C : quatre kilos. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un tiers : je partage douze en trois parts égales. Douze divisé par trois, quatre kilos. Trois, c'est le nombre du bas : le partage, pas la réponse !",
+  "05-question": "Question ! Deux galettes pareilles : l'une est partagée entre trois apprentis, l'autre entre cinq. Où la part est-elle la plus grosse ? A : entre cinq. B : entre trois. C : pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Moins on est nombreux, plus la part est grosse : un tiers est plus grand qu'un cinquième.",
+  "06-appris": "Un tiers de douze, c'est douze divisé par trois. Et dans un défi, je relis la question avant de répondre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -44,3 +44,7 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
 - [ ] 12/12 (mère lots 3-6, local_f3c4484b) : voix du lot 3 écrites (17 micros, n° 30 à 46, 51 questions : 17 A / 17 B / 17 C, vérifié par
   `ce2-fin/verifier-voix.py` du dossier de notes local_f3c4484b : aucune lettre répétée, aucun trio chiffré rangé, aucun doublon), SOUMISES à Frédéric.
   YouTube 24/06 → 10/07/2028 réservé. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [ ] 12/12 : « go » de Frédéric pour le lot 3. Avant le socle, 15 métiers de paysage déjà pris au CE1 remplacés (décor seulement ; liste dans le
+  préambule du script). Socle : 34 JSON `manim/voix/margo-fc-ce2-*`, 255 WAV, instants `films/margo-fc-ce2[-paysage]-cues.js`, séries
+  `films/margo-fc-ce2[-paysage].json/.js`, sorties `manim/sorties/margo-fc/<num>-ce2-<ep>/`. Consignes des filles, durées, état :
+  dossier de notes local_f3c4484b…/ce2-fin/ (consignes-filles-lot3.md, durees-wav-fc.json, filles-etat-lot3.md). Filles : après le feu vert du chef.

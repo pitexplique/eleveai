@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé est conductrice d'engins : elle conduit une pelleteuse sur les chantiers. Ses bidons d'huile sont gradués en parts égales.",
+  "01-egal-1": "Quatre quarts : toutes les parts sont pleines. Le bidon est plein : quatre quarts égale un.",
+  "02-moins-1": "Trois quarts : il manque une part. Trois quarts, c'est moins que un.",
+  "03-regle": "Si le nombre du haut égale celui du bas, c'est un. Si le haut est plus petit que le bas, c'est moins que un.",
+  "04-question": "Question ! Salomé doit prendre un bidon plein. Lequel ? A : huit huitièmes. B : trois quarts. C : sept huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Huit en haut, huit en bas : toutes les parts sont pleines, c'est un. Sept huitièmes : il manque une part !",
+  "05-question": "Question ! La pelleteuse demande un bidon entier. Salomé a cinq sixièmes de bidon. Combien de sixièmes lui manque-t-il ? A : cinq. B : six. C : un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un bidon entier, c'est six sixièmes. Six moins cinq, un : il manque un sixième.",
+  "06-appris": "Le haut égale le bas : c'est un. Le haut est plus petit : c'est moins que un, et je sais combien de parts il manque.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

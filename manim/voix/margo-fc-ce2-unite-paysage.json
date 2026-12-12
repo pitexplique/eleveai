@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe est traiteuse : elle prépare les plats des fêtes. Ce matin, elle coupe une grande quiche pour un buffet.",
+  "01-unite": "La quiche entière, c'est l'unité : le tout. Une quiche.",
+  "02-parts": "Elle la coupe en quatre parts égales, toutes de la même taille. Chaque part est un quart de la quiche.",
+  "03-tout": "Quatre quarts, c'est la quiche entière. Mais si les parts ne sont pas égales, ce ne sont pas des quarts !",
+  "04-question": "Question ! Un client veut une quiche coupée en sixièmes. Laquelle Agathe doit-elle lui donner ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six parts égales : chaque part est un sixième. La B a six parts, mais pas égales. Et la C a cinq parts : ce sont des cinquièmes !",
+  "05-question": "Question ! Cette quiche est coupée en huitièmes. Combien de huitièmes faut-il pour faire la quiche entière ? A : trois. B : huit. C : cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La quiche entière, c'est toutes les parts : trois plus cinq, huit. Huit huitièmes. Trois et cinq, ce sont les parts servies et les parts restées sur le plat !",
+  "06-appris": "L'unité, c'est le tout. On la partage en parts égales. Et toutes les parts ensemble refont l'unité : quatre quarts, c'est un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est dépanneur : il remorque les voitures en panne, et note les kilomètres de chaque trajet. Aujourd'hui, défis de calcul mental !",
+  "01-nombre-rond": "Une voiture a roulé deux cent quatre-vingt-dix-huit kilomètres, puis cent quarante-cinq. Deux cent quatre-vingt-dix-huit, c'est presque trois cents. Trois cents plus cent quarante-cinq, quatre cent quarante-cinq ; j'enlève deux : quatre cent quarante-trois.",
+  "02-regrouper": "Et vingt-cinq plus trente-sept plus soixante-quinze ? Je commence par vingt-cinq plus soixante-quinze : cent. Plus trente-sept, cent trente-sept.",
+  "03-chemin": "Avant de calculer, je cherche le chemin le plus court : un nombre rond, puis je corrige.",
+  "04-question": "Question ! Une voiture roule trois cent quatre-vingt-dix-neuf kilomètres, puis deux cent quarante-sept. Combien en tout ? A : six cent quarante-sept. B : six cent quarante-huit. C : six cent quarante-six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre cents plus deux cent quarante-sept, six cent quarante-sept ; moins un, six cent quarante-six. Six cent quarante-sept, c'est oublier de corriger !",
+  "05-question": "Question ! Trois trajets : quarante-neuf, trente-six et cinquante et un kilomètres. Combien en tout ? A : cent trente-six. B : cent quarante-six. C : cent vingt-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quarante-neuf plus cinquante et un, cent. Plus trente-six, cent trente-six kilomètres.",
+  "06-appris": "Je remplace par un nombre rond, puis je corrige. Et je regroupe les nombres qui font cent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

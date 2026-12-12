@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théo est ardoisier : il pose les ardoises des toits. Il lui faut mille ardoises pour ce toit.",
+  "01-a-100": "Sur une rangée de cent, il en a posé soixante-quatre. Je vais à la dizaine ronde : soixante-dix, plus six. Puis à cent : plus trente. Six plus trente, il en manque trente-six.",
+  "02-a-1000": "Sur tout le toit, il en a posé six cent cinquante. Jusqu'à mille ? Je monte à sept cents : plus cinquante. Puis à mille : plus trois cents. Il en manque trois cent cinquante.",
+  "03-verifier": "Je vérifie : six cent cinquante plus trois cent cinquante, mille.",
+  "04-question": "Question ! Sur un autre toit, Théo a posé huit cent vingt ardoises sur mille. Combien lui en manque-t-il ? A : deux cent quatre-vingts. B : cent quatre-vingts. C : deux cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit cent vingt plus quatre-vingts, neuf cents ; plus cent, mille. Quatre-vingts plus cent, cent quatre-vingts. Avec deux cent quatre-vingts, on arrive à mille cent : trop !",
+  "05-question": "Question ! Sur une rangée de cent ardoises, Théo en a posé quarante-cinq. Combien en manque-t-il ? A : cinquante-cinq. B : soixante-cinq. C : quarante-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quarante-cinq plus cinq, cinquante ; plus cinquante, cent. Cinq plus cinquante, cinquante-cinq. Avec soixante-cinq, on dépasse cent : cent dix !",
+  "06-appris": "Pour un complément, je monte d'abord au nombre rond, puis jusqu'à cent ou mille. Et je vérifie en ajoutant.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

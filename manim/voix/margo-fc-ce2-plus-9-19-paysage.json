@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elias est bijoutier : il fabrique des bagues.",
+  "01-plus-9": "Il a quarante-six bagues, et il en fabrique neuf de plus. Ajouter neuf, c'est ajouter dix, puis enlever un : cinquante-six, puis cinquante-cinq.",
+  "02-plus-19": "Demain, dix-neuf de plus : j'ajoute vingt, soixante-quinze, et j'enlève un : soixante-quatorze.",
+  "03-plus-8": "Et ajouter huit ? J'ajoute dix, et j'enlève deux : quatre-vingt-quatre, puis quatre-vingt-deux. Ajouter dix-huit, c'est ajouter vingt, et enlever deux.",
+  "04-question": "Question ! Trente-sept bagues dans la vitrine, et neuf sur l'établi. Combien de bagues en tout ? A : quarante-sept. B : quarante-cinq. C : quarante-six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-sept plus dix, quarante-sept ; moins un, quarante-six. Quarante-sept, c'est oublier d'enlever un !",
+  "05-question": "Question ! Une boutique commande cent vingt-huit bagues, puis dix-neuf de plus. Combien de bagues en tout ? A : cent quarante-huit. B : cent quarante-sept. C : cent quarante-neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cent vingt-huit plus vingt, cent quarante-huit ; moins un, cent quarante-sept. Cent quarante-neuf : on a ajouté un, au lieu de l'enlever !",
+  "06-appris": "Ajouter neuf, c'est ajouter dix et enlever un. Ajouter dix-neuf, ajouter vingt et enlever un. Ajouter huit, ajouter dix et enlever deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

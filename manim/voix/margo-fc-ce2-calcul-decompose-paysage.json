@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maud est livreuse de bois : elle range les bûches en tas, puis les livre aux maisons.",
+  "01-somme": "Hier, quarante-sept bûches ; aujourd'hui, trente-cinq. J'ajoute d'abord les dizaines : quarante-sept plus trente, soixante-dix-sept. Puis les unités : plus cinq, quatre-vingt-deux.",
+  "02-difference": "Elle en vend vingt-six. J'enlève d'abord les dizaines : quatre-vingt-deux moins vingt, soixante-deux. Puis les unités : moins six, cinquante-six.",
+  "03-dizaine-ronde": "Pour ajouter huit à cinquante-six, je passe par soixante : plus quatre, puis encore quatre. Soixante-quatre.",
+  "04-question": "Question ! Maud empile cinquante-huit bûches, puis vingt-quatre. Combien en tout ? A : quatre-vingt-deux. B : soixante-douze. C : quatre-vingt-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinquante-huit plus vingt, soixante-dix-huit ; plus quatre, quatre-vingt-deux. Soixante-douze, c'était oublier la dizaine de huit plus quatre, douze !",
+  "05-question": "Question ! Maud a quatre-vingt-treize bûches. Un camion en emporte quarante-sept. Combien en reste-t-il ? A : cinquante-quatre. B : cinquante-six. C : quarante-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre-vingt-treize moins quarante, cinquante-trois ; moins sept, quarante-six. Cinquante-quatre, c'était faire sept moins trois, à l'envers !",
+  "06-appris": "Je calcule d'abord avec les dizaines, puis avec les unités. Et je passe par la dizaine ronde quand ça aide.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

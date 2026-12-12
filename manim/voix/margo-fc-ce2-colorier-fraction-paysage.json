@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est tricoteur : il tricote des couvertures en carrés de laine. La cliente veut trois quarts de la couverture en bleu, et le reste en blanc.",
+  "01-partager": "Pour faire trois quarts, il partage d'abord la couverture en quatre parts égales : c'est le nombre du bas.",
+  "02-colorier": "Puis il colorie trois parts : c'est le nombre du haut. Une, deux, trois. Trois quarts de la couverture sont bleus.",
+  "03-autre-forme": "Je peux aussi couper un carré en quatre petits carrés, et en colorier trois : c'est encore trois quarts.",
+  "04-question": "Question ! Sur une autre couverture, la cliente veut trois cinquièmes en bleu. Quel dessin est juste ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq parts égales, trois bleues. Le A en a deux bleues : c'est deux cinquièmes. Et le C a trois parts bleues sur cinq, mais ses parts ne sont pas égales !",
+  "05-question": "Question ! Ici, la cliente veut sept dixièmes en bleu. Bastien a déjà tricoté quatre carrés bleus. Combien doit-il encore en tricoter ? A : six. B : sept. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Sept dixièmes : sept carrés bleus sur dix. Il en a déjà quatre : quatre plus trois, sept. Il en tricote encore trois. Six, c'étaient les carrés encore blancs !",
+  "06-appris": "Pour dessiner une fraction, je partage d'abord en parts égales, avec le nombre du bas. Puis je colorie, avec le nombre du haut.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

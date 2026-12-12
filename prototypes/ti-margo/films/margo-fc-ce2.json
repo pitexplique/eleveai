@@ -1,0 +1,25 @@
+{
+  "voix": "margo-fc-ce2-{ep}-short",
+  "sons": "public/sons/margo-fc-ce2-{ep}-short",
+  "sortie": "manim/sorties/margo-fc/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-fc-ce2-{ep}-short",
+  "episodes": {
+    "unite": "30",
+    "lire-fraction": "31",
+    "colorier-fraction": "32",
+    "fractions-egales": "33",
+    "ajouter-fractions": "34",
+    "bande-unite": "35",
+    "fraction-droite": "36",
+    "comparer-fractions": "37",
+    "comparer-a-un": "38",
+    "fraction-defi": "39",
+    "complements": "40",
+    "calcul-decompose": "41",
+    "plus-9-19": "42",
+    "moins-9-19": "43",
+    "fois-dizaines": "44",
+    "fluence": "45",
+    "defi-mental": "46"
+  }
+}

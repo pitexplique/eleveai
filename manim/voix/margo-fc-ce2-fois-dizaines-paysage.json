@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Victor est laitier : il ramasse le lait des fermes dans des bidons. Chacun contient quarante litres.",
+  "01-calcul": "Six bidons de quarante litres. Je calcule six fois quatre, vingt-quatre, et je garde les dizaines : vingt-quatre dizaines, deux cent quarante litres.",
+  "02-centaines": "Avec des centaines, c'est pareil : trois fois deux cents, c'est trois fois deux, six centaines : six cents.",
+  "03-zero": "Attention : cinq fois soixante. Cinq fois six, trente ; trente dizaines, trois cents. Le zéro de trente reste !",
+  "04-question": "Question ! Victor remplit sept bidons de trente litres. Combien de litres en tout ? A : deux cent dix. B : vingt et un. C : deux mille cent. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Sept fois trois, vingt et un ; vingt et une dizaines, deux cent dix litres. Vingt et un, c'est oublier les dizaines !",
+  "05-question": "Question ! Combien de bidons de cinquante litres faut-il pour quatre cents litres ? A : neuf. B : quatre-vingts. C : huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Huit fois cinq, quarante ; donc huit fois cinquante, quatre cents. Quatre-vingts bidons, ça ferait quatre mille litres !",
+  "06-appris": "Je multiplie les chiffres avec ma table, et je garde les dizaines ou les centaines.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

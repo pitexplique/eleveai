@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence est rosiériste : elle cultive des rosiers. Elle a deux massifs de rosiers de la même taille.",
+  "01-demi": "Le premier est partagé en deux, et une part est fleurie : un demi.",
+  "02-quarts": "Le deuxième est partagé en quatre, et deux parts sont fleuries : deux quarts. Je pose l'un sur l'autre : c'est la même surface ! Un demi égale deux quarts.",
+  "03-decouper": "Si je coupe chaque part en deux, j'ai deux fois plus de parts, et deux fois plus de parts fleuries. En coupant en trois : trois sixièmes, c'est encore un demi.",
+  "04-question": "Question ! Quel massif est fleuri à moitié, comme le premier ? A : quatre huitièmes. B : deux huitièmes. C : trois quarts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Huit parts, quatre fleuries : la moitié des parts. Quatre huitièmes égale un demi. Deux huitièmes, ce n'est qu'un quart !",
+  "05-question": "Question ! Un tiers du massif est en roses jaunes. Combien de sixièmes, ça fait ? A : un. B : trois. C : deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je coupe chaque tiers en deux : six parts, et deux parts de roses jaunes. Un tiers égale deux sixièmes. Un sixième, c'est une part plus petite : pas assez !",
+  "06-appris": "Deux fractions égales couvrent la même surface. Un demi, deux quarts, trois sixièmes : c'est la même chose.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

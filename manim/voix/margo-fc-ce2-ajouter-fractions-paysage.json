@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis pose des clôtures autour des prés. Celle-ci a six sections égales : chaque section est un sixième de la clôture.",
+  "01-matin": "Ce matin, il a posé deux sections : deux sixièmes.",
+  "02-apres-midi": "Cet après-midi, il en pose trois : trois sixièmes. En tout, deux plus trois, cinq : cinq sixièmes de la clôture. Le six reste en bas : ce sont toujours des sixièmes !",
+  "03-reste": "Toute la clôture, c'est six sixièmes. Six moins cinq, un : il reste un sixième à poser.",
+  "04-question": "Question ! Lundi, Yanis pose trois huitièmes d'une clôture, et mardi, quatre huitièmes. Quelle part a-t-il posée en tout ? A : un huitième. B : huit huitièmes. C : sept huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois plus quatre, sept : sept huitièmes. Le bas ne bouge pas. Un huitième, c'est ce qu'il reste à poser. Et huit huitièmes, ce serait la clôture finie !",
+  "05-question": "Question ! Yanis pose un demi d'une clôture, puis un quart. Quelle part a-t-il posée ? A : deux sixièmes. B : trois quarts. C : deux quarts. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un demi, c'est deux quarts. Deux quarts plus un quart, trois quarts. Deux sixièmes, c'était ajouter les hauts et les bas : c'est faux !",
+  "06-appris": "Avec le même partage, j'ajoute ou j'enlève les nombres du haut, et je garde le bas. Avec des demis et des quarts, je change d'abord les demis en quarts.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

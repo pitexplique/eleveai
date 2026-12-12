@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard est maroquinier : il fabrique des sacs et des ceintures, et coupe des lanières de cuir. Pour mesurer, il a une bande de carton : la bande unité.",
+  "01-unite": "Cette bande, c'est son unité de longueur : une unité.",
+  "02-plier": "Il la plie en quatre parts égales. Chaque part mesure un quart d'unité.",
+  "03-mesurer": "Cette lanière couvre trois parts : elle mesure trois quarts d'unité.",
+  "04-question": "Question ! Combien mesure cette lanière ? A : deux tiers d'unité. B : un tiers d'unité. C : deux quarts d'unité. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois parts égales, la lanière en couvre deux : deux tiers d'unité. Un tiers, c'est la part de bande qu'elle ne couvre pas !",
+  "05-question": "Question ! Gaspard veut une lanière d'un demi d'unité. Sa bande est pliée en six. Combien de parts la lanière doit-elle couvrir ? A : deux. B : trois. C : un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La moitié de six parts, c'est trois parts : trois sixièmes égale un demi. Une seule part, ce serait un sixième !",
+  "06-appris": "La bande unité vaut un. Je la plie en parts égales, et je compte les parts couvertes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
