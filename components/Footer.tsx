@@ -171,7 +171,8 @@ const espaces = [
   { label: "Espace élèves", href: "/espace-eleves" },
   { label: "Espace parents", href: "/espace-parents" },
   { label: "Enseignants", href: "/espace-profs" },
-  { label: "Profs : rejoindre l'aventure", href: "/rejoindre-l-aventure" },
+  // 12/12/2026, Frédéric : « enlever rejoignez l'aventure » ; la page reste
+  // en ligne (lien depuis /espace-profs), le pied mène à /pays.
   { label: "Français de l'étranger", href: "/francais-de-l-etranger" },
   { label: "Connexion élève / prof", href: "/auth/signin-eleve" },
 ];
@@ -190,6 +191,8 @@ const espaces = [
 // 08/12/2026 : une adresse par pays proposé, pour que Google les trouve par un
 // lien (voir le bloc « Programmes francophones » plus bas).
 const programmesPays = [
+  // 12/12/2026 : la page de tous les pays (/pays), en tête.
+  { label: "Tous les pays", href: "/pays" },
   { label: "Maths en Suisse romande", href: "/pays/suisse" },
   { label: "Maths en Belgique", href: "/pays/belgique" },
   { label: "Maths au Québec", href: "/pays/quebec" },

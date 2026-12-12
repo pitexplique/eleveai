@@ -46,17 +46,55 @@ export function metadataPays(pays: string, classe?: string): Metadata {
   const programmes = programmesDuPays(info.slug);
   const p = programmes.find((x) => x.cle === classe) ?? (classe ? null : programmes[0]);
   const du = DU_PAYS[info.slug] ?? `de ${info.nom}`;
-  const court = classe
-    ? CLASSES_PAYS[info.slug].flatMap((g) => g.classes).find((c) => c.cle === classe)?.court
-    : undefined;
-  const niveau = p ? `, ${p.niveau}` : court ? `, ${court}` : "";
+  const cle = p?.cle ?? classe ?? "";
+  const lib = cle ? classeDansTitre(info.slug, cle) : "";
+  const niveau = p ? `, ${p.niveau}` : lib ? `, ${lib}` : "";
+  // 12/12/2026 : le titre dit d'abord ce que tapent les gens (« maths 6e
+  // Sénégal », « maths 9H Suisse », « maths 2e Bac Maroc ») ; le niveau
+  // officiel complet reste dans la description.
   return {
-    title: `Programme de maths ${du}${niveau} : exercices corrigés et vidéos`,
+    title: `Maths ${lib} ${NOM_COURT[info.slug] ?? info.nom} : programme officiel, exercices corrigés et vidéos`,
     description: `Le programme officiel de mathématiques ${du}${niveau}, point par point, en français : pour chaque notion, une série d'exercices corrigés, une fiche de cours et des vidéos, vérifiées par un professeur. Gratuit.`,
     alternates: { canonical: p ? hrefClassePays(info.slug, p.cle) : `/pays/${info.slug}/${encodeURIComponent(classe ?? "")}` },
     // Une classe encore grisée (sans matrice) n'est pas indexée.
     robots: p ? { index: true, follow: true } : { index: false, follow: true },
   };
+}
+
+/** Le nom du pays dans les titres, tel qu'on le cherche (12/12/2026). */
+export const NOM_COURT: Record<string, string> = {
+  suisse: "Suisse romande",
+  belgique: "Belgique",
+  quebec: "Québec",
+  maroc: "Maroc",
+  senegal: "Sénégal",
+  "cote-divoire": "Côte d'Ivoire",
+};
+
+/** « au Sénégal », « en Suisse romande » : le h1 dit le pays (12/12/2026). */
+export const EN_PAYS: Record<string, string> = {
+  suisse: "en Suisse romande",
+  belgique: "en Belgique",
+  quebec: "au Québec",
+  maroc: "au Maroc",
+  senegal: "au Sénégal",
+  "cote-divoire": "en Côte d'Ivoire",
+};
+
+/** La classe dans le titre, avec les mots du pays (12/12/2026) : « 9H »,
+ *  « 1re secondaire », « Secondaire 4 », « 1AC », « 2e Bac », « Tle S2 »,
+ *  « CP1 ». */
+export function classeDansTitre(slug: string, cle: string): string {
+  const n = Number(cle.match(/\d+/)?.[0] ?? 0);
+  const ordinal = `${n}${n === 1 ? "re" : "e"}`;
+  if (slug === "belgique" && /^[ps]\d$/.test(cle)) return `${ordinal} ${cle[0] === "p" ? "primaire" : "secondaire"}`;
+  if (slug === "quebec") return cle.startsWith("sec-") ? `Secondaire ${n}` : `${ordinal} année du primaire`;
+  if (slug === "maroc" && cle === "tc") return "Tronc commun";
+  if (slug === "senegal") {
+    const p = programmesDuPays(slug).find((x) => x.cle === cle);
+    if (p) return p.niveau;
+  }
+  return CLASSES_PAYS[slug as keyof typeof CLASSES_PAYS]?.flatMap((g) => g.classes).find((c) => c.cle === cle)?.court ?? cle;
 }
 
 const LIBELLE_CLASSE: Record<string, string> = {
@@ -207,7 +245,7 @@ export function VuePays({ pays, classe }: { pays: string; classe?: string }) {
         <section className="w-full px-4 py-5 sm:px-6 lg:px-8">
           <header className="mb-6 border-b border-slate-200 pb-5">
             <h1 className="mt-1 text-4xl font-bold tracking-tight text-orange-500 sm:text-5xl">
-              Maths {p?.niveau ?? courtCourant ?? ""}
+              Maths {p?.niveau ?? courtCourant ?? ""} {EN_PAYS[info.slug] ?? ""}
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
               Programme {DU_PAYS[info.slug] ?? `de ${info.nom}`} : séries

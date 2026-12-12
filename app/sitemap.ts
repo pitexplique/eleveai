@@ -1415,7 +1415,10 @@ const cartesMentalesRoutes: RouteConfig[] = [
       lastMod: LASTMOD_CARTES,
     })),
 ];
-const paysRoutes: RouteConfig[] = PAYS.flatMap((info) => [
+// 12/12/2026 : /pays, la page de tous les pays (jusque-là une 404).
+const paysRoutes: RouteConfig[] = [
+  { path: "/pays", priority: 0.8, changeFrequency: "weekly" as const, lastMod: LASTMOD_PAYS },
+  ...PAYS.flatMap((info) => [
   { path: `/pays/${info.slug}`, priority: 0.8, changeFrequency: "weekly" as const, lastMod: LASTMOD_PAYS },
   // 02/11/2026 : l'offre en FCFA (Sénégal, Côte d'Ivoire) — /offre/<pays>.
   ...(["senegal", "cote-divoire"].includes(info.slug)
@@ -1429,7 +1432,8 @@ const paysRoutes: RouteConfig[] = PAYS.flatMap((info) => [
       changeFrequency: "weekly" as const,
       lastMod: LASTMOD_PAYS,
     })),
-]);
+]),
+];
 
 // ⭐ 19/11/2026 — LES ÉNIGMES À PROJETER, une page par notion faite. La liste
 // se lit dans le registre (lib/problemes/registre.ts) : une notion ajoutée là
