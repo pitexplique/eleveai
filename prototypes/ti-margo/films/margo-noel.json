@@ -1,0 +1,7 @@
+{
+  "voix": "margo-noel-{ep}-short",
+  "sons": "public/sons/margo-noel-{ep}-short",
+  "sortie": "manim/sorties/margo-noel/{num}-{ep}",
+  "nom": "eleveai-maths-margo-noel-{ep}-short",
+  "episodes": { "bougie": "01" }
+}

@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "margo-noel-{ep}-paysage",
+  "sons": "public/sons/margo-noel-{ep}-paysage",
+  "sortie": "manim/sorties/margo-noel/{num}-{ep}",
+  "nom": "eleveai-maths-margo-noel-{ep}-paysage",
+  "episodes": { "bougie": "01" }
+}
