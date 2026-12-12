@@ -133,7 +133,7 @@ FILMS['fractions-egales']=function(outils){
     tab.maj();
   }
   /* Q1 : trois massifs A 4/8, B 2/8, C 3/4 ; réponse : A = moitié (4/8 = 1/2), B = 2/8 = 1/4 */
-  function question1(c,T){ const enR=T>=r1, Y=[180,390,600], X=enR?185:275, W=enR?270:330, H=140;
+  function question1(c,T){ const enR=T>=r1, Y=[180,390,600], X=enR?136:275, W=enR?268:330, H=enR?160:140;
     if(!enR&&T>=tMoitieQ) etiquetteME(c,`à moitié${NBSP}?`,280,52,48,{z:zoom(T,tMoitieQ,.45),coul:'#c92a2a'});
     const ch=[[8,4,'A',mq1('quatre')],[8,2,'B',mq1('deux')],[4,3,'C',mq1('trois')]];
     ch.forEach(([n,p,L,tL],k)=>{ if(!enR&&T<mq1(L)) return;
@@ -141,12 +141,12 @@ FILMS['fractions-egales']=function(outils){
       massifFc33PE(c,X,Y[k],W,H,n,(i)=>i<p?1:0,{z:enR?1:zoom(T,mq1(L),.4),lueur:lu?.8:0});
       if(k===0&&enR&&T>=tMoitieR){ const x0=X-W/2, u=Math.min(1,(T-tMoitieR)/.4); c.strokeStyle='#ffd43b'; c.lineWidth=9; c.setLineDash([18,10]);
         c.beginPath(); c.moveTo(X,Y[k]-H/2-14); c.lineTo(X,Y[k]-H/2-14+(H+28)*u); c.stroke(); c.setLineDash([]); }
-      lettreFc33PE(c,L,enR?8:60,Y[k],{lueur:lu});
-      const xf=enR?362:484;
+      lettreFc33PE(c,L,enR?-52:60,Y[k],{lueur:lu});
+      const xf=enR?330:484;
       if(T>=tL) fractionE(c,p,n,xf,Y[k],56,{coulNum:ROSE,coulDen:J,z:enR?1:zoom(T,tL,.4)}); });
     if(enR){
-      if(T>=tEgaleR){ ecrire(c,'=',414,Y[0]+4,56,B); fractionE(c,1,2,466,Y[0],56,{coulNum:ROSE,coulDen:J,z:zoom(T,tDemiR,.4)}); }
-      if(T>=tQuartR){ ecrire(c,'=',414,Y[1]+4,56,B); fractionE(c,1,4,466,Y[1],56,{coulNum:RG,coulDen:J,z:zoom(T,tQuartR,.4)}); } }
+      if(T>=tEgaleR){ ecrire(c,'=',400,Y[0]+4,56,B); fractionE(c,1,2,470,Y[0],56,{coulNum:ROSE,coulDen:J,z:zoom(T,tDemiR,.4)}); }
+      if(T>=tQuartR){ ecrire(c,'=',400,Y[1]+4,56,B); fractionE(c,1,4,470,Y[1],56,{coulNum:RG,coulDen:J,z:zoom(T,tQuartR,.4)}); } }
   }
   /* Q2 : un massif en 3 parts, 1 en roses jaunes ; « 1/3 = ?/6 » ; réponse : chaque tiers coupé en 2, 2 parts jaunes sur 6 */
   function question2(c,T){ const enR=T>=r2, n=enR&&T>=tCoupeR?6:3, p=n===6?2:1;
