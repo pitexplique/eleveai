@@ -755,6 +755,8 @@ const fichesEcritureRoutes: RouteConfig[] = FICHES_ECRITURE.map((f) => ({
 // que le sitemap publie (voir le `.map()` de `sitemap()`). ⚠️ Seulement pour la
 // page qui a VRAIMENT changé : on ne rajeunit pas deux cents fiches pour onze.
 type VideoSitemap = { id: string; title: string; description: string; ajoutee?: string };
+const echapperXml = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const VIDEOS_FICHES: Record<string, VideoSitemap[]> = {
   // La machine du barrage porte ses DEUX vidéos : l'épisode « en vrai » et le
@@ -1480,10 +1482,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.priority,
       ...(videos
         ? {
+            // 13/12/2026 : Next n'échappe pas les textes des vidéos ; un « < »
+            // (« −3 < −2 ») cassait tout le sitemap dans la Search Console.
             videos: videos.map((v) => ({
-              title: v.title,
+              title: echapperXml(v.title),
               thumbnail_loc: `https://img.youtube.com/vi/${v.id}/hqdefault.jpg`,
-              description: v.description,
+              description: echapperXml(v.description),
               player_loc: `https://www.youtube.com/embed/${v.id}`,
             })),
           }
