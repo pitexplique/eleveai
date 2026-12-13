@@ -139,9 +139,9 @@ FILMS['duree-defi']=function(outils){
     if(!enR){ if(T>=tQuatreQ2) ligneDd52PE(c,T,215,70,[['4 couches',tQuatreQ2,B],['de vernis',tVernisQ2,B]],56,560);
       if(T>=t45Q2) ligneDd52PE(c,T,215,150,[[MIN(45),t45Q2,OR],['chacune',t45Q2+.4,B]],56,560);
       if(T>=tNeufQ2) ligneDd52PE(c,T,215,230,[['début',tNeufQ2,B],[H(9),tNeufQ2,BL]],56,560);
-      guitareDd52PE(c,190,520,.62,-1.45,U(T,tVernisQ2,tVernisQ2+6));
-      for(let i=0;i<4;i++) if(T>=tQuatreQ2+i*.3){ c.fillStyle='#f59f00'; c.beginPath(); c.arc(360+i*0,330+i*80,26,0,7); c.fill(); ecrire(c,String(i+1),360,332+i*80,32,'#3b2412'); }
-      if(T>=tQuandQ2) etiquetteME(c,'fin ?',440,650,50,{z:zz(T,tQuandQ2),coul:'#c2255c',lueur:1}); return; }
+      guitareDd52PE(c,262,400,.78,-1.45,U(T,tVernisQ2,tVernisQ2+6)); /* guitare agrandie, entière dans le tableau ; pastilles 1-4 en ligne dessous, « fin ? » sous la 4 (correction HD) */
+      for(let i=0;i<4;i++) if(T>=tQuatreQ2+i*.3){ const px=70+i*95; c.fillStyle='#f59f00'; c.beginPath(); c.arc(px,540,32,0,7); c.fill(); ecrire(c,String(i+1),px,542,40,'#3b2412'); }
+      if(T>=tQuandQ2) etiquetteME(c,'fin ?',355,635,50,{z:zz(T,tQuandQ2),coul:'#c2255c',lueur:1}); return; }
     ligneDd52PE(c,T,215,75,[['4',tQuatreR2,J],['×',tFoisR2,B],['45',t45R2,OR],['=',t180R2,B],[MIN(180),t180R2,OK]],64,560);
     if(T>=tTroisR2) ligneDd52PE(c,T,215,170,[[MIN(180),tTroisR2,OK],['=',tTroisR2,B],[H(3),tTroisR2,J]],66,560);
     if(T>=tNeufR2) ligneDd52PE(c,T,215,270,[[H(9),tNeufR2,BL],['+',tPlusR2,B],[H(3),tTroisR2b,J],['=',tMidiR2,B],[H(12),t12R2,OK]],66,560);
