@@ -76,7 +76,7 @@ function loupeDd47PE(c,x,y,w,h,allumes=()=>0,ecrits={},atteint=-1){ c.fillStyle=
     c.strokeStyle=l>0?'#f08c00':'#343a40'; c.lineWidth=(gros?9:5)*(1+.4*l); c.beginPath(); c.moveTo(xx,yb); c.lineTo(xx,yb-(gros?70:40)); c.stroke();
     if(gros) ecrire(c,k?'5':'4',xx,yb-100,46,'#212529');
     if(ecrits[k]) ecrire(c,ecrits[k],xx,yb+52,Math.min(56,pas*.55),'#d9480f'); }
-  c.strokeStyle='#f76707'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x0+2*pas,yb-4); c.lineTo(x0+2*pas+30,y+16); c.stroke(); }
+  c.strokeStyle='#f76707'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x0+2*pas,yb-4); c.lineTo(x0+2*pas+26,y+40); c.stroke(); } /* pointe à ~35 px du bord haut de la loupe (correction HD) */
 
 FILMS['lire-heure']=function(outils){
   const NBSP=' ', H=(a,b)=>b==null?`${a}${NBSP}h`:`${a}${NBSP}h${NBSP}${b}`, MIN=n=>`${n}${NBSP}min`;
