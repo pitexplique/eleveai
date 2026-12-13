@@ -47,12 +47,12 @@ FILMS['figures']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : combien de sommets ? un triangle, un carré */
       c.fillStyle='#e6fcf5'; c.fillRect(-200,-200,1456,1120);
-      const TRI=[[50,510],[480,510],[265,130]], CAR=rectPtsFA(590,130,380,380);
+      const TRI=[[70,530],[460,530],[265,190]], CAR=rectPtsFA(610,190,340,340);
       figureFA(c,TRI,{coul:'#ffd43b',trait:'#e67700',lw:10,z:zoom(T,tTriC-.2,.45),lueurSommets:T>=tTriC?{0:1,1:1,2:1}:{}});
       figureFA(c,CAR,{coul:'#74c0fc',trait:'#1864ab',lw:10,z:zoom(T,tCarreC-.2,.45),lueurSommets:T>=tCarreC?{0:1,1:1,2:1,3:1}:{}});
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,44,52,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tTriC) etiquetteME(c,`? sommets`,265,610,60,{z:zoom(T,tTriC,.45),coul:ROSE,lueur:1});
-      if(T>=tCarreC) etiquetteME(c,`? sommets`,780,610,60,{z:zoom(T,tCarreC,.45),coul:ROSE,lueur:1});
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,82,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
+      if(T>=tTriC) etiquetteME(c,`? sommets`,265,642,56,{z:zoom(T,tTriC,.45),coul:ROSE,lueur:1});
+      if(T>=tCarreC) etiquetteME(c,`? sommets`,780,642,56,{z:zoom(T,tCarreC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse : le rond s'éclaire */
