@@ -118,8 +118,8 @@ FILMS['lire-heure']=function(outils){
       ligneDd47PE(c,T,400,390,[['grande aiguille',tGrandeA,OR],['→ les minutes',tGrandeA+.6,B]],64,760);
       ligneDd47PE(c,T,400,500,[['1 chiffre',tCinqA,J],['=',tCinqA,B],[MIN(5),tCinqA,J]],66,760);
       ligneDd47PE(c,T,400,610,[['puis les petits traits',tPuisA,B]],56,760);
-      horlogeDd47PE(c,920,360,125,{h:5,m:45,z:zz(T,ap+.2)});
-      if(T>=ap+.2) ecrire(c,H(5,45),920,555,64,J);
+      horlogeDd47PE(c,960,360,112,{h:5,m:45,z:zz(T,ap+.2)}); /* horloge écartée du texte (correction HD) */
+      if(T>=ap+.2) ecrire(c,H(5,45),960,555,64,J);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
@@ -173,10 +173,10 @@ FILMS['lire-heure']=function(outils){
   /* Q2 : 8 h 22 ; réponse C ; puis les deux pièges */
   function question2(c,T){ const enR=T>=r2, piege=enR&&T>=tHuitR2b;
     const lit=j=>enR&&((j===1&&T>=t21R2)||(j===2&&T>=t22R2))?1:0;
-    if(!piege){ horlogeDd47PE(c,60,235,140,{h:8,m:22,coque:'#5c3d1e',z:enR?1:zz(T,q2+.1),
-        traitsLueur:j=>(j===20&&enR&&T>=tQuatreR2&&T<tHuitR2)||(j===21&&lit(1))||(j===22&&lit(2))?1:(j>20&&j<25&&!enR?.35:0),nb:{4:enR&&T>=tQuatreR2&&T<tPuisR2?1:0}});
-      const g=enR?Math.max(0,Math.min(1,(T-tPuisR2)/.6)):0, gi=(u,v)=>u+(v-u)*g*g*(3-2*g); /* la loupe grandit par-dessus l'horloge quand on compte 20, 21, 22 */
-      loupeDd47PE(c,gi(210,-60),gi(110,70),gi(296,570),gi(250,350),lit,enR?{0:T>=tPuisR2?'20':'',1:T>=t21R2?'21':'',2:T>=t22R2?'22':''}:{},enR&&T>=t22R2?2:-1); }
+    const g=enR&&!piege?Math.max(0,Math.min(1,(T-tPuisR2)/.6)):0, gi=(u,v)=>u+(v-u)*g*g*(3-2*g); /* la loupe grandit par-dessus l'horloge quand on compte 20, 21, 22 */
+    if(!piege&&g<1){ c.save(); c.globalAlpha=1-g; horlogeDd47PE(c,60,235,140,{h:8,m:22,coque:'#5c3d1e',z:enR?1:zz(T,q2+.1),
+        traitsLueur:j=>(j===20&&enR&&T>=tQuatreR2&&T<tHuitR2)||(j===21&&lit(1))||(j===22&&lit(2))?1:(j>20&&j<25&&!enR?.35:0),nb:{4:enR&&T>=tQuatreR2&&T<tPuisR2?1:0}}); c.restore(); } /* l'horloge s'efface quand la loupe la couvre : son bord ne dépasse plus (correction HD) */
+    if(!piege){ loupeDd47PE(c,gi(210,-60),gi(110,70),gi(296,570),gi(250,350),lit,enR?{0:T>=tPuisR2?'20':'',1:T>=t21R2?'21':'',2:T>=t22R2?'22':''}:{},enR&&T>=t22R2?2:-1); }
     if(!enR){ barriereDd47PE(c,-50,300,600,2,.8); seauDd47PE(c,420,700,1); return; }
     if(!piege){
       if(T>=tQuatreR2) ligneDd47PE(c,T,215,505,[['sur le 4',tQuatreR2,B],['→',tVingtR2,B],[MIN(20),tVingtR2,OR]],60,560);
