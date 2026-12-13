@@ -67,14 +67,16 @@ function maelleDd47PE(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s)
   c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.arc(0,-478,12,.15*Math.PI,.85*Math.PI); c.stroke();
   c.restore(); }
 /* La loupe sur les petits traits entre le 4 et le 5 : 20, 21, 22… 25 ; la grande aiguille passe sur 22 ; allumes(j) → 0..1 */
-function loupeDd47PE(c,x,y,w,h,allumes=()=>0,ecrits={}){ c.fillStyle='#fffdf5'; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.roundRect(x,y,w,h,22); c.fill(); c.stroke();
-  const x0=x+28, pas=(w-56)/5, yb=y+h*.42;
-  c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.moveTo(x0-10,yb); c.lineTo(x0+5*pas+10,yb); c.stroke();
-  for(let j=0;j<=5;j++){ const gros=j===0||j===5, l=Math.min(1,allumes(j)||0), xx=x0+j*pas;
+function loupeDd47PE(c,x,y,w,h,allumes=()=>0,ecrits={},atteint=-1){ c.fillStyle='#fffdf5'; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.roundRect(x,y,w,h,22); c.fill(); c.stroke();
+  /* loupe large : « 4 » et « 5 » en haut, chaque minute écrite SOUS son trait, l'aiguille ne descend pas sous la ligne */
+  const x0=x+40, pas=(w-80)/5, yb=y+h*.62;
+  if(atteint>=0){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0+atteint*pas-24,yb-62,48,h*.38+50,16); c.fill(); }
+  c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.moveTo(x0-14,yb); c.lineTo(x0+5*pas+14,yb); c.stroke();
+  for(let k=0;k<=5;k++){ const gros=k===0||k===5, l=Math.min(1,allumes(k)||0), xx=x0+k*pas;
     c.strokeStyle=l>0?'#f08c00':'#343a40'; c.lineWidth=(gros?9:5)*(1+.4*l); c.beginPath(); c.moveTo(xx,yb); c.lineTo(xx,yb-(gros?70:40)); c.stroke();
-    if(gros) ecrire(c,j?'5':'4',xx,yb+38,46,'#212529');
-    if(ecrits[j]) ecrire(c,ecrits[j],xx,y+h-30,40,'#d9480f'); }
-  c.strokeStyle='#f76707'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x0+2*pas-26,y+h-8); c.lineTo(x0+2*pas+6,y+14); c.stroke(); }
+    if(gros) ecrire(c,k?'5':'4',xx,yb-100,46,'#212529');
+    if(ecrits[k]) ecrire(c,ecrits[k],xx,yb+52,Math.min(56,pas*.55),'#d9480f'); }
+  c.strokeStyle='#f76707'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x0+2*pas,yb-4); c.lineTo(x0+2*pas+30,y+16); c.stroke(); }
 
 FILMS['lire-heure']=function(outils){
   const NBSP=' ', H=(a,b)=>b==null?`${a}${NBSP}h`:`${a}${NBSP}h${NBSP}${b}`, MIN=n=>`${n}${NBSP}min`;
@@ -171,9 +173,10 @@ FILMS['lire-heure']=function(outils){
   /* Q2 : 8 h 22 ; réponse C ; puis les deux pièges */
   function question2(c,T){ const enR=T>=r2, piege=enR&&T>=tHuitR2b;
     const lit=j=>enR&&((j===1&&T>=t21R2)||(j===2&&T>=t22R2))?1:0;
-    if(!piege){ horlogeDd47PE(c,120,245,175,{h:8,m:22,coque:'#5c3d1e',z:enR?1:zz(T,q2+.1),
+    if(!piege){ horlogeDd47PE(c,60,235,140,{h:8,m:22,coque:'#5c3d1e',z:enR?1:zz(T,q2+.1),
         traitsLueur:j=>(j===20&&enR&&T>=tQuatreR2&&T<tHuitR2)||(j===21&&lit(1))||(j===22&&lit(2))?1:(j>20&&j<25&&!enR?.35:0),nb:{4:enR&&T>=tQuatreR2&&T<tPuisR2?1:0}});
-      loupeDd47PE(c,330,90,180,300,lit,enR?{1:T>=t21R2?'21':'',2:T>=t22R2?'22':''}:{}); }
+      const g=enR?Math.max(0,Math.min(1,(T-tPuisR2)/.6)):0, gi=(u,v)=>u+(v-u)*g*g*(3-2*g); /* la loupe grandit par-dessus l'horloge quand on compte 20, 21, 22 */
+      loupeDd47PE(c,gi(210,-60),gi(110,70),gi(296,570),gi(250,350),lit,enR?{0:T>=tPuisR2?'20':'',1:T>=t21R2?'21':'',2:T>=t22R2?'22':''}:{},enR&&T>=t22R2?2:-1); }
     if(!enR){ barriereDd47PE(c,-50,300,600,2,.8); seauDd47PE(c,420,700,1); return; }
     if(!piege){
       if(T>=tQuatreR2) ligneDd47PE(c,T,215,505,[['sur le 4',tQuatreR2,B],['→',tVingtR2,B],[MIN(20),tVingtR2,OR]],60,560);
