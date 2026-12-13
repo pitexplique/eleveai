@@ -132,7 +132,7 @@ FILMS['alignement']=function(outils){
       regleGp61PE(c2,PQ[2][0]+50,PQ[2][1],PQ[0][0]-50,PQ[0][1],douxE(entreE(T,tRegleQ-.2,tRegleQ+.5)),{bord:enR&&T>=tToucheR&&T<tPasR?1:0});
       PQ.forEach(([x,y])=>pointRD(c2,x,y,{r:15,coul:'#c92a2a'})); };
     scene(c);
-    if(!enR){ gaspardGp61PE(c,420,712,.56,-.7); if(T>=tEspaceQ) rondNombreE(c,'?',PQ[1][0],PQ[1][1]+120,44,{z:zoom(T,tEspaceQ,.5),coul:ORANGE}); return; }
+    if(!enR){ gaspardGp61PE(c,420,690,.56,-.7); if(T>=tEspaceQ) rondNombreE(c,'?',PQ[1][0],PQ[1][1]+120,44,{z:zoom(T,tEspaceQ,.5),coul:ORANGE}); return; }
     if(T>=tTroisiemeR) loupeGp61PE(c,170,560,126,PQ[1][0]-8,PQ[1][1]-10,3.3,c2=>{ scene(c2); jourGp61PE(c2,PQ[1][0]-22,PQ[1][1]-2,PQ[1][1]-21+1,2.6); },{z:zoom(T,tTroisiemeR,.5)});
     if(T>=tPasR&&T<tPresqueR) ecrireGp61P(c,'pas alignés',200,94,62,RG,600);
     if(T<tCR){ if(T>=tPresqueR){ ecrireGp61P(c,'presque aligné',200,60,56,OR,600); if(T>=tNestR) ecrireGp61P(c,'= pas aligné',200,128,56,RG,600); } }
