@@ -72,7 +72,7 @@ FILMS['droites-defi']=function(outils){
       if(T>=tQuatreC) etiquetteME(c,'4 côtés',175,175,50,{z:zoom(T,tQuatreC,.45),coul:BLEU});
       if(T>=tTraitC) etiquetteME(c,'même trait',875,175,50,{z:zoom(T,tTraitC,.45),coul:ROUGE});
       if(T>=tAucunC) etiquetteME(c,'aucun petit carré',528,665,50,{z:zoom(T,tAucunC,.45),coul:ORANGE});
-      if(T>=tCommentC) rondNombreE(c,'?',528,390,60,{z:zoom(T,tCommentC,.5),coul:ROSE});
+      if(T>=tCommentC) rondNombreE(c,'?',528,390,60,{z:zoom(T,tCommentC,.5),coul:ROSE,fond:'#fff'});
       tab.maj(); return; }
 
     terrainGp66E(c);

@@ -64,11 +64,11 @@ FILMS['alignement']=function(outils){
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,90,60,{z:zoom(T,tToiC,.45),coul:ROSE});
       if(T>=tExtC-.3){ const u=entreE(T,tExtC-.3,tExtC+.2); segmentRD(c,220,270,700,270,{u,lw:12,coul:BLEU});
         if(u>=1){ halo_RD(c,220,270,34,1); halo_RD(c,700,270,34,1); segmentRD(c,220,270,700,270,{lw:12,coul:BLEU}); }
-        if(T>=tSegC) etiquetteME(c,'segment',880,270,50,{z:zoom(T,tSegC,.45),coul:BLEU}); }
+        if(T>=tSegC) etiquetteME(c,'segment',460,200,50,{z:zoom(T,tSegC,.45),coul:BLEU}); }
       if(T>=tDroiteC-.3){ const u=entreE(T,tDroiteC-.3,tDroiteC+.3); c.save(); c.beginPath(); c.rect(58,28,940,660); c.clip();
         segmentRD(c,-40,500,1100,500,{u,lw:12,coul:ORANGE,bouts:false}); c.restore();
         if(T>=tDroiteC) etiquetteME(c,'droite',528,410,50,{z:zoom(T,tDroiteC,.45),coul:ORANGE}); }
-      if(T>=tDroiteC+.6) rondNombreE(c,'?',528,620,50,{z:zoom(T,tDroiteC+.6,.5),coul:ROSE});
+      if(T>=tDroiteC+.6) rondNombreE(c,'?',528,620,50,{z:zoom(T,tDroiteC+.6,.5),coul:ROSE,fond:'#fff'});
       tab.maj(); return; }
 
     if(T>=q){ /* le carnet : trois points ; la règle sur deux, elle touche le troisième */
@@ -79,7 +79,7 @@ FILMS['alignement']=function(outils){
         pointRD(c,x,y,{r:26,lueur:l}); });
       if(enR&&T>=tTroisiemeR&&T<tOeilR) marqueFA(c,P[1][0]+70,P[1][1]+80,true,{s:56,u:entreE(T,tTroisiemeR,tTroisiemeR+.4)});
       if(enR&&T>=tAlR) etiquetteME(c,`alignés${NBSP}!`,300,105,66,{z:zoom(T,tAlR,.45),coul:VERT,lueur:1});
-      if(enR&&T>=tOeilR) etiquetteME(c,"l'œil peut se tromper",720,640,48,{z:zoom(T,tOeilR,.45),coul:ROUGE});
+      if(enR&&T>=tOeilR) etiquetteME(c,"l'œil peut se tromper",720,620,48,{z:zoom(T,tOeilR,.45),coul:ROUGE});
       if(!enR&&T>=tSavoirQ) rondNombreE(c,'?',860,560,54,{z:zoom(T,tSavoirQ,.5),coul:ORANGE});
       tab.maj(); return; }
 

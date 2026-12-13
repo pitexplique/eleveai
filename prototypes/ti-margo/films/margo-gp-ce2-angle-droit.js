@@ -53,7 +53,7 @@ FILMS['angle-droit']=function(outils){
       c.fillStyle='#c08552'; c.fillRect(0,0,1056,720); pageGp62E(c,250,120,560,520);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,62,56,{z:zoom(T,tToiC,.45),coul:ROSE});
       if(T>=tDroitsC) equerreFA(c,250,640,{a:0,sens:1,L1:300,L2:200,z:zoom(T,tDroitsC,.5)});
-      if(T>=tCahierC) rondNombreE(c,'?',650,380,70,{z:zoom(T,tCahierC,.5),coul:ROSE});
+      if(T>=tCahierC) rondNombreE(c,'?',650,380,70,{z:zoom(T,tCahierC,.5),coul:ROSE,fond:'#fff'});
       tab.maj(); return; }
 
     const enQ=T>=q, enR=T>=r;

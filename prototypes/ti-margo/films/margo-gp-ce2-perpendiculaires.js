@@ -43,7 +43,7 @@ FILMS['perpendiculaires']=function(outils){
       figureFA(c,Ca,{coul:'rgba(165,216,255,.45)',trait:BLEU,lw:10,u:entreE(T,tCarreC-.3,tCarreC+.5),lueurCotes:T>=tHautC?{0:1}:{},ombre:false});
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,60,56,{z:zoom(T,tToiC,.45),coul:ROSE});
       if(T>=tPerpC){ etiquetteME(c,'perpendiculaires',528,640,52,{z:zoom(T,tPerpC,.45),coul:ROSE}); }
-      if(T>=tHautC){ etiquetteME(c,'au côté du haut',360,160,46,{z:zoom(T,tHautC,.45),coul:BLEU}); rondNombreE(c,'?',535,395,60,{z:zoom(T,tHautC+.3,.5),coul:ROSE}); }
+      if(T>=tHautC){ etiquetteME(c,'au côté du haut',360,160,46,{z:zoom(T,tHautC,.45),coul:BLEU}); rondNombreE(c,'?',535,395,60,{z:zoom(T,tHautC+.3,.5),coul:ROSE,fond:'#fff'}); }
       tab.maj(); return; }
     const enQ=T>=q, enR=T>=r;
     courtGp65E(c,X,Y,{lFond:!enQ&&T>=tFond0&&T<tEquerre0?1:0,lCote:!enQ&&T>=tCote0&&T<tEquerre0?1:0});

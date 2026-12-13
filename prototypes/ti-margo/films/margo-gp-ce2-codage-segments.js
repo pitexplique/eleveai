@@ -59,7 +59,7 @@ FILMS['codage-segments']=function(outils){
       if(T>=tTraitC) for(let i=0;i<3;i++) traitsGp64E(c,Tr[i],Tr[(i+1)%3],1,{lueur:T<tSeptC?1:0});
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,200,90,56,{z:zoom(T,tToiC,.45),coul:ROSE});
       if(T>=tSeptC) coteFA(c,268,580,788,580,`7${NBSP}cm`,{dec:-62,taille:54,coul:'#1864ab'});
-      if(T>=tAutresC){ rondNombreE(c,'?',740,320,44,{z:zoom(T,tAutresC,.5),coul:ROSE}); rondNombreE(c,'?',316,320,44,{z:zoom(T,tAutresC+.15,.5),coul:ROSE}); }
+      if(T>=tAutresC){ rondNombreE(c,'?',740,320,44,{z:zoom(T,tAutresC,.5),coul:ROSE,fond:'#fff'}); rondNombreE(c,'?',316,320,44,{z:zoom(T,tAutresC+.15,.5),coul:ROSE,fond:'#fff'}); }
       tab.maj(); return; }
     etangGp64E(c,T); libelluleGp64E(c,LX,LY,1);
     const enQ=T>=q, enR=T>=r;
