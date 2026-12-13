@@ -133,7 +133,7 @@ FILMS['angle-droit']=function(outils){
   function question1(c,T){ const enR=T>=r1; atelierGp62PE(c);
     CQ.forEach(([x,y,a,L],i)=>{ coinBoisGp62PE(c,[x,y],0,a,{L:i===2?140:160,lw:18,lueur:(!enR&&T>=tCoinsQ&&T<tDroitQ)||(enR&&((i===2&&T>=tRemplitR&&T<tCoinAR)||(i===0&&T>=tCoinAR&&T<tCoinBR)||(i===1&&T>=tCoinBR)))?1:0});
       ecrireGp62P(c,L,x+70,y+70,60,'#1864ab'); });
-    if(!enR){ equerreFA(c,-80,290,{a:0,sens:1,L1:200,L2:140}); victorGp62PE(c,-55,712,.3); if(T>=tDroitQ) rondNombreE(c,'?',300,220,50,{z:zoom(T,tDroitQ,.5),coul:ORANGE}); return; }
+    if(!enR){ equerreFA(c,-80,290,{a:0,sens:1,L1:200,L2:140}); victorGp62PE(c,-55,690,.3); if(T>=tDroitQ) rondNombreE(c,'?',300,220,50,{z:zoom(T,tDroitQ,.5),coul:ORANGE}); return; }
     /* C : l'équerre le remplit */
     const [xc,yc]=CQ[2]; const v=douxE(entreE(T,tRemplitR-.3,tRemplitR+.4)); equerreFA(c,xc+10,yc-10-(1-v)*120,{a:0,sens:1,L1:130,L2:140,lueurCoin:T>=tCoinCR?1:0,z:v>0?1:0});
     if(T>=tCoinCR){ codeFA(c,[xc+10,yc-10],[xc+60,yc-10],[xc+10,yc-60],{t:30}); ecrireGp62P(c,'C : il colle',200,70,54,VERT,600); }
@@ -147,7 +147,7 @@ FILMS['angle-droit']=function(outils){
     equerreFA(c,-60,575,{a:0,sens:1,L1:260,L2:200,lueurCoin:enR&&T>=tPorteR&&T<tRegleR?1:0});
     compasFA(c,330,495,95,{a:0,h:145,lueurPointe:enR&&T>=tCompasR?1:0});
     if(enR&&T>=tCerclesR){ c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.arc(330,495,95,-Math.PI,-Math.PI+2*Math.PI*entreE(T,tCerclesR,tCerclesR+.8)); c.stroke(); }
-    if(!enR){ victorGp62PE(c,507,712,.28); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
+    if(!enR){ victorGp62PE(c,507,690,.28); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
     if(T>=tPorteR) ecrireGp62P(c,"l'équerre : un angle droit",200,60,50,VERT,570);
     if(T>=tLongueursR) ecrireGp62P(c,'✗ la règle : des longueurs',200,125,48,ROUGE,570);
     if(T>=tCerclesR) ecrireGp62P(c,'✗ le compas : des cercles',200,190,48,ROUGE,570);
