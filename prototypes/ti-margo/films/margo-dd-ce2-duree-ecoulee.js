@@ -70,7 +70,7 @@ FILMS['duree-ecoulee']=function(outils){
   const zz=(T,t)=>zoom(T,t,.45), U=(T,a,b)=>entreE(T,a,b);
   /* la droite du temps : 10 h 20 → x 140, 11 h → x 700, 11 h 05 → x 920 (minutes depuis 10 h 20) ;
      le petit bond 11 h → 11 h 05 élargi à 220 px (correction HD : « 11 h » et « 11 h 05 » se touchaient) */
-  const X0=140, X11=700, X1=920, xm=mn=>mn<=40?X0+(X11-X0)*mn/40:X11+(X1-X11)*(mn-40)/5;
+  const X0=180, X11=660, X1=880, xm=mn=>mn<=40?X0+(X11-X0)*mn/40:X11+(X1-X11)*(mn-40)/5;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : la piscine, 17 h 30 → 18 h 15 */
@@ -93,7 +93,7 @@ FILMS['duree-ecoulee']=function(outils){
     riviereDd50E(c,150);
     if(!enR){ c.fillStyle='#8d5524'; c.fillRect(760,170,280,36); for(const x of [790,1000]) c.fillRect(x,206,20,90);
       kayakDd50E(c,700,250,.75,T*3); }
-    c.fillStyle='#f8f9fa'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(40,330,980,360,30); c.fill(); c.stroke();
+    c.fillStyle='#f8f9fa'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(30,330,1000,360,30); c.fill(); c.stroke(); /* droite raccourcie (180 → 880) : ≥ 50 px entre les heures et les bords du panneau (correction HD) */
     const marques=[{x:X0,txt:H(10,20)}];
     if(T>=tOnzeQ||enR) marques.push({x:X1,txt:H(11,'05'),z:enR?1:zz(T,tOnzeQ)});
     if(enR&&T>=tOnzeR) marques.push({x:xm(40),txt:'',lueur:T<t40R+.6?1:0,z:zz(T,tOnzeR)});
