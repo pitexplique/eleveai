@@ -13,15 +13,19 @@ function ligneFc45PE(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "
   parts.forEach(([s,t,coul,barre])=>{ const w=c.measureText(s).width; X.push([x,x+w]); if(T>=t){ ecrire(c,s,x+w/2,y,taille,coul);
     if(barre&&T>=barre){ c.strokeStyle=coul; c.lineWidth=Math.max(5,taille*.09); c.lineCap='round'; c.beginPath(); c.moveTo(x-6,y); c.lineTo(x+w+6,y); c.stroke(); } } x+=w+esp*k; }); return X; }
 /* Un bond orange de va à vb, vers la droite ou vers la gauche (u = 0..1 tracé), étiquette au sommet */
-function bondFc45PE(c,xv,Y,va,vb,u,txt,h=80,taille=54){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1;
-  c.strokeStyle='#ff922b'; c.lineWidth=7; c.lineCap='round'; c.beginPath();
-  for(let i=0;i<=40*u;i++){ const s=i/40, x=xa+(xb-xa)*s, y=Y-8-4*h*s*(1-s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+/* pont = bords presque verticaux ; petit = arc court, trait épais, texte juste au-dessus */
+function bondFc45PE(c,xv,Y,va,vb,u,txt,h=80,taille=54,{pont=false,petit=false}={}){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1, L=Math.abs(xb-xa);
+  const forme=s=>{ if(!pont) return 4*s*(1-s); const k=Math.min(1,Math.min(s,1-s)*L/25); return k*k*(3-2*k); };
+  c.strokeStyle='#ff922b'; c.lineWidth=petit?9:7; c.lineCap='round'; c.beginPath();
+  for(let i=0;i<=120*u;i++){ const s=i/120, x=xa+(xb-xa)*s, y=Y-8-h*forme(s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
   if(u>=1){ c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-28); c.lineTo(xb+4*sg,Y-30); c.closePath(); c.fill();
-    ecrire(c,txt,xm,Y-h-34,taille,'#ffa94d'); } }
+    ecrire(c,txt,xm,petit?Y-h-40:Y-h-34,taille,'#ffa94d'); } }
 /* La droite des nombres de a à b, de X0 à X1, graduée de 10 en 10, avec une COUPURE facultative [c1, c2] (tronçon replié en 70 px,
    deux traits obliques) : marques = [[v, texte, couleur, instant, dy]] ; renvoie x(v) */
-function droiteFc45PE(c,X0,X1,Y,a,b,marques,T,taille=58,coupe=null){ const G=coupe?70:0, n=(b-a)-(coupe?coupe[1]-coupe[0]:0), pas=(X1-X0-G)/n;
-  const xv=v=>!coupe||v<=coupe[0]?X0+(v-a)*pas:v>=coupe[1]?X0+(coupe[0]-a)*pas+G+(v-coupe[1])*pas:X0+(coupe[0]-a)*pas+G*(v-coupe[0])/(coupe[1]-coupe[0]);
+function droiteFc45PE(c,X0,X1,Y,a,b,marques,T,taille=58,coupe=null,unite=null){ /* unite = [u0, u1, largeur] : graduation élargie */
+  const sp=[]; if(coupe) sp.push([coupe[0],coupe[1],70]); if(unite) sp.push(unite);
+  const pas=(X1-X0-sp.reduce((t,q)=>t+q[2],0))/((b-a)-sp.reduce((t,q)=>t+q[1]-q[0],0));
+  const xv=v=>{ let x=X0+(v-a)*pas; for(const [p,q,g] of sp) if(v>p) x+=(Math.min(v,q)-p)*(g/(q-p)-pas); return x; };
   c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.lineCap='round'; c.beginPath();
   if(coupe){ const xa=xv(coupe[0])+14, xb=xv(coupe[1])-14; c.moveTo(X0-20,Y); c.lineTo(xa,Y); c.moveTo(xb,Y); c.lineTo(X1+20,Y); c.stroke();
     c.lineWidth=5; c.beginPath(); c.moveTo(xa-6,Y+16); c.lineTo(xa+8,Y-16); c.moveTo(xb-8,Y+16); c.lineTo(xb+6,Y-16); c.stroke(); }
@@ -157,9 +161,9 @@ FILMS['fluence']=function(outils){
       if(T>=t78Q) etiquetteME(c,'78 livrés',400,250,50,{z:zoom(T,t78Q,.45),coul:VERT});
       if(T>=tCombienQ2) etiquetteME(c,'? restent',105,662,50,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1});
       return; }
-    const marques=[[78,'78',BL,r2]]; if(T>=t80R) marques.push([80,'80',J,t80R,70]); if(T>=t100R) marques.push([100,'100',OK,t100R]);
-    const xv=droiteFc45PE(c,-60,470,270,76,100,marques,T,66);
-    bondFc45PE(c,xv,270,78,80,U(T,tPlusR,t2R+.3),'+ 2',40,58); bondFc45PE(c,xv,270,80,100,U(T,tPlusR2,t20R+.3),'+ 20',95,58);
+    const marques=[[78,'78',BL,r2]]; if(T>=t80R) marques.push([80,'80',J,t80R]); if(T>=t100R) marques.push([100,'100',OK,t100R]);
+    const xv=droiteFc45PE(c,-70,425,320,76,100,marques,T,66,[83,97],[78,80,190]);
+    bondFc45PE(c,xv,320,78,80,U(T,tPlusR,t2R+.3),'+ 2',44,56,{petit:true}); bondFc45PE(c,xv,320,80,100,U(T,tPlusR2,t20R+.3),'+ 20',120,58,{pont:true});
     if(T>=t22R) ligneFc45PE(c,T,210,470,[['2',t22R,OR],['+',t22R,B],['20',t22R,OR],['=',t22R,B],['22',t22R,OK]],80,470);
     if(T>=t32R) ligneFc45PE(c,T,210,580,[['78',t32R,RG],['+',t32R,B],['32',t32R,RG],['=',t110R,B],['110',t110R,RG]],70,500);
     if(T>=tDepasseR) ligneFc45PE(c,T,210,668,[['on dépasse',tDepasseR,RG],['100',tDepasseR+.35,RG]],58,500);
