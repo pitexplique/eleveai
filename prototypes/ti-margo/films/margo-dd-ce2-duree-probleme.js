@@ -112,9 +112,9 @@ FILMS['duree-probleme']=function(outils){
       if(T>=tArriveeQ) etiquetteME(c,'arrivée',X1-40,180,50,{z:zz(T,tArriveeQ),coul:'#2b8a3e'});
       if(T>=tBaliseQ) etiquetteME(c,'1re balise',xm(20),110,50,{z:zz(T,tBaliseQ),coul:'#e8590c'}); }
     else {
-      sombre(c,60,30,940,100); ligneDd51E(c,T,530,82,[[H(14,10),t14R,JA],['+',tPlusR,BL],[MIN(20),t20R,OR],['=',t1430R,BL],[H(14,30),t1430R,VE]],62,900);
-      if(T>=tPlusR2){ sombre(c,60,145,940,100); ligneDd51E(c,T,530,197,[[H(14,30),tPlusR2,JA],['+',tPlusR2,BL],[MIN(35),t35R,BLEU],['=',t15R,BL],[H(15,'05'),t05R,VE]],62,900); }
-      if(T>=t14R3){ sombre(c,230,260,600,72); ligneDd51E(c,T,530,298,[[H(14,65),t14R3,RG,tExisteR],['→',tExisteR,BL],["n'existe pas",tExisteR,BL]],48,560); } }
+      sombre(c,60,22,940,92); ligneDd51E(c,T,530,70,[[H(14,10),t14R,JA],['+',tPlusR,BL],[MIN(20),t20R,OR],['=',t1430R,BL],[H(14,30),t1430R,VE]],62,900);
+      if(T>=tPlusR2){ sombre(c,60,128,940,92); ligneDd51E(c,T,530,176,[[H(14,30),tPlusR2,JA],['+',tPlusR2,BL],[MIN(35),t35R,BLEU],['=',t15R,BL],[H(15,'05'),t05R,VE]],62,900); }
+      if(T>=t14R3){ sombre(c,230,234,600,72); ligneDd51E(c,T,530,272,[[H(14,65),t14R3,RG,tExisteR],['→',tExisteR,BL],["n'existe pas",tExisteR,BL]],48,560); } }
     tab.maj();
   }
 
