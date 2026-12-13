@@ -113,7 +113,7 @@ FILMS['plus-9-19']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd(`Question${NBSP}!`); const phraseQ=[qd('Dix-neuf oiseaux arrivent.'),qd("Combien d'oiseaux"),qd(`maintenant${NBSP}?`)];
+  qd(`Question${NBSP}!`); const phraseQ=[qd('Dix-neuf oiseaux'),qd('arrivent. Combien'),qd(`d'oiseaux maintenant${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,k=1)=>mot('01-question',w,k)-q;
   const rep=[phraseE('65 + 20 − 1 = 84',[t65R,tPlusR,t20R,tMoinsR,t1R,t84R,t84R])];

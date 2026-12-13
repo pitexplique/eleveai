@@ -111,7 +111,7 @@ FILMS['moins-9-19']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd(`Question${NBSP}!`); const phraseQ=[qd('Vingt-neuf manchots plongent.'),qd('Combien en reste-t-il'),qd(`sur la glace${NBSP}?`)];
+  qd(`Question${NBSP}!`); const phraseQ=[qd('Vingt-neuf manchots'),qd('plongent. Combien'),qd('en reste-t-il'),qd(`sur la glace${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,k=1)=>mot('01-question',w,k)-q;
   const rep=[phraseE('75 − 30 + 1 = 46',[t75R,tMoinsR,t30R,tPlusR,t1R,t46R,t46R])];
