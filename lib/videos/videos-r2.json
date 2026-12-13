@@ -26043,5 +26043,311 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_distributivite&display=simple"
+ },
+ "margo-fc-ce2-unite": {
+  "fichier": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-paysage-miniature.vignette.webp",
+  "titre": "Les quiches de la traiteuse : l'unité dans une fraction — Ti Margo — épisode 30 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_unite&display=simple"
+ },
+ "margo-fc-ce2-unite-short": {
+  "fichier": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-short.mp4",
+  "poster": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-short-miniature.vignette.webp",
+  "titre": "Les quartiers d'orange : l'unité dans une fraction — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_unite&display=simple"
+ },
+ "margo-fc-ce2-lire-fraction": {
+  "fichier": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-paysage-miniature.vignette.webp",
+  "titre": "Les bâches de la bâchière : lire une fraction — Ti Margo — épisode 31 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_lire&display=simple"
+ },
+ "margo-fc-ce2-lire-fraction-short": {
+  "fichier": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-short.mp4",
+  "poster": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-short-miniature.vignette.webp",
+  "titre": "Les couloirs de la piste : lire une fraction — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_lire&display=simple"
+ },
+ "margo-fc-ce2-colorier-fraction": {
+  "fichier": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-paysage-miniature.vignette.webp",
+  "titre": "La couverture du tricoteur : colorier une fraction — Ti Margo — épisode 32 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_representer&display=simple"
+ },
+ "margo-fc-ce2-colorier-fraction-short": {
+  "fichier": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-short.mp4",
+  "poster": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-short-miniature.vignette.webp",
+  "titre": "Le drapeau de l'équipe : colorier une fraction — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_representer&display=simple"
+ },
+ "margo-fc-ce2-fractions-egales": {
+  "fichier": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-paysage-miniature.vignette.webp",
+  "titre": "Les rosiers de la rosiériste : deux fractions égales — Ti Margo — épisode 33 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_egalite&display=simple"
+ },
+ "margo-fc-ce2-fractions-egales-short": {
+  "fichier": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-short.mp4",
+  "poster": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-short-miniature.vignette.webp",
+  "titre": "Les deux gourdes : deux fractions égales — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_egalite&display=simple"
+ },
+ "margo-fc-ce2-ajouter-fractions": {
+  "fichier": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-paysage-miniature.vignette.webp",
+  "titre": "La clôture du poseur de clôtures : ajouter des fractions — Ti Margo — épisode 34 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_add_sous&display=simple"
+ },
+ "margo-fc-ce2-ajouter-fractions-short": {
+  "fichier": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-short.mp4",
+  "poster": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-short-miniature.vignette.webp",
+  "titre": "La balade à vélo : ajouter des fractions — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_add_sous&display=simple"
+ },
+ "margo-fc-ce2-bande-unite": {
+  "fichier": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-paysage-miniature.vignette.webp",
+  "titre": "Les lanières du maroquinier : la bande unité — Ti Margo — épisode 35 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_bande_unite&display=simple"
+ },
+ "margo-fc-ce2-bande-unite-short": {
+  "fichier": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-short.mp4",
+  "poster": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-short-miniature.vignette.webp",
+  "titre": "La chenille : la bande unité — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_bande_unite&display=simple"
+ },
+ "margo-fc-ce2-fraction-droite": {
+  "fichier": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-paysage-miniature.vignette.webp",
+  "titre": "Les piquets de la monteuse de lignes : la droite graduée — Ti Margo — épisode 36 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_droite&display=simple"
+ },
+ "margo-fc-ce2-fraction-droite-short": {
+  "fichier": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-short.mp4",
+  "poster": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-short-miniature.vignette.webp",
+  "titre": "L'escargot sur la branche : la droite graduée — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_droite&display=simple"
+ },
+ "margo-fc-ce2-comparer-fractions": {
+  "fichier": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les cuves du cidrier : comparer deux fractions — Ti Margo — épisode 37 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer&display=simple"
+ },
+ "margo-fc-ce2-comparer-fractions-short": {
+  "fichier": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-short.mp4",
+  "poster": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-short-miniature.vignette.webp",
+  "titre": "La course en famille : comparer deux fractions — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer&display=simple"
+ },
+ "margo-fc-ce2-comparer-a-un": {
+  "fichier": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-paysage-miniature.vignette.webp",
+  "titre": "Les bidons de la conductrice d'engins : une fraction et 1 — Ti Margo — épisode 38 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer_unite&display=simple"
+ },
+ "margo-fc-ce2-comparer-a-un-short": {
+  "fichier": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-short.mp4",
+  "poster": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-short-miniature.vignette.webp",
+  "titre": "Le tour du stade : une fraction et 1 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer_unite&display=simple"
+ },
+ "margo-fc-ce2-fraction-defi": {
+  "fichier": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-paysage-miniature.vignette.webp",
+  "titre": "Les sacs du grainetier : le défi des fractions — Ti Margo — épisode 39 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_defi&display=simple"
+ },
+ "margo-fc-ce2-fraction-defi-short": {
+  "fichier": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-short-miniature.vignette.webp",
+  "titre": "Les balles de tennis : le défi des fractions — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_defi&display=simple"
+ },
+ "margo-fc-ce2-complements": {
+  "fichier": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-paysage-miniature.vignette.webp",
+  "titre": "Les ardoises de l'ardoisier : compléments à 100 et à 1 000 — Ti Margo — épisode 40 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_complements&display=simple"
+ },
+ "margo-fc-ce2-complements-short": {
+  "fichier": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-short.mp4",
+  "poster": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-short-miniature.vignette.webp",
+  "titre": "Le 1 000 mètres de natation : compléments à 100 et à 1 000 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_complements&display=simple"
+ },
+ "margo-fc-ce2-calcul-decompose": {
+  "fichier": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-paysage-miniature.vignette.webp",
+  "titre": "Les bûches de la livreuse de bois : calculer en décomposant — Ti Margo — épisode 41 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_decomposer&display=simple"
+ },
+ "margo-fc-ce2-calcul-decompose-short": {
+  "fichier": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-short.mp4",
+  "poster": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-short-miniature.vignette.webp",
+  "titre": "La corde à sauter : calculer en décomposant — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_decomposer&display=simple"
+ },
+ "margo-fc-ce2-plus-9-19": {
+  "fichier": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-paysage-miniature.vignette.webp",
+  "titre": "Les bagues du bijoutier : ajouter 8, 9, 18 ou 19 — Ti Margo — épisode 42 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_ajouter_9_19&display=simple"
+ },
+ "margo-fc-ce2-plus-9-19-short": {
+  "fichier": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-short.mp4",
+  "poster": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-short-miniature.vignette.webp",
+  "titre": "Les oiseaux migrateurs : ajouter 8, 9, 18 ou 19 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_ajouter_9_19&display=simple"
+ },
+ "margo-fc-ce2-moins-9-19": {
+  "fichier": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-paysage-miniature.vignette.webp",
+  "titre": "Les poissons de la mareyeuse : enlever 9, 19, 29 ou 39 — Ti Margo — épisode 43 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_soustraire_9_19&display=simple"
+ },
+ "margo-fc-ce2-moins-9-19-short": {
+  "fichier": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-short.mp4",
+  "poster": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-short-miniature.vignette.webp",
+  "titre": "Les manchots : enlever 9, 19, 29 ou 39 — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_soustraire_9_19&display=simple"
+ },
+ "margo-fc-ce2-fois-dizaines": {
+  "fichier": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-paysage-miniature.vignette.webp",
+  "titre": "Les bidons du laitier : multiplier par des dizaines — Ti Margo — épisode 44 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_dizaines_entieres&display=simple"
+ },
+ "margo-fc-ce2-fois-dizaines-short": {
+  "fichier": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-short.mp4",
+  "poster": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-short-miniature.vignette.webp",
+  "titre": "Le relais : multiplier par des dizaines — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_dizaines_entieres&display=simple"
+ },
+ "margo-fc-ce2-fluence": {
+  "fichier": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-paysage-miniature.vignette.webp",
+  "titre": "Les colis de la livreuse à vélo : enchaîner des calculs rapides — Ti Margo — épisode 45 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_fluence&display=simple"
+ },
+ "margo-fc-ce2-fluence-short": {
+  "fichier": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-short.mp4",
+  "poster": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-short-miniature.vignette.webp",
+  "titre": "Les équipes du tournoi : enchaîner des calculs rapides — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_fluence&display=simple"
+ },
+ "margo-fc-ce2-defi-mental": {
+  "fichier": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-paysage-miniature.vignette.webp",
+  "titre": "Les kilomètres du dépanneur : le défi de calcul mental — Ti Margo — épisode 46 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_defi&display=simple"
+ },
+ "margo-fc-ce2-defi-mental-short": {
+  "fichier": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-short.mp4",
+  "poster": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-short-miniature.vignette.webp",
+  "titre": "Les buts de la saison : le défi de calcul mental — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_defi&display=simple"
  }
 }

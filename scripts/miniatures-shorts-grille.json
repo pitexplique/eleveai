@@ -7478,5 +7478,430 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fc-ce2-unite-short": {
+    "question": [
+      "Une orange en quarts :",
+      "pour la refaire…"
+    ],
+    "accroche": "COMBIEN DE QUARTS ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-lire-fraction-short": {
+    "question": [
+      "8 couloirs,",
+      "5 coureurs :"
+    ],
+    "accroche": "QUELLE FRACTION ?",
+    "calcul": [
+      [
+        "trois huitièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "cinq huitièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "trois cinquièmes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-colorier-fraction-short": {
+    "question": [
+      "Un drapeau vert",
+      "aux deux tiers :"
+    ],
+    "accroche": "LEQUEL ?",
+    "calcul": [
+      [
+        "drapeau A ?",
+        "jaune",
+        110
+      ],
+      [
+        "drapeau B ?",
+        "jaune",
+        110
+      ],
+      [
+        "drapeau C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-fractions-egales-short": {
+    "question": [
+      "Deux quarts",
+      "ou un demi :"
+    ],
+    "accroche": "QUI A LE PLUS D'EAU ?",
+    "calcul": [
+      [
+        "moi ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ],
+      [
+        "Zoé ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-ajouter-fractions-short": {
+    "question": [
+      "Quatre dixièmes,",
+      "puis trois dixièmes :"
+    ],
+    "accroche": "COMBIEN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "trois dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "sept dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "un dixième ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-bande-unite-short": {
+    "question": [
+      "Bande en 5 parts,",
+      "la chenille en couvre 2 :"
+    ],
+    "accroche": "COMBIEN MESURE-T-ELLE ?",
+    "calcul": [
+      [
+        "trois cinquièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "deux tiers ?",
+        "jaune",
+        85
+      ],
+      [
+        "deux cinquièmes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-fraction-droite-short": {
+    "question": [
+      "Branche en 4 parts,",
+      "3 bonds depuis 0 :"
+    ],
+    "accroche": "OÙ EST L'ESCARGOT ?",
+    "calcul": [
+      [
+        "un quart ?",
+        "jaune",
+        85
+      ],
+      [
+        "trois quarts ?",
+        "jaune",
+        85
+      ],
+      [
+        "deux quarts ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-comparer-fractions-short": {
+    "question": [
+      "Deux cinquièmes",
+      "ou deux tiers :"
+    ],
+    "accroche": "QUI VA LE PLUS LOIN ?",
+    "calcul": [
+      [
+        "ma sœur ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ],
+      [
+        "mon frère ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-comparer-a-un-short": {
+    "question": [
+      "Deux tiers",
+      "d'un tour :"
+    ],
+    "accroche": "UN TOUR ENTIER ?",
+    "calcul": [
+      [
+        "oui, 1 tour ?",
+        "jaune",
+        85
+      ],
+      [
+        "moins de 1 tour ?",
+        "jaune",
+        85
+      ],
+      [
+        "plus de 1 tour ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-fraction-defi-short": {
+    "question": [
+      "24 balles,",
+      "un quart perdu :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "18 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-complements-short": {
+    "question": [
+      "1 000 m à nager,",
+      "750 m nagés :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "350 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "150 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "250 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-calcul-decompose-short": {
+    "question": [
+      "36 sauts,",
+      "puis 27 :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "53 ?",
+        "jaune",
+        110
+      ],
+      [
+        "63 ?",
+        "jaune",
+        110
+      ],
+      [
+        "57 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-plus-9-19-short": {
+    "question": [
+      "65 oiseaux,",
+      "19 arrivent :"
+    ],
+    "accroche": "COMBIEN MAINTENANT ?",
+    "calcul": [
+      [
+        "84 ?",
+        "jaune",
+        110
+      ],
+      [
+        "85 ?",
+        "jaune",
+        110
+      ],
+      [
+        "74 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-moins-9-19-short": {
+    "question": [
+      "75 manchots,",
+      "29 plongent :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "45 ?",
+        "jaune",
+        110
+      ],
+      [
+        "56 ?",
+        "jaune",
+        110
+      ],
+      [
+        "46 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-fois-dizaines-short": {
+    "question": [
+      "4 coureurs,",
+      "200 m chacun :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "80 ?",
+        "jaune",
+        110
+      ],
+      [
+        "800 ?",
+        "jaune",
+        110
+      ],
+      [
+        "204 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-fluence-short": {
+    "question": [
+      "8 équipes",
+      "de 7 joueurs :"
+    ],
+    "accroche": "COMBIEN DE JOUEURS ?",
+    "calcul": [
+      [
+        "56 ?",
+        "jaune",
+        110
+      ],
+      [
+        "48 ?",
+        "jaune",
+        110
+      ],
+      [
+        "54 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fc-ce2-defi-mental-short": {
+    "question": [
+      "Les buts du club :",
+      "25, 48 et 75"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "138 ?",
+        "jaune",
+        110
+      ],
+      [
+        "148 ?",
+        "jaune",
+        110
+      ],
+      [
+        "128 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

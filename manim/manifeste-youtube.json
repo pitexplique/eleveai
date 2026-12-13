@@ -164319,6 +164319,2377 @@
         "jeux-defis"
       ],
       "url": "https://youtube.com/shorts/Qpr-GoL9AXY"
+    },
+    {
+      "id": "margo-fc-ce2-unite",
+      "pas_avant": "2028-06-24",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_unite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-paysage-miniature.png",
+      "titre": "Les quiches de la traiteuse : l'unité dans une fraction — Ti Margo — épisode 30 · Maths CE2",
+      "accroche": "Agathe est traiteuse : elle prépare les plats des fêtes. Ce matin, elle coupe une grande quiche pour un buffet.\n\nDans cette vidéo :\n• l'unité, c'est le tout\n• on la partage en parts égales\n• et toutes les parts ensemble refont l'unité : quatre quarts, c'est un\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_unite&display=simple\n\n🦎 Épisode 30 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les quiches de la traiteuse"
+        ],
+        [
+          "00:10",
+          "L'unité : la quiche entière"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "l'unité",
+        "parts égales",
+        "quarts",
+        "traiteuse",
+        "quiche",
+        "orange",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Un client veut une quiche coupée en sixièmes. Laquelle Agathe doit-elle lui donner ?",
+          "choix": [
+            "6 parts égales",
+            "6 parts, grosses et petites",
+            "5 parts égales"
+          ],
+          "reponse": 0,
+          "explication": "6 parts égales : chaque part est un sixième. La B a 6 parts, mais pas égales. Et la C a 5 parts : ce sont des cinquièmes !"
+        },
+        {
+          "t": "01:07",
+          "question": "Cette quiche est coupée en huitièmes. Combien de huitièmes faut-il pour faire la quiche entière ?",
+          "choix": [
+            "3",
+            "8",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "La quiche entière, c'est toutes les parts : 3 + 5, 8. Huit huitièmes. 3 et 5, ce sont les parts servies et les parts restées sur le plat !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-unite-short",
+      "pas_avant": "2028-06-24",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_unite",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-unite",
+      "fichier": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-short.mp4",
+      "miniature": "ce2/maths/ti-margo/30-ce2-unite/eleveai-maths-margo-fc-ce2-unite-short-miniature.png",
+      "titre": "Les quartiers d'orange : l'unité dans une fraction — CE2 #Shorts",
+      "accroche": "C'est la mi-temps. Je coupe une orange pour mon équipe.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un gâteau est coupé en 6 parts égales. Combien de sixièmes dans le gâteau entier ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "l'unité",
+        "parts égales",
+        "quarts",
+        "traiteuse",
+        "quiche",
+        "orange",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "C'est la mi-temps. Je coupe une orange pour mon équipe. Mon orange est coupée en quarts. Combien de quarts faut-il pour refaire l'orange entière ?",
+          "choix": [
+            "3",
+            "1",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Quatre quarts, c'est l'orange entière. 3, ce sont les quartiers qui restent quand on en mange un !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-lire-fraction",
+      "pas_avant": "2028-06-25",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_lire",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-paysage-miniature.png",
+      "titre": "Les bâches de la bâchière : lire une fraction — Ti Margo — épisode 31 · Maths CE2",
+      "accroche": "Romane est bâchière : elle coud les grandes bâches des camions et des marchés. Cette bâche est faite de bandes égales, et certaines sont rouges.\n\nDans cette vidéo :\n• le nombre du bas dit le partage, celui du haut les parts prises\n• 3 en haut, 8 en bas : trois huitièmes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_lire&display=simple\n\n🦎 Épisode 31 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bâches de la bâchière"
+        ],
+        [
+          "00:12",
+          "Deux cinquièmes en rouge"
+        ],
+        [
+          "00:30",
+          "Demis, tiers, quarts, cinquièmes…"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire une fraction",
+        "huitièmes",
+        "bâchière",
+        "bâches",
+        "piste",
+        "couloirs",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Une bâche a 8 bandes égales : 3 bleues et 5 blanches. Quelle fraction de la bâche est bleue ?",
+          "choix": [
+            "trois cinquièmes",
+            "cinq huitièmes",
+            "trois huitièmes"
+          ],
+          "reponse": 2,
+          "explication": "8 bandes égales, 3 bleues : trois huitièmes. Cinq huitièmes, ce sont les bandes blanches. Et trois cinquièmes mélange les bleues et les blanches !"
+        },
+        {
+          "t": "01:19",
+          "question": "Sur la commande, Romane lit : quatre sixièmes en rouge. Quelle bâche est juste ?",
+          "choix": [
+            "6 bandes égales, 4 rouges",
+            "6 bandes égales, 2 rouges",
+            "4 bandes égales, 2 rouges"
+          ],
+          "reponse": 0,
+          "explication": "6 en bas : 6 bandes égales. 4 en haut : 4 bandes rouges. La B n'en a que 2 rouges : c'est deux sixièmes !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-lire-fraction-short",
+      "pas_avant": "2028-06-25",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_lire",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-lire-fraction",
+      "fichier": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-short.mp4",
+      "miniature": "ce2/maths/ti-margo/31-ce2-lire-fraction/eleveai-maths-margo-fc-ce2-lire-fraction-short-miniature.png",
+      "titre": "Les couloirs de la piste : lire une fraction — CE2 #Shorts",
+      "accroche": "Je suis sur une piste de course. Elle a 8 couloirs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur une piste de 6 couloirs, un seul est occupé. Quelle fraction des couloirs ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "lire une fraction",
+        "huitièmes",
+        "bâchière",
+        "bâches",
+        "piste",
+        "couloirs",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je suis sur une piste de course. Elle a 8 couloirs. 5 coureurs prennent chacun un couloir. Quelle fraction des couloirs est occupée ?",
+          "choix": [
+            "trois huitièmes",
+            "cinq huitièmes",
+            "trois cinquièmes"
+          ],
+          "reponse": 1,
+          "explication": "8 couloirs, 5 occupés : cinq huitièmes. Trois huitièmes, ce sont les couloirs vides !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-colorier-fraction",
+      "pas_avant": "2028-06-26",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_representer",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-paysage-miniature.png",
+      "titre": "La couverture du tricoteur : colorier une fraction — Ti Margo — épisode 32 · Maths CE2",
+      "accroche": "Bastien est tricoteur : il tricote des couvertures en carrés de laine. La cliente veut trois quarts de la couverture en bleu, et le reste en blanc.\n\nDans cette vidéo :\n• pour dessiner une fraction, je partage d'abord en parts égales, avec le nombre du bas\n• puis je colorie, avec le nombre du haut\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_representer&display=simple\n\n🦎 Épisode 32 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La couverture du tricoteur"
+        ],
+        [
+          "00:12",
+          "D'abord, partager en parts égales"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "colorier une fraction",
+        "représenter une fraction",
+        "tricoteur",
+        "couverture",
+        "drapeau",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Sur une autre couverture, la cliente veut trois cinquièmes en bleu. Quel dessin est juste ?",
+          "choix": [
+            "5 parts égales, 2 bleues",
+            "5 parts égales, 3 bleues",
+            "5 parts pas égales, 3 bleues"
+          ],
+          "reponse": 1,
+          "explication": "5 parts égales, 3 bleues. Le A en a 2 bleues : c'est deux cinquièmes. Et le C a 3 parts bleues sur 5, mais ses parts ne sont pas égales !"
+        },
+        {
+          "t": "01:14",
+          "question": "Une couverture a 10 carrés égaux. La cliente veut sept dixièmes en bleu. Bastien a déjà tricoté 4 carrés bleus. Combien doit-il encore en tricoter ?",
+          "choix": [
+            "6",
+            "7",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "Sept dixièmes : 7 carrés bleus sur 10. Il en a déjà 4 : 4 + 3, 7. Il en tricote encore 3. 6, c'étaient les carrés encore blancs !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-colorier-fraction-short",
+      "pas_avant": "2028-06-26",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_representer",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-colorier-fraction",
+      "fichier": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-short.mp4",
+      "miniature": "ce2/maths/ti-margo/32-ce2-colorier-fraction/eleveai-maths-margo-fc-ce2-colorier-fraction-short-miniature.png",
+      "titre": "Le drapeau de l'équipe : colorier une fraction — CE2 #Shorts",
+      "accroche": "Je peins le drapeau de mon équipe. Il doit être vert aux deux tiers.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour peindre trois huitièmes d'un drapeau, en combien de parts égales le partages-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_representer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "colorier une fraction",
+        "représenter une fraction",
+        "tricoteur",
+        "couverture",
+        "drapeau",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je peins le drapeau de mon équipe. Il doit être vert aux deux tiers. Quel drapeau est vert aux deux tiers ?",
+          "choix": [
+            "3 bandes égales, 2 vertes",
+            "3 bandes égales, 1 verte",
+            "3 bandes pas égales, 2 vertes"
+          ],
+          "reponse": 0,
+          "explication": "3 bandes égales, 2 vertes : deux tiers. Le B, c'est un tiers. Et le C a des bandes pas égales !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fractions-egales",
+      "pas_avant": "2028-06-27",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_egalite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-paysage-miniature.png",
+      "titre": "Les rosiers de la rosiériste : deux fractions égales — Ti Margo — épisode 33 · Maths CE2",
+      "accroche": "Clémence est rosiériste : elle cultive des rosiers. Elle a 2 massifs de rosiers de la même taille.\n\nDans cette vidéo :\n• 2 fractions égales couvrent la même surface\n• un demi, deux quarts, trois sixièmes : c'est la même chose\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_egalite&display=simple\n\n🦎 Épisode 33 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rosiers de la rosiériste"
+        ],
+        [
+          "00:10",
+          "Un demi du massif"
+        ],
+        [
+          "00:28",
+          "Trois sixièmes, encore un demi"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fractions égales",
+        "un demi",
+        "deux quarts",
+        "rosiériste",
+        "rosiers",
+        "gourdes",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Quel massif est fleuri à moitié, comme le premier ?",
+          "choix": [
+            "quatre huitièmes",
+            "deux huitièmes",
+            "trois quarts"
+          ],
+          "reponse": 0,
+          "explication": "8 parts, 4 fleuries : la moitié des parts. Quatre huitièmes égale un demi. Deux huitièmes, ce n'est qu'un quart !"
+        },
+        {
+          "t": "01:15",
+          "question": "Un tiers du massif est en roses jaunes. Combien de sixièmes, ça fait ?",
+          "choix": [
+            "1",
+            "3",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "Je coupe chaque tiers en 2 : 6 parts, et 2 parts de roses jaunes. Un tiers égale deux sixièmes. Un sixième, c'est une part plus petite : pas assez !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fractions-egales-short",
+      "pas_avant": "2028-06-27",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_egalite",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-fractions-egales",
+      "fichier": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-short.mp4",
+      "miniature": "ce2/maths/ti-margo/33-ce2-fractions-egales/eleveai-maths-margo-fc-ce2-fractions-egales-short-miniature.png",
+      "titre": "Les deux gourdes : deux fractions égales — CE2 #Shorts",
+      "accroche": "Après le match, je compare ma gourde avec celle de Zoé. Ce sont les mêmes gourdes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un demi égale combien de huitièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_egalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "fractions égales",
+        "un demi",
+        "deux quarts",
+        "rosiériste",
+        "rosiers",
+        "gourdes",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Après le match, je compare ma gourde avec celle de Zoé. Ce sont les mêmes gourdes. Ma gourde est remplie aux deux quarts, celle de Zoé à un demi. Qui a le plus d'eau ?",
+          "choix": [
+            "moi",
+            "pareil",
+            "Zoé"
+          ],
+          "reponse": 1,
+          "explication": "Deux quarts égale un demi : l'eau est à la même hauteur. Nous avons autant d'eau !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-ajouter-fractions",
+      "pas_avant": "2028-06-28",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_add_sous",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-paysage-miniature.png",
+      "titre": "La clôture du poseur de clôtures : ajouter des fractions — Ti Margo — épisode 34 · Maths CE2",
+      "accroche": "Yanis pose des clôtures autour des prés. Celle-ci a 6 sections égales : chaque section est un sixième de la clôture.\n\nDans cette vidéo :\n• avec le même partage, j'ajoute ou j'enlève les nombres du haut, et je garde le bas\n• avec des demis et des quarts, je change d'abord les demis en quarts\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_add_sous&display=simple\n\n🦎 Épisode 34 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La clôture du poseur de clôtures"
+        ],
+        [
+          "00:11",
+          "Le matin : deux sixièmes"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "additionner des fractions",
+        "soustraire des fractions",
+        "poseur de clôtures",
+        "clôture",
+        "vélo",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Lundi, Yanis pose trois huitièmes d'une clôture, et mardi, quatre huitièmes. Quelle part a-t-il posée en tout ?",
+          "choix": [
+            "un huitième",
+            "huit huitièmes",
+            "sept huitièmes"
+          ],
+          "reponse": 2,
+          "explication": "3 + 4, 7 : sept huitièmes. Le bas ne bouge pas. Un huitième, c'est ce qu'il reste à poser. Et huit huitièmes, ce serait la clôture finie !"
+        },
+        {
+          "t": "01:23",
+          "question": "Yanis pose un demi d'une clôture, puis un quart. Quelle part a-t-il posée ?",
+          "choix": [
+            "deux sixièmes",
+            "trois quarts",
+            "deux quarts"
+          ],
+          "reponse": 1,
+          "explication": "Un demi, c'est deux quarts. Deux quarts plus un quart, trois quarts. Deux sixièmes, c'était ajouter les hauts et les bas : c'est faux !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-ajouter-fractions-short",
+      "pas_avant": "2028-06-28",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_add_sous",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-ajouter-fractions",
+      "fichier": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-short.mp4",
+      "miniature": "ce2/maths/ti-margo/34-ce2-ajouter-fractions/eleveai-maths-margo-fc-ce2-ajouter-fractions-short-miniature.png",
+      "titre": "La balade à vélo : ajouter des fractions — CE2 #Shorts",
+      "accroche": "Je fais une balade à vélo. Mon chemin est partagé en 10 parts égales.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font deux cinquièmes plus deux cinquièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_add_sous&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "additionner des fractions",
+        "soustraire des fractions",
+        "poseur de clôtures",
+        "clôture",
+        "vélo",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je fais une balade à vélo. Mon chemin est partagé en 10 parts égales. Je roule quatre dixièmes du chemin, puis trois dixièmes. Quelle part du chemin me reste-t-il ?",
+          "choix": [
+            "trois dixièmes",
+            "sept dixièmes",
+            "un dixième"
+          ],
+          "reponse": 0,
+          "explication": "4 + 3, 7 : j'ai roulé sept dixièmes. 10 − 7, 3 : il me reste trois dixièmes. Sept dixièmes, c'est le chemin déjà fait !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-bande-unite",
+      "pas_avant": "2028-06-29",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_bande_unite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-paysage-miniature.png",
+      "titre": "Les lanières du maroquinier : la bande unité — Ti Margo — épisode 35 · Maths CE2",
+      "accroche": "Gaspard est maroquinier : il fabrique des sacs et des ceintures, et coupe des lanières de cuir. Pour mesurer, il a une bande de carton : la bande unité.\n\nDans cette vidéo :\n• la bande unité vaut un\n• je la plie en parts égales, et je compte les parts couvertes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_bande_unite&display=simple\n\n🦎 Épisode 35 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les lanières du maroquinier"
+        ],
+        [
+          "00:13",
+          "La bande unité"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "bande unité",
+        "fraction d'une longueur",
+        "maroquinier",
+        "lanières de cuir",
+        "chenille",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "La bande unité est pliée en 3 parts égales. Une lanière couvre 2 parts. Combien mesure cette lanière ?",
+          "choix": [
+            "deux tiers d'unité",
+            "un tiers d'unité",
+            "deux quarts d'unité"
+          ],
+          "reponse": 0,
+          "explication": "3 parts égales, la lanière en couvre 2 : deux tiers d'unité. Un tiers, c'est la part de bande qu'elle ne couvre pas !"
+        },
+        {
+          "t": "01:05",
+          "question": "Gaspard veut une lanière d'un demi d'unité. Sa bande est pliée en 6. Combien de parts la lanière doit-elle couvrir ?",
+          "choix": [
+            "2",
+            "3",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "La moitié de 6 parts, c'est 3 parts : trois sixièmes égale un demi. Une seule part, ce serait un sixième !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-bande-unite-short",
+      "pas_avant": "2028-06-29",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_bande_unite",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-bande-unite",
+      "fichier": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-short.mp4",
+      "miniature": "ce2/maths/ti-margo/35-ce2-bande-unite/eleveai-maths-margo-fc-ce2-bande-unite-short-miniature.png",
+      "titre": "La chenille : la bande unité — CE2 #Shorts",
+      "accroche": "Je mesure une chenille avec ma bande unité. Je l'ai pliée en 5 parts égales.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une brindille couvre 5 parts d'une bande pliée en 8. Combien mesure-t-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_bande_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "bande unité",
+        "fraction d'une longueur",
+        "maroquinier",
+        "lanières de cuir",
+        "chenille",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je mesure une chenille avec ma bande unité. Je l'ai pliée en 5 parts égales. La chenille couvre 2 parts. Combien mesure-t-elle ?",
+          "choix": [
+            "trois cinquièmes d'unité",
+            "deux tiers d'unité",
+            "deux cinquièmes d'unité"
+          ],
+          "reponse": 2,
+          "explication": "5 parts égales, 2 couvertes : deux cinquièmes d'unité. Trois cinquièmes, c'est ce qui dépasse la chenille !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fraction-droite",
+      "pas_avant": "2028-06-30",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_droite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-paysage-miniature.png",
+      "titre": "Les piquets de la monteuse de lignes : la droite graduée — Ti Margo — épisode 36 · Maths CE2",
+      "accroche": "Margaux est monteuse de lignes : elle installe les câbles du téléphone le long des routes. Entre la borne 0 et la borne 1 km, elle plante des petits piquets.\n\nDans cette vidéo :\n• le nombre du bas dit en combien de parts on partage de 0 à 1\n• le nombre du haut dit combien de bonds je fais depuis 0\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_droite&display=simple\n\n🦎 Épisode 36 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les piquets de la monteuse de lignes"
+        ],
+        [
+          "00:13",
+          "Partager de 0 à 1"
+        ],
+        [
+          "00:26",
+          "Compter les bonds depuis 0"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droite graduée",
+        "placer une fraction",
+        "monteuse de lignes",
+        "piquets",
+        "escargot",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "La droite de 0 à 1 est partagée en 6 parts égales. Margaux plante un panneau à 5 bonds depuis 0. Quelle fraction écrit-elle dessus ?",
+          "choix": [
+            "quatre sixièmes",
+            "un sixième",
+            "cinq sixièmes"
+          ],
+          "reponse": 2,
+          "explication": "6 parts entre 0 et 1, 5 bonds depuis 0 : cinq sixièmes. Un sixième, c'est le bout qui reste jusqu'au 1 !"
+        },
+        {
+          "t": "01:13",
+          "question": "La droite de 0 à 1 est partagée en 8 parts égales. Où Margaux doit-elle planter le piquet de trois huitièmes ?",
+          "choix": [
+            "3 bonds depuis 0",
+            "4 bonds depuis 0",
+            "5 bonds depuis 0"
+          ],
+          "reponse": 0,
+          "explication": "Je pars de 0 et je fais 3 bonds. Le B, c'est quatre huitièmes : on a compté le trait du 0 comme un bond ! Et le C est à cinq huitièmes."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fraction-droite-short",
+      "pas_avant": "2028-06-30",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_droite",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-fraction-droite",
+      "fichier": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-short.mp4",
+      "miniature": "ce2/maths/ti-margo/36-ce2-fraction-droite/eleveai-maths-margo-fc-ce2-fraction-droite-short-miniature.png",
+      "titre": "L'escargot sur la branche : la droite graduée — CE2 #Shorts",
+      "accroche": "Un escargot avance sur une branche. Je l'ai partagée en 4 parts égales, de 0 à 1.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur une branche partagée en 10, l'escargot fait 7 bonds. Où est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_droite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "droite graduée",
+        "placer une fraction",
+        "monteuse de lignes",
+        "piquets",
+        "escargot",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Un escargot avance sur une branche. Je l'ai partagée en 4 parts égales, de 0 à 1. L'escargot a fait 3 bonds depuis 0. Où est-il ?",
+          "choix": [
+            "un quart",
+            "trois quarts",
+            "deux quarts"
+          ],
+          "reponse": 1,
+          "explication": "3 bonds depuis 0 : trois quarts. Un quart, c'est ce qu'il lui reste à faire !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-comparer-fractions",
+      "pas_avant": "2028-07-01",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_comparer",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-paysage-miniature.png",
+      "titre": "Les cuves du cidrier : comparer deux fractions — Ti Margo — épisode 37 · Maths CE2",
+      "accroche": "Aurélien est cidrier : il cultive des pommiers et fait du jus de pomme. Ses 2 cuves ont la même taille.\n\nDans cette vidéo :\n• même bas : la plus grande fraction a le plus grand nombre en haut\n• même haut : plus le bas est grand, plus les parts sont petites\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer&display=simple\n\n🦎 Épisode 37 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cuves du cidrier"
+        ],
+        [
+          "00:10",
+          "Même bas : je compare le haut"
+        ],
+        [
+          "00:22",
+          "Même haut : plus on partage, plus c'est petit"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des fractions",
+        "même bas",
+        "même haut",
+        "cidrier",
+        "cuves",
+        "course",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Une cuve est remplie aux quatre dixièmes, l'autre aux sept dixièmes. Laquelle contient le plus de jus ?",
+          "choix": [
+            "quatre dixièmes",
+            "sept dixièmes",
+            "pareil"
+          ],
+          "reponse": 1,
+          "explication": "Même partage, en dixièmes : 7 parts, c'est plus que 4."
+        },
+        {
+          "t": "01:15",
+          "question": "Une cuve est remplie à un quart, l'autre à un cinquième. Laquelle contient le plus de jus ?",
+          "choix": [
+            "un quart",
+            "un cinquième",
+            "pareil"
+          ],
+          "reponse": 0,
+          "explication": "En 5, les parts sont plus petites qu'en 4 : un cinquième, c'est moins qu'un quart. 5 est plus grand, mais la part est plus petite !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-comparer-fractions-short",
+      "pas_avant": "2028-07-01",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-comparer-fractions",
+      "fichier": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-short.mp4",
+      "miniature": "ce2/maths/ti-margo/37-ce2-comparer-fractions/eleveai-maths-margo-fc-ce2-comparer-fractions-short-miniature.png",
+      "titre": "La course en famille : comparer deux fractions — CE2 #Shorts",
+      "accroche": "Ma sœur et mon frère font la même course.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : qui est le plus grand, trois quarts ou trois huitièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "comparer des fractions",
+        "même bas",
+        "même haut",
+        "cidrier",
+        "cuves",
+        "course",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Ma sœur et mon frère font la même course. Ma sœur a couru deux cinquièmes de la course, mon frère deux tiers. Qui a couru le plus loin ?",
+          "choix": [
+            "ma sœur",
+            "pareil",
+            "mon frère"
+          ],
+          "reponse": 2,
+          "explication": "2 parts chacun, mais les tiers sont plus grands que les cinquièmes. Mon frère a couru plus loin !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-comparer-a-un",
+      "pas_avant": "2028-07-02",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_comparer_unite",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-paysage-miniature.png",
+      "titre": "Les bidons de la conductrice d'engins : une fraction et 1 — Ti Margo — épisode 38 · Maths CE2",
+      "accroche": "Salomé est conductrice d'engins : elle conduit une pelleteuse sur les chantiers. Ses bidons d'huile sont gradués en parts égales.\n\nDans cette vidéo :\n• le haut égale le bas : c'est un\n• le haut est plus petit : c'est moins que un, et je sais combien de parts il manque\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer_unite&display=simple\n\n🦎 Épisode 38 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bidons de la conductrice d'engins"
+        ],
+        [
+          "00:11",
+          "Quatre quarts égale 1"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer une fraction à 1",
+        "fraction égale à 1",
+        "conductrice d'engins",
+        "bidons",
+        "stade",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Salomé doit prendre un bidon plein. Lequel ?",
+          "choix": [
+            "huit huitièmes",
+            "trois quarts",
+            "sept huitièmes"
+          ],
+          "reponse": 0,
+          "explication": "8 en haut, 8 en bas : toutes les parts sont pleines, c'est un. Sept huitièmes : il manque une part !"
+        },
+        {
+          "t": "01:08",
+          "question": "La pelleteuse demande un bidon entier. Salomé a cinq sixièmes de bidon. Combien de sixièmes lui manque-t-il ?",
+          "choix": [
+            "5",
+            "6",
+            "1"
+          ],
+          "reponse": 2,
+          "explication": "Un bidon entier, c'est six sixièmes. 6 − 5, 1 : il manque un sixième."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-comparer-a-un-short",
+      "pas_avant": "2028-07-02",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_comparer_unite",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-comparer-a-un",
+      "fichier": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-short.mp4",
+      "miniature": "ce2/maths/ti-margo/38-ce2-comparer-a-un/eleveai-maths-margo-fc-ce2-comparer-a-un-short-miniature.png",
+      "titre": "Le tour du stade : une fraction et 1 — CE2 #Shorts",
+      "accroche": "Je cours autour du stade. Un tour, c'est trois tiers.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : neuf dixièmes, c'est plus ou moins que un ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_comparer_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "comparer une fraction à 1",
+        "fraction égale à 1",
+        "conductrice d'engins",
+        "bidons",
+        "stade",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je cours autour du stade. Un tour, c'est trois tiers. J'ai couru deux tiers du tour. Ai-je fait un tour entier ?",
+          "choix": [
+            "oui, 1 tour",
+            "non, moins de 1 tour",
+            "plus de 1 tour"
+          ],
+          "reponse": 1,
+          "explication": "2 est plus petit que 3 : deux tiers, c'est moins qu'un tour. Il me manque un tiers !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fraction-defi",
+      "pas_avant": "2028-07-03",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-paysage-miniature.png",
+      "titre": "Les sacs du grainetier : le défi des fractions — Ti Margo — épisode 39 · Maths CE2",
+      "accroche": "Joachim est grainetier : il vend des graines en sacs. Aujourd'hui, j'ai des défis de fractions pour toi !\n\nDans cette vidéo :\n• un tiers de 12, c'est 12 ÷ 3\n• et dans un défi, je relis la question avant de répondre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_defi&display=simple\n\n🦎 Épisode 39 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sacs du grainetier"
+        ],
+        [
+          "00:10",
+          "Défi : la moitié et un quart"
+        ],
+        [
+          "00:25",
+          "Ce qui reste du sac"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "fraction d'une quantité",
+        "un tiers de 12",
+        "grainetier",
+        "sacs de graines",
+        "tennis",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Joachim vend un tiers d'un sac de 12 kg. Combien de kilos vend-il ?",
+          "choix": [
+            "3 kg",
+            "9 kg",
+            "4 kg"
+          ],
+          "reponse": 2,
+          "explication": "Un tiers : je partage 12 en 3 parts égales. 12 ÷ 3, 4 kg. 3, c'est le nombre du bas : le partage, pas la réponse !"
+        },
+        {
+          "t": "01:22",
+          "question": "2 galettes pareilles : l'une est partagée entre 3 apprentis, l'autre entre 5. Où la part est-elle la plus grosse ?",
+          "choix": [
+            "entre 5",
+            "entre 3",
+            "pareil"
+          ],
+          "reponse": 1,
+          "explication": "Moins on est nombreux, plus la part est grosse : un tiers est plus grand qu'un cinquième."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fraction-defi-short",
+      "pas_avant": "2028-07-03",
+      "notionId": "fraction",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_fraction_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-fraction-defi",
+      "fichier": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/39-ce2-fraction-defi/eleveai-maths-margo-fc-ce2-fraction-defi-short-miniature.png",
+      "titre": "Les balles de tennis : le défi des fractions — CE2 #Shorts",
+      "accroche": "J'ai un panier de 24 balles de tennis.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font un tiers de 15 billes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=fraction&microId=ce2_fraction_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce2",
+      "tags": [
+        "défi",
+        "fraction d'une quantité",
+        "un tiers de 12",
+        "grainetier",
+        "sacs de graines",
+        "tennis",
+        "fractions",
+        "fraction",
+        "partage",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "J'ai un panier de 24 balles de tennis. J'ai perdu un quart de mes balles dans les buissons. Combien de balles me reste-t-il ?",
+          "choix": [
+            "18",
+            "6",
+            "20"
+          ],
+          "reponse": 0,
+          "explication": "Un quart de 24 : 24 ÷ 4, 6 balles perdues. 24 − 6, 18. 6, ce sont les balles perdues : relis la question !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-complements",
+      "pas_avant": "2028-07-04",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_complements",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-paysage-miniature.png",
+      "titre": "Les ardoises de l'ardoisier : compléments à 100 et à 1 000 — Ti Margo — épisode 40 · Maths CE2",
+      "accroche": "Théo est ardoisier : il pose les ardoises des toits. Il lui faut 1 000 ardoises pour ce toit.\n\nDans cette vidéo :\n• pour un complément, je monte d'abord au nombre rond, puis jusqu'à 100 ou 1 000\n• et je vérifie en ajoutant\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_complements&display=simple\n\n🦎 Épisode 40 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ardoises de l'ardoisier"
+        ],
+        [
+          "00:26",
+          "Compléter jusqu'à 1 000"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléments à 100",
+        "compléments à 1 000",
+        "ardoisier",
+        "ardoises",
+        "natation",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Sur un autre toit, Théo a posé 820 ardoises sur 1 000. Combien lui en manque-t-il ?",
+          "choix": [
+            "280",
+            "180",
+            "200"
+          ],
+          "reponse": 1,
+          "explication": "820 + 80, 900 ; plus 100, 1 000. 80 + 100, 180. Avec 280, on arrive à 1 100 : trop !"
+        },
+        {
+          "t": "01:30",
+          "question": "Sur une rangée de 100 ardoises, Théo en a posé 45. Combien en manque-t-il ?",
+          "choix": [
+            "55",
+            "65",
+            "45"
+          ],
+          "reponse": 0,
+          "explication": "45 + 5, 50 ; plus 50, 100. 5 + 50, 55. Avec 65, on dépasse 100 : 110 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-complements-short",
+      "pas_avant": "2028-07-04",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_complements",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-complements",
+      "fichier": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-short.mp4",
+      "miniature": "ce2/maths/ti-margo/40-ce2-complements/eleveai-maths-margo-fc-ce2-complements-short-miniature.png",
+      "titre": "Le 1 000 mètres de natation : compléments à 100 et à 1 000 — CE2 #Shorts",
+      "accroche": "Aujourd'hui, je dois nager 1 000 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien faut-il ajouter à 380 pour faire 1 000 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_complements&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "compléments à 100",
+        "compléments à 1 000",
+        "ardoisier",
+        "ardoises",
+        "natation",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Aujourd'hui, je dois nager 1 000 m. J'ai déjà nagé 750 m. Combien de mètres me reste-t-il ?",
+          "choix": [
+            "350 m",
+            "150 m",
+            "250 m"
+          ],
+          "reponse": 2,
+          "explication": "750 + 50, 800 ; plus 200, 1 000. Il me reste 250 m !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-calcul-decompose",
+      "pas_avant": "2028-07-05",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_decomposer",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-paysage-miniature.png",
+      "titre": "Les bûches de la livreuse de bois : calculer en décomposant — Ti Margo — épisode 41 · Maths CE2",
+      "accroche": "Maud est livreuse de bois : elle range les bûches en tas, puis les livre aux maisons.\n\nDans cette vidéo :\n• je calcule d'abord avec les dizaines, puis avec les unités\n• et je passe par la dizaine ronde quand ça aide\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_decomposer&display=simple\n\n🦎 Épisode 41 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bûches de la livreuse de bois"
+        ],
+        [
+          "00:23",
+          "Enlever en décomposant"
+        ],
+        [
+          "00:36",
+          "Passer par la dizaine ronde"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer en décomposant",
+        "dizaines et unités",
+        "livreuse de bois",
+        "bûches",
+        "corde à sauter",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Maud empile 58 bûches, puis 24. Combien en tout ?",
+          "choix": [
+            "82",
+            "72",
+            "84"
+          ],
+          "reponse": 0,
+          "explication": "58 + 20, 78 ; plus 4, 82. 72, c'était oublier la dizaine de 8 + 4, 12 !"
+        },
+        {
+          "t": "01:25",
+          "question": "Maud a 93 bûches. Un camion en emporte 47. Combien en reste-t-il ?",
+          "choix": [
+            "54",
+            "56",
+            "46"
+          ],
+          "reponse": 2,
+          "explication": "93 − 40, 53 ; moins 7, 46. 54, c'était faire 7 − 3, à l'envers !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-calcul-decompose-short",
+      "pas_avant": "2028-07-05",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_decomposer",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-calcul-decompose",
+      "fichier": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-short.mp4",
+      "miniature": "ce2/maths/ti-margo/41-ce2-calcul-decompose/eleveai-maths-margo-fc-ce2-calcul-decompose-short-miniature.png",
+      "titre": "La corde à sauter : calculer en décomposant — CE2 #Shorts",
+      "accroche": "Je m'entraîne à la corde à sauter. Je compte mes sauts.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 45 + 38 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_decomposer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "calculer en décomposant",
+        "dizaines et unités",
+        "livreuse de bois",
+        "bûches",
+        "corde à sauter",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je m'entraîne à la corde à sauter. Je compte mes sauts. Je fais 36 sauts, puis 27. Combien de sauts en tout ?",
+          "choix": [
+            "53",
+            "63",
+            "57"
+          ],
+          "reponse": 1,
+          "explication": "36 + 20, 56 ; plus 7, 63 sauts !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-plus-9-19",
+      "pas_avant": "2028-07-06",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_ajouter_9_19",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-paysage-miniature.png",
+      "titre": "Les bagues du bijoutier : ajouter 8, 9, 18 ou 19 — Ti Margo — épisode 42 · Maths CE2",
+      "accroche": "Elias est bijoutier : il fabrique des bagues.\n\nDans cette vidéo :\n• ajouter 9, c'est ajouter 10 et enlever un\n• ajouter 19, ajouter 20 et enlever un\n• ajouter 8, ajouter 10 et enlever 2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_ajouter_9_19&display=simple\n\n🦎 Épisode 42 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bagues du bijoutier"
+        ],
+        [
+          "00:18",
+          "+ 19 : + 20, puis − 1"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter 9",
+        "ajouter 19",
+        "calcul mental",
+        "bijoutier",
+        "bagues",
+        "oiseaux migrateurs",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "37 bagues dans la vitrine, et 9 sur l'établi. Combien de bagues en tout ?",
+          "choix": [
+            "47",
+            "45",
+            "46"
+          ],
+          "reponse": 2,
+          "explication": "37 + 10, 47 ; moins 1, 46. 47, c'est oublier d'enlever un !"
+        },
+        {
+          "t": "01:15",
+          "question": "Une boutique commande 128 bagues, puis 19 de plus. Combien de bagues en tout ?",
+          "choix": [
+            "148",
+            "147",
+            "149"
+          ],
+          "reponse": 1,
+          "explication": "128 + 20, 148 ; moins 1, 147. 149 : on a ajouté un, au lieu de l'enlever !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-plus-9-19-short",
+      "pas_avant": "2028-07-06",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_ajouter_9_19",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-plus-9-19",
+      "fichier": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-short.mp4",
+      "miniature": "ce2/maths/ti-margo/42-ce2-plus-9-19/eleveai-maths-margo-fc-ce2-plus-9-19-short-miniature.png",
+      "titre": "Les oiseaux migrateurs : ajouter 8, 9, 18 ou 19 — CE2 #Shorts",
+      "accroche": "Je compte les oiseaux du marais. Il y en a 65.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 56 + 18 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_ajouter_9_19&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "ajouter 9",
+        "ajouter 19",
+        "calcul mental",
+        "bijoutier",
+        "bagues",
+        "oiseaux migrateurs",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je compte les oiseaux du marais. Il y en a 65. 19 oiseaux arrivent. Combien d'oiseaux maintenant ?",
+          "choix": [
+            "84",
+            "85",
+            "74"
+          ],
+          "reponse": 0,
+          "explication": "65 + 20, 85 ; moins 1, 84 oiseaux !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-moins-9-19",
+      "pas_avant": "2028-07-07",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_soustraire_9_19",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-paysage-miniature.png",
+      "titre": "Les poissons de la mareyeuse : enlever 9, 19, 29 ou 39 — Ti Margo — épisode 43 · Maths CE2",
+      "accroche": "Louna est mareyeuse : elle achète le poisson aux pêcheurs, et le prépare pour les marchés.\n\nDans cette vidéo :\n• enlever 9, c'est enlever 10 et rajouter un\n• enlever 29, c'est enlever 30 et rajouter un : j'avais enlevé un de trop\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_soustraire_9_19&display=simple\n\n🦎 Épisode 43 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les poissons de la mareyeuse"
+        ],
+        [
+          "00:21",
+          "− 29 : − 30, puis + 1"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraire 9",
+        "soustraire 29",
+        "calcul mental",
+        "mareyeuse",
+        "poissons",
+        "manchots",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Louna a 64 poissons, elle en vend 19. Combien lui en reste-t-il ?",
+          "choix": [
+            "44",
+            "45",
+            "43"
+          ],
+          "reponse": 1,
+          "explication": "64 − 20, 44 ; plus 1, 45. 44, c'est oublier de rajouter un !"
+        },
+        {
+          "t": "01:20",
+          "question": "91 poissons dans la caisse ; elle en rend 39, trop petits. Combien en garde-t-elle ?",
+          "choix": [
+            "52",
+            "50",
+            "51"
+          ],
+          "reponse": 0,
+          "explication": "91 − 40, 51 ; plus 1, 52. 50 : on a enlevé un, au lieu de le rajouter !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-moins-9-19-short",
+      "pas_avant": "2028-07-07",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_soustraire_9_19",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-moins-9-19",
+      "fichier": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-short.mp4",
+      "miniature": "ce2/maths/ti-margo/43-ce2-moins-9-19/eleveai-maths-margo-fc-ce2-moins-9-19-short-miniature.png",
+      "titre": "Les manchots : enlever 9, 19, 29 ou 39 — CE2 #Shorts",
+      "accroche": "Sur la banquise, je compte 75 manchots.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 63 − 9 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_soustraire_9_19&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "soustraire 9",
+        "soustraire 29",
+        "calcul mental",
+        "mareyeuse",
+        "poissons",
+        "manchots",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Sur la banquise, je compte 75 manchots. 29 manchots plongent. Combien en reste-t-il sur la glace ?",
+          "choix": [
+            "45",
+            "56",
+            "46"
+          ],
+          "reponse": 2,
+          "explication": "75 − 30, 45 ; plus 1, 46 manchots !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fois-dizaines",
+      "pas_avant": "2028-07-08",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_dizaines_entieres",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-paysage-miniature.png",
+      "titre": "Les bidons du laitier : multiplier par des dizaines — Ti Margo — épisode 44 · Maths CE2",
+      "accroche": "Victor est laitier : il ramasse le lait des fermes dans des bidons. Chacun contient 40 litres.\n\nDans cette vidéo :\n• je multiplie les chiffres avec ma table, et je garde les dizaines ou les centaines\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_dizaines_entieres&display=simple\n\n🦎 Épisode 44 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bidons du laitier"
+        ],
+        [
+          "00:10",
+          "6 × 40 : 24 dizaines"
+        ],
+        [
+          "00:21",
+          "3 × 200 : 6 centaines"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par des dizaines",
+        "multiplier par des centaines",
+        "laitier",
+        "bidons de lait",
+        "relais",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Victor remplit 7 bidons de 30 litres. Combien de litres en tout ?",
+          "choix": [
+            "210",
+            "21",
+            "2 100"
+          ],
+          "reponse": 0,
+          "explication": "7 × 3, 21 ; 21 dizaines, 210 litres. 21, c'est oublier les dizaines !"
+        },
+        {
+          "t": "01:17",
+          "question": "Combien de bidons de 50 litres faut-il pour 400 litres ?",
+          "choix": [
+            "9",
+            "80",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "8 × 5, 40 ; donc 8 × 50, 400. 80 bidons, ça ferait 4 000 litres !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fois-dizaines-short",
+      "pas_avant": "2028-07-08",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_dizaines_entieres",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-fois-dizaines",
+      "fichier": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-short.mp4",
+      "miniature": "ce2/maths/ti-margo/44-ce2-fois-dizaines/eleveai-maths-margo-fc-ce2-fois-dizaines-short-miniature.png",
+      "titre": "Le relais : multiplier par des dizaines — CE2 #Shorts",
+      "accroche": "Je cours un relais avec mon équipe. Nous sommes 4, et chacun court 200 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 9 × 40 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_dizaines_entieres&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "multiplier par des dizaines",
+        "multiplier par des centaines",
+        "laitier",
+        "bidons de lait",
+        "relais",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je cours un relais avec mon équipe. Nous sommes 4, et chacun court 200 m. Combien de mètres court toute l'équipe ?",
+          "choix": [
+            "80",
+            "800",
+            "204"
+          ],
+          "reponse": 1,
+          "explication": "4 × 2, 8 : 8 centaines, 800 m. 204, c'était ajouter 4, au lieu de multiplier !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fluence",
+      "pas_avant": "2028-07-09",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_fluence",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-paysage-miniature.png",
+      "titre": "Les colis de la livreuse à vélo : enchaîner des calculs rapides — Ti Margo — épisode 45 · Maths CE2",
+      "accroche": "Anaïs est livreuse à vélo : chaque matin, elle livre des colis dans le village. Pour aller vite, elle connaît ses calculs par cœur.\n\nDans cette vidéo :\n• je connais mes tables et mes compléments par cœur, et pour le reste, je choisis le bon raccourci\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_fluence&display=simple\n\n🦎 Épisode 45 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colis de la livreuse à vélo"
+        ],
+        [
+          "00:12",
+          "Par cœur : tables et compléments"
+        ],
+        [
+          "00:29",
+          "Chaque calcul a son raccourci"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul rapide",
+        "fluence",
+        "livreuse à vélo",
+        "colis",
+        "tournoi de handball",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Anaïs a 6 caisses de 9 colis. Combien de colis ?",
+          "choix": [
+            "56",
+            "54",
+            "63"
+          ],
+          "reponse": 1,
+          "explication": "6 × 10, 60 ; moins 6, 54. 56, c'est 7 × 8 !"
+        },
+        {
+          "t": "01:17",
+          "question": "Anaïs doit livrer 100 colis. Elle en a livré 78. Combien en reste-t-il ?",
+          "choix": [
+            "32",
+            "12",
+            "22"
+          ],
+          "reponse": 2,
+          "explication": "78 + 2, 80 ; plus 20, 100. 22 colis. Avec 32, on dépasse 100 : 110 !"
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-fluence-short",
+      "pas_avant": "2028-07-09",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_fluence",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-fluence",
+      "fichier": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-short.mp4",
+      "miniature": "ce2/maths/ti-margo/45-ce2-fluence/eleveai-maths-margo-fc-ce2-fluence-short-miniature.png",
+      "titre": "Les équipes du tournoi : enchaîner des calculs rapides — CE2 #Shorts",
+      "accroche": "Au tournoi, il y a 8 équipes de 7 joueurs. Vite, combien de joueurs ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 9 × 7 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_fluence&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "calcul rapide",
+        "fluence",
+        "livreuse à vélo",
+        "colis",
+        "tournoi de handball",
+        "calcul mental",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au tournoi, il y a 8 équipes de 7 joueurs. Vite, combien de joueurs ? Combien de joueurs en tout ?",
+          "choix": [
+            "56",
+            "48",
+            "54"
+          ],
+          "reponse": 0,
+          "explication": "5, 6, 7, 8 : 56 = 7 × 8. 56 joueurs !"
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-defi-mental",
+      "pas_avant": "2028-07-10",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-paysage-miniature.png",
+      "titre": "Les kilomètres du dépanneur : le défi de calcul mental — Ti Margo — épisode 46 · Maths CE2",
+      "accroche": "Karim est dépanneur : il remorque les voitures en panne, et note les kilomètres de chaque trajet. Aujourd'hui, défis de calcul mental !\n\nDans cette vidéo :\n• je remplace par un nombre rond, puis je corrige\n• et je regroupe les nombres qui font 100\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_defi&display=simple\n\n🦎 Épisode 46 de Ti Margo d'EleveAI en CE2, série « Les fractions et le calcul mental ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les kilomètres du dépanneur"
+        ],
+        [
+          "00:12",
+          "298 + 145 : passer par 300"
+        ],
+        [
+          "00:30",
+          "25 + 75 : faire 100 d'abord"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "calcul mental",
+        "nombre rond",
+        "dépanneur",
+        "kilomètres",
+        "buts",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Une voiture roule 399 km, puis 247. Combien en tout ?",
+          "choix": [
+            "647",
+            "648",
+            "646"
+          ],
+          "reponse": 2,
+          "explication": "400 + 247, 647 ; moins 1, 646. 647, c'est oublier de corriger !"
+        },
+        {
+          "t": "01:32",
+          "question": "3 trajets : 49, 36 et 51 km. Combien en tout ?",
+          "choix": [
+            "136",
+            "146",
+            "126"
+          ],
+          "reponse": 0,
+          "explication": "49 + 51, 100. Plus 36, 136 km."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fc-ce2-defi-mental-short",
+      "pas_avant": "2028-07-10",
+      "notionId": "calcul_mental",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_calcul_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fc-ce2-defi-mental",
+      "fichier": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-short.mp4",
+      "miniature": "ce2/maths/ti-margo/46-ce2-defi-mental/eleveai-maths-margo-fc-ce2-defi-mental-short-miniature.png",
+      "titre": "Les buts de la saison : le défi de calcul mental — CE2 #Shorts",
+      "accroche": "Voici les buts de mon club sur 3 mois : 25, 48 et 75.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 199 + 56 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #ce2",
+      "tags": [
+        "défi",
+        "calcul mental",
+        "nombre rond",
+        "dépanneur",
+        "kilomètres",
+        "buts",
+        "addition",
+        "soustraction",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici les buts de mon club sur 3 mois : 25, 48 et 75. Combien de buts en tout ?",
+          "choix": [
+            "138",
+            "148",
+            "128"
+          ],
+          "reponse": 1,
+          "explication": "25 + 75, 100. Plus 48, 148 buts !"
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
     }
   ]
 }
