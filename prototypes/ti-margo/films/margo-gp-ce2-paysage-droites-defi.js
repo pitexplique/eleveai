@@ -121,13 +121,13 @@ FILMS['droites-defi']=function(outils){
     tab.maj();
   }
   /* Q1 : la dalle codée → A, un carré ; B rectangle = les angles seulement ; C losange = les côtés seulement */
-  const PQ=rectPtsFA(50,180,340,340);
+  const PQ=rectPtsFA(50,195,340,340);
   function question1(c,T){ const enR=T>=r1;
     dalleGp66PE(c,PQ,{carres:1,traits:1,t:42,lc:enR&&T>=tAnglesR&&T<tCotesR?1:0,lt:enR&&T>=tCotesR&&T<tCarreR+.6?1:0});
-    if(!enR){ celineGp66PE(c,455,712,.34); if(T>=tDalleQ) rondNombreE(c,'?',220,350,52,{z:zoom(T,tDalleQ,.5),coul:ORANGE}); return; }
+    if(!enR){ celineGp66PE(c,455,690,.34); if(T>=tDalleQ) rondNombreE(c,'?',220,365,52,{z:zoom(T,tDalleQ,.5),coul:ORANGE}); return; }
     if(T>=tAnglesR) ecrireGp66P(c,'4 angles droits',200,60,54,RG,600);
     if(T>=tETR) ecrireGp66P(c,'ET 4 côtés égaux',200,122,54,VI,600);
-    if(T>=tCarreR) ecrireGp66P(c,'un carré',220,350,64,'#2b8a3e',300);
+    if(T>=tCarreR) ecrireGp66P(c,'un carré',220,365,64,'#2b8a3e',300);
     if(T>=tRectR) ecrireGp66P(c,'✗ B : les angles seulement',200,600,46,RG,600);
     if(T>=tLosR) ecrireGp66P(c,'✗ C : les côtés seulement',200,662,46,RG,600);
   }
@@ -137,7 +137,7 @@ FILMS['droites-defi']=function(outils){
     bordureGp66PE(c,-95,S2[1],495,S2[1],{lueur:!enR&&T>=tBordQ&&T<tCarreQ?1:0}); bordureGp66PE(c,S2[0],170,S2[0],520,{lueur:!enR&&T>=tBordQ&&T<tCarreQ?1:0});
     const C=[S2[0]+17,S2[1]-17];
     if(T>=tCarreQ||enR) codeFA(c,C,[C[0]+80,C[1]],[C[0],C[1]-80],{t:42,lw:6,u:enR?1:entreE(T,tCarreQ,tCarreQ+.5),lueur:enR?(T>=tCarreR2b&&T<tPerpR?1:0):(T>=tCroisQ?1:0)});
-    if(!enR){ celineGp66PE(c,455,712,.34); return; }
+    if(!enR){ celineGp66PE(c,455,690,.34); return; }
     if(T>=tCoupentR&&T<tCarreR2b) halo_FA(c,...S2,56,1);
     if(T>=tCoupentR) ecrireGp66P(c,'elles se coupent',200,60,54,B,600);
     if(T>=tDroitR2) ecrireGp66P(c,'petit carré : angle droit',200,122,50,RG,600);
