@@ -83,15 +83,15 @@ FILMS['fois-dizaines']=function(outils){
     /* question et réponse : le haut = la piste et les 4 coureurs, le bas = les calculs */
     stadeFc44E(c,200);
     for(let i=0;i<4;i++){ coureurFc44E(c,170+i*240,322,.55,MAILLOTS_FC44[i],T*1.2+i*.25,i===0); etiquetteME(c,'200 m',170+i*240,152,34,{coul:'#1864ab'}); }
-    c.fillStyle='#f8f9fa'; c.beginPath(); c.roundRect(60,340,940,310,26); c.fill();
+    c.fillStyle='#f8f9fa'; c.beginPath(); c.roundRect(60,340,940,350,26); c.fill();
     if(!enR){ bandeauFc44E(c,528,62,600,96); ligneFc44E(c,T,528,64,[['4',q,'#74c0fc'],['×',q,BL],['200',q,JA],['=',tCombienQ,BL],['?',tCombienQ,'#ff8787']],64,560);
       if(T>=tEquipeQ) etiquetteME(c,'toute l’équipe',528,495,64,{z:zoom(T,tEquipeQ,.45),coul:'#c2255c'}); }
     else {
       bandeauFc44E(c,528,62,640,96); ligneFc44E(c,T,528,64,[['4',r,'#74c0fc'],['×',r,BL],['200',r,JA],['=',t800R,BL],['800',t800R,OK]],64,600);
-      ligneFc44E(c,T,528,410,[['4',t4R,'#1864ab'],['×',tFoisR,'#212529'],['2',t2R,'#1864ab'],['=',t8R,'#212529'],['8',t8R,'#d9480f']],80,800);
-      ligneFc44E(c,T,528,510,[['8 centaines',t8R2,'#d9480f'],['=',t800R,'#212529'],['800',t800R,'#2b8a3e']],72,860);
-      if(T>=t204R) ligneFc44E(c,T,528,605,[['200 + 4 = 204',t204R,'#e03131',tAjouterR],['au lieu de ×',tLieuR,'#495057']],54,860);
-      if(T>=tMetresR){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(318,664,420,52,26); c.fill(); ligneFc44E(c,T,528,691,[['800 mètres',tMetresR,OK]],42,380); } }
+      ligneFc44E(c,T,528,400,[['4',t4R,'#1864ab'],['×',tFoisR,'#212529'],['2',t2R,'#1864ab'],['=',t8R,'#212529'],['8',t8R,'#d9480f']],80,800);
+      ligneFc44E(c,T,528,492,[['8 centaines',t8R2,'#d9480f'],['=',t800R,'#212529'],['800',t800R,'#2b8a3e']],72,860);
+      if(T>=t204R) ligneFc44E(c,T,528,580,[['200 + 4 = 204',t204R,'#e03131',tAjouterR],['au lieu de ×',tLieuR,'#495057']],54,860);
+      if(T>=tMetresR){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(318,632,420,48,24); c.fill(); ligneFc44E(c,T,528,656,[['800 mètres',tMetresR,OK]],42,380); } }
     tab.maj();
   }
 
