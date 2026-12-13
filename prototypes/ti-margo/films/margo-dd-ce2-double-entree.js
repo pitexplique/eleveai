@@ -84,8 +84,7 @@ FILMS['double-entree']=function(outils){
       if(enR){ if(T>=tLigneR) lL[2]=Math.min(1,entreE(T,tLigneR,tGarconsR+.2)); if(T>=tColonneR) lC[2]=Math.min(1,entreE(T,tColonneR,tArgentR+.2));
         if(T>=tUneR) lK['2,2']=1; if(T>=tCinqR) barre['1,2']=entreE(T,tCinqR,tCinqR+.4); }
       const R=grand(c,{lK,lL,lC,barre});
-      if(enR&&T>=tLigneR){ const x0=R.cx(0)-40, x1=R.cx(2)+30; flecheDd54E(c,x0+(x1-x0)*douxE(entreE(T,tLigneR,tUneR)),R.cy(2)+56,.6); }
-      if(enR&&T>=tColonneR){ const y0=R.cy(0)+20, y1=R.cy(2)-6; flecheDd54E(c,R.X(2)+40,y0+(y1-y0)*douxE(entreE(T,tColonneR,tUneR)),.6,Math.PI/2,'#4dabf7','#1864ab'); }
+      /* HD 13/12 : flèches retirées (elles touchaient les cases) ; la ligne, la colonne et la case s'éclairent */
       if(!enR&&T>=tGarconsQ) etiquetteME(c,`garçons, argent${NBSP}?`,528,640,58,{z:zoom(T,tGarconsQ,.45),coul:ROSE,lueur:1});
       if(enR&&T>=tUneR&&T<tCinqR) etiquetteME(c,'garçons, argent → 1',528,640,56,{z:zoom(T,tUneR,.45),coul:BLEU});
       if(enR&&T>=tCinqR) etiquetteME(c,`✗ 5${NBSP}: l'argent des filles`,528,640,52,{z:zoom(T,tCinqR,.45),coul:'#c92a2a'});
