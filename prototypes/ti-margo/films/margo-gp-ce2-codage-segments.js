@@ -67,7 +67,7 @@ FILMS['codage-segments']=function(outils){
       if(T>=tAiles0-.3){ seg(c,S1,entreE(T,tAiles0-.3,tAiles0+.3)); seg(c,S2,entreE(T,tAiles0,tAiles0+.6)); }
       if(T>=tTrait0){ traitsGp64E(c,...S1,1,{lueur:T<tQuatre0?1:0}); traitsGp64E(c,...S2,1,{lueur:T<tQuatre0?1:0}); }
       if(T>=tQuatre0) coteFA(c,...S1[0],...S1[1],`4${NBSP}cm`,{dec:-70,taille:54,coul:'#1864ab'});
-      if(T>=tLib0&&T<tAiles0) etiquetteME(c,'libellule',528,690,54,{z:zoom(T,tLib0,.45),coul:'#1864ab'});
+      if(T>=tLib0&&T<tAiles0) etiquetteME(c,'libellule',775,375,50,{z:zoom(T,tLib0,.45),coul:'#1864ab'});
       tab.maj(); return; }
     seg(c,S1); seg(c,S2);
     const cl=enR&&T>=tTraitR&&T<tHuitR?.6+.4*Math.sin(T*9):0;
