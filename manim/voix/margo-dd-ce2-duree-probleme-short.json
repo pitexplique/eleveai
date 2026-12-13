@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je fais une course d'orientation dans la forêt. Je pars à quatorze heures dix.",
+  "01-question": "Question ! Je mets vingt minutes jusqu'à la première balise, puis trente-cinq minutes jusqu'à l'arrivée. À quelle heure j'arrive ? A : quatorze heures soixante-cinq. B : quatorze heures quarante-cinq. C : quinze heures cinq. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Quatorze heures dix plus vingt minutes : quatorze heures trente. Plus trente-cinq minutes : quinze heures cinq. Quatorze heures soixante-cinq, ça n'existe pas !",
+  "02-commentaire": "À toi : un match de tennis commence à seize heures quarante-cinq et dure une heure trente. À quelle heure finit-il ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

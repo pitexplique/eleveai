@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est campaniste : il répare les cloches et les grandes horloges des clochers. Aujourd'hui, il remet les aiguilles à l'heure.",
+  "01-grande": "Pour afficher quatre heures vingt-cinq, on place d'abord la grande aiguille. Vingt-cinq minutes, c'est cinq fois cinq : la grande aiguille va sur le cinq.",
+  "02-petite": "Puis la petite aiguille : il est quatre heures passées. Elle va un peu après le quatre, pas encore sur le cinq.",
+  "03-avance": "La petite aiguille avance avec les minutes. À quatre heures, elle est sur le quatre. À quatre heures trente, au milieu. À quatre heures quarante-cinq, presque sur le cinq.",
+  "04-question": "Question ! Bastien doit afficher deux heures quarante. Quelle horloge est juste ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quarante minutes, c'est huit fois cinq : la grande va sur le huit. Et la petite est entre le deux et le trois, déjà près du trois. Sur la A, la grande sur le quatre, c'est vingt minutes !",
+  "05-question": "Question ! Pour neuf heures quinze, où Bastien met-il la grande aiguille ? A : sur le trois. B : sur le neuf. C : sur le cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quinze minutes, c'est trois fois cinq : la grande aiguille va sur le trois. Le neuf, c'est pour la petite aiguille. Et sur le cinq, ce serait vingt-cinq minutes !",
+  "06-appris": "On place d'abord la grande aiguille : cinq minutes par chiffre. Puis la petite, un peu après l'heure : elle avance avec les minutes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

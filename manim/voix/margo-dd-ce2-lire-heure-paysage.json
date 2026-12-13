@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maëlle est chevrière : elle élève des chèvres et les trait deux fois par jour, toujours à la même heure. Elle regarde souvent son horloge.",
+  "01-aiguilles": "Sur l'horloge, il y a deux aiguilles. La petite aiguille montre les heures. La grande aiguille montre les minutes.",
+  "02-minutes": "Pour la grande aiguille, chaque chiffre vaut cinq minutes. Sur le trois, quinze minutes. Sur le six, trente. Sur le neuf, quarante-cinq.",
+  "03-heures": "Pour la petite aiguille, on lit le dernier chiffre qu'elle a dépassé : sept. La grande est sur le quatre : quatre fois cinq, vingt. Il est sept heures vingt.",
+  "04-question": "Question ! Maëlle va commencer la traite. Quelle heure est-il ? A : six heures quarante-cinq. B : cinq heures quarante-cinq. C : neuf heures trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La petite aiguille n'a pas encore atteint le six : il est cinq heures passées. La grande est sur le neuf : quarante-cinq minutes. Cinq heures quarante-cinq. Et neuf heures trente, c'est en échangeant les aiguilles !",
+  "05-question": "Question ! La traite est finie. Maëlle note l'heure. Quelle heure est-il ? A : huit heures vingt. B : huit heures six. C : huit heures vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Sur le quatre, vingt minutes. Puis on compte les petits traits : vingt et un, vingt-deux. Huit heures vingt-deux. Huit heures vingt oublie les petits traits ! Et huit heures six, c'est prendre le quatre pour quatre minutes, au lieu de vingt !",
+  "06-appris": "La petite aiguille montre les heures : le dernier chiffre dépassé. La grande montre les minutes : cinq minutes par chiffre, puis les petits traits.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

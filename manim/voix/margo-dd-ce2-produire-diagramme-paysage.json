@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lou est sellière : elle coud à la main les selles des chevaux. Elle veut faire un diagramme des selles qu'elle a finies.",
+  "01-tableau": "D'abord, son tableau : quatre selles en janvier, six en février, trois en mars.",
+  "02-axes": "On trace deux axes. En bas, le nom des mois. Sur le côté, les nombres. Ici, un carreau vaut une selle.",
+  "03-barre": "La barre de janvier monte jusqu'à quatre. Et on n'oublie pas le titre : il dit ce que l'on compte.",
+  "04-question": "Question ! Lou change d'échelle : un carreau vaut deux selles. Combien de carreaux pour la barre de février ? A : six carreaux. B : deux carreaux. C : trois carreaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux, quatre, six : trois carreaux de deux selles. Six carreaux, c'est oublier que chaque carreau vaut deux !",
+  "05-question": "Question ! Ce diagramme n'a rien sous ses barres. Que faut-il ajouter pour le lire ? A : la couleur. B : le nom des mois. C : une barre de plus. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Sans étiquette, on ne sait pas de quoi parle chaque barre. Avec le nom des mois, et le titre, on peut lire le diagramme.",
+  "06-appris": "Un bon diagramme a un titre, une étiquette sous chaque barre, et une échelle qui dit ce que vaut un carreau.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

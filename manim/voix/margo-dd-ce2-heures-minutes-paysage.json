@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est confiseur : il fabrique des bonbons et du nougat. Pour le nougat, il surveille le temps de près.",
+  "01-heure": "Quand la grande aiguille fait un tour complet, il passe une heure. Une heure, c'est soixante minutes.",
+  "02-minute": "Et une minute, c'est soixante secondes. Une demi-heure, c'est trente minutes. Un quart d'heure, quinze minutes.",
+  "03-calcul": "Deux heures, c'est soixante plus soixante : cent vingt minutes. Une heure quinze, c'est soixante plus quinze : soixante-quinze minutes.",
+  "04-question": "Question ! Le nougat cuit une heure trente. Combien de minutes ? A : quatre-vingt-dix minutes. B : cent trente minutes. C : trente et une minutes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Une heure, soixante minutes, plus trente : quatre-vingt-dix minutes. Cent trente, c'est comme si une heure faisait cent minutes : non, elle en fait soixante !",
+  "05-question": "Question ! Le nougat repose deux heures vingt. Combien de minutes ? A : quatre-vingts minutes. B : cent quarante minutes. C : cent vingt minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux heures, cent vingt minutes. Plus vingt : cent quarante minutes. Cent vingt oublie les vingt minutes, et quatre-vingts oublie une heure !",
+  "06-appris": "Une heure, c'est soixante minutes. Une minute, soixante secondes. Pour mettre en minutes, on compte soixante par heure, puis on ajoute les minutes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

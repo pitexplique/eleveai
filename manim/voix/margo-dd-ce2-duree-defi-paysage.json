@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Antoine est luthier : il fabrique des guitares et des violons à la main. Chaque étape a sa durée.",
+  "01-minutes": "Pour comparer des durées, on les met toutes en minutes. Une heure dix, c'est soixante plus dix : soixante-dix minutes.",
+  "02-comparer": "Soixante-dix minutes, c'est moins que soixante-quinze minutes.",
+  "03-defi": "Pour un défi, on relit bien la question, et on met tout dans la même unité.",
+  "04-question": "Question ! Quel travail dure le plus longtemps ? A : le ponçage, une heure vingt. B : le collage, soixante-cinq minutes. C : les cordes, une heure quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Une heure vingt, quatre-vingts minutes. Une heure quinze, soixante-quinze minutes. Et soixante-cinq minutes, c'est le plus court, même si soixante-cinq paraît un grand nombre !",
+  "05-question": "Question ! Antoine passe quatre couches de vernis, l'une après l'autre. Chacune sèche quarante-cinq minutes. Il commence à neuf heures. Quand la dernière est-elle sèche ? A : douze heures quarante-cinq. B : onze heures quinze. C : douze heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre fois quarante-cinq, cent quatre-vingts minutes : trois heures. Neuf heures plus trois heures : midi, douze heures. Onze heures quinze, c'est trois couches seulement !",
+  "06-appris": "Pour comparer des durées, on les met toutes en minutes. Et dans un défi, on relit la question jusqu'au bout.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

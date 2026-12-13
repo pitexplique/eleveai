@@ -1,0 +1,22 @@
+{
+  "voix": "margo-dd-ce2-{ep}-short",
+  "sons": "public/sons/margo-dd-ce2-{ep}-short",
+  "sortie": "manim/sorties/margo-dd/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-dd-ce2-{ep}-short",
+  "episodes": {
+    "lire-heure": "47",
+    "placer-aiguilles": "48",
+    "heures-minutes": "49",
+    "duree-ecoulee": "50",
+    "duree-probleme": "51",
+    "duree-defi": "52",
+    "lire-tableau": "53",
+    "double-entree": "54",
+    "completer-tableau": "55",
+    "lire-diagramme": "56",
+    "produire-diagramme": "57",
+    "interpreter": "58",
+    "donnees-probleme": "59",
+    "donnees-defi": "60"
+  }
+}

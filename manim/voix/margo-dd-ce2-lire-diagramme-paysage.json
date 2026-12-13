@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paul est héliciculteur : il élève des escargots. Il dessine un diagramme de ses ramassages.",
+  "01-diagramme": "Voici son diagramme. Une barre par jour. Plus la barre est haute, plus il a ramassé d'escargots.",
+  "02-echelle": "Attention à l'échelle : un carreau vaut dix escargots. La barre de mardi a cinq carreaux : dix, vingt, trente, quarante, cinquante.",
+  "03-lire": "Cinq carreaux de dix : cinquante escargots mardi.",
+  "04-question": "Question ! Combien d'escargots Paul a-t-il ramassés jeudi ? A : quatre. B : quarante. C : vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre carreaux de dix : quarante escargots. Quatre, ce sont les carreaux sans l'échelle. Et vingt, c'est la barre d'à côté, mercredi !",
+  "05-question": "Question ! Combien d'escargots de plus mardi que mercredi ? A : trente. B : soixante-dix. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinquante moins vingt, trente. Trois carreaux d'écart, et chaque carreau vaut dix. Soixante-dix, c'est une addition : on demandait combien de plus !",
+  "06-appris": "Je lis le titre et l'échelle. Je compte les carreaux de la barre, et je les multiplie par ce que vaut un carreau.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Aujourd'hui, je suis l'arbitre du match. Je dois siffler le début à l'heure pile.",
+  "01-question": "Question ! Je regarde l'horloge du stade. Quelle heure est-il ? A : trois heures trente. B : six heures quinze. C : quatre heures trente. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! La petite aiguille n'a pas atteint le quatre : trois heures. La grande est sur le six : trente minutes. Trois heures trente : je siffle !",
+  "02-commentaire": "À toi : la grande aiguille est sur le onze, la petite presque sur le dix. Quelle heure est-il ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

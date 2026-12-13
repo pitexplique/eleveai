@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léonie est fileuse : avec son rouet, elle transforme la laine des moutons en fil. Elle compte ses pelotes dans un tableau.",
+  "01-deux": "Ce tableau a deux entrées : les couleurs sur le côté, les jours en haut.",
+  "02-croiser": "Pour les pelotes grises de mardi, un doigt suit la ligne grise, l'autre descend la colonne mardi. Ils se croisent sur la case : six pelotes.",
+  "03-tenir": "On tient la ligne ET la colonne jusqu'au bout. On ne lâche aucun doigt !",
+  "04-question": "Question ! Combien de pelotes brunes Léonie a-t-elle filées mardi ? A : six. B : deux. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Ligne brune, colonne mardi : deux pelotes. Six, c'est la ligne grise : la ligne a été lâchée. Neuf, c'est lundi : la colonne a été lâchée !",
+  "05-question": "Question ! Quel jour Léonie a-t-elle filé huit pelotes grises ? A : lundi. B : mardi. C : mercredi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je suis la ligne grise : trois, six, huit. Puis je remonte la colonne du huit : mercredi !",
+  "06-appris": "Dans un tableau à double entrée, un doigt suit la ligne, l'autre la colonne. La réponse est dans la case où ils se croisent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

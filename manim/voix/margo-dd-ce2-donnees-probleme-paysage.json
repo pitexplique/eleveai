@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis est terrassier : il creuse et déplace la terre avant de construire. Il note dans un tableau les camions de terre qui partent.",
+  "01-tableau": "Lundi, huit camions. Mardi, six. Mercredi, dix. Et chaque camion emporte cinq tonnes de terre.",
+  "02-utile": "Pour un problème, je cherche d'abord les nombres utiles. Combien de tonnes lundi ? Il me faut huit et cinq.",
+  "03-operation": "Huit camions de cinq tonnes : huit fois cinq, quarante tonnes.",
+  "04-question": "Question ! Combien de camions sont partis en tout sur les trois jours ? A : dix. B : vingt-quatre. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit plus six, quatorze. Plus dix, vingt-quatre camions. Dix, c'est seulement mercredi, et quatre, c'est une soustraction !",
+  "05-question": "Question ! Combien de tonnes de terre sont parties mardi ? A : onze. B : cinquante. C : trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Six camions de cinq tonnes : six fois cinq, trente tonnes. Onze, c'est six plus cinq. Et cinquante, c'est mercredi : dix fois cinq !",
+  "06-appris": "Je lis la question, je cherche les nombres utiles dans le tableau, puis je choisis la bonne opération.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

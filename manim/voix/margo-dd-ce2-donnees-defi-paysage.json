@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jade est ramendeuse : elle répare à la main les filets des pêcheurs. Elle note les trous réparés le matin et l'après-midi.",
+  "01-tableau": "Voici son tableau : le matin et l'après-midi sur le côté, les jours en haut.",
+  "02-jour": "Pour une journée entière, j'additionne le matin et l'après-midi. Lundi : sept plus quatre, onze trous.",
+  "03-defi": "Attention : la plus grande case ne dit pas toujours le jour où elle a le plus travaillé. Il faut additionner !",
+  "04-question": "Question ! Quel jour Jade a-t-elle réparé le plus de trous ? A : lundi. B : mercredi. C : mardi. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Lundi, onze. Mardi, cinq plus huit, treize. Mercredi, neuf plus trois, douze. Mardi gagne ! Mercredi a la plus grande case, neuf, mais pas le plus grand total !",
+  "05-question": "Question ! Sur les trois jours, combien de trous de plus le matin que l'après-midi ? A : six. B : trente-six. C : vingt et un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le matin : sept plus cinq plus neuf, vingt et un. L'après-midi : quatre plus huit plus trois, quinze. Vingt et un moins quinze : six. Vingt et un, c'est le matin seul !",
+  "06-appris": "Dans un défi, je relis la question. J'additionne ce qui va ensemble, puis je compare les totaux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

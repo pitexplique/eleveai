@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clara est champignonniste : elle fait pousser des champignons dans une cave. Chaque jour, elle note sa cueillette dans un tableau.",
+  "01-tableau": "Voici son tableau. Le titre dit ce qu'il compte : les kilos de champignons. Une colonne pour les jours, une colonne pour les kilos.",
+  "02-doigt": "Pour lire, je pose le doigt sur le jour, et je glisse sur la même ligne : mardi, neuf kilos.",
+  "03-plus": "Le plus grand nombre, c'est quinze : mercredi, c'est le jour où elle a le plus cueilli.",
+  "04-question": "Question ! Combien de kilos Clara a-t-elle cueillis jeudi ? A : quinze. B : neuf. C : onze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le doigt sur jeudi, je glisse sur la ligne : onze kilos. Quinze, c'est la ligne d'au-dessus, mercredi. Et neuf, c'est mardi : le doigt a glissé sur la mauvaise ligne !",
+  "05-question": "Question ! Quel jour Clara a-t-elle cueilli le moins de champignons ? A : mardi. B : mercredi. C : lundi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Douze, neuf, quinze, onze : le plus petit, c'est neuf, sur la ligne de mardi. Mercredi, c'est le plus grand !",
+  "06-appris": "Je lis d'abord le titre. Puis je pose le doigt sur la ligne, et je glisse jusqu'à la bonne case.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadia est conserveuse : elle met les fruits en bocaux pour les garder tout l'hiver. Son diagramme raconte sa semaine.",
+  "01-diagramme": "Voici ses bocaux de la semaine. Une barre par fruit, et un carreau vaut un bocal.",
+  "02-plus": "La barre la plus haute, ce sont les prunes : quinze bocaux. C'est le fruit qu'elle a le plus mis en bocaux.",
+  "03-ecart": "Pour savoir combien de plus, on compare deux barres : c'est une soustraction. Douze moins huit : quatre bocaux d'abricots de plus.",
+  "04-question": "Question ! Combien de bocaux Nadia a-t-elle remplis en tout ? A : quarante. B : quinze. C : trente-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Douze plus huit, vingt. Plus quinze, trente-cinq. Plus cinq, quarante. Trente-cinq oublie les cerises, et quinze, c'est seulement la plus haute barre !",
+  "05-question": "Question ! Combien de bocaux de prunes de plus que de pêches ? A : vingt-trois. B : sept. C : quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quinze moins huit : sept bocaux de plus. Vingt-trois, c'est quinze plus huit : on a additionné au lieu de comparer !",
+  "06-appris": "La plus haute barre, c'est le plus. Combien de plus, c'est une soustraction. En tout, c'est une addition de toutes les barres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
