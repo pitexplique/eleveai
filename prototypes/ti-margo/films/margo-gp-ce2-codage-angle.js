@@ -39,7 +39,7 @@ FILMS['codage-angle']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tToiC=mc('toi'), tRectC=mc('rectangle'), tCarresC=mc('carrés'), tReponds=mc('Réponds');
   const finTitre=tVoici0-.3;
   const ORANGE='#e67700', ROSE='#c2255c', VERT='#2b8a3e', ROUGE='#c92a2a', BLEU='#1864ab';
-  const R=[150,140,756,440], S=[[R[0],R[1]],[R[0]+R[2],R[1]],[R[0]+R[2],R[1]+R[3]],[R[0],R[1]+R[3]]];
+  const R=[150,140,756,400], S=[[R[0],R[1]],[R[0]+R[2],R[1]],[R[0]+R[2],R[1]+R[3]],[R[0],R[1]+R[3]]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un rectangle vide */
@@ -56,8 +56,8 @@ FILMS['codage-angle']=function(outils){
     const enR=T>=r;
     planGp63E(c,R,{lueurCodes:enR&&T>=tDeuxR&&T<tQuatreR?{0:1,2:1}:{},lueurCoins:enR&&T>=tCoinsR?1:0});
     if(enR){ [[0,tDeuxR,'1'],[2,tCarresR,'2']].forEach(([i,t,s])=>{ if(T>=t) rondNombreE(c,s,S[i][0]+(i?-110:110),S[i][1]+(i?-110:110),44,{z:zoom(T,t,.5),coul:'#ffd43b'}); });
-      if(T>=tCodesR&&T<tQuatreR) etiquetteME(c,'2 angles droits codés',528,680,50,{z:zoom(T,tCodesR,.45),coul:VERT,lueur:1});
-      if(T>=tQuatreR) etiquetteME(c,`✗ 4${NBSP}: tous les coins`,528,680,50,{z:zoom(T,tQuatreR,.45),coul:ROUGE}); }
+      if(T>=tCodesR&&T<tQuatreR) etiquetteME(c,'2 angles droits codés',528,652,50,{z:zoom(T,tCodesR,.45),coul:VERT,lueur:1});
+      if(T>=tQuatreR) etiquetteME(c,`✗ 4${NBSP}: tous les coins`,528,652,50,{z:zoom(T,tQuatreR,.45),coul:ROUGE}); }
     else if(T>=tCodesQ) rondNombreE(c,'?',528,60,44,{z:zoom(T,tCodesQ,.5),coul:ORANGE});
     tab.maj();
   }
