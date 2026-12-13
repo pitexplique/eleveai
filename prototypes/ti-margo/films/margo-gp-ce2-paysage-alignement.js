@@ -102,7 +102,7 @@ FILMS['alignement']=function(outils){
         P3.forEach(([x,y],i)=>pointRD(c2,x,y,{r:15,lueur:(i!==1&&T>=tPose3&&T<tTroisieme3)||(i===1&&T>=tTroisieme3)?1:0})); };
       scene(c);
       if(T>=tOeil3) etiquetteME(c,"l'œil se trompe",528,110,62,{z:zoom(T,tOeil3,.45),coul:ORANGE});
-      if(T>=tEspace3) loupeGp61PE(c,760,590,118,P3[1][0]-8,P3[1][1]-10,3.4,c2=>{ scene(c2); jourGp61PE(c2,P3[1][0]-22,P3[1][1]-2,P3[1][1]-21+1,2.6); },{z:zoom(T,tEspace3,.5)});
+      if(T>=tEspace3) loupeGp61PE(c,760,535,105,P3[1][0]-8,P3[1][1]-10,3.4,c2=>{ scene(c2); jourGp61PE(c2,P3[1][0]-22,P3[1][1]-2,P3[1][1]-21+1,2.6); },{z:zoom(T,tEspace3,.5)});
       if(T>=tPas3) etiquetteME(c,'pas alignés',250,600,62,{z:zoom(T,tPas3,.45),coul:ROUGE,lueur:1});
       tab.maj(); return; }
     if(T>=se){ /* 02 : segment et droite */
@@ -145,7 +145,7 @@ FILMS['alignement']=function(outils){
     if(!enR){ gaspardGp61PE(c,470,710,.5,-.5); if(T>=tArreteQ){ halo_RD(c,X1+24,Y,30,1); halo_RD(c,X2-24,Y,30,1); } return; }
     if(T>=tExtR){ halo_RD(c,X1+24,Y,36,1); halo_RD(c,X2-24,Y,36,1); segmentRD(c,X1+24,Y,X2-24,Y,{lw:8,coul:BLEU}); ecrireGp61P(c,'2 extrémités :',200,64,56,J,600); }
     if(T>=tSegR) ecrireGp61P(c,'un segment',200,132,62,OK,600);
-    if(T>=tDroiteR){ ecrireGp61P(c,'✗ une droite',200,630,50,RG,600); if(T>=tJamaisR) ecrireGp61P(c,"ne s'arrête jamais",200,688,48,RG,600); }
+    if(T>=tDroiteR){ ecrireGp61P(c,'✗ une droite',200,598,50,RG,600); if(T>=tJamaisR) ecrireGp61P(c,"ne s'arrête jamais",200,654,48,RG,600); }
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
