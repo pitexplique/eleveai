@@ -15,7 +15,7 @@ Règles suivies :
   Aucun métier déjà pris dans un script Ti Margo : contrôlé le 13/12 par grep -i sur le TEXTE ENTIER des 18 `manim/SCRIPTS-ti-margo-*.md`
   (racines clôturi, escaliéteu, coffreu, zingu, ferrailleu, dalleu, émaill, échafaudeu, marqueteu, matelassi, enseignist, chapeli,
   orfèvre : masculin ET féminin), 0 occurrence pour chacun. Aucun lieu nommé.
-  Les shorts partent du sport (corner, basket, tennis, slalom, rond central, skate, baseball, boxe, beach-volley, tapis de gym) ou de la
+  Les shorts partent du sport (corner, basket, tennis, plots d'entraînement de foot, rond central, skate, baseball, boxe, beach-volley, tapis de gym) ou de la
   nature (canetons, libellule, ronds dans la mare). Aucune touche réunionnaise (règle des ≈ 4 %).
 - Périmètre du CE2 (BO n° 41 du 31/10/2024, repris du coach) : points alignés (vérifiés à la règle), segment (deux extrémités) et droite
   (sans fin) ; angle droit reconnu et tracé à l'équerre, même penché ; codage de l'angle droit (petit carré) et des segments de même
@@ -40,7 +40,7 @@ Règles suivies :
   en fin de paysage ; le compteur reste visible ; les cartes de question coupées à la main, sans mot seul, « Mets pause, et choisis ! » entier ;
   les choix longs (phrases) sur deux lignes au plus, en grand.
 
-État : écrit le 13/12/2026 ; à soumettre à Frédéric.
+État : écrit le 13/12/2026 ; validé par Frédéric le 13/12 avec 10 retouches.
 
 Séries prévues : `margo-gp-ce2` (shorts) et `margo-gp-ce2-paysage` (libres le 13/12 : 0 occurrence dans le manifeste, videos-r2, `dates-youtube-reservees.md` et `prototypes/ti-margo/films/`).
 YouTube : une paire par jour, du 25/07/2028 au 06/08/2028 (réservé le 13/12 dans `dates-youtube-reservees.md` ; la dernière plage réservée finissait au 24/07/2028).
@@ -53,7 +53,7 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 63 | `ce2_angle_droit_codage` | codage-angle | Le plan de la coffreuse | Le plan du terrain de basket | A, C · B | 27/07/2028 |
 | 64 | `ce2_segments_codage` | codage-segments | Les gouttières de la zingueuse | Les ailes de la libellule | C, A · B | 28/07/2028 |
 | 65 | `ce2_droite_perpendiculaire` | perpendiculaires | Les grilles du ferrailleur | Les lignes du court de tennis | B, C · A | 29/07/2028 |
-| 66 | `ce2_droite_defi` | droites-defi | Les dalles de la dalleuse | Les piquets du slalom | A, B · C | 30/07/2028 |
+| 66 | `ce2_droite_defi` | droites-defi | Les dalles de la dalleuse | Les plots de l'entraînement | A, B · C | 30/07/2028 |
 | 67 | `ce2_figure_reconnaitre` | figures | Les plaques de l'émailleuse | Le rond central | C, B · A | 31/07/2028 |
 | 68 | `ce2_figure_triangle_rectangle` | triangle-rectangle | Les barres de l'échafaudeur | La rampe de skate | A, C · B | 01/08/2028 |
 | 69 | `ce2_figure_losange` | losange | Les losanges du marqueteur | Les bases du baseball | C, A · B | 02/08/2028 |
@@ -127,8 +127,8 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 01-carre | Le plan en grand ; un coin porte un petit carré de couleur : « petit carré = angle droit ». | Sur le plan, ce petit carré dans un coin, c'est un codage. Il veut dire : cet angle est droit. |
 | 02-message | « le codage : une information » ; « pas besoin de vérifier ». | Le codage n'est pas une question : c'est une information. Pas besoin de vérifier : l'angle est droit. |
 | 03-compter | Un moule en rectangle, un petit carré dans chaque coin, qui s'allument : « 1, 2, 3, 4 » ; « 4 angles droits codés ». | Ce moule a un petit carré dans chaque coin : un, deux, trois, quatre. Quatre angles droits codés. |
-| 04-question | Le plan d'un moule à cinq coins ; trois coins portent un petit carré ; un quatrième coin a l'air droit, sans codage. Choix A « 3 », B « 5 », C « 4 ». | Question ! Sur ce plan, combien d'angles droits sont codés ? A : trois. B : cinq. C : quatre. Mets pause, et choisis ! |
-| 04b-reponse | Les petits carrés s'allument : « 1, 2, 3 » ; le coin sans codage : « pas de petit carré : on ne compte pas » ; sous B : « tous les coins » ; le choix A s'éclaire. | Réponse A ! Je compte les petits carrés : un, deux, trois. Le coin qui a l'air droit n'a pas de codage : on ne le compte pas ! Et cinq, ce sont tous les coins du moule. |
+| 04-question | Le plan du moule d'un mur de pignon, en forme de maison, à cinq coins ; les 2 coins du bas portent un petit carré ; la pointe du toit a l'air droite, sans codage. Choix A « 2 », B « 5 », C « 3 ». | Question ! Sur ce plan, combien d'angles droits sont codés ? A : deux. B : cinq. C : trois. Mets pause, et choisis ! |
+| 04b-reponse | Les petits carrés s'allument : « 1, 2 » ; la pointe du toit : « la pointe du toit : pas de petit carré, on ne compte pas » ; sous B : « tous les coins » ; le choix A s'éclaire. | Réponse A ! Je compte les petits carrés : un, deux. La pointe du toit a l'air droite, mais elle n'a pas de codage : on ne la compte pas ! Et cinq, ce sont tous les coins du moule. |
 | 05-question | Un coin du plan avec son petit carré ; Romane tient une équerre. Choix A « oui, toujours », B « seulement si c'est penché », C « non, le codage le dit déjà ». | Question ! Ce coin porte un petit carré. Romane doit-elle le vérifier à l'équerre ? A : oui, toujours. B : seulement si c'est penché. C : non, le codage le dit déjà. Mets pause, et choisis ! |
 | 05b-reponse | Le petit carré clignote : « une information sûre » ; sous B : « penché ou pas » ; le choix C s'éclaire. | Réponse C ! Le petit carré dit que l'angle est droit : c'est une information sûre. Et B, c'est un piège : penché ou pas, le codage suffit ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « petit carré = angle droit » ; « une information » ; « je compte seulement les codages ». | Un petit carré dans un coin dit que l'angle est droit. C'est une information. Et on ne compte que les angles codés. |
@@ -182,19 +182,19 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 02-deux | « elles se coupent » ; « l'angle est droit » ; puis deux barres qui se croisent de travers, l'équerre laisse un jour : « de travers : pas perpendiculaires ». | Il faut les deux : elles se coupent, et l'angle est droit. Deux barres qui se croisent de travers ne sont pas perpendiculaires. |
 | 03-rectangle | Un cadre en rectangle ABCD ; les côtés AB et BC s'éclairent, et le sommet B : « AB et BC : perpendiculaires ». | Dans ce rectangle A B C D, les côtés A B et B C se rejoignent au sommet B, en formant un angle droit : ils sont perpendiculaires. |
 | 04-question | Le cadre ABCD ; le côté AB clignote. Choix A « le côté CD », B « le côté BC », C « aucun ». | Question ! Quel côté est perpendiculaire au côté A B ? A : le côté C D. B : le côté B C. C : aucun. Mets pause, et choisis ! |
-| 04b-reponse | BC rejoint AB au sommet B, l'équerre colle : « angle droit » ; CD, en face, ne touche pas AB : « en face : ils ne se touchent pas » ; le choix B s'éclaire. | Réponse B ! B C rejoint A B au sommet B, avec un angle droit. Et C D, c'est le côté d'en face : il ne touche jamais A B, il ne peut pas lui être perpendiculaire ! |
+| 04b-reponse | BC rejoint AB au sommet B, l'équerre colle : « angle droit » ; CD, en face, ne touche pas AB : « en face : ils ne se touchent pas » ; puis AD s'éclaire, l'équerre au sommet A : « AD aussi » ; le choix B s'éclaire. | Réponse B ! B C rejoint A B au sommet B, avec un angle droit. Et C D, c'est le côté d'en face : il ne touche jamais A B, il ne peut pas lui être perpendiculaire ! Le côté A D aussi est perpendiculaire à A B, au sommet A, mais il n'était pas dans les choix. |
 | 05-question | Deux barres qui se croisent de travers ; l'équerre au croisement laisse un jour. Choix A « oui, elles se coupent », B « oui, elles sont bien droites », C « non, l'angle n'est pas droit ». | Question ! Ces deux barres se croisent, mais l'équerre laisse un jour. Sont-elles perpendiculaires ? A : oui, elles se coupent. B : oui, elles sont bien droites. C : non, l'angle n'est pas droit. Mets pause, et choisis ! |
-| 05b-reponse | Le jour sous l'équerre, agrandi ; « se couper ne suffit pas » ; le choix C s'éclaire. | Réponse C ! Elles se coupent, mais l'équerre laisse un jour : l'angle n'est pas droit. A oublie la moitié de la règle : se couper ne suffit pas ! |
+| 05b-reponse | Le jour sous l'équerre, agrandi ; « se couper ne suffit pas » ; sous B : « droites, mais de travers » ; le choix C s'éclaire. | Réponse C ! Elles se coupent, mais l'équerre laisse un jour : l'angle n'est pas droit. A oublie la moitié de la règle : se couper ne suffit pas ! Et B : des barres bien droites peuvent quand même se croiser de travers ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « perpendiculaires » ; « elles se coupent » ; « en formant un angle droit ». | Deux droites sont perpendiculaires quand elles se coupent en formant un angle droit. Les deux à la fois ! |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
 ### Short (≈ 45 s) — « Les lignes du court de tennis »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un court de tennis ; Ti Margo, raquette à la main, debout dans un coin ; la ligne de fond et la ligne de côté s'éclairent. | Salut ! Je suis au coin du court de tennis. La ligne de fond et la ligne de côté se coupent juste ici, en formant un angle droit. |
+| 00-accroche | Un court de tennis ; Ti Margo, raquette à la main, debout dans un coin ; la ligne de fond et la ligne de côté s'éclairent et se rejoignent ; Ti Margo sort son équerre. | Salut ! Je suis au coin du court de tennis. La ligne de fond et la ligne de côté se rejoignent juste ici. Je sors mon équerre. |
 | 01-question | Le coin du court, l'équerre posée qui colle. Choix A « oui, elles se coupent en formant un angle droit », B « non, elles ne se touchent pas », C « non, elles n'ont pas la même longueur ». | Question ! Ces deux lignes sont-elles perpendiculaires ? A : oui, elles se coupent en formant un angle droit. B : non, elles ne se touchent pas. C : non, elles n'ont pas la même longueur. Mets pause, et choisis ! |
 | 01b-reponse | « elles se coupent » ; « angle droit » ; le choix A s'éclaire ; Ti Margo sert. | Réponse A ! Elles se coupent, et l'angle est droit : elles sont perpendiculaires. Leur longueur ne compte pas ! |
-| 02-commentaire | Un carré ; ses quatre coins ; « ? ». | À toi : dans un carré, combien de paires de côtés perpendiculaires trouves-tu ? Réponds en commentaire ! |
+| 02-commentaire | Un carré ; son côté du haut s'éclaire : « perpendiculaires au côté du haut : ? ». | À toi : dans un carré, combien de côtés sont perpendiculaires au côté du haut ? Réponds en commentaire ! |
 | 03-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
 ---
@@ -205,7 +205,7 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Une allée en travaux ; Céline, genouillères et maillet de caoutchouc, pose de grandes dalles de pierre ; un cordeau tendu entre deux piquets. | Salut ! Céline est dalleuse : elle pose des dalles de pierre dans les cours et les allées. Son plan est plein de codages. |
-| 01-codages | Le plan d'une dalle : un petit carré dans chacun des 4 coins, et le même petit trait sur les 4 côtés. | Sur le plan, cette dalle porte deux codages : des petits carrés, et des petits traits. |
+| 01-codages | Le plan d'une dalle : un petit carré dans chacun des 4 coins, et le même petit trait sur les 4 côtés ; « 2 codages : petits carrés et petits traits ». | Sur le plan, cette dalle porte deux codages : des petits carrés, et des petits traits. |
 | 02-lire | Les petits carrés s'allument : « 4 angles droits » ; puis les petits traits : « 4 côtés égaux ». | Quatre petits carrés : quatre angles droits. Le même trait sur les quatre côtés : quatre côtés égaux. |
 | 03-defi | « Défi ! » ; « je lis tous les codages » ; « je les mets ensemble ». | Pour un défi, je lis tous les codages, l'un après l'autre, et je les mets ensemble. |
 | 04-question | La dalle codée. Choix A « un carré », B « un rectangle », C « un losange ». | Question ! Quel est le nom le plus précis de cette dalle ? A : un carré. B : un rectangle. C : un losange. Mets pause, et choisis ! |
@@ -215,12 +215,12 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 06-appris | « Ce que tu as appris », en haut, centré ; « je lis tous les codages » ; « petit carré : angle droit » ; « petit trait : même longueur ». | Dans un défi, je lis tous les codages. Le petit carré parle des angles droits, le petit trait parle des longueurs. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
-### Short (≈ 45 s) — « Les piquets du slalom »
+### Short (≈ 45 s) — « Les plots de l'entraînement »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Une pente enneigée ; Ti Margo, casque et skis, devant trois piquets de slalom qui ont l'air alignés. | Salut ! Avant ma descente, je regarde ces trois piquets de slalom. Ils ont l'air alignés. |
-| 01-question | Ti Margo tend une corde du premier au dernier piquet ; la corde passe à côté de celui du milieu. Choix A « alignés », B « presque alignés, donc alignés », C « pas alignés ». | Question ! Je tends une corde du premier au dernier piquet. Elle ne touche pas celui du milieu. Les trois piquets sont : A : alignés. B : presque alignés, donc alignés. C : pas alignés. Mets pause, et choisis ! |
-| 01b-reponse | L'écart entre la corde et le piquet du milieu, agrandi ; le choix C s'éclaire. | Réponse C ! La corde ne touche pas le piquet du milieu : ils ne sont pas alignés. Presque, ça ne compte pas ! |
+| 00-accroche | Un terrain d'entraînement de foot ; Ti Margo, crampons et ballon au pied, devant trois plots d'entraînement que le coach a posés en ligne ; ils ont l'air alignés. | Salut ! Avant mon dribble, je regarde ces trois plots d'entraînement que le coach a posés en ligne. Ils ont l'air alignés. |
+| 01-question | Ti Margo tend une corde du premier au dernier plot ; la corde passe à côté de celui du milieu. Choix A « alignés », B « presque alignés, donc alignés », C « pas alignés ». | Question ! Je tends une corde du premier au dernier plot. Elle ne touche pas celui du milieu. Les trois plots sont : A : alignés. B : presque alignés, donc alignés. C : pas alignés. Mets pause, et choisis ! |
+| 01b-reponse | L'écart entre la corde et le plot du milieu, agrandi ; le choix C s'éclaire. | Réponse C ! La corde ne touche pas le plot du milieu : ils ne sont pas alignés. Presque, ça ne compte pas ! |
 | 02-commentaire | Une figure à quatre côtés, le même trait sur chacun, aucun petit carré ; « ? ». | À toi : une figure a quatre côtés avec le même trait, mais aucun petit carré. Comment s'appelle-t-elle ? Réponds en commentaire ! |
 | 03-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
@@ -236,7 +236,7 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 02-cotes | Le triangle : « 3 côtés, 3 sommets » ; le carré : « 4 côtés égaux, 4 angles droits » ; le rectangle : « 4 angles droits, côtés opposés égaux ». | Le triangle a trois côtés et trois sommets. Le carré a quatre côtés égaux et quatre angles droits. Le rectangle a quatre angles droits, et ses côtés opposés sont égaux. |
 | 03-cercle | Le cercle : son bord s'éclaire en entier : « une ligne courbe » ; « aucun côté, aucun sommet ». | Le cercle est une ligne courbe : il n'a aucun côté, et aucun sommet. |
 | 04-question | Les plaques ; « 4 côtés égaux ET 4 angles droits ? ». Choix A « le rectangle », B « le triangle », C « le carré ». | Question ! Quelle plaque a quatre côtés égaux et quatre angles droits ? A : le rectangle. B : le triangle. C : le carré. Mets pause, et choisis ! |
-| 04b-reponse | Le carré : les 4 côtés codés égaux, les 4 petits carrés ; sous A : « côtés pas tous égaux » ; le choix C s'éclaire. | Réponse C ! Le carré a les deux : quatre côtés égaux et quatre angles droits. Le rectangle a bien quatre angles droits, mais ses côtés ne sont pas tous égaux ! |
+| 04b-reponse | Le carré : les 4 côtés codés égaux, les 4 petits carrés ; sous A : « côtés pas forcément tous égaux » ; le choix C s'éclaire. | Réponse C ! Le carré a les deux : quatre côtés égaux et quatre angles droits. Le rectangle a bien quatre angles droits, mais ses côtés ne sont pas forcément tous égaux ! |
 | 05-question | Une plaque en rectangle posée de travers ; ses 4 petits carrés, ses côtés opposés codés égaux. Choix A « un losange », B « un rectangle », C « un triangle ». | Question ! Cette plaque, posée de travers, a quatre angles droits et ses côtés opposés égaux. Qu'est-ce que c'est ? A : un losange. B : un rectangle. C : un triangle. Mets pause, et choisis ! |
 | 05b-reponse | La plaque tourne et se redresse sans changer : « un rectangle, même penché » ; sous A : « losange : 4 côtés égaux » ; le choix B s'éclaire. | Réponse B ! Quatre angles droits, côtés opposés égaux : c'est un rectangle, même penché. Si on tourne la feuille, il est bien droit. Le losange, lui, a quatre côtés égaux ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « je regarde les côtés » ; « je regarde les angles » ; « pas la position ». | Pour reconnaître une figure, je regarde ses côtés et ses angles, jamais la façon dont elle est posée. |
@@ -262,11 +262,11 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 01-triangle | Un poteau debout, un plancher couché, la barre en diagonale : un triangle s'éclaire ; un petit carré entre le poteau et le plancher : « triangle rectangle ». | Le poteau, le plancher et la barre en diagonale forment un triangle. Le poteau et le plancher font un angle droit : c'est un triangle rectangle. |
 | 02-def | « triangle rectangle = un angle droit ». | Un triangle rectangle, c'est un triangle qui a un angle droit. Le mot rectangle annonce l'angle droit. |
 | 03-place | Le même triangle qui tourne : son angle droit en bas, puis en haut, puis sur le côté : « toujours rectangle ». | L'angle droit peut être en bas, en haut, ou sur le côté : le triangle reste rectangle. |
-| 04-question | « au plus, combien d'angles droits dans un triangle ? ». Choix A « 1 », B « 3 », C « 2 ». | Question ! Malik se demande : au plus, combien d'angles droits peut avoir un triangle ? A : un. B : trois. C : deux. Mets pause, et choisis ! |
+| 04-question | « au maximum, combien d'angles droits dans un triangle ? ». Choix A « 1 », B « 3 », C « 2 ». | Question ! Malik se demande : un triangle peut avoir combien d'angles droits, au maximum ? A : un. B : trois. C : deux. Mets pause, et choisis ! |
 | 04b-reponse | Un essai avec 2 angles droits : deux poteaux montent tout droit sans jamais se rejoindre : « 2 angles droits : ça ne ferme pas » ; « 1 » ; le choix A s'éclaire. | Réponse A ! Un seul. Avec deux angles droits, les deux côtés monteraient tout droit, sans jamais se rejoindre : le triangle ne se fermerait pas ! |
 | 05-question | Trois triangles A, B et C ; le C a un petit carré en haut ; A et B n'en ont pas. | Question ! Lequel est un triangle rectangle ? A, B, ou C ? Mets pause, et choisis ! |
 | 05b-reponse | Le petit carré du C s'éclaire : « angle droit en haut » ; l'équerre dans les coins de A et B laisse un jour : « aucun angle droit » ; le choix C s'éclaire. | Réponse C ! Son angle droit est en haut, mais il en a un : c'est un triangle rectangle. A et B n'ont aucun angle droit : l'équerre laisse un jour partout ! |
-| 06-appris | « Ce que tu as appris », en haut, centré ; « triangle rectangle : un angle droit » ; « un seul, au plus » ; « n'importe où ». | Un triangle rectangle a un angle droit, un seul, et il peut être n'importe où. |
+| 06-appris | « Ce que tu as appris », en haut, centré ; « triangle rectangle : un angle droit » ; « un seul, au maximum » ; « n'importe où ». | Un triangle rectangle a un angle droit, un seul au maximum, et il peut être n'importe où. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
 ### Short (≈ 45 s) — « La rampe de skate »
@@ -300,8 +300,8 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Un terrain de baseball vu d'en haut ; Ti Margo, casquette et batte ; les quatre bases blanches reliées par quatre lignes, posées sur la pointe. | Salut ! Au baseball, je cours d'une base à l'autre. Les quatre bases sont reliées par quatre côtés de même longueur. |
-| 01-question | Les quatre côtés s'éclairent, chacun avec le même petit trait. Choix A « un triangle », B « un losange », C « un cercle ». | Question ! Quelle figure forment les quatre côtés ? A : un triangle. B : un losange. C : un cercle. Mets pause, et choisis ! |
-| 01b-reponse | « 4 côtés égaux : un losange » ; puis les 4 coins s'éclairent : « 4 angles droits : un carré sur la pointe » ; le choix B s'éclaire. | Réponse B ! Quatre côtés de même longueur : c'est un losange. Et ici, ses angles sont droits : c'est même un carré, posé sur la pointe ! |
+| 01-question | Les quatre côtés s'éclairent, chacun avec le même petit trait, sans aucun autre codage : « que les petits traits » ; « à coup sûr ? ». Choix A « un triangle », B « un losange », C « un cercle ». | Question ! Je ne vois que les petits traits. Quelle figure je peux nommer à coup sûr ? A : un triangle. B : un losange. C : un cercle. Mets pause, et choisis ! |
+| 01b-reponse | « 4 côtés égaux : un losange, à coup sûr » ; puis l'équerre se pose dans chacun des 4 coins et colle : « l'équerre colle aux 4 coins : un carré, posé sur la pointe » ; le choix B s'éclaire. | Réponse B ! Quatre côtés de même longueur : c'est un losange, à coup sûr. Et ici, l'équerre colle aux quatre coins : c'est même un carré, posé sur la pointe ! |
 | 02-commentaire | Un losange ; un côté « 6 cm » ; « ? ». | À toi : un côté d'un losange mesure six centimètres. Combien mesurent ses trois autres côtés ? Réponds en commentaire ! |
 | 03-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
@@ -318,8 +318,8 @@ Dossiers R2 prévus : `ce2/maths/ti-margo/<num>-ce2-<ep>/`, numéros 61 à 73 à
 | 03-carre | Un coussin carré : un côté « 40 cm » ; les 3 autres s'allument à leur tour : « 40 cm ». | Dans un carré, au contraire, les quatre côtés sont égaux. Un côté mesure quarante centimètres ? Les trois autres aussi. |
 | 04-question | Un matelas : le côté du haut « 120 cm », le côté de gauche « 70 cm », le côté du bas « ? ». Choix A « 70 cm », B « 120 cm », C « 190 cm ». | Question ! Combien mesure le côté du bas de ce matelas ? A : soixante-dix centimètres. B : cent vingt centimètres. C : cent quatre-vingt-dix centimètres. Mets pause, et choisis ! |
 | 04b-reponse | Le côté du bas et celui du haut s'éclairent ensemble : « en face : 120 cm » ; sous A : « la largeur, à côté » ; sous C : « 120 + 70 » ; le choix B s'éclaire. | Réponse B ! Le côté du bas fait face au côté du haut : cent vingt centimètres. Soixante-dix, c'est la largeur, le côté d'à côté. Et cent quatre-vingt-dix, c'est cent vingt plus soixante-dix : on ne demandait pas d'additionner ! |
-| 05-question | Un apprenti, une bulle : « dans un rectangle, les 4 côtés sont égaux ». Choix A « non, seulement les côtés opposés », B « oui », C « oui, s'il est penché ». | Question ! L'apprenti de Lucie dit : dans un rectangle, les quatre côtés sont égaux. A-t-il raison ? A : non, seulement les côtés opposés. B : oui. C : oui, s'il est penché. Mets pause, et choisis ! |
-| 05b-reponse | Le matelas : les côtés égaux deux par deux ; « 4 côtés égaux et 4 angles droits : un carré » ; le choix A s'éclaire. | Réponse A ! Dans un rectangle, seuls les côtés opposés sont égaux. Quand les quatre côtés sont égaux, avec quatre angles droits, c'est un carré ! Et penché ou pas, ça ne change rien. |
+| 05-question | Un apprenti, une bulle : « dans un rectangle, les 4 côtés sont égaux ». Choix A « non, pas forcément », B « oui, toujours », C « oui, s'il est penché ». | Question ! L'apprenti de Lucie dit : dans un rectangle, les quatre côtés sont égaux. A-t-il raison ? A : non, pas forcément. B : oui, toujours. C : oui, s'il est penché. Mets pause, et choisis ! |
+| 05b-reponse | Le matelas : les côtés égaux deux par deux : « rectangle : côtés opposés toujours égaux » ; puis un coussin carré : « 4 côtés égaux : seulement quand c'est un carré » ; sous C : « penché ou pas : rien ne change » ; le choix A s'éclaire. | Réponse A ! Dans un rectangle, les côtés opposés sont toujours égaux. Les quatre côtés sont égaux seulement quand c'est un carré. Et penché ou pas, ça ne change rien. |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « rectangle : côtés opposés égaux » ; « carré : 4 côtés égaux » ; « 4 angles droits pour les deux ». | Le rectangle a ses côtés opposés égaux. Le carré a ses quatre côtés égaux. Et tous les deux ont quatre angles droits. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
