@@ -84,12 +84,12 @@ FILMS['codage-angle']=function(outils){
       const ts=[tUn3,tDeux3,tTrois3,tQuatre3];
       R.forEach((S,i)=>{ codeFA(c,S,R[(i+1)%4],R[(i+3)%4],{t:50,lw:7,lueur:T>=ts[i]&&T<tQuatre3b?1:0});
         if(T>=ts[i]){ const dx=S[0]<500?-48:48, dy=S[1]<400?-44:44; rondNombreE(c,String(i+1),S[0]+dx,S[1]+dy,34,{z:zoom(T,ts[i],.5),coul:'#ffd43b'}); } });
-      if(T>=tQuatre3b) etiquetteME(c,'4 angles droits codés',500,390,60,{z:zoom(T,tQuatre3b,.45),coul:VERT,lueur:1});
+      if(T>=tQuatre3b) etiquetteME(c,'4 angles droits codés',500,390,44,{z:zoom(T,tQuatre3b,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
     if(T>=me){ /* 02 : une information, pas besoin de vérifier */
       papierGp63PE(c,60,110,880,560); coinPlan(c,[190,600],60,{lueur:T>=tInfo2&&T<tPas2?1:0});
-      if(T>=tQuestion2&&T<tInfo2) etiquetteME(c,`pas une question`,660,220,56,{z:zoom(T,tQuestion2,.45),coul:ROUGE});
-      if(T>=tInfo2) etiquetteME(c,'le codage : une information',600,220,56,{z:zoom(T,tInfo2,.45),coul:VERT,lueur:1});
+      if(T>=tQuestion2&&T<tInfo2) etiquetteME(c,`pas une question`,600,200,52,{z:zoom(T,tQuestion2,.45),coul:ROUGE});
+      if(T>=tInfo2) etiquetteME(c,'le codage : une information',585,200,46,{z:zoom(T,tInfo2,.45),coul:VERT,lueur:1});
       if(T>=tPas2){ equerreFA(c,640,580,{a:0,sens:1,L1:240,L2:160,z:zoom(T,tPas2,.5)}); }
       if(T>=tVerifier2){ marqueFA(c,720,520,false,{s:70,u:entreE(T,tVerifier2,tVerifier2+.4)}); etiquetteME(c,'pas besoin de vérifier',600,360,54,{z:zoom(T,tVerifier2,.45),coul:BLEU}); }
       tab.maj(); return; }
@@ -114,7 +114,7 @@ FILMS['codage-angle']=function(outils){
     figureFA(c,MAI,{coul:'rgba(165,216,255,.35)',trait:BLEU_PLAN,lw:10,ombre:false,lueurSommets:{}});
     if(enR&&T>=tCoinsR) MAI.forEach(([x,y])=>halo_FA(c,x,y,40,1));
     codeFA(c,MAI[0],MAI[1],MAI[4],{t:56,lw:7,lueur:enR&&T>=tCarresR&&T<tPointeR?1:0}); codeFA(c,MAI[1],MAI[2],MAI[0],{t:56,lw:7,lueur:enR&&T>=tCarresR&&T<tPointeR?1:0});
-    if(!enR){ romaneGp63PE(c,470,712,.34); if(T>=tCodesQ) rondNombreE(c,'?',160,470,46,{z:zoom(T,tCodesQ,.5),coul:ORANGE}); return; }
+    if(!enR){ romaneGp63PE(c,450,670,.34); if(T>=tCodesQ) rondNombreE(c,'?',160,470,46,{z:zoom(T,tCodesQ,.5),coul:ORANGE}); return; }
     if(T>=tUnR) rondNombreE(c,'1',10,550,38,{z:zoom(T,tUnR,.5),coul:'#ffd43b'});
     if(T>=tDeuxR) rondNombreE(c,'2',310,550,38,{z:zoom(T,tDeuxR,.5),coul:'#ffd43b'});
     if(T>=tPointeR&&T<tCinqR){ halo_FA(c,160,180,50,1); if(T>=tCodageR){ ecrireGp63P(c,'la pointe : pas de petit carré',205,40,40,RG,600); ecrireGp63P(c,'on ne compte pas',205,94,44,RG,600); } }
@@ -124,7 +124,7 @@ FILMS['codage-angle']=function(outils){
   function question2(c,T){ const enR=T>=r2; papierGp63PE(c,-100,160,600,470);
     const S=[-20,580]; c.strokeStyle=BLEU_PLAN; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(S[0]+380,S[1]); c.lineTo(...S); c.lineTo(S[0],S[1]-360); c.stroke();
     codeFA(c,S,[S[0]+100,S[1]],[S[0],S[1]-100],{t:70,lw:7,lueur:(!enR&&T>=tCarreQ)||(enR&&T>=tCarreR&&T<tPiegeR)?.6+.4*Math.sin(T*8):0});
-    if(!enR){ romaneGp63PE(c,380,712,.42,{equerre:T>=tEquerreQ}); return; }
+    if(!enR){ romaneGp63PE(c,410,612,.36,{equerre:T>=tEquerreQ}); return; }
     if(T>=tSureR&&T<tPencheR) ecrireGp63P(c,'une information sûre',205,80,54,OK,600);
     if(T>=tPencheR) ecrireGp63P(c,'✗ B : penché ou pas,',205,55,50,RG,600);
     if(T>=tSuffitR) ecrireGp63P(c,'le codage suffit',205,115,52,OK,600);
