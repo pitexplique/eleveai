@@ -278,7 +278,7 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       el("circle", { cx: x, cy: y, r: 4, fill: "#ff3b30", stroke: "#fff", "stroke-width": 1.2 }, coucheDirect);
       const gauche = x > W - 320;
       const t = el("text", { x: x + (gauche ? -92 : 92), y: y - 4, fill: "#ff6b61", "font-size": 16, "font-weight": 800, "text-anchor": gauche ? "end" : "start" }, coucheDirect);
-      t.textContent = c.nom + " · EN DIRECT";
+      t.textContent = "CYCLONE " + c.nom + " · EN DIRECT";
       el("text", { x: x + (gauche ? -92 : 92), y: y + 15, fill: "#ffb3ad", "font-size": 12.5, "text-anchor": gauche ? "end" : "start" }, coucheDirect).textContent =
         c.position.date + " — à " + Math.round(km(c.position, REUNION)).toLocaleString("fr-FR") + " km de La Réunion";
     };

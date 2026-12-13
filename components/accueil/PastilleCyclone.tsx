@@ -18,6 +18,9 @@ function kmDeLaReunion(p: { lon: number; lat: number }) {
   return Math.hypot((p.lon - R.lon) * 111.32 * Math.cos(latM), (p.lat - R.lat) * 110.57);
 }
 
+// « BERTRAND » → « Bertrand » (13/12, Frédéric : « renomme en cyclone Bertrand »).
+const joli = (nom: string) => nom.charAt(0) + nom.slice(1).toLowerCase();
+
 export default function PastilleCyclone() {
   const [c, setC] = useState<Cyclone | null>(null);
   useEffect(() => {
@@ -43,7 +46,7 @@ export default function PastilleCyclone() {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
       </span>
-      <span className="text-sm font-black sm:text-base">🌀 {c.nom} en direct</span>
+      <span className="text-sm font-black sm:text-base">🌀 Cyclone {joli(c.nom)} en direct</span>
       <span className="hidden rounded-full bg-red-50 px-3 py-1 text-sm font-bold sm:inline">
         à {km.toLocaleString("fr-FR")} km de La Réunion · suis sa trace
       </span>
