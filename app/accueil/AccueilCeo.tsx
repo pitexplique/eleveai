@@ -20,6 +20,7 @@ import BandeauEnquete from "@/components/enquetes/BandeauEnquete";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces, { ACCES_CAHIERS } from "@/components/accueil/TuilesAcces";
 import PastilleCahiers from "@/components/accueil/PastilleCahiers";
+import PastilleCyclone from "@/components/accueil/PastilleCyclone";
 import Temoignages from "@/components/accueil/Temoignages";
 import AvisCertifies from "@/components/enquetes/AvisCertifies";
 import DifferenceChatGPT from "@/components/accueil/DifferenceChatGPT";
@@ -145,6 +146,8 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
           <BandeauEnquete />
           {/* 12/12 (« 1 2 et 3 ») : les cahiers de vacances, seulement pendant les vacances. */}
           <PastilleCahiers />
+          {/* 13/12 (Bertrand) : un cyclone en cours → pastille vers le simulateur ; sinon rien. */}
+          <PastilleCyclone />
         </div>
       </section>
 
