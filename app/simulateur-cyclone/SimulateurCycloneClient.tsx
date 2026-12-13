@@ -98,8 +98,10 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
     const root = rootRef.current;
     if (!root) return;
 
-    // ── Projection : lon 38→68 °E sur x 0→1000 ; lat −8→−30 sur y 0→660 ───
-    const LON0 = 38, LON1 = 68, LAT0 = -8, LAT1 = -30, W = 1000, H = 660;
+    // ── Projection : lon 38→74 °E sur x 0→1200 ; lat −8→−30 sur y 0→660 ───
+    // (élargie à 74 °E le 13/12/2026 : Bertrand passait à l'est de 68 °E ;
+    // même échelle qu'avant, 1 000 px pour 30°.)
+    const LON0 = 38, LON1 = 74, LAT0 = -8, LAT1 = -30, W = 1200, H = 660;
     const toX = (lon: number) => ((lon - LON0) / (LON1 - LON0)) * W;
     const toY = (lat: number) => ((lat - LAT0) / (LAT1 - LAT0)) * H;
     const toLon = (x: number) => LON0 + (x / W) * (LON1 - LON0);
@@ -163,7 +165,7 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
 
     // ── Fond : quadrillage 5°, Madagascar, les îles ────────────────────────
     const fond = el("g", {});
-    for (let lon = 40; lon <= 65; lon += 5) {
+    for (let lon = 40; lon <= 70; lon += 5) {
       el("line", { x1: toX(lon), y1: 0, x2: toX(lon), y2: H, stroke: "rgba(180,220,240,0.07)", "stroke-width": 1 }, fond);
       el("text", { x: toX(lon) + 4, y: 14, fill: "#9db4c2", "font-size": 9, opacity: 0.6 }, fond).textContent = lon + "°E";
     }
@@ -211,6 +213,64 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       cx: toX(REUNION.lon), cy: toY(REUNION.lat), r: 16,
       fill: "none", stroke: "transparent", "stroke-width": 3, opacity: 0.9,
     });
+
+    // ── EN DIRECT : les cyclones en cours (13/12/2026, Bertrand) ─────────────
+    // Position réelle lue par /api/cyclone-direct (bulletins Météo-France via
+    // GDACS) ; sa TRACE en ROUGE plein, sa prévision en rouge pointillé pâle.
+    // Couche sous la route de l'élève, sans clic : la carte reste à lui.
+    const coucheDirect = el("g", { "pointer-events": "none" });
+    let vivant = true;
+    type Direct = { nom: string; position: P & { date: string }; trace: (P & { date: string })[]; prevision: (P & { date: string })[]; maj: string };
+    const dessineDirect = (c: Direct) => {
+      const ligne = (pts: P[], attrs: Record<string, string | number>) =>
+        pts.length > 1 && el("polyline", { points: pts.map((p) => toX(p.lon) + "," + toY(p.lat)).join(" "), fill: "none", "stroke-linejoin": "round", "stroke-linecap": "round", ...attrs }, coucheDirect);
+      ligne(c.prevision, { stroke: "#ff3b30", "stroke-width": 2, "stroke-dasharray": "4 6", opacity: 0.55 });
+      ligne(c.trace, { stroke: "#ff3b30", "stroke-width": 3.5, opacity: 0.95 });
+      c.trace.forEach((p) => el("circle", { cx: toX(p.lon), cy: toY(p.lat), r: 2.4, fill: "#ff3b30" }, coucheDirect));
+      const x = toX(c.position.lon), y = toY(c.position.lat);
+      const pulse = el("circle", { cx: x, cy: y, r: 10, fill: "none", stroke: "#ff3b30", "stroke-width": 2 }, coucheDirect);
+      el("animate", { attributeName: "r", values: "8;22;8", dur: "2.4s", repeatCount: "indefinite" }, pulse);
+      el("animate", { attributeName: "opacity", values: "1;0.1;1", dur: "2.4s", repeatCount: "indefinite" }, pulse);
+      el("circle", { cx: x, cy: y, r: 6, fill: "#ff3b30", stroke: "#fff", "stroke-width": 1.5 }, coucheDirect);
+      const gauche = x > W - 260;
+      const t = el("text", { x: x + (gauche ? -14 : 14), y: y - 10, fill: "#ff6b61", "font-size": 16, "font-weight": 800, "text-anchor": gauche ? "end" : "start" }, coucheDirect);
+      t.textContent = c.nom + " · EN DIRECT";
+      el("text", { x: x + (gauche ? -14 : 14), y: y + 9, fill: "#ffb3ad", "font-size": 12.5, "text-anchor": gauche ? "end" : "start" }, coucheDirect).textContent =
+        c.position.date + " — à " + Math.round(km(c.position, REUNION)).toLocaleString("fr-FR") + " km de La Réunion";
+    };
+    fetch("/api/cyclone-direct")
+      .then((r) => r.json())
+      .then((j: { ok: boolean; cyclones: Direct[] }) => {
+        if (!vivant || !j.ok || !j.cyclones?.length) return;
+        j.cyclones.forEach(dessineDirect);
+        const c = j.cyclones[0];
+        const d = Math.round(km(c.position, REUNION));
+        const encart = $("simcy-direct");
+        $("simcy-direct-txt").innerHTML =
+          `<strong>${c.nom.replace(/[<>&"]/g, "")}</strong> est à <strong>${d.toLocaleString("fr-FR")} km</strong> de La Réunion ` +
+          `(bulletin ${c.position.date}). En rouge : sa trace ; en pointillé : la prévision.`;
+        encart.classList.remove("hidden");
+        // Rejouer sa VRAIE trace (le passé, jamais la prévision) dans la machine.
+        const route = c.trace.filter((p) => p.lon <= LON1 - 0.5 && p.lat <= LAT0 && p.lat >= LAT1);
+        const recents = c.trace.slice(-5);
+        let kmh = 15;
+        if (recents.length > 1) {
+          let dist = 0;
+          for (let k = 1; k < recents.length; k++) dist += km(recents[k - 1], recents[k]);
+          kmh = Math.round(dist / (6 * (recents.length - 1))); // un point toutes les 6 h
+        }
+        if (route.length > 1) {
+          HISTORIQUES.direct = {
+            nom: c.nom, annee: new Date().getFullYear(), cat: 3, vitesse: Math.min(40, Math.max(5, kmh)),
+            route: route.map((p) => [p.lon, p.lat] as [number, number]),
+            memoire: `En direct — sa vraie trace jusqu'au bulletin du ${c.position.date}, à ${d.toLocaleString("fr-FR")} km de l'île. La suite, seule Météo-France la prévoit : suivez ses bulletins.`,
+          };
+          const b = $("simcy-direct-rejouer");
+          b.classList.remove("hidden");
+          b.textContent = `▶ Rejouer la trace de ${c.nom} (${Math.min(40, Math.max(5, kmh))} km/h)`;
+        }
+      })
+      .catch(() => {});
 
     const coucheRoute = el("g", {});
     const coucheCyclone = el("g", { style: "display:none" });
@@ -646,6 +706,7 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
     ro.observe(document.body);
 
     return () => {
+      vivant = false;
       if (anim) cancelAnimationFrame(anim);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -709,7 +770,7 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       <main className="grid min-h-0 grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-cols-[1fr_320px] lg:overflow-hidden">
         {/* La carte */}
         <div className="relative min-h-[380px] bg-[#0c2438]">
-          <svg id="simcy-carte" viewBox="0 0 1000 660" className="block h-full min-h-[380px] w-full cursor-crosshair" aria-label="Carte du bassin sud-ouest de l'océan Indien" />
+          <svg id="simcy-carte" viewBox="0 0 1200 660" className="block h-full min-h-[380px] w-full cursor-crosshair" aria-label="Carte du bassin sud-ouest de l'océan Indien" />
           <div id="simcy-hint" className={`pointer-events-none absolute left-1/2 top-3.5 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#62d6e8]/35 bg-[#071825]/90 px-3.5 py-1.5 ${modeClasse ? "text-lg" : "text-[13px]"}`}>
             Clique sur l&apos;océan pour poser ton cyclone 🌀
           </div>
@@ -794,6 +855,15 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
             <button id="simcy-mult" disabled className="rounded border border-[#123049] bg-[#0c2438] px-2 py-1.5 text-[12px] font-bold text-[#e8f1f6] hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-35">
               ⏩ ×1
             </button>
+          </div>
+
+          {/* EN DIRECT — le cyclone en cours (rempli par /api/cyclone-direct). */}
+          <div id="simcy-direct" className="hidden rounded border border-[#ff3b30]/50 bg-[#2a0f12] px-2.5 py-1.5 text-[11.5px] leading-snug text-[#ffd9d6]">
+            <div className="mb-0.5 flex items-center gap-1.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#ff6b61]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff3b30]" /> En direct · Météo-France via GDACS
+            </div>
+            <p id="simcy-direct-txt" className="m-0" />
+            <button id="simcy-direct-rejouer" data-hist="direct" className="mt-1 hidden w-full rounded border border-[#ff3b30]/60 bg-[#ff3b30]/15 px-2 py-1 font-mono text-[10.5px] font-bold text-[#ffd9d6] hover:bg-[#ff3b30]/30" />
           </div>
 
           {/* Rejouer l'histoire — en mémoire, jamais en jeu. */}
