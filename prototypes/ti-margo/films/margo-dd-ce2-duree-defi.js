@@ -57,7 +57,7 @@ function bandeDd52E(c,x0,y,h,pas,vis,lueur=()=>0){ const seg=[[4,'combat'],[3,'p
   seg.forEach(([mn,k],i)=>{ const w=mn*pas, v=Math.min(1,vis(i)||0); if(v>0){ const l=Math.min(1,lueur(i)||0);
       c.fillStyle=k==='combat'?'#e03131':'#adb5bd'; c.beginPath(); c.roundRect(x+3,y,(w-6)*v,h,14); c.fill();
       if(l>0){ c.strokeStyle=`rgba(255,212,59,${l})`; c.lineWidth=10; c.beginPath(); c.roundRect(x-2,y-5,w+4,h+10,16); c.stroke(); }
-      if(v>=1){ ecrire(c,`${mn}\u00a0min`,x+w/2,y+h/2,46,k==='combat'?'#fff':'#212529'); ecrire(c,k,x+w/2,y+h+36,40,'#495057'); } }
+      if(v>=1){ ecrire(c,`${mn}\u00a0min`,x+w/2,y+h/2,40,k==='combat'?'#fff':'#212529'); ecrire(c,k,x+w/2,y+h+36,36,'#495057'); /* police réduite : marge dans chaque case, mots séparés (correction HD) */ } }
     x+=w; }); }
 
 FILMS['duree-defi']=function(outils){
@@ -81,7 +81,7 @@ FILMS['duree-defi']=function(outils){
   const BL=CRAIE.blanc, JA=CRAIE.jaune, OR='#ffa94d', BLEU='#74c0fc', RG='#ff8787', VE='#8ce99a';
   const zz=(T,t)=>zoom(T,t,.45), U=(T,a,b)=>entreE(T,a,b);
   const sombre=(c,x,y,w,h)=>{ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(x,y,w,h,32); c.fill(); };
-  const PAS=52, XB=60;
+  const PAS=53, XB=34; /* bande élargie : 45 → 999 px dans le panneau 30 → 1030 */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un tour de piste en 2 min ; combien de tours en 1 h ? */
