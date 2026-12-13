@@ -142,12 +142,12 @@ FILMS['angle-droit']=function(outils){
   }
   /* Q2 : l'établi, une règle graduée, une équerre, un compas → B */
   function question2(c,T){ const enR=T>=r2; atelierGp62PE(c);
-    c.fillStyle='#b5835a'; c.fillRect(-105,240,560,370); c.strokeStyle='#7f5539'; c.lineWidth=6; c.strokeRect(-105,240,560,370);
+    c.fillStyle='#b5835a'; c.fillRect(-105,240,556,370); c.strokeStyle='#7f5539'; c.lineWidth=6; c.strokeRect(-105,240,556,370);
     regleRD(c,-60,285,32,{n:12,avant:20,lueurs:{},bord:enR&&T>=tRegleR&&T<tCompasR?1:0});
     equerreFA(c,-60,575,{a:0,sens:1,L1:260,L2:200,lueurCoin:enR&&T>=tPorteR&&T<tRegleR?1:0});
     compasFA(c,330,495,95,{a:0,h:145,lueurPointe:enR&&T>=tCompasR?1:0});
     if(enR&&T>=tCerclesR){ c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.arc(330,495,95,-Math.PI,-Math.PI+2*Math.PI*entreE(T,tCerclesR,tCerclesR+.8)); c.stroke(); }
-    if(!enR){ victorGp62PE(c,507,690,.28); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
+    if(!enR){ victorGp62PE(c,494,690,.26); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
     if(T>=tPorteR) ecrireGp62P(c,"l'équerre : un angle droit",200,60,50,VERT,570);
     if(T>=tLongueursR) ecrireGp62P(c,'✗ la règle : des longueurs',200,125,48,ROUGE,570);
     if(T>=tCerclesR) ecrireGp62P(c,'✗ le compas : des cercles',200,190,48,ROUGE,570);
