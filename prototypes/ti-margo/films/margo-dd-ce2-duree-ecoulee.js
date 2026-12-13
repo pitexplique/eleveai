@@ -68,8 +68,9 @@ FILMS['duree-ecoulee']=function(outils){
   const finTitre=tJe0-.08;
   const BL=CRAIE.blanc, JA=CRAIE.jaune, OR='#ffa94d', BLEU='#74c0fc';
   const zz=(T,t)=>zoom(T,t,.45), U=(T,a,b)=>entreE(T,a,b);
-  /* la droite du temps : 10 h 20 → x 140, 11 h 05 → x 920 (minutes depuis 10 h 20) */
-  const X0=140, X1=920, xm=mn=>X0+(X1-X0)*mn/45;
+  /* la droite du temps : 10 h 20 → x 140, 11 h → x 700, 11 h 05 → x 920 (minutes depuis 10 h 20) ;
+     le petit bond 11 h → 11 h 05 élargi à 220 px (correction HD : « 11 h » et « 11 h 05 » se touchaient) */
+  const X0=140, X11=700, X1=920, xm=mn=>mn<=40?X0+(X11-X0)*mn/40:X11+(X1-X11)*(mn-40)/5;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : la piscine, 17 h 30 → 18 h 15 */
@@ -99,7 +100,7 @@ FILMS['duree-ecoulee']=function(outils){
     const bonds=[];
     if(enR){ bonds.push({a:X0,b:xm(40),txt:MIN(40),u:U(T,tJusqueR,t40R+.3)}); bonds.push({a:xm(40),b:X1,txt:MIN(5),u:U(T,tPuisR,t5R+.3),coul:'#1c7ed6'}); }
     friseDO(c,X0-60,X1+60,560,{marques,bonds,taille:52});
-    if(enR&&T>=tOnzeR){ c.strokeStyle='#1c7ed6'; c.lineWidth=4; c.beginPath(); c.lineWidth=5; c.setLineDash([8,7]); c.moveTo(xm(40),572); c.lineTo(xm(40),640); c.stroke(); c.setLineDash([]); ecrire(c,H(11),xm(40)-30,668,50,'#1c7ed6'); } /* 11 h sous 11 h 05, décalé : plus de chevauchement */
+    if(enR&&T>=tOnzeR){ const k=Math.min(1.15,zz(T,tOnzeR)); c.save(); c.translate(xm(40),590+26); c.scale(k,k); ecrire(c,H(11),0,0,52,'#1c7ed6'); c.restore(); } /* « 11 h » centré sous SON trait, à la hauteur de « 11 h 05 » */
     if(!enR&&T>=tCombienQ){ c.strokeStyle='rgba(194,37,92,.7)'; c.lineWidth=14; c.beginPath(); c.moveTo(X0,560); c.lineTo(X1,560); c.stroke();
       etiquetteME(c,'? min',530,445,56,{z:zz(T,tCombienQ),coul:'#c2255c',lueur:1}); }
     if(enR&&T>=t40Rb){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(170,30,720,110,36); c.fill();
