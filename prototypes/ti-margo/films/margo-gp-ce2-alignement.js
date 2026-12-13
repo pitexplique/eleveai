@@ -79,7 +79,7 @@ FILMS['alignement']=function(outils){
         pointRD(c,x,y,{r:26,lueur:l}); });
       if(enR&&T>=tTroisiemeR&&T<tOeilR) marqueFA(c,P[1][0]+70,P[1][1]+80,true,{s:56,u:entreE(T,tTroisiemeR,tTroisiemeR+.4)});
       if(enR&&T>=tAlR) etiquetteME(c,`alignés${NBSP}!`,300,105,66,{z:zoom(T,tAlR,.45),coul:VERT,lueur:1});
-      if(enR&&T>=tOeilR) etiquetteME(c,"l'œil peut se tromper",720,620,48,{z:zoom(T,tOeilR,.45),coul:ROUGE});
+      if(enR&&T>=tOeilR) etiquetteME(c,"l'œil peut se tromper",700,620,48,{z:zoom(T,tOeilR,.45),coul:ROUGE});
       if(!enR&&T>=tSavoirQ) rondNombreE(c,'?',860,560,54,{z:zoom(T,tSavoirQ,.5),coul:ORANGE});
       tab.maj(); return; }
 
