@@ -63,7 +63,6 @@ function jadeDd60PE(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); 
   c.fillStyle=PEAU; c.beginPath(); c.arc(-86,-296,16,0,7); c.arc(84,-304,16,0,7); c.fill();
   aiguilleDd60PE(c,150,-360,.62,-.5);
   c.fillStyle=PEAU; c.fillRect(-12,-462,24,36); c.beginPath(); c.arc(0,-494,42,0,7); c.fill();
-  c.fillStyle='#212529'; c.beginPath(); c.arc(-30,-470,16,0,7); c.arc(30,-470,16,0,7); c.fill();
   c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.ellipse(0,-520,72,16,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(0,-522,40,Math.PI,2*Math.PI); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-490,5,0,7); c.arc(14,-490,5,0,7); c.fill();
   c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.arc(0,-476,12,.15*Math.PI,.85*Math.PI); c.stroke();
@@ -100,7 +99,7 @@ FILMS['donnees-defi']=function(outils){
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', OR='#ffa94d', BL='#74c0fc';
   const JOURS=['lundi','mardi','mercredi'], MAT=[7,5,9], APM=[4,8,3];
   /* le tableau de la leçon (x −40 → 710, y 110 → 530, avec la ligne « total ») ; celui des questions (x −70 → 430) */
-  const TL={x:-40,y:110,lc:[230,160,160,200],lh:[90,110,110,110]}, TQ={x:-70,y:64,lc:[160,100,104,136],lh:[62,80,80,80]};
+  const TL={x:-50,y:110,lc:[230,170,170,200],lh:[96,116,116,116]}, TQ={x:-80,y:64,lc:[180,112,112,150],lh:[66,86,86,86]};
   /* tots = les totaux du jour déjà écrits [[colonne, texte, couleur]] ; quand la ligne total n'est pas là, 3 lignes seulement */
   function tableau(c,T,G,{z=1,lL={},lC={},lK={},tot=false,tots=[]}={}){ const k0=G.lh[1]/110, lh=tot?G.lh:G.lh.slice(0,3);
     return tableauDd60PE(c,{...G,lh,z,tot,lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y,w)=>{
@@ -124,13 +123,13 @@ FILMS['donnees-defi']=function(outils){
       else { if(T>=tCase3) lK['1,3']=.6+.4*Math.sin(T*7); }
       const enJ=T>=jo;
       tableau(c,T,TL,{z:T<jo?zoom(T,tTableau1,.45):1,lL,lC,lK,tot:enJ,tots:enJ&&T>=tOnze2?[[1,'11','#5f3dc4']]:[]});
-      if(T<jo&&T>=tMatin1&&T<tJours1) etiquetteME(c,'sur le côté',920,280,50,{z:zoom(T,tMatin1,.45),coul:ORANGE});
-      if(T<jo&&T>=tJours1) etiquetteME(c,'en haut',920,165,50,{z:zoom(T,tJours1,.45),coul:BLEU});
-      if(enJ&&T<de){ if(T<tLundi2&&T>=tAdd2) etiquetteME(c,'matin + après-midi',400,620,54,{z:zoom(T,tAdd2,.45),coul:VERT});
-        if(T>=tLundi2) ligneDd60PE(c,T,400,620,[['lundi :',tLundi2,J],['7',tSept2,B],['+',tPlus2,B],['4',tQuatre2,B],['=',tOnze2,B],['11',tOnze2,OK]],76,900); }
-      if(T>=de){ etiquetteME(c,`Défi${NBSP}!`,920,200,60,{z:zoom(T,tAttention3,.45),coul:ROUGE,lueur:1});
-        if(T>=tCase3){ ecrireDd60P(c,"la plus grande case n'est pas",400,600,52,OR,920); ecrireDd60P(c,'forcément le plus grand jour',400,668,52,OR,920); }
-        if(T>=tAdd3) etiquetteME(c,'additionner',920,330,52,{z:zoom(T,tAdd3,.45),coul:VERT}); }
+      if(T<jo&&T>=tMatin1&&T<tJours1) etiquetteME(c,'sur le côté',940,280,50,{z:zoom(T,tMatin1,.45),coul:ORANGE});
+      if(T<jo&&T>=tJours1) etiquetteME(c,'en haut',940,165,50,{z:zoom(T,tJours1,.45),coul:BLEU});
+      if(enJ&&T<de){ if(T<tLundi2&&T>=tAdd2) etiquetteME(c,'matin + après-midi',400,635,54,{z:zoom(T,tAdd2,.45),coul:VERT});
+        if(T>=tLundi2) ligneDd60PE(c,T,400,635,[['lundi :',tLundi2,J],['7',tSept2,B],['+',tPlus2,B],['4',tQuatre2,B],['=',tOnze2,B],['11',tOnze2,OK]],76,900); }
+      if(T>=de){ etiquetteME(c,`Défi${NBSP}!`,940,200,60,{z:zoom(T,tAttention3,.45),coul:ROUGE,lueur:1});
+        if(T>=tCase3){ ecrireDd60P(c,"la plus grande case n'est pas",400,615,52,OR,920); ecrireDd60P(c,'forcément le plus grand jour',400,680,52,OR,920); }
+        if(T>=tAdd3) etiquetteME(c,'additionner',940,330,52,{z:zoom(T,tAdd3,.45),coul:VERT}); }
       tab.maj(); return; }
     /* l'accroche : le quai, les filets, Jade */
     quaiDd60PE(c,T);
