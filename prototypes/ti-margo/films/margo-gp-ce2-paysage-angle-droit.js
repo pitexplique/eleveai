@@ -108,7 +108,7 @@ FILMS['angle-droit']=function(outils){
           equerreFA(c2,S2[0]-12,S2[1]-12-(1-pose2)*140,{a:180,sens:-1,L1:290,L2:270}); };
         sc(c);
         if(T>=tJour2) loupeGp62PE(c,720,250,120,S2[0]+20,S2[1]-260,2.6,sc,{z:zoom(T,tJour2,.5)});
-        if(T>=tPas2) etiquetteME(c,'pas droit',980,110,58,{z:zoom(T,tPas2,.45),coul:ROUGE,lueur:1}); }
+        if(T>=tPas2) etiquetteME(c,'pas droit',950,110,58,{z:zoom(T,tPas2,.45),coul:ROUGE,lueur:1}); }
       tab.maj(); return; }
     if(T>=eq){ /* 01 : l'équerre, son coin est un angle droit : le modèle */
       atelierGp62PE(c);
@@ -142,12 +142,12 @@ FILMS['angle-droit']=function(outils){
   }
   /* Q2 : l'établi, une règle graduée, une équerre, un compas → B */
   function question2(c,T){ const enR=T>=r2; atelierGp62PE(c);
-    c.fillStyle='#b5835a'; c.fillRect(-105,240,620,370); c.strokeStyle='#7f5539'; c.lineWidth=6; c.strokeRect(-105,240,620,370);
-    regleRD(c,-60,285,32,{n:14,avant:20,lueurs:{},bord:enR&&T>=tRegleR&&T<tCompasR?1:0});
+    c.fillStyle='#b5835a'; c.fillRect(-105,240,560,370); c.strokeStyle='#7f5539'; c.lineWidth=6; c.strokeRect(-105,240,560,370);
+    regleRD(c,-60,285,32,{n:12,avant:20,lueurs:{},bord:enR&&T>=tRegleR&&T<tCompasR?1:0});
     equerreFA(c,-60,575,{a:0,sens:1,L1:260,L2:200,lueurCoin:enR&&T>=tPorteR&&T<tRegleR?1:0});
-    compasFA(c,370,520,95,{a:0,lueurPointe:enR&&T>=tCompasR?1:0});
-    if(enR&&T>=tCerclesR){ c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.arc(370,520,95,-Math.PI,-Math.PI+2*Math.PI*entreE(T,tCerclesR,tCerclesR+.8)); c.stroke(); }
-    if(!enR){ victorGp62PE(c,470,712,.28); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
+    compasFA(c,330,495,95,{a:0,h:145,lueurPointe:enR&&T>=tCompasR?1:0});
+    if(enR&&T>=tCerclesR){ c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.arc(330,495,95,-Math.PI,-Math.PI+2*Math.PI*entreE(T,tCerclesR,tCerclesR+.8)); c.stroke(); }
+    if(!enR){ victorGp62PE(c,507,712,.28); if(T>=tInstrQ) rondNombreE(c,'?',200,150,50,{z:zoom(T,tInstrQ,.5),coul:ORANGE}); return; }
     if(T>=tPorteR) ecrireGp62P(c,"l'équerre : un angle droit",200,60,50,VERT,570);
     if(T>=tLongueursR) ecrireGp62P(c,'✗ la règle : des longueurs',200,125,48,ROUGE,570);
     if(T>=tCerclesR) ecrireGp62P(c,'✗ le compas : des cercles',200,190,48,ROUGE,570);
