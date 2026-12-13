@@ -51,7 +51,7 @@ FILMS['perpendiculaires']=function(outils){
       balleGp65E(c,700,420,30);
       if(T>=tCoin0&&T<tFond0) halo_RD(c,CX,CY,70,1);
       if(T>=tFond0) etiquetteME(c,'ligne de fond',700,660,50,{z:zoom(T,tFond0,.45),coul:ORANGE});
-      if(T>=tCote0) etiquetteME(c,'ligne de côté',420,110,50,{z:zoom(T,tCote0,.45),coul:ORANGE});
+      if(T>=tCote0) etiquetteME(c,'ligne de côté',480,110,50,{z:zoom(T,tCote0,.45),coul:ORANGE});
       if(T>=tIci0) halo_RD(c,X,Y,60,1);
       if(T>=tEquerre0) equerreFA(c,560,520,{a:0,sens:1,L1:380,L2:250,z:zoom(T,tEquerre0,.5)});
       tab.maj(); return; }
@@ -61,7 +61,7 @@ FILMS['perpendiculaires']=function(outils){
     if(T>=tCoupentR){ halo_RD(c,X,Y,56,1); etiquetteME(c,'elles se coupent',720,140,54,{z:zoom(T,tCoupentR,.45),coul:BLEU}); }
     if(T>=tDroitR){ codeFA(c,[CX,CY],[CX+100,CY],[CX,CY-100],{t:46,u:entreE(T,tDroitR,tDroitR+.5)}); etiquetteME(c,'angle droit',720,250,54,{z:zoom(T,tDroitR,.45),coul:VERT}); }
     if(T>=tPerpR) etiquetteME(c,'perpendiculaires',720,370,56,{z:zoom(T,tPerpR,.45),coul:VERT,lueur:1});
-    if(T>=tLongueurR){ const v=entreE(T,tLongueurR,tLongueurR+1.6); balleGp65E(c,400+500*v,500-300*v-160*Math.sin(v*Math.PI),28); }
+    if(T>=tLongueurR){ const v=entreE(T,tLongueurR,tLongueurR+1.6); balleGp65E(c,760+240*v,680-180*v-120*Math.sin(v*Math.PI),28); }
     tab.maj();
   }
 
