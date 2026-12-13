@@ -119,15 +119,15 @@ FILMS['codage-segments']=function(outils){
     tab.maj();
   }
   /* Q1 : rectangle ; haut 2 traits 8 cm, gauche 1 trait 5 cm, bas 2 traits ? → 8 cm */
-  const PQ=rectPtsFA(50,240,400,210);   /* 0 haut gauche, 1 haut droit, 2 bas droit, 3 bas gauche */
+  const PQ=rectPtsFA(100,240,320,210);   /* 0 haut gauche, 1 haut droit, 2 bas droit, 3 bas gauche */
   function question1(c,T){ const enR=T>=r1, l={};
     if(enR&&T>=tTraitsR&&T<tCinqR){ l[0]=JA_L; l[2]=JA_L; } if(enR&&T>=tSeulR&&T<tTreizeR) l[3]=BLEU_L;
     plaqueGp64PE(c,PQ,[2,1,2,1],{lueurs:l});
-    coteFA(c,...PQ[0],...PQ[1],cm(8),{dec:56,taille:52,coul:'#1864ab'});
-    coteFA(c,...PQ[3],...PQ[0],cm(5),{dec:70,taille:52,coul:'#1864ab'});
-    if(!enR||T<tHuitR2){ if(T>=tInterQ||enR) rondNombreE(c,'?',250,515,40,{z:enR?1:zoom(T,tInterQ,.5),coul:ORANGE}); }
-    else coteFA(c,...PQ[2],...PQ[3],cm(8),{dec:56,taille:52,coul:VERT,lueur:1});
-    if(!enR){ aliceGp64PE(c,470,712,.34); return; }
+    coteFA(c,...PQ[0],...PQ[1],cm(8),{dec:72,taille:48,coul:'#1864ab'});
+    coteFA(c,...PQ[3],...PQ[0],cm(5),{dec:95,taille:48,coul:'#1864ab'});
+    if(!enR||T<tHuitR2){ if(T>=tInterQ||enR) rondNombreE(c,'?',260,535,40,{z:enR?1:zoom(T,tInterQ,.5),coul:ORANGE}); }
+    else coteFA(c,...PQ[2],...PQ[3],cm(8),{dec:72,taille:48,coul:VERT,lueur:1});
+    if(!enR){ aliceGp64PE(c,470,690,.3); return; }
     if(T>=tCinqR) ecrireGp64P(c,`✗ 5${NBSP}cm${NBSP}: 1 seul trait`,200,632,44,RG,600);
     if(T>=tTreizeR) ecrireGp64P(c,`✗ 13 = 8 + 5`,200,686,44,RG,600);
   }
@@ -136,7 +136,7 @@ FILMS['codage-segments']=function(outils){
   function question2(c,T){ const enR=T>=r2, l={};
     if(enR&&T>=tTrait1R){ l[1]=BLEU_L; l[3]=BLEU_L; } if(enR&&T>=tTraits2R){ l[0]=OR_L; l[2]=OR_L; }
     plaqueGp64PE(c,P2,[2,1,2,1],{lueurs:l});
-    if(!enR){ aliceGp64PE(c,470,712,.3); if(T>=tEgauxQ) rondNombreE(c,'?',200,405,44,{z:zoom(T,tEgauxQ,.5),coul:ORANGE}); return; }
+    if(!enR){ aliceGp64PE(c,470,690,.3); if(T>=tEgauxQ) rondNombreE(c,'?',200,405,44,{z:zoom(T,tEgauxQ,.5),coul:ORANGE}); return; }
     if(T>=tMessageR) ecrireGp64P(c,'1 trait ≠ 2 traits',200,150,58,RG,600);
     if(T>=tEgauxR) ecrireGp64P(c,'✗ C : codés pareil = égaux',200,650,44,RG,600);
   }
