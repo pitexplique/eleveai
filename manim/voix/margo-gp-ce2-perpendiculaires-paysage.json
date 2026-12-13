@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est ferrailleur : il attache des barres de fer en grille, avant qu'on coule le béton. Ses barres doivent se croiser bien droit.",
+  "01-def": "Deux droites sont perpendiculaires quand elles se coupent en formant un angle droit.",
+  "02-deux": "Il faut les deux : elles se coupent, et l'angle est droit. Deux barres qui se croisent de travers ne sont pas perpendiculaires.",
+  "03-rectangle": "Dans ce rectangle A B C D, les côtés A B et B C se rejoignent au sommet B, en formant un angle droit : ils sont perpendiculaires.",
+  "04-question": "Question ! Quel côté est perpendiculaire au côté A B ? A : le côté C D. B : le côté B C. C : aucun. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! B C rejoint A B au sommet B, avec un angle droit. Et C D, c'est le côté d'en face : il ne touche jamais A B, il ne peut pas lui être perpendiculaire ! Le côté A D aussi est perpendiculaire à A B, au sommet A, mais il n'était pas dans les choix.",
+  "05-question": "Question ! Ces deux barres se croisent, mais l'équerre laisse un jour. Sont-elles perpendiculaires ? A : oui, elles se coupent. B : oui, elles sont bien droites. C : non, l'angle n'est pas droit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Elles se coupent, mais l'équerre laisse un jour : l'angle n'est pas droit. A oublie la moitié de la règle : se couper ne suffit pas ! Et B : des barres bien droites peuvent quand même se croiser de travers !",
+  "06-appris": "Deux droites sont perpendiculaires quand elles se coupent en formant un angle droit. Les deux à la fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

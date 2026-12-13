@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik est échafaudeur : il monte des échafaudages le long des murs. Pour qu'ils ne bougent pas, il pose des barres en diagonale.",
+  "01-triangle": "Le poteau, le plancher et la barre en diagonale forment un triangle. Le poteau et le plancher font un angle droit : c'est un triangle rectangle.",
+  "02-def": "Un triangle rectangle, c'est un triangle qui a un angle droit. Le mot rectangle annonce l'angle droit.",
+  "03-place": "L'angle droit peut être en bas, en haut, ou sur le côté : le triangle reste rectangle.",
+  "04-question": "Question ! Malik se demande : un triangle peut avoir combien d'angles droits, au maximum ? A : un. B : trois. C : deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un seul. Avec deux angles droits, les deux côtés monteraient tout droit, sans jamais se rejoindre : le triangle ne se fermerait pas !",
+  "05-question": "Question ! Lequel est un triangle rectangle ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Son angle droit est en haut, mais il en a un : c'est un triangle rectangle. A et B n'ont aucun angle droit : l'équerre laisse un jour partout !",
+  "06-appris": "Un triangle rectangle a un angle droit, un seul au maximum, et il peut être n'importe où.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

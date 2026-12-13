@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nora est enseigniste : elle fabrique les enseignes des magasins, en bois ou en métal. Aujourd'hui, elle trace un carré à découper.",
+  "01-liste": "Pour un carré de cinquante centimètres de côté, il faut deux choses : la bonne longueur, avec la règle graduée, et les angles droits, avec l'équerre.",
+  "02-etapes": "Elle trace un côté à la règle. Au bout, l'équerre donne l'angle droit. Elle mesure le côté suivant, et elle continue jusqu'au quatrième.",
+  "03-verifier": "À la fin, elle vérifie les quatre côtés et les quatre angles droits.",
+  "04-question": "Question ! Pour construire ce carré, de quoi Nora a-t-elle besoin ? A : la règle graduée et l'équerre. B : la règle graduée seulement. C : le compas seulement. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! La règle graduée donne les longueurs, l'équerre les angles droits. Avec la règle seule, les angles pourraient pencher. Et le compas trace des cercles !",
+  "05-question": "Question ! Une apprentie trace quatre côtés de cinquante centimètres, sans équerre. Qu'obtient-elle à coup sûr ? A : toujours un carré. B : quatre côtés égaux, peut-être pas un carré. C : un rectangle pas carré. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre côtés égaux, oui. Mais sans équerre, rien ne garantit les angles droits : la figure peut pencher, et faire un losange. A oublie les angles !",
+  "06-appris": "Pour construire un carré ou un rectangle, la règle graduée donne les longueurs, l'équerre les angles droits. Et je vérifie à la fin.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

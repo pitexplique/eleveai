@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard est clôturier : il plante les poteaux des clôtures autour des prés. Ses poteaux doivent être bien alignés.",
+  "01-alignes": "Vu de haut, chaque poteau est un point. Trois points sont alignés quand la même règle les touche tous les trois.",
+  "02-segment": "Un segment s'arrête à ses deux extrémités. Une droite, elle, continue sans fin des deux côtés : on n'en dessine qu'un morceau.",
+  "03-oeil": "Attention : l'œil se trompe. On pose la règle sur deux points, et on regarde le troisième. Ici, un tout petit espace : ils ne sont pas alignés.",
+  "04-question": "Question ! Gaspard pose sa règle sur deux poteaux. Sous le poteau du milieu, il reste un tout petit espace. Les trois poteaux sont-ils alignés ? A : oui, le petit espace ne compte pas. B : non, ils ne sont pas alignés. C : il faut regarder de plus loin. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La règle touche deux poteaux, mais pas le troisième : ils ne sont pas alignés. Presque aligné, ce n'est pas aligné ! Et C, c'est faire confiance à l'œil : c'est la règle qui décide !",
+  "05-question": "Question ! Gaspard tend un fil de fer entre deux poteaux. Le fil s'arrête aux deux poteaux. En géométrie, c'est quoi ? A : un segment. B : une droite. C : un point. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le fil s'arrête aux deux poteaux : il a deux extrémités, c'est un segment. Une droite, elle, ne s'arrête jamais ! Et un point, c'est un seul endroit, sans longueur.",
+  "06-appris": "Trois points sont alignés quand la règle les touche tous les trois. Un segment a deux extrémités. Une droite continue sans fin.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

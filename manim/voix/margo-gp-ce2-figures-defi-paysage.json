@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Simon est orfèvre : il travaille l'argent à la main, au marteau et à la scie. Il découpe des plaques pour faire des bijoux.",
+  "01-defi": "Pour nommer une figure, on regarde ses côtés et ses angles, jamais sa position.",
+  "02-pointe": "Cette plaque est posée sur la pointe. Elle a toujours quatre côtés égaux et quatre angles droits : c'est un carré.",
+  "03-diagonale": "Un trait qui relie deux sommets opposés s'appelle une diagonale.",
+  "04-question": "Question ! Simon coupe la plaque carrée en deux, en suivant la diagonale. Qu'obtient-il ? A : deux triangles rectangles. B : deux rectangles. C : deux carrés plus petits. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Chaque morceau a trois côtés : ce sont des triangles. Et chacun garde un angle droit du carré : deux triangles rectangles. Deux rectangles, c'est en coupant par le milieu, d'un côté au côté d'en face !",
+  "05-question": "Question ! Léa dit : un carré. Kevin dit : un losange, car il est sur la pointe. Malia dit : un rectangle, car il a quatre angles droits. Qui donne le nom le plus précis ? A : Kevin. B : Malia. C : Léa. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre côtés égaux et quatre angles droits : c'est un carré, même sur la pointe. Kevin s'est laissé tromper par la position, et Malia n'a regardé que les angles !",
+  "06-appris": "Dans un défi, je regarde les côtés et les angles, jamais la position. Et je donne le nom le plus précis.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

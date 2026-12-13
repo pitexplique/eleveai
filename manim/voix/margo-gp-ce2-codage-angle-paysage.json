@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Romane est coffreuse : elle fabrique avec des planches les moules où l'on coule le béton. Elle suit toujours son plan.",
+  "01-carre": "Sur le plan, ce petit carré dans un coin, c'est un codage. Il veut dire : cet angle est droit.",
+  "02-message": "Le codage n'est pas une question : c'est une information. Pas besoin de vérifier : l'angle est droit.",
+  "03-compter": "Ce moule a un petit carré dans chaque coin : un, deux, trois, quatre. Quatre angles droits codés.",
+  "04-question": "Question ! Sur ce plan, combien d'angles droits sont codés ? A : deux. B : cinq. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je compte les petits carrés : un, deux. La pointe du toit a l'air droite, mais elle n'a pas de codage : on ne la compte pas ! Et cinq, ce sont tous les coins du moule.",
+  "05-question": "Question ! Ce coin porte un petit carré. Romane doit-elle le vérifier à l'équerre ? A : oui, toujours. B : seulement si c'est penché. C : non, le codage le dit déjà. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le petit carré dit que l'angle est droit : c'est une information sûre. Et B, c'est un piège : penché ou pas, le codage suffit !",
+  "06-appris": "Un petit carré dans un coin dit que l'angle est droit. C'est une information. Et on ne compte que les angles codés.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

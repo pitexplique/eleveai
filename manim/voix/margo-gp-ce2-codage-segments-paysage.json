@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Alice est zingueuse : elle découpe et plie des plaques de zinc pour faire les gouttières. Son plan porte des petits traits.",
+  "01-trait": "Quand deux côtés portent le même petit trait, ils ont la même longueur.",
+  "02-deux-traits": "Ici, deux côtés ont un trait, et les deux autres ont deux traits. Les côtés sont égaux deux par deux. Mais un trait et deux traits, ce n'est pas la même longueur.",
+  "03-reporter": "Ce côté mesure six centimètres. L'autre porte le même trait : il mesure aussi six centimètres, sans sortir la règle.",
+  "04-question": "Question ! Combien mesure le côté marqué d'un point d'interrogation ? A : cinq centimètres. B : treize centimètres. C : huit centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le côté inconnu porte deux traits, comme le côté de huit centimètres : il mesure huit centimètres. Cinq, c'est le côté à un seul trait. Et treize, c'est huit plus cinq : pas besoin d'additionner !",
+  "05-question": "Question ! Les quatre côtés de cette plaque sont-ils égaux ? A : non, égaux deux par deux. B : oui, tous les quatre. C : non, aucun n'est égal. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Les côtés à un trait sont égaux entre eux, et les côtés à deux traits aussi. Mais un trait et deux traits, ce n'est pas le même message ! Et C oublie que les côtés codés pareil sont égaux.",
+  "06-appris": "Même codage, même longueur. Un trait et deux traits, ce sont deux longueurs différentes. Et le codage évite de mesurer.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

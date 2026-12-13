@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sarah est émailleuse : elle colore des plaques de métal avec de l'émail, puis les fait cuire au four. Ses plaques ont des formes différentes.",
+  "01-quatre": "Voici ses plaques : un carré, un rectangle, un triangle et un cercle.",
+  "02-cotes": "Le triangle a trois côtés et trois sommets. Le carré a quatre côtés égaux et quatre angles droits. Le rectangle a quatre angles droits, et ses côtés opposés sont égaux.",
+  "03-cercle": "Le cercle est une ligne courbe : il n'a aucun côté, et aucun sommet.",
+  "04-question": "Question ! Quelle plaque a quatre côtés égaux et quatre angles droits ? A : le rectangle. B : le triangle. C : le carré. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le carré a les deux : quatre côtés égaux et quatre angles droits. Le rectangle a bien quatre angles droits, mais ses côtés ne sont pas forcément tous égaux !",
+  "05-question": "Question ! Cette plaque, posée de travers, a quatre angles droits et ses côtés opposés égaux. Qu'est-ce que c'est ? A : un losange. B : un rectangle. C : un triangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre angles droits, côtés opposés égaux : c'est un rectangle, même penché. Si on tourne la feuille, il est bien droit. Le losange, lui, a quatre côtés égaux !",
+  "06-appris": "Pour reconnaître une figure, je regarde ses côtés et ses angles, jamais la façon dont elle est posée.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

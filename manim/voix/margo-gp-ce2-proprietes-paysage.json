@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucie est matelassière : elle coud les matelas à la main, avec de grandes aiguilles. Ses matelas ont la forme d'un rectangle.",
+  "01-opposes": "Dans un rectangle, les côtés opposés, ceux qui se font face, ont la même longueur. Ici, cent quatre-vingt-dix centimètres en haut et en bas, quatre-vingt-dix à gauche et à droite.",
+  "02-pas-quatre": "Mais la longueur et la largeur sont différentes : les quatre côtés ne sont pas égaux.",
+  "03-carre": "Dans un carré, au contraire, les quatre côtés sont égaux. Un côté mesure quarante centimètres ? Les trois autres aussi.",
+  "04-question": "Question ! Combien mesure le côté du bas de ce matelas ? A : soixante-dix centimètres. B : cent vingt centimètres. C : cent quatre-vingt-dix centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le côté du bas fait face au côté du haut : cent vingt centimètres. Soixante-dix, c'est la largeur, le côté d'à côté. Et cent quatre-vingt-dix, c'est cent vingt plus soixante-dix : on ne demandait pas d'additionner !",
+  "05-question": "Question ! L'apprenti de Lucie dit : dans un rectangle, les quatre côtés sont égaux. A-t-il raison ? A : non, pas forcément. B : oui, toujours. C : oui, s'il est penché. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans un rectangle, les côtés opposés sont toujours égaux. Les quatre côtés sont égaux seulement quand c'est un carré. Et penché ou pas, ça ne change rien.",
+  "06-appris": "Le rectangle a ses côtés opposés égaux. Le carré a ses quatre côtés égaux. Et tous les deux ont quatre angles droits.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

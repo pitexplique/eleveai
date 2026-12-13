@@ -1,0 +1,21 @@
+{
+  "voix": "margo-gp-ce2-{ep}-short",
+  "sons": "public/sons/margo-gp-ce2-{ep}-short",
+  "sortie": "manim/sorties/margo-gp/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-gp-ce2-{ep}-short",
+  "episodes": {
+    "alignement": "61",
+    "angle-droit": "62",
+    "codage-angle": "63",
+    "codage-segments": "64",
+    "perpendiculaires": "65",
+    "droites-defi": "66",
+    "figures": "67",
+    "triangle-rectangle": "68",
+    "losange": "69",
+    "proprietes": "70",
+    "construire": "71",
+    "cercle": "72",
+    "figures-defi": "73"
+  }
+}

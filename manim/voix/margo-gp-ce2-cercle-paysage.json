@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe est chapelière : elle fabrique des chapeaux à la main. Pour le bord d'un chapeau, elle trace un cercle sur le feutre.",
+  "01-compas": "Elle prend un grand compas. Elle plante la pointe sur le centre, et fait tourner le crayon sans changer l'écartement.",
+  "02-rayon": "Le rayon va du centre au bord. Le diamètre traverse le cercle en passant par le centre : il vaut deux rayons.",
+  "03-ecart": "L'écartement du compas, c'est le rayon.",
+  "04-question": "Question ! Où Agathe doit-elle planter la pointe du compas ? A : sur le bord. B : n'importe où. C : sur le centre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La pointe reste sur le centre, sans bouger : tous les points du cercle sont à la même distance du centre. Sur le bord, on tracerait un autre cercle, mal placé !",
+  "05-question": "Question ! Le bord du chapeau a un diamètre de quarante centimètres. De combien Agathe écarte-t-elle son compas ? A : quatre-vingts centimètres. B : vingt centimètres. C : quarante centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! L'écartement, c'est le rayon, la moitié du diamètre : quarante divisé par deux, vingt centimètres. Avec quarante, le cercle serait deux fois trop grand. Et quatre-vingts, c'est le double, au lieu de la moitié !",
+  "06-appris": "On plante la pointe sur le centre. L'écartement du compas, c'est le rayon. Et le diamètre vaut deux rayons.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
