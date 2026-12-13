@@ -76,7 +76,7 @@ FILMS['duree-probleme']=function(outils){
   const finTitre=tJe0-.08;
   const BL=CRAIE.blanc, JA=CRAIE.jaune, OR='#ffa94d', BLEU='#74c0fc', RG='#ff8787', VE='#8ce99a';
   const zz=(T,t)=>zoom(T,t,.45), U=(T,a,b)=>entreE(T,a,b);
-  const X0=130, X1=920, xm=mn=>X0+(X1-X0)*mn/55;
+  const X0=170, X1=850, /* droite raccourcie : « 14 h 10 » et « 15 h 05 » (lueur comprise) à ≥ 15 px des bords du panneau (correction HD) */ xm=mn=>X0+(X1-X0)*mn/55;
   const sombre=(c,x,y,w,h)=>{ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(x,y,w,h,32); c.fill(); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
