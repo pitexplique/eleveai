@@ -14,6 +14,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import DefisSimulateur, { type DefiSimulateur } from "@/components/simulateurs/DefisSimulateur";
+// Les prévisions GARDÉES (13/12/2026, Frédéric : « garde en mémoire la
+// prévision et on compare après avec la vraie trajectoire »).
+import PREVISIONS_ARCHIVEES from "@/lib/cyclones/previsions-archivees.json";
 
 // ── Les défis de la vigie (règle du 18/07 : chaque simulateur a les siens) ───
 // Les nombres viennent des VRAIS cyclones de la carte (Belal, Gamède) : la
@@ -163,6 +166,43 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       return n;
     };
 
+    // ── LES NUAGES DU TOURBILLON (13/12/2026, Frédéric) ─────────────────────
+    // Des bandes de nuages en spirale autour d'un œil, « effilochées » par un
+    // bruit (feTurbulence) comme sur les images satellite ; le groupe tourne
+    // dans le sens HORAIRE (hémisphère sud) via .simcy-spin.
+    const defs = el("defs", {});
+    const filtre = el("filter", { id: "simcy-nuages", x: "-30%", y: "-30%", width: "160%", height: "160%" }, defs);
+    el("feTurbulence", { type: "fractalNoise", baseFrequency: 0.09, numOctaves: 3, seed: 7, result: "bruit" }, filtre);
+    el("feDisplacementMap", { in: "SourceGraphic", in2: "bruit", scale: 9, xChannelSelector: "R", yChannelSelector: "G", result: "effiloche" }, filtre);
+    el("feGaussianBlur", { in: "effiloche", stdDeviation: 1.6 }, filtre);
+    const degrade = el("radialGradient", { id: "simcy-cdo" }, defs);
+    el("stop", { offset: "0%", "stop-color": "#ffffff", "stop-opacity": 0.95 }, degrade);
+    el("stop", { offset: "70%", "stop-color": "#eef6fb", "stop-opacity": 0.75 }, degrade);
+    el("stop", { offset: "100%", "stop-color": "#eef6fb", "stop-opacity": 0 }, degrade);
+    function nuages(parent: Element, rayon: number) {
+      const g = el("g", { filter: "url(#simcy-nuages)" }, parent);
+      // Les bandes spirales : larges et denses au centre, fines et pâles au bout.
+      for (let bras = 0; bras < 5; bras++) {
+        for (let couche = 0; couche < 3; couche++) {
+          let d = "";
+          for (let i = 0; i <= 30; i++) {
+            const t = i / 30;
+            const ang = (bras * 2 * Math.PI) / 5 + t * 3.1 + couche * 0.12;
+            const r = rayon * (0.32 + t * (1.05 + couche * 0.08));
+            d += (i ? "L" : "M") + (Math.cos(ang) * r).toFixed(1) + "," + (Math.sin(ang) * r).toFixed(1);
+          }
+          el("path", {
+            d, fill: "none", stroke: "#eef6fb", "stroke-linecap": "round",
+            "stroke-width": Math.max(2, rayon * (0.28 - couche * 0.07)),
+            opacity: 0.55 - couche * 0.14,
+          }, g);
+        }
+      }
+      // La masse nuageuse centrale, et l'œil (trou sombre et net).
+      el("circle", { cx: 0, cy: 0, r: rayon * 0.5, fill: "url(#simcy-cdo)" }, g);
+      el("circle", { cx: 0, cy: 0, r: Math.max(3.5, rayon * 0.09), fill: "#0c2438", stroke: "rgba(255,255,255,0.9)", "stroke-width": 1.2 }, parent);
+    }
+
     // ── Fond : quadrillage 5°, Madagascar, les îles ────────────────────────
     const fond = el("g", {});
     for (let lon = 40; lon <= 70; lon += 5) {
@@ -228,27 +268,70 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       ligne(c.trace, { stroke: "#ff3b30", "stroke-width": 3.5, opacity: 0.95 });
       c.trace.forEach((p) => el("circle", { cx: toX(p.lon), cy: toY(p.lat), r: 2.4, fill: "#ff3b30" }, coucheDirect));
       const x = toX(c.position.lon), y = toY(c.position.lat);
+      const vortex = el("g", { transform: `translate(${x},${y})` }, coucheDirect);
+      const tourne = el("g", { class: "simcy-spin" }, vortex) as SVGGElement;
+      tourne.style.setProperty("--simcy-rot", CATS[3].rot);
+      nuages(tourne, CATS[3].rayon);
       const pulse = el("circle", { cx: x, cy: y, r: 10, fill: "none", stroke: "#ff3b30", "stroke-width": 2 }, coucheDirect);
       el("animate", { attributeName: "r", values: "8;22;8", dur: "2.4s", repeatCount: "indefinite" }, pulse);
       el("animate", { attributeName: "opacity", values: "1;0.1;1", dur: "2.4s", repeatCount: "indefinite" }, pulse);
-      el("circle", { cx: x, cy: y, r: 6, fill: "#ff3b30", stroke: "#fff", "stroke-width": 1.5 }, coucheDirect);
-      const gauche = x > W - 260;
-      const t = el("text", { x: x + (gauche ? -14 : 14), y: y - 10, fill: "#ff6b61", "font-size": 16, "font-weight": 800, "text-anchor": gauche ? "end" : "start" }, coucheDirect);
+      el("circle", { cx: x, cy: y, r: 4, fill: "#ff3b30", stroke: "#fff", "stroke-width": 1.2 }, coucheDirect);
+      const gauche = x > W - 320;
+      const t = el("text", { x: x + (gauche ? -92 : 92), y: y - 4, fill: "#ff6b61", "font-size": 16, "font-weight": 800, "text-anchor": gauche ? "end" : "start" }, coucheDirect);
       t.textContent = c.nom + " · EN DIRECT";
-      el("text", { x: x + (gauche ? -14 : 14), y: y + 9, fill: "#ffb3ad", "font-size": 12.5, "text-anchor": gauche ? "end" : "start" }, coucheDirect).textContent =
+      el("text", { x: x + (gauche ? -92 : 92), y: y + 15, fill: "#ffb3ad", "font-size": 12.5, "text-anchor": gauche ? "end" : "start" }, coucheDirect).textContent =
         c.position.date + " — à " + Math.round(km(c.position, REUNION)).toLocaleString("fr-FR") + " km de La Réunion";
     };
+    // « 14/12 00:00 UTC » → heures (pour l'écart dans le temps).
+    const enHeures = (date: string, annee: number) => {
+      const m = date.match(/^(\d{2})\/(\d{2}) (\d{2}):(\d{2})/);
+      return m ? Date.UTC(annee, +m[2] - 1, +m[1], +m[3], +m[4]) / 3_600_000 : NaN;
+    };
+    // La prévision gardée (JAUNE pointillé) face à la vraie trace (ROUGE) :
+    // à chaque date prévue déjà vécue, un trait relie le prévu au réel et on
+    // mesure l'écart en km — les maths de la vigie qui se trompe un peu.
+    const dessineArchive = (a: (typeof PREVISIONS_ARCHIVEES)[number], trace: (P & { date: string })[]) => {
+      const pts = a.points;
+      el("polyline", { points: pts.map((p) => toX(p.lon) + "," + toY(p.lat)).join(" "), fill: "none", stroke: "#ffd23f", "stroke-width": 2.2, "stroke-dasharray": "8 5", opacity: 0.9 }, coucheDirect);
+      const reel = new Map(trace.map((p) => [p.date, p]));
+      const t0 = enHeures(a.bulletin, a.annee);
+      const ecarts: string[] = [];
+      pts.forEach((p) => {
+        const r = reel.get(p.date);
+        el("circle", { cx: toX(p.lon), cy: toY(p.lat), r: 3.2, fill: "#071825", stroke: "#ffd23f", "stroke-width": 1.6 }, coucheDirect);
+        const h = Math.round(enHeures(p.date, a.annee) - t0);
+        if (!r || h <= 0) return;
+        el("line", { x1: toX(p.lon), y1: toY(p.lat), x2: toX(r.lon), y2: toY(r.lat), stroke: "#ffd23f", "stroke-width": 1.4, opacity: 0.8 }, coucheDirect);
+        ecarts.push(`+${h} h : <b>${Math.round(km(p, r)).toLocaleString("fr-FR")} km</b>`);
+      });
+      // L'étiquette au dernier point prévu encore DANS la carte.
+      const d = [...pts].reverse().find((p) => toX(p.lon) < W - 20) ?? pts[0];
+      el("text", { x: toX(d.lon) - 6, y: toY(d.lat) + 22, fill: "#ffd23f", "font-size": 12.5, "font-weight": 700, "text-anchor": "end" }, coucheDirect).textContent =
+        "prévision gardée du " + a.bulletin.slice(0, 5);
+      return ecarts.length
+        ? `<br><span style="color:#ffd23f">Prévision gardée du ${a.bulletin} (jaune) face à la réalité — écart : ${ecarts.join(" · ")}</span>`
+        : `<br><span style="color:#ffd23f">Prévision gardée du ${a.bulletin} (jaune) : on la comparera à la vraie trace quand il sera passé.</span>`;
+    };
+
     fetch("/api/cyclone-direct")
       .then((r) => r.json())
       .then((j: { ok: boolean; cyclones: Direct[] }) => {
-        if (!vivant || !j.ok || !j.cyclones?.length) return;
+        if (!vivant) return;
+        if (!j.ok || !j.cyclones?.length) {
+          // Plus de cyclone en direct : la prévision gardée reste visible.
+          PREVISIONS_ARCHIVEES.forEach((a) => dessineArchive(a, []));
+          return;
+        }
         j.cyclones.forEach(dessineDirect);
         const c = j.cyclones[0];
         const d = Math.round(km(c.position, REUNION));
         const encart = $("simcy-direct");
         $("simcy-direct-txt").innerHTML =
           `<strong>${c.nom.replace(/[<>&"]/g, "")}</strong> est à <strong>${d.toLocaleString("fr-FR")} km</strong> de La Réunion ` +
-          `(bulletin ${c.position.date}). En rouge : sa trace ; en pointillé : la prévision.`;
+          `(bulletin ${c.position.date}). En rouge : sa trace ; en pointillé : la prévision.` +
+          PREVISIONS_ARCHIVEES.filter((a) => a.nom === c.nom)
+            .map((a) => dessineArchive(a, j.cyclones.find((x) => x.nom === a.nom)?.trace ?? []))
+            .join("");
         encart.classList.remove("hidden");
         // Rejouer sa VRAIE trace (le passé, jamais la prévision) dans la machine.
         const route = c.trace.filter((p) => p.lon <= LON1 - 0.5 && p.lat <= LAT0 && p.lat >= LAT1);
@@ -312,17 +395,7 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
       const rayon = CATS[catIdx].rayon;
       spinG.innerHTML = "";
       spinG.style.setProperty("--simcy-rot", CATS[catIdx].rot);
-      for (let bras = 0; bras < 4; bras++) {
-        let d = "";
-        for (let i = 0; i <= 22; i++) {
-          const t = i / 22;
-          const ang = (bras * Math.PI) / 2 + t * 2.4;
-          const r = 5 + t * rayon;
-          d += (i ? "L" : "M") + (Math.cos(ang) * r).toFixed(1) + "," + (Math.sin(ang) * r).toFixed(1);
-        }
-        el("path", { d, fill: "none", stroke: "rgba(232,244,250,0.85)", "stroke-width": 3.4, "stroke-linecap": "round", opacity: 0.85 }, spinG);
-      }
-      el("circle", { cx: 0, cy: 0, r: 4.5, fill: "#071825", stroke: "#fff", "stroke-width": 1.6 }, spinG);
+      nuages(spinG, rayon);
     }
 
     // ── État ───────────────────────────────────────────────────────────────
