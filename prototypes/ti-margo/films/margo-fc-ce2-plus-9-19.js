@@ -46,17 +46,20 @@ function margoFc42E(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s);
   c.strokeStyle='#2b8a3e'; c.lineWidth=4; c.beginPath(); c.arc(0,-178,14,.15*Math.PI,.85*Math.PI); c.stroke();
   c.restore(); }
 /* La droite des nombres de a à b graduée de 10 en 10 : marques = [[v, texte, couleur, instant, dy]] ; renvoie x(v) */
-function droiteFc42E(c,X0,X1,Y,a,b,marques,T,taille=50){ const xv=v=>X0+(X1-X0)*(v-a)/(b-a); c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0-20,Y); c.lineTo(X1+20,Y); c.stroke();
+function droiteFc42E(c,X0,X1,Y,a,b,marques,T,taille=50,unite=null){ const G=unite?unite[2]:0, u0=unite?unite[0]:a, u1=unite?unite[1]:a, pas=(X1-X0-G)/((b-a)-(u1-u0));
+  const xv=v=>!unite||v<=u0?X0+(v-a)*pas:v>=u1?X0+(u0-a)*pas+G+(v-u1)*pas:X0+(u0-a)*pas+G*(v-u0)/(u1-u0); c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0-20,Y); c.lineTo(X1+20,Y); c.stroke();
   for(let v=Math.ceil(a/10)*10;v<=b;v+=10){ c.lineWidth=3; c.beginPath(); c.moveTo(xv(v),Y-10); c.lineTo(xv(v),Y+10); c.stroke(); }
   for(const [v,txt,coul,t,dy=0] of marques){ if(T<t) continue; const x=xv(v); c.lineWidth=5; c.beginPath(); c.moveTo(x,Y-18); c.lineTo(x,Y+18); c.stroke();
     if(dy){ c.lineWidth=2; c.beginPath(); c.moveTo(x,Y+20); c.lineTo(x,Y+20+dy); c.stroke(); }
     ecrire(c,txt,x,Y+50+dy,taille*Math.min(1.06,zoom(T,t,.4)),coul); }
   return xv; }
 /* Un bond orange de va à vb, vers la droite ou vers la gauche (u = 0..1 tracé), étiquette au sommet */
-function bondFc42E(c,xv,Y,va,vb,u,txt,h=80){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1;
-  c.strokeStyle='#f76707'; c.lineWidth=7; c.lineCap='round'; c.beginPath();
-  for(let i=0;i<=40*u;i++){ const s=i/40, x=xa+(xb-xa)*s, y=Y-8-4*h*s*(1-s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
-  if(u>=1){ c.fillStyle='#f76707'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-26); c.lineTo(xb+4*sg,Y-28); c.closePath(); c.fill(); etiquetteME(c,txt,xm,Y-h-38,46,{coul:'#d9480f'}); } }
+/* pont = bords presque verticaux (grand bond qui en abrite un petit) ; petit = étiquette posée juste au-dessus de son arc */
+function bondFc42E(c,xv,Y,va,vb,u,txt,h=80,{pont=false,petit=false}={}){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1, L=Math.abs(xb-xa);
+  const forme=s=>{ if(!pont) return 4*s*(1-s); const d=Math.min(s,1-s)*L/25; const k=Math.min(1,d); return k*k*(3-2*k); };
+  c.strokeStyle='#f76707'; c.lineWidth=petit?8:7; c.lineCap='round'; c.beginPath();
+  for(let i=0;i<=120*u;i++){ const s=i/120, x=xa+(xb-xa)*s, y=Y-8-h*forme(s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+  if(u>=1){ c.fillStyle='#f76707'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-26); c.lineTo(xb+4*sg,Y-28); c.closePath(); c.fill(); etiquetteME(c,txt,xm,petit?Y-h-48:Y-h-38,petit?44:46,{coul:'#d9480f'}); } }
 
 FILMS['plus-9-19']=function(outils){
   const NBSP=' ';
@@ -76,7 +79,7 @@ FILMS['plus-9-19']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tToiC=mc('toi'), t56C=mc('cinquante-six'), tPlusC=mc('plus'), t18C=mc('dix-huit'), tReponds=mc('Réponds');
   const finTitre=tJe0-.08;
   const BL=CRAIE.blanc, JA=CRAIE.jaune, OK=CRAIE.ok;
-  const X0=110, X1=950, Y=490;
+  const X0=110, X1=950, Y=545;
   const POSES=[[150,410,1.15,1],[300,450,1.25,-1],[470,405,1.1,1],[640,455,1.3,-1],[820,415,1.15,1],[950,460,1.2,-1]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -102,10 +105,10 @@ FILMS['plus-9-19']=function(outils){
       if(T>=t19Q){ for(let i=0;i<7;i++){ const k=i-3; oiseauVolFc42E(c,830+dx+Math.abs(k)*44,150+k*20,1.05,T*2+i*.15); }
         etiquetteME(c,'+ 19 oiseaux',660,300,52,{z:zoom(T,t19Q,.45),coul:'#e67700'}); } }
     c.fillStyle='#f8f9fa'; c.beginPath(); c.roundRect(60,340,940,350,26); c.fill();
-    const marques=[[65,'65','#1864ab',q]]; if(enR){ marques.push([85,'85','#d9480f',t85R]); marques.push([84,'84','#2b8a3e',t84R,62]); }
-    const xv=droiteFc42E(c,X0,X1,Y,62,88,marques,T);
+    const marques=[[65,'65','#1864ab',q]]; if(enR){ marques.push([85,'85','#d9480f',t85R]); marques.push([84,'84','#2b8a3e',t84R]); }
+    const xv=droiteFc42E(c,X0,X1,Y,62,88,marques,T,50,[84,85,170]);
     if(!enR){ if(T>=t19Q){ bandeauFc42E(c,528,62,640,96); ligneFc42E(c,T,528,64,[['65',t19Q,'#74c0fc'],['+',t19Q,BL],['19',t19Q,JA],['=',tCombienQ,BL],['?',tCombienQ,'#ff8787']],64,600); } }
-    else { bondFc42E(c,xv,Y,65,85,entreE(T,tPlusR,t20R+.4),'+ 20',80); bondFc42E(c,xv,Y,85,84,entreE(T,tMoinsR,t1R+.3),'− 1',34);
+    else { bondFc42E(c,xv,Y,65,85,entreE(T,tPlusR,t20R+.4),'+ 20',130,{pont:true}); bondFc42E(c,xv,Y,85,84,entreE(T,tMoinsR,t1R+.3),'− 1',38,{petit:true});
       if(T>=t65R) bandeauFc42E(c,528,62,760,96);
       ligneFc42E(c,T,528,64,[['65',t65R,'#74c0fc'],['+',tPlusR,'#ffa94d'],['20',t20R,'#ffa94d'],['−',tMoinsR,'#ffa94d'],['1',t1R,'#ffa94d'],['=',t84R,BL],['84',t84R,OK]],64,720);
       if(T>=t84R){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(218,632,620,48,24); c.fill(); ligneFc42E(c,T,528,656,[['65',t84R,BL],['+',t84R,BL],['19',t84R,JA],['=',t84R,BL],['84',t84R,OK],['oiseaux',tOiseauxR,BL]],42,580); } }

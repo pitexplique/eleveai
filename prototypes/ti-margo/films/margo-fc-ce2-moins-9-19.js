@@ -15,17 +15,20 @@ function ligneFc43E(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "S
 /* Un bandeau sombre OPAQUE */
 function bandeauFc43E(c,x,y,w,h){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,h/2); c.fill(); }
 /* La droite des nombres de a à b graduée de 10 en 10 : marques = [[v, texte, couleur, instant, dy]] ; renvoie x(v) */
-function droiteFc43E(c,X0,X1,Y,a,b,marques,T,taille=50){ const xv=v=>X0+(X1-X0)*(v-a)/(b-a); c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0-20,Y); c.lineTo(X1+20,Y); c.stroke();
+function droiteFc43E(c,X0,X1,Y,a,b,marques,T,taille=50,unite=null){ const G=unite?unite[2]:0, u0=unite?unite[0]:a, u1=unite?unite[1]:a, pas=(X1-X0-G)/((b-a)-(u1-u0));
+  const xv=v=>!unite||v<=u0?X0+(v-a)*pas:v>=u1?X0+(u0-a)*pas+G+(v-u1)*pas:X0+(u0-a)*pas+G*(v-u0)/(u1-u0); c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(X0-20,Y); c.lineTo(X1+20,Y); c.stroke();
   for(let v=Math.ceil(a/10)*10;v<=b;v+=10){ c.lineWidth=3; c.beginPath(); c.moveTo(xv(v),Y-10); c.lineTo(xv(v),Y+10); c.stroke(); }
   for(const [v,txt,coul,t,dy=0] of marques){ if(T<t) continue; const x=xv(v); c.lineWidth=5; c.beginPath(); c.moveTo(x,Y-18); c.lineTo(x,Y+18); c.stroke();
     if(dy){ c.lineWidth=2; c.beginPath(); c.moveTo(x,Y+20); c.lineTo(x,Y+20+dy); c.stroke(); }
     ecrire(c,txt,x,Y+50+dy,taille*Math.min(1.06,zoom(T,t,.4)),coul); }
   return xv; }
 /* Un bond orange de va à vb, vers la droite ou vers la gauche (u = 0..1 tracé), étiquette au sommet */
-function bondFc43E(c,xv,Y,va,vb,u,txt,h=80){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1;
-  c.strokeStyle='#f76707'; c.lineWidth=7; c.lineCap='round'; c.beginPath();
-  for(let i=0;i<=40*u;i++){ const s=i/40, x=xa+(xb-xa)*s, y=Y-8-4*h*s*(1-s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
-  if(u>=1){ c.fillStyle='#f76707'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-26); c.lineTo(xb+4*sg,Y-28); c.closePath(); c.fill(); etiquetteME(c,txt,xm,Y-h-38,46,{coul:'#d9480f'}); } }
+/* pont = bords presque verticaux (grand bond qui en abrite un petit) ; petit = étiquette posée juste au-dessus de son arc */
+function bondFc43E(c,xv,Y,va,vb,u,txt,h=80,{pont=false,petit=false}={}){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1, L=Math.abs(xb-xa);
+  const forme=s=>{ if(!pont) return 4*s*(1-s); const d=Math.min(s,1-s)*L/25; const k=Math.min(1,d); return k*k*(3-2*k); };
+  c.strokeStyle='#f76707'; c.lineWidth=petit?8:7; c.lineCap='round'; c.beginPath();
+  for(let i=0;i<=120*u;i++){ const s=i/120, x=xa+(xb-xa)*s, y=Y-8-h*forme(s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+  if(u>=1){ c.fillStyle='#f76707'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-26); c.lineTo(xb+4*sg,Y-28); c.closePath(); c.fill(); etiquetteME(c,txt,xm,petit?Y-h-48:Y-h-38,petit?44:46,{coul:'#d9480f'}); } }
 
 /* La banquise : ciel pâle, glace, mer à droite (hGlace = haut de la glace) */
 function banquiseFc43E(c,hGlace=300,xMer=1300){ c.fillStyle='#e7f5ff'; c.fillRect(-200,-200,1456,hGlace+200);
@@ -75,7 +78,7 @@ FILMS['moins-9-19']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tToiC=mc('toi'), t63C=mc('soixante-trois'), tMoinsC=mc('moins'), t9C=mc('neuf'), tReponds=mc('Réponds');
   const finTitre=tSur0-.08;
   const BL=CRAIE.blanc, JA=CRAIE.jaune, OK=CRAIE.ok;
-  const X0=110, X1=950, Y=490;
+  const X0=110, X1=950, Y=545;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : 63 − 9 = ? */
@@ -100,10 +103,10 @@ FILMS['moins-9-19']=function(outils){
       for(let i=0;i<3;i++){ const x=740+i*95+u*30, y=230+u*70*(1+i*.2); manchotFc43E(c,x,y,.6,u*1.9); }
       etiquetteME(c,'− 29 manchots',820,130,52,{z:zoom(T,t29Q,.45),coul:'#e67700'}); }
     c.fillStyle='#f8f9fa'; c.beginPath(); c.roundRect(60,340,940,350,26); c.fill();
-    const marques=[[75,'75','#1864ab',q]]; if(enR){ marques.push([45,'45','#d9480f',t45R]); marques.push([46,'46','#2b8a3e',t46R,62]); }
-    const xv=droiteFc43E(c,X0,X1,Y,42,78,marques,T);
+    const marques=[[75,'75','#1864ab',q]]; if(enR){ marques.push([45,'45','#d9480f',t45R]); marques.push([46,'46','#2b8a3e',t46R]); }
+    const xv=droiteFc43E(c,X0,X1,Y,42,78,marques,T,50,[45,46,170]);
     if(!enR){ if(T>=t29Q){ bandeauFc43E(c,528,62,640,96); ligneFc43E(c,T,528,64,[['75',t29Q,'#74c0fc'],['−',t29Q,BL],['29',t29Q,JA],['=',tCombienQ,BL],['?',tCombienQ,'#ff8787']],64,600); } }
-    else { bondFc43E(c,xv,Y,75,45,entreE(T,tMoinsR,t30R+.4),'− 30',80); bondFc43E(c,xv,Y,45,46,entreE(T,tPlusR,t1R+.3),'+ 1',34);
+    else { bondFc43E(c,xv,Y,75,45,entreE(T,tMoinsR,t30R+.4),'− 30',130,{pont:true}); bondFc43E(c,xv,Y,45,46,entreE(T,tPlusR,t1R+.3),'+ 1',38,{petit:true});
       if(T>=t75R) bandeauFc43E(c,528,62,760,96);
       ligneFc43E(c,T,528,64,[['75',t75R,'#74c0fc'],['−',tMoinsR,'#ffa94d'],['30',t30R,'#ffa94d'],['+',tPlusR,'#ffa94d'],['1',t1R,'#ffa94d'],['=',t46R,BL],['46',t46R,OK]],64,720);
       if(T>=t46R){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(198,632,660,48,24); c.fill(); ligneFc43E(c,T,528,656,[['75',t46R,BL],['−',t46R,BL],['29',t46R,JA],['=',t46R,BL],['46',t46R,OK],['manchots',tManchotsR,BL]],42,620); } }

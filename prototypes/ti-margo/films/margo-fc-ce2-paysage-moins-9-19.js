@@ -13,15 +13,19 @@ function ligneFc43PE(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "
   parts.forEach(([s,t,coul,barre])=>{ const w=c.measureText(s).width; X.push([x,x+w]); if(T>=t){ ecrire(c,s,x+w/2,y,taille,coul);
     if(barre&&T>=barre){ c.strokeStyle=coul; c.lineWidth=Math.max(5,taille*.09); c.lineCap='round'; c.beginPath(); c.moveTo(x-6,y); c.lineTo(x+w+6,y); c.stroke(); } } x+=w+esp*k; }); return X; }
 /* Un bond orange de va à vb, vers la droite ou vers la gauche (u = 0..1 tracé), étiquette au sommet */
-function bondFc43PE(c,xv,Y,va,vb,u,txt,h=80,taille=54){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1;
-  c.strokeStyle='#ff922b'; c.lineWidth=7; c.lineCap='round'; c.beginPath();
-  for(let i=0;i<=40*u;i++){ const s=i/40, x=xa+(xb-xa)*s, y=Y-8-4*h*s*(1-s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+/* pont = bords presque verticaux (le grand bond abrite le petit) ; petit = arc ± 1, trait épais, texte juste au-dessus */
+function bondFc43PE(c,xv,Y,va,vb,u,txt,h=80,taille=54,{pont=false,petit=false}={}){ if(u<=0) return; u=Math.min(1,u); const xa=xv(va), xb=xv(vb), xm=(xa+xb)/2, sg=xb>xa?1:-1, L=Math.abs(xb-xa);
+  const forme=s=>{ if(!pont) return 4*s*(1-s); const k=Math.min(1,Math.min(s,1-s)*L/25); return k*k*(3-2*k); };
+  c.strokeStyle='#ff922b'; c.lineWidth=petit?9:7; c.lineCap='round'; c.beginPath();
+  for(let i=0;i<=120*u;i++){ const s=i/120, x=xa+(xb-xa)*s, y=Y-8-h*forme(s); i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
   if(u>=1){ c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(xb,Y-8); c.lineTo(xb-16*sg,Y-28); c.lineTo(xb+4*sg,Y-30); c.closePath(); c.fill();
-    ecrire(c,txt,xm,Y-h-34,taille,'#ffa94d'); } }
+    ecrire(c,txt,xm,petit?Y-h-40:Y-h-34,taille,'#ffa94d'); } }
 /* La droite des nombres de a à b, de X0 à X1, graduée de 10 en 10, avec une COUPURE facultative [c1, c2] (tronçon replié en 70 px,
    deux traits obliques) : marques = [[v, texte, couleur, instant, dy]] ; renvoie x(v) */
-function droiteFc43PE(c,X0,X1,Y,a,b,marques,T,taille=58,coupe=null){ const G=coupe?70:0, n=(b-a)-(coupe?coupe[1]-coupe[0]:0), pas=(X1-X0-G)/n;
-  const xv=v=>!coupe||v<=coupe[0]?X0+(v-a)*pas:v>=coupe[1]?X0+(coupe[0]-a)*pas+G+(v-coupe[1])*pas:X0+(coupe[0]-a)*pas+G*(v-coupe[0])/(coupe[1]-coupe[0]);
+function droiteFc43PE(c,X0,X1,Y,a,b,marques,T,taille=58,coupe=null,unite=null){ /* unite = [u0, u1, largeur] : la graduation de l'unité élargie */
+  const sp=[]; if(coupe) sp.push([coupe[0],coupe[1],70]); if(unite) sp.push(unite);
+  const pas=(X1-X0-sp.reduce((t,q)=>t+q[2],0))/((b-a)-sp.reduce((t,q)=>t+q[1]-q[0],0));
+  const xv=v=>{ let x=X0+(v-a)*pas; for(const [p,q,g] of sp) if(v>p) x+=(Math.min(v,q)-p)*(g/(q-p)-pas); return x; };
   c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.lineCap='round'; c.beginPath();
   if(coupe){ const xa=xv(coupe[0])+14, xb=xv(coupe[1])-14; c.moveTo(X0-20,Y); c.lineTo(xa,Y); c.moveTo(xb,Y); c.lineTo(X1+20,Y); c.stroke();
     c.lineWidth=5; c.beginPath(); c.moveTo(xa-6,Y+16); c.lineTo(xa+8,Y-16); c.moveTo(xb-8,Y+16); c.lineTo(xb+6,Y-16); c.stroke(); }
@@ -104,22 +108,22 @@ FILMS['moins-9-19']=function(outils){
     if(T>=m39){ /* 03 : 100 − 39 = 100 − 40 + 1 = 61 */
       ligneFc43PE(c,T,500,80,[['100',t100_3,BL],['−',tMoins3,B],['39',t39_3,OR],['=',t61_3,B],['61',t61_3,OK]],92,900);
       if(T>=t100_3b) ligneFc43PE(c,T,500,180,[['− 39',t100_3b,J],['=',t100_3b,B],['− 40',t40_3,OR],['+ 1',t1_3,OR]],66,700);
-      const xv=droiteFc43PE(c,80,900,410,55,100,[[100,'100',BL,t100_3],[60,'60',J,t60_3],[61,'61',OK,t61_3,46]],T,60,[65,95]);
-      bondFc43PE(c,xv,410,100,60,U(T,tMoins3b,t40_3+.3),'− 40',100); bondFc43PE(c,xv,410,60,61,U(T,tPlus3,t1_3+.3),'+ 1',50);
+      const xv=droiteFc43PE(c,80,900,410,55,100,[[100,'100',BL,t100_3],[60,'60',J,t60_3],[61,'61',OK,t61_3]],T,60,[65,95],[60,61,160]);
+      bondFc43PE(c,xv,410,100,60,U(T,tMoins3b,t40_3+.3),'− 40',120,54,{pont:true}); bondFc43PE(c,xv,410,60,61,U(T,tPlus3,t1_3+.3),'+ 1',36,50,{petit:true});
       ligneFc43PE(c,T,500,630,[['100',t100_3b,BL],['−',tMoins3b,B],['40',t40_3,OR],['+',tPlus3,B],['1',t1_3,OR],['=',t61_3,B],['61',t61_3,OK]],88,900);
       tab.maj(); return; }
     if(T>=m29){ /* 02 : 83 − 29 = 83 − 30 + 1 = 54 */
       ligneFc43PE(c,T,500,80,[['83',t83_2,BL],['−',t29_2,B],['29',t29_2,OR],['=',t54_2,B],['54',t54_2,OK]],92,900);
       if(T>=tEnl2) ligneFc43PE(c,T,500,180,[['− 29',tEnl2,J],['=',tEnl2,B],['− 30',t30_2,OR],['+ 1',t1_2,OR],['un de trop',tTrop2,RG]],62,860);
-      const xv=droiteFc43PE(c,80,900,410,50,90,[[83,'83',BL,t83_2],[53,'53',J,t53_2],[54,'54',OK,t54_2,46]],T,60,[57,80]);
-      bondFc43PE(c,xv,410,83,53,U(T,tEnl2,t30_2+.3),'− 30',100); bondFc43PE(c,xv,410,53,54,U(T,tRaj2,t1_2+.3),'+ 1',50);
+      const xv=droiteFc43PE(c,80,900,410,50,90,[[83,'83',BL,t83_2],[53,'53',J,t53_2],[54,'54',OK,t54_2]],T,60,[57,80],[53,54,160]);
+      bondFc43PE(c,xv,410,83,53,U(T,tEnl2,t30_2+.3),'− 30',120,54,{pont:true}); bondFc43PE(c,xv,410,53,54,U(T,tRaj2,t1_2+.3),'+ 1',36,50,{petit:true});
       ligneFc43PE(c,T,500,630,[['83',tEnl2,BL],['−',tEnl2,B],['30',t30_2,OR],['+',tRaj2,B],['1',t1_2,OR],['=',t54_2,B],['54',t54_2,OK]],88,900);
       tab.maj(); return; }
     if(T>=m9){ /* 01 : 52 − 9 = 52 − 10 + 1 = 43 */
       ligneFc43PE(c,T,500,80,[['52',t52_1,BL],['−',t9_1,B],['9',t9_1,OR],['=',t43_1,B],['43',t43_1,OK]],92,900);
       if(T>=t9_1b) ligneFc43PE(c,T,500,180,[['− 9',t9_1b,J],['=',tCest1,B],['− 10',t10_1,OR],['+ 1',t1_1,OR]],66,700);
-      const xv=droiteFc43PE(c,80,900,410,40,60,[[52,'52',BL,t52_1],[42,'42',J,t42_1],[43,'43',OK,t43_1,46]],T,60);
-      bondFc43PE(c,xv,410,52,42,U(T,tEnl1,t10_1+.3),'− 10',100); bondFc43PE(c,xv,410,42,43,U(T,tRaj1,t1_1+.3),'+ 1',50);
+      const xv=droiteFc43PE(c,80,900,410,40,60,[[52,'52',BL,t52_1],[42,'42',J,t42_1],[43,'43',OK,t43_1]],T,60,null,[42,43,160]);
+      bondFc43PE(c,xv,410,52,42,U(T,tEnl1,t10_1+.3),'− 10',120,54,{pont:true}); bondFc43PE(c,xv,410,42,43,U(T,tRaj1,t1_1+.3),'+ 1',36,50,{petit:true});
       ligneFc43PE(c,T,500,630,[['52',tEnl1,BL],['−',tEnl1,B],['10',t10_1,OR],['+',tRaj1,B],['1',t1_1,OR],['=',t43_1,B],['43',t43_1,OK]],88,900);
       tab.maj(); return; }
     /* l'accroche : le quai, les bateaux au loin, les caisses de glace, Louna */
@@ -135,25 +139,25 @@ FILMS['moins-9-19']=function(outils){
   /* Q1 : 64 − 19 ; réponse 64 − 20 + 1 = 45 ; 44 = oublier de rajouter 1 */
   function question1(c,T){ const enR=T>=r1;
     if(enR||T>=t64Q){ ligneFc43PE(c,T,210,80,[['64',enR?r1:t64Q,BL],['−',enR?r1:t19Q,B],['19',enR?r1:t19Q,OR],['=',enR?r1:tCombienQ,B],['?',enR?r1:tCombienQ,RG]],80,480); }
-    const marques=[[64,'64',BL,enR?r1:t64Q]]; if(enR){ marques.push([44,'44',J,t44R]); marques.push([45,'45',OK,t45R,70]); }
-    const xv=droiteFc43PE(c,-50,460,260,40,70,marques,T,60,[48,60]);
+    const marques=[[64,'64',BL,enR?r1:t64Q]]; if(enR){ marques.push([44,'44',J,t44R]); marques.push([45,'45',OK,t45R]); }
+    const YD=enR?330:260, xv=droiteFc43PE(c,-50,460,YD,40,70,marques,T,60,[48,60],enR?[44,45,150]:null);
     if(!enR){ if(T>=t64Q){ caisseFc43PE(c,90,690,260,140,4); etiquetteME(c,'64 poissons',70,420,46,{z:zoom(T,t64Q,.45),coul:BLEU}); }
       if(T>=t19Q){ poissonFc43PE(c,390,570,130,'#868e96',1); poissonFc43PE(c,390,660,130,'#ffa8a8',-1); etiquetteME(c,'19 vendus',392,480,44,{z:zoom(T,t19Q,.45),coul:ORANGE}); }
       return; }
-    bondFc43PE(c,xv,260,64,44,U(T,tMoinsR,t20R+.3),'− 20',70); bondFc43PE(c,xv,260,44,45,U(T,tPlusR,t1R+.3),'+ 1',40);
+    bondFc43PE(c,xv,YD,64,44,U(T,tMoinsR,t20R+.3),'− 20',120,54,{pont:true}); bondFc43PE(c,xv,YD,44,45,U(T,tPlusR,t1R+.3),'+ 1',34,48,{petit:true});
     ligneFc43PE(c,T,210,560,[['64',tMoinsR,BL],['−',tMoinsR,B],['20',t20R,OR],['+',tPlusR,B],['1',t1R,OR],['=',t45R,B],['45',t45R,OK]],70,470);
     if(T>=t44R2) ligneFc43PE(c,T,210,648,[['44',t44R2,RG,tOublierR],['oublier',tOublierR,B],['de rajouter',tRajR,B],['1',t1R2,J]],56,470);
   }
   /* Q2 : 91 − 39 ; réponse 91 − 40 + 1 = 52 ; 50 = − 1 au lieu de + 1 */
   function question2(c,T){ const enR=T>=r2;
     if(enR||T>=t91Q){ ligneFc43PE(c,T,210,80,[['91',enR?r2:t91Q,BL],['−',enR?r2:t39Q,B],['39',enR?r2:t39Q,OR],['=',enR?r2:tCombienQ2,B],['?',enR?r2:tCombienQ2,RG]],80,480); }
-    const marques=[[91,'91',BL,enR?r2:t91Q]]; if(enR){ marques.push([51,'51',J,t51R]); marques.push([52,'52',OK,t52R,70]); }
-    const xv=droiteFc43PE(c,-50,460,260,45,95,marques,T,60,[56,86]);
+    const marques=[[91,'91',BL,enR?r2:t91Q]]; if(enR){ marques.push([51,'51',J,t51R]); marques.push([52,'52',OK,t52R]); }
+    const YD=enR?330:260, xv=droiteFc43PE(c,-50,460,YD,45,95,marques,T,60,[56,86],enR?[51,52,150]:null);
     if(!enR){ if(T>=tCaisseQ){ caisseFc43PE(c,90,690,260,140,4); etiquetteME(c,'91 poissons',70,420,46,{z:zoom(T,tCaisseQ,.45),coul:BLEU}); }
       if(T>=t39Q){ seauFc43PE(c,390,640,1.35); poissonFc43PE(c,365,480,70,'#adb5bd',1); poissonFc43PE(c,415,462,70,'#ffa8a8',-1); etiquetteME(c,'39 rendus',392,380,44,{z:zoom(T,t39Q,.45),coul:ORANGE}); }
       if(T>=tPetitsQ) etiquetteME(c,'trop petits',392,690,40,{z:zoom(T,tPetitsQ,.45),coul:ROSE});
       return; }
-    bondFc43PE(c,xv,260,91,51,U(T,tMoinsR2,t40R2+.3),'− 40',70); bondFc43PE(c,xv,260,51,52,U(T,tPlusR2,t1R2b+.3),'+ 1',40);
+    bondFc43PE(c,xv,YD,91,51,U(T,tMoinsR2,t40R2+.3),'− 40',120,54,{pont:true}); bondFc43PE(c,xv,YD,51,52,U(T,tPlusR2,t1R2b+.3),'+ 1',34,48,{petit:true});
     ligneFc43PE(c,T,210,560,[['91',tMoinsR2,BL],['−',tMoinsR2,B],['40',t40R2,OR],['+',tPlusR2,B],['1',t1R2b,OR],['=',t52R,B],['52',t52R,OK]],70,470);
     if(T>=t50R) ligneFc43PE(c,T,210,648,[['50',t50R,RG,tEnleveR],['− 1',tEnleveR,RG],['au lieu de',tLieuR,B],['+ 1',tRajR2,OK]],56,470);
   }
