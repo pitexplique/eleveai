@@ -106,7 +106,7 @@ FILMS['lire-tableau']=function(outils){
       c.save(); c.globalAlpha=Math.min(1,z); ecrireDd53P(c,TITRE,cxT,yT,tt,J,R.W+60); c.restore(); }
     return R; }
   /* la flèche glisse sur la ligne ri : de la case du jour (u = 0) à celle des kilos (u = 1), sous les mots */
-  function fleche(c,R,ri,u,s){ const x0=R.cx(0)+30*s/.5, x1=R.cx(1)+20*s/.5; flecheDd53PE(c,x0+(x1-x0)*douxE(Math.min(1,u)),R.cy(ri)+30*s/.45,s); }
+  function fleche(c,R,ri,u,s){ return; /* HD 13/12 : flèche retirée, le surlignage de la ligne suffit */ const x0=R.cx(0)+30*s/.5, x1=R.X(1)-18, d=douxE(Math.min(1,u)); flecheDd53PE(c,x0+(x1-x0)*d,R.cy(ri)+30*s/.45*(1-d),s); } /* HD : la pointe s'arrête HORS de la case, au milieu de la ligne */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */

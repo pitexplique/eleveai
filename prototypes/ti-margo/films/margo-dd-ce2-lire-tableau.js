@@ -105,7 +105,7 @@ FILMS['lire-tableau']=function(outils){
         if(T>=tSeptR){ lK['2,1']=1; gros[2]=1+.3*douxE(entreE(T,tSeptR,tSeptR+.4)); } }
       else if(T>=tLievreQ) lK['2,0']=.5;
       const R=grand(c,{lK,lL,gros});
-      if(enR&&T>=tDoigtR){ const x0=R.cx(0)+60, x1=R.cx(1)-48, u=douxE(entreE(T,tGlisseR,tSeptR)); flecheDd53E(c,x0+(x1-x0)*u,R.cy(2)+46,.7); }
+      if(false&&enR&&T>=tDoigtR){ /* HD 13/12 : flèche retirée (elle couvrait « lièvre »), le surlignage de la ligne suffit */ const x0=R.cx(0)+60, x1=R.X(1)-20, u=douxE(entreE(T,tGlisseR,tSeptR)); flecheDd53E(c,x0+(x1-x0)*u,R.cy(2)+46*(1-u),.6); /* HD : pointe hors de la case du 7 */ }
       if(!enR&&T>=tTracesQ) etiquetteME(c,`? traces de lièvre`,528,672,54,{z:zoom(T,tLievreQ,.45),coul:ROSE,lueur:1});
       if(enR&&T>=tSeptR) etiquetteME(c,'lièvre → 7 traces',528,672,56,{z:zoom(T,tSeptR,.45),coul:'#c92a2a'});
       tab.maj(); return; }
