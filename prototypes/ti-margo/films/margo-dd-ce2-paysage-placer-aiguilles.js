@@ -90,7 +90,7 @@ FILMS['placer-aiguilles']=function(outils){
   const zz=(T,t)=>zoom(T,t,.45), U=(T,a,b)=>entreE(T,a,b);
   const boite=(c,cx,y,w,h)=>{ c.fillStyle='#2b8a3e'; c.beginPath(); c.roundRect(cx-w/2,y-h/2,w,h,26); c.fill(); };
   /* les trois horloges de la question 1 : A grande sur le 4 (2 h 20), B aiguilles échangées, C 2 h 40 */
-  const H3=[{l:'A',x:60,y:250,o:{h:2,m:20}},{l:'B',x:330,y:250,o:{nh:8,nm:2}},{l:'C',x:195,y:520,o:{h:2,m:40}}];
+  const H3=[{l:'A',x:65,y:270,o:{h:2,m:20}},{l:'B',x:365,y:270,o:{nh:8,nm:2}},{l:'C',x:215,y:552,o:{h:2,m:40}}];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -140,10 +140,10 @@ FILMS['placer-aiguilles']=function(outils){
   /* Q1 : 2 h 40 ; trois horloges ; réponse C */
   function question1(c,T){ const enR=T>=r1, surA=enR&&T>=tSurA;
     if(!enR||T<t40R){
-      if(T>=tDeuxQ||enR){ boite(c,330,520,250,110); ligneDd48PE(c,T,330,522,[[H(2,40),enR?r1:tDeuxQ,'#fff']],74,230); }
-      H3.forEach(({l,x,y,o},i)=>{ const x2=i===2?110:x; horlogeDd48PE(c,x2,y,105,{...o,coque:'#5c3d1e',z:enR?1:zz(T,q1+.1+i*.15)});
-        pastilleDd48PE(c,x2-105,y-105,l,enR&&i===2&&T>=tC1?1:0); });
-      if(!enR) clocheDd48PE(c,470,420,.5);
+      if(T>=tDeuxQ||enR){ boite(c,215,62,250,96); ligneDd48PE(c,T,215,64,[[H(2,40),enR?r1:tDeuxQ,'#fff']],70,230); /* en haut, centrée, comme 9 h 15 */ }
+      H3.forEach(({l,x,y,o},i)=>{ const x2=x; horlogeDd48PE(c,x2,y,115,{...o,coque:'#5c3d1e',z:enR?1:zz(T,q1+.1+i*.15)});
+        pastilleDd48PE(c,x2-115,y-115,l,enR&&i===2&&T>=tC1?1:0); });
+      if(!enR) clocheDd48PE(c,470,590,.5);
       return; }
     if(!surA){ /* la réponse : l'horloge C en grand */
       horlogeDd48PE(c,165,265,185,{h:2,m:40,coque:'#5c3d1e',lueur:{m:T>=tHuitR&&T<tPetiteR?1:0,h:T>=tPetiteR?1:0},nb:{8:T>=tHuitR2&&T<tPetiteR?1:0,3:T>=tTroisR?1:0}});
