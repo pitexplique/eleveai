@@ -86,7 +86,7 @@ FILMS['lire-tableau']=function(outils){
   function grand(c,{z=1,lK={},lL={},lC={},gros={}}={}){ return tableauDd53E(c,{...TB,z,lueurK:lK,lueurL:lL,lueurC:lC,cell:(c,ri,k,x,y)=>{
     if(ri===0){ encreDd53(c,k?'traces':'animal',x,y,62,'#1864ab'); return; }
     const [nom,n,dessin]=AN[ri-1];
-    if(k===0){ dessin(c,x-(ri===1?160:180),y+[0,6,10,2][ri],[0,1,1,.9][ri]); encreDd53(c,nom,x+90,y,66); }
+    if(k===0){ dessin(c,x-(ri===1?160:180),y+[0,0,18,11][ri],[0,.85,.85,.77][ri]); /* HD : animaux −15 % et centrés dans leur ligne (≥ 12 px des traits) */ encreDd53(c,nom,x+90,y,66); }
     else encreDd53(c,String(n),x,y,90*(gros[ri]||1),gros[ri]>1?'#c92a2a':'#212529'); }}); }
   const voile=(c,a=.35)=>{ c.fillStyle=`rgba(33,37,41,${a})`; c.fillRect(-200,-200,1456,1120); };
 
