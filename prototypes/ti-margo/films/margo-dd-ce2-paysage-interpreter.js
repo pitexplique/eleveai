@@ -28,6 +28,12 @@ function diagrammeDd58PE(c,o){ const {x0,yb,ux,uy,nc,nl,barres,lueur={},z=1,tEt=
   c.strokeStyle='#343a40'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(x0,yb-H-10); c.lineTo(x0,yb); c.lineTo(x0+W+10,yb); c.stroke();
   c.restore(); return R; }
 function encreDd58P(c,txt,x,y,t=46,coul='#212529'){ c.font=`800 ${t}px "Segoe UI"`; c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,y+2); }
+/* Une étiquette sur deux lignes (HD p58 : « des fruits en bocaux » tient entre l'étagère et Nadia) */
+function etiquette2Dd58P(c,l1,l2,x,y,taille,{fond='#fff9db',coul='#212529',bord='#868e96',z=1}={}){ if(z<=0) return;
+  const k=Math.min(1.15,z), t=taille*k; c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+  const w=Math.max(c.measureText(l1).width,c.measureText(l2).width)+t*.8, h=t*2.55;
+  c.fillStyle=fond; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(l1,x,y-t*.56); c.fillText(l2,x,y+t*.62); c.restore(); }
 function ecrireDd58P(c,s,x,y,t,coul,maxW=2000){ c.font=`800 ${t}px "Segoe UI"`; const w=c.measureText(s).width; if(w>maxW) t*=maxW/w; ecrire(c,s,x,y,t,coul); }
 function ligneDd58PE(c,T,cx,y,parts,taille,maxW=1000){ c.font=`800 ${taille}px "Segoe UI"`; const esp=taille*.3;
   let W=parts.reduce((a,[s])=>a+c.measureText(s).width,0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; W*=k;
@@ -53,8 +59,8 @@ function bocalDd58PE(c,x,y,w,sorte='abricot'){ const h=w*1.25;
 function cuisineDd58PE(c,T){ c.fillStyle='#f1f3f5'; c.fillRect(-100,0,1220,720); c.strokeStyle='#dee2e6'; c.lineWidth=2;
   for(let i=0;i<20;i++){ c.beginPath(); c.moveTo(-100+i*64,0); c.lineTo(-100+i*64,520); c.stroke(); } for(let k=0;k<9;k++){ c.beginPath(); c.moveTo(-100,k*64); c.lineTo(1120,k*64); c.stroke(); }
   c.fillStyle='#868e96'; c.fillRect(-100,520,1220,200);
-  c.fillStyle='#8a5a2b'; c.fillRect(-80,200,560,16); c.fillRect(-80,370,560,16);
-  ['abricot','peche','prune','cerise','abricot','prune'].forEach((s,i)=>{ bocalDd58PE(c,-30+i*90,198,64,s); bocalDd58PE(c,-30+i*90,368,64,['prune','cerise','abricot','peche','cerise','peche'][i]); });
+  c.fillStyle='#8a5a2b'; c.fillRect(-80,200,470,16); c.fillRect(-80,370,470,16); /* HD p58 : étagère de 5 bocaux, la place pour « des fruits en bocaux » */
+  ['abricot','peche','prune','cerise','abricot'].forEach((s,i)=>{ bocalDd58PE(c,-30+i*90,198,64,s); bocalDd58PE(c,-30+i*90,368,64,['prune','cerise','abricot','peche','cerise','peche'][i]); });
   c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(140,430,260,190,20); c.fill(); c.strokeStyle='#495057'; c.lineWidth=6; c.stroke();
   c.fillStyle='#495057'; c.fillRect(120,420,300,20); c.fillRect(110,470,30,16); c.fillRect(400,470,30,16);
   c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=10; c.lineCap='round'; for(let k=0;k<3;k++){ const p=(T*.5+k/3)%1, y=410-120*p; c.globalAlpha=1-p; c.beginPath(); c.moveTo(200+k*70,y); c.quadraticCurveTo(220+k*70,y-20,200+k*70,y-40); c.stroke(); } c.globalAlpha=1; }
@@ -107,9 +113,9 @@ FILMS['interpreter']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tHauteA) ecrireDd58P(c,'① le plus : la plus haute barre',500,230,64,J,1000);
-      if(T>=tSoustractionA) ecrireDd58P(c,'② combien de plus : une soustraction',500,380,58,OR,1000);
-      if(T>=tAdditionA) ecrireDd58P(c,'③ en tout : une addition',500,530,66,OK,1000);
+      if(T>=tHauteA) ecrireDd58P(c,'① le plus : la plus haute barre',500,230,60,J,1100);
+      if(T>=tSoustractionA) ecrireDd58P(c,'② combien de plus : une soustraction',500,380,60,OR,1100);
+      if(T>=tAdditionA) ecrireDd58P(c,'③ en tout : une addition',500,530,60,OK,1100); /* HD p58 : ① ② ③ à la même taille */
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
@@ -132,7 +138,7 @@ FILMS['interpreter']=function(outils){
     nadiaDd58PE(c,840,700,.95);
     if(T>=tNadia0) etiquetteME(c,'Nadia',840,86,62,{z:zoom(T,tNadia0,.45),coul:BLEU});
     if(T>=tConserveuse0) etiquetteME(c,'conserveuse',240,60,58,{z:zoom(T,tConserveuse0,.45),coul:ORANGE});
-    if(T>=tBocaux0&&T<tDiagramme0) etiquetteME(c,'des fruits en bocaux',600,300,52,{z:zoom(T,tBocaux0,.45),coul:VERT});
+    if(T>=tBocaux0&&T<tDiagramme0) etiquette2Dd58P(c,'des fruits','en bocaux',585,300,48,{z:zoom(T,tBocaux0,.45),coul:VERT});
     if(T>=tDiagramme0){ c.fillStyle=`rgba(33,37,41,${.55*Math.min(1,entreE(T,tDiagramme0,tDiagramme0+.3))})`; c.fillRect(-100,0,1220,720);
       etiquetteME(c,'un diagramme',400,360,66,{z:zoom(T,tDiagramme0,.45),coul:BLEU}); }
     tab.maj();
