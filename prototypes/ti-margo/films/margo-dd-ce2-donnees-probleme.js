@@ -61,7 +61,7 @@ FILMS['donnees-probleme']=function(outils){
   const TB={x:20,y:110,lc:[270,250],lh:[100,120,120,120]}; /* HD : en-têtes de même taille, marges dans chaque case */
   function grand(c,T,{z=1,lL={}}={}){ return tableauDd59E(c,{...TB,z,lueurL:lL,cell:(c,ri,k,x,y)=>{
     if(ri===0){ encreDd59(c,k?'distance':'jour',x,y,48,'#1864ab'); return; }
-    const [j,n]=LIG[ri-1]; encreDd59(c,k?n:j,x,y,k?74:52,'#212529'); }}); }
+    const [j,n]=LIG[ri-1]; encreDd59(c,k?n:j,x,y,k?74:44,'#212529'); }}); }
   const titre=(c,z=1)=>etiquetteME(c,'mes courses',280,46,54,{coul:BLEU,z});
   const panneau=c=>{ c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(598,128,440,420,24); c.fill(); c.fillStyle='#fffdf3'; c.beginPath(); c.roundRect(590,120,440,420,24); c.fill(); c.strokeStyle='#343a40'; c.lineWidth=5; c.stroke(); };
   const voile=(c,a=.35)=>{ c.fillStyle=`rgba(33,37,41,${a})`; c.fillRect(-200,-200,1456,1120); };
@@ -73,7 +73,7 @@ FILMS['donnees-probleme']=function(outils){
       panneau(c);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,810,190,58,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tPlusC) encreDd59(c,'de plus',810,300,60,ROSE);
-      if(T>=tSamediC) ligneDd59E(c,T,810,420,[['samedi',tSamediC,'#212529'],['−',tLundiC,ORANGE],['lundi',tLundiC,'#212529'],['?',tLundiC+.3,'#e03131']],70,410);
+      if(T>=tSamediC) ligneDd59E(c,T,810,420,[['samedi',tSamediC,'#212529'],['−',tLundiC,ORANGE],['lundi',tLundiC,'#212529'],['?',tLundiC+.3,'#e03131']],70,360);
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse */
@@ -106,10 +106,10 @@ FILMS['donnees-probleme']=function(outils){
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#69db7c"/>`+
     `<rect x="30" y="30" width="270" height="240" rx="12" fill="#fffdf3" stroke="#343a40" stroke-width="5"/>`+
-    `<line x1="175" y1="30" x2="175" y2="270" stroke="#343a40" stroke-width="4"/><line x1="30" y1="90" x2="300" y2="90" stroke="#343a40" stroke-width="4"/><line x1="30" y1="150" x2="300" y2="150" stroke="#343a40" stroke-width="4"/><line x1="30" y1="210" x2="300" y2="210" stroke="#343a40" stroke-width="4"/>`+
-    `<text x="102" y="134" font-family="Segoe UI" font-weight="800" font-size="34" text-anchor="middle">lundi</text><text x="238" y="136" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">3 km</text>`+
-    `<text x="102" y="194" font-family="Segoe UI" font-weight="800" font-size="30" text-anchor="middle">mercredi</text><text x="238" y="196" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">5 km</text>`+
-    `<text x="102" y="254" font-family="Segoe UI" font-weight="800" font-size="32" text-anchor="middle">samedi</text><text x="238" y="256" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">8 km</text>`+
+    `<line x1="185" y1="30" x2="185" y2="270" stroke="#343a40" stroke-width="4"/><line x1="30" y1="90" x2="300" y2="90" stroke="#343a40" stroke-width="4"/><line x1="30" y1="150" x2="300" y2="150" stroke="#343a40" stroke-width="4"/><line x1="30" y1="210" x2="300" y2="210" stroke="#343a40" stroke-width="4"/>`+
+    `<text x="107" y="134" font-family="Segoe UI" font-weight="800" font-size="28" text-anchor="middle">lundi</text><text x="242" y="136" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">3 km</text>`+
+    `<text x="107" y="194" font-family="Segoe UI" font-weight="800" font-size="28" text-anchor="middle">mercredi</text><text x="242" y="196" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">5 km</text>`+
+    `<text x="107" y="254" font-family="Segoe UI" font-weight="800" font-size="28" text-anchor="middle">samedi</text><text x="242" y="256" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle">8 km</text>`+
     `<text x="165" y="74" font-family="Segoe UI" font-weight="800" font-size="40" text-anchor="middle" fill="#c2255c">en tout ?</text></svg>`;
   poserMiniature(outils,q-.3,`Combien de km<br>en tout${NBSP}?`,miniC);
   return { clips,FIN,titre:'Les kilomètres de la semaine',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
