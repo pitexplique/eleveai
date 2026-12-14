@@ -148,7 +148,7 @@ FILMS['perpendiculaires']=function(outils){
     if(enR&&T>=tADR) l[3]=1;
     cadreGp65(c,RQ,{lueurs:l,teintes:te});
     nomsGp65(c,RQ,{taille:52,dec:42});
-    if(!enR){ karimGp65PE(c,450,690,.36); return; }
+    if(!enR){ karimGp65PE(c,480,686,.34); return; }
     const [Bx,By]=RQ[1], [Ax,Ay]=RQ[0];
     if(T>=tSommetR){ const v=douxE(entreE(T,tSommetR-.2,tSommetR+.4)); if(T<tCDR) equerreFA(c,Bx-8,By+8-(1-v)*120,{a:180,sens:1,L1:170,L2:140,z:v>0?1:0,lueurCoin:T>=tDroitR?1:0}); }
     if(T>=tDroitR) codeFA(c,[Bx-8,By+8],[Bx-80,By+8],[Bx-8,By+80],{t:34,u:entreE(T,tDroitR,tDroitR+.5)});
@@ -165,7 +165,7 @@ FILMS['perpendiculaires']=function(outils){
       equerreFA(c2,S2[0]+9,S2[1]-9,{a:0,sens:1,L1:220,L2:200});
       if(avecJour) jourGp65PE(c2,[S2[0]+9,S2[1]-9],90,110,200,.8); };
     scene(c,enR||T>=tJourQ);
-    if(!enR){ karimGp65PE(c,450,690,.36); if(T>=tJourQ) etiquetteME(c,'jour',58,215,46,{z:zoom(T,tJourQ,.45),coul:ORANGE}); return; }
+    if(!enR){ karimGp65PE(c,450,686,.36); if(T>=tJourQ) etiquetteME(c,'jour',58,215,46,{z:zoom(T,tJourQ,.45),coul:ORANGE}); return; }
     if(T>=tCoupentR2&&T<tJourR2) halo_FA(c,...S2,44,1);
     if(T>=tJourR2) loupeGp65PE(c,40,600,88,S2[0]-14,S2[1]-120,2.4,c2=>scene(c2,true),{z:zoom(T,tJourR2,.5)});
     if(T>=tCouperR2){ ecrireGp65P(c,'se couper',200,52,54,RG,600); if(T>=tSuffitR2) ecrireGp65P(c,'ne suffit pas',200,112,54,RG,600); }
