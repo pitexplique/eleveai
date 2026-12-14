@@ -114,9 +114,9 @@ FILMS['lire-diagramme']=function(outils){
       else if(T>=tMardi2) lueur[1]=1;
       const R=diagrammeDd56PE(c,{...DL,lueur,z:zoom(T,tDiagramme1,.45)});
       titres(c,T,{echelle:T>=ec&&T>=tEchelle2,lE:T>=tCarreau2&&T<tMardi2?1:0});
-      if(T<ec&&T>=tHaute1) etiquetteME(c,'plus haute = plus d\'escargots',490,190,50,{z:zoom(T,tHaute1,.45),coul:VERT});
+      if(T<ec&&T>=tHaute1) etiquetteME(c,'plus haute = plus d\'escargots',490,172,50, /* HD : ≥ 15 px de la feuille */{z:zoom(T,tHaute1,.45),coul:VERT});
       if(T>=ec){ [[tDix2b,1],[tVingt2,2],[tTrente2,3],[tQuarante2,4],[tCinquante2,5]].forEach(([t,k])=>{ if(T>=t) encreDd56P(c,String(10*k),R.bx(1)+DL.u,R.top(k)+DL.u/2,Math.min(1.1,zoom(T,t,.4))*40,'#1b4332'); });
-        if(T<li&&T>=tCinq2) etiquetteME(c,'mardi : 5 carreaux',490,190,48,{z:zoom(T,tCinq2,.45),coul:BLEU});
+        if(T<li&&T>=tCinq2) etiquetteME(c,'mardi : 5 carreaux',490,178,44, /* HD : centrée entre l'échelle et la feuille */{z:zoom(T,tCinq2,.45),coul:BLEU});
         if(T>=li) ligneDd56PE(c,T,490,190,[['5',tCinq3,B],['×',tDix3,B],['10',tDix3,OR],['=',tCinquante3,B],['50',tCinquante3,OK],['escargots',tCinquante3+.3,B]],70,900); }
       tab.maj(); return; }
     /* l'accroche : le parc, les filets, Paul et son seau */
