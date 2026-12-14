@@ -49,13 +49,13 @@ FILMS['cercle']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un cercle, un rayon de 3 cm, le diamètre ? */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120);
-      const O=[560,385], R=210, a=-90*Math.PI/180, M=[O[0]+R*Math.cos(a),O[1]+R*Math.sin(a)];
+      const O=[560,368], R=200, a=-90*Math.PI/180, M=[O[0]+R*Math.cos(a),O[1]+R*Math.sin(a)];
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,560,70,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tCercleC) cercleFA(c,...O,R,{trait:'#1864ab',lw:10,u:entreE(T,tCercleC,tCercleC+.8),centre:true});
       if(T>=tRayonC){ c.strokeStyle=ROUGE; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(...O); c.lineTo(...M); c.stroke(); }
       if(T>=tTroisC) coteFA(c,...O,...M,`3${NBSP}cm`,{dec:92,taille:50,coul:ROUGE,vis:zoom(T,tTroisC,.45)});
       if(T>=tDiamC){ c.strokeStyle=BLEU; c.lineWidth=8; c.setLineDash([22,14]); c.beginPath(); c.moveTo(O[0]-R,O[1]); c.lineTo(O[0]+R,O[1]); c.stroke(); c.setLineDash([]);
-        etiquetteME(c,`diamètre${NBSP}?`,560,668,56,{z:zoom(T,tDiamC,.45),coul:ROSE,lueur:1}); }
+        etiquetteME(c,`diamètre${NBSP}?`,560,650,56, /* HD : cercle et étiquette plus haut, halo loin du cadre */{z:zoom(T,tDiamC,.45),coul:ROSE,lueur:1}); }
       tab.maj(); return; }
 
     mareGp72E(c); nenupharGp72E(c,190,600,80);
@@ -72,7 +72,7 @@ FILMS['cercle']=function(outils){
           c.beginPath(); c.moveTo(...G); c.lineTo(G[0]+Math.cos(a)*RR[2]*u,G[1]+Math.sin(a)*RR[2]*u); c.stroke(); }
         if(T>=tGoutteR-.3) halo_FA(c,...G,40,1);
         c.fillStyle=T>=tGoutteR-.3?ROUGE:'#1864ab'; c.beginPath(); c.arc(...G,13,0,7); c.fill();
-        if(T>=tCentreR) etiquetteME(c,'le centre',560,662,48,{z:zoom(T,tCentreR,.45),coul:VERT,lueur:1}); }
+        if(T>=tCentreR) etiquetteME(c,'le centre',840,315,44, /* HD : tout près du point rouge, entre deux rayons */{z:zoom(T,tCentreR,.45),coul:VERT,lueur:1}); }
       tab.maj(); return; }
 
     /* l'accroche : une goutte tombe, puis les ronds s'agrandissent */
