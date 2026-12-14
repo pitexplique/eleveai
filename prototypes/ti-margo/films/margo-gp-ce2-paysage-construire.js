@@ -122,10 +122,10 @@ FILMS['construire']=function(outils){
   /* Q1 (x < 512) : la règle graduée, l'équerre, le compas sur la planche */
   function question1(c,T){ const enR=T>=r1;
     atelierGp71PE(c,{pots:false}); plancheGp71PE(c,-60,60,560,500);
-    regleGp71P(c,-30,100,420,0); const seule=enR&&T>=tSeule1&&T<tCompas1;
+    regleGp71P(c,-30,165,420,0); const seule=enR&&T>=tSeule1&&T<tCompas1;
     if(!seule){ equerreFA(c,-20,470,{a:0,sens:1,L1:230,L2:180,lueurCoin:enR&&T>=tDroits1?1:0}); compasFA(c,300,470,110,{a:0,h:170}); }
     if(!enR){ if(T>=tBesoinQ1) etiquetteME(c,`de quoi a-t-elle besoin${NBSP}?`,220,640,46,{z:zoom(T,tBesoinQ1,.45),coul:ROSE,lueur:1}); return; }
-    if(T>=tLongueurs1&&T<tSeule1) etiquetteME(c,`la règle${NBSP}: les longueurs`,220,210,46,{z:zoom(T,tLongueurs1,.45),coul:BLEU});
+    if(T>=tLongueurs1&&T<tSeule1) etiquetteME(c,`la règle${NBSP}: les longueurs`,220,105,44,{z:zoom(T,tLongueurs1,.45),coul:BLEU});
     if(T>=tDroits1&&T<tSeule1) etiquetteME(c,`l'équerre${NBSP}: les angles droits`,220,640,44,{z:zoom(T,tDroits1,.45),coul:VERT});
     if(T>=tSeule1&&T<tCompas1){ figureFA(c,[[60,560],[300,560],[380,330],[140,330]],{coul:'rgba(255,255,255,.85)',trait:ROUGE,lw:9});
       etiquetteME(c,'✗ la règle seule : ça penche'.replace(' :',NBSP+':'),250,640,43,{z:zoom(T,tSeule1,.45),coul:ROUGE}); }
