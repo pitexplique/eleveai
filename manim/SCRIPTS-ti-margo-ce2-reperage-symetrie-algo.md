@@ -48,7 +48,7 @@ Règles suivies :
   en fin de paysage ; le compteur reste visible ; les cartes de question coupées à la main, sans mot seul, « Mets pause, et choisis ! » entier ;
   les choix longs (phrases) sur deux lignes au plus, en grand ; les étiquettes à ≥ 15 px des figures et des cadres.
 
-État : écrit le 14/12/2026 ; à soumettre à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : écrit le 14/12/2026 ; VALIDÉ par Frédéric le 14/12 (« Go, voix validées »), sans retouche. Socle après le « push fait » du chef.
 
 Séries prévues : `margo-rsa-ce2` (shorts) et `margo-rsa-ce2-paysage` (libres le 14/12 : 0 occurrence dans le manifeste, videos-r2, `dates-youtube-reservees.md` et `prototypes/ti-margo/films/`).
 YouTube : une paire par jour, du 07/08/2028 au 19/08/2028 (réservé le 14/12 dans `dates-youtube-reservees.md` ; la dernière plage réservée finissait au 06/08/2028).

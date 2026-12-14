@@ -53,4 +53,4 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
   réservé. À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
 - [ ] 14/12 (mère du lot 6, local_7524588b) : voix du lot 6 écrites (13 micros, n° 74 à 86, 39 questions : 13 A / 13 B / 13 C, `verifier-voix.py` :
   aucune erreur). 13 métiers manuels absents du TEXTE ENTIER des scripts Ti Margo. YouTube 07/08 → 19/08/2028 réservé. SOUMISES à Frédéric.
-  ⛔ Aucun JSON, WAV ni rendu avant son « go » ET le « push fait » du chef.
+  14/12 : « Go, voix validées » de Frédéric, sans retouche. Socle dès le « push fait » du chef.
