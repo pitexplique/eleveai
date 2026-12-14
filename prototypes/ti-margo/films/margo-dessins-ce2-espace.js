@@ -4,7 +4,7 @@
    Toutes les fonctions prennent le contexte c en premier ; z (0 → 1) = apparition en zoom, u (0 → 1) = tracé progressif, lueur (0 → 1) = halo jaune.
    Suffixe : RSA. */
 
-const NBSP_RSA=' ';
+const NBSP_RSA=' ';
 function texteRSA(c,s,x,y,taille=44,coul='#212529',align='center',poids=900){ c.font=`${poids} ${Math.round(taille)}px "Segoe UI"`; c.fillStyle=coul;
   c.textAlign=align; c.textBaseline='middle'; c.fillText(s,x,y); }
 function haloRSA(c,x,y,r,l){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.5*Math.min(1,l)})`; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
