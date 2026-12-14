@@ -35,7 +35,7 @@ function chemineeDd51PE(c,x,yBas,s=1,fume=false){ c.save(); c.translate(x,yBas);
   c.fillStyle='#c0582d'; c.fillRect(-45,-200,90,200); c.strokeStyle='#f1e3c6'; c.lineWidth=3;
   for(let r=0;r<8;r++){ c.beginPath(); c.moveTo(-45,-r*25); c.lineTo(45,-r*25); c.stroke(); for(let i=0;i<3;i++){ const xx=-45+((r%2)*15)+i*30; c.beginPath(); c.moveTo(xx,-r*25); c.lineTo(xx,-r*25-25); c.stroke(); } }
   c.fillStyle='#495057'; c.fillRect(-56,-222,112,26);
-  if(fume){ c.fillStyle='rgba(134,142,150,.6)'; for(let i=0;i<3;i++){ c.beginPath(); c.arc(10+i*22,-250-i*36,20+i*8,0,7); c.fill(); } }
+  if(fume){ c.fillStyle='rgba(134,142,150,.6)'; for(let i=0;i<(fume==='court'?2:3);i++){ c.beginPath(); c.arc(10+i*22,-250-i*36,20+i*8,0,7); c.fill(); } }
   c.restore(); }
 /* Le hérisson à ramoner : une brosse ronde noire au bout d'une perche */
 function herissonDd51PE(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(0,0); c.lineTo(0,160); c.stroke();
@@ -112,9 +112,9 @@ FILMS['duree-probleme']=function(outils){
       /* 03 : 9 h + 1 h 20 = 10 h 20 */
       ligneDd51PE(c,T,500,100,[['②',tDeuxieme3,J],['début',tNeuf3,B],[H(9),tNeuf3,BL]],80,1000);
       if(T>=tFinit3) ligneDd51PE(c,T,500,220,[['fin',tFinit3,B],[H(10,20),tDix3,OK]],80,1000);
-      panneauClairDd51PE(c,60,330,920,320);
-      const marques=[{x:200,txt:H(9)}]; if(T>=tDix3) marques.push({x:840,txt:H(10,20),lueur:1,z:zz(T,tDix3)});
-      friseDO(c,140,900,540,{marques,bonds:T>=tPlus3?[{a:200,b:840,txt:`+ ${H(1,20)}`,u:U(T,tPlus3,t20_3+.3)}]:[],taille:56});
+      panneauClairDd51PE(c,60,320,920,340);
+      const marques=[{x:200,txt:H(9)}]; if(T>=tDix3) marques.push({x:820,txt:H(10,20),lueur:1,z:zz(T,tDix3)});
+      friseDO(c,140,900,520,{marques,bonds:T>=tPlus3?[{a:200,b:820,txt:`+ ${H(1,20)}`,u:U(T,tPlus3,t20_3+.3)}]:[],taille:56});
       tab.maj(); return; }
     /* l'accroche : le toit, la cheminée, Zoé et son hérisson */
     c.fillStyle='#a5d8ff'; c.fillRect(-120,10,1240,700);
@@ -122,14 +122,14 @@ FILMS['duree-probleme']=function(outils){
     c.strokeStyle='#a61e1e'; c.lineWidth=4; for(let i=0;i<8;i++){ c.beginPath(); c.moveTo(-120,500+i*30); c.lineTo(700,360+i*30); c.stroke(); }
     chemineeDd51PE(c,400,470,1.5,true);
     zoeDd51PE(c,860,720,.85);
-    if(T>=tZoe0) etiquetteME(c,'Zoé',860,70,60,{z:zz(T,tZoe0),coul:BLEU});
-    if(T>=tRam0) etiquetteME(c,'ramoneuse',860,160,54,{z:zz(T,tRam0),coul:ORANGE});
-    if(T>=tChem0) etiquetteME(c,'les cheminées',300,80,54,{z:zz(T,tChem0),coul:'#212529'});
-    if(T>=tHer0) etiquetteME(c,'le hérisson',560,300,50,{z:zz(T,tHer0),coul:'#212529'});
+    if(T>=tZoe0) etiquetteME(c,'Zoé',640,60,60,{z:zz(T,tZoe0),coul:BLEU});
+    if(T>=tRam0) etiquetteME(c,'ramoneuse',910,60,54,{z:zz(T,tRam0),coul:ORANGE});
+    if(T>=tChem0) etiquetteME(c,'les cheminées',104,230,48,{z:zz(T,tChem0),coul:'#212529'});
+    if(T>=tHer0) etiquetteME(c,'le hérisson',940,190,50,{z:zz(T,tHer0),coul:'#212529'});
     tab.maj();
   }
   /* Q1 : 8 h 30 + 25 min + 1 h ; réponse B 9 h 55 */
-  function question1(c,T){ const enR=T>=r1, X0=40, X1=420, xq=mn=>X0+(X1-X0)*mn/85;
+  function question1(c,T){ const enR=T>=r1, X0=40, X1=385, xq=mn=>X0+(X1-X0)*mn/85;
     if(!enR){ if(T>=tHuitQ) ligneDd51PE(c,T,180,70,[['départ',tHuitQ,B],[H(8,30),t30Q,J]],56,400);
       if(T>=t25Q) ligneDd51PE(c,T,180,150,[['route',t25Q,B],[MIN(25),t25Q,OR]],56,400);
       if(T>=tHeureQ) ligneDd51PE(c,T,180,230,[['ramonage',tRamQ,B],[H(1),tHeureQ,BL]],56,400);
@@ -143,15 +143,15 @@ FILMS['duree-probleme']=function(outils){
     marques.push({x:X1,txt:enR&&T>=t955R?H(9,55):'',lueur:enR?1:0});
     const bonds=[]; if(T>=t25Q||enR) bonds.push({a:X0,b:xq(25),txt:MIN(25),u:enR?U(T,tPlusR,t25R+.3):U(T,t25Q,t25Q+.8)});
     if(T>=tHeureQ||enR) bonds.push({a:xq(25),b:X1,txt:H(1),u:enR?U(T,tPlusR2,tHeureR+.3):U(T,tHeureQ,tHeureQ+.8),coul:BLEU});
-    friseDO(c,X0-40,X1+50,530,{marques,bonds,taille:46});
-    if(enR&&T>=t855R) ecrire(c,H(8,55),xq(25)+15,640,46,'#e8590c');
-    if(!enR&&T>=tQuelleQ) etiquetteME(c,'?',X1,610,54,{z:zz(T,tQuelleQ),coul:'#c2255c',lueur:1});
+    friseDO(c,X0-40,X1+50,515,{marques,bonds,taille:46});
+    if(enR&&T>=t855R) ecrire(c,H(8,55),xq(25)+15,615,46,'#e8590c');
+    if(!enR&&T>=tQuelleQ) etiquetteME(c,'?',X1,595,54,{z:zz(T,tQuelleQ),coul:'#c2255c',lueur:1});
   }
   /* Q2 : 3 × 30 min + 15 min ; réponse A 1 h 45 */
   function question2(c,T){ const enR=T>=r2;
     if(!enR){ if(T>=t30Q2) ligneDd51PE(c,T,215,70,[[MIN(30),t30Q2,OR],['chacune',t30Q2+.3,B]],60,560);
-      for(let i=0;i<3;i++) if(T>=tTroisQ2-.2) chemineeDd51PE(c,20+i*130,400,.95,true);
-      if(T>=tPauseQ2){ tasseDd51PE(c,440,400,1.1); ligneDd51PE(c,T,215,500,[['pause',tPauseQ2,B],[MIN(15),t15Q2,BL]],60,560); }
+      for(let i=0;i<3;i++) if(T>=tTroisQ2-.2) chemineeDd51PE(c,20+i*130,420,.95,'court');
+      if(T>=tPauseQ2){ tasseDd51PE(c,440,420,1.1); ligneDd51PE(c,T,215,500,[['pause',tPauseQ2,B],[MIN(15),t15Q2,BL]],60,560); }
       if(T>=tCombienQ2) etiquetteME(c,'? en tout',215,620,56,{z:zz(T,tCombienQ2),coul:'#c2255c',lueur:1}); return; }
     ligneDd51PE(c,T,215,70,[['3',tTroisR2,J],['×',tFoisR2,B],['30',t30R2,OR],['=',t90R2,B],[MIN(90),t90R2,OK]],66,560);
     if(T>=tPlusR2b) ligneDd51PE(c,T,215,165,[['90',tPlusR2b,OK],['+',tPlusR2b,B],['15',t15R2,BL],['=',t105R2,B],[MIN(105),t105R2,OK]],62,560);
