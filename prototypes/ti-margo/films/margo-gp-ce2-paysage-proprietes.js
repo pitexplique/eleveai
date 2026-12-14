@@ -128,7 +128,7 @@ FILMS['proprietes']=function(outils){
     atelierGp70PE(c,{rouleaux:false});
     const l=enR&&T>=tHautR1&&T<tSoixR1?{0:1,2:1}:{};
     const P=matelasGp70P(c,110,130,360,210,{lueurs:l});
-    cote(c,P,0,CM(120),{coul:BLEU}); cote(c,P,3,CM(70),{coul:VERT,dec:100});
+    cote(c,P,0,CM(120),{coul:BLEU}); cote(c,P,3,CM(70),{coul:VERT,dec:108,taille:50});
     if(!enR||T<tCentR1){ if(T>=tBasQ1) cote(c,P,2,'?',{coul:ROSE,taille:64,lueur:1,vis:zoom(T,tBasQ1,.45)}); }
     else cote(c,P,2,CM(120),{coul:VERT,lueur:T<tSoixR1?1:0});
     if(!enR) return;
@@ -146,12 +146,12 @@ FILMS['proprietes']=function(outils){
       if(T>=tRaisonQ2) etiquetteME(c,`A-t-il raison${NBSP}?`,350,470,50,{z:zoom(T,tRaisonQ2,.45),coul:ROSE,lueur:1});
       return; }
     /* le matelas (rectangle) en haut, codé deux par deux, son étiquette dessous ; le coussin carré au milieu ; le piège en bas */
-    const P=matelasGp70P(c,60,15,330,130,{}), tt={t:18};
+    const P=matelasGp70P(c,60,35,330,130,{}), tt={t:18};
     traitsGp70P(c,P[0],P[1],1,tt); traitsGp70P(c,P[2],P[3],1,tt); traitsGp70P(c,P[1],P[2],2,tt); traitsGp70P(c,P[3],P[0],2,tt);
-    if(T>=tToujoursR2) etiquette2Gp70P(c,'côtés opposés','toujours égaux',225,232,40,{z:zoom(T,tToujoursR2,.45),coul:VERT});
-    if(T>=tSeulementR2){ const Q=matelasGp70P(c,160,318,130,130,{coul:'#ffd8a8',raie:'#ffc078'}); for(let i=0;i<4;i++) traitsGp70P(c,Q[i],Q[(i+1)%4],1,{t:18});
-      etiquette2Gp70P(c,`4 côtés égaux${NBSP}: seulement`,T>=tCarreR2?"quand c'est un carré":'…',225,532,40,{z:zoom(T,tSeulementR2,.45),coul:BLEU}); }
-    if(T>=tPencheR2) etiquette2Gp70P(c,`✗ penché ou pas${NBSP}:`,'rien ne change',225,652,40,{z:zoom(T,tPencheR2,.45),coul:ROUGE});
+    if(T>=tToujoursR2) etiquette2Gp70P(c,'côtés opposés','toujours égaux',225,252,40,{z:zoom(T,tToujoursR2,.45),coul:VERT});
+    if(T>=tSeulementR2){ const Q=matelasGp70P(c,170,338,110,110,{coul:'#ffd8a8',raie:'#ffc078'}); for(let i=0;i<4;i++) traitsGp70P(c,Q[i],Q[(i+1)%4],1,{t:18});
+      etiquette2Gp70P(c,`4 côtés égaux${NBSP}: seulement`,T>=tCarreR2?"quand c'est un carré":'…',225,530,38,{z:zoom(T,tSeulementR2,.45),coul:BLEU}); }
+    if(T>=tPencheR2) etiquette2Gp70P(c,`✗ penché ou pas${NBSP}:`,'rien ne change',225,646,38,{z:zoom(T,tPencheR2,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');

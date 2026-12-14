@@ -9,10 +9,10 @@
 function salleGp70E(c){ c.fillStyle='#343a40'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#495057'; c.fillRect(-200,620,1456,300);
   for(const x of [60,996]){ c.fillStyle='rgba(255,243,191,.18)'; c.beginPath(); c.moveTo(x-30,-20); c.lineTo(x+30,-20); c.lineTo(528+(x-528)*.3+160,700); c.lineTo(528+(x-528)*.3-160,700); c.closePath(); c.fill(); } }
 /* Le ring vu d'en haut : tapis bleu, 4 poteaux (coins rouge, bleu, blancs), 3 cordes ; lueurs:{i:u} éclaire le côté i (0 haut, 1 droite, 2 bas, 3 gauche) */
-const RING_GP70=rectPtsFA(278,110,500,500);
+const RING_GP70=rectPtsFA(308,140,440,440), W_GP70=440;
 function ringGp70E(c,{lueurs={}}={}){ const P=RING_GP70;
-  c.fillStyle='#1c7ed6'; c.fillRect(P[0][0]-30,P[0][1]-30,560,560); c.fillStyle='#339af0'; c.fillRect(P[0][0]+10,P[0][1]+10,480,480);
-  c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=4; c.strokeRect(P[0][0]+60,P[0][1]+60,380,380);
+  c.fillStyle='#1c7ed6'; c.fillRect(P[0][0]-30,P[0][1]-30,W_GP70+60,W_GP70+60); c.fillStyle='#339af0'; c.fillRect(P[0][0]+10,P[0][1]+10,W_GP70-20,W_GP70-20);
+  c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=4; c.strokeRect(P[0][0]+55,P[0][1]+55,W_GP70-110,W_GP70-110);
   for(const [i,v] of Object.entries(lueurs)){ if(!(v>0)) continue; const a=P[+i], b=P[(+i+1)%4]; c.strokeStyle=`rgba(255,212,59,${.9*Math.min(1,v)})`; c.lineWidth=40; c.lineCap='round'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
   for(let k=0;k<3;k++){ c.strokeStyle=['#f8f9fa','#e03131','#f8f9fa'][k]; c.lineWidth=7; const d=k*7-7; c.beginPath(); P.forEach((p,i)=>{ const q=[p[0]+(p[0]<528?d:-d),p[1]+(p[1]<360?d:-d)]; i?c.lineTo(...q):c.moveTo(...q); }); c.closePath(); c.stroke(); }
   P.forEach((p,i)=>{ c.fillStyle=['#e03131','#adb5bd','#1c7ed6','#adb5bd'][i]; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.arc(p[0],p[1],22,0,7); c.fill(); c.stroke(); }); }
@@ -42,7 +42,7 @@ FILMS['proprietes']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tToiC=mc('toi'), tPiscineC=mc('piscine'), tVingtC=mc('vingt-cinq'), tFaceC=mc('face'), tReponds=mc('Réponds');
   const finTitre=tRing0-.3;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
-  const P=RING_GP70, cote=(i,txt,o={})=>{ const a=P[i], b=P[(i+1)%4]; coteFA(c0(),a[0],a[1],b[0],b[1],txt,{dec:62,taille:58,...o}); };
+  const P=RING_GP70, cote=(i,txt,o={})=>{ const a=P[i], b=P[(i+1)%4]; coteFA(c0(),a[0],a[1],b[0],b[1],txt,{dec:i%2?110:88,taille:58,...o}); };
   let C0=null; const c0=()=>C0;
 
   function dessiner(T){ const c=tab.c; C0=c; tab.effacer();
@@ -59,7 +59,7 @@ FILMS['proprietes']=function(outils){
       const enR=T>=r, l={};
       if(!enR&&T>=tFaceQ) l[0]=.55+.45*Math.sin(T*5);
       if(enR&&T>=tQuatreR&&T<tTroisR){ for(let i=0;i<4;i++) if(T>=tQuatreR+i*.25) l[i]=1; }
-      ringGp70E(c,{lueurs:l}); gantsGp70E(c,330,560);
+      ringGp70E(c,{lueurs:l}); gantsGp70E(c,365,490);
       cote(2,`6${NBSP}m`,{coul:BLEU});
       if(T>=tFaceQ&&!(enR&&T>=tSixR)) cote(0,'?',{coul:ROSE,taille:64,lueur:1});
       if(enR&&T>=tSixR){ cote(0,`6${NBSP}m`,{coul:VERT,lueur:T<tTroisR?1:0}); cote(1,`6${NBSP}m`,{coul:VERT}); cote(3,`6${NBSP}m`,{coul:VERT}); }
@@ -69,7 +69,7 @@ FILMS['proprietes']=function(outils){
       tab.maj(); return; }
 
     /* l'accroche : la salle, le ring carré, les gants ; un côté : 6 m */
-    ringGp70E(c,{lueurs:T>=tCote0?{2:Math.min(1,entreE(T,tCote0,tCote0+.3))}:{}}); gantsGp70E(c,330,560);
+    ringGp70E(c,{lueurs:T>=tCote0?{2:Math.min(1,entreE(T,tCote0,tCote0+.3))}:{}}); gantsGp70E(c,365,490);
     if(T>=tCarre0) etiquetteME(c,'un carré',528,360,62,{z:zoom(T,tCarre0,.45),coul:BLEU});
     if(T>=tSix0) cote(2,`6${NBSP}m`,{coul:BLEU,vis:zoom(T,tSix0,.45)});
     tab.maj();
