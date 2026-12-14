@@ -124,7 +124,7 @@ FILMS['codage-segments']=function(outils){
     if(enR&&T>=tTraitsR&&T<tCinqR){ l[0]=JA_L; l[2]=JA_L; } if(enR&&T>=tSeulR&&T<tTreizeR) l[3]=BLEU_L;
     plaqueGp64PE(c,PQ,[2,1,2,1],{lueurs:l});
     coteFA(c,...PQ[0],...PQ[1],cm(8),{dec:72,taille:48,coul:'#1864ab'});
-    coteFA(c,...PQ[3],...PQ[0],cm(5),{dec:95,taille:48,coul:'#1864ab'});
+    coteFA(c,...PQ[3],...PQ[0],cm(5),{dec:115,taille:48,coul:'#1864ab'});
     if(!enR||T<tHuitR2){ if(T>=tInterQ||enR) rondNombreE(c,'?',260,535,40,{z:enR?1:zoom(T,tInterQ,.5),coul:ORANGE}); }
     else coteFA(c,...PQ[2],...PQ[3],cm(8),{dec:72,taille:48,coul:VERT,lueur:1});
     if(!enR){ aliceGp64PE(c,470,690,.3); return; }
