@@ -88,11 +88,11 @@ FILMS['completer-tableau']=function(outils){
       if(enR){ if(T>=tLeoR&&T<tDouzeR) lL[1]=1; if(T>=tNinaR&&T<tDouzeR) lL[3]=1; if(T>=tDouzeR&&T<tCinqR) lK['4,1']=1; if(T>=tCinqR) lK['2,1']=1; }
       grand(c,T,{lK,lL,sam:enR&&T>=tCinqR?'5':null,clign:!enR});
       if(!enR){ cageDd55E(c,640,440,350,220); ballonDd55E(c,815,500,42);
-        if(T>=tSamQ) etiquetteME(c,`? buts pour Sam`,810,640,52,{z:zoom(T,tSamQ,.45),coul:ROSE,lueur:1}); }
+        if(T>=tSamQ) etiquetteME(c,`? buts pour Sam`,790,600,52, /* HD : loin du cadre */{z:zoom(T,tSamQ,.45),coul:ROSE,lueur:1}); }
       else { panneau(c);
         ligneDd55E(c,T,810,250,[['3',tTroisR,BLEU],['+',tPlusR,'#212529'],['4',tQuatreR,BLEU],['=',tSeptR,'#212529'],['7',tSeptR,VERT]],84,400);
         ligneDd55E(c,T,810,420,[['12',tDouzeR,'#5f3dc4'],['−',tMoinsR,'#212529'],['7',tSeptR2,VERT],['=',tCinqR,'#212529'],['5',tCinqR,ROUGE]],84,400);
-        if(T>=tCinqR) etiquetteME(c,'5 buts pour Sam',810,640,54,{z:zoom(T,tCinqR,.45),coul:ROUGE}); }
+        if(T>=tCinqR) etiquetteME(c,'5 buts pour Sam',790,608,54, /* HD : loin du cadre */{z:zoom(T,tCinqR,.45),coul:ROUGE}); }
       tab.maj(); return; }
 
     /* l'accroche : le terrain, la cage, le ballon ; puis le tableau avec sa case vide */
