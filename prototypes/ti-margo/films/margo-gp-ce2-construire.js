@@ -79,7 +79,7 @@ FILMS['construire']=function(outils){
     /* l'accroche : je tends la corde de piquet en piquet ; un terrain en rectangle */
     const u=T>=tRect0?entreE(T,tRect0,tSable0+1.4):0;
     [[T0,T1],[T1,T2],[T2,T3],[T3,T0]].forEach(([a,b],i)=>cordeGp71E(c,a,b,Math.min(1,Math.max(0,u*4-i))));
-    [T0,T1,T2,T3].forEach(p=>piquetGp71E(c,...p)); volleyGp71E(c,800,240,40);
+    [T0,T1,T2,T3].forEach(p=>piquetGp71E(c,...p)); volleyGp71E(c,800,216,40); /* HD : ballon au-dessus de la corde du haut */
     if(T>=tRect0) etiquetteME(c,'un rectangle dans le sable',528,455,54,{z:zoom(T,tRect0,.45),coul:ORANGE});
     if(T>=tCorde0) etiquetteME(c,'la corde : la longueur'.replace(' :',NBSP+':'),528,560,52,{z:zoom(T,tCorde0,.45),coul:BLEU});
     tab.maj();
