@@ -91,19 +91,22 @@ FILMS['double-entree']=function(outils){
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BL='#74c0fc', OR='#ffa94d';
   const JOURS=['lundi','mardi','mercredi'], LIG=[['blanche',[4,7,5]],['grise',[3,6,8]],['brune',[9,2,5]]];
   /* le tableau de la leçon, celui des questions (x < 512) */
-  const TL={x:80,y:110,lc:[250,210,210,230],lh:[100,112,112,112]}, TQ={x:-85,y:60,lc:[150,140,140,150],lh:[84,104,104,104]};
+  const TL={x:40,y:110,lc:[240,240,240,240],lh:[100,112,112,112]}, TQ={x:-86,y:34,lc:[148,132,132,186],lh:[92,120,120,120]}; /* -ql p54b : colonne « mercredi » plus large → jours plus grands ; ≥ 25 px du panneau */ /* HD : colonnes égales, tableau des questions agrandi */
+  /* HD : une seule taille pour les 3 jours, une seule pour les 3 couleurs, ≥ 12 px de marge dans chaque case */
+  function tailleDd54P(c,mots,t,w){ c.font=`800 ${t}px "Segoe UI"`; const m=Math.max(...mots.map(s=>c.measureText(s).width)); return m>w?t*w/m:t; }
   function pelotes(c,G,{lL={},lC={},lK={},gros={},barre={},z=1}={}){ const k0=G.lh[1]/112;
+    const tJ=Math.min(...JOURS.map((j,i)=>tailleDd54P(c,[j],54*k0,G.lc[i+1]-24))), tN=tailleDd54P(c,LIG.map(l=>l[0]),54*k0,G.lc[0]-46); /* -ql p54c : « blanche » ne remplit plus sa pastille */
     return tableauDd54PE(c,{...G,z,lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y,w,h)=>{
-      if(ri===0){ if(k) encreDd54P(c,JOURS[k-1],x,y,54*k0,'#1864ab',w-14); return; }
+      if(ri===0){ if(k) encreDd54P(c,JOURS[k-1],x,y,tJ,'#1864ab'); return; }
       const [nom,ns]=LIG[ri-1];
-      if(k===0){ const [fond,trait]=LAINE_DD54P[nom]; c.fillStyle=fond; c.strokeStyle=trait; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2+10,y-h/2+10,w-20,h-20,16); c.fill(); c.stroke();
-        encreDd54P(c,nom,x,y,54*k0,nom==='brune'?'#fff':'#212529',w-34); }
+      if(k===0){ const [fond,trait]=LAINE_DD54P[nom]; c.fillStyle=fond; c.strokeStyle=trait; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2+7,y-h/2+10,w-14,h-20,16); c.fill(); c.stroke();
+        encreDd54P(c,nom,x,y,tN,nom==='brune'?'#fff':'#212529'); }
       else { const key=ri+','+k; encreDd54P(c,String(ns[k-1]),x,y,80*k0*(gros[key]||1),gros[key]>1?ROUGE:'#212529');
         if(barre[key]>0){ const u=Math.min(1,barre[key]); c.strokeStyle='#e03131'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(x-40*k0,y+32*k0); c.lineTo(x-40*k0+80*k0*u,y-32*k0); c.stroke(); } } }}); }
   /* flèche orange le long de la ligne ri (u de 0 à 1, jusqu'à la colonne k) ; flèche bleue dans la colonne k (u de 0 à 1, jusqu'à la ligne ri) */
-  function flecheL(c,R,ri,k,u,s){ const x0=R.cx(0)-30, x1=R.cx(k)+26*s/.5; flecheDd54PE(c,x0+(x1-x0)*douxE(Math.min(1,u)),R.cy(ri)+34*s/.45,s); }
-  function flecheC(c,R,ri,k,u,s){ const y0=R.cy(0)+10, y1=R.cy(ri)-8; flecheDd54PE(c,R.X(k)+34*s/.5,y0+(y1-y0)*douxE(Math.min(1,u)),s,Math.PI/2,'#4dabf7','#1864ab'); }
-  function flecheMonte(c,R,ri,k,u,s){ const y0=R.cy(ri)+30, y1=R.cy(0)+44*s/.5; flecheDd54PE(c,R.X(k)+34*s/.5,y0+(y1-y0)*douxE(Math.min(1,u)),s,-Math.PI/2,'#4dabf7','#1864ab'); }
+  function flecheL(c,R,ri,k,u,s){ return; /* HD 13/12 : flèche retirée, le surlignage suffit */ const x0=R.cx(0)-30, x1=R.cx(k)+26*s/.5; flecheDd54PE(c,x0+(x1-x0)*douxE(Math.min(1,u)),R.cy(ri)+34*s/.45,s); }
+  function flecheC(c,R,ri,k,u,s){ return; /* HD 13/12 : flèche retirée, le surlignage suffit */ const y0=R.cy(0)+10, y1=R.cy(ri)-8; flecheDd54PE(c,R.X(k)+34*s/.5,y0+(y1-y0)*douxE(Math.min(1,u)),s,Math.PI/2,'#4dabf7','#1864ab'); }
+  function flecheMonte(c,R,ri,k,u,s){ return; /* HD 13/12 : flèche retirée, le surlignage suffit */ const y0=R.cy(ri)+30, y1=R.cy(0)+44*s/.5; flecheDd54PE(c,R.X(k)+34*s/.5,y0+(y1-y0)*douxE(Math.min(1,u)),s,-Math.PI/2,'#4dabf7','#1864ab'); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -145,11 +148,11 @@ FILMS['double-entree']=function(outils){
       if(T>=tDeuxR){ lK['3,2']=1; gros['3,2']=1+.2*douxE(entreE(T,tDeuxR,tDeuxR+.4)); }
       if(T>=tSixR) barre['2,2']=entreE(T,tSixR,tSixR+.4); if(T>=tNeufR) barre['3,1']=entreE(T,tNeufR,tNeufR+.4); }
     const R=pelotes(c,TQ,{lL,lK,lC,gros,barre});
-    if(!enR){ panierDd54PE(c,380,690,200); if(T>=tBrunesQ) etiquetteME(c,T>=tMardiQ?`brune, mardi${NBSP}?`:'brune',130,560,52,{z:zoom(T,tBrunesQ,.45),coul:ROSE,lueur:1}); return; }
+    if(!enR){ panierDd54PE(c,425,690,165); if(T>=tBrunesQ) etiquetteME(c,T>=tMardiQ?`brune, mardi${NBSP}?`:'brune',130,560,52,{z:zoom(T,tBrunesQ,.45),coul:ROSE,lueur:1}); return; }
     if(T>=tLigneR) flecheL(c,R,3,2,entreE(T,tLigneR,tDeuxR),.45); if(T>=tColonneR) flecheC(c,R,3,2,entreE(T,tColonneR,tDeuxR),.45);
-    if(T>=tDeuxR) etiquetteME(c,'brune, mardi → 2',205,520,48,{z:zoom(T,tDeuxR,.45),coul:BLEU});
-    if(T>=tSixR) ecrireDd54P(c,`✗ 6${NBSP}: ligne lâchée`,205,595,46,RG,560);
-    if(T>=tNeufR) ecrireDd54P(c,`✗ 9${NBSP}: colonne lâchée`,205,660,46,RG,560);
+    if(T>=tDeuxR) etiquetteME(c,'brune, mardi → 2',212,545,48,{z:zoom(T,tDeuxR,.45),coul:BLEU});
+    if(T>=tSixR) ecrireDd54P(c,`✗ 6${NBSP}: ligne lâchée`,212,612,46,RG,560);
+    if(T>=tNeufR) ecrireDd54P(c,`✗ 9${NBSP}: colonne lâchée`,212,672,46,RG,560);
   }
   /* Q2 : 8 pelotes grises, quel jour ? la ligne grise 3, 6, 8 ; je remonte la colonne du 8 : mercredi */
   function question2(c,T){ const enR=T>=r2, lL={}, lK={}, lC={}, gros={};
@@ -157,12 +160,12 @@ FILMS['double-entree']=function(outils){
       [[tTrois2,1],[tSix2r,2],[tHuit2,3]].forEach(([t,k])=>{ if(T>=t&&(k===3||T<tHuit2)) lK['2,'+k]=Math.min(1,entreE(T,t,t+.25)); });
       if(T>=tRemonte2) lC[3]=Math.min(1,entreE(T,tRemonte2,tRemonte2+.5)); if(T>=tMercredi2) lK['0,3']=1; }
     const R=pelotes(c,TQ,{lL,lK,lC,gros});
-    if(!enR){ panierDd54PE(c,380,690,200); if(T>=tHuitQ) etiquetteME(c,T>=tGrisesQ?'8 grises':'8',130,560,52,{z:zoom(T,tHuitQ,.45),coul:ROSE,lueur:1});
+    if(!enR){ panierDd54PE(c,425,690,165); if(T>=tHuitQ) etiquetteME(c,T>=tGrisesQ?'8 grises':'8',130,560,52,{z:zoom(T,tHuitQ,.45),coul:ROSE,lueur:1});
       if(T>=tGrisesQ+.6) ecrireDd54P(c,`quel jour${NBSP}?`,130,640,48,RG,300); return; }
     if(T>=tLigne2r) flecheL(c,R,2,T>=tHuit2?3:T>=tSix2r?2:1,entreE(T,tLigne2r,tHuit2),.45);
     if(T>=tRemonte2) flecheMonte(c,R,2,3,entreE(T,tRemonte2,tMercredi2),.45);
-    if(T>=tHuit2) ecrireDd54P(c,`grise${NBSP}: 3, 6, 8`,205,540,50,OR,560);
-    if(T>=tMercredi2) etiquetteME(c,'8 grises → mercredi',205,625,48,{z:zoom(T,tMercredi2,.45),coul:BLEU});
+    if(T>=tHuit2) ecrireDd54P(c,`grise${NBSP}: 3, 6, 8`,212,550,50,OR,560);
+    if(T>=tMercredi2) etiquetteME(c,'8 grises → mercredi',212,635,48,{z:zoom(T,tMercredi2,.45),coul:BLEU});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
