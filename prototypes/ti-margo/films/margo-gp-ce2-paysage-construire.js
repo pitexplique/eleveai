@@ -128,7 +128,7 @@ FILMS['construire']=function(outils){
     if(T>=tLongueurs1&&T<tSeule1) etiquetteME(c,`la règle${NBSP}: les longueurs`,220,105,44,{z:zoom(T,tLongueurs1,.45),coul:BLEU});
     if(T>=tDroits1&&T<tSeule1) etiquetteME(c,`l'équerre${NBSP}: les angles droits`,220,640,44,{z:zoom(T,tDroits1,.45),coul:VERT});
     if(T>=tSeule1&&T<tCompas1){ figureFA(c,[[60,560],[300,560],[380,330],[140,330]],{coul:'rgba(255,255,255,.85)',trait:ROUGE,lw:9});
-      etiquetteME(c,'✗ la règle seule : ça penche'.replace(' :',NBSP+':'),250,640,43,{z:zoom(T,tSeule1,.45),coul:ROUGE}); }
+      etiquetteME(c,'✗ la règle seule : ça penche'.replace(' :',NBSP+':'),223,655,40, /* HD : loin du panneau */{z:zoom(T,tSeule1,.45),coul:ROUGE}); }
     if(T>=tCompas1) etiquetteME(c,'✗ le compas : des cercles'.replace(' :',NBSP+':'),220,640,46,{z:zoom(T,tCompas1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : l'apprentie trace 4 côtés de 50 cm sans équerre ; la figure penche : un losange */
@@ -138,11 +138,11 @@ FILMS['construire']=function(outils){
     const O=[-10,520], P=[[O[0],O[1]],[O[0]+s,O[1]],[O[0]+s+s*Math.cos(t),O[1]-s*Math.sin(t)],[O[0]+s*Math.cos(t),O[1]-s*Math.sin(t)]];
     figureFA(c,P,{coul:'#f3d19c',trait:'#212529',lw:10,z:zoom(T,tApprentieQ2,.45)});
     if(T>=tCinqQ2) for(let i=0;i<4;i++) traitsGp71P(c,P[i],P[(i+1)%4],1,{t:28});
-    if(T>=tCinqQ2) coteFA(c,...P[0],...P[1],CM(50),{dec:-80,taille:46,coul:BLEU});
+    if(T>=tCinqQ2) coteFA(c,...P[0],...P[1],CM(50),{dec:-72, /* HD : décollé de l'étiquette ✗ */taille:46,coul:BLEU});
     if(!enR){ if(T>=tSansQ2) etiquetteME(c,'sans équerre',200,90,52,{z:zoom(T,tSansQ2,.45),coul:ROSE,lueur:1}); return; }
     if(T>=tEgaux2&&T<tLosange2) etiquetteME(c,'4 côtés égaux, oui',200,90,50,{z:zoom(T,tEgaux2,.45),coul:BLEU});
     if(T>=tLosange2) etiquette2Gp71P(c,'angles pas droits :'.replace(' :',NBSP+':'),'un losange',200,90,44,{z:zoom(T,tLosange2,.45),coul:VERT,lueur:1});
-    if(T>=tOublie2) etiquetteME(c,'✗ A oublie les angles',200,660,44,{z:zoom(T,tOublie2,.45),coul:ROUGE});
+    if(T>=tOublie2) etiquetteME(c,'✗ A oublie les angles',200,668,42,{z:zoom(T,tOublie2,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
