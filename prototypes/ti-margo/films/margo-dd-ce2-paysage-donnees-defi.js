@@ -99,20 +99,23 @@ FILMS['donnees-defi']=function(outils){
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', OR='#ffa94d', BL='#74c0fc';
   const JOURS=['lundi','mardi','mercredi'], MAT=[7,5,9], APM=[4,8,3];
   /* le tableau de la leçon (x −40 → 710, y 110 → 530, avec la ligne « total ») ; celui des questions (x −70 → 430) */
-  const TL={x:-50,y:110,lc:[230,170,170,200],lh:[96,116,116,116]}, TQ={x:-80,y:64,lc:[180,112,112,150],lh:[66,86,86,86]};
+  const TL={x:-70,y:110,lc:[240,200,200,245],lh:[96,116,116,116]}, TQ={x:-90,y:50,lc:[170,122,122,200],lh:[76,94,94,94]}; /* colonne « mercredi » plus large, ≥ 25 px du panneau */ /* HD : colonnes égales, tableau des questions agrandi */
+  /* HD : une seule taille pour les 3 jours, une seule pour les lignes, ≥ 12 px de marge */
+  function tailleDd60P(c,mots,t,w){ c.font=`800 ${t}px "Segoe UI"`; const m=Math.max(...mots.map(s=>c.measureText(s).width)); return m>w?t*w/m:t; }
   /* tots = les totaux du jour déjà écrits [[colonne, texte, couleur]] ; quand la ligne total n'est pas là, 3 lignes seulement */
   function tableau(c,T,G,{z=1,lL={},lC={},lK={},tot=false,tots=[]}={}){ const k0=G.lh[1]/110, lh=tot?G.lh:G.lh.slice(0,3);
+    const tJ=Math.min(...JOURS.map((j,i)=>tailleDd60P(c,[j],52*k0,G.lc[i+1]-40))), tN=tailleDd60P(c,['matin','après-midi','total'],52*k0,G.lc[0]-28);
     return tableauDd60PE(c,{...G,lh,z,tot,lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y,w)=>{
-      if(ri===0){ if(k) encreDd60P(c,JOURS[k-1],x,y,52*k0,'#1864ab',w-16); return; }
-      if(k===0){ encreDd60P(c,['matin','après-midi','total'][ri-1],x,y,(ri===2?44:52)*k0,ri===3?'#5f3dc4':'#212529',w-16); return; }
+      if(ri===0){ if(k) encreDd60P(c,JOURS[k-1],x,y,tJ,'#1864ab'); return; }
+      if(k===0){ encreDd60P(c,['matin','après-midi','total'][ri-1],x,y,tN,ri===3?'#5f3dc4':'#212529'); return; }
       if(ri<3){ encreDd60P(c,String((ri===1?MAT:APM)[k-1]),x,y,78*k0,'#212529'); return; }
       const t=tots.find(([kk])=>kk===k); if(t) encreDd60P(c,t[1],x,y,74*k0,t[2]); }}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tRelisA) ecrireDd60P(c,'① je relis la question',500,230,72,J,960);
-      if(T>=tAddA) ecrireDd60P(c,"② j'additionne ce qui va ensemble",500,390,62,B,1000);
-      if(T>=tCompareA) ecrireDd60P(c,'③ je compare les totaux',500,550,70,OK,960);
+      if(T>=tRelisA) ecrireDd60P(c,'① je relis la question',500,230,60,J,1080); /* HD : les 3 lignes à la même taille */
+      if(T>=tAddA) ecrireDd60P(c,"② j'additionne ce qui va ensemble",500,390,60,B,1080);
+      if(T>=tCompareA) ecrireDd60P(c,'③ je compare les totaux',500,550,60,OK,1080);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
@@ -123,13 +126,13 @@ FILMS['donnees-defi']=function(outils){
       else { if(T>=tCase3) lK['1,3']=.6+.4*Math.sin(T*7); }
       const enJ=T>=jo;
       tableau(c,T,TL,{z:T<jo?zoom(T,tTableau1,.45):1,lL,lC,lK,tot:enJ,tots:enJ&&T>=tOnze2?[[1,'11','#5f3dc4']]:[]});
-      if(T<jo&&T>=tMatin1&&T<tJours1) etiquetteME(c,'sur le côté',940,280,50,{z:zoom(T,tMatin1,.45),coul:ORANGE});
-      if(T<jo&&T>=tJours1) etiquetteME(c,'en haut',940,165,50,{z:zoom(T,tJours1,.45),coul:BLEU});
+      if(T<jo&&T>=tMatin1&&T<tJours1) etiquetteME(c,'sur le côté',982,280,46,{z:zoom(T,tMatin1,.45),coul:ORANGE});
+      if(T<jo&&T>=tJours1) etiquetteME(c,'en haut',965,165,46,{z:zoom(T,tJours1,.45),coul:BLEU});
       if(enJ&&T<de){ if(T<tLundi2&&T>=tAdd2) etiquetteME(c,'matin + après-midi',400,635,54,{z:zoom(T,tAdd2,.45),coul:VERT});
         if(T>=tLundi2) ligneDd60PE(c,T,400,635,[['lundi :',tLundi2,J],['7',tSept2,B],['+',tPlus2,B],['4',tQuatre2,B],['=',tOnze2,B],['11',tOnze2,OK]],76,900); }
-      if(T>=de){ etiquetteME(c,`Défi${NBSP}!`,940,200,60,{z:zoom(T,tAttention3,.45),coul:ROUGE,lueur:1});
+      if(T>=de){ etiquetteME(c,`Défi${NBSP}!`,965,200,56,{z:zoom(T,tAttention3,.45),coul:ROUGE,lueur:1});
         if(T>=tCase3){ ecrireDd60P(c,"la plus grande case n'est pas",400,615,52,OR,920); ecrireDd60P(c,'forcément le plus grand jour',400,680,52,OR,920); }
-        if(T>=tAdd3) etiquetteME(c,'additionner',940,330,52,{z:zoom(T,tAdd3,.45),coul:VERT}); }
+        if(T>=tAdd3) etiquetteME(c,'additionner',966,330,46,{z:zoom(T,tAdd3,.45),coul:VERT}); }
       tab.maj(); return; }
     /* l'accroche : le quai, les filets, Jade */
     quaiDd60PE(c,T);
@@ -147,11 +150,11 @@ FILMS['donnees-defi']=function(outils){
       if(T>=tMercrediR2) lK['1,3']=1;
       if(T>=tOnzeR) tots.push([1,'11','#5f3dc4']); if(T>=tTreizeR) tots.push([2,'13',T>=tMardiR2?VERT:'#5f3dc4']); if(T>=tDouzeR) tots.push([3,'12','#5f3dc4']); }
     tableau(c,T,TQ,{lC,lK,tot:true,tots});
-    if(!enR){ filetDd60PE(c,-60,470,330,220,34,[105,580,50],.35+.25*Math.sin(T)); aiguilleDd60PE(c,470,560,.85,-.6);
-      if(T>=tPlusQ1) etiquetteME(c,`le plus de trous${NBSP}?`,205,418,50,{z:zoom(T,tPlusQ1,.45),coul:ROSE,lueur:1}); return; }
-    ligneDd60PE(c,T,205,452,[['mardi :',tMardiR,BL],['5',tCinqR,B],['+',tPlusR,B],['8',tHuitR,B],['=',tTreizeR,B],['13',tTreizeR,OK]],60,540);
-    if(T>=tMercrediR) ligneDd60PE(c,T,205,528,[['mercredi :',tMercrediR,BL],['9',tNeufR,B],['+',tPlusR2,B],['3',tTroisR,B],['=',tDouzeR,B],['12',tDouzeR,OK]],60,540);
-    if(T>=tMercrediR2){ ecrireDd60P(c,'✗ 9 : la plus grande case,',205,608,44,RG,540); if(T>=tMaisR) ecrireDd60P(c,'mais 12 seulement',205,670,44,RG,540); }
+    if(!enR){ filetDd60PE(c,-60,522,330,178,34,[105,605,50],.35+.25*Math.sin(T)); aiguilleDd60PE(c,470,580,.85,-.6);
+      if(T>=tPlusQ1) etiquetteME(c,`le plus de trous${NBSP}?`,205,467,44, /* -ql p60c-d : centrée entre tableau et filet */{z:zoom(T,tPlusQ1,.45),coul:ROSE,lueur:1}); return; }
+    ligneDd60PE(c,T,205,458,[['mardi :',tMardiR,BL],['5',tCinqR,B],['+',tPlusR,B],['8',tHuitR,B],['=',tTreizeR,B],['13',tTreizeR,OK]],60,540);
+    if(T>=tMercrediR) ligneDd60PE(c,T,205,532,[['mercredi :',tMercrediR,BL],['9',tNeufR,B],['+',tPlusR2,B],['3',tTroisR,B],['=',tDouzeR,B],['12',tDouzeR,OK]],60,540);
+    if(T>=tMercrediR2){ ecrireDd60P(c,'✗ 9 : la plus grande case,',205,610,44,RG,540); if(T>=tMaisR) ecrireDd60P(c,'mais 12 seulement',205,670,44,RG,540); }
     else if(T>=tGagneR) ecrireDd60P(c,'mardi gagne ✓',205,620,56,OK,540);
   }
   /* Q2 : 7 + 5 + 9 = 21 ; 4 + 8 + 3 = 15 ; 21 − 15 = 6 ; 21 = le matin seul */
@@ -159,11 +162,11 @@ FILMS['donnees-defi']=function(outils){
     if(!enR){ if(T>=tMatinQ2) lL[1]=1; if(T>=tApremQ2) lL[2]=1; }
     else { if(T>=tMatinR&&T<tApremR) lL[1]=1; if(T>=tApremR&&T<t21R2) lL[2]=1; if(T>=t21R3) lL[1]=1; }
     tableau(c,T,TQ,{lL});
-    if(!enR){ filetDd60PE(c,-60,380,330,300,34,[105,530,56],.2); aiguilleDd60PE(c,470,500,.85,-.6);
-      if(T>=tPlusQ2) etiquetteME(c,`de plus le matin${NBSP}?`,205,340,50,{z:zoom(T,tPlusQ2,.45),coul:ROSE,lueur:1}); return; }
-    ligneDd60PE(c,T,205,380,[['matin :',tMatinR,OR],['7',tSeptR,B],['+',tPlusS1,B],['5',tCinqS,B],['+',tPlusS2,B],['9',tNeufS,B],['=',t21R,B],['21',t21R,OK]],58,540);
-    if(T>=tApremR) ligneDd60PE(c,T,205,460,[['après-midi :',tApremR,BL],['4',tQuatreS,B],['+',tPlusS3,B],['8',tHuitS,B],['+',tPlusS4,B],['3',tTroisS,B],['=',t15R,B],['15',t15R,OK]],58,540);
-    if(T>=t21R2) ligneDd60PE(c,T,205,555,[['21',t21R2,OK],['−',tMoinsS,B],['15',t15R2,OK],['=',tSixS,B],['6',tSixS,J]],76,540);
+    if(!enR){ filetDd60PE(c,-60,442,330,258,34,[105,570,56],.2); aiguilleDd60PE(c,470,530,.85,-.6);
+      if(T>=tPlusQ2) etiquetteME(c,`de plus le matin${NBSP}?`,205,391,46, /* -ql p60c-d : centrée entre tableau et filet */{z:zoom(T,tPlusQ2,.45),coul:ROSE,lueur:1}); return; }
+    ligneDd60PE(c,T,205,392,[['matin :',tMatinR,OR],['7',tSeptR,B],['+',tPlusS1,B],['5',tCinqS,B],['+',tPlusS2,B],['9',tNeufS,B],['=',t21R,B],['21',t21R,OK]],58,540);
+    if(T>=tApremR) ligneDd60PE(c,T,205,468,[['après-midi :',tApremR,BL],['4',tQuatreS,B],['+',tPlusS3,B],['8',tHuitS,B],['+',tPlusS4,B],['3',tTroisS,B],['=',t15R,B],['15',t15R,OK]],58,540);
+    if(T>=t21R2) ligneDd60PE(c,T,205,560,[['21',t21R2,OK],['−',tMoinsS,B],['15',t15R2,OK],['=',tSixS,B],['6',tSixS,J]],76,540);
     if(T>=t21R3) ecrireDd60P(c,'✗ 21 : le matin seul',205,650,48,RG,540);
   }
 
