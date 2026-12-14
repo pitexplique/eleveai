@@ -13,12 +13,12 @@ function traitsGp69(c,A,B,n,{t=26,ecart=16,coul='#e03131',lw=8,u=1}={}){ if(!(u>
   for(let k=0;k<n;k++){ const o=(k-(n-1)/2)*ecart, x=mx+ux*o, y=my+uy*o; c.beginPath(); c.moveTo(x-nx*t,y-ny*t); c.lineTo(x+nx*t,y+ny*t); c.stroke(); }
   c.restore(); }
 /* Le terrain de baseball vu d'en haut : gazon, terre ocre du losange, les 4 bases (marbre en bas) */
-const BASES_GP69=[[528,585],[753,360],[528,135],[303,360]];
+const BASES_GP69=[[528,555],[728,355],[528,155],[328,355]];
 function terrainGp69E(c,{lueur=0,traits=0,carres=0,eq=-1,ueq=0}={}){
   c.fillStyle='#2f9e44'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#37b24d'; for(let i=-2;i<12;i+=2) c.fillRect(i*96,-200,96,1120);
-  c.fillStyle='#d9a066'; c.beginPath(); BASES_GP69.forEach((p,i)=>{ const q=[528+(p[0]-528)*1.16,360+(p[1]-360)*1.16]; i?c.lineTo(...q):c.moveTo(...q); }); c.closePath(); c.fill();
-  c.fillStyle='#37b24d'; c.beginPath(); BASES_GP69.forEach((p,i)=>{ const q=[528+(p[0]-528)*.78,360+(p[1]-360)*.78]; i?c.lineTo(...q):c.moveTo(...q); }); c.closePath(); c.fill();
-  c.fillStyle='#d9a066'; c.beginPath(); c.arc(528,360,44,0,7); c.fill();
+  c.fillStyle='#d9a066'; c.beginPath(); BASES_GP69.forEach((p,i)=>{ const q=[528+(p[0]-528)*1.16,355+(p[1]-355)*1.16]; i?c.lineTo(...q):c.moveTo(...q); }); c.closePath(); c.fill();
+  c.fillStyle='#37b24d'; c.beginPath(); BASES_GP69.forEach((p,i)=>{ const q=[528+(p[0]-528)*.78,355+(p[1]-355)*.78]; i?c.lineTo(...q):c.moveTo(...q); }); c.closePath(); c.fill();
+  c.fillStyle='#d9a066'; c.beginPath(); c.arc(528,355,40,0,7); c.fill();
   if(lueur>0){ c.save(); c.strokeStyle=`rgba(255,212,59,${.85*Math.min(1,lueur)})`; c.lineWidth=36; c.lineJoin='round'; c.beginPath(); BASES_GP69.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.stroke(); c.restore(); }
   c.strokeStyle='#fff'; c.lineWidth=10; c.lineJoin='round'; c.beginPath(); BASES_GP69.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.stroke();
   for(let i=0;i<4;i++) traitsGp69(c,BASES_GP69[i],BASES_GP69[(i+1)%4],1,{u:traits,t:30});
@@ -55,7 +55,7 @@ FILMS['losange']=function(outils){
       const L=[[528,620],[808,360],[528,100],[248,360]];
       figureFA(c,L,{coul:'#ffd8a8',trait:'#e67700',lw:12,z:zoom(T,tToiC,.45)});
       for(let i=0;i<4;i++) traitsGp69(c,L[i],L[(i+1)%4],1,{t:30});
-      if(T>=tSixC) coteFA(c,L[0][0],L[0][1],L[1][0],L[1][1],`6${NBSP}cm`,{dec:-70,taille:58,vis:zoom(T,tSixC,.45),coul:BLEU});
+      if(T>=tSixC) coteFA(c,L[0][0],L[0][1],L[1][0],L[1][1],`6${NBSP}cm`,{dec:-115,taille:58,vis:zoom(T,tSixC,.45),coul:BLEU});
       if(T>=tTroisC){ [[1,2,-70],[2,3,-70],[3,0,-70]].forEach(([i,j,d])=>coteFA(c,L[i][0],L[i][1],L[j][0],L[j][1],'?',{dec:d,taille:64,vis:zoom(T,tTroisC+.15*i,.45),coul:ROSE})); }
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,140,70,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
       tab.maj(); return; }
@@ -65,10 +65,10 @@ FILMS['losange']=function(outils){
       let eq=-1, ueq=0; if(enR&&T>=tEquerreR){ const k=Math.min(3,Math.floor((T-tEquerreR)/.55)); eq=k; ueq=1; }
       terrainGp69E(c,{lueur:!enR&&T>=tTraitsQ?.5+.5*Math.sin(T*5):(enR&&T>=tLongueurR&&T<tEquerreR?1:0),traits:T>=tTraitsQ?1:0,
         carres:enR&&T>=tEquerreR?Math.min(1,(T-tEquerreR)/2.2):0,eq,ueq});
-      if(!enR&&T>=tTraitsQ) etiquetteME(c,'que les petits traits',528,670,52,{z:zoom(T,tTraitsQ,.45),coul:ROSE});
+      if(!enR&&T>=tTraitsQ) etiquetteME(c,'que les petits traits',528,655,48,{z:zoom(T,tTraitsQ,.45),coul:ROSE});
       if(!enR&&T>=tCoupQ) etiquetteME(c,`à coup sûr${NBSP}?`,860,70,52,{z:zoom(T,tCoupQ,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tLongueurR&&T<tEquerreR) etiquetteME(c,T>=tLosangeR?'4 côtés égaux : un losange'.replace(' :',NBSP+':'):'4 côtés égaux',528,670,52,{z:zoom(T,tLongueurR,.45),coul:BLEU,lueur:T>=tLosangeR?1:0});
-      if(enR&&T>=tCoinsR) etiquetteME(c,"l'équerre colle aux 4 coins",528,670,50,{z:zoom(T,tCoinsR,.45),coul:VERT});
+      if(enR&&T>=tLongueurR&&T<tEquerreR) etiquetteME(c,T>=tLosangeR?'4 côtés égaux : un losange'.replace(' :',NBSP+':'):'4 côtés égaux',528,655,48,{z:zoom(T,tLongueurR,.45),coul:BLEU,lueur:T>=tLosangeR?1:0});
+      if(enR&&T>=tCoinsR) etiquetteME(c,"l'équerre colle aux 4 coins",528,655,48,{z:zoom(T,tCoinsR,.45),coul:VERT});
       if(enR&&T>=tCarreR) etiquetteME(c,T>=tPointeR?'un carré, posé sur la pointe':'un carré',528,50,50,{z:zoom(T,tCarreR,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
@@ -76,8 +76,8 @@ FILMS['losange']=function(outils){
     terrainGp69E(c,{lueur:T>=tQuatre0?Math.min(1,entreE(T,tQuatre0,tQuatre0+.3)):0,traits:T>=tLongueur0?entreE(T,tLongueur0,tLongueur0+.5):0});
     if(T>=tCours0&&T<tBases0+.5){ const u=((T-tCours0)*.6)%1, k=Math.floor(u*4), v=u*4-k, P=BASES_GP69[k], Q=BASES_GP69[(k+1)%4];
       c.fillStyle='#fff'; c.strokeStyle='#e03131'; c.lineWidth=3; c.beginPath(); c.arc(P[0]+(Q[0]-P[0])*v,P[1]+(Q[1]-P[1])*v,16,0,7); c.fill(); c.stroke(); }
-    if(T>=tBaseball0&&T<tBases0) etiquetteME(c,'le baseball',528,670,56,{z:zoom(T,tBaseball0,.45),coul:BLEU});
-    if(T>=tBases0) etiquetteME(c,'4 bases, 4 côtés',528,670,56,{z:zoom(T,tBases0,.45),coul:ORANGE});
+    if(T>=tBaseball0&&T<tBases0) etiquetteME(c,'le baseball',528,655,52,{z:zoom(T,tBaseball0,.45),coul:BLEU});
+    if(T>=tBases0) etiquetteME(c,'4 bases, 4 côtés',528,655,52,{z:zoom(T,tBases0,.45),coul:ORANGE});
     if(T>=tLongueur0) etiquetteME(c,'même longueur',850,70,50,{z:zoom(T,tLongueur0,.45),coul:'#c92a2a'});
     tab.maj();
   }

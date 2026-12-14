@@ -33,8 +33,8 @@ function losBoisGp69P(c,pts,{clair=true,lw=10,alpha=1,lueur={}}={}){ figureFA(c,
   c.save(); c.globalAlpha=.35*alpha; c.strokeStyle=clair?'#c08a4a':'#5c3d1e'; c.lineWidth=3; const [gx,gy]=centreFA(pts);
   for(let k=-2;k<=2;k++){ c.beginPath(); c.moveTo(gx-60,gy+k*14); c.quadraticCurveTo(gx,gy+k*14-10,gx+60,gy+k*14); c.stroke(); } c.restore(); }
 /* L'atelier : mur, outils au mur, établi */
-function atelierGp69PE(c){ c.fillStyle='#f1e3c8'; c.fillRect(-100,0,1220,720);
-  c.fillStyle='#8a5a2b'; c.fillRect(-60,90,360,14); for(let k=0;k<5;k++){ c.fillStyle='#495057'; c.fillRect(-30+k*70,104,10,80); c.fillStyle='#c08a4a'; c.fillRect(-36+k*70,184,22,46); }
+function atelierGp69PE(c,ratelier=true){ c.fillStyle='#f1e3c8'; c.fillRect(-100,0,1220,720);
+  if(ratelier){ c.fillStyle='#8a5a2b'; c.fillRect(-60,90,360,14); } if(ratelier) for(let k=0;k<5;k++){ c.fillStyle='#495057'; c.fillRect(-30+k*70,104,10,80); c.fillStyle='#c08a4a'; c.fillRect(-36+k*70,184,22,46); }
   c.fillStyle='#b5835a'; c.fillRect(-100,560,1220,30); c.fillStyle='#8a5a2b'; c.fillRect(-100,590,1220,130); }
 /* La boîte de Théo : le dessus couvert de losanges clairs et foncés (k = 0 → 1 : les lamelles se posent) */
 function boiteGp69PE(c,x,y,w,k=1){ const h=w*.55; c.fillStyle='#5c3d1e'; c.fillRect(x,y+h,w,70); c.fillStyle='#8b5a2b'; c.fillRect(x,y,w,h);
@@ -90,7 +90,7 @@ FILMS['losange']=function(outils){
   const finTitre=tTheo0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
   const OR='#ffa94d', BL='#74c0fc', J=CRAIE.jaune;
-  const etq=(c,pts,u=1)=>{ for(let i=0;i<4;i++) traitsGp69P(c,pts[i],pts[(i+1)%4],1,{u,t:30}); };
+  const etq=(c,pts,u=1,t=30)=>{ for(let i=0;i<4;i++) traitsGp69P(c,pts[i],pts[(i+1)%4],1,{u,t}); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -149,15 +149,15 @@ FILMS['losange']=function(outils){
   const PB=(()=>{ const x=10, y=360, a=5*PX, b=3*PX, d=b*Math.cos(Math.PI/3), h=b*Math.sin(Math.PI/3); return [[x+d,y-h/2],[x+d+a,y-h/2],[x+a,y+h/2],[x,y+h/2]]; })();
   const PC=(()=>{ const s=4*PX, x=40, y=650; return [[x,y],[x+s,y],[x+s/2,y-s*Math.sin(Math.PI/3)]]; })();
   function question2(c,T){ const enR=T>=r2;
-    atelierGp69PE(c); c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(-100,0,1220,720);
+    atelierGp69PE(c,false); c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(-100,0,1220,720);
     const okA=enR&&T>=tA2&&T<tB2;
-    losBoisGp69P(c,PA,{lw:9,lueur:okA&&T>=tEgaux2?{0:1,1:1,2:1,3:1}:{}}); if(enR&&T>=tEgaux2) etq(c,PA);
+    losBoisGp69P(c,PA,{lw:9,lueur:okA&&T>=tEgaux2?{0:1,1:1,2:1,3:1}:{}}); if(enR&&T>=tEgaux2) etq(c,PA,1,15);
     figureFA(c,PB,{coul:'#f3d19c',trait:'#5c3d1e',lw:9,lueurCotes:enR&&T>=tLongueurs2&&T<tC2?{0:1,2:1}:{}});
     figureFA(c,PC,{coul:'#8b5a2b',trait:'#5c3d1e',lw:9});
     [['A',-25,112],['B',-25,360],['C',-15,590]].forEach(([s,x,y])=>{ c.fillStyle='#fff'; c.beginPath(); c.arc(x,y,34,0,7); c.fill(); c.strokeStyle='#495057'; c.lineWidth=4; c.stroke(); ecrire(c,s,x,y+2,48,'#212529'); });
     if(T>=tPieceQ2||enR){
-      if(!(enR&&T>=tLosange2)) etiquette2Gp69P(c,'4 côtés',`de 3${NBSP}cm`,385,112,36,{coul:BLEU});
-      else etiquette2Gp69P(c,'4 côtés égaux','un losange ✓',385,112,36,{coul:VERT,lueur:1});
+      if(!(enR&&T>=tLosange2)) etiquette2Gp69P(c,'4 côtés',`de 3${NBSP}cm`,372,112,35,{coul:BLEU});
+      else etiquette2Gp69P(c,'4 côtés égaux','un losange ✓',372,112,35,{coul:VERT,lueur:1});
       if(!(enR&&T>=tLongueurs2)) etiquette2Gp69P(c,`5${NBSP}cm, 5${NBSP}cm,`,`3${NBSP}cm, 3${NBSP}cm`,390,360,36,{coul:BLEU});
       else etiquette2Gp69P(c,'✗ 2 longueurs','différentes',390,360,36,{coul:ROUGE});
       if(!(enR&&T>=tTriangle2)) etiquette2Gp69P(c,'3 côtés',`de 4${NBSP}cm`,370,580,38,{coul:BLEU});
