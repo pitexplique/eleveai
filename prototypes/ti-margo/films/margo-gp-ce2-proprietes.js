@@ -59,17 +59,17 @@ FILMS['proprietes']=function(outils){
       const enR=T>=r, l={};
       if(!enR&&T>=tFaceQ) l[0]=.55+.45*Math.sin(T*5);
       if(enR&&T>=tQuatreR&&T<tTroisR){ for(let i=0;i<4;i++) if(T>=tQuatreR+i*.25) l[i]=1; }
-      ringGp70E(c,{lueurs:l}); gantsGp70E(c,365,490);
+      ringGp70E(c,{lueurs:l}); gantsGp70E(c,375,490);
       cote(2,`6${NBSP}m`,{coul:BLEU});
       if(T>=tFaceQ&&!(enR&&T>=tSixR)) cote(0,'?',{coul:ROSE,taille:64,lueur:1});
       if(enR&&T>=tSixR){ cote(0,`6${NBSP}m`,{coul:VERT,lueur:T<tTroisR?1:0}); cote(1,`6${NBSP}m`,{coul:VERT}); cote(3,`6${NBSP}m`,{coul:VERT}); }
       if(enR&&T>=tEgauxR&&T<tTroisR){ etiquetteME(c,`carré${NBSP}:`,528,300,54,{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); etiquetteME(c,'4 côtés égaux',528,400,54,{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); }
-      if(enR&&T>=tMoitieR) etiquetteME(c,`✗ 3${NBSP}m${NBSP}: la moitié`,528,280,44,{z:zoom(T,tMoitieR,.45),coul:ROUGE});
-      if(enR&&T>=tDoubleR) etiquetteME(c,`✗ 12${NBSP}m${NBSP}: le double`,528,440,44,{z:zoom(T,tDoubleR,.45),coul:ROUGE});
+      if(enR&&T>=tMoitieR) etiquetteME(c,`✗ 3${NBSP}m${NBSP}: la moitié`,528,265,40,{z:zoom(T,tMoitieR,.45),coul:ROUGE});
+      if(enR&&T>=tDoubleR) etiquetteME(c,`✗ 12${NBSP}m${NBSP}: le double`,528,395,40,{z:zoom(T,tDoubleR,.45),coul:ROUGE}); /* HD s70 : remontées, ≥ 15 px au-dessus des gants, en 40 pour dégager les cordes */
       tab.maj(); return; }
 
     /* l'accroche : la salle, le ring carré, les gants ; un côté : 6 m */
-    ringGp70E(c,{lueurs:T>=tCote0?{2:Math.min(1,entreE(T,tCote0,tCote0+.3))}:{}}); gantsGp70E(c,365,490);
+    ringGp70E(c,{lueurs:T>=tCote0?{2:Math.min(1,entreE(T,tCote0,tCote0+.3))}:{}}); gantsGp70E(c,375,490);
     if(T>=tCarre0) etiquetteME(c,'un carré',528,360,62,{z:zoom(T,tCarre0,.45),coul:BLEU});
     if(T>=tSix0) cote(2,`6${NBSP}m`,{coul:BLEU,vis:zoom(T,tSix0,.45)});
     tab.maj();
