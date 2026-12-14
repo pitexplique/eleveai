@@ -63,7 +63,7 @@ FILMS['double-entree']=function(outils){
   /* le grand tableau : 4 colonnes (—, or, argent, bronze), 3 lignes ; de x = 43 à 1013 */
   const TB={x:43,y:50,lc:[280,230,230,230],lh:[180,170,170]};
   function grand(c,{z=1,lK={},lL={},lC={},barre={}}={}){ return tableauDd54E(c,{...TB,z,lueurK:lK,lueurL:lL,lueurC:lC,cell:(c,ri,k,x,y,w)=>{
-    if(ri===0){ if(k){ medailleDd54E(c,x,y-2,38,MET[k-1]); encreDd54(c,MET[k-1],x,y+62,46,'#1864ab'); } return; }
+    if(ri===0){ if(k){ medailleDd54E(c,x,y-10,28,MET[k-1]); encreDd54(c,MET[k-1],x,y+52,44,'#1864ab'); /* HD : ≥ 10 px en haut et en bas */ } return; }
     const [nom,ns]=LIG[ri-1];
     if(k===0) encreDd54(c,nom,x,y,64,'#212529',w-24);
     else { encreDd54(c,String(ns[k-1]),x,y,96);
