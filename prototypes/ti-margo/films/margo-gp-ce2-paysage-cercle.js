@@ -135,7 +135,7 @@ FILMS['cercle']=function(outils){
     if(!enR){ if(T>=tDiamQ2) etiquetteME(c,T>=tQuaranteQ2?`diamètre${NBSP}: ${CM(40)}`:'diamètre',220,110,50,{z:zoom(T,tDiamQ2,.45),coul:BLEU,lueur:1}); return; }
     if(T>=tRayon2R){ traitGp72P(c,P,D1,ROUGE,11); compasFA(c,...P,r,{a:0,h:90,lueurPointe:1,lueurMine:1,z:zoom(T,tRayon2R,.4)}); }
     if(T>=tEcart2&&T<tAvec2) etiquetteME(c,T>=tRayon2R?'écartement = rayon':'écartement',220,90,48,{z:zoom(T,tEcart2,.45),coul:VERT});
-    if(T>=tQuarante2){ const s=T>=tVingt2?`40 ÷ 2 = ${CM(20)}`:T>=tDeux2R?'40 ÷ 2':'40'; etiquetteME(c,s,220,660,52,{coul:VERT,lueur:T>=tVingt2?1:0}); }
+    if(T>=tQuarante2){ const s=T>=tVingt2?`40 ÷ 2 = ${CM(20)}`:T>=tDeux2R?'40 ÷ 2':'40'; etiquetteME(c,s,220,657,44, /* HD : halo loin du cadre bas */{coul:VERT,lueur:T>=tVingt2?1:0}); }
     if(T>=tVingt2) coteFA(c,P[0]-r*.3,P[1],P[0]+r*.7,P[1],CM(20),{dec:-58,taille:40,coul:ROUGE,vis:zoom(T,tVingt2,.45)});
     if(T>=tAvec2) etiquetteME(c,`✗ ${CM(40)}${NBSP}: 2 fois trop grand`,220,80,40,{z:zoom(T,tAvec2,.45),coul:ROUGE});
     if(T>=tEt2) etiquetteME(c,`✗ ${CM(80)}${NBSP}: le double`,220,170,40,{z:zoom(T,tEt2,.45),coul:ROUGE});
