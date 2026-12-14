@@ -136,16 +136,16 @@ FILMS['figures-defi']=function(outils){
   /* Q2 (x < 512) : la plaque sur la pointe, codée ; les trois bulles des apprentis */
   function question2(c,T){ const enR=T>=r2, P=[[220,40],[355,175],[220,310],[85,175]];
     etabliGp73PE(c,{deco:false}); plaqueGp73P(c,P); coder(c,P,{t:34,lueur:enR&&T>=tQuatre2&&T<tKevin2?1:0});
-    const y1=385, y2=512, y3=632;
+    const y1=385, y2=517, y3=638; /* HD p73 : bulles à deux lignes en 35 (au lieu de 38) pour ≥ 15 px entre elles, lueur comprise */
     if(!enR){
       if(T>=tLeaQ2) etiquetteME(c,`Léa${NBSP}: un carré`,220,y1,44,{z:zoom(T,tLeaQ2,.45),coul:BLEU});
-      if(T>=tKevinQ2) etiquette2Gp73P(c,`Kevin${NBSP}: un losange,`,T>=tCarQ2?'car il est sur la pointe':'',220,y2,38,{z:zoom(T,tKevinQ2,.45),coul:BLEU});
-      if(T>=tMaliaQ2) etiquette2Gp73P(c,`Malia${NBSP}: un rectangle,`,T>=tCar2Q2?(T>=tQuatreQ2?'car il a 4 angles droits':'car il a'):'',220,y3,38,{z:zoom(T,tMaliaQ2,.45),coul:BLEU});
+      if(T>=tKevinQ2) etiquette2Gp73P(c,`Kevin${NBSP}: un losange,`,T>=tCarQ2?'car il est sur la pointe':'',220,y2,35,{z:zoom(T,tKevinQ2,.45),coul:BLEU});
+      if(T>=tMaliaQ2) etiquette2Gp73P(c,`Malia${NBSP}: un rectangle,`,T>=tCar2Q2?(T>=tQuatreQ2?'car il a 4 angles droits':'car il a'):'',220,y3,35,{z:zoom(T,tMaliaQ2,.45),coul:BLEU});
       return; }
-    if(T>=tQuatre2) etiquette2Gp73P(c,'4 côtés égaux ET','4 angles droits : un carré'.replace(' :',NBSP+':'),220,y1,38,{z:zoom(T,tQuatre2,.45),coul:VERT,lueur:T>=tCarre2R?1:0});
+    if(T>=tQuatre2) etiquette2Gp73P(c,'4 côtés égaux ET','4 angles droits : un carré'.replace(' :',NBSP+':'),220,y1,35,{z:zoom(T,tQuatre2,.45),coul:VERT,lueur:T>=tCarre2R?1:0});
     else etiquetteME(c,`Léa${NBSP}: un carré`,220,y1,44,{coul:BLEU});
-    etiquette2Gp73P(c,T>=tKevin2?`✗ Kevin${NBSP}:`:`Kevin${NBSP}: un losange,`,T>=tKevin2?(T>=tPosition2?'trompé par la position':''):'car il est sur la pointe',220,y2,38,{coul:T>=tKevin2?ROUGE:BLEU,z:T>=tKevin2?zoom(T,tKevin2,.45):1});
-    etiquette2Gp73P(c,T>=tMalia2?`✗ Malia${NBSP}:`:`Malia${NBSP}: un rectangle,`,T>=tMalia2?(T>=tAngles2R?'les angles seulement':''):'car il a 4 angles droits',220,y3,38,{coul:T>=tMalia2?ROUGE:BLEU,z:T>=tMalia2?zoom(T,tMalia2,.45):1});
+    etiquette2Gp73P(c,T>=tKevin2?`✗ Kevin${NBSP}:`:`Kevin${NBSP}: un losange,`,T>=tKevin2?(T>=tPosition2?'trompé par la position':''):'car il est sur la pointe',220,y2,35,{coul:T>=tKevin2?ROUGE:BLEU,z:T>=tKevin2?zoom(T,tKevin2,.45):1});
+    etiquette2Gp73P(c,T>=tMalia2?`✗ Malia${NBSP}:`:`Malia${NBSP}: un rectangle,`,T>=tMalia2?(T>=tAngles2R?'les angles seulement':''):'car il a 4 angles droits',220,y3,35,{coul:T>=tMalia2?ROUGE:BLEU,z:T>=tMalia2?zoom(T,tMalia2,.45):1});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
