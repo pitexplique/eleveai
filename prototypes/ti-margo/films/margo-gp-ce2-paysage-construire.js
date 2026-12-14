@@ -128,7 +128,7 @@ FILMS['construire']=function(outils){
     if(T>=tLongueurs1&&T<tSeule1) etiquetteME(c,`la règle${NBSP}: les longueurs`,220,210,46,{z:zoom(T,tLongueurs1,.45),coul:BLEU});
     if(T>=tDroits1&&T<tSeule1) etiquetteME(c,`l'équerre${NBSP}: les angles droits`,220,640,44,{z:zoom(T,tDroits1,.45),coul:VERT});
     if(T>=tSeule1&&T<tCompas1){ figureFA(c,[[60,560],[300,560],[380,330],[140,330]],{coul:'rgba(255,255,255,.85)',trait:ROUGE,lw:9});
-      etiquetteME(c,'✗ la règle seule : ça penche'.replace(' :',NBSP+':'),220,640,46,{z:zoom(T,tSeule1,.45),coul:ROUGE}); }
+      etiquetteME(c,'✗ la règle seule : ça penche'.replace(' :',NBSP+':'),250,640,43,{z:zoom(T,tSeule1,.45),coul:ROUGE}); }
     if(T>=tCompas1) etiquetteME(c,'✗ le compas : des cercles'.replace(' :',NBSP+':'),220,640,46,{z:zoom(T,tCompas1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : l'apprentie trace 4 côtés de 50 cm sans équerre ; la figure penche : un losange */
@@ -138,7 +138,7 @@ FILMS['construire']=function(outils){
     const O=[-10,520], P=[[O[0],O[1]],[O[0]+s,O[1]],[O[0]+s+s*Math.cos(t),O[1]-s*Math.sin(t)],[O[0]+s*Math.cos(t),O[1]-s*Math.sin(t)]];
     figureFA(c,P,{coul:'#f3d19c',trait:'#212529',lw:10,z:zoom(T,tApprentieQ2,.45)});
     if(T>=tCinqQ2) for(let i=0;i<4;i++) traitsGp71P(c,P[i],P[(i+1)%4],1,{t:28});
-    if(T>=tCinqQ2) coteFA(c,...P[0],...P[1],CM(50),{dec:-60,taille:46,coul:BLEU});
+    if(T>=tCinqQ2) coteFA(c,...P[0],...P[1],CM(50),{dec:-80,taille:46,coul:BLEU});
     if(!enR){ if(T>=tSansQ2) etiquetteME(c,'sans équerre',200,90,52,{z:zoom(T,tSansQ2,.45),coul:ROSE,lueur:1}); return; }
     if(T>=tEgaux2&&T<tLosange2) etiquetteME(c,'4 côtés égaux, oui',200,90,50,{z:zoom(T,tEgaux2,.45),coul:BLEU});
     if(T>=tLosange2) etiquette2Gp71P(c,'angles pas droits :'.replace(' :',NBSP+':'),'un losange',200,90,44,{z:zoom(T,tLosange2,.45),coul:VERT,lueur:1});
@@ -148,7 +148,7 @@ FILMS['construire']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Pour construire ce carré,'),qa('de quoi Nora'),qa(`a-t-elle besoin${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Une apprentie trace'),qb('quatre côtés de cinquante'),qb('centimètres, sans équerre.'),qb(`Qu'obtient-elle à coup sûr${NBSP}?`)];
+  qb(`Question${NBSP}!`); const phrase2=[qb('Une apprentie trace'),qb('quatre côtés de cinquante'),qb('centimètres, sans équerre.'),qb(`Qu'obtient-elle à coup${NBSP}sûr${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
@@ -158,7 +158,7 @@ FILMS['construire']=function(outils){
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE("la règle et l'équerre",[mr1('La'),mr1('règle'),mr1("l'équerre"),mr1("l'équerre"),mr1("l'équerre")])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['toujours un carré',tqb('A'),tqb('carré')],['4 côtés égaux, peut-<br>être pas un carré',tqb('B'),tqb('carré',2)],['un rectangle<br>pas carré',tqb('C'),tqb('carré',3)]],
+      choix:[['toujours<br>un carré',tqb('A'),tqb('carré')],['4 côtés égaux,<br>peut-être pas<br>un carré',tqb('B'),tqb('carré',2)],['un rectangle<br>pas carré',tqb('C'),tqb('carré',3)]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:[phraseE('quatre côtés égaux',[mr2('Quatre'),mr2('côtés'),tEgaux2])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
