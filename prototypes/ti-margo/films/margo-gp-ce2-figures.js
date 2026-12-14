@@ -7,7 +7,7 @@
    ============================================================ */
 
 /* Le terrain de foot vu d'en haut : bandes de gazon, lignes blanches, ligne du milieu verticale ; le rond central (centre cx, cy ; rayon r) */
-function terrainGp67E(c,{cx=528,cy=350,r=195,u=1,lueur=0}={}){
+function terrainGp67E(c,{cx=528,cy=325,r=185,u=1,lueur=0}={}){
   c.fillStyle='#2f9e44'; c.fillRect(-200,-200,1456,1120);
   c.fillStyle='#37b24d'; for(let i=-2;i<12;i+=2) c.fillRect(i*96,-200,96,1120);
   c.strokeStyle='#f8f9fa'; c.lineWidth=10; c.lineCap='round';
@@ -58,21 +58,21 @@ FILMS['figures']=function(outils){
     if(T>=q){ /* la question, puis la réponse : le rond s'éclaire */
       const enR=T>=r;
       const lueur=enR?(T>=tLigneR?1:.5):.55+.45*Math.sin(T*5);
-      let bx=528, by=360, ba=0;
-      if(enR&&T>=tCoupR){ const u=douxE(entreE(T,tCoupR,tCoupR+.9)); bx=528+330*u; by=360-60*u; ba=u*6; }
+      let bx=528, by=335, ba=0;
+      if(enR&&T>=tCoupR){ const u=douxE(entreE(T,tCoupR,tCoupR+.9)); bx=528+330*u; by=335-60*u; ba=u*6; }
       terrainGp67E(c,{lueur:T>=tRondQ?lueur:0});
       ballonGp67E(c,bx,by-10,40,ba);
-      if(!enR&&T>=tFigureQ) etiquetteME(c,`quelle figure${NBSP}?`,528,632,58,{z:zoom(T,tFigureQ,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tLigneR&&T<tCercleR) etiquetteME(c,T>=tAucunR?'ligne courbe, aucun côté':(T>=tCourbeR?'ligne courbe':'ligne'),528,632,54,{z:zoom(T,tLigneR,.45),coul:BLEU});
-      if(enR&&T>=tCercleR) etiquetteME(c,'un cercle',528,632,64,{z:zoom(T,tCercleR,.45),coul:'#2b8a3e',lueur:1});
+      if(!enR&&T>=tFigureQ) etiquetteME(c,`quelle figure${NBSP}?`,528,610,54,{z:zoom(T,tFigureQ,.45),coul:ROSE,lueur:1});
+      if(enR&&T>=tLigneR&&T<tCercleR) etiquetteME(c,T>=tAucunR?'ligne courbe, aucun côté':(T>=tCourbeR?'ligne courbe':'ligne'),528,610,54,{z:zoom(T,tLigneR,.45),coul:BLEU});
+      if(enR&&T>=tCercleR) etiquetteME(c,'un cercle',528,610,56,{z:zoom(T,tCercleR,.45),coul:'#2b8a3e',lueur:1});
       tab.maj(); return; }
 
     /* l'accroche : le terrain vu d'en haut, le ballon au milieu ; le rond se trace autour */
     terrainGp67E(c,{lueur:T>=tRond0?Math.min(1,entreE(T,tRond0,tRond0+.3))*(.75+.25*Math.sin(T*5)):0});
-    ballonGp67E(c,528,350,40);
-    if(T>=tFoot0&&T<tRond0) etiquetteME(c,'le terrain de foot',528,632,56,{z:zoom(T,tFoot0,.45),coul:'#2b8a3e'});
-    if(T>=tEnvoi0&&T<tRond0) etiquetteME(c,"le coup d'envoi",528,90,54,{z:zoom(T,tEnvoi0,.45),coul:BLEU});
-    if(T>=tRond0) etiquetteME(c,'le rond',528,632,58,{z:zoom(T,tRond0,.45),coul:ORANGE});
+    ballonGp67E(c,528,325,40);
+    if(T>=tFoot0&&T<tRond0) etiquetteME(c,'le terrain de foot',528,610,54,{z:zoom(T,tFoot0,.45),coul:'#2b8a3e'});
+    if(T>=tEnvoi0&&T<tRond0) etiquetteME(c,"le coup d'envoi",528,88,48,{z:zoom(T,tEnvoi0,.45),coul:BLEU});
+    if(T>=tRond0) etiquetteME(c,'le rond',528,610,54,{z:zoom(T,tRond0,.45),coul:ORANGE});
     tab.maj();
   }
 

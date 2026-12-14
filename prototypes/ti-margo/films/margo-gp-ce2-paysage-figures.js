@@ -25,11 +25,11 @@ function etiquette2Gp67P(c,l1,l2,x,y,taille,{fond='#fff9db',coul='#212529',bord=
   c.fillStyle=fond; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
   c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(l1,x,y-t*.56); c.fillText(l2,x,y+t*.62); c.restore(); }
 /* L'atelier : mur clair, étagère, établi ; le petit four (porte ouverte qui rougeoie) en (xf, yf) */
-function atelierGp67PE(c,T,{four=true,etagere=true}={}){ c.fillStyle='#fff4e6'; c.fillRect(-100,0,1220,720);
-  c.fillStyle='#e9ecef'; c.fillRect(-100,600,1220,120);
+function atelierGp67PE(c,T,{four=true,etagere=true,bas=false}={}){ c.fillStyle='#fff4e6'; c.fillRect(-100,0,1220,720);
+  const yR=bas?672:560; c.fillStyle='#e9ecef'; c.fillRect(-100,yR+40,1220,120);
   if(etagere){ c.fillStyle='#8a5a2b'; c.fillRect(-60,250,420,16); }
   if(etagere) ['#1c7ed6','#e03131','#2b8a3e','#f59f00'].forEach((col,k)=>{ c.fillStyle=col; c.beginPath(); c.roundRect(-40+k*96,172,64,78,10); c.fill(); c.fillStyle='#fff'; c.fillRect(-30+k*96,188,44,14); });
-  c.fillStyle='#b5835a'; c.fillRect(-100,560,1220,30); c.fillStyle='#8a5a2b'; c.fillRect(-100,590,1220,14);
+  c.fillStyle='#b5835a'; c.fillRect(-100,yR,1220,30); c.fillStyle='#8a5a2b'; c.fillRect(-100,yR+30,1220,14);
   if(four){ const x=470, y=330; c.fillStyle='#495057'; c.beginPath(); c.roundRect(x,y,230,230,18); c.fill(); c.fillStyle='#343a40'; c.fillRect(x+20,y+20,190,14);
     const b=.6+.4*Math.sin(T*3); c.fillStyle=`rgb(${230+25*b|0},${90+50*b|0},20)`; c.beginPath(); c.roundRect(x+40,y+70,150,110,12); c.fill();
     c.fillStyle=`rgba(255,212,59,${.5*b})`; c.beginPath(); c.roundRect(x+60,y+90,110,70,10); c.fill();
@@ -85,7 +85,7 @@ FILMS['figures']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ROUGE='#c92a2a';
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BL='#74c0fc', OR='#ffa94d';
   /* les quatre plaques de la leçon (toute la largeur) : carré, rectangle, triangle, cercle */
-  const CAR=rectPtsFA(-50,120,280,280), REC=rectPtsFA(270,150,330,220), TRI=[[640,400],[900,400],[770,120]], CER=[995,262,128];
+  const CAR=rectPtsFA(-60,150,230,230), REC=rectPtsFA(265,165,290,200), TRI=[[600,380],[830,380],[715,150]], CER=[970,265,100];
   const dim=(c,pts)=>{ c.fillStyle='rgba(255,244,230,.6)'; c.beginPath(); pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.fill(); };
   function quatre(c,T,{z=[1,1,1,1],code=false,lt={},st={},lo=0,actif=-1}={}){
     figureFA(c,CAR,{coul:'#4dabf7',trait:'#1864ab',lw:10,z:z[0]});
@@ -106,18 +106,18 @@ FILMS['figures']=function(outils){
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=qu){ /* 01 à 03 : les quatre plaques, leurs côtés, leurs angles ; le cercle */
-      atelierGp67PE(c,T,{four:false,etagere:false});
+      atelierGp67PE(c,T,{four:false,etagere:false,bas:true});
       const z=T>=co?[1,1,1,1]:[zoom(T,tCarre1-.2,.4),zoom(T,tRect1-.2,.4),zoom(T,tTri1-.2,.4),zoom(T,tCercle1-.2,.4)];
       let actif=-1; if(T>=co&&T<ce) actif=T>=tRect2?1:T>=tCarre2?0:2; if(T>=ce) actif=3;
       const lt={}, st={}; if(T>=tTrois2&&T<tCarre2){ for(let i=0;i<3;i++){ lt[i]=Math.min(1,entreE(T,tTrois2+i*.2,tTrois2+i*.2+.2)); if(T>=tSommets2) st[i]=1; } }
       quatre(c,T,{z,code:T>=co,lt,st,lo:T>=ce&&T>=tLigne3?1:0,actif});
-      if(T<co){ [[tCarre1,'carré',90],[tRect1,'rectangle',435],[tTri1,'triangle',770],[tCercle1,'cercle',995]].forEach(([t,s,x])=>{ if(T>=t) ecrire(c,s,x,470,58*zoom(T,t,.4),'#212529'); }); }
+      if(T<co){ [[tCarre1,'carré',55],[tRect1,'rectangle',410],[tTri1,'triangle',715],[tCercle1,'cercle',970]].forEach(([t,s,x])=>{ if(T>=t) ecrire(c,s,x,470,58*zoom(T,t,.4),'#212529'); }); }
       if(T>=co&&T<ce){
         if(T<tCarre2&&T>=tTrois2) etiquetteME(c,T>=tSommets2?`le triangle${NBSP}: 3 côtés, 3 sommets`:`le triangle${NBSP}: 3 côtés`,510,560,56,{z:zoom(T,tTrois2,.45),coul:ORANGE});
         if(T>=tCarre2&&T<tRect2&&T>=tEgaux2){ if(T>=tDroits2) etiquette2Gp67P(c,`le carré${NBSP}: 4 côtés égaux,`,'4 angles droits',510,580,54,{coul:BLEU}); else etiquetteME(c,`le carré${NBSP}: 4 côtés égaux`,510,560,54,{z:zoom(T,tEgaux2,.45),coul:BLEU}); }
         if(T>=tRect2&&T>=tDroits2b){ if(T>=tOpposes2) etiquette2Gp67P(c,`le rectangle${NBSP}: 4 angles droits,`,'côtés opposés égaux',510,580,54,{coul:VERT}); else etiquetteME(c,`le rectangle${NBSP}: 4 angles droits`,510,560,54,{z:zoom(T,tDroits2b,.45),coul:VERT}); } }
-      if(T>=ce){ if(T>=tCourbe3) etiquette2Gp67P(c,'une ligne','courbe',990,500,50,{z:zoom(T,tCourbe3,.45),coul:ROUGE});
-        if(T>=tAucun3) etiquetteME(c,T>=tSommet3?'aucun côté, aucun sommet':'aucun côté',430,640,58,{z:zoom(T,tAucun3,.45),coul:ROSE,lueur:1}); }
+      if(T>=ce){ if(T>=tCourbe3) etiquette2Gp67P(c,'une ligne','courbe',970,500,50,{z:zoom(T,tCourbe3,.45),coul:ROUGE});
+        if(T>=tAucun3) etiquetteME(c,T>=tSommet3?'aucun côté, aucun sommet':'aucun côté',430,615,58,{z:zoom(T,tAucun3,.45),coul:ROSE,lueur:1}); }
       tab.maj(); return; }
     /* l'accroche : l'atelier, Sarah et son tamis, des plaques de cuivre, le petit four */
     atelierGp67PE(c,T);
@@ -133,27 +133,27 @@ FILMS['figures']=function(outils){
     tab.maj();
   }
   /* Q1 (x < 512) : le rectangle, le triangle, le carré ; 4 côtés égaux ET 4 angles droits ? → le carré */
-  const QR=rectPtsFA(-80,90,270,170), QT=[[250,270],[490,270],[370,80]], QC=rectPtsFA(60,330,250,250);
+  const QR=rectPtsFA(-80,90,270,170), QT=[[250,270],[490,270],[370,80]], QC=rectPtsFA(85,310,200,200);
   function question1(c,T){ const enR=T>=r1;
-    atelierGp67PE(c,T,{four:false,etagere:false});
+    atelierGp67PE(c,T,{four:false,etagere:false,bas:true});
     figureFA(c,QR,{coul:'#69db7c',trait:'#2b8a3e',lw:10}); figureFA(c,QT,{coul:'#ffd43b',trait:'#e67700',lw:10,alpha:enR&&T>=tCarreR1?.35:1});
     figureFA(c,QC,{coul:'#4dabf7',trait:'#1864ab',lw:10,lueurCotes:enR&&T>=tEgauxR1&&T<tRectR1?{0:1,1:1,2:1,3:1}:{}});
-    if(!enR){ if(T>=tPlaqueQ1) etiquette2Gp67P(c,'4 côtés égaux ET',`4 angles droits${NBSP}?`,205,635,50,{z:zoom(T,tPlaqueQ1,.45),coul:ROSE,lueur:1}); return; }
+    if(!enR){ if(T>=tPlaqueQ1) etiquette2Gp67P(c,'4 côtés égaux ET',`4 angles droits${NBSP}?`,205,592,50,{z:zoom(T,tPlaqueQ1,.45),coul:ROSE,lueur:1}); return; }
     if(T>=tEgauxR1) coderGp67P(c,QC,{traits:[1,1,1,1],uT:entreE(T,tEgauxR1,tEgauxR1+.4),carres:T>=tDroitsR1?entreE(T,tDroitsR1,tDroitsR1+.5):0,t:32});
     if(T>=tRectR1) coderGp67P(c,QR,{carres:entreE(T,tRectR1,tRectR1+.5),t:30});
-    if(T>=tCarreR1&&T<tRectR1) etiquetteME(c,`le carré${NBSP}: les deux`,205,650,54,{z:zoom(T,tCarreR1,.45),coul:BLEU});
-    if(T>=tPasR1) etiquette2Gp67P(c,`✗ rectangle${NBSP}: côtés pas`,T>=tTousR1?'forcément tous égaux':'forcément…',215,640,44,{z:zoom(T,tPasR1,.45),coul:ROUGE});
+    if(T>=tCarreR1&&T<tRectR1) etiquetteME(c,`le carré${NBSP}: les deux`,205,600,54,{z:zoom(T,tCarreR1,.45),coul:BLEU});
+    if(T>=tPasR1) etiquette2Gp67P(c,`✗ rectangle${NBSP}: côtés pas`,T>=tTousR1?'forcément tous égaux':'forcément…',215,596,44,{z:zoom(T,tPasR1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : la plaque posée de travers : 4 angles droits, côtés opposés égaux → un rectangle, même penché ; puis elle se redresse */
   function question2(c,T){ const enR=T>=r2;
-    atelierGp67PE(c,T,{four:false,etagere:false});
+    atelierGp67PE(c,T,{four:false,etagere:false,bas:true});
     const a=enR&&T>=tTourneR2?30*(1-douxE(entreE(T,tTourneR2,tDroitR2+.3))):30;
     const P=rectPtsFA(0,150,400,235,a);
     figureFA(c,P,{coul:'#69db7c',trait:'#2b8a3e',lw:11,z:zoom(T,tPlaqueQ2-.2,.45)});
     if(T>=tDroitsQ2) coderGp67P(c,P,{traits:T>=tOpposesQ2?[1,2,1,2]:[0,0,0,0],uT:T>=tOpposesQ2?entreE(T,tOpposesQ2,tOpposesQ2+.4):0,carres:entreE(T,tDroitsQ2,tDroitsQ2+.5),t:34});
-    if(!enR){ if(T>=tTraversQ2) etiquetteME(c,'posée de travers',215,640,54,{z:zoom(T,tTraversQ2,.45),coul:ORANGE}); return; }
-    if(T>=tRectR2&&T<tLosangeR2){ if(T>=tPencheR2) etiquette2Gp67P(c,'un rectangle,','même penché',215,620,50,{coul:VERT,lueur:1}); else etiquetteME(c,'un rectangle',215,640,54,{z:zoom(T,tRectR2,.45),coul:VERT,lueur:1}); }
-    if(T>=tLosangeR2) etiquette2Gp67P(c,`✗ losange${NBSP}:`,'4 côtés égaux',215,620,50,{z:zoom(T,tLosangeR2,.45),coul:ROUGE});
+    if(!enR){ if(T>=tTraversQ2) etiquetteME(c,'posée de travers',215,612,54,{z:zoom(T,tTraversQ2,.45),coul:ORANGE}); return; }
+    if(T>=tRectR2&&T<tLosangeR2){ if(T>=tPencheR2) etiquette2Gp67P(c,'un rectangle,','même penché',215,598,50,{coul:VERT,lueur:1}); else etiquetteME(c,'un rectangle',215,612,54,{z:zoom(T,tRectR2,.45),coul:VERT,lueur:1}); }
+    if(T>=tLosangeR2) etiquette2Gp67P(c,`✗ losange${NBSP}:`,'4 côtés égaux',215,598,50,{z:zoom(T,tLosangeR2,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
