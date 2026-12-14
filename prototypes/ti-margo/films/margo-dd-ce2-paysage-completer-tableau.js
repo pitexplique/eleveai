@@ -128,7 +128,7 @@ FILMS['completer-tableau']=function(outils){
     if(T>=tSabotier0&&T<tTableau0) etiquetteME(c,'sabotier',220,86,58,{z:zoom(T,tSabotier0,.45),coul:ORANGE});
     if(T>=tBois0&&T<tTableau0) etiquetteME(c,'des sabots en bois',220,500,54,{z:zoom(T,tBois0,.45),coul:VERT});
     if(T>=tTableau0){ c.fillStyle=`rgba(33,37,41,${.55*Math.min(1,entreE(T,tTableau0,tTableau0+.3))})`; c.fillRect(-100,0,1220,720);
-      paires(c,T,TL,{z:zoom(T,tTableau0,.45),clign:T>=tCase0}); if(T>=tCase0) etiquetteME(c,'une case vide',255,628,50, /* HD : sous le tableau, hors de Mathis */{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1}); }
+      paires(c,T,TL,{z:zoom(T,tTableau0,.45),clign:T>=tCase0}); if(T>=tCase0) etiquetteME(c,'une case vide',255,636,50, /* HD : sous le tableau, hors de Mathis */{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1}); }
     tab.maj();
   }
   /* Q1 : mardi ? 21 − 14 = 7 ; 6 + 7 + 8 = 21 ✓ ; 35 : le total aussi */
