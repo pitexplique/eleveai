@@ -116,8 +116,8 @@ FILMS['figures']=function(outils){
         if(T<tCarre2&&T>=tTrois2) etiquetteME(c,T>=tSommets2?`le triangle${NBSP}: 3 côtés, 3 sommets`:`le triangle${NBSP}: 3 côtés`,510,560,56,{z:zoom(T,tTrois2,.45),coul:ORANGE});
         if(T>=tCarre2&&T<tRect2&&T>=tEgaux2){ if(T>=tDroits2) etiquette2Gp67P(c,`le carré${NBSP}: 4 côtés égaux,`,'4 angles droits',510,580,54,{coul:BLEU}); else etiquetteME(c,`le carré${NBSP}: 4 côtés égaux`,510,560,54,{z:zoom(T,tEgaux2,.45),coul:BLEU}); }
         if(T>=tRect2&&T>=tDroits2b){ if(T>=tOpposes2) etiquette2Gp67P(c,`le rectangle${NBSP}: 4 angles droits,`,'côtés opposés égaux',510,580,54,{coul:VERT}); else etiquetteME(c,`le rectangle${NBSP}: 4 angles droits`,510,560,54,{z:zoom(T,tDroits2b,.45),coul:VERT}); } }
-      if(T>=ce){ if(T>=tCourbe3) etiquette2Gp67P(c,'une ligne','courbe',970,500,50,{z:zoom(T,tCourbe3,.45),coul:ROUGE});
-        if(T>=tAucun3) etiquetteME(c,T>=tSommet3?'aucun côté, aucun sommet':'aucun côté',430,615,58,{z:zoom(T,tAucun3,.45),coul:ROSE,lueur:1}); }
+      if(T>=ce){ if(T>=tCourbe3) etiquette2Gp67P(c,'une ligne','courbe',930,452,44,{z:zoom(T,tCourbe3,.45),coul:ROUGE});
+        if(T>=tAucun3) (T>=tSommet3?etiquette2Gp67P(c,`aucun côté,`,'aucun sommet',925,592,40,{coul:ROSE,lueur:1}):etiquetteME(c,'aucun côté',925,592,40,{z:zoom(T,tAucun3,.45),coul:ROSE,lueur:1})); }
       tab.maj(); return; }
     /* l'accroche : l'atelier, Sarah et son tamis, des plaques de cuivre, le petit four */
     atelierGp67PE(c,T);
