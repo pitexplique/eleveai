@@ -63,7 +63,7 @@ FILMS['proprietes']=function(outils){
       cote(2,`6${NBSP}m`,{coul:BLEU});
       if(T>=tFaceQ&&!(enR&&T>=tSixR)) cote(0,'?',{coul:ROSE,taille:64,lueur:1});
       if(enR&&T>=tSixR){ cote(0,`6${NBSP}m`,{coul:VERT,lueur:T<tTroisR?1:0}); cote(1,`6${NBSP}m`,{coul:VERT}); cote(3,`6${NBSP}m`,{coul:VERT}); }
-      if(enR&&T>=tEgauxR&&T<tTroisR){ etiquetteME(c,`carré${NBSP}:`,528,300,54,{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); etiquetteME(c,'4 côtés égaux',528,400,54,{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); }
+      if(enR&&T>=tEgauxR&&T<tTroisR){ etiquetteME(c,`carré${NBSP}:`,528,276,50,{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); etiquetteME(c,'4 côtés égaux',528,392,44, /* HD : −15 % et plus haut, loin des cordes */{z:zoom(T,tEgauxR,.45),coul:BLEU,lueur:1}); }
       if(enR&&T>=tMoitieR) etiquetteME(c,`✗ 3${NBSP}m${NBSP}: la moitié`,528,265,40,{z:zoom(T,tMoitieR,.45),coul:ROUGE});
       if(enR&&T>=tDoubleR) etiquetteME(c,`✗ 12${NBSP}m${NBSP}: le double`,528,395,40,{z:zoom(T,tDoubleR,.45),coul:ROUGE}); /* HD s70 : remontées, ≥ 15 px au-dessus des gants, en 40 pour dégager les cordes */
       tab.maj(); return; }
