@@ -84,12 +84,12 @@ FILMS['triangle-rectangle']=function(outils){
     if(T>=pl){ /* 03 : le même triangle qui tourne : angle droit en bas, en haut, sur le côté */
       chantierGp68PE(c); c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(-100,0,1220,720);
       const a=T>=tCote3?douxE(entreE(T,tCote3,tCote3+.6))*90+180:T>=tHaut3?douxE(entreE(T,tHaut3,tHaut3+.6))*180:0;
-      const base=triRectPtsFA(0,0,470,350,0), [gx,gy]=centreFA(base), pts=tournerGp68P(base,gx,gy,a).map(([x,y])=>[x-gx+520,y-gy+365]);
+      const base=triRectPtsFA(0,0,430,320,0), [gx,gy]=centreFA(base), pts=tournerGp68P(base,gx,gy,a).map(([x,y])=>[x-gx+520,y-gy+350]);
       figureFA(c,pts,{coul:'#ffd8a8',trait:'#e67700',lw:12});
       codeFA(c,pts[0],pts[1],pts[2],{t:44,lw:7,lueur:1});
       const ou=T>=tCote3?'sur le côté':T>=tHaut3?'en haut':T>=tBas3?'en bas':'';
       if(ou) etiquetteME(c,`angle droit ${ou}`,510,60,56,{coul:ROUGE});
-      if(T>=tReste3) etiquetteME(c,'toujours rectangle',510,660,60,{z:zoom(T,tReste3,.45),coul:VERT,lueur:1});
+      if(T>=tReste3) etiquetteME(c,'toujours rectangle',510,670,54,{z:zoom(T,tReste3,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
     if(T>=tr){ /* 01 et 02 : le poteau, le plancher, la barre ; l'angle droit ; la définition */
       chantierGp68PE(c); c.fillStyle='rgba(255,255,255,.45)'; c.fillRect(-100,0,1220,720);
@@ -99,19 +99,19 @@ FILMS['triangle-rectangle']=function(outils){
       if(T>=tBarre1) tubeGp68PE(c,PO,PL,22,'#fab005');
       if(T>=tPoteau1&&T<tPlancher1+.6){ c.strokeStyle='rgba(255,212,59,.8)'; c.lineWidth=40; c.beginPath(); c.moveTo(...CO); c.lineTo(...PO); c.stroke(); tubeGp68PE(c,CO,PO,22); }
       if(T>=tDroit1) codeFA(c,CO,PO,PL,{t:54,lw:8,u:entreE(T,tDroit1,tDroit1+.5),lueur:T<de?1:0});
-      if(T>=tPoteau1) etiquetteME(c,'le poteau',40,380,48,{z:zoom(T,tPoteau1,.45),coul:BLEU});
+      if(T>=tPoteau1) etiquetteME(c,'le poteau',25,380,44,{z:zoom(T,tPoteau1,.45),coul:BLEU});
       if(T>=tPlancher1) etiquetteME(c,'le plancher',500,665,52,{z:zoom(T,tPlancher1,.45),coul:BLEU});
       if(T>=tBarre1&&T<de) etiquetteME(c,'la barre',620,250,52,{z:zoom(T,tBarre1,.45),coul:ORANGE});
       if(T<de&&T>=tRect1) etiquetteME(c,'triangle rectangle',800,120,58,{z:zoom(T,tRect1,.45),coul:ROUGE,lueur:1});
       if(T>=de&&T>=tDroit2) etiquetteME(c,'triangle rectangle = un angle droit',510,60,56,{z:zoom(T,tDroit2,.45),coul:ROUGE,lueur:1});
-      if(T>=de&&T>=tAnnonce2) etiquetteME(c,'« rectangle » → angle droit',770,205,50,{z:zoom(T,tAnnonce2,.45),coul:VERT});
+      if(T>=de&&T>=tAnnonce2) etiquetteME(c,'« rectangle » → angle droit',740,205,46,{z:zoom(T,tAnnonce2,.45),coul:VERT});
       tab.maj(); return; }
     /* l'accroche : le mur, l'échafaudage, Malik qui pose la barre en diagonale */
     chantierGp68PE(c);
     echafaudageGp68PE(c,T>=tDiag0?entreE(T,tDiag0,tDiag0+1):(T>=tBarres0?.15:0));
-    malikGp68PE(c,820,640,1.0,{T});
-    if(T>=tMalik0) etiquetteME(c,'Malik',820,70,62,{z:zoom(T,tMalik0,.45),coul:BLEU});
-    if(T>=tEchaf0) etiquetteME(c,'échafaudeur',820,170,56,{z:zoom(T,tEchaf0,.45),coul:ORANGE});
+    malikGp68PE(c,840,640,.82,{T});
+    if(T>=tMalik0) etiquetteME(c,'Malik',900,56,54,{z:zoom(T,tMalik0,.45),coul:BLEU});
+    if(T>=tEchaf0) etiquetteME(c,'échafaudeur',900,156,50,{z:zoom(T,tEchaf0,.45),coul:ORANGE});
     if(T>=tDiag0) etiquetteME(c,'une barre en diagonale',290,60,52,{z:zoom(T,tDiag0,.45),coul:VERT,lueur:1});
     tab.maj();
   }
