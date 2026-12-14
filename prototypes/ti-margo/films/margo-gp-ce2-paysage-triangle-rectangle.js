@@ -84,7 +84,7 @@ FILMS['triangle-rectangle']=function(outils){
     if(T>=pl){ /* 03 : le même triangle qui tourne : angle droit en bas, en haut, sur le côté */
       chantierGp68PE(c); c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(-100,0,1220,720);
       const a=T>=tCote3?douxE(entreE(T,tCote3,tCote3+.6))*90+180:T>=tHaut3?douxE(entreE(T,tHaut3,tHaut3+.6))*180:0;
-      const base=triRectPtsFA(0,0,430,320,0), [gx,gy]=centreFA(base), pts=tournerGp68P(base,gx,gy,a).map(([x,y])=>[x-gx+520,y-gy+350]);
+      const base=triRectPtsFA(0,0,380,282,0), [gx,gy]=centreFA(base), pts=tournerGp68P(base,gx,gy,a).map(([x,y])=>[x-gx+520,y-gy+332]); /* HD : triangle −12 % et plus haut, loin de « toujours rectangle » */
       figureFA(c,pts,{coul:'#ffd8a8',trait:'#e67700',lw:12});
       codeFA(c,pts[0],pts[1],pts[2],{t:44,lw:7,lueur:1});
       const ou=T>=tCote3?'sur le côté':T>=tHaut3?'en haut':T>=tBas3?'en bas':'';
