@@ -57,24 +57,24 @@ FILMS['lire-diagramme']=function(outils){
   const finTitre=tCompte0-.3;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', ROUGE='#c92a2a';
   /* le diagramme : 11 carreaux de 80 de large (x 120 → 1000), 6 de haut (y 110 → 590) ; barres en colonnes 1, 4, 7 */
-  const DG={x0:120,yb:590,u:80,nc:11,nl:6,barres:[['lundi',2,1,'#4dabf7'],['mardi',5,4,'#4dabf7'],['mercredi',3,7,'#4dabf7']]};
+  const DG={x0:153,yb:590,u:74, /* HD : carreaux de 74 (feuille plus basse, ≥ 15 px sous les étiquettes du haut) */nc:11,nl:6,barres:[['lundi',2,1,'#4dabf7'],['mardi',5,4,'#4dabf7'],['mercredi',3,7,'#4dabf7']]};
   const voile=(c,a=.35)=>{ c.fillStyle=`rgba(33,37,41,${a})`; c.fillRect(-200,-200,1456,1120); };
-  function haut(c,T,{titre=true,echelle=true,lE=0}={}){ if(titre) etiquetteME(c,'dauphins vus',190,52,44,{coul:BLEU}); if(echelle) etiquetteME(c,`1 carreau = 2 dauphins`,775,52,42,{coul:ROUGE,lueur:lE}); } /* HD : titre à gauche, échelle à droite, bien séparés, loin du cadre */
+  function haut(c,T,{titre=true,echelle=true,lE=0}={}){ if(titre) etiquetteME(c,'dauphins vus',190,56,44,{coul:BLEU}); if(echelle) etiquetteME(c,`1 carreau = 2 dauphins`,775,56,42,{coul:ROUGE,lueur:lE}); } /* HD : titre à gauche, échelle à droite, bien séparés, loin du cadre */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : quel jour le plus ? */
       merDd56E(c,T); voile(c);
-      diagrammeDd56E(c,DG); haut(c,T);
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,330,180,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tPlusC) etiquetteME(c,`le plus${NBSP}?`,880,180,58,{z:zoom(T,tPlusC,.45),coul:ROSE,lueur:1});
+      diagrammeDd56E(c,DG); haut(c,T,{echelle:false}); /* HD : « À toi » et « le plus ? » à la place de l'échelle, hors de la grille */
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,565,56,44,{z:zoom(T,tToiC,.45),coul:ORANGE});
+      if(T>=tPlusC) etiquetteME(c,`le plus${NBSP}?`,830,56,44,{z:zoom(T,tPlusC,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse */
       const enR=T>=r; merDd56E(c,T); voile(c);
       const R=diagrammeDd56E(c,{...DG,lueur:T>=tMercrediQ||enR?{2:1}:{}});
       haut(c,T,{titre:!enR||T<tTroisR,lE:enR&&T>=tCarreauxR&&T<tSixR?1:0});
-      if(!enR&&T>=tMercrediQ) rondNombreE(c,'?',R.bx(2)+80,R.top(3)-60,44,{z:zoom(T,tMercrediQ,.5),coul:ORANGE});
-      if(enR){ [[tDeuxR2,1,'2'],[tQuatreR,2,'4'],[tSixR,3,'6']].forEach(([t,k,s])=>{ if(T>=t) encreDd56(c,s,R.bx(2)+80,R.top(k)+40,Math.min(1.1,zoom(T,t,.4))*58,'#fff'); });
+      if(!enR&&T>=tMercrediQ) rondNombreE(c,'?',R.bx(2)+DG.u,R.top(3)-60,44,{z:zoom(T,tMercrediQ,.5),coul:ORANGE});
+      if(enR){ [[tDeuxR2,1,'2'],[tQuatreR,2,'4'],[tSixR,3,'6']].forEach(([t,k,s])=>{ if(T>=t) encreDd56(c,s,R.bx(2)+DG.u,R.top(k)+DG.u/2,Math.min(1.1,zoom(T,t,.4))*58,'#fff'); });
         if(T>=tTroisR&&T<tTroisR2) etiquetteME(c,T>=tSixR?`3 × 2 = 6`:`3 × 2`,200,52,48,{z:zoom(T,tTroisR,.45),coul:'#2b8a3e'});
         if(T>=tTroisR2) etiquetteME(c,`✗ 3${NBSP}: échelle oubliée`,250,52,40, /* HD : à la place du titre, hors de la grille */{z:zoom(T,tTroisR2,.45),coul:ROUGE}); }
       tab.maj(); return; }
