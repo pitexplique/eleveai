@@ -7903,5 +7903,330 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-gp-ce2-alignement-short": {
+    "question": [
+      "Trois canetons",
+      "marchent en file :"
+    ],
+    "accroche": "SONT-ILS ALIGNÉS ?",
+    "calcul": [
+      [
+        "je regarde de loin ?",
+        "jaune",
+        85
+      ],
+      [
+        "je compte ?",
+        "jaune",
+        85
+      ],
+      [
+        "la règle sur deux ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-angle-droit-short": {
+    "question": [
+      "Mon équerre",
+      "dans le coin du terrain :"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "un angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle plus pointu ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle plus ouvert ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-codage-angle-short": {
+    "question": [
+      "Le plan de mon",
+      "terrain de basket :"
+    ],
+    "accroche": "COMBIEN D'ANGLES CODÉS ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-codage-segments-short": {
+    "question": [
+      "Même petit trait,",
+      "une aile de 4 cm :"
+    ],
+    "accroche": "ET L'AUTRE AILE ?",
+    "calcul": [
+      [
+        "8 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-perpendiculaires-short": {
+    "question": [
+      "La ligne de fond",
+      "et la ligne de côté :"
+    ],
+    "accroche": "PERPENDICULAIRES ?",
+    "calcul": [
+      [
+        "oui, angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "non, sans contact ?",
+        "jaune",
+        85
+      ],
+      [
+        "non, pas même longueur ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-droites-defi-short": {
+    "question": [
+      "La corde ne touche pas",
+      "le plot du milieu :"
+    ],
+    "accroche": "ALIGNÉS OU PAS ?",
+    "calcul": [
+      [
+        "alignés ?",
+        "jaune",
+        85
+      ],
+      [
+        "presque, donc alignés ?",
+        "jaune",
+        85
+      ],
+      [
+        "pas alignés ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-figures-short": {
+    "question": [
+      "Le rond du milieu",
+      "du terrain de foot :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un cercle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "un triangle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-triangle-rectangle-short": {
+    "question": [
+      "Ma rampe de skate,",
+      "vue de côté :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "3 angles droits ?",
+        "jaune",
+        85
+      ],
+      [
+        "un triangle rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un rectangle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-losange-short": {
+    "question": [
+      "4 côtés de même longueur,",
+      "rien de plus :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un triangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un losange ?",
+        "jaune",
+        85
+      ],
+      [
+        "un cercle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-proprietes-short": {
+    "question": [
+      "Mon ring carré :",
+      "un côté de 6 m"
+    ],
+    "accroche": "ET LE CÔTÉ D'EN FACE ?",
+    "calcul": [
+      [
+        "3 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-construire-short": {
+    "question": [
+      "Des angles droits",
+      "aux coins du terrain :"
+    ],
+    "accroche": "AVEC QUOI ?",
+    "calcul": [
+      [
+        "la corde seule ?",
+        "jaune",
+        85
+      ],
+      [
+        "un cerceau ?",
+        "jaune",
+        85
+      ],
+      [
+        "une grande équerre ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-cercle-short": {
+    "question": [
+      "Une goutte tombe",
+      "dans la mare :"
+    ],
+    "accroche": "OÙ EST LE CENTRE ?",
+    "calcul": [
+      [
+        "où la goutte tombe ?",
+        "jaune",
+        85
+      ],
+      [
+        "sur le bord ?",
+        "jaune",
+        85
+      ],
+      [
+        "n'importe où ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-gp-ce2-figures-defi-short": {
+    "question": [
+      "Mon tapis carré,",
+      "plié d'un coin à l'autre :"
+    ],
+    "accroche": "QUELLE FORME ?",
+    "calcul": [
+      [
+        "un rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un triangle rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un carré plus petit ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

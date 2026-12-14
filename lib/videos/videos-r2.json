@@ -26349,5 +26349,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=calcul_mental&microId=ce2_calcul_defi&display=simple"
+ },
+ "margo-gp-ce2-alignement": {
+  "fichier": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-paysage-miniature.vignette.webp",
+  "titre": "Les poteaux du clôturier : points alignés, segment et droite — Ti Margo — épisode 61 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_alignement&display=simple"
+ },
+ "margo-gp-ce2-alignement-short": {
+  "fichier": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-short.mp4",
+  "poster": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/61-ce2-alignement/eleveai-maths-margo-gp-ce2-alignement-short-miniature.vignette.webp",
+  "titre": "Les canetons en file : points alignés, segment et droite — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_alignement&display=simple"
+ },
+ "margo-gp-ce2-angle-droit": {
+  "fichier": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-paysage-miniature.vignette.webp",
+  "titre": "Les marches de l'escaliéteur : l'angle droit à l'équerre — Ti Margo — épisode 62 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_angle_droit&display=simple"
+ },
+ "margo-gp-ce2-angle-droit-short": {
+  "fichier": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-short.mp4",
+  "poster": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/62-ce2-angle-droit/eleveai-maths-margo-gp-ce2-angle-droit-short-miniature.vignette.webp",
+  "titre": "Le poteau de corner : l'angle droit à l'équerre — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_angle_droit&display=simple"
+ },
+ "margo-gp-ce2-codage-angle": {
+  "fichier": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-paysage-miniature.vignette.webp",
+  "titre": "Le plan de la coffreuse : le codage de l'angle droit — Ti Margo — épisode 63 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_angle_droit_codage&display=simple"
+ },
+ "margo-gp-ce2-codage-angle-short": {
+  "fichier": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-short.mp4",
+  "poster": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/63-ce2-codage-angle/eleveai-maths-margo-gp-ce2-codage-angle-short-miniature.vignette.webp",
+  "titre": "Le plan du terrain de basket : le codage de l'angle droit — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_angle_droit_codage&display=simple"
+ },
+ "margo-gp-ce2-codage-segments": {
+  "fichier": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-paysage-miniature.vignette.webp",
+  "titre": "Les gouttières de la zingueuse : le codage des longueurs — Ti Margo — épisode 64 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_segments_codage&display=simple"
+ },
+ "margo-gp-ce2-codage-segments-short": {
+  "fichier": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-short.mp4",
+  "poster": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/64-ce2-codage-segments/eleveai-maths-margo-gp-ce2-codage-segments-short-miniature.vignette.webp",
+  "titre": "Les ailes de la libellule : le codage des longueurs — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_segments_codage&display=simple"
+ },
+ "margo-gp-ce2-perpendiculaires": {
+  "fichier": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-paysage-miniature.vignette.webp",
+  "titre": "Les grilles du ferrailleur : les droites perpendiculaires — Ti Margo — épisode 65 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_perpendiculaire&display=simple"
+ },
+ "margo-gp-ce2-perpendiculaires-short": {
+  "fichier": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-short.mp4",
+  "poster": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/65-ce2-perpendiculaires/eleveai-maths-margo-gp-ce2-perpendiculaires-short-miniature.vignette.webp",
+  "titre": "Les lignes du court de tennis : les droites perpendiculaires — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_perpendiculaire&display=simple"
+ },
+ "margo-gp-ce2-droites-defi": {
+  "fichier": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-paysage-miniature.vignette.webp",
+  "titre": "Les dalles de la dalleuse : le défi des droites — Ti Margo — épisode 66 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_defi&display=simple"
+ },
+ "margo-gp-ce2-droites-defi-short": {
+  "fichier": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/66-ce2-droites-defi/eleveai-maths-margo-gp-ce2-droites-defi-short-miniature.vignette.webp",
+  "titre": "Les plots de l'entraînement : le défi des droites — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=droites_angles&microId=ce2_droite_defi&display=simple"
+ },
+ "margo-gp-ce2-figures": {
+  "fichier": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-paysage-miniature.vignette.webp",
+  "titre": "Les plaques de l'émailleuse : reconnaître les figures — Ti Margo — épisode 67 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_reconnaitre&display=simple"
+ },
+ "margo-gp-ce2-figures-short": {
+  "fichier": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-short.mp4",
+  "poster": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/67-ce2-figures/eleveai-maths-margo-gp-ce2-figures-short-miniature.vignette.webp",
+  "titre": "Le rond central : reconnaître les figures — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_reconnaitre&display=simple"
+ },
+ "margo-gp-ce2-triangle-rectangle": {
+  "fichier": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-paysage-miniature.vignette.webp",
+  "titre": "Les barres de l'échafaudeur : le triangle rectangle — Ti Margo — épisode 68 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_triangle_rectangle&display=simple"
+ },
+ "margo-gp-ce2-triangle-rectangle-short": {
+  "fichier": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-short.mp4",
+  "poster": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/68-ce2-triangle-rectangle/eleveai-maths-margo-gp-ce2-triangle-rectangle-short-miniature.vignette.webp",
+  "titre": "La rampe de skate : le triangle rectangle — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_triangle_rectangle&display=simple"
+ },
+ "margo-gp-ce2-losange": {
+  "fichier": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-paysage-miniature.vignette.webp",
+  "titre": "Les losanges du marqueteur : le losange — Ti Margo — épisode 69 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_losange&display=simple"
+ },
+ "margo-gp-ce2-losange-short": {
+  "fichier": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-short.mp4",
+  "poster": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/69-ce2-losange/eleveai-maths-margo-gp-ce2-losange-short-miniature.vignette.webp",
+  "titre": "Les bases du baseball : le losange — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_losange&display=simple"
+ },
+ "margo-gp-ce2-proprietes": {
+  "fichier": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-paysage-miniature.vignette.webp",
+  "titre": "Les matelas de la matelassière : côtés et angles droits — Ti Margo — épisode 70 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_proprietes&display=simple"
+ },
+ "margo-gp-ce2-proprietes-short": {
+  "fichier": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-short.mp4",
+  "poster": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/70-ce2-proprietes/eleveai-maths-margo-gp-ce2-proprietes-short-miniature.vignette.webp",
+  "titre": "Le ring de boxe : côtés et angles droits — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_proprietes&display=simple"
+ },
+ "margo-gp-ce2-construire": {
+  "fichier": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-paysage-miniature.vignette.webp",
+  "titre": "L'enseigne de l'enseigniste : construire à l'équerre — Ti Margo — épisode 71 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_construire&display=simple"
+ },
+ "margo-gp-ce2-construire-short": {
+  "fichier": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-short.mp4",
+  "poster": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/71-ce2-construire/eleveai-maths-margo-gp-ce2-construire-short-miniature.vignette.webp",
+  "titre": "Le terrain de beach-volley : construire à l'équerre — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_construire&display=simple"
+ },
+ "margo-gp-ce2-cercle": {
+  "fichier": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-paysage-miniature.vignette.webp",
+  "titre": "Les chapeaux de la chapelière : tracer un cercle au compas — Ti Margo — épisode 72 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_cercle&display=simple"
+ },
+ "margo-gp-ce2-cercle-short": {
+  "fichier": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-short.mp4",
+  "poster": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/72-ce2-cercle/eleveai-maths-margo-gp-ce2-cercle-short-miniature.vignette.webp",
+  "titre": "Les ronds dans la mare : tracer un cercle au compas — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_cercle&display=simple"
+ },
+ "margo-gp-ce2-figures-defi": {
+  "fichier": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-paysage-miniature.vignette.webp",
+  "titre": "Les plaques de l'orfèvre : le défi des figures — Ti Margo — épisode 73 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_defi&display=simple"
+ },
+ "margo-gp-ce2-figures-defi-short": {
+  "fichier": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/73-ce2-figures-defi/eleveai-maths-margo-gp-ce2-figures-defi-short-miniature.vignette.webp",
+  "titre": "Le tapis de gym plié : le défi des figures — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_defi&display=simple"
  }
 }
