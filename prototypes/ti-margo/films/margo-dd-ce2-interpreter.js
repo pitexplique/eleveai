@@ -11,8 +11,8 @@
 function diagrammeDd58E(c,o){ const {x0,yb,ux,uy,nc,nl,barres,lueur={},z=1,tEt=50,ecart=null,T=0,labs=null}=o; const W=nc*ux, H=nl*uy;
   const bx=i=>x0+barres[i][2]*ux, top=n=>yb-n*uy, R={bx,top,W,H};
   if(z<=0) return R; c.save(); if(z<1){ const k=Math.min(1.06,z); c.translate(x0+W/2,yb-H/2); c.scale(k,k); c.translate(-x0-W/2,-yb+H/2); c.globalAlpha=Math.min(1,z); }
-  c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(x0-26+8,yb-H-26+8,W+52,H+26+tEt*1.6,16); c.fill();
-  c.fillStyle='#fffdf3'; c.beginPath(); c.roundRect(x0-26,yb-H-26,W+52,H+26+tEt*1.6,16); c.fill();
+  c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(x0-26+8,yb-H-68+8,W+52,H+68+tEt*1.6,16); c.fill();
+  c.fillStyle='#fffdf3'; c.beginPath(); c.roundRect(x0-26,yb-H-68,W+52,H+68+tEt*1.6,16); c.fill();
   c.strokeStyle='#a5d8ff'; c.lineWidth=2; for(let k=0;k<=nc;k++){ c.beginPath(); c.moveTo(x0+k*ux,yb-H); c.lineTo(x0+k*ux,yb); c.stroke(); } for(let k=0;k<=nl;k++){ c.beginPath(); c.moveTo(x0,yb-k*uy); c.lineTo(x0+W,yb-k*uy); c.stroke(); }
   barres.forEach(([lab,n,col,coul],i)=>{ const x=bx(i), l=lueur[i]||0;
     if(l>0){ c.fillStyle=`rgba(255,212,59,${.7*Math.min(1,l)})`; c.fillRect(x-10,top(n)-10,2*ux+20,n*uy+10); }
@@ -77,19 +77,19 @@ FILMS['interpreter']=function(outils){
     if(T>=com){ /* à toi : en tout ? */
       falaiseDd58E(c,T); voile(c);
       const R=diagrammeDd58E(c,{...DG,lueur:{0:.5,1:.5,2:.5}}); haut(c); oiseaux(c,T,R);
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,850,210,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tToutC) etiquetteME(c,`en tout${NBSP}?`,850,330,60,{z:zoom(T,tToutC,.45),coul:ROSE,lueur:1});
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,815,165,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
+      if(T>=tToutC) etiquetteME(c,`en tout${NBSP}?`,815,270,60,{z:zoom(T,tToutC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse : l'écart entre 3 et 9 */
       const enR=T>=r; falaiseDd58E(c,T); voile(c);
       const lueur={}; if(T>=tMouettesQ||enR) lueur[0]=1; if(T>=tCormoransQ||enR) lueur[2]=1;
       const R=diagrammeDd58E(c,{...DG,lueur,ecart:enR&&T>=tMoinsR?[0,3,9,entreE(T,tMoinsR,tMoinsR+.5),2]:null}); haut(c); oiseaux(c,T,R);
-      if(!enR){ if(T>=tPlusQ) etiquetteME(c,`de plus${NBSP}?`,850,230,58,{z:zoom(T,tPlusQ,.45),coul:ROSE,lueur:1}); }
+      if(!enR){ if(T>=tPlusQ) etiquetteME(c,`de plus${NBSP}?`,815,230,58,{z:zoom(T,tPlusQ,.45),coul:ROSE,lueur:1}); }
       else { if(T>=tSixR) encreDd58(c,'6',R.bx(0)+DG.ux,R.top(6),Math.min(1.1,zoom(T,tSixR,.4))*80,'#fff');
-        c.fillStyle='rgba(255,253,243,.97)'; c.beginPath(); c.roundRect(665,160,365,190,20); c.fill(); c.strokeStyle='#343a40'; c.lineWidth=4; c.stroke();
-        ligneDd58E(c,T,852,215,[['9',tNeufR,BLEU],['−',tMoinsR,'#212529'],['3',tTroisR,BLEU],['=',tSixR,'#212529'],['6',tSixR,VERT]],76,320);
-        if(T>=tDouzeR) encreDd58(c,`✗ 12${NBSP}: une addition`,848,300,34,ROUGE); }
+        c.fillStyle='rgba(255,253,243,.97)'; c.beginPath(); c.roundRect(648,160,350,190,20); c.fill(); c.strokeStyle='#343a40'; c.lineWidth=4; c.stroke();
+        ligneDd58E(c,T,823,215,[['9',tNeufR,BLEU],['−',tMoinsR,'#212529'],['3',tTroisR,BLEU],['=',tSixR,'#212529'],['6',tSixR,VERT]],76,300);
+        if(T>=tDouzeR) encreDd58(c,`✗ 12${NBSP}: une addition`,823,300,31,ROUGE); }
       tab.maj(); return; }
 
     /* l'accroche : la falaise, les nids, les oiseaux en vol ; puis le diagramme */
