@@ -89,7 +89,7 @@ FILMS['triangle-rectangle']=function(outils){
       codeFA(c,pts[0],pts[1],pts[2],{t:44,lw:7,lueur:1});
       const ou=T>=tCote3?'sur le côté':T>=tHaut3?'en haut':T>=tBas3?'en bas':'';
       if(ou) etiquetteME(c,`angle droit ${ou}`,510,60,56,{coul:ROUGE});
-      if(T>=tReste3) etiquetteME(c,'toujours rectangle',510,670,54,{z:zoom(T,tReste3,.45),coul:VERT,lueur:1});
+      if(T>=tReste3) etiquetteME(c,'toujours rectangle',510,652,50,{z:zoom(T,tReste3,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
     if(T>=tr){ /* 01 et 02 : le poteau, le plancher, la barre ; l'angle droit ; la définition */
       chantierGp68PE(c); c.fillStyle='rgba(255,255,255,.45)'; c.fillRect(-100,0,1220,720);
