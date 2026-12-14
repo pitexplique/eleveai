@@ -91,7 +91,7 @@ FILMS['lire-tableau']=function(outils){
   const JOURS=[['lundi',12],['mardi',9],['mercredi',15],['jeudi',11]];
   const TITRE='Ma cueillette (en kilos)';
   /* le tableau de la leçon, celui des questions (x < 512) */
-  const TL={x:170,y:124,lc:[400,260],lh:[90,96,96,96,96]}, TQ={x:-70,y:92,lc:[260,170],lh:[74,80,80,80,80]};
+  const TL={x:170,y:124,lc:[400,260],lh:[90,96,96,96,96]}, TQ={x:-70,y:92,lc:[282,150],lh:[74,80,80,80,80]};
   function cueillette(c,G,{lL={},lC={},lK={},gros={},barre={},z=1,lueurTitre=0,lueurKilos=0}={}){ const k0=G.lh[1]/98;
     const R=tableauDd53PE(c,{...G,z,lueurL:lL,lueurC:lC,lueurK:lK,cell:(c,ri,k,x,y)=>{
       if(ri===0){ encreDd53P(c,k?'kilos':'jour',x,y,62*k0,'#1864ab'); return; }
@@ -144,7 +144,7 @@ FILMS['lire-tableau']=function(outils){
     else { if(T>=tJeudiR) lL[4]=Math.min(1,entreE(T,tJeudiR-.2,tJeudiR+.2)); if(T>=tOnzeR){ lK['4,1']=1; gros[4]=1+.2*douxE(entreE(T,tOnzeR,tOnzeR+.4)); }
       if(T>=tQuinzeR) barre[3]=entreE(T,tQuinzeR,tQuinzeR+.4); if(T>=tNeufR) barre[2]=entreE(T,tNeufR,tNeufR+.4); }
     const R=cueillette(c,TQ,{lL,lK,gros,barre});
-    cagetteDd53PE(c,440,330,140); champiDd53PE(c,440,230,44);
+    cagetteDd53PE(c,448,330,110); champiDd53PE(c,448,246,38); /* HD : ≥ 30 px du tableau */
     if(!enR&&T>=tJeudiQ) rondNombreE(c,'?',420,R.cy(4),40,{z:zoom(T,tJeudiQ,.5),coul:ORANGE});
     if(!enR) return;
     if(T>=tDoigtR) fleche(c,R,4,entreE(T,tGlisseR,tOnzeR),.45);
@@ -157,7 +157,7 @@ FILMS['lire-tableau']=function(outils){
     if(enR){ [[tDouze2,1],[tNeuf2r,2],[tQuinze2,3],[tOnze2,4]].forEach(([t,ri])=>{ if(T>=t&&T<tPetit2) lK[ri+',1']=Math.min(1,entreE(T,t,t+.25)); });
       if(T>=tNeuf2b){ lK['2,1']=1; gros[2]=1+.25*douxE(entreE(T,tNeuf2b,tNeuf2b+.4)); } if(T>=tMardi2r) lL[2]=Math.min(1,entreE(T,tMardi2r-.2,tMardi2r+.2)); }
     const R=cueillette(c,TQ,{lL,lK,gros,lC:!enR&&T>=tMoinsQ?{1:.6}:{}});
-    cagetteDd53PE(c,440,330,140); champiDd53PE(c,440,230,44);
+    cagetteDd53PE(c,448,330,110); champiDd53PE(c,448,246,38); /* HD : ≥ 30 px du tableau */
     if(!enR&&T>=tMoinsQ) etiquetteME(c,`le moins${NBSP}?`,190,575,56,{z:zoom(T,tMoinsQ,.45),coul:ROSE,lueur:1});
     if(!enR) return;
     if(T>=tPlus2) etiquetteME(c,T>=tNeuf2b?`le plus petit${NBSP}: 9`:'le plus petit',200,560,52,{z:zoom(T,tPlus2,.45),coul:BLEU});

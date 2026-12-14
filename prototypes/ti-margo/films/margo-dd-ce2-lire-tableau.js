@@ -82,11 +82,11 @@ FILMS['lire-tableau']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6';
   const AN=[['renard',3,renardDd53E],['lièvre',7,lievreDd53E],['chevreuil',5,chevreuilDd53E]];
   /* le grand tableau : 2 colonnes (animal, traces), 4 lignes ; de x = 88 à 968 */
-  const TB={x:88,y:36,lc:[580,300],lh:[110,150,150,150]};
+  const TB={x:88,y:36,lc:[580,300],lh:[100,140,140,140]}; /* HD : tableau moins haut, étiquettes du bas à ≥ 30 px du panneau */
   function grand(c,{z=1,lK={},lL={},lC={},gros={}}={}){ return tableauDd53E(c,{...TB,z,lueurK:lK,lueurL:lL,lueurC:lC,cell:(c,ri,k,x,y)=>{
     if(ri===0){ encreDd53(c,k?'traces':'animal',x,y,62,'#1864ab'); return; }
     const [nom,n,dessin]=AN[ri-1];
-    if(k===0){ dessin(c,x-180,y+[0,8,14,20][ri],[0,1.15,1,1][ri]); encreDd53(c,nom,x+90,y,66); }
+    if(k===0){ dessin(c,x-(ri===1?160:180),y+[0,6,10,2][ri],[0,1,1,.9][ri]); encreDd53(c,nom,x+90,y,66); }
     else encreDd53(c,String(n),x,y,90*(gros[ri]||1),gros[ri]>1?'#c92a2a':'#212529'); }}); }
   const voile=(c,a=.35)=>{ c.fillStyle=`rgba(33,37,41,${a})`; c.fillRect(-200,-200,1456,1120); };
 
@@ -94,8 +94,8 @@ FILMS['lire-tableau']=function(outils){
     if(T>=com){ /* à toi : le moins de traces ? */
       foretDd53E(c); voile(c);
       grand(c,{lC:T>=tMoinsC?{1:.6}:{}});
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,250,672,54,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tMoinsC) etiquetteME(c,`le moins${NBSP}?`,690,672,58,{z:zoom(T,tMoinsC,.45),coul:ROSE,lueur:1});
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,250,640,54,{z:zoom(T,tToiC,.45),coul:ORANGE});
+      if(T>=tMoinsC) etiquetteME(c,`le moins${NBSP}?`,690,640,58,{z:zoom(T,tMoinsC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse */
@@ -106,8 +106,8 @@ FILMS['lire-tableau']=function(outils){
       else if(T>=tLievreQ) lK['2,0']=.5;
       const R=grand(c,{lK,lL,gros});
       if(false&&enR&&T>=tDoigtR){ /* HD 13/12 : flèche retirée (elle couvrait « lièvre »), le surlignage de la ligne suffit */ const x0=R.cx(0)+60, x1=R.X(1)-20, u=douxE(entreE(T,tGlisseR,tSeptR)); flecheDd53E(c,x0+(x1-x0)*u,R.cy(2)+46*(1-u),.6); /* HD : pointe hors de la case du 7 */ }
-      if(!enR&&T>=tTracesQ) etiquetteME(c,`? traces de lièvre`,528,672,54,{z:zoom(T,tLievreQ,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tSeptR) etiquetteME(c,'lièvre → 7 traces',528,672,56,{z:zoom(T,tSeptR,.45),coul:'#c92a2a'});
+      if(!enR&&T>=tTracesQ) etiquetteME(c,`? traces de lièvre`,528,640,54,{z:zoom(T,tLievreQ,.45),coul:ROSE,lueur:1});
+      if(enR&&T>=tSeptR) etiquetteME(c,'lièvre → 7 traces',528,640,56,{z:zoom(T,tSeptR,.45),coul:'#c92a2a'});
       tab.maj(); return; }
 
     /* l'accroche : la forêt enneigée, les pistes de traces ; puis le tableau arrive */
