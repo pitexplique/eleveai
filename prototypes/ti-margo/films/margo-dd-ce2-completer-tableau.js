@@ -96,10 +96,10 @@ FILMS['completer-tableau']=function(outils){
       tab.maj(); return; }
 
     /* l'accroche : le terrain, la cage, le ballon ; puis le tableau avec sa case vide */
-    terrainDd55E(c); cageDd55E(c,280,560,500,300);
-    const k=Math.min(1,entreE(T,tTirs0-.2,tTirs0+.6)); ballonDd55E(c,528-40*douxE(k),660-280*douxE(k),46);
+    terrainDd55E(c); cageDd55E(c,620,500,380,260); /* HD : la cage à droite dès l'accroche, jamais sous le tableau */
+    const k=Math.min(1,entreE(T,tTirs0-.2,tTirs0+.6)); ballonDd55E(c,528+282*douxE(k),660-260*douxE(k),46);
     if(T>=tNote0){ voile(c,.35*Math.min(1,entreE(T,tNote0,tNote0+.3))); grand(c,T,{z:zoom(T,tNote0,.45),clign:T>=tVide0}); }
-    if(T>=tCase0) etiquetteME(c,'une case vide',800,330,56,{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1});
+    if(T>=tCase0) etiquetteME(c,'une case vide',800,578,56, /* HD : sous la cage, hors du filet */{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1});
     tab.maj();
   }
 
