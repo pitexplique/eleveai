@@ -14,7 +14,7 @@ Modèle : la fin du CE1, `REPRISE-ti-margo-ce1-fin.md` (même chaîne, mêmes ou
 | 3 | Fractions + calcul mental additif | `ce2_fraction_*` (10), `ce2_calcul_complements`, `ce2_calcul_decomposer`, `ce2_calcul_ajouter_9_19`, `ce2_calcul_soustraire_9_19`, `ce2_calcul_dizaines_entieres`, `ce2_calcul_fluence`, `ce2_calcul_defi` | 17 | `SCRIPTS-ti-margo-ce2-fractions-calcul.md` | `margo-fc-ce2[-paysage]` | 24/06 → 10/07/2028 (réservé 12/12) |
 | 4 | Durées + données | `ce2_duree_*` (6), `ce2_donnees_*` (8) | 14 | `SCRIPTS-ti-margo-ce2-durees-donnees.md` | `margo-dd-ce2[-paysage]` | 11/07 → 24/07/2028 (réservé 12/12) |
 | 5 | Droites, angles et figures planes | `ce2_droite_*`, `ce2_angle_*`, `ce2_segments_codage` (6), `ce2_figure_*` (7) | 13 | | | |
-| 6 | Repérage, symétrie et algorithmique | `ce2_reperage_*` (4), `ce2_symetrie_*` (4), `ce2_algo_*` (5) | 13 | | | |
+| 6 | Repérage, symétrie et algorithmique | `ce2_reperage_*` (4), `ce2_symetrie_*` (4), `ce2_algo_*` (5) | 13 | `SCRIPTS-ti-margo-ce2-reperage-symetrie-algo.md` | `margo-rsa-ce2[-paysage]` | 07/08 → 19/08/2028 (réservé 14/12) |
 
 Total 13 + 16 + 17 + 14 + 13 + 13 = 86.
 Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/dates-youtube-reservees.md` AVANT de brancher.
@@ -51,3 +51,6 @@ Dossiers R2 : `ce2/maths/ti-margo/<num>-ce2-<ep>/` ; `01-ce2-operation` → `10-
 - [ ] 12/12 après-midi (relève de la mère, local_a495cf7d) : voix du lot 4 écrites (14 micros, n° 47 à 60, 42 questions : 14 A / 14 B / 14 C,
   vérifié par `verifier-voix.py` : aucune erreur). 14 métiers manuels absents du TEXTE ENTIER des 17 scripts Ti Margo. YouTube 11/07 → 24/07/2028
   réservé. À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [ ] 14/12 (mère du lot 6, local_7524588b) : voix du lot 6 écrites (13 micros, n° 74 à 86, 39 questions : 13 A / 13 B / 13 C, `verifier-voix.py` :
+  aucune erreur). 13 métiers manuels absents du TEXTE ENTIER des scripts Ti Margo. YouTube 07/08 → 19/08/2028 réservé. SOUMISES à Frédéric.
+  ⛔ Aucun JSON, WAV ni rendu avant son « go » ET le « push fait » du chef.
