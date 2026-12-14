@@ -10,6 +10,8 @@
 /* Un diagramme en barres sur quadrillage : x0 = bord gauche, yb = la ligne du bas, u = un carreau ; barres = [[étiquette, n, colonne, couleur]] (2 carreaux de large) */
 function diagrammeDd56PE(c,o){ const {x0,yb,u,nc,nl,barres,lueur={},z=1,tEt=50,ecart=null}=o; const W=nc*u, H=nl*u;
   const bx=i=>x0+barres[i][2]*u, top=n=>yb-n*u, R={bx,top,W,H};
+  /* HD : les jours tous à la même taille, ≥ 14 px entre deux étiquettes */
+  c.font=`800 ${tEt}px "Segoe UI"`; const wMax=Math.max(...barres.map(b=>c.measureText(b[0]).width)), pas=Math.min(...barres.slice(1).map((b,i)=>(b[2]-barres[i][2])*u)), tJ=wMax>pas-14?tEt*(pas-14)/wMax:tEt;
   if(z<=0) return R; c.save(); if(z<1){ const k=Math.min(1.06,z); c.translate(x0+W/2,yb-H/2); c.scale(k,k); c.translate(-x0-W/2,-yb+H/2); c.globalAlpha=Math.min(1,z); }
   c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(x0-22+8,yb-H-22+8,W+44,H+22+tEt*1.5,16); c.fill();
   c.fillStyle='#fffdf3'; c.beginPath(); c.roundRect(x0-22,yb-H-22,W+44,H+22+tEt*1.5,16); c.fill();
@@ -18,7 +20,7 @@ function diagrammeDd56PE(c,o){ const {x0,yb,u,nc,nl,barres,lueur={},z=1,tEt=50,e
     if(l>0){ c.fillStyle=`rgba(255,212,59,${.7*Math.min(1,l)})`; c.fillRect(x-8,top(n)-8,2*u+16,n*u+8); }
     c.fillStyle=coul; c.fillRect(x,top(n),2*u,n*u); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; for(let k=1;k<n;k++){ c.beginPath(); c.moveTo(x,top(k)); c.lineTo(x+2*u,top(k)); c.stroke(); }
     c.strokeStyle=l>0?'#e8590c':'rgba(0,0,0,.5)'; c.lineWidth=l>0?6:3; c.strokeRect(x,top(n),2*u,n*u);
-    c.font=`800 ${tEt}px "Segoe UI"`; const w=c.measureText(lab).width, t=w>3*u-6?tEt*(3*u-6)/w:tEt; c.font=`800 ${t}px "Segoe UI"`;
+    const t=tJ; c.font=`800 ${t}px "Segoe UI"`;
     c.fillStyle=l>0?'#d9480f':'#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(lab,x+u,yb+tEt*.75); });
   if(ecart){ const [i,a,b,v]=ecart; if(v>0){ const x=bx(i); c.fillStyle=`rgba(255,146,43,${.55*Math.min(1,v)})`; c.fillRect(x,top(b),2*u,(b-a)*u); c.strokeStyle='#d9480f'; c.lineWidth=6; c.strokeRect(x,top(b),2*u,(b-a)*u);
     c.setLineDash([12,10]); c.lineWidth=4; c.beginPath(); c.moveTo(bx(i+1)+2*u,top(a)); c.lineTo(x,top(a)); c.stroke(); c.setLineDash([]); } }
@@ -93,9 +95,10 @@ FILMS['lire-diagramme']=function(outils){
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', OR='#ffa94d';
   const BAR=(cols)=>[['lundi',3,cols[0],'#94d82d'],['mardi',5,cols[1],'#94d82d'],['mercredi',2,cols[2],'#94d82d'],['jeudi',4,cols[3],'#94d82d']];
   /* le diagramme de la leçon (x 100 → 880, y 250 → 610) ; celui des questions (x −82 → 494, y 150 → 438) */
-  const DL={x0:100,yb:610,u:60,nc:13,nl:6,barres:BAR([1,4,7,10]),tEt:50}, DQ={x0:-82,yb:438,u:48,nc:12,nl:6,barres:BAR([1,4,7,10]),tEt:36};
-  function titres(c,T,{y=60,cx=490,t=56,echelle=true,lE=0,maxW=1000}={}){ if(maxW<1000){ ecrireDd56P(c,'escargots ramassés',cx,28,44,J,maxW); if(echelle) ecrireDd56P(c,'1 carreau = 10 escargots',cx,82,44,OR,maxW); return; } ecrireDd56P(c,'escargots ramassés',cx-maxW*.26,y,t,J,maxW*.48);
-    if(echelle){ if(lE>0) lueurE(c,cx+maxW*.26,y,maxW*.25,t*.8,lE*2); ecrireDd56P(c,'1 carreau = 10 escargots',cx+maxW*.26,y,t*.85,OR,maxW*.48); } }
+  const DL={x0:40,yb:610,u:60,nc:15,nl:6,barres:BAR([1,5,9,13]),tEt:50} /* HD : barres plus espacées */, DQ={x0:-82,yb:438,u:48,nc:12,nl:6,barres:BAR([1,4,7,10]),tEt:36};
+  function titres(c,T,{y=60,cx=490,t=56,echelle=true,lE=0,maxW=1000}={}){ if(maxW<1000){ ecrireDd56P(c,'escargots ramassés',cx,28,44,J,maxW); if(echelle) ecrireDd56P(c,'1 carreau = 10 escargots',cx,82,44,OR,maxW); return; } ecrireDd56P(c,'escargots ramassés',cx,44,52,J,900);
+    /* HD : l'échelle SOUS le titre, en taille lisible (plus à droite en petit) */
+    if(echelle){ if(lE>0) lueurE(c,cx,108,340,40,lE*2); ecrireDd56P(c,'1 carreau = 10 escargots',cx,108,48,OR,900); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -111,10 +114,10 @@ FILMS['lire-diagramme']=function(outils){
       else if(T>=tMardi2) lueur[1]=1;
       const R=diagrammeDd56PE(c,{...DL,lueur,z:zoom(T,tDiagramme1,.45)});
       titres(c,T,{echelle:T>=ec&&T>=tEchelle2,lE:T>=tCarreau2&&T<tMardi2?1:0});
-      if(T<ec&&T>=tHaute1) etiquetteME(c,'plus haute = plus d\'escargots',490,170,50,{z:zoom(T,tHaute1,.45),coul:VERT});
+      if(T<ec&&T>=tHaute1) etiquetteME(c,'plus haute = plus d\'escargots',490,190,50,{z:zoom(T,tHaute1,.45),coul:VERT});
       if(T>=ec){ [[tDix2b,1],[tVingt2,2],[tTrente2,3],[tQuarante2,4],[tCinquante2,5]].forEach(([t,k])=>{ if(T>=t) encreDd56P(c,String(10*k),R.bx(1)+DL.u,R.top(k)+DL.u/2,Math.min(1.1,zoom(T,t,.4))*40,'#1b4332'); });
-        if(T<li&&T>=tCinq2) etiquetteME(c,'mardi : 5 carreaux',490,170,54,{z:zoom(T,tCinq2,.45),coul:BLEU});
-        if(T>=li) ligneDd56PE(c,T,490,170,[['5',tCinq3,B],['×',tDix3,B],['10',tDix3,OR],['=',tCinquante3,B],['50',tCinquante3,OK],['escargots',tCinquante3+.3,B]],70,900); }
+        if(T<li&&T>=tCinq2) etiquetteME(c,'mardi : 5 carreaux',490,190,48,{z:zoom(T,tCinq2,.45),coul:BLEU});
+        if(T>=li) ligneDd56PE(c,T,490,190,[['5',tCinq3,B],['×',tDix3,B],['10',tDix3,OR],['=',tCinquante3,B],['50',tCinquante3,OK],['escargots',tCinquante3+.3,B]],70,900); }
       tab.maj(); return; }
     /* l'accroche : le parc, les filets, Paul et son seau */
     parcDd56PE(c);
