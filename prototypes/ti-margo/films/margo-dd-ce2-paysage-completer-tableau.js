@@ -36,9 +36,10 @@ function sabotDd55PE(c,x,y,s=1,coul='#d9a066',dir=1){ c.save(); c.translate(x,y)
   c.fillStyle='#4a2c14'; c.beginPath(); c.ellipse(36,-58,30,8,-.05,0,7); c.fill();
   c.strokeStyle='rgba(107,68,35,.45)'; c.lineWidth=3; c.beginPath(); c.moveTo(20,-20); c.quadraticCurveTo(80,-30,140,-12); c.stroke(); c.restore(); }
 /* L'atelier : murs de planches, copeaux au sol, étagère de sabots */
-function atelierDd55PE(c){ c.fillStyle='#e9c995'; c.fillRect(-100,0,1220,720); c.strokeStyle='#c9a26a'; c.lineWidth=4; for(let i=0;i<14;i++){ c.beginPath(); c.moveTo(-100+i*90,0); c.lineTo(-100+i*90,560); c.stroke(); }
+function atelierDd55PE(c,etagere=true){ c.fillStyle='#e9c995'; c.fillRect(-100,0,1220,720); c.strokeStyle='#c9a26a'; c.lineWidth=4; for(let i=0;i<14;i++){ c.beginPath(); c.moveTo(-100+i*90,0); c.lineTo(-100+i*90,560); c.stroke(); }
   c.fillStyle='#a0703c'; c.fillRect(-100,560,1220,160);
   c.fillStyle='#f3d9a6'; for(let i=0;i<40;i++){ const x=-80+(i*137)%1180, y=590+(i*53)%110; c.beginPath(); c.ellipse(x,y,16,6,(i%5)*.6,0,7); c.fill(); }
+  if(!etagere) return; /* -ql p55c : sous le tableau, les sabots de l'étagère dépassaient de ses bords */
   c.fillStyle='#6b4423'; c.fillRect(-60,210,560,18); c.fillRect(-60,380,560,18);
   for(let i=0;i<3;i++){ sabotDd55PE(c,-40+i*180,206,.75); sabotDd55PE(c,40+i*180,206,.75,'#c48a4a'); sabotDd55PE(c,-40+i*180,376,.75,'#c48a4a'); sabotDd55PE(c,40+i*180,376,.75); } }
 /* MATHIS, le sabotier : chemise à carreaux, tablier de toile, une gouge et un sabot */
@@ -88,13 +89,13 @@ FILMS['completer-tableau']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', VERT='#2b8a3e', BLEU='#1c7ed6', ROUGE='#c92a2a';
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BL='#74c0fc', OR='#ffa94d', VI='#b197fc';
   /* tableau des jours (leçon et Q1) ; tableau des couleurs (Q2) */
-  const TL={x:20,y:110,lc:[270,200],lh:[90,104,104,104,112]}, TQ={x:-80,y:60,lc:[240,160],lh:[70,82,82,82,90]};
+  const TL={x:20,y:90,lc:[270,200],lh:[84,96,96,96,104]}, TQ={x:-100,y:28,lc:[270,190],lh:[78,96,96,96,104]}; /* HD : tableau des questions agrandi */
   const JOURS=[['lundi','6'],['mardi',null],['mercredi','8'],['total','21']];
   function paires(c,T,G,{lL={},lK={},mardi=null,clign=0,z=1,col1='paires',lignes=JOURS,quand={}}={}){ const k0=G.lh[1]/104;
     return tableauDd55PE(c,{...G,z,lueurL:lL,lueurK:lK,cell:(c,ri,k,x,y,w,h)=>{
-      if(ri===0){ encreDd55P(c,k?col1:(lignes===JOURS?'jour':'couleur'),x,y,56*k0,'#1864ab'); return; }
+      if(ri===0){ encreDd55P(c,k?col1:(lignes===JOURS?'jour':'couleur'),x,y,50*k0,'#1864ab'); return; }
       const [nom,n]=lignes[ri-1], tot=ri===lignes.length, coul=tot?'#5f3dc4':'#212529';
-      if(k===0){ if(T>=(quand[ri]??-1)) encreDd55P(c,nom,x,y,58*k0,coul); return; }
+      if(k===0){ if(T>=(quand[ri]??-1)) encreDd55P(c,nom,x,y,50*k0,coul); return; }
       const v=n??mardi; if(v!=null&&T>=(quand[ri]??-1)){ encreDd55P(c,v,x,y,80*k0,n==null?ROUGE:coul); return; }
       if(n==null&&T>=(quand[ri]??-1)){ const l=.5+.5*Math.sin(T*7); c.strokeStyle=`rgba(224,49,49,${clign?.35+.65*l:1})`; c.lineWidth=6; c.strokeRect(x-40*k0,y-40*k0,80*k0,80*k0); encreDd55P(c,'?',x,y,70*k0,'#e03131'); } }}); }
 
@@ -121,35 +122,35 @@ FILMS['completer-tableau']=function(outils){
         if(T>=so&&T>=tTotal3&&T<tVingt3) ecrireDd55P(c,'total − ce qu\'on connaît',790,640,50,J,520); }
       tab.maj(); return; }
     /* l'accroche : l'atelier, l'étagère de sabots, Mathis */
-    atelierDd55PE(c);
+    atelierDd55PE(c,T<tTableau0+.45);
     mathisDd55PE(c,860,700,.95);
     if(T>=tMathis0) etiquetteME(c,'Mathis',860,86,62,{z:zoom(T,tMathis0,.45),coul:BLEU});
-    if(T>=tSabotier0) etiquetteME(c,'sabotier',220,86,58,{z:zoom(T,tSabotier0,.45),coul:ORANGE});
+    if(T>=tSabotier0&&T<tTableau0) etiquetteME(c,'sabotier',220,86,58,{z:zoom(T,tSabotier0,.45),coul:ORANGE});
     if(T>=tBois0&&T<tTableau0) etiquetteME(c,'des sabots en bois',220,500,54,{z:zoom(T,tBois0,.45),coul:VERT});
     if(T>=tTableau0){ c.fillStyle=`rgba(33,37,41,${.55*Math.min(1,entreE(T,tTableau0,tTableau0+.3))})`; c.fillRect(-100,0,1220,720);
-      paires(c,T,TL,{z:zoom(T,tTableau0,.45),clign:T>=tCase0}); if(T>=tCase0) etiquetteME(c,'une case vide',790,330,60,{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1}); }
+      paires(c,T,TL,{z:zoom(T,tTableau0,.45),clign:T>=tCase0}); if(T>=tCase0) etiquetteME(c,'une case vide',255,628,50, /* HD : sous le tableau, hors de Mathis */{z:zoom(T,tCase0,.45),coul:ROUGE,lueur:1}); }
     tab.maj();
   }
   /* Q1 : mardi ? 21 − 14 = 7 ; 6 + 7 + 8 = 21 ✓ ; 35 : le total aussi */
   function question1(c,T){ const enR=T>=r1, lK={};
     if(enR&&T>=tSeptR) lK['2,1']=1;
     paires(c,T,TQ,{lK,mardi:enR&&T>=tSeptR?'7':null,clign:!enR});
-    if(!enR){ sabotDd55PE(c,330,280,1.2); sabotDd55PE(c,330,400,1.2,'#c48a4a');
+    if(!enR){ sabotDd55PE(c,395,250,.85); sabotDd55PE(c,395,380,.85,'#c48a4a');
       if(T>=tMardiQ) etiquetteME(c,`? paires mardi`,200,580,52,{z:zoom(T,tMardiQ,.45),coul:ROSE,lueur:1}); return; }
-    ligneDd55PE(c,T,210,540,[['21',tVingtR,VI],['−',tMoinsR,B],['14',tQuatorzeR,OK],['=',tSeptR,B],['7',tSeptR,RG]],70,520);
-    if(T>=tVerifieR) ligneDd55PE(c,T,210,615,[['6',tSixR,B],['+',tPlusR,B],['7',tSeptR2,RG],['+',tPlusR2,B],['8',tHuitR,B],['=',tVingtR2,B],['21',tVingtR2,VI],['✓',tVingtR2+.3,OK]],62,540);
-    if(T>=t35R) ecrireDd55P(c,`✗ 35${NBSP}: le total aussi${NBSP}!`,210,684,44,'#ff6b6b',540);
+    ligneDd55PE(c,T,210,550,[['21',tVingtR,VI],['−',tMoinsR,B],['14',tQuatorzeR,OK],['=',tSeptR,B],['7',tSeptR,RG]],70,520);
+    if(T>=tVerifieR) ligneDd55PE(c,T,210,622,[['6',tSixR,B],['+',tPlusR,B],['7',tSeptR2,RG],['+',tPlusR2,B],['8',tHuitR,B],['=',tVingtR2,B],['21',tVingtR2,VI],['✓',tVingtR2+.3,OK]],62,540);
+    if(T>=t35R) ecrireDd55P(c,`✗ 35${NBSP}: le total aussi${NBSP}!`,210,688,44,'#ff6b6b',540);
   }
   /* Q2 : rouges 9, bleus 6, verts 7, total ? ; 9 + 6 = 15 ; 15 + 7 = 22 ; 15 oublie les verts */
   const COUL=[['rouges','9'],['bleus','6'],['verts','7'],['total',null]];
   function question2(c,T){ const enR=T>=r2, lK={}, lL={};
     if(enR){ if(T>=tNeuf2&&T<tQuinze2b) { lL[1]=1; lL[2]=1; } if(T>=tSept2&&T<tQuinze2b) lL[3]=1; if(T>=t22) lK['4,1']=1; if(T>=tVerts2) lL[3]=1; }
     paires(c,T,TQ,{lL,lK,mardi:enR&&T>=t22?'22':null,clign:!enR,col1:'sabots',lignes:COUL,quand:enR?{}:{1:tNeufQ,2:tSixQ,3:tSeptQ,4:tToutQ}});
-    if(!enR){ [['#e03131',-1],['#1c7ed6',0],['#2f9e44',1]].forEach(([coul,i])=>{ if(T>=[tNeufQ,tSixQ,tSeptQ][i+1]) sabotDd55PE(c,340,300+i*120,1.12,coul); });
+    if(!enR){ [['#e03131',-1],['#1c7ed6',0],['#2f9e44',1]].forEach(([coul,i])=>{ if(T>=[tNeufQ,tSixQ,tSeptQ][i+1]) sabotDd55PE(c,395,290+i*110,.85,coul); });
       if(T>=tToutQ) etiquetteME(c,`? en tout`,200,600,56,{z:zoom(T,tToutQ,.45),coul:ROSE,lueur:1}); return; }
-    ligneDd55PE(c,T,210,545,[['9',tNeuf2,B],['+',tPlus2r,B],['6',tSix2r,B],['=',tQuinze2,B],['15',tQuinze2,OR]],70,520);
-    if(T>=tPlus2r2) ligneDd55PE(c,T,210,620,[['15',tPlus2r2,OR],['+',tPlus2r2,B],['7',tSept2,B],['=',t22,B],['22',t22,OK]],70,520);
-    if(T>=tQuinze2b) ecrireDd55P(c,`✗ 15${NBSP}: les verts oubliés`,210,688,44,'#ff6b6b',540);
+    ligneDd55PE(c,T,210,552,[['9',tNeuf2,B],['+',tPlus2r,B],['6',tSix2r,B],['=',tQuinze2,B],['15',tQuinze2,OR]],70,520);
+    if(T>=tPlus2r2) ligneDd55PE(c,T,210,624,[['15',tPlus2r2,OR],['+',tPlus2r2,B],['7',tSept2,B],['=',t22,B],['22',t22,OK]],70,520);
+    if(T>=tQuinze2b) ecrireDd55P(c,`✗ 15${NBSP}: les verts oubliés`,210,692,44,'#ff6b6b',540);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
