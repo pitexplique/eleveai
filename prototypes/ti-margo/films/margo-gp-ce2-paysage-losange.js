@@ -159,7 +159,7 @@ FILMS['losange']=function(outils){
       if(!(enR&&T>=tLosange2)) etiquette2Gp69P(c,'4 côtés',`de 3${NBSP}cm`,372,112,35,{coul:BLEU});
       else etiquette2Gp69P(c,'4 côtés égaux','un losange ✓',372,112,35,{coul:VERT,lueur:1});
       if(!(enR&&T>=tLongueurs2)) etiquette2Gp69P(c,`5${NBSP}cm, 5${NBSP}cm,`,`3${NBSP}cm, 3${NBSP}cm`,390,360,36,{coul:BLEU});
-      else etiquette2Gp69P(c,'✗ 2 longueurs','différentes',390,360,36,{coul:ROUGE});
+      else etiquette2Gp69P(c,'✗ 2 longueurs','différentes',400,390,32,{coul:ROUGE}); /* HD p69 : décollée de l'angle de B, sans toucher le panneau */
       if(!(enR&&T>=tTriangle2)) etiquette2Gp69P(c,'3 côtés',`de 4${NBSP}cm`,370,580,38,{coul:BLEU});
       else etiquette2Gp69P(c,`✗ 3 côtés${NBSP}:`,'un triangle',370,580,38,{coul:ROUGE}); }
   }
