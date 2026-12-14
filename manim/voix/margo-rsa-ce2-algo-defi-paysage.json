@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léonie est pisciniste : elle construit des piscines. Avant de creuser, elle fait tracer le bord au sol par un petit robot.",
+  "01-defi": "Pour un défi de programme, je suis les instructions dans l'ordre, je multiplie les répétitions, et je teste en suivant le robot.",
+  "02-carre": "Pour une piscine carrée, le robot répète quatre fois : avancer de cinq cases, tourner à droite. Il revient à son point de départ.",
+  "03-tester": "Avant de creuser, Léonie teste : elle suit le robot case par case, pour être sûre que le bord se referme.",
+  "04-question": "Question ! Léonie programme un petit bassin : répéter quatre fois : avancer de trois cases, tourner à droite. Combien de cases le robot parcourt-il en tout ? A : sept. B : trois. C : douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre côtés de trois cases : quatre fois trois, douze. Sept, c'est quatre plus trois. Et trois, c'est un seul côté !",
+  "05-question": "Question ! Pour la grande piscine, Léonie a écrit : répéter quatre fois, avancer de cinq cases, tourner à droite. Combien de lignes a-t-elle écrites ? A : trois. B : huit. C : quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois lignes : répéter, avancer, tourner. Huit, ce sont les gestes du robot : quatre fois avancer, quatre fois tourner. Et quatre, le nombre de tours ! Je compte les lignes écrites, pas les gestes.",
+  "06-appris": "Dans un défi, je suis les instructions dans l'ordre, et je multiplie les répétitions. Et les lignes écrites, ce ne sont pas les gestes du robot.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

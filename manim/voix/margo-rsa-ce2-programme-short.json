@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon hérisson a faim. Je lui écris un programme pour qu'il trouve une pomme.",
+  "01-question": "Question ! Le hérisson regarde vers le haut. Il avance de deux cases, tourne à droite, et avance d'une case. Quelle pomme trouve-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Deux cases vers le haut, il tourne à droite, une case vers la droite : la pomme B ! Miam !",
+  "02-commentaire": "À toi : écris un programme pour que le hérisson revienne à son point de départ. Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

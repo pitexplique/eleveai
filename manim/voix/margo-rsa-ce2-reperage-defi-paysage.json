@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Erwan est mytiliculteur : il élève des moules sur de grands pieux plantés dans la mer, les bouchots. Vu d'en haut, les bouchots forment un quadrillage.",
+  "01-defi": "Pour un défi de repérage, je garde trois idées : je pars du bon point, je respecte l'ordre, et je calcule l'écart.",
+  "02-annule": "Si le bateau monte d'une case, puis redescend d'une case, il revient sur la même ligne : ça s'annule.",
+  "03-ecart": "Pour aller de un, un à cinq, trois : cinq moins un, quatre vers la droite. Trois moins un, deux vers le haut. Le déplacement, c'est l'écart.",
+  "04-question": "Question ! Le bateau d'Erwan part de un, deux. Il va de trois cases vers la droite, de deux cases vers le haut, puis de deux cases vers le bas. Où arrive-t-il ? A : quatre, quatre. B : quatre, deux. C : trois, deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Un plus trois, quatre. Puis deux vers le haut et deux vers le bas : ça s'annule, il reste sur la ligne deux. Quatre, deux ! A a oublié la descente. Et C a oublié de partir de un !",
+  "05-question": "Question ! Deux bateaux font le même déplacement : trois vers la droite, puis un vers le haut. L'un part de un, un ; l'autre de deux, trois. Arrivent-ils au même bouchot ? A : non, ils ne partent pas du même point. B : oui, c'est le même déplacement. C : oui, s'ils vont aussi vite. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le premier : un plus trois, quatre, et un plus un, deux : il arrive en quatre, deux. Le second : deux plus trois, cinq, et trois plus un, quatre : il arrive en cinq, quatre. Même déplacement, mais pas le même départ : pas la même arrivée !",
+  "06-appris": "Dans un défi, je pars du bon point. Monter puis descendre du même nombre, ça s'annule. Et le déplacement, c'est l'écart entre le départ et l'arrivée.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

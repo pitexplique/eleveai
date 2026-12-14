@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je visite un parc animalier. Sur le plan, les lions sont en B trois, et les zèbres en D trois.",
+  "01-question": "Question ! Que peux-tu dire des lions et des zèbres ? A : même colonne. B : même case. C : même ligne. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Même nombre, trois : les lions et les zèbres sont sur la même ligne. Heureusement, il y a une case entre eux !",
+  "02-commentaire": "À toi : les girafes sont en C un. Sont-elles dans la même colonne que les lions, en B trois, ou que les flamants, en C quatre ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sarah est cordiste : suspendue à des cordes, elle répare les façades des grands immeubles. Son chef lui écrit le chemin jusqu'à la fenêtre à réparer.",
+  "01-erreur": "Parfois, un programme a une erreur. On ne réécrit pas tout : on cherche l'instruction fausse, et on la corrige.",
+  "02-tester": "Sarah teste le programme : descendre de trois fenêtres, aller à droite de deux. Elle arrive une fenêtre trop loin à droite !",
+  "03-corriger": "La descente est bonne. C'est la deuxième instruction qui est fausse : à droite d'une fenêtre, pas de deux. Trop loin ? On demande moins.",
+  "04-question": "Question ! Le programme dit : descendre de cinq fenêtres, puis aller à gauche de trois. Sarah arrive une fenêtre trop bas. Quelle correction faire ? A : descendre de quatre, au lieu de cinq. B : aller à gauche de deux, au lieu de trois. C : descendre de six, au lieu de cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Elle est trop bas : elle est descendue trop loin. Je demande moins : cinq moins un, quatre. Le côté gauche était bon, on n'y touche pas ! Et six, ce serait encore plus bas.",
+  "05-question": "Question ! En bas, Sarah entoure une zone carrée avec un ruban. Son programme : répéter trois fois : avancer de quatre pas, tourner à droite. Le carré n'est pas fermé ! Que faut-il corriger ? A : avancer de trois pas. B : répéter quatre fois, au lieu de trois. C : tourner à gauche. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un carré a quatre côtés : il faut répéter quatre fois. Avec trois pas ou en tournant à gauche, il n'y aurait toujours que trois côtés !",
+  "06-appris": "Pour corriger un programme, je le teste, je trouve l'instruction fausse, et je change seulement elle. Trop loin ? Je demande moins. Et pour un carré, je répète quatre fois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

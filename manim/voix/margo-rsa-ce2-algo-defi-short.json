@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon entraîneur me donne un programme pour faire le tour du terrain en courant.",
+  "01-question": "Question ! Répéter deux fois : courir cinq cases, tourner à gauche, courir trois cases, tourner à gauche. Combien de cases je cours en tout ? A : huit. B : seize. C : dix. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Un passage du bloc : cinq plus trois, huit cases. Répété deux fois : deux fois huit, seize ! Huit, c'est un seul passage. Et dix, c'est cinq fois deux, en oubliant les trois cases.",
+  "02-commentaire": "À toi : écris un programme avec une répétition pour faire le tour d'un carré de six cases de côté. Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

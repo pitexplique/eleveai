@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est bottier : il fabrique des chaussures à la main, en cuir. Les trous pour les lacets, les œillets, doivent être symétriques.",
+  "01-axe": "Sur son patron, l'axe passe au milieu de la chaussure. Chaque œillet de gauche a son reflet à droite.",
+  "02-compter": "Pour placer le reflet d'un point, je compte les carreaux jusqu'à l'axe : un, deux, trois. Puis je reporte trois carreaux de l'autre côté, sur la même ligne.",
+  "03-hauteur": "L'axe est vertical : le reflet passe de gauche à droite, mais il reste à la même hauteur.",
+  "04-question": "Question ! Cet œillet est à deux carreaux à gauche de l'axe. Où Hugo perce-t-il son reflet ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux carreaux jusqu'à l'axe, deux carreaux de l'autre côté, sur la même ligne. Le point A est à quatre carreaux de l'axe : trop loin. Et le point B est bien à deux carreaux, mais une ligne plus bas !",
+  "05-question": "Question ! Un œillet et son reflet sont à six carreaux l'un de l'autre. À combien de carreaux de l'axe est l'œillet ? A : trois. B : douze. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'axe est au milieu : six, c'est trois plus trois. L'œillet est à trois carreaux de l'axe. Six, c'est la distance entre les deux points ! Et douze, c'est le double, au lieu de la moitié.",
+  "06-appris": "Pour construire le reflet d'un point, je compte les carreaux jusqu'à l'axe, puis je reporte le même nombre de l'autre côté, sur la même ligne.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

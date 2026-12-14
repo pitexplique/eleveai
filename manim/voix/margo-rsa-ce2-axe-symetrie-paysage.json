@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence est miroitière : elle découpe et pose des miroirs. Avant de couper le verre, elle prépare des patrons en papier.",
+  "01-pliage": "Une figure a un axe de symétrie si, en la pliant le long de cette droite, les deux moitiés se superposent exactement.",
+  "02-miroir": "Si je pose un miroir sur l'axe, la moitié et son reflet refont la figure entière.",
+  "03-plusieurs": "Une figure peut avoir plusieurs axes. Ce patron rectangle en a deux : un dans la largeur, et un dans la hauteur.",
+  "04-question": "Question ! Clémence plie le patron rectangle le long de sa diagonale. Est-ce un axe de symétrie ? A : oui, ça coupe en deux moitiés égales. B : oui, comme pour le carré. C : non, les moitiés ne se superposent pas. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Plié le long de la diagonale, deux coins dépassent : les moitiés ne se superposent pas. Elles sont égales, mais pas superposées ! Pour le carré, oui. Mais un rectangle n'est pas un carré.",
+  "05-question": "Question ! Clémence découpe un miroir carré. Combien a-t-il d'axes de symétrie ? A : deux. B : quatre. C : un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux par les milieux des côtés, et deux par les coins, le long des diagonales : un, deux, trois, quatre axes. Deux, c'est le rectangle !",
+  "06-appris": "Un axe de symétrie, c'est un pliage où les deux moitiés se superposent. Le rectangle a deux axes. Le carré en a quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

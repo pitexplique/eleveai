@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est sylviculteur : il plante de jeunes arbres pour faire pousser une forêt. Il les plante sur un quadrillage, pour bien les espacer.",
+  "01-coin": "Chaque arbre est planté sur un croisement. Pour le repérer, je pars toujours du coin, en bas à gauche.",
+  "02-lire": "Ce chêne : j'avance de trois vers la droite, puis je monte de deux. On l'écrit trois, deux, entre parenthèses.",
+  "03-ordre": "Attention à l'ordre ! Trois, deux et deux, trois, ce ne sont pas les mêmes arbres. D'abord vers la droite, ensuite vers le haut.",
+  "04-question": "Question ! Bastien vient de planter un hêtre. Où est-il ? A : un, quatre. B : quatre, un. C : quatre, quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Du coin, j'avance de quatre vers la droite, puis je monte d'un : quatre, un. A, c'est l'ordre inversé : un autre endroit ! Et C, quatre, quatre, c'est trop haut.",
+  "05-question": "Question ! Bastien doit planter un bouleau en deux, trois. À quel croisement ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux vers la droite, puis trois vers le haut : c'est C. Le croisement A, c'est trois, deux : l'ordre est inversé !",
+  "06-appris": "Pour repérer un point, je pars du coin. J'avance d'abord vers la droite, puis je monte. Trois, deux, ce n'est pas deux, trois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

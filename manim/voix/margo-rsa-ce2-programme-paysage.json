@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadia est magasinière : elle range et prépare les colis dans un grand entrepôt. Un petit robot l'aide à les transporter. Il suit un programme.",
+  "01-programme": "Un programme, c'est une liste d'instructions. Le robot les fait une par une, de haut en bas, dans l'ordre.",
+  "02-suivre": "Avancer de deux cases. Tourner à gauche. Avancer de trois cases. Le robot arrive devant l'étagère.",
+  "03-ordre": "Attention : avancer puis tourner, ce n'est pas tourner puis avancer. Le robot n'arrive pas au même endroit !",
+  "04-question": "Question ! Le programme dit : avancer de deux cases, puis avancer de trois cases, tout droit. De combien de cases le robot avance-t-il en tout ? A : cinq. B : deux. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux avancées dans la même direction s'additionnent : deux plus trois, cinq. Deux et trois, ce ne sont que les instructions une par une !",
+  "05-question": "Question ! Le robot regarde vers la droite. Le programme dit : avancer de trois cases, tourner à gauche, avancer de deux cases. Quel colis va-t-il chercher ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois cases vers la droite. Tourner à gauche : il regarde maintenant vers le haut. Puis deux cases vers le haut : le colis C. Le colis A, c'est s'il avait tourné à droite. Et le colis B, en échangeant les deux nombres !",
+  "06-appris": "Un programme se lit de haut en bas, dans l'ordre. Avancer puis tourner, ce n'est pas tourner puis avancer. Et deux avancées dans la même direction s'additionnent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

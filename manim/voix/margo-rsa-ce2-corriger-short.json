@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! J'ai programmé mon abeille pour aller sur la fleur violette. Mais elle se pose une case trop loin, après le virage !",
+  "01-question": "Question ! Quelle instruction dois-je corriger ? A : avancer de trois cases. B : tourner à gauche. C : avancer de deux cases. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Après le virage, elle va trop loin : deux moins un, avancer d'une case seulement. Bzz ! Elle butine la bonne fleur.",
+  "02-commentaire": "À toi : si l'abeille allait une case trop loin AVANT le virage, quelle instruction corrigerais-tu ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

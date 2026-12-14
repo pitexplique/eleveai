@@ -1,0 +1,22 @@
+{
+  "format": "paysage",
+  "voix": "margo-rsa-ce2-{ep}-paysage",
+  "sons": "public/sons/margo-rsa-ce2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-rsa/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-rsa-ce2-{ep}-paysage",
+  "episodes": {
+    "coordonnees": "74",
+    "deplacement": "75",
+    "plan": "76",
+    "reperage-defi": "77",
+    "axe-symetrie": "78",
+    "completer-symetrie": "79",
+    "symetrique-point": "80",
+    "symetrie-defi": "81",
+    "programme": "82",
+    "coder": "83",
+    "repetition": "84",
+    "corriger": "85",
+    "algo-defi": "86"
+  }
+}

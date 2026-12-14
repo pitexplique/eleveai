@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Ce crabe marche de côté : trois cases vers la droite, puis une case vers la gauche.",
+  "01-question": "Question ! Quel code plus court l'amène au même endroit ? A : un vers la droite. B : quatre vers la droite. C : deux vers la droite. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Trois vers la droite, un vers la gauche : trois moins un, deux. Un seul code : deux vers la droite ! Quatre, ce serait oublier qu'il a reculé.",
+  "02-commentaire": "À toi : pour aller à la mer, le crabe fait deux cases vers le bas, puis trois vers la droite. Combien de cases en tout ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

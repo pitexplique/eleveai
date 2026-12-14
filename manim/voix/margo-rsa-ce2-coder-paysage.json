@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathis est tailleur de haies : il taille les haies d'un grand labyrinthe de verdure. Pour ne pas se perdre, il code son chemin.",
+  "01-coder": "Pour coder un déplacement, j'écris à chaque étape une direction, et un nombre de cases.",
+  "02-code": "Ce chemin : trois cases vers la droite, puis deux vers le haut. Je le code : trois vers la droite, deux vers le haut.",
+  "03-regrouper": "Je peux écrire une flèche par case : cinq flèches. Ou regrouper les cases : deux instructions suffisent.",
+  "04-question": "Question ! Quel code décrit le chemin de Mathis ? A : quatre vers la droite, deux vers le haut, un vers le bas. B : deux vers le haut, quatre vers la droite, un vers le bas. C : deux vers le haut, quatre vers la droite, un vers le haut. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! D'abord deux vers le haut, puis quatre vers la droite, puis un vers le bas. A a changé l'ordre : dans le labyrinthe, il se cognerait à la haie ! Et C monte au lieu de descendre.",
+  "05-question": "Question ! Mathis doit aller à quatre cases vers la droite et à deux cases vers le haut. Combien d'instructions lui faut-il, au minimum ? A : deux. B : six. C : quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre vers la droite, c'est une instruction. Deux vers le haut, c'en est une autre. Deux instructions ! Six, c'est une flèche par case : quatre plus deux.",
+  "06-appris": "Pour coder un chemin, j'écris à chaque étape une direction et un nombre de cases, dans l'ordre du chemin. Et je peux regrouper les cases.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

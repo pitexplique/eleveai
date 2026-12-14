@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inès est chauffagiste : elle installe les radiateurs et les chaudières dans les maisons. Elle travaille avec le plan de la maison.",
+  "01-case": "Sur un plan, on ne repère pas un croisement, mais une case : la lettre de sa colonne, puis le numéro de sa ligne.",
+  "02-lire": "La chaudière est en A un : la première colonne, et la première ligne.",
+  "03-meme-ligne": "Deux radiateurs sont en B trois et en D trois. Même nombre : ils sont sur la même ligne.",
+  "04-question": "Question ! Le radiateur de la cuisine est en C deux, celui de la chambre en C quatre. Que peux-tu dire ? A : ils sont dans la même colonne. B : ils sont sur la même ligne. C : ils sont dans la même case. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Même lettre, C : ils sont dans la même colonne, l'un au-dessus de l'autre. Pour être sur la même ligne, il faudrait le même nombre !",
+  "05-question": "Question ! Inès part de la chaudière, en A un. Elle avance de deux cases vers la droite, puis de trois cases vers le haut. Dans quelle case arrive-t-elle ? A : B trois. B : C quatre. C : D quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! De A, deux cases vers la droite : B, puis C. De la ligne un, trois cases vers le haut : deux, trois, quatre. C quatre ! D quatre, c'est en comptant la case de départ.",
+  "06-appris": "Sur un plan, une case se repère par sa colonne, puis par sa ligne. Même lettre, même colonne. Même nombre, même ligne.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
