@@ -114,7 +114,7 @@ FILMS['donnees-probleme']=function(outils){
       if(T<ut){ [[tHuit1,1],[tSix1,2],[tDix1,3]].forEach(([t,ri])=>{ if(T>=t-.6&&T<t+1) lL[ri]=1; }); }
       else { if(T>=tLundi2) lL[1]=.7; if(T>=tHuit2) lK['1,1']=1; }
       tableau(c,T,TL,{lL,lK,quand:T<ut?[tHuit1-.7,tSix1-.7,tDix1-.9]:[-1,-1,-1]});
-      if(T>=tCinq1||T>=ut) regle(c,770,210,1,{xc:525,xe:898,te:46, /* -ql p59d : l étiquette couvrait l avant du camion, écartés */ lueur:(T<ut&&T<tTonnes1+1)||(T>=ut&&T>=tCinq2&&T<op)?1:0,z:T<ut?zoom(T,tCinq1,.45):1});
+      if(T>=tCinq1||T>=ut) regle(c,770,210,1,{xc:525,xe:898,te:46, /* -ql p59d : l'étiquette couvrait l'avant du camion, écartés */ lueur:(T<ut&&T<tTonnes1+1)||(T>=ut&&T>=tCinq2&&T<op)?1:0,z:T<ut?zoom(T,tCinq1,.45):1});
       if(T>=ut&&T<op){ if(T>=tUtiles2) etiquetteME(c,'je cherche les nombres utiles',790,370,42,{z:zoom(T,tUtiles2,.45),coul:VERT});
         if(T>=tTonnes2) etiquetteME(c,`lundi${NBSP}: combien de tonnes${NBSP}?`,790,460,42,{z:zoom(T,tTonnes2,.45),coul:ROSE});
         if(T>=tHuit2) ligneDd59PE(c,T,790,570,[['8',tHuit2,OR],['et',tCinq2,B],['5',tCinq2,OR]],80,400); }
@@ -136,7 +136,7 @@ FILMS['donnees-probleme']=function(outils){
     else { if(T>=tHuitR) lL[1]=1; if(T>=tSixR) lL[2]=1; if(T>=tDixR) lL[3]=1; }
     tableau(c,T,TQ,{lL});
     if(!enR){ camionDd59PE(c,280,560,.9); if(T>=tToutQ) etiquetteME(c,`en tout${NBSP}?`,170,640,58,{z:zoom(T,tToutQ,.45),coul:ROSE,lueur:1}); return; }
-    camionDd59PE(c,440,330,.42);
+    camionDd59PE(c,462,330,.42); /* HD p59 : décollé du tableau */
     ligneDd59PE(c,T,205,450,[['8',tHuitR,B],['+',tPlusR,B],['6',tSixR,B],['=',t14R,B],['14',t14R,OR]],64,520);
     if(T>=tPlusR2) ligneDd59PE(c,T,205,525,[['14',tPlusR2,OR],['+',tPlusR2,B],['10',tDixR,B],['=',t24R,B],['24',t24R,OK]],64,520);
     if(T>=tDixR2) ecrireDd59P(c,`✗ 10${NBSP}: un seul jour`,205,605,44,RG,540);
