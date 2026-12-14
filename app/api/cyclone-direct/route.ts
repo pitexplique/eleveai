@@ -10,7 +10,9 @@
 // ⚠️ Pédagogique : le simulateur rappelle toujours de suivre Météo-France.
 import { NextResponse } from "next/server";
 
-export const revalidate = 1800;
+// Lue à la demande (jamais au build : GDACS peut mettre > 60 s, build Vercel en erreur le 14/12), cache 30 min.
+export const dynamic = "force-dynamic";
+const CACHE_S = 1800;
 
 const LISTE = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP?eventlist=TC";
 
@@ -38,7 +40,7 @@ function centre(poly: number[][]) {
 }
 
 async function lireJson(url: string) {
-  const r = await fetch(url, { next: { revalidate } });
+  const r = await fetch(url, { next: { revalidate: CACHE_S }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`GDACS ${r.status}`);
   return r.json();
 }
