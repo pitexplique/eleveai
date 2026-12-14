@@ -144,7 +144,7 @@ FILMS['produire-diagramme']=function(outils){
     louDd57PE(c,840,700,.95);
     if(T>=tLou0) etiquetteME(c,'Lou',840,86,62,{z:zoom(T,tLou0,.45),coul:BLEU});
     if(T>=tSelliere0) etiquetteME(c,'sellière',250,330,60,{z:zoom(T,tSelliere0,.45),coul:ORANGE});
-    if(T>=tChevaux0&&T<tDiagramme0) etiquetteME(c,'des selles cousues main',250,320+90,46,{z:zoom(T,tChevaux0,.45),coul:VERT});
+    if(T>=tChevaux0&&T<tDiagramme0) etiquetteME(c,'des selles cousues main',250,427,46, /* HD p57 : décollée de « sellière » */{z:zoom(T,tChevaux0,.45),coul:VERT});
     if(T>=tDiagramme0){ c.fillStyle=`rgba(33,37,41,${.55*Math.min(1,entreE(T,tDiagramme0,tDiagramme0+.3))})`; c.fillRect(-100,0,1220,720);
       etiquetteME(c,'un diagramme',400,360,66,{z:zoom(T,tDiagramme0,.45),coul:BLEU}); }
     tab.maj();
