@@ -74,7 +74,7 @@ FILMS['produire-diagramme']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : 12 coccinelles ? */
       jardinDd57E(c,T); voile(c);
-      diag(c,{n:4}); echelle(c);
+      diag(c,{n:0}); echelle(c);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,790,170,58,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tDouzeC) etiquetteME(c,'12 coccinelles',790,330,58,{z:zoom(T,tDouzeC,.45),coul:ROUGE});
       if(T>=tCarreauxC) etiquetteME(c,`? carreaux`,790,490,62,{z:zoom(T,tCarreauxC,.45),coul:ROSE,lueur:1});
