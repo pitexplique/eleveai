@@ -56,7 +56,7 @@ FILMS['construire']=function(outils){
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); cahierGp71E(c,160,110,740,520);
       c.strokeStyle='#adb5bd'; c.lineWidth=6; c.setLineDash([18,14]); c.strokeRect(310,230,480,270); c.setLineDash([]);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,60,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tInstrC) etiquetteME(c,`quels instruments${NBSP}?`,550,570,56,{z:zoom(T,tInstrC,.45),coul:ROSE,lueur:1});
+      if(T>=tInstrC) etiquetteME(c,`quels instruments${NBSP}?`,550,561,45,{z:zoom(T,tInstrC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     plageGp71E(c);
