@@ -134,10 +134,9 @@ FILMS['axe-symetrie']=function(outils){
     c.fillStyle='#b07a3f'; c.fillRect(60,470,620,26); c.fillStyle='#8a5a2b'; c.fillRect(90,496,24,110); c.fillRect(626,496,24,110);
     miroirAx78P(c,150,300,420,170);
     clemenceAx78PE(c,850,640,.9);
-    if(T>=tClem0) etiquetteME(c,'Clémence',868,70,56,{z:zoom(T,tClem0,.45),coul:BLEU});
-    if(T>=tMiro0) etiquetteME(c,'miroitière',545,70,54,{z:zoom(T,tMiro0,.45),coul:ORANGE});
+    if(T>=tClem0) etiquetteME(c,T>=tMiro0?'Clémence, miroitière':'Clémence',815,70,52,{z:zoom(T,tClem0,.45),coul:BLEU});
     if(T>=tMiroirs0) etiquetteME(c,'des miroirs',360,555,52,{z:zoom(T,tMiroirs0,.45),coul:BLEU});
-    if(T>=tPatrons0) etiquetteME(c,'des patrons en papier',360,648,50,{z:zoom(T,tPatrons0,.45),coul:ROSE,lueur:1});
+    if(T>=tPatrons0) etiquetteME(c,'des patrons en papier',225,56,44,{z:zoom(T,tPatrons0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
   /* Q1 (x < 512) : le patron rectangle et sa diagonale ; en réponse, plié : 2 coins dépassent */
