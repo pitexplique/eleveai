@@ -1151,10 +1151,12 @@ def cahier():
         if j["jour"] == 5:
             pages.append(enregistrer(numero_de_page(fin_de_monde(j["sem"]), len(pages) + 1), f"monde-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, len(pages) + 1))]
+    pages.append(enregistrer(CP.page_qr_corrige("6e", len(pages) + 1), "99-qr-corrige"))
+    # Le corrigé : un PDF À PART, en ligne, qui finit par le Coach (cahier → corrigé → Coach).
+    corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
+    corr.append(enregistrer(CP.page_coach("6e", len(corr) + 1), "zz-coach"))
     corr[0].save(SORTIE / "corrige-6e.pdf", "PDF", resolution=200, quality=80, save_all=True,
                  append_images=corr[1:])
-    pages += corr
     nom = SORTIE / "mon-cahier-de-vacances-6e.pdf"
     pages[0].save(nom, "PDF", resolution=200, quality=80, save_all=True, append_images=pages[1:])
     print(nom, len(pages), "pages")

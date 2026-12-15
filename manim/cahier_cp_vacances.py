@@ -53,6 +53,9 @@ def act_calculs(img, d, y0, a):
         t = f"{q} ="
         d.text((x, cy - 58), t, font=fc, fill=NAVY)
         case(d, x + d.textlength(t, font=fc) + 40, cy - 80, 160, 160)
+        if N.CORRIGE:
+            e = q.replace("×", "*").replace("÷", "/").replace("−", "-")
+            N.ecrit_rouge(d, x + d.textlength(t, font=fc) + 120, cy, int(eval(e)), 160)  # noqa: S307
 
 
 def act_plus_grand(img, d, y0, a):
@@ -63,6 +66,9 @@ def act_plus_grand(img, d, y0, a):
         pas = (W - 2 * MARGE - 200) / len(nombres)
         for i, n in enumerate(nombres):
             texte_centre(d, str(n), MARGE + 100 + pas * (i + 0.5), cy - 72, fc, NAVY)
+            if N.CORRIGE and n == max(nombres):
+                cx = MARGE + 100 + pas * (i + 0.5)
+                N.entoure_rouge(d, cx - 150, cy - 95, cx + 150, cy + 95)
 
 
 def act_son(img, d, y0, a):
@@ -78,6 +84,8 @@ def act_son(img, d, y0, a):
         cx = MARGE + 40 + pas * (i + 0.5)
         emoji(img, e, cx, cy, min(190, pas * 0.6))
         texte_centre(d, mot, cx, cy + 115, fm, NAVY)
+        if N.CORRIGE and mot in BONS_SONS[son]:
+            N.entoure_rouge(d, cx - pas * 0.46, cy - 135, cx + pas * 0.46, cy + 215)
 
 
 def _couper(d, texte, f, largeur):
@@ -110,9 +118,12 @@ def act_phrase(img, d, y0, a):
     y += 150
     fc = police("comicbd.ttf", 84)
     x = x0 + 110
-    for choix in a["choix"]:
+    for i, choix in enumerate(a["choix"]):
         d.text((x, y), choix, font=fc, fill=NAVY)
-        x += d.textlength(choix, font=fc) + 200
+        lc = d.textlength(choix, font=fc)
+        if N.CORRIGE and i == a["bon"]:
+            N.entoure_rouge(d, x - 45, y - 25, x + lc + 45, y + 125)
+        x += lc + 200
 
 
 N.ACTIVITES.update({
@@ -132,7 +143,16 @@ def calculs(*ops, consigne=None):
 
 def plus_grand(*r): return {"type": "plus_grand", "rangees": [list(x) for x in r]}
 def son(s, *images): return {"type": "son", "son": s, "images": list(images)}
-def phrase(texte, question, *choix): return {"type": "phrase", "texte": texte, "question": question, "choix": list(choix)}
+def phrase(texte, question, *choix, bon=0): return {"type": "phrase", "texte": texte, "question": question, "choix": list(choix), "bon": bon}
+
+
+# Les bonnes réponses des sons (pour le corrigé) : les mots où l'on entend le son.
+BONS_SONS = {
+    "ou": {"souris", "hibou", "loup"}, "on": {"ballon", "poisson", "lion"}, "ch": {"chat", "vache", "chocolat"},
+    "an": {"éléphant", "gant", "orange"}, "oi": {"oiseau", "roi", "étoile"}, "in": {"lapin", "raisin", "sapin"},
+    "eu": {"feu", "jeu", "fleur"}, "o": {"bateau", "vélo", "piano"}, "s": {"poisson", "soleil", "serpent"},
+    "è": {"baleine", "maison", "lait"},
+}
 
 
 # ── LES 15 JOURS (thèmes et badges de l'ancien « Vers le CE1 ») ──────────────
@@ -168,7 +188,7 @@ JOURS = [
        compter(("🦋", 6), ("🐝", 12)),
        enlever(("🍎", 10, 2), ("🎈", 9, 4)),
        phrase("Léo a un ballon rouge. Il joue avec son chien dans le jardin.", "Avec qui joue Léo ?",
-              "son chien", "son chat")),
+              "son chat", "son chien", bon=1)),
     # ── Semaine 2 : la forêt et la montagne ──
     JD(2, 1, "le grimpeur",
        calculs("20 + 5", "30 + 7", "40 + 6", "50 + 9"),
@@ -208,11 +228,11 @@ JOURS = [
        calculs("30 + 30", "25 + 25", "40 + 40", "20 + 20", consigne="Je calcule les doubles."),
        son("è", ("🐋", "baleine"), ("🐱", "chat"), ("🏠", "maison"), ("🌙", "lune"), ("🥛", "lait"), ("🍚", "riz")),
        phrase("Une grande baleine passe au loin dans la mer. Lina lui fait coucou.",
-              "Qui passe dans la mer ?", "une baleine", "un chat")),
+              "Qui passe dans la mer ?", "un chat", "une baleine", bon=1)),
     JD(3, 5, "le héros du CE1",
        calculs("10 + 10 + 10", "50 + 50", "20 + 20 + 20", "5 + 5 + 5"),
-       lire(("🌋", ["volcan", "lune", "robot"]), ("🐠", ["chat", "poisson", "pomme"]),
-            ("🏖️", ["plage", "moto", "lit"])),
+       dict(lire(("🌋", ["volcan", "lune", "robot"]), ("🐠", ["chat", "poisson", "pomme"]),
+                 ("🏖️", ["plage", "moto", "lit"])), bons={"volcan", "poisson", "plage"}),
        tracer("en route", "en route", phrase=True)),
 ]
 
@@ -299,15 +319,98 @@ def enregistrer(img, base):
     return img.resize((W * 2 // 3, H * 2 // 3), Image.LANCZOS)
 
 
+def page_qr_corrige(classe, numero):
+    """⭐ 15/12 (« le QR code doit renvoyer vers le corrigé ») : le cahier imprimé n'a PAS
+    les réponses ; la dernière page envoie au corrigé EN LIGNE, qui finit lui-même par
+    la page du Coach : cahier → corrigé → Coach."""
+    img = Image.new("RGB", (W, H), BLANC)
+    d = ImageDraw.Draw(img)
+    texte_centre(d, "Les corrigés", W / 2, 230, police("ariblk.ttf", 150), NAVY)
+    margo(img, W / 2 - 300, 430, 720)
+    f = police("comicbd.ttf", 92)
+    y = 1260
+    for t, c in [("Tu as fini une page ?", NAVY), ("Vérifie tes réponses avec un adulte :", NAVY), ("", NAVY),
+                 ("les corrigés sont en ligne,", VERT_FONCE), ("page par page, en rouge.", VERT_FONCE)]:
+        if t:
+            texte_centre(d, t, W / 2, y, f, c)
+        y += 125
+    qr = Image.open(RACINE / "manim" / "cahier_assets" / f"qr-corrige-{classe}.png").convert("RGB").resize((820, 820))
+    x0, y0 = (W - 900) // 2, 2000
+    d.rounded_rectangle([x0, y0, x0 + 900, y0 + 900], radius=50, fill=BLANC, outline=VERT_FONCE, width=12)
+    img.paste(qr, (x0 + 40, y0 + 40))
+    texte_centre(d, "Je scanne avec un adulte", W / 2, y0 + 940, police("ariblk.ttf", 84), NAVY)
+    texte_centre(d, "ou je vais sur eleveai.fr/cahier-vacances", W / 2, y0 + 1060, police("ariblk.ttf", 76), ORANGE)
+    numero_de_page(img, numero, cy=H - 120)
+    return img
+
+
+def page_coach(classe, numero):
+    """⭐ 15/12 : la dernière page du corrigé, en ligne aussi : « Une erreur ? Le Coach
+    t'entraîne. » — le pont du cahier gratuit vers le Coach (QR avec utm)."""
+    img = Image.new("RGB", (W, H), BLANC)
+    d = ImageDraw.Draw(img)
+    texte_centre(d, "Et maintenant ?", W / 2, 230, police("ariblk.ttf", 150), NAVY)
+    margo(img, W / 2 - 300, 430, 720)
+    lignes_txt = [("Tu t'es trompé ? C'est normal :", NAVY),
+                  ("c'est comme ça qu'on apprend !", NAVY),
+                  ("", NAVY),
+                  ("Le Coach d'EleveAI t'entraîne", VERT_FONCE),
+                  ("une question à la fois, avec des dessins,", VERT_FONCE),
+                  ("et il t'explique quand tu te trompes.", VERT_FONCE)]
+    f = police("comicbd.ttf", 92)
+    y = 1260
+    for t, c in lignes_txt:
+        if t:
+            texte_centre(d, t, W / 2, y, f, c)
+        y += 125
+    qr = Image.open(RACINE / "manim" / "cahier_assets" / f"qr-coach-{classe}.png").convert("RGB").resize((820, 820))
+    x0, y0 = (W - 900) // 2, 2080
+    d.rounded_rectangle([x0, y0, x0 + 900, y0 + 900], radius=50, fill=BLANC, outline=VERT_FONCE, width=12)
+    img.paste(qr, (x0 + 40, y0 + 40))
+    texte_centre(d, "Je scanne avec un adulte", W / 2, y0 + 940, police("ariblk.ttf", 84), NAVY)
+    texte_centre(d, "ou je tape : eleveai.fr/coach", W / 2, y0 + 1060, police("ariblk.ttf", 84), ORANGE)
+    numero_de_page(img, numero, cy=H - 120)
+    return img
+
+
+def planches_corrige(faits, premier_numero):
+    """Les pages des jours, réponses en rouge, 4 par feuille."""
+    N.CORRIGE = True
+    try:
+        petites = [numero_de_page(N.page_jour(j), n).resize((1150, 1627), Image.LANCZOS) for n, j in faits]
+    finally:
+        N.CORRIGE = False
+    feuilles = []
+    for k in range(0, len(petites), 4):
+        img = Image.new("RGB", (W, H), BLANC)
+        d = ImageDraw.Draw(img)
+        texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), N.ROUGE_CORR)
+        for i, p in enumerate(petites[k:k + 4]):
+            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            img.paste(p, (x, y))
+            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + len(feuilles), cy=H - 50)
+        feuilles.append(img)
+    return feuilles
+
+
 def cahier():
     pages = [enregistrer(couverture(), "00-couverture"),
              enregistrer(numero_de_page(tableau(), 2), "01-tableau")]
+    faits = []
     for j in JOURS:
+        faits.append((len(pages) + 1, j))
         pages.append(enregistrer(numero_de_page(N.page_jour(j), len(pages) + 1), f"s{j['sem']}-j{j['jour']}"))
         if j["jour"] == 5:
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
+    pages.append(enregistrer(page_qr_corrige("cp", len(pages) + 1), "99-qr-corrige"))
+    # Le corrigé : un PDF À PART, en ligne (numéroté 1, 2, 3…), qui finit par le Coach.
+    corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
+    corr.append(enregistrer(page_coach("cp", len(corr) + 1), "zz-coach"))
+    corr[0].save(SORTIE / "corrige-cp.pdf", "PDF", resolution=200, quality=80, save_all=True,
+                 append_images=corr[1:])
     nom = SORTIE / "mon-cahier-de-vacances-cp.pdf"
     pages[0].save(nom, "PDF", resolution=200, quality=80, save_all=True, append_images=pages[1:])
     print(nom, len(pages), "pages")

@@ -62,13 +62,13 @@ const PDFS = [
     id: "cp-pdf", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
     grad: "from-sky-500 to-blue-700", niveau: "Élèves de CP · vers le CE1", titre: "Mon cahier du CP",
     texte: "Un badge par jour : calculs, doubles, l'heure, les euros, les sons, de petites histoires et la cursive.",
-    duree: "15 jours · 21 pages",
+    duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
     id: "6e-pdf", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
     grad: "from-violet-500 to-purple-700", niveau: "6e · reprendre confiance", titre: "Mon cahier de 6e",
     texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
-    duree: "21 niveaux · corrigés · 33 pages",
+    duree: "21 niveaux · corrigé en ligne · 28 pages",
   },
 ];
 
@@ -149,14 +149,18 @@ export default function CahiersVacancesIndexPage() {
               </a>
             ))}
           </div>
-          <p className="mt-2 text-right text-sm font-semibold text-slate-600">
-            <a
-              href="/cahier-vacances/6e-maths/corrige-6e.pdf"
-              target="_blank"
-              rel="noopener"
-              className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700"
-            >
-              Le corrigé du cahier de 6e seul (6 pages, pour l&apos;enseignant ou les parents)
+          {/* ⭐ 15/12 : les corrigés EN LIGNE seulement (le cahier imprimé n'a pas les réponses ;
+              sa dernière page a un QR vers son corrigé). Chaque corrigé finit par « Et
+              maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
+          <p className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-semibold text-slate-600">
+            <span>Les corrigés seuls, pour les parents :</span>
+            <a href="/cahier-vacances/cp/corrige-cp.pdf" target="_blank" rel="noopener"
+              className="underline decoration-sky-400 underline-offset-4 hover:text-sky-700">
+              corrigé du CP
+            </a>
+            <a href="/cahier-vacances/6e-maths/corrige-6e.pdf" target="_blank" rel="noopener"
+              className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700">
+              corrigé de 6e
             </a>
           </p>
         </section>

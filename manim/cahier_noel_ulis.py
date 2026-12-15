@@ -48,6 +48,25 @@ OR = (245, 176, 0)
 
 COULEUR_MATIERE = {"maths": (BLEU, (232, 241, 253)), "francais": (VIOLET, (243, 237, 255))}
 
+# ⭐ 15/12 : CORRIGE = True → chaque activité écrit ses réponses EN ROUGE (calculées
+# depuis les données). Utilisé par le corrigé du cahier du CP ; False par défaut.
+CORRIGE = False
+ROUGE_CORR = (220, 20, 60)
+
+
+def ecrit_rouge(d, cx, cy, t, w):
+    """La réponse en rouge, centrée dans une case de largeur w."""
+    taille = round(min(w * 0.62, 120))
+    f = police("ariblk.ttf", taille)
+    while d.textlength(str(t), font=f) > w * 0.9 and taille > 20:
+        taille -= 3
+        f = police("ariblk.ttf", taille)
+    d.text((cx, cy), str(t), font=f, fill=ROUGE_CORR, anchor="mm")
+
+
+def entoure_rouge(d, x0, y0, x1, y1, ep=10):
+    d.ellipse([x0, y0, x1, y1], outline=ROUGE_CORR, width=ep)
+
 
 # ── OUTILS DE DESSIN ──────────────────────────────────────────────────────────
 _cache_emoji: dict = {}
@@ -280,6 +299,8 @@ def act_compter(img, d, y0, a):
             rangee(img, [e] * (n - 10), MARGE + 130, cy + 70, 105, 118)
         emoji(img, "👉", W - MARGE - 400, cy, 90)
         case(d, W - MARGE - 290, cy - 90, 180, 180)
+        if CORRIGE:
+            ecrit_rouge(d, W - MARGE - 200, cy, n, 180)
 
 
 def _objets_calcul(img, d, e, n1, n2, cy, signe):
@@ -299,6 +320,8 @@ def act_ajouter(img, d, y0, a):
         _objets_calcul(img, d, e, n1, n2, cy, "+")
         d.text((W - MARGE - 690, cy - 55), f"{n1} + {n2} =", font=fc, fill=NAVY)
         case(d, W - MARGE - 260, cy - 85, 170, 170)
+        if CORRIGE:
+            ecrit_rouge(d, W - MARGE - 175, cy, n1 + n2, 170)
 
 
 def act_enlever(img, d, y0, a):
@@ -316,6 +339,8 @@ def act_enlever(img, d, y0, a):
             d.line([(cx - r, cy + r), (cx + r, cy - r)], fill=ROUGE, width=14)
         d.text((W - MARGE - 690, cy - 55), f"{n} − {k} =", font=fc, fill=NAVY)
         case(d, W - MARGE - 260, cy - 85, 170, 170)
+        if CORRIGE:
+            ecrit_rouge(d, W - MARGE - 175, cy, n - k, 170)
 
 
 def act_tracer(img, d, y0, a):
@@ -369,6 +394,10 @@ def act_relier(img, d, y0, a):
     for (_, e), cy in zip(droite, cys):
         d.ellipse([W - MARGE - 700, cy - 22, W - MARGE - 656, cy + 22], fill=NAVY)
         emoji(img, e, W - MARGE - 400, cy, min(170, pas * 0.85))
+    if CORRIGE:
+        for i, p in enumerate(paires):
+            j = droite.index(p)
+            d.line([(MARGE + 882, cys[i]), (W - MARGE - 678, cys[j])], fill=ROUGE_CORR, width=10)
 
 
 def act_lire(img, d, y0, a):
@@ -381,7 +410,10 @@ def act_lire(img, d, y0, a):
         x = MARGE + 560
         for m in mots:
             d.text((x, cy - 72), m, font=fs, fill=NAVY)
-            x += d.textlength(m, font=fs) + 150
+            lm = d.textlength(m, font=fs)
+            if CORRIGE and m in a.get("bons", ()):
+                entoure_rouge(d, x - 40, cy - 85, x + lm + 40, cy + 75)
+            x += lm + 150
 
 
 def act_formes_entoure(img, d, y0, a):
@@ -395,6 +427,9 @@ def act_formes_entoure(img, d, y0, a):
         for i, k in enumerate(rang):
             s = 150 if (i + r) % 3 else 125
             forme(d, k, MARGE + 80 + pas * (i + 0.5), cy, s, couleurs[(i + 2 * r) % 6], ep=13)
+            if CORRIGE and k == cible:
+                cx = MARGE + 80 + pas * (i + 0.5)
+                entoure_rouge(d, cx - s * 0.85, cy - s * 0.8, cx + s * 0.85, cy + s * 0.8)
 
 
 def act_formes_repasse(img, d, y0, a):
@@ -407,6 +442,8 @@ def act_formes_repasse(img, d, y0, a):
     for i, k in enumerate(a["formes"]):
         cx = MARGE + 50 + pas * (i + 0.5)
         forme(d, k, cx, cy, s, GRIS_REPASSE, ep=14, pointille=True, depart=True)
+        if CORRIGE:
+            forme(d, k, cx, cy, s, ROUGE_CORR, ep=12)
         texte_centre(d, NOMS_FORMES[k], cx, cy + s / 2 + 45, fs, NAVY)
 
 
@@ -421,6 +458,8 @@ def act_monnaie(img, d, y0, a):
         emoji(img, "👉", W - MARGE - 470, cy, 90)
         case(d, W - MARGE - 360, cy - 85, 170, 170)
         d.text((W - MARGE - 170, cy - 60), "€", font=police("ariblk.ttf", 100), fill=NAVY)
+        if CORRIGE:
+            ecrit_rouge(d, W - MARGE - 275, cy, sum(vals), 170)
 
 
 def act_payer(img, d, y0, a):
@@ -434,6 +473,9 @@ def act_payer(img, d, y0, a):
         d.text((tx + 115, cy), f"{prix} €", font=police("ariblk.ttf", 72), fill=NAVY, anchor="mm")
         for i in range(6):
             piece(d, 1, tx + 370 + i * 210, cy, r=90)
+        if CORRIGE:  # les « prix » premières pièces
+            d.rounded_rectangle([tx + 255, cy - 115, tx + 370 + (prix - 1) * 210 + 115, cy + 115], radius=110,
+                                outline=ROUGE_CORR, width=10)
 
 
 def act_heure(img, d, y0, a):
@@ -452,6 +494,8 @@ def act_heure(img, d, y0, a):
         d.text((cx - 290, yb + 25), "Il est", font=fc, fill=NAVY)
         case(d, cx - 10, yb, 170, 170)
         d.text((cx + 185, yb + 25), "h", font=fc, fill=NAVY)
+        if CORRIGE:
+            ecrit_rouge(d, cx + 75, yb + 85, h, 170)
 
 
 ACTIVITES = {
@@ -486,6 +530,15 @@ def page_jour(jour):
         ACTIVITES[a["type"]][0](img, d, y, a)
         y += a["h"] + ecart
     bas_de_page(img, d)
+    if CORRIGE:  # le tampon à la place des étoiles
+        yb = H - 420
+        d.rectangle([W - MARGE - 600, yb + 30, W - MARGE - 30, yb + 220], fill=JAUNE_CLAIR)
+        f = police("ariblk.ttf", 84)
+        t = "CORRIGÉ"
+        x = W - MARGE - 70 - d.textlength(t, font=f)
+        d.rounded_rectangle([x - 30, yb + 69, x + d.textlength(t, font=f) + 30, yb + 181], radius=20,
+                            fill=BLANC, outline=ROUGE_CORR, width=9)
+        d.text((x, yb + 125), t, font=f, fill=ROUGE_CORR, anchor="lm")
     return img
 
 
