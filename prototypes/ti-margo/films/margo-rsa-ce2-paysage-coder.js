@@ -93,8 +93,8 @@ FILMS['coder']=function(outils){
       jardinTh83PE(c); const G={x:60,y:200,s:90,cols:5,rows:4}; solTh83P(c,G); haiesTh83P(c,G,[]); depart(c,G,[0,0]);
       const u1=T<rg?douxE(entreE(T,tTrois2,tDroite2+.3)):1, u2=T<rg?douxE(entreE(T,tDeux2,tHaut2+.3)):1;
       if(u1>0) cheminTh83P(c,G,[0,0],[3,0],{u:u1,coul:'#e8590c'}); if(u2>0) cheminTh83P(c,G,[3,0],[3,2],{u:u2,coul:BLEU});
-      if(u1>=1&&T<rg) etiquetteME(c,'3 cases →',G.x+1.5*G.s+G.s*.5,G.y+G.rows*G.s+50,44,{coul:'#e8590c'});
-      if(u2>=1&&T<rg) etiquetteME(c,'2 ↑',G.x+3.5*G.s+86,G.y+1.5*G.s,44,{coul:BLEU});
+      if(u1>=1&&T<rg) etiquetteME(c,'3 cases →',G.x+1.5*G.s+G.s*.5,G.y+G.rows*G.s+72,44,{coul:'#e8590c'});
+      if(u2>=1&&T<rg) etiquetteME(c,'2 ↑',G.x+2.5*G.s,G.y+1.5*G.s,44,{coul:BLEU});
       const [px,py]=caseTh83(G,3*u1,2*u2); pionRSA(c,px,py,{r:24,dir:u2>0?'h':'d',coul:'#f59f00'});
       if(T<rg){ if(T>=tCode2) etiquetteME(c,T>=tDeuxB2?'3 →, 2 ↑':(T>=tTroisB2?'3 →':'le code'),800,330,70,{fond:'#fff',z:zoom(T,tCode2,.45),lueur:T>=tDeuxB2?1:0}); }
       else {
@@ -136,21 +136,21 @@ FILMS['coder']=function(outils){
     if(T>=tMonte1) etiquetteME(c,`✗ C${NBSP}: monte au lieu de descendre`,256,675,32,{z:zoom(T,tMonte1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : une allée sans haie ; aller à 4 → et 2 ↑ */
-  function question2(c,T){ const enR=T>=r2, G={x:22,y:130,s:78,cols:6,rows:4}, S=[0,0], B=[4,2];
+  function question2(c,T){ const enR=T>=r2, G={x:22,y:146,s:78,cols:6,rows:4}, S=[0,0], B=[4,2];
     jardinTh83PE(c); solTh83P(c,G); haiesTh83P(c,G,[]); depart(c,G,S); arrivee(c,G,B,enR&&T>=tDeuxI2?1:0);
     const u1=enR?douxE(entreE(T,tQuatre2,tDroite2R+.3)):0, u2=enR?douxE(entreE(T,tDeux2R,tHaut2R+.3)):0;
     if(u1>0) cheminTh83P(c,G,S,[4,0],{u:u1,coul:'#e8590c'}); if(u2>0) cheminTh83P(c,G,[4,0],B,{u:u2,coul:BLEU});
     const [px,py]=caseTh83(G,4*u1,2*u2); pionRSA(c,px,py,{r:22,dir:u2>0?'h':'d',coul:'#2f9e44'});
     if(!enR){
-      if(T>=tQuatreQ2) etiquetteME(c,T>=tDeuxQ2?'4 → et 2 ↑':'4 →',256,70,58,{fond:'#fff',z:zoom(T,T>=tDeuxQ2?tDeuxQ2:tQuatreQ2,.45)});
-      if(T>=tMinQ2) etiquetteME(c,`combien d'instructions${NBSP}?`,256,500,40,{z:zoom(T,tMinQ2,.45),coul:ROSE,lueur:1});
+      if(T>=tQuatreQ2) etiquetteME(c,T>=tDeuxQ2?'4 → et 2 ↑':'4 →',256,64,52,{fond:'#fff',z:zoom(T,T>=tDeuxQ2?tDeuxQ2:tQuatreQ2,.45)});
+      if(T>=tMinQ2) etiquetteME(c,`combien d'instructions${NBSP}?`,256,540,40,{z:zoom(T,tMinQ2,.45),coul:ROSE,lueur:1});
       return; }
-    if(T>=tDeuxI2) etiquetteME(c,'2 instructions',256,70,58,{z:zoom(T,tDeuxI2,.45),coul:VERT,lueur:1});
-    else etiquetteME(c,'4 → et 2 ↑',256,70,58,{fond:'#fff'});
+    if(T>=tDeuxI2) etiquetteME(c,'2 instructions',256,64,52,{z:zoom(T,tDeuxI2,.45),coul:VERT,lueur:1});
+    else etiquetteME(c,'4 → et 2 ↑',256,64,52,{fond:'#fff'});
     if(T<tSix2){
-      if(T>=tInstr2) etiquetteME(c,`4 →${NBSP}: une instruction`,256,500,38,{z:zoom(T,tInstr2,.45),coul:'#e8590c'});
-      if(T>=tAutre2) etiquetteME(c,`2 ↑${NBSP}: une autre`,256,575,38,{z:zoom(T,tAutre2,.45),coul:BLEU}); }
-    else etiquetteLignesTh83P(c,[`✗ 6${NBSP}: → → → → ↑ ↑`,T>=tFleche2?'une flèche par case':'',T>=tDeuxP2?'4 + 2 = 6':(T>=tPlus2?'4 +':(T>=tQuatreP2?'4':''))],256,580,36,{z:zoom(T,tSix2,.45),coul:ROUGE});
+      if(T>=tInstr2) etiquetteME(c,`4 →${NBSP}: une instruction`,256,530,38,{z:zoom(T,tInstr2,.45),coul:'#e8590c'});
+      if(T>=tAutre2) etiquetteME(c,`2 ↑${NBSP}: une autre`,256,600,38,{z:zoom(T,tAutre2,.45),coul:BLEU}); }
+    else etiquetteLignesTh83P(c,[`✗ 6${NBSP}: → → → → ↑ ↑`,T>=tFleche2?'une flèche par case':'',T>=tDeuxP2?'4 + 2 = 6':(T>=tPlus2?'4 +':(T>=tQuatreP2?'4':''))],256,604,36,{z:zoom(T,tSix2,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
