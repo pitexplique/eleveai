@@ -20,5 +20,8 @@ export const bo: KnowledgeBoCompetence[] = [
   { boId: "BOGSG1", label: "Explorer les solides et les formes planes" },
   { boId: "BOGSM1", label: "Explorer des grandeurs : la longueur, la masse" },
   { boId: "BOGSA1", label: "Se familiariser avec les motifs organisés" },
-  { boId: "BOGSE1", label: "Se repérer dans l'espace et le temps" },
+  { boId: "BOGSE1", label: "Se repérer dans l'espace" },
+  // 15/12, Frédéric : « as-tu mis une section durée et date ? » → le temps a sa
+  // compétence : chronologie, date du jour, mois et saisons, durées (sablier).
+  { boId: "BOGSE2", label: "Se repérer dans le temps : dates et durées" },
 ];

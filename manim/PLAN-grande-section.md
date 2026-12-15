@@ -10,6 +10,26 @@
 - Adresse d'essai (pas dans les menus) : `/coach/serie?classe=gs&matiere=maths`.
 - Reste à faire : essai dans le coach, puis avec un enfant de GS ; ensuite la voix enregistrée, les gestes toucher/glisser/barrer, et les 9 autres notions.
 
+## ⭐ Découpage final : 12 notions de 3 à 7 micros (15/12, « lance tout le coach de GS »)
+Frédéric : « de 3 à 7 micros maximum », puis « as-tu mis une section durée et date ? ». Les identifiants des micros du §3 restent ; trois micros ajoutées pour le temps (BO « à partir de 5 ans » : énoncer la date, nommer les mois, connaitre les saisons, comparer des durées). Les 3 micros 🖐️ restent hors du coach.
+
+| Notion (id) | Micros |
+|---|---|
+| Voir et compter jusqu'à 10 (`quantite`) | voir, denombrer, enumerer, constituer, doigts, associer, chiffres (7) |
+| Comparer des quantités (`comparer`) | meme_nombre, plus_moins, autant, comparer, ranger (5) |
+| La comptine des nombres (`comptine`) | apres, rebours, deux, un_de_plus (4) |
+| Composer les nombres (`composition`) | composer, decomposer, cinq, doubles, surcompter (5) |
+| Le rang et la bande numérique (`rang`) | premier_dernier, compter, sens, bande, avancer (5) |
+| Ajouter et enlever (`probleme`) | reunion, ajout, retrait, manque, ecart (5) |
+| Partager et grouper (`partage`) | groupement, partage, depart (3) |
+| Les formes (`formes`) | pareille, trier, classer, nommer, assembler (5) |
+| Longueurs et masses (`grandeurs`) | longueur comparer, ranger, temoin ; masse balance, ranger, pareil (6) |
+| Les motifs (`motifs`) | continuer, cache, intrus, evolutif, meme_regle, sonore (6) |
+| Se repérer dans l'espace (`reperes`) | position, gauche_droite, fleches (3) |
+| Le temps : dates et durées (`temps`) | ordre, jours, **date**, **mois** (et saisons), **duree** (5) |
+
+**59 micros dans le coach.** Une notion sans banque reste cachée (`lib/tutor-v4/knowledge/maths/gs/actives.ts`). Chaque notion sera vérifiée par une maîtresse de GS (Frédéric, 15/12).
+
 ## 0. D'où vient ce plan
 
 - **La référence, c'est le BO français, pas IXL** (Frédéric, 15/12 : « on doit pas faire un copier-coller, on va devoir s'appuyer sur le bulletin officiel français »).

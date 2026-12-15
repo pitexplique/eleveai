@@ -27,7 +27,7 @@
 
 import type { MicroSkillSource } from "@/lib/tutor-v4/knowledge/buildKnowledge";
 
-// ⭐ 15/12 : les 56 micros du coach (plan §3, 11 notions de 3 à 7). Seules
+// ⭐ 15/12 : les 59 micros du coach (plan §3, 12 notions de 3 à 7). Seules
 // celles qui ont une banque sont montrées (`actives.ts`).
 export const microSkills: MicroSkillSource[] = [
   // ─── Voir et compter jusqu'à 10 (quantite) ───
@@ -91,10 +91,16 @@ export const microSkills: MicroSkillSource[] = [
   { id: "gs_motif_evolutif", label: "Un de plus à chaque fois", notionId: "motifs", prerequis: ["gs_motif_continuer"] },
   { id: "gs_motif_meme_regle", label: "La même règle", notionId: "motifs", prerequis: ["gs_motif_continuer"] },
   { id: "gs_motif_sonore", label: "Le motif qu'on entend", notionId: "motifs", prerequis: ["gs_motif_continuer"] },
-  // ─── Se repérer (reperes) ───
+  // ─── Se repérer dans l'espace (reperes) ───
   { id: "gs_espace_position", label: "Où est le chat ?", notionId: "reperes", prerequis: [] },
   { id: "gs_espace_gauche_droite", label: "Gauche, droite", notionId: "reperes", prerequis: [] },
   { id: "gs_espace_fleches", label: "Le chemin en flèches", notionId: "reperes", prerequis: ["gs_espace_gauche_droite"] },
-  { id: "gs_temps_ordre", label: "D'abord, ensuite, enfin", notionId: "reperes", prerequis: [] },
-  { id: "gs_temps_jours", label: "Hier, aujourd'hui, demain", notionId: "reperes", prerequis: [] },
+  // ─── Le temps : dates et durées (temps) ─── 15/12, « durée et date » ; BO :
+  // « situer un évènement dans la semaine », « énoncer la date », « nommer la
+  // plupart des mois », « connaitre les saisons », « comparer des durées ».
+  { id: "gs_temps_ordre", label: "D'abord, ensuite, enfin", notionId: "temps", prerequis: [] },
+  { id: "gs_temps_jours", label: "Hier, aujourd'hui, demain", notionId: "temps", prerequis: [] },
+  { id: "gs_temps_date", label: "La date du jour", notionId: "temps", prerequis: ["gs_temps_jours"] },
+  { id: "gs_temps_mois", label: "Les mois et les saisons", notionId: "temps", prerequis: ["gs_temps_date"] },
+  { id: "gs_temps_duree", label: "Plus long, plus court", notionId: "temps", prerequis: [] },
 ];

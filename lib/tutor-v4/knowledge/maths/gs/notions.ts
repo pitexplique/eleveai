@@ -6,7 +6,7 @@
 
 // ⭐ 15/12/2026 — LE PILOTE, puis « lance tout le coach de GS ». Frédéric :
 // « faut proposer d'autres notions et si possible de 3 à 7 micros maximum ».
-// → 11 notions de 3 à 7 micros (56 micros du coach ; les 3 « vrais objets »
+// → 12 notions de 3 à 7 micros (59 micros du coach ; les 3 « vrais objets »
 // — solides, règle, inventer un motif — restent pour les fiches et vidéos).
 // La notion pilote « Les quantités jusqu'à 10 » (13 micros) est coupée en deux :
 // « quantite » garde son identifiant, « comparer » prend les cinq comparaisons.
@@ -28,5 +28,7 @@ export const notions: NotionSource[] = [
   { id: "formes", label: "Les formes", boId: "BOGSG1", prerequis: [], levels: [1, 2, 3] },
   { id: "grandeurs", label: "Longueurs et masses", boId: "BOGSM1", prerequis: [], levels: [1, 2, 3] },
   { id: "motifs", label: "Les motifs", boId: "BOGSA1", prerequis: [], levels: [1, 2, 3] },
-  { id: "reperes", label: "Se repérer", boId: "BOGSE1", prerequis: [], levels: [1, 2, 3] },
+  { id: "reperes", label: "Se repérer dans l'espace", boId: "BOGSE1", prerequis: [], levels: [1, 2, 3] },
+  // 15/12 : « une section durée et date » (Frédéric) → 12e notion.
+  { id: "temps", label: "Le temps : dates et durées", boId: "BOGSE2", prerequis: [], levels: [1, 2, 3] },
 ];
