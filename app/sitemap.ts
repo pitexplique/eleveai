@@ -325,7 +325,7 @@ const ROUTES: RouteConfig[] = [
   // diplômes ; fait pour un élève de 6e avec AESH qui apprend à écrire.
   { path: "/fiches-ecriture/mon-cahier", priority: 0.9, changeFrequency: "monthly", lastMod: new Date("2026-11-03") },
   // « Une notion par jour avec Ti Margo » (29/11/2026, Frédéric : « rajouter
-  // notion du jour du CP à la terminale dans le sitemap »). Une page par classe.
+  // notion du jour de la GS à la terminale dans le sitemap »). Une page par classe.
   { path: "/notion-du-jour", priority: 0.85, changeFrequency: "daily", lastMod: new Date("2026-11-29") },
   ...CLASSES_DU_JOUR.map((c) => ({
     path: `/notion-du-jour?classe=${c.id}`,
@@ -579,7 +579,7 @@ const ROUTES: RouteConfig[] = [
 // sélectionnée comme canonique » — du bruit qu'on avait écrit nous-mêmes.
 //
 // ⭐ CE QUI COUVRE VRAIMENT LE BESOIN : les pages `/programme/<classe>`, une par
-// classe du CP à la Terminale, avec les compétences EN TEXTE. Un moteur peut les
+// classe de la GS à la Terminale, avec les compétences EN TEXTE. Un moteur peut les
 // lire ; elles renvoient au coach. Le travail par classe se fait là, pas ici.
 //
 // ⚠️ Les adresses continuent de MARCHER — un lien partagé, un favori, le

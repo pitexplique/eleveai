@@ -12,11 +12,13 @@
 // (« enlève STMG et adulte », puis aussitôt « garde STMG et adulte » : les 15 restent.)
 // 06/12, Frédéric : « enlève le chip adulte sur la page accueil » → 14 classes, CP → STMG.
 // Le coach garde sa classe « adulte » (/coach-ia/maths?classe=adulte), seul le chip part.
+// 15/12, Frédéric : « ajoute GS dans le composant de la page d'accueil » → 15 chips, GS → STMG.
 // ⛔ 25/11 : envoyer au coach maths avec la classe choisie, jamais au tuteur directement.
 
 import Link from "next/link";
 
 export const CLASSES_COACH: { slug: string; label: string }[] = [
+  { slug: "gs", label: "GS" }, // 15/12 : grande section, pilote « quantités »
   { slug: "cp", label: "CP" },
   { slug: "ce1", label: "CE1" },
   { slug: "ce2", label: "CE2" },

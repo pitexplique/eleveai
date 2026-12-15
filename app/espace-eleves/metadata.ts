@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 // texte est la vitrine « élève » vue des moteurs. Aucune promesse datée.
 // 07/12/2026 : maths seules (plus « cinq coachs »), plus de « gratuit ».
 export const metadata: Metadata = {
-  title: "Ton espace élève : coach de maths et tableau de bord, du CP à la Terminale",
+  title: "Ton espace élève : coach de maths et tableau de bord, de la GS à la Terminale",
   description:
-    "Ton espace EleveAI : le coach de maths de ta classe, les exercices interactifs, les vidéos et ton tableau de bord pour te voir progresser. Du CP à la Terminale.",
+    "Ton espace EleveAI : le coach de maths de ta classe, les exercices interactifs, les vidéos et ton tableau de bord pour te voir progresser. De la GS à la Terminale.",
   alternates: {
     canonical: "https://www.eleveai.fr/espace-eleves",
   },
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     siteName: "EleveAI",
     title: "Espace élèves | EleveAI",
     description:
-      "Le coach de maths de ta classe, les exercices, les vidéos et ton tableau de bord, du CP à la Terminale.",
+      "Le coach de maths de ta classe, les exercices, les vidéos et ton tableau de bord, de la GS à la Terminale.",
   },
   twitter: {
     card: "summary",
     title: "Espace élèves | EleveAI",
     description:
-      "Entraîne-toi avec le coach de maths et regarde-toi progresser, du CP à la Terminale.",
+      "Entraîne-toi avec le coach de maths et regarde-toi progresser, de la GS à la Terminale.",
   },
 };

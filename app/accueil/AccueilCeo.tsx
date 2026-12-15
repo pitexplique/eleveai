@@ -111,7 +111,7 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
               <p className="mt-3 text-base font-bold text-slate-700 sm:text-xl">
                 {/* 29/11 : tutoiement (« lui », on ne savait pas qui c'était). */}
                 Le coach trouve ce qui te manque et t&apos;entraîne là-dessus, avec les{" "}
-                <span className="text-orange-600">dessins animés de Ti Margo</span>. Du CP à la Terminale.
+                <span className="text-orange-600">dessins animés de Ti Margo</span>. De la GS à la Terminale.
               </p>
             </div>
           </div>

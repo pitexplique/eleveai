@@ -252,6 +252,8 @@ const englishNiveaux = [
 ];
 
 const mathsClasses = [
+  // 15/12/2026 : la grande section a son coach (pilote « Les quantités jusqu'à 10 »).
+  { label: "GS", slug: "gs" },
   { label: "CP", slug: "cp" },
   { label: "CE1", slug: "ce1" },
   { label: "CE2", slug: "ce2" },

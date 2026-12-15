@@ -108,7 +108,13 @@ const ESPAGNOL_CLASSES: Classe[] = ["a1", "a2", "b1", "b2"];
    `?classe=a1` vers la première classe de la liste plutôt que de casser. */
 const IA_CLASSES: Classe[] = ["pix-college", "pix-lycee"];
 
+/* ⭐ 15/12/2026 — LA GRANDE SECTION, en maths seulement (pilote « Les quantités
+   jusqu'à 10 », manim/PLAN-grande-section.md). Frédéric : « dans coach il manque
+   je crois GS ». Placée sous le CP, comme le veut l'ordre de `CLASSES`. */
+const MATHS_CLASSES: Classe[] = CLASSES.flatMap((c) => (c === "cp" ? ["cp", "gs"] : [c]));
+
 function getClassesForMatiere(matiere: Matiere): Classe[] {
+  if (matiere === "maths") return MATHS_CLASSES;
   if (matiere === "francais") return FRANCAIS_READY_CLASSES;
   if (matiere === "economie") return ECONOMIE_CLASSES;
   if (matiere === "espagnol") return ESPAGNOL_CLASSES;
@@ -134,6 +140,7 @@ const GROUPES: { titre: string; classes: Classe[] }[] = [
   { titre: "Voie techno.", classes: ["stmg"] },
   { titre: "Collège", classes: ["3e", "4e", "5e", "6e"] },
   { titre: "Primaire", classes: ["cm2", "cm1", "ce2", "ce1", "cp"] },
+  { titre: "Maternelle", classes: ["gs"] },
   { titre: "Adultes", classes: ["adulte"] },
 ];
 
@@ -254,6 +261,7 @@ function getMatiereTitle(matiere: string, classe: Classe) {
 
 function getClasseNavLabel(classe: Classe) {
   const labels: Partial<Record<Classe, string>> = {
+    gs: "GS",
     cp: "CP",
     ce1: "CE1",
     ce2: "CE2",
@@ -319,7 +327,7 @@ function getClasseBadgeColor(item: Classe, active: boolean) {
   if (!active) {
     return "border-slate-200 bg-white text-orange-500 hover:bg-orange-50";
   }
-  if (["cp", "ce1", "ce2", "cm1", "cm2", "6e"].includes(item))
+  if (["gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e"].includes(item))
     return "border-lime-500 bg-lime-500 text-white";
   if (["5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "terminale-spe"].includes(item))
     return "border-sky-500 bg-sky-500 text-white";
@@ -797,7 +805,7 @@ export default function CoachIA() {
                     (components/coach/VisiteGuidee.tsx). */}
                 <BoutonVisiteGuidee />
                 <span className="rounded-full border border-orange-300 bg-white px-4 py-2 text-sm font-semibold text-orange-600">
-                  {totalNotions} notions
+                  {totalNotions} notion{totalNotions > 1 ? "s" : ""}
                 </span>
                 <span className="rounded-full border border-green-300 bg-white px-4 py-2 text-sm font-semibold text-green-700">
                   {totalMicros} séries d&apos;exercices

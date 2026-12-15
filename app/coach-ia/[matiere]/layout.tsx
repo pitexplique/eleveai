@@ -26,7 +26,7 @@ type Fiche = { titre: string; description: string };
 // ce qui est vrai : « 10 questions offertes par jour ».
 const FICHES: Record<string, Fiche> = {
   maths: {
-    titre: "Coach de maths — du CP à la Terminale",
+    titre: "Coach de maths — de la GS à la Terminale",
     description:
       "Un coach qui explique sans faire à ta place : choisis ta classe et ta notion, il pose les questions et corrige. 10 questions offertes par jour.",
   },
@@ -64,7 +64,7 @@ const FICHES: Record<string, Fiche> = {
 const DEFAUT: Fiche = {
   titre: "Les coachs EleveAI — maths, français, anglais, espagnol",
   description:
-    "Un coach par matière qui explique sans faire à ta place, du CP à la Terminale. Gratuit, relu par un enseignant.",
+    "Un coach par matière qui explique sans faire à ta place, de la GS à la Terminale. Gratuit, relu par un enseignant.",
 };
 
 export async function generateMetadata({

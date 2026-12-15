@@ -239,7 +239,7 @@ export default function AccueilNouveau(props: {
           Vidéos, coach, automatismes, fiches d&apos;exercices, évaluation, fiches de cours : toutes les maths de ton programme
         </h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-slate-600">
-          Du CP à la Terminale, dans ton pays. Commence où tu veux : une vidéo pour comprendre, le coach qui t&apos;évalue et trouve ce qui te manque, les automatismes pour aller vite, les exercices corrigés à imprimer. Tout est vérifié par un professeur.
+          De la GS à la Terminale, dans ton pays. Commence où tu veux : une vidéo pour comprendre, le coach qui t&apos;évalue et trouve ce qui te manque, les automatismes pour aller vite, les exercices corrigés à imprimer. Tout est vérifié par un professeur.
         </p>
       </section>
 

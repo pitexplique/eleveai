@@ -79,7 +79,7 @@ export function BandeChiffres() {
             visiteurs (relevé Vercel tapé à la main) cèdent la place aux NOTIONS du coach,
             comptées dans lib/videos/bilans-notions.json (même source que les cartes mentales). */}
         {/* Puis « notions et sous notions » → les deux nombres, tirés du programme du coach. */}
-        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions, du CP à la Tle")}
+        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions, de la GS à la Tle")}
         {chiffre(prog.sousNotions.toLocaleString("fr-FR"), "sous-notions")}
       </dl>
       <p className="mt-3 border-t border-slate-100 pt-2 text-center text-sm font-bold text-slate-700">
@@ -147,7 +147,7 @@ export function EncartsFamilleProf() {
         <div className="mt-auto pt-4">
           {PRIX_SUR_ACCUEIL && (
             <p className="mb-3 text-lg font-black text-slate-900">
-              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">du CP à la Terminale</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la GS à la Terminale</span>
             </p>
           )}
           <Link
@@ -249,7 +249,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
             <Users className="mr-1.5 inline h-5 w-5 align-[-4px] text-sky-700" aria-hidden="true" />
             le coach
           </span>{" "}
-          qui suit <span className="whitespace-nowrap">chaque élève</span>, du CP à la Terminale
+          qui suit <span className="whitespace-nowrap">chaque élève</span>, de la GS à la Terminale
         </p>
         {LIENS_OFFRE && (
           <p className="mt-1.5 flex flex-wrap justify-center gap-x-4 text-sm font-bold">
@@ -279,7 +279,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
           « propose autre encart pour les familles », puis « il faut mentionner
           aux familles qu'ils ont accès aux stats » → les stats dites en mots de
           parent : « vous savez où il en est ». Puis « pas il mais vos enfants » : tout au pluriel. Version B choisie en maquette.
-          Avant : « Le coach qui suit chaque élève, du CP à la Terminale » + le
+          Avant : « Le coach qui suit chaque élève, de la GS à la Terminale » + le
           paragraphe des aides (git show c4ddc752:components/accueil/CompteurFamille.tsx).
           ⛔ Chaque ligne décrit ce qui EXISTE (SUIVI_DES_MAINTENANT, lib/tarifs.ts).
           ⛔ Jamais « illimité » pour l'aide de l'IA. */}
@@ -324,10 +324,10 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
               ))}
             </ul>
             <p className="mt-2 text-base font-black text-slate-900">
-              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">du CP à la Terminale</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la GS à la Terminale</span>
             </p>
             <p className="text-xs font-bold text-slate-600">
-              Du CP à la Terminale, un seul compte. Ouverture {OUVERTURE_SUIVI}.
+              De la GS à la Terminale, un seul compte. Ouverture {OUVERTURE_SUIVI}.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Link
