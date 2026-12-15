@@ -186,7 +186,7 @@ FILMS['deplacement']=function(outils){
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[`3${NBSP}→ puis 2${NBSP}↑`,tqb('A',2),tqb('haut')],[`4${NBSP}→ puis 4${NBSP}↑`,tqb('B'),tqb('haut',2)],[`2${NBSP}→ puis 3${NBSP}↑`,tqb('C'),tqb('haut',3)]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE(`3${NBSP}→ puis 2${NBSP}↑`,[tTrois2R,mr2('haut')])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE(`3${NBSP}→ puis 2${NBSP}↑`,[tTrois2R,mr2('deux'),mr2('haut')])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
