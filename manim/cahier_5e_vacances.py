@@ -8,52 +8,55 @@
 # `lib/tutor-v4/knowledge/maths/5e/` (notions.ts, bo.ts, microSkills.ts), pour
 # un élève de 12-13 ans moyen à fragile.
 #
-# ⭐ ÂGE (12-13 ans) : ils aiment les jeux de construction et de survie, le
-# sport (foot, basket, skate), la cuisine et la pâtisserie, YouTube, les mangas,
-# réussir vite et « débloquer ». Habillage JEU VIDÉO du 6e : 3 mondes de 5
+# ⭐ ÂGE (12-13 ans) : ils aiment les jeux vidéo, le sport, la musique,
+# réussir vite et « débloquer ». Habillage JEU VIDÉO du 6e : 4 mondes de 4
 # niveaux, un succès à débloquer par niveau, un BOSS à la fin de chaque monde
 # (symétrie centrale en pixel art + défi). Ton complice, jamais enfantin.
-#   Monde 1 « Le monde des blocs » (mine, construction : relatifs = altitude
-#   sous la surface, volumes = coffres et tours), Monde 2 « Le stade » (stats,
-#   pourcentages, angles du skatepark, calcul littéral du coach), Monde 3 « La
-#   cuisine des chefs » (recettes = proportionnalité, fractions, la chaîne
-#   YouTube du chef = pourcentages et probabilités, la planche manga).
+# ⭐ 15/12, les thèmes de Frédéric, UN MONDE PAR THÈME :
+#   Monde 1 « Le jeu vidéo » (la mine = relatifs, PV : dégâts et soins, solde de
+#   pièces à la boutique, coffre à butin = probabilité), Monde 2 « Le surf à La
+#   Réunion » (location de planche à Saint-Leu = calcul littéral, la vague =
+#   angles, marées, houle, volume de la planche), Monde 3 « Le basket » (points
+#   par match, % de réussite aux tirs, paniers à 1, 2, 3, zones du terrain =
+#   aires, taille des joueurs et du panier), Monde 4 « La musique » (tempo =
+#   proportionnalité, durée des morceaux et de la playlist, streaming, top).
 # ⛔ Élèves fragiles : une idée par activité, des nombres simples, un rappel en
 # bas des cartes. ⛔ Chaque réponse du corrigé est CALCULÉE depuis les données
-# (ou vérifiée par une assertion). ⛔ La Réunion ≈ 4 % : aucun contexte imposé.
+# (ou vérifiée par une assertion). ⛔ La Réunion ≈ 4 % SAUF le monde du surf,
+# voulu par Frédéric (son idée passe avant la règle, pour ce thème seulement).
 #
 # ── LES NOTIONS DE 5e (knowledge/maths/5e : notions.ts → micro-compétences) ──────
 # NOMBRES ET CALCULS
 #   relatif_nombre       lire, placer sur une droite, comparer, opposé ......... N1
-#   relatif_operation    additionner, soustraire, calculs enchaînés, problème . N2 N4 N5 N15
+#   relatif_operation    additionner, soustraire, calculs enchaînés, problème . N2 N3 N16
 #   puissance_simple     carré, cube, carrés de 0 à 12, 10³ ; x² dans une
-#                        expression littérale ...................................... N2 N8 N15
-#   divisibilite         critères par 2, 3, 5, 9, 10 ; diviseurs ................ N3
-#   fraction_nombre      fractions égales, simplifier, comparer ................. N3
-#   fraction_calcul      additionner, soustraire, multiplier, fraction de ....... N11 N14 N15
-#   decimal_quotient     diviser par un décimal ................................. N9
+#                        expression littérale ...................................... N2 N5 N16
+#   divisibilite         critères par 2, 3, 5, 9, 10 ; diviseurs ................ N11
+#   fraction_nombre      fractions égales, simplifier, comparer ................. N11
+#   fraction_calcul      additionner, soustraire, multiplier, fraction de ....... N13 N15 N16
+#   decimal_quotient     diviser par un décimal ................................. N7
 #   nombre_approche      encadrer un quotient entre deux entiers (seul visible
-#                        en France : troncature/arrondi masqués) ............... N9
+#                        en France : troncature/arrondi masqués) ............... N7
 # PROPORTIONNALITÉ
-#   prop_proportionnalite  tableau, quatrième proportionnelle (recettes) ...... N11 N12
-#   prop_ratio_pourcentage ratio simple, pourcentage, fréquence en % ......... N6 N13
+#   prop_proportionnalite  tableau (le tempo) ................................. N13
+#   prop_ratio_pourcentage ratio simple, pourcentage, fréquence en % ......... N9 N10 N14
 # ALGÈBRE
-#   litteral_calcul      substituer, réduire, développer k(a + b) .............. N8
+#   litteral_calcul      substituer, réduire, développer k(a + b) .............. N5
 # GÉOMÉTRIE
-#   angle_mesure         complémentaires, supplémentaires, opposés par le sommet N7
-#   triangle_figure      somme des angles, inégalité triangulaire ............. N7 N10
-#   sym_centrale         image d'une figure par symétrie centrale (les boss) .. N5 N10 N15
-#   parallelogramme      côtés, angles ; parallélogrammes particuliers ........ N12 N14
+#   angle_mesure         complémentaires, supplémentaires, opposés par le sommet N6
+#   triangle_figure      somme des angles, inégalité triangulaire ............. N6 N8
+#   sym_centrale         image d'une figure par symétrie centrale (les boss) .. N4 N8 N12 N16
+#   parallelogramme      côtés, angles ; parallélogrammes particuliers ........ N10 N15
 # GRANDEURS ET MESURES
-#   aire_surface         triangle, parallélogramme, trapèze ................... N12
-#   grandeur_conversion  durées (h, min), longueurs, masses, contenances ...... N9
-#   volume_solide        pavé droit, prisme, unités (cm³, dm³, L) ............. N2 N14
+#   aire_surface         triangle, parallélogramme, trapèze ................... N10
+#   grandeur_conversion  durées (h, min, s), longueurs, masses, contenances ... N7 N12 N13
+#   volume_solide        pavé droit, prisme, unités (cm³, dm³, L) ............. N2 N7 N15
 # DONNÉES
-#   stat_statistique     diagramme, total, moyenne, mode ; fréquences ......... N6 N13
-#   proba_experience     issues, probabilité d'un événement (fraction) ........ N13
+#   stat_statistique     diagramme, total, moyenne, mode ; fréquences ......... N9 N12 N14
+#   proba_experience     issues, probabilité d'un événement (fraction) ........ N4 N14
 # ALGORITHMIQUE
-#   algo_programmation   lire un programme Scratch avec une variable ......... N4
-#   algo_construire      modifier le paramètre d'une boucle ................... N11
+#   algo_programmation   lire un programme Scratch avec une variable ......... N3
+#   algo_construire      modifier le paramètre d'une boucle ................... N13
 # LAISSÉES DE CÔTÉ (pourquoi) : polygones_reguliers (hors programme français,
 #   masquée) ; troncature/arrondi (masqués en France) ; constructions au compas
 #   et au rapporteur, patrons (il faut les instruments, rien à corriger) ;
@@ -542,6 +545,7 @@ def act_aires(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "grandeurs", a["num"], a["consigne"], a.get("picto", "📐"))
     n = len(a["figures"])
     pw = (W - 2 * MARGE) / n
+    u = a.get("unite", "cm")
     zone = bas - haut - 360  # le nom en haut (60), la cote du bas (70), « A = ☐☐ » et le rappel (230)
     fc = police("ariblk.ttf", 52)
     for i, fig in enumerate(a["figures"]):
@@ -575,13 +579,13 @@ def act_aires(img, d, y0, a):
         q = 30
         d.line([(hp[0] + q, hp[1]), (hp[0] + q, hp[1] - q), (hp[0], hp[1] - q)], fill=ROUGE, width=5)
         hval = fig[2] if genre != "trapeze" else fig[3]
-        d.text((hp[0] + 18, hp[1] - 0.32 * (hp[1] - sommet[1])), f"{fmt(hval)} cm", font=fc, fill=ROUGE, anchor="lm")
-        d.text((ox + base * k / 2, oy + 16), f"{fmt(base)} cm", font=fc, fill=ORANGE, anchor="mt")
+        d.text((hp[0] + 18, hp[1] - 0.32 * (hp[1] - sommet[1])), f"{fmt(hval)} {u}", font=fc, fill=ROUGE, anchor="lm")
+        d.text((ox + base * k / 2, oy + 16), f"{fmt(base)} {u}", font=fc, fill=ORANGE, anchor="mt")
         if top is not None:
-            d.text(((P[2][0] + P[3][0]) / 2, P[2][1] - 14), f"{fmt(top)} cm", font=fc, fill=ORANGE, anchor="mb")
+            d.text(((P[2][0] + P[3][0]) / 2, P[2][1] - 14), f"{fmt(top)} {u}", font=fc, fill=ORANGE, anchor="mb")
         texte_centre(d, {"triangle": "triangle", "parallelogramme": "parallélogramme", "trapeze": "trapèze"}[genre],
                      cx, haut + 5, police("arialbd.ttf", 46), GRIS)
-        s = "A = ☐☐ cm²"
+        s = f"A = ☐☐ {u}²"
         t = expr_ajustee(d, s, "ariblk.ttf", 72, pw - 60)
         w = expr(d, 0, 0, s, "ariblk.ttf", t, dessiner=False)
         expr(d, cx - w / 2, bas - 160, s, "ariblk.ttf", t, rep=[fmt(aire)])
@@ -767,7 +771,7 @@ def act_code(img, d, y0, a):
 
 N.ACTIVITES.update({
     "trous5": (act_trous, lambda a: 200 + sum(_hauteurs(a)) + (80 if a.get("rappel") else 0)),
-    "probleme5": (act_probleme, lambda a: 440 + 98 * math.ceil(len(a["texte"]) / 46)),
+    "probleme5": (act_probleme, lambda a: 480 + 98 * math.ceil(len(a["texte"]) / 46)),
     "droite5": (act_droite, lambda a: 600 + (80 if a.get("rappel") else 0)),
     "pave5": (act_pave, lambda a: 860 + (80 if a.get("rappel") else 0)),
     "diagramme5": (act_diagramme, lambda a: 860),
@@ -850,9 +854,9 @@ UNITES = {"km": 1000, "m": 1, "cm": 0.01, "mm": 0.001, "kg": 1000, "g": 1,
           "L": 1, "dL": 0.1, "cL": 0.01, "mL": 0.001, "dm³": 1, "cm³": 0.001}
 
 
-def conv(qte, unite):
+def conv(qte, unite, nom=""):
     v, u = qte.rsplit(" ", 1)
-    return f"{qte} = ☐☐ {unite}", [fmt(nb(v) * UNITES[u] / UNITES[unite])]
+    return f"{nom + ' : ' if nom else ''}{qte} = ☐☐ {unite}", [fmt(nb(v) * UNITES[u] / UNITES[unite])]
 
 
 def min_en_h(m):
@@ -955,9 +959,35 @@ def programme_boucle(consigne, texte, var, depart, pas, but):
             "question": ("? = ☐☐ fois", [fmt(n)])}
 
 
-# ── LES 15 NIVEAUX : 3 mondes de 5 niveaux, un boss au 5e ─────────────────────
-MONDES = {1: ("Le monde des blocs", "⛏️"), 2: ("Le stade", "🏟️"), 3: ("La cuisine des chefs", "🧁")}
-S6.MONDES = MONDES  # l'en-tête du 6e (« Monde 1 · Niveau 3 ») lit ses mondes ici
+# ── LES 16 NIVEAUX : 4 mondes de 4 niveaux, un boss au 4e ─────────────────────
+# ⭐ 15/12, idées de Frédéric : « surf à La Réunion », « basket », « musique et jeux
+# vidéo aussi », un monde par thème. ⛔ La règle des 4 % de La Réunion cède ici,
+# pour le monde du surf SEULEMENT (Saint-Leu, la houle, les marées) ; les trois
+# autres mondes gardent des contextes variés.
+MONDES = {1: ("Le jeu vidéo", "🎮"), 2: ("Le surf à La Réunion", "🏄"), 3: ("Le basket", "🏀"),
+          4: ("La musique", "🎧")}
+NIV_PAR_MONDE = 4
+S6.MONDES = MONDES
+
+
+def en_tete(img, d, jour):
+    """L'en-tête du 6e (S6.en_tete), avec 4 niveaux par monde au lieu de 5."""
+    t = f"Monde {jour['sem']}  ·  Niveau {numero(jour)}"
+    f = police("ariblk.ttf", 70)
+    larg = d.textlength(t, font=f) + 110
+    d.rounded_rectangle([MARGE, 130, MARGE + larg, 270], radius=70, fill=ORANGE)
+    d.text((MARGE + 55, 150), t, font=f, fill=BLANC)
+    emoji(img, MONDES[jour["sem"]][1], MARGE + larg + 90, 200, 120)
+    wm = margo(img, W - MARGE - 330, 90, 470)
+    N.bulle(d, MARGE, 330, W - MARGE - wm + 40, 510, f"Succès à débloquer : {jour['succes']} !", taille=76)
+    return 600
+
+
+S6.en_tete = en_tete  # S6.page_niveau appelle son en_tete : on lui passe le nôtre
+
+
+def numero(jour):
+    return (jour["sem"] - 1) * NIV_PAR_MONDE + jour["jour"]
 
 
 def NIV(monde, niveau, succes, *acts):
@@ -970,12 +1000,18 @@ def symetrie(*sprite, **kw):
             **({"astuce": kw["astuce"]} if "astuce" in kw else {})}
 
 
-BUTS = [("M1", 2), ("M2", 1), ("M3", 3), ("M4", 1), ("M5", 0), ("M6", 5)]
+def maree(h1, m1, h2, m2):
+    t = (h2 * 60 + m2) - (h1 * 60 + m1)
+    return (f"Marée basse {h1} h {m1:02d}, marée haute {h2} h {m2:02d} : ☐ h ☐ min", [str(t // 60), str(t % 60)])
+
+
+BUTIN = [("rouge", 2), ("verte", 3), ("jaune", 1)]
+POINTS = [("M1", 12), ("M2", 8), ("M3", 15), ("M4", 8), ("M5", 10), ("M6", 13)]
 ROUE = ["bleu", "jaune", "bleu", "rouge", "vert", "bleu", "jaune", "rouge"]
-SONDAGE = [("jeux", 8), ("sport", 6), ("cuisine", 4), ("manga", 2)]
+TOP = [("rap", 8), ("pop", 6), ("électro", 4), ("rock", 2)]
 
 JOURS = [
-    # ══ Monde 1 : le monde des blocs ══
+    # ══ Monde 1 : le jeu vidéo (la mine, les PV, les pièces, le butin) ══
     # relatif_nombre : lire et placer sur une droite (relatif_placer) · comparer (relatif_comparer)
     # · opposé (relatif_oppose)
     NIV(1, 1, "le mineur",
@@ -989,147 +1025,162 @@ JOURS = [
               consigne="L'opposé : le même nombre de l'autre côté de 0.", picto="🔁",
               rappel="8 et −8 sont opposés : même distance à 0.")),
     # puissance_simple : carré, cube, 10³ · volume_solide : volume du pavé droit
-    # · relatif_operation : additionner des relatifs
+    # · relatif_operation : additionner des relatifs (les PV : dégâts et soins)
     NIV(1, 2, "le bâtisseur",
         calc("5²", "3³", "10³", "7²", "2³", "12²", consigne="Carrés et cubes.", picto="🧱",
              rappel="5² = 5 × 5 (et pas 5 × 2 !) ; 2³ = 2 × 2 × 2."),
         paves("Le coffre et la tour : je calcule le volume.", (4, 3, 2, "🧰"), (3, 3, 5, "🏰"),
               rappel="Volume du pavé = longueur × largeur × hauteur."),
         calc("(−3) + (+5)", "(−4) + (−6)", "(+7) + (−9)", "(−8) + (+8)",
-             consigne="J'additionne des relatifs.", picto="🛗",
-             rappel="(−3) + (+5) : je descends de 3, je remonte de 5 : j'arrive à 2.")),
-    # divisibilite : critères de divisibilité par 3 et 9 · fraction_nombre : simplifier
-    # (fraction_simplifier) · fraction_nombre : comparer (fraction_comparer)
-    NIV(1, 3, "l'artisan",
-        entoure_nb("J'entoure les nombres divisibles par 3.", lambda v: v % 3 == 0,
-                   ("12", "25", "27", "40", "51", "100"), ("111", "205", "234", "302", "333", "1 000"),
-                   picto="🔍", rappel="Divisible par 3 : la somme des chiffres est dans la table de 3."),
-        trous(simplifie(12, 18, den=3), simplifie(15, 20, den=4), simplifie(8, 24, num=1), simplifie(30, 45, num=2),
-              consigne="Je simplifie les fractions.", picto="🪓",
-              rappel="12/18 : je divise en haut et en bas par le même nombre (ici 6)."),
-        trous(compare("3/4", "5/8"), compare("2/3", "4/6"), compare("7/10", "4/5"), compare("1/2", "7/12"),
-              consigne="J'écris <, > ou =.", picto="⚖️", matiere="fractions",
-              rappel="Même dénominateur d'abord : 3/4 = 6/8.")),
-    # relatif_operation : soustraire des relatifs, problème avec des relatifs
+             consigne="Les PV du héros : dégâts (−) et soins (+).", picto="❤️",
+             rappel="(−3) + (+5) : je perds 3, je regagne 5 : en tout, + 2.")),
+    # relatif_operation : soustraire des relatifs, problème (le solde de pièces)
     # · algo_programmation : lire un programme avec une variable (algo_prevoir_expression)
-    NIV(1, 4, "l'explorateur des grottes",
+    NIV(1, 3, "l'aventurier",
         calc("(+3) − (+8)", "(−2) − (+5)", "(+4) − (−6)", "(−7) − (−7)",
              consigne="Je soustrais des relatifs.", picto="🦇",
              rappel="Soustraire, c'est ajouter l'opposé : (+4) − (−6) = (+4) + (+6)."),
-        pb1("🏔️", "Le fond de la grotte est à −35 m. Le sommet de la colline est à +48 m. "
-                  "Combien de mètres les séparent ?", "m", 48 - (-35)),
+        pb1("🪙", "Tu as 250 pièces. Tu achètes une épée à 180 pièces, puis un bouclier à 95 pièces "
+                 "(le jeu te fait crédit). Quel est ton solde ?", "pièces", 250 - 180 - 95),
         programme("Le programme du jeu : je le lis.", "Le héros perd 3 d'énergie à chaque piège. "
                   "Que vaut l'énergie à la fin ?", "énergie",
                   S6.DRAPEAU, MET("énergie", 20), REP(5, AJ("énergie", -3)))),
     # sym_centrale : image d'une figure par symétrie centrale (le boss)
-    # · relatif_operation : calculs enchaînés (relatif_calcul)
-    NIV(1, 5, "le boss n° 1 : le golem",
+    # · proba_experience : issues et probabilité d'un événement (le butin)
+    NIV(1, 4, "le boss n° 1 : le golem",
         symetrie("......", ".vvvv.", ".vrvr.", ".vvvv.", "..vv..", ".vvvv.", ".v..v.", "......", exemple=(2, 2)),
-        calc("−4 + 7 − 2", "5 − 9 + 1", "−3 − 3 − 3", "10 − 15 + 8",
-             consigne="Je calcule de gauche à droite.", picto="⚔️",
-             rappel="Comme un ascenseur : + je monte, − je descends.")),
-    # ══ Monde 2 : le stade ══
-    # stat_statistique : lire un diagramme, total, moyenne, mode · prop_ratio_pourcentage :
-    # pourcentage simple · prop_ratio_pourcentage : ratio (prop_rapport)
-    NIV(2, 1, "le buteur",
-        diagramme("Les buts de Yanis sur 6 matchs.", "buts", 1, BUTS,
-                  ("Total des buts : ☐☐", lambda v: sum(v)),
-                  ("Moyenne par match : ☐☐", lambda v: sum(v) / len(v)),
-                  ("Mode (le plus fréquent) : ☐☐", lambda v: max(set(v), key=v.count)),
-                  ("Meilleur match : ☐☐ buts", lambda v: max(v))),
-        calc("50 % de 30", "25 % de 80", "10 % de 250", "20 % de 60",
-             consigne="Les pourcentages des tirs.", picto="🎯", matiere="nombres",
-             rappel="20 % de 60 = 60 × 20 ÷ 100."),
-        pb1("⚽", "Dans l'équipe, filles et garçons sont dans le ratio 2 : 3. L'équipe compte 15 joueurs. "
-                 "Combien de filles ?", "filles", 15 * 2 / (2 + 3))),
-    # angle_mesure : complémentaires, supplémentaires, opposés par le sommet (angle_paires)
-    # · triangle_figure : somme des angles d'un triangle
-    NIV(2, 2, "le skateur",
-        angles(("supp", 125), ("comp", 35), ("oppo", 40), consigne="Le skatepark : je trouve l'angle « ? »."),
-        triangles((70, 50), (90, 35), (50, 60)),
-        trous(("Le supplémentaire de 70° = ☐☐ °", [fmt(180 - 70)]), ("Le complémentaire de 20° = ☐☐ °", [fmt(90 - 20)]),
-              cols=1, matiere="geometrie", picto="🧠", consigne="De tête, sans dessin.")),
+        proba("sac", "Le coffre à butin : je tire une gemme sans regarder.",
+              p_couleur(BUTIN, "rouge"), p_couleur(BUTIN, "jaune"), p_couleur(BUTIN, "bleue"), billes=BUTIN,
+              rappel="P = cas favorables / cas possibles.")),
+    # ══ Monde 2 : le surf à La Réunion ══
     # litteral_calcul : substituer une valeur (et x² : puissance_simple_litteral)
     # · réduire (litteral_reduire) · développer k(a + b) (litteral_distributivite)
-    NIV(2, 3, "le coach",
+    NIV(2, 1, "le loueur de planches",
         trous(substitue("3n + 2", "n", 4), substitue("3n + 2", "n", 10), substitue("5x − 3", "x", 2),
-              substitue("x² + 1", "x", 5), matiere="algebre", picto="📋",
+              substitue("x² + 1", "x", 5), matiere="algebre", picto="🏄",
               consigne="Je remplace la lettre par le nombre.",
-              rappel="Le terrain coûte 3n + 2 euros pour n heures ; 3n veut dire 3 × n."),
+              rappel="À Saint-Leu, la planche se loue 3n + 2 euros pour n heures : 3n = 3 × n."),
         trous(reduit("3x + 5x", "x"), reduit("7a − 2a", "a"), reduit("x + x + x", "x"), reduit("4y + y", "y"),
               matiere="algebre", picto="🧮", consigne="Je réduis.", rappel="3x + 5x : 3 fois x plus 5 fois x = 8 fois x."),
         trous(developpe(3, "x", "+", 4), developpe(2, "y", "−", 6), developpe(5, "a", "+", 2, cases=2),
               developpe(4, "t", "+", 10, cases=2),
               matiere="algebre", picto="🔓", consigne="Je développe.", rappel="3(x + 4) = 3 × x + 3 × 4.")),
-    # grandeur_conversion : durées (conversion_duree) · conversions de longueurs, masses, contenances
-    # · decimal_quotient : diviser par un décimal · nombre_approche : encadrer un quotient
-    NIV(2, 4, "le marathonien",
-        trous(min_en_h(135), h_en_min(2, 30), h_en_min(1.5), min_en_h(100),
-              matiere="grandeurs", picto="⏱️", consigne="Les temps de course.", rappel="1 h = 60 min ; 1,5 h = 1 h 30 min."),
-        trous(conv("2,5 km", "m"), conv("750 m", "km"), conv("1,2 L", "cL"), conv("350 g", "kg"),
-              matiere="grandeurs", picto="📏", consigne="Je convertis."),
+    # angle_mesure : complémentaires, supplémentaires, opposés par le sommet (angle_paires)
+    # · triangle_figure : somme des angles d'un triangle
+    NIV(2, 2, "le surfeur",
+        angles(("supp", 125), ("comp", 35), ("oppo", 40), picto="🌊",
+               consigne="La vague et la planche : je trouve l'angle « ? »."),
+        triangles((70, 50), (90, 35), (50, 60)),
+        trous(("Le supplémentaire de 70° = ☐☐ °", [fmt(180 - 70)]), ("Le complémentaire de 20° = ☐☐ °", [fmt(90 - 20)]),
+              cols=1, matiere="geometrie", picto="🧠", consigne="De tête, sans dessin.")),
+    # grandeur_conversion : durées (les marées, conversion_duree), longueurs, masses, volume de la planche
+    # (volume_unite) · decimal_quotient : diviser par un décimal · nombre_approche : encadrer un quotient
+    NIV(2, 3, "le maître des marées",
+        trous(maree(6, 40, 12, 55), min_en_h(135), h_en_min(1.5), cols=1,
+              matiere="grandeurs", picto="🌊", consigne="Les marées et les sessions de surf.",
+              rappel="1 h = 60 min ; 1,5 h = 1 h 30 min."),
+        trous(conv("2,1 m", "cm", "Planche"), conv("1,8 m", "cm", "Houle"), conv("30 L", "dm³", "Planche"),
+              conv("1\u00a0200 g", "kg", "Combinaison"), cols=1, matiere="grandeurs", picto="📏", consigne="Je convertis."),
         trous(("12 ÷ 0,5 = ☐☐", [calcule("12 ÷ 0,5")]), ("4,5 ÷ 1,5 = ☐☐", [calcule("4,5 ÷ 1,5")]),
               ("6 ÷ 0,2 = ☐☐", [calcule("6 ÷ 0,2")]), encadre(22, 7),
               picto="➗", consigne="Je divise (et j'encadre le dernier).",
               rappel="12 ÷ 0,5 = 120 ÷ 5 : je multiplie les deux nombres par 10.")),
     # sym_centrale : le boss · triangle_figure : triangle constructible (inégalité triangulaire)
-    NIV(2, 5, "le boss n° 2 : la coupe",
-        symetrie("......", "jjjjj.", "jjjjj.", ".jjj..", "..j...", "..j...", ".ooo..", "......", exemple=(1, 0)),
-        oui_non("Je peux construire ce triangle ?", constructible(3, 4, 5), constructible(2, 3, 7),
-                constructible(6, 6, 6), constructible(4, 9, 4), picto="🔺",
+    NIV(2, 4, "le boss n° 2 : la vague de Saint-Leu",
+        symetrie("......", "..bbb.", ".bb.b.", ".b....", "bbb...", "bbbbb.", "jjjjj.", "......", exemple=(1, 2)),
+        oui_non("La maquette de la voile du kite : je peux la construire ?", constructible(3, 4, 5),
+                constructible(2, 3, 7), constructible(6, 6, 6), constructible(4, 9, 4), picto="🔺",
                 rappel="Le plus grand côté doit être plus petit que la somme des deux autres.")),
-    # ══ Monde 3 : la cuisine des chefs ══
-    # prop_proportionnalite : compléter un tableau (prop_table) · fraction_calcul : fraction
-    # d'une quantité · algo_construire : modifier le paramètre d'une boucle (algo_parametre)
-    NIV(3, 1, "le pâtissier",
-        tableau_prop(("Nombre de cookies", "Farine (en g)"), 25, [4, 8, 12, None], [100, None, None, 500],
-                     consigne="Les cookies : c'est proportionnel, je complète.", picto="🍪",
-                     rappel="Pour 8 cookies, c'est le double de pour 4."),
-        calc("3/4 de 200", "2/3 de 150", "1/5 de 350", "3/10 de 400",
-             consigne="Les fractions de la recette (en g).", picto="🥣", matiere="fractions",
-             rappel="2/3 de 150 : je partage 150 en 3 (50), je prends 2 parts : 100."),
-        programme_boucle("Le robot pâtissier : je complète.", "Il ajoute 6 gâteaux à chaque tour. "
-                         "Combien de tours pour en avoir 30 ?", "gâteaux", 0, 6, 30)),
-    # aire_surface : triangle, parallélogramme, trapèze · parallelogramme : côtés et angles
-    # (para_cotes_angles) · prop_proportionnalite : quatrième proportionnelle
-    NIV(3, 2, "le chef décorateur",
-        aires("Les plaques à gâteau : je calcule l'aire.", ("triangle", 8, 5), ("parallelogramme", 7, 4),
-              ("trapeze", 10, 6, 4)),
+    # ══ Monde 3 : le basket ══
+    # stat_statistique : diagramme, total, moyenne, mode · prop_ratio_pourcentage : pourcentage de
+    # réussite (stat_effectif_frequence) · problème : points à 1, 2 et 3
+    NIV(3, 1, "le shooteur",
+        diagramme("Les points d'Inès sur 6 matchs.", "points", 2, POINTS,
+                  ("Total des points : ☐☐", lambda v: sum(v)),
+                  ("Moyenne par match : ☐☐", lambda v: sum(v) / len(v)),
+                  ("Mode (le plus fréquent) : ☐☐", lambda v: max(set(v), key=v.count)),
+                  ("Meilleur match : ☐☐ points", lambda v: max(v))),
+        trous(*[(f"{r} tirs réussis sur {t} = ☐☐ %", [fmt(r / t * 100)]) for r, t in ((8, 10), (15, 20), (12, 25))],
+              ("25 % de 40 tirs = ☐☐ tirs", [calcule("25 % de 40")]), cols=1,
+              consigne="Le pourcentage de réussite aux tirs.", picto="🎯", matiere="donnees",
+              rappel="15 sur 20 = 15/20 = 75/100 = 75 %."),
+        pb1("🏀", "Inès marque 5 paniers à 2 points, 3 paniers à 3 points et 4 lancers francs à 1 point. "
+                 "Combien de points marque-t-elle ?", "points", 5 * 2 + 3 * 3 + 4 * 1)),
+    # aire_surface : triangle, parallélogramme, trapèze (les zones du terrain) · parallelogramme : côtés
+    # et angles (para_cotes_angles) · prop_ratio_pourcentage : ratio (prop_rapport)
+    NIV(3, 2, "l'architecte du terrain",
+        aires("Les zones peintes du terrain : je calcule l'aire.", ("triangle", 8, 5), ("parallelogramme", 7, 4),
+              ("trapeze", 10, 6, 4), unite="m"),
         parallelo(8, 5, 60),
-        pb1("🥞", "Pour 6 crêpes, il faut 2 œufs. Combien d'œufs pour 15 crêpes ?", "œufs", 15 * 2 / 6)),
-    # prop_ratio_pourcentage : pourcentage (problème) · stat_statistique : fréquences en %
-    # · proba_experience : probabilité d'un événement
-    NIV(3, 3, "le youtubeur",
-        proba("loterie", "Le jeu concours de la chaîne : la roue.",
+        pb1("👟", "Au club de basket, filles et garçons sont dans le ratio 2 : 3. Le club compte 15 joueurs. "
+                 "Combien de filles ?", "filles", 15 * 2 / (2 + 3))),
+    # divisibilite : critères par 3 (former des équipes) · fraction_nombre : simplifier (tirs réussis
+    # sur tirs tentés) · fraction_nombre : comparer (qui tire le mieux ?)
+    NIV(3, 3, "le statisticien de la saison",
+        entoure_nb("Équipes de 3 : j'entoure les nombres divisibles par 3.", lambda v: v % 3 == 0,
+                   ("12", "25", "27", "40", "51", "100"), ("111", "205", "234", "302", "333", "1\u00a0000"),
+                   picto="🔍", rappel="Divisible par 3 : la somme des chiffres est dans la table de 3."),
+        trous(simplifie(12, 18, den=3), simplifie(15, 20, den=4), simplifie(8, 24, num=1), simplifie(30, 45, num=2),
+              consigne="Tirs réussis sur tirs tentés : je simplifie.", picto="📈",
+              rappel="12/18 : je divise en haut et en bas par le même nombre (ici 6)."),
+        trous(compare("3/4", "5/8"), compare("2/3", "4/6"), compare("7/10", "4/5"), compare("1/2", "7/12"),
+              consigne="Qui tire le mieux ? J'écris <, > ou =.", picto="⚖️", matiere="fractions",
+              rappel="Même dénominateur d'abord : 3/4 = 6/8.")),
+    # sym_centrale : le boss · grandeur_conversion : la taille des joueurs, le panier
+    # · stat_statistique : moyenne de deux tailles
+    NIV(3, 4, "le boss n° 3 : le MVP",
+        symetrie("......", ".ooo..", "ooroo.", "orrro.", "ooroo.", ".ooo..", "......", "......"),
+        trous(conv("1,98 m", "cm", "Le pivot"), conv("185 cm", "m", "Le meneur"),
+              conv("3,05 m", "cm", "Le panier"),
+              ("Moyenne de 180 cm et 190 cm = ☐☐ cm", [fmt((180 + 190) / 2)]), cols=1,
+              matiere="grandeurs", picto="📏", consigne="La taille des joueurs et du panier.",
+              rappel="1 m = 100 cm ; la moyenne de deux nombres : leur somme ÷ 2.")),
+    # ══ Monde 4 : la musique ══
+    # prop_proportionnalite : tableau (le tempo) · grandeur_conversion : durées des morceaux
+    # · fraction_calcul : fraction d'une quantité · algo_construire : modifier une boucle (algo_parametre)
+    NIV(4, 1, "le DJ",
+        tableau_prop(("Durée (en min)", "Battements"), 120, [1, 2, 3, None], [120, None, None, 600],
+                     consigne="Le tempo : c'est proportionnel, je complète.", picto="🥁",
+                     rappel="Tempo 120 : 120 battements par minute."),
+        trous(("3 min 20 s = ☐☐ s", [fmt(3 * 60 + 20)]), ("200 s = ☐ min ☐ s", [str(200 // 60), str(200 % 60)]),
+              ("3/4 de 60 min = ☐☐ min", [calcule("3/4 de 60")]), ("1/3 de 90 min = ☐☐ min", [calcule("1/3 de 90")]),
+              matiere="grandeurs", picto="⏱️", consigne="La durée des morceaux et de la playlist.",
+              rappel="1 min = 60 s ; 3/4 de 60 : 60 ÷ 4 × 3."),
+        programme_boucle("Le séquenceur : je complète.", "Il ajoute 4 temps à chaque tour. "
+                         "Combien de tours pour 32 temps ?", "temps", 0, 4, 32)),
+    # proba_experience : probabilité (la lecture aléatoire) · stat_statistique : fréquences en %
+    # (le top des styles) · prop_ratio_pourcentage : pourcentage (les écoutes)
+    NIV(4, 2, "le streamer",
+        proba("loterie", "La lecture aléatoire : une couleur = un style.",
               p_couleur(ROUE, "bleu"), p_couleur(ROUE, "rouge"), p_couleur(ROUE, "violet"), secteurs=ROUE,
               rappel="P = cas favorables / cas possibles."),
-        trous(*[(f"{nom} : {n} sur 20 = ☐☐ %", [fmt(n / 20 * 100)]) for nom, n in SONDAGE],
-              consigne="Le sondage des 20 abonnés : les fréquences en %.", picto="📊", matiere="donnees",
+        trous(*[(f"{nom} : {n} sur 20 = ☐☐ %", [fmt(n / 20 * 100)]) for nom, n in TOP],
+              consigne="Le top de la classe (20 votes) : les fréquences en %.", picto="📊", matiere="donnees",
               rappel="8 sur 20 = 8/20 = 40/100 = 40 %."),
-        pb1("▶️", "La vidéo du chef a 400 vues. 15 % des spectateurs mettent un « j'aime ». "
-                 "Combien de « j'aime » ?", "j'aime", 400 * 15 / 100)),
-    # fraction_calcul : additionner, soustraire, multiplier · parallelogramme : parallélogrammes
-    # particuliers (para_particuliers) · volume_solide : prisme et unités de volume
-    NIV(3, 4, "le mangaka",
+        pb1("🎵", "Le morceau a 2\u00a0000 écoutes en streaming. 15 % viennent d'une playlist. "
+                 "Combien d'écoutes viennent de la playlist ?", "écoutes", 2000 * 15 / 100)),
+    # fraction_calcul : additionner, soustraire, multiplier (les durées des notes) · parallelogramme :
+    # parallélogrammes particuliers (para_particuliers) · volume_solide : prisme et unités (l'enceinte)
+    NIV(4, 3, "l'ingé son",
         trous(op_frac("1/2", "+", "1/4", 4), op_frac("2/3", "+", "1/6", 6), op_frac("3/4", "−", "1/8", 8),
-              op_frac("2/3", "×", "4/5"), consigne="Je calcule avec les fractions.", picto="🍕", matiere="fractions",
+              op_frac("2/3", "×", "4/5"), consigne="Je calcule avec les fractions.", picto="🎼", matiere="fractions",
               rappel="Pour multiplier : haut × haut, bas × bas."),
-        figure_nom("Les cases de la planche manga : j'entoure le nom.",
+        figure_nom("Les écrans du clip : j'entoure le nom.",
                    ("carré", ["losange", "carré", "rectangle"]), ("losange", ["losange", "rectangle", "carré"]),
                    ("rectangle", ["carré", "parallélogramme", "rectangle"]),
-                   ("parallélogramme", ["rectangle", "parallélogramme", "losange"]), picto="🎌"),
+                   ("parallélogramme", ["rectangle", "parallélogramme", "losange"]), picto="🎬"),
         trous(("Prisme : base 12 cm², hauteur 5 cm : V = ☐☐ cm³", [fmt(12 * 5)]),
               conv("1 L", "cm³"), conv("2 dm³", "L"), conv("250 cm³", "L"),
-              cols=1, matiere="grandeurs", picto="📦", consigne="La boîte à mangas : volumes et litres.",
+              cols=1, matiere="grandeurs", picto="🔊", consigne="L'enceinte : volumes et litres.",
               rappel="V du prisme = aire de la base × hauteur ; 1 L = 1 dm³ = 1 000 cm³.")),
-    # sym_centrale : le boss final · révisions (code secret) : relatifs, carré et cube,
-    # fraction d'un nombre, quotient
-    NIV(3, 5, "le boss final : le chef étoilé",
-        symetrie("......", "..r...", ".mmm..", "mmmmm.", "mjmjm.", ".ooo..", ".ooo..", "......"),
+    # sym_centrale : le boss final · révisions (code secret) : calculs enchaînés de relatifs (relatif_calcul),
+    # carré, fraction d'un nombre, quotient
+    NIV(4, 4, "le boss final : la star du concert",
+        symetrie("......", "...mm.", "...m..", "...m..", ".mmm..", "mmmm..", ".mm...", "......"),
         code("ETOILE", {"5": "E", "9": "T", "3": "O", "−8": "I", "−3": "L", "−5": "A", "8": "S", "0": "U",
                         "4": "N", "1": "R"},
-             "(−4) + 9", "3²", "1/4 de 12", "(−2) − 6", "10 − 13", "15 ÷ 3",
-             consigne="Le mot secret du chef : je calcule, puis je décode.")),
+             "−4 + 7 + 2", "3²", "1/4 de 12", "(−2) − 6", "5 − 9 + 1", "15 ÷ 3",
+             consigne="Le mot secret de la star : je calcule, puis je décode.")),
 ]
 
 
@@ -1141,8 +1192,8 @@ def couverture():
     texte_centre(d, "Mon cahier", W / 2, 300, police("ariblk.ttf", 190), ORANGE)
     texte_centre(d, "de vacances", W / 2, 520, police("ariblk.ttf", 170), NAVY)
     texte_centre(d, "de 5e", W / 2, 720, police("ariblk.ttf", 170), (190, 24, 93))
-    for e, x, y, t in [("⛏️", 430, 1150, 230), ("🏀", 2050, 1080, 210), ("🧱", 500, 1660, 180),
-                       ("🛹", 1990, 1700, 200), ("🧁", 450, 2170, 190), ("🎮", 2030, 2280, 200)]:
+    for e, x, y, t in [("⛏️", 430, 1150, 230), ("🏄", 2050, 1080, 210), ("🏀", 500, 1660, 180),
+                       ("🎧", 1990, 1700, 200), ("🌊", 450, 2170, 190), ("🎮", 2030, 2280, 200)]:
         emoji(img, e, x, y, t)
     wm = Image.open(MARGO).convert("RGBA")
     wm = wm.crop(wm.getbbox())
@@ -1150,7 +1201,7 @@ def couverture():
     margo(img, (W - wm.width * hm / wm.height) / 2, 960, hm)
     d.text((MARGE + 60, 2560), "Joueur ou joueuse :", font=police("ariblk.ttf", 80), fill=NAVY)
     d.line([(MARGE + 60, 2800), (W - MARGE - 60, 2800)], fill=NAVY, width=7)
-    texte_centre(d, "3 mondes · 15 niveaux · 3 boss · en route vers la 4e", W / 2, 2900, police("ariblk.ttf", 70), BLEU)
+    texte_centre(d, "4 mondes · 16 niveaux · 4 boss · en route vers la 4e", W / 2, 2900, police("ariblk.ttf", 70), BLEU)
     d.text((MARGE, H - 200), "eleveai.fr", font=police("ariblk.ttf", 56), fill=BLEU)
     t = "avec Ti Margo"
     f = police("ariblk.ttf", 56)
@@ -1165,35 +1216,37 @@ def carte_des_niveaux():
     d.text((MARGE, 160), "Ma carte des niveaux", font=police("ariblk.ttf", 120), fill=NAVY)
     N.bulle(d, MARGE, 380, W - MARGE - 380, 580, "Niveau fini : je colorie son étoile !", taille=72)
     margo(img, W - MARGE - 300, 330, 400, fichier=MARGO2)
-    y0, hl = 760, 760
-    for s in range(3):
+    y0, hl = 720, 610
+    for s in range(4):
         y = y0 + s * hl
         nom, e = MONDES[s + 1]
         d.rounded_rectangle([MARGE, y, W - MARGE, y + hl - 50], radius=40, fill=(248, 250, 252),
                             outline=GRIS_LIGNE, width=5)
-        emoji(img, e, MARGE + 90, y + 80, 90)
-        d.text((MARGE + 160, y + 40), f"Monde {s + 1} : {nom}", font=police("ariblk.ttf", 62), fill=ORANGE)
-        for j, jour in enumerate(JOURS[s * 5:s * 5 + 5]):
-            cx = MARGE + 230 + j * 365
-            boss = jour["jour"] == 5
-            etoile(d, cx, y + 300, 125 if boss else 110, largeur=10)
-            texte_centre(d, "BOSS" if boss else f"Niveau {s * 5 + jour['jour']}", cx, y + 450,
+        emoji(img, e, MARGE + 90, y + 75, 85)
+        d.text((MARGE + 160, y + 38), f"Monde {s + 1} : {nom}", font=police("ariblk.ttf", 60), fill=ORANGE)
+        for j, jour in enumerate(JOURS[s * NIV_PAR_MONDE:(s + 1) * NIV_PAR_MONDE]):
+            cx = MARGE + 260 + j * 440
+            boss = jour["jour"] == NIV_PAR_MONDE
+            etoile(d, cx, y + 245, 115 if boss else 100, largeur=10)
+            texte_centre(d, "BOSS" if boss else f"Niveau {numero(jour)}", cx, y + 380,
                          police("arialbd.ttf", 50), (190, 24, 93) if boss else NAVY)
             fb = police("arialbd.ttf", 40)
             succes = jour["succes"].split(" : ")[-1]
-            for k, l in enumerate(couper(d, succes, fb, 330)):
-                texte_centre(d, l, cx, y + 525 + k * 48, fb, GRIS)
-        emoji(img, "🏅", W - MARGE - 140, y + 330, 180)
+            for k, l in enumerate(couper(d, succes, fb, 400)):
+                texte_centre(d, l, cx, y + 450 + k * 46, fb, GRIS)
+        emoji(img, "🏅", W - MARGE - 130, y + 280, 170)
     pied(d, "Une médaille à la fin de chaque monde")
     return img
 
 
 SAIS_FAIRE = {
-    1: [("🌡️", "Je place et je compare les relatifs."), ("➕", "J'additionne et je soustrais des relatifs."),
-        ("🧊", "Carré, cube, volume d'un pavé."), ("👾", "Je fais une symétrie centrale.")],
-    2: [("📊", "Moyenne, mode, pourcentage."), ("📐", "Je trouve un angle, je teste un triangle."),
-        ("🔤", "Je calcule avec des lettres."), ("⏱️", "Je convertis durées et mesures.")],
-    3: [("🍪", "Je complète un tableau proportionnel."), ("🍕", "Je calcule avec les fractions."),
+    1: [("🌡️", "Je place et je compare les relatifs."), ("❤️", "J'additionne et je soustrais des relatifs."),
+        ("🧊", "Carré, cube, volume d'un pavé."), ("💎", "Symétrie centrale et probabilité.")],
+    2: [("🔤", "Je calcule avec des lettres."), ("📐", "Je trouve un angle, je teste un triangle."),
+        ("🌊", "Je convertis durées et mesures."), ("➗", "Je divise par un décimal.")],
+    3: [("📊", "Moyenne, mode, pourcentage."), ("📐", "Aires et parallélogramme."),
+        ("🔍", "Divisibilité, fractions simplifiées."), ("🏀", "J'ai battu le MVP !")],
+    4: [("🥁", "Je complète un tableau proportionnel."), ("🎼", "Je calcule avec les fractions."),
         ("🎲", "Je calcule une probabilité."), ("🏆", "J'ai battu le boss final !")],
 }
 
@@ -1211,7 +1264,7 @@ def diplome():
     for x, y in [(330, 330), (W - 330, 330), (330, H - 330), (W - 330, H - 330)]:
         etoile(d, x, y, 90, largeur=10)
     texte_centre(d, "DIPLÔME", W / 2, 300, police("ariblk.ttf", 250), ORANGE)
-    texte_centre(d, "Jeu terminé : 15 niveaux, 3 boss battus !", W / 2, 620, police("ariblk.ttf", 84), NAVY)
+    texte_centre(d, "Jeu terminé : 16 niveaux, 4 boss battus !", W / 2, 620, police("ariblk.ttf", 84), NAVY)
     medaille(d, W / 2, 1360, 300, "Bravo !")
     texte_centre(d, "Ce diplôme est donné à :", W / 2, 1780, police("ariblk.ttf", 90), NAVY)
     d.line([(MARGE + 200, 2050), (W - MARGE - 200, 2050)], fill=NAVY, width=8)
@@ -1289,10 +1342,10 @@ def cahier():
     livre.ajoute(numero_de_page(carte_des_niveaux(), 2), "01-carte")
     faits = []
     for j in JOURS:
-        n = (j["sem"] - 1) * 5 + j["jour"]
+        n = numero(j)
         faits.append((livre.n + 1, j))
         livre.ajoute(numero_de_page(page(j), livre.n + 1), f"niveau-{n:02d}")
-        if j["jour"] == 5:
+        if j["jour"] == NIV_PAR_MONDE:
             livre.ajoute(numero_de_page(fin_de_monde(j["sem"]), livre.n + 1), f"monde-{j['sem']}")
     livre.ajoute(numero_de_page(diplome(), livre.n + 1, cy=H - 250), "99-diplome")
     livre.ajoute(CP.page_qr_corrige("5e", livre.n + 1), "99-qr-corrige")
@@ -1307,7 +1360,7 @@ def cahier():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arg in ("couverture", "carte", "diplome", "monde1", "monde2", "monde3"):
+    if arg in ("couverture", "carte", "diplome", "monde1", "monde2", "monde3", "monde4"):
         f = {"couverture": couverture, "carte": carte_des_niveaux, "diplome": diplome}.get(arg)
         enregistrer(f() if f else fin_de_monde(int(arg[-1])), arg)
     elif arg:
