@@ -93,9 +93,12 @@ FILMS['corriger']=function(outils){
   const rep=[phraseE("avancer d'1 case",[tAvancer,tUne,mr('case')])];
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#b2f2bb"/>`+
-    `<circle cx="120" cy="170" r="40" fill="#9c36b5"/><circle cx="120" cy="170" r="16" fill="#fcc419"/>`+
-    `<ellipse cx="240" cy="100" rx="40" ry="26" fill="#fcc419"/><rect x="220" y="74" width="12" height="52" fill="#212529"/><rect x="244" y="74" width="12" height="52" fill="#212529"/>`+
-    `<text x="250" y="250" font-family="Segoe UI" font-weight="900" font-size="64" text-anchor="middle" fill="#c92a2a">?</text></svg>`;
+    `<path d="M100 215 Q 104 255 96 290" stroke="#2b8a3e" stroke-width="8" fill="none"/><ellipse cx="100" cy="160" rx="24" ry="17" fill="#9c36b5" transform="rotate(-90 100 160)"/><ellipse cx="129" cy="181" rx="24" ry="17" fill="#9c36b5" transform="rotate(-18 129 181)"/><ellipse cx="118" cy="214" rx="24" ry="17" fill="#9c36b5" transform="rotate(54 118 214)"/><ellipse cx="82" cy="214" rx="24" ry="17" fill="#9c36b5" transform="rotate(126 82 214)"/><ellipse cx="71" cy="181" rx="24" ry="17" fill="#9c36b5" transform="rotate(198 71 181)"/><circle cx="100" cy="190" r="17" fill="#fcc419"/>`+
+    `<path d="M135 160 Q 165 120 195 100" stroke="#c92a2a" stroke-width="5" stroke-dasharray="10 8" fill="none"/>`+
+    `<ellipse cx="236" cy="64" rx="20" ry="14" fill="#e7f5ff" stroke="#74c0fc" stroke-width="3"/><ellipse cx="262" cy="60" rx="20" ry="14" fill="#e7f5ff" stroke="#74c0fc" stroke-width="3"/>`+
+    `<ellipse cx="248" cy="97" rx="38" ry="26" fill="#fcc419" stroke="#212529" stroke-width="3"/><rect x="236" y="72" width="9" height="50" fill="#212529"/><rect x="256" y="72" width="9" height="50" fill="#212529"/>`+
+    `<circle cx="209" cy="95" r="15" fill="#212529"/><circle cx="204" cy="91" r="4" fill="#fff"/>`+
+    `<text x="250" y="262" font-family="Segoe UI" font-weight="900" font-size="100" text-anchor="middle" fill="#c92a2a">?</text></svg>`;
   poserMiniature(outils,q-.3,`Quelle<br>erreur${NBSP}?`,miniC);
   return { clips,FIN,titre:"L'abeille et la fleur",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
