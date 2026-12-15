@@ -54,8 +54,8 @@ FILMS['reperage-defi']=function(outils){
   const G={x:100,y:160,s:90,cols:5,rows:4}, XC=818;
   const xy=(i,j)=>[G.x+i*G.s,G.y+(G.rows-j)*G.s];
   const carnet=(c,o={})=>{ const R=quadrillageRSA(c,G,{texteDepart:null,...o}); if((o.z??1)>=1) anneauxRd77(c,G.x-27,G.x+G.cols*G.s+27,G.y-27); return R; };
-  const reperes=(c,T,t1,t2)=>{ if(T>=t1){ lapinRd77(c,650,112,52); coupleRSA(c,1,1,870,112,{taille:50,z:zoom(T,t1,.45)}); }
-    if(T>=t2){ terrierRd77(c,650,232,72); coupleRSA(c,4,3,870,232,{taille:50,z:zoom(T,t2,.45)}); } };
+  const reperes=(c,T,t1,t2)=>{ if(T>=t1){ lapinRd77(c,712,112,52); coupleRSA(c,1,1,870,112,{taille:50,z:zoom(T,t1,.45)}); }
+    if(T>=t2){ terrierRd77(c,712,232,72); coupleRSA(c,4,3,870,232,{taille:50,z:zoom(T,t2,.45)}); } };
 
   function dessiner(T){ const c=tab.c; tab.effacer(); preRd77E(c);
     if(T>=com){ /* à toi : le lapin monte d'une case, puis redescend d'une case */
@@ -74,12 +74,13 @@ FILMS['reperage-defi']=function(outils){
       const R=carnet(c,{lueurX:enR&&T>=tQuatre1?{1:1,4:1}:{},lueurY:enR&&T>=tTroisB?{1:1,3:1}:{}});
       if(enR) cheminRSA(c,R,3,2,{u:ux+uy,etiquettes:false,lw:9,depuis:[1,1]});
       const [tx,ty]=R.xy(4,3); terrierRd77(c,tx,ty,80,{lueur:enR&&T>=tTerrierR?1:0});
-      if(enR&&T>=tA){ const [ax,ay]=R.xy(5,4); haloRSA(c,ax,ay,30,.8); choixSurDessinRSA(c,'A',ax,ay,{cote:[-40,40],coul:'#868e96'}); }
       /* le lapin bondit le long du chemin, puis plonge dans le terrier */
       const [x0,y0]=R.xy(1,1), hop=(u)=>Math.abs(Math.sin(Math.PI*3*u))*26*(u>0&&u<1?1:0);
       const x=x0+3*G.s*douxE(ux), y=y0-2*G.s*douxE(uy)-hop(ux)-hop(uy), pl=enR?entreE(T,tPlonge,tTerrierR+.2):0;
       if(pl<1) lapinRd77(c,x,y-14*pl,56*(1-pl*.85));
       reperes(c,T,q,q);
+      /* le repère A (5 ; 4), au-dessus des anneaux du carnet : point blanc bien visible, pastille à DROITE (hors du carnet), loin du terrier */
+      if(enR&&T>=tA){ const [ax,ay]=R.xy(5,4); haloRSA(c,ax,ay,30,.9); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.arc(ax,ay,11,0,7); c.fill(); c.stroke(); choixSurDessinRSA(c,'A',ax,ay,{cote:[80,4],coul:'#868e96'}); }
       if(!enR){ if(T>=tDeplQ) etiquetteLignesRd77(c,['quel',`déplacement${NBSP}?`],XC,420,54,{z:zoom(T,tDeplQ,.45),coul:ROSE,lueur:1}); }
       else {
         if(T>=tQuatre1) ecrire(c,T>=tTrois1?`4 − 1 = 3${NBSP}→`:(T>=tUn1?'4 − 1':(T>=tMoins1?'4 −':'4')),XC,360,64,ORANGE);
