@@ -63,8 +63,8 @@ FILMS['corriger']=function(outils){
     if(T>=com){ /* à toi : une case trop loin AVANT le virage */
       decor(c,1); const e=trace(c,4,2,3,ROUGE); abeilleAb85E(c,...caseAb85(G,e.i,e.j),e.ang,{bat:T}); blocs(c);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,95,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tAvantC) etiquetteME(c,'trop loin AVANT',835,560,44,{z:zoom(T,tAvantC,.45),coul:ROUGE});
-      if(T>=tQuelleC) etiquetteME(c,`quelle instruction${NBSP}?`,835,640,40,{z:zoom(T,tQuelleC,.45),coul:ROSE,lueur:1});
+      if(T>=tAvantC) etiquetteME(c,'trop loin AVANT',835,545,44,{z:zoom(T,tAvantC,.45),coul:ROUGE});
+      if(T>=tQuelleC) etiquetteME(c,`quelle instruction${NBSP}?`,835,652,40,{z:zoom(T,tQuelleC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
     if(T<r){ /* accroche et question : 3 →, tourne à gauche, 2 ↑ : une case trop loin après le virage */
       decor(c,T>=tViolette0?1:0);
