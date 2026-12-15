@@ -135,7 +135,7 @@ FILMS['programme']=function(outils){
     if(T>=tRobot0) robotPr82P(c,720,650,D,{r:34});
     if(T>=tNadia0) etiquetteME(c,'Nadia',870,90,58,{z:zoom(T,tNadia0,.45),coul:BLEU});
     if(T>=tMag0) etiquetteME(c,'magasinière',300,60,58,{z:zoom(T,tMag0,.45),coul:ORANGE});
-    if(T>=tProg0) etiquetteME(c,'un programme',380,660,54,{z:zoom(T,tProg0,.45),coul:ROSE,lueur:1});
+    if(T>=tProg0) etiquetteME(c,'un programme',300,655,42,{z:zoom(T,tProg0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
   /* Q1 (x < 512) : deux blocs « avancer », tout droit ; le robot sur une rangée de cases */
