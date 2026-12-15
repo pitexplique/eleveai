@@ -131,7 +131,7 @@ FILMS['repetition']=function(outils){
     if(T>=tQuatreE1) etiquetteME(c,T>=tEtoiles1?`✗ 4${NBSP}: 4 étoiles`:'✗ 4',256,676,38,{z:zoom(T,tQuatreE1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : 5 cœurs, un toutes les 2 cases ; en réponse, B s'exécute ; A : 2 cœurs ; C : au même endroit */
-  function question2(c,T){ const enR=T>=r2, s=50, x0=50, N=9, yB=200, yA=330, yC=470;
+  function question2(c,T){ const enR=T>=r2, s=50, x0=50, N=9, yB=200, yA=300, yC=440;
     atelierEt84PE(c);
     if(T>=tCinqQ2||enR) etiquetteME(c,'5 cœurs',256,48,48,{z:enR?1:zoom(T,tCinqQ2,.45),coul:ROUGE});
     if(T>=tDeuxQ2||enR) etiquetteME(c,'un toutes les 2 cases',256,122,42,{z:enR?1:zoom(T,tDeuxQ2,.45),coul:BLEU});
@@ -144,11 +144,11 @@ FILMS['repetition']=function(outils){
     cadreEt84P(c,x0+(p+.5)*s,yB+s/2,s); choixSurDessinRSA(c,'B',x0-24,yB+s/2,{cote:[0,0],r:18,coul:'#2f9e44'});
     if(T>=tEch2){ tissuEt84P(c,x0,yA,s,N,{fond:'#fff'}); choixSurDessinRSA(c,'A',x0-24,yA+s/2,{cote:[0,0],r:18});
       coeurEt84P(c,x0+.5*s,yA+s/2,s*.34); if(T>=tEch2+.5) coeurEt84P(c,x0+5.5*s,yA+s/2,s*.34);
-      if(T>=tSeul2) etiquetteME(c,`✗ A${NBSP}: 2 cœurs seulement`,256,yA+s+40,36,{z:zoom(T,tSeul2,.45),coul:ROUGE}); }
+      if(T>=tSeul2) etiquetteME(c,`✗ A${NBSP}: 2 cœurs seulement`,256,yA+s+44,36,{z:zoom(T,tSeul2,.45),coul:ROUGE}); }
     if(T>=tOublie2){ tissuEt84P(c,x0,yC,s,N,{fond:'#fff'}); choixSurDessinRSA(c,'C',x0-24,yC+s/2,{cote:[0,0],r:18});
       const u=entreE(T,tOublie2,tOublie2+1.5); for(let k=0;k<5;k++) if(u*5>k) coeurEt84P(c,x0+.5*s+(k-2)*1.5,yC+s/2+(k-2)*1.2,s*(.34+k*.03),{alpha:.75});
       c.fillStyle='rgba(201,42,42,.35)'; if(u>=1){ c.beginPath(); c.arc(x0+.5*s,yC+s/2,s*.55,0,7); c.fill(); }
-      if(T>=tEndroit2) etiquetteME(c,`✗ C${NBSP}: au même endroit`,256,yC+s+40,36,{z:zoom(T,tEndroit2,.45),coul:ROUGE}); }
+      if(T>=tEndroit2) etiquetteME(c,`✗ C${NBSP}: au même endroit`,256,yC+s+46,36,{z:zoom(T,tEndroit2,.45),coul:ROUGE}); }
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
