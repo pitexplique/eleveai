@@ -504,6 +504,13 @@ export default function CahierParents({
             /* haut · droite · bas · gauche — marge gauche élargie pour la
                reliure (perforation / agrafage / spirale) sans rogner le contenu. */
             margin: 7mm 7mm 7mm 16mm;
+            /* ⭐ 15/12, retour d'une maîtresse : il manquait les NUMÉROS DE PAGES.
+               Boîte de marge CSS (Chrome/Edge ≥ 131), en bas au centre. */
+            @bottom-center {
+              content: counter(page);
+              font: 800 11pt Arial, sans-serif;
+              color: #0f172a;
+            }
           }
           .jour-page {
             padding: 0 !important;

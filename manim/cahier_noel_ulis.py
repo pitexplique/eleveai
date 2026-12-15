@@ -213,8 +213,21 @@ def bas_de_page(img, d):
 def pied(d, droite=""):
     d.text((MARGE, H - 140), "eleveai.fr", font=police("ariblk.ttf", 46), fill=BLEU)
     if droite:
+        # À droite du numéro de page (centré) : le texte rapetisse s'il le faut.
         f = police("arialbd.ttf", 44)
+        while d.textlength(droite, font=f) > W - MARGE - (W / 2 + 110):
+            f = police("arialbd.ttf", f.size - 2)
         d.text((W - MARGE - d.textlength(droite, font=f), H - 135), droite, font=f, fill=(120, 130, 150))
+
+
+def numero_de_page(img, n, cy=H - 98):
+    """⭐ 15/12, retour d'une maîtresse : il manquait les NUMÉROS DE PAGES.
+    Une pastille orange, en bas au centre, le numéro en blanc, bien lisible."""
+    d = ImageDraw.Draw(img)
+    r = 62
+    d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], fill=ORANGE)
+    d.text((W / 2, cy + 2), str(n), font=police("ariblk.ttf", 70 if n < 10 else 60), fill=BLANC, anchor="mm")
+    return img
 
 
 def carte(img, d, y0, y1, matiere, numero, consigne, picto):
@@ -739,12 +752,16 @@ def pdf(pages, nom):
 
 def cahier():
     (SORTIE / "pages").mkdir(parents=True, exist_ok=True)
-    pages = [enregistrer(couverture(), "00-couverture"), enregistrer(tableau(), "01-tableau")]
+    # La couverture compte pour la page 1, sans numéro dessiné (comme un livre).
+    pages = [enregistrer(couverture(), "00-couverture"),
+             enregistrer(numero_de_page(tableau(), 2), "01-tableau")]
     for j in JOURS:
-        pages.append(enregistrer(page_jour(j), f"s{j['sem']}-j{j['jour']}"))
+        pages.append(enregistrer(numero_de_page(page_jour(j), len(pages) + 1), f"s{j['sem']}-j{j['jour']}"))
         if j["jour"] == 4:
-            pages.append(enregistrer(fin_de_semaine(j["sem"]), f"s{j['sem']}-medaille"))
-    pages.append(enregistrer(diplome(), "99-diplome"))
+            pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
+                                     f"s{j['sem']}-medaille"))
+    # Le diplôme : dans son cadre, au-dessus de la double bordure.
+    pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
     pdf(pages, "mon-cahier-de-noel.pdf")
 
 
