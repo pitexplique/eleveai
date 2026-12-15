@@ -7,16 +7,20 @@
 # Cahier imprimé SANS réponses ; dernière page = QR vers le corrigé en ligne,
 # qui finit par le QR du Coach (cahier → corrigé → Coach).
 #
-# ⭐ ÂGE : 8-9 ans, lecture plus fluide. Petites histoires de 2 phrases, défis et
+# ⭐ ÂGE : 8-9 ans, lecture plus fluide. Petits problèmes de 2 phrases, défis et
 # énigmes simples, collections, sport, animaux. Gamification du CP : un badge par
 # jour, trois semaines à thème (les animaux, le sport, les énigmes).
 # ⛔ Élève moyen à fragile : une idée par activité, consignes courtes, nombres
 # ≤ 10 000, divisions exactes (signe « ÷ »), fractions ≤ 1.
-# ⛔ La Réunion ≈ 4 % : un seul texte (le Piton de la Fournaise), sur 45 activités.
+# ⛔⛔ 15/12, Frédéric : « ça doit coller au programme de maths de leur classe ».
+# Cahier 100 % MATHS (le français est en pause sur le site) : chaque activité =
+# une notion du programme ci-dessous, notée en commentaire au-dessus du jour.
+# ⭐ 15/12, « ajoute la calligraphie des nombres et chiffres » : `CP.chiffres`
+# sur 5 jours (écrire les nombres en chiffres, modèle bleu + copies grises).
+# ⛔ La Réunion ≈ 4 % : aucun contexte réunionnais ici (sur 45 activités, 0 ou 1).
 # ⛔ Toutes les réponses du corrigé sont CALCULÉES depuis les données (sommes,
-# tables, conversions, périmètres, symétrique, case du quadrillage, ordre
-# alphabétique…), jamais tapées à la main ; seuls les choix de lecture (phrase,
-# unité) portent leur bonne réponse dans la donnée.
+# tables, conversions, périmètres, symétrique, case du quadrillage…), jamais
+# tapées à la main ; seul le choix de l'unité porte sa bonne réponse dans la donnée.
 #
 # ── LES NOTIONS DU CE2 (lib/tutor-v4/knowledge/maths/ce2/, BO 2024) ───────────
 # NOMBRES (BOCE2N1)        lire/écrire ≤ 10 000 (en lettres → en chiffres),
@@ -39,9 +43,6 @@
 # programmation (« consolidation » seulement au CE2 d'après bo.ts) ; addition de
 # fractions et fractions sur droite graduée (au bord du programme, trop dur pour
 # un élève fragile en vacances).
-# FRANÇAIS (1 activité/jour) : lire une petite histoire, homophones a/à, et/est,
-# son/sont, on/ont, présent (être, avoir, 1er groupe, aller, faire), verbes et
-# noms, ordre alphabétique.
 #
 # ── USAGE ─────────────────────────────────────────────────────────────────────
 #   python manim/cahier_ce2_vacances.py         → le cahier entier + le corrigé
@@ -51,7 +52,6 @@
 
 import math
 import sys
-import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -592,7 +592,7 @@ def act_angles(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "J'entoure les angles droits.", "📐")
     n_ = len(a["angles"])
     pas = (W - 2 * MARGE) / n_
-    L = min(pas * 0.5, (bas - haut - 140) * 0.7)
+    L = min(pas * 0.45, (bas - haut - 140) * 0.7)
     cy = haut + (bas - haut - 80) / 2
     for i, (deg, rot) in enumerate(a["angles"]):
         a1, a2 = math.radians(rot), math.radians(rot + deg)
@@ -611,7 +611,7 @@ def act_angles(img, d, y0, a):
                  (ox + u2[0] * s, oy + u2[1] * s)]
             d.line(q, fill=ROUGE_C, width=7)
             cxm, cym = MARGE + pas * (i + 0.5), cy
-            N.entoure_rouge(d, cxm - pas * 0.46, cym - L * 0.78, cxm + pas * 0.46, cym + L * 0.78)
+            N.entoure_rouge(d, cxm - pas * 0.43, cym - L * 0.8, cxm + pas * 0.43, cym + L * 0.8)
     rappel(d, "Astuce : le coin d'une feuille est un angle droit. Je le pose sur chaque angle.", bas - 55)
 
 
@@ -752,74 +752,6 @@ def act_probleme(img, d, y0, a):
     ligne(d, x0, y + 85, f"Réponse : ☐ {a['unite']}".strip(), fr, reps=[fmt(rep)])
 
 
-# ── FRANÇAIS ──────────────────────────────────────────────────────────────────
-def act_trou(img, d, y0, a):
-    """« Le chat [a] faim. » : la case à la place du mot entre crochets."""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a["consigne"], "✏️")
-    f = police("comicbd.ttf", 80)
-    mots_rep = [l.split("[")[1].split("]")[0] for l in a["lignes"]]
-    wc = max(d.textlength(m, font=f) for m in mots_rep) + 80
-    for l, cy in zip(a["lignes"], N.lignes(haut, bas, len(a["lignes"]))):
-        avant, reste = l.split("[")
-        mot, apres = reste.split("]")
-        x = MARGE + 110
-        if avant:
-            d.text((x, cy), avant.rstrip(), font=f, fill=NAVY, anchor="lm")
-            x += d.textlength(avant.rstrip(), font=f) + 25
-        d.rounded_rectangle([x, cy - 62, x + wc, cy + 62], radius=24, outline=NAVY, width=6, fill=BLANC)
-        if N.CORRIGE:
-            d.text((x + wc / 2, cy), mot, font=f, fill=ROUGE_C, anchor="mm")
-        x += wc + 25
-        aide = ""
-        if "(" in apres:
-            apres, aide = apres.split("(")
-            aide = "(" + aide
-        d.text((x, cy), apres.strip(), font=f, fill=NAVY, anchor="lm")
-        if aide:
-            x += d.textlength(apres.strip(), font=f) + 40
-            d.text((x, cy), aide, font=police("comicbd.ttf", 64), fill=VIOLET, anchor="lm")
-        assert x < W - MARGE - 80, l
-
-
-def act_entoure_mots(img, d, y0, a):
-    """« J'entoure les verbes. » : les mots marqués d'une * sont les bons."""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a["consigne"], "🔎")
-    f = police("comicbd.ttf", 84)
-    for l, cy in zip(a["lignes"], N.lignes(haut, bas, len(a["lignes"]))):
-        x = MARGE + 110
-        for m in l.split():
-            bon = m.startswith("*")
-            m = m.lstrip("*")
-            lm = d.textlength(m, font=f)
-            d.text((x, cy), m, font=f, fill=NAVY, anchor="lm")
-            if N.CORRIGE and bon:
-                mot = m.rstrip(".,!?")
-                lmot = d.textlength(mot, font=f)
-                N.entoure_rouge(d, x - 28, cy - 68, x + lmot + 28, cy + 68, ep=8)
-            x += lm + d.textlength(" ", font=f) + 18
-        assert x < W - MARGE, l
-
-
-def _cle_alpha(m):
-    return unicodedata.normalize("NFD", m).encode("ascii", "ignore").decode().lower()
-
-
-def act_alphabet(img, d, y0, a):
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], "Je numérote dans l'ordre alphabétique.", "🔤")
-    mots = a["mots"]
-    rangs = sorted(mots, key=_cle_alpha)
-    pas = (W - 2 * MARGE - 80) / len(mots)
-    f = police("comicbd.ttf", 76)
-    y = haut + (bas - haut - 420) / 2
-    for i, (m, e) in enumerate(zip(mots, a["emojis"])):
-        cx = MARGE + 40 + pas * (i + 0.5)
-        emoji(img, e, cx, y + 60, 115)
-        texte_centre(d, m, cx, y + 125, f, NAVY)
-        case(d, cx - 68, y + 280, 136, 136)
-        if N.CORRIGE:
-            rouge(d, cx, y + 348, rangs.index(m) + 1, 136)
-
-
 _MESURE = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 
 
@@ -851,11 +783,6 @@ N.ACTIVITES.update({
     "reperage": (act_reperage, lambda a: 320 + 150 * a["taille"][1]),
     "diagramme": (act_diagramme, lambda a: 860),
     "probleme": (act_probleme, lambda a: (600 if a.get("calcul", True) else 430) + 98 * _nb_lignes(a["texte"], 74)),
-    # la petite histoire du CP : sa hauteur réelle (2 ou 3 lignes de texte au CE2)
-    "phrase": (CP.act_phrase, lambda a: 620 + 112 * _nb_lignes(a["texte"], 84)),
-    "trou": (act_trou, lambda a: 200 + 150 * len(a["lignes"])),
-    "entoure_mots": (act_entoure_mots, lambda a: 200 + 180 * len(a["lignes"])),
-    "alphabet": (act_alphabet, lambda a: 680),
 })
 
 
@@ -881,10 +808,6 @@ def symetrie(*m): return {"type": "symetrie", "motif": list(m)}
 def reperage(consigne, taille, objets, *q): return {"type": "reperage", "consigne": consigne, "taille": taille, "objets": objets, "questions": list(q)}
 def diagramme(consigne, unite_, donnees, *q): return {"type": "diagramme", "consigne": consigne, "unite": unite_, "donnees": donnees, "questions": list(q)}
 def probleme(picto, texte, unite_, op, **kw): return {"type": "probleme", "picto": picto, "texte": texte, "unite": unite_, "op": op, **kw}
-def trou(consigne, *l): return {"type": "trou", "consigne": consigne, "lignes": list(l)}
-def entoure_mots(consigne, *l): return {"type": "entoure_mots", "consigne": consigne, "lignes": list(l)}
-def alphabet(mots, emojis): return {"type": "alphabet", "mots": mots, "emojis": emojis}
-phrase = CP.phrase
 
 
 # ── LES 15 JOURS ──────────────────────────────────────────────────────────────
@@ -893,72 +816,81 @@ CP.SEMAINES = SEMAINES  # CP.JD et CP.tableau lisent les semaines du module CP
 JD = CP.JD
 M = " "  # l'espace des milliers
 
+chiffres = CP.chiffres  # la calligraphie des nombres (réglure, modèle bleu, points verts)
+
+# Notions : N = nombres, C = calcul, F = fractions, P = problèmes, M = grandeurs
+# et mesures, G = espace et géométrie, D = données (codes de bo.ts).
 JOURS = [
     # ── Semaine 1 : les animaux ──
+    # N lire/écrire ≤ 10 000 (lettres → chiffres) · C tables 2-3-4-5 · N écrire les nombres (calligraphie)
     JD(1, 1, "le dresseur de nombres",
        lettres(1250, 3408, 7090),
        calc("4 × 5", "3 × 7", "5 × 8", "2 × 9", "4 × 6", "3 × 9", consigne="Je calcule. Je pense aux tables."),
-       phrase("Le guépard court très vite. Il peut courir plus vite qu'une voiture en ville !",
-              "Qui court très vite ?", "le guépard", "la voiture", "le lion")),
+       chiffres("1 250", "3 408")),
+    # C addition et soustraction posées · N suites · P problème de comparaison
     JD(1, 2, "le roi des retenues",
        pose("356 + 478", "605 − 247", "1248 + 2375"),
        suite((250, 300, 350), (1000, 2000, 3000), (90, 85, 80)),
-       trou("Je complète avec a ou à.", "Le chat [a] faim.", "Il court [à] la cuisine.",
-            "Le chien [a] un gros os.", "Il joue [à] la balle.")),
+       probleme("🦁", "Au zoo, le lion pèse 190 kg et la lionne 130 kg. Combien de kilos le lion pèse-t-il "
+                     "de plus que la lionne ?", "kg", "190 − 130")),
+    # N milliers, centaines, dizaines, unités · P une étape (masses) · N écrire les nombres (calligraphie)
     JD(1, 3, "le soigneur",
        decompose(3405, 7062, 9830),
        probleme("🐘", "Au zoo, l'éléphant mange 48 kg de foin le matin et 36 kg le soir. "
                      "Combien de kilos mange-t-il dans la journée ?", "kg", "48 + 36"),
-       alphabet(["zèbre", "lion", "girafe", "panda", "koala"], ["🦓", "🦁", "🦒", "🐼", "🐨"])),
+       chiffres("7 062", "9 830")),
+    # M lire l'heure (h et min) · N comparer ≤ 10 000 · C partages et ÷
     JD(1, 4, "l'horloger du zoo",
        heure((7, 30, "🥣"), (10, 15, "🐧"), (3, 45, "🦒")),
        comparer((f"2{M}340", f"2{M}430"), (f"5{M}008", f"5{M}080"), (f"9{M}999", f"10{M}000"),
                 (f"6{M}150", f"6{M}105")),
-       trou("Je complète avec et ou est.", "Le hibou [est] dans l'arbre.", "Le lapin [et] la tortue jouent.",
-            "La tortue [est] très lente.", "Le lapin court [et] saute.")),
+       partage(("🐟", 24, 4, "phoques", "Chaque phoque a"), ("🥕", 15, 3, "lapins", "Chaque lapin a"))),
+    # C table de 6 · F lire une fraction · G symétrie axiale (le papillon)
     JD(1, 5, "le champion des tables",
        table(6, 3, 7, 1, 9, 5, 10, 2, 8, 4, 6),
        lis(("disque", 1, 4), ("barre", 2, 3), ("disque", 3, 8)),
-       phrase("Le dauphin ne dort jamais tout entier. Une moitié de son cerveau se repose, l'autre surveille.",
-              "Comment dort le dauphin ?", "à moitié", "sur le sable")),
+       symetrie("....", "oo..", "ooo.", ".oon", "..on", ".oon", "ooo.", "oo..")),
     # ── Semaine 2 : le sport ──
+    # D diagramme en barres · C × 10 et × 100 · N écrire les nombres (calligraphie)
     JD(2, 1, "le buteur",
        diagramme("Les buts du tournoi : je lis le diagramme.", "buts",
                  [("Léa", 6), ("Sami", 9), ("Noé", 4), ("Inès", 7)],
                  ("val", "Sami"), ("total",), ("ecart", "Sami", "Noé")),
        calc("23 × 10", "45 × 10", "7 × 100", "12 × 100", "80 × 10", "30 × 100",
             consigne="Je multiplie par 10, par 100."),
-       trou("Je conjugue au présent.", "Tu [marques] un but. (marquer)", "Nous [jouons] au basket. (jouer)",
-            "Vous [êtes] une équipe. (être)", "Ils [ont] des maillots bleus. (avoir)")),
+       chiffres("2 500", "6 090")),
+    # N droite graduée jusqu'à 10 000 · M longueurs (m, cm, km, mm) · M heures et minutes
     JD(2, 2, "le coureur",
        droite(0, 10000, 1000, [0, 5000, 10000], (3000, "🏃"), (8000, "🚴"),
               consigne="La course de 10 km : j'écris les mètres de chacun."),
        convertir(("1 m", "cm"), ("3 m", "cm"), ("2 km", "m"), ("1 m 50 cm", "cm"), ("4 cm", "mm"),
                  ("1 km 200 m", "m"), consigne="Je convertis les longueurs."),
-       entoure_mots("J'entoure les verbes.", "Le coureur *saute la haie.", "Les filles *nagent dans la piscine.",
-                    "Tom *lance le ballon très loin.")),
+       heure((9, 0, "🏁"), (9, 40, "🏃"), (10, 25, "🏅"))),
+    # G angles droits · M périmètre · P multiplication (groupes égaux)
     JD(2, 3, "l'arbitre",
        angles((90, 10), (60, 0), (90, 205), (130, 25), (45, 100)),
        perimetre(("rectangle", 9, 5), ("triangle", 6, 5, 4), ("carre", 4),
                  consigne="Je calcule le tour de chaque terrain (le périmètre)."),
-       phrase("Pendant le match, l'arbitre siffle une faute. Le joueur reçoit un carton jaune.",
-              "Quelle couleur a le carton ?", "rouge", "jaune", "vert", bon=1)),
+       probleme("⚽", "Une équipe de foot a 11 joueurs. Au tournoi, il y a 4 équipes. "
+                     "Combien de joueurs en tout ?", "joueurs", "11 × 4")),
+    # C soustraction et multiplication posées · M durées (h → min) · N écrire les nombres (calligraphie)
     JD(2, 4, "le marathonien",
        pose("736 − 458", "214 × 3", "128 × 4"),
        probleme("🏃", "Lina court un marathon. Elle court pendant 3 heures et 20 minutes. "
                      "Combien de minutes court-elle en tout ? (1 h = 60 min)", "min", "3 × 60 + 20"),
-       trou("Je complète avec son ou sont.", "Le nageur met [son] bonnet.", "Les joueurs [sont] prêts.",
-            "Elle range [son] vélo.", "Les ballons [sont] dans le sac.")),
+       chiffres("4 705", "8 016")),
+    # M monnaie (euros et centimes) · C partages et ÷ · N suites
     JD(2, 5, "le capitaine",
        monnaie((500, 200, 50, 20), (1000, 100, 100, 50, 10), (200, 200, 20, 20, 5)),
        partage(("⚽", 20, 4, "équipes", "Chaque équipe a"), ("🍪", 18, 3, "amis", "Chacun a")),
-       alphabet(["tennis", "basket", "judo", "football", "rugby"], ["🎾", "🏀", "🥋", "⚽", "🏉"])),
+       suite((1250, 1500, 1750), (9000, 8000, 7000), (48, 52, 56))),
     # ── Semaine 3 : les énigmes ──
+    # N ranger ≤ 10 000 · F colorier une fraction · N écrire les nombres (calligraphie)
     JD(3, 1, "le collectionneur",
        ranger([2450, 2045, 2504, 2405], [7300, 3700, 7030, 3070]),
        colorie(("disque", 3, 4), ("barre", 2, 5), ("disque", 5, 6)),
-       entoure_mots("J'entoure les noms.", "Ma *sœur range ses *cartes dans un *album.",
-                    "Le petit *chien rapporte la *balle.")),
+       chiffres("5 300", "10 000")),
+    # N décomposer (énigme) · G repérage sur quadrillage · N comparer
     JD(3, 2, "le détective",
        probleme("🕵️", "Je suis un nombre. J'ai 4 milliers, 6 centaines, 0 dizaine et 3 unités. "
                       "Qui suis-je ?", "", "4 × 1000 + 6 × 100 + 0 × 10 + 3", calcul=False,
@@ -966,30 +898,29 @@ JOURS = [
        reperage("La carte du trésor : je lis les cases.", (6, 4),
                 [("🔑", "B", 2), ("💎", "E", 4), ("🦜", "D", 1)],
                 ("ou", "🔑"), ("ou", "💎"), ("ou", "🦜"), ("place", "❌", "F", 2)),
-       phrase("Zoé a perdu sa clé. Elle la retrouve sous le tapis, à côté de la porte.",
-              "Où est la clé ?", "sous le tapis", "dans la boîte")),
+       comparer((f"3{M}099", f"3{M}909"), (f"8{M}500", f"8{M}050"), (f"4{M}000", f"3{M}999"),
+                (f"7{M}070", f"7{M}070"))),
+    # F lire une fraction · M masses, contenances, durées · M monnaie
     JD(3, 3, "le magicien des fractions",
        lis(("barre", 3, 4), ("disque", 2, 6), ("barre", 5, 10)),
        convertir(("2 kg", "g"), ("1 kg 500 g", "g"), ("1 L", "cL"), ("3 L", "dL"), ("2 h", "min"),
                  ("1 h 15 min", "min"), consigne="Je convertis.",
                  rappel="Rappel : 1 kg = 1 000 g ;  1 L = 10 dL = 100 cL ;  1 h = 60 min."),
-       trou("Je complète avec on ou ont.", "Les magiciens [ont] des chapeaux.", "Ce soir, [on] va au spectacle.",
-            "Ils [ont] un lapin blanc.", "À la fin, [on] applaudit fort.")),
+       monnaie((1000, 500, 200, 50), (200, 100, 20, 10, 10), (500, 50, 50, 20, 5))),
+    # G symétrie axiale · M choisir l'unité · G angles droits
     JD(3, 4, "l'architecte",
        symetrie("....", "..mm", ".mmm", "mmjm", ".mmm", "..mm", "...."),
        unite(("🦒", "Une girafe mesure 5", ["cm", "m", "km"], "m"),
              ("🐜", "Une fourmi mesure 4", ["mm", "m", "km"], "mm"),
              ("🍉", "Une pastèque pèse 3", ["g", "kg", "t"], "kg")),
-       trou("Je conjugue au présent.", "Les maçons [posent] les briques. (poser)",
-            "L'architecte [dessine] le plan. (dessiner)", "Vous [allez] au chantier. (aller)",
-            "Ils [font] une maquette. (faire)")),
+       angles((90, 60), (100, 0), (90, 0), (30, 20), (90, 135))),
+    # C tables, ÷, compléments à 100 et 1 000 · P deux étapes · C table de 8
     JD(3, 5, "le héros du CM1",
        calc("7 × 8", "9 × 6", "36 ÷ 4", "45 ÷ 5", "65 + ☐ = 100", f"250 + ☐ = 1{M}000",
             consigne="Le grand défi du calcul !"),
        probleme("🧩", "Pour sa collection, Malo a 3 albums de 25 cartes. Il donne 15 cartes à sa sœur. "
                      "Combien de cartes lui reste-t-il ?", "cartes", "3 × 25 − 15"),
-       phrase("Le Piton de la Fournaise est un volcan de La Réunion. Sa lave coule parfois jusqu'à la mer.",
-              "Où coule la lave ?", "jusqu'à la mer", "dans la neige")),
+       table(8, 4, 9, 2, 7, 10, 5, 1, 8, 3, 6)),
 ]
 CP.JOURS = JOURS
 
@@ -1020,8 +951,8 @@ def couverture():
 
 
 SAIS_FAIRE = {
-    1: [("🔢", "Je lis les nombres jusqu'à 10 000."), ("✏️", "Je choisis a ou à, et ou est.")],
-    2: [("⚽", "Je lis un diagramme, je mesure."), ("✏️", "Je conjugue au présent.")],
+    1: [("🔢", "Je lis les nombres jusqu'à 10 000."), ("➕", "Je pose les additions, les soustractions.")],
+    2: [("⚽", "Je lis un diagramme, je mesure."), ("📐", "Je trouve les angles droits.")],
     3: [("🧩", "Je résous des énigmes !"), ("🍕", "Je lis et je colorie les fractions.")],
 }
 
