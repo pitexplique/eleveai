@@ -8,57 +8,60 @@
 # (lib/tutor-v4/knowledge/maths/4e : notions.ts, bo.ts, bo-objectifs.ts,
 # microSkills.ts), pour un élève de 13-14 ans moyen à fragile.
 #
-# ⭐ L'ÂGE (13-14 ans) : presque des lycéens. Ton complice, jamais enfantin.
-# Habillage JEU VIDÉO comme le 6e (3 mondes × 5 niveaux, un succès par niveau,
-# un boss à la fin de chaque monde), et leurs envies :
-#   Monde 1 « Mon téléphone »   : forfait, stockage en Go, batterie, streaming,
-#                                  temps d'écran, photos, mot de passe ;
-#   Monde 2 « Sport et e-sport » : chronos, foot, skate, sneakers et soldes,
-#                                  gains de tournoi, loot box ;
-#   Monde 3 « L'escape game »    : enquête, petits boulots (baby-sitting, lavage
-#                                  de voitures), plan d'architecte, codes, coffre.
+# ⭐ L'ÂGE (13-14 ans) : « attention en 4e ils deviennent des ados » (Frédéric,
+# 15/12). Ton d'ado à ado, jamais enfantin : pas de « bravo ! », pas de badges
+# mignons ; Ti Margo est un complice. Habillage JEU VIDÉO sobre : 4 mondes × 4
+# niveaux, un succès par niveau, un boss à la fin de chaque monde, « Niveau
+# validé », « VICTOIRE ». Les 4 mondes sont SES thèmes (15/12) :
+#   Monde 1 « Musique »          : playlist en Mo/Go, temps d'écoute, streaming,
+#                                  casque, studio, billet de concert, revenus par écoute ;
+#   Monde 2 « Jeux vidéo »       : points de vie (relatifs), carte du jeu (repère),
+#                                  loot box, vaisseau (translation), mot de passe ;
+#   Monde 3 « Basket »           : % de tirs, points à 1-2-3, moyenne sur 5 matchs,
+#                                  gymnase (Pythagore, cosinus), MVP ;
+#   Monde 4 « Surf à La Réunion » : marée à Saint-Leu, budget, surf shop, location
+#                                  de planche, aileron, casier. ⛔ Son idée passe avant
+#                                  la règle des ~4 % de La Réunion, pour ce monde seulement.
 # ⛔ Élèves moyens à fragiles : une idée par activité, des nombres simples, un
-#    rappel en bas de chaque carte, des calculs guidés pas à pas (Pythagore,
-#    équations, Thalès).
-# ⛔ La Réunion ≈ 4 % : aucun contexte réunionnais ici (le 6e en a déjà un).
+#    rappel en bas de chaque carte, des calculs guidés pas à pas.
 #
 # ── LES NOTIONS DE 4e (notions.ts ; micros retenues) ET LES NIVEAUX QUI LES COUVRENT
-# Nombres     relatif_operation (+ − × ÷ des relatifs) ................... N1 N11 (droite)
-#             fraction_nombre (simplifier, fraction → décimal, égales) .... N4
-#             fraction_calcul (+, ×, fraction d'une quantité, inverse) ... N6 N12
+# Nombres     relatif_operation (+ − × ÷ des relatifs) ................... N5 N13 (droite)
+#             fraction_nombre (simplifier, fraction → décimal, égales) .... N3
+#             fraction_calcul (+, ×, fraction d'une quantité) ............ N11 N13
 #             puissance_ecriture (calculer, exposant négatif, notation
-#               scientifique, 10^a × 10^b) ................................. N2 N14
-#             ordre_grandeur (préfixes nano → giga, estimer, vraisemblance) N1 N14
-#             divisibilite (division euclidienne, critères, diviseurs) .... N5
-#             nombre_premier (reconnaître, décomposer) .................... N5
-# Proportion. prop_proportionnalite (tableau, passage à l'unité) ......... N3 N12
-#             prop_ratio (partager selon un ratio) ........................ N9
-#             prop_pourcentages (calcul mental, coefficient multiplicateur) N2 N9
-#             prop_echelle (agrandissement : aires × k², échelle d'un plan) N4 N13
-# Algèbre     litteral_expression (substituer, réduire) .................. N3
-#             litteral_distributivite (simple, double) .................... N8
-#             litteral_identite_remarquable (lien double distributivité) .. N10
+#               scientifique, 10^a × 10^b) ................................. N2 N6
+#             ordre_grandeur (préfixes nano → giga, estimer) .............. N1 N6
+#             divisibilite (division euclidienne, critères, diviseurs) .... N8
+#             nombre_premier (reconnaître, décomposer) .................... N8
+# Proportion. prop_proportionnalite (tableau, passage à l'unité) ......... N1 N15
+#             prop_ratio (partager selon un ratio) ........................ N4
+#             prop_pourcentages (calcul mental, coefficient, réussite) .... N2 N4 N9
+#             prop_echelle (agrandissement : aires × k², échelle d'un plan) N7 N14
+# Algèbre     litteral_expression (substituer, réduire) .................. N3 N9
+#             litteral_distributivite (simple, double) .................... N7
+#             litteral_identite_remarquable ............................... N12
 #             litteral_factorisation (facteur commun, a² − b²) ............ N12
 #             equation_resolution (simple, réduction, distributivité,
-#               problème) ................................................. N3 N10 N15
-# Géométrie   pythagore_theoreme (hypoténuse, réciproque) ................ N7 N15
-#             thales_theoreme (calculer une longueur) ..................... N11
-#             trigo_cosinus (cos = adjacent ÷ hypoténuse, angle) .......... N8
-#             triangle_figure (somme des angles, inégalité triangulaire) .. N8
-#             quadrilatere_parallelogramme (côtés, diagonales) ............ N11
-#             sym_transformation (symétrie centrale, translation) ........ N7 N14
+#               problème) ................................................. N3 N12 N16
+# Géométrie   pythagore_theoreme (hypoténuse, réciproque) ................ N10 N16
+#             thales_theoreme (calculer une longueur) ..................... N15
+#             trigo_cosinus (cos = adjacent ÷ hypoténuse, angle) .......... N11
+#             triangle_figure (somme des angles, inégalité triangulaire) .. N11
+#             quadrilatere_parallelogramme (côtés, diagonales) ............ N15
+#             sym_transformation (symétrie centrale, translation) ........ N6 N10
 # Grandeurs   aire_perimetre + aire_surface (rectangle, parallélogramme,
-#               triangle) ................................................. N7
-#             volume_solide (pavé, pyramide, cylindre) .................... N13
-#             grandeur_composee (vitesse, conversions m² → cm²) ........... N6
-# Espace      reperage (droite graduée, repère du plan, latitude) ........ N4 N11 N13
-#             vision_espace (sections planes, faces et arêtes) ............ N13
+#               triangle) ................................................. N10
+#             volume_solide (pavé, pyramide, cylindre) .................... N14
+#             grandeur_composee (vitesse, conversions m² → cm², €/écoute) . N4 N9
+# Espace      reperage (droite graduée, repère du plan, latitude) ........ N5 N13 N14
+#             vision_espace (sections planes, faces) ...................... N14
 # Données     stat_donnee (lire un diagramme, effectif total) ............. N1
-#             stat_statistique (moyenne, médiane, étendue) ................ N6
-#             proba_experience (probabilité en fraction, contraire) ....... N9
-#             proba_frequence (fréquence observée → probabilité) .......... N10
-#             fonction_dependance (lire un graphique dans les deux sens) .. N2
-# Algorithm.  algo_programmation (variable, si… alors… sinon) ............ N5 N15
+#             stat_statistique (moyenne, médiane, étendue) ................ N9
+#             proba_experience (probabilité en fraction) .................. N5
+#             proba_frequence (fréquence observée → probabilité) .......... N7
+#             fonction_dependance (lire un graphique) ..................... N2 N13
+# Algorithm.  algo_programmation (variable, si… alors… sinon) ............ N8 N16
 # Laissées de côté : les notions masquées « hors programme français »
 # (micros-masquees.ts : médianes et points remarquables, arcs, distance
 # point-droite, théorème des milieux, tangente, inéquations) ; le repère dans
@@ -870,7 +873,7 @@ def act_droite(img, d, y0, a):
             d.ellipse([X(v) - 14, cy - 14, X(v) + 14, cy + 14], fill=ROUGE_CORR)
             d.text((X(v), cy - 50), nom, font=police("ariblk.ttf", 60), fill=ROUGE_CORR, anchor="ms")
     col = (W - 2 * MARGE - 160) / len(a["lire"])
-    ylig = bas - 175
+    ylig = max(bas - 175, cy + 175)
     for k, (nom, v) in enumerate(a["lire"]):
         expr(d, MARGE + 80 + k * col, ylig, f"{nom} = ☐", 70, rep=[F(v)])
     fq = police("comicbd.ttf", 62)
@@ -1159,17 +1162,24 @@ def programme(consigne, variable, essais, *prog, question=None, rappel=None, pic
             "prog": list(prog), "question": question, "rappel": rappel, "picto": picto}
 
 
-# ── LES 15 NIVEAUX ────────────────────────────────────────────────────────────
-MONDES = {1: ("Mon téléphone", "📱"), 2: ("Sport et e-sport", "🏆"), 3: ("L'escape game", "🔐")}
+# ── LES 16 NIVEAUX (4 mondes × 4) ─────────────────────────────────────────────
+MONDES = {1: ("Musique", "🎧"), 2: ("Jeux vidéo", "🎮"), 3: ("Basket", "🏀"), 4: ("Surf à La Réunion", "🏄")}
+NPM = 4          # niveaux par monde ; le dernier de chaque monde est le boss
+NB_MONDES = len(MONDES)
 
 
 def NIV(monde, niveau, succes, *acts):
     return {"sem": monde, "jour": niveau, "succes": succes, "activites": list(acts)}
 
 
+def numero(jour):
+    return (jour["sem"] - 1) * NPM + jour["jour"]
+
+
 # Les données des activités (les réponses rouges en sont CALCULÉES).
-ECRAN = [("Lun", 60), ("Mar", 90), ("Mer", 120), ("Jeu", 45), ("Ven", 105), ("Sam", 150), ("Dim", 180)]
+ECOUTE = [("Lun", 60), ("Mar", 90), ("Mer", 120), ("Jeu", 45), ("Ven", 105), ("Sam", 150), ("Dim", 180)]
 BATTERIE = [(0, 100), (2, 80), (4, 60), (6, 30), (8, 10)]
+MAREE = [(0, 20), (2, 50), (4, 80), (6, 70), (8, 30)]          # hauteur d'eau à Saint-Leu (cm)
 PO = {"o": 0, "ko": 3, "Mo": 6, "Go": 9}
 
 
@@ -1181,16 +1191,18 @@ def pct(p, n):
     return F(p) * n / 100
 
 
-CHRONOS = [12, 16, 13, 18, 16]
-FORFAIT = "10 + 2x"
-FORFAIT_PRIX = 24
-SNEAKERS, SOLDE = 120, 30
+POINTS = [12, 16, 13, 18, 16]                 # mes points sur 5 matchs de basket
+STUDIO = "10 + 2x"
+STUDIO_PRIX = 24
+BILLET, PREVENTE = 120, 30
 GAIN, RATIO = 150, (2, 3)
+ECOUTE_EUR = F(4, 1000)                       # ce que rapporte une écoute (€)
+TIRS, PANIERS = 20, 12
 LOOT = [("rouge", 2), ("bleue", 4), ("jaune", 3)]
 PIECE = [(10, 7), (100, 56), (1000, 498)]
 PROG_HACK = [DRAPEAU, DEMANDER("Ton code ?"), METTRE("résultat", "réponse × 3 − 4"),
              SI("résultat > 20", DIRE("« Accès OK »"), DIRE("« Refusé »"))]
-PROG_COFFRE = [DRAPEAU, DEMANDER("Un nombre ?"), METTRE("code", "(réponse + 3) × 2"),
+PROG_CASIER = [DRAPEAU, DEMANDER("Un nombre ?"), METTRE("code", "(réponse + 3) × 2"),
                SI("code = 20", DIRE("« Ouvert ! »"), DIRE("code"))]
 CODE_FINAL = [("2x + 3", 11), ("3x − 4", 2), ("4(x − 1)", 20)]
 
@@ -1203,38 +1215,36 @@ def nb_billes(coul):
 
 
 TOTAL_LOOT = sum(n for _, n in LOOT)
-
-
-def _total_ecran():
-    return sum(v for _, v in ECRAN)
+HAUTE = max(MAREE, key=lambda p: p[1])
 
 
 JOURS = [
-    # ── Monde 1 : mon téléphone ──
-    # relatif_operation ; ordre_grandeur (préfixes) ; stat_donnee (lire un diagramme)
-    NIV(1, 1, "le geek",
-        trous("nombres", "🌡️", "Je calcule avec les nombres relatifs.",
-              c("(−3) + 5"), c("(−8) + 3"), c("7 − (−2)"), c("(−6) − 4"), c("(−4) × (−5)"), c("12 ÷ (−3)"),
-              rappel="Rappel : 7 − (−2) = 7 + 2. Moins par moins donne plus."),
-        trous("grandeurs", "💾", "ko, Mo, Go : je convertis le stockage.",
+    # ── Monde 1 : musique ──
+    # ordre_grandeur (préfixes) ; stat_donnee (diagramme) ; prop_proportionnalite (tableau)
+    NIV(1, 1, "le mélomane",
+        trous("grandeurs", "💾", "ko, Mo, Go : la mémoire de ma playlist.",
               ("1 ko = ☐ octets", [conv(1, "ko", "o")]), ("1 Go = ☐ Mo", [conv(1, "Go", "Mo")]),
-              ("4 000 Mo = ☐ Go", [conv(4000, "Mo", "Go")]), ("1 Go = 10^☐ octets", [PO["Go"]]),
+              ("4 000 Mo = ☐ Go", [conv(4000, "Mo", "Go")]), ("1 Go = 10^☐ octets", [PO["Go"]]),
               rappel="Rappel : kilo = mille, méga = un million, giga = un milliard."),
-        fig("donnees", "📊", "Mon temps d'écran de la semaine.", "barres",
-            {"barres": ECRAN, "max": 180, "pas": 15, "etiq": 30, "unite": "minutes"},
-            ("Le jour record : ▭", [max(ECRAN, key=lambda b: b[1])[0]]),
-            ("Total : ☐ min", [_total_ecran()]),
-            ("Plus de 100 min : ☐ jours", [sum(1 for _, v in ECRAN if v > 100)]),
+        fig("donnees", "📊", "Mon temps d'écoute de la semaine.", "barres",
+            {"barres": ECOUTE, "max": 180, "pas": 15, "etiq": 30, "unite": "minutes"},
+            ("Le jour record : ▭", [max(ECOUTE, key=lambda b: b[1])[0]]),
+            ("Total : ☐ min", [sum(v for _, v in ECOUTE)]),
+            ("Plus de 100 min : ☐ jours", [sum(1 for _, v in ECOUTE if v > 100)]),
             rappel="Rappel : je lis le haut de chaque barre sur l'axe de gauche (une ligne = 15 min).",
-            h_dessin=640, larg_dessin=1150)),
+            h_dessin=640, larg_dessin=1150),
+        tableau("grandeurs", "🎧", "En streaming, 1 min de son = 2 Mo.",
+                [("Durée (min)", [1, 5, 10, 30, 50]), ("Taille (Mo)", [2 * k for k in (1, 5, 10, 30, 50)])],
+                caches=[(1, 1), (1, 2), (1, 3), (0, 4)],
+                rappel="Rappel : je multiplie par 2 pour descendre, je divise par 2 pour monter.")),
     # prop_pourcentages (calcul mental) ; fonction_dependance (graphique) ; puissance_ecriture
-    NIV(1, 2, "le chargeur",
-        trous("grandeurs", "🔋", "Les pourcentages de tête.",
-              (f"10 % de 80 = ☐", [pct(10, 80)]), (f"20 % de 80 = ☐", [pct(20, 80)]),
-              (f"50 % de 30 = ☐", [pct(50, 30)]), (f"25 % de 60 = ☐", [pct(25, 60)]),
-              (f"5 % de 200 = ☐", [pct(5, 200)]), (f"200 % de 7 = ☐", [pct(200, 7)]),
+    NIV(1, 2, "le DJ",
+        trous("grandeurs", "🔊", "Les pourcentages de tête.",
+              ("10 % de 80 = ☐", [pct(10, 80)]), ("20 % de 80 = ☐", [pct(20, 80)]),
+              ("50 % de 30 = ☐", [pct(50, 30)]), ("25 % de 60 = ☐", [pct(25, 60)]),
+              ("5 % de 200 = ☐", [pct(5, 200)]), ("200 % de 7 = ☐", [pct(200, 7)]),
               rappel="Rappel : 10 % = je divise par 10 ; 20 % = deux fois 10 % ; 50 % = la moitié."),
-        fig("donnees", "📉", "La batterie pendant la journée.", "graphe",
+        fig("donnees", "📉", "La batterie de mon casque sur la journée.", "graphe",
             {"points": BATTERIE, "xmax": 8, "ymax": 100, "pas_y": 10, "etiq_y": 20, "x": "heures",
              "y": "batterie (%)"},
             ("Au bout de 4 h : ☐ %", [interp(BATTERIE, 4)]),
@@ -1245,41 +1255,97 @@ JOURS = [
         trous("nombres", "⚡", "Je calcule les puissances.",
               c("2^3"), c("10^4"), c("(−2)^2"), c("−2^2"), c("10^−2"), c("5^0"),
               rappel="Rappel : 2³ = 2 × 2 × 2 ; 10 puissance −2 = 1 ÷ 100 ; −2² = −(2 × 2).")),
-    # litteral_expression (substituer, réduire) ; prop_proportionnalite (tableau) ; equation_resolution
-    NIV(1, 3, "le forfait",
-        trous("algebre", "📶", "Je calcule et je réduis.",
-              (f"x = 3 : {FORFAIT} = ☐", [ev(FORFAIT, x=3)]), (f"x = 7 : {FORFAIT} = ☐", [ev(FORFAIT, x=7)]),
+    # litteral_expression (substituer, réduire) ; equation_resolution ; fraction_nombre
+    NIV(1, 3, "le producteur",
+        trous("algebre", "🎙️", "Je calcule et je réduis.",
+              (f"x = 3 : {STUDIO} = ☐", [ev(STUDIO, x=3)]), (f"x = 7 : {STUDIO} = ☐", [ev(STUDIO, x=7)]),
               ("3x + 5x = ☐x", list(lin("3x + 5x")[:1])), ("7a − 2a = ☐a", list(lin("7a − 2a", "a")[:1])),
               ("4x + 3 + 2x = ☐x + ☐", list(lin("4x + 3 + 2x"))),
-              intro=f"Forfait : 10 € + 2 € par Go en plus. Prix : {FORFAIT}",
+              intro=f"Le studio : 10 € + 2 € de l'heure. Prix : {STUDIO}",
               rappel="Rappel : 2x = 2 × x. Je regroupe les x ensemble, les nombres ensemble."),
-        tableau("grandeurs", "🎧", "Musique en streaming : 1 min = 2 Mo.",
-                [("Durée (min)", [1, 5, 10, 30, 50]), ("Taille (Mo)", [2 * k for k in (1, 5, 10, 30, 50)])],
-                caches=[(1, 1), (1, 2), (1, 3), (0, 4)],
-                rappel="Rappel : je multiplie par 2 pour descendre, je divise par 2 pour monter."),
         trous("algebre", "🧩", "Je résous les équations.",
               ("x + 7 = 15 → x = ☐", [resout("x + 7", 15)]), ("3x = 24 → x = ☐", [resout("3x", 24)]),
               ("5x − 3 = 12 → x = ☐", [resout("5x − 3", 12)]),
-              (f"{FORFAIT} = {FORFAIT_PRIX} → 2x = ☐ → x = ☐",
-               [FORFAIT_PRIX - lin(FORFAIT)[1], resout(FORFAIT, FORFAIT_PRIX)]),
-              cols=1, rappel="Rappel : j'enlève (ou j'ajoute) la même chose des deux côtés, puis je divise.")),
-    # prop_echelle (agrandissement) ; fraction_nombre ; reperage (repère du plan)
-    NIV(1, 4, "le photographe",
-        trous("grandeurs", "📸", "J'agrandis ma photo : rapport 2.",
-              ("Nouvelle photo : ☐ cm sur ☐ cm", [10 * 2, 15 * 2]),
-              ("Aire : ☐ cm² avant, ☐ cm² après", [10 * 15, (10 * 2) * (15 * 2)]),
-              ("L'aire est multipliée par ☐", [F((10 * 2) * (15 * 2), 10 * 15)]),
-              cols=1, intro="Ma photo fait 10 cm sur 15 cm. Je l'agrandis × 2.",
-              rappel="Rappel : longueurs × 2, aires × 2 × 2 = × 4."),
-        trous("fractions", "🍰", "Je simplifie, j'écris autrement.",
+              (f"{STUDIO} = {STUDIO_PRIX} → 2x = ☐ → x = ☐",
+               [STUDIO_PRIX - lin(STUDIO)[1], resout(STUDIO, STUDIO_PRIX)]),
+              cols=1, rappel="Rappel : j'enlève (ou j'ajoute) la même chose des deux côtés, puis je divise."),
+        trous("fractions", "🎼", "Je simplifie, j'écris autrement.",
               cf("12/18"), cf("15/20"), c("3/4"), ("2/5 = ☐/10", [F(2, 5) * 10]),
-              rappel="Rappel : simplifier, c'est diviser en haut et en bas par le même nombre."),
+              rappel="Rappel : simplifier, c'est diviser en haut et en bas par le même nombre.")),
+    # Boss : prop_pourcentages (coefficient) ; prop_ratio ; grandeurs (revenus par écoute)
+    NIV(1, 4, "la tête d'affiche",
+        trous("grandeurs", "🎤", f"Le billet de concert à {BILLET} € : −{PREVENTE} % en prévente.",
+              (f"30 % de {BILLET} = ☐ €", [pct(PREVENTE, BILLET)]),
+              ("Prix en prévente : ☐ €", [BILLET - pct(PREVENTE, BILLET)]),
+              ("Baisser de 30 % = × ☐", [1 - F(PREVENTE, 100)]), ("Augmenter de 10 % = × ☐", [1 + F(10, 100)]),
+              rappel="Rappel : baisser de 30 %, il reste 70 %, donc × 0,7."),
+        trous("probleme", "🎸", "Je partage selon un ratio.",
+              ("Nombre de parts : ☐", [sum(RATIO)]), ("Une part : ☐ €", [F(GAIN, sum(RATIO))]),
+              ("Léa : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[0]]), ("Sam : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[1]]),
+              intro=f"Le duo Léa et Sam gagne {GAIN} €, ratio {RATIO[0]} : {RATIO[1]}.",
+              rappel="Rappel : ratio 2 : 3 → 2 parts pour Léa, 3 parts pour Sam."),
+        trous("grandeurs", "💸", "Une écoute rapporte 0,004 € à l'artiste.",
+              ("1 000 écoutes = ☐ €", [ECOUTE_EUR * 1000]),
+              ("1 million d'écoutes = ☐ €", [ECOUTE_EUR * 10 ** 6]),
+              ("Pour gagner 100 € : ☐ écoutes", [100 / ECOUTE_EUR]),
+              cols=1, rappel="Rappel : 1 000 × 0,004 = 4. Pour 100 €, je divise : 100 ÷ 0,004.")),
+
+    # ── Monde 2 : jeux vidéo ──
+    # relatif_operation (points de vie) ; reperage (repère du plan) ; proba_experience
+    NIV(2, 1, "le gamer",
+        trous("nombres", "❤️", "Points de vie : je calcule avec les relatifs.",
+              c("(−3) + 5"), c("(−8) + 3"), c("7 − (−2)"), c("(−6) − 4"), c("(−4) × (−5)"), c("12 ÷ (−3)"),
+              rappel="Rappel : 7 − (−2) = 7 + 2. Moins par moins donne plus."),
         {"type": "q4_repere", "consigne": "La carte du jeu : où sont les joueurs ?", "picto": "📍", "m": 4,
          "lire": [("A", 3, 2, "🎮"), ("B", -3, 1, "👾"), ("C", -2, -3, "🧟"), ("D", 2, -4, "🏁")],
          "placer": [("E", 1, 3), ("F", -4, -1)],
-         "rappel": "Rappel : d'abord l'abscisse (→), puis l'ordonnée (↑)."}),
-    # Boss : divisibilite (critères, division euclidienne, diviseurs) ; nombre_premier ; algo_programmation
-    NIV(1, 5, "le hacker",
+         "rappel": "Rappel : d'abord l'abscisse (→), puis l'ordonnée (↑)."},
+        fig("donnees", "🎁", "La loot box : je tire un objet au hasard.", "sac",
+            {"billes": LOOT, "legende": "jaune = légendaire"},
+            ("P(jaune) = ☐/☐", [nb_billes("jaune"), TOTAL_LOOT]),
+            ("P(pas rouge) = ☐/☐", [TOTAL_LOOT - nb_billes("rouge"), TOTAL_LOOT]),
+            Q("Tirer une verte est :", ["impossible", "possible", "certain"], 0 if nb_billes("verte") == 0 else 1),
+            rappel="Rappel : probabilité = cas favorables ÷ cas possibles.", h_dessin=720, larg_dessin=700)),
+    # puissance_ecriture (notation scientifique) ; ordre_grandeur ; sym_transformation (translation)
+    NIV(2, 2, "le speedrunner",
+        trous("nombres", "🚀", "La notation scientifique.",
+              ("45 000 = 4,5 × 10^☐", [4]), ("300 000 000 = 3 × 10^☐", [8]), ("0,002 = 2 × 10^☐", [-3]),
+              c("6 × 10^3"), ("10^3 × 10^2 = 10^☐", [3 + 2]),
+              cols=2, rappel="Rappel : 10 puissance 4 = 10 000 (4 zéros) ; 10 puissance −3 = 0,001."),
+        choix("nombres", "🔭", "Les ordres de grandeur : j'entoure.",
+              ("Un virus mesure environ", ["100 nm", "100 m", "100 km"], 0),
+              ("398 × 21 ≈", OPTS_398, OPTS_398.index(fmt(400 * 20))),
+              ("Nombre d'habitants sur Terre :", ["8 millions", "8 milliards"], 1),
+              ("1 nanomètre (nm) =", ["un milliardième de m", "mille m"], 0),
+              rappel="Rappel : nano = un milliardième ; giga = un milliard."),
+        {"type": "q4_translation", "consigne": "Je fais glisser le vaisseau en suivant la flèche.", "picto": "🕹️",
+         "cols": 16, "rangs": 6, "vecteur": (9, 1), "depart": (1, 5),
+         "sprite": {(1, 2): "violet", (2, 1): "violet", (2, 2): "violet", (2, 3): "violet", (3, 2): "jaune",
+                    (4, 2): "violet", (3, 1): "rouge", (3, 3): "rouge"},
+         "rappel": "Rappel : chaque carreau du vaisseau avance comme la flèche (9 à droite, 1 en bas)."}),
+    # prop_echelle (agrandissement) ; proba_frequence ; litteral_distributivite
+    NIV(2, 3, "le stratège",
+        trous("grandeurs", "🖼️", "J'agrandis ma capture d'écran : rapport 2.",
+              ("Nouvelle image : ☐ cm sur ☐ cm", [10 * 2, 15 * 2]),
+              ("Aire : ☐ cm² avant, ☐ cm² après", [10 * 15, (10 * 2) * (15 * 2)]),
+              ("L'aire est multipliée par ☐", [F((10 * 2) * (15 * 2), 10 * 15)]),
+              cols=1, intro="Ma capture fait 10 cm sur 15 cm. Je l'imprime × 2.",
+              rappel="Rappel : longueurs × 2, aires × 2 × 2 = × 4."),
+        tableau("donnees", "🪙", "Le jeu lance une pièce : la fréquence de pile.",
+                [("Lancers", [n for n, _ in PIECE]), ("Pile", [p for _, p in PIECE]),
+                 ("Fréquence", [F(p, n) for n, p in PIECE])],
+                caches=[(2, 0), (2, 1), (2, 2)],
+                questions=[Q("Plus je lance, plus elle s'approche de :", ["0,2", "0,5", "0,9"],
+                             ["0,2", "0,5", "0,9"].index(fmt(F(1, 2))))],
+                rappel="Rappel : fréquence = nombre de pile ÷ nombre de lancers.", lab=440),
+        trous("algebre", "🧮", "Je développe.",
+              ("3(x + 4) = ☐x + ☐", list(lin("3(x + 4)"))),
+              ("5(2x − 1) = ☐x − ☐", [lin("5(2x − 1)")[0], -lin("5(2x − 1)")[1]]),
+              ("(x + 2)(x + 3) = x^2 + ☐x + ☐", list(quad("(x + 2)(x + 3)")[1:])),
+              ("(x + 1)(x + 4) = x^2 + ☐x + ☐", list(quad("(x + 1)(x + 4)")[1:])),
+              cols=1, rappel="Rappel : 3(x + 4) = 3 × x + 3 × 4. Chaque terme multiplie chaque terme.")),
+    # Boss : divisibilite ; nombre_premier ; algo_programmation
+    NIV(2, 4, "le hacker",
         choix("nombres", "🔐", "Vrai ou faux ? J'entoure.",
               ("471 est divisible par 3.", ["vrai", "faux"], oui_non(471 % 3 == 0)),
               ("2 035 est divisible par 2.", ["vrai", "faux"], oui_non(2035 % 2 == 0)),
@@ -1294,34 +1360,37 @@ JOURS = [
         programme("Le mot de passe : je joue le programme.", "résultat", [5, 8, 10], *PROG_HACK,
                   rappel="Rappel : > veut dire « plus grand que ». 20 > 20 est faux !", picto="💻")),
 
-    # ── Monde 2 : sport et e-sport ──
-    # grandeur_composee ; stat_statistique ; fraction_calcul
-    NIV(2, 1, "le sprinteur",
+    # ── Monde 3 : basket ──
+    # prop_pourcentages (réussite) + litteral_expression (points) ; stat_statistique ; grandeur_composee
+    NIV(3, 1, "le shooteur",
+        trous("grandeurs", "🏀", "Mes tirs et mes points.",
+              (f"{PANIERS} tirs réussis sur {TIRS} = ☐ %", [F(PANIERS, TIRS) * 100]),
+              ("9 lancers francs sur 10 = ☐ %", [F(9, 10) * 100]),
+              ("60 % de réussite sur 30 tirs = ☐ paniers", [pct(60, 30)]),
+              ("2 paniers à 3 pts, 5 à 2 pts, 4 lancers francs = ☐ pts", [2 * 3 + 5 * 2 + 4 * 1]),
+              cols=1, rappel="Rappel : 12 sur 20 = 12 ÷ 20 = 0,6 = 60 %."),
+        fig("donnees", "📋", "Mes points sur 5 matchs.", "tuiles",
+            {"emoji": "⛹️", "titre": "Points marqués à chaque match", "valeurs": POINTS},
+            ("Moyenne : ☐ pts", [F(sum(POINTS), len(POINTS))]),
+            ("Médiane : ☐ pts", [sorted(POINTS)[len(POINTS) // 2]]),
+            ("Étendue : ☐ pts", [max(POINTS) - min(POINTS)]),
+            rappel="Rappel : médiane = je range dans l'ordre, je prends celle du milieu.",
+            h_dessin=600, larg_dessin=1000),
         trous("grandeurs", "⏱️", "Vitesses et unités.",
               ("100 m en 10 s : ☐ m/s", [F(100, 10)]), ("60 km en 2 h : ☐ km/h", [F(60, 2)]),
               ("1 m² = ☐ cm²", [100 * 100]), ("2 h 30 min = ☐ min", [2 * 60 + 30]),
               intro="vitesse = distance ÷ durée",
-              rappel="Rappel : 1 m = 100 cm, donc 1 m² = 100 × 100 cm²."),
-        fig("donnees", "🏃", "Mes chronos au 100 m.", "tuiles",
-            {"emoji": "🏃", "titre": "Mes 5 courses (en secondes)", "valeurs": CHRONOS},
-            ("Moyenne : ☐ s", [F(sum(CHRONOS), len(CHRONOS))]),
-            ("Médiane : ☐ s", [sorted(CHRONOS)[len(CHRONOS) // 2]]),
-            ("Étendue : ☐ s", [max(CHRONOS) - min(CHRONOS)]),
-            rappel="Rappel : médiane = je range dans l'ordre, je prends celle du milieu.",
-            h_dessin=600, larg_dessin=1000),
-        trous("fractions", "🍕", "Je calcule avec les fractions.",
-              cf("1/4 + 2/4"), cf("1/2 + 1/4"), cf("2/3 + 1/6"), cf("2/3 × 3/5"),
-              rappel="Rappel : pour additionner, même dénominateur (1/2 = 2/4). Pour multiplier : haut × haut, bas × bas.")),
+              rappel="Rappel : 1 m = 100 cm, donc 1 m² = 100 × 100 cm².")),
     # pythagore_theoreme ; aire_perimetre + aire_surface ; sym_transformation (symétrie centrale)
-    NIV(2, 2, "le footeux",
-        fig("geometrie", "⚽", "Le terrain de foot à 5 : la diagonale.", "rectangle",
+    NIV(3, 2, "le meneur",
+        fig("geometrie", "📐", "Je traverse le gymnase en diagonale.", "rectangle",
             {"ab": 4, "ac": 3, "labels": {"AB": "40 m", "AC": "30 m", "BC": "?"}},
             ("BC^2 = AB^2 + AC^2", []),
             ("BC^2 = 40^2 + 30^2 = ☐", [ev("40^2 + 30^2")]),
             ("BC = ☐ m", [int(math.isqrt(int(ev("40^2 + 30^2"))))]),
             rappel="Rappel : Pythagore, le carré du grand côté = la somme des carrés des deux autres.",
             h_dessin=500, larg_dessin=900),
-        figures("grandeurs", "🥅", "Périmètres et aires.",
+        figures("grandeurs", "📏", "Périmètres et aires.",
                 {"nom": "Rectangle", "forme": "rect", "dessin": (8, 5), "cotes": ["8 cm", "5 cm"],
                  "q": [("P = ☐ cm", 2 * (8 + 5)), ("A = ☐ cm²", 8 * 5)]},
                 {"nom": "Parallélogramme", "forme": "para", "dessin": (6, 4), "cotes": ["6 cm", "4 cm"],
@@ -1330,9 +1399,9 @@ JOURS = [
                  "q": [("A = ☐ cm²", F(6 * 4, 2))]},
                 rappel="Rappel : parallélogramme = base × hauteur ; triangle = base × hauteur ÷ 2."),
         S6.symetrie("b....", "bb...", "bbbbj", "rrrrr")),
-    # trigo_cosinus ; triangle_figure (angles, inégalité triangulaire) ; litteral_distributivite
-    NIV(2, 3, "le skateur",
-        fig("geometrie", "🛹", "La rampe de skate : le cosinus.", "rectangle",
+    # trigo_cosinus ; triangle_figure (angles, inégalité triangulaire) ; fraction_calcul
+    NIV(3, 3, "le pivot",
+        fig("geometrie", "🏟️", "La rampe d'accès du gymnase : le cosinus.", "rectangle",
             {"ab": 4, "ac": 3, "angle_B": True, "labels": {"AB": "4 m", "BC": "5 m"}},
             ("cos B = côté adjacent ÷ hypoténuse", []),
             ("cos B = ☐/☐ = ☐", [4, 5, F(4, 5)]),
@@ -1345,89 +1414,51 @@ JOURS = [
             Q("5, 6 et 8 cm : constructible ?", ["oui", "non"], oui_non(5 + 6 > 8)),
             rappel="Rappel : les 3 angles font 180°. Le grand côté < la somme des deux autres.",
             h_dessin=560, larg_dessin=820),
-        trous("algebre", "🧮", "Je développe.",
-              ("3(x + 4) = ☐x + ☐", list(lin("3(x + 4)"))),
-              ("5(2x − 1) = ☐x − ☐", [lin("5(2x − 1)")[0], -lin("5(2x − 1)")[1]]),
-              ("(x + 2)(x + 3) = x^2 + ☐x + ☐", list(quad("(x + 2)(x + 3)")[1:])),
-              ("(x + 1)(x + 4) = x^2 + ☐x + ☐", list(quad("(x + 1)(x + 4)")[1:])),
-              cols=1, rappel="Rappel : 3(x + 4) = 3 × x + 3 × 4. Chaque terme multiplie chaque terme.")),
-    # prop_pourcentages (soldes, coefficient) ; prop_ratio ; proba_experience
-    NIV(2, 4, "le sneakerhead",
-        trous("grandeurs", "👟", f"Les sneakers à {SNEAKERS} € sont soldées à −{SOLDE} %.",
-              (f"30 % de {SNEAKERS} = ☐ €", [pct(SOLDE, SNEAKERS)]),
-              ("Prix soldé : ☐ €", [SNEAKERS - pct(SOLDE, SNEAKERS)]),
-              ("Baisser de 30 % = × ☐", [1 - F(SOLDE, 100)]), ("Augmenter de 10 % = × ☐", [1 + F(10, 100)]),
-              rappel="Rappel : baisser de 30 %, il reste 70 %, donc × 0,7."),
-        trous("probleme", "🤝", "Je partage selon un ratio.",
-              ("Nombre de parts : ☐", [sum(RATIO)]), ("Une part : ☐ €", [F(GAIN, sum(RATIO))]),
-              ("Léa : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[0]]), ("Sam : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[1]]),
-              intro=f"Léa et Sam gagnent {GAIN} € : partage dans le ratio {RATIO[0]} : {RATIO[1]}.",
-              rappel="Rappel : ratio 2 : 3 → 2 parts pour Léa, 3 parts pour Sam."),
-        fig("donnees", "🎁", "La loot box : je tire un objet au hasard.", "sac",
-            {"billes": LOOT, "legende": "jaune = légendaire"},
-            ("P(jaune) = ☐/☐", [nb_billes("jaune"), TOTAL_LOOT]),
-            ("P(pas rouge) = ☐/☐", [TOTAL_LOOT - nb_billes("rouge"), TOTAL_LOOT]),
-            Q("Tirer une verte est :", ["impossible", "possible", "certain"], 0 if nb_billes("verte") == 0 else 1),
-            rappel="Rappel : probabilité = cas favorables ÷ cas possibles.", h_dessin=720, larg_dessin=700)),
-    # Boss : proba_frequence ; litteral_identite_remarquable ; equation_resolution (problème)
-    NIV(2, 5, "le champion",
-        tableau("donnees", "🪙", "Je lance une pièce : la fréquence de pile.",
-                [("Lancers", [n for n, _ in PIECE]), ("Pile", [p for _, p in PIECE]),
-                 ("Fréquence", [F(p, n) for n, p in PIECE])],
-                caches=[(2, 0), (2, 1), (2, 2)],
-                questions=[Q("Plus je lance, plus elle s'approche de :", ["0,2", "0,5", "0,9"],
-                             ["0,2", "0,5", "0,9"].index(fmt(F(1, 2))))],
-                rappel="Rappel : fréquence = nombre de pile ÷ nombre de lancers.", lab=440),
+        trous("fractions", "🍕", "Je calcule avec les fractions.",
+              cf("1/4 + 2/4"), cf("1/2 + 1/4"), cf("2/3 + 1/6"), cf("2/3 × 3/5"),
+              rappel="Rappel : pour additionner, même dénominateur (1/2 = 2/4). Pour multiplier : haut × haut, bas × bas.")),
+    # Boss : litteral_identite_remarquable ; litteral_factorisation ; equation_resolution (problème)
+    NIV(3, 4, "le MVP",
         trous("algebre", "🏆", "Les identités remarquables.",
               ("(3 + 2)^2 = ☐   mais   3^2 + 2^2 = ☐", [ev("(3 + 2)^2"), ev("3^2 + 2^2")]),
               ("(x + 3)^2 = x^2 + ☐x + ☐", list(quad("(x + 3)^2")[1:])),
               ("(x − 5)^2 = x^2 − ☐x + ☐", [-quad("(x − 5)^2")[1], quad("(x − 5)^2")[2]]),
               ("(x + 4)(x − 4) = x^2 − ☐", [-quad("(x + 4)(x − 4)")[2]]),
               cols=1, rappel="Rappel : (a + b)² n'est pas a² + b² : il manque 2ab !"),
-        probleme("🥇", "Au tournoi, Inès a 3 fois plus de points que Tom. Ensemble, ils ont 84 points. "
-                      "Tom a x points.",
-                 ("x + 3x = 84, donc ☐x = 84 et x = ☐", [lin("x + 3x")[0], resout("x + 3x", 84)]),
-                 ("Tom a ☐ points, Inès a ☐ points", [resout("x + 3x", 84), 3 * resout("x + 3x", 84)]),
-                 consigne="Je mets en équation.", matiere="algebre")),
-
-    # ── Monde 3 : l'escape game ──
-    # reperage (droite graduée : relatifs, fractions) ; thales_theoreme ; quadrilatere_parallelogramme
-    NIV(3, 1, "l'enquêteur",
-        {"type": "q4_droite", "consigne": "Les indices sur la droite graduée.", "picto": "🔦",
-         "de": -2, "a": 2, "pas": F(1, 4), "lire": [("A", F(-3, 2)), ("B", F(1, 4)), ("C", F(7, 4))],
-         "placer": [("D", F(-3, 4)), ("E", F(1, 2))], "placer_txt": ["−0,75", "1/2"],
-         "rappel": "Rappel : une unité est coupée en 4 : chaque petit trait vaut 0,25."},
-        fig("geometrie", "🔍", "Thalès : (MN) et (BC) sont parallèles.", "thales",
-            {"r": F(3, 6), "donnees": ["AM = 3 cm   AB = 6 cm", "AN = 4 cm   MN = 5 cm"]},
-            ("AM/AB = AN/AC = MN/BC", []),
-            ("AC = ☐ cm", [F(4) * 6 / 3]), ("BC = ☐ cm", [F(5) * 6 / 3]),
-            rappel="Rappel : le petit triangle est une réduction du grand (ici, tout est divisé par 2).",
-            h_dessin=640, larg_dessin=900),
-        fig("geometrie", "🗝️", "Le parallélogramme du coffre.", "para",
-            {"donnees": ["AB = 7 cm   BC = 4 cm", "AO = 5 cm"]},
-            ("CD = ☐ cm", [7]), ("AD = ☐ cm", [4]), ("AC = ☐ cm", [2 * 5]),
-            Q("Les diagonales se coupent en leur :", ["milieu", "sommet"], 0),
-            rappel="Rappel : côtés opposés de même longueur ; les diagonales se coupent en leur milieu.",
-            h_dessin=600, larg_dessin=900)),
-    # litteral_factorisation ; prop_proportionnalite (passage à l'unité) ; fraction_calcul
-    NIV(3, 2, "le baby-sitter",
         trous("algebre", "💼", "Je factorise.",
               ("6x + 9 = 3(☐x + ☐)", [v / 3 for v in lin("6x + 9")]),
               ("10x − 15 = 5(☐x − ☐)", [lin("10x − 15")[0] / 5, -lin("10x − 15")[1] / 5]),
               ("x^2 + 5x = x(x + ☐)", [quad("x^2 + 5x")[1]]),
               ("x^2 − 9 = (x − 3)(x + ☐)", [ev("9") / 3]),
               cols=1, rappel="Rappel : je cherche le facteur commun. a² − b² = (a − b)(a + b)."),
-        tableau("grandeurs", "👶", "Baby-sitting : 3 h payées 27 €.",
-                [("Heures", [3, 1, 5, 8]), ("Gain (€)", [27, F(27, 3), 5 * F(27, 3), 8 * F(27, 3)])],
-                caches=[(1, 1), (1, 2), (0, 3)],
-                rappel="Rappel : je passe par 1 h : 27 ÷ 3 = 9 € de l'heure."),
-        trous("fractions", "💰", "Mon argent de poche.",
+        probleme("🥇", "Au match, Inès marque 3 fois plus de points que Tom. Ensemble, ils marquent 84 points. "
+                      "Tom marque x points.",
+                 ("x + 3x = 84, donc ☐x = 84 et x = ☐", [lin("x + 3x")[0], resout("x + 3x", 84)]),
+                 ("Tom : ☐ points, Inès : ☐ points", [resout("x + 3x", 84), 3 * resout("x + 3x", 84)]),
+                 consigne="Je mets en équation.", matiere="algebre")),
+
+    # ── Monde 4 : surf à La Réunion ──
+    # fonction_dependance (la marée) ; reperage (droite graduée) ; fraction_calcul (budget)
+    NIV(4, 1, "le rider",
+        fig("donnees", "🌊", "La marée à Saint-Leu.", "graphe",
+            {"points": MAREE, "xmax": 8, "ymax": 100, "pas_y": 20, "etiq_y": 20, "x": "heures",
+             "y": "hauteur d'eau (cm)"},
+            ("À 6 h : ☐ cm", [interp(MAREE, 6)]),
+            ("La mer est la plus haute à ☐ h", [HAUTE[0]]),
+            ("De 4 h à 8 h, elle baisse de ☐ cm", [interp(MAREE, 4) - interp(MAREE, 8)]),
+            rappel="Rappel : je pars de l'axe du bas, je monte jusqu'à la courbe, je lis à gauche.",
+            h_dessin=620, larg_dessin=1050),
+        {"type": "q4_droite", "consigne": "Les bouées sur la droite graduée.", "picto": "🛟",
+         "de": -2, "a": 2, "pas": F(1, 4), "lire": [("A", F(-3, 2)), ("B", F(1, 4)), ("C", F(7, 4))],
+         "placer": [("D", F(-3, 4)), ("E", F(1, 2))], "placer_txt": ["−0,75", "1/2"],
+         "rappel": "Rappel : une unité est coupée en 4 : chaque petit trait vaut 0,25."},
+        trous("fractions", "💰", "Mon budget surf.",
               c("1/4 de 60"), c("1/3 de 60"), ("Il me reste ☐ €", [60 - ev("1/4 de 60") - ev("1/3 de 60")]),
-              cf("1/4 + 1/3"), ("L'inverse de 2/3 : ☐/☐", [F(3, 2).numerator, F(3, 2).denominator]),
-              intro="Je gagne 60 €. J'en dépense 1/4 en jeux et 1/3 en sorties.",
+              cf("1/4 + 1/3"),
+              intro="J'ai 60 €. 1/4 pour la location, 1/3 pour le bus.",
               rappel="Rappel : 1/4 de 60 = 60 ÷ 4. Pour 1/4 + 1/3, je passe en douzièmes.")),
     # volume_solide ; vision_espace (sections, faces) + reperage (latitude) ; prop_echelle (plan)
-    NIV(3, 3, "l'architecte",
+    NIV(4, 2, "le shaper",
         figures("grandeurs", "📦", "Je calcule les volumes.",
                 {"nom": "Pavé", "forme": "pave", "cotes": ["5 × 4 × 3 cm"], "q": [("V = ☐ cm³", 5 * 4 * 3)]},
                 {"nom": "Pyramide", "forme": "pyramide", "cotes": ["B = 30 cm², h = 4 cm"],
@@ -1440,41 +1471,42 @@ JOURS = [
               ("Cylindre coupé parallèlement à la base :", ["carré", "cercle"], 1, "cylindre"),
               ("Pyramide à base carrée : nombre de faces", ["4", "5", "6"], ["4", "5", "6"].index(str(1 + 4)),
                "pyramide"),
-              ("Paris (latitude 49° N) est … de l'équateur", ["au nord", "au sud"], 0, "🌍"),
+              ("Saint-Leu (latitude 21° S) est … de l'équateur", ["au nord", "au sud"], 1, "🌍"),
               rappel="Rappel : la section d'un solide coupé, c'est la forme de la « tranche »."),
-        trous("grandeurs", "🗺️", "Le plan de la maison : échelle 1/100.",
+        trous("grandeurs", "🗺️", "Le plan du surf shop : échelle 1/100.",
               ("4 cm sur le plan = ☐ m en vrai", [F(4 * 100, 100)]), ("7,5 cm sur le plan = ☐ m", [F(75, 10)]),
-              ("Une chambre de 3 m = ☐ cm sur le plan", [F(300, 100)]),
+              ("Un comptoir de 3 m = ☐ cm sur le plan", [F(300, 100)]),
               ("Carte au 1/25 000 : 4 cm = ☐ km", [F(4 * 25000, 100000)]),
               cols=1, rappel="Rappel : 1/100 → 1 cm sur le plan = 100 cm = 1 m en vrai.")),
-    # puissance_ecriture (notation scientifique) ; ordre_grandeur ; sym_transformation (translation)
-    NIV(3, 4, "le décrypteur",
-        trous("nombres", "🚀", "La notation scientifique.",
-              ("45 000 = 4,5 × 10^☐", [4]), ("300 000 000 = 3 × 10^☐", [8]), ("0,002 = 2 × 10^☐", [-3]),
-              c("6 × 10^3"), ("10^3 × 10^2 = 10^☐", [3 + 2]),
-              cols=2, rappel="Rappel : 10 puissance 4 = 10 000 (4 zéros) ; 10 puissance −3 = 0,001."),
-        choix("nombres", "🔭", "Les ordres de grandeur : j'entoure.",
-              ("Un virus mesure environ", ["100 nm", "100 m", "100 km"], 0),
-              ("398 × 21 ≈", OPTS_398, OPTS_398.index(fmt(400 * 20))),
-              ("Nombre d'habitants sur Terre :", ["8 millions", "8 milliards"], 1),
-              ("1 nanomètre (nm) =", ["un milliardième de m", "mille m"], 0),
-              rappel="Rappel : nano = un milliardième ; giga = un milliard."),
-        {"type": "q4_translation", "consigne": "Je fais glisser le vaisseau en suivant la flèche.", "picto": "🎮",
-         "cols": 16, "rangs": 6, "vecteur": (9, 1), "depart": (1, 5),
-         "sprite": {(1, 2): "violet", (2, 1): "violet", (2, 2): "violet", (2, 3): "violet", (3, 2): "jaune",
-                    (4, 2): "violet", (3, 1): "rouge", (3, 3): "rouge"},
-         "rappel": "Rappel : chaque carreau du vaisseau avance comme la flèche (9 à droite, 1 en bas)."}),
+    # thales_theoreme ; quadrilatere_parallelogramme ; prop_proportionnalite (passage à l'unité)
+    NIV(4, 3, "le local",
+        fig("geometrie", "🔍", "Thalès : (MN) et (BC) sont parallèles.", "thales",
+            {"r": F(3, 6), "donnees": ["AM = 3 cm   AB = 6 cm", "AN = 4 cm   MN = 5 cm"]},
+            ("AM/AB = AN/AC = MN/BC", []),
+            ("AC = ☐ cm", [F(4) * 6 / 3]), ("BC = ☐ cm", [F(5) * 6 / 3]),
+            rappel="Rappel : le petit triangle est une réduction du grand (ici, tout est divisé par 2).",
+            h_dessin=640, larg_dessin=900),
+        fig("geometrie", "🏷️", "Le logo du surf shop : un parallélogramme.", "para",
+            {"donnees": ["AB = 7 cm   BC = 4 cm", "AO = 5 cm"]},
+            ("CD = ☐ cm", [7]), ("AD = ☐ cm", [4]), ("AC = ☐ cm", [2 * 5]),
+            Q("Les diagonales se coupent en leur :", ["milieu", "sommet"], 0),
+            rappel="Rappel : côtés opposés de même longueur ; les diagonales se coupent en leur milieu.",
+            h_dessin=600, larg_dessin=900),
+        tableau("grandeurs", "🏄", "Location de planche : 3 h payées 27 €.",
+                [("Heures", [3, 1, 5, 8]), ("Prix (€)", [27, F(27, 3), 5 * F(27, 3), 8 * F(27, 3)])],
+                caches=[(1, 1), (1, 2), (0, 3)],
+                rappel="Rappel : je passe par 1 h : 27 ÷ 3 = 9 € de l'heure.")),
     # Boss final : pythagore (réciproque) ; algo_programmation ; equation_resolution (avec distributivité)
-    NIV(3, 5, "le maître du coffre",
-        fig("geometrie", "📐", "Le cadenas s'ouvre si le triangle est rectangle.", "rectangle",
+    NIV(4, 4, "le roi du spot",
+        fig("geometrie", "🦈", "L'aileron de la planche : triangle rectangle ?", "rectangle",
             {"ab": 8, "ac": 6, "droit": False, "labels": {"AB": "8 cm", "AC": "6 cm", "BC": "10 cm"}},
             ("10^2 = ☐ et 6^2 + 8^2 = ☐", [ev("10^2"), ev("6^2 + 8^2")]),
             Q("Le triangle est rectangle ?", ["oui", "non"], oui_non(ev("10^2") == ev("6^2 + 8^2"))),
             Q("Et 4 cm, 5 cm, 7 cm ?", ["oui", "non"], oui_non(ev("7^2") == ev("4^2 + 5^2"))),
             rappel="Rappel : si le grand côté² = la somme des deux autres², le triangle est rectangle.",
             h_dessin=600, larg_dessin=820),
-        programme("Le cadenas du coffre : je joue le programme.", "code", [4, 7, 10], *PROG_COFFRE,
-                  question=("Le nombre qui ouvre le coffre : ☐", [premier_qui_donne(PROG_COFFRE, "Ouvert !")])),
+        programme("Le casier à planches : je joue le programme.", "code", [4, 7, 10], *PROG_CASIER,
+                  question=("Le nombre qui ouvre le casier : ☐", [premier_qui_donne(PROG_CASIER, "Ouvert !")])),
         trous("algebre", "🔓", "Le code final : 3 équations, 3 chiffres.",
               *[(f"{g} = {dr} → x = ☐", [resout(g, dr)]) for g, dr in CODE_FINAL],
               ("Le code : ▭", ["".join(fmt(resout(g, dr)) for g, dr in CODE_FINAL)]),
@@ -1484,17 +1516,17 @@ JOURS = [
 
 # ── LA PAGE D'UN NIVEAU ───────────────────────────────────────────────────────
 def en_tete(img, d, jour):
-    t = f"Monde {jour['sem']}  ·  Niveau {(jour['sem'] - 1) * 5 + jour['jour']}"
+    t = f"Monde {jour['sem']}  ·  Niveau {numero(jour)}"
     f = police("ariblk.ttf", 70)
     larg = d.textlength(t, font=f) + 110
     d.rounded_rectangle([MARGE, 130, MARGE + larg, 270], radius=70, fill=ORANGE)
     d.text((MARGE + 55, 150), t, font=f, fill=BLANC)
     emoji(img, MONDES[jour["sem"]][1], MARGE + larg + 90, 200, 120)
-    if jour["jour"] == 5:
+    if jour["jour"] == NPM:
         emoji(img, "💀", MARGE + larg + 230, 200, 110)
     wm = margo(img, W - MARGE - 330, 90, 470)
-    t_b = (f"BOSS ! Succès à débloquer : {jour['succes']}" if jour["jour"] == 5
-           else f"Succès à débloquer : {jour['succes']} !")
+    t_b = (f"BOSS. Succès à débloquer : {jour['succes']}" if jour["jour"] == NPM
+           else f"Succès à débloquer : {jour['succes']}")
     bulle(d, MARGE, 330, W - MARGE - wm + 40, 510, t_b, taille=76)
     return 600
 
@@ -1504,10 +1536,10 @@ def bas_de_page(img, d):
     d.rounded_rectangle([MARGE, yb, W - MARGE, yb + 250], radius=50, fill=JAUNE_CLAIR, outline=JAUNE_BORD, width=7)
     d.rounded_rectangle([MARGE + 60, yb + 45, MARGE + 220, yb + 205], radius=26, outline=VERT_FONCE,
                         width=10, fill=BLANC)
-    d.text((MARGE + 270, yb + 70), "Niveau réussi !", font=police("ariblk.ttf", 92), fill=VERT_FONCE)
+    d.text((MARGE + 270, yb + 70), "Niveau validé", font=police("ariblk.ttf", 92), fill=VERT_FONCE)
     for k in range(3):
         etoile(d, W - MARGE - 470 + k * 175, yb + 125, 72, largeur=9)
-    pied(d, "Je colorie mes étoiles")
+    pied(d, "Mon score : 1 à 3 étoiles")
     if corr():
         f = police("ariblk.ttf", 84)
         t = "CORRIGÉ"
@@ -1571,8 +1603,8 @@ def couverture():
     texte_centre(d, "Mon cahier", W / 2, 300, police("ariblk.ttf", 190), ORANGE)
     texte_centre(d, "de vacances", W / 2, 520, police("ariblk.ttf", 170), NAVY)
     texte_centre(d, "de 4e", W / 2, 720, police("ariblk.ttf", 170), (219, 39, 119))
-    for e, x, y, t in [("📱", 430, 1150, 230), ("🎧", 2050, 1080, 210), ("⚽", 480, 1660, 190),
-                       ("👟", 1990, 1700, 200), ("🔐", 450, 2170, 190), ("🏆", 2030, 2280, 200)]:
+    for e, x, y, t in [("🎧", 430, 1150, 230), ("🎮", 2050, 1080, 210), ("🏀", 480, 1660, 190),
+                       ("🏄", 1990, 1700, 200), ("🎵", 450, 2170, 190), ("🌊", 2030, 2280, 200)]:
         emoji(img, e, x, y, t)
     wm = Image.open(MARGO).convert("RGBA")
     wm = wm.crop(wm.getbbox())
@@ -1580,7 +1612,7 @@ def couverture():
     margo(img, (W - wm.width * hm / wm.height) / 2, 960, hm)
     d.text((MARGE + 60, 2560), "Joueur ou joueuse :", font=police("ariblk.ttf", 80), fill=NAVY)
     d.line([(MARGE + 60, 2800), (W - MARGE - 60, 2800)], fill=NAVY, width=7)
-    texte_centre(d, "3 mondes · 15 niveaux · 3 boss", W / 2, 2900, police("ariblk.ttf", 76), BLEU)
+    texte_centre(d, f"{NB_MONDES} mondes · {len(JOURS)} niveaux · {NB_MONDES} boss", W / 2, 2900, police("ariblk.ttf", 76), BLEU)
     d.text((MARGE, H - 200), "eleveai.fr", font=police("ariblk.ttf", 56), fill=BLEU)
     t = "avec Ti Margo"
     f = police("ariblk.ttf", 56)
@@ -1592,50 +1624,52 @@ def carte_des_niveaux():
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
     d.text((MARGE, 160), "Ma carte des niveaux", font=police("ariblk.ttf", 120), fill=NAVY)
-    bulle(d, MARGE, 380, W - MARGE - 380, 580, "Un niveau par jour, une étoile par niveau.", taille=70)
+    bulle(d, MARGE, 380, W - MARGE - 380, 580, "Un niveau par jour. Objectif : 3 étoiles partout.", taille=70)
     margo(img, W - MARGE - 300, 330, 400, fichier=MARGO2)
     fr = police("comicbd.ttf", 58)
     d.text((MARGE, 640), "Les réponses ? Le QR de la dernière page ouvre le corrigé.", font=fr, fill=GRIS)
-    y0, hl = 780, 740
-    for s in range(3):
+    y0, hl = 760, 620
+    for s in range(NB_MONDES):
         y = y0 + s * hl
         nom, e = MONDES[s + 1]
         d.rounded_rectangle([MARGE, y, W - MARGE, y + hl - 50], radius=40, fill=(248, 250, 252),
                             outline=GRIS_LIGNE, width=5)
         emoji(img, e, MARGE + 90, y + 80, 90)
         d.text((MARGE + 160, y + 40), f"Monde {s + 1} : {nom}", font=police("ariblk.ttf", 62), fill=ORANGE)
-        for j, jour in enumerate(JOURS[s * 5:s * 5 + 5]):
-            cx = MARGE + 235 + j * 410
-            etoile(d, cx, y + 310, 95, largeur=9)
-            if j == 4:
-                emoji(img, "💀", cx, y + 320, 60)
-            texte_centre(d, f"Niveau {s * 5 + j + 1}", cx, y + 420, police("arialbd.ttf", 46), NAVY)
-            fb = police("arialbd.ttf", 38)
-            for k, l in enumerate(couper(d, jour["succes"], fb, 320)):
-                texte_centre(d, l, cx, y + 482 + k * 46, fb, GRIS)
-    pied(d, "Un badge à la fin de chaque monde")
+        for j, jour in enumerate(JOURS[s * NPM:(s + 1) * NPM]):
+            cx = MARGE + 262 + j * 525
+            etoile(d, cx, y + 250, 90, largeur=9)
+            if j == NPM - 1:
+                emoji(img, "💀", cx, y + 260, 58)
+            texte_centre(d, f"Niveau {numero(jour)}", cx, y + 375, police("arialbd.ttf", 48), NAVY)
+            fb = police("arialbd.ttf", 40)
+            for k, l in enumerate(couper(d, jour["succes"], fb, 420)):
+                texte_centre(d, l, cx, y + 440 + k * 48, fb, GRIS)
+    pied(d, "Un trophée à la fin de chaque monde")
     return img
 
 
 SAIS_FAIRE = {
-    1: [("➖", "Je calcule avec les nombres relatifs."), ("⚡", "Je calcule une puissance."),
-        ("🧩", "Je résous une équation."), ("🔐", "Diviseurs et nombres premiers.")],
-    2: [("📐", "Pythagore et le cosinus."), ("📊", "Moyenne, médiane, étendue."),
-        ("👟", "Pourcentages, ratios, probabilités."), ("🧮", "Je développe une expression.")],
-    3: [("🔍", "J'utilise Thalès."), ("📦", "Je calcule un volume."),
-        ("🚀", "La notation scientifique."), ("🔓", "J'ai ouvert le coffre final.")],
+    1: [("📊", "Lire un diagramme, un graphique."), ("⚡", "Calculer une puissance."),
+        ("🧩", "Résoudre une équation."), ("🎤", "Pourcentages et ratios.")],
+    2: [("❤️", "Calculer avec les relatifs."), ("🚀", "La notation scientifique."),
+        ("🧮", "Développer une expression."), ("🔐", "Diviseurs et nombres premiers.")],
+    3: [("🏀", "Moyenne, médiane, étendue."), ("📐", "Pythagore et le cosinus."),
+        ("🍕", "Calculer avec les fractions."), ("🏆", "Factoriser, identités remarquables.")],
+    4: [("🌊", "Lire la marée sur un graphique."), ("🔍", "Utiliser Thalès."),
+        ("📦", "Calculer un volume."), ("🔓", "Ouvrir le casier final.")],
 }
 
 
 def fin_de_monde(s):
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
-    texte_centre(d, "Badge débloqué", W / 2, 180, police("ariblk.ttf", 170), ORANGE)
-    texte_centre(d, f"Monde {s} terminé !", W / 2, 440, police("ariblk.ttf", 130), NAVY)
+    texte_centre(d, "Monde terminé", W / 2, 180, police("ariblk.ttf", 170), ORANGE)
+    texte_centre(d, f"{MONDES[s][0]} : boss battu.", W / 2, 440, police("ariblk.ttf", 120), NAVY)
     medaille(d, W / 2 - 250, 1380, 380, f"Monde {s}")
     margo(img, W - MARGE - 560, 860, 960, fichier=MARGO2)
-    texte_centre(d, "Je colorie mon badge.", W / 2, 1840, police("ariblk.ttf", 90), VERT_FONCE)
-    d.text((MARGE, 2030), "Ce que je sais faire :", font=police("ariblk.ttf", 90), fill=NAVY)
+    texte_centre(d, "Trophée débloqué.", W / 2, 1840, police("ariblk.ttf", 90), VERT_FONCE)
+    d.text((MARGE, 2030), "Ce que je maîtrise :", font=police("ariblk.ttf", 90), fill=NAVY)
     for k, (e, t) in enumerate(SAIS_FAIRE[s]):
         y = 2200 + k * 270
         d.rounded_rectangle([MARGE, y, W - MARGE, y + 220], radius=50, fill=(236, 252, 243), outline=VERT, width=7)
@@ -1646,7 +1680,7 @@ def fin_de_monde(s):
         d.text((MARGE + 270, y + 110 - f.size * 0.6), t, font=f, fill=VERT_FONCE)
         d.rounded_rectangle([W - MARGE - 200, y + 40, W - MARGE - 60, y + 180], radius=24,
                             outline=VERT_FONCE, width=10, fill=BLANC)
-    pied(d, "Je coche ce que je maîtrise")
+    pied(d, "Je coche, honnêtement")
     return img
 
 
@@ -1657,15 +1691,15 @@ def diplome():
     d.rectangle([150, 150, W - 150, H - 150], outline=ORANGE, width=8)
     for x, y in [(330, 330), (W - 330, 330), (330, H - 330), (W - 330, H - 330)]:
         etoile(d, x, y, 90, largeur=10)
-    texte_centre(d, "DIPLÔME", W / 2, 300, police("ariblk.ttf", 250), ORANGE)
-    texte_centre(d, "Jeu terminé : 15 niveaux sur 15 !", W / 2, 620, police("ariblk.ttf", 88), NAVY)
+    texte_centre(d, "VICTOIRE", W / 2, 300, police("ariblk.ttf", 250), ORANGE)
+    texte_centre(d, f"Jeu terminé : {len(JOURS)} niveaux sur {len(JOURS)}. Respect.", W / 2, 620, police("ariblk.ttf", 88), NAVY)
     medaille(d, W / 2, 1360, 300, "4e validée")
-    texte_centre(d, "Ce diplôme est donné à :", W / 2, 1780, police("ariblk.ttf", 90), NAVY)
+    texte_centre(d, "Joueur ou joueuse :", W / 2, 1780, police("ariblk.ttf", 90), NAVY)
     d.line([(MARGE + 200, 2050), (W - MARGE - 200, 2050)], fill=NAVY, width=8)
     texte_centre(d, "J'ai révisé toute ma 4e :", W / 2, 2160, police("ariblk.ttf", 92), VERT_FONCE)
     texte_centre(d, "relatifs, puissances, équations, Pythagore, Thalès…", W / 2, 2300, police("ariblk.ttf", 64),
                  VERT_FONCE)
-    texte_centre(d, "Prêt, prête pour la 3e !", W / 2, 2420, police("ariblk.ttf", 92), ORANGE)
+    texte_centre(d, "La 3e peut venir.", W / 2, 2420, police("ariblk.ttf", 92), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
     d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
     d.line([(W / 2 - 100, 2920), (W - MARGE - 120, 2920)], fill=NAVY, width=5)
@@ -1685,10 +1719,10 @@ def cahier():
     pages = [enregistrer(couverture(), "00-couverture"), enregistrer(numero_de_page(carte_des_niveaux(), 2), "01-carte")]
     faits = []
     for j in JOURS:
-        n = (j["sem"] - 1) * 5 + j["jour"]
+        n = numero(j)
         faits.append((len(pages) + 1, j))
         pages.append(enregistrer(numero_de_page(page_niveau(j), len(pages) + 1), f"niveau-{n:02d}"))
-        if j["jour"] == 5:
+        if j["jour"] == NPM:
             pages.append(enregistrer(numero_de_page(fin_de_monde(j["sem"]), len(pages) + 1), f"monde-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
     pages.append(enregistrer(CP.page_qr_corrige(CLASSE, len(pages) + 1), "99-qr-corrige"))
