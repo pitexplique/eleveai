@@ -53,43 +53,43 @@ const cahiers = [
 /* Les cahiers en PDF (voir la section « Nouveau » plus bas). */
 const PDFS = [
   {
-    id: "noel", href: "/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf", emoji: "🎄",
+    id: "noel", img: "/cahier-vacances/noel-ulis/apercu.webp", href: "/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf", emoji: "🎄",
     grad: "from-emerald-500 to-green-700", niveau: "Noël · CP-CE1 · ULIS", titre: "Mon cahier de Noël",
     texte: "Compter, ajouter, les formes, les euros, l'heure, la cursive et les premiers mots.",
     duree: "24 jours · 33 pages",
   },
   {
-    id: "cp-pdf", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
+    id: "cp-pdf", img: "/cahier-vacances/cp/apercu.webp", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
     grad: "from-sky-500 to-blue-700", niveau: "Élèves de CP · vers le CE1", titre: "Mon cahier du CP",
     texte: "Un badge par jour : calculs, doubles, l'heure, les euros, les sons, de petites histoires et la cursive.",
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
-    id: "ce1-pdf", href: "/cahier-vacances/ce1/mon-cahier-de-vacances-ce1.pdf", emoji: "🎲",
+    id: "ce1-pdf", img: "/cahier-vacances/ce1/apercu.webp", href: "/cahier-vacances/ce1/mon-cahier-de-vacances-ce1.pdf", emoji: "🎲",
     grad: "from-orange-400 to-rose-600", niveau: "Élèves de CE1 · vers le CE2", titre: "Mon cahier du CE1",
     texte: "Nombres jusqu'à 1 000, calcul posé, doubles et moitiés, l'heure, les euros, les longueurs et les figures.",
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
-    id: "ce2-pdf", href: "/cahier-vacances/ce2/mon-cahier-de-vacances-ce2.pdf", emoji: "🧩",
+    id: "ce2-pdf", img: "/cahier-vacances/ce2/apercu.webp", href: "/cahier-vacances/ce2/mon-cahier-de-vacances-ce2.pdf", emoji: "🧩",
     grad: "from-lime-500 to-green-700", niveau: "Élèves de CE2 · vers le CM1", titre: "Mon cahier du CE2",
     texte: "Animaux, sport, énigmes : nombres jusqu'à 10 000, opérations posées, tables, fractions, mesures, symétrie.",
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
-    id: "cm1-pdf", href: "/cahier-vacances/cm1/mon-cahier-de-vacances-cm1.pdf", emoji: "🧭",
+    id: "cm1-pdf", img: "/cahier-vacances/cm1/apercu.webp", href: "/cahier-vacances/cm1/mon-cahier-de-vacances-cm1.pdf", emoji: "🧭",
     grad: "from-teal-500 to-cyan-700", niveau: "Élèves de CM1 · vers le CM2", titre: "Mon cahier du CM1",
     texte: "3 expéditions : grands nombres, décimaux, fractions, mesures, géométrie et données.",
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
-    id: "cm2-pdf", href: "/cahier-vacances/cm2/mon-cahier-de-vacances-cm2.pdf", emoji: "🕵️",
+    id: "cm2-pdf", img: "/cahier-vacances/cm2/apercu.webp", href: "/cahier-vacances/cm2/mon-cahier-de-vacances-cm2.pdf", emoji: "🕵️",
     grad: "from-slate-600 to-indigo-800", niveau: "Élèves de CM2 · vers la 6e", titre: "Mon cahier du CM2",
     texte: "3 missions d'agent secret : nombres, fractions, calcul, proportionnalité, mesures, géométrie et codes à décoder.",
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
-    id: "6e-pdf", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
+    id: "6e-pdf", img: "/cahier-vacances/6e-maths/apercu.webp", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
     grad: "from-violet-500 to-purple-700", niveau: "6e · reprendre confiance", titre: "Mon cahier de 6e",
     texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
     duree: "21 niveaux · corrigé en ligne · 28 pages",
@@ -159,8 +159,20 @@ export default function CahiersVacancesIndexPage() {
                 className={`group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
               >
                 <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/25 blur-2xl" />
-                <span className="relative z-10 text-5xl drop-shadow-md" aria-hidden="true">{c.emoji}</span>
-                <span className="relative z-10 mt-3 inline-block w-fit rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+                {/* ⭐ 15/12 « fais des belles images sur le hub » : couverture + une page
+                    + la médaille en éventail (`python manim/cahier_apercus.py`, fond transparent). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={c.img}
+                  alt={`Aperçu : ${c.titre.toLowerCase()}, la couverture et deux pages`}
+                  width={900}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                  className="relative z-10 -mx-3 -mt-2 aspect-[900/640] w-[calc(100%+1.5rem)] max-w-none drop-shadow-xl transition-transform duration-300 group-hover:-rotate-1 group-hover:scale-105"
+                />
+                <span className="relative z-10 mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+                  <span className="text-base leading-none" aria-hidden="true">{c.emoji}</span>
                   {c.niveau}
                 </span>
                 <h3 className="relative z-10 mt-2 text-xl font-black leading-tight drop-shadow-sm">{c.titre}</h3>
