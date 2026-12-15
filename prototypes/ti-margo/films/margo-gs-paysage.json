@@ -1,0 +1,10 @@
+{
+  "format": "paysage",
+  "voix": "margo-gs-{ep}-paysage",
+  "sons": "public/sons/margo-gs-{ep}-paysage",
+  "sortie": "manim/sorties/margo-gs/{num}-gs-{ep}",
+  "nom": "eleveai-maths-margo-gs-{ep}-paysage",
+  "episodes": {
+    "compter": "01"
+  }
+}

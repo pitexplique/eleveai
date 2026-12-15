@@ -1,0 +1,14 @@
+{
+  "00-accroche": "Salut ! Ce matin, je suis au marché, chez Lucie. Lucie est marchande de fruits. Aujourd'hui, on va compter ses fruits.",
+  "01-compter": "Lucie me donne des citrons. Pour savoir combien, je touche chaque citron, et je le pousse dans mon panier. Un. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Et encore un, ça fait six.",
+  "02-dernier": "Le dernier nombre que j'ai dit, c'est six. Alors, il y a six citrons dans mon panier.",
+  "03-oubli": "Attention ! Si j'oublie un citron, ou si je le touche deux fois, je me trompe. Alors je pousse chaque citron que j'ai compté : je ne le compte plus.",
+  "04-question": "Question ! Lucie range ses melons. Il y en a des gros et des petits. Combien de melons ? Montre-le avec tes doigts ! Puis choisis. A : quatre. B : six. C : cinq.",
+  "04b-reponse": "Réponse C ! Je touche et je pousse. Un. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Cinq melons ! Le gros melon compte pour un, comme un petit. Quatre, c'est quand on en oublie un. Six, c'est quand on en compte un deux fois.",
+  "05-de": "Regarde comme Lucie range ses pêches : comme sur un dé ! Quatre pêches, en carré : je vois quatre d'un coup d'œil, sans compter. Et cinq : le carré, et une au milieu.",
+  "06-doigts": "Les doigts aussi, je les vois d'un coup d'œil. Une main entière, c'est cinq. Une main, et encore un doigt, ça fait six.",
+  "07-question": "Question ! Une cliente veut des abricots. Elle ne parle pas : elle montre ses doigts. Combien d'abricots veut-elle ? Montre-le avec tes doigts ! Puis choisis. A : sept. B : cinq. C : six.",
+  "07b-reponse": "Réponse A ! Une main entière, je vois cinq tout de suite. Et encore un, ça fait six. Et encore un, ça fait sept. Sept abricots ! Cinq, c'est une seule main. Six, il manque un doigt.",
+  "08-appris": "Ce que tu as appris ! Pour compter, je touche chaque fruit une seule fois, et je le pousse. Le dernier nombre que je dis, c'est combien il y en a. Et le dé, ou mes doigts, je les vois d'un coup d'œil.",
+  "09-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
