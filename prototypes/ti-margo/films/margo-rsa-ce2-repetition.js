@@ -52,8 +52,8 @@ FILMS['repetition']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     plaineKg84E(c);
     if(T>=com){ /* à toi : des bonds de 8 m, répétés 4 fois */
-      const u=((T-com)*.45)%1, x=160+u*740, h=Math.sin(Math.PI*u)*160;
-      c.strokeStyle='rgba(138,90,43,.5)'; c.lineWidth=5; c.setLineDash([12,10]); c.beginPath(); for(let v=0;v<=1;v+=.05){ const X=160+v*740, Y=560-Math.sin(Math.PI*v)*160; v?c.lineTo(X,Y):c.moveTo(X,Y); } c.stroke(); c.setLineDash([]);
+      const u=((T-com)*.45)%1, x=160+u*740, h=Math.sin(Math.PI*u)*110;
+      c.strokeStyle='rgba(138,90,43,.5)'; c.lineWidth=5; c.setLineDash([12,10]); c.beginPath(); for(let v=0;v<=1;v+=.05){ const X=160+v*740, Y=560-Math.sin(Math.PI*v)*110; v?c.lineTo(X,Y):c.moveTo(X,Y); } c.stroke(); c.setLineDash([]);
       kangourouKg84E(c,x,560-h,{k:1.05,saut:h>20?1:0});
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,70,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tHuitC) etiquetteME(c,`1 bond${NBSP}: jusqu'à 8${NBSP}m`,528,170,52,{z:zoom(T,tHuitC,.45),coul:BLEU});
