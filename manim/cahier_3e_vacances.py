@@ -9,40 +9,41 @@
 # seconde ». Ton d'ado à ado, sobre, un peu d'humour ; Ti Margo en complice.
 #
 # ── LES NOTIONS DE 3e (lib/tutor-v4/knowledge/maths/3e/notions.ts) ────────────
-# Nombres     fraction_rationnel (calculer, fraction d'une quantité) ...... J1 J6
-#             entier_puissance (calcul, puissances de 10, écr. scientifique) J2 J6 J14
-#             entier_racine_carree (carrés parfaits, encadrer) ............ J10
-#             entier_arithmetique (premiers, décomposition, PGCD en problème) J1
-#             prop_proportionnalite (tableau, %, évolutions, vitesse, débit) J2 J3 J8 J11 J14
+# Nombres     fraction_rationnel (calculer, fraction d'une quantité) ...... J1 J9
+#             entier_puissance (calcul, puissances de 10, écr. scientifique) J9 J11 J12 J14
+#             entier_racine_carree (carrés parfaits, encadrer) ............ J7
+#             entier_arithmetique (premiers, décomposition, PGCD en problème) J8
+#             prop_proportionnalite (tableau, %, évolutions, vitesse) ..... J1 J3 J5 J10
 # Algèbre     litteral_calcul (développer, réduire, substituer, factoriser,
-#               identités remarquables, programme de calcul) ............ J4 J8 J12 J13
-#             equation_resolution (1er degré, produit nul, x² = a, problème) J3 J6 J7 J9
-# Fonctions   fonction_generalite (image, antécédent, lecture graphique) . J4 J13
+#               identités remarquables, programme de calcul) ............ J3 J6 J7 J11
+#             equation_resolution (1er degré, produit nul, x² = a, problème) J2 J9 J12 J16
+# Fonctions   fonction_generalite (image, antécédent, lecture graphique) . J2 J6
 #             affine_fonction (tableau, coef. directeur, ordonnée à l'origine,
-#               tracer, comparer deux tarifs) ........................... J7 J9 J15
-# Géométrie   triangle_figure (somme des angles, inégalité triangulaire) .. J11
-#             pythagore_theoreme (hypoténuse, côté, réciproque) ........... J2 J4 J12
-#             thales_theoreme (longueurs, réciproque) ..................... J5 J15
-#             trigo_trigonometrie (choisir le rapport, longueur, angle) .... J7 J13
-#             sym_transformation (homothétie, effet sur longueurs et aires) J10
-#             volume_geometrie_espace + sections_solides (sections planes) . J14
-# Grandeurs   aire_perimetre + aire_surface (cercle, disque) .............. J9
-#             volume_solide (pavé, cylindre, cône, boule, unités, L) ....... J5 J12 J14
-# Données     stat_statistique (moyenne, médiane, étendue) ................ J3 J11
-#             proba_experience (simple, contraire, deux épreuves) ......... J5 J8 J15
-# Algo        algo_programmation (Scratch : variable et boucle) ........... J10 J12
+#               tracer, comparer deux tarifs) ........................... J3 J10 J13 J15
+# Géométrie   triangle_figure (somme des angles, inégalité triangulaire) .. J4
+#             pythagore_theoreme (hypoténuse, côté, réciproque) ........... J2 J6 J13
+#             thales_theoreme (longueurs, réciproque) ..................... J11 J16
+#             trigo_trigonometrie (choisir le rapport, longueur, angle) .... J4 J10
+#             sym_transformation (homothétie) ............................. J14
+#             volume_geometrie_espace + sections_solides (sections planes) . J15
+# Grandeurs   aire_perimetre + aire_surface (cercle, disque) .............. J7
+#             volume_solide (pavé, cylindre, cône, boule, unités, L) ....... J4 J8 J12
+# Données     stat_statistique (moyenne, médiane, étendue) ................ J1 J5
+#             proba_experience (simple, contraire, deux épreuves) ......... J13 J15 J16
+# Algo        algo_programmation (Scratch : variable et boucle) ........... J14
 # Laissées de côté : stat_classes, aire_solides, angles_cercle, relations_metriques
 # (hors du programme français, masquées sur le site) ; démonstrations rédigées
 # longues (rien à corriger case par case pour un élève fragile).
 #
 # ⭐ Même gabarit (`cahier_noel_ulis` = N, cartes et pastilles) ; pages QR du corrigé
 # et du Coach du CP (CP), retouchées pour des 3e (pas de « avec un adulte ») ;
-# blocs Scratch et solides du 6e (S6). Habillage « MISSION BREVET » : 3 missions
-# de 5 jours (le stage d'observation et les métiers, le festival et le scooter,
-# objectif brevet en sport), une auto-évaluation à chaque page (pas d'étoiles).
+# blocs Scratch et solides du 6e (S6). Habillage « MISSION BREVET » : 4 missions
+# de 4 jours, un monde par thème voulu par Frédéric (« surf à La Réunion »,
+# « basket », « musique et jeux vidéo aussi »), une auto-évaluation à chaque page
+# (pas d'étoiles), un tampon « VALIDÉE » (pas de médaille : ce sont des ados).
 # ⭐ Chaque activité écrit ses réponses EN ROUGE quand N.CORRIGE est vrai,
 # CALCULÉES depuis les données (fractions exactes, petit moteur de polynômes).
-# ⛔ La Réunion ≈ 4 % : un seul contexte (le trail du Grand Raid, J13).
+# ⛔ La Réunion ≈ 4 % ; EXCEPTION voulue par Frédéric : le monde du surf (Saint-Leu, J1-J4).
 #
 # ── USAGE ─────────────────────────────────────────────────────────────────────
 #   python manim/cahier_3e_vacances.py       → le cahier + le corrigé (PDF)
@@ -67,7 +68,7 @@ import cahier_cp_vacances as CP  # noqa: E402
 import cahier_6e_vacances as S6  # noqa: E402
 from cahier_noel_ulis import (  # noqa: E402
     BLANC, BLEU, GRIS_LIGNE, H, JAUNE_BORD, JAUNE_CLAIR, MARGE, MARGO, MARGO2, NAVY, ORANGE, ROUGE, VERT,
-    VERT_FONCE, W, bulle, carte, case, emoji, margo, medaille, numero_de_page, pied, police, texte_centre,
+    VERT_FONCE, W, bulle, carte, case, emoji, margo, numero_de_page, pied, police, texte_centre,
 )
 
 RACINE = Path(__file__).resolve().parents[1]
@@ -1072,15 +1073,20 @@ N.ACTIVITES.update({
     "programme": (act_programme, lambda a: max(330 + 110 * len(a["etapes"]), 260 + 140 * (len(a["departs"]) + 2))
                   + (80 if a["rappel"] else 0)),
     "scratch": (act_scratch, lambda a: 260 + ECHELLE_SCRATCH * (S6._hauteur_prog(_vers_scratch(a["prog"])) + 200)),
-    "formules": (act_formules, lambda a: 210 + 260 * len(a["lignes"]) + (80 if a["rappel"] else 0)),
+    "formules": (act_formules, lambda a: 210 + 300 * len(a["lignes"]) + (80 if a["rappel"] else 0)),
     "arith": (act_arith, lambda a: 220 + 170 * (1 + len(a["decomposer"])) + (80 if a["rappel"] else 0)),
 })
 
 
-# ── LES 15 JOURS ──────────────────────────────────────────────────────────────
-MISSIONS = {1: ("Le stage", "🔧", "stage d'observation : les métiers, du fournil au chantier"),
-            2: ("Le festival", "🎸", "concerts, scooter, soldes : les maths du quotidien"),
-            3: ("Objectif brevet", "🎓", "le sport et les derniers réglages avant la seconde")}
+# ── LES 16 JOURS : 4 MONDES DE 4 JOURS ────────────────────────────────────────
+# ⭐ 15/12, les idées de Frédéric : « surf à La Réunion », « basket », « musique et
+# jeux vidéo aussi », un monde par thème. Le surf est le seul monde réunionnais
+# (Saint-Leu) : son idée passe avant la règle des 4 %, pour ce thème seulement.
+MISSIONS = {1: ("Surf à La Réunion", "🏄", "Saint-Leu : la houle, les marées, la planche, la compétition"),
+            2: ("Basket", "🏀", "les stats de la saison, le terrain, la trajectoire du tir"),
+            3: ("Musique", "🎧", "festival, streaming, la scène et le son"),
+            4: ("Jeux vidéo", "🎮", "butin, XP, sprites, Scratch… et le boss final")}
+PAR_MISSION = 4
 
 
 def JOUR(mission, jour, objectif, *acts):
@@ -1093,88 +1099,132 @@ CARTES = [(v, coul) for v in ["7", "8", "9", "10", "V", "D", "R", "As"] for coul
 RECT = [(0, 0), (4, 0), (0, 3)]  # un triangle rectangle « posé », l'angle droit en bas à gauche
 
 JOURS = [
-    # ══ Mission 1 : le stage (les métiers) ══
-    # J1 — fraction_rationnel (calculer) ; entier_arithmetique (premiers, décomposition, PGCD)
-    JOUR(1, 1, "Stage à la boulangerie. Réveil 4 h : courage.",
-         lignes("t_nb", "🥐", "Je calcule. Résultat simplifié.",
+    # ══ Mission 1 : surf à La Réunion (Saint-Leu) ══
+    # J1 — stat_statistique ; prop_proportionnalite (tableau) ; fraction_rationnel
+    JOUR(1, 1, "Saint-Leu, 7 h. La houle est là. Et toi ?",
+         stats("La hauteur des vagues ce matin, à Saint-Leu.", "🌊",
+               ("Série", ["1", "2", "3", "4", "5", "6"]), "Hauteur (m)", ["1,2", "1,8", "2,5", "1,5", "2", "3"], unite="m",
+               rappel="Rappel : médiane = je range les valeurs, je prends le milieu (ou la moyenne des deux du milieu)."),
+         tableau("t_nb", "🏄", "Location de planche : le prix est proportionnel à la durée.",
+                 ("Heures", [2, 5, None, 10]), ("Prix (€)", [18, None, 72, None]), "prop",
+                 rappel="Rappel : 1 heure coûte 18 ÷ 2 = 9 €. Je multiplie (ou je divise) par 9."),
+         lignes("t_nb", "🥥", "Je calcule. Résultat simplifié.",
                 c("2/3 + 1/6"), c("3/4 − 1/2", fraction=True), c("2/3 × 3/4", fraction=True),
                 c("5/6 ÷ 1/3", fraction=True), cols=2,
-                rappel="Rappel : + et − : même dénominateur d'abord. Diviser par 1/3 = multiplier par 3."),
+                rappel="Rappel : + et − : même dénominateur d'abord. Diviser par 1/3 = multiplier par 3.")),
+    # J2 — pythagore_theoreme (hypoténuse) ; fonction_generalite (lire une courbe) ; equation_resolution
+    JOUR(1, 2, "Marée montante : on rame, on lit la courbe.",
+         fig_act("t_geo", "📐", "Je rame 8 m vers le large, puis 6 m le long du récif.", RECT, ["D", "R", "L"],
+                 {"cotes": {(0, 1): "6 m", (0, 2): "8 m", (1, 2): "?"}, "droit": 0},
+                 ("Distance au départ : DR, l'hypoténuse.", []),
+                 ("DR² = 8² + 6² = ☐", [nb(8 ** 2 + 6 ** 2)]),
+                 ("DR = √ ☐ = ☐ m", [nb(8 ** 2 + 6 ** 2), nb(_racine(8 ** 2 + 6 ** 2))]),
+                 rappel="Rappel : l'hypoténuse est en face de l'angle droit, c'est le plus grand côté."),
+         repere("La marée : f(x) = hauteur d'eau (en dm) x heures après 6 h.", "🌊", ((0, 4), (0, 6)),
+                ("image", 2), ("ante", 4), ("max", "La mer est la plus haute à x ="),
+                points=[(0, 1), (1, 3), (2, 5), (3, 4), (4, 2)],
+                rappel="Image : je pars de x, je monte à la courbe. Antécédent : je pars de y."),
+         lignes("t_alg", "⚖️", "Je résous les équations.",
+                eq("3x + 5 = 20"), eq("2x − 7 = 9"), eq("5x + 2 = 3x + 10"), eq("4(x − 1) = 12"),
+                rappel="Rappel : je fais la même opération des deux côtés du « = »."),),
+    # J3 — prop_vitesse ; affine_probleme (deux tarifs) ; litteral_calcul (développer)
+    JOUR(1, 3, "Vitesse sur la vague, prix de la planche.",
+         probleme("t_nb", "🏄", "Vitesse sur la vague",
+                  "Sur une belle vague, Noa parcourt {d} m en {t} s.", {"d": 100, "t": 10},
+                  ("Vitesse :", lambda d, t: Fr(d, t), "m/s"),
+                  ("Vitesse :", lambda d, t: Fr(d, t) * 3600 / 1000, "km/h"),
+                  rappel="Rappel : v = d ÷ t. Pour passer des m/s aux km/h : × 3,6."),
+         probleme("t_fct", "⚖️", "Club A ou club B ?",
+                  "Club A : {fixe} € d'adhésion + {a} € par heure de planche. Club B : {b} € par heure, sans adhésion.",
+                  {"fixe": 15, "a": 2, "b": 3},
+                  ("Même prix pour :", lambda fixe, a, b: resout(f"{fixe} + {a}x = {b}x")[0], "heures"),
+                  ("choix", "Pour 20 heures, le moins cher :", ["A", "B"],
+                   lambda fixe, a, b: "A" if fixe + a * 20 < b * 20 else "B"),
+                  rappel="Rappel : je résous 15 + 2x = 3x."),
+         lignes("t_alg", "🔧", "Je développe et je réduis.",
+                dev("3(x + 4)"), dev("5(2x − 1)"), dev("2x + 3x − 4 + 9"), dev("x(x + 2)"), cols=2,
+                rappel="Rappel : k(a + b) = ka + kb. Les x avec les x, les nombres avec les nombres.")),
+    # J4 — trigo (angle) ; volume_solide (pavé, cylindre) ; triangle_figure
+    JOUR(1, 4, "Dernière session : la pente, la planche.",
+         fig_act("t_geo", "⛰️", "La descente vers le spot : je calcule l'angle.",
+                 [(10, 0), (0, 0), (0, 3)], ["D", "E", "S"],
+                 {"cotes": {(0, 1): "1 000 m", (1, 2): "300 m"}, "droit": 1, "angle": (0, "?")},
+                 qcm("On connaît l'opposé et l'adjacent :", ["cos", "sin", "tan"], "tan"),
+                 ("tan(angle) = 300 ÷ 1 000 = ☐", [nb(Fr(300, 1000))]),
+                 ("angle ≈ ☐ °", [nb(math.degrees(math.atan(300 / 1000)), 0)]),
+                 rappel="Calculatrice : touches « 2nde » puis « tan » (Arctan), en mode degrés.", largeur_fig=900),
+         formules("La planche et la gourde.", "🏄",
+                  formule("pave", "Planche (vue comme un pavé) : 2 m × 0,5 m × 0,06 m.", "V = L × l × h",
+                          lambda: Fr(2) * Fr("0.5") * Fr("0.06"), "m³"),
+                  formule("cylindre", "Gourde : rayon 4 cm, hauteur 20 cm.", "V = π × r² × h",
+                          lambda: PI * 4 ** 2 * 20, "cm³", 0),
+                  rappel="Calculatrice : touche π. J'arrondis à l'unité."),
+         lignes("t_geo", "🔺", "Les triangles.",
+                angle3(50, 70),
+                qcm("3 cm, 4 cm et 8 cm : triangle possible ?", ["oui", "non"], "oui" if 8 < 3 + 4 else "non"),
+                qcm("5 cm, 6 cm et 9 cm : triangle possible ?", ["oui", "non"], "oui" if 9 < 5 + 6 else "non"),
+                rappel="Rappel : somme des angles = 180°. Le plus grand côté < la somme des deux autres.")),
+    # ══ Mission 2 : basket ══
+    # J5 — stat_statistique ; prop_pourcentage (tirs) ; prop_evolution
+    JOUR(2, 1, "Basket. Les stats ne mentent jamais.",
+         stats("Les points de Yanis sur ses 5 derniers matchs.", "📊",
+               ("Match", ["1", "2", "3", "4", "5"]), "Points", [12, 18, 9, 21, 15],
+               rappel="Rappel : moyenne = somme ÷ nombre de valeurs ; étendue = max − min."),
+         probleme("t_nb", "🏀", "Le match de Léna",
+                  "Sur {t} tirs, Léna en réussit {r} : {d} à 2 points et {tr} à 3 points. "
+                  "Elle ajoute {lf} lancers francs (1 point).", {"t": 20, "r": 12, "d": 8, "tr": 4, "lf": 5},
+                  ("Réussite aux tirs :", lambda t, r, d, tr, lf: Fr(r * 100, t), "%"),
+                  ("Points marqués :", lambda t, r, d, tr, lf: 2 * d + 3 * tr + lf, "points"),
+                  rappel="Rappel : 12 sur 20 = 12 ÷ 20 × 100 %."),
+         lignes("t_nb", "👟", "Les baskets en soldes : je calcule.",
+                evo(80, -30), evo(25, 20), coef_evo(-30), c("20 % de 45"), cols=2, taille=68,
+                rappel="Rappel : −30 % = × 0,7 ;  +20 % = × 1,2.")),
+    # J6 — pythagore (réciproque) ; fonction (trajectoire) ; litteral (substituer)
+    JOUR(2, 2, "Le terrain, puis le tir parfait (il existe).",
+         lignes("t_geo", "📐", "Le coin du terrain est-il droit ? Pythagore à l'envers.",
+                ("Côtés 9, 12, 15 :   15² = ▭", [nb(15 ** 2)]), ("Côtés 6, 7, 9 :   9² = ☐", [nb(9 ** 2)]),
+                ("9² + 12² = ▭", [nb(9 ** 2 + 12 ** 2)]), ("6² + 7² = ☐", [nb(6 ** 2 + 7 ** 2)]),
+                qcm("Rectangle ?", ["oui", "non"], "oui" if 15 ** 2 == 9 ** 2 + 12 ** 2 else "non"),
+                qcm("Rectangle ?", ["oui", "non"], "oui" if 9 ** 2 == 6 ** 2 + 7 ** 2 else "non"),
+                cols=2, taille=70,
+                rappel="Si le plus grand côté² = la somme des deux autres², le triangle est rectangle."),
+         repere("Le tir : f(x) = hauteur du ballon (m) à x m du tireur.", "🏀", ((0, 4), (0, 6)),
+                ("image", 0), ("image", 2), ("ante", 4), f="−x² + 4x + 1", nom="f", nom_pos=(3.6, 3.4),
+                rappel="Image : je pars de x, je monte à la courbe. Antécédent : je pars de y."),
+         lignes("t_alg", "🧮", "Je remplace x par le nombre donné.",
+                sub("2x² − 5", 3), sub("3x − 7", -2), sub("x² + 4x", 4), sub("(x + 1)(x − 1)", 5),
+                rappel="Rappel : 2x² = 2 × x × x. Avec x = −2 : 3 × (−2) = −6.")),
+    # J7 — aire_perimetre (cercle, disque) ; programme de calcul ; racine carrée
+    JOUR(2, 3, "Le rond central, puis le coach sort son tableau.",
+         formules("Le cercle central du terrain : rayon 1,8 m.", "⭕",
+                  formule("cercle", "Longueur du cercle :", "L = 2 × π × r", lambda: 2 * PI * Fr("1.8"), "m", 1),
+                  formule("disque", "Aire du rond central :", "A = π × r²", lambda: PI * Fr("1.8") ** 2, "m²", 1),
+                  rappel="Calculatrice : touche π. J'arrondis au dixième."),
+         programme("Le programme de calcul du coach.",
+                   [("Je choisis un nombre n", None), ("J'ajoute 3", "n + 3"), ("Je multiplie par 2", "n × 2"),
+                    ("Je soustrais 6", "n − 6")], 5, -1,
+                   rappel="Avec x : (x + 3) × 2 − 6, je développe et je réduis."),
+         lignes("t_nb", "🔢", "Racines carrées : je calcule, j'encadre.",
+                c("√49"), c("√144"), c("√81 + √16"), enc(30), enc(50), c("√25 × √4"), cols=2,
+                rappel="Rappel : √49 = 7 car 7² = 49. Pour √30 : 25 < 30 < 36.")),
+    # J8 — volume_solide (boule, cône) ; entier_arithmetique (premiers, décomposition, PGCD)
+    JOUR(2, 4, "Fin de saison : le ballon et les sacs du club.",
+         formules("Le ballon et le cornet de glace.", "🍦",
+                  formule("boule", "Ballon : rayon 12 cm.", "V = 4/3 × π × r³", lambda: Fr(4, 3) * PI * 12 ** 3, "cm³", 0),
+                  formule("cone", "Cornet : rayon 3 cm, hauteur 10 cm.", "V = 1/3 × π × r² × h",
+                          lambda: PI * 3 ** 2 * 10 / 3, "cm³", 0),
+                  rappel="Calculatrice : touche π. J'arrondis à l'unité."),
          arith([2, 9, 13, 21, 29, 51, 57, 61], 84, 60,
                rappel="Rappel : un nombre premier a exactement deux diviseurs : 1 et lui-même."),
-         probleme("t_nb", "🥖", "Le problème du boulanger",
-                  "Le boulanger a {a} croissants et {b} pains au chocolat. Il fait des sachets tous pareils, "
+         probleme("t_nb", "🎒", "Les sacs du club",
+                  "Le club a {a} gourdes et {b} barres de céréales. Il fait des sacs tous pareils, "
                   "le plus possible, sans rien laisser.", {"a": 84, "b": 60},
-                  ("Nombre de sachets :", lambda a, b: gcd(a, b), ""),
-                  ("Croissants par sachet :", lambda a, b: a // gcd(a, b), ""),
-                  rappel="Astuce : le nombre de sachets divise 84 ET 60 (regarde tes décompositions).")),
-    # J2 — pythagore_theoreme (hypoténuse) ; entier_puissance ; prop_proportionnalite (tableau)
-    JOUR(1, 2, "Stage au garage. Les mains dans le moteur, la tête dans les calculs.",
-         fig_act("t_geo", "📐", "Je calcule BC avec Pythagore.", RECT, ["A", "C", "B"],
-                 {"cotes": {(0, 1): "8 cm", (0, 2): "6 cm", (1, 2): "?"}, "droit": 0},
-                 ("BC² = AB² + AC²", []),
-                 ("BC² = 6² + 8² = ☐", [nb(6 ** 2 + 8 ** 2)]),
-                 ("BC = √ ☐ = ☐ cm", [nb(6 ** 2 + 8 ** 2), nb(_racine(6 ** 2 + 8 ** 2))]),
-                 rappel="Rappel : l'hypoténuse est en face de l'angle droit, c'est le plus grand côté."),
-         lignes("t_nb", "⚡", "Je calcule les puissances.",
-                c("2^3"), c("10^4"), c("10^−2"), c("5^2 × 2"), c("(−3)^2"), c("2^5"), cols=2,
-                rappel="Rappel : 2 puissance 3 = 2 × 2 × 2 ;  10 puissance −2 = 1 ÷ 100 = 0,01."),
-         tableau("t_nb", "🛢️", "L'huile moteur : le prix est proportionnel.",
-                 ("Litres", [2, 5, None, 10]), ("Prix (€)", [17, None, 68, None]), "prop",
-                 rappel="Rappel : 1 litre coûte 17 ÷ 2 = 8,5 €. Je multiplie (ou je divise) par 8,5.")),
-    # J3 — equation_resolution (1er degré) ; stat_statistique ; prop_pourcentage
-    JOUR(1, 3, "Stage au salon de coiffure. On coupe… et on calcule.",
-         lignes("t_alg", "✂️", "Je résous les équations.",
-                eq("3x + 5 = 20"), eq("2x − 7 = 9"), eq("5x + 2 = 3x + 10"), eq("4(x − 1) = 12"),
-                rappel="Rappel : je fais la même opération des deux côtés du « = »."),
-         stats("Les clients du salon, cette semaine.", "📊",
-               ("Jour", ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"]), "Clients", [12, 18, 15, 21, 9, 33],
-               rappel="Rappel : médiane = je range les valeurs, je prends celle du milieu (ou la moyenne des deux)."),
-         probleme("t_nb", "🏷️", "Les soldes du salon",
-                  "Un lisseur coûte {prix} €. Il est soldé à −{p} %.", {"prix": 60, "p": 25},
-                  ("Remise :", lambda prix, p: Fr(prix * p, 100), "€"),
-                  ("Nouveau prix :", lambda prix, p: prix - Fr(prix * p, 100), "€"),
-                  rappel="Rappel : 25 % de 60 = 60 × 25 ÷ 100.")),
-    # J4 — pythagore_theoreme (côté) ; litteral_calcul (développer, réduire) ; fonction_generalite
-    JOUR(1, 4, "Stage chez une électricienne. Ça grimpe à l'échelle.",
-         fig_act("t_geo", "🪜", "L'échelle de 5 m : à quelle hauteur ?",
-                 [(0, 0), (3, 0), (0, 4)], ["M", "P", "H"],
-                 {"cotes": {(0, 1): "3 m", (1, 2): "5 m", (0, 2): "?"}, "droit": 0},
-                 ("MH² = PH² − MP²", []),
-                 ("MH² = 5² − 3² = ☐", [nb(5 ** 2 - 3 ** 2)]),
-                 ("MH = ☐ m", [nb(_racine(5 ** 2 - 3 ** 2))]),
-                 rappel="Rappel : pour un côté de l'angle droit, je SOUSTRAIS : hypoténuse² − autre côté²."),
-         lignes("t_alg", "🔌", "Je développe et je réduis.",
-                dev("3(x + 4)"), dev("5(2x − 1)"), dev("2x + 3x − 4 + 9"), dev("x(x + 2)"), cols=2,
-                rappel="Rappel : k(a + b) = ka + kb. Les x avec les x, les nombres avec les nombres."),
-         repere("Je lis sur la courbe de f.", "📈", ((-3, 3), (-3, 5)),
-                ("image", 0), ("image", 2), ("ante", -1), f="x² − 2", nom="f", nom_pos=(2.75, 3.2),
-                rappel="Image : je pars de x, je monte à la courbe. Antécédent : je pars de y.")),
-    # J5 — thales_theoreme ; volume_solide (pavé, cylindre, litres) ; proba_experience (simple, contraire)
-    JOUR(1, 5, "Dernier jour de stage : le chantier. Casque obligatoire.",
-         fig_act("t_geo", "🏠", "La charpente : (MN) // (BC). Je calcule AC et BC.",
-                 [(0, 6), (-4, 0), (4, 0), (-1.6, 3.6), (1.6, 3.6)], ["A", "B", "C", "M", "N"],
-                 {"traits": [(0, 1), (0, 2), (1, 2), (3, 4)]},
-                 ("AM/AB = AN/AC = MN/BC", []),
-                 ("4/10 = 6/AC = 8/BC", []),
-                 ("AC = ☐ m", [nb(Fr(6 * 10, 4))]),
-                 ("BC = ☐ m", [nb(Fr(8 * 10, 4))]),
-                 donnees="AM = 4 m ; AB = 10 m ; AN = 6 m ; MN = 8 m.",
-                 rappel="Rappel : produit en croix. AC = 6 × 10 ÷ 4.", largeur_fig=760),
-         formules("Le béton et le bidon.", "🧱",
-                  formule("pave", "Dalle : 4 m × 3 m × 0,2 m.", "V = L × l × h", lambda: Fr(4) * 3 * Fr("0.2"), "m³"),
-                  formule("cylindre", "Bidon : rayon 10 cm, hauteur 30 cm.", "V = π × r² × h",
-                          lambda: PI * 10 ** 2 * 30, "cm³", 0),
-                  rappel="Calculatrice : touche π. J'arrondis à l'unité."),
-         probas("Je calcule des probabilités.", "🔌",
-                "Une boîte de 10 fusibles : 3 sont grillés. J'en prends un au hasard.",
-                ["grillé"] * 3 + ["bon"] * 7,
-                ("grillé", lambda u: u == "grillé"), ("pas grillé", lambda u: u != "grillé"),
-                billes=[((220, 38, 38), 3), ((22, 163, 74), 7)],
-                rappel="Rouge = grillé. P(contraire) = 1 − P.")),
-    # ══ Mission 2 : le festival ══
-    # J6 — equation_probleme ; fraction_rationnel (fraction d'une quantité) ; entier_puissance (écr. scientifique)
-    JOUR(2, 1, "Festival d'été : 3 jours, 6 scènes, zéro sommeil.",
+                  ("Nombre de sacs :", lambda a, b: gcd(a, b), ""),
+                  ("Gourdes par sac :", lambda a, b: a // gcd(a, b), ""),
+                  rappel="Astuce : le nombre de sacs divise 84 ET 60 (regarde tes décompositions).")),
+    # ══ Mission 3 : musique ══
+    # J9 — equation_probleme ; fraction_rationnel (fraction d'une quantité) ; écriture scientifique
+    JOUR(3, 1, "Festival : 3 jours, 6 scènes, zéro sommeil.",
          probleme("t_alg", "🎟️", "Le prix du billet",
                   "Lina achète {n} billets au même prix et paie {navette} € de navette. Elle paie {total} € en tout. "
                   "On pose x = le prix d'un billet : {n}x + {navette} = {total}.",
@@ -1187,135 +1237,109 @@ JOURS = [
                   ("En train :", lambda t: Fr(3, 8) * t, "personnes"),
                   ("En bus :", lambda t: Fr(1, 4) * t, "personnes"),
                   ("Fraction des autres :", lambda t: 1 - Fr(3, 8) - Fr(1, 4), "", "frac")),
-         lignes("t_nb", "📱", "Notation scientifique (les vues du clip).",
+         lignes("t_nb", "📱", "Notation scientifique (les écoutes en streaming).",
                 sci("2 300 000"), sci("45 000"), sci("0,0005"),
                 rappel="Rappel : a × 10 puissance n, avec 1 ≤ a < 10.")),
-    # J7 — trigo (longueur) ; affine (tableau de valeurs) ; affine_probleme (comparer deux tarifs)
-    JOUR(2, 2, "Montage de la scène, puis on loue un scooter.",
+    # J10 — trigo (longueur) ; affine (tableau de valeurs) ; prop_pourcentage
+    JOUR(3, 2, "La scène se monte. Et ton casque est en solde.",
          fig_act("t_geo", "🎤", "La rampe de la scène fait 5 m. Quelle hauteur h ?",
-                 [(0, 0), (5 * math.cos(math.radians(20)), 0), (5 * math.cos(math.radians(20)), 5 * math.sin(math.radians(20)))],
+                 [(5 * math.cos(math.radians(20)), 0), (0, 0), (0, 5 * math.sin(math.radians(20)))],
                  ["A", "B", "C"],
                  {"cotes": {(0, 2): "5 m", (1, 2): "h ?"}, "droit": 1, "angle": (0, "20°")},
                  qcm("h : opposé ; 5 m : hypoténuse.", ["cos", "sin", "tan"], "sin"),
                  ("h = 5 × sin(20°) ≈ ☐ m", [nb(5 * math.sin(math.radians(20)), 1)]),
-                 rappel="SOH CAH TOA. Calculatrice en mode degrés. J'arrondis au dixième.", largeur_fig=900),
-         tableau("t_fct", "🛵", "Scooter, loueur A : f(x) = 2x + 15 (prix en € pour x km).",
-                 ("x (km)", [0, 5, 10, 20]), ("f(x) (€)", [None, None, None, None]), "2x + 15",
+                 ("En centimètres : h ≈ ▭ cm", [nb(500 * math.sin(math.radians(20)), 0)]),
+                 rappel="SOH CAH TOA. Calculatrice en mode degrés. J'arrondis.", largeur_fig=760),
+         tableau("t_fct", "🎸", "Pass festival : f(x) = 2x + 15 (prix en € pour x concerts).",
+                 ("x (concerts)", [0, 5, 10, 20]), ("f(x) (€)", [None, None, None, None]), "2x + 15",
                  rappel="Rappel : f(5) = 2 × 5 + 15."),
-         probleme("t_fct", "⚖️", "Loueur A ou loueur B ?",
-                  "Loueur A : {fixe} € + {a} € par km. Loueur B : {b} € par km, sans frais fixes.",
-                  {"fixe": 15, "a": 2, "b": 3},
-                  ("Même prix pour :", lambda fixe, a, b: resout(f"{fixe} + {a}x = {b}x")[0], "km"),
-                  ("choix", "Pour 20 km, le moins cher :", ["A", "B"],
-                   lambda fixe, a, b: "A" if fixe + a * 20 < b * 20 else "B"),
-                  rappel="Rappel : je résous 15 + 2x = 3x.")),
-    # J8 — prop_evolution (%) ; litteral (identités remarquables, factoriser) ; proba deux épreuves
-    JOUR(2, 3, "Le stand de merch : les soldes, et la tombola.",
-         lignes("t_nb", "👟", "Les prix bougent : je calcule.",
-                evo(80, -30), evo(25, 20), coef_evo(-30), c("20 % de 45"), cols=2, taille=68,
-                rappel="Rappel : −30 % = × 0,7 ;  +20 % = × 1,2."),
+         probleme("t_nb", "🎧", "Le casque en soldes",
+                  "Un casque coûte {prix} €. Il est soldé à −{p} %.", {"prix": 60, "p": 25},
+                  ("Remise :", lambda prix, p: Fr(prix * p, 100), "€"),
+                  ("Nouveau prix :", lambda prix, p: prix - Fr(prix * p, 100), "€"),
+                  rappel="Rappel : 25 % de 60 = 60 × 25 ÷ 100.")),
+    # J11 — thales_theoreme ; puissances (fréquences, octaves) ; identités remarquables
+    JOUR(3, 3, "Le son, ses octaves, puis la scène.",
+         fig_act("t_geo", "🏗️", "La structure de la scène : (MN) // (BC).",
+                 [(0, 6), (-4, 0), (4, 0), (-1.6, 3.6), (1.6, 3.6)], ["A", "B", "C", "M", "N"],
+                 {"traits": [(0, 1), (0, 2), (1, 2), (3, 4)]},
+                 ("AM/AB = AN/AC = MN/BC", []),
+                 ("4/10 = 6/AC = 8/BC", []),
+                 ("AC = ☐ m", [nb(Fr(6 * 10, 4))]),
+                 ("BC = ☐ m", [nb(Fr(8 * 10, 4))]),
+                 donnees="AM = 4 m ; AB = 10 m ; AN = 6 m ; MN = 8 m.",
+                 rappel="Rappel : produit en croix. AC = 6 × 10 ÷ 4.", largeur_fig=760),
+         lignes("t_nb", "🎵", "La note La vibre à 440 Hz. Une octave plus haut : × 2.",
+                c("440 × 2"), c("440 × 2^2"), c("440 ÷ 2"), c("440 × 2^3"), cols=2,
+                rappel="Rappel : monter d'une octave = × 2 ; descendre d'une octave = ÷ 2."),
          lignes("t_alg", "🧩", "Je développe (1 à 3), puis je factorise (4 et 5).",
-                dev("(x + 5)²"), dev("(x − 3)²"), dev("(x + 4)(x − 4)"), fact("x² − 25"), fact("4x + 12"),
-                rappel="(a + b)² = a² + 2ab + b²   (a − b)² = a² − 2ab + b²   (a + b)(a − b) = a² − b²"),
-         probas("La tombola : je lance une pièce, puis un dé.", "🪙",
-                "12 issues possibles : (Pile, 1), (Pile, 2) … (Face, 6). Toutes ont la même chance.",
-                PIECE,
-                ("Pile et 6", lambda u: u == ("P", 6)), ("Face", lambda u: u[0] == "F"),
-                ("un nombre pair", lambda u: u[1] % 2 == 0), ("Pile et pair", lambda u: u[0] == "P" and u[1] % 2 == 0))),
-    # J9 — affine (lire coef. directeur, ordonnée) ; aire_perimetre (cercle, disque) ; équations (produit nul, x² = a)
-    JOUR(2, 4, "Le permis AM : 8 h de formation, et des roues bien rondes.",
-         repere("La droite représente f(x) = 0,5x + 1.", "📏", ((-2, 5), (-1, 4)),
-                ("ordo",), ("coef",), ("image", 4), f="1/2x + 1", nom="(d)", nom_pos=(4.4, 2.5),
-                rappel="Coefficient directeur : 1 carreau vers la droite → on monte de combien ?"),
-         formules("La roue du scooter : rayon 20 cm.", "🛞",
-                  formule("cercle", "Longueur d'un tour de roue :", "L = 2 × π × r", lambda: 2 * PI * 20, "cm", 1),
-                  formule("disque", "Aire du disque de la roue :", "A = π × r²", lambda: PI * 20 ** 2, "cm²", 0),
-                  rappel="Calculatrice : touche π. Tour au dixième, aire à l'unité."),
+                dev("(x + 5)²"), dev("(x − 3)²"), dev("(x + 4)(x − 4)"), fact("x² − 25"), fact("4x + 12"), cols=2,
+                rappel="(a + b)² = a² + 2ab + b²   (a − b)² = a² − 2ab + b²   (a + b)(a − b) = a² − b²")),
+    # J12 — puissances de 10 (stockage) ; équations (produit nul, x² = a) ; volume (pavé, litres)
+    JOUR(3, 4, "Streaming et enceinte : des Go, des litres, des équations.",
+         lignes("t_nb", "💾", "Le stockage de ta musique : puissances de 10.",
+                c("10^3 × 10^2"), c("10^5 ÷ 10^2"), c("2^3 × 2^2"), c("3 × 10^2 + 4 × 10"), cols=2, taille=72,
+                rappel="Rappel : je multiplie → j'ajoute les exposants ; je divise → je les soustrais."),
          lignes("t_alg", "🔑", "Je résous.",
                 eq("(x − 2)(x + 5) = 0"), eq("x² = 49"), eq("x² − 9 = 0"),
-                rappel="Produit nul : un des facteurs est nul. x² = 49 : deux solutions, 7 et son opposé.")),
-    # J10 — sym_transformation (homothétie) ; algo (Scratch, variable) ; entier_racine_carree
-    JOUR(2, 5, "Le grand concert. Écran géant, lumières… et un peu de code.",
-         homothetie("L'écran géant : j'agrandis le logo.",
-                    "Je trace l'image du logo par l'homothétie de centre O et de rapport 2.",
-                    (11, 7), (1, 4), [(1, 0), (3, 0), (3, 1), (2, 1), (2, 2), (1, 2)], 2),
-         scratch("Le compteur de la billetterie. Je lis le programme.", "score",
+                rappel="Produit nul : un des facteurs est nul. x² = 49 : deux solutions, 7 et son opposé."),
+         formules("L'enceinte : une boîte de 50 cm × 40 cm × 30 cm.", "🔊",
+                  formule("pave", "Volume de la boîte :", "V = L × l × h", lambda: Fr(50) * 40 * 30, "cm³"),
+                  formule(None, "1 L = 1 000 cm³. En litres :", "V", lambda: Fr(50) * 40 * 30 / 1000, "L"),
+                  rappel="Rappel : 1 dm³ = 1 L = 1 000 cm³.")),
+    # ══ Mission 4 : jeux vidéo ══
+    # J13 — proba (butin, contraire) ; affine (lire une droite) ; pythagore (côté)
+    JOUR(4, 1, "Jeu vidéo : le butin, l'XP, et une échelle.",
+         probas("Je calcule des probabilités.", "💎",
+                "Un coffre contient 10 objets : 3 sont légendaires. J'en ouvre un au hasard.",
+                ["légendaire"] * 3 + ["commun"] * 7,
+                ("légendaire", lambda u: u == "légendaire"), ("pas légendaire", lambda u: u != "légendaire"),
+                billes=[((234, 179, 8), 3), ((148, 163, 184), 7)],
+                rappel="Jaune = légendaire. P(contraire) = 1 − P."),
+         repere("L'XP : la droite représente f(x) = 0,5x + 1.", "📈", ((-2, 5), (-1, 4)),
+                ("ordo",), ("coef",), ("image", 4), f="1/2x + 1", nom="(d)", nom_pos=(4.4, 2.5),
+                rappel="Coefficient directeur : 1 carreau vers la droite → on monte de combien ?"),
+         fig_act("t_geo", "🪜", "Échelle de 5 m, pied à 3 m du mur : quelle hauteur ?",
+                 [(0, 0), (3, 0), (0, 4)], ["M", "P", "H"],
+                 {"cotes": {(0, 1): "3 m", (1, 2): "5 m", (0, 2): "?"}, "droit": 0},
+                 ("MH² = PH² − MP²", []),
+                 ("MH² = 5² − 3² = ☐", [nb(5 ** 2 - 3 ** 2)]),
+                 ("MH = ☐ m", [nb(_racine(5 ** 2 - 3 ** 2))]),
+                 rappel="Rappel : pour un côté de l'angle droit, je SOUSTRAIS : hypoténuse² − autre côté².")),
+    # J14 — homothétie ; Scratch (variable, boucle) ; puissances
+    JOUR(4, 2, "Zoom sur le sprite, puis on code le compteur.",
+         homothetie("Le sprite zoomé : j'agrandis le perso.",
+                    "Je trace l'image du sprite par l'homothétie de centre O et de rapport 2.",
+                    (11, 7), (1, 5), [(1, 0), (3, 0), (3, 1), (2, 1), (2, 2), (1, 2)], 2),
+         scratch("Le compteur de score. Je lis le programme.", "score",
                  [("drapeau",), ("mettre", "score", "10"), ("repeter", 3, [("ajouter", "score", 5)]),
                   ("mettre", "score", "score × 2"), ("dire", "score")],
                  ("Ce que dit le lutin à la fin :", None),
                  ("Et si on répète 5 fois ?",
                   [("mettre", "score", "10"), ("repeter", 5, [("ajouter", "score", 5)]), ("mettre", "score", "score × 2")])),
-         lignes("t_nb", "🔢", "Racines carrées : je calcule, j'encadre.",
-                c("√49"), c("√144"), c("√81 + √16"), enc(30), enc(50), c("√25 × √4"), cols=2,
-                rappel="Rappel : √49 = 7 car 7² = 49. Pour √30 : 25 < 30 < 36.")),
-    # ══ Mission 3 : objectif brevet (le sport) ══
-    # J11 — stat_statistique ; prop_vitesse ; triangle_figure (angles, inégalité triangulaire)
-    JOUR(3, 1, "Athlé : le 100 m. Le chrono ne ment jamais.",
-         stats("Les chronos de Yanis au 100 m.", "⏱️",
-               ("Course", ["1", "2", "3", "4", "5"]), "Temps (s)", ["12,5", "13,1", "12,8", "14", "13,6"], unite="s",
-               rappel="Rappel : moyenne = somme ÷ nombre de valeurs ; étendue = max − min."),
-         probleme("t_nb", "🏃", "La vitesse du sprinteur",
-                  "Un sprinteur court {d} m en {t} s.", {"d": 100, "t": 10},
-                  ("Vitesse :", lambda d, t: Fr(d, t), "m/s"),
-                  ("Vitesse :", lambda d, t: Fr(d, t) * 3600 / 1000, "km/h"),
-                  rappel="Rappel : v = d ÷ t. Pour passer des m/s aux km/h : × 3 600 ÷ 1 000 = × 3,6."),
-         lignes("t_geo", "🔺", "Les triangles.",
-                angle3(50, 70), angle3(90, 35),
-                qcm("3 cm, 4 cm et 8 cm : triangle possible ?", ["oui", "non"], "oui" if 8 < 3 + 4 else "non"),
-                qcm("5 cm, 6 cm et 9 cm : triangle possible ?", ["oui", "non"], "oui" if 9 < 5 + 6 else "non"),
-                rappel="Rappel : somme des angles = 180°. Le plus grand côté < la somme des deux autres.")),
-    # J12 — pythagore réciproque ; programme de calcul (littéral) ; volume_solide (boule, cône)
-    JOUR(3, 2, "Basket et glace à la pause. Les deux se calculent.",
-         lignes("t_geo", "🏀", "Le terrain est-il rectangle ? Pythagore à l'envers.",
-                ("Côtés 9, 12, 15 :   15² = ☐", [nb(15 ** 2)]), ("Côtés 6, 7, 9 :   9² = ☐", [nb(9 ** 2)]),
-                ("9² + 12² = ☐", [nb(9 ** 2 + 12 ** 2)]), ("6² + 7² = ☐", [nb(6 ** 2 + 7 ** 2)]),
-                qcm("Rectangle ?", ["oui", "non"], "oui" if 15 ** 2 == 9 ** 2 + 12 ** 2 else "non"),
-                qcm("Rectangle ?", ["oui", "non"], "oui" if 9 ** 2 == 6 ** 2 + 7 ** 2 else "non"),
-                cols=2, taille=70,
-                rappel="Si le plus grand côté² = la somme des deux autres², le triangle est rectangle."),
-         programme("Le programme de calcul du coach.",
-                   [("Je choisis un nombre n", None), ("J'ajoute 3", "n + 3"), ("Je multiplie par 2", "n × 2"),
-                    ("Je soustrais 6", "n − 6")], 5, -1,
-                   rappel="Avec x : (x + 3) × 2 − 6, je développe et je réduis."),
-         formules("Le ballon et le cornet.", "🍦",
-                  formule("boule", "Ballon : rayon 12 cm.", "V = 4/3 × π × r³", lambda: Fr(4, 3) * PI * 12 ** 3, "cm³", 0),
-                  formule("cone", "Cornet : rayon 3 cm, hauteur 10 cm.", "V = 1/3 × π × r² × h",
-                          lambda: PI * 3 ** 2 * 10 / 3, "cm³", 0),
-                  rappel="Calculatrice : touche π. J'arrondis à l'unité.")),
-    # J13 — trigo (angle) ; fonction_generalite (lecture d'une courbe) ; litteral (substituer)
-    JOUR(3, 3, "Le trail du Grand Raid, à La Réunion. Ça monte.",
-         fig_act("t_geo", "⛰️", "La pente du sentier : je calcule l'angle.",
-                 [(10, 0), (0, 0), (0, 3)], ["D", "E", "S"],
-                 {"cotes": {(0, 1): "1 000 m", (1, 2): "300 m"}, "droit": 1, "angle": (0, "?")},
-                 qcm("On connaît l'opposé et l'adjacent :", ["cos", "sin", "tan"], "tan"),
-                 ("tan(angle) = 300 ÷ 1 000 = ☐", [nb(Fr(300, 1000))]),
-                 ("angle ≈ ☐ °", [nb(math.degrees(math.atan(300 / 1000)), 0)]),
-                 rappel="Calculatrice : touches « 2nde » puis « tan » (Arctan), en mode degrés.", largeur_fig=900),
-         repere("Le profil : f(x) = altitude (centaines de m) après x heures.", "🥾", ((0, 4), (0, 6)),
-                ("image", 2), ("ante", 4), ("max", "L'altitude est la plus haute à x ="),
-                points=[(0, 1), (1, 3), (2, 5), (3, 4), (4, 2)],
-                rappel="x = heures de course ; y = altitude en centaines de mètres."),
-         lignes("t_alg", "🧮", "Je remplace x par le nombre donné.",
-                sub("2x² − 5", 3), sub("3x − 7", -2), sub("x² + 4x", 4), sub("(x + 1)(x − 1)", 5),
-                rappel="Rappel : 2x² = 2 × x × x. Avec x = −2 : 3 × (−2) = −6.")),
-    # J14 — volume_solide (pavé, m³ → L, débit) ; sections_solides ; entier_puissance (calcul)
-    JOUR(3, 4, "Piscine ! On plonge… après les calculs.",
-         formules("La piscine : 10 m × 4 m × 1,5 m.", "🏊",
-                  formule("pave", "Volume d'eau :", "V = L × l × h", lambda: Fr(10) * 4 * Fr("1.5"), "m³"),
-                  formule(None, "1 m³ = 1 000 L. En litres :", "V", lambda: Fr(10) * 4 * Fr("1.5") * 1000, "L"),
-                  formule(None, "La pompe vide 20 m³ par heure. Durée :", "t", lambda: Fr(10) * 4 * Fr("1.5") / 20, "h"),
-                  rappel="Rappel : durée = volume ÷ débit."),
+         lignes("t_nb", "⚡", "Les dégâts critiques : je calcule les puissances.",
+                c("2^3"), c("10^4"), c("10^−2"), c("5^2 × 2"), c("(−3)^2"), c("2^5"), cols=2,
+                rappel="Rappel : 2 puissance 3 = 2 × 2 × 2 ;  10 puissance −2 = 1 ÷ 100 = 0,01.")),
+    # J15 — proba (deux épreuves) ; sections de solides ; affine (tracer)
+    JOUR(4, 3, "Jeu de plateau, blocs découpés, chemin du héros.",
+         probas("Le jeu de plateau : je lance une pièce, puis un dé.", "🪙",
+                "12 issues possibles : (Pile, 1), (Pile, 2) … (Face, 6). Toutes ont la même chance.",
+                PIECE,
+                ("Pile et 6", lambda u: u == ("P", 6)), ("Face", lambda u: u[0] == "F"),
+                ("un nombre pair", lambda u: u[1] % 2 == 0), ("Pile et pair", lambda u: u[0] == "P" and u[1] % 2 == 0)),
          lignes("t_geo", "🔪", "Je coupe le solide par un plan : quelle section ?",
                 qcm("Pavé, parallèle à une face :", ["rectangle", "triangle", "disque"], "rectangle", "pave"),
                 qcm("Cylindre, parallèle à la base :", ["rectangle", "disque", "triangle"], "disque", "cylindre"),
                 qcm("Boule, un plan quelconque :", ["carré", "disque", "triangle"], "disque", "boule"),
                 ("Boule de rayon 5 cm coupée à 3 cm du centre : rayon = ☐ cm", [nb(_racine(5 ** 2 - 3 ** 2))]),
                 rappel="Le rayon de la section : Pythagore, √(5² − 3²)."),
-         lignes("t_nb", "⚡", "Puissances de 10 : je calcule.",
-                c("10^3 × 10^2"), c("10^5 ÷ 10^2"), c("2^3 × 2^2"), c("3 × 10^2 + 4 × 10"), cols=2, taille=72,
-                rappel="Rappel : je multiplie → j'ajoute les exposants ; je divise → je les soustrais.")),
-    # J15 — thales réciproque ; affine (tracer) ; proba (simple, contraire)
-    JOUR(3, 5, "Le boss final : un vrai sujet de brevet. Tu es prêt.",
+         repere("Le chemin du héros : je trace la droite de f(x) = 2x − 1.", "✏️", ((-2, 3), (-3, 4)),
+                ("image", 0), ("image", 2),
+                ("Je place les 2 points, je trace la droite.", []),
+                f="2x − 1", tracer=[0, 2], nom=None, unite=108,
+                rappel="2 images = 2 points ; je les relie à la règle, en dépassant.")),
+    # J16 — thales réciproque ; equation_probleme (les PV du boss) ; proba (contraire)
+    JOUR(4, 4, "Le boss final. Comme au brevet. Tu es prêt.",
          fig_act("t_geo", "📐", "(MN) et (BC) sont-elles parallèles ?",
                  [(0, 6), (-4, 0), (4, 0), (-1.33, 4), (1.33, 4)], ["A", "B", "C", "M", "N"],
                  {"traits": [(0, 1), (0, 2), (1, 2), (3, 4)]},
@@ -1324,12 +1348,12 @@ JOURS = [
                  qcm("Parallèles ?", ["oui", "non"], "oui" if Fr(3, 9) == Fr(4, 12) else "non"),
                  donnees="AM = 3 cm ; AB = 9 cm ; AN = 4 cm ; AC = 12 cm.",
                  rappel="Réciproque de Thalès : si AM/AB = AN/AC (bien alignés), alors (MN) // (BC).", largeur_fig=760),
-         repere("Je trace la droite de f(x) = 2x − 1.", "✏️", ((-2, 3), (-3, 4)),
-                ("image", 0), ("image", 2),
-                ("Je place les 2 points, je trace la droite.", []),
-                f="2x − 1", tracer=[0, 2], nom=None, unite=108,
-                rappel="2 images = 2 points ; je les relie à la règle, en dépassant."),
-         probas("Je tire une carte au hasard dans un jeu de 32.", "🃏",
+         probleme("t_alg", "👾", "Les PV du boss",
+                  "Le boss a {pv} PV. Chaque attaque lui enlève {deg} PV.", {"pv": 2400, "deg": 150},
+                  ("Attaques pour le battre :", lambda pv, deg: resout(f"{pv} − {deg}x = 0")[0], ""),
+                  ("PV après 10 attaques :", lambda pv, deg: pv - 10 * deg, "PV"),
+                  rappel="Après x attaques, il reste 2 400 − 150x PV. Je résous 2 400 − 150x = 0."),
+         probas("Le loot final : je tire une carte dans un jeu de 32.", "🃏",
                 "32 cartes : 4 couleurs (♥ ♦ ♣ ♠), 8 valeurs (du 7 à l'As).",
                 CARTES,
                 ("un As", lambda u: u[0] == "As"), ("un cœur", lambda u: u[1] == "♥"),
@@ -1339,7 +1363,7 @@ JOURS = [
 
 # ── LA PAGE D'UN JOUR ─────────────────────────────────────────────────────────
 def en_tete(img, d, jour):
-    t = f"Mission {jour['sem']}  ·  Jour {(jour['sem'] - 1) * 5 + jour['jour']}"
+    t = f"Mission {jour['sem']}  ·  Jour {numero(jour)}"
     f = police("ariblk.ttf", 70)
     larg = d.textlength(t, font=f) + 110
     d.rounded_rectangle([MARGE, 130, MARGE + larg, 270], radius=70, fill=NAVY)
@@ -1396,7 +1420,7 @@ def page_jour(jour):
 
 
 def numero(j):
-    return (j["sem"] - 1) * 5 + j["jour"]
+    return (j["sem"] - 1) * PAR_MISSION + j["jour"]
 
 
 # ── LES AUTRES PAGES ──────────────────────────────────────────────────────────
@@ -1411,8 +1435,8 @@ def couverture():
     lt = d.textlength(t, font=f)
     d.rounded_rectangle([W / 2 - lt / 2 - 60, 740, W / 2 + lt / 2 + 60, 900], radius=80, fill=NAVY)
     texte_centre(d, t, W / 2, 762, f, BLANC)
-    for e, x, y, tl in [("🔧", 450, 1180, 200), ("🎸", 2030, 1130, 210), ("🛵", 460, 1700, 200),
-                        ("📐", 2010, 1720, 190), ("⚽", 470, 2200, 180), ("🎓", 2020, 2250, 210)]:
+    for e, x, y, tl in [("🏄", 450, 1180, 200), ("🎧", 2030, 1130, 210), ("🏀", 460, 1700, 200),
+                        ("📐", 2010, 1720, 190), ("🎮", 470, 2200, 180), ("🎓", 2020, 2250, 210)]:
         emoji(img, e, x, y, tl)
     wm = Image.open(MARGO).convert("RGBA")
     wm = wm.crop(wm.getbbox())
@@ -1420,7 +1444,7 @@ def couverture():
     margo(img, (W - wm.width * hm / wm.height) / 2, 1000, hm)
     d.text((MARGE + 60, 2560), "Nom :", font=police("ariblk.ttf", 80), fill=NAVY)
     d.line([(MARGE + 60, 2800), (W - MARGE - 60, 2800)], fill=NAVY, width=7)
-    texte_centre(d, "3 missions · 15 jours · 45 défis", W / 2, 2880, police("ariblk.ttf", 76), BLEU)
+    texte_centre(d, "4 missions · 16 jours · 48 défis", W / 2, 2880, police("ariblk.ttf", 76), BLEU)
     texte_centre(d, "Prêt pour le brevet et la seconde", W / 2, 2990, police("ariblk.ttf", 66), VERT_FONCE)
     d.text((MARGE, H - 200), "eleveai.fr", font=police("ariblk.ttf", 56), fill=BLEU)
     t = "avec Ti Margo"
@@ -1430,23 +1454,23 @@ def couverture():
 
 
 def plan():
-    """Page 2 : le plan des 3 missions, une case par jour, et le mode d'emploi."""
+    """Page 2 : le plan des 4 missions, une case par jour, et le mode d'emploi."""
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
     d.text((MARGE, 150), "Le plan de mission", font=police("ariblk.ttf", 120), fill=NAVY)
     bulle(d, MARGE, 360, W - MARGE - 380, 560, "Une page par jour, 30 min. Jour fini : je coche.", taille=60)
     margo(img, W - MARGE - 300, 310, 400, fichier=MARGO2)
     y = 700
-    hl = 760
-    for s in range(1, 4):
+    hl = 610
+    for s in range(1, 5):
         nom, e, sous = MISSIONS[s]
         d.rounded_rectangle([MARGE, y, W - MARGE, y + hl - 50], radius=40, fill=(248, 250, 252), outline=GRIS_LIGNE,
                             width=5)
         emoji(img, e, MARGE + 90, y + 85, 90)
         d.text((MARGE + 160, y + 40), f"Mission {s} : {nom}", font=police("ariblk.ttf", 66), fill=ORANGE)
         d.text((MARGE + 160, y + 130), sous, font=police("arialbd.ttf", 46), fill=GRIS)
-        for k, j in enumerate(JOURS[(s - 1) * 5:s * 5]):
-            yy = y + 215 + k * 94
+        for k, j in enumerate(JOURS[(s - 1) * PAR_MISSION:s * PAR_MISSION]):
+            yy = y + 190 + k * 92
             d.rounded_rectangle([MARGE + 60, yy, MARGE + 130, yy + 70], radius=14, outline=VERT_FONCE, width=7,
                                 fill=BLANC)
             fj = police("ariblk.ttf", 46)
@@ -1464,25 +1488,39 @@ def plan():
 
 
 AU_PROGRAMME = {
-    1: "Fractions · Nombres premiers · PGCD", 2: "Pythagore · Puissances · Proportionnalité",
-    3: "Équations · Statistiques · Pourcentages", 4: "Pythagore · Développer · Lire une courbe",
-    5: "Thalès · Volumes · Probabilités", 6: "Équation-problème · Fractions · Notation scientifique",
-    7: "Trigonométrie · Fonction affine · Comparer deux tarifs", 8: "Évolutions en % · Identités remarquables · Probas",
-    9: "Droite affine · Cercle et disque · Produit nul, x² = a", 10: "Homothétie · Scratch · Racines carrées",
-    11: "Statistiques · Vitesse · Triangles", 12: "Réciproque de Pythagore · Programme de calcul · Volumes",
-    13: "Trigo : un angle · Lire une courbe · Remplacer x", 14: "Volumes et débit · Sections de solides · Puissances",
-    15: "Réciproque de Thalès · Tracer une droite · Probabilités",
+    1: "Statistiques · Proportionnalité · Fractions", 2: "Pythagore · Lire une courbe · Équations",
+    3: "Vitesse · Comparer deux tarifs · Développer", 4: "Trigo : un angle · Volumes · Triangles",
+    5: "Statistiques · Pourcentages · Évolutions en %", 6: "Réciproque de Pythagore · Trajectoire · Remplacer x",
+    7: "Cercle et disque · Programme de calcul · Racines carrées", 8: "Volumes · Nombres premiers · PGCD",
+    9: "Équation-problème · Fractions · Notation scientifique", 10: "Trigo : une longueur · Fonction affine · %",
+    11: "Thalès · Puissances (octaves) · Identités remarquables", 12: "Puissances de 10 · Produit nul, x² = a · Litres",
+    13: "Probabilités · Droite affine · Pythagore", 14: "Homothétie · Scratch · Puissances",
+    15: "Deux épreuves · Sections de solides · Tracer une droite", 16: "Réciproque de Thalès · Équation · Probabilités",
 }
 
 
 SAIS_FAIRE = {
-    1: [("🍰", "Je calcule avec les fractions."), ("🔍", "Nombres premiers, décomposition."),
-        ("📐", "Pythagore et Thalès : je calcule une longueur."), ("⚖️", "J'écris et je résous une équation.")],
-    2: [("📉", "Je calcule une hausse, une baisse en %."), ("🧩", "Identités remarquables, factoriser."),
-        ("📈", "Fonction affine : coefficient et ordonnée."), ("🎬", "L'homothétie et ses effets.")],
-    3: [("📊", "Moyenne, médiane, étendue."), ("📏", "Trigonométrie : longueur et angle."),
-        ("🧊", "Volumes, sections de solides."), ("🎲", "Probabilités : P et P du contraire.")],
+    1: [("📊", "Moyenne, médiane, étendue."), ("📐", "Pythagore : je calcule une longueur."),
+        ("📈", "Je lis une courbe : image, antécédent."), ("⛰️", "Trigonométrie : je calcule un angle.")],
+    2: [("📉", "Je calcule une hausse, une baisse en %."), ("📐", "Réciproque de Pythagore."),
+        ("⭕", "Cercle, disque, boule, cône."), ("🔍", "Nombres premiers, PGCD.")],
+    3: [("⚖️", "J'écris et je résous une équation."), ("📏", "Thalès et trigo : une longueur."),
+        ("🧩", "Identités remarquables, factoriser."), ("💾", "Puissances et notation scientifique.")],
+    4: [("🎲", "Probabilités : P et P du contraire."), ("📈", "Fonction affine : coefficient et ordonnée."),
+        ("🎬", "L'homothétie et ses effets."), ("💻", "Je lis un programme Scratch.")],
 }
+
+
+def tampon(img, cx, cy, l1, l2, angle=-8):
+    """⛔ « en 4e ils deviennent des ados » : pas de médaille à ruban, un tampon sobre."""
+    t = Image.new("RGBA", (1000, 560), (0, 0, 0, 0))
+    d = ImageDraw.Draw(t)
+    d.rounded_rectangle([20, 20, 980, 540], radius=60, outline=ORANGE, width=22)
+    d.rounded_rectangle([60, 60, 940, 500], radius=40, outline=ORANGE, width=6)
+    texte_centre(d, l1, 500, 120, police("ariblk.ttf", 130), ORANGE)
+    texte_centre(d, l2, 500, 300, police("ariblk.ttf", 110), NAVY)
+    t = t.rotate(angle, expand=True, resample=Image.BICUBIC)
+    img.paste(t, (round(cx - t.width / 2), round(cy - t.height / 2)), t)
 
 
 def fin_de_mission(s):
@@ -1490,7 +1528,7 @@ def fin_de_mission(s):
     d = ImageDraw.Draw(img)
     texte_centre(d, f"Mission {s}", W / 2, 180, police("ariblk.ttf", 200), ORANGE)
     texte_centre(d, "validée.", W / 2, 440, police("ariblk.ttf", 150), NAVY)
-    medaille(d, W / 2 - 300, 1360, 360, f"Mission {s}")
+    tampon(img, W / 2 - 330, 1330, f"MISSION {s}", "VALIDÉE")
     margo(img, W - MARGE - 560, 860, 960, fichier=MARGO2)
     d.text((MARGE, 2010), "Ce que je maîtrise :", font=police("ariblk.ttf", 90), fill=NAVY)
     for k, (e, t) in enumerate(SAIS_FAIRE[s]):
@@ -1513,8 +1551,8 @@ def diplome():
     d.rectangle([90, 90, W - 90, H - 90], outline=NAVY, width=30)
     d.rectangle([150, 150, W - 150, H - 150], outline=ORANGE, width=8)
     texte_centre(d, "CERTIFICAT", W / 2, 300, police("ariblk.ttf", 230), NAVY)
-    texte_centre(d, "Mission brevet : 15 jours sur 15", W / 2, 610, police("ariblk.ttf", 92), ORANGE)
-    medaille(d, W / 2, 1360, 300, "3e")
+    texte_centre(d, "Mission brevet : 16 jours sur 16", W / 2, 610, police("ariblk.ttf", 92), ORANGE)
+    tampon(img, W / 2, 1250, "3e", "VALIDÉE")
     texte_centre(d, "Ce certificat est remis à :", W / 2, 1780, police("ariblk.ttf", 90), NAVY)
     d.line([(MARGE + 200, 2050), (W - MARGE - 200, 2050)], fill=NAVY, width=8)
     texte_centre(d, "Fractions, équations, fonctions, Pythagore,", W / 2, 2150, police("ariblk.ttf", 70), VERT_FONCE)
@@ -1582,7 +1620,7 @@ def cahier():
     for j in JOURS:
         faits.append((len(pages) + 1, j))
         pages.append(enregistrer(numero_de_page(page_jour(j), len(pages) + 1), f"jour-{numero(j):02d}"))
-        if j["jour"] == 5:
+        if j["jour"] == PAR_MISSION:
             pages.append(enregistrer(numero_de_page(fin_de_mission(j["sem"]), len(pages) + 1), f"mission-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-certificat"))
     pages.append(enregistrer(page_qr_corrige(len(pages) + 1), "99-qr-corrige"))
@@ -1597,10 +1635,10 @@ def cahier():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arg in ("couverture", "plan", "fin1", "fin2", "fin3", "certificat", "qr", "coach"):
-        p = {"couverture": couverture, "plan": plan, "certificat": diplome, "fin1": lambda: fin_de_mission(1),
-             "fin2": lambda: fin_de_mission(2), "fin3": lambda: fin_de_mission(3),
-             "qr": lambda: page_qr_corrige(22), "coach": lambda: page_coach(5)}[arg]()
+    if arg in ("couverture", "plan", "certificat", "qr", "coach") or re.fullmatch(r"fin[1-4]", arg):
+        p = {"couverture": couverture, "plan": plan, "certificat": diplome,
+             "qr": lambda: page_qr_corrige(24), "coach": lambda: page_coach(5),
+             **{f"fin{s}": (lambda s=s: fin_de_mission(s)) for s in MISSIONS}}[arg]()
         enregistrer(p, "test-" + arg)
     elif arg:
         N.CORRIGE = arg.endswith("c")
