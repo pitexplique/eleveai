@@ -166,12 +166,12 @@ export default function CahiersVacancesIndexPage() {
             </span>
             <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances de 6e</h2>
             <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
-              Comme un jeu vidéo : 3 mondes, 15 niveaux, un boss à battre. La droite graduée, les
+              Comme un jeu vidéo : 3 mondes, 15 niveaux et 6 niveaux secrets. La droite graduée, les
               fractions (roues de vélo, pizzas, batteries), les chances avec les billes et les dés, la
-              symétrie centrale en pixel art.
+              symétrie centrale en pixel art, les tables, les divisions, Scratch et les cubes en 3D.
             </p>
             <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
-              15 niveaux · 3 mondes · 21 pages
+              21 niveaux · 3 mondes · 27 pages
             </p>
           </div>
           <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">

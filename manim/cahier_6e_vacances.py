@@ -486,15 +486,359 @@ JOURS = [
 ]
 
 
+# ── LES NIVEAUX SECRETS (15/12, « oui ajoute les trois » + « et dessin en 3D ? ») ──
+# Deux par monde : 1 = tables et divisions ; 2 = Scratch et la 3D (des blocs).
+def act_combo(img, d, y0, a):
+    """La table de n, comme un combo de jeu : 10 multiplications à remplir."""
+    n = a["table"]
+    haut, bas = carte(img, d, y0, y0 + a["h"], "nombres", a["num"],
+                      f"Combo × {n} : je remplis la table de {n}.", "🔥")
+    f = police("ariblk.ttf", 70)
+    col = (W - 2 * MARGE - 100) / 3
+    ys = N.lignes(haut, bas, 4)
+    for i, k in enumerate(a["ordre"]):
+        c, r = divmod(i, 4)
+        expr(d, MARGE + 90 + c * col, ys[r], f"{n} × {k} = ☐", f)
+
+
+def act_partage(img, d, y0, a):
+    haut, bas = carte(img, d, y0, y0 + a["h"], "nombres", a["num"],
+                      "Je partage en parts égales. J'entoure les paquets.", "🍪")
+    ys = N.lignes(haut, bas, len(a["lignes"]))
+    fe = police("ariblk.ttf", 70)
+    for (e, total, qui, nb), cy in zip(a["lignes"], ys):
+        x = N.rangee(img, [e] * total, MARGE + 110, cy - 70, 82, 98)
+        t = f"pour {nb} {qui}"
+        d.text((x + 60, cy - 70), t, font=fe, fill=NAVY, anchor="lm")
+        expr(d, MARGE + 110, cy + 75, f"Chacun a ☐ .  {total} ÷ {nb} = ☐", police("ariblk.ttf", 70))
+
+
+def _quadrillage(d, x0, y0, cols, rangs, c):
+    for i in range(cols + 1):
+        d.line([(x0 + i * c, y0), (x0 + i * c, y0 + rangs * c)], fill=(190, 205, 225), width=3)
+    for j in range(rangs + 1):
+        d.line([(x0, y0 + j * c), (x0 + cols * c, y0 + j * c)], fill=(190, 205, 225), width=3)
+
+
+def act_posees(img, d, y0, a):
+    """Une multiplication posée et une division posée (la potence), sur quadrillage."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "nombres", a["num"], "Je pose et je calcule.", "✏️")
+    c = min(105, (bas - haut - 90) / 5)
+    f = police("ariblk.ttf", round(c * 0.7))
+    yg = haut + 10
+
+    def chiffre(x, y, t, couleur=NAVY):
+        d.text((x + c / 2, y + c / 2), t, font=f, fill=couleur, anchor="mm")
+
+    # La multiplication : 5 colonnes, le nombre en haut, « × b » dessous, le trait, la réponse.
+    m1, m2 = a["mult"]
+    xm = MARGE + 200
+    _quadrillage(d, xm, yg, 5, 5, c)
+    for i, ch in enumerate(reversed(str(m1))):
+        chiffre(xm + (4 - i) * c, yg + c, ch)
+    chiffre(xm + 4 * c, yg + 2 * c, str(m2))
+    chiffre(xm + 1 * c, yg + 2 * c, "×")
+    d.line([(xm + c * 0.6, yg + 3 * c), (xm + 5 * c, yg + 3 * c)], fill=NAVY, width=8)
+    # La division : le dividende, la potence, le diviseur, le quotient en dessous.
+    dd, dv = a["div"]
+    xd = MARGE + 1150
+    _quadrillage(d, xd, yg, 7, 5, c)
+    for i, ch in enumerate(str(dd)):
+        chiffre(xd + i * c, yg, ch)
+    xp = xd + 3 * c
+    d.line([(xp, yg), (xp, yg + 3 * c)], fill=NAVY, width=8)
+    d.line([(xp, yg + c), (xp + 3 * c, yg + c)], fill=NAVY, width=8)
+    chiffre(xp, yg, str(dv))
+    rappel(d, "Rappel : je commence par les unités. Pour diviser, je pense à la table.", bas - 70)
+
+
+SCRATCH = {"evenement": (255, 191, 0), "mouvement": (76, 151, 255), "controle": (255, 171, 25),
+           "stylo": (15, 189, 140)}
+
+
+def _bloc(d, x, y, parts, coul, chapeau=False):
+    """Un bloc Scratch : texte blanc, les nombres dans un ovale blanc. Renvoie (largeur, hauteur)."""
+    f = police("arialbd.ttf", 62)
+    h = 124
+    w = 50
+    for p in parts:
+        w += (d.textlength(p[0], font=f) + 60 if isinstance(p, tuple) else d.textlength(p, font=f)) + 18
+    w = max(w + 20, 360)
+    fonce = tuple(max(0, v - 45) for v in coul)
+    if chapeau:
+        d.ellipse([x, y - 46, x + 300, y + 70], fill=coul, outline=fonce, width=4)
+    d.rounded_rectangle([x, y, x + w, y + h], radius=14, fill=coul, outline=fonce, width=4)
+    if chapeau:
+        d.rectangle([x + 4, y + 4, x + 295, y + 46], fill=coul)
+    else:
+        d.rectangle([x + 40, y - 10, x + 100, y + 4], fill=coul)
+    xx = x + 30
+    for p in parts:
+        if isinstance(p, tuple):
+            lw = d.textlength(p[0], font=f) + 60
+            d.rounded_rectangle([xx, y + 20, xx + lw, y + h - 20], radius=40, fill=BLANC)
+            d.text((xx + lw / 2, y + h / 2), p[0], font=f, fill=(80, 80, 90), anchor="mm")
+            xx += lw + 18
+        elif p == "drapeau":
+            d.line([(xx + 10, y + 24), (xx + 10, y + 102)], fill=(30, 110, 40), width=8)
+            d.polygon([(xx + 12, y + 26), (xx + 72, y + 42), (xx + 12, y + 64)], fill=(34, 170, 60))
+            xx += 80
+        else:
+            d.text((xx, y + h / 2), p, font=f, fill=BLANC, anchor="lm")
+            xx += d.textlength(p, font=f) + 18
+    return w, h
+
+
+def _programme(d, x, y, prog):
+    """Empile les blocs ; ("repeter", n, [blocs]) fait le bloc en C orange."""
+    for b in prog:
+        if b[0] == "repeter":
+            coul = SCRATCH["controle"]
+            fonce = tuple(max(0, v - 45) for v in coul)
+            w, h = _bloc(d, x, y, ["répéter", (str(b[1]),), "fois"], coul)
+            yi = _programme(d, x + 56, y + h + 8, b[2])
+            d.rectangle([x, y + h - 6, x + 56, yi + 6], fill=coul, outline=None)
+            d.line([(x, y + h), (x, yi + 56)], fill=fonce, width=4)
+            d.rounded_rectangle([x, yi, x + 340, yi + 58], radius=12, fill=coul, outline=fonce, width=4)
+            d.rectangle([x + 3, yi - 4, x + 56, yi + 10], fill=coul)
+            y = yi + 58 + 10
+        else:
+            genre, parts = b
+            w, h = _bloc(d, x, y, parts, SCRATCH[genre], chapeau=(genre == "evenement"))
+            y += h + 8
+    return y
+
+
+def _hauteur_prog(prog):
+    return sum(58 + 10 + 140 + _hauteur_prog(b[2]) if b[0] == "repeter" else 132 for b in prog)
+
+
+def act_scratch(img, d, y0, a):
+    """À gauche le programme en blocs Scratch ; à droite le quadrillage où
+    l'élève trace le chemin (le crayon part du point vert, vers la flèche)."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "symetrie", a["num"], a["consigne"], "🐱")
+    yq = bas - (130 if a.get("question") else 0)
+    yp = haut + 70
+    _programme(d, MARGE + 60, yp, a["prog"])
+    cols, rangs = 7, 6
+    c = min(125, (yq - haut - 100) / rangs)
+    gx = W - MARGE - 50 - cols * c
+    gy = haut + (yq - haut - rangs * c) / 2
+    _quadrillage(d, gx, gy, cols, rangs, c)
+    d.rectangle([gx, gy, gx + cols * c, gy + rangs * c], outline=NAVY, width=6)
+    i, j = a["depart"]
+    px, py = gx + i * c, gy + j * c
+    d.ellipse([px - 20, py - 20, px + 20, py + 20], fill=(22, 163, 74))
+    d.line([(px + 22, py), (px + c * 0.8, py)], fill=ROUGE, width=9)
+    d.polygon([(px + c * 0.8 + 26, py), (px + c * 0.8, py - 18), (px + c * 0.8, py + 18)], fill=ROUGE)
+    d.text((px - 10, py + 28), "départ", font=police("arialbd.ttf", 44), fill=(22, 120, 60))
+    rappel(d, "avancer de 1 = 1 carreau", gy + rangs * c + 16, x=gx)
+    if a.get("question"):
+        expr(d, MARGE + 60, bas - 55, a["question"], police("comicbd.ttf", 70))
+
+
+# ── LA 3D : des blocs (vue en perspective) ─────────────────────────────────────
+C30, S30 = math.cos(math.radians(30)), 0.5
+
+
+def _iso(ox, oy, a, x, y, z):
+    return (ox + (x - y) * a * C30, oy + (x + y) * a * S30 - z * a)
+
+
+def blocs(d, ox, oy, a, cubes):
+    """Des cubes empilés : dessus vert (herbe), côtés en terre. ⛔ Aucun cube caché
+    (élèves fragiles : tout ce qui compte se voit)."""
+    s = set(cubes)
+    for (x, y, z) in s:
+        assert not {(x + 1, y, z), (x, y + 1, z), (x, y, z + 1)} <= s, "un cube est caché"
+    for (x, y, z) in sorted(s, key=lambda p: (p[0] + p[1], p[2])):
+        P = lambda dx, dy, dz: _iso(ox, oy, a, x + dx, y + dy, z + dz)  # noqa: E731
+        d.polygon([P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], fill=(110, 190, 70), outline=NAVY, width=5)
+        d.polygon([P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)], fill=(150, 100, 60), outline=NAVY, width=5)
+        d.polygon([P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)], fill=(185, 130, 85), outline=NAVY, width=5)
+
+
+def _boite(cubes, a):
+    pts = [_iso(0, 0, a, x + dx, y + dy, z + dz) for (x, y, z) in cubes for dx in (0, 1) for dy in (0, 1)
+           for dz in (0, 1)]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def act_cubes(img, d, y0, a):
+    haut, bas = carte(img, d, y0, y0 + a["h"], "fractions", a["num"], "Je compte les cubes.", "🧊")
+    tas = a["tas"]
+    pas = (W - 2 * MARGE) / len(tas)
+    for i, cubes in enumerate(tas):
+        cx = MARGE + pas * (i + 0.5)
+        ar = 95
+        x0, x1, y_0, y1 = _boite(cubes, ar)
+        while (x1 - x0) > pas * 0.8 or (y1 - y_0) > (bas - haut - 200):
+            ar -= 5
+            x0, x1, y_0, y1 = _boite(cubes, ar)
+        ox = cx - (x0 + x1) / 2
+        oy = haut + 20 + (bas - haut - 200 - (y1 - y_0)) / 2 - y_0
+        blocs(d, ox, oy, ar, cubes)
+        expr(d, cx - 150, bas - 80, "☐ cubes", police("ariblk.ttf", 66))
+
+
+def _aretes_pave(lx, ly, lz):
+    V = lambda x, y, z: (x * lx, y * ly, z * lz)  # noqa: E731
+    return [  # les 9 arêtes vues : 4 du dessus, 3 verticales devant, 2 du bas
+        (V(0, 0, 1), V(1, 0, 1)), (V(1, 0, 1), V(1, 1, 1)), (V(1, 1, 1), V(0, 1, 1)), (V(0, 1, 1), V(0, 0, 1)),
+        (V(1, 0, 0), V(1, 0, 1)), (V(1, 1, 0), V(1, 1, 1)), (V(0, 1, 0), V(0, 1, 1)),
+        (V(1, 0, 0), V(1, 1, 0)), (V(0, 1, 0), V(1, 1, 0)),
+    ]
+
+
+def act_iso(img, d, y0, a):
+    """Papier pointé : le modèle à gauche ; à droite le même, à terminer."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "fractions", a["num"],
+                      "Je termine le dessin sur les points.", "📐")
+    ar = min(170, (bas - haut - 140) / 3.2)
+    pas_u, pas_v = ar * C30, ar / 2
+    nu = int((W - 2 * MARGE - 120) / pas_u)
+    nv = int((bas - haut - 40) / pas_v)
+    x0, y_0 = MARGE + 60, haut + 20
+    for u in range(nu + 1):
+        for v in range(nv + 1):
+            if (u + v) % 2 == 0:
+                x, y = x0 + u * pas_u, y_0 + v * pas_v
+                d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(120, 130, 150))
+    for k, (dims, debut) in enumerate(a["solides"]):
+        # Origine sur un point du réseau.
+        lx, ly, lz = dims
+        u0 = round(k * nu / len(a["solides"]) + (nu / len(a["solides"]) - (lx + ly)) / 2 + ly)
+        # Le milieu vertical de la figure au milieu de la carte, sur un point du réseau.
+        v0 = round((nv / 2) + lz - (lx + ly) / 2)
+        if (u0 + v0) % 2:
+            v0 += 1
+        ox, oy = x0 + u0 * pas_u, y_0 + v0 * pas_v
+        aretes = _aretes_pave(*dims)
+        for n_, (p, q) in enumerate(aretes):
+            if debut == "tout" or n_ >= 4:  # à terminer : le dessus manque
+                d.line([_iso(ox, oy, ar, *p), _iso(ox, oy, ar, *q)], fill=NAVY, width=10)
+        lab = "le modèle" if debut == "tout" else "je termine"
+        fl = police("ariblk.ttf", 52)
+        xl = ox + (lx - ly) / 2 * ar * C30
+        d.rounded_rectangle([xl - d.textlength(lab, font=fl) / 2 - 20, haut - 6,
+                             xl + d.textlength(lab, font=fl) / 2 + 20, haut + 62], radius=20, fill=BLANC)
+        d.text((xl, haut + 28), lab, font=fl, fill=ORANGE if debut != "tout" else GRIS, anchor="mm")
+
+
+def _solide(d, kind, cx, cy, s):
+    col, ep = NAVY, 8
+    if kind in ("cube", "pave"):
+        lx, ly, lz = (1, 1, 1) if kind == "cube" else (1.5, 0.65, 0.75)
+        a_ = s * (0.48 if kind == "cube" else 0.42)
+        ox = cx - (lx - ly) / 2 * a_ * C30
+        oy = cy - ((lx + ly) / 2 - lz) * a_ / 2
+        for p, q in _aretes_pave(lx, ly, lz):
+            d.line([_iso(ox, oy, a_, *p), _iso(ox, oy, a_, *q)], fill=col, width=ep)
+    elif kind == "cylindre":
+        r, h = s * 0.32, s * 0.6
+        d.ellipse([cx - r, cy - h / 2 - r * 0.35, cx + r, cy - h / 2 + r * 0.35], outline=col, width=ep)
+        d.arc([cx - r, cy + h / 2 - r * 0.35, cx + r, cy + h / 2 + r * 0.35], 0, 180, fill=col, width=ep)
+        d.line([(cx - r, cy - h / 2), (cx - r, cy + h / 2)], fill=col, width=ep)
+        d.line([(cx + r, cy - h / 2), (cx + r, cy + h / 2)], fill=col, width=ep)
+    elif kind == "pyramide":
+        som = (cx, cy - s * 0.42)
+        base = [(cx - s * 0.38, cy + s * 0.22), (cx + s * 0.1, cy + s * 0.36), (cx + s * 0.4, cy + s * 0.16)]
+        d.line([base[0], base[1], base[2]], fill=col, width=ep)
+        for b in base:
+            d.line([som, b], fill=col, width=ep)
+    elif kind == "boule":
+        r = s * 0.36
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=ep)
+        d.arc([cx - r, cy - r * 0.3, cx + r, cy + r * 0.3], 0, 180, fill=col, width=5)
+
+
+def act_solides(img, d, y0, a):
+    haut, bas = carte(img, d, y0, y0 + a["h"], "fractions", a["num"], "Je relie chaque solide à son nom.", "🔗")
+    noms = a["noms"]
+    ordre = a["ordre"]
+    n = len(noms)
+    pas = (bas - haut) / 2
+    fl = police("ariblk.ttf", 66)
+    col = (W - 2 * MARGE) / n
+    for i, k in enumerate(ordre):  # les dessins en haut
+        cx = MARGE + col * (i + 0.5)
+        _solide(d, k, cx, haut + pas * 0.45, min(col * 0.85, pas * 0.9))
+        d.ellipse([cx - 14, haut + pas - 20, cx + 14, haut + pas + 8], fill=NAVY)
+    for i, nom in enumerate(noms):  # les noms en bas
+        cx = MARGE + col * (i + 0.5)
+        d.ellipse([cx - 14, haut + pas + 110, cx + 14, haut + pas + 138], fill=NAVY)
+        d.text((cx, bas - 30), nom, font=fl, fill=NAVY, anchor="ms")
+
+
+N.ACTIVITES.update({
+    "combo": (act_combo, lambda a: 780),
+    "partage": (act_partage, lambda a: 220 + 280 * len(a["lignes"])),
+    "posees": (act_posees, lambda a: 820),
+    "scratch": (act_scratch, lambda a: 300 + max(_hauteur_prog(a["prog"]) + 80, 860) + (130 if a.get("question") else 0)),
+    "cubes": (act_cubes, lambda a: 760),
+    "iso": (act_iso, lambda a: 760),
+    "solides": (act_solides, lambda a: 760),
+})
+
+
+def combo(n, *ordre): return {"type": "combo", "table": n, "ordre": list(ordre) or list(range(1, 11))}
+def partage(*l): return {"type": "partage", "lignes": list(l)}
+def posees(mult, div): return {"type": "posees", "mult": mult, "div": div}
+def scratch(consigne, depart, *prog, question=None): return {"type": "scratch", "consigne": consigne, "depart": depart, "prog": list(prog), "question": question}
+def cubes(*tas): return {"type": "cubes", "tas": [list(t) for t in tas]}
+def iso(*solides): return {"type": "iso", "solides": list(solides)}
+def solides(noms, ordre): return {"type": "solides", "noms": noms, "ordre": ordre}
+
+
+def colonne(*hauteurs):
+    """Une rangée de colonnes de cubes (le long de x) : (3, 2, 1) = un escalier."""
+    return [(x, 0, z) for x, h in enumerate(hauteurs) for z in range(h)]
+
+
+DRAPEAU = ("evenement", ["quand", "drapeau", "est cliqué"])
+STYLO = ("stylo", ["stylo en position d'écriture"])
+def AV(n): return ("mouvement", ["avancer de", (str(n),), "cases"])
+TD = ("mouvement", ["tourner à droite de", ("90",), "°"])
+
+SECRETS = {
+    1: [NIV(1, "s1", "le roi des tables ×3",
+            combo(3),
+            partage(("🍪", 12, "joueurs", 3), ("🍬", 10, "amis", 2)),
+            probleme("🚲", "Sur la piste, un tour fait 3 km. Léo fait 4 tours. Combien de km ?", "km")),
+        NIV(1, "s2", "le codeur",
+            scratch("Je trace le chemin du programme.", (1, 1), DRAPEAU, STYLO, AV(3), TD, AV(2), TD, AV(3)),
+            cubes(colonne(3), colonne(1, 1, 1, 1), colonne(3, 2, 1)))],
+    2: [NIV(2, "s1", "le roi des tables ×4",
+            combo(4, 2, 5, 1, 8, 3, 10, 6, 4, 9, 7),
+            posees((24, 3), (48, 4)),
+            probleme("🎮", "Un jeu coûte 4 € par mois. Combien pour 6 mois ?", "€")),
+        NIV(2, "s2", "le programmeur",
+            scratch("Je trace le chemin du programme.", (2, 1), DRAPEAU, STYLO, ("repeter", 4, [AV(2), TD]),
+                    question="La figure est un : carré  triangle  rond (j'entoure)"),
+            iso(((1, 1, 1), "tout"), ((1, 1, 1), "moitie"), ((2, 1, 1), "moitie")))],
+    3: [NIV(3, "s1", "le roi des tables ×5",
+            combo(5, 3, 7, 10, 2, 6, 9, 1, 5, 8, 4),
+            posees((36, 2), (84, 4)),
+            probleme("🍬", "24 bonbons pour 4 joueurs, autant pour chacun. Combien chacun ?", "bonbons")),
+        NIV(3, "s2", "le chasseur de bugs",
+            scratch("Je veux un carré. Je trace : il y a un bug !", (2, 1), DRAPEAU, STYLO,
+                    ("repeter", 3, [AV(3), TD]), question="Je corrige : répéter ☐ fois"),
+            solides(["cube", "pavé", "cylindre", "pyramide", "boule"], ["cylindre", "cube", "boule", "pave", "pyramide"]))],
+}
+
+
 # ── LA PAGE D'UN NIVEAU ───────────────────────────────────────────────────────
 def en_tete(img, d, jour):
-    niveau = (jour["sem"] - 1) * 5 + jour["jour"]
-    t = f"Monde {jour['sem']}  ·  Niveau {niveau}"
+    if str(jour["jour"]).startswith("s"):
+        t = f"Monde {jour['sem']}  ·  Niveau secret {jour['jour'][1]}"
+    else:
+        t = f"Monde {jour['sem']}  ·  Niveau {(jour['sem'] - 1) * 5 + jour['jour']}"
     f = police("ariblk.ttf", 70)
     larg = d.textlength(t, font=f) + 110
     d.rounded_rectangle([MARGE, 130, MARGE + larg, 270], radius=70, fill=ORANGE)
     d.text((MARGE + 55, 150), t, font=f, fill=BLANC)
-    emoji(img, MONDES[jour["sem"]][1], MARGE + larg + 90, 200, 120)
+    emoji(img, "🔓" if str(jour["jour"]).startswith("s") else MONDES[jour["sem"]][1], MARGE + larg + 90, 200, 120)
     wm = margo(img, W - MARGE - 330, 90, 470)
     bulle(d, MARGE, 330, W - MARGE - wm + 40, 510, f"Succès à débloquer : {jour['succes']} !", taille=76)
     return 600
@@ -547,7 +891,7 @@ def couverture():
     margo(img, (W - wm.width * hm / wm.height) / 2, 960, hm)
     d.text((MARGE + 60, 2560), "Joueur ou joueuse :", font=police("ariblk.ttf", 80), fill=NAVY)
     d.line([(MARGE + 60, 2800), (W - MARGE - 60, 2800)], fill=NAVY, width=7)
-    texte_centre(d, "3 mondes · 15 niveaux · 3 boss", W / 2, 2900, police("ariblk.ttf", 80), BLEU)
+    texte_centre(d, "3 mondes · 15 niveaux · 6 niveaux secrets", W / 2, 2900, police("ariblk.ttf", 76), BLEU)
     d.text((MARGE, H - 200), "eleveai.fr", font=police("ariblk.ttf", 56), fill=BLEU)
     t = "avec Ti Margo"
     f = police("ariblk.ttf", 56)
@@ -570,14 +914,18 @@ def regles():
                             outline=GRIS_LIGNE, width=5)
         emoji(img, e, MARGE + 90, y + 80, 90)
         d.text((MARGE + 160, y + 40), f"Monde {s + 1} : {nom}", font=police("ariblk.ttf", 62), fill=ORANGE)
-        for j in range(5):
-            jour = JOURS[s * 5 + j]
-            cx = MARGE + 230 + j * 330
-            etoile(d, cx, y + 330, 100, largeur=9)
-            texte_centre(d, f"Niveau {s * 5 + j + 1}", cx, y + 450, police("arialbd.ttf", 44), NAVY)
-            fb = police("arialbd.ttf", 34)
-            for k, l in enumerate(couper(d, jour["succes"], fb, 300)):
-                texte_centre(d, l, cx, y + 510 + k * 42, fb, GRIS)
+        suite = JOURS[s * 5:s * 5 + 4] + SECRETS[s + 1] + [JOURS[s * 5 + 4]]
+        for j, jour in enumerate(suite):
+            cx = MARGE + 170 + j * 252
+            secret = str(jour["jour"]).startswith("s")
+            etoile(d, cx, y + 320, 88, largeur=9)
+            if secret:
+                emoji(img, "🔒", cx, y + 330, 54)
+            nom = f"Secret {jour['jour'][1]}" if secret else f"Niveau {s * 5 + jour['jour']}"
+            texte_centre(d, nom, cx, y + 430, police("arialbd.ttf", 42), (124, 58, 237) if secret else NAVY)
+            fb = police("arialbd.ttf", 32)
+            for k, l in enumerate(couper(d, jour["succes"], fb, 236)):
+                texte_centre(d, l, cx, y + 488 + k * 40, fb, GRIS)
         emoji(img, "🏅", W - MARGE - 170, y + 330, 170)
     pied(d, "Une médaille à la fin de chaque monde")
     return img
@@ -585,10 +933,10 @@ def regles():
 
 SAIS_FAIRE = {
     1: [("🚲", "Je place les nombres sur une droite."), ("🍕", "Je colorie et je lis une fraction."),
-        ("👾", "Je fais le symétrique d'un dessin.")],
+        ("👾", "Je fais le symétrique d'un dessin."), ("🐱", "Je lis un programme Scratch.")],
     2: [("🔢", "Je compare les nombres à virgule."), ("🎲", "Impossible, possible ou certain ?"),
-        ("🔋", "Je calcule 3/4 de 8.")],
-    3: [("🎯", "Je compte mes chances."), ("🍕", "Je compare des fractions."), ("🏆", "J'ai battu le boss final !")],
+        ("🔋", "Je calcule 3/4 de 8."), ("✏️", "Je pose une multiplication, une division.")],
+    3: [("🎯", "Je compte mes chances."), ("🍕", "Je compare des fractions."), ("🧊", "Je reconnais les solides."), ("🏆", "J'ai battu le boss final !")],
 }
 
 
@@ -623,12 +971,12 @@ def diplome():
     for x, y in [(330, 330), (W - 330, 330), (330, H - 330), (W - 330, H - 330)]:
         etoile(d, x, y, 90, largeur=10)
     texte_centre(d, "DIPLÔME", W / 2, 300, police("ariblk.ttf", 250), ORANGE)
-    texte_centre(d, "Jeu terminé : 15 niveaux sur 15 !", W / 2, 620, police("ariblk.ttf", 88), NAVY)
+    texte_centre(d, "Jeu terminé : 21 niveaux sur 21 !", W / 2, 620, police("ariblk.ttf", 88), NAVY)
     medaille(d, W / 2, 1360, 300, "Bravo !")
     texte_centre(d, "Ce diplôme est donné à :", W / 2, 1780, police("ariblk.ttf", 90), NAVY)
     d.line([(MARGE + 200, 2050), (W - MARGE - 200, 2050)], fill=NAVY, width=8)
     texte_centre(d, "J'ai fini mon cahier de 6e.", W / 2, 2160, police("ariblk.ttf", 96), VERT_FONCE)
-    texte_centre(d, "Nombres, fractions, chances, symétrie :", W / 2, 2300, police("ariblk.ttf", 80), VERT_FONCE)
+    texte_centre(d, "Nombres, fractions, chances, symétrie, Scratch :", W / 2, 2300, police("ariblk.ttf", 72), VERT_FONCE)
     texte_centre(d, "je suis fier, je suis fière de moi !", W / 2, 2420, police("ariblk.ttf", 86), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
     d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
@@ -649,6 +997,10 @@ def cahier():
     pages = [enregistrer(couverture(), "00-couverture"), enregistrer(numero_de_page(regles(), 2), "01-carte")]
     for j in JOURS:
         n = (j["sem"] - 1) * 5 + j["jour"]
+        if j["jour"] == 5:
+            for k, sj in enumerate(SECRETS[j["sem"]]):
+                pages.append(enregistrer(numero_de_page(page_niveau(sj), len(pages) + 1),
+                                         f"niveau-{n - 1:02d}-secret-{k + 1}"))
         pages.append(enregistrer(numero_de_page(page_niveau(j), len(pages) + 1), f"niveau-{n:02d}"))
         if j["jour"] == 5:
             pages.append(enregistrer(numero_de_page(fin_de_monde(j["sem"]), len(pages) + 1), f"monde-{j['sem']}"))
@@ -659,7 +1011,10 @@ def cahier():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1].startswith("s"):
+        m, k = int(sys.argv[1][1]), int(sys.argv[1][2])
+        enregistrer(page_niveau(SECRETS[m][k - 1]), f"secret-{m}-{k}")
+    elif len(sys.argv) > 1:
         n = int(sys.argv[1])
         enregistrer(page_niveau(JOURS[n - 1]), f"niveau-{n:02d}")
     else:
