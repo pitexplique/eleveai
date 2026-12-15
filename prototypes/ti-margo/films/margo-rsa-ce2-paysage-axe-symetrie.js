@@ -151,9 +151,9 @@ FILMS['axe-symetrie']=function(outils){
       return; }
     if(T>=tCoins1){ const [qx,qy]=coinReplieAx78P(R), l=T>=tDep1?1:.5; haloRSA(c,qx,qy+26,44,l); haloRSA(c,R.x+26,R.y+16,44,l); }
     if(T>=tCoins1&&T<tEgales1) etiquetteME(c,'2 coins dépassent',256,520,50,{z:zoom(T,tCoins1,.45),coul:ROUGE,lueur:T>=tDep1?1:0});
-    else if(T>=tEgales1) etiquetteLignesAx78P(c,[`✗ A${NBSP}: égales,`,'mais pas superposées'],256,530,40,{z:zoom(T,tEgales1,.45),coul:ROUGE});
-    if(T>=tPasCarre1) etiquetteLignesAx78P(c,[`✗ B${NBSP}: un rectangle`,"n'est pas un carré"],256,650,40,{z:zoom(T,tPasCarre1,.45),coul:ROUGE});
-    else if(T>=tCarre1) etiquetteME(c,`carré${NBSP}: oui`,256,650,44,{z:zoom(T,tCarre1,.45),coul:VERT});
+    else if(T>=tEgales1) etiquetteLignesAx78P(c,[`✗ A${NBSP}: égales,`,'mais pas superposées'],256,520,37,{z:zoom(T,tEgales1,.45),coul:ROUGE});
+    if(T>=tPasCarre1) etiquetteLignesAx78P(c,[`✗ B${NBSP}: un rectangle`,"n'est pas un carré"],256,644,37,{z:zoom(T,tPasCarre1,.45),coul:ROUGE});
+    else if(T>=tCarre1) etiquetteME(c,`carré${NBSP}: oui`,256,644,44,{z:zoom(T,tCarre1,.45),coul:VERT});
   }
   /* Q2 (x < 512) : le miroir carré, codé ; ses 4 axes s'allument un à un */
   function question2(c,T){ const enR=T>=r2, S={x:106,y:150,w:300,h:300}, mx=S.x+150, my=S.y+150, d=26;
