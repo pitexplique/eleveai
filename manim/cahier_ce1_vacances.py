@@ -2,11 +2,32 @@
 #
 # ── POURQUOI CE FICHIER EXISTE (15/12/2026) ───────────────────────────────────
 # Les cahiers PDF (Noël ULIS, CP, 6e) : « ils ont adoré ». Frédéric : « fais-moi
-# tous les cahiers de vacances du CP au CM2 comme ça ». Celui-ci = les révisions
-# du CE1, pour un élève moyen à fragile : nombres jusqu'à 1 000, additions et
-# soustractions posées, doubles et moitiés, × 2 × 5 × 10, euros, heures et
-# demi-heures, longueurs en cm, figures, petits problèmes ; en français : sons
-# complexes (gn, ill, f/ph, j/g, z/s), accords et homophones, lecture, cursive.
+# tous les cahiers de vacances du CP au CM2 comme ça », puis « regarde bien les
+# notions classe par classe », « et leur âge », « ça doit coller au programme de
+# maths de leur classe ». Donc : 100 % MATHS, les révisions du CE1, un élève de
+# 7-8 ans moyen à fragile (phrases courtes, beaucoup d'objets dessinés, Ti Margo
+# dans les problèmes et sur le quadrillage).
+#
+# ── LES NOTIONS DU CE1 (lib/tutor-v4/knowledge/maths/ce1/notions.ts, BO 2024) ─
+# Nombres      nombre_entier (≤ 1 000 : c/d/u, écrire, comparer) ............ S1J1 S1J3 S1J4 S2J1 S2J4 S3J2 S3J4 S3J5
+#              suite_nombre .............................................. S1J2 S2J5
+# Calcul       addition_soustraction (posées) ............................ S1J2 S1J4 S3J1 S3J4
+#              calcul_mental (sommes, compléments, doubles, moitiés, × 10) S1J1 S1J3 S2J2 S3J3
+#              multiplication (addition répétée, tables de 2 et 5) ...... S1J5 S2J1 S2J3
+#              division_partage .......................................... S2J1 S3J3
+#              fraction (un demi, un tiers, un quart) .................... S2J2 S2J5
+#              probleme (parties-tout, multiplicatif, rendre, 2 étapes) .. S1J3 S2J3 S2J4 S3J5
+# Grandeurs    longueur (mesurer en cm) .................................. S1J5 S3J1
+#              masse (g ou kg) ........................................... S3J1
+#              duree (heures, demi-heures) ............................... S2J3 S3J2
+#              monnaie ................................................... S2J2 S2J4
+# Géométrie    reperage (quadrillage) .................................... S1J2
+#              figures_planes (côtés) .................................... S1J4 S3J5
+#              solides ................................................... S2J5 S3J4
+# Données      donnees (lire un tableau) ................................. S1J5 S3J2
+# Informatique algorithmique (déplacements codés) ........................ S2J4 S3J3
+# Laissées de côté : droites_segments (tracer à la règle : rien à corriger),
+# trier_classer, les ordinaux ; fractions au-delà de 1/4.
 #
 # ⭐ Même gabarit (`cahier_noel_ulis` = N) et mêmes pages (`cahier_cp_vacances`
 # = CP : couverture, tableau, médailles, diplôme, QR du corrigé, page du Coach).
@@ -379,7 +400,9 @@ def act_probleme(img, d, y0, a):
     fa = police("ariblk.ttf", 72)
     d.text((x0, y + 75), "Mon calcul :", font=fa, fill=NAVY, anchor="lm")
     xl = x0 + d.textlength("Mon calcul :", font=fa) + 40
-    d.line([(xl, y + 115), (W - MARGE - 90, y + 115)], fill=GRIS_LIGNE, width=6)
+    d.line([(xl, y + 115), (W - MARGE - 400, y + 115)], fill=GRIS_LIGNE, width=6)
+    # ⭐ CE1 (7-8 ans) : Ti Margo fait le problème avec l'élève.
+    margo(img, W - MARGE - 340, bas - 330, 320, fichier=N.MARGO2)
     if N.CORRIGE:
         d.text((xl + 20, y + 75), f"{a['calcul']} = {calcule(a['calcul'])}", font=fa, fill=N.ROUGE_CORR,
                anchor="lm")
@@ -394,7 +417,7 @@ def act_probleme(img, d, y0, a):
 
 def act_choix(img, d, y0, a):
     """« J'entoure le bon mot » dans une phrase : Le ballon [et / est] rouge."""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a.get("consigne", "J'entoure le bon mot."),
+    haut, bas = carte(img, d, y0, y0 + a["h"], a.get("matiere", "maths"), a["num"], a.get("consigne", "J'entoure le bon mot."),
                       a.get("picto", "🧐"))
     f = police("comicbd.ttf", 84)
     for (e, avant, choix, bon, apres), cy in zip(a["lignes"], lignes(haut, bas, len(a["lignes"]))):
@@ -423,6 +446,240 @@ def act_choix(img, d, y0, a):
         assert x < W - MARGE - 40, f"« {avant} … {apres} » trop long"
 
 
+def _fraction(d, cx, cy, num, den, f, couleur=NAVY):
+    """Une fraction écrite en colonne : le numérateur sur la barre."""
+    w = max(d.textlength(str(num), font=f), d.textlength(str(den), font=f)) + 24
+    d.text((cx, cy - 10), str(num), font=f, fill=couleur, anchor="ms")
+    d.line([(cx - w / 2, cy), (cx + w / 2, cy)], fill=couleur, width=7)
+    d.text((cx, cy + 10), str(den), font=f, fill=couleur, anchor="mt")
+    return w
+
+
+def act_fraction(img, d, y0, a):
+    """Une pizza ou une tablette partagée en parts égales, une part coloriée :
+    j'entoure la bonne fraction (un demi, un tiers, un quart)."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Quelle part est coloriée ? J'entoure.", "🍕")
+    n = len(a["items"])
+    pas = (W - 2 * MARGE) / n
+    s = min(270, bas - haut - 330)
+    cy = haut + 20 + s / 2
+    ff = police("ariblk.ttf", 66)
+    for i, (sorte, den) in enumerate(a["items"]):
+        cx = MARGE + pas * (i + 0.5)
+        if sorte == "pizza":
+            d.ellipse([cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2], fill=(255, 236, 200), outline=(180, 90, 20), width=8)
+            d.pieslice([cx - s / 2, cy - s / 2, cx + s / 2, cy + s / 2], -90, -90 + 360 / den, fill=(249, 115, 22),
+                       outline=(180, 90, 20), width=8)
+            for k in range(den):
+                an = math.radians(-90 + 360 * k / den)
+                d.line([(cx, cy), (cx + s / 2 * math.cos(an), cy + s / 2 * math.sin(an))], fill=(180, 90, 20), width=8)
+        else:  # la tablette de chocolat, partagée en bandes
+            lw, lh = s * 1.25, s * 0.62
+            x0 = cx - lw / 2
+            for k in range(den):
+                d.rectangle([x0 + k * lw / den, cy - lh / 2, x0 + (k + 1) * lw / den, cy + lh / 2],
+                            fill=(120, 70, 40) if k == 0 else (235, 215, 195), outline=(80, 45, 20), width=7)
+        # Les trois réponses possibles.
+        choix_ = [2, 3, 4]
+        yb = cy + s / 2 + 115
+        for j, c in enumerate(choix_):
+            fx = cx + (j - 1) * 170
+            _fraction(d, fx, yb, 1, c, ff)
+            if N.CORRIGE and c == den:
+                N.entoure_rouge(d, fx - 70, yb - 95, fx + 70, yb + 95)
+    rappel(d, "Rappel : 1/2 = un demi, 1/3 = un tiers, 1/4 = un quart.", bas - 62)
+
+
+def act_partage(img, d, y0, a):
+    """n objets partagés entre k enfants : chacun en a ☐ (et il en reste ☐ s'il le faut)."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Je partage. Chacun en a autant.", "🤝")
+    fc = police("ariblk.ttf", 70)
+    for (n, k, e), cy in zip(a["rangees"], lignes(haut, bas, len(a["rangees"]))):
+        # En haut : les objets ; en bas : les enfants et la question.
+        pas = min(110, (W - 2 * MARGE - 200) / (N.largeur_rangee(n, 1) + 0.5))
+        N.rangee(img, [e] * n, MARGE + 100 + pas / 2, cy - 75, pas * 0.85, pas)
+        x = MARGE + 100
+        for i in range(k):
+            emoji(img, ["🧒", "👧", "👦", "🧑", "👱"][i % 5], x + 50, cy + 75, 95)
+            x += 110
+        t = f"{k} enfants. Chacun a"
+        x += 30
+        d.text((x, cy + 75), t, font=fc, fill=NAVY, anchor="lm")
+        xc = x + d.textlength(t, font=fc) + 30
+        case(d, xc, cy + 5, 150, 140)
+        if N.CORRIGE:
+            assert n % k == 0, (n, k)
+            N.ecrit_rouge(d, xc + 75, cy + 75, n // k, 150)
+
+
+LETTRES = "ABCDEF"
+FLECHES = {"→": (1, 0), "←": (-1, 0), "↑": (0, 1), "↓": (0, -1)}
+
+
+def _fleche(d, cx, cy, sens, t=46, couleur=BLEU):
+    dx, dy = FLECHES[sens]
+    dy = -dy  # à l'écran, « ↑ » monte
+    x1, y1 = cx + dx * t, cy + dy * t
+    x0, y0 = cx - dx * t, cy - dy * t
+    d.line([(x0, y0), (x1, y1)], fill=couleur, width=14)
+    px, py = -dy, dx
+    d.polygon([(x1 + dx * 22, y1 + dy * 22), (x1 - dx * 10 + px * 28, y1 - dy * 10 + py * 28),
+               (x1 - dx * 10 - px * 28, y1 - dy * 10 - py * 28)], fill=couleur)
+
+
+def _case_code(col, lig):
+    return f"{LETTRES[col]}{lig}"
+
+
+def act_quadrillage(img, d, y0, a):
+    """Le quadrillage A B C… / 1 2 3… : « où est le 🐞 ? » ou bien Ti Margo
+    suit les flèches : « où arrive-t-il ? ». Les lignes sont numérotées du bas."""
+    chemin = a.get("chemin")
+    consigne = "Ti Margo suit les flèches. Où arrive-t-il ?" if chemin else "Où est le dessin ? J'écris sa case."
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], consigne, "🤖" if chemin else "🗺️")
+    nc, nl = a.get("taille", (5, 4))
+    c = min(150, (bas - haut - 110) / nl)
+    gx, gy = MARGE + 170, haut + 20
+    fl = police("ariblk.ttf", 56)
+    for i in range(nc + 1):
+        d.line([(gx + i * c, gy), (gx + i * c, gy + nl * c)], fill=NAVY, width=5)
+    for j in range(nl + 1):
+        d.line([(gx, gy + j * c), (gx + nc * c, gy + j * c)], fill=NAVY, width=5)
+    for i in range(nc):
+        d.text((gx + (i + 0.5) * c, gy + nl * c + 50), LETTRES[i], font=fl, fill=ORANGE, anchor="mm")
+    for j in range(nl):
+        d.text((gx - 55, gy + (nl - j - 0.5) * c), str(j + 1), font=fl, fill=ORANGE, anchor="mm")
+
+    def centre(code):
+        col, lig = LETTRES.index(code[0]), int(code[1:])
+        return gx + (col + 0.5) * c, gy + (nl - lig + 0.5) * c
+
+    for code, e in a.get("objets", {}).items():
+        emoji(img, e, *centre(code), c * 0.72)
+    xr = gx + nc * c + 150
+    if chemin:
+        depart, fleches = chemin
+        mx, my = centre(depart)
+        m = Image.open(N.MARGO2).convert("RGBA")
+        m = m.crop(m.getbbox())
+        hm = c * 0.95
+        m = m.resize((int(m.width * hm / m.height), int(hm)), Image.LANCZOS)
+        img.paste(m, (int(mx - m.width / 2), int(my - hm / 2)), m)
+        # Les flèches à suivre, dans des cases, sur deux lignes au plus.
+        fp = police("arialbd.ttf", 48)
+        d.text((xr, gy + 10), "Le chemin :", font=fp, fill=GRIS)
+        for k, s in enumerate(fleches):
+            r, q = divmod(k, 5)
+            bx, by = xr + q * 125, gy + 90 + r * 125
+            d.rounded_rectangle([bx, by, bx + 110, by + 110], radius=18, fill=BLANC, outline=GRIS_LIGNE, width=4)
+            _fleche(d, bx + 55, by + 55, s, 30)
+        col, lig = LETTRES.index(depart[0]), int(depart[1:])
+        for s in fleches:
+            col += FLECHES[s][0]
+            lig += FLECHES[s][1]
+            assert 0 <= col < nc and 1 <= lig <= nl, f"chemin hors du quadrillage : {chemin}"
+        reponses = [(None, _case_code(col, lig))]
+        yq = gy + 90 + 125 * math.ceil(len(fleches) / 5) + 60
+    else:
+        reponses = [(e, code) for code, e in a["objets"].items() if e in a["questions"]]
+        yq = gy + 10
+    fq = police("ariblk.ttf", 70)
+    for k, (e, code) in enumerate(reponses):
+        y = yq + k * 190
+        x = xr
+        if e:
+            emoji(img, e, x + 60, y + 75, 110)
+            x += 140
+            t = "est en"
+        else:
+            t = "Il arrive en"
+        d.text((x, y + 75), t, font=fq, fill=NAVY, anchor="lm")
+        xc = x + d.textlength(t, font=fq) + 30
+        case(d, xc, y, 190, 150)
+        if N.CORRIGE:
+            N.ecrit_rouge(d, xc + 95, y + 75, code, 190)
+
+
+def act_donnees(img, d, y0, a):
+    """Un tableau : chaque ⚽ = un but. Combien pour chacun ? J'entoure le gagnant."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a["consigne"], "📊")
+    fl = police("ariblk.ttf", 66)
+    fn = police("arialbd.ttf", 50)
+    e = a["emoji"]
+    lignes_ = a["lignes"]
+    x0, x1 = MARGE + 90, W - MARGE - 90
+    xn, xc = x0 + 300, x1 - 260
+    hl = min(170, (bas - haut - 90) / len(lignes_))
+    y = haut + 10
+    d.rounded_rectangle([x0, y, x1, y + 80], radius=16, fill=(255, 241, 226), outline=ORANGE, width=4)
+    d.text((x0 + 150, y + 40), "Prénom", font=fn, fill=NAVY, anchor="mm")
+    d.text(((xn + xc) / 2, y + 40), a["titre"], font=fn, fill=NAVY, anchor="mm")
+    d.text(((xc + x1) / 2, y + 40), "Combien ?", font=fn, fill=NAVY, anchor="mm")
+    y += 80
+    maxi = max(n for _, n in lignes_)
+    assert sum(1 for _, n in lignes_ if n == maxi) == 1, "un seul gagnant"
+    for nom, n in lignes_:
+        d.rectangle([x0, y, x1, y + hl], outline=GRIS_LIGNE, width=4)
+        d.line([(xn, y), (xn, y + hl)], fill=GRIS_LIGNE, width=4)
+        d.line([(xc, y), (xc, y + hl)], fill=GRIS_LIGNE, width=4)
+        d.text((x0 + 150, y + hl / 2), nom, font=fl, fill=NAVY, anchor="mm")
+        if N.CORRIGE and n == maxi:
+            lw = d.textlength(nom, font=fl)
+            N.entoure_rouge(d, x0 + 150 - lw / 2 - 40, y + 8, x0 + 150 + lw / 2 + 40, y + hl - 8)
+        N.rangee(img, [e] * n, xn + 40 + 45, y + hl / 2, min(80, hl * 0.6), 95)
+        case(d, xc + 60, y + (hl - 130) / 2, 140, 130)
+        if N.CORRIGE:
+            N.ecrit_rouge(d, xc + 130, y + hl / 2, n, 140)
+        y += hl
+
+
+def act_relier_maths(img, d, y0, a):
+    """« Je relie » (solides…) : le relier du cahier de Noël, dans une carte de maths."""
+    fort = N.COULEUR_MATIERE["francais"]
+    N.COULEUR_MATIERE["francais"] = N.COULEUR_MATIERE["maths"]
+    try:
+        N.act_relier(img, d, y0, a)
+    finally:
+        N.COULEUR_MATIERE["francais"] = fort
+    d2 = ImageDraw.Draw(img)
+    # La consigne du Noël parle de « mot » et de « dessin » : on la remplace.
+    d2.rectangle([MARGE + 320, y0 + 40, W - MARGE - 20, y0 + 165], fill=N.COULEUR_MATIERE["maths"][1])
+    f = police("ariblk.ttf", 76)
+    d2.text((MARGE + 330, y0 + 55), a["consigne"], font=f, fill=NAVY)
+
+
+def _resoudre(q):
+    """« 40 + ? = 100 » → 60 (on essaie tous les nombres de 0 à 1 000)."""
+    g, dr = q.split("=")
+    for x in range(1001):
+        if calcule(g.replace("?", str(x))) == calcule(dr.replace("?", str(x))):
+            return x
+    raise ValueError(q)
+
+
+def act_trous(img, d, y0, a):
+    """Le nombre qui manque : 40 + ☐ = 100."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a.get("consigne", "Je trouve le nombre qui manque."), "🔎")
+    ops = a["ops"]
+    rangs = math.ceil(len(ops) / 2)
+    col = (W - 2 * MARGE) / 2
+    f = police("ariblk.ttf", 84)
+    for i, q in enumerate(ops):
+        r, k = divmod(i, 2)
+        cy = lignes(haut, bas, rangs)[r]
+        x = MARGE + 80 + k * col
+        for tok in q.split():
+            if tok == "?":
+                case(d, x, cy - 75, 160, 150)
+                if N.CORRIGE:
+                    N.ecrit_rouge(d, x + 80, cy, _resoudre(q), 160)
+                x += 160 + 25
+            else:
+                d.text((x, cy), tok, font=f, fill=NAVY, anchor="lm")
+                x += d.textlength(tok, font=f) + 25
+        assert x < MARGE + (k + 1) * col, q
+
+
 N.ACTIVITES.update({
     "ce1_cdu": (act_cdu, lambda a: 310 + 250 * len(a["rangees"])),
     "ce1_suite": (act_suite, lambda a: 200 + 210 * len(a["rangees"])),
@@ -435,6 +692,12 @@ N.ACTIVITES.update({
     "ce1_cotes": (act_cotes, lambda a: 640),
     "ce1_probleme": (act_probleme, lambda a: 620 + 100 * math.ceil(len(a["texte"]) / 46)),
     "ce1_choix": (act_choix, lambda a: 200 + 190 * len(a["lignes"])),
+    "ce1_fraction": (act_fraction, lambda a: 830),
+    "ce1_partage": (act_partage, lambda a: 200 + 330 * len(a["rangees"])),
+    "ce1_quadrillage": (act_quadrillage, lambda a: 250 + 150 * a.get("taille", (5, 4))[1] + 80),
+    "ce1_donnees": (act_donnees, lambda a: 310 + 160 * len(a["lignes"])),
+    "ce1_relier": (act_relier_maths, lambda a: 220 + 190 * len(a["paires"])),
+    "ce1_trous": (act_trous, lambda a: 200 + 200 * math.ceil(len(a["ops"]) / 2)),
 })
 
 
@@ -457,108 +720,111 @@ def choix(*l, consigne=None, picto=None):
     return a
 
 
-calculs, son, phrase = CP.calculs, CP.son, CP.phrase
+calculs, chiffres = CP.calculs, CP.chiffres
 
-# Les sons du CE1 (pour le corrigé) : les mots où l'on entend le son.
-CP.BONS_SONS.update({
-    "gn": {"champignon", "montagne", "araignée", "cygne"},
-    "ill": {"papillon", "abeille", "grenouille", "feuille"},
-    "f": {"éléphant", "téléphone", "feu", "phoque"},
-    "j": {"girafe", "orange", "jus", "pyjama"},
-    "z": {"rose", "maison", "zèbre", "fraise"},
-})
+
+def trous(*ops, consigne=None): return {"type": "ce1_trous", "ops": list(ops), **({"consigne": consigne} if consigne else {})}
+def fractions(*it): return {"type": "ce1_fraction", "items": list(it)}
+def partage(*r): return {"type": "ce1_partage", "rangees": list(r)}
+def quadrillage(objets, questions=(), chemin=None): return {"type": "ce1_quadrillage", "objets": objets, "questions": list(questions), "chemin": chemin}
+def donnees(titre, e, *l, consigne="Je compte. J'entoure qui en a le plus."): return {"type": "ce1_donnees", "titre": titre, "emoji": e, "lignes": list(l), "consigne": consigne}
+def solides(*p, graine=3): return {"type": "ce1_relier", "paires": list(p), "graine": graine, "consigne": "Je relie le solide à son nom."}
+
+
+MASSES = "J'entoure la bonne unité : g ou kg."
 
 
 # ── LES 15 JOURS (thèmes et badges de l'ancien « Vers le CE2 ») ──────────────
+# 100 % maths (« ça doit coller au programme de maths de leur classe ») ; au-dessus
+# de chaque jour, les notions de notions.ts visées.
 SEMAINES = {1: ("Les jeux de la cour", "🪀"), 2: ("Les jeux de société", "🎲"), 3: ("Le sport dehors", "⚽")}
 CP.SEMAINES = SEMAINES  # CP.JD, CP.tableau lisent ces semaines-là
 
 JD = CP.JD
-ET_EST = "J'entoure « et » ou « est »."
-A_A = "J'entoure « a » ou « à »."
 
 JOURS = [
     # ── Semaine 1 : les jeux de la cour — les nombres, + et − ──
+    # nombre_entier (centaines, dizaines, unités) · écrire les nombres · calcul_mental
     JD(1, 1, "le champion des billes",
        cdu((2, 3, 4), (1, 0, 6), (3, 5, 0)),
-       calculs("30 + 40", "25 + 10", "48 + 2", "60 + 7"),
-       son("gn", ("🍄", "champignon"), ("🐱", "chat"), ("🏔️", "montagne"), ("🌙", "lune"), ("🕷️", "araignée"),
-           ("🦢", "cygne"))),
+       chiffres("125", "308"),
+       calculs("30 + 40", "25 + 10", "48 + 2", "60 + 7")),
+    # suite_nombre · addition_soustraction (addition posée) · reperage
     JD(1, 2, "l'as de la marelle",
        suite((100, 10, 6, {2, 4}), (300, 100, 6, {2, 5})),
        posees("234 + 152", "341 + 427", "56 + 38"),
-       tracer("la marelle", "la marelle", phrase=True)),
+       quadrillage({"B3": "🐞", "D1": "⚽", "E4": "🪀", "A2": "🍎"}, ("🐞", "⚽", "🪀"))),
+    # nombre_entier (comparer) · calcul_mental (compléments) · probleme (parties-tout)
     JD(1, 3, "le roi de la corde",
        comparer((345, 354), (608, 680), (99, 100), (512, 215), (430, 430), (707, 770)),
-       calculs("100 + 50", "200 + 300", "450 + 50", "600 + 40"),
-       phrase("Lou saute à la corde dans la cour. Elle fait vingt sauts sans tomber !",
-              "Que fait Lou ?", "de la corde", "du vélo")),
+       trous("40 + ? = 100", "70 + ? = 100", "35 + ? = 40", "? + 20 = 50"),
+       probleme("🔵", "Ti Margo a 45 billes. Il gagne 32 billes. Combien de billes a-t-il ?",
+                "45 + 32", "billes")),
+    # addition_soustraction (soustraction posée) · écrire les nombres · figures_planes
     JD(1, 4, "le compteur de la cour",
        posees("87 − 35", "496 − 253", "75 − 28"),
-       probleme("🥐", "Le boulanger fait 45 croissants le matin et 32 croissants le soir. "
-                "Combien de croissants fait-il en tout ?", "45 + 32", "croissants"),
-       son("ill", ("🦋", "papillon"), ("🐟", "poisson"), ("🐝", "abeille"), ("🚗", "auto"), ("🐸", "grenouille"),
-           ("🍃", "feuille"))),
+       chiffres("470", "999"),
+       cotes("triangle", "carre", "pentagone", "rectangle", "hexagone")),
+    # multiplication (addition répétée) · donnees (tableau) · longueur (mesurer en cm)
     JD(1, 5, "l'architecte en herbe",
-       cotes("triangle", "carre", "pentagone", "rectangle", "hexagone"),
-       cdu((4, 2, 1), (2, 9, 3)),
-       choix((None, "Le ballon", ["et", "est"], 1, "rouge."), (None, "Lili", ["et", "est"], 0, "Tom jouent."),
-             (None, "La cour", ["et", "est"], 1, "grande."), consigne=ET_EST)),
-    # ── Semaine 2 : les jeux de société — × 2 × 5 × 10, les euros, l'heure ──
+       groupes((3, 5, "🍓"), (4, 2, "🍪")),
+       donnees("Les billes gagnées", "🔵", ("Léo", 5), ("Mia", 7), ("Sam", 3)),
+       mesure(7, 12)),
+    # ── Semaine 2 : les jeux de société — × et ÷, fractions, euros, heures ──
+    # multiplication (tables de 2 et de 5) · division_partage · écrire les nombres
     JD(2, 1, "le maître des dés",
-       groupes((3, 5, "🍓"), (4, 2, "🍪"), (2, 10, "🥚")),
-       calculs("2 × 3", "2 × 6", "2 × 8", "2 × 10", consigne="Je calcule. × 2, c'est le double."),
-       son("f", ("🐘", "éléphant"), ("🐱", "chat"), ("📱", "téléphone"), ("🔥", "feu"), ("🦭", "phoque"),
-           ("🌙", "lune"))),
+       calculs("2 × 7", "5 × 3", "2 × 9", "5 × 5", "5 × 8", "2 × 4", consigne="Les tables de 2 et de 5."),
+       partage((12, 3, "🍬"), (10, 2, "🍪")),
+       chiffres("560", "702")),
+    # fraction (demi, tiers, quart) · monnaie · calcul_mental (doubles et moitiés)
     JD(2, 2, "l'as des cartes",
-       calculs("5 × 2", "5 × 4", "10 × 3", "10 × 7", "5 × 6", "10 × 10"),
+       fractions(("pizza", 2), ("tablette", 4), ("pizza", 3)),
        monnaie((10, 5, 2), (20, 10, 1, 1), (20, 20, 5)),
-       phrase("Tom et Mia jouent aux cartes. Mia gagne la partie et Tom rit.",
-              "Qui gagne la partie ?", "Tom", "Mia", bon=1)),
+       doubles(("double", 15), ("moitié", 20), ("double", 25), ("moitié", 30))),
+    # duree (heures et demies) · multiplication · probleme (multiplicatif)
     JD(2, 3, "le champion du plateau",
        heures((3, 0, "🎲"), (7, 30, "🥣"), (10, 30, "🧩")),
-       doubles(("double", 15), ("moitié", 20), ("double", 25), ("moitié", 30)),
-       tracer("il gagne", "il gagne", phrase=True)),
+       groupes((2, 10, "🥚"), (3, 5, "🎲")),
+       probleme("🎲", "Un jeu a 4 dés. Combien de dés dans 5 jeux ?", "5 × 4", "dés")),
+    # monnaie + probleme (rendre) · algorithmique (déplacements codés) · nombre_entier (comparer)
     JD(2, 4, "le stratège malin",
-       probleme("🎲", "Un jeu de société coûte 18 €. Léa a 30 €. "
-                "Combien d'euros lui reste-t-il après l'achat ?", "30 − 18", "€"),
-       comparer((199, 201), (560, 506), (1000, 999), (340, 430)),
-       choix(("🐱", "", ["un", "une"], 0, "chat"), ("🃏", "", ["un", "une"], 1, "carte"),
-             ("🎲", "", ["un", "une"], 0, "dé"), consigne="J'entoure « un » ou « une ».", picto="🔤")),
+       probleme("💶", "Ti Margo a 50 €. Il achète un jeu à 35 €. Combien d'euros lui reste-t-il ?",
+                "50 − 35", "€"),
+       quadrillage({"D3": "🎲", "B4": "🧩", "E1": "🃏"}, chemin=("A1", "→→↑↑→")),
+       comparer((199, 201), (560, 506), (1000, 999), (340, 430))),
+    # fraction · suite_nombre · solides
     JD(2, 5, "le détective des nombres",
+       fractions(("tablette", 3), ("pizza", 4), ("tablette", 2)),
        suite((50, 5, 6, {2, 4}), (480, 10, 6, {1, 3, 5}), (990, 1, 6, {2, 4})),
-       doubles(("double", 40), ("moitié", 50), ("double", 50), ("moitié", 100)),
-       son("j", ("🦒", "girafe"), ("🐟", "poisson"), ("🍊", "orange"), ("🧃", "jus"), ("🐄", "vache"),
-           ("🌙", "lune"))),
-    # ── Semaine 3 : le sport dehors — longueurs, heures, problèmes ──
+       solides(("cube", "🎲"), ("boule", "⚽"), ("cylindre", "🥫"))),
+    # ── Semaine 3 : le sport dehors — mesures, problèmes, géométrie ──
+    # longueur · addition_soustraction posées · masse (g ou kg)
     JD(3, 1, "le coureur rapide",
-       mesure(7, 12, 4),
+       mesure(9, 4, 13),
        posees("125 + 248", "560 − 230", "368 + 29"),
-       son("z", ("🌹", "rose"), ("🐍", "serpent"), ("🏠", "maison"), ("🦓", "zèbre"), ("🐟", "poisson"),
-           ("🍓", "fraise"))),
+       choix(("🍎", "Une pomme : 150", ["g", "kg"], 0, ""), ("🍉", "Une pastèque : 3", ["g", "kg"], 1, ""),
+             ("🐶", "Un chien : 12", ["g", "kg"], 1, ""), consigne=MASSES, picto="⚖️")),
+    # duree · donnees · écrire les nombres
     JD(3, 2, "le maître du chrono",
        heures((9, 0, "⚽"), (2, 30, "🏊"), (6, 0, "🚴")),
-       probleme("⚽", "Pour le match, il y a 4 équipes de 5 joueurs. Combien de joueurs en tout ?",
-                "4 × 5", "joueurs"),
-       phrase("Au stade, Nora court trois tours.",
-              "Combien de tours fait Nora ?", "trois", "dix")),
+       donnees("Les buts du match", "⚽", ("Nora", 4), ("Tom", 6), ("Lina", 2)),
+       chiffres("215", "640")),
+    # algorithmique · calcul_mental (× 10) · division_partage
     JD(3, 3, "l'as du ballon",
-       groupes((4, 5, "⚽"), (3, 10, "🏀"), consigne="Combien de balles ? Je calcule."),
-       monnaie((20, 5, 2, 1), (10, 10, 10, 5)),
-       choix((None, "Sam", ["a", "à"], 0, "un ballon neuf."), (None, "Je vais", ["a", "à"], 1, "la piscine."),
-             (None, "Nina", ["a", "à"], 0, "sept ans."), consigne=A_A)),
+       quadrillage({"B1": "⚽", "D2": "🏀", "A4": "🥅"}, chemin=("E4", "←←↓↓↓←")),
+       calculs("10 × 4", "10 × 8", "23 × 10", "45 × 10", consigne="Je multiplie par 10."),
+       partage((15, 5, "🍎"), (8, 4, "🥤"))),
+    # addition_soustraction posées · solides · écrire les nombres
     JD(3, 4, "le champion des scores",
        posees("452 + 236", "684 − 352", "93 − 47"),
-       comparer((256, 265), (701, 699), (888, 888), (120, 102)),
-       choix((None, "Les enfants", ["court", "courent"], 1, "vite."),
-             (None, "Le chien", ["saute", "sautent"], 0, "haut."),
-             (None, "Mes amis", ["joue", "jouent"], 1, "au foot."),
-             consigne="J'entoure le bon mot.", picto="🧐")),
+       solides(("cube", "🎲"), ("boule", "🏀"), ("cylindre", "🥫"), ("pavé", "📦"), graine=5),
+       chiffres("845", "1000")),
+    # figures_planes · probleme (deux étapes) · écrire les nombres
     JD(3, 5, "le héros du CE2",
-       mesure(9, 13, decal=2),
-       probleme("🌋", "Pour monter au volcan, Malik marche 250 mètres, puis encore 300 mètres. "
-                "Combien de mètres a-t-il marché ?", "250 + 300", "m"),
-       tracer("le sport")),
+       cotes("losange", "triangle", "hexagone", "carre", "pentagone"),
+       probleme("🏃", "Ti Margo court 300 m le matin. Il court 250 m le soir. Puis il marche 100 m. "
+                "Combien de mètres en tout ?", "300 + 250 + 100", "m"),
+       chiffres("367", "913")),
 ]
 CP.JOURS = JOURS  # le tableau de réussite lit les badges d'ici
 
@@ -566,8 +832,8 @@ CP.JOURS = JOURS  # le tableau de réussite lit les badges d'ici
 # ── LES PAGES DE FIERTÉ (couverture, médailles, diplôme : celles du CP, au CE1) ─
 SAIS_FAIRE = {
     1: [("🧱", "Je lis les nombres jusqu'à 1 000."), ("✏️", "Je calcule en colonnes.")],
-    2: [("✖️", "Je calcule × 2, × 5, × 10."), ("⏰", "Je lis l'heure et la demie.")],
-    3: [("📏", "Je mesure en centimètres."), ("📖", "Je lis et je résous un problème !")],
+    2: [("✖️", "Je connais les tables de 2 et de 5."), ("🍕", "Je connais un demi, un tiers, un quart.")],
+    3: [("📏", "Je mesure en centimètres."), ("🏃", "Je résous un problème !")],
 }
 
 
