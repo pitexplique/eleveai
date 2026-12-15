@@ -65,6 +65,30 @@ const PDFS = [
     duree: "15 jours · corrigé en ligne · 22 pages",
   },
   {
+    id: "ce1-pdf", href: "/cahier-vacances/ce1/mon-cahier-de-vacances-ce1.pdf", emoji: "🎲",
+    grad: "from-orange-400 to-rose-600", niveau: "Élèves de CE1 · vers le CE2", titre: "Mon cahier du CE1",
+    texte: "Nombres jusqu'à 1 000, calcul posé, doubles et moitiés, l'heure, les euros, les longueurs et les figures.",
+    duree: "15 jours · corrigé en ligne · 22 pages",
+  },
+  {
+    id: "ce2-pdf", href: "/cahier-vacances/ce2/mon-cahier-de-vacances-ce2.pdf", emoji: "🧩",
+    grad: "from-lime-500 to-green-700", niveau: "Élèves de CE2 · vers le CM1", titre: "Mon cahier du CE2",
+    texte: "Animaux, sport, énigmes : nombres jusqu'à 10 000, opérations posées, tables, fractions, mesures, symétrie.",
+    duree: "15 jours · corrigé en ligne · 22 pages",
+  },
+  {
+    id: "cm1-pdf", href: "/cahier-vacances/cm1/mon-cahier-de-vacances-cm1.pdf", emoji: "🧭",
+    grad: "from-teal-500 to-cyan-700", niveau: "Élèves de CM1 · vers le CM2", titre: "Mon cahier du CM1",
+    texte: "3 expéditions : grands nombres, décimaux, fractions, mesures, géométrie et données.",
+    duree: "15 jours · corrigé en ligne · 22 pages",
+  },
+  {
+    id: "cm2-pdf", href: "/cahier-vacances/cm2/mon-cahier-de-vacances-cm2.pdf", emoji: "🕵️",
+    grad: "from-slate-600 to-indigo-800", niveau: "Élèves de CM2 · vers la 6e", titre: "Mon cahier du CM2",
+    texte: "3 missions d'agent secret : nombres, fractions, calcul, proportionnalité, mesures, géométrie et codes à décoder.",
+    duree: "15 jours · corrigé en ligne · 22 pages",
+  },
+  {
     id: "6e-pdf", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
     grad: "from-violet-500 to-purple-700", niveau: "6e · reprendre confiance", titre: "Mon cahier de 6e",
     texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
@@ -124,7 +148,7 @@ export default function CahiersVacancesIndexPage() {
             Une page par jour, de gros caractères, des étoiles à colorier, une médaille par semaine et
             un diplôme à la fin. Il suffit d&apos;ouvrir et d&apos;imprimer.
           </p>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PDFS.map((c) => (
               <a
                 key={c.id}
@@ -153,14 +177,20 @@ export default function CahiersVacancesIndexPage() {
               sa dernière page a un QR vers son corrigé). Chaque corrigé finit par « Et
               maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
           <p className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-semibold text-slate-600">
-            <span>Les corrigés seuls, pour les parents :</span>
+            <span>Les corrigés, pour les parents :</span>
             <a href="/cahier-vacances/cp/corrige-cp.pdf" target="_blank" rel="noopener"
               className="underline decoration-sky-400 underline-offset-4 hover:text-sky-700">
-              corrigé du CP
+              CP
             </a>
+            {["ce1", "ce2", "cm1", "cm2"].map((c) => (
+              <a key={c} href={`/cahier-vacances/${c}/corrige-${c}.pdf`} target="_blank" rel="noopener"
+                className="underline decoration-emerald-400 underline-offset-4 hover:text-emerald-700">
+                {c.toUpperCase()}
+              </a>
+            ))}
             <a href="/cahier-vacances/6e-maths/corrige-6e.pdf" target="_blank" rel="noopener"
               className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700">
-              corrigé de 6e
+              6e
             </a>
           </p>
         </section>
