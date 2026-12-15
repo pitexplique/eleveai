@@ -1,4 +1,5 @@
 import { matrixCpMaths } from "@/lib/tutor-v4/matrix/matrixCpMaths";
+import { matrixGsMaths } from "@/lib/tutor-v4/matrix/matrixGsMaths";
 import { matrixCe1Maths } from "@/lib/tutor-v4/matrix/matrixCe1Maths";
 import { matrixCe2Maths } from "@/lib/tutor-v4/matrix/matrixCe2Maths";
 import { matrixCm1Maths } from "@/lib/tutor-v4/matrix/matrixCm1Maths";
@@ -49,6 +50,10 @@ export async function loadMatrixV4(
   classe: string,
   matiere: string
 ): Promise<SkillMatrix> {
+
+  if (classe === "gs" && matiere === "maths") {
+    return matrixGsMaths;
+  }
 
   if (classe === "cp" && matiere === "maths") {
     return matrixCpMaths;

@@ -1,5 +1,6 @@
 import { buildKnowledgeCm1Maths } from "@/lib/tutor-v4/knowledge/maths/cm1/buildKnowledgeCm1";
 import { buildKnowledgeCpMaths } from "@/lib/tutor-v4/knowledge/maths/cp/buildKnowledgeCp";
+import { buildKnowledgeGsMaths } from "@/lib/tutor-v4/knowledge/maths/gs/buildKnowledgeGs";
 import { buildKnowledgeCe1Maths } from "@/lib/tutor-v4/knowledge/maths/ce1/buildKnowledgeCe1";
 import { buildKnowledgeCe2Maths } from "@/lib/tutor-v4/knowledge/maths/ce2/buildKnowledgeCe2";
 import { buildKnowledgeCm2Maths } from "@/lib/tutor-v4/knowledge/maths/cm2/buildKnowledgeCm2";
@@ -55,6 +56,8 @@ import { appliquerMasquage, type VisibiliteCatalogue } from "@/lib/tutor-v4/micr
 // =========================
 
 export type Classe =
+  // ⭐ 15/12/2026 — la grande section, maths seulement (manim/PLAN-grande-section.md).
+  | "gs"
   | "cp"
   | "ce1"
   | "ce2"
@@ -181,6 +184,8 @@ function getKnowledge(classe: Classe, matiere: Matiere = "maths") {
 
   // Maths (défaut)
   switch (classe) {
+    case "gs":
+      return buildKnowledgeGsMaths();
     case "cp":
       return buildKnowledgeCpMaths();
     case "ce1":

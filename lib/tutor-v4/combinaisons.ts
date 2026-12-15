@@ -37,6 +37,9 @@ import type { Classe, Matiere } from "@/lib/tutor-v4/catalog";
  */
 export const CLASSES_PAR_MATIERE: Record<Matiere, readonly Classe[]> = {
   maths: [
+    // ⭐ 15/12/2026 — la GS (pilote : une notion). Pas encore dans les menus :
+    // on l'ouvre par l'adresse /coach/serie?classe=gs&matiere=maths.
+    "gs",
     "cp",
     "ce1",
     "ce2",
@@ -82,6 +85,7 @@ export const MATIERES: readonly Matiere[] = [
 
 /** Toutes les classes du type `Classe`, pour reconnaître ce que l'adresse nomme. */
 export const CLASSES: readonly Classe[] = [
+  "gs",
   "cp",
   "ce1",
   "ce2",
@@ -114,6 +118,7 @@ export const CLASSES: readonly Classe[] = [
  * une classe, les DEUX sont à compléter.
  */
 export const LIBELLE_CLASSE: Record<Classe, string> = {
+  gs: "Grande section",
   cp: "CP",
   ce1: "CE1",
   ce2: "CE2",

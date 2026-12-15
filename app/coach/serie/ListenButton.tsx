@@ -168,6 +168,13 @@ export function buildReadableQuestion(
   if (question.aDicter && lang === "fr") {
     parts.unshift(`Écoute bien : ${question.aDicter}. Je répète : ${question.aDicter}`);
   }
+  /* ⭐ 15/12/2026 — RÉPONSES EN IMAGES (grande section) : pas de lettre A, B, C,
+     que l'enfant ne connait pas ; la voix dit seulement le nom de chaque dessin. */
+  if (question.format === "qcm" && question.choices?.length && question.choixDessins) {
+    const noms = question.choices.map((c) => textePourLaVoix(c, lang)).join(" ; ");
+    parts.push(`${noms}.`);
+    return parts.join(". ");
+  }
   if (question.format === "qcm" && question.choices?.length) {
     const lettres = ["A", "B", "C", "D", "E", "F"];
     const { answer, intro } = SCAFFOLD[lang];

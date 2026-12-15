@@ -53,6 +53,7 @@ import ObjetsCanvas from "./ObjetsCanvas";
 import MonnaieCanvas from "./MonnaieCanvas";
 import AnimauxCanvas from "./AnimauxCanvas";
 import BaseDixCanvas from "./BaseDixCanvas";
+import ConstellationCanvas from "./ConstellationCanvas";
 import ReglureCanvas from "./ReglureCanvas";
 
 
@@ -223,6 +224,10 @@ export default function CanvasRenderer({ figure }: Props) {
     // Plaques, barres, cubes, cadres de dix (cycle 2) : la numération.
     case "base_dix":
       return <BaseDixCanvas figure={figure} />;
+
+    // Les doigts et le dé (grande section) : voir sans compter un par un.
+    case "constellation":
+      return <ConstellationCanvas figure={figure} />;
 
     // La réglure Seyès : le seul canvas qui ne montre rien — il se remplit.
     case "reglure":

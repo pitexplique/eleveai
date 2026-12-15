@@ -3,6 +3,13 @@
 > Un PLAN, rien de produit. Aucune banque, aucune vidéo, aucune fiche n'est écrite tant que Frédéric n'a pas validé.
 > ⛔ La priorité du poste reste de FINIR CP → 6e (CE2 lot 6 en cours). La GS vient ensuite.
 
+## ⏳ État (15/12/2026, après le « lance » de Frédéric)
+- ✅ **Socle code** : classe `gs` (catalogue, chargeurs, `combinaisons.ts`), son d'office, rangée 1 → 10 (`boutonsNombresDirects`), **réponses en images** (`choixDessins` : le bouton montre le dessin, la voix dit son nom sans « Réponse A »), nouveau dessin `constellation` (doigts des deux mains, dé).
+- ✅ **Notion pilote « Les quantités jusqu'à 10 »** : 13 micros, 38 gabarits (★1/★2/★3 = 4 ans / 5 ans / « voire au-delà »), `lib/tutor-v4/questionBank/gs/maths/quantite.bank.ts`. 19 000 tirages sans erreur, `tsc` propre, `scripts/verifier-combinaisons-coach.ts` ✅.
+- ⚠️ **Pas encore vu dans le vrai coach** : 2,7 Go de mémoire libre, donc pas de serveur Next. Les dessins ont été vérifiés sur une planche statique (le vrai code des dessins).
+- Adresse d'essai (pas dans les menus) : `/coach/serie?classe=gs&matiere=maths`.
+- Reste à faire : essai dans le coach, puis avec un enfant de GS ; ensuite la voix enregistrée, les gestes toucher/glisser/barrer, et les 9 autres notions.
+
 ## 0. D'où vient ce plan
 
 - **La référence, c'est le BO français, pas IXL** (Frédéric, 15/12 : « on doit pas faire un copier-coller, on va devoir s'appuyer sur le bulletin officiel français »).

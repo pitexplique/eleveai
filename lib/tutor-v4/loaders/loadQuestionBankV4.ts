@@ -1,4 +1,5 @@
 import { mathsCpQuestionBank } from "@/lib/tutor-v4/questionBank/cp/maths";
+import { mathsGsQuestionBank } from "@/lib/tutor-v4/questionBank/gs/maths";
 import { mathsCe1QuestionBank } from "@/lib/tutor-v4/questionBank/ce1/maths";
 import { mathsCe2QuestionBank } from "@/lib/tutor-v4/questionBank/ce2/maths";
 import { mathsCm1QuestionBank } from "@/lib/tutor-v4/questionBank/cm1/maths";
@@ -48,6 +49,10 @@ export async function loadQuestionBankV4(
   classe: string,
   matiere: string
 ): Promise<TutorBankItemV4[]> {
+
+  if (classe === "gs" && matiere === "maths") {
+    return mathsGsQuestionBank;
+  }
 
   if (classe === "cp" && matiere === "maths") {
     return mathsCpQuestionBank;

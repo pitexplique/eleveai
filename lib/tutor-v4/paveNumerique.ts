@@ -73,7 +73,8 @@ export function grouperMilliers(saisie: string): string {
  * null s'il faut le pavé ordinaire.
  */
 export function boutonsNombresDirects(classe: string, lecture: LecturePave | null): number[] | null {
-  if (!lecture || classe !== "cp" || lecture.decimal) return null;
+  // ⭐ 15/12/2026 — la grande section aussi : un enfant de 5 ans touche le nombre.
+  if (!lecture || (classe !== "cp" && classe !== "gs") || lecture.decimal) return null;
   if (!Number.isInteger(lecture.valeur) || lecture.valeur > 20) return null;
   if (lecture.valeur >= 1 && lecture.valeur <= 10) return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   return Array.from({ length: 21 }, (_, k) => k);

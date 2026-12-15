@@ -97,6 +97,7 @@ export type {
   AnimauxGroupe,
   AnimauxCollection,
   AnimauxCanvasData,
+  ConstellationCanvasData,
   BaseDixCanvasData,
   ReglureCanvasData
 } from "./types_canvas";
@@ -194,6 +195,12 @@ export type TutorQuestionOption = {
   /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
    *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
   aDicter?: string;
+  /** ⭐ 15/12/2026 — RÉPONSES EN IMAGES (grande section : l'enfant ne lit pas).
+   *  Clé = le TEXTE d'un choix (c'est lui que la voix dit et que `mcq_exact`
+   *  compare) ; valeur = le dessin montré sur le bouton à la place du texte.
+   *  Le texte reste un nom qu'un enfant de 5 ans comprend à l'oreille
+   *  (« les poissons rouges »), jamais la réponse elle-même. */
+  choixDessins?: Record<string, CanvasFigure>;
   meta: QuestionVariantMeta;
 };
 
@@ -506,6 +513,8 @@ export type AnswerTutorV4Response = {
    ========================================================= */
 
 export type SchoolLevel =
+  // ⭐ 15/12/2026 — la grande section (maternelle), manim/PLAN-grande-section.md.
+  | "gs"
   | "cp"
   | "ce1"
   | "ce2"
@@ -556,6 +565,12 @@ export type TutorGeneratedQuestionV4 = {
   /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
    *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
   aDicter?: string;
+  /** ⭐ 15/12/2026 — RÉPONSES EN IMAGES (grande section : l'enfant ne lit pas).
+   *  Clé = le TEXTE d'un choix (c'est lui que la voix dit et que `mcq_exact`
+   *  compare) ; valeur = le dessin montré sur le bouton à la place du texte.
+   *  Le texte reste un nom qu'un enfant de 5 ans comprend à l'oreille
+   *  (« les poissons rouges »), jamais la réponse elle-même. */
+  choixDessins?: Record<string, CanvasFigure>;
 };
 
 export type TutorBankItemFixedV4 = {
@@ -582,6 +597,12 @@ export type TutorBankItemFixedV4 = {
   /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
    *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
   aDicter?: string;
+  /** ⭐ 15/12/2026 — RÉPONSES EN IMAGES (grande section : l'enfant ne lit pas).
+   *  Clé = le TEXTE d'un choix (c'est lui que la voix dit et que `mcq_exact`
+   *  compare) ; valeur = le dessin montré sur le bouton à la place du texte.
+   *  Le texte reste un nom qu'un enfant de 5 ans comprend à l'oreille
+   *  (« les poissons rouges »), jamais la réponse elle-même. */
+  choixDessins?: Record<string, CanvasFigure>;
 };
 
 export type TutorBankItemTemplateV4 = {

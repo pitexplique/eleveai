@@ -217,6 +217,7 @@ const BOUTON_SECONDAIRE =
 
 function getMatiereTitle(matiere: string, classe: Classe) {
   const classeLabel: Record<Classe, string> = {
+    gs: "GS",
     cp: "CP",
     ce1: "CE1",
     ce2: "CE2",

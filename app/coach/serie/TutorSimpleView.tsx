@@ -18,7 +18,7 @@ import {
   textePourLaVoix,
 } from "./ListenButton";
 import type { Classe, Matiere } from "@/lib/tutor-v4/catalog";
-import type { TutorMode, TutorQuestionOption } from "@/lib/tutor-v4/types";
+import type { CanvasFigure, TutorMode, TutorQuestionOption } from "@/lib/tutor-v4/types";
 import BoutonVideoCompetence from "./BoutonVideoCompetence";
 import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 import AQuoiCaSert from "./AQuoiCaSert";
@@ -73,6 +73,8 @@ type TutorSimpleViewProps = {
   onPrevNotion: () => void;
   onNextNotion: () => void;
   renderCanvas: (question: TutorQuestionOption) => ReactNode;
+  /** ⭐ 15/12/2026 — dessine une figure seule : les réponses en images (`choixDessins`). */
+  renderFigure?: (figure: CanvasFigure) => ReactNode;
   onBackCoach: () => void;
   onSwitchToComplete: () => void;
   onStart: () => void;
@@ -89,9 +91,10 @@ type TutorSimpleViewProps = {
 
 /* ⭐ 11/12/2026 — Frédéric : « adapte le même système de la terminale jusqu'au CP » :
    la scène planche dans toutes les classes ; au lycée, Ti Margo sobre (petit, immobile). */
-const CLASSES_PLANCHE = new Set(["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
+const CLASSES_PLANCHE = new Set(["gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
 const CLASSES_LYCEE = new Set(["seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
-const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
+/* ⭐ 15/12/2026 — la grande section a le son d'office, comme le CP : l'enfant ne lit pas. */
+const CYCLE_2_COACH = new Set(["gs", "cp", "ce1", "ce2"]);
 /* ⭐ 11/12/2026 — Frédéric : « fais pareil pour toutes les notions de 6e » :
    la scène planche (ScenePlanche.tsx) vaut pour TOUTE la 6e ; puis « fais
    pareil pour la 5e » : toute la 5e aussi. */
@@ -146,6 +149,7 @@ export default function TutorSimpleView({
   onPrevNotion,
   onNextNotion,
   renderCanvas,
+  renderFigure,
   onBackCoach,
   onSwitchToComplete,
   onStart,
@@ -202,7 +206,10 @@ export default function TutorSimpleView({
   const choixQcm =
     currentQuestion?.format === "qcm" ? (currentQuestion.choices ?? []) : [];
   const cleChoix = choixQcm.join("");
-  const colonnesMax = !choixQcm.every((c) => c.length <= 14)
+  const choixEnDessins = Boolean(currentQuestion?.choixDessins && renderFigure);
+  const colonnesMax = choixEnDessins
+    ? Math.min(3, Math.max(1, choixQcm.length === 4 ? 2 : choixQcm.length))
+    : !choixQcm.every((c) => c.length <= 14)
     ? 1
     : choixQcm.length >= 4
       ? 4
@@ -312,6 +319,44 @@ export default function TutorSimpleView({
                          l'élève qui ne lit pas ne sait pas lequel est « A ».
                          Et chaque choix s'écoute seul (🔊 à sa droite), pour
                          réentendre une réponse sans relancer toute la question. */
+                      /* ⭐ 15/12/2026 — RÉPONSES EN IMAGES (grande section). Le
+                         bouton montre le DESSIN, pas de lettre : l'enfant touche
+                         l'image. Le texte du choix (« les poissons rouges »)
+                         est dit par la voix et écrit en petit pour l'adulte. */
+                      const figureChoix = renderFigure ? currentQuestion.choixDessins?.[choice] : undefined;
+                      if (figureChoix && renderFigure) {
+                        return (
+                          <div key={`${choice}-${index}`} className="flex min-w-0 flex-col items-stretch gap-1">
+                            <button
+                              type="button"
+                              data-choix=""
+                              onClick={() => onQcmClick(choice)}
+                              disabled={busy}
+                              aria-label={choice}
+                              aria-busy={enCours || undefined}
+                              className={`flex min-h-[7rem] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-4 bg-white p-2 shadow-sm ${
+                                enCours
+                                  ? "border-sky-500 ring-4 ring-sky-300"
+                                  : "border-slate-300 hover:border-sky-400 hover:bg-sky-50 disabled:opacity-50"
+                              }`}
+                            >
+                              <span className="pointer-events-none block w-full">{renderFigure(figureChoix)}</span>
+                              <span className="text-xs font-semibold text-slate-500">{choice}</span>
+                            </button>
+                            {speechOk ? (
+                              <button
+                                type="button"
+                                onClick={() => speakText(textePourLaVoix(choice, speechLang), speechLang)}
+                                aria-label={`Écouter : ${choice}`}
+                                title="Écouter"
+                                className="rounded-lg border border-sky-200 bg-sky-50 py-1 text-xl text-sky-700 shadow-sm hover:bg-sky-100"
+                              >
+                                🔊
+                              </button>
+                            ) : null}
+                          </div>
+                        );
+                      }
                       return (
                         <div
                           key={`${choice}-${index}`}

@@ -2081,6 +2081,29 @@ export type AnimauxCanvasData = {
   description?: string;
 };
 
+// ─── LES PETITS NOMBRES À VOIR (grande section) ───────────────────────────────
+// Ajouté le 15/12/2026 pour la grande section (manim/PLAN-grande-section.md).
+// Le BO de maternelle appelle « représentations analogiques » les doigts des
+// deux mains et les constellations de points : on les reconnait SANS compter
+// un par un. `doigts` : deux mains, la gauche se remplit d'abord (5 = une main
+// pleine, 7 = une main pleine et deux doigts). `de` : les faces du dé (1 à 6),
+// deux dés au-delà de 6.
+// ⛔ Le dessin n'écrit JAMAIS le nombre : c'est la réponse.
+
+export type ConstellationCanvasData = {
+  kind: "constellation";
+  variante: "doigts" | "de";
+  /** De 1 à 10 (`doigts`), de 1 à 12 (`de`, deux dés au-delà de 6). */
+  nombre: number;
+  /** `doigts` : dessine toujours les deux mains, même sous 6 (pour compter les doigts pliés). */
+  deuxMains?: boolean;
+  /** Pour `de` au-delà de 6 : la face du premier dé (défaut : 6, puis le reste). */
+  premier?: number;
+  couleur?: string;
+  /** Texte lu par les lecteurs d'écran ; jamais la réponse. */
+  description?: string;
+};
+
 // ─── LE MATÉRIEL DE NUMÉRATION (cycle 2) ──────────────────────────────────────
 // Ajouté le 10/11/2026 : plaques de cent (10 × 10), barres de dix, cubes unités,
 // et cubes de mille. Chaque barre montre ses 10 carreaux : on peut recompter.
@@ -2397,6 +2420,7 @@ export type CanvasFigure =
   | ObjetsCanvasData
   | MonnaieCanvasData
   | AnimauxCanvasData
+  | ConstellationCanvasData
   | BaseDixCanvasData
   | PersonnageCanvasData
   | ConjugaisonCanvasData

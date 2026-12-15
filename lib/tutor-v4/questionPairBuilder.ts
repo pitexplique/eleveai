@@ -87,6 +87,7 @@ function materializeBankItem(
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: TutorQuestionOption["saisie"];
   aDicter?: string;
+  choixDessins?: TutorQuestionOption["choixDessins"];
   difficulty: number;
 } {
   if (item.kind === "fixed") {
@@ -121,6 +122,7 @@ function materializeBankItem(
       choiceDiagnostics: item.choiceDiagnostics,
       saisie: item.saisie,
       aDicter: item.aDicter,
+      choixDessins: item.choixDessins,
       difficulty: item.difficulty,
     };
   }
@@ -159,6 +161,7 @@ function materializeBankItem(
     choiceDiagnostics: generated.choiceDiagnostics,
     saisie: generated.saisie,
     aDicter: generated.aDicter,
+    choixDessins: generated.choixDessins,
     difficulty: item.difficulty,
   };
 }
@@ -253,6 +256,7 @@ function toTutorQuestionOption(
     choiceDiagnostics: q.choiceDiagnostics,
     saisie: q.saisie,
     aDicter: q.aDicter,
+    choixDessins: q.choixDessins,
     meta: {
       familyId: inferFamilyId(item),
       theme: inferTheme(q.text),

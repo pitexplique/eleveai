@@ -113,7 +113,7 @@ const OBJETS = new Set([
   "calcul_pose",
 ]);
 /** Les classes où le « bébé » gêne : réaction sobre, Ti Margo seul. */
-const PRIMAIRE = new Set(["cp", "ce1", "ce2", "cm1", "cm2"]);
+const PRIMAIRE = new Set(["gs", "cp", "ce1", "ce2", "cm1", "cm2"]);
 
 type Famille = "animal" | "objet" | "figure";
 

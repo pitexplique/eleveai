@@ -125,7 +125,8 @@ import {
 import BoutonVideoCompetence from "./BoutonVideoCompetence";
 import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 
-const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
+/* ⭐ 15/12/2026 — la grande section a le son d'office : l'enfant ne lit pas. */
+const CYCLE_2_COACH = new Set(["gs", "cp", "ce1", "ce2"]);
 import {
   ListenButton,
   speakText,
@@ -497,7 +498,7 @@ function garderDepuisAdresse(params: { get(nom: string): string | null }): strin
    une paire réellement servie, soit un refus que la page AFFICHE. */
 
 function isPrimaryClasse(value: Classe) {
-  return ["cp", "ce1", "ce2", "cm1", "cm2"].includes(value);
+  return ["gs", "cp", "ce1", "ce2", "cm1", "cm2"].includes(value);
 }
 
 function normalizeDisplayMode(value: string | null): TutorDisplayMode | null {
@@ -2731,6 +2732,7 @@ function handleInputKeyDown(
               {renderCanvas(question.canvas)}
             </ReactionDessin>
           )}
+          renderFigure={(figure) => renderCanvas(figure)}
           onBackCoach={retourCoach}
           onSwitchToComplete={() => choisirMode("complete")}
           onStart={() => void startSession(activeMicroId ?? undefined)}
