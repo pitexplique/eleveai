@@ -11,49 +11,56 @@
 # « succès à débloquer » par jour, des codes secrets à décoder, des enquêtes.
 # ⭐ Même gabarit que le Noël (`cahier_noel_ulis.py` = N) ; tableau, médailles,
 # corrigé et pages QR = ceux du CP (`cahier_cp_vacances.py` = CP) ; quelques
-# activités du 6e (fractions coloriées, probabilités, Scratch, solides).
-# ⛔ Chaque réponse du corrigé est CALCULÉE depuis les données (maths) ; en
-# français, la bonne réponse est donnée avec l'item.
+# activités du 6e (droite graduée, fractions, probabilités, Scratch, solides).
+# ⛔ 15/12 (Frédéric : « ça doit coller au programme de maths de leur classe ») :
+# cahier 100 % MATHS, plus de français (en pause sur le site). Chaque activité =
+# une notion du programme de CM2 ; les notions sont en commentaire au-dessus
+# de chaque jour. (Les activités de français — choix, entoure, phrase — restent
+# définies plus bas, inutilisées, pour le jour où le français reprendra.)
+# ⛔ Chaque réponse du corrigé est CALCULÉE depuis les données (ou vérifiée par
+# une assertion : code secret, mesures égales, fraction = décimal).
 # ⛔ La Réunion ≈ 4 % : aucun contexte réunionnais imposé ici (sport, jeux
 # vidéo, espions, montagne, cuisine, rentrée).
 #
-# ── LES NOTIONS DU CM2 (lib/tutor-v4/knowledge/maths/cm2/, BO 17/04/2025) ──────
-# NOMBRES ET CALCULS
-#   ✅ entiers : comparer de grands nombres (jusqu'au million)       S1J1
-#   ✅ décimaux : droite graduée, fractions décimales ↔ décimaux,      S1J2 S2J4
-#      comparer, arrondir à l'unité                                    S3J2
-#   ✅ ×/÷ par 10, 100, 1 000 (décimaux)                              S1J3
-#   ✅ multiplication posée (× 2 chiffres), division posée            S1J3
-#   ✅ calcul mental, calculs décimaux (codes secrets)                 S1J1 S2J3 S3J5
-#   ✅ fractions : lire (dessins), supérieures à 1 (entier + fraction, S1J4 S2J2
-#      encadrer), additionner (dénominateurs multiples), × entier,     S3J4
-#      fraction d'une quantité                                         S3J1
-#   ✅ problèmes à une et plusieurs étapes                             S1J5 S2J5 S3J1 S3J5
-# PROPORTIONNALITÉ
-#   ✅ tableaux de proportionnalité                                    S2J1 S3J3
-#   ✅ pourcentages simples (10, 25, 50, 75 %)                         S2J3
-#   ✅ échelle simple                                                  S3J1
-# GRANDEURS ET MESURES
-#   ✅ conversions longueurs, masses, contenances                      S2J1
-#   ✅ durées (h, min, s)                                              S2J5
-#   ✅ périmètre et aire (rectangle, figure sur quadrillage)          S2J4
-# ESPACE ET GÉOMÉTRIE
-#   ✅ angles aigu, droit, obtus                                       S2J2
-#   ✅ symétrie axiale (compléter une figure)                          S1J5
-#   ✅ solides usuels                                                  S3J4
-#   ✅ algorithmique (programme Scratch, déplacements)                 S3J2
-# DONNÉES
-#   ✅ lire un diagramme en bâtons                                     S1J4
-#   ✅ probabilités simples (impossible, possible, certain ; chances)  S3J3
-# LAISSÉES DE CÔTÉ (pourquoi) : mesurer au rapporteur et construire au compas
-#   (il faut les instruments, pas un cahier d'été) ; patrons ; priorités
-#   opératoires et divisions décimales (trop dures pour un élève fragile en été) ;
-#   « prix, intérêts, factures » (marginal au CM2) ; repérage par coordonnées
-#   (remplacé par le code Scratch).
-#
-# FRANÇAIS (1 activité par jour) : homophones a/à, et/est, son/sont, ou/où,
-# on/ont ; conjugaison (imparfait, futur, présent) ; verbe et sujet ; accords ;
-# synonymes et contraires ; lecture-compréhension.
+# ── COUVERTURE DU PROGRAMME (lib/tutor-v4/knowledge/maths/cm2/ : bo.ts + notions.ts) ──
+# NOMBRES (BOCM2N1, N3)
+#   nombre_entier   comparer des grands nombres                         S1J1
+#   suite           continuer une suite, trouver la règle                S1J1
+#   nombre_entier   multiples, diviseurs                                 S2J3 S2J5
+#   nombre_decimal  droite graduée                                       S1J2
+#   nombre_decimal  comparer, ranger, plus grand que                     S2J4 S3J2
+#   nombre_decimal  arrondir à l'unité                                   S3J2
+#   fraction        lire (dessins), fraction décimale ↔ décimal          S1J4 S1J2 S1J5
+#   fraction_mixte  entier + fraction, encadrer entre deux entiers       S2J2
+#   fraction_calcul additionner, soustraire, × entier ; fraction de      S3J4 S3J1
+# CALCUL ET PROBLÈMES (BOCM2N2, A1)
+#   calcul          calcul mental (codes secrets), double et moitié,     S1J1 S1J2 S2J3
+#                   × 5, × 25, × 50                                      S3J3 S3J5
+#   multiplication  posée (× 2 chiffres) ; × 10, 100, 1 000              S1J3
+#   division        posée ; ÷ 10, 100 ; dans un problème                 S1J3
+#   probleme        une étape, plusieurs étapes (prix, monnaie)          S1J3 S1J5 S2J5 S3J4 S3J5
+#   algebre         trouver le nombre inconnu                            S2J2
+# PROPORTIONNALITÉ (BOCM2P1)
+#   proportionnalite  tableaux                                           S2J1 S3J3
+#   pourcentage     10, 25, 50, 75 %                                     S2J3
+#   echelle         distance réelle sur une carte                        S3J1
+# GRANDEURS ET MESURES (BOCM2M1)
+#   longueur, masse, contenance   convertir, mesures égales             S2J1 S2J4 S3J4
+#   duree           convertir, calculer un horaire de fin                S2J5 S2J1
+#   perimetre, aire rectangle, carré, figure sur quadrillage             S2J4 S3J5
+# ESPACE ET GÉOMÉTRIE (BOCM2G1, G2, I1)
+#   angle           aigu, droit, obtus                                   S2J2
+#   figure_plane    quadrilatères et triangles codés                     S1J4 S3J1
+#   symetrie        symétrie axiale                                      S1J5
+#   solide          solides usuels                                       S3J4
+#   algorithmique   lire un programme Scratch, tracer le déplacement     S3J2
+# DONNÉES (BOCM2D1, D2)
+#   graphique       lire un diagramme en bâtons                          S1J4
+#   probabilite     impossible, possible, certain ; chances              S3J3
+# LAISSÉES DE CÔTÉ (pourquoi) : rapporteur et compas (instruments) ; patrons ;
+#   repérage par coordonnées et droites parallèles/perpendiculaires (tracés aux
+#   instruments) ; priorités opératoires, divisions décimales, intérêts et TVA
+#   (trop durs ou marginaux pour un élève fragile en été).
 #
 # ── USAGE ─────────────────────────────────────────────────────────────────────
 #   python manim/cahier_cm2_vacances.py        → le cahier + le corrigé
@@ -541,24 +548,100 @@ def act_entoure(img, d, y0, a):
 
 
 def act_relier_mots(img, d, y0, a):
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a["consigne"], "🔗")
+    haut, bas = carte(img, d, y0, y0 + a["h"], a.get("matiere", "maths"), a["num"], a["consigne"],
+                      a.get("picto", "🔗"))
     paires = a["paires"]
     droite = paires[:]
     random.Random(a.get("graine", 3)).shuffle(droite)
     if droite == paires:
         droite = droite[1:] + droite[:1]
     cys = N.lignes(haut, bas, len(paires))
-    fs = police("comicbd.ttf", 84)
+    fs = police("ariblk.ttf", 76)
     for (g, _), cy in zip(paires, cys):
-        d.text((MARGE + 120, cy), g, font=fs, fill=NAVY, anchor="lm")
+        expr(d, MARGE + 120, cy, g, "ariblk.ttf", fs.size)  # « 3/4 » s'écrit en colonne
         d.ellipse([MARGE + 800, cy - 22, MARGE + 844, cy + 22], fill=NAVY)
     for (_, dr), cy in zip(droite, cys):
         d.ellipse([W - MARGE - 800, cy - 22, W - MARGE - 756, cy + 22], fill=NAVY)
-        d.text((W - MARGE - 680, cy), dr, font=fs, fill=NAVY, anchor="lm")
+        expr(d, W - MARGE - 680, cy, dr, "ariblk.ttf", fs.size)
     if corrige():
         for i, p in enumerate(paires):
             j = droite.index(p)
             d.line([(MARGE + 822, cys[i]), (W - MARGE - 778, cys[j])], fill=N.ROUGE_CORR, width=10)
+
+
+def act_entoure_nombres(img, d, y0, a):
+    """Des rangées de nombres : j'entoure ceux qui vont (multiples, diviseurs, > 2,5…)."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a["consigne"], a.get("picto", "🔍"))
+    fc = police("ariblk.ttf", 100)
+    for rang, cy in zip(a["rangees"], N.lignes(haut, bas, len(a["rangees"]))):
+        pas = (W - 2 * MARGE - 160) / len(rang)
+        for i, n in enumerate(rang):
+            cx = MARGE + 80 + pas * (i + 0.5)
+            d.text((cx, cy), n, font=fc, fill=NAVY, anchor="mm")
+            if corrige() and n in a["bons"]:
+                lw = d.textlength(n, font=fc) / 2 + 45
+                N.entoure_rouge(d, cx - lw, cy - 85, cx + lw, cy + 85, ep=9)
+
+
+FIGURES = {  # sommets (repère du dessin, y vers le haut), angles droits, côtés codés égaux
+    "carré": ([(-0.7, -0.7), (0.7, -0.7), (0.7, 0.7), (-0.7, 0.7)], [0, 1, 2, 3], [0, 1, 2, 3]),
+    "rectangle": ([(-0.95, -0.5), (0.95, -0.5), (0.95, 0.5), (-0.95, 0.5)], [0, 1, 2, 3], []),
+    "losange": ([(0, -0.95), (0.6, 0), (0, 0.95), (-0.6, 0)], [], [0, 1, 2, 3]),
+    "parallélogramme": ([(-0.95, -0.5), (0.45, -0.5), (0.95, 0.5), (-0.45, 0.5)], [], []),
+    "triangle rectangle": ([(-0.7, -0.7), (0.8, -0.7), (-0.7, 0.7)], [0], []),
+    "triangle équilatéral": ([(-0.85, -0.65), (0.85, -0.65), (0, 0.82)], [], [0, 1, 2]),
+    "triangle isocèle": ([(-0.45, -0.8), (0.45, -0.8), (0, 0.9)], [], [1, 2]),
+}
+
+
+def act_figure_nom(img, d, y0, a):
+    """Une figure codée (angles droits, côtés égaux), trois noms : j'entoure le bon."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a.get("consigne", "J'entoure le nom de chaque figure."),
+                      "🔷")
+    n = len(a["figures"])
+    pw = (W - 2 * MARGE) / n
+    fm = police("arialbd.ttf", 52)
+    for i, (nom, options) in enumerate(a["figures"]):
+        assert nom in options
+        pts0, droits, egaux = FIGURES[nom]
+        cx = MARGE + pw * (i + 0.5)
+        zone = bas - haut - 3 * 66 - 30
+        s_ = min(pw * 0.40, zone / 2 * 0.92)
+        cy = haut + 10 + zone / 2
+        P = [(cx + x * s_, cy - y * s_) for x, y in pts0]
+        d.polygon(P, fill=(219, 234, 254))
+        d.line(P + [P[0]], fill=NAVY, width=8, joint="curve")
+        m = len(P)
+        for k in droits:
+            v, u1, u2 = P[k], P[(k + 1) % m], P[k - 1]
+            def unit(q):
+                l_ = math.dist(v, q)
+                return ((q[0] - v[0]) / l_, (q[1] - v[1]) / l_)
+            e1, e2 = unit(u1), unit(u2)
+            q = 34
+            d.line([(v[0] + q * e1[0], v[1] + q * e1[1]), (v[0] + q * (e1[0] + e2[0]), v[1] + q * (e1[1] + e2[1])),
+                    (v[0] + q * e2[0], v[1] + q * e2[1])], fill=ORANGE, width=6)
+        for k in egaux:  # le côté k va du sommet k au sommet k+1 : un petit trait en son milieu
+            p1, p2 = P[k], P[(k + 1) % m]
+            mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+            l_ = math.dist(p1, p2)
+            nx, ny = -(p2[1] - p1[1]) / l_, (p2[0] - p1[0]) / l_
+            d.line([(mx - 24 * nx, my - 24 * ny), (mx + 24 * nx, my + 24 * ny)], fill=ORANGE, width=8)
+        f = fm
+        while max(d.textlength(o, font=f) for o in options) > pw - 70:
+            f = police("arialbd.ttf", f.size - 3)
+        for j, o in enumerate(options):
+            yo = bas - 3 * 66 + j * 66 + 22
+            d.text((cx, yo), o, font=f, fill=VERT_FONCE, anchor="mm")
+            if corrige() and o == nom:
+                lw = d.textlength(o, font=f) / 2 + 22
+                N.entoure_rouge(d, cx - lw, yo - 38, cx + lw, yo + 38, ep=7)
+
+
+N.ACTIVITES.update({
+    "entoure_nombres": (act_entoure_nombres, lambda a: 200 + 190 * len(a["rangees"])),
+    "figure_nom": (act_figure_nom, lambda a: 900),
+})
 
 
 N.ACTIVITES.update({
@@ -572,7 +655,8 @@ N.ACTIVITES.update({
     "angles": (act_angles, lambda a: 640),
     "choix": (act_choix, lambda a: 210 + 165 * len(a["items"])),
     "entoure": (act_entoure, lambda a: 210 + 165 * len(a["items"])),
-    "relier_mots": (act_relier_mots, lambda a: 220 + 165 * len(a["paires"])),
+    "relier_mots": (act_relier_mots, lambda a: 220 + (205 if any("/" in g + dr for g, dr in a["paires"])
+                                                       else 165) * len(a["paires"])),
 })
 
 
@@ -710,12 +794,72 @@ N.ACTIVITES["probleme_cm2"] = (act_probleme, lambda a: 520 + 98 * math.ceil(len(
 
 def pb(picto, texte, unite, rep):
     texte = re.sub(r" ([?!:;])", lambda m: NBSP + m.group(1), texte)
+    # « 1 h 30 », « 4,50 € », « 7 cm » ne se coupent pas en fin de ligne
+    texte = re.sub(r"(\d) (?=(h|min|€|km|cm|cL|L|kg|g)\b)", lambda m: m.group(1) + NBSP, texte)
+    texte = re.sub(r"\bh (?=\d)", "h" + NBSP, texte)
     a = probleme(picto, texte, unite, rep)
     a["type"] = "probleme_cm2"
     return a
 
 
 def phrase(texte, question, *choix_, bon=0): return CP.phrase(texte, question, *choix_, bon=bon)
+
+
+def entoure_nb(consigne, test, *rangees, picto="🔍"):
+    """test : la règle (calculée) qui dit quels nombres entourer."""
+    rangees = [list(r) for r in rangees]
+    return {"type": "entoure_nombres", "consigne": consigne, "rangees": rangees, "picto": picto,
+            "bons": {n for r in rangees for n in r if test(nb(n))}}
+
+
+def figure_nom(*f, **kw): return {"type": "figure_nom", "figures": list(f), **kw}
+
+
+def relier_egaux(consigne, valeur, *paires, graine=3, picto="🔗"):
+    """Relier deux écritures du même nombre (ou de la même mesure) : vérifié par `valeur`."""
+    for g, dr in paires:
+        assert abs(valeur(g) - valeur(dr)) < 1e-9, f"{g} ≠ {dr}"
+    return {"type": "relier_mots", "consigne": consigne, "paires": list(paires), "graine": graine, "picto": picto}
+
+
+def val_frac(t):
+    return float(Fraction(t)) if "/" in t else nb(t)
+
+
+def val_mesure(t):
+    v, u = t.rsplit(" ", 1)
+    return nb(v) * UNITES[u]
+
+
+def suite(depart, pas, vus, trous_):
+    """« 25 ; 50 ; 75 ; ☐☐ ; ☐☐ » : les termes manquants, calculés."""
+    termes = [fmt(depart + k * pas) for k in range(vus + trous_)]
+    return " ; ".join(termes[:vus] + ["☐☐"] * trous_), termes[vus:]
+
+
+def double(v): return f"Le double de {v} = ☐☐", [fmt(2 * nb(v))]
+def moitie(v): return f"La moitié de {v} = ☐☐", [fmt(nb(v) / 2)]
+
+
+def manque(egalite):
+    """« ☐☐ + 2,5 = 10 » : le nombre caché, trouvé en résolvant (l'égalité est affine en ☐☐)."""
+    g, dr = egalite.split(" = ")
+    f = lambda x: nb(calcule(g.replace("☐☐", fmt(x))))  # noqa: E731
+    x = (nb(dr) - f(0)) / (f(1) - f(0))
+    assert abs(f(x) - nb(dr)) < 1e-9
+    return egalite, [fmt(x)]
+
+
+def pbx(picto, texte, reponse, reps):
+    """Un problème dont la réponse a plusieurs cases (« Il finit à ☐ h ☐ min »)."""
+    a = pb(picto, texte, "", 0)
+    a["items"] = [(reponse, reps)]
+    return a
+
+
+def fin_horaire(h, m, dh, dm):
+    t = h * 60 + m + dh * 60 + dm
+    return "Réponse : ☐ h ☐ min", [str(t // 60), f"{t % 60:02d}"]
 
 
 def chance(billes, couleur):
@@ -742,37 +886,38 @@ BARRES_BUTS = [("Lina", 9), ("Sami", 14), ("Noé", 7), ("Inès", 12)]
 SAC_EXPE = [("rouge", 3), ("bleue", 2)]
 
 JOURS = [
-    # ── Mission 1 : agent secret ──
+    # ══ Mission 1 : agent secret ══
+    # Calcul : calcul mental (×, ÷ des tables) · Nombres : comparer les entiers (jusqu'au million)
+    # · Nombres : suites de nombres (continuer, trouver la règle)
     JD(1, 1, "l'agent en formation",
-       code("SECRET", {"1 000": "S", "9": "E", "100": "C", "72": "R", "25": "T", "48": "A", "15": "O",
+       code("SECRET", {"1\u00a0000": "S", "9": "E", "100": "C", "72": "R", "25": "T", "48": "A", "15": "O",
                        "60": "N", "7": "I", "120": "P"},
             "250 × 4", "81 ÷ 9", "25 × 4", "8 × 9", "45 ÷ 5", "100 ÷ 4"),
-       trous(compare("1 250 000", "1 205 000"), compare("99 999", "100 000"),
-             compare("4 030 500", "4 300 050"), compare("807 000", "870 000"),
+       trous(compare("1\u00a0250\u00a0000", "1\u00a0205\u00a0000"), compare("99\u00a0999", "100\u00a0000"),
+             compare("4\u00a0030\u00a0500", "4\u00a0300\u00a0050"), compare("807\u00a0000", "870\u00a0000"),
              cols=1, consigne="J'écris <, > ou = entre les deux nombres.", picto="🐊", taille=80),
-       choix("Je choisis : a ou à ? et ou est ?",
-             ("L'agent ___ trouvé un message.", ["a", "à"], 0),
-             ("Il part ___ Londres ce soir.", ["a", "à"], 1),
-             ("Le code ___ très difficile.", ["et", "est"], 1),
-             ("Elle prend sa loupe ___ son carnet.", ["et", "est"], 0))),
+       trous(suite(25, 25, 3, 2), suite(1000, -100, 3, 2), suite(2.5, 0.5, 3, 2), cols=1,
+             consigne="Je trouve la règle et je continue la suite.", picto="🔁")),
+    # Nombres : décimaux sur la droite graduée · Nombres : fractions décimales ↔ décimaux
+    # · Calcul : double et moitié d'un décimal
     JD(1, 2, "le décodeur",
        S6.droite(2, 3, 0.1, [2, 2.5, 3], (2.3, "🔑"), (2.8, "💎"),
                  consigne="Le coffre-fort : j'écris le nombre de chaque objet."),
        trous(vers_fraction("0,7", 10), vers_fraction("0,25", 100), vers_decimal("3/10"),
              vers_decimal("45/100"), vers_fraction("1,6", 10), vers_decimal("7/100"),
              consigne="Fractions décimales et nombres à virgule.", picto="🔢"),
-       entoure("J'entoure le verbe conjugué.",
-               ("L'espion ouvre la porte en silence.", ["ouvre"]),
-               ("Nous cherchons un indice dans le parc.", ["cherchons"]),
-               ("Les agents partiront demain matin.", ["partiront"]),
-               ("Tu écris un message codé.", ["écris"]))),
+       trous(double("3,5"), moitie("9"), double("1,25"), moitie("4,6"),
+             consigne="Doubles et moitiés.", picto="✌️")),
+    # Calcul : multiplication et division posées · Calcul : ×, ÷ par 10, 100, 1 000
+    # · Problèmes : la division dans un problème
     JD(1, 3, "le calculateur",
        posees((234, 26), (756, 4)),
-       calc("3,5 × 10", "0,42 × 100", "27 ÷ 10", "6,8 ÷ 100", "1,25 × 1 000", "450 ÷ 100",
+       calc("3,5 × 10", "0,42 × 100", "27 ÷ 10", "6,8 ÷ 100", "1,25 × 1\u00a0000", "450 ÷ 100",
             consigne="× et ÷ par 10, 100, 1 000.", rappel="× 10 : chaque chiffre devient 10 fois plus grand."),
-       phrase("Mila reçoit un message : « Rendez-vous à midi sous le grand chêne ». Elle arrive à midi pile. "
-              "Sous le chêne, une boîte l'attend.",
-              "Où est la boîte ?", "sous le chêne", "dans le parc", "à la gare")),
+       pb("📁", "L'agence range 156 dossiers dans 6 boîtes, autant dans chaque boîte. "
+               "Combien de dossiers par boîte ?", "dossiers", 156 / 6)),
+    # Données : lire un diagramme en bâtons · Fractions : lire une fraction
+    # · Géométrie : reconnaître les quadrilatères
     JD(1, 4, "l'enquêteur",
        diagramme("Messages interceptés : je lis le diagramme.", "messages", 2, BARRES_MSG,
                  ("Mercredi : ☐☐ messages", lambda v: v["mer"]),
@@ -780,112 +925,118 @@ JOURS = [
                  ("Toute la semaine : ☐☐", lambda v: sum(v.values())),
                  ("Mercredi − mardi = ☐☐", lambda v: v["mer"] - v["mar"])),
        S6.lis(("disque", 3, 8), ("batterie", 2, 5), ("disque", 5, 6)),
-       choix("Hier ou demain ? J'entoure le bon verbe.",
-             ("Hier, l'agent ___ une piste.", ["suivait", "suivra"], 0),
-             ("Demain, nous ___ le code.", ["trouvions", "trouverons"], 1),
-             ("L'an dernier, tu ___ à Paris.", ["vivais", "vivras"], 0),
-             ("Bientôt, ils ___ la vérité.", ["savaient", "sauront"], 1))),
+       figure_nom(("carré", ["losange", "carré", "rectangle"]), ("losange", ["losange", "carré", "triangle"]),
+                  ("rectangle", ["carré", "parallélogramme", "rectangle"]),
+                  ("parallélogramme", ["rectangle", "parallélogramme", "losange"]),
+                  consigne="Les figures codées : j'entoure leur nom.")),
+    # Géométrie : symétrie axiale · Problèmes : multiplication d'un décimal
+    # · Fractions : fraction décimale ↔ nombre décimal (1/2 = 0,5)
     JD(1, 5, "l'agent confirmé",
-       symetrie("....bb", "...bbb", "..bboo", "..bbbb", "...bbb", "....bb", "......",
+       symetrie("....bb", "...bbb", "..bboo", "..bbbb", "...bbb", "....bb",
                 consigne="Le badge secret : je le complète par symétrie."),
        pb("🏃", "Pour s'entraîner, un agent fait 3 tours d'un parc. Un tour mesure 1,2 km. "
                "Quelle distance parcourt-il ?", "km", 3 * 1.2),
-       relier("Je relie les mots qui veulent dire la même chose.",
-              ("caché", "secret"), ("commencer", "débuter"), ("content", "joyeux"), ("regarder", "observer"),
-              graine=4)),
-    # ── Mission 2 : le grand tournoi ──
+       relier_egaux("Je relie chaque fraction au nombre à virgule égal.", val_frac,
+                    ("1/2", "0,5"), ("3/4", "0,75"), ("1/4", "0,25"), ("1/10", "0,1"), graine=4)),
+    # ══ Mission 2 : le grand tournoi ══
+    # Proportionnalité : compléter un tableau · Grandeurs : convertir longueurs, masses, contenances
+    # · Grandeurs : calculer une durée (horaire de fin)
     JD(2, 1, "le sélectionné",
        tableau_prop(("Nombre de joueurs", "Eau (en litres)"), 1.5, [1, 2, 4, None], [1.5, None, None, 15],
                     picto="💧"),
-       trous(conv("1,5 km", "m"), conv("350 cm", "m"), conv("2 kg", "g"), conv("1 500 g", "kg"),
+       trous(conv("1,5 km", "m"), conv("350 cm", "m"), conv("2 kg", "g"), conv("1\u00a0500 g", "kg"),
              conv("1 L", "cL"), conv("45 mm", "cm"), consigne="Je convertis.", picto="📏"),
-       phrase("Le match de basket commence à 15 h. L'équipe de Jade perd à la mi-temps, "
-              "mais elle gagne à la fin grâce à un panier de Tom.",
-              "Qui gagne le match ?", "l'équipe de Jade", "l'autre équipe")),
+       pbx("🏀", "Le match de basket commence à 14 h 45. Il dure 1 h 30. À quelle heure finit-il ?",
+           *fin_horaire(14, 45, 1, 30))),
+    # Fractions : supérieures à 1 (entier + fraction, encadrer) · Géométrie : angles aigu, droit, obtus
+    # · Algèbre : trouver un nombre inconnu
     JD(2, 2, "le stratège",
        trous(mixte(7, 4), mixte(11, 5), entier_de(9, 2), encadre(17, 5),
              consigne="Les fractions plus grandes que 1.", picto="🍕",
              rappel="7/4 = 4/4 + 3/4 = 1 + 3/4 (4 quarts font 1)."),
        angles(50, 90, 140, 25),
-       entoure("J'entoure le sujet du verbe.",
-               ("Le gardien plonge vers le ballon.", ["Le gardien"]),
-               ("Mes amis jouent au tennis.", ["Mes amis"]),
-               ("Chaque matin, Lou court au stade.", ["Lou"]),
-               ("Nous gagnons la finale !", ["Nous"]))),
+       trous(manque("☐☐ + 2,5 = 10"), manque("4 × ☐☐ = 36"), manque("☐☐ − 15 = 30"), manque("☐☐ ÷ 5 = 8"),
+             consigne="Le nombre caché : je le trouve.", picto="❓")),
+    # Calcul : calcul décimal (code) · Proportionnalité : pourcentages simples
+    # · Nombres : multiples d'un nombre
     JD(2, 3, "le gamer",
        code("BONUS", {"4": "B", "9,5": "O", "0,8": "N", "12": "U", "3": "S", "6": "A", "1,5": "E", "20": "X"},
             "2,5 + 1,5", "10 − 0,5", "0,4 × 2", "1,2 × 10", "6 ÷ 2"),
        calc("50 % de 40", "10 % de 300", "25 % de 60", "75 % de 200",
             consigne="Les pourcentages du jeu.", rappel="50 % = la moitié ; 25 % = le quart ; 10 % = le dixième."),
-       choix("Je choisis le bon mot.",
-             ("___ est le ballon ?", ["Ou", "Où"], 1),
-             ("Tu préfères le foot ___ le basket ?", ["ou", "où"], 0),
-             ("Le joueur range ___ maillot.", ["son", "sont"], 0),
-             ("Les arbitres ___ en retard.", ["son", "sont"], 1))),
+       entoure_nb("J'entoure les multiples de 4.", lambda v: v % 4 == 0,
+                  ("12", "18", "24", "30", "36", "42"), ("44", "50", "56", "62", "72", "100"))),
+    # Grandeurs : périmètre et aire · Nombres : comparer des décimaux
+    # · Grandeurs : mesures égales (conversions)
     JD(2, 4, "le buteur",
        figures(("grille", [(0, 0), (1, 0), (0, 1), (1, 1), (0, 2), (1, 2), (2, 2), (3, 2)]),
                ("cotes", 8, 5, "⚽")),
        trous(compare("2,5", "2,45"), compare("0,8", "0,80"), compare("3,09", "3,1"), compare("12,7", "12,07"),
              consigne="J'écris <, > ou =.", picto="🐊"),
-       relier("Je relie chaque mot à son contraire.",
-              ("gagner", "perdre"), ("rapide", "lent"), ("allumer", "éteindre"), ("monter", "descendre"),
-              graine=11)),
+       relier_egaux("Je relie les mesures égales.", val_mesure,
+                    ("1,5 kg", "1\u00a0500 g"), ("2,5 L", "250 cL"), ("3 dm", "30 cm"), ("0,5 km", "500 m"),
+                    graine=11, picto="⚖️")),
+    # Grandeurs : convertir des durées · Problèmes : plusieurs étapes (monnaie)
+    # · Nombres : diviseurs d'un nombre
     JD(2, 5, "le champion du tournoi",
        trous(duree_en_min(1, 30), duree_en_min(3, 15), min_en_h(200), min_en_h(90),
              consigne="Les durées du tournoi.", picto="⏱️", rappel="1 h = 60 min."),
        pb("🎟️", "Un ticket coûte 4,50 €. Léo en achète 3 et paie avec un billet de 20 €. "
                 "Combien lui rend-on ?", "€", 20 - 3 * 4.5),
-       phrase("Après la finale, les deux équipes se serrent la main. Le capitaine reçoit la coupe "
-              "et la montre au public.",
-              "Que fait le capitaine ?", "il montre la coupe", "il pleure")),
-    # ── Mission 3 : expédition 6e ──
+       entoure_nb("J'entoure les diviseurs de 24.", lambda v: 24 % v == 0,
+                  ("2", "5", "6", "7", "8", "9"), ("10", "12", "16", "18", "24", "48"), picto="🧩")),
+    # ══ Mission 3 : expédition 6e ══
+    # Proportionnalité : échelle simple · Fractions : fraction d'une quantité
+    # · Géométrie : reconnaître les triangles
     JD(3, 1, "l'explorateur",
        pb("🗺️", "Sur la carte, 1 cm représente 5 km. Le camp est à 7 cm du lac sur la carte. "
                 "Quelle est la vraie distance ?", "km", 7 * 5),
        calc("3/4 de 20", "2/5 de 30", "1/3 de 60", "7/10 de 50",
             consigne="La fraction d'une quantité.", picto="🎒",
             rappel="2/5 de 30 : je partage 30 en 5 (ça fait 6), je prends 2 parts : 12."),
-       choix("J'accorde : j'entoure le bon mot.",
-             ("Des montagnes ___ nous attendent.", ["enneigé", "enneigées"], 1),
-             ("Après la marche, Zoé est ___.", ["fatiguée", "fatigué"], 0),
-             ("Les explorateurs ___ le camp.", ["quitte", "quittent"], 1),
-             ("Nous ___ le sommet au loin.", ["voyons", "voient"], 0))),
+       figure_nom(("triangle rectangle", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
+                  ("triangle équilatéral", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
+                  ("triangle isocèle", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
+                  consigne="Les tentes : j'entoure le nom du triangle.")),
+    # Algorithmique : lire un programme, coder un déplacement · Nombres : arrondir un décimal
+    # · Nombres : comparer des décimaux (plus grand que)
     JD(3, 2, "le cartographe",
        S6.scratch("Le drone : je trace le chemin du programme.", (1, 1), S6.DRAPEAU,
                   ("repeter", 2, [S6.AV(4), S6.TD, S6.AV(2), S6.TD])),
        trous(arrondi("7,6"), arrondi("12,3"), arrondi("4,49"), arrondi("19,82"),
              consigne="J'arrondis à l'unité.", picto="🎯", rappel="7,6 est plus près de 8 que de 7."),
-       choix("Passé ou futur ? J'entoure le bon verbe.",
-             ("Hier, Léo ___ la carte.", ["a dessiné", "dessinera"], 0),
-             ("Demain, tu ___ ta boussole.", ["as pris", "prendras"], 1),
-             ("Hier soir, nous ___ au camp.", ["sommes arrivés", "arrivons"], 0))),
+       entoure_nb("Altitude : j'entoure les nombres plus grands que 2,5.", lambda v: v > 2.5,
+                  ("2,05", "2,6", "2,49", "3", "2,51", "0,9"), picto="⛰️")),
+    # Proportionnalité : tableau (recette) · Probabilités : impossible, possible, certain ; chances
+    # · Calcul : multiplier par 5, 25, 50 (calcul rapide)
     JD(3, 3, "le chef d'expédition",
        tableau_prop(("Nombre de personnes", "Farine (en g)"), 62.5, [4, 8, 2, 6], [250, None, None, None],
                     consigne="La pâte à crêpes : je complète le tableau.", picto="🥞",
                     rappel="Astuce : pour 2 personnes, c'est la moitié de pour 4."),
        S6.proba("sac", S6.SAC, ("choix", "Elle est rouge :", "possible"), ("choix", "Elle est verte :", "impossible"),
                 chance(SAC_EXPE, "bleue"), billes=SAC_EXPE),
-       entoure("J'entoure les noms communs.",
-               ("Le guide prépare la tente.", ["guide", "tente"]),
-               ("Un aigle survole la vallée.", ["aigle", "vallée"]),
-               ("Ma sœur range sa lampe.", ["sœur", "lampe"]))),
+       calc("16 × 5", "12 × 25", "8 × 50", "24 × 5", consigne="Calcul rapide : × 5, × 25, × 50.", picto="⚡",
+            rappel="× 5 = × 10, puis la moitié ; × 25 = × 100, puis le quart.")),
+    # Géométrie : solides usuels · Fractions : additionner, soustraire, × entier
+    # · Grandeurs : contenances (problème)
     JD(3, 4, "le savant",
        S6.solides(["cube", "pavé", "cylindre", "pyramide", "boule"], ["pyramide", "boule", "cube", "cylindre", "pave"]),
        trous(op_frac("3/8", "+", "2/8"), op_frac("7/10", "−", "4/10"), op_frac("1/2", "+", "3/4"),
              op_frac("3", "×", "2/5"), consigne="Je calcule avec les fractions.", picto="🧪"),
-       phrase("Au collège, Adam découvre son emploi du temps. Le lundi, il a maths à 8 h, puis "
-              "sciences. Il a hâte de faire des expériences.",
-              "Quelle matière a-t-il à 8 h ?", "les maths", "les sciences")),
+       pb("🧪", "Au labo, une bouteille contient 1,5 L. On remplit des verres de 25 cL. "
+                "Combien de verres peut-on remplir ?", "verres", 150 / 25)),
+    # Calcul : tout revoir (code) · Problèmes : plusieurs étapes (prix)
+    # · Grandeurs : périmètre et aire (carré, rectangle)
     JD(3, 5, "prêt pour la 6e",
        code("COLLEGE", {"6": "C", "1": "O", "12": "L", "2,5": "E", "30": "G", "8": "A", "100": "S", "0,5": "U"},
             "3/4 de 8", "0,25 × 4", "4 × 3", "48 ÷ 4", "1,5 + 1", "60 ÷ 2", "5 ÷ 2"),
        pb("🎒", "Pour la rentrée, Sami achète 4 cahiers à 1,25 € et une trousse à 6 €. "
                 "Combien paie-t-il en tout ?", "€", 4 * 1.25 + 6),
-       choix("Dernier défi : j'entoure le bon mot.",
-             ("Les élèves ___ leur cartable.", ["on", "ont"], 1),
-             ("En 6e, ___ change de salle.", ["on", "ont"], 0),
-             ("L'an prochain, je ___ au collège.", ["serai", "serais"], 0),
-             ("Mon frère ___ déjà en 5e.", ["et", "est"], 1))),
+       trous(("Carré de 6 cm de côté : périmètre = ☐☐ cm", [fmt(4 * 6)]),
+             ("Rectangle de 7 cm sur 4 cm : périmètre = ☐☐ cm", [fmt(2 * (7 + 4))]),
+             ("Rectangle de 7 cm sur 4 cm : aire = ☐☐ cm²", [fmt(7 * 4)]),
+             cols=1, consigne="Périmètre et aire, sans dessin.", picto="📐",
+             rappel="Périmètre = le tour ; aire du rectangle = longueur × largeur.")),
 ]
 
 
