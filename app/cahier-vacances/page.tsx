@@ -6,7 +6,7 @@ import LienPrefetchSurvol from "@/components/LienPrefetchSurvol";
 export const metadata: Metadata = {
   title: "Cahiers de vacances à imprimer (PDF gratuit) — du CP au Bac",
   description:
-    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer (Noël, CP, 6e).",
+    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer, 100 % maths, du CP à la 3e et pour Noël.",
   keywords: [
     "cahier de vacances à imprimer",
     "cahier de vacances PDF gratuit",
@@ -97,7 +97,13 @@ const PDFS = [
   {
     id: "5e-pdf", img: "/cahier-vacances/5e/apercu.webp", href: "/cahier-vacances/5e/mon-cahier-de-vacances-5e.pdf", emoji: "🧱",
     grad: "from-amber-500 to-orange-700", niveau: "Élèves de 5e · vers la 4e", titre: "Mon cahier de 5e",
-    texte: "3 mondes, 3 boss : relatifs, fractions, pourcentages, calcul littéral, angles, symétrie centrale, volumes et Scratch.",
+    texte: "Jeu vidéo, surf à La Réunion, basket, musique : relatifs, fractions, pourcentages, calcul littéral, angles, volumes, Scratch.",
+    duree: "16 niveaux · corrigé en ligne · 24 pages",
+  },
+  {
+    id: "4e-pdf", img: "/cahier-vacances/4e/apercu.webp", href: "/cahier-vacances/4e/mon-cahier-de-vacances-4e.pdf", emoji: "📱",
+    grad: "from-pink-500 to-rose-700", niveau: "Élèves de 4e · vers la 3e", titre: "Mon cahier de 4e",
+    texte: "Téléphone, e-sport, escape game : puissances, équations, Pythagore, Thalès, cosinus, pourcentages, stats et probas.",
     duree: "15 niveaux · corrigé en ligne · 22 pages",
   },
   {
@@ -219,6 +225,10 @@ export default function CahiersVacancesIndexPage() {
             <a href="/cahier-vacances/5e/corrige-5e.pdf" target="_blank" rel="noopener"
               className="underline decoration-orange-400 underline-offset-4 hover:text-orange-700">
               5e
+            </a>
+            <a href="/cahier-vacances/4e/corrige-4e.pdf" target="_blank" rel="noopener"
+              className="underline decoration-pink-400 underline-offset-4 hover:text-pink-700">
+              4e
             </a>
             <a href="/cahier-vacances/3e/corrige-3e.pdf" target="_blank" rel="noopener"
               className="underline decoration-sky-500 underline-offset-4 hover:text-sky-800">
