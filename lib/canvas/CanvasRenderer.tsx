@@ -54,8 +54,11 @@ import PersonnageCanvas from "./PersonnageCanvas";
 import ObjetsCanvas from "./ObjetsCanvas";
 import MonnaieCanvas from "./MonnaieCanvas";
 import AnimauxCanvas from "./AnimauxCanvas";
+import GsSceneCanvas from "./GsSceneCanvas";
+import GsGrandeursCanvas from "./GsGrandeursCanvas";
 import BaseDixCanvas from "./BaseDixCanvas";
 import ConstellationCanvas from "./ConstellationCanvas";
+import GsFormesCanvas from "./GsFormesCanvas";
 import GsFileCanvas from "./GsFileCanvas";
 import ReglureCanvas from "./ReglureCanvas";
 
@@ -230,6 +233,14 @@ export default function CanvasRenderer({ figure }: Props) {
     case "animaux":
       return <AnimauxCanvas figure={figure} />;
 
+    // Les problèmes de grande section : boîtes, assiettes, flèches, bande numérique.
+    case "gs_scene":
+      return <GsSceneCanvas figure={figure} />;
+
+    // Longueurs et masses de grande section : bandes, bande témoin, balance de Roberval.
+    case "gs_grandeurs":
+      return <GsGrandeursCanvas figure={figure} />;
+
     // Plaques, barres, cubes, cadres de dix (cycle 2) : la numération.
     case "base_dix":
       return <BaseDixCanvas figure={figure} />;
@@ -237,6 +248,10 @@ export default function CanvasRenderer({ figure }: Props) {
     // Les doigts et le dé (grande section) : voir sans compter un par un.
     case "constellation":
       return <ConstellationCanvas figure={figure} />;
+
+    // Formes planes, colliers, sons (grande section, les formes et les motifs).
+    case "gs_formes":
+      return <GsFormesCanvas figure={figure} />;
 
     // La file, la bande numérique, la piste (grande section, le rang).
     case "gs_file":

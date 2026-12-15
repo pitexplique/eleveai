@@ -2424,6 +2424,9 @@ export type CanvasFigure =
   | MonnaieCanvasData
   | AnimauxCanvasData
   | ConstellationCanvasData
+  // 15/12/2026, grande section : scènes de problèmes, longueurs et masses (lib/canvas/gs-problemes-types.ts).
+  | import("@/lib/canvas/gs-problemes-types").GsSceneCanvasData
+  | import("@/lib/canvas/gs-problemes-types").GsGrandeursCanvasData
   | BaseDixCanvasData
   | PersonnageCanvasData
   | ConjugaisonCanvasData
@@ -2463,6 +2466,8 @@ export type CanvasFigure =
   | DroiteGradueeCanvasData
   | TableauSignesCanvasData
   | TableauVariationsCanvasData
+  // 15/12/2026, grande section : formes planes, colliers, sons (lib/canvas/gs-formes.ts).
+  | import("@/lib/canvas/gs-formes").GsFormesCanvasData
   | EchelleCanvasData
   // 15/12/2026, grande section : la file, la bande numérique, la piste (lib/canvas/gs-file.ts).
   | import("@/lib/canvas/gs-file").GsFileCanvasData;
