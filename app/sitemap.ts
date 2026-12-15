@@ -44,6 +44,8 @@ const LASTMOD_MACHINES = new Date("2026-07-18");
 const LASTMOD_EXPLORER = new Date("2026-07-02");
 const LASTMOD_CORE    = new Date("2026-06-25");
 const LASTMOD_CAHIERS = new Date("2026-06-29");
+// 15/12 : le hub /cahier-vacances présente les cahiers PDF (Noël, CP → 3e) en cartes illustrées.
+const LASTMOD_CAHIERS_PDF = new Date("2026-12-15");
 const LASTMOD_974     = new Date("2026-07-02");
 const LASTMOD_JEUX    = new Date("2026-07-05");
 const LASTMOD_FICHES  = new Date("2026-07-11");
@@ -258,7 +260,7 @@ const ROUTES: RouteConfig[] = [
   { path: "/dico/francais/6e",priority: 0.8,  changeFrequency: "weekly", lastMod: LASTMOD_CORE },
 
   // ── CAHIERS DE VACANCES (PDF imprimables) ──────────────────────────────────
-  { path: "/cahier-vacances",             priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CAHIERS },
+  { path: "/cahier-vacances",             priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CAHIERS_PDF },
   { path: "/cahier-vacances/vers-le-cp",  priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CAHIERS },
   { path: "/cahier-vacances/vers-le-ce1", priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CAHIERS },
   { path: "/cahier-vacances/vers-le-ce2", priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CAHIERS },
@@ -1525,5 +1527,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes, ...pdfRoutes];
+  // ⭐ LES CAHIERS DE VACANCES PDF (15/12/2026) : on tape « cahier de vacances 5e PDF »,
+  // et le nom du fichier est indexé. Mêmes fichiers que `PDFS` de app/cahier-vacances/page.tsx
+  // (à tenir ensemble) ; corrigés plus bas : c'est le cahier qu'on veut voir sortir.
+  const CAHIERS_PDF: [string, string | null][] = [
+    ["noel-ulis/mon-cahier-de-noel.pdf", null],
+    ["cp/mon-cahier-de-vacances-cp.pdf", "cp/corrige-cp.pdf"],
+    ["ce1/mon-cahier-de-vacances-ce1.pdf", "ce1/corrige-ce1.pdf"],
+    ["ce2/mon-cahier-de-vacances-ce2.pdf", "ce2/corrige-ce2.pdf"],
+    ["cm1/mon-cahier-de-vacances-cm1.pdf", "cm1/corrige-cm1.pdf"],
+    ["cm2/mon-cahier-de-vacances-cm2.pdf", "cm2/corrige-cm2.pdf"],
+    ["6e-maths/mon-cahier-de-vacances-6e.pdf", "6e-maths/corrige-6e.pdf"],
+    ["5e/mon-cahier-de-vacances-5e.pdf", "5e/corrige-5e.pdf"],
+    ["4e/mon-cahier-de-vacances-4e.pdf", "4e/corrige-4e.pdf"],
+    ["3e/mon-cahier-de-vacances-3e.pdf", "3e/corrige-3e.pdf"],
+  ];
+  const cahierPdfRoutes = CAHIERS_PDF.flatMap(([cahier, corrige]) => [
+    { url: u(`/cahier-vacances/${cahier}`), lastModified: LASTMOD_CAHIERS_PDF, changeFrequency: "monthly" as const, priority: 0.7 },
+    ...(corrige
+      ? [{ url: u(`/cahier-vacances/${corrige}`), lastModified: LASTMOD_CAHIERS_PDF, changeFrequency: "monthly" as const, priority: 0.4 }]
+      : []),
+  ]);
+
+  return [...staticRoutes, ...blogRoutes, ...pdfRoutes, ...cahierPdfRoutes];
 }
