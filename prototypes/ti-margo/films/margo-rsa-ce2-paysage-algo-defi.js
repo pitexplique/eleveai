@@ -119,29 +119,29 @@ FILMS['algo-defi']=function(outils){
     tab.maj();
   }
   /* Q1 (x < 512) : le petit bassin, côté 3 ; en réponse le robot trace 3, 6, 9, 12 */
-  function question1(c,T){ const enR=T>=r1, G={x:40,y:220,s:60,cols:5,rows:5};
-    jardinPi86PE(c); herbePi86P(c,G); leoniePi86P(c,430,520,.95);
+  function question1(c,T){ const enR=T>=r1, G={x:40,y:238,s:60,cols:5,rows:5};
+    jardinPi86PE(c); herbePi86P(c,G); leoniePi86P(c,430,538,.95);
     blocRepeterRSA(c,16,14,480,4,[{txt:'avancer de 3 cases',dir:'h',taille:26},{txt:'tourner à droite',taille:26}],{hTete:46,hb:40,taille:28,z:T>=tRepQ1||enR?1:0});
     const d=enR?12*entreE(T,tCotes1,tCotes1+2.2):0, P=tracer(c,G,1,1,3,d); robotSur(c,G,P,1);
     if(enR){ [3,6,9,12].forEach((n,k)=>{ if(d<n-.01) return; const [x,y]=ptG(G,...P.C[k+1]), dx=[-38,0,38,82][k], dy=[0,-34,0,-46][k]; const ox=k===0?-8:(k===2?8:0);
         ecrire(c,String(n),x+dx+ox+(k===1?-26:0)+(k===3?-26:0),y+dy,38,'#fff'); }); }
     if(!enR){ if(T>=tCombienQ1) etiquetteME(c,`combien de cases${NBSP}?`,256,640,44,{z:zoom(T,tCombienQ1,.45),coul:ROSE,lueur:1}); return; }
     if(T<tSept1){ if(T>=tQuatre1){ const s=T>=tDouze1?'4 × 3 = 12':(T>=tTrois1?'4 × 3':(T>=tFois1?'4 ×':'4')); etiquetteME(c,s,256,645,56,{fond:'#fff',coul:VERT,lueur:T>=tDouze1?1:0}); } }
-    else { const s=T>=tTrois1b?'✗ 7 = 4 + 3':(T>=tPlus1?'✗ 7 = 4 +':(T>=tQuatre1b?'✗ 7 = 4':'✗ 7')); etiquetteME(c,s,256,578,42,{z:zoom(T,tSept1,.45),coul:ROUGE});
-      if(T>=tSeul1) etiquetteME(c,`✗ 3${NBSP}: un seul côté`,256,648,36,{z:zoom(T,tSeul1,.45),coul:ROUGE}); }
+    else { const s=T>=tTrois1b?'✗ 7 = 4 + 3':(T>=tPlus1?'✗ 7 = 4 +':(T>=tQuatre1b?'✗ 7 = 4':'✗ 7')); etiquetteME(c,s,256,588,42,{z:zoom(T,tSept1,.45),coul:ROUGE});
+      if(T>=tSeul1) etiquetteME(c,`✗ 3${NBSP}: un seul côté`,256,662,36,{z:zoom(T,tSeul1,.45),coul:ROUGE}); }
   }
   /* Q2 (x < 512) : les 3 lignes écrites ; 8 gestes ; 4 tours */
   function question2(c,T){ const enR=T>=r2;
-    jardinPi86PE(c); c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(20,170,480,330,16); c.fill(); c.stroke();
-    leoniePi86P(c,455,150,.65);
+    jardinPi86PE(c); c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(20,200,480,262,16); c.fill(); c.stroke();
+    leoniePi86P(c,458,185,.85);
     const l1=enR&&T>=tRep2?1:0, l2=enR&&T>=tAv2?1:0, l3=enR&&T>=tTour2?1:0, cmp=enR&&T<tHuit2;
-    blocRepeterRSA(c,90,190,390,4,[{txt:'avancer de 5 cases',dir:'h',taille:26,enCours:cmp&&l2&&!l3?1:0},{txt:'tourner à droite',taille:26,enCours:cmp&&l3?1:0}],{hTete:56,hb:52,taille:28,enCours:cmp&&l1&&!l2?1:0});
-    [[l1,218],[l2,298],[l3,362]].forEach(([l,y],k)=>{ if(!l) return; c.fillStyle=VERT; c.beginPath(); c.arc(52,y,26,0,7); c.fill(); texteRSA(c,String(k+1),52,y+2,34,'#fff'); });
+    blocRepeterRSA(c,90,212,390,4,[{txt:'avancer de 5 cases',dir:'h',taille:26,enCours:cmp&&l2&&!l3?1:0},{txt:'tourner à droite',taille:26,enCours:cmp&&l3?1:0}],{hTete:56,hb:52,taille:28,enCours:cmp&&l1&&!l2?1:0});
+    [[l1,240],[l2,320],[l3,384]].forEach(([l,y],k)=>{ if(!l) return; c.fillStyle=VERT; c.beginPath(); c.arc(52,y,26,0,7); c.fill(); texteRSA(c,String(k+1),52,y+2,34,'#fff'); });
     if(!enR){ if(T>=tLignesQ2) etiquetteME(c,`combien de lignes${NBSP}?`,256,600,44,{z:zoom(T,tLignesQ2,.45),coul:ROSE,lueur:1}); return; }
-    if(T<tHuit2){ if(T>=tA2+.6) etiquetteME(c,'3 lignes',256,90,54,{fond:'#fff',coul:VERT,lueur:1}); }
+    if(T<tHuit2){ if(T>=tA2+.6) etiquetteME(c,'3 lignes',220,90,54,{fond:'#fff',coul:VERT,lueur:1}); }
     if(T>=tHuit2&&T<tCompte2){
       etiquetteLignesPi86P(c,[`✗ 8${NBSP}: les gestes du robot`,(T>=tQ2a?'4 × avancer':'')+(T>=tQ2b?', 4 × tourner':'')].filter(Boolean),256,580,32,{z:zoom(T,tHuit2,.45),coul:ROUGE});
-      if(T>=tQ2c) etiquetteME(c,`✗ 4${NBSP}: le nombre de tours`,225,90,32,{z:zoom(T,tQ2c,.45),coul:ROUGE}); }
+      if(T>=tQ2c) etiquetteLignesPi86P(c,[`✗ 4${NBSP}: le nombre`,'de tours'],200,92,32,{z:zoom(T,tQ2c,.45),coul:ROUGE}); }
     if(T>=tCompte2) etiquetteLignesPi86P(c,['je compte les lignes écrites,','pas les gestes'],256,590,32,{z:zoom(T,tCompte2,.45),coul:VERT,lueur:1});
   }
 
