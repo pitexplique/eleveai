@@ -1,8 +1,7 @@
 import { buildKnowledge } from "@/lib/tutor-v4/knowledge/buildKnowledge";
 
 import { bo } from "./bo";
-import { notions } from "./notions";
-import { microSkills } from "./microSkills";
+import { microSkillsActives, notionsActives } from "./actives";
 
 export function buildKnowledgeGsMaths() {
   return buildKnowledge({
@@ -10,7 +9,7 @@ export function buildKnowledgeGsMaths() {
     classe: "gs",
     matiere: "maths",
     bo,
-    notions,
-    microSkills,
+    notions: notionsActives,
+    microSkills: microSkillsActives,
   });
 }

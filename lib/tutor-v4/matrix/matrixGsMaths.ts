@@ -1,5 +1,5 @@
 import type { SkillMatrix } from "@/lib/tutor-v4/types";
-import { microSkills } from "@/lib/tutor-v4/knowledge/maths/gs/microSkills";
+import { microSkillsActives as microSkills } from "@/lib/tutor-v4/knowledge/maths/gs/actives";
 import { buildMatrixFromMicroSkills } from "./buildMatrixFromMicroSkills";
 
 export const microSkillIndexGsMaths = microSkills.map((micro) => micro.id);

@@ -34,6 +34,7 @@ import type {
   TutorGeneratedQuestionV4,
 } from "@/lib/tutor-v4/types";
 import { FICHES } from "@/lib/canvas/animaux/dessins";
+import { microSkills } from "@/lib/tutor-v4/knowledge/maths/gs/microSkills";
 import { animauxCanvas, de, entre, unParmi } from "@/lib/tutor-v4/questionBank/cycle2/maths/animaux";
 import { melangeEnPlace } from "@/lib/tutor-v4/questionBank/melange";
 
@@ -479,18 +480,22 @@ function ranger(niv: Niveau): Q {
 
 // ─── Les gabarits ─────────────────────────────────────────────────────────────
 
+const NOTION_DE: Record<string, string> = Object.fromEntries(microSkills.map((m) => [m.id, m.notionId]));
+
 function gab(microId: string, difficulty: Niveau, hint: string, famille: (niv: Niveau) => Q): TutorBankItemV4 {
   return {
     kind: "template",
     id: `${microId}_${difficulty}`,
     niveau: "gs",
     matiere: "maths",
-    notionId: "quantite",
+    // 15/12 : la notion pilote est coupée en deux (« quantite », « comparer ») :
+    // la notion vient de la micro, pas d'ici.
+    notionId: NOTION_DE[microId] ?? "quantite",
     microId,
     difficulty,
     theme: "neutral",
     hint,
-    tags: ["gs", "quantite", "canvas", "template"],
+    tags: ["gs", NOTION_DE[microId] ?? "quantite", "canvas", "template"],
     generate: () => famille(difficulty),
   };
 }
