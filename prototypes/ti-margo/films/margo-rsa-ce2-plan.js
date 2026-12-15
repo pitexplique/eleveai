@@ -15,7 +15,8 @@ function etiquetteLignesPl76(c,lignes,x,y,taille,{fond='#fff9db',coul='#212529',
 /* Le parc : pelouse, allées claires, arbres ronds */
 function parcPl76E(c){ c.fillStyle='#c0eb75'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#f4e3c1';
   c.beginPath(); c.roundRect(560,-50,90,900,40); c.fill(); c.beginPath(); c.roundRect(-50,640,1200,70,30); c.fill();
-  for(const [x,y] of [[700,120],[960,200],[880,560],[1010,640]]){ c.fillStyle='#2f9e44'; c.beginPath(); c.arc(x,y,40,0,7); c.fill(); c.fillStyle='#2b8a3e'; c.beginPath(); c.arc(x-10,y-8,18,0,7); c.fill(); } }
+  /* arbres hors de la colonne des étiquettes (relecture HD) : au-dessus du plan et dans le coin bas-gauche */
+  for(const [x,y] of [[210,50],[450,50],[58,586]]){ c.fillStyle='#2f9e44'; c.beginPath(); c.arc(x,y,34,0,7); c.fill(); c.fillStyle='#2b8a3e'; c.beginPath(); c.arc(x-9,y-7,15,0,7); c.fill(); } }
 /* Les animaux, en vignette ronde, centrés sur (x, y), rayon r */
 function lionPl76(c,x,y,r){ c.fillStyle='#d9480f'; c.beginPath(); for(let k=0;k<16;k++){ const a=k/16*Math.PI*2, R=r*(k%2?.86:1); c.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R); } c.closePath(); c.fill();
   c.fillStyle='#ffc078'; c.beginPath(); c.arc(x,y+r*.05,r*.6,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(x-r*.22,y-r*.08,r*.08,0,7); c.arc(x+r*.22,y-r*.08,r*.08,0,7); c.fill();
