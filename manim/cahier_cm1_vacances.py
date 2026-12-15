@@ -13,38 +13,35 @@
 # ⛔ La Réunion ≈ 4 % : aucun contexte réunionnais ici (les autres cahiers en ont).
 # ⛔ Division : « ÷ » ; les nombres à virgule au centième ; entiers < 100 000.
 #
-# ── LES NOTIONS DU CM1 (lib/tutor-v4/knowledge/maths/cm1, BO 2025) ─────────────
-# Nombres et calcul
-#   ✅ entiers jusqu'à 99 999 : valeur des chiffres (S1J1), comparer (S1J3),
-#      droite graduée (S1J5)
-#   ✅ calcul mental : + 9, + 99, × 5, ÷ (S1J1) ; × et ÷ par 10, 100 (S3J1)
-#   ✅ tables (combo × 7, S1J2) ; multiplication et division posées (S1J3)
-#   ✅ division et reste dans un problème : sacs pleins (S1J5)
-#   ✅ fractions : colorier (S1J4), comparer, > 1, équivalentes 1/2 = 2/4 (S1J4)
-#   ✅ fractions décimales → nombre à virgule (S2J4)
-#   ✅ décimaux au centième : droite graduée, ranger (S2J1), + et − (S2J2)
-#   ✅ algèbre : égalités à trous, le nombre caché (S2J3)
-#   ✅ problèmes à une et deux étapes (S1J5, S2J5, S3J5)
-#   ✅ proportionnalité : tableau d'une recette (S3J1)
-# Grandeurs et mesures
-#   ✅ longueurs (S2J2), masses, contenances, durées : conversions (S3J3)
-#   ✅ durées : heure de fin, durée (S2J3)
-#   ✅ périmètre et aire sur quadrillage (S3J2)
-# Espace et géométrie
-#   ✅ repérage sur quadrillage : la carte au trésor (S1J2)
-#   ✅ angles aigu, droit, obtus (S3J2) ; parallèles, perpendiculaires (S3J4)
-#   ✅ symétrie axiale : compléter une figure (S3J3) ; solides (S3J4)
-#   ✅ algorithmique : programme de déplacement (S3J5)
-# Données
-#   ✅ diagramme en barres (S2J4) ; probabilités : roue, chances (S2J5)
-# Laissées de côté (et pourquoi) : nuage de points et courbes (trop longs à lire
-#   sur papier pour un élève fragile), arbres de tri et ensembles (peu travaillés
-#   en classe), patrons de solides et prismes (le dessin seul ne suffit pas),
-#   multiplication posée d'un décimal (début d'apprentissage au CM1, revue au CM2),
-#   arrondis et encadrements (gardés pour le cahier du CM2).
-# Français (1 activité par jour) : lire et comprendre (4), le verbe et le sujet (4),
-#   a/à, et/est, son/sont (3), conjuguer au présent, à l'imparfait, au futur,
-#   être et avoir (4) — les formes conjuguées sont CALCULÉES (verbes réguliers).
+# ── 15/12, Frédéric : « ça doit coller au programme de maths de leur classe » ──
+# Cahier 100 % MATHS (le français est en pause sur le site) : chaque activité =
+# une notion de lib/tutor-v4/knowledge/maths/cm1/notions.ts ; la ou les notions
+# de chaque jour sont écrites en commentaire au-dessus du jour (JOURS, plus bas).
+# Couverture (notion → jours) :
+#   Nombres et calcul
+#     nombre_entier ........ S1J1, S1J2, S1J3, S1J5, S3J5
+#     suite ................ S1J1
+#     tables_multiplication  S1J2 (× 7), S2J2 (× 8)
+#     multiplication ....... S1J3 (posée, problème)
+#     division ............. S1J3 (posée), S1J5 (reste), S2J5
+#     fraction ............. S1J4 (colorier, lire, comparer), S1J5 (+ et −)
+#     nombre_decimal ....... S2J1, S2J2, S2J4, S3J1 (× ÷ 10, 100)
+#     calcul ............... S1J1 (mental), S3J3 (priorités)
+#     probleme ............. S1J3, S1J5, S2J5, S3J2, S3J4, S3J5
+#     algebre .............. S2J3 (le nombre caché)
+#     proportionnalite ..... S3J1 (deux tableaux)
+#   Grandeurs et mesures
+#     longueur S2J2 · masse S3J3, S3J4 · contenance S3J3 · duree S2J3, S3J3
+#     perimetre S3J2 · aire S3J2
+#   Espace et géométrie
+#     reperage S1J2 · angle S3J2 · droite S3J4 · symetrie S3J3
+#     figure_plane S2J3 · solide S3J4 · algorithmique S3J5
+#   Données
+#     tableau S2J4 · graphique S2J4 · probabilite S2J5
+# Laissées de côté : trier_classer (arbres de tri, ensembles : peu travaillés en
+#   classe) ; nuages de points et courbes, patrons de solides, multiplication
+#   posée d'un décimal, arrondis et encadrements (trop longs sur papier, ou
+#   gardés pour le cahier du CM2).
 #
 # ── USAGE ─────────────────────────────────────────────────────────────────────
 #   python manim/cahier_cm1_vacances.py            → le cahier + le corrigé
@@ -137,7 +134,12 @@ def reponse(q, en_fraction=False):
             f = lambda x: ev(g.replace("☐", f"({x})")) - ev(dr.replace("☐", f"({x})"))  # noqa: E731
             f0, f1 = f(0), f(1)
             v = -f0 / (f1 - f0)
-    if en_fraction and v.denominator != 1:
+    if en_fraction:
+        # Au CM1 on garde le dénominateur commun : 7/10 − 2/10 = 5/10 (pas 1/2).
+        dens = {int(m) for m in re.findall(r"/(\d+)", q)}
+        if len(dens) == 1 and (v * dens.pop()).denominator == 1:
+            dn = int(re.findall(r"/(\d+)", q)[0])
+            return f"{v * dn}/{dn}"
         return f"{v.numerator}/{v.denominator}"
     return nb(v)
 
@@ -148,31 +150,6 @@ RANGS = {"unités": 0, "dizaines": 1, "centaines": 2, "milliers": 3, "dizaines d
 
 def chiffre_de(n, rang):
     return int(abs(ev(n)) / F(10) ** RANGS[rang]) % 10
-
-
-# Conjugaison des verbes réguliers (1er et 2e groupe), d'être et d'avoir.
-PERS = {"je": 0, "tu": 1, "il": 2, "elle": 2, "on": 2, "nous": 3, "vous": 4, "ils": 5, "elles": 5}
-IRR = {
-    ("être", "présent"): "suis es est sommes êtes sont", ("avoir", "présent"): "ai as a avons avez ont",
-    ("être", "imparfait"): "étais étais était étions étiez étaient",
-    ("avoir", "imparfait"): "avais avais avait avions aviez avaient",
-    ("être", "futur"): "serai seras sera serons serez seront", ("avoir", "futur"): "aurai auras aura aurons aurez auront",
-}
-FINS = {
-    ("er", "présent"): "e es e ons ez ent", ("ir", "présent"): "is is it issons issez issent",
-    ("er", "imparfait"): "ais ais ait ions iez aient", ("ir", "imparfait"): "issais issais issait issions issiez issaient",
-    ("futur",): "ai as a ons ez ont",
-}
-
-
-def conjugue(verbe, pron, temps):
-    p = PERS[pron]
-    if (verbe, temps) in IRR:
-        return IRR[(verbe, temps)].split()[p]
-    assert verbe[-2:] in ("er", "ir") and not re.search(r"(ger|cer|yer|eler|eter|ener|emer|ever)$", verbe), verbe
-    if temps == "futur":
-        return verbe + FINS[("futur",)].split()[p]
-    return verbe[:-2] + FINS[(verbe[-2:], temps)].split()[p]
 
 
 # ── LES ACTIVITÉS EN PLUS (niveau CM1) ────────────────────────────────────────
@@ -220,8 +197,9 @@ def act_calc(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], a.get("matiere", "nombres"), a["num"], a["consigne"],
                       a.get("picto", "🧮"))
     ops = a["ops"]
-    rangs = math.ceil(len(ops) / 2)
-    col = (W - 2 * MARGE) / 2
+    nc = a.get("cols") or 2
+    rangs = math.ceil(len(ops) / nc)
+    col = (W - 2 * MARGE) / nc
     s_ = [q if "☐" in q else f"{q} = ☐" for q in ops]
     reps = [reponse(q, a.get("en_fraction")) for q in ops]
     taille = 84
@@ -232,7 +210,7 @@ def act_calc(img, d, y0, a):
     cw = largeur_case(reps, f)
     ys = N.lignes(haut, bas - (90 if a.get("rappel") else 0), rangs)
     for i, (s, rp) in enumerate(zip(s_, reps)):
-        r, c = divmod(i, 2)
+        r, c = divmod(i, nc)
         expr(d, MARGE + 90 + c * col, ys[r], s, f, rep=[rp], cw=cw)
     if a.get("rappel"):
         rappel(d, a["rappel"], bas - 70)
@@ -273,7 +251,9 @@ def act_ranger(img, d, y0, a):
         for i in range(n):
             case(d, x, cy + 5, cw, ch)
             if corrige():
-                S6.ecrit_rouge(d, x + cw / 2, cy + 5 + ch / 2, rangs_[i], cw * 0.85, ch)
+                # Même taille pour toutes les cases de la rangée (largeur au prorata).
+                lmax = max(len(t) for t in nombres)
+                S6.ecrit_rouge(d, x + cw / 2, cy + 5 + ch / 2, rangs_[i], cw * 0.85 * len(rangs_[i]) / lmax, ch)
             if i < n - 1:
                 d.text((x + cw + 55, cy + 5 + ch / 2), "<", font=police("ariblk.ttf", 90), fill=ORANGE, anchor="mm")
             x += cw + 110
@@ -402,7 +382,7 @@ def act_proportion(img, d, y0, a):
                 if corrige():
                     autre = F(a["lignes"][1 - r][1][i])
                     juste = autre * k if r == 1 else autre / k
-                    N.ecrit_rouge(d, X + cw / 2, y + hr / 2, nb(juste), cw * 0.6)
+                    S6.ecrit_rouge(d, X + cw / 2, y + hr / 2, nb(juste), cw * 0.6, hr - 44)
             else:
                 d.text((X + cw / 2, y + hr / 2), nb(v), font=fv, fill=NAVY, anchor="mm")
     if a.get("rappel"):
@@ -518,7 +498,7 @@ def act_graphique(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "donnees", a["num"], "Je lis le graphique. Je réponds.", "📊")
     data = a["data"]
     vmax, pas_ = a["vmax"], a["pas"]
-    gx0, gx1 = MARGE + 170, MARGE + 1140
+    gx0, gx1 = MARGE + 160, MARGE + 960
     gy0, gy1 = haut + 110, bas - 110
     d.text(((gx0 + gx1) / 2, haut + 35), a["titre"], font=police("arialbd.ttf", 52), fill=NAVY, anchor="mm")
     Y = lambda v: gy1 - (gy1 - gy0) * v / vmax  # noqa: E731
@@ -536,25 +516,25 @@ def act_graphique(img, d, y0, a):
     d.line([(gx0, gy1), (gx1 + 20, gy1)], fill=NAVY, width=7)
     vals = dict(data)
     x0 = gx1 + 90
-    fq = police("comicbd.ttf", 56)
+    fq = police("comicbd.ttf", 54)
     blocs = []
     for texte, genre, *arg in a["questions"]:
         rep = {"val": lambda: vals[arg[0]], "max": lambda: max(vals, key=vals.get),
                "min": lambda: min(vals, key=vals.get), "ecart": lambda: vals[arg[0]] - vals[arg[1]],
                "total": lambda: sum(vals.values())}[genre]()
         blocs.append((couper(d, texte, fq, W - MARGE - 50 - x0), genre, rep))
-    hb = [len(m) * 68 + 125 for m, _, _ in blocs]
+    hb = [len(m) * 64 + 115 for m, _, _ in blocs]
     vide = (bas - haut - 10 - sum(hb)) / (len(blocs) + 1)
     y = haut + 5 + max(0, vide)
     for (morceaux, genre, rep), h_ in zip(blocs, hb):
         for l in morceaux:
             d.text((x0, y), l, font=fq, fill=NAVY)
-            y += 68
+            y += 64
         cw = 300 if genre in ("max", "min") else 190
-        case(d, x0, y + 12, cw, 100)
+        case(d, x0, y + 8, cw, 96)
         if corrige():
-            S6.ecrit_rouge(d, x0 + cw / 2, y + 62, rep, cw * 0.9, 100)
-        y += 125 + max(0, vide)
+            S6.ecrit_rouge(d, x0 + cw / 2, y + 56, rep, cw * 0.9, 96)
+        y += 115 + max(0, vide)
 
 
 def hm(h, m):
@@ -582,107 +562,131 @@ def act_durees(img, d, y0, a):
         expr(d, x, cy + 68, q, fq, rep=list(rep), cw=fq.size * 2)
 
 
-# ── LE FRANÇAIS ───────────────────────────────────────────────────────────────
-def act_lecture(img, d, y0, a):
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], "Je lis. J'entoure la bonne réponse.", "📖")
-    x0 = MARGE + 90
-    taille = 70
-    while True:  # le texte rapetisse plutôt que de déborder de sa carte
-        ft = police("comicbd.ttf", taille)
-        morceaux = couper(d, a["texte"], ft, W - 2 * MARGE - 180)
-        il = round(taille * 1.3)
-        total = il * len(morceaux) + 30 + 125 + 110
-        if total <= bas - haut - 10 or taille <= 52:
-            break
-        taille -= 2
-    y = haut + max(5, (bas - haut - total) / 2)
-    for l in morceaux:
-        d.text((x0, y), l, font=ft, fill=NAVY)
-        y += il
-    y += 30
-    emoji(img, "❓", x0 + 35, y + 40, 72)
-    d.text((x0 + 100, y), a["question"], font=police("comicbd.ttf", 70), fill=(124, 58, 237))
-    y += 125
-    fc = police("comicbd.ttf", 70)
-    largs = [d.textlength(c, font=fc) for c in a["choix"]]
-    gap = (W - 2 * MARGE - 200 - sum(largs)) / max(1, len(largs) - 1)
-    gap = min(gap, 170)
-    x = x0 + 60
-    for i, (ch, lc) in enumerate(zip(a["choix"], largs)):
-        d.text((x, y), ch, font=fc, fill=VERT_FONCE)
-        if corrige() and i == a["bon"]:
-            N.entoure_rouge(d, x - 35, y - 20, x + lc + 35, y + 105, ep=9)
-        x += lc + gap
+# ── ACTIVITÉS AJOUTÉES LE 15/12 (cahier 100 % maths) ─────────────────────────
+def act_suite(img, d, y0, a):
+    """« Je continue la suite » : le pas (2e − 1er) est vérifié sur toute la
+    suite, les nombres suivants se calculent."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "nombres", a["num"], "Je trouve la règle. Je continue la suite.", "🪜")
+    lignes_ = []
+    for vus, n_cases in a["lignes"]:
+        v = [ev(x) for x in vus]
+        pas_ = v[1] - v[0]
+        assert all(v[i + 1] - v[i] == pas_ for i in range(len(v) - 1)), vus
+        lignes_.append((" ; ".join(vus) + " ; " + " ; ".join(["☐"] * n_cases),
+                        [nb(v[-1] + pas_ * (k + 1)) for k in range(n_cases)]))
+    toutes = [r for _, reps in lignes_ for r in reps]
+    taille = 80
+    while max(expr(d, 0, 0, t, police("ariblk.ttf", taille), dessiner=False,
+                   cw=largeur_case(toutes, police("ariblk.ttf", taille))) for t, _ in lignes_) > W - 2 * MARGE - 160:
+        taille -= 4
+    f = police("ariblk.ttf", taille)
+    for (t, reps), cy in zip(lignes_, N.lignes(haut, bas, len(lignes_))):
+        expr(d, MARGE + 90, cy, t, f, rep=reps, cw=largeur_case(toutes, f))
 
 
-def act_mot(img, d, y0, a):
-    """« J'entoure le verbe » (ou le sujet) : une phrase par ligne."""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a["consigne"], "🔍")
-    fs = police("comicbd.ttf", 76)
-    for (phrase, cible), cy in zip(a["phrases"], N.lignes(haut, bas, len(a["phrases"]))):
-        mots = phrase.split(" ")
-        nc = cible.split(" ")
-        propre = [m.strip(".,!?") for m in mots]
-        i = next(k for k in range(len(mots)) if propre[k:k + len(nc)] == nc)
-        x0 = MARGE + 130
-        d.text((x0, cy), phrase, font=fs, fill=NAVY, anchor="lm")
+def _figure(d, kind, cx, cy, s):
+    """Une figure plane, avec son codage en rouge (angle droit, côtés égaux)."""
+    def angle_droit(p, u, v, t=30):
+        a1 = (p[0] + u[0] * t, p[1] + u[1] * t)
+        a3 = (p[0] + v[0] * t, p[1] + v[1] * t)
+        d.line([a1, (a1[0] + v[0] * t, a1[1] + v[1] * t), a3], fill=ROUGE, width=5)
+
+    def traits(pts):
+        for p, q in zip(pts, pts[1:] + pts[:1]):
+            mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+            lg = math.hypot(q[0] - p[0], q[1] - p[1])
+            nx, ny = -(q[1] - p[1]) / lg * 18, (q[0] - p[0]) / lg * 18
+            d.line([(mx - nx, my - ny), (mx + nx, my + ny)], fill=ROUGE, width=6)
+
+    if kind == "cercle":
+        r = s * 0.4
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=NAVY, width=8)
+        d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=NAVY)
+        return
+    if kind == "carre":
+        h = s * 0.36
+        pts = [(cx - h, cy + h), (cx + h, cy + h), (cx + h, cy - h), (cx - h, cy - h)]
+    elif kind == "rectangle":
+        hx, hy = s * 0.48, s * 0.27
+        pts = [(cx - hx, cy + hy), (cx + hx, cy + hy), (cx + hx, cy - hy), (cx - hx, cy - hy)]
+    elif kind == "losange":
+        pts = [(cx, cy + s * 0.42), (cx + s * 0.3, cy), (cx, cy - s * 0.42), (cx - s * 0.3, cy)]
+    else:  # triangle rectangle
+        pts = [(cx - s * 0.36, cy + s * 0.32), (cx + s * 0.4, cy + s * 0.32), (cx - s * 0.36, cy - s * 0.38)]
+    d.polygon(pts, outline=NAVY, width=8)
+    if kind in ("carre", "rectangle", "triangle"):
+        angle_droit(pts[0], (1, 0), (0, -1))
+    if kind in ("carre", "losange"):
+        traits(pts)
+
+
+def act_figures(img, d, y0, a):
+    haut, bas = carte(img, d, y0, y0 + a["h"], "geometrie", a["num"], "Je relie chaque figure à son nom.", "🔷")
+    noms, ordre = a["noms"], a["ordre"]
+    n = len(noms)
+    pas = (bas - haut) / 2
+    col = (W - 2 * MARGE) / n
+    fl = police("ariblk.ttf", 56)
+    for i, k in enumerate(ordre):
+        cx = MARGE + col * (i + 0.5)
+        _figure(d, k, cx, haut + pas * 0.45, min(col * 0.8, pas * 0.85))
+        d.ellipse([cx - 14, haut + pas - 20, cx + 14, haut + pas + 8], fill=NAVY)
+    if corrige():
+        cle = {"carré": "carre", "rectangle": "rectangle", "losange": "losange", "cercle": "cercle",
+               "triangle rectangle": "triangle"}
+        for i, nom in enumerate(noms):
+            j = ordre.index(cle[nom])
+            d.line([(MARGE + col * (j + 0.5), haut + pas - 6), (MARGE + col * (i + 0.5), haut + pas + 124)],
+                   fill=ROUGE_CORR, width=9)
+    for i, nom in enumerate(noms):
+        cx = MARGE + col * (i + 0.5)
+        d.ellipse([cx - 14, haut + pas + 110, cx + 14, haut + pas + 138], fill=NAVY)
+        morceaux = nom.split(" ")
+        for k, m in enumerate(morceaux):
+            d.text((cx, bas - 25 - (len(morceaux) - 1 - k) * 62), m, font=fl, fill=NAVY, anchor="ms")
+
+
+def act_tableau(img, d, y0, a):
+    """Un tableau de données ; les réponses se calculent sur le tableau."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "donnees", a["num"], "Je lis le tableau. Je réponds.", "📋")
+    cols, lignes_ = a["colonnes"], a["lignes"]
+    d.text((W / 2, haut + 28), a["titre"], font=police("arialbd.ttf", 54), fill=NAVY, anchor="mm")
+    hr = min(105, (bas - haut - 85 - 135 * len(a["questions"])) / (1 + len(lignes_)))
+    ty = haut + 75
+    xl, lw = MARGE + 80, 480
+    x0, x1 = xl + lw, W - MARGE - 80
+    cw = (x1 - x0) / len(cols)
+    fh, fv = police("ariblk.ttf", 54), police("ariblk.ttf", 64)
+    d.rectangle([xl, ty, x0, ty + hr], fill=BLANC, outline=NAVY, width=5)
+    for j, c in enumerate(cols):
+        d.rectangle([x0 + j * cw, ty, x0 + (j + 1) * cw, ty + hr], fill=(255, 247, 214), outline=NAVY, width=5)
+        d.text((x0 + (j + 0.5) * cw, ty + hr / 2), c, font=fh, fill=NAVY, anchor="mm")
+    for i, (lab, vals) in enumerate(lignes_):
+        y = ty + (i + 1) * hr
+        d.rectangle([xl, y, x0, y + hr], fill=(236, 252, 243), outline=NAVY, width=5)
+        d.text((xl + 30, y + hr / 2), lab, font=fh, fill=NAVY, anchor="lm")
+        for j, v in enumerate(vals):
+            d.rectangle([x0 + j * cw, y, x0 + (j + 1) * cw, y + hr], fill=BLANC, outline=NAVY, width=5)
+            d.text((x0 + (j + 0.5) * cw, y + hr / 2), nb(v), font=fv, fill=NAVY, anchor="mm")
+    t = dict(lignes_)
+    ic = {c: j for j, c in enumerate(cols)}
+    fq = police("comicbd.ttf", 62)
+    yq0 = ty + hr * (1 + len(lignes_)) + 15
+    for (texte, genre, *arg), cy in zip(a["questions"], N.lignes(yq0, bas, len(a["questions"]))):
+        rep = {"val": lambda: t[arg[0]][ic[arg[1]]], "total": lambda: sum(t[arg[0]]),
+               "max": lambda: max(t, key=lambda k: t[k][ic[arg[0]]]),
+               "colonne": lambda: sum(v[ic[arg[0]]] for v in t.values())}[genre]()
+        d.text((MARGE + 90, cy), texte, font=fq, fill=NAVY, anchor="lm")
+        xc = MARGE + 90 + d.textlength(texte, font=fq) + 30
+        lc = 320 if genre == "max" else 220
+        case(d, xc, cy - 52, lc, 104)
         if corrige():
-            xa = x0 + d.textlength(" ".join(mots[:i]) + (" " if i else ""), font=fs)
-            xb = xa + d.textlength(" ".join(propre[i:i + len(nc)]), font=fs)
-            N.entoure_rouge(d, xa - 28, cy - 62, xb + 28, cy + 62, ep=8)
-
-
-def act_homophones(img, d, y0, a):
-    ch = a["choix"]
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], f"J'écris « {ch[0]} » ou « {ch[1]} ».", "✍️")
-    fs = police("comicbd.ttf", 76)
-    cw, chh = 230, 120
-    for (phrase, bon), cy in zip(a["phrases"], N.lignes(haut, bas, len(a["phrases"]))):
-        assert bon in ch
-        x = MARGE + 110
-        for k, morceau in enumerate(phrase.split("…")):
-            if k:
-                case(d, x, cy - chh / 2, cw, chh)
-                if corrige():
-                    S6.ecrit_rouge(d, x + cw / 2, cy, bon, cw, chh)
-                x += cw + 22
-            if morceau.strip():
-                d.text((x, cy), morceau.strip(), font=fs, fill=NAVY, anchor="lm")
-                x += d.textlength(morceau.strip(), font=fs) + 22
-
-
-def act_conjugue(img, d, y0, a):
-    temps = a["temps"]
-    haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], a.get("consigne", f"Je conjugue {'à l' + chr(39) if temps[0] in 'aeiou' else 'au '}{temps}."),
-                      "⏳" if temps != "présent" else "✏️")
-    items = a["items"]
-    rangs = math.ceil(len(items) / 2)
-    col = (W - 2 * MARGE) / 2
-    fv, fp = police("comicbd.ttf", 54), police("ariblk.ttf", 70)
-    lv = max(d.textlength(f"({v})", font=fv) for _, v in items) + 30
-    lp = max(d.textlength(p.capitalize(), font=fp) for p, _ in items) + 25
-    for i, (pron, verbe), in enumerate(items):
-        r, c = divmod(i, 2)
-        cy = N.lignes(haut, bas, rangs)[r]
-        x = MARGE + 80 + c * col
-        forme = conjugue(verbe, pron, temps)
-        p = "j'" if pron == "je" and forme[0] in "aeéèêiouh" else pron
-        d.text((x, cy), f"({verbe})", font=fv, fill=GRIS, anchor="lm")
-        x += lv
-        d.text((x, cy), p.capitalize() if p != "j'" else "J'", font=fp, fill=NAVY, anchor="lm")
-        x += lp
-        cw = MARGE + (c + 1) * col - 60 - x
-        case(d, x, cy - 62, cw, 124)
-        if corrige():
-            S6.ecrit_rouge(d, x + cw / 2, cy, forme, cw * 0.85, 124)
-
-
-def _h_lecture(a):
-    return 200 + 92 * math.ceil(len(a["texte"]) / 48) + 330
+            S6.ecrit_rouge(d, xc + lc / 2, cy, nb(rep) if not isinstance(rep, str) else rep, lc * 0.9, 104)
 
 
 N.ACTIVITES.update({
-    "calc": (act_calc, lambda a: 200 + 190 * math.ceil(len(a["ops"]) / 2) + (90 if a.get("rappel") else 0)),
+    "calc": (act_calc, lambda a: 200 + 190 * math.ceil(len(a["ops"]) / (a.get("cols") or 2))
+             + (90 if a.get("rappel") else 0)),
     "chiffre": (act_chiffre, lambda a: 200 + 165 * len(a["lignes"])),
     "ranger": (act_ranger, lambda a: 200 + 330 * len(a["rangees"])),
     "reperage": (act_reperage, lambda a: 300 + 125 * a["rangs"]),
@@ -691,18 +695,17 @@ N.ACTIVITES.update({
     "angles": (act_angles, lambda a: 760),
     "droites": (act_droites, lambda a: 820),
     "symetrie_axe": (act_symetrie_axe, lambda a: 240 + 100 * len(a["motif"])),
-    "graphique": (act_graphique, lambda a: 1000),
+    "graphique": (act_graphique, lambda a: 920),
     "durees": (act_durees, lambda a: 200 + 310 * len(a["lignes"])),
-    "lecture": (act_lecture, _h_lecture),
-    "mot": (act_mot, lambda a: 200 + 150 * len(a["phrases"])),
-    "homophones": (act_homophones, lambda a: 200 + 150 * len(a["phrases"])),
-    "conjugue": (act_conjugue, lambda a: 200 + 170 * math.ceil(len(a["items"]) / 2)),
+    "suite": (act_suite, lambda a: 200 + 175 * len(a["lignes"])),
+    "figures": (act_figures, lambda a: 760),
+    "tableau_donnees": (act_tableau, lambda a: 260 + 100 * (1 + len(a["lignes"])) + 140 * len(a["questions"])),
 })
 
 
-def calc(consigne, *ops, picto="🧮", matiere="nombres", rappel=None, en_fraction=False):
+def calc(consigne, *ops, picto="🧮", matiere="nombres", rappel=None, en_fraction=False, cols=2):
     return {"type": "calc", "consigne": consigne, "ops": list(ops), "picto": picto, "matiere": matiere,
-            "rappel": rappel, "en_fraction": en_fraction}
+            "rappel": rappel, "en_fraction": en_fraction, "cols": cols}
 
 
 def chiffre(*l): return {"type": "chiffre", "lignes": list(l)}
@@ -715,10 +718,9 @@ def droites(*p): return {"type": "droites", "paires": list(p)}
 def symetrie_axe(*motif, astuce=None): return {"type": "symetrie_axe", "motif": list(motif), **({"astuce": astuce} if astuce else {})}
 def graphique(titre, data, vmax, pas, *questions): return {"type": "graphique", "titre": titre, "data": data, "vmax": vmax, "pas": pas, "questions": list(questions)}
 def durees(*l): return {"type": "durees", "lignes": list(l)}
-def lecture(texte, question, choix, bon): return {"type": "lecture", "texte": texte, "question": question, "choix": list(choix), "bon": bon}
-def mot(consigne, *phrases): return {"type": "mot", "consigne": consigne, "phrases": list(phrases)}
-def homophones(choix, *phrases): return {"type": "homophones", "choix": choix, "phrases": list(phrases)}
-def conjugue_(temps, *items, consigne=None): return {"type": "conjugue", "temps": temps, "items": list(items), **({"consigne": consigne} if consigne else {})}
+def suite(*l): return {"type": "suite", "lignes": list(l)}
+def figures(noms, ordre): return {"type": "figures", "noms": noms, "ordre": ordre}
+def tableau_donnees(titre, colonnes, lignes, *questions): return {"type": "tableau_donnees", "titre": titre, "colonnes": colonnes, "lignes": lignes, "questions": list(questions)}
 
 
 def act_probleme(img, d, y0, a):
@@ -783,99 +785,106 @@ AV, TD = S6.AV, S6.TD
 
 JOURS = [
     # ── Semaine 1 : l'expédition dans la jungle ──
+    # Nombres entiers (valeur des chiffres) · Calcul mental (+ 9, + 99, × 5, ÷) · Suites de nombres
     JD(1, 1, "l'explorateur",
        chiffre((nbt(45307), "centaines"), (nbt(82150), "milliers"), (nbt(39064), "dizaines"),
                (nbt(70418), "dizaines de mille")),
        calc("Je calcule dans ma tête.", "48 + 9", "125 + 99", "72 − 19", "25 × 4", "14 × 5", "240 ÷ 4",
             rappel="+ 9 : j'ajoute 10, puis j'enlève 1.   + 99 : j'ajoute 100, puis j'enlève 1."),
-       lecture("Mia et son grand frère partent explorer la forêt avec une boussole et une carte. Après deux "
-               "heures de marche, ils découvrent une cascade cachée derrière des lianes.",
-               "Qu'est-ce qui cache la cascade ?", ("des rochers", "des lianes", "des arbres"), 1)),
+       suite((["120", "135", "150", "165"], 3), (["2,5", "3", "3,5", "4"], 3), ([nbt(5000), nbt(4750), nbt(4500)], 3))),
+    # Repérage sur quadrillage · Tables de multiplication (× 7) · Nombres entiers (décomposer)
     JD(1, 2, "le cartographe",
        reperage("La carte au trésor : je repère les cases.",
                 [("🐒", (1, 1)), ("🗝️", (4, 3)), ("🐍", (3, 0)), ("⛺", (0, 4)), ("💎", (5, 2))],
                 ["🐒", "🗝️", "💎"], (2, 2)),
        S6.combo(7, 3, 6, 9, 2, 8, 5, 10, 7, 4, 1),
-       mot("J'entoure le verbe conjugué.", ("Le singe grimpe dans l'arbre.", "grimpe"),
-           ("Les explorateurs traversent la rivière.", "traversent"), ("Nous dormons sous la tente.", "dormons"),
-           ("Un perroquet crie très fort.", "crie"))),
+       calc("J'écris le nombre.", f"40{NB}000 + 5{NB}000 + 300 + 7", f"70{NB}000 + 800 + 1",
+            f"9{NB}000 + 60 + 2", picto="🔢", cols=1,
+            rappel="Attention aux zéros : 9 000 + 60 + 2 = 9 062.")),
+    # Nombres entiers (comparer) · Multiplication et division posées · Multiplication dans un problème
     JD(1, 3, "le pisteur",
        S6.comparer((nbt(12450), nbt(12405)), (nbt(9999), nbt(10000)), (nbt(70300), nbt(70030)),
                    (nbt(38000), nbt(37999))),
        S6.posees((214, 3), (156, 4)),
-       homophones(("a", "à"), ("Le guide … une lampe.", "a"), ("Nous marchons … la rivière.", "à"),
-                  ("Léa … vu un serpent.", "a"), ("Il dort … côté du feu.", "à"))),
+       probleme("🍚", "Chaque jour, l'expédition mange 125 g de riz par personne. Ils sont 8. "
+                      "Combien de grammes de riz faut-il par jour ?", "g", "8 × 125")),
+    # Fractions (colorier, lire, comparer, > 1, 1/2 = 2/4)
     JD(1, 4, "le botaniste",
        S6.colorie(("disque", 3, 8), ("chocolat", 5, 6), ("pizza", 2, 3), consigne="Je colorie la fraction demandée."),
        S6.comparer(("3/8", "5/8"), ("7/4", "1"), ("1/2", "2/4"), ("9/10", "6/10")),
-       conjugue_("présent", ("je", "arroser"), ("tu", "planter"), ("elle", "choisir"), ("nous", "ramasser"),
-                 ("vous", "finir"), ("ils", "pousser"))),
+       S6.lis(("disque", 3, 4), ("chocolat", 7, 10), ("pizza", 5, 6))),
+    # Division (reste, dans un problème) · Entiers sur une droite graduée · Fractions (+ et −, même dénominateur)
     JD(1, 5, "le chef d'expédition",
        probleme("🍌", "Les explorateurs ont 45 bananes. Ils les rangent par sacs de 6. "
                       "Combien de sacs pleins peuvent-ils faire ?", "sacs", "45 // 6"),
        S6.droite(0, 2000, 100, [0, 1000, 2000], (600, "⛺"), (1700, "🏁"),
                  consigne="Le sentier (en mètres) : j'écris chaque nombre."),
-       lecture("Le soir, les explorateurs allument un feu. Noé note dans son carnet tout ce qu'il a vu : "
-               "trois singes, un toucan et une énorme araignée.",
-               "Combien de singes Noé a-t-il vus ?", ("trois", "deux", "cinq"), 0)),
+       calc("J'ajoute et j'enlève des fractions.", "2/5 + 1/5", "3/8 + 4/8", "7/10 − 2/10", "5/4 − 2/4",
+            picto="🍕", matiere="fractions", en_fraction=True,
+            rappel="Même dénominateur : je compte les parts. 2/5 + 1/5 = 3/5.")),
     # ── Semaine 2 : les records du sport ──
+    # Décimaux (droite graduée, ranger, comparer)
     JD(2, 1, "le sprinteur",
        S6.droite(2, 3, 0.1, [2, 2.5, 3], (2.3, "👟"), (2.8, "🏅"),
                  consigne="Le saut en longueur (en m) : j'écris chaque saut."),
        ranger("Les temps de la course (en s) : je range.", ["12,5", "12,05", "12,51", "12,1"],
               ["4,7", "4,07", "4,75", "4,5"], picto="⏱️"),
-       mot("J'entoure le verbe conjugué.", ("Le coureur franchit la ligne.", "franchit"),
-           ("Les supporters applaudissent.", "applaudissent"), ("Mon équipe gagne le match.", "gagne"),
-           ("Tu sautes très haut !", "sautes"))),
+       S6.comparer(("2,5", "2,47"), ("3,1", "3,10"), ("0,8", "0,75"), ("10,2", "9,99"))),
+    # Décimaux (+ et −) · Longueurs (convertir) · Tables (× 8)
     JD(2, 2, "le sauteur",
        calc("Je calcule avec les nombres à virgule.", "2,5 + 1,3", "4,75 − 1,5", "3,6 + 0,4", "10 − 2,5",
             "1,25 + 1,25", "5,8 − 0,9", picto="🤸"),
        calc("Je convertis les longueurs.", "3 m = ☐ cm", "2 km = ☐ m", "450 cm = ☐ m", "5 cm = ☐ mm",
             f"1{NB}500 m = ☐ km", "80 mm = ☐ cm", picto="📏", matiere="mesures",
             rappel=f"1 km = 1{NB}000 m     1 m = 100 cm     1 cm = 10 mm"),
-       homophones(("et", "est"), ("Le stade … plein.", "est"), ("Tom … Léa courent ensemble.", "et"),
-                  ("La piscine … ouverte.", "est"), ("Il nage … il plonge.", "et"))),
+       S6.combo(8, 4, 7, 2, 9, 5, 1, 8, 3, 10, 6)),
+    # Durées (heure de fin, durée) · Algèbre (le nombre caché) · Figures planes
     JD(2, 3, "le chronométreur",
        durees(("fin", "⚽", "Le match commence à {d}. Il dure {du}.", (14, 30), (1, 45)),
               ("duree", "🚴", "La course part à {d} et arrive à {f}.", (9, 15), (11, 40)),
               ("fin", "🏊", "L'entraînement commence à {d}. Il dure {du}.", (17, 50), (0, 40))),
        calc("Je trouve le nombre caché.", "7 × ☐ = 56", "☐ + 2,5 = 10", "100 − ☐ = 45", "☐ ÷ 4 = 9",
             picto="🕵️"),
-       lecture("Samedi, Inès a couru son premier cross. Elle avait peur d'abandonner, mais son entraîneur "
-               "l'a encouragée à chaque tour. Elle a franchi la ligne d'arrivée en souriant.",
-               "Qui a encouragé Inès ?", ("sa sœur", "un spectateur", "son entraîneur"), 2)),
+       figures(["carré", "rectangle", "losange", "triangle rectangle", "cercle"],
+               ["losange", "cercle", "triangle", "carre", "rectangle"])),
+    # Graphiques (diagramme en barres) · Fractions décimales → décimaux · Tableaux de données
     JD(2, 4, "le statisticien",
        graphique("Les longueurs nagées", [("Léo", 12), ("Inès", 18), ("Sami", 8), ("Jade", 14)], 20, 2,
                  ("Combien de longueurs pour Jade ?", "val", "Jade"),
                  ("Qui en a nagé le moins ?", "min"),
                  ("Combien Inès en a-t-elle nagé de plus que Léo ?", "ecart", "Inès", "Léo")),
-       calc("J'écris le nombre à virgule.", "27/100", "3/10", "125/100", "8/10 + 5/100",
-            picto="🔟", rappel="3/10 = trois dixièmes = 0,3     27/100 = vingt-sept centièmes = 0,27"),
-       conjugue_("imparfait", ("je", "jouer"), ("tu", "sauter"), ("il", "gagner"), ("nous", "marcher"),
-                 ("vous", "danser"), ("elles", "finir"))),
+       calc("J'écris le nombre à virgule (3/10 = 0,3).", "27/100", "3/10", "125/100", "8/10 + 5/100",
+            picto="🔟"),
+       tableau_donnees("Les médailles du tournoi", ["Or", "Argent", "Bronze"],
+                       [("Les Aigles", [3, 5, 2]), ("Les Requins", [6, 1, 4]), ("Les Lions", [2, 4, 7])],
+                       ("Quelle équipe a le plus de médailles d'or ?", "max", "Or"),
+                       ("Combien de médailles en tout pour les Aigles ?", "total", "Les Aigles"))),
+    # Problème décimal · Probabilités (la roue) · Division (sens, tables)
     JD(2, 5, "le champion",
        probleme("🏅", "Lina saute 2,35 m au premier essai et 2,6 m au deuxième. "
                       "De combien de mètres a-t-elle progressé ?", "m", "2,6 − 2,35"),
        roue("Je fais tourner la roue du tirage au sort.", ["bleu", "rouge", "bleu", "jaune", "bleu", "vert"],
             ("choix", "La flèche s'arrête sur le rouge :", "rouge"), ("choix", "Elle s'arrête sur le violet :", "violet"),
             ("chance", "Bleu", "bleu")),
-       mot("J'entoure le sujet du verbe.", ("Les nageuses plongent dans le bassin.", "Les nageuses"),
-           ("Ce matin, Hugo court le 100 m.", "Hugo"), ("L'arbitre siffle la fin.", "L'arbitre"),
-           ("Nous gagnons la coupe !", "Nous"))),
+       calc("Je divise : je pense aux tables.", "63 ÷ 7", "72 ÷ 8", "84 ÷ 4", "96 ÷ 3", picto="➗",
+            rappel="84 ÷ 4 : 80 ÷ 4 = 20 et 4 ÷ 4 = 1, donc 21.")),
     # ── Semaine 3 : les chefs et les petits métiers ──
+    # Proportionnalité (fois plus, fois moins) · × et ÷ par 10, 100
     JD(3, 1, "le pâtissier",
        proportion("Les crêpes : pour 4 personnes, il faut 200 g de farine.",
                   ("Personnes", [4, 8, 2, 12]), ("Farine (g)", [200, None, None, None]),
                   rappel="2 fois plus de personnes → 2 fois plus de farine."),
        calc("Je multiplie et je divise par 10, 100.", "3,5 × 10", "45 × 100", "2,75 × 100", "60 ÷ 10",
             "0,8 × 10", "350 ÷ 100", picto="🔟", rappel="× 10 : chaque chiffre devient 10 fois plus grand."),
-       homophones(("son", "sont"), ("Le boulanger range … pain.", "son"), ("Les gâteaux … prêts.", "sont"),
-                  ("Elle lave … tablier.", "son"), ("Les fours … très chauds.", "sont"))),
+       proportion("Chez le boulanger : 2 croissants coûtent 3 €.",
+                  ("Croissants", [2, 4, 6, 10]), ("Prix (€)", [3, None, None, None]), picto="🥐")),
+    # Périmètre et aire (quadrillage) · Angles · Aire d'un rectangle (problème)
     JD(3, 2, "le carreleur",
        aire_perimetre(["####", "####"], ["#...", "#...", "####"], [".#.", "###", ".#."]),
        angles((50, 20), (90, 30), (130, 5), (90, 0)),
-       conjugue_("futur", ("je", "préparer"), ("tu", "couper"), ("il", "cuisiner"), ("nous", "goûter"),
-                 ("vous", "être"), ("ils", "avoir"))),
+       probleme("🧱", "La terrasse est un rectangle de 6 m sur 4 m. Le carreleur la couvre de "
+                      "carreaux carrés de 1 m de côté. Combien de carreaux faut-il ?", "carreaux", "6 × 4")),
+    # Symétrie axiale · Masses, contenances, durées (convertir) · Calcul (priorités)
     JD(3, 3, "le jardinier",
        symetrie_axe(".....", "..rr.", ".rrrr", ".rrjj", "...vv", "....v", "....v",
                     astuce="Le parterre de fleurs : si je plie sur l'axe rouge, les deux moitiés se "
@@ -883,21 +892,21 @@ JOURS = [
        calc("Je convertis les masses, les contenances, les durées.", "2 kg = ☐ g", f"3{NB}500 g = ☐ kg",
             "1 L = ☐ cL", "250 cL = ☐ L", "2 h = ☐ min", "180 s = ☐ min", picto="⚖️", matiere="mesures",
             rappel=f"1 kg = 1{NB}000 g    1 L = 100 cL    1 h = 60 min    1 min = 60 s"),
-       lecture("Monsieur Diallo est jardinier. Au printemps, il sème des graines de tomates dans de petits "
-               "pots. Quand les plants sont assez grands, il les replante dans le potager et les arrose "
-               "chaque soir.", "Quand arrose-t-il les plants ?",
-               ("chaque soir", "chaque matin", "le dimanche"), 0)),
+       calc("Je calcule : × avant + et −.", "3 + 4 × 5", "20 − 3 × 4", "(8 + 2) × 6", "50 − 10 × 2",
+            rappel="Les parenthèses d'abord, puis ×, puis + et −.")),
+    # Droites (parallèles, perpendiculaires) · Solides · Masses (problème)
     JD(3, 4, "l'architecte",
        droites((15, 15, 110), (10, 100, 0), (60, 125, 0)),
        S6.solides(["cube", "pavé", "cylindre", "pyramide", "boule"], ["pyramide", "boule", "cube", "cylindre", "pave"]),
-       mot("J'entoure le verbe conjugué.", ("L'architecte dessine les plans.", "dessine"),
-           ("Les maçons construisent un mur.", "construisent"), ("Vous peignez la porte en bleu.", "peignez"),
-           ("Le facteur apporte une lettre.", "apporte"))),
+       probleme("🏗️", "Un sac de ciment pèse 25 kg. Le maçon en charge 4 dans sa brouette. "
+                      "Quelle masse porte la brouette ?", "kg", "4 × 25")),
+    # Algorithmique (programme de déplacement) · Problème à deux étapes · Nombres entiers (ranger)
     JD(3, 5, "le grand chef",
        scratch("Le robot livreur : je trace son chemin.", (1, 1), S6.DRAPEAU, AV(4), TD, AV(3), TD, AV(2)),
        probleme("🥐", "Le boulanger fait 6 plaques de 24 croissants. Il en vend 130. "
                       "Combien lui en reste-t-il ?", "croissants", "6 × 24 − 130"),
-       conjugue_("présent", ("je", "être"), ("tu", "avoir"), ("nous", "être"), ("ils", "avoir"), consigne="Je conjugue être et avoir au présent.")),
+       ranger("Les commandes de farine (en g) : je range.", [nbt(45302), nbt(45230), nbt(4532), nbt(54023)],
+              picto="🧾")),
 ]
 
 
@@ -941,7 +950,7 @@ SAIS_FAIRE = {
         ("🍕", "Je colorie et je compare des fractions.")],
     2: [("🏃", "Je range les nombres à virgule."), ("⏱️", "Je calcule une durée."), ("📊", "Je lis un graphique.")],
     3: [("🧁", "Je complète un tableau de recette."), ("📐", "Aire, périmètre, angles, symétrie."),
-        ("🍳", "Je conjugue au présent et au futur.")],
+        ("➗", "Je calcule avec les priorités.")],
 }
 
 
