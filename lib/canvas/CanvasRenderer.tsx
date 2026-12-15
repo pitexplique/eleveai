@@ -54,6 +54,7 @@ import MonnaieCanvas from "./MonnaieCanvas";
 import AnimauxCanvas from "./AnimauxCanvas";
 import BaseDixCanvas from "./BaseDixCanvas";
 import ConstellationCanvas from "./ConstellationCanvas";
+import GsFileCanvas from "./GsFileCanvas";
 import ReglureCanvas from "./ReglureCanvas";
 
 
@@ -228,6 +229,10 @@ export default function CanvasRenderer({ figure }: Props) {
     // Les doigts et le dé (grande section) : voir sans compter un par un.
     case "constellation":
       return <ConstellationCanvas figure={figure} />;
+
+    // La file, la bande numérique, la piste (grande section, le rang).
+    case "gs_file":
+      return <GsFileCanvas figure={figure} />;
 
     // La réglure Seyès : le seul canvas qui ne montre rien — il se remplit.
     case "reglure":

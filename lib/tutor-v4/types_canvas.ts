@@ -2460,4 +2460,6 @@ export type CanvasFigure =
   | DroiteGradueeCanvasData
   | TableauSignesCanvasData
   | TableauVariationsCanvasData
-  | EchelleCanvasData;
+  | EchelleCanvasData
+  // 15/12/2026, grande section : la file, la bande numérique, la piste (lib/canvas/gs-file.ts).
+  | import("@/lib/canvas/gs-file").GsFileCanvasData;
