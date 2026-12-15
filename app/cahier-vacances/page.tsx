@@ -97,7 +97,7 @@ const PDFS = [
   {
     id: "5e-pdf", img: "/cahier-vacances/5e/apercu.webp", href: "/cahier-vacances/5e/mon-cahier-de-vacances-5e.pdf", emoji: "🧱",
     grad: "from-amber-500 to-orange-700", niveau: "Élèves de 5e · vers la 4e", titre: "Mon cahier de 5e",
-    texte: "Jeu vidéo, surf à La Réunion, basket, musique : relatifs, fractions, pourcentages, calcul littéral, angles, volumes, Scratch.",
+    texte: "4 mondes, 4 boss : jeu vidéo, surf à La Réunion, basket et musique. Relatifs, fractions, pourcentages, calcul littéral, angles, symétrie centrale, volumes et Scratch.",
     duree: "16 niveaux · corrigé en ligne · 24 pages",
   },
   {
