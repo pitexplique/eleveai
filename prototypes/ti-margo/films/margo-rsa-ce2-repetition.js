@@ -84,8 +84,11 @@ FILMS['repetition']=function(outils){
   const rep=[phraseE('3 × 4 = 12',[tTrois,tFois,tQuatre,tDouze,tDouze])];
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#e9c46a"/>`+
-    `<path d="M40 230 Q 95 120 150 230 Q 205 120 260 230" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-dasharray="14 10"/>`+
-    `<text x="165" y="90" font-family="Segoe UI" font-weight="900" font-size="60" text-anchor="middle" fill="#e8590c">3 × 4 ?</text></svg>`;
+    `<path d="M22 250 Q 62 170 102 250 Q 142 170 182 250 Q 222 170 262 250" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="12 9"/>`+
+    `<g fill="#b5651d"><path d="M262 250 Q 230 262 200 270 L204 278 Q 240 270 270 256 Z"/><ellipse cx="278" cy="220" rx="22" ry="36" transform="rotate(15 278 220)"/>`+
+    `<ellipse cx="292" cy="174" rx="14" ry="12"/><ellipse cx="286" cy="152" rx="5" ry="14"/><ellipse cx="296" cy="152" rx="5" ry="14"/><ellipse cx="282" cy="256" rx="22" ry="7"/></g>`+
+    `<ellipse cx="282" cy="224" rx="10" ry="20" fill="#f4c28a"/><circle cx="296" cy="172" r="3" fill="#212529"/>`+
+    `<text x="165" y="90" font-family="Segoe UI" font-weight="900" font-size="40" text-anchor="middle" fill="#e8590c">répéter 3 fois</text></svg>`;
   poserMiniature(outils,q-.3,`Combien<br>de cases${NBSP}?`,miniC);
   return { clips,FIN,titre:'Les bonds du kangourou',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
