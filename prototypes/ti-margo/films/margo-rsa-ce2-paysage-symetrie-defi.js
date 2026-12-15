@@ -123,7 +123,7 @@ FILMS['symetrie-defi']=function(outils){
       portailSd81P(c,ax,160,560,250,{lueurs});
       if(T>=tAxe2) axeRSA(c,ax,125,ax,592,{u:entreE(T,tAxe2,tBattants2),lueur:T<tChaque2?1:0});
       if(T>=tAxe2) etiquetteME(c,"l'axe",790,180,58,{z:zoom(T,tAxe2,.45),coul:ROUGE});
-      if(T>=tBattants2) etiquetteME(c,'entre les 2 battants',790,300,44,{z:zoom(T,tBattants2,.45),coul:BLEU});
+      if(T>=tBattants2) etiquetteLignesSd81P(c,['entre les','2 battants'],860,330,44,{z:zoom(T,tBattants2,.45),coul:BLEU});
       if(T>=tGauche2) etiquetteME(c,'à gauche',260,650,46,{z:zoom(T,tGauche2,.45),coul:ORANGE});
       if(T>=tDroite2) etiquetteME(c,'à droite',540,650,46,{z:zoom(T,tDroite2,.45),coul:ORANGE});
       tab.maj(); return; }
@@ -157,12 +157,12 @@ FILMS['symetrie-defi']=function(outils){
     axeRSA(c,mx,SQ.y-d,mx,SQ.y+SQ.h+d,{u,lw:6}); axeRSA(c,SQ.x-d,my,SQ.x+SQ.w+d,my,{u,lw:6});
     axeRSA(c,SQ.x-d*.7,SQ.y-d*.7,SQ.x+SQ.w+d*.7,SQ.y+SQ.h+d*.7,{u,lw:6,coul:'#7048e8',lueur:lD}); axeRSA(c,SQ.x-d*.7,SQ.y+SQ.h+d*.7,SQ.x+SQ.w+d*.7,SQ.y-d*.7,{u,lw:6,coul:'#7048e8',lueur:lD});
     if(T>=tRect1){ const v=entreE(T,tRect1,tDeuxRect1+.5); axeRSA(c,rx,RE.y-d,rx,RE.y+RE.h+d,{u:v,lw:6}); axeRSA(c,RE.x-d,ry,RE.x+RE.w+d,ry,{u:v,lw:6}); }
-    if(T>=tQuatre1) etiquetteME(c,'4 axes',148,490,48,{z:zoom(T,tQuatre1,.45),coul:VERT});
+    if(T>=tQuatre1) etiquetteME(c,'4 axes',148,490,44,{z:zoom(T,tQuatre1,.45),coul:VERT});
     else etiquetteME(c,'carrée',148,490,46,{coul:BLEU});
-    if(T>=tDeuxRect1) etiquetteME(c,'2 axes',387,490,48,{z:zoom(T,tDeuxRect1,.45),coul:VERT});
+    if(T>=tDeuxRect1) etiquetteME(c,'2 axes',387,490,44,{z:zoom(T,tDeuxRect1,.45),coul:VERT});
     else etiquetteME(c,'rectangle',387,490,42,{coul:BLEU});
     if(T>=tQuatreM1){ const s=T>=tDeuxM1?(T>=tDeuxP1?'4 − 2 = 2':'4 − 2'):(T>=tMoins1?'4 −':'4'); ecrire(c,s,256,66,76,ROUGE); }
-    if(T>=tCotes1) etiquetteLignesSd81P(c,[`4 côtés égaux${NBSP}:`,'les diagonales',T>=tDiag1?'sont des axes':''].filter(Boolean),256,T>=tDiag1?618:595,40,{z:zoom(T,tCotes1,.45),coul:'#5f3dc4',lueur:T>=tDiag1?1:0});
+    if(T>=tCotes1) etiquetteLignesSd81P(c,[`4 côtés égaux${NBSP}:`,'les diagonales',T>=tDiag1?'sont des axes':''].filter(Boolean),256,T>=tDiag1?620:595,34,{z:zoom(T,tCotes1,.45),coul:'#5f3dc4',lueur:T>=tDiag1?1:0});
   }
   /* Q2 (x < 512) : le plan d'Antoine sur quadrillage ; la barre part de l'axe, 3 carreaux vers la gauche ; son reflet */
   function question2(c,T){ const enR=T>=r2, G={x:36,y:125,s:72,cols:6,rows:4}, ax=G.x+3*G.s, yb=G.y+1.5*G.s;
