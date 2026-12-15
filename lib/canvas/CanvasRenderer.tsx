@@ -4,6 +4,8 @@
 import type { CanvasFigure } from "@/lib/tutor-v4/types";
 
 import TriangleCanvas from "./TriangleCanvas";
+import GsEspaceCanvas from "./GsEspaceCanvas";
+import GsTempsCanvas from "./GsTempsCanvas";
 import QuadrilatereCanvas from "./QuadrilatereCanvas";
 import FigureLibreCanvas from "./FigureLibreCanvas";
 import DroiteGradueeCanvas from "./DroiteGradueeCanvas";
@@ -66,6 +68,12 @@ export default function CanvasRenderer({ figure }: Props) {
   if (!figure) return null;
 
   switch (figure.kind) {
+    // Se repérer dans l'espace et le temps (grande section) : sur, sous, gauche, droite, flèches ; jours, date, saisons, sablier.
+    case "gs_espace":
+      return <GsEspaceCanvas figure={figure} />;
+    case "gs_temps":
+      return <GsTempsCanvas figure={figure} />;
+
     case "triangle":
       return <TriangleCanvas figure={figure} />;
 

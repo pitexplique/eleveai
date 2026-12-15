@@ -2408,6 +2408,9 @@ export type ArbreTriCanvasData = {
 };
 
 export type CanvasFigure =
+  // 15/12/2026, grande section : se repérer dans l'espace et le temps (lib/canvas/gs-reperes.ts).
+  | import("@/lib/canvas/gs-reperes").GsEspaceCanvasData
+  | import("@/lib/canvas/gs-reperes").GsTempsCanvasData
   | DemiPlanCanvasData
   | DeuxAnglesCanvasData
   | ConstructionCanvasData
