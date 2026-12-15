@@ -73,16 +73,16 @@ FILMS['axe-symetrie']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     jardinAx78E(c);
     if(T>=com){ /* à toi : une feuille et une fleur, côte à côte ; « axe ? » */
-      feuilleAx78(c,320,330,1); fleurFaceAx78(c,740,290,1.2);
+      feuilleAx78(c,320,330,1); fleurFaceAx78(c,770,290,1.2);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,70,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tFeuilleC) etiquetteME(c,'une feuille',320,575,50,{z:zoom(T,tFeuilleC,.45),coul:VERT});
-      if(T>=tFleurC) etiquetteME(c,'une fleur',740,575,50,{z:zoom(T,tFleurC,.45),coul:'#9c36b5'});
-      if(T>=tAxeC) etiquetteME(c,`axe${NBSP}?`,528,665,58,{z:zoom(T,tAxeC,.45),coul:ROSE,lueur:1});
+      if(T>=tFleurC) etiquetteME(c,'une fleur',770,575,50,{z:zoom(T,tFleurC,.45),coul:'#9c36b5'});
+      if(T>=tAxeC) etiquetteME(c,`axe${NBSP}?`,528,300,52,{z:zoom(T,tAxeC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q){ /* le papillon en grand ; en réponse : plié le long du corps, puis il s'envole */
-      if(T<r){ fleurAx78(c,CX,CY+260,.8); pap(c); if(T>=tAxeQ) etiquetteME(c,`où est l'axe${NBSP}?`,528,650,56,{z:zoom(T,tAxeQ,.45),coul:ROSE}); tab.maj(); return; }
-      fleurAx78(c,CX,CY+260,.8);
+      /* (relecture HD) plus de grande fleur sous le papillon en question / réponse : elle passait sous les étiquettes du bas */
+      if(T<r){ pap(c); if(T>=tAxeQ) etiquetteME(c,`où est l'axe${NBSP}?`,528,650,56,{z:zoom(T,tAxeQ,.45),coul:ROSE}); tab.maj(); return; }
       const p=T<tSym?douxE(entreE(T,tPlie,tSup+.3)):1-douxE(entreE(T,tSym,tSym+.6));
       if(T<tSym+.6) pliageRSA(c,CX,k=>pap(k),{p,cote:'droite'});
       else { const v=T-(tSym+.6), dy=-Math.min(90,v*60); papillonAx78(c,CX,CY+dy,1,{bat:(Math.sin(v*9)+1)/2}); }
