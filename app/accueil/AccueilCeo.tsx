@@ -16,7 +16,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import BandeauEnquete from "@/components/enquetes/BandeauEnquete";
+import BandeauNoel from "@/components/accueil/BandeauNoel";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces, { ACCES_CAHIERS } from "@/components/accueil/TuilesAcces";
 import PastilleCahiers from "@/components/accueil/PastilleCahiers";
@@ -143,7 +143,10 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
               29/11 soir (« correctif 4 et 5 ») : SOUS les chiffres, pour que la preuve remonte sur téléphone. */}
           {/* 09/12, Frédéric : le bandeau des fêtes (BandeauNoel) est enlevé de l'accueil ;
               à sa place, la pilule de l'enquête de satisfaction. RETOUR ARRIÈRE : <BandeauNoel />. */}
-          <BandeauEnquete />
+          {/* 15/12, Frédéric : « enlever donne ton avis au début de la page d'accueil » et le remplacer
+              par « Ti Margo aime toutes les fêtes » (« on l'avait mis avant, on l'a enlevé ») : le
+              bandeau des fêtes revient ; l'avis reste plus bas, dans « Avis certifiés » (BoutonEnquete). */}
+          <BandeauNoel />
           {/* 12/12 (« 1 2 et 3 ») : les cahiers de vacances, seulement pendant les vacances. */}
           <PastilleCahiers />
           {/* 13/12 (Bertrand) : un cyclone en cours → pastille vers le simulateur ; sinon rien. */}
