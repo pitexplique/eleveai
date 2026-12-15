@@ -124,8 +124,14 @@ FILMS['algo-defi']=function(outils){
   const rep=[phraseE('2 × 8 = 16',[tDeux2,tFois2,tHuit2,tSeize,tSeize])];
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#2f9e44"/>`+
-    `<rect x="55" y="130" width="220" height="130" fill="#40c057" stroke="#fff" stroke-width="8"/>`+
-    `<text x="165" y="95" font-family="Segoe UI" font-weight="900" font-size="56" text-anchor="middle" fill="#fff">2 × ?</text></svg>`;
+    `<rect x="60" y="130" width="200" height="120" fill="#40c057"/><line x1="100" y1="130" x2="100" y2="250" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><line x1="140" y1="130" x2="140" y2="250" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><line x1="180" y1="130" x2="180" y2="250" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><line x1="220" y1="130" x2="220" y2="250" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><line x1="60" y1="170" x2="260" y2="170" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><line x1="60" y1="210" x2="260" y2="210" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>`+
+    `<path d="M60 250 H260 V130" fill="none" stroke="#ffd43b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<path d="M260 130 H60 V250" fill="none" stroke="#ff922b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`+
+    `<circle cx="60" cy="250" r="17" fill="#2f9e44" stroke="#fff" stroke-width="5"/>`+
+    `<text x="160" y="288" font-family="Segoe UI" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">5</text>`+
+    `<text x="290" y="202" font-family="Segoe UI" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">3</text>`+
+    `<rect x="70" y="28" width="190" height="78" rx="16" fill="#fff9db" stroke="#868e96" stroke-width="4"/>`+
+    `<text x="165" y="88" font-family="Segoe UI" font-weight="900" font-size="54" text-anchor="middle" fill="#2b8a3e">2 × ?</text></svg>`;
   poserMiniature(outils,q-.3,`Combien<br>de cases${NBSP}?`,miniC);
   return { clips,FIN,titre:'Le tour du terrain',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
