@@ -148,6 +148,38 @@ export default function CahiersVacancesIndexPage() {
           </span>
         </a>
 
+        {/* Le cahier de 6e en PDF (15/12/2026) pour les 6e en difficulté : thème jeu vidéo
+            et vélo, nombres, fractions, probabilités, symétrie centrale.
+            `python manim/cahier_6e_vacances.py`. */}
+        <a
+          id="6e-pdf"
+          href="/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf"
+          target="_blank"
+          rel="noopener"
+          className="group relative mt-6 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-violet-500 to-purple-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
+        >
+          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
+          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🎮</span>
+          <div className="relative z-10 flex-1">
+            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+              À imprimer · élèves de 6e · reprendre confiance
+            </span>
+            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances de 6e</h2>
+            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
+              Comme un jeu vidéo : 3 mondes, 15 niveaux, un boss à battre. La droite graduée, les
+              fractions (roues de vélo, pizzas, batteries), les chances avec les billes et les dés, la
+              symétrie centrale en pixel art.
+            </p>
+            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
+              15 niveaux · 3 mondes · 21 pages
+            </p>
+          </div>
+          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
+            <Download className="h-4 w-4" />
+            Ouvrir le PDF
+          </span>
+        </a>
+
         {/* Cartes des cahiers.
             ⚠️ `LienPrefetchSurvol` ET NON `Link` : 15 cartes préchargées d'office,
             c'était ~1,1 Mo par visite et 15 lectures ISR facturées pour un seul
