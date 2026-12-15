@@ -138,7 +138,7 @@ FILMS['symetrique-point']=function(outils){
     if(enR&&T>=tLigne1) coulL.C=VERT;
     ['A','B','C'].forEach(L=>{ if(T<tL[L]) return; const [x,y]=PT[L], perce=enR&&L==='C'&&T>=tLigne1;
       if(perce) oeilletHg80(c,x,y,{r:13,coul:ROUGE,lueur:1}); else { c.fillStyle='#fff'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); c.stroke(); }
-      choixSurDessinRSA(c,L,x,y,{cote:L==='B'?[30,26]:[0,-38],r:22,coul:coulL[L],lueur:perce?1:0}); });
+      choixSurDessinRSA(c,L,x,y,{cote:L==='B'?[30,26]:(L==='C'?[34,-34]:[0,-38]),r:22,coul:coulL[L],lueur:perce?1:0}); });
     if(!enR){
       if(T>=tDeuxQ1) compteHg80(c,R,2,4,2,(T-tDeuxQ1)/.3,{taille:42,dy:-38});
       if(T>=tGaucheQ1) etiquetteME(c,"à 2 carreaux de l'axe",290,64,40,{z:zoom(T,tGaucheQ1,.45),coul:ORANGE});
@@ -167,9 +167,9 @@ FILMS['symetrique-point']=function(outils){
       return; }
     if(T>=tTroisA2) texteRSA(c,'3',(px+xa)/2,yF-34,44,'#1864ab');
     if(T>=tTroisB2) texteRSA(c,'3',(qx+xa)/2,yF-34,44,'#1864ab');
-    if(T>=tSix2){ const s=T>=tTroisB2?'6 = 3 + 3':(T>=tPlus2?'6 = 3 +':(T>=tTroisA2?'6 = 3':'6')); ecrire(c,s,256,520,72,VERT); }
-    if(T>=tDist2) etiquetteME(c,`✗ C${NBSP}: 6, entre les 2 points`,256,604,38,{z:zoom(T,tDist2,.45),coul:ROUGE});
-    if(T>=tDouze2) etiquetteME(c,T>=tDouble2?`✗ B${NBSP}: 12, le double`:`✗ B${NBSP}: 12`,256,672,38,{z:zoom(T,tDouze2,.45),coul:ROUGE});
+    if(T>=tSix2){ const s=T>=tTroisB2?'6 = 3 + 3':(T>=tPlus2?'6 = 3 +':(T>=tTroisA2?'6 = 3':'6')); ecrire(c,s,256,512,72,VERT); }
+    if(T>=tDist2) etiquetteME(c,`✗ C${NBSP}: 6, entre les 2 points`,256,594,36,{z:zoom(T,tDist2,.45),coul:ROUGE});
+    if(T>=tDouze2) etiquetteME(c,T>=tDouble2?`✗ B${NBSP}: 12, le double`:`✗ B${NBSP}: 12`,256,664,36,{z:zoom(T,tDouze2,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
