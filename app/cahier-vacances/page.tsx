@@ -100,6 +100,12 @@ const PDFS = [
     texte: "3 mondes, 3 boss : relatifs, fractions, pourcentages, calcul littéral, angles, symétrie centrale, volumes et Scratch.",
     duree: "15 niveaux · corrigé en ligne · 22 pages",
   },
+  {
+    id: "3e-pdf", img: "/cahier-vacances/3e/apercu.webp", href: "/cahier-vacances/3e/mon-cahier-de-vacances-3e.pdf", emoji: "🎓",
+    grad: "from-sky-700 to-slate-900", niveau: "Élèves de 3e · vers la seconde", titre: "Mon cahier de 3e",
+    texte: "Mission brevet en 3 missions : puissances, équations, fonctions, Pythagore, Thalès, trigo, volumes, stats et probas.",
+    duree: "15 jours · corrigé en ligne · 22 pages",
+  },
 ];
 
 /* Les ancres des tuiles de l'accueil (12/12/2026, `ACCES_CAHIERS`) : la première
@@ -170,7 +176,7 @@ export default function CahiersVacancesIndexPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={c.img}
-                  alt={`Aperçu : ${c.titre.toLowerCase()}, la couverture et deux pages`}
+                  alt={`Aperçu de « ${c.titre} » : la couverture et deux pages`}
                   width={900}
                   height={640}
                   loading="lazy"
@@ -213,6 +219,10 @@ export default function CahiersVacancesIndexPage() {
             <a href="/cahier-vacances/5e/corrige-5e.pdf" target="_blank" rel="noopener"
               className="underline decoration-orange-400 underline-offset-4 hover:text-orange-700">
               5e
+            </a>
+            <a href="/cahier-vacances/3e/corrige-3e.pdf" target="_blank" rel="noopener"
+              className="underline decoration-sky-500 underline-offset-4 hover:text-sky-800">
+              3e
             </a>
           </p>
         </section>
