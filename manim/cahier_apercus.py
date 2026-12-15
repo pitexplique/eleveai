@@ -28,7 +28,7 @@ CAHIERS = {
     "6e-maths": ("niveau-05", "monde-1"),
     "5e": ("niveau-06", "monde-2"),
     "4e": ("niveau-07", "monde-2"),
-    "3e": ("jour-08", "mission-2"),
+    "3e": ("jour-05", "mission-1"),
 }
 
 L, H = 900, 640  # l'image finale (affichée ~ 300 px de large : nette sur écran Retina)

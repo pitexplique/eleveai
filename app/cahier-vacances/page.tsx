@@ -101,16 +101,16 @@ const PDFS = [
     duree: "16 niveaux · corrigé en ligne · 24 pages",
   },
   {
-    id: "4e-pdf", img: "/cahier-vacances/4e/apercu.webp", href: "/cahier-vacances/4e/mon-cahier-de-vacances-4e.pdf", emoji: "📱",
+    id: "4e-pdf", img: "/cahier-vacances/4e/apercu.webp", href: "/cahier-vacances/4e/mon-cahier-de-vacances-4e.pdf", emoji: "🎧",
     grad: "from-pink-500 to-rose-700", niveau: "Élèves de 4e · vers la 3e", titre: "Mon cahier de 4e",
-    texte: "Téléphone, e-sport, escape game : puissances, équations, Pythagore, Thalès, cosinus, pourcentages, stats et probas.",
-    duree: "15 niveaux · corrigé en ligne · 22 pages",
+    texte: "4 mondes, 4 boss : musique, jeux vidéo, basket et surf à La Réunion. Puissances, équations, Pythagore, Thalès, cosinus, pourcentages, stats et probas.",
+    duree: "16 niveaux · corrigé en ligne · 24 pages",
   },
   {
-    id: "3e-pdf", img: "/cahier-vacances/3e/apercu.webp", href: "/cahier-vacances/3e/mon-cahier-de-vacances-3e.pdf", emoji: "🎓",
+    id: "3e-pdf", img: "/cahier-vacances/3e/apercu.webp", href: "/cahier-vacances/3e/mon-cahier-de-vacances-3e.pdf", emoji: "🏄",
     grad: "from-sky-700 to-slate-900", niveau: "Élèves de 3e · vers la seconde", titre: "Mon cahier de 3e",
-    texte: "Mission brevet en 3 missions : puissances, équations, fonctions, Pythagore, Thalès, trigo, volumes, stats et probas.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    texte: "Mission brevet en 4 missions : surf à La Réunion, basket, musique et jeux vidéo. Pythagore, Thalès, trigo, équations, fonctions, volumes, stats et probas.",
+    duree: "16 jours · corrigé en ligne · 24 pages",
   },
 ];
 
