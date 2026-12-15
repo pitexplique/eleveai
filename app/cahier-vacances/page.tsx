@@ -118,6 +118,36 @@ export default function CahiersVacancesIndexPage() {
           </span>
         </a>
 
+        {/* Le cahier du CP en PDF (15/12/2026), même gabarit que celui de Noël :
+            `python manim/cahier_cp_vacances.py`. */}
+        <a
+          id="cp-pdf"
+          href="/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf"
+          target="_blank"
+          rel="noopener"
+          className="group relative mt-6 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 to-blue-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
+        >
+          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
+          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🌻</span>
+          <div className="relative z-10 flex-1">
+            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+              À imprimer · élèves de CP · vers le CE1
+            </span>
+            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances du CP</h2>
+            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
+              Le jardin, la forêt, la mer : un badge par jour. Calculs, doubles, l&apos;heure, les euros,
+              les sons (ou, on, ch, oi…), de petites histoires à lire et la cursive, avec Ti Margo.
+            </p>
+            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
+              15 jours · 3 semaines · 21 pages
+            </p>
+          </div>
+          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
+            <Download className="h-4 w-4" />
+            Ouvrir le PDF
+          </span>
+        </a>
+
         {/* Cartes des cahiers.
             ⚠️ `LienPrefetchSurvol` ET NON `Link` : 15 cartes préchargées d'office,
             c'était ~1,1 Mo par visite et 15 lectures ISR facturées pour un seul

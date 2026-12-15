@@ -186,13 +186,13 @@ def horloge(d, cx, cy, r, heure):
 
 
 # ── EN-TÊTE ET BAS DE PAGE ────────────────────────────────────────────────────
-def en_tete(img, d, sem, jour, bonjour):
+def en_tete(img, d, sem, jour, bonjour, decor="🎄"):
     t = f"Semaine {sem}  ·  Jour {jour}"
     f = police("ariblk.ttf", 70)
     larg = d.textlength(t, font=f) + 110
     d.rounded_rectangle([MARGE, 130, MARGE + larg, 270], radius=70, fill=ORANGE)
     d.text((MARGE + 55, 150), t, font=f, fill=BLANC)
-    emoji(img, "🎄", MARGE + larg + 90, 200, 120)
+    emoji(img, decor, MARGE + larg + 90, 200, 120)
     wm = margo(img, W - MARGE - 330, 90, 470)
     bulle(d, MARGE, 330, W - MARGE - wm + 40, 510, bonjour)
     return 600
@@ -472,7 +472,7 @@ ACTIVITES = {
 def page_jour(jour):
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
-    y = en_tete(img, d, jour["sem"], jour["jour"], jour["bonjour"]) + 40
+    y = en_tete(img, d, jour["sem"], jour["jour"], jour["bonjour"], jour.get("decor", "🎄")) + 40
     y_fin = H - 470
     ecart = 45
     acts = jour["activites"]
@@ -574,7 +574,10 @@ def fin_de_semaine(s):
         d.rounded_rectangle([MARGE, y, W - MARGE, y + 240], radius=50, fill=(236, 252, 243),
                             outline=VERT, width=7)
         emoji(img, e, MARGE + 140, y + 120, 140)
-        d.text((MARGE + 270, y + 70), t, font=police("ariblk.ttf", 84), fill=VERT_FONCE)
+        f = police("ariblk.ttf", 84)
+        while d.textlength(t, font=f) > W - 2 * MARGE - 270 - 260:
+            f = police("ariblk.ttf", f.size - 4)
+        d.text((MARGE + 270, y + 120 - f.size * 0.6), t, font=f, fill=VERT_FONCE)
         d.rounded_rectangle([W - MARGE - 210, y + 45, W - MARGE - 60, y + 195], radius=24,
                             outline=VERT_FONCE, width=10, fill=BLANC)
     pied(d, "Je montre ma page à quelqu'un que j'aime !")
