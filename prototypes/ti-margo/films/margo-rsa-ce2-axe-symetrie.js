@@ -94,9 +94,10 @@ FILMS['axe-symetrie']=function(outils){
 
     /* l'accroche : le papillon posé sur sa fleur ; « pareil des deux côtés » */
     fleurAx78(c,CX,CY+260,.8); papillonAx78(c,CX,CY+20,.82);
-    if(T>=tPap0) etiquetteME(c,'un papillon',528,62,56,{z:zoom(T,tPap0,.45),coul:ORANGE});
+    if(T>=tPap0&&T<tCotes0) etiquetteME(c,'un papillon',528,80,56,{z:zoom(T,tPap0,.45),coul:ORANGE});
     if(T>=tAiles0){ const u=entreE(T,tAiles0,tAiles0+.5); haloRSA(c,CX-110,CY-20,60*u,1); haloRSA(c,CX+110,CY-20,60*u,1); papillonAx78(c,CX,CY+20,.82); }
-    if(T>=tCotes0) etiquetteME(c,'pareil des 2 côtés',528,655,54,{z:zoom(T,tCotes0,.45),coul:BLEU,lueur:1});
+    /* (re-HD) en haut, à la place de « un papillon » : en bas elle cachait la fleur où le papillon est posé */
+    if(T>=tCotes0) etiquetteME(c,'pareil des 2 côtés',528,80,54,{z:zoom(T,tCotes0,.45),coul:BLEU,lueur:1});
     tab.maj();
   }
 
