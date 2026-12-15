@@ -155,9 +155,13 @@ def chiffres(*l):
 
 def act_chiffres(img, d, y0, a):
     haut_z, bas_z = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a["consigne"], "✏️")
-    gs = [N.assembler(t) for t in a["items"]]
+    # L espace des milliers doublé : « 1 250 » se lisait presque « 1250 » (le 1 est étroit).
+    gs = [N.assembler(t.replace(" ", "  ")) for t in a["items"]]
     haut = max(2, math.ceil(max(g["haut"] for g in gs) + 0.15))
     il = min(14 * N.MM, (bas_z - haut_z - 40) / haut)
+    # Au moins le modèle + 1 copie grise dans chaque moitié (« 4 705 » n'en avait aucune).
+    moitie = (W - 2 * MARGE - 120) / len(gs)
+    il = min(il, min((moitie - 60) / (2 * (g["largeur"] + 1.6) + 0.9) for g in gs))
     y_base = haut_z + (bas_z - haut_z - haut * il) / 2 + haut * il
     x0, x1 = MARGE + 60, W - MARGE - 60
     N.reglure(d, x0, x1, y_base, il, haut, 0)
@@ -165,7 +169,7 @@ def act_chiffres(img, d, y0, a):
     moitie = (x1 - x0) / len(gs)
     for k, g in enumerate(gs):
         bx = x0 + k * moitie + il * 0.6
-        pas = (g["largeur"] + 1.1) * il
+        pas = (g["largeur"] + 1.6) * il
         nb = int((x0 + (k + 1) * moitie - bx - il * 0.3) / pas)
         for i in range(nb):
             if i == 0:
