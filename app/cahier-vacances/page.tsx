@@ -4,9 +4,9 @@ import { ArrowLeft, Download, Heart, Printer, Sparkles } from "lucide-react";
 import LienPrefetchSurvol from "@/components/LienPrefetchSurvol";
 
 export const metadata: Metadata = {
-  title: "Cahiers de vacances à imprimer (PDF gratuit) — CM2, 6e, 5e",
+  title: "Cahiers de vacances à imprimer (PDF gratuit) — du CP au Bac",
   description:
-    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CM1 à la 5e, un voyage à La Réunion avec Ti Margo le margouillat.",
+    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer (Noël, CP, 6e).",
   keywords: [
     "cahier de vacances à imprimer",
     "cahier de vacances PDF gratuit",
@@ -14,14 +14,15 @@ export const metadata: Metadata = {
     "cahier de vacances 6e",
     "cahier de vacances 5e",
     "réviser l'été",
-    "cahier de vacances La Réunion",
+    "cahier de vacances CP",
+    "cahier de vacances Noël",
     "EleveAI",
   ],
   alternates: { canonical: "/cahier-vacances" },
   openGraph: {
     title: "Cahiers de vacances à imprimer (PDF gratuit) — EleveAI",
     description:
-      "Une page par jour pendant 6 semaines : maths, français, vocabulaire et défis, à imprimer avec les corrigés. Du CM1 à la 5e, avec Ti Margo.",
+      "Une page par jour : maths, français, vocabulaire et défis, à imprimer avec les corrigés. Du CP au Bac, avec Ti Margo.",
     url: "/cahier-vacances",
     type: "website",
     siteName: "EleveAI",
@@ -49,6 +50,28 @@ const cahiers = [
   { slug: "aider-mon-enfant",  niveau: "Pour les parents",   titre: "Aider mon enfant",  theme: "(Re)découvrir l'école d'aujourd'hui pour mieux l'accompagner", emoji: "👨‍👩‍👧", grad: "from-teal-500 to-slate-700", duree: "15 jours · 3 semaines" },
 ];
 
+/* Les cahiers en PDF (voir la section « Nouveau » plus bas). */
+const PDFS = [
+  {
+    id: "noel", href: "/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf", emoji: "🎄",
+    grad: "from-emerald-500 to-green-700", niveau: "Noël · CP-CE1 · ULIS", titre: "Mon cahier de Noël",
+    texte: "Compter, ajouter, les formes, les euros, l'heure, la cursive et les premiers mots.",
+    duree: "24 jours · 33 pages",
+  },
+  {
+    id: "cp-pdf", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
+    grad: "from-sky-500 to-blue-700", niveau: "Élèves de CP · vers le CE1", titre: "Mon cahier du CP",
+    texte: "Un badge par jour : calculs, doubles, l'heure, les euros, les sons, de petites histoires et la cursive.",
+    duree: "15 jours · 21 pages",
+  },
+  {
+    id: "6e-pdf", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
+    grad: "from-violet-500 to-purple-700", niveau: "6e · reprendre confiance", titre: "Mon cahier de 6e",
+    texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
+    duree: "21 niveaux · corrigés · 33 pages",
+  },
+];
+
 /* Les ancres des tuiles de l'accueil (12/12/2026, `ACCES_CAHIERS`) : la première
    carte de chaque groupe porte l'ancre du groupe. */
 const ANCRES: Record<string, string> = {
@@ -73,121 +96,74 @@ export default function CahiersVacancesIndexPage() {
         <header className="mt-8 text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-amber-700">
             <Sparkles className="h-4 w-4" />
-            Spécial été · à imprimer · gratuit
+            À imprimer · gratuit · du CP au Bac
           </p>
           <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
             Les cahiers de vacances EleveAI
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base font-semibold leading-7 text-slate-600">
-            Une page par jour pendant 6 semaines : maths, français, un mot, un
-            geste numérique et un défi — avec, chaque jour, un défi ★★★★★ pour
-            les champions. Le tout à imprimer, corrigés inclus, et un voyage à
-            La Réunion avec Ti Margo le margouillat. 🦎
+            Pour les vacances de Noël comme pour l&apos;été : une page par jour,
+            des défis pour les champions et les corrigés, avec Ti Margo le
+            margouillat. 🦎
           </p>
         </header>
 
-        {/* Le cahier de Noël (12/12/2026) : 6e ULIS / niveau CP-CE1, un PDF direct
-            (`python manim/cahier_noel_ulis.py`). ⚠️ Un <a> et non un Link : c'est un
-            fichier statique, le routeur ne doit pas tenter d'y naviguer. */}
-        <a
-          id="noel"
-          href="/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf"
-          target="_blank"
-          rel="noopener"
-          className="group relative mt-10 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500 to-green-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
-        >
-          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
-          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🎄</span>
-          <div className="relative z-10 flex-1">
-            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
-              Spécial Noël · niveau CP-CE1 · ULIS
+        {/* ⭐ Les cahiers en PDF (15/12/2026), au graphisme du cahier de Noël que les
+            élèves ont ADORÉ : `python manim/cahier_noel_ulis.py`, `cahier_cp_vacances.py`,
+            `cahier_6e_vacances.py`. Côte à côte pour ne pas repousser les classes trop bas.
+            ⚠️ Des <a> et non des Link : ce sont des fichiers statiques. `id="noel"` sert
+            aux tuiles de l'accueil (`ACCES_CAHIERS`). */}
+        <section className="mt-10" aria-labelledby="titre-pdf">
+          <h2 id="titre-pdf" className="flex items-center gap-2 text-xl font-black text-slate-900">
+            <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
+              Nouveau
             </span>
-            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances de Noël</h2>
-            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
-              Pour réussir et prendre confiance : compter, ajouter, les formes, les euros, l&apos;heure,
-              tracer les lettres en cursive et lire ses premiers mots, avec Ti Margo. Une médaille
-              chaque semaine et un diplôme à la fin.
-            </p>
-            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
-              24 jours · 6 semaines · 33 pages
-            </p>
+            Les cahiers PDF, testés en classe
+          </h2>
+          <p className="mt-1 text-sm font-semibold text-slate-600">
+            Une page par jour, de gros caractères, des étoiles à colorier, une médaille par semaine et
+            un diplôme à la fin. Il suffit d&apos;ouvrir et d&apos;imprimer.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {PDFS.map((c) => (
+              <a
+                key={c.id}
+                id={c.id}
+                href={c.href}
+                target="_blank"
+                rel="noopener"
+                className={`group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
+              >
+                <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/25 blur-2xl" />
+                <span className="relative z-10 text-5xl drop-shadow-md" aria-hidden="true">{c.emoji}</span>
+                <span className="relative z-10 mt-3 inline-block w-fit rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+                  {c.niveau}
+                </span>
+                <h3 className="relative z-10 mt-2 text-xl font-black leading-tight drop-shadow-sm">{c.titre}</h3>
+                <p className="relative z-10 mt-1 flex-1 text-sm font-semibold leading-snug text-white/90">{c.texte}</p>
+                <p className="relative z-10 mt-3 text-[11px] font-black uppercase tracking-wider text-white/80">{c.duree}</p>
+                <span className="relative z-10 mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-900 shadow-md">
+                  <Download className="h-4 w-4" />
+                  Ouvrir le PDF
+                </span>
+              </a>
+            ))}
           </div>
-          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
-            <Download className="h-4 w-4" />
-            Ouvrir le PDF
-          </span>
-        </a>
+          <p className="mt-2 text-right text-sm font-semibold text-slate-600">
+            <a
+              href="/cahier-vacances/6e-maths/corrige-6e.pdf"
+              target="_blank"
+              rel="noopener"
+              className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700"
+            >
+              Le corrigé du cahier de 6e seul (6 pages, pour l&apos;enseignant ou les parents)
+            </a>
+          </p>
+        </section>
 
-        {/* Le cahier du CP en PDF (15/12/2026), même gabarit que celui de Noël :
-            `python manim/cahier_cp_vacances.py`. */}
-        <a
-          id="cp-pdf"
-          href="/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf"
-          target="_blank"
-          rel="noopener"
-          className="group relative mt-6 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-sky-500 to-blue-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
-        >
-          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
-          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🌻</span>
-          <div className="relative z-10 flex-1">
-            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
-              À imprimer · élèves de CP · vers le CE1
-            </span>
-            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances du CP</h2>
-            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
-              Le jardin, la forêt, la mer : un badge par jour. Calculs, doubles, l&apos;heure, les euros,
-              les sons (ou, on, ch, oi…), de petites histoires à lire et la cursive, avec Ti Margo.
-            </p>
-            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
-              15 jours · 3 semaines · 21 pages
-            </p>
-          </div>
-          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
-            <Download className="h-4 w-4" />
-            Ouvrir le PDF
-          </span>
-        </a>
-
-        {/* Le cahier de 6e en PDF (15/12/2026) pour les 6e en difficulté : thème jeu vidéo
-            et vélo, nombres, fractions, probabilités, symétrie centrale.
-            `python manim/cahier_6e_vacances.py`. */}
-        <a
-          id="6e-pdf"
-          href="/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf"
-          target="_blank"
-          rel="noopener"
-          className="group relative mt-6 flex scroll-mt-24 flex-col gap-4 overflow-hidden rounded-3xl bg-gradient-to-br from-violet-500 to-purple-700 p-6 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl sm:flex-row sm:items-center"
-        >
-          <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/25 blur-2xl" />
-          <span className="relative z-10 text-6xl drop-shadow-md" aria-hidden="true">🎮</span>
-          <div className="relative z-10 flex-1">
-            <span className="inline-block rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
-              À imprimer · élèves de 6e · reprendre confiance
-            </span>
-            <h2 className="mt-2 text-2xl font-black drop-shadow-sm">Mon cahier de vacances de 6e</h2>
-            <p className="mt-1 text-sm font-semibold leading-snug text-white/90">
-              Comme un jeu vidéo : 3 mondes, 15 niveaux et 6 niveaux secrets. La droite graduée, les
-              fractions (roues de vélo, pizzas, batteries), les chances avec les billes et les dés, la
-              symétrie centrale en pixel art, les tables, les divisions, Scratch et les cubes en 3D.
-            </p>
-            <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
-              21 niveaux · 3 mondes · corrigés à la fin · 33 pages
-            </p>
-          </div>
-          <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
-            <Download className="h-4 w-4" />
-            Ouvrir le PDF
-          </span>
-        </a>
-        <p className="mt-2 text-right text-sm font-semibold text-slate-600">
-          <a
-            href="/cahier-vacances/6e-maths/corrige-6e.pdf"
-            target="_blank"
-            rel="noopener"
-            className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700"
-          >
-            Le corrigé seul (6 pages, pour l&apos;enseignant ou les parents)
-          </a>
+        <h2 className="mt-12 text-xl font-black text-slate-900">Les cahiers en ligne, classe par classe</h2>
+        <p className="mt-1 text-sm font-semibold text-slate-600">
+          Une page par jour : maths, français, un mot, un geste numérique et un défi, avec les corrigés.
         </p>
 
         {/* Cartes des cahiers.
@@ -195,7 +171,7 @@ export default function CahiersVacancesIndexPage() {
             c'était ~1,1 Mo par visite et 15 lectures ISR facturées pour un seul
             cahier ouvert — en plus de rendre les chiffres par cahier illisibles
             dans Vercel. Le composant précharge au survol. Voir son en-tête. */}
-        <section className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cahiers.map((c) => (
             <div key={c.slug} id={ANCRES[c.slug]} className="flex scroll-mt-24">
             <LienPrefetchSurvol
