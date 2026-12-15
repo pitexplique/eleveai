@@ -94,6 +94,12 @@ const PDFS = [
     texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
     duree: "21 niveaux · corrigé en ligne · 28 pages",
   },
+  {
+    id: "5e-pdf", img: "/cahier-vacances/5e/apercu.webp", href: "/cahier-vacances/5e/mon-cahier-de-vacances-5e.pdf", emoji: "🧱",
+    grad: "from-amber-500 to-orange-700", niveau: "Élèves de 5e · vers la 4e", titre: "Mon cahier de 5e",
+    texte: "3 mondes, 3 boss : relatifs, fractions, pourcentages, calcul littéral, angles, symétrie centrale, volumes et Scratch.",
+    duree: "15 niveaux · corrigé en ligne · 22 pages",
+  },
 ];
 
 /* Les ancres des tuiles de l'accueil (12/12/2026, `ACCES_CAHIERS`) : la première
@@ -203,6 +209,10 @@ export default function CahiersVacancesIndexPage() {
             <a href="/cahier-vacances/6e-maths/corrige-6e.pdf" target="_blank" rel="noopener"
               className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700">
               6e
+            </a>
+            <a href="/cahier-vacances/5e/corrige-5e.pdf" target="_blank" rel="noopener"
+              className="underline decoration-orange-400 underline-offset-4 hover:text-orange-700">
+              5e
             </a>
           </p>
         </section>

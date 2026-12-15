@@ -7,7 +7,8 @@
 # Les pages viennent de `public/cahier-vacances/<dossier>/pages/` (PNG au tiers,
 # regénérées par chaque cahier) : lancer ce script APRÈS les cahiers.
 #
-# USAGE : python manim/cahier_apercus.py   → public/cahier-vacances/<dossier>/apercu.webp
+# USAGE : python manim/cahier_apercus.py [dossier ...]   → public/cahier-vacances/<dossier>/apercu.webp
+#         (sans argument : tous les cahiers ; ex. `python manim/cahier_apercus.py 5e`)
 
 from pathlib import Path
 
@@ -25,6 +26,7 @@ CAHIERS = {
     "cm1": ("s1-j2", "99-diplome"),
     "cm2": ("s1-j2", "99-diplome"),
     "6e-maths": ("niveau-05", "monde-1"),
+    "5e": ("niveau-06", "monde-2"),
 }
 
 L, H = 900, 640  # l'image finale (affichée ~ 300 px de large : nette sur écran Retina)
@@ -62,5 +64,7 @@ def apercu(dossier, gauche, droite):
 
 
 if __name__ == "__main__":
-    for d, (g, dr) in CAHIERS.items():
-        apercu(d, g, dr)
+    import sys
+
+    for d in sys.argv[1:] or CAHIERS:
+        apercu(d, *CAHIERS[d])
