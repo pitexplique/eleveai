@@ -74,7 +74,7 @@ FILMS['coder']=function(outils){
     sableCr83E(c,G); depart(c);
     if(T<r){ /* accroche et question : 3 → puis 1 ← ; le crabe finit sur la case (3, 2) */
       const u1=T<q?douxE(entreE(T,tTrois0,tDroite0+.4)):1, u2=T<q?douxE(entreE(T,tUne0,tGauche0+.3)):1;
-      if(u1>0) fl(c,1,2,1+3*u1,2,1,ORANGE,36); if(u2>0) fl(c,4,2,4-u2,2,1,BLEU,-78);
+      if(u1>0) fl(c,1,2,1+3*u1,2,1,ORANGE,74); if(u2>0) fl(c,4,2,4-u2,2,1,BLEU,-78);
       const [x,y]=caseCr83(G,1+3*u1-u2,2); crabeCr83E(c,x,y,{pas:T});
       if(T<q){ if(T>=tTrois0) carte(c,T>=tUne0?'3 →, 1 ←':'3 →',{z:zoom(T,T>=tUne0?tUne0:tTrois0,.45)});
         if(T>=tCote0&&T<tTrois0) etiquetteME(c,'il marche de côté',528,86,52,{z:zoom(T,tCote0,.45),coul:ORANGE}); }
@@ -84,9 +84,9 @@ FILMS['coder']=function(outils){
 
     /* réponse : 3 − 1 = 2 ; puis le crabe repart du départ et fait 2 → d'un coup */
     const reprise=T>=tSeul;
-    if(!reprise){ fl(c,1,2,4,2,1,ORANGE,36); fl(c,4,2,3,2,1,BLEU,-78); const [x,y]=caseCr83(G,3,2); crabeCr83E(c,x,y,{pas:T}); }
-    else { const u=douxE(entreE(T,tDeux2,tDroite2+.5)); if(u>0) fl(c,1,2,1+2*u,2,1,VERT,36);
-      if(u>=1){ const [a,b]=caseCr83(G,2,2); etiquetteME(c,'2 →',a,b+100,48,{coul:VERT}); }
+    if(!reprise){ fl(c,1,2,4,2,1,ORANGE,74); fl(c,4,2,3,2,1,BLEU,-78); const [x,y]=caseCr83(G,3,2); crabeCr83E(c,x,y,{pas:T}); }
+    else { const u=douxE(entreE(T,tDeux2,tDroite2+.5)); if(u>0) fl(c,1,2,1+2*u,2,1,VERT,74);
+      if(u>=1){ const [a,b]=caseCr83(G,2,2); etiquetteME(c,'2 →',a,b+148,48,{coul:VERT}); }
       const [x,y]=caseCr83(G,1+2*u,2); crabeCr83E(c,x,y,{pas:T}); }
     const s=T>=tDeuxR?'3 − 1 = 2':(T>=tUnR?'3 − 1':(T>=tMoins?'3 −':(T>=tTroisR?'3':'3 →, 1 ←')));
     if(T<tSeul) carte(c,s,{coul:T>=tTroisR?VERT:'#212529'}); else carte(c,'2 →',{coul:VERT,lueur:1,z:zoom(T,tSeul,.45)});
