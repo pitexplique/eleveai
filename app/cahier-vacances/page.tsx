@@ -171,7 +171,7 @@ export default function CahiersVacancesIndexPage() {
               symétrie centrale en pixel art, les tables, les divisions, Scratch et les cubes en 3D.
             </p>
             <p className="mt-2 text-[11px] font-black uppercase tracking-wider text-white/80">
-              21 niveaux · 3 mondes · 27 pages
+              21 niveaux · 3 mondes · corrigés à la fin · 33 pages
             </p>
           </div>
           <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-black text-slate-900 shadow-md">
@@ -179,6 +179,16 @@ export default function CahiersVacancesIndexPage() {
             Ouvrir le PDF
           </span>
         </a>
+        <p className="mt-2 text-right text-sm font-semibold text-slate-600">
+          <a
+            href="/cahier-vacances/6e-maths/corrige-6e.pdf"
+            target="_blank"
+            rel="noopener"
+            className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700"
+          >
+            Le corrigé seul (6 pages, pour l&apos;enseignant ou les parents)
+          </a>
+        </p>
 
         {/* Cartes des cahiers.
             ⚠️ `LienPrefetchSurvol` ET NON `Link` : 15 cartes préchargées d'office,
