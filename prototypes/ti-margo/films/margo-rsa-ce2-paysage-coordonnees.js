@@ -154,8 +154,8 @@ FILMS['coordonnees']=function(outils){
     if(T>=tUnE1) coupleRSA(c,4,1,256,62,{taille:58,z:zoom(T,tUnE1,.45),lueur:1});
     if(T<tA1){ if(T>=tQuatre1) etiquetteME(c,`→${NBSP}4`,150,640,60,{z:zoom(T,tQuatre1,.45),coul:'#e8590c'});
       if(T>=tUn1) etiquetteME(c,`puis${NBSP}↑${NBSP}1`,340,640,56,{z:zoom(T,tUn1,.45),coul:BLEU}); }
-    else if(T<tC1) etiquetteLignesCo74P(c,[`✗ A${NBSP}: l'ordre`,'inversé'],256,640,44,{z:zoom(T,tA1,.45),coul:ROUGE});
-    else etiquetteLignesCo74P(c,[`✗ C (4${NBSP};${NBSP}4)${NBSP}:`,'trop haut'],256,640,44,{z:zoom(T,tC1,.45),coul:ROUGE});
+    else if(T<tC1) etiquetteLignesCo74P(c,[`✗ A${NBSP}: l'ordre`,'inversé'],256,645,38,{z:zoom(T,tA1,.45),coul:ROUGE});
+    else etiquetteLignesCo74P(c,[`✗ C (4${NBSP};${NBSP}4)${NBSP}:`,'trop haut'],256,645,38,{z:zoom(T,tC1,.45),coul:ROUGE});
   }
   /* Q2 (x < 512) : le bouleau en (2 ; 3) ; trois croisements A (3 ; 2), B (2 ; 1), C (2 ; 3) ; réponse → 2, ↑ 3 : C */
   function question2(c,T){ const enR=T>=r2; clairiereCo74PE(c);
@@ -174,7 +174,7 @@ FILMS['coordonnees']=function(outils){
     if(!enR){ bastienBusteCo74P(c,58,636,.6); if(T>=tQuelQ2) etiquetteME(c,`quel croisement${NBSP}?`,306,640,40,{z:zoom(T,tQuelQ2,.45),coul:ROSE,lueur:1}); return; }
     if(T<tCrois2R){ if(T>=tDeux2R) etiquetteME(c,`→${NBSP}2`,150,640,60,{z:zoom(T,tDeux2R,.45),coul:'#e8590c'});
       if(T>=tTrois2R) etiquetteME(c,`puis${NBSP}↑${NBSP}3`,340,640,56,{z:zoom(T,tTrois2R,.45),coul:BLEU}); }
-    else etiquetteLignesCo74P(c,[`✗ A (3${NBSP};${NBSP}2)${NBSP}:`,"l'ordre inversé"],256,640,44,{z:zoom(T,tCrois2R,.45),coul:ROUGE});
+    else etiquetteLignesCo74P(c,[`✗ A (3${NBSP};${NBSP}2)${NBSP}:`,"l'ordre inversé"],256,645,38,{z:zoom(T,tCrois2R,.45),coul:ROUGE});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
