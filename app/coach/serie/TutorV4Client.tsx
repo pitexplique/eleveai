@@ -845,7 +845,9 @@ export default function TutorV4Page() {
   // dans les conditions de l'épreuve, et tous les items de cette classe sont
   // écrits pour se calculer de tête (les sujets, eux, fournissent un tableau
   // de puissances quand un calcul le demande).
-  const calculatriceAutorisee = matiere === "maths" && classe !== "premiere";
+  // ⛔ 15/12/2026 — pas de calculatrice non plus en grande section : l'enfant
+  // apprend à compter, il ne lit pas encore les touches.
+  const calculatriceAutorisee = matiere === "maths" && classe !== "premiere" && classe !== "gs";
   const [notion, setNotion] = useState("");
   const [urlInitDone, setUrlInitDone] = useState(false);
   const [displayMode, setDisplayMode] = useState<TutorDisplayMode>("simple");
