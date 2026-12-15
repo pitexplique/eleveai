@@ -93,8 +93,8 @@ FILMS['corriger']=function(outils){
       tab.maj(); return; }
     if(T>=er){ /* 01 : une erreur ; on cherche l'instruction fausse */
       cielCo85PE(c); const cl=T>=tErreur1?(Math.sin((T-tErreur1)*8)>0?1:0):0;
-      blocsTe(c,250,170,560,96,T,{ec:[0,0],taille:38});
-      if(T>=tErreur1){ c.strokeStyle=cl?'#e03131':'rgba(224,49,49,.35)'; c.lineWidth=8; c.beginPath(); c.roundRect(238,268,584,120,20); c.stroke(); }
+      blocsTe(c,218,170,620,96,T,{ec:[0,0],taille:38});
+      if(T>=tErreur1){ c.strokeStyle=cl?'#e03131':'rgba(224,49,49,.35)'; c.lineWidth=8; c.beginPath(); c.roundRect(206,268,644,120,20); c.stroke(); }
       if(T>=tReecrit1) etiquetteME(c,'je ne réécris pas tout',528,470,52,{z:zoom(T,tReecrit1,.45),coul:BLEU});
       if(T>=tFausse1) etiquetteME(c,'une instruction fausse',528,590,54,{z:zoom(T,tFausse1,.45),coul:ROUGE,lueur:1});
       tab.maj(); return; }
@@ -107,18 +107,18 @@ FILMS['corriger']=function(outils){
     tab.maj();
   }
   /* Q1 (x < 512) : descendre de 5, aller à gauche de 3 ; une fenêtre trop bas ; en réponse descendre de 4 */
-  function question1(c,T){ const enR=T>=r1, G={x:24,y:258,s:56,cols:5,rows:6}, F=[1,1];
+  function question1(c,T){ const enR=T>=r1, G={x:24,y:272,s:50,cols:5,rows:6}, F=[1,1];
     cielCo85PE(c); facadeCo85P(c,G,{fele:F,lueur:enR&&T>=tQuatre1+1.4?1:0});
     const corr=enR&&T>=tQuatre1, u=corr?entreE(T,tQuatre1,tQuatre1+1.3)*2:2, [i,j]=tracer(c,G,4,5,corr?4:5,-3,u,corr?VERT:ORANGE);
     sarahSur(c,G,i,j,.72);
-    blocRSA(c,16,100,480,62,`descendre de ${corr?4:5} fenêtres`,{dir:'b',taille:28,enCours:!enR&&T>=tDescQ1&&T<tAllerQ1?1:(corr&&T<tCote1?1:0)});
-    blocRSA(c,16,174,480,62,'aller à gauche de 3 fenêtres',{dir:'g',taille:28,enCours:!enR&&T>=tAllerQ1&&T<tBasQ1?1:0});
+    blocRSA(c,16,104,480,62,`descendre de ${corr?4:5} fenêtres`,{dir:'b',taille:28,enCours:!enR&&T>=tDescQ1&&T<tAllerQ1?1:(corr&&T<tCote1?1:0)});
+    blocRSA(c,16,176,480,62,'aller à gauche de 3 fenêtres',{dir:'g',taille:28,enCours:!enR&&T>=tAllerQ1&&T<tBasQ1?1:0});
     if(!enR){
-      if(T>=tBasQ1) etiquetteME(c,'une fenêtre trop bas',256,640,40,{z:zoom(T,tBasQ1,.45),coul:ROUGE});
-      if(T>=tCorrQ1) etiquetteME(c,`quelle correction${NBSP}?`,256,50,44,{z:zoom(T,tCorrQ1,.45),coul:ROSE,lueur:1});
+      if(T>=tBasQ1) etiquetteME(c,'une fenêtre trop bas',256,662,40,{z:zoom(T,tBasQ1,.45),coul:ROUGE});
+      if(T>=tCorrQ1) etiquetteME(c,`quelle correction${NBSP}?`,256,46,40,{z:zoom(T,tCorrQ1,.45),coul:ROSE,lueur:1});
       return; }
-    if(T>=tCinq1){ const s=T>=tQuatre1?'5 − 1 = 4':(T>=tUn1?'5 − 1':(T>=tMoins1?'5 −':'5')); etiquetteME(c,s,256,645,54,{fond:'#fff',coul:VERT}); }
-    else etiquetteME(c,'une fenêtre trop bas',256,640,40,{coul:ROUGE});
+    if(T>=tCinq1){ const s=T>=tQuatre1?'5 − 1 = 4':(T>=tUn1?'5 − 1':(T>=tMoins1?'5 −':'5')); etiquetteME(c,s,256,662,48,{fond:'#fff',coul:VERT}); }
+    else etiquetteME(c,'une fenêtre trop bas',256,662,40,{coul:ROUGE});
     if(T>=tCote1) etiquetteLignesCo85P(c,[`✗ B${NBSP}:`,'le côté','était bon'],414,352,30,{z:zoom(T,tCote1,.45),coul:ROUGE});
     if(T>=tEncore1) etiquetteLignesCo85P(c,[`✗ C${NBSP}:`,'encore','plus bas'],414,505,30,{z:zoom(T,tEncore1,.45),coul:ROUGE});
   }
