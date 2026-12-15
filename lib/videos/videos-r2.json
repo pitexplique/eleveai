@@ -26835,5 +26835,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_defi&display=simple"
+ },
+ "margo-rsa-ce2-coordonnees": {
+  "fichier": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-paysage-miniature.vignette.webp",
+  "titre": "Les jeunes arbres du sylviculteur : repérer un point — Ti Margo — épisode 74 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_coordonnees&display=simple"
+ },
+ "margo-rsa-ce2-coordonnees-short": {
+  "fichier": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-short.mp4",
+  "poster": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-short-miniature.vignette.webp",
+  "titre": "Le filet du but : repérer un point — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_coordonnees&display=simple"
+ },
+ "margo-rsa-ce2-deplacement": {
+  "fichier": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Les conteneurs du docker : décrire un déplacement — Ti Margo — épisode 75 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_deplacement&display=simple"
+ },
+ "margo-rsa-ce2-deplacement-short": {
+  "fichier": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-short.mp4",
+  "poster": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-short-miniature.vignette.webp",
+  "titre": "La bouée de la régate : décrire un déplacement — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_deplacement&display=simple"
+ },
+ "margo-rsa-ce2-plan": {
+  "fichier": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-paysage-miniature.vignette.webp",
+  "titre": "Le plan de la chauffagiste : lire un plan — Ti Margo — épisode 76 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_plan&display=simple"
+ },
+ "margo-rsa-ce2-plan-short": {
+  "fichier": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-short.mp4",
+  "poster": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-short-miniature.vignette.webp",
+  "titre": "Le plan du parc animalier : lire un plan — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_plan&display=simple"
+ },
+ "margo-rsa-ce2-reperage-defi": {
+  "fichier": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-paysage-miniature.vignette.webp",
+  "titre": "Les bouchots du mytiliculteur : le défi du repérage — Ti Margo — épisode 77 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_defi&display=simple"
+ },
+ "margo-rsa-ce2-reperage-defi-short": {
+  "fichier": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-short-miniature.vignette.webp",
+  "titre": "Le terrier du lapin : le défi du repérage — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_defi&display=simple"
+ },
+ "margo-rsa-ce2-axe-symetrie": {
+  "fichier": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-paysage-miniature.vignette.webp",
+  "titre": "Les miroirs de la miroitière : les axes de symétrie — Ti Margo — épisode 78 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_axe&display=simple"
+ },
+ "margo-rsa-ce2-axe-symetrie-short": {
+  "fichier": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-short.mp4",
+  "poster": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-short-miniature.vignette.webp",
+  "titre": "Les ailes du papillon : les axes de symétrie — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_axe&display=simple"
+ },
+ "margo-rsa-ce2-completer-symetrie": {
+  "fichier": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-paysage-miniature.vignette.webp",
+  "titre": "La dentelle de la dentellière : compléter une figure symétrique — Ti Margo — épisode 79 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_completer&display=simple"
+ },
+ "margo-rsa-ce2-completer-symetrie-short": {
+  "fichier": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-short.mp4",
+  "poster": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-short-miniature.vignette.webp",
+  "titre": "Le logo du maillot : compléter une figure symétrique — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_completer&display=simple"
+ },
+ "margo-rsa-ce2-symetrique-point": {
+  "fichier": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-paysage-miniature.vignette.webp",
+  "titre": "Les œillets du bottier : le symétrique d'un point — Ti Margo — épisode 80 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_construire&display=simple"
+ },
+ "margo-rsa-ce2-symetrique-point-short": {
+  "fichier": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-short.mp4",
+  "poster": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-short-miniature.vignette.webp",
+  "titre": "Les yeux du hibou : le symétrique d'un point — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_construire&display=simple"
+ },
+ "margo-rsa-ce2-symetrie-defi": {
+  "fichier": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-paysage-miniature.vignette.webp",
+  "titre": "Le portail du métallier : le défi de la symétrie — Ti Margo — épisode 81 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_defi&display=simple"
+ },
+ "margo-rsa-ce2-symetrie-defi-short": {
+  "fichier": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-short-miniature.vignette.webp",
+  "titre": "Les lettres des gradins : le défi de la symétrie — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_defi&display=simple"
+ },
+ "margo-rsa-ce2-programme": {
+  "fichier": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-paysage-miniature.vignette.webp",
+  "titre": "Le robot de la magasinière : lire un programme — Ti Margo — épisode 82 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_instruction&display=simple"
+ },
+ "margo-rsa-ce2-programme-short": {
+  "fichier": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-short.mp4",
+  "poster": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-short-miniature.vignette.webp",
+  "titre": "Le hérisson du jardin : lire un programme — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_instruction&display=simple"
+ },
+ "margo-rsa-ce2-coder": {
+  "fichier": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-paysage-miniature.vignette.webp",
+  "titre": "Le labyrinthe du tailleur de haies : coder un déplacement — Ti Margo — épisode 83 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_deplacement&display=simple"
+ },
+ "margo-rsa-ce2-coder-short": {
+  "fichier": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-short.mp4",
+  "poster": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-short-miniature.vignette.webp",
+  "titre": "Le crabe sur le sable : coder un déplacement — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_deplacement&display=simple"
+ },
+ "margo-rsa-ce2-repetition": {
+  "fichier": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-paysage-miniature.vignette.webp",
+  "titre": "Les étoiles de la sérigraphe : utiliser une répétition — Ti Margo — épisode 84 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_repetition&display=simple"
+ },
+ "margo-rsa-ce2-repetition-short": {
+  "fichier": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-short.mp4",
+  "poster": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-short-miniature.vignette.webp",
+  "titre": "Les bonds du kangourou : utiliser une répétition — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_repetition&display=simple"
+ },
+ "margo-rsa-ce2-corriger": {
+  "fichier": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-paysage-miniature.vignette.webp",
+  "titre": "La façade de la cordiste : corriger un programme — Ti Margo — épisode 85 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_corriger&display=simple"
+ },
+ "margo-rsa-ce2-corriger-short": {
+  "fichier": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-short.mp4",
+  "poster": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-short-miniature.vignette.webp",
+  "titre": "L'abeille et la fleur : corriger un programme — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_corriger&display=simple"
+ },
+ "margo-rsa-ce2-algo-defi": {
+  "fichier": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-paysage-miniature.vignette.webp",
+  "titre": "La piscine de la pisciniste : le défi des programmes — Ti Margo — épisode 86 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_defi&display=simple"
+ },
+ "margo-rsa-ce2-algo-defi-short": {
+  "fichier": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-short-miniature.vignette.webp",
+  "titre": "Le tour du terrain : le défi des programmes — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_defi&display=simple"
  }
 }

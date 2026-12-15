@@ -170501,6 +170501,1853 @@
         "nature-ecologie",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-rsa-ce2-coordonnees",
+      "pas_avant": "2028-08-07",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_coordonnees",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-paysage-miniature.png",
+      "titre": "Les jeunes arbres du sylviculteur : repérer un point — Ti Margo — épisode 74 · Maths CE2",
+      "accroche": "Bastien est sylviculteur : il plante de jeunes arbres pour faire pousser une forêt. Il les plante sur un quadrillage, pour bien les espacer.\n\nDans cette vidéo :\n• pour repérer un point, je pars du coin\n• j'avance d'abord vers la droite, puis je monte\n• (3 ; 2), ce n'est pas (2 ; 3)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_coordonnees&display=simple\n\n🦎 Épisode 74 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les jeunes arbres du sylviculteur"
+        ],
+        [
+          "00:12",
+          "Je pars du coin, en bas à gauche"
+        ],
+        [
+          "00:31",
+          "(3 ; 2), ce n'est pas (2 ; 3)"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "repérer un point",
+        "quadrillage",
+        "croisement",
+        "sylviculteur",
+        "jeunes arbres",
+        "but de foot",
+        "repérage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Bastien vient de planter un hêtre : depuis le coin, il faut avancer de 4 vers la droite, puis monter de 1. Où est-il ?",
+          "choix": [
+            "(1 ; 4)",
+            "(4 ; 1)",
+            "(4 ; 4)"
+          ],
+          "reponse": 1,
+          "explication": "Du coin, j'avance de 4 vers la droite, puis je monte d'un : (4 ; 1). A, c'est l'ordre inversé : un autre endroit ! Et C, (4 ; 4), c'est trop haut."
+        },
+        {
+          "t": "01:22",
+          "question": "Bastien doit planter un bouleau en (2 ; 3). 3 croisements sont marqués : A, à 3 vers la droite et 2 vers le haut depuis le coin ; B, à 2 vers la droite et 1 vers le haut ; C, à 2 vers la droite et 3 vers le haut. À quel croisement ?",
+          "choix": [
+            "le croisement A",
+            "le croisement B",
+            "le croisement C"
+          ],
+          "reponse": 2,
+          "explication": "2 vers la droite, puis 3 vers le haut : c'est C. Le croisement A, c'est (3 ; 2) : l'ordre est inversé !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-coordonnees-short",
+      "pas_avant": "2028-08-07",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_coordonnees",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-coordonnees",
+      "fichier": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-short.mp4",
+      "miniature": "ce2/maths/ti-margo/74-ce2-coordonnees/eleveai-maths-margo-rsa-ce2-coordonnees-short-miniature.png",
+      "titre": "Le filet du but : repérer un point — CE2 #Shorts",
+      "accroche": "Je tire au but. Le filet est un quadrillage, et je veux dire où mon ballon l'a touché.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je vise le croisement (3 ; 4). Je compte d'abord vers la droite, ou vers le haut ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_coordonnees&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce2",
+      "tags": [
+        "repérer un point",
+        "quadrillage",
+        "croisement",
+        "sylviculteur",
+        "jeunes arbres",
+        "but de foot",
+        "repérage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je tire au but. Le filet est un quadrillage, et je veux dire où mon ballon l'a touché. Mon ballon a touché le filet sur le croisement à 5 vers la droite et 2 vers le haut depuis le coin. En partant du coin en bas à gauche, où mon ballon a-t-il touché le filet ?",
+          "choix": [
+            "(5 ; 2)",
+            "(2 ; 5)",
+            "(5 ; 5)"
+          ],
+          "reponse": 0,
+          "explication": "5 vers la droite, puis 2 vers le haut : (5 ; 2). (2 ; 5), ce serait tout près de la barre ! Et but !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-deplacement",
+      "pas_avant": "2028-08-08",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_deplacement",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-paysage-miniature.png",
+      "titre": "Les conteneurs du docker : décrire un déplacement — Ti Margo — épisode 75 · Maths CE2",
+      "accroche": "Yanis est docker : il déplace les conteneurs sur le port. Vu d'en haut, le quai est un quadrillage.\n\nDans cette vidéo :\n• pour un déplacement, je pars du point de départ\n• vers la droite ou vers le haut, j'ajoute\n• vers la gauche ou vers le bas, j'enlève\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_deplacement&display=simple\n\n🦎 Épisode 75 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les conteneurs du docker"
+        ],
+        [
+          "00:10",
+          "D'abord, le point de départ"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "ajouter",
+        "enlever",
+        "docker",
+        "conteneurs",
+        "régate",
+        "repérage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Un conteneur part de (2 ; 3). Yanis le déplace de 3 cases vers la droite, puis d'une case vers le bas. Où arrive-t-il ?",
+          "choix": [
+            "(5 ; 3)",
+            "(5 ; 4)",
+            "(5 ; 2)"
+          ],
+          "reponse": 2,
+          "explication": "2 + 3 = 5. Puis vers le bas : 3 − 1 = 2. (5 ; 2) ! A a oublié de descendre, et B est monté au lieu de descendre."
+        },
+        {
+          "t": "01:25",
+          "question": "Un conteneur doit aller de (1 ; 2) à (4 ; 4). Quel déplacement Yanis doit-il faire ?",
+          "choix": [
+            "3 → puis 2 ↑",
+            "4 → puis 4 ↑",
+            "2 → puis 3 ↑"
+          ],
+          "reponse": 0,
+          "explication": "De 1 à 4 : 4 − 1 = 3, 3 cases vers la droite. De 2 à 4 : 4 − 2 = 2, 2 cases vers le haut. B donne l'arrivée, pas le déplacement ! Et C a inversé les nombres."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-deplacement-short",
+      "pas_avant": "2028-08-08",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-deplacement",
+      "fichier": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-short.mp4",
+      "miniature": "ce2/maths/ti-margo/75-ce2-deplacement/eleveai-maths-margo-rsa-ce2-deplacement-short-miniature.png",
+      "titre": "La bouée de la régate : décrire un déplacement — CE2 #Shorts",
+      "accroche": "Je fais une régate, une course de voiliers. Sur la carte quadrillée, mon bateau est en (1 ; 1).\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je pars de (5 ; 3), et je descends de 2 cases. Où j'arrive ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce2",
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "ajouter",
+        "enlever",
+        "docker",
+        "conteneurs",
+        "régate",
+        "repérage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je fais une régate, une course de voiliers. Sur la carte quadrillée, mon bateau est en (1 ; 1). Je navigue de 4 cases vers la droite, puis de 2 vers le haut. À quelle bouée j'arrive ?",
+          "choix": [
+            "(4 ; 2)",
+            "(5 ; 3)",
+            "(3 ; 5)"
+          ],
+          "reponse": 1,
+          "explication": "1 + 4 = 5. 1 + 2 = 3. J'arrive à la bouée (5 ; 3) ! A oublie que je partais de (1 ; 1)."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-plan",
+      "pas_avant": "2028-08-09",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_plan",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-paysage-miniature.png",
+      "titre": "Le plan de la chauffagiste : lire un plan — Ti Margo — épisode 76 · Maths CE2",
+      "accroche": "Inès est chauffagiste : elle installe les radiateurs et les chaudières dans les maisons. Elle travaille avec le plan de la maison.\n\nDans cette vidéo :\n• sur un plan, une case se repère par sa colonne, puis par sa ligne\n• même lettre, même colonne\n• même nombre, même ligne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_plan&display=simple\n\n🦎 Épisode 76 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan de la chauffagiste"
+        ],
+        [
+          "00:11",
+          "Une case : la colonne, puis la ligne"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire un plan",
+        "case",
+        "colonne",
+        "ligne",
+        "chauffagiste",
+        "radiateurs",
+        "parc animalier",
+        "repérage",
+        "quadrillage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Le radiateur de la cuisine est en C2, celui de la chambre en C4. Que peux-tu dire ?",
+          "choix": [
+            "ils sont dans la même colonne",
+            "ils sont sur la même ligne",
+            "ils sont dans la même case"
+          ],
+          "reponse": 0,
+          "explication": "Même lettre, C : ils sont dans la même colonne, l'un au-dessus de l'autre. Pour être sur la même ligne, il faudrait le même nombre !"
+        },
+        {
+          "t": "01:15",
+          "question": "Inès part de la chaudière, en A1. Elle avance de 2 cases vers la droite, puis de 3 cases vers le haut. Dans quelle case arrive-t-elle ?",
+          "choix": [
+            "B3",
+            "C4",
+            "D4"
+          ],
+          "reponse": 1,
+          "explication": "De A, 2 cases vers la droite : B, puis C. De la ligne 1, 3 cases vers le haut : 2, 3, 4. C4 ! D4, c'est en comptant la case de départ."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-plan-short",
+      "pas_avant": "2028-08-09",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_plan",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-plan",
+      "fichier": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-short.mp4",
+      "miniature": "ce2/maths/ti-margo/76-ce2-plan/eleveai-maths-margo-rsa-ce2-plan-short-miniature.png",
+      "titre": "Le plan du parc animalier : lire un plan — CE2 #Shorts",
+      "accroche": "Je visite un parc animalier. Sur le plan, les lions sont en B3, et les zèbres en D3.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : les girafes sont en C1. Sont-elles dans la même colonne que les lions, en B3, ou que les flamants, en C4 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_plan&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce2",
+      "tags": [
+        "lire un plan",
+        "case",
+        "colonne",
+        "ligne",
+        "chauffagiste",
+        "radiateurs",
+        "parc animalier",
+        "repérage",
+        "quadrillage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je visite un parc animalier. Sur le plan, les lions sont en B3, et les zèbres en D3. Que peux-tu dire des lions et des zèbres ?",
+          "choix": [
+            "même colonne",
+            "même case",
+            "même ligne"
+          ],
+          "reponse": 2,
+          "explication": "Même nombre, 3 : les lions et les zèbres sont sur la même ligne. Heureusement, il y a une case entre eux !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-reperage-defi",
+      "pas_avant": "2028-08-10",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-paysage-miniature.png",
+      "titre": "Les bouchots du mytiliculteur : le défi du repérage — Ti Margo — épisode 77 · Maths CE2",
+      "accroche": "Erwan est mytiliculteur : il élève des moules sur de grands pieux plantés dans la mer, les bouchots. Vu d'en haut, les bouchots forment un quadrillage.\n\nDans cette vidéo :\n• dans un défi, je pars du bon point\n• monter puis descendre du même nombre, ça s'annule\n• et le déplacement, c'est l'écart entre le départ et l'arrivée\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_defi&display=simple\n\n🦎 Épisode 77 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bouchots du mytiliculteur"
+        ],
+        [
+          "00:13",
+          "Défi : le départ, l'ordre, l'écart"
+        ],
+        [
+          "00:31",
+          "Le déplacement, c'est l'écart"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "déplacement",
+        "écart",
+        "mytiliculteur",
+        "bouchots",
+        "moules",
+        "lapin",
+        "repérage",
+        "quadrillage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Le bateau d'Erwan part de (1 ; 2). Il va de 3 cases vers la droite, de 2 cases vers le haut, puis de 2 cases vers le bas. Où arrive-t-il ?",
+          "choix": [
+            "(4 ; 4)",
+            "(4 ; 2)",
+            "(3 ; 2)"
+          ],
+          "reponse": 1,
+          "explication": "1 + 3 = 4. Puis 2 vers le haut et 2 vers le bas : ça s'annule, il reste sur la ligne 2. (4 ; 2) ! A a oublié la descente. Et C a oublié de partir de 1 !"
+        },
+        {
+          "t": "01:31",
+          "question": "2 bateaux font le même déplacement : 3 vers la droite, puis 1 vers le haut. L'un part de (1 ; 1) ; l'autre de (2 ; 3). Arrivent-ils au même bouchot ?",
+          "choix": [
+            "non, ils ne partent pas du même point",
+            "oui, c'est le même déplacement",
+            "oui, s'ils vont aussi vite"
+          ],
+          "reponse": 0,
+          "explication": "Le premier : 1 + 3 = 4, et 1 + 1 = 2 : il arrive en (4 ; 2). Le second : 2 + 3 = 5, et 3 + 1 = 4 : il arrive en (5 ; 4). Même déplacement, mais pas le même départ : pas la même arrivée !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-reperage-defi-short",
+      "pas_avant": "2028-08-10",
+      "notionId": "reperage",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_reperage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-reperage-defi",
+      "fichier": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/77-ce2-reperage-defi/eleveai-maths-margo-rsa-ce2-reperage-defi-short-miniature.png",
+      "titre": "Le terrier du lapin : le défi du repérage — CE2 #Shorts",
+      "accroche": "Un lapin est en (1 ; 1). Son terrier est en (4 ; 3). Il veut rentrer chez lui !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le lapin monte d'une case, puis redescend d'une case. Sur quelle ligne est-il, à la fin ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=reperage&microId=ce2_reperage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce2",
+      "tags": [
+        "défi",
+        "déplacement",
+        "écart",
+        "mytiliculteur",
+        "bouchots",
+        "moules",
+        "lapin",
+        "repérage",
+        "quadrillage",
+        "se repérer",
+        "plan",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Un lapin est en (1 ; 1). Son terrier est en (4 ; 3). Il veut rentrer chez lui ! Quel déplacement le ramène à son terrier ?",
+          "choix": [
+            "4 → puis 3 ↑",
+            "2 → puis 3 ↑",
+            "3 → puis 2 ↑"
+          ],
+          "reponse": 2,
+          "explication": "4 − 1 = 3 vers la droite. 3 − 1 = 2 vers le haut. Le lapin plonge dans son terrier ! A, c'est le repère du terrier, pas le chemin."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-axe-symetrie",
+      "pas_avant": "2028-08-11",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_axe",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-paysage-miniature.png",
+      "titre": "Les miroirs de la miroitière : les axes de symétrie — Ti Margo — épisode 78 · Maths CE2",
+      "accroche": "Clémence est miroitière : elle découpe et pose des miroirs. Avant de couper le verre, elle prépare des patrons en papier.\n\nDans cette vidéo :\n• un axe de symétrie, c'est un pliage où les 2 moitiés se superposent\n• le rectangle a 2 axes\n• le carré en a 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_axe&display=simple\n\n🦎 Épisode 78 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les miroirs de la miroitière"
+        ],
+        [
+          "00:11",
+          "Plier : les deux moitiés se superposent"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "axe de symétrie",
+        "pliage",
+        "miroir",
+        "rectangle",
+        "carré",
+        "miroitière",
+        "papillon",
+        "symétrie",
+        "reflet",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Clémence plie le patron rectangle le long de sa diagonale. Est-ce un axe de symétrie ?",
+          "choix": [
+            "oui, ça coupe en deux moitiés égales",
+            "oui, comme pour le carré",
+            "non, les moitiés ne se superposent pas"
+          ],
+          "reponse": 2,
+          "explication": "Plié le long de la diagonale, 2 coins dépassent : les moitiés ne se superposent pas. Elles sont égales, mais pas superposées ! Pour le carré, oui. Mais un rectangle n'est pas un carré."
+        },
+        {
+          "t": "01:23",
+          "question": "Clémence découpe un miroir carré. Combien a-t-il d'axes de symétrie ?",
+          "choix": [
+            "2",
+            "4",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "2 par les milieux des côtés, et 2 par les coins, le long des diagonales : 1, 2, 3, 4 axes. 2, c'est le rectangle !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-axe-symetrie-short",
+      "pas_avant": "2028-08-11",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_axe",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-axe-symetrie",
+      "fichier": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-short.mp4",
+      "miniature": "ce2/maths/ti-margo/78-ce2-axe-symetrie/eleveai-maths-margo-rsa-ce2-axe-symetrie-short-miniature.png",
+      "titre": "Les ailes du papillon : les axes de symétrie — CE2 #Shorts",
+      "accroche": "Regarde ce papillon : ses ailes sont dessinées pareil, des 2 côtés.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cherche une feuille ou une fleur symétrique. Où est son axe ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_axe&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #ce2",
+      "tags": [
+        "axe de symétrie",
+        "pliage",
+        "miroir",
+        "rectangle",
+        "carré",
+        "miroitière",
+        "papillon",
+        "symétrie",
+        "reflet",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Regarde ce papillon : ses ailes sont dessinées pareil, des 2 côtés. Où est l'axe de symétrie du papillon ?",
+          "choix": [
+            "le long de son corps",
+            "en travers des ailes",
+            "il n'en a pas"
+          ],
+          "reponse": 0,
+          "explication": "Je plie le long de son corps : les 2 ailes se superposent. Le papillon est symétrique !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-completer-symetrie",
+      "pas_avant": "2028-08-12",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_completer",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-paysage-miniature.png",
+      "titre": "La dentelle de la dentellière : compléter une figure symétrique — Ti Margo — épisode 79 · Maths CE2",
+      "accroche": "Margaux est dentellière : elle fait de la dentelle à la main, avec des fils et des fuseaux. Elle dessine d'abord son motif sur un quadrillage.\n\nDans cette vidéo :\n• pour compléter une figure symétrique, je place chaque reflet de l'autre côté de l'axe, sur la même ligne, à la même distance\n• un point sur l'axe ne bouge pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_completer&display=simple\n\n🦎 Épisode 79 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La dentelle de la dentellière"
+        ],
+        [
+          "00:12",
+          "Il manque la moitié"
+        ],
+        [
+          "00:22",
+          "Même ligne, même distance"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter une figure",
+        "symétrie",
+        "reflet",
+        "dentellière",
+        "dentelle",
+        "maillot du club",
+        "axe de symétrie",
+        "pliage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Un point du motif est à 2 carreaux à gauche de l'axe. Où est son reflet ?",
+          "choix": [
+            "à 2 carreaux à droite de l'axe, sur la même ligne",
+            "à 4 carreaux à droite de l'axe",
+            "à 2 carreaux à droite, une ligne plus haut"
+          ],
+          "reponse": 0,
+          "explication": "Même distance, de l'autre côté, sur la même ligne : 2 carreaux à droite. 4, c'est la distance entre le point et son reflet, pas jusqu'à l'axe ! Et C est monté d'une ligne."
+        },
+        {
+          "t": "01:26",
+          "question": "3 apprenties ont complété le motif. Laquelle l'a rendu symétrique ?",
+          "choix": [
+            "la feuille A, avec un point décalé d'un carreau",
+            "la feuille B, avec la moitié recopiée sans la retourner",
+            "la feuille C, avec chaque point à la même distance de l'axe, de l'autre côté, sur la même ligne"
+          ],
+          "reponse": 2,
+          "explication": "Pliée le long de l'axe, sa moitié se superpose exactement. A a décalé un point d'un carreau. Et B a recopié la moitié sans la retourner : ce n'est pas un reflet !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-completer-symetrie-short",
+      "pas_avant": "2028-08-12",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_completer",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-completer-symetrie",
+      "fichier": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-short.mp4",
+      "miniature": "ce2/maths/ti-margo/79-ce2-completer-symetrie/eleveai-maths-margo-rsa-ce2-completer-symetrie-short-miniature.png",
+      "titre": "Le logo du maillot : compléter une figure symétrique — CE2 #Shorts",
+      "accroche": "Je dessine le logo de mon club : une étoile symétrique. J'ai fait la moitié de gauche.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le logo de ton club préféré est-il symétrique ? Où est son axe ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_completer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #ce2",
+      "tags": [
+        "compléter une figure",
+        "symétrie",
+        "reflet",
+        "dentellière",
+        "dentelle",
+        "maillot du club",
+        "axe de symétrie",
+        "pliage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je dessine le logo de mon club : une étoile symétrique. J'ai fait la moitié de gauche. La pointe du haut touche l'axe. Où est son reflet ?",
+          "choix": [
+            "à 1 carreau à droite de l'axe",
+            "sur l'axe, au même endroit",
+            "à 2 carreaux à droite de l'axe"
+          ],
+          "reponse": 1,
+          "explication": "Elle est à 0 carreau de l'axe : son reflet aussi. Elle ne bouge pas, et mon étoile est complète !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-symetrique-point",
+      "pas_avant": "2028-08-13",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_construire",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-paysage-miniature.png",
+      "titre": "Les œillets du bottier : le symétrique d'un point — Ti Margo — épisode 80 · Maths CE2",
+      "accroche": "Hugo est bottier : il fabrique des chaussures à la main, en cuir. Les trous pour les lacets, les œillets, doivent être symétriques.\n\nDans cette vidéo :\n• pour construire le reflet d'un point, je compte les carreaux jusqu'à l'axe, puis je reporte le même nombre de l'autre côté, sur la même ligne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_construire&display=simple\n\n🦎 Épisode 80 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les œillets du bottier"
+        ],
+        [
+          "00:12",
+          "L'axe au milieu de la chaussure"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'un point",
+        "compter les carreaux",
+        "reflet",
+        "bottier",
+        "chaussures",
+        "hibou",
+        "symétrie",
+        "axe de symétrie",
+        "pliage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Cet œillet est à 2 carreaux à gauche de l'axe. Où Hugo perce-t-il son reflet ?",
+          "choix": [
+            "le point à 4 carreaux à droite de l'axe, sur la même ligne",
+            "le point à 2 carreaux à droite de l'axe, une ligne plus bas",
+            "le point à 2 carreaux à droite de l'axe, sur la même ligne"
+          ],
+          "reponse": 2,
+          "explication": "2 carreaux jusqu'à l'axe, 2 carreaux de l'autre côté, sur la même ligne. Le point A est à 4 carreaux de l'axe : trop loin. Et le point B est bien à 2 carreaux, mais une ligne plus bas !"
+        },
+        {
+          "t": "01:18",
+          "question": "Un œillet et son reflet sont à 6 carreaux l'un de l'autre. À combien de carreaux de l'axe est l'œillet ?",
+          "choix": [
+            "3",
+            "12",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "L'axe est au milieu : 6, c'est 3 + 3. L'œillet est à 3 carreaux de l'axe. 6, c'est la distance entre les 2 points ! Et 12, c'est le double, au lieu de la moitié."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-symetrique-point-short",
+      "pas_avant": "2028-08-13",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_construire",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-symetrique-point",
+      "fichier": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-short.mp4",
+      "miniature": "ce2/maths/ti-margo/80-ce2-symetrique-point/eleveai-maths-margo-rsa-ce2-symetrique-point-short-miniature.png",
+      "titre": "Les yeux du hibou : le symétrique d'un point — CE2 #Shorts",
+      "accroche": "Je dessine ce hibou. L'axe passe au milieu de son bec. Son œil gauche est à 3 carreaux de l'axe.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si l'œil gauche était à 4 carreaux de l'axe, combien de carreaux y aurait-il entre les 2 yeux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #ce2",
+      "tags": [
+        "symétrique d'un point",
+        "compter les carreaux",
+        "reflet",
+        "bottier",
+        "chaussures",
+        "hibou",
+        "symétrie",
+        "axe de symétrie",
+        "pliage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je dessine ce hibou. L'axe passe au milieu de son bec. Son œil gauche est à 3 carreaux de l'axe. Où dois-je dessiner l'œil droit ?",
+          "choix": [
+            "à 6 carreaux de l'axe",
+            "à 3 carreaux de l'axe, à la même hauteur",
+            "à 3 carreaux de l'axe, mais plus bas"
+          ],
+          "reponse": 1,
+          "explication": "Même distance, de l'autre côté, à la même hauteur. Le hibou me regarde avec ses 2 yeux !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-symetrie-defi",
+      "pas_avant": "2028-08-14",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-paysage-miniature.png",
+      "titre": "Le portail du métallier : le défi de la symétrie — Ti Margo — épisode 81 · Maths CE2",
+      "accroche": "Antoine est métallier : il fabrique des portails et des grilles en métal. Ses portails sont symétriques.\n\nDans cette vidéo :\n• le carré a 4 axes, le rectangle 2\n• chaque point a son reflet à la même distance, de l'autre côté\n• et une moitié, avec son reflet, donne la figure entière\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_defi&display=simple\n\n🦎 Épisode 81 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le portail du métallier"
+        ],
+        [
+          "00:10",
+          "Défi : plier, compter, reporter"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "axes de symétrie",
+        "carré",
+        "rectangle",
+        "métallier",
+        "portail",
+        "lettres",
+        "symétrie",
+        "axe de symétrie",
+        "pliage",
+        "reflet",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Antoine découpe une plaque carrée et une plaque rectangle. Laquelle a le plus d'axes de symétrie ?",
+          "choix": [
+            "le rectangle, 2 de plus",
+            "le carré, 2 de plus",
+            "autant toutes les deux"
+          ],
+          "reponse": 1,
+          "explication": "Le carré a 4 axes, le rectangle 2 : 4 − 2 = 2, le carré en a 2 de plus. Ce sont ses 4 côtés égaux qui font de ses diagonales des axes !"
+        },
+        {
+          "t": "01:17",
+          "question": "Antoine soude une barre qui part de l'axe et va à 3 carreaux vers la gauche. Avec son reflet, combien de carreaux mesure la barre entière ?",
+          "choix": [
+            "3",
+            "9",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "3 carreaux à gauche de l'axe, et leur reflet, 3 carreaux à droite : 3 + 3 = 6. 3, c'est la moitié seulement ! Et 9, c'est 3 × 3."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-symetrie-defi-short",
+      "pas_avant": "2028-08-14",
+      "notionId": "symetrie",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_symetrie_defi",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-symetrie-defi",
+      "fichier": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/81-ce2-symetrie-defi/eleveai-maths-margo-rsa-ce2-symetrie-defi-short-miniature.png",
+      "titre": "Les lettres des gradins : le défi de la symétrie — CE2 #Shorts",
+      "accroche": "Au stade, les supporters forment des mots avec de grandes lettres. Regarde ce H !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris ton prénom en capitales. Quelles lettres ont un axe de symétrie ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=symetrie&microId=ce2_symetrie_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #ce2",
+      "tags": [
+        "défi",
+        "axes de symétrie",
+        "carré",
+        "rectangle",
+        "métallier",
+        "portail",
+        "lettres",
+        "symétrie",
+        "axe de symétrie",
+        "pliage",
+        "reflet",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au stade, les supporters forment des mots avec de grandes lettres. Regarde ce H ! Combien d'axes de symétrie a la lettre H ?",
+          "choix": [
+            "2",
+            "0",
+            "1"
+          ],
+          "reponse": 0,
+          "explication": "Je plie le H de gauche à droite : ça marche. Et de haut en bas : ça marche aussi. 2 axes !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-programme",
+      "pas_avant": "2028-08-15",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_instruction",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-paysage-miniature.png",
+      "titre": "Le robot de la magasinière : lire un programme — Ti Margo — épisode 82 · Maths CE2",
+      "accroche": "Nadia est magasinière : elle range et prépare les colis dans un grand entrepôt. Un petit robot l'aide à les transporter. Il suit un programme.\n\nDans cette vidéo :\n• un programme se lit de haut en bas, dans l'ordre\n• avancer puis tourner, ce n'est pas tourner puis avancer\n• et 2 avancées dans la même direction s'additionnent\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_instruction&display=simple\n\n🦎 Épisode 82 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot de la magasinière"
+        ],
+        [
+          "00:13",
+          "Des instructions, de haut en bas"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programme",
+        "instructions",
+        "dans l'ordre",
+        "magasinière",
+        "entrepôt",
+        "hérisson",
+        "algorithmique",
+        "programmation",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Le programme dit : avancer de 2 cases, puis avancer de 3 cases, tout droit. De combien de cases le robot avance-t-il en tout ?",
+          "choix": [
+            "5",
+            "2",
+            "3"
+          ],
+          "reponse": 0,
+          "explication": "2 avancées dans la même direction s'additionnent : 2 + 3 = 5. 2 et 3, ce ne sont que les instructions une par une !"
+        },
+        {
+          "t": "01:22",
+          "question": "Le robot regarde vers la droite. Le programme dit : avancer de 3 cases, tourner à gauche, avancer de 2 cases. 3 colis : A, à 3 cases à droite puis 2 vers le bas ; B, à 2 cases à droite puis 3 vers le haut ; C, à 3 cases à droite puis 2 vers le haut. Quel colis va-t-il chercher ?",
+          "choix": [
+            "le colis A",
+            "le colis B",
+            "le colis C"
+          ],
+          "reponse": 2,
+          "explication": "3 cases vers la droite. Tourner à gauche : il regarde maintenant vers le haut. Puis 2 cases vers le haut : le colis C. Le colis A, c'est s'il avait tourné à droite. Et le colis B, en échangeant les 2 nombres !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-programme-short",
+      "pas_avant": "2028-08-15",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_instruction",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-programme",
+      "fichier": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/82-ce2-programme/eleveai-maths-margo-rsa-ce2-programme-short-miniature.png",
+      "titre": "Le hérisson du jardin : lire un programme — CE2 #Shorts",
+      "accroche": "Mon hérisson a faim. Je lui écris un programme pour qu'il trouve une pomme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris un programme pour que le hérisson revienne à son point de départ. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_instruction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce2",
+      "tags": [
+        "programme",
+        "instructions",
+        "dans l'ordre",
+        "magasinière",
+        "entrepôt",
+        "hérisson",
+        "algorithmique",
+        "programmation",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon hérisson a faim. Je lui écris un programme pour qu'il trouve une pomme. 3 pommes : A, à 2 cases vers le haut puis 1 à gauche ; B, à 2 cases vers le haut puis 1 à droite ; C, à 2 cases à droite puis 1 vers le haut. Le hérisson regarde vers le haut. Il avance de 2 cases, tourne à droite, et avance d'une case. Quelle pomme trouve-t-il ?",
+          "choix": [
+            "la pomme A",
+            "la pomme B",
+            "la pomme C"
+          ],
+          "reponse": 1,
+          "explication": "2 cases vers le haut, il tourne à droite, une case vers la droite : la pomme B ! Miam !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-coder",
+      "pas_avant": "2028-08-16",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_deplacement",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-paysage-miniature.png",
+      "titre": "Le labyrinthe du tailleur de haies : coder un déplacement — Ti Margo — épisode 83 · Maths CE2",
+      "accroche": "Mathis est tailleur de haies : il taille les haies d'un grand labyrinthe de verdure. Pour ne pas se perdre, il code son chemin.\n\nDans cette vidéo :\n• pour coder un chemin, j'écris à chaque étape une direction et un nombre de cases, dans l'ordre du chemin\n• et je peux regrouper les cases\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_deplacement&display=simple\n\n🦎 Épisode 83 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le labyrinthe du tailleur de haies"
+        ],
+        [
+          "00:11",
+          "Une direction et un nombre de cases"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coder un déplacement",
+        "flèches",
+        "instructions",
+        "tailleur de haies",
+        "labyrinthe",
+        "crabe",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Le chemin de Mathis dans le labyrinthe : 2 cases vers le haut, puis 4 vers la droite, puis 1 vers le bas. Quel code décrit le chemin de Mathis ?",
+          "choix": [
+            "4 →, 2 ↑, 1 ↓",
+            "2 ↑, 4 →, 1 ↓",
+            "2 ↑, 4 →, 1 ↑"
+          ],
+          "reponse": 1,
+          "explication": "D'abord 2 vers le haut, puis 4 vers la droite, puis 1 vers le bas. A a changé l'ordre : dans le labyrinthe, il se cognerait à la haie ! Et C monte au lieu de descendre."
+        },
+        {
+          "t": "01:22",
+          "question": "Mathis doit aller à 4 cases vers la droite et à 2 cases vers le haut. Combien d'instructions lui faut-il, au minimum ?",
+          "choix": [
+            "2",
+            "6",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "4 vers la droite, c'est une instruction. 2 vers le haut, c'en est une autre. 2 instructions ! 6, c'est une flèche par case : 4 + 2."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-coder-short",
+      "pas_avant": "2028-08-16",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-coder",
+      "fichier": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-short.mp4",
+      "miniature": "ce2/maths/ti-margo/83-ce2-coder/eleveai-maths-margo-rsa-ce2-coder-short-miniature.png",
+      "titre": "Le crabe sur le sable : coder un déplacement — CE2 #Shorts",
+      "accroche": "Ce crabe marche de côté : 3 cases vers la droite, puis une case vers la gauche.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour aller à la mer, le crabe fait 2 cases vers le bas, puis 3 vers la droite. Combien de cases en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce2",
+      "tags": [
+        "coder un déplacement",
+        "flèches",
+        "instructions",
+        "tailleur de haies",
+        "labyrinthe",
+        "crabe",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Ce crabe marche de côté : 3 cases vers la droite, puis une case vers la gauche. Quel code plus court l'amène au même endroit ?",
+          "choix": [
+            "1 →",
+            "4 →",
+            "2 →"
+          ],
+          "reponse": 2,
+          "explication": "3 vers la droite, 1 vers la gauche : 3 − 1 = 2. Un seul code : 2 vers la droite ! 4, ce serait oublier qu'il a reculé."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-repetition",
+      "pas_avant": "2028-08-17",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_repetition",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-paysage-miniature.png",
+      "titre": "Les étoiles de la sérigraphe : utiliser une répétition — Ti Margo — épisode 84 · Maths CE2",
+      "accroche": "Élodie est sérigraphe : elle imprime des motifs sur des tissus, avec un cadre et de l'encre. Sur un long tissu, elle répète le même geste.\n\nDans cette vidéo :\n• répéter, c'est un raccourci d'écriture : tout le bloc est répété\n• et répéter 3 fois avancer de 2, c'est 3 × 2 : 6\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_repetition&display=simple\n\n🦎 Épisode 84 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étoiles de la sérigraphe"
+        ],
+        [
+          "00:12",
+          "Répéter : un raccourci"
+        ],
+        [
+          "00:32",
+          "Répéter, c'est multiplier"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "répétition",
+        "répéter",
+        "multiplier",
+        "sérigraphe",
+        "impression",
+        "kangourou",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Le programme d'Élodie dit : répéter 4 fois : imprimer une étoile, avancer de 3 cases. De combien de cases le cadre avance-t-il en tout ?",
+          "choix": [
+            "7",
+            "4",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "4 × 3 = 12 cases. 7, c'est 4 + 3 : on n'additionne pas ! Et 4, c'est le nombre d'étoiles."
+        },
+        {
+          "t": "01:22",
+          "question": "Élodie veut imprimer 5 cœurs, un toutes les 2 cases. Quel programme choisir ?",
+          "choix": [
+            "répéter 2 fois : imprimer, avancer de 5",
+            "répéter 5 fois : imprimer, avancer de 2",
+            "répéter 5 fois : imprimer"
+          ],
+          "reponse": 1,
+          "explication": "5 cœurs : je répète 5 fois. Et à chaque fois, j'imprime, puis j'avance de 2 cases. A a échangé les nombres : 2 cœurs seulement ! Et C oublie d'avancer : les 5 cœurs s'imprimeraient au même endroit !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-repetition-short",
+      "pas_avant": "2028-08-17",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_repetition",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-repetition",
+      "fichier": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-short.mp4",
+      "miniature": "ce2/maths/ti-margo/84-ce2-repetition/eleveai-maths-margo-rsa-ce2-repetition-short-miniature.png",
+      "titre": "Les bonds du kangourou : utiliser une répétition — CE2 #Shorts",
+      "accroche": "Mon kangourou suit un programme : répéter 3 fois, bondir de 4 cases.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un grand kangourou peut faire des bonds de 8 m ! S'il répète 4 fois ce bond, combien de mètres parcourt-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_repetition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce2",
+      "tags": [
+        "répétition",
+        "répéter",
+        "multiplier",
+        "sérigraphe",
+        "impression",
+        "kangourou",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon kangourou suit un programme : répéter 3 fois, bondir de 4 cases. De combien de cases avance mon kangourou ?",
+          "choix": [
+            "12",
+            "4",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "3 × 4 = 12 cases. Hop, hop, hop ! 7, c'est 3 + 4 : on ne les additionne pas !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-corriger",
+      "pas_avant": "2028-08-18",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_corriger",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-paysage-miniature.png",
+      "titre": "La façade de la cordiste : corriger un programme — Ti Margo — épisode 85 · Maths CE2",
+      "accroche": "Sarah est cordiste : suspendue à des cordes, elle répare les façades des grands immeubles. Son chef lui écrit le chemin jusqu'à la fenêtre à réparer.\n\nDans cette vidéo :\n• pour corriger un programme, je le teste, je trouve l'instruction fausse, et je change seulement elle\n• trop loin ?\n• je demande moins\n• et pour un carré, je répète 4 fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_corriger&display=simple\n\n🦎 Épisode 85 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La façade de la cordiste"
+        ],
+        [
+          "00:13",
+          "On cherche l'instruction fausse"
+        ],
+        [
+          "00:33",
+          "Trop loin ? On demande moins"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "corriger un programme",
+        "tester",
+        "instruction fausse",
+        "cordiste",
+        "façade",
+        "abeille",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Le programme dit : descendre de 5 fenêtres, puis aller à gauche de 3. Sarah arrive une fenêtre trop bas. Quelle correction faire ?",
+          "choix": [
+            "descendre de 4, au lieu de 5",
+            "aller à gauche de 2, au lieu de 3",
+            "descendre de 6, au lieu de 5"
+          ],
+          "reponse": 0,
+          "explication": "Elle est trop bas : elle est descendue trop loin. Je demande moins : 5 − 1 = 4. Le côté gauche était bon, on n'y touche pas ! Et 6, ce serait encore plus bas."
+        },
+        {
+          "t": "01:36",
+          "question": "En bas, Sarah entoure une zone carrée avec un ruban. Son programme : répéter 3 fois : avancer de 4 pas, tourner à droite. Le carré n'est pas fermé ! Que faut-il corriger ?",
+          "choix": [
+            "avancer de 3 pas",
+            "répéter 4 fois, au lieu de 3",
+            "tourner à gauche"
+          ],
+          "reponse": 1,
+          "explication": "Un carré a 4 côtés : il faut répéter 4 fois. Avec 3 pas ou en tournant à gauche, il n'y aurait toujours que 3 côtés !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-corriger-short",
+      "pas_avant": "2028-08-18",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_corriger",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-corriger",
+      "fichier": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-short.mp4",
+      "miniature": "ce2/maths/ti-margo/85-ce2-corriger/eleveai-maths-margo-rsa-ce2-corriger-short-miniature.png",
+      "titre": "L'abeille et la fleur : corriger un programme — CE2 #Shorts",
+      "accroche": "J'ai programmé mon abeille pour aller sur la fleur violette. Mais elle se pose une case trop loin, après le virage !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si l'abeille allait une case trop loin AVANT le virage, quelle instruction corrigerais-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_corriger&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce2",
+      "tags": [
+        "corriger un programme",
+        "tester",
+        "instruction fausse",
+        "cordiste",
+        "façade",
+        "abeille",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "J'ai programmé mon abeille pour aller sur la fleur violette. Mais elle se pose une case trop loin, après le virage ! Mon programme : avancer de 3 cases, tourner à gauche, avancer de 2 cases. Quelle instruction dois-je corriger ?",
+          "choix": [
+            "avancer de 3 cases",
+            "tourner à gauche",
+            "avancer de 2 cases"
+          ],
+          "reponse": 2,
+          "explication": "Après le virage, elle va trop loin : 2 − 1 = 1, avancer d'une case seulement. Bzz ! Elle butine la bonne fleur."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-algo-defi",
+      "pas_avant": "2028-08-19",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-paysage-miniature.png",
+      "titre": "La piscine de la pisciniste : le défi des programmes — Ti Margo — épisode 86 · Maths CE2",
+      "accroche": "Léonie est pisciniste : elle construit des piscines. Avant de creuser, elle fait tracer le bord au sol par un petit robot.\n\nDans cette vidéo :\n• dans un défi, je suis les instructions dans l'ordre, et je multiplie les répétitions\n• et les lignes écrites, ce ne sont pas les gestes du robot\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_defi&display=simple\n\n🦎 Épisode 86 de Ti Margo d'EleveAI en CE2, série « Le repérage, la symétrie et les programmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La piscine de la pisciniste"
+        ],
+        [
+          "00:11",
+          "Défi : l'ordre, répéter, tester"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "répéter",
+        "tester un programme",
+        "pisciniste",
+        "piscine",
+        "course",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Léonie programme un petit bassin : répéter 4 fois : avancer de 3 cases, tourner à droite. Combien de cases le robot parcourt-il en tout ?",
+          "choix": [
+            "7",
+            "3",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "4 côtés de 3 cases : 4 × 3 = 12. 7, c'est 4 + 3. Et 3, c'est un seul côté !"
+        },
+        {
+          "t": "01:22",
+          "question": "Pour la grande piscine, Léonie a écrit : répéter 4 fois, avancer de 5 cases, tourner à droite. Combien de lignes a-t-elle écrites ?",
+          "choix": [
+            "3",
+            "8",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "3 lignes : répéter, avancer, tourner. 8, ce sont les gestes du robot : 4 fois avancer, 4 fois tourner. Et 4, le nombre de tours ! Je compte les lignes écrites, pas les gestes."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rsa-ce2-algo-defi-short",
+      "pas_avant": "2028-08-19",
+      "notionId": "algorithmique",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_algo_defi",
+      "type": "short",
+      "renvoie_vers": "margo-rsa-ce2-algo-defi",
+      "fichier": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/86-ce2-algo-defi/eleveai-maths-margo-rsa-ce2-algo-defi-short-miniature.png",
+      "titre": "Le tour du terrain : le défi des programmes — CE2 #Shorts",
+      "accroche": "Mon entraîneur me donne un programme pour faire le tour du terrain en courant.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris un programme avec une répétition pour faire le tour d'un carré de 6 cases de côté. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #ce2",
+      "tags": [
+        "défi",
+        "répéter",
+        "tester un programme",
+        "pisciniste",
+        "piscine",
+        "course",
+        "algorithmique",
+        "programmation",
+        "programme",
+        "robot",
+        "coder",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon entraîneur me donne un programme pour faire le tour du terrain en courant. Répéter 2 fois : courir 5 cases, tourner à gauche, courir 3 cases, tourner à gauche. Combien de cases je cours en tout ?",
+          "choix": [
+            "8",
+            "16",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "Un passage du bloc : 5 + 3 = 8 cases. Répété 2 fois : 2 × 8 = 16 ! 8, c'est un seul passage. Et 10, c'est 5 × 2, en oubliant les 3 cases."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }

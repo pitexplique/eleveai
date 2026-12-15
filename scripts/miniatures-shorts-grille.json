@@ -8578,5 +8578,330 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-coordonnees-short": {
+    "question": [
+      "Mon ballon a touché",
+      "le filet du but :"
+    ],
+    "accroche": "OÙ ?",
+    "calcul": [
+      [
+        "(5 ; 2) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(2 ; 5) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(5 ; 5) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-deplacement-short": {
+    "question": [
+      "Je pars de (1 ; 1) :",
+      "4 à droite, puis 2 en haut"
+    ],
+    "accroche": "QUELLE BOUÉE ?",
+    "calcul": [
+      [
+        "(4 ; 2) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(5 ; 3) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(3 ; 5) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-plan-short": {
+    "question": [
+      "Les lions en B3,",
+      "les zèbres en D3 :"
+    ],
+    "accroche": "QUE PEUX-TU DIRE ?",
+    "calcul": [
+      [
+        "même colonne ?",
+        "jaune",
+        85
+      ],
+      [
+        "même case ?",
+        "jaune",
+        85
+      ],
+      [
+        "même ligne ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-reperage-defi-short": {
+    "question": [
+      "Le lapin en (1 ; 1),",
+      "son terrier en (4 ; 3) :"
+    ],
+    "accroche": "QUEL DÉPLACEMENT ?",
+    "calcul": [
+      [
+        "4 → puis 3 ↑ ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 → puis 3 ↑ ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 → puis 2 ↑ ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-axe-symetrie-short": {
+    "question": [
+      "Les ailes du papillon,",
+      "pareilles des deux côtés :"
+    ],
+    "accroche": "OÙ EST L'AXE ?",
+    "calcul": [
+      [
+        "le long du corps ?",
+        "jaune",
+        85
+      ],
+      [
+        "en travers des ailes ?",
+        "jaune",
+        85
+      ],
+      [
+        "il n'en a pas ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-completer-symetrie-short": {
+    "question": [
+      "La pointe de mon étoile",
+      "touche l'axe :"
+    ],
+    "accroche": "OÙ EST SON REFLET ?",
+    "calcul": [
+      [
+        "à 1 carreau ?",
+        "jaune",
+        85
+      ],
+      [
+        "sur l'axe ?",
+        "jaune",
+        85
+      ],
+      [
+        "à 2 carreaux ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-symetrique-point-short": {
+    "question": [
+      "Œil gauche du hibou :",
+      "3 carreaux de l'axe"
+    ],
+    "accroche": "ET L'ŒIL DROIT ?",
+    "calcul": [
+      [
+        "à 6 carreaux ?",
+        "jaune",
+        85
+      ],
+      [
+        "à 3, même hauteur ?",
+        "jaune",
+        85
+      ],
+      [
+        "à 3, plus bas ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-symetrie-defi-short": {
+    "question": [
+      "La lettre H",
+      "des supporters :"
+    ],
+    "accroche": "COMBIEN D'AXES ?",
+    "calcul": [
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "0 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-programme-short": {
+    "question": [
+      "Avancer de 2, tourner",
+      "à droite, avancer d'1 :"
+    ],
+    "accroche": "QUELLE POMME ?",
+    "calcul": [
+      [
+        "la pomme A ?",
+        "jaune",
+        85
+      ],
+      [
+        "la pomme B ?",
+        "jaune",
+        85
+      ],
+      [
+        "la pomme C ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-coder-short": {
+    "question": [
+      "Mon crabe : 3 à droite,",
+      "puis 1 à gauche :"
+    ],
+    "accroche": "QUEL CODE PLUS COURT ?",
+    "calcul": [
+      [
+        "1 → ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 → ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 → ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-repetition-short": {
+    "question": [
+      "Répéter 3 fois :",
+      "bondir de 4 cases"
+    ],
+    "accroche": "COMBIEN DE CASES ?",
+    "calcul": [
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-corriger-short": {
+    "question": [
+      "Mon abeille va une case",
+      "trop loin, après le virage :"
+    ],
+    "accroche": "QUOI CORRIGER ?",
+    "calcul": [
+      [
+        "avancer de 3 cases ?",
+        "jaune",
+        85
+      ],
+      [
+        "tourner à gauche ?",
+        "jaune",
+        85
+      ],
+      [
+        "avancer de 2 cases ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rsa-ce2-algo-defi-short": {
+    "question": [
+      "Répéter 2 fois : courir 5,",
+      "tourner, courir 3, tourner"
+    ],
+    "accroche": "COMBIEN DE CASES ?",
+    "calcul": [
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
