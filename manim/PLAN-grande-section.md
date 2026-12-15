@@ -228,6 +228,7 @@ Elles suivent les règles du CP → 6e (dessin animé, ceinture, question-pause,
 - Les mêmes personnages : Ti Margo ; Engel le chat pour les motifs et les positions (« Où est Engel ? »).
 - **Volume** : 56 micros × (paysage + short) + 3 paysages « geste » ≈ **115 vidéos**. Commencer par un **lot pilote de 6 micros** (12 vidéos) pris dans la notion pilote, monté sur le modèle de la fin du CP (`manim/REPRISE-ti-margo-cp-fin.md` : script `.md` validé à deux, WAV, filles, file HD du chef, relecture des planches).
 - Les 3 micros 🖐️ (solides, règle, inventer un motif) n'ont qu'une vidéo paysage qui **montre le geste** à faire à la maison.
+- ⏳ **15/12 : les 2 premières vidéos sont faites en HD** (notion « Voir et compter jusqu'à 10 », voix validées par Frédéric, script `manim/SCRIPTS-ti-margo-gs-quantite.md`, séries `margo-gs[-paysage]`, dessins `films/margo-dessins-gs.js`, commit 80e56bb14) : paysage « Les fruits de la marchande » (3 min 29) et short « Les papillons du jardin » (1 min 17), dans `manim/sorties/margo-gs/01-gs-compter/`. Choix posés : compte à rebours 10 s, choix A/B/C dessinés en mains + chiffre, doigts comptés à la française (le pouce d'abord). **En attente de l'avis de la maîtresse de GS** ; ni R2, ni YouTube, ni coach avant l'ordre de Frédéric.
 
 ## 6. Les feuilles d'exercices (la porte d'entrée du site)
 
