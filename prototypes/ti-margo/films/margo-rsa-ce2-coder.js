@@ -101,8 +101,13 @@ FILMS['coder']=function(outils){
   const rep=[phraseE('2 →',[tDeux2,tDroite2])];
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#fcd581"/>`+
-    `<ellipse cx="165" cy="180" rx="70" ry="48" fill="#f03e3e"/><circle cx="140" cy="115" r="14" fill="#fff"/><circle cx="190" cy="115" r="14" fill="#fff"/>`+
-    `<circle cx="140" cy="115" r="7" fill="#212529"/><circle cx="190" cy="115" r="7" fill="#212529"/>`+
+    `<g stroke="#c92a2a" stroke-width="9" stroke-linecap="round" fill="none"><path d="M112 185 L68 205 M110 200 L66 228 M114 214 L74 250 M218 185 L262 205 M220 200 L264 228 M216 214 L256 250"/>`+
+    `<path d="M120 160 L92 118 M210 160 L238 118 M150 140 L146 112 M180 140 L184 112"/></g>`+
+    `<ellipse cx="84" cy="104" rx="26" ry="19" fill="#e03131" transform="rotate(-30 84 104)"/><ellipse cx="246" cy="104" rx="26" ry="19" fill="#e03131" transform="rotate(30 246 104)"/>`+
+    `<path d="M70 90 L52 70 L80 82 Z M260 90 L278 70 L250 82 Z" fill="#fcd581"/>`+
+    `<ellipse cx="165" cy="185" rx="72" ry="50" fill="#f03e3e"/><path d="M147 192 Q165 210 183 192" stroke="#862e2e" stroke-width="5" fill="none" stroke-linecap="round"/>`+
+    `<circle cx="146" cy="106" r="14" fill="#fff"/><circle cx="184" cy="106" r="14" fill="#fff"/>`+
+    `<circle cx="146" cy="106" r="7" fill="#212529"/><circle cx="184" cy="106" r="7" fill="#212529"/>`+
     `<text x="165" y="70" font-family="Segoe UI" font-weight="900" font-size="54" text-anchor="middle" fill="#1864ab">3 →, 1 ←</text></svg>`;
   poserMiniature(outils,q-.3,`Un code<br>plus court${NBSP}?`,miniC);
   return { clips,FIN,titre:'Le crabe sur le sable',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
