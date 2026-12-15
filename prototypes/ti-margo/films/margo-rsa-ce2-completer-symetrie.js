@@ -48,11 +48,11 @@ FILMS['completer-symetrie']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     vestiaireCs79E(c);
     if(T>=com){ /* à toi : un écusson vide ; « symétrique ? » */
-      ecussonCs79(c,528,300,.8);
-      if(T>=tAxeC) axeRSA(c,528,130,528,480,{u:entreE(T,tAxeC,tAxeC+.5),coul:'#adb5bd'});
-      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,50,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
-      if(T>=tLogoC) etiquetteME(c,'le logo de ton club',528,560,50,{z:zoom(T,tLogoC,.45),coul:BLEU});
-      if(T>=tSymC) etiquetteME(c,T>=tAxeC?`symétrique${NBSP}? axe${NBSP}?`:`symétrique${NBSP}?`,528,648,54,{z:zoom(T,tSymC,.45),coul:ROSE,lueur:1});
+      ecussonCs79(c,528,290,.72);
+      if(T>=tAxeC) axeRSA(c,528,150,528,450,{u:entreE(T,tAxeC,tAxeC+.5),coul:'#adb5bd'});
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,528,58,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
+      if(T>=tLogoC) etiquetteME(c,'le logo de ton club',528,520,50,{z:zoom(T,tLogoC,.45),coul:BLEU});
+      if(T>=tSymC) etiquetteME(c,T>=tAxeC?`symétrique${NBSP}? axe${NBSP}?`:`symétrique${NBSP}?`,528,628,50,{z:zoom(T,tSymC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     feuille(c);
@@ -68,10 +68,10 @@ FILMS['completer-symetrie']=function(outils){
       if(T>=tq0('C')&&(T<r||T<tB)) ghost(c,CX+2*G.s,YH,'C',T>=r,[22,-52]);
       if(T>=r&&T>=tB) choixSurDessinRSA(c,'B',CX,YH,{cote:[-24,-52],coul:VERT,lueur:1});
       if(T<r){
-        if(T>=tPointeQ) etiquetteME(c,T>=tToucheQ?"la pointe touche l'axe":'la pointe du haut',528,50,52,{z:zoom(T,tPointeQ,.45),coul:ORANGE});
+        if(T>=tPointeQ) etiquetteME(c,T>=tToucheQ?"la pointe touche l'axe":'la pointe du haut',528,55,50,{z:zoom(T,tPointeQ,.45),coul:ORANGE});
         if(T>=tRefletQ) etiquetteME(c,`son reflet${NBSP}?`,528,658,54,{z:zoom(T,tRefletQ,.45),coul:ROSE,lueur:1});
       } else {
-        if(T>=tZero) etiquetteME(c,T>=tAussi?'0 carreau → 0 carreau':'0 carreau',528,50,54,{z:zoom(T,tZero,.45),coul:BLEU});
+        if(T>=tZero) etiquetteME(c,T>=tAussi?'0 carreau → 0 carreau':'0 carreau',528,55,50,{z:zoom(T,tZero,.45),coul:BLEU});
         if(T>=tBouge&&T<tComplete) etiquetteME(c,'elle ne bouge pas',528,658,54,{z:zoom(T,tBouge,.45),coul:VERT});
         if(T>=tComplete) etiquetteME(c,'mon étoile est complète',528,658,52,{z:zoom(T,tComplete,.45),coul:VERT,lueur:1});
       }
@@ -80,7 +80,7 @@ FILMS['completer-symetrie']=function(outils){
     /* l'accroche : le logo, une étoile symétrique ; la moitié de gauche */
     etoileCs79(c,CX,CY,RE,RI,{moitie:'gauche'}); axe(c,{u:entreE(T,tEtoile0,tEtoile0+.6)});
     if(T>=tEtoile0&&T<tMoitie0) etoileCs79(c,CX,CY,RE,RI,{moitie:'droite',alpha:.25});
-    if(T>=tLogo0) etiquetteME(c,'le logo de mon club',528,50,54,{z:zoom(T,tLogo0,.45),coul:BLEU});
+    if(T>=tLogo0) etiquetteME(c,'le logo de mon club',528,55,50,{z:zoom(T,tLogo0,.45),coul:BLEU});
     if(T>=tEtoile0) etiquetteME(c,T>=tMoitie0?'la moitié de gauche':'une étoile symétrique',528,658,54,{z:zoom(T,T>=tMoitie0?tMoitie0:tEtoile0,.45),coul:ORANGE,lueur:T>=tMoitie0?1:0});
     tab.maj();
   }
