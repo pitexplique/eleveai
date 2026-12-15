@@ -26583,5 +26583,257 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=figures_planes&microId=ce2_figure_defi&display=simple"
+ },
+ "margo-dd-ce2-lire-heure": {
+  "fichier": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-paysage-miniature.vignette.webp",
+  "titre": "Les traites de la chevrière : lire l'heure — Ti Margo — épisode 47 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_lire_heure&display=simple"
+ },
+ "margo-dd-ce2-lire-heure-short": {
+  "fichier": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-short.mp4",
+  "poster": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-short-miniature.vignette.webp",
+  "titre": "Le coup de sifflet : lire l'heure — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_lire_heure&display=simple"
+ },
+ "margo-dd-ce2-placer-aiguilles": {
+  "fichier": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "L'horloge du campaniste : placer les aiguilles — Ti Margo — épisode 48 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-dd-ce2-placer-aiguilles-short": {
+  "fichier": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-short.mp4",
+  "poster": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-short-miniature.vignette.webp",
+  "titre": "Le match de rugby : placer les aiguilles — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-dd-ce2-heures-minutes": {
+  "fichier": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-paysage-miniature.vignette.webp",
+  "titre": "Les nougats du confiseur : heures et minutes — Ti Margo — épisode 49 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_convertir&display=simple"
+ },
+ "margo-dd-ce2-heures-minutes-short": {
+  "fichier": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-short.mp4",
+  "poster": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-short-miniature.vignette.webp",
+  "titre": "Le grand plongeon : heures et minutes — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_convertir&display=simple"
+ },
+ "margo-dd-ce2-duree-ecoulee": {
+  "fichier": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-paysage-miniature.vignette.webp",
+  "titre": "Le chantier de la plaquiste : calculer une durée — Ti Margo — épisode 50 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_calculer&display=simple"
+ },
+ "margo-dd-ce2-duree-ecoulee-short": {
+  "fichier": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-short.mp4",
+  "poster": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-short-miniature.vignette.webp",
+  "titre": "La sortie en kayak : calculer une durée — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_calculer&display=simple"
+ },
+ "margo-dd-ce2-duree-probleme": {
+  "fichier": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-paysage-miniature.vignette.webp",
+  "titre": "La tournée de la ramoneuse : un problème de durée — Ti Margo — épisode 51 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_probleme&display=simple"
+ },
+ "margo-dd-ce2-duree-probleme-short": {
+  "fichier": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-short.mp4",
+  "poster": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-short-miniature.vignette.webp",
+  "titre": "La course d'orientation : un problème de durée — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_probleme&display=simple"
+ },
+ "margo-dd-ce2-duree-defi": {
+  "fichier": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-paysage-miniature.vignette.webp",
+  "titre": "Le vernis du luthier : le défi des durées — Ti Margo — épisode 52 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_defi&display=simple"
+ },
+ "margo-dd-ce2-duree-defi-short": {
+  "fichier": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-short-miniature.vignette.webp",
+  "titre": "Les combats de judo : le défi des durées — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_defi&display=simple"
+ },
+ "margo-dd-ce2-lire-tableau": {
+  "fichier": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-paysage-miniature.vignette.webp",
+  "titre": "Les champignons de la champignonniste : lire un tableau — Ti Margo — épisode 53 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_tableau&display=simple"
+ },
+ "margo-dd-ce2-lire-tableau-short": {
+  "fichier": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-short.mp4",
+  "poster": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-short-miniature.vignette.webp",
+  "titre": "Les traces dans la neige : lire un tableau — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_tableau&display=simple"
+ },
+ "margo-dd-ce2-double-entree": {
+  "fichier": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-paysage-miniature.vignette.webp",
+  "titre": "Les pelotes de la fileuse : le tableau à double entrée — Ti Margo — épisode 54 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_double_entree&display=simple"
+ },
+ "margo-dd-ce2-double-entree-short": {
+  "fichier": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-short.mp4",
+  "poster": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-short-miniature.vignette.webp",
+  "titre": "Les médailles du club : le tableau à double entrée — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_double_entree&display=simple"
+ },
+ "margo-dd-ce2-completer-tableau": {
+  "fichier": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-paysage-miniature.vignette.webp",
+  "titre": "Les sabots du sabotier : compléter un tableau — Ti Margo — épisode 55 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_completer_tableau&display=simple"
+ },
+ "margo-dd-ce2-completer-tableau-short": {
+  "fichier": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-short.mp4",
+  "poster": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-short-miniature.vignette.webp",
+  "titre": "Les tirs au but : compléter un tableau — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_completer_tableau&display=simple"
+ },
+ "margo-dd-ce2-lire-diagramme": {
+  "fichier": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-paysage-miniature.vignette.webp",
+  "titre": "Les escargots de l'héliciculteur : lire un diagramme en barres — Ti Margo — épisode 56 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_graphique&display=simple"
+ },
+ "margo-dd-ce2-lire-diagramme-short": {
+  "fichier": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-short.mp4",
+  "poster": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-short-miniature.vignette.webp",
+  "titre": "Les dauphins du large : lire un diagramme en barres — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_graphique&display=simple"
+ },
+ "margo-dd-ce2-produire-diagramme": {
+  "fichier": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-paysage-miniature.vignette.webp",
+  "titre": "Les selles de la sellière : dessiner un diagramme — Ti Margo — épisode 57 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_produire&display=simple"
+ },
+ "margo-dd-ce2-produire-diagramme-short": {
+  "fichier": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-short.mp4",
+  "poster": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-short-miniature.vignette.webp",
+  "titre": "Les coccinelles des feuilles : dessiner un diagramme — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_produire&display=simple"
+ },
+ "margo-dd-ce2-interpreter": {
+  "fichier": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-paysage-miniature.vignette.webp",
+  "titre": "Les bocaux de la conserveuse : interpréter des données — Ti Margo — épisode 58 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_interpreter&display=simple"
+ },
+ "margo-dd-ce2-interpreter-short": {
+  "fichier": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-short.mp4",
+  "poster": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-short-miniature.vignette.webp",
+  "titre": "Les nids de la falaise : interpréter des données — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_interpreter&display=simple"
+ },
+ "margo-dd-ce2-donnees-probleme": {
+  "fichier": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-paysage-miniature.vignette.webp",
+  "titre": "Les camions du terrassier : un problème avec un tableau — Ti Margo — épisode 59 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_probleme&display=simple"
+ },
+ "margo-dd-ce2-donnees-probleme-short": {
+  "fichier": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-short.mp4",
+  "poster": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-short-miniature.vignette.webp",
+  "titre": "Les kilomètres de la semaine : un problème avec un tableau — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_probleme&display=simple"
+ },
+ "margo-dd-ce2-donnees-defi": {
+  "fichier": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-paysage-miniature.vignette.webp",
+  "titre": "Les filets de la ramendeuse : le défi des données — Ti Margo — épisode 60 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_defi&display=simple"
+ },
+ "margo-dd-ce2-donnees-defi-short": {
+  "fichier": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-short-miniature.vignette.webp",
+  "titre": "Le tournoi de volley : le défi des données — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_defi&display=simple"
  }
 }

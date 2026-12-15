@@ -168531,6 +168531,1976 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-heure",
+      "pas_avant": "2028-07-11",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_lire_heure",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-paysage-miniature.png",
+      "titre": "Les traites de la chevrière : lire l'heure — Ti Margo — épisode 47 · Maths CE2",
+      "accroche": "Maëlle est chevrière : elle élève des chèvres et les trait 2 fois par jour, toujours à la même heure. Elle regarde souvent son horloge.\n\nDans cette vidéo :\n• la petite aiguille montre les heures : le dernier chiffre dépassé\n• la grande montre les minutes : 5 min par chiffre, puis les petits traits\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_lire_heure&display=simple\n\n🦎 Épisode 47 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les traites de la chevrière"
+        ],
+        [
+          "00:12",
+          "Deux aiguilles : les heures, les minutes"
+        ],
+        [
+          "00:22",
+          "1 chiffre = 5 min"
+        ],
+        [
+          "00:36",
+          "Le dernier chiffre dépassé : 7 h 20"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire l'heure",
+        "horloge à aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "chevrière",
+        "chèvres",
+        "arbitre",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Maëlle va commencer la traite. Sur l'horloge, la petite aiguille est juste avant le 6 et la grande aiguille sur le 9. Quelle heure est-il ?",
+          "choix": [
+            "6 h 45",
+            "5 h 45",
+            "9 h 30"
+          ],
+          "reponse": 1,
+          "explication": "La petite aiguille n'a pas encore atteint le 6 : il est 5 h passées. La grande est sur le 9 : 45 min. 5 h 45. Et 9 h 30, c'est en échangeant les aiguilles !"
+        },
+        {
+          "t": "01:32",
+          "question": "La traite est finie. Sur l'horloge, la petite aiguille est un peu après le 8 et la grande aiguille 2 petits traits après le 4. Quelle heure est-il ?",
+          "choix": [
+            "8 h 20",
+            "8 h 06",
+            "8 h 22"
+          ],
+          "reponse": 2,
+          "explication": "Sur le 4, 20 min. Puis on compte les petits traits : 21, 22. 8 h 22. 8 h 20 oublie les petits traits ! Et 8 h 06, c'est prendre le 4 pour 4 min, au lieu de 20 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-heure-short",
+      "pas_avant": "2028-07-11",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_lire_heure",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-lire-heure",
+      "fichier": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-short.mp4",
+      "miniature": "ce2/maths/ti-margo/47-ce2-lire-heure/eleveai-maths-margo-dd-ce2-lire-heure-short-miniature.png",
+      "titre": "Le coup de sifflet : lire l'heure — CE2 #Shorts",
+      "accroche": "Aujourd'hui, je suis l'arbitre du match. Je dois siffler le début à l'heure pile.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la grande aiguille est sur le 11, la petite presque sur le 10. Quelle heure est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_lire_heure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "lire l'heure",
+        "horloge à aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "chevrière",
+        "chèvres",
+        "arbitre",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Aujourd'hui, je suis l'arbitre du match. Je dois siffler le début à l'heure pile. Sur l'horloge du stade, la petite aiguille est au milieu entre le 3 et le 4 et la grande aiguille sur le 6. Quelle heure est-il ?",
+          "choix": [
+            "3 h 30",
+            "6 h 15",
+            "4 h 30"
+          ],
+          "reponse": 0,
+          "explication": "La petite aiguille n'a pas atteint le 4 : 3 h. La grande est sur le 6 : 30 min. 3 h 30 : je siffle !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-placer-aiguilles",
+      "pas_avant": "2028-07-12",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_positionner_aiguilles",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-paysage-miniature.png",
+      "titre": "L'horloge du campaniste : placer les aiguilles — Ti Margo — épisode 48 · Maths CE2",
+      "accroche": "Bastien est campaniste : il répare les cloches et les grandes horloges des clochers. Aujourd'hui, il remet les aiguilles à l'heure.\n\nDans cette vidéo :\n• on place d'abord la grande aiguille : 5 min par chiffre\n• puis la petite, un peu après l'heure : elle avance avec les minutes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_positionner_aiguilles&display=simple\n\n🦎 Épisode 48 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'horloge du campaniste"
+        ],
+        [
+          "00:11",
+          "D'abord la grande aiguille : 25 min"
+        ],
+        [
+          "00:23",
+          "Puis la petite, un peu après le 4"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "heure pile",
+        "campaniste",
+        "clocher",
+        "rugby",
+        "durée",
+        "heures et minutes",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Bastien doit afficher 2 h 40. Quelle horloge est juste ?",
+          "choix": [
+            "grande aiguille sur le 4, petite après le 2",
+            "grande aiguille sur le 2, petite sur le 8",
+            "grande aiguille sur le 8, petite entre le 2 et le 3, plus près du 3"
+          ],
+          "reponse": 2,
+          "explication": "40 min, c'est 8 × 5 : la grande va sur le 8. Et la petite est entre le 2 et le 3, déjà près du 3. Sur la A, la grande sur le 4, c'est 20 min !"
+        },
+        {
+          "t": "01:24",
+          "question": "Pour 9 h 15, où Bastien met-il la grande aiguille ?",
+          "choix": [
+            "sur le 3",
+            "sur le 9",
+            "sur le 5"
+          ],
+          "reponse": 0,
+          "explication": "15 min, c'est 3 × 5 : la grande aiguille va sur le 3. Le 9, c'est pour la petite aiguille. Et sur le 5, ce serait 25 min !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-placer-aiguilles-short",
+      "pas_avant": "2028-07-12",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_positionner_aiguilles",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-placer-aiguilles",
+      "fichier": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-short.mp4",
+      "miniature": "ce2/maths/ti-margo/48-ce2-placer-aiguilles/eleveai-maths-margo-dd-ce2-placer-aiguilles-short-miniature.png",
+      "titre": "Le match de rugby : placer les aiguilles — CE2 #Shorts",
+      "accroche": "Mon match de rugby commence à 6 h pile. Je règle l'horloge du club.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour 10 h 30, où vont les deux aiguilles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_positionner_aiguilles&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "heure pile",
+        "campaniste",
+        "clocher",
+        "rugby",
+        "durée",
+        "heures et minutes",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon match de rugby commence à 6 h pile. Je règle l'horloge du club. À 6 h pile, où va la grande aiguille ?",
+          "choix": [
+            "sur le 6",
+            "sur le 12",
+            "sur le 1"
+          ],
+          "reponse": 1,
+          "explication": "À l'heure pile, 0 min : la grande aiguille est tout en haut, sur le 12. La petite est sur le 6."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-heures-minutes",
+      "pas_avant": "2028-07-13",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_convertir",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-paysage-miniature.png",
+      "titre": "Les nougats du confiseur : heures et minutes — Ti Margo — épisode 49 · Maths CE2",
+      "accroche": "Hugo est confiseur : il fabrique des bonbons et du nougat. Pour le nougat, il surveille le temps de près.\n\nDans cette vidéo :\n• 1 h, c'est 60 min\n• une minute, 60 s\n• pour mettre en minutes, on compte 60 par heure, puis on ajoute les minutes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_convertir&display=simple\n\n🦎 Épisode 49 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les nougats du confiseur"
+        ],
+        [
+          "00:10",
+          "1 tour de la grande : 1 h = 60 min"
+        ],
+        [
+          "00:29",
+          "1 h 15 = 60 + 15 = 75 min"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "heures et minutes",
+        "1 h = 60 min",
+        "convertir une durée",
+        "confiseur",
+        "nougat",
+        "cachalot",
+        "durée",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Le nougat cuit 1 h 30. Combien de minutes ?",
+          "choix": [
+            "90 min",
+            "130 min",
+            "31 min"
+          ],
+          "reponse": 0,
+          "explication": "1 h, 60 min, plus 30 : 90 min. 130, c'est comme si 1 h faisait 100 min : non, elle en fait 60 !"
+        },
+        {
+          "t": "01:20",
+          "question": "Le nougat repose 2 h 20. Combien de minutes ?",
+          "choix": [
+            "80 min",
+            "140 min",
+            "120 min"
+          ],
+          "reponse": 1,
+          "explication": "2 h, 120 min. Plus 20 : 140 min. 120 oublie les 20 min, et 80 oublie 1 h !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-heures-minutes-short",
+      "pas_avant": "2028-07-13",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_convertir",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-heures-minutes",
+      "fichier": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-short.mp4",
+      "miniature": "ce2/maths/ti-margo/49-ce2-heures-minutes/eleveai-maths-margo-dd-ce2-heures-minutes-short-miniature.png",
+      "titre": "Le grand plongeon : heures et minutes — CE2 #Shorts",
+      "accroche": "Je suis en mer avec des scientifiques. Ce cachalot vient de plonger tout au fond.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une chouette dort 3 h sans bouger. Combien de minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_convertir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "heures et minutes",
+        "1 h = 60 min",
+        "convertir une durée",
+        "confiseur",
+        "nougat",
+        "cachalot",
+        "durée",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je suis en mer avec des scientifiques. Ce cachalot vient de plonger tout au fond. Il reste sous l'eau 1 h 15. Combien de minutes ?",
+          "choix": [
+            "115 min",
+            "16 min",
+            "75 min"
+          ],
+          "reponse": 2,
+          "explication": "60 min plus 15 : 75 min. Puis il remonte respirer !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-ecoulee",
+      "pas_avant": "2028-07-14",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_calculer",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-paysage-miniature.png",
+      "titre": "Le chantier de la plaquiste : calculer une durée — Ti Margo — épisode 50 · Maths CE2",
+      "accroche": "Inès est plaquiste : elle monte les cloisons des maisons avec de grandes plaques de plâtre. Elle note combien de temps dure chaque mur.\n\nDans cette vidéo :\n• pour trouver une durée, on avance par bonds : d'abord jusqu'à l'heure ronde, puis la suite\n• et on ajoute les bonds\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_calculer&display=simple\n\n🦎 Épisode 50 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chantier de la plaquiste"
+        ],
+        [
+          "00:11",
+          "De 8 h 15 à 11 h"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "durée écoulée",
+        "droite du temps",
+        "calculer une durée",
+        "plaquiste",
+        "cloison",
+        "kayak",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Inès pose une cloison de 13 h 40 à 15 h 10. Combien de temps ?",
+          "choix": [
+            "2 h 30",
+            "1 h 10",
+            "1 h 30"
+          ],
+          "reponse": 2,
+          "explication": "De 13 h 40 à 14 h : 20 min. De 14 h à 15 h 10 : 1 h 10. En tout : 1 h 30. 1 h 10 oublie le premier bond !"
+        },
+        {
+          "t": "01:22",
+          "question": "Inès commence à 8 h 25 et travaille 50 min. À quelle heure finit-elle ?",
+          "choix": [
+            "9 h 25",
+            "9 h 15",
+            "8 h 75"
+          ],
+          "reponse": 1,
+          "explication": "Jusqu'à 9 h, 35 min. Il en reste 15 : 9 h 15. 8 h 75 n'existe pas : après 59 min, on passe à l'heure suivante !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-ecoulee-short",
+      "pas_avant": "2028-07-14",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_calculer",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-duree-ecoulee",
+      "fichier": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-short.mp4",
+      "miniature": "ce2/maths/ti-margo/50-ce2-duree-ecoulee/eleveai-maths-margo-dd-ce2-duree-ecoulee-short-miniature.png",
+      "titre": "La sortie en kayak : calculer une durée — CE2 #Shorts",
+      "accroche": "Je pars en kayak sur la rivière à 10 h 20.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mon entraînement de natation va de 17 h 30 à 18 h 15. Combien de temps ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "durée écoulée",
+        "droite du temps",
+        "calculer une durée",
+        "plaquiste",
+        "cloison",
+        "kayak",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Je pars en kayak sur la rivière à 10 h 20. J'arrive à 11 h 05. Combien de temps ai-je pagayé ?",
+          "choix": [
+            "45 min",
+            "85 min",
+            "1 h 15"
+          ],
+          "reponse": 0,
+          "explication": "Jusqu'à 11 h : 40 min. Puis 5 min. 40 + 5 : 45 min !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-probleme",
+      "pas_avant": "2028-07-15",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_probleme",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-paysage-miniature.png",
+      "titre": "La tournée de la ramoneuse : un problème de durée — Ti Margo — épisode 51 · Maths CE2",
+      "accroche": "Zoé est ramoneuse : elle nettoie les cheminées, avec son hérisson à ramoner. Elle prépare sa journée.\n\nDans cette vidéo :\n• on lit toutes les étapes, on les calcule l'une après l'autre, et on n'en oublie aucune\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_probleme&display=simple\n\n🦎 Épisode 51 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La tournée de la ramoneuse"
+        ],
+        [
+          "00:10",
+          "Étape 1 : 40 + 40 = 80 min"
+        ],
+        [
+          "00:22",
+          "80 min = 1 h 20"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de durée",
+        "étapes",
+        "heure de fin",
+        "ramoneuse",
+        "cheminées",
+        "course d'orientation",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Zoé part à 8 h 30. Elle roule 25 min, puis ramone pendant 1 h. À quelle heure a-t-elle fini ?",
+          "choix": [
+            "8 h 55",
+            "9 h 55",
+            "9 h 30"
+          ],
+          "reponse": 1,
+          "explication": "8 h 30 + 25 min : 8 h 55. Plus 1 h : 9 h 55. 8 h 55 oublie le ramonage, et 9 h 30 oublie la route !"
+        },
+        {
+          "t": "01:22",
+          "question": "L'après-midi, elle ramone 3 cheminées de 30 min, et fait une pause de 15 min. Combien de temps en tout ?",
+          "choix": [
+            "1 h 45",
+            "45 min",
+            "2 h 15"
+          ],
+          "reponse": 0,
+          "explication": "3 × 30, 90 min. Plus 15 : 105 min. 60 + 45 : 1 h 45. 45 min, c'est une seule cheminée et la pause !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-probleme-short",
+      "pas_avant": "2028-07-15",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-duree-probleme",
+      "fichier": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/51-ce2-duree-probleme/eleveai-maths-margo-dd-ce2-duree-probleme-short-miniature.png",
+      "titre": "La course d'orientation : un problème de durée — CE2 #Shorts",
+      "accroche": "Je fais une course d'orientation dans la forêt. Je pars à 14 h 10.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un match de tennis commence à 16 h 45 et dure 1 h 30. À quelle heure finit-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "problème de durée",
+        "étapes",
+        "heure de fin",
+        "ramoneuse",
+        "cheminées",
+        "course d'orientation",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je fais une course d'orientation dans la forêt. Je pars à 14 h 10. Je mets 20 min jusqu'à la première balise, puis 35 min jusqu'à l'arrivée. À quelle heure j'arrive ?",
+          "choix": [
+            "14 h 65",
+            "14 h 45",
+            "15 h 05"
+          ],
+          "reponse": 2,
+          "explication": "14 h 10 + 20 min : 14 h 30. Plus 35 min : 15 h 05. 14 h 65, ça n'existe pas !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-defi",
+      "pas_avant": "2028-07-16",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-paysage-miniature.png",
+      "titre": "Le vernis du luthier : le défi des durées — Ti Margo — épisode 52 · Maths CE2",
+      "accroche": "Antoine est luthier : il fabrique des guitares et des violons à la main. Chaque étape a sa durée.\n\nDans cette vidéo :\n• pour comparer des durées, on les met toutes en minutes\n• et dans un défi, on relit la question jusqu'au bout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_defi&display=simple\n\n🦎 Épisode 52 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le vernis du luthier"
+        ],
+        [
+          "00:19",
+          "70 min < 75 min"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "comparer des durées",
+        "tout en minutes",
+        "luthier",
+        "guitare",
+        "judo",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Quel travail dure le plus longtemps ?",
+          "choix": [
+            "le ponçage, 1 h 20",
+            "le collage, 65 min",
+            "les cordes, 1 h 15"
+          ],
+          "reponse": 0,
+          "explication": "1 h 20, 80 min. 1 h 15, 75 min. Et 65 min, c'est le plus court, même si 65 paraît un grand nombre !"
+        },
+        {
+          "t": "01:13",
+          "question": "Antoine passe 4 couches de vernis, l'une après l'autre. Chacune sèche 45 min. Il commence à 9 h. Quand la dernière est-elle sèche ?",
+          "choix": [
+            "12 h 45",
+            "11 h 15",
+            "12 h"
+          ],
+          "reponse": 2,
+          "explication": "4 × 45, 180 min : 3 h. 9 h plus 3 h : midi, 12 h. 11 h 15, c'est 3 couches seulement !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-duree-defi-short",
+      "pas_avant": "2028-07-16",
+      "notionId": "duree",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_duree_defi",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-duree-defi",
+      "fichier": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/52-ce2-duree-defi/eleveai-maths-margo-dd-ce2-duree-defi-short-miniature.png",
+      "titre": "Les combats de judo : le défi des durées — CE2 #Shorts",
+      "accroche": "C'est mon tournoi de judo. J'ai 3 combats aujourd'hui.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je fais un tour de piste en 2 min. Combien de tours en 1 h ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=duree&microId=ce2_duree_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #duree #ce2",
+      "tags": [
+        "défi",
+        "comparer des durées",
+        "tout en minutes",
+        "luthier",
+        "guitare",
+        "judo",
+        "durée",
+        "heures et minutes",
+        "horloge",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "C'est mon tournoi de judo. J'ai 3 combats aujourd'hui. 3 combats de 4 min, et 2 pauses de 3 min entre eux. Combien de temps en tout ?",
+          "choix": [
+            "14 min",
+            "18 min",
+            "7 min"
+          ],
+          "reponse": 1,
+          "explication": "3 × 4, 12 min de combat. 2 × 3, 6 min de pause. 12 + 6 : 18 min !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-tableau",
+      "pas_avant": "2028-07-17",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_lire_tableau",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-paysage-miniature.png",
+      "titre": "Les champignons de la champignonniste : lire un tableau — Ti Margo — épisode 53 · Maths CE2",
+      "accroche": "Clara est champignonniste : elle fait pousser des champignons dans une cave. Chaque jour, elle note sa cueillette dans un tableau.\n\nDans cette vidéo :\n• je lis d'abord le titre\n• puis je pose le doigt sur la ligne, et je glisse jusqu'à la bonne case\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_tableau&display=simple\n\n🦎 Épisode 53 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les champignons de la champignonniste"
+        ],
+        [
+          "00:11",
+          "Le titre, les jours, les kilos"
+        ],
+        [
+          "00:23",
+          "Le doigt glisse sur la ligne"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:49",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire un tableau",
+        "tableau",
+        "données",
+        "champignonniste",
+        "champignons",
+        "traces d'animaux",
+        "tableaux et diagrammes",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Le tableau de Clara (kilos de champignons) : lundi 12, mardi 9, mercredi 15, jeudi 11. Combien de kilos Clara a-t-elle cueillis jeudi ?",
+          "choix": [
+            "15",
+            "9",
+            "11"
+          ],
+          "reponse": 2,
+          "explication": "Le doigt sur jeudi, je glisse sur la ligne : 11 kg. 15, c'est la ligne d'au-dessus, mercredi. Et 9, c'est mardi : le doigt a glissé sur la mauvaise ligne !"
+        },
+        {
+          "t": "01:15",
+          "question": "Le tableau de Clara (kilos de champignons) : lundi 12, mardi 9, mercredi 15, jeudi 11. Quel jour Clara a-t-elle cueilli le moins de champignons ?",
+          "choix": [
+            "mardi",
+            "mercredi",
+            "lundi"
+          ],
+          "reponse": 0,
+          "explication": "12, 9, 15, 11 : le plus petit, c'est 9, sur la ligne de mardi. Mercredi, c'est le plus grand !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-tableau-short",
+      "pas_avant": "2028-07-17",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_lire_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-lire-tableau",
+      "fichier": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-short.mp4",
+      "miniature": "ce2/maths/ti-margo/53-ce2-lire-tableau/eleveai-maths-margo-dd-ce2-lire-tableau-short-miniature.png",
+      "titre": "Les traces dans la neige : lire un tableau — CE2 #Shorts",
+      "accroche": "Je compte les traces d'animaux dans la neige, et je les note dans un tableau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel animal a laissé le moins de traces ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "lire un tableau",
+        "tableau",
+        "données",
+        "champignonniste",
+        "champignons",
+        "traces d'animaux",
+        "tableaux et diagrammes",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je compte les traces d'animaux dans la neige, et je les note dans un tableau. Mon tableau des traces : renard 3, lièvre 7, chevreuil 5. Combien de traces de lièvre ai-je comptées ?",
+          "choix": [
+            "3",
+            "7",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "Le doigt sur le lièvre, je glisse sur la ligne : 7 traces !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-double-entree",
+      "pas_avant": "2028-07-18",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_double_entree",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-paysage-miniature.png",
+      "titre": "Les pelotes de la fileuse : le tableau à double entrée — Ti Margo — épisode 54 · Maths CE2",
+      "accroche": "Léonie est fileuse : avec son rouet, elle transforme la laine des moutons en fil. Elle compte ses pelotes dans un tableau.\n\nDans cette vidéo :\n• dans un tableau à double entrée, un doigt suit la ligne, l'autre la colonne\n• la réponse est dans la case où ils se croisent\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_double_entree&display=simple\n\n🦎 Épisode 54 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pelotes de la fileuse"
+        ],
+        [
+          "00:11",
+          "Deux entrées : les couleurs, les jours"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tableau à double entrée",
+        "ligne",
+        "colonne",
+        "fileuse",
+        "pelotes de laine",
+        "médailles",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Le tableau de Léonie (pelotes filées) : blanche : lundi 4, mardi 7, mercredi 5 ; grise : lundi 3, mardi 6, mercredi 8 ; brune : lundi 9, mardi 2, mercredi 5. Combien de pelotes brunes Léonie a-t-elle filées mardi ?",
+          "choix": [
+            "6",
+            "2",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "Ligne brune, colonne mardi : 2 pelotes. 6, c'est la ligne grise : la ligne a été lâchée. 9, c'est lundi : la colonne a été lâchée !"
+        },
+        {
+          "t": "01:11",
+          "question": "Le tableau de Léonie (pelotes filées) : blanche : lundi 4, mardi 7, mercredi 5 ; grise : lundi 3, mardi 6, mercredi 8 ; brune : lundi 9, mardi 2, mercredi 5. Quel jour Léonie a-t-elle filé 8 pelotes grises ?",
+          "choix": [
+            "lundi",
+            "mardi",
+            "mercredi"
+          ],
+          "reponse": 2,
+          "explication": "Je suis la ligne grise : 3, 6, 8. Puis je remonte la colonne du 8 : mercredi !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-double-entree-short",
+      "pas_avant": "2028-07-18",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_double_entree",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-double-entree",
+      "fichier": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-short.mp4",
+      "miniature": "ce2/maths/ti-margo/54-ce2-double-entree/eleveai-maths-margo-dd-ce2-double-entree-short-miniature.png",
+      "titre": "Les médailles du club : le tableau à double entrée — CE2 #Shorts",
+      "accroche": "Voici les médailles de mon club de natation, dans un tableau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de médailles de bronze pour les filles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_double_entree&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "tableau à double entrée",
+        "ligne",
+        "colonne",
+        "fileuse",
+        "pelotes de laine",
+        "médailles",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Voici les médailles de mon club de natation, dans un tableau. Le tableau des médailles : filles : or 3, argent 5, bronze 2 ; garçons : or 4, argent 1, bronze 6. Combien de médailles d'argent pour les garçons ?",
+          "choix": [
+            "1",
+            "5",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "Ligne des garçons, colonne argent : une médaille. 5, c'est l'argent des filles !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-completer-tableau",
+      "pas_avant": "2028-07-19",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_completer_tableau",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-paysage-miniature.png",
+      "titre": "Les sabots du sabotier : compléter un tableau — Ti Margo — épisode 55 · Maths CE2",
+      "accroche": "Mathis est sabotier : il taille des sabots dans des morceaux de bois. Son tableau des paires a une case vide.\n\nDans cette vidéo :\n• le total, c'est tout additionner\n• une case vide, c'est le total moins ce qu'on connaît\n• et je vérifie en additionnant\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_completer_tableau&display=simple\n\n🦎 Épisode 55 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sabots du sabotier"
+        ],
+        [
+          "00:10",
+          "Le total : tout ensemble"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter un tableau",
+        "total",
+        "case manquante",
+        "sabotier",
+        "sabots",
+        "tirs au but",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Le tableau de Mathis (paires de sabots) : lundi 6, mardi ?, mercredi 8, total 21. Combien de paires Mathis a-t-il taillées mardi ?",
+          "choix": [
+            "7",
+            "35",
+            "14"
+          ],
+          "reponse": 0,
+          "explication": "21 − 14, 7. Je vérifie : 6 + 7 + 8, 21. 35, c'est tout additionner, le total aussi !"
+        },
+        {
+          "t": "01:10",
+          "question": "Il peint ses sabots : 9 rouges, 6 bleus, 7 verts. Combien en tout ?",
+          "choix": [
+            "16",
+            "15",
+            "22"
+          ],
+          "reponse": 2,
+          "explication": "9 + 6, 15. Plus 7, 22. 15 oublie les verts : le total réunit toute la colonne !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-completer-tableau-short",
+      "pas_avant": "2028-07-19",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_completer_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-completer-tableau",
+      "fichier": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-short.mp4",
+      "miniature": "ce2/maths/ti-margo/55-ce2-completer-tableau/eleveai-maths-margo-dd-ce2-completer-tableau-short-miniature.png",
+      "titre": "Les tirs au but : compléter un tableau — CE2 #Shorts",
+      "accroche": "On s'entraîne aux tirs au but. J'ai noté les buts, mais une case est vide.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si Nina avait marqué 2 buts de plus, quel serait le total ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_completer_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "compléter un tableau",
+        "total",
+        "case manquante",
+        "sabotier",
+        "sabots",
+        "tirs au but",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "On s'entraîne aux tirs au but. J'ai noté les buts, mais une case est vide. Le tableau des buts marqués : Léo 3, Sam ?, Nina 4, total 12. Combien de buts Sam a-t-il marqués ?",
+          "choix": [
+            "19",
+            "5",
+            "7"
+          ],
+          "reponse": 1,
+          "explication": "Léo et Nina : 3 + 4, 7. 12 − 7 : 5 buts pour Sam !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-diagramme",
+      "pas_avant": "2028-07-20",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_lire_graphique",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-paysage-miniature.png",
+      "titre": "Les escargots de l'héliciculteur : lire un diagramme en barres — Ti Margo — épisode 56 · Maths CE2",
+      "accroche": "Paul est héliciculteur : il élève des escargots. Il dessine un diagramme de ses ramassages.\n\nDans cette vidéo :\n• je lis le titre et l'échelle\n• je compte les carreaux de la barre, et je les multiplie par ce que vaut un carreau\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_graphique&display=simple\n\n🦎 Épisode 56 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les escargots de l'héliciculteur"
+        ],
+        [
+          "00:10",
+          "Une barre par jour"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diagramme en barres",
+        "échelle",
+        "lire un diagramme",
+        "héliciculteur",
+        "escargots",
+        "dauphins",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Le diagramme de Paul (1 carreau = 10 escargots) : lundi 3 carreaux, mardi 5 carreaux, mercredi 2 carreaux, jeudi 4 carreaux. Combien d'escargots Paul a-t-il ramassés jeudi ?",
+          "choix": [
+            "4",
+            "40",
+            "20"
+          ],
+          "reponse": 1,
+          "explication": "4 carreaux de 10 : 40 escargots. 4, ce sont les carreaux sans l'échelle. Et 20, c'est la barre d'à côté, mercredi !"
+        },
+        {
+          "t": "01:11",
+          "question": "Le diagramme de Paul (1 carreau = 10 escargots) : lundi 3 carreaux, mardi 5 carreaux, mercredi 2 carreaux, jeudi 4 carreaux. Combien d'escargots de plus mardi que mercredi ?",
+          "choix": [
+            "30",
+            "70",
+            "3"
+          ],
+          "reponse": 0,
+          "explication": "50 − 20, 30. 3 carreaux d'écart, et chaque carreau vaut 10. 70, c'est une addition : on demandait combien de plus !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-lire-diagramme-short",
+      "pas_avant": "2028-07-20",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_lire_graphique",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-lire-diagramme",
+      "fichier": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/56-ce2-lire-diagramme/eleveai-maths-margo-dd-ce2-lire-diagramme-short-miniature.png",
+      "titre": "Les dauphins du large : lire un diagramme en barres — CE2 #Shorts",
+      "accroche": "Je compte les dauphins que je vois au large. Voici mon diagramme : un carreau vaut 2 dauphins.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel jour ai-je vu le plus de dauphins ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_lire_graphique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "diagramme en barres",
+        "échelle",
+        "lire un diagramme",
+        "héliciculteur",
+        "escargots",
+        "dauphins",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je compte les dauphins que je vois au large. Voici mon diagramme : un carreau vaut 2 dauphins. Sur mon diagramme : mercredi 3 carreaux. Combien de dauphins ai-je vus mercredi ?",
+          "choix": [
+            "3",
+            "8",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "3 carreaux de 2 : 2, 4, 6 dauphins. 3, c'est oublier l'échelle !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-produire-diagramme",
+      "pas_avant": "2028-07-21",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_produire",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-paysage-miniature.png",
+      "titre": "Les selles de la sellière : dessiner un diagramme — Ti Margo — épisode 57 · Maths CE2",
+      "accroche": "Lou est sellière : elle coud à la main les selles des chevaux. Elle veut faire un diagramme des selles qu'elle a finies.\n\nDans cette vidéo :\n• un bon diagramme a un titre, une étiquette sous chaque barre, et une échelle qui dit ce que vaut un carreau\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_produire&display=simple\n\n🦎 Épisode 57 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les selles de la sellière"
+        ],
+        [
+          "00:10",
+          "D'abord, le tableau"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "produire un diagramme",
+        "échelle",
+        "titre et étiquettes",
+        "sellière",
+        "selles",
+        "coccinelles",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Le tableau de Lou (selles finies) : janvier 4, février 6, mars 3. Lou change d'échelle : 1 carreau vaut 2 selles. Combien de carreaux pour la barre de février ?",
+          "choix": [
+            "6 carreaux",
+            "2 carreaux",
+            "3 carreaux"
+          ],
+          "reponse": 2,
+          "explication": "2, 4, 6 : 3 carreaux de 2 selles. 6 carreaux, c'est oublier que chaque carreau vaut 2 !"
+        },
+        {
+          "t": "01:13",
+          "question": "Ce diagramme n'a rien sous ses barres. Que faut-il ajouter pour le lire ?",
+          "choix": [
+            "la couleur",
+            "le nom des mois",
+            "une barre de plus"
+          ],
+          "reponse": 1,
+          "explication": "Sans étiquette, on ne sait pas de quoi parle chaque barre. Avec le nom des mois, et le titre, on peut lire le diagramme."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-produire-diagramme-short",
+      "pas_avant": "2028-07-21",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_produire",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-produire-diagramme",
+      "fichier": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/57-ce2-produire-diagramme/eleveai-maths-margo-dd-ce2-produire-diagramme-short-miniature.png",
+      "titre": "Les coccinelles des feuilles : dessiner un diagramme — CE2 #Shorts",
+      "accroche": "J'ai compté 8 coccinelles. Je dessine leur barre : un carreau vaut 2 coccinelles.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pour 12 coccinelles, combien de carreaux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_produire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "produire un diagramme",
+        "échelle",
+        "titre et étiquettes",
+        "sellière",
+        "selles",
+        "coccinelles",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai compté 8 coccinelles. Je dessine leur barre : un carreau vaut 2 coccinelles. Combien de carreaux pour ma barre ?",
+          "choix": [
+            "4",
+            "10",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "2, 4, 6, 8 : 4 carreaux de 2 coccinelles !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-interpreter",
+      "pas_avant": "2028-07-22",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_interpreter",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-paysage-miniature.png",
+      "titre": "Les bocaux de la conserveuse : interpréter des données — Ti Margo — épisode 58 · Maths CE2",
+      "accroche": "Nadia est conserveuse : elle met les fruits en bocaux pour les garder tout l'hiver. Son diagramme raconte sa semaine.\n\nDans cette vidéo :\n• la plus haute barre, c'est le plus\n• combien de plus, c'est une soustraction\n• en tout, c'est une addition de toutes les barres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_interpreter&display=simple\n\n🦎 Épisode 58 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bocaux de la conserveuse"
+        ],
+        [
+          "00:11",
+          "Une barre par fruit"
+        ],
+        [
+          "00:27",
+          "Combien de plus : 12 − 8"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "interpréter des données",
+        "combien de plus",
+        "en tout",
+        "conserveuse",
+        "bocaux",
+        "nids d'oiseaux",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Le diagramme de Nadia (bocaux remplis) : abricots 12, pêches 8, prunes 15, cerises 5. Combien de bocaux Nadia a-t-elle remplis en tout ?",
+          "choix": [
+            "40",
+            "15",
+            "35"
+          ],
+          "reponse": 0,
+          "explication": "12 + 8, 20. Plus 15, 35. Plus 5, 40. 35 oublie les cerises, et 15, c'est seulement la plus haute barre !"
+        },
+        {
+          "t": "01:16",
+          "question": "Le diagramme de Nadia (bocaux remplis) : abricots 12, pêches 8, prunes 15, cerises 5. Combien de bocaux de prunes de plus que de pêches ?",
+          "choix": [
+            "23",
+            "7",
+            "15"
+          ],
+          "reponse": 1,
+          "explication": "15 − 8 : 7 bocaux de plus. 23, c'est 15 + 8 : on a additionné au lieu de comparer !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-interpreter-short",
+      "pas_avant": "2028-07-22",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_interpreter",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-interpreter",
+      "fichier": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-short.mp4",
+      "miniature": "ce2/maths/ti-margo/58-ce2-interpreter/eleveai-maths-margo-dd-ce2-interpreter-short-miniature.png",
+      "titre": "Les nids de la falaise : interpréter des données — CE2 #Shorts",
+      "accroche": "Je compte les nids sur la falaise. Voici mon diagramme : mouettes, goélands, cormorans.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de nids en tout sur la falaise ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_interpreter&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "interpréter des données",
+        "combien de plus",
+        "en tout",
+        "conserveuse",
+        "bocaux",
+        "nids d'oiseaux",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je compte les nids sur la falaise. Voici mon diagramme : mouettes, goélands, cormorans. Les nids : mouettes 9, goélands 6, cormorans 3. Combien de nids de mouettes de plus que de cormorans ?",
+          "choix": [
+            "12",
+            "3",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "9 − 3 : 6 nids de plus. 12, c'est une addition !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-donnees-probleme",
+      "pas_avant": "2028-07-23",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_probleme",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-paysage-miniature.png",
+      "titre": "Les camions du terrassier : un problème avec un tableau — Ti Margo — épisode 59 · Maths CE2",
+      "accroche": "Yanis est terrassier : il creuse et déplace la terre avant de construire. Il note dans un tableau les camions de terre qui partent.\n\nDans cette vidéo :\n• je lis la question, je cherche les nombres utiles dans le tableau, puis je choisis la bonne opération\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_probleme&display=simple\n\n🦎 Épisode 59 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les camions du terrassier"
+        ],
+        [
+          "00:11",
+          "Les camions de la semaine"
+        ],
+        [
+          "00:22",
+          "Les nombres utiles"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème",
+        "tableau",
+        "nombres utiles",
+        "terrassier",
+        "camions",
+        "course à pied",
+        "données",
+        "tableaux et diagrammes",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Le tableau de Yanis (camions partis) : lundi 8, mardi 6, mercredi 10. Combien de camions sont partis en tout sur les 3 jours ?",
+          "choix": [
+            "10",
+            "24",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "8 + 6, 14. Plus 10, 24 camions. 10, c'est seulement mercredi, et 4, c'est une soustraction !"
+        },
+        {
+          "t": "01:15",
+          "question": "Le tableau de Yanis (camions partis) : lundi 8, mardi 6, mercredi 10. 1 camion = 5 tonnes. Combien de tonnes de terre sont parties mardi ?",
+          "choix": [
+            "11",
+            "50",
+            "30"
+          ],
+          "reponse": 2,
+          "explication": "6 camions de 5 tonnes : 6 × 5, 30 tonnes. 11, c'est 6 + 5. Et 50, c'est mercredi : 10 × 5 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-donnees-probleme-short",
+      "pas_avant": "2028-07-23",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-donnees-probleme",
+      "fichier": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-short.mp4",
+      "miniature": "ce2/maths/ti-margo/59-ce2-donnees-probleme/eleveai-maths-margo-dd-ce2-donnees-probleme-short-miniature.png",
+      "titre": "Les kilomètres de la semaine : un problème avec un tableau — CE2 #Shorts",
+      "accroche": "Je m'entraîne pour un cross. Voici mes kilomètres de la semaine.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de kilomètres de plus le samedi que le lundi ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "problème",
+        "tableau",
+        "nombres utiles",
+        "terrassier",
+        "camions",
+        "course à pied",
+        "données",
+        "tableaux et diagrammes",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je m'entraîne pour un cross. Voici mes kilomètres de la semaine. Mes courses : lundi 3 km, mercredi 5 km, samedi 8 km. Combien de kilomètres ai-je courus en tout ?",
+          "choix": [
+            "16",
+            "8",
+            "13"
+          ],
+          "reponse": 0,
+          "explication": "3 + 5, 8. Plus 8, 16 km !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-donnees-defi",
+      "pas_avant": "2028-07-24",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-paysage-miniature.png",
+      "titre": "Les filets de la ramendeuse : le défi des données — Ti Margo — épisode 60 · Maths CE2",
+      "accroche": "Jade est ramendeuse : elle répare à la main les filets des pêcheurs. Elle note les trous réparés le matin et l'après-midi.\n\nDans cette vidéo :\n• dans un défi, je relis la question\n• j'additionne ce qui va ensemble, puis je compare les totaux\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_defi&display=simple\n\n🦎 Épisode 60 de Ti Margo d'EleveAI en CE2, série « Les durées et les données ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les filets de la ramendeuse"
+        ],
+        [
+          "00:11",
+          "Le matin et l'après-midi"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "tableau à double entrée",
+        "comparer des totaux",
+        "ramendeuse",
+        "filets de pêche",
+        "volley",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Le tableau de Jade (trous réparés) : matin : lundi 7, mardi 5, mercredi 9 ; après-midi : lundi 4, mardi 8, mercredi 3. Quel jour Jade a-t-elle réparé le plus de trous ?",
+          "choix": [
+            "lundi",
+            "mercredi",
+            "mardi"
+          ],
+          "reponse": 2,
+          "explication": "Lundi, 11. Mardi, 5 + 8, 13. Mercredi, 9 + 3, 12. Mardi gagne ! Mercredi a la plus grande case, 9, mais pas le plus grand total !"
+        },
+        {
+          "t": "01:15",
+          "question": "Le tableau de Jade (trous réparés) : matin : lundi 7, mardi 5, mercredi 9 ; après-midi : lundi 4, mardi 8, mercredi 3. Sur les 3 jours, combien de trous de plus le matin que l'après-midi ?",
+          "choix": [
+            "6",
+            "36",
+            "21"
+          ],
+          "reponse": 0,
+          "explication": "Le matin : 7 + 5 + 9, 21. L'après-midi : 4 + 8 + 3, 15. 21 − 15 : 6. 21, c'est le matin seul !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dd-ce2-donnees-defi-short",
+      "pas_avant": "2028-07-24",
+      "notionId": "donnees",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_donnees_defi",
+      "type": "short",
+      "renvoie_vers": "margo-dd-ce2-donnees-defi",
+      "fichier": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/60-ce2-donnees-defi/eleveai-maths-margo-dd-ce2-donnees-defi-short-miniature.png",
+      "titre": "Le tournoi de volley : le défi des données — CE2 #Shorts",
+      "accroche": "À l'entraînement de volley, mon équipe a joué 2 petits matchs de 2 sets d'entraînement. Voici nos points.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de points avons-nous marqués en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=donnees&microId=ce2_donnees_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #ce2",
+      "tags": [
+        "défi",
+        "tableau à double entrée",
+        "comparer des totaux",
+        "ramendeuse",
+        "filets de pêche",
+        "volley",
+        "données",
+        "tableaux et diagrammes",
+        "tableau",
+        "diagramme",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "À l'entraînement de volley, mon équipe a joué 2 petits matchs de 2 sets d'entraînement. Voici nos points. Nos points : 1er match : 25 et 18 ; 2e match : 20 et 25. Quel match nous a rapporté le plus de points ?",
+          "choix": [
+            "le 1er",
+            "le 2e",
+            "pareil"
+          ],
+          "reponse": 1,
+          "explication": "Premier match : 25 + 18, 43. Deuxième : 20 + 25, 45. Le deuxième gagne !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
     }
   ]
 }

@@ -8228,5 +8228,355 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-dd-ce2-lire-heure-short": {
+    "question": [
+      "Petite entre 3 et 4,",
+      "grande sur le 6 :"
+    ],
+    "accroche": "QUELLE HEURE EST-IL ?",
+    "calcul": [
+      [
+        "3 h 30 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 h 15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 h 30 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-placer-aiguilles-short": {
+    "question": [
+      "Match à 6 h pile :",
+      "la grande aiguille…"
+    ],
+    "accroche": "SUR QUEL CHIFFRE ?",
+    "calcul": [
+      [
+        "sur le 6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "sur le 12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "sur le 1 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-heures-minutes-short": {
+    "question": [
+      "Le cachalot plonge",
+      "1 h 15 :"
+    ],
+    "accroche": "COMBIEN DE MINUTES ?",
+    "calcul": [
+      [
+        "115 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "75 min ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-duree-ecoulee-short": {
+    "question": [
+      "Départ 10 h 20,",
+      "arrivée 11 h 05 :"
+    ],
+    "accroche": "COMBIEN DE TEMPS ?",
+    "calcul": [
+      [
+        "45 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "85 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 h 15 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-duree-probleme-short": {
+    "question": [
+      "Départ 14 h 10,",
+      "20 min puis 35 min :"
+    ],
+    "accroche": "À QUELLE HEURE ?",
+    "calcul": [
+      [
+        "14 h 65 ?",
+        "jaune",
+        110
+      ],
+      [
+        "14 h 45 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 h 05 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-duree-defi-short": {
+    "question": [
+      "3 combats de 4 min,",
+      "2 pauses de 3 min :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "14 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 min ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-lire-tableau-short": {
+    "question": [
+      "Mon tableau",
+      "des traces :"
+    ],
+    "accroche": "COMBIEN POUR LE LIÈVRE ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-double-entree-short": {
+    "question": [
+      "Ligne des garçons,",
+      "colonne de l'argent :"
+    ],
+    "accroche": "COMBIEN DE MÉDAILLES ?",
+    "calcul": [
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-completer-tableau-short": {
+    "question": [
+      "Total : 12 buts,",
+      "Léo 3, Nina 4 :"
+    ],
+    "accroche": "COMBIEN POUR SAM ?",
+    "calcul": [
+      [
+        "19 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-lire-diagramme-short": {
+    "question": [
+      "3 carreaux,",
+      "1 carreau = 2 dauphins :"
+    ],
+    "accroche": "COMBIEN DE DAUPHINS ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-produire-diagramme-short": {
+    "question": [
+      "8 coccinelles,",
+      "1 carreau = 2 :"
+    ],
+    "accroche": "COMBIEN DE CARREAUX ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-interpreter-short": {
+    "question": [
+      "9 nids de mouettes,",
+      "3 de cormorans :"
+    ],
+    "accroche": "COMBIEN DE PLUS ?",
+    "calcul": [
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-donnees-probleme-short": {
+    "question": [
+      "3 km, 5 km",
+      "et 8 km :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dd-ce2-donnees-defi-short": {
+    "question": [
+      "25 et 18,",
+      "ou 20 et 25 :"
+    ],
+    "accroche": "QUEL MATCH GAGNE ?",
+    "calcul": [
+      [
+        "le 1er ?",
+        "jaune",
+        110
+      ],
+      [
+        "le 2e ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
