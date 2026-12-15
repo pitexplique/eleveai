@@ -6,7 +6,7 @@ import LienPrefetchSurvol from "@/components/LienPrefetchSurvol";
 export const metadata: Metadata = {
   title: "Cahiers de vacances à imprimer (PDF gratuit) — du CP au Bac",
   description:
-    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer, 100 % maths, du CP à la 3e et pour Noël.",
+    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer, 100 % maths, de la Grande section à la 3e et pour Noël.",
   keywords: [
     "cahier de vacances à imprimer",
     "cahier de vacances PDF gratuit",
@@ -57,6 +57,12 @@ const PDFS = [
     grad: "from-emerald-500 to-green-700", niveau: "Noël · CP-CE1 · ULIS", titre: "Mon cahier de Noël",
     texte: "Compter, ajouter, les formes, les euros, l'heure, la cursive et les premiers mots.",
     duree: "24 jours · 33 pages",
+  },
+  {
+    id: "gs-pdf", img: "/cahier-vacances/gs/apercu.webp", href: "/cahier-vacances/gs/mon-cahier-de-vacances-gs.pdf", emoji: "🐞",
+    grad: "from-lime-500 to-emerald-700", niveau: "Grande section · vers le CP", titre: "Mon cahier de Grande section",
+    texte: "Compter jusqu'à 10, les dés, les formes, les colliers, la balance : des pictos, l'adulte lit la consigne.",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "cp-pdf", img: "/cahier-vacances/cp/apercu.webp", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
@@ -138,7 +144,7 @@ export default function CahiersVacancesIndexPage() {
         <header className="mt-8 text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-amber-700">
             <Sparkles className="h-4 w-4" />
-            À imprimer · gratuit · du CP au Bac
+            À imprimer · gratuit · de la Grande section au Bac
           </p>
           <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
             Les cahiers de vacances EleveAI
@@ -208,6 +214,10 @@ export default function CahiersVacancesIndexPage() {
               maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
           <p className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-semibold text-slate-600">
             <span>Les corrigés, pour les parents :</span>
+            <a href="/cahier-vacances/gs/corrige-gs.pdf" target="_blank" rel="noopener"
+              className="underline decoration-lime-500 underline-offset-4 hover:text-lime-700">
+              GS
+            </a>
             <a href="/cahier-vacances/cp/corrige-cp.pdf" target="_blank" rel="noopener"
               className="underline decoration-sky-400 underline-offset-4 hover:text-sky-700">
               CP

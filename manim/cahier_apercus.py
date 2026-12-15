@@ -20,6 +20,7 @@ BASE = RACINE / "public" / "cahier-vacances"
 # dossier → (page de derrière à gauche, page de derrière à droite) ; la couverture devant.
 CAHIERS = {
     "noel-ulis": ("s1-j2", "99-diplome"),
+    "gs": ("s2-j2", "s1-medaille"),
     "cp": ("s1-j3", "s1-medaille"),
     "ce1": ("s2-j2", "s1-medaille"),
     "ce2": ("s1-j2", "s1-medaille"),

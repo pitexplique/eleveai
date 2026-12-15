@@ -1532,6 +1532,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (à tenir ensemble) ; corrigés plus bas : c'est le cahier qu'on veut voir sortir.
   const CAHIERS_PDF: [string, string | null][] = [
     ["noel-ulis/mon-cahier-de-noel.pdf", null],
+    ["gs/mon-cahier-de-vacances-gs.pdf", "gs/corrige-gs.pdf"],
     ["cp/mon-cahier-de-vacances-cp.pdf", "cp/corrige-cp.pdf"],
     ["ce1/mon-cahier-de-vacances-ce1.pdf", "ce1/corrige-ce1.pdf"],
     ["ce2/mon-cahier-de-vacances-ce2.pdf", "ce2/corrige-ce2.pdf"],
