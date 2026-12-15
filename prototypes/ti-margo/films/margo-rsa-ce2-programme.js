@@ -74,7 +74,7 @@ FILMS['programme']=function(outils){
       if(enR){ const u1=douxE(entreE(T,tDeux,tHaut+.3)), u2=douxE(entreE(T,tTourne,tDroite+.3)), u3=douxE(entreE(T,tUne,tDroite2+.3)); j=S[1]+2*u1; a=HAUT*(1-u2); i=S[0]+u3;
         /* la trace du chemin, une fois parcouru */
         const [x0,y0]=caseHe82(G,...S), [x1,y1]=caseHe82(G,S[0],S[1]+2*u1); if(u1>0) flecheRD(c,x0,y0+30,x1,y1+30*(1-u1),{u:1,coul:'#1c7ed6',lw:9});
-        if(u3>0){ const [x2,y2]=caseHe82(G,S[0],S[1]+2), [x3]=caseHe82(G,S[0]+u3,S[1]+2); flecheRD(c,x2-30,y2+74,x3-30+30*u3,y2+74,{u:1,coul:'#e8590c',lw:9}); } }
+        if(u3>0){ const [x2,y2]=caseHe82(G,S[0],S[1]+2), [x3]=caseHe82(G,S[0]+u3,S[1]+2), xf=Math.max(x2+8,x3-72); flecheRD(c,x2,y2,xf,y2,{u:1,coul:'#e8590c',lw:9}); } }
       pommes(c,{lueurB:enR&&T>=tB2?1:0,mordB:enR?entreE(T,tMiam,tMiam+.6):0});
       const [x,y]=caseHe82(G,i,j); herissonHe82E(c,x,y,a,{r:38,croque:enR&&T>=tMiam?Math.abs(Math.sin((T-tMiam)*10)):0});
       { const [xb,yb]=caseHe82(G,...PB); choixSurDessinRSA(c,'B',xb,yb,{cote:[-36,-34],r:22}); }
