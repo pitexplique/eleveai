@@ -818,7 +818,7 @@ JOURS = [
     JD(3, 4, "le champion des scores",
        posees("452 + 236", "684 − 352", "93 − 47"),
        solides(("cube", "🎲"), ("boule", "🏀"), ("cylindre", "🥫"), ("pavé", "📦"), graine=5),
-       chiffres("845", "1000")),
+       chiffres("845", "1 000")),
     # figures_planes · probleme (deux étapes) · écrire les nombres
     JD(3, 5, "le héros du CE2",
        cotes("losange", "triangle", "hexagone", "carre", "pentagone"),
