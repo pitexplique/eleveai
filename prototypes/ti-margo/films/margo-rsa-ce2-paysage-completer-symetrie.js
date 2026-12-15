@@ -192,7 +192,7 @@ FILMS['completer-symetrie']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[['à 2 carreaux<br>à droite,<br>sur la même ligne',tqa('A'),tqa('ligne')],["à 4 carreaux<br>à droite de l'axe",tqa('B'),tqa("l'axe",3)],['à 2 carreaux<br>à droite,<br>une ligne plus haut',tqa('C'),tqa('haut')]],
+      choix:[["à 2 carreaux<br>à droite de l'axe,<br>sur la même ligne",tqa('A'),tqa('ligne')],["à 4 carreaux<br>à droite de l'axe",tqa('B'),tqa("l'axe",3)],['à 2 carreaux<br>à droite,<br>une ligne plus haut',tqa('C'),tqa('haut')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('2 carreaux à droite',[tDeux1,mr1('carreaux'),mr1('à',2),tDroite1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
