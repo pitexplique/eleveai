@@ -347,7 +347,7 @@ def act_tracer(img, d, y0, a):
     """Le modèle cursif bleu, puis des modèles gris à repasser, puis (option)
     de la place pour écrire seul."""
     consigne = a.get("consigne", "Je repasse en partant du point vert.")
-    haut_z, bas_z = carte(img, d, y0, y0 + a["h"], "francais", a["num"], consigne, "✏️")
+    haut_z, bas_z = carte(img, d, y0, y0 + a["h"], a.get("matiere", "francais"), a["num"], consigne, "✏️")
     n = len(a["lignes"])
     place = (bas_z - haut_z) / n
     for k, mot in enumerate(a["lignes"]):
@@ -502,7 +502,7 @@ ACTIVITES = {
     "compter": (act_compter, lambda a: 200 + sum(330 if n > 10 else 230 for _, n in a["rangees"])),
     "ajouter": (act_ajouter, lambda a: 200 + 260 * len(a["calculs"])),
     "enlever": (act_enlever, lambda a: 200 + 260 * len(a["calculs"])),
-    "tracer": (act_tracer, lambda a: 220 + 380 * len(a["lignes"])),
+    "tracer": (act_tracer, lambda a: 220 + a.get("h_ligne", 380) * len(a["lignes"])),
     "relier": (act_relier, lambda a: 220 + 180 * len(a["paires"])),
     "lire": (act_lire, lambda a: 200 + 220 * len(a["lignes"])),
     "formes_entoure": (act_formes_entoure, lambda a: 660),

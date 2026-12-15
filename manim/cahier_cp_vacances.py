@@ -130,7 +130,7 @@ N.ACTIVITES.update({
     "calculs": (act_calculs, lambda a: 200 + 210 * math.ceil(len(a["ops"]) / 2)),
     "plus_grand": (act_plus_grand, lambda a: 200 + 200 * len(a["rangees"])),
     "son": (act_son, lambda a: 560),
-    "phrase": (act_phrase, lambda a: 520 + 112 * math.ceil(len(a["texte"]) / 40)),
+    "phrase": (act_phrase, lambda a: 580 + 112 * math.ceil(len(a["texte"]) / 40)),
 })
 
 
@@ -143,6 +143,45 @@ def calculs(*ops, consigne=None):
 
 def plus_grand(*r): return {"type": "plus_grand", "rangees": [list(x) for x in r]}
 def son(s, *images): return {"type": "son", "son": s, "images": list(images)}
+def chiffres(*l):
+    """⭐ 15/12 (« ajoute la calligraphie des nombres et chiffres ») : deux chiffres (ou
+    nombres) par ligne, chacun dans sa moitié : le modèle bleu puis des copies grises
+    à repasser, en partant du point vert (même tracé que les lettres)."""
+    nb = any(len(x) > 1 for x in l)
+    return {"type": "chiffres", "items": list(l),
+            "consigne": "J'écris les nombres. Je pars du point vert." if nb
+            else "J'écris les chiffres. Je pars du point vert."}
+
+
+def act_chiffres(img, d, y0, a):
+    haut_z, bas_z = carte(img, d, y0, y0 + a["h"], "maths", a["num"], a["consigne"], "✏️")
+    gs = [N.assembler(t) for t in a["items"]]
+    haut = max(2, math.ceil(max(g["haut"] for g in gs) + 0.15))
+    il = min(14 * N.MM, (bas_z - haut_z - 40) / haut)
+    y_base = haut_z + (bas_z - haut_z - haut * il) / 2 + haut * il
+    x0, x1 = MARGE + 60, W - MARGE - 60
+    N.reglure(d, x0, x1, y_base, il, haut, 0)
+    ep = max(6, round(il * 0.10))
+    moitie = (x1 - x0) / len(gs)
+    for k, g in enumerate(gs):
+        bx = x0 + k * moitie + il * 0.6
+        pas = (g["largeur"] + 1.1) * il
+        nb = int((x0 + (k + 1) * moitie - bx - il * 0.3) / pas)
+        for i in range(nb):
+            if i == 0:
+                N.dessiner(d, g, bx, y_base, il, BLEU, ep + 2)
+            else:
+                N.dessiner(d, g, bx, y_base, il, N.GRIS_REPASSE, ep, pointille=True, tirets=False)
+                N.points_de_depart(d, g, bx, y_base, il, tous=True)
+            bx += pas
+        if k:
+            xs = x0 + k * moitie
+            d.line([(xs, y_base - haut * il - 10), (xs, y_base + 20)], fill=GRIS_LIGNE, width=6)
+
+
+N.ACTIVITES["chiffres"] = (act_chiffres, lambda a: 470)
+
+
 def phrase(texte, question, *choix, bon=0): return {"type": "phrase", "texte": texte, "question": question, "choix": list(choix), "bon": bon}
 
 
@@ -171,7 +210,8 @@ JOURS = [
     JD(1, 1, "le compteur",
        compter(("🌸", 7), ("🐞", 9), ("🦋", 6)),
        calculs("3 + 2", "4 + 4", "5 + 1", "2 + 6"),
-       son("ou", ("🐭", "souris"), ("🌹", "rose"), ("🦉", "hibou"), ("🐱", "chat"), ("🐺", "loup"), ("🍎", "pomme"))),
+       son("ou", ("🐭", "souris"), ("🌹", "rose"), ("🦉", "hibou"), ("🐱", "chat"), ("🐺", "loup"), ("🍎", "pomme")),
+       chiffres("1", "2")),
     JD(1, 2, "l'as des sons",
        plus_grand((12, 21, 9), (15, 5, 10), (8, 18, 11)),
        son("on", ("🎈", "ballon"), ("🌳", "arbre"), ("🐟", "poisson"), ("🐝", "abeille"), ("🦁", "lion"), ("🍎", "pomme")),
@@ -179,21 +219,24 @@ JOURS = [
     JD(1, 3, "le calculateur",
        calculs("9 + 9", "7 + 6", "8 + 5", "6 + 6"),
        son("ch", ("🐱", "chat"), ("🐟", "poisson"), ("🐄", "vache"), ("🌙", "lune"), ("🍫", "chocolat"), ("🏠", "maison")),
-       phrase("Le chat dort sous le pommier. Il fait chaud.", "Où dort le chat ?", "sous le pommier", "dans la mer")),
+       phrase("Le chat dort sous le pommier. Il fait chaud.", "Où dort le chat ?", "sous le pommier", "dans la mer"),
+       chiffres("3", "4")),
     JD(1, 4, "le géomètre",
        repasse("rond carre triangle rectangle"),
        entoure("triangle", "rond triangle carre triangle rond carre triangle carre rond triangle carre rond"),
        son("an", ("🐘", "éléphant"), ("🐱", "chat"), ("🧤", "gant"), ("🌙", "lune"), ("🍊", "orange"), ("🚗", "auto"))),
     JD(1, 5, "le lecteur",
-       compter(("🦋", 6), ("🐝", 12)),
+       compter(("🐝", 12)),
        enlever(("🍎", 10, 2), ("🎈", 9, 4)),
        phrase("Léo a un ballon rouge. Il joue avec son chien dans le jardin.", "Avec qui joue Léo ?",
-              "son chat", "son chien", bon=1)),
+              "son chat", "son chien", bon=1),
+       chiffres("5", "6")),
     # ── Semaine 2 : la forêt et la montagne ──
     JD(2, 1, "le grimpeur",
        calculs("20 + 5", "30 + 7", "40 + 6", "50 + 9"),
        compter(("🌲", 8), ("🍄", 14)),
-       son("oi", ("🐦", "oiseau"), ("🐸", "grenouille"), ("👑", "roi"), ("🍎", "pomme"), ("⭐", "étoile"), ("🌙", "lune"))),
+       son("oi", ("🐦", "oiseau"), ("🐸", "grenouille"), ("👑", "roi"), ("🍎", "pomme"), ("⭐", "étoile"), ("🌙", "lune")),
+       chiffres("7", "8")),
     JD(2, 2, "le malin",
        calculs("8 + 7", "6 + 9", "7 + 8", "9 + 5"),
        son("in", ("🐇", "lapin"), ("🦊", "renard"), ("🍇", "raisin"), ("🐮", "vache"), ("🌲", "sapin"), ("⚽", "ballon")),
@@ -201,21 +244,24 @@ JOURS = [
     JD(2, 3, "l'horloger",
        heure((8, "🥣"), (12, "🍝"), (3, "⚽")),
        calculs("25 + 5", "34 + 6", "12 + 8", "15 + 5"),
-       son("eu", ("🔥", "feu"), ("🐱", "chat"), ("🎲", "jeu"), ("🚌", "bus"), ("🌸", "fleur"), ("🌲", "sapin"))),
+       son("eu", ("🔥", "feu"), ("🐱", "chat"), ("🎲", "jeu"), ("🚌", "bus"), ("🌸", "fleur"), ("🌲", "sapin")),
+       chiffres("9", "0")),
     JD(2, 4, "le marchand",
        monnaie((1, 1, 1, 1, 1), (2, 2, 1), (5, 5)),
        payer(("🍦", 3), ("🥐", 2), ("🧃", 4)),
        tracer("la montagne")),
     JD(2, 5, "le champion",
-       plus_grand((30, 13, 23), (45, 54, 50), (19, 91, 60)),
+       plus_grand((30, 13, 23), (19, 91, 60)),
        enlever(("🍒", 8, 3), ("⚽", 7, 5)),
        phrase("Zoé monte sur la montagne. En haut, elle voit un grand lac.", "Que voit Zoé ?",
-              "un lac", "un avion")),
+              "un lac", "un avion"),
+       chiffres("10", "12")),
     # ── Semaine 3 : la mer ──
     JD(3, 1, "le plongeur",
        compter(("🐟", 11), ("🐚", 15)),
        calculs("40 + 20", "50 + 30", "60 + 10", "10 + 10"),
-       son("o", ("⛵", "bateau"), ("🐱", "chat"), ("🚲", "vélo"), ("🌙", "lune"), ("🎹", "piano"), ("🐝", "abeille"))),
+       son("o", ("⛵", "bateau"), ("🐱", "chat"), ("🚲", "vélo"), ("🌙", "lune"), ("🎹", "piano"), ("🐝", "abeille")),
+       chiffres("15", "20")),
     JD(3, 2, "le pêcheur",
        calculs("7 + 7", "8 + 8", "9 + 9", "6 + 6", consigne="Je calcule les doubles."),
        relier(("bateau", "⛵"), ("poisson", "🐟"), ("crabe", "🦀"), graine=6),
@@ -223,12 +269,14 @@ JOURS = [
     JD(3, 3, "le partageur",
        compter(("⭐", 13), ("🦀", 8)),
        calculs("10 − 5", "14 − 7", "12 − 6", "8 − 4", consigne="Je calcule les moitiés."),
-       son("s", ("🐟", "poisson"), ("🌹", "rose"), ("☀️", "soleil"), ("🦓", "zèbre"), ("🐍", "serpent"), ("🏺", "vase"))),
+       son("s", ("🐟", "poisson"), ("🌹", "rose"), ("☀️", "soleil"), ("🦓", "zèbre"), ("🐍", "serpent"), ("🏺", "vase")),
+       chiffres("13", "31")),
     JD(3, 4, "le savant",
        calculs("30 + 30", "25 + 25", "40 + 40", "20 + 20", consigne="Je calcule les doubles."),
        son("è", ("🐋", "baleine"), ("🐱", "chat"), ("🏠", "maison"), ("🌙", "lune"), ("🥛", "lait"), ("🍚", "riz")),
        phrase("Une grande baleine passe au loin dans la mer. Lina lui fait coucou.",
-              "Qui passe dans la mer ?", "un chat", "une baleine", bon=1)),
+              "Qui passe dans la mer ?", "un chat", "une baleine", bon=1),
+       chiffres("50", "100")),
     JD(3, 5, "le héros du CE1",
        calculs("10 + 10 + 10", "50 + 50", "20 + 20 + 20", "5 + 5 + 5"),
        dict(lire(("🌋", ["volcan", "lune", "robot"]), ("🐠", ["chat", "poisson", "pomme"]),
