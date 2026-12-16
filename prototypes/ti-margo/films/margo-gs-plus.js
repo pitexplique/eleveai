@@ -4,6 +4,7 @@
    Trois écureuils au pied de leur arbre : roux (3 noisettes), gris (9, un gros tas), noir (4). Q : lequel a le plus de noisettes ?
    Ne compte pas : regarde ! → B (le gris), qui saute de joie sur son tas. Aucun nombre n'est dit dans la question ni la réponse :
    aucun chiffre. Parents : deux grains de raisin dans une main, huit dans l'autre. Ceinture blanche. Compte à rebours 10 s.
+   GRANDS DESSINS (16/12 au soir) : grands écureuils, noisettes séparées, au pied de chacun.
    ============================================================ */
 
 FILMS['plus']=function(outils){
@@ -29,15 +30,14 @@ FILMS['plus']=function(outils){
   /* ---------- dessins locaux (suffixe PL) ---------- */
   function foretPL(c,T){ c.fillStyle='#ffe8cc'; c.fillRect(-200,-200,1456,1120);
     c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,70,44,0,7); c.fill();
-    for(const [x,r,k] of [[-10,150,'#f76707'],[300,120,'#fd7e14'],[760,130,'#e8590c'],[1080,150,'#f08c00']]){ c.fillStyle='#8a5a2b'; c.fillRect(x-22,170,44,420); c.fillStyle=k; c.beginPath(); c.arc(x,150,r,0,7); c.fill(); }
-    c.fillStyle='#d9a066'; c.fillRect(-200,560,1456,600); c.fillStyle='#c98a4b'; c.fillRect(-200,610,1456,600);
+    for(const [x,r,k] of [[-10,150,'#f76707'],[300,120,'#fd7e14'],[760,130,'#e8590c'],[1080,150,'#f08c00']]){ c.fillStyle='#8a5a2b'; c.fillRect(x-22,170,44,260); c.fillStyle=k; c.beginPath(); c.arc(x,150,r,0,7); c.fill(); }
+    c.fillStyle='#d9a066'; c.fillRect(-200,400,1456,700); c.fillStyle='#e8c08a'; c.fillRect(-200,462,1456,600);
     const F=['#f76707','#fab005','#e8590c','#d9480f'];
-    for(let k=0;k<14;k++){ const x=(k*157+40)%1080, y=(k*97)%560+((T*40+k*60)%300)*0; c.fillStyle=F[k%4]; c.beginPath(); c.ellipse(x,y+590,14,7,k,0,7); c.fill(); }
-    for(let k=0;k<6;k++){ const ph=(T*.25+k*.17)%1, x=(k*190+80+40*Math.sin(T+k))%1080, y=-20+ph*600; c.fillStyle=F[k%4]; c.beginPath(); c.ellipse(x,y,12,6,T+k,0,7); c.fill(); } }
+    for(let k=0;k<6;k++){ const ph=(T*.25+k*.17)%1, x=(k*190+80+40*Math.sin(T+k))%1080, y=-20+ph*420; c.fillStyle=F[k%4]; c.beginPath(); c.ellipse(x,y,12,6,T+k,0,7); c.fill(); } }
   /* un tas de noisettes : (x, yBas) = le milieu du bas ; rangées de 4, 3, 2… */
-  function tasPL(c,x,yBas,n,{r=17,lueur=0,z=1}={}){ if(z<=0) return; const P=[]; let reste=n, rang=0, large=n>=7?4:n>=4?3:Math.min(n,2);
-    while(reste>0){ const m=Math.min(reste,Math.max(1,large-rang)); for(let i=0;i<m;i++) P.push([x+(i-(m-1)/2)*r*2.05,yBas-r-rang*r*1.7]); reste-=m; rang++; }
-    if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(x,yBas-r*(rang*.85),r*(large+1.4),r*(rang+.9),0,0,7); c.fill(); }
+  function tasPL(c,x,yBas,n,{r=34,lueur=0,z=1}={}){ if(z<=0) return; const P=[]; let reste=n, rang=0, large=n>=7?4:n>=4?3:Math.min(n,2);
+    while(reste>0){ const m=Math.min(reste,Math.max(1,large-rang)); for(let i=0;i<m;i++) P.push([x+(i-(m-1)/2)*r*2.32,yBas-r-rang*r*2.26]); reste-=m; rang++; }
+    if(lueur>0) P.forEach(([px,py])=>{ c.fillStyle=`rgba(255,212,59,${.8*lueur})`; c.beginPath(); c.arc(px,py,r*1.3,0,7); c.fill(); });
     P.forEach(([px,py])=>noisetteE(c,px,py,r,z)); }
   function lueurPL(c,x,y,rx,ry,l){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.5*Math.min(1,l)})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
   /* une main d'adulte ouverte, paume vers le haut : (x, y) = le creux de la paume */
@@ -51,25 +51,25 @@ FILMS['plus']=function(outils){
     c.fillStyle=g; c.strokeStyle='#5c940d'; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke(); }
 
   /* les trois écureuils, au pied de leur arbre, et leurs tas */
-  const EC=[[190,'#e8590c',3],[528,'#adb5bd',9],[866,'#343a40',4]], yEc=560;
+  const EC=[[178,'#e8590c',3],[528,'#adb5bd',9],[878,'#343a40',4]], yEc=448;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : deux raisins dans une main, huit dans l'autre ; « ? » */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ffe3e3'; c.fillRect(-200,520,1456,400);
-      if(T>=tMettez){ paumePL(c,270,430,1); paumePL(c,790,430,1,{gauche:true}); }
-      if(T>=tDeuxC){ [[250,410],[296,404]].forEach(([x,y])=>raisinPL(c,x,y)); bulleNbGS(c,270,200,2,{r:62,z:zoom(T,tDeuxC,.45)}); }
-      if(T>=tHuitC){ [[730,412],[770,406],[810,410],[850,414],[750,378],[790,372],[830,378],[790,342]].forEach(([x,y])=>raisinPL(c,x,y)); bulleNbGS(c,790,200,8,{r:62,z:zoom(T,tHuitC,.45)}); }
-      if(T>=tDemandez) etiquetteME(c,'?',528,610,100,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
+      { paumePL(c,268,425,1.4); paumePL(c,788,425,1.4,{gauche:true}); }
+      if(T>=tDeuxC){ [[232,391],[304,391]].forEach(([x,y])=>raisinPL(c,x,y,31)); bulleNbGS(c,268,128,2,{r:84,z:zoom(T,tDeuxC,.45)}); }
+      if(T>=tHuitC){ [0,1,2,3,4,5,6,7].forEach(k=>raisinPL(c,788+(k%4-1.5)*71,k<4?391:320,31)); bulleNbGS(c,788,128,8,{r:84,z:zoom(T,tHuitC,.45)}); }
+      if(T>=tDemandez) etiquetteME(c,'?',528,624,130,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     foretPL(c,T);
     const enR=T>=r;
     EC.forEach(([x,k,n],i)=>{ const gris=i===1;
-      const saute=enR&&gris&&T>=tTas?Math.abs(Math.sin((T-tTas)*5))*60*(T<tAutres?1:.35):0;
+      const saute=enR&&gris&&T>=tTas?Math.abs(Math.sin((T-tTas)*5))*50*(T<tAutres?1:.35):0;
       if(T<q&&T<tEcureuils0) return;
       const ze=T<q?zoom(T,tEcureuils0+i*.2,.4):1;
-      if(enR) lueurPL(c,x,yEc-120,140,150,gris&&T>=tB?1:(!gris&&T>=tAutres&&T<tPeu+1.2?.6:0));
-      tasPL(c,x+(gris?70:60),yEc+40,n,{z:T<q?zoom(T,tNoisettes0+i*.2,.4):1,lueur:enR&&gris&&T>=tPlusR?1:0});
-      ecureuilE(c,x-(gris?70:50),yEc-saute,.75*ze,k,1,T); });
+      if(enR) lueurPL(c,x,yEc-150,172,168,gris&&T>=tB?1:(!gris&&T>=tAutres&&T<tPeu+1.2?.6:0));
+      tasPL(c,x,704,n,{z:T<q?zoom(T,tNoisettes0+i*.2,.4):1,lueur:enR&&gris&&T>=tPlusR?1:0});
+      ecureuilE(c,x+54,yEc-saute,1.42*ze,k,1,T); });
     tab.maj();
   }
 
