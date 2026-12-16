@@ -34,11 +34,11 @@ FILMS['autant']=function(){
         P.forEach(([co,n],i)=>{ const x=PLX[i], l=!R?0:i===1?lueurMA(T,tBleu,tRouge-.4):i===0?lueurMA(T,tRouge,tTrop+1.2):lueurMA(T,tJaune,tAssez+1.2);
           const f=c=>c.roundRect(x-190,PLY-190,380,380,44); haloMS(fond,f,l,{pale:i!==1,ep:i===1?34:44}); plateauMA(fond,x,PLY,380,380,co);
           const cols=n===4?2:3, deux=n>3;
-          for(let v=0;v<n;v++){ const vx=x+(v%cols-(cols-1)/2)*(cols===2?128:108), vy=PLY+62+(deux?(v<cols?-78:80):0);
+          for(let v=0;v<n;v++){ const vx=x+(v%cols-(cols-1)/2)*(cols===2?142:118), vy=PLY+70+(deux?(v<cols?-89:89):0);
             /* les verres de CE plateau vont devant les assiettes, puis reviennent : il en reste, ou il en manque */
             if(R&&v<4){ const t0=i===1?tUn+v*.55:(i?tJaune:tRouge)+.05+v*.12, b=i===1?tRouge-.75:i===0?tJaune-.8:1e9;
-              const u=Math.min(entreE(T,t0,t0+.75),1-entreE(T,b,b+.6)); if(u>0){ vols.push([volMA([vx,vy],place4(X4[v]),u,50),1.7-.36*douxE(u)]); continue; } }
-            verreMA(fond,vx,vy,1.7,{lueur:R&&i===0&&v>=4?lueurMA(T,tTrop-.2,tTrop+1.8):0}); } });
+              const u=Math.min(entreE(T,t0,t0+.75),1-entreE(T,b,b+.6)); if(u>0){ vols.push([volMA([vx,vy],place4(X4[v]),u,50),1.95-.61*douxE(u)]); continue; } }
+            verreMA(fond,vx,vy,1.95,{lueur:R&&i===0&&v>=4?lueurMA(T,tTrop-.2,tTrop+1.8):0}); } });
         fond.restore(); vols.forEach(([p,s])=>verreMA(fond,p[0],p[1],s)); }
       if(R&&T>=tAssez-1.1) verreMA(fond,...place4(X4[3]),1.34,{vide:true});   /* la quatrième assiette attend un verre */
       K.nuit(T); return; }

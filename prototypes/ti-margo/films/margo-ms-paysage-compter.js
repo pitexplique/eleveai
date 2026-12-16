@@ -1,7 +1,7 @@
 /* MOYENNE SECTION 01 « Les canards du bain » (ms_quantite_compter), plein écran : toucher chaque canard une fois et le ranger ; 6 canards, puis 5 bateaux.
    Choix : mains de 4, 3, 5 doigts → la main de droite. Un doigt se lève à chaque objet rangé. */
 FILMS['compter']=function(){
-  const K=kitMS({'00-accroche':8.485,'01-compter':23.26,'02-dernier':6.996,'03-question':9.54,'03b-reponse':19.562,'04-jeu':11.395},{bain:decorBain,tapis:decorTapis,chambre:c=>{ chambreMS(c,{sol:600,fenetre:[640,70,360,330],etagere:[1280,330]}); tapisMS(c,1180,900,680,150); }});
+  const K=kitMS({'00-accroche':8.485,'01-compter':23.26,'02-dernier':6.996,'03-question':9.54,'03b-reponse':19.562,'04-jeu':11.395},{bain:decorBain,tapis:decorTapis,chambre:c=>{ chambreMS(c,{sol:600,fenetre:[640,70,360,330],etagere:[1280,330]}); tapisMS(c,1180,880,700,190); }});
   const {fond,dev,q,r,j}=K, [acc,com,der]=K.t;
   const NB=['un','deux','trois','quatre','cinq','six'], m0=K.m('00-accroche'), tCan0=m0('canards'), m1=K.m('01-compter'), mr=K.m('03b-reponse');
   const dits=NB.map((w,k)=>k?m1(w):m1('un',2)), touche=dits.map((t,k)=>k?m1('encore',k):t-.4);
@@ -15,28 +15,28 @@ FILMS['compter']=function(){
     /* la serviette sur sa barre */
     c.strokeStyle='#868e96'; c.lineWidth=14; c.lineCap='round'; c.beginPath(); c.moveTo(1060,110); c.lineTo(1320,110); c.stroke(); c.fillStyle='#f7a8a0'; c.strokeStyle='#b8635a'; c.lineWidth=5; c.beginPath(); c.roundRect(1092,100,196,300,12); c.fill(); c.stroke(); c.fillStyle='#fde3df'; for(const y of [318,352]) c.fillRect(1096,y,188,16);
     /* le grand miroir : les doigts s y lèvent */ c.fillStyle='#f6fcff'; c.strokeStyle='#4f9db8'; c.lineWidth=12; c.beginPath(); c.roundRect(1385,50,500,400,60); c.fill(); c.stroke(); }
-  function decorTapis(c){ carrelage(c,500); solBain(c,500); tapisMS(c,1090,905,450,160,'#b9dcc2','#6f9c7b'); }
+  function decorTapis(c){ carrelage(c,500); solBain(c,500); tapisMS(c,1045,860,515,205,'#b9dcc2','#6f9c7b'); }
 
   const CAN=[[370,742,1.6],[536,836,1.2],[712,738,1.35],[880,838,1.45],[1052,742,1.6],[1216,836,1.2]];
   const PAN=[1630,1010,520], RIM=1010-520*.52, RG=[[1480,RIM+14],[1630,RIM+20],[1780,RIM+14],[1480,RIM-76],[1630,RIM-84],[1780,RIM-76]];
-  const BAT=[[790,900],[925,1000],[1090,826],[1255,1000],[1390,900]], COUL=['#e03131','#2f9e44','#1c7ed6','#f08c00','#9c36b5'], PB=[1715,1030,340], RB=[[1620,860],[1715,864],[1810,860],[1667,796],[1763,796]];
+  const BAT=[[765,972],[905,690],[1045,972],[1185,690],[1325,972]], COUL=['#e03131','#2f9e44','#1c7ed6','#f08c00','#9c36b5'], PB=[1715,1030,340], RB=[[1620,860],[1715,864],[1810,860],[1667,796],[1763,796]];
   /* Ti Margo suit les canards derrière la baignoire, puis les bateaux derrière le tapis */
   const suit=(X,t,d)=>X.map(([x],k)=>[k?t[k-1]+.45:com+2.2,t[k]-.35,Math.max(215,x-d)]);
   const pasC=suit(CAN,touche,185), pasB=BAT.map(([x],k)=>[k?toucheB[k-1]+.45:r+.15,k?toucheB[k]-.35:toucheB[0]-.25,x-165]);
 
   function dessiner(T){
-    if(T>=j){ K.debut('chambre'); const J=[[730,890],[880,1000],[970,845],[1100,995],[1190,850]], F=[-130,-65,0,65,130], B=[1560,1000,440];
-      const D=[p=>balleMA(fond,...p,72),p=>canardMA(fond,p[0],p[1]+6,1.35),p=>cubeMA(fond,p[0],p[1],118,'#e8574b'),p=>bateauMA(fond,p[0],p[1]+20,1.35,'#1c7ed6'),p=>cubeMA(fond,p[0],p[1],118,'#51b96a')];
-      J.forEach(([x,y],k)=>{ if(T<tJeu+.2+k*.85) ombreMS(fond,x,y+62,90,16); }); ombreMS(fond,B[0],B[1],300,34); cartonMA(fond,...B,'fond'); D.forEach((d,k)=>d(volMA(J[k],[B[0]+F[k],B[1]-264-(k%2)*18],(T-tJeu-.2-k*.85)/.8,210))); cartonMA(fond,...B,'devant'); K.nuit(T); return; }
+    if(T>=j){ K.debut('chambre'); const J=[[730,960],[845,735],[955,950],[1065,735],[1175,960]], F=[-130,-65,0,65,130], B=[1560,1000,440];
+      const D=[(p,g)=>balleMA(fond,...p,72+20*g),(p,g)=>canardMA(fond,p[0],p[1]+6,1.35+.45*g),(p,g)=>cubeMA(fond,p[0],p[1],118+52*g,'#e8574b'),(p,g)=>bateauMA(fond,p[0],p[1]+20,1.35+.35*g,'#1c7ed6'),(p,g)=>cubeMA(fond,p[0],p[1],118+52*g,'#51b96a')];
+      J.forEach(([x,y],k)=>{ if(T<tJeu+.2+k*.85) ombreMS(fond,x,y+88,110,16); }); ombreMS(fond,B[0],B[1],300,34); cartonMA(fond,...B,'fond'); D.forEach((d,k)=>d(volMA(J[k],[B[0]+F[k],B[1]-264-(k%2)*18],(T-tJeu-.2-k*.85)/.8,210),1-bornMA((T-tJeu-.2-k*.85)/.8))); cartonMA(fond,...B,'devant'); K.nuit(T); return; }
     if(T>=q){ K.debut('tapis'); const R=T>=r;
       [4,3,5].forEach((n,k)=>{ const bon=k===2, l=R?luMS(T,tCinqB):0, x=800+k*390; carteMS(fond,x,176,330,292,{lueur:bon?l:0}); mainDoigtsMA(fond,x+6,272,1.4,n); if(!bon&&l>0){ fond.fillStyle=`rgba(240,246,248,${.6*l})`; fond.beginPath(); fond.roundRect(x-169,26,338,300,38); fond.fill(); } });
       const n=R?ditsB.filter(t=>T>=t).length:0; if(n){ fond.fillStyle='#f6fcff'; fond.strokeStyle='#4f9db8'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(1590,400,250,312,50); fond.fill(); fond.stroke(); mainDoigtsMA(fond,1719,654,1.4,n,'#51cf66',{lueur:luMS(T,tMain-.3)}); }
       ombreMS(fond,PB[0],PB[1],210,26); panierMA(dev,...PB,'fond');
       const lB=k=>R?lueurMA(T,toucheB[k]-.1,toucheB[k]+.4)+lueurMA(T,tCinqB-1.2,tCinqB+1.6):0;
-      const pb=BAT.map((b,k)=>{ const u=R?(T-toucheB[k]-.25)/.85:0; return [...volMA(b,RB[k],u,150),1.5-.62*bornMA(u)]; });
-      pb.forEach(([x,y,s],k)=>{ if(s>1.4) ombreMS(fond,x,y+50,90,14); haloMA(dev,x,y-8,92*s,80*s,lB(k)); });
-      [2,0,4,3,1].forEach(k=>{ const [x,y,s]=pb[k]; bateauMA(dev,x,y,s*(R?bondMA(T,toucheB[k]-.15,.12,.4):1),COUL[k]); });
-      panierMA(dev,...PB,'devant'); if(T>=toucheB[0]-.45&&T<toucheB[4]+.65) brasToucheMS(dev,T,toucheB,BAT.map(([x,y])=>[x-30,y-34]));
+      const pb=BAT.map((b,k)=>{ const u=R?(T-toucheB[k]-.25)/.85:0; return [...volMA(b,RB[k],u,150),2.12-1.24*bornMA(u)]; });
+      pb.forEach(([x,y,s],k)=>{ if(s>2.05) ombreMS(fond,x,y+71,124,18); haloMA(dev,x,y-12,76*s,70*s,lB(k)); });
+      [1,3,0,2,4].forEach(k=>{ const [x,y,s]=pb[k]; bateauMA(dev,x,y,s*(R?bondMA(T,toucheB[k]-.15,.12,.4):1),COUL[k]); });
+      panierMA(dev,...PB,'devant'); if(T>=toucheB[0]-.45&&T<toucheB[4]+.65) brasToucheMS(dev,T,toucheB,BAT.map(([x,y])=>[x-46,y-52]));
       K.nuit(T); return; }
     /* la baignoire, les six canards, le panier */
     K.debut('bain'); baignoireMA(dev,800,778,1180,262); ombreMS(fond,PAN[0],PAN[1],310,34); panierMA(dev,...PAN,'fond');
