@@ -27141,5 +27141,86 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_chiffres&display=simple"
+ },
+ "margo-gs-pareil": {
+  "fichier": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-paysage.mp4",
+  "poster": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-paysage-miniature.vignette.webp",
+  "titre": "Les animaux de la soigneuse : le même nombre ? — Ti Margo — épisode 5 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_meme_nombre&display=simple"
+ },
+ "margo-gs-pareil-short": {
+  "fichier": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-short.mp4",
+  "poster": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/05-gs-pareil/eleveai-maths-margo-gs-pareil-short-miniature.vignette.webp",
+  "titre": "Les baleines et les poissons : où y en a-t-il le plus ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_meme_nombre&display=simple"
+ },
+ "margo-gs-plus": {
+  "fichier": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-paysage.mp4",
+  "poster": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-paysage-miniature.vignette.webp",
+  "titre": "Les croissants de la boulangère : où y en a-t-il le plus ? — Ti Margo, épisode 6 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_plus_moins&display=simple"
+ },
+ "margo-gs-plus-short": {
+  "fichier": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-short.mp4",
+  "poster": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/06-gs-plus/eleveai-maths-margo-gs-plus-short-miniature.vignette.webp",
+  "titre": "Les noisettes des écureuils : qui en a le plus ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_plus_moins&display=simple"
+ },
+ "margo-gs-autant": {
+  "fichier": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-paysage.mp4",
+  "poster": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-paysage-miniature.vignette.webp",
+  "titre": "La table de la cantine : y en a-t-il autant ? — Ti Margo — épisode 7 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_autant&display=simple"
+ },
+ "margo-gs-autant-short": {
+  "fichier": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-short.mp4",
+  "poster": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/07-gs-autant/eleveai-maths-margo-gs-autant-short-miniature.vignette.webp",
+  "titre": "Les abeilles et les fleurs : y en a-t-il autant ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_autant&display=simple"
+ },
+ "margo-gs-comparer": {
+  "fichier": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les vélos de la réparatrice : je compte pour comparer — Ti Margo — épisode 8 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_comparer&display=simple"
+ },
+ "margo-gs-ranger": {
+  "fichier": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-paysage.mp4",
+  "poster": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-paysage-miniature.vignette.webp",
+  "titre": "Les paniers de l'agricultrice : ranger du moins au plus — Ti Margo, épisode 9 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_ranger&display=simple"
+ },
+ "margo-gs-ranger-short": {
+  "fichier": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-short.mp4",
+  "poster": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/09-gs-ranger/eleveai-maths-margo-gs-ranger-short-miniature.vignette.webp",
+  "titre": "Les nids du grand arbre : lequel va à la fin ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_ranger&display=simple"
  }
 }
