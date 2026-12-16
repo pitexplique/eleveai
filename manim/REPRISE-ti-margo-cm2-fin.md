@@ -63,3 +63,5 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 ## État
 - [ ] 16/12 (mère CM2) : inventaire, 12 lots, dates réservées (lot 1) et pré-réservées (lots 2-12). Voix du lot 1 écrites
   (`SCRIPTS-ti-margo-cm2-entiers-fractions.md`), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+  Commits : plan 5ac500668 ; voix f2a2efad6, 29dbcff0f, 712411fdb (verifier-voix.py : aucune erreur). Voix collées en entier à Frédéric le 16/12.
+  Mère arrêtée à 68 % (alerte du chef) ; feuille de reprise : `side-session-notes/local_92174a7c-…/cm2-fin-reprise-mere.md`.
