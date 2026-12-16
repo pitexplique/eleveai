@@ -15,9 +15,12 @@
 //   — l'enfant résout en SURCOMPTANT (« 5, et encore un, ça fait 6… ») ou en
 //     décomptant ; la correction dit ce geste, jamais un calcul écrit ;
 //   — à ★3, la phrase DISCORDANTE : « de plus » alors qu'il faut retirer.
-// ⭐ Étoiles : ★1 « à partir de 4 ans » (jusqu'à six, tout est dessiné), ★2
-// « 5 ans » (jusqu'à dix, une partie seulement est dessinée), ★3 « voire
-// au-delà » (jusqu'à douze, la boîte fermée, l'énoncé discordant).
+// ⭐ Étoiles = âges du BO (recalées le 16/12, Frédéric : « recale 3 puis 6
+// puis 10 ») : ★1 « avant 4 ans », jusqu'à TROIS (parfois quatre), tout est
+// dessiné ; ★2 « à partir de 4 ans », jusqu'à SIX, une partie seulement est
+// dessinée (la boîte fermée) ; ★3 « à partir de 5 ans », jusqu'à DIX (parfois
+// onze ou douze), la boîte fermée, l'énoncé discordant. Le BO : deux, puis
+// trois, avant quatre. Un retrait à ★1 : 3 moins 1, 3 moins 2, jamais 3 moins 3.
 // ⭐ Contextes variés : la ferme, la mare, la cuisine du pâtissier, la fête,
 // le parc ; ⛔ pas d'animal de La Réunion.
 
@@ -47,6 +50,13 @@ import {
   type Niveau,
   type Q,
 } from "./outils-problemes";
+
+// ─── Les bornes des étoiles ───────────────────────────────────────────────────
+
+/** ★1 : jusqu'à trois, parfois quatre. */
+const haut1 = () => (Math.random() < 0.8 ? 3 : 4);
+/** ★3 : jusqu'à dix, parfois onze ou douze. */
+const haut3 = () => (Math.random() < 0.8 ? 10 : 12);
 
 // ─── Les mots ─────────────────────────────────────────────────────────────────
 
@@ -106,7 +116,7 @@ function unRangeur(): Rangeur {
 function reunion(niv: Niveau): Q {
   if (niv === 1 || (niv === 2 && Math.random() < 0.5)) {
     const s = unParmi(SCENES);
-    const total = niv === 1 ? entre(3, 6) : entre(6, 10);
+    const total = niv === 1 ? entre(2, haut1()) : entre(4, 6);
     const a = entre(1, total - 1);
     const b = total - a;
     return auxNombres(
@@ -122,15 +132,17 @@ function reunion(niv: Niveau): Q {
   const c = unParmi<GsObjetId>(["cube", "bille", "jeton"]);
   const couleurs = couleursDifferentes(3);
   const adj = (k: number) => (feminin(c) ? couleurs[k].fp : couleurs[k].mp);
+  /** « 1 jaune », « 3 jaunes ». */
+  const adjN = (n: number, k: number) => (n === 1 ? (feminin(c) ? couleurs[k].f : couleurs[k].m) : adj(k));
   if (niv === 2) {
-    const total = entre(6, 10);
+    const total = entre(4, 6);
     const a = entre(1, total - 2);
     const b = entre(1, total - a - 1);
     const d = total - a - b;
     return auxNombres(
       `Dans la boîte, il y a des ${des(c)} ${adj(0)}, des ${des(c)} ${adj(1)} et des ${des(c)} ${adj(2)}. Combien ${de(des(c))} en tout ?`,
       total,
-      `On compte toutes les couleurs, sans en oublier : ${a} ${adj(0)}, puis on continue avec les ${adj(1)} et les ${adj(2)}. ${etEncoreUn(a, b + d)} En tout, ${total} ${des(c)}.`,
+      `On compte toutes les couleurs, sans en oublier : ${a} ${adjN(a, 0)}, puis on continue avec les ${adj(1)} et les ${adj(2)}. ${etEncoreUn(a, b + d)} En tout, ${total} ${des(c)}.`,
       scene(
         [{ contenant: "boite", colonnes: 5, tas: [{ chose: c, nombre: a, couleur: couleurs[0].hex }, { chose: c, nombre: b, couleur: couleurs[1].hex }, { chose: c, nombre: d, couleur: couleurs[2].hex }] }],
         { taille: 38, description: `des ${des(c)} de trois couleurs dans une boîte` },
@@ -138,8 +150,8 @@ function reunion(niv: Niveau): Q {
     );
   }
   // ★3 : une partie dans la boîte FERMÉE (dite, pas vue), deux autres dessinées.
-  const total = entre(8, 12);
-  const cache = entre(3, 6);
+  const total = entre(7, haut3());
+  const cache = entre(3, 5);
   const a = entre(1, total - cache - 1);
   const b = total - cache - a;
   return auxNombres(
@@ -162,8 +174,8 @@ function reunion(niv: Niveau): Q {
 function ajout(niv: Niveau): Q {
   if (niv === 1) {
     const s = unParmi(SCENES);
-    const total = entre(3, 6);
-    const b = entre(1, Math.min(3, total - 1));
+    const total = entre(2, haut1());
+    const b = entre(1, Math.min(2, total - 1));
     const a = total - b;
     return auxNombres(
       `${maj(combien(a, s.a))} ${accord(a, "est", "sont")} ${s.ici}. ${maj(combien(b, s.a))} ${accord(b, "arrive", "arrivent")}. Combien y a-t-il ${de(des(s.a))} ${s.ici} maintenant ?`,
@@ -173,8 +185,8 @@ function ajout(niv: Niveau): Q {
     );
   }
   const r = unRangeur();
-  const total = niv === 2 ? entre(5, 10) : entre(9, 12);
-  const b = niv === 2 ? entre(1, 4) : entre(2, 5);
+  const total = niv === 2 ? entre(4, 6) : entre(7, haut3());
+  const b = niv === 2 ? entre(1, 2) : entre(2, 4);
   const a = total - b;
   return auxNombres(
     `${r.qui} met ${a} ${des(r.c)} dans la boîte, et la ferme. Puis ${r.ensuite} en met encore ${b === 1 ? unUne(r.c) : b}. Combien y a-t-il ${de(des(r.c))} dans la boîte maintenant ?`,
@@ -192,8 +204,8 @@ function ajout(niv: Niveau): Q {
 function retrait(niv: Niveau): Q {
   if (niv === 1) {
     const s = unParmi(SCENES);
-    const total = entre(3, 6);
-    const k = entre(1, Math.min(3, total - 1));
+    const total = entre(2, haut1());
+    const k = entre(1, total - 1);
     const reste = total - k;
     return auxNombres(
       `${maj(combien(total, s.a))} ${accord(total, "est", "sont")} ${s.ici}. ${maj(combien(k, s.a))} ${partent(s.a, k)}. Combien en reste-t-il ${s.ici} ?`,
@@ -203,8 +215,8 @@ function retrait(niv: Niveau): Q {
     );
   }
   if (niv === 2) {
-    const total = entre(5, 10);
-    const k = entre(1, Math.min(4, total - 1));
+    const total = entre(4, 6);
+    const k = entre(1, Math.min(3, total - 1));
     const reste = total - k;
     if (Math.random() < 0.5) {
       const s = unParmi(SCENES);
@@ -226,8 +238,8 @@ function retrait(niv: Niveau): Q {
   }
   // ★3 : la boîte FERMÉE ; on en sort quelques-uns, dessinés dehors.
   const r = unRangeur();
-  const total = entre(8, 12);
-  const k = entre(2, 5);
+  const total = entre(7, haut3());
+  const k = entre(2, 4);
   const reste = total - k;
   return auxNombres(
     `Dans la boîte fermée, il y a ${total} ${des(r.c)}. ${r.qui} en sort ${k}. Combien ${de(des(r.c))} reste-t-il dans la boîte ?`,
@@ -256,11 +268,11 @@ const BESOINS: readonly Besoin[] = [
 
 function manque(niv: Niveau): Q {
   const b = unParmi(BESOINS);
-  const n = niv === 1 ? entre(3, 6) : niv === 2 ? entre(6, 10) : entre(7, 12);
-  const m = n - entre(1, niv === 1 ? 3 : 4);
+  const n = niv === 1 ? entre(2, haut1()) : niv === 2 ? entre(4, 6) : entre(7, haut3());
+  const m = n - entre(1, Math.min(niv === 1 ? 2 : niv === 2 ? 3 : 4, n - 1));
   const d = n - m;
   const chaque = `Chaque ${nom(b.p)} veut ${un(b.o)}.`;
-  const explication = `On met ${un(b.o)} en face de chaque ${nom(b.p)}. Il y a ${m} ${des(b.o)} pour ${n} ${des(b.p)}. On compte ${feminin(b.p) ? "celles" : "ceux"} qui n'en ont pas : ${etEncoreUn(m, d)} Il manque ${combien(d, b.o)}.`;
+  const explication = `On met ${un(b.o)} en face de chaque ${nom(b.p)}. Il y a ${combien(m, b.o)} pour ${n} ${des(b.p)} : ${combien(d, b.p)} ${accord(d, "n'a", "n'ont")} rien. Il manque ${combien(d, b.o)}.`;
   if (niv === 3) {
     return auxNombres(
       `Il y a ${n} ${des(b.p)}. ${chaque} Voici les ${des(b.o)}. Combien ${de(des(b.o))} manque-t-il ?`,
@@ -291,8 +303,8 @@ function ecart(niv: Niveau): Q {
   const coul = unParmi(COULEURS).hex;
   const lesC = (p: string) => `les ${des(c)} ${de(p)}`;
   if (niv === 1) {
-    const na = entre(3, 6);
-    const d = entre(1, Math.min(3, na - 1));
+    const na = entre(2, haut1());
+    const d = entre(1, Math.min(2, na - 1));
     const nb = na - d;
     const rangs = melange([tas(c, na, { nom: A, colonnes: 6, couleur: coul }), tas(c, nb, { nom: B, colonnes: 6, couleur: coul })]);
     return auxNombres(
@@ -303,9 +315,9 @@ function ecart(niv: Niveau): Q {
     );
   }
   if (niv === 2) {
-    const d = entre(1, 3);
+    const d = entre(1, 2);
     const plus = Math.random() < 0.5;
-    const nb = plus ? entre(2, 10 - d) : entre(d + 1, 9);
+    const nb = plus ? entre(2, 6 - d) : entre(d + 1, 6);
     const na = plus ? nb + d : nb - d;
     return auxNombres(
       `${A} a ${combien(d, c)} de ${plus ? "plus" : "moins"} ${que(B)}. Voici ${lesC(B)}. Combien ${de(des(c))} a ${A} ?`,
@@ -319,7 +331,7 @@ function ecart(niv: Niveau): Q {
   // ★3 : la phrase DISCORDANTE. On dit « de plus » et il faut reculer, ou l'inverse.
   const d = entre(1, 4);
   const plus = Math.random() < 0.5;
-  const na = plus ? entre(d + 1, 10) : entre(2, 12 - d);
+  const na = plus ? entre(d + 1, 10) : entre(2, haut3() - d);
   const nb = plus ? na - d : na + d;
   return auxNombres(
     `${A} a ${combien(d, c)} de ${plus ? "plus" : "moins"} ${que(B)}. Voici ${lesC(A)}. Combien ${de(des(c))} a ${B} ?`,

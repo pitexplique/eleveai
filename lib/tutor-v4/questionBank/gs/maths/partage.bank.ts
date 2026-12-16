@@ -11,8 +11,14 @@
 //     s'arrête quand il n'y en a plus assez pour tout le monde ;
 //   — DÉPLACEMENT sur la bande numérique : d'où est parti le pion ?
 //   — ⛔ aucun signe ni écriture « 3 × 2 », « 6 ÷ 2 » ; ⛔ jamais 0 comme
-//     réponse (le reste vaut toujours au moins un) ; nombres jusqu'à dix,
-//     douze à ★3 ;
+//     réponse (le reste vaut toujours au moins un) ;
+//   — étoiles = âges du BO (recalées le 16/12, « recale 3 puis 6 puis 10 ») :
+//     ★1 « avant 4 ans », jusqu'à TROIS (parfois quatre) : deux ou trois
+//     assiettes d'UN gâteau, deux gâteaux pour deux poupées, le pion avance
+//     d'une case sur une bande de 4 ; ★2 « à partir de 4 ans », jusqu'à SIX ;
+//     ★3 « à partir de 5 ans », jusqu'à DIX (parfois douze) : c'est là que
+//     viennent le groupement à l'envers (« combien de boîtes ? ») et le
+//     partage AVEC RESTE, qui n'ont pas de sens avec trois objets ;
 //   — la correction dit le GESTE : « un pour toi, un pour toi… », « 2, et
 //     encore 2, ça fait 4 », jamais une opération.
 
@@ -28,6 +34,7 @@ import {
   feminin,
   maj,
   nom,
+  un,
   scene,
   tas,
   troisEtoiles,
@@ -66,9 +73,9 @@ const RANGEMENTS: readonly Rangement[] = [
 function groupement(niv: Niveau): Q {
   const r = unParmi(RANGEMENTS);
   const c = unParmi(r.choses);
-  if (niv === 3) {
+  if (niv === 3 && Math.random() < 0.5) {
     // ★3 : le groupement à l'envers. Combien de boîtes pour tout ranger ?
-    const [total, par] = unParmi([[6, 2], [8, 2], [10, 2], [12, 2], [6, 3], [9, 3], [12, 3], [8, 4], [12, 4]] as const);
+    const [total, par] = unParmi([[6, 2], [8, 2], [10, 2], [6, 3], [9, 3], [8, 4], [10, 5], [12, 2], [12, 3]] as const);
     const paquets = total / par;
     const lesContenants = r.contenant === "nid" ? "boîtes" : r.lesContenants;
     const dansChaque = r.contenant === "nid" ? "dans chaque boîte" : r.dansChaque;
@@ -80,10 +87,14 @@ function groupement(niv: Niveau): Q {
     );
   }
   const [paquets, par] =
-    niv === 1 ? unParmi([[2, 2], [3, 2], [2, 3]] as const) : unParmi([[4, 2], [5, 2], [3, 3], [2, 4], [2, 5], [3, 2], [2, 3]] as const);
+    niv === 1
+      ? unParmi([[2, 1], [3, 1], [2, 1], [3, 1], [2, 2]] as const)
+      : niv === 2
+        ? unParmi([[2, 2], [3, 2], [2, 3]] as const)
+        : unParmi([[4, 2], [5, 2], [3, 3], [2, 4], [2, 5]] as const);
   const total = paquets * par;
   return auxNombres(
-    `Il y a ${paquets} ${r.lesContenants}. ${maj(r.dansChaque)}, il y a ${par} ${des(c)}. Combien ${de(des(c))} en tout ?`,
+    `Il y a ${paquets} ${r.lesContenants}. ${maj(r.dansChaque)}, il y a ${par === 1 ? un(c) : `${par} ${des(c)}`}. Combien ${de(des(c))} en tout ?`,
     total,
     `On compte ${r.lesContenants.replace(/s$/, "")} après ${r.lesContenants.replace(/s$/, "")} : ${parPaquets(par, paquets)} En tout, ${total} ${des(c)}.`,
     scene(
@@ -108,12 +119,16 @@ const PARTAGES: readonly Partage[] = [
 
 function partage(niv: Niveau): Q {
   const p = unParmi(PARTAGES);
+  // ★3 : une fois sur deux, le partage AVEC RESTE (il en reste toujours au moins un).
+  const avecReste = niv === 3 && Math.random() < 0.5;
   const [total, parts] =
     niv === 1
-      ? unParmi([[4, 2], [6, 2], [6, 3]] as const)
+      ? unParmi([[2, 2], [3, 3], [2, 2], [4, 2]] as const)
       : niv === 2
-        ? unParmi([[8, 2], [10, 2], [9, 3], [6, 3], [8, 4]] as const)
-        : unParmi([[5, 2], [7, 2], [9, 2], [11, 2], [7, 3], [8, 3], [10, 3], [11, 3]] as const);
+        ? unParmi([[4, 2], [6, 2], [6, 3]] as const)
+        : avecReste
+          ? unParmi([[5, 2], [7, 2], [9, 2], [7, 3], [8, 3], [10, 3], [11, 2]] as const)
+          : unParmi([[8, 2], [10, 2], [9, 3], [8, 4], [10, 5]] as const);
   const chacun = Math.floor(total / parts);
   const reste = total % parts;
   const lesQui = `les ${des(p.qui)}`;
@@ -123,11 +138,11 @@ function partage(niv: Niveau): Q {
   );
   const geste = `On donne ${feminin(p.quoi) ? "une" : "un"} ${nom(p.quoi)} à chaque ${nom(p.qui)}, ${feminin(p.qui) ? "chacune" : "chacun"} son tour, puis on recommence.`;
   const chaque = `chaque ${nom(p.qui)}`;
-  if (niv < 3) {
+  if (!avecReste) {
     return auxNombres(
       `Il faut partager ces ${des(p.quoi)} entre les ${parts} ${des(p.qui)}. ${maj(chaque)} doit en avoir autant. Combien ${de(des(p.quoi))} pour ${chaque} ?`,
       chacun,
-      `${geste} Quand il n'en reste plus, ${chaque} en a ${chacun}. ${maj(EN_LETTRES[chacun])} pour ${chaque} : c'est pareil pour ${feminin(p.qui) ? "toutes" : "tous"}.`,
+      `${geste} Quand il n'en reste plus, ${chaque} en a ${chacun}. ${maj(chacun === 1 ? (feminin(p.quoi) ? "une" : "un") : EN_LETTRES[chacun])} pour ${chaque} : c'est pareil pour ${feminin(p.qui) ? "toutes" : "tous"}.`,
       dessin,
     );
   }
@@ -159,8 +174,8 @@ function depart(niv: Niveau): Q {
       scene([], { bande: { jusqua: 10, pion: arrivee, couleurPion: couleur.hex }, description: "une bande numérique et un pion" }),
     );
   }
-  const jusqua = niv === 1 ? 6 : niv === 2 ? 10 : 12;
-  const k = niv === 1 ? entre(1, 2) : niv === 2 ? entre(2, 4) : entre(3, 5);
+  const jusqua = niv === 1 ? 4 : niv === 2 ? 6 : Math.random() < 0.8 ? 10 : 12;
+  const k = niv === 1 ? 1 : niv === 2 ? entre(1, 2) : entre(2, 5);
   const arrivee = entre(k + 1, jusqua);
   const dep = arrivee - k;
   return auxNombres(

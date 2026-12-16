@@ -215,7 +215,9 @@ function mesurer(z: GsZone, cote: number) {
   const defaut = z.contenant === "assiette" || z.contenant === "nid" ? 3 : 5;
   const cols = Math.max(1, Math.min(z.colonnes ?? defaut, n));
   const rows = Math.max(1, Math.ceil(n / cols));
-  return { l: cols * cote + 2 * PAD, h: rows * cote + 2 * PAD, cols, rows, n };
+  // Le nom écrit sous la zone ne doit pas déborder sur la voisine (un seul animal, « dans le clapier »).
+  const lNom = z.nom ? z.nom.length * 8.4 + 2 * PAD : 0;
+  return { l: Math.max(cols * cote + 2 * PAD, lNom), h: rows * cote + 2 * PAD, cols, rows, n };
 }
 
 function Contenant({ p }: { p: Placee }) {
@@ -372,6 +374,8 @@ export default function GsSceneCanvas({ figure }: { figure: CanvasFigure }) {
             {p.zone.contenant === "boite_fermee"
               ? null
               : items.map((t, k) => {
+                  // Les objets au milieu de leur zone (élargie pour son nom), sauf en rangées alignées.
+                  const centre = f.empiler ? 0 : (p.l - 2 * PAD - p.cols * cote) / 2;
                   const c = k % p.cols;
                   const r = Math.floor(k / p.cols);
                   const jx = p.zone.vrac ? (rand() - 0.5) * cote * 0.35 : 0;
@@ -379,7 +383,7 @@ export default function GsSceneCanvas({ figure }: { figure: CanvasFigure }) {
                   const angle = p.zone.vrac ? (rand() - 0.5) * 30 : 0;
                   return (
                     <g key={k} opacity={part ? 0.45 : 1}>
-                      <Chose chose={t.chose} couleur={t.couleur} x={p.x + PAD + c * cote + jx} y={p.y + PAD + r * cote + jy} cote={cote * 0.92} angle={angle} />
+                      <Chose chose={t.chose} couleur={t.couleur} x={p.x + PAD + centre + c * cote + jx} y={p.y + PAD + r * cote + jy} cote={cote * 0.92} angle={angle} />
                     </g>
                   );
                 })}
