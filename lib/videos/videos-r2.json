@@ -27222,5 +27222,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_ranger&display=simple"
+ },
+ "margo-gs-comparer-short": {
+  "fichier": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-short.mp4",
+  "poster": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/08-gs-comparer/eleveai-maths-margo-gs-comparer-short-miniature.vignette.webp",
+  "titre": "Les coquillages de la plage : qui en a le plus ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=comparer&microId=gs_quantite_comparer&display=simple"
  }
 }
