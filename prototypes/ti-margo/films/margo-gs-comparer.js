@@ -75,11 +75,11 @@ FILMS['comparer']=function(outils){
     CR.forEach(([x,y],i)=>coqCO(c,x,y,51,CC[i])); CB.forEach(([x,y],i)=>coqCO(c,x,y,51,CC[i]));
     if(enR) for(const [P,t] of [[CR,touchR],[CB,touchB]]) P.forEach(([x,y],i)=>{ if(T>=t[i]-.05&&T<t[i]+.55) mainToucheGS(c,x+4,y-16,.8); });
     if(enR){ const nR=nbDitGS(T,ditsR), nB=nbDitGS(T,ditsB);
-      if(nR) bulleNbGS(c,970,188,nR,{r:80,z:Math.min(1.1,zoom(T,ditsR[nR-1],.45)),lueur:T>=tSixF&&T<tCinqF||T>=tPlus?1:0});
-      if(nB) bulleNbGS(c,970,486,nB,{r:80,z:Math.min(1.1,zoom(T,ditsB[nB-1],.45)),lueur:T>=tCinqF&&T<tPlus?1:0});
+      if(nR) bulleNbGS(c,955,184,nR,{r:72,z:Math.min(1.1,zoom(T,ditsR[nR-1],.45)),lueur:T>=tSixF&&T<tCinqF||T>=tPlus?1:0});
+      if(nB) bulleNbGS(c,955,474,nB,{r:72,z:Math.min(1.1,zoom(T,ditsB[nB-1],.45)),lueur:T>=tCinqF&&T<tPlus?1:0});
       if(T>=tApres&&T<tPlus+1.5){ /* six vient après cinq : une flèche douce de la bulle 5 vers la bulle 6 */
-        const u=entreE(T,tApres,tApres+.8), y0=486-90, y1=188+90; c.strokeStyle=c.fillStyle='#e8590c'; c.lineWidth=12; c.beginPath(); c.moveTo(965,y0); c.lineTo(965,y0+(y1+26-y0)*u); c.stroke();
-        if(u>=1){ c.beginPath(); c.moveTo(965,y1-6); c.lineTo(943,y1+32); c.lineTo(987,y1+32); c.closePath(); c.fill(); } } }
+        const u=entreE(T,tApres,tApres+.8), y0=474-84, y1=184+84; c.strokeStyle=c.fillStyle='#e8590c'; c.lineWidth=12; c.beginPath(); c.moveTo(955,y0); c.lineTo(955,y0+(y1+26-y0)*u); c.stroke();
+        if(u>=1){ c.beginPath(); c.moveTo(955,y1-6); c.lineTo(933,y1+32); c.lineTo(977,y1+32); c.closePath(); c.fill(); } } }
     tab.maj();
   }
 
