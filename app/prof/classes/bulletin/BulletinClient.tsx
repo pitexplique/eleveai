@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import { OngletsClasse, ChoisirUneClasse, ConnecteToiProf, ErreurProf, useCodeClasse } from "@/components/prof/OutilsClasse";
+import { PERIODES, copier, garderAppreciation, lireGardees, uneLigne, virgule } from "@/lib/prof/appreciations";
 
 type Creneaux = { matin: number; apresMidi: number; soir: number; weekend: number };
 type Ligne = {
@@ -38,48 +39,11 @@ type Donnees = {
   eleves: Ligne[];
 };
 
-const PERIODES = [
-  { id: "30j", label: "30 derniers jours" },
-  { id: "trim", label: "Trimestre (90 jours)" },
-  { id: "debut", label: "Depuis le début" },
-];
-
-const virgule = (n: number) => n.toString().replace(".", ",");
-
-// Une appréciation tient sur une ligne : un retour à la ligne décalerait le collage.
-const uneLigne = (t: string) => t.replace(/\s+/g, " ").trim();
-
-const cleStockage = (code: string) => `eleveai_bulletin_appreciations_${code}`;
-function lireGardees(code: string): Record<string, string> {
-  try {
-    const v = JSON.parse(localStorage.getItem(cleStockage(code)) ?? "{}");
-    return v && typeof v === "object" ? v : {};
-  } catch {
-    return {};
-  }
-}
-function garder(code: string, gardees: Record<string, string>) {
-  try {
-    localStorage.setItem(cleStockage(code), JSON.stringify(gardees));
-  } catch {
-    /* stockage plein ou interdit : la page marche quand même */
-  }
-}
-
 function couleurNote(m: number | null) {
   if (m === null) return "text-slate-400";
   if (m >= 14) return "text-emerald-700";
   if (m >= 10) return "text-amber-700";
   return "text-red-700";
-}
-
-async function copier(texte: string) {
-  try {
-    await navigator.clipboard.writeText(texte);
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 export default function BulletinClient() {
@@ -142,11 +106,7 @@ export default function BulletinClient() {
   const modifier = (codeEleve: string, texte: string) => {
     setTextes((t) => ({ ...t, [codeEleve]: texte }));
     if (!donnees) return;
-    const code = donnees.classe.code_etablissement;
-    const gardees = lireGardees(code);
-    if (texte === proposes[codeEleve]) delete gardees[codeEleve];
-    else gardees[codeEleve] = texte;
-    garder(code, gardees);
+    garderAppreciation(donnees.classe.code_etablissement, codeEleve, texte, proposes[codeEleve]);
   };
   const copierTableau = async () => {
     const entete = ["Élève", "Code", "Moyenne coach /20", "Séances", "Jours actifs", "Matin", "Après-midi", "Soir", "Week-end", "Acquis", "À revoir", "Appréciation"];
@@ -241,6 +201,12 @@ export default function BulletinClient() {
                       <td className="p-2 font-semibold">
                         {nomDe(e)}
                         <div className="font-mono text-xs font-normal text-slate-500">{e.code_utilisateur}</div>
+                        <Link
+                          href={`/prof/classes/compte-rendu?code=${encodeURIComponent(donnees.classe.code_etablissement)}&eleve=${encodeURIComponent(e.code_utilisateur)}`}
+                          className="mt-1 inline-block text-xs font-bold text-indigo-800 underline print:hidden"
+                        >
+                          📄 Compte rendu
+                        </Link>
                       </td>
                       <td className={`p-2 text-center text-base font-black ${couleurNote(e.moyenne)}`}>
                         {e.moyenne === null ? "—" : `${virgule(e.moyenne)}/20`}

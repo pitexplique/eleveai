@@ -12,12 +12,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-export type PageClasse = "direct" | "bilan" | "bulletin" | "podium" | "cartes";
+export type PageClasse = "direct" | "bilan" | "bulletin" | "compte-rendu" | "podium" | "cartes";
 
 const PAGES: { page: PageClasse; label: string; chemin: string }[] = [
   { page: "direct", label: "🟢 En direct", chemin: "/prof/classes/direct" },
   { page: "bilan", label: "📊 Bilan", chemin: "/prof/classes/bilan" },
   { page: "bulletin", label: "📝 Bulletin", chemin: "/prof/classes/bulletin" },
+  { page: "compte-rendu", label: "📄 Compte rendu", chemin: "/prof/classes/compte-rendu" },
   { page: "podium", label: "🏆 Podium", chemin: "/prof/classes/podium" },
   { page: "cartes", label: "🖨️ Cartes", chemin: "/prof/cartes" },
 ];
