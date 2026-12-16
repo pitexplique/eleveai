@@ -32,11 +32,11 @@ FILMS['deux']=function(outils){
     c.beginPath(); c.moveTo(-38,-8); c.lineTo(-38,-48); c.quadraticCurveTo(-20,-56,-4,-48); c.quadraticCurveTo(6,-28,26,-26); c.quadraticCurveTo(44,-22,42,-8); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-42,-10,88,10,4); c.fill(); c.strokeStyle='#fff'; c.lineWidth=3.5; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(-8+k*9,-44+k*7); c.lineTo(-18+k*9,-34+k*7); c.stroke(); } c.restore(); }
   function botteDE(c,x,yBas,s,coul,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); haloCT(c,0,-50,44,62,lueur); c.fillStyle=coul; c.strokeStyle='#343a40'; c.lineWidth=3.5; c.beginPath(); c.moveTo(-22,-6); c.lineTo(-22,-100); c.lineTo(10,-100); c.lineTo(10,-38); c.quadraticCurveTo(34,-34,32,-6); c.closePath(); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(-18,-94,24,9); c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-26,-9,62,9,4); c.fill(); c.restore(); }
-  /* une sandale de profil, pointe à droite : semelle épaisse, grosse bride devant, bride et boucle derrière */
-  function sandaleDE(c,x,yBas,s,coul,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); haloCT(c,0,-24,48,38,lueur); c.strokeStyle='#343a40'; c.lineWidth=3; c.fillStyle=coul;
-    c.beginPath(); c.moveTo(0,-10); c.quadraticCurveTo(2,-36,16,-34); c.quadraticCurveTo(33,-30,32,-10); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(-35,-10); c.lineTo(-37,-50); c.lineTo(-26,-50); c.lineTo(-24,-10); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-38,-51,36,11,5); c.fill(); c.stroke(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(-9,-45.5,4,0,7); c.fill();
-    c.fillStyle='#d4a373'; c.beginPath(); c.roundRect(-39,-12,78,12,6); c.fill(); c.stroke(); c.restore(); }
+  /* une sandale vue de dessus, posée debout contre le mur : la semelle, deux brides, la boucle ; cote = -1 (pied gauche) ou 1 (pied droit) */
+  function sandaleDE(c,x,yBas,s,coul,{lueur=0,cote=1}={}){ c.save(); c.translate(x,yBas); c.scale(s*cote,s); haloCT(c,0,-46,40,56,lueur); c.strokeStyle='#5c3317'; c.lineWidth=3.5; c.fillStyle='#e6b980';
+    c.beginPath(); c.moveTo(0,-2); c.bezierCurveTo(-24,-2,-20,-34,-21,-50); c.bezierCurveTo(-24,-76,-18,-94,-4,-95); c.bezierCurveTo(16,-95,27,-78,24,-56); c.bezierCurveTo(21,-38,22,-2,0,-2); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle='#343a40'; c.lineWidth=3; c.fillStyle=coul; c.beginPath(); c.moveTo(-26,-78); c.quadraticCurveTo(2,-90,29,-74); c.lineTo(28,-56); c.quadraticCurveTo(2,-70,-25,-58); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(-24,-34,47,13,5); c.fill(); c.stroke(); c.fillStyle='#ffd43b'; c.beginPath(); c.roundRect(12,-36,11,17,3); c.fill(); c.stroke(); c.restore(); }
   const CP=['#e03131','#1c7ed6','#2f9e44','#f08c00','#9c36b5'], CP2=['#f783ac','#15aabf','#82c91e','#868e96','#e8590c'];
   const XP=k=>120+k*204;
   const etagereDE=(c,y,coul,lum=()=>0,s=1)=>{ planche(c,20,1036,y); coul.forEach((k,i)=>{ for(const j of [0,1]) chaussureDE(c,XP(i)+(j?46:-46),y,s,k,{lueur:lum(i,j)}); }); };
@@ -56,10 +56,10 @@ FILMS['deux']=function(outils){
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2; atelierDE(c,{sol:690,outilsMur:false}); planche(c,6,466,262); planche(c,6,466,510); /* deux étagères, deux paires chacune */
       for(let k=0;k<4;k++) if(enR||T>=tPaires2-.4+k*.12){ const x=122+(k%2)*228, y=k<2?262:510;
-        for(const j of [0,1]) sandaleDE(c,x+(j?50:-50),y,1.2,CP[k],{lueur:enR&&((T>=B2[k]&&T<tQuatreF)||T>=tSandF)?.7:0});
-        if(enR&&T>=B2[k]) bulleNbGS(c,x,y-132,2*(k+1),{r:46,z:zoom(T,B2[k],.4),lueur:k===3&&T>=tHuitF?1:0});
-        if(enR&&T<tSandF) cercleDE(c,x,y-32,106,58,entreE(T,tQuatreF+k*.25,tQuatreF+.3+k*.25)); }
-      if(!enR&&T>=tComb2) demandeCT(c,235,100,60,zoom(T,tComb2,.4)); hugoDE(c,235,715,.44,{bras:.3}); tab.maj(); return; }
+        for(const j of [0,1]) sandaleDE(c,x+(j?33:-33),y,1.02,CP[k],{cote:j?1:-1,lueur:enR&&((T>=B2[k]&&T<tQuatreF)||T>=tSandF)?.7:0});
+        if(enR&&T>=B2[k]) bulleNbGS(c,x,y-152,2*(k+1),{r:46,z:zoom(T,B2[k],.4),lueur:k===3&&T>=tHuitF?1:0});
+        if(enR&&T<tSandF) cercleDE(c,x,y-48,92,62,entreE(T,tQuatreF+k*.25,tQuatreF+.3+k*.25)); }
+      if(!enR&&T>=tComb2) demandeCT(c,235,86,60,zoom(T,tComb2,.4)); hugoDE(c,235,715,.44,{bras:.3}); tab.maj(); return; }
     if(T>=q1){ const enR=T>=r1; atelierDE(c,{sol:690,outilsMur:false}); planche(c,6,466,430);
       for(let k=0;k<4;k++){ const x=62+k*114, vu=enR||T>=(k<3?B1[k]-.3:tQuel-.2); if(!vu) continue;
         const lum=j=>{ if(!enR) return 0; if(k===2) return T>=t6r&&T<t7r?.6:0; if(k<3) return 0; return j?(T>=t8r&&T<t7f?.8:0):((T>=t7r&&T<t8r)||(T>=t7f&&T<t10r)?.7:0); };
