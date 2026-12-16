@@ -79,8 +79,8 @@ FILMS['ajouter-fractions']=function(outils){
     if(aToi){ /* à toi : 3/4 + … = 1 tour */
       etiquetteME(c,`À toi${NBSP}!`,CX,CY,58,{z:zoom(T,tToiC,.45),coul:'#e67700'});
       panneau(450,250);
-      ligneNd04(c,T,528,575,[[3,4,tCombienC,OR],['+',tManqueC],['…',tManqueC],['=',tFinirC]],62,150);
-      if(T>=tTourC) ecrire(c,'1 tour',860,580,72*Math.min(1.05,zoom(T,tTourC,.4)),OK);
+      ligneNd04(c,T,440,575,[[3,4,tCombienC,OR],['+',tManqueC],['…',tManqueC],['=',tFinirC]],62,150);
+      if(T>=tTourC) ecrire(c,'1 tour',845,580,72*Math.min(1.05,zoom(T,tTourC,.4)),OK);
       tab.maj(); return; }
 
     if(!enR){ /* la question : 2/4 de tour, puis 1/4 de tour */
@@ -93,7 +93,7 @@ FILMS['ajouter-fractions']=function(outils){
 
     /* la réponse : 2/4 + 1/4 = 3/4 ; B et C barrés */
     panneau(420,292);
-    ligneNd04(c,T,528,505,[[2,4,tDeuxR,OR],['+',tPlusR],[1,4,tUnR,BL],['=',tTroisR],[3,4,tQuartsR,OK]],46,140);
+    ligneNd04(c,T,528,505,[[2,4,tDeuxR,OR],['+',tPlusR],[1,4,tUnR,BL],['=',tTroisR],[3,4,tQuartsR,OK]],58,160);
     const piege=(L,txt,y,t,tTxt,tBar)=>{ if(T<t) return; lettreNd04(c,L,150,y,{barre:(T-tBar)/.4,z:zoom(T,t,.4)});
       if(T>=tTxt){ ecrire(c,txt,200,y+2,48*Math.min(1.04,zoom(T,tTxt,.4)),RG,'left');
         c.save(); c.font='800 48px "Segoe UI"'; const w=c.measureText(txt).width; c.restore(); barreNd04(c,196,y+4,200+w+6,y+4,(T-tBar)/.5); } };

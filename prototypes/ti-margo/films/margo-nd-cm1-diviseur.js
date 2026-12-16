@@ -68,10 +68,10 @@ FILMS['diviseur']=function(outils){
       if(!aToi||T<tVingtC) joueurNd02(c,x,y,1,coul,PEAUX[k%4]); }
 
     if(T<q){ /* l'accroche */
-      if(T>=tTournoi0) etiquetteME(c,'tournoi de foot',300,520,58,{z:zoom(T,tTournoi0,.45),coul:BLEU});
+      if(T>=tTournoi0) etiquetteME(c,'tournoi de foot',265,520,58,{z:zoom(T,tTournoi0,.45),coul:BLEU});
       if(T>=tVingt0) etiquetteME(c,'28 joueurs',300,630,62,{z:zoom(T,tVingt0,.45),coul:ORANGE,lueur:1});
       bancNd02(c,800,600);
-      if(T>=tBanc0) etiquetteME(c,'personne sur le banc',780,500,46,{z:zoom(T,tBanc0,.45),coul:VERT});
+      if(T>=tBanc0) etiquetteME(c,'personne sur le banc',790,505,42,{z:zoom(T,tBanc0,.45),coul:VERT});
       tab.maj(); return; }
 
     /* le tableau OPAQUE du bas */

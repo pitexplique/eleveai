@@ -73,7 +73,7 @@ FILMS['encadrer']=function(outils){
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent=`#carte .choix{font-size:50px!important;} #carte .q{font-size:48px!important;line-height:1.08;}
-    .encNd03P{display:inline-block;font-size:44px;white-space:nowrap;}`; document.head.append(css);
+    .encNd03P{display:inline-block;font-size:37px;white-space:nowrap;}`; document.head.append(css);
 
   const m0=(w,k=1)=>mot('00-accroche',w,k), tHugo0=m0('Hugo'), tImprim0=m0('imprimeur'), tMachine0=m0('machine'), tAffiches0=m0('affiches'), tCompteur0=m0('compteur'), tQuatre0=m0('quatre');
   const m1=(w,k=1)=>mot('01-encadrer',w,k), tCentaine1=m1('centaine'), tQ1a=m1('quatre'), tQ1b=m1('quatre',2), tQ1c=m1('quatre',3), tPetit1=m1('petit'), tQ1d=m1('quatre',4), tGrand1=m1('grand');
@@ -124,8 +124,7 @@ FILMS['encadrer']=function(outils){
       if(T>=tA2){ lettreNd03P(c,'A',-50,480,{barre:(T-tUn2R-.2)/.4,z:zoom(T,tA2,.4)}); }
       if(T>=tC2){ lettreNd03P(c,'C',20,480,{barre:(T-tUn2R-.2)/.4,z:zoom(T,tC2,.4)}); }
       if(T>=tDepassR) ecrire(c,'dépassent '+N('4 000'),70,482,44*Math.min(1.04,zoom(T,tDepassR,.4)),RG,'left');
-      if(T>=tTropR){ const z=Math.min(1.04,zoom(T,tTropR,.4)); ecrire(c,'juste après '+N('4 000')+NBSP+':',-50,585,44*z,RG,'left'); ecrire(c,'trop grand',-50,645,44*z,RG,'left');
-        barreNd03P(c,-56,615,420,615,(T-tUn2R-.2)/.5); }
+      if(T>=tTropR){ const z=Math.min(1.04,zoom(T,tTropR,.4)); ecrire(c,'juste après '+N('4 000')+NBSP+':',-50,585,44*z,RG,'left'); ecrire(c,'trop grand',-50,645,44*z,RG,'left'); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 (x < 512) : le compteur affiche 6 285 ; réponse : 6 285 → 6 200 ; 6 200 + 100 = 6 300 */
@@ -180,9 +179,9 @@ FILMS['encadrer']=function(outils){
     machineNd03P(c,-60,600,560,{t:T,txt:T>=tQuatre0?N('4 738'):'',tz:zoom(T,tQuatre0,.4)});
     pileAffichesNd03P(c,610,620,150,12); pileAffichesNd03P(c,1060,620,150,18);
     hugoNd03P(c,830,640,1,T);
-    if(T>=tHugo0) etiquetteME(c,'Hugo',830,60,60,{z:zoom(T,tHugo0,.45),coul:BLEU});
-    if(T>=tImprim0) etiquetteME(c,'imprimeur',1040,160,52,{z:zoom(T,tImprim0,.45),coul:VERT});
-    if(T>=tAffiches0) etiquetteME(c,'des affiches',620,330,46,{z:zoom(T,tAffiches0,.45),coul:ORANGE});
+    if(T>=tHugo0) etiquetteME(c,'Hugo',740,60,60,{z:zoom(T,tHugo0,.45),coul:BLEU});
+    if(T>=tImprim0) etiquetteME(c,'imprimeur',1000,60,46,{z:zoom(T,tImprim0,.45),coul:VERT});
+    if(T>=tAffiches0) etiquetteME(c,'des affiches',628,382,38,{z:zoom(T,tAffiches0,.45),coul:ORANGE});
     if(T>=tCompteur0) etiquetteME(c,'le compteur',220,170,50,{z:zoom(T,tCompteur0,.45),coul:ROSE,lueur:T>=tQuatre0?1:0});
     tab.maj();
   }

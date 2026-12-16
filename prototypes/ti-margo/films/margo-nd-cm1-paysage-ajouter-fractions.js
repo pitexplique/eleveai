@@ -108,8 +108,7 @@ FILMS['ajouter-fractions']=function(outils){
       if(T>=tMetreR) etiquetteME(c,`1${NBSP}m`,215,50,46,{z:zoom(T,tMetreR,.45),coul:VERT,lueur:T>=tEntierR?1:0});
       ligneNd04P(c,T,215,320,[[5,8,tCinqR,VERTc],['+',tPlusR],[3,8,tTroisR2,VERTc],['=',tHuitR2],[8,8,tHuitR2,B],['=',tCestR],['1',tMetreR]],46,88);
       if(T>=tA2){ lettreNd04P(c,'A',-50,470,{barre:(T-tDenomR-.7)/.4,z:zoom(T,tA2,.4)});
-        if(T>=tDenomR){ const z=Math.min(1.04,zoom(T,tDenomR,.4)); ecrire(c,"on n'ajoute pas",-8,450,42*z,RG,'left'); ecrire(c,'les dénominateurs',-8,505,42*z,RG,'left');
-          barreNd04P(c,-12,478,370,478,(T-tDenomR-.7)/.5); } }
+        if(T>=tDenomR){ const z=Math.min(1.04,zoom(T,tDenomR,.4)); ecrire(c,"on n'ajoute pas",-8,450,42*z,RG,'left'); ecrire(c,'les dénominateurs',-8,505,42*z,RG,'left'); } }
       if(T>=tC2){ lettreNd04P(c,'C',-50,620,{barre:(T-tSoustR-.6)/.4,z:zoom(T,tC2,.4)});
         if(T>=tSoustR){ ecrire(c,'une soustraction',-8,622,44*Math.min(1.04,zoom(T,tSoustR,.4)),RG,'left'); barreNd04P(c,-12,624,350,624,(T-tSoustR-.6)/.5); } }
       tab.maj(); return; }
@@ -150,9 +149,9 @@ FILMS['ajouter-fractions']=function(outils){
       bandePartsE(c,528,320,900,90,8,i=>i<3&&T>=tTrois2?1:0,{coul:ROUGEr,lueur:T>=tCinq2&&T<tAjoute2+1?1:0});
       bandePartsE(c,528,320,900,90,8,i=>i>=3&&i<5&&T>=tDeux2?1:0,{coul:BLEUr,fond:'rgba(0,0,0,0)'});
       ligneNd04P(c,T,528,510,[[3,8,tTrois2b,CL],['+',tPlus2],[2,8,tDeux2b,BC],['=',tCinq2],[5,8,tCinq2,OK]],66,150);
-      if(T>=tTrois2c){ const z=Math.min(1.04,zoom(T,tTrois2c,.4)); ecrire(c,'comme',300,660,46*z,B); ecrire(c,'3 pommes',460,660,46*z,CL); }
-      if(T>=tPlus2b) ecrire(c,'+',580,660,52*Math.min(1.04,zoom(T,tPlus2b,.4)),B);
-      if(T>=tDeux2c) ecrire(c,'2 pommes',700,660,46*Math.min(1.04,zoom(T,tDeux2c,.4)),BC);
+      if(T>=tTrois2c){ const z=Math.min(1.04,zoom(T,tTrois2c,.4)); ecrire(c,'comme',190,660,46*z,B); ecrire(c,'3'+NBSP+'pommes',405,660,46*z,CL); }
+      if(T>=tPlus2b) ecrire(c,'+',565,660,52*Math.min(1.04,zoom(T,tPlus2b,.4)),B);
+      if(T>=tDeux2c) ecrire(c,'2'+NBSP+'pommes',730,660,46*Math.min(1.04,zoom(T,tDeux2c,.4)),BC);
       tab.maj(); return; }
 
     if(T>=hu){ /* 01 : le mètre de ruban en 8 parts égales ; une part = 1/8 de m ; 1 m = 8/8 de m */

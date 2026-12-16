@@ -21,7 +21,7 @@ function stadeNd03(c){ c.fillStyle='#a5d8ff'; c.fillRect(-200,-200,1456,260);
 function tableauAffNd03(c,x,y,w,nb,{z=1,tz=1,titre=true}={}){ if(z<=0) return; const k=Math.min(1.08,z), W=w*k, H=W*.46; c.save();
   c.fillStyle='#868e96'; c.fillRect(x-W*.36,y+H/2,W*.06,H*.5); c.fillRect(x+W*.30,y+H/2,W*.06,H*.5);
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(x-W/2,y-H/2,W,H,W*.05); c.fill(); c.strokeStyle='#f8f9fa'; c.lineWidth=6; c.stroke();
-  if(titre) ecrire(c,'spectateurs :',x,y-H*.24,W*.075,'#ffd43b');
+  if(titre) ecrire(c,'spectateurs :',x,y-H*.25,W*.095,'#ffd43b');
   if(nb&&tz>0) ecrire(c,nb,x,y+H*.16,W*.17*Math.min(1.06,tz),'#ff922b');
   c.restore(); }
 /* Un trait rouge qui barre, u de 0 à 1 */

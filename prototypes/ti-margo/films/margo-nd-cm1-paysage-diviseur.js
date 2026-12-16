@@ -99,7 +99,7 @@ FILMS['diviseur']=function(outils){
   function bols(c,T,parRang,u,{lueurSeuls=0}={}){ const W=78, PX=96, PY=parRang===6?84:80, x0=528-(parRang-1)*PX/2, y0=parRang===6?290:260;
     for(let k=0;k<24;k++){ const j=Math.floor(k/parRang), i=k%parRang, seul=parRang===5&&j===4;
       const xT=200+((k*53)%11)*68, yT=330+((k*29)%5)*60;
-      const xR=x0+i*PX+(seul?0:0), yR=y0+j*PY+(seul?30:0);
+      const xR=seul?333+i*130:x0+i*PX, yR=y0+j*PY+(seul?30:0);
       bolNd02P(c,xT+(xR-xT)*u,yT+(yR-yT)*u,W,{lueur:seul?lueurSeuls:0}); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -135,8 +135,8 @@ FILMS['diviseur']=function(outils){
       ardoise(c); const enR=T>=r1, u=enR?douxE(entreE(T,tNeufR,tRangeesR+.4)):0;
       c.fillStyle='#a0703c'; c.fillRect(-80,350,580,22); c.fillStyle='#8a5a2b'; c.fillRect(-60,372,20,40); c.fillRect(460,372,20,40);
       if(T>=tTrente1) for(let k=0;k<36;k++){ const j=Math.floor(k/9), i=k%9;
-        const xT=-30+((k*41)%13)*38, yT=170+((k*17)%7)*26, xR=-28+i*56, yR=152+j*62;
-        tasseNd02P(c,xT+(xR-xT)*u,yT+(yR-yT)*u,40); }
+        const xT=-30+((k*41)%13)*38, yT=170+((k*17)%7)*26, xR=-30+i*58, yR=152+j*62;
+        tasseNd02P(c,xT+(xR-xT)*u,yT+(yR-yT)*u,36); }
       if(!enR){ if(T>=tTrente1) etiquetteME(c,'36 tasses',215,60,54,{z:zoom(T,tTrente1,.45),coul:BLEU});
         if(T>=tPleinesQ) etiquetteME(c,'rangées toutes pleines',215,470,50,{z:zoom(T,tPleinesQ,.45),coul:ORANGE});
         if(T>=tCombienQ) etiquetteME(c,`combien par rangée${NBSP}?`,215,580,50,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); }
