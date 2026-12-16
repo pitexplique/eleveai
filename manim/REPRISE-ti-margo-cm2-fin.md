@@ -70,3 +70,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   instants `films/margo-ef-cm2[-paysage]-cues.js`, séries `films/margo-ef-cm2[-paysage].json/.js` (dessins communs relus : fractionE, bandePartsE, droiteNA ;
   pas de nouveau fichier de dessins), sorties `manim/sorties/margo-ef/<num>-cm2-<ep>/`. Outils et consignes : `side-session-notes/local_92174a7c-…/cm2-fin/`.
   Filles : A 01-05 (entiers), B 06-09 (fractions), après le feu vert du chef.
+- [ ] 16/12 (relève) : voix du lot 2 écrites (`SCRIPTS-ti-margo-cm2-decimaux.md`, d5a993c4c ; 11 micros n° 10-20, 33 questions 11 A / 11 B / 11 C,
+  verifier-voix.py sans erreur), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ». Lot 1 : fille A (01-05) proposée (carte),
+  fille B (06-09) attend que le chef libère de la RAM.
