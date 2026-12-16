@@ -70,3 +70,5 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
   Fille C lancée sur les films 09-12. Suite : section « PASSATION À LA MÈRE CM1 N° 4 » de `side-session-notes/local_92174a7c…/reprise-mere-cm1-n2.md`.
 - [x] 16/12, 17 h 25 (mère CM1 n° 4, local_55c55474) : LOT 1 BRANCHÉ EN LOCAL (413997a09), 16 vidéos relues, R2 vérifié (48 fichiers). Reste : le coach, après « push fait ».
   Lot 2 : films 09-12 commités (b5bb5e4a0, fille C), HD en file, à relire ; 13-16 = fille D, à lancer (carte du chef).
+- [ ] 16/12, soir (mère CM1 n° 5, local_3c6399f0) : voix du LOT 3 écrites, `SCRIPTS-ti-margo-cm1-tables.md` (n° 17-27, 33 questions 11 A / 11 B / 11 C, `verifier-voix.py` sans erreur,
+  119 égalités et chaque mauvais choix recalculés). À SOUMETTRE à Frédéric. ⛔ Ni JSON ni WAV avant son « go ».
