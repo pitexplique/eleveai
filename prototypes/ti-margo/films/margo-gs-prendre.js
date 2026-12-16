@@ -26,56 +26,56 @@ FILMS['prendre']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tParents=mc('parents'), tQuatreC=mc('quatre'), tCuill=mc('cuillères'), tCombienC=mc('combien'), tEcrivez=mc('Écrivez');
   const finTitre=tInes0-.3;
 
-  /* les huit trous, en vrac, de tailles différentes, comptés de gauche à droite */
-  const TR=[[120,450,40],[245,560,52],[360,420,36],[480,590,46],[585,470,42],[705,575,54],[815,445,38],[925,560,46]];
-  const BUL=[930,110];
+  /* les huit grands trous, sur deux rangs un peu décalés, de tailles différentes, comptés de gauche à droite */
+  const TR=[[130,374,76],[152,602,86],[392,362,84],[410,614,74],[650,378,72],[668,604,88],[908,366,86],[926,612,78]];
+  const BUL=[956,92];
 
   function potagerPR(c){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
     c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,90,54,0,7); c.fill();
-    c.fillStyle='#8ce99a'; c.fillRect(-200,300,1456,80);
-    c.fillStyle='#a0663a'; c.fillRect(-200,360,1456,700);
-    c.strokeStyle='rgba(90,50,20,.35)'; c.lineWidth=5; for(let k=0;k<5;k++){ c.beginPath(); c.moveTo(-200,400+k*70); c.lineTo(1256,410+k*70); c.stroke(); } }
+    c.fillStyle='#8ce99a'; c.fillRect(-200,200,1456,60);
+    c.fillStyle='#a0663a'; c.fillRect(-200,244,1456,820);
+    c.strokeStyle='rgba(90,50,20,.35)'; c.lineWidth=5; for(let k=0;k<5;k++){ c.beginPath(); c.moveTo(-200,290+k*100); c.lineTo(1256,300+k*100); c.stroke(); } }
   function trouPR(c,x,y,r,{lueur=0}={}){ if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.ellipse(x,y,r*1.6,r*.95,0,0,7); c.fill(); }
     c.fillStyle='#5c3317'; c.beginPath(); c.ellipse(x,y,r*1.2,r*.62,0,0,7); c.fill();
     c.fillStyle='#3b1f0b'; c.beginPath(); c.ellipse(x,y+r*.08,r*.95,r*.45,0,0,7); c.fill();
     c.strokeStyle='#c08552'; c.lineWidth=4; c.beginPath(); c.ellipse(x,y,r*1.2,r*.62,0,Math.PI*.05,Math.PI*.95); c.stroke(); }
   function grainePR(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#f4d58d'; c.strokeStyle='#a07a2c'; c.lineWidth=3;
     c.beginPath(); c.ellipse(0,0,13,9,-.4,0,7); c.fill(); c.stroke(); c.restore(); }
-  function poussePR(c,x,y,u){ if(u<=0) return; c.strokeStyle='#2f9e44'; c.lineWidth=7; c.lineCap='round';
-    c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-60*u); c.stroke(); c.lineCap='butt';
-    c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(x-18*u,y-58*u,20*u,10*u,-.5,0,7); c.fill(); c.beginPath(); c.ellipse(x+18*u,y-62*u,20*u,10*u,.5,0,7); c.fill(); }
+  function poussePR(c,x,y,u){ if(u<=0) return; c.strokeStyle='#2f9e44'; c.lineWidth=12; c.lineCap='round';
+    c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-96*u); c.stroke(); c.lineCap='butt';
+    c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(x-32*u,y-94*u,36*u,18*u,-.5,0,7); c.fill(); c.beginPath(); c.ellipse(x+32*u,y-100*u,36*u,18*u,.5,0,7); c.fill(); }
   function sachetPR(c,x,y){ c.fillStyle='#fff3bf'; c.strokeStyle='#e67700'; c.lineWidth=5; c.beginPath(); c.roundRect(x-55,y-80,110,140,10); c.fill(); c.stroke();
     c.fillStyle='#ffa94d'; c.beginPath(); c.arc(x,y-10,26,0,7); c.fill(); c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(x,y+32,30,10,0,0,7); c.fill(); }
-  function cuillerePR(c,x,y,a=0){ c.save(); c.translate(x,y); c.rotate(a); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=3;
+  function cuillerePR(c,x,y,a=0){ c.save(); c.translate(x,y); c.rotate(a); c.scale(1.5,1.5); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=3;
     c.beginPath(); c.roundRect(-6,0,12,120,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-22,24,34,0,0,7); c.fill(); c.stroke(); c.restore(); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : juste quatre cuillères (la réponse de l'enfant n'est pas montrée) */
-      c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#d9480f'; c.fillRect(-200,470,1456,40);
-      c.fillStyle='#e8a865'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(80,160,580,300,14); c.fill(); c.stroke();
-      c.fillStyle='#ffd8a8'; c.beginPath(); c.roundRect(105,185,530,250,10); c.fill(); c.stroke();
-      for(let k=0;k<8;k++) cuillerePR(c,150+k*63,260,0);
-      if(T>=tParents) mainToucheGS(c,465,235,1.6,{manche:'#e64980'});
-      if(T>=tQuatreC) bulleNbGS(c,760,250,4,{r:96,z:zoom(T,tQuatreC,.45)});
-      if(T>=tCombienC) etiquetteME(c,'?',890,560,110,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
+      c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#d9480f'; c.fillRect(-200,520,1456,46);
+      c.fillStyle='#e8a865'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(16,50,738,462,14); c.fill(); c.stroke();
+      c.fillStyle='#ffd8a8'; c.beginPath(); c.roundRect(40,74,690,414,10); c.fill(); c.stroke();
+      for(let k=0;k<8;k++) cuillerePR(c,90+k*84,232,0);
+      if(T>=tParents) mainToucheGS(c,516,318,1.2,{manche:'#e64980'});
+      if(T>=tQuatreC) bulleNbGS(c,904,220,4,{r:112,z:zoom(T,tQuatreC,.45)});
+      if(T>=tCombienC) etiquetteME(c,'?',904,580,130,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     potagerPR(c);
     if(T<q){ /* l'accroche : Inès creuse, les trous apparaissent un à un */
-      if(T>=tInes0) personneGS(c,980,660,.95,{haut:'#2f9e44',tablier:true,cheveux:'#212529',bras:.3});
-      TR.forEach(([x,y,s],i)=>{ const ta=tTrous0-.3+i*(tChaque0-tTrous0)/8; if(T>=ta) trouPR(c,x,y,s*zoom(T,ta,.3)); });
-      if(T>=tGraines0) sachetPR(c,110,200);
-      if(T>=tChaque0){ const u=douxE(entreE(T,tChaque0,tChaque0+.9)); grainePR(c,TR[0][0],TR[0][1]-160*(1-u),1.9); }
+      if(T>=tInes0&&T<tTrous0-.3) personneGS(c,560,706,1.6,{haut:'#2f9e44',tablier:true,cheveux:'#212529',bras:.3});
+      TR.forEach(([x,y,s],i)=>{ const ta=tTrous0-.3+i*(tChaque0-tTrous0)/8; if(T>=ta) trouPR(c,x,y,s*Math.min(1.06,zoom(T,ta,.3))); });
+      if(T>=tGraines0) sachetPR(c,214,104);
+      if(T>=tChaque0){ const u=douxE(entreE(T,tChaque0,tChaque0+.9)); grainePR(c,TR[0][0],TR[0][1]-160*(1-u),3.1); }
       tab.maj(); return; }
     /* la question et la réponse */
-    sachetPR(c,110,200);
+    sachetPR(c,214,104);
     const enR=T>=r;
     TR.forEach(([x,y,s],i)=>{ const {u,main}=enR?trajetGS(T,i,toucher,dits):{u:0,main:false};
       trouPR(c,x,y,s,{lueur:enR&&T>=tHuitF&&T<tGrainesF+.8?1:0});
-      if(u>0&&u<1) grainePR(c,x,y-170*(1-u),1.9);
-      if(u>=1&&T<tHuitF) grainePR(c,x,y,1.6);
-      if(main&&u<.3) mainToucheGS(c,x,y-180,1.05);
+      if(u>0&&u<1) grainePR(c,x,y-160*(1-u),3.1);
+      if(u>=1&&T<tHuitF) grainePR(c,x,y,3.1);
+      if(main&&u<.3) mainToucheGS(c,x,y-190,.9);
       if(T>=tHuitF) poussePR(c,x,y,douxE(entreE(T,tHuitF+i*.15,tHuitF+i*.15+.8))); });
-    if(enR){ const n=nbDitGS(T,dits); if(n) bulleNbGS(c,...BUL,n,{r:80,z:zoom(T,dits[n-1],.45),lueur:T>=tHuitF?1:0}); }
+    if(enR){ const n=nbDitGS(T,dits); if(n) bulleNbGS(c,...BUL,n,{r:66,z:Math.min(1.1,zoom(T,dits[n-1],.45)),lueur:T>=tHuitF?1:0}); }
     tab.maj();
   }
 
