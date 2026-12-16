@@ -68,3 +68,5 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 16/12, 16 h 30 (mère CM1 n° 3) : lot 1, les 8 vidéos 01-04 relues ; paysage 02 corrigé (tasses collées, a9ae5f11f), HD en file. Films 05-08 commités (c3a027f28), HD en cours :
   paysage 06 et short 07 bons, short 05 à corriger (fille B). Branchement des 16 vidéos PRÊT et testé à blanc, rien d'écrit : `cm1-fin/branchement-nd/LISEZMOI.md`.
   Fille C lancée sur les films 09-12. Suite : section « PASSATION À LA MÈRE CM1 N° 4 » de `side-session-notes/local_92174a7c…/reprise-mere-cm1-n2.md`.
+- [x] 16/12, 17 h 25 (mère CM1 n° 4, local_55c55474) : LOT 1 BRANCHÉ EN LOCAL (413997a09), 16 vidéos relues, R2 vérifié (48 fichiers). Reste : le coach, après « push fait ».
+  Lot 2 : films 09-12 commités (b5bb5e4a0, fille C), HD en file, à relire ; 13-16 = fille D, à lancer (carte du chef).
