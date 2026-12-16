@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadia est retoucheuse : elle raccourcit les pantalons, change les fermetures, coupe et coud le tissu.",
+  "01-reste": "Elle a sept mètres de tissu pour quatre rideaux égaux. Sept divisé par quatre : un mètre chacun, et il reste trois mètres.",
+  "02-dixiemes": "Je ne m'arrête pas ! Je place la virgule au quotient. Trois unités, c'est trente dixièmes : trente divisé par quatre, sept, il reste deux dixièmes.",
+  "03-centiemes": "Deux dixièmes, c'est vingt centièmes : vingt divisé par quatre, cinq. Reste zéro : c'est fini. Un virgule soixante-quinze mètre par rideau.",
+  "04-question": "Question ! Nadia coupe neuf mètres de tissu en deux morceaux égaux. Combien mesure chaque morceau ? A : quatre virgule un. B : quatre. C : quatre virgule cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Neuf divisé par deux, quatre, il reste un. Une unité, c'est dix dixièmes : dix divisé par deux, cinq. Quatre virgule cinq mètres ! A écrit le reste après la virgule, et B s'arrête trop tôt !",
+  "05-question": "Question ! Treize mètres de ruban pour cinq robes, autant pour chacune. Combien de mètres par robe ? A : deux virgule trois. B : deux virgule six. C : deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Treize divisé par cinq, deux, il reste trois. Trois unités, trente dixièmes : trente divisé par cinq, six. Deux virgule six mètres ! A écrit le reste après la virgule, et C s'arrête au reste !",
+  "06-appris": "Quand les unités sont finies, je place la virgule au quotient, et le reste devient des dixièmes, puis des centièmes, jusqu'à un reste zéro. Sept divisé par quatre, un virgule soixante-quinze.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

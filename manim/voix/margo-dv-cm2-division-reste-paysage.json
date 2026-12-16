@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chloé est trieuse : au centre de tri, elle sépare le plastique, le carton et le métal pour qu'on les recycle.",
+  "01-division": "Elle range cinquante bouteilles en verre dans des caisses de six. Cinquante divisé par six : huit caisses pleines, et il reste deux bouteilles. Six fois huit, plus deux, cinquante.",
+  "02-question-du-reste": "Le reste change la réponse ! Combien de caisses pleines ? Huit. Combien de caisses pour tout ranger ? Neuf : les deux dernières bouteilles ont besoin d'une caisse.",
+  "03-reste-petit": "Et le reste est toujours plus petit que le diviseur : deux, c'est plus petit que six.",
+  "04-question": "Question ! Chloé range trente-huit canettes dans des sacs de cinq. Combien de sacs faut-il pour tout ranger ? A : sept. B : huit. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trente-huit divisé par cinq, sept, il reste trois. Sept sacs pleins, et un sac de plus pour les trois dernières : huit. A oublie les trois canettes, et C donne le reste !",
+  "05-question": "Question ! Chloé empile quarante-cinq cartons pliés, par piles de huit. Combien de piles complètes ? A : cinq. B : trois cent soixante. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quarante-cinq divisé par huit, cinq, il reste cinq. Cinq piles complètes : la sixième n'aurait que cinq cartons. B multiplie, et C compte une pile pas finie !",
+  "06-appris": "Cinquante, c'est six fois huit plus deux. Le reste est toujours plus petit que le diviseur. Et je lis bien la question : pour tout ranger, il faut souvent un groupe de plus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

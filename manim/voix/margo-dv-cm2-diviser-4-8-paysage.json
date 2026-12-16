@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe est crémière : elle vend le lait, la crème, les œufs et le beurre, qu'elle coupe à la demande.",
+  "01-div4": "Elle range quatre-vingt-douze œufs sur quatre plateaux égaux. Diviser par quatre, c'est prendre la moitié de la moitié : quarante-six, puis vingt-trois. Vingt-trois œufs par plateau.",
+  "02-div8": "Diviser par huit : trois fois la moitié. Une plaque de deux cent quarante grammes en huit parts : cent vingt, soixante, trente. Trente grammes chacune.",
+  "03-pourquoi": "Pourquoi ? Quatre, c'est deux fois deux ; huit, c'est deux fois deux fois deux. Chaque moitié se coupe encore en deux.",
+  "04-question": "Question ! Agathe range cent trente-six pots de crème sur quatre étagères, autant sur chacune. Combien par étagère ? A : soixante-huit. B : trente-quatre. C : cent trente-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La moitié, soixante-huit ; la moitié de la moitié, trente-quatre. A ne prend qu'une moitié, et C soustrait !",
+  "05-question": "Question ! Une motte de quatre cents grammes de beurre est coupée en huit parts égales. Combien de grammes par part ? A : cent. B : deux cents. C : cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux cents, cent, cinquante : trois moitiés, cinquante grammes. A s'arrête à deux moitiés, et B à une seule !",
+  "06-appris": "Diviser par quatre, c'est prendre la moitié de la moitié. Diviser par huit, c'est prendre trois fois la moitié : deux cent quarante, cent vingt, soixante, trente.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

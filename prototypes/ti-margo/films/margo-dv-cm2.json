@@ -1,0 +1,19 @@
+{
+  "voix": "margo-dv-cm2-{ep}-short",
+  "sons": "public/sons/margo-dv-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-dv/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-dv-cm2-{ep}-short",
+  "episodes": {
+    "division-sens": "30",
+    "division-multiplication": "31",
+    "division-posee": "32",
+    "division-apres-virgule": "33",
+    "diviser-decimal": "34",
+    "division-reste": "35",
+    "probleme-division": "36",
+    "division-defi": "37",
+    "diviser-4-8": "38",
+    "moitie-impair": "39",
+    "moitie-decimal": "40"
+  }
+}

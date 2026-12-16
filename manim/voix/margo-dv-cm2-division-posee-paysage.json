@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Tom est fermier : il sème le blé, le récolte en été, puis il le met en sacs.",
+  "01-poser": "Il a mille deux cent quarante-huit kilos de blé à partager en quatre gros sacs. Je pose mille deux cent quarante-huit divisé par quatre.",
+  "02-etapes": "Douze centaines divisé par quatre, trois. Quatre dizaines divisé par quatre, un. Huit unités divisé par quatre, deux. Trois cent douze kilos par sac.",
+  "03-verifier": "Je vérifie : trois cent douze fois quatre, mille deux cent quarante-huit. C'est juste !",
+  "04-question": "Question ! Tom partage six cent vingt-quatre kilos en six sacs. Combien par sac ? A : six cent dix-huit. B : cent quatre. C : trois mille sept cent quarante-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six centaines divisé par six, un. Deux dizaines, c'est moins que six : j'écris zéro. Vingt-quatre unités divisé par six, quatre. Cent quatre kilos ! A soustrait, et C multiplie !",
+  "05-question": "Question ! Tom remplit des petits sacs de trois kilos avec huit cent cinquante-deux kilos de blé. Combien de petits sacs ? A : deux cent dix. B : deux mille cinq cent cinquante-six. C : deux cent quatre-vingt-quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Huit centaines divisé par trois, deux, il reste deux. Je les descends avec le cinq : vingt-cinq divisé par trois, huit, il reste un. Douze divisé par trois, quatre. Deux cent quatre-vingt-quatre sacs ! A oublie les restes, et B multiplie !",
+  "06-appris": "Pour poser une division, je partage les centaines, puis les dizaines, puis les unités. Un reste passe au rang suivant. Si un rang est trop petit, j'écris zéro. Et je vérifie par une multiplication : trois cent douze fois quatre, mille deux cent quarante-huit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

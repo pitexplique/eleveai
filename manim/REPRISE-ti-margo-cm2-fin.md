@@ -84,6 +84,7 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   séries `films/margo-mu-cm2[-paysage].json/.js` (relisent aussi `tableauND` de `margo-dessins-cm1-nombres.js`), sorties `manim/sorties/margo-mu/<num>-cm2-<ep>/` ;
   dates 29/12/2028 → 06/01/2029 RÉSERVÉES. Consignes : `side-session-notes/local_92174a7c-…/cm2-fin/consignes-filles-lot3.md` (fille E 21-25, fille F 26-29),
   après le feu vert du chef.
-- [ ] 16/12 (mère n° 3) : voix du lot 4 écrites (`SCRIPTS-ti-margo-cm2-division.md` ; 11 micros n° 30-40, 33 questions 11 A / 11 B / 11 C,
-  verifier-voix.py sans erreur, trios décimaux contrôlés à la main ; 11 métiers manuels nouveaux, grep à 0), SOUMISES à Frédéric.
-  ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [x] 16/12 (mère n° 3) : lot 4 (division et moitiés, n° 30-40) : « go » de Frédéric ; cinq métiers trop rares remplacés (418a11959 : fermier,
+  matelot, garagiste, concierge, chauffeur de taxi) ; socle : 22 voix JSON `margo-dv-cm2-*`, 165 WAV Julie −6 (ignorés), cues, séries
+  `margo-dv-cm2[-paysage]` ; 07 → 17/01/2029 RÉSERVÉ. Consignes `consignes-filles-lot4.md` (G 30-34, H 35-40). Reste : films, -ql, HD, miniatures.
+- ⛔ Métiers des lots suivants : des mots COURANTS, compris par un élève de CM2 (Frédéric, 16/12).

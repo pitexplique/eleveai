@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Julie est emballeuse : à la sortie du tapis roulant, elle range les biscuits dans des boîtes, bien serrés.",
+  "01-groupes": "Elle a quatre-vingt-seize biscuits, et chaque boîte en contient huit. Combien de boîtes ? Je cherche combien de fois huit dans quatre-vingt-seize : quatre-vingt-seize divisé par huit, douze boîtes.",
+  "02-partage": "Autre façon : elle partage quatre-vingt-seize biscuits entre quatre cartons, autant dans chacun. Quatre-vingt-seize divisé par quatre, vingt-quatre biscuits par carton.",
+  "03-deux-sens": "Combien de groupes, ou combien dans chaque part : dans les deux cas, je divise.",
+  "04-question": "Question ! Julie range soixante-douze biscuits dans des boîtes de six. Combien de boîtes ? A : soixante-six. B : soixante-dix-huit. C : douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Combien de fois six dans soixante-douze ? Douze, car six fois douze font soixante-douze. A enlève six, et B ajoute six !",
+  "05-question": "Question ! Julie partage quatre-vingt-quatre biscuits entre sept sachets, autant dans chacun. Combien par sachet ? A : douze. B : cinq cent quatre-vingt-huit. C : soixante-dix-sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre-vingt-quatre divisé par sept, douze biscuits par sachet : sept fois douze font quatre-vingt-quatre. B multiplie, et C soustrait !",
+  "06-appris": "Diviser, c'est partager en parts égales, ou faire des groupes égaux. Quatre-vingt-seize divisé par huit, douze.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

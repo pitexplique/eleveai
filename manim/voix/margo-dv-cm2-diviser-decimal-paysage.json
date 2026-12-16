@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis est matelot : il travaille sur un bateau de pêche. Il remonte les filets, trie les poissons et les range dans des caisses.",
+  "01-poser": "Il a douze virgule six kilos de poissons à partager en trois caisses, autant dans chacune.",
+  "02-calcul": "Douze unités divisé par trois, quatre. J'arrive à la virgule : je la place au quotient. Six dixièmes divisé par trois, deux dixièmes. Quatre virgule deux kilos.",
+  "03-verifier": "Je vérifie : quatre virgule deux fois trois, douze virgule six !",
+  "04-question": "Question ! Huit virgule quatre kilos de sardines, en quatre caisses, autant dans chacune. Combien par caisse ? A : deux virgule un. B : vingt et un. C : deux virgule quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Huit divisé par quatre, deux ; virgule ; quatre dixièmes divisé par quatre, un dixième. Deux virgule un kilos ! B oublie la virgule, et C ne divise pas les dixièmes !",
+  "05-question": "Question ! Yanis partage sept virgule cinq kilos de crevettes dans trois seaux, autant dans chacun. Combien par seau ? A : vingt-cinq. B : zéro virgule vingt-cinq. C : deux virgule cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Sept divisé par trois, deux, il reste un. Virgule. Le reste un et les cinq dixièmes font quinze dixièmes : quinze divisé par trois, cinq. Deux virgule cinq kilos ! A oublie la virgule, et B la place trop tôt !",
+  "06-appris": "Pour diviser un décimal par un entier, je divise comme d'habitude. Quand j'arrive à la virgule du dividende, je place la virgule au quotient. Douze virgule six divisé par trois, quatre virgule deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

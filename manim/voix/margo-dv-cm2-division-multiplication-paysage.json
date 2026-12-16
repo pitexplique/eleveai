@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Romain est porcher : il élève des cochons, les nourrit et nettoie leurs enclos. Aujourd'hui, il répartit ses porcelets.",
+  "01-multiplier": "Sept enclos, huit porcelets dans chacun : sept fois huit, cinquante-six porcelets.",
+  "02-famille": "Une multiplication donne deux divisions. Cinquante-six divisé par sept, huit. Cinquante-six divisé par huit, sept.",
+  "03-verifier": "Pour vérifier une division, je multiplie. Soixante-trois divisé par neuf, sept ? Neuf fois sept, soixante-trois : c'est juste !",
+  "04-question": "Question ! Romain sait que six fois neuf font cinquante-quatre. Combien font cinquante-quatre divisé par six ? A : neuf. B : quarante-huit. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six fois neuf font cinquante-quatre, donc cinquante-quatre divisé par six, neuf. B soustrait, et C, six fois huit, ne ferait que quarante-huit !",
+  "05-question": "Question ! Romain met soixante-douze porcelets, huit par enclos. Quelle multiplication donne le nombre d'enclos ? A : huit fois huit, soixante-quatre. B : huit fois neuf, soixante-douze. C : soixante-douze fois huit, cinq cent soixante-seize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Huit fois neuf, soixante-douze : soixante-douze divisé par huit, neuf enclos. A ne fait que soixante-quatre, et C multiplie le total au lieu de le diviser !",
+  "06-appris": "Sept fois huit, cinquante-six, donne deux divisions : cinquante-six divisé par sept, huit, et cinquante-six divisé par huit, sept. Et je vérifie une division par une multiplication.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

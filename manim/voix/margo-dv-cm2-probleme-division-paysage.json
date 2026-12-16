@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik est garagiste : il répare les voitures et les camions, et il change leurs pneus.",
+  "01-groupes": "Il a reçu cent quarante-huit pneus neufs. Une voiture en prend quatre. Combien de voitures ? Je fais des groupes de quatre : cent quarante-huit divisé par quatre, trente-sept voitures.",
+  "02-mots": "Les mots « partager », « répartir », « combien de groupes » annoncent souvent une division.",
+  "03-sens": "Ajouter ou multiplier donnerait plus de voitures que de pneus : ça n'a pas de sens.",
+  "04-question": "Question ! Malik a payé neuf cent soixante euros pour huit pneus identiques. Combien coûte un pneu ? A : neuf cent cinquante-deux. B : sept mille six cent quatre-vingts. C : cent vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le prix total partagé entre huit pneus : neuf cent soixante divisé par huit, cent vingt euros. Huit fois cent vingt, neuf cent soixante. A soustrait, et B multiplie !",
+  "05-question": "Question ! Un camion a six pneus. Avec quatre-vingt-dix pneus, combien de camions Malik peut-il équiper ? A : quinze. B : cinq cent quarante. C : quatre-vingt-quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Des groupes de six : quatre-vingt-dix divisé par six, quinze camions. Six fois quinze, quatre-vingt-dix. B multiplie, et C soustrait !",
+  "06-appris": "Partager, répartir, faire des groupes : je divise. Et je vérifie par une multiplication : trente-sept fois quatre, cent quarante-huit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
