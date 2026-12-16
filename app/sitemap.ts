@@ -124,6 +124,8 @@ const ROUTES: RouteConfig[] = [
   // (canonique sur elle-même). /coach-ia/maths reste : 230 visiteurs/semaine.
   { path: "/coach/serie",       priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/maths",    priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
+  // 16/12/2026 : les trois portes du coach de maternelle (PS, MS, GS).
+  { path: "/maternelle",        priority: 0.9,  changeFrequency: "weekly", lastMod: new Date("2026-12-16") },
   { path: "/coach-ia/francais", priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/ia",       priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/espagnol", priority: 0.9,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },

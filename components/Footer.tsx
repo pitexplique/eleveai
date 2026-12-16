@@ -107,6 +107,7 @@ const outils = [
   { label: "Évaluation nationale 4e français", href: "/evaluation-nationale-college/4e-francais" },
   { label: "Coach English IA", href: "/coach-ia/english-maths" },
   { label: "Coach de maths", href: "/coach-ia/maths" },
+  { label: "Maternelle : PS, MS, GS", href: "/maternelle" },
   { label: "Coach Français IA", href: "/coach-ia/francais" },
   { label: "Évaluation annuelle d'anglais", href: "/parcours-english-maths" },
   { label: "Évaluation annuelle d'espagnol", href: "/parcours-espagnol" },
@@ -253,6 +254,9 @@ const englishNiveaux = [
 
 const mathsClasses = [
   // 15/12/2026 : la grande section a son coach (pilote « Les quantités jusqu'à 10 »).
+  // 16/12/2026, Frédéric : « PS et MS sur le footer ».
+  { label: "PS", slug: "ps" },
+  { label: "MS", slug: "ms" },
   { label: "GS", slug: "gs" },
   { label: "CP", slug: "cp" },
   { label: "CE1", slug: "ce1" },

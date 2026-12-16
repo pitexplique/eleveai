@@ -1,6 +1,12 @@
 # PLAN : la PETITE et la MOYENNE SECTION sur EleveAI (maths), 16/12/2026
 
 > Un PLAN, rien de produit. Ni code du site, ni questions, ni voix, ni vidéo avant l'accord de Frédéric.
+> ⭐ **MISE À JOUR du 16/12/2026 : Frédéric a lancé tout de suite** (« on fait le pilote maintenant », « lance la classe MS et PS dans le coach », « les parents paieront », même si cela prend une semaine de dessins animés et de coach). Cela remplace « pas avant février » partout dans ce plan.
+> - **Coach** : PS (26 micros) et MS (41 micros) branchées, trois étoiles chacune. La 27e de PS, `ps_motif_memoire`, attend : le coach ne sait pas encore cacher un dessin après l'avoir montré.
+> - **Page `/maternelle`** : trois portes (3, 4, 5 ans) qui ouvrent le vrai coach. Liens sur l'accueil, au pied de page et dans le plan du site.
+> - **Dessins animés** : pilote en cours dans une autre session, lot par lot.
+> - **Reste** : relecture par une maîtresse, essai avec 4 ou 5 enfants. Rien n'est vendu avant fin janvier 2027.
+
 > ⛔ La priorité reste les vidéos GS → CM2 jusqu'au 31/12, puis 5e-4e-3e en janvier. Cette partie commence **en février 2027** au plus tôt.
 > Maquette à regarder : `prototypes/maternelle/index.html` (un écran PS, un écran MS, l'écran du parent).
 

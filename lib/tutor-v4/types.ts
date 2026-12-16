@@ -514,6 +514,8 @@ export type AnswerTutorV4Response = {
 
 export type SchoolLevel =
   // ⭐ 15/12/2026 — la grande section (maternelle), manim/PLAN-grande-section.md.
+  | "ps"
+  | "ms"
   | "gs"
   | "cp"
   | "ce1"

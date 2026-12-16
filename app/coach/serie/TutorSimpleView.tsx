@@ -91,10 +91,10 @@ type TutorSimpleViewProps = {
 
 /* ⭐ 11/12/2026 — Frédéric : « adapte le même système de la terminale jusqu'au CP » :
    la scène planche dans toutes les classes ; au lycée, Ti Margo sobre (petit, immobile). */
-const CLASSES_PLANCHE = new Set(["gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
+const CLASSES_PLANCHE = new Set(["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
 const CLASSES_LYCEE = new Set(["seconde", "premiere", "premiere-spe", "stmg", "terminale-spe"]);
 /* ⭐ 15/12/2026 — la grande section a le son d'office, comme le CP : l'enfant ne lit pas. */
-const CYCLE_2_COACH = new Set(["gs", "cp", "ce1", "ce2"]);
+const CYCLE_2_COACH = new Set(["ps", "ms", "gs", "cp", "ce1", "ce2"]);
 /* ⭐ 11/12/2026 — Frédéric : « fais pareil pour toutes les notions de 6e » :
    la scène planche (ScenePlanche.tsx) vaut pour TOUTE la 6e ; puis « fais
    pareil pour la 5e » : toute la 5e aussi. */

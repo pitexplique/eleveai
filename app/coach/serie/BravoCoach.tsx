@@ -19,7 +19,7 @@ import { useEffect, useState } from "react";
 
 export type TonBravo = "primaire" | "college" | "lycee";
 
-const PRIMAIRE = new Set(["gs", "cp", "ce1", "ce2", "cm1", "cm2"]);
+const PRIMAIRE = new Set(["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2"]);
 
 /* ⛔ 16/12/2026 — Frédéric précise : le « Bravo ! » est pour la GS → la 6e
    SEULEMENT. De la 5e au lycée, rien ne change : `null` = pas de Bravo. */

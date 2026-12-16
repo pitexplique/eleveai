@@ -1,5 +1,7 @@
 
 import { loadKnowledgeCpMaths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgeCpMaths";
+import { loadKnowledgePsMaths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgePsMaths";
+import { loadKnowledgeMsMaths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgeMsMaths";
 import { loadKnowledgeGsMaths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgeGsMaths";
 import { loadKnowledgeCe1Maths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgeCe1Maths";
 import { loadKnowledgeCe2Maths } from "@/lib/tutor-v4/knowledge/loaders/loadKnowledgeCe2Maths";
@@ -51,6 +53,14 @@ export async function loadKnowledgeV4(
   classe: string,
   matiere: string
 ): Promise<KnowledgePack> {
+
+  if (classe === "ps" && matiere === "maths") {
+    return loadKnowledgePsMaths() as KnowledgePack;
+  }
+
+  if (classe === "ms" && matiere === "maths") {
+    return loadKnowledgeMsMaths() as KnowledgePack;
+  }
 
   if (classe === "gs" && matiere === "maths") {
     return loadKnowledgeGsMaths() as KnowledgePack;

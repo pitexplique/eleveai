@@ -18,6 +18,8 @@
 import Link from "next/link";
 
 export const CLASSES_COACH: { slug: string; label: string }[] = [
+  { slug: "ps", label: "PS" }, // 16/12, Frédéric : « rajoute PS et MS sur l'accueil »
+  { slug: "ms", label: "MS" },
   { slug: "gs", label: "GS" }, // 15/12 : grande section, pilote « quantités »
   { slug: "cp", label: "CP" },
   { slug: "ce1", label: "CE1" },
@@ -59,6 +61,9 @@ export default function CoachChoisisTaClasse({ className = "" }: { className?: s
       <p className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-bold">
         <Link href="/coach-ia/maths" className="text-white underline underline-offset-2 hover:text-emerald-100">
           Toutes les notions ›
+        </Link>
+        <Link href="/maternelle" className="text-white underline underline-offset-2 hover:text-emerald-100">
+          Maternelle : 3, 4 et 5 ans ›
         </Link>
         <a href="#classes" className="text-white underline underline-offset-2 hover:text-emerald-100">
           Tout ce qu&apos;il y a dans ma classe ↓

@@ -127,7 +127,7 @@ import BoutonVideoCompetence from "./BoutonVideoCompetence";
 import BoutonSimulateurCompetence from "./BoutonSimulateurCompetence";
 
 /* ⭐ 15/12/2026 — la grande section a le son d'office : l'enfant ne lit pas. */
-const CYCLE_2_COACH = new Set(["gs", "cp", "ce1", "ce2"]);
+const CYCLE_2_COACH = new Set(["ps", "ms", "gs", "cp", "ce1", "ce2"]);
 import {
   ListenButton,
   speakText,
@@ -499,7 +499,7 @@ function garderDepuisAdresse(params: { get(nom: string): string | null }): strin
    une paire réellement servie, soit un refus que la page AFFICHE. */
 
 function isPrimaryClasse(value: Classe) {
-  return ["gs", "cp", "ce1", "ce2", "cm1", "cm2"].includes(value);
+  return ["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2"].includes(value);
 }
 
 function normalizeDisplayMode(value: string | null): TutorDisplayMode | null {
@@ -848,7 +848,7 @@ export default function TutorV4Page() {
   // de puissances quand un calcul le demande).
   // ⛔ 15/12/2026 — pas de calculatrice non plus en grande section : l'enfant
   // apprend à compter, il ne lit pas encore les touches.
-  const calculatriceAutorisee = matiere === "maths" && classe !== "premiere" && classe !== "gs";
+  const calculatriceAutorisee = matiere === "maths" && classe !== "premiere" && !["ps", "ms", "gs"].includes(classe);
   const [notion, setNotion] = useState("");
   const [urlInitDone, setUrlInitDone] = useState(false);
   const [displayMode, setDisplayMode] = useState<TutorDisplayMode>("simple");

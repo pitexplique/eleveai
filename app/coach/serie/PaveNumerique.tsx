@@ -135,7 +135,7 @@ export default function PaveNumerique({
         <div
           role="group"
           aria-label="Touche le bon nombre"
-          className={`grid gap-2 sm:gap-3 ${directs.length > 10 ? "grid-cols-4 sm:grid-cols-7" : "grid-cols-5"}`}
+          className={`grid gap-2 sm:gap-3 ${directs.length > 10 ? "grid-cols-4 sm:grid-cols-7" : directs.length === 6 ? "grid-cols-3" : "grid-cols-5"}`}
         >
           {directs.map((n) => {
             const reponse = lecture ? composerReponsePave(String(n), lecture) : String(n);
