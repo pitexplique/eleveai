@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Tiago est magicien : il s'entraîne des heures pour que ses mains aillent plus vite que tes yeux. Mais ici, il n'y a pas de truc, que du hasard !",
+  "01-arbre": "Il lance une pièce : Pile ou Face. Puis il tire une carte au hasard : rouge, bleue ou verte. Je dessine un arbre. Pour Pile, trois branches. Pour Face, trois branches.",
+  "02-compter": "Chaque chemin de l'arbre est une issue : un résultat possible. Deux fois trois, six issues. Elles ont toutes la même chance.",
+  "03-chance": "Obtenir Pile, puis la carte rouge ? Un seul chemin sur six : une chance sur six.",
+  "04-question": "Question ! Tiago lance une pièce deux fois. Quelle chance a-t-il d'obtenir deux fois Pile ? A : une chance sur quatre. B : une chance sur deux. C : une chance sur trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Pile Pile, Pile Face, Face Pile, Face Face : quatre issues, et une seule avec deux fois Pile. B ne pense qu'à un seul lancer, et C confond Pile Face et Face Pile !",
+  "05-question": "Question ! Deux paquets, avec les cartes un, deux, trois et quatre. Tiago tire une carte au hasard dans chaque paquet, et il les ajoute. Quelle chance d'obtenir cinq ? A : une chance sur seize. B : quatre chances sur huit. C : quatre chances sur seize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je fais un tableau : quatre fois quatre, seize cases. Cinq apparaît quatre fois : un plus quatre, deux plus trois, trois plus deux, quatre plus un. Quatre chances sur seize ! A ne compte qu'une case, et B ajoute quatre et quatre au lieu de multiplier !",
+  "06-appris": "Avec deux épreuves, je fais un arbre ou un tableau. Je compte toutes les issues. Puis je compte celles que je cherche. Par exemple : une chance sur quatre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

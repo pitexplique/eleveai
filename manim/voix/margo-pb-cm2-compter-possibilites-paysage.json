@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Olivia est maquilleuse au cinéma : avec ses pinceaux, elle transforme les acteurs en tigres, en fées ou en monstres !",
+  "01-tableau": "Pour une fée, elle a trois couleurs pour les yeux : bleu, vert ou doré. Et deux pour les lèvres : rouge ou rose. Combien de maquillages différents ? Je fais un tableau.",
+  "02-multiplier": "Chaque case, c'est un maquillage. Trois lignes de deux cases. Trois fois deux, six maquillages différents !",
+  "03-pourquoi": "Pourquoi je multiplie ? Parce que pour chaque couleur des yeux, il y a deux choix pour les lèvres. Deux plus deux plus deux, c'est trois fois deux.",
+  "04-question": "Question ! Olivia a quatre perruques et cinq chapeaux. Chaque acteur porte une perruque et un chapeau. Combien de têtes différentes ? A : vingt. B : neuf. C : quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Pour chaque perruque, cinq chapeaux. Quatre fois cinq, vingt têtes différentes ! B ajoute, et C compte chaque tête deux fois !",
+  "05-question": "Question ! Pour un super-héros : trois masques, deux capes et quatre paires de bottes. Il prend un objet de chaque sorte. Combien de costumes différents ? A : neuf. B : vingt-quatre. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois fois deux, six. Et pour chacun, quatre paires de bottes : six fois quatre, vingt-quatre costumes ! A ajoute tout, et C oublie les bottes !",
+  "06-appris": "Pour compter toutes les possibilités, je fais un tableau ou un arbre. Un choix, puis un autre : je multiplie. Je n'ajoute pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

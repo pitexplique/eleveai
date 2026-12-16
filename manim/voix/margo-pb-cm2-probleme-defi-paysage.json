@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Alice est policière : elle protège les gens, cherche des indices et mène des enquêtes. Aujourd'hui, une voiture a disparu !",
+  "01-indices": "Un témoin se souvient du nombre sur la plaque. Il est entre quatre cents et cinq cents. Il est impair, et c'est un multiple de cinq. La somme de ses chiffres est douze.",
+  "02-un-par-un": "Un indice à la fois. Entre quatre cents et cinq cents : il commence par quatre. Multiple de cinq : il finit par zéro ou cinq. Il est impair, donc il finit par cinq !",
+  "03-trouver": "Quatre plus cinq, neuf. Pour aller à douze, il manque trois. Le nombre est quatre cent trente-cinq ! Je vérifie chaque indice : tout est juste.",
+  "04-question": "Question ! Sur le parking, il y a douze véhicules : des motos à deux roues, et des voitures à quatre roues. Alice compte trente-quatre roues. Combien de motos ? A : cinq. B : dix-sept. C : sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Douze motos feraient vingt-quatre roues. Il en manque dix. Chaque voiture en ajoute deux : cinq voitures. Douze moins cinq, sept motos ! A donne les voitures, et B oublie qu'il n'y a que douze véhicules !",
+  "05-question": "Question ! Alice retrouve trois bijoux : six cents euros en tout. La bague vaut autant que la montre, et le collier vaut deux fois plus que la montre. Combien vaut le collier ? A : deux cents euros. B : trois cents euros. C : cent cinquante euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Une part pour la montre, une pour la bague, deux pour le collier : quatre parts égales. Six cents divisé par quatre, cent cinquante. Deux parts, trois cents euros ! A partage en trois, et C donne le prix de la montre !",
+  "06-appris": "Pour un défi, je prends un indice à la fois. Je fais un essai, ou un dessin. Et à la fin, je vérifie tous les indices !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

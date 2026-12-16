@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Awa est opticienne : elle taille les verres, règle les montures, et aide chacun à bien voir.",
+  "01-lire": "Dans son magasin, cinq présentoirs de vingt-quatre lunettes. Elle en vend trente-huit. Combien en reste-t-il ?",
+  "02-cachee": "Je ne peux pas répondre tout de suite. Il y a une question cachée : combien de lunettes au début ? Cinq fois vingt-quatre, cent vingt.",
+  "03-finir": "Maintenant, je peux finir : cent vingt moins trente-huit, quatre-vingt-deux. Il reste quatre-vingt-deux lunettes.",
+  "04-question": "Question ! Awa reçoit quatre cartons de quinze étuis, et encore vingt-cinq étuis dans un sac. Combien d'étuis en tout ? A : quatre-vingt-cinq. B : soixante. C : cent soixante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quatre fois quinze, soixante étuis dans les cartons. Plus vingt-cinq, quatre-vingt-cinq étuis ! B s'arrête à la première étape, et C compte quatre sacs au lieu d'un !",
+  "05-question": "Question ! Une famille achète trois paires de lunettes à quarante-cinq euros. Elle donne deux cents euros. Combien Awa lui rend-elle ? A : cent trente-cinq euros. B : cent cinquante-cinq euros. C : soixante-cinq euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois fois quarante-cinq, cent trente-cinq euros à payer. Deux cents moins cent trente-cinq, soixante-cinq euros ! A donne le prix, pas la monnaie, et B ne compte qu'une seule paire !",
+  "06-appris": "Je cherche d'abord la question cachée. Une étape, un calcul. Et à la fin, je relis la question : est-ce que j'y ai vraiment répondu ?",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

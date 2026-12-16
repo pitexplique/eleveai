@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-pb-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-pb-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-pb/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pb-cm2-{ep}-paysage",
+  "episodes": {
+    "choisir-operation": "49",
+    "probleme-une-etape": "50",
+    "probleme-plusieurs-etapes": "51",
+    "rediger-reponse": "52",
+    "compter-possibilites": "53",
+    "toutes-les-solutions": "54",
+    "minimum-maximum": "55",
+    "probleme-defi": "56",
+    "deux-epreuves": "57"
+  }
+}

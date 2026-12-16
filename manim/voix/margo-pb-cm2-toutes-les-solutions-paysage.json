@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nour est animatrice dans un centre de vacances : elle invente des jeux, forme les équipes et prépare les goûters.",
+  "01-chercher": "Elle a vingt-deux enfants, à ranger en équipes de quatre ou de six. Personne ne doit rester seul. Je veux trouver toutes les solutions, sans en oublier.",
+  "02-essais": "J'essaie dans l'ordre. Zéro équipe de six : il reste vingt-deux, et on ne peut pas faire des quatre. Une équipe de six : il reste seize, quatre équipes de quatre. Ça marche !",
+  "03-arret": "Deux équipes de six : il reste dix, ça ne va pas. Trois : il reste quatre, une équipe de quatre. Ça marche ! Quatre équipes de six, vingt-quatre : c'est trop, je m'arrête. Il y a deux solutions.",
+  "04-question": "Question ! Nour trace un terrain rectangulaire de vingt-quatre mètres carrés. Ses côtés sont des nombres entiers de mètres. Combien de rectangles différents ? A : huit. B : trois. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Dans l'ordre : un fois vingt-quatre, deux fois douze, trois fois huit, quatre fois six. Quatre rectangles ! A compte deux fois le même rectangle, et B oublie un fois vingt-quatre !",
+  "05-question": "Question ! Nour veut exactement trente bouteilles d'eau : des packs de quatre, des packs de six, ou les deux. Combien de solutions ? A : trois. B : deux. C : quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un pack de six et six packs de quatre. Trois packs de six et trois packs de quatre. Ou cinq packs de six, et aucun de quatre. Trois solutions ! B oublie la dernière, et C garde un essai qui ne tombe pas juste !",
+  "06-appris": "Pour trouver toutes les solutions, j'essaie dans l'ordre : zéro, un, deux, trois. Je note ce qui marche. Et je m'arrête quand c'est trop !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

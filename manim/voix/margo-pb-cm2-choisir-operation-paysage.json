@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Iris est libraire : elle ouvre les cartons, range les livres et conseille les lecteurs. Et elle calcule toute la journée !",
+  "01-reunir-enlever": "Cent vingt-cinq BD et soixante-quinze romans : je réunis, donc j'additionne. Deux cents livres. Elle en vend quarante-huit : j'enlève, donc je soustrais.",
+  "02-groupes": "Douze cartons de vingt-quatre livres : des groupes pareils, donc je multiplie. Quatre-vingt-seize livres à partager sur huit étagères : je divise.",
+  "03-piege": "Attention au piège ! Iris a vingt atlas : cinq de plus que de dictionnaires. Les dictionnaires sont donc moins nombreux. Vingt moins cinq, quinze. Le mot « plus » ne veut pas toujours dire additionner !",
+  "04-question": "Question ! Iris a trois cent soixante marque-pages. Elle fait des paquets de quinze. Quel calcul donne le nombre de paquets ? A : trois cent soixante fois quinze. B : trois cent soixante divisé par quinze. C : trois cent soixante moins quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je cherche combien de fois il y a quinze dans trois cent soixante : je divise. Vingt-quatre paquets ! A, ce serait trois cent soixante paquets, et C n'enlève qu'un seul paquet !",
+  "05-question": "Question ! Un roman coûte douze euros. C'est quatre euros de moins qu'une BD. Quel calcul donne le prix de la BD ? A : douze plus quatre. B : douze moins quatre. C : douze fois quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le roman coûte moins cher, donc la BD coûte plus cher. Douze plus quatre, seize euros ! B se laisse piéger par les mots « de moins », et C calcule quatre fois plus !",
+  "06-appris": "Réunir, c'est une addition. Enlever ou comparer, une soustraction. Des groupes pareils, une multiplication. Partager, ou faire des paquets, une division. Et je me méfie des mots pièges : je fais un dessin !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

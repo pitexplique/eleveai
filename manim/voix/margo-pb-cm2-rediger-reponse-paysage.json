@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Simon est journaliste : il pose des questions, prend des notes, puis écrit son article. Tout le monde doit le comprendre !",
+  "01-calculer": "Deux cent quarante-huit coureurs au départ. Trente-cinq abandonnent. Combien finissent la course ? Deux cent quarante-huit moins trente-cinq, deux cent treize.",
+  "02-nombre-seul": "Et si Simon écrit seulement : deux cent treize ? Deux cent treize quoi ? Des coureurs ? Des kilomètres ? Des euros ? Le lecteur ne comprend rien !",
+  "03-phrase": "Je reprends les mots de la question, et j'y mets mon résultat : deux cent treize coureurs finissent la course. Là, tout est clair !",
+  "04-question": "Question ! Le journal a douze pages, avec quatre photos par page. Combien de photos dans le journal ? Quelle est la réponse claire ? A : quarante-huit. B : il y a quarante-huit photos dans le journal. C : il y a quarante-huit pages dans le journal. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Douze fois quatre, quarante-huit. On me demande des photos : il y a quarante-huit photos dans le journal. A ne dit pas quarante-huit quoi, et C parle des pages !",
+  "05-question": "Question ! Simon part à neuf heures quinze, et il arrive à dix heures quarante. Combien de temps dure le trajet ? A : il arrive à dix heures quarante. B : le trajet dure quatre-vingt-cinq kilomètres. C : le trajet dure une heure vingt-cinq minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! De neuf heures quinze à dix heures quinze, une heure. Puis vingt-cinq minutes. Le trajet dure une heure vingt-cinq minutes ! A répond à une autre question, et B se trompe d'unité : un temps ne se compte pas en kilomètres !",
+  "06-appris": "Ma réponse est une phrase entière. Elle reprend les mots de la question. Et elle donne le nombre, avec son unité !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

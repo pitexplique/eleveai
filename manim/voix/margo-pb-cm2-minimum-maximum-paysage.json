@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gabriel est éleveur de chèvres : il les nourrit, les trait, et construit leurs enclos.",
+  "01-chercher": "Il a vingt-quatre mètres de grillage pour un enclos rectangulaire. Il veut la plus grande surface possible. La longueur plus la largeur, c'est la moitié du tour : douze mètres.",
+  "02-essais": "J'essaie dans l'ordre. Un fois onze, onze mètres carrés. Deux fois dix, vingt. Trois fois neuf, vingt-sept. Quatre fois huit, trente-deux. Ça grandit !",
+  "03-maximum": "Cinq fois sept, trente-cinq. Six fois six, trente-six ! Le maximum, c'est trente-six mètres carrés. Et cet enclos est un carré !",
+  "04-question": "Question ! Pour les chevreaux, un enclos rectangulaire de douze mètres carrés, avec des côtés en mètres entiers. Combien de grillage, au minimum ? A : seize mètres. B : quatorze mètres. C : vingt-six mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Un sur douze : vingt-six mètres de tour. Deux sur six : seize mètres. Trois sur quatre : quatorze mètres. C'est le minimum ! A et C entourent bien douze mètres carrés, mais avec plus de grillage !",
+  "05-question": "Question ! Une botte de foin coûte sept euros, et un lot de cinq bottes, trente euros. Gabriel veut treize bottes. Combien paie-t-il, au minimum ? A : quatre-vingt-un euros. B : quatre-vingt-onze euros. C : quatre-vingt-dix euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux lots, soixante euros. Trois bottes de plus, vingt et un euros. En tout, quatre-vingt-un euros ! B achète tout à l'unité, et C prend trois lots, avec deux bottes de trop !",
+  "06-appris": "Pour trouver le minimum ou le maximum, j'essaie dans l'ordre. Je note tout dans un tableau. Et je compare tous les résultats avant de choisir !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

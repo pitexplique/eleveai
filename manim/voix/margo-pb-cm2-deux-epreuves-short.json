@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je joue à pierre, feuille, ciseaux contre un raton laveur. Chacun choisit au hasard !",
+  "01-question": "Question ! Quelle est la chance de faire égalité, avec le même signe tous les deux ? A : une chance sur neuf. B : trois chances sur neuf. C : une chance sur six. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Trois fois trois, neuf issues. Deux pierres, deux feuilles ou deux ciseaux : trois chances sur neuf ! A ne compte qu'une égalité, et C ajoute au lieu de multiplier.",
+  "02-commentaire": "À toi : et quelle est la chance que je gagne ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
