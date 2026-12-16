@@ -12,7 +12,7 @@ function pisteEF05(c){ c.fillStyle='#8ce99a'; c.fillRect(-200,-200,1456,900);
   c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.beginPath(); c.roundRect(130,210,796,320,160); c.stroke();
   c.fillStyle='#fff'; c.fillRect(520,470,14,120); }
 /* Un coureur vu de haut, rond coloré avec un point de tête, sur l'anneau ; u = fraction de tour (0 = la ligne) */
-function surPisteEF05(c,u,rayon,coul,lettre){ const cx=528, cy=370, a=Math.PI/2-u*2*Math.PI, x=cx+Math.cos(a)*(330+rayon), y=cy+Math.sin(a)*(160+rayon*.4);
+function surPisteEF05(c,u,rayon,coul,lettre){ const cx=528, cy=370, a=Math.PI/2-u*2*Math.PI, x=cx+Math.cos(a)*(398+rayon), y=cy+Math.sin(a)*(160+rayon);
   c.save(); c.fillStyle=coul; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(x,y,26,0,7); c.fill(); c.stroke();
   ecrire(c,lettre,x,y+2,30,'#fff'); c.restore(); }
 /* La DROITE DU TEMPS : de 0 à n minutes, de x0 à x1 ; renvoie x(m) */
@@ -79,7 +79,7 @@ FILMS['multiples-communs']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd(`Question${NBSP}!`); const phraseQ=[qd('Après combien de minutes'),qd('repasserons-nous ensemble'),qd(`sur la ligne${NBSP}?`)];
+  qd(`Question${NBSP}!`); const phraseQ=[qd('Après combien'),qd('de minutes'),qd('repasserons-nous'),qd('ensemble sur'),qd(`la ligne${NBSP}?`)];
   const tq=(w,k=1)=>mot('01-question',w,k)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rep=[phraseE('12 = 4 × 3',[tDouze2,tDouze2,tQ,tF,tT]),phraseE(`12${NBSP}minutes${NBSP}!`,[tDouze2])];

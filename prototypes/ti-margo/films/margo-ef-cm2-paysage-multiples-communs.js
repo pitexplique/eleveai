@@ -172,7 +172,7 @@ FILMS['multiples-communs']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); qa.jusque('Après'); const phrase1=[qa('Après combien de minutes'),qa(`repartent-elles ensemble${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); qb.saute(4); const phrase2=[qb('quand les lignes rouge et verte'),qb('repartent-elles encore'),qb(`ensemble${NBSP}?`)];
+  qb(`Question${NBSP}!`); qb.saute(4); const phrase2=[phraseE(`Après ${H('7 h 24')},`,[mq2('Après'),mq2('sept')]),qb('quand les lignes rouge et verte'),qb('repartent-elles encore'),qb(`ensemble${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
