@@ -4,9 +4,9 @@
   "02-piege": "Attention au piège ! La case où je suis, je ne la compte pas. Je compte les sauts. Le premier saut m'emmène sur la case d'après.",
   "03-reculer": "Oh, mon pion est sur la case sept, et je dois reculer de deux. Un saut en arrière : six. Deux sauts : cinq. Quand j'avance, j'ajoute : le nombre devient plus grand. Quand je recule, j'enlève : le nombre devient plus petit.",
   "04-question": "Question ! Le pion d'Élise est sur la case quatre. Le dé montre quatre : elle avance. Sur quelle case arrive-t-elle ? Fais les sauts avec ton doigt ! Puis choisis. A : sept . B : huit. C : quatre.",
-  "04b-reponse": "Réponse B ! Elle part de quatre. Un saut : cinq. Deux sauts : six. Trois sauts : sept. Quatre sauts : huit ! Si tu as trouvé sept, tu as compté la case de départ. Et quatre, c'est la case d'où elle part.",
+  "04b-reponse": "Réponse B ! Elle part de quatre. Un saut : cinq. Deux sauts : six. Trois sauts : sept . Quatre sauts : huit ! Si tu as trouvé sept, tu as compté la case de départ. Et quatre, c'est la case d'où elle part.",
   "05-question": "Question ! À moi ! Je suis sur la case neuf. Aïe : je dois reculer de trois. Sur quelle case est-ce que j'arrive ? Fais les sauts avec ton doigt ! Puis choisis. A : sept . B : neuf. C : six.",
-  "05b-reponse": "Réponse C ! Je pars de neuf. Un saut en arrière : huit. Deux sauts : sept. Trois sauts : six ! Sept, c'est seulement deux sauts. Et neuf, c'est la case d'où je pars.",
+  "05b-reponse": "Réponse C ! Je pars de neuf. Un saut en arrière : huit. Deux sauts : sept . Trois sauts : six ! Sept, c'est seulement deux sauts. Et neuf, c'est la case d'où je pars.",
   "06-appris": "Ce que tu as appris ! Je compte les sauts, pas la case où je suis. Avancer, c'est ajouter. Reculer, c'est enlever !",
   "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
 }

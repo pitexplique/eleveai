@@ -11,7 +11,7 @@
 FILMS['compter']=function(outils){
   const NBSP=' ';
   const DUR={'00-accroche':10.865,'01-compter':22.205,'02-dernier':7.02,'03-oubli':11.335,'04-question':17.95,'04b-reponse':26.795,
-    '05-de':12.88,'06-doigts':9.8,'07-question':18.94,'07b-reponse':16.45,'08-appris':14.8,'09-abonne':6.1};
+    '05-de':12.88,'06-doigts':9.8,'07-question':18.94,'07b-reponse':17.54,'08-appris':14.8,'09-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-compter':1.2,'02-dernier':1.2,'03-oubli':1.4,
     '04-question':10.4,'04b-reponse':1.4,'05-de':1.2,'06-doigts':1.4,'07-question':10.4,'07b-reponse':1.4,'08-appris':1.4});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
