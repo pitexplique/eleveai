@@ -3,7 +3,7 @@
    micros gs_quantite_denombrer / enumerer), 15/12/2026. Voix (« go » du 15/12) : manim/voix/margo-gs-compter-short.json.
    Sept papillons, deux gros et cinq petits, en vrac sur un buisson. Q : combien ? A 8, B 7, C 9 → B.
    Réponse : je touche chaque papillon, il s'envole ; « un, et encore un, ça fait deux… » ; le nombre dans UNE bulle.
-   Parents : une main et un doigt, combien ? Compte à rebours 10 s (plan GS). Ceinture blanche. Rien à lire sauf les chiffres.
+   Parents : une main et un doigt, combien ? GRANDS DESSINS (16/12 au soir). Compte à rebours 10 s (plan GS). Ceinture blanche. Rien à lire sauf les chiffres.
    ============================================================ */
 
 FILMS['compter']=function(outils){
@@ -28,16 +28,16 @@ FILMS['compter']=function(outils){
   const finTitre=tBuisson0-.3;
 
   /* les papillons, comptés de gauche à droite (un bord, puis on avance) ; deux gros */
-  const PAP=[[300,330,56,'#ff922b'],[395,215,100,'#4dabf7'],[470,420,54,'#f06595'],[560,300,56,'#ffd43b'],[655,190,54,'#cc5de8'],[720,400,100,'#ff6b6b'],[815,280,56,'#51cf66']];
+  const PAP=[[200,452,80,'#ff922b'],[240,222,122,'#4dabf7'],[388,500,80,'#f06595'],[432,318,80,'#ffd43b'],[566,205,80,'#cc5de8'],[636,452,122,'#ff6b6b'],[826,366,80,'#51cf66']];
   const ZOOMB=c=>{ c.translate(528,430); c.scale(1.3,1.3); c.translate(-528,-430); };
   const XB=528, YB=400, BUL=[950,110];
   const arrivee=k=>tPap0-.4+k*(tPetits0+.3-(tPap0-.4))/6;
 
   function dessiner(T){ const c=tab.c; tab.effacer(); jardinGS(c,T);
     if(T>=com){ /* les parents : une main et un doigt — combien ? (la réponse n'est pas montrée) */
-      if(T>=tMainC) mainLeveeE(c,380,640,2.6,5,'#e64980');
-      if(T>=tDoigtC) mainLeveeE(c,690,640,2.6,1,'#e64980',{droite:false});
-      if(T>=tCombienC) etiquetteME(c,'?',900,200,110,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
+      mainLeveeE(c,270,630,3,5,'#e64980');
+      if(T>=tDoigtC) mainLeveeE(c,610,630,3,1,'#e64980',{droite:false});
+      if(T>=tCombienC) etiquetteME(c,'?',900,230,150,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     c.save(); ZOOMB(c); buissonGS(c,XB,YB);
     if(T>=r){ /* la réponse : je touche, il s'envole, la bulle grandit */
@@ -45,9 +45,9 @@ FILMS['compter']=function(outils){
         if(u>=1) return;
         const px=x+260*u, py=y-(y+160)*u;
         papillonGS(c,px,py,s,k,{bat:u>0?.5+.5*Math.sin(T*22):.2+.2*Math.sin(T*3+i),a:u*.4});
-        if(main&&u<.2) mainToucheGS(c,x,y+6,1.1); });
-      if(T>=tGros){ papillonGS(c,400,330,110,'#4dabf7',{bat:.2+.2*Math.sin(T*3),lueur:1}); }
-      if(T>=tPetit){ papillonGS(c,680,340,56,'#ffd43b',{bat:.2+.2*Math.sin(T*3+1),lueur:1}); }
+        if(main&&u<.2) mainToucheGS(c,x,y+36,.78); });
+      if(T>=tGros){ papillonGS(c,360,350,170,'#4dabf7',{bat:.2+.2*Math.sin(T*3),lueur:1}); }
+      if(T>=tPetit){ papillonGS(c,690,370,92,'#ffd43b',{bat:.2+.2*Math.sin(T*3+1),lueur:1}); }
       c.restore();
       const n=nbDitGS(T,dits);
       if(n) bulleNbGS(c,...BUL,n,{r:78,z:zoom(T,dits[n-1],.45),lueur:T>=tSeptF?1:0});
