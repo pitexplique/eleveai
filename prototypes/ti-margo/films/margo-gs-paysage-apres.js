@@ -3,7 +3,8 @@
    micro gs_comptine_apres), 16/12/2026. Voix (« Go, lance » du 16/12) : manim/voix/margo-gs-apres-paysage.json.
    Léa est coiffeuse, l'écran appelle les tickets : quatre, cinq… six. On peut partir de douze, et aller jusqu'à trente.
    Q1 : après huit ? A 7, B 10, C 9 → C. Q2 : après dix-neuf ? A 18, B 20, C 21 → B.
-   Ceinture blanche. Compte à rebours 10 s. Rien à lire sauf les chiffres. Pendant une question : dessins à GAUCHE (x < 470).
+   Ceinture blanche. Compte à rebours 10 s. Rien à lire sauf les chiffres. 
+   GRANDS DESSINS (16/12 au soir) : caméra rapprochée pendant les questions (visible : x de -95 à 730).
    ============================================================ */
 FILMS['apres']=function(outils){
   const NBSP='\u00A0';
@@ -42,49 +43,48 @@ FILMS['apres']=function(outils){
     if(n){ c.fillStyle='#212529'; c.font=`900 ${Math.round(h*.72)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),0,4); } c.restore(); }
   function borneAP(c,x,yBas){ c.fillStyle='#e03131'; c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=4; c.beginPath(); c.roundRect(x-16,yBas-190,32,190,6); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x-44,yBas-270,88,90,20); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(x-24,yBas-212,48,40); c.strokeRect(x-24,yBas-212,48,40); }
-  const clients=(c,T,xs,yBas,t)=>xs.forEach((x,i)=>{ const z=zoom(T,t+i*.15,.4); if(T<t+i*.15) return; enfantE(c,x,yBas,1.05*Math.min(1.05,z),{k:i+1,bras:.35}); ticketAP(c,x+50,yBas-120,64,COUL[i%3]); });
+  const clients=(c,T,xs,yBas,t)=>xs.forEach((x,i)=>{ const z=zoom(T,t+i*.15,.4); if(T<t+i*.15) return; enfantE(c,x,yBas,1.5*Math.min(1.05,z),{k:i+1,bras:.35}); ticketAP(c,x+74,yBas-158,86,COUL[i%3]); });
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ salonAP(c,{miroir:false});
-      if(T>=tA1) ecranAP(c,190,210,250,'');
-      if(T>=tA1) leaAP(c,190,640,.8,T,{bras:.5});
-      if(T>=tA3){ ticketAP(c,470,250,130,'#ffe066'); penseeCT(c,670,170,84,'',530,290,{z:zoom(T,tA3,.4)}); }
-      if(T>=tA2){ const n=Math.min(8,1+Math.floor((T-tA2)/.45)); bandeCT(c,T,390,500,1,8,80,{},k=>k===n?1:k<n?.4:0); }
+      /* le nombre d'après : la lumière avance de case en case ; puis elle part du milieu de la bande */
+      const w=236, x0=-62, loin=T>=tA3-.5, n=loin?Math.min(5,2+Math.max(0,Math.floor((T-tA3-.2)/.5))):Math.min(5,1+Math.max(0,Math.floor((T-ap-1.8)/.6)));
+      bandeCT(c,T,x0,520,1,5,w,{},k=>k===n?1:k<n&&(!loin||k>=2)?.4:0);
+      if(n>1&&(!loin||n>2)) flecheCT(c,caseCT(x0,1,w,n-1),caseCT(x0,1,w,n),386,1,{h:70});
+      if(loin&&n<=2){ penseeCT(c,caseCT(x0,1,w,2),165,145,'',caseCT(x0,1,w,2),384,{z:zoom(T,tA3-.5,.4)}); ticketAP(c,caseCT(x0,1,w,2),167,150,'#ffe066','',{z:zoom(T,tA3-.4,.4)}); }
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2; salonAP(c,{miroir:false});
-      ecranAP(c,235,120,280,T>=t19q?19:'',{z:zoom(T,t19q,.4),lueur:enR&&T<t20r?.6:0});
-      if(!enR) leaAP(c,235,690,1,T,{bras:.6});
-      else { const x0=12,w=90,v={19:t19r,20:t20r,18:t18r,21:tEnc-.6};
-        bandeCT(c,T,x0,430,17,21,w,v,k=>k===20&&T>=t20r&&(T<t18r||T>=t21r+2.6)?1:k===18&&T>=t18r&&T<t21r?.6:k===21&&T>=t21r&&T<t21r+2.6?.6:T>=(v[k]??1e9)?.2:0);
-        flecheCT(c,caseCT(x0,17,w,19),caseCT(x0,17,w,20),372,entreE(T,t20r-.3,t20r+.3));
-        leaAP(c,400,710,.55,T,{bras:T>=t20f?.8:0}); }
+      if(!enR){ leaAP(c,60,712,1.35,T,{bras:.5}); ecranAP(c,470,330,430,T>=t19q?19:'',{z:Math.min(1.06,zoom(T,t19q,.4))}); }
+      else ecranAP(c,310,146,370,19,{lueur:T<t20r?.7:0});
+      if(enR){ const x0=-72,w=153,v={19:t19r,20:t20r,18:t18r,21:tEnc-.6};
+        bandeCT(c,T,x0,560,17,21,w,v,k=>k===20&&T>=t20r&&(T<t18r||T>=t21r+2.6)?1:k===18&&T>=t18r&&T<t21r?.6:k===21&&T>=t21r&&T<t21r+2.6?.6:T>=(v[k]??1e9)?.2:0);
+        flecheCT(c,caseCT(x0,17,w,19),caseCT(x0,17,w,20),462,entreE(T,t20r-.3,t20r+.3),{h:66}); }
       tab.maj(); return; }
     if(T>=q1){ const enR=T>=r1; salonAP(c,{miroir:false});
-      ecranAP(c,235,120,280,T>=t8q?8:'',{z:zoom(T,t8q,.4),lueur:enR&&T<t9r?.6:0});
-      if(!enR) leaAP(c,235,690,1,T,{bras:.6});
-      else { const x0=12,w=90,v={8:t8r,9:t9r,7:t7r,10:t10r};
-        bandeCT(c,T,x0,430,6,10,w,v,k=>k===9&&T>=t9r&&T<t7r?1:k===7&&T>=t7r&&T<t10r?.6:k===10&&T>=t10r?.6:T>=(v[k]??1e9)?.2:0);
-        flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,9),372,T<t7r||T>=t10r?entreE(T,t9r-.3,t9r+.3):0);
-        if(T>=tAv1-.5&&T<t10r) flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,7),372,entreE(T,tAv1-.5,tAv1+.1),{coul:'#868e96'});
-        if(T>=tSaute-.3) flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,10),372,entreE(T,tSaute-.3,tSaute+.3),{coul:'#868e96',h:80});
-        leaAP(c,400,710,.55,T,{bras:T>=t9f&&T<t7r?.8:0}); }
+      if(!enR){ leaAP(c,60,712,1.35,T,{bras:.5}); ecranAP(c,470,330,430,T>=t8q?8:'',{z:Math.min(1.06,zoom(T,t8q,.4))}); }
+      else ecranAP(c,310,146,370,8,{lueur:T<t9r?.7:0});
+      if(enR){ const x0=-72,w=153,v={8:t8r,9:t9r,7:t7r,10:t10r};
+        bandeCT(c,T,x0,560,6,10,w,v,k=>k===9&&T>=t9r&&T<t7r?1:k===7&&T>=t7r&&T<t10r?.6:k===10&&T>=t10r?.6:T>=(v[k]??1e9)?.2:0);
+        flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,9),462,T<t7r||T>=t10r?entreE(T,t9r-.3,t9r+.3):0,{h:66});
+        if(T>=tAv1-.5&&T<t10r) flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,7),462,entreE(T,tAv1-.5,tAv1+.1),{coul:'#868e96',h:66});
+        if(T>=tSaute-.3) flecheCT(c,caseCT(x0,6,w,8),caseCT(x0,6,w,10),462,entreE(T,tSaute-.3,tSaute+.3),{coul:'#868e96',h:100}); }
       tab.maj(); return; }
     if(T>=s3){ salonAP(c,{miroir:false}); /* la bande défile, puis 27 → 30 */
-      const u=douxE(entreE(T,s3+.2,tLoin+.6)), a=10+11*u, i=Math.floor(a), w=100;
-      c.save(); c.beginPath(); c.rect(28,120,1000,200); c.clip(); bandeCT(c,T,28-(a-i)*w,225,i,Math.min(30,i+10),w,V3); c.restore();
-      leaAP(c,528,700,1,T,{bras:T>=V3[30]?1:.3}); tab.maj(); return; }
+      const u=douxE(entreE(T,s3+.2,tLoin+.6)), a=10+14*u, i=Math.floor(a), w=170;
+      c.save(); c.beginPath(); c.rect(-78,80,1212,240); c.clip(); bandeCT(c,T,-64-(a-i)*w,195,i,Math.min(30,i+8),w,V3); c.restore();
+      leaAP(c,528,712,.98,T,{bras:T>=V3[30]?.7:.3}); tab.maj(); return; }
     if(T>=s2){ salonAP(c,{miroir:false});
-      if(T>=t12) ticketAP(c,250,300,290,'#ffe066',12,{z:zoom(T,t12,.4),a:-.08});
-      if(T>=t12b-.4) penseeCT(c,690,220,140,T>=t12b?12:'',430,380,{z:zoom(T,t12b-.4,.4)});
-      if(T>=tTete){ const w=130,x0=268; bandeCT(c,T,x0,570,12,15,w,{12:tTete,13:t13,14:t14,15:t15}); for(const [k,t] of [[13,t13],[14,t14],[15,t15]]) flecheCT(c,caseCT(x0,12,w,k-1),caseCT(x0,12,w,k),490,entreE(T,t-.3,t+.1)); }
+      ticketAP(c,230,200,350,'#ffe066',T>=t12?12:'',{z:T>=t12?Math.min(1.08,zoom(T,t12,.4)):zoom(T,s2+.1,.4),a:-.08});
+      if(T>=t12b-.4) penseeCT(c,730,190,150,T>=t12b?12:'',465,330,{z:zoom(T,t12b-.4,.4)});
+      { const w=215,x0=101; bandeCT(c,T,x0,580,12,15,w,{12:tTete,13:t13,14:t14,15:t15}); for(const [k,t] of [[13,t13],[14,t14],[15,t15]]) flecheCT(c,caseCT(x0,12,w,k-1),caseCT(x0,12,w,k),452,entreE(T,t-.3,t+.1),{h:58}); }
       tab.maj(); return; }
-    if(T>=s1){ salonAP(c,{sol:470}); const n=T>=t5?5:T>=t4?4:''; ecranAP(c,400,190,360,n,{z:T>=t5?zoom(T,t5,.4):zoom(T,t4,.4)});
-      leaAP(c,880,480,.95,T,{bras:T<t5+1?.7:.2});
-      const w=92,x0=70; bandeCT(c,T,x0,600,1,10,w,{4:t4,5:t5,6:t6}); flecheCT(c,caseCT(x0,1,w,5),caseCT(x0,1,w,6),542,entreE(T,t6-.5,t6)); if(T>=tDapres&&Math.sin(T*6)>0) haloCT(c,caseCT(x0,1,w,6),670,50,16,1);
+    if(T>=s1){ salonAP(c,{sol:500,miroir:false}); const n=T>=t5?5:T>=t4?4:''; ecranAP(c,330,196,460,n,{z:T>=t5?zoom(T,t5,.4):zoom(T,t4,.4)});
+      leaAP(c,850,506,1.12,T,{bras:T<t5+1?.7:.2});
+      const w=118,x0=-59; bandeCT(c,T,x0,622,1,10,w,{4:t4,5:t5,6:t6}); flecheCT(c,caseCT(x0,1,w,5),caseCT(x0,1,w,6),552,entreE(T,t6-.5,t6),{h:56}); if(T>=tDapres&&Math.sin(T*6)>0) haloCT(c,caseCT(x0,1,w,6),700,60,14,1);
       tab.maj(); return; }
     /* l'accroche : le salon, Léa, la borne, les clients qui attendent */
-    salonAP(c); ecranAP(c,400,120,230,''); if(T>=tLea-.1) leaAP(c,860,690,1.15,T,{bras:T>=tCoupe?.6:.2});
-    if(T>=tTicket0-.6) borneAP(c,90,670); clients(c,T,[230,400,570],680,tTicket0); if(T>=tAttend) haloCT(c,400,690,230,14,.6);
+    salonAP(c); ecranAP(c,330,140,370,''); if(T>=tLea-.1) leaAP(c,880,712,1.35,T,{bras:T>=tCoupe?.6:.2});
+    if(T>=tTicket0-.6) borneAP(c,-30,690); if(T>=tAttend) haloCT(c,345,700,360,18,.7); clients(c,T,[100,345,590],700,tTicket0);
     tab.maj(); }
 
   const questions=[
@@ -93,6 +93,9 @@ FILMS['apres']=function(outils){
     question({qc:'05-question',rc:'05b-reponse',bonne:1,phrase:phraseCT(`19 …${NBSP}?`,[t19q,mq2('après')]),pause:phraseCT('📣',[mq2('Compte')]),
       choix:[[ticketSvgCT(18,'#ffe066'),mq2('dix-huit')],[ticketSvgCT(20,'#a5d8ff'),mq2('vingt')],[ticketSvgCT(21,'#b2f2bb'),mq2('vingt',2)]],reponse:phraseCT('19 → 20',[t19r,t20r,t20r])})];
   miniPaysageE(outils,s2+6,`Et après${NBSP}8${NBSP}?<div style="font-size:150px;margin-top:10px">🎟️✂️</div>`);
+  /* Pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ */
+  const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
+  const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } else scene.cacherOmbre=false; };
   return { clips,FIN,titre:'Les tickets de la coiffeuse',ceinture:0,finTitre,groupes:[],finClip:'07-abonne',cuts:[finTitre,s1,s2,s3,q1,r1,q2,r2,ap,f],
-    question:questions[0],questions, jouer:jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f}) };
+    question:questions[0],questions, jouer };
 };
