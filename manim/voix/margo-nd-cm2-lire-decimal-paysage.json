@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rose est vendangeuse : elle coupe les grappes de raisin, une à une, et remplit sa cagette. Au bout du rang, une balance pèse chaque cagette, au gramme près.",
+  "01-lire": "La balance affiche douze virgule trois cent soixante-quinze. Avant la virgule, douze : la partie entière, douze kilos. Après la virgule, trois cent soixante-quinze millièmes.",
+  "02-rangs": "Trois chiffres après la virgule : le dernier est au rang des millièmes. Douze virgule trois cent soixante-quinze, c'est douze unités et trois cent soixante-quinze millièmes.",
+  "03-zero": "Une petite cagette pèse neuf virgule zéro huit : neuf unités et huit centièmes. Le zéro garde la place des dixièmes : il n'y a aucun dixième.",
+  "04-question": "Question ! Le chef de vigne note une cagette : huit unités et quarante-six millièmes. Comment s'écrit ce nombre ? A : huit virgule quarante-six. B : huit virgule zéro quarante-six. C : huit virgule quatre cent six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quarante-six millièmes : trois chiffres après la virgule, et le six tombe au rang des millièmes. Huit virgule zéro quarante-six. A écrit quarante-six centièmes, et C quatre cent six millièmes !",
+  "05-question": "Question ! Une cagette pèse quinze virgule zéro sept. Comment le dire en unités ? A : quinze unités et sept dixièmes. B : quinze unités et sept millièmes. C : quinze unités et sept centièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le zéro est aux dixièmes, et le sept au deuxième rang après la virgule : les centièmes. Quinze unités et sept centièmes. A oublie le zéro, et B va trop loin : les millièmes, c'est le troisième rang !",
+  "06-appris": "Après la virgule viennent les dixièmes, les centièmes, puis les millièmes. Douze virgule trois cent soixante-quinze, c'est douze unités et trois cent soixante-quinze millièmes. Un zéro garde la place d'un rang vide.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

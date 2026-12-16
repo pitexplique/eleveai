@@ -73,3 +73,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - [ ] 16/12 (relève) : voix du lot 2 écrites (`SCRIPTS-ti-margo-cm2-decimaux.md`, d5a993c4c ; 11 micros n° 10-20, 33 questions 11 A / 11 B / 11 C,
   verifier-voix.py sans erreur), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ». Lot 1 : fille A (01-05) proposée (carte),
   fille B (06-09) attend que le chef libère de la RAM.
+- [x] 16/12 : lot 2 « Go, voix validées » de Frédéric, sans retouche. Socle : 22 JSON `manim/voix/margo-nd-cm2-*`, 165 WAV (ignorés), instants,
+  séries `films/margo-nd-cm2[-paysage].json/.js`, sorties `manim/sorties/margo-nd/<num>-cm2-<ep>/` ; dates 18 → 28/12/2028 RÉSERVÉES.
+  Consignes : `side-session-notes/local_92174a7c-…/cm2-fin/consignes-filles-lot2.md` (fille C 10-15, fille D 16-20), après le feu vert du chef.

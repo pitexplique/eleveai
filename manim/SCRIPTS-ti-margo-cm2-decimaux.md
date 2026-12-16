@@ -30,7 +30,7 @@ Règles suivies (les mêmes qu'au lot 1, `SCRIPTS-ti-margo-cm2-entiers-fractions
 - Leçons du CE2 et du CM1 : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; choix longs (ordres de trois nombres) sur deux lignes au plus, en grand ; étiquettes à ≥ 15 px ; réponses loin des cartes.
 
-État : écrit le 16/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : écrit le 16/12/2026 ; « Go, voix validées » de Frédéric le 16/12, sans retouche. Socle commité.
 
 Séries prévues : `margo-nd-cm2` (shorts) et `margo-nd-cm2-paysage`. YouTube : une paire par jour, du 18/12/2028 au 28/12/2028 (pré-réservé le 16/12
 dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 10 à 20.

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Amandine est oléicultrice : elle cultive des oliviers, récolte les olives, et en fait de l'huile.",
+  "01-trois": "Elle remplit trois bouteilles : zéro virgule soixante-quinze litre, zéro virgule cinq, et zéro virgule sept cent vingt-cinq. Je les range de la plus petite à la plus grande.",
+  "02-zeros": "J'écris tout avec trois chiffres après la virgule : sept cent cinquante, cinq cents, sept cent vingt-cinq millièmes.",
+  "03-ranger": "Dans l'ordre croissant : zéro virgule cinq, zéro virgule sept cent vingt-cinq, zéro virgule soixante-quinze.",
+  "04-question": "Question ! Trois bidons contiennent deux virgule quatre litres, deux virgule trente-huit, et deux virgule quatre cent cinq. Lequel contient le plus ? A : deux virgule trente-huit. B : deux virgule quatre cent cinq. C : deux virgule quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Avec trois chiffres : deux virgule quatre cents, deux virgule trois cent quatre-vingts, deux virgule quatre cent cinq. Le plus grand : deux virgule quatre cent cinq. A est le plus petit, et C est juste en dessous !",
+  "05-question": "Question ! Amandine range trois récoltes, de la plus grande à la plus petite. Quel est le bon ordre ? A : un virgule zéro neuf, un virgule un, un virgule neuf. B : un virgule neuf, un virgule zéro neuf, un virgule un. C : un virgule neuf, un virgule un, un virgule zéro neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Aux dixièmes : neuf, un, zéro. Un virgule neuf, un virgule un, un virgule zéro neuf. A range dans l'autre sens, et B se trompe avec le zéro !",
+  "06-appris": "Pour ranger des décimaux, je leur donne le même nombre de chiffres après la virgule : zéro virgule cinq, c'est zéro virgule cinq cents. Puis je compare rang par rang. Croissant : du plus petit au plus grand ; décroissant : du plus grand au plus petit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

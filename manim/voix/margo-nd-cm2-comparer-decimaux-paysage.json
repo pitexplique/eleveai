@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marc est camionneur : il conduit un gros camion, et il charge lui-même les palettes. Devant lui, un petit pont : trois virgule cinq tonnes au plus.",
+  "01-comparer": "Son chargement pèse trois virgule quarante-cinq tonnes. Peut-il passer ? Je compare trois virgule quarante-cinq et trois virgule cinq.",
+  "02-rangs": "Les unités sont pareilles : trois. Aux dixièmes : quatre, et cinq. Quatre est plus petit que cinq : trois virgule quarante-cinq est plus petit que trois virgule cinq. Il passe !",
+  "03-zero": "Attention : trois virgule cinq, c'est aussi trois virgule cinquante. Un zéro à la fin ne change rien : ce n'est pas le nombre de chiffres qui compte !",
+  "04-question": "Question ! Deux caisses pèsent zéro virgule trois cent cinq tonne et zéro virgule trente-cinq tonne. Laquelle est la plus lourde ? A : zéro virgule trente-cinq. B : zéro virgule trois cent cinq. C : elles pèsent pareil. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Aux dixièmes, trois partout. Aux centièmes : cinq, et zéro. Zéro virgule trente-cinq est plus lourd. B a plus de chiffres, mais ce n'est pas ça qui compte, et C se trompe !",
+  "05-question": "Question ! Quel signe va entre douze virgule sept et douze virgule soixante-neuf ? A : plus petit que. B : plus grand que. C : égal. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Aux dixièmes : sept, et six. Sept est plus grand que six : douze virgule sept est plus grand que douze virgule soixante-neuf. A lit soixante-neuf et sept comme des entiers, et C se trompe aussi !",
+  "06-appris": "Pour comparer deux décimaux, je compare d'abord la partie entière, puis les dixièmes, puis les centièmes, puis les millièmes. Trois virgule cinq, c'est trois virgule cinquante : le nombre de chiffres ne compte pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

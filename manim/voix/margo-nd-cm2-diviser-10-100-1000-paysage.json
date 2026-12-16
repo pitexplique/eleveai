@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis est coursier à vélo : il livre des colis dans toute la ville, en pédalant.",
+  "01-partager": "Il partage quarante-cinq virgule six kilos de livres en dix colis égaux : quarante-cinq virgule six divisé par dix.",
+  "02-glisser": "Diviser par dix, c'est rendre chaque chiffre dix fois plus petit : chaque chiffre glisse d'un rang vers la droite. Les quatre dizaines deviennent quatre unités : quatre virgule cinquante-six kilos par colis.",
+  "03-rangs": "Divisé par cent, deux rangs ; divisé par mille, trois rangs.",
+  "04-question": "Question ! Une palette de mille boîtes pèse trois cent quarante-cinq kilos. Combien pèse une boîte ? A : trois virgule quarante-cinq. B : zéro virgule trois cent quarante-cinq. C : trente-quatre virgule cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois cent quarante-cinq divisé par mille : chaque chiffre glisse de trois rangs. Zéro virgule trois cent quarante-cinq kilo. A divise par cent, et C par dix seulement !",
+  "05-question": "Question ! Pour cent petits paquets, Yanis a sept virgule cinq kilos de papier. Combien par paquet ? A : zéro virgule zéro soixante-quinze. B : zéro virgule soixante-quinze. C : zéro virgule zéro zéro soixante-quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Divisé par cent : deux rangs. Zéro virgule zéro soixante-quinze kilo par paquet. B ne glisse que d'un rang, et C de trois !",
+  "06-appris": "Diviser par dix, cent ou mille, c'est rendre chaque chiffre dix, cent ou mille fois plus petit : il glisse d'un, deux ou trois rangs vers la droite. Quarante-cinq virgule six divisé par dix, quatre virgule cinquante-six.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est carrossier : il répare les voitures cabossées, puis il les repeint. Sa jauge mesure l'épaisseur de la peinture, en millimètres.",
+  "01-couche": "La première couche mesure trente-cinq centièmes de millimètre. En nombre décimal : zéro virgule trente-cinq.",
+  "02-regle": "Le dénominateur dit le nombre de chiffres après la virgule : sur dix, un ; sur cent, deux ; sur mille, trois. Sept dixièmes, zéro virgule sept. Cent vingt-cinq millièmes, zéro virgule cent vingt-cinq.",
+  "03-unite": "Et deux cent quarante-cinq centièmes ? Cent centièmes font une unité : deux virgule quarante-cinq.",
+  "04-question": "Question ! La couche de vernis mesure quatre millièmes de millimètre. Quel nombre décimal ? A : zéro virgule zéro quatre. B : zéro virgule quatre. C : zéro virgule zéro zéro quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sur mille : trois chiffres après la virgule. Zéro, zéro, quatre : zéro virgule zéro zéro quatre. A, ce sont quatre centièmes, et B quatre dixièmes !",
+  "05-question": "Question ! La couche d'apprêt mesure un virgule zéro six millimètre. Quelle fraction décimale ? A : cent six centièmes. B : seize centièmes. C : cent six dixièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux chiffres après la virgule : des centièmes. Un virgule zéro six, c'est cent six centièmes. B oublie l'unité, et C prend des dixièmes : cent six dixièmes, ce serait dix virgule six !",
+  "06-appris": "Le dénominateur dit combien de chiffres après la virgule : sur dix, un ; sur cent, deux ; sur mille, trois. Trente-cinq centièmes, zéro virgule trente-cinq. Quatre millièmes, zéro virgule zéro zéro quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

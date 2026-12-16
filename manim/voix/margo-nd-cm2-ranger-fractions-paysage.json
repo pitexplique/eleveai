@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Louis est affineur : dans sa cave fraîche, il retourne et brosse les fromages, jour après jour, jusqu'à ce qu'ils soient bons.",
+  "01-trois": "Trois petits fromages pèsent trois dixièmes, vingt-huit centièmes et trois cent cinq millièmes de kilo. Je les range du plus léger au plus lourd.",
+  "02-milliemes": "Je mets tout en millièmes : trois cents, deux cent quatre-vingts, trois cent cinq millièmes.",
+  "03-ranger": "Du plus léger au plus lourd : vingt-huit centièmes, trois dixièmes, trois cent cinq millièmes.",
+  "04-question": "Question ! Trois tommes pèsent cent vingt-cinq centièmes, douze dixièmes et mille trois cents millièmes de kilo. Laquelle est la plus légère ? A : douze dixièmes. B : mille trois cents millièmes. C : cent vingt-cinq centièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Douze dixièmes, un virgule deux ; cent vingt-cinq centièmes, un virgule vingt-cinq ; mille trois cents millièmes, un virgule trois. La plus légère : douze dixièmes. B a le plus grand numérateur, mais c'est la plus lourde !",
+  "05-question": "Question ! Louis range trois morceaux, du plus léger au plus lourd : six dixièmes, cinquante-cinq centièmes, six cent dix millièmes. Quel est le bon ordre ? A : six dixièmes, cinquante-cinq centièmes, six cent dix millièmes. B : six cent dix millièmes, six dixièmes, cinquante-cinq centièmes. C : cinquante-cinq centièmes, six dixièmes, six cent dix millièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! En millièmes : cinq cent cinquante, six cents, six cent dix. A garde l'ordre de l'énoncé, et B range du plus lourd au plus léger !",
+  "06-appris": "Pour ranger des fractions décimales, je leur donne le même dénominateur : trois dixièmes, c'est trois cents millièmes. Puis je compare les numérateurs : vingt-huit centièmes, trois dixièmes, trois cent cinq millièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

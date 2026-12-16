@@ -1,0 +1,19 @@
+{
+  "voix": "margo-nd-cm2-{ep}-short",
+  "sons": "public/sons/margo-nd-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-nd/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-nd-cm2-{ep}-short",
+  "episodes": {
+    "lire-decimal": "10",
+    "fraction-decimale": "11",
+    "somme-fractions": "12",
+    "comparer-fractions": "13",
+    "ranger-fractions": "14",
+    "diviser-10-100-1000": "15",
+    "valeur-chiffre": "16",
+    "comparer-decimaux": "17",
+    "ranger-decimaux": "18",
+    "arrondir": "19",
+    "decimaux-defi": "20"
+  }
+}

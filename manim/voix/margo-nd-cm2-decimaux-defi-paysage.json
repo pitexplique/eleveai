@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nina est sauveteuse en mer : avec son canot, elle va chercher les bateaux en difficulté. La radio donne la distance d'un voilier en panne, en indices !",
+  "01-indice1": "Indice un : le voilier est entre deux virgule quatre et deux virgule cinq kilomètres.",
+  "02-indice2": "Indice deux : la distance a trois chiffres après la virgule. Le chiffre des centièmes est six, celui des millièmes est un.",
+  "03-trouver": "Entre deux virgule quatre et deux virgule cinq : je commence par deux virgule quatre. Six aux centièmes, un aux millièmes : deux virgule quatre cent soixante et un kilomètres.",
+  "04-question": "Question ! Un autre bateau est entre sept virgule deux et sept virgule trois kilomètres, plus près de sept virgule trois. À quelle distance ? A : sept virgule vingt-huit. B : sept virgule vingt-deux. C : sept virgule trente-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Sept virgule vingt-huit est entre sept virgule deux et sept virgule trois, après le milieu, sept virgule vingt-cinq : plus près de sept virgule trois. B est plus près de sept virgule deux, et C est trop loin !",
+  "05-question": "Question ! Quel nombre est entre trois virgule neuf et quatre ? A : trois virgule zéro neuf. B : trois virgule quatre-vingt-quinze. C : trois virgule cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois virgule neuf, c'est trois virgule quatre-vingt-dix : trois virgule quatre-vingt-quinze est juste après, et avant quatre. A est bien plus petit, et C est avant trois virgule neuf !",
+  "06-appris": "Pour un défi sur les décimaux, j'encadre d'abord, puis je place chaque chiffre à son rang. Et pour trouver un nombre entre deux autres, j'ajoute un zéro : trois virgule neuf, c'est trois virgule quatre-vingt-dix.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

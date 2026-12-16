@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sonia est prothésiste dentaire : dans son atelier, elle fabrique de fausses dents, au millième de millimètre près.",
+  "01-tableau": "Cette dent mesure huit virgule quatre cent trente-six millimètres. Dans le tableau : huit unités, quatre dixièmes, trois centièmes, six millièmes.",
+  "02-trois": "Le chiffre trois est au rang des centièmes : il vaut trois centièmes, zéro virgule zéro trois.",
+  "03-six": "Le six, au rang des millièmes : six millièmes, zéro virgule zéro zéro six.",
+  "04-question": "Question ! Une autre dent mesure sept virgule deux cent cinquante-neuf millimètres. Que vaut le chiffre cinq ? A : cinq dixièmes. B : cinq millièmes. C : cinq centièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux aux dixièmes, cinq aux centièmes, neuf aux millièmes : le cinq vaut cinq centièmes. A prend le premier rang, et B le troisième !",
+  "05-question": "Question ! Dans quel nombre le chiffre quatre vaut-il quatre millièmes ? A : six virgule zéro quatorze. B : six virgule quarante et un. C : six virgule zéro quarante et un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans six virgule zéro quatorze, le quatre est au troisième rang après la virgule : les millièmes. Dans B, il vaut quatre dixièmes, et dans C, quatre centièmes !",
+  "06-appris": "La valeur d'un chiffre dépend de son rang. Dans huit virgule quatre cent trente-six : quatre dixièmes, trois centièmes, six millièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
