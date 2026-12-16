@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-mu-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-mu-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-mu/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-mu-cm2-{ep}-paysage",
+  "episodes": {
+    "tables": "21",
+    "multiplier-de-tete": "22",
+    "multiplication-posee": "23",
+    "multiplier-10-100-1000": "24",
+    "multiplier-decimal": "25",
+    "probleme-multiplication": "26",
+    "multiplication-defi": "27",
+    "multiplier-5-50": "28",
+    "double-decimal": "29"
+  }
+}

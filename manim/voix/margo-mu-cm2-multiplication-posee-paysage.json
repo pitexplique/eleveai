@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien est goudronneur : il étale l'enrobé tout chaud qui fait le dessus des routes. Chaque jour, il en couvre cent trente-six mètres.",
+  "01-poser": "Le chantier dure vingt-quatre jours. Combien de mètres ? Je pose cent trente-six fois vingt-quatre, les unités sous les unités.",
+  "02-ligne1": "Première ligne : cent trente-six fois quatre, sans oublier les retenues. Cinq cent quarante-quatre.",
+  "03-ligne2": "Deuxième ligne : le deux vaut deux dizaines, alors j'écris d'abord un zéro. Cent trente-six fois vingt, deux mille sept cent vingt. J'additionne : trois mille deux cent soixante-quatre mètres.",
+  "04-question": "Question ! Sur une autre route, Bastien couvre deux cent quinze mètres par jour, pendant treize jours. Combien de mètres ? A : deux mille sept cent quatre-vingt-quinze. B : six cent quarante-cinq. C : huit cent soixante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux cent quinze fois trois, six cent quarante-cinq. Puis le zéro, et deux cent quinze fois dix, deux mille cent cinquante. En tout, deux mille sept cent quatre-vingt-quinze. B oublie la deuxième ligne, et C oublie le zéro !",
+  "05-question": "Question ! Bastien goudronne six cours d'école de trois cent sept mètres carrés chacune. Combien de mètres carrés en tout ? A : mille huit cent deux. B : mille huit cent quarante-deux. C : deux cent vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six fois sept, quarante-deux : je pose deux, je retiens quatre. Six fois zéro, zéro, plus la retenue : quatre. Six fois trois, dix-huit. Mille huit cent quarante-deux ! A oublie la retenue, et C saute le zéro !",
+  "06-appris": "Pour poser une multiplication, j'aligne les unités. Une ligne par chiffre du bas, sans oublier les retenues. Pour le chiffre des dizaines, j'écris d'abord un zéro, puis j'additionne les lignes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

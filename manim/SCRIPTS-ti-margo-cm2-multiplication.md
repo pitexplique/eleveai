@@ -34,9 +34,9 @@ Règles suivies (les mêmes qu'aux lots 1 et 2) :
 - Leçons du CE2 et du CM1 : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; espaces des milliers INSÉCABLES dans les films (« 2 795 »).
 
-État : écrit le 16/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : écrit le 16/12/2026 ; « Go, voix validées » de Frédéric le 16/12, sans retouche. Socle commité.
 
-Séries prévues : `margo-mu-cm2` (shorts) et `margo-mu-cm2-paysage`. YouTube : une paire par jour, du 29/12/2028 au 06/01/2029 (pré-réservé le 16/12
+Séries prévues : `margo-mu-cm2` (shorts) et `margo-mu-cm2-paysage`. YouTube : une paire par jour, du 29/12/2028 au 06/01/2029 (RÉSERVÉ le 16/12, après le go ; inscrit
 dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 21 à 29.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |

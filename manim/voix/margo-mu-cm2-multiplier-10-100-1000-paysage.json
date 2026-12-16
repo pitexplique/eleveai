@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inès est teinturière : elle plonge la laine blanche dans ses cuves et la ressort bleue, rouge ou jaune. Un écheveau, c'est un gros paquet de fil : chacun mesure quarante-huit mètres.",
+  "01-fois10": "Dix écheveaux ? Quarante-huit fois dix. Chaque chiffre devient dix fois plus grand : il monte d'une colonne. Quatre cent quatre-vingts mètres.",
+  "02-fois100-1000": "Fois cent, chaque chiffre monte de deux colonnes : quatre mille huit cents. Fois mille, de trois colonnes : quarante-huit mille.",
+  "03-decimal": "Avec un décimal, c'est pareil. Une cuve demande deux virgule trente-cinq kilos de poudre de couleur. Fois dix, vingt-trois virgule cinq ; fois cent, deux cent trente-cinq. La virgule ne bouge pas : ce sont les chiffres qui montent.",
+  "04-question": "Question ! Un écheveau pèse zéro virgule vingt-cinq kilo. Combien pèsent cent écheveaux ? A : deux virgule cinq. B : vingt-cinq. C : zéro virgule zéro zéro vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Fois cent, chaque chiffre monte de deux colonnes : zéro virgule vingt-cinq devient vingt-cinq. A ne monte que d'une colonne, et C divise au lieu de multiplier !",
+  "05-question": "Question ! Pour une grande commande, Inès teint mille rubans de trois virgule sept mètres. Combien de mètres en tout ? A : trois mille sept cents. B : trois cent soixante-dix. C : trente-sept mille. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Fois mille, chaque chiffre monte de trois colonnes : le trois va aux milliers, le sept aux centaines, et des zéros remplissent les places vides. Trois mille sept cents ! B multiplie par cent, et C par dix mille !",
+  "06-appris": "Fois dix, chaque chiffre monte d'une colonne ; fois cent, de deux ; fois mille, de trois. Quarante-huit fois cent, quatre mille huit cents. Deux virgule trente-cinq fois dix, vingt-trois virgule cinq.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

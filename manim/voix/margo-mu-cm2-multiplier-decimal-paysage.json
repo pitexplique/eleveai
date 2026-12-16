@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sarah est conchylicultrice : elle élève des moules, accrochées à de grands pieux plantés dans la mer. Elle les vend en filets.",
+  "01-poser": "Un filet pèse deux virgule soixante-quinze kilos. Six filets ? Je pose deux virgule soixante-quinze fois six.",
+  "02-sans-virgule": "Je calcule d'abord sans la virgule : deux cent soixante-quinze fois six, mille six cent cinquante.",
+  "03-virgule": "Deux virgule soixante-quinze a deux chiffres après la virgule : le résultat aussi. Seize virgule cinquante, c'est seize virgule cinq kilos.",
+  "04-question": "Question ! Un gros filet pèse trois virgule quatre kilos. Combien pèsent huit gros filets ? A : deux cent soixante-douze. B : deux virgule soixante-douze. C : vingt-sept virgule deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-quatre fois huit, deux cent soixante-douze. Trois virgule quatre a un seul chiffre après la virgule : vingt-sept virgule deux kilos. A oublie la virgule, et B met deux chiffres après !",
+  "05-question": "Question ! Sarah vend sept kilos de moules à un restaurant, à quatre virgule soixante-cinq euros le kilo. Combien le restaurant paie-t-il ? A : vingt-huit virgule vingt-cinq. B : trente-deux virgule cinquante-cinq. C : trois virgule deux cent cinquante-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre cent soixante-cinq fois sept, avec les retenues : trois mille deux cent cinquante-cinq. Deux chiffres après la virgule : trente-deux virgule cinquante-cinq euros. A oublie les retenues, et C met la virgule trop tôt !",
+  "06-appris": "Pour multiplier un décimal par un entier, je calcule d'abord sans la virgule. Puis je mets au résultat autant de chiffres après la virgule que dans le décimal. Deux virgule soixante-quinze fois six, seize virgule cinq.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

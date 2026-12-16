@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Céline est rempailleuse : elle refait les assises en paille des vieilles chaises, brin par brin. Et elle calcule tout de tête !",
+  "01-decouper": "Une assise, c'est treize rangs de vingt-quatre brins. Je découpe treize : vingt-quatre fois dix, deux cent quarante ; vingt-quatre fois trois, soixante-douze. En tout, trois cent douze brins.",
+  "02-fois9": "Fois neuf ? Je fais fois dix, puis j'enlève une fois le nombre. Trente-cinq fois neuf : trois cent cinquante, moins trente-cinq, trois cent quinze.",
+  "03-fois25": "Fois vingt-cinq ? Quatre fois vingt-cinq font cent. Seize, c'est quatre fois quatre : vingt-cinq fois seize, c'est quatre fois cent, quatre cents.",
+  "04-question": "Question ! Pour dix-huit chaises, il faut neuf bottes de paille chacune. Combien de bottes ? A : cent soixante et onze. B : cent quatre-vingts. C : cent soixante-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Dix-huit fois dix, cent quatre-vingts, moins dix-huit : cent soixante-deux. B oublie d'enlever, et A enlève neuf au lieu de dix-huit !",
+  "05-question": "Question ! Une petite chaise d'enfant : onze rangs de trente-deux brins. Combien de brins ? A : trois cent cinquante-deux. B : trois cent vingt. C : trois cent vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trente-deux fois dix, trois cent vingt, plus trente-deux : trois cent cinquante-deux. B oublie d'ajouter, et C n'ajoute que deux !",
+  "06-appris": "De tête, je découpe : vingt-quatre fois treize, c'est vingt-quatre fois dix, plus vingt-quatre fois trois. Fois neuf, je fais fois dix et j'enlève le nombre ; fois onze, je fais fois dix et je l'ajoute.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
