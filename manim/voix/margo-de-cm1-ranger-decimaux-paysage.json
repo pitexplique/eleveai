@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chloé est cordière : elle fabrique des cordes, en tordant ensemble des fils. Elle range ses cordes de la plus courte à la plus longue.",
+  "01-trois": "Elle a trois cordes : trois virgule quatre mètres, trois virgule zéro huit mètres, et trois virgule quarante-cinq mètres.",
+  "02-aligner": "J'aligne les virgules et j'ajoute un zéro : trois virgule quarante. Partie entière : trois partout. Aux dixièmes, zéro est le plus petit : trois virgule zéro huit est la plus courte. Puis quarante centièmes avant quarante-cinq centièmes.",
+  "03-ranger": "Dans l'ordre croissant : trois virgule zéro huit, plus petit que trois virgule quatre, plus petit que trois virgule quarante-cinq.",
+  "04-question": "Question ! Trois cordes mesurent un virgule cinq, un virgule vingt-cinq, et un virgule huit mètre. Quel rangement est dans l'ordre croissant ? A : un virgule cinq, un virgule huit, un virgule vingt-cinq. B : un virgule vingt-cinq, un virgule cinq, un virgule huit. C : un virgule huit, un virgule cinq, un virgule vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Aux dixièmes : deux, puis cinq, puis huit. A croit que vingt-cinq est plus grand que huit : mais ce sont deux dixièmes contre huit dixièmes ! Et C range dans l'ordre décroissant.",
+  "05-question": "Question ! Pour un bateau, Chloé range trois cordes de la plus longue à la plus courte : deux virgule sept, deux virgule zéro sept, et deux virgule dix-sept mètres. Quel rangement ? A : deux virgule sept, deux virgule dix-sept, deux virgule zéro sept. B : deux virgule zéro sept, deux virgule dix-sept, deux virgule sept. C : deux virgule dix-sept, deux virgule sept, deux virgule zéro sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Aux dixièmes : sept, puis un, puis zéro. De la plus longue à la plus courte, c'est l'ordre décroissant. B range dans l'ordre croissant, et C oublie que deux virgule sept, c'est deux virgule soixante-dix.",
+  "06-appris": "Pour ranger des nombres décimaux, j'aligne les virgules et j'ajoute des zéros. Croissant, du plus petit au plus grand. Décroissant, du plus grand au plus petit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

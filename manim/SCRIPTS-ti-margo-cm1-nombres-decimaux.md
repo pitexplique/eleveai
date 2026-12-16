@@ -48,6 +48,7 @@ Règles suivies :
   (phrases, rangements) sur deux lignes au plus, en grand ; les étiquettes à ≥ 15 px des figures et des cadres ; les réponses loin des cartes.
 
 État : écrit le 16/12/2026, SOUMIS à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+16/12 : LOT 1 (01-08) « Go » de Frédéric sans retouche, socle 4a4faeffb. LOT 2 (09-16) montré en entier puis « Go lot 2 » sans retouche le même jour.
 ⚠ 16/12, nouveau découpage (consigne du chef d'orchestre avec Frédéric : lots de 8 à 12 micros, un lot à la fois) : ce fichier porte DEUX lots.
 LOT 1 = épisodes 01-08 (entiers, fractions, `decimal_lire`, `decimal_fraction`, `decimal_valeur_chiffre`), séries `margo-nd-cm1[-paysage]`,
 YouTube 20/08 → 27/08/2028 : c'est lui qui attend le « go ». LOT 2 = épisodes 09-16 (décimaux, suite), séries `margo-de-cm1[-paysage]`,

@@ -61,3 +61,7 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 16/12, consigne du chef d'orchestre (avec Frédéric) : lots de 8 à 12 micros par notion → 11 lots (tableau ci-dessus), un à la fois.
   Les 16 voix déjà écrites deviennent le LOT 1 (01-08, `margo-nd-cm1`) et le LOT 2 (09-16, `margo-de-cm1`), sans changer un mot ni une lettre
   (chaque épisode garde A, B, C une fois). Lot 1 = celui soumis au « go » de Frédéric ; le lot 2 attend son tour (voix prêtes).
+- [x] 16/12 (relève de la mère CM1, local_4a5b9fd7) : lot 1 « Go » de Frédéric sans retouche ; socle 4a4faeffb (16 JSON, 120 WAV ignorés, instants, séries `margo-nd-cm1[-paysage]`,
+  dessins communs `films/margo-dessins-cm1-nombres.js` : tableauND, decimalND). Outils et consignes des filles : `side-session-notes/local_92174a7c…/cm1-fin/`.
+  Fille A (01-04) lancée ; fille B (05-08) attend que le chef libère de la RAM.
+- [x] 16/12 : lot 2 montré en entier, « Go lot 2 » sans retouche ; socle `margo-de-cm1[-paysage]` (16 JSON, WAV, instants), sorties `manim/sorties/margo-de/`.

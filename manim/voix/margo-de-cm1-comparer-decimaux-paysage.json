@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nathan est scaphandrier : il plonge pour réparer les quais et les coques des bateaux sous l'eau. Il note la profondeur de chaque plongée.",
+  "01-piege": "Ce matin, deux virgule cinq mètres, puis deux virgule quarante-cinq mètres. Laquelle est la plus profonde ? Attention : plus de chiffres, ça ne veut pas dire plus grand !",
+  "02-rang": "J'aligne les virgules. Les parties entières sont égales : deux. Je compare les dixièmes : cinq, c'est plus que quatre. Donc deux virgule cinq est plus grand.",
+  "03-zero": "Je peux écrire deux virgule cinq avec un zéro : deux virgule cinquante. Cinq dixièmes, c'est cinquante centièmes.",
+  "04-question": "Question ! Cet après-midi, Nathan plonge à trois virgule huit mètres, puis à trois virgule soixante-quinze mètres. Quelle plongée est la plus profonde ? A : trois virgule huit mètres. B : trois virgule soixante-quinze mètres. C : elles sont égales. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Mêmes unités, trois. Aux dixièmes, huit, c'est plus que sept : trois virgule huit est plus grand. B s'est fait piéger par le nombre de chiffres !",
+  "05-question": "Question ! Nathan a deux câbles : quatre virgule six mètres, et quatre virgule soixante mètres. Quel signe mettre entre les deux ? A : plus petit que. B : égal. C : plus grand que. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Six dixièmes, c'est soixante centièmes : les deux câbles ont exactement la même longueur. Le zéro au bout ne change rien.",
+  "06-appris": "Pour comparer deux nombres décimaux, j'aligne les virgules. Je compare d'abord la partie entière, puis les dixièmes, puis les centièmes. Un zéro au bout ne change rien.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

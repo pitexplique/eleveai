@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lina est tôlière : elle découpe et plie des feuilles de métal, les tôles. Chaque tôle a une épaisseur de zéro virgule soixante-quinze millimètre.",
+  "01-fois10": "Une pile de dix tôles : zéro virgule soixante-quinze fois dix, sept virgule cinq millimètres. Chaque chiffre glisse d'un rang vers la gauche : les dixièmes deviennent des unités.",
+  "02-fois100": "Cent tôles : fois cent, chaque chiffre glisse de deux rangs. Soixante-quinze millimètres.",
+  "03-divise": "Et pour diviser par dix, chaque chiffre glisse d'un rang vers la droite : soixante-quinze divisé par dix, sept virgule cinq.",
+  "04-question": "Question ! Une tôle plus épaisse mesure un virgule deux millimètre. Quelle est l'épaisseur d'une pile de dix ? A : dix virgule deux millimètres. B : un virgule vingt millimètre. C : douze millimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Fois dix, chaque chiffre glisse d'un rang vers la gauche : douze millimètres. A a ajouté dix au lieu de multiplier. Et B a juste ajouté un zéro au bout : ça ne change rien !",
+  "05-question": "Question ! Lina empile mille tôles de zéro virgule soixante-quinze millimètre. Quelle hauteur ? A : sept cent cinquante millimètres. B : soixante-quinze millimètres. C : sept mille cinq cents millimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Fois mille, chaque chiffre glisse de trois rangs vers la gauche : sept cent cinquante millimètres. B, c'est fois cent, et C a glissé d'un rang de trop.",
+  "06-appris": "Fois dix, fois cent, fois mille : chaque chiffre glisse d'un, deux ou trois rangs vers la gauche. Divisé par dix : un rang vers la droite. Et on ne colle pas un zéro au bout d'un nombre décimal !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

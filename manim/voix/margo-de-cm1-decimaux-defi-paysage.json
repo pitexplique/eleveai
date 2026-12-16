@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rose est bagagiste : elle charge les valises dans les avions. Pour protéger le dos des bagagistes, une valise ne doit pas dépasser vingt-trois kilos.",
+  "01-defi": "Le défi : trois valises arrivent sur sa balance. Vingt-deux virgule huit, vingt-trois virgule zéro cinq, et vingt-deux virgule quatre-vingt-quinze kilos.",
+  "02-comparer": "Je compare chacune à vingt-trois. Vingt-deux virgule huit et vingt-deux virgule quatre-vingt-quinze ont vingt-deux unités : en dessous. Vingt-trois virgule zéro cinq dépasse, de cinq centièmes !",
+  "03-arrondi": "Attention : arrondie à l'unité, elle ferait vingt-trois kilos. Mais pour une limite, je compare le vrai nombre : elle dépasse.",
+  "04-question": "Question ! Une valise pèse vingt-trois virgule quatre kilos. Combien faut-il en retirer, au minimum, pour qu'elle ne dépasse plus ? A : quatre kilos. B : zéro virgule quatre kilo. C : un kilo. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Elle dépasse de quatre dixièmes : vingt-trois virgule quatre moins zéro virgule quatre, vingt-trois pile. A prend le quatre pour des unités. Et C retire plus qu'il ne faut !",
+  "05-question": "Question ! Une valise pèse vingt-deux virgule un kilos. Le voyageur y ajoute des livres de zéro virgule quatre kilo, un par un. À partir de combien de livres dépasse-t-elle vingt-trois kilos ? A : trois livres. B : deux livres. C : quatre livres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un livre : vingt-deux virgule cinq. Deux livres : vingt-deux virgule neuf, encore en dessous. Trois livres : vingt-trois virgule trois, ça dépasse ! B s'arrête trop tôt, et C trop tard.",
+  "06-appris": "Pour une limite, je compare le vrai nombre, pas son arrondi. J'aligne les virgules, je compare les unités, les dixièmes, les centièmes, et j'avance pas à pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

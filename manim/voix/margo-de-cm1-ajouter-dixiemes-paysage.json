@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathis est charcutier : il prépare les jambons et les saucisses, et il coupe les tranches à la demande. Sa balance affiche zéro virgule quarante-cinq kilo.",
+  "01-dixieme": "Il ajoute une tranche d'un dixième de kilo : zéro virgule quarante-cinq plus zéro virgule un, zéro virgule cinquante-cinq. Seul le chiffre des dixièmes change.",
+  "02-centieme": "Un petit morceau d'un centième de kilo : zéro virgule cinquante-six. Cette fois, c'est le chiffre des centièmes qui change.",
+  "03-passage": "Et si on dépasse ? Zéro virgule quatre-vingt-quinze plus un dixième : dix dixièmes font une unité. Un virgule zéro cinq.",
+  "04-question": "Question ! Pour une cliente, la balance affiche un virgule trente-huit kilo de saucisses. Mathis en ajoute un dixième de kilo. Combien maintenant ? A : un virgule quarante-huit. B : un virgule trente-neuf. C : deux virgule trente-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un dixième de plus : le chiffre des dixièmes passe de trois à quatre. Un virgule quarante-huit. B a ajouté un centième, et C une unité entière !",
+  "05-question": "Question ! Une barquette de pâté coûte deux virgule quarante-cinq euros. Mathis fait une remise de cinq centimes. Quel est le nouveau prix ? A : un virgule quatre-vingt-quinze euro. B : deux virgule quarante euros. C : deux virgule trente-cinq euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cinq centimes, c'est cinq centièmes d'euro : zéro virgule zéro cinq. Deux virgule quarante-cinq moins zéro virgule zéro cinq, deux virgule quarante euros. A a retiré cinquante centimes, et C dix centimes.",
+  "06-appris": "Ajouter un dixième change le chiffre des dixièmes ; ajouter un centième, celui des centièmes. Et dix dixièmes font une unité, dix centièmes font un dixième.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

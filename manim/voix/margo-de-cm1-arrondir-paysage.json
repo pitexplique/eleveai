@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Samuel est marbrier : il découpe des plaques de marbre pour des tables et des escaliers. Pour charger son camion, il arrondit les longueurs au mètre près.",
+  "01-droite": "Cette plaque mesure deux virgule sept mètres. Sur la droite, elle est entre deux et trois, mais plus près de trois.",
+  "02-regle": "À l'unité près, deux virgule sept s'arrondit à trois. Si le chiffre des dixièmes est cinq ou plus, je monte. S'il est plus petit que cinq, je garde la partie entière.",
+  "03-garder": "Deux virgule trois, lui, est plus près de deux : il s'arrondit à deux.",
+  "04-question": "Question ! Une plaque pour un escalier mesure quatre virgule six mètres. Quel est son arrondi à l'unité près ? A : quatre mètres. B : six mètres. C : cinq mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le chiffre des dixièmes est six : cinq ou plus, je monte. Cinq mètres. A a juste coupé après la virgule, et B a pris le chiffre des dixièmes !",
+  "05-question": "Question ! Une plaque pour une table mesure un virgule quatre mètre. Quel est son arrondi à l'unité près ? A : deux mètres. B : un mètre. C : un virgule cinq mètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre, c'est moins que cinq : je garde un. Un mètre. A monte toujours, même quand il ne faut pas. Et C n'est pas un nombre entier : à l'unité près, on veut un entier !",
+  "06-appris": "Arrondir à l'unité, c'est trouver l'entier le plus proche. Je regarde les dixièmes : de zéro à quatre, je garde ; de cinq à neuf, je monte.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

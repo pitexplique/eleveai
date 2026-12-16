@@ -1,0 +1,16 @@
+{
+  "voix": "margo-de-cm1-{ep}-short",
+  "sons": "public/sons/margo-de-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-de/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-de-cm1-{ep}-short",
+  "episodes": {
+    "comparer-decimaux": "09",
+    "ranger-decimaux": "10",
+    "arrondir": "11",
+    "somme-fractions": "12",
+    "comparer-fractions": "13",
+    "fois-10-100-1000": "14",
+    "ajouter-dixiemes": "15",
+    "decimaux-defi": "16"
+  }
+}

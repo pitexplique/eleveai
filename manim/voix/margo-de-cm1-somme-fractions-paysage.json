@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elsa est doreuse : elle recouvre les cadres de fines feuilles d'or. Elle mesure chaque cadre au centimètre près.",
+  "01-mesure": "Ce cadre mesure un virgule trente-six mètre : un mètre, trois décimètres, et six centimètres.",
+  "02-fractions": "Un décimètre, c'est un dixième de mètre. Un centimètre, un centième. Donc un virgule trente-six, c'est un, plus trois dixièmes, plus six centièmes.",
+  "03-tableau": "Chaque chiffre après la virgule devient une fraction : le premier sur dix, le deuxième sur cent.",
+  "04-question": "Question ! Un autre cadre mesure deux virgule quarante-cinq mètres. Quelle écriture est juste ? A : deux, plus quatre dixièmes, plus cinq centièmes. B : deux, plus quarante-cinq dixièmes. C : deux, plus quatre centièmes, plus cinq dixièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le quatre est aux dixièmes, le cinq aux centièmes. B fait quarante-cinq dixièmes : c'est quatre virgule cinq, beaucoup trop ! Et C a inversé les rangs.",
+  "05-question": "Question ! Une longue baguette dorée mesure trois mètres, plus sept centièmes de mètre. Quel nombre décimal ? A : trois virgule sept. B : sept virgule zéro trois. C : trois virgule zéro sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Sept centièmes : le sept va au deuxième rang après la virgule, et le zéro garde la place des dixièmes. A, ce sont sept dixièmes, et B a tout inversé.",
+  "06-appris": "Un nombre décimal, c'est sa partie entière, plus des dixièmes, plus des centièmes. Le premier chiffre après la virgule va sur dix, le deuxième sur cent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

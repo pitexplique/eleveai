@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Kenji est sellier : il fabrique des selles de cheval en cuir. Il découpe des lanières, et il note leur longueur en fractions de mètre.",
+  "01-meme": "Sept dixièmes et quatre dixièmes de mètre : même dénominateur. Sept parts, c'est plus que quatre parts : la première est plus longue.",
+  "02-convertir": "Trois dixièmes, et vingt-cinq centièmes. Pour comparer, j'écris tout en centièmes : trois dixièmes, c'est trente centièmes. Trente, c'est plus que vingt-cinq.",
+  "03-piege": "Attention au piège : vingt-cinq est plus grand que trois, mais vingt-cinq centièmes est plus petit que trois dixièmes !",
+  "04-question": "Question ! Deux lanières : six dixièmes de mètre, et cinquante-huit centièmes de mètre. Laquelle est la plus longue ? A : cinquante-huit centièmes. B : six dixièmes. C : elles sont égales. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six dixièmes, c'est soixante centièmes : plus que cinquante-huit centièmes. A s'est fait piéger : cinquante-huit est grand, mais ce sont de petites parts !",
+  "05-question": "Question ! Une lanière mesure quarante-sept centièmes de mètre. Entre quels dixièmes est-elle ? A : entre quatre centièmes et cinq centièmes. B : entre quarante-sept dixièmes et quarante-huit dixièmes. C : entre quatre dixièmes et cinq dixièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre dixièmes, c'est quarante centièmes, et cinq dixièmes, cinquante centièmes. Quarante-sept est entre les deux ! A est bien trop petit, et B bien trop grand.",
+  "06-appris": "Pour comparer des fractions décimales, je les écris avec le même dénominateur : tout en centièmes. Trois dixièmes, c'est trente centièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
