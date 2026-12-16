@@ -139,7 +139,7 @@ FILMS['arrondir']=function(outils){
     phrase:[ph("À l'unité près,",tUni-.2,tUni,mq('près')),ph(`combien mesure-t-elle${NBSP}?`,mq('combien'),mq('mesure-t-elle'))],pause:pauseQ,
     choix:[[`6${NBSP}mètres`,MQ('A')-q,mq('six')-q],[`5${NBSP}mètres`,MQ('B')-q,mq('cinq')-q],[`8${NBSP}mètres`,MQ('C')-q,mq('huit')-q]],
     tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[ph('je monte : six mètres',mr('je'),tMo,tMo,tSix,mr('mètres'))],suite:[] };
-  poserMiniature(outils,tUni+1,`5,8 m<br>à l'unité près${NBSP}?`,ardoiseMini([['5,8 m','#ffd43b'],[`→ ? m`,'#8ce99a']]));
+  poserMiniature(outils,tUni+1,`5,8 m<br>à l'unité près${NBSP}?`,ardoiseMini([['5,8 m','#ffd43b'],[`→ ? m`,'#74c0fc']]));
   return { clips,FIN,titre:"La girafe et l'autruche",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

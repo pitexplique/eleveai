@@ -122,7 +122,7 @@ FILMS['comparer-decimaux']=function(outils){
     phrase:[ph('Qui a lancé',tQui,mq('a',2),mq('lancé',2)),ph(`le plus loin${NBSP}?`,mq('le'),mq('plus'),mq('loin'))],pause:pauseQ,
     choix:[['Zoé',MQ('A')-q,mq('Zoé')-q],['égalité',MQ('B')-q,mq('égalité')-q],['moi, Ti Margo',MQ('C')-q,mq('moi',2)-q]],
     tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[ph('six virgule neuf',tSixR,mr('virgule'),mr('neuf',2)),ph('est plus grand',mr('est'),mr('plus',2),mr('grand'))],suite:[] };
-  poserMiniature(outils,tQui+1,`Qui a lancé<br>le plus loin${NBSP}?`,ardoiseMini([['6,89 m','#faa2c1'],['6,9 m','#8ce99a']]));
+  poserMiniature(outils,tQui+1,`Qui a lancé<br>le plus loin${NBSP}?`,ardoiseMini([['6,89 m','#f8f9fa'],['6,9 m','#f8f9fa']]));
   return { clips,FIN,titre:"Le lancer du poids",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
