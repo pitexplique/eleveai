@@ -56,6 +56,12 @@ FILMS['compter']=function(outils){
   /* Q1 : cinq melons en vrac (deux gros), comptés de gauche à droite, montés dans la cagette du haut */
   const MEL=[[-20,612,52],[151,590,78],[324,610,54],[468,612,52],[626,600,66]], HAUT=312;
 
+  /* le melon de ce film : vert pâle, côtes fines qui restent dans le contour (remplace melonGS ici seulement) */
+  function melonGS(c,x,y,r,{lueur=0,alpha=1}={}){ c.save(); c.globalAlpha=alpha;
+    if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.arc(x,y,r*1.35,0,7); c.fill(); }
+    c.fillStyle='#e6e3b3'; c.strokeStyle='#7d8a45'; c.lineWidth=4; c.beginPath(); c.ellipse(x,y,r*1.12,r,0,0,7); c.fill(); c.stroke();
+    c.strokeStyle='#a5b06a'; c.lineWidth=Math.max(2,r*.05); for(const k of [.26,.54,.8]){ c.beginPath(); c.ellipse(x,y,r*1.12*k,r*.95,0,0,7); c.stroke(); }
+    c.fillStyle='#7d8a45'; c.fillRect(x-3,y-r-9,6,11); c.restore(); }
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins, sans texte */
       marcheGS(c,{auvent:false,yEtal:660});
@@ -119,7 +125,7 @@ FILMS['compter']=function(outils){
       melonGS(c,x,y-HAUT*u,r,{lueur:enR&&T>=tGros1&&T<tQuatreB1&&r>60?1:0}); if(main&&u<.2) mainToucheGS(c,x,y-r*.4,1); });
     if(!enR) return;
     const n=nbDitGS(T,dits4);
-    if(n) bulleNbGS(c,306,82,n,{r:70,z:Math.min(1.06,zoom(T,dits4[n-1],.45)),lueur:T>=tCinqF1&&T<tGros1?1:0});
+    if(n) bulleNbGS(c,356,82,n,{r:70,z:Math.min(1.06,zoom(T,dits4[n-1],.45)),lueur:T>=tCinqF1&&T<tGros1?1:0});
     if(T>=tQuatreB1&&T<tSix1){ melonGS(c,626,600,66,{alpha:.55}); anneauGS(c,626,600,86); }
     if(T>=tSix1){ const [x,y]=[151,590-HAUT]; deuxMainsGS(c,x,y-30,1); anneauGS(c,x,y,106); }
   }
