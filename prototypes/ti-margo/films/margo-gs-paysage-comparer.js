@@ -83,7 +83,7 @@ FILMS['comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux rangées et leurs bulles ; la bande (le plus loin s'allume) ; deux mains qui tapent */
       atelierCO(c,{outils:false});
-      if(T>=tPareilA) tapeCO(c,880,560,1,T);
+      if(T>=tPareilA) tapeCO(c,940,470,1,T);
       if(T>=tChaqueA){ [0,1,2,3,4,5].forEach(k=>veloCO(c,70+k*58,300,.5,'#e03131')); [0,1,2,3,4].forEach(k=>veloCO(c,70+k*70,520,.5,'#1c7ed6')); bulleNbGS(c,220,190,6,{r:46,lueur:1}); bulleNbGS(c,210,420,5,{r:44}); }
       if(T>=tApresA) bandeCO(c,470,620,6,52,{montre:()=>false,lueur:k=>k===6?1:0});
       tab.maj(); return; }
