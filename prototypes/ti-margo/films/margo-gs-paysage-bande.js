@@ -33,8 +33,14 @@ FILMS['bande']=function(outils){
     if(n){ c.fillStyle='#17452a'; c.font=`900 ${Math.round(w*(w<70?(n>9?.64:.84):n>9?.52:.66))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),0,3); } c.restore(); }
   /* la place vide : le sable, un bord en pointillés */
   function videBA(c,x,y,w,h=w){ c.fillStyle='#c9a36b'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2+3,y-h/2+3,w-6,h-6,w*.1); c.fill(); c.setLineDash([9,7]); c.stroke(); c.setLineDash([]); }
-  /* les pieds verts de Ti Margo, qui marchent sur le chemin */
-  function piedsBA(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#74b816'; c.strokeStyle='#2b5a0a'; c.lineWidth=3.5; for(const g of [-1,1]){ c.beginPath(); c.roundRect(g*18-8,-74,16,62,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(g*18+4,-6,20,10,0,0,7); c.fill(); c.stroke(); for(const d of [0,10,20]){ c.beginPath(); c.arc(g*18+d-2,2-d*.1,6,0,7); c.fill(); c.stroke(); } } c.restore(); }
+  /* Ti Margo en petit, qui marche sur le chemin */
+  function piedsBA(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; const V='#74b816', B='#2b5a0a'; /* un petit Ti Margo entier ; (x, y) = le bas de ses pieds */
+    c.lineCap='round'; for(const [l,k] of [[17,B],[10,V]]){ c.strokeStyle=k; c.lineWidth=l; c.beginPath(); c.moveTo(-18,-42); c.bezierCurveTo(-46,-22,-72,-40,-64,-62); c.bezierCurveTo(-58,-76,-42,-68,-48,-56); c.stroke(); }
+    c.fillStyle=V; c.strokeStyle=B; c.lineWidth=3.5; for(const g of [-1,1]){ c.beginPath(); c.roundRect(g*14-7,-40,14,34,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(g*16+2,-6,17,7,0,0,7); c.fill(); c.stroke(); }
+    for(const g of [-1,1]) for(const [l,k] of [[14,B],[8,V]]){ c.strokeStyle=k; c.lineWidth=l; c.beginPath(); c.moveTo(g*20,-76); c.lineTo(g*36,-60); c.stroke(); }
+    c.strokeStyle=B; c.lineWidth=3.5; c.beginPath(); c.ellipse(0,-60,25,34,0,0,7); c.fill(); c.stroke(); c.fillStyle='#ffe066'; c.beginPath(); c.ellipse(0,-56,14,25,0,0,7); c.fill();
+    c.fillStyle=V; c.beginPath(); c.ellipse(0,-112,38,27,0,0,7); c.fill(); c.stroke(); for(const g of [-1,1]){ c.fillStyle=V; c.beginPath(); c.arc(g*20,-134,16,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(g*20,-134,11,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(g*20+3,-132,5.5,0,7); c.fill(); }
+    c.strokeStyle='#5c1a0a'; c.lineWidth=4; c.beginPath(); c.arc(0,-114,17,.35,Math.PI-.35); c.stroke(); c.restore(); }
   function marcheBA(T,D,X,Y,w){ const n=nbDitGS(T,D); if(!n) return [X(0)-w,Y]; if(n>=D.length) return [X(n-1),Y]; const u=entreE(T,D[n]-.32,D[n]); return [X(n-1)+(X(n)-X(n-1))*u,Y-Math.sin(Math.PI*u)*w*.5]; }
   /* Nadia : casquette, genouillères, truelle */
   function nadiaBA(c,x,yBas,s,bras=.3){ personneGS(c,x,yBas,s,{haut:'#0ca678',tablier:false,cheveux:'#212529',peau:'#c68642',bras}); c.save(); c.translate(x,yBas); c.scale(s,s); c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=3; c.fillStyle='#1864ab'; c.beginPath(); c.roundRect(-30,-230,60,128,8); c.fill(); c.stroke(); c.fillStyle='#fab005'; for(const g of [-16,16]){ c.beginPath(); c.roundRect(g-15,-76,30,30,9); c.fill(); c.stroke(); } c.fillStyle='#fab005'; c.beginPath(); c.arc(0,-358,46,Math.PI,0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.roundRect(20,-364,56,11,5); c.fill(); c.stroke();
@@ -47,7 +53,7 @@ FILMS['bande']=function(outils){
     if(T>=ap){ /* on marche ; un trou ; le carreau se pose */
       const trou=T>=tA2-.5, pose=douxE(entreE(T,tA4+.2,tA5)); for(let n=1;n<=10;n++){ if(n===5&&trou) videBA(c,XG(4),YG,G); else grand(c,n,{lueur:trou&&n===4&&T>=tA3-.3?1:0}); }
       if(trou&&T>=tA3) flecheCT(c,XG(3),XG(4),YG-66,entreE(T,tA3+.2,tA4)); if(trou&&T>=tA4) carreauBA(c,XG(4),YG-170*(1-pose),G,5,{lueur:pose>=1?1:0}); else if(trou) demandeCT(c,XG(4),YG-150,46,zoom(T,tA2-.5,.4));
-      if(!trou){ const D=NB.map((_,i)=>tA1-.4+i*.3), [x,y]=marcheBA(T,D,XG,YG,G); piedsBA(c,x,y-G*.48,1.25); } tab.maj(); return; }
+      if(!trou){ const D=NB.map((_,i)=>tA1-.4+i*.3), [x,y]=marcheBA(T,D,XG,YG,G); piedsBA(c,x,y-G*.48,1.05); } tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2; /* 1, 2, rouge, 4, bleue, 6, 7, verte, 9, 10 */
       const va=(t,i,n)=>{ const u=douxE(entreE(T,t-.5,t+.3)); if(T>=t-.5) carreauBA(c,XQ(i),YQ-150*(1-u),w,n,{h:HQ,lueur:u>=1&&T<t+2?1:0}); return u; };
       L2.forEach((n,i)=>{ const num=typeof n==='number'; let l=0; if(enR) l=T<tRo-.3?(n===4&&T>=t4r-.1?1:n===6&&T>=t6r-.1?1:0):T<tVe-.3?(n===2&&T>=t2r-.1?1:0):T<tFini-.6?(n===7&&T>=t7r-.1?1:0):0; if(T>=tFini-.4) l=T>=tFini-.4+i*.1?.5:0;
@@ -62,7 +68,7 @@ FILMS['bande']=function(outils){
       tab.maj(); return; }
     if(T>=s2){ const u=douxE(entreE(T,tPose2,tS2+.1)); nadiaBA(c,T>=tSept?900:940,440,.8,T>=tSept?.7:.3); for(let n=1;n<=10;n++){ if(n===7) videBA(c,XG(6),YG,G); else grand(c,n,{lueur:n===6&&T>=tSix-.1&&T<tHuit2-.2?1:n===8&&T>=tHuit2&&T<tPose2?1:0}); }
       if(T>=tManq&&T<tSept) demandeCT(c,XG(6),YG-150,48,zoom(T,tManq,.4)); if(T>=tApr&&T<tPose2) flecheCT(c,XG(5),XG(6),YG-64,entreE(T,tApr+.2,tSept-.1)); if(T>=tSept) carreauBA(c,XG(6),YG-165*(1-u),G,7,{z:zoom(T,tSept,.4),lueur:T<tSept+1||u>=1?1:0}); tab.maj(); return; }
-    if(T>=s1){ const n=nbDitGS(T,D1); nadiaBA(c,640,440,.8,n>=10?.9:.3); for(let k=1;k<=10;k++) carreauBA(c,XG(k-1),YG,G,T>=D1[k-1]?k:'',{pair:k%2===0,lueur:T>=tPlace1-.6?(Math.floor((T-tPlace1+.6)/.16)===k-1?1:0):k===n?1:0,z:1}); const [x,y]=marcheBA(T,D1,XG,YG,G); piedsBA(c,x,y-G*.48,1.25); tab.maj(); return; }
+    if(T>=s1){ const n=nbDitGS(T,D1); nadiaBA(c,640,440,.8,n>=10?.9:.3); for(let k=1;k<=10;k++) carreauBA(c,XG(k-1),YG,G,T>=D1[k-1]?k:'',{pair:k%2===0,lueur:T>=tPlace1-.6?(Math.floor((T-tPlace1+.6)/.16)===k-1?1:0):k===n?1:0,z:1}); const [x,y]=marcheBA(T,D1,XG,YG,G); piedsBA(c,x,y-G*.48,1.05); tab.maj(); return; }
     /* l'accroche : Nadia pose les carreaux, sans chiffre encore */
     const np=T>=tPose0?Math.min(10,1+Math.floor((T-tPose0)/.42)):0; if(T>=tNad-.4) nadiaBA(c,640,445,1,T>=tPose0?.2+.5*Math.abs(Math.sin(T*3)):.3); for(let k=1;k<=10;k++){ if(k<=np) carreauBA(c,XG(k-1),YG,G,'',{pair:k%2===0,z:zoom(T,tPose0+(k-1)*.42,.3),lueur:T>=tChem0?.5:0}); else videBA(c,XG(k-1),YG,G); } tab.maj(); }
 

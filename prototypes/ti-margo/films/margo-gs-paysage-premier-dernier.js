@@ -67,7 +67,7 @@ FILMS['premier-dernier']=function(outils){
       filePD(c,T,Q1,X,SOL,1.08,i=>!enR?0:i===3?(T>=tBout1?(T>=tBl1-.4?.4:1):0):i===0?(T>=tBl1?(T>=tVi1-.4?.3:1):0):i===2?(T>=tVi1?1:0):0,{marche:u<1?1:0});
       if(enR){ const v=douxE(entreE(T,tVais,tBout1+.2)); if(T>=tPars1&&T<tBl1-.4) doigtPD(c,-20+(X(3)+20)*v,SOL-262,.9); else if(T>=tBl1-.2&&T<tVi1-.4) doigtPD(c,X(0),SOL-262,.9); else if(T>=tVi1-.2) doigtPD(c,X(2),SOL-262,.9); }
       tab.maj(); return; }
-    parcPD(c); if(T<s1) brunoPD(c,-30,SOL-6,1,T>=tFab&&T<tMonde?.8:.3);
+    parcPD(c); brunoPD(c,-30,SOL-6,1,T>=tFab&&T<tMonde?.8:.3); /* il reste derrière son chariot */
     chariotPD(c,T<s1?130:90,SOL,230,T>=s1&&T<s2&&T>=tCom&&T<tDev1?.9:0);
     if(T<s1){ /* tout le monde fait la queue */ F1.forEach((k,i)=>{ const t=tBruno+.3+i*.25; if(T>=t-.6){ const u=douxE(entreE(T,t-.6,t+.9)); enfantPD(c,X1(i)+40+(1-u)*600,SOL,1.35,k,{k:i,T,marche:u<1?1:0,lueur:i===0&&T>=tP0?(T<tD0?1:.3):i===4&&T>=tD0?1:0}); } }); if(T>=tFab&&T<tMonde+.6) glaceE(c,60,SOL-120,.7,{z:zoom(T,tFab,.4)}); tab.maj(); return; }
     if(T<s3){ const lum=i=>T<s2?(i===0&&T>=tDev1?(T<tBout-.4?1:.35):i===4&&T>=tBout?1:0)

@@ -25,7 +25,7 @@ FILMS['avancer']=function(outils){
   const sautAV=(T,JJ,dep)=>{ const n=nbDitGS(T,JJ); if(n>=JJ.length) return [X(dep+n),YF-40,0]; const u=douxE(entreE(T,JJ[n]-.8,JJ[n])); return [X(dep+n)+104*u,YF-40-Math.sin(Math.PI*u)*90,u>0&&u<1?1:0]; };
   /* quatre petits arcs vides : le nombre de sauts à faire ; faits = déjà sautés */
   function quatreArcsAV(c,t,T,faits,l=0){ for(let k=0;k<4;k++){ const x=290+k*130; if(T<t+k*.22) continue; if(l>0) haloCT(c,x+55,170,66,50,l); flecheCT(c,x,x+110,190,k<faits?1:entreE(T,t+k*.22,t+.3+k*.22),{h:38,coul:k<faits?'#2f9e44':'#adb5bd'}); } }
-  const fleurSvg=n=>nbSvgCT([0,1,2,3,4,5,6,7].map(p=>`<circle cx="${(48+Math.cos(p*Math.PI/4)*31).toFixed(1)}" cy="${(46+Math.sin(p*Math.PI/4)*31).toFixed(1)}" r="14" fill="#f783ac" stroke="#343a40" stroke-width="3"/>`).join('')+'<circle cx="48" cy="46" r="30" fill="#fff3bf" stroke="#343a40" stroke-width="3"/>',n,48,62,96,92,'#212529',46);
+  const fleurSvg=n=>nbSvgCT([0,1,2,3,4,5,6,7].map(p=>`<circle cx="${(48+Math.cos(p*Math.PI/4)*31).toFixed(1)}" cy="${(46+Math.sin(p*Math.PI/4)*31).toFixed(1)}" r="14" fill="${PET[n%5]}" stroke="#343a40" stroke-width="3"/>`).join('')+'<circle cx="48" cy="46" r="30" fill="#fff3bf" stroke="#343a40" stroke-width="3"/>',n,48,62,96,92,'#212529',46);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* la piste à la craie dans l'allée */ c.fillStyle='#b2f2bb'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#868e96'; c.fillRect(-200,330,1456,330); c.strokeStyle='#dee2e6'; c.lineWidth=8; for(const y of [330,660]){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); }
