@@ -128,7 +128,7 @@ FILMS['droite-graduee']=function(outils){
       c.strokeStyle=B; c.lineWidth=5; c.setLineDash([6,10]); c.beginPath(); c.moveTo(-70,YD); c.lineTo(-20,YD); c.stroke(); c.setLineDash([]); fleche(c,510,YD);
       /* Karim et son piquet « 2 800 m » */
       karimNd01P(c,-30,240,.42);
-      if(T>=tPiquetQ&&!(enR&&T>=tGrad2)) piquetNd01P(c,130,236,90,{panneau:T>=tMetresQ?N('2 800 m'):null,taille:40,u:zoom(T,tPiquetQ,.4)});
+      if(T>=tPiquetQ&&!(enR&&T>=tGrad2)) piquetNd01P(c,218,178,90,{panneau:T>=tMetresQ?N('2 800 m'):null,taille:40,u:zoom(T,tPiquetQ,.4)});
       if(enR&&T>=tGrad2) piquetNd01P(c,xs(9),YD-2,100,{panneau:N('2 800 m'),taille:36,u:zoom(T,tGrad2,.4)});
       const P=[['A',4,tAQ],['B',13,tBQ],['C',9,tCQ]];
       P.forEach(([L,i,t])=>{ if(T<t) return; c.strokeStyle=B; c.lineWidth=3; c.beginPath(); c.moveTo(xs(i),YD-16); c.lineTo(xs(i),YD-52); c.stroke();
