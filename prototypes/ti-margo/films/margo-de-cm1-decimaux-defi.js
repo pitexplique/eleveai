@@ -115,11 +115,11 @@ FILMS['decimaux-defi']=function(outils){
       et(c,T,tRe,T>=tT?`record du club : 3,6${NBSP}m`:'record du club',528,66,58,ROSE); et(c,T,tT2-.3,T>=tT2?`mon saut : 3,45${NBSP}m`:'mon saut',528,180,58,BLEU,1); }
     else if(T>=com){ /* à toi : 3,8 m */
       stadeDe16(c,300); margoDe16(c,170,375,1,T,{maillot:'#1c7ed6'}); fanionDe16(c,880,380,150,'#e03131',T); et(c,T,com+.2,`À toi${NBSP}!`,528,90,60,ORANGE); panneau(410,292);
-      ligneDe16(c,T,528,480,84,[{n:'3,45',t:com+.2},{w:'m',t:com+.2,k:.75},{w:'+',t:com+.2,c:DI},{n:'0,05',t:com+.2,c:CE},{w:'m',t:com+.2,k:.75},{w:'à chaque saut',t:com+.2,k:.62,c:J}],{jour:.24});
-      ligneDe16(c,T,528,616,110,[{n:'3,8',t:tHu},{w:'m :',t:tHu,k:.7},{w:`combien de sauts${NBSP}?`,t:tCc,k:.55,c:RG}]); }
+      ligneDe16(c,T,528,480,84,[{n:'3,45',t:com+.2},{w:'m',t:com+.2,k:.75},{w:'+',t:com+.2,c:DI},{n:'0,05',t:com+.2,c:CE},{w:'m',t:com+.2,k:.75},{w:'à chaque saut',t:com+.2,k:.62,c:J}],{jour:.24,max:860});
+      ligneDe16(c,T,528,616,110,[{n:'3,8',t:tHu},{w:'m :',t:tHu,k:.7},{w:`combien de sauts${NBSP}?`,t:tCc,k:.55,c:RG}],{max:860}); }
     else if(T<rep){ /* la question : 5 centièmes de plus à chaque saut */
       stadeDe16(c,300); const u=(T%2.4)/1.1, v=Math.min(1,u), vol=u<1; margoDe16(c,170+420*v,375-(vol?4*34*v*(1-v):0),1,T,{maillot:'#1c7ed6',haut:vol?1:0}); fanionDe16(c,880,380,150,'#e03131',T); et(c,T,q+.1,`record : 3,6${NBSP}m`,790,72,52,ROSE); et(c,T,q+.1,`mon saut : 3,45${NBSP}m`,265,72,46,BLEU); panneau(410,292);
-      ligneDe16(c,T,528,490,112,[{w:'+',t:tC5,c:DI},{n:'0,05',t:tC5,c:CE},{w:'m',t:tC5+1,k:.75},{w:'à chaque saut',t:tCh,k:.58,c:J}]);
+      ligneDe16(c,T,528,490,112,[{w:'+',t:tC5,c:DI},{n:'0,05',t:tC5,c:CE},{w:'m',t:tC5+1,k:.75},{w:'à chaque saut',t:tCh,k:.58,c:J}],{max:860});
       texteDe16(c,T,tAu,'record battu',528,598,56,B); texteDe16(c,T,tCo,`au bout de combien de sauts${NBSP}?`,528,662,50,RG); }
     else { /* la réponse : saut par saut, virgules alignées */
       const t=[t1,t2,t3,t4], N=['3,50','3,55','3,60','3,65'], p=112, Y=i=>66+i*p, ok=T>=tBa-.2;

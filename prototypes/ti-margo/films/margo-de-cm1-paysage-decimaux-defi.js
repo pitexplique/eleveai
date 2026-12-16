@@ -139,7 +139,7 @@ FILMS['decimaux-defi']=function(outils){
       ligneDe16P(c,T,205,395,100,[{w:`3${NBSP}livres :`,t:tS3,k:.6},{n:'23,3',t:tCa,c:RG},{w:'>',t:tCa,c:J},{n:'23',t:tCa}],{jour:.3});
       piegeDe16P(c,T,'B',-45,525,['22,9 : encore','en dessous'],tB2,tB2+.3,tTo+.5,{taille:50}); piegeDe16P(c,T,'C',-45,648,['un livre de trop'],tC2,tC2+.3,tTa+.5,{taille:50}); }
     else if(T>=q2){ /* 22,1 kg, et des livres */
-      const y=balanceDe16P(c,150,400,1.05,T>=tP2?`22,1${NBSP}kg`:'0'); valiseDe16P(c,150,y,250,165,'#d6336c');
+      const y=balanceDe16P(c,150,400,1.05,T>=tP2?`22,1${NBSP}kg`:''); valiseDe16P(c,150,y,250,165,'#d6336c');
       if(T>=tLi-.2) for(let k=0;k<3;k++) livreDe16P(c,400,y-22-k*50,.86,['#2f9e44','#1c7ed6','#c2255c'][k]); et(c,T,tZl,`0,4${NBSP}kg`,438,y+68,36,VERT);
       et(c,T,tCb,'combien de livres',205,505,52,ROSE,1); et(c,T,tDp,`pour dépasser 23${NBSP}kg${NBSP}?`,205,625,44,ROSE,1); }
     else if(T>=rep1){ /* 23,4 − 0,4 = 23 */
@@ -148,7 +148,7 @@ FILMS['decimaux-defi']=function(outils){
       ligneDe16P(c,T,205,420,94,[{n:'23,4',t:tV},{w:'−',t:tMo,c:J},{n:'0,4',t:tZ,c:DI},{w:'=',t:tR-.2},{n:'23',t:tR,c:OK}],{jour:.28});
       piegeDe16P(c,T,'A',-45,530,['4 unités : bien trop'],tA1,tUn-.5,tUn+.5,{taille:48}); piegeDe16P(c,T,'C',-45,637,['ça passe, mais ce',"n'est pas le minimum"],tC1,tPl-.3,tFa+.4,{taille:44}); }
     else if(T>=q1){ /* une valise trop lourde */
-      const y=balanceDe16P(c,205,410,1.1,T>=tPe?`23,4${NBSP}kg`:'0',{coul:'#ff8787'}); valiseDe16P(c,205,y,250,130,'#0ca678'); limiteDe16P(c,T,q1,205,42,42);
+      const y=balanceDe16P(c,205,410,1.1,T>=tPe?`23,4${NBSP}kg`:'',{coul:'#ff8787'}); valiseDe16P(c,205,y,250,130,'#0ca678'); limiteDe16P(c,T,q1,205,42,42);
       et(c,T,tCo,'combien retirer,',205,515,56,ROSE,1); et(c,T,tMi,`au minimum${NBSP}?`,205,628,56,ROSE,1); }
     else if(T>=l3){ /* l'arrondi trompe : le vrai nombre */
       const R=ligneDe16P(c,T,400,110,122,[{n:'23,05',t:l3},{w:'→',t:t3a,c:J},{n:'23',t:t3v}]); texteDe16P(c,T,t3a+.4,"à l'unité près",R[1]+36,114,44,OR,'left'); barreDe16P(c,R[0]-10,160,R[1]+10,62,(T-t3m)/.5);
@@ -160,15 +160,15 @@ FILMS['decimaux-defi']=function(outils){
       Y.forEach((y,i)=>{ texteDe16P(c,T,t2v,'23',850,y,150,'#ff6b6b'); texteDe16P(c,T,i<2?t2d-.3+i*.3:t2x,i<2?'<':'>',665,y,130,J); if(i<2&&T>=t2d+i*.3) coche(c,985,y,.75); });
       texteDe16P(c,T,t2x,'dépasse',1055,495,46,RG); texteDe16P(c,T,t2e,'de 5 centièmes',960,655,50,RG); }
     else if(T>=l1){ /* le défi : trois valises sur la balance */
-      limiteDe16P(c,T,l1,528,55,56);
-      [[110,t1a,`22,8${NBSP}kg`,VA],[528,t1c,`23,05${NBSP}kg`,VB],[946,t1d,`22,95${NBSP}kg`,VC]].forEach(([x,t,s,k],i)=>{ const b=T>=t1b, y=balanceDe16P(c,x,480,.98,T>=t?s:''); const u=lisse((T-t1b+.6-i*.25)/.8); valiseDe16P(c,x,y-(1-u)*70,290,160,k); et(c,T,t,s,x,600,72,BLEU,T<t+1.4?1:0); }); }
+      
+      [[110,t1a,`22,8${NBSP}kg`,VA],[528,t1c,`23,05${NBSP}kg`,VB],[946,t1d,`22,95${NBSP}kg`,VC]].forEach(([x,t,s,k],i)=>{ const b=T>=t1b, y=balanceDe16P(c,x,480,.98,T>=t?s:''); const u=lisse((T-t1b+.6-i*.25)/.8); valiseDe16P(c,x,y-(1-u)*70,290,160,k); et(c,T,t,s,x,600,72,BLEU,T<t+1.4?1:0); }); limiteDe16P(c,T,l1,528,55,56); }
     else { /* l'accroche : au pied de l'avion */
       c.fillStyle='#d0ebff'; c.fillRect(-120,-20,1300,760); c.fillStyle='#fff'; for(const [x,y] of [[90,200],[1010,120]]){ c.beginPath(); c.ellipse(x,y,70,22,0,0,7); c.ellipse(x+40,y-15,44,24,0,0,7); c.fill(); } c.fillStyle='#8ce99a'; c.fillRect(-120,440,1300,40); c.fillStyle='#adb5bd'; c.fillRect(-120,470,1300,270); c.fillStyle='#ffd43b'; c.fillRect(-120,640,1300,9);
       avionDe16P(c,700,330,1.02); c.strokeStyle='#343a40'; c.lineWidth=12; c.lineCap='round'; for(const x of [560,920]){ c.beginPath(); c.moveTo(x,590); c.lineTo(x,690); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(x,694,20,0,7); c.fill(); }
       const P=u=>[470+640*u,622-190*u]; c.lineWidth=30; c.strokeStyle='#212529'; c.beginPath(); c.moveTo(...P(0)); c.lineTo(...P(1)); c.stroke(); c.lineWidth=20; c.strokeStyle='#495057'; c.stroke(); c.fillStyle='#ced4da'; for(let k=0;k<14;k++){ const p=P(((k/14)+T*.05)%1); c.beginPath(); c.arc(p[0],p[1],4,0,7); c.fill(); }
       for(let k=0;k<3;k++){ const u=(T*.05+k/3)%1, p=P(u); if(u>.04&&u<.96){ c.save(); c.translate(p[0],p[1]-12); c.rotate(-.29); valiseDe16P(c,0,0,118,84,[VA,VB,VC][k]); c.restore(); } }
       roseDe16P(c,270,722,1.1,T); valiseDe16P(c,50,705,170,140,VC);
-      et(c,T,finTitre,'Rose',190,72,56,BLEU); et(c,T,tBa,'bagagiste',430,72,56,VERT); if(T>=tV3) limiteDe16P(c,T,tV3,880,72,56); else if(T>=tVa) et(c,T,T<tAv?tVa:tAv,T<tAv?'elle charge les valises':'dans les avions',905,72,38,ORANGE); }
+      et(c,T,finTitre,'Rose',165,72,56,BLEU); et(c,T,tBa,'bagagiste',435,72,56,VERT); if(T>=tV3) limiteDe16P(c,T,tV3,880,72,56); else if(T>=tVa) et(c,T,T<tAv?tVa:tAv,T<tAv?'elle charge les valises':'dans les avions',905,72,38,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
