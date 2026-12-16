@@ -40,8 +40,9 @@ function gantsEF04P(c,x,y,h){ c.save(); c.fillStyle='#74c0fc'; c.strokeStyle='#1
   for(const dx of [-h*.22,h*.22]){ c.beginPath(); c.roundRect(x+dx-h*.17,y-h*.1,h*.34,h*.5,h*.08); c.fill(); c.stroke();
     for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(x+dx-h*.16+k*h*.085,y-h*.42,h*.07,h*.36,h*.03); c.fill(); } } c.restore(); }
 /* Une LISTE « 12 : 1, 2, 3 … » dans un carton : items = [[t, 'texte', tRond?], …] ; un nombre dont tRond est passé est entouré */
-function listeEF04P(c,T,t0,pref,items,x,y,taille,{maxW=1200,coul='#212529',coulRond='#2b8a3e',fond='#fff9db'}={}){ if(T<t0) return; c.save();
-  const txt=[pref+' ',...items.map((it,i)=>it[1]+(i<items.length-1?', ':''))];
+function listeEF04P(c,T,t0,pref,items,x,y,taille,{maxW=1200,coul='#212529',coulRond='#2b8a3e',fond='#fff9db',serre=0}={}){ if(T<t0) return; c.save();
+  const sR=serre?' ,  ':'  ,  ', sP=serre?', ':',  ';
+  const txt=[pref+(serre?'  ':'  '),...items.map((it,i)=>it[1]+(i<items.length-1?(it[2]!=null?sR:sP):''))];
   c.font=`800 ${taille}px "Segoe UI"`; let ws=txt.map(s=>c.measureText(s).width), W=ws.reduce((a,b)=>a+b,0);
   const k=Math.min(1,(maxW-taille*.8)/W); if(k<1){ taille*=k; c.font=`800 ${taille}px "Segoe UI"`; ws=txt.map(s=>c.measureText(s).width); W=ws.reduce((a,b)=>a+b,0); }
   const w=W+taille*.8, h=taille*1.5; c.fillStyle=fond; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,taille*.28); c.fill(); c.stroke();
@@ -49,7 +50,7 @@ function listeEF04P(c,T,t0,pref,items,x,y,taille,{maxW=1200,coul='#212529',coulR
   txt.forEach((s,i)=>{ const it=i?items[i-1]:null;
     if(!i){ c.fillStyle='#1c7ed6'; c.fillText(s,xx,y+taille*.04); }
     else if(T>=it[0]){ c.fillStyle=coul; c.fillText(s,xx,y+taille*.04);
-      if(it[2]!=null&&T>=it[2]){ const wn=c.measureText(it[1]).width; c.strokeStyle=coulRond; c.lineWidth=5; c.beginPath(); c.ellipse(xx+wn/2,y+taille*.02,wn/2+taille*.28,taille*.6,0,0,7); c.stroke(); } }
+      if(it[2]!=null&&T>=it[2]){ const wn=c.measureText(it[1]).width; c.strokeStyle=coulRond; c.lineWidth=5; c.beginPath(); c.ellipse(xx+wn/2,y+taille*.02,wn/2+taille*(serre?.15:.22),taille*(serre?.56:.6),0,0,7); c.stroke(); } }
     xx+=ws[i]; }); c.restore(); }
 /* Une formule dans un carton, construite morceau par morceau sans bouger ; parts = [[t, 'texte', couleur?], …] ; réduite pour tenir dans maxW */
 function formuleEF04P(c,T,parts,x,y,taille,{coul='#212529',fond='#fff9db',lueur=0,maxW=2000}={}){ if(T<parts[0][0]) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`;
@@ -119,8 +120,8 @@ FILMS['diviseurs-communs']=function(outils){
       if(!rep){ if(T>=t20Q){ etiquetteME(c,'20 pansements',215,70,50,{z:zoom(T,t20Q,.45),coul:BLEU}); for(let k=0;k<20;k++) pansementEF04P(c,-30+(k%10)*52,150+Math.floor(k/10)*44,44); }
         if(T>=t30Q){ etiquetteME(c,'30 paires de gants',215,280,50,{z:zoom(T,t30Q,.45),coul:BLEU}); for(let k=0;k<30;k++) gantsEF04P(c,-30+(k%10)*52,370+Math.floor(k/10)*62,46); }
         if(T>=tCombienQ2) etiquetteEF04P(c,`le plus de trousses possible${NBSP}?`,215,630,44,{z:zoom(T,tCombienQ2,.45),coul:ROSE,lueur:1}); }
-      else { listeEF04P(c,T,tDivs2,'20 :',[['1',tU2],['2',tD2],['4'],['5',tC52],['10',tX2],['20']].map(([n,tr])=>[tDivs2,n,tr]),215,70,48,{maxW:580});
-        listeEF04P(c,T,tDivs2,'30 :',[['1',tU2],['2',tD2],['3'],['5',tC52],['6'],['10',tX2],['15'],['30']].map(([n,tr])=>[tDivs2,n,tr]),215,158,48,{maxW:580});
+      else { listeEF04P(c,T,tDivs2,'20 :',[['1',tU2],['2',tD2],['4'],['5',tC52],['10',tX2],['20']].map(([n,tr])=>[tDivs2,n,tr]),215,70,46,{maxW:580,serre:1});
+        listeEF04P(c,T,tDivs2,'30 :',[['1',tU2],['2',tD2],['3'],['5',tC52],['6'],['10',tX2],['15'],['30']].map(([n,tr])=>[tDivs2,n,tr]),215,158,46,{maxW:580,serre:1});
         if(T>=tU2) formuleEF04P(c,T,[[tU2,'communs : 1'],[tD2,', 2'],[tC52,', 5'],[tX2,', 10']],215,250,46,{coul:VERT,maxW:580,lueur:T>=tGrand2&&T<tQuinze?1:0});
         if(T>=tX2c) etiquetteLignesEF04P(c,['10 trousses :','2 pansements','et 3 paires de gants'],215,410,40,{z:zoom(T,tX2c,.45),coul:'#212529'});
         if(T>=tQuinze) etiquetteEF04P(c,'✗ A : 15 ne divise pas 20',215,548,38,{z:zoom(T,tQuinze,.45),coul:ROUGE});
@@ -152,8 +153,8 @@ FILMS['diviseurs-communs']=function(outils){
 
     if(T>=li){ /* 01-02 : les deux listes ; les communs entourés */
       ardoise(c); const enC=T>=co;
-      if(T>=t12b){ etiquetteME(c,'12 bandes',260,90,58,{z:zoom(T,t12b,.45),coul:BLEU}); }
-      if(T>=t18c) etiquetteME(c,'18 compresses',800,90,58,{z:zoom(T,t18c,.45),coul:BLEU});
+      if(T>=t12b){ etiquetteME(c,'12 bandes',260,90,58,{z:zoom(T,t12b,.45),coul:BLEU}); for(let k=0;k<12;k++) if(T>=t12b+k*.04) bandeEF04P(c,60+k*36,170,16); }
+      if(T>=t18c){ etiquetteME(c,'18 compresses',800,90,58,{z:zoom(T,t18c,.45),coul:BLEU}); for(let k=0;k<18;k++) if(T>=t18c+k*.03) compresseEF04P(c,612+(k%9)*44,163+Math.floor(k/9)*35,30); }
       liste12(c,T,280,enC?[tC1,tC2,tC3,null,tC6,null]:[]); liste18(c,T,430,enC?[tC1,tC2,tC3,tC6,null,null]:[]);
       if(enC&&T>=tComm2) etiquetteME(c,'diviseurs communs : 1, 2, 3, 6',540,600,58,{z:zoom(T,tComm2,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
@@ -173,7 +174,7 @@ FILMS['diviseurs-communs']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); qa.jusque('Combien'); const phrase1=[qa('Combien peut-elle en faire,'),qa(`sans reste${NBSP}?`)];
+  qa(`Question${NBSP}!`); qa.jusque('Combien'); const phrase1=[qa('Combien peut-elle'),qa(`en faire, sans reste${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`); qb.jusque('Combien'); const phrase2=[qb('Combien de trousses'),qb(`identiques, au plus${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
@@ -183,7 +184,7 @@ FILMS['diviseurs-communs']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[['4',tqa('A'),tqa('quatre')],['9',tqa('B'),tqa('neuf')],['3',tqa('C'),tqa('trois')]],
       tete:[[r1+.1,'Réponse '],[tC1r,'C !']],
-      reponse:[phraseE('3 trousses',[tTrois1b,mr1('trousses')]),phraseE('de 4 bandes et 6 compresses',[mr1('de'),tQuatre1,mr1('bandes'),mr1('et'),tSix1,mr1('compresses')])],suite:[] },
+      reponse:[phraseE('3 trousses',[tTrois1b,mr1('trousses')]),phraseE('de 4 bandes',[mr1('de'),tQuatre1,mr1('bandes')]),phraseE('et 6 compresses',[mr1('et'),tSix1,mr1('compresses')])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['15',tqb('A'),tqb('quinze')],['10',tqb('B'),tqb('dix')],['50',tqb('C'),tqb('cinquante')]],
