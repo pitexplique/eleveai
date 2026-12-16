@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fatou est photographe : elle règle les lumières, prend des photos, puis elle les trie et garde les meilleures.",
+  "01-poser": "Elle a pris trois mille cinq cent quarante-deux photos. Elle efface mille deux cent dix-huit photos floues. Je pose la soustraction. Deux moins huit ? Impossible !",
+  "02-casser": "Je casse une dizaine : il en reste trois, et deux unités deviennent douze. Douze moins huit, quatre.",
+  "03-fin": "Trois moins un, deux. Cinq moins deux, trois. Trois moins un, deux. Il reste deux mille trois cent vingt-quatre photos. Je vérifie : deux mille trois cent vingt-quatre plus mille deux cent dix-huit, trois mille cinq cent quarante-deux !",
+  "04-question": "Question ! Sur quatre mille trois cent cinquante-deux photos, Fatou en efface mille cent quatre-vingt-sept. Combien en reste-t-il ? A : trois mille cent soixante-cinq. B : cinq mille cinq cent trente-neuf. C : trois mille deux cent trente-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je casse une dizaine : douze moins sept, cinq. Je casse une centaine : quatorze moins huit, six. Deux moins un, un. Quatre moins un, trois. Trois mille cent soixante-cinq photos ! B ajoute, et C calcule des colonnes à l'envers !",
+  "05-question": "Question ! Sa carte mémoire peut garder deux mille photos. Elle en a déjà six cent quarante-huit. Combien de photos peut-elle encore prendre ? A : deux mille six cent quarante-huit. B : mille trois cent cinquante-deux. C : deux mille quatre cent soixante-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je casse un millier : il en reste un, et j'ai neuf centaines, neuf dizaines et dix unités. Dix moins huit, deux. Neuf moins quatre, cinq. Neuf moins six, trois. Mille trois cent cinquante-deux photos ! A ajoute, et C oublie de diminuer les rangs cassés !",
+  "06-appris": "Si le chiffre du haut est trop petit, je casse le rang d'à côté. Je ne calcule jamais une colonne à l'envers. Et je vérifie par une addition !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

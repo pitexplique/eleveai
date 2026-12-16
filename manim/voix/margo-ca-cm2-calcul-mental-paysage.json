@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence est caissière : elle passe les articles, encaisse et rend la monnaie. Sa caisse calcule, mais elle vérifie de tête !",
+  "01-ajouter": "Un jeu à quarante-sept euros et un ballon à vingt-neuf euros. Vingt-neuf, c'est presque trente. Quarante-sept plus trente, soixante-dix-sept. J'ai ajouté un de trop : soixante-seize euros.",
+  "02-enlever": "Un client a un bon de dix-neuf euros pour un achat de quatre-vingt-quatre euros. Quatre-vingt-quatre moins vingt, soixante-quatre. J'ai enlevé un de trop, je le rends : soixante-cinq euros.",
+  "03-monnaie": "Pour rendre la monnaie sur cent euros, elle part de soixante-seize : plus quatre, quatre-vingts ; plus vingt, cent. Elle rend vingt-quatre euros.",
+  "04-question": "Question ! Une trottinette à cent cinquante-six euros et une tente à quatre-vingt-dix-neuf euros. Combien en tout ? A : deux cent cinquante-six. B : deux cent cinquante-cinq. C : deux cent cinquante-sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cent cinquante-six plus cent, deux cent cinquante-six. Un de trop : deux cent cinquante-cinq euros. A oublie de l'enlever, et C l'ajoute encore !",
+  "05-question": "Question ! Un achat de cent quarante-trois euros, avec un bon de vingt-neuf euros. Combien paie le client ? A : cent treize. B : cent douze. C : cent quatorze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cent quarante-trois moins trente, cent treize. J'ai enlevé un de trop, je le rends : cent quatorze euros. A oublie de le rendre, et B enlève encore un !",
+  "06-appris": "Pour ajouter vingt-neuf, j'ajoute trente, puis j'enlève un. Pour enlever vingt-neuf, j'enlève trente, puis j'ajoute un. Et pour ajouter quatre-vingt-dix-neuf ? J'ajoute cent, puis j'enlève un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

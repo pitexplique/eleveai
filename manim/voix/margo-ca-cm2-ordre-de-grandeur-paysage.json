@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathis est ouvrier sur un chantier : il porte les briques, prépare le ciment et monte les murs.",
+  "01-estimer": "Un mur de trois cent quatre-vingt-dix-huit briques, un autre de deux cent cinq. Combien, à peu près ? Quatre cents plus deux cents : environ six cents briques.",
+  "02-multiplier": "Quatre murs de deux cent quatre-vingt-dix-huit briques ? C'est presque trois cents. Quatre fois trois cents : environ mille deux cents briques.",
+  "03-controler": "Sur sa calculatrice, Mathis lit onze mille neuf cent vingt. Impossible : j'attends environ mille deux cents ! Il a mal tapé. Il recommence : mille cent quatre-vingt-douze. Là, c'est possible !",
+  "04-question": "Question ! Mathis commande six palettes de quatre cent douze briques. Combien de briques, à peu près ? A : deux cent quarante. B : deux mille quatre cents. C : quatre cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre cent douze, c'est presque quatre cents. Six fois quatre cents, deux mille quatre cents briques environ. A oublie un zéro, et C ne compte qu'une palette !",
+  "05-question": "Question ! Quatre sacs de ciment de vingt-quatre virgule huit kilos. Sans poser, quel résultat est possible ? A : neuf cent quatre-vingt-douze kilos. B : neuf virgule quatre-vingt-douze kilos. C : quatre-vingt-dix-neuf virgule deux kilos. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Vingt-quatre virgule huit, c'est presque vingt-cinq. Quatre fois vingt-cinq, cent. Quatre-vingt-dix-neuf virgule deux kilos, c'est tout près ! A, c'est beaucoup trop, et B, c'est moins qu'un seul sac !",
+  "06-appris": "Pour estimer, je prends des nombres ronds, tout proches. Je calcule de tête. Et je compare avec le résultat : s'il est trop loin, il y a une erreur !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

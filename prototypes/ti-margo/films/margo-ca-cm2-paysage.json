@@ -1,0 +1,17 @@
+{
+  "format": "paysage",
+  "voix": "margo-ca-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-ca-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-ca/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-ca-cm2-{ep}-paysage",
+  "episodes": {
+    "calcul-mental": "41",
+    "addition-posee": "42",
+    "soustraction-posee": "43",
+    "ajouter-decimaux": "44",
+    "soustraire-decimaux": "45",
+    "priorites": "46",
+    "ordre-de-grandeur": "47",
+    "calcul-defi": "48"
+  }
+}
