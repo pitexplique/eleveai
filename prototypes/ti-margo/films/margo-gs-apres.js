@@ -2,6 +2,7 @@
    Série Ti Margo, GRANDE SECTION — SHORT 10 : « Le cache-cache de la forêt » (notion « La comptine des nombres »,
    micro gs_comptine_apres), 16/12/2026. Voix (« Go, lance » du 16/12) : manim/voix/margo-gs-apres-short.json.
    Ti Margo compte les yeux fermés et s'arrête à quatorze. Q : quel nombre après ? A 15, B 13, C 16 → A. Parents : onze.
+   GRANDS DESSINS (16/12 au soir) : lapins, buissons et bulles agrandis.
    Ceinture blanche. Compte à rebours 10 s. Rien à lire sauf les chiffres.
    ============================================================ */
 FILMS['apres']=function(outils){
@@ -29,24 +30,26 @@ FILMS['apres']=function(outils){
     [[60,.9],[240,.75],[520,.85],[800,.75],[990,.95]].forEach(([x,s],i)=>arbreAS(c,x,500,s,i)); c.fillStyle='#8ce99a'; c.fillRect(-200,490,1456,600); c.fillStyle='#69db7c'; c.fillRect(-200,600,1456,500); }
   /* trois buissons, trois lapins : cache = 0 (visible) → 1 (derrière le buisson, les oreilles dépassent) */
   const B=[[190,660],[540,690],[880,660]], LC=['#e9ecef','#d4a373','#adb5bd'];
-  function lapinsAS(c,T,haut){ B.forEach(([x,y],i)=>{ const h=haut(i); lapinAS(c,x,y+110-h*95+(h>.95?-8*Math.abs(Math.sin(T*6+i)):0),.9,LC[i]); buissonAS(c,x,y+10,1.05); c.fillStyle='#69db7c'; c.fillRect(x-115,y+9,230,200); }); c.fillStyle='#69db7c'; c.fillRect(-200,700,1456,300); }
+  function lapinsAS(c,T,haut){ B.forEach(([x,y],i)=>{ const h=haut(i); lapinAS(c,x,y+110-h*118+(h>.95?-8*Math.abs(Math.sin(T*6+i)):0),1.2,LC[i]); buissonAS(c,x,y+10,1.42); c.fillStyle='#69db7c'; c.fillRect(x-162,y+9,324,200); }); c.fillStyle='#69db7c'; c.fillRect(-200,700,1456,300); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=com){ tableCT(c,620); personneGS(c,250,700,1.35,{haut:'#1c7ed6',tablier:false,cheveux:'#5c3b1e'}); enfantE(c,820,700,1.45,{k:3,bras:.3});
-      if(T>=t11) penseeCT(c,470,170,120,11,330,290,{z:zoom(T,t11,.4)}); if(T>=tCont) demandeCT(c,820,170,90,zoom(T,tCont,.4));
+    if(T>=com){ tableCT(c,620); personneGS(c,170,712,1.5,{haut:'#1c7ed6',tablier:false,cheveux:'#5c3b1e'}); enfantE(c,860,712,1.7,{k:3,bras:.3});
+      if(T>=t11) penseeCT(c,500,185,170,11,300,330,{z:zoom(T,t11,.4)}); if(T>=tCont) demandeCT(c,860,150,110,zoom(T,tCont,.4));
       tab.maj(); return; }
     foretAS(c);
     if(T<q){ /* les lapins courent se cacher */
-      B.forEach(([x,y],i)=>{ const t0=tForet+.2+i*.15, u=douxE(entreE(T,tLapins-.2+i*.25,tLapins+1.4+i*.25)), x0=[430,600,690][i], d=x<x0?-1:1;
-        if(u<.98) lapinAS(c,x0+(x-x0)*u,y+20-Math.abs(Math.sin(u*Math.PI*4))*46+90*Math.max(0,u-.75)*4*.6,.9*zoom(T,t0,.4),LC[i],{dir:d}); else lapinAS(c,x,y+110,.9,LC[i]); buissonAS(c,x,y+10,1.05); c.fillStyle='#69db7c'; c.fillRect(x-115,y+9,230,200); });
+      B.forEach(([x,y],i)=>{ const t0=tForet+.2+i*.15, u=douxE(entreE(T,tLapins-.2+i*.25,tLapins+1.4+i*.25)), x0=[345,528,711][i], d=x<x0?-1:1;
+        if(u<.98) lapinAS(c,x0+(x-x0)*u,y+20-40*(1-u)-Math.abs(Math.sin(u*Math.PI*4))*46+90*Math.max(0,u-.75)*4*.6,1.2*zoom(T,t0,.4),LC[i],{dir:d}); else lapinAS(c,x,y+110,1.2,LC[i]); });
+      B.forEach(([x,y])=>{ buissonAS(c,x,y+10,1.42); c.fillStyle='#69db7c'; c.fillRect(x-162,y+9,324,200); });
       c.fillStyle='#69db7c'; c.fillRect(-200,700,1456,300); tab.maj(); return; }
-    if(T<r){ lapinsAS(c,T,()=>0); if(T>=t14q-.5) penseeCT(c,500,220,170,T>=t14q?14:'',150,470,{z:zoom(T,t14q-.5,.4)}); tab.maj(); return; }
+    if(T<r){ lapinsAS(c,T,()=>0); if(T>=t14q-.5) penseeCT(c,528,225,200,T>=t14q?14:'',150,470,{z:zoom(T,t14q-.5,.4)}); tab.maj(); return; }
     lapinsAS(c,T,i=>douxE(entreE(T,tJarrive-.2+i*.12,tJarrive+.4+i*.12)));
-    const w=124,x0=34,v={14:t14,15:t15,13:t13,16:t16,17:t17,18:t18,19:t19,20:t20};
-    bandeCT(c,T,x0,250,13,20,w,v,k=>{ if(T<t13) return k===15&&T>=t15?1:k===14&&T>=t14?.4:0; if(T<t16) return k===13?.6:k===15?.3:0; if(T<t16b-.8) return k===16?.6:k===15?.3:0;
+    /* quatre grandes cases, puis les quatre suivantes */
+    const w=256,x0=19-1024*douxE(entreE(T,t17-.6,t17-.05)),v={14:t14,15:t15,13:t13,16:t16,17:t17,18:t18,19:t19,20:t20};
+    bandeCT(c,T,x0,240,13,20,w,v,k=>{ if(T<t13) return k===15&&T>=t15?1:k===14&&T>=t14?.4:0; if(T<t16) return k===13?.6:k===15?.3:0; if(T<t16b-.8) return k===16?.6:k===15?.3:0;
       const der=T>=t20?20:T>=t19?19:T>=t18?18:T>=t17?17:T>=t16b?16:15; return k===der?1:k>=14&&k<der?.4:0; });
-    flecheCT(c,caseCT(x0,13,w,14),caseCT(x0,13,w,15),180,T<t16||T>=t16b-.8?entreE(T,t15-.4,t15):0,{h:40});
-    if(T>=tSaute-.4&&T<t16b-.8) flecheCT(c,caseCT(x0,13,w,14),caseCT(x0,13,w,16),180,entreE(T,tSaute-.4,tSaute+.2),{coul:'#868e96',h:60});
+    flecheCT(c,caseCT(x0,13,w,14),caseCT(x0,13,w,15),106,T<t16||T>=t16b-.8?entreE(T,t15-.4,t15):0,{h:34});
+    if(T>=tSaute-.4&&T<t16b-.8) flecheCT(c,caseCT(x0,13,w,14),caseCT(x0,13,w,16),106,entreE(T,tSaute-.4,tSaute+.2),{coul:'#868e96',h:46});
     tab.maj(); }
 
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:com,phrase:phraseCT(`14 …${NBSP}?`,[t14q,mq('après')]),pause:phraseCT('📣',[mq('Dis-le')]),
