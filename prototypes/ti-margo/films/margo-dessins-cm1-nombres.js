@@ -16,17 +16,19 @@ function tableauND(c,T,x,y,w,chiffres,{rangs=['u','di','ce'],tCh=null,tVirgule=0
   const n=rangs.length, h=w*1.05, hE=longs?w*.42:w*.5, x0=x-n*w/2, k=Math.min(1,z), courts={c:'C',d:'D',u:'U',di:'d',ce:'c'};
   rangs.forEach((r,i)=>{ X[r]=x0+w*(i+.5); });
   c.save(); c.globalAlpha=k;
+  /* en-têtes : une seule taille, le nom le plus long tient dans 84 % de sa colonne (« centièmes » touchait les traits) */
+  let tE=w*.34; if(longs){ c.font='800 100px "Segoe UI"'; const L=Math.max(...rangs.map(r=>c.measureText(NOM_RANG_ND[r]).width)); tE=Math.min(40,L>0?w*84/L:w*.16); }
   rangs.forEach((r,i)=>{ const l=lueurs[r]||0;
     c.fillStyle='rgba(255,255,255,.07)'; c.fillRect(x0+i*w,y-h/2,w,h);
     if(l>0){ c.fillStyle=`rgba(255,212,59,${.32*l})`; c.fillRect(x0+i*w,y-h/2-hE,w,h+hE); }
-    ecrire(c,longs?NOM_RANG_ND[r]:courts[r],X[r],y-h/2-hE/2,longs?Math.min(w*.19,40):w*.34,coulRangND(r)); });
+    ecrire(c,longs?NOM_RANG_ND[r]:courts[r],X[r],y-h/2-hE/2,tE,coulRangND(r)); });
   c.strokeStyle=CRAIE.blanc; c.lineWidth=Math.max(3,w*.03); c.strokeRect(x0,y-h/2-hE,n*w,h+hE);
-  c.beginPath(); c.moveTo(x0,y-h/2); c.lineTo(x0+n*w,y-h/2); for(let i=1;i<n;i++){ c.moveTo(x0+i*w,y-h/2-hE); c.lineTo(x0+i*w,y+h/2); } c.stroke();
-  /* le trait unités | dixièmes, plus épais et rouge, porte la virgule */
+  c.beginPath(); c.moveTo(x0,y-h/2); c.lineTo(x0+n*w,y-h/2); const iv=rangs.indexOf('u')+1; for(let i=1;i<n;i++){ if(i===iv) continue; c.moveTo(x0+i*w,y-h/2-hE); c.lineTo(x0+i*w,y+h/2); } c.stroke();
+  /* le trait unités | dixièmes, plus épais et rouge, porte la virgule ; il s'arrête au-dessus d'elle pour qu'on la reconnaisse */
   const iu=rangs.indexOf('u');
   if(iu>=0&&iu<n-1){ const xv=x0+(iu+1)*w;
-    c.strokeStyle=COUL_VIRGULE_ND; c.lineWidth=Math.max(5,w*.05); c.beginPath(); c.moveTo(xv,y-h/2-hE); c.lineTo(xv,y+h/2); c.stroke();
-    if(T>=tVirgule) ecrire(c,',',xv,y+h*.22,w*.75*zoom(T,tVirgule,.4),COUL_VIRGULE_ND); }
+    c.strokeStyle=COUL_VIRGULE_ND; c.lineWidth=Math.max(5,w*.05); c.beginPath(); c.moveTo(xv,y-h/2-hE); c.lineTo(xv,T>=tVirgule?y+h*.1:y+h/2); c.stroke();
+    if(T>=tVirgule) ecrire(c,',',xv,y+h*.08,w*.85*zoom(T,tVirgule,.4),COUL_VIRGULE_ND); }
   rangs.forEach((r,i)=>{ const s=chiffres[i]; if(s==null||s==='') return; const t=tCh?tCh[i]:0; if(T<t) return;
     ecrire(c,String(s),X[r],y+h*.04,w*.62*zoom(T,t,.4),coul||coulRangND(r)); });
   c.restore(); return X; }
