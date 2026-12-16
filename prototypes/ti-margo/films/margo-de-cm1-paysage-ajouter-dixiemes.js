@@ -130,7 +130,7 @@ FILMS['ajouter-dixiemes']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); if(T>=l1) ardoise(c);
     if(T>=ap){ /* ce que tu as appris */
-      ligneDe15P(c,T,-60,130,84,[{w:'+',t:aDi-.3,c:J},{n:'0,1',t:aDi-.3},{w:'→ le chiffre des dixièmes',t:aDx-.8,c:DI,k:.72}],{align:'left',jour:.28}); ligneDe15P(c,T,-60,255,84,[{w:'+',t:aCe-.3,c:J},{n:'0,01',t:aCe-.3},{w:'→ celui des centièmes',t:aCx-.8,c:CE,k:.72}],{align:'left',jour:.28});
+      ligneDe15P(c,T,-60,130,84,[{w:'+',t:aDi-.3,c:J},{n:'0,1',t:aDi-.3},{w:'→ le chiffre des dixièmes',t:aDx-.8,c:DI,k:.72}],{align:'left',jour:.28,max:1120}); ligneDe15P(c,T,-60,255,84,[{w:'+',t:aCe-.3,c:J},{n:'0,01',t:aCe-.3},{w:'→ celui des centièmes',t:aCx-.8,c:CE,k:.72}],{align:'left',jour:.28,max:1120});
       ligneDe15P(c,T,528,430,96,[{n:'10',t:aU,c:DI},{w:'dixièmes',t:aU,c:DI,k:.75},{w:'=',t:ma('font')},{n:'1',t:ma('une'),c:U},{w:'unité',t:ma('une'),c:U,k:.75}]);
       ligneDe15P(c,T,528,590,96,[{n:'10',t:aV,c:CE},{w:'centièmes',t:aV,c:CE,k:.75},{w:'=',t:ma('font',2)},{n:'1',t:ma('un',3),c:DI},{w:'dixième',t:ma('un',3),c:DI,k:.75}]); }
     else if(T>=rep2){ /* 2,45 − 0,05 = 2,40 */
@@ -143,11 +143,11 @@ FILMS['ajouter-dixiemes']=function(outils){
       et(c,T,tRe,`remise : 5${NBSP}centimes`,205,505,48,VERT); et(c,T,tQp,`le nouveau prix${NBSP}?`,205,630,54,ROSE,1); }
     else if(T>=rep1){ /* 1,38 + 0,1 = 1,48 */
       colonneDe15P(c,T,40,105,150,[{n:'1,38',t:rep1},{n:'1,48',t:tTr}],{lueurs:{di:lu(T,tCf,1e9)}});
-      texteDe15P(c,T,tCf,'dixièmes',410,90,44,DI); ligneDe15P(c,T,410,215,84,[{w:'3',t:tTr,c:DI},{w:'→',t:tQu-.3,c:J},{w:'4',t:tQu,c:DI}]);
+      texteDe15P(c,T,tCf,'dixièmes',410,90,44,DI); ligneDe15P(c,T,400,215,66,[{w:'3',t:tTr,c:DI},{w:'→',t:tQu-.3,c:J},{w:'4',t:tQu,c:DI}]);
       ligneDe15P(c,T,205,430,80,[{n:'1,38',t:tR-.4},{w:'+',t:tR-.4,c:J},{n:'0,1',t:tR-.4,c:DI},{w:'=',t:tR-.2},{n:'1,48',t:tR,c:OK}],{jour:.26});
       piegeDe15P(c,T,'B',-40,545,['+ 1 centième'],tB1,tBc-.5,tBc+.5,{taille:56}); piegeDe15P(c,T,'C',-40,645,['+ 1 unité'],tC1,tCu-.5,tCu+.6,{taille:56}); }
     else if(T>=q1){ /* les saucisses sur la balance */
-      const y=balanceDe15P(c,205,470,1.25,T>=tSc?`1,38${NBSP}kg`:'0'); saucissesDe15P(c,65,y-28,4,.98); saucissesDe15P(c,112,y-66,3,.98);
+      const y=balanceDe15P(c,205,470,1.25,T>=tSc?`1,38${NBSP}kg`:''); saucissesDe15P(c,65,y-28,4,.98); saucissesDe15P(c,112,y-66,3,.98);
       et(c,T,tDi,`+ 0,1${NBSP}kg`,205,92,74,VERT,1); et(c,T,tCb,`combien maintenant${NBSP}?`,205,610,45,ROSE,1); }
     else if(T>=l3){ /* on dépasse : 10 dixièmes = 1 unité */
       ligneDe15P(c,T,528,120,150,[{n:'0,95',t:t3z},{w:'+',t:t3p,c:J},{n:'0,1',t:t3d,c:OR},{w:'=',t:t3r-.2},{n:'1,05',t:t3r,rangs:true,lu:{0:lu(T,t3r,1e9)}}]);
@@ -168,7 +168,7 @@ FILMS['ajouter-dixiemes']=function(outils){
       c.strokeStyle='#868e96'; c.lineWidth=12; c.beginPath(); c.moveTo(-110,150); c.lineTo(150,150); c.stroke(); saucissesDe15P(c,-60,205,3,.95,true); saucissesDe15P(c,20,205,3,.95,true); c.save(); c.translate(112,262); c.rotate(-Math.PI/2); jambonDe15P(c,-60,0,.62); c.restore();
       mathisDe15P(c,300,790,1.16,T); c.fillStyle='#b98a5a'; c.strokeStyle='#7a5230'; c.lineWidth=6; c.beginPath(); c.roundRect(-120,540,1300,40,6); c.fill(); c.stroke(); c.fillStyle='#e9d3b4'; c.fillRect(-120,580,1300,160);
       jambonDe15P(c,600,478,.92); for(let k=0;k<3;k++) trancheDe15P(c,445-k*8,528-k*13,.62);
-      const b=balanceDe15P(c,935,540,.98,T>=tZe?`0,45${NBSP}kg`:'0'); for(let k=0;k<3;k++) trancheDe15P(c,925+(k%2)*24,b-16-k*22,.95);
+      const b=balanceDe15P(c,935,540,.98,T>=tZe?`0,45${NBSP}kg`:''); for(let k=0;k<3;k++) trancheDe15P(c,925+(k%2)*24,b-16-k*22,.95);
       et(c,T,finTitre,'Mathis',250,78,62,BLEU); et(c,T,tCh,'charcutier',600,78,62,VERT); if(T>=tJa) et(c,T,T<tCo?tJa:T<tBa?tCo:T<tZe?tBa:tZe,T<tSa?'les jambons':T<tCo?'les jambons, les saucisses':T<tBa?'les tranches':T<tZe?'sa balance affiche':`0,45${NBSP}kg`,700,658,T<tZe?52:66,ORANGE); }
     tab.maj(); }
 

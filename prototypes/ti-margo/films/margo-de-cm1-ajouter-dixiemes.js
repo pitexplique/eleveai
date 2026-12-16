@@ -107,7 +107,7 @@ FILMS['ajouter-dixiemes']=function(outils){
       if(T<tBa) et(c,T,tPe-.4,'le saut à la perche',680,70,60,BLEU); else et(c,T,tDe,`2,85${NBSP}m`,710,175,84,ROSE,1); }
     else if(T>=com){ /* à toi : un dixième de plus */
       stadeDe15(c,320); sautoirDe15(c,560,960,360,70,T>=tDi?112:132); margoDe15(c,200,388,1.05,T,{maillot:'#e03131'}); et(c,T,com+.2,`À toi${NBSP}!`,400,75,58,ORANGE); panneau(410,292);
-      ligneDe15(c,T,528,555,132,[{n:'2,9',t:com},{w:'m',t:com,k:.75},{w:'+',t:mc('monte'),c:J},{n:'0,1',t:tDi-.2,c:DI},{w:'m',t:tDi+.4,k:.75},{w:'=',t:tQl},{w:'?',t:tQl,c:RG}],{jour:.26}); }
+      ligneDe15(c,T,528,555,132,[{n:'2,9',t:com},{w:'m',t:com,k:.75},{w:'+',t:mc('monte'),c:J},{n:'0,1',t:tDi-.2,c:DI},{w:'m',t:tDi+.4,k:.75},{w:'=',t:tQl},{w:'?',t:tQl,c:RG}],{jour:.26,max:850}); }
     else if(T<rep){ /* la question : la barre monte de 5 cm */
       stadeDe15(c,320); const u=lisse((T-tMo)/1); sautoirDe15(c,560,960,360,70,146-24*u); margoDe15(c,200,388,1.05,T,{maillot:'#e03131'});
       if(T>=tMo){ c.strokeStyle=c.fillStyle='#c2255c'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(1010,182); c.lineTo(1010,108); c.stroke(); c.beginPath(); c.moveTo(1010,80); c.lineTo(990,114); c.lineTo(1030,114); c.closePath(); c.fill(); }
