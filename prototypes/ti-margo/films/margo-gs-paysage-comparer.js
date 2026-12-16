@@ -6,7 +6,7 @@
    Q1 : sept pneus noirs serrés, sept gris écartés → C (deux mains qui tapent).
    Q2 : le club de foot apporte sept vélos (ballon), l'école neuf (cartable) → B ; la bande 1 → 9, neuf vient après sept.
    Ceinture jaune. Compte à rebours 10 s. Rien à lire sauf les chiffres.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   GRANDS DESSINS (16/12 au soir) : caméra rapprochée pendant les questions (visible : x de -95 à 730).
    ============================================================ */
 
 FILMS['comparer']=function(outils){
@@ -65,9 +65,9 @@ FILMS['comparer']=function(outils){
       const l=lueur(k); if(l>0){ c.fillStyle=`rgba(255,212,59,${.7*Math.min(1,l)})`; c.beginPath(); c.roundRect(x-8,y-w*.5-8,w-4+16,w+16,14); c.fill(); }
       c.fillStyle='#fff'; c.strokeStyle='#1c7ed6'; c.lineWidth=4; c.beginPath(); c.roundRect(x,y-w*.5,w-6,w,10); c.fill(); c.stroke();
       if(montre(k)){ c.fillStyle=l>0?'#c2255c':'#1c7ed6'; c.font=`900 ${Math.round(w*.62)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(k),x+(w-6)/2,y+2); } } }
-  const flecheCO=(c,x0,x1,y,u)=>{ if(u<=0) return; const xe=x0+(x1-x0)*Math.min(1,u); c.strokeStyle='#e8590c'; c.fillStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(x0,y); c.quadraticCurveTo((x0+xe)/2,y-40,xe,y); c.stroke();
-    if(u>=1){ c.beginPath(); c.moveTo(x1,y); c.lineTo(x1-18,y-14); c.lineTo(x1-6,y-22); c.closePath(); c.fill(); } };
-  const flecheLongCO=(c,x0,x1,y)=>{ c.strokeStyle='#495057'; c.fillStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(x0+16,y); c.lineTo(x1-16,y); c.stroke();
+  const flecheCO=(c,x0,x1,y,u,h=90)=>{ if(u<=0) return; const xe=x0+(x1-x0)*Math.min(1,u); c.strokeStyle='#e8590c'; c.fillStyle='#e8590c'; c.lineWidth=10; c.beginPath(); c.moveTo(x0,y); c.quadraticCurveTo((x0+xe)/2,y-h,xe,y); c.stroke();
+    if(u>=1){ c.beginPath(); c.moveTo(x1+10,y+16); c.lineTo(x1-34,y-8); c.lineTo(x1+8,y-38); c.closePath(); c.fill(); } };
+  const flecheLongCO=(c,x0,x1,y)=>{ c.strokeStyle='#495057'; c.fillStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x0+16,y); c.lineTo(x1-16,y); c.stroke();
     for(const [x,d] of [[x0,1],[x1,-1]]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+d*22,y-12); c.lineTo(x+d*22,y+12); c.closePath(); c.fill(); } };
   function ballonCO(c,x,y,r){ c.fillStyle='#fff'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
     c.fillStyle='#212529'; c.beginPath(); for(let k=0;k<5;k++){ const a=-Math.PI/2+k*2*Math.PI/5; c.lineTo(x+Math.cos(a)*r*.38,y+Math.sin(a)*r*.38); } c.closePath(); c.fill(); }
@@ -75,78 +75,74 @@ FILMS['comparer']=function(outils){
     c.fillStyle='#e03131'; c.strokeStyle='#862e09'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h,12); c.fill(); c.stroke();
     c.fillStyle='#c92a2a'; c.beginPath(); c.roundRect(x-w/2,yBas-h,w,h*.45,[12,12,6,6]); c.fill(); c.stroke();
     c.fillStyle='#ffd43b'; c.fillRect(x-8,yBas-h*.6,16,14); c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.arc(x,yBas-h,w*.2,Math.PI,0); c.stroke(); }
-  function tapeCO(c,x,y,s,T){ const e=Math.abs(Math.sin(T*6))*40*s;
-    mainLeveeE(c,x-40*s-e,y,1.6*s,5,'#4dabf7',{a:.35}); mainLeveeE(c,x+40*s+e,y,1.6*s,5,'#4dabf7',{droite:false,a:-.35}); }
-
   /* ---------- les scènes ---------- */
-  const VR=[0,1,2,3,4,5].map(k=>[120+k*150,300]), VB=[0,1,2,3,4].map(k=>[120+k*187,580]);
-  function deuxRangees(c,T,{lR=()=>0,lB=()=>0}={}){ VR.forEach(([x,y],i)=>veloCO(c,x,y,1.05,'#e03131',{lueur:lR(i)})); VB.forEach(([x,y],i)=>veloCO(c,x,y,1.05,'#1c7ed6',{lueur:lB(i)})); }
+  const VR=[0,1,2,3,4,5].map(k=>[22+k*203,310]), VB=[0,1,2,3,4].map(k=>[22+k*254,670]);
+  const bulleR=(c,n,o)=>bulleNbGS(c,528,66,n,{r:58,...o}), bulleB=(c,n,o)=>bulleNbGS(c,528,422,n,{r:58,...o});
+  const borne=z=>Math.min(1.06,z);
+  function deuxRangees(c,{lR=()=>0,lB=()=>0,rouges=true,bleus=true}={}){
+    for(const [V,l,vu] of [[VR,lR,rouges],[VB,lB,bleus]]) if(vu) V.forEach(([x,y],i)=>halo(c,x,y-58,98,76,l(i)));
+    if(rouges) VR.forEach(([x,y])=>veloCO(c,x,y,1.4,'#e03131')); if(bleus) VB.forEach(([x,y])=>veloCO(c,x,y,1.4,'#1c7ed6')); }
+  /* la bande 1 → 6 en grand : cinq, puis six ; une flèche de l'un à l'autre */
+  function bande6(c,t5,t6,tF,T){ const w=184,x0=-21; bandeCO(c,x0,420,6,w,{montre:k=>(k===5&&T>=t5)||(k===6&&T>=t6),lueur:k=>k===6&&T>=t6||k===5&&T>=t5&&T<t6?1:0});
+    if(T>=tF) flecheCO(c,x0+4.5*w,x0+5.5*w,300,entreE(T,tF,tF+.6),130); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : deux rangées et leurs bulles ; la bande (le plus loin s'allume) ; deux mains qui tapent */
-      atelierCO(c,{outils:false});
-      if(T>=tPareilA) tapeCO(c,940,470,1,T);
-      if(T>=tChaqueA){ [0,1,2,3,4,5].forEach(k=>veloCO(c,70+k*58,300,.5,'#e03131')); [0,1,2,3,4].forEach(k=>veloCO(c,70+k*70,520,.5,'#1c7ed6')); bulleNbGS(c,220,190,6,{r:46,lueur:1}); bulleNbGS(c,210,420,5,{r:44}); }
-      if(T>=tApresA) bandeCO(c,470,620,6,52,{montre:()=>false,lueur:k=>k===6?1:0});
+      atelierCO(c,{sol:690,outils:false});
+      if(T<tApresA-1.6){ deuxRangees(c); if(T>=tChaqueA-.2){ const z=borne(zoom(T,tChaqueA-.2,.4)); bulleR(c,6,{z}); bulleB(c,5,{z}); } }
+      else bande6(c,0,0,tApresA,T);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=cmp){ /* 03 : six et cinq ; la bande : cinq, puis six ; six vient après cinq */
-      atelierCO(c,{outils:false});
-      deuxRangees(c,T,{lR:()=>T>=tPlusR3?1:0});
-      bulleNbGS(c,495,120,6,{r:56,lueur:T>=tSix3&&T<tCinq3?1:0}); bulleNbGS(c,495,430,5,{r:52,lueur:T>=tCinq3&&T<tCompte3?1:0});
-      if(T>=tCompte3){ const x0=330;
-        bandeCO(c,x0,668,6,66,{montre:k=>(k===5&&T>=tCinqB3)||(k===6&&T>=tSixB3),lueur:k=>(k===5&&T>=tCinqB3)||(k===6&&T>=tSixB3)?1:0});
-        if(T>=tApres3) flecheCO(c,x0+4*66+30,x0+5*66+30,628,entreE(T,tApres3,tApres3+.6)); }
+      atelierCO(c,{sol:690,outils:false});
+      if(T>=tCompte3-.3&&T<tPlusR3-.6) bande6(c,tCinqB3,tSixB3,tApres3,T);
+      else { deuxRangees(c,{lR:()=>T>=tPlusR3-.1?1:0}); bulleR(c,6,{lueur:T>=tSix3&&T<tCinq3||T>=tPlusR3-.1?1:0}); bulleB(c,5,{lueur:T>=tCinq3&&T<tCompte3?1:0}); }
       tab.maj(); return; }
     if(T>=yeu){ /* 01-02 : les deux rangées, presque pareilles ; je compte les rouges, puis les bleus */
-      atelierCO(c,{outils:false});
+      atelierCO(c,{sol:690,outils:false});
       const enC=T>=cpt;
-      VR.forEach(([x,y],i)=>{ if(T>=tRouges1-.2) veloCO(c,x,y,1.05,'#e03131',{lueur:enC&&T>=ditsR[i]?.35:0});
-        if(enC&&T>=touchR[i]-.05&&T<touchR[i]+.55) mainToucheGS(c,x+6,y-80,.85); });
-      VB.forEach(([x,y],i)=>{ if(T>=tBleus1-.2) veloCO(c,x,y,1.05,'#1c7ed6',{lueur:enC&&T>=ditsB[i]?.35:0});
-        if(enC&&T>=touchB[i]-.05&&T<touchB[i]+.55) mainToucheGS(c,x+6,y-80,.85); });
-      if(!enC&&T>=tPresque1){ flecheLongCO(c,VR[0][0]-70,VR[5][0]+70,330); flecheLongCO(c,VB[0][0]-70,VB[4][0]+70,610); }
+      deuxRangees(c,{rouges:T>=tRouges1-.2,bleus:T>=tBleus1-.2,lR:i=>enC&&T>=ditsR[i]?.5:0,lB:i=>enC&&T>=ditsB[i]?.5:0});
+      if(enC) for(const [V,t] of [[VR,touchR],[VB,touchB]]) V.forEach(([x,y],i)=>{ if(T>=t[i]-.05&&T<t[i]+.55) mainToucheGS(c,x+6,y-70,.6); });
+      if(!enC&&T>=tPresque1){ flecheLongCO(c,-76,1132,340); flecheLongCO(c,-76,1132,698); }
       if(enC){ const nR=nbDitGS(T,ditsR), nB=nbDitGS(T,ditsB);
-        if(nR) bulleNbGS(c,495,120,nR,{r:56,z:zoom(T,ditsR[nR-1],.45)});
-        if(nB) bulleNbGS(c,495,430,nB,{r:52,z:zoom(T,ditsB[nB-1],.45)}); }
+        if(nR) bulleR(c,nR,{z:borne(zoom(T,ditsR[nR-1],.45))});
+        if(nB) bulleB(c,nB,{z:borne(zoom(T,ditsB[nB-1],.45))}); }
       tab.maj(); return; }
     /* l'accroche : l'atelier, Amina, une roue sur l'établi, des vélos */
     atelierCO(c);
     c.fillStyle='#a0663a'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.roundRect(560,450,440,30,6); c.fill(); c.stroke(); c.fillStyle='#5c3317'; c.fillRect(580,480,20,140); c.fillRect(960,480,20,140);
-    roueCO(c,720,390,58);
-    if(T>=tVelos0){ veloCO(c,150,640,1.3*zoom(T,tVelos0,.4),'#e03131'); veloCO(c,320,640,1.3*zoom(T,tVelos0+.2,.4),'#1c7ed6'); }
-    if(T>=tAmina0){ const x=880, s=1; personneGS(c,x,660,s,{haut:'#495057',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tAmina0+.6&&T<tAmina0+2.2?.6:0});
+    roueCO(c,690,376,72);
+    if(T>=tVelos0){ veloCO(c,140,690,1.85*borne(zoom(T,tVelos0,.4)),'#e03131'); veloCO(c,405,690,1.85*borne(zoom(T,tVelos0+.2,.4)),'#1c7ed6'); }
+    if(T>=tAmina0){ c.save(); c.translate(870,712); c.scale(1.4,1.4); c.translate(-880,-660); const x=880, s=1; personneGS(c,x,660,s,{haut:'#495057',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tAmina0+.6&&T<tAmina0+2.2?.6:0});
       c.fillStyle='#8a5a2b'; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=3; c.beginPath(); c.roundRect(x-34,660-250,68,140,10); c.fill(); c.stroke();
-      c.save(); c.translate(x-82,660-200); c.rotate(-.5); c.strokeStyle='#adb5bd'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-70); c.stroke(); c.lineWidth=7; c.beginPath(); c.arc(0,-80,13,.7,5.6); c.stroke(); c.restore(); }
+      c.save(); c.translate(x-82,660-200); c.rotate(-.5); c.strokeStyle='#adb5bd'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-70); c.stroke(); c.lineWidth=7; c.beginPath(); c.arc(0,-80,13,.7,5.6); c.stroke(); c.restore(); c.restore(); }
     tab.maj();
   }
-  /* Q1 (x < 470) : sept pneus noirs serrés, sept pneus gris écartés */
-  const PN=[0,1,2,3,4,5,6].map(k=>[60+k*40,290]), PG=[0,1,2,3,4,5,6].map(k=>[40+k*66,580]);
-  function question1(c,T){ const enR=T>=r1; atelierCO(c,{sol:680,outils:false});
-    PN.forEach(([x,y],i)=>{ pneuCO(c,x,y,32,'#212529',{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsN[i]?.35:0)});
-      if(enR&&T>=touchN[i]-.05&&T<touchN[i]+.55) mainToucheGS(c,x+4,y-30,.8); });
-    PG.forEach(([x,y],i)=>{ pneuCO(c,x,y,32,'#868e96',{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsG[i]?.35:0)});
-      if(enR&&T>=touchG[i]-.05&&T<touchG[i]+.55) mainToucheGS(c,x+4,y-30,.8); });
+  /* Q1 : sept pneus noirs serrés, sept pneus gris écartés */
+  const PN=[0,1,2,3,4,5,6].map(k=>[10+k*96,285]), PG=[0,1,2,3,4,5,6].map(k=>[-44+k*114,650]);
+  function question1(c,T){ const enR=T>=r1; atelierCO(c,{sol:712,outils:false});
+    const l=(d,i)=>enR?(T>=tMeme1?1:T>=d[i]?.5:0):0;
+    PN.forEach(([x,y],i)=>halo(c,x,y,54,54,l(ditsN,i))); PG.forEach(([x,y],i)=>halo(c,x,y,54,54,l(ditsG,i)));
+    PN.forEach(([x,y])=>pneuCO(c,x,y,41,'#212529')); PG.forEach(([x,y])=>pneuCO(c,x,y,41,'#868e96'));
     if(!enR) return;
-    const nN=nbDitGS(T,ditsN), nG=nbDitGS(T,ditsG);
-    if(nN) bulleNbGS(c,180,150,nN,{r:54,z:zoom(T,ditsN[nN-1],.45),lueur:T>=tSeptF1?1:0});
-    if(nG) bulleNbGS(c,240,440,nG,{r:54,z:zoom(T,ditsG[nG-1],.45),lueur:T>=tSeptF1?1:0}); }
-  /* Q2 (x < 470) : l'entraîneur du club de foot (ballon) montre sept ; la maîtresse (cartable) montre neuf ; puis la bande 1 → 9 */
-  function question2(c,T){ const enR=T>=r2; atelierCO(c,{sol:690,outils:false});
+    for(const [P,t] of [[PN,touchN],[PG,touchG]]) P.forEach(([x,y],i)=>{ if(T>=t[i]-.05&&T<t[i]+.55) mainToucheGS(c,x+4,y-18,.6); });
+    const nN=nbDitGS(T,ditsN), nG=nbDitGS(T,ditsG), lu=T>=tSeptF1?1:0;
+    if(nN) bulleNbGS(c,300,76,nN,{r:62,z:borne(zoom(T,ditsN[nN-1],.45)),lueur:lu});
+    if(nG) bulleNbGS(c,300,438,nG,{r:62,z:borne(zoom(T,ditsG[nG-1],.45)),lueur:lu}); }
+  /* Q2 : le club de foot (ballon) : sept ; l'école (cartable) : neuf ; puis la bande 1 → 9 */
+  function question2(c,T){ const enR=T>=r2; atelierCO(c,{sol:712,outils:false});
     if(!enR){
-      if(T>=tSeptQ2){ bulleNbGS(c,120,80,7,{r:52,z:zoom(T,tSeptQ2,.45)}); mainsGS(c,120,330,7,.7,{manche:'#2f9e44'}); }
-      personneGS(c,120,690,.62,{haut:'#2f9e44',tablier:false,cheveux:'#5c3b1e',peau:'#e0a370'}); ballonCO(c,200,664,26);
-      if(T>=tNeufQ2){ bulleNbGS(c,350,80,9,{r:52,z:zoom(T,tNeufQ2,.45)}); mainsGS(c,350,330,9,.7,{manche:'#e64980'}); }
-      personneGS(c,350,690,.62,{haut:'#e64980',tablier:false,cheveux:'#212529',peau:'#8d5524'}); cartableCO(c,430,690,60);
+      if(T>=tSeptQ2){ bulleNbGS(c,112,86,7,{r:72,z:borne(zoom(T,tSeptQ2,.45))}); mainsGS(c,112,405,7,1.35,{manche:'#2f9e44'}); }
+      if(T>=tNeufQ2){ bulleNbGS(c,508,86,9,{r:72,z:borne(zoom(T,tNeufQ2,.45))}); mainsGS(c,508,405,9,1.35,{manche:'#e64980'}); }
+      ballonCO(c,112,600,96); cartableCO(c,508,694,210);
       return; }
-    /* la réponse : la bulle 7 et son ballon, la bulle 9 et son cartable ; la bande 1 → 9 qui s'allume au rythme de la voix */
-    bulleNbGS(c,120,110,7,{r:56,lueur:T>=tApres2&&T<tNeufF2?.6:0}); ballonCO(c,120,240,40);
-    bulleNbGS(c,350,110,9,{r:56,lueur:T>=tApres2?1:0}); cartableCO(c,350,290,90,{lueur:T>=tPlusF2?1:0});
-    const w=50, x0=10, n=nbDitGS(T,ditsBande);
-    bandeCO(c,x0,470,9,w,{montre:k=>k<=n,lueur:k=>(k===7&&T>=ditsBande[6])||(k===9&&T>=ditsBande[8])?1:(k===n&&T<ditsBande[k-1]+.5?.6:0)});
-    if(T>=tApres2) flecheCO(c,x0+6*w+22,x0+8*w+22,430,entreE(T,tApres2,tApres2+.7));
-    personneGS(c,350,700,.42,{haut:'#e64980',tablier:false,cheveux:'#212529',peau:'#8d5524',bras:T>=tPlusF2?.8:0}); }
+    /* la réponse : le ballon et sept, le cartable et neuf ; la bande 1 → 9 qui s'allume au rythme de la voix */
+    ballonCO(c,10,130,84); bulleNbGS(c,190,130,7,{r:72,lueur:T>=tApres2&&T<tNeufF2?1:0});
+    cartableCO(c,438,206,170,{lueur:T>=tPlusF2?1:0}); bulleNbGS(c,620,130,9,{r:72,lueur:T>=tApres2?1:0});
+    const w=86, x0=-84, n=nbDitGS(T,ditsBande);
+    bandeCO(c,x0,520,9,w,{montre:k=>k<=n,lueur:k=>(k===7&&T>=ditsBande[6])||(k===9&&T>=ditsBande[8])?1:(k===n&&T<ditsBande[k-1]+.5?.6:0)});
+    if(T>=tApres2) flecheCO(c,x0+6.5*w,x0+8.5*w,430,entreE(T,tApres2,tApres2+.7),140); }
 
   /* les choix en dessins */
   const svgPneu=k=>`<svg width="90" height="90" viewBox="0 0 90 90" style="vertical-align:middle"><circle cx="45" cy="45" r="32" fill="none" stroke="${k}" stroke-width="20"/></svg>`;
@@ -186,6 +182,10 @@ FILMS['comparer']=function(outils){
       else if(T<ap) g.fier();
       else if(T<f) g.montre();
       else g.ouvre();
+
+      /* pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ */
+      if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; }
+      else scene.cacherOmbre=false;
 
       if(window.MINI){ scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; P.jaw=.62; g.fier(); }
     } };
