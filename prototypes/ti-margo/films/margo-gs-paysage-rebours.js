@@ -25,7 +25,7 @@ FILMS['rebours']=function(outils){
   const finTitre=m0('stade')-.3;
 
   /* ---------- dessins locaux (suffixe RB) ---------- */
-  function stadeRB(c,{yP=430,tribune=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(970,70,44,0,7); c.fill();
+  function stadeRB(c,{yP=430,tribune=true,soleil=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120); if(soleil){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(970,70,44,0,7); c.fill(); }
     if(tribune){ c.fillStyle='#adb5bd'; c.fillRect(-200,yP-190,1456,130); for(let k=0;k<87;k++){ c.fillStyle=['#ff8787','#74c0fc','#ffe066','#8ce99a','#fff'][(k*7+(k/29|0))%5]; c.beginPath(); c.arc(-112+k%29*45+(k/29|0)*14,yP-168+(k/29|0)*38,13,0,7); c.fill(); } }
     c.fillStyle='#69db7c'; c.fillRect(-200,yP-60,1456,70); c.fillStyle='#d9480f'; c.fillRect(-200,yP,1456,600); c.strokeStyle='#fff'; c.lineWidth=5; for(let y=yP+6;y<760;y+=74){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); } }
   /* Sofia : survêtement bleu, sifflet autour du cou */
@@ -48,7 +48,7 @@ FILMS['rebours']=function(outils){
         else { mainsCT(c,528,610,T>=tFoisA?8:9,1.6); const n=Math.max(2,6-Math.max(0,Math.floor((T-tEnvA)/.9))); bandeCT(c,T,-42,230,1,6,190,{},k=>k===n?1:0); if(n<6) flecheCT(c,caseCT(-42,1,190,n+1),caseCT(-42,1,190,n),122,1,{h:40}); } }
       else { const n=doigts(T,DA); mainsCT(c,250,540,n,2.6); bulleNbGS(c,860,320,n,{r:190,z:Math.min(1.1,zoom(T,DA[10-n],.4)),lueur:.5}); }
       tab.maj(); return; }
-    if(T>=q2){ const enR=T>=r2, v=enR?{...Q2,7:R2[7],5:t5f}:Q2, w=138,x0=-96, yB=196; stadeRB(c,{yP:470,tribune:false});
+    if(T>=q2){ const enR=T>=r2, v=enR?{...Q2,7:R2[7],5:t5f}:Q2, w=138,x0=-96, yB=196; stadeRB(c,{yP:470,tribune:false,soleil:false});
       const der=k=>{ if(!enR) return k===7&&T>=tOublie?.5:(T>=(Q2[k]??1e9)&&T<Q2[k]+.6?1:0); if(T>=t5f) return k===5?.7:0; if(T>=t9f) return k===9?.7:0; if(k===7&&T>=R2[7]) return 1; return T>=(R2[k]??1e9)&&T<R2[k]+.6?1:0; };
       bandeCT(c,T,x0,yB,5,10,w,v,der);
       if(T>=tOublie&&(!enR||T<R2[7])) etiquetteME(c,'?',caseCT(x0,5,w,7),yB,66,{z:zoom(T,tOublie,.4),coul:'#c2255c'});
@@ -56,7 +56,7 @@ FILMS['rebours']=function(outils){
       else if(T<t9f) flecheCT(c,caseCT(x0,5,w,8),caseCT(x0,5,w,7),yB-80,entreE(T,R2[7]-.3,R2[7]+.1),{h:42});
       sofiaRB(c,60,706,1,{bras:.7}); eleveG(c,330,700,2.8,'#ff6b6b',{k:1}); eleveG(c,560,700,2.8,'#51cf66',{k:2});
       tab.maj(); return; }
-    if(T>=q1){ const enR=T>=r1; stadeRB(c,{yP:560,tribune:false});
+    if(T>=q1){ const enR=T>=r1; stadeRB(c,{yP:560,tribune:false,soleil:false});
       const n=enR?(T>=t5r?5:T>=t6r?6:7):(T>=t6q?6:7);
       if(T>=t7q) bulleNbGS(c,30,102,7,{r:86,z:Math.min(1.1,zoom(T,enR?t7r:t7q,.4))}); if(T>=t6q) bulleNbGS(c,270,102,6,{r:86,z:Math.min(1.1,zoom(T,enR?t6r:t6q,.4))});
       if(enR&&T>=t5r) bulleNbGS(c,510,102,5,{r:90,z:Math.min(1.1,zoom(T,t5r,.4)),lueur:1}); else if(T>=tQuel1) demandeCT(c,510,102,86,zoom(T,enR?0:tQuel1,.4));
