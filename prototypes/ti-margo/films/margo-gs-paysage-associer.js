@@ -144,19 +144,21 @@ FILMS['associer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : des poissons, des doigts, le dire, le chiffre, reliés */
       portAS(c,T,{yQuai:120,bateau:false});
-      if(T>=tObjetsA){ caisseAS(c,190,340,250,230,{z:zoom(T,tObjetsA,.45),lueur:lu(T,tObjetsA)||(T>=tMemeA?1:0)});
-        if(T>=tObjetsA+.2) rangerAS(3,190,340,250,230).forEach(([x,y,L,d],i)=>poissonAS(c,x,y,L*.9,COUL_POISSON[i],{dir:1,T,k:i})); }
-      if(T>=tDoigtsA) mainLeveeE(c,528,460,2,3,'#4dabf7',{lueur:lu(T,tDoigtsA)||(T>=tMemeA?.7:0)});
+      /* les trois dessins sont là dès le début, pâles ; chacun s'allume quand la voix le dit */
+      const pale=(t,f)=>{ c.save(); c.globalAlpha=T>=t?1:.3; f(T>=t?zoom(T,t,.45):1); c.restore(); };
+      pale(tObjetsA,z=>{ caisseAS(c,190,340,250,230,{z,lueur:lu(T,tObjetsA)||(T>=tMemeA?1:0)});
+        rangerAS(3,190,340,250,230).forEach(([x,y,L,d],i)=>poissonAS(c,x,y,L*.9,COUL_POISSON[i],{dir:1,T,k:i})); });
+      pale(tDoigtsA,()=>mainLeveeE(c,528,460,2,3,'#4dabf7',{lueur:lu(T,tDoigtsA)||(T>=tMemeA?.7:0)}));
       if(T>=tDireA) direAS(c,528,120,.9,{z:zoom(T,tDireA,.45),lueur:lu(T,tDireA)});
-      if(T>=tChiffreA) ardoiseAS(c,866,340,240,200,{txt:'3',z:zoom(T,tChiffreA,.45),lueur:lu(T,tChiffreA)||(T>=tMemeA?1:0)});
+      pale(tChiffreA,z=>ardoiseAS(c,866,340,240,200,{txt:T>=tChiffreA?'3':'',z,lueur:lu(T,tChiffreA)||(T>=tMemeA?1:0)}));
       if(T>=tMemeA){ lienE(c,[330,340],[440,340],entreE(T,tMemeA,tMemeA+.5),'#ffd43b'); lienE(c,[616,340],[730,340],entreE(T,tMemeA+.2,tMemeA+.7),'#ffd43b'); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=qu){ /* 03 : le quai, dix caisses rangées ; chaque chiffre paraît quand il est dit */
       portAS(c,T,{yQuai:-40,bateau:false});
-      for(let k=0;k<10;k++){ const x=118+(k%5)*205, y=k<5?165:455, u=douxE(entreE(T,tCaisses3-.3+k*.12,tCaisses3+.4+k*.12));
-        if(u<=0) continue; const dx=-(1-u)*1200, gl=lu(T,dits3[k],1.1);
+      for(let k=0;k<10;k++){ const x=118+(k%5)*205, y=k<5?165:455, u=douxE(entreE(T,qu+k*.1,qu+.7+k*.1));
+        if(u<=0) continue; const dx=-(1-u)*260, gl=lu(T,dits3[k],1.1);
         caisseAS(c,x+dx,y,180,140,{lueur:gl});
         rangerAS(k+1,x+dx,y,180,140).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L,COUL_POISSON[(i+k)%10],{dir:d,T,k:i+k}));
         ardoiseAS(c,x+dx,y+112,k===9?110:92,78,{txt:T>=dits3[k]?String(k+1):'',z:1,ficelle:true,lueur:gl}); }

@@ -87,7 +87,7 @@ FILMS['associer']=function(outils){
     `<ellipse cx="0" cy="-122" rx="50" ry="42" fill="#8c5a2b"/><path d="M-28 -150 L-46 -186 L-46 -136 Z M28 -150 L46 -186 L46 -136 Z" fill="#8c5a2b"/>`+
     `<circle cx="-21" cy="-125" r="20" fill="#ffd43b"/><circle cx="21" cy="-125" r="20" fill="#ffd43b"/><circle cx="-21" cy="-124" r="9" fill="#212529"/><circle cx="21" cy="-124" r="9" fill="#212529"/>`+
     `<path d="M-7 -104 L7 -104 L0 -90 Z" fill="#f08c00"/></g>`+
-    [[58,170],[100,128],[232,128],[274,170]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="13" ry="10" transform="rotate(-25)" fill="#ffd43b"/><rect x="9" y="-50" width="5" height="50" fill="#ffd43b"/><path d="M14 -50 Q32 -40 26 -18 Q24 -34 14 -36 Z" fill="#ffd43b"/></g>`).join('')+`</svg>`;
+    [[44,178],[86,132],[246,132],[288,178]].map(([x,y])=>`<g transform="translate(${x} ${y})"><ellipse rx="13" ry="10" transform="rotate(-25)" fill="#ffd43b"/><rect x="9" y="-50" width="5" height="50" fill="#ffd43b"/><path d="M14 -50 Q32 -40 26 -18 Q24 -34 14 -36 Z" fill="#ffd43b"/></g>`).join('')+`</svg>`;
   poserMiniature(outils,q-.3,`Combien de<br>« hou »${NBSP}?`,miniD);
   return { clips,FIN,titre:'Le hibou de la nuit',ceinture:0,finTitre,groupes,finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
