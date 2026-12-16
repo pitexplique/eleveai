@@ -59,7 +59,7 @@ function tasEF02P(n,cx,cy,rx,ry){ const l=[]; for(let k=0;k<n;k++){ const a=Math
   const u=a-Math.floor(a), v=b-Math.floor(b), ang=u*2*Math.PI, rr=Math.sqrt(v); l.push([cx+Math.cos(ang)*rx*rr,cy+Math.sin(ang)*ry*rr]); } return l.sort((p,q)=>p[1]-q[1]); }
 
 FILMS['diviseur']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':14.05,'01-ranger':12.38,'02-diviseur':11.77,'03-reste':10.27,'04-question':18.1,'04b-reponse':13.54,
     '05-question':23.2,'05b-reponse':14.51,'06-appris':11.98,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-ranger':1.2,'02-diviseur':1.2,'03-reste':1.4,

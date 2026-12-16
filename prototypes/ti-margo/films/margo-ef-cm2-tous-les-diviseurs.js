@@ -30,7 +30,7 @@ function gymEF03(c,x,y,s=1,coul='#e64980',T=0){ c.save(); c.translate(x,y); c.sc
 function rangsEF03(c,x,y,r,n,p,coul,u=1){ if(u<=0) return; c.save(); c.globalAlpha=Math.min(1,u); for(let j=0;j<r;j++) for(let i=0;i<n;i++){ c.fillStyle=coul; c.beginPath(); c.arc(x+i*p,y+j*p,p*.36,0,7); c.fill(); } c.restore(); }
 
 FILMS['tous-les-diviseurs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':7.07,'01-question':15.93,'01b-reponse':13.08,'02-commentaire':6.58,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

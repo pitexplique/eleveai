@@ -63,7 +63,7 @@ function ligneEF05P(c,T,t,txt,x,y,taille,coul,maxW=1060){ if(T<t) return; c.save
   const k=Math.min(zoom(T,t,.2),maxW/w); ecrire(c,txt,x,y,taille*k,coul,'left'); c.restore(); }
 
 FILMS['multiples-communs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.44,'01-sauts':11.59,'02-rencontre':9.18,'03-methode':12.81,'04-question':20.36,'04b-reponse':16.21,
     '05-question':17.14,'05b-reponse':15.49,'06-appris':13.03,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-sauts':1.2,'02-rencontre':1.2,'03-methode':1.4,

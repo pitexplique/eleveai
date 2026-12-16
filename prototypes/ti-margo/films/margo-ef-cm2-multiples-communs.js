@@ -25,7 +25,7 @@ function sautEF05(c,a,b,y,h,coul,u=1){ if(u<=0) return; c.save(); c.strokeStyle=
   if(u>=1){ c.fillStyle=coul; c.beginPath(); c.moveTo(b,y-4); c.lineTo(b-14,y-18); c.lineTo(b+4,y-20); c.closePath(); c.fill(); } c.restore(); }
 
 FILMS['multiples-communs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.16,'01-question':14.34,'01b-reponse':15.12,'02-commentaire':7.8,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

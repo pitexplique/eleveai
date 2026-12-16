@@ -34,7 +34,7 @@ function chasubleEF04(c,x,y,h,coul='#40c057'){ c.save(); c.translate(x,y); const
 function grilleEF04(c,n,cols,x,y,p,dessin){ for(let k=0;k<n;k++) dessin(x+(k%cols)*p,y+Math.floor(k/cols)*p); }
 
 FILMS['diviseurs-communs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.27,'01-question':11.76,'01b-reponse':16.07,'02-commentaire':7.71,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

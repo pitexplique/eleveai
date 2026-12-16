@@ -48,7 +48,7 @@ function ligneEF03P(c,T,t,txt,x,y,taille,coul,maxW=1060){ if(T<t) return; c.save
 function paireEF03P(c,T,t0,t1,a,b,x,y,taille,coul){ if(T<t0) return; formuleEF03P(c,T,[[t0,a],[t1,' – '],[t1,b]],x,y,taille,{coul}); }
 
 FILMS['tous-les-diviseurs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':12.27,'01-rectangles':11.8,'02-paires':9.55,'03-arret':11.89,'04-question':19.5,'04b-reponse':12.7,
     '05-question':14.61,'05b-reponse':10.91,'06-appris':16.38,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-rectangles':1.2,'02-paires':1.2,'03-arret':1.4,

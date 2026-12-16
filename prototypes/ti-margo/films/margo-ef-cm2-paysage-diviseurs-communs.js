@@ -74,7 +74,7 @@ function ligneEF04P(c,T,t,txt,x,y,taille,coul,maxW=1060){ if(T<t) return; c.save
   const k=Math.min(zoom(T,t,.2),maxW/w); ecrire(c,txt,x,y,taille*k,coul,'left'); c.restore(); }
 
 FILMS['diviseurs-communs']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':12.99,'01-listes':17.35,'02-communs':8.54,'03-plus-grand':7.14,'04-question':19.09,'04b-reponse':13.94,
     '05-question':17.19,'05b-reponse':16.34,'06-appris':10.54,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-listes':1.2,'02-communs':1.2,'03-plus-grand':1.4,

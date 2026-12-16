@@ -36,7 +36,7 @@ function manchotEF02(c,x,y,s=1,T=0){ c.save(); c.translate(x,y); c.scale(s,s); c
   c.fillStyle='#f08c00'; c.beginPath(); c.moveTo(-3,-52); c.lineTo(3,-52); c.lineTo(0,-46); c.closePath(); c.fill(); c.restore(); }
 
 FILMS['diviseur']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':8.0,'01-question':13.7,'01b-reponse':14.06,'02-commentaire':7.78,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

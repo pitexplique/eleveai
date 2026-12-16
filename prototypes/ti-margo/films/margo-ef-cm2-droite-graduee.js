@@ -21,7 +21,7 @@ function formuleEF01(c,T,parts,x,y,taille,{coul='#212529',fond='#fff9db',lueur=0
   c.fillStyle=coul; c.textAlign='left'; c.textBaseline='middle'; let xx=x-W/2;
   parts.forEach((p,i)=>{ if(T>=p[0]) c.fillText(p[1],xx,y+taille*.04); xx+=ws[i]; }); c.restore(); }
 /* La mer : le ciel, le soleil, les vagues */
-function merEF01(c,T){ c.fillStyle='#a5d8ff'; c.fillRect(-200,-200,1456,900); c.fillStyle='#ffe066'; c.beginPath(); c.arc(930,110,54,0,7); c.fill();
+function merEF01(c,T){ c.fillStyle='#a5d8ff'; c.fillRect(-200,-200,1456,900); c.fillStyle='#ffe066'; c.beginPath(); c.arc(985,92,44,0,7); c.fill();
   c.fillStyle='#1c7ed6'; c.fillRect(-200,470,1456,400); c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4;
   for(let k=0;k<4;k++){ const y=510+k*55; c.beginPath(); for(let x=-40;x<=1100;x+=20) c.lineTo(x,y+6*Math.sin(x/40+T*2+k)); c.stroke(); } }
 /* La STERNE : corps blanc, calotte noire, bec rouge, queue fourchue ; (x, y) = le centre du corps, s ≈ 1 → 150 px d'envergure */
@@ -48,7 +48,7 @@ function bateauEF01(c,x,y,s,T){ c.save(); c.translate(x,y+4*Math.sin(T*2)); c.sc
   c.fillStyle='#fff'; c.fillRect(-140,-30,280,10); c.restore(); }
 
 FILMS['droite-graduee']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.88,'01-question':17.39,'01b-reponse':15.22,'02-commentaire':10.69,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -91,13 +91,14 @@ FILMS['droite-graduee']=function(outils){
     const xs=droiteNA(c,T,X0,X1,YD,20,{ecrits:ec,taille:46,
       lueurs:enC?(T>=t40C?{10:1}:{}):(enR&&T>=t72?{18:1}:{}),
       pasLueur:enQ?(i=>i>=15&&T>=tCinqQ+(i-15)*.12?.7:0):(enR?(i=>i>=15&&i<15+kR?.85:(T>=tCinq&&T<tSoix&&i>=15?.5:0)):null)});
-    if(enC){ sterneEF01(c,xs(13),330,.8,T,0);
+    const repere=i=>{ c.save(); c.setLineDash([7,6]); c.strokeStyle='#ffd43b'; c.lineWidth=4; c.beginPath(); c.moveTo(xs(i),346); c.lineTo(xs(i),372); c.stroke(); c.restore(); };
+    if(enC){ sterneEF01(c,xs(13),330,.8,T,0); repere(13);
       if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,200,90,58,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=t52C) etiquetteME(c,N('52 000'),xs(13),190,54,{z:zoom(T,t52C,.45),coul:BLEU});
       if(T>=tCombienC) etiquetteLignesEF01(c,['combien de petites graduations',`après ${N('40 000')}${NBSP}?`],528,630,44,{z:zoom(T,tCombienC,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
-    sterneEF01(c,xs(18),330,.8,T,0);
-    if(enQ){ if(T>=tCinqQ) etiquetteME(c,'5 petits espaces',xs(17.5),180,50,{z:zoom(T,tCinqQ,.45),coul:ORANGE});
+    sterneEF01(c,xs(18),330,.8,T,0); repere(18);
+    if(enQ){ if(T>=tCinqQ) etiquetteME(c,'5 petits espaces',700,196,50,{z:zoom(T,tCinqQ,.45),coul:ORANGE});
       if(T>=tOuQ) etiquetteME(c,`où${NBSP}?`,xs(18),610,60,{z:zoom(T,tOuQ,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
     /* la réponse : le pas, puis 60 000 + 3 × 4 000 */

@@ -64,7 +64,7 @@ function pointEF01P(c,x,y,lettre,coul='#e03131',u=1){ if(u<=0) return; c.save();
   c.restore(); ecrire(c,lettre,x,y-48,44*Math.min(1.2,u),coul==='#e03131'?CRAIE.faux:coul); }
 
 FILMS['droite-graduee']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':12.16,'01-nombres':14.49,'02-pas':15.34,'03-lire':13.61,'04-question':17.95,'04b-reponse':16.59,
     '05-question':23.57,'05b-reponse':16.88,'06-appris':17.18,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-nombres':1.2,'02-pas':1.2,'03-lire':1.4,
