@@ -39,8 +39,8 @@ FILMS['doubles']=function(outils){
     if(T>=com){ c.fillStyle='#e9c79b'; c.fillRect(-200,-200,1456,1120); c.strokeStyle='#cfa56f'; c.lineWidth=4; for(let y=-140;y<900;y+=84){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); } for(let k=0;k<26;k++){ const x=-180+k*57, y=-140+((k*5)%13)*84; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+84); c.stroke(); }
       c.fillStyle='#74a892'; c.strokeStyle='#3b6b58'; c.lineWidth=6; c.beginPath(); c.roundRect(24,318,568,372,18); c.fill(); c.stroke(); c.strokeStyle='#d3f0e3'; c.lineWidth=5; c.setLineDash([16,12]); c.beginPath(); c.roundRect(40,334,536,340,12); c.stroke(); c.setLineDash([]);
       paireCC(c,170,504,1.3,'#e03131',T>=tDe&&T<tCi-.3?.6:0); paireCC(c,446,504,1.3,'#1c7ed6',T>=tDe2&&T<tCi-.3?.6:0); if(T>=tDe) bulleNbGS(c,170,190,2,{r:88,z:zoom(T,tDe,.4)}); if(T>=tDe2) bulleNbGS(c,446,190,2,{r:88,z:zoom(T,tDe2,.4)});
-      if(T>=tCi-.3){ const z=Math.min(1,zoom(T,tCi-.3,.4)); mainLeveeE(c,740,640,1.75*z,5,'#fcc419',{lueur:T<tEcrivez?.8:0}); } if(T>=tCi2-.3){ const z=Math.min(1,zoom(T,tCi2-.3,.4)); mainLeveeE(c,926,640,1.75*z,5,'#fcc419',{droite:false,lueur:T<tEcrivez?.8:0}); } if(T>=tCi) bulleNbGS(c,740,284,5,{r:58,z:zoom(T,tCi,.4)}); if(T>=tCi2) bulleNbGS(c,926,284,5,{r:58,z:zoom(T,tCi2,.4)});
-      if(T>=tComC) demandeCT(c,833,108,88,zoom(T,tComC,.4)); tab.maj(); return; }
+      if(T>=tCi-.3){ const z=Math.min(1,zoom(T,tCi-.3,.4)); mainLeveeE(c,740,640,1.75*z,5,'#fcc419',{lueur:T<tEcrivez?.8:0}); } if(T>=tCi2-.3){ const z=Math.min(1,zoom(T,tCi2-.3,.4)); mainLeveeE(c,926,640,1.75*z,5,'#fcc419',{droite:false,lueur:T<tEcrivez?.8:0}); } if(T>=tCi) bulleNbGS(c,740,298,5,{r:56,z:zoom(T,tCi,.4)}); if(T>=tCi2) bulleNbGS(c,926,298,5,{r:56,z:zoom(T,tCi2,.4)});
+      if(T>=tComC) demandeCT(c,833,100,80,zoom(T,tComC,.4)); tab.maj(); return; }
     feuilleCC(c); roseeCC(c,92,610,40); roseeCC(c,150,540,20); roseeCC(c,985,96,34); roseeCC(c,930,150,16); roseeCC(c,60,300,18);
     const enR=T>=r, n=enR?nbDitGS(T,D):0;
     if(T<q){ /* elle grimpe, puis s'arrête sous la loupe */ const u=douxE(entreE(T,acc,tPoints-.3)), v=entreE(T,tPoints-.4,tPoints+.3); coccinelleCC(c,500,880-510*u,1.22,{T:u<1?T:0,lp:g=>T>=tPoints-.1&&T<tMeme-.2?.95:T>=tMeme-.2?.95*(Math.floor((T-tMeme+.2)/.65)%2===(g<0?0:1)):0}); if(v>0&&T<tMeme-.3){ loupeE(c,500,392,290,{z:v}); } tab.maj(); return; }
@@ -49,8 +49,8 @@ FILMS['doubles']=function(outils){
     else { const av=T>=tSeule-.1, lg=T>=tHuit-.3?0:av?.95:T>=tTT-.1?.95:n===1?.95:0, ld=av?0:T>=tT2-.1?.95:0;
       coccinelleCC(c,500+260*w,370-1100*w,1.22*(1-.35*w),{lg,ld,T:fly>0?T:0,a:Math.min(1,fly*5),rot:.25*w,lp:(g,i)=>av||T>=tTT-.1?0:g<0?(n===1?0:n>1?.45:0):n===i+2?1:n>i+2?.5:0}); }
     if(!enR&&T>=tComb) demandeCT(c,122,116,92,zoom(T,tComb,.4));
-    if(n&&T<tVol+.6){ const av=T>=tSeule-.1, h=T>=tHuit-.1, g=av?GRIS:'#1c7ed6', k=h?(T>=tQQ-.3?4:3):3; if(!av) bulleNbGS(c,122,116,2+n,{r:92,z:zoom(T,T>=tS?tS:D[n-1],.4),lueur:n===4?1:0}); else if(h) bulleNbGS(c,122,116,8,{r:92,z:zoom(T,tHuit,.4),coul:GRIS}); else if(T>=tSeule) bulleNbGS(c,122,116,3,{r:92,z:zoom(T,tSeule,.4),coul:GRIS});
-      mainLeveeE(c,880,668,.97,k,g,{lueur:!av&&(n===1||T>=tTT-.1)?.8:0}); mainLeveeE(c,990,668,.97,h?k:av?0:n-1,g,{droite:false,lueur:!av&&n>1&&(T<tTT-.1||T>=tT2-.1)?.8:0}); }
+    if(n&&T<tVol+.6){ const av=T>=tSeule-.1, h=T>=tHuit-.1, g=av?GRIS:'#1c7ed6', k=h?4:3; if(!av) bulleNbGS(c,122,116,2+n,{r:92,z:zoom(T,T>=tS?tS:D[n-1],.4),lueur:n===4?1:0}); else if(h) bulleNbGS(c,122,116,8,{r:92,z:zoom(T,tHuit,.4),coul:GRIS}); else if(T>=tSeule) bulleNbGS(c,122,116,3,{r:92,z:zoom(T,tSeule,.4),coul:GRIS});
+      mainLeveeE(c,858,664,1.15,k,g,{lueur:!av&&(n===1||T>=tTT-.1)?.8:0}); mainLeveeE(c,988,664,1.15,h?k:av?0:n-1,g,{droite:false,lueur:!av&&n>1&&(T<tTT-.1||T>=tT2-.1)?.8:0}); }
     tab.maj(); }
 
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR:com,phrase:phraseCT(`🐞 …${NBSP}?`,[tComb,tComb+.6]),pause:phraseCT('✋',[mq('Lève')]),
