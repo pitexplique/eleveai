@@ -22,7 +22,7 @@ FILMS['position']=function(){
 
   function dessiner(T){
     if(T>=j){ K.debut('salon');
-      if(T<tAs){ coussinMA(fond,880,650,390,R); coussinMA(fond,1580,650,390,B); const u=douxE(entreE(T,tD-.2,tD+.9)); doudouMA(fond,1230,(-12+732*u),2,'ours',{lueur:lueurMA(T,tD+1,tD+2.4)}); }
+      if(T<tAs){ coussinMA(fond,880,650,390,R); coussinMA(fond,1580,650,390,B); const u=douxE(entreE(T,tD-.2,tD+.9)); doudouMA(fond,1230,(-160+880*u),2,'ours',{lueur:lueurMA(T,tD+1,tD+2.4)}); }
       else { personneMS(fond,860,720,1.06,{coul:'#c2557a',peau:'#e8b48c',chev:'#6b4226',coupe:'chignon',assis:true}); personneMS(fond,1600,720,1.06,{coul:'#d98a2b',peau:'#8d5a35',chev:'#2a1c14',coupe:'court',assis:true});
         const z=zoom(T,tAs+.5,.3); if(z>0){ lueurMS(fond,1230,560,230,290,lueurMA(T,tAs+1,tAs+3)); personneMS(fond,1230,720,.78*Math.min(1.06,z),{coul:'#3f9d7a',peau:'#c98f62',chev:'#2a1c14',coupe:'boucles',assis:true,pantalon:'#5f7fb0'}); } }
       K.nuit(T); return; }
