@@ -84,3 +84,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   séries `films/margo-mu-cm2[-paysage].json/.js` (relisent aussi `tableauND` de `margo-dessins-cm1-nombres.js`), sorties `manim/sorties/margo-mu/<num>-cm2-<ep>/` ;
   dates 29/12/2028 → 06/01/2029 RÉSERVÉES. Consignes : `side-session-notes/local_92174a7c-…/cm2-fin/consignes-filles-lot3.md` (fille E 21-25, fille F 26-29),
   après le feu vert du chef.
+- [ ] 16/12 (mère n° 3) : voix du lot 4 écrites (`SCRIPTS-ti-margo-cm2-division.md` ; 11 micros n° 30-40, 33 questions 11 A / 11 B / 11 C,
+  verifier-voix.py sans erreur, trios décimaux contrôlés à la main ; 11 métiers manuels nouveaux, grep à 0), SOUMISES à Frédéric.
+  ⛔ Aucun JSON, WAV ni rendu avant son « go ».
