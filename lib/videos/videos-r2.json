@@ -27627,5 +27627,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_multiples_communs&display=simple"
+ },
+ "margo-gs-bande": {
+  "fichier": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-paysage.mp4",
+  "poster": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-paysage-miniature.vignette.webp",
+  "titre": "Les carreaux de la carreleuse : quel nombre manque ? — Ti Margo — épisode 22 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande&display=simple"
+ },
+ "margo-gs-bande-short": {
+  "fichier": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-short.mp4",
+  "poster": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/22-gs-bande/eleveai-maths-margo-gs-bande-short-miniature.vignette.webp",
+  "titre": "Les pierres de la rivière : quel nombre est effacé ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande&display=simple"
  }
 }
