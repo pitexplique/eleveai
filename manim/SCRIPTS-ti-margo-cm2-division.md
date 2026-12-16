@@ -12,9 +12,10 @@ noisettes, canoës, télésiège) ; le CM1 (lot 5, `margo-mu-cm1`) n'est pas enc
 
 Règles suivies (les mêmes qu'aux lots 1 à 3) :
 - Ti Margo raconte (« je »). Chaque paysage : quelqu'un qui travaille, métier MANUEL, la question vient de son travail : emballeuse, porcher,
-  riziculteur, retoucheuse, écailler, trieuse, vulcanisateur, safranière, crémière, fontainier, foreuse (6 femmes, 5 hommes). Contrôlé le 16/12 par
-  grep -i sur le TEXTE ENTIER des `manim/SCRIPTS-ti-margo-*.md` : emballeu, porcher, rizicult, retoucheu, écailler, trieuse, vulcanis, safrani,
-  crémière, fontaini, foreuse → 0 occurrence chacun. Aucun lieu nommé dans les paysages.
+  fermier, retoucheuse, matelot, trieuse, garagiste, concierge, crémière, chauffeur de taxi, foreuse (6 femmes, 5 hommes). Le 16/12, Frédéric a
+  trouvé trop rares riziculteur, écailler, vulcanisateur, safranière, fontainier : remplacés par des métiers courants. Contrôlé le 16/12 par
+  grep -i sur le TEXTE ENTIER des `manim/SCRIPTS-ti-margo-*.md` : emballeu, porcher, retoucheu, matelot, trieuse, concierge, crémière,
+  taxi, foreuse → 0 occurrence chacun ; fermier (CP et problèmes) et garagiste y sont seulement cités. Aucun lieu nommé dans les paysages.
 - Shorts : sport (escalade, golf, biathlon, bobsleigh, curling) ou nature (castors, pandas, marmottes, pélicans, poulpe, loutre de mer) ; grep → 0
   occurrence chacun. Aucune touche réunionnaise dans ce lot (letchis déjà 14 fois dans les scripts ; le lot 2 en a une : la série reste vers 4 %).
 - À l'écran : « ÷ » (voix « divisé par ») ; la potence de la division posée, chiffre par chiffre, restes en petit et en rouge, le 0 du quotient en
@@ -32,23 +33,23 @@ Règles suivies (les mêmes qu'aux lots 1 à 3) :
 - Leçons du CE2 et du CM1 : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; espaces des milliers INSÉCABLES dans les films (« 1 248 »).
 
-État : écrit le 16/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : écrit le 16/12/2026, « go » de Frédéric le 16/12, après le remplacement de cinq métiers trop rares.
 
-Séries prévues : `margo-dv-cm2` (shorts) et `margo-dv-cm2-paysage`. YouTube : une paire par jour, du 07/01/2029 au 17/01/2029 (pré-réservé le 16/12
+Séries prévues : `margo-dv-cm2` (shorts) et `margo-dv-cm2-paysage`. YouTube : une paire par jour, du 07/01/2029 au 17/01/2029 (RÉSERVÉ le 16/12
 dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 30 à 40.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |
 |---|---|---|---|---|---|---|
 | 30 | `division_sens` | division-sens | Les biscuits de l'emballeuse | Les castors | C, A · B | 07/01/2029 |
 | 31 | `division_lien_multiplication` | division-multiplication | Les porcelets du porcher | L'escalade | A, B · C | 08/01/2029 |
-| 32 | `division_posee` | division-posee | Les sacs du riziculteur | Le golf | B, C · A | 09/01/2029 |
+| 32 | `division_posee` | division-posee | Les sacs du fermier | Le golf | B, C · A | 09/01/2029 |
 | 33 | `division_decimale_posee` | division-apres-virgule | Le tissu de la retoucheuse | Les pandas | C, B · A | 10/01/2029 |
-| 34 | `division_decimale_dividende` | diviser-decimal | Les bourriches de l'écailler | Le biathlon | A, C · B | 11/01/2029 |
+| 34 | `division_decimale_dividende` | diviser-decimal | Les poissons du matelot | Le biathlon | A, C · B | 11/01/2029 |
 | 35 | `division_reste` | division-reste | Les bouteilles de la trieuse | Le bobsleigh | B, A · C | 12/01/2029 |
-| 36 | `division_probleme` | probleme-division | Les pneus du vulcanisateur | Les marmottes | C, A · B | 13/01/2029 |
-| 37 | `division_defi` | division-defi | Les fleurs de la safranière | Les pélicans | A, B · C | 14/01/2029 |
+| 36 | `division_probleme` | probleme-division | Les pneus du garagiste | Les marmottes | C, A · B | 13/01/2029 |
+| 37 | `division_defi` | division-defi | Le courrier de la concierge | Les pélicans | A, B · C | 14/01/2029 |
 | 38 | `calcul_diviser_4_8` | diviser-4-8 | Le beurre de la crémière | Le poulpe | B, C · A | 15/01/2029 |
-| 39 | `calcul_moitie_impair` | moitie-impair | Les tuyaux du fontainier | Le curling | C, B · A | 16/01/2029 |
+| 39 | `calcul_moitie_impair` | moitie-impair | Les trajets du chauffeur de taxi | Le curling | C, B · A | 16/01/2029 |
 | 40 | `calcul_moitie_decimal` | moitie-decimal | Le puits de la foreuse | La loutre de mer | A, C · B | 17/01/2029 |
 
 ---
@@ -109,16 +110,16 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 32 — `division_posee` — « Poser une division simple »
 
-### Paysage (≈ 1 min 30) — « Les sacs du riziculteur »
+### Paysage (≈ 1 min 30) — « Les sacs du fermier »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Une rizière en terrasses ; Tom, chapeau de paille, les bottes dans l'eau ; puis un hangar avec un gros tas de riz et des sacs. | Salut ! Tom est riziculteur : il fait pousser le riz dans des champs inondés, puis il le récolte et le met en sacs. |
-| 01-poser | « 1 248 kg de riz » ; « 4 sacs » ; « 1 248 ÷ 4 » posé en potence. | Il a mille deux cent quarante-huit kilos de riz à partager en quatre gros sacs. Je pose mille deux cent quarante-huit divisé par quatre. |
+| 00-accroche | Un champ de blé doré ; Tom, chapeau de paille, salopette et bottes ; puis une grange avec un gros tas de blé et des sacs. | Salut ! Tom est fermier : il sème le blé, le récolte en été, puis il le met en sacs. |
+| 01-poser | « 1 248 kg de blé » ; « 4 sacs » ; « 1 248 ÷ 4 » posé en potence. | Il a mille deux cent quarante-huit kilos de blé à partager en quatre gros sacs. Je pose mille deux cent quarante-huit divisé par quatre. |
 | 02-etapes | Dans la potence : « 12 centaines ÷ 4 = 3 » ; « 4 dizaines ÷ 4 = 1 » ; « 8 unités ÷ 4 = 2 » ; « 312 ». | Douze centaines divisé par quatre, trois. Quatre dizaines divisé par quatre, un. Huit unités divisé par quatre, deux. Trois cent douze kilos par sac. |
 | 03-verifier | « 312 × 4 = 1 248 ✔ ». | Je vérifie : trois cent douze fois quatre, mille deux cent quarante-huit. C'est juste ! |
 | 04-question | « 624 kg, 6 sacs » ; « 624 ÷ 6 = ? ». Choix A « 618 », B « 104 », C « 3 744 ». | Question ! Tom partage six cent vingt-quatre kilos en six sacs. Combien par sac ? A : six cent dix-huit. B : cent quatre. C : trois mille sept cent quarante-quatre. Mets pause, et choisis ! |
 | 04b-reponse | La potence : « 6 centaines ÷ 6 = 1 » ; « 2 dizaines : moins que 6 → 0 » (0 rouge) ; « 24 unités ÷ 6 = 4 » ; « 104 » ; sous A : « 624 − 6 » ; sous C : « 624 × 6 » ; le choix B s'éclaire. | Réponse B ! Six centaines divisé par six, un. Deux dizaines, c'est moins que six : j'écris zéro. Vingt-quatre unités divisé par six, quatre. Cent quatre kilos ! A soustrait, et C multiplie ! |
-| 05-question | « 852 kg ; petits sacs de 3 kg » ; « 852 ÷ 3 = ? ». Choix A « 210 », B « 2 556 », C « 284 ». | Question ! Tom remplit des petits sacs de trois kilos avec huit cent cinquante-deux kilos de riz. Combien de petits sacs ? A : deux cent dix. B : deux mille cinq cent cinquante-six. C : deux cent quatre-vingt-quatre. Mets pause, et choisis ! |
+| 05-question | « 852 kg ; petits sacs de 3 kg » ; « 852 ÷ 3 = ? ». Choix A « 210 », B « 2 556 », C « 284 ». | Question ! Tom remplit des petits sacs de trois kilos avec huit cent cinquante-deux kilos de blé. Combien de petits sacs ? A : deux cent dix. B : deux mille cinq cent cinquante-six. C : deux cent quatre-vingt-quatre. Mets pause, et choisis ! |
 | 05b-reponse | La potence : « 8 ÷ 3 = 2, reste 2 » ; « 25 ÷ 3 = 8, reste 1 » ; « 12 ÷ 3 = 4 » ; restes en rouge ; « 284 » ; sous A : « restes oubliés » ; sous B : « 852 × 3 » ; le choix C s'éclaire. | Réponse C ! Huit centaines divisé par trois, deux, il reste deux. Je les descends avec le cinq : vingt-cinq divisé par trois, huit, il reste un. Douze divisé par trois, quatre. Deux cent quatre-vingt-quatre sacs ! A oublie les restes, et B multiplie ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « 1. centaines, puis dizaines, puis unités » ; « 2. un reste passe au rang suivant » ; « 3. un rang trop petit : j'écris 0 » ; « 312 × 4 = 1 248 ». | Pour poser une division, je partage les centaines, puis les dizaines, puis les unités. Un reste passe au rang suivant. Si un rang est trop petit, j'écris zéro. Et je vérifie par une multiplication : trois cent douze fois quatre, mille deux cent quarante-huit. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
@@ -163,16 +164,16 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 34 — `division_decimale_dividende` — « Diviser un nombre décimal par un entier »
 
-### Paysage (≈ 1 min 30) — « Les bourriches de l'écailler »
+### Paysage (≈ 1 min 30) — « Les poissons du matelot »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un étal de fruits de mer ; Yanis, tablier ciré et gant épais, ouvre des huîtres au couteau ; des bourriches en bois empilées. | Salut ! Yanis est écailler : il ouvre les huîtres et prépare les plateaux de fruits de mer. Il les range dans des bourriches, des paniers en bois. |
-| 01-poser | « 12,6 kg d'huîtres » ; « 3 bourriches » ; « 12,6 ÷ 3 » posé en potence. | Il a douze virgule six kilos d'huîtres à partager en trois bourriches égales. |
+| 00-accroche | Le pont d'un bateau de pêche ; Yanis, ciré jaune et bottes, remonte le filet ; des caisses bleues empilées et une balance. | Salut ! Yanis est matelot : il travaille sur un bateau de pêche. Il remonte les filets, trie les poissons et les range dans des caisses. |
+| 01-poser | « 12,6 kg de poissons » ; « 3 caisses » ; « 12,6 ÷ 3 » posé en potence. | Il a douze virgule six kilos de poissons à partager en trois caisses, autant dans chacune. |
 | 02-calcul | « 12 ÷ 3 = 4 » ; la virgule rouge au quotient : « 4, » ; « 6 dixièmes ÷ 3 = 2 dixièmes » ; « 4,2 kg ». | Douze unités divisé par trois, quatre. J'arrive à la virgule : je la place au quotient. Six dixièmes divisé par trois, deux dixièmes. Quatre virgule deux kilos. |
 | 03-verifier | « 4,2 × 3 = 12,6 ✔ ». | Je vérifie : quatre virgule deux fois trois, douze virgule six ! |
-| 04-question | « 8,4 kg » ; « 4 bourriches » ; « 8,4 ÷ 4 = ? ». Choix A « 2,1 », B « 21 », C « 2,4 ». | Question ! Huit virgule quatre kilos d'huîtres, en quatre bourriches égales. Combien par bourriche ? A : deux virgule un. B : vingt et un. C : deux virgule quatre. Mets pause, et choisis ! |
+| 04-question | « 8,4 kg de sardines » ; « 4 caisses » ; « 8,4 ÷ 4 = ? ». Choix A « 2,1 », B « 21 », C « 2,4 ». | Question ! Huit virgule quatre kilos de sardines, en quatre caisses, autant dans chacune. Combien par caisse ? A : deux virgule un. B : vingt et un. C : deux virgule quatre. Mets pause, et choisis ! |
 | 04b-reponse | « 8 ÷ 4 = 2 » ; « 4 dixièmes ÷ 4 = 1 dixième » ; « 2,1 » ; sous B : « virgule oubliée » ; sous C : « dixièmes pas divisés » ; le choix A s'éclaire. | Réponse A ! Huit divisé par quatre, deux ; virgule ; quatre dixièmes divisé par quatre, un dixième. Deux virgule un kilos ! B oublie la virgule, et C ne divise pas les dixièmes ! |
-| 05-question | « 7,5 kg de crevettes » ; « 3 plateaux » ; « 7,5 ÷ 3 = ? ». Choix A « 25 », B « 0,25 », C « 2,5 ». | Question ! Yanis partage sept virgule cinq kilos de crevettes sur trois plateaux égaux. Combien par plateau ? A : vingt-cinq. B : zéro virgule vingt-cinq. C : deux virgule cinq. Mets pause, et choisis ! |
+| 05-question | « 7,5 kg de crevettes » ; « 3 seaux » ; « 7,5 ÷ 3 = ? ». Choix A « 25 », B « 0,25 », C « 2,5 ». | Question ! Yanis partage sept virgule cinq kilos de crevettes dans trois seaux, autant dans chacun. Combien par seau ? A : vingt-cinq. B : zéro virgule vingt-cinq. C : deux virgule cinq. Mets pause, et choisis ! |
 | 05b-reponse | « 7 ÷ 3 = 2, reste 1 » ; « 1 unité + 5 dixièmes = 15 dixièmes ; 15 ÷ 3 = 5 » ; « 2,5 » ; sous A : « virgule oubliée » ; sous B : « virgule trop tôt » ; le choix C s'éclaire. | Réponse C ! Sept divisé par trois, deux, il reste un. Virgule. Le reste un et les cinq dixièmes font quinze dixièmes : quinze divisé par trois, cinq. Deux virgule cinq kilos ! A oublie la virgule, et B la place trop tôt ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « je divise comme d'habitude » ; « à la virgule du dividende → virgule au quotient » ; « 12,6 ÷ 3 = 4,2 ». | Pour diviser un décimal par un entier, je divise comme d'habitude. Quand j'arrive à la virgule du dividende, je place la virgule au quotient. Douze virgule six divisé par trois, quatre virgule deux. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
@@ -217,10 +218,10 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 36 — `division_probleme` — « Utiliser la division dans un problème »
 
-### Paysage (≈ 1 min 30) — « Les pneus du vulcanisateur »
+### Paysage (≈ 1 min 30) — « Les pneus du garagiste »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un atelier de pneus ; Malik, combinaison noire, démonte un pneu sur une machine ; des piles de pneus neufs. | Salut ! Malik est vulcanisateur : il change et répare les pneus des voitures et des camions. |
+| 00-accroche | Un garage ; une voiture sur le pont ; Malik, combinaison bleue, démonte un pneu sur une machine ; des piles de pneus neufs. | Salut ! Malik est garagiste : il répare les voitures et les camions, et il change leurs pneus. |
 | 01-groupes | « 148 pneus » ; « 4 par voiture » ; « 148 ÷ 4 = 37 voitures ». | Il a reçu cent quarante-huit pneus neufs. Une voiture en prend quatre. Combien de voitures ? Je fais des groupes de quatre : cent quarante-huit divisé par quatre, trente-sept voitures. |
 | 02-mots | Les mots « partager », « répartir », « combien de groupes » en couleur. | Les mots « partager », « répartir », « combien de groupes » annoncent souvent une division. |
 | 03-sens | « 148 + 4 ✘ » ; « 148 × 4 ✘ » ; « 148 ÷ 4 ✔ ». | Ajouter ou multiplier donnerait plus de voitures que de pneus : ça n'a pas de sens. |
@@ -244,16 +245,16 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 37 — `division_defi` — « Résoudre un défi de division »
 
-### Paysage (≈ 1 min 30) — « Les fleurs de la safranière »
+### Paysage (≈ 1 min 30) — « Le courrier de la concierge »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un champ de fleurs violettes à l'aube ; Lucie, panier au bras, cueille les fleurs une à une ; sur une table, elle retire des filaments rouges. | Salut ! Lucie est safranière : elle cueille des fleurs violettes et en retire trois petits filaments rouges, le safran, une épice très précieuse. Aujourd'hui, un défi en deux étapes ! |
-| 01-etape1 | « matin : 96 fleurs » ; « après-midi : 84 fleurs » ; « 96 + 84 = 180 fleurs ». | Le matin, elle cueille quatre-vingt-seize fleurs ; l'après-midi, quatre-vingt-quatre. En tout : cent quatre-vingts fleurs. |
-| 02-etape2 | « paniers de 12 fleurs » ; « 180 ÷ 12 = 15 paniers ». | Elle les range en paniers de douze. Cent quatre-vingts divisé par douze : quinze paniers. |
+| 00-accroche | Le hall d'un grand immeuble ; Lucie, blouse et trousseau de clés, un balai contre le mur, glisse des lettres dans les boîtes. | Salut ! Lucie est concierge : elle nettoie l'immeuble, change les ampoules et distribue le courrier. Aujourd'hui, un défi en deux étapes ! |
+| 01-etape1 | « matin : 96 lettres » ; « après-midi : 84 lettres » ; « 96 + 84 = 180 lettres ». | Le matin, elle reçoit quatre-vingt-seize lettres ; l'après-midi, quatre-vingt-quatre. En tout : cent quatre-vingts lettres. |
+| 02-etape2 | « paquets de 12 lettres » ; « 180 ÷ 12 = 15 paquets ». | Elle les range en paquets de douze. Cent quatre-vingts divisé par douze : quinze paquets. |
 | 03-verifier | « 12 × 15 = 180 ✔ ». | Je vérifie : douze fois quinze, cent quatre-vingts ! |
-| 04-question | « 120 fleurs » ; « 3 filaments par fleur » ; « tubes de 40 filaments ». Choix A « 9 », B « 3 », C « 360 ». | Question ! Lucie a cent vingt fleurs, et chaque fleur donne trois filaments. Elle les met dans des tubes de quarante filaments. Combien de tubes ? A : neuf. B : trois. C : trois cent soixante. Mets pause, et choisis ! |
-| 04b-reponse | « 120 × 3 = 360 filaments » ; « 360 ÷ 40 = 9 tubes » ; sous B : « 120 ÷ 40 : filaments oubliés » ; sous C : « étape 2 oubliée » ; le choix A s'éclaire. | Réponse A ! D'abord les filaments : cent vingt fois trois, trois cent soixante. Puis les tubes : trois cent soixante divisé par quarante, neuf. B oublie les trois filaments, et C s'arrête à la première étape ! |
-| 05-question | « 9 tubes à 15 € » ; « l'argent en 3 parts égales ». Choix A « 135 », B « 45 », C « 405 ». | Question ! Lucie vend neuf tubes à quinze euros. Elle partage l'argent en trois parts égales. Combien vaut une part ? A : cent trente-cinq. B : quarante-cinq. C : quatre cent cinq. Mets pause, et choisis ! |
+| 04-question | « 120 boîtes aux lettres » ; « 3 journaux par boîte » ; « paquets de 40 journaux ». Choix A « 9 », B « 3 », C « 360 ». | Question ! Lucie glisse trois journaux dans chacune des cent vingt boîtes aux lettres. Les journaux arrivent par paquets de quarante. Combien de paquets lui faut-il ? A : neuf. B : trois. C : trois cent soixante. Mets pause, et choisis ! |
+| 04b-reponse | « 120 × 3 = 360 journaux » ; « 360 ÷ 40 = 9 paquets » ; sous B : « 120 ÷ 40 : étape 1 oubliée » ; sous C : « étape 2 oubliée » ; le choix A s'éclaire. | Réponse A ! D'abord les journaux : cent vingt fois trois, trois cent soixante. Puis les paquets : trois cent soixante divisé par quarante, neuf. B oublie la première étape, et C oublie la deuxième ! |
+| 05-question | « 9 ampoules à 15 € » ; « 3 immeubles, la même part ». Choix A « 135 », B « 45 », C « 405 ». | Question ! Lucie achète neuf grosses ampoules à quinze euros l'une. Trois immeubles partagent la dépense, la même part chacun. Combien paie un immeuble ? A : cent trente-cinq. B : quarante-cinq. C : quatre cent cinq. Mets pause, et choisis ! |
 | 05b-reponse | « 9 × 15 = 135 € » ; « 135 ÷ 3 = 45 € » ; sous A : « étape 2 oubliée » ; sous C : « 135 × 3 » ; le choix B s'éclaire. | Réponse B ! Neuf fois quinze, cent trente-cinq euros. Partagés en trois : cent trente-cinq divisé par trois, quarante-cinq euros. A s'arrête à la première étape, et C multiplie au lieu de diviser ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « 1. je découpe le défi en étapes » ; « 2. je choisis l'opération à chaque étape » ; « 3. je vérifie par une multiplication ». | Pour un défi, je découpe en étapes, et je choisis l'opération à chaque étape. À la fin, je vérifie par une multiplication. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
@@ -298,17 +299,17 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 39 — `calcul_moitie_impair` — « Connaître la moitié d'un nombre impair »
 
-### Paysage (≈ 1 min 30) — « Les tuyaux du fontainier »
+### Paysage (≈ 1 min 30) — « Les trajets du chauffeur de taxi »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Une rue en travaux ; Paul, casque et bottes, au fond d'une tranchée, raccorde des tuyaux d'eau ; un compteur. | Salut ! Paul est fontainier : il pose et répare les tuyaux qui amènent l'eau potable jusqu'aux maisons. |
-| 01-moitie | « 37 m de tuyau » coupé en 2 ; « 37 = 36 + 1 » ; « moitié de 36 : 18 » ; « moitié de 1 : 0,5 » ; « 18,5 m ». | Il coupe un tuyau de trente-sept mètres en deux morceaux égaux. Trente-sept, c'est trente-six plus un. La moitié de trente-six, dix-huit ; la moitié de un, zéro virgule cinq. Dix-huit virgule cinq mètres. |
+| 00-accroche | Une station de taxis ; Paul, casquette, charge une valise dans le coffre de son taxi ; l'enseigne « TAXI » allumée sur le toit. | Salut ! Paul est chauffeur de taxi : il charge les valises et conduit ses clients à la gare, à l'hôpital ou à la maison. |
+| 01-moitie | Une route avec l'aller et le retour ; « aller-retour : 37 km » ; « 37 = 36 + 1 » ; « moitié de 36 : 18 » ; « moitié de 1 : 0,5 » ; « 18,5 km ». | Un aller-retour fait trente-sept kilomètres. L'aller, c'est la moitié. Trente-sept, c'est trente-six plus un. La moitié de trente-six, dix-huit ; la moitié de un, zéro virgule cinq. Dix-huit virgule cinq kilomètres. |
 | 02-impair | « impair : la moitié finit par ,5 » ; « moitié de 7 = 3,5 ». | Un nombre impair ne se coupe pas en deux nombres entiers : sa moitié finit toujours par virgule cinq. La moitié de sept, trois virgule cinq. |
 | 03-verifier | « 18,5 + 18,5 = 37 ✔ ». | Je vérifie : dix-huit virgule cinq plus dix-huit virgule cinq, trente-sept ! |
-| 04-question | « 15 L » ; « 2 bidons égaux ». Choix A « 7 », B « 8 », C « 7,5 ». | Question ! Paul vide un seau de quinze litres dans deux bidons, autant dans chacun. Combien de litres par bidon ? A : sept. B : huit. C : sept virgule cinq. Mets pause, et choisis ! |
-| 04b-reponse | « 15 = 14 + 1 » ; « 7 + 0,5 = 7,5 » ; sous A : « il manque 0,5 » ; sous B : « 8 + 8 = 16 : trop » ; le choix C s'éclaire. | Réponse C ! Quinze, c'est quatorze plus un : sept, plus zéro virgule cinq, sept virgule cinq litres. A oublie le demi-litre, et B ferait seize litres en tout ! |
-| 05-question | « 53 m » coupés en 2. Choix A « 26,1 », B « 26,5 », C « 26 ». | Question ! Une canalisation de cinquante-trois mètres est coupée en deux moitiés. Combien mesure chaque moitié ? A : vingt-six virgule un. B : vingt-six virgule cinq. C : vingt-six. Mets pause, et choisis ! |
-| 05b-reponse | « 53 = 52 + 1 » ; « 26 + 0,5 = 26,5 » ; sous A : « le reste 1 écrit après la virgule » ; sous C : « il manque 0,5 » ; le choix B s'éclaire. | Réponse B ! Cinquante-trois, c'est cinquante-deux plus un : vingt-six, plus zéro virgule cinq, vingt-six virgule cinq mètres. A écrit le reste après la virgule, et C oublie le demi-mètre ! |
+| 04-question | « course : 15 € » ; « 2 clients, la même part ». Choix A « 7 », B « 8 », C « 7,5 ». | Question ! Une course coûte quinze euros. Deux clients la partagent, la même part chacun. Combien paie chaque client ? A : sept. B : huit. C : sept virgule cinq. Mets pause, et choisis ! |
+| 04b-reponse | « 15 = 14 + 1 » ; « 7 + 0,5 = 7,5 » ; sous A : « il manque 0,5 » ; sous B : « 8 + 8 = 16 : trop » ; le choix C s'éclaire. | Réponse C ! Quinze, c'est quatorze plus un : sept, plus zéro virgule cinq, sept virgule cinq euros. A oublie zéro virgule cinq, et B ferait seize euros en tout ! |
+| 05-question | « aller-retour : 53 km » ; « l'aller : ? ». Choix A « 26,1 », B « 26,5 », C « 26 ». | Question ! Un autre aller-retour fait cinquante-trois kilomètres. Combien de kilomètres fait l'aller ? A : vingt-six virgule un. B : vingt-six virgule cinq. C : vingt-six. Mets pause, et choisis ! |
+| 05b-reponse | « 53 = 52 + 1 » ; « 26 + 0,5 = 26,5 » ; sous A : « le reste 1 écrit après la virgule » ; sous C : « il manque 0,5 » ; le choix B s'éclaire. | Réponse B ! Cinquante-trois, c'est cinquante-deux plus un : vingt-six, plus zéro virgule cinq, vingt-six virgule cinq kilomètres. A écrit le reste après la virgule, et C oublie le demi-kilomètre ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « la moitié d'un impair finit par ,5 » ; « 37 = 36 + 1 → 18 + 0,5 = 18,5 ». | La moitié d'un nombre impair finit par virgule cinq. Trente-sept, c'est trente-six plus un : dix-huit, plus zéro virgule cinq, dix-huit virgule cinq. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
