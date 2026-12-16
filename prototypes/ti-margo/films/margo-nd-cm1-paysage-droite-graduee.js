@@ -193,7 +193,7 @@ FILMS['droite-graduee']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Le camion-citerne'),qa('de Karim est ici.'),qa('Quel nombre'),qa(`repère-t-il${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); qb.jusque('Karim'); const phrase2=[qb('Karim doit planter un piquet'),phraseE('à'+NBSP+N('2 800')+NBSP+'mètres.',[mq2('à')])]; qb.saute(6); phrase2.push(qb('À quel point,'),qb(`A, B, ou C${NBSP}?`));
+  qb(`Question${NBSP}!`); qb.jusque('Karim'); const phrase2=[qb('Karim doit planter'),qb('un piquet'),phraseE('à'+NBSP+N('2 800')+NBSP+'mètres.',[mq2('à')])]; qb.saute(6); phrase2.push(qb('À quel point,'),qb(`A, B, ou C${NBSP}?`));
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
