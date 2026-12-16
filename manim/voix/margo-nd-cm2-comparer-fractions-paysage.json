@@ -2,10 +2,10 @@
   "00-accroche": "Salut ! Clara est pompière : elle éteint les feux et secourt les gens. Dans son camion, il y a deux réservoirs d'eau.",
   "01-deux": "Le premier est rempli aux sept dixièmes ; le second, aux soixante-cinq centièmes. Lequel contient le plus d'eau ?",
   "02-comparer": "Je mets les deux en centièmes : sept dixièmes, c'est soixante-dix centièmes. Soixante-dix centièmes est plus grand que soixante-cinq centièmes : le premier contient le plus.",
-  "03-encadrer": "Pour encadrer trois cent quarante-sept centièmes, je l'écris en décimal : trois virgule quarante-sept. Il est entre trois et quatre.",
+  "03-encadrer": "Pour encadrer trois cent quarante-sept centièmes, je l'écris en décimal : trois virgule quarante-sept . Il est entre trois et quatre.",
   "04-question": "Question ! Le tuyau rouge fait quatre dixièmes de kilomètre, le jaune trente-huit centièmes, le bleu quatre cent cinq millièmes. Lequel est le plus long ? A : le rouge. B : le jaune. C : le bleu. Mets pause, et choisis !",
   "04b-reponse": "Réponse C ! En millièmes : quatre cents, trois cent quatre-vingts, quatre cent cinq. Le bleu est le plus long. A n'a que quatre cents millièmes, et B est le plus court !",
-  "05-question": "Question ! La grande échelle monte à deux cent cinquante-six dixièmes de mètre. Entre quels entiers ? A : deux cent cinquante-six et deux cent cinquante-sept. B : vingt-cinq et vingt-six. C : deux mille cinq cent soixante et deux mille cinq cent soixante et un. Mets pause, et choisis !",
+  "05-question": "Question ! La grande échelle monte à deux cent cinquante-six dixièmes de mètre. Entre quels entiers ? A : deux cent cinquante-six et deux cent cinquante-sept . B : vingt-cinq et vingt-six. C : deux mille cinq cent soixante et deux mille cinq cent soixante et un. Mets pause, et choisis !",
   "05b-reponse": "Réponse B ! Deux cent cinquante-six dixièmes, c'est vingt-cinq virgule six : entre vingt-cinq et vingt-six mètres. A oublie la virgule, et C multiplie par dix au lieu de diviser !",
   "06-appris": "Pour comparer des fractions décimales, je leur donne le même dénominateur : sept dixièmes, c'est soixante-dix centièmes, plus grand que soixante-cinq centièmes. Pour encadrer, je passe au décimal : trois cent quarante-sept centièmes, trois virgule quarante-sept, entre trois et quatre.",
   "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"

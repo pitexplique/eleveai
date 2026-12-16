@@ -2,6 +2,6 @@
   "00-accroche": "Salut ! Ce paresseux grimpe tout doucement dans son arbre. À quelle hauteur est-il ? C'est une énigme !",
   "01-question": "Question ! Si je double sa hauteur, et que j'ajoute cinq, je trouve quarante et un. À quelle hauteur est-il ? A : vingt-trois mètres. B : dix-huit mètres. C : trente-six mètres. Mets pause, et choisis !",
   "01b-reponse": "Réponse B ! À l'envers : quarante et un moins cinq, trente-six. La moitié, dix-huit mètres ! A ajoute cinq au lieu de l'enlever, et C oublie de prendre la moitié.",
-  "02-commentaire": "À toi : je triple sa hauteur, j'ajoute deux, et je trouve quarante-sept. À quelle hauteur est-il ? Réponds en commentaire !",
+  "02-commentaire": "À toi : je triple sa hauteur, j'ajoute deux, et je trouve quarante-sept . À quelle hauteur est-il ? Réponds en commentaire !",
   "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
 }

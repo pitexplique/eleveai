@@ -3,7 +3,7 @@
   "01-moitie": "Un aller-retour fait trente-sept kilomètres. L'aller, c'est la moitié. Trente-sept, c'est trente-six plus un. La moitié de trente-six, dix-huit ; la moitié de un, zéro virgule cinq. Dix-huit virgule cinq kilomètres.",
   "02-impair": "Un nombre impair ne se coupe pas en deux nombres entiers : sa moitié finit toujours par virgule cinq. La moitié de sept, trois virgule cinq.",
   "03-verifier": "Je vérifie : dix-huit virgule cinq plus dix-huit virgule cinq, trente-sept !",
-  "04-question": "Question ! Une course coûte quinze euros. Deux clients la partagent, la même part chacun. Combien paie chaque client ? A : sept. B : huit. C : sept virgule cinq. Mets pause, et choisis !",
+  "04-question": "Question ! Une course coûte quinze euros. Deux clients la partagent, la même part chacun. Combien paie chaque client ? A : sept . B : huit. C : sept virgule cinq. Mets pause, et choisis !",
   "04b-reponse": "Réponse C ! Quinze, c'est quatorze plus un : sept, plus zéro virgule cinq, sept virgule cinq euros. A oublie zéro virgule cinq, et B ferait seize euros en tout !",
   "05-question": "Question ! Un autre aller-retour fait cinquante-trois kilomètres. Combien de kilomètres fait l'aller ? A : vingt-six virgule un. B : vingt-six virgule cinq. C : vingt-six. Mets pause, et choisis !",
   "05b-reponse": "Réponse B ! Cinquante-trois, c'est cinquante-deux plus un : vingt-six, plus zéro virgule cinq, vingt-six virgule cinq kilomètres. A écrit le reste après la virgule, et C oublie le demi-kilomètre !",
