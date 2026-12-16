@@ -67,8 +67,8 @@ FILMS['comparer']=function(outils){
       if(T>=tEnfants0){ seauCO(c,400,560,80,'#e03131',{lueur:T>=tSeau0?.7:0}); seauCO(c,800,560,80,'#1c7ed6',{lueur:T>=tSeau0?.7:0}); }
       tab.maj(); return; }
     const enR=T>=r;
-    seauCO(c,140,yR+30,110,'#e03131',{a:1.35,lueur:enR&&(T>=tA&&T<tRouge+1||T>=tRougeF)?1:0});
-    seauCO(c,140,yB+30,110,'#1c7ed6',{a:1.35,lueur:enR&&T>=tBleu&&T<tBleu+1?1:0});
+    seauCO(c,60,yR+30,110,'#e03131',{a:1.35,lueur:enR&&(T>=tA&&T<tRouge+1||T>=tRougeF)?1:0});
+    seauCO(c,60,yB+30,110,'#1c7ed6',{a:1.35,lueur:enR&&T>=tBleu&&T<tBleu+1?1:0});
     CR.forEach(([x,y],i)=>{ coqCO(c,x,y,22,CC[i],{lueur:enR&&T>=tPlus?1:(enR&&T>=ditsR[i]&&T<tSixF?.35:0)});
       if(enR&&T>=touchR[i]-.05&&T<touchR[i]+.55) mainToucheGS(c,x+4,y-20,.85); });
     CB.forEach(([x,y],i)=>{ coqCO(c,x,y,22,CC[i],{lueur:enR&&T>=ditsB[i]&&T<tSixF?.35:0});
