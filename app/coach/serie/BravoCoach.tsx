@@ -20,12 +20,13 @@ import { useEffect, useState } from "react";
 export type TonBravo = "primaire" | "college" | "lycee";
 
 const PRIMAIRE = new Set(["gs", "cp", "ce1", "ce2", "cm1", "cm2"]);
-const COLLEGE = new Set(["6e", "5e", "4e", "3e"]);
 
-export function tonDuBravo(classe: string): TonBravo {
+/* ⛔ 16/12/2026 — Frédéric précise : le « Bravo ! » est pour la GS → la 6e
+   SEULEMENT. De la 5e au lycée, rien ne change : `null` = pas de Bravo. */
+export function tonDuBravo(classe: string): TonBravo | null {
   if (PRIMAIRE.has(classe)) return "primaire";
-  if (COLLEGE.has(classe)) return "college";
-  return "lycee";
+  if (classe === "6e") return "college";
+  return null;
 }
 
 const MOTS: Record<TonBravo, string[]> = {

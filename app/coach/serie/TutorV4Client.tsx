@@ -2167,11 +2167,16 @@ function continueAfterExplanation() {
       }
 
       if (typed.result.ok) {
+        // Le grand « Bravo ! » : GS → 6e seulement (voir BravoCoach.tsx).
         const ton = tonDuBravo(classe);
-        const { mot, emoji } = tirerBravo(ton);
-        setBravo({ id: Date.now(), mot, emoji, ton });
-        // Le coach sonore dit le même mot que l'écran.
-        verdictOralRef.current = `${mot.replace(/[.!]\s*$/, "")}, c'est juste ! Question suivante. `;
+        if (ton) {
+          const { mot, emoji } = tirerBravo(ton);
+          setBravo({ id: Date.now(), mot, emoji, ton });
+          // Le coach sonore dit le même mot que l'écran.
+          verdictOralRef.current = `${mot.replace(/[.!]\s*$/, "")}, c'est juste ! Question suivante. `;
+        } else {
+          verdictOralRef.current = "Bravo, c'est juste ! Question suivante. ";
+        }
         setFeedback(`Bonne réponse : ${currentMicroLabel}`);
         setExplanationText("");
         setWrongAnswerPanelOpen(false);
