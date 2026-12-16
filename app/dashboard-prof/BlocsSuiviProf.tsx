@@ -13,6 +13,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
+import { libelleNiveau } from "@/lib/niveaux-classe";
 import MenusDuJour from "./MenusDuJour";
 
 type ClasseSuivie = {
@@ -86,7 +87,6 @@ const NIVEAUX: { v: string; l: string }[] = [
   { v: "6e", l: "6e" }, { v: "5e", l: "5e" }, { v: "4e", l: "4e" }, { v: "3e", l: "3e" },
   { v: "seconde", l: "Seconde" }, { v: "premiere-spe", l: "Première" }, { v: "terminale-spe", l: "Terminale" },
 ];
-const libelleNiveau = (v: string) => NIVEAUX.find((n) => n.v === v)?.l ?? v;
 
 const CLE_CARTES = "eleveai-prof-cartes-vues";
 

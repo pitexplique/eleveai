@@ -2,11 +2,11 @@
 // Une seule liste pour l'écran ET le serveur (lib/server/classesProf.ts).
 
 /**
- * ⛔ GRANDE SECTION : ÉTEINTE tant que supabase/acces_etablissement_classe_gs.sql
- * n'est pas lancé (16/12/2026). La base n'accepte que les classes de sa liste :
- * sans ce SQL, créer un élève de GS échouerait. Une fois le SQL passé, mettre true.
+ * GRANDE SECTION : allumée le 16/12/2026, après que Frédéric a lancé
+ * supabase/acces_etablissement_classe_gs.sql. La base n'accepte que les classes
+ * de sa liste : si ce SQL manquait, créer un élève de GS échouerait (remettre false).
  */
-export const GS_DANS_MES_CLASSES: boolean = false;
+export const GS_DANS_MES_CLASSES: boolean = true;
 
 const TOUS = [
   { v: "gs", l: "Grande section" },

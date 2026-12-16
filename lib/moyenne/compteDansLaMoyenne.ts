@@ -31,6 +31,8 @@ export function niveauClasse(classe: string | null | undefined): string | null {
   if (!v) return null;
 
   for (const n of ["CM2", "CM1", "CE2", "CE1", "CP"]) if (v.startsWith(n)) return n;
+  // 16/12/2026 : la grande section a ses élèves (« Mes classes »).
+  if (/^(GS\b|GRANDE SECTION)/.test(v)) return "GS";
   if (/^(2NDE|2DE|2E?ME? ?GT|SECONDE)/.test(v)) return "2de";
   if (/^(1ERE|1RE|1E\b|PREMIERE)/.test(v)) return "1re";
   if (/^(TERM|TLE|TERMINALE|T\b)/.test(v)) return "Tle";
