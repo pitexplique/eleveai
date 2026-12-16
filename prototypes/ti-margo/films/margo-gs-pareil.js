@@ -106,7 +106,7 @@ FILMS['pareil']=function(outils){
   const miniD=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#1c7ed6"/><rect width="330" height="70" rx="24" fill="#d0ebff"/>`+
     `<g transform="translate(150 140) scale(1.35)"><path d="M-40 0 L-62 -18 L-56 0 L-62 18 Z" fill="#364fc7"/><ellipse rx="48" ry="25" fill="#364fc7" stroke="#1c2a6b" stroke-width="3"/><circle cx="28" cy="-4" r="5" fill="#fff"/><path d="M14 -24 Q12 -40 4 -44 M14 -24 Q16 -40 24 -44" stroke="#fff" stroke-width="4" fill="none"/></g>`+
     [[90,250],[140,240],[190,255],[240,245]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-14 0 L-26 -10 L-26 10 Z" fill="#ff922b"/><ellipse rx="18" ry="11" fill="#ff922b" stroke="#a14a00" stroke-width="2"/></g>`).join('')+`</svg>`;
-  poserMiniature(outils,q-.3,`Où y en a-t-il${NBSP}le${NBSP}plus${NBSP}?`,miniD);
+  poserMiniature(outils,q-.3,`Où y en a-t-il<br>le${NBSP}plus${NBSP}?`,miniD);
   return { clips,FIN,titre:'Les baleines et les poissons',ceinture:1,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,

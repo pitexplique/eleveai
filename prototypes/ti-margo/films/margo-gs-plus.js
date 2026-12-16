@@ -77,8 +77,8 @@ FILMS['plus']=function(outils){
   const svgEc=(k,b)=>`<svg width="96" height="90" viewBox="0 0 96 90" style="vertical-align:middle"><g fill="${k}" stroke="${b}" stroke-width="3"><path d="M30 80 C-6 76 -8 22 18 8 C34 0 40 20 28 28 C16 40 22 64 38 70 Z"/><ellipse cx="52" cy="62" rx="20" ry="24"/><circle cx="62" cy="30" r="16"/><path d="M55 18 L58 2 L66 16 Z"/></g><ellipse cx="57" cy="66" rx="10" ry="15" fill="#fff4e6"/><circle cx="68" cy="28" r="3" fill="#212529"/><circle cx="77" cy="34" r="2.6" fill="#212529"/></svg>`;
   const tq=(w,k=1)=>mot('01-question',w,k)-q;
   const miniD=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#ffe8cc"/><rect y="220" width="330" height="80" fill="#d9a066"/>`+
-    `<g transform="translate(70 120) scale(1.2)">${['#adb5bd'].map(k=>`<g fill="${k}" stroke="#495057" stroke-width="3"><path d="M30 80 C-6 76 -8 22 18 8 C34 0 40 20 28 28 C16 40 22 64 38 70 Z"/><ellipse cx="52" cy="62" rx="20" ry="24"/><circle cx="62" cy="30" r="16"/></g>`).join('')}</g>`+
-    [[200,250],[234,250],[268,250],[300,250],[217,222],[251,222],[285,222],[234,194],[268,194]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="14" fill="#a0612b" stroke="#6b3e12" stroke-width="2"/>`).join('')+`</svg>`;
+    `<g>${['#e8590c','#adb5bd','#343a40'].map((k,i)=>`<g transform="translate(${20+i*104} 112) scale(1.15)" fill="${k}" stroke="#495057" stroke-width="3"><path d="M30 80 C-6 76 -8 22 18 8 C34 0 40 20 28 28 C16 40 22 64 38 70 Z"/><ellipse cx="52" cy="62" rx="20" ry="24"/><circle cx="62" cy="30" r="16"/></g>`).join('')}</g>`+
+    [[114,262],[148,262],[182,262],[216,262]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="14" fill="#a0612b" stroke="#6b3e12" stroke-width="2"/>`).join('')+`</svg>`;
   poserMiniature(outils,q-.3,`Qui en a${NBSP}le${NBSP}plus${NBSP}?`,miniD);
   return { clips,FIN,titre:'Les noisettes des écureuils',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
