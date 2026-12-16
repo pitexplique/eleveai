@@ -8,7 +8,7 @@
 
 /* Une LISTE « 12 : 1, 2, 3 … » dans un carton : items = [[t, 'texte', tRond?], …] ; un nombre dont tRond est passé est entouré */
 function listeEF04(c,T,t0,pref,items,x,y,taille,{maxW=1000,coul='#212529',coulRond='#2b8a3e',fond='#fff9db'}={}){ if(T<t0) return; c.save();
-  const txt=[pref+' ',...items.map((it,i)=>it[1]+(i<items.length-1?', ':''))];
+  const txt=[pref+'  ',...items.map((it,i)=>it[1]+(i<items.length-1?(it[2]!=null?'  ,  ':',  '):''))];
   c.font=`800 ${taille}px "Segoe UI"`; let ws=txt.map(s=>c.measureText(s).width), W=ws.reduce((a,b)=>a+b,0);
   const k=Math.min(1,(maxW-taille*.8)/W); if(k<1){ taille*=k; c.font=`800 ${taille}px "Segoe UI"`; ws=txt.map(s=>c.measureText(s).width); W=ws.reduce((a,b)=>a+b,0); }
   const w=W+taille*.8, h=taille*1.5; c.fillStyle=fond; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,taille*.28); c.fill(); c.stroke();
@@ -16,7 +16,7 @@ function listeEF04(c,T,t0,pref,items,x,y,taille,{maxW=1000,coul='#212529',coulRo
   txt.forEach((s,i)=>{ const it=i?items[i-1]:null;
     if(!i){ c.fillStyle='#1c7ed6'; c.fillText(s,xx,y+taille*.04); }
     else if(T>=it[0]){ c.fillStyle=coul; c.fillText(s,xx,y+taille*.04);
-      if(it[2]!=null&&T>=it[2]){ const wn=c.measureText(it[1]).width; c.strokeStyle=coulRond; c.lineWidth=5; c.beginPath(); c.ellipse(xx+wn/2,y+taille*.02,wn/2+taille*.28,taille*.6,0,0,7); c.stroke(); } }
+      if(it[2]!=null&&T>=it[2]){ const wn=c.measureText(it[1]).width; c.strokeStyle=coulRond; c.lineWidth=5; c.beginPath(); c.ellipse(xx+wn/2,y+taille*.02,wn/2+taille*.22,taille*.6,0,0,7); c.stroke(); } }
     xx+=ws[i]; }); c.restore(); }
 /* Le terrain de basket */
 function terrainEF04(c){ c.fillStyle='#e3c08d'; c.fillRect(-200,-200,1456,900); c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=6;
