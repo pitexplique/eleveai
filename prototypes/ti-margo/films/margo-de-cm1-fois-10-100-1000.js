@@ -121,10 +121,10 @@ FILMS['fois-10-100-1000']=function(outils){
       if(court) et(c,T,tFo,'en forêt',780,90,60,VERT); else { coteDe14(c,270,560,622,'#c2255c'); et(c,T,tUn,`1 foulée : 1,25${NBSP}m`,528,90,66,BLEU,1); } }
     else if(T>=com){ /* à toi : mille foulées */
       foretDe14(c,300); for(const x of [420,620,820]) empreinteDe14(c,x,345,.9); margoDe14(c,180,382,1.06,T,{maillot:'#1c7ed6'}); et(c,T,com+.2,`À toi${NBSP}!`,540,90,60,ORANGE); panneau(410,292);
-      texteDe14(c,T,tMi,`1${NBSP}000 foulées`,528,464,58,J); ligneDe14(c,T,528,590,130,[{n:'1,25',t:tMi},{w:'×',t:tMi},{n:'1 000',t:tMi},{w:'=',t:tCb},{w:'?',t:tCb,c:RG}]); }
+      texteDe14(c,T,tMi,`1${NBSP}000 foulées`,528,464,58,J); ligneDe14(c,T,528,590,130,[{n:'1,25',t:tMi},{w:'×',t:tMi},{n:'1 000',t:tMi},{w:'=',t:tCb},{w:'?',t:tCb,c:RG}],{max:840}); }
     else if(T<rep){ /* la question : cent foulées */
       foretDe14(c,300,T*150); margoDe14(c,300,372-Math.abs(Math.sin(T*9))*14,1.1,T,{maillot:'#1c7ed6',court:1}); et(c,T,q+.1,`1 foulée : 1,25${NBSP}m`,700,90,52,BLEU); panneau(410,292);
-      texteDe14(c,T,tCe,'100 foulées',528,464,58,J); ligneDe14(c,T,528,590,130,[{n:'1,25',t:tCe+.3},{w:'×',t:tCe+.3},{n:'100',t:tCe+.3},{w:'=',t:tCo+2},{w:'?',t:tCo+2,c:RG},{w:'m',t:tCo+2,k:.75}]); }
+      texteDe14(c,T,tCe,'100 foulées',528,464,58,J); ligneDe14(c,T,528,590,130,[{n:'1,25',t:tCe+.3},{w:'×',t:tCe+.3},{n:'100',t:tCe+.3},{w:'=',t:tCo+2},{w:'?',t:tCo+2,c:RG},{w:'m',t:tCo+2,k:.75}],{max:840}); }
     else { /* la réponse : deux rangs vers la gauche */
       glisseDe14(c,T,528,206,200,['c','d','u','di','ce'],'1,25',2,tGl);
       ligneDe14(c,T,528,492,130,[{n:'1,25',t:rep},{w:'×',t:tX,c:J},{n:'100',t:tXc},{w:'=',t:tR-.2},{n:'125',t:tR,c:OK},{w:'m',t:tR+.6,k:.75}]);
