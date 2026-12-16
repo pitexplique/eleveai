@@ -46,32 +46,32 @@ FILMS['associer']=function(outils){
   const finTitre=tNuit0-.3;
 
   /* le hibou sur la branche ; les quatre notes au-dessus de lui ; la bulle au-dessus des notes */
-  const HX=640, HY=600, NOTES=[[430,300],[560,262],[690,262],[820,300]], BUL=[625,105];
+  const HX=770, HY=606, NOTES=[[345,165],[520,165],[695,165],[870,165]], BUL=[470,420];  // grands dessins (16/12 au soir)
   /* le hibou chante : il se gonfle un peu à chaque « hou » */
   const chante=(T,ts)=>ts.reduce((m,t)=>Math.max(m,T>=t-.05&&T<t+.55?Math.sin(Math.PI*(T-t+.05)/.6):0),0);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : deux mains d'adulte qui tapent ; « ? » (la réponse n'est pas montrée) */
-      nuitAS(c,T,{lampe:.6}); hibouE(c,HX+180,HY,.8,{T});
+      nuitAS(c,T,{lampe:.6}); hibouE(c,HX+165,HY,1.05,{T});
       if(T>=tTapez){ const e=T<tHaute+.6?Math.abs(Math.sin(T*7))*55:55;
         mainLeveeE(c,430-e,560,2.3,5,'#e64980',{a:.35}); mainLeveeE(c,570+e,560,2.3,5,'#e64980',{droite:false,a:-.35});
         if(T<tHaute+.6&&e<14){ c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; for(const [dx,dy] of [[-70,-260],[0,-290],[70,-260]]){ c.beginPath(); c.moveTo(500+dx*.6,560+dy*.8); c.lineTo(500+dx,560+dy); c.stroke(); } c.lineCap='butt'; } }
-      if(T>=tCombienC) etiquetteME(c,'?',880,170,110,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
+      if(T>=tCombienC) etiquetteME(c,'?',925,165,140,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     if(T>=r){ /* la réponse : il rechante ; une note et un doigt de plus à chaque « hou » ; la bulle */
-      nuitAS(c,T); hibouE(c,HX,HY-14*chante(T,houR),1,{T});
+      nuitAS(c,T); hibouE(c,HX,HY-14*chante(T,houR),1.5,{T});
       const nh=houR.filter(t=>T>=t).length;
-      NOTES.forEach(([x,y],k)=>{ if(k<nh) noteAS(c,x,y,1.1,{z:zoom(T,houR[k],.5),lueur:T>=tQuatreH?1:(T<houR[k]+.8?1:0)}); });
-      if(T>=tChaque) mainLeveeE(c,175,640,1.7,nh,'#9775fa',{lueur:T>=tDoigtsR&&T<tChiffreR+1.5?.7:0});
+      NOTES.forEach(([x,y],k)=>{ if(k<nh) noteAS(c,x,y,1.6,{z:zoom(T,houR[k],.5),lueur:T>=tQuatreH?1:(T<houR[k]+.8?1:0)}); });
+      if(T>=tChaque) mainLeveeE(c,170,624,2.4,nh,'#9775fa',{lueur:T>=tDoigtsR&&T<tChiffreR+1.5?.7:0});
       const n=nbDitGS(T,dits);
-      if(n) bulleNbGS(c,...BUL,n,{r:78,z:zoom(T,dits[n-1],.45),lueur:T>=tChiffreR?1:0});
+      if(n) bulleNbGS(c,...BUL,n,{r:100,z:zoom(T,dits[n-1],.45),lueur:T>=tChiffreR?1:0});
       tab.maj(); return; }
     /* l'accroche et la question : le hibou sort de l'ombre ; les quatre « hou », puis les notes s'effacent */
     const vu=douxE(entreE(T,tHibou0-.6,tHibou0+.6));
     nuitAS(c,T,{lampe:vu});
-    hibouE(c,HX,HY-14*chante(T,houQ),1,{T,vu:.15+.85*vu,yeux:vu});
+    hibouE(c,HX,HY-14*chante(T,houQ),1.5,{T,vu:.15+.85*vu,yeux:vu});
     if(T>=q){ const efface=1-entreE(T,tQuestionQ+.2,tQuestionQ+1.2);
-      NOTES.forEach(([x,y],k)=>{ if(T>=houQ[k]) noteAS(c,x,y,1.1,{a:efface,z:zoom(T,houQ[k],.5),lueur:T<houQ[k]+.8?1:0}); }); }
+      NOTES.forEach(([x,y],k)=>{ if(T>=houQ[k]) noteAS(c,x,y,1.6,{a:efface,z:zoom(T,houQ[k],.5),lueur:T<houQ[k]+.8?1:0}); }); }
     tab.maj();
   }
 
