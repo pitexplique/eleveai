@@ -10,6 +10,8 @@
 - Adresse d'essai (pas dans les menus) : `/coach/serie?classe=gs&matiere=maths`.
 - Reste à faire : essai dans le coach, puis avec un enfant de GS ; ensuite la voix enregistrée, les gestes toucher/glisser/barrer, et les 9 autres notions.
 
+- ⏳ **Vidéos Ti Margo (16/12)** : lots 1 à 3 faits (épisodes 01-13 : `quantite`, `comparer`, `comptine`), au coach. Lot 4 écrit et soumis à Frédéric (14-23 : `composition`, `rang`), script `manim/SCRIPTS-ti-margo-gs-composition-rang.md`. Ensuite : `probleme`, `partage`.
+
 ## ⭐ Découpage final : 12 notions de 3 à 7 micros (15/12, « lance tout le coach de GS »)
 Frédéric : « de 3 à 7 micros maximum », puis « as-tu mis une section durée et date ? ». Les identifiants des micros du §3 restent ; trois micros ajoutées pour le temps (BO « à partir de 5 ans » : énoncer la date, nommer les mois, connaitre les saisons, comparer des durées). Les 3 micros 🖐️ restent hors du coach.
 
