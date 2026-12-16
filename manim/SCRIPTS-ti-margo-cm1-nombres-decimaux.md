@@ -48,6 +48,11 @@ Règles suivies :
   (phrases, rangements) sur deux lignes au plus, en grand ; les étiquettes à ≥ 15 px des figures et des cadres ; les réponses loin des cartes.
 
 État : écrit le 16/12/2026, SOUMIS à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+⚠ 16/12, nouveau découpage (consigne du chef d'orchestre avec Frédéric : lots de 8 à 12 micros, un lot à la fois) : ce fichier porte DEUX lots.
+LOT 1 = épisodes 01-08 (entiers, fractions, `decimal_lire`, `decimal_fraction`, `decimal_valeur_chiffre`), séries `margo-nd-cm1[-paysage]`,
+YouTube 20/08 → 27/08/2028 : c'est lui qui attend le « go ». LOT 2 = épisodes 09-16 (décimaux, suite), séries `margo-de-cm1[-paysage]`,
+YouTube 28/08 → 04/09/2028 : voix déjà écrites, produites seulement après le lot 1. Chaque lot garde un tiers de A, B, C (24 questions :
+8 A / 8 B / 8 C dans chacun, chaque épisode ayant A, B, C une fois).
 
 Séries prévues : `margo-nd-cm1` (shorts) et `margo-nd-cm1-paysage` (libres le 16/12 : 0 occurrence dans le manifeste, videos-r2,
 `dates-youtube-reservees.md` et `prototypes/ti-margo/films/`).
