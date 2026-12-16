@@ -39,7 +39,7 @@ FILMS['pareil']=function(outils){
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4;
     for(let k=0;k<4;k++){ const y=200+k*130; c.beginPath(); for(let x=-40;x<=1100;x+=20){ const yy=y+7*Math.sin(x/55+T*1.4+k); x===-40?c.moveTo(x,yy):c.lineTo(x,yy); } c.stroke(); } }
   /* une baleine : (x, y) = le centre du corps ; souffle (0 → 1) = le jet d'eau */
-  function baleinePA(c,x,y,s=1,{lueur=0,souffle=0,T=0}={}){ c.save(); c.translate(x,y+4*Math.sin(T*1.3+x)); c.scale(s,s);
+  function baleinePA(c,x,y,s=1,{lueur=0,souffle=0,T=0}={}){ c.save(); c.translate(x,y+4*Math.sin(T*1.3+x)); c.scale(s,s*1.2);
     if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,lueur)})`; c.beginPath(); c.ellipse(0,0,128,72,0,0,7); c.fill(); }
     if(souffle>0){ c.strokeStyle=`rgba(255,255,255,${.9*souffle})`; c.lineWidth=7; c.lineCap='round';
       for(const a of [-.5,0,.5]){ c.beginPath(); c.moveTo(30,-48); c.quadraticCurveTo(30+a*30,-48-60*souffle,30+a*55,-60-75*souffle); c.stroke(); } c.lineCap='butt'; }
@@ -61,37 +61,37 @@ FILMS['pareil']=function(outils){
     c.fillStyle=g; c.strokeStyle='#5f3dc4'; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke(); }
 
   /* les baleines écartées, les poissons serrés ; les places des poissons devant les baleines */
-  const BAL=[[140,330],[400,330],[660,330],[920,330]];
-  const POI=[[470,615],[530,592],[592,618],[528,650]], DEV=[[140,470],[400,470],[660,470],[920,470]];
-  const BULB=[528,92], BULP=[530,505];
+  const BAL=[[142,300],[402,300],[662,300],[922,300]], SB=1, SP=1.9 /* grands dessins */;
+  const POI=[[436,552],[436,660],[612,552],[612,660]], DEV=[[154,610],[416,610],[678,610],[940,610]];
+  const BULB=[467,86], BULP=[868,600], BULPF=[532,450];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : cinq grosses pommes écartées, cinq grains de raisin serrés ; « ? » */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120);
       c.fillStyle='#ffc9c9'; c.fillRect(-200,180,1456,600); c.fillStyle='rgba(255,255,255,.5)';
       for(let k=0;k<14;k++) c.fillRect(-40+k*80,180,40,600);
-      if(T>=tPosez) [130,330,530,730,930].forEach((x,k)=>pommeE(c,x,300,62,zoom(T,tPosez+k*.12,.4),T>=tCinq1&&T<tPommes+1?.8:0));
-      if(T>=tCinq1) bulleNbGS(c,528,95,5,{r:62,z:zoom(T,tCinq1,.45)});
-      if(T>=tCinq2) [[480,610],[522,598],[564,612],[500,640],[545,642]].forEach(([x,y],k)=>raisinPA(c,x,y,20,{lueur:T<tRaisin+1?.8:0}));
-      if(T>=tCinq2) bulleNbGS(c,522,500,5,{r:54,z:zoom(T,tCinq2,.45)});
-      if(T>=tDemandez) etiquetteME(c,'?',870,560,110,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
+      if(T>=tPosez) [104,316,528,740,952].forEach((x,k)=>pommeE(c,x,300,84,Math.min(1.08,zoom(T,tPosez+k*.12,.4)),T>=tCinq1&&T<tPommes+1?.8:0));
+      if(T>=tCinq1) bulleNbGS(c,528,88,5,{r:66,z:zoom(T,tCinq1,.45)});
+      if(T>=tCinq2) [[432,545],[528,540],[624,545],[480,630],[576,630]].forEach(([x,y],k)=>raisinPA(c,x,y,44,{lueur:T<tRaisin+1?.8:0}));
+      if(T>=tCinq2) bulleNbGS(c,240,585,5,{r:62,z:zoom(T,tCinq2,.45)});
+      if(T>=tDemandez) etiquetteME(c,'?',850,585,130,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     merPA(c,T);
     if(T<q){ /* l'accroche : les baleines soufflent, puis les petits poissons passent */
-      if(T>=tBaleines0) BAL.forEach(([x,y],i)=>{ const z=zoom(T,tBaleines0+i*.18,.4); if(z>0) baleinePA(c,x,y,z,{T,souffle:Math.max(0,Math.sin((T-tBaleines0)*1.6+i))}); });
-      if(T>=tPoissons0){ const u=douxE(entreE(T,tPoissons0-.2,tPoissons0+1.2)); POI.forEach(([x,y],i)=>poissonPA(c,x-300*(1-u),y,.85)); }
+      if(T>=tBaleines0) BAL.forEach(([x,y],i)=>{ const z=zoom(T,tBaleines0+i*.18,.4); if(z>0) baleinePA(c,x,y,SB*Math.min(1.05,z),{T,souffle:Math.max(0,Math.sin((T-tBaleines0)*1.6+i))}); });
+      if(T>=tPoissons0-.2){ const u=douxE(entreE(T,tPoissons0-.2,tPoissons0+1.2)); POI.forEach(([x,y],i)=>poissonPA(c,x-800*(1-u),y,SP)); }
       tab.maj(); return; }
     /* la question et la réponse */
     const enR=T>=r, nB=enR?nbDitGS(T,ditsB):0, nP=enR?nbDitGS(T,ditsP):0;
     const nage=enR?douxE(entreE(T,tQuatreB,tQuatreP+.9)):0;
     BAL.forEach(([x,y],i)=>{ const compte=enR&&T>=ditsB[i];
-      baleinePA(c,x,y,1,{T,souffle:enR&&T>=ditsB[i]&&T<ditsB[i]+.9?1:0,lueur:enR&&T>=tMeme?1:(compte&&T<tCompteUne?.35:0)});
+      baleinePA(c,x,y,SB,{T,souffle:enR&&T>=ditsB[i]&&T<ditsB[i]+.9?1:0,lueur:enR&&T>=tMeme?1:(compte&&T<tCompteUne?.35:0)});
       if(enR&&T>=touchB[i]-.05&&T<touchB[i]+.55) mainToucheGS(c,x+10,y-40,1); });
     POI.forEach(([x,y],i)=>{ const [dx,dy]=DEV[i], px=x+(dx-x)*nage, py=y+(dy-y)*nage;
-      poissonPA(c,px,py,.85,'#ff922b',{lueur:enR&&T>=tMeme?1:(enR&&T>=ditsP[i]&&T<tQuatreB?.35:0)});
-      if(enR&&T>=touchP[i]-.05&&T<touchP[i]+.55) mainToucheGS(c,x+4,y-14,.85); });
-    if(nB) bulleNbGS(c,...BULB,nB,{r:62,z:zoom(T,ditsB[nB-1],.45),lueur:T>=tQuatreB?1:0});
-    if(nP) bulleNbGS(c,...BULP,nP,{r:54,z:zoom(T,ditsP[nP-1],.45),lueur:T>=tQuatreP?1:0});
+      poissonPA(c,px,py,SP,'#ff922b',{lueur:enR&&T>=tMeme?1:(enR&&T>=ditsP[i]&&T<tQuatreB?.35:0)});
+      if(enR&&T>=touchP[i]-.05&&T<touchP[i]+.55) mainToucheGS(c,x+4,y-18,1); });
+    if(nB) bulleNbGS(c,BULB[0]+65*nage,BULB[1],nB,{r:62,z:zoom(T,ditsB[nB-1],.45),lueur:T>=tQuatreB?1:0});
+    if(nP) bulleNbGS(c,BULP[0]+(BULPF[0]-BULP[0])*nage,BULP[1]+(BULPF[1]-BULP[1])*nage,nP,{r:60,z:zoom(T,ditsP[nP-1],.45),lueur:T>=tQuatreP?1:0});
     tab.maj();
   }
 
