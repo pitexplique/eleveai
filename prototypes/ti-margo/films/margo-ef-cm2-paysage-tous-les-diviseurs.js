@@ -49,7 +49,7 @@ function paireEF03P(c,T,t0,t1,a,b,x,y,taille,coul){ if(T<t0) return; formuleEF03
 
 FILMS['tous-les-diviseurs']=function(outils){
   const NBSP=' ';
-  const DUR={'00-accroche':12.27,'01-rectangles':11.8,'02-paires':9.55,'03-arret':11.89,'04-question':19.5,'04b-reponse':12.7,
+  const DUR={'00-accroche':12.27,'01-rectangles':11.8,'02-paires':9.55,'03-arret':11.89,'04-question':20.53,'04b-reponse':13.77,
     '05-question':14.61,'05b-reponse':10.91,'06-appris':16.38,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-rectangles':1.2,'02-paires':1.2,'03-arret':1.4,
     '04-question':8.4,'04b-reponse':1.4,'05-question':8.4,'05b-reponse':1.4,'06-appris':1.4});
