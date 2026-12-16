@@ -6,7 +6,8 @@
    Q1 : cinq enfants, six yaourts en vrac → B (un yaourt reste sur le plateau).
    Q2 : huit enfants serrés, sept chaises écartées (la rangée de chaises est plus longue) → A (un enfant reste debout).
    Aucun nombre dit : aucun chiffre. Ceinture jaune. Compte à rebours 10 s.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   Grands dessins : pendant une question et sa réponse, la caméra s'approche (tableau visible de x = -103 à 1159) ; la carte
+   occupe x > 745 et y < 505.
    ============================================================ */
 
 FILMS['autant']=function(outils){
@@ -38,16 +39,17 @@ FILMS['autant']=function(outils){
   /* ---------- dessins locaux (suffixe AU) ---------- */
   const halo=(c,x,y,rx,ry,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,l)})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); };
   function cantineAU(c,{sol=600,marmites=false}={}){ c.fillStyle='#e3fafc'; c.fillRect(-200,-200,1456,1120);
-    c.fillStyle='#c5f6fa'; for(let x=0;x<1100;x+=70) for(let y=0;y<sol;y+=70) c.fillRect(x+3,y+3,64,64);
-    c.fillStyle='#d0ebff'; c.strokeStyle='#868e96'; c.lineWidth=8; c.beginPath(); c.roundRect(700,60,280,170,8); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(840,60); c.lineTo(840,230); c.stroke();
-    if(marmites){ c.fillStyle='#868e96'; c.fillRect(560,330,480,20);
-      for(const x of [640,780,920]){ c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(x-55,240,110,90,10); c.fill(); c.stroke();
-        c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.arc(x-15,220,14,0,7); c.arc(x+12,205,18,0,7); c.fill(); } }
+    c.fillStyle='#c5f6fa'; for(let x=-210;x<1200;x+=70) for(let y=0;y<sol;y+=70) c.fillRect(x+3,y+3,64,64);
+    if(marmites){ for(const x of [752,912,1072]){ c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x-66,276,132,124,14); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x-74,262,148,20,8); c.fill(); c.stroke();
+        c.fillStyle='rgba(255,255,255,.8)'; for(const [dx,dy,r] of [[-24,-40,20],[14,-66,27],[-8,-104,22]]){ c.beginPath(); c.arc(x+dx,262+dy,r,0,7); c.fill(); } }
+      c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.beginPath(); c.roundRect(670,400,600,400,10); c.fill(); c.stroke(); c.fillStyle='#343a40'; for(const x of [752,912,1072]){ c.beginPath(); c.arc(x,452,17,0,7); c.fill(); } c.strokeRect(700,500,420,160); }
     c.fillStyle='#ffe8cc'; c.fillRect(-200,sol,1456,600); c.fillStyle='#ffd8a8'; c.fillRect(-200,sol,1456,10); }
+  /* eleveE et chaiseE plafonnent leur taille : on agrandit autour des pieds */
+  const eleveG=(c,x,y,s,coul,o)=>{ if(s<=0) return; c.save(); c.translate(x,y); c.scale(s,s); eleveE(c,0,0,1,coul,o); c.restore(); };
+  const chaiseG=(c,x,y,s,o)=>{ c.save(); c.translate(x,y); c.scale(s,s); chaiseE(c,0,0,1,o); c.restore(); };
   /* la table vue de face : le plateau à yH, de x0 à x1 */
-  function tableAU(c,x0,x1,yH,{h=150}={}){ c.fillStyle='#f08c00'; c.strokeStyle='#a14a00'; c.lineWidth=4; c.beginPath(); c.roundRect(x0,yH,x1-x0,26,6); c.fill(); c.stroke();
-    c.fillStyle='#d9480f'; c.fillRect(x0+20,yH+26,18,h); c.fillRect(x1-38,yH+26,18,h); }
+  function tableAU(c,x0,x1,yH,{h=600,p=100}={}){ c.fillStyle='#f76707'; c.strokeStyle='#a14a00'; c.lineWidth=4; c.beginPath(); c.roundRect(x0,yH+p-10,x1-x0,h,6); c.fill(); c.stroke();
+    c.fillStyle='#ffc078'; c.beginPath(); c.roundRect(x0,yH,x1-x0,p,12); c.fill(); c.stroke(); }
   function assietteAU(c,x,y,s=1,{lueur=0}={}){ halo(c,x,y,52*s,22*s,lueur); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.ellipse(x,y,40*s,13*s,0,0,7); c.fill(); c.stroke();
     c.strokeStyle='#4dabf7'; c.beginPath(); c.ellipse(x,y,28*s,8*s,0,0,7); c.stroke(); }
   function verreAU(c,x,yBas,s=1,{lueur=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); halo(c,0,-22,30,32,lueur);
@@ -67,18 +69,20 @@ FILMS['autant']=function(outils){
     c.fillStyle='#ffd43b'; c.fillRect(-28,44,56,40); c.restore(); }
 
   /* ---------- les scènes ---------- */
-  const KX=[170,340,510,680,850], yTab=470, COULK=['#e64980','#4dabf7','#40c057','#fab005','#9775fa'];
+  const KX=[58,290,522,754,986], yTab=450, SB=2.8, COULK=['#e64980','#4dabf7','#40c057','#fab005','#9775fa'];
   /* les assiettes arrivent une à une (de la gauche, où se tient Ti Margo) */
   const tAss=k=>tPose1-.2+k*((tElle1+.6)-(tPose1-.2))/4;
-  const ASS=k=>[KX[k],yTab+2];
-  function tableEnfants(c,T,{n=5}={}){ KX.slice(0,n).forEach((x,k)=>eleveE(c,x,yTab+10,1,COULK[k],{k})); tableAU(c,60,960,yTab); }
+  const ASS=k=>[KX[k],yTab+52];
+  function tableEnfants(c,T,{n=5}={}){ KX.slice(0,n).forEach((x,k)=>eleveG(c,x,yTab+38*SB,SB,COULK[k],{k})); tableAU(c,-130,1186,yTab); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : un enfant et son assiette reliés ; une cuillère en trop ; une place vide */
       cantineAU(c);
-      if(T>=tObjetA){ eleveE(c,170,440,1,'#e64980',{k:0}); tableAU(c,80,280,440,{h:110}); assietteAU(c,170,442); lienAU(c,[170,330],[170,430],entreE(T,tObjetA,tObjetA+.7)); }
-      if(T>=tResteA){ [420,500].forEach((x,k)=>eleveE(c,x,440,1,COULK[k+1],{k:k+1})); tableAU(c,360,560,440,{h:110}); [420,500].forEach(x=>cuillereAU(c,x,420,.9)); mainTientAU(c,620,280,1); cuillereAU(c,620,260,1,{lueur:1}); }
-      if(T>=tManqueA){ [770,850,930].forEach((x,k)=>eleveE(c,x,440,1,COULK[k+2],{k:k+2})); tableAU(c,720,980,440,{h:110}); [770,850].forEach(x=>verreAU(c,x,440)); anneauAU(c,930,418,36); }
+      /* un seul grand dessin à la fois */
+      const YA0=430, B=(x,k)=>eleveG(c,x,YA0+114,3,COULK[k%5],{k});
+      if(T>=tManqueA-.2){ [120,528,936].forEach((x,k)=>B(x,k+2)); tableAU(c,-100,1156,YA0); [120,528].forEach(x=>verreAU(c,x,YA0+98,2.3)); anneauAU(c,936,YA0+54,66); }
+      else if(T>=tResteA-.2){ [110,450].forEach((x,k)=>B(x,k+1)); tableAU(c,-100,660,YA0); [110,450].forEach(x=>cuillereAU(c,x,YA0+42,1.7)); mainTientAU(c,900,400,2.4); cuillereAU(c,900,346,3.2,{lueur:1}); }
+      else if(T>=tObjetA){ B(528,0); tableAU(c,308,748,YA0); assietteAU(c,528,YA0+56,2.2); lienAU(c,[528,YA0-60],[528,YA0+24],entreE(T,tObjetA,tObjetA+.7)); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
@@ -86,41 +90,41 @@ FILMS['autant']=function(outils){
       cantineAU(c); tableEnfants(c,T);
       const enP=T>=pas;
       KX.forEach((x,k)=>{ const u=douxE(entreE(T,tAss(k),tAss(k)+.8)); if(u<=0) return;
-        const [px,py]=[-60+(x+60)*u,yTab-200+202*u-Math.sin(Math.PI*u)*80]; assietteAU(c,px,py,1,{lueur:!enP&&T>=tAutant1?1:0});
-        if(!enP&&u>=1&&T<tTous1+1.5) lienAU(c,[x,yTab-60],[x,yTab-8],entreE(T,tAss(k)+.8,tAss(k)+1.3)); });
+        const [px,py]=[-220+(x+220)*u,yTab-40+92*u-Math.sin(Math.PI*u)*80]; assietteAU(c,px,py,1.4,{lueur:!enP&&T>=tAutant1?1:0});
+        if(!enP&&u>=1&&T<tTous1+1.5) lienAU(c,[x,yTab-70],[x,yTab+26],entreE(T,tAss(k)+.8,tAss(k)+1.3)); });
       if(enP){ /* les verres : quatre seulement ; la cinquième place s'allume */
-        KX.forEach((x,k)=>{ if(k<4&&T>=tVerres2-.3+k*.2) verreAU(c,x+52,yTab,1,{lueur:T>=tMoins2&&T<tCuilleres2?.7:0}); });
-        if(T>=tOh2&&T<tCuilleres2+.3) anneauAU(c,KX[4]+52,yTab-22,42);
+        KX.forEach((x,k)=>{ if(k<4&&T>=tVerres2-.3+k*.2) verreAU(c,x+90,yTab+84,1.7,{lueur:T>=tMoins2&&T<tCuilleres2?.7:0}); });
+        if(T>=tOh2&&T<tCuilleres2+.3) anneauAU(c,KX[4]+90,yTab+46,56);
         /* les cuillères : une à chacun, il en reste une dans la main */
-        KX.forEach((x,k)=>{ if(T>=tCuilleres2-.2+k*.18) cuillereAU(c,x-50,yTab-8,.9,{a:.2}); });
-        if(T>=tCuilleres2-.2){ mainTientAU(c,990,280,1.1); cuillereAU(c,990,260,1.2,{lueur:T>=tReste2?1:0}); if(T>=tPlus2) anneauAU(c,990,250,60); } }
+        KX.forEach((x,k)=>{ if(T>=tCuilleres2-.2+k*.18) cuillereAU(c,x-90,yTab+38,1.35); });
+        if(T>=tCuilleres2-.2){ mainTientAU(c,870,150,1.4); cuillereAU(c,870,118,1.9,{lueur:T>=tReste2?1:0}); if(T>=tPlus2) anneauAU(c,870,112,92); } }
       tab.maj(); return; }
     /* l'accroche : la cantine, Fatou et ses marmites, la grande table */
-    cantineAU(c,{marmites:true}); tableAU(c,60,520,500);
-    if(T>=tFatou0){ personneGS(c,400,660,1.05,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tCuisiniere0&&T<tCuisiniere0+1.6?.6:0}); toqueAU(c,400,322,1.15); }
-    if(T>=tEnfants0) [120,200,280].forEach((x,k)=>eleveE(c,x,520,zoom(T,tEnfants0+k*.15,.4),COULK[k],{k}));
+    cantineAU(c,{marmites:true});
+    if(T>=tFatou0){ personneGS(c,520,704,1.55,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tCuisiniere0&&T<tCuisiniere0+1.6?.6:0}); toqueAU(c,520,205,1.7); }
+    if(T>=tEnfants0) [-30,115,260].forEach((x,k)=>eleveG(c,x,470+84,2.2*zoom(T,tEnfants0+k*.15,.4),COULK[k],{k})); tableAU(c,-130,345,470);
     tab.maj();
   }
   /* Q1 (x < 470) : cinq enfants à table ; six yaourts en vrac sur un plateau, en bas */
-  const KQ=[70,155,240,325,410], yT1=330, YA=[[150,610],[205,598],[262,612],[318,600],[178,650],[290,652]];
-  function question1(c,T){ const enR=T>=r1; cantineAU(c,{sol:560});
-    KQ.forEach((x,k)=>eleveE(c,x,yT1+10,.8,COULK[k],{k})); tableAU(c,20,460,yT1,{h:110});
-    c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(110,600,260,64,10); c.fill(); c.stroke();
+  const KQ=[-10,148,306,464,622], yT1=250, YA=[[190,572],[352,562],[514,574],[262,694],[424,688],[586,694]];
+  function question1(c,T){ const enR=T>=r1; cantineAU(c,{sol:430});
+    KQ.forEach((x,k)=>eleveG(c,x,yT1+38*2,2,COULK[k],{k})); tableAU(c,-96,708,yT1,{h:60,p:92});
+    c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(96,520,584,188,24); c.fill(); c.stroke();
     YA.forEach(([x,y],i)=>{ let px=x, py=y;
-      if(enR&&i<5){ const t0=tDonne1+i*((tElleR1+.5)-tDonne1)/4, u=douxE(entreE(T,t0,t0+.8)); px=x+(KQ[i]-x)*u; py=y+(yT1+2-y)*u-Math.sin(Math.PI*u)*70; }
-      yaourtAU(c,px,py,1,{lueur:enR&&i===5&&T>=tReste1R?1:(enR&&T>=tPlus1R&&i===5?1:0)}); });
-    if(enR&&T>=tReste1R) anneauAU(c,YA[5][0],YA[5][1]-22,44); }
+      if(enR&&i<5){ const t0=tDonne1+i*((tElleR1+.5)-tDonne1)/4, u=douxE(entreE(T,t0,t0+.8)); px=x+(KQ[i]-x)*u; py=y+(yT1+82-y)*u; }
+      yaourtAU(c,px,py,2.15,{lueur:enR&&i===5&&T>=tReste1R?1:(enR&&T>=tPlus1R&&i===5?1:0)}); });
+    if(enR&&T>=tReste1R) anneauAU(c,YA[5][0],YA[5][1]-52,72); }
   /* Q2 (x < 470) : huit enfants serrés en file ; sept chaises écartées le long du mur (la rangée est plus longue) */
-  const KF=[0,1,2,3,4,5,6,7].map(k=>[40+k*30,330]), CH=[0,1,2,3,4,5,6].map(k=>[40+k*65,640]);
-  function question2(c,T){ const enR=T>=r2; cantineAU(c,{sol:520});
-    CH.forEach(([x,y])=>chaiseE(c,x,y,.9,{coul:'#4dabf7'}));
+  const KF=[0,1,2,3,4,5,6,7].map(k=>[90+k%4*142,k<4?430:214]), CH=[0,1,2,3,4,5,6].map(k=>[-20+k*173,690]);
+  function question2(c,T){ const enR=T>=r2; cantineAU(c,{sol:560});
+    CH.forEach(([x,y])=>chaiseG(c,x,y,1.94,{coul:'#4dabf7'}));
     const debout=enR&&T>=tUn2;
-    if(enR&&T>=tRangee2&&T<tCompte2+1){ c.strokeStyle='#e03131'; c.fillStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.moveTo(20,690); c.lineTo(455,690); c.stroke();
-      for(const [x,d] of [[10,1],[465,-1]]){ c.beginPath(); c.moveTo(x,690); c.lineTo(x+d*24,677); c.lineTo(x+d*24,703); c.closePath(); c.fill(); } }
+    if(enR&&T>=tRangee2&&T<tCompte2+1){ c.strokeStyle='#e03131'; c.fillStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.moveTo(-60,706); c.lineTo(1062,706); c.stroke();
+      for(const [x,d] of [[-78,1],[1078,-1]]){ c.beginPath(); c.moveTo(x,706); c.lineTo(x+d*24,694); c.lineTo(x+d*24,718); c.closePath(); c.fill(); } }
     [...KF].reverse().forEach(([x,y],j)=>{ const k=7-j; let px=x, py=y;
-      if(enR&&k<7){ const t0=tAssoit2-.3+k*.32, u=douxE(entreE(T,t0,t0+.8)); px=x+(CH[k][0]-x)*u; py=y+(CH[k][1]-40-y)*u-Math.sin(Math.PI*u)*60; }
-      eleveE(c,px,py,.85,COULK[k%5],{k,lueur:debout&&k===7?1:0}); });
-    if(debout) anneauAU(c,KF[7][0],KF[7][1]-55,62); }
+      if(enR&&k<7){ const t0=tAssoit2-.3+k*.32, u=douxE(entreE(T,t0+.3,t0+.95)), v=douxE(entreE(T,t0,t0+.45)); px=x+(CH[k][0]-x)*u; py=y+(CH[k][1]-16-y)*v; /* on descend, puis on avance : jamais sous la carte */ }
+      eleveG(c,px,py,1.5,COULK[k%5],{k,lueur:debout&&k===7?1:0}); });
+    if(debout) anneauAU(c,KF[7][0],KF[7][1]-94,108); }
 
   /* les choix en dessins */
   const svgEnf=`<svg width="64" height="100" viewBox="0 0 64 100" style="vertical-align:middle"><rect x="20" y="66" width="10" height="32" fill="#1c7ed6"/><rect x="34" y="66" width="10" height="32" fill="#1c7ed6"/><path d="M12 68 L16 30 H48 L52 68 Z" fill="#e64980" stroke="#343a40" stroke-width="2.5"/><circle cx="32" cy="18" r="15" fill="#c68642"/><path d="M17 16 A15 15 0 0 1 47 16 Z" fill="#212529"/><circle cx="26" cy="19" r="2.2" fill="#212529"/><circle cx="38" cy="19" r="2.2" fill="#212529"/></svg>`;
@@ -150,6 +154,7 @@ FILMS['autant']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } /* cadrage rapproché */
       if(dansF) scene.x+=.32;
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
 
