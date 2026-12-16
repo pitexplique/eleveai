@@ -174,14 +174,14 @@ FILMS['pareil']=function(outils){
     const v=enR?douxE(entreE(T,tMets2,tMets2+1.6)):0, seul=enR&&T>=tReste2;
     MAN.forEach(([x,y],i)=>{ manchotPA(c,x,y,.85,{lueur:seul&&i===5?1:(enR&&T>=tPlus2&&T<tCourte2+1?.6:(enR&&T>=ditsM[i]&&T<tMets2?.35:0))});
       if(enR&&T>=touchM[i]-.05&&T<touchM[i]+.55&&T<tMets2) mainToucheGS(c,x+4,y-82,.75); });
-    PHO.forEach(([x,y],i)=>{ const px=x+(MAN[i][0]-x)*v, py=y+(430-y)*v, s=.85-.4*v;
+    PHO.forEach(([x,y],i)=>{ const px=x+(MAN[i][0]-x)*v, py=y+(470-y)*v, s=.85-.33*v;
       phoquePA(c,px,py,s,{lueur:enR&&T>=ditsP[i]&&T<tMets2?.35:0});
       if(enR&&T>=touchP[i]-.05&&T<touchP[i]+.55&&T<tMets2) mainToucheGS(c,x+20,y-50,.75); });
     if(!enR) return;
     if(seul){ c.strokeStyle='#e03131'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.arc(MAN[5][0],MAN[5][1]-40,58,0,7); c.stroke(); c.setLineDash([]); }
     const nM=nbDitGS(T,ditsM), nP=nbDitGS(T,ditsP);
     if(nM) bulleNbGS(c,210,150,nM,{r:52,z:zoom(T,ditsM[nM-1],.45),lueur:T>=tPlus2?1:0});
-    if(nP) bulleNbGS(c,250,530,nP,{r:48,z:zoom(T,ditsP[nP-1],.45)});
+    if(nP) bulleNbGS(c,250,530+40*v,nP,{r:48,z:zoom(T,ditsP[nP-1],.45)});
   }
 
   /* les choix en dessins */
