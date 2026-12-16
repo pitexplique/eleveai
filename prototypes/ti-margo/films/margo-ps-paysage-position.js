@@ -18,8 +18,7 @@ FILMS['position']=function(outils){
     /* la fenêtre, le canapé, la lampe */
     c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=7; c.beginPath(); c.roundRect(640,70,330,330,14); c.fill(); c.stroke(); c.fillStyle='#bfe6fb'; c.fillRect(664,94,282,282); nuagePS(c,800,190,.6); c.fillStyle='#8fd07f'; c.beginPath(); c.ellipse(805,376,141,60,0,Math.PI,0); c.fill(); c.fillStyle='#fff'; c.fillRect(797,90,14,290);
     c.strokeStyle='#4a6f8f'; c.lineWidth=7; c.lineJoin='round'; c.fillStyle='#7fa8c9'; c.beginPath(); c.roundRect(1060,440,720,300,46); c.fill(); c.stroke(); c.fillStyle='#8fb6d4'; for(const x of [1112,1424]){ c.beginPath(); c.roundRect(x,580,304,130,30); c.fill(); c.stroke(); } c.fillStyle='#7fa8c9'; for(const x of [1010,1740]){ c.beginPath(); c.roundRect(x,540,98,230,40); c.fill(); c.stroke(); }
-    c.fillStyle='#f4c95d'; c.strokeStyle='#b98a22'; c.save(); c.translate(1640,560); c.rotate(.16); c.beginPath(); c.roundRect(-62,-62,124,124,24); c.fill(); c.stroke(); c.restore();
-    c.strokeStyle='#6b5b4a'; c.lineWidth=12; c.beginPath(); c.moveTo(1858,300); c.lineTo(1858,766); c.stroke(); c.fillStyle='#ffe3a0'; c.strokeStyle='#b98a22'; c.lineWidth=6; c.beginPath(); c.moveTo(1806,210); c.lineTo(1910,210); c.lineTo(1936,330); c.lineTo(1780,330); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle='#6b5b4a'; c.lineWidth=12; c.beginPath(); c.moveTo(1858,300); c.lineTo(1858,766); c.stroke(); c.fillStyle='#ffe3a0'; c.strokeStyle='#b98a22'; c.lineWidth=6; c.beginPath(); c.moveTo(1822,210); c.lineTo(1894,210); c.lineTo(1912,330); c.lineTo(1804,330); c.closePath(); c.fill(); c.stroke();
     /* le tapis */
     c.fillStyle='#f0d9c4'; c.strokeStyle='#c27a5c'; c.lineWidth=10; c.beginPath(); c.ellipse(1150,945,720,118,0,0,7); c.fill(); c.stroke(); c.strokeStyle='#dba58c'; c.lineWidth=6; c.beginPath(); c.ellipse(1150,945,668,98,0,0,7); c.stroke(); }
 

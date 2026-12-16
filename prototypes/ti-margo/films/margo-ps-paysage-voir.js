@@ -14,7 +14,7 @@ FILMS['voir']=function(outils){
   const mj=m('04-jeu'), tJ1=mj('cherche'), tJ2=mj('chaussettes'), tBye=mj('bientôt');
 
   function decor(c){ let g=c.createLinearGradient(0,0,0,760); g.addColorStop(0,'#b9d3e3'); g.addColorStop(1,'#e3f1f7'); c.fillStyle=g; c.fillRect(0,0,1920,1080);
-    nuagePS(c,1000,150,1.5,'#eef5f9'); nuagePS(c,1560,110,1.9,'#dfeaf1'); nuagePS(c,1300,260,1,'#f5fafc');
+    nuagePS(c,1000,150,1.5,'#eef5f9'); nuagePS(c,1420,130,1.6,'#dfeaf1'); nuagePS(c,1730,300,1,'#f5fafc');
     c.fillStyle='#8fc79a'; for(const [x,w,h] of [[900,460,170],[1330,520,220],[1780,480,180]]){ c.beginPath(); c.ellipse(x,760,w/2+60,h,0,Math.PI,0); c.fill(); }
     c.fillStyle='#6dbb6d'; for(let x=620;x<1980;x+=96){ c.beginPath(); c.arc(x,752,66,0,7); c.fill(); }
     g=c.createLinearGradient(0,740,0,1080); g.addColorStop(0,'#8ed081'); g.addColorStop(1,'#68b55e'); c.fillStyle=g; c.fillRect(0,762,1920,318);
