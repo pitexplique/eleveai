@@ -1,13 +1,16 @@
 # Ti Margo : MATERNELLE, les 8 films pilotes (4 de MS, 4 de PS), 16/12/2026
 
-⛔ SOUMIS à Frédéric le 16/12/2026 : aucun JSON, aucune voix, aucun film codé, aucun rendu avant son « go » sur les voix.
+✅ MS : « Go pour les voix » de Frédéric le 16/12/2026. Les 4 voix sont enregistrées (Julie, **débit −18**, plus lent que les films GS à −6).
+JSON `manim/voix/margo-ms-{compter,autant,continuer,position}-paysage.json`, série `margo-ms-paysage`, instants des mots dans `margo-ms-paysage-cues.js`.
+⚠️ `scripts/ti-margo-cues.py` a −6 écrit en dur : le relancer tel quel sur cette série décalerait les mots. Il faut −18.
+⛔ PS : textes pas encore validés, rien d'enregistré. ⛔ Aucun film codé, aucun rendu.
 
 Plan suivi : `manim/PLAN-petite-moyenne-section.md` (§1 bornes du BO, §2 écrans, §3 gestes, §9 films). La MS d'abord.
 
 ## Les règles de ces films
 
-- **Un film par micro, en paysage seulement**, sans short. PS : 60 à 75 s. MS : 75 à 90 s.
-  Le plan (§9) demande 60 à 90 s en PS et 90 s à 2 min en MS : la MS est volontairement au plus court, à cause des écrans.
+- **Un film par micro, en paysage seulement**, sans short. PS : 60 à 75 s. MS : environ 90 s à 1 min 40, mesuré sur les voix.
+  Le plan (§9) demande 60 à 90 s en PS et 90 s à 2 min en MS.
 - **Une seule idée par film**, un seul décor, peu d'objets, des plans longs et calmes. Pas de musique forte, pas de bruit soudain.
 - **Rien à lire** : ni titre, ni lettre A, B, C, ni chiffre. L'enfant montre avec son doigt. La ceinture blanche est une couleur, sans légende.
 - **Une question, puis un vrai silence de 10 s.** Rien ne bouge, aucun chiffre ne défile : Ti Margo attend, la main à l'oreille.
@@ -23,17 +26,17 @@ Plan suivi : `manim/PLAN-petite-moyenne-section.md` (§1 bornes du BO, §2 écra
 
 | N° | Micro | Film | Situation | Réponse | Durée estimée |
 |---|---|---|---|---|---|
-| MS-01 | `ms_quantite_compter` | Les canards du bain | ranger les jouets du bain | à droite, la main de cinq doigts | ≈ 1 min 30 |
-| MS-02 | `ms_comparer_autant` | Le goûter des doudous | jouer à la dînette | au milieu, le plateau bleu | ≈ 1 min 25 |
-| MS-03 | `ms_motif_continuer` | Le collier d'Engel | préparer un cadeau | à gauche, la perle jaune | ≈ 1 min 15 |
-| MS-04 | `ms_espace_position` | Le manteau jaune | arriver à l'école | à droite, le dernier crochet | ≈ 1 min 15 |
+| MS-01 | `ms_quantite_compter` | Les canards du bain | ranger les jouets du bain | à droite, la main de cinq doigts | ≈ 1 min 40 |
+| MS-02 | `ms_comparer_autant` | Le goûter des doudous | jouer à la dînette | au milieu, le plateau bleu | ≈ 1 min 35 |
+| MS-03 | `ms_motif_continuer` | Le collier d'Engel | préparer un cadeau | à gauche, la perle jaune | ≈ 1 min 40 |
+| MS-04 | `ms_espace_position` | Le manteau jaune | arriver à l'école | à droite, le dernier crochet | ≈ 1 min 30 |
 | PS-01 | `ps_quantite_voir` | Les bottes de pluie | sortir sous la pluie | à droite, la feuille aux deux escargots | ≈ 1 min 00 |
 | PS-02 | `ps_quantite_donner` | La compote de Papi | cuisiner en famille | à gauche, le bol bleu | ≈ 1 min 05 |
 | PS-03 | `ps_comparer_plus_moins` | Les feuilles du parc | ramasser au parc | à droite, la couverture rouge | ≈ 1 min 15 |
 | PS-04 | `ps_espace_position` | Engel et le carton | jouer dans le salon | à gauche, Engel dans le panier | ≈ 1 min 05 |
 
-La durée compte la voix à 2,2 mots par seconde (la voix des films GS fait 2,5 : ici on parle plus lentement), 10 s de silence après la question
-et 2 s de calme après chaque autre scène. À recaler sur la vraie voix.
+MS : voix mesurée. PS : estimation à 2,2 mots par seconde, sans doute un peu courte. On ajoute 10 s de silence après la question
+et 2 s de calme après chaque autre scène.
 
 ---
 
