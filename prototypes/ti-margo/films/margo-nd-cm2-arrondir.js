@@ -62,7 +62,7 @@ function eauND19(c,T){ const g=c.createLinearGradient(0,0,0,720); g.addColorStop
 
 FILMS['arrondir']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':8.84,'01-question':13.37,'01b-reponse':10.48,'02-commentaire':8.9,'03-abonne':6.1};
+  const DUR={'00-accroche':8.84,'01-question':13.37,'01b-reponse':10.485,'02-commentaire':8.9,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['arrondir'];
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
@@ -83,11 +83,11 @@ FILMS['arrondir']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND19(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND19(c,T,parts,x,y,taille,o);
     const mesure=(t,s,x0,x1,y)=>{ if(T<t) return; c.strokeStyle='#ffe066'; c.lineWidth=8; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.moveTo(x0,y-24); c.lineTo(x0,y+24); c.moveTo(x1,y-24); c.lineTo(x1,y+24); c.stroke(); et(t,s+`${NBSP}m`,(x0+x1)/2,y,84,ORANGE); };
-    if(T>=r&&T<com){ ardoise(c); const a=R('A'); droiteND19(c,T,110,946,180,'11','12',{taille:84,pts:[[r+.5,.7,'11,7','#e67700']],saut:[mr('monte'),.7,1]}); et(mr('dixièmes'),'7 dixièmes : je monte',528,360,70,ORANGE,{lueur:T>=mr('monte')&&T<mr('douze')?1:0}); li([[mr('douze'),`11,7 → 12${NBSP}m`,VERT]],528,490,92,{lueur:T<a?1:0}); et(a,'✗ A : gardé',265,640,58,ROUGE,{maxW:480}); et(R('C'),'✗ C : pas arrondi',775,640,58,ROUGE,{maxW:500}); tab.maj(); return; }
+    if(T>=r&&T<com){ ardoise(c); const a=R('A'); droiteND19(c,T,110,946,180,'11','12',{taille:84,pts:[[r+.5,.7,'11,7','#e67700']],saut:[mr('monte'),.7,1]}); et(mr('dixièmes'),'7 dixièmes : je monte',528,360,70,ORANGE,{lueur:T>=mr('monte')&&T<mr('douze')?1:0}); li([[mr('douze'),`11,7 → 12${NBSP}m`,VERT]],528,500,92,{lueur:T<a?1:0}); et(a,'✗ A : gardé',265,640,58,ROUGE,{maxW:480}); et(R('C'),'✗ C : pas arrondi',775,640,58,ROUGE,{maxW:500}); tab.maj(); return; }
     eauND19(c,T);
-    if(T<q){ requinND19(c,560+20*Math.sin(T*.5),300,1.08,T); c.save(); c.translate(230+14*Math.sin(T*.8),640); c.rotate(1.15+.05*Math.sin(T*2)); margoND19(c,0,0,1,{mains:[[-40,-150],[50,-160]],pieds:[[-18+10*Math.sin(T*5),0],[18-10*Math.sin(T*5),0]]}); c.strokeStyle='#212529'; c.lineWidth=7; c.fillStyle='rgba(165,216,255,.45)'; c.beginPath(); c.roundRect(-24,-218,80,44,16); c.fill(); c.stroke(); c.strokeStyle='#e8590c'; c.lineWidth=9; c.beginPath(); c.moveTo(34,-148); c.quadraticCurveTo(80,-170,74,-250); c.stroke(); c.restore(); et(m0('requin-baleine'),'un requin-baleine',340,62,62,BLEU); mesure(m0('onze'),'11,7',90,1010,510); tab.maj(); return; }
-    if(T>=com){ requinND19(c,528,310,.92,T); et(mc('toi'),`À toi${NBSP}!`,180,75,62,ORANGE); mesure(mc('neuf'),'9,4',120,930,500); et(mc('Arrondi'),`au mètre${NBSP}?`,740,640,72,ROSE,{lueur:1}); tab.maj(); return; }
-    requinND19(c,540,215,1,T); mesure(q,'11,7',100,976,420); et(mq('mètre'),`au mètre${NBSP}?`,740,610,76,ROSE,{lueur:1}); tab.maj();
+    if(T<q){ requinND19(c,560+20*Math.sin(T*.5),255,1.08,T); c.save(); c.translate(150+14*Math.sin(T*.8),655); c.rotate(1.15+.05*Math.sin(T*2)); margoND19(c,0,0,1,{mains:[[-40,-150],[50,-160]],pieds:[[-18+10*Math.sin(T*5),0],[18-10*Math.sin(T*5),0]]}); c.strokeStyle='#212529'; c.lineWidth=7; c.fillStyle='rgba(165,216,255,.45)'; c.beginPath(); c.roundRect(-24,-218,80,44,16); c.fill(); c.stroke(); c.strokeStyle='#e8590c'; c.lineWidth=9; c.beginPath(); c.moveTo(34,-148); c.quadraticCurveTo(80,-170,74,-250); c.stroke(); c.restore(); et(m0('requin-baleine'),'un requin-baleine',768,56,56,BLEU); mesure(m0('onze'),'11,7',90,1010,500); tab.maj(); return; }
+    if(T>=com){ requinND19(c,528,262,.92,T); et(mc('toi'),`À toi${NBSP}!`,820,75,62,ORANGE); mesure(mc('neuf'),'9,4',120,930,480); et(mc('Arrondi'),`au mètre${NBSP}?`,740,628,70,ROSE,{lueur:1}); tab.maj(); return; }
+    requinND19(c,540,215,1,T); mesure(q,'11,7',100,976,452); et(mq('mètre'),`au mètre${NBSP}?`,740,610,76,ROSE,{lueur:1}); tab.maj();
   }
 
   const phraseQ=[ph('11,7 m,',mq('Arrondi')),ph(`arrondi au mètre${NBSP}?`,mq('Arrondi'),mq('au'),mq('mètre'))], choix=['11','12','11,7'];
