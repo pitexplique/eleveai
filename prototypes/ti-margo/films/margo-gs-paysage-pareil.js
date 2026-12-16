@@ -169,7 +169,7 @@ FILMS['pareil']=function(outils){
     if(T>=tQuatreS1) GIR.forEach(([x,y],i)=>lienPA(c,[x,y+4],[SOU[i][0],SOU[i][1]-96],entreE(T,tQuatreS1+.4+i*.25,tQuatreS1+1.1+i*.25)));
     const nG=nbDitGS(T,ditsG), nS=nbDitGS(T,ditsS);
     if(nG) bulleNbGS(c,600,200,nG,{r:74,z:zoom(T,ditsG[nG-1],.45),lueur:T>=tQuatreG1?1:0});
-    if(nS) bulleNbGS(c,815,555,nS,{r:56,z:zoom(T,ditsS[nS-1],.45),lueur:T>=tQuatreS1?1:0});
+    if(nS){ const g=entreE(T,tQuatreS1-.05,tQuatreS1+.4); bulleNbGS(c,815-175*g,555-160*g,nS,{r:56,z:zoom(T,ditsS[nS-1],.45),lueur:T>=tQuatreS1?1:0}); }
   }
   /* Q2 (x < 470) : six manchots serrés sur la glace, cinq phoques écartés sur le rocher ; chaque phoque vient sous un manchot */
   function question2(c,T){ const enR=T>=r2; zooPA(c,{sol:250,barriere:false,arbres:false}); eauPA(c,260);
