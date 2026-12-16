@@ -116,7 +116,7 @@ FILMS['division-apres-virgule']=function(outils){
   }
 
   const rep=[phraseE('9 ÷ 4 = 2,25',[mr('Neuf'),mr('divisé'),mr('quatre'),mr('Deux',4),mr('Deux',4)]),phraseE('2,25 kg par panda',[mr('Deux',4),mr('kilos'),mr('kilos'),mr('kilos')])];
-  poserMiniature(outils,q-.3,`9 kg de bambou,<br>4 pandas${NBSP}?`,ardoiseMini([['9 ÷ 4 = ?','#ffd43b'],['2,25 ou 2,1 ?']]));
+  poserMiniature(outils,q-.3,`9 kg de bambou,<br>4 pandas${NBSP}?`,ardoiseMini([['9 ÷ 4','#ffd43b'],['= ?','#ff8787']]));
   const qd=dit('01-question'); qd(`Question${NBSP}!`);
   qd.jusque('Combien'); const phraseQ=[qd('Combien de kilos'),qd(`par panda${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

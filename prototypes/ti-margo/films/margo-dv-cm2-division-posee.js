@@ -111,7 +111,7 @@ FILMS['division-posee']=function(outils){
   }
 
   const rep=[phraseE('618 ÷ 3 = 206',[mr('Six'),mr('divisé'),mr('trois'),mr('Deux',2),mr('Deux',2)]),phraseE('206 balles par seau',[mr('Deux',2),mr('balles'),mr('balles'),mr('balles')])];
-  poserMiniature(outils,q-.3,`618 balles,<br>3 seaux${NBSP}?`,ardoiseMini([['618 ÷ 3 = ?','#ffd43b'],['206, 26, 615 ?']]));
+  poserMiniature(outils,q-.3,`618 balles,<br>3 seaux${NBSP}?`,ardoiseMini([['618 ÷ 3','#ffd43b'],['= ?','#ff8787']]));
   const qd=dit('01-question'); qd(`Question${NBSP}!`);
   qd.jusque('autant'); const phraseQ=[qd('Autant dans chacun.'),qd(`Combien par seau${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

@@ -111,7 +111,7 @@ FILMS['diviser-decimal']=function(outils){
   }
 
   const rep=[phraseE('12,5 ÷ 5 = 2,5',[mr('Douze'),mr('divisé'),mr('cinq'),mr('Deux',3),mr('Deux',3)]),phraseE('2,5 km par tour',[mr('Deux',3),mr('kilomètres'),mr('kilomètres'),mr('kilomètres')])];
-  poserMiniature(outils,q-.3,`12,5 km<br>en 5 tours${NBSP}?`,ardoiseMini([['12,5 ÷ 5 = ?','#ffd43b'],['25 ou 2,5 ?']]));
+  poserMiniature(outils,q-.3,`12,5 km<br>en 5 tours${NBSP}?`,ardoiseMini([['12,5 ÷ 5','#ffd43b'],['= ?','#ff8787']]));
   const qd=dit('01-question'); qd(`Question${NBSP}!`);
   const phraseQ=[qd('Combien de kilomètres'),qd(`mesure un tour${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

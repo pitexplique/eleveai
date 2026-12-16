@@ -79,7 +79,7 @@ FILMS['division-sens']=function(outils){
   }
 
   const rep=[phraseE('24 ÷ 4 = 6',[mr('Vingt-quatre'),mr('divisé'),mr('quatre'),mr('six'),mr('six')]),phraseE('6 branches chacun',[mr('six'),mr('branches'),mr('chacun')])];
-  poserMiniature(outils,q-.3,`4 castors,<br>24 branches${NBSP}?`,ardoiseMini([['24 ÷ 4 = ?','#ffd43b'],['20, 6 ou 28 ?']]));
+  poserMiniature(outils,q-.3,`4 castors,<br>24 branches${NBSP}?`,ardoiseMini([['24 ÷ 4','#ffd43b'],['= ?','#ff8787']]));
   const qd=dit('01-question'); qd(`Question${NBSP}!`);
   qd.jusque('même'); const phraseQ=[qd('Même nombre'),qd('de branches.'),qd(`Combien chacun${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

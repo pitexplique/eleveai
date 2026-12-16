@@ -189,7 +189,7 @@ FILMS['division-apres-virgule']=function(outils){
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  miniPaysageE(outils,fin('01-reste')-.3,'7 ÷ 4&nbsp;: il<br>reste 3… je<br>continue&nbsp;!');
+  miniPaysageE(outils,fin('01-reste')-.3,'7 ÷ 4&nbsp;:<br>il reste 3…<br>je continue&nbsp;!');
   return { clips,FIN,titre:'Le tissu de la retoucheuse',ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,

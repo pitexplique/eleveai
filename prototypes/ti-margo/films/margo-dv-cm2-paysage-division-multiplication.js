@@ -105,11 +105,11 @@ FILMS['division-multiplication']=function(outils){
       if(!rep){ et(n2('soixante-douze'),'72 porcelets',215,75,56,BLEU);
         if(T>=n2('huit')){ enclosDV31P(c,-15,160,460,230); bandeDV31P(c,-5,172,440,206,8,4,1.15,T); }
         et(n2('huit'),'8 par enclos',215,465,56,ORANGE);
-        et(n2('Quelle'),['quelle multiplication',`donne le nombre d'enclos${NBSP}?`],215,610,44,ROSE,{lueur:1,maxW:570}); }
+        et(n2('Quelle'),['quelle',`multiplication${NBSP}?`],215,615,56,ROSE,{lueur:1,maxW:570}); }
       else { for(let j=0;j<9;j++){ const x=-70+(j%3)*196, y=116+Math.floor(j/3)*96; enclosDV31P(c,x,y,168,76,{lueur:T>=p2('neuf',2)&&T<lettre('05b-reponse','A')?1:0}); bandeDV31P(c,x+3,y+4,160,68,8,4,.4,T,Math.floor(8*entreE(T,r2+.4+j*.22,r2+1+j*.22))); }
         formuleDV31P(c,T,[[p2('Huit'),'8',HUIT],[p2('fois'),' × '],[p2('neuf'),'9',VERT],[p2('soixante-douze'),' = 72']],215,55,56,{maxW:580});
         formuleDV31P(c,T,[[p2('soixante-douze',2),'72'],[p2('divisé'),' ÷ '],[p2('huit',2),'8',HUIT],[p2('neuf',2),' = 9 enclos',VERT]],215,455,56,{maxW:580});
-        et(p2('soixante-quatre'),'✗ A : 64, pas 72',215,558,50,ROUGE); et(p2('multiplie')-.5,'✗ C : le total multiplié',215,653,50,ROUGE,{maxW:575}); }
+        et(p2('soixante-quatre'),'✗ A : 64, pas 72',215,558,50,ROUGE); et(p2('multiplie')-.5,'✗ C : total multiplié',215,653,50,ROUGE,{maxW:575}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 6 × 9 = 54, donc 54 ÷ 6 = 9 */

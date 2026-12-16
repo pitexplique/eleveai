@@ -89,7 +89,7 @@ FILMS['division-multiplication']=function(outils){
   }
 
   const rep=[phraseE('6 × 7 = 42,',[mr('Six'),mr('fois'),mr('sept'),mr('quarante-deux'),mr('quarante-deux')]),phraseE('donc 42 ÷ 6 = 7',[mr('sept',2),mr('sept',2),mr('sept',2),mr('sept',2),mr('sept',2),mr('sept',2)])];
-  poserMiniature(outils,q-.3,`42 prises,<br>6 couleurs${NBSP}?`,ardoiseMini([['6 × ? = 42','#ffd43b'],['8, 36 ou 7 ?']]));
+  poserMiniature(outils,q-.3,`42 prises,<br>6 couleurs${NBSP}?`,ardoiseMini([['6 × ?','#ffd43b'],['= 42','#ff8787']]));
   const qd=dit('01-question'); qd(`Question${NBSP}!`);
   const phraseQ=[qd('Combien de prises'),qd(`de chaque couleur${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
