@@ -95,3 +95,5 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - [x] 16/12 (mère n° 5) : lot 5 (calcul, n° 41-48) : « go voix 41-48 » de Frédéric, sans retouche ; socle : 16 voix JSON `margo-ca-cm2-*`, 120 WAV
   Julie −6 (ignorés), instants, séries `margo-ca-cm2[-paysage]` ; 18 → 25/01/2029 RÉSERVÉ. Consignes `consignes-filles-lot5.md` (I 42-45, J 41 et 46-48).
   Lot 4 : fille G (30-34) lancée par le chef.
+- [ ] 16/12 (mère n° 5) : voix du lot 6 écrites (`SCRIPTS-ti-margo-cm2-problemes.md` ; 9 micros n° 49-57, 27 questions 9 A / 9 B / 9 C, verifier-voix.py
+  sans erreur, calculs contrôlés), À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
