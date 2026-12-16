@@ -19,6 +19,19 @@ export const NIVEAUX_CLASSE = [
 
 export const MAX_ELEVES_PAR_CLASSE = 40;
 
+/**
+ * ⭐ 16/12/2026 — LE GROUPE MULTI-NIVEAUX (Frédéric : l'AED « suit différents
+ * élèves de différents niveaux »). `classes_prof.niveau` vaut alors « multi »
+ * et CHAQUE élève garde sa classe dans `acces_etablissement.classe` (le coach,
+ * le bilan et le bulletin lisent déjà celle de l'élève). Sans SQL : `niveau`
+ * est un texte libre en base.
+ */
+export const NIVEAU_MULTI = "multi";
+
+export function estNiveauEleve(v: unknown): v is (typeof NIVEAUX_CLASSE)[number] {
+  return typeof v === "string" && (NIVEAUX_CLASSE as readonly string[]).includes(v);
+}
+
 export function supabaseAdmin(): SupabaseClient {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

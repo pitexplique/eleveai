@@ -5,7 +5,9 @@
 import { NextResponse } from "next/server";
 import {
   MAX_ELEVES_PAR_CLASSE,
+  NIVEAU_MULTI,
   classeDuProf,
+  estNiveauEleve,
   codeEleve,
   motDePasseSimple,
   profDuJeton,
@@ -25,8 +27,13 @@ export async function POST(req: Request) {
   if (!classe) return NextResponse.json({ ok: false, error: "Classe introuvable." }, { status: 404 });
 
   const action = String(body.action ?? "");
+  // Groupe multi-niveaux (16/12/2026) : chaque élève a SA classe.
+  const multi = classe.niveau === NIVEAU_MULTI;
 
   if (action === "ajouter") {
+    if (multi && !estNiveauEleve(body.niveau)) {
+      return NextResponse.json({ ok: false, error: "Choisis la classe de l'élève." }, { status: 400 });
+    }
     const { data: existants } = await admin
       .from("acces_etablissement")
       .select("code_utilisateur")
@@ -44,7 +51,7 @@ export async function POST(req: Request) {
       code_utilisateur: codeEleve(classe.prefixe_eleves, numero),
       type_utilisateur: "eleve",
       nom: `Élève ${String(numero).padStart(2, "0")}`,
-      classe: classe.niveau,
+      classe: multi ? String(body.niveau) : classe.niveau,
       division: classe.nom_classe,
       mot_de_passe: motDePasseSimple(),
       actif: true,
@@ -54,8 +61,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (action !== "nouveau-mdp" && action !== "prenom") {
+  if (action !== "nouveau-mdp" && action !== "prenom" && action !== "niveau") {
     return NextResponse.json({ ok: false, error: "Action inconnue." }, { status: 400 });
+  }
+  // Changer la classe d'un élève : seulement dans un groupe multi-niveaux.
+  if (action === "niveau" && (!multi || !estNiveauEleve(body.niveau))) {
+    return NextResponse.json({ ok: false, error: "Classe inconnue." }, { status: 400 });
   }
   const codeUtilisateur = String(body.code_utilisateur ?? "").trim().toUpperCase();
   const { error } = await admin
@@ -63,7 +74,9 @@ export async function POST(req: Request) {
     .update(
       action === "nouveau-mdp"
         ? { mot_de_passe: motDePasseSimple() }
-        : { nom: String(body.nom ?? "").trim().slice(0, 40) || codeUtilisateur }
+        : action === "niveau"
+          ? { classe: String(body.niveau) }
+          : { nom: String(body.nom ?? "").trim().slice(0, 40) || codeUtilisateur }
     )
     .eq("code_etablissement", code)
     .eq("code_utilisateur", codeUtilisateur)

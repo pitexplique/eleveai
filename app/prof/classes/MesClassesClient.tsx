@@ -22,6 +22,8 @@ type EleveClasse = {
   avatar?: string | null;
   /** Prénom ou pseudo choisi par l'élève (lib/pseudo.ts). */
   pseudo?: string | null;
+  /** La classe de l'élève (groupe multi-niveaux, 16/12/2026). */
+  classe?: string | null;
 };
 
 type Classe = {
@@ -48,6 +50,15 @@ const NIVEAUX: { v: string; l: string }[] = [
   { v: "premiere-spe", l: "Première" },
   { v: "terminale-spe", l: "Terminale" },
 ];
+
+// ⭐ 16/12/2026 — LE GROUPE MULTI-NIVEAUX (Frédéric : l'AED « suit différents
+// élèves de différents niveaux »). Chaque élève a SA classe ; voir
+// NIVEAU_MULTI dans lib/server/classesProf.ts.
+const MULTI = "multi";
+const libelleNiveau = (v: string | null | undefined) => NIVEAUX.find((n) => n.v === v)?.l ?? v ?? "";
+/** Les classes présentes dans un groupe, dans l'ordre CP → Terminale. */
+const niveauxDuGroupe = (c: Classe) =>
+  NIVEAUX.map((n) => n.v).filter((v) => c.eleves.some((e) => e.classe === v));
 
 export default function MesClassesClient() {
   const { eleve: user, pret } = useEleve();
@@ -89,6 +100,13 @@ export default function MesClassesClient() {
   const [nomClasse, setNomClasse] = useState("");
   const [niveau, setNiveau] = useState("6e");
   const [nbEleves, setNbEleves] = useState(30);
+  // Groupe multi-niveaux : la classe de chaque élève, dans l'ordre des cartes.
+  const [niveauxEleves, setNiveauxEleves] = useState<string[]>([]);
+  // « + Ajouter un élève » d'un groupe multi-niveaux : sa classe d'abord.
+  const [niveauAjout, setNiveauAjout] = useState("");
+  const multi = niveau === MULTI;
+  const nbValide = Number.isFinite(nbEleves) ? Math.max(0, Math.min(40, Math.floor(nbEleves))) : 0;
+  const niveauxSaisis = Array.from({ length: nbValide }, (_, i) => niveauxEleves[i] ?? "");
 
   // ⭐ 28/10 : un bouton qui ne réagit pas, c'est pire qu'un message. Sans
   // jeton (session ancienne ou simulée), on le DIT au lieu de rester muet.
@@ -100,7 +118,8 @@ export default function MesClassesClient() {
     etablissement.trim() !== "" &&
     nomClasse.trim() !== "" &&
     nbEleves >= 1 &&
-    nbEleves <= 40;
+    nbEleves <= 40 &&
+    (!multi || niveauxSaisis.every((v) => v !== ""));
 
   const charger = useCallback(async () => {
     // Session pas encore lue (premier rendu) : on attend, sans message d'erreur.
@@ -154,6 +173,7 @@ export default function MesClassesClient() {
           nom_classe: nomClasse,
           niveau,
           nb_eleves: nbEleves,
+          ...(multi ? { niveaux: niveauxSaisis } : {}),
         }),
       });
       const d = await res.json().catch(() => ({}));
@@ -162,6 +182,7 @@ export default function MesClassesClient() {
         return;
       }
       setNomClasse("");
+      setNiveauxEleves([]);
       setFormOuvert(false);
       setOuverte(d.code_etablissement);
       await charger();
@@ -290,6 +311,7 @@ export default function MesClassesClient() {
                     </h2>
                     <p className="text-sm text-slate-600">
                       {c.etablissement} · {c.eleves.length} élèves
+                      {c.niveau === MULTI ? " · multi-niveaux" : ""}
                     </p>
                   </div>
                   <p className="text-right text-xs font-semibold text-slate-500">
@@ -311,7 +333,39 @@ export default function MesClassesClient() {
                 </Link>
                 {/* ☀️ 29/11 — la notion du jour de CE niveau, en grand au tableau
                     (mode « projeter » : gros texte, pas de carnet). */}
-                {classeDuJourDepuis(c.niveau) && (
+                {c.niveau === MULTI && niveauxDuGroupe(c).some((v) => classeDuJourDepuis(v)) && (
+                  <span className="flex flex-wrap items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-sm font-bold text-amber-950">
+                    ☀️ Notion du jour :
+                    {niveauxDuGroupe(c)
+                      .filter((v) => classeDuJourDepuis(v))
+                      .map((v) => (
+                        <a
+                          key={v}
+                          href={`/notion-du-jour?classe=${classeDuJourDepuis(v)}&projeter=1`}
+                          target="_blank"
+                          rel="noopener"
+                          className="rounded-lg bg-white px-2 py-0.5 ring-1 ring-amber-300 hover:bg-amber-100"
+                        >
+                          {libelleNiveau(v)}
+                        </a>
+                      ))}
+                  </span>
+                )}
+                {c.niveau === MULTI && niveauxDuGroupe(c).length > 0 && (
+                  <span className="flex flex-wrap items-center gap-1.5 rounded-xl border border-violet-300 bg-violet-50 px-3 py-1.5 text-sm font-bold text-violet-900">
+                    🎯 Coach :
+                    {niveauxDuGroupe(c).map((v) => (
+                      <Link
+                        key={v}
+                        href={`/coach-ia/maths?classe=${encodeURIComponent(v)}`}
+                        className="rounded-lg bg-white px-2 py-0.5 ring-1 ring-violet-300 hover:bg-violet-100"
+                      >
+                        {libelleNiveau(v)}
+                      </Link>
+                    ))}
+                  </span>
+                )}
+                {c.niveau !== MULTI && classeDuJourDepuis(c.niveau) && (
                   <a
                     href={`/notion-du-jour?classe=${classeDuJourDepuis(c.niveau)}&projeter=1`}
                     target="_blank"
@@ -323,6 +377,7 @@ export default function MesClassesClient() {
                   </a>
                 )}
                 {/* ⭐ 24/11 — choisir (cocher) les exercices du coach pour CE niveau. */}
+                {c.niveau !== MULTI && (
                 <Link
                   href={`/coach-ia/maths?classe=${encodeURIComponent(c.niveau)}`}
                   className="rounded-xl border border-violet-300 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-900 hover:bg-violet-100"
@@ -330,6 +385,7 @@ export default function MesClassesClient() {
                 >
                   🎯 Exercices du coach
                 </Link>
+                )}
                 <Link
                   href={`/prof/classes/bilan?code=${encodeURIComponent(c.code_etablissement)}`}
                   className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:bg-slate-50"
@@ -377,6 +433,7 @@ export default function MesClassesClient() {
                       <tr className="text-left text-slate-500">
                         <th className="py-1">Code de l’élève</th>
                         <th className="py-1">Prénom (facultatif)</th>
+                        {c.niveau === MULTI && <th className="py-1">Classe</th>}
                         <th className="py-1">Mot de passe</th>
                         <th className="py-1" />
                       </tr>
@@ -414,6 +471,29 @@ export default function MesClassesClient() {
                               className="w-full rounded border border-transparent px-2 py-1 hover:border-slate-200 focus:border-slate-300"
                             />
                           </td>
+                          {c.niveau === MULTI && (
+                            <td className="py-1.5">
+                              <select
+                                value={e.classe ?? ""}
+                                aria-label={`Classe de ${e.nom ?? e.code_utilisateur}`}
+                                onChange={(ev) =>
+                                  agir(c.code_etablissement, {
+                                    action: "niveau",
+                                    code_utilisateur: e.code_utilisateur,
+                                    niveau: ev.target.value,
+                                  })
+                                }
+                                className="rounded border border-slate-200 px-2 py-1"
+                              >
+                                {!e.classe && <option value="">—</option>}
+                                {NIVEAUX.map((n) => (
+                                  <option key={n.v} value={n.v}>
+                                    {n.l}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+                          )}
                           <td className="py-1.5 font-mono">{e.mot_de_passe}</td>
                           <td className="py-1.5 text-right">
                             <button
@@ -432,14 +512,35 @@ export default function MesClassesClient() {
                       ))}
                     </tbody>
                   </table>
-                  <button
-                    onClick={() =>
-                      agir(c.code_etablissement, { action: "ajouter" })
-                    }
-                    className="mt-3 rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                  >
-                    + Ajouter un élève
-                  </button>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {c.niveau === MULTI && (
+                      <select
+                        value={niveauAjout}
+                        onChange={(ev) => setNiveauAjout(ev.target.value)}
+                        aria-label="Classe du nouvel élève"
+                        className="rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+                      >
+                        <option value="">Sa classe…</option>
+                        {NIVEAUX.map((n) => (
+                          <option key={n.v} value={n.v}>
+                            {n.l}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    <button
+                      onClick={() =>
+                        agir(
+                          c.code_etablissement,
+                          c.niveau === MULTI ? { action: "ajouter", niveau: niveauAjout } : { action: "ajouter" },
+                        )
+                      }
+                      disabled={c.niveau === MULTI && !niveauAjout}
+                      className="rounded-lg border border-dashed border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      + Ajouter un élève
+                    </button>
+                  </div>
                 </div>
               )}
             </article>
@@ -552,7 +653,13 @@ export default function MesClassesClient() {
                       {n.l}
                     </option>
                   ))}
+                  <option value={MULTI}>Multi-niveaux (élèves de classes différentes)</option>
                 </select>
+                {multi && (
+                  <span className="block text-xs font-normal text-slate-500">
+                    Pour suivre des élèves de classes différentes (AED, soutien) : chacun travaille à son niveau.
+                  </span>
+                )}
               </label>
               <label className="space-y-1 text-sm font-semibold text-slate-800">
                 Nombre d&apos;élèves
@@ -566,6 +673,34 @@ export default function MesClassesClient() {
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                 />
               </label>
+              {multi && nbValide > 0 && (
+                <fieldset className="sm:col-span-2">
+                  <legend className="text-sm font-semibold text-slate-800">La classe de chaque élève</legend>
+                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {niveauxSaisis.map((v, i) => (
+                      <label key={i} className="flex items-center gap-2 text-sm text-slate-700">
+                        <span className="w-16 shrink-0 font-mono text-xs text-slate-500">Élève {String(i + 1).padStart(2, "0")}</span>
+                        <select
+                          value={v}
+                          onChange={(ev) => {
+                            const t = [...niveauxSaisis];
+                            t[i] = ev.target.value;
+                            setNiveauxEleves(t);
+                          }}
+                          className={`w-full rounded-lg border px-2 py-1.5 ${v ? "border-slate-300" : "border-amber-400 bg-amber-50"}`}
+                        >
+                          <option value="">Classe…</option>
+                          {NIVEAUX.map((n) => (
+                            <option key={n.v} value={n.v}>
+                              {n.l}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               <div className="flex flex-col justify-end gap-1.5">
                 {/* 28/10 (Frédéric) : gris tant qu'il manque un champ, en
                     surbrillance quand tout est rempli, roue pendant la création. */}
@@ -591,7 +726,9 @@ export default function MesClassesClient() {
                 </button>
                 {!complet && !envoi && (
                   <span className="text-center text-xs text-slate-500">
-                    Remplis l&apos;établissement, le nom de la classe et le nombre d&apos;élèves (1 à 40).
+                    {multi
+                      ? "Remplis l’établissement, le nom du groupe, le nombre d’élèves (1 à 40) et la classe de chacun."
+                      : "Remplis l’établissement, le nom de la classe et le nombre d’élèves (1 à 40)."}
                   </span>
                 )}
               </div>

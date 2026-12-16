@@ -142,12 +142,14 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   // Choix de la séance : une classe du prof (code) ou, sans classe, un niveau.
   const options = useMemo(
     () =>
-      classes && classes.length
-        ? classes.map((c) => ({ v: c.code_etablissement, l: `${c.nom_classe} (${libelleNiveau(c.niveau)})`, niveau: c.niveau, code: c.code_etablissement }))
+      // Un groupe multi-niveaux (AED, 16/12/2026) n'a pas UN niveau à projeter :
+      // il n'entre pas dans ce choix.
+      classes && classes.some((c) => c.niveau !== "multi")
+        ? classes.filter((c) => c.niveau !== "multi").map((c) => ({ v: c.code_etablissement, l: `${c.nom_classe} (${libelleNiveau(c.niveau)})`, niveau: c.niveau, code: c.code_etablissement }))
         : NIVEAUX.map((n) => ({ v: n.v, l: n.l, niveau: n.v, code: null as string | null })),
     [classes]
   );
-  const courant = options.find((o) => o.v === choix) ?? (classes && classes.length ? options[0] : options.find((o) => o.v === "6e")!);
+  const courant = options.find((o) => o.v === choix) ?? options.find((o) => o.code) ?? options.find((o) => o.v === "6e")!;
 
   if (classes === null) return null;
 

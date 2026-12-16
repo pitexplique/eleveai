@@ -7,8 +7,9 @@
 import { NextResponse } from "next/server";
 import {
   MAX_ELEVES_PAR_CLASSE,
-  NIVEAUX_CLASSE,
+  NIVEAU_MULTI,
   codeDeClasseLibre,
+  estNiveauEleve,
   codeEleve,
   motDePasseSimple,
   prefixeDeClasse,
@@ -42,7 +43,7 @@ export async function GET(req: Request) {
   if (codes.length) {
     const { data } = await admin
       .from("acces_etablissement")
-      .select("code_etablissement, code_utilisateur, nom, mot_de_passe, actif")
+      .select("code_etablissement, code_utilisateur, nom, mot_de_passe, actif, classe")
       .in("code_etablissement", codes)
       .eq("type_utilisateur", "eleve")
       .order("code_utilisateur");
@@ -89,7 +90,8 @@ export async function POST(req: Request) {
   if (!etablissement || !nomClasse) {
     return NextResponse.json({ ok: false, error: "Indique l'établissement et le nom de la classe." }, { status: 400 });
   }
-  if (!(NIVEAUX_CLASSE as readonly string[]).includes(niveau)) {
+  const multi = niveau === NIVEAU_MULTI;
+  if (!multi && !estNiveauEleve(niveau)) {
     return NextResponse.json({ ok: false, error: "Choisis le niveau de la classe." }, { status: 400 });
   }
   if (!(nb >= 1 && nb <= MAX_ELEVES_PAR_CLASSE)) {
@@ -97,6 +99,11 @@ export async function POST(req: Request) {
       { ok: false, error: `Le nombre d'élèves va de 1 à ${MAX_ELEVES_PAR_CLASSE}.` },
       { status: 400 }
     );
+  }
+  // Groupe multi-niveaux (16/12/2026) : la classe de CHAQUE élève, dans l'ordre.
+  const niveaux: string[] = multi && Array.isArray(body.niveaux) ? body.niveaux.map((x: unknown) => String(x ?? "")) : [];
+  if (multi && (niveaux.length < nb || !niveaux.slice(0, nb).every(estNiveauEleve))) {
+    return NextResponse.json({ ok: false, error: "Choisis la classe de chaque élève." }, { status: 400 });
   }
 
   const prefixe = prefixeDeClasse(nomClasse);
@@ -131,7 +138,7 @@ export async function POST(req: Request) {
     code_utilisateur: codeEleve(prefixe, i + 1),
     type_utilisateur: "eleve",
     nom: prenoms[i] || `Élève ${String(i + 1).padStart(2, "0")}`,
-    classe: niveau,
+    classe: multi ? niveaux[i] : niveau,
     division: nomClasse,
     mot_de_passe: motDePasseSimple(),
     actif: true,
