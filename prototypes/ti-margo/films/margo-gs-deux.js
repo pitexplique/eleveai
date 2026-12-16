@@ -2,6 +2,7 @@
    Série Ti Margo, GRANDE SECTION — SHORT 12 : « Les canards de la mare » (notion « La comptine des nombres »,
    micro gs_comptine_deux), 16/12/2026. Voix (« Go, lance » du 16/12) : manim/voix/margo-gs-deux-short.json.
    Cinq paires de canards : combien en tout ? A 10, B 5, C 9 → A. Parents : les chaussettes du linge.
+   GRANDS DESSINS (16/12 au soir) : canards et bulles agrandis.
    Ceinture jaune. Compte à rebours 10 s. Rien à lire sauf les chiffres.
    ============================================================ */
 FILMS['deux']=function(outils){
@@ -23,17 +24,17 @@ FILMS['deux']=function(outils){
     c.fillStyle='#b08968'; c.beginPath(); c.ellipse(-10,-14,24,13,.1,0,7); c.fill(); c.stroke(); c.fillStyle=tete; c.beginPath(); c.roundRect(14,-62,18,42,8); c.fill(); c.beginPath(); c.arc(26,-64,20,0,7); c.fill(); c.stroke(); c.fillStyle='#ffa94d'; c.beginPath(); c.ellipse(52,-60,16,7,.1,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(31,-69,6,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(32,-69,3.2,0,7); c.fill();
     c.strokeStyle='rgba(255,255,255,.9)'; c.lineWidth=4; c.beginPath(); c.ellipse(0,10,62,9,0,.1,Math.PI-.1); c.stroke(); c.restore(); }
   /* cinq paires : trois en haut, deux en bas ; dans une paire, la cane a la tête brune */
-  const PA=[[180,370],[528,370],[876,370],[350,630],[706,630]];
-  const paireDS=(c,T,k,{lueur=0,seul=1,dx=0}={})=>{ const [x,y]=PA[k]; canardDS(c,x-66+dx,y,1.15,T,{lueur}); canardDS(c,x+66+dx,y+12,1.15,T,{lueur,alpha:seul,tete:'#8a5a2b'}); };
+  const PA=[[180,335],[528,335],[876,335],[354,655],[702,655]];
+  const paireDS=(c,T,k,{lueur=0,seul=1,dx=0}={})=>{ const [x,y]=PA[k]; canardDS(c,x-86+dx,y,1.2,T,{lueur}); canardDS(c,x+82+dx,y+8,1.2,T,{lueur,alpha:seul,tete:'#8a5a2b'}); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=com){ tableCT(c,560); panierLingeE(c,180,610,280); const CS=['#ff8787','#74c0fc','#8ce99a']; CS.forEach((k,i)=>{ if(T>=tChau+i*.25) for(const j of [0,1]) chaussetteE(c,430+i*200+j*76,480,1.15,k,{z:zoom(T,tChau+i*.25,.4)}); }); if(T>=tEcrivez) demandeCT(c,640,190,90,zoom(T,tEcrivez,.4)); tab.maj(); return; }
+    if(T>=com){ tableCT(c,640); panierLingeE(c,260,690,380); c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(-20,108); c.lineTo(1076,108); c.stroke(); const CS=['#ff8787','#74c0fc','#8ce99a']; CS.forEach((k,i)=>{ if(T>=tChau+i*.25) for(const j of [0,1]) { c.save(); c.translate(95+i*352+j*150,214); c.scale(1.9,1.9); chaussetteE(c,0,0,1,k,{z:Math.min(1,zoom(T,tChau+i*.25,.4))}); c.restore(); } }); if(T>=tEcrivez) demandeCT(c,740,540,120,zoom(T,tEcrivez,.4)); tab.maj(); return; }
     mareDS(c,T);
-    if(T<q){ for(let k=0;k<5;k++) paireDS(c,T,k,{dx:(T-tMare)*14-50}); tab.maj(); return; }
-    if(T<r){ for(let k=0;k<5;k++) paireDS(c,T,k,{lueur:T>=tPaires&&T<tComb?.5:0}); if(T>=tComb) demandeCT(c,528,180,58,zoom(T,tComb,.4)); tab.maj(); return; }
+    if(T<q){ for(let k=0;k<5;k++) paireDS(c,T,k,{dx:12*Math.sin((T-tMare)*1.3)}); tab.maj(); return; }
+    if(T<r){ for(let k=0;k<5;k++) paireDS(c,T,k,{lueur:T>=tPaires&&T<tComb?.5:0}); if(T>=tComb) demandeCT(c,528,460,72,zoom(T,tComb,.4)); tab.maj(); return; }
     for(let k=0;k<5;k++){ const [x,y]=PA[k]; paireDS(c,T,k,{lueur:T>=D[k]&&T<tCinq?.7:0,seul:k===4&&T>=tNeuf?Math.max(.12,1-.88*entreE(T,tNeuf,tNeuf+.5)):1});
-      if(T>=D[k]&&T<tCinq) bulleNbGS(c,x,y-150,2*(k+1),{r:60,z:zoom(T,D[k],.4),lueur:k===4&&T>=tDixF?1:0});
-      const u=entreE(T,tCinq+k*.25,tCinq+.3+k*.25); if(u>0&&T<tNeuf){ c.strokeStyle='#c2255c'; c.lineWidth=7; c.beginPath(); c.ellipse(x,y-20,158,84,0,-Math.PI/2,-Math.PI/2+6.29*u); c.stroke(); } }
+      if(T>=D[k]&&T<tCinq) bulleNbGS(c,x,y-190,2*(k+1),{r:68,z:Math.min(1.08,zoom(T,D[k],.4)),lueur:k===4&&T>=tDixF?1:0});
+      const u=entreE(T,tCinq+k*.25,tCinq+.3+k*.25); if(u>0&&T<tNeuf){ c.strokeStyle='#c2255c'; c.lineWidth=9; c.beginPath(); c.ellipse(x,y-32,168,86,0,-Math.PI/2,-Math.PI/2+6.29*u); c.stroke(); } }
     tab.maj(); }
 
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:com,phrase:phraseCT(`🦆 …${NBSP}?`,[tComb,tComb+.6]),pause:phraseCT('📣',[tCompte]),
