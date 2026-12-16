@@ -9,7 +9,7 @@
    ============================================================ */
 
 FILMS['ranger']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':14.425,'01-compter':33.63,'02-ranger':18.465,'03-escalier':9.305,'04-question':20.485,'04b-reponse':36.27,
     '05-question':22.135,'05b-reponse':27.87,'06-appris':10.6,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-compter':1.2,'02-ranger':1.2,'03-escalier':1.4,

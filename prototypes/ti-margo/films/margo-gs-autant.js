@@ -7,7 +7,7 @@
    ============================================================ */
 
 FILMS['autant']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':7.31,'01-question':17.425,'01b-reponse':11.67,'02-commentaire':11.25,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);

@@ -8,7 +8,7 @@
    ============================================================ */
 
 FILMS['comparer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':7.26,'01-question':16.16,'01b-reponse':35.65,'02-commentaire':10.215,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);

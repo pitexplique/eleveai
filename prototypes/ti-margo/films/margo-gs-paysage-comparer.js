@@ -10,7 +10,7 @@
    ============================================================ */
 
 FILMS['comparer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.605,'01-yeux':11.9,'02-compter':29.24,'03-comparer':13.725,'04-question':19.315,'04b-reponse':40.74,
     '05-question':25.72,'05b-reponse':15.525,'06-appris':11.025,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-yeux':1.2,'02-compter':1.2,'03-comparer':1.4,
