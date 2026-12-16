@@ -114,7 +114,7 @@ FILMS['somme-fractions']=function(outils){
     if(T>=ap){ /* ce que tu as appris */
       ardoise(c);
       li([[mA('Trente-cinq'),'35,78'],[mA("c'est"),' = '],[mA('trente-cinq',2),'35',BLEU],[mA('plus'),' + '],[mA('sept'),['7','10'],DI],[mA('plus',2),' + '],[mA('huit'),['8','100'],CE]],528,200,96,{maxW:1180,lueur:T>=mA('huit')?1:0});
-      craieLND12P(c,T,mA('dixièmes'),'1er chiffre : dixièmes',-40,385,56,'#63e6be',540); craieLND12P(c,T,mA('centièmes'),'2e chiffre : centièmes',555,385,52,'#e599f7',550); craieLND12P(c,T,mA('millièmes'),'3e chiffre : millièmes',-40,475,56,'#ffe066',540);
+      craieLND12P(c,T,mA('dixièmes'),'1er rang après la virgule : dixièmes',-40,385,56,'#63e6be'); craieLND12P(c,T,mA('centièmes'),'2e rang : centièmes',-40,475,56,'#e599f7',540); craieLND12P(c,T,mA('millièmes'),'3e rang : millièmes',555,475,56,'#ffe066',540);
       et(mA('zéro'),"un 0 ne s'écrit pas dans la somme",528,610,62,ROUGE,{maxW:1180});
       tab.maj(); return; }
 
