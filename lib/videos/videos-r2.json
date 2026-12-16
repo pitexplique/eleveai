@@ -27303,5 +27303,149 @@
   "short": true,
   "youtube": "GvBs1E6BR0c",
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=comptine&microId=gs_quantite_un_de_plus&display=simple"
+ },
+ "margo-nd-cm1-droite-graduee": {
+  "fichier": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-paysage-miniature.vignette.webp",
+  "titre": "Les piquets du conducteur d'engins : lire une droite graduée — Ti Margo — épisode 1 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple"
+ },
+ "margo-nd-cm1-droite-graduee-short": {
+  "fichier": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-short.mp4",
+  "poster": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-short-miniature.vignette.webp",
+  "titre": "Le semi-marathon : lire une droite graduée — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple"
+ },
+ "margo-nd-cm1-diviseur": {
+  "fichier": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-paysage-miniature.vignette.webp",
+  "titre": "Les bols de la céramiste : savoir si un nombre est un diviseur — Ti Margo — épisode 2 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple"
+ },
+ "margo-nd-cm1-diviseur-short": {
+  "fichier": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-short.mp4",
+  "poster": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-short-miniature.vignette.webp",
+  "titre": "Les équipes du tournoi : savoir si un nombre est un diviseur — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple"
+ },
+ "margo-nd-cm1-encadrer": {
+  "fichier": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-paysage-miniature.vignette.webp",
+  "titre": "Les affiches de l'imprimeur : encadrer un nombre entier — Ti Margo — épisode 3 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_encadrer&display=simple"
+ },
+ "margo-nd-cm1-encadrer-short": {
+  "fichier": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-short.mp4",
+  "poster": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-short-miniature.vignette.webp",
+  "titre": "Les spectateurs du stade : encadrer un nombre entier — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_encadrer&display=simple"
+ },
+ "margo-nd-cm1-ajouter-fractions": {
+  "fichier": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les rubans de la modiste : ajouter et soustraire des fractions — Ti Margo — épisode 4 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_additionner&display=simple"
+ },
+ "margo-nd-cm1-ajouter-fractions-short": {
+  "fichier": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-short.mp4",
+  "poster": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-short-miniature.vignette.webp",
+  "titre": "Les quarts de tour de piste : ajouter et soustraire des fractions — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_additionner&display=simple"
+ },
+ "margo-nd-cm1-regrouper": {
+  "fichier": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-paysage-miniature.vignette.webp",
+  "titre": "Les boîtes du torréfacteur : regrouper un entier et une fraction — Ti Margo — épisode 5 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_mixte_regrouper&display=simple"
+ },
+ "margo-nd-cm1-regrouper-short": {
+  "fichier": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-short.mp4",
+  "poster": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-short-miniature.vignette.webp",
+  "titre": "Les quarts d'orange de la mi-temps : regrouper un entier et une fraction — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_mixte_regrouper&display=simple"
+ },
+ "margo-nd-cm1-lire-decimal": {
+  "fichier": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-paysage-miniature.vignette.webp",
+  "titre": "L'écran de la grutière : lire un nombre décimal — Ti Margo — épisode 6 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple"
+ },
+ "margo-nd-cm1-lire-decimal-short": {
+  "fichier": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-short.mp4",
+  "poster": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-short-miniature.vignette.webp",
+  "titre": "Le crocodile du fleuve : lire un nombre décimal — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple"
+ },
+ "margo-nd-cm1-fraction-decimale": {
+  "fichier": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-paysage-miniature.vignette.webp",
+  "titre": "Les flacons du verrier : fraction décimale et nombre décimal — Ti Margo — épisode 7 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple"
+ },
+ "margo-nd-cm1-fraction-decimale-short": {
+  "fichier": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-short.mp4",
+  "poster": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-short-miniature.vignette.webp",
+  "titre": "Les sauts de la grenouille : fraction décimale et nombre décimal — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple"
+ },
+ "margo-nd-cm1-valeur-chiffre": {
+  "fichier": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-paysage-miniature.vignette.webp",
+  "titre": "La balance de la bouchère : la valeur d'un chiffre — Ti Margo — épisode 8 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple"
+ },
+ "margo-nd-cm1-valeur-chiffre-short": {
+  "fichier": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-short.mp4",
+  "poster": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-short-miniature.vignette.webp",
+  "titre": "Le chrono du 100 mètres : la valeur d'un chiffre — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple"
  }
 }

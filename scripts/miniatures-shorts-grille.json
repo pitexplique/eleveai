@@ -8903,5 +8903,210 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-nd-cm1-droite-graduee-short": {
+    "question": [
+      "Entre 10 000 et 15 000,",
+      "sur la 3e graduation :"
+    ],
+    "accroche": "OÙ SUIS-JE ?",
+    "calcul": [
+      [
+        "13 000 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 003 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 300 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-diviseur-short": {
+    "question": [
+      "28 joueurs,",
+      "personne sur le banc :"
+    ],
+    "accroche": "DES ÉQUIPES DE COMBIEN ?",
+    "calcul": [
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-encadrer-short": {
+    "question": [
+      "8 463 spectateurs :",
+      "à la centaine,"
+    ],
+    "accroche": "ENTRE QUELS NOMBRES ?",
+    "calcul": [
+      [
+        "8 460 < 8 463 < 8 470 ?",
+        "jaune",
+        85
+      ],
+      [
+        "8 500 < 8 463 < 8 600 ?",
+        "jaune",
+        85
+      ],
+      [
+        "8 400 < 8 463 < 8 500 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-ajouter-fractions-short": {
+    "question": [
+      "2/4 de tour,",
+      "puis 1/4 de tour :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "3/4 de tour ?",
+        "jaune",
+        85
+      ],
+      [
+        "3/8 de tour ?",
+        "jaune",
+        85
+      ],
+      [
+        "1/4 de tour ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-regrouper-short": {
+    "question": [
+      "3 oranges entières",
+      "et 2/4 d'orange :"
+    ],
+    "accroche": "COMBIEN DE QUARTS ?",
+    "calcul": [
+      [
+        "6/4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5/4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "14/4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-lire-decimal-short": {
+    "question": [
+      "Le crocodile mesure",
+      "3,46 mètres :"
+    ],
+    "accroche": "COMMENT LE LIRE ?",
+    "calcul": [
+      [
+        "3 et 46 dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 et 46 centièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "34 et 6 dixièmes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm1-fraction-decimale-short": {
+    "question": [
+      "La grenouille saute",
+      "6/10 de mètre :"
+    ],
+    "accroche": "QUELLE ÉCRITURE ?",
+    "calcul": [
+      [
+        "6,10 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "0,6 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche",
+    "margo": [
+      190,
+      1042,
+      700
+    ]
+  },
+  "margo-nd-cm1-valeur-chiffre-short": {
+    "question": [
+      "Mon chrono :",
+      "14,28 secondes"
+    ],
+    "accroche": "QUE VAUT LE 2 ?",
+    "calcul": [
+      [
+        "2 dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 centièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 secondes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

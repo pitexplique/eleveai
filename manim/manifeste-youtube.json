@@ -172493,6 +172493,1144 @@
         "animaux"
       ],
       "url": "https://youtube.com/shorts/UBWzp9VX49w"
+    },
+    {
+      "id": "margo-nd-cm1-droite-graduee",
+      "pas_avant": "2028-08-20",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_droite",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-paysage-miniature.png",
+      "titre": "Les piquets du conducteur d'engins : lire une droite graduée — Ti Margo — épisode 1 · Maths CM1",
+      "accroche": "Karim est conducteur d'engins : il construit une route neuve avec son rouleau compresseur. Le long du chantier, des piquets indiquent la distance en mètres.\n\nDans cette vidéo :\n• sur une droite graduée, je trouve d'abord le pas : 1 000 ÷ 5 = 200\n• je pars du nombre écrit juste avant\n• j'avance de graduation en graduation\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple\n\n🦎 Épisode 1 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les piquets du conducteur d'engins"
+        ],
+        [
+          "00:13",
+          "Les nombres écrits sur la droite"
+        ],
+        [
+          "00:26",
+          "Combien vaut une petite graduation ?"
+        ],
+        [
+          "00:37",
+          "Lire la place du rouleau"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "demi-droite graduée",
+        "graduation",
+        "trouver le pas",
+        "conducteur d'engins",
+        "chantier",
+        "semi-marathon",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Sur la droite graduée, il y a 5 petits espaces entre 1 000 et 2 000. Le camion-citerne de Karim est 2 petites graduations après 1 000. Quel nombre repère-t-il ?",
+          "choix": [
+            "1 002",
+            "1 400",
+            "1 200"
+          ],
+          "reponse": 1,
+          "explication": "Je pars de 1 000, et j'avance de 2 graduations de 200 : 1 000 + 2 × 200 = 1 400 mètres. A compte 1 par graduation, et C compte 100 : une graduation vaut 200 !"
+        },
+        {
+          "t": "01:27",
+          "question": "Karim doit planter un piquet à 2 800 mètres. Il y a 5 petits espaces entre deux milliers. Où le plante-t-il ?",
+          "choix": [
+            "4 petites graduations après 1 000",
+            "8 petites graduations après 2 000",
+            "4 petites graduations après 2 000"
+          ],
+          "reponse": 2,
+          "explication": "2 800 = 2 000 + 800, et 800 = 4 × 200 : 4 graduations après 2 000. B avance de 8 graduations, comme si chacune valait 100. Et A est parti de 1 000 !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-droite-graduee-short",
+      "pas_avant": "2028-08-20",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_droite",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-droite-graduee",
+      "fichier": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-short.mp4",
+      "miniature": "cm1/maths/ti-margo/01-cm1-droite-graduee/eleveai-maths-margo-nd-cm1-droite-graduee-short-miniature.png",
+      "titre": "Le semi-marathon : lire une droite graduée — CM1 #Shorts",
+      "accroche": "Je cours un semi-marathon. Le parcours est dessiné sur une droite graduée, en mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le ravitaillement est à 18 000 mètres. Combien de petites graduations après 15 000 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm1",
+      "tags": [
+        "demi-droite graduée",
+        "graduation",
+        "trouver le pas",
+        "conducteur d'engins",
+        "chantier",
+        "semi-marathon",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je cours un semi-marathon. Le parcours est dessiné sur une droite graduée, en mètres. Entre deux nombres écrits (0, 5 000, 10 000…), il y a 5 petits espaces. Je suis sur la 3e petite graduation après 10 000. Où suis-je ?",
+          "choix": [
+            "13 000 m",
+            "10 003 m",
+            "10 300 m"
+          ],
+          "reponse": 0,
+          "explication": "5 000 ÷ 5 = 1 000 : chaque graduation vaut 1 000. 10 000 + 3 × 1 000 = 13 000 mètres ! B et C ont oublié de chercher le pas."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-diviseur",
+      "pas_avant": "2028-08-21",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_diviseur",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-paysage-miniature.png",
+      "titre": "Les bols de la céramiste : savoir si un nombre est un diviseur — Ti Margo — épisode 2 · Maths CM1",
+      "accroche": "Maëlle est céramiste : elle façonne des bols en terre, puis elle les cuit dans un grand four. Elle veut remplir ses plaques de cuisson sans laisser de trou.\n\nDans cette vidéo :\n• un nombre est un diviseur d'un autre quand la division tombe juste, avec un reste de 0\n• 6 × 4 = 24 : 6 et 4 sont des diviseurs de 24\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple\n\n🦎 Épisode 2 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bols de la céramiste"
+        ],
+        [
+          "00:13",
+          "24 bols, par rangées de 6"
+        ],
+        [
+          "00:25",
+          "6 est un diviseur de 24"
+        ],
+        [
+          "00:36",
+          "Il reste 4 bols : 5 n'est pas un diviseur"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviseur",
+        "division",
+        "reste",
+        "rangées",
+        "céramiste",
+        "poterie",
+        "tournoi de foot",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Maëlle a 36 tasses. Pour des rangées toutes pleines, combien de tasses par rangée ?",
+          "choix": [
+            "8",
+            "5",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "9 × 4 = 36 : 4 rangées de 9, toutes pleines. Par 8, il resterait 4 tasses. Et par 5, il en resterait 1."
+        },
+        {
+          "t": "01:27",
+          "question": "Maëlle range 50 assiettes par piles de 7 : 7 piles, et il en reste 1. Que peut-on dire ?",
+          "choix": [
+            "7 n'est pas un diviseur de 50",
+            "7 est un diviseur de 50",
+            "50 est un diviseur de 7"
+          ],
+          "reponse": 0,
+          "explication": "Il reste 1 assiette : le reste n'est pas 0, donc 7 n'est pas un diviseur de 50. B oublie le reste, et C dit tout à l'envers !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-diviseur-short",
+      "pas_avant": "2028-08-21",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_diviseur",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-diviseur",
+      "fichier": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-short.mp4",
+      "miniature": "cm1/maths/ti-margo/02-cm1-diviseur/eleveai-maths-margo-nd-cm1-diviseur-short-miniature.png",
+      "titre": "Les équipes du tournoi : savoir si un nombre est un diviseur — CM1 #Shorts",
+      "accroche": "J'organise un tournoi de foot. Il y a 28 joueurs, et je veux des équipes complètes, sans personne sur le banc.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trouve un autre diviseur de 28, pour faire d'autres équipes. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm1",
+      "tags": [
+        "diviseur",
+        "division",
+        "reste",
+        "rangées",
+        "céramiste",
+        "poterie",
+        "tournoi de foot",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "J'organise un tournoi de foot. Il y a 28 joueurs, et je veux des équipes complètes, sans personne sur le banc. Des équipes de combien de joueurs, pour que personne ne reste seul ?",
+          "choix": [
+            "6",
+            "7",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "7 × 4 = 28 : 4 équipes de 7, et personne sur le banc. Par 6, 4 joueurs resteraient seuls. Par 5, il en resterait 3."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-encadrer",
+      "pas_avant": "2028-08-22",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_encadrer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-paysage-miniature.png",
+      "titre": "Les affiches de l'imprimeur : encadrer un nombre entier — Ti Margo — épisode 3 · Maths CM1",
+      "accroche": "Hugo est imprimeur : sa grosse machine imprime des affiches. Le compteur affiche 4 738 affiches.\n\nDans cette vidéo :\n• pour encadrer, je garde les premiers chiffres et je mets des zéros, puis j'ajoute 10, 100 ou 1 000\n• pour intercaler, le nombre doit être plus grand que le premier, et plus petit que le second\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_encadrer&display=simple\n\n🦎 Épisode 3 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les affiches de l'imprimeur"
+        ],
+        [
+          "00:11",
+          "Encadrer 4 738 à la centaine"
+        ],
+        [
+          "00:24",
+          "La méthode : des zéros, puis j'ajoute 100"
+        ],
+        [
+          "00:37",
+          "À la dizaine, et au millier"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "encadrer un nombre",
+        "intercaler",
+        "centaine",
+        "dizaine",
+        "millier",
+        "imprimeur",
+        "affiches",
+        "stade",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Le compteur affiche 6 285. Quel est l'encadrement à la centaine ?",
+          "choix": [
+            "6 200 < 6 285 < 6 300",
+            "6 280 < 6 285 < 6 290",
+            "6 300 < 6 285 < 6 400"
+          ],
+          "reponse": 0,
+          "explication": "Je garde 6 200, puis j'ajoute 100 : 6 300. B est un encadrement à la dizaine. Et C commence à 6 300, qui est déjà plus grand que 6 285 !"
+        },
+        {
+          "t": "01:37",
+          "question": "Ce matin, Hugo a imprimé plus de 3 950 affiches, mais moins de 4 000. Combien ?",
+          "choix": [
+            "4 010",
+            "3 978",
+            "4 001"
+          ],
+          "reponse": 1,
+          "explication": "3 978 est plus grand que 3 950, et plus petit que 4 000. A et C dépassent 4 000 : 4 001, c'est déjà trop, même de 1 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-encadrer-short",
+      "pas_avant": "2028-08-22",
+      "notionId": "nombre_entier",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "entier_encadrer",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-encadrer",
+      "fichier": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-short.mp4",
+      "miniature": "cm1/maths/ti-margo/03-cm1-encadrer/eleveai-maths-margo-nd-cm1-encadrer-short-miniature.png",
+      "titre": "Les spectateurs du stade : encadrer un nombre entier — CM1 #Shorts",
+      "accroche": "Je suis au stade pour la finale. Le tableau affiche 8 463 spectateurs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : au millier, entre quels nombres sont les spectateurs ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_entier&microId=entier_encadrer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm1",
+      "tags": [
+        "encadrer un nombre",
+        "intercaler",
+        "centaine",
+        "dizaine",
+        "millier",
+        "imprimeur",
+        "affiches",
+        "stade",
+        "nombres entiers",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je suis au stade pour la finale. Le tableau affiche 8 463 spectateurs. À la centaine, entre quels nombres sont les spectateurs ?",
+          "choix": [
+            "8 460 < 8 463 < 8 470",
+            "8 500 < 8 463 < 8 600",
+            "8 400 < 8 463 < 8 500"
+          ],
+          "reponse": 2,
+          "explication": "Je garde 8 400, et j'ajoute 100 : 8 500. A, c'est à la dizaine ! Et B commence trop haut."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-ajouter-fractions",
+      "pas_avant": "2028-08-23",
+      "notionId": "fraction",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_additionner",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-paysage-miniature.png",
+      "titre": "Les rubans de la modiste : ajouter et soustraire des fractions — Ti Margo — épisode 4 · Maths CM1",
+      "accroche": "Sana est modiste : elle fabrique des chapeaux à la main. Pour les décorer, elle coud des rubans.\n\nDans cette vidéo :\n• pour ajouter ou enlever des fractions de même dénominateur, je calcule avec les numérateurs, et le dénominateur ne change pas\n• 8/8, c'est 1\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_additionner&display=simple\n\n🦎 Épisode 4 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rubans de la modiste"
+        ],
+        [
+          "00:16",
+          "Ajouter : 3/8 + 2/8 = 5/8"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "additionner des fractions",
+        "soustraire des fractions",
+        "même dénominateur",
+        "huitièmes",
+        "modiste",
+        "chapeaux",
+        "piste d'athlétisme",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Sana a 7/8 de mètre de ruban bleu. Elle en coud 4/8 sur un chapeau. Combien lui en reste-t-il ?",
+          "choix": [
+            "4/8 de m",
+            "11/8 de m",
+            "3/8 de m"
+          ],
+          "reponse": 2,
+          "explication": "7/8 − 4/8 = 3/8 : il reste 3 parts. A, c'est ce qu'elle a cousu, pas ce qui reste. Et B a ajouté au lieu d'enlever !"
+        },
+        {
+          "t": "01:25",
+          "question": "Sana coud 5/8 de mètre de ruban vert, puis 3/8 de mètre. Combien en tout ?",
+          "choix": [
+            "8/16 de m",
+            "1 m",
+            "2/8 de m"
+          ],
+          "reponse": 1,
+          "explication": "5/8 + 3/8 = 8/8 : c'est le mètre entier ! A a ajouté les dénominateurs, et C a fait une soustraction."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-ajouter-fractions-short",
+      "pas_avant": "2028-08-23",
+      "notionId": "fraction",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_additionner",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-ajouter-fractions",
+      "fichier": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-short.mp4",
+      "miniature": "cm1/maths/ti-margo/04-cm1-ajouter-fractions/eleveai-maths-margo-nd-cm1-ajouter-fractions-short-miniature.png",
+      "titre": "Les quarts de tour de piste : ajouter et soustraire des fractions — CM1 #Shorts",
+      "accroche": "Je m'entraîne sur la piste. Un tour, c'est 4/4 de tour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de quarts de tour me manque-t-il pour finir le tour ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_additionner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm1",
+      "tags": [
+        "additionner des fractions",
+        "soustraire des fractions",
+        "même dénominateur",
+        "huitièmes",
+        "modiste",
+        "chapeaux",
+        "piste d'athlétisme",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je m'entraîne sur la piste. Un tour, c'est 4/4 de tour. Je cours 2/4 de tour, je souffle, puis je cours encore 1/4 de tour. Combien en tout ?",
+          "choix": [
+            "3/4 de tour",
+            "3/8 de tour",
+            "1/4 de tour"
+          ],
+          "reponse": 0,
+          "explication": "2/4 + 1/4 = 3/4 de tour. B a ajouté les dénominateurs : mais ce sont toujours des quarts ! Et C a enlevé au lieu d'ajouter."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-regrouper",
+      "pas_avant": "2028-08-24",
+      "notionId": "fraction",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_mixte_regrouper",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-paysage-miniature.png",
+      "titre": "Les boîtes du torréfacteur : regrouper un entier et une fraction — Ti Margo — épisode 5 · Maths CM1",
+      "accroche": "Malik est torréfacteur : il fait griller les grains de café. Il vend son café dans des boîtes d'un quart de kilo.\n\nDans cette vidéo :\n• pour regrouper un entier et une fraction, je multiplie l'entier par le dénominateur, puis j'ajoute le numérateur\n• 2 + 3/4 = 11/4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_mixte_regrouper&display=simple\n\n🦎 Épisode 5 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boîtes du torréfacteur"
+        ],
+        [
+          "00:10",
+          "1 kilo, c'est 4/4 de kilo"
+        ],
+        [
+          "00:31",
+          "La méthode : 2 × 4 = 8, puis 8 + 3 = 11"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "entier et fraction",
+        "regrouper",
+        "quarts",
+        "tiers",
+        "torréfacteur",
+        "café",
+        "oranges",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Malik a 3 kilos et 1/4 de kilo. Combien de quarts de kilo ?",
+          "choix": [
+            "4/4",
+            "13/4",
+            "3/4"
+          ],
+          "reponse": 1,
+          "explication": "3 kilos, c'est 3 fois 4 quarts : 12/4. Plus 1/4 : 13/4, 13 boîtes. A a ajouté 3 et 1, et C a multiplié 3 par 1 : ça ne compte pas les quarts !"
+        },
+        {
+          "t": "01:23",
+          "question": "Pour le café moulu, Malik utilise des sachets d'un tiers de kilo. Il a 2 kilos et 2/3 de kilo. Combien de tiers ?",
+          "choix": [
+            "8/3",
+            "4/3",
+            "6/3"
+          ],
+          "reponse": 0,
+          "explication": "2 kilos, c'est 2 fois 3 tiers : 6/3. Plus 2/3 : 8/3. B a ajouté 2 et 2, et C a oublié les 2/3."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-regrouper-short",
+      "pas_avant": "2028-08-24",
+      "notionId": "fraction",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_mixte_regrouper",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-regrouper",
+      "fichier": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-short.mp4",
+      "miniature": "cm1/maths/ti-margo/05-cm1-regrouper/eleveai-maths-margo-nd-cm1-regrouper-short-miniature.png",
+      "titre": "Les quarts d'orange de la mi-temps : regrouper un entier et une fraction — CM1 #Shorts",
+      "accroche": "C'est la mi-temps du match. J'ai coupé les oranges en 4 pour l'équipe.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 1 orange et 3/4 d'orange, ça fait combien de quarts d'orange ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_mixte_regrouper&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm1",
+      "tags": [
+        "entier et fraction",
+        "regrouper",
+        "quarts",
+        "tiers",
+        "torréfacteur",
+        "café",
+        "oranges",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "C'est la mi-temps du match. J'ai coupé les oranges en 4 pour l'équipe. Il me reste 3 oranges entières, et 2/4 d'orange. Combien de quarts d'orange en tout ?",
+          "choix": [
+            "6/4",
+            "5/4",
+            "14/4"
+          ],
+          "reponse": 2,
+          "explication": "3 oranges, c'est 3 fois 4 quarts : 12/4. Plus 2/4 : 14/4 d'orange ! A a multiplié 3 par 2, et B a ajouté 3 et 2."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-lire-decimal",
+      "pas_avant": "2028-08-25",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_lire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-paysage-miniature.png",
+      "titre": "L'écran de la grutière : lire un nombre décimal — Ti Margo — épisode 6 · Maths CM1",
+      "accroche": "Jade est grutière : depuis sa cabine, tout là-haut, elle soulève de lourdes charges. Son écran affiche la masse de chaque charge, en tonnes.\n\nDans cette vidéo :\n• à gauche de la virgule, la partie entière\n• juste après, les dixièmes, puis les centièmes\n• un zéro garde la place quand il n'y a pas de dixièmes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple\n\n🦎 Épisode 6 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'écran de la grutière"
+        ],
+        [
+          "00:12",
+          "Avant et après la virgule"
+        ],
+        [
+          "00:24",
+          "Les dixièmes, puis les centièmes"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombre décimal",
+        "virgule",
+        "partie entière",
+        "partie décimale",
+        "dixièmes",
+        "centièmes",
+        "grutière",
+        "grue",
+        "crocodile",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "L'écran affiche 0,8 tonne. Comment lit-on ce nombre ?",
+          "choix": [
+            "huit dixièmes",
+            "huit centièmes",
+            "huit unités"
+          ],
+          "reponse": 0,
+          "explication": "Un seul chiffre après la virgule : ce sont des dixièmes. Huit dixièmes de tonne. Pour des centièmes, il faudrait deux chiffres. Et la partie entière est 0 : pas huit unités !"
+        },
+        {
+          "t": "01:27",
+          "question": "À la radio, on annonce à Jade 3 unités et 5 centièmes de tonne. Quel nombre doit-elle lire sur l'écran ?",
+          "choix": [
+            "3,5",
+            "5,03",
+            "3,05"
+          ],
+          "reponse": 2,
+          "explication": "3 unités, aucun dixième, 5 centièmes : 3,05. Le 0 garde la place des dixièmes. A, ce sont 5 dixièmes, et B a tout inversé."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-lire-decimal-short",
+      "pas_avant": "2028-08-25",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_lire",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-lire-decimal",
+      "fichier": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-short.mp4",
+      "miniature": "cm1/maths/ti-margo/06-cm1-lire-decimal/eleveai-maths-margo-nd-cm1-lire-decimal-short-miniature.png",
+      "titre": "Le crocodile du fleuve : lire un nombre décimal — CM1 #Shorts",
+      "accroche": "Je suis en barque sur le fleuve, de loin, bien sûr. Ce crocodile mesure 3,46 mètres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : son petit mesure 0,28 mètre. Comment lis-tu ce nombre, avec les centièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "nombre décimal",
+        "virgule",
+        "partie entière",
+        "partie décimale",
+        "dixièmes",
+        "centièmes",
+        "grutière",
+        "grue",
+        "crocodile",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je suis en barque sur le fleuve, de loin, bien sûr. Ce crocodile mesure 3,46 mètres ! Dans 3,46, que vaut chaque chiffre ?",
+          "choix": [
+            "3 unités et 46 dixièmes",
+            "3 unités, 4 dixièmes et 6 centièmes",
+            "34 unités et 6 dixièmes"
+          ],
+          "reponse": 1,
+          "explication": "3 unités, 4 dixièmes, 6 centièmes. Le crocodile mesure 3 unités et 46 centièmes de mètre ! A compte des dixièmes en trop, et C a déplacé la virgule."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-fraction-decimale",
+      "pas_avant": "2028-08-26",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_fraction",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-paysage-miniature.png",
+      "titre": "Les flacons du verrier : fraction décimale et nombre décimal — Ti Margo — épisode 7 · Maths CM1",
+      "accroche": "Louis est verrier : il souffle le verre chaud pour fabriquer des flacons. Chaque flacon a sa contenance, en litres.\n\nDans cette vidéo :\n• des dixièmes : un chiffre après la virgule ; 7/10 = 0,7\n• des centièmes : deux chiffres ; 5/100 = 0,05\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple\n\n🦎 Épisode 7 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les flacons du verrier"
+        ],
+        [
+          "00:11",
+          "Un dixième de litre : 1/10 = 0,1"
+        ],
+        [
+          "00:21",
+          "7/10 = 0,7"
+        ],
+        [
+          "00:31",
+          "Des centièmes : 23/100 = 0,23"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction décimale",
+        "écriture décimale",
+        "dixièmes",
+        "centièmes",
+        "verrier",
+        "verre soufflé",
+        "grenouille",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Louis souffle une carafe de 0,4 litre. Quelle fraction décimale ?",
+          "choix": [
+            "1/4",
+            "4/100",
+            "4/10"
+          ],
+          "reponse": 2,
+          "explication": "Un seul chiffre après la virgule : 4 dixièmes, 4/10. A, 1/4, ce n'est pas une fraction décimale. Et B, 4/100, ce serait 0,04 !"
+        },
+        {
+          "t": "01:27",
+          "question": "Un tout petit flacon de parfum contient 5/100 de litre. Quelle écriture décimale ?",
+          "choix": [
+            "0,05",
+            "5,100",
+            "0,5"
+          ],
+          "reponse": 0,
+          "explication": "5 centièmes : le 5 va au rang des centièmes, et un 0 garde la place des dixièmes. B confond la virgule avec la barre de fraction. Et C, ce sont 5 dixièmes : 10 fois plus !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-fraction-decimale-short",
+      "pas_avant": "2028-08-26",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_fraction",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-fraction-decimale",
+      "fichier": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-short.mp4",
+      "miniature": "cm1/maths/ti-margo/07-cm1-fraction-decimale/eleveai-maths-margo-nd-cm1-fraction-decimale-short-miniature.png",
+      "titre": "Les sauts de la grenouille : fraction décimale et nombre décimal — CM1 #Shorts",
+      "accroche": "Je mesure les sauts d'une grenouille, au bord de la mare.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : son deuxième saut mesure 0,45 mètre. Combien de centièmes de mètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "fraction décimale",
+        "écriture décimale",
+        "dixièmes",
+        "centièmes",
+        "verrier",
+        "verre soufflé",
+        "grenouille",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je mesure les sauts d'une grenouille, au bord de la mare. Elle saute 6/10 de mètre. Quelle écriture décimale ?",
+          "choix": [
+            "6,10 m",
+            "0,6 m",
+            "6 m"
+          ],
+          "reponse": 1,
+          "explication": "6/10 = 0,6 mètre. A confond la virgule avec la barre de fraction, et C, ce sont 6 unités, pas 6 dixièmes : un saut de géante !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-valeur-chiffre",
+      "pas_avant": "2028-08-27",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_valeur_chiffre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-paysage-miniature.png",
+      "titre": "La balance de la bouchère : la valeur d'un chiffre — Ti Margo — épisode 8 · Maths CM1",
+      "accroche": "Aïcha est bouchère : elle découpe la viande et la pèse pour ses clients. Sa balance affiche 1,36 kilo.\n\nDans cette vidéo :\n• la valeur d'un chiffre dépend de sa place\n• juste après la virgule, des dixièmes ; ensuite, des centièmes\n• 1,36 = 1 + 0,3 + 0,06\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple\n\n🦎 Épisode 8 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance de la bouchère"
+        ],
+        [
+          "00:11",
+          "Chaque chiffre dans le tableau"
+        ],
+        [
+          "00:35",
+          "Le même chiffre, trois valeurs : 2,22"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "valeur d'un chiffre",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "tableau de numération",
+        "bouchère",
+        "balance",
+        "100 mètres",
+        "chrono",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Le rôti coûte 12,45 euros. Que vaut le chiffre 4 ?",
+          "choix": [
+            "4",
+            "0,4",
+            "40"
+          ],
+          "reponse": 1,
+          "explication": "Le 4 est juste après la virgule : 4 dixièmes, 0,4 euro. 40 centimes ! A et C le placent avant la virgule."
+        },
+        {
+          "t": "01:24",
+          "question": "Pour un restaurant, Aïcha pèse 8,04 kilos de viande. Que vaut le chiffre 4 ?",
+          "choix": [
+            "0,4",
+            "4",
+            "0,04"
+          ],
+          "reponse": 2,
+          "explication": "Le 0 est aux dixièmes, et le 4 aux centièmes : il vaut 0,04. A a oublié le 0 qui garde la place. Et B le met aux unités, où il y a 8 !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm1-valeur-chiffre-short",
+      "pas_avant": "2028-08-27",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_valeur_chiffre",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm1-valeur-chiffre",
+      "fichier": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-short.mp4",
+      "miniature": "cm1/maths/ti-margo/08-cm1-valeur-chiffre/eleveai-maths-margo-nd-cm1-valeur-chiffre-short-miniature.png",
+      "titre": "Le chrono du 100 mètres : la valeur d'un chiffre — CM1 #Shorts",
+      "accroche": "Je viens de courir le 100 mètres. Mon chrono : 14,28 secondes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et le chiffre 1, que vaut-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "valeur d'un chiffre",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "tableau de numération",
+        "bouchère",
+        "balance",
+        "100 mètres",
+        "chrono",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je viens de courir le 100 mètres. Mon chrono : 14,28 secondes. Que vaut le chiffre 2 dans mon chrono ?",
+          "choix": [
+            "2 dixièmes de seconde",
+            "2 centièmes de seconde",
+            "2 secondes"
+          ],
+          "reponse": 0,
+          "explication": "Le 2 est juste après la virgule : 2 dixièmes de seconde, 0,2. Les centièmes, c'est le 8 ! Et C le place avant la virgule."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
     }
   ]
 }
