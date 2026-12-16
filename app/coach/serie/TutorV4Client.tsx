@@ -107,6 +107,7 @@ import { lireNiveauxGardes, retenirNiveau } from "@/lib/tutor-v4/memoireNiveaux"
 // `fixed` et rendait mal. En attendant de revoir le principe, l'aide passe par
 // l'explication IA proposée sur l'écran d'erreur (`CoachErrorHelp`).
 import TutorSimpleView from "./TutorSimpleView";
+import BravoCoach, { tirerBravo, tonDuBravo, type Bravo } from "./BravoCoach";
 import ReactionDessin, {
   DUREE_REACTION_MS,
   jouerSon,
@@ -1211,6 +1212,9 @@ function forceScrollTopOnArrival() {
   const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
+  /* ⭐⭐ 16/12/2026 — le grand « Bravo ! » vert d'une réponse juste (BravoCoach.tsx). */
+  const [bravo, setBravo] = useState<Bravo | null>(null);
+
   const [successBanner, setSuccessBanner] = useState<{
     open: boolean;
     title: string;
@@ -2163,7 +2167,11 @@ function continueAfterExplanation() {
       }
 
       if (typed.result.ok) {
-        verdictOralRef.current = "Bravo, c'est juste ! Question suivante. ";
+        const ton = tonDuBravo(classe);
+        const { mot, emoji } = tirerBravo(ton);
+        setBravo({ id: Date.now(), mot, emoji, ton });
+        // Le coach sonore dit le même mot que l'écran.
+        verdictOralRef.current = `${mot.replace(/[.!]\s*$/, "")}, c'est juste ! Question suivante. `;
         setFeedback(`Bonne réponse : ${currentMicroLabel}`);
         setExplanationText("");
         setWrongAnswerPanelOpen(false);
@@ -2762,6 +2770,7 @@ function handleInputKeyDown(
             complet) ; l'aide passe par « Ti Margo t’explique ton erreur ». */}
         {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} inscrit={compteLimite} /> : null}
         {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
+        <BravoCoach bravo={bravo} />
       </>
     );
   }
@@ -2777,6 +2786,7 @@ function handleInputKeyDown(
   >
     {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} inscrit={compteLimite} /> : null}
         {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
+    <BravoCoach bravo={bravo} />
     <div className="mx-auto max-w-7xl">
        {remediationBanner}
       {/* ⛔ 10/11/2026 — plus de bandeau « Dis-nous ce que tu aimes » ici.
