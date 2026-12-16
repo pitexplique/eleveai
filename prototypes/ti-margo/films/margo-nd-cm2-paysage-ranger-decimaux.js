@@ -70,7 +70,7 @@ function olivesND18P(c,x,yBas,w,txt){ const h=w*.62; for(let k=0;k<14;k++){ c.fi
 
 FILMS['ranger-decimaux']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':8.37,'01-trois':12.06,'02-zeros':7.97,'03-ranger':7.93,'04-question':21.75,'04b-reponse':16.64,'05-question':25.33,'05b-reponse':13.71,'06-appris':17.32,'07-abonne':6.1};
+  const DUR={'00-accroche':8.365,'01-trois':12.065,'02-zeros':7.97,'03-ranger':7.93,'04-question':21.755,'04b-reponse':16.635,'05-question':25.33,'05b-reponse':13.71,'06-appris':17.325,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,Object.fromEntries(Object.keys(DUR).map(k=>[k,/question/.test(k)?8.4:/reponse|appris/.test(k)?1.6:1.2])));
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['ranger-decimaux'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
@@ -98,22 +98,22 @@ FILMS['ranger-decimaux']=function(outils){
       et(mA('Croissant'),'croissant : du plus petit au plus grand',528,495,56,ORANGE,{maxW:1200}); et(mA('décroissant'),'décroissant : du plus grand au plus petit',528,620,56,'#9c36b5',{maxW:1200}); tab.maj(); return; }
 
     if(T>=q2){ ardoise(c); /* Q2 : 1,1 ; 1,9 ; 1,09 t, du plus grand au plus petit */
-      if(T<r2){ [['1,1',30],['1,9',205],['1,09',380]].forEach(([s,x])=>olivesND18P(c,x,330,160,s)); ecrire(c,'(en tonnes)',205,385,44,'#ced4da'); et(n2('grande'),['du plus grand','au plus petit'],205,545,66,ROSE,{lueur:1,maxW:560}); }
-      else { const d=p2('dixièmes'), u=p2('Un'), a=P2('A'); aligneND18P(c,T,150,95,112,[[r2,'1','9'],[r2,'1','1'],[r2,'1','09']],{pas:108,lu:[[d,u,0]]}); li([[p2('neuf'),'9'],[p2('un')," > "],[p2('un'),'1'],[p2('zéro'),' > '],[p2('zéro'),'0']],380,200,60,{maxW:230}); li([[u,'1,9'],[p2('un',3),' > ',VERT],[p2('un',3),'1,1'],[p2('un',5),' > ',VERT],[p2('un',5),'1,09']],205,440,76,{maxW:570,lueur:T<a&&T>=p2('un',5)?1:0}); et(a,"✗ A : dans l'autre sens",205,560,52,ROUGE,{maxW:570}); et(P2('B'),'✗ B : le zéro',205,660,52,ROUGE,{maxW:570}); }
+      if(T<r2){ [['1,1',15],['1,9',205],['1,09',395]].forEach(([s,x])=>olivesND18P(c,x,330,174,s)); ecrire(c,'(en tonnes)',205,385,44,'#ced4da'); et(n2('grande'),['du plus grand','au plus petit'],205,545,66,ROSE,{lueur:1,maxW:560}); }
+      else { const d=p2('dixièmes'), u=p2('Un'), a=P2('A'); aligneND18P(c,T,60,95,112,[[r2,'1','9'],[r2,'1','1'],[r2,'1','09']],{pas:108,lu:[[d,u,0]]}); li([[p2('neuf'),'9'],[p2('un')," > "],[p2('un'),'1'],[p2('zéro'),' > '],[p2('zéro'),'0']],362,200,64,{maxW:270}); li([[u,'1,9'],[p2('un',3),' > ',VERT],[p2('un',3),'1,1'],[p2('un',5),' > ',VERT],[p2('un',5),'1,09']],205,440,76,{maxW:570,lueur:T<a&&T>=p2('un',5)?1:0}); et(a,"✗ A : dans l'autre sens",205,560,52,ROUGE,{maxW:570}); et(P2('B'),'✗ B : le zéro',205,660,52,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=q1){ ardoise(c); /* Q1 : 2,4 L ; 2,38 L ; 2,405 L */
-      if(T<r1){ bidonND18P(c,20,395,168,T>=n1('deux')?'2,4':null); bidonND18P(c,205,395,168,T>=n1('deux',2)?'2,38':null); bidonND18P(c,390,395,168,T>=n1('deux',3)?'2,405':null); ecrire(c,'(en litres)',205,445,44,'#ced4da'); et(n1('plus'),`lequel contient le plus${NBSP}?`,205,580,60,ROSE,{lueur:1,maxW:560}); }
+      if(T<r1){ bidonND18P(c,20,395,168,T>=n1('deux')?'2,4':null); bidonND18P(c,205,395,168,T>=n1('deux',2)?'2,38':null); bidonND18P(c,390,395,168,T>=n1('deux',3)?'2,405':null); ecrire(c,'(en litres)',205,445,44,'#ced4da'); et(n1('plus'),['lequel',`contient le plus${NBSP}?`],205,575,66,ROSE,{lueur:1,maxW:560}); }
       else { const a=p1('deux'), b=p1('deux',2), d=p1('deux',3), g=p1('grand'), e=P1('A'), f2=P1('C'), xs=[[r1,'2','4','00',a],[r1,'2','38','0',b],[r1,'2','405']]; if(T>=g){ c.fillStyle='rgba(105,219,124,.35)'; c.beginPath(); c.roundRect(-20,266,400,116,14); c.fill(); } aligneND18P(c,T,130,90,120,xs,{pas:117}); et(g,'le plus grand : 2,405',205,450,60,VERT,{maxW:570,lueur:T<e?1:0}); et(e,'✗ A : le plus petit',205,560,52,ROUGE,{maxW:570}); et(f2,'✗ C : juste en dessous',205,660,52,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=l3){ ardoise(c); const a=m3('zéro'), b=m3('zéro',2), d=m3('zéro',3); const G=(t,x0,x1)=>{ const u=entreE(T,t,t+.9), e=u*u*(3-2*u); return x0+(x1-x0)*e; };
-      bouteilleND18P(c,G(l3+.3,160,896),420,300,.75,T>=d?`0,75${NBSP}L`:null,72); bouteilleND18P(c,G(l3+.3,528,160),420,300,.5,T>=a?`0,5${NBSP}L`:null,72); bouteilleND18P(c,G(l3+.3,896,528),420,300,.725,T>=b?`0,725${NBSP}L`:null,72); et(m3('croissant'),'ordre croissant',528,62,60,ORANGE); li([[a,'0,5'],[b,' < ',VERT],[b,'0,725'],[d,' < ',VERT],[d,'0,75']],528,610,104,{lueur:T>=d+1?1:0}); tab.maj(); return; }
+      const ar=Math.sin(Math.PI*entreE(T,l3+.3,l3+1.2)); bouteilleND18P(c,G(l3+.3,160,896),420+275*ar,300*(1-.25*ar),.75,T>=d?`0,75${NBSP}L`:null,72); bouteilleND18P(c,G(l3+.3,528,160),420-75*ar,300*(1-.25*ar),.5,T>=a?`0,5${NBSP}L`:null,72); bouteilleND18P(c,G(l3+.3,896,528),420-75*ar,300*(1-.25*ar),.725,T>=b?`0,725${NBSP}L`:null,72); et(m3('croissant'),'ordre croissant',528,62,60,ORANGE); li([[a,'0,5'],[b,' < ',VERT],[b,'0,725'],[d,' < ',VERT],[d,'0,75']],528,610,104,{lueur:T>=d+1?1:0}); tab.maj(); return; }
 
-    if(T>=l2){ ardoise(c); bouteilleND18P(c,-30,205,190,.75); bouteilleND18P(c,-30,425,190,.5); bouteilleND18P(c,-30,645,190,.725); aligneND18P(c,T,330,120,170,[[l2,'0','75','0',m2('sept')],[l2,'0','5','00',m2('cinq')],[l2,'0','725']],{pas:215,lu:[[m2('trois'),m2('sept'),0],[m2('trois'),m2('sept'),1],[m2('trois'),m2('sept'),2]]});
-      et(m2('sept'),'750 millièmes',920,120,64,ORANGE,{maxW:470}); et(m2('cinq'),'500 millièmes',920,335,64,ORANGE,{maxW:470}); et(m2('sept',2),'725 millièmes',920,550,64,ORANGE,{maxW:470}); tab.maj(); return; }
+    if(T>=l2){ ardoise(c); bouteilleND18P(c,-30,205,190,.75); bouteilleND18P(c,-30,425,190,.5); bouteilleND18P(c,-30,645,190,.725); aligneND18P(c,T,290,120,150,[[l2,'0','75','0',m2('sept')],[l2,'0','5','00',m2('cinq')],[l2,'0','725']],{pas:215,lu:[[m2('trois'),m2('sept'),0],[m2('trois'),m2('sept'),1],[m2('trois'),m2('sept'),2]]});
+      et(m2('sept'),'750 millièmes',895,120,64,ORANGE,{maxW:440}); et(m2('cinq'),'500 millièmes',895,335,64,ORANGE,{maxW:440}); et(m2('sept',2),'725 millièmes',895,550,64,ORANGE,{maxW:440}); tab.maj(); return; }
 
-    if(T>=l1){ ardoise(c); const t=[m1('zéro'),m1('zéro',2),m1('zéro',3)]; bouteilleND18P(c,160,470,380,T>=t[0]?.75:0,T>=t[0]?`0,75${NBSP}L`:null,92); bouteilleND18P(c,528,470,380,T>=t[1]?.5:0,T>=t[1]?`0,5${NBSP}L`:null,92); bouteilleND18P(c,896,470,380,T>=t[2]?.725:0,T>=t[2]?`0,725${NBSP}L`:null,92); et(m1('plus'),'de la plus petite à la plus grande',528,655,58,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T>=l1){ ardoise(c); const t=[m1('zéro'),m1('zéro',2),m1('zéro',3)]; bouteilleND18P(c,160,452,370,T>=t[0]?.75:0,T>=t[0]?`0,75${NBSP}L`:null,92); bouteilleND18P(c,528,452,370,T>=t[1]?.5:0,T>=t[1]?`0,5${NBSP}L`:null,92); bouteilleND18P(c,896,452,370,T>=t[2]?.725:0,T>=t[2]?`0,725${NBSP}L`:null,92); et(m1('plus'),'de la plus petite à la plus grande',528,640,58,ROSE,{lueur:1}); tab.maj(); return; }
 
     /* l'accroche : l'oliveraie, le filet, les bouteilles et le pressoir */
     c.fillStyle='#cfe8fc'; c.fillRect(-120,0,1300,430); c.fillStyle='#c9cf95'; c.beginPath(); c.moveTo(-120,390); c.quadraticCurveTo(300,320,620,385); c.quadraticCurveTo(900,330,1180,390); c.lineTo(1180,720); c.lineTo(-120,720); c.closePath(); c.fill(); olivierND18P(c,650,440,.62); olivierND18P(c,90,615,1.5);
@@ -121,7 +121,7 @@ FILMS['ranger-decimaux']=function(outils){
     for(let k=0;k<13;k++){ c.fillStyle=k%3?'#43512f':'#6a7f3a'; c.beginPath(); c.ellipse(-20+(k*53)%300,625+(k*19)%46,11,8,k,0,7); c.fill(); } for(let k=0;k<3;k++){ const u=(T*.7+k*.33)%1; c.fillStyle='#43512f'; c.beginPath(); c.ellipse(150+k*52,380+u*u*240,10,8,k,0,7); c.fill(); }
     const d=7*Math.sin(T*5); c.strokeStyle='#8a5a2b'; c.lineWidth=11; c.lineCap='round'; c.beginPath(); c.moveTo(428,590); c.lineTo(282,270+d); c.stroke(); persoND18P(c,450,712,.98,{peau:'#a56a3a',haut:'#f76707',bas:'#495057',coiffe:'paille',coupe:'long',cheveux:'#2b1a10',gants:'#fff3bf',chauss:'#5c4a2e',bottes:1,mains:[[-74,-286+d*.5],[-30,-200+d*.3]]});
     c.fillStyle='#8a5a2b'; c.strokeStyle='#4a2f14'; c.lineWidth=5; for(const X of [690,850]){ c.beginPath(); c.roundRect(X,420,22,270,4); c.fill(); c.stroke(); } c.beginPath(); c.roundRect(674,400,214,30,5); c.fill(); c.stroke(); c.fillStyle='#868e96'; c.fillRect(772,430,18,90); c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(722,514,118,24,5); c.fill(); c.stroke(); c.fillStyle='#c8956c'; c.beginPath(); c.roundRect(722,546,118,112,8); c.fill(); c.stroke(); for(let k=1;k<5;k++){ c.beginPath(); c.moveTo(722+k*24,548); c.lineTo(722+k*24,656); c.stroke(); } c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(674,662,214,28,5); c.fill(); c.stroke();
-    for(let k=0;k<3;k++) bouteilleND18P(c,950+k*88,690,200,.85); et(m0('Amandine'),'Amandine',545,62,64,ROSE); et(m0('oléicultrice'),'oléicultrice',930,62,62,VERT); et(m0('olives'),'les olives',560,330,50,'#5c6b2a'); et(m0("l'huile"),"l'huile",1010,425,58,ORANGE); tab.maj();
+    for(let k=0;k<3;k++) bouteilleND18P(c,938+k*82,690,190,.85); et(m0('Amandine'),'Amandine',480,62,62,ROSE); et(m0('oléicultrice'),'oléicultrice',915,62,60,VERT); et(m0('olives'),'les olives',45,52,50,'#5c6b2a'); et(m0("l'huile"),"l'huile",1010,425,58,ORANGE); tab.maj();
   }
 
   const questions=[

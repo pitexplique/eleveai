@@ -60,7 +60,7 @@ function sautND18(c,T,t,txt,x,y,taille,coul){ if(T<t) return; const q=taille*Mat
 
 FILMS['ranger-decimaux']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':9.72,'01-question':23.52,'01b-reponse':15.01,'02-commentaire':8.39,'03-abonne':6.1};
+  const DUR={'00-accroche':9.72,'01-question':23.515,'01b-reponse':15.005,'02-commentaire':8.395,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['ranger-decimaux'];
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
@@ -86,9 +86,9 @@ FILMS['ranger-decimaux']=function(outils){
       tab.maj(); return; }
     riviereND18(c,T);
     if(T<q){ margoND18(c,112,610,1.35,{mains:[[-40,-100],[66,-128]]}); c.fillStyle='#fab005'; c.strokeStyle='#7c5a00'; c.lineWidth=4; for(const X of [86,148]){ c.beginPath(); c.roundRect(X-18,570,38,36,6); c.fill(); c.stroke(); c.beginPath(); c.roundRect(X-18,594,58,17,8); c.fill(); c.stroke(); }
-      const ts=[m0('trois'),m0('trois',2),m0('trois',3)]; [['3,5',410,190,ROUGE],['3,05',690,300,BLEU],['3,15',860,455,'#9c36b5']].forEach(([s,x,y,co],i)=>{ saumonND18(c,x,y-12*Math.sin(T*2.4+i*2),1.2,-.5); sautND18(c,T,ts[i],s,x+(i===2?40:30),y+(i===1?100:105),62,co); }); et(m0('saumons'),'trois saumons',300,62,62,ORANGE); tab.maj(); return; }
-    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,180,75,62,ORANGE); saumonND18(c,528,190-10*Math.sin(T*2.4),1.7,-.35); sautND18(c,T,mc('trois'),'3,1',528,355,120,ORANGE); et(mc('Où'),`où le ranger${NBSP}?`,720,605,72,ROSE,{lueur:1}); tab.maj(); return; }
-    trois(150,1.35,135,[q,q,q]); et(mq("l'ordre"),`ordre croissant${NBSP}?`,660,610,72,ROSE,{lueur:1}); tab.maj();
+      const ts=[m0('trois'),m0('trois',2),m0('trois',3)]; [['3,5',400,215,ROUGE],['3,05',530,375,BLEU],['3,15',650,540,'#9c36b5']].forEach(([s,x,y,co],i)=>{ saumonND18(c,x,y-10*Math.sin(T*2.4+i*2),1.02,-.42); sautND18(c,T,ts[i],s,x+265,y,68,co); }); et(m0('saumons'),'trois saumons',300,62,62,ORANGE); tab.maj(); return; }
+    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,180,75,62,ORANGE); saumonND18(c,528,165-10*Math.sin(T*2.4),1.6,-.3); sautND18(c,T,mc('trois'),'3,1',528,395,116,ORANGE); et(mc('Où'),`où le ranger${NBSP}?`,720,605,72,ROSE,{lueur:1}); tab.maj(); return; }
+    trois(140,1.28,150,[q,q,q]); et(mq("l'ordre"),`ordre croissant${NBSP}?`,660,610,72,ROSE,{lueur:1}); tab.maj();
   }
 
   const phraseQ=[ph('3,5 ; 3,05 ; 3,15 :',mq("l'ordre")),ph(`ordre croissant${NBSP}?`,mq("l'ordre"),mq('croissant'))], choix=['3,05 ; 3,15 ; 3,5','3,5 ; 3,15 ; 3,05','3,15 ; 3,05 ; 3,5'];
