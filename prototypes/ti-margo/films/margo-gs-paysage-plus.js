@@ -6,7 +6,7 @@
    chaque pain : il en reste plein. Q1 : quelle corbeille a le plus de baguettes ? rouge 8, bleue 2, verte 4 → A.
    Q2 : quel sachet a le moins de chouquettes ? vert 6, jaune (le plus grand) 2, rose (petit) 7 → B.
    Aucun nombre n'est dit sur les quantités : aucun chiffre à l'écran. Ceinture blanche. Compte à rebours 10 s.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   GRANDS DESSINS (16/12 au soir) : plateaux vus d'en haut, caméra rapprochée pendant les questions (visible : x de -95 à 730).
    ============================================================ */
 
 FILMS['plus']=function(outils){
@@ -37,9 +37,8 @@ FILMS['plus']=function(outils){
   const finTitre=tBoulangerie0-.1;
 
   /* ---------- dessins locaux (suffixe PL) ---------- */
-  const halo=(c,x,y,rx,ry,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,l)})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); };
-  function boulangeriePL(c,T,{four=true,fenetre=true}={}){ c.fillStyle='#fff3bf'; c.fillRect(-200,-200,1456,1120);
-    c.fillStyle='#f4d58d'; for(let y=0;y<560;y+=60) for(let x=(y/60)%2?-60:0;x<1100;x+=120) c.fillRect(x+4,y+4,112,52);
+  function boulangeriePL(c,T,{four=true,fenetre=true}={}){ c.fillStyle='#e3effa'; c.fillRect(-200,-200,1456,1120);
+    c.fillStyle='#d2e4f4'; for(let y=0;y<560;y+=60) for(let x=(y/60)%2?-180:-120;x<1100;x+=120) c.fillRect(x+4,y+4,112,52);
     if(fenetre){ c.fillStyle='#1b3b5a'; c.strokeStyle='#8a5a2b'; c.lineWidth=10; c.beginPath(); c.roundRect(60,60,260,200,10); c.fill(); c.stroke();
       c.fillStyle='#fff3bf'; c.beginPath(); c.arc(250,110,26,0,7); c.fill(); c.fillStyle='#1b3b5a'; c.beginPath(); c.arc(262,104,22,0,7); c.fill();
       c.fillStyle='#ffec99'; for(const [x,y] of [[110,100],[160,180],[290,210],[200,90]]){ c.beginPath(); c.arc(x,y,3,0,7); c.fill(); }
@@ -48,9 +47,11 @@ FILMS['plus']=function(outils){
       c.fillStyle='#7c2d12'; c.beginPath(); c.roundRect(700,250,210,150,[100,100,6,6]); c.fill();
       const l=.6+.25*Math.sin(T*3); c.fillStyle=`rgba(255,146,43,${l})`; c.beginPath(); c.roundRect(720,280,170,120,[80,80,4,4]); c.fill(); }
     c.fillStyle='#b5651d'; c.fillRect(-200,560,1456,600); c.fillStyle='#8b4513'; c.fillRect(-200,560,1456,14); }
-  function plateauPL(c,x0,x1,y,{lueur=0}={}){ if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x0-22,y-150,x1-x0+44,190,30); c.fill(); }
-    c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x0,y-14,x1-x0,30,10); c.fill(); c.stroke();
-    c.fillStyle='#dee2e6'; c.fillRect(x0+10,y-10,x1-x0-20,8); }
+  /* la table vue d'en haut, et un plateau de four vu d'en haut */
+  function tablePL(c){ c.fillStyle='#f3dcc0'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ead0ae'; for(let y=-20;y<760;y+=120) c.fillRect(-200,y,1456,5); }
+  function plateauPL(c,x,y,w,h,{lueur=0}={}){ if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${Math.min(1,lueur)})`; c.lineWidth=26; c.beginPath(); c.roundRect(x,y,w,h,34); c.stroke(); }
+    c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,30); c.fill(); c.stroke();
+    c.fillStyle='#f1f3f5'; c.beginPath(); c.roundRect(x+14,y+14,w-28,h-28,20); c.fill(); }
   function painChocoPL(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#e8a33d'; c.strokeStyle='#9c5a12'; c.lineWidth=3;
     c.beginPath(); c.roundRect(-46,-26,92,52,14); c.fill(); c.stroke();
     c.fillStyle='#5c2d0a'; c.fillRect(-32,-27,10,6); c.fillRect(22,-27,10,6);
@@ -59,74 +60,72 @@ FILMS['plus']=function(outils){
     const g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r); g.addColorStop(0,'#ffe8a1'); g.addColorStop(1,'#d9822b');
     c.fillStyle=g; c.strokeStyle='#9c5a12'; c.lineWidth=2; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
     c.fillStyle='#fff'; for(const [dx,dy] of [[-.4,-.4],[.2,-.5],[.45,-.1],[-.1,-.15],[-.5,.1]]){ c.beginPath(); c.arc(x+dx*r,y+dy*r,r*.12,0,7); c.fill(); } }
-  /* un tas de croissants posé sur une ligne y : rangées de 4, 3, 2 */
-  function tasCroissantsPL(c,x,y,n,L=100,{lueur=0}={}){ const R=n>=7?[4,3,2]:n>=4?[3,2,1]:[n]; let k=0;
-    R.forEach((m,rang)=>{ for(let i=0;i<m&&k<n;i++,k++) croissantE(c,x+(i-(m-1)/2)*L*.92,y-L*.22-rang*L*.38,L,{lueur}); }); }
-  function corbeillePL(c,x,yBas,w,coul,n,{lueur=0,s=1}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const h=w*.34;
-    halo(c,0,-h-40,w*.7,h+70,lueur);
-    for(let i=0;i<n;i++){ const dx=(i-(n-1)/2)*Math.min(30,(w*.8)/Math.max(1,n)), a=(i-(n-1)/2)*.05;
-      c.save(); c.translate(dx,-h*.4); c.rotate(a); c.fillStyle='#e8a33d'; c.strokeStyle='#9c5a12'; c.lineWidth=3; c.beginPath(); c.roundRect(-11,-150,22,150,11); c.fill(); c.stroke();
-      c.strokeStyle='rgba(156,90,18,.7)'; c.lineWidth=2; for(const yy of [-125,-95,-65]){ c.beginPath(); c.moveTo(-8,yy+8); c.lineTo(8,yy-4); c.stroke(); } c.restore(); }
-    c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=4; c.beginPath(); c.moveTo(-w/2,-h); c.lineTo(w/2,-h); c.lineTo(w*.4,0); c.lineTo(-w*.4,0); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=3; for(let k=1;k<4;k++){ c.beginPath(); c.moveTo(-w/2+k*w/4,-h); c.lineTo(-w*.4+k*w*.2,0); c.stroke(); }
+  /* une lueur en cadre arrondi, dessinée AVANT tous les objets */
+  const cadrePL=(c,x,y,w,h,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.75*Math.min(1,l)})`; c.beginPath(); c.roundRect(x,y,w,h,30); c.fill(); };
+  function corbeillePL(c,x,yBas,w,coul,n,{s=1}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const h=190;
+    for(let i=0;i<n;i++){ const k=i-(n-1)/2; c.save(); c.translate(k*29.5,-h*.5); c.rotate(k*.003); c.fillStyle='#e8a33d'; c.strokeStyle='#9c5a12'; c.lineWidth=3; c.beginPath(); c.roundRect(-11,-410,22,410,11); c.fill(); c.stroke();
+      c.strokeStyle='rgba(156,90,18,.75)'; c.lineWidth=3; for(let yy=-380;yy<-110;yy+=45){ c.beginPath(); c.moveTo(-7,yy+9); c.lineTo(7,yy-5); c.stroke(); } c.restore(); }
+    c.fillStyle=coul; c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.moveTo(-w/2,-h); c.lineTo(w/2,-h); c.lineTo(w*.42,0); c.lineTo(-w*.42,0); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=4; for(let k=1;k<5;k++){ c.beginPath(); c.moveTo(-w/2+k*w/5,-h+4); c.lineTo(-w*.42+k*w*.168,-4); c.stroke(); }
+    for(const v of [.35,.68]){ const d=w*.08*v; c.beginPath(); c.moveTo(-w/2+d+4,-h+h*v); c.lineTo(w/2-d-4,-h+h*v); c.stroke(); }
     c.restore(); }
   /* un sachet transparent : (x, yBas), largeur w, hauteur h ; coul = son bord et sa bande ; n chouquettes au fond ; a = penché */
-  function sachetPL(c,x,yBas,w,h,coul,n,{lueur=0,a=0,lueurC=0}={}){ c.save(); c.translate(x,yBas); c.rotate(a);
-    halo(c,0,-h/2,w*.75,h*.62,lueur);
-    c.fillStyle='rgba(255,255,255,.55)'; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.roundRect(-w/2,-h,w,h,10); c.fill(); c.stroke();
-    const r=15, parRang=Math.max(1,Math.floor((w-14)/(2*r+3)));
+  function sachetPL(c,x,yBas,w,h,coul,n,{a=0,lueurC=0,r=27}={}){ c.save(); c.translate(x,yBas); c.rotate(a);
+    c.fillStyle='rgba(255,255,255,.8)'; c.strokeStyle=coul; c.lineWidth=8; c.beginPath(); c.roundRect(-w/2,-h,w,h,14); c.fill(); c.stroke();
+    const parRang=Math.min(3,n), pas=2*r+8;
     for(let k=0;k<n;k++){ const rang=Math.floor(k/parRang), i=k%parRang, m=Math.min(parRang,n-rang*parRang);
-      chouquettePL(c,(i-(m-1)/2)*(2*r+3),-r-6-rang*(2*r-2),r,{lueur:lueurC}); }
-    c.fillStyle=coul; c.beginPath(); c.roundRect(-w/2-4,-h-6,w+8,26,8); c.fill();
-    c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(-w/2+8,-h+30,8,h-50); c.restore(); }
+      chouquettePL(c,(i-(m-1)/2)*pas,-r-9-rang*pas,r,{lueur:lueurC}); }
+    c.fillStyle=coul; c.beginPath(); c.roundRect(-w/2-5,-h-8,w+10,34,10); c.fill();
+    c.restore(); }
+  /* un croissant dodu ; deux croissants ici, neuf là */
+  const grosPL=(c,x,y,L,z)=>{ if(z<=0) return; c.save(); c.translate(x,y); c.scale(1,1.4); croissantE(c,0,0,L,{z:Math.min(1.06,z)}); c.restore(); };
+  function deuxPlateauxPL(c,T,{g=0,d=0,ici=-9,la=-9}={}){ tablePL(c); plateauPL(c,-88,50,592,620,{lueur:g}); plateauPL(c,552,50,592,620,{lueur:d});
+    if(T>=ici) [-1,1].forEach(k=>grosPL(c,208+k*94,366,136,zoom(T,ici,.4)));
+    if(T>=la) for(let k=0;k<9;k++) grosPL(c,848+(k%3-1)*188,172+Math.floor(k/3)*194,136,zoom(T,la+k*.04,.4)); }
 
   /* ---------- les scènes ---------- */
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins sans texte */
-      boulangeriePL(c,T,{four:false,fenetre:false});
-      if(T>=tBeaucoupA){ plateauPL(c,50,330,300); tasCroissantsPL(c,190,286,9,70); plateauPL(c,50,330,520); croissantE(c,190,490,70); }
-      if(T>=tObjetsA){ plateauPL(c,400,700,420); [470,550,630].forEach(x=>{ painChocoPL(c,x,370,.7); chouquettePL(c,x,412,13); }); chouquettePL(c,680,380,13,{lueur:1}); chouquettePL(c,672,350,13,{lueur:1}); }
-      if(T>=tPlaceA) sachetPL(c,880,560,200,330,'#fab005',2,{lueur:.6,lueurC:1});
+      if(T<tObjetsA-.6) deuxPlateauxPL(c,T,{d:T>=tBeaucoupA&&T<tBeaucoupA+3?1:0});
+      else { boulangeriePL(c,T,{four:false,fenetre:false}); const l=T<tPlaceA-.3?1:0;
+        if(!l) cadrePL(c,6,42,456,650,1);
+        sachetPL(c,234,670,400,590,'#fab005',2,{r:54,lueurC:l}); sachetPL(c,800,670,390,410,'#e64980',7,{r:54,lueurC:l}); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=pie){ /* 03 : le piège : gros pains écartés, petites chouquettes serrées ; une chouquette devant chaque pain */
-      boulangeriePL(c,T,{four:false});
-      const PA=[0,1,2,3,4].map(k=>[100+k*85,430]), CH=[[600,440],[632,440],[664,440],[696,440],[616,412],[648,412],[680,412],[632,384],[664,384],[648,356]];
-      plateauPL(c,40,500,470,{lueur:T>=tIci3&&T<tPlein3+1?.6:0}); plateauPL(c,560,1020,470,{lueur:T>=tLa3&&T<tPose3?.6:0});
-      PA.forEach(([x,y])=>painChocoPL(c,x,y));
-      CH.forEach(([x,y],i)=>{ let px=x, py=y;
-        if(i<5){ const u=douxE(entreE(T,tPose3+i*.35,tPose3+i*.35+.7)); px=x+(PA[i][0]-x)*u; py=y+(PA[i][1]+40-y)*u - Math.sin(Math.PI*u)*90; }
-        chouquettePL(c,px,py,15,{lueur:i>=5&&T>=tReste3?1:(T>=tPlus3?.7:0)}); });
+      tablePL(c); plateauPL(c,-88,20,1232,330,{lueur:T>=tIci3&&T<tLa3-.3?1:0}); plateauPL(c,-88,372,1232,330,{lueur:T>=tLa3&&T<tPose3?1:0});
+      const PA=[0,1,2,3,4].map(k=>[46+k*241,126]), CH=[0,1,2,3,4,5,6,7,8,9].map(k=>[314+(k%5)*107,k<5?486:592]);
+      if(T>=tIci3-.3) PA.forEach(([x,y],k)=>painChocoPL(c,x,y,2.2*Math.min(1.06,zoom(T,tIci3-.3+k*.1,.4))));
+      if(T>=tLa3-.3) CH.forEach(([x,y],i)=>{ let px=x, py=y;
+        if(i<5){ const u=douxE(entreE(T,tPose3+i*.35,tPose3+i*.35+.7)); px=x+(PA[i][0]-x)*u; py=y+(PA[i][1]+142-y)*u; }
+        chouquettePL(c,px,py,46,{lueur:i>=5&&T>=tReste3?1:(T>=tPlus3?.7:0)}); });
       tab.maj(); return; }
     if(T>=voi){ /* 01-02 : deux plateaux : un petit peu, beaucoup ; plus, moins, sans compter */
-      boulangeriePL(c,T,{four:false});
-      const lP=T>=tIci1&&T<tLa1+.3?.7:(T>=tMoins2&&T<tPlusB2)||(T>=tMoinsB2&&T<tYeux2)?1:0;
-      const lG=(T>=tLa1&&T<moi)||(T>=tPlusB2&&T<tMoinsB2)?(T>=tPlus1&&T<moi?1:.7):0;
-      plateauPL(c,50,470,470,{lueur:lP}); plateauPL(c,560,1010,470,{lueur:lG});
-      if(T>=tIci1-.3) [[200,456],[320,456]].forEach(([x,y])=>croissantE(c,x,y,100,{z:zoom(T,tIci1-.3,.4)}));
-      if(T>=tLa1-.3) tasCroissantsPL(c,785,478,9,100);
+      const lP=T>=tIci1&&T<tLa1-.3?1:(T>=tMoins2&&T<tPlusB2)||(T>=tMoinsB2&&T<tYeux2)?1:0;
+      const lG=(T>=tLa1&&T<moi)||(T>=tPlusB2&&T<tMoinsB2)?1:0;
+      deuxPlateauxPL(c,T,{g:lP,d:lG,ici:tIci1-.3,la:tLa1-.3});
       tab.maj(); return; }
     /* l'accroche : la boulangerie, la nuit dehors ; Nora sort une plaque de croissants du four */
     boulangeriePL(c,T);
-    if(T>=tNora0){ personneGS(c,560,660,1.05,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#c68a5a',bras:.5}); }
-    if(T>=tCroissants0){ const u=douxE(entreE(T,tCroissants0-.3,tCroissants0+1)); const x=800-200*u, y=380+20*u;
-      c.fillStyle='#868e96'; c.fillRect(x-120,y,240,14); [-80,0,80].forEach(dx=>croissantE(c,x+dx,y-10,80)); }
+    if(T>=tNora0){ personneGS(c,430,715,1.35,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#c68a5a',bras:.5}); }
+    if(T>=tCroissants0){ const u=douxE(entreE(T,tCroissants0-.3,tCroissants0+1)); const x=805-30*u, y=380+90*u;
+      c.fillStyle='#868e96'; c.beginPath(); c.roundRect(x-215,y,430,20,8); c.fill(); [-136,0,136].forEach(dx=>croissantE(c,x+dx,y-28,118)); }
     tab.maj();
   }
-  /* Q1 (x < 470) : trois corbeilles l'une sous l'autre : rouge (beaucoup), bleue (très peu), verte (un peu) */
-  const COR=[[230,240,'#e03131',8],[230,465,'#1c7ed6',2],[230,690,'#2f9e44',4]];
+  /* Q1 : trois corbeilles pareilles, côte à côte : rouge (beaucoup), bleue (très peu), verte (un peu) */
+  const COR=[[42,'#e03131',8],[309,'#1c7ed6',2],[576,'#2f9e44',4]];
   function question1(c,T){ const enR=T>=r1; boulangeriePL(c,T,{four:false,fenetre:false});
-    COR.forEach(([x,y,k,n],i)=>{ const l=!enR?0:i===0?(T>=tA1&&T<tBleue1?1:(T>=tRouge1?1:0)):i===1?(T>=tBleue1&&T<tVerte1?.8:0):(T>=tVerte1&&T<tRouge1?.8:0);
-      const s=enR&&i===0&&T>=tA1?1+.1*douxE(entreE(T,tA1,tA1+.6)):1;
-      corbeillePL(c,x,y,250,k,n,{lueur:l,s}); }); }
-  /* Q2 (x < 470) : trois sachets : vert (moyen), jaune (le plus grand, presque vide), rose (petit, plein) */
-  const SAC=[[90,650,130,220,'#2f9e44',6],[255,650,170,310,'#fab005',2],[400,650,104,160,'#e64980',7]];
+    const L=COR.map((_,i)=>!enR?0:i===0?((T>=tA1&&T<tBleue1)||T>=tRouge1?1:0):i===1?(T>=tBleue1&&T<tVerte1?1:0):(T>=tVerte1&&T<tRouge1?1:0));
+    COR.forEach(([x],i)=>cadrePL(c,x-130,145,260,545,L[i]));
+    COR.forEach(([x,k,n])=>corbeillePL(c,x,670,236,k,n)); }
+  /* Q2 : trois sachets : vert (moyen), jaune (le plus grand, presque vide), rose (petit, plein) */
+  const SAC=[[27,214,330,'#2f9e44',6],[315,286,530,'#fab005',2],[595,200,235,'#e64980',7]];
   function question2(c,T){ const enR=T>=r2; boulangeriePL(c,T,{four:false,fenetre:false});
-    SAC.forEach(([x,y,w,h,k,n],i)=>{ const jaune=i===1;
-      const a=enR&&jaune?-.3*douxE(entreE(T,tPeu2-.2,tPeu2+.6))*(1-entreE(T,tAutres2,tAutres2+.8)):0;
-      const l=!enR?0:jaune?(T>=tB2?1:0):(T>=tAutres2&&T<tAutres2+1.6?.6:0);
-      sachetPL(c,x,y,w,h,k,n,{lueur:l,a,lueurC:enR&&((jaune&&T>=tPeu2&&T<tAutres2)||T>=tChouq2)?1:0}); }); }
+    SAC.forEach(([x,w,h],i)=>{ const l=!enR?0:i===1?(T>=tB2?1:0):(T>=tAutres2&&T<tAutres2+1.6?.8:0); cadrePL(c,x-w/2-15,660-h-22,w+30,h+42,l); });
+    SAC.forEach(([x,w,h,k,n],i)=>{ const jaune=i===1;
+      const a=enR&&jaune&&T>=tPeu2-.2&&T<tPeu2+1.4?-.035*Math.sin((T-tPeu2+.2)*Math.PI*2.5):0;
+      sachetPL(c,x,660,w,h,k,n,{a,lueurC:enR&&((jaune&&T>=tPeu2&&T<tAutres2)||T>=tChouq2)?1:0}); }); }
 
   /* les choix en dessins : corbeilles et sachets de couleur */
   const svgCor=k=>`<svg width="110" height="90" viewBox="0 0 110 90" style="vertical-align:middle"><g fill="#e8a33d" stroke="#9c5a12" stroke-width="2.5"><rect x="34" y="6" width="12" height="60" rx="6" transform="rotate(-8 40 60)"/><rect x="50" y="2" width="12" height="62" rx="6"/><rect x="66" y="6" width="12" height="60" rx="6" transform="rotate(8 72 60)"/></g><path d="M8 46 H102 L90 86 H20 Z" fill="${k}" stroke="#343a40" stroke-width="4"/></svg>`;
@@ -162,6 +161,10 @@ FILMS['plus']=function(outils){
       else if(T<ap) g.fier();
       else if(T<f) g.montre();
       else g.ouvre();
+
+      /* pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ */
+      if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; }
+      else scene.cacherOmbre=false;
 
       if(window.MINI){ scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; P.jaw=.62; g.fier(); }
     } };
