@@ -27,3 +27,11 @@ const TOUS = [
 export const NIVEAUX: { v: string; l: string }[] = TOUS.filter((n) => n.v !== "gs" || GS_DANS_MES_CLASSES);
 
 export const libelleNiveau = (v: string | null | undefined) => TOUS.find((n) => n.v === v)?.l ?? v ?? "";
+
+/**
+ * La page des fiches d'exercices, ouverte sur la classe. ⛔ /fiches-exercices/maths/6e
+ * n'existe pas (404 au tableau de bord prof jusqu'au 16/12/2026).
+ * La grande section n'a pas encore de fiches : celles du CP, les plus proches.
+ */
+export const lienFichesExercices = (niveau: string) =>
+  `/fiches-exercices?classe=maths-${encodeURIComponent(niveau === "gs" ? "cp" : niveau)}`;

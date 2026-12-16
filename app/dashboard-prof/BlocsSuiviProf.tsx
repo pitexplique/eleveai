@@ -13,7 +13,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
-import { libelleNiveau } from "@/lib/niveaux-classe";
+import { libelleNiveau, lienFichesExercices } from "@/lib/niveaux-classe";
 import MenusDuJour from "./MenusDuJour";
 
 type ClasseSuivie = {
@@ -184,7 +184,7 @@ export default function BlocsSuiviProf({ token, estAed = false }: { token: strin
       cls: "bg-emerald-50 ring-emerald-200",
       liens: [
         { href: `/coach-ia/maths?classe=${encodeURIComponent(niveau)}`, l: "🧠 Le coach de la classe" },
-        { href: `/fiches-exercices/maths/${encodeURIComponent(niveau)}`, l: "📝 Fiches d'exercices" },
+        { href: lienFichesExercices(niveau), l: niveau === "gs" ? "📝 Fiches d'exercices de CP" : "📝 Fiches d'exercices" },
         ...(code ? [{ href: `/prof/classes/direct?code=${encodeURIComponent(code)}`, l: "📡 Suivre en direct" }] : []),
       ],
     },
@@ -568,7 +568,7 @@ const SAUT = String.fromCharCode(10); // retour à la ligne entre les lignes du 
 const MOTS_CLES: { mot: string; cherche: RegExp; libelle: string; lien: (n: string, cj: string | null) => string }[] = [
   { mot: "coach", cherche: /\bcoach/, libelle: "Le coach", lien: (n) => `${SITE}/coach-ia/maths?classe=${n}` },
   { mot: "vidéo", cherche: /\bvideo/, libelle: "La vidéo", lien: (n) => `${SITE}/video?classe=${n}` },
-  { mot: "exercices", cherche: /\bexercice/, libelle: "Les exercices interactifs", lien: (n) => `${SITE}/fiches-exercices/maths/${n}` },
+  { mot: "exercices", cherche: /\bexercice/, libelle: "Les exercices interactifs", lien: (n) => `${SITE}${lienFichesExercices(n)}` },
   { mot: "simulateur", cherche: /\bsimulateur/, libelle: "Les simulateurs", lien: () => `${SITE}/simulateurs` },
   { mot: "carte mentale", cherche: /\bcartes? mentales?/, libelle: "La carte mentale", lien: () => `${SITE}/cartes-mentales` },
   { mot: "notion du jour", cherche: /\bnotion du jour/, libelle: "La notion du jour", lien: (_n, cj) => `${SITE}/notion-du-jour${cj ? `?classe=${cj}` : ""}` },

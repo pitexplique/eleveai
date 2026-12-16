@@ -13,6 +13,7 @@ import { useState } from "react";
 import MenuDuJour from "@/components/seances/MenuDuJour";
 import type { Seance } from "@/lib/seances/seances";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
+import { lienFichesExercices } from "@/lib/niveaux-classe";
 
 type Menu = NonNullable<Seance["menu"]>;
 type Proposition = { id: string; emoji: string; titre: string; quand: string; menu: Menu };
@@ -23,7 +24,7 @@ function propositions(niveau: string, code: string | null): Proposition[] {
   const notionDuJour = cj ? `/notion-du-jour?classe=${cj}&projeter=1` : "/notion-du-jour";
   const coach = `/coach-ia/maths?classe=${n}`;
   const video = `/video?classe=${n}`;
-  const exercices = `/fiches-exercices/maths/${n}`;
+  const exercices = lienFichesExercices(niveau);
   const q = code ? `?code=${encodeURIComponent(code)}` : "";
   const suivi = [
     { label: "Suivre la classe en direct", href: `/prof/classes/direct${q}` },
