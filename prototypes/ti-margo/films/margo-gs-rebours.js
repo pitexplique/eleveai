@@ -7,7 +7,7 @@
    ============================================================ */
 FILMS['rebours']=function(outils){
   const NBSP='\u00A0';
-  const DUR={'00-accroche':8.965,'01-question':17.7,'01b-reponse':16.055,'02-commentaire':10.295,'03-abonne':6.1};
+  const DUR={'00-accroche':8.965,'01-question':18.725,'01b-reponse':16.055,'02-commentaire':10.295,'03-abonne':6.1};
   const K=kitCT(outils,DUR,{'00-accroche':1.2,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6},false);
   const {clips,FIN,tab,m,question}=K, [acc,q,r,com,f]=K.t;
   const m0=m('00-accroche'), tBord=m0('bord'), tPlouf0=m0('plouf');
