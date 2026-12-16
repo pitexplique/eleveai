@@ -73,7 +73,7 @@ FILMS['autant']=function(outils){
   /* les assiettes arrivent une à une (de la gauche, où se tient Ti Margo) */
   const tAss=k=>tPose1-.2+k*((tElle1+.6)-(tPose1-.2))/4;
   const ASS=k=>[KX[k],yTab+52];
-  function tableEnfants(c,T,{n=5}={}){ KX.slice(0,n).forEach((x,k)=>eleveG(c,x,yTab+38*SB,SB,COULK[k],{k})); tableAU(c,-130,1186,yTab); }
+  function tableEnfants(c,T,{n=5}={}){ KX.slice(0,n).forEach((x,k)=>eleveG(c,x,yTab+38*SB,SB,COULK[k],{k})); tableAU(c,-130,1186,yTab,{p:236}); } /* grand plateau : l'assiette, le verre dessous, la cuillère à côté */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : un enfant et son assiette reliés ; une cuillère en trop ; une place vide */
@@ -90,14 +90,14 @@ FILMS['autant']=function(outils){
       cantineAU(c); tableEnfants(c,T);
       const enP=T>=pas;
       KX.forEach((x,k)=>{ const u=douxE(entreE(T,tAss(k),tAss(k)+.8)); if(u<=0) return;
-        const [px,py]=[-220+(x+220)*u,yTab-40+92*u-Math.sin(Math.PI*u)*80]; assietteAU(c,px,py,1.4,{lueur:!enP&&T>=tAutant1?1:0});
-        if(!enP&&u>=1&&T<tTous1+1.5) lienAU(c,[x,yTab-70],[x,yTab+26],entreE(T,tAss(k)+.8,tAss(k)+1.3)); });
+        const [px,py]=[-220+(x+240)*u,yTab-40+90*u-Math.sin(Math.PI*u)*80]; assietteAU(c,px,py,1.75,{lueur:!enP&&T>=tAutant1?1:0});
+        if(!enP&&u>=1&&T<tTous1+1.5) lienAU(c,[x,yTab-70],[x+20,yTab+24],entreE(T,tAss(k)+.8,tAss(k)+1.3)); });
       if(enP){ /* les verres : quatre seulement ; la cinquième place s'allume */
-        KX.forEach((x,k)=>{ if(k<4&&T>=tVerres2-.3+k*.2) verreAU(c,x+90,yTab+84,1.7,{lueur:T>=tMoins2&&T<tCuilleres2?.7:0}); });
-        if(T>=tOh2&&T<tCuilleres2+.3) anneauAU(c,KX[4]+90,yTab+46,56);
+        KX.forEach((x,k)=>{ if(k<4&&T>=tVerres2-.3+k*.2) verreAU(c,x+20,yTab+222,2.75,{lueur:T>=tMoins2&&T<tCuilleres2?.7:0}); });
+        if(T>=tOh2&&T<tCuilleres2+.3) anneauAU(c,KX[4]+20,yTab+162,66);
         /* les cuillères : une à chacun, il en reste une dans la main */
-        KX.forEach((x,k)=>{ if(T>=tCuilleres2-.2+k*.18) cuillereAU(c,x-90,yTab+38,1.35); });
-        if(T>=tCuilleres2-.2){ mainTientAU(c,870,150,1.4); cuillereAU(c,870,118,1.9,{lueur:T>=tReste2?1:0}); if(T>=tPlus2) anneauAU(c,870,112,92); } }
+        KX.forEach((x,k)=>{ if(T>=tCuilleres2-.2+k*.18) cuillereAU(c,x-84,yTab+116,2.2); });
+        if(T>=tCuilleres2-.2){ mainTientAU(c,870,146,1.2); cuillereAU(c,870,118,2.2,{lueur:T>=tReste2?1:0}); if(T>=tPlus2) anneauAU(c,870,112,92); } }
       tab.maj(); return; }
     /* l'accroche : la cantine, Fatou et ses marmites, la grande table */
     cantineAU(c,{marmites:true});
@@ -117,12 +117,12 @@ FILMS['autant']=function(outils){
   /* Q2 (x < 470) : huit enfants serrés en file ; sept chaises écartées le long du mur (la rangée est plus longue) */
   const KF=[0,1,2,3,4,5,6,7].map(k=>[90+k%4*142,k<4?430:214]), CH=[0,1,2,3,4,5,6].map(k=>[-20+k*173,690]);
   function question2(c,T){ const enR=T>=r2; cantineAU(c,{sol:560});
-    CH.forEach(([x,y])=>chaiseG(c,x,y,1.94,{coul:'#4dabf7'}));
+    CH.forEach(([x,y])=>chaiseG(c,x,y+4,1.58,{coul:'#4dabf7'}));
     const debout=enR&&T>=tUn2;
     if(enR&&T>=tRangee2&&T<tCompte2+1){ c.strokeStyle='#e03131'; c.fillStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.moveTo(-60,706); c.lineTo(1062,706); c.stroke();
       for(const [x,d] of [[-78,1],[1078,-1]]){ c.beginPath(); c.moveTo(x,706); c.lineTo(x+d*24,694); c.lineTo(x+d*24,718); c.closePath(); c.fill(); } }
     [...KF].reverse().forEach(([x,y],j)=>{ const k=7-j; let px=x, py=y;
-      if(enR&&k<7){ const t0=tAssoit2-.3+k*.32, u=douxE(entreE(T,t0+.3,t0+.95)), v=douxE(entreE(T,t0,t0+.45)); px=x+(CH[k][0]-x)*u; py=y+(CH[k][1]-16-y)*v; /* on descend, puis on avance : jamais sous la carte */ }
+      if(enR&&k<7){ const t0=tAssoit2-.3+k*.32, u=douxE(entreE(T,t0+.3,t0+.95)), v=douxE(entreE(T,t0,t0+.45)); px=x+(CH[k][0]-x)*u; py=y+(CH[k][1]+4-y)*v; /* on descend, puis on avance : jamais sous la carte */ }
       eleveG(c,px,py,1.5,COULK[k%5],{k,lueur:debout&&k===7?1:0}); });
     if(debout) anneauAU(c,KF[7][0],KF[7][1]-94,108); }
 
