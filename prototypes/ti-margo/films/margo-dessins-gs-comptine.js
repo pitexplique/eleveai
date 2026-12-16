@@ -80,3 +80,12 @@ const ticketSvgCT=(n,coul)=>nbSvgCT(`<path d="M6 6 H134 V32 A12 12 0 0 0 134 56 
 const feuilleSvgCT=(n,coul)=>nbSvgCT(`<path d="M8 46 C30 -4 110 -4 138 46 C110 96 30 96 8 46 Z" fill="${coul}" stroke="#2b8a3e" stroke-width="4"/><path d="M138 46 H152" stroke="#2b8a3e" stroke-width="6"/>`,n,73,65,156,92,'#17452a');
 const dossardSvgCT=(n,coul)=>nbSvgCT(`<rect x="6" y="6" width="104" height="80" rx="8" fill="#fff" stroke="${coul}" stroke-width="8"/><circle cx="16" cy="16" r="4" fill="#495057"/><circle cx="100" cy="16" r="4" fill="#495057"/>`,n,58,66,116,92,coul);
 const botteSvgCT=(n,coul)=>`<svg width="84" height="92" viewBox="0 0 84 92" style="vertical-align:middle"><path d="M14 6 H50 V50 Q78 54 78 84 H14 Z" fill="${coul}" stroke="#343a40" stroke-width="4"/><path d="M12 84 H80" stroke="#343a40" stroke-width="8"/></svg><span style="font-weight:900;margin-left:16px">${n}</span>`;
+
+/* ---------- MINIATURES À GRAND DESSIN (16/12/2026, Frédéric : « trop petites ! ce sont des enfants de 3 à 6 ans ») ----------
+   miniShortGS : mêmes arguments que poserMiniature ; le dessin (svg) passe de 330 px dans un coin à 1000 × 560 au plus, centré.
+   miniPaysageGS : mêmes arguments que miniPaysageE ; les images du cadre passent de 150 à 290 px. */
+function miniShortGS(outils,t,html,dessin){ poserMiniature(outils,t,html,dessin); const avant=window.tiMargoMiniature;
+  window.tiMargoMiniature=()=>{ avant(); outils.$('echelle').style.top='350px';
+    const d=[...document.querySelectorAll('.cv')].find(x=>x.style.top==='740px'), s=d.querySelector('svg'), w=+s.getAttribute('width'), h=+s.getAttribute('height'), k=Math.min(1000/w,560/h);
+    s.setAttribute('width',w*k); s.setAttribute('height',h*k); d.style.left=(1080-w*k)/2+'px'; d.style.top='505px'; }; }
+function miniPaysageGS(outils,t,html){ miniPaysageE(outils,t,html.replace(/font-size:1\d\dpx/g,'font-size:290px;line-height:1.15')); }
