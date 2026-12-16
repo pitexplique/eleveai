@@ -12,10 +12,10 @@ tapissière, charron, tondeur… ; étoiles de mer, pieuvres, tortues de mer, ma
 encore écrit le 16/12 : il devra éviter les métiers et les histoires ci-dessous.
 
 Règles suivies (les mêmes qu'aux lots 1 et 2) :
-- Ti Margo raconte (« je »). Chaque paysage : quelqu'un qui travaille, métier MANUEL, la question vient de son travail : tuilière, rempailleuse,
-  goudronneur, teinturière, conchylicultrice, rôtisseur, câbleuse, affûteur, pizzaiolo (5 femmes, 4 hommes). Contrôlé le 16/12 par grep -i sur le
-  TEXTE ENTIER des `manim/SCRIPTS-ti-margo-*.md` : tuili, rempailleu, goudronneu, teintur, conchylicult, rôtisseu, câbleu, affûteu, pizzaiol
-  → 0 occurrence chacun. Aucun lieu nommé dans les paysages.
+- Ti Margo raconte (« je »). Chaque paysage : quelqu'un qui travaille, métier MANUEL, la question vient de son travail : tuilière, bijoutière,
+  goudronneur, teinturière, épicière, rôtisseur, câbleuse, affûteur, pizzaiolo (5 femmes, 4 hommes). Contrôlé le 16/12 par grep -i sur le
+  TEXTE ENTIER des `manim/SCRIPTS-ti-margo-*.md` : tuili, goudronneu, teintur, rôtisseu, câbleu, affûteu, pizzaiol
+  → 0 occurrence chacun. Bijoutière (bijoutier au CE2) et épicière (au CE1) remplacent deux métiers trop rares, à la demande de Frédéric. Aucun lieu nommé dans les paysages.
 - Shorts : sport (pompes, ski, triathlon, badminton) ou nature (sauterelles, colibri, hippocampes, chauves-souris, guépard) ; grep : sauterelle,
   pompes, colibri, ski, triathlon, hippocampe, badminton, chauve-souris, guépard → 0 occurrence. Aucune touche réunionnaise dans ce lot
   (le lot 2 en a une, le requin-baleine : la série reste vers 4 %).
@@ -34,7 +34,7 @@ Règles suivies (les mêmes qu'aux lots 1 et 2) :
 - Leçons du CE2 et du CM1 : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; espaces des milliers INSÉCABLES dans les films (« 2 795 »).
 
-État : écrit le 16/12/2026 ; « Go, voix validées » de Frédéric le 16/12, sans retouche. Socle commité.
+État : écrit le 16/12/2026 ; « Go, voix validées » de Frédéric le 16/12, sans retouche. Socle commité. Puis deux métiers trop rares remplacés à sa demande (22, 25), voix refaites.
 
 Séries prévues : `margo-mu-cm2` (shorts) et `margo-mu-cm2-paysage`. YouTube : une paire par jour, du 29/12/2028 au 06/01/2029 (RÉSERVÉ le 16/12, après le go ; inscrit
 dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 21 à 29.
@@ -42,10 +42,10 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |
 |---|---|---|---|---|---|---|
 | 21 | `multiplication_table` | tables | Les tuiles de la tuilière | Les sauterelles | B, C · A | 29/12/2028 |
-| 22 | `multiplication_mental` | multiplier-de-tete | Les chaises de la rempailleuse | Les pompes | C, A · B | 30/12/2028 |
+| 22 | `multiplication_mental` | multiplier-de-tete | Les perles de la bijoutière | Les pompes | C, A · B | 30/12/2028 |
 | 23 | `multiplication_posee` | multiplication-posee | La route du goudronneur | Le colibri | A, B · C | 31/12/2028 |
 | 24 | `multiplication_puissance_dix` | multiplier-10-100-1000 | Les écheveaux de la teinturière | Le ski | B, A · C | 01/01/2029 |
-| 25 | `multiplication_decimale_posee` | multiplier-decimal | Les filets de la conchylicultrice | Le triathlon | C, B · A | 02/01/2029 |
+| 25 | `multiplication_decimale_posee` | multiplier-decimal | Les filets de l'épicière | Le triathlon | C, B · A | 02/01/2029 |
 | 26 | `multiplication_probleme` | probleme-multiplication | Les poulets du rôtisseur | Les hippocampes | A, C · B | 03/01/2029 |
 | 27 | `multiplication_defi` | multiplication-defi | La fibre de la câbleuse | Le badminton | B, C · A | 04/01/2029 |
 | 28 | `calcul_multiplier_50` | multiplier-5-50 | Les couteaux de l'affûteur | Les chauves-souris | C, A · B | 05/01/2029 |
@@ -82,16 +82,16 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 22 — `multiplication_mental` — « Multiplier mentalement »
 
-### Paysage (≈ 1 min 30) — « Les chaises de la rempailleuse »
+### Paysage (≈ 1 min 30) — « Les perles de la bijoutière »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un atelier plein de vieilles chaises ; Céline, assise sur un tabouret bas, tresse de la paille dans l'assise d'une chaise. | Salut ! Céline est rempailleuse : elle refait les assises en paille des vieilles chaises, brin par brin. Et elle calcule tout de tête ! |
-| 01-decouper | Une assise : 13 rangs de 24 brins ; « 24 × 13 » ; « 24 × 10 = 240 » ; « 24 × 3 = 72 » ; « 240 + 72 = 312 ». | Une assise, c'est treize rangs de vingt-quatre brins. Je découpe treize : vingt-quatre fois dix, deux cent quarante ; vingt-quatre fois trois, soixante-douze. En tout, trois cent douze brins. |
+| 00-accroche | Un atelier de bijoux ; Céline, loupe sur le front, enfile des perles de couleur sur un fil ; des colliers et des bracelets sur un présentoir. | Salut ! Céline est bijoutière : elle fabrique des colliers et des bracelets, perle après perle. Et elle calcule tout de tête ! |
+| 01-decouper | Un large bracelet : 13 rangs de 24 perles ; « 24 × 13 » ; « 24 × 10 = 240 » ; « 24 × 3 = 72 » ; « 240 + 72 = 312 ». | Un large bracelet, c'est treize rangs de vingt-quatre perles. Je découpe treize : vingt-quatre fois dix, deux cent quarante ; vingt-quatre fois trois, soixante-douze. En tout, trois cent douze perles. |
 | 02-fois9 | « 35 × 9 » ; « 35 × 10 = 350 » ; « 350 − 35 = 315 ». | Fois neuf ? Je fais fois dix, puis j'enlève une fois le nombre. Trente-cinq fois neuf : trois cent cinquante, moins trente-cinq, trois cent quinze. |
 | 03-fois25 | « 4 × 25 = 100 » ; « 16 = 4 × 4 » ; « 25 × 16 = 4 × 100 = 400 ». | Fois vingt-cinq ? Quatre fois vingt-cinq font cent. Seize, c'est quatre fois quatre : vingt-cinq fois seize, c'est quatre fois cent, quatre cents. |
-| 04-question | La commande de paille : 18 chaises, 9 bottes chacune ; « 18 × 9 = ? ». Choix A « 171 », B « 180 », C « 162 ». | Question ! Pour dix-huit chaises, il faut neuf bottes de paille chacune. Combien de bottes ? A : cent soixante et onze. B : cent quatre-vingts. C : cent soixante-deux. Mets pause, et choisis ! |
+| 04-question | Une commande : 18 colliers, 9 perles rouges sur chacun ; « 18 × 9 = ? ». Choix A « 171 », B « 180 », C « 162 ». | Question ! Céline prépare dix-huit colliers, avec neuf perles rouges sur chacun. Combien de perles rouges ? A : cent soixante et onze. B : cent quatre-vingts. C : cent soixante-deux. Mets pause, et choisis ! |
 | 04b-reponse | « 18 × 10 = 180 » ; « 180 − 18 = 162 » ; sous A : « − 9 au lieu de − 18 » ; sous B : « rien enlevé » ; le choix C s'éclaire. | Réponse C ! Dix-huit fois dix, cent quatre-vingts, moins dix-huit : cent soixante-deux. B oublie d'enlever, et A enlève neuf au lieu de dix-huit ! |
-| 05-question | Une petite chaise d'enfant : 11 rangs de 32 brins ; « 32 × 11 = ? ». Choix A « 352 », B « 320 », C « 322 ». | Question ! Une petite chaise d'enfant : onze rangs de trente-deux brins. Combien de brins ? A : trois cent cinquante-deux. B : trois cent vingt. C : trois cent vingt-deux. Mets pause, et choisis ! |
+| 05-question | Un autre bracelet : 11 rangs de 32 petites perles ; « 32 × 11 = ? ». Choix A « 352 », B « 320 », C « 322 ». | Question ! Un autre bracelet : onze rangs de trente-deux petites perles. Combien de perles ? A : trois cent cinquante-deux. B : trois cent vingt. C : trois cent vingt-deux. Mets pause, et choisis ! |
 | 05b-reponse | « 32 × 10 = 320 » ; « 320 + 32 = 352 » ; sous B : « rien ajouté » ; sous C : « + 2 au lieu de + 32 » ; le choix A s'éclaire. | Réponse A ! Trente-deux fois dix, trois cent vingt, plus trente-deux : trois cent cinquante-deux. B oublie d'ajouter, et C n'ajoute que deux ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « 24 × 13 = 24 × 10 + 24 × 3 » ; « × 9 : × 10, puis − le nombre » ; « × 11 : × 10, puis + le nombre ». | De tête, je découpe : vingt-quatre fois treize, c'est vingt-quatre fois dix, plus vingt-quatre fois trois. Fois neuf, je fais fois dix et j'enlève le nombre ; fois onze, je fais fois dix et je l'ajoute. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
@@ -163,16 +163,16 @@ dans `dates-youtube-reservees.md`). Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-
 
 ## 25 — `multiplication_decimale_posee` — « Poser une multiplication d'un décimal par un entier »
 
-### Paysage (≈ 1 min 30) — « Les filets de la conchylicultrice »
+### Paysage (≈ 1 min 30) — « Les filets de l'épicière »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Une côte à marée basse ; des pieux de bois couverts de moules ; Sarah, cuissardes et ciré, remplit des filets de moules et les pèse. | Salut ! Sarah est conchylicultrice : elle élève des moules, accrochées à de grands pieux plantés dans la mer. Elle les vend en filets. |
+| 00-accroche | Une petite épicerie ; des cageots de fruits ; Sarah, tablier vert, remplit des filets d'oranges et les pose sur la balance. | Salut ! Sarah est épicière : elle range les rayons, pèse les fruits et sert les clients. Ce matin, elle remplit des filets d'oranges. |
 | 01-poser | « 1 filet : 2,75 kg » ; « 6 filets : 2,75 × 6 » posé, la virgule en couleur. | Un filet pèse deux virgule soixante-quinze kilos. Six filets ? Je pose deux virgule soixante-quinze fois six. |
 | 02-sans-virgule | La virgule s'efface : « 275 × 6 = 1 650 ». | Je calcule d'abord sans la virgule : deux cent soixante-quinze fois six, mille six cent cinquante. |
 | 03-virgule | « 2,75 : 2 chiffres après la virgule » ; « 16,50 » ; « 16,50 = 16,5 kg ». | Deux virgule soixante-quinze a deux chiffres après la virgule : le résultat aussi. Seize virgule cinquante, c'est seize virgule cinq kilos. |
 | 04-question | « 1 gros filet : 3,4 kg » ; « 3,4 × 8 = ? ». Choix A « 272 », B « 2,72 », C « 27,2 ». | Question ! Un gros filet pèse trois virgule quatre kilos. Combien pèsent huit gros filets ? A : deux cent soixante-douze. B : deux virgule soixante-douze. C : vingt-sept virgule deux. Mets pause, et choisis ! |
 | 04b-reponse | « 34 × 8 = 272 » ; « 3,4 : 1 chiffre après la virgule » → « 27,2 » ; sous A : « virgule oubliée » ; sous B : « 2 chiffres après la virgule » ; le choix C s'éclaire. | Réponse C ! Trente-quatre fois huit, deux cent soixante-douze. Trois virgule quatre a un seul chiffre après la virgule : vingt-sept virgule deux kilos. A oublie la virgule, et B met deux chiffres après ! |
-| 05-question | « 7 kg à 4,65 € le kilo » ; « 4,65 × 7 = ? ». Choix A « 28,25 », B « 32,55 », C « 3,255 ». | Question ! Sarah vend sept kilos de moules à un restaurant, à quatre virgule soixante-cinq euros le kilo. Combien le restaurant paie-t-il ? A : vingt-huit virgule vingt-cinq. B : trente-deux virgule cinquante-cinq. C : trois virgule deux cent cinquante-cinq. Mets pause, et choisis ! |
+| 05-question | « 7 kg de cerises à 4,65 € le kilo » ; « 4,65 × 7 = ? ». Choix A « 28,25 », B « 32,55 », C « 3,255 ». | Question ! Sarah vend sept kilos de cerises à un restaurant, à quatre virgule soixante-cinq euros le kilo. Combien le restaurant paie-t-il ? A : vingt-huit virgule vingt-cinq. B : trente-deux virgule cinquante-cinq. C : trois virgule deux cent cinquante-cinq. Mets pause, et choisis ! |
 | 05b-reponse | « 465 × 7 » posé, retenues en rouge : « 3 255 » ; « 2 chiffres après la virgule » → « 32,55 € » ; sous A : « retenues oubliées » ; sous C : « virgule trop tôt » ; le choix B s'éclaire. | Réponse B ! Quatre cent soixante-cinq fois sept, avec les retenues : trois mille deux cent cinquante-cinq. Deux chiffres après la virgule : trente-deux virgule cinquante-cinq euros. A oublie les retenues, et C met la virgule trop tôt ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « 1. je calcule sans la virgule » ; « 2. autant de chiffres après la virgule que dans le décimal » ; « 2,75 × 6 = 16,5 ». | Pour multiplier un décimal par un entier, je calcule d'abord sans la virgule. Puis je mets au résultat autant de chiffres après la virgule que dans le décimal. Deux virgule soixante-quinze fois six, seize virgule cinq. |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
