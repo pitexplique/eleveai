@@ -64,7 +64,7 @@ FILMS['donner']=function(outils){
     c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x-r*.46,y+r*.22,r*.12,r*.28,.3,0,7); c.fill(); c.strokeStyle='#6b4423'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x,y-r*1.24); c.quadraticCurveTo(x,y-r*1.5,x+r*.14,y-r*1.66); c.stroke();
     c.fillStyle='#57b847'; c.strokeStyle='#2b7a35'; c.lineWidth=4; c.beginPath(); c.ellipse(x+r*.4,y-r*1.5,r*.28,r*.13,-.3,0,7); c.fill(); c.stroke(); }
   /* un bol : (x, y) = le milieu du bord ; l'arrière, puis les fruits, puis le devant */
-  const BOL={bleu:['#3b8fe0','#1b5fa8','#2a73bd'],rouge:['#e05252','#962626','#b93a3a']}, RB=196;
+  const BOL={bleu:['#3b8fe0','#1b5fa8','#2a73bd'],rouge:['#e05252','#962626','#b93a3a']}, RB=215;
   const bolTrace=(x,y)=>c=>{ c.moveTo(x-RB,y); c.bezierCurveTo(x-RB+14,y+150,x-90,y+156,x,y+156); c.bezierCurveTo(x+90,y+156,x+RB-14,y+150,x+RB,y); c.ellipse(x,y,RB,34,0,0,Math.PI,true); c.closePath(); };
   function bolPS(c,x,y,coul,fruits,l=0,pale=0){ const [k,t,f]=BOL[coul]; ombrePS(c,x,y+152,190,24,.3); haloPS(c,bolTrace(x,y),l); haloPS(c,bolTrace(x,y),pale,{pale:true});
     c.fillStyle=f; c.strokeStyle=t; c.lineWidth=6; c.beginPath(); c.ellipse(x,y,RB,34,0,0,7); c.fill(); c.stroke(); fruits(x,y); c.lineJoin='round'; c.strokeStyle=t; c.lineWidth=6;
@@ -82,9 +82,9 @@ FILMS['donner']=function(outils){
   /* où est la main droite de Ti Margo, en pixels */
   function mainPx(){ const v=mainD.g.getWorldPosition(new THREE.Vector3()).project(camera); return [(v.x+1)*960,(1-v.y)*540]; }
 
-  const PX=1600, R=62, POM=[[500,884],[646,884],[792,884],[938,884]], TEN=[[PX-72,728],[PX+72,728]];
-  const BG=[800,790], BD=[1244,790];
-  const poires=(c,n,l1,l2,leve)=>(x,y)=>{ if(n===2){ lueurPS(c,x-82,y-42,112,140,l1); lueurPS(c,x+82,y-42,112,140,l2); poirePS(c,x-82,y-28,62); poirePS(c,x+82,y-28,62); } else { poirePS(c,x-122,y-24,60); poirePS(c,x+122,y-24-leve*78,60); poirePS(c,x,y-24,60); } };
+  const PX=1600, R=82, POM=[[330,884],[522,884],[714,884],[906,884]], TEN=[[PX-98,714],[PX+98,714]];
+  const BG=[772,790], BD=[1238,790];
+  const poires=(c,n,l1,l2,leve)=>(x,y)=>{ if(n===2){ lueurPS(c,x-92,y-48,126,158,l1); lueurPS(c,x+92,y-48,126,158,l2); poirePS(c,x-92,y-34,72); poirePS(c,x+92,y-34,72); } else { poirePS(c,x-137,y-30,69); poirePS(c,x+137,y-30-leve*88,69); poirePS(c,x,y-30,69); } };
   function dessiner(T){ K.debut(); const xP=T>=mer&&T<jeu?1290:T>=q?1690:PX;
     if(T<jeu){
       let tend=0, main=null; if(T<don) tend=luPS(T,tDem-.2); else if(T<q) tend=1; else if(T<mer) tend=T<r?luPS(T,tPapiQ,1e9,.6):1;
@@ -95,17 +95,17 @@ FILMS['donner']=function(outils){
     else if(T>=mer){ const a=T*2.6; casserolePS(dev,960,930,{plein:true,cuillere:(c,x,y)=>{ const [hx,hy]=mainPx(), cu=(x0,y0,x1,y1)=>{ c.lineCap='round'; for(const [k,w] of [['#7c4f24',24],['#d8a468',15]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); } };
         cu(hx-6,hy-34,x-58+30*Math.cos(a),y+16+8*Math.sin(a)); cu(1112+26*Math.cos(a),540+9*Math.sin(a),x+62+30*Math.cos(a),y+16+8*Math.sin(a)); }});
       const mx=1106+26*Math.cos(a), my=572+9*Math.sin(a); dev.fillStyle='#e8b48c'; dev.strokeStyle='#7a4a2b'; dev.lineWidth=5; for(const d of [-18,0,18]){ dev.beginPath(); dev.roundRect(mx-30,my+d-11,62,21,10); dev.fill(); dev.stroke(); } }
-    else if(T>=q){ const enR=T>=r, va=enR?entreE(T,tED+.9,tED+2.1):0, [bx,by]=sautE(BG,[1690,742],va,240);
+    else if(T>=q){ const enR=T>=r, va=enR?entreE(T,tED+.9,tED+2.1):0, [bx,by]=sautE(BG,[1678,742],va,240);
       const rouge=()=>bolPS(dev,...BD,'rouge',poires(dev,3,0,0,enR?luPS(T,tTrop-.35):0),0,enR?luPS(T,tRouge-.3):0);
       rouge(); bolPS(dev,bx,by,'bleu',poires(dev,2,enR?Math.max(luPS(T,tE1,tE2-.1),luPS(T,tED,tRouge)):0,enR?Math.max(luPS(T,tE2,tED-.5),luPS(T,tED,tRouge)):0,0),enR?luPS(T,tBleu):0);
-      if(va>=1) for(const s of [-1,1]){ dev.fillStyle='#e8b48c'; dev.strokeStyle='#7a4a2b'; dev.lineWidth=5; dev.beginPath(); dev.ellipse(1690+s*150,845,30,42,s*.5,0,7); dev.fill(); dev.stroke(); } }
+      if(va>=1) for(const s of [-1,1]){ dev.fillStyle='#e8b48c'; dev.strokeStyle='#7a4a2b'; dev.lineWidth=5; dev.beginPath(); dev.ellipse(1678+s*166,838,30,42,s*.5,0,7); dev.fill(); dev.stroke(); } }
     else { casserolePS(dev,1236,950);
-      const l=luPS(T,tPD,tStop+1.4), vol=[tP1,tP2]; for(const [x,y] of TEN) lueurPS(dev,x,y,124,122,l);
-      POM.forEach(([x,y],i)=>{ const k=3-i; let px=x,py=y; if(k<2&&T>=don){ const u=entreE(T,vol[k]-.35,vol[k]+.75); [px,py]=sautE([x,y],TEN[1-k],u,230); } else ombrePS(dev,x,y+62,66,14,.3); pommePS(dev,px,py,R); }); }
+      const l=luPS(T,tPD,tStop+1.4), vol=[tP1,tP2]; for(const [x,y] of TEN) lueurPS(dev,x,y,160,156,l); if(T>=don) for(const k of [-1,1]){ dev.fillStyle='#e8b48c'; dev.strokeStyle='#7a4a2b'; dev.lineWidth=5; dev.beginPath(); dev.ellipse(PX+k*87,784,68,34,0,0,7); dev.fill(); dev.stroke(); } /* les mains de Papi sous les pommes */
+      POM.forEach(([x,y],i)=>{ const k=3-i; let px=x,py=y; if(k<2&&T>=don){ const u=entreE(T,vol[k]-.35,vol[k]+.75); [px,py]=sautE([x,y],TEN[1-k],u,230); } else ombrePS(dev,x,y+78,86,17,.3); pommePS(dev,px,py,R); }); }
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1800,80,.8);
     K.nuit(T); }
 
-  miniPS(tED+.6,'Donne <span style="color:#d9480f">deux</span> poires<br>à Papi !',{w:800,x:640,y:40,fs:96});
+  miniPS(r-2,'Donne <span style="color:#d9480f">deux</span> poires<br>à Papi !',{w:880,x:630,y:40,fs:84});
   return K.film({ titre:'La compote de Papi', cuts:[q,mer,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.x=X_PS(T>=mer&&T<jeu?560:270); scene.ry=.2; dessiner(T);
       if(T<acc+1.3) g.salut(T-acc,1.4);
