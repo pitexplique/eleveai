@@ -75,7 +75,7 @@ function calculNd01P(c,T,cx,y,morceaux,taille,maxW=1100){ c.save(); c.font=`800 
   morceaux.forEach((m,i)=>{ if(T>=m[1]) ecrire(c,m[0],x+ws[i]/2,y,taille*Math.min(1.06,zoom(T,m[1],.4)),m[2]||CRAIE.blanc); x+=ws[i]+esp; }); return W; }
 
 FILMS['droite-graduee']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':11.79,'01-nombres':11.86,'02-pas':9.48,'03-lire':10.46,'04-question':15.8,'04b-reponse':13.44,
     '05-question':11.59,'05b-reponse':16.95,'06-appris':12.31,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-nombres':1.2,'02-pas':1.2,'03-lire':1.4,
@@ -185,7 +185,7 @@ FILMS['droite-graduee']=function(outils){
     if(T>=tKarim0) etiquetteME(c,'Karim',200,90,60,{z:zoom(T,tKarim0,.45),coul:BLEU});
     if(T>=tConduc0) etiquetteME(c,"conducteur d'engins",250,200,54,{z:zoom(T,tConduc0,.45),coul:VERT});
     if(T>=tRouleau0) etiquetteME(c,'rouleau compresseur',800,90,50,{z:zoom(T,tRouleau0,.45),coul:ORANGE});
-    if(T>=tPiquets0) etiquetteME(c,'des piquets',520,230,50,{z:zoom(T,tPiquets0,.45),coul:'#c92a2a',lueur:T>=tMetres0?0:.6});
+    if(T>=tPiquets0) etiquetteME(c,'des piquets',760,200,50,{z:zoom(T,tPiquets0,.45),coul:'#c92a2a',lueur:T>=tMetres0?0:.6});
     if(T>=tMetres0) etiquetteME(c,'en mètres',150,330,50,{z:zoom(T,tMetres0,.45),coul:ROSE});
     tab.maj();
   }

@@ -60,7 +60,7 @@ function repereNd03P(c,T,x,y,t,txt,{coul='#ffd43b',dy=80,taille=50}={}){ if(T<t)
   if(txt) ecrire(c,txt,x,y-dy-taille*.3,taille*Math.min(1.05,u),coul); }
 
 FILMS['encadrer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.41,'01-encadrer':11.2,'02-methode':11.98,'03-dizaine':9.18,'04-question':23.59,'04b-reponse':16.18,
     '05-question':20.0,'05b-reponse':14.35,'06-appris':13.12,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-encadrer':1.2,'02-methode':1.2,'03-dizaine':1.4,

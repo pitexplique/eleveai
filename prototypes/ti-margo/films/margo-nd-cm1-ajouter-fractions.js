@@ -37,7 +37,7 @@ function ligneNd04(c,T,cx,y,morceaux,t,pas){ const x0=cx-pas*(morceaux.length-1)
     else if(T>=m[2]) fractionE(c,m[0],m[1],x,y,t,{coulNum:m[3],coulDen:CRAIE.jaune,z:zoom(T,m[2],.4)}); }); }
 
 FILMS['ajouter-fractions']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':7.05,'01-question':19.36,'01b-reponse':12.73,'02-commentaire':7.33,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

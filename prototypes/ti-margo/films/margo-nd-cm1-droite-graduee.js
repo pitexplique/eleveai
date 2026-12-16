@@ -58,7 +58,7 @@ function barreNd01(c,x0,y0,x1,y1,u=1){ if(u<=0) return; u=Math.min(1,u); c.strok
   c.beginPath(); c.moveTo(x0,y0); c.lineTo(x0+(x1-x0)*u,y0+(y1-y0)*u); c.stroke(); }
 
 FILMS['droite-graduee']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':8.24,'01-question':17.18,'01b-reponse':13.47,'02-commentaire':10.08,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -77,7 +77,7 @@ FILMS['droite-graduee']=function(outils){
   const mc=(w,k=1)=>mot('02-commentaire',w,k), tToiC=mc('toi'), tRavitoC=mc('ravitaillement'), tDixHuitC=mc('dix-huit'), tCombienC=mc('Combien'), tQuinzeC=mc('quinze'), tReponds=mc('Réponds');
   const finTitre=tCours0-.08;
   const ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e', ORANGE='#e67700', J=CRAIE.jaune, B=CRAIE.blanc, OK=CRAIE.ok, RG='#ff8787';
-  const X0=90, X1=966, YD=300, n=20;
+  const X0=110, X1=920, YD=300, n=20;
   const ECRITS={0:'0',5:N('5 000'),10:N('10 000'),15:N('15 000'),20:N('20 000')};
 
   function dessiner(T){ const c=tab.c; tab.effacer(); routeNd01(c);
@@ -120,14 +120,14 @@ FILMS['droite-graduee']=function(outils){
     if(T>=tTreizeR&&T<tBR) etiquetteME(c,N('13 000 m'),xs(13)+20,110,58,{z:zoom(T,tTreizeR,.45),coul:VERT,lueur:1});
     if(T>=tBR){ /* B et C : le pas oublié, barrés d'un trait */
       const z=zoom(T,tBR,.4);
-      ecrire(c,'B'+NBSP+N('10 003'),300,640,46*Math.min(1.05,z),RG); barreNd01(c,190,640,410,640,(T-tBR-.4)/.4);
-      ecrire(c,'C'+NBSP+N('10 300'),600,640,46*Math.min(1.05,T>=tCR?zoom(T,tCR,.4):0),RG); if(T>=tCR) barreNd01(c,490,640,710,640,(T-tCR-.4)/.4);
-      if(T>=tPasR-.5) etiquetteME(c,'le pas oublié',860,640,40,{z:zoom(T,tPasR-.5,.45),coul:'#c92a2a'}); }
+      ecrire(c,'B'+NBSP+N('10 003'),230,640,46*Math.min(1.05,z),RG); barreNd01(c,120,640,340,640,(T-tBR-.4)/.4);
+      ecrire(c,'C'+NBSP+N('10 300'),510,640,46*Math.min(1.05,T>=tCR?zoom(T,tCR,.4):0),RG); if(T>=tCR) barreNd01(c,400,640,620,640,(T-tCR-.4)/.4);
+      if(T>=tPasR-.5) etiquetteME(c,'le pas oublié',830,640,42,{z:zoom(T,tPasR-.5,.45),coul:'#c92a2a'}); }
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd(`Question${NBSP}!`); const phraseQ=[qd('Entre deux nombres écrits,'),qd('il y a cinq petits espaces.'),qd(`Où suis-je${NBSP}?`)];
+  qd(`Question${NBSP}!`); const phraseQ=[qd('Entre deux nombres'),qd('écrits, il y a cinq'),qd('petits espaces.'),qd(`Où suis-je${NBSP}?`)];
   const tq=(w,k=1)=>mot('01-question',w,k)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rep=[phraseE(N('13 000')+NBSP+'mètres'+NBSP+'!',[tTreizeR])];

@@ -50,7 +50,7 @@ function ligneNd04P(c,T,cx,y,morceaux,t,pas){ const x0=cx-pas*(morceaux.length-1
     else if(T>=m[2]) fractionE(c,m[0],m[1],x,y,t,{coulNum:m[3],coulDen:m[4]||CRAIE.jaune,coul:m[5]||CRAIE.blanc,z:zoom(T,m[2],.4)}); }); return x0; }
 
 FILMS['ajouter-fractions']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':8.24,'01-huitiemes':5.49,'02-ajouter':14.6,'03-piege':7.85,'04-question':19.98,'04b-reponse':14.0,
     '05-question':18.8,'05b-reponse':11.87,'06-appris':11.17,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-huitiemes':1.0,'02-ajouter':1.2,'03-piege':1.4,

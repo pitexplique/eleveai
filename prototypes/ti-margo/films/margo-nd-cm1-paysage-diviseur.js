@@ -63,7 +63,7 @@ function calculNd02P(c,T,cx,y,morceaux,taille,maxW=1100){ c.save(); c.font=`800 
     ecrire(c,m[0],x+ws[i]/2,y,taille*Math.min(1.06,zoom(T,m[1],.4)),m[2]||CRAIE.blanc); } x+=ws[i]+esp; }); return W; }
 
 FILMS['diviseur']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':11.79,'01-ranger':11.46,'02-diviseur':9.2,'03-reste':10.7,'04-question':15.94,'04b-reponse':13.39,
     '05-question':22.05,'05b-reponse':11.84,'06-appris':11.85,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-ranger':1.2,'02-diviseur':1.2,'03-reste':1.4,
