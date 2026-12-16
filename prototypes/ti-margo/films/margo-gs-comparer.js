@@ -92,7 +92,7 @@ FILMS['comparer']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:0,tBon:tA-r,
       phrase:[phraseE('🐚 ?',[tQuiQ,tCoqQ])],pause:[phraseE('☝️ 🐚',[tCompteQ])],
-      choix:[[svgSeau('#e03131'),tq('A'),tq('rouge')],[svgSeau('#1c7ed6'),tq('B'),tq('bleu')],[svgTape,tq('C'),tq('tapent')]],
+      choix:[[svgSeau('#e03131'),tq('A',2),tq('rouge')],[svgSeau('#1c7ed6'),tq('B'),tq('bleu')],[svgTape,tq('C'),tq('tapent')]],
       tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[phraseE('6 🐚',[tSixF,tSixF])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

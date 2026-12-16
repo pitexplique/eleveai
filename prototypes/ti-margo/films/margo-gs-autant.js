@@ -58,9 +58,9 @@ FILMS['autant']=function(outils){
     if(T>=com){ /* les parents : six cuillères, cinq bols ; « ? » */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120);
       c.fillStyle='#e8a865'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(40,160,980,460,16); c.fill(); c.stroke();
-      if(T>=tPosez) [0,1,2,3,4,5].forEach(k=>cuillereAU(c,150+k*130,300));
+      if(T>=tPosez) [0,1,2,3,4,5].forEach(k=>cuillereAU(c,230+k*125,300));
       if(T>=tSix) bulleNbGS(c,90,240,6,{r:56,z:zoom(T,tSix,.45)});
-      if(T>=tCinq) ['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'].forEach((k,i)=>bolAU(c,215+i*150,540,k));
+      if(T>=tCinq) ['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'].forEach((k,i)=>bolAU(c,230+i*125,540,k));
       if(T>=tCinq) bulleNbGS(c,90,520,5,{r:56,z:zoom(T,tCinq,.45)});
       if(T>=tDemandez) etiquetteME(c,'?',960,560,100,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
@@ -90,7 +90,7 @@ FILMS['autant']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,
       phrase:[phraseE('🐝 🌸 ?',[tYQ,tAutantQ])],pause:[phraseE('☝️ 🐝 ➜ 🌸',[tRelieQ])],
-      choix:[[svgAbe,tq('A'),tq('labeille')],[svgFle,tq('B'),tq('fleur',2)],[svgTape,tq('C'),tq('tapent')]],
+      choix:[[svgAbe,tq('A',2),tq('labeille')],[svgFle,tq('B'),tq('fleur',2)],[svgTape,tq('C'),tq('tapent')]],
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE('🐝 🌸 👏',[tAutant,tAutant])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

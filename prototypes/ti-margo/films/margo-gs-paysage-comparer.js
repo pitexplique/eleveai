@@ -161,7 +161,7 @@ FILMS['comparer']=function(outils){
       tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('7 👏 7',[tSeptF1,tSeptF1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:1,tBon:tB2-r2,
       phrase:[phraseE('🚲 ?',[tQuiQ2,tPlusQ2])],pause:[phraseE('✋',[tMontreQ2])],
-      choix:[[svgBallon,tqb('A'),tqb('ballon')],[svgCartable,tqb('B'),tqb('cartable')],[svgTape,tqb('C'),tqb('tapent')]],
+      choix:[[svgBallon,tqb('A',2),tqb('ballon')],[svgCartable,tqb('B'),tqb('cartable')],[svgTape,tqb('C'),tqb('tapent')]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:[phraseE('9 🎒',[tNeufF2,tNeufF2])],suite:[] }
   ];
 

@@ -131,11 +131,11 @@ FILMS['autant']=function(outils){
   const questions=[
     { qc:'03-question',rc:'03b-reponse',finR:fin('03b-reponse')+.8,cpt:fin('03-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
       phrase:[phraseE('🧒 🥛 ?',[tYQ1,tAutantQ1])],pause:[phraseE('☝️ 🧒 ➜ 🥛',[tRelieQ1])],
-      choix:[[svgEnf,tqa('A'),tqa('lenfant')],[svgYao,tqa('B'),tqa('yaourt',2)],[svgTape,tqa('C'),tqa('tapent')]],
+      choix:[[svgEnf,tqa('A',2),tqa('lenfant')],[svgYao,tqa('B'),tqa('yaourt',2)],[svgTape,tqa('C'),tqa('tapent')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('🥛 ❗',[tReste1R,tReste1R])],suite:[] },
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
       phrase:[phraseE('🧒 🪑 ?',[tYQ2,tAutantQ2])],pause:[phraseE('☝️ 🧒 ➜ 🪑',[tRelieQ2])],
-      choix:[[svgEnf,tqb('A'),tqb('lenfant')],[svgCha,tqb('B'),tqb('chaise',2)],[svgTape,tqb('C'),tqb('tapent')]],
+      choix:[[svgEnf,tqb('A',2),tqb('lenfant')],[svgCha,tqb('B'),tqb('chaise',2)],[svgTape,tqb('C'),tqb('tapent')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('🧒 🧍',[tUn2,tUn2])],suite:[] }
   ];
 

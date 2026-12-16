@@ -82,7 +82,7 @@ FILMS['plus']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:1,tBon:tB-r,
       phrase:[phraseE('🐿️ 🌰 ?',[tQuelQ,tNoisettesQ])],pause:[phraseE('👀 👉',[tRegardeQ,tMontreQ])],
-      choix:[[svgEc('#e8590c','#a33a06'),tq('A'),tq('roux')],[svgEc('#adb5bd','#495057'),tq('B'),tq('gris')],[svgEc('#343a40','#212529'),tq('C'),tq('noir')]],
+      choix:[[svgEc('#e8590c','#a33a06'),tq('A',2),tq('roux')],[svgEc('#adb5bd','#495057'),tq('B'),tq('gris')],[svgEc('#343a40','#212529'),tq('C'),tq('noir')]],
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[phraseE('🐿️ 🌰🌰🌰',[tTas,tTas])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

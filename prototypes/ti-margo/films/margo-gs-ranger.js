@@ -93,7 +93,7 @@ FILMS['ranger']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,
       phrase:[phraseE('🪺 ➜ 🪺 ➜ ?',[tQuelQ,tFinQ])],pause:[phraseE('☝️ 🥚',[tCompteQ])],
-      choix:[[svgOis('#4dabf7'),tq('A'),tq('bleu')],[svgOis('#fcc419'),tq('B'),tq('jaune')],[svgOis('#51cf66'),tq('C'),tq('vert')]],
+      choix:[[svgOis('#4dabf7'),tq('A',5),tq('bleu')],[svgOis('#fcc419'),tq('B'),tq('jaune')],[svgOis('#51cf66'),tq('C'),tq('vert')]],
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE('2 · 3 · 5',[tDeuxF,tCinqF])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
