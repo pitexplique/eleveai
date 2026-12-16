@@ -3,7 +3,9 @@
 ✅ MS : « Go pour les voix » de Frédéric le 16/12/2026. Les 4 voix sont enregistrées (Julie, **débit −18**, plus lent que les films GS à −6).
 JSON `manim/voix/margo-ms-{compter,autant,continuer,position}-paysage.json`, série `margo-ms-paysage`, instants des mots dans `margo-ms-paysage-cues.js`.
 ⚠️ `scripts/ti-margo-cues.py` a −6 écrit en dur : le relancer tel quel sur cette série décalerait les mots. Il faut −18.
-⛔ PS : textes pas encore validés, rien d'enregistré. ⛔ Aucun film codé, aucun rendu.
+🎨 **Dessins communs de la maternelle** : `prototypes/ti-margo/films/margo-dessins-maternelle.js` (suffixe `MA` : cadre sans rien à lire, main à l'oreille,
+fin qui s'assombrit, Engel posé sur l'ardoise `engelMA`, panier et carton en deux morceaux, doudous assis, mains aux doigts écartés, jouets, manteaux).
+Une session par classe (Frédéric, 16/12) : MS = films `margo-ms-paysage-*` ; PS = films `margo-ps-paysage-{voir,donner,plus,position}`, dans leur propre session.
 
 Plan suivi : `manim/PLAN-petite-moyenne-section.md` (§1 bornes du BO, §2 écrans, §3 gestes, §9 films). La MS d'abord.
 
