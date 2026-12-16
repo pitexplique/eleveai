@@ -73,7 +73,7 @@ function afficheurND16(c,T,x,y,w,h,t,taille,c8='#8ce99a'){ c.fillStyle='#343a40'
 
 FILMS['valeur-chiffre']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':7.54,'01-question':12.93,'01b-reponse':10.78,'02-commentaire':5.82,'03-abonne':6.1};
+  const DUR={'00-accroche':7.545,'01-question':12.925,'01b-reponse':10.775,'02-commentaire':5.815,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['valeur-chiffre'];
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);

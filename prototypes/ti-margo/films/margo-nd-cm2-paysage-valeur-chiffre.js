@@ -80,7 +80,7 @@ function persoLoupesND16P(c,x,yBas,s,T){ persoND16P(c,x,yBas,s,{peau:'#c68642',h
 
 FILMS['valeur-chiffre']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':8.86,'01-tableau':10.84,'02-trois':6.43,'03-six':6.09,'04-question':18.05,'04b-reponse':11.51,'05-question':17.48,'05b-reponse':13.41,'06-appris':9.97,'07-abonne':6.1};
+  const DUR={'00-accroche':8.855,'01-tableau':10.84,'02-trois':6.43,'03-six':6.095,'04-question':18.05,'04b-reponse':11.505,'05-question':17.475,'05b-reponse':13.415,'06-appris':9.97,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,Object.fromEntries(Object.keys(DUR).map(k=>[k,/question/.test(k)?8.4:/reponse|appris/.test(k)?1.6:1.2])));
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['valeur-chiffre'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
