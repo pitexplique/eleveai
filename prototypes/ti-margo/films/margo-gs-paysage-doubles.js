@@ -20,7 +20,7 @@ FILMS['doubles']=function(outils){
   const mq2=m('05-question'), tDix=mq2('dix'), tRem=mq2('remorque'), tComb2=mq2('Combien');
   const mr2=m('05b-reponse'), tUne=mr2('Une'), tUn2=mr2('une',2), tJus=mr2("jusqu'à"), tC1=mr2('Cinq'), tC2=mr2('cinq',2), tC3=mr2('cinq',3), tD10=mr2('dix'), tComme=mr2('mains'), tTout=mr2('Dix',2), tAv=mr2('quatre'), tAv8=mr2('huit');
   const mA=m('06-appris'), tUnD=mA('double'), A=[['Deux',2,'quatre',1],['Trois',1,'six',1],['Quatre',2,'huit',1],['Cinq',1,'dix',1]].map(([a,k,b,j])=>[mA(a,k),mA(b,j)]), tCompt=mA('Dis-les');
-  const finTitre=m0("Aujourd'hui")-.3;
+  const finTitre=m0('garage')-.3;
 
   /* ---------- dessins locaux (suffixe MC) ---------- */
   /* le sol du garage vu d'en haut (dalles) ; quai = deux bandes jaunes de place */
@@ -94,7 +94,7 @@ FILMS['doubles']=function(outils){
       else if(T>=tSix-.3){ lg=0; ld=0; } else if(T>=tSeul-.1){ lg=.95; ld=0; } else if(T>=tQQ-.1){ lg=.95; ld=T>=tQ2-.1?.95:0; } else { lg=n===1?.95:n>1?.4:0; ld=i=>n>=i+2?(n===i+2?1:.45):0; }
       vehiculeMC(c,CAM4,{lg,ld}); if(!enR&&T>=tComb1) demandeCT(c,6,112,82,Math.min(1.06,zoom(T,tComb1,.4)));
       if(n){ const av=T>=tSeul-.1, six=T>=tSix-.1; if(!av) bulleNbGS(c,6,112,3+n,{r:82,z:Math.min(1.06,zoom(T,T>=tH?tH:R1[n-1],.4)),lueur:n===5?1:0}); else if(six) bulleNbGS(c,6,112,6,{r:82,z:Math.min(1.06,zoom(T,tSix,.4)),coul:GRIS}); else if(T>=tSeul) bulleNbGS(c,6,112,4,{r:82,z:Math.min(1.06,zoom(T,tSeul,.4)),coul:GRIS});
-        const g=av?GRIS:undefined; mainMC(c,34,500,1.5,six?(T>=tTr-.3?3:4):4,!av&&(n===1||T>=tQQ-.1)?.8:0,true,g); mainMC(c,610,500,1.5,six?(T>=tTr-.3?3:4):av?0:n-1,!av&&n>1&&(T<tQQ-.1||T>=tQ2-.1)?.8:0,false,g); }
+        const g=av?GRIS:undefined; mainMC(c,34,500,1.5,six?3:4,!av&&(n===1||T>=tQQ-.1)?.8:0,true,g); mainMC(c,610,500,1.5,six?3:av?0:n-1,!av&&n>1&&(T<tQQ-.1||T>=tQ2-.1)?.8:0,false,g); }
       tab.maj(); return; }
     if(T>=s3){ solMC(c); const zz=1, nM=T>=tMains-.3?5:0; { mainMC(c,300,604,2.2*zz,nM,T>=tI&&T<tL||T>=tCC-.4?.9:0); mainMC(c,756,604,2.2*zz,nM,T>=tL-.1?.9:0,false); }
       if(T>=tI) bulleNbGS(c,300,124,5,{r:70,z:zoom(T,tI,.4)}); if(T>=tL) bulleNbGS(c,756,124,5,{r:70,z:zoom(T,tL,.4)}); if(T>=t10) bulleNbGS(c,528,330,10,{r:104,z:zoom(T,t10,.4),lueur:1});
