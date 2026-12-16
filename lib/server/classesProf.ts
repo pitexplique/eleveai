@@ -66,7 +66,7 @@ export async function profDuJeton(
     return {
       ok: false,
       status: 403,
-      error: "« Mes classes » se gère avec un compte prof connecté par e-mail.",
+      error: "« Mes classes » se gère avec un compte prof ou AED connecté par e-mail.",
     };
   }
   const id = session.code_utilisateur.slice("EMAIL-".length);
@@ -91,7 +91,7 @@ export async function profDuJeton(
       ok: false,
       status: 403,
       error:
-        "Ton compte prof doit d'abord être validé : écris-nous, nous l'ouvrons au plus vite.",
+        "Ton compte doit d'abord être validé : écris-nous, nous l'ouvrons au plus vite.",
     };
   }
   return { ok: true, prof: { id, email: ligne.email ?? null, nom: ligne.nom ?? null } };

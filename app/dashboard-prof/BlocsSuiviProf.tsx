@@ -90,7 +90,7 @@ const libelleNiveau = (v: string) => NIVEAUX.find((n) => n.v === v)?.l ?? v;
 
 const CLE_CARTES = "eleveai-prof-cartes-vues";
 
-export default function BlocsSuiviProf({ token }: { token: string }) {
+export default function BlocsSuiviProf({ token, estAed = false }: { token: string; estAed?: boolean }) {
   const [classes, setClasses] = useState<ClasseSuivie[] | null>(null);
   const [cartesVues, setCartesVues] = useState(false);
   const [choix, setChoix] = useState<string>("");
@@ -157,8 +157,8 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const aDesEleves = classes.some((c) => c.nb_actifs > 0 || c.seancesCoach > 0);
   const etapes = [
     enAttente
-      ? { fait: false, titre: "Ton compte prof attend sa validation", texte: "Tu n'as rien à faire : nous avons été prévenus à ton inscription et nous ouvrons ton compte au plus vite, en général dans la journée. Tu pourras alors créer ta classe.", href: "/prof/classes", bouton: "Voir où ça en est" }
-      : { fait: aUneClasse, titre: "Crée ta classe", texte: "Le site fabrique un code et un mot de passe simple par élève.", href: "/prof/classes", bouton: "Créer ma classe" },
+      ? { fait: false, titre: `Ton compte ${estAed ? "AED" : "prof"} attend sa validation`, texte: `Tu n'as rien à faire : nous avons été prévenus à ton inscription et nous ouvrons ton compte au plus vite, en général dans la journée. Tu pourras alors créer ${estAed ? "ton groupe" : "ta classe"}.`, href: "/prof/classes", bouton: "Voir où ça en est" }
+      : { fait: aUneClasse, titre: estAed ? "Crée ton groupe" : "Crée ta classe", texte: estAed ? "Tes élèves peuvent être de classes différentes. Le site fabrique un code et un mot de passe simple par élève." : "Le site fabrique un code et un mot de passe simple par élève.", href: "/prof/classes", bouton: estAed ? "Créer mon groupe" : "Créer ma classe" },
     { fait: cartesVues || aDesEleves, titre: "Imprime les cartes de connexion", texte: "Une petite carte par élève : il tape son code, il est dans ta classe.", href: aUneClasse ? `/prof/cartes?code=${encodeURIComponent(classes[0].code_etablissement)}` : "/prof/cartes", bouton: "Voir les cartes", auClic: marquerCartes },
     { fait: aDesEleves, titre: "Lance une première séance", texte: "Projette la notion du jour, puis les élèves passent au coach : tu les suis en direct.", href: "#preparer-seance", bouton: "Préparer ma séance" },
   ];

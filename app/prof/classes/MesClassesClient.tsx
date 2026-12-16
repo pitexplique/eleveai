@@ -63,6 +63,8 @@ const niveauxDuGroupe = (c: Classe) =>
 export default function MesClassesClient() {
   const { eleve: user, pret } = useEleve();
   const token = user?.token ?? null;
+  // 16/12/2026 — l'AED (assistant d'éducation) lit SES mots, pas ceux d'un prof.
+  const estAed = user?.type_utilisateur === "aed";
 
   const [classes, setClasses] = useState<Classe[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -256,12 +258,14 @@ export default function MesClassesClient() {
           <section className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
             {/* ⭐ 05/12/2026 : dire ce qui se passe et quoi attendre. L'administrateur
                 est prévenu par courriel dès l'inscription (/api/prof-a-valider). */}
-            <h2 className="text-lg font-black">Ton compte prof attend sa validation</h2>
+            <h2 className="text-lg font-black">Ton compte {estAed ? "AED" : "prof"} attend sa validation</h2>
             <p className="mt-2 text-sm">
-              Ton adresse n&apos;est pas une adresse académique : nous vérifions
-              à la main que tu es bien enseignant. Tu n&apos;as rien à faire : nous avons été
-              prévenus à ton inscription et nous ouvrons ton compte au plus vite, en général
-              dans la journée. Reviens sur cette page : la création de classe s&apos;ouvrira ici.
+              {estAed
+                ? "Ici, on crée des comptes pour des élèves : nous vérifions donc à la main que tu travailles bien dans un établissement."
+                : "Ton adresse n'est pas une adresse académique : nous vérifions à la main que tu es bien enseignant."}{" "}
+              Tu n&apos;as rien à faire : nous avons été prévenus à ton inscription et nous ouvrons
+              ton compte au plus vite, en général dans la journée. Reviens sur cette page : la
+              création de {estAed ? "ton groupe" : "classe"} s&apos;ouvrira ici.
             </p>
             <p className="mt-2 text-sm">
               En attendant, le coach, les fiches d&apos;exercices et les énigmes à projeter
@@ -272,7 +276,7 @@ export default function MesClassesClient() {
                 Nous écrire
               </Link>
               <Link
-                href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
+                href={`/auth/signin?type=${estAed ? "aed" : "prof"}&inscription=1&next=/prof/classes`}
                 className="rounded-xl border border-amber-400 bg-white px-4 py-2 text-amber-900 hover:bg-amber-100"
               >
                 Utiliser une autre adresse

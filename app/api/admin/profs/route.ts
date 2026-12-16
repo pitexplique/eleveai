@@ -74,12 +74,12 @@ export async function POST(req: Request) {
     .update({ prof_valide: valide })
     .eq("id", id)
     .in("type_utilisateur", ["prof", "aed"])
-    .select("id, email, nom, prof_valide");
+    .select("id, email, nom, prof_valide, type_utilisateur");
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
   if (!data?.length) {
     return NextResponse.json({ ok: false, error: "Ce compte n'est pas un compte prof." }, { status: 404 });
   }
-  const prof = data[0] as { id: string; email: string | null; nom: string | null; prof_valide: boolean | null };
+  const prof = data[0] as { id: string; email: string | null; nom: string | null; prof_valide: boolean | null; type_utilisateur?: string | null };
   const emailEnvoye = valide && !avant?.prof_valide ? await prevenirProfValide(prof) : false;
   return NextResponse.json({ ok: true, prof, emailEnvoye });
 }
@@ -88,7 +88,7 @@ export async function POST(req: Request) {
 // Seule exception à « aucun mail à l'utilisateur » : un seul e-mail, à la validation
 // (pas au retrait). Un échec n'annule pas la validation.
 // Domaines réservés aux tests (.invalid, .test…) : pas d'envoi (rebond assuré).
-async function prevenirProfValide(p: { email: string | null; nom: string | null }): Promise<boolean> {
+async function prevenirProfValide(p: { email: string | null; nom: string | null; type_utilisateur?: string | null }): Promise<boolean> {
   const email = (p.email ?? "").trim();
   const cle = process.env.RESEND_API_KEY;
   if (!email || !cle) return false;
@@ -96,17 +96,20 @@ async function prevenirProfValide(p: { email: string | null; nom: string | null 
     console.log("profs : e-mail de validation non envoyé (adresse de test)", email);
     return false;
   }
+  const aed = p.type_utilisateur === "aed";
   const lignes = [
     `Bonjour${p.nom ? " " + p.nom : ""},`,
     "",
-    "Votre compte professeur EleveAI est validé.",
-    "Vous pouvez maintenant créer vos classes : le site fabrique le code de la classe,",
+    `Votre compte ${aed ? "AED" : "professeur"} EleveAI est validé.`,
+    aed
+      ? "Vous pouvez maintenant créer votre groupe d'élèves, même de classes différentes : le site fabrique le code du groupe,"
+      : "Vous pouvez maintenant créer vos classes : le site fabrique le code de la classe,",
     "un code par élève et un mot de passe simple, à imprimer et distribuer.",
     "",
     "Mes classes : https://www.eleveai.fr/prof/classes",
     "Connexion : votre adresse e-mail, puis votre code à 6 chiffres.",
     "",
-    "Bonne classe !",
+    aed ? "Bon accompagnement !" : "Bonne classe !",
     "Frédéric, EleveAI",
   ];
   try {
@@ -114,7 +117,7 @@ async function prevenirProfValide(p: { email: string | null; nom: string | null 
       from: process.env.NEWSLETTER_FROM || "EleveAI <contact@eleveai.fr>",
       to: email,
       replyTo: process.env.CONTACT_TO || undefined,
-      subject: "✅ Votre compte prof EleveAI est validé",
+      subject: `✅ Votre compte ${aed ? "AED" : "prof"} EleveAI est validé`,
       text: lignes.join("\n"),
     });
     if (error) {

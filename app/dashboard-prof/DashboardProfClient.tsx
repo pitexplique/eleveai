@@ -347,7 +347,7 @@ export default function DashboardProfClient() {
       <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
         <section className="mx-auto max-w-xl rounded-3xl bg-white p-6 text-slate-950 shadow-xl">
           <h1 className="text-2xl font-black">Dashboard professeur</h1>
-          <p className="mt-3 font-semibold text-slate-700">Connecte-toi avec un compte professeur.</p>
+          <p className="mt-3 font-semibold text-slate-700">Connecte-toi avec un compte professeur ou AED.</p>
           {/* 19/11/2026 : menait à la connexion ÉLÈVE (/auth/signin-eleve). */}
           <Link href="/auth/signin?type=prof&next=/dashboard-prof" className="mt-5 inline-flex rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">Se connecter</Link>
         </section>
@@ -440,7 +440,7 @@ export default function DashboardProfClient() {
         {/* ⭐ 04/12/2026 : premiers pas, à surveiller, préparer ma séance —
             lus sur les classes du prof, pas sur le code du compte. Ils
             remplacent les 5 tuiles de chiffres de l'établissement. */}
-        {user.token && <BlocsSuiviProf token={user.token} />}
+        {user.token && <BlocsSuiviProf token={user.token} estAed={user.type_utilisateur === "aed"} />}
 
         {/* ✉️ Message à la classe (24/11/2026). */}
         {user?.token && <BlocMessageClasse token={user.token} />}
