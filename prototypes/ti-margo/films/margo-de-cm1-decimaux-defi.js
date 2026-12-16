@@ -136,7 +136,7 @@ FILMS['decimaux-defi']=function(outils){
     phrase:[ph('Au bout de combien',tAu,mq('bout'),mq('de',2),tCo),ph('de sauts',mq('de',3),mq('sauts')),ph(`je bats le record${NBSP}?`,mq('je',2),mq('bats'),mq('le'),tRq)],pause:pauseQ,
     choix:[[`3${NBSP}sauts`,MQ('A')-q,mq('trois')-q],[`2${NBSP}sauts`,MQ('B')-q,mq('deux')-q],[`4${NBSP}sauts`,MQ('C')-q,mq('quatre')-q]],
     tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[ph('au quatrième saut',mr('Au'),tQu,mr('saut')),ph(`record battu${NBSP}!`,tBa,mr('battu',2))],suite:[] };
-  poserMiniature(outils,tRq+1,`Record battu<br>en combien de sauts${NBSP}?`,ardoiseMini([['3,45 m','#74c0fc'],['+ 0,05 m','#ffd43b']]));
+  poserMiniature(outils,tRq+1,`Record battu<br>en combien de sauts${NBSP}?`,ardoiseMini([['3,45 m','#74c0fc'],['+ 0,05 m','#ffd43b']],420,250));
   return { clips,FIN,titre:"Le record du club",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

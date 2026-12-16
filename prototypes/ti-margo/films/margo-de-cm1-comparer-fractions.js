@@ -133,7 +133,7 @@ FILMS['comparer-fractions']=function(outils){
     phrase:[ph('Quand ai-je bu',tQd,mq('ai-je'),mq('bu',2)),ph(`le plus${NBSP}?`,mq('le'),mq('plus'))],pause:pauseQ,
     choix:[['avant la pause',MQ('A')-q,mq('avant',2)-q],['après la pause',MQ('B')-q,mq('après',2)-q],['autant',MQ('C')-q,mq('autant')-q]],
     tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[ph('quarante centièmes',tR40,mr('centièmes'))],suite:[] };
-  poserMiniature(outils,tQd+1,`Quand ai-je<br>bu le plus${NBSP}?`,ardoiseMini([['4/10 L','#74c0fc'],['35/100 L','#ffa94d']]));
+  poserMiniature(outils,tQd+1,`Quand ai-je<br>bu le plus${NBSP}?`,ardoiseMini([['4/10 L','#74c0fc'],['35/100 L','#ffa94d']],400,250));
   return { clips,FIN,titre:"La gourde du cycliste",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

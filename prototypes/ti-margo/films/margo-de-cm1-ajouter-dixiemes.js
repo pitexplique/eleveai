@@ -126,7 +126,7 @@ FILMS['ajouter-dixiemes']=function(outils){
     phrase:[ph('À quelle',mq('À'),tAq),ph(`hauteur${NBSP}?`,mq('hauteur'))],pause:pauseQ,
     choix:[[decDe15(`3,35${NBSP}m`),MQ('A')-q,mq('trois')-q],[decDe15(`2,86${NBSP}m`),MQ('B')-q,mq('deux')-q],[decDe15(`2,9${NBSP}m`),MQ('C')-q,mq('deux',2)-q]],
     tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[ph('deux virgule neuf',tD2,mr('virgule',2),mr('neuf')),ph('mètres',mr('mètres'))],suite:[] };
-  poserMiniature(outils,tAq+1,`La barre monte<br>de 5${NBSP}centimètres`,ardoiseMini([['2,85 m','#74c0fc'],['+ 5 cm','#ffd43b']]));
+  poserMiniature(outils,tAq+1,`La barre monte<br>de 5${NBSP}centimètres`,ardoiseMini([['2,85 m','#74c0fc'],['+ 5 cm','#ffd43b']],400,250));
   return { clips,FIN,titre:"La barre du saut à la perche",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

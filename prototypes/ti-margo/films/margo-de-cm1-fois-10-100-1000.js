@@ -136,7 +136,7 @@ FILMS['fois-10-100-1000']=function(outils){
     phrase:[ph('Combien de mètres',tCo,mq('de'),mq('mètres')),ph(`pour cent foulées${NBSP}?`,mq('pour'),tCe,mq('foulées'))],pause:pauseQ,
     choix:[[decDe14(`101,25${NBSP}m`),MQ('A')-q,mq('cent',2)-q],[`125${NBSP}m`,MQ('B')-q,mq('cent',3)-q],[decDe14(`12,5${NBSP}m`),MQ('C')-q,mq('douze')-q]],
     tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[ph('cent vingt-cinq',tR,mr('vingt-cinq')),ph('mètres',mr('mètres'))],suite:[] };
-  poserMiniature(outils,tCe+1.5,`Combien de mètres<br>en 100 foulées${NBSP}?`,ardoiseMini([['1,25 m','#74c0fc'],['× 100','#ffd43b']]));
+  poserMiniature(outils,tCe+1.5,`Combien de mètres<br>en 100 foulées${NBSP}?`,ardoiseMini([['1,25 m','#74c0fc'],['× 100','#ffd43b']],400,250));
   return { clips,FIN,titre:"Les foulées en forêt",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

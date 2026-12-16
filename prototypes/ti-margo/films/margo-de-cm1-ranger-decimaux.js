@@ -114,7 +114,7 @@ FILMS['ranger-decimaux']=function(outils){
     phrase:[ph('Du plus lent',tDu,mq('plus'),mq('lent')),ph(`au plus rapide${NBSP}?`,mq('au'),mq('plus',2),mq('rapide'))],pause:pauseQ,
     choix:[['vert, bleu, rouge',MQ('A')-q,mq('vert')-q],['bleu, rouge, vert',MQ('B')-q,mq('bleu',2)-q],['vert, rouge, bleu',MQ('C')-q,mq('vert',3)-q]],
     tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[ph('Le bleu gagne !',tLe,mr('bleu'),tGag,tGag)],suite:[] };
-  poserMiniature(outils,tDu+1,`Qui est<br>le plus rapide${NBSP}?`,ardoiseMini([['0,12 m','#f8f9fa'],['0,2 m','#f8f9fa'],['0,09 m','#f8f9fa']]));
+  poserMiniature(outils,tDu+1,`Qui est<br>le plus rapide${NBSP}?`,ardoiseMini([['0,12 m','#f8f9fa'],['0,2 m','#f8f9fa'],['0,09 m','#f8f9fa']],360,320));
   return { clips,FIN,titre:"La course d'escargots",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

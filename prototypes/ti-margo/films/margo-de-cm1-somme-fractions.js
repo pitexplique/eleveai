@@ -128,7 +128,7 @@ FILMS['somme-fractions']=function(outils){
     phrase:[ph("C'est quatre plus",tCest,mq('quatre',2),tPl),ph(`combien de centièmes${NBSP}?`,tCom,mq('de'),mq('centièmes'))],pause:pauseQ,
     choix:[[fracDe12('3','100'),MQ('A')-q,mq('trois')-q],[fracDe12('35','100'),MQ('B')-q,mq('trente-cinq',2)-q],[fracDe12('5','100'),MQ('C')-q,mq('cinq')-q]],
     tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[ph('trente-cinq centièmes',tT35,mr('centièmes',3))],suite:[] };
-  poserMiniature(outils,tCom+1,`4,35 = 4 +<br>combien${NBSP}?`,ardoiseMini([['4,35 m','#74c0fc'],['4 + ?','#ffd43b']]));
+  poserMiniature(outils,tCom+1,`4,35 = 4 +<br>combien${NBSP}?`,ardoiseMini([['4,35 m','#74c0fc'],['4 + ?','#ffd43b']],400,250));
   return { clips,FIN,titre:"La baleine à bosse",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
