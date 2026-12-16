@@ -20,7 +20,7 @@ FILMS['surcompter']=function(outils){
   const mq2=m('05-question'), t2m=mq2('deux'), t7e=mq2('Sept'), tComb2=mq2('Combien');
   const mr2=m('05b-reponse'), t7r=mr2('sept'), tTr=mr2('tête'), R2=[mr2('huit'),mr2('neuf')], tN9=mr2('Neuf',2), tF7=mr2('Sept',2), tFE=mr2('enfants'), tFH=mr2('huit',2), tOub=mr2('oublié');
   const mA=m('06-appris'), tAG=mA('plus'), tAT=mA('tête'), tAC=mA('continue'), tPB=mA('besoin');
-  const finTitre=m0("Aujourd'hui")-.3;
+  const finTitre=m0('bus')-.3;
 
   /* ---------- dessins locaux (suffixe BU) ---------- */
   /* la rue sous la pluie : les maisons, la route, le trottoir devant (yT = le bord du trottoir) */
