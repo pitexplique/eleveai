@@ -69,6 +69,7 @@ FILMS['tous-les-diviseurs']=function(outils){
     c.fillStyle='rgba(255,255,255,.78)'; c.beginPath(); c.roundRect(20,140,1016,T<r?440:560,24); c.fill();
     if(T<r){ /* la question : un seul rang de 16, une seule file */
       etiquetteME(c,'16 gymnastes',XG,80,60,{coul:VERT});
+      if(T<tUnQ) p16.forEach((p,k)=>gymEF03(c,p[0],p[1]-78,.85,COUL[k%4],T));
       if(T>=tUnQ){ for(let i=0;i<16;i++) gymEF03(c,80+i*48,300,.62,COUL[i%4],T); ecrire(c,'un seul rang',420,360,44,'#495057'); }
       if(T>=tUnQ+.6){ for(let j=0;j<16;j++){ c.fillStyle=COUL[j%4]; c.beginPath(); c.arc(930,165+j*25,10,0,7); c.fill(); } }
       if(T>=tCombienQ) etiquetteME(c,`combien de façons${NBSP}?`,420,500,52,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1});
