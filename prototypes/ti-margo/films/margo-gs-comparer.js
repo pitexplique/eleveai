@@ -4,6 +4,7 @@
    Deux enfants, deux seaux renversés : six coquillages serrés devant le seau rouge, cinq écartés devant le seau bleu.
    Q : qui a le plus de coquillages ? A seau rouge, B seau bleu, C deux mains qui tapent → A.
    Réponse : on compte chaque côté (une bulle au-dessus de chaque tas) ; six vient après cinq. Parents : sept puis quatre.
+   GRANDS DESSINS (16/12 au soir) : grands coquillages, la bulle au bout de chaque rangée.
    Ceinture jaune. Compte à rebours 10 s. Rien à lire sauf les chiffres.
    ============================================================ */
 
@@ -33,7 +34,7 @@ FILMS['comparer']=function(outils){
 
   /* ---------- dessins locaux (suffixe CO) ---------- */
   function plageCO(c,T){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
-    c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,60,44,0,7); c.fill();
+    if(T<q||window.MINI){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,60,44,0,7); c.fill(); } /* pas de soleil près des bulles */
     c.fillStyle='#4dabf7'; c.fillRect(-200,110,1456,90);
     c.strokeStyle='rgba(255,255,255,.7)'; c.lineWidth=4; c.beginPath(); for(let x=-40;x<=1100;x+=20){ const y=200+6*Math.sin(x/50+T*1.5); x===-40?c.moveTo(x,y):c.lineTo(x,y); } c.stroke();
     c.fillStyle='#ffe8a1'; c.fillRect(-200,204,1456,600);
@@ -50,34 +51,35 @@ FILMS['comparer']=function(outils){
     c.strokeStyle='rgba(194,37,92,.6)'; c.lineWidth=2; for(const a of [-1.2,-.6,0,.6,1.2]){ c.beginPath(); c.moveTo(x,y+r*.9); c.lineTo(x+Math.sin(a)*r*.95,y-Math.cos(a)*r*.95+r*.1); c.stroke(); } }
 
   /* rangée du haut : seau rouge et six coquillages serrés ; rangée du bas : seau bleu et cinq coquillages écartés */
-  const yR=330, yB=600, CR=[0,1,2,3,4,5].map(k=>[240+k*42,yR]), CB=[0,1,2,3,4].map(k=>[240+k*175,yB]);
+  const yR=340, yB=630, CR=[0,1,2,3,4,5].map(k=>[280+k*118,yR]), CB=[0,1,2,3,4].map(k=>[280+k*174,yB]);
   const CC=['#ffc9c9','#fff3bf','#ffd8a8','#e5dbff','#ffc9c9','#d3f9d8'];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : sept, puis quatre ; « ? » */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120);
-      if(T>=tSeptC) bulleNbGS(c,320,330,7,{r:110,z:zoom(T,tSeptC,.45)});
-      if(T>=tQuatreC) bulleNbGS(c,740,330,4,{r:110,z:zoom(T,tQuatreC,.45)});
-      if(T>=tDemandez) etiquetteME(c,'?',530,610,100,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
+      if(T>=tSeptC) bulleNbGS(c,285,270,7,{r:165,z:zoom(T,tSeptC,.45)});
+      if(T>=tQuatreC) bulleNbGS(c,771,270,4,{r:165,z:zoom(T,tQuatreC,.45)});
+      if(T>=tDemandez) etiquetteME(c,'?',528,605,130,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     plageCO(c,T);
     if(T<q){ /* l'accroche : deux enfants ramassent des coquillages, chacun son seau */
-      if(T>=tEnfants0){ eleveE(c,330,560,1.1,'#e03131',{k:1}); eleveE(c,730,560,1.1,'#1c7ed6',{k:0}); }
-      if(T>=tCoquillages0) [[230,600],[420,620],[600,590],[860,610],[960,560],[150,520]].forEach(([x,y],i)=>coqCO(c,x,y,22*zoom(T,tCoquillages0+i*.12,.4),CC[i]));
-      if(T>=tEnfants0){ seauCO(c,400,560,80,'#e03131',{lueur:T>=tSeau0?.7:0}); seauCO(c,800,560,80,'#1c7ed6',{lueur:T>=tSeau0?.7:0}); }
+      if(T>=tEnfants0){ enfantE(c,130,640,1.75,{k:0,bras:.12}); enfantE(c,655,640,1.75,{k:1,bras:.12}); }
+      if(T>=tCoquillages0) [[70,676],[250,676],[400,676],[545,676],[780,676],[960,676]].forEach(([x,y],i)=>coqCO(c,x,y,36*zoom(T,tCoquillages0+i*.12,.4),CC[i]));
+      if(T>=tEnfants0){ seauCO(c,360,628,200,'#e03131',{lueur:T>=tSeau0?.7:0}); seauCO(c,890,628,200,'#1c7ed6',{lueur:T>=tSeau0?.7:0}); }
       tab.maj(); return; }
     const enR=T>=r;
-    seauCO(c,60,yR+30,110,'#e03131',{a:1.35,lueur:enR&&(T>=tA&&T<tRouge+1||T>=tRougeF)?1:0});
-    seauCO(c,60,yB+30,110,'#1c7ed6',{a:1.35,lueur:enR&&T>=tBleu&&T<tBleu+1?1:0});
-    CR.forEach(([x,y],i)=>{ coqCO(c,x,y,22,CC[i],{lueur:enR&&T>=tPlus?1:(enR&&T>=ditsR[i]&&T<tSixF?.35:0)});
-      if(enR&&T>=touchR[i]-.05&&T<touchR[i]+.55) mainToucheGS(c,x+4,y-20,.85); });
-    CB.forEach(([x,y],i)=>{ coqCO(c,x,y,22,CC[i],{lueur:enR&&T>=ditsB[i]&&T<tSixF?.35:0});
-      if(enR&&T>=touchB[i]-.05&&T<touchB[i]+.55) mainToucheGS(c,x+4,y-20,.85); });
+    seauCO(c,50,yR+15,140,'#e03131',{a:1.35,lueur:enR&&(T>=tA&&T<tRouge+1||T>=tRougeF)?1:0});
+    seauCO(c,50,yB+15,140,'#1c7ed6',{a:1.35,lueur:enR&&T>=tBleu&&T<tBleu+1?1:0});
+    const lum=(x,y,l)=>{ if(l>0){ c.fillStyle=`rgba(255,212,59,${.85*l})`; c.beginPath(); c.arc(x,y,60,0,7); c.fill(); } };
+    CR.forEach(([x,y],i)=>lum(x,y,enR&&T>=tPlus?1:(enR&&T>=ditsR[i]&&T<tSixF?.6:0))); CB.forEach(([x,y],i)=>lum(x,y,enR&&T>=ditsB[i]&&T<tSixF?.6:0));
+    CR.forEach(([x,y],i)=>coqCO(c,x,y,51,CC[i])); CB.forEach(([x,y],i)=>coqCO(c,x,y,51,CC[i]));
+    if(enR) for(const [P,t] of [[CR,touchR],[CB,touchB]]) P.forEach(([x,y],i)=>{ if(T>=t[i]-.05&&T<t[i]+.55) mainToucheGS(c,x+4,y-16,.8); });
     if(enR){ const nR=nbDitGS(T,ditsR), nB=nbDitGS(T,ditsB);
-      if(nR) bulleNbGS(c,345,215,nR,{r:58,z:zoom(T,ditsR[nR-1],.45),lueur:T>=tSixF&&T<tCinqF||T>=tPlus?1:0});
-      if(nB) bulleNbGS(c,590,470,nB,{r:54,z:zoom(T,ditsB[nB-1],.45),lueur:T>=tCinqF&&T<tPlus?1:0});
+      if(nR) bulleNbGS(c,970,188,nR,{r:80,z:Math.min(1.1,zoom(T,ditsR[nR-1],.45)),lueur:T>=tSixF&&T<tCinqF||T>=tPlus?1:0});
+      if(nB) bulleNbGS(c,970,486,nB,{r:80,z:Math.min(1.1,zoom(T,ditsB[nB-1],.45)),lueur:T>=tCinqF&&T<tPlus?1:0});
       if(T>=tApres&&T<tPlus+1.5){ /* six vient après cinq : une flèche douce de la bulle 5 vers la bulle 6 */
-        const u=entreE(T,tApres,tApres+.8); c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.moveTo(560,412); c.lineTo(560+(390-560)*u,412+(262-412)*u); c.stroke(); c.setLineDash([]); } }
+        const u=entreE(T,tApres,tApres+.8), y0=486-90, y1=188+90; c.strokeStyle=c.fillStyle='#e8590c'; c.lineWidth=12; c.beginPath(); c.moveTo(965,y0); c.lineTo(965,y0+(y1+26-y0)*u); c.stroke();
+        if(u>=1){ c.beginPath(); c.moveTo(965,y1-6); c.lineTo(943,y1+32); c.lineTo(987,y1+32); c.closePath(); c.fill(); } } }
     tab.maj();
   }
 
