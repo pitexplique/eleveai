@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis dans le champ de Claire. Claire est agricultrice : elle cueille des tomates. Aujourd'hui, on va ranger ses paniers, de celui qui a le moins de tomates à celui qui en a le plus.",
+  "01-compter": "Claire a trois paniers. Je compte les tomates de chaque panier. Dans celui-ci : une. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Dans celui-là : une. Et encore une, ça fait deux. Et dans le dernier : une. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq.",
+  "02-ranger": "Je range les paniers. D'abord celui qui en a le moins : deux tomates. Puis quatre. Et à la fin, celui qui en a le plus : cinq tomates. Quand je compte, je dis deux, puis quatre, puis cinq. Mes paniers sont rangés !",
+  "03-escalier": "Regarde : je mets les tomates de chaque panier en rangée, l'une sous l'autre. La rangée grandit à chaque fois, comme un escalier !",
+  "04-question": "Question ! Claire range ces paniers, de celui qui a le moins de tomates à celui qui en a le plus. Quel panier met-elle en premier ? Montre-le du doigt ! Puis choisis. A : le panier rouge. B : le panier bleu. C : le panier vert.",
+  "04b-reponse": "Réponse B ! Le panier bleu : une tomate, toute seule. Le panier vert : une. Et encore une, ça fait deux. Et encore une, ça fait trois. Le panier rouge : une. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq. Et encore une, ça fait six. Une, puis trois, puis six : le panier bleu vient en premier. C'est lui qui en a le moins !",
+  "05-question": "Question ! Claire range ses cagettes de courgettes : deux courgettes, puis une place vide, puis sept courgettes. Quelle cagette va au milieu ? Compte avec ton doigt ! Puis choisis. A : la cagette jaune. B : la cagette violette. C : la cagette orange.",
+  "05b-reponse": "Réponse A ! Dans la cagette jaune : une. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq. Quand je compte, je dis deux, puis cinq, puis sept : cinq va au milieu ! La violette en a neuf : elle irait à la fin. L'orange en a une seule : elle irait au début.",
+  "06-appris": "Ce que tu as appris ! Pour ranger, je compte chaque panier. Je mets d'abord celui qui en a le moins, et à la fin celui qui en a le plus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

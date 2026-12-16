@@ -8,6 +8,15 @@
     "compter": "01",
     "prendre": "02",
     "associer": "03",
-    "chiffres": "04"
+    "chiffres": "04",
+    "pareil": "05",
+    "plus": "06",
+    "autant": "07",
+    "comparer": "08",
+    "ranger": "09",
+    "apres": "10",
+    "rebours": "11",
+    "deux": "12",
+    "un-de-plus": "13"
   }
 }

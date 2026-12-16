@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis à la boulangerie, chez Nora. Nora est boulangère : elle fait des croissants très tôt le matin. Aujourd'hui, on va voir où il y en a le plus, sans compter.",
+  "01-voir": "Regarde ces deux plateaux. Ici, juste un petit peu de croissants. Là, beaucoup de croissants ! Je n'ai pas besoin de compter : je vois tout de suite qu'il y en a plus sur ce plateau-là.",
+  "02-moins": "Et sur l'autre plateau, il y en a moins. Plus, moins : quand il y en a beaucoup plus d'un côté, mes yeux suffisent.",
+  "03-piege": "Attention, mes yeux peuvent se tromper ! Ici, de gros pains bien écartés : le plateau a l'air plein. Là, des toutes petites chouquettes, bien serrées. Je pose une chouquette devant chaque pain : il reste plein de chouquettes ! Il y a plus de chouquettes que de pains.",
+  "04-question": "Question ! Nora remplit ses corbeilles de baguettes. Dans quelle corbeille y a-t-il le plus de baguettes ? Ne compte pas : regarde ! Montre-la du doigt ! Puis choisis. A : la corbeille rouge. B : la corbeille bleue. C : la corbeille verte.",
+  "04b-reponse": "Réponse A ! La corbeille rouge est pleine de baguettes : il y en a beaucoup plus. Dans la bleue, il y en a très peu. Dans la verte, un peu, mais beaucoup moins que dans la rouge.",
+  "05-question": "Question ! Voici trois sachets de chouquettes. Dans quel sachet y en a-t-il le moins ? Montre-le du doigt ! Puis choisis. A : le sachet vert. B : le sachet jaune. C : le sachet rose.",
+  "05b-reponse": "Réponse B ! Le sachet jaune est le plus grand, mais il y a très peu de chouquettes dedans. Il y en a moins que dans les deux autres. Ce n'est pas le sachet qui compte : ce sont les chouquettes !",
+  "06-appris": "Ce que tu as appris ! Quand il y en a beaucoup plus d'un côté, je le vois sans compter. Mais je regarde les objets, pas la place qu'ils prennent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
