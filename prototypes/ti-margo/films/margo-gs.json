@@ -4,6 +4,9 @@
   "sortie": "manim/sorties/margo-gs/{num}-gs-{ep}",
   "nom": "eleveai-maths-margo-gs-{ep}-short",
   "episodes": {
-    "compter": "01"
+    "compter": "01",
+    "prendre": "02",
+    "associer": "03",
+    "chiffres": "04"
   }
 }
