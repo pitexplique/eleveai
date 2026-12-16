@@ -81,7 +81,7 @@ FILMS['multiples-communs']=function(outils){
   const m1=(w,k=1)=>mot('01-sauts',w,k), tRouge1=m1('rouge'), tSix1=m1('six'), R1=[m1('six',2),m1('douze'),m1('dix-huit'),m1('vingt-quatre')], tVert1=m1('vert'), tHuit1=m1('huit'),
     V1=[m1('huit',2),m1('seize'),m1('vingt-quatre',2)];
   const m2=(w,k=1)=>mot('02-rencontre',w,k), tTables2=m2('tables'), tMult2=m2('multiple'), tSept2=m2('sept'), t24h=m2('vingt-quatre',2);
-  const m3=(w,k=1)=>mot('03-methode',w,k), tGrand3=m3('grand'), tHuit3=m3('huit'), tHuit3b=m3('huit',2), tNon3=m3('non'), tSeize3=m3('seize'), tNon3b=m3('non',2), t243=m3('vingt-quatre'),
+  const m3=(w,k=1)=>mot('03-methode',w,k), tAv3=m3("j'avance"), tGrand3=m3('grand'), tHuit3=m3('huit'), tHuit3b=m3('huit',2), tNon3=m3('non'), tSeize3=m3('seize'), tNon3b=m3('non',2), t243=m3('vingt-quatre'),
     tOui3=m3('oui'), tSix3=m3('six'), tPrem3=m3('premier');
   const mq1=(w,k=1)=>mot('04-question',w,k), tSeptQ=mq1('sept'), tBleueQ=mq1('bleue'), tQuatreQ=mq1('quatre'), tJauneQ=mq1('jaune'), tDixQ=mq1('dix'), tEnsQ=mq1('ensemble',2);
   const mr1=(w,k=1)=>mot('04b-reponse',w,k), tA1=mr1('A'), tTable1=mr1('table'), tDix1=mr1('dix'), tDix1b=mr1('dix',2), tPas1=mr1('pas'), tVingt1=mr1('vingt'), tOui1=mr1('oui'),
@@ -138,7 +138,7 @@ FILMS['multiples-communs']=function(outils){
 
     if(T>=me){ /* 03 : la méthode, dans la table du plus grand */
       ardoise(c);
-      if(T>=tGrand3) formuleEF05P(c,T,[[tGrand3,'la table du plus grand : '],[tHuit3,'8',VERT]],540,80,58);
+      if(T>=tAv3) formuleEF05P(c,T,[[tAv3,'la table du plus grand : '],[tHuit3,'8',VERT]],540,80,58);
       formuleEF05P(c,T,[[tHuit3b,'8 ? '],[tNon3,'non',ROUGE]],300,215,64); formuleEF05P(c,T,[[tSeize3,'16 ? '],[tNon3b,'non',ROUGE]],300,335,64);
       formuleEF05P(c,T,[[t243,'24 ? '],[tOui3,'oui',VERT],[tSix3,' : 24 = 6 × 4']],420,460,64);
       if(T>=tPrem3) etiquetteME(c,'le premier multiple commun',540,610,56,{z:zoom(T,tPrem3,.45),coul:VERT,lueur:1});
@@ -170,9 +170,9 @@ FILMS['multiples-communs']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa(`Question${NBSP}!`); qa.jusque('Après'); const phrase1=[qa('Après combien de minutes'),qa(`repartent-elles ensemble${NBSP}?`)];
+  qa(`Question${NBSP}!`); qa.jusque('Après'); const phrase1=[qa('Après combien'),qa('de minutes'),qa('repartent-elles'),qa(`ensemble${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); qb.saute(4); const phrase2=[phraseE(`Après ${H('7 h 24')},`,[mq2('Après'),mq2('sept')]),qb('quand les lignes rouge et verte'),qb('repartent-elles encore'),qb(`ensemble${NBSP}?`)];
+  qb(`Question${NBSP}!`); qb.saute(4); const phrase2=[phraseE(`Après ${H('7 h 24')},`,[mq2('Après'),mq2('sept')]),qb('quand les lignes'),qb('rouge et verte'),qb('repartent-elles encore'),qb(`ensemble${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
