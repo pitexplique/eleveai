@@ -60,8 +60,8 @@ function porteSvgCH(coul,n,h=112){ const T=traitsNbCH(n), d=38;
     `<circle cx="40" cy="38" r="27" fill="#fff" stroke="#343a40" stroke-width="2"/>${lignes}<circle cx="64" cy="76" r="4.5" fill="#ffd43b" stroke="#343a40" stroke-width="1.5"/></svg>`; }
 
 /* ---- Le décor : la rue, les maisons, les portes, Léa la factrice, son vélo, la lettre, le colis, la carte ---- */
-function rueCH(c,{yRoute=null}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
-  c.fillStyle='#fff'; for(const [x,y,r] of [[160,70,34],[205,60,42],[250,72,32],[760,90,30],[800,78,40],[842,92,30]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
+function rueCH(c,{yRoute=null,nuages=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
+  if(nuages) for(const [x,y,r] of [[160,70,34],[205,60,42],[250,72,32],[760,90,30],[800,78,40],[842,92,30]]){ c.fillStyle='#fff'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
   if(yRoute!==null){ c.fillStyle='#ced4da'; c.fillRect(-200,yRoute,1456,22); c.fillStyle='#868e96'; c.fillRect(-200,yRoute+22,1456,86);
     c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([46,34]); c.beginPath(); c.moveTo(-40,yRoute+65); c.lineTo(1100,yRoute+65); c.stroke(); c.setLineDash([]);
     c.fillStyle='#ced4da'; c.fillRect(-200,yRoute+108,1456,22); } }
@@ -179,7 +179,7 @@ FILMS['chiffres']=function(outils){
   /* Les trois portes d'une question (caméra rapprochée) : la lettre ou la carte arrive dans les doigts de Léa */
   const PX=[40,308,576], PW=192, PH=458, PB=690;
   function troisPortes(c,T,{nums,tPorte,enR,tBon,bon,quoi,tQuoi}){
-    rueCH(c,{yRoute:null}); c.fillStyle='#ced4da'; c.fillRect(-200,PB,1456,60);
+    rueCH(c,{nuages:false}); c.fillStyle='#ced4da'; c.fillRect(-200,PB,1456,60);
     const coul=[COUL_CH.rouge,COUL_CH.bleue,COUL_CH.verte];
     PX.forEach((x,i)=>{ if(T<tPorte) return; porteCH(c,x,PB,PW,PH,coul[i],nums[i],{zn:zoom(T,tPorte,.35),lueur:enR&&T>=tBon&&i===bon?1:0,a:enR&&T>=tBon&&i!==bon?.55:1}); });
     if(T>=tQuoi&&!enR) mainLeaCH(c,250,92,quoi);
@@ -189,7 +189,7 @@ FILMS['chiffres']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : une porte et son 8 ; le 6 et le 9 ; un doigt qui trace un 7 — sans texte */
-      rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,670,1456,60);
+      rueCH(c,{nuages:false}); c.fillStyle='#ced4da'; c.fillRect(-200,670,1456,60);
       if(T<tFormeA-.7) porteCH(c,528,670,270,590,COUL_CH.rouge,8,{zn:1,lueur:T>=tChiffreA?.8:0});
       else if(T<tDessinerA-.5){ const z=Math.min(1.06,zoom(T,tFormeA-.7,.4));
         cadreCH(c,290,360,380,540,'#e8590c',{z}); cadreCH(c,766,360,380,540,'#7048e8',{z});
@@ -200,7 +200,7 @@ FILMS['chiffres']=function(outils){
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=tr){ /* 04 : le doigt trace un grand 6, puis un grand 9, dans l'air */
-      rueCH(c);
+      rueCH(c,{nuages:false});
       const f6=partCH(6,1), f9=partCH(9,1);
       const u6=T<tDescends4+.6?f6*entreE(T,tSix4,tDescends4+.6):f6+(1-f6)*entreE(T,tFais4,tBas4+.8);
       const u9=T<tEtB4?f9*entreE(T,tFaisB4,tHaut4+.35):f9+(1-f9)*entreE(T,tEtB4,tDescendsB4+.9);
@@ -240,7 +240,7 @@ FILMS['chiffres']=function(outils){
   /* Q1 (caméra rapprochée) : la lettre pour la maison 8 ; A rouge 8, B bleue 3, C verte 6. Réponse : le 8 (deux boucles), le 3 (ouvert), le 6 (une boucle en bas) */
   function question1(c,T){ const enR=T>=r1;
     if(!enR||T<tHuit1-.05){ troisPortes(c,T,{nums:[8,3,6],tPorte:Math.min(tPorteQ1,q1+.4),enR,tBon:tA1,bon:0,quoi:'lettre',tQuoi:tLettreQ1}); return; }
-    rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
+    rueCH(c,{nuages:false}); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
     /* un seul chiffre à la fois, sur son ardoise (côte à côte, « 8 3 6 » se lirait comme un nombre) */
     const [n,coul,t0,lu]=T>=tSix1?[6,COUL_CH.verte,tSix1,{ventre:T>=tBoucle1?1:0}]:T>=tTrois1?[3,COUL_CH.bleue,tTrois1,{ouvert:T>=tOuvert1?1:0}]
       :[8,COUL_CH.rouge,tHuit1,{haut:T>=tBoucles1?(T>=tAutre1?.5:1):0,bas:T>=tBoucles1?(T>=tUne1&&T<tAutre1?.5:1):0}];
@@ -249,7 +249,7 @@ FILMS['chiffres']=function(outils){
   /* Q2 (caméra rapprochée) : la carte pour la maison 7 ; A rouge 1, B bleue 4, C verte 7. Réponse : le doigt trace le 7 ; puis le 1, sans le trait plat */
   function question2(c,T){ const enR=T>=r2;
     if(!enR||T<tSept2-.05){ troisPortes(c,T,{nums:[1,4,7],tPorte:Math.min(tPorteQ2,q2+.4),enR,tBon:tC2,bon:2,quoi:'carte',tQuoi:tCarteQ2}); return; }
-    rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
+    rueCH(c,{nuages:false}); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
     const f7=partCH(7,1), u7=T<tEt2?f7*entreE(T,tTrait2,tHaut2+.3):f7+(1-f7)*entreE(T,tEt2,tDescend2+.5);
     /* un seul chiffre à la fois, sur son ardoise : le 7, puis le 1 (côte à côte, « 1 7 » se lirait dix-sept) */
     if(T<tUn2){ cadreCH(c,308,360,470,620,COUL_CH.verte);
