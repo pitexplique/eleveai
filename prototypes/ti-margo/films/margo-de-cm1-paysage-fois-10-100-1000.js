@@ -152,7 +152,7 @@ FILMS['fois-10-100-1000']=function(outils){
     else { /* l'accroche : l'atelier de tôlerie */
       c.fillStyle='#e7f5ff'; c.fillRect(-120,-20,1300,760); c.fillStyle='#adb5bd'; c.fillRect(-120,610,1300,130); c.strokeStyle='#868e96'; c.lineWidth=4; for(let x=-60;x<1180;x+=170){ c.beginPath(); c.moveTo(x,612); c.lineTo(x-40,740); c.stroke(); }
       pileDe14P(c,20,668,210,12,11); presseDe14P(c,815,690,(1-Math.cos(Math.max(0,T-finTitre)*1.6))/2); linaDe14P(c,320,722,1.12,T);
-      et(c,T,finTitre,'Lina',250,78,62,BLEU); et(c,T,tTo,'tôlière',470,78,62,VERT); if(T>=tDe) et(c,T,T<tLe?tDe:T<tZe?tLe:tZe,T<tPl?'elle découpe':T<tLe?'elle découpe et plie':T<tZe?'des tôles':`une tôle : 0,75${NBSP}mm`,815,180,T<tZe?54:60,ORANGE,T>=tZe?1:0); }
+      et(c,T,finTitre,'Lina',215,78,62,BLEU); et(c,T,tTo,'tôlière',470,78,62,VERT); if(T>=tDe) et(c,T,T<tLe?tDe:T<tZe?tLe:tZe,T<tPl?'elle découpe':T<tLe?'elle découpe et plie':T<tZe?'des tôles':`une tôle : 0,75${NBSP}mm`,815,180,T<tZe?54:60,ORANGE,T>=tZe?1:0); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
