@@ -184,7 +184,7 @@ FILMS['fois-fraction']=function(outils){
       tete:[[r1+.1,'Réponse '],[m04b('A'),'A !']],reponse:[phraseE('quinze huitièmes',[m04b('Quinze',2),m04b('huitièmes',3)])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:m05b('C')-r2,
       phrase:phrase2,pause:pause2,
-      choix:[[fracEF08P(6,5),m05('A')-q2,m05('six')-q2],[fracEF08P(8,20),m05('B')-q2,m05('huit')-q2],[fracEF08P(8,5),m05('C')-q2,m05('huit',2)-q2]],
+      choix:[[fracEF08P(6,5),m05('A',2)-q2,m05('six')-q2],[fracEF08P(8,20),m05('B')-q2,m05('huit')-q2],[fracEF08P(8,5),m05('C')-q2,m05('huit',2)-q2]],
       tete:[[r2+.1,'Réponse '],[m05b('C'),'C !']],reponse:[phraseE('huit cinquièmes',[m05b('huit',2),m05b('cinquièmes')])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
