@@ -73,7 +73,7 @@ function caisseND17P(c,x,yBas,w,txt,lueur=0){ const h=w*.74; if(lueur){ c.fillSt
 
 FILMS['comparer-decimaux']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':11.71,'01-comparer':10.32,'02-rangs':14.06,'03-zero':10.53,'04-question':20.36,'04b-reponse':15.77,'05-question':14.95,'05b-reponse':15.91,'06-appris':14.78,'07-abonne':6.1};
+  const DUR={'00-accroche':11.715,'01-comparer':10.325,'02-rangs':14.065,'03-zero':10.525,'04-question':20.355,'04b-reponse':15.77,'05-question':14.95,'05b-reponse':15.91,'06-appris':14.78,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,Object.fromEntries(Object.keys(DUR).map(k=>[k,/question/.test(k)?8.4:/reponse|appris/.test(k)?1.6:1.2])));
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['comparer-decimaux'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
@@ -102,27 +102,27 @@ FILMS['comparer-decimaux']=function(outils){
 
     if(T>=q2){ ardoise(c); /* Q2 : 12,7 ? 12,69 */
       if(T<r2){ li([[n2('douze'),'12,7'],[n2('signe'),' ? ',ROSE],[n2('douze',2),'12,69']],205,180,112,{maxW:570}); et(n2('signe'),`quel signe${NBSP}?`,205,335,64,ROSE,{lueur:1}); camionND17P(c,205,650,.92); }
-      else { const d=p2('dixièmes'), s=p2('sept'), g=p2('grand'), a=P2('A'); al(210,150,130,[[r2,'12','7','0',r2+.9],[r2,'12','69']],{lu:[[d,a,0]]}); li([[s,'dixièmes : ','#087f5b'],[s,'7'],[g,' > '],[p2('six'),'6']],205,345,58,{maxW:570}); li([[p2('douze'),'12,7'],[p2('plus',2),' > ',VERT],[p2('douze',2),'12,69']],205,465,84,{maxW:570,lueur:T<a&&T>=p2('douze',2)?1:0}); et(a,['✗ A : 69 et 7 lus','comme des entiers'],205,617,52,ROUGE,{maxW:570}); }
+      else { const d=p2('dixièmes'), s=p2('sept'), g=p2('grand'), a=P2('A'); al(200,100,108,[[r2,'12','7','0',r2+.9],[r2,'12','69']],{lu:[[d,a,0]]}); li([[s,'dixièmes : ','#087f5b'],[s,'7'],[g,' > '],[p2('six'),'6']],205,335,58,{maxW:570}); li([[p2('douze'),'12,7'],[p2('plus',2),' > ',VERT],[p2('douze',2),'12,69']],205,465,84,{maxW:570,lueur:T<a&&T>=p2('douze',2)?1:0}); et(a,['✗ A : 69 et 7 lus','comme des entiers'],205,617,52,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=q1){ ardoise(c); /* Q1 : 0,305 t ou 0,35 t ? */
       if(T<r1){ caisseND17P(c,60,440,262,T>=n1('zéro')?`0,305${NBSP}t`:null); caisseND17P(c,350,440,262,T>=n1('zéro',2)?`0,35${NBSP}t`:null); c.fillStyle='#495057'; c.beginPath(); c.roundRect(-100,444,610,22,8); c.fill(); et(n1('plus'),`la plus lourde${NBSP}?`,205,580,66,ROSE,{lueur:1,maxW:560}); }
-      else { const d=p1('dixièmes'), ce=p1('centièmes'), z=p1('Zéro',2), b=P1('B'); al(120,145,130,[[r1,'0','35','0',r1+.9],[r1,'0','305']],{lu:[[d,ce,0],[ce,b,1]]}); li([[d,'dixièmes : ','#087f5b'],[p1('trois'),'3 = 3']],205,342,56,{maxW:570}); if(T>=ce) li([[ce,'centièmes : ','#9c36b5'],[p1('cinq'),'5'],[p1('zéro'),' > '],[p1('zéro'),'0']],205,342,56,{maxW:570}); li([[z,'0,35'],[p1('plus'),' > ',VERT],[p1('lourd'),'0,305']],205,465,84,{maxW:570,lueur:T<b&&T>=p1('lourd')?1:0}); et(b,['✗ B : plus de chiffres,','mais plus léger'],205,617,52,ROUGE,{maxW:570}); }
+      else { const d=p1('dixièmes'), ce=p1('centièmes'), z=p1('Zéro',2), b=P1('B'); al(120,100,108,[[r1,'0','35','0',r1+.9],[r1,'0','305']],{lu:[[d,ce,0],[ce,b,1]]}); li([[d,'dixièmes : ','#087f5b'],[p1('trois'),'3 = 3']],205,335,58,{maxW:570}); if(T>=ce) li([[ce,'centièmes : ','#9c36b5'],[p1('cinq'),'5'],[p1('zéro'),' > '],[p1('zéro'),'0']],205,335,58,{maxW:570}); li([[z,'0,35'],[p1('plus'),' > ',VERT],[p1('lourd'),'0,305']],205,465,84,{maxW:570,lueur:T<b&&T>=p1('lourd')?1:0}); et(b,['✗ B : plus de chiffres,','mais plus léger'],205,617,52,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=l3){ ardoise(c); li([[m3('trois'),'3,5'],[m3("c'est"),' = '],[m3('trois',2),'3,50',VERT]],528,150,130,{lueur:T>=m3('cinquante')&&T<m3('nombre')?1:0}); al(430,335,130,[[m3('trois',2),'3','5','0',m3('cinquante')],[m3('cinquante'),'3','45']],{}); li([[m3('cinquante')+.3,'50'],[m3('cinquante')+.3,' > ',VERT],[m3('cinquante')+.3,'45']],900,410,104); et(m3('zéro'),'un zéro à la fin ne change rien',528,620,62,ROUGE,{maxW:1180}); tab.maj(); return; }
 
-    if(T>=l2){ ardoise(c); const u=m2('unités'), t=m2('trois'), d=m2('dixièmes'), q=m2('Quatre',2), n=m2('trois',2), pas=m2('passe'); al(60,170,165,[[l2,'3','45'],[l2,'3','5']],{lu:[[u,d,-1],[d,n,0]]}); li([[u,'unités : ',BLEU],[t,'3 = 3']],770,110,74,{maxW:800}); li([[d,'dixièmes : ','#087f5b'],[m2('quatre'),'4'],[q,' < ',ROUGE],[m2('cinq'),'5']],770,245,74,{maxW:800}); li([[n,'3,45'],[m2('petit',2),' < ',ROUGE],[m2('trois',3),'3,5']],770,390,96,{maxW:800,lueur:T>=m2('trois',3)?1:0});
-      c.fillStyle='#495057'; c.fillRect(-120,648,1300,14); pontND17P(c,430,730,648,720,T); const av=entreE(T,pas-1.2,pas+1.6); camionND17P(c,130+av*650,648,.62,{tour:av*14}); if(T>=pas) et(pas,`il passe${NBSP}!`,av<.6?860:320,545,64,VERT,{lueur:1}); tab.maj(); return; }
+    if(T>=l2){ ardoise(c); const u=m2('unités'), t=m2('trois'), d=m2('dixièmes'), q=m2('Quatre',2), n=m2('trois',2), pas=m2('passe'); al(60,170,165,[[l2,'3','45'],[l2,'3','5']],{lu:[[u,d,-1],[d,n,0]]}); li([[u,'unités : ',BLEU],[t,'3 = 3']],770,110,74,{maxW:800}); li([[d,'dixièmes : ','#087f5b'],[m2('quatre'),'4'],[q,' < ',ROUGE],[m2('cinq'),'5']],770,245,74,{maxW:800}); li([[n,'3,45'],[m2('petit',2),' < ',ROUGE],[m2('trois',3),'3,5']],770,402,90,{maxW:800,lueur:T>=m2('trois',3)?1:0});
+      c.fillStyle='#495057'; c.fillRect(-120,648,1300,14); pontND17P(c,430,730,648,720,T); const av=entreE(T,pas-1.2,pas+1.6); camionND17P(c,130+av*650,648,.62,{tour:av*14}); if(T>=pas) et(pas,`il passe${NBSP}!`,95,545,62,VERT,{lueur:1}); tab.maj(); return; }
 
-    if(T>=l1){ ardoise(c); camionND17P(c,150,650,.98); panneauND17P(c,1050,690,92,`3,5${NBSP}t`);
-      const a=m1('trois'); if(T>=a){ c.fillStyle='#fff'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(-70,60,470,270,12); c.fill(); c.stroke(); ecrire(c,'chargement',165,125,56,'#495057'); const w=texteVND17P(c,`3,45${NBSP}t`,0,0,130,'','',false); texteVND17P(c,`3,45${NBSP}t`,165-w/2,235,130,'#212529'); } et(m1('Peut-il'),`il passe${NBSP}?`,745,120,72,ROSE,{lueur:T<m1('compare')?1:0}); li([[m1('trois',2),'3,45'],[m1('trois',2),'  ?  ',ROSE],[m1('trois',3),'3,5']],680,290,110,{maxW:530}); tab.maj(); return; }
+    if(T>=l1){ ardoise(c); camionND17P(c,190,650,.9); panneauND17P(c,1030,690,92,`3,5${NBSP}t`);
+      const a=m1('trois'); if(T>=a){ c.fillStyle='#fff'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(-70,60,470,270,12); c.fill(); c.stroke(); ecrire(c,'chargement',165,125,56,'#495057'); const w=texteVND17P(c,`3,45${NBSP}t`,0,0,130,'','',false); texteVND17P(c,`3,45${NBSP}t`,165-w/2,235,130,'#212529'); } et(m1('Peut-il'),`il passe${NBSP}?`,745,120,72,ROSE,{lueur:T<m1('compare')?1:0}); li([[m1('trois',2),'3,45'],[m1('trois',2),'  ?  ',ROSE],[m1('trois',3),'3,5']],745,262,110,{maxW:530}); tab.maj(); return; }
 
     /* l'accroche : la petite route, Marc sangle ses palettes, le vieux pont */
     c.fillStyle='#cfe8fc'; c.fillRect(-120,0,1300,480); c.fillStyle='#a3cf7a'; c.beginPath(); c.moveTo(-120,380); c.quadraticCurveTo(300,270,700,370); c.quadraticCurveTo(950,310,1180,360); c.lineTo(1180,720); c.lineTo(-120,720); c.closePath(); c.fill(); for(const [x,y,s] of [[-70,400,1.1],[620,405,.9],[1140,400,1]]) sapinE(c,x,y,s);
     c.fillStyle='#868e96'; c.fillRect(-120,575,1300,62); c.strokeStyle='#fff'; c.lineWidth=5; c.setLineDash([40,34]); c.beginPath(); c.moveTo(-120,606); c.lineTo(780,606); c.stroke(); c.setLineDash([]); pontND17P(c,800,1110,576,730,T); camionND17P(c,350,600,1.12); const d=6*Math.sin(T*3.4);
     persoND17P(c,-10,712,.98,{peau:'#8d5524',haut:'#fab005',bas:'#364fc7',bandes:1,gants:'#fff3bf',chauss:'#5c4a2e',mains:[[-82,-232],[92,-330+d]]}); c.strokeStyle='#e8590c'; c.lineWidth=9; c.beginPath(); c.moveTo(80,388+d); c.lineTo(128,398); c.stroke();
-    panneauND17P(c,740,575,72,T>=m0('trois')?`3,5${NBSP}t`:null); et(m0('Marc'),'Marc',-10,70,66,ROSE); et(m0('camionneur'),'camionneur',330,70,62,VERT); et(m0('palettes'),'les palettes',330,300,50,ORANGE); et(m0('pont'),'le pont',985,480,54,BLEU); et(m0('trois'),'3,5 t au plus',960,270,58,ROUGE,{maxW:400}); tab.maj();
+    panneauND17P(c,740,575,72,T>=m0('trois')?`3,5${NBSP}t`:null); et(m0('Marc'),'Marc',12,70,66,ROSE); et(m0('camionneur'),'camionneur',352,70,62,VERT); et(m0('palettes'),'les palettes',330,300,50,ORANGE); et(m0('pont'),'le pont',985,480,54,BLEU); et(m0('trois'),'3,5 t au plus',940,262,56,ROUGE,{maxW:380}); tab.maj();
   }
 
   const questions=[

@@ -56,7 +56,7 @@ function marqueND17(c,x,y,nom,txt,coul){ const t=60, s=nom+' : '+txt, w=texteVND
 
 FILMS['comparer-decimaux']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':8.1,'01-question':11.79,'01b-reponse':14.69,'02-commentaire':8.67,'03-abonne':6.1};
+  const DUR={'00-accroche':8.095,'01-question':11.785,'01b-reponse':14.69,'02-commentaire':8.67,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['comparer-decimaux'];
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
@@ -76,9 +76,9 @@ FILMS['comparer-decimaux']=function(outils){
   const finTitre=m0('Au')-.08;
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND17(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND17(c,T,parts,x,y,taille,o);
-    if(T>=r&&T<com){ ardoise(c); const t1=mr('Quatorze'), t2=mr('quatorze',2), d=mr('dixièmes'), a=R('A'), tm=mr('Tom'); ecrire(c,'Tom',130,135,84,'#ffa94d'); ecrire(c,'Léo',130,135+186,84,'#74c0fc'); aligneND17(c,T,460,135,155,[[r,'14','8','0',mr('quatre-vingts')],[r,'14','75']],{lu:[[d,a,0]]}); li([[mr('huit',2),'8'],[mr('sept'),' > ',VERT],[mr('sept'),'7']],880,228,100); li([[tm,'14,8 > 14,75',VERT]],528,480,100,{lueur:T<a?1:0}); et(a,"✗ A : 75 n'est pas plus grand que 8",528,625,54,ROUGE,{maxW:1000}); tab.maj(); return; }
+    if(T>=r&&T<com){ ardoise(c); const t1=mr('Quatorze'), t2=mr('quatorze',2), d=mr('dixièmes'), a=R('A'), tm=mr('Tom'); ecrire(c,'Tom',125,118,84,'#ffa94d'); ecrire(c,'Léo',125,290,84,'#74c0fc'); aligneND17(c,T,455,118,150,[[r,'14','8','0',mr('quatre-vingts')],[r,'14','75']],{lu:[[d,a,0]],pas:172}); li([[mr('huit',2),'8'],[mr('sept'),' > ',VERT],[mr('sept'),'7']],872,204,100); li([[tm,'14,8 > 14,75',VERT]],528,482,98,{lueur:T<a?1:0}); et(a,"✗ A : 75 n'est pas plus grand que 8",528,625,54,ROUGE,{maxW:1000}); tab.maj(); return; }
     stadeND17(c);
-    if(T<q){ const a=m0('Tom'), b=m0('Léo'), u=entreE(T,acc+1.5,acc+3), s=Math.sin(u*Math.PI); margoND17(c,118,700,1.5,{coiffe:'bandeau',maillot:'#e8590c',mains:[[-40,-100],[62,-92]]}); c.fillStyle='#ffd43b'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.roundRect(200,548,44,34,8); c.fill(); c.stroke(); c.lineWidth=12; c.strokeStyle='#ffd43b'; c.beginPath(); c.moveTo(244,612); c.lineTo(244+u*470,612); c.stroke(); et(m0('triple'),'le triple saut',250,80,66,ORANGE); if(T>=a) marqueND17(c,360,230,'Tom',T>=m0('quatorze')?`14,8${NBSP}m`:'?',ORANGE); if(T>=b) marqueND17(c,700,380,'Léo',T>=m0('quatorze',2)?`14,75${NBSP}m`:'?',BLEU); tab.maj(); return; }
+    if(T<q){ const a=m0('Tom'), b=m0('Léo'), u=entreE(T,acc+1.5,acc+3), s=Math.sin(u*Math.PI); margoND17(c,118,700,1.5,{coiffe:'bandeau',maillot:'#e8590c',mains:[[-40,-100],[62,-92]]}); c.fillStyle='#ffd43b'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.roundRect(200,548,44,34,8); c.fill(); c.stroke(); c.lineWidth=12; c.strokeStyle='#ffd43b'; c.beginPath(); c.moveTo(244,572); c.lineTo(244+u*470,572); c.stroke(); et(m0('triple'),'le triple saut',250,80,66,ORANGE); if(T>=a) marqueND17(c,360,230,'Tom',T>=m0('quatorze')?`14,8${NBSP}m`:'?',ORANGE); if(T>=b) marqueND17(c,700,380,'Léo',T>=m0('quatorze',2)?`14,75${NBSP}m`:'?',BLEU); tab.maj(); return; }
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,180,80,62,ORANGE); li([[mc('quatorze'),'14,9',ORANGE],[mc('ou'),' ou '],[mc('quatorze',2),'14,89',BLEU],[mc('quatorze',2),`${NBSP}?`]],528,270,120,{maxW:1000}); et(mc('plus'),`le plus loin${NBSP}?`,720,605,72,ROSE,{lueur:1}); tab.maj(); return; }
     marqueND17(c,528,100,'Tom',`14,8${NBSP}m`,ORANGE); marqueND17(c,528,225,'Léo',`14,75${NBSP}m`,BLEU); et(mq('plus'),`le plus loin${NBSP}?`,720,605,72,ROSE,{lueur:1}); tab.maj();
   }
