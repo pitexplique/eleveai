@@ -164,7 +164,6 @@ FILMS['prendre']=function(outils){
         briquePR(c,px,py,{w:58,h:29,lueur:l}); });
       if(enR&&b===2&&T>=tVerte1){ const P8=placesBR(x,y,8,BW); briquePR(c,P8[6][0],P8[6][1],{w:58,h:29,vide:true}); anneauPR(c,P8[6][0],P8[6][1],48); }
       if(enR&&b===0&&T>=tRouge1){ anneauPR(c,P[7][0],P[7][1],48); } });
-    if(!enR&&T<tDansQ1&&T>=tSeptQ1) mainsGS(c,400,130,7,.8,{manche:'#1c7ed6'});
     if(enR){ const n=nbDitGS(T,dits4); if(n) bulleNbGS(c,420,345,n,{r:52,z:zoom(T,dits4[n-1],.45),lueur:T>=tSeptF1?1:0}); }
   }
   /* Q2 (x < 470) : six maçons autour d'une table ; l'étagère des verres, loin ; la réponse : un verre devant chacun */
