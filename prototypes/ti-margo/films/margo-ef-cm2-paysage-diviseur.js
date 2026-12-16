@@ -163,14 +163,14 @@ FILMS['diviseur']=function(outils){
     if(T>=tCant0) etiquetteME(c,'cantinier',560,110,52,{z:zoom(T,tCant0,.45),coul:VERT});
     if(T>=tPains0) etiquetteME(c,'petits pains',640,370,46,{z:zoom(T,tPains0,.45),coul:ORANGE});
     if(T>=tCuisson0) etiquetteME(c,'plaques de cuisson',870,290,42,{z:zoom(T,tCuisson0,.45),coul:'#495057'});
-    if(T>=tPleines0) etiquetteME(c,'toutes pleines',870,200,46,{z:zoom(T,tPleines0,.45),coul:ROSE,lueur:1});
+    if(T>=tPleines0) etiquetteME(c,'toutes pleines',870,168,46,{z:zoom(T,tPleines0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); qa.jusque('Avec'); const phrase1=[qa('Avec quelles plaques'),qa(`seront-elles toutes pleines${NBSP}?`),qa('Des plaques de…')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); qb.jusque('Quel'); const phrase2=[qb('Quel autre nombre en est un,'),qb(`à coup sûr${NBSP}?`)];
+  qb(`Question${NBSP}!`); qb.jusque('Quel'); const phrase2=[qb('Quel autre nombre'),qb(`en est un, à coup sûr${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
@@ -181,7 +181,7 @@ FILMS['diviseur']=function(outils){
       reponse:[phraseE('7 × 12 = 84',[tSept1,tFois1,tDouze1,t841,t841]),phraseE('12 plaques de 7',[tDouze1b,tPlaques1,tDe1,tSept1b])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['12',tqb('A'),tqb('douze',2)],['104',tqb('B'),tqb('quatre')],['88',tqb('C'),tqb('quatre-vingt-huit')]],
+      choix:[['12',tqb('A',3),tqb('douze',2)],['104',tqb('B'),tqb('quatre')],['88',tqb('C'),tqb('quatre-vingt-huit')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[phraseE('8 × 12 = 96',[tHuit2r,tFois2r,tDouze2,t962,t962]),phraseE('12 aussi',[tDouze2b,tAussi2])],suite:[] }
   ];

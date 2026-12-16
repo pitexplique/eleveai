@@ -162,12 +162,12 @@ FILMS['tous-les-diviseurs']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[['7',tqa('A'),tqa('sept')],['6',tqa('B'),tqa('six')],['8',tqa('C'),tqa('huit')]],
+      choix:[['7',tqa('A',2),tqa('sept')],['6',tqa('B'),tqa('six')],['8',tqa('C'),tqa('huit')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
       reponse:[phraseE('4 × 7 = 28',[tQ1,tF1,tS1,t281,t281]),phraseE('4 et 7 ensemble',[mr1('quatre',2),mr1('et'),mr1('sept',2),mr1('ensemble')])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['4',tqb('A'),tqb('quatre')],['6',tqb('B'),tqb('six')],['5',tqb('C'),tqb('cinq')]],
+      choix:[['4',tqb('A',2),tqb('quatre')],['6',tqb('B'),tqb('six')],['5',tqb('C'),tqb('cinq')]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
       reponse:[phraseE('1 – 20, 2 – 10, 4 – 5',[tU2,tU2,tV2,tD2,tD2,tX2,tQ2,tQ2,tC2]),phraseE(`6 diviseurs${NBSP}!`,[tSix2,tDivs2])],suite:[] }
   ];

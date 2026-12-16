@@ -120,7 +120,7 @@ FILMS['droite-graduee']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
-      choix:[[N('72 000'),tq('A'),tq('mille')],[N('60 003'),tq('B'),tq('trois')],[N('63 000'),tq('C'),tq('mille',3)]],
+      choix:[[N('72 000'),tq('A',2),tq('mille')],[N('60 003'),tq('B'),tq('trois')],[N('63 000'),tq('C'),tq('mille',3)]],
       tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

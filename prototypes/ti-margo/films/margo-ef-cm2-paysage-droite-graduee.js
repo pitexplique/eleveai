@@ -192,7 +192,7 @@ FILMS['droite-graduee']=function(outils){
       reponse:[phraseE(`${N('650 000')}${NBSP}km${NBSP}!`,[t650]),phraseE(`1 graduation = ${N('25 000')}`,[tUne1,tGrad1b,tVaut1,tVc1b])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[[N('1 100 000'),tqb('A'),tqb('mille',3)],[N('200 000'),tqb('B'),tqb('mille',4)],[N('550 000'),tqb('C'),tqb('mille',5)]],
+      choix:[[N('1 100 000'),tqb('A',4),tqb('mille',3)],[N('200 000'),tqb('B'),tqb('mille',4)],[N('550 000'),tqb('C'),tqb('mille',5)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
       reponse:[phraseE(`écart${NBSP}: ${N('200 000')}`,[tEcart,tDeux2]),phraseE(`moitié${NBSP}: ${N('100 000')}`,[tMoitie,tCent2r]),phraseE(`${N('550 000')}${NBSP}km${NBSP}!`,[t550])],suite:[] }
   ];

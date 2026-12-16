@@ -178,7 +178,7 @@ FILMS['multiples-communs']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[['20',tqa('A'),tqa('vingt')],['40',tqa('B'),tqa('quarante')],['14',tqa('C'),tqa('quatorze')]],
+      choix:[['20',tqa('A',2),tqa('vingt')],['40',tqa('B'),tqa('quarante')],['14',tqa('C'),tqa('quatorze')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
       reponse:[phraseE('4 × 5 = 20',[tQ1,tF1,tC1,tV1b,tV1b]),phraseE(`20${NBSP}minutes${NBSP}!`,[tV1b])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
