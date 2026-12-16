@@ -65,3 +65,6 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
   dessins communs `films/margo-dessins-cm1-nombres.js` : tableauND, decimalND). Outils et consignes des filles : `side-session-notes/local_92174a7c…/cm1-fin/`.
   Fille A (01-04) lancée ; fille B (05-08) attend que le chef libère de la RAM.
 - [x] 16/12 : lot 2 montré en entier, « Go lot 2 » sans retouche ; socle `margo-de-cm1[-paysage]` (16 JSON, WAV, instants), sorties `manim/sorties/margo-de/`.
+- [ ] 16/12, 16 h 30 (mère CM1 n° 3) : lot 1, les 8 vidéos 01-04 relues ; paysage 02 corrigé (tasses collées, a9ae5f11f), HD en file. Films 05-08 commités (c3a027f28), HD en cours :
+  paysage 06 et short 07 bons, short 05 à corriger (fille B). Branchement des 16 vidéos PRÊT et testé à blanc, rien d'écrit : `cm1-fin/branchement-nd/LISEZMOI.md`.
+  Fille C lancée sur les films 09-12. Suite : section « PASSATION À LA MÈRE CM1 N° 4 » de `side-session-notes/local_92174a7c…/reprise-mere-cm1-n2.md`.
