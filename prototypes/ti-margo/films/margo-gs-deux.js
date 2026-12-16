@@ -17,7 +17,7 @@ FILMS['deux']=function(outils){
   const finTitre=tMare-.35;
 
   /* ---------- dessins locaux (suffixe DS) ---------- */
-  function mareDS(c,T){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,60,42,0,7); c.fill(); c.fillStyle='#69db7c'; c.fillRect(-200,90,1456,70); c.fillStyle='#74c0fc'; c.fillRect(-200,150,1456,900);
+  function mareDS(c,T){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120); if(window.MINI){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,60,42,0,7); c.fill(); } c.fillStyle='#69db7c'; c.fillRect(-200,90,1456,70); c.fillStyle='#74c0fc'; c.fillRect(-200,150,1456,900);
     c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=4; for(let k=0;k<16;k++){ const x=(k*211+T*18)%1100, y=190+(k*83)%510; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+22,y-8,x+44,y); c.stroke(); } }
   function canardDS(c,x,y,s,T,{lueur=0,alpha=1,tete='#2b8a3e'}={}){ c.save(); c.globalAlpha=alpha; c.translate(x,y+4*Math.sin(T*2.6+x*.02)); c.scale(s,s); haloCT(c,0,-22,66,54,lueur);
     c.fillStyle='#e9ddc9'; c.strokeStyle='#6b4f34'; c.lineWidth=3.5; c.beginPath(); c.moveTo(-58,-34); c.quadraticCurveTo(-40,-20,-20,-32); c.quadraticCurveTo(6,-44,24,-30); c.quadraticCurveTo(52,-8,20,8); c.lineTo(-24,8); c.quadraticCurveTo(-52,0,-58,-34); c.fill(); c.stroke();
