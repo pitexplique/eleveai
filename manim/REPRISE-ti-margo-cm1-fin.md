@@ -1,0 +1,56 @@
+# REPRISE — Ti Margo, FIN DU CM1 (111 micros, 222 vidéos), par lots — commencé le 16/12/2026
+
+Décision du 16/12 (Frédéric : « on lance le lot suivant » ; mémoire `objectif-cp-6e-toutes-micros-videos-devant-ixl.md`) :
+toutes les micros CP → 6e en dessin animé Ti Margo. CP, CE1 et CE2 sont finis (CE2 lot 6 poussé et branché au coach le 16/12).
+Inventaire : `node scripts/inventaire-videos-cm-college.cjs cm1` → 176 micros, 65 finies, **111 sans paysage ni short (222 vidéos)**.
+Modèle : la fin du CE2, `REPRISE-ti-margo-ce2-fin.md` (même chaîne, mêmes outils dans `side-session-notes/local_fff498f8-…/ce2-fin/`).
+
+## Déjà fait au CM1 (ne pas refaire)
+Paysage + short déjà au manifeste (65 micros) : aire (5), contenance (4), longueur (5), masse (5), périmètre triangle / quadrilatère / polygone / défi (4),
+`duree_calculer` (1), entiers lire / comparer / décomposer / arrondir / multiple / défi (6), fractions lire, représenter, droite, comparer, équivalente,
+décimale, unité, supérieure à 1, défi (9), `decimal_droite` (1), probabilités vocabulaire, hasard, comparer, roue-de-sac, défi (5), proportionnalité (5),
+solides prisme / patron / défi (3), suites (4), tableaux (4), graphiques lire / compléter / interpréter / défi (4).
+Ces vidéos sont en Manim, rangées dans `cm1/maths/<notion>/…` : le dessin animé ne les double pas.
+
+## Les lots (par domaine du BO, dans l'ordre de `lib/tutor-v4/knowledge/maths/cm1/microSkills.ts`)
+| Lot | Domaine | Micros | Nb | N° | Script | Séries | Dates YouTube |
+|---|---|---|---|---|---|---|---|
+| 1 | Nombres entiers, fractions, nombres décimaux | `entier_droite`, `entier_diviseur`, `entier_encadrer` ; `fraction_additionner`, `fraction_mixte_regrouper` ; `decimal_lire`, `decimal_fraction`, `decimal_valeur_chiffre`, `decimal_comparer`, `decimal_ordonner`, `decimal_arrondir`, `decimal_somme_fractions`, `fraction_decimale_comparer`, `decimal_puissance_dix`, `decimal_ajouter_dixiemes`, `decimal_defi` | 16 | 01-16 | `SCRIPTS-ti-margo-cm1-nombres-decimaux.md` | `margo-nd-cm1[-paysage]` | 20/08 → 04/09/2028 (réservé 16/12) |
+| 2 | Tables et calcul mental | `table_2` → `table_10` (9), `tables_melangees`, `tables_trous`, `tables_defi` ; `calcul_mental`, `calcul_priorite`, `calcul_estimer`, `calcul_procedures`, `calcul_defi` | 17 | 17-33 | | `margo-tc-cm1[-paysage]` | 05/09 → 21/09/2028 (pré-réservé) |
+| 3 | Opérations posées, multiplication, division | `calcul_addition_posee`, `calcul_soustraction_posee`, `calcul_multiplication_posee`, `calcul_decimal_addition`, `calcul_decimal_soustraction` ; `multiplication_*` (6 : mental, posee, puissance_dix, probleme, decimale_posee, defi) ; `division_*` (6 : sens, lien_multiplication, posee, reste, probleme, defi) | 17 | 34-50 | | `margo-op-cm1[-paysage]` | 22/09 → 08/10/2028 (pré-réservé) |
+| 4 | Problèmes et algèbre | `probleme_*` (6 : choisir_operation, une_etape, plusieurs_etapes, rediger, verifier, defi) ; `algebre_*` (8 : egalite, completer_egalite, nombre_inconnu, schema_barre, motif, relation, programme_calcul, defi) | 14 | 51-64 | | `margo-pa-cm1[-paysage]` | 09/10 → 22/10/2028 (pré-réservé) |
+| 5 | Durées, données, solides | `duree_lire`, `duree_convertir`, `duree_probleme`, `duree_positionner_aiguilles`, `duree_defi` ; `perimetre_comprendre` ; `graphique_courbe_lire`, `graphique_nuage_points`, `probabilite_issues` ; `solide_reconnaitre`, `solide_sommet_arete_face`, `solide_face` | 12 | 65-76 | | `margo-gd-cm1[-paysage]` | 23/10 → 03/11/2028 (pré-réservé) |
+| 6 | Droites et angles | `droite_*` (5 : reconnaitre, parallele, perpendiculaire, tracer, defi) ; `angle_*` (6 : reconnaitre, droit, type, notation, comparer_sans_mesure, defi) | 11 | 77-87 | | `margo-da-cm1[-paysage]` | 04/11 → 14/11/2028 (pré-réservé) |
+| 7 | Figures planes et symétrie | `figure_triangle`, `figure_quadrilatere`, `figure_cercle`, `figure_propriete`, `figure_construire`, `figure_codage`, `cercle_ensemble_points`, `figure_defi` ; `symetrie_*` (5 : axe, completer, construire, propriete, defi) | 13 | 88-100 | | `margo-fs-cm1[-paysage]` | 15/11 → 27/11/2028 (pré-réservé) |
+| 8 | Repérage et algorithmique | `reperage_*` (5 : quadrillage, coordonnees, placer_point, deplacement, defi) ; `algo_*` (6 : instruction, logique, deplacement, programme, repetition, defi) | 11 | 101-111 | | `margo-ra-cm1[-paysage]` | 28/11 → 08/12/2028 (pré-réservé) |
+
+Total 16 + 17 + 17 + 14 + 12 + 11 + 13 + 11 = 111.
+- Séries : les 8 noms `margo-<abr>-cm1[-paysage]` sont libres le 16/12 (0 occurrence dans le manifeste, `videos-r2.json`, `prototypes/ti-margo/films/`).
+- Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/` ; AUCUN dossier `cm1/maths/ti-margo/` n'existe le 16/12 (manifeste et `videos-r2.json`).
+  Numéros 01 → 111 à la suite, un par micro ; vérifier chaque nom au branchement.
+- Dates : une paire par jour (paysage puis short), à la suite de la dernière plage prise (CE2 lot 6 finissait le 19/08/2028).
+  Le bloc CM1 entier 20/08 → 08/12/2028 est inscrit dans `side-session-notes/local_06fe9108-…/dates-youtube-reservees.md` (lot 1 réservé, lots 2-8
+  pré-réservés : à confirmer lot par lot quand ses voix sont écrites, sans déplacer les bornes).
+- `duree_lire` et `duree_positionner_aiguilles` : le CE2 Ti Margo a des vidéos voisines (lot 4 CE2) ; on fait quand même les vidéos CM1 (l'inventaire
+  les compte à faire), heures plus fines (minutes, « moins le quart ») ; ne pas mettre d'`aussi` sans l'avis de Frédéric.
+- `calcul_multiplication_posee` (notion calcul) et `multiplication_posee` (notion multiplication) : deux micros, deux vidéos ;
+  lire les deux banques avant d'écrire, pour que les deux voix ne racontent pas la même chose.
+
+## La chaîne (par lot), comme au CE2
+1. Voix dans `manim/SCRIPTS-ti-margo-cm1-<domaine>.md` → montrées EN ENTIER à Frédéric → STOP jusqu'à son « go ».
+2. JSON `manim/voix/margo-<abr>-cm1-<ep>-{paysage,short}.json` (adapter `ce2-fin/md2json-md.py`), WAV `scripts/generer-voix.ps1 -Fichier <json> -Debit -6`,
+   instants `python scripts/ti-margo-cues.py <série> <ep>`.
+3. Socle commité PAR CHEMIN (JSON, cues, séries `films/<série>.json`, dessins communs ; WAV ignorés).
+4. Filles par groupes d'épisodes (4-8 chacune), 3 séries vidéo au plus en même temps sur le poste (la Grande section a déjà une mère vidéos) ;
+   aucune fille sans le feu vert du chef d'orchestre ; relève à 65 % de contexte.
+5. Contrôles -ql ; HD UNE à la fois par la file centrale `side-session-notes/local_fff498f8-…/file-hd` ; jamais sous 2,5 Go libres ;
+   ne jamais tuer msedge/chrome ni le serveur HD (pid dans `file-hd/serveur.pid`).
+6. Relecture image par image (titre « Ce que tu as appris » hors de l'ardoise, poing de Ti Margo loin du bord, compteur visible, étiquettes à ≥ 15 px,
+   réponses loin des cartes), gabarit A des shorts (`scripts/miniatures-shorts-grille.py … --planche`).
+7. Branchement EN LOCAL (adapter `ce2-fin/branchement-rsa/`) : vignettes, R2, manifeste + videos-r2 + bilans. Coach
+   (`brancher-videos-coach.mjs --ecrire --id …`) SEULEMENT APRÈS le push de Frédéric. ⛔ Jamais de push, jamais lancer la lecture d'une vidéo,
+   commit PAR CHEMIN ; ne pas toucher aux clés `maths-margo-rsa-ce2-*` non commitées de `lib/videos/videos-r2.json` (CE2, autre session).
+
+## État
+- [ ] 16/12 (mère CM1, local_92174a7c) : inventaire, 8 lots, dates réservées (lot 1) et pré-réservées (lots 2-8). Voix du lot 1 écrites
+  (`SCRIPTS-ti-margo-cm1-nombres-decimaux.md`), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
