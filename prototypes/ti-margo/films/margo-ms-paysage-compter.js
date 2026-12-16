@@ -21,7 +21,7 @@ FILMS['compter']=function(){
   const PAN=[1630,1010,520], RIM=1010-520*.52, RG=[[1480,RIM+14],[1630,RIM+20],[1780,RIM+14],[1480,RIM-76],[1630,RIM-84],[1780,RIM-76]];
   const BAT=[[790,900],[925,1000],[1090,826],[1255,1000],[1390,900]], COUL=['#e03131','#2f9e44','#1c7ed6','#f08c00','#9c36b5'], PB=[1715,1030,340], RB=[[1620,860],[1715,864],[1810,860],[1667,796],[1763,796]];
   /* Ti Margo suit les canards derrière la baignoire, puis les bateaux derrière le tapis */
-  const suit=(X,t,d)=>X.map(([x],k)=>[k?t[k-1]+.45:com+2.2,t[k]-.35,x-d]);
+  const suit=(X,t,d)=>X.map(([x],k)=>[k?t[k-1]+.45:com+2.2,t[k]-.35,Math.max(215,x-d)]);
   const pasC=suit(CAN,touche,185), pasB=BAT.map(([x],k)=>[k?toucheB[k-1]+.45:r+.15,k?toucheB[k]-.35:toucheB[0]-.25,x-165]);
   const pointe=(T,t)=>T>=t-.4&&T<t+.35;
 
@@ -51,7 +51,7 @@ FILMS['compter']=function(){
     if(T<acc+8.4) ceintureMS(fond,1635,235,1.15);
     K.nuit(T); }
 
-  miniMS(K.t[2]+3.2,'Compter jusqu’à <span style="color:#d9480f">6</span>',{x:560,w:800,y:30,fs:88});
+  miniMS(K.t[2]+3.2,'Compter jusqu’à <span style="color:#d9480f">6</span>',{x:60,w:1290,y:30,fs:108,bas:20});
   return K.film({ cuts:[com+2.1,touche[5]+.4,q,toucheB[0]-.41,toucheB[4]+.4,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(270); scene.ry=.18;
       if(T<q){ scene.x=X_MS(etapesMS(T,270,pasC)); scene.y=H_MS(90); scene.cacherOmbre=true; }

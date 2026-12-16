@@ -50,7 +50,7 @@ FILMS['autant']=function(){
     if(T<acc+7) ceintureMS(fond,1035,90,.95);
     K.nuit(T); }
 
-  miniMS(aut+6.6,'Un verre pour <span style="color:#d9480f">chaque</span> doudou',{x:560,w:1320,y:24,fs:92,bas:24});
+  miniMS(aut+6.6,'Un verre pour <span style="color:#d9480f">chaque</span> doudou',{x:60,w:1800,y:18,fs:100,bas:24,px:560,pw:1320});
   return K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); scene.x=X_MS(270); scene.ry=.18; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);

@@ -101,7 +101,7 @@ function personneMS(c,x,yBas,s,{peau='#e8b48c',chev='#5a3a22',coul='#4c78a8',cou
 function poserEngelMS(e,px,py,o={}){ const z=o.z||0, k=(D_MS-z)/D_MS; Object.assign(e.pose,{x:X_MS(px)*k,y:2.265+(540-py)/PPU_MS*k,ySol:2.265+(540-py)/PPU_MS*k},o); }
 
 /* La miniature : une image du film, une phrase pour l'adulte, « Moyenne section · Dessin animé » */
-function miniMS(t,html,{x=640,w=1240,y=30,fs=100,bas=44}={}){ window.tiMargoMiniature=()=>{ window.MINI=true; window.tiMargo.aller(t);
+function miniMS(t,html,{x=640,w=1240,y=30,fs=100,bas=44,px=x,pw=w}={}){ window.tiMargoMiniature=()=>{ window.MINI=true; window.tiMargo.aller(t);
   const pose=(txt,css)=>{ const d=document.createElement('div'); d.className='cv'; d.innerHTML=txt; d.style.cssText=css; document.body.append(d); };
   pose(html,`left:${x}px;width:${w}px;top:${y}px;z-index:6;font-size:${fs}px;line-height:1.08;text-align:center;background:#fff;border:8px solid #17452a;border-radius:40px;padding:14px 20px 20px;box-sizing:border-box;`);
-  pose('Moyenne section · Dessin animé',`left:${x}px;width:${w}px;bottom:${bas}px;box-sizing:border-box;text-align:center;font-size:62px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:10px 0 14px;z-index:6;`); }; }
+  pose('Moyenne section · Dessin animé',`left:${px}px;width:${pw}px;bottom:${bas}px;box-sizing:border-box;text-align:center;font-size:62px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:10px 0 14px;z-index:6;`); }; }

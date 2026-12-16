@@ -3,7 +3,7 @@
 FILMS['position']=function(){
   const YB=170, X3=[820,1220,1620], XQ=k=>640+k*218;
   const K=kitMS({'00-accroche':7.106,'01-entre':9.513,'02-milieu':10.866,'03-question':13.216,'03b-reponse':13.48,'04-jeu':13.828},{
-    couloir:c=>{ couloir(c); barre(c); banc(c); }, mur:c=>{ couloir(c,false); barre(c); banc(c); }, salon:c=>{ chambreMS(c,{sol:690,fenetre:[70,50,340,290]}); tapisMS(c,1230,990,700,84); canape(c); } });
+    couloir:c=>{ couloir(c); barre(c); banc(c); }, mur:c=>{ couloir(c,false); barre(c); banc(c); }, salon:c=>{ chambreMS(c,{sol:690,fenetre:[70,50,340,290]}); tapisMS(c,1225,990,670,80); canape(c); } });
   const {fond,dev,q,r,j}=K, [acc,ent,mil]=K.t;
   const R='#e8574b', B='#3f8fe0', J='#ffc933', W='#fdfdfb';
   const m0=K.m('00-accroche'), tOu=m0('Où'), m1=K.m('01-entre'), tR1=m1('rouge'), tB1=m1('bleu'), tAcc=m1('jaccroche'), tEntre1=m1('entre'), m2=K.m('02-milieu'), tR2=m2('rouge',1), tB2=m2('bleu',1), tM2=m2('manteau'), tR3=m2('rouge',2), tB3=m2('bleu',2), tMil=m2('milieu');
