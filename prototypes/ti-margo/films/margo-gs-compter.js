@@ -33,7 +33,7 @@ FILMS['compter']=function(outils){
   const XB=528, YB=400, BUL=[950,110];
   const arrivee=k=>tPap0-.4+k*(tPetits0+.3-(tPap0-.4))/6;
 
-  function dessiner(T){ const c=tab.c; tab.effacer(); jardinGS(c,T);
+  function dessiner(T){ const c=tab.c; tab.effacer(); jardinGS(c,T); if(!window.MINI){ c.fillStyle='#d0ebff'; c.fillRect(895,25,130,130); } /* pas de soleil : il dépassait derrière la bulle et le « ? » */
     if(T>=com){ /* les parents : une main et un doigt — combien ? (la réponse n'est pas montrée) */
       mainLeveeE(c,270,630,3,5,'#e64980');
       if(T>=tDoigtC) mainLeveeE(c,610,630,3,1,'#e64980',{droite:false});
