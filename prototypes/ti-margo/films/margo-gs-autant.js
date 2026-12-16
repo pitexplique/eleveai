@@ -29,7 +29,6 @@ FILMS['autant']=function(outils){
   /* ---------- dessins locaux (suffixe AU) ---------- */
   function preAU(c,T){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
     c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,80,48,0,7); c.fill();
-    c.fillStyle='#fff'; for(const [x,y,r] of [[170,90,30],[210,80,38],[250,92,28]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
     c.fillStyle='#b2f2bb'; c.fillRect(-200,520,1456,600); c.fillStyle='#8ce99a'; c.fillRect(-200,600,1456,600);
     c.strokeStyle='#51cf66'; c.lineWidth=3; for(let x=0;x<1080;x+=26){ c.beginPath(); c.moveTo(x,640); c.lineTo(x+6,622); c.stroke(); } }
   function abeilleAU(c,x,y,s=1,T=0,{lueur=0,pose=0}={}){ c.save(); c.translate(x,y); c.scale(s,s);
@@ -50,8 +49,8 @@ FILMS['autant']=function(outils){
   function bolAU(c,x0,y0,coul,s=1.05){ const x=0, y=0; c.save(); c.translate(x0,y0); c.scale(s,s); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=4; c.beginPath(); c.moveTo(x-62,y-36); c.quadraticCurveTo(x-58,y+30,x,y+30); c.quadraticCurveTo(x+58,y+30,x+62,y-36); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(x,y-36,62,12,0,0,7); c.fill(); c.stroke(); c.restore(); }
 
-  /* les six abeilles serrées, les six fleurs écartées */
-  const SF=1.85, SA=1.75, ABE=[[366,112],[528,100],[690,114],[380,246],[542,236],[704,248]] /* grands dessins */;
+  /* les six grosses abeilles en deux rangs, les six fleurs écartées ; l'ordre est celui des envols : le rang du bas part d'abord */
+  const SF=1.85, SA=1.75, SV=2.6, ABE=[[270,332],[220,126],[560,332],[500,126],[850,332],[780,126]] /* grands dessins */;
   const FLE=[[88,'#e64980'],[264,'#ffffff'],[440,'#9775fa'],[616,'#ff8787'],[792,'#ffffff'],[968,'#e64980']], yFl=712, hFl=196;
   /* l'ordre des posés : chaque abeille va sur une fleur ; abeille i → fleur i */
   const tPoseK=k=>tPose-.4+k*.45;
@@ -61,19 +60,19 @@ FILMS['autant']=function(outils){
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120);
       c.fillStyle='#e8a865'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-60,-30,1176,780,16); c.fill(); c.stroke();
       if(T>=tPosez) [0,1,2,3,4,5].forEach(k=>cuillereAU(c,228+k*148,140));
-      if(T>=tSix) bulleNbGS(c,90,180,6,{r:72,z:zoom(T,tSix,.45)});
-      if(T>=tCinq) ['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'].forEach((k,i)=>bolAU(c,240+i*142,530,k));
-      if(T>=tCinq) bulleNbGS(c,90,525,5,{r:72,z:zoom(T,tCinq,.45)});
-      if(T>=tDemandez) etiquetteME(c,'?',982,525,96,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
+      if(T>=tSix) bulleNbGS(c,76,180,6,{r:62,z:Math.min(1.1,zoom(T,tSix,.45))});
+      if(T>=tCinq) ['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'].forEach((k,i)=>bolAU(c,228+i*148,530,k,1));
+      if(T>=tCinq) bulleNbGS(c,76,525,5,{r:62,z:Math.min(1.1,zoom(T,tCinq,.45))});
+      if(T>=tDemandez) etiquetteME(c,'?',598,384,84,{z:Math.min(1.1,zoom(T,tDemandez,.45)),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     preAU(c,T);
     const enR=T>=r;
     FLE.forEach(([x,k],i)=>{ if(T<q&&T<tFleurs0-.2) return; fleurAU(c,x,yFl,hFl,k,{lueur:enR&&T>=tAutant?1:0}); });
     ABE.forEach(([x,y],i)=>{ if(T<q&&T<tAbeilles0-.2) return;
-      let px=x, py=y, pose=0;
+      let px=x, py=y, pose=0, sa=SV;
       if(T<q){ const u=douxE(entreE(T,tAbeilles0-.2,tAbeilles0+1.1)); px=x+900*(1-u); py=y-120*(1-u); }
-      if(enR){ const u=douxE(entreE(T,tPoseK(i),tPoseK(i)+.9)); const [fx]=FLE[i]; px=x+(fx-x)*u; py=y+(yFl-hFl-56-y)*u-Math.sin(Math.PI*u)*30; pose=u>=1?1:0; }
-      abeilleAU(c,px+(pose?0:5*Math.sin(T*3+i)),py+(pose?0:5*Math.cos(T*2.5+i)),SA,T,{pose,lueur:enR&&T>=tAutant?1:0}); });
+      if(enR){ const u=douxE(entreE(T,tPoseK(i),tPoseK(i)+.9)); const [fx]=FLE[i]; px=x+(fx-x)*u; py=y+(yFl-hFl-56-y)*u-Math.sin(Math.PI*u)*30; pose=u>=1?1:0; sa=SV+(SA-SV)*Math.min(1,u*1.4); /* elle se fait petite pour sa fleur */ }
+      abeilleAU(c,px+(pose?0:5*Math.sin(T*3+i)),py+(pose?0:5*Math.cos(T*2.5+i)),sa,T,{pose,lueur:enR&&T>=tAutant?1:0}); });
     tab.maj();
   }
 
