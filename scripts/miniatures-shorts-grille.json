@@ -9233,5 +9233,130 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ef-cm2-droite-graduee-short": {
+    "question": [
+      "5 espaces entre",
+      "2 nombres écrits :"
+    ],
+    "accroche": "OÙ EST LA STERNE ?",
+    "calcul": [
+      [
+        "72 000 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "60 003 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "63 000 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-diviseur-short": {
+    "question": [
+      "54 manchots,",
+      "rangs complets :"
+    ],
+    "accroche": "RANGS DE COMBIEN ?",
+    "calcul": [
+      [
+        "de 8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "de 9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "de 5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-tous-les-diviseurs-short": {
+    "question": [
+      "16 gymnastes,",
+      "rangs égaux :"
+    ],
+    "accroche": "COMBIEN DE FAÇONS ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-diviseurs-communs-short": {
+    "question": [
+      "12 ballons,",
+      "16 chasubles :"
+    ],
+    "accroche": "COMBIEN DE KITS ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-multiples-communs-short": {
+    "question": [
+      "1 tour : 4 min",
+      "et 6 min :"
+    ],
+    "accroche": "ENSEMBLE QUAND ?",
+    "calcul": [
+      [
+        "24 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 min ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

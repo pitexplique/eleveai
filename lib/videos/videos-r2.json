@@ -27537,5 +27537,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_decimale_dividende&display=simple"
+ },
+ "margo-ef-cm2-droite-graduee": {
+  "fichier": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-paysage-miniature.vignette.webp",
+  "titre": "Le compteur de la conductrice de train : placer un grand nombre — Ti Margo — épisode 1 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple"
+ },
+ "margo-ef-cm2-droite-graduee-short": {
+  "fichier": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-short.mp4",
+  "poster": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-short-miniature.vignette.webp",
+  "titre": "La sterne arctique : placer un grand nombre — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple"
+ },
+ "margo-ef-cm2-diviseur": {
+  "fichier": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-paysage-miniature.vignette.webp",
+  "titre": "Les petits pains du cantinier : est-ce un diviseur ? — Ti Margo — épisode 2 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple"
+ },
+ "margo-ef-cm2-diviseur-short": {
+  "fichier": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-short.mp4",
+  "poster": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-short-miniature.vignette.webp",
+  "titre": "Les rangs de manchots : est-ce un diviseur ? — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple"
+ },
+ "margo-ef-cm2-tous-les-diviseurs": {
+  "fichier": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-paysage-miniature.vignette.webp",
+  "titre": "Les dalles de l'étancheur : tous les diviseurs — Ti Margo — épisode 3 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_tous&display=simple"
+ },
+ "margo-ef-cm2-tous-les-diviseurs-short": {
+  "fichier": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-short.mp4",
+  "poster": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-short-miniature.vignette.webp",
+  "titre": "Les gymnastes : tous les diviseurs — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_tous&display=simple"
+ },
+ "margo-ef-cm2-diviseurs-communs": {
+  "fichier": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-paysage-miniature.vignette.webp",
+  "titre": "Les trousses de l'ambulancière : les diviseurs communs — Ti Margo — épisode 4 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_communs&display=simple"
+ },
+ "margo-ef-cm2-diviseurs-communs-short": {
+  "fichier": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-short.mp4",
+  "poster": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-short-miniature.vignette.webp",
+  "titre": "Les kits de basket : les diviseurs communs — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_communs&display=simple"
+ },
+ "margo-ef-cm2-multiples-communs": {
+  "fichier": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-paysage-miniature.vignette.webp",
+  "titre": "Les deux lignes du conducteur de bus : les multiples communs — Ti Margo — épisode 5 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_multiples_communs&display=simple"
+ },
+ "margo-ef-cm2-multiples-communs-short": {
+  "fichier": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-short.mp4",
+  "poster": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-short-miniature.vignette.webp",
+  "titre": "Les tours de piste : les multiples communs — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_multiples_communs&display=simple"
  }
 }

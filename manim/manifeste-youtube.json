@@ -174328,6 +174328,715 @@
         "animaux",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ef-cm2-droite-graduee",
+      "pas_avant": "2028-12-09",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_droite",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-paysage-miniature.png",
+      "titre": "Le compteur de la conductrice de train : placer un grand nombre — Ti Margo — épisode 1 · Maths CM2",
+      "accroche": "Nadia est conductrice de train. Le compteur de sa locomotive garde tous les kilomètres faits depuis qu'elle est neuve.\n\nDans cette vidéo :\n• je cherche d'abord le pas de la droite graduée : 100 000 ÷ 4 = 25 000\n• pour le milieu, j'ajoute la moitié de l'écart au plus petit nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple\n\n🦎 Épisode 1 de Ti Margo d'EleveAI en CM2, série « Les nombres entiers et les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le compteur de la conductrice de train"
+        ],
+        [
+          "00:13",
+          "Les nombres écrits"
+        ],
+        [
+          "00:29",
+          "Trouver le pas"
+        ],
+        [
+          "00:45",
+          "Lire un nombre"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:45",
+          "Question 2"
+        ],
+        [
+          "02:35",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "demi-droite graduée",
+        "grands nombres",
+        "graduation",
+        "milieu",
+        "conductrice de train",
+        "locomotive",
+        "sterne arctique",
+        "nombres entiers",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "Sur une droite graduée de 25 000 en 25 000, un point est 2 graduations après 600 000. Quel nombre repère-t-il ?",
+          "choix": [
+            "600 002",
+            "650 000",
+            "620 000"
+          ],
+          "reponse": 1,
+          "explication": "600 000 + 2 × 25 000 = 650 000. A compte 1 par graduation, et C compte 10 000 !"
+        },
+        {
+          "t": "01:45",
+          "question": "La locomotive est révisée à 450 000 km, puis à 650 000 km. Le contrôle des freins se fait juste au milieu. À quel nombre ?",
+          "choix": [
+            "1 100 000",
+            "200 000",
+            "550 000"
+          ],
+          "reponse": 2,
+          "explication": "L'écart est de 200 000, sa moitié 100 000 : 450 000 + 100 000 = 550 000. A ajoute les deux nombres, et B donne l'écart, pas le milieu !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-droite-graduee-short",
+      "pas_avant": "2028-12-09",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_droite",
+      "type": "short",
+      "renvoie_vers": "margo-ef-cm2-droite-graduee",
+      "fichier": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-short.mp4",
+      "miniature": "cm2/maths/ti-margo/01-cm2-droite-graduee/eleveai-maths-margo-ef-cm2-droite-graduee-short-miniature.png",
+      "titre": "La sterne arctique : placer un grand nombre — CM2 #Shorts",
+      "accroche": "La sterne vole d'un bout à l'autre de la Terre, chaque année. Son voyage est sur une droite graduée : 0, 20 000, 40 000, 60 000, 80 000 km.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une autre sterne est à 52 000 km. Combien de petites graduations après 40 000 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_droite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm2",
+      "tags": [
+        "demi-droite graduée",
+        "grands nombres",
+        "graduation",
+        "milieu",
+        "conductrice de train",
+        "locomotive",
+        "sterne arctique",
+        "nombres entiers",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "La sterne vole d'un bout à l'autre de la Terre, chaque année. Son voyage est sur une droite graduée : 0, 20 000, 40 000, 60 000, 80 000 km. Entre deux nombres écrits, il y a 5 petits espaces. La sterne est 3 graduations après 60 000. Où est-elle ?",
+          "choix": [
+            "72 000",
+            "60 003",
+            "63 000"
+          ],
+          "reponse": 0,
+          "explication": "20 000 ÷ 5 = 4 000 : chaque graduation vaut 4 000. 60 000 + 3 × 4 000 = 72 000 km. B et C ont oublié de chercher le pas !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-diviseur",
+      "pas_avant": "2028-12-10",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseur",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-paysage-miniature.png",
+      "titre": "Les petits pains du cantinier : est-ce un diviseur ? — Ti Margo — épisode 2 · Maths CM2",
+      "accroche": "Enzo est cantinier : il roule la pâte en petits pains, et les range sur des plaques. Toutes ses plaques doivent être pleines.\n\nDans cette vidéo :\n• un nombre est un diviseur d'un autre quand la division tombe juste, avec un reste de 0\n• le quotient est un diviseur, lui aussi : 8 × 9 = 72\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple\n\n🦎 Épisode 2 de Ti Margo d'EleveAI en CM2, série « Les nombres entiers et les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les petits pains du cantinier"
+        ],
+        [
+          "00:15",
+          "72 petits pains par plaques de 8"
+        ],
+        [
+          "00:29",
+          "8 est un diviseur de 72"
+        ],
+        [
+          "00:42",
+          "Et par plaques de 7 ?"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviseur",
+        "division qui tombe juste",
+        "reste",
+        "cantinier",
+        "petits pains",
+        "manchots",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Enzo roule 84 petits pains. Avec des plaques de combien seront-elles toutes pleines ?",
+          "choix": [
+            "8",
+            "9",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "7 × 12 = 84 : douze plaques de 7, toutes pleines. Par 8, il resterait 4 petits pains, et par 9, il en resterait 3 !"
+        },
+        {
+          "t": "01:35",
+          "question": "8 pizzas coupées en 12 parts font 96 parts : 8 est un diviseur de 96. Quel autre nombre en est un, à coup sûr ?",
+          "choix": [
+            "12",
+            "104",
+            "88"
+          ],
+          "reponse": 0,
+          "explication": "8 × 12 = 96 : 12 aussi est un diviseur. 104 est plus grand que 96 : impossible ! Et avec 88, il reste 8."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-diviseur-short",
+      "pas_avant": "2028-12-10",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseur",
+      "type": "short",
+      "renvoie_vers": "margo-ef-cm2-diviseur",
+      "fichier": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-short.mp4",
+      "miniature": "cm2/maths/ti-margo/02-cm2-diviseur/eleveai-maths-margo-ef-cm2-diviseur-short-miniature.png",
+      "titre": "Les rangs de manchots : est-ce un diviseur ? — CM2 #Shorts",
+      "accroche": "Je suis sur la banquise. 54 manchots vont plonger, en rangs tous complets.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 est-il un diviseur de 54 ? Oui ou non ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseur&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm2",
+      "tags": [
+        "diviseur",
+        "division qui tombe juste",
+        "reste",
+        "cantinier",
+        "petits pains",
+        "manchots",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je suis sur la banquise. 54 manchots vont plonger, en rangs tous complets. Des rangs de combien de manchots, pour qu'aucun ne reste seul ?",
+          "choix": [
+            "8",
+            "9",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "9 × 6 = 54 : six rangs de 9, et aucun manchot seul. Par 8, il en resterait 6. Par 5, il en resterait 4 !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-tous-les-diviseurs",
+      "pas_avant": "2028-12-11",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseurs_tous",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-paysage-miniature.png",
+      "titre": "Les dalles de l'étancheur : tous les diviseurs — Ti Margo — épisode 3 · Maths CM2",
+      "accroche": "Théo est étancheur : il rend les toits plats bien étanches. Ici, il pose 24 dalles carrées, en un rectangle sans trou.\n\nDans cette vidéo :\n• je cherche les produits dans l'ordre, chaque produit donne deux diviseurs\n• 1 et le nombre lui-même sont toujours des diviseurs\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_tous&display=simple\n\n🦎 Épisode 3 de Ti Margo d'EleveAI en CM2, série « Les nombres entiers et les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dalles de l'étancheur"
+        ],
+        [
+          "00:13",
+          "Les rectangles de 24 dalles"
+        ],
+        [
+          "00:26",
+          "Les diviseurs par paires"
+        ],
+        [
+          "00:37",
+          "Quand la liste est complète"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviseurs",
+        "liste des diviseurs",
+        "paires de diviseurs",
+        "étancheur",
+        "dalles",
+        "gymnastes",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Théo écrit les diviseurs de 28 : 1, 2, 4, 14 et 28. Il en a oublié un. Lequel ?",
+          "choix": [
+            "7",
+            "6",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "4 × 7 = 28 : 4 et 7 vont ensemble. 6 et 8 laissent un reste !"
+        },
+        {
+          "t": "01:34",
+          "question": "Une petite terrasse de 20 dalles. Combien de diviseurs a 20 ?",
+          "choix": [
+            "4",
+            "6",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "Les paires : 1 et 20, 2 et 10, 4 et 5. Cela fait 6 diviseurs ! A oublie 1 et 20, et C en oublie un."
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-tous-les-diviseurs-short",
+      "pas_avant": "2028-12-11",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseurs_tous",
+      "type": "short",
+      "renvoie_vers": "margo-ef-cm2-tous-les-diviseurs",
+      "fichier": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-short.mp4",
+      "miniature": "cm2/maths/ti-margo/03-cm2-tous-les-diviseurs/eleveai-maths-margo-ef-cm2-tous-les-diviseurs-short-miniature.png",
+      "titre": "Les gymnastes : tous les diviseurs — CM2 #Shorts",
+      "accroche": "Pour le spectacle du club, 16 gymnastes doivent se placer en rangs tous égaux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec 18 gymnastes, combien de façons ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_tous&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm2",
+      "tags": [
+        "diviseurs",
+        "liste des diviseurs",
+        "paires de diviseurs",
+        "étancheur",
+        "dalles",
+        "gymnastes",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour le spectacle du club, 16 gymnastes doivent se placer en rangs tous égaux. Combien de façons de les ranger ? Un seul grand rang de 16, ça compte aussi !",
+          "choix": [
+            "4",
+            "3",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "1 et 16, 2 et 8, 4 et 4 : les diviseurs sont 1, 2, 4, 8 et 16, donc 5 façons ! B oublie 1 et 16, et A en oublie un."
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-diviseurs-communs",
+      "pas_avant": "2028-12-12",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseurs_communs",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-paysage-miniature.png",
+      "titre": "Les trousses de l'ambulancière : les diviseurs communs — Ti Margo — épisode 4 · Maths CM2",
+      "accroche": "Léa est ambulancière : elle prépare des trousses de secours toutes pareilles, sans rien laisser sur la table.\n\nDans cette vidéo :\n• les diviseurs communs sont dans les deux listes de diviseurs\n• le plus grand donne le plus de lots identiques\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_communs&display=simple\n\n🦎 Épisode 4 de Ti Margo d'EleveAI en CM2, série « Les nombres entiers et les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les trousses de l'ambulancière"
+        ],
+        [
+          "00:14",
+          "Les diviseurs de 12 et de 18"
+        ],
+        [
+          "00:33",
+          "Les diviseurs communs"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviseurs communs",
+        "plus grand diviseur commun",
+        "lots identiques",
+        "ambulancière",
+        "trousse de secours",
+        "basket",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Avec 12 bandes et 18 compresses, Léa veut moins de 6 trousses, toutes pareilles. Combien peut-elle en faire, sans reste ?",
+          "choix": [
+            "4",
+            "9",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "3 est dans les deux listes : 3 trousses, de 4 bandes et 6 compresses. 4 divise 12, mais pas 18. 9 divise 18, mais pas 12 !"
+        },
+        {
+          "t": "01:34",
+          "question": "20 pansements et 30 paires de gants. Combien de trousses identiques, au plus ?",
+          "choix": [
+            "15",
+            "10",
+            "50"
+          ],
+          "reponse": 1,
+          "explication": "Les diviseurs communs : 1, 2, 5 et 10. Le plus grand, 10 : dix trousses, de 2 pansements et 3 paires de gants. 15 ne divise pas 20, et C ajoute les deux nombres !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-diviseurs-communs-short",
+      "pas_avant": "2028-12-12",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_diviseurs_communs",
+      "type": "short",
+      "renvoie_vers": "margo-ef-cm2-diviseurs-communs",
+      "fichier": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-short.mp4",
+      "miniature": "cm2/maths/ti-margo/04-cm2-diviseurs-communs/eleveai-maths-margo-ef-cm2-diviseurs-communs-short-miniature.png",
+      "titre": "Les kits de basket : les diviseurs communs — CM2 #Shorts",
+      "accroche": "J'ai 12 ballons et 16 chasubles pour mes équipes de basket. Je veux des kits tous pareils, sans rien laisser au vestiaire.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec 18 ballons et 24 chasubles, combien de kits au plus ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_diviseurs_communs&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm2",
+      "tags": [
+        "diviseurs communs",
+        "plus grand diviseur commun",
+        "lots identiques",
+        "ambulancière",
+        "trousse de secours",
+        "basket",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "J'ai 12 ballons et 16 chasubles pour mes équipes de basket. Je veux des kits tous pareils, sans rien laisser au vestiaire. Combien de kits, au plus ?",
+          "choix": [
+            "4",
+            "2",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "Les diviseurs communs : 1, 2 et 4. Le plus grand, 4 : quatre kits, de 3 ballons et 4 chasubles. B marche, mais ce n'est pas le plus. Et 8 ne divise pas 12 !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-multiples-communs",
+      "pas_avant": "2028-12-13",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_multiples_communs",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-paysage-miniature.png",
+      "titre": "Les deux lignes du conducteur de bus : les multiples communs — Ti Margo — épisode 5 · Maths CM2",
+      "accroche": "Samir est conducteur de bus. À 7 h pile, sa ligne rouge et la ligne verte partent ensemble de la gare.\n\nDans cette vidéo :\n• j'avance dans la table du plus grand, jusqu'à tomber dans l'autre table\n• pour les multiples communs suivants, je multiplie le premier : 24 × 2 = 48\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_multiples_communs&display=simple\n\n🦎 Épisode 5 de Ti Margo d'EleveAI en CM2, série « Les nombres entiers et les fractions ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les deux lignes du conducteur de bus"
+        ],
+        [
+          "00:11",
+          "Toutes les 6 min, toutes les 8 min"
+        ],
+        [
+          "00:24",
+          "Le premier multiple commun"
+        ],
+        [
+          "00:35",
+          "Le trouver vite"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiples communs",
+        "premier multiple commun",
+        "tables de multiplication",
+        "conducteur de bus",
+        "horaires",
+        "athlétisme",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "À 7 h, deux lignes partent ensemble : la bleue toutes les 4 min, la jaune toutes les 10 min. Après combien de minutes repartent-elles ensemble ?",
+          "choix": [
+            "20",
+            "40",
+            "14"
+          ],
+          "reponse": 0,
+          "explication": "Dans la table de 10 : 10, non. 20, oui, car 4 × 5 = 20 ! B est un multiple commun, mais pas le premier, et C ajoute les deux nombres."
+        },
+        {
+          "t": "01:35",
+          "question": "La ligne rouge part toutes les 6 min, la verte toutes les 8 min. Elles partent ensemble à 7 h 24. Et la fois d'après ?",
+          "choix": [
+            "7 h 32",
+            "7 h 30",
+            "7 h 48"
+          ],
+          "reponse": 2,
+          "explication": "24 × 2 = 48 : elles repartent ensemble à 7 h 48. À 7 h 32, seul le bus vert part. À 7 h 30, seul le rouge !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ef-cm2-multiples-communs-short",
+      "pas_avant": "2028-12-13",
+      "notionId": "nombre_entier",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "entier_multiples_communs",
+      "type": "short",
+      "renvoie_vers": "margo-ef-cm2-multiples-communs",
+      "fichier": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-short.mp4",
+      "miniature": "cm2/maths/ti-margo/05-cm2-multiples-communs/eleveai-maths-margo-ef-cm2-multiples-communs-short-miniature.png",
+      "titre": "Les tours de piste : les multiples communs — CM2 #Shorts",
+      "accroche": "Je fais un tour de piste en 4 min. Mon amie Lina, en 6 min. On part ensemble de la ligne.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : après combien de minutes se retrouve-t-on encore une fois sur la ligne ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_entier&microId=entier_multiples_communs&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #cm2",
+      "tags": [
+        "multiples communs",
+        "premier multiple commun",
+        "tables de multiplication",
+        "conducteur de bus",
+        "horaires",
+        "athlétisme",
+        "nombres entiers",
+        "grands nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je fais un tour de piste en 4 min. Mon amie Lina, en 6 min. On part ensemble de la ligne. Après combien de minutes repasserons-nous ensemble sur la ligne ?",
+          "choix": [
+            "24",
+            "12",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "Dans la table de 6 : 6, non. 12, oui, car 4 × 3 = 12 ! A n'est pas le premier rendez-vous, et 18 n'est pas dans la table de 4."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
     }
   ]
 }
