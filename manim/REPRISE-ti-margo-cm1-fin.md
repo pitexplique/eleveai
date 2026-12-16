@@ -53,4 +53,4 @@ Total 16 + 17 + 17 + 14 + 12 + 11 + 13 + 11 = 111.
 
 ## État
 - [ ] 16/12 (mère CM1, local_92174a7c) : inventaire, 8 lots, dates réservées (lot 1) et pré-réservées (lots 2-8). Voix du lot 1 écrites
-  (`SCRIPTS-ti-margo-cm1-nombres-decimaux.md`), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+  (`SCRIPTS-ti-margo-cm1-nombres-decimaux.md`, 25a0bd7aa + 15fbbc799 ; 48 questions 16 A / 16 B / 16 C, `verifier-voix.py` : aucune erreur, aucun trio chiffré rangé à l'écran), SOUMISES à Frédéric. Feuille de reprise : side-session-notes/local_92174a7c…/reprise-mere-cm1.md. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
