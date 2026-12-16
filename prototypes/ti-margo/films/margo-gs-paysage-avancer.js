@@ -72,7 +72,7 @@ FILMS['avancer']=function(outils){
       tab.maj(); return; }
     if(T>=s2){ const J=[tDapres-.1]; plat(k=>k===2&&T>=tCase-.2&&T<tSauts2-.6?.3:k===3&&T>=tDapres-.1?1:0); deAV(c,130,120,190,3,T>=tDapres-.1?1:0); const tape=T>=tCase-.2&&T<tPas+.8?Math.abs(Math.sin((T-tCase)*5))*26:0; jeu(J,2,1,VERT); if(T>=tCase-.2&&T<tPas+.2) doigtAV(c,XG(2)+74,YN(2)+20-tape,1.1); croixE(c,XG(2),YN(2)+30,130,T<tPrem+1.6?entreE(T,tPas-.3,tPas+.4):0);
       if(T>=tSauts2-.4&&T<tPrem-.4) for(let k=0;k<3;k++) flecheCT(c,380+k*210,560+k*210,170,entreE(T,tSauts2-.4+k*.3,tSauts2+k*.3),{h:60,coul:VERT}); tab.maj(); return; }
-    if(T>=s1){ const n=nbDitGS(T,J1); eliseAV(c,950,500,1.22,.3); plat(k=>(k===2&&T>=t2&&T<tDe1)||(k===5&&T>=tArr-.2)?1:0); if(T>=tDe1-.1) deAV(c,400,120,200,3,n,{z:zoom(T,tDe1-.1,.4),lueur:T>=t3d&&T<t3d+1.6?1:0}); jeu(J1,2,1,VERT); tab.maj(); return; }
+    if(T>=s1){ const n=nbDitGS(T,J1); eliseAV(c,64,500,1.22,.3); plat(k=>(k===2&&T>=t2&&T<tDe1)||(k===5&&T>=tArr-.2)?1:0); if(T>=tDe1-.1) deAV(c,400,120,200,3,n,{z:zoom(T,tDe1-.1,.4),lueur:T>=t3d&&T<t3d+1.6?1:0}); jeu(J1,2,1,VERT); tab.maj(); return; }
     /* l'accroche : l'atelier, Élise derrière son plateau tout neuf, le pion et le dé */
     c.save(); c.translate(0,-30); outilsAV(c,10); c.restore(); if(T>=tEl-.4) eliseAV(c,560,500,1.22,T>=tBois?.35+.35*Math.abs(Math.sin(T*4)):.3); plat(()=>0); if(T>=tPion0-.2){ const J=[tAv0+.1,tAv0+.6], R=[tRe0+.2,tRe0+.7], [x,y]=T<tRe0-.6?sautsAV(T,J,1,1,XG):sautsAV(T,R,3,-1,XG); pionAV(c,x,y,1.25*Math.min(1.1,zoom(T,tPion0-.2,.4))); } if(T>=tDe0-.1) deAV(c,920,120,190,3,0,{z:zoom(T,tDe0-.1,.4)});
     tab.maj(); }
