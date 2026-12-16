@@ -159,7 +159,7 @@ FILMS['droite-graduee']=function(outils){
       if(!enP){ if(T>=tCarnet1) etiquetteME(c,'son carnet',540,90,56,{z:zoom(T,tCarnet1,.45),coul:BLEU});
         if(T>=tQuatre1) etiquetteME(c,'4 petits espaces',xs(2),250,54,{z:zoom(T,tQuatre1,.45),coul:ORANGE}); }
       else { formuleEF01P(c,T,[[tCent2,N('100 000')],[tDiv2,' ÷ '],[tQuatre2,'4'],[tVc2,' = '],[tVc2,N('25 000')]],540,110,66,{coul:BLEU,lueur:T>=tVaut2&&T<t425?1:0});
-        [[t425,'425 000',1],[t450,'450 000',2],[t475,'475 000',3]].forEach(([t,s,i])=>{ if(T>=t) etiquetteME(c,N(s),xs(i),YD-110,50,{z:zoom(T,t,.45),coul:'#212529'}); }); }
+        [[t425,'425 000',1],[t450,'450 000',2],[t475,'475 000',3]].forEach(([t,s,i])=>{ if(T>=t) etiquetteME(c,N(s),xs(i),i===2?YD-168:YD-92,50,{z:zoom(T,t,.45),coul:'#212529'}); }); }
       tab.maj(); return; }
 
     /* l'accroche : la gare, Nadia devant sa locomotive ; le compteur des kilomètres */
