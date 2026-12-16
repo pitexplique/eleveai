@@ -21,6 +21,17 @@ import BILANS_NOTIONS from "@/lib/videos/bilans-notions.json";
 
 type Props = { params: Promise<{ id: string }> };
 
+// ⭐ 16/12/2026 — EN CACHE (ISR). Sans `revalidate` ni `generateStaticParams`, la
+// page était rendue à chaque visite (≈ 2 500 appels de fonction Vercel en 12 h),
+// alors que le manifeste ne change qu'au push. Liste vide : chaque vidéo est
+// rendue à sa 1re visite puis gardée ; un id YouTube absent de R2 garde sa
+// redirection, un id inconnu son 404.
+export const revalidate = 86400;
+export const dynamicParams = true;
+export function generateStaticParams(): { id: string }[] {
+  return [];
+}
+
 const ID_YOUTUBE = /^[\w-]{11}$/;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

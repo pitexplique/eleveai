@@ -30,7 +30,7 @@
 // l'écran la carte REMPLIE (règle, exemple, piège) ; « Version à compléter »
 // garde la feuille d'avant. ⛔ À valider par Frédéric avant les 477 cartes.
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NOTIONS from "@/lib/videos/bilans-notions.json";
@@ -41,10 +41,20 @@ import { CanvasRenderer } from "@/lib/canvas";
 import { enClair } from "@/lib/cartes/texte-maths";
 import { carteRemplie, type BulleRemplie } from "@/lib/cartes/cartes-remplies";
 import { QRCodeSVG } from "qrcode.react";
+import ChoixVersion from "@/components/cartes/ChoixVersion";
+
+// ⭐ 16/12/2026 — EN CACHE (ISR). `searchParams.version` lu ici rendait la page
+// dynamique : 3 400 appels de fonction Vercel en 12 h. Le contenu ne change
+// qu'au push ; la version « à compléter » est choisie dans le navigateur
+// (ChoixVersion). Liste vide : chaque carte est rendue à sa 1re visite puis gardée.
+export const revalidate = 86400;
+export const dynamicParams = true;
+export function generateStaticParams(): { classe: string; notion: string }[] {
+  return [];
+}
 
 type Props = {
   params: Promise<{ classe: string; notion: string }>;
-  searchParams: Promise<{ version?: string }>;
 };
 type Notion = { classe: string; notion: string; micros: string[] };
 
@@ -383,14 +393,26 @@ function Encadre({ id, titre, ecartMm, className }: { id: string; titre: string;
   );
 }
 
-export default async function PageCarteMentale({ params, searchParams }: Props) {
+export default async function PageCarteMentale({ params }: Props) {
   const n = await lire(params);
   if (!n) notFound();
-  const { version } = await searchParams;
+  const pilote = carteRemplie(n.cle, n.micros.length);
+  if (!pilote) return <Carte n={n} pilote={null} remplies={null} />;
+  // Carte pilote : les deux versions sont rendues ; `?version=a-completer` est lu
+  // dans le navigateur. Avant l'hydratation (et pour les robots) : la remplie.
+  const remplie = <Carte n={n} pilote={pilote} remplies={pilote} />;
+  return (
+    <Suspense fallback={remplie}>
+      <ChoixVersion remplie={remplie} aCompleter={<Carte n={n} pilote={pilote} remplies={null} />} />
+    </Suspense>
+  );
+}
+
+type NotionLue = Notion & { cle: string };
+
+function Carte({ n, pilote, remplies }: { n: NotionLue; pilote: BulleRemplie[] | null; remplies: BulleRemplie[] | null }) {
   const classe = nomClasse(n.classe);
   const ecartMm = ECART_MM(n.classe);
-  const pilote = carteRemplie(n.cle, n.micros.length);
-  const remplies = pilote && version !== "a-completer" ? pilote : null;
   const { faces, verso } = decouper(n.micros, Boolean(remplies), Boolean(remplies?.some((b) => b.figure)));
   const nbFeuilles = faces.length + (verso ? 1 : 0);
 
