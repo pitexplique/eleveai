@@ -88,3 +88,7 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   matelot, garagiste, concierge, chauffeur de taxi) ; socle : 22 voix JSON `margo-dv-cm2-*`, 165 WAV Julie −6 (ignorés), cues, séries
   `margo-dv-cm2[-paysage]` ; 07 → 17/01/2029 RÉSERVÉ. Consignes `consignes-filles-lot4.md` (G 30-34, H 35-40). Reste : films, -ql, HD, miniatures.
 - ⛔ Métiers des lots suivants : des mots COURANTS, compris par un élève de CM2 (Frédéric, 16/12).
+- [ ] 16/12 (mère n° 4) : voix du lot 5 écrites (`SCRIPTS-ti-margo-cm2-calcul.md` ; 8 micros n° 41-48, 24 questions 8 A / 8 B / 8 C, verifier-voix.py sans
+  erreur, 97 égalités et 24 trios contrôlés ; 8 métiers aux noms courants), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+  Lot 4 : fille G (30-34) PAS lancée, l'app refuse le démarrage par une session ; carte proposée, au clic de Frédéric. Aucun film des n° 06-40 n'existe
+  le 16/12 ; l'ordre des filles B à F est demandé au chef.
