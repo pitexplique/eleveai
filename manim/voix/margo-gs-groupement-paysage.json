@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis avec Samir. Samir est électricien : il installe les lampes et les prises. C'est un métier où il faut faire très attention ! Aujourd'hui, on va compter ses ampoules.",
+  "01-chaque": "Samir pose trois lampes. Dans chaque lampe, il met deux ampoules. Combien d'ampoules en tout ? Je compte lampe après lampe. Deux. Et encore deux, ça fait quatre. Et encore deux, ça fait six. Six ampoules !",
+  "02-piege": "Attention au piège ! Si je compte les lampes, je trouve trois. Mais Samir veut savoir combien d'ampoules. Alors, je compte les ampoules !",
+  "03-question": "Question ! Dans la cuisine, Samir pose quatre lampes. Dans chaque lampe, il met deux ampoules. Combien d'ampoules en tout ? Compte lampe après lampe ! Puis choisis. A : six. B : quatre. C : huit.",
+  "03b-reponse": "Réponse C ! Deux. Et encore deux, ça fait quatre. Et encore deux, ça fait six. Et encore deux, ça fait huit. Huit ampoules ! Quatre, c'est le nombre de lampes. Et six, j'ai oublié une lampe.",
+  "04-question": "Question ! Samir a dix ampoules. Il en met deux dans chaque lampe. Combien de lampes lui faut-il ? Mets les ampoules par deux avec ton doigt ! Puis choisis. A : deux. B : cinq. C : quatre.",
+  "04b-reponse": "Réponse B ! Deux ampoules : une lampe. Encore deux ampoules : deux lampes. Encore deux : trois lampes. Encore deux : quatre lampes. Et les deux dernières : cinq lampes ! Avec quatre lampes, il resterait deux ampoules sur la table. Et deux, c'est le nombre d'ampoules dans chaque lampe.",
+  "05-appris": "Ce que tu as appris ! Quand il y en a autant dans chaque lampe, je compte lampe après lampe : deux, et encore deux, et encore deux !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

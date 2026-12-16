@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis avec Fabien. Fabien est déménageur : il transporte les meubles d'une maison à l'autre. Aujourd'hui, on va compter ce qu'il y a dans son camion, même quand il est fermé !",
+  "01-ferme": "Fabien met quatre cartons dans le camion, et il ferme la porte. Je ne les vois plus, mais ils sont toujours là ! Je garde quatre dans ma tête. Fabien en met encore deux. Quatre… et encore un, ça fait cinq. Et encore un, ça fait six. Il y a six cartons dans le camion !",
+  "02-ouvre": "Fabien ouvre la porte pour vérifier. Six cartons, c'est bien ça ! Quand on en rajoute, le nombre devient plus grand.",
+  "03-question": "Question ! Fabien met cinq chaises dans le camion, et il ferme la porte. Puis il en rajoute trois. Combien de chaises dans le camion maintenant ? Mets cinq dans ta tête, et continue avec tes doigts ! Puis choisis. A : huit. B : trois. C : sept.",
+  "03b-reponse": "Réponse A ! Cinq, dans ma tête. Et encore une, ça fait six. Et encore une, ça fait sept. Et encore une, ça fait huit. Huit chaises ! Trois, ce sont seulement celles qu'il rajoute. Et sept, j'en ai oublié une.",
+  "04-question": "Question ! Dans cette caisse, il y a sept peluches. Oh, une petite fille en apporte encore deux ! Combien de peluches dans la caisse maintenant ? Mets sept dans ta tête, et continue ! Puis choisis. A : huit. B : neuf. C : sept.",
+  "04b-reponse": "Réponse B ! Sept, dans ma tête. Et encore une, ça fait huit. Et encore une, ça fait neuf. Neuf peluches ! Sept, c'était avant. Et huit, j'ai oublié une peluche.",
+  "05-appris": "Ce que tu as appris ! Même si la boîte est fermée, je garde le nombre dans ma tête. Et quand on en rajoute, je continue à compter !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

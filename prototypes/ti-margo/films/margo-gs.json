@@ -26,6 +26,14 @@
     "rang": "20",
     "sens": "21",
     "bande": "22",
-    "avancer": "23"
+    "avancer": "23",
+    "reunion": "24",
+    "ajout": "25",
+    "retrait": "26",
+    "manque": "27",
+    "ecart": "28",
+    "groupement": "29",
+    "partage": "30",
+    "depart": "31"
   }
 }

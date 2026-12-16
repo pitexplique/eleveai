@@ -1,6 +1,6 @@
 # Ti Margo : GRANDE SECTION, LOT 5 — « Ajouter et enlever » et « Partager et grouper », épisodes 24 → 31 (16/12/2026)
 
-⛔ À SOUMETTRE à Frédéric : aucun JSON, WAV ni rendu avant son « go ».
+✅ VALIDÉ par Frédéric le 16/12 (« Go voix 66-74 et GS 24-31 »), sans retouche : voix JSON, WAV (Julie −6) et instants faits ; films à écrire.
 
 Lot : deux notions entières du coach, dans l'ordre du coach (8 micros, 16 vidéos).
 - `probleme` (5 micros) : combien en tout, on en rajoute, il en part, combien en manque-t-il, de plus et de moins.

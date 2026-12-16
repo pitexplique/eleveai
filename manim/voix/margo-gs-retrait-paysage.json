@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis chez Gaspard. Gaspard est fromager : il fabrique des fromages, et il les vend. Aujourd'hui, on va compter ceux qui restent.",
+  "01-partent": "Il y a cinq fromages sur la planche. Une dame en achète deux. Cinq… un de moins, ça fait quatre. Encore un de moins, ça fait trois. Il reste trois fromages !",
+  "02-verifier": "Je vérifie : je compte seulement ceux qui restent. Un. Et encore un, ça fait deux. Et encore un, ça fait trois. Quand il en part, le nombre devient plus petit.",
+  "03-question": "Question ! Il y a sept petits fromages de chèvre. Un monsieur en achète trois. Combien en reste-t-il ? Lève sept doigts, et baisses-en trois ! Puis choisis. A : dix. B : quatre. C : cinq.",
+  "03b-reponse": "Réponse B ! Sept… un de moins, ça fait six. Encore un de moins, ça fait cinq. Encore un de moins, ça fait quatre. Il reste quatre fromages ! Dix, c'est quand on en rajoute trois. Et cinq, j'en ai enlevé seulement deux.",
+  "04-question": "Question ! Dans cette boîte fermée, il y a huit petits fromages. Gaspard en sort deux, pour nous faire goûter. Combien en reste-t-il dans la boîte ? Mets huit dans ta tête, et recule ! Puis choisis. A : sept. B : deux. C : six.",
+  "04b-reponse": "Réponse C ! Huit, dans ma tête. Un de moins, ça fait sept. Encore un de moins, ça fait six. Gaspard ouvre la boîte : six, c'est bien ça ! Deux, ce sont ceux qu'on va goûter. Et sept, j'en ai enlevé un seul. Miam !",
+  "05-appris": "Ce que tu as appris ! Quand il en part, je recule : un de moins, encore un de moins. Et je trouve combien il en reste !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis avec Solène. Solène est éboueuse : elle ramasse les poubelles, et grâce à elle, la rue est propre. Les maisons ont un numéro, de un à dix. Aujourd'hui, on va trouver d'où est parti le camion.",
+  "01-envers": "Le camion a avancé de deux maisons. Maintenant, il est devant la maison cinq. D'où est-il parti ? Je fais le chemin à l'envers : je recule de deux maisons. Quatre. Trois. Il est parti de la maison trois !",
+  "02-verifier": "Je vérifie : je pars de la maison trois, et j'avance de deux maisons. Quatre. Cinq. J'arrive bien devant la maison cinq !",
+  "03-question": "Question ! Le camion a avancé de trois maisons. Maintenant, il est devant la maison huit. De quelle maison est-il parti ? Recule avec ton doigt ! Puis choisis. A : la maison six. B : la maison cinq. C : la maison huit.",
+  "03b-reponse": "Réponse B ! Je pars de la maison huit, et je recule de trois maisons. Une maison : sept. Deux maisons : six. Trois maisons : cinq ! Il est parti de la maison cinq. Huit, c'est là où il est maintenant. Et six, j'ai compté la maison huit : c'est le piège !",
+  "04-recule": "Bip, bip, bip ! Cette fois, le camion a reculé de deux maisons. Il est devant la maison sept. Pour faire le chemin à l'envers, j'avance ! Huit. Neuf. Il est parti de la maison neuf.",
+  "05-question": "Question ! Bip, bip ! Le camion a reculé de deux maisons. Maintenant, il est devant la maison quatre. De quelle maison est-il parti ? Fais le chemin à l'envers avec ton doigt ! Puis choisis. A : la maison quatre. B : la maison deux. C : la maison six.",
+  "05b-reponse": "Réponse C ! Il a reculé. Alors, pour faire le chemin à l'envers, j'avance de deux maisons. Une maison : cinq. Deux maisons : six ! Il est parti de la maison six. Quatre, c'est là où il est maintenant. Et deux, j'ai encore reculé : c'est le mauvais sens !",
+  "06-appris": "Ce que tu as appris ! Pour trouver le départ, je fais le chemin à l'envers. Il a avancé ? Je recule. Il a reculé ? J'avance !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
