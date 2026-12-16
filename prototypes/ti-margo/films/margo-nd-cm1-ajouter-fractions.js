@@ -94,10 +94,10 @@ FILMS['ajouter-fractions']=function(outils){
     /* la réponse : 2/4 + 1/4 = 3/4 ; B et C barrés */
     panneau(420,292);
     ligneNd04(c,T,528,505,[[2,4,tDeuxR,OR],['+',tPlusR],[1,4,tUnR,BL],['=',tTroisR],[3,4,tQuartsR,OK]],58,160);
-    const piege=(L,txt,y,t,tTxt,tBar)=>{ if(T<t) return; lettreNd04(c,L,150,y,{barre:(T-tBar)/.4,z:zoom(T,t,.4)});
+    const piege=(L,txt,y,t,tTxt,tBar,barrer=true)=>{ if(T<t) return; lettreNd04(c,L,150,y,{barre:(T-tBar)/.4,z:zoom(T,t,.4)});
       if(T>=tTxt){ ecrire(c,txt,200,y+2,48*Math.min(1.04,zoom(T,tTxt,.4)),RG,'left');
-        c.save(); c.font='800 48px "Segoe UI"'; const w=c.measureText(txt).width; c.restore(); barreNd04(c,196,y+4,200+w+6,y+4,(T-tBar)/.5); } };
-    piege('B','toujours des quarts',612,tBR,tToujoursR,tQuarts3R+.4);
+        c.save(); c.font='800 48px "Segoe UI"'; const w=c.measureText(txt).width; c.restore(); if(barrer) barreNd04(c,196,y+4,200+w+6,y+4,(T-tBar)/.5); } };
+    piege('B','toujours des quarts',612,tBR,tToujoursR,tQuarts3R+.4,false);
     piege('C','une soustraction',678,tCR,tEnleveR,tAjouterR+.4);
     tab.maj();
   }

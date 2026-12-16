@@ -140,8 +140,7 @@ FILMS['encadrer']=function(outils){
       if(T>=tB1){ lettreNd03P(c,'B',-50,420,{barre:(T-tDizaineR-.6)/.4,z:zoom(T,tB1,.4)});
         if(T>=tDizaineR){ ecrire(c,'à la dizaine',-8,422,46*Math.min(1.04,zoom(T,tDizaineR,.4)),RG,'left'); barreNd03P(c,-12,424,270,424,(T-tDizaineR-.6)/.5); } }
       if(T>=tC1){ lettreNd03P(c,'C',-50,540,{barre:(T-tFinR-.3)/.4,z:zoom(T,tC1,.4)});
-        if(T>=tDejaR){ const z=Math.min(1.04,zoom(T,tDejaR,.4)); ecrire(c,N('6 300')+' est déjà',-8,542,46*z,RG,'left'); ecrire(c,'plus grand',-8,604,46*z,RG,'left');
-          barreNd03P(c,-12,572,330,572,(T-tFinR-.3)/.5); } }
+        if(T>=tDejaR){ const z=Math.min(1.04,zoom(T,tDejaR,.4)); ecrire(c,N('6 300')+' est déjà',-8,542,46*z,RG,'left'); ecrire(c,'plus grand',-8,604,46*z,RG,'left'); } }
       tab.maj(); return; }
 
     if(T>=di){ /* 03 : à la dizaine, au millier */

@@ -83,11 +83,11 @@ FILMS['encadrer']=function(outils){
     panneau(300,410);
     calculNd03(c,T,528,365,[[N('8 463'),tGarde,'#ff922b'],['→',tHuitR,B],[N('8 400'),tHuitR,OK]],70);
     calculNd03(c,T,528,465,[[N('8 400'),tAjoute,OK],['+',tAjoute,B],['100',tCentR,J],['=',tHuit2R,B],[N('8 500'),tHuit2R,OK]],70);
-    const piege=(L,txt,y,t,tTxt,tBar)=>{ if(T<t) return; lettreNd03(c,L,150,y,{barre:(T-tBar)/.4,z:zoom(T,t,.4)});
+    const piege=(L,txt,y,t,tTxt,tBar,barrer=true)=>{ if(T<t) return; lettreNd03(c,L,150,y,{barre:(T-tBar)/.4,z:zoom(T,t,.4)});
       if(T>=tTxt){ ecrire(c,txt,200,y+2,52*Math.min(1.04,zoom(T,tTxt,.4)),RG,'left');
-        c.save(); c.font='800 52px "Segoe UI"'; const w=c.measureText(txt).width; c.restore(); barreNd03(c,196,y+4,200+w+6,y+4,(T-tBar)/.5); } };
+        c.save(); c.font='800 52px "Segoe UI"'; const w=c.measureText(txt).width; c.restore(); if(barrer) barreNd03(c,196,y+4,200+w+6,y+4,(T-tBar)/.5); } };
     piege('A','à la dizaine',570,tAR,tDizaine,tDizaine+.7);
-    piege('B','trop haut',655,tBR,tTrop,tHaut+.4);
+    piege('B','trop haut',655,tBR,tTrop,tHaut+.4,false);
     tab.maj();
   }
 
