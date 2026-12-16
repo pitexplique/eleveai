@@ -64,11 +64,11 @@ function arbreCH(c){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
   for(const [x,y] of [[90,110],[220,60],[330,150],[470,70],[600,30],[720,120],[820,40],[930,90],[1010,190],[160,240],[870,390]]){ c.fillStyle='#fcc2d7';
     for(let p=0;p<5;p++){ const a=p*1.2566; c.beginPath(); c.arc(x+Math.cos(a)*10,y+Math.sin(a)*10,8,0,7); c.fill(); }
     c.fillStyle='#fff'; c.beginPath(); c.arc(x,y,5,0,7); c.fill(); } }
-const NID={x:528,y:478,w:540};
-function nidDosCH(c){ const {x,y,w}=NID; c.fillStyle='#5c3b1e'; c.beginPath(); c.ellipse(x,y,w/2,w*.13,0,0,7); c.fill(); }
-function nidDevantCH(c){ const {x,y,w}=NID; c.fillStyle='#a0703a'; c.strokeStyle='#6b4423'; c.lineWidth=4;
-  c.beginPath(); c.moveTo(x-w/2-10,y-4); c.quadraticCurveTo(x,y+30,x+w/2+10,y-4); c.quadraticCurveTo(x+w/2,y+w*.36,x,y+w*.36); c.quadraticCurveTo(x-w/2,y+w*.36,x-w/2-10,y-4); c.fill(); c.stroke();
-  c.strokeStyle='rgba(92,59,30,.7)'; c.lineWidth=4; for(let k=0;k<9;k++){ const yy=y+18+k*15, dx=w*.48*(1-k/12);
+const NID={x:528,y:470,w:930,h:225}; /* 16/12 : grands dessins (maternelle), le nid remplit la scène */
+function nidDosCH(c){ const {x,y,w}=NID; c.fillStyle='#5c3b1e'; c.beginPath(); c.ellipse(x,y,w/2,82,0,0,7); c.fill(); }
+function nidDevantCH(c){ const {x,y,w,h}=NID; c.fillStyle='#a0703a'; c.strokeStyle='#6b4423'; c.lineWidth=4;
+  c.beginPath(); c.moveTo(x-w/2-10,y-4); c.quadraticCurveTo(x,y+30,x+w/2+10,y-4); c.quadraticCurveTo(x+w/2,y+h,x,y+h); c.quadraticCurveTo(x-w/2,y+h,x-w/2-10,y-4); c.fill(); c.stroke();
+  c.strokeStyle='rgba(92,59,30,.7)'; c.lineWidth=4; for(let k=0;k<9;k++){ const yy=y+24+k*20, dx=w*.48*(1-k/12);
     c.beginPath(); c.moveTo(x-dx,yy+(k%2)*6); c.quadraticCurveTo(x,yy+14-(k%2)*10,x+dx,yy+((k+1)%2)*6); c.stroke(); } }
 function oeufCH(c,x,y,r,{a=0,lueur=0}={}){ c.save(); c.translate(x,y); c.rotate(a);
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,lueur)})`; c.beginPath(); c.ellipse(0,0,r*1.12,r*1.32,0,0,7); c.fill(); }
@@ -110,7 +110,7 @@ FILMS['chiffres']=function(outils){
   const finTitre=tArbre0-.3;
 
   /* les cinq œufs, en vrac, comptés de gauche à droite ; dessinés du fond vers le devant */
-  const OEUFS=[[378,454,-.3],[453,424,.12],[530,458,-.05],[607,418,.25],[680,452,.2]], R=52;
+  const OEUFS=[[190,408,-.2],[359,362,.1],[528,414,-.05],[697,358,.18],[866,404,.16]], R=94;
   const ORDRE=[3,1,0,4,2];
   const tRetour=tChapeau+.25;
 
@@ -118,14 +118,14 @@ FILMS['chiffres']=function(outils){
     if(T>=com){ /* les parents : un 7 écrit sur un papier, des pâtes à côté ; combien en a-t-il posé ? */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#e3b778'; c.fillRect(-200,520,1456,400);
       c.strokeStyle='#b5651d'; c.lineWidth=4; c.beginPath(); c.moveTo(-200,520); c.lineTo(1256,520); c.stroke();
-      if(T>=tEcrivez){ c.save(); c.translate(380,380); c.rotate(-.05); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3;
+      if(T>=tEcrivez){ c.save(); c.translate(290,350); c.rotate(-.05); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3;
         c.fillStyle='rgba(0,0,0,.15)'; c.fillRect(-155,-195,320,410); c.fillStyle='#fff'; c.beginPath(); c.rect(-165,-205,320,410); c.fill(); c.stroke(); c.restore();
-        if(T>=tSeptC) chiffreCH(c,7,375,375,290,'#343a40',{z:zoom(T,tSeptC,.4),ep:.11}); }
-      if(T>=tPatesC){ const P=[[700,600,.3],[745,585,1.6],[790,610,.9],[835,590,2.4],[720,630,2],[770,640,3.4],[815,632,.4],[860,622,1.2],[905,605,2.8],[750,612,4.2],[880,645,5],[930,630,.7]];
+        if(T>=tSeptC) chiffreCH(c,7,285,345,290,'#343a40',{z:zoom(T,tSeptC,.4),ep:.11}); }
+      if(T>=tPatesC){ const P=[[610,580,.3],[712,572,1.6],[812,584,.9],[908,570,2.4],[1000,582,.1],[572,668,2],[668,672,3.4],[766,664,.4],[864,674,1.2],[962,666,2.8]];
         P.forEach(([x,y,a],k)=>{ const z=zoom(T,tPatesC+k*.04,.4); if(z<=0) return;
-          c.strokeStyle='#d9a400'; c.lineWidth=15; c.lineCap='round'; c.beginPath(); c.arc(x,y,15,a,a+Math.PI*1.1); c.stroke();
-          c.strokeStyle='#ffd43b'; c.lineWidth=9; c.beginPath(); c.arc(x,y,15,a,a+Math.PI*1.1); c.stroke(); c.lineCap='butt'; }); }
-      if(T>=tCombienC) etiquetteME(c,'?',880,240,110,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
+          c.strokeStyle='#d9a400'; c.lineWidth=27; c.lineCap='round'; c.beginPath(); c.arc(x,y,25,a,a+Math.PI*1.1); c.stroke();
+          c.strokeStyle='#ffd43b'; c.lineWidth=17; c.beginPath(); c.arc(x,y,25,a,a+Math.PI*1.1); c.stroke(); c.lineCap='butt'; }); }
+      if(T>=tCombienC) etiquetteME(c,'?',800,270,170,{z:zoom(T,tCombienC,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     arbreCH(c); nidDosCH(c);
     const enR=T>=r, n=enR?nbDitGS(T,dits):0;
@@ -133,14 +133,14 @@ FILMS['chiffres']=function(outils){
     nidDevantCH(c);
     /* la maman : couvée, puis envolée ; elle revient à la fin de la réponse, au bord du nid */
     if(!enR){ const u=douxE(entreE(T,tEnvole0-.2,tEnvole0+1.4));
-      if(u<1){ const x=528+640*u, y=415-520*u+(-120*Math.sin(Math.PI*u)); oiseauCH(c,x,y,2.15-.9*u,{bat:u>0?.5+.5*Math.sin(T*24):0}); } }
-    else if(T>=tRetour){ const u=douxE(entreE(T,tRetour,tRetour+1.2)), x=1180-(1180-850)*u, y=-60+(410+60)*u;
-      oiseauCH(c,x,y,1.05,{dir:-1,bat:u<1?.5+.5*Math.sin(T*24):0}); }
+      if(u<1){ const x=500+900*u, y=350-560*u+(-100*Math.sin(Math.PI*u)); oiseauCH(c,x,y,3.1-1.2*u,{bat:u>0?.5+.5*Math.sin(T*24):0}); } }
+    else if(T>=tRetour){ const u=douxE(entreE(T,tRetour,tRetour+1.2)), x=-180+650*u, y=-80+(150+80)*u+(u<1?0:Math.sin((T-tRetour)*3)*8); /* elle vole sur place au-dessus des œufs */
+      oiseauCH(c,x,y,1.3,{dir:1,bat:.5+.5*Math.sin(T*(u<1?24:12))}); }
     if(enR){ /* je montre chaque œuf du doigt, sans le toucher */
-      OEUFS.forEach(([x,y],i)=>{ if(T>=toucher[i]&&T<dits[i]+.35) mainToucheGS(c,x+4,y-R-26,1.05); });
-      if(n) bulleNbGS(c,250,200,n,{r:80,z:zoom(T,dits[n-1],.45),lueur:T>=tCinqB?1:0});
-      if(T>=tCinqC){ c.fillStyle='#fff'; c.strokeStyle='#2f9e44'; c.lineWidth=6; c.beginPath(); c.roundRect(745,30,230,290,30); c.fill(); c.stroke();
-        chiffreCH(c,5,860,175,215,'#2f9e44',{z:zoom(T,tCinqC,.4),lueur:{chapeau:T>=tChapeau?1:0}}); } }
+      OEUFS.forEach(([x,y],i)=>{ if(T>=toucher[i]&&T<dits[i]+.35) mainToucheGS(c,x+4,y-R-22,1.35); });
+      if(n) bulleNbGS(c,528,596,n,{r:88,z:zoom(T,dits[n-1],.45),lueur:T>=tCinqB?1:0});
+      if(T>=tCinqC){ c.fillStyle='#fff'; c.strokeStyle='#2f9e44'; c.lineWidth=6; c.beginPath(); c.roundRect(800,14,210,236,30); c.fill(); c.stroke();
+        chiffreCH(c,5,905,133,172,'#2f9e44',{z:zoom(T,tCinqC,.4),lueur:{chapeau:T>=tChapeau?1:0}}); } }
     tab.maj();
   }
 
