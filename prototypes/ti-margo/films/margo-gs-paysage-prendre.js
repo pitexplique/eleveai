@@ -5,7 +5,8 @@
    Q1 : sept briques, dans quelle brouette ? rouge 8, bleue 7, verte 6 → B.
    Le voyage unique : compter 5 maçons, garder cinq dans sa tête, rapporter 5 casques ; un casque à chacun.
    Q2 : un verre pour chacun des 6 maçons → C (6). Compte à rebours 10 s. Rien à lire sauf les chiffres.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   Grands dessins : pendant une question et sa réponse, la caméra s'approche (tableau visible de x = -103 à 1159) ; la carte
+   occupe x > 745 et y < 505.
    ============================================================ */
 
 FILMS['prendre']=function(outils){
@@ -55,6 +56,8 @@ FILMS['prendre']=function(outils){
     for(let r=0;r<rangs;r++) for(let k=0;k<cols;k++){ const dx=(r%2?w/2:0); const bx=x+(k-cols/2+.5)*w+dx-w/4; if(r%2&&k===cols-1) continue; briquePR(c,bx,yBas-h/2-r*h); }
     const yH=yBas-h/2-rangs*h;
     for(let k=0;k<places;k++){ const bx=x+(k-places/2+.5)*w-w/4; if(k<posees) briquePR(c,bx,yH); else if(trou) briquePR(c,bx,yH,{vide:true}); } }
+  const enGrand=(c,x,y,s,f)=>{ c.save(); c.translate(x,y); c.scale(s,s); f(); c.restore(); };
+  const murG=(c,x,y,s,o)=>enGrand(c,x,y,s,()=>murPR(c,0,0,o)), tasG=(c,x,y,s,o)=>enGrand(c,x,y,s,()=>tasPR(c,0,0,o)), penseeG=(c,x,y,s,n,o)=>enGrand(c,x,y,s,()=>penseePR(c,0,0,n,o));
   function brouettePR(c,x,yBas,coul,{w=260}={}){ c.strokeStyle='#495057'; c.lineWidth=8; c.lineCap='round';
     c.beginPath(); c.moveTo(x+w*.35,yBas-w*.28); c.lineTo(x+w*.72,yBas-w*.42); c.stroke(); c.lineCap='butt';
     c.fillStyle='#343a40'; c.beginPath(); c.arc(x-w*.28,yBas-w*.1,w*.1,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(x-w*.28,yBas-w*.1,w*.04,0,7); c.fill();
@@ -85,26 +88,26 @@ FILMS['prendre']=function(outils){
   const anneauPR=(c,x,y,r)=>{ c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath(); c.arc(x,y,r,0,7); c.stroke(); c.setLineDash([]); };
 
   /* ---------- les scènes ---------- */
-  const TAS={x:250,y:640}, BRO={x:760,y:640}, BUL=[760,150];
-  const BAN=[[110,.62,'#1c7ed6'],[230,.55,'#f08c00'],[350,.66,'#2f9e44'],[470,.58,'#ae3ec9'],[590,.63,'#e03131']];
-  const yBanc=640, CAB={x:930,y:600};
-  /* Q2 : six maçons autour de la table (grands et petits, en désordre), à gauche ; les verres loin, sur l'étagère */
-  const TAB=[[70,430,.42,'#1c7ed6'],[160,410,.5,'#f08c00'],[250,435,.4,'#2f9e44'],[340,405,.52,'#ae3ec9'],[430,430,.44,'#e03131'],[250,690,.5,'#0b7285']];
+  const TAS={x:170,y:690}, BRO={x:790,y:690}, GB={w:470,bw:100,bh:46}, BUL=[790,190];
+  const BAN=[[-26,.9,'#1c7ed6'],[136,.8,'#f08c00'],[298,.95,'#2f9e44'],[460,.84,'#ae3ec9'],[620,.91,'#e03131']];
+  const yBanc=696, CAB={x:960,y:696};
+  /* Q2 : six maçons derrière la table (grands et petits), à gauche ; les verres loin, sur l'étagère, sous la carte */
+  const TAB=[[-34,.86,'#1c7ed6'],[104,.98,'#f08c00'],[242,.8,'#2f9e44'],[380,.94,'#ae3ec9'],[518,.84,'#e03131'],[656,.92,'#0b7285']], yTa=440;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins sans texte */
       chantierPR(c,{sol:600});
-      if(T>=tGardeA){ penseePR(c,180,250,6,{z:zoom(T,tGardeA,.45)}); }
-      if(T>=tCompteA){ const z=zoom(T,tCompteA,.45); brouettePR(c,530,560,'#1c7ed6',{w:240}); placesBR(530,560,6,{w:240}).forEach(([x,y])=>briquePR(c,x,y,{w:52,h:26})); mainToucheGS(c,560,330,1.2); bulleNbGS(c,530,200,6,{r:70,z}); }
-      if(T>=tArreteA) mainLeveeE(c,870,560,2.4,5,'#ffd43b',{lueur:T>=tPasA?.6:0});
+      if(T>=tGardeA){ penseeG(c,86,210,1.4,6,{z:zoom(T,tGardeA,.45)}); }
+      if(T>=tCompteA){ const z=zoom(T,tCompteA,.45); brouettePR(c,500,690,'#1c7ed6',{w:390}); placesBR(500,690,6,{w:390,bw:84,bh:40}).forEach(([x,y])=>briquePR(c,x,y,{w:84,h:40})); mainToucheGS(c,440,420,1.1); bulleNbGS(c,520,110,6,{r:84,z}); }
+      if(T>=tArreteA) mainLeveeE(c,1000,570,3,5,'#ffd43b',{lueur:T>=tPasA?.6:0});
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=don){ /* 06 : un casque sur chaque tête */
       chantierPR(c); bancPR(c);
       BAN.forEach(([x,s,k],i)=>{ const t0=tDonne6+i*(tSien6-tDonne6)/5, u=douxE(entreE(T,t0,t0+.7));
         maconPR(c,x,yBanc,s,k,{casque:false});
-        if(u>0) casquePR(c,x,tetePR(yBanc,s)-120*(1-u),s,{lueur:T>=tPris6?.6:0}); });
-      maconPR(c,860,640,1.1,'#1c7ed6',{bras:T>=tPris6?.8:0}); /* Paul, content */
+        if(u>0) casquePR(c,x,tetePR(yBanc,s)-130*(1-u),s,{lueur:T>=tPris6?.6:0}); });
+      maconPR(c,950,700,1.5,'#1c7ed6',{bras:T>=tPris6?.8:0}); /* Paul, content */
       tab.maj(); return; }
     if(T>=voy){ /* 05 : je compte les maçons (ils ne bougent pas), je garde cinq dans ma tête, un seul voyage */
       chantierPR(c); bancPR(c);
@@ -112,78 +115,75 @@ FILMS['prendre']=function(outils){
       const n=nbDitGS(T,dits5);
       BAN.forEach(([x,s,k],i)=>{ maconPR(c,x,yBanc,s,k,{casque:false});
         if(T>=touch5[i]-.05&&T<touch5[i]+.6) mainToucheGS(c,x,tetePR(yBanc,s)-30,1); });
-      if(n&&T<tGarde5) bulleNbGS(c,350,110,n,{r:70,z:zoom(T,dits5[n-1],.45)});
-      if(T>=tGarde5) penseePR(c,350,130,5,{z:zoom(T,tGarde5,.45)});
-      if(T>=tChercher5){ const u=douxE(entreE(T,tChercher5,tVoyage5+.6)), x=CAB.x-60-(CAB.x-60-640)*u;
-        for(let k=0;k<5;k++) casquePR(c,x,560-k*26,.7); }
-      else if(T>=tCasque5) for(let k=0;k<5;k++) casquePR(c,CAB.x-60,560-k*26,.7,{lueur:T>=tCabane5&&T<tCabane5+1.2?.7:0});
+      if(n&&T<tGarde5) bulleNbGS(c,810,130,n,{r:92,z:zoom(T,dits5[n-1],.45)});
+      if(T>=tGarde5) penseeG(c,810,124,1.25,5,{z:Math.min(1.05,zoom(T,tGarde5,.45))});
+      if(T>=tChercher5){ const u=douxE(entreE(T,tChercher5,tVoyage5+.6)), x=CAB.x-76-(CAB.x-76-768)*u;
+        for(let k=0;k<5;k++) casquePR(c,x,680-k*40,1.06); }
+      else if(T>=tCasque5) for(let k=0;k<5;k++) casquePR(c,CAB.x-76,680-k*40,1.06,{lueur:T>=tCabane5&&T<tCabane5+1.2?.7:0});
       tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=tro){ /* 03 : trop, pas assez ; puis juste six */
       chantierPR(c);
       if(T<tAvec3){
-        brouettePR(c,250,620,'#868e96'); placesBR(250,620,8).forEach(([x,y])=>briquePR(c,x,y,{w:52,h:26}));
-        if(T>=tTrop3){ const u=douxE(entreE(T,tTrop3,tTrop3+.8)); briquePR(c,380+60*u,560+50*u,{w:52,h:26}); briquePR(c,420+90*u,520+90*u,{w:52,h:26}); anneauPR(c,250,520,150); }
-        if(T>=tSi3){ murPR(c,760,600,{posees:4,trou:true}); if(T>=tTrou3) anneauPR(c,850,446,70); }
-      } else { murPR(c,530,600,{posees:6}); if(T>=tFini3) bulleNbGS(c,530,190,6,{r:72,lueur:1,z:zoom(T,tFini3,.45)}); maconPR(c,900,640,1.05,'#1c7ed6',{bras:.8}); }
+        brouettePR(c,124,680,'#868e96',{w:400}); placesBR(124,680,8,{w:400,bw:86,bh:42}).forEach(([x,y])=>briquePR(c,x,y,{w:86,h:42}));
+        if(T>=tTrop3){ const u=douxE(entreE(T,tTrop3,tTrop3+.8)); briquePR(c,340+50*u,470+188*u,{w:86,h:42}); briquePR(c,400+90*u,400+258*u,{w:86,h:42}); anneauPR(c,108,468,186); }
+        if(T>=tSi3){ murG(c,850,680,1.2,{posees:4,trou:true}); if(T>=tTrou3) anneauPR(c,1001,496,112); }
+      } else { murG(c,330,690,1.6,{posees:6}); if(T>=tFini3) bulleNbGS(c,310,210,6,{r:104,lueur:1,z:zoom(T,tFini3,.45)}); maconPR(c,950,700,1.5,'#1c7ed6',{bras:.8}); }
       tab.maj(); return; }
     if(T>=pri){ /* 02 : je prends une brique au tas, je la pose dans la brouette, je compte ; stop à six */
-      chantierPR(c); tasPR(c,TAS.x,TAS.y); brouettePR(c,BRO.x,BRO.y,'#1c7ed6');
-      const P=placesBR(BRO.x,BRO.y,6);
+      chantierPR(c); tasG(c,TAS.x,TAS.y,1.3); brouettePR(c,BRO.x,BRO.y,'#1c7ed6',GB);
+      const P=placesBR(BRO.x,BRO.y,6,GB);
       P.forEach(([tx,ty],i)=>{ const {u,main}=trajetGS(T,i,touch2,dits2);
-        if(u<=0){ if(main) mainToucheGS(c,TAS.x,TAS.y-170,1.1); return; }
-        const [px,py]=sautE([TAS.x,TAS.y-160],[tx,ty],u,140); briquePR(c,px,py,{w:52,h:26,lueur:T>=tSixP2?1:0}); });
-      const n=nbDitGS(T,dits2); if(n) bulleNbGS(c,...BUL,n,{r:80,z:zoom(T,dits2[n-1],.45),lueur:T>=tSixP2?1:0});
-      if(T>=tArrete2) mainLeveeE(c,470,520,2,5,'#ffd43b',{lueur:.5});
+        if(u<=0){ if(main) mainToucheGS(c,TAS.x,TAS.y-224,1.1); return; }
+        const [px,py]=sautE([TAS.x,TAS.y-214],[tx,ty],u,140); briquePR(c,px,py,{w:GB.bw,h:GB.bh,lueur:T>=tSixP2?1:0}); });
+      const n=nbDitGS(T,dits2); if(n) bulleNbGS(c,...BUL,n,{r:104,z:zoom(T,dits2[n-1],.45),lueur:T>=tSixP2?1:0});
+      if(T>=tArrete2) mainLeveeE(c,436,392,2.1,5,'#ffd43b',{lueur:.5});
       tab.maj(); return; }
     if(T>=dem){ /* 01 : Paul demande six briques : une main et un doigt ; le mur et sa rangée de six places */
-      chantierPR(c); murPR(c,400,600,{posees:0,trou:true});
-      maconPR(c,860,640,1.1,'#1c7ed6');
-      if(T>=tSix1){ mainsGS(c,640,480,6,1.35,{manche:'#1c7ed6'}); bulleNbGS(c,640,130,6,{r:72,z:zoom(T,tSix1,.45)}); }
-      if(T>=tGarde1) penseePR(c,200,150,6,{z:zoom(T,tGarde1,.45)});
+      chantierPR(c); murG(c,190,690,1.2,{posees:0,trou:true});
+      maconPR(c,980,700,1.5,'#1c7ed6');
+      if(T>=tSix1){ mainsGS(c,660,600,6,1.75,{manche:'#1c7ed6'}); bulleNbGS(c,660,150,6,{r:96,z:zoom(T,tSix1,.45)}); }
+      if(T>=tGarde1) penseeG(c,240,180,1.45,6,{z:zoom(T,tGarde1,.45)});
       tab.maj(); return; }
     /* l'accroche : le chantier, le mur commencé, le tas, les brouettes, Paul */
-    chantierPR(c); murPR(c,330,600,{posees:2}); tasPR(c,700,600,{n:12});
-    brouettePR(c,140,640,'#e03131',{w:200}); brouettePR(c,560,660,'#2f9e44',{w:200});
-    if(T>=tPaul0) maconPR(c,900,640,1.1,'#1c7ed6',{bras:T>=tMacon0&&T<tMacon0+1.6?.6:0});
-    if(T>=tBriques0&&T<tPrendre0) briquePR(c,700,420,{lueur:1});
+    chantierPR(c); murG(c,144,690,1.1,{posees:2}); tasG(c,610,690,1.02,{n:12});
+    if(T>=tPaul0) maconPR(c,980,700,1.5,'#1c7ed6',{bras:T>=tMacon0&&T<tMacon0+1.6?.6:0});
+    if(T>=tBriques0&&T<tPrendre0) briquePR(c,610,420,{w:170,h:80,lueur:1});
     tab.maj();
   }
-  function bancPR(c){ c.fillStyle='#8b5a2b'; c.fillRect(40,yBanc-150,620,22); c.fillRect(60,yBanc-128,18,128); c.fillRect(620,yBanc-128,18,128); }
-  function cabanePR(c,x,yBas){ c.fillStyle='#a0663a'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.roundRect(x-130,yBas-230,260,230,6); c.fill(); c.stroke();
+  function bancPR(c){ c.fillStyle='#8b5a2b'; c.fillRect(-92,yBanc-104,784,24); c.fillRect(-76,yBanc-80,20,80); c.fillRect(656,yBanc-80,20,80); }
+  function cabanePR(c,x0,y0){ const x=0, yBas=0; c.save(); c.translate(x0,y0); c.scale(1.18,1.18); c.fillStyle='#a0663a'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.roundRect(x-130,yBas-230,260,230,6); c.fill(); c.stroke();
     c.fillStyle='#c92a2a'; c.beginPath(); c.moveTo(x-160,yBas-226); c.lineTo(x,yBas-330); c.lineTo(x+160,yBas-226); c.closePath(); c.fill();
-    c.fillStyle='#5c3317'; c.fillRect(x+20,yBas-150,80,150); }
+    c.fillStyle='#5c3317'; c.fillRect(x+20,yBas-150,80,150); c.restore(); }
 
-  /* Q1 (x < 470) : Paul montre sept ; trois brouettes l'une sous l'autre : rouge 8, bleue 7, verte 6 */
-  const BR3=[[230,235,'#e03131',8],[230,460,'#1c7ed6',7],[230,685,'#2f9e44',6]], BW={w:300,bw:58,bh:29};
-  function question1(c,T){ const enR=T>=r1; chantierPR(c,{sol:700});
-    BR3.forEach(([x,y,k,n],b)=>{ brouettePR(c,x,y,k,{w:300}); const P=placesBR(x,y,n,BW);
+  /* Q1 (x < 470) : Paul montre sept ; trois grandes brouettes : rouge 8 et verte 6 en haut, bleue 7 en bas */
+  const BR3=[[64,284,'#e03131',8],[270,700,'#1c7ed6',7],[490,284,'#2f9e44',6]], BW={w:316,bw:68,bh:34};
+  function question1(c,T){ const enR=T>=r1; chantierPR(c,{sol:560});
+    let doigt=null; BR3.forEach(([x,y,k,n],b)=>{ brouettePR(c,x,y,k,BW); const P=placesBR(x,y,n,BW);
       P.forEach(([px,py],i)=>{ let l=0;
-        if(enR&&b===1){ const {main}=trajetGS(T,i,touch4,dits4); if(T>=dits4[i]) l=T>=tSeptF1?1:.55; if(main) mainToucheGS(c,px,py-8,.85); }
+        if(enR&&b===1){ const {main}=trajetGS(T,i,touch4,dits4); if(T>=dits4[i]) l=T>=tSeptF1?1:.55; if(main) doigt=[px,py-8]; }
         if(enR&&b===0&&i===7&&T>=tRouge1) l=1;
-        briquePR(c,px,py,{w:58,h:29,lueur:l}); });
-      if(enR&&b===2&&T>=tVerte1){ const P8=placesBR(x,y,8,BW); briquePR(c,P8[6][0],P8[6][1],{w:58,h:29,vide:true}); anneauPR(c,P8[6][0],P8[6][1],48); }
-      if(enR&&b===0&&T>=tRouge1){ anneauPR(c,P[7][0],P[7][1],48); } });
-    if(enR){ const n=nbDitGS(T,dits4); if(n) bulleNbGS(c,420,345,n,{r:52,z:zoom(T,dits4[n-1],.45),lueur:T>=tSeptF1?1:0}); }
+        briquePR(c,px,py,{w:BW.bw,h:BW.bh,lueur:l}); });
+      if(enR&&b===2&&T>=tVerte1){ const P8=placesBR(x,y,8,BW); briquePR(c,P8[6][0],P8[6][1],{w:BW.bw,h:BW.bh,vide:true}); anneauPR(c,P8[6][0],P8[6][1],56); }
+      if(enR&&b===0&&T>=tRouge1){ anneauPR(c,P[7][0],P[7][1],56); } });
+    if(doigt) mainToucheGS(c,...doigt,.85); /* la main par-dessus les briques */
+    if(enR){ const n=nbDitGS(T,dits4); if(n) bulleNbGS(c,636,580,n,{r:84,z:Math.min(1.1,zoom(T,dits4[n-1],.45)),lueur:T>=tSeptF1?1:0}); }
   }
   /* Q2 (x < 470) : six maçons autour d'une table ; l'étagère des verres, loin ; la réponse : un verre devant chacun */
-  function question2(c,T){ const enR=T>=r2; chantierPR(c,{sol:560});
-    c.fillStyle='#e9ecef'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(20,40,200,22,4); c.fill(); c.stroke(); c.beginPath(); c.roundRect(20,130,200,22,4); c.fill(); c.stroke();
-    if(!(enR&&T>=tVerres2)) for(let k=0;k<4;k++){ verrePR(c,45+k*50,40,.8); verrePR(c,45+k*50,130,.8); }
-    c.fillStyle='#ffd8a8'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(40,500,420,60,12); c.fill(); c.stroke();
-    c.fillStyle='#8a5a2b'; c.fillRect(70,560,20,110); c.fillRect(410,560,20,110);
-    TAB.forEach(([x,y,s,k],i)=>{ if(i===5) return; maconPR(c,x,y+200*s,s,k); });
-    if(T>=tManger2) [[100,525],[200,520],[300,525],[400,520]].forEach(([x,y])=>{ c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.ellipse(x,y,32,12,0,0,7); c.fill(); c.stroke(); });
-    const [x5,y5,s5,k5]=TAB[5]; maconPR(c,x5,y5,s5,k5);
+  function question2(c,T){ const enR=T>=r2, servi=enR&&T>=tVerres2; chantierPR(c,{sol:560});
+    TAB.forEach(([x,s,k])=>maconPR(c,x,yTa+170*s,s,k));
+    /* la table, vue de face : le dessus, puis la nappe */
+    c.fillStyle='#e8a865'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-96,yTa+110,814,86,8); c.fill(); c.stroke(); c.fillStyle='#ffd8a8'; c.beginPath(); c.roundRect(-96,yTa,814,120,14); c.fill(); c.stroke();
+    if(T>=tManger2&&!servi){ /* la marmite du repas */ c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.beginPath(); c.roundRect(246,yTa+8,130,78,12); c.fill(); c.stroke(); c.beginPath(); c.roundRect(236,yTa-8,150,20,8); c.fill(); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.arc(311,yTa-14,9,0,7); c.fill(); }
+    if(!servi){ /* l'étagère des verres, loin de la table */ c.fillStyle='#e9ecef'; c.strokeStyle='#495057'; c.lineWidth=4; for(const y of [604,696]){ c.beginPath(); c.roundRect(800,y,340,16,4); c.fill(); c.stroke(); for(let k=0;k<4;k++) verrePR(c,848+k*82,y-2,1.3); } }
     if(!enR) return;
-    const TETES=TAB.map(([x,y,s],i)=>[x,i===5?tetePR(y5,s5):tetePR(y+200*s,s)]);
-    TETES.forEach(([x,y],i)=>{ if(T>=touch7[i]-.05&&T<touch7[i]+.6) mainToucheGS(c,x,y-30,.85); });
-    const n=nbDitGS(T,dits7); if(n&&T<tVerres2) bulleNbGS(c,400,100,n,{r:60,z:zoom(T,dits7[n-1],.45),lueur:T>=tSixF2?1:0});
-    if(T>=tVerres2){ const V=[[70,545],[160,545],[250,545],[340,545],[430,545],[300,650]];
-      V.forEach(([x,y],i)=>{ if(T>=tAvecCinq2&&T<tAvecSept2&&i===5){ verrePR(c,x,y,.9,{alpha:.25}); anneauPR(c,x,y-24,42); return; }
-        verrePR(c,x,y,.9,{lueur:T<tAvecCinq2?zoom(T,tVerres2+i*.25,.3)>0?.6:0:0}); });
-      if(T>=tAvecSept2){ verrePR(c,330,250,1,{lueur:.5}); anneauPR(c,330,226,48); }
-      bulleNbGS(c,400,100,6,{r:60,lueur:1}); }
+    TAB.forEach(([x,s],i)=>{ if(T>=touch7[i]-.05&&T<touch7[i]+.6) mainToucheGS(c,x,tetePR(yTa+170*s,s)-52*s,.8); });
+    const n=nbDitGS(T,dits7); if(n&&!servi) bulleNbGS(c,692,62,n,{r:46,z:Math.min(1.1,zoom(T,dits7[n-1],.45)),lueur:T>=tSixF2?1:0});
+    if(servi){ TAB.forEach(([x],i)=>{ const y=yTa+104;
+        if(T>=tAvecCinq2&&T<tAvecSept2&&i===5){ verrePR(c,x,y,1.8,{alpha:.25}); anneauPR(c,x,y-44,64); return; }
+        verrePR(c,x,y,1.8,{lueur:T<tAvecCinq2?zoom(T,tVerres2+i*.25,.3)>0?.6:0:0}); });
+      if(T>=tAvecSept2){ verrePR(c,930,668,2,{lueur:.5}); anneauPR(c,930,618,78); }
+      bulleNbGS(c,684,74,6,{r:52,lueur:1}); }
   }
 
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('07-question',w,k)-q2;
@@ -208,6 +208,7 @@ FILMS['prendre']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(((T>=q1&&T<voy)||(T>=q2&&T<ap))&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } /* cadrage rapproché */
       if(dansF) scene.x+=.32;
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
 
