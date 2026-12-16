@@ -9108,5 +9108,130 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-dv-cm2-division-sens-short": {
+    "question": [
+      "4 castors,",
+      "24 branches :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "28 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-division-multiplication-short": {
+    "question": [
+      "42 prises,",
+      "6 couleurs :"
+    ],
+    "accroche": "COMBIEN DE CHAQUE ?",
+    "calcul": [
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-division-posee-short": {
+    "question": [
+      "618 balles,",
+      "3 seaux :"
+    ],
+    "accroche": "COMBIEN PAR SEAU ?",
+    "calcul": [
+      [
+        "206 ?",
+        "jaune",
+        110
+      ],
+      [
+        "26 ?",
+        "jaune",
+        110
+      ],
+      [
+        "615 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-division-apres-virgule-short": {
+    "question": [
+      "9 kg de bambou,",
+      "4 pandas :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "2,25 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,1 kg ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-diviser-decimal-short": {
+    "question": [
+      "12,5 km",
+      "en 5 tours :"
+    ],
+    "accroche": "COMBIEN PAR TOUR ?",
+    "calcul": [
+      [
+        "25 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,5 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "7,5 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

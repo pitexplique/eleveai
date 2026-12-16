@@ -27447,5 +27447,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple"
+ },
+ "margo-dv-cm2-division-sens": {
+  "fichier": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-paysage-miniature.vignette.webp",
+  "titre": "Les biscuits de l'emballeuse : le sens de la division — Ti Margo — épisode 30 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_sens&display=simple"
+ },
+ "margo-dv-cm2-division-sens-short": {
+  "fichier": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-short.mp4",
+  "poster": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/30-cm2-division-sens/eleveai-maths-margo-dv-cm2-division-sens-short-miniature.vignette.webp",
+  "titre": "Les castors : le sens de la division — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_sens&display=simple"
+ },
+ "margo-dv-cm2-division-multiplication": {
+  "fichier": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-paysage-miniature.vignette.webp",
+  "titre": "Les porcelets du porcher : multiplier pour diviser — Ti Margo — épisode 31 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_lien_multiplication&display=simple"
+ },
+ "margo-dv-cm2-division-multiplication-short": {
+  "fichier": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-short.mp4",
+  "poster": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/31-cm2-division-multiplication/eleveai-maths-margo-dv-cm2-division-multiplication-short-miniature.vignette.webp",
+  "titre": "L'escalade : multiplier pour diviser — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_lien_multiplication&display=simple"
+ },
+ "margo-dv-cm2-division-posee": {
+  "fichier": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-paysage-miniature.vignette.webp",
+  "titre": "Les sacs du fermier : poser une division — Ti Margo — épisode 32 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_posee&display=simple"
+ },
+ "margo-dv-cm2-division-posee-short": {
+  "fichier": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-short.mp4",
+  "poster": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/32-cm2-division-posee/eleveai-maths-margo-dv-cm2-division-posee-short-miniature.vignette.webp",
+  "titre": "Le golf : poser une division — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_posee&display=simple"
+ },
+ "margo-dv-cm2-division-apres-virgule": {
+  "fichier": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-paysage-miniature.vignette.webp",
+  "titre": "Le tissu de la retoucheuse : diviser après la virgule — Ti Margo — épisode 33 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_decimale_posee&display=simple"
+ },
+ "margo-dv-cm2-division-apres-virgule-short": {
+  "fichier": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-short.mp4",
+  "poster": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/33-cm2-division-apres-virgule/eleveai-maths-margo-dv-cm2-division-apres-virgule-short-miniature.vignette.webp",
+  "titre": "Les pandas : diviser après la virgule — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_decimale_posee&display=simple"
+ },
+ "margo-dv-cm2-diviser-decimal": {
+  "fichier": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-paysage-miniature.vignette.webp",
+  "titre": "Les poissons du matelot : diviser un nombre décimal — Ti Margo — épisode 34 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_decimale_dividende&display=simple"
+ },
+ "margo-dv-cm2-diviser-decimal-short": {
+  "fichier": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-short.mp4",
+  "poster": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/34-cm2-diviser-decimal/eleveai-maths-margo-dv-cm2-diviser-decimal-short-miniature.vignette.webp",
+  "titre": "Le biathlon : diviser un nombre décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_decimale_dividende&display=simple"
  }
 }
