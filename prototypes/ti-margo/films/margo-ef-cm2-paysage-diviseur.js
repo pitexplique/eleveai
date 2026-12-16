@@ -161,9 +161,9 @@ FILMS['diviseur']=function(outils){
     enzoEF02P(c,250,690,1,{T,roule:T>=tRoule0?1:0});
     if(T>=tEnzo0) etiquetteME(c,'Enzo',250,110,56,{z:zoom(T,tEnzo0,.45),coul:BLEU});
     if(T>=tCant0) etiquetteME(c,'cantinier',560,110,52,{z:zoom(T,tCant0,.45),coul:VERT});
-    if(T>=tPains0) etiquetteME(c,'petits pains',640,370,46,{z:zoom(T,tPains0,.45),coul:ORANGE});
-    if(T>=tCuisson0) etiquetteME(c,'plaques de cuisson',870,290,42,{z:zoom(T,tCuisson0,.45),coul:'#495057'});
-    if(T>=tPleines0) etiquetteME(c,'toutes pleines',870,168,46,{z:zoom(T,tPleines0,.45),coul:ROSE,lueur:1});
+    if(T>=tPains0) etiquetteME(c,'petits pains',672,522,46,{z:zoom(T,tPains0,.45),coul:ORANGE});
+    if(T>=tCuisson0) etiquetteME(c,'plaques de cuisson',870,318,42,{z:zoom(T,tCuisson0,.45),coul:'#495057'});
+    if(T>=tPleines0) etiquetteME(c,'toutes pleines',870,212,46,{z:zoom(T,tPleines0,.45),coul:ROSE,lueur:1});
     tab.maj();
   }
 
