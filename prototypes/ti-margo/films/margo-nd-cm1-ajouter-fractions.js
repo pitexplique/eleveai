@@ -108,7 +108,7 @@ FILMS['ajouter-fractions']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rep=[phraseE('trois quarts de tour',[tTroisR,tQuartsR,mr('de'),mr('tour')])];
 
-  poserMiniature(outils,tCombienQ+1,`Combien${NBSP}<br>en tout${NBSP}?`,ardoiseMini([['2 quarts + 1 quart','#ffa94d'],[`en tout${NBSP}?`,'#ff8787']]));
+  poserMiniature(outils,tCombienQ+1,`Combien<br>en tout${NBSP}?`,ardoiseMini([['2 quarts','#ffa94d'],['+ 1 quart','#74c0fc'],[`=${NBSP}?`,'#ff8787']]));
   return { clips,FIN,titre:'Les quarts de tour de piste',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,

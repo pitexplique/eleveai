@@ -132,7 +132,7 @@ FILMS['droite-graduee']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rep=[phraseE(N('13 000')+NBSP+'mètres'+NBSP+'!',[tTreizeR])];
 
-  poserMiniature(outils,tOuQ+.8,`Où suis-je${NBSP}?`,ardoiseMini([['10 000 … 15 000','#ffd43b'],['3e graduation ?','#ff8787']]));
+  poserMiniature(outils,tOuQ+.8,`Où suis-je${NBSP}?`,ardoiseMini([[N('10 000'),'#ffd43b'],[`…${NBSP}?${NBSP}…`,'#ff8787'],[N('15 000'),'#ffd43b']]));
   return { clips,FIN,titre:'Le semi-marathon',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,

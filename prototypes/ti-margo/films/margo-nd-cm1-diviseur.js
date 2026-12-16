@@ -100,7 +100,7 @@ FILMS['diviseur']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rep=[phraseE('4'+NBSP+'équipes'+NBSP+'de'+NBSP+'7'+NBSP+'!',[tEquipes1])];
 
-  poserMiniature(outils,tSeulQ+.6,`Des équipes${NBSP}<br>de combien${NBSP}?`,ardoiseMini([['28 joueurs','#ffd43b'],['6 ? 7 ? 5 ?','#ff8787']]));
+  poserMiniature(outils,tSeulQ+.6,`Des équipes<br>de combien${NBSP}?`,ardoiseMini([['28 joueurs','#ffd43b'],['6 ? 7 ? 5 ?','#ff8787']]));
   return { clips,FIN,titre:'Les équipes du tournoi',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,

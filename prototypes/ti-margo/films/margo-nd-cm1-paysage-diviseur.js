@@ -37,6 +37,9 @@ function tasseNd02P(c,x,y,w=40,{lueur=0}={}){ const h=w*.85;
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.55*lueur})`; c.beginPath(); c.arc(x,y-h/2,w*.85,0,7); c.fill(); }
   c.strokeStyle='#1864ab'; c.lineWidth=w*.13; c.beginPath(); c.arc(x+w*.5,y-h*.55,w*.22,-Math.PI/2,Math.PI/2); c.stroke();
   c.fillStyle='#74c0fc'; c.beginPath(); c.roundRect(x-w/2,y-h,w,h,w*.18); c.fill(); c.strokeStyle='#1864ab'; c.lineWidth=3; c.stroke(); }
+/* Place de la tasse k dans le tas des 36 (Q1) : 11, 7, 12 et 6 tasses, jamais collées ; aucun rang ne donne un des choix 8, 5, 9 */
+function tasNd02P(k){ const R=[[11,-40,50],[7,10,70],[12,-48,46],[6,-20,84]]; let j=0; while(k>=R[j][0]){ k-=R[j][0]; j++; } const [,x0,pas]=R[j];
+  return [x0+k*pas+(pas>60?((k*5+j)%3-1)*9:0), 162+j*61-((k*7+j*3)%4)*4]; }
 /* Une PILE d'assiettes : (x, yBas), n assiettes, w ; lueur ; clignote (assiette seule) */
 function pileNd02P(c,x,y,n,w=56,{lueur=0}={}){ const e=11;
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*lueur})`; c.beginPath(); c.roundRect(x-w/2-12,y-n*e-22,w+24,n*e+30,14); c.fill(); }
@@ -135,8 +138,8 @@ FILMS['diviseur']=function(outils){
       ardoise(c); const enR=T>=r1, u=enR?douxE(entreE(T,tNeufR,tRangeesR+.4)):0;
       c.fillStyle='#a0703c'; c.fillRect(-80,350,580,22); c.fillStyle='#8a5a2b'; c.fillRect(-60,372,20,40); c.fillRect(460,372,20,40);
       if(T>=tTrente1) for(let k=0;k<36;k++){ const j=Math.floor(k/9), i=k%9;
-        const xT=-30+((k*41)%13)*38, yT=170+((k*17)%7)*26, xR=-30+i*58, yR=152+j*62;
-        tasseNd02P(c,xT+(xR-xT)*u,yT+(yR-yT)*u,36); }
+        const [xT,yT]=tasNd02P(k), xR=-30+i*58, yR=152+j*62;
+        tasseNd02P(c,xT+(xR-xT)*u,yT+(yR-yT)*u,32+4*u); }
       if(!enR){ if(T>=tTrente1) etiquetteME(c,'36 tasses',215,60,54,{z:zoom(T,tTrente1,.45),coul:BLEU});
         if(T>=tPleinesQ) etiquetteME(c,'rangées toutes pleines',215,470,50,{z:zoom(T,tPleinesQ,.45),coul:ORANGE});
         if(T>=tCombienQ) etiquetteME(c,`combien par rangée${NBSP}?`,215,580,50,{z:zoom(T,tCombienQ,.45),coul:ROSE,lueur:1}); }
