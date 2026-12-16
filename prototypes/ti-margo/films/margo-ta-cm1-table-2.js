@@ -100,7 +100,7 @@ FILMS['table-2']=function(outils){
     phrase:[ph('Combien',tComb),ph(`de cyclistes${NBSP}?`,mq('de'),mq('cyclistes'))],pause:pauseQ,
     choix:[['11','onze'],['20','vingt'],['18','dix-huit']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`18${NBSP}cyclistes`,t18)],suite:[] };
-  poserMiniature(outils,q-.3,'9 tandems,<br>? cyclistes',ardoiseMini([['1 tandem =','#ffd43b'],['2 cyclistes'],['9 × 2 = ?']]));
+  poserMiniature(outils,q-.3,'9 tandems,<br>? cyclistes',ardoiseMini([['1 tandem :','#ffd43b'],['2 cyclistes'],['9 × 2 = ?']],560,310));
   return { clips,FIN,titre:"Les tandems",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

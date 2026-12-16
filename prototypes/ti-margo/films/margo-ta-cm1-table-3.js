@@ -105,7 +105,7 @@ FILMS['table-3']=function(outils){
     phrase:[ph('Combien',tComb),ph(`de cornes${NBSP}?`,mq('de'),mq('cornes',2))],pause:pauseQ,
     choix:[['27','vingt-sept'],['12','douze'],['18','dix-huit']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`27${NBSP}cornes`,t27)],suite:[] };
-  poserMiniature(outils,q-.3,'9 tricératops,<br>? cornes',ardoiseMini([['1 tricératops :','#ffd43b'],['3 cornes'],['9 × 3 = ?']]));
+  poserMiniature(outils,q-.3,'9 tricératops,<br>? cornes',ardoiseMini([['1 tricératops :','#ffd43b'],['3 cornes'],['9 × 3 = ?']],560,310));
   return { clips,FIN,titre:"Les tricératops",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
