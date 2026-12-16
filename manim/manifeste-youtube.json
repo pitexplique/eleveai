@@ -172348,6 +172348,151 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-gs-compter",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_denombrer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-paysage-miniature.png",
+      "titre": "Les fruits de la marchande : compter jusqu'à 10 — Ti Margo — épisode 1 · Maths grande section",
+      "accroche": "Lucie est marchande de fruits. Avec Ti Margo, on compte ses citrons, ses melons et ses abricots.\n\nDans cette vidéo :\n• je touche chaque fruit une seule fois, et je le pousse de côté\n• le dernier nombre que je dis, c'est combien il y en a\n• le dé et les doigts, je les vois d'un coup d'œil\n\n⏸ 2 questions-pauses : l'enfant montre la réponse avec ses doigts, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach (on répond en touchant un nombre) : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_denombrer&display=simple\n\n🦎 Épisode 1 de Ti Margo d'EleveAI en grande section, série « Voir et compter jusqu'à 10 ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fruits de la marchande"
+        ],
+        [
+          "00:12",
+          "Je touche et je pousse chaque citron"
+        ],
+        [
+          "00:44",
+          "Attention : n'oublie aucun fruit"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:53",
+          "Le dé et les doigts, d'un coup d'œil"
+        ],
+        [
+          "02:18",
+          "Question 2"
+        ],
+        [
+          "03:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compter",
+        "compter jusqu'à 10",
+        "dénombrer",
+        "combien",
+        "les doigts",
+        "le dé",
+        "marchande de fruits",
+        "papillons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Lucie range ses melons : des gros et des petits. Combien de melons ?",
+          "choix": [
+            "4",
+            "6",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "Je touche chaque melon et je le pousse : un, deux, trois, quatre, cinq. Cinq melons ! Le gros compte pour un, comme le petit. Quatre, c'est quand on en oublie un ; six, quand on en compte un deux fois."
+        },
+        {
+          "t": "02:18",
+          "question": "Une cliente montre ses doigts : une main entière, et encore deux doigts. Combien d'abricots veut-elle ?",
+          "choix": [
+            "7",
+            "5",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "Une main entière, c'est cinq. Et encore un, six. Et encore un, sept. Sept abricots ! Cinq, c'est une seule main ; six, il manque un doigt."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ],
+      "url": "https://youtu.be/D9OxX2Tr7h4"
+    },
+    {
+      "id": "margo-gs-compter-short",
+      "notionId": "quantite",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_quantite_denombrer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-compter",
+      "fichier": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-short.mp4",
+      "miniature": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-short-miniature.png",
+      "titre": "Les papillons du jardin : combien ? — grande section #Shorts",
+      "accroche": "Des papillons se posent sur mes fleurs : des gros et des petits. Combien ? Montre-le avec tes doigts !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n👉 Et vous, les parents : levez une main et un doigt, et demandez-lui combien il y en a. Écrivez sa réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_denombrer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "compter",
+        "compter jusqu'à 10",
+        "dénombrer",
+        "combien",
+        "les doigts",
+        "le dé",
+        "marchande de fruits",
+        "papillons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Des papillons se posent sur mes fleurs : des gros et des petits. Combien de papillons ?",
+          "choix": [
+            "8",
+            "7",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "Je touche chaque papillon, et il s'envole : un, deux, trois, quatre, cinq, six, sept. Sept papillons ! Le gros compte pour un, comme le petit."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ],
+      "url": "https://youtube.com/shorts/UBWzp9VX49w"
     }
   ]
 }

@@ -27069,5 +27069,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=algorithmique&microId=ce2_algo_defi&display=simple"
+ },
+ "margo-gs-compter": {
+  "fichier": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-paysage.mp4",
+  "poster": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-paysage-miniature.vignette.webp",
+  "titre": "Les fruits de la marchande : compter jusqu'à 10 — Ti Margo — épisode 1 · Maths grande section",
+  "short": false,
+  "youtube": "D9OxX2Tr7h4",
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_denombrer&display=simple"
+ },
+ "margo-gs-compter-short": {
+  "fichier": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-short.mp4",
+  "poster": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/01-gs-compter/eleveai-maths-margo-gs-compter-short-miniature.vignette.webp",
+  "titre": "Les papillons du jardin : combien ? — grande section #Shorts",
+  "short": true,
+  "youtube": "UBWzp9VX49w",
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=quantite&microId=gs_quantite_denombrer&display=simple"
  }
 }

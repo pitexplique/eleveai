@@ -596,6 +596,8 @@ function playlistsDe(v, m) {
   if (/^cp/.test(k) && v.serie === "La belle écriture") return ["La belle écriture pour les droitiers"];
   const par = {
     // 28/11 : premiers dessins animés CP envoyés par l'API (Ti Margo, problèmes) : sans cette ligne, ils partaient dans « Maths seconde ».
+    // 16/12 : la grande section (maternelle), premières vidéos Ti Margo.
+    gs: ["Maths grande section"],
     cp: ["Maths CP"], ce1: ["Maths CE1"], ce2: ["Maths CE2"],
     cm1: ["Maths CM1"], cm2: ["Maths CM2"],
     "6e": ["Maths 6e", CRPE], "5e": ["Maths 5e", CRPE], "4e": ["Maths 4e", CRPE], "3e": ["Maths 3e", CRPE],
