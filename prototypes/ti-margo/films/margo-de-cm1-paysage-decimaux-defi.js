@@ -140,7 +140,7 @@ FILMS['decimaux-defi']=function(outils){
       piegeDe16P(c,T,'B',-45,525,['22,9 : encore','en dessous'],tB2,tB2+.3,tTo+.5,{taille:50}); piegeDe16P(c,T,'C',-45,648,['un livre de trop'],tC2,tC2+.3,tTa+.5,{taille:50}); }
     else if(T>=q2){ /* 22,1 kg, et des livres */
       const y=balanceDe16P(c,150,400,1.05,T>=tP2?`22,1${NBSP}kg`:''); valiseDe16P(c,150,y,250,165,'#d6336c');
-      if(T>=tLi-.2) for(let k=0;k<3;k++) livreDe16P(c,400,y-22-k*50,.86,['#2f9e44','#1c7ed6','#c2255c'][k]); et(c,T,tZl,`0,4${NBSP}kg`,438,y+68,36,VERT);
+      if(T>=tLi-.2) livreDe16P(c,443,y-25,.95,'#1c7ed6'); et(c,T,tLi,`1${NBSP}livre`,443,y-88,38,BLEU); et(c,T,tZl,`0,4${NBSP}kg`,443,y+40,38,VERT);
       et(c,T,tCb,'combien de livres',205,505,52,ROSE,1); et(c,T,tDp,`pour dépasser 23${NBSP}kg${NBSP}?`,205,625,44,ROSE,1); }
     else if(T>=rep1){ /* 23,4 − 0,4 = 23 */
       colonneDe16P(c,T,140,95,130,[{n:'23,4',t:rep1},{n:'23',t:tR}],{lueurs:{di:lu(T,tQd,tMo)}}); c.strokeStyle=RO; c.lineWidth=7; if(T>=tR){ c.beginPath(); c.moveTo(-60,330); c.lineTo(255,330); c.stroke(); }
