@@ -1,0 +1,107 @@
+# Construit le site sur GitHub (gratuit : dépôt public) et l'envoie tout fait
+# à Vercel, qui ne fait plus qu'héberger. But : supprimer la ligne « Build CPU
+# Minutes » de la facture Vercel (13,50 $ en décembre 2026, ~1,35 $ par push).
+# Marche à suivre pour Frédéric : docs/build-github.md
+#
+# ⛔ Production = `main` SEULEMENT. Le poste 2 pousse sur `poste2` : rien ici.
+# ⛔ Tant que le secret VERCEL_TOKEN n'existe pas, le workflow s'arrête en vert
+#    avec un avertissement, et Vercel continue de construire comme avant.
+
+name: Déploiement Vercel (build sur GitHub)
+
+on:
+  push:
+    branches: [main]
+    # Même règle que l'ignoreCommand de vercel.json (+ pub/, exclu par
+    # .vercelignore) : un push qui ne touche QUE ces chemins ne redéploie pas.
+    paths-ignore:
+      - "manim/**"
+      - "pub/**"
+      - "scripts/*.py"
+      - "scripts/*.ps1"
+  workflow_dispatch: {}
+
+# Deux pushes rapprochés : le second attend le premier (jamais deux
+# déploiements de production en même temps, jamais un déploiement coupé net).
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_CLI: vercel@latest
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Secrets présents ?
+        id: secrets
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::warning title=Déploiement GitHub inactif::Secrets VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID absents : rien n'est déployé ici, Vercel construit lui-même comme avant. Voir docs/build-github.md."
+            echo "pret=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "pret=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.pret == 'oui'
+
+      # Node provisoire, le temps de lire les réglages du projet Vercel.
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          node-version: 22
+
+      - name: Réglages et variables de production (vercel pull)
+        if: steps.secrets.outputs.pret == 'oui'
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+
+      # La version de Node choisie dans Vercel (Settings → General), pour
+      # construire exactement comme Vercel le faisait.
+      - name: Version de Node du projet Vercel
+        if: steps.secrets.outputs.pret == 'oui'
+        id: node
+        run: |
+          V=$(jq -r '.settings.nodeVersion // "22.x"' .vercel/project.json)
+          echo "Node du projet : $V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.pret == 'oui'
+        with:
+          node-version: ${{ steps.node.outputs.version }}
+          cache: npm
+
+      - name: Cache de Next (.next/cache)
+        if: steps.secrets.outputs.pret == 'oui'
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            next-${{ runner.os }}-
+
+      - name: Construction (vercel build)
+        if: steps.secrets.outputs.pret == 'oui'
+        env:
+          # La machine GitHub a ~7 Go : on laisse 6 Go à Node pour `next build`.
+          NODE_OPTIONS: --max-old-space-size=6144
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npx --yes "$VERCEL_CLI" build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+
+      - name: Mise en ligne (vercel deploy --prebuilt --prod)
+        if: steps.secrets.outputs.pret == 'oui'
+        run: |
+          URL=$(npx --yes "$VERCEL_CLI" deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}")
+          echo "Déployé : $URL"
+          echo "### ✅ En ligne : $URL" >> "$GITHUB_STEP_SUMMARY"
