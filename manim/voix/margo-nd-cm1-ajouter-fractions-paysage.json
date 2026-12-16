@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sana est modiste : elle fabrique des chapeaux à la main. Pour les décorer, elle coud des rubans.",
+  "01-huitiemes": "Elle mesure ses rubans en huitièmes de mètre : un mètre, c'est huit huitièmes.",
+  "02-ajouter": "Pour un chapeau, trois huitièmes de mètre. Pour un autre, deux huitièmes. En tout : trois huitièmes plus deux huitièmes, cinq huitièmes. J'ajoute les parts, comme trois pommes plus deux pommes.",
+  "03-piege": "Attention : ce ne sont pas des seizièmes ! Le dénominateur ne bouge pas : on compte toujours des huitièmes.",
+  "04-question": "Question ! Sana a sept huitièmes de mètre de ruban bleu. Elle en coud quatre huitièmes sur un chapeau. Combien lui en reste-t-il ? A : quatre huitièmes. B : onze huitièmes. C : trois huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept huitièmes moins quatre huitièmes, trois huitièmes : il reste trois parts. A, c'est ce qu'elle a cousu, pas ce qui reste. Et B a ajouté au lieu d'enlever !",
+  "05-question": "Question ! Sana coud cinq huitièmes de mètre de ruban vert, puis trois huitièmes de mètre. Combien en tout ? A : huit seizièmes de mètre. B : un mètre. C : deux huitièmes de mètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cinq huitièmes plus trois huitièmes, huit huitièmes : c'est le mètre entier ! A a ajouté les dénominateurs, et C a fait une soustraction.",
+  "06-appris": "Pour ajouter ou enlever des fractions de même dénominateur, je calcule avec les numérateurs, et le dénominateur ne change pas. Huit huitièmes, c'est un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

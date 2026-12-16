@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Aïcha est bouchère : elle découpe la viande et la pèse pour ses clients. Sa balance affiche un virgule trente-six kilo.",
+  "01-tableau": "Je range chaque chiffre dans le tableau : une unité, trois dixièmes, six centièmes.",
+  "02-valeur": "Le trois vaut trois dixièmes : zéro virgule trois. Le six vaut six centièmes : zéro virgule zéro six. Un virgule trente-six, c'est un, plus zéro virgule trois, plus zéro virgule zéro six.",
+  "03-meme-chiffre": "Un même chiffre ne vaut pas pareil selon sa place. Dans deux virgule vingt-deux : deux, zéro virgule deux, zéro virgule zéro deux.",
+  "04-question": "Question ! Le rôti coûte douze virgule quarante-cinq euros. Que vaut le chiffre quatre ? A : quatre. B : zéro virgule quatre. C : quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le quatre est juste après la virgule : quatre dixièmes, zéro virgule quatre euro. Quarante centimes ! A et C le placent avant la virgule.",
+  "05-question": "Question ! Pour un restaurant, Aïcha pèse huit virgule zéro quatre kilos de viande. Que vaut le chiffre quatre ? A : zéro virgule quatre. B : quatre. C : zéro virgule zéro quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le zéro est aux dixièmes, et le quatre aux centièmes : il vaut zéro virgule zéro quatre. A a oublié le zéro qui garde la place. Et B le met aux unités, où il y a huit !",
+  "06-appris": "La valeur d'un chiffre dépend de sa place. Juste après la virgule, des dixièmes ; ensuite, des centièmes. Un virgule trente-six, c'est un, plus trois dixièmes, plus six centièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

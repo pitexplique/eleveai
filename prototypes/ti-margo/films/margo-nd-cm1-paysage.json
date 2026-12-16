@@ -1,0 +1,17 @@
+{
+  "format": "paysage",
+  "voix": "margo-nd-cm1-{ep}-paysage",
+  "sons": "public/sons/margo-nd-cm1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-nd/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-nd-cm1-{ep}-paysage",
+  "episodes": {
+    "droite-graduee": "01",
+    "diviseur": "02",
+    "encadrer": "03",
+    "ajouter-fractions": "04",
+    "regrouper": "05",
+    "lire-decimal": "06",
+    "fraction-decimale": "07",
+    "valeur-chiffre": "08"
+  }
+}

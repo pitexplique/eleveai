@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est imprimeur : sa grosse machine imprime des affiches. Le compteur affiche quatre mille sept cent trente-huit affiches.",
+  "01-encadrer": "Hugo encadre ce nombre à la centaine : il est entre quatre mille sept cents et quatre mille huit cents. Quatre mille sept cents est plus petit, quatre mille huit cents est plus grand.",
+  "02-methode": "Pour la centaine juste avant, je garde les chiffres jusqu'aux centaines, et je remplace les autres par des zéros : quatre mille sept cents. Puis j'ajoute cent : quatre mille huit cents.",
+  "03-dizaine": "À la dizaine, c'est entre quatre mille sept cent trente et quatre mille sept cent quarante. Au millier, entre quatre mille et cinq mille.",
+  "04-question": "Question ! Le compteur affiche six mille deux cent quatre-vingt-cinq. Quel est l'encadrement à la centaine ? A : entre six mille deux cents et six mille trois cents. B : entre six mille deux cent quatre-vingts et six mille deux cent quatre-vingt-dix. C : entre six mille trois cents et six mille quatre cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je garde six mille deux cents, puis j'ajoute cent : six mille trois cents. B est un encadrement à la dizaine. Et C commence à six mille trois cents, qui est déjà plus grand que six mille deux cent quatre-vingt-cinq !",
+  "05-question": "Question ! Ce matin, Hugo a imprimé plus de trois mille neuf cent cinquante affiches, mais moins de quatre mille. Combien ? A : quatre mille dix. B : trois mille neuf cent soixante-dix-huit. C : quatre mille un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois mille neuf cent soixante-dix-huit est plus grand que trois mille neuf cent cinquante, et plus petit que quatre mille. A et C dépassent quatre mille : quatre mille un, c'est déjà trop, même de un !",
+  "06-appris": "Pour encadrer, je garde les premiers chiffres et je mets des zéros, puis j'ajoute dix, cent ou mille. Pour intercaler, le nombre doit être plus grand que le premier, et plus petit que le second.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

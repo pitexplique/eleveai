@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est conducteur d'engins : il construit une route neuve avec son rouleau compresseur. Le long du chantier, des piquets indiquent la distance en mètres.",
+  "01-nombres": "Sur son plan, la route est une demi-droite graduée. On lit zéro, mille, deux mille, trois mille. Entre deux nombres écrits, il y a cinq petits espaces.",
+  "02-pas": "Mille divisé par cinq, deux cents. Chaque petite graduation vaut deux cents : deux cents, quatre cents, six cents, huit cents.",
+  "03-lire": "Le rouleau est ici. Je pars de deux mille, et j'avance de trois petites graduations : deux mille plus trois fois deux cents, deux mille six cents mètres.",
+  "04-question": "Question ! Le camion-citerne de Karim est ici. Quel nombre repère-t-il ? A : mille deux. B : mille quatre cents. C : mille deux cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je pars de mille, et j'avance de deux graduations de deux cents : mille quatre cents mètres. A compte un par graduation, et C compte cent : une graduation vaut deux cents !",
+  "05-question": "Question ! Karim doit planter un piquet à deux mille huit cents mètres. À quel point ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux mille huit cents, c'est deux mille plus huit cents. Et huit cents, c'est quatre fois deux cents : quatre graduations. B avance de huit graduations, comme si chacune valait cent. Et A est parti de mille !",
+  "06-appris": "Sur une droite graduée, je trouve d'abord le pas : mille divisé par cinq, deux cents. Puis je pars du nombre écrit juste avant, et j'avance de graduation en graduation.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

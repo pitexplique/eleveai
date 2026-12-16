@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maëlle est céramiste : elle façonne des bols en terre, puis elle les cuit dans un grand four. Elle veut remplir ses plaques de cuisson sans laisser de trou.",
+  "01-ranger": "Elle a vingt-quatre bols. Par rangées de six : quatre rangées pleines, et il ne reste rien. Vingt-quatre divisé par six, quatre, reste zéro.",
+  "02-diviseur": "On dit que six est un diviseur de vingt-quatre : six fois quatre, vingt-quatre. Et quatre aussi est un diviseur de vingt-quatre.",
+  "03-reste": "Par rangées de cinq ? Quatre rangées pleines, et quatre bols tout seuls. Il reste quelque chose : cinq n'est pas un diviseur de vingt-quatre.",
+  "04-question": "Question ! Maëlle a trente-six tasses. Pour des rangées toutes pleines, combien de tasses par rangée ? A : huit. B : cinq. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Neuf fois quatre, trente-six : quatre rangées de neuf, toutes pleines. Par huit, il resterait quatre tasses. Et par cinq, il en resterait une.",
+  "05-question": "Question ! Maëlle range cinquante assiettes par piles de sept : sept piles, et il en reste une. Que peut-on dire ? A : sept n'est pas un diviseur de cinquante. B : sept est un diviseur de cinquante. C : cinquante est un diviseur de sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Il reste une assiette : le reste n'est pas zéro, donc sept n'est pas un diviseur de cinquante. B oublie le reste, et C dit tout à l'envers !",
+  "06-appris": "Un nombre est un diviseur d'un autre quand la division tombe juste, avec un reste de zéro. Six fois quatre, vingt-quatre : six et quatre sont des diviseurs de vingt-quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

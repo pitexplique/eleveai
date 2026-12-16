@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jade est grutière : depuis sa cabine, tout là-haut, elle soulève de lourdes charges. Son écran affiche la masse de chaque charge, en tonnes.",
+  "01-virgule": "Ce nombre a une virgule. À gauche, la partie entière : deux. À droite, la partie décimale : sept, cinq.",
+  "02-rangs": "Le premier chiffre après la virgule, ce sont les dixièmes. Le deuxième, les centièmes. Deux unités, sept dixièmes, cinq centièmes.",
+  "03-lire": "On le lit : deux unités et soixante-quinze centièmes. On dit aussi deux virgule soixante-quinze.",
+  "04-question": "Question ! L'écran affiche zéro virgule huit tonne. Comment lit-on ce nombre ? A : huit dixièmes. B : huit centièmes. C : huit unités. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un seul chiffre après la virgule : ce sont des dixièmes. Huit dixièmes de tonne. Pour des centièmes, il faudrait deux chiffres. Et la partie entière est zéro : pas huit unités !",
+  "05-question": "Question ! À la radio, on annonce à Jade trois unités et cinq centièmes de tonne. Quel nombre doit-elle lire sur l'écran ? A : trois virgule cinq. B : cinq virgule zéro trois. C : trois virgule zéro cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois unités, aucun dixième, cinq centièmes : trois virgule zéro cinq. Le zéro garde la place des dixièmes. A, ce sont cinq dixièmes, et B a tout inversé.",
+  "06-appris": "À gauche de la virgule, la partie entière. Juste après, les dixièmes, puis les centièmes. Et un zéro garde la place quand il n'y a pas de dixièmes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
