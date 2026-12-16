@@ -44,8 +44,8 @@ FILMS['ranger']=function(outils){
 
   /* ---------- dessins locaux (suffixe RA) ---------- */
   const halo=(c,x,y,rx,ry,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.55*Math.min(1,l)})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); };
-  function champRA(c,{sol=560,plants=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
-    c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,80,50,0,7); c.fill();
+  function champRA(c,{sol=560,plants=true,soleil=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
+    if(soleil){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,80,50,0,7); c.fill(); }
     c.fillStyle='#d8f5a2'; c.fillRect(-200,sol-120,1456,140); c.fillStyle='#c08552'; c.fillRect(-200,sol,1456,600);
     c.strokeStyle='rgba(92,51,23,.35)'; c.lineWidth=5; for(let k=0;k<4;k++){ c.beginPath(); c.moveTo(-200,sol+30+k*50); c.lineTo(1256,sol+30+k*50); c.stroke(); }
     if(plants) for(let x=40;x<1080;x+=120){ c.strokeStyle='#2f9e44'; c.lineWidth=6; c.beginPath(); c.moveTo(x,sol); c.lineTo(x,sol-110); c.stroke();
@@ -124,7 +124,7 @@ FILMS['ranger']=function(outils){
   }
   /* Q1 (x < 470) : trois paniers en vrac : rouge (6), bleu (1), vert (3) ; la réponse les range bleu, vert, rouge */
   const P1=[{n:6,coul:'#e03131',p:[440,330],b:[640,220],fin:[600,700],d:dR,t:tR},{n:1,coul:'#1c7ed6',p:[240,700],b:[432,620],fin:[40,700],d:dB,t:tB},{n:3,coul:'#2f9e44',p:[40,330],b:[232,220],fin:[320,700],d:dV,t:tV}];
-  function question1(c,T){ const enR=T>=r1, W=240; champRA(c,{sol:560,plants:false});
+  function question1(c,T){ const enR=T>=r1, W=240; champRA(c,{sol:560,plants:false,soleil:false});
     P1.forEach((P,i)=>{ /* le rouge et le bleu d'abord ; le vert avance, puis descend entre les deux */
       const t0=tUneF1-.2+(i===2?.7:0), ux=enR?douxE(entreE(T,t0,t0+.8)):0, uy=enR?douxE(entreE(T,t0+(i===2?.6:0),t0+(i===2?1.4:.9))):0;
       const x=lerp(P.p[0],P.fin[0],ux), y=lerp(P.p[1],P.fin[1],uy);
@@ -133,7 +133,7 @@ FILMS['ranger']=function(outils){
       const pl=placesRA(x,y-W*.45+6,P.n,W*.15); P.t.forEach((tt,k)=>{ if(T>=tt-.05&&T<tt+.55&&ux===0){ if(i===0&&k>2){ c.save(); c.translate(pl[k][0]+20,pl[k][1]-6); c.rotate(1.7); mainToucheGS(c,0,0,.85); c.restore(); } else mainToucheGS(c,pl[k][0]+4,pl[k][1]-18,.9); } });
       const n=nbDitGS(T,P.d); if(n) bulleNbGS(c,lerp(P.b[0],P.fin[0],ux),lerp(P.b[1],346,uy),n,{r:54,z:zoom(T,P.d[n-1],.45),lueur:T>=tUneF1?1:0}); }); }
   /* Q2 : deux cagettes rangées, la place vide au milieu ; trois cagettes en bas : jaune (5), violette (9), orange (1) */
-  function question2(c,T){ const enR=T>=r2; champRA(c,{sol:560,plants:false});
+  function question2(c,T){ const enR=T>=r2; champRA(c,{sol:560,plants:false,soleil:false});
     const W=250, yH=330;
     cagetteRA(c,40,yH,W,'#a0663a',2,{lueur:enR&&T>=tDeuxR2&&T<tCinqR2?1:0}); cagetteRA(c,596,yH,W,'#a0663a',7,{lueur:enR&&T>=tSeptR2&&T<tMilieu2?1:0});
     if(T>=tDeuxQ2) bulleNbGS(c,40,64,2,{r:50,z:Math.min(1.1,zoom(T,tDeuxQ2,.45)),lueur:enR&&T>=tDeuxR2&&T<tCinqR2?1:0});
