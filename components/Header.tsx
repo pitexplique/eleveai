@@ -526,7 +526,9 @@ export default function Header() {
   }, [eleve]);
   const eleveClasse = eleve?.classe?.toUpperCase() ?? null;
   const typeUtilisateur = eleve?.type_utilisateur ?? null;
-  const isProf = typeUtilisateur === "prof";
+  // L'AED (assistant d'éducation, 16/12/2026) suit des classes comme un prof.
+  const isAed = typeUtilisateur === "aed";
+  const isProf = typeUtilisateur === "prof" || isAed;
   const isPrincipal = typeUtilisateur === "principal" || typeUtilisateur === "boss";
   const isStaff = isProf || isPrincipal;
   const dashboardHref = isPrincipal
@@ -541,11 +543,13 @@ export default function Header() {
   // et l'identité attend qu'on ouvre son propre menu.
   const dashboardSousTitre = isPrincipal
     ? "Chef d'établissement"
-    : isProf
-      ? "Enseignant"
-      : eleveClasse
-        ? `Élève · ${eleveClasse}`
-        : "Élève";
+    : isAed
+      ? "Assistant d'éducation"
+      : isProf
+        ? "Enseignant"
+        : eleveClasse
+          ? `Élève · ${eleveClasse}`
+          : "Élève";
 
 
   // Le guide de survie de SA classe — et le sommaire quand sa classe en a

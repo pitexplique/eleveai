@@ -16,7 +16,9 @@ const RESEND_COOLDOWN_SECONDS = 30;
 const INDEPENDENT_ETABLISSEMENT_CODE = "INDEPENDANT";
 const ADMIN_EMAIL = "eleveai974@gmail.com";
 
-type UserEmailType = "prof" | "eleve" | "parent" | "perso" | "admin";
+// « aed » (16/12/2026) : assistant d'éducation. Il suit des classes comme un
+// prof (Mes classes, tableau de bord prof) ; même validation qu'un prof.
+type UserEmailType = "prof" | "aed" | "eleve" | "parent" | "perso" | "admin";
 
 // ⭐ 04/12/2026 — Frédéric : AUCUN message sur l'adresse e-mail du prof à la
 // connexion (ni « académique », ni « personnelle »). Une adresse
@@ -24,6 +26,7 @@ type UserEmailType = "prof" | "eleve" | "parent" | "perso" | "admin";
 
 const PROFILE_OPTIONS: { value: Exclude<UserEmailType, "admin">; label: string }[] = [
   { value: "prof", label: "Professeur" },
+  { value: "aed", label: "AED (assistant d'éducation)" },
   { value: "parent", label: "Parent" },
   { value: "eleve", label: "Élève" },
   { value: "perso", label: "Adulte / personnel" },
@@ -201,7 +204,7 @@ export default function SignInClient({
     const e = params.get("email");
     if (e) setEmail(e);
     const t = params.get("type");
-    if (t === "prof" || t === "parent" || t === "eleve" || t === "perso") {
+    if (t === "prof" || t === "aed" || t === "parent" || t === "eleve" || t === "perso") {
       setTypeUtilisateur(t);
       setProfilDepuisUrl(true);
     }
@@ -303,7 +306,7 @@ export default function SignInClient({
       if (!destination) marquerBienvenue(type);
       // ⭐ 04/12/2026 — un PROF déjà inscrit arrive sur SON espace
       // (/dashboard-prof : premiers pas, à surveiller, préparer ma séance).
-      router.push(destination ?? (type === "prof" ? (nouveauCompte ? "/prof/classes" : "/dashboard-prof") : "/accueil"));
+      router.push(destination ?? (type === "prof" || type === "aed" ? (nouveauCompte ? "/prof/classes" : "/dashboard-prof") : "/accueil"));
     }
   };
 
@@ -792,7 +795,7 @@ export default function SignInClient({
 
       // 👩‍🏫 Prof non académique : un e-mail à l'admin pour le valider
       // (jamais au prof). Le serveur décide ; un échec ne bloque rien.
-      if (profile.type_utilisateur === "prof") {
+      if (profile.type_utilisateur === "prof" || profile.type_utilisateur === "aed") {
         fetch("/api/prof-a-valider", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1358,7 +1361,7 @@ export default function SignInClient({
                                 setErrorMsg(null);
                               }}
                               disabled={loading}
-                              className={`rounded-lg border px-3 py-2 text-left text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                              className={`rounded-lg border px-3 py-2 text-left text-sm font-semibold transition [&:last-child:nth-child(odd)]:col-span-2 disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
                                   ? "border-emerald-500 bg-white text-emerald-800"
                                   : "border-emerald-200 bg-white/60 text-slate-700 hover:border-emerald-400"

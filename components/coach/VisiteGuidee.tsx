@@ -144,7 +144,7 @@ type Boite = { top: number; left: number; width: number; height: number };
 
 export default function VisiteGuidee() {
   const { eleve, pret } = useEleve();
-  const estProf = ["prof", "principal", "boss"].includes(eleve?.type_utilisateur ?? "");
+  const estProf = ["prof", "aed", "principal", "boss"].includes(eleve?.type_utilisateur ?? "");
   // Une bulle dont l'élément manque (notion sans vidéo) est sautée AU MOMENT
   // d'y passer : les boutons Vidéo arrivent de Supabase après l'ouverture.
   const etapes = ETAPES;

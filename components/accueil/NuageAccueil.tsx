@@ -130,7 +130,7 @@ export default function NuageAccueil() {
       ? "visiteur"
       : eleve.type_utilisateur === "eleve"
         ? "eleve"
-        : ["prof", "principal", "boss"].includes(eleve.type_utilisateur ?? "")
+        : ["prof", "aed", "principal", "boss"].includes(eleve.type_utilisateur ?? "")
           ? "prof"
           : "autre";
 

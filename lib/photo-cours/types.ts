@@ -36,7 +36,7 @@ export type PublicPhoto = "prof" | "eleve" | "parent";
 
 /** Le public déduit du COMPTE, jamais d'un paramètre du navigateur. */
 export function publicDuCompte(typeUtilisateur: string | null | undefined): PublicPhoto {
-  if (typeUtilisateur === "prof" || typeUtilisateur === "principal") return "prof";
+  if (typeUtilisateur === "prof" || typeUtilisateur === "aed" || typeUtilisateur === "principal") return "prof";
   if (typeUtilisateur === "parent") return "parent";
   return "eleve";
 }

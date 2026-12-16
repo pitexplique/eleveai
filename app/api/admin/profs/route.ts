@@ -7,7 +7,7 @@
 //
 // GET  : les comptes prof non académiques (à valider, puis déjà validés).
 // POST : { id, valide: boolean } → met prof_valide, seulement sur un compte
-//        type_utilisateur = "prof". Rien d'autre n'est modifié.
+//        type_utilisateur = "prof" ou "aed" (16/12). Rien d'autre n'est modifié.
 // ⛔ Admin seulement : cookie admin signé (comme /api/admin/code-6-chiffres).
 
 import { NextResponse } from "next/server";
@@ -38,7 +38,7 @@ export async function GET() {
   const { data, error } = await db
     .from("users_email")
     .select("id, email, nom, created_at, prof_valide")
-    .eq("type_utilisateur", "prof")
+    .in("type_utilisateur", ["prof", "aed"])
     .order("created_at", { ascending: false })
     .limit(500);
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
@@ -67,13 +67,13 @@ export async function POST(req: Request) {
     .from("users_email")
     .select("prof_valide")
     .eq("id", id)
-    .eq("type_utilisateur", "prof")
+    .in("type_utilisateur", ["prof", "aed"])
     .maybeSingle();
   const { data, error } = await db
     .from("users_email")
     .update({ prof_valide: valide })
     .eq("id", id)
-    .eq("type_utilisateur", "prof")
+    .in("type_utilisateur", ["prof", "aed"])
     .select("id, email, nom, prof_valide");
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
   if (!data?.length) {

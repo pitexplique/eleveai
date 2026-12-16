@@ -3479,7 +3479,7 @@ function handleInputKeyDown(
               </div>
               {/* 📤 24/11 — le prof envoie CETTE séance (micros cochées) à sa
                   classe : « Mes classes » s'ouvre avec la séance prête. */}
-              {eleve?.type_utilisateur === "prof" && (
+              {(eleve?.type_utilisateur === "prof" || eleve?.type_utilisateur === "aed") && (
                 <button
                   type="button"
                   onClick={() =>

@@ -239,7 +239,7 @@ export default function FicheCoursClient({
   const hrefPdf = `${DOSSIER_PDF}/${fichierPdf}`;
   const { eleve } = useEleve();
   const role = eleve?.type_utilisateur ?? null;
-  const estStaff = role === "prof" || role === "principal" || role === "boss";
+  const estStaff = role === "prof" || role === "aed" || role === "principal" || role === "boss";
   const estEleveConnecte = !!eleve && !estStaff;
   // Primitives stables pour les dépendances d'effets (jamais l'objet entier).
   const connecte = !!eleve;

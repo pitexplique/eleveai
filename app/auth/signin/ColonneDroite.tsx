@@ -27,15 +27,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Building2, GraduationCap, IdCard, KeyRound, Mail, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Building2, ClipboardCheck, GraduationCap, IdCard, KeyRound, Mail, Sparkles, Users } from "lucide-react";
 
-type Profil = "eleve" | "parent" | "prof" | "perso";
-type Choix = "eleve" | "parent" | "prof" | "chef";
+type Profil = "eleve" | "parent" | "prof" | "aed" | "perso";
+type Choix = "eleve" | "parent" | "prof" | "aed" | "chef";
 
 const CHOIX: { cle: Choix; libelle: string; Icone: typeof Users; actif: string }[] = [
   { cle: "eleve", libelle: "Élève", Icone: Sparkles, actif: "bg-emerald-600 text-white ring-emerald-600" },
   { cle: "parent", libelle: "Parent", Icone: Users, actif: "bg-sky-700 text-white ring-sky-700" },
   { cle: "prof", libelle: "Prof", Icone: GraduationCap, actif: "bg-violet-700 text-white ring-violet-700" },
+  // ⭐ 16/12/2026 — Frédéric : un profil « AED » (assistant d'éducation).
+  { cle: "aed", libelle: "AED", Icone: ClipboardCheck, actif: "bg-amber-600 text-white ring-amber-600" },
   { cle: "chef", libelle: "Chef d'établissement", Icone: Building2, actif: "bg-slate-800 text-white ring-slate-800" },
 ];
 
@@ -60,7 +62,7 @@ function Ligne({ children, couleur }: { children: ReactNode; couleur: string }) 
 }
 
 function choixDe(profil: string): Choix | null {
-  return profil === "eleve" || profil === "parent" || profil === "prof" ? profil : null;
+  return profil === "eleve" || profil === "parent" || profil === "prof" || profil === "aed" ? profil : null;
 }
 
 export default function ColonneDroite({
@@ -107,7 +109,7 @@ export default function ColonneDroite({
                 type="button"
                 aria-pressed={on}
                 onClick={() => choisir(cle)}
-                className={`flex min-h-[3.25rem] items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-sm font-black leading-tight shadow-sm ring-2 transition ${
+                className={`flex min-h-[3.25rem] items-center [&:last-child:nth-child(odd)]:col-span-2 justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-sm font-black leading-tight shadow-sm ring-2 transition ${
                   on ? actif : "bg-white text-slate-700 ring-slate-200 hover:ring-slate-400"
                 }`}
               >
@@ -192,6 +194,26 @@ export default function ColonneDroite({
             </>
           )}
 
+          {vu === "aed" && (
+            <>
+              <div className="flex items-center gap-3">
+                <Image src="/ti-margo/animations/encouragement.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
+                <div>
+                  <p className="text-2xl font-black leading-snug text-slate-900">Les élèves que vous accompagnez</p>
+                  <p className="font-bold text-slate-700">En étude, en salle info, au CDI : chacun s&apos;entraîne à son niveau.</p>
+                </div>
+              </div>
+              <ul className="mt-3 space-y-1.5 text-base font-bold text-slate-700">
+                <Ligne couleur="text-amber-700">Vos classes, élève par élève, notion par notion</Ligne>
+                <Ligne couleur="text-amber-700">Le coach corrige tout de suite, vous aidez qui bloque</Ligne>
+                <Ligne couleur="text-amber-700">La vidéo de Ti Margo quand une notion ne passe pas</Ligne>
+              </ul>
+              <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-bold text-amber-900 ring-1 ring-amber-200">
+                Après l&apos;inscription, vous arrivez sur « Mes classes » : vous créez la classe et imprimez les cartes de connexion des élèves.
+              </p>
+            </>
+          )}
+
           {vu === "chef" && (
             <>
               <div className="flex items-center gap-3">
@@ -264,7 +286,7 @@ function ColonneConnexion({ tu, chiffres }: { tu: boolean; chiffres: ReactNode }
           {[
             { Icone: Sparkles, couleur: "bg-emerald-600", qui: "Élève", texte: "ta séance reprend, et la notion du jour t’attend" },
             { Icone: Users, couleur: "bg-sky-700", qui: "Parent", texte: "ce que vos enfants ont travaillé cette semaine" },
-            { Icone: GraduationCap, couleur: "bg-violet-700", qui: "Prof", texte: "vos classes, et la notion du jour à projeter" },
+            { Icone: GraduationCap, couleur: "bg-violet-700", qui: "Prof ou AED", texte: "vos classes, et la notion du jour à projeter" },
           ].map(({ Icone, couleur, qui, texte }) => (
             <li key={qui} className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
               <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${couleur}`}>

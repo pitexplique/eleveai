@@ -46,7 +46,7 @@ export async function POST(req: Request) {
 
   const aSignaler =
     !!profil &&
-    profil.type_utilisateur === "prof" &&
+    (profil.type_utilisateur === "prof" || profil.type_utilisateur === "aed") &&
     !profil.prof_valide &&
     !estAdresseAcademique(profil.email) &&
     !!profil.created_at &&

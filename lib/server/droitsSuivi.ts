@@ -108,7 +108,7 @@ export async function tableauDeBordLimite(
 ): Promise<boolean> {
   if (!limitesGratuitActives()) return false;
   if (session.code_etablissement !== ETABLISSEMENT_INDEPENDANT) return false;
-  if (session.type_utilisateur === "prof" || session.type_utilisateur === "principal") return false;
+  if (session.type_utilisateur === "prof" || session.type_utilisateur === "aed" || session.type_utilisateur === "principal") return false;
   const d = await droitsDeLEleve(admin, session.code_etablissement, session.code_utilisateur);
   return d.formule === "gratuit";
 }

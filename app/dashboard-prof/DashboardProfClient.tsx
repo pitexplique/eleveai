@@ -140,7 +140,7 @@ function matiereLabel(matiere: string | null | undefined) {
 
 function isProfAllowed(user: UserSession | null) {
   const t = user?.type_utilisateur;
-  return t === "prof" || t === "principal" || t === "boss";
+  return t === "prof" || t === "aed" || t === "principal" || t === "boss";
 }
 
 function PctBadge({ pct }: { pct: number | null }) {
