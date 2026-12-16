@@ -132,7 +132,7 @@ FILMS['lire-decimal']=function(outils){
     choix:[[`3${NBSP}unités<br>et 46${NBSP}dixièmes`,tq('A'),tq('trois',2)],[`3${NBSP}unités, 4${NBSP}dixièmes<br>et 6${NBSP}centièmes`,tq('B'),tq('trois',3)],[`34${NBSP}unités<br>et 6${NBSP}dixièmes`,tq('C'),tq('trente-quatre')]],
     tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[phraseE('trois unités, quatre',[tTroisR,mr('unités'),tQuatR]),phraseE('dixièmes, six centièmes',[mr('dixièmes'),tSixR,mr('centièmes')])],suite:[] };
 
-  poserMiniature(outils,tQue+1,`Que vaut<br>chaque chiffre${NBSP}?`,ardoiseMini([['3,46 m','#8ce99a'],[`3 ? 4 ? 6 ?`,'#ff8787']]));
+  poserMiniature(outils,tQue+1,`Que vaut<br>chaque chiffre${NBSP}?`,ardoiseMini([[`${NBSP}3,46${NBSP}m${NBSP}`,'#8ce99a'],[`3 ? 4 ? 6 ?`,'#ff8787']]));
   return { clips,FIN,titre:"Le crocodile du fleuve",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

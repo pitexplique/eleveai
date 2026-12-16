@@ -110,8 +110,8 @@ FILMS['regrouper']=function(outils){
       [[500,400],[590,392],[680,400],[545,372],[640,370]].forEach(([x,y],k)=>quartNd05(c,x,y,62,Math.PI*1.05+k*.18));
       glaciereNd05(c,590,590,330,170);
       if(T<tOr0) et(c,T,tMi,'la mi-temps',528,90,66,BLEU,1);
-      if(T>=tOr0){ c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(300,20,456,300,26); c.fill(); c.strokeStyle='#f8f9fa'; c.lineWidth=5; c.stroke();
-        orangeNd05(c,430,170,105,4,{z:zoom(T,tOr0,.4),ecarte:entreE(T,tQ0,tQ0+.5)}); if(T>=tQ0) ecrire(c,'en 4',650,172,76*Math.min(1.05,zoom(T,tQ0,.4)),J); } }
+      if(T>=tOr0){ c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(284,20,490,300,26); c.fill(); c.strokeStyle='#f8f9fa'; c.lineWidth=5; c.stroke();
+        orangeNd05(c,426,170,94,4,{z:zoom(T,tOr0,.4),ecarte:entreE(T,tQ0,tQ0+.5)}); if(T>=tQ0) ecrire(c,'en 4',660,172,76*Math.min(1.05,zoom(T,tQ0,.4)),J); } }
     else if(aToi){ terrainNd05(c); /* à toi : 1 + 3/4 = …/4 ? */
       et(c,T,tToi,`À toi${NBSP}!`,175,70,58,ORANGE);
       if(T>=tUneC) orangeNd05(c,400,285,118,4,{z:zoom(T,tUneC,.4)}); if(T>=tTroisC) orangeNd05(c,760,285,118,3,{z:zoom(T,tTroisC,.4)});
@@ -144,7 +144,7 @@ FILMS['regrouper']=function(outils){
     choix:[[fracNd05(6,4)+dO,tq('A'),tq('six')],[fracNd05(5,4)+dO,tq('B'),tq('cinq')],[fracNd05(14,4)+dO,tq('C'),tq('quatorze')]],
     tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE("quatorze quarts d'orange",[tQuat,mr('quarts',4),mr("d'orange")])],suite:[] };
 
-  poserMiniature(outils,tComb+1,`Combien<br>de quarts${NBSP}?`,ardoiseMini([['3 oranges','#ffa94d'],['+ 2 quarts','#74c0fc'],[`= ? quarts`,'#ff8787']]));
+  poserMiniature(outils,tComb+1,`Combien<br>de quarts${NBSP}?`,ardoiseMini([['3 oranges','#ffa94d'],['+ 2 quarts','#74c0fc'],[`= ? quarts`,'#ff8787']],360,310));
   return { clips,FIN,titre:"Les quarts d'orange de la mi‑temps",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

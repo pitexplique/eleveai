@@ -118,7 +118,7 @@ FILMS['valeur-chiffre']=function(outils){
     choix:[[`2${NBSP}dixièmes<br>de seconde`,tq('A'),tq('deux',2)],[`2${NBSP}centièmes<br>de seconde`,tq('B'),tq('deux',3)],[`2${NBSP}secondes`,tq('C'),tq('deux',4)]],
     tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[phraseE('deux dixièmes',[tDeuxD,mr('dixièmes')]),phraseE('de seconde',[mr('de'),mr('seconde')])],suite:[] };
 
-  poserMiniature(outils,tDeuxQ+1,`Que vaut<br>le chiffre 2${NBSP}?`,ardoiseMini([['14,28 s','#ffd43b'],[`2 = ?`,'#ff8787']]));
+  poserMiniature(outils,tDeuxQ+1,`Que vaut<br>le chiffre 2${NBSP}?`,ardoiseMini([['14,28 s','#ffd43b'],[`le 2 vaut ?`,'#ff8787']]));
   return { clips,FIN,titre:"Le chrono du 100 mètres",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
