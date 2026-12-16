@@ -61,48 +61,50 @@ FILMS['doubles']=function(outils){
     c.fillStyle='#a9713a'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; c.beginPath(); c.roundRect(40,60,230,150,8); c.fill(); c.stroke(); c.strokeStyle='#dee2e6'; c.lineCap='round'; for(const [x,h] of [[80,90],[120,72],[160,56]]){ c.lineWidth=11; c.beginPath(); c.moveTo(x,92); c.lineTo(x,92+h); c.stroke(); c.lineWidth=6; c.beginPath(); c.arc(x,88,9,0,7); c.stroke(); } c.strokeStyle='#e03131'; c.lineWidth=14; c.beginPath(); c.moveTo(222,86); c.lineTo(222,126); c.stroke(); c.strokeStyle='#dee2e6'; c.lineWidth=7; c.beginPath(); c.moveTo(222,130); c.lineTo(222,180); c.stroke(); c.lineCap='butt'; }
   const mainMC=(c,x,y,s,n,l=0,droite=true,coul='#1c7ed6')=>mainLeveeE(c,x,y,s,n,coul,{lueur:l,droite});
   const GRIS='#868e96';
-  /* le tas des dix roues neuves : 4, 3, 2 et 1 */
-  const TAS=[]; for(let l=0;l<4;l++) for(let k=0;k<4-l;k++) TAS.push([306+l*26+k*52,470-l*45]);
+  /* le tas des dix roues neuves : 3, 3, 3 et 1 (jamais deux files de cinq : ce serait la réponse) */
+  const TAS=[]; for(let l=0;l<3;l++) for(let k=0;k<3;k++) TAS.push([474+k*91,652-l*92]); TAS.push([565,376]);
 
-  const VOIT={x:330,y:70,w:250,h:570,n:2,pw:54,ph:110,type:'voiture',coul:'#ff6b6b'};
-  const CAM3={x:290,y:56,w:220,h:600,n:3,pw:50,ph:96,type:'camion',coul:'#51cf66'};
-  const CAM4={x:235,y:138,w:150,h:384,n:4,pw:38,ph:64,type:'camion',coul:'#ff922b'};
-  const REM={x:142,y:124,w:96,h:420,n:5,pw:34,ph:62,type:'remorque'};
-  const VMINI={x:132,y:330,w:104,h:232,n:2,pw:26,ph:50,type:'voiture',coul:'#ff6b6b'};
+  const VOIT={x:330,y:70,w:250,h:570,n:2,pw:70,ph:136,type:'voiture',coul:'#ff6b6b'};
+  const CAM3={x:290,y:56,w:204,h:610,n:3,pw:66,ph:118,type:'camion',coul:'#51cf66'};
+  const CAM4={x:318,y:46,w:236,h:654,n:4,pw:88,ph:114,type:'camion',coul:'#ff922b'};
+  const REM={x:230,y:104,w:160,h:596,n:5,pw:76,ph:96,type:'remorque'};
+  const VMINI={x:64,y:296,w:150,h:350,n:2,pw:44,ph:82,type:'voiture',coul:'#ff6b6b'};
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=ap){ solMC(c); const X=[132,396,660,924], N=[2,3,4,5], ici=T>=tCompt?-1:A.filter(a=>T>=a[0]-.2).length-1;
-      const p=T>=tCompt?.35+.35*Math.sin((T-tCompt)*5):0;
-      if(T>=tUnD-.4){ const l=T<A[0][0]-.2?(T>=tUnD+.6?.9:0):ici===0?.9:p; vehiculeMC(c,VMINI,{lg:l,ld:l}); }
-      for(let k=1;k<4;k++) if(T>=A[k][0]-.2){ const l=ici===k?.8:p, z=zoom(T,A[k][0]-.2,.4); mainMC(c,X[k]-52,540,1.15*Math.min(1,z),N[k],l); mainMC(c,X[k]+52,540,1.15*Math.min(1,z),N[k],l,false); }
-      for(let k=0;k<4;k++) if(T>=A[k][1]) bulleNbGS(c,X[k],190,2*N[k],{r:76,z:zoom(T,A[k][1],.4),lueur:ici===k?1:p});
+    if(T>=ap){ solMC(c); const X=[64,384,696,1008], N=[2,3,4,5], ici=A.filter(a=>T>=a[0]-.2).length-1;
+      if(T<tCompt-.2){ /* un double à la fois, en grand */ const k=Math.max(0,ici), l=ici<0?(T>=tUnD+.6?.9:0):.9;
+        if(k===0) vehiculeMC(c,VOIT,{lg:l,ld:l}); else { const z=Math.min(1.04,zoom(T,A[k][0]-.2,.4)); mainMC(c,218,606,2.7*z,N[k],.8); mainMC(c,548,606,2.7*z,N[k],.8,false); }
+        if(T>=A[k][1]) bulleNbGS(c,918,320,2*N[k],{r:140,z:Math.min(1.1,zoom(T,A[k][1],.4)),lueur:1}); }
+      else { /* la comptine entière */ const p=.35+.35*Math.sin((T-tCompt)*5); vehiculeMC(c,VMINI,{lg:p,ld:p});
+        for(let k=1;k<4;k++){ mainMC(c,X[k]-62,590,1.28,N[k],p); mainMC(c,X[k]+62,590,1.28,N[k],p,false); }
+        for(let k=0;k<4;k++) bulleNbGS(c,X[k],150,2*N[k],{r:100,lueur:p}); }
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2; solMC(c); const l1=enR?(T>=tC1&&T<tC2||T>=tC3&&T<tAv?.95:0):0, l2=enR?(T>=tC2&&T<tAv?.95:0):0;
       if(enR||T>=tRem-.9) vehiculeMC(c,REM,{roues:false});
       /* les dix roues : posées une ici, une là */
       for(let i=0;i<10;i++){ const t=i===0?tUne+.1:i===1?tUn2+.1:tJus-.1+(i-2)*.2, u=enR?douxE(entreE(T,t,t+.75)):0, j=9-i, [x0,y0]=TAS[j], s=i%2?1:-1, [x1,y1]=placeMC(REM,s,Math.floor(i/2));
-        if(u>=1) pneuMC(c,x1,y1,REM.pw,REM.ph,s<0?l1:l2); else if(enR||T>=tDix-.3){ const x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-120*Math.sin(Math.PI*u); c.save(); c.translate(x,y); c.scale(1-.45*u,1); roueE(c,0,0,26,{z:enR?1:zoom(T,tDix-.3+j*.04,.3)}); c.restore(); } }
-      if(T>=tDix) bulleNbGS(c,385,190,10,{r:74,z:zoom(T,enR&&T>=tD10?tD10:tDix,.4),lueur:enR&&(T>=tD10&&T<tComme||T>=tTout&&T<tAv)?1:0,coul:'#2f9e44'});
-      if(!enR&&T>=tComb2) demandeCT(c,46,62,44,zoom(T,tComb2,.4));
-      if(enR&&T>=tC1) bulleNbGS(c,50,62,5,{r:46,z:zoom(T,tC1,.4)}); if(enR&&T>=tC2) bulleNbGS(c,234,62,5,{r:46,z:zoom(T,tC2,.4)});
-      if(enR&&T>=tComme-.4){ const av=T>=tAv, n=av?4:5, g=av?GRIS:undefined; mainMC(c,322,650,1.25,n,av||T>=tTout?0:.8,true,g); mainMC(c,436,650,1.25,n,av||T>=tTout?0:.8,false,g); if(T>=tAv8) bulleNbGS(c,379,420,8,{r:60,z:zoom(T,tAv8,.4),coul:GRIS}); }
+        if(u>=1) pneuMC(c,x1,y1,REM.pw,REM.ph,s<0?l1:l2); else if(enR||T>=tDix-.3){ const x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-120*Math.sin(Math.PI*u); c.save(); c.translate(x,y); c.scale(1-.25*u,1); roueE(c,0,0,43,{z:enR?1:zoom(T,tDix-.3+j*.04,.3)}); c.restore(); } }
+      if(T>=tDix) bulleNbGS(c,565,122,10,{r:100,z:Math.min(1.06,zoom(T,enR&&T>=tD10?tD10:tDix,.4)),lueur:enR&&(T>=tD10&&T<tComme||T>=tTout&&T<tAv)?1:0,coul:'#2f9e44'});
+      if(!enR&&T>=tComb2) demandeCT(c,-2,110,72,Math.min(1.06,zoom(T,tComb2,.4)));
+      if(enR&&T>=tC1) bulleNbGS(c,-10,330,5,{r:64,z:Math.min(1.06,zoom(T,tC1,.4))}); if(enR&&T>=tC2) bulleNbGS(c,472,330,5,{r:64,z:Math.min(1.06,zoom(T,tC2,.4))});
+      if(enR&&T>=tComme-.4){ const av=T>=tAv, n=av?4:5, g=av?GRIS:undefined; mainMC(c,500,656,1.4,n,av||T>=tTout?0:.8,true,g); mainMC(c,636,656,1.4,n,av||T>=tTout?0:.8,false,g); if(T>=tAv8) bulleNbGS(c,636,398,8,{r:58,z:zoom(T,tAv8,.4),coul:GRIS}); }
       tab.maj(); return; }
     if(T>=q1){ const enR=T>=r1, n=enR?nbDitGS(T,R1):0; solMC(c); let lg,ld;
       if(!enR){ lg=T>=tGQ-.1&&T<tDQ-.4||T>=tDQ-.4&&T<tComb1?.9:0; ld=T>=tDQ-.1&&T<tComb1?.9:0; }
       else if(T>=tSix-.3){ lg=0; ld=0; } else if(T>=tSeul-.1){ lg=.95; ld=0; } else if(T>=tQQ-.1){ lg=.95; ld=T>=tQ2-.1?.95:0; } else { lg=n===1?.95:n>1?.4:0; ld=i=>n>=i+2?(n===i+2?1:.45):0; }
-      vehiculeMC(c,CAM4,{lg,ld}); if(!enR&&T>=tComb1) demandeCT(c,235,68,58,zoom(T,tComb1,.4));
-      if(n){ const av=T>=tSeul-.1, six=T>=tSix-.1; if(!av) bulleNbGS(c,235,66,3+n,{r:60,z:zoom(T,T>=tH?tH:R1[n-1],.4),lueur:n===5?1:0}); else if(six) bulleNbGS(c,235,66,6,{r:60,z:zoom(T,tSix,.4),coul:GRIS}); else if(T>=tSeul) bulleNbGS(c,235,66,4,{r:60,z:zoom(T,tSeul,.4),coul:GRIS});
-        const g=av?GRIS:undefined; mainMC(c,160,680,1.05,six?(T>=tTr-.3?3:4):4,!av&&(n===1||T>=tQQ-.1)?.8:0,true,g); mainMC(c,310,680,1.05,six?(T>=tTr-.3?3:4):av?0:n-1,!av&&n>1&&(T<tQQ-.1||T>=tQ2-.1)?.8:0,false,g); }
+      vehiculeMC(c,CAM4,{lg,ld}); if(!enR&&T>=tComb1) demandeCT(c,6,112,82,Math.min(1.06,zoom(T,tComb1,.4)));
+      if(n){ const av=T>=tSeul-.1, six=T>=tSix-.1; if(!av) bulleNbGS(c,6,112,3+n,{r:82,z:Math.min(1.06,zoom(T,T>=tH?tH:R1[n-1],.4)),lueur:n===5?1:0}); else if(six) bulleNbGS(c,6,112,6,{r:82,z:Math.min(1.06,zoom(T,tSix,.4)),coul:GRIS}); else if(T>=tSeul) bulleNbGS(c,6,112,4,{r:82,z:Math.min(1.06,zoom(T,tSeul,.4)),coul:GRIS});
+        const g=av?GRIS:undefined; mainMC(c,34,500,1.5,six?(T>=tTr-.3?3:4):4,!av&&(n===1||T>=tQQ-.1)?.8:0,true,g); mainMC(c,610,500,1.5,six?(T>=tTr-.3?3:4):av?0:n-1,!av&&n>1&&(T<tQQ-.1||T>=tQ2-.1)?.8:0,false,g); }
       tab.maj(); return; }
-    if(T>=s3){ solMC(c); const z=zoom(T,tMains-.5,.4), zz=Math.min(1,z); if(z>0){ mainMC(c,300,604,2.2*zz,5,T>=tI&&T<tL||T>=tCC-.4?.9:0); mainMC(c,756,604,2.2*zz,5,T>=tL-.1?.9:0,false); }
+    if(T>=s3){ solMC(c); const zz=1, nM=T>=tMains-.3?5:0; { mainMC(c,300,604,2.2*zz,nM,T>=tI&&T<tL||T>=tCC-.4?.9:0); mainMC(c,756,604,2.2*zz,nM,T>=tL-.1?.9:0,false); }
       if(T>=tI) bulleNbGS(c,300,124,5,{r:70,z:zoom(T,tI,.4)}); if(T>=tL) bulleNbGS(c,756,124,5,{r:70,z:zoom(T,tL,.4)}); if(T>=t10) bulleNbGS(c,528,330,10,{r:104,z:zoom(T,t10,.4),lueur:1});
       tab.maj(); return; }
-    if(T>=s2){ solMC(c,60,520); const tous=T>=tTT-.1&&T<tMontre; vehiculeMC(c,CAM3,{lg:T>=tG2-.1&&T<tD2-.1||tous?.95:0,ld:T>=tD2-.1&&T<tTT-.1||tous?.95:0});
-      if(T>=tG2) bulleNbGS(c,62,330,3,{r:52,z:zoom(T,tG2,.4)}); if(T>=tD2) bulleNbGS(c,518,330,3,{r:52,z:zoom(T,tD2,.4)});
+    if(T>=s2){ const dx=238*(1-douxE(entreE(T,t6-1.3,t6-.4))); solMC(c,60+dx,520+dx); const tous=T>=tTT-.1&&T<tMontre; vehiculeMC(c,{...CAM3,x:CAM3.x+dx},{lg:T>=tG2-.1&&T<tD2-.1||tous?.95:0,ld:T>=tD2-.1&&T<tTT-.1||tous?.95:0});
+      if(T>=tG2) bulleNbGS(c,62+dx,330,3,{r:52,z:zoom(T,tG2,.4)}); if(T>=tD2) bulleNbGS(c,518+dx,330,3,{r:52,z:zoom(T,tD2,.4)});
       if(T>=t6) bulleNbGS(c,800,170,6,{r:96,z:zoom(T,t6,.4),lueur:T<tMontre?1:0}); if(T>=tMontre-.2){ const zz=Math.min(1,zoom(T,tMontre-.2,.4)); mainMC(c,700,620,1.9*zz,3*(T>=tM1-.2),T>=tM1-.1?.8:0); mainMC(c,900,620,1.9*zz,3*(T>=tM2-.2),T>=tM2-.1?.8:0,false); }
       tab.maj(); return; }
-    if(T>=s1){ solMC(c,90,570); const tous=T>=tMeme-.1&&T<tFois-.4, d=T>=tFois-.2; vehiculeMC(c,VOIT,{lg:T>=tG1-.1&&T<tD1-.4||tous||d?.95:0,ld:T>=tD1-.1&&T<tMeme||tous||d?.95:0});
-      if(T>=tG1) bulleNbGS(c,92,355,2,{r:58,z:zoom(T,d?tFois:T>=tDD?tDD:tG1,.4),lueur:d?.8:0}); if(T>=tD1) bulleNbGS(c,568,355,2,{r:58,z:zoom(T,d?tFois:T>=tDD?tDD+.2:tD1,.4),lueur:d?.8:0});
+    if(T>=s1){ const dx=198*(1-douxE(entreE(T,t4-1.3,t4-.4))); solMC(c,90+dx,570+dx); const tous=T>=tMeme-.1&&T<tFois-.4, d=T>=tFois-.2; vehiculeMC(c,{...VOIT,x:VOIT.x+dx},{lg:T>=tG1-.1&&T<tD1-.4||tous||d?.95:0,ld:T>=tD1-.1&&T<tMeme||tous||d?.95:0});
+      if(T>=tG1) bulleNbGS(c,92+dx,355,2,{r:58,z:zoom(T,d?tFois:T>=tDD?tDD:tG1,.4),lueur:d?.8:0}); if(T>=tD1) bulleNbGS(c,568+dx,355,2,{r:58,z:zoom(T,d?tFois:T>=tDD?tDD+.2:tD1,.4),lueur:d?.8:0});
       if(T>=t4) bulleNbGS(c,850,330,4,{r:112,z:zoom(T,T>=tDbl?tDbl:t4,.4),lueur:T<tFois-.4||T>=tDbl?1:0});
       tab.maj(); return; }
     /* l'accroche : le garage, la voiture sur le pont, les pneus en pile, Karim et sa clé */
@@ -117,7 +119,12 @@ FILMS['doubles']=function(outils){
       choix:[[mainsSvgGS(4),mq1('quatre',4)],[mainsSvgGS(8),mq1('huit')],[mainsSvgGS(6),mq1('six')]],reponse:phraseCT(`🛞${NBSP}${NBSP}8`,[R1[4]])}),
     question({qc:'05-question',rc:'05b-reponse',bonne:0,phrase:phraseCT(`🛞 …${NBSP}?`,[tComb2,tComb2+.6]),pause:phraseCT('🤲',[mq2('mains')]),
       choix:[[mainsSvgGS(5),mq2('cinq')],[mainsSvgGS(10),mq2('dix',2)],[mainsSvgGS(4),mq2('quatre')]],reponse:phraseCT(`🛞${NBSP}${NBSP}5`,[tC1])})];
-  miniPaysageE(outils,tTT-.3,`Les doubles<div style="font-size:150px;margin-top:10px">🚚🛞</div>`);
+  /* la miniature : le camion vu d'en haut, trois roues de chaque côté */
+  const roueM=(x,y)=>`<rect x="${x-78}" y="${y-42}" width="156" height="84" rx="20" fill="#343a40" stroke="#212529" stroke-width="6"/><path d="M${x-48} ${y-34} V${y+34} M${x-16} ${y-34} V${y+34} M${x+16} ${y-34} V${y+34} M${x+48} ${y-34} V${y+34}" stroke="#868e96" stroke-width="7"/>`;
+  miniPaysageGS(outils,tTT-.3,`Les doubles<div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#dbe4ee"/>${[176,600,806].map(x=>roueM(x,66)+roueM(x,414)).join('')}<g stroke="#343a40" stroke-width="7"><rect x="240" y="200" width="80" height="80" fill="#495057"/><rect x="46" y="96" width="236" height="288" rx="40" fill="#ff922b"/><rect x="96" y="130" width="66" height="220" rx="14" fill="#d0ebff"/><rect x="306" y="96" width="648" height="288" rx="14" fill="#f8f9fa"/></g><path d="M414 106 V374 M522 106 V374 M630 106 V374 M738 106 V374 M846 106 V374" stroke="#ced4da" stroke-width="8"/></svg></div>`);
+  /* Pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ ; visible à gauche de la carte : x de -95 à 730 */
+  const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
+  const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
   return { clips,FIN,titre:'Les roues du mécanicien',ceinture:1,finTitre,groupes:[],finClip:'07-abonne',cuts:[finTitre,s1,s2,s3,q1,r1,q2,r2,ap,f],
-    question:questions[0],questions, jouer:jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f}) };
+    question:questions[0],questions, jouer };
 };
