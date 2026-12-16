@@ -65,7 +65,7 @@ function javelotND20(c,x,y,a,s=1){ c.save(); c.translate(x,y); c.rotate(a); c.sc
 
 FILMS['decimaux-defi']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':11.8,'01-question':14.94,'01b-reponse':16.12,'02-commentaire':7.98,'03-abonne':6.1};
+  const DUR={'00-accroche':11.805,'01-question':16.015,'01b-reponse':16.12,'02-commentaire':7.98,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['decimaux-defi'];
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
@@ -85,11 +85,11 @@ FILMS['decimaux-defi']=function(outils){
   const finTitre=m0('Mon')-.08;
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND20(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND20(c,T,parts,x,y,taille,o);
-    if(T>=r&&T<com){ ardoise(c); const k=mr('commence'), s=mr('Sept'), d=mr('deux'), e=mr('quarante-cinq',3), a=R('A'), b=R('B'); tableauND20(c,T,528,245,220,['d','u','di','ce'],[[k,'4',0],[k,'5',1],[s,'7',2],[d,'2',3]],{tV:k,tE:48,lu:{di:T>=s&&T<d,ce:T>=d&&T<e}}); li([[e,`45,72${NBSP}m`,VERT]],528,435,96,{lueur:T<a?1:0}); et(a,'✗ A : plus de 46',528,560,56,ROUGE); et(b,'✗ B : chiffres échangés',528,656,56,ROUGE); tab.maj(); return; }
+    if(T>=r&&T<com){ ardoise(c); const k=mr('commence'), s=mr('Sept'), d=mr('deux'), e=mr('quarante-cinq',3), a=R('A'), b=R('B'); tableauND20(c,T,528,245,220,['d','u','di','ce'],[[k,'4',0],[k,'5',1],[s,'7',2],[d,'2',3]],{tV:k,tE:48,lu:{di:T>=s&&T<d,ce:T>=d&&T<e}}); li([[e,`45,72${NBSP}m`,VERT]],528,462,84,{lueur:T<a?1:0}); et(a,'✗ A : plus de 46',528,577,50,ROUGE); et(b,'✗ B : chiffres échangés',528,663,50,ROUGE); tab.maj(); return; }
     pelouseND20(c); const ind=(t1,t2,t3)=>{ et(t1,`entre 45 et 46${NBSP}m`,640,90,72,BLEU); et(t2,'dixièmes : 7',640,215,68,'#087f5b'); et(t3,'centièmes : 2',640,330,68,'#9c36b5'); };
     if(T<q){ const t0=m0('lancer'), u=entreE(T,t0,t0+2.2), L=T>=t0; margoND20(c,150,690,1.55,{coiffe:'bandeau',maillot:'#1c7ed6',mains:L?[[-40,-96],[84,-168]]:[[-60,-196],[74,-150]]}); if(!L) javelotND20(c,66,388,-.5,.95); else if(u<1) javelotND20(c,200+u*920,400-Math.sin(u*Math.PI*.9)*250,-.62+u*.9,1); ind(m0('entre'),m0('dixièmes'),m0('centièmes')); et(m0('mystère'),`nombre mystère${NBSP}?`,690,600,60,ROSE); tab.maj(); return; }
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,180,75,62,ORANGE); javelotND20(c,560,210,-.2,1.5); et(mc('entre'),`entre 45,7 et 45,8${NBSP}?`,528,375,92,BLEU,{maxW:1000}); et(mc('invente'),`invente un nombre${NBSP}!`,700,605,62,ROSE,{lueur:1,maxW:640}); tab.maj(); return; }
-    ind(q,q,q); javelotND20(c,180,230,-.5,.9); et(mq('Quelle'),`quelle distance${NBSP}?`,720,605,66,ROSE,{lueur:1}); tab.maj();
+    ind(q,q,q); javelotND20(c,150,250,-.5,.82); et(mq('Quelle'),`quelle distance${NBSP}?`,720,605,66,ROSE,{lueur:1}); tab.maj();
   }
 
   const phraseQ=[ph('Quelle distance',mq('Quelle'),mq('distance')),ph(`pour mon lancer${NBSP}?`,mq('distance'))], choix=['46,72','45,27','45,72'];

@@ -88,7 +88,7 @@ function radioND20P(c,T,x,y,w,on=1){ const h=w*.56; c.strokeStyle='#212529'; c.l
 
 FILMS['decimaux-defi']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':11.99,'01-indice1':5.62,'02-indice2':8.94,'03-trouver':12.09,'04-question':21.04,'04b-reponse':15.31,'05-question':15.95,'05b-reponse':13.94,'06-appris':13.94,'07-abonne':6.1};
+  const DUR={'00-accroche':11.99,'01-indice1':5.615,'02-indice2':8.935,'03-trouver':12.085,'04-question':21.04,'04b-reponse':15.31,'05-question':15.945,'05b-reponse':13.935,'06-appris':13.935,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,Object.fromEntries(Object.keys(DUR).map(k=>[k,/question/.test(k)?8.4:/reponse|appris/.test(k)?1.6:1.2])));
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['decimaux-defi'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
@@ -116,25 +116,25 @@ FILMS['decimaux-defi']=function(outils){
 
     if(T>=q2){ ardoise(c); /* Q2 : entre 3,9 et 4 */
       if(T<r2){ droiteND20P(c,T,20,390,270,'3,9','4',{tb:n2('trois'),taille:78,pts:[[n2('nombre'),.5,'?','#c2255c']]}); et(n2('nombre'),['quel nombre',`est entre les deux${NBSP}?`],205,545,62,ROSE,{lueur:1,maxW:560}); }
-      else { const a=P2('A'); li([[p2('Trois'),'3,9'],[p2("c'est"),' = '],[p2('trois',2),'3,90',BLEU]],205,75,76,{maxW:570}); droiteND20P(c,T,10,400,290,'3,90','4',{tb:p2('trois',2),taille:60,pts:[[p2('trois',3),.5,'3,95','#2b8a3e']]}); li([[p2('trois',3),'3,90 < 3,95'],[p2('quatre'),' < 4']],205,460,66,{maxW:570,lueur:T<a&&T>=p2('quatre')?1:0}); et(a,'✗ A : bien plus petit',205,568,52,ROUGE,{maxW:570}); et(P2('C'),'✗ C : avant 3,9',205,665,52,ROUGE,{maxW:570}); }
+      else { const a=P2('A'); li([[p2('Trois'),'3,9'],[p2("c'est"),' = '],[p2('trois',2),'3,90',BLEU]],205,75,76,{maxW:570}); droiteND20P(c,T,10,400,280,'3,90','4',{tb:p2('trois',2),taille:60,pts:[[p2('trois',3),.5,'3,95','#2b8a3e']]}); li([[p2('trois',3),'3,90 < 3,95'],[p2('quatre'),' < 4']],205,466,62,{maxW:570,lueur:T<a&&T>=p2('quatre')?1:0}); et(a,'✗ A : bien plus petit',205,570,50,ROUGE,{maxW:570}); et(P2('C'),'✗ C : avant 3,9',205,666,50,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=q1){ ardoise(c); /* Q1 : entre 7,2 et 7,3, plus près de 7,3 */
       if(T<r1){ c.fillStyle='#228be6'; c.beginPath(); c.roundRect(-85,205,580,70,10); c.fill(); canotND20P(c,40,232,.72); voilierND20P(c,400,232,.8,T); et(n1('entre'),['entre 7,2 et 7,3 km',`plus près de 7,3`].slice(0,T>=n1('plus')?2:1),205,390,60,BLEU,{maxW:570}); et(n1('quelle'),`à quelle distance${NBSP}?`,205,600,62,ROSE,{lueur:1,maxW:560}); }
-      else { const b=P1('B'); droiteND20P(c,T,0,410,190,'7,2','7,3',{mil:[p1('vingt-cinq'),'7,25'],pts:[[p1('Sept'),.8,'7,28','#2b8a3e']],saut:[p1('près'),.8,1]}); et(p1('après'),'après le milieu',205,350,58,ORANGE,{maxW:570}); li([[p1('près'),'plus près de 7,3',VERT]],205,455,66,{maxW:570,lueur:T<b?1:0}); et(b,'✗ B : plus près de 7,2',205,565,52,ROUGE,{maxW:570}); et(P1('C'),'✗ C : après 7,3',205,662,52,ROUGE,{maxW:570}); }
+      else { const b=P1('B'); droiteND20P(c,T,0,410,175,'7,2','7,3',{mil:[p1('vingt-cinq'),'7,25'],pts:[[p1('Sept'),.8,'7,28','#2b8a3e']],saut:[p1('près'),.8,1]}); et(p1('après'),'après le milieu',205,335,52,ORANGE,{maxW:570}); li([[p1('près'),'plus près de 7,3',VERT]],205,442,62,{maxW:570,lueur:T<b?1:0}); et(b,'✗ B : plus près de 7,2',205,548,50,ROUGE,{maxW:570}); et(P1('C'),'✗ C : après 7,3',205,650,50,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=l3){ ardoise(c); const a=m3('commence'), b=m3('Six'), d=m3('un'), e=m3('deux',4); tableauND20P(c,T,330,270,185,R4,[[a,'2',0],[a,'4',1],[b,'6',2],[d,'1',3]],{tV:a,tE:42,lu:{ce:T>=b&&T<d,mi:T>=d&&T<e}}); ['u','di','ce','mi'].forEach((_,i)=>{ if(T<[a,a,b,d][i]) ecrire(c,'?',330+(i-1.5)*185,275,110,'rgba(248,249,250,.35)'); }); et(m3('Entre'),['entre 2,4','et 2,5'],930,250,62,BLEU,{maxW:400}); li([[e,`2,461${NBSP}km`,VERT]],930,460,96,{maxW:440,lueur:1});
       droiteND20P(c,T,60,620,590,'2,4','2,5',{taille:60,pts:[[e,.61,'2,461','#2b8a3e']]}); if(T>=e) voilierND20P(c,930,665,.62,T); tab.maj(); return; }
 
-    if(T>=l2){ ardoise(c); radioND20P(c,T,30,170,230); et(m2('Indice'),'indice 2',330,95,66,ROSE); et(m2('trois'),'3 chiffres après la virgule',700,225,62,BLEU,{maxW:860}); const a=m2('centièmes'), b=m2('millièmes'); tableauND20P(c,T,528,520,200,R4,[[m2('six'),'6',2],[m2('un'),'1',3]],{tE:44,lu:{ce:T>=a&&T<b,mi:T>=b}}); tab.maj(); return; }
+    if(T>=l2){ ardoise(c); radioND20P(c,T,30,175,185); et(m2('Indice'),'indice 2',330,95,66,ROSE); et(m2('trois'),'3 chiffres après la virgule',700,225,62,BLEU,{maxW:860}); const a=m2('centièmes'), b=m2('millièmes'); tableauND20P(c,T,528,520,200,R4,[[m2('six'),'6',2],[m2('un'),'1',3]],{tE:44,lu:{ce:T>=a&&T<b,mi:T>=b}}); tab.maj(); return; }
 
-    if(T>=l1){ merND20P(c,T,330); radioND20P(c,T,20,150,230); et(m1('Indice'),'indice 1',330,85,66,ROSE); et(m1('entre'),'entre 2,4 et 2,5 km',700,215,74,BLEU,{maxW:860}); canotND20P(c,20,420,.8); voilierND20P(c,1050,420,.75,T); c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(-60,455,1180,235,16); c.fill(); droiteND20P(c,T,60,996,560,'2,4','2,5',{tb:m1('deux'),taille:84}); if(T>=m1('entre')) ecrire(c,'?',528,633,84,'#ffd43b'); tab.maj(); return; }
+    if(T>=l1){ merND20P(c,T,330); radioND20P(c,T,10,175,185); et(m1('Indice'),'indice 1',330,85,66,ROSE); et(m1('entre'),'entre 2,4 et 2,5 km',655,205,72,BLEU,{maxW:860}); canotND20P(c,20,420,.8); voilierND20P(c,1050,420,.75,T); c.fillStyle='#1f3b2c'; c.beginPath(); c.roundRect(-60,455,1180,235,16); c.fill(); droiteND20P(c,T,60,996,560,'2,4','2,5',{tb:m1('deux'),taille:84}); if(T>=m1('entre')) ecrire(c,'?',528,633,84,'#ffd43b'); tab.maj(); return; }
 
     /* l'accroche : le port, Nina, son canot, la radio */
     merND20P(c,T,330); c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(960,120,56,215,4); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.fillRect(962,178,52,36); c.fillRect(962,256,52,36); c.beginPath(); c.roundRect(950,86,76,40,8); c.fill(); c.stroke(); c.fillStyle='#868e96'; c.fillRect(800,328,380,34);
     canotND20P(c,690,560+5*Math.sin(T*1.8),1.55); c.fillStyle='#adb5bd'; c.fillRect(-120,600,560,120); c.fillStyle='#ced4da'; c.fillRect(-120,588,560,22); const d=6*Math.sin(T*3); c.strokeStyle='#e8bd84'; c.lineWidth=11; c.beginPath(); c.moveTo(262,372+d); c.quadraticCurveTo(350,500,474,478); c.stroke();
-    persoND20P(c,165,690,1.08,{peau:'#8d5524',haut:'#f76707',bas:'#f76707',combi:1,bandes:1,bottes:1,coupe:'chignon',cheveux:'#1a1009',mains:[[-74,-250],[90,-294+d]]}); c.fillStyle='#ffd43b'; c.strokeStyle='#7c5a00'; c.lineWidth=4; for(const X of [104,174]){ c.beginPath(); c.roundRect(X,290,52,140,12); c.fill(); c.stroke(); } c.fillStyle='#212529'; c.fillRect(104,352,122,12); if(T>=m0('radio')) radioND20P(c,T,-20,540,170); et(m0('Nina'),'Nina',-10,75,66,ROSE); et(m0('sauveteuse'),'sauveteuse en mer',430,75,60,VERT); et(m0('canot'),'le canot',720,690,50,ORANGE); et(m0('radio'),'la radio',-20,655,48,BLEU); if(T>=m0('voilier')) voilierND20P(c,610,372,.62,T); tab.maj();
+    persoND20P(c,165,690,1.08,{peau:'#8d5524',haut:'#f76707',bas:'#f76707',combi:1,bandes:1,bottes:1,coupe:'chignon',cheveux:'#1a1009',mains:[[-74,-250],[90,-294+d]]}); c.fillStyle='#ffd43b'; c.strokeStyle='#7c5a00'; c.lineWidth=4; for(const X of [104,174]){ c.beginPath(); c.roundRect(X,290,52,140,12); c.fill(); c.stroke(); } c.fillStyle='#212529'; c.fillRect(104,352,122,12); if(T>=m0('radio')) radioND20P(c,T,-5,548,142); et(m0('Nina'),'Nina',8,60,60,ROSE); et(m0('sauveteuse'),'sauveteuse en mer',440,60,60,VERT); et(m0('canot'),'le canot',720,658,50,ORANGE); et(m0('radio'),'la radio',-8,655,38,BLEU); if(T>=m0('voilier')) voilierND20P(c,535,378,.62,T); tab.maj();
   }
 
   const questions=[
