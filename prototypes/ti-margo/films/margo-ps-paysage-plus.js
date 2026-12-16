@@ -28,15 +28,15 @@ FILMS['plus']=function(outils){
   function feuillePS(c,x,y,k,a,s=1){ c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s); c.fillStyle=COL[k%3]; c.strokeStyle='#7a3a14'; c.lineWidth=4.5; c.lineJoin='round'; c.lineCap='round';
     c.beginPath(); c.moveTo(-58,0); c.bezierCurveTo(-34,-50,30,-48,70,0); c.bezierCurveTo(30,48,-34,50,-58,0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-84,0); c.lineTo(48,0); c.moveTo(-24,0); c.lineTo(-4,-22); c.moveTo(-24,0); c.lineTo(-4,22); c.moveTo(10,0); c.lineTo(28,-17); c.moveTo(10,0); c.lineTo(28,17); c.stroke(); c.restore(); }
   /* le grand tas : huit feuilles, toutes visibles ; le petit : deux feuilles */
-  const TAS=[[600,950,-.3],[738,972,.25],[880,958,-.2],[1010,966,.35],[668,866,.5],[812,872,-.45],[946,872,.2],[806,782,-.15]], PEU=[[1290,958,-.25],[1430,968,.35]];
+  const TAS=[[600,950,-.3],[738,972,.25],[880,958,-.2],[1010,966,.35],[668,866,.5],[812,872,-.45],[946,872,.2],[806,782,-.15]], PEU=[[1225,958,-.25],[1418,968,.3]];
   const tas=(c,L,d=0)=>L.forEach(([x,y,a],i)=>feuillePS(c,x,y,i+d,a));
   /* une couverture posée sur l'herbe : (x, y) = le centre */
-  const couvTrace=(x,y)=>c=>{ c.moveTo(x-236,y-150); c.lineTo(x+236,y-150); c.lineTo(x+298,y+165); c.lineTo(x-298,y+165); c.closePath(); };
+  const couvTrace=(x,y)=>c=>{ c.moveTo(x-236,y-230); c.lineTo(x+236,y-230); c.lineTo(x+298,y+165); c.lineTo(x-298,y+165); c.closePath(); };
   function couverturePS(c,x,y,k,t,f){ ombrePS(c,x,y+165,360,40,.25); c.fillStyle=k; c.strokeStyle=t; c.lineWidth=7; c.lineJoin='round'; c.beginPath(); couvTrace(x,y)(c); c.fill(); c.stroke();
-    c.strokeStyle=f; c.lineWidth=12; c.beginPath(); c.moveTo(x-211,y-124); c.lineTo(x+211,y-124); c.lineTo(x+262,y+139); c.lineTo(x-262,y+139); c.closePath(); c.stroke();
+    c.strokeStyle=f; c.lineWidth=12; c.beginPath(); c.moveTo(x-211,y-204); c.lineTo(x+211,y-204); c.lineTo(x+262,y+139); c.lineTo(x-262,y+139); c.closePath(); c.stroke();
     c.strokeStyle=t; c.lineWidth=5; c.lineCap='round'; for(let i=0;i<=14;i++){ const xx=x-290+i*580/14; c.beginPath(); c.moveTo(xx,y+168); c.lineTo(xx-2,y+186); c.stroke(); } }
-  const BG=[930,820], BD=[1578,820], P2=[[-100,-14,.2],[92,18,-.25]], P6=[[-150,-50,.25],[-8,-72,-.15],[140,-46,.2],[-96,64,-.2],[48,50,.3],[180,66,-.2]];
-  const pins=(c,[x,y],L)=>L.forEach(([dx,dy,a])=>{ ombrePS(c,x+dx,y+dy+52,46,12,.3); pommePinCo8E(c,x+dx,y+dy,60,a); });
+  const BG=[930,820], BD=[1578,820], P2=[[-105,-50,.2],[105,-10,-.25]], P6=[[-150,-108,.2],[2,-122,-.15],[148,-104,.2],[-165,64,-.2],[5,54,.25],[172,66,-.2]];
+  const pins=(c,[x,y],L)=>L.forEach(([dx,dy,a])=>{ ombrePS(c,x+dx,y+dy+68,58,14,.3); pommePinCo8E(c,x+dx,y+dy,78,a); });
   /* une pomme de pin (dessin de margo-ent-ce1-comparer.js, copié) */
   function pommePinCo8E(c,x,y,r,a=0){ c.save(); c.translate(x,y); c.rotate(a); c.fillStyle='#8b5a2b'; c.strokeStyle='#4f3013'; c.lineWidth=5; c.beginPath(); c.ellipse(0,0,r*.68,r,0,0,7); c.fill(); c.stroke();
     c.save(); c.clip(); for(let j=-2;j<=3;j++) for(let i=-2;i<=2;i++){ const px=(i+(j%2?.5:0))*r*.42, py=j*r*.34; c.fillStyle='#b07a45'; c.strokeStyle='#5c3a1a'; c.lineWidth=3; c.beginPath(); c.ellipse(px,py,r*.2,r*.17,0,0,Math.PI); c.fill(); c.stroke(); } c.restore(); c.restore(); }
@@ -52,14 +52,14 @@ FILMS['plus']=function(outils){
       if(!enR){ haloPS(fond,couvTrace(...BG),luPS(T,tBleu,tRouge-.4,.3),{pale:true}); haloPS(fond,couvTrace(...BD),luPS(T,tRouge,tMontre-.5,.3),{pale:true}); }
       couverturePS(fond,...BG,'#4c9be8','#2360a0','#a9d1f7'); couverturePS(fond,...BD,'#e25548','#98281e','#f6aca4'); pins(fond,BG,P2); pins(fond,BD,P6); }
     else { const l2=T>=plu?luPS(T,tPlus2):0, l1=T<plu&&T>=bea?luPS(T,tBea,tEngQ):0; ombrePS(fond,806,1010,330,44,.22);
-      if(T>=bea){ lueurPS(fond,806,880,400,260,Math.max(l1,l2)); tas(fond,TAS); ombrePS(fond,1360,1000,150,24,.22); if(T<plu) lueurPS(fond,1360,960,220,120,luPS(T,tEng1)*.8); tas(fond,PEU,1); }
+      if(T>=bea){ lueurPS(fond,806,880,400,260,Math.max(l1,l2)); tas(fond,TAS); ombrePS(fond,1322,1000,190,24,.22); if(T<plu) lueurPS(fond,1322,960,270,130,luPS(T,tEng1)*.8); tas(fond,PEU,1); }
       else { /* les feuilles tombent doucement de l'arbre ; quelques-unes par terre */
         tas(fond,TAS.slice(0,4)); tas(fond,PEU,1);
         for(let k=0;k<6;k++){ const u=((T*.11+k*.171)%1), x=1420+k*86-u*260+Math.sin(T*1.3+k*2)*36, y=330+u*600; fond.save(); fond.globalAlpha=Math.min(1,u*8,(1-u)*8); feuillePS(fond,x-(k%3)*210,y,k,Math.sin(T*1.1+k)*.8,.62); fond.restore(); } } }
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1030,96,1);
     K.nuit(T); }
 
-  miniPS(r+5.6,'Où y en a-t-il <span style="color:#d9480f">plus</span> ?');
+  miniPS(r-2,'Où y en a-t-il <span style="color:#d9480f">plus</span> ?');
   return K.film({ titre:'Les feuilles du parc', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.x=X_PS(270); scene.ry=.18; dessiner(T);
       const E=engel.pose; engel.racine.visible=T<q; E.taille=.82; E.x=X_PS(1640); E.ry=-.3; E.regY=-.2;

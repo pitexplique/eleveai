@@ -58,4 +58,4 @@ const nuagePS=(c,x,y,s,coul='#fff')=>{ c.fillStyle=coul; for(const [dx,dy,r] of 
 function miniPS(t,html,{x=690,w=1180,y=56,fs=112}={}){ window.tiMargoMiniature=()=>{ window.MINI=true; window.tiMargo.aller(t);
   const pose=(txt,css)=>{ const d=document.createElement('div'); d.className='cv'; d.innerHTML=txt; d.style.cssText=css; document.body.append(d); };
   pose(html,`left:${x}px;width:${w}px;top:${y}px;z-index:6;font-size:${fs}px;line-height:1.08;text-align:center;background:#fff;border:8px solid #17452a;border-radius:40px;padding:18px 20px 24px;box-sizing:border-box;`);
-  pose('Dessin animé','left:60px;bottom:40px;width:470px;box-sizing:border-box;text-align:center;font-size:60px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:10px 0 14px;z-index:6;'); }; }
+  pose('Dessin animé','left:60px;bottom:14px;width:430px;box-sizing:border-box;text-align:center;font-size:52px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:6px 0 10px;z-index:6;'); }; }

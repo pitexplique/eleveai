@@ -63,7 +63,7 @@ FILMS['voir']=function(outils){
       haloPS(fond,feuilleTrace(...D),enR?luPS(T,tIci):0); haloPS(fond,feuilleTrace(...G),enR?luPS(T,tLa):0,{pale:true});
       grandeFeuillePS(fond,...G); grandeFeuillePS(fond,...D);
       const l1=enR?Math.max(luPS(T,tE1,tE2-.1),luPS(T,tED,tLa)):0, l2=enR?Math.max(luPS(T,tE2,tED-.5),luPS(T,tED,tLa)):0;
-      const e1=[D[0]-92,D[1]+20,1.5], e2=[D[0]+112,D[1]+116,.84]; lueurEsc(fond,...e1,l1); lueurEsc(fond,...e2,l2); escPS(fond,G[0]-10,G[1]+68,1.55); escPS(fond,...e1); escPS(fond,...e2); }
+      const e1=[D[0]-92,D[1]+4,1.5], e2=[D[0]+60,D[1]+120,1]; lueurEsc(fond,...e1,l1); lueurEsc(fond,...e2,l2); escPS(fond,G[0]-10,G[1]+68,1.55); escPS(fond,...e1); escPS(fond,...e2); }
     else if(T>=fla){ const l=luPS(T,tFD); flaquePS(fond,...FG,T,sauts[0][1],l); flaquePS(fond,...FP,T,sauts[1][1],l); eclatPS(dev,FG[0],FG[1]-10,FG[2],T,sauts[0][1]); eclatPS(dev,FP[0],FP[1]-10,FP[2]*1.2,T,sauts[1][1]); }
     else { /* la paire attend sur le paillasson ; chaque botte vient devant, l'une après l'autre */
       fond.fillStyle='#a9744f'; fond.strokeStyle='#7c4f30'; fond.lineWidth=5; fond.beginPath(); fond.roundRect(636,908,250,40,14); fond.fill(); fond.stroke();
@@ -73,7 +73,7 @@ FILMS['voir']=function(outils){
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1740,110,1);
     K.nuit(T); }
 
-  miniPS(r+9,'Un, et encore un,<br>ça fait <span style="color:#d9480f">deux</span> !');
+  miniPS(r-2,'Un, et encore un,<br>ça fait <span style="color:#d9480f">deux</span> !');
   return K.film({ titre:'Les bottes de pluie', cuts:[fla,q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); dessiner(T); bottes(T>=fla); scene.x=X_PS(270); scene.ry=.16;
       if(T<acc+1.3) g.salut(T-acc,1.4);

@@ -40,9 +40,9 @@ FILMS['position']=function(outils){
   function doudouPS(c,x,yB,s){ c.save(); c.translate(x,yB); c.scale(s,s); c.fillStyle='#f2c6a0'; c.strokeStyle='#8f5f3c'; c.lineWidth=5; c.lineJoin='round'; for(const k of [-1,1]){ c.beginPath(); c.ellipse(k*26,-206,17,54,k*.16,0,7); c.fill(); c.stroke(); } for(const k of [-1,1]){ c.beginPath(); c.ellipse(k*52,-74,18,36,-k*.5,0,7); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(0,-52,54,56,0,0,7); c.fill(); c.stroke(); for(const k of [-1,1]){ c.beginPath(); c.ellipse(k*40,-14,32,20,0,0,7); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(0,-130,56,50,0,0,7); c.fill(); c.stroke();
     c.fillStyle='#fff3e4'; c.beginPath(); c.ellipse(0,-48,30,34,0,0,7); c.fill(); c.beginPath(); c.ellipse(0,-116,24,17,0,0,7); c.fill(); c.fillStyle='#2b2b33'; c.beginPath(); c.arc(-21,-137,6,0,7); c.fill(); c.beginPath(); c.arc(21,-137,6,0,7); c.fill(); c.beginPath(); c.ellipse(0,-122,7,5,0,0,7); c.fill(); c.strokeStyle='#2b2b33'; c.lineWidth=4; c.lineCap='round'; c.beginPath(); c.arc(0,-117,9,.3,Math.PI-.3); c.stroke(); c.restore(); }
 
-  const CX=1120, CB=975, CW=470, CH=270, EA=[1570,960], ED=[CX,884];   /* le carton ; Engel à côté ; Engel dedans */
-  const IG=[930,645], ID=[1578,645], IW=590, IH=630, cadreTrace=(x,y)=>c=>c.roundRect(x-IW/2,y-IH/2,IW,IH,36);
-  const PB=910, PW=330, PH=215, XD=ID[0]-132, XE=ID[0]+146, PD=270;
+  const CX=1120, CB=975, CW=470, CH=270, EA=[1650,965], ED=[CX,884];   /* le carton ; Engel à côté ; Engel dedans */
+  const IG=[930,645], ID=[1582,645], IW=620, IH=630, cadreTrace=(x,y)=>c=>c.roundRect(x-IW/2,y-IH/2,IW,IH,36);
+  const PB=910, PW=370, PH=235, XD=ID[0]-148, XE=ID[0]+140, PD=272;
   const e1=creerEngel(), e2=creerEngel();
   /* Engel : (px, py) = les pieds en pixels */
   const poser=(e,px,py,o)=>{ Object.assign(e.pose,{x:X_PS(px),y:H_PS(SOL_PS-py),ySol:o.ombre===undefined?H_PS(SOL_PS-py):o.ombre},o); };
@@ -53,20 +53,20 @@ FILMS['position']=function(outils){
         cartonFond(fond,CX,CB,400,200); const haut=[1560,965], de=[CX,900], [dx,dy]=v>0?sautE(de,haut,v,330):sautE(haut,de,u,330); doudouPS(fond,dx,dy,1.35); cartonDevant(dev,CX,CB,400,200); fond.restore(); dev.restore(); } }
     else if(T>=q){ const enR=T>=r; haloPS(fond,cadreTrace(...IG),enR?luPS(T,tIci):0); haloPS(fond,cadreTrace(...ID),enR?luPS(T,tLa):0,{pale:true});
       for(const [x,y] of [IG,ID]){ fond.fillStyle='#fffaf0'; fond.strokeStyle='#8a6a42'; fond.lineWidth=9; fond.beginPath(); cadreTrace(x,y)(fond); fond.fill(); fond.stroke(); fond.save(); fond.beginPath(); cadreTrace(x,y)(fond); fond.clip(); fond.fillStyle='#f1d9b8'; fond.fillRect(x-IW/2+5,800,IW-10,300); fond.restore(); fond.beginPath(); cadreTrace(x,y)(fond); fond.stroke(); }
-      panierFond(fond,IG[0],PB,PW,PH); panierDevant(dev,IG[0],PB,PW,PH); pattesPS(dev,IG[0],PB-PH+32,88,.9); panierFond(fond,XD,PB,PD,PH*.9); panierDevant(dev,XD,PB,PD,PH*.9); }
-    else { const dedans=T>=saut1[1]&&T<saut2[0], l=Math.max(luPS(T,tRep1,cot-.4),0); lueurPS(fond,CX,760,420,330,l*.9); lueurPS(fond,EA[0],800,270,330,luPS(T,tRep2)*.9);
+      panierFond(fond,IG[0],PB,PW,PH); panierDevant(dev,IG[0],PB,PW,PH); pattesPS(dev,IG[0],PB-PH+32,100,1); panierFond(fond,XD,PB,PD,PH*.86); panierDevant(dev,XD,PB,PD,PH*.86); }
+    else { const dedans=T>=saut1[1]&&T<saut2[0], l=Math.max(luPS(T,tRep1,cot-.4),0); lueurPS(fond,CX,760,420,330,l*.9); lueurPS(fond,EA[0],790,290,350,luPS(T,tRep2)*.9);
       cartonFond(fond,CX,CB,CW,CH); cartonDevant(dev,CX,CB,CW,CH); if(dedans) pattesPS(dev,CX,CB-CH+10,118,1.15); }
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1640,110,1);
     K.nuit(T); }
 
-  miniPS(r+4.2,'<span style="color:#d9480f">Dans</span> ou <span style="color:#1971c2">à côté</span> ?',{y:40,fs:120});
+  miniPS(r-2,'<span style="color:#d9480f">Dans</span> ou <span style="color:#1971c2">à côté</span> ?',{y:40,fs:120});
   return K.film({ titre:'Engel et le carton', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); scene.x=X_PS(270); scene.ry=.18; dessiner(T);
       e1.racine.visible=T<jeu; e2.racine.visible=T>=q&&T<jeu;
       if(T<q){ /* au départ, Engel est à côté et regarde le carton ; puis dedans ; puis à côté */
         const a=entreE(T,...saut1), b=entreE(T,...saut2), enAir=(a>0&&a<1)||(b>0&&b<1), [x,y]=b>0?sautE(ED,EA,b,330):sautE(EA,ED,a,330), dans=a>=1&&b<=0;
-        poser(e1,x,y,{taille:.86,ry:dans?0:T<tEng0||enAir?-.75:-.2,regY:T<dan?-.3:0,content:dans?luPS(T,tDans):T>=tEng0&&T<dan?luPS(T,tEng0,dan-.4):0,queue:T<dan?.6:0,ombre:enAir||dans?-50:undefined}); }
-      else if(T<jeu){ poser(e1,IG[0],PB-40,{taille:.72,ry:.06,ombre:-50,salut:0,content:T>=r?luPS(T,tCou,tLa-.4):0,jaw:T>=r?luPS(T,tCou,tCou+1.4)*.5:0}); poser(e2,XE,PB+6,{taille:.72,ry:-.12}); }
+        poser(e1,x,y,{taille:.94,ry:dans?0:T<tEng0||enAir?-.75:-.2,regY:T<dan?-.3:0,content:dans?luPS(T,tDans):T>=tEng0&&T<dan?luPS(T,tEng0,dan-.4):0,queue:T<dan?.6:0,ombre:enAir||dans?-50:undefined}); }
+      else if(T<jeu){ poser(e1,IG[0],PB-40,{taille:.86,ry:.06,ombre:-50,salut:0,content:T>=r?luPS(T,tCou,tLa-.4):0,jaw:T>=r?luPS(T,tCou,tCou+1.4)*.5:0}); poser(e2,XE,PB+6,{taille:.78,ry:-.12}); }
       e1.maj(T); e2.maj(T);
       if(T<acc+1.3) g.salut(T-acc,1.4);
       else if(T<tEng0-.2) g.regarde(); else if(T<dan) g.ouvre(); else if(T<tOu1-.2) g.regarde(); else if(T<tRep1-.2) g.ouvre(); else if(T<cot) g.montre(); else if(T<tOu2-.2) g.regarde(); else if(T<tRep2-.2) g.ouvre(); else if(T<q) g.montre();
