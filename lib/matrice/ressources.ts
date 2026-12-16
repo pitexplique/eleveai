@@ -219,7 +219,7 @@ const PORTES_CP = ["fiches-ecriture", "*", "*"];
  * ⛔ TOUJOURS PAS DE `coach-francais` : le trou du français adulte est réel et
  * il n'a pas bougé (piège n°1 de coach.ts). Six places ne le comblent pas.
  */
-const PORTES_ADULTE = ["calcul-rapide", "dictee-du-jour", "formation-crpe", "coach-maths"];
+const PORTES_ADULTE = ["calcul-rapide", "dictee-du-jour", "coach-maths"];
 
 /**
  * ⭐ LE CM2 ET LA 5ᵉ PRENNENT LEUR LISTE (24/08/2026) — même raison que la 6ᵉ.
@@ -1905,51 +1905,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
   },
 
   // ── Les adultes ────────────────────────────────────────────────────────
-  {
-    // ⭐ LA SEULE RESSOURCE PAYANTE DE L'INVENTAIRE (22/08/2026, Frédéric :
-    // « à élève classe adulte tu rajoutes CRPE en encart »). Tout le reste ici
-    // est gratuit ; celle-ci vend une matinée de son temps, et c'est justement
-    // ce que son propre test de monétisation autorise — ce qui est rare par
-    // nature, pas ce qui se copie à coût nul.
-    //
-    // ⚠️ `niveaux: ["adulte"]` ET RIEN D'AUTRE. Pas de `parent`, pas de `prof` :
-    // un parent vient pour son enfant et un enseignant est déjà en poste — leur
-    // servir une préparation au concours serait du bruit chez l'un et une
-    // maladresse chez l'autre. C'est le champ du piège récurrent de ce fichier
-    // (le lycée oublié le 07/08, les adultes oubliés le 16/08) : ici l'oubli
-    // serait inverse, en déclarer trop.
-    //
-    // ⚠️ `notions: ["concours"]` — la notion existe déjà au lexique et son
-    // commentaire dit pourquoi ça suffit : « ce sont les NIVEAUX des ressources
-    // qui départagent ». Avenir sort en Terminale, le concours général au
-    // collège, le CRPE chez l'adulte. Le sigle « crpe » vient d'être ajouté à
-    // ses alias, sans quoi la page serait introuvable au clavier — le moteur ne
-    // lit NI `titre` NI `promesse`.
-    //
-    // ⚠️ `statut: "validee"` et jamais `testee_eleves` : le bandeau de la carte
-    // se décide là-dessus et dirait « testée en classe » d'une formation qui n'a
-    // pas encore eu lieu.
-    //
-    // ⛔ PAS de `resultat` : rien ne remonte au tableau de bord, et c'est vrai.
-    // Une matinée en salle ne produit pas de score.
-    id: "formation-crpe",
-    titre: "Préparer les maths du CRPE",
-    // La promesse ne choisit ni le tutoiement ni le vouvoiement (voir types.ts),
-    // et elle dit le prix : une carte qui mène à une page payante sans l'annoncer
-    // se paie en confiance, pas en clics.
-    promesse: "14 samedis à Saint-Pierre, 60 € la matinée, pour la seule épreuve de maths.",
-    url: "/formation-crpe",
-    niveaux: ["adulte"],
-    matiere: "maths",
-    notions: ["concours"],
-    // ⭐ 15/10/2026, Frédéric : « dans la barre de recherche on devrait trouver
-    // crpe ». La barre de l'en-tête (suggestions.ts) ne lit QUE les ressources
-    // qui ont des `motsCles` — l'alias du lexique ne suffisait pas.
-    motsCles: ["crpe", "formation crpe", "concours professeur des ecoles", "professeur des ecoles", "prof des ecoles", "instituteur", "test crpe", "positionnement", "orthographe crpe"],
-    intentions: ["preparer"],
-    type: "page",
-    statut: "validee",
-  },
+  // ⛔ 16/12/2026, Frédéric : « on oublie CRPE ». La fiche « formation-crpe » est
+  // retirée du moteur ; son texte est dans l'historique git (avant ce commit).
   {
     id: "espace-parents",
     titre: "L'espace parents",

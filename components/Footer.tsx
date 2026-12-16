@@ -203,7 +203,7 @@ const programmesPays = [
 
 const infos = [
   { label: "Pourquoi EleveAI", href: "/pourquoi-eleveai" },
-  { label: "Préparer les maths du CRPE", href: "/formation-crpe" },
+  // ⛔ 16/12/2026 : « on oublie CRPE » → lien retiré (voir app/formation-crpe/layout.tsx).
   // 28/10 : sortis du menu du compte, ils vivent ici (pages ouvertes à tous).
   { label: "Donner mon avis", href: "/votre-avis" },
   // 09/12 : vote ouvert à tous (enquête « avis-eleveai », supabase/enquetes.sql).

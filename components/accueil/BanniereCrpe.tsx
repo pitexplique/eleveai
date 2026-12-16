@@ -51,6 +51,11 @@ export default function BanniereCrpe({ place }: { place: "haut" | "colonnes" }) 
   // parent lisait, avant même le titre. Pour la remettre : passer à false
   // la ligne `const RETIREE_DU_HAUT` (et la condition qui la lit).
   const RETIREE_DU_HAUT = true;
+  // ⛔ 16/12/2026, Frédéric : « on oublie CRPE ». La bande ne s'affiche plus nulle
+  // part. Débranchée, pas supprimée : repasser CRPE_EN_PAUSE à false, et voir
+  // app/formation-crpe/layout.tsx (liste des autres gestes).
+  const CRPE_EN_PAUSE = true;
+  if (CRPE_EN_PAUSE) return null;
   if (place === "haut" && (RETIREE_DU_HAUT || pathname !== "/accueil")) return null;
   return (
     // ⭐ 17/10, suite : « la bannière a trop de hauteur — il y a 2 ou 3
