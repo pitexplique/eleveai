@@ -156,7 +156,7 @@ FILMS['tous-les-diviseurs']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); qa.jusque('Il'); const phrase1=[qa('Il en a oublié un.'),qa(`Lequel${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); qb.jusque('Combien'); const phrase2=[qb('Combien de diviseurs'),qb(`a vingt${NBSP}?`)];
+  qb(`Question${NBSP}!`); qb.jusque('Combien'); const phrase2=[qb('Combien de diviseurs'),phraseE(`a 20${NBSP}?`,[t20Q-.18,t20Q])];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
