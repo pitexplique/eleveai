@@ -151,7 +151,7 @@ FILMS['ranger']=function(outils){
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
-      phrase:[phraseP('🧺 ➜ 🧺 ➜ 🧺 : ?',[tQuelQ1,tPremierQ1])],pause:[phraseP('👉',[tMontreQ1])],
+      phrase:[phraseP(`🧺 ➜ 🧺 ➜ 🧺${NBSP}?`,[tQuelQ1,tPremierQ1])],pause:[phraseP('👉',[tMontreQ1])],
       choix:[[svgPan('#e03131'),tqa('A',4),tqa('rouge')],[svgPan('#1c7ed6'),tqa('B'),tqa('bleu')],[svgPan('#2f9e44'),tqa('C'),tqa('vert')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseP('1 · 3 · 6',[tUneF1,tPremier1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
