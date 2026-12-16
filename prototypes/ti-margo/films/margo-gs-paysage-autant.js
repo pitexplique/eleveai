@@ -16,6 +16,8 @@ FILMS['autant']=function(outils){
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-un-pour-un':1.2,'02-pas-autant':1.4,
     '03-question':10.4,'03b-reponse':1.4,'04-question':10.4,'04b-reponse':1.4,'05-appris':1.4});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,upu,pas,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['06-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -130,13 +132,13 @@ FILMS['autant']=function(outils){
   const tqa=(w,k=1)=>mot('03-question',w,k)-q1, tqb=(w,k=1)=>mot('04-question',w,k)-q2;
   const questions=[
     { qc:'03-question',rc:'03b-reponse',finR:fin('03b-reponse')+.8,cpt:fin('03-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
-      phrase:[phraseE('🧒 🥛 ?',[tYQ1,tAutantQ1])],pause:[phraseE('☝️ 🧒 ➜ 🥛',[tRelieQ1])],
+      phrase:[phraseP('🧒 🥛 ?',[tYQ1,tAutantQ1])],pause:[phraseP('☝️ 🧒 ➜ 🥛',[tRelieQ1])],
       choix:[[svgEnf,tqa('A',2),tqa('lenfant')],[svgYao,tqa('B'),tqa('yaourt',2)],[svgTape,tqa('C'),tqa('tapent')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('🥛 ❗',[tReste1R,tReste1R])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseP('🥛 ❗',[tReste1R,tReste1R])],suite:[] },
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
-      phrase:[phraseE('🧒 🪑 ?',[tYQ2,tAutantQ2])],pause:[phraseE('☝️ 🧒 ➜ 🪑',[tRelieQ2])],
+      phrase:[phraseP('🧒 🪑 ?',[tYQ2,tAutantQ2])],pause:[phraseP('☝️ 🧒 ➜ 🪑',[tRelieQ2])],
       choix:[[svgEnf,tqb('A',2),tqb('lenfant')],[svgCha,tqb('B'),tqb('chaise',2)],[svgTape,tqb('C'),tqb('tapent')]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('🧒 🧍',[tUn2,tUn2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseP('🧒 🧍',[tUn2,tUn2])],suite:[] }
   ];
 
   miniPaysageE(outils,upu+9,`Autant${NBSP}?<div style="font-size:150px;margin-top:10px">🧒🍽️</div>`);

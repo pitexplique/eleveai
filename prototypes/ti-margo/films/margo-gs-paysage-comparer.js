@@ -16,6 +16,8 @@ FILMS['comparer']=function(outils){
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-yeux':1.2,'02-compter':1.2,'03-comparer':1.4,
     '04-question':10.4,'04b-reponse':1.4,'05-question':10.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,yeu,cpt,cmp,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -156,13 +158,13 @@ FILMS['comparer']=function(outils){
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:2,tBon:tC1-r1,
-      phrase:[phraseE('⚫ ⚪ ?',[tYQ1,tNombreQ1])],pause:[phraseE('☝️',[tCompteQ1])],
+      phrase:[phraseP('⚫ ⚪ ?',[tYQ1,tNombreQ1])],pause:[phraseP('☝️',[tCompteQ1])],
       choix:[[svgPneu('#212529'),tqa('A'),tqa('noir')],[svgPneu('#868e96'),tqa('B'),tqa('gris',2)],[svgTape,tqa('C'),tqa('tapent')]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('7 👏 7',[tSeptF1,tSeptF1])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseP('7 👏 7',[tSeptF1,tSeptF1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:1,tBon:tB2-r2,
-      phrase:[phraseE('🚲 ?',[tQuiQ2,tPlusQ2])],pause:[phraseE('✋',[tMontreQ2])],
+      phrase:[phraseP('🚲 ?',[tQuiQ2,tPlusQ2])],pause:[phraseP('✋',[tMontreQ2])],
       choix:[[svgBallon,tqb('A',2),tqb('ballon')],[svgCartable,tqb('B'),tqb('cartable')],[svgTape,tqb('C'),tqb('tapent')]],
-      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:[phraseE('9 🎒',[tNeufF2,tNeufF2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:[phraseP('9 🎒',[tNeufF2,tNeufF2])],suite:[] }
   ];
 
   miniPaysageE(outils,cpt+16,`Où y en a-t-il<br>le plus${NBSP}?<div style="font-size:150px;margin-top:10px">🚲🚲</div>`);

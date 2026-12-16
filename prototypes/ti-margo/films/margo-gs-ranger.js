@@ -11,6 +11,8 @@ FILMS['ranger']=function(outils){
   const DUR={'00-accroche':7.5,'01-question':20.245,'01b-reponse':32.86,'02-commentaire':12.68,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -92,9 +94,9 @@ FILMS['ranger']=function(outils){
   return { clips,FIN,titre:'Les nids du grand arbre',ceinture:1,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,
-      phrase:[phraseE('🪺 ➜ 🪺 ➜ ?',[tQuelQ,tFinQ])],pause:[phraseE('☝️ 🥚',[tCompteQ])],
+      phrase:[phraseP('🪺 ➜ 🪺 ➜ ?',[tQuelQ,tFinQ])],pause:[phraseP('☝️ 🥚',[tCompteQ])],
       choix:[[svgOis('#4dabf7'),tq('A',5),tq('bleu')],[svgOis('#fcc419'),tq('B'),tq('jaune')],[svgOis('#51cf66'),tq('C'),tq('vert')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE('2 · 3 · 5',[tDeuxF,tCinqF])],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseP('2 · 3 · 5',[tDeuxF,tCinqF])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

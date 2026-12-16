@@ -12,6 +12,8 @@ FILMS['comparer']=function(outils){
   const DUR={'00-accroche':7.26,'01-question':16.16,'01b-reponse':35.65,'02-commentaire':10.215,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -91,9 +93,9 @@ FILMS['comparer']=function(outils){
   return { clips,FIN,titre:'Les coquillages de la plage',ceinture:1,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:0,tBon:tA-r,
-      phrase:[phraseE('🐚 ?',[tQuiQ,tCoqQ])],pause:[phraseE('☝️ 🐚',[tCompteQ])],
+      phrase:[phraseP('🐚 ?',[tQuiQ,tCoqQ])],pause:[phraseP('☝️ 🐚',[tCompteQ])],
       choix:[[svgSeau('#e03131'),tq('A',2),tq('rouge')],[svgSeau('#1c7ed6'),tq('B'),tq('bleu')],[svgTape,tq('C'),tq('tapent')]],
-      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[phraseE('6 🐚',[tSixF,tSixF])],suite:[] },
+      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[phraseP('6 🐚',[tSixF,tSixF])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

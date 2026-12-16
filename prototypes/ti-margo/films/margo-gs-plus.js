@@ -11,6 +11,8 @@ FILMS['plus']=function(outils){
   const DUR={'00-accroche':5.895,'01-question':17.48,'01b-reponse':12.2,'02-commentaire':12.52,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -81,9 +83,9 @@ FILMS['plus']=function(outils){
   return { clips,FIN,titre:'Les noisettes des écureuils',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:1,tBon:tB-r,
-      phrase:[phraseE('🐿️ 🌰 ?',[tQuelQ,tNoisettesQ])],pause:[phraseE('👀 👉',[tRegardeQ,tMontreQ])],
+      phrase:[phraseP('🐿️ 🌰 ?',[tQuelQ,tNoisettesQ])],pause:[phraseP('👀 👉',[tRegardeQ,tMontreQ])],
       choix:[[svgEc('#e8590c','#a33a06'),tq('A',2),tq('roux')],[svgEc('#adb5bd','#495057'),tq('B'),tq('gris')],[svgEc('#343a40','#212529'),tq('C'),tq('noir')]],
-      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[phraseE('🐿️ 🌰🌰🌰',[tTas,tTas])],suite:[] },
+      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[phraseP('🐿️ 🌰🌰🌰',[tTas,tTas])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

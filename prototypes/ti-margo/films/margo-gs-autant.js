@@ -11,6 +11,8 @@ FILMS['autant']=function(outils){
   const DUR={'00-accroche':7.31,'01-question':17.425,'01b-reponse':11.67,'02-commentaire':11.25,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -89,9 +91,9 @@ FILMS['autant']=function(outils){
   return { clips,FIN,titre:'Les abeilles et les fleurs',ceinture:1,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,
-      phrase:[phraseE('🐝 🌸 ?',[tYQ,tAutantQ])],pause:[phraseE('☝️ 🐝 ➜ 🌸',[tRelieQ])],
+      phrase:[phraseP('🐝 🌸 ?',[tYQ,tAutantQ])],pause:[phraseP('☝️ 🐝 ➜ 🌸',[tRelieQ])],
       choix:[[svgAbe,tq('A',2),tq('labeille')],[svgFle,tq('B'),tq('fleur',2)],[svgTape,tq('C'),tq('tapent')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE('🐝 🌸 👏',[tAutant,tAutant])],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseP('🐝 🌸 👏',[tAutant,tAutant])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

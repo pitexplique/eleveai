@@ -13,6 +13,8 @@ FILMS['pareil']=function(outils){
   const DUR={'00-accroche':7.05,'01-question':23.71,'01b-reponse':31.79,'02-commentaire':11.77,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':10.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -108,9 +110,9 @@ FILMS['pareil']=function(outils){
   return { clips,FIN,titre:'Les baleines et les poissons',ceinture:1,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:10,bonne:2,tBon:tC-r,
-      phrase:[phraseE('🐋 🐟 ?',[tYQ,tNombreQ])],pause:[phraseE('👏',[tTapeQ])],
+      phrase:[phraseP('🐋 🐟 ?',[tYQ,tNombreQ])],pause:[phraseP('👏',[tTapeQ])],
       choix:[[svgBal,tq('A'),tq('baleine')],[svgPoi,tq('B'),tq('poisson',2)],[svgTape,tq('C'),tq('tapent')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseE('4 🐋 4 🐟',[tQuatreB,tQuatreP])],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[phraseP('4 🐋 4 🐟',[tQuatreB,tQuatreP])],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

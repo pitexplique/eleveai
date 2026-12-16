@@ -15,6 +15,8 @@ FILMS['ranger']=function(outils){
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-compter':1.2,'02-ranger':1.2,'03-escalier':1.4,
     '04-question':10.4,'04b-reponse':1.4,'05-question':10.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,cpt,ran,esc,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -149,13 +151,13 @@ FILMS['ranger']=function(outils){
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
-      phrase:[phraseE('🧺 ➜ 🧺 ➜ 🧺 : ?',[tQuelQ1,tPremierQ1])],pause:[phraseE('👉',[tMontreQ1])],
+      phrase:[phraseP('🧺 ➜ 🧺 ➜ 🧺 : ?',[tQuelQ1,tPremierQ1])],pause:[phraseP('👉',[tMontreQ1])],
       choix:[[svgPan('#e03131'),tqa('A',4),tqa('rouge')],[svgPan('#1c7ed6'),tqa('B'),tqa('bleu')],[svgPan('#2f9e44'),tqa('C'),tqa('vert')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('1 · 3 · 6',[tUneF1,tPremier1])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseP('1 · 3 · 6',[tUneF1,tPremier1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
-      phrase:[phraseE('2 · ? · 7',[tDeuxQ2,tMilieuQ2])],pause:[phraseE('☝️',[tCompteQ2])],
+      phrase:[phraseP('2 · ? · 7',[tDeuxQ2,tMilieuQ2])],pause:[phraseP('☝️',[tCompteQ2])],
       choix:[[svgCag('#fab005'),tqb('A'),tqb('jaune')],[svgCag('#9775fa'),tqb('B'),tqb('violette')],[svgCag('#f76707'),tqb('C'),tqb('orange')]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('2 · 5 · 7',[tDeuxR2,tSeptR2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseP('2 · 5 · 7',[tDeuxR2,tSeptR2])],suite:[] }
   ];
 
   miniPaysageE(outils,ran+10,`Du moins<br>au plus${NBSP}!<div style="font-size:150px;margin-top:10px">🍅🧺</div>`);

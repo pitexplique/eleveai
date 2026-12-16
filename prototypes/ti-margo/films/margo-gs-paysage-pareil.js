@@ -16,6 +16,8 @@ FILMS['pareil']=function(outils){
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-gros-petits':1.2,'02-meme':1.2,'03-place':1.4,
     '04-question':10.4,'04b-reponse':1.4,'05-question':10.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {mot}=voixDe(A);
+  /* chaque mot de la phrase a son instant ; un mot sans instant prend le dernier donné */
+  const phraseP=(txt,ts)=>{ const t=[...ts]; while(t.length<txt.split(' ').length) t.push(t[t.length-1]); return phraseE(txt,t); };
   const [acc,gp,mem,pla,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
@@ -196,13 +198,13 @@ FILMS['pareil']=function(outils){
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:2,tBon:tC1-r1,
-      phrase:[phraseE('🦒 🐭 ?',[tYQ1,tNombreQ1])],pause:[phraseE('👏',[tTapeQ1])],
+      phrase:[phraseP('🦒 🐭 ?',[tYQ1,tNombreQ1])],pause:[phraseP('👏',[tTapeQ1])],
       choix:[[svgGir,tqa('A'),tqa('girafe')],[svgSou,tqa('B'),tqa('souris',3)],[svgTape,tqa('C'),tqa('tapent')]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('4 🦒 4 🐭',[tQuatreG1,tQuatreS1])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseP('4 🦒 4 🐭',[tQuatreG1,tQuatreS1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
-      phrase:[phraseE('🐧 🦭 ?',[tYQ2,tNombreQ2])],pause:[phraseE('👉 👏',[tMontreQ2])],
+      phrase:[phraseP('🐧 🦭 ?',[tYQ2,tNombreQ2])],pause:[phraseP('👉 👏',[tMontreQ2])],
       choix:[[svgMan,tqb('A'),tqb('manchot')],[svgPho,tqb('B'),tqb('phoque')],[svgTape,tqb('C'),tqb('tapent')]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('6 🐧',[tPlus2,tPlus2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseP('6 🐧',[tPlus2,tPlus2])],suite:[] }
   ];
 
   miniPaysageE(outils,gp+8,`Le même<br>nombre${NBSP}?<div style="font-size:150px;margin-top:10px">🐘🐜</div>`);
