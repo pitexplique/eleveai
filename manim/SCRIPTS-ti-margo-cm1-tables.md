@@ -24,7 +24,7 @@ Règles suivies (les mêmes qu'aux lots 1 et 2) :
 - Leçons des lots passés : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; objets à compter bien séparés (les tasses collées du lot 1 !).
 
-État : écrit le 16/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : « Go voix CM1 17-27 » de Frédéric le 16/12/2026, sans retouche. Socle fait : JSON, WAV, instants des mots, séries, dessins communs `films/margo-dessins-cm1-tables.js`.
 
 Séries prévues : `margo-ta-cm1` (shorts) et `margo-ta-cm1-paysage`. YouTube : une paire par jour, du 05/09/2028 au 15/09/2028 (pré-réservé).
 Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 17 à 27.

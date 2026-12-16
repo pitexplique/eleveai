@@ -18,7 +18,7 @@ Ordre de `lib/tutor-v4/knowledge/maths/cm1/microSkills.ts`. UN LOT À LA FOIS : 
 |---|---|---|---|---|---|---|---|
 | 1 | Entiers, fractions, décimaux (1/2) | `entier_droite`, `entier_diviseur`, `entier_encadrer` ; `fraction_additionner`, `fraction_mixte_regrouper` ; `decimal_lire`, `decimal_fraction`, `decimal_valeur_chiffre` | 8 | 01-08 | `SCRIPTS-ti-margo-cm1-nombres-decimaux.md` | `margo-nd-cm1[-paysage]` | 20/08 → 27/08/2028 (réservé 16/12) |
 | 2 | Nombres décimaux (2/2) | `decimal_comparer`, `decimal_ordonner`, `decimal_arrondir`, `decimal_somme_fractions`, `fraction_decimale_comparer`, `decimal_puissance_dix`, `decimal_ajouter_dixiemes`, `decimal_defi` | 8 | 09-16 | même fichier (voix déjà écrites le 16/12) | `margo-de-cm1[-paysage]` | 28/08 → 04/09/2028 (réservé 16/12) |
-| 3 | Tables de multiplication (1/2) | `table_2` → `table_10` (9), `tables_melangees`, `tables_trous` | 11 | 17-27 | | `margo-ta-cm1[-paysage]` | 05/09 → 15/09/2028 (pré-réservé) |
+| 3 | Tables de multiplication (1/2) | `table_2` → `table_10` (9), `tables_melangees`, `tables_trous` | 11 | 17-27 | `SCRIPTS-ti-margo-cm1-tables.md` | `margo-ta-cm1[-paysage]` | 05/09 → 15/09/2028 (réservé 16/12) |
 | 4 | Tables (2/2) et calcul | `tables_defi` ; `calcul_mental`, `calcul_addition_posee`, `calcul_soustraction_posee`, `calcul_multiplication_posee`, `calcul_decimal_addition`, `calcul_decimal_soustraction`, `calcul_priorite`, `calcul_estimer`, `calcul_procedures`, `calcul_defi` | 11 | 28-38 | | `margo-ca-cm1[-paysage]` | 16/09 → 26/09/2028 (pré-réservé) |
 | 5 | Multiplication et division | `multiplication_*` (6 : mental, posee, puissance_dix, probleme, decimale_posee, defi) ; `division_*` (6 : sens, lien_multiplication, posee, reste, probleme, defi) | 12 | 39-50 | | `margo-mu-cm1[-paysage]` | 27/09 → 08/10/2028 (pré-réservé) |
 | 6 | Algèbre | `algebre_*` (8 : egalite, completer_egalite, nombre_inconnu, schema_barre, motif, relation, programme_calcul, defi) | 8 | 51-58 | | `margo-al-cm1[-paysage]` | 09/10 → 16/10/2028 (pré-réservé) |
@@ -72,3 +72,5 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
   Lot 2 : films 09-12 commités (b5bb5e4a0, fille C), HD en file, à relire ; 13-16 = fille D, à lancer (carte du chef).
 - [ ] 16/12, soir (mère CM1 n° 5, local_3c6399f0) : voix du LOT 3 écrites, `SCRIPTS-ti-margo-cm1-tables.md` (n° 17-27, 33 questions 11 A / 11 B / 11 C, `verifier-voix.py` sans erreur,
   119 égalités et chaque mauvais choix recalculés). À SOUMETTRE à Frédéric. ⛔ Ni JSON ni WAV avant son « go ».
+- [x] 16/12, soir (mère CM1 n° 6) : LOT 3, « Go voix CM1 17-27 » sans retouche ; socle `margo-ta-cm1[-paysage]` (22 JSON, 165 WAV ignorés, instants, dessins communs
+  `films/margo-dessins-cm1-tables.js`), sorties `manim/sorties/margo-ta/`. Consignes : `cm1-fin/consignes-filles-ta.md` (filles E 17-20, F 21-24, G 25-27), à lancer par le chef.

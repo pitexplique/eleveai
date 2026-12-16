@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Raphaël est traiteur : il cuisine pour les mariages et les fêtes. Ce soir, il prépare des plateaux de toutes les tailles.",
+  "01-ordre": "Trois plateaux de huit tartelettes. Trois fois huit, c'est pareil que huit fois trois : vingt-quatre. Je choisis l'ordre que je connais le mieux !",
+  "02-astuce-4": "Quatre plateaux de sept feuilletés. Avec le quatre, je double deux fois : quatorze, vingt-huit.",
+  "03-astuce-9": "Neuf plateaux de six choux. Avec le neuf, je passe par dix : dix fois six, soixante, moins six, cinquante-quatre.",
+  "04-question": "Question ! Huit plateaux de sept mini-quiches. Combien de mini-quiches ? A : cinquante-quatre. B : cinquante-six. C : quarante-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit fois cinq, quarante, plus huit fois deux, seize : cinquante-six. A confond avec neuf fois six, et C avec huit fois six !",
+  "05-question": "Question ! Il faut exactement trente-six verrines. Quels plateaux choisir ? A : quatre plateaux de neuf. B : six plateaux de sept. C : quatre plateaux de huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre fois neuf, trente-six. B confond avec six fois six : six fois sept, c'est quarante-deux. Et C s'arrête un cran trop tôt : quatre fois huit, trente-deux !",
+  "06-appris": "Je choisis l'ordre le plus facile. Puis je prends la bonne astuce : pour quatre, deux doubles. Pour neuf, dix fois, moins une fois.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

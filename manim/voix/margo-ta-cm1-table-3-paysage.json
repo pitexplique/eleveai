@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Dylan est steward : dans l'avion, il accueille les passagers, vérifie les ceintures et sert les repas. De ce côté de l'allée, les sièges vont par trois.",
+  "01-compter": "Quatre rangées. Je compte de trois en trois : trois, six, neuf, douze. Quatre fois trois, douze sièges.",
+  "02-astuce": "Sept fois trois ? Fois trois, c'est le double, plus encore une fois. Le double de sept, quatorze. Plus sept, vingt et un.",
+  "03-controle": "Pour vérifier, j'additionne les chiffres. Vingt et un : deux plus un, trois. Vingt-sept : deux plus sept, neuf. Dans la table de trois, je trouve toujours trois, six ou neuf !",
+  "04-question": "Question ! Dylan vérifie six rangées de trois ceintures. Combien de ceintures ? A : douze. B : neuf. C : dix-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le double de six, douze, plus six : dix-huit ceintures. A s'arrête au double. Et B additionne six et trois !",
+  "05-question": "Question ! Dylan a vingt-quatre plateaux-repas, trois par rangée. Combien de rangées peut-il servir ? A : vingt et un. B : huit. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Huit fois trois, vingt-quatre : huit rangées. A enlève trois au lieu de chercher dans la table. Et neuf fois trois, c'est vingt-sept : il manquerait des plateaux !",
+  "06-appris": "Fois trois, c'est le double, plus encore une fois. Et pour vérifier, j'additionne les chiffres : je dois trouver trois, six ou neuf.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

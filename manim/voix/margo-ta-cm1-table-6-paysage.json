@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mehdi est professeur de guitare : il apprend les notes à ses élèves, et il change les cordes usées. Une guitare, six cordes.",
+  "01-compter": "Trois guitares : six, douze, dix-huit. Trois fois six, dix-huit cordes.",
+  "02-decouper": "Sept fois six ? C'est pareil que six fois sept. Six, c'est cinq plus un. Cinq fois sept, trente-cinq. Plus sept, quarante-deux.",
+  "03-pairs": "Un petit secret : six fois deux, douze. Six fois quatre, vingt-quatre. Six fois huit, quarante-huit. Avec deux, quatre ou huit, le résultat finit par le même chiffre !",
+  "04-question": "Question ! Mehdi change toutes les cordes de neuf guitares. Combien de cordes ? A : quarante-cinq. B : cinquante-quatre. C : quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq fois neuf, quarante-cinq, plus neuf : cinquante-quatre cordes. A oublie d'ajouter le dernier neuf, et C additionne neuf et six !",
+  "05-question": "Question ! Dans sa boîte, il reste trente cordes. Combien de guitares peut-il équiper ? A : six. B : vingt-quatre. C : cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cinq fois six, trente : cinq guitares. Pour six guitares, il faudrait trente-six cordes. Et B enlève six au lieu de chercher dans la table !",
+  "06-appris": "Six fois, c'est cinq fois, plus encore une fois. Et l'ordre ne change rien : sept fois six et six fois sept font quarante-deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

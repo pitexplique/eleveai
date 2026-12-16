@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Assia est repasseuse dans un pressing : elle défroisse, elle plie, elle accroche. Sur chaque portant, neuf chemises.",
+  "01-compter": "Trois portants : neuf, dix-huit, vingt-sept. Trois fois neuf, vingt-sept chemises.",
+  "02-astuce": "Quatre fois neuf ? Neuf, c'est dix moins un. Quatre fois dix, quarante. J'enlève un par portant, donc quatre : trente-six.",
+  "03-controle": "Pour vérifier, j'additionne les chiffres. Vingt-sept : deux plus sept, neuf. Trente-six : trois plus six, neuf. D'une fois neuf à dix fois neuf, je trouve toujours neuf !",
+  "04-question": "Question ! Assia remplit sept portants. Combien de chemises ? A : soixante-dix. B : soixante et un. C : soixante-trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept fois dix, soixante-dix, moins sept : soixante-trois chemises. Six plus trois, neuf : c'est bon ! A oublie d'enlever un par portant. Et B enlève neuf au lieu de sept !",
+  "05-question": "Question ! Il reste cinquante-quatre chemises à accrocher. Combien de portants va-t-elle remplir ? A : six. B : quarante-cinq. C : sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six fois neuf, cinquante-quatre : six portants. B enlève neuf au lieu de chercher dans la table. Et sept fois neuf, c'est soixante-trois : un portant de trop !",
+  "06-appris": "Sept fois neuf, c'est sept fois dix, moins sept. Et pour vérifier, j'additionne les chiffres du résultat : je dois trouver neuf.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

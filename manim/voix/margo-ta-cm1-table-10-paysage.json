@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ludivine est secouriste : pendant les matchs et les concerts, elle soigne les petites blessures. Dans son sac, des boîtes de dix pansements.",
+  "01-compter": "Quatre boîtes : dix, vingt, trente, quarante. Quatre fois dix, c'est quatre dizaines : quarante pansements.",
+  "02-rang": "Sept fois dix ? Sept unités deviennent sept dizaines. Le sept passe au rang des dizaines, et le zéro garde la place des unités : soixante-dix.",
+  "03-envers": "Et dans l'autre sens ? Soixante, c'est six dizaines. Soixante pansements, c'est donc six boîtes.",
+  "04-question": "Question ! Pour un grand match, Ludivine prépare neuf boîtes. Combien de pansements ? A : quatre-vingt-dix. B : dix-neuf. C : quatre-vingts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Neuf fois dix, neuf dizaines : quatre-vingt-dix pansements. B additionne neuf et dix, et C oublie une boîte !",
+  "05-question": "Question ! Elle range quatre-vingts bandes, dix par carton. Combien de cartons remplit-elle ? A : soixante-dix. B : huit. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre-vingts, c'est huit dizaines : huit cartons. A enlève dix au lieu de compter les dizaines. Et neuf cartons, ce serait quatre-vingt-dix bandes !",
+  "06-appris": "Fois dix : les unités deviennent des dizaines. Et dans quatre-vingts, il y a huit dizaines : huit fois dix.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
