@@ -7,7 +7,7 @@
    Q2 : la carte pour la maison 7 → C (porte verte « 7 ») ; A rouge « 1 », B bleue « 4 ». Le trait plat du 7, le 1 sans lui.
    Les chiffres sont TRACÉS en traits (pas une police) : le 1 avec son petit trait, le 7 au trait plat, le ventre du 6 en bas,
    la tête du 9 en haut, les deux boucles du 8. Compte à rebours 10 s. Rien à lire sauf les chiffres.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   Pendant une question, la carte est à droite : on dessine à GAUCHE (caméra rapprochée).
    ============================================================ */
 
 /* ---- Les chiffres tracés : des traits (points dans une boîte 0,6 × 1, centre (0, 0), y vers le bas), chacun nommé pour l'allumer ---- */
@@ -173,30 +173,30 @@ FILMS['chiffres']=function(outils){
   const MURS=['#ffe066','#ffc9c9','#b2f2bb','#d0bfff','#a5d8ff','#ffd8a8','#c3fae8','#fcc2d7','#e9ecef','#ffec99'];
   const TOITS=['#c92a2a','#5f3dc4','#e8590c','#1864ab','#2b8a3e','#a61e4d','#862e9c','#0b7285','#c92a2a','#5c940d'];
   const PORTES=['#1c7ed6','#2f9e44','#e03131','#f08c00','#7048e8','#0c8599','#c2255c','#e8590c','#2f9e44','#1c7ed6'];
-  const MX=k=>112+(k%5)*208, MY=k=>k<5?318:690;
+  const MX=k=>k%5<3?170+(k%5)*346:343+(k%5-3)*346, MY=k=>k%5<3?346:704;   // cinq maisons par page : trois, puis deux
   const allume=(T,t)=>T>=t&&T<t+1.1?1-(T-t)/1.1:0;
 
-  /* Les trois portes d'une question (x < 470) : la lettre ou la carte arrive dans les doigts de Léa */
-  const PX=[95,245,395], PW=104, PH=340, PB=680;
+  /* Les trois portes d'une question (caméra rapprochée) : la lettre ou la carte arrive dans les doigts de Léa */
+  const PX=[40,308,576], PW=192, PH=458, PB=690;
   function troisPortes(c,T,{nums,tPorte,enR,tBon,bon,quoi,tQuoi}){
     rueCH(c,{yRoute:null}); c.fillStyle='#ced4da'; c.fillRect(-200,PB,1456,60);
     const coul=[COUL_CH.rouge,COUL_CH.bleue,COUL_CH.verte];
     PX.forEach((x,i)=>{ if(T<tPorte) return; porteCH(c,x,PB,PW,PH,coul[i],nums[i],{zn:zoom(T,tPorte,.35),lueur:enR&&T>=tBon&&i===bon?1:0,a:enR&&T>=tBon&&i!==bon?.55:1}); });
-    if(T>=tQuoi&&!enR) mainLeaCH(c,170,140,quoi);
+    if(T>=tQuoi&&!enR) mainLeaCH(c,250,92,quoi);
     if(enR){ const u=douxE(entreE(T,tBon,tBon+1.1)), fx=PX[bon], fy=PB-PH*.56+5;
-      const [x,y]=sautE([200,126],[fx,fy],u,90); if(u<1) (quoi==='carte'?carteCH:enveloppeCH)(c,x,y,120*(1-.55*u),{a:-.1*(1-u)}); }
+      const [x,y]=sautE([280,78],[fx,fy],u,30); if(u<1) (quoi==='carte'?carteCH:enveloppeCH)(c,x,y,120*(1-.55*u),{a:-.1*(1-u)}); }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : une porte et son 8 ; le 6 et le 9 ; un doigt qui trace un 7 — sans texte */
       rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,670,1456,60);
-      if(T>=tChiffreA) porteCH(c,110,670,150,400,COUL_CH.rouge,8,{zn:zoom(T,tChiffreA,.4),lueurN:T>=tBouclesA&&T<tVentreA?{haut:.7,bas:.7}:{}});
-      if(T>=tFormeA){ const z=zoom(T,tFormeA,.4);
-        cadreCH(c,355,380,150,230,'#e8590c',{z}); cadreCH(c,600,380,150,230,'#7048e8',{z});
-        chiffreCH(c,6,355,380,170,'#e8590c',{z,lueur:T>=tBouclesA?{ventre:T>=tVentreA?1:.6}:{}});
-        chiffreCH(c,9,600,380,170,'#7048e8',{z,lueur:T>=tBouclesA&&T<tVentreA?{tete:.6}:{}}); }
-      if(T>=tDessinerA){ const u=entreE(T,tDessinerA,tDoigtA+.9), b=(cadreCH(c,895,380,190,290,'#2f9e44',{z:zoom(T,tDessinerA,.3)}),chiffreCH(c,7,895,380,220,'#2f9e44',{u:Math.max(.01,u),lumineux:true}));
-        if(b&&u<1) mainToucheGS(c,b[0],b[1],1.2); }
+      if(T<tFormeA-.7) porteCH(c,528,670,270,590,COUL_CH.rouge,8,{zn:1,lueur:T>=tChiffreA?.8:0});
+      else if(T<tDessinerA-.5){ const z=Math.min(1.06,zoom(T,tFormeA-.7,.4));
+        cadreCH(c,290,360,380,540,'#e8590c',{z}); cadreCH(c,766,360,380,540,'#7048e8',{z});
+        chiffreCH(c,6,290,360,400,'#e8590c',{z,lueur:T>=tBouclesA?{ventre:T>=tVentreA?1:.6}:{}});
+        chiffreCH(c,9,766,360,400,'#7048e8',{z,lueur:T>=tBouclesA&&T<tVentreA?{tete:.6}:{}}); }
+      else { const u=entreE(T,tDessinerA,tDoigtA+.9); cadreCH(c,528,350,460,590,'#2f9e44',{z:Math.min(1.06,zoom(T,tDessinerA-.5,.3))});
+        const b=chiffreCH(c,7,528,350,430,'#2f9e44',{u:Math.max(.01,u),lumineux:true}); if(b&&u<1) mainToucheGS(c,b[0],b[1],1.5); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=tr){ /* 04 : le doigt trace un grand 6, puis un grand 9, dans l'air */
@@ -205,71 +205,72 @@ FILMS['chiffres']=function(outils){
       const u6=T<tDescends4+.6?f6*entreE(T,tSix4,tDescends4+.6):f6+(1-f6)*entreE(T,tFais4,tBas4+.8);
       const u9=T<tEtB4?f9*entreE(T,tFaisB4,tHaut4+.35):f9+(1-f9)*entreE(T,tEtB4,tDescendsB4+.9);
       const ess=T>=tEssaie4?.55+.45*Math.sin((T-tEssaie4)*5):0;
-      if(T>=tSix4) cadreCH(c,230,375,320,490,'#e8590c',{z:zoom(T,tSix4,.3)}); if(T>=tNeuf4) cadreCH(c,826,375,320,490,'#7048e8',{z:zoom(T,tNeuf4,.3)});
-      const b6=chiffreCH(c,6,230,375,390,'#e8590c',{u:Math.max(u6,T>=tSix4?.004:0),lumineux:true,lueur:{ventre:ess||(T>=mt('ventre')&&T<tNeuf4?.6:0)}});
-      const b9=T>=tNeuf4?chiffreCH(c,9,826,375,390,'#7048e8',{u:Math.max(u9,.004),lumineux:true,lueur:{tete:ess||(T>=mt('tête')&&T<tEtB4?.6:0)}}):null;
+      cadreCH(c,235,362,430,630,'#e8590c',{z:Math.min(1.03,zoom(T,tr+.1,.3))}); cadreCH(c,821,362,430,630,'#7048e8',{z:Math.min(1.03,zoom(T,tr+.1,.3))});
+      const b6=chiffreCH(c,6,235,362,490,'#e8590c',{u:Math.max(u6,T>=tSix4?.004:0),lumineux:true,lueur:{ventre:ess||(T>=mt('ventre')&&T<tNeuf4?.6:0)}});
+      const b9=T>=tNeuf4?chiffreCH(c,9,821,362,490,'#7048e8',{u:Math.max(u9,.004),lumineux:true,lueur:{tete:ess||(T>=mt('tête')&&T<tEtB4?.6:0)}}):null;
       if(b6&&u6<1&&T<tNeuf4) mainToucheGS(c,b6[0],b6[1],1.35);
       if(b9&&u9<1) mainToucheGS(c,b9[0],b9[1],1.35);
       tab.maj(); return; }
     if(T>=sn){ /* 03 : le colis pour la maison 6 ; le 6 et le 9 se ressemblent */
       rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
-      factriceCH(c,920,690,1.05,{bras:T>=tColis3?.55:0,tient:T>=tColis3?'colis':null});
-      if(T>=tSix3) porteCH(c,300,680,220,470,'#1c7ed6',6,{zn:zoom(T,tSix3,.4),lueurN:{ventre:T>=tVentre3?1:0}});
-      if(T>=tNeuf3) porteCH(c,610,680,220,470,'#f08c00',9,{zn:zoom(T,tNeuf3,.4),lueurN:{tete:T>=tTete3?1:0}});
+      factriceCH(c,900,700,1.3,{bras:T>=tColis3?.55:0,tient:T>=tColis3?'colis':null});
+      porteCH(c,60,690,250,580,'#1c7ed6',6,{zn:zoom(T,tSix3,.4),lueurN:{ventre:T>=tVentre3?1:0}});
+      porteCH(c,410,690,250,580,'#f08c00',9,{zn:zoom(T,tNeuf3,.4),lueurN:{tete:T>=tTete3?1:0}});
       tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=rue){ /* 01 : sur chaque porte, un chiffre ; il apparaît quand la voix le dit */
-      rueCH(c,{yRoute:318}); c.fillStyle='#ced4da'; c.fillRect(-200,690,1456,40);
+      rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,340,1456,16); c.fillRect(-200,698,1456,40);
       const n=nbDitGS(T,dits1);
-      for(let k=0;k<10;k++){ const t=dits1[k], dix=k===9&&T>=tDixB1;
-        maisonCH(c,MX(k),MY(k),178,MURS[k],TOITS[k],PORTES[k],{n:T>=t?k+1:null,zn:zoom(T,t,.5),lueur:allume(T,t)||(dix?1:0),
+      const v=douxE(entreE(T,dits1[5]-.75,dits1[5]-.15));
+      for(let k=0;k<10;k++){ const dx=1100*((k<5?0:1)-v); if(Math.abs(dx)>=1099) continue; const t=dits1[k], dix=k===9&&T>=tDixB1;
+        maisonCH(c,MX(k)+dx,MY(k),284,MURS[k],TOITS[k],PORTES[k],{n:T>=t?k+1:null,zn:zoom(T,t,.5),lueur:allume(T,t)||(dix?1:0),
           lueurN:dix?{un:T>=tDeuxB1?1:0,zero:T>=tDeuxB1+.45?1:0}:{}}); }
       if(T>=tDixB1){ const z=zoom(T,tDixB1,.4); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=4;
-        c.beginPath(); c.roundRect(528-120,280,240,200,24); c.fill(); c.stroke();
-        chiffreCH(c,10,528,380,150,'#1c7ed6',{z,lueur:{un:T>=tDeuxB1?1:0,zero:T>=tDeuxB1+.45?1:0}}); }
+        c.beginPath(); c.roundRect(528-210,180,420,360,32); c.fill(); c.stroke();
+        chiffreCH(c,10,528,360,250,'#1c7ed6',{z,lueur:{un:T>=tDeuxB1?1:0,zero:T>=tDeuxB1+.45?1:0}}); }
       tab.maj(); return; }
     /* l'accroche : la rue, Léa la factrice et son vélo jaune */
-    c.save(); c.translate(528,360); c.scale(1.12,1.12); c.translate(-528,-380);
-    rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,560,1456,200);
-    [0,1,2,3,4].forEach(k=>maisonCH(c,90+k*215,560,190,MURS[k],TOITS[k],PORTES[k],{lueur:T>=tMaisons0&&T<tMaisons0+1.2?.8:0}));
-    if(T>=tLea0){ veloCH(c,330,700,1.15); factriceCH(c,620,705,1.02,{bras:T>=tLettres0?.55:(T>=tFactrice0&&T<tFactrice0+1.4?.3:0),tient:T>=tLettres0?'lettre':null}); }
+    c.save();
+    rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,430,1456,400);
+    [0,1,2].forEach(k=>maisonCH(c,72+k*310,430,262,MURS[k],TOITS[k],PORTES[k],{lueur:T>=tMaisons0&&T<tMaisons0+1.2?.8:0}));
+    if(T>=tLea0){ veloCH(c,330,692,1.5); factriceCH(c,930,705,1.4,{bras:T>=tLettres0?.55:(T>=tFactrice0&&T<tFactrice0+1.4?.3:0),tient:T>=tLettres0?'lettre':null}); }
     c.restore(); tab.maj();
   }
 
-  /* Q1 (x < 470) : la lettre pour la maison 8 ; A rouge 8, B bleue 3, C verte 6. Réponse : le 8 (deux boucles), le 3 (ouvert), le 6 (une boucle en bas) */
+  /* Q1 (caméra rapprochée) : la lettre pour la maison 8 ; A rouge 8, B bleue 3, C verte 6. Réponse : le 8 (deux boucles), le 3 (ouvert), le 6 (une boucle en bas) */
   function question1(c,T){ const enR=T>=r1;
-    if(!enR||T<tHuit1-.05){ troisPortes(c,T,{nums:[8,3,6],tPorte:tPorteQ1,enR,tBon:tA1,bon:0,quoi:'lettre',tQuoi:tLettreQ1}); return; }
+    if(!enR||T<tHuit1-.05){ troisPortes(c,T,{nums:[8,3,6],tPorte:Math.min(tPorteQ1,q1+.4),enR,tBon:tA1,bon:0,quoi:'lettre',tQuoi:tLettreQ1}); return; }
     rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
     /* un seul chiffre à la fois, sur son ardoise (côte à côte, « 8 3 6 » se lirait comme un nombre) */
     const [n,coul,t0,lu]=T>=tSix1?[6,COUL_CH.verte,tSix1,{ventre:T>=tBoucle1?1:0}]:T>=tTrois1?[3,COUL_CH.bleue,tTrois1,{ouvert:T>=tOuvert1?1:0}]
       :[8,COUL_CH.rouge,tHuit1,{haut:T>=tBoucles1?(T>=tAutre1?.5:1):0,bas:T>=tBoucles1?(T>=tUne1&&T<tAutre1?.5:1):0}];
-    const z=zoom(T,t0,.25); cadreCH(c,235,390,270,420,coul,{z}); chiffreCH(c,n,235,390,300,coul,{z,lueur:lu});
+    const z=zoom(T,t0,.25); const zb=Math.min(1.04,z); cadreCH(c,308,360,470,620,coul,{z:zb}); chiffreCH(c,n,308,360,450,coul,{z:zb,lueur:lu});
   }
-  /* Q2 (x < 470) : la carte pour la maison 7 ; A rouge 1, B bleue 4, C verte 7. Réponse : le doigt trace le 7 ; puis le 1, sans le trait plat */
+  /* Q2 (caméra rapprochée) : la carte pour la maison 7 ; A rouge 1, B bleue 4, C verte 7. Réponse : le doigt trace le 7 ; puis le 1, sans le trait plat */
   function question2(c,T){ const enR=T>=r2;
-    if(!enR||T<tSept2-.05){ troisPortes(c,T,{nums:[1,4,7],tPorte:tPorteQ2,enR,tBon:tC2,bon:2,quoi:'carte',tQuoi:tCarteQ2}); return; }
+    if(!enR||T<tSept2-.05){ troisPortes(c,T,{nums:[1,4,7],tPorte:Math.min(tPorteQ2,q2+.4),enR,tBon:tC2,bon:2,quoi:'carte',tQuoi:tCarteQ2}); return; }
     rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
     const f7=partCH(7,1), u7=T<tEt2?f7*entreE(T,tTrait2,tHaut2+.3):f7+(1-f7)*entreE(T,tEt2,tDescend2+.5);
     /* un seul chiffre à la fois, sur son ardoise : le 7, puis le 1 (côte à côte, « 1 7 » se lirait dix-sept) */
-    if(T<tUn2){ cadreCH(c,235,390,270,440,COUL_CH.verte);
-      chiffreCH(c,7,235,390,320,COUL_CH.verte,{u:1,alpha:.18,ombre:false});
-      const b7=chiffreCH(c,7,235,390,320,COUL_CH.verte,{u:Math.max(.004,u7),lumineux:u7<1,lueur:{plat:T>=tTrait2&&u7>=f7?1:0}});
-      if(b7&&u7<1&&T>=tTrait2-.3) mainToucheGS(c,b7[0],b7[1],1.3); }
+    if(T<tUn2){ cadreCH(c,308,360,470,620,COUL_CH.verte);
+      chiffreCH(c,7,308,360,450,COUL_CH.verte,{u:1,alpha:.18,ombre:false});
+      const b7=chiffreCH(c,7,308,360,450,COUL_CH.verte,{u:Math.max(.004,u7),lumineux:u7<1,lueur:{plat:T>=tTrait2&&u7>=f7?1:0}});
+      if(b7&&u7<1&&T>=tTrait2-.3) mainToucheGS(c,b7[0],b7[1],1.5); }
     else { const f1=partCH(1,1), u1=f1+(1-f1)*entreE(T,tUn2+.3,tDescendB2+.5), z=zoom(T,tUn2,.3);
-      cadreCH(c,235,390,270,440,COUL_CH.rouge,{z});
-      const b1=chiffreCH(c,1,235,390,320,COUL_CH.rouge,{u:Math.max(f1,u1),z,lueur:{tige:T>=tDescendB2&&T<tSans2?.7:0}});
-      if(b1&&u1<1) mainToucheGS(c,b1[0],b1[1],1.3); }
+      cadreCH(c,308,360,470,620,COUL_CH.rouge,{z:Math.min(1.04,z)});
+      const b1=chiffreCH(c,1,308,360,450,COUL_CH.rouge,{u:Math.max(f1,u1),z:Math.min(1.04,z),lueur:{tige:T>=tDescendB2&&T<tSans2?.7:0}});
+      if(b1&&u1<1) mainToucheGS(c,b1[0],b1[1],1.5); }
   }
 
   const tqa=(w,k=1)=>mot('02-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'02-question',rc:'02b-reponse',finR:fin('02b-reponse')+.8,cpt:fin('02-question')+.1,rebours:10,bonne:0,tBon:tA1-r1,
       phrase:[phraseE('✉️ 🏠 ?',[tLettreQ1,tHuitQ1,tHuitQ1])],pause:[phraseE('☝️',[tDessineQ1])],
-      choix:[[porteSvgCH(COUL_CH.rouge,8),tqa('A'),tqa('rouge')],[porteSvgCH(COUL_CH.bleue,3),tqa('B'),tqa('bleue')],[porteSvgCH(COUL_CH.verte,6),tqa('C'),tqa('verte')]],
+      choix:[[porteSvgCH(COUL_CH.rouge,8),tqa('A',2),tqa('rouge')],[porteSvgCH(COUL_CH.bleue,3),tqa('B'),tqa('bleue')],[porteSvgCH(COUL_CH.verte,6),tqa('C'),tqa('verte')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('✉️ 8',[tHuit1,tHuit1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:2,tBon:tC2-r2,
       phrase:[phraseE('💌 🏠 ?',[tCarteQ2,tSeptQ2,tSeptQ2])],pause:[phraseE('☝️',[tDessineQ2])],
-      choix:[[porteSvgCH(COUL_CH.rouge,1),tqb('A'),tqb('rouge')],[porteSvgCH(COUL_CH.bleue,4),tqb('B'),tqb('bleue')],[porteSvgCH(COUL_CH.verte,7),tqb('C'),tqb('verte')]],
+      choix:[[porteSvgCH(COUL_CH.rouge,1),tqb('A',2),tqb('rouge')],[porteSvgCH(COUL_CH.bleue,4),tqb('B'),tqb('bleue')],[porteSvgCH(COUL_CH.verte,7),tqb('C'),tqb('verte')]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('💌 7',[tSept2,tSept2])],suite:[] }
   ];
 
@@ -292,6 +293,10 @@ FILMS['chiffres']=function(outils){
       else if(T<ap) g.fier();
       else if(T<f) g.montre();
       else g.ouvre();
+
+      /* pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ */
+      if((T>=q1&&T<sn||T>=q2&&T<ap)&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; }
+      else scene.cacherOmbre=false;
 
       if(window.MINI){ scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; P.jaw=.62; g.fier(); }
     } };
