@@ -44,7 +44,7 @@ FILMS['prendre']=function(outils){
 
   /* ---------- dessins locaux (suffixe PR) ---------- */
   function chantierPR(c,{sol=600,soleil=true}={}){ c.fillStyle='#d0ebff'; c.fillRect(-200,-200,1456,1120);
-    if(soleil){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(960,80,50,0,7); c.fill(); }
+    if(soleil){ c.fillStyle='#ffd43b'; c.beginPath(); c.arc(-35,80,50,0,7); c.fill(); }
     c.fillStyle='#e9c46a'; c.fillRect(-200,sol,1456,500); c.fillStyle='#d4a373'; c.fillRect(-200,sol+40,1456,500); }
   function briquePR(c,x,y,{w=72,h=34,lueur=0,alpha=1,vide=false}={}){ c.save(); c.globalAlpha=alpha;
     if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*lueur})`; c.beginPath(); c.roundRect(x-w/2-10,y-h/2-10,w+20,h+20,10); c.fill(); }
@@ -89,37 +89,37 @@ FILMS['prendre']=function(outils){
 
   /* ---------- les scènes ---------- */
   const TAS={x:162,y:690}, BRO={x:765,y:690}, GB={w:540,bw:115,bh:54}, BUL=[765,170];
-  const BAN=[[-26,.9,'#1c7ed6'],[136,.8,'#f08c00'],[298,.95,'#2f9e44'],[460,.84,'#ae3ec9'],[620,.91,'#e03131']];
-  const yBanc=696, CAB={x:960,y:696};
+  const BAN=[[-8,1.12,'#1c7ed6'],[162,1,'#f08c00'],[332,1.19,'#2f9e44'],[502,1.05,'#ae3ec9'],[672,1.14,'#e03131']];
+  const yBanc=696, CAB={x:985,y:696};
   /* Q2 : six maçons derrière la table (grands et petits), à gauche ; les verres loin, sur l'étagère, sous la carte */
-  const TAB=[[-34,.86,'#1c7ed6'],[104,.98,'#f08c00'],[242,.8,'#2f9e44'],[380,.94,'#ae3ec9'],[518,.84,'#e03131'],[656,.92,'#0b7285']], yTa=440;
+  const TAB=[[-34,.86,'#1c7ed6'],[104,.98,'#f08c00'],[242,.8,'#2f9e44'],[380,.94,'#ae3ec9'],[518,.84,'#e03131'],[656,.92,'#0b7285']], yTa=470;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins sans texte */
-      chantierPR(c,{sol:600});
+      chantierPR(c,{soleil:false});
       if(T>=tGardeA){ penseeG(c,86,210,1.4,6,{z:zoom(T,tGardeA,.45)}); }
       if(T>=tCompteA){ const z=zoom(T,tCompteA,.45); brouettePR(c,500,690,'#1c7ed6',{w:390}); placesBR(500,690,6,{w:390,bw:84,bh:40}).forEach(([x,y])=>briquePR(c,x,y,{w:84,h:40})); mainToucheGS(c,440,420,1.1); bulleNbGS(c,520,110,6,{r:84,z}); }
       if(T>=tArreteA) mainLeveeE(c,1000,570,3,5,'#ffd43b',{lueur:T>=tPasA?.6:0});
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=don){ /* 06 : un casque sur chaque tête */
-      chantierPR(c); bancPR(c);
+      chantierPR(c,{soleil:false}); bancPR(c);
       BAN.forEach(([x,s,k],i)=>{ const t0=tDonne6+i*(tSien6-tDonne6)/5, u=douxE(entreE(T,t0,t0+.7));
         maconPR(c,x,yBanc,s,k,{casque:false});
         if(u>0) casquePR(c,x,tetePR(yBanc,s)-130*(1-u),s,{lueur:T>=tPris6?.6:0}); });
       maconPR(c,950,700,1.5,'#1c7ed6',{bras:T>=tPris6?.8:0}); /* Paul, content */
       tab.maj(); return; }
     if(T>=voy){ /* 05 : je compte les maçons (ils ne bougent pas), je garde cinq dans ma tête, un seul voyage */
-      chantierPR(c); bancPR(c);
+      chantierPR(c,{soleil:false}); bancPR(c);
       cabanePR(c,CAB.x,CAB.y);
       const n=nbDitGS(T,dits5);
       BAN.forEach(([x,s,k],i)=>{ maconPR(c,x,yBanc,s,k,{casque:false});
         if(T>=touch5[i]-.05&&T<touch5[i]+.6) mainToucheGS(c,x,tetePR(yBanc,s)-30,1); });
-      if(n&&T<tGarde5) bulleNbGS(c,810,130,n,{r:92,z:zoom(T,dits5[n-1],.45)});
-      if(T>=tGarde5) penseeG(c,810,124,1.25,5,{z:Math.min(1.05,zoom(T,tGarde5,.45))});
-      if(T>=tChercher5){ const u=douxE(entreE(T,tChercher5,tVoyage5+.6)), x=CAB.x-76-(CAB.x-76-768)*u;
-        for(let k=0;k<5;k++) casquePR(c,x,680-k*40,1.06); }
-      else if(T>=tCasque5) for(let k=0;k<5;k++) casquePR(c,CAB.x-76,680-k*40,1.06,{lueur:T>=tCabane5&&T<tCabane5+1.2?.7:0});
+      if(n&&T<tGarde5) bulleNbGS(c,920,150,n,{r:92,z:zoom(T,dits5[n-1],.45)});
+      if(T>=tGarde5) penseeG(c,935,124,1.25,5,{z:Math.min(1.05,zoom(T,tGarde5,.45))});
+      if(T>=tChercher5){ const u=douxE(entreE(T,tChercher5,tVoyage5+.6)), x=CAB.x-62-(CAB.x-62-842)*u;
+        for(let k=0;k<5;k++) casquePR(c,x,680-k*40,1); }
+      else if(T>=tCasque5) for(let k=0;k<5;k++) casquePR(c,CAB.x-62,680-k*40,1,{lueur:T>=tCabane5&&T<tCabane5+1.2?.7:0});
       tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=tro){ /* 03 : trop, pas assez ; puis juste six */
@@ -144,7 +144,7 @@ FILMS['prendre']=function(outils){
       chantierPR(c); murG(c,190,690,1.2,{posees:0,trou:true});
       maconPR(c,980,700,1.5,'#1c7ed6');
       if(T>=tSix1){ mainsGS(c,660,600,6,1.75,{manche:'#1c7ed6'}); bulleNbGS(c,660,150,6,{r:96,z:zoom(T,tSix1,.45)}); }
-      if(T>=tGarde1) penseeG(c,240,180,1.45,6,{z:zoom(T,tGarde1,.45)});
+      if(T>=tGarde1) penseeG(c,240,180,1.45,6,{z:Math.min(1.05,zoom(T,tGarde1,.45))});
       tab.maj(); return; }
     /* l'accroche : le chantier, le mur commencé, le tas, les brouettes, Paul */
     chantierPR(c); murG(c,144,690,1.1,{posees:2}); tasG(c,610,690,1.02,{n:12});
@@ -152,8 +152,8 @@ FILMS['prendre']=function(outils){
     if(T>=tBriques0&&T<tPrendre0) briquePR(c,610,420,{w:170,h:80,lueur:1});
     tab.maj();
   }
-  function bancPR(c){ c.fillStyle='#8b5a2b'; c.fillRect(-92,yBanc-104,784,24); c.fillRect(-76,yBanc-80,20,80); c.fillRect(656,yBanc-80,20,80); }
-  function cabanePR(c,x0,y0){ const x=0, yBas=0; c.save(); c.translate(x0,y0); c.scale(1.18,1.18); c.fillStyle='#a0663a'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.roundRect(x-130,yBas-230,260,230,6); c.fill(); c.stroke();
+  function bancPR(c){ c.fillStyle='#8b5a2b'; c.fillRect(-92,yBanc-130,844,28); c.fillRect(-76,yBanc-102,22,102); c.fillRect(714,yBanc-102,22,102); }
+  function cabanePR(c,x0,y0){ const x=0, yBas=0; c.save(); c.translate(x0,y0); c.fillStyle='#a0663a'; c.strokeStyle='#5c3317'; c.lineWidth=5; c.beginPath(); c.roundRect(x-130,yBas-230,260,230,6); c.fill(); c.stroke();
     c.fillStyle='#c92a2a'; c.beginPath(); c.moveTo(x-160,yBas-226); c.lineTo(x,yBas-330); c.lineTo(x+160,yBas-226); c.closePath(); c.fill();
     c.fillStyle='#5c3317'; c.fillRect(x+20,yBas-150,80,150); c.restore(); }
 
@@ -178,13 +178,13 @@ FILMS['prendre']=function(outils){
     if(T>=tManger2&&!servi){ /* la marmite du repas */ c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.beginPath(); c.roundRect(246,yTa+8,130,78,12); c.fill(); c.stroke(); c.beginPath(); c.roundRect(236,yTa-8,150,20,8); c.fill(); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.arc(311,yTa-14,9,0,7); c.fill(); }
     if(!servi){ /* l'étagère des verres, loin de la table */ c.fillStyle='#e9ecef'; c.strokeStyle='#495057'; c.lineWidth=4; for(const y of [604,696]){ c.beginPath(); c.roundRect(800,y,340,16,4); c.fill(); c.stroke(); for(let k=0;k<4;k++) verrePR(c,848+k*82,y-2,1.3); } }
     if(!enR) return;
-    TAB.forEach(([x,s],i)=>{ if(T>=touch7[i]-.05&&T<touch7[i]+.6) mainToucheGS(c,x,tetePR(yTa+170*s,s)-52*s,.8); });
-    const n=nbDitGS(T,dits7); if(n&&!servi) bulleNbGS(c,692,62,n,{r:46,z:Math.min(1.1,zoom(T,dits7[n-1],.45)),lueur:T>=tSixF2?1:0});
+    TAB.forEach(([x,s],i)=>{ if(T>=touch7[i]-.05&&T<touch7[i]+.6) mainToucheGS(c,x,tetePR(yTa+170*s,s)-44*s,.62); });
+    const n=nbDitGS(T,dits7); if(n&&!servi) bulleNbGS(c,640,62,n,{r:44,z:Math.min(1.1,zoom(T,dits7[n-1],.45)),lueur:T>=tSixF2?1:0});
     if(servi){ TAB.forEach(([x],i)=>{ const y=yTa+104;
         if(T>=tAvecCinq2&&T<tAvecSept2&&i===5){ verrePR(c,x,y,1.8,{alpha:.25}); anneauPR(c,x,y-44,64); return; }
         verrePR(c,x,y,1.8,{lueur:T<tAvecCinq2?zoom(T,tVerres2+i*.25,.3)>0?.6:0:0}); });
       if(T>=tAvecSept2){ verrePR(c,930,668,2,{lueur:.5}); anneauPR(c,930,618,78); }
-      bulleNbGS(c,684,74,6,{r:52,lueur:1}); }
+      bulleNbGS(c,640,62,6,{r:46,lueur:1}); }
   }
 
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('07-question',w,k)-q2;
