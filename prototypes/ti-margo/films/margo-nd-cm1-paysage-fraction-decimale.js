@@ -73,7 +73,7 @@ function carafeNd07P(c,x,yBas,h,niveau=.5){ const w=h*.5, V='#a5d8ff'; c.strokeS
 
 FILMS['fraction-decimale']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':9.61, '01-dixiemes':9.14, '02-lien':9.03, '03-centiemes':11.17, '04-question':17.18, '04b-reponse':16.18, '05-question':19.09, '05b-reponse':15.7, '06-appris':12.44, '07-abonne':6.1};
+  const DUR={'00-accroche':9.61, '01-dixiemes':9.14, '02-lien':9.03, '03-centiemes':11.17, '04-question':17.18, '04b-reponse':16.18, '05-question':19.09, '05b-reponse':15.7, '06-appris':13.55, '07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-dixiemes':1.1,'02-lien':1.3,'03-centiemes':1.4,
     '04-question':8.4,'04b-reponse':1.4,'05-question':8.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

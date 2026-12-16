@@ -79,7 +79,7 @@ function torsionDe10P(c,x0,x1,y,T){ const K=['#e9c46a','#d9a55b','#b5793a'], xm=
 
 FILMS['ranger-decimaux']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':10.81, '01-trois':7.89, '02-aligner':17.37, '03-ranger':8.61, '04-question':28.32, '04b-reponse':14.5, '05-question':30.41, '05b-reponse':16.54, '06-appris':11.82, '07-abonne':6.1};
+  const DUR={'00-accroche':10.81, '01-trois':7.89, '02-aligner':17.37, '03-ranger':8.61, '04-question':28.32, '04b-reponse':14.5, '05-question':32.46, '05b-reponse':16.54, '06-appris':11.82, '07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-trois':1.1,'02-aligner':1.3,'03-ranger':1.4,
     '04-question':8.4,'04b-reponse':1.4,'05-question':8.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), fin=x=>A[x]+DUR[x];

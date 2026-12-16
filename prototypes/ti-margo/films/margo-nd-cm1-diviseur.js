@@ -34,7 +34,7 @@ function calculNd02(c,T,cx,y,morceaux,taille,maxW=980){ c.save(); c.font=`800 ${
 
 FILMS['diviseur']=function(outils){
   const NBSP=' ';
-  const DUR={'00-accroche':9.94,'01-question':13.31,'01b-reponse':13.97,'02-commentaire':7.39,'03-abonne':6.1};
+  const DUR={'00-accroche':9.94,'01-question':14.365,'01b-reponse':13.97,'02-commentaire':7.39,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);

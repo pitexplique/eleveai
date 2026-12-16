@@ -61,7 +61,7 @@ function magasinTa17P(c){ c.fillStyle='#fff4e6'; c.fillRect(-140,-60,1340,860); 
 
 FILMS['table-2']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':10.985, '01-double':9.635, '02-pairs':12.135, '03-voisin':6.81, '04-question':15.35, '04b-reponse':12.545, '05-question':14.0, '05b-reponse':12.46, '06-appris':9.055, '07-abonne':6.1};
+  const DUR={'00-accroche':10.985, '01-double':9.635, '02-pairs':12.135, '03-voisin':6.81, '04-question':15.35, '04b-reponse':12.545, '05-question':15.025, '05b-reponse':12.46, '06-appris':9.055, '07-abonne':6.1};
   const K=Object.keys(DUR), clips=enchainer(.4,K,DUR,{[K[0]]:1.1,[K[1]]:1.2,[K[2]]:1.2,[K[3]]:1.4,'04-question':8.4,'04b-reponse':1.4,'05-question':8.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), fin=x=>A[x]+DUR[x], M=clip=>(w,k=1)=>mot(clip,w,k);
   /* l'instant d'une LETTRE de choix (« A » et non « a » ni « à ») */

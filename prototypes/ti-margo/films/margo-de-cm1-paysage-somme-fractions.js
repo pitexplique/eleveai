@@ -67,7 +67,7 @@ function flecheDe12P(c,x0,y0,x1,y1,coul,u=1){ if(u<=0) return; u=Math.min(1,u); 
 
 FILMS['somme-fractions']=function(outils){
   const NBSP='\u00a0';
-  const DUR={'00-accroche':9.21, '01-mesure':7.07, '02-fractions':12.88, '03-tableau':6.78, '04-question':23.14, '04b-reponse':13.14, '05-question':18.64, '05b-reponse':12.94, '06-appris':11.49, '07-abonne':6.1};
+  const DUR={'00-accroche':9.21, '01-mesure':7.07, '02-fractions':12.88, '03-tableau':6.78, '04-question':23.14, '04b-reponse':13.14, '05-question':19.645, '05b-reponse':12.94, '06-appris':11.49, '07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-mesure':1.3,'02-fractions':1.4,'03-tableau':1.4,
     '04-question':8.4,'04b-reponse':1.4,'05-question':8.4,'05b-reponse':1.4,'06-appris':1.4});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), fin=x=>A[x]+DUR[x];
