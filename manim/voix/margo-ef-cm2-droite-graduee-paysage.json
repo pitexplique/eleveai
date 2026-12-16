@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadia est conductrice de train : elle conduit une grande locomotive, jour et nuit. Son compteur garde tous les kilomètres faits depuis que la locomotive est neuve.",
+  "01-nombres": "Dans son carnet, les kilomètres sont rangés sur une droite graduée. On lit quatre cent mille, cinq cent mille, six cent mille, sept cent mille. Entre deux nombres écrits, il y a quatre petits espaces.",
+  "02-pas": "L'écart est de cent mille. Cent mille divisé par quatre, vingt-cinq mille : chaque petite graduation vaut vingt-cinq mille. Quatre cent vingt-cinq mille, quatre cent cinquante mille, quatre cent soixante-quinze mille.",
+  "03-lire": "Aujourd'hui, la locomotive est ici. Je pars de cinq cent mille, et j'avance de trois graduations : cinq cent mille plus trois fois vingt-cinq mille, cinq cent soixante-quinze mille kilomètres.",
+  "04-question": "Question ! La prochaine vidange du moteur est marquée ici. Quel nombre ce point repère-t-il ? A : six cent mille deux. B : six cent cinquante mille. C : six cent vingt mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je pars de six cent mille, et j'avance de deux graduations de vingt-cinq mille : six cent cinquante mille kilomètres. A compte un par graduation, et C compte dix mille : ici, une graduation vaut vingt-cinq mille !",
+  "05-question": "Question ! La locomotive est révisée à quatre cent cinquante mille kilomètres, puis à six cent cinquante mille. Le contrôle des freins se fait juste au milieu. À quel nombre ? A : un million cent mille. B : deux cent mille. C : cinq cent cinquante mille. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! L'écart est de deux cent mille. Sa moitié, cent mille. Quatre cent cinquante mille plus cent mille : cinq cent cinquante mille kilomètres. A ajoute les deux nombres, et B donne l'écart, pas le milieu !",
+  "06-appris": "Sur une droite graduée, je cherche d'abord le pas : cent mille divisé par quatre, vingt-cinq mille. Je pars du nombre écrit juste avant, et j'avance de graduation en graduation. Pour le milieu, j'ajoute la moitié de l'écart au plus petit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

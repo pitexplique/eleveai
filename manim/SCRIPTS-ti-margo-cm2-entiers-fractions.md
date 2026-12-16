@@ -47,7 +47,7 @@ Règles suivies :
   longs (phrases, « 500 ÷ 10, puis × 3 ») sur deux lignes au plus, en grand ; les étiquettes à ≥ 15 px des figures et des cadres ; les réponses
   loin des cartes.
 
-État : écrit le 16/12/2026, SOUMIS à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : écrit le 16/12/2026 ; « Go, voix validées » de Frédéric le 16/12 (après une retouche, 3d4610228). Socle en cours.
 
 Séries prévues : `margo-ef-cm2` (shorts) et `margo-ef-cm2-paysage` (libres le 16/12 : 0 occurrence dans le manifeste, videos-r2,
 `dates-youtube-reservees.md` et `prototypes/ti-margo/films/`).

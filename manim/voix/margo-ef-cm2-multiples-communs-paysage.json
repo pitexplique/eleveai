@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Samir est conducteur de bus. Tous les matins, à sept heures pile, sa ligne rouge et la ligne verte partent ensemble de la gare.",
+  "01-sauts": "Un bus rouge part toutes les six minutes : six, douze, dix-huit, vingt-quatre. Un bus vert, toutes les huit minutes : huit, seize, vingt-quatre.",
+  "02-rencontre": "Vingt-quatre est dans les deux tables : c'est un multiple commun de six et de huit. Les deux bus repartent ensemble à sept heures vingt-quatre.",
+  "03-methode": "Pour le trouver vite, j'avance dans la table du plus grand, huit : huit, non ; seize, non ; vingt-quatre, oui, il est dans la table de six. C'est le premier multiple commun.",
+  "04-question": "Question ! Deux autres lignes partent ensemble à sept heures : la bleue toutes les quatre minutes, la jaune toutes les dix minutes. Après combien de minutes repartent-elles ensemble ? A : vingt. B : quarante. C : quatorze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! J'avance dans la table de dix : dix, pas dans la table de quatre ; vingt, oui ! Quatre fois cinq, vingt minutes. B est aussi un multiple commun, mais pas le premier, et C ajoute les deux nombres.",
+  "05-question": "Question ! Après sept heures vingt-quatre, quand les lignes rouge et verte repartent-elles encore ensemble ? A : sept heures trente-deux. B : sept heures trente. C : sept heures quarante-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le multiple commun suivant, c'est deux fois vingt-quatre, quarante-huit : sept heures quarante-huit. À sept heures trente-deux, seul le bus vert part. À sept heures trente, seul le rouge.",
+  "06-appris": "Pour le premier multiple commun, j'avance dans la table du plus grand, jusqu'à tomber dans l'autre table : vingt-quatre. Pour les suivants, je multiplie : quarante-huit, soixante-douze.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

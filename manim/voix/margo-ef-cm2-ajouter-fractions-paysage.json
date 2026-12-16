@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inès est arboriste-grimpeuse : elle soigne les grands arbres, et coupe les branches malades, tout là-haut. Elle grimpe avec des cordes.",
+  "01-moitie": "L'arbre est partagé en huit parts égales. Inès monte d'abord la moitié : un demi, c'est quatre huitièmes.",
+  "02-ajouter": "Puis elle monte encore trois huitièmes. Quatre huitièmes plus trois huitièmes, sept huitièmes : comme quatre pommes plus trois pommes.",
+  "03-denominateur": "Attention : on n'ajoute jamais les dénominateurs ! Le huit dit la taille des parts. Il faut d'abord des parts de même taille.",
+  "04-question": "Question ! Sur un autre arbre, Inès monte trois quarts du tronc, puis encore un huitième. Où est-elle ? A : quatre huitièmes. B : quatre douzièmes. C : sept huitièmes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois quarts, c'est six huitièmes. Six huitièmes plus un huitième, sept huitièmes. A ajoute des quarts et des huitièmes comme s'ils étaient pareils, et B ajoute les dénominateurs !",
+  "05-question": "Question ! Le matin, il reste cinq sixièmes des branches à couper. Inès en coupe un douzième avant midi. Quelle fraction reste à couper ? A : quatre sixièmes. B : neuf douzièmes. C : quatre douzièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cinq sixièmes, c'est dix douzièmes. Dix douzièmes moins un douzième, neuf douzièmes. A et C mélangent les sixièmes et les douzièmes : il faut d'abord des parts de même taille !",
+  "06-appris": "Pour ajouter ou soustraire des fractions, je prends des parts de même taille : trois quarts, c'est six huitièmes. Puis j'ajoute les numérateurs : sept huitièmes. Le dénominateur ne s'ajoute jamais.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

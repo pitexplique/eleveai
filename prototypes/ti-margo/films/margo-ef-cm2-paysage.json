@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-ef-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-ef-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-ef/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-ef-cm2-{ep}-paysage",
+  "episodes": {
+    "droite-graduee": "01",
+    "diviseur": "02",
+    "tous-les-diviseurs": "03",
+    "diviseurs-communs": "04",
+    "multiples-communs": "05",
+    "encadrer-fraction": "06",
+    "ajouter-fractions": "07",
+    "fois-fraction": "08",
+    "fraction-quantite": "09"
+  }
+}

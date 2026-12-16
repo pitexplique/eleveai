@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léa est ambulancière : elle transporte les blessés et les malades. Avant de partir, elle prépare des trousses de secours toutes pareilles, sans rien laisser sur la table.",
+  "01-listes": "Douze bandes, dix-huit compresses. Le nombre de trousses doit diviser les deux. Les diviseurs de douze : un, deux, trois, quatre, six, douze. Ceux de dix-huit : un, deux, trois, six, neuf, dix-huit.",
+  "02-communs": "Les nombres qui sont dans les deux listes : un, deux, trois, six. Ce sont les diviseurs communs de douze et de dix-huit.",
+  "03-plus-grand": "Le plus grand, six : Léa peut faire six trousses, avec deux bandes et trois compresses dans chacune.",
+  "04-question": "Question ! Avec ces douze bandes et ces dix-huit compresses, Léa veut moins de trousses, mais plus grosses. Combien peut-elle en faire, sans reste ? A : quatre. B : neuf. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois est dans les deux listes : trois trousses, de quatre bandes et six compresses. Quatre divise douze, mais pas dix-huit. Neuf divise dix-huit, mais pas douze.",
+  "05-question": "Question ! Pour une autre ambulance : vingt pansements et trente paires de gants. Combien de trousses identiques, au plus ? A : quinze. B : dix. C : cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Les diviseurs communs de vingt et de trente : un, deux, cinq, dix. Le plus grand, dix : dix trousses, de deux pansements et trois paires de gants. Quinze ne divise pas vingt, et C ajoute les deux nombres !",
+  "06-appris": "J'écris les diviseurs de chaque nombre, et je garde ceux qui sont dans les deux listes : ce sont les diviseurs communs. Le plus grand donne le plus de lots identiques.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

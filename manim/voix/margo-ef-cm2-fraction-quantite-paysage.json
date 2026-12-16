@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bruno est éboueur : chaque matin, il ramasse les sacs de la ville. Ce matin, quarante sacs. Les trois huitièmes sont des sacs de tri, à recycler.",
+  "01-partager": "D'abord, je partage en huit parts égales. Quarante divisé par huit, cinq sacs par part.",
+  "02-prendre": "Puis je prends trois parts : trois fois cinq, quinze. Trois huitièmes de quarante sacs, c'est quinze sacs de tri.",
+  "03-ordre": "Le dénominateur dit en combien de parts je partage. Le numérateur dit combien de parts je prends.",
+  "04-question": "Question ! Au centre de tri, sur soixante kilos de déchets, deux cinquièmes sont du verre. Combien de kilos de verre ? A : douze kilos. B : trente kilos. C : vingt-quatre kilos. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Soixante divisé par cinq, douze kilos par part. Deux parts : vingt-quatre kilos. A ne prend qu'une part, et B divise par deux au lieu de cinq !",
+  "05-question": "Question ! Le camion transporte cinq cents kilos ; trois dixièmes sont du carton. Comment trouver ces kilos ? A : cinq cents divisé par trois, puis fois dix. B : cinq cents divisé par dix, puis fois trois. C : cinq cents moins trois, puis divisé par dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je partage en dix : cinq cents divisé par dix, cinquante. Puis je prends trois parts : cent cinquante kilos de carton. A échange les deux nombres, et C enlève trois au lieu de partager !",
+  "06-appris": "Pour prendre une fraction d'une quantité, je partage d'abord par le dénominateur, puis je prends autant de parts que dit le numérateur. Trois huitièmes de quarante : quarante divisé par huit, cinq ; trois fois cinq, quinze.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

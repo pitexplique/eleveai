@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Enzo est cantinier : chaque matin, il prépare le repas des élèves. Il roule la pâte en petits pains, et il les range sur des plaques de cuisson. Toutes ses plaques doivent être pleines.",
+  "01-ranger": "Ce matin, soixante-douze petits pains. Par plaques de huit : neuf plaques pleines, et il ne reste rien. Soixante-douze divisé par huit, neuf, reste zéro.",
+  "02-diviseur": "Huit est donc un diviseur de soixante-douze. Et comme huit fois neuf font soixante-douze, neuf aussi est un diviseur de soixante-douze : le quotient en est un, lui aussi !",
+  "03-reste": "Par plaques de sept ? Dix plaques pleines, et deux petits pains tout seuls. Il reste deux : sept n'est pas un diviseur de soixante-douze.",
+  "04-question": "Question ! Le lendemain, Enzo roule quatre-vingt-quatre petits pains. Avec quelles plaques seront-elles toutes pleines ? Des plaques de… A : huit. B : neuf. C : sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept fois douze, quatre-vingt-quatre : douze plaques de sept, toutes pleines. Par huit, il resterait quatre petits pains. Par neuf, il en resterait trois.",
+  "05-question": "Question ! À midi, Enzo coupe huit grandes pizzas, chacune en douze parts : quatre-vingt-seize parts. Huit est un diviseur de quatre-vingt-seize. Quel autre nombre en est un, à coup sûr ? A : douze. B : cent quatre. C : quatre-vingt-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Huit fois douze, quatre-vingt-seize : douze aussi est un diviseur. Cent quatre est plus grand que quatre-vingt-seize : impossible ! Et avec quatre-vingt-huit, il reste huit.",
+  "06-appris": "Un nombre est un diviseur d'un autre quand la division tombe juste, avec un reste de zéro. Et le quotient est un diviseur, lui aussi : huit fois neuf, soixante-douze.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

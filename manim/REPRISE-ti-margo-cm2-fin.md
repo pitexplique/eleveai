@@ -65,3 +65,8 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   (`SCRIPTS-ti-margo-cm2-entiers-fractions.md`), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
   Commits : plan 5ac500668 ; voix f2a2efad6, 29dbcff0f, 712411fdb (verifier-voix.py : aucune erreur). Voix collées en entier à Frédéric le 16/12.
   Mère arrêtée à 68 % (alerte du chef) ; feuille de reprise : `side-session-notes/local_92174a7c-…/cm2-fin-reprise-mere.md`.
+- [x] 16/12 (relève de la mère, local_92174a7c) : voix du lot 1 montrées EN ENTIER à Frédéric ; une phrase remise à l'endroit (06 Q1 « A compte les
+  seaux comme des bidons », 3d4610228). « Go, voix validées » de Frédéric le 16/12. Socle : 18 JSON `manim/voix/margo-ef-cm2-*`, 135 WAV (ignorés),
+  instants `films/margo-ef-cm2[-paysage]-cues.js`, séries `films/margo-ef-cm2[-paysage].json/.js` (dessins communs relus : fractionE, bandePartsE, droiteNA ;
+  pas de nouveau fichier de dessins), sorties `manim/sorties/margo-ef/<num>-cm2-<ep>/`. Outils et consignes : `side-session-notes/local_92174a7c-…/cm2-fin/`.
+  Filles : A 01-05 (entiers), B 06-09 (fractions), après le feu vert du chef.

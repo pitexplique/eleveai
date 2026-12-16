@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maud est vachère : elle soigne ses vaches, et elle les trait chaque matin. Il faut quatre seaux de lait pour remplir un bidon.",
+  "01-fraction": "Un seau, c'est donc un quart de bidon. Aujourd'hui, Maud a rempli dix-sept seaux : dix-sept quarts de bidon.",
+  "02-bidons": "Je vide les seaux quatre par quatre : quatre bidons pleins, et il reste un seau. Dix-sept divisé par quatre, quatre, reste un. Dix-sept quarts, c'est quatre plus un quart.",
+  "03-encadrer": "Sur la droite graduée, dix-sept quarts est entre quatre et cinq : plus de quatre bidons, mais pas encore cinq. Quatre est plus petit que dix-sept quarts, plus petit que cinq.",
+  "04-question": "Question ! Le lendemain, Maud remplit vingt-trois seaux : vingt-trois quarts de bidon. Entre quels entiers ? A : vingt-trois et vingt-quatre. B : cinq et six. C : six et sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Vingt-trois divisé par quatre, cinq, reste trois : cinq bidons pleins, et trois quarts. A compte les seaux comme des bidons. Et C compte un bidon de trop : six bidons, ce serait vingt-quatre seaux !",
+  "05-question": "Question ! Le soir, Maud remplit de grands pots d'un demi-bidon. Elle en remplit neuf : neuf demis. Entre quels entiers ? A : quatre et cinq. B : neuf et dix. C : deux et trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Neuf divisé par deux, quatre, reste un : neuf demis, c'est quatre bidons et demi. B prend les demis pour des bidons entiers, et C regarde le dénominateur !",
+  "06-appris": "Pour encadrer une fraction entre deux entiers, je divise le numérateur par le dénominateur : dix-sept divisé par quatre, quatre, reste un. Dix-sept quarts est entre quatre et cinq.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
