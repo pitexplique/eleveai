@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-pe-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-pe-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-pe/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-pe-cm2-{ep}-paysage",
+  "episodes": {
+    "pourcentage": "66",
+    "pourcentage-fraction": "67",
+    "pourcentage-calculer": "68",
+    "pourcentage-probleme": "69",
+    "pourcentage-defi": "70",
+    "echelle": "71",
+    "echelle-en-vrai": "72",
+    "echelle-sur-le-plan": "73",
+    "echelle-defi": "74"
+  }
+}

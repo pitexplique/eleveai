@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Thibault est brocanteur : il cherche de vieux objets, les nettoie et les revend. Aujourd'hui, il fait des soldes !",
+  "01-prix": "Cette lampe coûte quatre-vingts euros. Thibault baisse le prix de vingt-cinq pour cent. Quel est le nouveau prix ?",
+  "02-reduction": "Première étape : la réduction. Vingt-cinq pour cent, c'est un quart : quatre-vingts divisé par quatre, vingt euros. Attention, ce n'est pas encore le prix !",
+  "03-nouveau-prix": "Deuxième étape : j'enlève la réduction. Quatre-vingts moins vingt : la lampe coûte maintenant soixante euros !",
+  "04-question": "Question ! Un fauteuil coûte cent vingt euros. Thibault baisse le prix de dix pour cent. Quel est le nouveau prix ? A : cent dix euros. B : cent huit euros. C : cent trente-deux euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Dix pour cent de cent vingt, douze euros. Cent vingt moins douze, cent huit euros ! A enlève dix euros, pas dix pour cent. Et C ajoute la réduction !",
+  "05-question": "Question ! Thibault a soixante vieux disques. Il en vend soixante-quinze pour cent. Combien de disques lui reste-t-il ? A : vingt-cinq. B : quarante-cinq. C : quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Il reste vingt-cinq pour cent des disques : un quart de soixante, quinze ! A confond vingt-cinq pour cent et vingt-cinq disques. Et B donne les disques vendus.",
+  "06-appris": "D'abord, je calcule le pourcentage. Si le prix baisse, je l'enlève du prix de départ. Et je relis la question : est-ce qu'on me demande la partie, ou ce qui reste ?",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

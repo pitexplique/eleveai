@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Idir est archéologue : il creuse la terre, nettoie de très vieux objets et dessine tout sur un plan.",
+  "01-deux-sens": "Sur son plan, un centimètre représente cinq mètres. Du plan vers le vrai, je multiplie par cinq. Du vrai vers le plan, je divise par cinq !",
+  "02-trajet": "Idir va de la tente au puits, trois centimètres, puis du puits au mur, quatre centimètres. En tout, sept centimètres. Sept fois cinq : trente-cinq mètres !",
+  "03-trouver-echelle": "Voici un vieux plan, sans échelle ! Mais un mur de huit mètres y mesure quatre centimètres. Huit divisé par quatre : un centimètre représente deux mètres !",
+  "04-question": "Question ! Sur une carte, un centimètre représente cinquante mètres. Un chemin mesure six centimètres, puis encore quatre centimètres. Quelle distance en vrai ? A : cinq cents mètres. B : soixante mètres. C : trois cents mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six plus quatre, dix centimètres. Dix fois cinquante, cinq cents mètres ! B ajoute dix et cinquante. Et C ne compte que le premier morceau du chemin !",
+  "05-question": "Question ! Un temple de vingt-quatre mètres mesure huit centimètres sur le plan. Que représente un centimètre ? A : seize mètres. B : cent quatre-vingt-douze mètres. C : trois mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je partage vingt-quatre mètres en huit centimètres : un centimètre représente trois mètres ! A soustrait. Et B multiplie : un seul centimètre serait plus long que tout le temple !",
+  "06-appris": "Du plan vers le vrai, je multiplie. Du vrai vers le plan, je divise. Et si l'échelle est perdue, je cherche ce que représente un seul centimètre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

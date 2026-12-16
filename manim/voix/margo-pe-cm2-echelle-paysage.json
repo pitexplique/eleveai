@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Soraya est cheffe de chantier : elle lit les plans, organise les équipes et surveille la sécurité.",
+  "01-echelle": "Une maison ne tient pas sur une feuille ! Alors, sur le plan, elle est dessinée en tout petit. L'échelle dit : un centimètre sur le plan représente deux mètres en vrai.",
+  "02-mur": "Ce mur mesure trois centimètres sur le plan. Un centimètre, deux mètres. Deux centimètres, quatre mètres. Trois centimètres, six mètres en vrai !",
+  "03-pareil": "Et tout est rapetissé pareil : les murs, les portes, les fenêtres. C'est pour ça que le plan ressemble à la vraie maison !",
+  "04-question": "Question ! Sur ce plan, un centimètre représente deux mètres. Un couloir mesure cinq centimètres sur le plan. Et en vrai ? A : dix mètres. B : sept mètres. C : dix centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinq centimètres, c'est cinq fois deux mètres : dix mètres ! B ajoute cinq et deux. Et C se trompe d'unité : un couloir de dix centimètres, même moi, je n'y passe pas !",
+  "05-question": "Question ! Sur un autre plan, l'échelle dit : un centimètre représente cinq mètres. Quelle phrase est vraie ? A : le plan mesure cinq mètres. B : un centimètre sur le plan, c'est cinq mètres en vrai. C : un centimètre en vrai, c'est cinq mètres sur le plan. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Petit sur le plan, grand en vrai ! A parle de la taille de la feuille : l'échelle ne dit pas ça. Et C dit tout à l'envers.",
+  "06-appris": "Un plan, c'est la réalité en plus petit. L'échelle me dit ce que représente un centimètre. Tout est rapetissé pareil. Et je fais attention à l'unité !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

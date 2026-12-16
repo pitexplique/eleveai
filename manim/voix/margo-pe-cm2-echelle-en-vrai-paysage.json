@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mehdi est agent immobilier : il fait visiter les maisons, prend des photos et aide les gens à trouver leur logement.",
+  "01-mesurer": "Un client demande : quelle est la longueur du jardin, en vrai ? Sur le plan, un centimètre représente trois mètres. Je mesure avec ma règle : sept centimètres.",
+  "02-multiplier": "Chaque centimètre représente trois mètres. Sept fois trois, vingt et un. Le jardin mesure vingt et un mètres !",
+  "03-unite": "Attention à l'unité ! Sur le plan, je mesure en centimètres. En vrai, je réponds en mètres.",
+  "04-question": "Question ! Sur la carte du quartier, un centimètre représente deux cents mètres. L'école est à quatre centimètres de la maison. Quelle distance, en vrai ? A : deux cent quatre mètres. B : huit cents mètres. C : cinquante mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre fois deux cents, huit cents mètres ! A ajoute quatre. Et C divise : un seul centimètre fait déjà deux cents mètres, cinquante, c'est trop petit !",
+  "05-question": "Question ! Sur le plan de la maison, un centimètre représente deux mètres. Le salon mesure trois virgule cinq centimètres. Et en vrai ? A : sept mètres. B : cinq virgule cinq mètres. C : six mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois centimètres, six mètres. Et un demi-centimètre, un mètre. En tout, sept mètres ! B ajoute deux. Et C oublie le demi-centimètre !",
+  "06-appris": "Pour trouver la distance en vrai, je mesure sur le plan. Je multiplie par ce que représente un centimètre. Et je réponds avec la bonne unité !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

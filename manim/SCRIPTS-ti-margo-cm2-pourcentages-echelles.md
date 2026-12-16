@@ -22,9 +22,9 @@ Règles suivies (les mêmes qu'aux lots 1 à 7) :
 - Ordres de grandeur réels (à peu près) : méduse 95 % d'eau, pastèque 92 %, iceberg 90 % sous l'eau, tortue luth 80 œufs par ponte,
   tyrannosaure 12 m, diplodocus 26 m, ours polaire 30 km dans une journée, voyage des gnous 800 km par an.
 
-État : écrit le 16/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+État : « Go voix 66-74 » de Frédéric le 16/12/2026, sans retouche. Socle fait (voix, instants, séries) ; films à écrire.
 
-Séries prévues : `margo-pe-cm2` (shorts) et `margo-pe-cm2-paysage`. YouTube : une paire par jour, du 12/02/2029 au 20/02/2029 (pré-réservé).
+Séries prévues : `margo-pe-cm2` (shorts) et `margo-pe-cm2-paysage`. YouTube : une paire par jour, du 12/02/2029 au 20/02/2029 (RÉSERVÉ).
 Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 66 à 74.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |

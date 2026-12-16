@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mélanie est hôtesse de l'air : elle accueille les passagers, explique les consignes de sécurité et sert les repas.",
+  "01-moitie": "Son avion a deux cents sièges. Cinquante pour cent sont occupés. Cinquante pour cent, c'est la moitié : deux cents divisé par deux, cent sièges !",
+  "02-quart": "Vingt-cinq pour cent, c'est un quart : deux cents divisé par quatre, cinquante. Et soixante-quinze pour cent, c'est trois quarts : trois fois cinquante, cent cinquante !",
+  "03-dixieme": "Dix pour cent, c'est un dixième : deux cents divisé par dix, vingt sièges !",
+  "04-question": "Question ! Mélanie sert cent vingt repas. Soixante-quinze pour cent sont des plats chauds. Combien de plats chauds ? A : quatre-vingt-dix. B : trente. C : quarante-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un quart de cent vingt, trente. Trois quarts : trois fois trente, quatre-vingt-dix plats chauds ! B s'arrête à un quart. Et C calcule cent vingt moins soixante-quinze !",
+  "05-question": "Question ! Dans un petit avion, il y a soixante passagers. Dix pour cent sont des enfants. Combien d'enfants ? A : dix. B : cinquante. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Dix pour cent, c'est un dixième : soixante divisé par dix, six enfants ! A, ce serait dix enfants sur cent passagers. Et B enlève dix.",
+  "06-appris": "Cinquante pour cent : je divise par deux. Vingt-cinq pour cent : je divise par quatre. Soixante-quinze pour cent : trois fois le quart. Et dix pour cent : je divise par dix !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

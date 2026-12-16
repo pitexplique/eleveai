@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fanny est géomètre : elle mesure les terrains, plante des repères et dessine les plans.",
+  "01-en-vrai": "En vrai, ce terrain mesure quarante mètres de long. Sur le plan de Fanny, un centimètre représente dix mètres. Quelle longueur doit-elle dessiner ?",
+  "02-diviser": "Dans quarante mètres, combien de fois dix mètres ? Quarante divisé par dix, quatre fois. Elle dessine quatre centimètres !",
+  "03-largeur": "Et la largeur, vingt-cinq mètres ? Vingt-cinq divisé par dix : deux virgule cinq centimètres. Et voilà le plan !",
+  "04-question": "Question ! Une route mesure six cents mètres. Sur la carte, un centimètre représente cent mètres. Quelle longueur sur la carte ? A : soixante centimètres. B : cinq cents centimètres. C : six centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Dans six cents mètres, il y a six fois cent mètres : six centimètres ! A divise par dix seulement. Et B soustrait : cinq cents centimètres, la carte serait immense !",
+  "05-question": "Question ! Un mur mesure trente mètres. Sur le plan, un centimètre représente quatre mètres. Quelle longueur sur le plan ? A : vingt-six centimètres. B : sept virgule cinq centimètres. C : cent vingt centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trente divisé par quatre, sept virgule cinq centimètres ! A soustrait. Et C multiplie, alors que sur un plan, c'est plus petit !",
+  "06-appris": "Pour dessiner sur le plan, je cherche combien de fois il y a la longueur que représente un centimètre. Donc je divise ! Et je réponds en centimètres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
