@@ -264,11 +264,11 @@ FILMS['chiffres']=function(outils){
   const tqa=(w,k=1)=>mot('02-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'02-question',rc:'02b-reponse',finR:fin('02b-reponse')+.8,cpt:fin('02-question')+.1,rebours:10,bonne:0,tBon:tA1-r1,
-      phrase:[phraseE('✉️ 🏠 ?',[tLettreQ1,tHuitQ1])],pause:[phraseE('☝️',[tDessineQ1])],
+      phrase:[phraseE('✉️ 🏠 ?',[tLettreQ1,tHuitQ1,tHuitQ1])],pause:[phraseE('☝️',[tDessineQ1])],
       choix:[[porteSvgCH(COUL_CH.rouge,8),tqa('A'),tqa('rouge')],[porteSvgCH(COUL_CH.bleue,3),tqa('B'),tqa('bleue')],[porteSvgCH(COUL_CH.verte,6),tqa('C'),tqa('verte')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('✉️ 8',[tHuit1,tHuit1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:2,tBon:tC2-r2,
-      phrase:[phraseE('💌 🏠 ?',[tCarteQ2,tSeptQ2])],pause:[phraseE('☝️',[tDessineQ2])],
+      phrase:[phraseE('💌 🏠 ?',[tCarteQ2,tSeptQ2,tSeptQ2])],pause:[phraseE('☝️',[tDessineQ2])],
       choix:[[porteSvgCH(COUL_CH.rouge,1),tqb('A'),tqb('rouge')],[porteSvgCH(COUL_CH.bleue,4),tqb('B'),tqb('bleue')],[porteSvgCH(COUL_CH.verte,7),tqb('C'),tqb('verte')]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('💌 7',[tSept2,tSept2])],suite:[] }
   ];

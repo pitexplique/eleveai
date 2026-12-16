@@ -190,7 +190,7 @@ FILMS['prendre']=function(outils){
   const svgBR=k=>`<svg width="120" height="80" viewBox="0 0 120 80" style="vertical-align:middle"><path d="M6 22 H104 L92 52 H20 Z" fill="${k}" stroke="#343a40" stroke-width="4"/><circle cx="30" cy="64" r="12" fill="#343a40"/><path d="M96 34 L118 22" stroke="#495057" stroke-width="6" stroke-linecap="round"/></svg>`;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
-      phrase:[phraseE('7 🧱 ?',[tSeptQ1,tDansQ1])],pause:[phraseE('✋',[tMontreQ1])],
+      phrase:[phraseE('7 🧱 ?',[tSeptQ1,tDansQ1,tDansQ1])],pause:[phraseE('✋',[tMontreQ1])],
       choix:[[svgBR('#e03131'),tqa('A'),tqa('rouge')],[svgBR('#1c7ed6'),tqa('B'),tqa('bleue')],[svgBR('#2f9e44'),tqa('C'),tqa('verte')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('7 🧱',[tSeptF1,tSeptF1])],suite:[] },
     { qc:'07-question',rc:'07b-reponse',finR:fin('07b-reponse')+.8,cpt:fin('07-question')+.1,rebours:10,bonne:2,tBon:tC2-r2,

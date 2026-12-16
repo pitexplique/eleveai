@@ -240,7 +240,7 @@ FILMS['associer']=function(outils){
       choix:[[ardoiseSvgAS(8),tqa('A'),tqa('huit')],[ardoiseSvgAS(3),tqa('B'),tqa('trois')],[ardoiseSvgAS(6),tqa('C'),tqa('six')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('8 🐟',[tHuitP1,tHuitP1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:2,tBon:tC2-r2,
-      phrase:[phraseE('4 🐟 ?',[tQuatre3Q2,tPoissonsQ2])],pause:[phraseE('✋',[tMontreQ2])],
+      phrase:[phraseE('4 🐟 ?',[tQuatre3Q2,tPoissonsQ2,tPoissonsQ2])],pause:[phraseE('✋',[tMontreQ2])],
       choix:[[caisseSvgAS('#e03131',3),tqb('A',2),tqb('rouge')],[caisseSvgAS('#1c7ed6',5),tqb('B'),tqb('bleue')],[caisseSvgAS('#2f9e44',4),tqb('C'),tqb('verte')]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('4 🐟',[tQuatreP2,tQuatreP2])],suite:[] }
   ];
