@@ -99,3 +99,5 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   sans erreur, calculs contrôlés), À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
 - [x] 16/12 (mère n° 5) : lot 6 (problèmes, n° 49-57) : « Go voix 49-57 » de Frédéric, sans retouche ; socle : 18 voix JSON `margo-pb-cm2-*`, 135 WAV
   Julie −6 (ignorés), instants, séries `margo-pb-cm2[-paysage]` ; 26/01 → 03/02/2029 RÉSERVÉ. Consignes `consignes-filles-lot6.md` (K 49-53, L 54-57).
+- [ ] 16/12 (mère n° 6) : voix du lot 7 écrites (`SCRIPTS-ti-margo-cm2-algebre.md` ; 8 micros n° 58-65, 24 questions 8 A / 8 B / 8 C, verifier-voix.py
+  sans erreur, calculs contrôlés), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
