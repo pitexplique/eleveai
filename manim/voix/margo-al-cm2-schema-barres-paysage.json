@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paula est architecte : elle écoute les familles, dessine les plans des maisons et surveille les travaux.",
+  "01-parties": "Une maison de cent dix mètres carrés : soixante-quatre en bas, le reste à l'étage. Je dessine une barre pour le tout, et deux morceaux. Cent dix moins soixante-quatre : quarante-six mètres carrés à l'étage.",
+  "02-fois": "Le jardin est trois fois plus grand que la terrasse. Ensemble, cent soixante mètres carrés. Une barre pour la terrasse, trois barres pour le jardin : quatre parts égales !",
+  "03-calculer": "Cent soixante divisé par quatre, quarante : c'est la terrasse. Trois fois quarante, cent vingt : c'est le jardin. Quarante plus cent vingt, cent soixante : c'est juste !",
+  "04-question": "Question ! Paula dessine une école de deux cent quatre-vingts mètres carrés : quatre classes pareilles, et une cantine de soixante mètres carrés. Combien mesure une classe ? A : soixante-dix mètres carrés. B : cinquante-cinq mètres carrés. C : deux cent vingt mètres carrés. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! J'enlève la cantine : deux cent vingt. Divisé par quatre, cinquante-cinq mètres carrés ! A oublie la cantine, et C donne les quatre classes ensemble !",
+  "05-question": "Question ! Deux immeubles. Si j'ajoute leurs hauteurs, je trouve quatre-vingt-dix mètres. Le grand a dix mètres de plus que le petit. Combien mesure le petit ? A : quarante mètres. B : cinquante mètres. C : quarante-cinq mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! J'enlève le bout qui dépasse : quatre-vingts. Deux barres pareilles : quarante mètres chacune. Le petit, quarante ; le grand, cinquante ! B donne le grand, et C coupe en deux sans regarder la différence !",
+  "06-appris": "Un schéma en barres montre le problème. Un tout, et ses morceaux. Trois fois plus : trois barres pareilles. Dix de plus : un bout qui dépasse. Après, je vois quoi calculer !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

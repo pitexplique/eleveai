@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rémi est restaurateur : il choisit les menus, prépare la salle et accueille les clients. Ce soir, il reçoit un grand groupe !",
+  "01-etapes": "Il colle des petites tables en ligne. Une table : quatre places. Deux tables : six places. Trois tables : huit places.",
+  "02-regle": "Je regarde comment c'est fait : deux places par table, une en haut et une en bas. Et deux places aux bouts. Pour trois tables : deux fois trois, plus deux, huit !",
+  "03-loin": "Et pour vingt tables ? Pas besoin de tout dessiner ! Deux fois vingt, quarante, plus deux : quarante-deux places !",
+  "04-question": "Question ! Rémi colle dix tables en ligne. Combien de places ? A : vingt. B : quarante. C : vingt-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux fois dix, vingt, plus les deux bouts : vingt-deux places ! A oublie les bouts. Et B compte quatre places par table, comme si elles étaient séparées !",
+  "05-question": "Question ! Trente clients veulent manger ensemble, sur une seule ligne, sans place vide. Combien de tables ? A : quatorze. B : vingt-huit. C : quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je remonte à l'envers. J'enlève les deux bouts : vingt-huit. Divisé par deux, quatorze tables ! B oublie de diviser, et C oublie les bouts !",
+  "06-appris": "Pour une étape très loin, je cherche ce qui se répète, et ce qui ne change pas. Puis je calcule directement : deux fois vingt, plus deux, quarante-deux !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

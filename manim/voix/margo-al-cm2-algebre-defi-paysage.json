@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yacine est barman : il presse les fruits, invente des jus et décore les verres. Aujourd'hui, sa balance lui pose une énigme !",
+  "01-pesees": "Une orange et un citron : trois cents grammes. Trois oranges et un citron : sept cents grammes. Combien pèse une orange ? Et le citron ?",
+  "02-comparer": "Je compare les deux pesées. Qu'est-ce qui a changé ? Deux oranges de plus ! Et la balance monte de quatre cents grammes.",
+  "03-trouver": "Quatre cents divisé par deux : une orange pèse deux cents grammes. Trois cents moins deux cents : le citron, cent grammes. Je vérifie : trois fois deux cents, plus cent, sept cents !",
+  "04-question": "Question ! La balance est en équilibre. À gauche, quatre pommes pareilles et soixante grammes. À droite, deux pommes et trois cent soixante grammes. Combien pèse une pomme ? A : cent cinquante grammes. B : trois cents grammes. C : deux cent dix grammes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! J'enlève deux pommes de chaque côté : la balance reste en équilibre ! Deux pommes et soixante, trois cent soixante. Donc deux pommes, trois cents, et une pomme, cent cinquante grammes ! B donne deux pommes, et C ajoute soixante au lieu de l'enlever !",
+  "05-question": "Question ! Le matin, Yacine presse la moitié de ses oranges. À midi, il en presse encore quinze. Il en reste dix. Combien en avait-il au départ ? A : quarante. B : vingt-cinq. C : cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je remonte à l'envers. Dix plus quinze, vingt-cinq : c'est la moitié. Donc le double au départ : cinquante oranges ! A double seulement les quinze, et B s'arrête à la moitié !",
+  "06-appris": "Pour un défi, je compare : qu'est-ce qui change ? J'enlève la même chose des deux côtés de la balance. Ou bien je remonte à l'envers. Et à la fin, je vérifie !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

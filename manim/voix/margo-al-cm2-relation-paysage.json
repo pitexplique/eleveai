@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé est monteuse de meubles : elle vient chez les gens, ouvre les cartons, et visse les armoires et les étagères.",
+  "01-tableau": "Voici ses prix. Un meuble : cinquante euros. Deux meubles : quatre-vingts euros. Trois meubles : cent dix euros.",
+  "02-regle": "À chaque meuble de plus, trente euros de plus. Et les vingt euros qui restent ? C'est le déplacement, payé une seule fois. Le prix, c'est trente fois le nombre de meubles, plus vingt.",
+  "03-utiliser": "Avec cette règle, je trouve tous les prix ! Cinq meubles : trente fois cinq, cent cinquante. Plus vingt : cent soixante-dix euros.",
+  "04-question": "Question ! Une chaise : quatre vis. Deux chaises : huit vis. Six chaises : vingt-quatre vis. Comment trouver le nombre de vis ? A : chaises fois quatre. B : chaises plus trois. C : chaises plus six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Fois quatre marche partout : quatre, huit, vingt-quatre. B ne marche que pour une chaise, et C que pour deux. Une règle doit marcher à chaque fois !",
+  "05-question": "Question ! Salomé prend trente euros par meuble, plus vingt euros de déplacement. Combien pour huit meubles ? A : quatre cents euros. B : deux cent quarante euros. C : deux cent soixante euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trente fois huit, deux cent quarante, plus vingt : deux cent soixante euros ! A fait payer huit déplacements au lieu d'un seul, et B oublie le déplacement !",
+  "06-appris": "Quand deux nombres sont liés, je cherche la règle qui donne l'un à partir de l'autre. Je vérifie qu'elle marche à chaque fois. Puis je calcule tout ce que je veux !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

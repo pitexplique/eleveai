@@ -1,0 +1,16 @@
+{
+  "voix": "margo-al-cm2-{ep}-short",
+  "sons": "public/sons/margo-al-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-al/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-al-cm2-{ep}-short",
+  "episodes": {
+    "egalite": "58",
+    "completer-egalite": "59",
+    "nombre-inconnu": "60",
+    "schema-barres": "61",
+    "motif": "62",
+    "motif-loin": "63",
+    "relation": "64",
+    "algebre-defi": "65"
+  }
+}

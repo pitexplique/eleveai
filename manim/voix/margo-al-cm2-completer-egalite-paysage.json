@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Noé est magasinier : il décharge les camions, range les cartons et prépare les commandes.",
+  "01-trou": "Son étagère a soixante-dix places. Quarante-cinq cartons sont déjà rangés. Quarante-cinq plus combien égale soixante-dix ?",
+  "02-contraire": "Je cherche ce qui manque, avec l'opération contraire : soixante-dix moins quarante-cinq, vingt-cinq. Je vérifie : quarante-cinq plus vingt-cinq, soixante-dix !",
+  "03-deux-cotes": "Maintenant, autant de cartons sur deux étagères : trente-six plus quatorze égale vingt plus combien ? Je calcule d'abord le côté complet : cinquante. Vingt plus trente, cinquante !",
+  "04-question": "Question ! Noé range quatre-vingt-quatre cartons sur six étagères, autant sur chacune. Six fois combien égale quatre-vingt-quatre ? A : soixante-dix-huit. B : cinq cent quatre. C : quatorze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le contraire de « fois six », c'est « divisé par six ». Quatre-vingt-quatre divisé par six, quatorze cartons ! A soustrait, et B multiplie !",
+  "05-question": "Question ! Autant de cartons dans deux allées : cinquante-deux plus dix-huit égale quarante plus combien ? A : soixante-dix. B : trente. C : cent dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! À gauche, soixante-dix. Soixante-dix moins quarante, trente ! A donne le total de gauche et oublie le quarante. Et C ajoute tous les nombres !",
+  "06-appris": "Pour compléter une égalité, je calcule d'abord le côté complet. Puis je cherche ce qui manque, avec l'opération contraire. Et je vérifie : autant des deux côtés !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

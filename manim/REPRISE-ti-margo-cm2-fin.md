@@ -22,7 +22,7 @@ Le dessin animé ne les double pas.
 | 4 | Division (+ moitiés) | `division_*` (8 : sens, lien_multiplication, posee, decimale_posee, decimale_dividende, reste, probleme, defi) ; `calcul_diviser_4_8`, `calcul_moitie_impair`, `calcul_moitie_decimal` | 11 | 30-40 | | `margo-dv-cm2[-paysage]` | 07/01 → 17/01/2029 (pré-réservé) |
 | 5 | Calcul posé, mental, priorités | `calcul_mental`, `calcul_addition_posee`, `calcul_soustraction_posee`, `calcul_decimal_addition`, `calcul_decimal_soustraction`, `calcul_priorite`, `calcul_ordre_grandeur`, `calcul_defi` | 8 | 41-48 | | `margo-ca-cm2[-paysage]` | 18/01 → 25/01/2029 (RÉSERVÉ) |
 | 6 | Problèmes (+ deux épreuves) | `probleme_*` (8 : choisir_operation, une_etape, plusieurs_etapes, rediger, denombrement, toutes_solutions, optimisation, defi) ; `probabilite_deux_etapes` | 9 | 49-57 | | `margo-pb-cm2[-paysage]` | 26/01 → 03/02/2029 (RÉSERVÉ) |
-| 7 | Algèbre | `algebre_*` (8 : egalite, completer_egalite, nombre_inconnu, schema_barre, motif, motif_rang, relation, defi) | 8 | 58-65 | | `margo-al-cm2[-paysage]` | 04/02 → 11/02/2029 (pré-réservé) |
+| 7 | Algèbre | `algebre_*` (8 : egalite, completer_egalite, nombre_inconnu, schema_barre, motif, motif_rang, relation, defi) | 8 | 58-65 | | `margo-al-cm2[-paysage]` | 04/02 → 11/02/2029 (RÉSERVÉ) |
 | 8 | Pourcentages et échelles | `pourcentage_*` (5 : comprendre, fraction_decimal, calculer, probleme, defi) ; `echelle_*` (4 : comprendre, distance_reelle, distance_plan, defi) | 9 | 66-74 | | `margo-pe-cm2[-paysage]` | 12/02 → 20/02/2029 (pré-réservé) |
 | 9 | Droites et angles | `droite_*` (5 : reconnaitre, parallele, perpendiculaire, tracer, defi) ; `angle_*` (7 : reconnaitre, droit, notation, comparer_sans_mesure, somme_multiple, type, defi) | 12 | 75-86 | | `margo-da-cm2[-paysage]` | 21/02 → 04/03/2029 (pré-réservé) |
 | 10 | Figures planes | `figure_reconnaitre`, `figure_triangle`, `figure_quadrilatere`, `figure_cercle`, `figure_codage`, `cercle_ensemble_points`, `figure_programme_construction`, `figure_propriete`, `figure_construire`, `figure_defi` | 10 | 87-96 | | `margo-fp-cm2[-paysage]` | 05/03 → 14/03/2029 (pré-réservé) |
@@ -101,3 +101,5 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   Julie −6 (ignorés), instants, séries `margo-pb-cm2[-paysage]` ; 26/01 → 03/02/2029 RÉSERVÉ. Consignes `consignes-filles-lot6.md` (K 49-53, L 54-57).
 - [ ] 16/12 (mère n° 6) : voix du lot 7 écrites (`SCRIPTS-ti-margo-cm2-algebre.md` ; 8 micros n° 58-65, 24 questions 8 A / 8 B / 8 C, verifier-voix.py
   sans erreur, calculs contrôlés), SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
+- [x] 16/12 (mères n° 6 et 7) : lot 7 (algèbre, n° 58-65) : « Go voix 58-65 » de Frédéric, sans retouche ; socle : 16 voix JSON `margo-al-cm2-*`, 120 WAV
+  Julie −6 (ignorés), instants, séries `margo-al-cm2[-paysage]` ; 04 → 11/02/2029 RÉSERVÉ. Consignes `consignes-filles-lot7.md` (M 58-61, N 62-65).
