@@ -133,6 +133,10 @@ function mainLeaCH(c,x,y,quoi){ c.lineCap='round'; c.strokeStyle='#1971c2'; c.li
   c.fillStyle='#e0a370'; c.strokeStyle='#a0612b'; c.lineWidth=3; c.beginPath(); c.ellipse(x-22,y+18,30,24,-.4,0,7); c.fill(); c.stroke();
   c.beginPath(); c.ellipse(x-2,y-2,9,20,.9,0,7); c.fill(); c.stroke(); }
 
+/* Un chiffre = une ardoise à lui (jamais deux chiffres collés : ils se liraient comme UN nombre, « 83 », « 17 »…) */
+function cadreCH(c,x,y,w,h,bord,{z=1}={}){ if(z<=0) return; const k=Math.min(1.15,z); c.save(); c.translate(x,y); c.scale(k,k);
+  c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.roundRect(-w/2+6,-h/2+8,w,h,26); c.fill();
+  c.fillStyle='#fff'; c.strokeStyle=bord; c.lineWidth=8; c.beginPath(); c.roundRect(-w/2,-h/2,w,h,26); c.fill(); c.stroke(); c.restore(); }
 const COUL_CH={rouge:'#e03131',bleue:'#1c7ed6',verte:'#2f9e44'};
 
 FILMS['chiffres']=function(outils){
@@ -173,7 +177,7 @@ FILMS['chiffres']=function(outils){
   const allume=(T,t)=>T>=t&&T<t+1.1?1-(T-t)/1.1:0;
 
   /* Les trois portes d'une question (x < 470) : la lettre ou la carte arrive dans les doigts de Léa */
-  const PX=[100,245,390], PW=126, PH=340, PB=680;
+  const PX=[95,245,395], PW=104, PH=340, PB=680;
   function troisPortes(c,T,{nums,tPorte,enR,tBon,bon,quoi,tQuoi}){
     rueCH(c,{yRoute:null}); c.fillStyle='#ced4da'; c.fillRect(-200,PB,1456,60);
     const coul=[COUL_CH.rouge,COUL_CH.bleue,COUL_CH.verte];
@@ -186,11 +190,12 @@ FILMS['chiffres']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : une porte et son 8 ; le 6 et le 9 ; un doigt qui trace un 7 — sans texte */
       rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,670,1456,60);
-      if(T>=tChiffreA) porteCH(c,170,670,190,430,COUL_CH.rouge,8,{zn:zoom(T,tChiffreA,.4),lueurN:T>=tBouclesA&&T<tVentreA?{haut:.7,bas:.7}:{}});
+      if(T>=tChiffreA) porteCH(c,110,670,150,400,COUL_CH.rouge,8,{zn:zoom(T,tChiffreA,.4),lueurN:T>=tBouclesA&&T<tVentreA?{haut:.7,bas:.7}:{}});
       if(T>=tFormeA){ const z=zoom(T,tFormeA,.4);
-        chiffreCH(c,6,470,380,250,'#e8590c',{z,lueur:T>=tBouclesA?{ventre:T>=tVentreA?1:.6}:{}});
-        chiffreCH(c,9,650,380,250,'#7048e8',{z,lueur:T>=tBouclesA&&T<tVentreA?{tete:.6}:{}}); }
-      if(T>=tDessinerA){ const u=entreE(T,tDessinerA,tDoigtA+.9), b=chiffreCH(c,7,890,380,290,'#2f9e44',{u:Math.max(.01,u),lumineux:true});
+        cadreCH(c,355,380,150,230,'#e8590c',{z}); cadreCH(c,600,380,150,230,'#7048e8',{z});
+        chiffreCH(c,6,355,380,170,'#e8590c',{z,lueur:T>=tBouclesA?{ventre:T>=tVentreA?1:.6}:{}});
+        chiffreCH(c,9,600,380,170,'#7048e8',{z,lueur:T>=tBouclesA&&T<tVentreA?{tete:.6}:{}}); }
+      if(T>=tDessinerA){ const u=entreE(T,tDessinerA,tDoigtA+.9), b=(cadreCH(c,895,380,190,290,'#2f9e44',{z:zoom(T,tDessinerA,.3)}),chiffreCH(c,7,895,380,220,'#2f9e44',{u:Math.max(.01,u),lumineux:true}));
         if(b&&u<1) mainToucheGS(c,b[0],b[1],1.2); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
@@ -200,8 +205,9 @@ FILMS['chiffres']=function(outils){
       const u6=T<tDescends4+.6?f6*entreE(T,tSix4,tDescends4+.6):f6+(1-f6)*entreE(T,tFais4,tBas4+.8);
       const u9=T<tEtB4?f9*entreE(T,tFaisB4,tHaut4+.35):f9+(1-f9)*entreE(T,tEtB4,tDescendsB4+.9);
       const ess=T>=tEssaie4?.55+.45*Math.sin((T-tEssaie4)*5):0;
-      const b6=chiffreCH(c,6,330,375,450,'#e8590c',{u:Math.max(u6,T>=tSix4?.004:0),lumineux:true,lueur:{ventre:ess||(T>=mt('ventre')&&T<tNeuf4?.6:0)}});
-      const b9=T>=tNeuf4?chiffreCH(c,9,730,375,450,'#7048e8',{u:Math.max(u9,.004),lumineux:true,lueur:{tete:ess||(T>=mt('tête')&&T<tEtB4?.6:0)}}):null;
+      if(T>=tSix4) cadreCH(c,230,375,320,490,'#e8590c',{z:zoom(T,tSix4,.3)}); if(T>=tNeuf4) cadreCH(c,826,375,320,490,'#7048e8',{z:zoom(T,tNeuf4,.3)});
+      const b6=chiffreCH(c,6,230,375,390,'#e8590c',{u:Math.max(u6,T>=tSix4?.004:0),lumineux:true,lueur:{ventre:ess||(T>=mt('ventre')&&T<tNeuf4?.6:0)}});
+      const b9=T>=tNeuf4?chiffreCH(c,9,826,375,390,'#7048e8',{u:Math.max(u9,.004),lumineux:true,lueur:{tete:ess||(T>=mt('tête')&&T<tEtB4?.6:0)}}):null;
       if(b6&&u6<1&&T<tNeuf4) mainToucheGS(c,b6[0],b6[1],1.35);
       if(b9&&u9<1) mainToucheGS(c,b9[0],b9[1],1.35);
       tab.maj(); return; }
@@ -234,20 +240,24 @@ FILMS['chiffres']=function(outils){
   function question1(c,T){ const enR=T>=r1;
     if(!enR||T<tHuit1-.05){ troisPortes(c,T,{nums:[8,3,6],tPorte:tPorteQ1,enR,tBon:tA1,bon:0,quoi:'lettre',tQuoi:tLettreQ1}); return; }
     rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
-    chiffreCH(c,8,95,400,190,COUL_CH.rouge,{z:zoom(T,tHuit1,.25),lueur:{haut:T>=tBoucles1&&T<tTrois1?(T>=tAutre1?.5:1):0,bas:T>=tBoucles1&&T<tTrois1?(T>=tUne1&&T<tAutre1?.5:1):0}});
-    if(T>=tTrois1) chiffreCH(c,3,245,400,190,COUL_CH.bleue,{z:zoom(T,tTrois1,.25),lueur:{ouvert:T>=tOuvert1&&T<tSix1?1:0}});
-    if(T>=tSix1) chiffreCH(c,6,395,400,190,COUL_CH.verte,{z:zoom(T,tSix1,.25),lueur:{ventre:T>=tBoucle1?1:0}});
+    /* un seul chiffre à la fois, sur son ardoise (côte à côte, « 8 3 6 » se lirait comme un nombre) */
+    const [n,coul,t0,lu]=T>=tSix1?[6,COUL_CH.verte,tSix1,{ventre:T>=tBoucle1?1:0}]:T>=tTrois1?[3,COUL_CH.bleue,tTrois1,{ouvert:T>=tOuvert1?1:0}]
+      :[8,COUL_CH.rouge,tHuit1,{haut:T>=tBoucles1?(T>=tAutre1?.5:1):0,bas:T>=tBoucles1?(T>=tUne1&&T<tAutre1?.5:1):0}];
+    const z=zoom(T,t0,.25); cadreCH(c,235,390,270,420,coul,{z}); chiffreCH(c,n,235,390,300,coul,{z,lueur:lu});
   }
   /* Q2 (x < 470) : la carte pour la maison 7 ; A rouge 1, B bleue 4, C verte 7. Réponse : le doigt trace le 7 ; puis le 1, sans le trait plat */
   function question2(c,T){ const enR=T>=r2;
     if(!enR||T<tSept2-.05){ troisPortes(c,T,{nums:[1,4,7],tPorte:tPorteQ2,enR,tBon:tC2,bon:2,quoi:'carte',tQuoi:tCarteQ2}); return; }
     rueCH(c); c.fillStyle='#ced4da'; c.fillRect(-200,680,1456,60);
     const f7=partCH(7,1), u7=T<tEt2?f7*entreE(T,tTrait2,tHaut2+.3):f7+(1-f7)*entreE(T,tEt2,tDescend2+.5);
-    chiffreCH(c,7,330,390,340,COUL_CH.verte,{u:1,alpha:.18,ombre:false});
-    const b7=chiffreCH(c,7,330,390,340,COUL_CH.verte,{u:Math.max(.004,u7),lumineux:u7<1,lueur:{plat:T>=tSans2?1:0}});
-    if(b7&&u7<1&&T>=tTrait2-.3) mainToucheGS(c,b7[0],b7[1],1.3);
-    if(T>=tUn2){ const f1=partCH(1,1), u1=f1+(1-f1)*entreE(T,tUn2+.3,tDescendB2+.5);
-      const b1=chiffreCH(c,1,110,390,340,COUL_CH.rouge,{u:Math.max(f1,u1),z:zoom(T,tUn2,.4)});
+    /* un seul chiffre à la fois, sur son ardoise : le 7, puis le 1 (côte à côte, « 1 7 » se lirait dix-sept) */
+    if(T<tUn2){ cadreCH(c,235,390,270,440,COUL_CH.verte);
+      chiffreCH(c,7,235,390,320,COUL_CH.verte,{u:1,alpha:.18,ombre:false});
+      const b7=chiffreCH(c,7,235,390,320,COUL_CH.verte,{u:Math.max(.004,u7),lumineux:u7<1,lueur:{plat:T>=tTrait2&&u7>=f7?1:0}});
+      if(b7&&u7<1&&T>=tTrait2-.3) mainToucheGS(c,b7[0],b7[1],1.3); }
+    else { const f1=partCH(1,1), u1=f1+(1-f1)*entreE(T,tUn2+.3,tDescendB2+.5), z=zoom(T,tUn2,.3);
+      cadreCH(c,235,390,270,440,COUL_CH.rouge,{z});
+      const b1=chiffreCH(c,1,235,390,320,COUL_CH.rouge,{u:Math.max(f1,u1),z,lueur:{tige:T>=tDescendB2&&T<tSans2?.7:0}});
       if(b1&&u1<1) mainToucheGS(c,b1[0],b1[1],1.3); }
   }
 
@@ -263,7 +273,7 @@ FILMS['chiffres']=function(outils){
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('💌 7',[tSept2,tSept2])],suite:[] }
   ];
 
-  miniPaysageE(outils,tVentre3+1.5,`Le 6<br>ou le 9${NBSP}?<div style="margin-top:14px">${chiffreSvgCH(6,'#1c7ed6',170)}&nbsp;&nbsp;${chiffreSvgCH(9,'#f08c00',170)}</div>`);
+  miniPaysageE(outils,tVentre3+1.5,`Le 6<br>ou le 9${NBSP}?<div style="margin-top:14px;display:flex;justify-content:center;gap:120px"><span style="border:6px solid #1c7ed6;border-radius:24px;padding:8px 18px">${chiffreSvgCH(6,'#1c7ed6',150)}</span><span style="border:6px solid #f08c00;border-radius:24px;padding:8px 18px">${chiffreSvgCH(9,'#f08c00',150)}</span></div>`);
   return { clips,FIN,titre:'Les lettres de la factrice',ceinture:0,finTitre,groupes:[],finClip:'07-abonne',
     cuts:[finTitre,rue,q1,r1,sn,tr,q2,r2,ap,f],
     question:questions[0], questions,
