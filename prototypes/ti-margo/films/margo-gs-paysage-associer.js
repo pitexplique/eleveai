@@ -131,37 +131,40 @@ FILMS['associer']=function(outils){
   const lu=(T,t,d=1.3)=>T>=t&&T<t+d?1:0;
 
   /* 01 : la caisse de trois poissons (en vrac en bas ; comptés, rangés en haut) */
-  const P1=[[255,430,122,1,.35],[400,445,100,-1,-.42],[525,412,116,1,.22]], R1=[[255,300],[395,300],[535,300]];
+  const P1=[[125,450,178,1,.2],[322,462,140,-1,-.25],[528,425,156,1,.15]], R1=[[70,290],[290,290],[510,290]];
   /* Q1 : huit poissons en vrac, gros et petits, dans la caisse (x < 470) ; comptés, rangés en deux rangs en haut */
-  const P4=[[110,425,104,1,.3],[250,408,70,-1,-.35],[368,432,92,1,.25],[98,500,62,-1,-.5],[228,488,108,1,-.15],[362,508,66,-1,.45],[140,553,80,1,.1],[300,556,60,-1,-.3]];
-  const R4=[[95,290],[185,290],[275,290],[365,290],[95,348],[185,348],[275,348],[365,348]];
+  const P4=[[64,350,135,1,.1],[280,345,100,-1,-.12],[530,350,130,1,.08],[160,424,95,-1,-.12],[405,424,140,1,-.06],[586,430,90,-1,.12],[62,490,115,1,.06],[280,490,100,-1,-.1]];
+  const R4=[[57,225],[227,225],[397,225],[567,225],[57,320],[227,320],[397,320],[567,320]];
   /* Q2 : trois caisses peintes, rouge 3, bleue 5, verte 4 (x < 470) */
-  const CQ2=[[85,'#e03131',3],[235,'#1c7ed6',5],[385,'#2f9e44',4]], YQ2=495, WQ2=140, HQ2=250;
-  const P5=[[410,545,48,1,.5],[405,500,44,-1,-.4],[412,455,48,1,-.3],[402,410,42,-1,.45]], R5=[[352,415],[352,455],[352,495],[352,535]];
-  /* n poissons en colonne dans une caisse haute (Q2) : écart de 40 px, centrés */
-  const colonne=(n,x)=>Array.from({length:n},(_,i)=>[x+(i%2?-9:9),YQ2+(i-(n-1)/2)*40,50,i%2?-1:1,0]);
+  const CQ2=[[30,'#e03131',3],[296,'#1c7ed6',5],[562,'#2f9e44',4]], YQ2=492, WQ2=232, HQ2=396;
+  const P5=[[562,391,100,1,0],[562,459,104,-1,0],[562,527,98,1,0],[562,595,104,-1,0]], R5=P5.map(([x,y])=>[x,y]);
+  /* n poissons en colonne dans une caisse haute (Q2) : écart de 66 px, centrés */
+  const colonne=(n,x)=>Array.from({length:n},(_,i)=>[x+(i%2?-14:14),YQ2+(i-(n-1)/2)*66,118,i%2?-1:1,0]);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : des poissons, des doigts, le dire, le chiffre, reliés */
       portAS(c,T,{yQuai:120,bateau:false});
       /* les trois dessins sont là dès le début, pâles ; chacun s'allume quand la voix le dit */
       const pale=(t,f)=>{ c.save(); c.globalAlpha=T>=t?1:.3; f(T>=t?zoom(T,t,.45):1); c.restore(); };
-      pale(tObjetsA,z=>{ caisseAS(c,190,340,250,230,{z,lueur:lu(T,tObjetsA)||(T>=tMemeA?1:0)});
-        rangerAS(3,190,340,250,230).forEach(([x,y,L,d],i)=>poissonAS(c,x,y,L*.9,COUL_POISSON[i],{dir:1,T,k:i})); });
-      pale(tDoigtsA,()=>mainLeveeE(c,528,460,2,3,'#4dabf7',{lueur:lu(T,tDoigtsA)||(T>=tMemeA?.7:0)}));
-      if(T>=tDireA) direAS(c,528,120,.9,{z:zoom(T,tDireA,.45),lueur:lu(T,tDireA)});
-      pale(tChiffreA,z=>ardoiseAS(c,866,340,240,200,{txt:T>=tChiffreA?'3':'',z,lueur:lu(T,tChiffreA)||(T>=tMemeA?1:0)}));
-      if(T>=tMemeA){ lienE(c,[330,340],[440,340],entreE(T,tMemeA,tMemeA+.5),'#ffd43b'); lienE(c,[616,340],[730,340],entreE(T,tMemeA+.2,tMemeA+.7),'#ffd43b'); }
+      pale(tObjetsA,z=>{ caisseAS(c,180,390,312,320,{z,lueur:lu(T,tObjetsA)||(T>=tMemeA?1:0)});
+        [[300,200],[390,180],[480,200]].forEach(([y,L],i)=>poissonAS(c,180,y,L,COUL_POISSON[i],{dir:i%2?-1:1,T,k:i})); });
+      pale(tDoigtsA,()=>mainLeveeE(c,528,508,2.4,3,'#4dabf7',{lueur:lu(T,tDoigtsA)||(T>=tMemeA?.7:0)}));
+      if(T>=tDireA) direAS(c,528,86,.95,{z:zoom(T,tDireA,.45),lueur:lu(T,tDireA)});
+      pale(tChiffreA,z=>ardoiseAS(c,876,390,312,264,{txt:T>=tChiffreA?'3':'',z,lueur:lu(T,tChiffreA)||(T>=tMemeA?1:0)}));
+      if(T>=tMemeA){ lienE(c,[346,390],[420,390],entreE(T,tMemeA,tMemeA+.5),'#ffd43b'); lienE(c,[636,390],[712,390],entreE(T,tMemeA+.2,tMemeA+.7),'#ffd43b'); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=qu){ /* 03 : le quai, dix caisses rangées ; chaque chiffre paraît quand il est dit */
       portAS(c,T,{yQuai:-40,bateau:false});
-      for(let k=0;k<10;k++){ const x=118+(k%5)*205, y=k<5?165:455, u=douxE(entreE(T,qu+k*.1,qu+.7+k*.1));
-        if(u<=0) continue; const dx=-(1-u)*260, gl=lu(T,dits3[k],1.1);
-        caisseAS(c,x+dx,y,180,140,{lueur:gl});
-        rangerAS(k+1,x+dx,y,180,140).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L,COUL_POISSON[(i+k)%10],{dir:d,T,k:i+k}));
-        ardoiseAS(c,x+dx,y+112,k===9?110:92,78,{txt:T>=dits3[k]?String(k+1):'',z:1,ficelle:true,lueur:gl}); }
+      /* cinq caisses en grand, puis les cinq suivantes */
+      const v=douxE(entreE(T,dits3[5]-.75,dits3[5]-.15));
+      for(let k=0;k<10;k++){ const page=k<5?0:1, j=k%5, dx=1100*(page-v); if(Math.abs(dx)>=1099) continue;
+        const u=page?1:douxE(entreE(T,qu,qu+.7)); if(u<=0) continue;
+        const x=(j<3?183+j*345:355+(j-3)*346)+dx-(1-u)*300, y=j<3?122:482, gl=lu(T,dits3[k],1.1);
+        caisseAS(c,x,y,318,206,{lueur:gl});
+        rangerAS(k+1,x,y,318,206).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L*.84,COUL_POISSON[(i+k)%10],{dir:1,T,k:i+k}));
+        ardoiseAS(c,x,y+170,k===9?150:126,102,{txt:T>=dits3[k]?String(k+1):'',z:1,ficelle:true,lueur:gl}); }
       if(T>=tDixB3){ c.fillStyle='rgba(0,0,0,.45)'; c.fillRect(-200,-200,1456,1120);
         const deux=T>=tDeux3;
         ardoiseAS(c,528,360,420,300,{txt:'10',z:zoom(T,tDixB3,.45),coul:deux?'#ffd43b':'#f8f9fa',coul2:deux?'#74c0fc':null,taille:210});
@@ -169,51 +172,51 @@ FILMS['associer']=function(outils){
       tab.maj(); return; }
     if(T>=tf){ /* 02 : poissons, doigts, chiffre : le même nombre */
       portAS(c,T,{yQuai:600,bateau:false});
-      const carte=(x,t,lum)=>{ const z=zoom(T,t,.4); if(z<=0) return false; c.save(); c.translate(x,345); c.scale(Math.min(1.12,z),Math.min(1.12,z));
-        if(lum>0){ c.fillStyle=`rgba(255,212,59,${.55*lum})`; c.beginPath(); c.roundRect(-160,-195,320,390,34); c.fill(); }
-        c.fillStyle='#fff'; c.strokeStyle='#17452a'; c.lineWidth=6; c.beginPath(); c.roundRect(-140,-175,280,350,28); c.fill(); c.stroke(); c.restore(); return true; };
+      const carte=(x,t,lum)=>{ const z=zoom(T,t,.4); if(z<=0) return false; c.save(); c.translate(x,385); c.scale(Math.min(1.12,z),Math.min(1.12,z));
+        if(lum>0){ c.fillStyle=`rgba(255,212,59,${.55*lum})`; c.beginPath(); c.roundRect(-166,-236,332,472,36); c.fill(); }
+        c.fillStyle='#fff'; c.strokeStyle='#17452a'; c.lineWidth=6; c.beginPath(); c.roundRect(-150,-220,300,440,28); c.fill(); c.stroke(); c.restore(); return true; };
       const tous=T>=tMeme2&&T<tVoir2?1:0;
-      if(carte(190,tPoissons2,tous||lu(T,tVoir2))) [[270,135],[350,110],[430,130]].forEach(([y,L],i)=>poissonAS(c,190,y,L,COUL_POISSON[i],{dir:i%2?-1:1,T,k:i}));
-      if(carte(528,tDoigts2,tous||lu(T,tMontrer2))) mainLeveeE(c,528,445,1.85,3,'#4dabf7');
-      if(carte(866,tChiffre2,tous||lu(T,tEcrire2))) ardoiseAS(c,866,345,220,190,{txt:T>=tTrois2?'3':'',z:1});
-      if(T>=tMeme2){ lienE(c,[330,345],[388,345],entreE(T,tMeme2,tMeme2+.4),'#ffd43b'); lienE(c,[668,345],[726,345],entreE(T,tMeme2+.2,tMeme2+.6),'#ffd43b'); }
-      if(T>=tDire2) direAS(c,528,90,.85,{z:zoom(T,tDire2,.45),lueur:lu(T,tDire2)});
+      if(carte(180,tPoissons2,tous||lu(T,tVoir2))) [[260,200],[385,170],[510,195]].forEach(([y,L],i)=>poissonAS(c,180,y,L,COUL_POISSON[i],{dir:i%2?-1:1,T,k:i}));
+      if(carte(528,tDoigts2,tous||lu(T,tMontrer2))) mainLeveeE(c,528,505,2.35,3,'#4dabf7');
+      if(carte(876,tChiffre2,tous||lu(T,tEcrire2))) ardoiseAS(c,876,385,264,226,{txt:T>=tTrois2?'3':'',z:1});
+      if(T>=tMeme2){ lienE(c,[334,385],[374,385],entreE(T,tMeme2,tMeme2+.4),'#ffd43b'); lienE(c,[682,385],[722,385],entreE(T,tMeme2+.2,tMeme2+.6),'#ffd43b'); }
+      if(T>=tDire2) direAS(c,528,66,.85,{z:zoom(T,tDire2,.45),lueur:lu(T,tDire2)});
       tab.maj(); return; }
     if(T>=cpt){ /* 01 : je compte les poissons de la caisse, Marc lève trois doigts et écrit 3 */
       portAS(c,T,{yQuai:190,bateau:false});
-      caisseAS(c,380,370,500,300);
-      const n=poissonsComptesAS(c,T,P1,R1,touch1,dits1,{Lr:112,lueur:T>=tTroisP1&&T<tTroisP1+1.3?1:0});
-      ardoiseAS(c,380,598,180,130,{txt:'3',u:entreE(T,tChiffre1,tTroisF1+.3),ficelle:true,lueur:T>=tTroisF1?1:0});
-      marcAS(c,862,705,1.08,{bras:T>=tLeve1?.6:0});
-      if(T>=tLeve1) mainLeveeE(c,950,478,1.35,3,'#1864ab',{lueur:T>=tDoigts1&&T<tArdoise1?.7:0});
-      if(n) bulleNbGS(c,380,110,n,{r:80,z:zoom(T,dits1[n-1],.45),lueur:T>=tTroisP1?1:0});
+      caisseAS(c,290,360,740,380);
+      const n=poissonsComptesAS(c,T,P1,R1,touch1,dits1,{Lr:164,lueur:T>=tTroisP1&&T<tTroisP1+1.3?1:0});
+      ardoiseAS(c,290,638,200,138,{txt:'3',u:entreE(T,tChiffre1,tTroisF1+.3),ficelle:true,lueur:T>=tTroisF1?1:0});
+      marcAS(c,885,705,1.15,{bras:T>=tLeve1?.6:0});
+      if(T>=tLeve1) mainLeveeE(c,979,463,1.45,3,'#1864ab',{lueur:T>=tDoigts1&&T<tArdoise1?.7:0});
+      if(n) bulleNbGS(c,290,88,n,{r:72,z:Math.min(1.08,zoom(T,dits1[n-1],.45)),lueur:T>=tTroisP1?1:0});
       tab.maj(); return; }
     /* l'accroche : le port au matin, le bateau ; Marc descend sur le quai ; ses caisses, chacune avec une ardoise */
-    portAS(c,T,{yQuai:470,bateau:true,bx:880});
-    if(T>=tPoissons0) [[170,575],[390,600]].forEach(([x,y],j)=>{ const z=zoom(T,tPoissons0+j*.2,.45); if(z<=0) return;
-      caisseAS(c,x,y,190,130,{z,lueur:lu(T,tVoir0,1.2)}); rangerAS(j?4:3,x,y,190,130).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L,COUL_POISSON[i+j*3],{dir:d,T,k:i}));
-      ardoiseAS(c,x,y+96,86,66,{ficelle:true,lueur:lu(T,tEcrire0,1.2)}); });
-    if(T>=tMarc0){ const u=douxE(entreE(T,tMarc0,tMarc0+1.6)); marcAS(c,930-280*u,650-Math.abs(Math.sin(u*Math.PI*3))*16,1,{bras:T>=tMarc0+1.8&&T<tMarc0+3.2?.5:0}); }
+    portAS(c,T,{yQuai:440,bateau:true,bx:500});
+    if(T>=tPoissons0) [[180,540],[512,540]].forEach(([x,y],j)=>{ const z=zoom(T,tPoissons0+j*.2,.45); if(z<=0) return;
+      caisseAS(c,x,y,306,200,{z,lueur:lu(T,tVoir0,1.2)}); rangerAS(j?4:3,x,y,306,200).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L*.84,COUL_POISSON[i+j*3],{dir:1,T,k:i}));
+      ardoiseAS(c,x,y+134,112,80,{ficelle:true,lueur:lu(T,tEcrire0,1.2)}); });
+    if(T>=tMarc0){ const u=douxE(entreE(T,tMarc0,tMarc0+1.6)); marcAS(c,1010-150*u,700-Math.abs(Math.sin(u*Math.PI*3))*16,1.3,{bras:T>=tMarc0+1.8&&T<tMarc0+3.2?.5:0}); }
     tab.maj();
   }
 
   /* Q1 (x < 470) : Marc pose la caisse de huit poissons ; la réponse : je compte et je range ; Marc écrit 8 */
   function question1(c,T){ const enR=T>=r1; portAS(c,T,{yQuai:150,bateau:false});
     const u=douxE(entreE(T,tPoseQ1-.35,tPoseQ1+.35)); if(u<=0) return;
-    c.save(); c.translate(0,-(1-u)*520);
-    caisseAS(c,235,420,440,380,{lueur:enR&&T>=tHuitP1&&T<tHuitP1+1.3?1:0});
-    const n=poissonsComptesAS(c,T,P4,R4,enR?touch4:null,dits4,{Lr:70});
-    ardoiseAS(c,235,662,150,104,{txt:'8',u:enR?entreE(T,tChiffreR1,tHuitW1+.3):0,ficelle:true,lueur:enR&&T>=tHuitW1?1:0});
+    c.save(); c.translate(0,-(1-u)*740);
+    caisseAS(c,310,350,772,416,{lueur:enR&&T>=tHuitP1&&T<tHuitP1+1.3?1:0});
+    const n=poissonsComptesAS(c,T,P4,R4,enR?touch4:null,dits4,{Lr:134});
+    ardoiseAS(c,310,642,190,126,{txt:'8',u:enR?entreE(T,tChiffreR1,tHuitW1+.3):0,ficelle:true,lueur:enR&&T>=tHuitW1?1:0});
     c.restore();
     if(!enR) return;
-    if(n) bulleNbGS(c,235,128,n,{r:66,z:zoom(T,dits4[n-1],.45),lueur:T>=tHuitP1?1:0});
-    if(T>=tTroisR1){ ardoiseAS(c,62,128,96,76,{txt:'3',z:zoom(T,tTroisR1,.45)}); }
-    if(T>=tSixR1){ ardoiseAS(c,408,128,96,76,{txt:'6',z:zoom(T,tSixR1,.45)}); }
-    if(T>=tMal1){ croixE(c,62,128,70,entreE(T,tMal1,tMal1+.5)); croixE(c,408,128,70,entreE(T,tMal1+.2,tMal1+.7)); }
+    if(n) bulleNbGS(c,310,70,n,{r:58,z:Math.min(1.06,zoom(T,dits4[n-1],.45)),lueur:T>=tHuitP1?1:0});
+    if(T>=tTroisR1){ ardoiseAS(c,70,70,142,110,{txt:'3',z:zoom(T,tTroisR1,.45)}); }
+    if(T>=tSixR1){ ardoiseAS(c,550,70,142,110,{txt:'6',z:zoom(T,tSixR1,.45)}); }
+    if(T>=tMal1){ croixE(c,70,70,96,entreE(T,tMal1,tMal1+.5)); croixE(c,550,70,96,entreE(T,tMal1+.2,tMal1+.7)); }
   }
   /* Q2 (x < 470) : Marc écrit 4 ; trois caisses peintes ; la réponse : je compte la verte ; quatre doigts et le chiffre 4 */
   function question2(c,T){ const enR=T>=r2; portAS(c,T,{yQuai:-40,bateau:false});
-    if(T>=tEcritQ2) ardoiseAS(c,enR?330:235,150,230,170,{txt:'4',u:entreE(T,tQuatreQ2-.3,tQuatreQ2+.3),z:zoom(T,tEcritQ2,.45),
+    if(T>=tEcritQ2) ardoiseAS(c,enR?325:296,140,enR?250:300,enR?200:226,{txt:'4',u:entreE(T,tQuatreQ2-.3,tQuatreQ2+.3),z:zoom(T,tEcritQ2,.45),
       lueur:(!enR&&(lu(T,tQuatreQ2)||lu(T,tQuatre3Q2)))||(enR&&T>=tChiffreR2)?1:0});
     if(T<tCaisseQ2-.6&&!enR) return;
     CQ2.forEach(([x,coul,nb],j)=>{ const z=enR?1:zoom(T,tCaisseQ2-.6+j*.15,.45); if(z<=0) return;
@@ -221,16 +224,16 @@ FILMS['associer']=function(outils){
                   :lu(T,[tRougeQ2,tBleueQ2,tVerteQ2][j],1.2);
       caisseAS(c,x,YQ2,WQ2,HQ2,{coul,z,lueur:gl});
       if(z<1) return;
-      if(j===2) poissonsComptesAS(c,T,P5,R5,enR?touch5:null,dits5,{Lr:50,coul0:4});
-      else colonne(nb,x).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L,COUL_POISSON[(i+j*3)%10],{dir:d,T,k:i}));
+      if(j===2) poissonsComptesAS(c,T,P5,R5,enR?touch5:null,dits5,{Lr:104,coul0:4});
+      else colonne(nb,x).forEach(([px,py,L,d],i)=>poissonAS(c,px,py,L*.84,COUL_POISSON[(i+j*3)%10],{dir:d,T,k:i}));
     });
     if(!enR) return;
     const n=nbDitGS(T,dits5);
-    if(n) bulleNbGS(c,385,318,n,{r:46,z:zoom(T,dits5[n-1],.45),lueur:T>=tQuatreP2?1:0});
-    if(T>=tDoigtsR2) mainLeveeE(c,105,262,1.25,4,'#2f9e44',{lueur:T>=tDoigtsR2&&T<tMemeR2+1?.7:0});
-    if(T>=tManque2){ c.save(); c.globalAlpha=.9; c.strokeStyle='#ffd43b'; c.lineWidth=4; c.setLineDash([8,7]);
-      c.beginPath(); c.ellipse(76,YQ2+80,26,12,0,0,7); c.stroke(); c.setLineDash([]); c.restore(); anneauAS(c,76,YQ2+80,38); }
-    if(T>=tTrop2){ const [px,py]=colonne(5,235)[4]; anneauAS(c,px,py,38); }
+    if(n) bulleNbGS(c,588,140,n,{r:84,z:Math.min(1.08,zoom(T,dits5[n-1],.45)),lueur:T>=tQuatreP2?1:0});
+    if(T>=tDoigtsR2) mainLeveeE(c,55,206,1.4,4,'#2f9e44',{lueur:T>=tDoigtsR2&&T<tMemeR2+1?.7:0});
+    if(T>=tManque2){ c.save(); c.globalAlpha=.9; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.setLineDash([10,8]);
+      c.beginPath(); c.ellipse(30,YQ2+130,52,22,0,0,7); c.stroke(); c.setLineDash([]); c.restore(); anneauAS(c,30,YQ2+130,64); }
+    if(T>=tTrop2){ const [px,py]=colonne(5,296)[4]; anneauAS(c,px,py,66); }
   }
 
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
@@ -264,6 +267,10 @@ FILMS['associer']=function(outils){
       else if(T<ap) g.fier();
       else if(T<f) T>=tMemeA?g.pouce():g.montre();
       else g.ouvre();
+
+      /* pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ */
+      if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; }
+      else scene.cacherOmbre=false;
 
       if(window.MINI){ scene.x=-3.1; scene.ry=.2; cam.x=0; cam.y=2.75; cam.d=7.6; cam.e=.02; P.jaw=.62; g.fier(); }
     } };
