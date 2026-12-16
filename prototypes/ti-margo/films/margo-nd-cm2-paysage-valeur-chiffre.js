@@ -111,27 +111,27 @@ FILMS['valeur-chiffre']=function(outils){
 
     if(T>=q2){ ardoise(c); /* Q2 : le 4 vaut 4 millièmes ? */
       if(T<r2){ const t=n2('quatre'); if(T>=t) ecrire(c,'4',205,170,250,'#ffe066'); et(n2('quatre',2),['vaut',`4 millièmes${NBSP}?`],205,400,74,ROSE,{lueur:1,maxW:560}); dentND16P(c,205,600,1.05); }
-      else { const a=p2('millièmes'), b=p2('dixièmes'), d=p2('centièmes'); troisLignesND16P(c,T,0,120,122,118,[['A',p2('six'),'6014',3,p2('troisième'),'rgba(105,219,124,.45)'],['B',P2('B'),'641',1,b,'rgba(255,107,107,.42)'],['C',P2('C'),'6041',2,d,'rgba(255,107,107,.42)']]);
+      else { const a=p2('millièmes'), b=p2('dixièmes'), d=p2('centièmes'); troisLignesND16P(c,T,-5,120,113,118,[['A',p2('six'),'6014',3,p2('troisième'),'rgba(105,219,124,.45)'],['B',P2('B'),'641',1,b,'rgba(255,107,107,.42)'],['C',P2('C'),'6041',2,d,'rgba(255,107,107,.42)']]);
         if(T<b) et(a,'A : 4 millièmes',205,570,64,VERT,{maxW:570,lueur:1}); et(b,'✗ B : 4 dixièmes',205,545,54,ROUGE,{maxW:570}); et(d,'✗ C : 4 centièmes',205,648,54,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=q1){ ardoise(c); /* Q1 : 7,259 mm, que vaut le 5 ? */
-      if(T<r1){ coulisseND16P(c,160,420,1.45,T>=n1('sept')?`7,259${NBSP}mm`:null); et(n1('cinq'),`que vaut le 5${NBSP}?`,205,635,66,ROSE,{lueur:1,maxW:560}); }
+      if(T<r1){ coulisseND16P(c,130,420,1.28,T>=n1('sept')?`7,259${NBSP}mm`:null); et(n1('cinq'),`que vaut le 5${NBSP}?`,205,635,66,ROSE,{lueur:1,maxW:560}); }
       else { const a=p1('Deux'), b=p1('cinq'), d=p1('neuf'), e=p1('cinq',2), A1=P1('A'), B1=P1('B');
         tableauND16P(c,T,205,235,138,R4,[[r1,'7',0],[r1,'2',1],[r1,'5',2],[r1,'9',3]],{tE:40,lu:{di:(T>=a&&T<b)||(T>=A1&&T<B1),ce:(T>=b&&T<d)||(T>=e&&T<A1),mi:(T>=d&&T<e)||T>=B1}});
         li([[e,'le 5'],[p1('vaut'),' → '],[p1('cinq',3),'5 centièmes',VERT]],205,400,66,{maxW:570,lueur:T<A1?1:0}); et(A1,'✗ A : 1er rang',205,525,54,ROUGE,{maxW:570}); et(B1,'✗ B : 3e rang',205,635,54,ROUGE,{maxW:570}); }
       tab.maj(); return; }
 
     if(T>=l1){ ardoise(c); /* 01-03 : 8,436 dans le tableau ; le 3, puis le 6 */
-      const t=m1('huit'), tt=m1('tableau'), u=m1('huit',2), d=m1('quatre',2), ce=m1('trois'), mi=m1('six'); coulisseND16P(c,70,420,1.2,T>=t?`8,436${NBSP}mm`:null);
-      if(T>=tt) tableauND16P(c,T,745,330,205,R4,[[tt,'8',0],[tt,'4',1],[tt,'3',2],[tt,'6',3]],{tV:tt,tE:46,lu:{u:T>=u&&T<d,di:T>=d&&T<ce,ce:(T>=ce&&T<mi)||(T>=l2&&T<l3),mi:(T>=mi&&T<l2)||T>=l3}});
-      if(T<l2) { li([[u,'8 unités',BLEU],[d,' · '],[d,'4 dixièmes','#087f5b']],745,525,64,{maxW:830}); li([[ce,'3 centièmes','#9c36b5'],[mi,' · '],[mi,'6 millièmes',ORANGE]],745,640,64,{maxW:830}); }
-      else if(T<l3) li([[m2('vaut'),'3 centièmes','#9c36b5'],[m2('zéro'),' = '],[m2('zéro'),'0,03']],745,545,84,{maxW:830,lueur:T>=m2('zéro',2)?1:0});
-      else li([[m3('six',2),'6 millièmes',ORANGE],[m3('zéro'),' = '],[m3('zéro'),'0,006']],745,545,84,{maxW:830,lueur:T>=m3('zéro',3)?1:0});
+      const t=m1('huit'), tt=m1('tableau'), u=m1('huit',2), d=m1('quatre',2), ce=m1('trois'), mi=m1('six'); coulisseND16P(c,25,430,1,T>=t?`8,436${NBSP}mm`:null);
+      if(T>=tt) tableauND16P(c,T,725,330,200,R4,[[tt,'8',0],[tt,'4',1],[tt,'3',2],[tt,'6',3]],{tV:tt,tE:46,lu:{u:T>=u&&T<d,di:T>=d&&T<ce,ce:(T>=ce&&T<mi)||(T>=l2&&T<l3),mi:(T>=mi&&T<l2)||T>=l3}});
+      if(T<l2) { li([[u,'8 unités',BLEU],[d,' · '],[d,'4 dixièmes','#087f5b']],725,525,64,{maxW:790}); li([[ce,'3 centièmes','#9c36b5'],[mi,' · '],[mi,'6 millièmes',ORANGE]],725,640,64,{maxW:790}); }
+      else if(T<l3) li([[m2('vaut'),'3 centièmes','#9c36b5'],[m2('zéro'),' = '],[m2('zéro'),'0,03']],725,545,84,{maxW:790,lueur:T>=m2('zéro',2)?1:0});
+      else li([[m3('six',2),'6 millièmes',ORANGE],[m3('zéro'),' = '],[m3('zéro'),'0,006']],725,545,84,{maxW:790,lueur:T>=m3('zéro',3)?1:0});
       tab.maj(); return; }
 
     /* l'accroche : l'atelier clair de Sonia */
-    c.fillStyle='#e7f5ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#bfe3ff'; c.strokeStyle='#fff'; c.lineWidth=14; c.beginPath(); c.roundRect(700,150,380,230,10); c.fill(); c.stroke(); c.beginPath(); c.moveTo(890,150); c.lineTo(890,380); c.stroke();
+    c.fillStyle='#e7f5ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#bfe3ff'; c.strokeStyle='#fff'; c.lineWidth=14; c.beginPath(); c.roundRect(700,148,380,185,10); c.fill(); c.stroke(); c.beginPath(); c.moveTo(890,148); c.lineTo(890,333); c.stroke();
     c.fillStyle='#c8956c'; c.fillRect(-90,235,300,16); for(let k=0;k<4;k++) dentND16P(c,-45+k*72,196,.46);
     persoLoupesND16P(c,390,745,1.12,T); c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-120,560,1300,170,8); c.fill(); c.stroke();
     dentND16P(c,390,468,.78); c.save(); c.translate(462,440+4*Math.sin(T*7)); c.rotate(-.5); c.fillStyle='#868e96'; c.beginPath(); c.roundRect(-30,-5,60,10,4); c.fill(); c.fillStyle='#1c7ed6'; c.beginPath(); c.roundRect(24,-9,84,18,8); c.fill(); c.restore();

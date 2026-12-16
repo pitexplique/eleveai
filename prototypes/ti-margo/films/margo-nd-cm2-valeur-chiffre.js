@@ -65,6 +65,8 @@ function anneauND16(c){ c.fillStyle='#364fc7'; c.fillRect(0,0,1056,250); for(let
 function patineuseND16(c,x,yBas,s,T){ const b=Math.sin(T*3.2); c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; const m=(l,w,k)=>{ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...l[0]); for(const p of l.slice(1)) c.lineTo(...p); c.stroke(); };
   m([[-30,-96],[-92,-62+b*8],[-158,-34+b*12]],25,'#c2255c'); m([[-180,-18+b*12],[-128,-20+b*12]],6,'#495057'); m([[34,-156],[-24,-166-b*8],[-62,-140-b*8]],17,'#c2255c'); m([[-30,-100],[26,-70],[4,-16]],27,'#e64980'); m([[-26,-4],[44,-4]],6,'#495057'); m([[-30,-108],[46,-160]],46,'#e64980'); m([[-22,-98],[50,-148]],8,'#fff'); m([[44,-152],[72,-102],[104,-112+b*8]],17,'#e64980');
   c.fillStyle='#f1c27d'; c.beginPath(); c.arc(92,-180,27,0,7); c.fill(); c.fillStyle='#e64980'; c.beginPath(); c.arc(90,-183,30,.75*Math.PI,1.86*Math.PI); c.closePath(); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.roundRect(98,-192,24,10,5); c.fill(); c.restore(); }
+/* Un BONNET de laine à pompon : (x, y) = le bas du bonnet, s */
+function bonnetND16(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#e03131'; c.strokeStyle='#7d1a1a'; c.lineWidth=4; c.beginPath(); c.moveTo(-40,0); c.quadraticCurveTo(-38,-58,0,-60); c.quadraticCurveTo(38,-58,40,0); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.roundRect(-47,-12,94,20,9); c.fill(); c.stroke(); c.beginPath(); c.arc(0,-66,14,0,7); c.fill(); c.stroke(); c.restore(); }
 /* Le CHRONO : un afficheur noir, (x, y) = le centre ; c8 = la couleur du 8 */
 function afficheurND16(c,T,x,y,w,h,t,taille,c8='#8ce99a'){ c.fillStyle='#343a40'; c.strokeStyle='#adb5bd'; c.lineWidth=7; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,24); c.fill(); c.stroke(); c.fillStyle='#0b1a10'; c.beginPath(); c.roundRect(x-w/2+18,y-h/2+18,w-36,h-36,14); c.fill(); if(T<t) return;
   const a='34,0', b='8', d='\u00a0s', W=k=>texteVND16(c,k,0,0,taille,'','',false); let xx=x-(W(a)+W(b)+W(d))/2; texteVND16(c,a,xx,y+4,taille,'#8ce99a','#ff6b6b'); xx+=W(a); texteVND16(c,b,xx,y+4,taille,c8); xx+=W(b); texteVND16(c,d,xx,y+4,taille,'#8ce99a'); }
@@ -93,11 +95,11 @@ FILMS['valeur-chiffre']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND16(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND16(c,T,parts,x,y,taille,o);
     if(T>=r&&T<com){ ardoise(c); const z=mr('Zéro'), h=mr('huit'), h2=mr('huit',2), a=R('A'), d=R('C');
       tableauND16(c,T,528,245,220,['d','u','di','ce'],[[r,'3',0],[r,'4',1],[r,'0',2],[r,'8',3]],{tE:48,lu:{di:(T>=z&&T<h)||(T>=a&&T<d),ce:T>=h&&T<a}});
-      li([[h2,'le 8 → '],[h2,'8 centièmes',VERT]],528,435,84,{maxW:1000,lueur:T<a?1:0}); et(a,'✗ A : le 0 oublié',528,560,56,ROUGE); et(d,`✗ C : après la virgule${NBSP}!`,528,656,56,ROUGE); tab.maj(); return; }
+      li([[h2,'le 8 → '],[h2,'8 centièmes',VERT]],528,428,84,{maxW:1000,lueur:T<a?1:0}); et(a,'✗ A : le 0 oublié',528,552,56,ROUGE); et(d,`✗ C : après la virgule${NBSP}!`,528,655,56,ROUGE); tab.maj(); return; }
     anneauND16(c);
-    if(T<q){ patineuseND16(c,-120+Math.min(1,(T-acc)/(m0('secondes')-acc))*700,620,1.35,T); afficheurND16(c,T,360,135,620,190,m0('trente-quatre'),128); margoND16(c,960,690,1.15,{coiffe:'#e8590c',maillot:'#1c7ed6',mains:[[-40,-104],[40,-94]]}); c.fillStyle='#343a40'; c.beginPath(); c.arc(912,566,24,0,7); c.fill(); c.fillStyle='#f8f9fa'; c.beginPath(); c.arc(912,566,17,0,7); c.fill(); et(m0('patineuse'),'la patineuse',820,320,54,ROSE); tab.maj(); return; }
-    patineuseND16(c,300+30*Math.sin(T*.7),668,1.05,T);
-    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,160,75,62,ORANGE); afficheurND16(c,T,528,245,820,230,com,160); et(mc('trois'),`et le 3${NBSP}?`,780,540,84,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T<q){ patineuseND16(c,-120+Math.min(1,(T-acc)/(m0('secondes')-acc))*700,620,1.35,T); afficheurND16(c,T,360,135,620,190,m0('trente-quatre'),128); margoND16(c,960,690,1.15,{maillot:'#1c7ed6',mains:[[-40,-104],[40,-94]]}); bonnetND16(c,978,442,1.15); c.fillStyle='#343a40'; c.beginPath(); c.arc(912,566,24,0,7); c.fill(); c.fillStyle='#f8f9fa'; c.beginPath(); c.arc(912,566,17,0,7); c.fill(); et(m0('patineuse'),'la patineuse',862,130,48,ROSE); tab.maj(); return; }
+    patineuseND16(c,225+15*Math.sin(T*.7),668,1.05,T);
+    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,160,75,62,ORANGE); afficheurND16(c,T,528,268,820,225,com,160); et(mc('trois'),`et le 3${NBSP}?`,780,540,84,ROSE,{lueur:1}); tab.maj(); return; }
     afficheurND16(c,T,528,200,860,260,q,180,T>=mq('huit')?'#ffd43b':'#8ce99a'); et(mq('huit'),`que vaut le 8${NBSP}?`,740,540,72,ROSE,{lueur:1,maxW:590}); tab.maj();
   }
 
