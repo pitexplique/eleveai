@@ -1,0 +1,13 @@
+{
+  "format": "paysage",
+  "voix": "margo-ps-{ep}-paysage",
+  "sons": "public/sons/margo-ps-{ep}-paysage",
+  "sortie": "manim/sorties/margo-ps/{num}-ps-{ep}",
+  "nom": "eleveai-maths-margo-ps-{ep}-paysage",
+  "episodes": {
+    "voir": "01",
+    "donner": "02",
+    "plus": "03",
+    "position": "04"
+  }
+}
