@@ -32,7 +32,7 @@ FILMS['bande']=function(outils){
   function vagueBA(c,u){ if(u<=0||u>=1) return; const x=XP(5), h=170*Math.sin(Math.PI*u); c.fillStyle='rgba(116,192,252,.97)'; c.strokeStyle='#1971c2'; c.lineWidth=6; c.beginPath(); c.moveTo(x-78,YP+66); c.quadraticCurveTo(x-72,YP-h*.5,x+6,YP+30-h); c.quadraticCurveTo(x+70,YP+20-h,x+64,YP+54-h*.66); c.quadraticCurveTo(x+34,YP+20-h*.7,x+42,YP); c.quadraticCurveTo(x+52,YP+44,x+82,YP+66); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#fff'; for(const [a,b,k] of [[-2,24,13],[26,18,15],[54,34,12]]){ c.beginPath(); c.arc(x+a,YP+b-h,k,0,7); c.fill(); } }
   function craieBA(c,x,y){ c.save(); c.translate(x,y); c.rotate(-.5); c.fillStyle='#fff'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(-8,-60,16,60,5); c.fill(); c.stroke(); c.restore(); mainToucheGS(c,x+26,y-44,.7,{manche:'#1c7ed6'}); }
   const pierreSvg=n=>nbSvgCT('<ellipse cx="60" cy="46" rx="54" ry="40" fill="#868e96" stroke="#343a40" stroke-width="5"/>',n,60,67,120,92,'#fff',58);
-  const sautBA=(T,D,i0)=>{ const n=nbDitGS(T,D), a=n?i0+n-1:i0-1; if(n>=D.length) return [XP(a),YP-40]; const u=entreE(T,D[n]-.34,D[n]), xa=a<0?XP(0)-130:XP(a); return [xa+(XP(a+1)-xa)*u,YP-40-Math.sin(Math.PI*u)*62]; };
+  const sautBA=(T,D,i0)=>{ const n=nbDitGS(T,D), a=n?i0+n-1:i0-1; if(n>=D.length) return [XP(a),YP-40]; const u=entreE(T,D[n]-.34,D[n]), xa=a<0?XP(0)-230:XP(a); return [xa+(XP(a+1)-xa)*u,YP-40-Math.sin(Math.PI*u)*62]; };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ tableCT(c,340); const X=i=>70+i*102, u=entreE(T,tRet,tRet+.6); for(let i=0;i<10;i++){ const t=tDix+i*.12, z=zoom(T,t,.35); if(z<=0) continue; const cache=i===3, k=cache?Math.abs(Math.cos(Math.PI*u)):1, dos=cache&&u>.5; c.save(); c.translate(X(i),510); c.scale(Math.max(.04,k)*Math.min(1.1,z),Math.min(1.1,z)); c.fillStyle=dos?'#ffc9c9':'#fff'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-46,-62,92,124,8); c.fill(); c.stroke(); if(!dos){ c.fillStyle='#1c7ed6'; c.font=`900 ${i===9?58:72}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(i+1),0,4); } c.restore(); }
@@ -40,7 +40,7 @@ FILMS['bande']=function(outils){
     riviereBA(c,T); const enR=T>=r;
     if(!enR){ const n=nbDitGS(T,DQ), vu=entreE(T,tVague-.5,tEff+1.1); for(let i=0;i<8;i++) pierreBA(c,i,i===5?'':T>=tCraie-.5+i*.12||T>=q?i+1:'',{mouille:i===5&&T>=tEff,lueur:T<q?0:i===n-1&&T<tNombre?1:i===5&&T>=tMouil-.2&&T<tMouil+2?.8:0});
       if(T<q){ if(T>=tCraie-.5&&T<tVague-.5){ const k=Math.min(7,(T-tCraie+.5)/.12); craieBA(c,XP(Math.floor(k))+18,YP-6); } /* l'écume cache la sixième pierre avant la vague */ if(T<tVague-.1) vagueBA(c,.3+.04*Math.sin(T*4)); else vagueBA(c,.3+.7*vu); }
-      else { const [x,y]=T<DQ[0]-.4?[14,YP+22]:sautBA(T,DQ,0); piedsBA(c,x,y,1); if(T>=tNombre) demandeCT(c,XP(5),YP-160,62,zoom(T,tNombre,.4)); }
+      else { const [x,y]=T<DQ[0]-.4?[-130,YP-40]:sautBA(T,DQ,0); piedsBA(c,x,y,1); if(T>=tNombre) demandeCT(c,XP(5),YP-160,62,zoom(T,tNombre,.4)); }
       tab.maj(); return; }
     const n=nbDitGS(T,DR), tr=entreE(T,tRee,tRee+.7); for(let i=0;i<8;i++) pierreBA(c,i,i===5?(T>=tRee?6:''):i+1,{mouille:i===5&&T<tRee,trace:i===5?tr:1,lueur:i===4&&T>=t5-.1&&T<t6?1:i===5&&T>=t6-.1&&n<2?1:i===n+4&&n>1?1:0});
     if(T>=t5+.2&&T<tRee-.1) flecheCT(c,XP(4),XP(5),YP-74,entreE(T,t5+.2,t6-.1)); if(T>=t6&&T<DR[0]-.5) bulleNbGS(c,XP(5),YP-268,6,{r:72,z:zoom(T,t6,.4),lueur:1}); if(T>=tRee-.1&&T<tRee+.9) craieBA(c,XP(5)-16+32*tr,YP+4);
