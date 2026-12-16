@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis chez Victor. Victor est marionnettiste : il fabrique des marionnettes, et il les fait parler. Aujourd'hui, on va trouver combien de marionnettes sont cachées.",
+  "01-cachees": "Victor a cinq marionnettes. Il ferme un peu le rideau. J'en vois trois. Combien sont cachées ? Je pars de trois, et je lève un doigt à chaque fois. Trois… et encore une, ça fait quatre. Et encore une, ça fait cinq. J'ai levé deux doigts : deux marionnettes sont cachées !",
+  "02-ouvrir": "Victor ouvre le rideau. Deux, c'est bien ça ! Cinq, c'est trois et deux. Et si j'en vois quatre ? Il y en a une de cachée. Cinq, c'est aussi quatre et un.",
+  "03-question": "Question ! Maintenant, Victor a six marionnettes. J'en vois quatre. Combien sont cachées derrière le rideau ? Montre-le avec tes doigts ! Puis choisis. A : deux. B : quatre. C : trois.",
+  "03b-reponse": "Réponse A ! Quatre… et encore une, ça fait cinq. Et encore une, ça fait six. Deux marionnettes sont cachées. Six, c'est quatre et deux ! Quatre, ce sont celles que je vois. Et avec trois cachées, il y en aurait sept.",
+  "04-question": "Question ! Victor range huit chapeaux dans ses deux malles. Il y en a cinq dans la malle rouge. Combien de chapeaux dans la malle bleue ? Montre-le avec tes doigts ! Puis choisis. A : cinq. B : trois. C : quatre.",
+  "04b-reponse": "Réponse B ! Cinq… et encore un, ça fait six. Et encore un, ça fait sept. Et encore un, ça fait huit. Il y a trois chapeaux dans la malle bleue. Huit, c'est cinq et trois ! Cinq, c'est la malle rouge. Et avec quatre, il y aurait neuf chapeaux.",
+  "05-appris": "Ce que tu as appris ! Pour trouver ce qui est caché, je pars de ce que je vois, et je lève un doigt à chaque fois, jusqu'au nombre que je connais. Mes doigts me disent combien sont cachés !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

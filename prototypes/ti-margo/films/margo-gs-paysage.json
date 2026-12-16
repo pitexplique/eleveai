@@ -17,6 +17,16 @@
     "apres": "10",
     "rebours": "11",
     "deux": "12",
-    "un-de-plus": "13"
+    "un-de-plus": "13",
+    "composer": "14",
+    "decomposer": "15",
+    "cinq": "16",
+    "doubles": "17",
+    "surcompter": "18",
+    "premier-dernier": "19",
+    "rang": "20",
+    "sens": "21",
+    "bande": "22",
+    "avancer": "23"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans la cour d'une école, avec Nadia. Nadia est carreleuse : elle pose des carreaux par terre. Aujourd'hui, elle fait un chemin avec les nombres, de un à dix.",
+  "01-chemin": "Je marche sur le chemin, et je dis les nombres. Un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix ! Chaque nombre a sa place.",
+  "02-trou": "Oh ! Il manque un carreau. Je regarde juste avant : c'est six. Juste après six, je dis… sept ! Et après sept, il y a bien huit. Nadia pose le carreau sept.",
+  "03-question": "Question ! Écoute ce chemin : un, deux, trois, quatre, cinq, six, sept… un trou… neuf, dix. Quel carreau manque ? Dis les nombres tout haut ! Puis choisis. A : huit. B : six. C : neuf.",
+  "03b-reponse": "Réponse A ! Juste avant le trou, c'est sept. Après sept, je dis huit. Le carreau huit va dans le trou ! Six est déjà posé, et neuf aussi : regarde !",
+  "04-question": "Question ! Écoute ce chemin : un, deux, une place rouge, quatre, une place bleue, six, sept, une place verte, neuf, dix. Nadia tient le carreau cinq. Où le pose-t-elle ? Montre la place du doigt ! Puis choisis. A : la place rouge. B : la place bleue. C : la place verte.",
+  "04b-reponse": "Réponse B ! Cinq, c'est juste après quatre, et juste avant six : c'est la place bleue ! La place rouge est juste après deux : c'est pour trois. La place verte est juste après sept : c'est pour huit. Le chemin est fini !",
+  "05-appris": "Ce que tu as appris ! Sur la bande, chaque nombre a sa place. Pour trouver celui qui manque, je regarde le nombre juste avant, et je dis le nombre d'après.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

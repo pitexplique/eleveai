@@ -1,6 +1,6 @@
 # Ti Margo : GRANDE SECTION, LOT 4 — « Composer les nombres » et « Le rang », épisodes 14 → 23 (16/12/2026)
 
-⛔ SOUMIS à Frédéric le 16/12 : aucun JSON, WAV ni rendu avant son « go ».
+✅ VALIDÉ par Frédéric le 16/12 (« Go, lance ») : voix JSON, WAV (Julie −6) et instants faits ; films à écrire.
 
 Lot : deux notions entières du coach, dans l'ordre du coach (10 micros, 20 vidéos).
 - `composition` (5 micros) : composer, décomposer, le repère cinq, les doubles, surcompter.

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis à la gare, avec Yasmine. Yasmine est cheminote : elle prépare les trains et elle charge les wagons. Aujourd'hui, on va trouver le bon wagon.",
+  "01-rang": "Devant, c'est la locomotive : elle tire le train. Je pars de la locomotive, et je compte les wagons. Premier : le sable. Deuxième : les planches. Troisième : les voitures. Quatrième : les pommes.",
+  "02-un-seul": "Attention ! Quatre wagons, c'est tout ça. Mais le quatrième wagon, c'est un seul wagon : celui des pommes !",
+  "03-question": "Question ! Yasmine doit ouvrir le cinquième wagon. Qu'y a-t-il dedans ? Pars de la locomotive, et compte avec ton doigt ! Puis choisis. A : le sable. B : les vaches. C : les tonneaux.",
+  "03b-reponse": "Réponse B ! Premier, deuxième, troisième, quatrième, cinquième : les vaches ! Si tu as trouvé le sable, tu as compté la locomotive. Mais la locomotive n'est pas un wagon ! Et les tonneaux, c'est le sixième wagon.",
+  "04-question": "Question ! Dans ce long train, un wagon est rouge. À quelle place est-il ? Pars de la locomotive, et compte avec ton doigt ! Puis choisis. A : septième. B : neuvième. C : huitième.",
+  "04b-reponse": "Réponse C ! Premier, deuxième, troisième, quatrième, cinquième, sixième, septième, huitième. Le wagon rouge est le huitième ! Le septième est juste avant lui, et le neuvième juste après.",
+  "05-appris": "Ce que tu as appris ! Pour trouver une place, je pars du début, et je dis : premier, deuxième, troisième… Le cinquième, c'est un seul wagon !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
