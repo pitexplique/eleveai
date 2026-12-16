@@ -47,6 +47,8 @@ function brasMS(c,x,y){ const tl=scene.taille, sx=960+PPU_MS*(scene.x+tl*.31), s
   c.fillStyle='#2f9a3a'; for(const [u,d] of [[.25,-5],[.45,6],[.62,-4],[.8,5]]){ const v=1-u; c.beginPath(); c.arc(v*v*sx+2*u*v*ex+u*u*wx+d,v*v*sy+2*u*v*ey+u*u*wy+d*.5,4.2,0,7); c.fill(); }
   c.translate(x,y); c.rotate(a); c.fillStyle='#8fc71e'; c.strokeStyle='#14602a'; c.lineWidth=4; const rr=(...p)=>{ c.beginPath(); c.roundRect(...p); c.fill(); c.stroke(); };
   rr(-60,-31,40,18,9); rr(-58,-9,60,18,9); c.beginPath(); c.ellipse(-70,0,27,25,0,0,7); c.fill(); c.stroke(); for(const d of [-2,12]) rr(-62,d+2,24,15,7); c.restore(); }
+/* le bras entre deux gestes : au repos devant elle, puis il va toucher chaque point P[k] à l'instant t[k], et revient ; jamais de bras qui disparaît */
+function brasToucheMS(c,T,t,P){ const tl=scene.taille, rx=960+PPU_MS*(scene.x+tl*.31)+128, ry=SOL_MS-PPU_MS*(scene.y+tl*2.24)+92; let x=rx, y=ry; t.forEach((tk,k)=>{ const u=douxE(entreE(T,tk-.42,tk-.08))*(1-douxE(entreE(T,tk+.3,tk+.62))); x+=(P[k][0]-rx)*u; y+=(P[k][1]-ry)*u; }); brasMS(c,x,y); }
 /* va d'étape en étape : L = [[départ, arrivée, valeur], …] */
 const etapesMS=(T,v0,L)=>{ let v=v0; for(const [a,b,w] of L) v+=(w-v)*douxE(entreE(T,a,b)); return v; };
 /* marche-t-on en ce moment ? */

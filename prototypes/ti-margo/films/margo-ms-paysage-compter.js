@@ -23,7 +23,6 @@ FILMS['compter']=function(){
   /* Ti Margo suit les canards derrière la baignoire, puis les bateaux derrière le tapis */
   const suit=(X,t,d)=>X.map(([x],k)=>[k?t[k-1]+.45:com+2.2,t[k]-.35,Math.max(215,x-d)]);
   const pasC=suit(CAN,touche,185), pasB=BAT.map(([x],k)=>[k?toucheB[k-1]+.45:r+.15,k?toucheB[k]-.35:toucheB[0]-.25,x-165]);
-  const pointe=(T,t)=>T>=t-.4&&T<t+.35;
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre'); const J=[[730,890],[880,1000],[970,845],[1100,995],[1190,850]], F=[-130,-65,0,65,130], B=[1560,1000,440];
@@ -37,7 +36,7 @@ FILMS['compter']=function(){
       const pb=BAT.map((b,k)=>{ const u=R?(T-toucheB[k]-.25)/.85:0; return [...volMA(b,RB[k],u,150),1.5-.62*bornMA(u)]; });
       pb.forEach(([x,y,s],k)=>{ if(s>1.4) ombreMS(fond,x,y+50,90,14); haloMA(dev,x,y-8,92*s,80*s,lB(k)); });
       [2,0,4,3,1].forEach(k=>{ const [x,y,s]=pb[k]; bateauMA(dev,x,y,s*(R?bondMA(T,toucheB[k]-.15,.12,.4):1),COUL[k]); });
-      panierMA(dev,...PB,'devant'); if(R) toucheB.forEach((t,k)=>{ if(pointe(T,t)) brasMS(dev,BAT[k][0]-30,BAT[k][1]-34); });
+      panierMA(dev,...PB,'devant'); if(T>=toucheB[0]-.45&&T<toucheB[4]+.65) brasToucheMS(dev,T,toucheB,BAT.map(([x,y])=>[x-30,y-34]));
       K.nuit(T); return; }
     /* la baignoire, les six canards, le panier */
     K.debut('bain'); baignoireMA(dev,800,778,1180,262); ombreMS(fond,PAN[0],PAN[1],310,34); panierMA(dev,...PAN,'fond');
@@ -46,13 +45,13 @@ FILMS['compter']=function(){
     pl.forEach(([x,y,s,l])=>haloMA(dev,x,y-16*s,90*s,74*s,l));
     [4,2,0,5,3,1].forEach(k=>canardMA(dev,pl[k][0],pl[k][1],pl[k][2],{dir:k%2?-1:1}));
     panierMA(dev,...PAN,'devant');
-    if(enC){ touche.forEach((t,k)=>{ if(pointe(T,t)) brasMS(dev,CAN[k][0]-36,CAN[k][1]-30); });
+    if(enC){ if(T>=com+2.1&&T<touche[5]+.65) brasToucheMS(dev,T,touche,CAN.map(([x,y])=>[x-36,y-30]));
       const n=dits.filter(t=>T>=t).length; if(n){ const u=n>5?1:0; mainDoigtsMA(fond,1645-u*112,388,1.6,Math.min(5,n),'#51cf66',{lueur:lSix}); if(u) mainDoigtsMA(fond,1752,388,1.6,1,'#51cf66',{droite:false,lueur:lSix}); } }
     if(T<acc+8.4) ceintureMS(fond,1635,235,1.15);
     K.nuit(T); }
 
   miniMS(K.t[2]+3.2,'Compter jusqu’à <span style="color:#d9480f">6</span>',{x:60,w:1290,y:30,fs:108,bas:20});
-  return K.film({ cuts:[com+2.1,touche[5]+.4,q,toucheB[0]-.41,toucheB[4]+.4,j],
+  return K.film({ cuts:[com+2.1,touche[5]+.65,q,toucheB[0]-.45,toucheB[4]+.65,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(270); scene.ry=.18;
       if(T<q){ scene.x=X_MS(etapesMS(T,270,pasC)); scene.y=H_MS(90); scene.cacherOmbre=true; }
       else if(T>=r&&T<j){ const u=douxE(entreE(T,r+.15,toucheB[0]-.25)); scene.x=X_MS(etapesMS(T,270,pasB)); scene.y=H_MS(85*u); scene.ySol=scene.y; scene.taille=.9-.1*u; if(marcheMS(T,pasB)&&T<toucheB[4]) { marcher(T,P); scene.ry=.18+.6*Math.sin(Math.PI*entreE(T,r+.15,toucheB[0]-.25)); } }
@@ -60,11 +59,11 @@ FILMS['compter']=function(){
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<com) T<tCan0-.3?g.ouvre():g.regarde();
       else if(T<com+2.1) g.ouvre();
-      else if(T<touche[5]+.4) g.range();
+      else if(T<touche[5]+.65) g.range();
       else if(T<q) T<tSix-.2?g.ouvre():g.fier();
       else if(T<r) T<tMontre-.2?g.ouvre():T<K.finQ?g.montre():g.ecoute();
-      else if(T<toucheB[0]-.41) {}
-      else if(T<toucheB[4]+.4) g.range();
+      else if(T<toucheB[0]-.45) {}
+      else if(T<toucheB[4]+.65) g.range();
       else if(T<j) T<tCinqB?g.ouvre():g.fier();
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
       if(window.MINI){ g.fier(); P.jaw=.6; } } });
