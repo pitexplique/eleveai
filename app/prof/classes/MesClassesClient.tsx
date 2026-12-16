@@ -11,6 +11,7 @@ import { useEleve } from "@/context/EleveContext";
 import AvatarRond from "@/components/AvatarRond";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
 import BlocMessageClasse, { type SeanceAEnvoyer } from "@/components/messages-classe/BlocMessageClasse";
+import { NIVEAUX, libelleNiveau } from "@/lib/niveaux-classe";
 import { FREE_CLASSES_PER_TEACHER } from "@/lib/tarifs";
 import DemoMesClasses from "./DemoMesClasses";
 
@@ -36,26 +37,10 @@ type Classe = {
   eleves: EleveClasse[];
 };
 
-const NIVEAUX: { v: string; l: string }[] = [
-  { v: "cp", l: "CP" },
-  { v: "ce1", l: "CE1" },
-  { v: "ce2", l: "CE2" },
-  { v: "cm1", l: "CM1" },
-  { v: "cm2", l: "CM2" },
-  { v: "6e", l: "6e" },
-  { v: "5e", l: "5e" },
-  { v: "4e", l: "4e" },
-  { v: "3e", l: "3e" },
-  { v: "seconde", l: "Seconde" },
-  { v: "premiere-spe", l: "Première" },
-  { v: "terminale-spe", l: "Terminale" },
-];
-
 // ⭐ 16/12/2026 — LE GROUPE MULTI-NIVEAUX (Frédéric : l'AED « suit différents
 // élèves de différents niveaux »). Chaque élève a SA classe ; voir
 // NIVEAU_MULTI dans lib/server/classesProf.ts.
 const MULTI = "multi";
-const libelleNiveau = (v: string | null | undefined) => NIVEAUX.find((n) => n.v === v)?.l ?? v ?? "";
 /** Les classes présentes dans un groupe, dans l'ordre CP → Terminale. */
 const niveauxDuGroupe = (c: Classe) =>
   NIVEAUX.map((n) => n.v).filter((v) => c.eleves.some((e) => e.classe === v));
@@ -106,6 +91,15 @@ export default function MesClassesClient() {
   const [niveauxEleves, setNiveauxEleves] = useState<string[]>([]);
   // « + Ajouter un élève » d'un groupe multi-niveaux : sa classe d'abord.
   const [niveauAjout, setNiveauAjout] = useState("");
+  // 16/12/2026 — l'AED suit quelques élèves de classes différentes : son
+  // formulaire s'ouvre en multi-niveaux, avec 5 élèves (elle peut tout changer).
+  useEffect(() => {
+    if (!estAed) return;
+    setNiveau(MULTI);
+    setNbEleves(5);
+    // ⛔ Pas « Mon groupe » : le nom fait le code des élèves (4 lettres).
+    setNomClasse("Suivi");
+  }, [estAed]);
   const multi = niveau === MULTI;
   const nbValide = Number.isFinite(nbEleves) ? Math.max(0, Math.min(40, Math.floor(nbEleves))) : 0;
   const niveauxSaisis = Array.from({ length: nbValide }, (_, i) => niveauxEleves[i] ?? "");
@@ -232,8 +226,9 @@ export default function MesClassesClient() {
       <div className="mx-auto max-w-4xl px-4 py-10">
         <h1 className="text-3xl font-black text-slate-900">Mes classes</h1>
         <p className="mt-2 text-slate-600">
-          Crée une classe : le site fabrique le code de la classe, un code par
-          élève et un mot de passe simple. Imprime les cartes et distribue-les.
+          {estAed
+            ? "Crée ton groupe : tes élèves peuvent être de classes différentes. Le site fabrique le code du groupe, un code par élève et un mot de passe simple. Imprime les cartes et distribue-les."
+            : "Crée une classe : le site fabrique le code de la classe, un code par élève et un mot de passe simple. Imprime les cartes et distribue-les."}
         </p>
 
         {/* ⭐ 19/11/2026 : les classes offertes, dites en clair (sans prix).
@@ -297,7 +292,7 @@ export default function MesClassesClient() {
           {classes === null && <p className="text-slate-500">Chargement…</p>}
           {classes?.length === 0 && !erreur && (
             <p className="text-slate-500">
-              Pas encore de classe. Crée la première ci-dessous.
+              {estAed ? "Pas encore de groupe. Crée le premier ci-dessous." : "Pas encore de classe. Crée la première ci-dessous."}
             </p>
           )}
           {classes?.map((c) => (
@@ -601,7 +596,7 @@ export default function MesClassesClient() {
                 onClick={() => setFormOuvert(true)}
                 className="rounded-xl border-2 border-dashed border-violet-300 bg-white px-5 py-3 font-bold text-violet-800 hover:bg-violet-50"
               >
-                + Créer une autre classe
+                {estAed ? "+ Créer un autre groupe" : "+ Créer une autre classe"}
               </button>
             ) : (
             <form
@@ -609,7 +604,7 @@ export default function MesClassesClient() {
               className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2"
             >
               <h2 className="text-lg font-black text-slate-900 sm:col-span-2">
-                Nouvelle classe
+                {estAed ? "Nouveau groupe" : "Nouvelle classe"}
               </h2>
               <label className="space-y-1 text-sm font-semibold text-slate-800">
                 Établissement
@@ -631,17 +626,17 @@ export default function MesClassesClient() {
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono font-normal uppercase"
                 />
                 <span className="block text-xs font-normal text-slate-500">
-                  Le code que tapent les élèves commence par lui : {(sigle || "CSJ") + "6A"}. Vide : les initiales de
+                  Le code que tapent les élèves commence par lui : {(sigle || "CSJ") + (multi ? "SUIV" : "6A")}. Vide : les initiales de
                   l&apos;établissement.
                 </span>
               </label>
               <label className="space-y-1 text-sm font-semibold text-slate-800">
-                Nom de la classe
+                {multi ? "Nom du groupe" : "Nom de la classe"}
                 <input
                   required
                   value={nomClasse}
                   onChange={(e) => setNomClasse(e.target.value)}
-                  placeholder="6e A"
+                  placeholder={multi ? "Suivi" : "6e A"}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                 />
               </label>
@@ -652,12 +647,13 @@ export default function MesClassesClient() {
                   onChange={(e) => setNiveau(e.target.value)}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
                 >
+                  {estAed && <option value={MULTI}>Multi-niveaux (élèves de classes différentes)</option>}
                   {NIVEAUX.map((n) => (
                     <option key={n.v} value={n.v}>
                       {n.l}
                     </option>
                   ))}
-                  <option value={MULTI}>Multi-niveaux (élèves de classes différentes)</option>
+                  {!estAed && <option value={MULTI}>Multi-niveaux (élèves de classes différentes)</option>}
                 </select>
                 {multi && (
                   <span className="block text-xs font-normal text-slate-500">
@@ -726,7 +722,7 @@ export default function MesClassesClient() {
                       <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                     </svg>
                   )}
-                  {envoi ? "Création de la classe…" : "Créer la classe"}
+                  {envoi ? "Création en cours…" : multi ? "Créer le groupe" : "Créer la classe"}
                 </button>
                 {!complet && !envoi && (
                   <span className="text-center text-xs text-slate-500">

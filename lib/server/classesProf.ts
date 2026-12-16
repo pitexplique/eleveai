@@ -9,13 +9,8 @@
 import { randomInt } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { verifySessionToken } from "@/lib/server/session";
+import { NIVEAUX } from "@/lib/niveaux-classe";
 import { FREE_CLASSES_PER_TEACHER, LIMITE_CLASSES_ACTIVE } from "@/lib/tarifs";
-
-export const NIVEAUX_CLASSE = [
-  "cp", "ce1", "ce2", "cm1", "cm2",
-  "6e", "5e", "4e", "3e",
-  "seconde", "premiere-spe", "terminale-spe",
-] as const;
 
 export const MAX_ELEVES_PAR_CLASSE = 40;
 
@@ -28,8 +23,8 @@ export const MAX_ELEVES_PAR_CLASSE = 40;
  */
 export const NIVEAU_MULTI = "multi";
 
-export function estNiveauEleve(v: unknown): v is (typeof NIVEAUX_CLASSE)[number] {
-  return typeof v === "string" && (NIVEAUX_CLASSE as readonly string[]).includes(v);
+export function estNiveauEleve(v: unknown): v is string {
+  return typeof v === "string" && NIVEAUX.some((n) => n.v === v);
 }
 
 export function supabaseAdmin(): SupabaseClient {
