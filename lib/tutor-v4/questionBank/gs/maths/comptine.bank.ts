@@ -5,8 +5,9 @@
 // (§1, §3 C, §4). Règles communes : en tête de quantite.bank.ts.
 // `gs_quantite_un_de_plus` (même notion) est écrite dans quantite.bank.ts.
 //
-// PÉRIMÈTRE BO (n° 41 du 31/10/2024, « à partir de 5 ans ») :
-//   — dire la comptine jusqu'à TRENTE, aussi en partant d'un autre nombre que 1 ;
+// PÉRIMÈTRE BO (n° 41 du 31/10/2024) :
+//   — à 4 ans, la comptine jusqu'à SIX ; à 5 ans, jusqu'à TRENTE, en partant de
+//     n'importe quel nombre ;
 //   — la dire à rebours de DIX à UN ;
 //   — compter de deux en deux jusqu'à VINGT ;
 //   — ⛔ jamais 0 comme réponse (le compte à rebours s'arrête sur un) ;
@@ -19,8 +20,11 @@
 // la rangée 0 → 20 ; au-delà, le pavé (★3 seulement, « voire au-delà »).
 // ⭐ Une comptine se dit dans la vie : cache-cache, la fusée, les marches, la
 // corde à sauter, le maître-nageur, la boulangère qui range ses croissants.
-// ⭐ ÉTOILES = ÂGES DU BO : ★1 « 4 ans » (jusqu'à dix), ★2 « 5 ans » (jusqu'à
-// vingt), ★3 « voire au-delà » (jusqu'à trente, nombre oublié).
+// ⭐ ÉTOILES = ÂGES DU BO (recalées le 16/12/2026, « recale 3 puis 6 puis 10 ») :
+// ★1 = avant 4 ans (réponses jusqu'à QUATRE : « un, deux, trois… quatre ») ;
+// ★2 = 4 ans (jusqu'à SIX) ; ★3 = 5 ans (jusqu'à TRENTE pour la comptine, à
+// rebours depuis dix, de deux en deux jusqu'à vingt, nombre oublié).
+// ⛔ Pas de « dix, vingt, trente » de dix en dix : c'est le CP.
 
 import type { AnimalCanvasId, CanvasFigure, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import { FICHES } from "@/lib/canvas/animaux/dessins";
@@ -78,8 +82,10 @@ function apres(niv: Niveau): Q {
   const scene = unParmi(SCENES_APRES)(p);
   // ★1 : on part de un, on s'arrête avant dix. ★2 : on part d'ailleurs, jusqu'à vingt.
   // ★3 : au-delà de vingt, jusqu'à trente.
-  const dernier = niv === 1 ? entre(3, 9) : niv === 2 ? entre(9, 19) : entre(20, 29);
-  const depart = niv === 1 ? 1 : Math.max(1, dernier - entre(2, 3));
+  // ★1 : « un, deux, trois… » → quatre au plus. ★2 : jusqu'à six. ★3 : de n'importe
+  // quel nombre, jusqu'à trente.
+  const dernier = niv === 1 ? entre(2, 3) : niv === 2 ? entre(4, 5) : entre(6, 29);
+  const depart = niv === 3 ? Math.max(1, dernier - entre(2, 3)) : 1;
   const dits = Array.from({ length: dernier - depart + 1 }, (_, k) => depart + k);
   const r = dernier + 1;
   const passage = dernier % 10 === 9;
@@ -115,9 +121,9 @@ function rebours(niv: Niveau): Q {
       `À rebours, on dit : ${suite([oublie + 1, oublie, oublie - 1])}. Entre ${enLettres(oublie + 1)} et ${enLettres(oublie - 1)}, il manquait ${enLettres(oublie)} (${oublie}).`,
     );
   }
-  // ★1 : depuis six au plus. ★2 : depuis dix. ★3 : depuis quinze au plus (« voire au-delà »).
-  const depart = niv === 1 ? entre(4, 6) : niv === 2 ? 10 : entre(11, 15);
-  const combien = niv === 1 ? entre(2, depart - 2) : entre(3, Math.min(6, depart - 2));
+  // ★1 : depuis quatre au plus. ★2 : depuis six. ★3 : depuis dix (parfois douze).
+  const depart = niv === 1 ? entre(3, 4) : niv === 2 ? entre(5, 6) : Math.random() < 0.8 ? 10 : entre(11, 12);
+  const combien = niv === 3 ? entre(3, 6) : entre(2, depart - 1);
   const dits = Array.from({ length: combien }, (_, k) => depart - k);
   const dernier = dits[dits.length - 1];
   const r = dernier - 1;
@@ -134,14 +140,15 @@ function rebours(niv: Niveau): Q {
 const EN_PAIRES: readonly AnimalCanvasId[] = ["canard", "poussin", "mouton", "lapin", "cochon", "chien", "tortue", "vache"];
 
 function deux(niv: Niveau): Q {
-  if (niv === 2) {
+  // ★1 : deux paires (quatre) ; ★2 : trois paires (six) ; ★3 : à voix haute, jusqu'à vingt.
+  if (niv <= 2) {
     const a = unParmi(EN_PAIRES);
-    const paires = entre(3, 6);
+    const paires = niv === 1 ? 2 : 3;
     const n = 2 * paires;
     const mots = FICHES[a].pluriel;
     const dits = Array.from({ length: paires }, (_, k) => 2 * (k + 1));
     return auxNombres(
-      `Les ${mots} marchent deux par deux. Compte-les de deux en deux : « deux, quatre… ». Combien y a-t-il ${de(mots)} ?`,
+      `Les ${mots} marchent deux par deux. Compte-les de deux en deux : « ${maj(suite(dits.slice(0, -1)))}… ». Combien y a-t-il ${de(mots)} ?`,
       n,
       `Chaque ligne a deux ${mots}. On compte de deux en deux, une ligne à la fois : ${suite(dits)}. Il y a ${enLettres(n)} ${mots} (${n}).`,
       animauxCanvas({
@@ -159,17 +166,6 @@ function deux(niv: Niveau): Q {
     "On compte les yeux des chats de deux en deux :",
     "Le cordonnier compte les chaussures par paires :",
   ]);
-  if (niv === 1) {
-    // Depuis deux, jusqu'à dix.
-    const combien = entre(2, 4);
-    const dits = Array.from({ length: combien }, (_, k) => 2 * (k + 1));
-    const r = 2 * (combien + 1);
-    return auxNombres(
-      `${scene} « ${maj(suite(dits))}… ». Quel nombre vient ensuite ?`,
-      r,
-      `De deux en deux, on saute un nombre à chaque fois. Après ${enLettres(r - 2)}, on saute ${enLettres(r - 1)} et on dit ${enLettres(r)} (${r}).`,
-    );
-  }
   // ★3 : jusqu'à vingt, en partant de deux ou de un (les nombres impairs).
   const impairs = Math.random() < 0.5;
   const premier = impairs ? 1 : 2;
@@ -206,13 +202,13 @@ function gab(microId: string, difficulty: Niveau, hint: string, famille: (niv: N
   };
 }
 
-/** Trois étoiles par micro : ★1 « à partir de 4 ans », ★2 « 5 ans », ★3 « voire au-delà ». */
+/** Trois étoiles par micro : ★1 avant 4 ans (jusqu'à 3, parfois 4), ★2 « 4 ans » (jusqu'à 6), ★3 « 5 ans » (jusqu'à 10, voire au-delà). */
 function troisEtoiles(microId: string, hints: [string, string, string], famille: (niv: Niveau) => Q): TutorBankItemV4[] {
   return [gab(microId, 1, hints[0], famille), gab(microId, 2, hints[1], famille), gab(microId, 3, hints[2], famille)];
 }
 
 export const comptineGsBank: TutorBankItemV4[] = [
-  ...troisEtoiles("gs_comptine_apres", ["Redis la comptine tout bas, et continue.", "Redis les derniers nombres, et continue.", "Après « neuf », on change de dizaine."], apres),
-  ...troisEtoiles("gs_comptine_rebours", ["À rebours, on recule : le nombre juste avant.", "Dix, neuf, huit… : le nombre juste avant.", "Redis le compte à rebours tout bas, doucement."], rebours),
-  ...troisEtoiles("gs_comptine_deux", ["Dis un nombre tout bas, et le suivant tout fort.", "Compte une ligne à la fois : deux de plus.", "Dis un nombre tout bas, et le suivant tout fort."], deux),
+  ...troisEtoiles("gs_comptine_apres", ["Redis la comptine tout bas, et continue.", "Redis la comptine tout bas, et continue.", "Redis les derniers nombres, et continue."], apres),
+  ...troisEtoiles("gs_comptine_rebours", ["À rebours, on recule : le nombre juste avant.", "À rebours, on recule : le nombre juste avant.", "Redis le compte à rebours tout bas, doucement."], rebours),
+  ...troisEtoiles("gs_comptine_deux", ["Compte une ligne à la fois : deux de plus.", "Compte une ligne à la fois : deux de plus.", "Dis un nombre tout bas, et le suivant tout fort."], deux),
 ];

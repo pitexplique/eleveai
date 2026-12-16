@@ -23,8 +23,12 @@
 // grilles, vrac, grands et petits animaux.
 // ⭐ LA CORRECTION DIT LE GESTE DU BO : « un, et encore un, ça fait deux… »,
 // jamais le numérotage.
-// ⭐ ÉTOILES = ÂGES DU BO : ★1 « à partir de 4 ans » (jusqu'à six), ★2 « à
-// partir de 5 ans » (jusqu'à dix), ★3 « voire au-delà ».
+// ⭐ ÉTOILES = ÂGES DU BO (recalées le 16/12/2026, Frédéric : « recale 3 puis 6
+// puis 10 ») : ★1 = avant 4 ans, collections jusqu'à TROIS (parfois quatre) ;
+// ★2 = « à partir de 4 ans », jusqu'à SIX ; ★3 = « à partir de 5 ans », jusqu'à
+// DIX, parfois onze ou douze (« voire au-delà »). Le BO : deux, puis trois,
+// avant quatre. « Plus que » sans compter garde le DOUBLE : à ★1, 1 contre 3
+// ou 4, 2 contre 4. Les chiffres (reconnaître) ont maintenant trois étoiles.
 
 import type {
   AnimalCanvasId,
@@ -64,6 +68,8 @@ const LIEUX: Partial<Record<AnimalCanvasId, string>> = {
 const mots = (a: AnimalCanvasId) => FICHES[a].pluriel;
 const feminin = (a: AnimalCanvasId) => FICHES[a].un.startsWith("une ");
 const lieu = (a: AnimalCanvasId) => LIEUX[a] ?? "ici";
+/** « 1 vache », « 3 vaches » : le singulier quand il n'y en a qu'un. */
+const nAnimaux = (n: number, a: AnimalCanvasId) => (n === 1 ? `1 ${FICHES[a].un.replace(/^une? /, "")}` : `${n} ${mots(a)}`);
 const melange = <T,>(t: readonly T[]): T[] => melangeEnPlace([...t]);
 
 /** Des animaux différents, tirés sans remise. */
@@ -124,8 +130,9 @@ function etEncoreUn(n: number): string {
 // ─── 1. Voir d'un coup d'œil (dé, cadre de cinq) ──────────────────────────────
 
 function voir(niv: Niveau): Q {
-  if (niv === 1) {
-    const n = entre(1, 5);
+  if (niv <= 2) {
+    // ★1 : un, deux, trois (parfois quatre) ; ★2 : quatre, cinq, six.
+    const n = niv === 1 ? unParmi([1, 2, 3, 3, 4]) : entre(4, 6);
     if (Math.random() < 0.5) {
       return auxNombres(
         unParmi(["Regarde le dé. Combien de points vois-tu ?", "Combien de points sur le dé ? Regarde bien, sans compter un par un."]),
@@ -137,12 +144,12 @@ function voir(niv: Niveau): Q {
     return auxNombres(
       "Combien de jetons dans la boîte ? Regarde bien.",
       n,
-      `Il y a ${n} jeton${n > 1 ? "s" : ""}. Une ligne pleine, c'est cinq.`,
+      n <= 4 ? `Il y a ${n} jeton${n > 1 ? "s" : ""}.` : n === 5 ? "Il y a 5 jetons : une ligne pleine, c'est cinq." : "La ligne du haut est pleine : c'est cinq. Cinq, et encore un, ça fait 6.",
       { kind: "base_dix", variante: "cadres", nombre: n, cadres: 1 },
     );
   }
   const n = entre(6, 10);
-  if (niv === 2) {
+  if (Math.random() < 0.5) {
     return auxNombres(
       "Combien de jetons dans la boîte ?",
       n,
@@ -163,7 +170,7 @@ function voir(niv: Niveau): Q {
 
 function denombrer(niv: Niveau): Q {
   const a = unParmi(ANIMAUX);
-  const n = niv === 1 ? entre(3, 6) : niv === 2 ? entre(6, 10) : entre(9, 12);
+  const n = niv === 1 ? unParmi([2, 3, 3, 4]) : niv === 2 ? entre(4, 6) : Math.random() < 0.85 ? entre(7, 10) : entre(11, 12);
   return auxNombres(
     unParmi([
       `Compte les ${mots(a)} ${lieu(a)}. Combien y en a-t-il ?`,
@@ -181,7 +188,7 @@ function denombrer(niv: Niveau): Q {
 function enumerer(niv: Niveau): Q {
   if (niv <= 2) {
     const a = unParmi(ANIMAUX);
-    const n = niv === 1 ? entre(4, 6) : entre(7, 10);
+    const n = niv === 1 ? entre(3, 4) : entre(5, 6);
     return auxNombres(
       `Les ${mots(a)} sont ${feminin(a) ? "toutes mélangées" : "tout mélangés"}. Compte-les sans en oublier. Combien y en a-t-il ?`,
       n,
@@ -190,8 +197,8 @@ function enumerer(niv: Niveau): Q {
     );
   }
   const [a, b] = animauxDifferents(2);
-  const n = entre(5, 9);
-  const m = entre(3, 6);
+  const n = entre(5, 8);
+  const m = entre(2, 4);
   return auxNombres(
     `Compte seulement les ${mots(a)}. Combien y en a-t-il ?`,
     n,
@@ -220,7 +227,7 @@ const REPAS: readonly { animal: AnimalCanvasId; un: string; des: string }[] = [
 
 function constituer(niv: Niveau): Q {
   const r = unParmi(REPAS);
-  const n = niv === 1 ? entre(3, 6) : niv === 2 ? entre(6, 10) : entre(8, 12);
+  const n = niv === 1 ? unParmi([2, 3, 3, 4]) : niv === 2 ? entre(4, 6) : Math.random() < 0.85 ? entre(7, 10) : entre(11, 12);
   return auxNombres(
     `Chaque ${FICHES[r.animal].un.replace(/^une? /, "")} veut ${r.un}. Combien de ${r.des} faut-il apporter, en un seul voyage ?`,
     n,
@@ -233,9 +240,9 @@ function constituer(niv: Niveau): Q {
 
 function memeNombre(niv: Niveau): Q {
   const gros = unParmi(GROS);
-  const n = niv === 1 ? entre(2, 5) : niv === 2 ? entre(5, 8) : entre(6, 10);
+  const n = niv === 1 ? entre(2, 3) : niv === 2 ? entre(4, 5) : entre(6, 10);
   const petits = animauxDifferents(3, PETITS);
-  const nombres = melange(voisins(n, 10, niv === 1 ? 2 : 1));
+  const nombres = melange(voisins(n, niv === 1 ? 4 : niv === 2 ? 6 : 10, 1));
   const choix: Record<string, CanvasFigure> = {};
   let bonne = "";
   let bonneFem = false;
@@ -277,7 +284,7 @@ function unDePlus(niv: Niveau): Q {
         : `Une de moins que ${n}, c'est ${n - 1} : le nombre qui vient juste avant ${n}.`,
     );
   }
-  const n = niv === 1 ? entre(2, 5) : entre(5, 9);
+  const n = niv === 1 ? entre(2, 3) : entre(2, 5);
   const plus = niv === 1 || Math.random() < 0.5;
   return auxNombres(
     plus
@@ -294,7 +301,7 @@ function unDePlus(niv: Niveau): Q {
 // ─── 7. Les nombres avec les doigts ───────────────────────────────────────────
 
 function doigts(niv: Niveau): Q {
-  if (niv === 3) {
+  if (niv === 3 && Math.random() < 0.5) {
     const leves = entre(3, 8);
     return auxNombres(
       "Regarde les deux mains. Combien de doigts sont pliés ?",
@@ -303,7 +310,7 @@ function doigts(niv: Niveau): Q {
       { kind: "constellation", variante: "doigts", nombre: leves, deuxMains: true },
     );
   }
-  const n = niv === 1 ? entre(1, 5) : entre(6, 10);
+  const n = niv === 1 ? unParmi([1, 2, 3, 3, 4]) : niv === 2 ? entre(4, 6) : entre(7, 10);
   return auxNombres(
     unParmi(["Combien de doigts sont levés ?", "Regarde les mains. Quel nombre montrent-elles ?"]),
     n,
@@ -318,8 +325,8 @@ function doigts(niv: Niveau): Q {
 
 function associer(niv: Niveau): Q {
   const a = unParmi(ANIMAUX);
-  const n = niv === 1 ? entre(2, 6) : entre(5, 10);
-  const nombres = melange(voisins(n, 10, niv === 1 ? 2 : 1));
+  const n = niv === 1 ? entre(2, 3) : niv === 2 ? entre(4, 6) : entre(6, 10);
+  const nombres = melange(voisins(n, niv === 1 ? 4 : niv === 2 ? 6 : 10, 1));
   const choix: Record<string, CanvasFigure> = {};
   let bonne = "";
   nombres.forEach((k, i) => {
@@ -353,7 +360,7 @@ function associer(niv: Niveau): Q {
 const EN_LETTRES = ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"];
 
 function chiffres(niv: Niveau): Q {
-  const n = niv === 1 ? entre(1, 5) : entre(6, 10);
+  const n = niv === 1 ? entre(1, 4) : niv === 2 ? entre(4, 6) : entre(7, 10);
   return auxNombres(
     unParmi([`Touche le nombre ${EN_LETTRES[n]}.`, `Où est le ${EN_LETTRES[n]} ? Touche-le.`]),
     n,
@@ -365,8 +372,13 @@ function chiffres(niv: Niveau): Q {
 
 function plusMoins(niv: Niveau): Q {
   const [a, b] = niv === 3 ? [unParmi(GROS), unParmi(PETITS)] : animauxDifferents(2);
-  const peu = entre(2, 4);
-  const beaucoup = entre(Math.max(2 * peu, 5), 10);
+  // Au moins le DOUBLE (BO). ★1 : 1 contre 3 ou 4, 2 contre 4 ; ★2 : jusqu'à six ; ★3 : jusqu'à dix.
+  const [peu, beaucoup] =
+    niv === 1
+      ? unParmi([[1, 3], [1, 4], [2, 4]] as const)
+      : niv === 2
+        ? unParmi([[1, 4], [2, 4], [2, 5], [2, 6], [3, 6]] as const)
+        : (() => { const p = entre(2, 4); return [p, entre(Math.max(2 * p, 5), 10)] as const; })();
   // ★3 : les GROS animaux sont les MOINS nombreux… et l'on demande le plus.
   const [na, nb] = niv === 3 ? [peu, beaucoup] : melange([peu, beaucoup]);
   const demandePlus = niv !== 2;
@@ -392,8 +404,8 @@ function plusMoins(niv: Niveau): Q {
 
 function autant(niv: Niveau): Q {
   const [a, b] = animauxDifferents(2);
-  const n = niv === 1 ? entre(3, 5) : niv === 2 ? entre(5, 8) : entre(7, 10);
-  const nombres = melange(voisins(n, 10, 1));
+  const n = niv === 1 ? entre(2, 3) : niv === 2 ? entre(4, 5) : entre(7, 10);
+  const nombres = melange(voisins(n, niv === 1 ? 4 : niv === 2 ? 6 : 10, 1));
   const choix: Record<string, CanvasFigure> = {};
   let bonne = "";
   nombres.forEach((k, i) => {
@@ -431,9 +443,9 @@ function comparer(niv: Niveau): Q {
     };
   }
   const [a, b] = animauxDifferents(2);
-  const max = niv === 1 ? 6 : 10;
-  const na = entre(3, max - 1);
-  const nb = na + unParmi([-2, -1, 1, 2].filter((d) => na + d >= 2 && na + d <= max));
+  const max = niv === 1 ? 4 : 6;
+  const na = entre(2, max - 1);
+  const nb = na + unParmi([-2, -1, 1, 2].filter((d) => na + d >= 1 && na + d <= max));
   const nomA = `les ${mots(a)}`;
   const nomB = `les ${mots(b)}`;
   const bonne = na > nb ? nomA : nomB;
@@ -444,7 +456,7 @@ function comparer(niv: Niveau): Q {
       [nomA]: collection(a, na, { vrac: niv === 2, taille: 32 }),
       [nomB]: collection(b, nb, { vrac: niv === 2, taille: 32 }),
     },
-    `Il y a ${na} ${mots(a)} et ${nb} ${mots(b)}. ${Math.max(na, nb)}, c'est plus que ${Math.min(na, nb)} : il y a plus ${de(na > nb ? mots(a) : mots(b))}.`,
+    `Il y a ${nAnimaux(na, a)} et ${nAnimaux(nb, b)}. ${Math.max(na, nb)}, c'est plus que ${Math.min(na, nb)} : il y a plus ${de(na > nb ? mots(a) : mots(b))}.`,
   );
 }
 
@@ -452,8 +464,9 @@ function comparer(niv: Niveau): Q {
 
 function ranger(niv: Niveau): Q {
   const a = unParmi(ANIMAUX);
-  const max = niv === 1 ? 6 : 10;
-  const nombres = melange([...new Set(melange(Array.from({ length: max - 1 }, (_, k) => k + 2)).slice(0, 3))]);
+  // ★1 : trois groupes parmi 1 à 4 ; ★2 : parmi 2 à 6 ; ★3 : parmi 2 à 10.
+  const [min, max] = niv === 1 ? [1, 4] : niv === 2 ? [2, 6] : [2, 10];
+  const nombres = melange([...new Set(melange(Array.from({ length: max - min + 1 }, (_, k) => k + min)).slice(0, 3))]);
   const tries = [...nombres].sort((x, y) => x - y);
   const cible = niv === 1 ? tries[0] : niv === 2 ? tries[2] : tries[1];
   const choix: Record<string, CanvasFigure> = {};
@@ -500,13 +513,13 @@ function gab(microId: string, difficulty: Niveau, hint: string, famille: (niv: N
   };
 }
 
-/** Trois étoiles par micro : ★1 « à partir de 4 ans », ★2 « 5 ans », ★3 « voire au-delà ». */
+/** Trois étoiles par micro : ★1 avant 4 ans (jusqu'à 3, parfois 4), ★2 « 4 ans » (jusqu'à 6), ★3 « 5 ans » (jusqu'à 10, voire au-delà). */
 function troisEtoiles(microId: string, hints: [string, string, string], famille: (niv: Niveau) => Q): TutorBankItemV4[] {
   return [gab(microId, 1, hints[0], famille), gab(microId, 2, hints[1], famille), gab(microId, 3, hints[2], famille)];
 }
 
 export const quantiteGsBank: TutorBankItemV4[] = [
-  ...troisEtoiles("gs_quantite_voir", ["Le dé, tu le connais : regarde-le comme une image.", "Une ligne pleine, c'est cinq.", "Mets le plus grand dé dans ta tête, puis compte les autres points."], voir),
+  ...troisEtoiles("gs_quantite_voir", ["Regarde bien : tu le reconnais sans compter un par un.", "Regarde bien : tu le reconnais sans compter un par un.", "Une ligne pleine, c'est cinq ; deux dés : le plus grand dans ta tête."], voir),
   ...troisEtoiles("gs_quantite_denombrer", ["Touche chaque animal une seule fois.", "Touche chaque animal une seule fois, sans en oublier.", "Pars d'un bord et avance : n'en oublie aucun."], denombrer),
   ...troisEtoiles("gs_quantite_enumerer", ["Pars d'un bord et avance doucement.", "Pars d'un bord : ceux que tu as comptés, ne les recompte pas.", "Ne touche que les animaux qu'on te demande."], enumerer),
   ...troisEtoiles("gs_quantite_constituer", ["Il en faut un pour chaque animal.", "Compte les animaux : il en faut autant.", "Compte les animaux sans en oublier : il en faut autant."], constituer),
@@ -514,8 +527,7 @@ export const quantiteGsBank: TutorBankItemV4[] = [
   ...troisEtoiles("gs_quantite_un_de_plus", ["Compte, puis ajoute un.", "Un de plus : le nombre juste après. Un de moins : le nombre juste avant.", "Récite les nombres dans ta tête."], unDePlus),
   ...troisEtoiles("gs_quantite_doigts", ["Compte les doigts levés.", "Une main pleine, c'est cinq.", "Deux mains, c'est dix doigts."], doigts),
   ...troisEtoiles("gs_quantite_associer", ["Compte chaque groupe.", "Compte chaque groupe et cherche le bon nombre.", "Compte les points du dé, puis chaque groupe."], associer),
-  gab("gs_quantite_chiffres", 1, "Écoute bien le nombre, puis cherche son chiffre.", chiffres),
-  gab("gs_quantite_chiffres", 2, "Écoute bien le nombre, puis cherche son chiffre.", chiffres),
+  ...troisEtoiles("gs_quantite_chiffres", ["Écoute bien le nombre, puis cherche son chiffre.", "Écoute bien le nombre, puis cherche son chiffre.", "Écoute bien le nombre, puis cherche son chiffre."], chiffres),
   ...troisEtoiles("gs_quantite_plus_moins", ["Ne compte pas : regarde !", "Ne compte pas : regarde où il y en a peu.", "Attention : gros ne veut pas dire nombreux."], plusMoins),
   ...troisEtoiles("gs_quantite_autant", ["Mets un animal en face de chaque animal.", "Un en face de chaque : il ne doit en rester aucun.", "Un en face de chaque : il ne doit en rester aucun."], autant),
   ...troisEtoiles("gs_quantite_comparer", ["Compte chaque groupe, puis compare.", "Compte chaque groupe sans en oublier.", "Le plus grand nombre vient plus loin quand on compte."], comparer),

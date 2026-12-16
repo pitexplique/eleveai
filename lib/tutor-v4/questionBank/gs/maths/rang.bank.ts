@@ -18,9 +18,11 @@
 // la case cherchée est vide.
 // ⭐ PAS DE « GAUCHE » NI DE « DROITE » dans la voix (c'est une autre notion,
 // `reperes`) : le départ, c'est la PORTE devant laquelle on fait la queue.
-// ⭐ ÉTOILES = ÂGES DU BO : ★1 « 4 ans » (files courtes, premier, dernier),
-// ★2 « 5 ans » (rang jusqu'à dix), ★3 « voire au-delà » (avant-dernier,
-// changer de sens, reculer, douze).
+// ⭐ ÉTOILES = ÂGES DU BO (recalées le 16/12/2026, « recale 3 puis 6 puis 10 ») :
+// ★1 = avant 4 ans : files de 3 ou 4, bande et piste de 4 cases ;
+// ★2 = 4 ans : jusqu'à 6 (premier, deuxième, dernier ; porte de l'autre côté) ;
+// ★3 = 5 ans : rang jusqu'à dix, avant-dernier, compter depuis l'autre bout,
+// bande jusqu'à dix (parfois douze), reculer sur la piste.
 
 import type { AnimalCanvasId, CanvasFigure, TutorBankItemV4, TutorGeneratedQuestionV4 } from "@/lib/tutor-v4/types";
 import type { GsFileCanvasData } from "@/lib/canvas/gs-file";
@@ -117,7 +119,7 @@ function pieges(animaux: readonly AnimalCanvasId[], k: number): AnimalCanvasId[]
 // ─── 1. Premier, dernier ──────────────────────────────────────────────────────
 
 function premierDernier(niv: Niveau): Q {
-  const n = niv === 1 ? 4 : niv === 2 ? entre(5, 6) : entre(6, 7);
+  const n = niv === 1 ? 3 : niv === 2 ? entre(4, 6) : entre(6, 8);
   const depart = niv === 3 && Math.random() < 0.5 ? "droite" : "gauche";
   const { animaux, canvas } = file(n, depart);
   const quoi = niv === 1 ? unParmi(["premier", "dernier"] as const) : niv === 2 ? unParmi(["premier", "deuxième", "dernier"] as const) : unParmi(["avant-dernier", "deuxième", "avant-dernier"] as const);
@@ -143,9 +145,9 @@ function premierDernier(niv: Niveau): Q {
 // ─── 2. Trouver le rang (jusqu'à dix) ─────────────────────────────────────────
 
 function compterRang(niv: Niveau): Q {
-  const n = niv === 1 ? 5 : niv === 2 ? 8 : 10;
+  const n = niv === 1 ? 4 : niv === 2 ? 6 : 10;
   const { animaux, canvas } = file(n);
-  const k = niv === 1 ? entre(2, 4) : niv === 2 ? entre(3, 7) : entre(5, 10);
+  const k = niv === 1 ? entre(2, 3) : niv === 2 ? entre(3, 6) : entre(5, 10);
   const cible = kieme(animaux, k);
   const explication = `On part de la porte et on avance, un animal à la fois : ${rangsJusqua(k)}. ${maj(le(cible))} est ${RANGS[k]}.`;
   if (niv === 3 && Math.random() < 0.5) {
@@ -170,7 +172,7 @@ function compterRang(niv: Niveau): Q {
 function sens(niv: Niveau): Q {
   if (niv === 3) {
     // La même file, comptée depuis la porte puis depuis le bout.
-    const n = entre(6, 8);
+    const n = entre(6, 10);
     const { animaux, canvas } = file(n, unParmi(["gauche", "droite"] as const));
     let k = entre(2, n - 1);
     while (n + 1 - k === k) k = entre(2, n - 1);
@@ -184,7 +186,7 @@ function sens(niv: Niveau): Q {
     );
   }
   // ★1 et ★2 : la porte est de l'AUTRE côté (à droite) : on compte dans l'autre sens.
-  const n = niv === 1 ? 4 : 6;
+  const n = niv === 1 ? 3 : 6;
   const { animaux, canvas } = file(n, "droite");
   const k = niv === 1 ? unParmi([1, 2]) : entre(2, 5);
   const cible = kieme(animaux, k);
@@ -200,7 +202,7 @@ function sens(niv: Niveau): Q {
 // ─── 4. La bande numérique ────────────────────────────────────────────────────
 
 function bande(niv: Niveau): Q {
-  const n = niv === 1 ? 6 : niv === 2 ? 10 : 12;
+  const n = niv === 1 ? 4 : niv === 2 ? 6 : Math.random() < 0.6 ? 10 : 12;
   const cherche = entre(2, n);
   const autre = niv === 3 ? unParmi(Array.from({ length: n - 1 }, (_, i) => i + 2).filter((j) => j < cherche - 3 || j > cherche + 1)) : -1;
   const canvas: GsFileCanvasData = {
@@ -238,7 +240,7 @@ function piste(n: number, pion: number, de: number, marque?: number): GsFileCanv
 }
 
 function avancer(niv: Niveau): Q {
-  const n = niv === 1 ? 6 : 10;
+  const n = niv === 1 ? 4 : niv === 2 ? 6 : 10;
   if (niv === 3) {
     if (Math.random() < 0.5) {
       // Reculer : retirer.
@@ -261,8 +263,8 @@ function avancer(niv: Niveau): Q {
       piste(n, a, 0, a + d),
     );
   }
-  const a = entre(1, niv === 1 ? 3 : 5);
-  const d = entre(1, Math.min(niv === 1 ? 3 : 6, n - a));
+  const a = entre(1, niv === 1 ? 2 : 3);
+  const d = entre(1, n - a);
   return auxNombres(
     `Le pion bleu avance d'autant de cases que de points sur le dé. Sur quel nombre arrive-t-il ?`,
     a + d,
@@ -291,7 +293,7 @@ function gab(microId: string, difficulty: Niveau, hint: string, famille: (niv: N
   };
 }
 
-/** Trois étoiles par micro : ★1 « à partir de 4 ans », ★2 « 5 ans », ★3 « voire au-delà ». */
+/** Trois étoiles par micro : ★1 avant 4 ans (jusqu'à 3, parfois 4), ★2 « 4 ans » (jusqu'à 6), ★3 « 5 ans » (jusqu'à 10, voire au-delà). */
 function troisEtoiles(microId: string, hints: [string, string, string], famille: (niv: Niveau) => Q): TutorBankItemV4[] {
   return [gab(microId, 1, hints[0], famille), gab(microId, 2, hints[1], famille), gab(microId, 3, hints[2], famille)];
 }

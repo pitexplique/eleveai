@@ -4,7 +4,7 @@
 // Frédéric : « lance tout le coach de GS ». Plan : manim/PLAN-grande-section.md
 // (§1, §3 B, §4). Règles communes : en tête de quantite.bank.ts.
 //
-// PÉRIMÈTRE BO (n° 41 du 31/10/2024, « à partir de 5 ans ») :
+// PÉRIMÈTRE BO (n° 41 du 31/10/2024) :
 //   — composer et décomposer les nombres jusqu'à DIX (« six, c'est quatre et
 //     deux ») ; le repère cinq (« huit, c'est cinq et encore trois ») ;
 //   — les doubles 2 et 2, 3 et 3, 4 et 4, 5 et 5, DITS : « deux et deux font quatre » ;
@@ -17,8 +17,12 @@
 // dans la bergerie) ne se dessine pas : c'est ce qu'on cherche.
 // ⭐ LA CORRECTION DIT LE GESTE : « je mets six dans ma tête, et encore un, ça
 // fait sept ; et encore un, ça fait huit ».
-// ⭐ ÉTOILES = ÂGES DU BO : ★1 « 4 ans » (jusqu'à cinq ou six), ★2 « 5 ans »
-// (jusqu'à dix), ★3 « voire au-delà » (trois parts, compléments à dix, douze).
+// ⭐ ÉTOILES = ÂGES DU BO (recalées le 16/12/2026, « recale 3 puis 6 puis 10 ») :
+// ★1 = avant 4 ans, jusqu'à QUATRE (le BO : décomposer deux, puis trois, puis
+// quatre d'abord) ; ★2 = 4 ans, jusqu'à SIX ; ★3 = 5 ans, jusqu'à DIX (trois
+// parts, compléments à dix, surcompter jusqu'à douze).
+// ⚠️ Le REPÈRE CINQ ne peut pas se loger sous cinq : à ★1, la boîte montre
+// 2 à 4 jetons et l'on cherche ce qui MANQUE pour faire cinq (réponse 1 à 3).
 
 import type {
   AnimalCanvasId,
@@ -81,7 +85,7 @@ function enCouleur(a: AnimalCanvasId, n: number, c: (typeof COULEURS)[number]): 
 
 function composer(niv: Niveau): Q {
   const parts = niv === 3 ? 3 : 2;
-  const total = niv === 1 ? entre(3, 5) : niv === 2 ? entre(6, 10) : entre(6, 10);
+  const total = niv === 1 ? unParmi([2, 3, 3, 4, 4]) : niv === 2 ? entre(5, 6) : entre(7, 10);
   if (parts === 2 && Math.random() < 0.35) {
     // Les jetons de la boîte de dix : des rouges, puis des bleus.
     const rouges = entre(niv === 2 ? 2 : 1, total - (niv === 2 ? 2 : 1));
@@ -149,7 +153,7 @@ const CACHETTES: readonly { a: AnimalCanvasId; ou: string; dehors: string }[] = 
 ];
 
 function decomposer(niv: Niveau): Q {
-  if (niv === 3) {
+  if (niv === 3 && Math.random() < 0.5) {
     // Les compléments à dix : la boîte de dix cases.
     const n = entre(3, 9);
     return auxNombres(
@@ -163,7 +167,7 @@ function decomposer(niv: Niveau): Q {
     );
   }
   const c = unParmi(CACHETTES);
-  const total = niv === 1 ? entre(3, 5) : entre(6, 10);
+  const total = niv === 1 ? unParmi([2, 3, 3, 4, 4]) : niv === 2 ? entre(5, 6) : entre(7, 10);
   const vus = entre(1, total - 1);
   const caches = total - vus;
   const fem = feminin(c.a);
@@ -183,8 +187,8 @@ function decomposer(niv: Niveau): Q {
 
 function cinq(niv: Niveau): Q {
   if (niv === 1) {
-    // Compléter la ligne de cinq.
-    const n = entre(1, 4);
+    // Compléter la ligne de cinq (cinq ne se loge pas sous cinq : voir l'en-tête).
+    const n = entre(2, 4);
     return auxNombres(
       "Regarde la ligne du haut de la boîte. Combien de jetons faut-il encore pour la remplir ?",
       5 - n,
@@ -192,8 +196,18 @@ function cinq(niv: Niveau): Q {
       { kind: "base_dix", variante: "cadres", nombre: n, cadres: 1 },
     );
   }
-  const n = entre(6, 10);
   if (niv === 2) {
+    // La main pleine : combien de doigts faut-il encore lever ?
+    const leves = entre(1, 4);
+    return auxNombres(
+      "Combien de doigts faut-il encore lever pour avoir la main pleine ?",
+      5 - leves,
+      `Une main pleine, c'est cinq. ${maj(L(leves))} doigt${leves > 1 ? "s sont levés" : " est levé"} : il faut en lever encore ${L(5 - leves)}. ${maj(L(leves))} et ${L(5 - leves)}, ça fait cinq.`,
+      { kind: "constellation", variante: "doigts", nombre: leves, description: "une main, quelques doigts levés" },
+    );
+  }
+  const n = entre(6, 10);
+  if (Math.random() < 0.5) {
     return auxNombres(
       "La ligne du haut est pleine : c'est cinq. Combien de jetons y a-t-il sur la ligne du bas ?",
       n - 5,
@@ -223,7 +237,7 @@ function deuxGroupes(a: AnimalCanvasId, k: number): AnimauxCanvasData {
 }
 
 function doubles(niv: Niveau): Q {
-  if (niv === 3) {
+  if (niv === 3 && Math.random() < 0.5) {
     // Le double à l'envers : partager en deux groupes pareils.
     const a = unParmi(PAREILS);
     const k = entre(2, 5);
@@ -235,13 +249,20 @@ function doubles(niv: Niveau): Q {
       animauxCanvas({ groupes: [{ animal: a, nombre: n }], colonnes: n > 6 ? 5 : n, taille: 40, description: `des ${mots(a)} à partager` }),
     );
   }
-  const k = niv === 1 ? entre(1, 3) : entre(2, 5);
+  if (niv === 3) {
+    // Quatre et quatre, cinq et cinq : les deux dés pareils.
+    const k = entre(4, 5);
+    return auxNombres(
+      `${maj(L(k))} et ${L(k)}, ça fait combien ?`,
+      2 * k,
+      `${maj(L(k))} et ${L(k)} font ${L(2 * k)}. C'est un double : deux fois le même nombre. On le sait par cœur, comme une comptine.`,
+      { kind: "constellation", variante: "de", nombre: 2 * k, premier: k, description: "deux dés pareils" },
+    );
+  }
+  const k = niv === 1 ? entre(1, 2) : entre(2, 3);
   const n = 2 * k;
-  if (niv === 2) {
-    const canvas: CanvasFigure =
-      n > 6
-        ? { kind: "constellation", variante: "de", nombre: n, premier: k, description: "deux dés pareils" }
-        : deuxGroupes(unParmi(PAREILS), k);
+  if (niv === 2 && Math.random() < 0.5) {
+    const canvas: CanvasFigure = deuxGroupes(unParmi(PAREILS), k);
     return auxNombres(
       `${maj(L(k))} et ${L(k)}, ça fait combien ?`,
       n,
@@ -275,13 +296,14 @@ const ENTREES: readonly { a: AnimalCanvasId; qui: string; ou: string; verbe: str
 
 function surcompter(niv: Niveau): Q {
   const e = unParmi(ENTREES);
-  const grand = niv === 1 ? entre(3, 5) : niv === 2 ? entre(5, 8) : entre(7, 9);
-  const ajout = niv === 1 ? entre(1, 2) : niv === 2 ? entre(1, Math.min(3, 10 - grand)) : entre(2, 3);
+  // ★1 : deux ou trois dans la tête, et encore un ; ★2 : jusqu'à six ; ★3 : jusqu'à douze.
+  const grand = niv === 1 ? entre(2, 3) : niv === 2 ? entre(3, 5) : entre(5, 9);
+  const ajout = niv === 1 ? 1 : niv === 2 ? entre(1, 6 - grand) : entre(1, 3);
   const total = grand + ajout;
   const fem = feminin(e.a);
   const verbe = e.a === "poisson" ? "pêche encore" : `${e.verbe} encore`;
   return auxNombres(
-    `${maj(L(grand))} ${mots(e.a)} sont déjà ${e.ou} : on ne les voit plus. ${e.qui} en ${verbe} ${ajout === 1 ? unUne(e.a) : L(ajout)} : ${ajout === 1 ? "le voici" : "les voici"}. Combien ${de(mots(e.a))} y a-t-il ${e.ou} maintenant ?`,
+    `${maj(L(grand))} ${mots(e.a)} sont déjà ${e.ou} : on ne les voit plus. ${e.qui} en ${verbe} ${ajout === 1 ? unUne(e.a) : L(ajout)} : ${ajout === 1 ? (fem ? "la voici" : "le voici") : "les voici"}. Combien ${de(mots(e.a))} y a-t-il ${e.ou} maintenant ?`,
     total,
     `On ne recompte pas ${fem ? "celles" : "ceux"} qu'on ne voit plus : on met ${L(grand)} dans sa tête, et on continue avec ${ajout === 1 ? `${fem ? "celle" : "celui"} qu'on voit` : `${fem ? "celles" : "ceux"} qu'on voit`} : ${surcompte(grand, ajout)}. Il y en a ${L(total)} (${total}).`,
     animauxCanvas({
@@ -312,7 +334,7 @@ function gab(microId: string, difficulty: Niveau, hint: string, famille: (niv: N
   };
 }
 
-/** Trois étoiles par micro : ★1 « à partir de 4 ans », ★2 « 5 ans », ★3 « voire au-delà ». */
+/** Trois étoiles par micro : ★1 avant 4 ans (jusqu'à 3, parfois 4), ★2 « 4 ans » (jusqu'à 6), ★3 « 5 ans » (jusqu'à 10, voire au-delà). */
 function troisEtoiles(microId: string, hints: [string, string, string], famille: (niv: Niveau) => Q): TutorBankItemV4[] {
   return [gab(microId, 1, hints[0], famille), gab(microId, 2, hints[1], famille), gab(microId, 3, hints[2], famille)];
 }
@@ -320,7 +342,7 @@ function troisEtoiles(microId: string, hints: [string, string, string], famille:
 export const compositionGsBank: TutorBankItemV4[] = [
   ...troisEtoiles("gs_compo_composer", ["Compte une couleur, puis continue avec l'autre.", "Mets le plus grand groupe dans ta tête, puis continue.", "Compte une couleur, puis la suivante, sans t'arrêter."], composer),
   ...troisEtoiles("gs_compo_decomposer", ["Lève un doigt pour chaque animal caché.", "Mets dans ta tête ceux que tu vois, et continue jusqu'au total.", "Compte les cases vides."], decomposer),
-  ...troisEtoiles("gs_compo_cinq", ["Une ligne pleine, c'est cinq.", "Une ligne pleine, c'est cinq : regarde celle du bas.", "Une main pleine, c'est cinq."], cinq),
-  ...troisEtoiles("gs_compo_doubles", ["Compte d'un côté, puis continue de l'autre.", "Deux fois le même nombre : un double.", "Deux groupes pareils : essaie avec tes doigts."], doubles),
+  ...troisEtoiles("gs_compo_cinq", ["Une ligne pleine, c'est cinq.", "Une main pleine, c'est cinq.", "Une ligne pleine, ou une main pleine, c'est cinq."], cinq),
+  ...troisEtoiles("gs_compo_doubles", ["Compte d'un côté, puis continue de l'autre.", "Deux fois le même nombre : un double.", "Un double : deux fois le même nombre."], doubles),
   ...troisEtoiles("gs_calcul_surcompter", ["Mets le nombre dans ta tête, puis continue.", "Ne recompte pas : mets le grand nombre dans ta tête.", "Grand nombre dans la tête, et lève un doigt pour chaque nouveau."], surcompter),
 ];
