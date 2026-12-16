@@ -41,8 +41,8 @@ FILMS['decomposer']=function(outils){
     c.fillStyle=peau; c.beginPath(); c.arc(0,-126,26,0,7); c.fill(); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(-9,-128,3.5,0,7); c.arc(9,-128,3.5,0,7); c.fill(); c.fillStyle='#f03e3e'; c.beginPath(); c.arc(0,-121,4.5,0,7); c.fill(); c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(0,-119,11,.3,Math.PI-.3); c.stroke();
     chapeauDE(c,0,-144,.72,k); c.restore(); }
   /* le théâtre de bois : de x0 à x1, scène en yS, haut en yH ; bord = l'abscisse où commence le rideau fermé ; tot = le nombre du fronton */
-  function theatreDE(c,T,{x0,x1,yH,yS,xs,s,bord,tot=0,zT=1,lT=0,lum=()=>0,salut=()=>0}){ const W=x1-x0; c.fillStyle='#4a2c5e'; c.fillRect(x0,yH,W,yS-yH); c.fillStyle='rgba(255,243,191,.16)'; c.beginPath(); c.ellipse(x0+W/2,yS,W*.46,(yS-yH)*.8,0,Math.PI,0); c.fill();
-    c.fillStyle='#d4a373'; c.fillRect(x0,yS-12,W,22); xs.forEach((x,i)=>marioDE(c,x,yS-2,s,i,{l:lum(i),salut:salut(i),T:T+i*.3,yFil:yH}));
+  function theatreDE(c,T,{x0,x1,yH,yS,xs,ys=null,yM=0,s,bord,tot=0,zT=1,lT=0,lum=()=>0,salut=()=>0}){ const W=x1-x0; c.fillStyle='#4a2c5e'; c.fillRect(x0,yH,W,yS-yH); c.fillStyle='rgba(255,243,191,.16)'; c.beginPath(); c.ellipse(x0+W/2,yS,W*.46,(yS-yH)*.8,0,Math.PI,0); c.fill();
+    c.fillStyle='#d4a373'; c.fillRect(x0,yS-12,W,22); if(yM){ c.fillStyle='#b5834f'; c.fillRect(x0,yM,W,16); } xs.forEach((x,i)=>marioDE(c,x,ys?ys[i]:yS-2,s,i,{l:lum(i),salut:salut(i),T:T+i*.3,yFil:ys&&yM&&ys[i]>yM?yM+16:yH}));
     const pan=(a,b)=>{ if(b-a<4) return; c.fillStyle='#e03131'; c.fillRect(a,yH,b-a,yS-yH+6); c.strokeStyle='rgba(120,10,10,.5)'; c.lineWidth=5; const n=Math.max(2,Math.round((b-a)/34)); for(let k=1;k<n;k++){ c.beginPath(); c.moveTo(a+(b-a)*k/n,yH); c.lineTo(a+(b-a)*k/n,yS+6); c.stroke(); } c.fillStyle='#ffd43b'; c.fillRect(a,yS-8,b-a,12); }; pan(x0,x0+W*.03); pan(Math.min(bord,x1-W*.03),x1);
     c.fillStyle='#a61e1e'; const g=Math.round(W/56), w=W/g; for(let k=0;k<g;k++){ c.beginPath(); c.arc(x0+w*(k+.5),yH,w/2,0,Math.PI); c.fill(); }
     c.strokeStyle='#7c4a1e'; c.lineWidth=4; c.fillStyle='#b5834f'; for(const x of [x0-16,x1-4]){ c.beginPath(); c.roundRect(x,yH-12,20,yS-yH+30,5); c.fill(); c.stroke(); } c.beginPath(); c.roundRect(x0-26,yS+8,W+52,26,6); c.fill(); c.stroke();
@@ -57,49 +57,49 @@ FILMS['decomposer']=function(outils){
     else { c.beginPath(); c.roundRect(x-w/2,y,w,h,8); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x-w*.52,y-h*.34,w*1.04,h*.4,[24,24,6,6]); c.fill(); c.stroke(); }
     c.fillStyle='#ffd43b'; c.lineWidth=3; for(const g of [-.34,.34]) c.fillRect(x+g*w-7,y+4,14,h-8); c.beginPath(); c.roundRect(x-15,y+14,30,34,6); c.fill(); c.stroke(); c.fillStyle='#343a40'; c.beginPath(); c.arc(x,y+30,5,0,7); c.fill(); }
 
-  const X5=[130,242,354,466,578], X6=[54,125,196,267,338,409];
+  const X5=[19,177,335,493,651], X6=[84,326,84,326,582,582], Y6=[398,398,674,674,398,674];
   const bulleDE=(c,x,y,n,z,l,r=84)=>bulleNbGS(c,x,y,n,{r,z,lueur:l});
-  const grandDE=(c,T,o)=>theatreDE(c,T,{x0:60,x1:650,yH:160,yS:560,xs:X5,s:1.3,...o});
+  const grandDE=(c,T,o)=>theatreDE(c,T,{x0:-52,x1:722,yH:160,yS:620,xs:X5,s:1.68,...o});
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=ap){ atelierDE(c,{yE:600,deco:false});
-      if(T>=tA1-.4) theatreDE(c,T,{x0:50,x1:330,yH:260,yS:500,xs:[86,142,198,254,306],s:.72,bord:170});
-      if(T>=tA2-.2) mainDE(c,528,570,2,T>=tA4?3:Math.min(3,1+Math.floor((T-tA2+.2)/.6)),T>=tA4?.9:0);
-      if(T>=tA3-.6){ malleDE(c,776,600,170,'#e03131',1,3); malleDE(c,966,600,160,'#1c7ed6',0,0); }
+    if(T>=ap){ /* le résumé : un seul grand théâtre, trois marionnettes visibles, deux cachées, et les doigts qui montent jusqu'à cinq */
+      atelierDE(c,{yE:640,deco:false}); const X=414+308*douxE(entreE(T,tA4+.5,tA4+1.5));
+      { grandDE(c,T,{bord:X,tot:5,zT:T>=tA3?Math.min(1.15,zoom(T,tA3,.4)):1,lT:T>=tA3?.9:0,lum:i=>T>=tA4+.8?(i>2?.9:0):T<tA2-.2&&T>=tA1+.8?(i<3?.8:0):0,salut:i=>i>2&&T>=tA4+1.2?1:0});
+        if(T>=tA2-.2) mainDE(c,940,590,2.5,T>=tA3-.2?2:T>=tA2+.5?1:0,T>=tA4?.9:0); }
       tab.maj(); return; }
-    if(T>=q2){ const enR=T>=r2; atelierDE(c,{yE:516,deco:false});
+    if(T>=q2){ const enR=T>=r2; const gl=enR?douxE(entreE(T,r2,r2+.7)):0, yB=650-150*gl, wM=350-60*gl; atelierDE(c,{yE:yB-4,deco:false});
       const n=enR?nbDitGS(T,R2):0, u=enR?douxE(entreE(T,tOuvB-.5,tOuvB+.2)):0;
-      if(T>=t8q) bulleNbGS(c,235,84,8,{r:62,z:zoom(T,enR&&T>=tH8?tH8:enR?R2[3]:t8q,.4)||1,lueur:enR&&n===4&&T<tCR?1:0,coul:'#2f9e44'});
-      if(!enR&&T<tMalles+.5){ const z=1-entreE(T,tMalles,tMalles+.5); if(T>=t8q) for(let i=0;i<8;i++) chapeauDE(c,70+(i%4)*110,i<4?360:490,1.25*z*Math.min(1,zoom(T,t8q+i*.06,.3)),i); }
+      if(T>=t8q) bulleNbGS(c,321,106-32*gl,8,{r:100-38*gl,z:zoom(T,enR&&T>=tH8?tH8:enR?R2[3]:t8q,.4)||1,lueur:enR&&n===4&&T<tCR?1:0,coul:'#2f9e44'});
+      if(!enR&&T<tMalles+.5){ const z=1-entreE(T,tMalles,tMalles+.5); if(T>=t8q) for(let i=0;i<8;i++) chapeauDE(c,14+(i%4)*200,i<4?430:640,2.3*z*Math.min(1,zoom(T,t8q+i*.06,.3)),i); }
       else { const l5=enR?(T>=tCR&&T<tAvec2||T>=tH5&&T<tH3?.9:0):(T>=tRouge&&T<tCombQ2?.6:0), l3=enR&&(T>=tH3&&T<tCR||T>=tOuvB&&T<tH8)?.8:0;
-        malleDE(c,118,520,205,'#e03131',T>=tRouge-.5?1:0,5,{l:l5}); malleDE(c,352,520,205,'#1c7ed6',u,3,{l:l3,k0:2}); if(!enR&&T>=tCombQ2) demandeCT(c,352,300,54,zoom(T,tCombQ2,.4)); }
-      if(n&&T<tAvec2){ bulleDE(c,120,630,4+n,zoom(T,R2[n-1],.4),n===4?1:0,72); mainDE(c,330,700,1.15,n-1,n>1?.7:0); }
-      if(enR&&T>=tAvec2){ if(T>=tNeuf) bulleNbGS(c,120,630,9,{r:72,z:zoom(T,tNeuf,.4),coul:'#868e96'}); if(T>=tQ9-.2) mainDE(c,330,700,1.15,4,0,'#868e96'); }
+        malleDE(c,118,yB,wM,'#e03131',T>=tRouge-.5?1:0,5,{l:l5}); malleDE(c,524,yB,wM,'#1c7ed6',u,3,{l:l3,k0:2}); if(!enR&&T>=tCombQ2) demandeCT(c,536,290,92,Math.min(1.08,zoom(T,tCombQ2,.4))); }
+      if(n&&T<tAvec2){ bulleDE(c,118,606,4+n,zoom(T,R2[n-1],.4),n===4?1:0,86); mainDE(c,524,668,1.2,n-1,n>1?.7:0); }
+      if(enR&&T>=tAvec2){ if(T>=tNeuf) bulleNbGS(c,118,606,9,{r:86,z:zoom(T,tNeuf,.4),coul:'#868e96'}); if(T>=tQ9-.2) mainDE(c,524,668,1.2,4,0,'#868e96'); }
       tab.maj(); return; }
-    if(T>=q1){ const enR=T>=r1; atelierDE(c,{yE:440,deco:false}); const n=enR?nbDitGS(T,R1):0, ouv=enR&&T>=tOuvR;
-      const bord=enR?303+170*douxE(entreE(T,tOuvR-.5,tOuvR+.4)):473-170*douxE(entreE(T,tVq-1.6,tVq-.5));
-      theatreDE(c,T,{x0:16,x1:448,yH:130,yS:400,xs:X6,s:.95,bord,tot:T>=t6q?6:0,zT:zoom(T,enR&&T>=tS6?tS6:t6q,.4),lT:enR&&n===3&&T<tCelles?1:0,
-        lum:i=>enR&&T>=tAvec?0:enR&&T>=tCelles?(i<4?.9:0):enR&&T>=tS2?(i>3?.9:0):enR&&T>=tS4?(i<4?.9:0):ouv&&T<tS6?(i>3?.9:0):!enR&&T>=tVq&&T<tVq+1.2&&i<4?.5:0, salut:i=>(!enR&&T<tVq-1.6)||(ouv&&i>3&&T<tS6)?1:0});
-      if(!enR&&T>=tCombQ1) demandeCT(c,378,280,50,zoom(T,tCombQ1,.4));
-      if(n&&T<tAvec){ bulleDE(c,120,580,3+n,zoom(T,R1[n-1],.4),n===3?1:0,80); mainDE(c,330,670,1.3,n-1,n>1?.7:0); }
-      if(enR&&T>=tAvec){ if(T>=tSept) bulleNbGS(c,120,580,7,{r:80,z:zoom(T,tSept,.4),coul:'#868e96'}); if(T>=tTrois-.2) mainDE(c,330,670,1.3,3,0,'#868e96'); }
+    if(T>=q1){ const enR=T>=r1, gl=enR?douxE(entreE(T,r1,r1+.7)):0, ech=1-.33*gl; atelierDE(c,{yE:694-222*gl,deco:false}); const n=enR?nbDitGS(T,R1):0, ouv=enR&&T>=tOuvR;
+      const bord=enR?458+258*douxE(entreE(T,tOuvR-.5,tOuvR+.4)):716-258*douxE(entreE(T,tVq-1.6,tVq-.5));
+      c.save(); c.translate(316,-6*gl); c.scale(ech,ech); c.translate(-316,0); theatreDE(c,T,{x0:-68,x1:700,yH:140,yS:676,xs:X6,ys:Y6,yM:400,s:1.34,bord,tot:T>=t6q?6:0,zT:zoom(T,enR&&T>=tS6?tS6:t6q,.4),lT:enR&&n===3&&T<tCelles?1:0,
+        lum:i=>enR&&T>=tAvec?0:enR&&T>=tCelles?(i<4?.9:0):enR&&T>=tS2?(i>3?.9:0):enR&&T>=tS4?(i<4?.9:0):ouv&&T<tS6?(i>3?.9:0):!enR&&T>=tVq&&T<tVq+1.2&&i<4?.5:0, salut:i=>(!enR&&T<tVq-1.6)||(ouv&&i>3&&T<tS6)?1:0}); c.restore();
+      if(!enR&&T>=tCombQ1) demandeCT(c,580,410,92,zoom(T,tCombQ1,.4));
+      if(n&&T<tAvec){ bulleDE(c,118,598,3+n,zoom(T,R1[n-1],.4),n===3?1:0,92); mainDE(c,520,662,1.3,n-1,n>1?.7:0); }
+      if(enR&&T>=tAvec){ if(T>=tSept) bulleNbGS(c,118,598,7,{r:92,z:zoom(T,tSept,.4),coul:'#868e96'}); if(T>=tTrois-.2) mainDE(c,520,662,1.3,3,0,'#868e96'); }
       tab.maj(); return; }
-    if(T>=s2){ atelierDE(c,{deco:false}); const X=T<tSi?410+240*douxE(entreE(T,tOuvre-.2,tOuvre+.8)):T<tD5-.5?650-128*douxE(entreE(T,tSi,tSi+.8)):522+128*douxE(entreE(T,tD5-.5,tD5+.3));
+    if(T>=s2){ atelierDE(c,{yE:640,deco:false}); const X=T<tSi?414+308*douxE(entreE(T,tOuvre-.2,tOuvre+.8)):T<tD5-.5?722-150*douxE(entreE(T,tSi,tSi+.8)):572+150*douxE(entreE(T,tD5-.5,tD5+.3));
       const aut=T>=tSi;
       grandDE(c,T,{bord:X,tot:5,zT:T>=tD5?zoom(T,tD5,.4):T>=tC5?zoom(T,tC5,.4):1,lT:(T>=tC5&&T<tSi)||T>=tD5?.8:0,lum:i=>aut?(T>=tD1?(i===4?.9:0):T>=tD4?(i<4?.9:0):T>=tV4&&T<tUne?(i<4?.5:0):0):T>=tC2?(i>2?.9:0):T>=tC3?(i<3?.9:0):T>=tDeux&&T<tC5?(i>2?.9:0):0,salut:i=>!aut&&i>2&&T>=tOuvre+.5&&T<tC5||aut&&i===4&&T>=tD5?1:0});
-      if(!aut){ if(T>=tC3) mainDE(c,800,500,1.5,3,T<tC2?.9:0); if(T>=tC2) mainDE(c,965,500,1.5,2,.9); }
-      else { if(T>=tV4&&T<tD5||T>=tD4) mainDE(c,800,500,1.5,4,T>=tD4&&T<tD1?.9:0); if(T>=tUne&&T<tD5||T>=tD1) mainDE(c,965,500,1.5,1,.9); }
+      if(!aut){ if(T>=tC3) mainDE(c,866,574,1.65,3,T<tC2?.9:0); if(T>=tC2) mainDE(c,1030,574,1.65,2,.9); }
+      else { if(T>=tV4&&T<tD5||T>=tD4) mainDE(c,866,574,1.65,4,T>=tD4&&T<tD1?.9:0); if(T>=tUne&&T<tD5||T>=tD1) mainDE(c,1030,574,1.65,1,.9); }
       tab.maj(); return; }
-    if(T>=s1){ atelierDE(c,{deco:false}); const X=650-240*douxE(entreE(T,tFerme-.1,tFerme+1.2)), n=T>=t5b?5:T>=t4?4:T>=t3?3:0;
+    if(T>=s1){ atelierDE(c,{yE:640,deco:false}); const X=722-308*douxE(entreE(T,tFerme-.1,tFerme+1.2)), n=T>=t5b?5:T>=t4?4:T>=t3?3:0;
       grandDE(c,T,{bord:X,tot:T>=t5?5:0,zT:zoom(T,t5,.4),lT:n===5?1:0,lum:i=>i<3&&(T>=tVois&&T<tCach1?.8:T>=tPars&&T<t4-.8?.6:0)||0,salut:()=>T<tFerme-.1?1:0});
-      if(T>=tCach1&&T<tPars-.3) demandeCT(c,530,370,76,zoom(T,tCach1,.4));
-      if(T>=tPars){ bulleDE(c,880,190,n||3,zoom(T,n===5?t5b:n===4?t4:n===3?t3:tPars,.4),n===5?1:0,98); mainDE(c,800,540,1.5,3); mainDE(c,965,540,1.5,n>3?n-3:0,n>3?(T>=tLeve?1:.7):0); }
+      if(T>=tCach1&&T<tPars-.3) demandeCT(c,572,392,112,zoom(T,tCach1,.4));
+      if(T>=tPars){ bulleDE(c,948,162,n||3,zoom(T,n===5?t5b:n===4?t4:n===3?t3:tPars,.4),n===5?1:0,98); mainDE(c,866,574,1.65,3); mainDE(c,1030,574,1.65,n>3?n-3:0,n>3?(T>=tLeve?1:.7):0); }
       tab.maj(); return; }
     /* l'accroche : l'atelier, Victor, une marionnette à chaque main */
     atelierDE(c,{yE:600}); if(T>=tVic-.3) victorDE(c,528,740,1.15); etabliDE(c,600);
-    chapeauDE(c,110,598,1.5,2); chapeauDE(c,240,598,1.5,0); chapeauDE(c,870,598,1.5,1);
+    chapeauDE(c,98,598,2,2); chapeauDE(c,268,598,2,0); chapeauDE(c,880,598,2,1);
     if(T>=tMar0-.4){ const p=T>=tPar0-.3&&T<tPar0+1.6, d=p?Math.sin(T*8)*10:0; for(const g of [0,1]) marioDE(c,g?634:422,598+(g?-d:d)*.6,.98,g,{yFil:440,salut:p?1:0,T}); }
-    if(T>=tComb0) demandeCT(c,880,380,80,zoom(T,tComb0,.4));
+    if(T>=tComb0) demandeCT(c,880,330,104,zoom(T,tComb0,.4));
     tab.maj(); }
 
   const questions=[
@@ -107,7 +107,12 @@ FILMS['decomposer']=function(outils){
       choix:[[mainsSvgGS(2),mq1('deux')],[mainsSvgGS(4),mq1('quatre',2)],[mainsSvgGS(3),mq1('trois')]],reponse:phraseCT(`🎭${NBSP}${NBSP}2`,[tOuvR])}),
     question({qc:'04-question',rc:'04b-reponse',bonne:1,phrase:phraseCT(`🎩 …${NBSP}?`,[tCombQ2,tCombQ2+.6]),pause:phraseCT('✋',[mq2('Montre-le')]),
       choix:[[mainsSvgGS(5),mq2('cinq',2)],[mainsSvgGS(3),mq2('trois')],[mainsSvgGS(4),mq2('quatre')]],reponse:phraseCT(`🎩${NBSP}${NBSP}3`,[tOuvB])})];
-  miniPaysageE(outils,tVois+.6,`Combien sont<br>cachées${NBSP}?<div style="font-size:150px;margin-top:10px">🎭</div>`);
+  /* la miniature : trois marionnettes, et le rideau qui cache les autres */
+  const marioM=(x,k)=>{ const [r,h,p]=COL[k]; return `<g transform="translate(${x} 440) scale(2)" stroke="#343a40" stroke-width="3"><path d="M0 -150 V-240 M-38 -66 V-240 M38 -66 V-240" stroke="#adb5bd" stroke-width="2"/><path d="M-12 -36 V-4 M12 -36 V-4" stroke-width="9" stroke-linecap="round"/><path d="M-16 -90 L-38 -64 M16 -90 L38 -64" stroke="${r}" stroke-width="12" stroke-linecap="round"/><path d="M-18 -100 H18 L32 -34 H-32 Z" fill="${r}"/><circle cy="-122" r="26" fill="${p}"/><g stroke="none" fill="#212529"><circle cx="-9" cy="-124" r="4"/><circle cx="9" cy="-124" r="4"/></g><path d="M-10 -112 Q0 -102 10 -112" fill="none"/><path d="${['M-22 -141 L0 -184 L22 -141 Z','M-24 -141 Q-24 -176 0 -176 Q24 -176 24 -141 Z','M-22 -141 L-25 -174 L-11 -158 L0 -180 L11 -158 L25 -174 L22 -141 Z'][k]}" fill="${h}"/></g>`; };
+  miniPaysageGS(outils,tVois+.6,`Combien sont cachées${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="910" height="437" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#4a2c5e"/><defs><clipPath id="cth"><rect width="1000" height="480" rx="36"/></clipPath></defs><g clip-path="url(#cth)">${[0,1,2].map(i=>marioM(112+i*196,i)).join('')}<rect y="440" width="1000" height="40" fill="#b5834f"/><rect x="636" width="364" height="452" fill="#e03131"/><path d="M696 0 V452 M757 0 V452 M818 0 V452 M879 0 V452 M940 0 V452" stroke="#a61e1e" stroke-width="9"/><rect x="636" y="436" width="364" height="16" fill="#ffd43b"/></g><circle cx="818" cy="226" r="112" fill="#fff" stroke="#c2255c" stroke-width="12"/><text x="818" y="284" font-family="Segoe UI" font-weight="900" font-size="164" text-anchor="middle" fill="#c2255c">?</text></svg></div>`);
+  /* Pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ ; visible à gauche de la carte : x de -95 à 730 */
+  const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
+  const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
   return { clips,FIN,titre:'Les marionnettes derrière le rideau',ceinture:1,finTitre,groupes:[],finClip:'06-abonne',cuts:[finTitre,s1,s2,q1,r1,q2,r2,ap,f],
-    question:questions[0],questions, jouer:jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f}) };
+    question:questions[0],questions, jouer };
 };
