@@ -6,7 +6,8 @@
    Q1 : quatre girafes serrées, quatre souris écartées → C (deux mains qui tapent).
    Q2 : six manchots serrés, cinq phoques écartés (rangée plus longue) → A (le manchot).
    Ceinture jaune. Compte à rebours 10 s. Rien à lire sauf les chiffres.
-   Pendant une question, la carte est à droite : on dessine à GAUCHE (x < 470).
+   Grands dessins : pendant une question et sa réponse, la caméra s'approche (tableau visible de x = -103 à 1159) ; la carte
+   occupe x > 745 et y < 505 : le petit groupe serré est à sa gauche, la longue rangée passe dessous.
    ============================================================ */
 
 FILMS['pareil']=function(outils){
@@ -114,76 +115,76 @@ FILMS['pareil']=function(outils){
     if(e<10*s){ c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; for(const [dx,dy] of [[-50,-190],[0,-215],[50,-190]]){ c.beginPath(); c.moveTo(x+dx*.6*s,y+dy*.8*s); c.lineTo(x+dx*s,y+dy*s); c.stroke(); } c.lineCap='butt'; } }
 
   /* ---------- les scènes ---------- */
-  const ELE=[[130,600],[330,600],[530,600]], LOU=[820,390,165], FOU=[[770,410],[830,370],[880,430]];
-  const FLS=[0,1,2,3].map(k=>[150+k*62,330]), FLE=[0,1,2,3].map(k=>[120+k*250,650]);
-  const GIR=[0,1,2,3].map(k=>[95+k*58,440]), SOU=[0,1,2,3].map(k=>[60+k*125,660]);
-  const MAN=[0,1,2,3,4,5].map(k=>[90+k*48,330]), PHO=[0,1,2,3,4].map(k=>[70+k*92,640]);
+  const ELE=[[62,670],[232,395],[402,670]], SE=1.38, LOU=[872,350,212], FOU=[[790,400],[880,270],[955,410]];
+  const FLS=[0,1,2,3].map(k=>[40+k*116,322]), FLE=[0,1,2,3].map(k=>[40+k*286,676]), SF=1.32;
+  const GIR=[0,1,2,3].map(k=>[30+k*126,428]), SOU=[0,1,2,3].map(k=>[20+k*320,694]);
+  const MAN=[0,1,2,3,4,5].map(k=>[-38+k*108,336]), PHO=[0,1,2,3,4].map(k=>[20+k*246,686]);
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins sans texte */
-      zooPA(c,{barriere:false});
-      if(T>=tAutantA) tapePA(c,870,520,1,T,{actif:T<tGrosA});
-      if(T>=tGrosA){ elephantPA(c,170,560,.8*zoom(T,tGrosA,.45)); fourmiPA(c,330,520,1.4); lienPA(c,[200,470],[322,515],entreE(T,tGrosA+.3,tGrosA+1)); }
-      if(T>=tSerresA){ for(let k=0;k<4;k++){ flamantPA(c,470+k*34,300,.55); flamantPA(c,440+k*80,560,.55); } }
+      zooPA(c,{barriere:false,arbres:false});
+      if(T>=tAutantA) tapePA(c,720,350,1.25,T,{actif:T<tGrosA});
+      if(T>=tGrosA){ elephantPA(c,60,345,1.4*zoom(T,tGrosA,.45)); fourmiPA(c,400,270,3); lienPA(c,[236,190],[352,262],entreE(T,tGrosA+.3,tGrosA+1)); }
+      if(T>=tSerresA){ for(let k=0;k<4;k++){ flamantPA(c,-50+k*74,700,1.05); flamantPA(c,520+k*195,700,1.05); } }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=pla){ /* 03 : flamants serrés, flamants écartés ; quatre et quatre ; ils se rapprochent */
       zooPA(c,{barriere:false,arbres:false,sol:340}); eauPA(c,360);
       const v=douxE(entreE(T,tSerres3,tSerres3+1.4));
-      FLS.forEach(([x,y],k)=>{ if(T>=tIci3) flamantPA(c,x,y,.75,{lueur:T>=tIci3&&T<tLa3?.5:(T>=tMeme3?.6:0)}); });
-      FLE.forEach(([x,y],k)=>{ if(T>=tLa3){ const xx=x+(FLS[k][0]-x)*v; flamantPA(c,xx,y,.75,{lueur:T>=tLa3&&T<tLongue3+1?.5:(T>=tMeme3?.6:0)}); } });
-      if(T>=tLongue3&&T<tSerres3) flecheLongPA(c,FLE[0][0]-40,FLE[3][0]+40,690);
-      if(T>=tQuatre3) bulleNbGS(c,243,80,4,{r:52,z:zoom(T,tQuatre3,.45),lueur:T>=tMeme3?1:0});
-      if(T>=tQuatreB3) bulleNbGS(c,495+(243-495)*v,410,4,{r:52,z:zoom(T,tQuatreB3,.45),lueur:T>=tMeme3?1:0});
+      FLS.forEach(([x,y],k)=>{ if(T>=tIci3) flamantPA(c,x,y,SF,{lueur:T>=tIci3&&T<tLa3?.5:(T>=tMeme3?.6:0)}); });
+      FLE.forEach(([x,y],k)=>{ if(T>=tLa3){ const xx=x+(FLS[k][0]-x)*v; flamantPA(c,xx,y,SF,{lueur:T>=tLa3&&T<tLongue3+1?.5:(T>=tMeme3?.6:0)}); } });
+      if(T>=tLongue3&&T<tSerres3) flecheLongPA(c,FLE[0][0]-50,FLE[3][0]+60,698);
+      if(T>=tQuatre3) bulleNbGS(c,600,180,4,{r:78,z:zoom(T,tQuatre3,.45),lueur:T>=tMeme3?1:0});
+      if(T>=tQuatreB3) bulleNbGS(c,1076+(600-1076)*v,530,4,{r:78-8*(1-v),z:zoom(T,tQuatreB3,.45),lueur:T>=tMeme3?1:0});
       tab.maj(); return; }
     if(T>=gp){ /* 01-02 : trois éléphants, trois fourmis dans la loupe ; on compte ; c'est le même nombre */
-      zooPA(c,{arbres:false});
-      const enM=T>=mem;
-      ELE.forEach(([x,y],i)=>{ if(T>=tElephants1) elephantPA(c,x,y,.9,{lueur:enM&&T>=tTrois2&&T<tTroisF2+.8?1:(T>=ditsE[i]&&!enM?.3:0)});
-        if(!enM&&T>=touchE[i]-.05&&T<touchE[i]+.55) mainToucheGS(c,x+10,y-170,1); });
-      if(T>=tLoupe1){ loupePA(c,...LOU);
-        FOU.forEach(([x,y],i)=>{ if(T>=tFourmis1-.2) fourmiPA(c,x,y,1,{lueur:enM&&T>=tTroisF2&&T<tTroisF2+1.4?1:(T>=ditsF[i]&&!enM?.5:0)});
-          if(!enM&&T>=touchF[i]-.05&&T<touchF[i]+.55) mainToucheGS(c,x+4,y-12,.8); }); }
+      zooPA(c,{arbres:false,barriere:false,sol:300});
+      const enM=T>=mem, liens=()=>{ if(enM&&T>=tMeme2) ELE.forEach(([x,y],i)=>lienPA(c,[x+40,y-130],FOU[i],entreE(T,tMeme2+i*.3,tMeme2+i*.3+.8))); };
+      liens(); /* derrière les éléphants */
+      ELE.forEach(([x,y],i)=>{ if(T>=tElephants1) elephantPA(c,x,y,SE,{lueur:enM&&T>=tTrois2&&T<tTroisF2+.8?1:(T>=ditsE[i]&&!enM?.3:0)});
+        if(!enM&&T>=touchE[i]-.05&&T<touchE[i]+.55) mainToucheGS(c,x+96,y-176,1); });
+      if(T>=tLoupe1){ loupePA(c,...LOU); c.save(); c.beginPath(); c.arc(LOU[0],LOU[1],LOU[2]-6,0,7); c.clip(); liens(); c.restore();
+        FOU.forEach(([x,y],i)=>{ if(T>=tFourmis1-.2) fourmiPA(c,x,y,3.4,{lueur:enM&&T>=tTroisF2&&T<tTroisF2+1.4?1:(T>=ditsF[i]&&!enM?.5:0)});
+          if(!enM&&T>=touchF[i]-.05&&T<touchF[i]+.55) mainToucheGS(c,x+4,y-16,.9); }); }
       const nE=enM?3:nbDitGS(T,ditsE), nF=enM?3:nbDitGS(T,ditsF);
-      if(nE) bulleNbGS(c,330,250,nE,{r:62,z:enM?1:zoom(T,ditsE[nE-1],.45),lueur:enM&&T>=tTrois2?1:0});
-      if(nF) bulleNbGS(c,820,110,nF,{r:58,z:enM?1:zoom(T,ditsF[nF-1],.45),lueur:enM&&T>=tTroisF2?1:0});
-      if(enM&&T>=tMeme2) ELE.forEach(([x,y],i)=>lienPA(c,[x+40,y-100],FOU[i],entreE(T,tMeme2+i*.3,tMeme2+i*.3+.8)));
+      if(nE) bulleNbGS(c,30,110,nE,{r:72,z:enM?1:zoom(T,ditsE[nE-1],.45),lueur:enM&&T>=tTrois2?1:0});
+      if(nF) bulleNbGS(c,600,110,nF,{r:68,z:enM?1:zoom(T,ditsF[nF-1],.45),lueur:enM&&T>=tTroisF2?1:0});
       tab.maj(); return; }
     /* l'accroche : le zoo, Sarah avec son seau ; un éléphant passe derrière */
     zooPA(c);
-    if(T>=tAnimaux0){ const u=douxE(entreE(T,tAnimaux0-.2,tAnimaux0+1.4)); elephantPA(c,180+120*u,590,.75); girafePA(c,520,600,.75); flamantPA(c,660,620,.6); }
-    if(T>=tSarah0){ personneGS(c,860,660,1.05,{haut:'#2f9e44',tablier:false,cheveux:'#212529',peau:'#c68a5a',bras:T>=tSoigneuse0&&T<tSoigneuse0+1.6?.6:0});
-      seauE(c,960,660,80); }
+    if(T>=tAnimaux0){ const u=douxE(entreE(T,tAnimaux0-.2,tAnimaux0+1.4)); girafePA(c,470,610,1.85); elephantPA(c,-60+150*u,660,1.5); flamantPA(c,660,690,1.5); }
+    if(T>=tSarah0){ personneGS(c,880,700,1.5,{haut:'#2f9e44',tablier:false,cheveux:'#212529',peau:'#c68a5a',bras:T>=tSoigneuse0&&T<tSoigneuse0+1.6?.6:0});
+      seauE(c,1030,700,105); }
     tab.maj();
   }
 
   /* Q1 (x < 470) : quatre girafes serrées dans l'enclos, quatre souris écartées dans l'herbe */
-  function question1(c,T){ const enR=T>=r1; zooPA(c,{sol:450,arbres:false});
-    GIR.forEach(([x,y],i)=>{ girafePA(c,x,y,.8,{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsG[i]?.35:0)});
-      if(enR&&T>=touchG[i]-.05&&T<touchG[i]+.55&&T<tQuatreG1) mainToucheGS(c,x+8,y-120,.8); });
-    SOU.forEach(([x,y],i)=>{ sourisPA(c,x,y,1.1,{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsS[i]?.35:0)});
-      if(enR&&T>=touchS[i]-.05&&T<touchS[i]+.55&&T<tQuatreG1) mainToucheGS(c,x+6,y-26,.8); });
+  function question1(c,T){ const enR=T>=r1; zooPA(c,{sol:440,arbres:false,barriere:false});
+    GIR.forEach(([x,y],i)=>{ girafePA(c,x,y,1.36,{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsG[i]?.35:0)});
+      if(enR&&T>=touchG[i]-.05&&T<touchG[i]+.55&&T<tQuatreG1) mainToucheGS(c,x+2,y-150,.95); });
+    SOU.forEach(([x,y],i)=>{ sourisPA(c,x,y,2.2,{lueur:enR&&T>=tMeme1?.8:(enR&&T>=ditsS[i]?.35:0)});
+      if(enR&&T>=touchS[i]-.05&&T<touchS[i]+.55&&T<tQuatreG1) mainToucheGS(c,x+4,y-50,.9); });
     if(!enR) return;
+    if(T>=tQuatreS1) GIR.forEach(([x,y],i)=>lienPA(c,[x,y+4],[SOU[i][0],SOU[i][1]-96],entreE(T,tQuatreS1+.4+i*.25,tQuatreS1+1.1+i*.25)));
     const nG=nbDitGS(T,ditsG), nS=nbDitGS(T,ditsS);
-    if(nG) bulleNbGS(c,190,120,nG,{r:50,z:zoom(T,ditsG[nG-1],.45),lueur:T>=tQuatreG1?1:0});
-    if(nS) bulleNbGS(c,250,540,nS,{r:48,z:zoom(T,ditsS[nS-1],.45),lueur:T>=tQuatreS1?1:0});
-    if(T>=tQuatreS1) GIR.forEach(([x,y],i)=>lienPA(c,[x,y+4],[SOU[i][0],SOU[i][1]-40],entreE(T,tQuatreS1+.4+i*.25,tQuatreS1+1.1+i*.25)));
+    if(nG) bulleNbGS(c,600,200,nG,{r:74,z:zoom(T,ditsG[nG-1],.45),lueur:T>=tQuatreG1?1:0});
+    if(nS) bulleNbGS(c,815,555,nS,{r:56,z:zoom(T,ditsS[nS-1],.45),lueur:T>=tQuatreS1?1:0});
   }
   /* Q2 (x < 470) : six manchots serrés sur la glace, cinq phoques écartés sur le rocher ; chaque phoque vient sous un manchot */
   function question2(c,T){ const enR=T>=r2; zooPA(c,{sol:250,barriere:false,arbres:false}); eauPA(c,260);
-    glacePA(c,210,340,320); rocherPA(c,250,648,470);
+    glacePA(c,232,342,680); rocherPA(c,512,694,1250);
     const v=enR?douxE(entreE(T,tMets2,tMets2+1.6)):0, seul=enR&&T>=tReste2;
-    MAN.forEach(([x,y],i)=>{ manchotPA(c,x,y,.85,{lueur:seul&&i===5?1:(enR&&T>=tPlus2&&T<tCourte2+1?.6:(enR&&T>=ditsM[i]&&T<tMets2?.35:0))});
-      if(enR&&T>=touchM[i]-.05&&T<touchM[i]+.55&&T<tMets2) mainToucheGS(c,x+4,y-82,.75); });
-    PHO.forEach(([x,y],i)=>{ const px=x+(MAN[i][0]-x)*v, py=y+(470-y)*v, s=.85-.33*v;
+    MAN.forEach(([x,y],i)=>{ manchotPA(c,x,y,1.98,{lueur:seul&&i===5?1:(enR&&T>=tPlus2&&T<tCourte2+1?.6:(enR&&T>=ditsM[i]&&T<tMets2?.35:0))});
+      if(enR&&T>=touchM[i]-.05&&T<touchM[i]+.55&&T<tMets2) mainToucheGS(c,x+4,y-176,.8); });
+    PHO.forEach(([x,y],i)=>{ const px=x+(MAN[i][0]-x)*v, py=y+(486-y)*v, s=1.65-.75*v;
       phoquePA(c,px,py,s,{lueur:enR&&T>=ditsP[i]&&T<tMets2?.35:0});
-      if(enR&&T>=touchP[i]-.05&&T<touchP[i]+.55&&T<tMets2) mainToucheGS(c,x+20,y-50,.75); });
+      if(enR&&T>=touchP[i]-.05&&T<touchP[i]+.55&&T<tMets2) mainToucheGS(c,x+50,y-84,.8); });
     if(!enR) return;
-    if(seul){ c.strokeStyle='#e03131'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.arc(MAN[5][0],MAN[5][1]-40,58,0,7); c.stroke(); c.setLineDash([]); }
+    if(seul){ c.strokeStyle='#e03131'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.ellipse(MAN[5][0],MAN[5][1]-102,60,124,0,0,7); c.stroke(); c.setLineDash([]); }
     const nM=nbDitGS(T,ditsM), nP=nbDitGS(T,ditsP);
-    if(nM) bulleNbGS(c,210,150,nM,{r:52,z:zoom(T,ditsM[nM-1],.45),lueur:T>=tPlus2?1:0});
-    if(nP) bulleNbGS(c,250,530+40*v,nP,{r:48,z:zoom(T,ditsP[nP-1],.45)});
+    if(nM) bulleNbGS(c,656,200,nM,{r:68,z:zoom(T,ditsM[nM-1],.45),lueur:T>=tPlus2?1:0});
+    if(nP) bulleNbGS(c,890+(650-890)*v,552,nP,{r:54,z:zoom(T,ditsP[nP-1],.45)});
   }
 
   /* les choix en dessins */
@@ -216,6 +217,7 @@ FILMS['pareil']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } /* cadrage rapproché */
       if(dansF) scene.x+=.32;
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
 
