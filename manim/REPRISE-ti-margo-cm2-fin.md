@@ -107,3 +107,4 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   verifier-voix.py sans erreur, calculs contrôlés), À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni rendu avant son « go ».
 - [x] 16/12 (mère n° 7) : lot 8 : « Go voix 66-74 » de Frédéric, sans retouche ; socle : 18 voix JSON `margo-pe-cm2-*`, 135 WAV Julie −6 (ignorés),
   instants, séries `margo-pe-cm2[-paysage]` ; 12 → 20/02/2029 RÉSERVÉ. Consignes `consignes-filles-lot8.md` (O 66-70, P 71-74).
+- [x] 16/12 21 h 15 (mère n° 7) : lot 4, épisodes 30-34 branchés en local (0971b65ba), 10 HD relues, R2 vérifié ; coach après le push. Restent 35-40 (fille H).
