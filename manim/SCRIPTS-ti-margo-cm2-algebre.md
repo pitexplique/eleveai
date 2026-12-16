@@ -23,7 +23,7 @@ Règles suivies (les mêmes qu'aux lots 1 à 6) :
 
 État : « Go voix 58-65 » de Frédéric le 16/12/2026, sans retouche. Socle fait (voix, instants, séries) ; films à écrire.
 
-Séries prévues : `margo-al-cm2` (shorts) et `margo-al-cm2-paysage`. YouTube : une paire par jour, du 04/02/2029 au 11/02/2029 (pré-réservé).
+Séries prévues : `margo-al-cm2` (shorts) et `margo-al-cm2-paysage`. YouTube : une paire par jour, du 04/02/2029 au 11/02/2029 (RÉSERVÉ).
 Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 58 à 65.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |
