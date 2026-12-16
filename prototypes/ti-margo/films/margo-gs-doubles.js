@@ -13,7 +13,7 @@ FILMS['doubles']=function(outils){
   const mq=m('01-question'), tG=mq('Trois'), tD=mq('trois',2), tComb=mq('Combien');
   const mr=m('01b-reponse'), D=[mr('Trois'),mr('quatre'),mr('cinq'),mr('six')], tTT=mr('Trois',2), tT2=mr('trois',3), tS=mr('six',2), tSeule=mr('Trois',4), tHuit=mr('huit'), tQQ=mr('quatre',2), tVol=r+DUR['01b-reponse']+.1;
   const mc=m('02-commentaire'), tComC=mc('combien'), tDe=mc('deux'), tDe2=mc('deux',2), tCi=mc('cinq'), tCi2=mc('cinq',2), tEcrivez=mc('Écrivez');
-  const finTitre=m0('Elle')-.3, GRIS='#868e96';
+  const finTitre=m0('Regarde')-.3, GRIS='#868e96';
 
   /* ---------- dessins locaux (suffixe CC) ---------- */
   function feuilleCC(c){ c.fillStyle='#b2f2bb'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#69db7c'; c.beginPath(); c.ellipse(528,370,760,470,-.12,0,7); c.fill(); c.strokeStyle='#40c057'; c.lineWidth=14; c.beginPath(); c.moveTo(-200,470); c.quadraticCurveTo(528,400,1256,250); c.stroke(); c.lineWidth=7; for(let k=0;k<7;k++){ const x=-40+k*190, y=455-k*26; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+60,y-130,x+190,y-300); c.moveTo(x,y); c.quadraticCurveTo(x+90,y+110,x+240,y+260); c.stroke(); } }
