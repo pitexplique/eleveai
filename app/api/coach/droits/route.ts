@@ -1,7 +1,7 @@
 // /api/coach/droits — l'élève connecté est-il limité aux questions offertes du jour ?
 // ⭐ 05/12/2026 (Frédéric : « oui, limiter ») : un compte courriel d'élève SANS
 // abonnement a les mêmes 10 questions par jour qu'un visiteur.
-// ⛔ Jamais un élève de classe (code de son professeur), jamais un prof, jamais
+// ⛔ Jamais un élève de classe (code de son professeur), jamais un prof ni un AED/AESH VALIDÉ, jamais
 //    un abonné ni un enfant relié par un parent abonné.
 // ⛔ Rien avant l'ouverture de la vente : `limitesGratuitActives()`
 //    (lib/server/droitsSuivi.ts). Toute erreur répond « pas limité ».

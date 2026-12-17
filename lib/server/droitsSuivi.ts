@@ -15,6 +15,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { estAdresseAcademique, QUOTAS_IA } from "@/lib/tarifs";
 import { VENTE } from "@/lib/legal/editeur";
 import { accesEnCours, enfantsCouverts, lireAbonnement } from "./abonnement";
+import { estAdresseAcademique as estAdresseDeProf } from "./classesProf";
 import { ETABLISSEMENT_INDEPENDANT } from "./session";
 
 export type Formule = "gratuit" | "suivi";
@@ -96,6 +97,29 @@ export function limitesGratuitActives(): boolean {
   return VENTE.ouverte || process.env.MODELE_SUIVI_TEST === "1";
 }
 
+/** Les profils qui échappent aux limites, une fois le compte validé. */
+const PROFILS_ENCADRANTS = new Set(["prof", "aed", "principal"]);
+
+/**
+ * ⭐ 17/12/2026 — LE PROFIL NE SUFFIT PLUS (Frédéric : « corrige la limite des 10
+ * questions maintenant »). `type_utilisateur` se choisit librement à l'inscription
+ * et dans « Mon compte » : un élève n'avait qu'à cocher « AED/AESH ». Il faut un
+ * compte VALIDÉ, avec la même règle que « Mes classes » (profDuJeton) : adresse
+ * académique, ou `prof_valide`. Lu en base à chaque fois : une validation compte
+ * tout de suite, sans se reconnecter.
+ * ⛔ Base en panne : on répond « validé », un vrai prof n'est jamais bloqué.
+ */
+async function compteEncadrantValide(admin: SupabaseClient, codeUtilisateur: string): Promise<boolean> {
+  if (!codeUtilisateur.startsWith("EMAIL-")) return false;
+  const { data, error } = await admin
+    .from("users_email")
+    .select("email, prof_valide")
+    .eq("id", codeUtilisateur.slice("EMAIL-".length))
+    .maybeSingle();
+  if (error) return true;
+  return Boolean(data && (data.prof_valide === true || estAdresseDeProf(data.email)));
+}
+
 /**
  * Le tableau de bord de cette session est-il limité ?
  * ⛔ Seulement un compte courriel (INDEPENDANT) d'élève sans Suivi. Un élève de
@@ -108,7 +132,12 @@ export async function tableauDeBordLimite(
 ): Promise<boolean> {
   if (!limitesGratuitActives()) return false;
   if (session.code_etablissement !== ETABLISSEMENT_INDEPENDANT) return false;
-  if (session.type_utilisateur === "prof" || session.type_utilisateur === "aed" || session.type_utilisateur === "principal") return false;
+  if (
+    PROFILS_ENCADRANTS.has(session.type_utilisateur ?? "") &&
+    (await compteEncadrantValide(admin, session.code_utilisateur))
+  ) {
+    return false;
+  }
   const d = await droitsDeLEleve(admin, session.code_etablissement, session.code_utilisateur);
   return d.formule === "gratuit";
 }
