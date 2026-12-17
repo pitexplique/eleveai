@@ -87,12 +87,12 @@ FILMS['diviser-4-8']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDV38(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDV38(c,T,parts,x,y,taille,o);
     const enR=T>=r&&T<com;
     merDV38(c,T);
-    if(T<q){ plongeurDV38(c,135,690,1.2); poulpeDV38(c,650,412,1.05,T); et(m0('poulpe'),'le poulpe',210,70,58,BLEU); et(m0('huit'),'8 bras',925,70,60,ORANGE,{maxW:220}); et(m0('mille'),T>=m0('ventouses')?`1${NBSP}600 ventouses`:`1${NBSP}600`,650,660,64,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T<q){ plongeurDV38(c,135,690,1.2); poulpeDV38(c,650,412,1.05,T); et(m0('poulpe'),'le poulpe',210,70,58,BLEU); et(m0('huit'),'8 bras',925,70,60,ORANGE,{maxW:220}); et(m0('mille'),T>=m0('ventouses')?`1${NBSP}600 ventouses`:`1${NBSP}600`,650,650,60,ROSE,{lueur:1}); tab.maj(); return; }
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,200,70,58,ORANGE); poulpeDV38(c,XG,385,1.02,T,{coul:'#e8590c',fonce:'#8a2c00'}); et(mc('géant'),'un poulpe géant',760,70,54,BLEU); if(T>=mc('deux')) fo([[mc('deux'),`2${NBSP}000 ventouses`],[mc('Combien'),' ÷ 8 = ?',ROSE]],XG,650,62,{lueur:1}); tab.maj(); return; }
-    if(!enR){ poulpeDV38(c,XG,385,1.1,T); et(q,`1${NBSP}600 ventouses, 8 bras`,XG,70,58,BLEU); fo([[mq('Combien'),`1${NBSP}600 ÷ 8 = ?`]],XG,655,72,{coul:ROSE,lueur:1}); tab.maj(); return; }
+    if(!enR){ poulpeDV38(c,XG,385,1.1,T); et(q,`1${NBSP}600 ventouses, 8 bras`,XG,70,58,BLEU); fo([[mq('Combien'),`1${NBSP}600 ÷ 8 = ?`]],XG,646,66,{coul:ROSE,lueur:1}); tab.maj(); return; }
     const a=mr('Huit'), b=mr('quatre'), d=mr('deux'), tX=mr('soustrait')-.25; poulpeDV38(c,XG,448,.9,T,{vifs:T>=d?1:T>=b?2:T>=a?4:8}); c.fillStyle='rgba(8,50,84,.62)'; c.fillRect(0,0,1056,212);
-    chaineDV38(c,T,[[r,`1${NBSP}600`],[a,'800'],[b,'400'],[d,'200']],XG,155,64,262);
-    if(T<tX){ if(T<mr('Deux',2)) et(mr('trois'),'trois moitiés',XG,655,62,ROSE); else et(mr('Deux',2),'200 ventouses par bras',XG,655,62,VERT,{lueur:1}); } et(tX,`✗ B : 1${NBSP}600 − 8`,255,660,46,ROUGE,{maxW:470}); et(mr("s'arrête")-.2,'✗ C : deux moitiés, ÷ 4',765,660,46,ROUGE,{maxW:530});
+    chaineDV38(c,T,[[r,`1${NBSP}600`],[a,'800'],[b,'400'],[d,'200']],XG,155,62,256);
+    if(T<tX){ if(T<mr('Deux',2)) et(mr('trois'),'trois moitiés',XG,655,62,ROSE); else et(mr('Deux',2),'200 ventouses par bras',XG,650,58,VERT,{lueur:1}); } et(tX,`✗ B : 1${NBSP}600 − 8`,255,660,46,ROUGE,{maxW:470}); et(mr("s'arrête")-.2,'✗ C : deux moitiés, ÷ 4',765,660,46,ROUGE,{maxW:530});
     tab.maj();
   }
 
