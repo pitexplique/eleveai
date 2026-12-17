@@ -1542,8 +1542,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["5e/mon-cahier-de-vacances-5e.pdf", "5e/corrige-5e.pdf"],
     ["4e/mon-cahier-de-vacances-4e.pdf", "4e/corrige-4e.pdf"],
     ["3e/mon-cahier-de-vacances-3e.pdf", "3e/corrige-3e.pdf"],
-    // 17/12 : « Maths et français », de la Petite section à la 6e.
-    ...["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e"].map((c): [string, string] => {
+    // 17/12 : « Maths et français », de la Petite section à la 3e.
+    ...["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e"].map((c): [string, string] => {
       const dossier = c === "6e" ? "6e-maths" : c;
       return [`${dossier}/mon-cahier-maths-francais-${c}.pdf`, `${dossier}/corrige-maths-francais-${c}.pdf`];
     }),

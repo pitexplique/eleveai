@@ -133,9 +133,9 @@ const PDFS = [
 ];
 
 /* ⭐ 17/12/2026, Frédéric : « non pas maths mais maths et français ». De la Petite section à
-   la 6e, chaque classe a DEUX cahiers : maths seul, et maths + français (une feuille par
+   la 3e, chaque classe a DEUX cahiers : maths seul, et maths + français (une feuille par
    jour, maths au recto, français au verso ; `python manim/cahier_mf_<classe>.py`). */
-const MATHS_FRANCAIS = ["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e"];
+const MATHS_FRANCAIS = ["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e"];
 
 /* Les adresses d'un cahier : le dossier vient de `href`, la classe de `id` (« gs-pdf »). */
 function liens(c: (typeof PDFS)[number]) {
@@ -202,7 +202,7 @@ export default function CahiersVacancesIndexPage() {
           </h2>
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Une page par jour, de gros caractères, des étoiles à colorier, une médaille par semaine et
-            un diplôme à la fin. De la Petite section à la 6e, tu choisis : maths seules, ou maths et
+            un diplôme à la fin. De la Petite section à la 3e, tu choisis : maths seules, ou maths et
             français (une feuille par jour, recto verso).
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
