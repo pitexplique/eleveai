@@ -28005,5 +28005,203 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_quantite&display=simple"
+ },
+ "margo-nd-cm2-lire-decimal": {
+  "fichier": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-paysage-miniature.vignette.webp",
+  "titre": "La cagette de la vendangeuse : lire et écrire un décimal — Ti Margo — épisode 10 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple"
+ },
+ "margo-nd-cm2-lire-decimal-short": {
+  "fichier": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-short.mp4",
+  "poster": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-short-miniature.vignette.webp",
+  "titre": "La luge : lire et écrire un décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple"
+ },
+ "margo-nd-cm2-fraction-decimale": {
+  "fichier": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-paysage-miniature.vignette.webp",
+  "titre": "La peinture du carrossier : fraction décimale, nombre décimal — Ti Margo — épisode 11 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple"
+ },
+ "margo-nd-cm2-fraction-decimale-short": {
+  "fichier": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-short.mp4",
+  "poster": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-short-miniature.vignette.webp",
+  "titre": "La fourmi : fraction décimale, nombre décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple"
+ },
+ "margo-nd-cm2-somme-fractions": {
+  "fichier": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les chariots de la blanchisseuse : décomposer un décimal — Ti Margo — épisode 12 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple"
+ },
+ "margo-nd-cm2-somme-fractions-short": {
+  "fichier": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-short.mp4",
+  "poster": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-short-miniature.vignette.webp",
+  "titre": "Le saut en hauteur : décomposer un décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple"
+ },
+ "margo-nd-cm2-comparer-fractions": {
+  "fichier": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les réservoirs de la pompière : comparer des fractions décimales — Ti Margo — épisode 13 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple"
+ },
+ "margo-nd-cm2-comparer-fractions-short": {
+  "fichier": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-short.mp4",
+  "poster": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-short-miniature.vignette.webp",
+  "titre": "L'aviron : comparer des fractions décimales — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple"
+ },
+ "margo-nd-cm2-ranger-fractions": {
+  "fichier": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les fromages de l'affineur : ranger des fractions décimales — Ti Margo — épisode 14 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_ordonner&display=simple"
+ },
+ "margo-nd-cm2-ranger-fractions-short": {
+  "fichier": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-short.mp4",
+  "poster": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-short-miniature.vignette.webp",
+  "titre": "Les mangues : ranger des fractions décimales — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_ordonner&display=simple"
+ },
+ "margo-nd-cm2-diviser-10-100-1000": {
+  "fichier": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-paysage-miniature.vignette.webp",
+  "titre": "Les colis du coursier : diviser par 10, 100 ou 1 000 — Ti Margo — épisode 15 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_diviser_puissance_dix&display=simple"
+ },
+ "margo-nd-cm2-diviser-10-100-1000-short": {
+  "fichier": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-short.mp4",
+  "poster": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-short-miniature.vignette.webp",
+  "titre": "Les dix cyclistes : diviser par 10, 100 ou 1 000 — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_diviser_puissance_dix&display=simple"
+ },
+ "margo-nd-cm2-valeur-chiffre": {
+  "fichier": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-paysage-miniature.vignette.webp",
+  "titre": "La dent de la prothésiste : la valeur d'un chiffre — Ti Margo — épisode 16 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple"
+ },
+ "margo-nd-cm2-valeur-chiffre-short": {
+  "fichier": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-short.mp4",
+  "poster": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-short-miniature.vignette.webp",
+  "titre": "Le patinage de vitesse : la valeur d'un chiffre — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple"
+ },
+ "margo-nd-cm2-comparer-decimaux": {
+  "fichier": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Le pont du camionneur : comparer des nombres décimaux — Ti Margo — épisode 17 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple"
+ },
+ "margo-nd-cm2-comparer-decimaux-short": {
+  "fichier": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-short.mp4",
+  "poster": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-short-miniature.vignette.webp",
+  "titre": "Le triple saut : comparer des nombres décimaux — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple"
+ },
+ "margo-nd-cm2-ranger-decimaux": {
+  "fichier": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-paysage-miniature.vignette.webp",
+  "titre": "L'huile de l'oléicultrice : ranger des nombres décimaux — Ti Margo — épisode 18 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple"
+ },
+ "margo-nd-cm2-ranger-decimaux-short": {
+  "fichier": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-short.mp4",
+  "poster": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-short-miniature.vignette.webp",
+  "titre": "Les saumons : ranger des nombres décimaux — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple"
+ },
+ "margo-nd-cm2-arrondir": {
+  "fichier": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-paysage-miniature.vignette.webp",
+  "titre": "L'écluse de l'éclusier : arrondir un nombre décimal — Ti Margo — épisode 19 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple"
+ },
+ "margo-nd-cm2-arrondir-short": {
+  "fichier": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-short.mp4",
+  "poster": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-short-miniature.vignette.webp",
+  "titre": "Le requin-baleine : arrondir un nombre décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple"
+ },
+ "margo-nd-cm2-decimaux-defi": {
+  "fichier": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-paysage-miniature.vignette.webp",
+  "titre": "Le canot de la sauveteuse : un défi sur les décimaux — Ti Margo — épisode 20 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
+ },
+ "margo-nd-cm2-decimaux-defi-short": {
+  "fichier": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-short-miniature.vignette.webp",
+  "titre": "Le javelot : un défi sur les décimaux — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
  }
 }

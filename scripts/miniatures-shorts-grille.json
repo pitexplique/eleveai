@@ -9657,5 +9657,279 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-nd-cm2-lire-decimal-short": {
+    "question": [
+      "48 secondes",
+      "et 35 millièmes :"
+    ],
+    "accroche": "COMMENT L'ÉCRIRE ?",
+    "calcul": [
+      [
+        "48,035 s ?",
+        "jaune",
+        110
+      ],
+      [
+        "48,35 s ?",
+        "jaune",
+        110
+      ],
+      [
+        "48,305 s ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-fraction-decimale-short": {
+    "question": [
+      "7/10 de cm,",
+      "en décimal :"
+    ],
+    "accroche": "QUEL NOMBRE ?",
+    "calcul": [
+      [
+        "0,07 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "0,7 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "0,007 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-somme-fractions-short": {
+    "question": [
+      "2,05 mètres,",
+      "en somme :"
+    ],
+    "accroche": "QUELLE SOMME ?",
+    "calcul": [
+      [
+        "2 + 5/10 ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 + 5/1000 ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 + 5/100 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-comparer-fractions-short": {
+    "question": [
+      "Maya : 7/10 s,",
+      "Sarah : 75/100 s"
+    ],
+    "accroche": "QUI A LE PLUS D'AVANCE ?",
+    "calcul": [
+      [
+        "Sarah ?",
+        "jaune",
+        110
+      ],
+      [
+        "Maya ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-ranger-fractions-short": {
+    "question": [
+      "Trois mangues,",
+      "en kilos :"
+    ],
+    "accroche": "LA PLUS LOURDE ?",
+    "calcul": [
+      [
+        "3/10 ?",
+        "jaune",
+        110
+      ],
+      [
+        "312/1000 ?",
+        "jaune",
+        110
+      ],
+      [
+        "27/100 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-diviser-10-100-1000-short": {
+    "question": [
+      "38,5 km",
+      "pour 10 cyclistes :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "385 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "0,385 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "3,85 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-valeur-chiffre-short": {
+    "question": [
+      "34,08 secondes"
+    ],
+    "accroche": "QUE VAUT LE 8 ?",
+    "calcul": [
+      [
+        "8 dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "8 centièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "8 unités ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-comparer-decimaux-short": {
+    "question": [
+      "Tom : 14,8 m,",
+      "Léo : 14,75 m"
+    ],
+    "accroche": "QUI SAUTE LE PLUS LOIN ?",
+    "calcul": [
+      [
+        "Léo ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ],
+      [
+        "Tom ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-ranger-decimaux-short": {
+    "question": [
+      "Trois saumons :",
+      "3,5 ; 3,05 ; 3,15"
+    ],
+    "accroche": "ORDRE CROISSANT ?",
+    "calcul": [
+      [
+        "3,05 ; 3,15 ; 3,5 ?",
+        "jaune",
+        85
+      ],
+      [
+        "3,5 ; 3,15 ; 3,05 ?",
+        "jaune",
+        85
+      ],
+      [
+        "3,15 ; 3,05 ; 3,5 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-arrondir-short": {
+    "question": [
+      "Un requin-baleine :",
+      "11,7 m"
+    ],
+    "accroche": "ARRONDI AU MÈTRE ?",
+    "calcul": [
+      [
+        "11 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "11,7 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-nd-cm2-decimaux-defi-short": {
+    "question": [
+      "Entre 45 et 46 m,",
+      "dixièmes : 7, centièmes : 2"
+    ],
+    "accroche": "QUELLE DISTANCE ?",
+    "calcul": [
+      [
+        "46,72 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "45,27 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "45,72 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

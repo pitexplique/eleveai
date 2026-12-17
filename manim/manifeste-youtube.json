@@ -176719,6 +176719,1525 @@
         "nature-ecologie",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-nd-cm2-lire-decimal",
+      "pas_avant": "2028-12-18",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_lire",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-paysage-miniature.png",
+      "titre": "La cagette de la vendangeuse : lire et écrire un décimal — Ti Margo — épisode 10 · Maths CM2",
+      "accroche": "Rose est vendangeuse : elle coupe les grappes de raisin, une à une. Au bout du rang, une balance pèse sa cagette : 12,375 kg.\n\nDans cette vidéo :\n• 12,375, c'est 12 unités et 375 millièmes\n• un zéro garde la place d'un rang vide : 9,08\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple\n\n🦎 Épisode 10 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La cagette de la vendangeuse"
+        ],
+        [
+          "00:13",
+          "Lire 12,375"
+        ],
+        [
+          "00:28",
+          "Le rang des millièmes"
+        ],
+        [
+          "00:41",
+          "Le zéro garde la place"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire un nombre décimal",
+        "écrire un nombre décimal",
+        "millièmes",
+        "partie entière",
+        "vendangeuse",
+        "raisin",
+        "luge",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Une cagette pèse 8 unités et 46 millièmes. Comment s'écrit ce nombre ?",
+          "choix": [
+            "8,46",
+            "8,046",
+            "8,406"
+          ],
+          "reponse": 1,
+          "explication": "46 millièmes : trois chiffres après la virgule, et le 6 tombe au rang des millièmes. A écrit 46 centièmes, et C écrit 406 millièmes !"
+        },
+        {
+          "t": "01:40",
+          "question": "Une cagette pèse 15,07 kg. Comment le dire en unités ?",
+          "choix": [
+            "15 unités et 7 dixièmes",
+            "15 unités et 7 millièmes",
+            "15 unités et 7 centièmes"
+          ],
+          "reponse": 2,
+          "explication": "Le 0 est aux dixièmes, et le 7 au deuxième rang après la virgule : les centièmes. A oublie le zéro, et B va trop loin !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-lire-decimal-short",
+      "pas_avant": "2028-12-18",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_lire",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-lire-decimal",
+      "fichier": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-short.mp4",
+      "miniature": "cm2/maths/ti-margo/10-cm2-lire-decimal/eleveai-maths-margo-nd-cm2-lire-decimal-short-miniature.png",
+      "titre": "La luge : lire et écrire un décimal — CM2 #Shorts",
+      "accroche": "En luge, le chrono est si précis qu'il compte les millièmes de seconde !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : comment écris-tu 48 secondes et 7 millièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "lire un nombre décimal",
+        "écrire un nombre décimal",
+        "millièmes",
+        "partie entière",
+        "vendangeuse",
+        "raisin",
+        "luge",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "En luge, le chrono est si précis qu'il compte les millièmes de seconde ! Mon temps : 48 secondes et 35 millièmes. Comment l'écrire ?",
+          "choix": [
+            "48,035",
+            "48,35",
+            "48,305"
+          ],
+          "reponse": 0,
+          "explication": "35 millièmes : trois chiffres après la virgule, 0, 3 et 5. B écrit 35 centièmes, et C écrit 305 millièmes !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-fraction-decimale",
+      "pas_avant": "2028-12-19",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_fraction",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-paysage-miniature.png",
+      "titre": "La peinture du carrossier : fraction décimale, nombre décimal — Ti Margo — épisode 11 · Maths CM2",
+      "accroche": "Hugo est carrossier : il répare les voitures cabossées, puis il les repeint. Sa jauge mesure l'épaisseur de la peinture, en millimètres.\n\nDans cette vidéo :\n• sur 10, un chiffre après la virgule ; sur 100, deux ; sur 1 000, trois\n• 100 centièmes font une unité : 245/100 = 2,45\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple\n\n🦎 Épisode 11 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La peinture du carrossier"
+        ],
+        [
+          "00:12",
+          "Une couche de 35/100 mm"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction décimale",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "carrossier",
+        "voiture",
+        "fourmi",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "La couche de vernis mesure 4/1000 de millimètre. Quel nombre décimal ?",
+          "choix": [
+            "0,04",
+            "0,4",
+            "0,004"
+          ],
+          "reponse": 2,
+          "explication": "Sur 1 000 : trois chiffres après la virgule, 0, 0 et 4. A, ce sont 4 centièmes, et B, 4 dixièmes !"
+        },
+        {
+          "t": "01:31",
+          "question": "La couche d'apprêt mesure 1,06 mm. Quelle fraction décimale ?",
+          "choix": [
+            "106/100",
+            "16/100",
+            "106/10"
+          ],
+          "reponse": 0,
+          "explication": "Deux chiffres après la virgule : des centièmes. 1,06 = 106/100. B oublie l'unité, et C prend des dixièmes : ce serait 10,6 !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-fraction-decimale-short",
+      "pas_avant": "2028-12-19",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_fraction",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-fraction-decimale",
+      "fichier": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-short.mp4",
+      "miniature": "cm2/maths/ti-margo/11-cm2-fraction-decimale/eleveai-maths-margo-nd-cm2-fraction-decimale-short-miniature.png",
+      "titre": "La fourmi : fraction décimale, nombre décimal — CM2 #Shorts",
+      "accroche": "Une fourmi marche le long de ma règle. Elle mesure 7 millimètres : 7/10 de centimètre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une autre fourmi mesure 5/10 de centimètre. Écris-le en nombre décimal ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_fraction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "fraction décimale",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "carrossier",
+        "voiture",
+        "fourmi",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Une fourmi marche le long de ma règle. Elle mesure 7 millimètres : 7/10 de centimètre. 7/10 de centimètre, en nombre décimal ?",
+          "choix": [
+            "0,07",
+            "0,7",
+            "0,007"
+          ],
+          "reponse": 1,
+          "explication": "Sur 10 : un seul chiffre après la virgule, 0,7 centimètre ! A, ce sont des centièmes, et C, des millièmes."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-somme-fractions",
+      "pas_avant": "2028-12-20",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_somme_fractions",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-paysage-miniature.png",
+      "titre": "Les chariots de la blanchisseuse : décomposer un décimal — Ti Margo — épisode 12 · Maths CM2",
+      "accroche": "Anaïs est blanchisseuse : elle lave, sèche et plie le linge des hôtels et des hôpitaux. Elle pèse chaque chariot : 35,78 kg.\n\nDans cette vidéo :\n• 35,78 = 35 + 7/10 + 8/100\n• un zéro ne compte rien : on ne l'écrit pas dans la somme\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple\n\n🦎 Épisode 12 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les chariots de la blanchisseuse"
+        ],
+        [
+          "00:11",
+          "Découper 35,78"
+        ],
+        [
+          "00:23",
+          "Dixièmes et centièmes"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "décomposer un nombre décimal",
+        "somme de fractions décimales",
+        "dixièmes",
+        "centièmes",
+        "blanchisseuse",
+        "linge",
+        "saut en hauteur",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Un chariot de serviettes pèse 14,07 kg. Quelle somme est égale ?",
+          "choix": [
+            "14 + 7/100",
+            "14 + 7/10",
+            "14 + 7/1000"
+          ],
+          "reponse": 0,
+          "explication": "Le 0 est aux dixièmes, le 7 aux centièmes. B met le 7 aux dixièmes, et C le met aux millièmes !"
+        },
+        {
+          "t": "01:26",
+          "question": "Anaïs note : 6 + 3/10 + 2/100 + 5/1000. Quel nombre ?",
+          "choix": [
+            "6,523",
+            "6,325",
+            "6,352"
+          ],
+          "reponse": 1,
+          "explication": "3 aux dixièmes, 2 aux centièmes, 5 aux millièmes. A lit les fractions à l'envers, et C échange les centièmes et les millièmes !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-somme-fractions-short",
+      "pas_avant": "2028-12-20",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_somme_fractions",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-somme-fractions",
+      "fichier": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-short.mp4",
+      "miniature": "cm2/maths/ti-margo/12-cm2-somme-fractions/eleveai-maths-margo-nd-cm2-somme-fractions-short-miniature.png",
+      "titre": "Le saut en hauteur : décomposer un décimal — CM2 #Shorts",
+      "accroche": "Au saut en hauteur, la barre est à 2,05 mètres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la barre monte à 2,12 m. Écris-le en somme de fractions ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "décomposer un nombre décimal",
+        "somme de fractions décimales",
+        "dixièmes",
+        "centièmes",
+        "blanchisseuse",
+        "linge",
+        "saut en hauteur",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Au saut en hauteur, la barre est à 2,05 mètres ! Quelle somme est égale à 2,05 ?",
+          "choix": [
+            "2 + 5/10",
+            "2 + 5/1000",
+            "2 + 5/100"
+          ],
+          "reponse": 2,
+          "explication": "Le 0 est aux dixièmes, le 5 aux centièmes. A oublie le zéro, et B va jusqu'aux millièmes !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-comparer-fractions",
+      "pas_avant": "2028-12-21",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale_comparer",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-paysage-miniature.png",
+      "titre": "Les réservoirs de la pompière : comparer des fractions décimales — Ti Margo — épisode 13 · Maths CM2",
+      "accroche": "Clara est pompière. Dans son camion, deux réservoirs d'eau : le premier est rempli aux 7/10, le second aux 65/100.\n\nDans cette vidéo :\n• je donne le même dénominateur : 7/10 = 70/100, plus que 65/100\n• pour encadrer, je passe au décimal : 347/100 = 3,47, entre 3 et 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple\n\n🦎 Épisode 13 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les réservoirs de la pompière"
+        ],
+        [
+          "00:10",
+          "Deux réservoirs d'eau"
+        ],
+        [
+          "00:33",
+          "Encadrer 347/100"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des fractions décimales",
+        "encadrer une fraction",
+        "même dénominateur",
+        "pompière",
+        "camion de pompiers",
+        "aviron",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Le tuyau rouge fait 4/10 de kilomètre, le jaune 38/100, le bleu 405/1000. Lequel est le plus long ?",
+          "choix": [
+            "le rouge",
+            "le jaune",
+            "le bleu"
+          ],
+          "reponse": 2,
+          "explication": "En millièmes : 400, 380 et 405. Le bleu est le plus long. A n'a que 400 millièmes, et B est le plus court !"
+        },
+        {
+          "t": "01:27",
+          "question": "La grande échelle monte à 256/10 de mètre. Entre quels entiers ?",
+          "choix": [
+            "256 et 257",
+            "25 et 26",
+            "2 560 et 2 561"
+          ],
+          "reponse": 1,
+          "explication": "256/10 = 25,6 : entre 25 et 26 mètres. A oublie la virgule, et C multiplie par 10 au lieu de diviser !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-comparer-fractions-short",
+      "pas_avant": "2028-12-21",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-comparer-fractions",
+      "fichier": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-short.mp4",
+      "miniature": "cm2/maths/ti-margo/13-cm2-comparer-fractions/eleveai-maths-margo-nd-cm2-comparer-fractions-short-miniature.png",
+      "titre": "L'aviron : comparer des fractions décimales — CM2 #Shorts",
+      "accroche": "À l'aviron, j'arrive le dernier. Maya a 7/10 de seconde d'avance sur moi, et Sarah 75/100.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : qui rame le plus loin, 3/10 de kilomètre ou 301/1000 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "comparer des fractions décimales",
+        "encadrer une fraction",
+        "même dénominateur",
+        "pompière",
+        "camion de pompiers",
+        "aviron",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "À l'aviron, j'arrive le dernier. Maya a 7/10 de seconde d'avance sur moi, et Sarah 75/100. Qui a le plus d'avance ?",
+          "choix": [
+            "Sarah",
+            "Maya",
+            "elles ont autant d'avance"
+          ],
+          "reponse": 0,
+          "explication": "7/10 = 70/100 : moins que 75/100. Sarah a le plus d'avance ! B et C n'ont pas tout mis en centièmes."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-ranger-fractions",
+      "pas_avant": "2028-12-22",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale_ordonner",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-paysage-miniature.png",
+      "titre": "Les fromages de l'affineur : ranger des fractions décimales — Ti Margo — épisode 14 · Maths CM2",
+      "accroche": "Louis est affineur : dans sa cave fraîche, il retourne et brosse les fromages, jour après jour. Trois petits fromages pèsent 3/10, 28/100 et 305/1000 de kilo.\n\nDans cette vidéo :\n• je donne le même dénominateur : 3/10 = 300/1000\n• puis je compare les numérateurs\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_ordonner&display=simple\n\n🦎 Épisode 14 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fromages de l'affineur"
+        ],
+        [
+          "00:11",
+          "Trois petits fromages"
+        ],
+        [
+          "00:22",
+          "Tout en millièmes"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger des fractions décimales",
+        "ordre croissant",
+        "millièmes",
+        "affineur",
+        "fromage",
+        "mangues",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Trois tommes pèsent 125/100, 12/10 et 1300/1000 de kilo. Laquelle est la plus légère ?",
+          "choix": [
+            "12/10",
+            "1300/1000",
+            "125/100"
+          ],
+          "reponse": 0,
+          "explication": "12/10 = 1,2 ; 125/100 = 1,25 ; 1300/1000 = 1,3. La plus légère : 12/10. B a le plus grand numérateur, mais c'est la plus lourde !"
+        },
+        {
+          "t": "01:25",
+          "question": "Du plus léger au plus lourd, quel est le bon ordre ?",
+          "choix": [
+            "6/10 ; 55/100 ; 610/1000",
+            "610/1000 ; 6/10 ; 55/100",
+            "55/100 ; 6/10 ; 610/1000"
+          ],
+          "reponse": 2,
+          "explication": "En millièmes : 550, 600 et 610. A garde l'ordre de l'énoncé, et B range du plus lourd au plus léger !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-ranger-fractions-short",
+      "pas_avant": "2028-12-22",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "fraction_decimale_ordonner",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-ranger-fractions",
+      "fichier": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-short.mp4",
+      "miniature": "cm2/maths/ti-margo/14-cm2-ranger-fractions/eleveai-maths-margo-nd-cm2-ranger-fractions-short-miniature.png",
+      "titre": "Les mangues : ranger des fractions décimales — CM2 #Shorts",
+      "accroche": "J'ai cueilli trois mangues. Elles pèsent 3/10, 312/1000 et 27/100 de kilo.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : range mes trois mangues, de la plus légère à la plus lourde ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_ordonner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "ranger des fractions décimales",
+        "ordre croissant",
+        "millièmes",
+        "affineur",
+        "fromage",
+        "mangues",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai cueilli trois mangues. Elles pèsent 3/10, 312/1000 et 27/100 de kilo. Laquelle est la plus lourde ?",
+          "choix": [
+            "3/10",
+            "312/1000",
+            "27/100"
+          ],
+          "reponse": 1,
+          "explication": "En millièmes : 300, 312 et 270. 312/1000, la plus lourde ! A est un peu plus légère, et C est la plus légère."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-diviser-10-100-1000",
+      "pas_avant": "2028-12-23",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_diviser_puissance_dix",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-paysage-miniature.png",
+      "titre": "Les colis du coursier : diviser par 10, 100 ou 1 000 — Ti Margo — épisode 15 · Maths CM2",
+      "accroche": "Yanis est coursier à vélo : il livre des colis dans toute la ville, en pédalant. Il partage 45,6 kg de livres en 10 colis égaux.\n\nDans cette vidéo :\n• diviser par 10, c'est rendre chaque chiffre 10 fois plus petit\n• chaque chiffre glisse vers la droite : 45,6 ÷ 10 = 4,56\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_diviser_puissance_dix&display=simple\n\n🦎 Épisode 15 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colis du coursier"
+        ],
+        [
+          "00:17",
+          "Chaque chiffre glisse"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviser par 10",
+        "diviser par 100",
+        "diviser par 1 000",
+        "tableau de numération",
+        "coursier à vélo",
+        "colis",
+        "cyclisme",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Une palette de 1 000 boîtes pèse 345 kg. Combien de kilos pèse une boîte ?",
+          "choix": [
+            "3,45",
+            "0,345",
+            "34,5"
+          ],
+          "reponse": 1,
+          "explication": "345 ÷ 1 000 : chaque chiffre glisse de 3 rangs, 0,345 kg. A divise par 100, et C par 10 seulement !"
+        },
+        {
+          "t": "01:22",
+          "question": "Pour 100 petits paquets, Yanis a 7,5 kg de papier. Combien de kilos par paquet ?",
+          "choix": [
+            "0,075",
+            "0,75",
+            "0,0075"
+          ],
+          "reponse": 0,
+          "explication": "Divisé par 100 : deux rangs, 0,075 kg par paquet. B ne glisse que d'un rang, et C de trois !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-diviser-10-100-1000-short",
+      "pas_avant": "2028-12-23",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_diviser_puissance_dix",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-diviser-10-100-1000",
+      "fichier": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-short.mp4",
+      "miniature": "cm2/maths/ti-margo/15-cm2-diviser-10-100-1000/eleveai-maths-margo-nd-cm2-diviser-10-100-1000-short-miniature.png",
+      "titre": "Les dix cyclistes : diviser par 10, 100 ou 1 000 — CM2 #Shorts",
+      "accroche": "10 cyclistes se partagent une course de 38,5 kilomètres, en parts égales.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et si nous étions 100 cyclistes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_diviser_puissance_dix&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "diviser par 10",
+        "diviser par 100",
+        "diviser par 1 000",
+        "tableau de numération",
+        "coursier à vélo",
+        "colis",
+        "cyclisme",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "10 cyclistes se partagent une course de 38,5 kilomètres, en parts égales. Combien de kilomètres pour chacun ?",
+          "choix": [
+            "385",
+            "0,385",
+            "3,85"
+          ],
+          "reponse": 2,
+          "explication": "38,5 ÷ 10 : un rang vers la droite, 3,85 kilomètres ! A multiplie par 10, et B divise par 100."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-valeur-chiffre",
+      "pas_avant": "2028-12-24",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_valeur_chiffre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-paysage-miniature.png",
+      "titre": "La dent de la prothésiste : la valeur d'un chiffre — Ti Margo — épisode 16 · Maths CM2",
+      "accroche": "Sonia est prothésiste dentaire : dans son atelier, elle fabrique de fausses dents, au millième de millimètre près. Cette dent mesure 8,436 mm.\n\nDans cette vidéo :\n• la valeur d'un chiffre dépend de son rang\n• dans 8,436 : 4 dixièmes, 3 centièmes, 6 millièmes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple\n\n🦎 Épisode 16 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La dent de la prothésiste"
+        ],
+        [
+          "00:10",
+          "8,436 dans le tableau"
+        ],
+        [
+          "00:22",
+          "Que vaut le 3 ?"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "valeur d'un chiffre",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "tableau de numération",
+        "prothésiste dentaire",
+        "patinage de vitesse",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Une autre dent mesure 7,259 mm. Que vaut le chiffre 5 ?",
+          "choix": [
+            "5 dixièmes",
+            "5 millièmes",
+            "5 centièmes"
+          ],
+          "reponse": 2,
+          "explication": "2 aux dixièmes, 5 aux centièmes, 9 aux millièmes. A prend le premier rang, et B le troisième !"
+        },
+        {
+          "t": "01:16",
+          "question": "Dans quel nombre le chiffre 4 vaut-il 4 millièmes ?",
+          "choix": [
+            "6,014",
+            "6,41",
+            "6,041"
+          ],
+          "reponse": 0,
+          "explication": "Dans 6,014, le 4 est au troisième rang après la virgule : les millièmes. Dans B, il vaut 4 dixièmes, et dans C, 4 centièmes !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-valeur-chiffre-short",
+      "pas_avant": "2028-12-24",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_valeur_chiffre",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-valeur-chiffre",
+      "fichier": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-short.mp4",
+      "miniature": "cm2/maths/ti-margo/16-cm2-valeur-chiffre/eleveai-maths-margo-nd-cm2-valeur-chiffre-short-miniature.png",
+      "titre": "Le patinage de vitesse : la valeur d'un chiffre — CM2 #Shorts",
+      "accroche": "Sur la glace, la patineuse finit son tour en 34,08 secondes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et le chiffre 3, que vaut-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_valeur_chiffre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "valeur d'un chiffre",
+        "dixièmes",
+        "centièmes",
+        "millièmes",
+        "tableau de numération",
+        "prothésiste dentaire",
+        "patinage de vitesse",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Sur la glace, la patineuse finit son tour en 34,08 secondes. Que vaut le chiffre 8 ?",
+          "choix": [
+            "8 dixièmes",
+            "8 centièmes",
+            "8 unités"
+          ],
+          "reponse": 1,
+          "explication": "0 aux dixièmes, 8 aux centièmes : 8 centièmes de seconde ! A oublie le zéro, et C le croit avant la virgule."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-comparer-decimaux",
+      "pas_avant": "2028-12-25",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_comparer",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-paysage-miniature.png",
+      "titre": "Le pont du camionneur : comparer des nombres décimaux — Ti Margo — épisode 17 · Maths CM2",
+      "accroche": "Marc est camionneur. Devant lui, un petit pont : 3,5 tonnes au plus. Son chargement pèse 3,45 tonnes. Peut-il passer ?\n\nDans cette vidéo :\n• je compare la partie entière, puis les dixièmes, puis les centièmes\n• 3,5 = 3,50 : le nombre de chiffres ne compte pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple\n\n🦎 Épisode 17 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pont du camionneur"
+        ],
+        [
+          "00:13",
+          "Le chargement et le pont"
+        ],
+        [
+          "00:24",
+          "Comparer rang par rang"
+        ],
+        [
+          "00:40",
+          "3,5 ou 3,50 ?"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des nombres décimaux",
+        "dixièmes",
+        "centièmes",
+        "plus petit que",
+        "camionneur",
+        "pont",
+        "triple saut",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Deux caisses pèsent 0,305 tonne et 0,35 tonne. Laquelle est la plus lourde ?",
+          "choix": [
+            "0,35",
+            "0,305",
+            "elles pèsent pareil"
+          ],
+          "reponse": 0,
+          "explication": "Aux dixièmes, 3 partout. Aux centièmes : 5, et 0. B a plus de chiffres, mais ce n'est pas ça qui compte, et C se trompe !"
+        },
+        {
+          "t": "01:37",
+          "question": "Quel signe va entre 12,7 et 12,69 ?",
+          "choix": [
+            "<",
+            ">",
+            "="
+          ],
+          "reponse": 1,
+          "explication": "Aux dixièmes : 7, et 6. 12,7 est plus grand que 12,69. A lit 69 et 7 comme des entiers, et C se trompe aussi !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-comparer-decimaux-short",
+      "pas_avant": "2028-12-25",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-comparer-decimaux",
+      "fichier": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-short.mp4",
+      "miniature": "cm2/maths/ti-margo/17-cm2-comparer-decimaux/eleveai-maths-margo-nd-cm2-comparer-decimaux-short-miniature.png",
+      "titre": "Le triple saut : comparer des nombres décimaux — CM2 #Shorts",
+      "accroche": "Au triple saut, Tom saute 14,8 mètres, et Léo 14,75.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : qui saute le plus loin, 14,9 ou 14,89 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "comparer des nombres décimaux",
+        "dixièmes",
+        "centièmes",
+        "plus petit que",
+        "camionneur",
+        "pont",
+        "triple saut",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au triple saut, Tom saute 14,8 mètres, et Léo 14,75. Qui saute le plus loin ?",
+          "choix": [
+            "Léo",
+            "ils sautent pareil",
+            "Tom"
+          ],
+          "reponse": 2,
+          "explication": "14,8 = 14,80. Aux dixièmes : 8, et 7. Tom saute plus loin ! A lit 75 et 8 comme des entiers, sans regarder les rangs."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-ranger-decimaux",
+      "pas_avant": "2028-12-26",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_ordonner",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-paysage-miniature.png",
+      "titre": "L'huile de l'oléicultrice : ranger des nombres décimaux — Ti Margo — épisode 18 · Maths CM2",
+      "accroche": "Amandine est oléicultrice : elle cultive des oliviers, récolte les olives, et en fait de l'huile. Trois bouteilles : 0,75 L, 0,5 L et 0,725 L.\n\nDans cette vidéo :\n• j'écris le même nombre de chiffres après la virgule : 0,5 = 0,500\n• puis je compare rang par rang\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple\n\n🦎 Épisode 18 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'huile de l'oléicultrice"
+        ],
+        [
+          "00:23",
+          "Trois chiffres partout"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger des nombres décimaux",
+        "ordre croissant",
+        "ordre décroissant",
+        "oléicultrice",
+        "huile d'olive",
+        "saumon",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Trois bidons contiennent 2,4 L, 2,38 L et 2,405 L. Lequel contient le plus ?",
+          "choix": [
+            "2,38",
+            "2,405",
+            "2,4"
+          ],
+          "reponse": 1,
+          "explication": "Avec trois chiffres : 2,400, 2,380 et 2,405. A est le plus petit, et C est juste en dessous !"
+        },
+        {
+          "t": "01:29",
+          "question": "De la plus grande récolte à la plus petite, quel est le bon ordre ?",
+          "choix": [
+            "1,09 ; 1,1 ; 1,9",
+            "1,9 ; 1,09 ; 1,1",
+            "1,9 ; 1,1 ; 1,09"
+          ],
+          "reponse": 2,
+          "explication": "Aux dixièmes : 9, 1, 0. A range dans l'autre sens, et B se trompe avec le zéro !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-ranger-decimaux-short",
+      "pas_avant": "2028-12-26",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_ordonner",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-ranger-decimaux",
+      "fichier": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-short.mp4",
+      "miniature": "cm2/maths/ti-margo/18-cm2-ranger-decimaux/eleveai-maths-margo-nd-cm2-ranger-decimaux-short-miniature.png",
+      "titre": "Les saumons : ranger des nombres décimaux — CM2 #Shorts",
+      "accroche": "Trois saumons remontent la rivière en sautant : 3,5 mètres, 3,05 et 3,15.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un quatrième saumon saute 3,1 mètres. Où le ranges-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "ranger des nombres décimaux",
+        "ordre croissant",
+        "ordre décroissant",
+        "oléicultrice",
+        "huile d'olive",
+        "saumon",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Trois saumons remontent la rivière en sautant : 3,5 mètres, 3,05 et 3,15. Quel est l'ordre croissant ?",
+          "choix": [
+            "3,05 ; 3,15 ; 3,5",
+            "3,5 ; 3,15 ; 3,05",
+            "3,15 ; 3,05 ; 3,5"
+          ],
+          "reponse": 0,
+          "explication": "Aux dixièmes : 0, 1, 5. B range dans l'ordre décroissant, et C se trompe avec le zéro."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-arrondir",
+      "pas_avant": "2028-12-27",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_arrondir",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-paysage-miniature.png",
+      "titre": "L'écluse de l'éclusier : arrondir un nombre décimal — Ti Margo — épisode 19 · Maths CM2",
+      "accroche": "Paul est éclusier : il ouvre et ferme les grandes portes de l'écluse, pour faire monter ou descendre les bateaux. L'eau monte à 4,68 m.\n\nDans cette vidéo :\n• je regarde le chiffre juste après le rang voulu\n• de 0 à 4, je garde ; de 5 à 9, je monte\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple\n\n🦎 Épisode 19 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'écluse de l'éclusier"
+        ],
+        [
+          "00:10",
+          "Le niveau de l'eau"
+        ],
+        [
+          "00:31",
+          "Arrondir au dixième"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "arrondir un nombre décimal",
+        "arrondir à l'unité",
+        "arrondir au dixième",
+        "éclusier",
+        "péniche",
+        "requin-baleine",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "La péniche mesure 12,43 mètres. Arrondi au mètre ?",
+          "choix": [
+            "12,4",
+            "13",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "12,43 est avant le milieu, 12,5 : plus près de 12. B monte trop vite, et A arrondit au dixième, pas au mètre !"
+        },
+        {
+          "t": "01:22",
+          "question": "La porte de l'écluse pèse 3,05 tonnes. Arrondi au dixième ?",
+          "choix": [
+            "3,1",
+            "3",
+            "3,5"
+          ],
+          "reponse": 0,
+          "explication": "Entre 3,0 et 3,1. Le chiffre des centièmes est 5 : je monte. B arrondit à l'unité, et C met le 5 aux dixièmes !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-arrondir-short",
+      "pas_avant": "2028-12-27",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_arrondir",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-arrondir",
+      "fichier": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-short.mp4",
+      "miniature": "cm2/maths/ti-margo/19-cm2-arrondir/eleveai-maths-margo-nd-cm2-arrondir-short-miniature.png",
+      "titre": "Le requin-baleine : arrondir un nombre décimal — CM2 #Shorts",
+      "accroche": "Au large de La Réunion, je nage près d'un requin-baleine, un géant tout calme : 11,7 mètres de long !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un autre requin-baleine mesure 9,4 mètres. Arrondi au mètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "arrondir un nombre décimal",
+        "arrondir à l'unité",
+        "arrondir au dixième",
+        "éclusier",
+        "péniche",
+        "requin-baleine",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Au large de La Réunion, je nage près d'un requin-baleine, un géant tout calme : 11,7 mètres de long ! Arrondi au mètre, combien mesure-t-il ?",
+          "choix": [
+            "11",
+            "12",
+            "11,7"
+          ],
+          "reponse": 1,
+          "explication": "Le chiffre des dixièmes, 7, est 5 ou plus : je monte, 12 mètres ! A garde 11, et C n'arrondit pas."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-decimaux-defi",
+      "pas_avant": "2028-12-28",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-paysage-miniature.png",
+      "titre": "Le canot de la sauveteuse : un défi sur les décimaux — Ti Margo — épisode 20 · Maths CM2",
+      "accroche": "Nina est sauveteuse en mer : avec son canot, elle va chercher les bateaux en difficulté. La radio donne la distance d'un voilier en panne, en indices !\n\nDans cette vidéo :\n• j'encadre d'abord, puis je place chaque chiffre à son rang\n• pour trouver un nombre entre deux autres, j'ajoute un zéro : 3,9 = 3,90\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple\n\n🦎 Épisode 20 de Ti Margo d'EleveAI en CM2, série « Les fractions décimales et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le canot de la sauveteuse"
+        ],
+        [
+          "00:13",
+          "Indice 1 : entre 2,4 et 2,5"
+        ],
+        [
+          "00:30",
+          "Trouver la distance"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi sur les nombres décimaux",
+        "intercaler un nombre décimal",
+        "encadrer",
+        "sauveteuse en mer",
+        "canot",
+        "javelot",
+        "nombre mystère",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Un autre bateau est entre 7,2 et 7,3 km, plus près de 7,3. À quelle distance ?",
+          "choix": [
+            "7,28",
+            "7,22",
+            "7,38"
+          ],
+          "reponse": 0,
+          "explication": "7,28 est après le milieu, 7,25 : plus près de 7,3. B est plus près de 7,2, et C est trop loin !"
+        },
+        {
+          "t": "01:30",
+          "question": "Quel nombre est entre 3,9 et 4 ?",
+          "choix": [
+            "3,09",
+            "3,95",
+            "3,5"
+          ],
+          "reponse": 1,
+          "explication": "3,9 = 3,90 : 3,95 est juste après, et avant 4. A est bien plus petit, et C est avant 3,9 !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-nd-cm2-decimaux-defi-short",
+      "pas_avant": "2028-12-28",
+      "notionId": "nombre_decimal",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "decimal_defi",
+      "type": "short",
+      "renvoie_vers": "margo-nd-cm2-decimaux-defi",
+      "fichier": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/20-cm2-decimaux-defi/eleveai-maths-margo-nd-cm2-decimaux-defi-short-miniature.png",
+      "titre": "Le javelot : un défi sur les décimaux — CM2 #Shorts",
+      "accroche": "Mon lancer de javelot est un nombre mystère : entre 45 et 46 mètres. Le chiffre des dixièmes est 7, celui des centièmes est 2.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : invente un nombre entre 45,7 et 45,8 ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "défi sur les nombres décimaux",
+        "intercaler un nombre décimal",
+        "encadrer",
+        "sauveteuse en mer",
+        "canot",
+        "javelot",
+        "nombre mystère",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Mon lancer de javelot est un nombre mystère : entre 45 et 46 mètres. Le chiffre des dixièmes est 7, celui des centièmes est 2. Quelle distance ?",
+          "choix": [
+            "46,72",
+            "45,27",
+            "45,72"
+          ],
+          "reponse": 2,
+          "explication": "Je commence par 45 : 7 aux dixièmes, 2 aux centièmes. A dépasse 46, et B échange les chiffres."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
     }
   ]
 }
