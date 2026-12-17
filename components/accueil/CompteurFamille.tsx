@@ -79,7 +79,7 @@ export function BandeChiffres() {
             visiteurs (relevé Vercel tapé à la main) cèdent la place aux NOTIONS du coach,
             comptées dans lib/videos/bilans-notions.json (même source que les cartes mentales). */}
         {/* Puis « notions et sous notions » → les deux nombres, tirés du programme du coach. */}
-        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions, de la GS à la Tle")}
+        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions")}
         {chiffre(prog.sousNotions.toLocaleString("fr-FR"), "sous-notions")}
       </dl>
       <p className="mt-3 border-t border-slate-100 pt-2 text-center text-sm font-bold text-slate-700">
