@@ -27861,5 +27861,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_doubles&display=simple"
+ },
+ "margo-gs-surcompter": {
+  "fichier": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-paysage.mp4",
+  "poster": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-paysage-miniature.vignette.webp",
+  "titre": "Le bus sous la pluie : je garde le nombre dans ma tête — Ti Margo, épisode 18 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_calcul_surcompter&display=simple"
+ },
+ "margo-gs-surcompter-short": {
+  "fichier": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-short.mp4",
+  "poster": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/18-gs-surcompter/eleveai-maths-margo-gs-surcompter-short-miniature.vignette.webp",
+  "titre": "Les fourmis à la maison : combien ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_calcul_surcompter&display=simple"
  }
 }
