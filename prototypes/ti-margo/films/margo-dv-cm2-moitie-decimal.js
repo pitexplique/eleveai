@@ -86,7 +86,7 @@ FILMS['moitie-decimal']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDV40(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDV40(c,T,parts,x,y,taille,o);
     const enR=T>=r&&T<com;
-    if(T<q){ merDV40(c,T,250); kayakDV40(c,235,375,1.05,T); loutreDV40(c,700,545,1.2,T); et(m0('loutre'),'la loutre de mer',720,70,62,BLEU); if(T>=m0('cinq')) et(m0('cinq'),T>=m0('par')?`5,6${NBSP}kg par jour`:T>=m0('kilos')?`5,6${NBSP}kg`:'5,6',720,185,68,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T<q){ merDV40(c,T,250); kayakDV40(c,235,375,1.05,T); loutreDV40(c,700,545,1.2,T); et(m0('loutre'),'la loutre de mer',720,70,62,BLEU); if(T>=m0('cinq')) et(m0('cinq'),T>=m0('par')?`5,6${NBSP}kg par jour`:T>=m0('kilos')?`5,6${NBSP}kg`:'5,6',720,200,66,ROSE,{lueur:1}); tab.maj(); return; }
     merDV40(c,T,130);
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,75,60,ORANGE); loutreDV40(c,XG,400,1.5,T); if(T>=mc('moitié')) fo([[mc('moitié'),'la moitié de '],[mc('sept'),'7,8 = ?',ROSE]],XG,620,78,{lueur:1}); tab.maj(); return; }
     if(!enR){ et(q,`5,6${NBSP}kg par jour`,XG,70,62,BLEU); loutreDV40(c,400,330,1.2,T); if(T>=mq('moitié')) seauDV40(c,190,650,190,'matin','#ffd43b'); if(T>=mq('matin')) seauDV40(c,425,650,190,'après','#4dabf7'); et(mq('moitié'),T>=mq('matin')?['la moitié','le matin']:'la moitié',860,250,56,ORANGE); et(mq('Combien'),`matin : ?${NBSP}kg`,785,570,62,ROSE,{lueur:1}); tab.maj(); return; }
