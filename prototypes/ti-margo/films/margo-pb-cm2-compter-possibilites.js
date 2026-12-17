@@ -101,7 +101,7 @@ FILMS['compter-possibilites']=function(outils){
   const phraseQ=[phraseE('2 autocollants.',[mq('deux'),mq('deux')]),phraseE('Combien de numéros',[mq('Combien'),mq('de'),mq('numéros')]),phraseE(`différents${NBSP}?`,[mq('différents')])];
   const rep=[phraseE('3 × 2 = 6',[mr('Trois',2),mr('fois'),mr('deux',2),mr('six'),mr('six')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`Combien de numéros<br>possibles${NBSP}?`,ardoiseMini([["2, 5, 7","#ffd43b"],["25, 52…","#ff8787"]]));
+  poserMiniature(outils,q-.3,`Combien de numéros<br>possibles${NBSP}?`,ardoiseMini([["2, 5, 7","#ffd43b"],["25, 52","#ff8787"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le motocross",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
