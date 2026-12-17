@@ -168,7 +168,7 @@ FILMS['ajouter-decimaux']=function(outils){
     if(T>=q1){ /* Q1 : le chaton ; réponse : 3,15 */
       ardoise(c); const tc=n1('Combien');
       if(T<r1){ const a=n1('deux'), b=n1('zéro'), g=T<b?0:Math.min(1,(T-b)/.8); balanceCA44P(c,XG,540,400,T>=a&&T<n1('Il')?nb('2,45 kg'):T>=n1('Il')?nb('? kg'):null); chatonCA44P(c,XG,420,1.4+.22*g,T);
-        if(T<tc){ et(a,nb('2,45 kg'),40,62,62,BLEU); et(b,nb('+ 0,7 kg'),XG,625,74,ORANGE); } else li([[tc,'2,45 + 0,7'],[tc,' = ?',ROSE]],XG,625,80,{lueur:1,maxW:552}); }
+        if(T<tc){ et(a,nb('2,45 kg'),62,62,58,BLEU); et(b,nb('+ 0,7 kg'),XG,625,74,ORANGE); } else li([[tc,'2,45 + 0,7'],[tc,' = ?',ROSE]],XG,625,80,{lueur:1,maxW:552}); }
       else { const t5=p1('Cinq'), t4=p1('Quatre'), tu=p1('Deux'), tf=p1('Trois',2), tA=P1('A'), tC=P1('C');
         poseeCA44P(c,T,158,160,['2,45','0,7'],{t:90,res:'3,15',zeros:[[1,'ce',p1('soixante-dix')]],tRes:{ce:t5,di:p1('un'),u:p1('trois')},tV:tu-.3,ret:[['u',p1('retiens')]],tAl:[r1+.8,t5-.1],lum:[[t5,t4-.1,'ce'],[t4,p1('retiens')-.1,'di'],[p1('retiens')-.1,tf-.1,'u']]});
         suiteCA44P(c,T,[[[p1('Zéro'),'0,7'],[p1("c'est"),' = '],[p1('zéro',2),'0,7'],[p1('soixante-dix'),'0',RZ]],[[t5,'5 centièmes']],[[t4,'4'],[p1('sept',2),' + 7'],[p1('onze'),' = 11 dixièmes']],[[tu,'2'],[p1('un',2),' + 1',RT],[p1('trois'),' = 3']],[[tf,nb('3,15 kg'),VERT]]],XG,500,62,{lueur:T>=tf&&T<tA?1:0,maxW:580});
