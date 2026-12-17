@@ -101,7 +101,7 @@ FILMS['algebre-defi']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAL65P(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneAL65P(c,T,parts,x,y,taille,o);
     if(T>=ap){ /* ce que tu as appris */
-      ardoise(c); li([[mA('compare')-.2,'1. je compare : '],[mA("qu'est-ce")-.1,`qu'est-ce qui change${NBSP}?`,ORANGE]],528,150,76,{maxW:1180}); li([[mA("J'enlève")-.1,"2. j'enlève la même chose "],[mA('deux')-.3,'des deux côtés',BLEU]],528,350,76,{maxW:1180}); li([[mA('remonte')-.2,'3. je remonte '],[mA("l'envers")-.2,"à l'envers",VERT]],528,550,84); tab.maj(); return; }
+      ardoise(c); li([[mA('compare')-.2,'1. je compare : '],[mA("qu'est-ce")-.1,`qu'est-ce qui change${NBSP}?`,ORANGE]],528,150,64,{maxW:1180}); li([[mA("J'enlève")-.1,"2. j'enlève la même chose "],[mA('deux')-.3,'des deux côtés',BLEU]],528,350,64,{maxW:1180}); li([[mA('remonte')-.2,'3. je remonte '],[mA("l'envers")-.2,"à l'envers",VERT]],528,550,64,{maxW:1180}); tab.maj(); return; }
 
     if(T>=q2){ /* Q2 : la moitié, puis 15, il en reste 10 ; réponse : 50 */
       ardoise(c);

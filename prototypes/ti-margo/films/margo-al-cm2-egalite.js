@@ -76,7 +76,7 @@ FILMS['egalite']=function(outils){
     if(!enR){ halterAL58(c,528,265,[15,10],T>=mq('droite')?[0,0]:[]); et(0,'à gauche',170,445,50,BLEU); et(mq('droite'),'à droite',888,445,50,ORANGE); et(mq('mettre'),`quels disques à droite${NBSP}?`,XG,600,62,ROSE,{lueur:1}); tab.maj(); return; }
     const tv=mr('Vingt'), t5=mr('cinq'), t25=mr('vingt-cinq',2), u=entreE(T,t25,t25+.9), yb=554-334*u;
     margoAL58(c,515,705,1.35,{mains:[[-115,(yb-705)/1.35],[131,(yb-705)/1.35]],apres:tenueAL58}); halterAL58(c,528,yb,[15,10],[...(T>=tv?[20]:[]),...(T>=t5?[5]:[])]); for(const x of [-115,131]){ c.fillStyle='#7cc242'; c.strokeStyle='#2b8a3e'; c.lineWidth=5; c.beginPath(); c.arc(515+x*1.35,yb,17,0,7); c.fill(); c.stroke(); }
-    fo([[mr('Quinze'),'15'],[mr('plus'),' + '],[mr('dix'),'10'],[tv,' = ',ROSE],[tv,'20'],[mr('plus',2),' + '],[t5,'5']],XG,56,62); et(mr('vingt-cinq'),`25${NBSP}kg`,160,388,50,BLEU); et(t25+.9,`25${NBSP}kg`,900,388,50,BLEU);
+    fo([[mr('Quinze'),'15'],[mr('plus'),' + '],[mr('dix'),'10'],[tv,' = ',ROSE],[tv,'20'],[mr('plus',2),' + '],[t5,'5']],XG,56,62); et(mr('vingt-cinq'),`25${NBSP}kg`,160,404,50,BLEU); et(t25+.9,`25${NBSP}kg`,900,404,50,BLEU);
     et(mr('trente'),'✗ A : 30, trop lourd',182,645,44,ROUGE,{maxW:304}); et(mr('vingt',2),'✗ B : 20, trop léger',868,645,44,ROUGE,{maxW:304});
     tab.maj();
   }
