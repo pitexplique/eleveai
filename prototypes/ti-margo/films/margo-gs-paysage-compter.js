@@ -43,7 +43,8 @@ FILMS['compter']=function(outils){
   const ZM=(c,cx,cy,k)=>{ c.translate(528,360); c.scale(k,k); c.translate(-cx,-cy); };
   const CIT=[[80,575,58],[180,400,70],[285,580,72],[385,400,58],[490,580,62],[580,410,66]];
   const PAN={x:856,y:660,w:376}, DANS=[[746,444],[856,434],[966,444],[801,350],[911,350],[856,262]], BUL1=[856,98];
-  const citronsCompte=(c,T,{touch,dits,lueur=0})=>{ const n=nbDitGS(T,dits);
+  /* les deux rangées de citrons sont dans une grande cagette penchée vers nous (rien ne flotte) */
+  const citronsCompte=(c,T,{touch,dits,lueur=0})=>{ const n=nbDitGS(T,dits); cagetteGS(c,328,640,656,326);
     CIT.forEach(([x,y,r],i)=>{ const {u,main}=trajetGS(T,i,touch,dits); if(u>0) return;
       citronCe2E(c,x,y,r); if(main) mainToucheGS(c,x,y-r*.3,1.25); });
     panierE(c,PAN.x,PAN.y,PAN.w);
@@ -91,13 +92,13 @@ FILMS['compter']=function(outils){
     if(T>=oub){ /* 03 : oublier un citron, en toucher un deux fois ; puis on pousse */
       marcheGS(c,{auvent:false,yEtal:640});
       if(T<tAlors3){
-        if(T>=tOublie3){ panierE(c,390,650,380); [[278,436],[390,426],[502,436]].forEach(([x,y])=>citronCe2E(c,x,y,54)); citronCe2E(c,96,560,62); anneauGS(c,96,560,90); }
-        if(T>=tDeux3){ citronCe2E(c,830,500,104); deuxMainsGS(c,830,440,1.7); anneauGS(c,830,500,160); }
+        panierE(c,390,650,380); [[278,436],[390,426],[502,436]].forEach(([x,y])=>citronCe2E(c,x,y,54)); citronCe2E(c,96,592,62); if(T>=tOublie3) anneauGS(c,96,592,88);
+        if(T>=tDeux3){ citronCe2E(c,830,560,104); deuxMainsGS(c,830,500,1.7); anneauGS(c,830,560,134); }
       } else { /* chaque citron compté part dans le panier : on ne le compte plus */
         panierE(c,800,650,400); [[684,426],[800,416],[916,426]].forEach(([x,y])=>citronCe2E(c,x,y,55));
-        const u=douxE(entreE(T,tPousse3,tPousse3+1.2)), [px,py]=sautE([440,540],[800,322],u,140);
-        [[88,570,62],[260,540,74]].forEach(([x,y,r])=>citronCe2E(c,x,y,r));
-        citronCe2E(c,px,py,58,{lueur:u>=1?1:0}); if(u<.25) mainToucheGS(c,440,520,1.5); }
+        const u=douxE(entreE(T,tPousse3,tPousse3+1.2)), [px,py]=sautE([440,594],[800,322],u,140);
+        [[88,592,62],[260,582,74]].forEach(([x,y,r])=>citronCe2E(c,x,y,r));
+        citronCe2E(c,px,py,58,{lueur:u>=1?1:0}); if(u<.25) mainToucheGS(c,440,574,1.5); }
       tab.maj(); return; }
     if(T>=der){ /* 02 : le dernier nombre dit = combien */
       marcheGS(c,{auvent:false,yEtal:640});
@@ -120,6 +121,10 @@ FILMS['compter']=function(outils){
 
   /* Q1 (x < 470) : les melons de la cagette du bas montent dans celle du haut, un à un */
   function question1(c,T){ const enR=T>=r1; marcheGS(c,{auvent:false,yEtal:690});
+    /* l'étal va d'un bord à l'autre ; la cagette du haut est sur une planche, tenue par deux montants */
+    c.fillStyle='#b5651d'; c.strokeStyle='#7c3f0c'; c.lineWidth=5; c.fillRect(-200,690,1456,200); c.beginPath(); c.moveTo(-200,690); c.lineTo(1256,690); c.stroke();
+    for(const x of [-62,654]){ c.fillStyle='#8a5a2b'; c.fillRect(x,388,24,310); }
+    c.beginPath(); c.roundRect(-160,390,880,20,5); c.fill(); c.stroke();
     cagetteGS(c,308,388,806,120); cagetteGS(c,308,700,806,120);
     MEL.forEach(([x,y,r],i)=>{ const {u,main}=enR?trajetGS(T,i,touch4,dits4):{u:0,main:false};
       melonGS(c,x,y-HAUT*u,r,{lueur:enR&&T>=tGros1&&T<tQuatreB1&&r>60?1:0}); if(main&&u<.2) mainToucheGS(c,x,y-r*.4,1); });
