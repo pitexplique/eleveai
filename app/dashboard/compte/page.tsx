@@ -20,7 +20,16 @@ type Profil = {
 };
 
 const ADMIN_EMAIL = "eleveai974@gmail.com";
-const PUBLIC_TYPES = ["prof", "eleve", "parent", "perso"] as const;
+const PUBLIC_TYPES = ["prof", "aed", "eleve", "parent", "perso"] as const;
+// Les mêmes mots qu'à l'inscription (app/auth/signin).
+const LIBELLES_TYPES: Record<string, string> = {
+  prof: "Professeur",
+  aed: "AED/AESH",
+  eleve: "Élève",
+  parent: "Parent",
+  perso: "Adulte / personnel",
+  admin: "Admin",
+};
 
 // Mêmes valeurs que la whitelist SQL users_email_classe.sql et le formulaire
 // d'inscription (app/auth/signin).
@@ -191,7 +200,7 @@ export default function ComptePage() {
                               : "border-slate-700 text-slate-200 hover:bg-slate-900"
                           } disabled:opacity-60 disabled:cursor-not-allowed`}
                         >
-                          {t}
+                          {LIBELLES_TYPES[t] ?? t}
                         </button>
                       );
                     })}

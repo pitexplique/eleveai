@@ -61,7 +61,7 @@ export async function profDuJeton(
     return {
       ok: false,
       status: 403,
-      error: "« Mes classes » se gère avec un compte prof ou AED connecté par e-mail.",
+      error: "« Mes classes » se gère avec un compte prof ou AED/AESH connecté par e-mail.",
     };
   }
   const id = session.code_utilisateur.slice("EMAIL-".length);

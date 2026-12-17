@@ -544,7 +544,7 @@ export default function Header() {
   const dashboardSousTitre = isPrincipal
     ? "Chef d'établissement"
     : isAed
-      ? "Assistant d'éducation"
+      ? "AED/AESH"
       : isProf
         ? "Enseignant"
         : eleveClasse
@@ -1007,7 +1007,7 @@ export default function Header() {
               */}
               <Link
                 prefetch={false}
-                href="/auth/signin?mode=eleve&inscription=1"
+                href="/auth/signin?inscription=1"
                 className={`hidden items-center gap-2 rounded-full px-3.5 py-2 text-sm font-black shadow-lg transition hover:brightness-110 lg:inline-flex ${
                   paper
                     ? "bg-teal-700 text-white hover:bg-cyan-800"
@@ -1061,7 +1061,7 @@ export default function Header() {
               <>
                 <Link
                   prefetch={false}
-                  href="/auth/signin?mode=eleve&inscription=1"
+                  href="/auth/signin?inscription=1"
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-black leading-4 shadow-lg min-[400px]:px-3 min-[400px]:text-xs ${
                     paper
                       ? "bg-teal-700 text-white"
@@ -1215,7 +1215,7 @@ export default function Header() {
               <div className="grid grid-cols-2 gap-2">
                 <Link
                   prefetch={false}
-                  href="/auth/signin?mode=eleve&inscription=1"
+                  href="/auth/signin?inscription=1"
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-black shadow-lg ${
                     paper

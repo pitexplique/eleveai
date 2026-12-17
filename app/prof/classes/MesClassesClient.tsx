@@ -253,7 +253,7 @@ export default function MesClassesClient() {
           <section className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
             {/* ⭐ 05/12/2026 : dire ce qui se passe et quoi attendre. L'administrateur
                 est prévenu par courriel dès l'inscription (/api/prof-a-valider). */}
-            <h2 className="text-lg font-black">Ton compte {estAed ? "AED" : "prof"} attend sa validation</h2>
+            <h2 className="text-lg font-black">Ton compte {estAed ? "AED/AESH" : "prof"} attend sa validation</h2>
             <p className="mt-2 text-sm">
               {estAed
                 ? "Ici, on crée des comptes pour des élèves : nous vérifions donc à la main que tu travailles bien dans un établissement."
@@ -664,7 +664,7 @@ export default function MesClassesClient() {
                 </select>
                 {multi && (
                   <span className="block text-xs font-normal text-slate-500">
-                    Pour suivre des élèves de classes différentes (AED, soutien) : chacun travaille à son niveau.
+                    Pour suivre des élèves de classes différentes (AED/AESH, soutien) : chacun travaille à son niveau.
                   </span>
                 )}
               </label>

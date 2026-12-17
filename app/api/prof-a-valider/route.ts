@@ -75,7 +75,7 @@ export async function POST(req: Request) {
   });
   const aed = profil.type_utilisateur === "aed";
   const lignes = [
-    `${aed ? "Un AED (assistant d'éducation)" : "Un prof"} vient de créer son compte avec une adresse non académique.`,
+    `${aed ? "Un AED/AESH" : "Un prof"} vient de créer son compte avec une adresse non académique.`,
     "Il ne peut pas créer de classe tant qu'il n'est pas validé.",
     "",
     `Nom : ${profil.nom || "(sans nom)"}`,
@@ -88,7 +88,7 @@ export async function POST(req: Request) {
     const { error } = await new Resend(cle).emails.send({
       from: process.env.NEWSLETTER_FROM || "EleveAI <contact@eleveai.fr>",
       to: DESTINATAIRE,
-      subject: `👩‍🏫 ${aed ? "AED" : "Prof"} à valider : ${profil.nom || profil.email}`,
+      subject: `👩‍🏫 ${aed ? "AED/AESH" : "Prof"} à valider : ${profil.nom || profil.email}`,
       text: lignes.join("\n"),
     });
     if (error) {

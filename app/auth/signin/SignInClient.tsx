@@ -18,6 +18,8 @@ const ADMIN_EMAIL = "eleveai974@gmail.com";
 
 // « aed » (16/12/2026) : assistant d'éducation. Il suit des classes comme un
 // prof (Mes classes, tableau de bord prof) ; même validation qu'un prof.
+// Les AESH s'y reconnaissent aussi (17/12/2026) : libellé « AED/AESH », la valeur
+// enregistrée reste « aed ».
 type UserEmailType = "prof" | "aed" | "eleve" | "parent" | "perso" | "admin";
 
 // ⭐ 04/12/2026 — Frédéric : AUCUN message sur l'adresse e-mail du prof à la
@@ -26,7 +28,7 @@ type UserEmailType = "prof" | "aed" | "eleve" | "parent" | "perso" | "admin";
 
 const PROFILE_OPTIONS: { value: Exclude<UserEmailType, "admin">; label: string }[] = [
   { value: "prof", label: "Professeur" },
-  { value: "aed", label: "AED (assistant d'éducation)" },
+  { value: "aed", label: "AED/AESH" },
   { value: "parent", label: "Parent" },
   { value: "eleve", label: "Élève" },
   { value: "perso", label: "Adulte / personnel" },
@@ -150,7 +152,11 @@ export default function SignInClient({
   const [pinChoisi, setPinChoisi] = useState("");
   const [pendingAuth, setPendingAuth] = useState<PendingAuth | null>(null);
   const [nom, setNom] = useState("");
-  const [typeUtilisateur, setTypeUtilisateur] = useState<UserEmailType>("perso");
+  // ⛔ 17/12/2026 — Frédéric : AUCUN profil choisi d'avance à l'inscription.
+  // "" = pas encore choisi : le compte ne se crée pas tant que la personne n'a
+  // pas cliqué. L'adresse (?mode=eleve, ?type=…) règle seulement le « tu ».
+  const [typeUtilisateur, setTypeUtilisateur] = useState<UserEmailType | "">("");
+  const [tonEleve, setTonEleve] = useState(false);
   const [classe, setClasse] = useState("");
   const [pays, setPays] = useState("france"); // France par défaut (Frédéric, 04/12)
   const [accepteCgv, setAccepteCgv] = useState(false);
@@ -158,18 +164,14 @@ export default function SignInClient({
   // 25/11/2026 — UN SEUL REGISTRE PAR PARCOURS (parcours élève du 24/11 :
   // « vous » et « tu » mélangés sur le même écran). Un élève lit « tu »
   // partout ; un prof, un parent, un adulte lit « vous » partout. Avant
-  // l'étape profil, le type vient de l'adresse (?type=eleve, ?mode=eleve) ;
-  // à l'étape profil, tout bascule dès qu'on clique « Élève ».
-  const tu = typeUtilisateur === "eleve";
+  // l'étape profil, le ton vient de l'adresse (?type=eleve, ?mode=eleve) ;
+  // dès qu'un profil est choisi, c'est lui qui décide.
+  const tu = typeUtilisateur ? typeUtilisateur === "eleve" : tonEleve;
   const T = (formeTu: string, formeVous: string) => (tu ? formeTu : formeVous);
   // Les messages du serveur (/api/code-6-chiffres) sont écrits au « vous » :
   // un élève les lit au « tu » (01/12/2026).
   const auTu = (m: string) =>
     tu ? m.replace(/Réessayez/g, "Réessaie").replace(/Essayez/g, "Essaie").replace(/Vérifiez/g, "Vérifie") : m;
-  // ⭐ 01/12/2026 — UNE ÉTAPE DE MOINS. Quand l'adresse dit déjà qui l'on est
-  // (?mode=eleve du mur des 10 questions, ?type=…), « Je suis » est replié en
-  // une ligne « Je suis : Élève · Changer » au lieu de 4 boutons à relire.
-  const [profilDepuisUrl, setProfilDepuisUrl] = useState(false);
 
   // ---------------------------
   // UI feedback
@@ -204,25 +206,18 @@ export default function SignInClient({
     const e = params.get("email");
     if (e) setEmail(e);
     const t = params.get("type");
-    if (t === "prof" || t === "aed" || t === "parent" || t === "eleve" || t === "perso") {
-      setTypeUtilisateur(t);
-      setProfilDepuisUrl(true);
-    }
+    // ⛔ 17/12/2026 : ?type= et ?mode= ne cochent plus rien, ils règlent le ton.
+    if (t === "eleve") setTonEleve(true);
     // Les boutons « Se connecter » des pages élèves (tableau de bord élève,
     // espace parents, atelier vidéo) envoient ?mode=eleve : on parle au « tu ».
-    if (!t && params.get("mode") === "eleve") {
-      setTypeUtilisateur("eleve");
-      setProfilDepuisUrl(true);
-    }
+    if (!t && params.get("mode") === "eleve") setTonEleve(true);
     if (params.get("from") === "kit") {
       setFromKit(true);
-      // Le kit de survie s'adresse aux lycéens : profil élève pré-sélectionné.
-      if (!t) setTypeUtilisateur("eleve");
+      // Le kit de survie s'adresse aux lycéens : on leur dit « tu ».
+      if (!t) setTonEleve(true);
     }
     if (params.get("from") === "cahier") {
       setFromCahier(true);
-      // Le cahier s'adresse aux parents : on pré-sélectionne ce profil.
-      if (!t) setTypeUtilisateur("parent");
     }
 
     if (params.get("inscription") === "1") setModeInscription(true);
@@ -740,6 +735,15 @@ export default function SignInClient({
     const nomToUse = nom.trim();
     if (!nomToUse) {
       setErrorMsg(T("Écris ton prénom.", "Merci de renseigner votre nom."));
+      return;
+    }
+    if (!typeUtilisateur) {
+      setErrorMsg(
+        T(
+          "Choisis ton profil : élève, parent, professeur…",
+          "Choisissez votre profil : professeur, AED/AESH, parent, élève ou adulte."
+        )
+      );
       return;
     }
     if (typeUtilisateur !== "perso" && !pays) {
@@ -1313,47 +1317,31 @@ export default function SignInClient({
                     {/* 24/11/2026 : un élève donne son PRÉNOM — le site n'affiche
                         jamais le nom de famille d'un élève. */}
                     <label className="text-sm font-medium text-slate-800">
-                      {typeUtilisateur === "eleve" ? "Ton prénom" : "Nom"}
+                      {tu ? "Ton prénom" : "Nom"}
                     </label>
                     <input
                       type="text"
                       value={nom}
                       onChange={(e) => setNom(e.target.value)}
-                      placeholder={typeUtilisateur === "eleve" ? "Ton prénom (pas ton nom de famille)" : "Votre nom"}
+                      placeholder={tu ? "Ton prénom (pas ton nom de famille)" : "Votre nom"}
                       disabled={loading}
                       className="w-full rounded-lg border border-emerald-300 px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring disabled:bg-slate-100"
                     />
                   </div>
 
-                  {pendingAuth?.email !== ADMIN_EMAIL && profilDepuisUrl && (
-                    <p className="text-sm text-slate-800">
-                      <span className="font-medium">Je suis :</span>{" "}
-                      <span className="font-bold">
-                        {PROFILE_OPTIONS.find((o) => o.value === typeUtilisateur)?.label ?? "Adulte / personnel"}
-                      </span>{" "}
-                      ·{" "}
-                      <button
-                        type="button"
-                        onClick={() => setProfilDepuisUrl(false)}
-                        disabled={loading}
-                        className="font-semibold text-emerald-700 underline"
-                      >
-                        Changer
-                      </button>
-                    </p>
-                  )}
-                  {pendingAuth?.email !== ADMIN_EMAIL && !profilDepuisUrl && (
+                  {pendingAuth?.email !== ADMIN_EMAIL && (
                     <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-800">
-                        Je suis
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
+                      <p id="je-suis" className="text-sm font-medium text-slate-800">
+                        Je suis {!typeUtilisateur && <span className="text-slate-600">(à choisir)</span>}
+                      </p>
+                      <div role="group" aria-labelledby="je-suis" className="grid grid-cols-2 gap-2">
                         {PROFILE_OPTIONS.map((option) => {
                           const active = typeUtilisateur === option.value;
                           return (
                             <button
                               key={option.value}
                               type="button"
+                              aria-pressed={active}
                               onClick={() => {
                                 setTypeUtilisateur(option.value);
                                 // Un message écrit au « tu » ne reste pas
@@ -1363,7 +1351,7 @@ export default function SignInClient({
                               disabled={loading}
                               className={`rounded-lg border px-3 py-2 text-left text-sm font-semibold transition [&:last-child:nth-child(odd)]:col-span-2 disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
-                                  ? "border-emerald-500 bg-white text-emerald-800"
+                                  ? "border-emerald-700 bg-emerald-700 text-white"
                                   : "border-emerald-200 bg-white/60 text-slate-700 hover:border-emerald-400"
                               }`}
                             >
@@ -1379,7 +1367,7 @@ export default function SignInClient({
                   {pendingAuth?.email !== ADMIN_EMAIL && typeUtilisateur !== "perso" && (
                     <div className="space-y-1.5">
                       <label htmlFor="inscription-pays" className="text-sm font-medium text-slate-800">
-                        {typeUtilisateur === "eleve" ? "Ton pays" : "Votre pays"}
+                        {tu ? "Ton pays" : "Votre pays"}
                       </label>
                       <select
                         id="inscription-pays"
@@ -1646,6 +1634,7 @@ export default function SignInClient({
         <ColonneDroite
           inscription={modeInscription}
           profil={typeUtilisateur}
+          tu={tu}
           onProfil={(p) => {
             setTypeUtilisateur(p);
             setErrorMsg(null);

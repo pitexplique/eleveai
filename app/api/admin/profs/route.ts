@@ -100,7 +100,7 @@ async function prevenirProfValide(p: { email: string | null; nom: string | null;
   const lignes = [
     `Bonjour${p.nom ? " " + p.nom : ""},`,
     "",
-    `Votre compte ${aed ? "AED" : "professeur"} EleveAI est validé.`,
+    `Votre compte ${aed ? "AED/AESH" : "professeur"} EleveAI est validé.`,
     aed
       ? "Vous pouvez maintenant créer votre groupe d'élèves, même de classes différentes : le site fabrique le code du groupe,"
       : "Vous pouvez maintenant créer vos classes : le site fabrique le code de la classe,",
@@ -117,7 +117,7 @@ async function prevenirProfValide(p: { email: string | null; nom: string | null;
       from: process.env.NEWSLETTER_FROM || "EleveAI <contact@eleveai.fr>",
       to: email,
       replyTo: process.env.CONTACT_TO || undefined,
-      subject: `✅ Votre compte ${aed ? "AED" : "prof"} EleveAI est validé`,
+      subject: `✅ Votre compte ${aed ? "AED/AESH" : "prof"} EleveAI est validé`,
       text: lignes.join("\n"),
     });
     if (error) {

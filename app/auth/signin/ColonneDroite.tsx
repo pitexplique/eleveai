@@ -8,7 +8,7 @@
 // « comme un CEO » (22/11, app/accueil/AccueilCeo.tsx) : le bénéfice d'abord,
 // la preuve ensuite, peu de texte.
 //
-// 1. « Tu es… » : Élève, Parent, Prof, Chef d'établissement. Le choix règle le
+// 1. « Tu es… » : Élève, Parent, Prof, AED/AESH, Chef d'établissement. Le choix règle le
 //    « tu » / « vous » du formulaire de gauche et pré-coche « Je suis » à
 //    l'étape profil (même état typeUtilisateur).
 // 2. Pour chacun : un titre (le bénéfice), trois lignes, un dessin de Ti Margo,
@@ -36,8 +36,9 @@ const CHOIX: { cle: Choix; libelle: string; Icone: typeof Users; actif: string }
   { cle: "eleve", libelle: "Élève", Icone: Sparkles, actif: "bg-emerald-600 text-white ring-emerald-600" },
   { cle: "parent", libelle: "Parent", Icone: Users, actif: "bg-sky-700 text-white ring-sky-700" },
   { cle: "prof", libelle: "Prof", Icone: GraduationCap, actif: "bg-violet-700 text-white ring-violet-700" },
-  // ⭐ 16/12/2026 — Frédéric : un profil « AED » (assistant d'éducation).
-  { cle: "aed", libelle: "AED", Icone: ClipboardCheck, actif: "bg-amber-600 text-white ring-amber-600" },
+  // ⭐ 16/12/2026 — Frédéric : un profil « AED » (assistant d'éducation) ;
+  // 17/12 : « AED/AESH », la valeur enregistrée reste « aed ».
+  { cle: "aed", libelle: "AED/AESH", Icone: ClipboardCheck, actif: "bg-amber-600 text-white ring-amber-600" },
   { cle: "chef", libelle: "Chef d'établissement", Icone: Building2, actif: "bg-slate-800 text-white ring-slate-800" },
 ];
 
@@ -68,12 +69,15 @@ function choixDe(profil: string): Choix | null {
 export default function ColonneDroite({
   inscription,
   profil,
+  tu,
   onProfil,
   chiffres,
   apercuBilan,
 }: {
   inscription: boolean;
   profil: string;
+  /** Le ton de la page : « tu » pour un élève, « vous » sinon. */
+  tu: boolean;
   onProfil: (p: Profil) => void;
   chiffres: ReactNode;
   apercuBilan: ReactNode;
@@ -83,22 +87,22 @@ export default function ColonneDroite({
   // celui-ci change de profil (étape « Je suis »).
   const [chef, setChef] = useState(false);
   const choisi: Choix | null = chef && profil === "perso" ? "chef" : choixDe(profil);
-  // Personne n'a encore choisi : on montre l'élève (le public principal), sans
-  // rien cocher.
-  const vu: Choix = choisi ?? "eleve";
+  // ⛔ 17/12/2026 — Frédéric : pas d'« Élève » par défaut. Tant que personne n'a
+  // choisi, rien n'est coché et la carte invite à choisir.
+  const vu: Choix | null = choisi;
 
   const choisir = (c: Choix) => {
     setChef(c === "chef");
     onProfil(c === "chef" ? "perso" : c);
   };
 
-  if (!inscription) return <ColonneConnexion tu={profil === "eleve"} chiffres={chiffres} />;
+  if (!inscription) return <ColonneConnexion tu={tu} chiffres={chiffres} />;
 
   return (
     <div className="relative w-full overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50 text-slate-900 [color-scheme:light] md:w-1/2">
       <div className="relative mx-auto flex h-full max-w-xl flex-col justify-center px-4 py-8 md:px-8 md:py-10 lg:px-12">
         <p className="text-center text-2xl font-black text-teal-800 md:text-left md:text-3xl">
-          {vu === "eleve" ? "Tu es…" : "Vous êtes…"}
+          {tu ? "Tu es…" : "Vous êtes…"}
         </p>
         <div role="group" aria-label="Je suis" className="mt-3 grid grid-cols-2 gap-2">
           {CHOIX.map(({ cle, libelle, Icone, actif }) => {
@@ -121,6 +125,20 @@ export default function ColonneDroite({
         </div>
 
         <div className="mt-5 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
+          {vu === null && (
+            <div className="flex items-center gap-3">
+              <Image src="/ti-margo/animations/salut.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
+              <div>
+                <p className="text-2xl font-black leading-snug text-slate-900">
+                  {tu ? "Choisis ton profil" : "Choisissez votre profil"}
+                </p>
+                <p className="font-bold text-slate-700">
+                  {tu ? "Tu verras ce qu’EleveAI fait pour toi." : "Vous verrez ce qu’EleveAI fait pour vous."}
+                </p>
+              </div>
+            </div>
+          )}
+
           {vu === "eleve" && (
             <>
               <div className="flex items-center gap-3">
@@ -200,7 +218,7 @@ export default function ColonneDroite({
                 <Image src="/ti-margo/animations/encouragement.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
                 <div>
                   <p className="text-2xl font-black leading-snug text-slate-900">Les élèves que vous accompagnez</p>
-                  <p className="font-bold text-slate-700">En étude, en salle info, au CDI : chacun s&apos;entraîne à son niveau.</p>
+                  <p className="font-bold text-slate-700">En classe, en étude, au CDI : chacun s&apos;entraîne à son niveau.</p>
                 </div>
               </div>
               <ul className="mt-3 space-y-1.5 text-base font-bold text-slate-700">
@@ -286,7 +304,7 @@ function ColonneConnexion({ tu, chiffres }: { tu: boolean; chiffres: ReactNode }
           {[
             { Icone: Sparkles, couleur: "bg-emerald-600", qui: "Élève", texte: "ta séance reprend, et la notion du jour t’attend" },
             { Icone: Users, couleur: "bg-sky-700", qui: "Parent", texte: "ce que vos enfants ont travaillé cette semaine" },
-            { Icone: GraduationCap, couleur: "bg-violet-700", qui: "Prof ou AED", texte: "vos classes, et la notion du jour à projeter" },
+            { Icone: GraduationCap, couleur: "bg-violet-700", qui: "Prof, AED/AESH", texte: "vos classes, et la notion du jour à projeter" },
           ].map(({ Icone, couleur, qui, texte }) => (
             <li key={qui} className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
               <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${couleur}`}>
