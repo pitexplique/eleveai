@@ -175037,6 +175037,1138 @@
         "transports",
         "sport"
       ]
+    },
+    {
+      "id": "margo-de-cm1-comparer-decimaux",
+      "pas_avant": "2028-08-28",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_comparer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-paysage-miniature.png",
+      "titre": "Les plongées du scaphandrier : comparer deux nombres décimaux — Ti Margo — épisode 9 · Maths CM1",
+      "accroche": "Nathan est scaphandrier : il plonge pour réparer les quais et les coques des bateaux sous l'eau. Il note la profondeur de chaque plongée.\n\nDans cette vidéo :\n• j'aligne les virgules\n• je compare la partie entière, puis les dixièmes, puis les centièmes\n• un zéro au bout ne change rien : 2,5 = 2,50\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple\n\n🦎 Épisode 9 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plongées du scaphandrier"
+        ],
+        [
+          "00:11",
+          "Le piège : plus de chiffres, pas plus grand"
+        ],
+        [
+          "00:25",
+          "J'aligne les virgules, et je compare"
+        ],
+        [
+          "00:39",
+          "2,5 = 2,50"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des décimaux",
+        "dixièmes",
+        "centièmes",
+        "aligner les virgules",
+        "scaphandrier",
+        "plongée",
+        "lancer du poids",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Nathan plonge à 3,8 mètres, puis à 3,75 mètres. Quelle plongée est la plus profonde ?",
+          "choix": [
+            "3,8 m",
+            "3,75 m",
+            "elles sont égales"
+          ],
+          "reponse": 0,
+          "explication": "Mêmes unités : 3. Aux dixièmes, 8 est plus grand que 7 : 3,8 est plus grand. B s'est fait piéger par le nombre de chiffres !"
+        },
+        {
+          "t": "01:34",
+          "question": "Nathan a deux câbles : 4,6 mètres et 4,60 mètres. Quel signe mettre entre 4,6 et 4,60 ?",
+          "choix": [
+            "<",
+            "=",
+            ">"
+          ],
+          "reponse": 1,
+          "explication": "6 dixièmes, c'est 60 centièmes : les deux câbles ont exactement la même longueur. Le zéro au bout ne change rien."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-comparer-decimaux-short",
+      "pas_avant": "2028-08-28",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-comparer-decimaux",
+      "fichier": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-short.mp4",
+      "miniature": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-short-miniature.png",
+      "titre": "Le lancer du poids : comparer deux nombres décimaux — CM1 #Shorts",
+      "accroche": "Concours de lancer du poids ! Ma copine Zoé a lancé à 6,89 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 7,05 mètres ou 7,5 mètres : quel lancer est le plus long ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "comparer des décimaux",
+        "dixièmes",
+        "centièmes",
+        "aligner les virgules",
+        "scaphandrier",
+        "plongée",
+        "lancer du poids",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Concours de lancer du poids ! Ma copine Zoé a lancé à 6,89 mètres. Moi, j'ai lancé à 6,9 mètres. Qui a lancé le plus loin ?",
+          "choix": [
+            "Zoé",
+            "égalité",
+            "Ti Margo"
+          ],
+          "reponse": 2,
+          "explication": "Aux dixièmes, 9 est plus grand que 8 : 6,9 est plus grand que 6,89. 0,01 mètre d'avance : un tout petit centième !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-ranger-decimaux",
+      "pas_avant": "2028-08-29",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_ordonner",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-paysage-miniature.png",
+      "titre": "Les cordes de la cordière : ranger des nombres décimaux — Ti Margo — épisode 10 · Maths CM1",
+      "accroche": "Chloé est cordière : elle fabrique des cordes, en tordant ensemble des fils. Elle range ses cordes de la plus courte à la plus longue.\n\nDans cette vidéo :\n• j'aligne les virgules et j'ajoute des zéros\n• croissant : du plus petit au plus grand\n• décroissant : du plus grand au plus petit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple\n\n🦎 Épisode 10 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cordes de la cordière"
+        ],
+        [
+          "00:12",
+          "Trois cordes à ranger"
+        ],
+        [
+          "00:39",
+          "Dans l'ordre croissant"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger des décimaux",
+        "ordre croissant",
+        "ordre décroissant",
+        "dixièmes",
+        "centièmes",
+        "cordière",
+        "cordes",
+        "escargots",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Trois cordes mesurent 1,5 m, 1,25 m et 1,8 m. Quel rangement est dans l'ordre croissant ?",
+          "choix": [
+            "1,5 < 1,8 < 1,25",
+            "1,25 < 1,5 < 1,8",
+            "1,8 < 1,5 < 1,25"
+          ],
+          "reponse": 1,
+          "explication": "Aux dixièmes : 2, puis 5, puis 8. A croit que 25 est plus grand que 8 : mais ce sont 2 dixièmes contre 8 dixièmes ! Et C range dans l'ordre décroissant."
+        },
+        {
+          "t": "01:42",
+          "question": "Chloé range trois cordes de la plus longue à la plus courte : 2,7 m, 2,07 m et 2,17 m. Quel rangement ?",
+          "choix": [
+            "2,7 > 2,17 > 2,07",
+            "2,07 < 2,17 < 2,7",
+            "2,17 > 2,7 > 2,07"
+          ],
+          "reponse": 0,
+          "explication": "Aux dixièmes : 7, puis 1, puis 0. De la plus longue à la plus courte, c'est l'ordre décroissant. B range dans l'ordre croissant, et C oublie que 2,7 = 2,70."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-ranger-decimaux-short",
+      "pas_avant": "2028-08-29",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_ordonner",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-ranger-decimaux",
+      "fichier": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-short.mp4",
+      "miniature": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-short-miniature.png",
+      "titre": "La course d'escargots : ranger des nombres décimaux — CM1 #Shorts",
+      "accroche": "Course d'escargots au jardin ! En une minute, le rouge avance de 0,12 mètre, le bleu de 0,2 mètre, et le vert de 0,09 mètre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un escargot jaune avance de 0,15 mètre. Où se place-t-il dans le classement ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "ranger des décimaux",
+        "ordre croissant",
+        "ordre décroissant",
+        "dixièmes",
+        "centièmes",
+        "cordière",
+        "cordes",
+        "escargots",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Course d'escargots au jardin ! En une minute, le rouge avance de 0,12 mètre, le bleu de 0,2 mètre, et le vert de 0,09 mètre. Du plus lent au plus rapide, quel est l'ordre ?",
+          "choix": [
+            "vert, bleu, rouge",
+            "bleu, rouge, vert",
+            "vert, rouge, bleu"
+          ],
+          "reponse": 2,
+          "explication": "0,09 < 0,12 < 0,20 : le bleu gagne ! A croyait que 12 centièmes, c'est plus que 2 dixièmes. Et B range à l'envers."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-arrondir",
+      "pas_avant": "2028-08-30",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_arrondir",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-paysage-miniature.png",
+      "titre": "Les plaques du marbrier : arrondir à l'unité — Ti Margo — épisode 11 · Maths CM1",
+      "accroche": "Samuel est marbrier : il découpe des plaques de marbre pour des tables et des escaliers. Pour charger son camion, il arrondit les longueurs au mètre près.\n\nDans cette vidéo :\n• arrondir à l'unité, c'est trouver l'entier le plus proche\n• dixièmes de 0 à 4 : je garde\n• dixièmes de 5 à 9 : je monte\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple\n\n🦎 Épisode 11 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plaques du marbrier"
+        ],
+        [
+          "00:13",
+          "2,7 est plus près de 3"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "arrondir",
+        "à l'unité près",
+        "dixièmes",
+        "droite graduée",
+        "marbrier",
+        "marbre",
+        "girafe",
+        "autruche",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Une plaque pour un escalier mesure 4,6 mètres. Quel est son arrondi à l'unité près ?",
+          "choix": [
+            "4 m",
+            "6 m",
+            "5 m"
+          ],
+          "reponse": 2,
+          "explication": "Le chiffre des dixièmes est 6 : 5 ou plus, je monte. 5 mètres. A a juste coupé après la virgule, et B a pris le chiffre des dixièmes !"
+        },
+        {
+          "t": "01:23",
+          "question": "Une plaque pour une table mesure 1,4 mètre. Quel est son arrondi à l'unité près ?",
+          "choix": [
+            "2 m",
+            "1 m",
+            "1,5 m"
+          ],
+          "reponse": 1,
+          "explication": "4, c'est moins que 5 : je garde 1. 1 mètre. A monte toujours, même quand il ne faut pas. Et C n'est pas un nombre entier !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-arrondir-short",
+      "pas_avant": "2028-08-30",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_arrondir",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-arrondir",
+      "fichier": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-short.mp4",
+      "miniature": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-short-miniature.png",
+      "titre": "La girafe et l'autruche : arrondir à l'unité — CM1 #Shorts",
+      "accroche": "Je suis dans la savane. Cette girafe mesure 5,8 mètres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une autruche passe, elle mesure 2,5 mètres. Quel est son arrondi à l'unité près ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "arrondir",
+        "à l'unité près",
+        "dixièmes",
+        "droite graduée",
+        "marbrier",
+        "marbre",
+        "girafe",
+        "autruche",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je suis dans la savane. Cette girafe mesure 5,8 mètres ! À l'unité près, combien mesure-t-elle ?",
+          "choix": [
+            "6 m",
+            "5 m",
+            "8 m"
+          ],
+          "reponse": 0,
+          "explication": "8 dixièmes, c'est 5 ou plus : je monte, 6 mètres. B a coupé au lieu d'arrondir, et C a pris le chiffre des dixièmes."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-somme-fractions",
+      "pas_avant": "2028-08-31",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_somme_fractions",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-paysage-miniature.png",
+      "titre": "Les cadres de la doreuse : un décimal en somme de fractions — Ti Margo — épisode 12 · Maths CM1",
+      "accroche": "Elsa est doreuse : elle recouvre les cadres de fines feuilles d'or. Elle mesure chaque cadre au centimètre près.\n\nDans cette vidéo :\n• un nombre décimal, c'est sa partie entière, plus des dixièmes, plus des centièmes\n• 1,36 = 1 + 3/10 + 6/100\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple\n\n🦎 Épisode 12 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cadres de la doreuse"
+        ],
+        [
+          "00:10",
+          "1 mètre, 3 décimètres et 6 centimètres"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombre décimal",
+        "fractions décimales",
+        "somme de fractions",
+        "dixièmes",
+        "centièmes",
+        "doreuse",
+        "feuille d'or",
+        "baleine à bosse",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Un cadre mesure 2,45 mètres. Quelle écriture est juste ?",
+          "choix": [
+            "2 + 4/10 + 5/100",
+            "2 + 45/10",
+            "2 + 4/100 + 5/10"
+          ],
+          "reponse": 0,
+          "explication": "Le 4 est aux dixièmes, le 5 aux centièmes. B fait 45 dixièmes : c'est 4,5, beaucoup trop ! Et C a inversé les rangs."
+        },
+        {
+          "t": "01:27",
+          "question": "Une longue baguette dorée mesure 3 mètres, plus 7/100 de mètre. Quel nombre décimal ?",
+          "choix": [
+            "3,7",
+            "7,03",
+            "3,07"
+          ],
+          "reponse": 2,
+          "explication": "7 centièmes : le 7 va au deuxième rang après la virgule, et le 0 garde la place des dixièmes. A, ce sont 7 dixièmes, et B a tout inversé."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-somme-fractions-short",
+      "pas_avant": "2028-08-31",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_somme_fractions",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-somme-fractions",
+      "fichier": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-short.mp4",
+      "miniature": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-short-miniature.png",
+      "titre": "La baleine à bosse : un décimal en somme de fractions — CM1 #Shorts",
+      "accroche": "Chaque hiver, les baleines à bosse viennent près de La Réunion. Ce baleineau mesure 4,35 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la maman mesure 14,6 mètres. C'est 14 plus combien de dixièmes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "nombre décimal",
+        "fractions décimales",
+        "somme de fractions",
+        "dixièmes",
+        "centièmes",
+        "doreuse",
+        "feuille d'or",
+        "baleine à bosse",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Chaque hiver, les baleines à bosse viennent près de La Réunion. Ce baleineau mesure 4,35 mètres. 4,35, c'est 4 plus combien de centièmes ?",
+          "choix": [
+            "3",
+            "35",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "3 dixièmes, c'est 30 centièmes. Plus 5 centièmes : 35 centièmes. A ne garde que le 3, et C que le 5 : les 3 dixièmes valent 30 centièmes !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-comparer-fractions",
+      "pas_avant": "2028-09-01",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_decimale_comparer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-paysage-miniature.png",
+      "titre": "Les lanières du sellier : comparer des fractions décimales — Ti Margo — épisode 13 · Maths CM1",
+      "accroche": "Kenji est sellier : il fabrique des selles de cheval en cuir. Il découpe des lanières, et il note leur longueur en fractions de mètre.\n\nDans cette vidéo :\n• même dénominateur : je compare les numérateurs\n• sinon, j'écris tout en centièmes : 3/10 = 30/100\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple\n\n🦎 Épisode 13 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les lanières du sellier"
+        ],
+        [
+          "00:12",
+          "Même dénominateur : 7/10 et 4/10"
+        ],
+        [
+          "00:23",
+          "J'écris tout en centièmes"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fractions décimales",
+        "comparer des fractions",
+        "dixièmes",
+        "centièmes",
+        "sellier",
+        "selle",
+        "cuir",
+        "vélo",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Deux lanières mesurent 6/10 de mètre et 58/100 de mètre. Laquelle est la plus longue ?",
+          "choix": [
+            "58/100 m",
+            "6/10 m",
+            "elles sont égales"
+          ],
+          "reponse": 1,
+          "explication": "6/10 = 60/100 : plus que 58 centièmes. A s'est fait piéger : 58 est grand, mais ce sont de petites parts !"
+        },
+        {
+          "t": "01:26",
+          "question": "Une lanière mesure 47/100 de mètre. Entre quels dixièmes est-elle ?",
+          "choix": [
+            "4/100 et 5/100",
+            "47/10 et 48/10",
+            "4/10 et 5/10"
+          ],
+          "reponse": 2,
+          "explication": "4/10 = 40/100 et 5/10 = 50/100 : 47 est entre les deux ! A est bien trop petit, et B bien trop grand."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-comparer-fractions-short",
+      "pas_avant": "2028-09-01",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "fraction_decimale_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-comparer-fractions",
+      "fichier": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-short.mp4",
+      "miniature": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-short-miniature.png",
+      "titre": "La gourde du cycliste : comparer des fractions décimales — CM1 #Shorts",
+      "accroche": "Pause pendant ma balade à vélo. Ma gourde contient 1 litre d'eau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de centièmes de litre ai-je bus en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "fractions décimales",
+        "comparer des fractions",
+        "dixièmes",
+        "centièmes",
+        "sellier",
+        "selle",
+        "cuir",
+        "vélo",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pause pendant ma balade à vélo. Ma gourde contient 1 litre d'eau. Avant la pause, j'ai bu 4/10 de litre. Après, 35/100 de litre. Quand ai-je bu le plus ?",
+          "choix": [
+            "avant la pause",
+            "après la pause",
+            "autant"
+          ],
+          "reponse": 0,
+          "explication": "4/10 = 40/100 : plus que 35 centièmes. B s'est fait piéger par le 35 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-fois-10-100-1000",
+      "pas_avant": "2028-09-02",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_puissance_dix",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-paysage-miniature.png",
+      "titre": "Les tôles de la tôlière : multiplier par 10, 100, 1 000 — Ti Margo — épisode 14 · Maths CM1",
+      "accroche": "Lina est tôlière : elle découpe et plie des feuilles de métal, les tôles. Chaque tôle a une épaisseur de 0,75 millimètre.\n\nDans cette vidéo :\n• fois 10, fois 100, fois 1 000 : chaque chiffre glisse de 1, 2 ou 3 rangs vers la gauche\n• divisé par 10 : 1 rang vers la droite\n• on ne colle pas un zéro au bout d'un nombre décimal\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_puissance_dix&display=simple\n\n🦎 Épisode 14 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tôles de la tôlière"
+        ],
+        [
+          "00:13",
+          "0,75 × 10 = 7,5"
+        ],
+        [
+          "00:26",
+          "0,75 × 100 = 75"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "multiplier par 1 000",
+        "diviser par 10",
+        "nombre décimal",
+        "tableau de numération",
+        "tôlière",
+        "métal",
+        "course à pied",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Une tôle mesure 1,2 millimètre d'épaisseur. Quelle est l'épaisseur d'une pile de 10 ?",
+          "choix": [
+            "11,2 mm",
+            "1,20 mm",
+            "12 mm"
+          ],
+          "reponse": 2,
+          "explication": "Fois 10, chaque chiffre glisse d'un rang vers la gauche : 12 millimètres. A a ajouté 10 au lieu de multiplier. Et B a juste ajouté un zéro au bout : ça ne change rien !"
+        },
+        {
+          "t": "01:28",
+          "question": "Lina empile 1 000 tôles de 0,75 millimètre. Quelle hauteur ?",
+          "choix": [
+            "750 mm",
+            "75 mm",
+            "7 500 mm"
+          ],
+          "reponse": 0,
+          "explication": "0,75 × 1 000 = 750 : chaque chiffre glisse de 3 rangs vers la gauche. B, c'est fois 100, et C a glissé d'un rang de trop."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-fois-10-100-1000-short",
+      "pas_avant": "2028-09-02",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_puissance_dix",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-fois-10-100-1000",
+      "fichier": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-short.mp4",
+      "miniature": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-short-miniature.png",
+      "titre": "Les foulées en forêt : multiplier par 10, 100, 1 000 — CM1 #Shorts",
+      "accroche": "Je cours dans la forêt. Une de mes foulées mesure 1,25 mètre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pour 1 000 foulées, combien de mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_puissance_dix&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "multiplier par 1 000",
+        "diviser par 10",
+        "nombre décimal",
+        "tableau de numération",
+        "tôlière",
+        "métal",
+        "course à pied",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je cours dans la forêt. Une de mes foulées mesure 1,25 mètre. Combien de mètres pour 100 foulées ?",
+          "choix": [
+            "101,25 m",
+            "125 m",
+            "12,5 m"
+          ],
+          "reponse": 1,
+          "explication": "1,25 × 100 = 125 : chaque chiffre glisse de 2 rangs vers la gauche. A a ajouté 100, et C a multiplié par 10 seulement."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-ajouter-dixiemes",
+      "pas_avant": "2028-09-03",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_ajouter_dixiemes",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-paysage-miniature.png",
+      "titre": "La balance du charcutier : ajouter des dixièmes et des centièmes — Ti Margo — épisode 15 · Maths CM1",
+      "accroche": "Mathis est charcutier : il prépare les jambons et les saucisses, et il coupe les tranches à la demande. Sa balance affiche 0,45 kilo.\n\nDans cette vidéo :\n• + 0,1 : le chiffre des dixièmes change\n• + 0,01 : le chiffre des centièmes change\n• 10 dixièmes font 1 unité, et 10 centièmes font 1 dixième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ajouter_dixiemes&display=simple\n\n🦎 Épisode 15 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance du charcutier"
+        ],
+        [
+          "00:13",
+          "Un dixième de plus : 0,55"
+        ],
+        [
+          "00:26",
+          "Un centième de plus : 0,56"
+        ],
+        [
+          "00:36",
+          "Si on dépasse : 0,95 + 0,1 = 1,05"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter un dixième",
+        "ajouter un centième",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "charcutier",
+        "balance",
+        "saut à la perche",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "La balance affiche 1,38 kilo de saucisses. Mathis en ajoute 1 dixième de kilo. Combien maintenant ?",
+          "choix": [
+            "1,48 kg",
+            "1,39 kg",
+            "2,38 kg"
+          ],
+          "reponse": 0,
+          "explication": "1 dixième de plus : le chiffre des dixièmes passe de 3 à 4, 1,48 kilo. B a ajouté 1 centième, et C 1 unité entière !"
+        },
+        {
+          "t": "01:33",
+          "question": "Une barquette de pâté coûte 2,45 euros. Mathis fait une remise de 5 centimes. Quel est le nouveau prix ?",
+          "choix": [
+            "1,95 €",
+            "2,40 €",
+            "2,35 €"
+          ],
+          "reponse": 1,
+          "explication": "5 centimes, c'est 5 centièmes d'euro : 2,45 − 0,05 = 2,40 euros. A a retiré 50 centimes, et C 10 centimes."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-ajouter-dixiemes-short",
+      "pas_avant": "2028-09-03",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_ajouter_dixiemes",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-ajouter-dixiemes",
+      "fichier": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-short.mp4",
+      "miniature": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-short-miniature.png",
+      "titre": "La barre du saut à la perche : ajouter des dixièmes et des centièmes — CM1 #Shorts",
+      "accroche": "Concours de saut à la perche ! Je viens de passer la barre à 2,85 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si je passe, le juge monte la barre d'un dixième de mètre. Quelle sera la nouvelle hauteur ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ajouter_dixiemes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "ajouter un dixième",
+        "ajouter un centième",
+        "nombre décimal",
+        "dixièmes",
+        "centièmes",
+        "charcutier",
+        "balance",
+        "saut à la perche",
+        "nombres décimaux",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Concours de saut à la perche ! Je viens de passer la barre à 2,85 mètres. Le juge monte la barre de 5 centimètres. À quelle hauteur ?",
+          "choix": [
+            "3,35 m",
+            "2,86 m",
+            "2,9 m"
+          ],
+          "reponse": 2,
+          "explication": "2,85 + 0,05 = 2,90 = 2,9 mètres. A a ajouté 50 centimètres, et B 1 seul centimètre !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-decimaux-defi",
+      "pas_avant": "2028-09-04",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-paysage-miniature.png",
+      "titre": "Les valises de la bagagiste : un défi avec les nombres décimaux — Ti Margo — épisode 16 · Maths CM1",
+      "accroche": "Rose est bagagiste : elle charge les valises dans les avions. Pour protéger le dos des bagagistes, une valise ne doit pas dépasser 23 kilos.\n\nDans cette vidéo :\n• pour une limite, je compare le vrai nombre, pas son arrondi\n• j'aligne les virgules\n• j'avance pas à pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple\n\n🦎 Épisode 16 de Ti Margo d'EleveAI en CM1, série « Les nombres entiers, les fractions et les nombres décimaux ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les valises de la bagagiste"
+        ],
+        [
+          "00:13",
+          "Le défi : trois valises"
+        ],
+        [
+          "00:24",
+          "Je compare chacune à 23"
+        ],
+        [
+          "00:39",
+          "Le vrai nombre, pas l'arrondi"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "nombres décimaux",
+        "limite",
+        "comparer",
+        "arrondi",
+        "bagagiste",
+        "valises",
+        "aéroport",
+        "saut en longueur",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Une valise pèse 23,4 kilos. Combien faut-il en retirer, au minimum, pour qu'elle ne dépasse plus 23 kilos ?",
+          "choix": [
+            "4 kg",
+            "0,4 kg",
+            "1 kg"
+          ],
+          "reponse": 1,
+          "explication": "Elle dépasse de 4 dixièmes : 23,4 − 0,4 = 23. A prend le 4 pour des unités. Et C retire plus qu'il ne faut !"
+        },
+        {
+          "t": "01:33",
+          "question": "Une valise pèse 22,1 kilos. Le voyageur y ajoute des livres de 0,4 kilo, un par un. À partir de combien de livres dépasse-t-elle 23 kilos ?",
+          "choix": [
+            "3 livres",
+            "2 livres",
+            "4 livres"
+          ],
+          "reponse": 0,
+          "explication": "1 livre : 22,5. 2 livres : 22,9, encore en dessous. 3 livres : 23,3, ça dépasse ! B s'arrête trop tôt, et C trop tard."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-de-cm1-decimaux-defi-short",
+      "pas_avant": "2028-09-04",
+      "notionId": "nombre_decimal",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "decimal_defi",
+      "type": "short",
+      "renvoie_vers": "margo-de-cm1-decimaux-defi",
+      "fichier": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-short-miniature.png",
+      "titre": "Le record du club : un défi avec les nombres décimaux — CM1 #Shorts",
+      "accroche": "Le record de mon club au saut en longueur, c'est 3,6 mètres. Moi, je saute 3,45 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : au bout de combien de sauts j'atteins 3,8 mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm1",
+      "tags": [
+        "défi",
+        "nombres décimaux",
+        "limite",
+        "comparer",
+        "arrondi",
+        "bagagiste",
+        "valises",
+        "aéroport",
+        "saut en longueur",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Le record de mon club au saut en longueur, c'est 3,6 mètres. Moi, je saute 3,45 mètres. À chaque nouveau saut, je gagne 5 centièmes de mètre. Au bout de combien de sauts je bats le record ?",
+          "choix": [
+            "3 sauts",
+            "2 sauts",
+            "4 sauts"
+          ],
+          "reponse": 2,
+          "explication": "3,50, puis 3,55, puis 3,60 : égalité, pas encore battu ! Au 4e saut, 3,65 : record battu ! A s'arrête à l'égalité, et B bien trop tôt."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
     }
   ]
 }

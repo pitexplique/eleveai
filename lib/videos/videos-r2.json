@@ -27645,5 +27645,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_bande&display=simple"
+ },
+ "margo-de-cm1-comparer-decimaux": {
+  "fichier": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Les plongées du scaphandrier : comparer deux nombres décimaux — Ti Margo — épisode 9 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple"
+ },
+ "margo-de-cm1-comparer-decimaux-short": {
+  "fichier": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-short.mp4",
+  "poster": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/09-cm1-comparer-decimaux/eleveai-maths-margo-de-cm1-comparer-decimaux-short-miniature.vignette.webp",
+  "titre": "Le lancer du poids : comparer deux nombres décimaux — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_comparer&display=simple"
+ },
+ "margo-de-cm1-ranger-decimaux": {
+  "fichier": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Les cordes de la cordière : ranger des nombres décimaux — Ti Margo — épisode 10 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple"
+ },
+ "margo-de-cm1-ranger-decimaux-short": {
+  "fichier": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-short.mp4",
+  "poster": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/10-cm1-ranger-decimaux/eleveai-maths-margo-de-cm1-ranger-decimaux-short-miniature.vignette.webp",
+  "titre": "La course d'escargots : ranger des nombres décimaux — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ordonner&display=simple"
+ },
+ "margo-de-cm1-arrondir": {
+  "fichier": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-paysage-miniature.vignette.webp",
+  "titre": "Les plaques du marbrier : arrondir à l'unité — Ti Margo — épisode 11 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple"
+ },
+ "margo-de-cm1-arrondir-short": {
+  "fichier": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-short.mp4",
+  "poster": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/11-cm1-arrondir/eleveai-maths-margo-de-cm1-arrondir-short-miniature.vignette.webp",
+  "titre": "La girafe et l'autruche : arrondir à l'unité — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_arrondir&display=simple"
+ },
+ "margo-de-cm1-somme-fractions": {
+  "fichier": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les cadres de la doreuse : un décimal en somme de fractions — Ti Margo — épisode 12 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple"
+ },
+ "margo-de-cm1-somme-fractions-short": {
+  "fichier": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-short.mp4",
+  "poster": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/12-cm1-somme-fractions/eleveai-maths-margo-de-cm1-somme-fractions-short-miniature.vignette.webp",
+  "titre": "La baleine à bosse : un décimal en somme de fractions — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_somme_fractions&display=simple"
+ },
+ "margo-de-cm1-comparer-fractions": {
+  "fichier": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-paysage-miniature.vignette.webp",
+  "titre": "Les lanières du sellier : comparer des fractions décimales — Ti Margo — épisode 13 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple"
+ },
+ "margo-de-cm1-comparer-fractions-short": {
+  "fichier": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-short.mp4",
+  "poster": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/13-cm1-comparer-fractions/eleveai-maths-margo-de-cm1-comparer-fractions-short-miniature.vignette.webp",
+  "titre": "La gourde du cycliste : comparer des fractions décimales — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=fraction_decimale_comparer&display=simple"
+ },
+ "margo-de-cm1-fois-10-100-1000": {
+  "fichier": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-paysage-miniature.vignette.webp",
+  "titre": "Les tôles de la tôlière : multiplier par 10, 100, 1 000 — Ti Margo — épisode 14 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_puissance_dix&display=simple"
+ },
+ "margo-de-cm1-fois-10-100-1000-short": {
+  "fichier": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-short.mp4",
+  "poster": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/14-cm1-fois-10-100-1000/eleveai-maths-margo-de-cm1-fois-10-100-1000-short-miniature.vignette.webp",
+  "titre": "Les foulées en forêt : multiplier par 10, 100, 1 000 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_puissance_dix&display=simple"
+ },
+ "margo-de-cm1-ajouter-dixiemes": {
+  "fichier": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-paysage-miniature.vignette.webp",
+  "titre": "La balance du charcutier : ajouter des dixièmes et des centièmes — Ti Margo — épisode 15 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ajouter_dixiemes&display=simple"
+ },
+ "margo-de-cm1-ajouter-dixiemes-short": {
+  "fichier": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-short.mp4",
+  "poster": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/15-cm1-ajouter-dixiemes/eleveai-maths-margo-de-cm1-ajouter-dixiemes-short-miniature.vignette.webp",
+  "titre": "La barre du saut à la perche : ajouter des dixièmes et des centièmes — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_ajouter_dixiemes&display=simple"
+ },
+ "margo-de-cm1-decimaux-defi": {
+  "fichier": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-paysage-miniature.vignette.webp",
+  "titre": "Les valises de la bagagiste : un défi avec les nombres décimaux — Ti Margo — épisode 16 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
+ },
+ "margo-de-cm1-decimaux-defi-short": {
+  "fichier": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/16-cm1-decimaux-defi/eleveai-maths-margo-de-cm1-decimaux-defi-short-miniature.vignette.webp",
+  "titre": "Le record du club : un défi avec les nombres décimaux — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
  }
 }

@@ -9358,5 +9358,204 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-de-cm1-comparer-decimaux-short": {
+    "question": [
+      "Zoé : 6,89 m",
+      "Ti Margo : 6,9 m"
+    ],
+    "accroche": "QUI A GAGNÉ ?",
+    "calcul": [
+      [
+        "Zoé ?",
+        "jaune",
+        110
+      ],
+      [
+        "égalité ?",
+        "jaune",
+        110
+      ],
+      [
+        "Ti Margo ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-ranger-decimaux-short": {
+    "question": [
+      "Rouge 0,12  Bleu 0,2",
+      "Vert 0,09"
+    ],
+    "accroche": "DU PLUS LENT AU PLUS RAPIDE ?",
+    "calcul": [
+      [
+        "vert, bleu, rouge ?",
+        "jaune",
+        85
+      ],
+      [
+        "bleu, rouge, vert ?",
+        "jaune",
+        85
+      ],
+      [
+        "vert, rouge, bleu ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-arrondir-short": {
+    "question": [
+      "La girafe : 5,8 m"
+    ],
+    "accroche": "À L'UNITÉ PRÈS ?",
+    "calcul": [
+      [
+        "6 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-somme-fractions-short": {
+    "question": [
+      "4,35 = 4 +",
+      "combien de centièmes"
+    ],
+    "accroche": "COMBIEN DE CENTIÈMES ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-comparer-fractions-short": {
+    "question": [
+      "Avant : 4/10 L",
+      "Après : 35/100 L"
+    ],
+    "accroche": "QUAND AI-JE BU LE PLUS ?",
+    "calcul": [
+      [
+        "avant ?",
+        "jaune",
+        110
+      ],
+      [
+        "après ?",
+        "jaune",
+        110
+      ],
+      [
+        "autant ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-fois-10-100-1000-short": {
+    "question": [
+      "1 foulée : 1,25 m",
+      "100 foulées :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "101,25 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "125 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12,5 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-ajouter-dixiemes-short": {
+    "question": [
+      "La barre : 2,85 m",
+      "+ 5 cm"
+    ],
+    "accroche": "À QUELLE HAUTEUR ?",
+    "calcul": [
+      [
+        "3,35 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,86 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,9 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-de-cm1-decimaux-defi-short": {
+    "question": [
+      "Record : 3,6 m",
+      "Moi : 3,45 m, + 5 cm par saut"
+    ],
+    "accroche": "COMBIEN DE SAUTS ?",
+    "calcul": [
+      [
+        "3 sauts ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 sauts ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 sauts ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
