@@ -103,22 +103,22 @@ FILMS['probleme-division']=function(outils){
       ligneDV36P(c,T,mA('vérifie'),'je vérifie par une multiplication',-40,405,62,CRAIE.jaune);
       fo([[mA('trente-sept'),'37'],[mA('fois'),' × '],[mA('quatre'),'4'],[mA('cent'),' = 148 ✔',VERT]],720,570,96,{lueur:T>=mA('cent')?1:0}); if(T>=mA('trente-sept')-.3) voitureDV36P(c,130,650,340);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      if(!rep){ const t9=n2('quatre-vingt-dix'); if(T>=n2('camion')) camionDV36P(c,205,300,320); et(n2('camion'),T>=n2('six')?'1 camion : 6 pneus':'1 camion',205,62,50,BLEU); if(T>=t9){ for(let i=0;i<90;i++) pneuDV36P(c,-67+(i%18)*32,438+Math.floor(i/18)*32,14.5); et(t9,'90 pneus',205,366,48,ORANGE); } et(n2('combien'),`combien de camions${NBSP}?`,205,666,50,ROSE,{lueur:1}); }
+      if(!rep){ const t9=n2('quatre-vingt-dix'); if(T>=n2('camion')) camionDV36P(c,205,300,320); et(n2('camion'),T>=n2('six')?'1 camion : 6 pneus':'1 camion',205,62,50,BLEU); if(T>=t9){ for(let i=0;i<90;i++) pneuDV36P(c,-67+(i%18)*32,438+Math.floor(i/18)*32,14.5); et(t9,'90 pneus',205,366,48,ORANGE); } et(n2('combien'),`combien de camions${NBSP}?`,205,656,46,ROSE,{lueur:1,maxW:545}); }
       else { const t9=p2('quatre-vingt-dix'), t15=p2('quinze'), tv=p2('Six',3); for(let g=0;g<15;g++) if(T>=p2('groupes')+g*.07){ const x=-27+(g%5)*116, y=170+Math.floor(g/5)*84; c.fillStyle='rgba(255,192,120,.25)'; c.strokeStyle='#ffc078'; c.lineWidth=3.5; c.beginPath(); c.roundRect(x-51,y-36,102,72,10); c.fill(); c.stroke(); for(let k=0;k<6;k++) pneuDV36P(c,x+(k%3-1)*32,y+(k<3?-16:16),14.5); }
-        if(T<t9) et(p2('groupes'),T>=p2('six')?'des groupes de 6':'des groupes',205,62,54,ORANGE); fo([[t9,'90'],[p2('divisé'),' ÷ '],[p2('six',2),'6'],[t15,' = 15 camions',VERT]],205,62,58,{maxW:580,lueur:T>=t15&&T<tv?1:0});
+        if(T<t9) et(p2('groupes'),T>=p2('six')?'des groupes de 6':'des groupes',205,62,54,ORANGE); fo([[t9,'90'],[p2('divisé'),' ÷ '],[p2('six',2),'6'],[t15,' = 15 camions',VERT]],205,68,56,{maxW:545,lueur:T>=t15&&T<tv?1:0});
         fo([[tv,'6'],[p2('fois'),' × '],[p2('quinze',2),'15'],[p2('quatre-vingt-dix',2),' = 90 ✔',VERT]],205,460,62); et(p2('multiplie')-.2,'✗ B : 90 × 6',205,572,48,ROUGE); et(p2('soustrait')-.2,'✗ C : 90 − 6',205,662,48,ROUGE); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ const t8=n1('huit'); if(T>=t8) for(let k=0;k<8;k++) pneuDV36P(c,-12+(k%4)*145,245+Math.floor(k/4)*140,62); et(t8,'8 pneus identiques',205,512,50,BLEU,{maxW:580}); if(T>=n1('neuf')) prixDV36P(c,205,95,T>=n1('soixante')?`960${NBSP}€`:'',66); et(n1('Combien'),`1 pneu : ?${NBSP}€`,205,645,62,ROSE,{lueur:1}); }
       else { const t9=p1('neuf'), t1=p1('cent',2), tv=p1('Huit',3); for(let k=0;k<8;k++){ const x=-12+(k%4)*145, y=175+Math.floor(k/4)*145; pneuDV36P(c,x,y,41); if(T>=t1) ecrire(c,`120${NBSP}€`,x,y+68,40,CRAIE.ok); }
-        if(T<t9) et(p1('prix'),T>=p1('partagé')?'prix total partagé en 8':'prix total',205,62,50,ORANGE,{maxW:580}); fo([[t9,'960'],[p1('divisé'),' ÷ '],[p1('huit',2),'8'],[t1,` = 120${NBSP}€`,VERT]],205,62,62,{maxW:580,lueur:T>=t1&&T<tv?1:0});
+        if(T<t9) et(p1('prix'),T>=p1('partagé')?'prix total partagé en 8':'prix total',205,62,50,ORANGE,{maxW:580}); fo([[t9,'960'],[p1('divisé'),' ÷ '],[p1('huit',2),'8'],[t1,` = 120${NBSP}€`,VERT]],205,68,60,{maxW:545,lueur:T>=t1&&T<tv?1:0});
         fo([[tv,'8'],[p1('fois'),' × '],[p1('cent',3),'120'],[p1('neuf',2),' = 960 ✔',VERT]],205,468,60,{maxW:575}); et(p1('soustrait')-.2,'✗ A : 960 − 8',205,570,48,ROUGE); et(p1('multiplie')-.2,'✗ B : 960 × 8',205,664,48,ROUGE); }
     } else if(T>=l3){
       const tp=m3('plus'), ta=m3('ça'); if(T>=tp) for(let k=0;k<6;k++) voitureDV36P(c,690+(k%2)*300,255+Math.floor(k/2)*125,235,['#e03131','#1c7ed6','#f08c00','#2b8a3e','#9c36b5','#0c8599'][k],{roues:0}); if(T>=m3('pneus')) for(let k=0;k<2;k++) pneuDV36P(c,82+k*135,505,54);
       et(tp,'plus de voitures…',840,78,56,ORANGE,{maxW:560}); et(m3('pneus'),'… que de pneus !',150,400,56,ORANGE,{maxW:440});
       fo([[m3('Ajouter'),'148 + 4 '],[m3('Ajouter')+.3,'✘',ROUGE]],150,90,80); fo([[m3('multiplier'),'148 × 4 '],[m3('multiplier')+.3,'✘',ROUGE]],150,255,80);
-      if(T<ta+1.1) et(ta,"ça n'a pas de sens !",528,640,68,ROUGE); else fo([[ta+1.1,'148 ÷ 4 '],[ta+1.1,'✔',VERT]],528,635,92,{lueur:1});
+      if(T<ta+1.1) et(ta,"ça n'a pas de sens !",528,640,68,ROUGE); else fo([[ta+1.1,'148 ÷ 4 '],[ta+1.1,'✔',VERT]],610,626,88,{lueur:1});
     } else if(T>=l2){
-      const U=[[m2('partager'),'partager',80,BLEU],[m2('répartir'),'répartir',435,VERT],[m2('combien'),['combien de','groupes ?'],880,ORANGE]]; for(const [t,x,a,k] of U) et(t,x,a,125,68,k,{maxW:420});
+      const U=[[m2('partager'),'partager',92,BLEU],[m2('répartir'),'répartir',458,VERT],[m2('combien'),['combien de','groupes ?'],880,ORANGE]]; for(const [t,x,a,k] of U) et(t,x,a,125,68,k,{maxW:420});
       for(let g=0;g<5;g++) if(T>=m2('partager')+g*.35){ const x=90+g*219, y=370; c.fillStyle='rgba(255,192,120,.22)'; c.strokeStyle='#ffc078'; c.lineWidth=5; c.beginPath(); c.roundRect(x-92,y-92,184,184,18); c.fill(); c.stroke(); for(let k=0;k<4;k++) pneuDV36P(c,x+(k%2?42:-42),y+(k<2?-42:42),38); }
       fo([[m2('souvent'),'souvent une division : '],[m2('division'),'÷',ROSE]],528,600,84,{lueur:T>=m2('division')?1:0});
     } else if(T>=l1){
