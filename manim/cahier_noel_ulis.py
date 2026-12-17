@@ -74,6 +74,7 @@ _cache_emoji: dict = {}
 
 def emoji(img, e, cx, cy, taille):
     """Un emoji couleur, CENTRÉ sur (cx, cy), dans un carré de `taille` px."""
+    e = e.rstrip("\ufe0f")   # ce caractère invisible élargit le dessin : son bord gauche était coupé
     cle = (e, round(taille))
     if cle not in _cache_emoji:
         f = ImageFont.truetype(EMOJI, 109)

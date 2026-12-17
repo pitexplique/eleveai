@@ -132,6 +132,25 @@ const PDFS = [
   },
 ];
 
+/* ⭐ 17/12/2026, Frédéric : « non pas maths mais maths et français ». De la Petite section à
+   la 6e, chaque classe a DEUX cahiers : maths seul, et maths + français (une feuille par
+   jour, maths au recto, français au verso ; `python manim/cahier_mf_<classe>.py`). */
+const MATHS_FRANCAIS = ["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e"];
+
+/* Les adresses d'un cahier : le dossier vient de `href`, la classe de `id` (« gs-pdf »). */
+function liens(c: (typeof PDFS)[number]) {
+  const dossier = c.href.slice(0, c.href.lastIndexOf("/"));
+  const classe = c.id.replace("-pdf", "");
+  const mf = MATHS_FRANCAIS.includes(classe);
+  return {
+    // Le premier cahier du CP mêle déjà des sons et de la lecture aux maths : pas « Maths ».
+    nom: classe === "cp" ? "Une page par jour" : "Maths",
+    mathsFrancais: mf ? `${dossier}/mon-cahier-maths-francais-${classe}.pdf` : null,
+    corrige: classe === "noel" ? null : `${dossier}/corrige-${classe}.pdf`,
+    corrigeMathsFrancais: mf ? `${dossier}/corrige-maths-francais-${classe}.pdf` : null,
+  };
+}
+
 /* Les ancres des tuiles de l'accueil (12/12/2026, `ACCES_CAHIERS`) : la première
    carte de chaque groupe porte l'ancre du groupe. */
 const ANCRES: Record<string, string> = {
@@ -171,6 +190,7 @@ export default function CahiersVacancesIndexPage() {
         {/* ⭐ Les cahiers en PDF (15/12/2026), au graphisme du cahier de Noël que les
             élèves ont ADORÉ : `python manim/cahier_noel_ulis.py`, `cahier_cp_vacances.py`,
             `cahier_6e_vacances.py`. Côte à côte pour ne pas repousser les classes trop bas.
+            ⭐ 17/12 : deux boutons par classe, maths et maths + français.
             ⚠️ Des <a> et non des Link : ce sont des fichiers statiques. `id="noel"` sert
             aux tuiles de l'accueil (`ACCES_CAHIERS`). */}
         <section className="mt-10" aria-labelledby="titre-pdf">
@@ -182,87 +202,87 @@ export default function CahiersVacancesIndexPage() {
           </h2>
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Une page par jour, de gros caractères, des étoiles à colorier, une médaille par semaine et
-            un diplôme à la fin. Il suffit d&apos;ouvrir et d&apos;imprimer.
+            un diplôme à la fin. De la Petite section à la 6e, tu choisis : maths seules, ou maths et
+            français (une feuille par jour, recto verso).
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PDFS.map((c) => (
-              <a
-                key={c.id}
-                id={c.id}
-                href={c.href}
-                target="_blank"
-                rel="noopener"
-                className={`group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
-              >
-                <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/25 blur-2xl" />
-                {/* ⭐ 15/12 « fais des belles images sur le hub » : couverture + une page
-                    + la médaille en éventail (`python manim/cahier_apercus.py`, fond transparent). */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={c.img}
-                  alt={`Aperçu de « ${c.titre} » : la couverture et deux pages`}
-                  width={900}
-                  height={640}
-                  loading="lazy"
-                  decoding="async"
-                  className="relative z-10 -mx-3 -mt-2 aspect-[900/640] w-[calc(100%+1.5rem)] max-w-none drop-shadow-xl transition-transform duration-300 group-hover:-rotate-1 group-hover:scale-105"
-                />
-                <span className="relative z-10 mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
-                  <span className="text-base leading-none" aria-hidden="true">{c.emoji}</span>
-                  {c.niveau}
-                </span>
-                <h3 className="relative z-10 mt-2 text-xl font-black leading-tight drop-shadow-sm">{c.titre}</h3>
-                <p className="relative z-10 mt-1 flex-1 text-sm font-semibold leading-snug text-white/90">{c.texte}</p>
-                <p className="relative z-10 mt-3 text-[11px] font-black uppercase tracking-wider text-white/80">{c.duree}</p>
-                <span className="relative z-10 mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-900 shadow-md">
-                  <Download className="h-4 w-4" />
-                  Ouvrir le PDF
-                </span>
-              </a>
-            ))}
+            {PDFS.map((c) => {
+              const l = liens(c);
+              return (
+                <article
+                  key={c.id}
+                  id={c.id}
+                  className={`group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl bg-gradient-to-br ${c.grad} p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
+                >
+                  <div className="pointer-events-none absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/25 blur-2xl" />
+                  {/* ⭐ 15/12 « fais des belles images sur le hub » : couverture + une page
+                      + la médaille en éventail (`python manim/cahier_apercus.py`, fond transparent). */}
+                  <a href={c.href} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={c.img}
+                      alt=""
+                      width={900}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
+                      className="relative z-10 -mx-3 -mt-2 aspect-[900/640] w-[calc(100%+1.5rem)] max-w-none drop-shadow-xl transition-transform duration-300 group-hover:-rotate-1 group-hover:scale-105"
+                    />
+                  </a>
+                  <span className="relative z-10 mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/25 px-3 py-1 text-[11px] font-black uppercase tracking-wider">
+                    <span className="text-base leading-none" aria-hidden="true">{c.emoji}</span>
+                    {c.niveau}
+                  </span>
+                  <h3 className="relative z-10 mt-2 text-xl font-black leading-tight drop-shadow-sm">{c.titre}</h3>
+                  <p className="relative z-10 mt-1 flex-1 text-sm font-semibold leading-snug text-white/90">{c.texte}</p>
+                  <p className="relative z-10 mt-3 text-[11px] font-black uppercase tracking-wider text-white/80">{c.duree}</p>
+                  <div className="relative z-10 mt-3 flex flex-col gap-2">
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`${c.titre}${c.id === "noel" ? "" : `, ${l.nom.toLowerCase()}`} : ouvrir le PDF`}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-slate-900 shadow-md transition hover:bg-slate-100"
+                    >
+                      <Download className="h-4 w-4" />
+                      {l.mathsFrancais ? l.nom : "Ouvrir le PDF"}
+                    </a>
+                    {l.mathsFrancais && (
+                      <a
+                        href={l.mathsFrancais}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={`${c.titre}, maths et français : ouvrir le PDF`}
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-violet-700 px-4 py-2 text-sm font-black text-white shadow-md ring-2 ring-white transition hover:bg-violet-800"
+                      >
+                        <Download className="h-4 w-4" />
+                        Maths + français
+                      </a>
+                    )}
+                  </div>
+                  {/* ⭐ 15/12 : les corrigés EN LIGNE seulement (le cahier imprimé n'a pas les réponses ;
+                      sa dernière feuille a un QR vers son corrigé). Chaque corrigé finit par « Et
+                      maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
+                  {l.corrige && (
+                    <p className="relative z-10 mt-3 text-xs font-bold text-white">
+                      Corrigés :{" "}
+                      <a href={l.corrige} target="_blank" rel="noopener" className="underline underline-offset-2">
+                        {l.nom.toLowerCase()}
+                      </a>
+                      {l.corrigeMathsFrancais && (
+                        <>
+                          {" · "}
+                          <a href={l.corrigeMathsFrancais} target="_blank" rel="noopener" className="underline underline-offset-2">
+                            maths + français
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
           </div>
-          {/* ⭐ 15/12 : les corrigés EN LIGNE seulement (le cahier imprimé n'a pas les réponses ;
-              sa dernière page a un QR vers son corrigé). Chaque corrigé finit par « Et
-              maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
-          <p className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-semibold text-slate-600">
-            <span>Les corrigés, pour les parents :</span>
-            {["ps", "ms"].map((c) => (
-              <a key={c} href={`/cahier-vacances/${c}/corrige-${c}.pdf`} target="_blank" rel="noopener"
-                className="underline decoration-pink-400 underline-offset-4 hover:text-pink-700">
-                {c.toUpperCase()}
-              </a>
-            ))}
-            <a href="/cahier-vacances/gs/corrige-gs.pdf" target="_blank" rel="noopener"
-              className="underline decoration-lime-500 underline-offset-4 hover:text-lime-700">
-              GS
-            </a>
-            <a href="/cahier-vacances/cp/corrige-cp.pdf" target="_blank" rel="noopener"
-              className="underline decoration-sky-400 underline-offset-4 hover:text-sky-700">
-              CP
-            </a>
-            {["ce1", "ce2", "cm1", "cm2"].map((c) => (
-              <a key={c} href={`/cahier-vacances/${c}/corrige-${c}.pdf`} target="_blank" rel="noopener"
-                className="underline decoration-emerald-400 underline-offset-4 hover:text-emerald-700">
-                {c.toUpperCase()}
-              </a>
-            ))}
-            <a href="/cahier-vacances/6e-maths/corrige-6e.pdf" target="_blank" rel="noopener"
-              className="underline decoration-violet-400 underline-offset-4 hover:text-violet-700">
-              6e
-            </a>
-            <a href="/cahier-vacances/5e/corrige-5e.pdf" target="_blank" rel="noopener"
-              className="underline decoration-orange-400 underline-offset-4 hover:text-orange-700">
-              5e
-            </a>
-            <a href="/cahier-vacances/4e/corrige-4e.pdf" target="_blank" rel="noopener"
-              className="underline decoration-pink-400 underline-offset-4 hover:text-pink-700">
-              4e
-            </a>
-            <a href="/cahier-vacances/3e/corrige-3e.pdf" target="_blank" rel="noopener"
-              className="underline decoration-sky-500 underline-offset-4 hover:text-sky-800">
-              3e
-            </a>
-          </p>
         </section>
 
         <h2 className="mt-12 text-xl font-black text-slate-900">Les cahiers en ligne, classe par classe</h2>

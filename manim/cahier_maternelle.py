@@ -44,6 +44,7 @@ def rouge():
 
 def gros(img, e, cx, cy, taille):
     """Un emoji dessiné en 440 px puis réduit : net même à 400 px (N.emoji part de 109)."""
+    e = e.rstrip("\ufe0f")
     cle = (e, round(taille))
     if cle not in _cache:
         f = ImageFont.truetype(N.EMOJI, 440)
