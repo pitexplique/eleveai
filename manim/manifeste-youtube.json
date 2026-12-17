@@ -179803,6 +179803,1599 @@
         "art-design",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ca-cm1-tables-defi",
+      "pas_avant": "2028-09-16",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-paysage-miniature.png",
+      "titre": "Les fusées de l'artificier : un défi sur les tables — Ti Margo — épisode 28 · Maths CM1",
+      "accroche": "Tristan est artificier : il installe les fusées, règle leur ordre, et fait partir le feu d'artifice en musique. C'est son métier : ne touche jamais une fusée toi-même !\n\nDans cette vidéo :\n• 2 sortes de boîtes : 2 tables, puis une addition\n• pour un reste, je cherche le résultat juste avant dans la table\n• pour une devinette, j'écris les 2 tables\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_defi&display=simple\n\n🦎 Épisode 28 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fusées de l'artificier"
+        ],
+        [
+          "00:14",
+          "2 tables, puis une addition"
+        ],
+        [
+          "00:30",
+          "30 fusées, rampes de 7 : le reste"
+        ],
+        [
+          "00:44",
+          "Une devinette : table de 4 et table de 6"
+        ],
+        [
+          "01:02",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables de multiplication",
+        "défi",
+        "deux étapes",
+        "reste",
+        "devinette",
+        "artificier",
+        "feu d'artifice",
+        "étoile de mer",
+        "pieuvre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:02",
+          "question": "Tristan a 7 boîtes de 6 fusées dorées, et 4 boîtes de 9 fusées vertes. Combien de fusées en tout ?",
+          "choix": [
+            "42",
+            "78",
+            "26"
+          ],
+          "reponse": 1,
+          "explication": "7 × 6 = 42 et 4 × 9 = 36 : 42 + 36 = 78 fusées. A oublie les vertes, et C additionne tous les nombres !"
+        },
+        {
+          "t": "01:44",
+          "question": "Tristan pose 50 fusées sur des rampes de 8. Il remplit le plus de rampes possible. Combien de fusées restent ?",
+          "choix": [
+            "10",
+            "42",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "6 × 8 = 48 : 6 rampes pleines, et il reste 2 fusées. A s'arrête à 5 rampes : avec 10 fusées, on en remplit encore une. Et B ne remplit qu'une seule rampe !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-tables-defi-short",
+      "pas_avant": "2028-09-16",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-tables-defi",
+      "fichier": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-short-miniature.png",
+      "titre": "Les étoiles de mer : un défi sur les tables — CM1 #Shorts",
+      "accroche": "Sous l'eau, une étoile de mer a 5 bras. Une pieuvre en a 8.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 étoiles de mer et 5 pieuvres. Combien de bras ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "tables de multiplication",
+        "défi",
+        "deux étapes",
+        "reste",
+        "devinette",
+        "artificier",
+        "feu d'artifice",
+        "étoile de mer",
+        "pieuvre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Sous l'eau, une étoile de mer a 5 bras. Une pieuvre en a 8. Je vois 7 étoiles de mer et 2 pieuvres. Combien de bras en tout ?",
+          "choix": [
+            "51",
+            "35",
+            "45"
+          ],
+          "reponse": 0,
+          "explication": "7 × 5 = 35 et 2 × 8 = 16 : en tout, 51 bras. B oublie les pieuvres. Et C donne 5 bras à tout le monde !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-calcul-mental",
+      "pas_avant": "2028-09-17",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_mental",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-paysage-miniature.png",
+      "titre": "Les trajets de la monitrice d'auto-école : calculer de tête — Ti Margo — épisode 29 · Maths CM1",
+      "accroche": "Nadège est monitrice d'auto-école : elle apprend aux élèves à conduire. Assise à côté de l'élève, elle a ses propres pédales, et elle compte les kilomètres de tête !\n\nDans cette vidéo :\n• pour ajouter : les dizaines, puis les unités\n• pour aller à 100, je passe par la dizaine\n• un aller-retour, c'est le double\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_mental&display=simple\n\n🦎 Épisode 29 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les trajets de la monitrice d'auto-école"
+        ],
+        [
+          "00:14",
+          "46 + 38 : dizaines, puis unités"
+        ],
+        [
+          "00:34",
+          "De 65 à 100"
+        ],
+        [
+          "00:51",
+          "Un aller-retour : le double"
+        ],
+        [
+          "01:07",
+          "Question 1"
+        ],
+        [
+          "01:48",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul mental",
+        "additionner de tête",
+        "complément à 100",
+        "double",
+        "moitié",
+        "auto-école",
+        "kilomètres",
+        "frisbee",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:07",
+          "question": "Nadège fait 57 kilomètres le matin et 36 l'après-midi. Combien en tout ?",
+          "choix": [
+            "83",
+            "21",
+            "93"
+          ],
+          "reponse": 2,
+          "explication": "50 + 30 = 80 et 7 + 6 = 13 : 80 + 13 = 93 kilomètres. A oublie la dizaine de 13, et B fait une soustraction !"
+        },
+        {
+          "t": "01:48",
+          "question": "Un élève a roulé 64 kilomètres. Combien lui en manque-t-il pour arriver à 100 ?",
+          "choix": [
+            "36",
+            "164",
+            "46"
+          ],
+          "reponse": 0,
+          "explication": "64 + 6 = 70, puis 70 + 30 = 100 : il manque 36 kilomètres. B ajoute 100. Et avec 46, on arrive à 110 : une dizaine de trop !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-calcul-mental-short",
+      "pas_avant": "2028-09-17",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_mental",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-calcul-mental",
+      "fichier": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-short.mp4",
+      "miniature": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-short-miniature.png",
+      "titre": "Le frisbee : calculer de tête — CM1 #Shorts",
+      "accroche": "Je lance mon frisbee : 38 mètres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et la moitié de 70 mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_mental&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "calcul mental",
+        "additionner de tête",
+        "complément à 100",
+        "double",
+        "moitié",
+        "auto-école",
+        "kilomètres",
+        "frisbee",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Je lance mon frisbee : 38 mètres ! Ma copine le lance 2 fois plus loin. Combien de mètres ?",
+          "choix": [
+            "66",
+            "76",
+            "40"
+          ],
+          "reponse": 1,
+          "explication": "Le double de 38 : 30 + 30 = 60 et 8 + 8 = 16, donc 76 mètres. A oublie la dizaine de 16. Et C ajoute 2 au lieu de doubler !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-addition-posee",
+      "pas_avant": "2028-09-18",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_addition_posee",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-paysage-miniature.png",
+      "titre": "Les passagers de la capitaine de ferry : poser une addition — Ti Margo — épisode 30 · Maths CM1",
+      "accroche": "Maëlys est capitaine de ferry : elle conduit un grand bateau qui transporte des passagers, et même des voitures ! Chaque jour, elle compte ses passagers.\n\nDans cette vidéo :\n• les unités sous les unités\n• je commence par la droite\n• 10 unités = 1 dizaine : c'est ma retenue\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple\n\n🦎 Épisode 30 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les passagers de la capitaine de ferry"
+        ],
+        [
+          "00:13",
+          "Je pose 467 + 385"
+        ],
+        [
+          "00:28",
+          "Les retenues"
+        ],
+        [
+          "00:45",
+          "La retenue, qu'est-ce que c'est ?"
+        ],
+        [
+          "00:55",
+          "Question 1"
+        ],
+        [
+          "01:46",
+          "Question 2"
+        ],
+        [
+          "02:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition posée",
+        "retenue",
+        "poser une opération",
+        "addition à trois nombres",
+        "ferry",
+        "capitaine",
+        "bateau",
+        "phoques",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:55",
+          "question": "Samedi, 1 278 passagers. Dimanche, 645. Combien en tout ?",
+          "choix": [
+            "1 813",
+            "1 923",
+            "633"
+          ],
+          "reponse": 1,
+          "explication": "8 + 5 = 13 : 3, je retiens 1. 7 + 4 + 1 = 12 : 2, je retiens 1. 2 + 6 + 1 = 9. Et un millier : 1 923 passagers. A oublie les retenues, et C soustrait !"
+        },
+        {
+          "t": "01:46",
+          "question": "Dans le bateau : 158 voitures, 74 motos et 209 vélos. Combien de véhicules ?",
+          "choix": [
+            "431",
+            "321",
+            "441"
+          ],
+          "reponse": 2,
+          "explication": "8 + 4 + 9 = 21 : 1, et je retiens 2 ! 5 + 7 + 0 + 2 = 14 : 4, je retiens 1. 1 + 2 + 1 = 4 : 441 véhicules. A retient 1 au lieu de 2, et B oublie les retenues !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-addition-posee-short",
+      "pas_avant": "2028-09-18",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_addition_posee",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-addition-posee",
+      "fichier": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-short.mp4",
+      "miniature": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-short-miniature.png",
+      "titre": "Les phoques : poser une addition — CM1 #Shorts",
+      "accroche": "Chut ! Les phoques se reposent. Sur la plage, j'en compte 386.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 458 + 276 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "addition posée",
+        "retenue",
+        "poser une opération",
+        "addition à trois nombres",
+        "ferry",
+        "capitaine",
+        "bateau",
+        "phoques",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Chut ! Les phoques se reposent. Sur la plage, j'en compte 386. Il y en a aussi 247 sur les rochers. Combien de phoques en tout ?",
+          "choix": [
+            "633",
+            "139",
+            "523"
+          ],
+          "reponse": 0,
+          "explication": "6 + 7 = 13 : 3, je retiens 1. 8 + 4 + 1 = 13 : 3, je retiens 1. 3 + 2 + 1 = 6 : 633 phoques. B soustrait, et C oublie les retenues !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-soustraction-posee",
+      "pas_avant": "2028-09-19",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_soustraction_posee",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-paysage-miniature.png",
+      "titre": "Les voyageurs du contrôleur de train : poser une soustraction — Ti Margo — épisode 31 · Maths CM1",
+      "accroche": "Baptiste est contrôleur de train : il vérifie les billets, aide les voyageurs, et donne le signal du départ.\n\nDans cette vidéo :\n• trop petit en haut ? Je casse le rang d'à côté, et je le diminue de 1\n• je vérifie par une addition : 236 + 267 = 503\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple\n\n🦎 Épisode 31 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les voyageurs du contrôleur de train"
+        ],
+        [
+          "00:10",
+          "Je pose 534 − 268"
+        ],
+        [
+          "00:25",
+          "Je casse une dizaine"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraction posée",
+        "casser une dizaine",
+        "retenue",
+        "poser une opération",
+        "contrôleur de train",
+        "train",
+        "éléphant",
+        "rhinocéros",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Dans un train, 452 voyageurs. 178 descendent. Combien en reste-t-il ?",
+          "choix": [
+            "274",
+            "384",
+            "326"
+          ],
+          "reponse": 0,
+          "explication": "Je casse une dizaine : 12 − 8 = 4. Je casse une centaine : 14 − 7 = 7. Puis 3 − 1 = 2 : il reste 274 voyageurs. B oublie de diminuer les rangs cassés, et C calcule les colonnes à l'envers !"
+        },
+        {
+          "t": "01:42",
+          "question": "Un train a 503 places. 267 sont occupées. Combien de places libres ?",
+          "choix": [
+            "346",
+            "364",
+            "236"
+          ],
+          "reponse": 2,
+          "explication": "Pas de dizaine : je casse une centaine, puis une dizaine. 13 − 7 = 6 ; 9 − 6 = 3 ; 4 − 2 = 2 : 236 places. A oublie de diminuer les rangs cassés, et B calcule les colonnes à l'envers !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-soustraction-posee-short",
+      "pas_avant": "2028-09-19",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_soustraction_posee",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-soustraction-posee",
+      "fichier": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-short.mp4",
+      "miniature": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-short-miniature.png",
+      "titre": "Les éléphants : poser une soustraction — CM1 #Shorts",
+      "accroche": "Cet éléphant pèse 4 250 kilos. Et ce rhinocéros, 2 380 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un hippopotame pèse 1 640 kilos. Combien de kilos l'éléphant pèse-t-il de plus que lui ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "soustraction posée",
+        "casser une dizaine",
+        "retenue",
+        "poser une opération",
+        "contrôleur de train",
+        "train",
+        "éléphant",
+        "rhinocéros",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Cet éléphant pèse 4 250 kilos. Et ce rhinocéros, 2 380 ! Combien de kilos l'éléphant pèse-t-il de plus ?",
+          "choix": [
+            "2 130",
+            "1 870",
+            "2 970"
+          ],
+          "reponse": 1,
+          "explication": "0 − 0 = 0. Je casse une centaine : 15 − 8 = 7. Je casse un millier : 11 − 3 = 8. Puis 3 − 2 = 1 : 1 870 kilos. A calcule à l'envers, et C oublie de diminuer les rangs cassés !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-multiplication-posee",
+      "pas_avant": "2028-09-20",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_multiplication_posee",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-paysage-miniature.png",
+      "titre": "Les assiettes du plongeur : poser une multiplication — Ti Margo — épisode 32 · Maths CM1",
+      "accroche": "Ibrahim est plongeur. Pas dans la mer : dans la cuisine d'un restaurant ! Il lave les assiettes, les verres et les casseroles. Sans lui, pas de repas !\n\nDans cette vidéo :\n• je multiplie d'abord, et j'ajoute la retenue après\n• pour × 24 : une ligne pour × 4, une ligne pour × 20\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_multiplication_posee&display=simple\n\n🦎 Épisode 32 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les assiettes du plongeur"
+        ],
+        [
+          "00:14",
+          "Je pose 128 × 3"
+        ],
+        [
+          "00:28",
+          "La retenue, après"
+        ],
+        [
+          "00:40",
+          "36 × 24 : 2 lignes"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:51",
+          "Question 2"
+        ],
+        [
+          "02:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication posée",
+        "retenue",
+        "multiplier par un nombre à deux chiffres",
+        "poser une opération",
+        "plongeur",
+        "restaurant",
+        "canicross",
+        "chien",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "Ibrahim lave 167 assiettes par jour, pendant 4 jours. Combien d'assiettes ?",
+          "choix": [
+            "668",
+            "1 628",
+            "448"
+          ],
+          "reponse": 0,
+          "explication": "7 × 4 = 28 : 8, je retiens 2. 6 × 4 = 24, plus 2, 26 : 6, je retiens 2. 1 × 4 = 4, plus 2, 6 : 668 assiettes. B ajoute la retenue avant de multiplier, et C l'oublie !"
+        },
+        {
+          "t": "01:51",
+          "question": "Pour un mariage, Ibrahim lave 23 paniers de 48 fourchettes. Combien de fourchettes ?",
+          "choix": [
+            "240",
+            "1 104",
+            "1 004"
+          ],
+          "reponse": 1,
+          "explication": "48 × 3 = 144 et 48 × 20 = 960 : en tout, 1 104 fourchettes. A multiplie par 2 au lieu de 20. Et C oublie une retenue dans l'addition !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-multiplication-posee-short",
+      "pas_avant": "2028-09-20",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_multiplication_posee",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-multiplication-posee",
+      "fichier": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-short.mp4",
+      "miniature": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-short-miniature.png",
+      "titre": "Le canicross : poser une multiplication — CM1 #Shorts",
+      "accroche": "Je fais du canicross : je cours avec mon chien ! Une boucle mesure 475 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 boucles de 365 mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_multiplication_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "multiplication posée",
+        "retenue",
+        "multiplier par un nombre à deux chiffres",
+        "poser une opération",
+        "plongeur",
+        "restaurant",
+        "canicross",
+        "chien",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je fais du canicross : je cours avec mon chien ! Une boucle mesure 475 mètres. Nous courons 4 boucles. Combien de mètres ?",
+          "choix": [
+            "1 680",
+            "2 860",
+            "1 900"
+          ],
+          "reponse": 2,
+          "explication": "5 × 4 = 20 : 0, je retiens 2. 7 × 4 = 28, plus 2, 30 : 0, je retiens 3. 4 × 4 = 16, plus 3, 19 : 1 900 mètres. A oublie les retenues, et B les ajoute trop tôt !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-ajouter-decimaux",
+      "pas_avant": "2028-09-21",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_decimal_addition",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-paysage-miniature.png",
+      "titre": "Les tubes de la laborantine : additionner des décimaux — Ti Margo — épisode 33 · Maths CM1",
+      "accroche": "Inaya est laborantine : dans un laboratoire, elle mesure, mélange et observe des liquides. Ses tubes sont gradués en millilitres.\n\nDans cette vidéo :\n• la virgule sous la virgule\n• 10 dixièmes = 1 unité\n• un zéro si besoin : 2,5 = 2,50\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple\n\n🦎 Épisode 33 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tubes de la laborantine"
+        ],
+        [
+          "00:12",
+          "Virgule sous virgule"
+        ],
+        [
+          "00:25",
+          "12 dixièmes = 1 unité et 2 dixièmes"
+        ],
+        [
+          "00:36",
+          "2,5 = 2,50 : le zéro ajouté"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombres décimaux",
+        "addition de décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "laborantine",
+        "laboratoire",
+        "patinage artistique",
+        "notes",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Inaya mélange 6,8 millilitres et 2,6 millilitres. Combien en tout ?",
+          "choix": [
+            "8,4",
+            "8,14",
+            "9,4"
+          ],
+          "reponse": 2,
+          "explication": "8 + 6 = 14 dixièmes : 4, et je retiens une unité. 6 + 2 + 1 = 9 : 9,4 millilitres. A oublie la retenue. Et B écrit 14 après la virgule !"
+        },
+        {
+          "t": "01:43",
+          "question": "Inaya mélange 3,4 millilitres et 1,25 millilitre. Combien en tout ?",
+          "choix": [
+            "4,29",
+            "4,65",
+            "1,59"
+          ],
+          "reponse": 1,
+          "explication": "3,4 = 3,40. 0 + 5 = 5 ; 4 + 2 = 6 ; 3 + 1 = 4 : 4,65 millilitres. A ajoute 4 et 25, mais ce sont des dixièmes et des centièmes. Et C aligne mal les virgules !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-ajouter-decimaux-short",
+      "pas_avant": "2028-09-21",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_decimal_addition",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-ajouter-decimaux",
+      "fichier": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-short.mp4",
+      "miniature": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-short-miniature.png",
+      "titre": "Le patinage artistique : additionner des décimaux — CM1 #Shorts",
+      "accroche": "Je fais du patinage artistique. Le jury me donne 2 notes : une pour les sauts, et une pour la danse.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 6,9 + 8,4 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "nombres décimaux",
+        "addition de décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "laborantine",
+        "laboratoire",
+        "patinage artistique",
+        "notes",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je fais du patinage artistique. Le jury me donne 2 notes : une pour les sauts, et une pour la danse. 7,5 pour les sauts, 8,7 pour la danse. Combien de points en tout ?",
+          "choix": [
+            "16,2",
+            "15,12",
+            "15,2"
+          ],
+          "reponse": 0,
+          "explication": "5 + 7 = 12 dixièmes : 2, et je retiens une unité. 7 + 8 + 1 = 16 : 16,2 points. B écrit 12 après la virgule, et C oublie la retenue !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-soustraire-decimaux",
+      "pas_avant": "2028-09-22",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_decimal_soustraction",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-paysage-miniature.png",
+      "titre": "Les câbles du cascadeur : soustraire des décimaux — Ti Margo — épisode 34 · Maths CM1",
+      "accroche": "Youssef est cascadeur : au cinéma, il tombe et il saute à la place des acteurs. Son secret ? Il mesure tout, au dixième de mètre. Surtout, ne fais jamais ça chez toi !\n\nDans cette vidéo :\n• la virgule sous la virgule\n• 5, c'est 5,0\n• trop petit ? Je casse une unité : 10 dixièmes\n• je vérifie par une addition : 3,6 + 1,4 = 5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple\n\n🦎 Épisode 34 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les câbles du cascadeur"
+        ],
+        [
+          "00:16",
+          "Virgule sous virgule"
+        ],
+        [
+          "00:31",
+          "Je casse une unité : 10 dixièmes"
+        ],
+        [
+          "00:45",
+          "6,5 = 6,50 : le zéro ajouté"
+        ],
+        [
+          "01:06",
+          "Question 1"
+        ],
+        [
+          "01:52",
+          "Question 2"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombres décimaux",
+        "soustraction de décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "cascadeur",
+        "cinéma",
+        "python",
+        "boa",
+        "serpents",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:06",
+          "question": "Dans un câble de 8,2 mètres, Youssef coupe 3,5 mètres. Combien reste-t-il ?",
+          "choix": [
+            "5,3 m",
+            "4,7 m",
+            "5,7 m"
+          ],
+          "reponse": 1,
+          "explication": "Je casse une unité : 12 − 5 = 7. Il reste 7 unités : 7 − 3 = 4. Il reste 4,7 mètres. A calcule les dixièmes à l'envers, et C oublie d'enlever l'unité cassée !"
+        },
+        {
+          "t": "01:52",
+          "question": "Youssef saute d'un mur de 5 mètres, sur un matelas épais de 1,4 mètre. De quelle hauteur tombe-t-il ?",
+          "choix": [
+            "4,4 m",
+            "4,6 m",
+            "3,6 m"
+          ],
+          "reponse": 2,
+          "explication": "5 = 5,0. Je casse une unité : 10 − 4 = 6, puis 4 − 1 = 3 : 3,6 mètres. A recopie le 4, et B oublie d'enlever l'unité cassée !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-soustraire-decimaux-short",
+      "pas_avant": "2028-09-22",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_decimal_soustraction",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-soustraire-decimaux",
+      "fichier": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-short.mp4",
+      "miniature": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-short-miniature.png",
+      "titre": "Les grands serpents : soustraire des décimaux — CM1 #Shorts",
+      "accroche": "Ce python mesure 6,2 mètres. Et ce boa, 2,8 mètres. Impressionnant !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un anaconda mesure 5,1 mètres. Combien de mètres de plus que le boa ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "nombres décimaux",
+        "soustraction de décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "cascadeur",
+        "cinéma",
+        "python",
+        "boa",
+        "serpents",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Ce python mesure 6,2 mètres. Et ce boa, 2,8 mètres. Impressionnant ! Combien de mètres le python mesure-t-il de plus que le boa ?",
+          "choix": [
+            "3,4 m",
+            "4,6 m",
+            "4,4 m"
+          ],
+          "reponse": 0,
+          "explication": "Je casse une unité : 12 − 8 = 4, puis 5 − 2 = 3 : 3,4 mètres. B calcule les dixièmes à l'envers, et C oublie d'enlever l'unité cassée !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-priorites",
+      "pas_avant": "2028-09-23",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_priorite",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-paysage-miniature.png",
+      "titre": "Les projecteurs de la régisseuse : les priorités de calcul — Ti Margo — épisode 35 · Maths CM1",
+      "accroche": "Ophélie est régisseuse de théâtre : cachée dans le noir, elle allume les projecteurs, lance les sons et fait bouger les décors.\n\nDans cette vidéo :\n• d'abord, les parenthèses\n• ensuite, les multiplications\n• à la fin, les additions et les soustractions\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple\n\n🦎 Épisode 35 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les projecteurs de la régisseuse"
+        ],
+        [
+          "00:11",
+          "6 + 4 × 5 : la multiplication d'abord"
+        ],
+        [
+          "00:27",
+          "Et si je commence par 6 + 4 ?"
+        ],
+        [
+          "00:39",
+          "3 × (5 + 2) : les parenthèses"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "priorités opératoires",
+        "parenthèses",
+        "ordre des calculs",
+        "multiplication",
+        "addition",
+        "régisseuse",
+        "théâtre",
+        "ricochets",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "7 lampes, plus 5 barres de 4 lampes : 7 + 5 × 4. Combien de lampes ?",
+          "choix": [
+            "27",
+            "48",
+            "16"
+          ],
+          "reponse": 0,
+          "explication": "La multiplication d'abord : 5 × 4 = 20, puis 7 + 20 = 27 lampes. B commence par 7 + 5, et C ajoute tout !"
+        },
+        {
+          "t": "01:37",
+          "question": "3 coffres. Dans chacun, 8 câbles noirs et 2 câbles rouges. Quel calcul donne le nombre de câbles ?",
+          "choix": [
+            "3 × 8 + 2",
+            "3 × (8 + 2)",
+            "8 + 2 × 3"
+          ],
+          "reponse": 1,
+          "explication": "Un coffre : 8 + 2 = 10 câbles. 3 × 10 = 30 câbles. Avec A, 26 : les rouges d'un seul coffre. Avec C, 14 : les noirs d'un seul coffre !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-priorites-short",
+      "pas_avant": "2028-09-23",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_priorite",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-priorites",
+      "fichier": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-short.mp4",
+      "miniature": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-short-miniature.png",
+      "titre": "Les ricochets : les priorités de calcul — CM1 #Shorts",
+      "accroche": "Je fais des ricochets sur le lac. Premier caillou : 3 rebonds !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 + 6 × 3 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "priorités opératoires",
+        "parenthèses",
+        "ordre des calculs",
+        "multiplication",
+        "addition",
+        "régisseuse",
+        "théâtre",
+        "ricochets",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je fais des ricochets sur le lac. Premier caillou : 3 rebonds ! Puis 4 cailloux, qui font 5 rebonds chacun : 3 + 4 × 5. Combien de rebonds ?",
+          "choix": [
+            "35",
+            "12",
+            "23"
+          ],
+          "reponse": 2,
+          "explication": "La multiplication d'abord : 4 × 5 = 20, puis 3 + 20 = 23 rebonds. A commence par 3 + 4, et B ajoute tout !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-estimer",
+      "pas_avant": "2028-09-24",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_estimer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-paysage-miniature.png",
+      "titre": "Les couches de la puéricultrice : estimer un résultat — Ti Margo — épisode 36 · Maths CM1",
+      "accroche": "Marjorie est puéricultrice : à la maternité, elle s'occupe des bébés. Elle les pèse, les lave et les change. Et elle commande beaucoup de couches !\n\nDans cette vidéo :\n• je remplace chaque nombre par un nombre rond tout proche\n• je calcule de tête\n• je contrôle ma calculatrice\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_estimer&display=simple\n\n🦎 Épisode 36 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les couches de la puéricultrice"
+        ],
+        [
+          "00:13",
+          "512 + 287 : environ 800"
+        ],
+        [
+          "00:28",
+          "3 cartons de 198 : environ 600"
+        ],
+        [
+          "00:38",
+          "Je contrôle la calculatrice"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "estimer",
+        "ordre de grandeur",
+        "à peu près",
+        "nombres ronds",
+        "calculatrice",
+        "puéricultrice",
+        "bébés",
+        "papillon monarque",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Marjorie commande 5 cartons de 196 couches. Combien de couches, à peu près ?",
+          "choix": [
+            "200",
+            "100",
+            "1 000"
+          ],
+          "reponse": 2,
+          "explication": "196, c'est presque 200. 5 × 200 = 1 000 : environ 1 000 couches. A ne compte qu'un seul carton, et B oublie un zéro !"
+        },
+        {
+          "t": "01:36",
+          "question": "Marjorie avait 612 couches. Elle en a utilisé 289. Combien en reste-t-il, à peu près ?",
+          "choix": [
+            "300",
+            "900",
+            "30"
+          ],
+          "reponse": 0,
+          "explication": "600 − 300 = 300 : il reste environ 300 couches. B ajoute : 900, c'est plus qu'au départ ! Et C oublie un zéro !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-estimer-short",
+      "pas_avant": "2028-09-24",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_estimer",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-estimer",
+      "fichier": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-short.mp4",
+      "miniature": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-short-miniature.png",
+      "titre": "Les papillons monarques : estimer un résultat — CM1 #Shorts",
+      "accroche": "Les papillons monarques font un voyage immense. Celui-ci vole 78 kilomètres par jour !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et 6 jours de 82 kilomètres, à peu près ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_estimer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "estimer",
+        "ordre de grandeur",
+        "à peu près",
+        "nombres ronds",
+        "calculatrice",
+        "puéricultrice",
+        "bébés",
+        "papillon monarque",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Les papillons monarques font un voyage immense. Celui-ci vole 78 kilomètres par jour ! Combien de kilomètres en 5 jours, à peu près ?",
+          "choix": [
+            "80",
+            "400",
+            "40"
+          ],
+          "reponse": 1,
+          "explication": "78, c'est presque 80. 5 × 80 = 400 : environ 400 kilomètres. A ne compte qu'un seul jour, et C oublie un zéro !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-procedures",
+      "pas_avant": "2028-09-25",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_procedures",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-paysage-miniature.png",
+      "titre": "Les exercices du kinésithérapeute : des raccourcis de calcul — Ti Margo — épisode 37 · Maths CM1",
+      "accroche": "Quentin est kinésithérapeute : après une blessure, il aide les gens à bouger de nouveau. Pour chaque exercice, il compte les mouvements. Et il connaît des raccourcis !\n\nDans cette vidéo :\n• + 19 : + 20, puis − 1\n• × 5 : × 10, puis la moitié\n• un grand nombre, je le coupe : 14, c'est 10 et 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_procedures&display=simple\n\n🦎 Épisode 37 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les exercices du kinésithérapeute"
+        ],
+        [
+          "00:14",
+          "36 + 19 : + 20, puis − 1"
+        ],
+        [
+          "00:29",
+          "18 × 5 : × 10, puis la moitié"
+        ],
+        [
+          "00:41",
+          "14 × 6 : je coupe 14"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:38",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul mental",
+        "ajouter 19",
+        "multiplier par 5",
+        "décomposer",
+        "astuces de calcul",
+        "kinésithérapeute",
+        "football",
+        "jongles",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "47 pas sur le tapis, puis 18. Combien de pas en tout ?",
+          "choix": [
+            "67",
+            "65",
+            "69"
+          ],
+          "reponse": 1,
+          "explication": "18, c'est 20 − 2. 47 + 20 = 67, puis 67 − 2 = 65 pas. A oublie d'enlever 2, et C ajoute encore 2 !"
+        },
+        {
+          "t": "01:38",
+          "question": "7 séries de 13 étirements. Combien d'étirements ?",
+          "choix": [
+            "91",
+            "70",
+            "73"
+          ],
+          "reponse": 0,
+          "explication": "10 × 7 = 70 et 3 × 7 = 21 : 70 + 21 = 91 étirements. B oublie le 3. Et C ajoute 3, au lieu de 3 × 7 !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-procedures-short",
+      "pas_avant": "2028-09-25",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_procedures",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-procedures",
+      "fichier": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-short.mp4",
+      "miniature": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-short-miniature.png",
+      "titre": "Les jongles : des raccourcis de calcul — CM1 #Shorts",
+      "accroche": "Je fais des jongles : le ballon ne doit pas toucher le sol. 24 d'affilée !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 32 × 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_procedures&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "calcul mental",
+        "ajouter 19",
+        "multiplier par 5",
+        "décomposer",
+        "astuces de calcul",
+        "kinésithérapeute",
+        "football",
+        "jongles",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je fais des jongles : le ballon ne doit pas toucher le sol. 24 d'affilée ! Je fais 5 séries de 24 jongles. Combien de jongles ?",
+          "choix": [
+            "240",
+            "100",
+            "120"
+          ],
+          "reponse": 2,
+          "explication": "24 × 10 = 240, et la moitié : 120 jongles. A oublie de prendre la moitié. Et B calcule seulement 20 × 5 !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-calcul-defi",
+      "pas_avant": "2028-09-26",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-paysage-miniature.png",
+      "titre": "Les repas de l'astronaute : un défi de calcul — Ti Margo — épisode 38 · Maths CM1",
+      "accroche": "Yuna est astronaute : elle vit dans une station, loin au-dessus de la Terre. Elle fait des expériences, répare la station, et mange des repas en sachet… qui flottent !\n\nDans cette vidéo :\n• j'avance étape par étape\n• un nombre secret : je pars de la fin, et je fais tout à l'envers\n• je vérifie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_defi&display=simple\n\n🦎 Épisode 38 de Ti Margo d'EleveAI en CM1, série « Défi des tables et calcul ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les repas de l'astronaute"
+        ],
+        [
+          "00:15",
+          "Étape par étape : 5 × 12, puis + 8"
+        ],
+        [
+          "00:30",
+          "Le code secret de la porte"
+        ],
+        [
+          "00:42",
+          "Je fais tout à l'envers"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de calcul",
+        "plusieurs étapes",
+        "nombre secret",
+        "calcul à l'envers",
+        "astronaute",
+        "station spatiale",
+        "paddle",
+        "aller-retour",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "4 caisses de 15 repas. L'équipage en mange 18. Combien de repas reste-t-il ?",
+          "choix": [
+            "78",
+            "42",
+            "60"
+          ],
+          "reponse": 1,
+          "explication": "Étape 1 : 4 × 15 = 60. Étape 2 : 60 − 18 = 42 repas. A ajoute les repas mangés. Et C s'arrête à la première étape !"
+        },
+        {
+          "t": "01:43",
+          "question": "Un code secret : on le multiplie par 4, on ajoute 6, et on trouve 42. Quel est le code ?",
+          "choix": [
+            "9",
+            "36",
+            "12"
+          ],
+          "reponse": 0,
+          "explication": "À l'envers : 42 − 6 = 36, puis 36 ÷ 4 = 9. B oublie de diviser. Et C ajoute 6 au lieu de l'enlever !"
+        }
+      ],
+      "centres": [
+        "espace",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm1-calcul-defi-short",
+      "pas_avant": "2028-09-26",
+      "notionId": "calcul",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "calcul_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm1-calcul-defi",
+      "fichier": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-short-miniature.png",
+      "titre": "Le paddle : un défi de calcul — CM1 #Shorts",
+      "accroche": "Je fais du paddle : debout sur ma planche, je pagaie ! De la plage à la bouée, il y a 125 mètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une bouée à 150 mètres, et 2 allers-retours. Combien de mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm1",
+      "tags": [
+        "défi de calcul",
+        "plusieurs étapes",
+        "nombre secret",
+        "calcul à l'envers",
+        "astronaute",
+        "station spatiale",
+        "paddle",
+        "aller-retour",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je fais du paddle : debout sur ma planche, je pagaie ! De la plage à la bouée, il y a 125 mètres. Je fais 3 allers-retours. Combien de mètres en tout ?",
+          "choix": [
+            "375",
+            "250",
+            "750"
+          ],
+          "reponse": 2,
+          "explication": "Un aller-retour : 2 × 125 = 250. 3 × 250 = 750 mètres. A oublie les retours, et B ne compte qu'un seul aller-retour !"
+        }
+      ],
+      "centres": [
+        "espace",
+        "sport"
+      ]
     }
   ]
 }

@@ -10206,5 +10206,280 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ca-cm1-tables-defi-short": {
+    "question": [
+      "7 étoiles de mer",
+      "2 pieuvres"
+    ],
+    "accroche": "COMBIEN DE BRAS ?",
+    "calcul": [
+      [
+        "51 ?",
+        "jaune",
+        110
+      ],
+      [
+        "35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "45 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-calcul-mental-short": {
+    "question": [
+      "Je lance à 38 m",
+      "Elle : 2 fois plus loin"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "66 ?",
+        "jaune",
+        110
+      ],
+      [
+        "76 ?",
+        "jaune",
+        110
+      ],
+      [
+        "40 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-addition-posee-short": {
+    "question": [
+      "386 phoques sur la plage",
+      "247 sur les rochers"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "633 ?",
+        "jaune",
+        110
+      ],
+      [
+        "139 ?",
+        "jaune",
+        110
+      ],
+      [
+        "523 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-soustraction-posee-short": {
+    "question": [
+      "Éléphant : 4 250 kg",
+      "Rhinocéros : 2 380 kg"
+    ],
+    "accroche": "COMBIEN DE PLUS ?",
+    "calcul": [
+      [
+        "2 130 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 870 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 970 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-multiplication-posee-short": {
+    "question": [
+      "Une boucle : 475 m",
+      "On en court 4"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "1 680 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 860 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 900 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-ajouter-decimaux-short": {
+    "question": [
+      "Sauts : 7,5",
+      "Danse : 8,7"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "16,2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15,12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15,2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-soustraire-decimaux-short": {
+    "question": [
+      "Python : 6,2 m",
+      "Boa : 2,8 m"
+    ],
+    "accroche": "COMBIEN DE PLUS ?",
+    "calcul": [
+      [
+        "3,4 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "4,6 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "4,4 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-priorites-short": {
+    "question": [
+      "3 rebonds",
+      "puis 4 fois 5 rebonds"
+    ],
+    "accroche": "3 + 4 × 5 = ?",
+    "calcul": [
+      [
+        "35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "23 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-estimer-short": {
+    "question": [
+      "78 km par jour",
+      "pendant 5 jours"
+    ],
+    "accroche": "ENVIRON COMBIEN ?",
+    "calcul": [
+      [
+        "80 ?",
+        "jaune",
+        110
+      ],
+      [
+        "400 ?",
+        "jaune",
+        110
+      ],
+      [
+        "40 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-procedures-short": {
+    "question": [
+      "24 jongles",
+      "5 fois de suite"
+    ],
+    "accroche": "COMBIEN DE JONGLES ?",
+    "calcul": [
+      [
+        "240 ?",
+        "jaune",
+        110
+      ],
+      [
+        "100 ?",
+        "jaune",
+        110
+      ],
+      [
+        "120 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ca-cm1-calcul-defi-short": {
+    "question": [
+      "La bouée est à 125 m",
+      "3 allers-retours"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "375 ?",
+        "jaune",
+        110
+      ],
+      [
+        "250 ?",
+        "jaune",
+        110
+      ],
+      [
+        "750 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

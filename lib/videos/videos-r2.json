@@ -28419,5 +28419,203 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_trous&display=simple"
+ },
+ "margo-ca-cm1-tables-defi": {
+  "fichier": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-paysage-miniature.vignette.webp",
+  "titre": "Les fusées de l'artificier : un défi sur les tables — Ti Margo — épisode 28 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_defi&display=simple"
+ },
+ "margo-ca-cm1-tables-defi-short": {
+  "fichier": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/28-cm1-tables-defi/eleveai-maths-margo-ca-cm1-tables-defi-short-miniature.vignette.webp",
+  "titre": "Les étoiles de mer : un défi sur les tables — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_defi&display=simple"
+ },
+ "margo-ca-cm1-calcul-mental": {
+  "fichier": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-paysage-miniature.vignette.webp",
+  "titre": "Les trajets de la monitrice d'auto-école : calculer de tête — Ti Margo — épisode 29 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_mental&display=simple"
+ },
+ "margo-ca-cm1-calcul-mental-short": {
+  "fichier": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-short.mp4",
+  "poster": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/29-cm1-calcul-mental/eleveai-maths-margo-ca-cm1-calcul-mental-short-miniature.vignette.webp",
+  "titre": "Le frisbee : calculer de tête — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_mental&display=simple"
+ },
+ "margo-ca-cm1-addition-posee": {
+  "fichier": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-paysage-miniature.vignette.webp",
+  "titre": "Les passagers de la capitaine de ferry : poser une addition — Ti Margo — épisode 30 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple"
+ },
+ "margo-ca-cm1-addition-posee-short": {
+  "fichier": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-short.mp4",
+  "poster": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/30-cm1-addition-posee/eleveai-maths-margo-ca-cm1-addition-posee-short-miniature.vignette.webp",
+  "titre": "Les phoques : poser une addition — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple"
+ },
+ "margo-ca-cm1-soustraction-posee": {
+  "fichier": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-paysage-miniature.vignette.webp",
+  "titre": "Les voyageurs du contrôleur de train : poser une soustraction — Ti Margo — épisode 31 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple"
+ },
+ "margo-ca-cm1-soustraction-posee-short": {
+  "fichier": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-short.mp4",
+  "poster": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/31-cm1-soustraction-posee/eleveai-maths-margo-ca-cm1-soustraction-posee-short-miniature.vignette.webp",
+  "titre": "Les éléphants : poser une soustraction — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple"
+ },
+ "margo-ca-cm1-multiplication-posee": {
+  "fichier": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-paysage-miniature.vignette.webp",
+  "titre": "Les assiettes du plongeur : poser une multiplication — Ti Margo — épisode 32 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_multiplication_posee&display=simple"
+ },
+ "margo-ca-cm1-multiplication-posee-short": {
+  "fichier": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-short.mp4",
+  "poster": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/32-cm1-multiplication-posee/eleveai-maths-margo-ca-cm1-multiplication-posee-short-miniature.vignette.webp",
+  "titre": "Le canicross : poser une multiplication — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_multiplication_posee&display=simple"
+ },
+ "margo-ca-cm1-ajouter-decimaux": {
+  "fichier": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Les tubes de la laborantine : additionner des décimaux — Ti Margo — épisode 33 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple"
+ },
+ "margo-ca-cm1-ajouter-decimaux-short": {
+  "fichier": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-short.mp4",
+  "poster": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/33-cm1-ajouter-decimaux/eleveai-maths-margo-ca-cm1-ajouter-decimaux-short-miniature.vignette.webp",
+  "titre": "Le patinage artistique : additionner des décimaux — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple"
+ },
+ "margo-ca-cm1-soustraire-decimaux": {
+  "fichier": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Les câbles du cascadeur : soustraire des décimaux — Ti Margo — épisode 34 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple"
+ },
+ "margo-ca-cm1-soustraire-decimaux-short": {
+  "fichier": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-short.mp4",
+  "poster": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/34-cm1-soustraire-decimaux/eleveai-maths-margo-ca-cm1-soustraire-decimaux-short-miniature.vignette.webp",
+  "titre": "Les grands serpents : soustraire des décimaux — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple"
+ },
+ "margo-ca-cm1-priorites": {
+  "fichier": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-paysage-miniature.vignette.webp",
+  "titre": "Les projecteurs de la régisseuse : les priorités de calcul — Ti Margo — épisode 35 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple"
+ },
+ "margo-ca-cm1-priorites-short": {
+  "fichier": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-short.mp4",
+  "poster": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/35-cm1-priorites/eleveai-maths-margo-ca-cm1-priorites-short-miniature.vignette.webp",
+  "titre": "Les ricochets : les priorités de calcul — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple"
+ },
+ "margo-ca-cm1-estimer": {
+  "fichier": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-paysage-miniature.vignette.webp",
+  "titre": "Les couches de la puéricultrice : estimer un résultat — Ti Margo — épisode 36 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_estimer&display=simple"
+ },
+ "margo-ca-cm1-estimer-short": {
+  "fichier": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-short.mp4",
+  "poster": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/36-cm1-estimer/eleveai-maths-margo-ca-cm1-estimer-short-miniature.vignette.webp",
+  "titre": "Les papillons monarques : estimer un résultat — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_estimer&display=simple"
+ },
+ "margo-ca-cm1-procedures": {
+  "fichier": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-paysage-miniature.vignette.webp",
+  "titre": "Les exercices du kinésithérapeute : des raccourcis de calcul — Ti Margo — épisode 37 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_procedures&display=simple"
+ },
+ "margo-ca-cm1-procedures-short": {
+  "fichier": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-short.mp4",
+  "poster": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/37-cm1-procedures/eleveai-maths-margo-ca-cm1-procedures-short-miniature.vignette.webp",
+  "titre": "Les jongles : des raccourcis de calcul — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_procedures&display=simple"
+ },
+ "margo-ca-cm1-calcul-defi": {
+  "fichier": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-paysage-miniature.vignette.webp",
+  "titre": "Les repas de l'astronaute : un défi de calcul — Ti Margo — épisode 38 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
+ },
+ "margo-ca-cm1-calcul-defi-short": {
+  "fichier": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/38-cm1-calcul-defi/eleveai-maths-margo-ca-cm1-calcul-defi-short-miniature.vignette.webp",
+  "titre": "Le paddle : un défi de calcul — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
  }
 }
