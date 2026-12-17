@@ -27825,5 +27825,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_decomposer&display=simple"
+ },
+ "margo-gs-cinq": {
+  "fichier": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-paysage.mp4",
+  "poster": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-paysage-miniature.vignette.webp",
+  "titre": "Les étagères de la potière : compter vite avec cinq — Ti Margo — épisode 16 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_cinq&display=simple"
+ },
+ "margo-gs-cinq-short": {
+  "fichier": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-short.mp4",
+  "poster": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/16-gs-cinq/eleveai-maths-margo-gs-cinq-short-miniature.vignette.webp",
+  "titre": "Les hirondelles sur les fils : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_cinq&display=simple"
  }
 }
