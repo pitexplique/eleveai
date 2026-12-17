@@ -78,7 +78,7 @@ Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 28 à 38.
 ### Paysage (≈ 1 min 30) — « Les trajets de la monitrice d'auto-école »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Une petite voiture blanche avec un panneau sur le toit ; Nadège, assise à droite, montre la route à une élève au volant. | Salut ! Nadège est monitrice d'auto-école : elle apprend à conduire. Assise à côté de l'élève, elle a ses propres pédales, et elle compte les kilomètres de tête ! |
+| 00-accroche | Une petite voiture blanche avec un panneau sur le toit ; Nadège, assise à droite, montre la route à une élève au volant. | Salut ! Nadège est monitrice d'auto-école : elle apprend aux élèves à conduire. Assise à côté de l'élève, elle a ses propres pédales, et elle compte les kilomètres de tête ! |
 | 01-ajouter | « 46 km + 38 km » ; « 40 + 30 = 70 » ; « 6 + 8 = 14 » ; « 70 + 14 = 84 ». | Lundi, quarante-six kilomètres. Mardi, trente-huit. Les dizaines d'abord : quarante plus trente, soixante-dix. Puis les unités : six plus huit, quatorze. Soixante-dix plus quatorze, quatre-vingt-quatre kilomètres. |
 | 02-completer | Une droite : « 65 → 70 → 100 » ; sauts « + 5 » et « + 30 » ; « 35 ». | Une élève a roulé soixante-cinq kilomètres. Combien pour arriver à cent ? Je vais à la dizaine : plus cinq, soixante-dix. Puis à cent : plus trente. Il manque trente-cinq kilomètres. |
 | 03-double | Un aller, puis un retour : « 45 km » ; « 40 + 40 = 80 » ; « 5 + 5 = 10 » ; « 80 + 10 = 90 km ». | Un aller de quarante-cinq kilomètres, puis le même retour ? C'est le double. Quarante et quarante, quatre-vingts. Cinq et cinq, dix. Quatre-vingt-dix kilomètres ! |
@@ -105,7 +105,7 @@ Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 28 à 38.
 ### Paysage (≈ 1 min 30) — « Les passagers de la capitaine de ferry »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un port ; un grand bateau, l'avant ouvert, des voitures qui entrent ; Maëlys, casquette et veste blanche, au poste de pilotage. | Salut ! Maëlys est capitaine de ferry : elle conduit un grand bateau qui transporte des passagers, et même des voitures ! Avant de partir, elle doit savoir combien de personnes sont à bord. |
+| 00-accroche | Un port ; un grand bateau, l'avant ouvert, des voitures qui entrent ; Maëlys, casquette et veste blanche, au poste de pilotage. | Salut ! Maëlys est capitaine de ferry : elle conduit un grand bateau qui transporte des passagers, et même des voitures ! Chaque jour, elle compte ses passagers. |
 | 01-poser | « matin : 467 » ; « soir : 385 » ; l'addition posée, les rangs alignés ; « 7 + 5 = 12 » ; le « 2 » sous les unités, le « 1 » orange au-dessus des dizaines. | Quatre cent soixante-sept passagers le matin, trois cent quatre-vingt-cinq le soir. Je pose les unités sous les unités. Sept plus cinq, douze : j'écris deux, et je retiens une dizaine. |
 | 02-retenues | « 6 + 8 + 1 = 15 » ; « 4 + 3 + 1 = 8 » ; « 852 ». | Les dizaines : six plus huit, plus un, quinze. J'écris cinq, et je retiens une centaine. Les centaines : quatre plus trois, plus un, huit. Huit cent cinquante-deux passagers ! |
 | 03-pourquoi | 10 petits cubes deviennent une barre ; « 10 unités = 1 dizaine ». | La retenue, qu'est-ce que c'est ? Dix unités font une dizaine. Alors cette dizaine va avec les autres dizaines ! |
