@@ -28203,5 +28203,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
+ },
+ "margo-gs-avancer": {
+  "fichier": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-paysage-miniature.vignette.webp",
+  "titre": "Le jeu de la menuisière : avancer, reculer — Ti Margo — épisode 23 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_avancer&display=simple"
+ },
+ "margo-gs-avancer-short": {
+  "fichier": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-short.mp4",
+  "poster": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/23-gs-avancer/eleveai-maths-margo-gs-avancer-short-miniature.vignette.webp",
+  "titre": "Les sauts de la sauterelle : où arrive-t-elle ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_avancer&display=simple"
  }
 }
