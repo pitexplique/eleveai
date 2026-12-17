@@ -178812,6 +178812,574 @@
         "art-design",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ta-cm1-table-6",
+      "pas_avant": "2028-09-09",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_6",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/21-cm1-table-6/eleveai-maths-margo-ta-cm1-table-6-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/21-cm1-table-6/eleveai-maths-margo-ta-cm1-table-6-paysage-miniature.png",
+      "titre": "Les guitares du professeur : connaître la table de 6 — Ti Margo — épisode 21 · Maths CM1",
+      "accroche": "Mehdi est professeur de guitare : il apprend les notes à ses élèves, et il change les cordes usées. Une guitare, 6 cordes.\n\nDans cette vidéo :\n• 6 fois, c'est 5 fois, plus encore une fois\n• l'ordre ne change rien : 7 × 6 = 6 × 7 = 42\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_6&display=simple\n\n🦎 Épisode 21 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les guitares du professeur"
+        ],
+        [
+          "00:11",
+          "De 6 en 6 : 3 × 6 = 18"
+        ],
+        [
+          "00:34",
+          "6 × 2, 6 × 4, 6 × 8 : le même chiffre au bout"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 6",
+        "multiplication",
+        "décomposer 6 en 5 + 1",
+        "professeur de guitare",
+        "guitare",
+        "cordes",
+        "flocon de neige",
+        "neige",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Mehdi change toutes les cordes de 9 guitares. Combien de cordes ?",
+          "choix": [
+            "45",
+            "54",
+            "15"
+          ],
+          "reponse": 1,
+          "explication": "5 × 9 = 45, plus 9 : 54 cordes. A oublie d'ajouter le dernier 9, et C additionne 9 et 6 !"
+        },
+        {
+          "t": "01:28",
+          "question": "Dans sa boîte, il reste 30 cordes. Combien de guitares Mehdi peut-il équiper ?",
+          "choix": [
+            "6",
+            "24",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "5 × 6 = 30 : 5 guitares. Pour 6 guitares, il faudrait 36 cordes. Et B enlève 6 au lieu de chercher dans la table !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "meteo-climat"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-6-short",
+      "pas_avant": "2028-09-09",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_6",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-6",
+      "fichier": "cm1/maths/ti-margo/21-cm1-table-6/eleveai-maths-margo-ta-cm1-table-6-short.mp4",
+      "miniature": "cm1/maths/ti-margo/21-cm1-table-6/eleveai-maths-margo-ta-cm1-table-6-short-miniature.png",
+      "titre": "Les flocons de neige : connaître la table de 6 — CM1 #Shorts",
+      "accroche": "Il neige ! À la loupe, ce flocon est une étoile : il a 6 branches.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de branches pour 6 flocons ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_6&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 6",
+        "multiplication",
+        "décomposer 6 en 5 + 1",
+        "professeur de guitare",
+        "guitare",
+        "cordes",
+        "flocon de neige",
+        "neige",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Il neige ! À la loupe, ce flocon est une étoile : il a 6 branches. 8 flocons tombent sur ma manche, 6 branches chacun. Combien de branches ?",
+          "choix": [
+            "48",
+            "14",
+            "40"
+          ],
+          "reponse": 0,
+          "explication": "5 × 8 = 40, plus 8 : 48 branches. B additionne 8 et 6, et C oublie d'ajouter le dernier 8 !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "meteo-climat"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-7",
+      "pas_avant": "2028-09-10",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_7",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/22-cm1-table-7/eleveai-maths-margo-ta-cm1-table-7-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/22-cm1-table-7/eleveai-maths-margo-ta-cm1-table-7-paysage-miniature.png",
+      "titre": "Le calendrier de l'aide-soignant : connaître la table de 7 — Ti Margo — épisode 22 · Maths CM1",
+      "accroche": "Gaël est aide-soignant : à l'hôpital, il aide les malades à se laver, à manger et à marcher. Au mur, il y a un calendrier : une semaine, 7 jours.\n\nDans cette vidéo :\n• fois 7, c'est fois 5, plus fois 2\n• je sais par cœur : 7 × 7 = 49\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_7&display=simple\n\n🦎 Épisode 22 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le calendrier de l'aide-soignant"
+        ],
+        [
+          "00:14",
+          "De 7 en 7 : 3 × 7 = 21"
+        ],
+        [
+          "00:25",
+          "8 × 7 : je coupe le 7 en 5 plus 2"
+        ],
+        [
+          "00:40",
+          "7 × 7 = 49, à savoir par cœur"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 7",
+        "multiplication",
+        "décomposer 7 en 5 + 2",
+        "aide-soignant",
+        "hôpital",
+        "calendrier",
+        "semaines",
+        "water-polo",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Adam garde son plâtre 6 semaines. Combien de jours ?",
+          "choix": [
+            "42",
+            "13",
+            "30"
+          ],
+          "reponse": 0,
+          "explication": "6 × 5 = 30 et 6 × 2 = 12 : 30 + 12 = 42 jours. B additionne 6 et 7. Et C oublie les 2 autres jours de chaque semaine !"
+        },
+        {
+          "t": "01:32",
+          "question": "Madame Rose rentre chez elle après 63 jours. Combien de semaines ?",
+          "choix": [
+            "56",
+            "9",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "9 × 7 = 63 : 9 semaines. A enlève 7 au lieu de chercher dans la table. Et 10 × 7 = 70 : une semaine de trop !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-7-short",
+      "pas_avant": "2028-09-10",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_7",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-7",
+      "fichier": "cm1/maths/ti-margo/22-cm1-table-7/eleveai-maths-margo-ta-cm1-table-7-short.mp4",
+      "miniature": "cm1/maths/ti-margo/22-cm1-table-7/eleveai-maths-margo-ta-cm1-table-7-short-miniature.png",
+      "titre": "Le water-polo : connaître la table de 7 — CM1 #Shorts",
+      "accroche": "Je joue au water-polo, une sorte de handball dans l'eau. Une équipe a 7 joueurs dans le bassin.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 28 joueurs, combien d'équipes de 7 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_7&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 7",
+        "multiplication",
+        "décomposer 7 en 5 + 2",
+        "aide-soignant",
+        "hôpital",
+        "calendrier",
+        "semaines",
+        "water-polo",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je joue au water-polo, une sorte de handball dans l'eau. Une équipe a 7 joueurs dans le bassin. 8 équipes, 7 joueurs dans chacune. Combien de joueurs ?",
+          "choix": [
+            "49",
+            "15",
+            "56"
+          ],
+          "reponse": 2,
+          "explication": "8 × 5 = 40 et 8 × 2 = 16 : 40 + 16 = 56 joueurs. A oublie une équipe, et B additionne 8 et 7 !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-8",
+      "pas_avant": "2028-09-11",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_8",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/23-cm1-table-8/eleveai-maths-margo-ta-cm1-table-8-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/23-cm1-table-8/eleveai-maths-margo-ta-cm1-table-8-paysage-miniature.png",
+      "titre": "Les parapluies du réparateur : connaître la table de 8 — Ti Margo — épisode 23 · Maths CM1",
+      "accroche": "Loïc est réparateur de parapluies : il redresse les tiges et recoud la toile. Ces tiges s'appellent des baleines. Ici, chaque parapluie en a 8.\n\nDans cette vidéo :\n• fois 8, c'est 3 doubles de suite\n• à l'envers, 3 moitiés de suite\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_8&display=simple\n\n🦎 Épisode 23 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les parapluies du réparateur"
+        ],
+        [
+          "00:14",
+          "De 8 en 8 : 4 × 8 = 32"
+        ],
+        [
+          "00:37",
+          "9 × 8 : je pars de 10 × 8 = 80"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 8",
+        "multiplication",
+        "trois doubles",
+        "trois moitiés",
+        "réparateur de parapluies",
+        "parapluie",
+        "scorpion",
+        "désert",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Loïc change toutes les baleines de 6 parapluies. Combien de baleines ?",
+          "choix": [
+            "24",
+            "48",
+            "14"
+          ],
+          "reponse": 1,
+          "explication": "3 doubles de suite : 12, 24, 48 baleines. A oublie le dernier double, et C additionne 6 et 8 !"
+        },
+        {
+          "t": "01:24",
+          "question": "Loïc a utilisé 40 baleines neuves, 8 par parapluie. Combien de parapluies a-t-il réparés ?",
+          "choix": [
+            "10",
+            "32",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "À l'envers, 3 moitiés de suite : 20, 10, 5. Et 5 × 8 = 40. A oublie la dernière moitié, et B enlève 8 au lieu de chercher dans la table !"
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-8-short",
+      "pas_avant": "2028-09-11",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_8",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-8",
+      "fichier": "cm1/maths/ti-margo/23-cm1-table-8/eleveai-maths-margo-ta-cm1-table-8-short.mp4",
+      "miniature": "cm1/maths/ti-margo/23-cm1-table-8/eleveai-maths-margo-ta-cm1-table-8-short-miniature.png",
+      "titre": "Les scorpions : connaître la table de 8 — CM1 #Shorts",
+      "accroche": "La nuit, dans le désert, j'observe des scorpions, de loin ! Un scorpion a 8 pattes, et 2 pinces devant.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de pattes pour 3 scorpions ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_8&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 8",
+        "multiplication",
+        "trois doubles",
+        "trois moitiés",
+        "réparateur de parapluies",
+        "parapluie",
+        "scorpion",
+        "désert",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "La nuit, dans le désert, j'observe des scorpions, de loin ! Un scorpion a 8 pattes, et 2 pinces devant. 8 scorpions, 8 pattes chacun, sans compter les pinces. Combien de pattes ?",
+          "choix": [
+            "64",
+            "16",
+            "32"
+          ],
+          "reponse": 0,
+          "explication": "3 doubles de suite : 16, 32, 64 pattes. B additionne 8 et 8, et C oublie le dernier double !"
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-9",
+      "pas_avant": "2028-09-12",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_9",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/24-cm1-table-9/eleveai-maths-margo-ta-cm1-table-9-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/24-cm1-table-9/eleveai-maths-margo-ta-cm1-table-9-paysage-miniature.png",
+      "titre": "Les chemises de la repasseuse : connaître la table de 9 — Ti Margo — épisode 24 · Maths CM1",
+      "accroche": "Assia est repasseuse dans un pressing : elle défroisse, elle plie, elle accroche. Sur chaque portant, 9 chemises.\n\nDans cette vidéo :\n• 7 fois 9, c'est 7 fois 10, moins 7\n• pour vérifier, j'additionne les chiffres du résultat : je dois trouver 9\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_9&display=simple\n\n🦎 Épisode 24 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les chemises de la repasseuse"
+        ],
+        [
+          "00:11",
+          "De 9 en 9 : 3 × 9 = 27"
+        ],
+        [
+          "00:33",
+          "Je vérifie : j'additionne les chiffres"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 9",
+        "multiplication",
+        "dix moins un",
+        "somme des chiffres",
+        "repasseuse",
+        "pressing",
+        "chemises",
+        "baseball",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Assia remplit 7 portants de 9 chemises. Combien de chemises ?",
+          "choix": [
+            "70",
+            "61",
+            "63"
+          ],
+          "reponse": 2,
+          "explication": "7 × 10 = 70, moins 7 : 63 chemises. Je vérifie : 6 + 3 = 9. A oublie d'enlever 1 par portant, et B enlève 9 au lieu de 7 !"
+        },
+        {
+          "t": "01:31",
+          "question": "Il reste 54 chemises à accrocher, 9 par portant. Combien de portants Assia va-t-elle remplir ?",
+          "choix": [
+            "6",
+            "45",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "6 × 9 = 54 : 6 portants. B enlève 9 au lieu de chercher dans la table. Et 7 × 9 = 63 : un portant de trop !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-9-short",
+      "pas_avant": "2028-09-12",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_9",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-9",
+      "fichier": "cm1/maths/ti-margo/24-cm1-table-9/eleveai-maths-margo-ta-cm1-table-9-short.mp4",
+      "miniature": "cm1/maths/ti-margo/24-cm1-table-9/eleveai-maths-margo-ta-cm1-table-9-short-miniature.png",
+      "titre": "Les équipes de baseball : connaître la table de 9 — CM1 #Shorts",
+      "accroche": "Au baseball, quand mon équipe défend, nous sommes 9 joueurs sur le terrain.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de joueurs dans 5 équipes de baseball ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_9&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 9",
+        "multiplication",
+        "dix moins un",
+        "somme des chiffres",
+        "repasseuse",
+        "pressing",
+        "chemises",
+        "baseball",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au baseball, quand mon équipe défend, nous sommes 9 joueurs sur le terrain. 8 équipes sont au tournoi, 9 joueurs dans chacune. Combien de joueurs ?",
+          "choix": [
+            "17",
+            "72",
+            "71"
+          ],
+          "reponse": 1,
+          "explication": "8 × 10 = 80, moins 8 : 72 joueurs. A additionne 8 et 9, et C enlève 9 au lieu de 8 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
     }
   ]
 }

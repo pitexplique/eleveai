@@ -10031,5 +10031,105 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-6-short": {
+    "question": [
+      "8 flocons",
+      "6 branches chacun"
+    ],
+    "accroche": "COMBIEN DE BRANCHES ?",
+    "calcul": [
+      [
+        "48 ?",
+        "jaune",
+        110
+      ],
+      [
+        "14 ?",
+        "jaune",
+        110
+      ],
+      [
+        "40 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-7-short": {
+    "question": [
+      "Water-polo : 8 équipes",
+      "7 joueurs chacune"
+    ],
+    "accroche": "COMBIEN DE JOUEURS ?",
+    "calcul": [
+      [
+        "49 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "56 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-8-short": {
+    "question": [
+      "8 scorpions",
+      "8 pattes chacun"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "64 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "32 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-9-short": {
+    "question": [
+      "Baseball : 8 équipes",
+      "9 joueurs chacune"
+    ],
+    "accroche": "COMBIEN DE JOUEURS ?",
+    "calcul": [
+      [
+        "17 ?",
+        "jaune",
+        110
+      ],
+      [
+        "72 ?",
+        "jaune",
+        110
+      ],
+      [
+        "71 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
