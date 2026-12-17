@@ -26,9 +26,9 @@ Règles suivies (les mêmes qu'aux lots 1 à 8) :
 - Leçons des lots passés : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; tableau du résumé rempli dès la première phrase.
 
-État : voix écrites le 17/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun WAV, aucun film avant son « go ».
+État : voix écrites le 17/12/2026 ; « Go avec 2 retouches » de Frédéric le 17/12 (80 short, question ; 86 paysage, « du côté le plus court »), retouches faites, voix enregistrées. Aucun film avant l'ordre du chef.
 
-Séries prévues : `margo-da-cm2` (shorts) et `margo-da-cm2-paysage`. YouTube : une paire par jour, du 21/02/2029 au 04/03/2029 (pré-réservé).
+Séries prévues : `margo-da-cm2` (shorts) et `margo-da-cm2-paysage`. YouTube : une paire par jour, du 21/02/2029 au 04/03/2029 (RÉSERVÉ le 17/12, après le go).
 Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 75 à 86.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |
@@ -203,7 +203,7 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 75 à 86.
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Le fond de la mer ; un homard ouvre sa grosse pince ; Ti Margo, masque et tuba, recule. | Salut ! Ce homard ouvre sa grosse pince. Attention à mes doigts : je vois un angle ! |
-| 01-question | La pince ouverte, un arc entre ses deux branches. Choix A « deux droites parallèles », B « deux demi-droites de même origine », C « un seul segment ». | Question ! Un angle, c'est formé de quoi ? A : deux droites parallèles. B : deux demi-droites de même origine. C : un seul segment. Mets pause, et choisis ! |
+| 01-question | La pince ouverte, un arc entre ses deux branches. Choix A « deux droites parallèles », B « deux demi-droites de même origine », C « un seul segment ». | Question ! Les deux bords de sa pince forment un angle. De quoi est-il fait ? A : deux droites parallèles. B : deux demi-droites de même origine. C : un seul segment. Mets pause, et choisis ! |
 | 01b-reponse | Deux demi-droites se posent sur les branches de la pince ; le sommet clignote ; le choix B s'éclaire. | Réponse B ! Les deux demi-droites partent du même point : le sommet ! Deux droites parallèles ne se rejoignent jamais, elles ne forment pas d'angle. |
 | 02-commentaire | Une paire de ciseaux, un livre, une porte ; « ? ». | À toi : trouve autour de toi un objet qui s'ouvre et qui forme un angle. Réponds en commentaire ! |
 | 03-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
@@ -353,7 +353,7 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 75 à 86.
 | 00-accroche | Un quai de gare ; Yann, casquette et sifflet, regarde la grande horloge à aiguilles. | Salut ! Yann est chef de gare. Il regarde toujours la grande horloge du quai. Et les deux aiguilles forment un angle ! |
 | 01-douze | Le cadran se partage en 12 angles égaux, de nombre en nombre ; « 12 petits angles égaux ». | D'un nombre au suivant, il y a un petit angle. Sur tout le cadran, ça fait douze petits angles égaux. |
 | 02-trois-heures | « 3 h » ; les trois petits angles entre 12 et 3 s'éclairent ; l'équerre colle ; petit carré. | À trois heures pile, il y a trois petits angles entre les aiguilles, et mon équerre colle : trois petits angles font un angle droit ! |
-| 03-repere | « moins de 3 : aigu » ; « plus de 3 : je compare » ; le coin de feuille sur le cadran. | Voilà mon repère ! Avec moins de trois petits angles, c'est un angle aigu. Avec plus de trois, l'angle est plus grand que l'angle droit. |
+| 03-repere | « moins de 3 : aigu » ; « plus de 3 : je compare » ; le coin de feuille sur le cadran ; entre les deux aiguilles, le côté le plus court s'éclaire (« le côté le plus court »). | Voilà mon repère ! Je compte toujours du côté le plus court. Avec moins de trois petits angles, c'est un angle aigu. Avec plus de trois, l'angle est plus grand que l'angle droit. |
 | 04-question | L'horloge à 5 h pile. Choix A « obtus », B « aigu », C « droit ». | Question ! Il est cinq heures pile. Comment est l'angle entre les deux aiguilles ? A : obtus. B : aigu. C : droit. Mets pause, et choisis ! |
 | 04b-reponse | Cinq petits angles s'éclairent ; les trois premiers sous l'équerre ; « 5 > 3 » ; les aiguilles pas sur une même ligne ; le choix A s'éclaire. | Réponse A ! De douze à cinq, je compte cinq petits angles : c'est plus que trois, donc plus grand que l'angle droit. Et les aiguilles ne sont pas sur une même ligne : l'angle est obtus ! |
 | 05-question | Le cadran vide. Choix A « à midi », B « à 9 h », C « à 6 h ». | Question ! À quelle heure pile les deux aiguilles forment-elles un angle plat ? A : à midi. B : à neuf heures. C : à six heures. Mets pause, et choisis ! |

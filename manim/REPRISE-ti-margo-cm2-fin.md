@@ -24,7 +24,7 @@ Le dessin animé ne les double pas.
 | 6 | Problèmes (+ deux épreuves) | `probleme_*` (8 : choisir_operation, une_etape, plusieurs_etapes, rediger, denombrement, toutes_solutions, optimisation, defi) ; `probabilite_deux_etapes` | 9 | 49-57 | | `margo-pb-cm2[-paysage]` | 26/01 → 03/02/2029 (RÉSERVÉ) |
 | 7 | Algèbre | `algebre_*` (8 : egalite, completer_egalite, nombre_inconnu, schema_barre, motif, motif_rang, relation, defi) | 8 | 58-65 | | `margo-al-cm2[-paysage]` | 04/02 → 11/02/2029 (RÉSERVÉ) |
 | 8 | Pourcentages et échelles | `pourcentage_*` (5 : comprendre, fraction_decimal, calculer, probleme, defi) ; `echelle_*` (4 : comprendre, distance_reelle, distance_plan, defi) | 9 | 66-74 | | `margo-pe-cm2[-paysage]` | 12/02 → 20/02/2029 (RÉSERVÉ) |
-| 9 | Droites et angles | `droite_*` (5 : reconnaitre, parallele, perpendiculaire, tracer, defi) ; `angle_*` (7 : reconnaitre, droit, notation, comparer_sans_mesure, somme_multiple, type, defi) | 12 | 75-86 | | `margo-da-cm2[-paysage]` | 21/02 → 04/03/2029 (pré-réservé) |
+| 9 | Droites et angles | `droite_*` (5 : reconnaitre, parallele, perpendiculaire, tracer, defi) ; `angle_*` (7 : reconnaitre, droit, notation, comparer_sans_mesure, somme_multiple, type, defi) | 12 | 75-86 | | `margo-da-cm2[-paysage]` | 21/02 → 04/03/2029 (RÉSERVÉ le 17/12) |
 | 10 | Figures planes | `figure_reconnaitre`, `figure_triangle`, `figure_quadrilatere`, `figure_cercle`, `figure_codage`, `cercle_ensemble_points`, `figure_programme_construction`, `figure_propriete`, `figure_construire`, `figure_defi` | 10 | 87-96 | | `margo-fp-cm2[-paysage]` | 05/03 → 14/03/2029 (pré-réservé) |
 | 11 | Symétrie et repérage | `symetrie_*` (5 : axe, completer, construire, propriete, defi) ; `reperage_*` (5 : quadrillage, coordonnees, placer_point, deplacement, defi) | 10 | 97-106 | | `margo-sr-cm2[-paysage]` | 15/03 → 24/03/2029 (pré-réservé) |
 | 12 | Durées et algorithmique | `duree_*` (6 : lire, positionner_aiguilles, convertir, calculer, probleme, defi) ; `algo_*` (6 : instruction, logique, deplacement, programme, repetition, defi) | 12 | 107-118 | | `margo-ad-cm2[-paysage]` | 25/03 → 05/04/2029 (pré-réservé) |
@@ -113,3 +113,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   verifier-voix.py sans erreur), À SOUMETTRE à Frédéric. Socle sans voix : 24 JSON `margo-da-cm2-*`, séries `margo-da-cm2[-paysage]`.
   ⛔ Aucun WAV ni film avant son « go ». Au go : corriger le .md puis `md2json-da.py`, `voix-da.sh` (cm2-fin/), durées, dates 21/02 → 04/03/2029 à RÉSERVER,
   consignes-filles-lot9.md. Écouter les lettres seules (« S T », « M . ») : l'espace avant le point évite l'abréviation.
+- [x] 17/12 (mère n° 8) : lot 9 : « Go avec 2 retouches » de Frédéric (80 short, question ; 86 paysage, « du côté le plus court ») ; 180 WAV Julie −6 (ignorés),
+  pauses contrôlées par calcul (≥ 0,8 s à chaque fin de phrase), instants des mots, durées `durees-wav-da.json` ; 21/02 → 04/03/2029 RÉSERVÉ. ⛔ Aucun film sans ordre
+  du chef : 35-40 et 41-74 passent avant. Reste à écrire : consignes-filles-lot9.md.
