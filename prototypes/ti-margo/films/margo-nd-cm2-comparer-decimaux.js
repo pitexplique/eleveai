@@ -2,7 +2,7 @@
    Série Ti Margo, nombres décimaux CM2 (lot 2 de la fin du CM2) — SHORT 17 : « Le triple saut », 16/12/2026.
    Voix (« go » du 16/12) : manim/voix/margo-nd-cm2-comparer-decimaux-short.json.
    Tom 14,8 m, Léo 14,75 m : qui saute le plus loin ? A Léo, B pareil, C Tom → C (14,80 et 14,75, dixièmes 8 > 7).
-   ✗ A 75 n'est pas plus grand que 8. À toi : 14,9 ou 14,89 ?
+   ✗ A 80 centièmes, c'est plus que 75. À toi : 14,9 ou 14,89 ?
    Ceinture blanche. Dessins propres à l'épisode (suffixe ND17).
    ============================================================ */
 
@@ -76,7 +76,7 @@ FILMS['comparer-decimaux']=function(outils){
   const finTitre=m0('Au')-.08;
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND17(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND17(c,T,parts,x,y,taille,o);
-    if(T>=r&&T<com){ ardoise(c); const t1=mr('Quatorze'), t2=mr('quatorze',2), d=mr('dixièmes'), a=R('A'), tm=mr('Tom'); ecrire(c,'Tom',125,118,84,'#ffa94d'); ecrire(c,'Léo',125,290,84,'#74c0fc'); aligneND17(c,T,455,118,150,[[r,'14','8','0',mr('quatre-vingts')],[r,'14','75']],{lu:[[d,a,0]],pas:172}); li([[mr('huit',2),'8'],[mr('sept'),' > ',VERT],[mr('sept'),'7']],872,204,100); li([[tm,'14,8 > 14,75',VERT]],528,482,98,{lueur:T<a?1:0}); et(a,"✗ A : 75 n'est pas plus grand que 8",528,625,54,ROUGE,{maxW:1000}); tab.maj(); return; }
+    if(T>=r&&T<com){ ardoise(c); const t1=mr('Quatorze'), t2=mr('quatorze',2), d=mr('dixièmes'), a=R('A'), tm=mr('Tom'); ecrire(c,'Tom',125,118,84,'#ffa94d'); ecrire(c,'Léo',125,290,84,'#74c0fc'); aligneND17(c,T,455,118,150,[[r,'14','8','0',mr('quatre-vingts')],[r,'14','75']],{lu:[[d,a,0]],pas:172}); li([[mr('huit',2),'8'],[mr('sept'),' > ',VERT],[mr('sept'),'7']],872,204,100); li([[tm,'14,8 > 14,75',VERT]],528,482,98,{lueur:T<a?1:0}); et(a,"✗ A : 80 centièmes, c'est plus que 75",528,625,54,ROUGE,{maxW:1000}); tab.maj(); return; }
     stadeND17(c);
     if(T<q){ const a=m0('Tom'), b=m0('Léo'), u=entreE(T,acc+1.5,acc+3), s=Math.sin(u*Math.PI); margoND17(c,118,700,1.5,{coiffe:'bandeau',maillot:'#e8590c',mains:[[-40,-100],[62,-92]]}); c.fillStyle='#ffd43b'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.roundRect(200,548,44,34,8); c.fill(); c.stroke(); c.lineWidth=12; c.strokeStyle='#ffd43b'; c.beginPath(); c.moveTo(244,572); c.lineTo(244+u*470,572); c.stroke(); et(m0('triple'),'le triple saut',250,80,66,ORANGE); if(T>=a) marqueND17(c,360,230,'Tom',T>=m0('quatorze')?`14,8${NBSP}m`:'?',ORANGE); if(T>=b) marqueND17(c,700,380,'Léo',T>=m0('quatorze',2)?`14,75${NBSP}m`:'?',BLEU); tab.maj(); return; }
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,180,80,62,ORANGE); li([[mc('quatorze'),'14,9',ORANGE],[mc('ou'),' ou '],[mc('quatorze',2),'14,89',BLEU],[mc('quatorze',2),`${NBSP}?`]],528,270,120,{maxW:1000}); et(mc('plus'),`le plus loin${NBSP}?`,720,605,72,ROSE,{lueur:1}); tab.maj(); return; }

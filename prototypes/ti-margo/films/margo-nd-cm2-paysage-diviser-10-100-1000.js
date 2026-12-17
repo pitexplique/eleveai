@@ -90,9 +90,10 @@ FILMS['diviser-10-100-1000']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etND15P(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneND15P(c,T,parts,x,y,taille,o);
     if(T>=ap){ /* ce que tu as appris */
-      ardoise(c); const tg=mA('glisse'); et(tg,'chaque chiffre glisse vers la droite',528,90,62,ORANGE,{maxW:1180});
-      li([[mA("d'un"),'÷ 10 : '],[mA("d'un"),'1 rang',VERT]],75,250,50); li([[mA('deux'),'÷ 100 : '],[mA('deux'),'2 rangs',VERT]],480,250,50); li([[mA('trois'),`÷ 1${NBSP}000 : `],[mA('trois'),'3 rangs',VERT]],930,250,50);
-      li([[mA('Quarante-cinq'),'45,6'],[mA('divisé'),' ÷ 10'],[mA('quatre'),' = '],[mA('quatre'),'4,56',VERT]],528,500,130,{lueur:T>=mA('quatre')?1:0});
+      ardoise(c); const tg=mA('glisse'); li([[mA('dix'),'÷ 10'],[mA('cent'),' ; ÷ 100'],[mA('mille'),` ; ÷ 1${NBSP}000`]],528,75,72); et(mA('chaque'),`chaque chiffre : 10, 100 ou 1${NBSP}000 fois plus petit`,528,192,54,BLEU,{maxW:1180});
+      et(tg,'il glisse vers la droite',528,300,58,ORANGE,{maxW:1180});
+      li([[mA("d'un"),'÷ 10 : '],[mA("d'un"),'1 rang',VERT]],75,408,50); li([[mA('deux'),'÷ 100 : '],[mA('deux'),'2 rangs',VERT]],480,408,50); li([[mA('trois'),`÷ 1${NBSP}000 : `],[mA('trois'),'3 rangs',VERT]],930,408,50);
+      li([[mA('Quarante-cinq'),'45,6'],[mA('divisé'),' ÷ 10'],[mA('quatre'),' = '],[mA('quatre'),'4,56',VERT]],528,560,118,{lueur:T>=mA('quatre')?1:0});
       tab.maj(); return; }
 
     if(T>=q2){ /* Q2 : 7,5 kg de papier pour 100 paquets ; réponse : 0,075 */
