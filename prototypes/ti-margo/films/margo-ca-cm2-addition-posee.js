@@ -101,15 +101,15 @@ FILMS['addition-posee']=function(outils){
   const finTitre=m0('Avant')-.08, BONNE='B', nb=s=>s.replace(/ /g,NBSP), RT='#e8590c';
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqCA42(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneCA42(c,T,parts,x,y,taille,o);
-    if(T<q){ merCA42(c,T,470); for(const [x,y,s,k] of [[625,240,.85,0],[860,190,.8,1],[720,380,1,2],[955,330,.62,3],[440,395,.6,4]]) hirondelleCA42(c,x+Math.sin(T*.5+k)*16,y,s,T,k); guetteurCA42(c,150,600,1.35); et(finTitre+.1,'les hirondelles',250,64,60,BLEU); if(T>=m0('quatre')) et(m0('quatre'),nb('4 650 km'),640,610,104,ROUGE,{lueur:1}); else if(T>=m0('pays')-.3) et(m0('pays')-.3,'vers les pays chauds',640,610,62,ORANGE); tab.maj(); return; }
-    if(T>=com){ merCA42(c,T,460); for(const [x,y,s,k] of [[200,545,.85,0],[520,600,.95,1],[830,560,.85,2]]) hirondelleCA42(c,x+Math.sin(T*.5+k)*16,y,s,T,k); et(com+.1,nb('À toi !'),528,80,70,ORANGE); li([[mc('cinq'),nb('5 270')],[mc('plus'),' + '],[mc('deux',2),nb('2 960')],[mc('soixante'),' = ?',ROSE]],528,225,104,{lueur:1,maxW:1000}); tab.maj(); return; }
+    if(T<q){ merCA42(c,T,470); for(const [x,y,s,k] of [[625,240,.85,0],[860,190,.8,1],[720,380,1,2],[955,330,.62,3],[440,395,.6,4]]) hirondelleCA42(c,x+Math.sin(T*.5+k)*16,y,s,T,k); guetteurCA42(c,150,600,1.35); et(finTitre+.1,'les hirondelles',256,64,56,BLEU); if(T>=m0('quatre')) et(m0('quatre'),nb('4 650 km'),640,610,104,ROUGE,{lueur:1}); else if(T>=m0('pays')-.3) et(m0('pays')-.3,'vers les pays chauds',640,610,62,ORANGE); tab.maj(); return; }
+    if(T>=com){ merCA42(c,T,460); for(const [x,y,s,k] of [[200,545,.85,0],[520,600,.95,1],[830,560,.85,2]]) hirondelleCA42(c,x+Math.sin(T*.5+k)*16,y,s,T,k); et(com+.1,nb('À toi !'),528,62,60,ORANGE); li([[mc('cinq'),nb('5 270')],[mc('plus'),' + '],[mc('deux',2),nb('2 960')],[mc('soixante'),' = ?',ROSE]],528,225,104,{lueur:1,maxW:1000}); tab.maj(); return; }
     ardoise(c);
     if(T<r){ const t3=mq('trois'), tQ=mq('Quelle'); poseeCA42(c,T,925,222,['4650','3870'],{t:120,tNb:[q+.1,t3]}); if(T>=tQ) ecrire(c,'?',769,222+2.45*120,130*Math.min(1.15,zoom(T,tQ,.5)),'#ff8787');
       et(q+.1,nb('déjà : 4 650 km'),240,70,50,BLEU,{maxW:440}); et(mq('reste'),'il reste :',240,178,50,ORANGE); et(t3,nb('3 870 km'),240,272,60,ORANGE); c.fillStyle='#d0ebff'; c.beginPath(); c.roundRect(28,338,425,255,24); c.fill(); for(const [x,y,s,k] of [[130,455,.6,0],[350,490,.62,1],[195,548,.6,2]]) hirondelleCA42(c,x+Math.sin(T*.5+k)*10,y,s,T,k); et(tQ,nb('longueur du voyage ?'),528,655,56,ROSE); }
     else { const t5=mr('Cinq'), t6=mr('Six'), t4=mr('Quatre'), tf=mr('Huit',3), tA=R('A'), tC=R('C');
       poseeCA42(c,T,930,200,['4650','3870'],{t:108,res:'8520',tRes:{u:r+.5,d:mr('deux'),c:mr('cinq',2),m:mr('huit',2)},ret:[['c',mr('un')],['m',mr('un',3)]],lum:[[t5,t6-.1,'d'],[t6,t4-.1,'c'],[t4,tf-.1,'m']]});
-      li([[t5,'5'],[mr('sept'),' + 7'],[mr('douze'),' = 12']],258,80,74,{maxW:480}); li([[t6,'6'],[mr('huit'),' + 8'],[mr('un',2),' + 1',RT],[mr('quinze'),' = 15']],258,206,74,{maxW:480}); li([[t4,'4'],[mr('trois'),' + 3'],[mr('un',4),' + 1',RT],[mr('huit',2),' = 8']],258,332,74,{maxW:480}); li([[tf,nb('8 520 km'),VERT]],258,462,80,{lueur:T<tA?1:0,maxW:480});
-      et(tA,nb('✗ A : retenues oubliées'),528,583,54,ROUGE); et(tC,nb('✗ C : 4 650 − 3 870'),528,674,54,ROUGE); }
+      li([[t5,'5'],[mr('sept'),' + 7'],[mr('douze'),' = 12']],258,72,68,{maxW:480}); li([[t6,'6'],[mr('huit'),' + 8'],[mr('un',2),' + 1',RT],[mr('quinze'),' = 15']],262,188,66,{maxW:466}); li([[t4,'4'],[mr('trois'),' + 3'],[mr('un',4),' + 1',RT],[mr('huit',2),' = 8']],258,304,68,{maxW:480}); li([[tf,nb('8 520 km'),VERT]],258,440,74,{lueur:T<tA?1:0,maxW:480});
+      et(tA,nb('✗ A : retenues oubliées'),528,580,52,ROUGE); et(tC,nb('✗ C : 4 650 − 3 870'),528,668,50,ROUGE); }
     tab.maj();
   }
 

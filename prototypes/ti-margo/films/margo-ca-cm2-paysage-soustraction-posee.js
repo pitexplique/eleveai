@@ -140,8 +140,8 @@ FILMS['soustraction-posee']=function(outils){
         else { et(tc,nb('carte : 2 000 photos'),XG,50,46,BLEU); et(tc,nb('déjà prises : 648'),XG,130,46,ROSE); const o=poseeCA43P(c,T,350,346,['2000','648'],{t:88,signe:'−'}); ecrire(c,'?',XG+25,o.yRes,96*Math.min(1.15,zoom(T,tc,.5)),'#ff8787'); jaugeCA43P(c,XG-285,625,570,72,.324,'648',nb('encore ?')); } }
       else { const t1=p2('casse'), t0=p2('Dix',2), t4=p2('Neuf',3), t6=p2('Neuf',4), tf=p2('Mille'), tA=P2('A'), tC=P2('C'), tm=p2('millier');
         poseeCA43P(c,T,350,160,['2000','648'],{t:87,signe:'−',res:'1352',tRes:{u:p2('deux'),d:p2('cinq'),c:p2('trois'),m:tf},cas:[['m',tm,''],['c',tm,''],['d',tm,''],['u',tm,''],['m',p2('un',2),'1'],['c',p2('neuf'),'9'],['d',p2('neuf',2),'9'],['u',p2('dix'),'10']],lum:[[t1,p2('un',2)+.3,'m'],[t0,t4-.1,'u'],[t4,t6-.1,'d'],[t6,tf-.1,'c']]});
-        suiteCA43P(c,T,[[[t1,'je casse 1 millier',RT]],[[t0,'10'],[p2('huit'),' − 8'],[p2('deux'),' = 2']],[[t4,'9'],[p2('quatre'),' − 4'],[p2('cinq'),' = 5']],[[t6,'9'],[p2('six'),' − 6'],[p2('trois'),' = 3']],[[tf,nb('1 352 photos'),VERT]]],XG,478,60,{lueur:T>=tf&&T<tA?1:0,maxW:580});
-        et(tA,nb('✗ A : 2 000 + 648'),XG,568,43,ROUGE); et(tC,[nb('✗ C : rangs cassés,'),'mais pas diminués'],XG,659,40,ROUGE); }
+        suiteCA43P(c,T,[[[t1,'je casse 1 millier',RT]],[[t0,'10'],[p2('huit'),' − 8'],[p2('deux'),' = 2']],[[t4,'9'],[p2('quatre'),' − 4'],[p2('cinq'),' = 5']],[[t6,'9'],[p2('six'),' − 6'],[p2('trois'),' = 3']],[[tf,nb('1 352 photos'),VERT]]],XG,473,58,{lueur:T>=tf&&T<tA?1:0,maxW:580});
+        et(tA,nb('✗ A : 2 000 + 648'),XG,561,43,ROUGE); et(tC,[nb('✗ C : rangs cassés,'),'mais pas diminués'],XG,660,38,ROUGE); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 4 352 photos, 1 187 effacées ; réponse : 3 165 */

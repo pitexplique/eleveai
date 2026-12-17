@@ -105,14 +105,14 @@ FILMS['soustraction-posee']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqCA43(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneCA43(c,T,parts,x,y,taille,o);
     if(T<q){ desertCA43(c,T,520); chameauCA43(c,370,690,1.28,T); et(finTitre+.1,'le désert',190,66,58,ORANGE); if(T>=m0('mille')) et(m0('mille'),nb('1 320 km'),785,130,88,ROUGE,{lueur:1}); if(T>=m0('en')) et(m0('en'),'en tout',880,262,58,BLEU); tab.maj(); return; }
-    if(T>=com){ desertCA43(c,T,560); chameauCA43(c,500,700,.98,T); et(com+.1,nb('À toi !'),160,62,60,ORANGE); if(T>=mc('six')){ et(mc('six'),nb('680 km faits'),740,62,60,BLEU); li([[mc('six'),nb('1 320 − 680')],[mc('kilomètres'),' = ?',ROSE]],528,192,92,{lueur:1,maxW:1000}); } tab.maj(); return; }
+    if(T>=com){ desertCA43(c,T,560); chameauCA43(c,500,700,.89,T); et(com+.1,nb('À toi !'),160,62,60,ORANGE); if(T>=mc('six')){ et(mc('six'),nb('680 km faits'),740,62,60,BLEU); li([[mc('six'),nb('1 320 − 680')],[mc('kilomètres'),' = ?',ROSE]],528,206,92,{lueur:1,maxW:1000}); } tab.maj(); return; }
     ardoise(c);
     if(T<r){ const t4=mq('quatre'), tQ=mq('Combien'); poseeCA43(c,T,925,222,['1320','475'],{t:120,signe:'−',tNb:[q+.1,t4]}); if(T>=tQ) ecrire(c,'?',820,222+2.45*120,130*Math.min(1.15,zoom(T,tQ,.5)),'#ff8787');
       et(q+.1,nb('en tout : 1 320 km'),240,66,50,BLEU,{maxW:440}); et(t4,nb('déjà : 475 km'),240,164,50,ORANGE,{maxW:440}); c.fillStyle='#dda24d'; c.beginPath(); c.roundRect(30,545,430,40,18); c.fill(); chameauCA43(c,215,566,.78,T); et(tQ,nb('combien de km en reste-t-il ?'),528,655,54,ROSE); }
     else { const t1=mr('casse'), tx=mr('dix'), t2=mr('centaine'), to=mr('onze'), t3=mr('millier'), td=mr('douze'), tf=mr('Huit',2), tA=R('A'), tB=R('B');
       poseeCA43(c,T,930,200,['1320','475'],{t:108,signe:'−',res:'845',tRes:{u:mr('cinq',2),d:mr('quatre'),c:mr('huit')},cas:[['d',t1,''],['d',mr('dizaine'),'1'],['u',tx-.3,''],['u',tx,'10'],['c',t2-.2,''],['c',t2,'2'],['d',to,'11'],['m',t3-.2,''],['m',t3,'0'],['c',td,'12']],lum:[[t1,tx-.4,'d'],[tx-.4,t2-.3,'u'],[t2-.2,to-.1,'c'],[to,t3-.3,'d'],[t3-.2,td-.1,'m'],[td,tf-.1,'c']]});
-      const L=(t,a,b,e,te,f,tf2,y)=>T<t?et(a,b,258,y,48,RT,{maxW:470}):li([[t,e[0]],[te,e[1]],[tf2,f]],258,y,74,{maxW:480});
-      L(tx,t1,nb('je casse 1 dizaine'),['10',' − 5'],mr('cinq'),' = 5',mr('cinq',2),80); L(to,t2-.2,nb('je casse 1 centaine'),['11',' − 7'],mr('sept'),' = 4',mr('quatre'),206); L(td,t3-.2,nb('je casse le millier'),['12',' − 4'],mr('quatre',2),' = 8',mr('huit'),332); li([[tf,nb('845 km'),VERT]],258,450,76,{lueur:T<tA?1:0,maxW:480});
+      const L=(t,a,b,e,te,f,tf2,y)=>T<t?et(a,b,258,y,48,RT,{maxW:470}):li([[t,e[0]],[te,e[1]],[tf2,f]],258,y,68,{maxW:480});
+      L(tx,t1,nb('je casse 1 dizaine'),['10',' − 5'],mr('cinq'),' = 5',mr('cinq',2),72); L(to,t2-.2,nb('je casse 1 centaine'),['11',' − 7'],mr('sept'),' = 4',mr('quatre'),188); L(td,t3-.2,nb('je casse le millier'),['12',' − 4'],mr('quatre',2),' = 8',mr('huit'),304); li([[tf,nb('845 km'),VERT]],258,434,74,{lueur:T<tA?1:0,maxW:480});
       et(tA,nb('✗ A : colonnes à l’envers'),528,586,52,ROUGE); et(tB,nb('✗ B : 1 320 + 475'),528,674,52,ROUGE); }
     tab.maj();
   }
@@ -120,7 +120,7 @@ FILMS['soustraction-posee']=function(outils){
   const phraseQ=[ph('Combien de km',mq('Combien'),mq('en')),ph(`reste-t-il${NBSP}?`,mq('reste-t-il'))], choix=['1 155','1 795','845'].map(nb);
   const rep=[ph(nb('1 320 − 475')+' =',mr('Huit',2)),ph(nb('845 km'),mr('quarante-cinq'))];
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`1&nbsp;320 km de désert&nbsp;:<br>combien en reste-t-il&nbsp;?`,ardoiseMini([['1 320'],['− 475','#ffd43b'],['= ?','#ff8787']],420,306));
+  poserMiniature(outils,q-.3,`1&nbsp;320 km de désert&nbsp;:<br>475 déjà faits&nbsp;!`,ardoiseMini([['1 320'],['− 475','#ffd43b'],['= ?','#ff8787']],420,306));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le chameau",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],

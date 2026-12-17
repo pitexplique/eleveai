@@ -130,21 +130,21 @@ FILMS['soustraire-decimaux']=function(outils){
       ardoise(c); const tc=n2('Combien'), X=-85, L=580, part=2.85/6.4, xr=X+L*(1-part);
       if(T<r2){ const ta=n2('six'), tb=n2('coupe'), td=n2('deux'), u=T<tb?0:Math.min(1,(T-tb)/1.1), k=Math.max(0,(u-.35)/.65), w=L*part, y=145+85*k; if(T>=ta) coteCA45P(c,X,X+L,118,'#74c0fc'); et(ta,nb('6,4 m'),XG,58,58,BLEU);
         papierCA45P(c,X,145,u>0?L*(1-part):L,190,1); if(u>0){ if(k>.6){ rideauCA45P(c,xr+14,y,w-14,235); tringleCA45P(c,xr+12,xr+w,y-4); } else papierCA45P(c,xr,y,w,190,1,X); if(u<.5) ciseauxCA45P(c,xr,395-u*260,1,.12+.16*Math.abs(Math.sin(T*9))); }
-        if(T>=td) et(td,nb('2,85 m'),xr+7+w/2,522,54,ORANGE); if(T>=tc){ et(tc,nb('? m'),X+L*(1-part)/2,400,60,ROSE); li([[tc,'6,4 − 2,85'],[tc,' = ?',ROSE]],XG,652,70,{lueur:1,maxW:580}); } }
+        if(T>=td) et(td,nb('2,85 m'),xr+7+w/2,522,54,ORANGE); if(T>=tc){ et(tc,nb('? m'),X+L*(1-part)/2,400,60,ROSE); li([[tc,'6,4 − 2,85'],[tc,' = ?',ROSE]],XG,646,66,{lueur:1,maxW:580}); } }
       else { const t1=p2('casse'), tx=p2('dix'), t2=p2('casse',2), tz=p2('treize'), tu=p2('Cinq',4), tf=p2('Trois',2), tA=P2('A'), tC=P2('C');
         poseeCA45P(c,T,158,160,['6,4','2,85'],{t:90,signe:'−',res:'3,55',zeros:[[0,'ce',p2('quarante')]],tRes:{ce:p2('cinq',2),di:p2('cinq',3),u:p2('trois')},tV:tu-.3,cas:[['di',t1,''],['di',p2('dixième'),'3'],['ce',tx-.2,''],['ce',tx,'10'],['u',t2,''],['u',p2('unité'),'5'],['di',tz,'13']],tAl:[r2+.8,t1-.1],lum:[[t1-.1,tx-.2,'di'],[tx-.2,t2-.1,'ce'],[t2-.1,tz-.1,'u'],[tz-.1,tu-.1,'di'],[tu-.1,tf-.1,'u']]});
         suiteCA45P(c,T,[[[p2('Six'),'6,4'],[p2("c'est"),' = '],[p2('six',2),'6,4'],[p2('quarante'),'0',RZ]],[[t1,'je casse 1 dixième',RT]],[[tx,'10'],[p2('cinq'),' − 5'],[p2('cinq',2),' = 5']],[[t2,'je casse 1 unité',RT]],[[tz,'13'],[p2('huit'),' − 8'],[p2('cinq',3),' = 5']],[[tu,'5'],[p2('deux'),' − 2'],[p2('trois'),' = 3']],[[tf,nb('3,55 m'),VERT]]],XG,500,60,{lueur:T>=tf&&T<tA?1:0,maxW:580});
-        et(tA,nb('✗ A : colonnes à l’envers'),XG,594,43,ROUGE,{maxW:590}); et(tC,nb('✗ C : dixième cassé, pas enlevé'),XG,676,43,ROUGE,{maxW:590}); }
+        et(tA,nb('✗ A : colonnes à l’envers'),XG,594,43,ROUGE,{maxW:590}); et(tC,nb('✗ C : dixième cassé, pas enlevé'),XG,676,43,ROUGE,{maxW:566}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : le rouleau neuf ; réponse : 6,35 */
       ardoise(c); const tc=n1('Combien'), X=-85, L=580, part=.365, xr=X+L*(1-part);
       if(T<r1){ const ta=n1('dix'), tb=n1('coupe'), td=n1('trois'), u=T<tb?0:Math.min(1,(T-tb)/1.1); if(T>=ta) coteCA45P(c,X,X+L,122,'#74c0fc'); et(ta,nb('10 m'),XG,60,62,BLEU); coupeCA45P(c,T,X,150,L,150,part,u,170);
-        if(T>=td){ coteCA45P(c,xr,X+L,496,'#ffa94d'); et(td,nb('3,65 m'),xr+L*part/2,548,46,ORANGE); } if(T>=tc){ et(tc,nb('? m'),X+L*(1-part)/2,385,64,ROSE); li([[tc,'10 − 3,65'],[tc,' = ?',ROSE]],XG,655,62,{lueur:1,maxW:580}); } }
+        if(T>=td){ coteCA45P(c,xr,X+L,496,'#ffa94d'); et(td,nb('3,65 m'),xr+L*part/2,545,46,ORANGE); } if(T>=tc){ et(tc,nb('? m'),X+L*(1-part)/2,385,64,ROSE); li([[tc,'10 − 3,65'],[tc,' = ?',ROSE]],XG,650,60,{lueur:1,maxW:580}); } }
       else { const t1=p1('casse'), tx=p1('Dix',4), t9=p1('Neuf',3), tu=p1('Neuf',4), tf=p1('Six',3), tA=P1('A'), tB=P1('B');
         poseeCA45P(c,T,194,160,['10','3,65'],{t:90,signe:'−',res:'6,35',zeros:[[0,'di',p1('zéro')],[0,'ce',p1('zéro',2)]],tRes:{ce:p1('cinq',2),di:p1('trois'),u:p1('six',2)},tV:tu-.3,cas:[['d',t1,''],['u',t1,''],['di',t1,''],['ce',t1,''],['u',p1('neuf'),'9'],['di',p1('neuf',2),'9'],['ce',p1('dix',3),'10']],tAl:[p1('virgule'),t1-.1],lum:[[tx-.1,t9-.1,'ce'],[t9-.1,tu-.1,'di'],[tu-.1,tf-.1,'u']]});
-        suiteCA45P(c,T,[[[p1('Dix'),'10'],[p1("c'est"),' = '],[p1('dix',2),'10'],[p1('zéro'),',0',RZ],[p1('zéro',2),'0',RZ]],[[t1,'je casse 1 unité',RT]],[[tx,'10'],[p1('cinq'),' − 5'],[p1('cinq',2),' = 5']],[[t9,'9'],[p1('six'),' − 6'],[p1('trois'),' = 3']],[[tu,'9'],[p1('trois',2),' − 3'],[p1('six',2),' = 6']],[[tf,nb('6,35 m'),VERT]]],XG,490,58,{lueur:T>=tf&&T<tA?1:0,maxW:580});
-        et(tA,[nb('✗ A : rangs cassés,'),'mais pas diminués'],XG,590,38,ROUGE); et(tB,nb('✗ B : 65 recopié'),XG,682,40,ROUGE); }
+        suiteCA45P(c,T,[[[p1('Dix'),'10'],[p1("c'est"),' = '],[p1('dix',2),'10'],[p1('zéro'),',0',RZ],[p1('zéro',2),'0',RZ]],[[t1,'je casse 1 unité',RT]],[[tx,'10'],[p1('cinq'),' − 5'],[p1('cinq',2),' = 5']],[[t9,'9'],[p1('six'),' − 6'],[p1('trois'),' = 3']],[[tu,'9'],[p1('trois',2),' − 3'],[p1('six',2),' = 6']],[[tf,nb('6,35 m'),VERT]]],XG,484,56,{lueur:T>=tf&&T<tA?1:0,maxW:580});
+        et(tA,[nb('✗ A : rangs cassés,'),'mais pas diminués'],XG,590,36,ROUGE); et(tB,nb('✗ B : 65 recopié'),XG,682,38,ROUGE); }
       tab.maj(); return; }
 
     if(T>=l1){ /* 01, 02, 03 */
@@ -153,7 +153,7 @@ FILMS['soustraire-decimaux']=function(outils){
       pose1(c,T);
       if(T<l2){ et(tj,nb('8,7 m − 3,25 m'),810,90,74,BLEU,{maxW:640}); et(m1('virgule',3),'virgule sous virgule',810,230,66,ROUGE,{maxW:640}); if(T>=m1('Huit',2)) li([[m1('Huit',2),'8,7'],[m1("c'est"),' = '],[m1('huit',3),'8,7'],[m1('soixante-dix'),'0',RZ]],810,400,104,{lueur:T>=m1('soixante-dix')?1:0}); papierCA45P(c,510,570,374,100); papierCA45P(c,900,570,224,100,0,510); }
       else if(T<l3){ const t1=m2('casse'); if(T<t1) li([[m2('Zéro'),'0',RZ],[m2('moins'),' − '],[m2('cinq'),'5 ?']],810,300,130,{lueur:1}); else { et(t1,nb('je casse 1 dixième'),810,70,64,RT); li([[m2('dix'),'10 centièmes'],[m2('moins',2),' − '],[m2('cinq',2),'5'],[m2('cinq',3),' = 5']],810,190,64,{maxW:640}); li([[m2('Six'),'6'],[m2('deux'),' − 2'],[m2('quatre'),' = 4']],810,310,72); li([[m2('Huit'),'8'],[m2('trois'),' − 3'],[m2('cinq',4),' = 5']],810,435,72); li([[m2('cinq',5),nb('5,45 m'),VERT]],810,590,100,{lueur:1}); } }
-      else { const t5=m3('cinq'), t3=m3('trois'), t8=m3('huit'), X=510, L=600, r=L*5.45/8.7; et(l3+.1,'je vérifie :',810,75,68,ORANGE); if(T>=t5) papierCA45P(c,X,170,r,110); if(T>=t3) papierCA45P(c,X+r+(T<t8?16:0),170,L-r,110,0,X); if(T>=t8) coteCA45P(c,X,X+L,318,'#8ce99a'); li([[t5,'5,45'],[m3('plus'),' + '],[t3,'3,25']],810,425,96); li([[t8,nb('= 8,70 m'),VERT]],745,590,100,{lueur:1}); if(T>=m3('juste')-.1) coche(c,1050,585,.6); }
+      else { const t5=m3('cinq'), t3=m3('trois'), t8=m3('huit'), X=510, L=600, r=L*5.45/8.7; et(l3+.1,'je vérifie :',810,75,68,ORANGE); if(T>=t5) papierCA45P(c,X,170,r,110); if(T>=t3) papierCA45P(c,X+r+(T<t8?16:0),170,L-r,110,0,X); if(T>=t8) coteCA45P(c,X,X+L,318,'#8ce99a'); li([[t5,'5,45'],[m3('plus'),' + '],[t3,'3,25']],810,418,96); li([[t8,nb('= 8,70 m'),VERT]],745,600,100,{lueur:1}); if(T>=m3('juste')-.1) coche(c,1050,595,.6); }
       tab.maj(); return; }
 
     /* l'accroche : la chambre en travaux ; les couleurs, le papier peint, les rideaux */

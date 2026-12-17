@@ -129,11 +129,11 @@ FILMS['addition-posee']=function(outils){
     if(T>=q2){ /* Q2 : trois jours d'eau ; réponse : 4 885 L */
       ardoise(c);
       if(T<r2){ const tt=[n2('trois',2),n2('deux'),n2('mille',2)], q=['3 540 L','285 L','1 060 L'], tc=n2('Combien'); for(let k=0;k<3;k++) cuveCA42P(c,XG+(k-1)*196,500,178,340,T>=tt[k]-.15?[.885,.071,.265][k]*Math.min(1,(T-tt[k]+.15)/.7):0,T>=tt[k]?nb(q[k]):null,T,T>=n2('trois')?nb(`jour ${k+1}`):null);
-        li([[tt[0],nb('3 540')],[tt[1],nb(' + 285')],[tt[2],nb(' + 1 060')],[tc,' = ?',ROSE]],XG,618,62,{maxW:590,lueur:T>=tc?1:0}); }
+        li([[tt[0],nb('3 540')],[tt[1],nb(' + 285')],[tt[2],nb(' + 1 060')],[tc,' = ?',ROSE]],XG,618,62,{maxW:556,lueur:T>=tc?1:0}); }
       else { const t5=p2('Cinq'), t4=p2('Quatre'), tc=p2('Cinq',2), tm=p2('Trois'), tf=p2('Quatre',3), tB=P2('B'), tC=P2('C');
         poseeCA42P(c,T,312,143,['3540','285','1060'],{t:76,res:'4885',tRes:{u:t5,d:p2('huit',2),c:p2('huit',3),m:p2('quatre',2)},ret:[['c',p2('un')]],lum:[[t5,t4-.1,'u'],[t4,tc-.1,'d'],[tc,tm-.1,'c'],[tm,tf-.1,'m']]});
-        suiteCA42P(c,T,[[[t5,'5 unités']],[[t4,'4 + 8'],[p2('six'),' + 6'],[p2('dix-huit'),' = 18']],[[tc,'5 + 2'],[p2('zéro'),' + 0'],[p2('un',2),' + 1',RT],[p2('huit',3),' = 8']],[[tm,'3'],[p2('un',3),' + 1'],[p2('quatre',2),' = 4']],[[tf,nb('4 885 L'),VERT]]],XG,520,62,{lueur:T>=tf&&T<tB?1:0});
-        et(tB,nb('✗ B : retenue oubliée'),XG,604,42,ROUGE,{maxW:590}); et(tC,nb('✗ C : 285 mal aligné'),XG,681,42,ROUGE,{maxW:590}); }
+        suiteCA42P(c,T,[[[t5,'5 unités']],[[t4,'4 + 8'],[p2('six'),' + 6'],[p2('dix-huit'),' = 18']],[[tc,'5 + 2'],[p2('zéro'),' + 0'],[p2('un',2),' + 1',RT],[p2('huit',3),' = 8']],[[tm,'3'],[p2('un',3),' + 1'],[p2('quatre',2),' = 4']],[[tf,nb('4 885 L'),VERT]]],XG,514,56,{lueur:T>=tf&&T<tB?1:0});
+        et(tB,nb('✗ B : retenue oubliée'),XG,611,40,ROUGE,{maxW:590}); et(tC,nb('✗ C : 285 mal aligné'),XG,682,40,ROUGE,{maxW:590}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : tribunes et couloirs ; réponse : 9 230 m² */
@@ -145,17 +145,17 @@ FILMS['addition-posee']=function(outils){
       if(T<r1){ et(tc,nb('tribunes : 6 480 m²'),XG,56,48,BLEU); et(tc,nb('couloirs : 2 750 m²'),XG,140,48,ORANGE); const o=poseeCA42P(c,T,350,352,['6480','2750'],{t:88}); ecrire(c,'?',XG+25,o.yRes,96*Math.min(1.15,zoom(T,tc,.5)),'#ff8787'); for(let k=0;k<6;k++) siegeCA42P(c,-60+k*106,704,80,['#1c7ed6','#e03131','#f08c00'][k%3],.5+.5*Math.sin(T*2+k)); }
       else { const t0=p1('Zéro'), t8=p1('Huit'), t4=p1('Quatre'), t6=p1('Six'), tf=p1('Neuf',2), tA=P1('A'), tB=P1('B');
         poseeCA42P(c,T,350,172,['6480','2750'],{t:92,res:'9230',tRes:{u:t0,d:p1('trois'),c:p1('deux'),m:p1('neuf')},ret:[['c',p1('un')],['m',p1('un',3)]],lum:[[t0,t8-.1,'u'],[t8,t4-.1,'d'],[t4,t6-.1,'c'],[t6,tf-.1,'m']]});
-        suiteCA42P(c,T,[[[t0,'0 unité']],[[t8,'8'],[p1('cinq'),' + 5'],[p1('treize'),' = 13']],[[t4,'4'],[p1('sept'),' + 7'],[p1('un',2),' + 1',RT],[p1('douze'),' = 12']],[[t6,'6'],[p1('deux',2),' + 2'],[p1('un',4),' + 1',RT],[p1('neuf'),' = 9']],[[tf,nb('9 230 m²'),VERT]]],XG,512,66,{lueur:T>=tf&&T<tA?1:0});
-        et(tA,nb('✗ A : retenues oubliées'),XG,602,42,ROUGE,{maxW:590}); et(tB,nb('✗ B : 6 480 − 2 750'),XG,680,42,ROUGE,{maxW:590}); }
+        suiteCA42P(c,T,[[[t0,'0 unité']],[[t8,'8'],[p1('cinq'),' + 5'],[p1('treize'),' = 13']],[[t4,'4'],[p1('sept'),' + 7'],[p1('un',2),' + 1',RT],[p1('douze'),' = 12']],[[t6,'6'],[p1('deux',2),' + 2'],[p1('un',4),' + 1',RT],[p1('neuf'),' = 9']],[[tf,nb('9 230 m²'),VERT]]],XG,506,60,{lueur:T>=tf&&T<tA?1:0});
+        et(tA,nb('✗ A : retenues oubliées'),XG,606,42,ROUGE,{maxW:590}); et(tB,nb('✗ B : 6 480 − 2 750'),XG,680,42,ROUGE,{maxW:590}); }
       tab.maj(); return; }
 
     if(T>=l1){ /* 01, 02, 03 : la même posée, les calculs à droite */
       ardoise(c); pose1(c,T);
-      if(T<l2){ et(l1+.1,nb('samedi :'),860,64,56,BLEU); et(m1('vingt-quatre'),nb('24 865 sièges'),860,158,66,BLEU,{maxW:580}); et(m1('Dimanche'),nb('dimanche :'),860,290,56,ORANGE); et(m1('treize'),nb('13 752 sièges'),860,384,66,ORANGE,{maxW:580});
+      if(T<l2){ et(l1+.1,nb('samedi :'),860,56,54,BLEU); et(m1('vingt-quatre'),nb('24 865 sièges'),860,162,66,BLEU,{maxW:580}); et(m1('Dimanche'),nb('dimanche :'),860,286,54,ORANGE); et(m1('treize'),nb('13 752 sièges'),860,392,66,ORANGE,{maxW:580});
         if(T<m1('dizaines')) et(m1('unités'),['les unités','sous les unités'],860,560,58,NOIR); else et(m1('dizaines'),['les dizaines','sous les dizaines'],860,560,58,NOIR); }
       else { li([[m2('Cinq'),'5'],[m2('deux'),' + 2'],[m2('sept'),' = 7']],860,90,78); li([[tQ,'6'],[m2('cinq',2),' + 5'],[m2('onze'),' = 11']],860,222,78); li([[m2('Huit'),'8'],[m2('sept',2),' + 7'],[m2('un',3),' + 1',RT],[m2('seize'),' = 16']],860,354,78);
         if(T<l3){ const t=T>=m2('un',4)-.6?m2('un',4)-.45:m2('un',2)-.45; et(t,nb('je retiens 1'),860,500,66,RT); }
-        else { li([[m3('Quatre'),'4'],[m3('trois'),' + 3'],[m3('un'),' + 1',RT],[m3('huit'),' = 8']],860,486,78); li([[m3('Deux'),'2'],[m3('un',2),' + 1'],[m3('trois',2),' = 3']],860,618,78); if(T>=m3('Trente-huit')) li([[m3('Trente-huit'),nb('38 617 sièges'),VERT]],250,658,64,{lueur:1,maxW:590}); } }
+        else { li([[m3('Quatre'),'4'],[m3('trois'),' + 3'],[m3('un'),' + 1',RT],[m3('huit'),' = 8']],860,486,78); li([[m3('Deux'),'2'],[m3('un',2),' + 1'],[m3('trois',2),' = 3']],860,618,78); if(T>=m3('Trente-huit')) li([[m3('Trente-huit'),nb('38 617 sièges'),VERT]],250,648,58,{lueur:1,maxW:590}); } }
       tab.maj(); return; }
 
     /* l'accroche : le stade vide, le matin ; Gaspard lave les sièges au jet */

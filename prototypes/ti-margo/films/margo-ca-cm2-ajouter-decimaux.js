@@ -101,25 +101,25 @@ FILMS['ajouter-decimaux']=function(outils){
   const finTitre=m0('En')-.08, BONNE='C', nb=s=>s.replace(/ /g,NBSP), RT='#e8590c', RZ='#e03131';
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqCA44(c,T,t,txt,x,y,taille,coul,o), li=(parts,x,y,taille,o)=>ligneCA44(c,T,parts,x,y,taille,o);
-    if(T<q){ foretCA44(c,T,400,620); skieurCA44(c,430,628,1.75,T); neigeCA44(c,T); et(m0('ski'),'le ski de fond',230,62,56,ORANGE); if(T>=m0('trois')) et(m0('trois'),nb('3,6 km'),800,150,108,ROUGE,{lueur:1}); tab.maj(); return; }
-    if(T>=com){ foretCA44(c,T,440,640); skieurCA44(c,500,648,1.22,T); neigeCA44(c,T); et(com+.1,nb('À toi !'),160,62,60,ORANGE); if(T>=mc('quatre')) li([[mc('quatre'),'4,9'],[mc('plus'),' + '],[mc('deux'),'2,35'],[mc('trente-cinq')+.3,' = ?',ROSE]],528,205,110,{lueur:1,maxW:1000}); tab.maj(); return; }
+    if(T<q){ foretCA44(c,T,400,620); skieurCA44(c,430,628,1.75,T); neigeCA44(c,T); et(m0('ski'),'le ski de fond',230,62,56,ORANGE); if(T>=m0('trois')) et(m0('trois'),nb('3,6 km'),790,150,98,ROUGE,{lueur:1}); tab.maj(); return; }
+    if(T>=com){ foretCA44(c,T,440,640); skieurCA44(c,500,648,1.18,T); neigeCA44(c,T); et(com+.1,nb('À toi !'),160,62,60,ORANGE); if(T>=mc('quatre')) li([[mc('quatre'),'4,9'],[mc('plus'),' + '],[mc('deux'),'2,35'],[mc('trente-cinq')+.3,' = ?',ROSE]],528,214,106,{lueur:1,maxW:1000}); tab.maj(); return; }
     ardoise(c);
-    if(T<r){ const t2=mq('deux'), tQ=mq('Combien'); li([[q+.1,nb('3,6 km')],[t2,nb(' + 2,75 km')],[tQ,' = ?',ROSE]],528,86,92,{lueur:T>=tQ?1:0,maxW:1000});
+    if(T<r){ const t2=mq('deux'), tQ=mq('Combien'); li([[q+.1,nb('3,6 km')],[t2,nb(' + 2,75 km')],[tQ,' = ?',ROSE]],528,88,84,{lueur:T>=tQ?1:0,maxW:1000});
       c.fillStyle='#f8f9fa'; c.beginPath(); c.roundRect(28,180,1000,510,28); c.fill(); for(const [x,y,h] of [[90,330,130],[528,300,110],[970,330,130],[80,680,120],[985,680,130],[528,680,120]]) sapinCA44(c,x,y,h);
       const B=[[300,460,185,135],[765,460,170,115]]; B.forEach(([x,y,a,b],i)=>{ if(T<(i?mq('Puis'):0)) return; c.strokeStyle='#4dabf7'; c.lineWidth=24; c.beginPath(); c.ellipse(x,y,a,b,0,0,7); c.stroke(); c.strokeStyle='#d0ebff'; c.lineWidth=6; c.setLineDash([22,16]); c.beginPath(); c.ellipse(x,y,a,b,0,0,7); c.stroke(); c.setLineDash([]); });
       ecrire(c,nb('boucle 1'),300,425,42,'#1864ab'); { const l=texteCA44(c,nb('3,6 km'),0,0,66,'','',false); texteCA44(c,nb('3,6 km'),300-l/2,490,66,'#c2255c'); } if(T>=mq('une')) ecrire(c,nb('boucle 2'),765,425,42,'#1864ab'); if(T>=t2){ const l=texteCA44(c,nb('2,75 km'),0,0,64,'','',false); texteCA44(c,nb('2,75 km'),765-l/2,490,64,'#c2255c'); }
       { const [x,y,a,b]=B[T<mq('Puis')?0:1], an=-Math.PI/2+.5*Math.sin((T-(T<mq('Puis')?q:mq('Puis')))*.7); skieurCA44(c,x+a*Math.cos(an),y+b*Math.sin(an)+8,.42,T); } }
     else { const t5=mr('Cinq'), t6=mr('Six',2), tu=mr('Trois',4), tf=mr('Six',4), tA=R('A'), tB=R('B');
       poseeCA44(c,T,795,192,['3,6','2,75'],{t:108,res:'6,35',zeros:[[0,'ce',mr('soixante')]],tRes:{ce:t5,di:mr('trois',3),u:mr('six',3)},tV:tu-.3,ret:[['u',mr('retiens')]],tAl:[r+.8,t5-.1],lum:[[t5,t6-.1,'ce'],[t6,mr('retiens')-.1,'di'],[mr('retiens')-.1,tf-.1,'u']]});
-      const L=(p,y,q2,o)=>li(p,325,y,q2,Object.assign({maxW:590},o)); L([[mr('Trois'),'3,6'],[mr("c'est"),' = '],[mr('trois',2),'3,6'],[mr('soixante'),'0',RZ]],70,74); L([[t5,'5 centièmes']],178,62); L([[t6,'6'],[mr('sept'),' + 7'],[mr('treize'),' = 13 dixièmes']],282,62); L([[tu,'3'],[mr('deux'),' + 2'],[mr('un',2),' + 1',RT],[mr('six',3),' = 6']],386,62);
-      L([[tf,nb('6,35 km'),VERT]],494,68,{lueur:T<tA?1:0}); et(tA,nb('✗ A : retenue oubliée'),528,597,48,ROUGE); et(tB,nb('✗ B : chiffres mal alignés'),528,680,48,ROUGE); }
+      const L=(p,y,q2,o)=>li(p,325,y,q2,Object.assign({maxW:590},o)); L([[mr('Trois'),'3,6'],[mr("c'est"),' = '],[mr('trois',2),'3,6'],[mr('soixante'),'0',RZ]],62,64); L([[t5,'5 centièmes']],163,56); L([[t6,'6'],[mr('sept'),' + 7'],[mr('treize'),' = 13 dixièmes']],259,56); L([[tu,'3'],[mr('deux'),' + 2'],[mr('un',2),' + 1',RT],[mr('six',3),' = 6']],355,56);
+      L([[tf,nb('6,35 km'),VERT]],470,64,{lueur:T<tA?1:0}); et(tA,nb('✗ A : retenue oubliée'),528,594,44,ROUGE); et(tB,nb('✗ B : chiffres mal alignés'),528,674,44,ROUGE); }
     tab.maj();
   }
 
   const phraseQ=[ph('Combien de km',mq('Combien')),ph(`en tout${NBSP}?`,mq('en'),mq('tout'))], choix=['5,35','3,11','6,35'];
   const rep=[ph('3,6 + 2,75 =',mr('Six',4)),ph(nb('6,35 km'),mr('trente-cinq'))];
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`Deux boucles de ski&nbsp;:<br>combien de km en tout&nbsp;?`,ardoiseMini([['3,6'],['+ 2,75','#ffd43b'],['= ?','#ff8787']],420,306));
+  poserMiniature(outils,q-.3,`3,6 km, puis 2,75&nbsp;:<br>combien en tout&nbsp;?`,ardoiseMini([['3,6'],['+ 2,75','#ffd43b'],['= ?','#ff8787']],420,306));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le ski de fond",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],

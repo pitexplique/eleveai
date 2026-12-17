@@ -158,17 +158,17 @@ FILMS['ajouter-decimaux']=function(outils){
       if(T<r2){ const ta=n2('douze'), tb=n2('trois',2), td=n2('cinq');
         c.fillStyle='#2f5b43'; c.fillRect(-105,640,617,70); ousmaneCA44P(c,XG,712,1.12,[[-112,-118],[112,-118]]);
         sacCA44P(c,XG,540,400,92,'#e8590c',T>=ta?nb('12,6 kg'):null); sacCA44P(c,XG,450,370,88,'#1c7ed6',T>=tb?nb('3,45 kg'):null); sacCA44P(c,XG,364,330,84,'#ae3ec9',T>=td?nb('5 kg'):null);
-        for(const g of [-1,1]){ c.fillStyle='#6b3f22'; c.beginPath(); c.roundRect(XG+g*125-24,566,48,30,14); c.fill(); } if(T>=tc) li([[tc,'12,6 + 3,45 + 5'],[tc,' = ?',ROSE]],XG,62,64,{lueur:1,maxW:588}); }
+        for(const g of [-1,1]){ c.fillStyle='#6b3f22'; c.beginPath(); c.roundRect(XG+g*125-24,566,48,30,14); c.fill(); } if(T>=tc) li([[tc,'12,6 + 3,45 + 5'],[tc,' = ?',ROSE]],XG,66,64,{lueur:1,maxW:552}); }
       else { const tz=p2('zéro'), tz2=p2('zéro',2), t5=p2('Cinq',3), t6=p2('Six'), tu=p2('Deux'), td=p2('un',5), tf=p2('Vingt'), tB=P2('B'), tC=P2('C');
         poseeCA44P(c,T,197,138,['12,6','3,45','5'],{t:77,res:'21,05',zeros:[[2,'di',tz],[2,'ce',tz2],[0,'ce',tz2]],tRes:{ce:t5,di:p2('zéro',3),u:p2('un',3),d:p2('deux',2)},tV:tu-.3,ret:[['u',p2('retiens')],['d',p2('retiens',2)]],tAl:[p2('virgule'),t5-.1],lum:[[t5,t6-.1,'ce'],[t6,p2('retiens')-.1,'di'],[p2('retiens')-.1,p2('retiens',2)-.1,'u'],[p2('retiens',2)-.1,tf-.1,'d']]});
         suiteCA44P(c,T,[[[p2('Cinq'),'5'],[p2("c'est"),' = '],[p2('cinq',2),'5'],[tz,',0',RZ],[tz2,'0',RZ]],[[t5,'5 centièmes']],[[t6,'6'],[p2('quatre'),' + 4'],[p2('dix'),' = 10 dixièmes']],[[tu,'2'],[p2('trois'),' + 3'],[p2('cinq',4),' + 5'],[p2('un',2),' + 1',RT],[p2('onze'),' = 11']],[[td,'1'],[p2('un',6),' + 1',RT],[p2('deux',2),' = 2']],[[tf,nb('21,05 kg'),VERT]]],XG,512,60,{lueur:T>=tf&&T<tB?1:0,maxW:580});
-        et(tB,nb('✗ B : 5 rangé dans les centièmes'),XG,603,42,ROUGE,{maxW:590}); et(tC,nb('✗ C : retenue oubliée'),XG,680,42,ROUGE,{maxW:590}); }
+        et(tB,nb('✗ B : 5 rangé dans les centièmes'),XG,603,42,ROUGE,{maxW:566}); et(tC,nb('✗ C : retenue oubliée'),XG,680,42,ROUGE,{maxW:590}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : le chaton ; réponse : 3,15 */
       ardoise(c); const tc=n1('Combien');
       if(T<r1){ const a=n1('deux'), b=n1('zéro'), g=T<b?0:Math.min(1,(T-b)/.8); balanceCA44P(c,XG,540,400,T>=a&&T<n1('Il')?nb('2,45 kg'):T>=n1('Il')?nb('? kg'):null); chatonCA44P(c,XG,420,1.4+.22*g,T);
-        if(T<tc){ et(a,nb('2,45 kg'),40,62,62,BLEU); et(b,nb('+ 0,7 kg'),XG,625,74,ORANGE); } else li([[tc,'2,45 + 0,7'],[tc,' = ?',ROSE]],XG,625,80,{lueur:1,maxW:580}); }
+        if(T<tc){ et(a,nb('2,45 kg'),40,62,62,BLEU); et(b,nb('+ 0,7 kg'),XG,625,74,ORANGE); } else li([[tc,'2,45 + 0,7'],[tc,' = ?',ROSE]],XG,625,80,{lueur:1,maxW:552}); }
       else { const t5=p1('Cinq'), t4=p1('Quatre'), tu=p1('Deux'), tf=p1('Trois',2), tA=P1('A'), tC=P1('C');
         poseeCA44P(c,T,158,160,['2,45','0,7'],{t:90,res:'3,15',zeros:[[1,'ce',p1('soixante-dix')]],tRes:{ce:t5,di:p1('un'),u:p1('trois')},tV:tu-.3,ret:[['u',p1('retiens')]],tAl:[r1+.8,t5-.1],lum:[[t5,t4-.1,'ce'],[t4,p1('retiens')-.1,'di'],[p1('retiens')-.1,tf-.1,'u']]});
         suiteCA44P(c,T,[[[p1('Zéro'),'0,7'],[p1("c'est"),' = '],[p1('zéro',2),'0,7'],[p1('soixante-dix'),'0',RZ]],[[t5,'5 centièmes']],[[t4,'4'],[p1('sept',2),' + 7'],[p1('onze'),' = 11 dixièmes']],[[tu,'2'],[p1('un',2),' + 1',RT],[p1('trois'),' = 3']],[[tf,nb('3,15 kg'),VERT]]],XG,500,62,{lueur:T>=tf&&T<tA?1:0,maxW:580});
