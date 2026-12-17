@@ -23,14 +23,23 @@ import { CAP_VIDEOS, ECHEANCE_CAP, etatCompteurVideos } from "@/lib/videos/compt
 import { EXERCICES, visiteursDeLaSemaine } from "@/lib/accueil/chiffres-semaine";
 import CompteurReponsesCoach from "@/components/coach/CompteurReponsesCoach";
 import { listerToutesLesNotions } from "@/lib/programme";
+import { buildKnowledgeGsMaths } from "@/lib/tutor-v4/knowledge/maths/gs/buildKnowledgeGs";
+import { buildKnowledgeMsMaths } from "@/lib/tutor-v4/knowledge/maths/ms/buildKnowledgeMs";
+import { buildKnowledgePsMaths } from "@/lib/tutor-v4/knowledge/maths/ps/buildKnowledgePs";
 
-/** Notions et sous-notions (micro-compétences) de maths du coach, CP → Tle (06/12).
+/** Notions et sous-notions (micro-compétences) de maths du coach, PS → Tle (06/12).
+ *  17/12, Frédéric : « on a fait du coach pour PS et MS aussi ! » → la maternelle,
+ *  absente de lib/programme, est ajoutée par ses paquets (comme app/maternelle).
  *  Source : le programme du coach (lib/programme), comme les cartes « Choisis ta
  *  classe » ; PAS bilans-notions.json, qui compte plus large (467 au lieu de 419).
  *  « Sous-notions » : Frédéric, 06/12 (« micro-compétences » est un mot de prof). */
 function compterNotions() {
   const notions = listerToutesLesNotions().filter((n) => n.matiere === "maths" && n.classeSlug !== "adulte");
-  return { notions: notions.length, sousNotions: notions.reduce((s, n) => s + n.micros.length, 0) };
+  const maternelle = [buildKnowledgePsMaths(), buildKnowledgeMsMaths(), buildKnowledgeGsMaths()];
+  return {
+    notions: notions.length + maternelle.reduce((s, p) => s + p.notions.length, 0),
+    sousNotions: notions.reduce((s, n) => s + n.micros.length, 0) + maternelle.reduce((s, p) => s + p.microSkills.length, 0),
+  };
 }
 import { OFFRE, OUVERTURE_SUIVI, montant } from "@/lib/tarifs";
 
