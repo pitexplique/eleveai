@@ -27807,5 +27807,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_composer&display=simple"
+ },
+ "margo-gs-decomposer": {
+  "fichier": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-paysage-miniature.vignette.webp",
+  "titre": "Les marionnettes du rideau : combien sont cachées ? — Ti Margo — épisode 15 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_decomposer&display=simple"
+ },
+ "margo-gs-decomposer-short": {
+  "fichier": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-short.mp4",
+  "poster": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/15-gs-decomposer/eleveai-maths-margo-gs-decomposer-short-miniature.vignette.webp",
+  "titre": "Les marmottes cachées : combien dans le terrier ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_decomposer&display=simple"
  }
 }
