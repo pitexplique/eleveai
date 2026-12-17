@@ -420,6 +420,12 @@ def act_relier(img, d, y0, a):
             d.line([(MARGE + 882, cys[i]), (W - MARGE - 678, cys[j])], fill=ROUGE_CORR, width=10)
 
 
+# Le bon mot de chaque dessin du cahier de Noël (corrigé). ⚠️ Par dessin, pas par page :
+# « lune » est la réponse d'une ligne et un leurre dans la ligne d'à côté.
+BON_MOT = {"🐱": "chat", "🍎": "pomme", "🚗": "voiture", "🐶": "chien", "🌙": "lune", "⚽": "ballon", "🐔": "poule",
+           "🐢": "tortue", "🌋": "volcan", "🎁": "cadeau", "🎄": "sapin", "⭐": "étoile"}
+
+
 def act_lire(img, d, y0, a):
     """« J'entoure le bon mot. » : un dessin, trois mots."""
     haut, bas = carte(img, d, y0, y0 + a["h"], "francais", a["num"], "Je lis. J'entoure le bon mot.", "📖")
@@ -431,7 +437,7 @@ def act_lire(img, d, y0, a):
         for m in mots:
             d.text((x, cy - 72), m, font=fs, fill=NAVY)
             lm = d.textlength(m, font=fs)
-            if CORRIGE and m in a.get("bons", ()):
+            if CORRIGE and (m in a["bons"] if "bons" in a else m == BON_MOT[e]):
                 entoure_rouge(d, x - 40, cy - 85, x + lm + 40, cy + 75)
             x += lm + 150
 
@@ -833,18 +839,34 @@ def pdf(pages, nom):
 
 
 def cahier():
+    # ⭐ 17/12/2026 : le corrigé en ligne et la feuille du QR, comme les autres cahiers.
+    # Les planches et les pages QR viennent du cahier du CP, qui importe CE module : on
+    # passe donc par le module importé (`M`), le seul dont le CP change `CORRIGE`.
+    import cahier_noel_ulis as M
+    import cahier_cp_vacances as CP
+    M.SIGNATURE = SIGNATURE   # le CP l'a changée pour les cahiers signés à la maison
+    M._cahier(CP)
+
+
+def _cahier(CP):
     (SORTIE / "pages").mkdir(parents=True, exist_ok=True)
     # La couverture compte pour la page 1, sans numéro dessiné (comme un livre).
     pages = [enregistrer(couverture(), "00-couverture"),
              enregistrer(numero_de_page(tableau(), 2), "01-tableau")]
+    faits = []
     for j in JOURS:
+        faits.append((len(pages) + 1, j))
         pages.append(enregistrer(numero_de_page(page_jour(j), len(pages) + 1), f"s{j['sem']}-j{j['jour']}"))
         if j["jour"] == 4:
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     # Le diplôme : dans son cadre, au-dessus de la double bordure.
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
+    CP.ajouter_feuille_qr(pages, "noel", enregistrer)
     pdf(pages, "mon-cahier-de-noel.pdf")
+    corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(CP.planches_corrige(faits, 1))]
+    corr.append(enregistrer(CP.page_coach("noel", len(corr) + 1), "zz-coach"))
+    pdf(corr, "corrige-noel.pdf")
 
 
 if __name__ == "__main__":

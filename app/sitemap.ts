@@ -1529,7 +1529,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // et le nom du fichier est indexé. Mêmes fichiers que `PDFS` de app/cahier-vacances/page.tsx
   // (à tenir ensemble) ; corrigés plus bas : c'est le cahier qu'on veut voir sortir.
   const CAHIERS_PDF: [string, string | null][] = [
-    ["noel-ulis/mon-cahier-de-noel.pdf", null],
+    ["noel-ulis/mon-cahier-de-noel.pdf", "noel-ulis/corrige-noel.pdf"],
     ["ps/mon-cahier-de-vacances-ps.pdf", "ps/corrige-ps.pdf"],
     ["ms/mon-cahier-de-vacances-ms.pdf", "ms/corrige-ms.pdf"],
     ["gs/mon-cahier-de-vacances-gs.pdf", "gs/corrige-gs.pdf"],

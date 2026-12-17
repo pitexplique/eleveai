@@ -56,7 +56,7 @@ const PDFS = [
     id: "noel", img: "/cahier-vacances/noel-ulis/apercu.webp", href: "/cahier-vacances/noel-ulis/mon-cahier-de-noel.pdf", emoji: "🎄",
     grad: "from-emerald-500 to-green-700", niveau: "Noël · CP-CE1 · ULIS", titre: "Mon cahier de Noël",
     texte: "Compter, ajouter, les formes, les euros, l'heure, la cursive et les premiers mots.",
-    duree: "24 jours · 33 pages",
+    duree: "24 jours · corrigé en ligne · 35 pages",
   },
   {
     id: "ps-pdf", img: "/cahier-vacances/ps/apercu.webp", href: "/cahier-vacances/ps/mon-cahier-de-vacances-ps.pdf", emoji: "🐰",
@@ -144,9 +144,9 @@ function liens(c: (typeof PDFS)[number]) {
   const mf = MATHS_FRANCAIS.includes(classe);
   return {
     // Le premier cahier du CP mêle déjà des sons et de la lecture aux maths : pas « Maths ».
-    nom: classe === "cp" ? "Une page par jour" : "Maths",
+    nom: classe === "cp" ? "Une page par jour" : classe === "noel" ? "Le corrigé" : "Maths",
     mathsFrancais: mf ? `${dossier}/mon-cahier-maths-francais-${classe}.pdf` : null,
-    corrige: classe === "noel" ? null : `${dossier}/corrige-${classe}.pdf`,
+    corrige: `${dossier}/corrige-${classe}.pdf`,
     corrigeMathsFrancais: mf ? `${dossier}/corrige-maths-francais-${classe}.pdf` : null,
   };
 }
@@ -263,22 +263,20 @@ export default function CahiersVacancesIndexPage() {
                   {/* ⭐ 15/12 : les corrigés EN LIGNE seulement (le cahier imprimé n'a pas les réponses ;
                       sa dernière feuille a un QR vers son corrigé). Chaque corrigé finit par « Et
                       maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
-                  {l.corrige && (
-                    <p className="relative z-10 mt-3 text-xs font-bold text-white">
-                      Corrigés :{" "}
-                      <a href={l.corrige} target="_blank" rel="noopener" className="underline underline-offset-2">
-                        {l.nom.toLowerCase()}
-                      </a>
-                      {l.corrigeMathsFrancais && (
-                        <>
-                          {" · "}
-                          <a href={l.corrigeMathsFrancais} target="_blank" rel="noopener" className="underline underline-offset-2">
-                            maths + français
-                          </a>
-                        </>
-                      )}
-                    </p>
-                  )}
+                  <p className="relative z-10 mt-3 text-xs font-bold text-white">
+                    {c.id !== "noel" && "Corrigés : "}
+                    <a href={l.corrige} target="_blank" rel="noopener" className="underline underline-offset-2">
+                      {c.id === "noel" ? l.nom : l.nom.toLowerCase()}
+                    </a>
+                    {l.corrigeMathsFrancais && (
+                      <>
+                        {" · "}
+                        <a href={l.corrigeMathsFrancais} target="_blank" rel="noopener" className="underline underline-offset-2">
+                          maths + français
+                        </a>
+                      </>
+                    )}
+                  </p>
                 </article>
               );
             })}
