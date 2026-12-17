@@ -25,9 +25,9 @@ Règles suivies (les mêmes qu'aux lots 1 à 3) :
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; objets à compter bien séparés ; espaces des milliers insécables ;
   « sept. » suivi d'une phrase : écrire « sept . » dans le JSON.
 
-État : voix écrites et recalculées le 17/12/2026, À VALIDER par Frédéric. ⛔ Ni JSON, ni WAV, ni film avant son « go ».
+État : « Go voix 28-38 » de Frédéric le 17/12/2026, sans retouche. Socle fait : JSON, WAV, instants des mots, séries, dessins communs `films/margo-dessins-cm1-calcul.js`.
 
-Séries prévues : `margo-ca-cm1` (shorts) et `margo-ca-cm1-paysage`. YouTube : une paire par jour, du 16/09/2028 au 26/09/2028 (pré-réservé).
+Séries prévues : `margo-ca-cm1` (shorts) et `margo-ca-cm1-paysage`. YouTube : une paire par jour, du 16/09/2028 au 26/09/2028 (réservé 17/12).
 Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 28 à 38.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |

@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Ce python mesure six virgule deux mètres. Et ce boa, deux virgule huit mètres. Impressionnant !",
+  "01-question": "Question ! Combien de mètres le python mesure-t-il de plus que le boa ? A : trois virgule quatre. B : quatre virgule six. C : quatre virgule quatre. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Je casse une unité : douze moins huit, quatre. Cinq moins deux, trois. Trois virgule quatre mètres ! B calcule les dixièmes à l'envers, et C oublie d'enlever l'unité cassée !",
+  "02-commentaire": "À toi : un anaconda mesure cinq virgule un mètres. Combien de mètres de plus que le boa ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

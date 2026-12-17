@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marjorie est puéricultrice : à la maternité, elle s'occupe des bébés. Elle les pèse, les lave et les change. Et elle commande beaucoup de couches !",
+  "01-arrondir": "Cinq cent douze couches en mai, deux cent quatre-vingt-sept en juin. Combien, à peu près ? Je prends les centaines les plus proches : cinq cents, et trois cents. Environ huit cents couches.",
+  "02-multiplier": "Trois cartons de cent quatre-vingt-dix-huit couches ? C'est presque deux cents. Trois fois deux cents : environ six cents.",
+  "03-controler": "Sur sa calculatrice, elle lit cinq mille neuf cent quarante. Impossible : j'attends environ six cents ! Elle a tapé un zéro de trop. Elle recommence : cinq cent quatre-vingt-quatorze. Là, c'est possible !",
+  "04-question": "Question ! Marjorie commande cinq cartons de cent quatre-vingt-seize couches. Combien de couches, à peu près ? A : deux cents. B : cent. C : mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cent quatre-vingt-seize, c'est presque deux cents. Cinq fois deux cents, mille : environ mille couches. A ne compte qu'un seul carton, et B oublie un zéro !",
+  "05-question": "Question ! Elle avait six cent douze couches. Elle en a utilisé deux cent quatre-vingt-neuf. Combien en reste-t-il, à peu près ? A : trois cents. B : neuf cents. C : trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six cents moins trois cents : il reste environ trois cents couches. B ajoute : neuf cents, c'est plus qu'au départ ! Et C oublie un zéro !",
+  "06-appris": "Je remplace chaque nombre par un nombre rond tout proche. Je calcule de tête. Et je m'en sers pour contrôler ma calculatrice !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

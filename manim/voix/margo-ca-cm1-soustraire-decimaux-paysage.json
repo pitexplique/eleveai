@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Youssef est cascadeur : au cinéma, il tombe et il saute à la place des acteurs. Son secret ? Il mesure tout, au dixième de mètre. Surtout, ne fais jamais ça chez toi !",
+  "01-aligner": "Son câble mesure sept virgule quatre mètres. Il coupe deux virgule six mètres. Je pose la virgule sous la virgule. Quatre dixièmes moins six ? Impossible !",
+  "02-casser": "Je casse une unité : elle donne dix dixièmes. Quatorze moins six, huit. Il reste six unités : six moins deux, quatre. Quatre virgule huit mètres.",
+  "03-zero": "Et six virgule cinq moins deux virgule vingt-cinq ? Six virgule cinq, c'est six virgule cinquante. Je casse un dixième : dix moins cinq, cinq. Quatre moins deux, deux. Six moins deux, quatre. Quatre virgule vingt-cinq mètres.",
+  "04-question": "Question ! Dans un câble de huit virgule deux mètres, Youssef coupe trois virgule cinq mètres. Combien reste-t-il ? A : cinq virgule trois. B : quatre virgule sept . C : cinq virgule sept . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je casse une unité : douze moins cinq, sept . Il reste sept unités : sept moins trois, quatre. Quatre virgule sept mètres. A calcule les dixièmes à l'envers, et C oublie d'enlever l'unité cassée !",
+  "05-question": "Question ! Il saute d'un mur de cinq mètres, sur un matelas épais de un virgule quatre mètre. De quelle hauteur tombe-t-il ? A : quatre virgule quatre. B : quatre virgule six. C : trois virgule six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cinq, c'est cinq virgule zéro. Je casse une unité : dix moins quatre, six. Quatre moins un, trois. Trois virgule six mètres. A recopie le quatre, et B oublie d'enlever l'unité cassée !",
+  "06-appris": "Je mets la virgule sous la virgule. Cinq, c'est cinq virgule zéro. Si c'est trop petit, je casse une unité : dix dixièmes. Et je vérifie : trois virgule six plus un virgule quatre, cinq !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

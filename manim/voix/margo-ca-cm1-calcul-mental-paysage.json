@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nadège est monitrice d'auto-école : elle apprend aux élèves à conduire. Assise à côté de l'élève, elle a ses propres pédales, et elle compte les kilomètres de tête !",
+  "01-ajouter": "Lundi, quarante-six kilomètres. Mardi, trente-huit. Les dizaines d'abord : quarante plus trente, soixante-dix. Puis les unités : six plus huit, quatorze. Soixante-dix plus quatorze, quatre-vingt-quatre kilomètres.",
+  "02-completer": "Une élève a roulé soixante-cinq kilomètres. Combien pour arriver à cent ? Je vais à la dizaine : plus cinq, soixante-dix. Puis à cent : plus trente. Il manque trente-cinq kilomètres.",
+  "03-double": "Un aller de quarante-cinq kilomètres, puis le même retour ? C'est le double. Quarante et quarante, quatre-vingts. Cinq et cinq, dix. Quatre-vingt-dix kilomètres !",
+  "04-question": "Question ! Cinquante-sept kilomètres le matin, trente-six l'après-midi. Combien en tout ? A : quatre-vingt-trois. B : vingt et un. C : quatre-vingt-treize. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinquante plus trente, quatre-vingts. Sept plus six, treize. Quatre-vingt-treize kilomètres. A oublie la dizaine de treize, et B fait une soustraction !",
+  "05-question": "Question ! Cet élève a roulé soixante-quatre kilomètres. Combien lui en manque-t-il pour arriver à cent ? A : trente-six. B : cent soixante-quatre. C : quarante-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Plus six, soixante-dix. Plus trente, cent. Il manque trente-six kilomètres. B ajoute cent. Et avec quarante-six, on arrive à cent dix : une dizaine de trop !",
+  "06-appris": "Pour ajouter, je prends les dizaines, puis les unités. Pour aller à cent, je passe par la dizaine. Et un aller-retour, c'est le double.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
