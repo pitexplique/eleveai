@@ -118,12 +118,12 @@ FILMS['division-reste']=function(outils){
         et(tP,'5 piles complètes',205,405,50,VERT,{lueur:T<t6?1:0}); fo([[p2("n'aurait"),'8 × 5'],[p2('cinq',4),' + 5',ROUGE],[p2('cartons'),' = 45']],205,500,56);
         et(p2('multiplie')-.2,'✗ B : 45 × 8',205,593,44,ROUGE); et(p2('compte')-.2,"✗ C : 6e pile pas finie",205,670,44,ROUGE,{maxW:580}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      if(!rep){ const t3=n1('trente-huit'); if(T>=t3) for(let i=0;i<38;i++) canetteDV35P(c,-55+(i%10)*58,172+Math.floor(i/10)*76,62,i); et(t3,'38 canettes',205,58,50,BLEU); if(T>=n1('sacs')) sacDV35P(c,40,590,135,T>=n1('cinq')?5:0); et(n1('sacs'),T>=n1('cinq')?'sacs de 5':'sacs',300,520,54,ORANGE); et(n1('tout'),'pour TOUT ranger ?',205,662,50,ROSE,{lueur:1}); }
+      if(!rep){ const t3=n1('trente-huit'); if(T>=t3) for(let i=0;i<38;i++) canetteDV35P(c,-55+(i%10)*58,172+Math.floor(i/10)*76,62,i); et(t3,'38 canettes',205,58,50,BLEU); if(T>=n1('sacs')) sacDV35P(c,40,590,135,T>=n1('cinq')?5:0); et(n1('sacs'),T>=n1('cinq')?'sacs de 5':'sacs',300,520,54,ORANGE); et(n1('tout'),'pour TOUT ranger ?',205,650,48,ROSE,{lueur:1}); }
       else { const t3=p1('Trente-huit'), tc=p1('cinq'), t7=p1('sept'), tr=p1('reste'), tS=p1('sept',2), t1=p1('un'), tp=p1('plus'), t8=p1('huit');
         for(let j=0;j<7;j++) if(T>=tc+j*.1) sacDV35P(c,-12+(j%4)*145,262+Math.floor(j/4)*162,122,5,{lueur:T>=tS&&T<t1?1:0}); if(T>=tr) sacDV35P(c,-12+3*145,424,122,3,{dash:T>=tp?1:1,lueur:T>=tp&&T<t8?1:0});
         fo([[t3,'38'],[p1('divisé'),' ÷ '],[tc,'5'],[t7,' = 7',VERT],[tr,', reste 3',ROUGE]],205,62,58,{maxW:580});
-        fo([[tS,'7 sacs'],[t1,' + 1 sac',ORANGE],[t8,' = 8 sacs',VERT]],205,490,56,{maxW:575,lueur:T>=t8&&T<p1('oublie')?1:0});
-        et(p1('oublie')-.2,'✗ A : 3 canettes oubliées',205,592,44,ROUGE,{maxW:580}); et(p1('donne')-.2,"✗ C : c'est le reste",205,670,44,ROUGE); }
+        fo([[tS,'7 sacs'],[t1,' + 1 sac',ORANGE],[t8,' = 8 sacs',VERT]],205,490,56,{maxW:540,lueur:T>=t8&&T<p1('oublie')?1:0});
+        et(p1('oublie')-.2,'✗ A : 3 canettes oubliées',205,592,44,ROUGE,{maxW:535}); et(p1('donne')-.2,"✗ C : c'est le reste",205,670,44,ROUGE); }
     } else if(T>=l3){
       fo([[m3('reste'),'le reste',ROUGE],[m3('petit'),' < '],[m3('diviseur'),'le diviseur']],528,95,80);
       if(T>=m3('deux')){ boutDV35P(c,170,500,250,0); boutDV35P(c,290,500,250,1); } if(T>=m3('petit',2)) ecrire(c,'<',505,390,190,CRAIE.jaune); if(T>=m3('six')) caisseDV35P(c,810,500,330,6,{txt:'6'});
@@ -138,8 +138,8 @@ FILMS['division-reste']=function(outils){
       if(T>=t0){ const vol=[]; const n=Array(8).fill(0); for(let i=0;i<50;i++){ const gx=-55+(i%10)*80, gy=250+Math.floor(i/10)*100, j=Math.floor(i/6); const u=j<8?entreE(T,tv+j*.16,tv+j*.16+.6):entreE(T,tr-.3,tr+.3), e=u*u*(3-2*u); if(j<8&&u>=1){ n[j]++; continue; } const fx=j<8?placeDV35P(5+(j%4)*212,330+Math.floor(j/4)*212,188,i%6):[885+(i-48)*95,465]; const h=84+((j<8?103:140)-84)*e; vol.push([gx+(fx[0]-gx)*e,gy+(fx[1]-gy)*e,h,i]); }
         if(T>=tv-.3) for(let j=0;j<8;j++) caisseDV35P(c,5+(j%4)*212,330+Math.floor(j/4)*212,188,n[j],{txt:'6'}); for(const v of vol) boutDV35P(c,...v); }
       if(T<td){ et(t0,'50 bouteilles en verre',350,70,64,BLEU); et(m1('caisses'),T>=m1('six')?['caisses','de 6']:'caisses',950,220,62,ORANGE); if(T>=m1('caisses')) caisseDV35P(c,950,520,210,0,{txt:T>=m1('six')?'6':''}); }
-      fo([[td,'50'],[m1('divisé'),' ÷ '],[m1('six',2),'6'],[t8,' = 8',VERT],[tr,', reste 2',ROUGE]],528,70,76,{lueur:T>=tr&&T<tV?1:0});
-      et(m1('pleines'),['8 caisses','pleines'],945,222,54,VERT); et(m1('deux'),'reste 2',935,540,58,ROUGE);
+      fo([[td,'50'],[m1('divisé'),' ÷ '],[m1('six',2),'6'],[t8,' = 8',VERT],[tr,', reste 2',ROUGE]],528,78,74,{lueur:T>=tr&&T<tV?1:0});
+      et(m1('pleines'),['8 caisses','pleines'],945,231,54,VERT); et(m1('deux'),'reste 2',935,540,58,ROUGE);
       fo([[tV,'6'],[m1('fois'),' × '],[m1('huit',2),'8'],[m1('plus'),' + '],[m1('deux',2),'2',ROUGE],[m1('cinquante',3),' = 50']],400,640,76,{lueur:T>=m1('cinquante',3)?1:0});
     } else { /* l'accroche */
       c.fillStyle='#dbe4ea'; c.fillRect(-120,0,1300,720); c.fillStyle='#c5d2db'; for(let k=0;k<7;k++) c.fillRect(-110+k*190,0,14,470); c.fillStyle='#8f9aa3'; c.fillRect(-120,560,1300,160); c.fillStyle='#f1f3f5'; c.strokeStyle='#90a4ae'; c.lineWidth=5; for(const x of [560,830]){ c.beginPath(); c.rect(x,160,220,130); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x+110,160); c.lineTo(x+110,290); c.stroke(); }

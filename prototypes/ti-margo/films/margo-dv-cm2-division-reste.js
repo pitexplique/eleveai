@@ -85,14 +85,14 @@ FILMS['division-reste']=function(outils){
     const enR=T>=r&&T<com;
     if(T<q){ pisteDV35(c,T,{y:430,h:290}); const t27=m0('vingt-sept'); if(T<m0("Aujourd'hui")-.1){ margoDV35(c,175,690,1.35,{coiffe:'casque',maillot:'#1c7ed6'}); bobDV35(c,640+14*Math.sin(T*2),650,2.35,4); et(m0('bobsleigh'),'le bobsleigh',320,70,60,BLEU); et(m0('quatre'),'4 par bob',640,355,62,ORANGE,{lueur:1}); }
       else { margoDV35(c,150,690,1.35,{coiffe:'casque',maillot:'#1c7ed6'}); for(let i=0;i<26;i++) if(T>=m0("Aujourd'hui")+i*.04) athleteDV35(c,330+(i%9)*78,490+Math.floor(i/9)*104,.95,i); et(t27,'27 athlètes',590,90,72,ROSE,{lueur:1}); et(m0("Aujourd'hui"),'avec moi',165,290,44,VERT); } tab.maj(); return; }
-    if(T>=com){ pisteDV35(c,T,{y:270,h:450}); et(mc('toi'),`À toi${NBSP}!`,XG,68,58,ORANGE); if(T>=mc('trente')) for(let i=0;i<30;i++) athleteDV35(c,84+(i%10)*99,395+Math.floor(i/10)*138,1.22,i); et(mc('trente'),`30 athlètes : combien de bobs${NBSP}?`,XG,170,54,ROSE,{lueur:1}); tab.maj(); return; }
-    if(!enR){ pisteDV35(c,T,{y:250,h:470}); for(let i=0;i<27;i++) athleteDV35(c,62+(i%9)*69,355+Math.floor(i/9)*114,1.02,i); et(q,'27 athlètes',330,170,56,ROSE); bobDV35(c,850,440,1.45,4); et(mq('bobs'),'4 par bob',850,525,52,ORANGE); et(mq('tout'),'tout le monde en même temps',XG,660,54,BLEU,{lueur:1}); et(q,`combien de bobs${NBSP}?`,XG,62,54,VERT); tab.maj(); return; }
+    if(T>=com){ pisteDV35(c,T,{y:270,h:450}); et(mc('toi'),`À toi${NBSP}!`,XG,62,56,ORANGE); if(T>=mc('trente')) for(let i=0;i<30;i++) athleteDV35(c,84+(i%10)*99,395+Math.floor(i/10)*138,1.22,i); et(mc('trente'),`30 athlètes : combien de bobs${NBSP}?`,XG,184,54,ROSE,{lueur:1}); tab.maj(); return; }
+    if(!enR){ pisteDV35(c,T,{y:250,h:470}); for(let i=0;i<27;i++) athleteDV35(c,62+(i%9)*69,355+Math.floor(i/9)*114,1.02,i); et(q,'27 athlètes',330,170,56,ROSE); bobDV35(c,850,440,1.45,4); et(mq('bobs'),'4 par bob',850,525,52,ORANGE); et(mq('tout'),'tout le monde en même temps',XG,650,52,BLEU,{lueur:1}); et(q,`combien de bobs${NBSP}?`,XG,62,54,VERT); tab.maj(); return; }
     pisteDV35(c,T,{y:128,h:592}); const t6=mr('six'), tr=mr('reste'), tS=mr('Six',2), t1=mr('un'), t7=mr('sept');
     for(let j=0;j<6;j++) if(T>=mr('quatre')+j*.12) bobDV35(c,138+(j%4)*258,265+Math.floor(j/4)*140,1.02,4,{coul:['#1971c2','#2b8a3e','#862e9c'][j%3],m:j,lueur:T>=tS&&T<t1?1:0});
     if(T>=t1) bobDV35(c,138+2*258,405,1.02,3,{dash:1,lueur:T<mr('laisse')?1:0}); else if(T>=tr) for(let k=0;k<3;k++) athleteDV35(c,590+k*64,405,1.02,k);
     fo([[mr('Vingt-sept'),'27'],[mr('divisé'),' ÷ '],[mr('quatre'),'4'],[t6,' = 6',VERT],[tr,', reste 3',ROUGE]],XG,66,70);
-    fo([[tS,'6 bobs pleins'],[t1,' + 1 bob',ORANGE],[t7,' = 7 bobs',VERT]],XG,510,66,{maxW:1000,lueur:T>=t7&&T<mr('laisse')?1:0});
-    et(mr('laisse')-.2,'✗ A : 3 athlètes en haut !',290,645,46,ROUGE,{maxW:540}); et(mr('donne')-.2,"✗ B : c'est le reste",815,645,46,ROUGE,{maxW:440});
+    fo([[tS,'6 bobs pleins'],[t1,' + 1 bob',ORANGE],[t7,' = 7 bobs',VERT]],XG,510,66,{maxW:950,lueur:T>=t7&&T<mr('laisse')?1:0});
+    et(mr('laisse')-.2,'✗ A : 3 athlètes en haut !',285,645,44,ROUGE,{maxW:495}); et(mr('donne')-.2,"✗ B : c'est le reste",800,645,42,ROUGE,{maxW:440});
     tab.maj();
   }
 
