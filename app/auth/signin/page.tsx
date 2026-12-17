@@ -5,5 +5,5 @@ import { ApercuBilan, BandeChiffres } from "@/components/accueil/CompteurFamille
 import SignInClient from "./SignInClient";
 
 export default function SignInPage() {
-  return <SignInClient chiffres={<BandeChiffres />} apercuBilan={<ApercuBilan />} />;
+  return <SignInClient chiffres={<BandeChiffres demiPage />} apercuBilan={<ApercuBilan />} />;
 }

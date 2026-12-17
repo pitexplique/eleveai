@@ -65,12 +65,20 @@ function Ligne({ children, couleur }: { children: React.ReactNode; couleur: stri
 /** La preuve : questions en direct, vidéos, visiteurs, exercices.
  *  29/11, Frédéric : « Mets « vidéos » » (au lieu de « animations », choisi le 21/11 :
  *  le compte inclut les vidéos Manim, et un parent pense « vidéos »). */
-export function BandeChiffres() {
+export function BandeChiffres({ demiPage = false }: { demiPage?: boolean }) {
+  // 17/12, Frédéric : « il y a décalage ». Jamais un chiffre seul dans un coin :
+  // 3 puis 2 chiffres centrés (grille de 6), ou 2 + 2 + 1 centré sur téléphone.
+  // `demiPage` (/auth/signin) : seulement les notions, « je mettrais des chiffres
+  // sur les notions et surtout l'avis des élèves ».
+  // `justify-end` (colonne inversée) : les nombres restent sur la même ligne,
+  // même quand un libellé passe sur deux lignes.
+  const tiers = "sm:col-span-2 lg:col-span-1";
+  const moitie = demiPage ? "" : "sm:col-span-3 lg:col-span-1";
   const c = etatCompteurVideos();
   const cap = CAP_VIDEOS.toLocaleString("fr-FR");
   const prog = compterNotions();
-  const chiffre = (valeur: string, libelle: string) => (
-    <div className="flex flex-col-reverse items-center text-center">
+  const chiffre = (valeur: string, libelle: string, place: string) => (
+    <div className={`flex flex-col-reverse items-center justify-end text-center ${place}`}>
       <dt className="text-xs font-bold leading-tight text-slate-600 sm:text-sm">{libelle}</dt>
       <dd className="text-2xl font-black tabular-nums text-slate-900 sm:text-3xl">{valeur}</dd>
     </div>
@@ -78,18 +86,22 @@ export function BandeChiffres() {
   return (
     <div className="mx-auto max-w-4xl rounded-2xl bg-white px-4 py-4 shadow-md ring-1 ring-teal-200">
       <p className="sr-only">En chiffres</p>
-      {/* 5 nombres (06/12) : 2 colonnes sur téléphone, 3 sur tablette, 5 sur ordinateur. */}
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        <CompteurReponsesCoach chiffre className="sm:!items-center sm:!text-center [&>dd]:!text-2xl sm:[&>dd]:!text-3xl sm:[&>dt]:!text-sm" />
-        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
-        {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
+      {/* 5 nombres (06/12) : 5 de front sur l'accueil d'un ordinateur. */}
+      <dl className={`grid grid-cols-2 gap-4 ${demiPage ? "" : "sm:grid-cols-6 lg:grid-cols-5"}`}>
+        {!demiPage && (
+          <>
+        <CompteurReponsesCoach chiffre className={`${tiers} justify-end sm:!items-center sm:!text-center [&>dd]:!text-2xl sm:[&>dd]:!text-3xl sm:[&>dt]:!text-sm`} />
+        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos", tiers)}
+        {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths", tiers)}
+          </>
+        )}
         {/* 06/12, Frédéric : « laisse le nombre de questions répondues et choisis un autre
             sujet », « affiche le nombre de vidéos et d'exercices », « propose ! » → les
             visiteurs (relevé Vercel tapé à la main) cèdent la place aux NOTIONS du coach,
             comptées dans lib/videos/bilans-notions.json (même source que les cartes mentales). */}
         {/* Puis « notions et sous notions » → les deux nombres, tirés du programme du coach. */}
-        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions")}
-        {chiffre(prog.sousNotions.toLocaleString("fr-FR"), "sous-notions")}
+        {chiffre(prog.notions.toLocaleString("fr-FR"), "notions", moitie)}
+        {chiffre(prog.sousNotions.toLocaleString("fr-FR"), "sous-notions", demiPage ? "" : `col-span-2 ${moitie}`)}
       </dl>
       <p className="mt-3 border-t border-slate-100 pt-2 text-center text-sm font-bold text-slate-700">
         🌙 Des élèves s&apos;entraînent le soir, et parfois même le matin avant l&apos;école.
