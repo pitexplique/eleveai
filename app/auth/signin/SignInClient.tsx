@@ -4,6 +4,7 @@
 import ClavierCode, { PointsCode } from "./ClavierCode";
 import { FormEvent, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import ColonneDroite from "./ColonneDroite";
+import ChoixProfil, { TitreEtape, type ChoixInscription } from "./ChoixProfil";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { marquerBienvenue } from "@/components/BienvenueEleve";
@@ -157,6 +158,13 @@ export default function SignInClient({
   // pas cliqué. L'adresse (?mode=eleve, ?type=…) règle seulement le « tu ».
   const [typeUtilisateur, setTypeUtilisateur] = useState<UserEmailType | "">("");
   const [tonEleve, setTonEleve] = useState(false);
+  // 17/12/2026 — LE PROFIL D'ABORD, PUIS L'E-MAIL (Frédéric). Le chef
+  // d'établissement n'a pas de compte à lui : rien n'est enregistré, on
+  // l'invite à écrire (avant, il devenait « Adulte / personnel » sans le dire).
+  const [chef, setChef] = useState(false);
+  const [profilManquant, setProfilManquant] = useState(false);
+  // À l'étape profil, le choix déjà fait est rappelé ; « Changer » rouvre la liste.
+  const [changerProfil, setChangerProfil] = useState(false);
   const [classe, setClasse] = useState("");
   const [pays, setPays] = useState("france"); // France par défaut (Frédéric, 04/12)
   const [accepteCgv, setAccepteCgv] = useState(false);
@@ -166,7 +174,15 @@ export default function SignInClient({
   // partout ; un prof, un parent, un adulte lit « vous » partout. Avant
   // l'étape profil, le ton vient de l'adresse (?type=eleve, ?mode=eleve) ;
   // dès qu'un profil est choisi, c'est lui qui décide.
-  const tu = typeUtilisateur ? typeUtilisateur === "eleve" : tonEleve;
+  const tu = chef ? false : typeUtilisateur ? typeUtilisateur === "eleve" : tonEleve;
+  const choisi: ChoixInscription | null =
+    chef ? "chef" : typeUtilisateur && typeUtilisateur !== "admin" ? typeUtilisateur : null;
+  const choisirProfil = (c: ChoixInscription) => {
+    setChef(c === "chef");
+    setTypeUtilisateur(c === "chef" ? "" : c);
+    setProfilManquant(false);
+    setErrorMsg(null);
+  };
   const T = (formeTu: string, formeVous: string) => (tu ? formeTu : formeVous);
   // Les messages du serveur (/api/code-6-chiffres) sont écrits au « vous » :
   // un élève les lit au « tu » (01/12/2026).
@@ -890,6 +906,9 @@ export default function SignInClient({
     }
   };
 
+  const premierEcranInscription =
+    modeInscription && !modePin && !emailSent && !needsProfile && !choisirPin;
+
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="flex min-h-screen flex-col md:flex-row">
@@ -961,44 +980,58 @@ export default function SignInClient({
               )}
 
               {/* ✅ Flux unifié : inscription ET connexion par le même email */}
-              <div className="mb-5 rounded-xl border-2 border-emerald-200 bg-emerald-50 p-4">
-                {modeInscription ? (
-                  <>
-                    <p className="text-sm font-bold text-slate-900">
-                      {T("Pour t’inscrire, ton email suffit 👇", "Pour vous inscrire, votre email suffit 👇")}
-                    </p>
-                    <p className="mt-0.5 text-sm text-slate-600">
-                      {T(
-                        "Puis tu choisis ton code à 6 chiffres, sans attendre de mail.",
-                        "Puis vous choisissez votre code à 6 chiffres, sans attendre de mail."
-                      )}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-sm font-bold text-slate-900">
-                      Inscription et connexion, au même endroit 👇
-                    </p>
-                    <p className="mt-0.5 text-sm text-slate-600">
-                      {T(
-                        "Déjà un compte : ton email, puis ton code à 6 chiffres. Première fois : tu choisis ton code à 6 chiffres, sans attendre de mail.",
-                        "Déjà un compte : votre email, puis votre code à 6 chiffres. Première fois : vous choisissez votre code à 6 chiffres, sans attendre de mail."
-                      )}
-                    </p>
-                  </>
-                )}
-              </div>
+              {!modeInscription && (
+                <div className="mb-5 rounded-xl border-2 border-emerald-200 bg-emerald-50 p-4">
+                  <p className="text-sm font-bold text-slate-900">
+                    Inscription et connexion, au même endroit 👇
+                  </p>
+                  <p className="mt-0.5 text-sm text-slate-600">
+                    {T(
+                      "Déjà un compte : ton email, puis ton code à 6 chiffres. Première fois : tu choisis ton code à 6 chiffres, sans attendre de mail.",
+                      "Déjà un compte : votre email, puis votre code à 6 chiffres. Première fois : vous choisissez votre code à 6 chiffres, sans attendre de mail."
+                    )}
+                  </p>
+                </div>
+              )}
 
               <h1 id="connexion-existante" className="text-lg font-semibold text-slate-900">
                 {modeInscription ? "Créer mon compte" : "Accéder à mon espace"}
               </h1>
 
               <p className="mt-1 text-sm text-slate-600">
-                {T("Ton email, puis ton code à 6 chiffres.", "Votre email, puis votre code à 6 chiffres.")}
+                {modeInscription
+                  ? T(
+                      "Ton profil, ton email, puis ton code à 6 chiffres. Aucun mail à attendre.",
+                      "Votre profil, votre email, puis votre code à 6 chiffres. Aucun mail à attendre."
+                    )
+                  : T("Ton email, puis ton code à 6 chiffres.", "Votre email, puis votre code à 6 chiffres.")}
               </p>
 
+              {/* ÉTAPE 1 : LE PROFIL (inscription, premier écran) */}
+              {premierEcranInscription && (
+                <div className="mt-5">
+                  <ChoixProfil choisi={choisi} tu={tu} manquant={profilManquant} onChoisir={choisirProfil} />
+                </div>
+              )}
+
+              {/* CHEF D'ÉTABLISSEMENT : pas d'e-mail à taper, on écrit à Frédéric. */}
+              {premierEcranInscription && chef && (
+                <div className="mt-5 space-y-3">
+                  <TitreEtape n={2}>Écrivez à Frédéric</TitreEtape>
+                  <p className="text-sm text-slate-700">
+                    Pour un établissement, pas de compte à créer ici : Frédéric vous répond et prépare l&apos;accès avec vous.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="block w-full rounded-lg bg-slate-800 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-slate-900"
+                  >
+                    Écrire à Frédéric
+                  </Link>
+                </div>
+              )}
+
               {/* EMAIL */}
-              {!needsProfile && !choisirPin && (
+              {!needsProfile && !choisirPin && !(premierEcranInscription && chef) && (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -1013,6 +1046,9 @@ export default function SignInClient({
                 }}
                 className="mt-5 space-y-3"
               >
+                {premierEcranInscription && (
+                  <TitreEtape n={2}>{T("Ton email", "Votre email")}</TitreEtape>
+                )}
                 <div className="space-y-1.5">
                   <label className="text-sm font-medium text-slate-800">
                     Adresse email
@@ -1055,6 +1091,17 @@ export default function SignInClient({
                   <button
                     type="submit"
                     disabled={loading}
+                    onClick={(e) => {
+                      // Avant l'e-mail : le profil d'abord. Au clic (et non à
+                      // l'envoi), sinon le navigateur réclame l'e-mail en premier.
+                      if (!modeInscription || typeUtilisateur) return;
+                      e.preventDefault();
+                      setErrorMsg(null);
+                      setProfilManquant(true);
+                      const bloc = document.getElementById("choix-profil");
+                      bloc?.scrollIntoView({ block: "center" });
+                      bloc?.querySelector("button")?.focus({ preventScroll: true });
+                    }}
                     className="w-full rounded-lg bg-emerald-600 text-white py-2.5 text-sm font-semibold hover:bg-emerald-500 transition disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     Continuer
@@ -1329,7 +1376,28 @@ export default function SignInClient({
                     />
                   </div>
 
-                  {pendingAuth?.email !== ADMIN_EMAIL && (
+                  {/* 17/12/2026 : choisi au premier écran, le profil n'est pas
+                      redemandé. La liste revient si rien n'est choisi (arrivée par
+                      « Connexion ») ou avec « Changer ». */}
+                  {pendingAuth?.email !== ADMIN_EMAIL && typeUtilisateur && !changerProfil && (
+                    <p className="flex items-center justify-between gap-2 text-sm text-slate-800">
+                      <span>
+                        Je suis :{" "}
+                        <span className="font-bold">
+                          {PROFILE_OPTIONS.find((o) => o.value === typeUtilisateur)?.label}
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setChangerProfil(true)}
+                        disabled={loading}
+                        className="rounded px-2 py-1 font-semibold text-emerald-800 underline"
+                      >
+                        Changer
+                      </button>
+                    </p>
+                  )}
+                  {pendingAuth?.email !== ADMIN_EMAIL && (!typeUtilisateur || changerProfil) && (
                     <div className="space-y-2">
                       <p id="je-suis" className="text-sm font-medium text-slate-800">
                         Je suis {!typeUtilisateur && <span className="text-slate-600">(à choisir)</span>}
@@ -1343,10 +1411,10 @@ export default function SignInClient({
                               type="button"
                               aria-pressed={active}
                               onClick={() => {
-                                setTypeUtilisateur(option.value);
+                                choisirProfil(option.value);
+                                setChangerProfil(false);
                                 // Un message écrit au « tu » ne reste pas
-                                // affiché sous un profil au « vous ».
-                                setErrorMsg(null);
+                                // affiché sous un profil au « vous » (choisirProfil l'efface).
                               }}
                               disabled={loading}
                               className={`rounded-lg border px-3 py-2 text-left text-sm font-semibold transition [&:last-child:nth-child(odd)]:col-span-2 disabled:cursor-not-allowed disabled:opacity-60 ${
@@ -1626,19 +1694,12 @@ export default function SignInClient({
 
 
         {/* ── COLONNE DROITE ────────────────────────────────────────────────
-            ⭐ 01/12/2026, Frédéric : « améliore la partie droite : tu es un
-            élève, un prof, un parent » + « tu peux te servir de la page
-            d'accueil ». Refaite « comme un CEO » (accueil du 22/11) : on
-            choisit qui on est, puis le bénéfice, trois lignes, la preuve.
-            Le choix règle aussi le « tu » / « vous » du formulaire. */}
+            Ce que le site apporte au profil choisi à gauche, puis la preuve.
+            17/12/2026 : le choix du profil est passé dans le formulaire. */}
         <ColonneDroite
           inscription={modeInscription}
-          profil={typeUtilisateur}
+          choisi={choisi}
           tu={tu}
-          onProfil={(p) => {
-            setTypeUtilisateur(p);
-            setErrorMsg(null);
-          }}
           chiffres={chiffres}
           apercuBilan={apercuBilan}
         />

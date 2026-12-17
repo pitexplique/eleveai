@@ -8,9 +8,9 @@
 // « comme un CEO » (22/11, app/accueil/AccueilCeo.tsx) : le bénéfice d'abord,
 // la preuve ensuite, peu de texte.
 //
-// 1. « Tu es… » : Élève, Parent, Prof, AED/AESH, Chef d'établissement. Le choix règle le
-//    « tu » / « vous » du formulaire de gauche et pré-coche « Je suis » à
-//    l'étape profil (même état typeUtilisateur).
+// 1. ⭐ 17/12/2026, Frédéric : « d'abord le profil puis l'email ». Les boutons
+//    « Vous êtes… » sont passés en tête du formulaire (ChoixProfil.tsx) ; ici,
+//    on montre ce que le site apporte au profil choisi.
 // 2. Pour chacun : un titre (le bénéfice), trois lignes, un dessin de Ti Margo,
 //    et SA preuve (avis d'élèves, exemple de bilan, séance en classe).
 // 3. La preuve commune : la bande des chiffres de l'accueil (BandeChiffres,
@@ -26,21 +26,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
-import { ArrowRight, Building2, ClipboardCheck, GraduationCap, IdCard, KeyRound, Mail, Sparkles, Users } from "lucide-react";
-
-type Profil = "eleve" | "parent" | "prof" | "aed" | "perso";
-type Choix = "eleve" | "parent" | "prof" | "aed" | "chef";
-
-const CHOIX: { cle: Choix; libelle: string; Icone: typeof Users; actif: string }[] = [
-  { cle: "eleve", libelle: "Élève", Icone: Sparkles, actif: "bg-emerald-600 text-white ring-emerald-600" },
-  { cle: "parent", libelle: "Parent", Icone: Users, actif: "bg-sky-700 text-white ring-sky-700" },
-  { cle: "prof", libelle: "Prof", Icone: GraduationCap, actif: "bg-violet-700 text-white ring-violet-700" },
-  // ⭐ 16/12/2026 — Frédéric : un profil « AED » (assistant d'éducation) ;
-  // 17/12 : « AED/AESH », la valeur enregistrée reste « aed ».
-  { cle: "aed", libelle: "AED/AESH", Icone: ClipboardCheck, actif: "bg-amber-600 text-white ring-amber-600" },
-  { cle: "chef", libelle: "Chef d'établissement", Icone: Building2, actif: "bg-slate-800 text-white ring-slate-800" },
-];
+import type { ReactNode } from "react";
+import { ArrowRight, GraduationCap, IdCard, KeyRound, Mail, Sparkles, Users } from "lucide-react";
+import type { ChoixInscription } from "./ChoixProfil";
 
 const AVIS = [
   { quote: "C'est trop bien, on peut vraiment progresser sur ce site comparé à d'autres.", name: "Tamara", classe: "6e", note: 5 },
@@ -62,69 +50,27 @@ function Ligne({ children, couleur }: { children: ReactNode; couleur: string }) 
   );
 }
 
-function choixDe(profil: string): Choix | null {
-  return profil === "eleve" || profil === "parent" || profil === "prof" || profil === "aed" ? profil : null;
-}
-
 export default function ColonneDroite({
   inscription,
-  profil,
+  choisi: vu,
   tu,
-  onProfil,
   chiffres,
   apercuBilan,
 }: {
   inscription: boolean;
-  profil: string;
+  /** Le profil choisi à gauche ; null = pas encore choisi. */
+  choisi: ChoixInscription | null;
   /** Le ton de la page : « tu » pour un élève, « vous » sinon. */
   tu: boolean;
-  onProfil: (p: Profil) => void;
   chiffres: ReactNode;
   apercuBilan: ReactNode;
 }) {
-  // « chef » n'existe pas dans typeUtilisateur (il devient « perso », au
-  // « vous ») : le choix affiché vit donc ici, et suit le formulaire quand
-  // celui-ci change de profil (étape « Je suis »).
-  const [chef, setChef] = useState(false);
-  const choisi: Choix | null = chef && profil === "perso" ? "chef" : choixDe(profil);
-  // ⛔ 17/12/2026 — Frédéric : pas d'« Élève » par défaut. Tant que personne n'a
-  // choisi, rien n'est coché et la carte invite à choisir.
-  const vu: Choix | null = choisi;
-
-  const choisir = (c: Choix) => {
-    setChef(c === "chef");
-    onProfil(c === "chef" ? "perso" : c);
-  };
-
   if (!inscription) return <ColonneConnexion tu={tu} chiffres={chiffres} />;
 
   return (
     <div className="relative w-full overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50 text-slate-900 [color-scheme:light] md:w-1/2">
-      <div className="relative mx-auto flex h-full max-w-xl flex-col justify-center px-4 py-8 md:px-8 md:py-10 lg:px-12">
-        <p className="text-center text-2xl font-black text-teal-800 md:text-left md:text-3xl">
-          {tu ? "Tu es…" : "Vous êtes…"}
-        </p>
-        <div role="group" aria-label="Je suis" className="mt-3 grid grid-cols-2 gap-2">
-          {CHOIX.map(({ cle, libelle, Icone, actif }) => {
-            const on = choisi === cle;
-            return (
-              <button
-                key={cle}
-                type="button"
-                aria-pressed={on}
-                onClick={() => choisir(cle)}
-                className={`flex min-h-[3.25rem] items-center [&:last-child:nth-child(odd)]:col-span-2 justify-center gap-1.5 rounded-xl px-2 py-2 text-center text-sm font-black leading-tight shadow-sm ring-2 transition ${
-                  on ? actif : "bg-white text-slate-700 ring-slate-200 hover:ring-slate-400"
-                }`}
-              >
-                <Icone className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>{libelle}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-5 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
+      <div className="relative mx-auto flex h-full max-w-xl flex-col px-4 py-8 md:px-8 md:py-10 lg:px-12">
+        <div className="rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
           {vu === null && (
             <div className="flex items-center gap-3">
               <Image src="/ti-margo/animations/salut.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
@@ -246,12 +192,23 @@ export default function ColonneDroite({
                 <Ligne couleur="text-slate-800">Chaque prof suit ses classes, notion par notion</Ligne>
                 <Ligne couleur="text-slate-800">Hébergé en France, données chiffrées</Ligne>
               </ul>
-              <Link
-                href="/contact"
-                className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-800 px-5 py-2.5 font-black text-white shadow-sm hover:bg-slate-900"
-              >
-                Écrire à Frédéric <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            </>
+          )}
+
+          {vu === "perso" && (
+            <>
+              <div className="flex items-center gap-3">
+                <Image src="/ti-margo/animations/encouragement.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
+                <div>
+                  <p className="text-2xl font-black leading-snug text-slate-900">Les maths, à votre rythme</p>
+                  <p className="font-bold text-slate-700">Pour vous y remettre, ou pour aider quelqu&apos;un.</p>
+                </div>
+              </div>
+              <ul className="mt-3 space-y-1.5 text-base font-bold text-slate-700">
+                <Ligne couleur="text-teal-700">Vous commencez à la classe de votre choix</Ligne>
+                <Ligne couleur="text-teal-700">Le coach corrige tout de suite</Ligne>
+                <Ligne couleur="text-teal-700">La vidéo de Ti Margo si vous bloquez</Ligne>
+              </ul>
             </>
           )}
         </div>
