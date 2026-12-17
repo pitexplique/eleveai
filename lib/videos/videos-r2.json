@@ -27843,5 +27843,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_cinq&display=simple"
+ },
+ "margo-gs-doubles": {
+  "fichier": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-paysage.mp4",
+  "poster": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-paysage-miniature.vignette.webp",
+  "titre": "Les roues du mécanicien : les doubles — Ti Margo — épisode 17 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_doubles&display=simple"
+ },
+ "margo-gs-doubles-short": {
+  "fichier": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-short.mp4",
+  "poster": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/17-gs-doubles/eleveai-maths-margo-gs-doubles-short-miniature.vignette.webp",
+  "titre": "Les points de la coccinelle : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_doubles&display=simple"
  }
 }
