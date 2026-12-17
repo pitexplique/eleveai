@@ -82,7 +82,7 @@ FILMS['autant']=function(outils){
       const YA0=430, B=(x,k)=>eleveG(c,x,YA0+114,3,COULK[k%5],{k});
       if(T>=tManqueA-.2){ [120,528,936].forEach((x,k)=>B(x,k+2)); tableAU(c,-100,1156,YA0); [120,528].forEach(x=>verreAU(c,x,YA0+98,2.3)); anneauAU(c,936,YA0+54,66); }
       else if(T>=tResteA-.2){ [110,450].forEach((x,k)=>B(x,k+1)); tableAU(c,-100,660,YA0); [110,450].forEach(x=>cuillereAU(c,x,YA0+42,1.7)); mainTientAU(c,900,400,2.4); cuillereAU(c,900,346,3.2,{lueur:1}); }
-      else if(T>=tObjetA){ B(528,0); tableAU(c,308,748,YA0); assietteAU(c,528,YA0+56,2.2); lienAU(c,[528,YA0-60],[528,YA0+24],entreE(T,tObjetA,tObjetA+.7)); }
+      else { B(528,0); tableAU(c,308,748,YA0); if(T>=tObjetA) assietteAU(c,528,YA0+56,2.2); lienAU(c,[528,YA0-60],[528,YA0+24],entreE(T,tObjetA,tObjetA+.7)); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
@@ -101,7 +101,7 @@ FILMS['autant']=function(outils){
       tab.maj(); return; }
     /* l'accroche : la cantine, Fatou et ses marmites, la grande table */
     cantineAU(c,{marmites:true});
-    if(T>=tFatou0){ personneGS(c,520,704,1.55,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tCuisiniere0&&T<tCuisiniere0+1.6?.6:0}); toqueAU(c,520,205,1.7); }
+    if(T>=tFatou0){ personneGS(c,520,704,1.55,{haut:'#f8f9fa',tablier:true,cheveux:'#212529',peau:'#8d5524',bras:T>=tCuisiniere0&&T<tCuisiniere0+1.6?.6:0}); toqueAU(c,520,172,1.7); }
     if(T>=tEnfants0) [-30,115,260].forEach((x,k)=>eleveG(c,x,470+84,2.2*zoom(T,tEnfants0+k*.15,.4),COULK[k],{k})); tableAU(c,-130,345,470);
     tab.maj();
   }
@@ -116,7 +116,7 @@ FILMS['autant']=function(outils){
     if(enR&&T>=tReste1R) anneauAU(c,YA[5][0],YA[5][1]-52,72); }
   /* Q2 (x < 470) : huit enfants serrés en file ; sept chaises écartées le long du mur (la rangée est plus longue) */
   const KF=[0,1,2,3,4,5,6,7].map(k=>[90+k%4*142,k<4?430:214]), CH=[0,1,2,3,4,5,6].map(k=>[-20+k*173,690]);
-  function question2(c,T){ const enR=T>=r2; cantineAU(c,{sol:560});
+  function question2(c,T){ const enR=T>=r2; cantineAU(c,{sol:150}); /* le sol monte : les deux rangées d'enfants sont debout dessus */
     CH.forEach(([x,y])=>chaiseG(c,x,y+4,1.58,{coul:'#4dabf7'}));
     const debout=enR&&T>=tUn2;
     if(enR&&T>=tRangee2&&T<tCompte2+1){ c.strokeStyle='#e03131'; c.fillStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.moveTo(-60,706); c.lineTo(1062,706); c.stroke();
