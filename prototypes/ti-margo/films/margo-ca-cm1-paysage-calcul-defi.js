@@ -78,14 +78,14 @@ FILMS['calcul-defi']=function(outils){
       apprisCa38P(c,T,3,-20,595,['je vérifie'],tA3,{taille:80,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* à l'envers : 42 − 6, puis ÷ 4 */
       machineCA(c,T,205,128,560,[['?',0],['',0],['42',0]],[['× 4',0],['+ 6',0]],{inverses:[['÷ 4',tDv],['− 6',tM6]],trouves:[['9',t9],['36',t36],null],taille:68});
-      ligneTA(c,T,205,306,[['42',t42r],['−',tM6,J],['6',t6r],['=',t36-.05],['36',t36]],84,{maxW:540}); ligneTA(c,T,205,392,[['36',t36b],['÷',tDv,J],['4',t4r],['=',t9-.05],['9',t9,OK]],84,{maxW:540}); ligneTA(c,T,180,474,[['9',t9+.7],['×',t9+.7,J],['4',t9+.7],['+',t9+.7,J],['6',t9+.7],['=',t9+.7],['42',t9+.7]],68,{maxW:470}); cocheCa38P(c,T,t9+.9,462,472,50);
-      piegeTA(c,T,'B',-54,562,['pas encore divisé'],R2('B'),tOu,tDiv+.3,{taille:52}); piegeTA(c,T,'C',-54,658,['42 + 6 = 48','48 ÷ 4 = 12'],R2('C'),tAj2,tLi,{taille:42}); }
+      ligneTA(c,T,205,312,[['42',t42r],['−',tM6,J],['6',t6r],['=',t36-.05],['36',t36]],84,{maxW:540}); ligneTA(c,T,205,402,[['36',t36b],['÷',tDv,J],['4',t4r],['=',t9-.05],['9',t9,OK]],84,{maxW:540}); ligneTA(c,T,180,490,[['9',t9+.7],['×',t9+.7,J],['4',t9+.7],['+',t9+.7,J],['6',t9+.7],['=',t9+.7],['42',t9+.7]],68,{maxW:470}); cocheCa38P(c,T,t9+.9,462,488,50);
+      piegeTA(c,T,'B',-54,584,['pas encore divisé'],R2('B'),tOu,tDiv+.3,{taille:52}); piegeTA(c,T,'C',-54,670,['+ 6 au lieu de − 6'],R2('C'),tAj2,tLi,{taille:52}); }
     else if(T>=q2){ /* une autre porte, un autre code */
       machineCA(c,T,205,130,560,[['?',tMuQ-.5],['',0],['42',t42Q]],[['× 4',t4x-.2],['+ 6',t6Q-.2]],{taille:68});
-      porteCa38P(c,330,716,200,400); yunaCa38P(c,40,1010+fl(T,0),1.06,{brasD:[[96,-330],[118,-388]]}); if(T>=tQuQ) et(c,T,tQuQ,'code ?',30,325,56,ORANGE); }
+      porteCa38P(c,330,700,200,390); yunaCa38P(c,40,1010+fl(T,0),1.06,{brasD:[[96,-330],[118,-388]]}); if(T>=tQuQ) et(c,T,tQuQ,'code ?',30,325,56,ORANGE); }
     else if(T>=rep1){ /* 4 × 15, puis − 18 */
       et(c,T,r1a,'étape 1',205,46,48,BLEU); ligneTA(c,T,205,142,[['4',t4],['×',tFa,J],['15',t15],['=',t60r-.05],['60',t60r]],104,{maxW:540}); et(c,T,r1b,'étape 2',205,245,48,BLEU); ligneTA(c,T,205,342,[['60',t60s],['−',tMo,J],['18',t18],['=',t42-.05],['42',t42,OK]],104,{maxW:540}); et(c,T,t42+.5,'42 repas',205,450,56,VERT);
-      piegeTA(c,T,'A',-54,556,['60 + 18 = 78'],R1('A'),tAjo,tMan+.3,{taille:56}); piegeTA(c,T,'C',-54,654,['la 1re étape seulement'],R1('C'),tArr,tPre+.5,{taille:50}); }
+      piegeTA(c,T,'A',-54,556,['60 + 18 = 78'],R1('A'),tAjo,tMan+.3,{taille:56}); piegeTA(c,T,'C',-54,654,['étape 1 seulement'],R1('C'),tArr,tPre+.5,{taille:56}); }
     else if(T>=q1){ /* 4 caisses de 15, 18 mangés */
       for(let i=0;i<4;i++){ const t=t4Q+i*.12; if(T>=t) sacCa38P(c,60+(i%2)*290,104+Math.floor(i/2)*182,250,150,T>=t15Q?15:'',zoom(T,t,.25),{caisse:true}); }
       yunaCa38P(c,10,1045,1.06,{brasD:[[96,-330],[118,-388]]}); sachetCa38P(c,142,560+fl(T,1),62,.2*Math.sin(T)); et(c,T,t18Q,'18 mangés',340,462,50,ROSE); et(c,T,tComb,'reste = ?',345,586,56,ORANGE); }

@@ -104,16 +104,16 @@ FILMS['estimer']=function(outils){
       if(T>=t5940&&T<tRec){ const r=T>=tZe-.4; c.font='800 92px "Segoe UI"'; const s=`5${NBSP}94`, a=c.measureText(s).width, b=c.measureText('0').width, x0=165-(a+b)/2; ecrire(c,s,x0+a/2,205,92,'#212529'); ecrire(c,'0',x0+a+b/2,205,92*(r?Math.min(1.12,zoom(T,tZe-.4,.4)):1),r?'#e03131':'#212529'); if(T<tZe-.4) barreTA(c,x0-12,238,x0+a+b+12,172,(T-tImp)/.4,10); }
       if(T>=t594) ecrire(c,'594',165,205,92*Math.min(1.06,zoom(T,t594,.35)),'#2b8a3e');
       marjorieCa36P(c,1032,712,.95,{brasG:[[-96,-330],[-116,-388]]});
-      if(T<tRec) et(c,T,tImp,`impossible${NBSP}!`,640,120,66,'#e03131'); et(c,T,tE3-.1,'environ 600',640,270,66,ORANGE); if(T<tRec) et(c,T,tZe-.3,'un zéro de trop',640,420,50,ROSE);
+      if(T<tRec) et(c,T,tImp,`impossible${NBSP}!`,655,120,58,'#e03131'); et(c,T,tE3-.1,'environ 600',640,270,66,ORANGE); if(T<tRec) et(c,T,tZe-.3,'un zéro de trop',640,420,50,ROSE);
       if(T>=t594) ligneTA(c,T,640,420,[['594',t594],['≈',t594+.5,J],['600',t594+.6,OK]],80,{maxW:460}); if(T>=tPos){ c.save(); c.strokeStyle=OK; c.lineWidth=14; c.lineCap='round'; c.lineJoin='round'; c.beginPath(); c.moveTo(480,566); c.lineTo(506,594); c.lineTo(556,530); c.stroke(); c.restore(); ecrire(c,'possible',732,562,76,OK); } }
     else if(T>=l2){ /* 3 cartons de 198 */
       for(let i=0;i<3;i++) cartonCa36P(c,215+i*305,250,250,210,T>=t198?(T>=t3+i*.12?'200':'198'):'',92,zoom(T,t3c+i*.15,.25),T>=t3+i*.12?'#1b5e20':'#212529');
       ligneTA(c,T,520,352,[['198',tPre-.1],['≈',tPre,J],['200',t200,OK]],112); ligneTA(c,T,520,498,[['3',t3],['×',tF,J],['200',t200b],['=',t600-.05],['600',t600,OK]],124); et(c,T,tEn2,'environ 600 couches',520,640,66,VERT); }
     else if(T>=l1){ /* 512 + 287 */
       for(const [x,t,s,n,co] of [[235,tMai,'mai',5,'#1c7ed6'],[805,tJuin,'juin',3,'#2b8a3e']]) if(T>=t-.5){ for(let i=0;i<n;i++) paquetCa36P(c,x+(i-(n-1)/2)*74,188,66,94,co,{z:zoom(T,t-.5+i*.06,.2)}); et(c,T,t,s,x,38,42,co); }
-      ligneTA(c,T,235,252,[['512',t512]],124); ligneTA(c,T,805,252,[['287',t287]],124); ligneTA(c,T,520,252,[['+',t287-.1,J]],124);
-      ligneTA(c,T,235,390,[['512',tCen],['≈',tCen+.1,J],['500',t500,OK]],96); ligneTA(c,T,805,390,[['287',tCen+.2],['≈',tCen+.3,J],['300',t300,OK]],96);
-      ligneTA(c,T,520,530,[['500',t300+.7],['+',t300+.75,J],['300',t300+.8],['=',t800-.1],['800',t800,OK]],124);
+      ligneTA(c,T,235,272,[['512',t512]],124); ligneTA(c,T,805,272,[['287',t287]],124); ligneTA(c,T,520,272,[['+',t287-.1,J]],124);
+      ligneTA(c,T,235,405,[['512',tCen],['≈',tCen+.1,J],['500',t500,OK]],96); ligneTA(c,T,805,405,[['287',tCen+.2],['≈',tCen+.3,J],['300',t300,OK]],96);
+      ligneTA(c,T,520,538,[['500',t300+.7],['+',t300+.75,J],['300',t300+.8],['=',t800-.1],['800',t800,OK]],124);
       if(T<tEnv) et(c,T,tPeu-.1,`≈ veut dire «${NBSP}à peu près${NBSP}»`,520,655,56,ORANGE); else et(c,T,tEnv,'environ 800 couches',520,655,62,VERT); }
     else { /* l'accroche : la maternité */
       c.fillStyle='#e3fafc'; c.fillRect(-140,-60,1340,860); c.fillStyle='#c5f6fa'; c.fillRect(-140,300,1340,310); c.fillStyle='#e9d8c3'; c.fillRect(-140,604,1340,260); c.strokeStyle='#fff'; c.lineWidth=10; c.beginPath(); c.moveTo(-140,604); c.lineTo(1200,604); c.stroke();

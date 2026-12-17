@@ -81,9 +81,9 @@ FILMS['procedures']=function(outils){
       apprisCa37P(c,T,2,-20,390,[`× 5${NBSP}: × 10, puis la moitié`],tA2,{taille:84});
       apprisCa37P(c,T,3,-20,565,[`14 × 6${NBSP}: je coupe 14`],tA3,{taille:84,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* 13 × 7 = 70 + 21 */
-      ecrire(c,'10',122,40,56,'#74c0fc'); ecrire(c,'3',352,40,56,'#ffc078'); ecrire(c,'7',-62,178,56,B); coupeCa37P(c,-28,76,13,7,30,10,24,true);
-      ligneTA(c,T,205,332,[['10',tX],['×',tFa,J],['7',tFa+.2],['=',t70-.05],['70',t70]],76,{maxW:540}); ligneTA(c,T,205,412,[['3',t3],['×',tFb,J],['7',tFb+.2],['=',t21-.05],['21',t21]],76,{maxW:540}); ligneTA(c,T,205,494,[['70',t91-.5],['+',t91-.4,J],['21',t91-.3],['=',t91-.05],['91',t91,OK]],82,{maxW:540});
-      piegeTA(c,T,'B',-54,580,['seulement 10 × 7'],R2('B'),tOu2,t3o,{taille:50}); piegeTA(c,T,'C',-54,664,['70 + 3 = 73'],R2('C'),tAj2,tLi,{taille:50}); }
+      ecrire(c,'10',130,40,56,'#74c0fc'); ecrire(c,'3',330,40,56,'#ffc078'); ecrire(c,'7',-42,170,56,B); coupeCa37P(c,-5,76,13,7,27,10,24,true);
+      ligneTA(c,T,205,330,[['10',tX],['×',tFa,J],['7',tFa+.2],['=',t70-.05],['70',t70]],76,{maxW:540}); ligneTA(c,T,205,416,[['3',t3],['×',tFb,J],['7',tFb+.2],['=',t21-.05],['21',t21]],76,{maxW:540}); ligneTA(c,T,205,502,[['70',t91-.5],['+',t91-.4,J],['21',t91-.3],['=',t91-.05],['91',t91,OK]],82,{maxW:540});
+      piegeTA(c,T,'B',-54,592,['seulement 10 × 7'],R2('B'),tOu2,t3o,{taille:50}); piegeTA(c,T,'C',-54,672,['70 + 3 = 73'],R2('C'),tAj2,tLi,{taille:50}); }
     else if(T>=q2){ /* 7 séries de 13 étirements */
       ligneTA(c,T,205,64,[['13',t13Q],['×',t13Q+.1,J],['7',t13Q+.2],['=',tComb2],['?',tComb2+.1,J]],108,{maxW:540});
       placesTA(7,4,205,232,570,210,{jour:.18}).forEach((p,i)=>{ const t=t7Q+i*.1; if(T>=t) serieCa37P(c,p.x,p.y,p.w,p.h*.94,T>=t13Q?13:'','#1c7ed6',zoom(T,t,.25)); });
@@ -99,9 +99,9 @@ FILMS['procedures']=function(outils){
       persoCa37P(c,205,456,.6,{haut:'#f5a50a',bas:'#2b8a3e',bottes:'#e03131',peau:'#8d5524',cheveux:'#212529',brasG:[[-92,-310],[-104,-262]],brasD:[[92,-310],[104,-262]]}); c.save(); c.strokeStyle='#ced4da'; c.lineWidth=12; c.lineCap='round'; c.beginPath(); c.moveTo(-60,330); c.lineTo(470,330); for(const k of [-40,450]){ c.moveTo(k,330); c.lineTo(k,452); } c.stroke(); c.restore();
       quentinCa37P(c,0,1085,1.02,{brasD:[[96,-330],[116,-388]]}); et(c,T,t47Q+.2,'47 pas',316,552,48,BLEU); et(c,T,t18Q+.2,'puis 18 pas',316,648,48,VERT); }
     else if(T>=l3){ /* 14 × 6 = 10 × 6 + 4 × 6 */
-      const cp=T>=tCoupe, j=cp?34*Math.min(1,(T-tCoupe)/.4):0, u=50, x0=520-7*u-j/2, y0=170; ligneTA(c,T,520,54,[['14',t14],['×',t14+.15,J],['6',t14+.3]],96);
+      const cp=T>=tCoupe, j=cp?34*Math.min(1,(T-tCoupe)/.4):0, u=50, x0=520-7*u-j/2, y0=186; ligneTA(c,T,520,48,[['14',t14],['×',t14+.15,J],['6',t14+.3]],96);
       if(T>=t6){ coupeCa37P(c,x0,y0,14,6,u,10,j,cp); ecrire(c,'6',x0-46,y0+3*u,66,B); if(!cp) ecrire(c,'14',520,y0-38,60,'#74c0fc'); if(T>=tD) ecrire(c,'10',x0+5*u,y0-38,60*Math.min(1.1,zoom(T,tD,.3)),'#74c0fc'); if(T>=t4) ecrire(c,'4',x0+12*u+j,y0-38,60*Math.min(1.1,zoom(T,t4,.3)),'#ffc078'); }
-      ligneTA(c,T,x0+5*u-70,540,[['10',tDF],['×',tDF+.25,J],['6',tDF+.45],['=',t60-.05],['60',t60]],78); ligneTA(c,T,x0+12*u+j+76,540,[['4',tQF],['×',tQF+.25,J],['6',tQF+.45],['=',t24-.05],['24',t24]],78); ligneTA(c,T,520,655,[['60',t84-.45],['+',t84-.35,J],['24',t84-.25],['=',t84-.05],['84',t84,OK]],110); }
+      ligneTA(c,T,x0+5*u-70,552,[['10',tDF],['×',tDF+.25,J],['6',tDF+.45],['=',t60-.05],['60',t60]],78); ligneTA(c,T,x0+12*u+j+76,552,[['4',tQF],['×',tQF+.25,J],['6',tQF+.45],['=',t24-.05],['24',t24]],78); ligneTA(c,T,520,662,[['60',t84-.45],['+',t84-.35,J],['24',t84-.25],['=',t84-.05],['84',t84,OK]],110); }
     else if(T>=l2){ /* 18 × 5 : la moitié de 18 × 10 */
       for(let i=0;i<10;i++){ const d=i>=5, t=d?t18b+(i-5)*.1:t5+i*.1; if(T>=t) serieCa37P(c,30+(d?215:0),150+(i%5)*112,186,88,T>=t18?18:'',d?'#e67700':'#1c7ed6',zoom(T,t,.25),d&&T>=tMo2?.22:1); } et(c,T,t5+.3,'5 séries',30,50,40,BLEU); if(T>=t18b) et(c,T,t18b+.3,'5 de plus',245,50,40,ORANGE); if(T>=tMo2) barreTA(c,160,640,330,110,(T-tMo2)/.5,10);
       ligneTA(c,T,745,75,[['18',t18],['×',t18+.2,J],['5',t18+.35]],118); et(c,T,tMo-.1,'5 = la moitié de 10',745,200,58,ORANGE); ligneTA(c,T,745,340,[['18',t18b],['×',tF,J],['10',t10],['=',t180-.05],['180',t180]],108,{maxW:720});

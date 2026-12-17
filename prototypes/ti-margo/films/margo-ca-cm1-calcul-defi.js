@@ -80,10 +80,10 @@ FILMS['calcul-defi']=function(outils){
       ligneTA(c,T,528,480,[['2',t2c,J],['allers-retours',t2c+.2]],110); ligneTA(c,T,528,620,[['?',tComC,J],['m',tComC+.1]],124); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['3',q],['×',q,J],['250',q],['=',q],['750 m',q,OK]],124,{maxW:930});
-      piegeTA(c,T,'A',110,350,['3 × 125 : sans les retours'],LA,tOu,tRet+.3,{taille:72,r:44,maxW:850}); piegeTA(c,T,'B',110,530,['un seul aller-retour'],LB,tSeul,tSeul+.8,{taille:72,r:44,maxW:850}); }
+      piegeTA(c,T,'A',110,350,['3 × 125 : sans les retours'],LA,tOu,tRet+.3,{taille:72,r:44,maxW:800}); piegeTA(c,T,'B',110,530,['un seul aller-retour'],LB,tSeul,tSeul+.8,{taille:72,r:44,maxW:800}); }
     else if(T>=tU-.1){ /* un aller-retour, puis trois */
-      ardoise(c); const tr=T>=t3r-.1; for(let i=0;i<3;i++){ const t=i?t3r+i*.35:0, x=tr?198+i*330:528, w=tr?138:330; if(T<t) continue; if(!tr&&i) continue; const k=tr?zoom(T,t,.25):1; c.save(); c.translate(x,0); c.scale(Math.min(1.04,k),1); c.fillStyle='#ffe8b0'; c.beginPath(); c.roundRect(-w-(tr?8:34),150,tr?22:60,120,10); c.fill(); boueeCa38(c,w+(tr?0:30),268,tr?.75:1.1); c.restore(); const a=x-w+(tr?24:46), b=x+w-(tr?38:22); flecheCa38(c,a,b,180,tr?1:(T-tAr)/.6,'#74c0fc'); flecheCa38(c,b,a,242,tr?1:(T-tAr-.7)/.6,'#ffc078'); if(!tr){ if(T>=t125r){ ecrire(c,'125 m',x,120,72,'#74c0fc'); ecrire(c,'125 m',x,310,72,'#ffc078'); } } else ecrire(c,'250 m',x,120,62,B); }
-      ligneTA(c,T,528,440,[['2',t2],['×',tF,J],['125',t125r],['=',t250-.05],['250',t250]],124); ligneTA(c,T,528,600,[['3',t3r],['×',tFb,J],['250',t250b],['=',t750-.05],['750 m',t750,OK]],124,{maxW:930}); if(T<t3r) et(c,T,tAr,'un aller-retour',528,40,52,BLEU); else et(c,T,t3r,'3 allers-retours',528,38,44,BLEU); }
+      ardoise(c); const tr=T>=t3r-.1; c.save(); c.translate(0,24); for(let i=0;i<3;i++){ const t=i?t3r+i*.35:0, x=tr?198+i*330:528, w=tr?138:330; if(T<t) continue; if(!tr&&i) continue; const k=tr?zoom(T,t,.25):1; c.save(); c.translate(x,0); c.scale(Math.min(1.04,k),1); c.fillStyle='#ffe8b0'; c.beginPath(); c.roundRect(-w-(tr?8:34),150,tr?22:60,120,10); c.fill(); boueeCa38(c,w+(tr?0:30),268,tr?.75:1.1); c.restore(); const a=x-w+(tr?24:46), b=x+w-(tr?38:22); flecheCa38(c,a,b,180,tr?1:(T-tAr)/.6,'#74c0fc'); flecheCa38(c,b,a,242,tr?1:(T-tAr-.7)/.6,'#ffc078'); if(!tr){ if(T>=t125r){ ecrire(c,'125 m',x,120,72,'#74c0fc'); ecrire(c,'125 m',x,310,72,'#ffc078'); } } else ecrire(c,'250 m',x,120,62,B); } c.restore();
+      ligneTA(c,T,528,462,[['2',t2],['×',tF,J],['125',t125r],['=',t250-.05],['250',t250]],124); ligneTA(c,T,528,616,[['3',t3r],['×',tFb,J],['250',t250b],['=',t750-.05],['750 m',t750,OK]],124,{maxW:930}); if(T<t3r) et(c,T,tAr,'un aller-retour',528,46,52,BLEU); else et(c,T,t3r,'3 allers-retours',528,46,48,BLEU); }
     else { /* la plage, la bouée, 125 m, des flèches dans les deux sens */
       merCa38(c,T,330,190); boueeCa38(c,940,420,1); const g=T>=tAR, pr=T<tAR?.28:.5+.5*Math.sin((T-tAR)*.45-.5); paddleCa38(c,330+pr*330,674,.78,pg(T));
       flecheCa38(c,235,870,400,g?(T-tAR)/.7:0,'#fff',13); flecheCa38(c,870,235,446,g?(T-tAR-.7)/.7:0,'#ffd43b',13); et(c,T,q+.2,'125 m',552,g?316:400,62,BLEU);
@@ -95,7 +95,7 @@ FILMS['calcul-defi']=function(outils){
     phrase:[ph('Combien de mètres',tComb),ph(`en tout${NBSP}?`,mq('en'),mq('tout'))],pause:pauseQ,
     choix:[['375','trois',2],['250','deux'],['750','sept']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`750${NBSP}mètres`,t750)],suite:[] };
-  poserMiniature(outils,q-.3,'3 allers-<br>retours ?',ardoiseMini([['plage ↔ bouée','#ffd43b'],['125 m'],['3 allers-retours = ?']],560,310));
+  poserMiniature(outils,q-.3,'3 allers-<br>retours ?',ardoiseMini([['1 aller :','#ffd43b'],['125 m'],['en tout : ?']],560,310));
   return { clips,FIN,titre:"Le paddle",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
