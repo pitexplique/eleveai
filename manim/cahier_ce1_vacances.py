@@ -153,6 +153,11 @@ def act_suite(img, d, y0, a):
                 d.line([(x + lw + 6, cy), (x + pas - 6, cy)], fill=NAVY, width=8)
 
 
+def _mille(v):
+    """1000 → « 1 000 » (l'espace des milliers, comme partout dans le cahier)."""
+    return f"{v:,}".replace(",", " ")
+
+
 def act_comparer(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "J'écris <, > ou = dans la case.", "🐊")
     paires = a["paires"]
@@ -164,8 +169,8 @@ def act_comparer(img, d, y0, a):
     for i, (g, dr) in enumerate(paires):
         r, k = divmod(i, 2)
         cy = ys[r]
-        tg, td = str(g), str(dr)
-        wn = max(d.textlength(str(v), font=f) for p in paires for v in p)
+        tg, td = _mille(g), _mille(dr)
+        wn = max(d.textlength(_mille(v), font=f) for p in paires for v in p)
         w = 2 * wn + c + 80
         x = MARGE + k * col + (col - w) / 2
         d.text((x + wn, cy), tg, font=f, fill=NAVY, anchor="rm")
@@ -279,7 +284,7 @@ def horloge(d, cx, cy, r, h, m):
         d.line([(cx + r0 * math.cos(an), cy + r0 * math.sin(an)),
                 (cx + 0.97 * r * math.cos(an), cy + 0.97 * r * math.sin(an))], fill=NAVY, width=3)
     an = math.radians(m * 6 - 90)
-    d.line([(cx, cy), (cx + 0.72 * r * math.cos(an), cy + 0.72 * r * math.sin(an))], fill=BLEU, width=10)
+    d.line([(cx, cy), (cx + 0.64 * r * math.cos(an), cy + 0.64 * r * math.sin(an))], fill=BLEU, width=10)
     an = math.radians(((h % 12) + m / 60) * 30 - 90)
     d.line([(cx, cy), (cx + 0.45 * r * math.cos(an), cy + 0.45 * r * math.sin(an))], fill=ORANGE, width=20)
     d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=NAVY)
@@ -314,9 +319,13 @@ COULEURS_CRAYON = [(220, 38, 38), (37, 99, 235), (22, 163, 74), (234, 108, 20), 
 
 def act_mesure(img, d, y0, a):
     """Un crayon posé sur la règle, au zéro : combien de centimètres ?"""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Je mesure avec la règle.", "📏")
-    u = 92  # un centimètre
-    x0 = MARGE + 140
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Je lis la longueur sur la règle dessinée.", "📏")
+    # 17/12 : un VRAI centimètre (page de 21 cm = W px). Imprimé « taille réelle », la règle
+    # de l'élève donne la même longueur ; « ajuster à la page » réduit un peu, d'où la consigne.
+    u = W / 21
+    gradue = 13  # la règle s'arrête à 13 cm : la case de la réponse tient à côté
+    assert max(a["longueurs"]) <= gradue
+    x0 = MARGE + 80
     fl = police("arialbd.ttf", 44)
     fc = police("ariblk.ttf", 80)
     for i, (L, cy) in enumerate(zip(a["longueurs"], lignes(haut, bas, len(a["longueurs"])))):
@@ -330,8 +339,8 @@ def act_mesure(img, d, y0, a):
         d.polygon([(x0 + (L - 0.4) * u, yc - 9), (x0 + L * u, yc), (x0 + (L - 0.4) * u, yc + 9)], fill=NAVY)
         # La règle.
         yr = cy - 20
-        d.rectangle([x0 - 40, yr, x0 + 15 * u + 40, yr + 120], fill=(255, 246, 200), outline=(170, 130, 30), width=5)
-        for k in range(0, 31):
+        d.rectangle([x0 - 40, yr, x0 + gradue * u + 40, yr + 120], fill=(255, 246, 200), outline=(170, 130, 30), width=5)
+        for k in range(0, 2 * gradue + 1):
             xx = x0 + k * u / 2
             d.line([(xx, yr), (xx, yr + (38 if k % 2 == 0 else 20))], fill=NAVY, width=4)
             if k % 2 == 0:
@@ -519,6 +528,7 @@ FLECHES = {"→": (1, 0), "←": (-1, 0), "↑": (0, 1), "↓": (0, -1)}
 def _fleche(d, cx, cy, sens, t=46, couleur=BLEU):
     dx, dy = FLECHES[sens]
     dy = -dy  # à l'écran, « ↑ » monte
+    cx, cy = cx - dx * 11, cy - dy * 11  # la pointe dépasse de 22 : on recentre dans la case
     x1, y1 = cx + dx * t, cy + dy * t
     x0, y0 = cx - dx * t, cy - dy * t
     d.line([(x0, y0), (x1, y1)], fill=couleur, width=14)
@@ -572,7 +582,7 @@ def act_quadrillage(img, d, y0, a):
             r, q = divmod(k, 5)
             bx, by = xr + q * 125, gy + 90 + r * 125
             d.rounded_rectangle([bx, by, bx + 110, by + 110], radius=18, fill=BLANC, outline=GRIS_LIGNE, width=4)
-            _fleche(d, bx + 55, by + 55, s, 30)
+            _fleche(d, bx + 55, by + 55, s, 26)
         col, lig = LETTRES.index(depart[0]), int(depart[1:])
         for s in fleches:
             col += FLECHES[s][0]
@@ -608,7 +618,7 @@ def act_donnees(img, d, y0, a):
     e = a["emoji"]
     lignes_ = a["lignes"]
     x0, x1 = MARGE + 90, W - MARGE - 90
-    xn, xc = x0 + 300, x1 - 260
+    xn, xc = x0 + 300, x1 - 320
     hl = min(170, (bas - haut - 90) / len(lignes_))
     y = haut + 10
     d.rounded_rectangle([x0, y, x1, y + 80], radius=16, fill=(255, 241, 226), outline=ORANGE, width=4)
@@ -627,20 +637,33 @@ def act_donnees(img, d, y0, a):
             lw = d.textlength(nom, font=fl)
             N.entoure_rouge(d, x0 + 150 - lw / 2 - 40, y + 8, x0 + 150 + lw / 2 + 40, y + hl - 8)
         N.rangee(img, [e] * n, xn + 40 + 45, y + hl / 2, min(80, hl * 0.6), 95)
-        case(d, xc + 60, y + (hl - 130) / 2, 140, 130)
+        case(d, xc + 90, y + (hl - 130) / 2, 140, 130)
         if N.CORRIGE:
-            N.ecrit_rouge(d, xc + 130, y + hl / 2, n, 140)
+            N.ecrit_rouge(d, xc + 160, y + hl / 2, n, 140)
         y += hl
+
+
+def _pave(img, cx, cy, t):
+    """Une boîte nettement ALLONGÉE (l'emoji 📦 est un cube : deux réponses possibles pour « cube »)."""
+    d = ImageDraw.Draw(img)
+    lg, h, p = t * 1.45, t * 0.48, t * 0.3  # longueur, hauteur, fuite
+    x0, y0 = cx - (lg + p) / 2, cy - (h - p) / 2
+    x1, y1 = x0 + lg, y0 + h
+    bord = (120, 70, 20)
+    d.polygon([(x0, y0), (x0 + p, y0 - p), (x1 + p, y0 - p), (x1, y0)], fill=(246, 205, 140), outline=bord, width=5)
+    d.polygon([(x1, y0), (x1 + p, y0 - p), (x1 + p, y1 - p), (x1, y1)], fill=(205, 140, 70), outline=bord, width=5)
+    d.rectangle([x0, y0, x1, y1], fill=(230, 170, 95), outline=bord, width=5)
 
 
 def act_relier_maths(img, d, y0, a):
     """« Je relie » (solides…) : le relier du cahier de Noël, dans une carte de maths."""
-    fort = N.COULEUR_MATIERE["francais"]
+    fort, emoji_noel = N.COULEUR_MATIERE["francais"], N.emoji
     N.COULEUR_MATIERE["francais"] = N.COULEUR_MATIERE["maths"]
+    N.emoji = lambda im, e, cx, cy, t: _pave(im, cx, cy, t) if e == "pave" else emoji_noel(im, e, cx, cy, t)
     try:
         N.act_relier(img, d, y0, a)
     finally:
-        N.COULEUR_MATIERE["francais"] = fort
+        N.COULEUR_MATIERE["francais"], N.emoji = fort, emoji_noel
     d2 = ImageDraw.Draw(img)
     # La consigne du Noël parle de « mot » et de « dessin » : on la remplace.
     d2.rectangle([MARGE + 320, y0 + 40, W - MARGE - 20, y0 + 165], fill=N.COULEUR_MATIERE["maths"][1])
@@ -758,7 +781,7 @@ JOURS = [
     JD(1, 3, "le roi de la corde",
        comparer((345, 354), (608, 680), (99, 100), (512, 215), (430, 430), (707, 770)),
        trous("40 + ? = 100", "70 + ? = 100", "35 + ? = 40", "? + 20 = 50"),
-       probleme("🔵", "Ti Margo a 45 billes. Il gagne 32 billes. Combien de billes a-t-il ?",
+       probleme("🔵", "Ti Margo a 45 billes. Il gagne 32 billes. Combien de billes a-t-il maintenant ?",
                 "45 + 32", "billes")),
     # addition_soustraction (soustraction posée) · écrire les nombres · figures_planes
     JD(1, 4, "le compteur de la cour",
@@ -800,7 +823,7 @@ JOURS = [
     # ── Semaine 3 : le sport dehors — mesures, problèmes, géométrie ──
     # longueur · addition_soustraction posées · masse (g ou kg)
     JD(3, 1, "le coureur rapide",
-       mesure(9, 4, 13),
+       mesure(9, 4, 11),
        posees("125 + 248", "560 − 230", "368 + 29"),
        choix(("🍎", "Une pomme : 150", ["g", "kg"], 0, ""), ("🍉", "Une pastèque : 3", ["g", "kg"], 1, ""),
              ("🐶", "Un chien : 12", ["g", "kg"], 1, ""), consigne=MASSES, picto="⚖️")),
@@ -817,7 +840,7 @@ JOURS = [
     # addition_soustraction posées · solides · écrire les nombres
     JD(3, 4, "le champion des scores",
        posees("452 + 236", "684 − 352", "93 − 47"),
-       solides(("cube", "🎲"), ("boule", "🏀"), ("cylindre", "🥫"), ("pavé", "📦"), graine=5),
+       solides(("cube", "🎲"), ("boule", "🏀"), ("cylindre", "🥫"), ("pavé", "pave"), graine=5),
        chiffres("845", "1 000")),
     # figures_planes · probleme (deux étapes) · écrire les nombres
     JD(3, 5, "le héros du CE2",
@@ -895,7 +918,7 @@ def cahier():
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige(CLASSE, len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, CLASSE, enregistrer)
     # Le corrigé : un PDF À PART, en ligne (numéroté 1, 2, 3…), qui finit par le Coach.
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(CP.planches_corrige(faits, 1))]
     corr.append(enregistrer(CP.page_coach(CLASSE, len(corr) + 1), "zz-coach"))

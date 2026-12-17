@@ -200,6 +200,9 @@ def act_trous(img, d, y0, a):
         r, c = divmod(i, cols)
         cy = haut + k * (sum(hs[:r]) + hs[r] / 2)
         expr(d, MARGE + 90 + c * col, cy, s, "ariblk.ttf", taille, rep=rep)
+        if i in a.get("notes", {}):  # une précision sous UNE question
+            d.text((MARGE + 90 + c * col, cy + taille * 1.0), a["notes"][i], font=police("arialbd.ttf", 50),
+                   fill=NAVY)
     if a.get("rappel"):
         S6.rappel(d, a["rappel"], bas - 62)
 
@@ -230,7 +233,7 @@ def act_code(img, d, y0, a):
     yb = bas - 12 - c
     cy = yk + 200 + (yb - yk - 200) * 0.36
     lettres = ""
-    t = min(expr_ajustee(d, q, "ariblk.ttf", 62, colw - 24) for q in calculs)
+    t = min(expr_ajustee(d, q, "ariblk.ttf", 62, colw - 60) for q in calculs)
     for i, q in enumerate(calculs):
         cx = MARGE + 40 + colw * (i + 0.5)
         w = expr(d, 0, 0, q, "ariblk.ttf", t, dessiner=False)
@@ -419,7 +422,7 @@ def act_diagramme(img, d, y0, a):
     barres = a["barres"]
     vmax = math.ceil(max(v for _, v in barres) / a["pas"]) * a["pas"]
     ax0, ax1 = MARGE + 190, MARGE + 1060
-    ay0, ay1 = haut + 60, bas - 100
+    ay0, ay1 = haut + 100, bas - 100
     Y = lambda v: ay1 - v / vmax * (ay1 - ay0)  # noqa: E731
     fg = police("arialbd.ttf", 44)
     for v in range(0, vmax + 1, a["pas"]):
@@ -427,13 +430,13 @@ def act_diagramme(img, d, y0, a):
         d.text((ax0 - 18, Y(v)), str(v), font=fg, fill=NAVY, anchor="rm")
     d.line([(ax0, ay0 - 30), (ax0, ay1)], fill=NAVY, width=6)
     d.line([(ax0, ay1), (ax1 + 20, ay1)], fill=NAVY, width=6)
-    d.text((ax0 - 10, ay0 - 50), a["unite"], font=police("arialbd.ttf", 42), fill=GRIS, anchor="lb")
+    d.text((ax0 - 10, ay0 - 42), a["unite"], font=police("arialbd.ttf", 42), fill=GRIS, anchor="lb")
     pas = (ax1 - ax0) / len(barres)
     palette = [BLEU, ORANGE, VERT, VIOLET, (220, 38, 38), (2, 132, 199)]
     for i, (nom, v) in enumerate(barres):
         bx = ax0 + pas * (i + 0.5)
         d.rectangle([bx - pas * 0.3, Y(v), bx + pas * 0.3, ay1], fill=palette[i % 6], outline=NAVY, width=4)
-        d.text((bx, ay1 + 16), nom, font=police("arialbd.ttf", 48), fill=NAVY, anchor="mt")
+        d.text((bx, ay1 + 60), nom, font=police("arialbd.ttf", 48), fill=NAVY, anchor="ms")
     xq = MARGE + 1160
     ys = N.lignes(haut + 20, bas - 20, len(a["questions"]))
     t = min(expr_ajustee(d, s, "comicbd.ttf", 64, W - MARGE - 50 - xq) for s, _ in a["questions"])
@@ -583,6 +586,9 @@ def act_entoure_nombres(img, d, y0, a):
                 N.entoure_rouge(d, cx - lw, cy - 85, cx + lw, cy + 85, ep=9)
 
 
+# Côtés opposés égaux : un trait pour une paire, deux traits pour l'autre.
+PAIRES = {"parallélogramme": {0: 1, 2: 1, 1: 2, 3: 2}}
+
 FIGURES = {  # sommets (repère du dessin, y vers le haut), angles droits, côtés codés égaux
     "carré": ([(-0.7, -0.7), (0.7, -0.7), (0.7, 0.7), (-0.7, 0.7)], [0, 1, 2, 3], [0, 1, 2, 3]),
     "rectangle": ([(-0.95, -0.5), (0.95, -0.5), (0.95, 0.5), (-0.95, 0.5)], [0, 1, 2, 3], []),
@@ -592,6 +598,62 @@ FIGURES = {  # sommets (repère du dessin, y vers le haut), angles droits, côt�
     "triangle équilatéral": ([(-0.85, -0.65), (0.85, -0.65), (0, 0.82)], [], [0, 1, 2]),
     "triangle isocèle": ([(-0.45, -0.8), (0.45, -0.8), (0, 0.9)], [], [1, 2]),
 }
+
+
+def act_solides(img, d, y0, a):
+    """Les solides du 6e, un peu plus petits : le cube ne touche plus son point."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "fractions", a["num"], "Je relie chaque solide à son nom.", "🔗")
+    noms, ordre = a["noms"], a["ordre"]
+    pas = (bas - haut) / 2
+    col = (W - 2 * MARGE) / len(noms)
+    X = lambda i: MARGE + col * (i + 0.5)  # noqa: E731
+    y1, y2 = haut + pas + 10, haut + pas + 124
+    for i, k in enumerate(ordre):
+        S6._solide(d, k, X(i), haut + pas * 0.42, min(col * 0.85, pas * 0.82))
+    if corrige():
+        cle = {"pavé": "pave"}
+        for i, nom in enumerate(noms):
+            d.line([(X(ordre.index(cle.get(nom, nom))), y1), (X(i), y2)], fill=N.ROUGE_CORR, width=9)
+    for i, nom in enumerate(noms):
+        for y in (y1, y2):
+            d.ellipse([X(i) - 14, y - 14, X(i) + 14, y + 14], fill=NAVY)
+        d.text((X(i), bas - 30), nom, font=police("ariblk.ttf", 66), fill=NAVY, anchor="ms")
+
+
+def act_scratch(img, d, y0, a):
+    """Le Scratch du 6e, avec « départ » AU-DESSUS du point : au corrigé, le tracé ne barre plus le mot."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "symetrie", a["num"], a["consigne"], "🐱")
+    S6._programme(d, MARGE + 60, haut + 70, a["prog"])
+    cols, rangs = 7, 6
+    c = min(125, (bas - haut - 100) / rangs)
+    gx, gy = W - MARGE - 50 - cols * c, haut + (bas - haut - rangs * c) / 2
+    S6._quadrillage(d, gx, gy, cols, rangs, c)
+    d.rectangle([gx, gy, gx + cols * c, gy + rangs * c], outline=NAVY, width=6)
+    i, j = a["depart"]
+    P = lambda x, y: (gx + x * c, gy + y * c)  # noqa: E731
+    px, py = P(i, j)
+    if corrige():
+        x, y, dx, dy = i, j, 1, 0
+
+        def joue(prog):
+            nonlocal x, y, dx, dy
+            for b in prog:
+                if b[0] == "repeter":
+                    for _ in range(b[1]):
+                        joue(b[2])
+                elif b[0] == "mouvement" and b[1][0] == "avancer de":
+                    n = int(b[1][1][0])
+                    d.line([P(x, y), P(x + dx * n, y + dy * n)], fill=N.ROUGE_CORR, width=14)
+                    x, y = x + dx * n, y + dy * n
+                elif b[0] == "mouvement":  # tourner à droite
+                    dx, dy = -dy, dx
+
+        joue(a["prog"])
+    d.ellipse([px - 20, py - 20, px + 20, py + 20], fill=(22, 163, 74))
+    d.line([(px + 22, py), (px + c * 0.8, py)], fill=ROUGE, width=9)
+    d.polygon([(px + c * 0.8 + 26, py), (px + c * 0.8, py - 18), (px + c * 0.8, py + 18)], fill=ROUGE)
+    d.text((px - 10, py - 30), "départ", font=police("arialbd.ttf", 44), fill=(22, 120, 60), anchor="ls")
+    S6.rappel(d, "avancer de 1 = 1 carreau", gy + rangs * c + 16, x=gx)
 
 
 def act_figure_nom(img, d, y0, a):
@@ -621,12 +683,15 @@ def act_figure_nom(img, d, y0, a):
             q = 34
             d.line([(v[0] + q * e1[0], v[1] + q * e1[1]), (v[0] + q * (e1[0] + e2[0]), v[1] + q * (e1[1] + e2[1])),
                     (v[0] + q * e2[0], v[1] + q * e2[1])], fill=ORANGE, width=6)
-        for k in egaux:  # le côté k va du sommet k au sommet k+1 : un petit trait en son milieu
+        marques = PAIRES.get(nom) or {k: 1 for k in egaux}
+        for k, nt in marques.items():  # le côté k va du sommet k au sommet k+1 : le trait en son milieu
             p1, p2 = P[k], P[(k + 1) % m]
             mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
             l_ = math.dist(p1, p2)
             nx, ny = -(p2[1] - p1[1]) / l_, (p2[0] - p1[0]) / l_
-            d.line([(mx - 24 * nx, my - 24 * ny), (mx + 24 * nx, my + 24 * ny)], fill=ORANGE, width=8)
+            for e in ([0] if nt == 1 else [-11, 11]):
+                qx, qy = mx + e * ny, my - e * nx
+                d.line([(qx - 24 * nx, qy - 24 * ny), (qx + 24 * nx, qy + 24 * ny)], fill=ORANGE, width=8)
         f = fm
         while max(d.textlength(o, font=f) for o in options) > pw - 70:
             f = police("arialbd.ttf", f.size - 3)
@@ -639,6 +704,8 @@ def act_figure_nom(img, d, y0, a):
 
 
 N.ACTIVITES.update({
+    "solides": (act_solides, lambda a: 760),
+    "scratch": (act_scratch, lambda a: 300 + max(S6._hauteur_prog(a["prog"]) + 80, 860)),
     "entoure_nombres": (act_entoure_nombres, lambda a: 200 + 190 * len(a["rangees"])),
     "figure_nom": (act_figure_nom, lambda a: 900),
 })
@@ -913,7 +980,7 @@ JOURS = [
     JD(1, 3, "le calculateur",
        posees((234, 26), (756, 4)),
        calc("3,5 × 10", "0,42 × 100", "27 ÷ 10", "6,8 ÷ 100", "1,25 × 1\u00a0000", "450 ÷ 100",
-            consigne="× et ÷ par 10, 100, 1 000.", rappel="× 10 : chaque chiffre devient 10 fois plus grand."),
+            consigne="× et ÷ par 10, 100, 1 000.", rappel="× 10 : chaque chiffre prend une valeur 10 fois plus grande."),
        pb("📁", "L'agence range 156 dossiers dans 6 boîtes, autant dans chaque boîte. "
                "Combien de dossiers par boîte ?", "dossiers", 156 / 6)),
     # Données : lire un diagramme en bâtons · Fractions : lire une fraction
@@ -928,7 +995,7 @@ JOURS = [
        figure_nom(("carré", ["losange", "carré", "rectangle"]), ("losange", ["losange", "carré", "triangle"]),
                   ("rectangle", ["carré", "parallélogramme", "rectangle"]),
                   ("parallélogramme", ["rectangle", "parallélogramme", "losange"]),
-                  consigne="Les figures codées : j'entoure leur nom.")),
+                  consigne="J'entoure le nom le plus précis.")),
     # Géométrie : symétrie axiale · Problèmes : multiplication d'un décimal
     # · Fractions : fraction décimale ↔ nombre décimal (1/2 = 0,5)
     JD(1, 5, "l'agent confirmé",
@@ -953,7 +1020,8 @@ JOURS = [
     JD(2, 2, "le stratège",
        trous(mixte(7, 4), mixte(11, 5), entier_de(9, 2), encadre(17, 5),
              consigne="Les fractions plus grandes que 1.", picto="🍕",
-             rappel="7/4 = 4/4 + 3/4 = 1 + 3/4 (4 quarts font 1)."),
+             rappel="5/3 = 3/3 + 2/3 = 1 + 2/3 (3 tiers font 1).",
+             notes={3: "deux entiers qui se suivent"}),
        angles(50, 90, 140, 25),
        trous(manque("☐☐ + 2,5 = 10"), manque("4 × ☐☐ = 36"), manque("☐☐ − 15 = 30"), manque("☐☐ ÷ 5 = 8"),
              consigne="Le nombre caché : je le trouve.", picto="❓")),
@@ -979,7 +1047,7 @@ JOURS = [
     # Grandeurs : convertir des durées · Problèmes : plusieurs étapes (monnaie)
     # · Nombres : diviseurs d'un nombre
     JD(2, 5, "le champion du tournoi",
-       trous(duree_en_min(1, 30), duree_en_min(3, 15), min_en_h(200), min_en_h(90),
+       trous(duree_en_min(1, 30), duree_en_min(3, 15), min_en_h(200), min_en_h(150),
              consigne="Les durées du tournoi.", picto="⏱️", rappel="1 h = 60 min."),
        pb("🎟️", "Un ticket coûte 4,50 €. Léo en achète 3 et paie avec un billet de 20 €. "
                 "Combien lui rend-on ?", "€", 20 - 3 * 4.5),
@@ -993,27 +1061,27 @@ JOURS = [
                 "Quelle est la vraie distance ?", "km", 7 * 5),
        calc("3/4 de 20", "2/5 de 30", "1/3 de 60", "7/10 de 50",
             consigne="La fraction d'une quantité.", picto="🎒",
-            rappel="2/5 de 30 : je partage 30 en 5 (ça fait 6), je prends 2 parts : 12."),
+            rappel="2/3 de 12 : je partage 12 en 3 (ça fait 4), je prends 2 parts : 8."),
        figure_nom(("triangle rectangle", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
                   ("triangle équilatéral", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
                   ("triangle isocèle", ["triangle rectangle", "triangle isocèle", "triangle équilatéral"]),
-                  consigne="Les tentes : j'entoure le nom du triangle.")),
+                  consigne="Les tentes : j'entoure le nom le plus précis.")),
     # Algorithmique : lire un programme, coder un déplacement · Nombres : arrondir un décimal
     # · Nombres : comparer des décimaux (plus grand que)
     JD(3, 2, "le cartographe",
        S6.scratch("Le drone : je trace le chemin du programme.", (1, 1), S6.DRAPEAU,
                   ("repeter", 2, [S6.AV(4), S6.TD, S6.AV(2), S6.TD])),
        trous(arrondi("7,6"), arrondi("12,3"), arrondi("4,49"), arrondi("19,82"),
-             consigne="J'arrondis à l'unité.", picto="🎯", rappel="7,6 est plus près de 8 que de 7."),
-       entoure_nb("Altitude : j'entoure les nombres plus grands que 2,5.", lambda v: v > 2.5,
+             consigne="J'arrondis à l'unité.", picto="🎯", rappel="5,7 est plus près de 6 que de 5."),
+       entoure_nb("Altitudes (en km) : j'entoure celles de plus de 2,5 km.", lambda v: v > 2.5,
                   ("2,05", "2,6", "2,49", "3", "2,51", "0,9"), picto="⛰️")),
     # Proportionnalité : tableau (recette) · Probabilités : impossible, possible, certain ; chances
     # · Calcul : multiplier par 5, 25, 50 (calcul rapide)
     JD(3, 3, "le chef d'expédition",
        tableau_prop(("Nombre de personnes", "Farine (en g)"), 62.5, [4, 8, 2, 6], [250, None, None, None],
                     consigne="La pâte à crêpes : je complète le tableau.", picto="🥞",
-                    rappel="Astuce : pour 2 personnes, c'est la moitié de pour 4."),
-       S6.proba("sac", S6.SAC, ("choix", "Elle est rouge :", "possible"), ("choix", "Elle est verte :", "impossible"),
+                    rappel="Astuce : pour 2 personnes, il faut 2 fois moins de farine que pour 4."),
+       S6.proba("sac", "Je tire une bille au hasard : j'entoure le bon mot.", ("choix", "Elle est rouge :", "possible"), ("choix", "Elle est verte :", "impossible"),
                 chance(SAC_EXPE, "bleue"), billes=SAC_EXPE),
        calc("16 × 5", "12 × 25", "8 × 50", "24 × 5", consigne="Calcul rapide : × 5, × 25, × 50.", picto="⚡",
             rappel="× 5 = × 10, puis la moitié ; × 25 = × 100, puis le quart.")),
@@ -1116,7 +1184,7 @@ def cahier():
         if j["jour"] == 5:
             pages.append(enr(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1), f"s{j['sem']}-medaille"))
     pages.append(enr(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enr(CP.page_qr_corrige("cm2", len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, "cm2", enr)
     corr = [enr(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr.append(enr(CP.page_coach("cm2", len(corr) + 1), "zz-coach"))
     corr[0].save(SORTIE / "corrige-cm2.pdf", "PDF", resolution=200, quality=80, save_all=True,

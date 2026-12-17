@@ -418,11 +418,12 @@ def act_probleme(img, d, y0, a):
         e, n, enfants = a["donnees"]
         assert n % len(enfants) == 0
         bon = n // len(enfants)
-        pas = min(140, 1050 / N.largeur_rangee(n, 1))
-        N.rangee(img, [e] * n, x0 + pas / 2, cy, pas * 0.85, pas)
-        xe = x0 + N.largeur_rangee(n, pas) + 110
+        # Les objets puis les enfants tiennent à gauche des nombres (le visage touchait le « 4 »).
+        pas = min(140, (x1 - x0 - 50 - 155 * len(enfants)) / N.largeur_rangee(n, 1))
+        N.rangee(img, [e] * n, x0 + pas / 2, cy, pas * 0.88, pas)
+        xe = x0 + N.largeur_rangee(n, pas) + 50 + 77
         for i, en in enumerate(enfants):
-            emoji(img, en, xe + i * 190, cy, 165)
+            emoji(img, en, xe + i * 155, cy, 140)
     elif t == "manque":
         e1, n1, e2, n2 = a["donnees"]
         assert n2 < n1
@@ -476,18 +477,18 @@ def act_formes_entoure(img, d, y0, a):
 
 def act_formes_repasse(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Repasse les formes. Dis leur nom.", P_ECRIS)
-    cy = (haut + bas) / 2 - 40
     n = len(a["formes"])
     pas = (W - 2 * MARGE - 100) / n
     fs = police("comicbd.ttf", 76)
-    s = min(300, (bas - haut) - 160, pas * 0.62)
+    s = min(290, (bas - haut) - 170, pas * 0.6)
+    cy = haut + max(20, (bas - haut - s - 140) / 2) + s / 2
     conv = {"disque": "rond", "carre": "carre", "triangle": "triangle", "rectangle": "rectangle"}
     for i, k in enumerate(a["formes"]):
         cx = MARGE + 50 + pas * (i + 0.5)
         N.forme(d, conv[k], cx, cy, s, N.GRIS_REPASSE, ep=14, pointille=True, depart=True)
         if rouge():
             N.forme(d, conv[k], cx, cy, s, N.ROUGE_CORR, ep=12)
-        texte_centre(d, NOMS_GS[k], cx, cy + s / 2 + 45, fs, NAVY)
+        texte_centre(d, NOMS_GS[k], cx, cy + s / 2 + 30, fs, NAVY)
 
 
 def act_pareille(img, d, y0, a):
@@ -664,6 +665,7 @@ FLECHES = {"→": (1, 0), "←": (-1, 0), "↑": (0, -1), "↓": (0, 1)}
 
 def _fleche(d, cx, cy, sens, t=34, couleur=BLEU):
     dx, dy = FLECHES[sens]
+    cx, cy = cx - dx * 12, cy - dy * 12  # la pointe dépasse de 24 : on recentre l'ensemble dans sa case
     x1, y1 = cx + dx * t, cy + dy * t
     d.line([(cx - dx * t, cy - dy * t), (x1, y1)], fill=couleur, width=14)
     px, py = -dy, dx
@@ -705,7 +707,7 @@ def act_chemin(img, d, y0, a):
         r, q = divmod(k, 4)
         bx, by = xr + q * 140, gy + 30 + r * 140
         d.rounded_rectangle([bx, by, bx + 120, by + 120], radius=18, fill=BLANC, outline=GRIS_LIGNE, width=5)
-        _fleche(d, bx + 60, by + 60, s)
+        _fleche(d, bx + 60, by + 60, s, 28)
     if rouge():
         N.pointilles(d, chemin, N.ROUGE_CORR, 10)
         cx, cy = chemin[-1]
@@ -730,7 +732,8 @@ def act_ordre(img, d, y0, a):
 
 def act_autant(img, d, y0, a):
     """Dessiner autant de ronds que d'objets (constituer une collection)."""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Dessine autant de billes que d'objets.", P_ECRIS)
+    quoi = a.get("quoi") or "d'objets"
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], f"Dessine autant de billes que {quoi}.", P_ECRIS)
     for (e, n), cy in zip(a["rangees"], lignes(haut, bas, len(a["rangees"]))):
         pas = min(140, 1100 / N.largeur_rangee(n, 1))
         N.rangee(img, [e] * n, MARGE + 80 + pas / 2, cy, pas * 0.85, pas)
@@ -790,7 +793,7 @@ def position(cible, scenes, animal="🐱", objet="table"):
             "scenes": scenes, "animal": animal, "objet": objet}
 def chemin(depart, fleches, objets): return {"type": "gs_chemin", "depart": depart, "fleches": list(fleches), "objets": objets}
 def ordre(*r): return {"type": "gs_ordre", "rangees": list(r)}
-def autant(*r): return {"type": "gs_autant", "rangees": list(r)}
+def autant(*r, quoi=None): return {"type": "gs_autant", "rangees": list(r), "quoi": quoi}
 
 
 def chiffres(*l):
@@ -853,7 +856,7 @@ JOURS = [
                                     ("tri_quelc", 120, 190, 1)]))),
     # comparer (autant : dessiner autant) · comparer deux nombres écrits · rang (3e, dernier)
     JD(1, 4, "le berger",
-       autant(("🐑", 4), ("🐴", 7)),
+       autant(("🐑", 4), ("🐴", 7), quoi="d'animaux"),
        plus_grand((3, 7, 5), (9, 6, 8)),
        rang((["🐔", "🐷", "🐮", "🐑", "🐴", "🦆"], 3), (["🐮", "🦆", "🐔", "🐑", "🐷", "🐴", "🐔"], "dernier"))),
     # quantite (dénombrer jusqu'à 10 et écrire) · comparer (le moins) · tracer 5 et 6
@@ -865,7 +868,7 @@ JOURS = [
     # composition (deux dés « et », surcompter ; combien sont cachés) · tracer 7 et 8
     JD(2, 1, "le jardinier",
        des((3, 2), (4, 4), (5, 1)),
-       cache(("🍒", 6, 4), ("🥕", 5, 2)),
+       cache(("🍎", 6, 4), ("🥕", 5, 2)),
        chiffres("7", "8")),
     # probleme (ajout, retrait) · motifs (continuer un collier)
     JD(2, 2, "le marchand de fruits",
@@ -909,8 +912,8 @@ JOURS = [
     JD(3, 3, "l'explorateur",
        chemin((0, 0), "→→↓↓→", {(3, 2): "🍎", (1, 3): "🌸", (4, 0): "⭐", (2, 1): "🐟"}),
        ordre((["🥚", "🐣", "🐔"], (2, 0, 1)), (["🌱", "🌷", "💐"], (1, 2, 0))),
-       probleme("manque", "Il y a 5 enfants dans le bus. Il n'y a que 3 chapeaux. "
-                "Combien de chapeaux manque-t-il ?", "🧒", 5, "🧢", 3)),
+       probleme("manque", "Il y a 5 enfants dans le bus. Il n'y a que 3 casquettes. "
+                "Combien de casquettes manque-t-il ?", "🧒", 5, "🧢", 3)),
     # grandeurs (gros ne veut pas dire lourd) · reperes (entre) · probleme (retrait)
     JD(3, 4, "le voyageur",
        balance(("🎈", "🔨", "d", (170, 100)), ("🧸", "🧱", "d", (150, 100)), ("🍍", "🪶", "g")),
@@ -1045,7 +1048,7 @@ def cahier():
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige(CLASSE, len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, CLASSE, enregistrer)
     # Le corrigé : un PDF À PART, en ligne (numéroté 1, 2, 3…), qui finit par le Coach.
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(CP.planches_corrige(faits, 1))]
     corr.append(enregistrer(CP.page_coach(CLASSE, len(corr) + 1), "zz-coach"))

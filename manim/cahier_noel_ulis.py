@@ -198,7 +198,7 @@ def horloge(d, cx, cy, r, heure):
         d.line([(cx + r0 * math.cos(a), cy + r0 * math.sin(a)),
                 (cx + 0.97 * r * math.cos(a), cy + 0.97 * r * math.sin(a))], fill=NAVY, width=3)
     # La grande aiguille sur le 12 (bleue), la petite sur l'heure (orange, épaisse).
-    d.line([(cx, cy), (cx, cy - 0.7 * r)], fill=BLEU, width=10)
+    d.line([(cx, cy), (cx, cy - 0.64 * r)], fill=BLEU, width=10)
     a = math.radians((heure % 12) * 30 - 90)
     d.line([(cx, cy), (cx + 0.45 * r * math.cos(a), cy + 0.45 * r * math.sin(a))], fill=ORANGE, width=20)
     d.ellipse([cx - 16, cy - 16, cx + 16, cy + 16], fill=NAVY)
@@ -298,12 +298,31 @@ def act_compter(img, d, y0, a):
             rangee(img, [e] * 10, MARGE + 130, cy - 70, 105, 118)
             rangee(img, [e] * (n - 10), MARGE + 130, cy + 70, 105, 118)
         emoji(img, "👉", W - MARGE - 400, cy, 90)
-        case(d, W - MARGE - 290, cy - 90, 180, 180)
+        hc = min(180, min(hs) * k - 22)  # les cases de deux rangées ne se touchent pas
+        case(d, W - MARGE - 290, cy - hc / 2, 180, hc)
         if CORRIGE:
             ecrit_rouge(d, W - MARGE - 200, cy, n, 180)
 
 
 def _objets_calcul(img, d, e, n1, n2, cy, signe):
+    """n1 objets, signe, n2 objets — dans la place laissée par le calcul. Au-delà de 10
+    objets, chaque groupe passe sur deux rangées de 5 (17/12 : « 9 + 3 » était minuscule)."""
+    if n1 + n2 > 10:
+        x0, x1 = MARGE + 80, W - MARGE - 760
+        pas = min(130, (x1 - x0 - 260) / (min(n1, 5) + min(n2, 5)))
+
+        def bloc(n, x):
+            for i in range(n):
+                emoji(img, e, x + pas / 2 + (i % 5) * pas, cy + (0 if n <= 5 else (i // 5 - 0.5) * pas), pas * 0.88)
+            return x + min(n, 5) * pas
+        x = bloc(n1, x0)
+        texte_centre(d, signe, x + 75, cy - 75, police("ariblk.ttf", 110), ORANGE)
+        bloc(n2, x + 150)
+        return
+    _objets_calcul_ligne(img, d, e, n1, n2, cy, signe)
+
+
+def _objets_calcul_ligne(img, d, e, n1, n2, cy, signe):
     """n1 objets, signe, n2 objets — dans la place laissée par le calcul."""
     x0, x1 = MARGE + 80, W - MARGE - 760
     pas = min(130, (x1 - x0 - 260) / (largeur_rangee(n1, 1) + largeur_rangee(n2, 1) + 0.5))
@@ -326,7 +345,7 @@ def act_ajouter(img, d, y0, a):
 
 def act_enlever(img, d, y0, a):
     """On en a n, on en enlève k (barrés en rouge) : combien il en reste ?"""
-    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "J'en enlève. Combien il en reste ?", "➖")
+    haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "J'en enlève. Combien en reste-t-il ?", "➖")
     fc = police("ariblk.ttf", 90)
     for (e, n, k), cy in zip(a["calculs"], lignes(haut, bas, len(a["calculs"]))):
         x0 = MARGE + 100
@@ -434,17 +453,18 @@ def act_formes_entoure(img, d, y0, a):
 
 def act_formes_repasse(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "maths", a["num"], "Je repasse les formes. Je dis leur nom.", "✏️")
-    cy = (haut + bas) / 2 - 40
     n = len(a["formes"])
     pas = (W - 2 * MARGE - 100) / n
     fs = police("comicbd.ttf", 76)
-    s = min(300, (bas - haut) - 160, pas * 0.62)
+    # Le bloc (forme + son nom) est centré dans la carte : le nom ne touche plus le bord.
+    s = min(290, (bas - haut) - 170, pas * 0.6)
+    cy = haut + max(20, (bas - haut - s - 140) / 2) + s / 2
     for i, k in enumerate(a["formes"]):
         cx = MARGE + 50 + pas * (i + 0.5)
         forme(d, k, cx, cy, s, GRIS_REPASSE, ep=14, pointille=True, depart=True)
         if CORRIGE:
             forme(d, k, cx, cy, s, ROUGE_CORR, ep=12)
-        texte_centre(d, NOMS_FORMES[k], cx, cy + s / 2 + 45, fs, NAVY)
+        texte_centre(d, NOMS_FORMES[k], cx, cy + s / 2 + 30, fs, NAVY)
 
 
 def act_monnaie(img, d, y0, a):
@@ -572,7 +592,7 @@ def couverture():
     margo(img, (W - wm.width * hm / wm.height) / 2, 960, hm)
     d.text((MARGE + 60, 2560), "Ce cahier appartient à :", font=police("ariblk.ttf", 80), fill=NAVY)
     d.line([(MARGE + 60, 2800), (W - MARGE - 60, 2800)], fill=NAVY, width=7)
-    texte_centre(d, "6 semaines · 24 pages · 1 diplôme !", W / 2, 2900, police("ariblk.ttf", 78), BLEU)
+    texte_centre(d, "6 semaines · 24 jours · 1 diplôme !", W / 2, 2900, police("ariblk.ttf", 78), BLEU)
     d.text((MARGE, H - 200), "eleveai.fr", font=police("ariblk.ttf", 56), fill=BLEU)
     t = "avec Ti Margo"
     f = police("ariblk.ttf", 56)
@@ -637,6 +657,11 @@ def fin_de_semaine(s):
     return img
 
 
+# Noël se signe à l'école ; les cahiers de vacances, à la maison : cahier_cp_vacances
+# remplace ce texte par « Signature : » (17/12).
+SIGNATURE = "Signature du prof :"
+
+
 def diplome():
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
@@ -653,10 +678,10 @@ def diplome():
     texte_centre(d, "J'ai travaillé pendant 6 semaines.", W / 2, 2300, police("ariblk.ttf", 90), VERT_FONCE)
     texte_centre(d, "Je suis fier, je suis fière de moi !", W / 2, 2430, police("ariblk.ttf", 90), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
-    d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.text((W / 2 - 100, 2700), SIGNATURE, font=police("arialbd.ttf", 64), fill=NAVY)
     d.line([(W / 2 - 100, 2950), (W - MARGE - 80, 2950)], fill=NAVY, width=5)
     d.text((W / 2 - 100, 3020), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 + 120, 3085), (W - MARGE - 80, 3085)], fill=NAVY, width=5)
+    d.line([(W / 2 + 120, 3085), (W - 470, 3085)], fill=NAVY, width=5)  # s'arrête avant l'étoile
     return img
 
 
@@ -731,7 +756,7 @@ JOURS = [
       tracer("ma", "mi")),
     J(3, 3, "Tu deviens très fort !",
       entoure("triangle", "rond triangle carre triangle rond carre triangle carre rond triangle carre rond"),
-      ajouter(("🍒", 6, 4), ("🐣", 8, 1)),
+      ajouter(("🍊", 6, 4), ("🐣", 8, 1)),
       tracer("mo", "mu")),
     J(3, 4, "Bravo pour tes efforts !",
       repasse("rectangle rond triangle carre"),

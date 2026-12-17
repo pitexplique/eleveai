@@ -262,7 +262,7 @@ def expr(d, x, cy, s, taille, rep=None, dessiner=True, nom="ariblk.ttf", couleur
         elif FRAC.match(tok):
             m = FRAC.match(tok)
             ff = police(nom, round(taille * 0.78))
-            cc = max(taille * 1.1, 96)
+            cc = max(taille * 1.1, 76)
             larg_ = []
             k_ = 0
             for g in m.groups():
@@ -392,6 +392,10 @@ def act_trous(img, d, y0, a):
     unite = (bas - haut) / sum(poids)
     col = larg / cols
     taille = min(taille_pour(d, s, 80, col - 50) for s, _ in items)
+    # Les cases d'une ligne ne touchent pas celles de la ligne d'après.
+    taille = min(taille, int(unite * 0.9 / 1.45))
+    if max(poids) > 1:
+        taille = min(taille, int((unite * 1.7 / 2 - 24) / 1.1))
     y = haut
     for r in range(rangs):
         cy = y + unite * poids[r] / 2
@@ -421,9 +425,9 @@ def act_choix(img, d, y0, a):
         dx = 0
         if len(it) > 3:  # un petit dessin à gauche (solide ou emoji)
             if it[3] in ("cube", "pave", "cylindre", "pyramide", "boule", "cone"):
-                _solide(d, it[3], x0 + 80, cy, 150)
+                _solide(d, it[3], x0 + 80, cy, min(150, (bas - haut) / len(a["items"]) * 0.95))
             else:
-                emoji(img, it[3], x0 + 80, cy, 120)
+                emoji(img, it[3], x0 + 80, cy, min(120, (bas - haut) / len(a["items"]) * 0.8))
             dx = 190
         ligne_choix(d, x0 + dx, cy, larg - dx, q, options, bon, taille=t_unif)
 
@@ -505,6 +509,8 @@ def act_fig(img, d, y0, a):
     poids = [1.3 if isinstance(q, dict) else (1.8 if haute(q[0]) else 1) for q in a["lignes"]]
     unite = (bas - haut) / sum(poids)
     tl = min([taille_pour(d, q[0], 72, larg) for q in a["lignes"] if not isinstance(q, dict)] or [72])
+    if any(not isinstance(q, dict) and "☐/☐" in q[0] for q in a["lignes"]):  # deux fractions à écrire ne se touchent pas
+        tl = min(tl, int((unite * 1.8 / 2 - 26) / 1.1))
     y = haut
     for q, p in zip(a["lignes"], poids):
         cy = y + unite * p / 2
@@ -616,15 +622,16 @@ def d_para(img, d, box, p):
 
 def d_triangle_angles(img, d, box, p):
     x0, y0, x1, y1 = box
-    A, B = (x0 + 80, y1 - 90), (x1 - 60, y1 - 90)
-    # C placé pour que les angles dessinés soient les vrais.
+    A, B = (x0 + 80, y1 - 62), (x1 - 60, y1 - 62)
+    # C placé pour que les angles dessinés soient les VRAIS : si c'est trop haut, on
+    # réduit tout le triangle (⛔ jamais l'écraser : 50° se lisait 37°).
     a, b = math.radians(p["A"]), math.radians(p["B"])
-    base = B[0] - A[0]
+    haut_par_base = math.tan(a) * math.tan(b) / (math.tan(a) + math.tan(b))
+    base = min(B[0] - A[0], (A[1] - y0 - 70) / haut_par_base)
+    mil = (A[0] + B[0]) / 2
+    A, B = (mil - base / 2, A[1]), (mil + base / 2, B[1])
     t = base * math.tan(b) / (math.tan(a) + math.tan(b))
     C = (A[0] + t, A[1] - t * math.tan(a))
-    if C[1] < y0 + 60:  # trop haut : on écrase
-        k = (A[1] - y0 - 60) / (A[1] - C[1])
-        C = (C[0], A[1] - (A[1] - C[1]) * k)
     d.polygon([A, B, C], fill=(240, 253, 250))
     d.line([A, B, C, A], fill=NAVY, width=8, joint="curve")
     _arc_angle(d, A, B, C, texte=f"{p['A']}°", couleur=NAVY)
@@ -659,7 +666,7 @@ def d_barres(img, d, box, p):
 
 def d_graphe(img, d, box, p):
     x0, y0, x1, y1 = box
-    gx0, gx1, gy0, gy1 = x0 + 120, x1 - 30, y0 + 100, y1 - 90
+    gx0, gx1, gy0, gy1 = x0 + 120, x1 - 30, y0 + 100, y1 - 105
     xm, ym = p["xmax"], p["ymax"]
     X = lambda v: gx0 + v / xm * (gx1 - gx0)  # noqa: E731
     Y = lambda v: gy1 - v / ym * (gy1 - gy0)  # noqa: E731
@@ -673,7 +680,7 @@ def d_graphe(img, d, box, p):
             d.text((gx0 - 14, Y(v)), str(v), font=fl, fill=NAVY, anchor="rm")
     d.line([(gx0, gy0 - 30), (gx0, gy1), (gx1 + 20, gy1)], fill=NAVY, width=6)
     d.text((x0 + 5, y0), p["y"], font=police("arialbd.ttf", 40), fill=GRIS)
-    d.text((gx1 + 10, gy1 + 60), p["x"], font=police("arialbd.ttf", 40), fill=GRIS, anchor="rm")
+    d.text((gx1 + 10, gy1 + 80), p["x"], font=police("arialbd.ttf", 40), fill=GRIS, anchor="rm")
     pts = [(X(a), Y(b)) for a, b in p["points"]]
     d.line(pts, fill=BLEU, width=10, joint="curve")
     for q in pts:
@@ -711,9 +718,15 @@ def d_tuiles(img, d, box, p):
 
 def d_sac(img, d, box, p):
     x0, y0, x1, y1 = box
-    S6.sac(d, (x0 + x1) / 2, (y0 + y1) / 2 - 10, p["billes"])
+    # Le sac est dessiné à part puis réduit : la légende tient DESSOUS, hors du sac.
+    place = y1 - y0 - (70 if p.get("legende") else 0)
+    tmp = Image.new("RGB", (500, 190 + 125 * math.ceil(sum(n for _, n in p["billes"]) / 3)), N.COULEUR_MATIERE["donnees"][1])
+    S6.sac(ImageDraw.Draw(tmp), 250, tmp.height / 2, p["billes"])
+    k = min(1, place / tmp.height)
+    tmp = tmp.resize((round(tmp.width * k), round(tmp.height * k)), Image.LANCZOS)
+    img.paste(tmp, (round((x0 + x1 - tmp.width) / 2), round(y0 + (place - tmp.height) / 2)))
     if p.get("legende"):
-        _texte_dans(d, x0, x1, y1 - 60, [p["legende"]], taille=42, couleur=GRIS)
+        _texte_dans(d, x0, x1, y1 - 62, [p["legende"]], taille=42, couleur=NAVY)
 
 
 def d_emoji(img, d, box, p):
@@ -786,7 +799,7 @@ def _figure(img, d, fg, zone, fl):
                     d.text(((pts[1][0] + pts[2][0]) / 2 + 16, (pts[1][1] + pts[2][1]) / 2), bas_t[3], font=fl,
                            fill=NAVY, anchor="lm")
     else:
-        _solide(d, k, cx, cy - 30, min(x1 - x0, y1 - y0) * 0.95)
+        _solide(d, k, cx, cy - 22, min(x1 - x0, y1 - y0) * 0.8)
         _texte_dans(d, x0, x1, y1 - 50, fg["cotes"], taille=44)
     texte_centre(d, fg["nom"], cx, y0 - 62, police("ariblk.ttf", 46), VERT_FONCE)
 
@@ -1249,7 +1262,7 @@ JOURS = [
              "y": "batterie (%)"},
             ("Au bout de 4 h : ☐ %", [interp(BATTERIE, 4)]),
             ("Elle est à 30 % au bout de ☐ h", [antecedent(BATTERIE, 30)]),
-            ("De 4 h à 6 h, elle perd ☐ %", [interp(BATTERIE, 4) - interp(BATTERIE, 6)]),
+            ("De 4 h à 6 h, elle perd ☐ points", [interp(BATTERIE, 4) - interp(BATTERIE, 6)]),
             rappel="Rappel : je pars de l'axe du bas, je monte jusqu'à la courbe, je lis à gauche.",
             h_dessin=700, larg_dessin=1050),
         trous("nombres", "⚡", "Je calcule les puissances.",
@@ -1269,7 +1282,7 @@ JOURS = [
               (f"{STUDIO} = {STUDIO_PRIX} → 2x = ☐ → x = ☐",
                [STUDIO_PRIX - lin(STUDIO)[1], resout(STUDIO, STUDIO_PRIX)]),
               cols=1, rappel="Rappel : j'enlève (ou j'ajoute) la même chose des deux côtés, puis je divise."),
-        trous("fractions", "🎼", "Je simplifie, j'écris autrement.",
+        trous("fractions", "🎼", "Je simplifie au maximum, j'écris autrement.",
               cf("12/18"), cf("15/20"), c("3/4"), ("2/5 = ☐/10", [F(2, 5) * 10]),
               rappel="Rappel : simplifier, c'est diviser en haut et en bas par le même nombre.")),
     # Boss : prop_pourcentages (coefficient) ; prop_ratio ; grandeurs (revenus par écoute)
@@ -1278,7 +1291,7 @@ JOURS = [
               (f"30 % de {BILLET} = ☐ €", [pct(PREVENTE, BILLET)]),
               ("Prix en prévente : ☐ €", [BILLET - pct(PREVENTE, BILLET)]),
               ("Baisser de 30 % = × ☐", [1 - F(PREVENTE, 100)]), ("Augmenter de 10 % = × ☐", [1 + F(10, 100)]),
-              rappel="Rappel : baisser de 30 %, il reste 70 %, donc × 0,7."),
+              rappel="Rappel : baisser de 20 %, il reste 80 %, donc × 0,8."),
         trous("probleme", "🎸", "Je partage selon un ratio.",
               ("Nombre de parts : ☐", [sum(RATIO)]), ("Une part : ☐ €", [F(GAIN, sum(RATIO))]),
               ("Léa : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[0]]), ("Sam : ☐ €", [F(GAIN, sum(RATIO)) * RATIO[1]]),
@@ -1288,7 +1301,7 @@ JOURS = [
               ("1 000 écoutes = ☐ €", [ECOUTE_EUR * 1000]),
               ("1 million d'écoutes = ☐ €", [ECOUTE_EUR * 10 ** 6]),
               ("Pour gagner 100 € : ☐ écoutes", [100 / ECOUTE_EUR]),
-              cols=1, rappel="Rappel : 1 000 × 0,004 = 4. Pour 100 €, je divise : 100 ÷ 0,004.")),
+              cols=1, rappel="Rappel : 100 × 0,004 = 0,4. Pour 100 €, je divise : 100 ÷ 0,004.")),
 
     # ── Monde 2 : jeux vidéo ──
     # relatif_operation (points de vie) ; reperage (repère du plan) ; proba_experience
@@ -1317,7 +1330,7 @@ JOURS = [
               ("398 × 21 ≈", OPTS_398, OPTS_398.index(fmt(400 * 20))),
               ("Nombre d'habitants sur Terre :", ["8 millions", "8 milliards"], 1),
               ("1 nanomètre (nm) =", ["un milliardième de m", "mille m"], 0),
-              rappel="Rappel : nano = un milliardième ; giga = un milliard."),
+              rappel="Rappel : milli = un millième ; micro = un millionième ; nano = 1 000 fois plus petit que micro."),
         {"type": "q4_translation", "consigne": "Je fais glisser le vaisseau en suivant la flèche.", "picto": "🕹️",
          "cols": 16, "rangs": 6, "vecteur": (9, 1), "depart": (1, 5),
          "sprite": {(1, 2): "violet", (2, 1): "violet", (2, 2): "violet", (2, 3): "violet", (3, 2): "jaune",
@@ -1330,7 +1343,7 @@ JOURS = [
               ("Aire : ☐ cm² avant, ☐ cm² après", [10 * 15, (10 * 2) * (15 * 2)]),
               ("L'aire est multipliée par ☐", [F((10 * 2) * (15 * 2), 10 * 15)]),
               cols=1, intro="Ma capture fait 10 cm sur 15 cm. Je l'imprime × 2.",
-              rappel="Rappel : longueurs × 2, aires × 2 × 2 = × 4."),
+              rappel="Rappel : longueurs × 3 → aires × 3 × 3 = × 9."),
         tableau("donnees", "🪙", "Le jeu lance une pièce : la fréquence de pile.",
                 [("Lancers", [n for n, _ in PIECE]), ("Pile", [p for _, p in PIECE]),
                  ("Fréquence", [F(p, n) for n, p in PIECE])],
@@ -1352,11 +1365,11 @@ JOURS = [
               ("23 est un nombre premier.", ["vrai", "faux"], oui_non(premier(23))),
               ("91 est un nombre premier.", ["vrai", "faux"], oui_non(premier(91))),
               rappel="Rappel : divisible par 3 si la somme des chiffres l'est. Premier : 2 diviseurs, 1 et lui."),
-        trous("nombres", "🔢", "Je divise, je décompose.",
+        trous("nombres", "🔢", "Je divise, je décompose en facteurs premiers.",
               ("47 = 6 × ☐ + ☐", list(divmod(47, 6))), ("100 = 7 × ☐ + ☐", list(divmod(100, 7))),
               ("60 = 2 × 2 × ☐ × ☐", facteurs(60)[2:]), ("42 = 2 × ☐ × ☐", facteurs(42)[1:]),
               ("Diviseurs de 18 : ▭", [diviseurs(18)]),
-              rappel="Rappel : 47 ÷ 6 → 6 × 7 = 42, il reste 5."),
+              rappel="Rappel : 50 ÷ 8 → 8 × 6 = 48, il reste 2."),
         programme("Le mot de passe : je joue le programme.", "résultat", [5, 8, 10], *PROG_HACK,
                   rappel="Rappel : > veut dire « plus grand que ». 20 > 20 est faux !", picto="💻")),
 
@@ -1368,7 +1381,7 @@ JOURS = [
               ("9 lancers francs sur 10 = ☐ %", [F(9, 10) * 100]),
               ("60 % de réussite sur 30 tirs = ☐ paniers", [pct(60, 30)]),
               ("2 paniers à 3 pts, 5 à 2 pts, 4 lancers francs = ☐ pts", [2 * 3 + 5 * 2 + 4 * 1]),
-              cols=1, rappel="Rappel : 12 sur 20 = 12 ÷ 20 = 0,6 = 60 %."),
+              cols=1, rappel="Rappel : 7 sur 20 = 7 ÷ 20 = 0,35 = 35 %."),
         fig("donnees", "📋", "Mes points sur 5 matchs.", "tuiles",
             {"emoji": "⛹️", "titre": "Points marqués à chaque match", "valeurs": POINTS},
             ("Moyenne : ☐ pts", [F(sum(POINTS), len(POINTS))]),
@@ -1416,7 +1429,7 @@ JOURS = [
             h_dessin=560, larg_dessin=820),
         trous("fractions", "🍕", "Je calcule avec les fractions.",
               cf("1/4 + 2/4"), cf("1/2 + 1/4"), cf("2/3 + 1/6"), cf("2/3 × 3/5"),
-              rappel="Rappel : pour additionner, même dénominateur (1/2 = 2/4). Pour multiplier : haut × haut, bas × bas.")),
+              rappel="Rappel : pour +, même dénominateur ; pour ×, haut × haut, bas × bas. Je simplifie à la fin.")),
     # Boss : litteral_identite_remarquable ; litteral_factorisation ; equation_resolution (problème)
     NIV(3, 4, "le MVP",
         trous("algebre", "🏆", "Les identités remarquables.",
@@ -1465,7 +1478,7 @@ JOURS = [
                  "q": [("V = ☐ cm³", F(30 * 4, 3))]},
                 {"nom": "Cylindre", "forme": "cylindre", "cotes": ["r = 2 cm, h = 5 cm"],
                  "q": [("V ≈ ☐ cm³", round(3.14 * 2 * 2 * 5))]},
-                rappel="Rappel : pyramide = base × hauteur ÷ 3 ; cylindre = 3,14 × r × r × h."),
+                rappel="Rappel : pyramide = base × hauteur ÷ 3 ; cylindre = 3,14 × r × r × h (à l'unité près)."),
         choix("geometrie", "🧊", "J'entoure la bonne réponse.",
               ("Pavé coupé parallèlement à une face :", ["rectangle", "triangle"], 0, "pave"),
               ("Cylindre coupé parallèlement à la base :", ["carré", "cercle"], 1, "cylindre"),
@@ -1490,15 +1503,15 @@ JOURS = [
             {"donnees": ["AB = 7 cm   BC = 4 cm", "AO = 5 cm"]},
             ("CD = ☐ cm", [7]), ("AD = ☐ cm", [4]), ("AC = ☐ cm", [2 * 5]),
             Q("Les diagonales se coupent en leur :", ["milieu", "sommet"], 0),
-            rappel="Rappel : côtés opposés de même longueur ; les diagonales se coupent en leur milieu.",
+            rappel="Rappel : côtés opposés de même longueur ; AO = OC et BO = OD.",
             h_dessin=600, larg_dessin=900),
         tableau("grandeurs", "🏄", "Location de planche : 3 h payées 27 €.",
                 [("Heures", [3, 1, 5, 8]), ("Prix (€)", [27, F(27, 3), 5 * F(27, 3), 8 * F(27, 3)])],
                 caches=[(1, 1), (1, 2), (0, 3)],
-                rappel="Rappel : je passe par 1 h : 27 ÷ 3 = 9 € de l'heure.")),
+                rappel="Rappel : je passe par 1 h : je divise le prix par le nombre d'heures.")),
     # Boss final : pythagore (réciproque) ; algo_programmation ; equation_resolution (avec distributivité)
     NIV(4, 4, "le roi du spot",
-        fig("geometrie", "🦈", "L'aileron de la planche : triangle rectangle ?", "rectangle",
+        fig("geometrie", "🏄", "L'aileron de la planche : triangle rectangle ?", "rectangle",
             {"ab": 8, "ac": 6, "droit": False, "labels": {"AB": "8 cm", "AC": "6 cm", "BC": "10 cm"}},
             ("10^2 = ☐ et 6^2 + 8^2 = ☐", [ev("10^2"), ev("6^2 + 8^2")]),
             Q("Le triangle est rectangle ?", ["oui", "non"], oui_non(ev("10^2") == ev("6^2 + 8^2"))),
@@ -1578,7 +1591,7 @@ def planches_corrige(faits, premier_numero):
     avec la page « niveau » du jeu au lieu de la page « jour »)."""
     corrige_allume(True)
     try:
-        petites = [numero_de_page(page_niveau(j), n).resize((1150, 1627), Image.LANCZOS) for n, j in faits]
+        petites = [numero_de_page(page_niveau(j), n).resize((1110, 1570), Image.LANCZOS) for n, j in faits]
     finally:
         corrige_allume(False)
     feuilles = []
@@ -1587,10 +1600,10 @@ def planches_corrige(faits, premier_numero):
         d = ImageDraw.Draw(img)
         texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), ROUGE_CORR)
         for i, p in enumerate(petites[k:k + 4]):
-            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            x, y = 85 + (i % 2) * 1200, 165 + (i // 2) * 1595
             img.paste(p, (x, y))
-            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
-        numero_de_page(img, premier_numero + len(feuilles), cy=H - 50)
+            d.rectangle([x, y, x + 1110, y + 1570], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + len(feuilles))  # la pastille entière, sous les vignettes
         feuilles.append(img)
     return feuilles
 
@@ -1701,10 +1714,10 @@ def diplome():
                  VERT_FONCE)
     texte_centre(d, "La 3e peut venir.", W / 2, 2420, police("ariblk.ttf", 92), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
-    d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 - 100, 2920), (W - MARGE - 120, 2920)], fill=NAVY, width=5)
-    d.text((W / 2 - 100, 3020), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 + 120, 3080), (W - MARGE - 120, 3080)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2660), "Signature :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 - 100, 2860), (W - MARGE - 120, 2860)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2930), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 + 120, 2990), (W - MARGE - 120, 2990)], fill=NAVY, width=5)
     return img
 
 
@@ -1725,7 +1738,7 @@ def cahier():
         if j["jour"] == NPM:
             pages.append(enregistrer(numero_de_page(fin_de_monde(j["sem"]), len(pages) + 1), f"monde-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige(CLASSE, len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, CLASSE, enregistrer, grand=True)
     corr_ = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr_.append(enregistrer(CP.page_coach(CLASSE, len(corr_) + 1), "zz-coach"))
     corr_[0].save(SORTIE / f"corrige-{CLASSE}.pdf", "PDF", resolution=200, quality=80, save_all=True,

@@ -4,9 +4,9 @@ import { ArrowLeft, Download, Heart, Printer, Sparkles } from "lucide-react";
 import LienPrefetchSurvol from "@/components/LienPrefetchSurvol";
 
 export const metadata: Metadata = {
-  title: "Cahiers de vacances à imprimer (PDF gratuit) — du CP au Bac",
+  title: "Cahiers de vacances à imprimer (PDF gratuit) — de la maternelle au Bac",
   description:
-    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. Du CP au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer, 100 % maths, de la Grande section à la 3e et pour Noël.",
+    "Les cahiers de vacances gratuits d'EleveAI, à imprimer : une page par jour pendant 6 semaines (maths, français, vocabulaire, gestes numériques et défis), avec les corrigés. De la maternelle au Bac, avec Ti Margo le margouillat, et des cahiers PDF prêts à imprimer, 100 % maths, de la Petite section à la 3e et pour Noël.",
   keywords: [
     "cahier de vacances à imprimer",
     "cahier de vacances PDF gratuit",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Cahiers de vacances à imprimer (PDF gratuit) — EleveAI",
     description:
-      "Une page par jour : maths, français, vocabulaire et défis, à imprimer avec les corrigés. Du CP au Bac, avec Ti Margo.",
+      "Une page par jour : maths, français, vocabulaire et défis, à imprimer avec les corrigés. De la maternelle au Bac, avec Ti Margo.",
     url: "/cahier-vacances",
     type: "website",
     siteName: "EleveAI",
@@ -59,6 +59,18 @@ const PDFS = [
     duree: "24 jours · 33 pages",
   },
   {
+    id: "ps-pdf", img: "/cahier-vacances/ps/apercu.webp", href: "/cahier-vacances/ps/mon-cahier-de-vacances-ps.pdf", emoji: "🐰",
+    grad: "from-pink-400 to-rose-600", niveau: "Petite section · 3 ans", titre: "Mon cahier de Petite section",
+    texte: "Un, deux, trois, les formes, les colliers, le jour et la nuit : deux petits jeux par page, de très grands dessins, l'adulte lit la consigne.",
+    duree: "15 jours · corrigé en ligne · 23 pages",
+  },
+  {
+    id: "ms-pdf", img: "/cahier-vacances/ms/apercu.webp", href: "/cahier-vacances/ms/mon-cahier-de-vacances-ms.pdf", emoji: "🦆",
+    grad: "from-cyan-500 to-blue-700", niveau: "Moyenne section · 4 ans", titre: "Mon cahier de Moyenne section",
+    texte: "Compter jusqu'à 6, repasser les chiffres, les triangles, la balance, les petits problèmes : deux jeux par page, l'adulte lit la consigne.",
+    duree: "15 jours · corrigé en ligne · 23 pages",
+  },
+  {
     id: "gs-pdf", img: "/cahier-vacances/gs/apercu.webp", href: "/cahier-vacances/gs/mon-cahier-de-vacances-gs.pdf", emoji: "🐞",
     grad: "from-lime-500 to-emerald-700", niveau: "Grande section · vers le CP", titre: "Mon cahier de Grande section",
     texte: "Compter jusqu'à 10, les dés, les formes, les colliers, la balance : des pictos, l'adulte lit la consigne.",
@@ -68,55 +80,55 @@ const PDFS = [
     id: "cp-pdf", img: "/cahier-vacances/cp/apercu.webp", href: "/cahier-vacances/cp/mon-cahier-de-vacances-cp.pdf", emoji: "🌻",
     grad: "from-sky-500 to-blue-700", niveau: "Élèves de CP · vers le CE1", titre: "Mon cahier du CP",
     texte: "Un badge par jour : calculs, doubles, l'heure, les euros, les sons, de petites histoires et la cursive.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "ce1-pdf", img: "/cahier-vacances/ce1/apercu.webp", href: "/cahier-vacances/ce1/mon-cahier-de-vacances-ce1.pdf", emoji: "🎲",
     grad: "from-orange-400 to-rose-600", niveau: "Élèves de CE1 · vers le CE2", titre: "Mon cahier du CE1",
     texte: "Nombres jusqu'à 1 000, calcul posé, doubles et moitiés, l'heure, les euros, les longueurs et les figures.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "ce2-pdf", img: "/cahier-vacances/ce2/apercu.webp", href: "/cahier-vacances/ce2/mon-cahier-de-vacances-ce2.pdf", emoji: "🧩",
     grad: "from-lime-500 to-green-700", niveau: "Élèves de CE2 · vers le CM1", titre: "Mon cahier du CE2",
     texte: "Animaux, sport, énigmes : nombres jusqu'à 10 000, opérations posées, tables, fractions, mesures, symétrie.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "cm1-pdf", img: "/cahier-vacances/cm1/apercu.webp", href: "/cahier-vacances/cm1/mon-cahier-de-vacances-cm1.pdf", emoji: "🧭",
     grad: "from-teal-500 to-cyan-700", niveau: "Élèves de CM1 · vers le CM2", titre: "Mon cahier du CM1",
     texte: "3 expéditions : grands nombres, décimaux, fractions, mesures, géométrie et données.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "cm2-pdf", img: "/cahier-vacances/cm2/apercu.webp", href: "/cahier-vacances/cm2/mon-cahier-de-vacances-cm2.pdf", emoji: "🕵️",
     grad: "from-slate-600 to-indigo-800", niveau: "Élèves de CM2 · vers la 6e", titre: "Mon cahier du CM2",
     texte: "3 missions d'agent secret : nombres, fractions, calcul, proportionnalité, mesures, géométrie et codes à décoder.",
-    duree: "15 jours · corrigé en ligne · 22 pages",
+    duree: "15 jours · corrigé en ligne · 23 pages",
   },
   {
     id: "6e-pdf", img: "/cahier-vacances/6e-maths/apercu.webp", href: "/cahier-vacances/6e-maths/mon-cahier-de-vacances-6e.pdf", emoji: "🎮",
     grad: "from-violet-500 to-purple-700", niveau: "6e · reprendre confiance", titre: "Mon cahier de 6e",
     texte: "Comme un jeu vidéo : fractions, chances, symétrie en pixel art, tables, divisions, Scratch, cubes en 3D.",
-    duree: "21 niveaux · corrigé en ligne · 28 pages",
+    duree: "21 niveaux · corrigé en ligne · 29 pages",
   },
   {
     id: "5e-pdf", img: "/cahier-vacances/5e/apercu.webp", href: "/cahier-vacances/5e/mon-cahier-de-vacances-5e.pdf", emoji: "🧱",
     grad: "from-amber-500 to-orange-700", niveau: "Élèves de 5e · vers la 4e", titre: "Mon cahier de 5e",
     texte: "4 mondes, 4 boss : jeu vidéo, surf à La Réunion, basket et musique. Relatifs, fractions, pourcentages, calcul littéral, angles, symétrie centrale, volumes et Scratch.",
-    duree: "16 niveaux · corrigé en ligne · 24 pages",
+    duree: "16 niveaux · corrigé en ligne · 25 pages",
   },
   {
     id: "4e-pdf", img: "/cahier-vacances/4e/apercu.webp", href: "/cahier-vacances/4e/mon-cahier-de-vacances-4e.pdf", emoji: "🎧",
     grad: "from-pink-500 to-rose-700", niveau: "Élèves de 4e · vers la 3e", titre: "Mon cahier de 4e",
     texte: "4 mondes, 4 boss : musique, jeux vidéo, basket et surf à La Réunion. Puissances, équations, Pythagore, Thalès, cosinus, pourcentages, stats et probas.",
-    duree: "16 niveaux · corrigé en ligne · 24 pages",
+    duree: "16 niveaux · corrigé en ligne · 25 pages",
   },
   {
     id: "3e-pdf", img: "/cahier-vacances/3e/apercu.webp", href: "/cahier-vacances/3e/mon-cahier-de-vacances-3e.pdf", emoji: "🏄",
     grad: "from-sky-700 to-slate-900", niveau: "Élèves de 3e · vers la seconde", titre: "Mon cahier de 3e",
     texte: "Mission brevet en 4 missions : surf à La Réunion, basket, musique et jeux vidéo. Pythagore, Thalès, trigo, équations, fonctions, volumes, stats et probas.",
-    duree: "16 jours · corrigé en ligne · 24 pages",
+    duree: "16 jours · corrigé en ligne · 25 pages",
   },
 ];
 
@@ -144,7 +156,7 @@ export default function CahiersVacancesIndexPage() {
         <header className="mt-8 text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-amber-700">
             <Sparkles className="h-4 w-4" />
-            À imprimer · gratuit · de la Grande section au Bac
+            À imprimer · gratuit · de la Petite section au Bac
           </p>
           <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
             Les cahiers de vacances EleveAI
@@ -214,6 +226,12 @@ export default function CahiersVacancesIndexPage() {
               maintenant ? » → QR du Coach (utm_source=cahier) : cahier → corrigé → Coach. */}
           <p className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-1 text-sm font-semibold text-slate-600">
             <span>Les corrigés, pour les parents :</span>
+            {["ps", "ms"].map((c) => (
+              <a key={c} href={`/cahier-vacances/${c}/corrige-${c}.pdf`} target="_blank" rel="noopener"
+                className="underline decoration-pink-400 underline-offset-4 hover:text-pink-700">
+                {c.toUpperCase()}
+              </a>
+            ))}
             <a href="/cahier-vacances/gs/corrige-gs.pdf" target="_blank" rel="noopener"
               className="underline decoration-lime-500 underline-offset-4 hover:text-lime-700">
               GS

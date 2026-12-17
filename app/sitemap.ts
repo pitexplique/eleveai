@@ -45,7 +45,7 @@ const LASTMOD_EXPLORER = new Date("2026-07-02");
 const LASTMOD_CORE    = new Date("2026-06-25");
 const LASTMOD_CAHIERS = new Date("2026-06-29");
 // 15/12 : le hub /cahier-vacances présente les cahiers PDF (Noël, CP → 3e) en cartes illustrées.
-const LASTMOD_CAHIERS_PDF = new Date("2026-12-15");
+const LASTMOD_CAHIERS_PDF = new Date("2026-12-17");
 const LASTMOD_974     = new Date("2026-07-02");
 const LASTMOD_JEUX    = new Date("2026-07-05");
 const LASTMOD_FICHES  = new Date("2026-07-11");
@@ -1530,6 +1530,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // (à tenir ensemble) ; corrigés plus bas : c'est le cahier qu'on veut voir sortir.
   const CAHIERS_PDF: [string, string | null][] = [
     ["noel-ulis/mon-cahier-de-noel.pdf", null],
+    ["ps/mon-cahier-de-vacances-ps.pdf", "ps/corrige-ps.pdf"],
+    ["ms/mon-cahier-de-vacances-ms.pdf", "ms/corrige-ms.pdf"],
     ["gs/mon-cahier-de-vacances-gs.pdf", "gs/corrige-gs.pdf"],
     ["cp/mon-cahier-de-vacances-cp.pdf", "cp/corrige-cp.pdf"],
     ["ce1/mon-cahier-de-vacances-ce1.pdf", "ce1/corrige-ce1.pdf"],

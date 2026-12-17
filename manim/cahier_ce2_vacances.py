@@ -325,7 +325,7 @@ def act_table(img, d, y0, a):
     ys = N.lignes(haut, bas, 5)
     for i, k in enumerate(a["ordre"]):
         c, r = divmod(i, 5)
-        ligne(d, MARGE + 90 + c * col, ys[r], f"{n_} × {k} = ☐", f, reps=[n_ * k])
+        ligne(d, MARGE + 90 + c * col, ys[r], f"{n_} × {k} = ☐", f, reps=[n_ * k], case_h=96)
 
 
 def _quadrillage(d, x0, y0, cols, rangs, c, couleur=(190, 205, 225)):
@@ -350,7 +350,9 @@ def act_pose(img, d, y0, a):
         x0 = MARGE + 50 + zone * k + (zone - nc * c) / 2
         yr = haut + (bas - haut - 90 - 3.6 * c) / 2  # la ligne des retenues (petite)
         yg = yr + 0.6 * c
-        _quadrillage(d, x0, yr, nc, 1, c * 0.6, couleur=(225, 232, 242))
+        # Les cases des retenues : une au-dessus de chaque colonne de chiffres.
+        for i in range(1, nc):
+            d.rectangle([x0 + i * c, yr, x0 + (i + 1) * c, yg], fill=BLANC, outline=(150, 170, 200), width=3)
         _quadrillage(d, x0, yg, nc, 3, c)
 
         def chiffre(col, row, t, couleur=NAVY):
@@ -373,9 +375,11 @@ def act_partage(img, d, y0, a):
     ys = N.lignes(haut, bas, len(a["lignes"]))
     fe = police("ariblk.ttf", 70)
     for (e, total, parts, qui, chacun), cy in zip(a["lignes"], ys):
-        pas = min(92, 1400 / total)
+        tq = f"pour {parts} {qui}"
+        # La rangée laisse la place au texte : « pour 4 phoques » reste dans la carte.
+        pas = min(92, (W - 2 * MARGE - 110 - 40 - 130 - d.textlength(tq, font=fe)) / total)
         x = N.rangee(img, [e] * total, MARGE + 110 + pas / 2, cy - 75, pas * 0.86, pas, groupe=100)
-        d.text((x + 40, cy - 75), f"pour {parts} {qui}", font=fe, fill=NAVY, anchor="lm")
+        d.text((x + 40, cy - 75), tq, font=fe, fill=NAVY, anchor="lm")
         ligne(d, MARGE + 110, cy + 80, f"{chacun} ☐ .   {total} ÷ {parts} = ☐", police("ariblk.ttf", 70),
               reps=[valeur(f"{total} ÷ {parts}")] * 2)
 
@@ -564,7 +568,7 @@ def act_perimetre(img, d, y0, a):
     figs = a["figures"]
     pas = (W - 2 * MARGE) / len(figs)
     fl = police("arialbd.ttf", 54)
-    k = min(min((pas - 330) / (max(p[0] for p in _cotes(f_)[0]) - min(p[0] for p in _cotes(f_)[0])),
+    k = min(min((pas - 400) / (max(p[0] for p in _cotes(f_)[0]) - min(p[0] for p in _cotes(f_)[0])),
                 (bas - haut - 360) / (max(p[1] for p in _cotes(f_)[0]) - min(p[1] for p in _cotes(f_)[0])))
             for f_ in figs)
     for i, fig in enumerate(figs):
@@ -826,7 +830,7 @@ JOURS = [
     JD(1, 1, "le dresseur de nombres",
        lettres(1250, 3408, 7090),
        calc("4 × 5", "3 × 7", "5 × 8", "2 × 9", "4 × 6", "3 × 9", consigne="Je calcule. Je pense aux tables."),
-       chiffres("1 250", "3 408")),
+       chiffres("2 640", "5 307")),
     # C addition et soustraction posées · N suites · P problème de comparaison
     JD(1, 2, "le roi des retenues",
        pose("356 + 478", "605 − 247", "1248 + 2375"),
@@ -863,20 +867,20 @@ JOURS = [
     JD(2, 2, "le coureur",
        droite(0, 10000, 1000, [0, 5000, 10000], (3000, "🏃"), (8000, "🚴"),
               consigne="La course de 10 km : j'écris les mètres de chacun."),
-       convertir(("1 m", "cm"), ("3 m", "cm"), ("2 km", "m"), ("1 m 50 cm", "cm"), ("4 cm", "mm"),
+       convertir(("5 m", "cm"), ("3 m", "cm"), ("2 km", "m"), ("1 m 50 cm", "cm"), ("4 cm", "mm"),
                  ("1 km 200 m", "m"), consigne="Je convertis les longueurs."),
        heure((9, 0, "🏁"), (9, 40, "🏃"), (10, 25, "🏅"))),
     # G angles droits · M périmètre · P multiplication (groupes égaux)
     JD(2, 3, "l'arbitre",
        angles((90, 10), (60, 0), (90, 205), (130, 25), (45, 100)),
        perimetre(("rectangle", 9, 5), ("triangle", 6, 5, 4), ("carre", 4),
-                 consigne="Je calcule le tour de chaque terrain (le périmètre)."),
+                 consigne="Je calcule le périmètre (le tour) de chaque figure."),
        probleme("⚽", "Une équipe de foot a 11 joueurs. Au tournoi, il y a 4 équipes. "
                      "Combien de joueurs en tout ?", "joueurs", "11 × 4")),
     # C soustraction et multiplication posées · M durées (h → min) · N écrire les nombres (calligraphie)
     JD(2, 4, "le marathonien",
        pose("736 − 458", "214 × 3", "128 × 4"),
-       probleme("🏃", "Lina court un marathon. Elle court pendant 3 heures et 20 minutes. "
+       probleme("🏃", "La maman de Lina court un marathon. Elle court pendant 3 heures et 20 minutes. "
                      "Combien de minutes court-elle en tout ? (1 h = 60 min)", "min", "3 × 60 + 20"),
        chiffres("4 705", "8 016")),
     # M monnaie (euros et centimes) · C partages et ÷ · N suites
@@ -903,7 +907,7 @@ JOURS = [
     # F lire une fraction · M masses, contenances, durées · M monnaie
     JD(3, 3, "le magicien des fractions",
        lis(("barre", 3, 4), ("disque", 2, 6), ("barre", 5, 10)),
-       convertir(("2 kg", "g"), ("1 kg 500 g", "g"), ("1 L", "cL"), ("3 L", "dL"), ("2 h", "min"),
+       convertir(("2 kg", "g"), ("1 kg 500 g", "g"), ("2 L", "cL"), ("3 L", "dL"), ("2 h", "min"),
                  ("1 h 15 min", "min"), consigne="Je convertis.",
                  rappel="Rappel : 1 kg = 1 000 g ;  1 L = 10 dL = 100 cL ;  1 h = 60 min."),
        monnaie((1000, 500, 200, 50), (200, 100, 20, 10, 10), (500, 50, 50, 20, 5))),
@@ -990,7 +994,7 @@ def cahier():
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige("ce2", len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, "ce2", enregistrer)
     # Le corrigé : un PDF À PART, en ligne (numéroté 1, 2, 3…), qui finit par le Coach.
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(CP.planches_corrige(faits, 1))]
     corr.append(enregistrer(CP.page_coach("ce2", len(corr) + 1), "zz-coach"))

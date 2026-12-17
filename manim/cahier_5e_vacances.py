@@ -258,12 +258,16 @@ def act_probleme(img, d, y0, a):
     x0 = MARGE + 90
     morceaux = couper(d, a["texte"], ft, W - 2 * MARGE - 180)
     total = 98 * len(morceaux) + 50 + 140
-    y = haut + max(5, (bas - haut - total) / 2)
+    pas, vide = 98, 50
+    if total > bas - haut - 30:  # carte basse : la case ne touche pas le bord
+        pas, vide = 88, 20
+        total = pas * len(morceaux) + vide + 140
+    y = haut + max(0, (bas - haut - total) / 2)
     for l in morceaux:
         d.text((x0, y), l, font=ft, fill=NAVY)
-        y += 98
+        y += pas
     s, rep = a["reponse"]
-    expr(d, x0, y + 50 + 70, s, "ariblk.ttf", 80, rep=rep)
+    expr(d, x0, y + vide + 70, s, "ariblk.ttf", 80, rep=rep)
 
 
 def act_droite(img, d, y0, a):
@@ -655,12 +659,17 @@ def act_figure_nom(img, d, y0, a):
             q = 34
             d.line([(v[0] + q * e1[0], v[1] + q * e1[1]), (v[0] + q * (e1[0] + e2[0]), v[1] + q * (e1[1] + e2[1])),
                     (v[0] + q * e2[0], v[1] + q * e2[1])], fill=ORANGE, width=6)
-        for k in egaux:
+        # Le parallélogramme : un trait sur deux côtés opposés, deux traits sur les autres.
+        codes = [(k, 1) for k in egaux] or ([(0, 1), (2, 1), (1, 2), (3, 2)] if nom == "parallélogramme" else [])
+        for k, nt in codes:
             p1, p2 = P[k], P[(k + 1) % m]
             mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
             l_ = math.dist(p1, p2)
             nx, ny = -(p2[1] - p1[1]) / l_, (p2[0] - p1[0]) / l_
-            d.line([(mx - 24 * nx, my - 24 * ny), (mx + 24 * nx, my + 24 * ny)], fill=ORANGE, width=8)
+            tx, ty = (p2[0] - p1[0]) / l_, (p2[1] - p1[1]) / l_
+            for e in ((0,) if nt == 1 else (-10, 10)):
+                d.line([(mx + e * tx - 24 * nx, my + e * ty - 24 * ny), (mx + e * tx + 24 * nx, my + e * ty + 24 * ny)],
+                       fill=ORANGE, width=8)
         f = police("arialbd.ttf", 52)
         while max(d.textlength(o, font=f) for o in options) > pw - 70:
             f = police("arialbd.ttf", f.size - 3)
@@ -1002,7 +1011,7 @@ def symetrie(*sprite, **kw):
 
 def maree(h1, m1, h2, m2):
     t = (h2 * 60 + m2) - (h1 * 60 + m1)
-    return (f"Marée basse {h1} h {m1:02d}, marée haute {h2} h {m2:02d} : ☐ h ☐ min", [str(t // 60), str(t % 60)])
+    return (f"Marée basse {h1} h {m1:02d}, haute {h2} h {m2:02d} : durée ☐ h ☐ min", [str(t // 60), str(t % 60)])
 
 
 BUTIN = [("rouge", 2), ("verte", 3), ("jaune", 1)]
@@ -1017,13 +1026,13 @@ JOURS = [
     NIV(1, 1, "le mineur",
         droite(-10, 10, 1, [-10, -5, 0, 5, 10], (-7, "💎"), (-2, "⛏️"), (3, "🌳"), (8, "☁️"),
                consigne="La mine (0 = la surface) : j'écris l'altitude de chaque objet.", picto="⛏️",
-               rappel="Sous la surface, les nombres sont négatifs : −7, c'est 7 blocs plus bas."),
+               rappel="Sous la surface, les nombres sont négatifs : −4, c'est 4 blocs plus bas."),
         trous(compare("−5", "3"), compare("−7", "−2"), compare("0", "−4"), compare("−12", "−21"),
               consigne="J'écris < ou > entre les deux altitudes.", picto="🐊",
-              rappel="Le plus bas est le plus petit : −7 < −2."),
+              rappel="Le plus bas est le plus petit : −9 < −4."),
         trous(oppose("8"), oppose("−3"), oppose("−15"), oppose("2,5"),
               consigne="L'opposé : le même nombre de l'autre côté de 0.", picto="🔁",
-              rappel="8 et −8 sont opposés : même distance à 0.")),
+              rappel="6 et −6 sont opposés : même distance à 0.")),
     # puissance_simple : carré, cube, 10³ · volume_solide : volume du pavé droit
     # · relatif_operation : additionner des relatifs (les PV : dégâts et soins)
     NIV(1, 2, "le bâtisseur",
@@ -1033,7 +1042,7 @@ JOURS = [
               rappel="Volume du pavé = longueur × largeur × hauteur."),
         calc("(−3) + (+5)", "(−4) + (−6)", "(+7) + (−9)", "(−8) + (+8)",
              consigne="Les PV du héros : dégâts (−) et soins (+).", picto="❤️",
-             rappel="(−3) + (+5) : je perds 3, je regagne 5 : en tout, + 2.")),
+             rappel="(−4) + (+7) : je perds 4, je regagne 7 : en tout, + 3.")),
     # relatif_operation : soustraire des relatifs, problème (le solde de pièces)
     # · algo_programmation : lire un programme avec une variable (algo_prevoir_expression)
     NIV(1, 3, "l'aventurier",
@@ -1061,7 +1070,7 @@ JOURS = [
               consigne="Je remplace la lettre par le nombre.",
               rappel="À Saint-Leu, la planche se loue 3n + 2 euros pour n heures : 3n = 3 × n."),
         trous(reduit("3x + 5x", "x"), reduit("7a − 2a", "a"), reduit("x + x + x", "x"), reduit("4y + y", "y"),
-              matiere="algebre", picto="🧮", consigne="Je réduis.", rappel="3x + 5x : 3 fois x plus 5 fois x = 8 fois x."),
+              matiere="algebre", picto="🧮", consigne="Je réduis.", rappel="4x + 6x : 4 fois x plus 6 fois x = 10 fois x."),
         trous(developpe(3, "x", "+", 4), developpe(2, "y", "−", 6), developpe(5, "a", "+", 2, cases=2),
               developpe(4, "t", "+", 10, cases=2),
               matiere="algebre", picto="🔓", consigne="Je développe.", rappel="3(x + 4) = 3 × x + 3 × 4.")),
@@ -1078,13 +1087,13 @@ JOURS = [
     NIV(2, 3, "le maître des marées",
         trous(maree(6, 40, 12, 55), min_en_h(135), h_en_min(1.5), cols=1,
               matiere="grandeurs", picto="🌊", consigne="Les marées et les sessions de surf.",
-              rappel="1 h = 60 min ; 1,5 h = 1 h 30 min."),
+              rappel="1 h = 60 min ; 2,5 h = 2 h 30 min."),
         trous(conv("2,1 m", "cm", "Planche"), conv("1,8 m", "cm", "Houle"), conv("30 L", "dm³", "Planche"),
               conv("1\u00a0200 g", "kg", "Combinaison"), cols=1, matiere="grandeurs", picto="📏", consigne="Je convertis."),
         trous(("12 ÷ 0,5 = ☐☐", [calcule("12 ÷ 0,5")]), ("4,5 ÷ 1,5 = ☐☐", [calcule("4,5 ÷ 1,5")]),
               ("6 ÷ 0,2 = ☐☐", [calcule("6 ÷ 0,2")]), encadre(22, 7),
-              picto="➗", consigne="Je divise (et j'encadre le dernier).",
-              rappel="12 ÷ 0,5 = 120 ÷ 5 : je multiplie les deux nombres par 10.")),
+              picto="➗", consigne="Je divise. Le dernier : entre deux entiers qui se suivent.",
+              rappel="8 ÷ 0,4 = 80 ÷ 4 : je multiplie les deux nombres par 10.")),
     # sym_centrale : le boss · triangle_figure : triangle constructible (inégalité triangulaire)
     NIV(2, 4, "le boss n° 2 : la vague de Saint-Leu",
         symetrie("......", "..bbb.", ".bb.b.", ".b....", "bbb...", "bbbbb.", "jjjjj.", "......", exemple=(1, 2)),
@@ -1103,7 +1112,7 @@ JOURS = [
         trous(*[(f"{r} tirs réussis sur {t} = ☐☐ %", [fmt(r / t * 100)]) for r, t in ((8, 10), (15, 20), (12, 25))],
               ("25 % de 40 tirs = ☐☐ tirs", [calcule("25 % de 40")]), cols=1,
               consigne="Le pourcentage de réussite aux tirs.", picto="🎯", matiere="donnees",
-              rappel="15 sur 20 = 15/20 = 75/100 = 75 %."),
+              rappel="7 sur 20 = 7/20 = 35/100 = 35 %."),
         pb1("🏀", "Inès marque 5 paniers à 2 points, 3 paniers à 3 points et 4 lancers francs à 1 point. "
                  "Combien de points marque-t-elle ?", "points", 5 * 2 + 3 * 3 + 4 * 1)),
     # aire_surface : triangle, parallélogramme, trapèze (les zones du terrain) · parallelogramme : côtés
@@ -1142,7 +1151,7 @@ JOURS = [
         tableau_prop(("Durée (en min)", "Battements"), 120, [1, 2, 3, None], [120, None, None, 600],
                      consigne="Le tempo : c'est proportionnel, je complète.", picto="🥁",
                      rappel="Tempo 120 : 120 battements par minute."),
-        trous(("3 min 20 s = ☐☐ s", [fmt(3 * 60 + 20)]), ("200 s = ☐ min ☐ s", [str(200 // 60), str(200 % 60)]),
+        trous(("3 min 20 s = ☐☐ s", [fmt(3 * 60 + 20)]), ("250 s = ☐ min ☐ s", [str(250 // 60), str(250 % 60)]),
               ("3/4 de 60 min = ☐☐ min", [calcule("3/4 de 60")]), ("1/3 de 90 min = ☐☐ min", [calcule("1/3 de 90")]),
               matiere="grandeurs", picto="⏱️", consigne="La durée des morceaux et de la playlist.",
               rappel="1 min = 60 s ; 3/4 de 60 : 60 ÷ 4 × 3."),
@@ -1156,7 +1165,7 @@ JOURS = [
               rappel="P = cas favorables / cas possibles."),
         trous(*[(f"{nom} : {n} sur 20 = ☐☐ %", [fmt(n / 20 * 100)]) for nom, n in TOP],
               consigne="Le top de la classe (20 votes) : les fréquences en %.", picto="📊", matiere="donnees",
-              rappel="8 sur 20 = 8/20 = 40/100 = 40 %."),
+              rappel="9 sur 20 = 9/20 = 45/100 = 45 %."),
         pb1("🎵", "Le morceau a 2\u00a0000 écoutes en streaming. 15 % viennent d'une playlist. "
                  "Combien d'écoutes viennent de la playlist ?", "écoutes", 2000 * 15 / 100)),
     # fraction_calcul : additionner, soustraire, multiplier (les durées des notes) · parallelogramme :
@@ -1165,14 +1174,14 @@ JOURS = [
         trous(op_frac("1/2", "+", "1/4", 4), op_frac("2/3", "+", "1/6", 6), op_frac("3/4", "−", "1/8", 8),
               op_frac("2/3", "×", "4/5"), consigne="Je calcule avec les fractions.", picto="🎼", matiere="fractions",
               rappel="Pour multiplier : haut × haut, bas × bas."),
-        figure_nom("Les écrans du clip : j'entoure le nom.",
+        figure_nom("Les écrans : j'entoure le nom le plus précis.",
                    ("carré", ["losange", "carré", "rectangle"]), ("losange", ["losange", "rectangle", "carré"]),
                    ("rectangle", ["carré", "parallélogramme", "rectangle"]),
                    ("parallélogramme", ["rectangle", "parallélogramme", "losange"]), picto="🎬"),
         trous(("Prisme : base 12 cm², hauteur 5 cm : V = ☐☐ cm³", [fmt(12 * 5)]),
               conv("1 L", "cm³"), conv("2 dm³", "L"), conv("250 cm³", "L"),
               cols=1, matiere="grandeurs", picto="🔊", consigne="L'enceinte : volumes et litres.",
-              rappel="V du prisme = aire de la base × hauteur ; 1 L = 1 dm³ = 1 000 cm³.")),
+              rappel="V du prisme = aire de la base × hauteur ; 3 L = 3 dm³ = 3 000 cm³.")),
     # sym_centrale : le boss final · révisions (code secret) : calculs enchaînés de relatifs (relatif_calcul),
     # carré, fraction d'un nombre, quotient
     NIV(4, 4, "le boss final : la star du concert",
@@ -1215,7 +1224,7 @@ def carte_des_niveaux():
     d = ImageDraw.Draw(img)
     d.text((MARGE, 160), "Ma carte des niveaux", font=police("ariblk.ttf", 120), fill=NAVY)
     N.bulle(d, MARGE, 380, W - MARGE - 380, 580, "Niveau fini : je colorie son étoile !", taille=72)
-    margo(img, W - MARGE - 300, 330, 400, fichier=MARGO2)
+    margo(img, W - MARGE - 300, 310, 380, fichier=MARGO2)
     y0, hl = 720, 610
     for s in range(4):
         y = y0 + s * hl
@@ -1273,10 +1282,10 @@ def diplome():
                  VERT_FONCE)
     texte_centre(d, "je suis prêt, prête pour la 4e !", W / 2, 2420, police("ariblk.ttf", 86), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
-    d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 - 100, 2920), (W - MARGE - 120, 2920)], fill=NAVY, width=5)
-    d.text((W / 2 - 100, 3020), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 + 120, 3080), (W - MARGE - 120, 3080)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2660), "Signature :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 - 100, 2860), (W - MARGE - 120, 2860)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2930), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 + 120, 2990), (W - MARGE - 120, 2990)], fill=NAVY, width=5)
     return img
 
 
@@ -1298,11 +1307,11 @@ def planches_corrige(faits, premier_numero):
         d = ImageDraw.Draw(img)
         texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), ROUGE_CORR)
         for i, (n, j) in enumerate(faits[k:k + 4]):
-            p = numero_de_page(page(j, True), n).resize((1150, 1627), Image.LANCZOS)
-            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            p = numero_de_page(page(j, True), n).resize((1110, 1570), Image.LANCZOS)
+            x, y = 85 + (i % 2) * 1200, 165 + (i // 2) * 1595
             img.paste(p, (x, y))
-            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
-        numero_de_page(img, premier_numero + k // 4, cy=H - 50)
+            d.rectangle([x, y, x + 1110, y + 1570], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + k // 4)  # la pastille entière, sous les vignettes
         yield img
 
 
@@ -1348,6 +1357,9 @@ def cahier():
         if j["jour"] == NIV_PAR_MONDE:
             livre.ajoute(numero_de_page(fin_de_monde(j["sem"]), livre.n + 1), f"monde-{j['sem']}")
     livre.ajoute(numero_de_page(diplome(), livre.n + 1, cy=H - 250), "99-diplome")
+    # Le QR sur une feuille à lui seul : page impaire (voir CP.ajouter_feuille_qr).
+    if livre.n % 2:
+        livre.ajoute(CP.page_libre(livre.n + 1, grand=True), "99-libre")
     livre.ajoute(CP.page_qr_corrige("5e", livre.n + 1), "99-qr-corrige")
     livre.ferme()
     # Le corrigé : un PDF À PART, en ligne, qui finit par le Coach (cahier → corrigé → Coach).

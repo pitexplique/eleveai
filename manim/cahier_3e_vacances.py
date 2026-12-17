@@ -297,8 +297,8 @@ def expr(d, x, cy, s, f, reps=None, dessiner=True):
             if dessiner:
                 d.text((x, cy), base, font=f, fill=NAVY, anchor="lm")
             if ex == "☐":
-                c = f.size * 0.8
-                boite(x + wb + 8, cy - f.size * 0.4, c, c)
+                c = f.size * 1.3  # assez large pour écrire « −4 »
+                boite(x + wb + 8, cy - f.size * 0.45, c, f.size * 0.95)
                 w = wb + 8 + c
             else:
                 if dessiner:
@@ -427,7 +427,7 @@ def act_lignes(img, d, y0, a):
         if it[0] == "qcm":
             _, texte, options, bon, solide = it
             if solide:
-                S6._solide(d, solide, x + 75, cy, 150)
+                S6._solide(d, solide, x + 75, cy, min(150, (bas - haut) / rangs * 0.95))
                 x += 180
             f = police("arialbd.ttf", tq)
             ft = police("ariblk.ttf", tq - 2)
@@ -578,8 +578,11 @@ def figure(d, pts, noms, box, cotes=None, droit=None, angle=None, traits=None):
             lo, hi = hi, lo + 360
         d.arc([p[0] - 110, p[1] - 110, p[0] + 110, p[1] + 110], lo, hi, fill=ORANGE, width=9)
         m = math.radians((lo + hi) / 2)
-        d.text((p[0] + 175 * math.cos(m), p[1] + 175 * math.sin(m)), t, font=police("ariblk.ttf", 54),
-               fill=ORANGE, anchor="mm")
+        fa = police("ariblk.ttf", 54)
+        ecart = 175
+        if hi - lo < 35:  # angle fermé : plus loin, là où la mesure tient entre les deux côtés
+            ecart = d.textlength(t, font=fa) / 2 + 78 / math.tan(math.radians(hi - lo))
+        d.text((p[0] + ecart * math.cos(m), p[1] + ecart * math.sin(m)), t, font=fa, fill=ORANGE, anchor="mm")
     fc = police("ariblk.ttf", 54)
     for (i, j), t in (cotes or {}).items():
         mi = ((q[i][0] + q[j][0]) / 2, (q[i][1] + q[j][1]) / 2)
@@ -1114,7 +1117,7 @@ JOURS = [
                 rappel="Rappel : + et − : même dénominateur d'abord. Diviser par 1/3 = multiplier par 3.")),
     # J2 — pythagore_theoreme (hypoténuse) ; fonction_generalite (lire une courbe) ; equation_resolution
     JOUR(1, 2, "Marée montante : on rame, on lit la courbe.",
-         fig_act("t_geo", "📐", "Je rame 8 m vers le large, puis 6 m le long du récif.", RECT, ["D", "R", "L"],
+         fig_act("t_geo", "📐", "Je rame 8 m vers le large, puis 6 m le long du récif.", [(0, 0), (0, 3), (4, 0)], ["L", "R", "D"],
                  {"cotes": {(0, 1): "6 m", (0, 2): "8 m", (1, 2): "?"}, "droit": 0},
                  ("Distance au départ : DR, l'hypoténuse.", []),
                  ("DR² = 8² + 6² = ☐", [nb(8 ** 2 + 6 ** 2)]),
@@ -1150,9 +1153,9 @@ JOURS = [
                  [(10, 0), (0, 0), (0, 3)], ["D", "E", "S"],
                  {"cotes": {(0, 1): "1 000 m", (1, 2): "300 m"}, "droit": 1, "angle": (0, "?")},
                  qcm("On connaît l'opposé et l'adjacent :", ["cos", "sin", "tan"], "tan"),
-                 ("tan(angle) = 300 ÷ 1 000 = ☐", [nb(Fr(300, 1000))]),
+                 ("300 ÷ 1 000 = ☐", [nb(Fr(300, 1000))]),
                  ("angle ≈ ☐ °", [nb(math.degrees(math.atan(300 / 1000)), 0)]),
-                 rappel="Calculatrice : touches « 2nde » puis « tan » (Arctan), en mode degrés.", largeur_fig=900),
+                 rappel="Calculatrice en mode degrés : « 2nde » puis la touche choisie. J'arrondis au degré.", largeur_fig=900),
          formules("La planche et la gourde.", "🏄",
                   formule("pave", "Planche (vue comme un pavé) : 2 m × 0,5 m × 0,06 m.", "V = L × l × h",
                           lambda: Fr(2) * Fr("0.5") * Fr("0.06"), "m³"),
@@ -1178,7 +1181,7 @@ JOURS = [
                   rappel="Rappel : 12 sur 20 = 12 ÷ 20 × 100 %."),
          lignes("t_nb", "👟", "Les baskets en soldes : je calcule.",
                 evo(80, -30), evo(25, 20), coef_evo(-30), c("20 % de 45"), cols=2, taille=68,
-                rappel="Rappel : −30 % = × 0,7 ;  +20 % = × 1,2.")),
+                rappel="Rappel : −10 % = × 0,9 ;  +50 % = × 1,5.")),
     # J6 — pythagore (réciproque) ; fonction (trajectoire) ; litteral (substituer)
     JOUR(2, 2, "Le terrain, puis le tir parfait (il existe).",
          lignes("t_geo", "📐", "Le coin du terrain est-il droit ? Pythagore à l'envers.",
@@ -1186,10 +1189,10 @@ JOURS = [
                 ("9² + 12² = ▭", [nb(9 ** 2 + 12 ** 2)]), ("6² + 7² = ☐", [nb(6 ** 2 + 7 ** 2)]),
                 qcm("Rectangle ?", ["oui", "non"], "oui" if 15 ** 2 == 9 ** 2 + 12 ** 2 else "non"),
                 qcm("Rectangle ?", ["oui", "non"], "oui" if 9 ** 2 == 6 ** 2 + 7 ** 2 else "non"),
-                cols=2, taille=70,
+                cols=2, taille=60,
                 rappel="Si le plus grand côté² = la somme des deux autres², le triangle est rectangle."),
          repere("Le tir : f(x) = hauteur du ballon (m) à x m du tireur.", "🏀", ((0, 4), (0, 6)),
-                ("image", 0), ("image", 2), ("ante", 4), f="−x² + 4x + 1", nom="f", nom_pos=(3.6, 3.4),
+                ("image", 0), ("image", 2), ("ante", 4), f="−x² + 4x + 1", nom="f", nom_pos=(3.6, 4.7),
                 rappel="Image : je pars de x, je monte à la courbe. Antécédent : je pars de y."),
          lignes("t_alg", "🧮", "Je remplace x par le nombre donné.",
                 sub("2x² − 5", 3), sub("3x − 7", -2), sub("x² + 4x", 4), sub("(x + 1)(x − 1)", 5),
@@ -1201,12 +1204,12 @@ JOURS = [
                   formule("disque", "Aire du rond central :", "A = π × r²", lambda: PI * Fr("1.8") ** 2, "m²", 1),
                   rappel="Calculatrice : touche π. J'arrondis au dixième."),
          programme("Le programme de calcul du coach.",
-                   [("Je choisis un nombre n", None), ("J'ajoute 3", "n + 3"), ("Je multiplie par 2", "n × 2"),
+                   [("Je choisis un nombre x", None), ("J'ajoute 3", "n + 3"), ("Je multiplie par 2", "n × 2"),
                     ("Je soustrais 6", "n − 6")], 5, -1,
                    rappel="Avec x : (x + 3) × 2 − 6, je développe et je réduis."),
-         lignes("t_nb", "🔢", "Racines carrées : je calcule, j'encadre.",
+         lignes("t_nb", "🔢", "Racines : je calcule, j'encadre par deux entiers qui se suivent.",
                 c("√49"), c("√144"), c("√81 + √16"), enc(30), enc(50), c("√25 × √4"), cols=2,
-                rappel="Rappel : √49 = 7 car 7² = 49. Pour √30 : 25 < 30 < 36.")),
+                rappel="Rappel : √36 = 6 car 6² = 36. Pour √20 : 16 < 20 < 25.")),
     # J8 — volume_solide (boule, cône) ; entier_arithmetique (premiers, décomposition, PGCD)
     JOUR(2, 4, "Fin de saison : le ballon et les sacs du club.",
          formules("Le ballon et le cornet de glace.", "🍦",
@@ -1247,9 +1250,9 @@ JOURS = [
                  ["A", "B", "C"],
                  {"cotes": {(0, 2): "5 m", (1, 2): "h ?"}, "droit": 1, "angle": (0, "20°")},
                  qcm("h : opposé ; 5 m : hypoténuse.", ["cos", "sin", "tan"], "sin"),
-                 ("h = 5 × sin(20°) ≈ ☐ m", [nb(5 * math.sin(math.radians(20)), 1)]),
+                 ("h = 5 × ▭ (20°) ≈ ☐ m", ["sin", nb(5 * math.sin(math.radians(20)), 1)]),
                  ("En centimètres : h ≈ ▭ cm", [nb(500 * math.sin(math.radians(20)), 0)]),
-                 rappel="SOH CAH TOA. Calculatrice en mode degrés. J'arrondis.", largeur_fig=760),
+                 rappel="SOH CAH TOA. J'arrondis au dixième (m), à l'unité (cm) sans repartir de l'arrondi.", largeur_fig=760),
          tableau("t_fct", "🎸", "Pass festival : f(x) = 2x + 15 (prix en € pour x concerts).",
                  ("x (concerts)", [0, 5, 10, 20]), ("f(x) (€)", [None, None, None, None]), "2x + 15",
                  rappel="Rappel : f(5) = 2 × 5 + 15."),
@@ -1277,12 +1280,12 @@ JOURS = [
                 rappel="(a + b)² = a² + 2ab + b²   (a − b)² = a² − 2ab + b²   (a + b)(a − b) = a² − b²")),
     # J12 — puissances de 10 (stockage) ; équations (produit nul, x² = a) ; volume (pavé, litres)
     JOUR(3, 4, "Streaming et enceinte : des Go, des litres, des équations.",
-         lignes("t_nb", "💾", "Le stockage de ta musique : puissances de 10.",
+         lignes("t_nb", "💾", "Le stockage de ta musique : j'écris le nombre en entier.",
                 c("10^3 × 10^2"), c("10^5 ÷ 10^2"), c("2^3 × 2^2"), c("3 × 10^2 + 4 × 10"), cols=2, taille=72,
                 rappel="Rappel : je multiplie → j'ajoute les exposants ; je divise → je les soustrais."),
          lignes("t_alg", "🔑", "Je résous.",
                 eq("(x − 2)(x + 5) = 0"), eq("x² = 49"), eq("x² − 9 = 0"),
-                rappel="Produit nul : un des facteurs est nul. x² = 49 : deux solutions, 7 et son opposé."),
+                rappel="Produit nul : un des facteurs est nul. x² = 16 : deux solutions, 4 et −4."),
          formules("L'enceinte : une boîte de 50 cm × 40 cm × 30 cm.", "🔊",
                   formule("pave", "Volume de la boîte :", "V = L × l × h", lambda: Fr(50) * 40 * 30, "cm³"),
                   formule(None, "1 L = 1 000 cm³. En litres :", "V", lambda: Fr(50) * 40 * 30 / 1000, "L"),
@@ -1291,7 +1294,7 @@ JOURS = [
     # J13 — proba (butin, contraire) ; affine (lire une droite) ; pythagore (côté)
     JOUR(4, 1, "Jeu vidéo : le butin, l'XP, et une échelle.",
          probas("Je calcule des probabilités.", "💎",
-                "Un coffre contient 10 objets : 3 sont légendaires. J'en ouvre un au hasard.",
+                "Un coffre contient 10 objets : 3 sont légendaires. J'en prends un au hasard.",
                 ["légendaire"] * 3 + ["commun"] * 7,
                 ("légendaire", lambda u: u == "légendaire"), ("pas légendaire", lambda u: u != "légendaire"),
                 billes=[((234, 179, 8), 3), ((148, 163, 184), 7)],
@@ -1319,7 +1322,7 @@ JOURS = [
                   [("mettre", "score", "10"), ("repeter", 5, [("ajouter", "score", 5)]), ("mettre", "score", "score × 2")])),
          lignes("t_nb", "⚡", "Les dégâts critiques : je calcule les puissances.",
                 c("2^3"), c("10^4"), c("10^−2"), c("5^2 × 2"), c("(−3)^2"), c("2^5"), cols=2,
-                rappel="Rappel : 2 puissance 3 = 2 × 2 × 2 ;  10 puissance −2 = 1 ÷ 100 = 0,01.")),
+                rappel="Rappel : 2 puissance 3 = 2 × 2 × 2 ;  10 puissance −3 = 1 ÷ 1 000 = 0,001.")),
     # J15 — proba (deux épreuves) ; sections de solides ; affine (tracer)
     JOUR(4, 3, "Jeu de plateau, blocs découpés, chemin du héros.",
          probas("Le jeu de plateau : je lance une pièce, puis un dé.", "🪙",
@@ -1357,7 +1360,7 @@ JOURS = [
                 "32 cartes : 4 couleurs (♥ ♦ ♣ ♠), 8 valeurs (du 7 à l'As).",
                 CARTES,
                 ("un As", lambda u: u[0] == "As"), ("un cœur", lambda u: u[1] == "♥"),
-                ("pas un As", lambda u: u[0] != "As"), ("un Roi de ♠", lambda u: u == ("R", "♠")))),
+                ("pas un As", lambda u: u[0] != "As"), ("le Roi de ♠", lambda u: u == ("R", "♠")))),
 ]
 
 
@@ -1459,7 +1462,7 @@ def plan():
     d = ImageDraw.Draw(img)
     d.text((MARGE, 150), "Le plan de mission", font=police("ariblk.ttf", 120), fill=NAVY)
     bulle(d, MARGE, 360, W - MARGE - 380, 560, "Une page par jour, 30 min. Jour fini : je coche.", taille=60)
-    margo(img, W - MARGE - 300, 310, 400, fichier=MARGO2)
+    margo(img, W - MARGE - 300, 290, 380, fichier=MARGO2)
     y = 700
     hl = 610
     for s in range(1, 5):
@@ -1559,10 +1562,10 @@ def diplome():
     texte_centre(d, "Thalès, trigo, volumes, stats, probas :", W / 2, 2250, police("ariblk.ttf", 70), VERT_FONCE)
     texte_centre(d, "prêt, prête pour le brevet et la seconde.", W / 2, 2380, police("ariblk.ttf", 80), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
-    d.text((W / 2 - 100, 2700), "Signature :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 - 100, 2920), (W - MARGE - 120, 2920)], fill=NAVY, width=5)
-    d.text((W / 2 - 100, 3020), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 + 120, 3080), (W - MARGE - 120, 3080)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2660), "Signature :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 - 100, 2860), (W - MARGE - 120, 2860)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2930), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 + 120, 2990), (W - MARGE - 120, 2990)], fill=NAVY, width=5)
     return img
 
 
@@ -1575,8 +1578,10 @@ def _retouche(img, y, h, texte, f, couleur):
 
 def page_qr_corrige(n):
     img = CP.page_qr_corrige(CLASSE, n)
-    _retouche(img, 1260, 120, "Une page finie ?", police("comicbd.ttf", 92), NAVY)
-    _retouche(img, 1385, 140, "Je vérifie mes réponses moi-même :", police("comicbd.ttf", 92), NAVY)
+    # Les deux lignes d'un coup : un seul blanc, puis les textes (le blanc de la 2e
+    # ligne coupait le bas du « p » de la 1re).
+    _retouche(img, 1260, 265, "Une page finie ?", police("comicbd.ttf", 92), NAVY)
+    texte_centre(ImageDraw.Draw(img), "Je vérifie mes réponses moi-même :", W / 2, 1385, police("comicbd.ttf", 92), NAVY)
     _retouche(img, 2940, 110, "Je scanne", police("ariblk.ttf", 84), NAVY)
     return img
 
@@ -1597,7 +1602,7 @@ def enregistrer(img, base):
 def planches_corrige(faits, premier_numero):
     N.CORRIGE = True
     try:
-        petites = [numero_de_page(page_jour(j), n).resize((1150, 1627), Image.LANCZOS) for n, j in faits]
+        petites = [numero_de_page(page_jour(j), n).resize((1110, 1570), Image.LANCZOS) for n, j in faits]
     finally:
         N.CORRIGE = False
     feuilles = []
@@ -1606,10 +1611,10 @@ def planches_corrige(faits, premier_numero):
         d = ImageDraw.Draw(img)
         texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), ROUGE_CORR)
         for i, p in enumerate(petites[k:k + 4]):
-            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            x, y = 85 + (i % 2) * 1200, 165 + (i // 2) * 1595
             img.paste(p, (x, y))
-            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
-        numero_de_page(img, premier_numero + len(feuilles), cy=H - 50)
+            d.rectangle([x, y, x + 1110, y + 1570], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + len(feuilles))  # la pastille entière, sous les vignettes
         feuilles.append(img)
     return feuilles
 
@@ -1623,7 +1628,7 @@ def cahier():
         if j["jour"] == PAR_MISSION:
             pages.append(enregistrer(numero_de_page(fin_de_mission(j["sem"]), len(pages) + 1), f"mission-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-certificat"))
-    pages.append(enregistrer(page_qr_corrige(len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, CLASSE, enregistrer, page_qr=page_qr_corrige, grand=True)
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr.append(enregistrer(page_coach(len(corr) + 1), "zz-coach"))
     corr[0].save(SORTIE / f"corrige-{CLASSE}.pdf", "PDF", resolution=200, quality=80, save_all=True,

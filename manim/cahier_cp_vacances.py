@@ -46,13 +46,14 @@ def act_calculs(img, d, y0, a):
     # Les longs calculs (« 20 + 20 + 20 ») rapetissent pour garder leur case dans la colonne.
     fc = police("ariblk.ttf", 96 if max(len(q) for q in ops) <= 8 else 80)
     col = (W - 2 * MARGE) / 2
+    hc = min(160, (bas - haut) / rangs - 22)  # les cases de deux rangées ne se touchent pas
     for i, q in enumerate(ops):
         r, c = divmod(i, 2)
         cy = lignes(haut, bas, rangs)[r]
         x = MARGE + 90 + c * col
         t = f"{q} ="
         d.text((x, cy - 58), t, font=fc, fill=NAVY)
-        case(d, x + d.textlength(t, font=fc) + 40, cy - 80, 160, 160)
+        case(d, x + d.textlength(t, font=fc) + 40, cy - hc / 2, 160, hc)
         if N.CORRIGE:
             e = q.replace("×", "*").replace("÷", "/").replace("−", "-")
             N.ecrit_rouge(d, x + d.textlength(t, font=fc) + 120, cy, int(eval(e)), 160)  # noqa: S307
@@ -78,14 +79,16 @@ def act_son(img, d, y0, a):
                       f"J'entoure quand j'entends le son « {son} ».", "👂")
     n = len(a["images"])
     pas = (W - 2 * MARGE - 80) / n
-    cy = (haut + bas) / 2 - 40
     fm = police("comicbd.ttf", 62)
+    # Le bloc (dessin + mot) est centré dans la carte : le mot ne touche plus le bord.
+    t = min(185, pas * 0.58, bas - haut - 115)
+    cy = haut + (bas - haut - t - 100) / 2 + t / 2
     for i, (e, mot) in enumerate(a["images"]):
         cx = MARGE + 40 + pas * (i + 0.5)
-        emoji(img, e, cx, cy, min(190, pas * 0.6))
-        texte_centre(d, mot, cx, cy + 115, fm, NAVY)
+        emoji(img, e, cx, cy, t)
+        texte_centre(d, mot, cx, cy + t / 2 + 12, fm, NAVY)
         if N.CORRIGE and mot in BONS_SONS[son]:
-            N.entoure_rouge(d, cx - pas * 0.46, cy - 135, cx + pas * 0.46, cy + 215)
+            N.entoure_rouge(d, cx - pas * 0.49, cy - t / 2 - 30, cx + pas * 0.49, cy + t / 2 + 112)
 
 
 def _couper(d, texte, f, largeur):
@@ -107,15 +110,15 @@ def act_phrase(img, d, y0, a):
     x0 = MARGE + 90
     morceaux = _couper(d, a["texte"], ft, W - 2 * MARGE - 180)
     # Le bloc (texte, question, réponses) est centré dans sa carte.
-    total = 112 * len(morceaux) + 30 + 150 + 110
+    total = 112 * len(morceaux) + 15 + 130 + 125
     y = haut + max(10, (bas - haut - total) / 2)
     for l in morceaux:
         d.text((x0, y), l, font=ft, fill=NAVY)
         y += 112
-    y += 30
+    y += 15
     emoji(img, "❓", x0 + 40, y + 48, 80)
     d.text((x0 + 110, y), a["question"], font=police("comicbd.ttf", 76), fill=(124, 58, 237))
-    y += 150
+    y += 130
     fc = police("comicbd.ttf", 84)
     x = x0 + 110
     for i, choix in enumerate(a["choix"]):
@@ -126,11 +129,13 @@ def act_phrase(img, d, y0, a):
         x += lc + 200
 
 
+N.SIGNATURE = "Signature :"  # un cahier de vacances se signe à la maison
+
 N.ACTIVITES.update({
     "calculs": (act_calculs, lambda a: 200 + 210 * math.ceil(len(a["ops"]) / 2)),
     "plus_grand": (act_plus_grand, lambda a: 200 + 200 * len(a["rangees"])),
-    "son": (act_son, lambda a: 560),
-    "phrase": (act_phrase, lambda a: 580 + 112 * math.ceil(len(a["texte"]) / 40)),
+    "son": (act_son, lambda a: 620),
+    "phrase": (act_phrase, lambda a: 640 + 112 * math.ceil(len(a["texte"]) / 40)),
 })
 
 
@@ -193,7 +198,7 @@ def phrase(texte, question, *choix, bon=0): return {"type": "phrase", "texte": t
 BONS_SONS = {
     "ou": {"souris", "hibou", "loup"}, "on": {"ballon", "poisson", "lion"}, "ch": {"chat", "vache", "chocolat"},
     "an": {"éléphant", "gant", "orange"}, "oi": {"oiseau", "roi", "étoile"}, "in": {"lapin", "raisin", "sapin"},
-    "eu": {"feu", "jeu", "fleur"}, "o": {"bateau", "vélo", "piano"}, "s": {"poisson", "soleil", "serpent"},
+    "eu": {"feu", "jeu", "bleu"}, "o": {"bateau", "vélo", "piano"}, "s": {"poisson", "soleil", "serpent"},
     "è": {"baleine", "maison", "lait"},
 }
 
@@ -248,7 +253,7 @@ JOURS = [
     JD(2, 3, "l'horloger",
        heure((8, "🥣"), (12, "🍝"), (3, "⚽")),
        calculs("25 + 5", "34 + 6", "12 + 8", "15 + 5"),
-       son("eu", ("🔥", "feu"), ("🐱", "chat"), ("🎲", "jeu"), ("🚌", "bus"), ("🌸", "fleur"), ("🌲", "sapin")),
+       son("eu", ("🔥", "feu"), ("🐱", "chat"), ("🎲", "jeu"), ("🚌", "bus"), ("🔵", "bleu"), ("🌲", "sapin")),
        chiffres("9", "0")),
     JD(2, 4, "le marchand",
        monnaie((1, 1, 1, 1, 1), (2, 2, 1), (5, 5)),
@@ -256,7 +261,7 @@ JOURS = [
        tracer("la montagne")),
     JD(2, 5, "le champion",
        plus_grand((30, 13, 23), (19, 91, 60)),
-       enlever(("🍒", 8, 3), ("⚽", 7, 5)),
+       enlever(("🍐", 8, 3), ("⚽", 7, 5)),
        phrase("Zoé monte sur la montagne. En haut, elle voit un grand lac.", "Que voit Zoé ?",
               "un lac", "un avion"),
        chiffres("10", "12")),
@@ -344,7 +349,7 @@ def tableau():
 SAIS_FAIRE = {
     1: [("👀", "Je compte et je calcule."), ("👂", "J'entends ou, on, ch, an.")],
     2: [("⏰", "Je lis l'heure, je compte les euros."), ("👂", "J'entends oi, in, eu.")],
-    3: [("➕", "Je connais les doubles."), ("📖", "Je lis des petites histoires !")],
+    3: [("➕", "Je connais les doubles."), ("📖", "Je lis de petites histoires !")],
 }
 
 
@@ -377,6 +382,7 @@ def page_qr_corrige(classe, numero):
     la page du Coach : cahier → corrigé → Coach."""
     img = Image.new("RGB", (W, H), BLANC)
     d = ImageDraw.Draw(img)
+    texte_centre(d, "Feuille à part, à détacher", W / 2, 130, police("arialbd.ttf", 60), (120, 130, 150))
     texte_centre(d, "Les corrigés", W / 2, 230, police("ariblk.ttf", 150), NAVY)
     margo(img, W / 2 - 300, 430, 720)
     f = police("comicbd.ttf", 92)
@@ -394,6 +400,37 @@ def page_qr_corrige(classe, numero):
     texte_centre(d, "ou je vais sur eleveai.fr/cahier-vacances", W / 2, y0 + 1060, police("ariblk.ttf", 76), ORANGE)
     numero_de_page(img, numero, cy=H - 120)
     return img
+
+
+def page_libre(numero, grand=False):
+    """La page qui précède la feuille du QR (le dos du diplôme) : un cadre pour dessiner,
+    ou un quadrillage pour le collège."""
+    img = Image.new("RGB", (W, H), BLANC)
+    d = ImageDraw.Draw(img)
+    texte_centre(d, "Mes notes" if grand else "Je dessine mes vacances", W / 2, 200, police("ariblk.ttf", 120), NAVY)
+    x0, y0, x1, y1 = MARGE, 460, W - MARGE, H - 330
+    if grand:
+        for k in range(1, 28):
+            x = x0 + (x1 - x0) * k / 28
+            d.line([(x, y0), (x, y1)], fill=(214, 222, 232), width=3)
+        for k in range(1, 36):
+            y = y0 + (y1 - y0) * k / 36
+            d.line([(x0, y), (x1, y)], fill=(214, 222, 232), width=3)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=20 if grand else 60, outline=VERT, width=12)
+    numero_de_page(img, numero, cy=H - 120)
+    return img
+
+
+def ajouter_feuille_qr(pages, classe, enregistrer_, page_qr=None, grand=False):
+    """⛔ 17/12, Frédéric : « le QR code avec corrigés doit être sur une page à part ».
+    En recto verso, une page PAIRE s'imprime au dos de la précédente : le QR se
+    retrouvait derrière le diplôme. Il tombe donc toujours sur une page IMPAIRE, la
+    dernière : une feuille à lui seul, que l'adulte détache."""
+    if len(pages) % 2:
+        pages.append(enregistrer_(page_libre(len(pages) + 1, grand), "99-libre"))
+    n = len(pages) + 1
+    assert n % 2 == 1
+    pages.append(enregistrer_(page_qr(n) if page_qr else page_qr_corrige(classe, n), "99-qr-corrige"))
 
 
 def page_coach(classe, numero):
@@ -429,7 +466,7 @@ def planches_corrige(faits, premier_numero):
     """Les pages des jours, réponses en rouge, 4 par feuille."""
     N.CORRIGE = True
     try:
-        petites = [numero_de_page(N.page_jour(j), n).resize((1150, 1627), Image.LANCZOS) for n, j in faits]
+        petites = [numero_de_page(N.page_jour(j), n).resize((1100, 1556), Image.LANCZOS) for n, j in faits]
     finally:
         N.CORRIGE = False
     feuilles = []
@@ -438,10 +475,10 @@ def planches_corrige(faits, premier_numero):
         d = ImageDraw.Draw(img)
         texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), N.ROUGE_CORR)
         for i, p in enumerate(petites[k:k + 4]):
-            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            x, y = 110 + (i % 2) * 1160, 165 + (i // 2) * 1590
             img.paste(p, (x, y))
-            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
-        numero_de_page(img, premier_numero + len(feuilles), cy=H - 50)
+            d.rectangle([x, y, x + 1100, y + 1556], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + len(feuilles), cy=H - 105)
         feuilles.append(img)
     return feuilles
 
@@ -457,7 +494,7 @@ def cahier():
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1),
                                      f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(page_qr_corrige("cp", len(pages) + 1), "99-qr-corrige"))
+    ajouter_feuille_qr(pages, "cp", enregistrer)
     # Le corrigé : un PDF À PART, en ligne (numéroté 1, 2, 3…), qui finit par le Coach.
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr.append(enregistrer(page_coach("cp", len(corr) + 1), "zz-coach"))

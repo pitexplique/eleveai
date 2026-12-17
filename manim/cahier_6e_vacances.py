@@ -12,7 +12,8 @@
 # ⭐ Le vélo partout où il va de lui-même : la roue = un disque de fractions,
 # la piste = la droite graduée, les km = les problèmes.
 # ⛔ Élèves fragiles : une idée par activité, des nombres simples, des rappels
-# en bas des cartes (« 1/4 de 8 : je partage 8 en 4 »).
+# en bas des cartes (« 1/4 de 12 : je partage 12 en 4 ») ; ⛔ jamais avec les
+# nombres de l'exercice (17/12 : le rappel donnait la réponse).
 # ⛔ La Réunion ≈ 4 % : un seul problème (le volcan à vélo).
 #
 # ── USAGE ─────────────────────────────────────────────────────────────────────
@@ -222,7 +223,8 @@ def loterie(d, cx, cy, r, secteurs):
         d.pieslice([cx - r, cy - r, cx + r, cy + r], -90 + 360 * i / n, -90 + 360 * (i + 1) / n,
                    fill=COULEURS[c], outline=NAVY, width=7)
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=NAVY, width=9)
-    a = math.radians(-50)
+    # La flèche tombe au MILIEU d'un secteur (jamais sur la limite de deux couleurs).
+    a = math.radians(min((-90 + 360 / n * (k + 0.5) for k in range(n)), key=lambda v: abs(v + 50)))
     pointe = (cx + r * 0.78 * math.cos(a), cy + r * 0.78 * math.sin(a))
     d.line([(cx, cy), pointe], fill=NAVY, width=18)
     ang = math.atan2(pointe[1] - cy, pointe[0] - cx)
@@ -239,7 +241,9 @@ def act_droite(img, d, y0, a):
                       a.get("consigne", "J'écris le nombre de chaque dessin."), "📏")
     lo, hi, pas = a["de"], a["a"], a["pas"]
     x0, x1 = MARGE + 140, W - MARGE - 170
-    cy = haut + (bas - haut) * 0.45
+    serre = bas - haut < 440  # carte basse : tout se resserre, rien ne touche le titre ni le bord
+    cy = haut + (185 if serre else (bas - haut) * 0.45)
+    hc = 120 if serre else 140
     X = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
     d.line([(x0 - 40, cy), (x1 + 70, cy)], fill=NAVY, width=9)
     d.polygon([(x1 + 100, cy), (x1 + 60, cy - 24), (x1 + 60, cy + 24)], fill=NAVY)
@@ -254,11 +258,11 @@ def act_droite(img, d, y0, a):
         if v in a["etiquettes"]:
             d.text((X(v), cy + 75), fmt(v), font=fl, fill=NAVY, anchor="mt")
         if v in cibles:
-            emoji(img, cibles[v], X(v), cy - 130, 130)
+            emoji(img, cibles[v], X(v), cy - (122 if serre else 130), 110 if serre else 130)
             d.polygon([(X(v), cy - 52), (X(v) - 16, cy - 76), (X(v) + 16, cy - 76)], fill=ROUGE)
-            case(d, X(v) - 115, cy + 70, 230, 140, couleur=ROUGE)
+            case(d, X(v) - 115, cy + 65, 230, hc, couleur=ROUGE)
             if CORRIGE:
-                ecrit_rouge(d, X(v), cy + 140, fmt(v), 230, 140)
+                ecrit_rouge(d, X(v), cy + 65 + hc / 2, fmt(v), 230, hc)
 
 
 def act_comparer(img, d, y0, a):
@@ -317,7 +321,7 @@ def act_fraction_de(img, d, y0, a):
     for i, q in enumerate(ops):
         r, c = divmod(i, 2)
         expr(d, MARGE + 90 + c * col, N.lignes(haut, bas - 90, rangs)[r], f"{q} = ☐", f, rep=[calcule(q)])
-    rappel(d, a.get("rappel", "1/4 de 8 : je partage 8 en 4 parts égales, je prends 1 part (8 ÷ 4 = 2)."),
+    rappel(d, a.get("rappel", "1/4 de 12 : je partage 12 en 4 parts égales, je prends 1 part (12 ÷ 4 = 3)."),
            bas - 70)
 
 
@@ -387,16 +391,19 @@ def act_symetrie(img, d, y0, a):
         col = {"r": "rouge", "b": "bleu", "v": "vert", "j": "jaune", "m": "violet", "o": "orange"}
         r2, k2 = R - 1 - r, C - 1 - k
         d.rectangle([gx + k2 * c, gy + r2 * c, gx + (k2 + 1) * c, gy + (r2 + 1) * c], fill=COULEURS[col[ch]])
-        N.pointilles(d, [(gx + (k + 0.5) * c, gy + (r + 0.5) * c), (gx + (k2 + 0.5) * c, gy + (r2 + 0.5) * c)],
-                     ROUGE, 7, tiret=22, trou=16)
+        bouts = [(gx + (k + 0.5) * c, gy + (r + 0.5) * c), (gx + (k2 + 0.5) * c, gy + (r2 + 0.5) * c)]
+        if ch == "r":  # rouge sur rouge : un liseré blanc sous les pointillés
+            d.line(bouts, fill=BLANC, width=19)
+        N.pointilles(d, bouts, ROUGE, 7, tiret=22, trou=16)
     for i in range(C + 1):
         d.line([(gx + i * c, gy), (gx + i * c, gy + R * c)], fill=GRIS_LIGNE, width=4)
     for j in range(R + 1):
         d.line([(gx, gy + j * c), (gx + C * c, gy + j * c)], fill=GRIS_LIGNE, width=4)
     d.rectangle([gx, gy, gx + C * c, gy + R * c], outline=NAVY, width=7)
     ox, oy = gx + C2 * c, gy + R / 2 * c
+    d.ellipse([ox - 29, oy - 29, ox + 29, oy + 29], fill=BLANC)
     d.ellipse([ox - 22, oy - 22, ox + 22, oy + 22], fill=ROUGE)
-    d.text((ox + 26, oy + 8), "O", font=police("ariblk.ttf", 70), fill=ROUGE)
+    d.text((ox + 26, oy + 8), "O", font=police("ariblk.ttf", 70), fill=ROUGE, stroke_width=8, stroke_fill=BLANC)
     # À droite de la grille : l'astuce.
     xa = gx + C * c + 60
     fa = police("arialbd.ttf", 60)
@@ -448,7 +455,7 @@ def act_calculs(img, d, y0, a):
 
 N.ACTIVITES.update({
     "calculs": (act_calculs, lambda a: 200 + 210 * math.ceil(len(a["ops"]) / 2)),
-    "droite": (act_droite, lambda a: 580),
+    "droite": (act_droite, lambda a: a.get("hauteur", 580)),
     "comparer": (act_comparer, lambda a: 290 + 180 * math.ceil(len(a["paires"]) / 2)),
     "fraction_colorie": (act_fraction_colorie, lambda a: 680),
     "fraction_lis": (act_fraction_lis, lambda a: 720),
@@ -490,7 +497,7 @@ JOURS = [
     # ── Monde 1 : la piste à vélo ──
     NIV(1, 1, "le cycliste",
         droite(0, 100, 10, [0, 50, 100], (30, "🚲"), (80, "🛴"),
-               consigne="La course : j'écris le nombre de chaque vélo."),
+               consigne="La course : j'écris le nombre de chaque dessin."),
         calculs("45 + 10", "63 + 20", "12 × 10", "7 × 10"),
         colorie(("roue", 1, 2), ("roue", 1, 4), ("roue", 3, 4), consigne="Je colorie la fraction de chaque roue.")),
     NIV(1, 2, "le pixel artiste",
@@ -524,12 +531,13 @@ JOURS = [
     NIV(2, 3, "le lanceur de dés",
         proba("de", "Je lance un dé.", ("choix", "Je fais 3 :", "possible"), ("choix", "Je fais 7 :", "impossible"),
               ("choix", "Je fais un nombre de 1 à 6 :", "certain"), ("chance", "Faire 6", (1, 6))),
-        droite(0, 1, 0.1, [0, 0.5, 1], (0.2, "🍄"), (0.7, "⭐"), consigne="Le niveau : où sont les bonus ?"),
+        {**droite(0, 1, 0.1, [0, 0.5, 1], (0.2, "🍄"), (0.7, "⭐"), consigne="Le niveau : où sont les bonus ?"),
+         "hauteur": 670},
         lis(("batterie", 4, 6), ("disque", 5, 8), ("chocolat", 2, 3))),
     NIV(2, 4, "le stratège",
         probleme("🕹️", "Le jeu a 3 mondes. Chaque monde a 10 niveaux. Combien de niveaux en tout ?", "niveaux", 30),
         fraction_de("1/2 de 50", "1/4 de 100", "1/10 de 30", "3/4 de 8",
-                    rappel="3/4 de 8 : je partage 8 en 4 (ça fait 2), je prends 3 parts : 3 × 2 = 6."),
+                    rappel="3/4 de 20 : je partage 20 en 4 (ça fait 5), je prends 3 parts : 3 × 5 = 15."),
         comparer(("45", "54"), ("0,5", "0,50"), ("1\u00a0200", "1\u00a0020"), ("7,9", "8"))),
     NIV(2, 5, "le boss n° 2",
         symetrie("..b...", "..b...", ".bbb..", ".bob..", "bbbbb.", "b.o.b.", "......", "......"),
@@ -553,7 +561,7 @@ JOURS = [
         probleme("🌋", "À La Réunion, Noa monte au volcan à vélo : la route fait 20 km. Il a fait la moitié. "
                       "Combien de km a-t-il faits ?", "km", 10),
         fraction_de("1/2 de 100", "1/5 de 10", "2/3 de 9", "1/4 de 40",
-                    rappel="2/3 de 9 : je partage 9 en 3 (ça fait 3), je prends 2 parts : 2 × 3 = 6."),
+                    rappel="2/3 de 12 : je partage 12 en 3 (ça fait 4), je prends 2 parts : 2 × 4 = 8."),
         calculs("1,5 + 1,5", "2,5 + 0,5", "10 × 3", "60 ÷ 3")),
     NIV(3, 5, "le boss final",
         symetrie("......", "......", "j.j.j.", "jjjjj.", "jrjbj.", "jjjjj.", "......", "......"),
@@ -584,6 +592,12 @@ def act_partage(img, d, y0, a):
     fe = police("ariblk.ttf", 70)
     for (e, total, qui, nb), cy in zip(a["lignes"], ys):
         x = N.rangee(img, [e] * total, MARGE + 110, cy - 70, 82, 98)
+        if CORRIGE:  # les paquets entourés : un par joueur
+            part = total // nb
+            X = lambda i: MARGE + 110 + i * 98 + (i // 5) * 98 * 0.45  # noqa: E731 (mêmes places que N.rangee)
+            for g in range(nb):
+                d.rounded_rectangle([X(g * part) - 46, cy - 122, X((g + 1) * part - 1) + 46, cy - 18], radius=30,
+                                    outline=ROUGE_CORR, width=8)
         t = f"pour {nb} {qui}"
         d.text((x + 60, cy - 70), t, font=fe, fill=NAVY, anchor="lm")
         expr(d, MARGE + 110, cy + 75, f"Chacun a ☐ .  {total} ÷ {nb} = ☐", police("ariblk.ttf", 70),
@@ -713,7 +727,7 @@ def act_scratch(img, d, y0, a):
     d.ellipse([px - 20, py - 20, px + 20, py + 20], fill=(22, 163, 74))
     d.line([(px + 22, py), (px + c * 0.8, py)], fill=ROUGE, width=9)
     d.polygon([(px + c * 0.8 + 26, py), (px + c * 0.8, py - 18), (px + c * 0.8, py + 18)], fill=ROUGE)
-    d.text((px - 10, py + 28), "départ", font=police("arialbd.ttf", 44), fill=(22, 120, 60))
+    d.text((px - 10, py - 28), "départ", font=police("arialbd.ttf", 44), fill=(22, 120, 60), anchor="ls")
     rappel(d, "avancer de 1 = 1 carreau", gy + rangs * c + 16, x=gx)
     if CORRIGE:
         etat = {"x": i, "y": j, "dx": 1, "dy": 0}
@@ -1001,7 +1015,7 @@ def planches_corrige(pages_niveaux, premier_numero):
     CORRIGE = True
     feuilles = []
     try:
-        petites = [numero_de_page(page_niveau(j), n).resize((1150, 1627), Image.LANCZOS) for n, j in pages_niveaux]
+        petites = [numero_de_page(page_niveau(j), n).resize((1110, 1570), Image.LANCZOS) for n, j in pages_niveaux]
     finally:
         CORRIGE = False
     for k in range(0, len(petites), 4):
@@ -1009,10 +1023,10 @@ def planches_corrige(pages_niveaux, premier_numero):
         d = ImageDraw.Draw(img)
         texte_centre(d, "Les corrigés", W / 2, 50, police("ariblk.ttf", 80), ROUGE_CORR)
         for i, p in enumerate(petites[k:k + 4]):
-            x, y = 60 + (i % 2) * 1210, 170 + (i // 2) * 1660
+            x, y = 85 + (i % 2) * 1200, 165 + (i // 2) * 1595
             img.paste(p, (x, y))
-            d.rectangle([x, y, x + 1150, y + 1627], outline=GRIS_LIGNE, width=4)
-        numero_de_page(img, premier_numero + len(feuilles), cy=H - 50)
+            d.rectangle([x, y, x + 1110, y + 1570], outline=GRIS_LIGNE, width=4)
+        numero_de_page(img, premier_numero + len(feuilles))  # la pastille entière, sous les vignettes
         feuilles.append(img)
     return feuilles
 
@@ -1122,10 +1136,10 @@ def diplome():
     texte_centre(d, "Nombres, fractions, chances, symétrie, Scratch :", W / 2, 2300, police("ariblk.ttf", 72), VERT_FONCE)
     texte_centre(d, "je suis fier, je suis fière de moi !", W / 2, 2420, police("ariblk.ttf", 86), ORANGE)
     margo(img, MARGE + 230, 2580, 640, fichier=MARGO2)
-    d.text((W / 2 - 100, 2700), "Signature du prof :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 - 100, 2920), (W - MARGE - 120, 2920)], fill=NAVY, width=5)
-    d.text((W / 2 - 100, 3020), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
-    d.line([(W / 2 + 120, 3080), (W - MARGE - 120, 3080)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2660), "Signature :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 - 100, 2860), (W - MARGE - 120, 2860)], fill=NAVY, width=5)
+    d.text((W / 2 - 100, 2930), "Date :", font=police("arialbd.ttf", 64), fill=NAVY)
+    d.line([(W / 2 + 120, 2990), (W - MARGE - 120, 2990)], fill=NAVY, width=5)
     return img
 
 
@@ -1151,7 +1165,7 @@ def cahier():
         if j["jour"] == 5:
             pages.append(enregistrer(numero_de_page(fin_de_monde(j["sem"]), len(pages) + 1), f"monde-{j['sem']}"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige("6e", len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, "6e", enregistrer)
     # Le corrigé : un PDF À PART, en ligne, qui finit par le Coach (cahier → corrigé → Coach).
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr.append(enregistrer(CP.page_coach("6e", len(corr) + 1), "zz-coach"))

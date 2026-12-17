@@ -223,7 +223,7 @@ def act_chiffre(img, d, y0, a):
         x = MARGE + 90
         d.text((x, cy), "Dans", font=f, fill=NAVY, anchor="lm")
         x += d.textlength("Dans ", font=f)
-        t = n + ","
+        t = n
         d.rounded_rectangle([x - 14, cy - 58, x + d.textlength(t, font=f) + 14, cy + 58], radius=18,
                             fill=(255, 247, 214), outline=JAUNE_BORD, width=5)
         d.text((x, cy), t, font=f, fill=NAVY, anchor="lm")
@@ -285,12 +285,12 @@ def act_reperage(img, d, y0, a):
         emoji(img, e, gx + (ci + 0.5) * c, gy + (ri + 0.5) * c, c * 0.72)
         pos[e] = (ci, ri)
     x0 = gx + cols * c + 110
-    fq = police("comicbd.ttf", 72)
+    fq = police("comicbd.ttf", 66)
     lignes_q = len(a["demandes"]) + 2
     ys = N.lignes(haut + 20, bas - 10, lignes_q)
     for e, cy in zip(a["demandes"], ys):
         emoji(img, e, x0 + 55, cy, 110)
-        expr(d, x0 + 140, cy, "est en case ☐", fq, rep=[nom_case(*pos[e])])
+        expr(d, x0 + 140, cy, "est en case ☐", fq, rep=[nom_case(*pos[e])], cw=170)
     # La croix à dessiner (le trésor).
     ci, ri = a["croix"]
     yy = ys[len(a["demandes"])] - 55
@@ -320,7 +320,7 @@ def act_aire_perimetre(img, d, y0, a):
     hautr = [max(y for _, y in f) + 1 for f in formes]
     cols = sum(larg) + 3 * (len(formes) - 1) + 2
     rangs = max(hautr) + 2
-    c = min(95, (W - 2 * MARGE - 120) / cols, (bas - haut - 330) / rangs)
+    c = min(95, (W - 2 * MARGE - 120) / cols, (bas - haut - 390) / rangs)
     gx = MARGE + (W - 2 * MARGE - cols * c) / 2
     gy = haut + 10
     for i in range(cols + 1):
@@ -435,9 +435,9 @@ def act_droites(img, d, y0, a):
         hl = min(pas * 0.38, zone * 0.42)
         for k, (rot, coul) in enumerate(((r1, BLEU), (r2, ORANGE))):
             t = math.radians(rot)
-            # La 2e droite est décalée de « ecart » perpendiculairement à la 1re.
-            ox = -math.sin(math.radians(r1)) * ecart * k
-            oy = -math.cos(math.radians(r1)) * ecart * k
+            # Les deux droites sont écartées de « ecart », la paire centrée dans son cadre.
+            ox = -math.sin(math.radians(r1)) * ecart * (k - 0.5)
+            oy = -math.cos(math.radians(r1)) * ecart * (k - 0.5)
             px, py = cx + ox, cy + oy
             d.line([(px - hl * math.cos(t), py + hl * math.sin(t)), (px + hl * math.cos(t), py - hl * math.sin(t))],
                    fill=coul, width=10)
@@ -523,7 +523,7 @@ def act_graphique(img, d, y0, a):
                "min": lambda: min(vals, key=vals.get), "ecart": lambda: vals[arg[0]] - vals[arg[1]],
                "total": lambda: sum(vals.values())}[genre]()
         blocs.append((couper(d, texte, fq, W - MARGE - 50 - x0), genre, rep))
-    hb = [len(m) * 64 + 115 for m, _, _ in blocs]
+    hb = [len(m) * 64 + 135 for m, _, _ in blocs]
     vide = (bas - haut - 10 - sum(hb)) / (len(blocs) + 1)
     y = haut + 5 + max(0, vide)
     for (morceaux, genre, rep), h_ in zip(blocs, hb):
@@ -531,10 +531,10 @@ def act_graphique(img, d, y0, a):
             d.text((x0, y), l, font=fq, fill=NAVY)
             y += 64
         cw = 300 if genre in ("max", "min") else 190
-        case(d, x0, y + 8, cw, 96)
+        case(d, x0, y + 22, cw, 96)
         if corrige():
-            S6.ecrit_rouge(d, x0 + cw / 2, y + 56, rep, cw * 0.9, 96)
-        y += 115 + max(0, vide)
+            S6.ecrit_rouge(d, x0 + cw / 2, y + 70, rep, cw * 0.9, 96)
+        y += 135 + max(0, vide)
 
 
 def hm(h, m):
@@ -624,26 +624,61 @@ def act_figures(img, d, y0, a):
     haut, bas = carte(img, d, y0, y0 + a["h"], "geometrie", a["num"], "Je relie chaque figure à son nom.", "🔷")
     noms, ordre = a["noms"], a["ordre"]
     n = len(noms)
-    pas = (bas - haut) / 2
+    # Les points du bas laissent la place à un nom sur deux lignes (« triangle rectangle »).
+    y2 = bas - 180
+    y1 = y2 - 140
+    zone = y1 - 35 - haut
     col = (W - 2 * MARGE) / n
     fl = police("ariblk.ttf", 56)
     for i, k in enumerate(ordre):
         cx = MARGE + col * (i + 0.5)
-        _figure(d, k, cx, haut + pas * 0.45, min(col * 0.8, pas * 0.85))
-        d.ellipse([cx - 14, haut + pas - 20, cx + 14, haut + pas + 8], fill=NAVY)
+        _figure(d, k, cx, haut + zone / 2, min(col * 0.8, zone))
+        d.ellipse([cx - 14, y1 - 14, cx + 14, y1 + 14], fill=NAVY)
     if corrige():
         cle = {"carré": "carre", "rectangle": "rectangle", "losange": "losange", "cercle": "cercle",
                "triangle rectangle": "triangle"}
         for i, nom in enumerate(noms):
             j = ordre.index(cle[nom])
-            d.line([(MARGE + col * (j + 0.5), haut + pas - 6), (MARGE + col * (i + 0.5), haut + pas + 124)],
+            d.line([(MARGE + col * (j + 0.5), y1), (MARGE + col * (i + 0.5), y2)],
                    fill=ROUGE_CORR, width=9)
     for i, nom in enumerate(noms):
         cx = MARGE + col * (i + 0.5)
-        d.ellipse([cx - 14, haut + pas + 110, cx + 14, haut + pas + 138], fill=NAVY)
+        d.ellipse([cx - 14, y2 - 14, cx + 14, y2 + 14], fill=NAVY)
         morceaux = nom.split(" ")
         for k, m in enumerate(morceaux):
             d.text((cx, bas - 25 - (len(morceaux) - 1 - k) * 62), m, font=fl, fill=NAVY, anchor="ms")
+
+
+def act_combo(img, d, y0, a):
+    """Le combo du 6e, avec des cases plus larges qui ne se touchent plus."""
+    n = a["table"]
+    haut, bas = carte(img, d, y0, y0 + a["h"], "nombres", a["num"], f"Combo × {n} : je remplis la table de {n}.", "🔥")
+    f = police("ariblk.ttf", 62)
+    col = (W - 2 * MARGE - 100) / 3
+    ys = N.lignes(haut, bas, 4)
+    for i, k in enumerate(a["ordre"]):
+        c, r = divmod(i, 4)
+        expr(d, MARGE + 90 + c * col, ys[r], f"{n} × {k} = ☐", f, rep=[n * k], cw=140)
+
+
+def act_solides(img, d, y0, a):
+    """Les solides du 6e, un peu plus petits : le cube ne touche plus son point."""
+    haut, bas = carte(img, d, y0, y0 + a["h"], "fractions", a["num"], "Je relie chaque solide à son nom.", "🔗")
+    noms, ordre = a["noms"], a["ordre"]
+    pas = (bas - haut) / 2
+    col = (W - 2 * MARGE) / len(noms)
+    X = lambda i: MARGE + col * (i + 0.5)  # noqa: E731
+    y1, y2 = haut + pas + 10, haut + pas + 124
+    for i, k in enumerate(ordre):
+        S6._solide(d, k, X(i), haut + pas * 0.42, min(col * 0.85, pas * 0.82))
+    if corrige():
+        cle = {"pavé": "pave"}
+        for i, nom in enumerate(noms):
+            d.line([(X(ordre.index(cle.get(nom, nom))), y1), (X(i), y2)], fill=N.ROUGE_CORR, width=9)
+    for i, nom in enumerate(noms):
+        for y in (y1, y2):
+            d.ellipse([X(i) - 14, y - 14, X(i) + 14, y + 14], fill=NAVY)
+        d.text((X(i), bas - 30), nom, font=police("ariblk.ttf", 66), fill=NAVY, anchor="ms")
 
 
 def act_tableau(img, d, y0, a):
@@ -689,16 +724,18 @@ N.ACTIVITES.update({
              + (90 if a.get("rappel") else 0)),
     "chiffre": (act_chiffre, lambda a: 200 + 165 * len(a["lignes"])),
     "ranger": (act_ranger, lambda a: 200 + 330 * len(a["rangees"])),
-    "reperage": (act_reperage, lambda a: 300 + 125 * a["rangs"]),
-    "aire_perimetre": (act_aire_perimetre, lambda a: 900),
+    "reperage": (act_reperage, lambda a: 360 + 125 * a["rangs"]),
+    "aire_perimetre": (act_aire_perimetre, lambda a: 980),
     "proportion": (act_proportion, lambda a: 700 + (80 if a.get("rappel") else 0)),
     "angles": (act_angles, lambda a: 760),
     "droites": (act_droites, lambda a: 820),
     "symetrie_axe": (act_symetrie_axe, lambda a: 240 + 100 * len(a["motif"])),
-    "graphique": (act_graphique, lambda a: 920),
+    "graphique": (act_graphique, lambda a: 1000),
     "durees": (act_durees, lambda a: 200 + 310 * len(a["lignes"])),
     "suite": (act_suite, lambda a: 200 + 175 * len(a["lignes"])),
-    "figures": (act_figures, lambda a: 760),
+    "combo": (act_combo, lambda a: 780),
+    "solides": (act_solides, lambda a: 760),
+    "figures": (act_figures, lambda a: 860),
     "tableau_donnees": (act_tableau, lambda a: 260 + 100 * (1 + len(a["lignes"])) + 140 * len(a["questions"])),
 })
 
@@ -800,7 +837,7 @@ JOURS = [
        S6.combo(7, 3, 6, 9, 2, 8, 5, 10, 7, 4, 1),
        calc("J'écris le nombre.", f"40{NB}000 + 5{NB}000 + 300 + 7", f"70{NB}000 + 800 + 1",
             f"9{NB}000 + 60 + 2", picto="🔢", cols=1,
-            rappel="Attention aux zéros : 9 000 + 60 + 2 = 9 062.")),
+            rappel="Attention aux zéros : 6 000 + 40 + 5 = 6 045.")),
     # Nombres entiers (comparer) · Multiplication et division posées · Multiplication dans un problème
     JD(1, 3, "le pisteur",
        S6.comparer((nbt(12450), nbt(12405)), (nbt(9999), nbt(10000)), (nbt(70300), nbt(70030)),
@@ -821,14 +858,14 @@ JOURS = [
                  consigne="Le sentier (en mètres) : j'écris chaque nombre."),
        calc("J'ajoute et j'enlève des fractions.", "2/5 + 1/5", "3/8 + 4/8", "7/10 − 2/10", "5/4 − 2/4",
             picto="🍕", matiere="fractions", en_fraction=True,
-            rappel="Même dénominateur : je compte les parts. 2/5 + 1/5 = 3/5.")),
+            rappel="Même dénominateur : je compte les parts. 1/7 + 3/7 = 4/7.")),
     # ── Semaine 2 : les records du sport ──
     # Décimaux (droite graduée, ranger, comparer)
     JD(2, 1, "le sprinteur",
        S6.droite(2, 3, 0.1, [2, 2.5, 3], (2.3, "👟"), (2.8, "🏅"),
                  consigne="Le saut en longueur (en m) : j'écris chaque saut."),
        ranger("Les temps de la course (en s) : je range.", ["12,5", "12,05", "12,51", "12,1"],
-              ["4,7", "4,07", "4,75", "4,5"], picto="⏱️"),
+              ["14,7", "14,07", "14,75", "14,5"], picto="⏱️"),
        S6.comparer(("2,5", "2,47"), ("3,1", "3,10"), ("0,8", "0,75"), ("10,2", "9,99"))),
     # Décimaux (+ et −) · Longueurs (convertir) · Tables (× 8)
     JD(2, 2, "le sauteur",
@@ -853,7 +890,7 @@ JOURS = [
                  ("Combien de longueurs pour Jade ?", "val", "Jade"),
                  ("Qui en a nagé le moins ?", "min"),
                  ("Combien Inès en a-t-elle nagé de plus que Léo ?", "ecart", "Inès", "Léo")),
-       calc("J'écris le nombre à virgule (3/10 = 0,3).", "27/100", "3/10", "125/100", "8/10 + 5/100",
+       calc("J'écris le nombre à virgule (3/10 = 0,3).", "27/100", "9/10", "125/100", "8/10 + 5/100",
             picto="🔟"),
        tableau_donnees("Les médailles du tournoi", ["Or", "Argent", "Bronze"],
                        [("Les Aigles", [3, 5, 2]), ("Les Requins", [6, 1, 4]), ("Les Lions", [2, 4, 7])],
@@ -863,11 +900,11 @@ JOURS = [
     JD(2, 5, "le champion",
        probleme("🏅", "Lina saute 2,35 m au premier essai et 2,6 m au deuxième. "
                       "De combien de mètres a-t-elle progressé ?", "m", "2,6 − 2,35"),
-       roue("Je fais tourner la roue du tirage au sort.", ["bleu", "rouge", "bleu", "jaune", "bleu", "vert"],
+       roue("Je fais tourner la roue : j'entoure le bon mot.", ["bleu", "rouge", "bleu", "jaune", "bleu", "vert"],
             ("choix", "La flèche s'arrête sur le rouge :", "rouge"), ("choix", "Elle s'arrête sur le violet :", "violet"),
             ("chance", "Bleu", "bleu")),
        calc("Je divise : je pense aux tables.", "63 ÷ 7", "72 ÷ 8", "84 ÷ 4", "96 ÷ 3", picto="➗",
-            rappel="84 ÷ 4 : 80 ÷ 4 = 20 et 4 ÷ 4 = 1, donc 21.")),
+            rappel="48 ÷ 4 : 40 ÷ 4 = 10 et 8 ÷ 4 = 2, donc 12.")),
     # ── Semaine 3 : les chefs et les petits métiers ──
     # Proportionnalité (fois plus, fois moins) · × et ÷ par 10, 100
     JD(3, 1, "le pâtissier",
@@ -875,7 +912,7 @@ JOURS = [
                   ("Personnes", [4, 8, 2, 12]), ("Farine (g)", [200, None, None, None]),
                   rappel="2 fois plus de personnes → 2 fois plus de farine."),
        calc("Je multiplie et je divise par 10, 100.", "3,5 × 10", "45 × 100", "2,75 × 100", "60 ÷ 10",
-            "0,8 × 10", "350 ÷ 100", picto="🔟", rappel="× 10 : chaque chiffre devient 10 fois plus grand."),
+            "0,8 × 10", "350 ÷ 100", picto="🔟", rappel="× 10 : chaque chiffre prend une valeur 10 fois plus grande."),
        proportion("Chez le boulanger : 2 croissants coûtent 3 €.",
                   ("Croissants", [2, 4, 6, 10]), ("Prix (€)", [3, None, None, None]), picto="🥐")),
     # Périmètre et aire (quadrillage) · Angles · Aire d'un rectangle (problème)
@@ -890,7 +927,7 @@ JOURS = [
                     astuce="Le parterre de fleurs : si je plie sur l'axe rouge, les deux moitiés se "
                            "superposent. Je compte les carreaux depuis l'axe."),
        calc("Je convertis les masses, les contenances, les durées.", "2 kg = ☐ g", f"3{NB}500 g = ☐ kg",
-            "1 L = ☐ cL", "250 cL = ☐ L", "2 h = ☐ min", "180 s = ☐ min", picto="⚖️", matiere="mesures",
+            "3 L = ☐ cL", "250 cL = ☐ L", "2 h = ☐ min", "180 s = ☐ min", picto="⚖️", matiere="mesures",
             rappel=f"1 kg = 1{NB}000 g    1 L = 100 cL    1 h = 60 min    1 min = 60 s"),
        calc("Je calcule : × avant + et −.", "3 + 4 × 5", "20 − 3 × 4", "(8 + 2) × 6", "50 − 10 × 2",
             rappel="Les parenthèses d'abord, puis ×, puis + et −.")),
@@ -999,7 +1036,7 @@ def cahier():
         if j["jour"] == 5:
             pages.append(enregistrer(numero_de_page(fin_de_semaine(j["sem"]), len(pages) + 1), f"s{j['sem']}-medaille"))
     pages.append(enregistrer(numero_de_page(diplome(), len(pages) + 1, cy=H - 250), "99-diplome"))
-    pages.append(enregistrer(CP.page_qr_corrige("cm1", len(pages) + 1), "99-qr-corrige"))
+    CP.ajouter_feuille_qr(pages, "cm1", enregistrer)
     corr = [enregistrer(f, f"zz-corrige-{i + 1}") for i, f in enumerate(planches_corrige(faits, 1))]
     corr.append(enregistrer(CP.page_coach("cm1", len(corr) + 1), "zz-coach"))
     corr[0].save(SORTIE / "corrige-cm1.pdf", "PDF", resolution=200, quality=80, save_all=True, append_images=corr[1:])
