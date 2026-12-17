@@ -181396,6 +181396,1255 @@
         "espace",
         "sport"
       ]
+    },
+    {
+      "id": "margo-mu-cm2-tables",
+      "pas_avant": "2028-12-29",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_table",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-paysage-miniature.png",
+      "titre": "Les tuiles de la tuilière : les tables de multiplication — Ti Margo — épisode 21 · Maths CM2",
+      "accroche": "Maëlle est tuilière : elle moule des tuiles en argile, puis elle les fait sécher et cuire au four. Sur sa claie : 7 rangées de 8 tuiles.\n\nDans cette vidéo :\n• si j'oublie, je découpe : 7 × 8 = 5 × 8 + 2 × 8\n• une table se lit aussi à l'envers : 9 × 7 = 63\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_table&display=simple\n\n🦎 Épisode 21 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tuiles de la tuilière"
+        ],
+        [
+          "00:13",
+          "7 rangées de 8 tuiles"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables de multiplication",
+        "table de 8",
+        "table de 9",
+        "table à l'envers",
+        "tuilière",
+        "tuiles",
+        "sauterelle",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Une autre claie a 6 rangées de 9 tuiles. Combien de tuiles ?",
+          "choix": [
+            "56",
+            "54",
+            "63"
+          ],
+          "reponse": 1,
+          "explication": "5 × 9 = 45, plus 9 : 54. A, c'est 7 × 8, et C, 7 × 9 !"
+        },
+        {
+          "t": "01:22",
+          "question": "Maëlle met 48 tuiles au four, en piles de 8. Combien de fois 8 font 48 ?",
+          "choix": [
+            "7",
+            "8",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "6 × 8 = 48 : 6 piles. 7 × 8 ferait 56, et 8 × 8, 64 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-tables-short",
+      "pas_avant": "2028-12-29",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_table",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-tables",
+      "fichier": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-short.mp4",
+      "miniature": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-short-miniature.png",
+      "titre": "Les sauterelles : les tables de multiplication — CM2 #Shorts",
+      "accroche": "Une sauterelle a 6 pattes. Et dans ma prairie, il y en a plein !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de pattes pour 9 sauterelles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_table&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "tables de multiplication",
+        "table de 8",
+        "table de 9",
+        "table à l'envers",
+        "tuilière",
+        "tuiles",
+        "sauterelle",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Une sauterelle a 6 pattes. Et dans ma prairie, il y en a plein ! 7 sauterelles, 6 pattes chacune. Combien de pattes ?",
+          "choix": [
+            "42",
+            "48",
+            "36"
+          ],
+          "reponse": 0,
+          "explication": "7 × 6 = 42 pattes. B compte une sauterelle de trop, et C une de moins !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-de-tete",
+      "pas_avant": "2028-12-30",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_mental",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-paysage-miniature.png",
+      "titre": "Les perles de la bijoutière : multiplier de tête — Ti Margo — épisode 22 · Maths CM2",
+      "accroche": "Céline est bijoutière : elle fabrique des colliers et des bracelets, perle après perle. Et elle calcule tout de tête !\n\nDans cette vidéo :\n• je découpe : 24 × 13 = 24 × 10 + 24 × 3\n• × 9 : je fais × 10, puis j'enlève le nombre ; × 11 : je fais × 10, puis je l'ajoute\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple\n\n🦎 Épisode 22 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les perles de la bijoutière"
+        ],
+        [
+          "00:11",
+          "24 × 13 : je découpe"
+        ],
+        [
+          "00:27",
+          "Multiplier par 9"
+        ],
+        [
+          "00:40",
+          "Multiplier par 25"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul mental",
+        "multiplier par 9",
+        "multiplier par 11",
+        "multiplier par 25",
+        "bijoutière",
+        "perles",
+        "pompes",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Céline prépare 18 colliers, avec 9 perles rouges sur chacun. Combien de perles rouges ?",
+          "choix": [
+            "171",
+            "180",
+            "162"
+          ],
+          "reponse": 2,
+          "explication": "18 × 10 = 180, moins 18 : 162. B oublie d'enlever, et A enlève 9 au lieu de 18 !"
+        },
+        {
+          "t": "01:33",
+          "question": "Un autre bracelet : 11 rangs de 32 petites perles. Combien de perles ?",
+          "choix": [
+            "352",
+            "320",
+            "322"
+          ],
+          "reponse": 0,
+          "explication": "32 × 10 = 320, plus 32 : 352. B oublie d'ajouter, et C n'ajoute que 2 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-de-tete-short",
+      "pas_avant": "2028-12-30",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_mental",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplier-de-tete",
+      "fichier": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-short.mp4",
+      "miniature": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-short-miniature.png",
+      "titre": "Les pompes : multiplier de tête — CM2 #Shorts",
+      "accroche": "Mon défi : 25 pompes par jour, pendant 12 jours !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pendant 20 jours ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "calcul mental",
+        "multiplier par 9",
+        "multiplier par 11",
+        "multiplier par 25",
+        "bijoutière",
+        "perles",
+        "pompes",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mon défi : 25 pompes par jour, pendant 12 jours ! Combien de pompes en tout ?",
+          "choix": [
+            "250",
+            "300",
+            "275"
+          ],
+          "reponse": 1,
+          "explication": "4 × 25 = 100. 12 jours, c'est 3 fois 4 jours : 3 × 100 = 300 pompes ! A s'arrête à 10 jours, et C à 11."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplication-posee",
+      "pas_avant": "2028-12-31",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_posee",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-paysage-miniature.png",
+      "titre": "La route du goudronneur : poser une multiplication — Ti Margo — épisode 23 · Maths CM2",
+      "accroche": "Bastien est goudronneur : il étale l'enrobé tout chaud qui fait le dessus des routes. Chaque jour, il en couvre 136 m, et le chantier dure 24 jours.\n\nDans cette vidéo :\n• une ligne par chiffre du bas, sans oublier les retenues\n• pour le chiffre des dizaines, j'écris d'abord un 0\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple\n\n🦎 Épisode 23 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La route du goudronneur"
+        ],
+        [
+          "00:12",
+          "Poser 136 × 24"
+        ],
+        [
+          "00:23",
+          "La première ligne"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication posée",
+        "poser une multiplication",
+        "retenues",
+        "multiplier par un nombre à deux chiffres",
+        "goudronneur",
+        "route",
+        "colibri",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Sur une autre route, Bastien couvre 215 m par jour, pendant 13 jours. Combien de mètres ?",
+          "choix": [
+            "2 795",
+            "645",
+            "860"
+          ],
+          "reponse": 0,
+          "explication": "215 × 3 = 645, puis 215 × 10 = 2 150. En tout, 2 795. B oublie la deuxième ligne, et C oublie le 0 !"
+        },
+        {
+          "t": "01:35",
+          "question": "Bastien goudronne 6 cours d'école de 307 m² chacune. Combien de mètres carrés en tout ?",
+          "choix": [
+            "1 802",
+            "1 842",
+            "222"
+          ],
+          "reponse": 1,
+          "explication": "6 × 7 = 42 : je pose 2, je retiens 4. 6 × 0 = 0, plus la retenue : 4. 6 × 3 = 18. A oublie la retenue, et C saute le 0 !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplication-posee-short",
+      "pas_avant": "2028-12-31",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_posee",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplication-posee",
+      "fichier": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-short.mp4",
+      "miniature": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-short-miniature.png",
+      "titre": "Le colibri : poser une multiplication — CM2 #Shorts",
+      "accroche": "Un colibri bat des ailes 53 fois par seconde. Si vite qu'on ne les voit pas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de battements en 10 secondes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "multiplication posée",
+        "poser une multiplication",
+        "retenues",
+        "multiplier par un nombre à deux chiffres",
+        "goudronneur",
+        "route",
+        "colibri",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Un colibri bat des ailes 53 fois par seconde. Si vite qu'on ne les voit pas ! Il reste 24 secondes devant ma fleur. Combien de battements d'ailes ?",
+          "choix": [
+            "1 262",
+            "318",
+            "1 272"
+          ],
+          "reponse": 2,
+          "explication": "53 × 4 = 212 et 53 × 20 = 1 060. En tout, 1 272 ! B oublie le 0, et A une retenue."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-10-100-1000",
+      "pas_avant": "2029-01-01",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_puissance_dix",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-paysage-miniature.png",
+      "titre": "Les écheveaux de la teinturière : × 10, × 100, × 1 000 — Ti Margo — épisode 24 · Maths CM2",
+      "accroche": "Inès est teinturière : elle plonge la laine blanche dans ses cuves et la ressort bleue, rouge ou jaune. Chaque écheveau mesure 48 m.\n\nDans cette vidéo :\n• × 10 : chaque chiffre monte d'une colonne ; × 100 : de deux ; × 1 000 : de trois\n• la virgule ne bouge pas : 2,35 × 10 = 23,5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple\n\n🦎 Épisode 24 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les écheveaux de la teinturière"
+        ],
+        [
+          "00:15",
+          "48 × 10"
+        ],
+        [
+          "00:27",
+          "× 100 et × 1 000"
+        ],
+        [
+          "00:37",
+          "Avec un décimal"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "multiplier par 1 000",
+        "tableau de numération",
+        "nombres décimaux",
+        "teinturière",
+        "laine",
+        "ski",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Un écheveau pèse 0,25 kg. Combien de kilos pèsent 100 écheveaux ?",
+          "choix": [
+            "2,5",
+            "25",
+            "0,0025"
+          ],
+          "reponse": 1,
+          "explication": "× 100 : chaque chiffre monte de deux colonnes, 25. A ne monte que d'une colonne, et C divise au lieu de multiplier !"
+        },
+        {
+          "t": "01:37",
+          "question": "Inès teint 1 000 rubans de 3,7 m. Combien de mètres en tout ?",
+          "choix": [
+            "3 700",
+            "370",
+            "37 000"
+          ],
+          "reponse": 0,
+          "explication": "× 1 000 : trois colonnes. Le 3 va aux milliers, le 7 aux centaines, et des zéros remplissent les places vides. B multiplie par 100, et C par 10 000 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-10-100-1000-short",
+      "pas_avant": "2029-01-01",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_puissance_dix",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplier-10-100-1000",
+      "fichier": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-short.mp4",
+      "miniature": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-short-miniature.png",
+      "titre": "Le ski : × 10, × 100, × 1 000 — CM2 #Shorts",
+      "accroche": "Ma piste de ski préférée mesure 2,35 kilomètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et en 100 descentes, sur toute la saison ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "multiplier par 10",
+        "multiplier par 100",
+        "multiplier par 1 000",
+        "tableau de numération",
+        "nombres décimaux",
+        "teinturière",
+        "laine",
+        "ski",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Ma piste de ski préférée mesure 2,35 kilomètres. Aujourd'hui, je la descends 10 fois. Combien de kilomètres ?",
+          "choix": [
+            "2,350",
+            "235",
+            "23,5"
+          ],
+          "reponse": 2,
+          "explication": "× 10 : chaque chiffre monte d'une colonne, 23,5 kilomètres. A ajoute un zéro au bout, et ça ne change rien ; B multiplie par 100 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-decimal",
+      "pas_avant": "2029-01-02",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_decimale_posee",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-paysage-miniature.png",
+      "titre": "Les filets de l'épicière : multiplier un décimal — Ti Margo — épisode 25 · Maths CM2",
+      "accroche": "Sarah est épicière : elle range les rayons, pèse les fruits et sert les clients. Ce matin, elle remplit des filets d'oranges de 2,75 kg.\n\nDans cette vidéo :\n• je calcule d'abord sans la virgule\n• puis je mets autant de chiffres après la virgule que dans le décimal : 2,75 × 6 = 16,5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple\n\n🦎 Épisode 25 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les filets de l'épicière"
+        ],
+        [
+          "00:11",
+          "Poser 2,75 × 6"
+        ],
+        [
+          "00:22",
+          "D'abord sans la virgule"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier un nombre décimal",
+        "multiplication posée",
+        "virgule",
+        "décimal par un entier",
+        "épicière",
+        "oranges",
+        "triathlon",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Un gros filet pèse 3,4 kg. Combien de kilos pèsent 8 gros filets ?",
+          "choix": [
+            "272",
+            "2,72",
+            "27,2"
+          ],
+          "reponse": 2,
+          "explication": "34 × 8 = 272. Dans 3,4, un seul chiffre après la virgule : 27,2. A oublie la virgule, et B met deux chiffres après !"
+        },
+        {
+          "t": "01:25",
+          "question": "Un restaurant achète 7 kg de cerises, à 4,65 € le kilo. Combien d'euros paie-t-il ?",
+          "choix": [
+            "28,25",
+            "32,55",
+            "3,255"
+          ],
+          "reponse": 1,
+          "explication": "465 × 7 = 3 255, avec les retenues. Deux chiffres après la virgule : 32,55 €. A oublie les retenues, et C met la virgule trop tôt !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-decimal-short",
+      "pas_avant": "2029-01-02",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_decimale_posee",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplier-decimal",
+      "fichier": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-short.mp4",
+      "miniature": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-short-miniature.png",
+      "titre": "Le triathlon : multiplier un décimal — CM2 #Shorts",
+      "accroche": "Au triathlon, le vélo se fait en tours de circuit. Un tour mesure 4,35 kilomètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de kilomètres en 3 tours ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "multiplier un nombre décimal",
+        "multiplication posée",
+        "virgule",
+        "décimal par un entier",
+        "épicière",
+        "oranges",
+        "triathlon",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Au triathlon, le vélo se fait en tours de circuit. Un tour mesure 4,35 kilomètres. Je fais 6 tours. Combien de kilomètres ?",
+          "choix": [
+            "26,1",
+            "261",
+            "2,61"
+          ],
+          "reponse": 0,
+          "explication": "435 × 6 = 2 610. Deux chiffres après la virgule : 26,10 = 26,1 ! B oublie la virgule, et C la met trop tôt."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-probleme-multiplication",
+      "pas_avant": "2029-01-03",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_probleme",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-paysage-miniature.png",
+      "titre": "Les poulets du rôtisseur : problèmes de multiplication — Ti Margo — épisode 26 · Maths CM2",
+      "accroche": "Karim est rôtisseur : sur le marché, il fait rôtir des poulets sur de longues broches qui tournent. 7 broches, et 6 poulets sur chaque broche.\n\nDans cette vidéo :\n• le même nombre dans chaque groupe : je multiplie\n• 3 fois plus, c'est × 3\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple\n\n🦎 Épisode 26 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les poulets du rôtisseur"
+        ],
+        [
+          "00:22",
+          "Les mots qui aident"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de multiplication",
+        "fois plus",
+        "chaque",
+        "prix total",
+        "rôtisseur",
+        "marché",
+        "hippocampe",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Mardi, Karim vend 24 poulets. Samedi, il en vend 3 fois plus. Combien de poulets samedi ?",
+          "choix": [
+            "72",
+            "8",
+            "27"
+          ],
+          "reponse": 0,
+          "explication": "3 fois plus, c'est × 3 : 24 × 3 = 72. B divise, et C ajoute 3 !"
+        },
+        {
+          "t": "01:16",
+          "question": "Un poulet coûte 12 €. Dimanche, Karim en vend 35. Combien d'euros reçoit-il ?",
+          "choix": [
+            "350",
+            "47",
+            "420"
+          ],
+          "reponse": 2,
+          "explication": "35 × 10 = 350, plus 35 × 2 = 70 : 420 €. A s'arrête à × 10, et B ajoute au lieu de multiplier !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-probleme-multiplication-short",
+      "pas_avant": "2029-01-03",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-probleme-multiplication",
+      "fichier": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-short.mp4",
+      "miniature": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-short-miniature.png",
+      "titre": "Les hippocampes : problèmes de multiplication — CM2 #Shorts",
+      "accroche": "Chez les hippocampes, c'est le papa qui porte les bébés, dans une poche sur son ventre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 6 papas ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "problème de multiplication",
+        "fois plus",
+        "chaque",
+        "prix total",
+        "rôtisseur",
+        "marché",
+        "hippocampe",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Chez les hippocampes, c'est le papa qui porte les bébés, dans une poche sur son ventre ! 4 papas hippocampes portent chacun 150 bébés. Combien de bébés en tout ?",
+          "choix": [
+            "154",
+            "600",
+            "450"
+          ],
+          "reponse": 1,
+          "explication": "« Chacun » : je multiplie. 150 × 4 = 600 bébés ! A ajoute, et C oublie un papa."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplication-defi",
+      "pas_avant": "2029-01-04",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-paysage-miniature.png",
+      "titre": "La fibre de la câbleuse : un défi en deux étapes — Ti Margo — épisode 27 · Maths CM2",
+      "accroche": "Elsa est câbleuse : elle tire les câbles de fibre dans les immeubles, jusqu'à chaque appartement. 9 étages, 4 appartements par étage, 15 m de câble pour chacun.\n\nDans cette vidéo :\n• je découpe en étapes : d'abord les groupes égaux, que je multiplie\n• je vérifie que la réponse a du sens\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple\n\n🦎 Épisode 27 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La fibre de la câbleuse"
+        ],
+        [
+          "00:12",
+          "Étape 1 : les appartements"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de multiplication",
+        "problème à étapes",
+        "deux étapes",
+        "groupes égaux",
+        "câbleuse",
+        "fibre",
+        "badminton",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Un autre immeuble : 6 étages de 5 appartements, et 12 m de câble par appartement. Combien de mètres ?",
+          "choix": [
+            "72",
+            "360",
+            "23"
+          ],
+          "reponse": 1,
+          "explication": "D'abord les appartements : 6 × 5 = 30. Puis le câble : 30 × 12 = 360. A oublie la première étape, et C additionne tout !"
+        },
+        {
+          "t": "01:28",
+          "question": "Elsa a 8 cartons de 25 boîtiers. Elle en a déjà posé 130. Combien lui en reste-t-il ?",
+          "choix": [
+            "200",
+            "33",
+            "70"
+          ],
+          "reponse": 2,
+          "explication": "8 × 25 = 200 boîtiers, puis 200 − 130 = 70. A s'arrête à la première étape, et B additionne au lieu de multiplier !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplication-defi-short",
+      "pas_avant": "2029-01-04",
+      "notionId": "multiplication",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "multiplication_defi",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplication-defi",
+      "fichier": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-short-miniature.png",
+      "titre": "Le badminton : un défi en deux étapes — CM2 #Shorts",
+      "accroche": "Pour le tournoi de badminton, le club a 14 boîtes de 12 volants.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 10 boîtes de 12 volants, et 5 abîmés. Combien de bons volants ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #cm2",
+      "tags": [
+        "défi de multiplication",
+        "problème à étapes",
+        "deux étapes",
+        "groupes égaux",
+        "câbleuse",
+        "fibre",
+        "badminton",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour le tournoi de badminton, le club a 14 boîtes de 12 volants. 9 volants sont abîmés. Combien de bons volants reste-t-il ?",
+          "choix": [
+            "159",
+            "168",
+            "17"
+          ],
+          "reponse": 0,
+          "explication": "14 × 12 = 168 volants. Moins les 9 abîmés : 159 ! B oublie d'enlever, et C additionne au lieu de multiplier."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-5-50",
+      "pas_avant": "2029-01-05",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_multiplier_50",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-paysage-miniature.png",
+      "titre": "Les couteaux de l'affûteur : multiplier par 5 ou par 50 — Ti Margo — épisode 28 · Maths CM2",
+      "accroche": "Théo est affûteur : il passe chez les cuisiniers et les bouchers pour aiguiser leurs couteaux sur sa meule. Il prend 5 € par couteau.\n\nDans cette vidéo :\n• × 5 : je fais × 10, puis je prends la moitié\n• × 50 : je fais × 100, puis je prends la moitié\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_multiplier_50&display=simple\n\n🦎 Épisode 28 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les couteaux de l'affûteur"
+        ],
+        [
+          "00:26",
+          "Pourquoi ça marche ?"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplier par 5",
+        "multiplier par 50",
+        "la moitié",
+        "astuce de calcul",
+        "affûteur",
+        "couteaux",
+        "chauve-souris",
+        "calcul mental",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Une grande cuisine confie 48 couteaux à Théo, à 5 € l'un. Combien d'euros ?",
+          "choix": [
+            "480",
+            "53",
+            "240"
+          ],
+          "reponse": 2,
+          "explication": "48 × 10 = 480 ; la moitié, 240 €. A oublie de prendre la moitié, et B ajoute 5 !"
+        },
+        {
+          "t": "01:31",
+          "question": "Une pierre à aiguiser pèse 1,4 kg. Théo en commande 50. Combien de kilos ?",
+          "choix": [
+            "70",
+            "140",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "1,4 × 100 = 140 ; la moitié, 70. B oublie la moitié, et C multiplie par 5 au lieu de 50 !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-multiplier-5-50-short",
+      "pas_avant": "2029-01-05",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_multiplier_50",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-multiplier-5-50",
+      "fichier": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-short.mp4",
+      "miniature": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-short-miniature.png",
+      "titre": "Les chauves-souris : multiplier par 5 ou par 50 — CM2 #Shorts",
+      "accroche": "Une chauve-souris peut manger 50 moustiques en une heure. Merci, les chauves-souris !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 24 chauves-souris ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_multiplier_50&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "multiplier par 5",
+        "multiplier par 50",
+        "la moitié",
+        "astuce de calcul",
+        "affûteur",
+        "couteaux",
+        "chauve-souris",
+        "calcul mental",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Une chauve-souris peut manger 50 moustiques en une heure. Merci, les chauves-souris ! 36 chauves-souris chassent pendant une heure. Combien de moustiques mangent-elles ?",
+          "choix": [
+            "86",
+            "1 800",
+            "180"
+          ],
+          "reponse": 1,
+          "explication": "36 × 100 = 3 600 ; la moitié, 1 800 moustiques ! A ajoute, et C multiplie par 5."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-double-decimal",
+      "pas_avant": "2029-01-06",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_double_decimal",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-paysage-miniature.png",
+      "titre": "La pâte du pizzaiolo : le double d'un décimal — Ti Margo — épisode 29 · Maths CM2",
+      "accroche": "Luca est pizzaiolo : il pétrit la pâte, l'étale à la main et cuit les pizzas dans son four à bois. Ce soir, il double sa recette !\n\nDans cette vidéo :\n• je double la partie entière, puis la partie après la virgule\n• 10 dixièmes font une unité : 0,6 × 2 = 1,2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_double_decimal&display=simple\n\n🦎 Épisode 29 de Ti Margo d'EleveAI en CM2, série « La multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La pâte du pizzaiolo"
+        ],
+        [
+          "00:14",
+          "Le double de 1,35"
+        ],
+        [
+          "00:34",
+          "10 dixièmes font une unité"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:47",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "double d'un décimal",
+        "doubler",
+        "multiplier par 2",
+        "dixièmes",
+        "pizzaiolo",
+        "pizza",
+        "guépard",
+        "calcul mental",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Pour la sauce, la recette demande 2,6 kg de tomates. Combien de kilos pour la recette doublée ?",
+          "choix": [
+            "5,2",
+            "4,12",
+            "4,6"
+          ],
+          "reponse": 0,
+          "explication": "2 × 2 = 4 ; 0,6 × 2 = 1,2 ; 4 + 1,2 = 5,2. B oublie que 10 dixièmes font une unité, et C ne double que la partie entière !"
+        },
+        {
+          "t": "01:47",
+          "question": "Ce soir, Luca a utilisé 7,4 kg de farine : le double d'hier. Combien de kilos hier ?",
+          "choix": [
+            "14,8",
+            "3,7",
+            "5,4"
+          ],
+          "reponse": 1,
+          "explication": "Hier, c'est la moitié de ce soir : 3,7, car 3,7 × 2 = 7,4. A double encore, et C enlève 2 au lieu de prendre la moitié !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mu-cm2-double-decimal-short",
+      "pas_avant": "2029-01-06",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_double_decimal",
+      "type": "short",
+      "renvoie_vers": "margo-mu-cm2-double-decimal",
+      "fichier": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-short.mp4",
+      "miniature": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-short-miniature.png",
+      "titre": "Le guépard : le double d'un décimal — CM2 #Shorts",
+      "accroche": "Le guépard est l'animal le plus rapide sur terre. Une seule de ses foulées mesure 6,7 mètres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une autre foulée mesure 7,8 mètres. Quel est son double ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_double_decimal&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "double d'un décimal",
+        "doubler",
+        "multiplier par 2",
+        "dixièmes",
+        "pizzaiolo",
+        "pizza",
+        "guépard",
+        "calcul mental",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Le guépard est l'animal le plus rapide sur terre. Une seule de ses foulées mesure 6,7 mètres ! Combien de mètres mesurent 2 foulées ?",
+          "choix": [
+            "12,7",
+            "12,14",
+            "13,4"
+          ],
+          "reponse": 2,
+          "explication": "6 × 2 = 12 ; 0,7 × 2 = 1,4 ; 12 + 1,4 = 13,4 mètres ! A ne double que la partie entière, et B oublie que 10 dixièmes font une unité."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
     }
   ]
 }

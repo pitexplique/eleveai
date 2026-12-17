@@ -28617,5 +28617,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
+ },
+ "margo-mu-cm2-tables": {
+  "fichier": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-paysage-miniature.vignette.webp",
+  "titre": "Les tuiles de la tuilière : les tables de multiplication — Ti Margo — épisode 21 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_table&display=simple"
+ },
+ "margo-mu-cm2-tables-short": {
+  "fichier": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-short.mp4",
+  "poster": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/21-cm2-tables/eleveai-maths-margo-mu-cm2-tables-short-miniature.vignette.webp",
+  "titre": "Les sauterelles : les tables de multiplication — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_table&display=simple"
+ },
+ "margo-mu-cm2-multiplier-de-tete": {
+  "fichier": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-paysage-miniature.vignette.webp",
+  "titre": "Les perles de la bijoutière : multiplier de tête — Ti Margo — épisode 22 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple"
+ },
+ "margo-mu-cm2-multiplier-de-tete-short": {
+  "fichier": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-short.mp4",
+  "poster": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/22-cm2-multiplier-de-tete/eleveai-maths-margo-mu-cm2-multiplier-de-tete-short-miniature.vignette.webp",
+  "titre": "Les pompes : multiplier de tête — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple"
+ },
+ "margo-mu-cm2-multiplication-posee": {
+  "fichier": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-paysage-miniature.vignette.webp",
+  "titre": "La route du goudronneur : poser une multiplication — Ti Margo — épisode 23 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple"
+ },
+ "margo-mu-cm2-multiplication-posee-short": {
+  "fichier": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-short.mp4",
+  "poster": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/23-cm2-multiplication-posee/eleveai-maths-margo-mu-cm2-multiplication-posee-short-miniature.vignette.webp",
+  "titre": "Le colibri : poser une multiplication — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple"
+ },
+ "margo-mu-cm2-multiplier-10-100-1000": {
+  "fichier": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-paysage-miniature.vignette.webp",
+  "titre": "Les écheveaux de la teinturière : × 10, × 100, × 1 000 — Ti Margo — épisode 24 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple"
+ },
+ "margo-mu-cm2-multiplier-10-100-1000-short": {
+  "fichier": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-short.mp4",
+  "poster": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/24-cm2-multiplier-10-100-1000/eleveai-maths-margo-mu-cm2-multiplier-10-100-1000-short-miniature.vignette.webp",
+  "titre": "Le ski : × 10, × 100, × 1 000 — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple"
+ },
+ "margo-mu-cm2-multiplier-decimal": {
+  "fichier": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-paysage-miniature.vignette.webp",
+  "titre": "Les filets de l'épicière : multiplier un décimal — Ti Margo — épisode 25 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple"
+ },
+ "margo-mu-cm2-multiplier-decimal-short": {
+  "fichier": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-short.mp4",
+  "poster": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/25-cm2-multiplier-decimal/eleveai-maths-margo-mu-cm2-multiplier-decimal-short-miniature.vignette.webp",
+  "titre": "Le triathlon : multiplier un décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple"
+ },
+ "margo-mu-cm2-probleme-multiplication": {
+  "fichier": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-paysage-miniature.vignette.webp",
+  "titre": "Les poulets du rôtisseur : problèmes de multiplication — Ti Margo — épisode 26 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple"
+ },
+ "margo-mu-cm2-probleme-multiplication-short": {
+  "fichier": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-short.mp4",
+  "poster": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/26-cm2-probleme-multiplication/eleveai-maths-margo-mu-cm2-probleme-multiplication-short-miniature.vignette.webp",
+  "titre": "Les hippocampes : problèmes de multiplication — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple"
+ },
+ "margo-mu-cm2-multiplication-defi": {
+  "fichier": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-paysage-miniature.vignette.webp",
+  "titre": "La fibre de la câbleuse : un défi en deux étapes — Ti Margo — épisode 27 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple"
+ },
+ "margo-mu-cm2-multiplication-defi-short": {
+  "fichier": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/27-cm2-multiplication-defi/eleveai-maths-margo-mu-cm2-multiplication-defi-short-miniature.vignette.webp",
+  "titre": "Le badminton : un défi en deux étapes — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple"
+ },
+ "margo-mu-cm2-multiplier-5-50": {
+  "fichier": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-paysage-miniature.vignette.webp",
+  "titre": "Les couteaux de l'affûteur : multiplier par 5 ou par 50 — Ti Margo — épisode 28 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_multiplier_50&display=simple"
+ },
+ "margo-mu-cm2-multiplier-5-50-short": {
+  "fichier": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-short.mp4",
+  "poster": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/28-cm2-multiplier-5-50/eleveai-maths-margo-mu-cm2-multiplier-5-50-short-miniature.vignette.webp",
+  "titre": "Les chauves-souris : multiplier par 5 ou par 50 — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_multiplier_50&display=simple"
+ },
+ "margo-mu-cm2-double-decimal": {
+  "fichier": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-paysage-miniature.vignette.webp",
+  "titre": "La pâte du pizzaiolo : le double d'un décimal — Ti Margo — épisode 29 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_double_decimal&display=simple"
+ },
+ "margo-mu-cm2-double-decimal-short": {
+  "fichier": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-short.mp4",
+  "poster": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/29-cm2-double-decimal/eleveai-maths-margo-mu-cm2-double-decimal-short-miniature.vignette.webp",
+  "titre": "Le guépard : le double d'un décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_double_decimal&display=simple"
  }
 }

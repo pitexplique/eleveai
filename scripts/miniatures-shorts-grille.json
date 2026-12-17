@@ -10481,5 +10481,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-mu-cm2-tables-short": {
+    "question": [
+      "7 sauterelles,",
+      "6 pattes chacune :"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "42 ?",
+        "jaune",
+        110
+      ],
+      [
+        "48 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplier-de-tete-short": {
+    "question": [
+      "25 pompes par jour,",
+      "12 jours :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "250 ?",
+        "jaune",
+        110
+      ],
+      [
+        "300 ?",
+        "jaune",
+        110
+      ],
+      [
+        "275 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplication-posee-short": {
+    "question": [
+      "53 battements par s,",
+      "pendant 24 s :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "1 262 ?",
+        "jaune",
+        110
+      ],
+      [
+        "318 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 272 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplier-10-100-1000-short": {
+    "question": [
+      "10 descentes",
+      "de 2,35 km :"
+    ],
+    "accroche": "COMBIEN DE KM ?",
+    "calcul": [
+      [
+        "2,350 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "235 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "23,5 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplier-decimal-short": {
+    "question": [
+      "6 tours",
+      "de 4,35 km :"
+    ],
+    "accroche": "COMBIEN DE KM ?",
+    "calcul": [
+      [
+        "26,1 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "261 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,61 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-probleme-multiplication-short": {
+    "question": [
+      "4 papas hippocampes,",
+      "150 bébés chacun :"
+    ],
+    "accroche": "COMBIEN DE BÉBÉS ?",
+    "calcul": [
+      [
+        "154 ?",
+        "jaune",
+        110
+      ],
+      [
+        "600 ?",
+        "jaune",
+        110
+      ],
+      [
+        "450 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplication-defi-short": {
+    "question": [
+      "14 boîtes de 12 volants,",
+      "9 abîmés :"
+    ],
+    "accroche": "COMBIEN DE BONS ?",
+    "calcul": [
+      [
+        "159 ?",
+        "jaune",
+        110
+      ],
+      [
+        "168 ?",
+        "jaune",
+        110
+      ],
+      [
+        "17 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-multiplier-5-50-short": {
+    "question": [
+      "36 chauves-souris,",
+      "50 moustiques chacune :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "86 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 800 ?",
+        "jaune",
+        110
+      ],
+      [
+        "180 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm2-double-decimal-short": {
+    "question": [
+      "Une foulée : 6,7 m,",
+      "deux foulées :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "12,7 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12,14 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "13,4 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
