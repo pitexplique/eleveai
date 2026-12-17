@@ -107,7 +107,7 @@ FILMS['table-9']=function(outils){
     phrase:[ph('Combien',tComb),ph(`de joueurs${NBSP}?`,mq('de'),mq('joueurs',2))],pause:pauseQ,
     choix:[['17','dix-sept'],['72','soixante-douze'],['71','soixante']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph(`72${NBSP}joueurs`,t72)],suite:[] };
-  poserMiniature(outils,q-.3,'8 équipes,<br>? joueurs',ardoiseMini([['1 équipe :','#ffd43b'],['9 joueurs'],['8 × 9 = ?']],560,310));
+  poserMiniature(outils,q-.3,'8 équipes<br>de baseball',ardoiseMini([['1 équipe :','#ffd43b'],['9 joueurs'],['8 × 9 = ?']],560,310));
   return { clips,FIN,titre:"Les équipes de baseball",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

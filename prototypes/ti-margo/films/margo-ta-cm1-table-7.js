@@ -107,7 +107,7 @@ FILMS['table-7']=function(outils){
     phrase:[ph('Combien',tComb),ph(`de joueurs${NBSP}?`,mq('de'),mq('joueurs',2))],pause:pauseQ,
     choix:[['49','quarante-neuf'],['15','quinze'],['56','cinquante-six']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`56${NBSP}joueurs`,t56)],suite:[] };
-  poserMiniature(outils,q-.3,'8 équipes,<br>? joueurs',ardoiseMini([['1 équipe :','#ffd43b'],['7 joueurs'],['8 × 7 = ?']],560,310));
+  poserMiniature(outils,q-.3,'8 équipes<br>de water-polo',ardoiseMini([['1 équipe :','#ffd43b'],['7 joueurs'],['8 × 7 = ?']],560,310));
   return { clips,FIN,titre:"Le water-polo",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
