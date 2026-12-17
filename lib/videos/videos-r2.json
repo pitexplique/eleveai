@@ -28221,5 +28221,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_avancer&display=simple"
+ },
+ "margo-ta-cm1-table-2": {
+  "fichier": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-paysage-miniature.vignette.webp",
+  "titre": "Les skis de la loueuse : connaître la table de 2 — Ti Margo — épisode 17 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_2&display=simple"
+ },
+ "margo-ta-cm1-table-2-short": {
+  "fichier": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-short.mp4",
+  "poster": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-short-miniature.vignette.webp",
+  "titre": "Les tandems : connaître la table de 2 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_2&display=simple"
+ },
+ "margo-ta-cm1-table-3": {
+  "fichier": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-paysage-miniature.vignette.webp",
+  "titre": "Les sièges du steward : connaître la table de 3 — Ti Margo — épisode 18 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_3&display=simple"
+ },
+ "margo-ta-cm1-table-3-short": {
+  "fichier": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-short.mp4",
+  "poster": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-short-miniature.vignette.webp",
+  "titre": "Les tricératops : connaître la table de 3 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_3&display=simple"
+ },
+ "margo-ta-cm1-table-4": {
+  "fichier": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-paysage-miniature.vignette.webp",
+  "titre": "Les roues de la laveuse de voitures : connaître la table de 4 — Ti Margo — épisode 19 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_4&display=simple"
+ },
+ "margo-ta-cm1-table-4-short": {
+  "fichier": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-short.mp4",
+  "poster": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-short-miniature.vignette.webp",
+  "titre": "Les dromadaires : connaître la table de 4 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_4&display=simple"
+ },
+ "margo-ta-cm1-table-5": {
+  "fichier": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-paysage-miniature.vignette.webp",
+  "titre": "Les ongles de la manucure : connaître la table de 5 — Ti Margo — épisode 20 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_5&display=simple"
+ },
+ "margo-ta-cm1-table-5-short": {
+  "fichier": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-short.mp4",
+  "poster": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-short-miniature.vignette.webp",
+  "titre": "Les équipes de futsal : connaître la table de 5 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_5&display=simple"
  }
 }

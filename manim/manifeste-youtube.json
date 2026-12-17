@@ -178238,6 +178238,580 @@
         "jeux-defis",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ta-cm1-table-2",
+      "pas_avant": "2028-09-05",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_2",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-paysage-miniature.png",
+      "titre": "Les skis de la loueuse : connaître la table de 2 — Ti Margo — épisode 17 · Maths CM1",
+      "accroche": "Capucine est loueuse de skis : elle règle les fixations, aiguise les bords, et prête les skis par paires. Une paire, c'est 2 skis.\n\nDans cette vidéo :\n• fois 2, c'est le double\n• le résultat est toujours un nombre pair\n• à l'envers, je prends la moitié\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_2&display=simple\n\n🦎 Épisode 17 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les skis de la loueuse"
+        ],
+        [
+          "00:12",
+          "Fois 2, le double : 6 × 2 = 12"
+        ],
+        [
+          "00:23",
+          "De 2 en 2 : des nombres pairs"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 2",
+        "double",
+        "moitié",
+        "nombres pairs",
+        "multiplication",
+        "loueuse de skis",
+        "ski",
+        "tandem",
+        "vélo",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "8 clients attendent, une paire de skis chacun. Combien de skis faut-il ?",
+          "choix": [
+            "10",
+            "16",
+            "14"
+          ],
+          "reponse": 1,
+          "explication": "Le double de 8 : 8 + 8 = 16 skis. A ajoute 2 au lieu de doubler. Et C oublie un client : 7 × 2 = 14 !"
+        },
+        {
+          "t": "01:22",
+          "question": "Le soir, 14 skis sont rentrés. Combien de paires ?",
+          "choix": [
+            "7",
+            "28",
+            "12"
+          ],
+          "reponse": 0,
+          "explication": "7 × 2 = 14 : 7, c'est la moitié de 14. B prend le double au lieu de la moitié, et C enlève seulement 2 skis !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-2-short",
+      "pas_avant": "2028-09-05",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_2",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-2",
+      "fichier": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-short.mp4",
+      "miniature": "cm1/maths/ti-margo/17-cm1-table-2/eleveai-maths-margo-ta-cm1-table-2-short-miniature.png",
+      "titre": "Les tandems : connaître la table de 2 — CM1 #Shorts",
+      "accroche": "Aujourd'hui, je roule en tandem : un seul vélo, mais 2 cyclistes !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de tandems pour 12 cyclistes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_2&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 2",
+        "double",
+        "moitié",
+        "nombres pairs",
+        "multiplication",
+        "loueuse de skis",
+        "ski",
+        "tandem",
+        "vélo",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Aujourd'hui, je roule en tandem : un seul vélo, mais 2 cyclistes ! 9 tandems prennent le départ, tous complets. Combien de cyclistes ?",
+          "choix": [
+            "11",
+            "20",
+            "18"
+          ],
+          "reponse": 2,
+          "explication": "Le double de 9 : 9 + 9 = 18 cyclistes. A ajoute 2 au lieu de doubler, et B compte un tandem de trop !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-3",
+      "pas_avant": "2028-09-06",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_3",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-paysage-miniature.png",
+      "titre": "Les sièges du steward : connaître la table de 3 — Ti Margo — épisode 18 · Maths CM1",
+      "accroche": "Dylan est steward : dans l'avion, il accueille les passagers, vérifie les ceintures et sert les repas. De ce côté de l'allée, les sièges vont par 3.\n\nDans cette vidéo :\n• fois 3, c'est le double, plus encore une fois\n• pour vérifier, j'additionne les chiffres : je dois trouver 3, 6 ou 9\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_3&display=simple\n\n🦎 Épisode 18 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sièges du steward"
+        ],
+        [
+          "00:13",
+          "De 3 en 3 : 4 × 3 = 12"
+        ],
+        [
+          "00:24",
+          "7 × 3 : le double, plus encore une fois"
+        ],
+        [
+          "00:36",
+          "Je vérifie : j'additionne les chiffres"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 3",
+        "double",
+        "somme des chiffres",
+        "multiplication",
+        "steward",
+        "avion",
+        "tricératops",
+        "dinosaures",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Dylan vérifie 6 rangées de 3 ceintures. Combien de ceintures ?",
+          "choix": [
+            "12",
+            "9",
+            "18"
+          ],
+          "reponse": 2,
+          "explication": "Le double de 6, c'est 12, plus 6 : 18 ceintures. A s'arrête au double. Et B additionne 6 et 3 !"
+        },
+        {
+          "t": "01:29",
+          "question": "Dylan a 24 plateaux-repas, 3 par rangée. Combien de rangées peut-il servir ?",
+          "choix": [
+            "21",
+            "8",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "8 × 3 = 24 : 8 rangées. A enlève 3 au lieu de chercher dans la table. Et 9 × 3 = 27 : il manquerait des plateaux !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-3-short",
+      "pas_avant": "2028-09-06",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_3",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-3",
+      "fichier": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-short.mp4",
+      "miniature": "cm1/maths/ti-margo/18-cm1-table-3/eleveai-maths-margo-ta-cm1-table-3-short-miniature.png",
+      "titre": "Les tricératops : connaître la table de 3 — CM1 #Shorts",
+      "accroche": "J'ai remonté le temps, jusqu'aux dinosaures ! Le tricératops a 3 cornes sur la tête.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je compte 15 cornes derrière un rocher. Combien de tricératops ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_3&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 3",
+        "double",
+        "somme des chiffres",
+        "multiplication",
+        "steward",
+        "avion",
+        "tricératops",
+        "dinosaures",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai remonté le temps, jusqu'aux dinosaures ! Le tricératops a 3 cornes sur la tête. 9 tricératops, 3 cornes chacun. Combien de cornes ?",
+          "choix": [
+            "27",
+            "12",
+            "18"
+          ],
+          "reponse": 0,
+          "explication": "Le double de 9, c'est 18, plus 9 : 27 cornes. B additionne 9 et 3, et C s'arrête au double !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-4",
+      "pas_avant": "2028-09-07",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_4",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-paysage-miniature.png",
+      "titre": "Les roues de la laveuse de voitures : connaître la table de 4 — Ti Margo — épisode 19 · Maths CM1",
+      "accroche": "Morgane est laveuse de voitures : elle frotte, elle rince, elle fait briller. Le plus long, ce sont les roues : 4 par voiture.\n\nDans cette vidéo :\n• fois 4, c'est le double du double\n• à l'envers, je prends la moitié de la moitié\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_4&display=simple\n\n🦎 Épisode 19 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les roues de la laveuse de voitures"
+        ],
+        [
+          "00:12",
+          "De 4 en 4 : 5 × 4 = 20"
+        ],
+        [
+          "00:23",
+          "7 × 4 : le double du double"
+        ],
+        [
+          "00:36",
+          "9 × 4 : je pars de 10 × 4 = 40"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 4",
+        "double du double",
+        "moitié de la moitié",
+        "multiplication",
+        "laveuse de voitures",
+        "roues",
+        "dromadaire",
+        "désert",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "6 voitures attendent. Combien de roues à frotter ?",
+          "choix": [
+            "24",
+            "10",
+            "12"
+          ],
+          "reponse": 0,
+          "explication": "Le double de 6, c'est 12. Le double de 12, c'est 24 : 24 roues. B additionne 6 et 4, et C s'arrête au premier double !"
+        },
+        {
+          "t": "01:23",
+          "question": "Ce soir, Morgane a lavé 32 roues. Combien de voitures ?",
+          "choix": [
+            "16",
+            "28",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "À l'envers, je prends la moitié de la moitié : 16, puis 8. Et 8 × 4 = 32. A s'arrête à la première moitié, et B enlève seulement 4 roues !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-4-short",
+      "pas_avant": "2028-09-07",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_4",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-4",
+      "fichier": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-short.mp4",
+      "miniature": "cm1/maths/ti-margo/19-cm1-table-4/eleveai-maths-margo-ta-cm1-table-4-short-miniature.png",
+      "titre": "Les dromadaires : connaître la table de 4 — CM1 #Shorts",
+      "accroche": "Une caravane traverse le désert. Chaque dromadaire a une bosse, et 4 pattes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de dromadaires pour 28 pattes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_4&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 4",
+        "double du double",
+        "moitié de la moitié",
+        "multiplication",
+        "laveuse de voitures",
+        "roues",
+        "dromadaire",
+        "désert",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Une caravane traverse le désert. Chaque dromadaire a une bosse, et 4 pattes. 9 dromadaires marchent en file. Combien de pattes ?",
+          "choix": [
+            "18",
+            "36",
+            "13"
+          ],
+          "reponse": 1,
+          "explication": "Le double de 9, c'est 18. Le double de 18, c'est 36 : 36 pattes. A oublie le deuxième double, et C additionne 9 et 4 !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-5",
+      "pas_avant": "2028-09-08",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_5",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-paysage-miniature.png",
+      "titre": "Les ongles de la manucure : connaître la table de 5 — Ti Margo — épisode 20 · Maths CM1",
+      "accroche": "Kenza est manucure : elle lime, soigne et colore les ongles. Une main, 5 ongles.\n\nDans cette vidéo :\n• fois 5, c'est la moitié de fois 10\n• le résultat finit toujours par 0 ou par 5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_5&display=simple\n\n🦎 Épisode 20 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ongles de la manucure"
+        ],
+        [
+          "00:17",
+          "8 × 5 : la moitié de 8 × 10"
+        ],
+        [
+          "00:29",
+          "Ça finit par 0 ou par 5"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 5",
+        "moitié de fois 10",
+        "multiplication",
+        "manucure",
+        "ongles",
+        "vernis",
+        "futsal",
+        "foot en salle",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Kenza a déjà verni 9 mains. Combien d'ongles ?",
+          "choix": [
+            "90",
+            "14",
+            "45"
+          ],
+          "reponse": 2,
+          "explication": "9 × 10 = 90. La moitié de 90, c'est 45 : 45 ongles. A oublie de prendre la moitié, et B additionne 9 et 5 !"
+        },
+        {
+          "t": "01:20",
+          "question": "Kenza range 25 flacons de vernis, 5 par tiroir. Combien de tiroirs remplit-elle ?",
+          "choix": [
+            "5",
+            "20",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "5 × 5 = 25 : 5 tiroirs. B enlève 5 au lieu de chercher dans la table. Et 6 × 5 = 30 : un tiroir de trop !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-5-short",
+      "pas_avant": "2028-09-08",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_5",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-5",
+      "fichier": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-short.mp4",
+      "miniature": "cm1/maths/ti-margo/20-cm1-table-5/eleveai-maths-margo-ta-cm1-table-5-short-miniature.png",
+      "titre": "Les équipes de futsal : connaître la table de 5 — CM1 #Shorts",
+      "accroche": "Je joue au futsal : c'est du foot en salle. Sur le terrain, une équipe a 5 joueurs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 45 joueurs, combien d'équipes de 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_5&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 5",
+        "moitié de fois 10",
+        "multiplication",
+        "manucure",
+        "ongles",
+        "vernis",
+        "futsal",
+        "foot en salle",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je joue au futsal : c'est du foot en salle. Sur le terrain, une équipe a 5 joueurs. 8 équipes sont au tournoi, 5 joueurs dans chacune. Combien de joueurs ?",
+          "choix": [
+            "13",
+            "40",
+            "35"
+          ],
+          "reponse": 1,
+          "explication": "8 × 10 = 80. La moitié de 80, c'est 40 : 40 joueurs. A additionne 8 et 5, et C oublie une équipe !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
     }
   ]
 }

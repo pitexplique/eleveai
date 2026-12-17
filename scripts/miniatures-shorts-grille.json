@@ -9931,5 +9931,105 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-2-short": {
+    "question": [
+      "9 tandems",
+      "2 par tandem"
+    ],
+    "accroche": "COMBIEN DE CYCLISTES ?",
+    "calcul": [
+      [
+        "11 ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-3-short": {
+    "question": [
+      "9 tricératops",
+      "3 cornes chacun"
+    ],
+    "accroche": "COMBIEN DE CORNES ?",
+    "calcul": [
+      [
+        "27 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-4-short": {
+    "question": [
+      "9 dromadaires",
+      "4 pattes chacun"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "18 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-5-short": {
+    "question": [
+      "8 équipes",
+      "5 joueurs chacune"
+    ],
+    "accroche": "COMBIEN DE JOUEURS ?",
+    "calcul": [
+      [
+        "13 ?",
+        "jaune",
+        110
+      ],
+      [
+        "40 ?",
+        "jaune",
+        110
+      ],
+      [
+        "35 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
