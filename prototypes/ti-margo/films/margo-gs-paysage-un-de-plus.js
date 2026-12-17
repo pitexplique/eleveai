@@ -43,12 +43,12 @@ FILMS['un-de-plus']=function(outils){
   function roseUP(c,x,yBas,s,{bras=0}={}){ personneGS(c,x,yBas,s,{haut:'#fff',tablier:false,cheveux:'#8a4b1f',peau:'#e0a370',bras}); c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#f783ac'; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=3; c.beginPath(); c.roundRect(-36,-252,72,146,10); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; for(const [dx,dy,r] of [[-28,-424,26],[28,-424,26],[0,-438,30]]){ c.beginPath(); c.arc(dx,dy,r,0,7); c.fill(); c.stroke(); } c.beginPath(); c.arc(0,-420,30,0,7); c.fill(); c.beginPath(); c.roundRect(-40,-414,80,40,6); c.fill(); c.stroke(); c.restore(); }
   /* un gâteau au milieu, Rose à droite derrière le comptoir, la bande en bas ; la dernière bougie arrive (ajout) ou s'en va */
-  function scene1UP(c,T,{nb,tN,n1,t1,n2,t2,v,xa,xb,ajout}){ const yC=500, pas=96, mv=ajout?tAjoute:tEnleve, u=douxE(entreE(T,mv-.2,mv+1)), b=T>=t2;
+  function scene1UP(c,T,{nb,tN,n1,t1,n2,t2,v,xa,xb,ajout}){ const yC=500, pas=ajout?96:86, mv=ajout?tAjoute:tEnleve, u=douxE(entreE(T,mv-.2,mv+1)), b=T>=t2;
     patisserieUP(c,{yC}); SB=1.85; roseUP(c,1062,yC+170,1.2,{bras:0}); comptoirUP(c,yC); const y=gateauUP(c,330,yC,760,ajout?'#f783ac':'#a5d8ff');
     for(let i=0;i<nb;i++){ const x=xB(330,pas,nb,i); if(i<nb-1) bougieUP(c,x,y,T,CB[i%8]);
       else if(ajout){ if(u>=1) bougieUP(c,x,y,T,CB[i],{lueur:T<t2+1.5?.7:0}); else if(T>=mv-.9) mainBougieUP(c,x,y-110*(1-u),T,CB[i]); }
       else if(u<=0) bougieUP(c,x,y,T,CB[i]); else if(u<1) mainBougieUP(c,x,y-130*u,T,CB[i]); }
-    if(T>=tN) bulleNbGS(c,872,170,b?n2:n1,{r:78,z:Math.min(1.1,zoom(T,b?t2:tN,.4)),lueur:b?.8:0});
+    if(T>=tN) bulleNbGS(c,ajout?872:886,ajout?170:164,b?n2:n1,{r:ajout?78:72,z:Math.min(1.1,zoom(T,b?t2:tN,.4)),lueur:b?.8:0});
     const w=124,x0=-92; bandeCT(c,T,x0,642,1,10,w,v); flecheCT(c,caseCT(x0,1,w,xa),caseCT(x0,1,w,xb),566,entreE(T,t2-.5,t2),{h:26}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -69,7 +69,7 @@ FILMS['un-de-plus']=function(outils){
       if(enR){ const w=150,x0=3,v={4:t4r,5:t5r,3:t3r,6:t6r}; bandeCT(c,T,x0,634,3,6,w,v,k=>T>=t6r?(k===6?.7:0):T>=t3r?(k===3?.7:0):T>=t5r?(k===5?1:0):k===4&&T>=t4r?1:0);
         if(T<t3r) flecheCT(c,caseCT(x0,3,w,4),caseCT(x0,3,w,5),546,entreE(T,t5r-.5,t5r),{h:24}); else if(T<t6r) flecheCT(c,caseCT(x0,3,w,4),caseCT(x0,3,w,3),546,entreE(T,t3r,t3r+.5),{coul:'#868e96',h:24}); else flecheCT(c,caseCT(x0,3,w,4),caseCT(x0,3,w,6),546,entreE(T,t6r,t6r+.6),{coul:'#868e96',h:26}); }
       tab.maj(); return; }
-    if(T>=s2){ scene1UP(c,T,{nb:7,tN:t7a,n1:7,n2:6,t2:t6c,v:{7:t7b,6:t6c},xa:7,xb:6,ajout:false}); if(T>=tEnf&&T<tEnleve-.2) { c.save(); c.translate(890,500); c.scale(1.08,1.08); enfantE(c,0,0,Math.min(1.05,zoom(T,tEnf,.4)),{k:3,bras:.7,T}); c.restore(); }; tab.maj(); return; }
+    if(T>=s2){ scene1UP(c,T,{nb:7,tN:t7a,n1:7,n2:6,t2:t6c,v:{7:t7b,6:t6c},xa:7,xb:6,ajout:false}); if(T>=tEnf&&T<tEnleve-.2) { c.save(); c.translate(882,500); c.scale(1,1); enfantE(c,0,0,Math.min(1.05,zoom(T,tEnf,.4)),{k:3,bras:.7,T}); c.restore(); }; tab.maj(); return; }
     if(T>=s1){ scene1UP(c,T,{nb:6,tN:t5a,n1:5,n2:6,t2:t6b,v:{5:t5b,6:t6b},xa:5,xb:6,ajout:true}); tab.maj(); return; }
     /* l'accroche : la pâtisserie, Rose, deux gâteaux ; on ajoute une bougie, on en enlève une */
     patisserieUP(c,{yC:520}); SB=1.5; if(T>=tRose-.1) roseUP(c,528,640,1.1,{bras:.2}); comptoirUP(c,520);
