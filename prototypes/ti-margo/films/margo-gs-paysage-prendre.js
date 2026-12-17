@@ -98,7 +98,8 @@ FILMS['prendre']=function(outils){
     if(T>=ap){ /* ce que tu as appris : trois dessins sans texte */
       chantierPR(c,{soleil:false});
       if(T>=tGardeA){ penseeG(c,86,210,1.4,6,{z:zoom(T,tGardeA,.45)}); }
-      if(T>=tCompteA){ const z=zoom(T,tCompteA,.45); brouettePR(c,500,690,'#1c7ed6',{w:390}); placesBR(500,690,6,{w:390,bw:84,bh:40}).forEach(([x,y])=>briquePR(c,x,y,{w:84,h:40})); mainToucheGS(c,440,420,1.1); bulleNbGS(c,520,110,6,{r:84,z}); }
+      brouettePR(c,500,690,'#1c7ed6',{w:390}); /* la brouette vide attend dès le début */
+      if(T>=tCompteA){ const z=zoom(T,tCompteA,.45); placesBR(500,690,6,{w:390,bw:84,bh:40}).forEach(([x,y])=>briquePR(c,x,y,{w:84,h:40})); mainToucheGS(c,440,420,1.1); bulleNbGS(c,520,110,6,{r:84,z}); }
       if(T>=tArreteA) mainLeveeE(c,1000,570,3,5,'#ffd43b',{lueur:T>=tPasA?.6:0});
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
@@ -159,7 +160,7 @@ FILMS['prendre']=function(outils){
 
   /* Q1 (x < 470) : Paul montre sept ; trois grandes brouettes : rouge 8 et verte 6 en haut, bleue 7 en bas */
   const BR3=[[64,284,'#e03131',8],[270,700,'#1c7ed6',7],[490,284,'#2f9e44',6]], BW={w:316,bw:68,bh:34};
-  function question1(c,T){ const enR=T>=r1; chantierPR(c,{sol:560,soleil:false});
+  function question1(c,T){ const enR=T>=r1; chantierPR(c,{sol:170,soleil:false}); /* le sol monte : les trois brouettes sont posées dessus */
     let doigt=null; BR3.forEach(([x,y,k,n],b)=>{ brouettePR(c,x,y,k,BW); const P=placesBR(x,y,n,BW);
       P.forEach(([px,py],i)=>{ let l=0;
         if(enR&&b===1){ const {main}=trajetGS(T,i,touch4,dits4); if(T>=dits4[i]) l=T>=tSeptF1?1:.55; if(main) doigt=[px,py-8]; }
