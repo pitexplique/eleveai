@@ -53,7 +53,7 @@ FILMS['un-de-plus']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ patisserieUP(c,{yC:430}); SB=1.75; /* un seul grand gâteau à la fois */
-      if(T>=tPlusA-.4&&T<tMoinsA-.4){ const y=gateauUP(c,528,430,700), u=douxE(entreE(T,tPlusA,tPlusA+.8)); for(let i=0;i<3;i++) bougieUP(c,xB(528,150,4,i),y,T,CB[i]); if(u<1) mainBougieUP(c,xB(528,150,4,3),y-90*(1-u),T,CB[3]); else bougieUP(c,xB(528,150,4,3),y,T,CB[3],{lueur:.8}); }
+      if(T<tMoinsA-.4){ const y=gateauUP(c,528,430,700), u=douxE(entreE(T,tPlusA,tPlusA+.8)); for(let i=0;i<3;i++) bougieUP(c,xB(528,150,4,i),y,T,CB[i]); if(T<tPlusA-.4); else if(u<1) mainBougieUP(c,xB(528,150,4,3),y-90*(1-u),T,CB[3]); else bougieUP(c,xB(528,150,4,3),y,T,CB[3],{lueur:.8}); }
       if(T>=tMoinsA-.4){ const y=gateauUP(c,528,430,700,'#a5d8ff'), u=douxE(entreE(T,tMoinsA,tMoinsA+.8)); for(let i=0;i<3;i++) bougieUP(c,xB(528,150,4,i),y,T,CB[i+4]); if(u<1) mainBougieUP(c,xB(528,150,4,3),y-110*u,T,CB[7]); }
       if(T>=tApA-.3){ const w=150,x0=78, av=T>=tAvA-.3; bandeCT(c,T,x0,604,1,6,w,{},k=>k===(av?2:4)?1:0); flecheCT(c,caseCT(x0,1,w,3),caseCT(x0,1,w,av?2:4),514,av?entreE(T,tAvA-.3,tAvA+.2):entreE(T,tApA-.3,tApA+.2)); }
       tab.maj(); return; }
