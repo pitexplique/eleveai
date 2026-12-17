@@ -39,7 +39,7 @@ FILMS['ranger']=function(outils){
   const mq2=(w,k=1)=>mot('05-question',w,k), tDeuxQ2=mq2('deux'), tVideQ2=mq2('vide'), tSeptQ2=mq2('sept'), tQuelleQ2=mq2('Quelle'), tMilieuQ2=mq2('milieu'), tCompteQ2=mq2('Compte');
   const mr2=(w,k=1)=>mot('05b-reponse',w,k), tA2=mr2('A'), tDeuxR2=mr2('deux',2), tCinqR2=mr2('cinq',2), tSeptR2=mr2('sept'), tMilieu2=mr2('milieu'), tViolette2=mr2('violette'), tNeuf2=mr2('neuf'), tOrange2=mr2('Lorange'), tUneSeule2=mr2('une',6);
   const [dJ,tJ]=compte(mr2,NF.slice(0,5),[1,1,1,1,1],1);
-  const mA=(w,k=1)=>mot('06-appris',w,k), tRangerA=mA('ranger'), tMoinsA=mA('moins'), tPlusA=mA('plus');
+  const mA=(w,k=1)=>mot('06-appris',w,k), tMoinsA=mA('moins'), tPlusA=mA('plus');
   const finTitre=tChamp0-.1;
 
   /* ---------- dessins locaux (suffixe RA) ---------- */
@@ -93,15 +93,15 @@ FILMS['ranger']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois paniers rangés ; puis l'escalier ; puis une place vide au milieu (un seul grand dessin à la fois) */
       champRA(c,{plants:false});
-      if(T>=tRangerA&&T<tMoinsA-.2) [[84,2],[492,4],[900,5]].forEach(([x,n])=>panierRA(c,x,690,350,'#e8a33d',n));
-      if(T>=tMoinsA-.2&&T<tPlusA-.2) [2,4,5].forEach((n,j)=>{ for(let i=0;i<n;i++) tomateRA(c,172+i*172,146+j*212,78); });
+      if(T<tMoinsA-.2) [[84,2],[492,4],[900,5]].forEach(([x,n])=>panierRA(c,x,690,350,'#e8a33d',n));
+      if(T>=tMoinsA-.2&&T<tPlusA-.2) [2,4,5].forEach((n,j)=>{ etagereRA(c,-240,1300,222+j*212); for(let i=0;i<n;i++) tomateRA(c,172+i*172,146+j*212,78); });
       if(T>=tPlusA-.2){ cagetteRA(c,100,680,370,'#fab005',2); cagetteRA(c,528,680,370,'#fab005',0,{vide:true}); cagetteRA(c,956,680,370,'#fab005',7); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
     if(T>=esc){ /* 03 : les tomates de chaque panier en rangées, l'une sous l'autre : un escalier */
       champRA(c,{plants:false,sol:600});
-      [2,4,5].forEach((n,j)=>{ const y=112+j*216, tj=tMets3+j*.5; panierRA(c,40,y+72,200,'#e8a33d',0);
+      [2,4,5].forEach((n,j)=>{ const y=112+j*216, tj=tMets3+j*.5; etagereRA(c,-240,1300,y+70); panierRA(c,40,y+72,200,'#e8a33d',0);
         for(let i=0;i<n;i++){ const u=douxE(entreE(T,tj+i*.12,tj+i*.12+.6)); if(u>0) tomateRA(c,40+(300+i*158-40)*u,y-20*(1-u),70*Math.min(1,u)+0.01,{lueur:T>=tGrandit3&&T<tEscalier3+.5&&j===Math.min(2,Math.floor((T-tGrandit3)/.6))?1:0}); } });
       if(T>=tEscalier3){ const u=entreE(T,tEscalier3,tEscalier3+1); c.strokeStyle='#e8590c'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath();
         const P=[[538,24],[538,220],[854,220],[854,436],[1012,436],[1012,650]]; c.moveTo(...P[0]); for(let k=1;k<P.length&&k<=Math.ceil(u*(P.length-1));k++) c.lineTo(...P[k]); c.stroke(); c.setLineDash([]); }
