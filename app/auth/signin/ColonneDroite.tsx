@@ -64,10 +64,14 @@ function AvisEleves() {
             </figcaption>
           </figure>
         ))}
-        {/* Un fait rapporté par Frédéric (17/12/2026), pas une citation : ni guillemets ni étoiles. */}
+        {/* Des faits rapportés par Frédéric (17/12/2026), pas des citations : ni guillemets ni étoiles. */}
         <p className="rounded-xl bg-emerald-50 p-4 text-base font-bold text-slate-800 ring-1 ring-emerald-200">
           <span aria-hidden="true">🔥 </span>
           Thiago, élève de 6e, fait jusqu&apos;à <span className="font-black text-emerald-700">100 questions par soir</span>.
+        </p>
+        <p className="rounded-xl bg-emerald-50 p-4 text-base font-bold text-slate-800 ring-1 ring-emerald-200">
+          <span aria-hidden="true">🧩 </span>
+          Emma a montré EleveAI à sa petite sœur, qui <span className="font-black text-emerald-700">adore les énigmes des dessins animés</span>.
         </p>
       </div>
     </section>
