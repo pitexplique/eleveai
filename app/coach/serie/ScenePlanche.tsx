@@ -17,9 +17,8 @@ import type { ReactNode } from "react";
 
 /* ⭐ 12/12/2026 — LA PLANCHE LYCÉE (Frédéric : l'essai « pour la terminale spé, pas les vidéos mais le coach »).
    Le style des vidéos lycée (manim/CHARTE-LYCEE.md, lycee_commun.py) : fond ARDOISE quadrillé, une encre
-   (la craie), un seul accent orange, et Ti Margo en SIGNATURE en haut à droite, immobile. ⛔ Pas le
-   margouillat dessiné vu de dessus des vidéos (Frédéric, 12/12 : « ce n'est pas le vrai Ti Margo avec
-   stylo ») : le vrai Ti Margo au crayon, le même que du CP à la 4e. */
+   (la craie), un seul accent orange. ⛔ Sans Ti Margo depuis le 17/12 (Frédéric : « ça prend de la place
+   dans le coach, tu peux l'enlever ») ; il reste du CP à la 3e. */
 const ARDOISE = "#1b2733";
 const CRAIE = "#eef2f6";
 const ACCENT_LYCEE = "#f59e4b";
@@ -39,8 +38,7 @@ export default function ScenePlanche({
   grand?: boolean;
   /** L'image du personnage devant le tableau : Ti Margo, du CP à la 4e (11/12/2026 : la version ado écartée). */
   personnage?: string;
-  /** Lycée (11/12/2026, « de la terminale jusqu'au CP ») : comme dans la charte des vidéos lycée,
-   *  Ti Margo devient une signature, plus petit et immobile dans le coin, sans se balancer. */
+  /** Lycée (11/12/2026, « de la terminale jusqu'au CP ») : l'ardoise des vidéos lycée, sans personnage. */
   sobre?: boolean;
 }) {
   if (sobre) {
@@ -68,19 +66,8 @@ export default function ScenePlanche({
           }
         `}</style>
 
-        {/* Ti Margo (12/12, Frédéric : « ce n'est pas le vrai Ti Margo avec stylo ») : le VRAI Ti Margo au crayon,
-            le même que du CP à la 4e, en signature en haut à droite, immobile. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={personnage}
-          alt=""
-          aria-hidden="true"
-          width={112}
-          height={140}
-          className={`absolute right-2 top-1 z-20 w-auto object-contain drop-shadow-md sm:right-4 ${grand ? "h-28" : "h-14 sm:h-20"}`}
-        />
-
-        <div className="relative grid items-center gap-4 p-3 pt-14 sm:p-5 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] lg:gap-6 lg:p-6 lg:pt-20">
+        {/* 17/12, Frédéric : « ça prend de la place dans le coach, tu peux l'enlever » : plus de Ti Margo au lycée. */}
+        <div className="relative grid items-center gap-4 p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] lg:gap-6 lg:p-6 lg:pt-8">
           <div
             className="flex min-h-[260px] w-full items-center justify-center rounded-xl border-2 p-3 sm:min-h-[320px] sm:p-4"
             style={{ borderColor: "rgba(238,242,246,.35)", background: "rgba(16,24,32,.55)", color: CRAIE }}
@@ -144,8 +131,8 @@ export default function ScenePlanche({
             aria-hidden="true"
             width={112}
             height={140}
-            className={`absolute bottom-[-12px] left-[-8px] z-10 hidden w-auto object-contain drop-shadow-md md:block ${sobre ? (grand ? "h-44" : "h-32 lg:h-36") : grand ? "h-64" : "h-52 lg:h-60"}`}
-            style={sobre ? undefined : { animation: "planche-margo 3.2s ease-in-out infinite", transformOrigin: "bottom center" }}
+            className={`absolute bottom-[-12px] left-[-8px] z-10 hidden w-auto object-contain drop-shadow-md md:block ${grand ? "h-64" : "h-52 lg:h-60"}`}
+            style={{ animation: "planche-margo 3.2s ease-in-out infinite", transformOrigin: "bottom center" }}
           />
           <div
             className="flex min-h-[260px] w-full items-center justify-center rounded-xl border-[10px] border-amber-800 p-3 shadow-[inset_0_0_30px_rgba(0,0,0,.35)] sm:min-h-[320px] sm:p-4"
