@@ -27933,5 +27933,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_sens&display=simple"
+ },
+ "margo-ef-cm2-encadrer-fraction": {
+  "fichier": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-paysage-miniature.vignette.webp",
+  "titre": "Les seaux de la vachère : encadrer une fraction — Ti Margo — épisode 6 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_encadrer&display=simple"
+ },
+ "margo-ef-cm2-encadrer-fraction-short": {
+  "fichier": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-short.mp4",
+  "poster": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/06-cm2-encadrer-fraction/eleveai-maths-margo-ef-cm2-encadrer-fraction-short-miniature.vignette.webp",
+  "titre": "La tortue géante : encadrer une fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_mixte&microId=fraction_encadrer&display=simple"
+ },
+ "margo-ef-cm2-ajouter-fractions": {
+  "fichier": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-paysage-miniature.vignette.webp",
+  "titre": "La grimpe de l'arboriste : ajouter des fractions — Ti Margo — épisode 7 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_additionner&display=simple"
+ },
+ "margo-ef-cm2-ajouter-fractions-short": {
+  "fichier": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-short.mp4",
+  "poster": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/07-cm2-ajouter-fractions/eleveai-maths-margo-ef-cm2-ajouter-fractions-short-miniature.vignette.webp",
+  "titre": "Le kayak : ajouter des fractions — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_additionner&display=simple"
+ },
+ "margo-ef-cm2-fois-fraction": {
+  "fichier": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-paysage-miniature.vignette.webp",
+  "titre": "Les shampoings de la toiletteuse : un entier fois une fraction — Ti Margo — épisode 8 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_produit_entier&display=simple"
+ },
+ "margo-ef-cm2-fois-fraction-short": {
+  "fichier": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-short.mp4",
+  "poster": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/08-cm2-fois-fraction/eleveai-maths-margo-ef-cm2-fois-fraction-short-miniature.vignette.webp",
+  "titre": "Le relais : un entier fois une fraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_produit_entier&display=simple"
+ },
+ "margo-ef-cm2-fraction-quantite": {
+  "fichier": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-paysage-miniature.vignette.webp",
+  "titre": "Le camion de l'éboueur : la fraction d'une quantité — Ti Margo — épisode 9 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_quantite&display=simple"
+ },
+ "margo-ef-cm2-fraction-quantite-short": {
+  "fichier": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-short.mp4",
+  "poster": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/09-cm2-fraction-quantite/eleveai-maths-margo-ef-cm2-fraction-quantite-short-miniature.vignette.webp",
+  "titre": "Les pailles-en-queue : la fraction d'une quantité — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=fraction_calcul&microId=fraction_quantite&display=simple"
  }
 }

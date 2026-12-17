@@ -9557,5 +9557,105 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ef-cm2-encadrer-fraction-short": {
+    "question": [
+      "14 pas",
+      "d'un tiers de mètre :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "14 à 15 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 à 4 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 à 5 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-ajouter-fractions-short": {
+    "question": [
+      "3/4 km,",
+      "puis 3/8 km :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "9/8 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "6/12 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "6/8 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-fois-fraction-short": {
+    "question": [
+      "4 coureurs,",
+      "3/4 de tour chacun :"
+    ],
+    "accroche": "COMBIEN DE TOURS ?",
+    "calcul": [
+      [
+        "12/16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12/4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7/4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ef-cm2-fraction-quantite-short": {
+    "question": [
+      "32 oiseaux,",
+      "3/4 d'adultes :"
+    ],
+    "accroche": "COMBIEN D'ADULTES ?",
+    "calcul": [
+      [
+        "24 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "29 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
