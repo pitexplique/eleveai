@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yann est chef de gare. Il regarde toujours la grande horloge du quai. Et les deux aiguilles forment un angle !",
+  "01-douze": "D'un nombre au suivant, il y a un petit angle. Sur tout le cadran, ça fait douze petits angles égaux.",
+  "02-trois-heures": "À trois heures pile, il y a trois petits angles entre les aiguilles, et mon équerre colle : trois petits angles font un angle droit !",
+  "03-repere": "Voilà mon repère ! Avec moins de trois petits angles, c'est un angle aigu. Avec plus de trois, l'angle est plus grand que l'angle droit.",
+  "04-question": "Question ! Il est cinq heures pile. Comment est l'angle entre les deux aiguilles ? A : obtus. B : aigu. C : droit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! De douze à cinq, je compte cinq petits angles : c'est plus que trois, donc plus grand que l'angle droit. Et les aiguilles ne sont pas sur une même ligne : l'angle est obtus !",
+  "05-question": "Question ! À quelle heure pile les deux aiguilles forment-elles un angle plat ? A : à midi. B : à neuf heures. C : à six heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! À six heures, une aiguille en haut, l'autre en bas : une même ligne, donc un angle plat. À neuf heures, l'angle est droit. Et à midi, les deux aiguilles sont l'une sur l'autre !",
+  "06-appris": "Dans un défi d'angles, je cherche l'angle droit. Plus petit, c'est aigu. Plus grand, c'est obtus. Et sur une même ligne, c'est plat !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

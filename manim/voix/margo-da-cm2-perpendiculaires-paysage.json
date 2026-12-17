@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théo est livreur de pizzas. Sur son plan, les rues sont des droites, et elles se coupent à chaque carrefour.",
+  "01-secantes": "Deux droites qui se coupent en un point s'appellent des droites sécantes.",
+  "02-perpendiculaires": "À ce carrefour, mon équerre colle parfaitement dans le coin : l'angle est droit ! Ces deux rues sont perpendiculaires.",
+  "03-quatre-coins": "Et regarde : si un coin du carrefour est droit, les quatre coins sont droits ! Un seul petit carré suffit pour coder.",
+  "04-question": "Question ! La rue du Stade et la rue du Marché se coupent, mais l'équerre ne colle pas. Comment sont ces deux rues ? A : perpendiculaires. B : parallèles. C : sécantes, mais pas perpendiculaires. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Elles se coupent, donc elles sont sécantes. Mais l'angle n'est pas droit, donc elles ne sont pas perpendiculaires. Et des rues parallèles ne se couperaient jamais !",
+  "05-question": "Question ! Ces deux rues sont penchées sur le plan, et l'équerre colle à leur croisement. Sont-elles perpendiculaires ? A : oui, l'angle est droit. B : non, elles sont penchées. C : non, l'une devrait être couchée. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je tourne le plan : l'angle droit n'a pas changé ! Penchées ou pas, deux droites sont perpendiculaires dès qu'elles se coupent à angle droit.",
+  "06-appris": "Deux droites sécantes se coupent. Si elles se coupent à angle droit, elles sont perpendiculaires, même quand elles sont penchées !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

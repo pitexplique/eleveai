@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inaya est danseuse. Devant le miroir, elle lève une jambe bien tendue. Entre ses deux jambes, je vois un angle !",
+  "01-angle": "Un angle, ce sont deux demi-droites qui partent du même point. Je le marque avec un petit arc.",
+  "02-mots": "Le point de départ s'appelle le sommet. Et les deux demi-droites s'appellent les côtés de l'angle.",
+  "03-ouverture": "Quand sa jambe monte, les côtés s'écartent. L'angle, c'est cette ouverture !",
+  "04-question": "Question ! Ses deux jambes tendues forment un angle. Où est le sommet de cet angle ? A : à la hanche. B : au bout du pied. C : au genou. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Les deux jambes partent de la hanche : c'est le sommet. Le bout du pied et le genou sont sur un côté de l'angle, mais les deux côtés ne s'y rejoignent pas !",
+  "05-question": "Question ! Inaya écarte encore plus les jambes. Qu'est-ce qui devient plus grand ? A : la longueur de ses jambes. B : le sommet. C : l'angle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Les côtés s'écartent, donc l'angle grandit. Ses jambes n'ont pas poussé ! Et le sommet n'est qu'un point : un point ne grandit pas.",
+  "06-appris": "Un angle a un sommet et deux côtés. Et ce qui compte, c'est l'ouverture, pas la longueur des côtés !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

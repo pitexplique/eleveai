@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Cette éolienne a trois pales, et les trois angles entre ses pales sont égaux !",
+  "01-question": "Question ! Trois angles égaux font un tour complet. Comment est chaque angle ? A : droit. B : obtus. C : aigu. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Un tour complet, c'est quatre angles droits. Avec trois angles droits, il resterait un trou ! Chaque angle est donc plus grand que l'angle droit : il est obtus.",
+  "02-commentaire": "À toi : et avec quatre pales, bien réparties, comment est chaque angle ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

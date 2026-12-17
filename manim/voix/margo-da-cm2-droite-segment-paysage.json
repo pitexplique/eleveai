@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mei est dessinatrice de bandes dessinées. Dans sa case, il y a des traits droits partout !",
+  "01-segment": "Le bord du toit commence au point E et s'arrête au point F . C'est un segment : il a deux extrémités, et je peux mesurer sa longueur.",
+  "02-demi-droite": "Ce trait-là part du point E, passe par F, et continue sans fin. C'est une demi-droite : elle a une seule origine.",
+  "03-droite": "Et l'horizon du dessin ? Il continue sans fin des deux côtés : c'est une droite. Je n'en dessine jamais qu'un morceau !",
+  "04-question": "Question ! Mei dessine la lumière d'un phare. Elle part du point S, passe par T, et continue sans fin. Qu'est-ce que c'est ? A : la droite S T . B : la demi-droite S T . C : le segment S T . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Elle a une origine, le point S, et elle continue d'un seul côté : c'est une demi-droite. Une droite continuerait des deux côtés, et un segment s'arrêterait au point T !",
+  "05-question": "Question ! Ce bord de fenêtre commence en M et s'arrête en N . Comment l'écrire ? A : entre deux parenthèses. B : un crochet, puis une parenthèse. C : entre deux crochets. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un crochet, ça veut dire : le trait s'arrête ici. Le segment s'arrête des deux côtés, donc deux crochets ! Avec deux parenthèses, c'est une droite. Avec une seule, c'est une demi-droite.",
+  "06-appris": "Un segment a deux extrémités. Une demi-droite a une seule origine. Et une droite continue sans fin, des deux côtés !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

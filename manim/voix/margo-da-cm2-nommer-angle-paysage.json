@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est pilote d'avion. Sur sa carte, il décolle du point R, il tourne au point S, et il atterrit au point T.",
+  "01-sommet": "Son virage forme un angle. L'avion tourne au point S : c'est le sommet de l'angle.",
+  "02-ecrire": "Cet angle s'écrit avec trois lettres et un chapeau : R, S, T . La lettre du milieu, c'est toujours le sommet !",
+  "03-cotes": "Et les côtés ? Ils partent tous les deux du sommet : l'un va vers R, l'autre va vers T.",
+  "04-question": "Question ! Hugo décolle de E, il tourne en F, et il atterrit en G . Comment s'écrit l'angle de son virage ? A : E G F . B : F E G . C : E F G . Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! L'avion tourne en F : le sommet F doit être au milieu. A met G au milieu, et B met E au milieu : ce ne sont pas les points du virage !",
+  "05-question": "Question ! Voici l'angle K L N . Quel autre nom peut-on lui donner ? A : N L K . B : L K N . C : K N L . Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'avion fait la route dans l'autre sens : N, L, K . Le virage est le même, et le sommet L est resté au milieu. Dans B et dans C, le sommet a changé !",
+  "06-appris": "Un angle s'écrit avec trois lettres et un chapeau. Le sommet est toujours au milieu, et je peux lire dans les deux sens !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

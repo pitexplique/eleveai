@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marco est installateur de cuisines. Avant de poser un meuble dans un coin, il vérifie que les deux murs forment un angle droit.",
+  "01-equerre": "Je pose l'équerre dans le coin, sommet contre sommet. Elle colle aux deux murs : l'angle est droit, et je dessine un petit carré.",
+  "02-degres": "On mesure les angles en degrés. Un angle droit mesure toujours quatre-vingt-dix degrés. C'est un nombre à retenir !",
+  "03-trop-ferme": "Dans ce coin-là, l'équerre ne rentre pas jusqu'au fond : l'angle est trop fermé. Il est plus petit que l'angle droit.",
+  "04-question": "Question ! Ici, l'équerre colle au premier mur, mais le deuxième mur s'écarte. Comment est cet angle ? A : il est droit. B : il est plus grand que l'angle droit. C : il est plus petit que l'angle droit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Il reste de la place entre l'équerre et le mur : l'angle est plus ouvert que l'équerre, donc plus grand que l'angle droit. S'il était droit, elle collerait des deux côtés !",
+  "05-question": "Question ! Marco a oublié son équerre. Que peut-il prendre pour vérifier un angle droit ? A : un verre rond. B : une ficelle. C : le coin d'une feuille de papier. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le coin d'une feuille est un angle droit : il remplace l'équerre ! Un verre rond n'a pas de coin, et une ficelle toute seule se tord.",
+  "06-appris": "Je vérifie un angle droit avec une équerre, ou avec un coin de feuille. Un angle droit mesure quatre-vingt-dix degrés !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

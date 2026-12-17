@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nora est directrice de supermarché. Elle change les allées de place, et elle dessine le nouveau plan.",
+  "01-methode": "Dans un défi sur les droites, je fais un dessin, je code tout ce que je sais, et après je regarde.",
+  "02-trois-paralleles": "Un exemple ! L'allée un est parallèle à l'allée deux. Et l'allée trois est parallèle à l'allée deux, elle aussi.",
+  "03-conclure": "Je regarde mon dessin : l'allée un et l'allée trois ne se couperont jamais. Elles sont parallèles entre elles !",
+  "04-question": "Question ! Les allées un et deux sont parallèles. Le grand passage est perpendiculaire à l'allée un. Comment sont le grand passage et l'allée deux ? A : parallèles. B : on ne peut pas savoir. C : perpendiculaires. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Je prolonge le grand passage. L'allée deux a la même direction que l'allée un : l'équerre colle encore ! Le dessin codé suffit pour savoir : ils sont perpendiculaires.",
+  "05-question": "Question ! L'allée des jus est perpendiculaire au grand passage. L'allée des pains aussi. Comment sont ces deux allées entre elles ? A : perpendiculaires. B : parallèles. C : sécantes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Elles partent toutes les deux bien droit du grand passage : l'écart reste le même, elles sont parallèles ! A répète le mot perpendiculaire, sans faire le dessin. Et C : elles ne se coupent jamais.",
+  "06-appris": "Dans un défi, je dessine et je code. Et je retiens : deux droites perpendiculaires à une même droite sont parallèles entre elles !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

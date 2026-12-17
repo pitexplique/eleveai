@@ -108,3 +108,8 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - [x] 16/12 (mère n° 7) : lot 8 : « Go voix 66-74 » de Frédéric, sans retouche ; socle : 18 voix JSON `margo-pe-cm2-*`, 135 WAV Julie −6 (ignorés),
   instants, séries `margo-pe-cm2[-paysage]` ; 12 → 20/02/2029 RÉSERVÉ. Consignes `consignes-filles-lot8.md` (O 66-70, P 71-74).
 - [x] 16/12 21 h 15 (mère n° 7) : lot 4, épisodes 30-34 branchés en local (0971b65ba), 10 HD relues, R2 vérifié ; coach après le push. Restent 35-40 (fille H).
+- [x] 17/12 (mère n° 7) : lots 1 et 2 entiers (01-20) et lot 4 (30-34) : poussés (6b04193b0) et au coach.
+- [ ] 17/12 (mère n° 7) : voix du lot 9 écrites (`SCRIPTS-ti-margo-cm2-droites-angles.md` ; 12 micros n° 75-86, 36 questions 12 A / 12 B / 12 C,
+  verifier-voix.py sans erreur), À SOUMETTRE à Frédéric. Socle sans voix : 24 JSON `margo-da-cm2-*`, séries `margo-da-cm2[-paysage]`.
+  ⛔ Aucun WAV ni film avant son « go ». Au go : corriger le .md puis `md2json-da.py`, `voix-da.sh` (cm2-fin/), durées, dates 21/02 → 04/03/2029 à RÉSERVER,
+  consignes-filles-lot9.md. Écouter les lettres seules (« S T », « M . ») : l'espace avant le point évite l'abréviation.

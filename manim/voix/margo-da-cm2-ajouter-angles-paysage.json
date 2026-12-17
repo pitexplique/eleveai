@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bakary est agent de sécurité. Il surveille un grand magasin avec des caméras. Chaque caméra voit un angle de la salle !",
+  "01-ajouter": "Je mets deux caméras au même endroit, et leurs angles se touchent par un côté. Ensemble, elles voient un plus grand angle : j'ajoute les deux angles !",
+  "02-doubler": "Si les deux caméras sont pareilles, l'angle est doublé. Avec trois caméras pareilles, il est triplé !",
+  "03-trois-font-droit": "Je vérifie avec mon équerre : ces trois caméras, ensemble, voient exactement un angle droit.",
+  "04-question": "Question ! Trois caméras couvrent un angle droit. Un angle plat, c'est deux angles droits. Combien de caméras pour un angle plat ? A : cinq. B : trois. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux angles droits, trois caméras pour chacun : trois fois deux, six caméras ! A ajoute trois et deux. Et B ne couvre qu'un seul angle droit.",
+  "05-question": "Question ! Une caméra voit un angle droit. Bakary en ajoute une autre à côté, avec un petit angle. Que voient-elles ensemble ? A : un angle droit. B : un angle plus grand que l'angle droit. C : un angle plus petit que l'angle droit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un angle droit, et encore un peu : ça dépasse l'équerre, c'est plus grand que l'angle droit ! C ne regarde que la petite caméra, et A l'oublie.",
+  "06-appris": "Pour ajouter deux angles, je les mets bord contre bord. Deux fois le même, c'est le double. Et deux angles droits font un angle plat !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

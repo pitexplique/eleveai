@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je cours dans les rues de la ville, et à chaque carrefour, je tourne à angle droit !",
+  "01-question": "Question ! La rue deux est perpendiculaire à la rue un. La rue trois est perpendiculaire à la rue deux. Comment sont la rue un et la rue trois ? A : parallèles. B : perpendiculaires. C : sécantes. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! La rue un et la rue trois sont toutes les deux perpendiculaires à la rue deux : elles sont parallèles entre elles !",
+  "02-commentaire": "À toi : je tourne encore une fois à angle droit, dans la rue quatre. Est-elle parallèle ou perpendiculaire à la rue un ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

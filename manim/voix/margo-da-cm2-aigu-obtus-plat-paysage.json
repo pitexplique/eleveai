@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé est dentiste. Son fauteuil se règle : entre l'assise et le dossier, il y a un angle qui s'ouvre et se ferme !",
+  "01-droit-aigu": "Le dossier est bien droit : c'est un angle droit. S'il se referme, l'angle est plus petit que l'angle droit : il est aigu.",
+  "02-obtus": "Le dossier part en arrière : l'angle est plus grand que l'angle droit. On dit qu'il est obtus.",
+  "03-plat": "Et quand le fauteuil est complètement couché ? L'assise et le dossier sont sur une même ligne : c'est un angle plat !",
+  "04-question": "Question ! Pour soigner une dent, Salomé incline le dossier. Il est plus ouvert que le coin d'une feuille, mais il n'est pas couché. Comment est cet angle ? A : aigu. B : obtus. C : plat. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Plus grand que l'angle droit, mais plus petit que l'angle plat : il est obtus. Un angle aigu serait plus fermé que la feuille, et un angle plat serait tout couché !",
+  "05-question": "Question ! Le bras de la lampe est plié. Son angle est plus fermé que le coin d'une feuille. Comment est-il ? A : aigu. B : obtus. C : droit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Il est plus fermé que l'angle droit : il est aigu, comme une pointe. Obtus, c'est le contraire : plus ouvert ! Et droit, la feuille collerait pile.",
+  "06-appris": "Du plus fermé au plus ouvert : aigu, droit, obtus, plat. Pour savoir, je compare avec le coin d'une feuille !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

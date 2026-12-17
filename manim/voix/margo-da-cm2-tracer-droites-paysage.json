@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Claire est maîtresse d'école. Pour la récréation, elle trace une grande marelle dans la cour, avec une règle et une équerre !",
+  "01-perpendiculaire": "D'abord, une perpendiculaire. Je pose un côté de l'angle droit de l'équerre sur la ligne. Je glisse jusqu'au point E, et je trace !",
+  "02-caler": "Maintenant, une parallèle. Je pose l'équerre sur la ligne, et je cale la règle contre son autre côté.",
+  "03-glisser": "Je fais glisser l'équerre le long de la règle, et je trace : ma nouvelle ligne est parallèle à la première !",
+  "04-question": "Question ! Claire veut la perpendiculaire à cette ligne, qui passe par le point F . Le point est au-dessus de la ligne. Comment placer l'angle droit de l'équerre ? A : son coin sur le point F . B : un côté sur la ligne, l'autre qui passe par F . C : au bout de la ligne. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Un côté sur la ligne, l'autre qui passe par F : l'angle droit se forme sur la ligne, là où les deux droites se coupent. A met l'angle droit au mauvais endroit, et C oublie le point F !",
+  "05-question": "Question ! Pour tracer une parallèle, l'équerre glisse. Et la règle, que fait-elle ? A : elle ne bouge plus. B : elle glisse avec l'équerre. C : je l'enlève. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La règle sert de rail : je la tiens bien fort, et seule l'équerre glisse. Si la règle bouge, ou si je l'enlève, ma ligne part de travers !",
+  "06-appris": "Pour une perpendiculaire, je pose l'équerre sur la ligne. Pour une parallèle, je fais glisser l'équerre le long de la règle, et la règle ne bouge pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

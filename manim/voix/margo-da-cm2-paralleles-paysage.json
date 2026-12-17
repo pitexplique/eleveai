@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ousmane conduit un tramway. Devant lui, deux rails filent tout droit, l'un à côté de l'autre.",
+  "01-ecart": "Je regarde la voie d'en haut. Au début, au milieu, plus loin : l'écart entre les deux rails est toujours le même.",
+  "02-paralleles": "Deux droites qui gardent toujours le même écart ne se coupent jamais. On dit qu'elles sont parallèles.",
+  "03-mesurer": "Attention ! Pour mesurer l'écart, je pose ma règle bien droit, à angle droit avec le premier rail. De travers, la mesure serait fausse.",
+  "04-question": "Question ! On vient de poser deux rails tout droits. Que faut-il mesurer pour savoir s'ils sont parallèles ? A : l'écart, à plusieurs endroits. B : la longueur des rails. C : la largeur d'un rail. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je mesure l'écart au début, puis plus loin : s'il est le même, les rails sont parallèles. La longueur ne dit rien : un rail long et un rail court peuvent être parallèles !",
+  "05-question": "Question ! Sur ce plan, l'écart entre deux droites est de quatre centimètres à gauche, et de trois centimètres à droite. Sont-elles parallèles ? A : oui, elles ne se touchent pas. B : non, elles se couperont plus loin. C : oui, elles sont bien droites. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! L'écart diminue : si je prolonge les deux droites, elles finissent par se couper. A oublie qu'une droite continue en dehors de la feuille ! Et C : deux droites bien droites peuvent quand même se couper.",
+  "06-appris": "Deux droites parallèles gardent toujours le même écart, et ne se coupent jamais. Pour vérifier, je mesure à plusieurs endroits !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

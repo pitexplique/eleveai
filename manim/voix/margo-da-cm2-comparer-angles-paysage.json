@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fatou est styliste : elle dessine des vêtements. Aujourd'hui, elle compare des cols en V . Chaque col forme un angle !",
+  "01-ouverture": "Pour comparer deux angles, je regarde l'ouverture : le col le plus ouvert a le plus grand angle.",
+  "02-calque": "Et si c'est trop juste à l'œil ? Je prends un papier calque, et je recopie le premier angle.",
+  "03-superposer": "Je pose le calque sur le deuxième angle : le sommet sur le sommet, un côté sur un côté. Et je regarde où tombe l'autre côté !",
+  "04-question": "Question ! Fatou pose le calque du col un sur le col deux. L'autre côté tombe à l'intérieur du col deux. Que peut-elle dire ? A : le col un est moins ouvert. B : le col un est plus ouvert. C : ils sont égaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le col un tient dans le col deux, et il reste de la place : il est moins ouvert. S'il était plus ouvert, le côté tomberait à l'extérieur. Et s'ils étaient égaux, il tomberait juste dessus !",
+  "05-question": "Question ! Le col trois a de longs côtés, mais il est peu ouvert. Le col quatre a des côtés courts, mais il est très ouvert. Quel est le plus grand angle ? A : le col trois. B : le col quatre. C : les deux angles sont égaux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Seule l'ouverture compte. Je peux allonger les côtés du col quatre, son angle ne change pas ! Choisir le col trois, c'est regarder la longueur des côtés.",
+  "06-appris": "Pour comparer deux angles, je regarde l'ouverture, ou je les superpose avec un calque. La longueur des côtés ne compte pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

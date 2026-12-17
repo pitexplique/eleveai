@@ -1,0 +1,21 @@
+{
+  "format": "paysage",
+  "voix": "margo-da-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-da-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-da/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-da-cm2-{ep}-paysage",
+  "episodes": {
+    "droite-segment": "75",
+    "paralleles": "76",
+    "perpendiculaires": "77",
+    "tracer-droites": "78",
+    "droites-defi": "79",
+    "angle": "80",
+    "angle-droit": "81",
+    "nommer-angle": "82",
+    "comparer-angles": "83",
+    "ajouter-angles": "84",
+    "aigu-obtus-plat": "85",
+    "angles-defi": "86"
+  }
+}
