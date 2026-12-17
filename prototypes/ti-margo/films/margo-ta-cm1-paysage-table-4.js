@@ -80,7 +80,7 @@ FILMS['table-4']=function(outils){
     if(T>=ap){ /* ce que tu as appris */
       apprisTa19P(c,T,1,-20,170,[`fois 4${NBSP}:`,'le double du double'],tA1,{taille:80,coul:'#74c0fc'});
       apprisTa19P(c,T,2,-20,450,[`à l'envers${NBSP}:`,'la moitié de la moitié'],tA2,{taille:80});
-      voitureTa19P(c,930,235,300,COUL[0],{z:zoom(T,tA1,.3)}); }
+      voitureTa19P(c,945,198,270,COUL[0],{z:zoom(T,tA1,.3)}); }
     else if(T>=rep2){ /* 32 roues : la moitié de la moitié */
       chaineTA(c,T,205,165,[['32',tEnv],['16',t16],['8',t8]],{taille:104,mot:'moitié',maxW:550});
       ligneTA(c,T,205,285,[['8',tH2,OK],['×',tFoR,J],['4',tQuR2],['=',t32],['32',t32]],92,{maxW:540});
