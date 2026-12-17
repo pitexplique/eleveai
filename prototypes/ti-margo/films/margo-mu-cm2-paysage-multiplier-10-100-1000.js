@@ -103,18 +103,18 @@ FILMS['multiplier-10-100-1000']=function(outils){
 
     if(T>=q2){ /* Q2 : 1 000 rubans de 3,7 m ; réponse : 3 700 */
       ardoise(c);
-      if(T<r2){ const t=n2('mille'); for(let k=0;k<24;k++) if(T>=t-.2+k*.03) rubanMU24P(c,-60+(k%6)*98,240+Math.floor(k/6)*84,32,['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'][(k*2+Math.floor(k/6))%5]); et(t,`1${NBSP}000 rubans`,XG,54,56,BLEU); et(n2('trois'),'de 3,7 m chacun',XG,150,50,ORANGE); if(T>=n2('Combien')) li([[n2('Combien'),`3,7 × 1${NBSP}000 = ?`,ROSE]],XG,630,76,{lueur:1,maxW:570}); }
-      else { const tm=p2('monte'), t1=tm+1.5, tz=p2('zéros'), tf=p2('Trois',3), tB=P2('B'), tC=P2('C'), t3=p2('trois',2), t7=p2('sept'); const {X,bas}=tableauMU24P(c,T,XG,212,111,['m','c','d','u','di'],[[r2,'3',3,{vers:0,t0:tm,t1,coul:T>=t3&&T<t7?'#ffd43b':OR}],[r2,'7',4,{vers:1,t0:tm+.15,t1:t1+.15,coul:T>=t7&&T<tz?'#ffd43b':RO}],[tz,'0',2,ZE],[tz+.25,'0',3,ZE]],{tE:38});
-        sautsMU24P(c,X,bas+16,3,3,entreE(T,tm,t1)*3); et(p2('trois'),'3 colonnes',XG,bas+80,38,ORANGE); li([[r2,`3,7 × 1${NBSP}000`],[tf,' = '],[tf,`3${NBSP}700`,VERT]],XG,456,72,{maxW:575,lueur:T>=tf&&T<tB?1:0});
-        et(tB,'✗ B : × 100',XG,572,54,ROUGE); et(tC,`✗ C : × 10${NBSP}000`,XG,670,54,ROUGE); }
+      if(T<r2){ const t=n2('mille'); for(let k=0;k<24;k++) if(T>=t-.2+k*.03) rubanMU24P(c,-60+(k%6)*98,240+Math.floor(k/6)*84,32,['#4dabf7','#ff8787','#ffd43b','#69db7c','#b197fc'][(k*2+Math.floor(k/6))%5]); et(t,`1${NBSP}000 rubans`,XG,54,56,BLEU); et(n2('trois'),'de 3,7 m chacun',XG,150,50,ORANGE); if(T>=n2('Combien')) li([[n2('Combien'),`3,7 × 1${NBSP}000 = ?`,ROSE]],XG,630,76,{lueur:1,maxW:535}); }
+      else { const tm=p2('monte'), t1=tm+1.5, tz=p2('zéros'), tf=p2('Trois',3), tB=P2('B'), tC=P2('C'), t3=p2('trois',2), t7=p2('sept'); const {X,bas}=tableauMU24P(c,T,XG,212,104,['m','c','d','u','di'],[[r2,'3',3,{vers:0,t0:tm,t1,coul:T>=t3&&T<t7?'#ffd43b':OR}],[r2,'7',4,{vers:1,t0:tm+.15,t1:t1+.15,coul:T>=t7&&T<tz?'#ffd43b':RO}],[tz,'0',2,ZE],[tz+.25,'0',3,ZE]],{tE:36});
+        sautsMU24P(c,X,bas+16,3,3,entreE(T,tm,t1)*3); et(p2('trois'),'3 colonnes',XG,bas+80,38,ORANGE); li([[r2,`3,7 × 1${NBSP}000`],[tf,' = '],[tf,`3${NBSP}700`,VERT]],XG,466,72,{maxW:535,lueur:T>=tf&&T<tB?1:0});
+        et(tB,'✗ B : × 100',XG,580,50,ROUGE); et(tC,`✗ C : × 10${NBSP}000`,XG,670,50,ROUGE); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 100 écheveaux de 0,25 kg ; réponse : 25 */
       ardoise(c);
-      if(T<r1){ const t=n1('cent'); c.strokeStyle='#c98f4d'; c.lineWidth=12; c.lineCap='round'; for(const y of T>=t?[140,335]:[190]){ c.beginPath(); c.moveTo(-95,y); c.lineTo(505,y); c.stroke(); } if(T<t) echeveauMU24P(c,XG,180,330,...LAINE[0]); else for(let k=0;k<14;k++) if(T>=t+k*.05) echeveauMU24P(c,-58+(k%7)*88,k<7?132:327,170,...LAINE[k%3]);
-        li([[n1('Un'),'1 écheveau : '],[n1('zéro'),'0,25 kg']],XG,65,56,{coul:BLEU,maxW:580}); if(T>=t) li([[t,'0,25 × 100 = ?',ROSE]],XG,630,80,{lueur:1,maxW:570}); }
-      else { const tm=p1('monte'), t1=tm+1.4, tz=p1('zéro'), tf=p1('devient'), tA=P1('A'), tC=P1('C'); const {X,bas}=tableauMU24P(c,T,XG,200,138,['d','u','di','ce'],[[r1,'0',1,{fin:tm+.1}],[r1,'2',2,{vers:0,t0:tm,t1,coul:OR}],[r1,'5',3,{vers:1,t0:tm+.15,t1:t1+.15,coul:RO}]],{tE:40});
-        sautsMU24P(c,X,bas+16,2,2,entreE(T,tm,t1)*2); et(p1('deux'),'2 colonnes',XG,bas+80,38,ORANGE); li([[r1,'0,25 × 100'],[tf,' = '],[tf,'25',VERT]],XG,456,76,{maxW:575,lueur:T>=tf&&T<tA?1:0});
+      if(T<r1){ const t=n1('cent'); c.strokeStyle='#c98f4d'; c.lineWidth=12; c.lineCap='round'; for(const y of T>=t?[140,335]:[190]){ c.beginPath(); c.moveTo(-95,y); c.lineTo(505,y); c.stroke(); } if(T<t) echeveauMU24P(c,XG,180,330,...LAINE[0]); else for(let k=0;k<14;k++) if(T>=t+k*.05) echeveauMU24P(c,-58+(k%7)*86,k<7?132:327,170,...LAINE[k%3]);
+        li([[n1('Un'),'1 écheveau : '],[n1('zéro'),'0,25 kg']],XG,65,56,{coul:BLEU,maxW:580}); if(T>=t) li([[t,'0,25 × 100 = ?',ROSE]],XG,630,80,{lueur:1,maxW:535}); }
+      else { const tm=p1('monte'), t1=tm+1.4, tz=p1('zéro'), tf=p1('devient'), tA=P1('A'), tC=P1('C'); const {X,bas}=tableauMU24P(c,T,XG,200,128,['d','u','di','ce'],[[r1,'0',1,{fin:tm+.1}],[r1,'2',2,{vers:0,t0:tm,t1,coul:OR}],[r1,'5',3,{vers:1,t0:tm+.15,t1:t1+.15,coul:RO}]],{tE:38});
+        sautsMU24P(c,X,bas+16,2,2,entreE(T,tm,t1)*2); et(p1('deux'),'2 colonnes',XG,bas+80,38,ORANGE); li([[r1,'0,25 × 100'],[tf,' = '],[tf,'25',VERT]],XG,470,74,{maxW:535,lueur:T>=tf&&T<tA?1:0});
         et(tA,'✗ A : une seule colonne',XG,580,50,ROUGE,{maxW:556}); et(tC,'✗ C : divisé, pas multiplié',XG,668,50,ROUGE,{maxW:556}); }
       tab.maj(); return; }
 

@@ -93,17 +93,17 @@ FILMS['tables']=function(outils){
 
     if(T>=q2){ /* Q2 : 48 tuiles au four, en piles de 8 ; réponse : 6 piles */
       ardoise(c);
-      if(T<r2){ fourMU21P(c,40,520,300,350,T); if(T>=n2('piles')) pileMU21P(c,365,520,160,27); et(n2('quarante-huit'),'48 tuiles',60,105,62,BLEU); et(n2('piles'),'en piles de 8',358,235,42,ORANGE,{maxW:256}); if(T>=n2('Combien')) li([[n2('Combien'),'? × 8 = 48',ROSE]],XG,630,84,{maxW:570,lueur:1}); }
+      if(T<r2){ fourMU21P(c,60,520,300,350,T); if(T>=n2('piles')) pileMU21P(c,365,520,160,27); et(n2('quarante-huit'),'48 tuiles',80,105,62,BLEU); et(n2('piles'),'en piles de 8',358,235,42,ORANGE,{maxW:256}); if(T>=n2('Combien')) li([[n2('Combien'),'? × 8 = 48',ROSE]],XG,630,84,{maxW:535,lueur:1}); }
       else { const t=p2('Six'), tp=p2('piles'), tA=p2('Sept'), tB=p2('huit',3); for(let k=0;k<6;k++) if(T>=t+k*.18) pileMU21P(c,-50+k*102,235,86,22);
         if(T>=tp) for(let k=0;k<6;k++) ecrire(c,String(k+1),-50+k*102,272,46,CRAIE.jaune);
-        li([[t,'6',VERT],[p2('fois'),' × 8'],[p2('quarante-huit'),' = 48']],XG,385,104,{maxW:570,lueur:T>=tp&&T<tA?1:0}); li([[tA,'✗ A : 7 × 8'],[p2('cinquante-six'),' = 56']],XG,540,60,{coul:ROUGE,maxW:570}); li([[tB,'✗ B : 8 × 8'],[p2('soixante-quatre'),' = 64']],XG,650,60,{coul:ROUGE,maxW:570}); }
+        li([[t,'6',VERT],[p2('fois'),' × 8'],[p2('quarante-huit'),' = 48']],XG,385,104,{maxW:535,lueur:T>=tp&&T<tA?1:0}); li([[tA,'✗ A : 7 × 8'],[p2('cinquante-six'),' = 56']],XG,540,60,{coul:ROUGE,maxW:535}); li([[tB,'✗ B : 8 × 8'],[p2('soixante-quatre'),' = 64']],XG,650,60,{coul:ROUGE,maxW:535}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 6 rangées de 9 tuiles ; réponse : 54 */
       ardoise(c);
       if(T<r1){ claieMU21P(c,-80,150,9,6,63,62,{vue:j=>zoom(T,q1+.2+j*.12,.3)}); li([[n1('six'),'6 rangées'],[n1('neuf'),' de 9 tuiles']],XG,70,56,{coul:BLEU,maxW:580}); if(T>=n1('Combien')) li([[n1('Combien'),'6 × 9 = ?',ROSE]],XG,630,92,{lueur:1}); }
       else { const t5=p1('Cinq'), tp=p1('plus'), tA=P1('A'), tC=P1('C'); claieMU21P(c,-65,24,9,6,60,37,{clair:j=>j===5&&T>=tp?1:0});
-        li([[t5,'5 × 9'],[p1('quarante-cinq'),' = 45']],XG,322,74); li([[tp,'45 + 9'],[p1('cinquante-quatre'),' = '],[p1('cinquante-quatre'),'54',VERT]],XG,442,74,{lueur:T>=p1('cinquante-quatre')&&T<tA?1:0});
+        li([[t5,'5 × 9'],[p1('quarante-cinq'),' = 45']],XG,318,68); li([[tp,'45 + 9'],[p1('cinquante-quatre'),' = '],[p1('cinquante-quatre'),'54',VERT]],XG,438,68,{lueur:T>=p1('cinquante-quatre')&&T<tA?1:0});
         et(tA,'✗ A : 7 × 8',XG,568,60,ROUGE); et(tC,'✗ C : 7 × 9',XG,668,60,ROUGE); }
       tab.maj(); return; }
 

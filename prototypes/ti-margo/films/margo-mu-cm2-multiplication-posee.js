@@ -87,7 +87,7 @@ FILMS['multiplication-posee']=function(outils){
     if(T>=r&&T<com){ /* la réponse : 53 × 24 posé */
       ardoise(c); const t=mr('Cinquante-trois'), a=mr('deux'), t2=mr('Cinquante-trois',2), b=mr('mille'), ts=mr('tout')-.2, tf=mr('mille',2), tB=R('B'), tA=R('A');
       poseeMU23(c,T,320,130,96,[...nombreMU23(r,'53',0),...nombreMU23(r,'24',1),[r,'×',2.9,1,{coul:CRAIE.jaune}],[a-.4,'1',1,-1,{...RET,fin:t2}],...nombreMU23(a,'212',2,{coul:CRAIE.r1},.2),[t2+.2,'0',0,3,{coul:CRAIE.faux}],...[...'106'].reverse().map((ch,k)=>[b+k*.2,ch,k+1,3,{coul:CRAIE.r0}]),[ts,'+',3.8,3,{coul:CRAIE.jaune,k:.85}],...nombreMU23(tf,'1272',4,OK,.2)],{n:4,barres:[[r,1],[ts,3]],prises:[[t,a+.7,0,1,1],[t2,b+.7,1,1,1]]});
-      li([[t,'53 × 4'],[a,' = 212']],745,82,72,{coul:ORANGE,maxW:560}); li([[t2,'53 × 20'],[b,` = 1${NBSP}060`]],745,203,72,{coul:BLEU,maxW:560}); li([[ts,`212 + 1${NBSP}060`]],745,324,72,{maxW:560}); li([[tf,'= '],[tf,`1${NBSP}272`,VERT]],745,456,92,{lueur:T<tB?1:0});
+      li([[t,'53 × 4'],[a,' = 212']],745,82,72,{coul:ORANGE,maxW:560}); li([[t2,'53 × 20'],[b,` = 1${NBSP}060`]],745,203,72,{coul:BLEU,maxW:560}); li([[ts,`212 + 1${NBSP}060`]],745,318,68,{maxW:560}); li([[tf,'= '],[tf,`1${NBSP}272`,VERT]],745,458,86,{lueur:T<tB?1:0});
       et(tB,'✗ B : le 0 oublié',255,640,50,ROUGE,{maxW:450}); et(tA,['✗ A : une','retenue oubliée'],760,622,50,ROUGE); tab.maj(); return; }
     jardinMU23(c);
     if(T<q){ fleurRougeMU23(c,800,330,1.15,720); colibriMU23(c,600,372,1.05,T); margoMU23(c,205,700,1.75,{mains:[[-38,-84],[58,-118]],ouverte:1}); et(m0('cinquante-trois'),'53 battements par seconde',XC,80,64,ORANGE,{lueur:1,maxW:1000}); tab.maj(); return; }

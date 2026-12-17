@@ -110,16 +110,16 @@ FILMS['multiplication-posee']=function(outils){
       if(T<r2){ const t3=n2('trois'); for(let k=0;k<6;k++) if(T>=n2('six')-.2+k*.08) courMU23P(c,-92+(k%3)*201,130+Math.floor(k/3)*205,188,190,T>=t3?`307${NBSP}m²`:null); et(n2('six'),"6 cours d'école",XG,65,58,BLEU); if(T>=n2('Combien')) li([[n2('Combien'),'307 × 6 = ?',ROSE]],XG,630,88,{lueur:1}); }
       else { const a=p2('Six'), b=p2('Six',2), d=p2('Six',3), e=p2('Mille'), tA=P2('A'), tC=P2('C');
         poseeMU23P(c,T,325,248,104,[...nombreMU23P(r2,'307',0),...nombreMU23P(r2,'6',1),[r2,'×',3,1,{coul:CRAIE.jaune}],[p2('retiens')+.35,'4',1,-1,RET],[p2('pose')+.3,'2',0,2,OK],[p2('quatre',2),'4',1,2,OK],[p2('dix-huit'),'8',2,2,OK],[p2('dix-huit')+.25,'1',3,2,OK]],{n:4,barres:[[r2,1]],prises:[[a,b-.1,0,0,1],[b,d-.1,0,1,1],[b,d-.1,1,0,0],[d,e-.1,0,1,1],[d,e-.1,2,0,0]]});
-        if(T<b-.1) li([[a,'6 × 7'],[p2('quarante-deux'),' = 42']],XG,62,60); else if(T<d-.1) li([[b,'6 × 0'],[p2('zéro',2),' = 0, '],[p2('plus'),'0 + 4',ROUGE],[p2('quatre',2),' = 4']],XG,62,56,{maxW:580}); else if(T<e-.1) li([[d,'6 × 3'],[p2('dix-huit'),' = 18']],XG,62,60); else et(e,`1${NBSP}842 m²`,XG,62,66,VERT,{lueur:T<tA?1:0});
+        if(T<b-.1) li([[a,'6 × 7'],[p2('quarante-deux'),' = 42']],XG,62,60); else if(T<d-.1) li([[b,'6 × 0'],[p2('zéro',2),' = 0, '],[p2('plus'),'0 + 4',ROUGE],[p2('quatre',2),' = 4']],XG,62,56,{maxW:580}); else if(T<e-.1) li([[d,'6 × 3'],[p2('dix-huit'),' = 18']],XG,62,60); else et(e,`1${NBSP}842 m²`,XG,68,58,VERT,{lueur:T<tA?1:0});
         et(tA,'✗ A : la retenue oubliée',XG,585,50,ROUGE,{maxW:556}); et(tC,'✗ C : le 0 sauté',XG,672,50,ROUGE); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 215 m par jour, 13 jours ; réponse : 2 795 */
       ardoise(c);
-      if(T<r1){ routeMU23P(c,-112,516,360,170,150+Math.min(1,(T-q1)/14)*90,1); vapeurMU23P(c,60,360,T,5); machineMU23P(c,355,500,.82,T); et(n1('deux'),'215 m par jour',XG,75,62,BLEU); et(n1('treize'),'13 jours',XG,185,58,ORANGE); if(T>=n1('Combien')) li([[n1('Combien'),'215 × 13 = ?',ROSE]],XG,630,86,{lueur:1,maxW:570}); }
+      if(T<r1){ routeMU23P(c,-112,516,360,170,150+Math.min(1,(T-q1)/14)*90,1); vapeurMU23P(c,60,360,T,5); machineMU23P(c,355,500,.82,T); et(n1('deux'),'215 m par jour',XG,75,62,BLEU); et(n1('treize'),'13 jours',XG,185,58,ORANGE); if(T>=n1('Combien')) li([[n1('Combien'),'215 × 13 = ?',ROSE]],XG,630,86,{lueur:1,maxW:535}); }
       else { const t=p1('Deux'), t6=p1('six'), tz=p1('zéro'), t2=p1('deux',2), tr=p1('deux',3), ts=p1('tout')-.2, tf=p1('deux',4), tB=P1('B'), tC=P1('C');
         poseeMU23P(c,T,320,178,78,[...nombreMU23P(r1,'215',0),...nombreMU23P(r1,'13',1),[r1,'×',3,1,{coul:CRAIE.jaune}],[t6-.4,'1',1,-1,{...RET,fin:tz-.2}],...nombreMU23P(t6,'645',2,{coul:CRAIE.r1},.2),[tz,'0',0,3,RG],...[...'215'].reverse().map((ch,k)=>[tr+k*.2,ch,k+1,3,{coul:CRAIE.r0}]),[ts,'+',3.95,3,{coul:CRAIE.jaune,k:.85}],...nombreMU23P(tf,'2795',4,OK,.2)],{n:4,barres:[[r1,1],[ts,3]],prises:[[t,tz-.2,0,1,1],[t2,ts-.1,1,1,1]]});
-        if(T<tz) li([[t,'215 × 3'],[t6,' = 645']],XG,44,52,{coul:ORANGE}); else if(T<tf) li([[t2,'215 × 10'],[tr,` = 2${NBSP}150`]],XG,44,52,{coul:BLEU,maxW:580}); else et(tf,`2${NBSP}795 m`,XG,44,52,VERT,{lueur:T<tB?1:0});
+        if(T<tz) li([[t,'215 × 3'],[t6,' = 645']],XG,44,48,{coul:ORANGE}); else if(T<tf) li([[t2,'215 × 10'],[tr,` = 2${NBSP}150`]],XG,44,48,{coul:BLEU,maxW:580}); else et(tf,`2${NBSP}795 m`,XG,56,44,VERT,{lueur:T<tB?1:0});
         et(tB,'✗ B : une seule ligne',XG,586,48,ROUGE,{maxW:556}); et(tC,'✗ C : le 0 oublié',XG,675,48,ROUGE); }
       tab.maj(); return; }
 

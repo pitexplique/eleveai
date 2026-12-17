@@ -91,37 +91,37 @@ FILMS['multiplier-de-tete']=function(outils){
 
     if(T>=q2){ /* Q2 : 11 rangs de 32 perles ; réponse : 352 */
       ardoise(c);
-      if(T<r2){ braceletMU22P(c,XG,335,32,11,17.8,25,{coul:()=>'#51cf66',vu:j=>T>=q2+.3+j*.12}); li([[n2('onze'),'11 rangs'],[n2('trente-deux'),' de 32 perles']],XG,95,56,{coul:BLEU,maxW:580}); if(T>=n2('Combien')) li([[n2('Combien'),'32 × 11 = ?',ROSE]],XG,600,88,{lueur:1,maxW:570}); }
+      if(T<r2){ braceletMU22P(c,XG,335,32,11,17.8,25,{coul:()=>'#51cf66',vu:j=>T>=q2+.3+j*.12}); li([[n2('onze'),'11 rangs'],[n2('trente-deux'),' de 32 perles']],XG,95,56,{coul:BLEU,maxW:580}); if(T>=n2('Combien')) li([[n2('Combien'),'32 × 11 = ?',ROSE]],XG,600,88,{lueur:1,maxW:535}); }
       else { const t=p2('Trente-deux'), tp=p2('plus'), tB=P2('B'), tC=P2('C'); braceletMU22P(c,XG,108,32,11,17.4,16,{coul:j=>j===10&&T>=tp?RO:'#51cf66'});
-        li([[t,'32 × 10'],[p2('trois'),' = 320']],XG,278,76); li([[tp,'320 + 32'],[p2('trois',2),' = '],[p2('trois',2),'352',VERT]],XG,396,76,{maxW:570,lueur:T>=p2('trois',2)&&T<tB?1:0});
+        li([[t,'32 × 10'],[p2('trois'),' = 320']],XG,270,70); li([[tp,'320 + 32'],[p2('trois',2),' = '],[p2('trois',2),'352',VERT]],XG,396,74,{maxW:535,lueur:T>=p2('trois',2)&&T<tB?1:0});
         et(tB,'✗ B : rien ajouté',XG,512,52,ROUGE); et(tC,['✗ C : + 2','au lieu de + 32'],XG,630,50,ROUGE); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 18 colliers de 9 perles rouges ; réponse : 162 */
       ardoise(c);
-      if(T<r1){ const t=n1('dix-huit'), n9=n1('neuf'); for(let k=0;k<18;k++) if(T>=t+k*.05) collierMU22P(c,-46+(k%6)*100,205+Math.floor(k/6)*114,39); et(t,'18 colliers',XG,70,58,BLEU); et(n9,'9 perles rouges sur chacun',XG,545,44,ROUGE,{maxW:556}); if(T>=n1('Combien')) li([[n1('Combien'),'18 × 9 = ?',ROSE]],XG,650,80,{lueur:1}); }
+      if(T<r1){ const t=n1('dix-huit'), n9=n1('neuf'); for(let k=0;k<18;k++) if(T>=t+k*.05) collierMU22P(c,-46+(k%6)*100,205+Math.floor(k/6)*114,39); et(t,'18 colliers',XG,70,58,BLEU); et(n9,'9 perles rouges sur chacun',XG,525,44,ROUGE,{maxW:556}); if(T>=n1('Combien')) li([[n1('Combien'),'18 × 9 = ?',ROSE]],XG,640,72,{lueur:1}); }
       else { const t=p1('Dix-huit'), tm=p1('moins'), tB=P1('B'), tA=P1('A'); for(let k=0;k<18;k++) collierMU22P(c,-70+(k%9)*69,52+Math.floor(k/9)*78,27);
-        li([[t,'18 × 10'],[p1('cent'),' = 180']],XG,262,80); li([[tm,'180 − 18'],[p1('cent',2),' = '],[p1('cent',2),'162',VERT]],XG,390,80,{maxW:570,lueur:T>=p1('cent',2)&&T<tB?1:0});
+        li([[t,'18 × 10'],[p1('cent'),' = 180']],XG,250,72); li([[tm,'180 − 18'],[p1('cent',2),' = '],[p1('cent',2),'162',VERT]],XG,384,76,{maxW:535,lueur:T>=p1('cent',2)&&T<tB?1:0});
         et(tB,'✗ B : rien enlevé',XG,508,52,ROUGE); et(tA,['✗ A : − 9','au lieu de − 18'],XG,628,50,ROUGE); }
       tab.maj(); return; }
 
     if(T>=l3){ /* 03 : × 25, par paquets de 4 */
       ardoise(c); const t4=m3('Quatre'), tc=m3('cent'), t16=m3('Seize'), tq=m3('quatre',1), tf=m3('seize',2); const g=T>=t16?4:1;
-      for(let j=0;j<g;j++){ const x=T<t16?528:50+j*318; if(T>=t4) for(let k=0;k<4;k++) if(T>=t4+(j?0:k*.12)) sachetMU22P(c,x+(k%2?68:-68),118+(k>1?138:0),120,T>=tf?1:0); if(T>=(j?m3('cent',2)+j*.12:tc)||(!j&&T>=tc)) etiqMU22P(c,T,j?m3('cent',2)+j*.12:tc,'100',x,352,62,ORANGE); }
+      for(let j=0;j<g;j++){ const x=T<t16?528:50+j*318; if(T>=t4) for(let k=0;k<4;k++) if(T>=t4+(j?0:k*.12)) sachetMU22P(c,x+(k%2?62:-62),90+(k>1?124:0),108,T>=tf?1:0); if(T>=(j?m3('cent',2)+j*.12:tc)||(!j&&T>=tc)) etiqMU22P(c,T,j?m3('cent',2)+j*.12:tc,'100',x,336,56,ORANGE); }
       if(T<t16){ et(l3+.1,'× 25',80,200,96,ROSE); li([[t4,'4 × 25'],[tc,' = '],[tc,'100',VERT]],528,540,128,{lueur:T>=tc?1:0}); }
-      else { li([[t4,'4 × 25 = 100']],180,490,72); li([[t16,'16'],[m3('quatre',2),' = 4 × 4']],850,490,80,{coul:BLEU}); li([[tf-.6,'25 × 16'],[m3('quatre',4),' = 4 × 100'],[m3('quatre',5),' = '],[m3('quatre',5),'400',VERT]],528,630,92,{lueur:T>=m3('quatre',5)?1:0}); }
+      else { li([[t4,'4 × 25 = 100']],180,452,70); li([[t16,'16'],[m3('quatre',2),' = 4 × 4']],850,452,74,{coul:BLEU}); li([[tf-.6,'25 × 16'],[m3('quatre',4),' = 4 × 100'],[m3('quatre',5),' = '],[m3('quatre',5),'400',VERT]],528,610,88,{lueur:T>=m3('quatre',5)?1:0}); }
       tab.maj(); return; }
 
     if(T>=l2){ /* 02 : × 9, c'est × 10 moins une fois le nombre */
       ardoise(c); const t35=m2('Trente-cinq'), tc=m2('trois'), tm=m2('moins'), tf=m2('trois',2);
       if(T<t35){ et(l2+.1,'× 9',528,130,130,ROSE); li([[m2('dix'),'× 10'],[m2("j'enlève"),', puis '],[m2("j'enlève"),'− 1 fois le nombre',ROUGE]],528,400,92,{maxW:1180}); }
-      else { braceletMU22P(c,528,175,35,10,32,28,{coul:j=>j===9&&T>=tm?RO:BL,vu:j=>T>=t35-.2+j*.06,barre:T>=tm?entreE(T,tm,tm+.6):0}); et(t35,'35 × 9',75,440,74,ROSE); li([[tc-.5,'35 × 10'],[tc,' = 350']],700,440,92); li([[tm,'350 − 35'],[tf,' = '],[tf,'315',VERT]],528,610,112,{lueur:T>=tf?1:0}); }
+      else { braceletMU22P(c,528,175,35,10,32,28,{coul:j=>j===9&&T>=tm?RO:BL,vu:j=>T>=t35-.2+j*.06,barre:T>=tm?entreE(T,tm,tm+.6):0}); et(t35,'35 × 9',75,425,74,ROSE); li([[tc-.5,'35 × 10'],[tc,' = 350']],700,425,92); li([[tm,'350 − 35'],[tf,' = '],[tf,'315',VERT]],528,618,96,{lueur:T>=tf?1:0}); }
       tab.maj(); return; }
 
     if(T>=l1){ /* 01 : je découpe 13 en 10 et 3 */
       ardoise(c); const tJ=m1('Je'), t10=m1('dix'), t3=m1('trois'), tE=m1('tout'); braceletMU22P(c,212,405,24,13,23.6,42,{coul:j=>T>=t10&&j<10?BL:T>=t3&&j>=10?RO:'#ffd8a8',vu:j=>T>=l1+.2+j*.09});
-      li([[m1('treize'),'13 rangs'],[m1('vingt-quatre'),' de 24 perles']],212,66,50,{coul:NOIR,maxW:600}); et(tJ,'24 × 13',865,90,96,ROSE);
-      li([[t10-.7,'24 × 10'],[m1('deux'),' = 240']],865,260,92,{coul:BLEU,maxW:590}); li([[t3-.7,'24 × 3'],[m1('soixante-douze'),' = 72']],865,410,92,{coul:ROSE,maxW:590}); li([[tE-.1,'240 + 72'],[m1('trois',2),' = '],[m1('trois',2),'312',VERT]],865,585,92,{maxW:590,lueur:T>=m1('trois',2)?1:0});
+      li([[m1('treize'),'13 rangs'],[m1('vingt-quatre'),' de 24 perles']],212,66,50,{coul:NOIR,maxW:600}); et(tJ,'24 × 13',852,90,96,ROSE);
+      li([[t10-.7,'24 × 10'],[m1('deux'),' = 240']],852,260,84,{coul:BLEU,maxW:540}); li([[t3-.7,'24 × 3'],[m1('soixante-douze'),' = 72']],852,410,84,{coul:ROSE,maxW:540}); li([[tE-.1,'240 + 72'],[m1('trois',2),' = '],[m1('trois',2),'312',VERT]],852,585,84,{maxW:540,lueur:T>=m1('trois',2)?1:0});
       tab.maj(); return; }
 
     /* l'accroche : l'atelier de bijoux, Céline enfile des perles */

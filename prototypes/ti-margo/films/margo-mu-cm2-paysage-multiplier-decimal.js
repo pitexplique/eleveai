@@ -110,15 +110,15 @@ FILMS['multiplier-decimal']=function(outils){
       if(T<r2){ const t=n2('cerises'); for(let k=0;k<18;k++) if(T>=t-.3) cerisesMU25P(c,-40+(k%6)*98+(Math.floor(k/6)%2)*18,150+Math.floor(k/6)*70,17); if(T>=t-.3) cageotMU25P(c,XG,505,590,'#e03131','#8f1d1d',25); et(n2('sept'),'7 kg de cerises',XG,65,60,ROUGE); et(n2('quatre'),'4,65 € le kilo',XG,425,56,BLEU); if(T>=n2('Combien')) li([[n2('Combien'),'4,65 × 7 = ?',ROSE]],XG,630,84,{lueur:1}); }
       else { const t=p2('Quatre'), t7=p2('sept'), tr=p2('trois'), tv=p2('Deux'), tf=p2('trente-deux'), tA=P2('A'), tC=P2('C');
         poseeMU25P(c,T,325,213,96,[...nombreMU25P(r2,'465',0),...nombreMU25P(t7,'7',1),[t7-.2,'×',3,1,{coul:CRAIE.jaune}],[p2('retenues')-.2,'3',1,-1,RET],[p2('retenues')+.2,'4',2,-1,RET],...nombreMU25P(tr,'3255',2,OK,.22),[tf,',',1.5,2,VG]],{n:4,barres:[[t7+.4,1]],prises:[[t7,tr+.9,0,1,1]]});
-        li([[t,'465 × 7'],[tr,` = 3${NBSP}255`]],XG,42,48); if(T<tA) et(tv,['2 chiffres','après la virgule'],XG,531,46,ROUGE);
-        et(tf,'32,55 €',XG,T<tA?660:506,54,VERT,{lueur:T<tA?1:0}); et(tA,'✗ A : retenues oubliées',XG,594,44,ROUGE,{maxW:556}); et(tC,'✗ C : virgule trop tôt',XG,674,44,ROUGE,{maxW:556}); }
+        li([[t,'465 × 7'],[tr,` = 3${NBSP}255`]],XG,46,46); if(T<tA) et(tv,['2 chiffres','après la virgule'],XG,530,44,ROUGE);
+        et(tf,'32,55 €',XG,T<tA?655:506,52,VERT,{lueur:T<tA?1:0}); et(tA,'✗ A : retenues oubliées',XG,594,44,ROUGE,{maxW:556}); et(tC,'✗ C : virgule trop tôt',XG,674,44,ROUGE,{maxW:556}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* Q1 : 8 gros filets de 3,4 kg ; réponse : 27,2 */
       ardoise(c);
       if(T<r1){ const t8=n1('huit'); if(T<t8-.1) filetMU25P(c,XG,520,255,T>=n1('trois')?`3,4${NBSP}kg`:null); else for(let k=0;k<8;k++) if(T>=t8-.1+k*.07) filetMU25P(c,-28+(k%4)*155,335+Math.floor(k/4)*205,130,`3,4${NBSP}kg`); li([[n1('gros'),'1 gros filet'],[n1('trois'),' : 3,4 kg']],XG,65,56,{coul:BLEU,maxW:580}); if(T>=t8) li([[t8,'3,4 × 8 = ?',ROSE]],XG,635,84,{lueur:1}); }
       else { const t=p1('Trente-quatre'), tr=p1('deux'), t3=p1('Trois'), tf=p1('vingt-sept'), tA=P1('A'), tB=P1('B'); poseeMU25P(c,T,270,118,100,[...nombreMU25P(t,'34',0),...nombreMU25P(p1('huit'),'8',1),[p1('huit')-.2,'×',2.1,1,{coul:CRAIE.jaune}],[tr-.4,'3',1,-.95,RET],...nombreMU25P(tr,'272',2,OK,.2),[tf,',',.5,2,VG]],{n:3,barres:[[p1('huit')+.4,1]]});
-        if(T>=t3&&T<tA){ li([[t3,'3,4 : '],[p1('un'),'1 chiffre',ROUGE]],XG,426,56); et(p1('un'),'après la virgule',XG,524,56,ROUGE); } et(tf,'27,2 kg',XG,T<tA?636:426,T<tA?66:58,VERT,{lueur:T<tA?1:0}); et(tA,'✗ A : virgule oubliée',XG,534,50,ROUGE,{maxW:556}); et(tB,['✗ B : 2 chiffres','après la virgule'],XG,648,44,ROUGE); }
+        if(T>=t3&&T<tA){ li([[t3,'3,4 : '],[p1('un'),'1 chiffre',ROUGE]],XG,422,52); et(p1('un'),'après la virgule',XG,518,52,ROUGE); } et(tf,'27,2 kg',XG,T<tA?640:426,T<tA?58:58,VERT,{lueur:T<tA?1:0}); et(tA,'✗ A : virgule oubliée',XG,534,50,ROUGE,{maxW:556}); et(tB,['✗ B : 2 chiffres','après la virgule'],XG,648,44,ROUGE); }
       tab.maj(); return; }
 
     if(T>=m1('Je')-.15){ /* 01 (fin), 02, 03 : je pose, sans la virgule, puis je la replace */
@@ -137,7 +137,7 @@ FILMS['multiplier-decimal']=function(outils){
     for(let k=0;k<14;k++){ c.fillStyle=k%2?'#2f9e44':'#fff'; c.beginPath(); c.moveTo(-120+k*93,0); c.lineTo(-27+k*93,0); c.lineTo(-27+k*93,22); c.arc(-73.5+k*93,22,46.5,0,Math.PI); c.closePath(); c.fill(); }
     cageotMU25P(c,20,690,250,'#ff922b','#b35309',20); cageotMU25P(c,1030,690,270,'#e03131','#8f1d1d',20); cageotMU25P(c,1030,585,240,'#94d82d','#5c940d',20);
     { const u=.5+.5*Math.sin(T*1.5); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=5; sarah(c,430,706,1.06,[[-92,-250-u*12],[152,-300]]); c.beginPath(); c.roundRect(560,588,300,120,8); c.fill(); c.stroke(); balanceMU25P(c,710,588,210,null); filetMU25P(c,710,484,118,null); orangeMU25P(c,332,430-u*14,22); }
-    et(m0('Sarah'),'Sarah',370,130,62,BLEU); et(m0('épicière'),'épicière',668,130,58,VERT); if(T>=m0('filets')-.2) et(m0('filets')-.2,['des filets',"d'oranges"],1000,235,56,ORANGE); else et(m0('pèse'),['elle pèse','les fruits'],1000,235,56,ORANGE);
+    et(m0('Sarah'),'Sarah',370,130,62,BLEU); et(m0('épicière'),'épicière',668,130,58,VERT); if(T>=m0('filets')-.2) et(m0('filets')-.2,['des filets',"d'oranges"],992,235,56,ORANGE); else et(m0('pèse'),['elle pèse','les fruits'],1000,235,56,ORANGE);
     tab.maj();
   }
 
