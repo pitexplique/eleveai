@@ -27897,5 +27897,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_premier_dernier&display=simple"
+ },
+ "margo-gs-rang": {
+  "fichier": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-paysage.mp4",
+  "poster": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-paysage-miniature.vignette.webp",
+  "titre": "Les wagons de la cheminote : lequel est le cinquième ? — Ti Margo, épisode 20 · Grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_compter&display=simple"
+ },
+ "margo-gs-rang-short": {
+  "fichier": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-short.mp4",
+  "poster": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/20-gs-rang/eleveai-maths-margo-gs-rang-short-miniature.vignette.webp",
+  "titre": "Les couleurs de la chenille : la quatrième boule — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_compter&display=simple"
  }
 }
