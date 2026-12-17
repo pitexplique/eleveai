@@ -64,7 +64,7 @@ function kartPB55(c,x,yBas,s=1,{T=0,v=0}={}){ c.save(); c.translate(x,yBas+Math.
 /* Le PANNEAU des prix, (x, y) = le centre ; a et b : les deux lignes paraissent */
 function prixPB55(c,x,y,w,a,b,poteaux=0){ const h=230; if(poteaux){ c.fillStyle='#868e96'; for(const k of [-.34,.34]) c.fillRect(x+k*w-9,y+h/2,18,poteaux); } c.fillStyle='#17303f'; c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,18); c.fill(); c.stroke(); if(a) ecrire(c,'1 tour : 4 €',x,y-50,62,'#fff'); if(b) ecrire(c,'5 tours : 17 €',x,y+54,62,'#ffd43b'); }
 /* Un TICKET de tour, (x, y) = le centre */
-function ticketPB55(c,x,y,w,h,txt,coul){ c.fillStyle=coul; c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,10); c.fill(); c.stroke(); c.fillStyle='#1f3b2c'; for(const k of [-1,1]){ c.beginPath(); c.arc(x+k*w/2,y,h*.14,0,7); c.fill(); } ecrire(c,txt,x,y+3,h*.38,'#17303f'); }
+function ticketPB55(c,x,y,w,h,txt,coul){ c.fillStyle=coul; c.strokeStyle='#343a40'; c.lineWidth=4; c.lineJoin='round'; const g=x-w/2, d=x+w/2, r=h*.11; c.beginPath(); c.moveTo(g,y-h/2); c.lineTo(d,y-h/2); c.lineTo(d,y-r); c.arc(d,y,r,-Math.PI/2,Math.PI/2,true); c.lineTo(d,y+h/2); c.lineTo(g,y+h/2); c.lineTo(g,y+r); c.arc(g,y,r,Math.PI/2,-Math.PI/2,true); c.closePath(); c.fill(); c.stroke(); ecrire(c,txt,x,y+3,h*.35,'#17303f'); }
 
 FILMS['minimum-maximum']=function(outils){
   const NBSP='\u00a0';
