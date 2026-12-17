@@ -197,6 +197,18 @@ export const FORMULES_FAMILLE = {
   famille: { nom: "Famille", enfants: 3, mensuel: PRIX_MENSUEL, annuel: PRIX_ANNUEL },
 } as const;
 /**
+ * ⭐ 17/12/2026 — LA GRILLE AED/AESH, validée par Frédéric (« 79 euros par an pour
+ * suivre 10 élèves », puis « garde les deux »). Le coach et le suivi en direct
+ * restent offerts ; ce qui se paie est le compte rendu par élève.
+ * ⛔ 7,90 € par élève se dit toujours « par AN » : la Famille est à 7,95 € par MOIS.
+ * ⏳ Affichée seulement : ni le paiement ni la limite d'élèves ne sont codés.
+ */
+export const FORMULES_AED = {
+  petit: { eleves: 5, mensuel: 4.95, annuel: 49 },
+  grand: { eleves: 10, mensuel: 7.95, annuel: 79 },
+} as const;
+
+/**
  * ⭐ 05/12/2026 — L'OPTION PREMIUM (l'aide de Ti Margo par l'IA), prix VALIDÉS par
  * Frédéric : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).
  * L'année suit la règle des 10 mois (+ 30 € et + 40 €) : 79 € et 119 €, validés

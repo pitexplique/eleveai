@@ -22,9 +22,9 @@
 // ⛔ Jamais aux élèves actuels ou anciens de Frédéric.
 
 import Link from "next/link";
-import { ArrowRight, Check, Clock, GraduationCap, Heart, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
+import { ArrowRight, Check, ClipboardCheck, Clock, GraduationCap, Heart, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
 import { DONS, VENTE } from "@/lib/legal/editeur";
-import { ENFANT_EN_PLUS, FORMULES_FAMILLE, MENTION_TVA, MOIS_OFFERTS, OFFRE, OUVERTURE_SUIVI, montant } from "@/lib/tarifs";
+import { ENFANT_EN_PLUS, FORMULES_AED, FORMULES_FAMILLE, MENTION_TVA, MOIS_OFFERTS, OFFRE, OUVERTURE_SUIVI, montant } from "@/lib/tarifs";
 
 const ELEVE_F = FORMULES_FAMILLE.eleve;
 const FAMILLE_F = FORMULES_FAMILLE.famille;
@@ -62,6 +62,17 @@ const PROF = [
   "Vos élèves entrent avec votre code de classe",
   "La séance en direct, le bilan, le bulletin à copier dans Pronote",
   "Sans aide de l'IA",
+];
+
+// ⭐ 17/12/2026 : l'offre AED/AESH. Ce qui est offert et ce qui se paie sont séparés.
+const AED_OFFERT = [
+  "Un groupe avec des élèves de classes différentes",
+  "Le coach, avec le son et la vidéo quand ça bloque",
+  "Le suivi de la séance en direct",
+];
+const AED_ABONNEMENT = [
+  "Le compte rendu d'une page par élève : acquis, à revoir, appréciation",
+  "À relire, puis à imprimer ou à copier",
 ];
 
 const A_VENIR = [
@@ -173,6 +184,10 @@ export default function TarifsClient() {
             </Link>
           </Carte>
         </section>
+
+        {/* 2 bis. AED/AESH (17/12/2026) : sur toute la largeur, sous les quatre cartes. */}
+        <CarteAed />
+
         <p className="-mt-8 text-center text-sm text-slate-500">
           Sans engagement. Prix en France. {MENTION_TVA}.{" "}
           {!VENTE.ouverte && <>Rien n&apos;est encaissé avant l&apos;ouverture. </>}
@@ -299,6 +314,60 @@ function Carte({
       </ul>
       {children}
     </div>
+  );
+}
+
+function CarteAed() {
+  const { petit, grand } = FORMULES_AED;
+  return (
+    <section id="aed" className="-mt-9 scroll-mt-24 rounded-3xl border-2 border-amber-300 bg-amber-50/40 p-6">
+      <p className="flex items-center gap-2 text-sm font-black uppercase tracking-wide text-amber-800">
+        <ClipboardCheck className="h-5 w-5" aria-hidden="true" /> Vous accompagnez des élèves
+      </p>
+      <h2 className="mt-1 text-2xl font-black">AED/AESH</h2>
+      <div className="mt-4 grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[petit, grand].map((f) => (
+            <div key={f.eleves} className="rounded-2xl bg-white p-5 ring-1 ring-amber-200">
+              <h3 className="font-black text-amber-800">Jusqu&apos;à {f.eleves} élèves</h3>
+              <p className="mt-2 text-4xl font-black">
+                <span className="whitespace-nowrap">{montant(f.mensuel)}</span>{" "}
+                <span className="text-base font-bold text-slate-500">par mois</span>
+              </p>
+              <p className="mt-1 text-sm font-bold text-slate-600">
+                ou {montant(f.annuel)} par an ({MOIS_OFFERTS} mois offerts)
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-5 text-sm text-slate-800 sm:grid-cols-2">
+          {[
+            { titre: "Offert", lignes: AED_OFFERT },
+            { titre: "Avec l'abonnement", lignes: AED_ABONNEMENT },
+          ].map((b) => (
+            <div key={b.titre}>
+              <h3 className="text-base font-black">{b.titre}</h3>
+              <ul className="mt-2 space-y-2">
+                {b.lignes.map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm font-semibold text-slate-700">
+          {VENTE.ouverte ? "" : `Ouverture ${OUVERTURE_SUIVI}. En attendant, le compte rendu est ouvert à tous les comptes AED/AESH validés.`}
+        </p>
+        <Link href="/prof/classes" className="shrink-0 rounded-full bg-amber-700 px-6 py-3 text-center font-black text-white hover:bg-amber-800">
+          Créer mon groupe
+        </Link>
+      </div>
+    </section>
   );
 }
 
