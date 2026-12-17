@@ -80,3 +80,4 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
   Lot 5 : `multiplication_posee` prend un autre angle que 32 (zéro au milieu, « le résultat est-il possible ? »).
 - [x] 17/12 (mère CM1 n° 7) : LOT 4, « Go voix 28-38 » sans retouche ; socle `margo-ca-cm1[-paysage]` (22 JSON, 165 WAV ignorés, instants, dessins communs
   `films/margo-dessins-cm1-calcul.js`), sorties `manim/sorties/margo-ca/`. Consignes : `cm1-fin/consignes-filles-ca.md` (filles H 28-31, I 32-35, J 36-38), à lancer par le chef.
+- [x] 17/12 (mère CM1 n° 7) : coach 17-27 branché (22 sur 22). LOT 4 (28-38) ENTIER relu en HD, R2 sans écart, BRANCHÉ EN LOCAL (3d187cb80). Restent : coach 28-38 après « push fait », puis lot 5 (39-50), voix à écrire (mère n° 8).
