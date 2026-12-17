@@ -80,6 +80,9 @@ FILMS['ranger']=function(outils){
   /* la place de la k-ième courgette d'une cagette */
   const placeC=(x,yBas,w,k)=>[x+(k%3-1)*w*.32,yBas-w*.42-12*w*.0037-Math.floor(k/3)*34*w*.0037];
   const lerp=(a,b,u)=>a+(b-a)*u;
+  /* l'étagère en bois sous les paniers et les cagettes du haut : rien ne flotte dans le ciel */
+  function etagereRA(c,x0,x1,y,a=1){ if(a<=0) return; c.save(); c.globalAlpha=Math.min(1,a); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3317'; c.lineWidth=4;
+    c.beginPath(); c.roundRect(x0,y+2,x1-x0,20,5); c.fill(); c.stroke(); c.restore(); }
   function chapeauRA(c,x,y,s=1){ c.fillStyle='#ffe066'; c.strokeStyle='#c49a00'; c.lineWidth=3; c.beginPath(); c.ellipse(x,y,80*s,18*s,0,0,7); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(x-40*s,y-44*s,80*s,44*s,[22*s,22*s,4,4]); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.fillRect(x-40*s,y-14*s,80*s,9*s); }
 
@@ -107,6 +110,7 @@ FILMS['ranger']=function(outils){
       champRA(c,{plants:false});
       /* on compte en bas, en grand ; pour ranger, les trois paniers montent, puis descendent un par un à leur place */
       const enR=T>=ran, m=enR?douxE(entreE(T,ran+.1,ran+1.2)):0, g=enR?douxE(entreE(T,tCinq2+1,tCinq2+1.8)):0;
+      etagereRA(c,-240,1300,322,m*(1-entreE(T,tCinq2+.3,tCinq2+.9)));
       PN.forEach((P,i)=>{ const u=enR?douxE(entreE(T,tGlisse[i]-.3,tGlisse[i]+.8)):0;
         const x=lerp(P.p[0],P.fin[0],u), y=lerp(lerp(690,322,m),690,u), w=lerp(lerp(300,212,m),lerp(246,300,g),u), rB=lerp(lerp(64,48,m),lerp(50,62,g),u);
         const lb=enR&&((i===1&&T>=tDeuxB2&&T<tQuatreB2)||(i===0&&T>=tQuatreB2&&T<tCinqB2)||(i===2&&T>=tCinqB2&&T<tRanges2))?1:0;
@@ -124,7 +128,7 @@ FILMS['ranger']=function(outils){
   }
   /* Q1 (x < 470) : trois paniers en vrac : rouge (6), bleu (1), vert (3) ; la réponse les range bleu, vert, rouge */
   const P1=[{n:6,coul:'#e03131',p:[440,330],b:[640,220],fin:[600,700],d:dR,t:tR},{n:1,coul:'#1c7ed6',p:[240,700],b:[432,620],fin:[40,700],d:dB,t:tB},{n:3,coul:'#2f9e44',p:[40,330],b:[232,220],fin:[320,700],d:dV,t:tV}];
-  function question1(c,T){ const enR=T>=r1, W=240; champRA(c,{sol:560,plants:false,soleil:false});
+  function question1(c,T){ const enR=T>=r1, W=240; champRA(c,{sol:560,plants:false,soleil:false}); etagereRA(c,-240,723,330,enR?1-entreE(T,tUneF1-.5,tUneF1-.2):1);
     P1.forEach((P,i)=>{ /* le rouge et le bleu d'abord ; le vert avance, puis descend entre les deux */
       const t0=tUneF1-.2+(i===2?.7:0), ux=enR?douxE(entreE(T,t0,t0+.8)):0, uy=enR?douxE(entreE(T,t0+(i===2?.6:0),t0+(i===2?1.4:.9))):0;
       const x=lerp(P.p[0],P.fin[0],ux), y=lerp(P.p[1],P.fin[1],uy);
@@ -134,7 +138,7 @@ FILMS['ranger']=function(outils){
       const n=nbDitGS(T,P.d); if(n) bulleNbGS(c,lerp(P.b[0],P.fin[0],ux),lerp(P.b[1],346,uy),n,{r:54,z:zoom(T,P.d[n-1],.45),lueur:T>=tUneF1?1:0}); }); }
   /* Q2 : deux cagettes rangées, la place vide au milieu ; trois cagettes en bas : jaune (5), violette (9), orange (1) */
   function question2(c,T){ const enR=T>=r2; champRA(c,{sol:560,plants:false,soleil:false});
-    const W=250, yH=330;
+    const W=250, yH=330; etagereRA(c,-240,723,yH);
     cagetteRA(c,40,yH,W,'#a0663a',2,{lueur:enR&&T>=tDeuxR2&&T<tCinqR2?1:0}); cagetteRA(c,596,yH,W,'#a0663a',7,{lueur:enR&&T>=tSeptR2&&T<tMilieu2?1:0});
     if(T>=tDeuxQ2) bulleNbGS(c,40,64,2,{r:50,z:Math.min(1.1,zoom(T,tDeuxQ2,.45)),lueur:enR&&T>=tDeuxR2&&T<tCinqR2?1:0});
     if(T>=tSeptQ2) bulleNbGS(c,596,64,7,{r:50,z:Math.min(1.1,zoom(T,tSeptQ2,.45)),lueur:enR&&T>=tSeptR2&&T<tMilieu2?1:0});
@@ -148,10 +152,10 @@ FILMS['ranger']=function(outils){
       if(enR&&i===0&&glisse===0) tJ.forEach((tt,j)=>{ if(T>=tt-.05&&T<tt+.55){ const [hx,hy]=placeC(px,py,W,j); mainToucheGS(c,hx+4,hy-8,.85); } });
       if(enR&&i===0){ const n=nbDitGS(T,dJ); if(n) bulleNbGS(c,lerp(250,318,glisse),lerp(600,64,glisse),n,{r:50,z:zoom(T,dJ[n-1],.45),lueur:T>=tCinqR2&&T<tSeptR2+.3?1:0}); } });
     if(enR&&T>=tNeuf2) bulleNbGS(c,650,610,9,{r:52,z:zoom(T,tNeuf2,.45)});
-    if(enR&&T>=tViolette2&&T<tOrange2) flecheRA(c,540,480,716,356,entreE(T,tViolette2,tViolette2+.8));
+    if(enR&&T>=tViolette2&&T<tOrange2) flecheRA(c,540,480,716,372,entreE(T,tViolette2,tViolette2+.8));
     if(enR&&T>=tUneSeule2) bulleNbGS(c,1090,610,1,{r:52,z:zoom(T,tUneSeule2,.45)});
     if(enR&&T>=tOrange2){ /* la flèche de l'orange : entre les deux rangées, jusqu'au début */
-      const L=[[800,552],[700,412],[-62,412],[-62,350]], u=entreE(T,tOrange2,tOrange2+1.2)*3; c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.moveTo(...L[0]);
+      const L=[[800,552],[700,424],[-62,424],[-62,366]], u=entreE(T,tOrange2,tOrange2+1.2)*3; c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.moveTo(...L[0]);
       for(let k=0;k<2;k++){ const v=Math.max(0,Math.min(1,u-k)); if(v>0) c.lineTo(lerp(L[k][0],L[k+1][0],v),lerp(L[k][1],L[k+1][1],v)); } c.stroke(); c.setLineDash([]); if(u>2) flecheRA(c,...L[2],...L[3],u-2); } }
 
   /* les choix en dessins */
@@ -160,7 +164,7 @@ FILMS['ranger']=function(outils){
   const tqa=(w,k=1)=>mot('04-question',w,k)-q1, tqb=(w,k=1)=>mot('05-question',w,k)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:10,bonne:1,tBon:tB1-r1,
-      phrase:[phraseP(`🧺 ➜ 🧺 ➜ 🧺${NBSP}?`,[tQuelQ1,tPremierQ1])],pause:[phraseP('👉',[tMontreQ1])],
+      phrase:[phraseP(`🧺➜🧺➜🧺 ?`,[tQuelQ1,tPremierQ1])],pause:[phraseP('👉',[tMontreQ1])],
       choix:[[svgPan('#e03131'),tqa('A',4),tqa('rouge')],[svgPan('#1c7ed6'),tqa('B'),tqa('bleu')],[svgPan('#2f9e44'),tqa('C'),tqa('vert')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseP('1 · 3 · 6',[tUneF1,tPremier1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:10,bonne:0,tBon:tA2-r2,
