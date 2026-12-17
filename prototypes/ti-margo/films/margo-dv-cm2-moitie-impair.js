@@ -89,14 +89,14 @@ FILMS['moitie-impair']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDV39(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDV39(c,T,parts,x,y,taille,o);
     const enR=T>=r&&T<com;
     if(T<q){ salleDV39(c,330); const u=entreE(T,m0('fais'),m0('mètres')+1), e=1-(1-u)*(1-u), px=430+330*e; c.strokeStyle='rgba(255,255,255,.95)'; c.lineWidth=8; c.beginPath(); c.moveTo(0,640); c.lineTo(px-100,640); c.moveTo(0,655); c.lineTo(px-120,655); c.stroke(); margoDV39(c,190,665,1.5,{coiffe:'bonnet',teinte:'#1c7ed6',echarpe:'#e03131'}); balaiDV39(c,272,470,330,648); pierreDV39(c,px,665,230);
-      et(m0('curling'),'le curling',200,70,60,BLEU); et(m0('pierre'),'une lourde pierre',760,420,54,ORANGE); et(m0('quarante-cinq'),`piste de glace : 45${NBSP}m`,690,200,62,ROSE,{lueur:1,maxW:680}); tab.maj(); return; }
+      et(m0('curling'),'le curling',200,70,60,BLEU); et(m0('pierre'),'une lourde pierre',760,420,54,ORANGE); et(m0('quarante-cinq'),`piste de glace : 45${NBSP}m`,670,200,62,ROSE,{lueur:1,maxW:640}); tab.maj(); return; }
     salleDV39(c,90); const X0=70, X1=986, XM=(X0+X1)/2;
-    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); pisteDV39(c,X0,X1,330,190); dessusDV39(c,XM-120,330,56); coteDV39(c,X0,X1,470); if(T>=mc('vingt-neuf')) et(mc('vingt-neuf'),'29',XG,530,62,BLEU); fo([[mc('moitié'),'la moitié de '],[mc('vingt-neuf'),'29 = ?',ROSE]],XG,650,68,{lueur:1}); tab.maj(); return; }
+    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); pisteDV39(c,X0,X1,330,190); dessusDV39(c,XM-120,330,56); coteDV39(c,X0,X1,460); if(T>=mc('vingt-neuf')) et(mc('vingt-neuf'),'29',XG,520,56,BLEU); fo([[mc('moitié'),'la moitié de '],[mc('vingt-neuf'),'29 = ?',ROSE]],XG,644,62,{lueur:1}); tab.maj(); return; }
     if(!enR){ const tm=mq('pile'), u=entreE(T,q+.3,tm); pisteDV39(c,X0,X1,245,200); if(T>=mq('moitié')){ c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([16,12]); c.beginPath(); c.moveTo(XM,122); c.lineTo(XM,368); c.stroke(); c.setLineDash([]); } dessusDV39(c,X0+60+(XM-X0-60)*(1-(1-u)*(1-u)),245,54); coteDV39(c,X0,X1,400); et(q,`45${NBSP}m`,XG,455,62,BLEU); if(T>=mq('combien')) coteDV39(c,X0,XM,555,'#c2255c'); et(mq('combien'),`? m`,(X0+XM)/2,620,66,ROSE,{lueur:1}); et(mq('moitié'),'pile à la moitié',780,600,54,ORANGE); tab.maj(); return; }
     const a=mr('quarante-quatre'), u=mr('un'), m=mr('vingt-deux'), z=mr('zéro'), F=mr('vingt-deux',2), tX=mr('oublie')-.2; c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
     pisteDV39(c,X0,X1,95,120); dessusDV39(c,XM,95,34); fo([[mr('Quarante-cinq'),'45'],[mr("c'est"),' = '],[a,'44',BLEU],[mr('plus'),' + '],[u,'1',ORANGE]],XG,230,78);
     coupeDV39(c,T,XG,365,960,120,['44','22','1','0,5'],[a,u,m,z],T>=F&&T<tX?1:0); fo([[m,'22',BLEU],[mr('plus',2),' + '],[z,'0,5',ORANGE],[F,` = 22,5${NBSP}m`,VERT]],XG,522,88,{lueur:T>=F&&T<tX?1:0});
-    et(tX,'✗ B : il manque 0,5',262,655,42,ROUGE,{maxW:490}); et(mr('dépasse')-.4,'✗ C : 23 + 23 = 46, trop',785,655,42,ROUGE,{maxW:510});
+    et(tX,'✗ B : il manque 0,5',262,655,42,ROUGE,{maxW:490}); et(mr('dépasse')-.4,'✗ C : 23 + 23 = 46, trop',778,655,42,ROUGE,{maxW:480});
     tab.maj();
   }
 

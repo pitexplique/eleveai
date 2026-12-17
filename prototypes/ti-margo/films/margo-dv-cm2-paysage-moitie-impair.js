@@ -108,7 +108,7 @@ FILMS['moitie-impair']=function(outils){
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
       if(!rep){ const t=n2('cinquante-trois'), t0=n2('aller-retour'); if(T>=t0) batiDV39P(c,-20,245,125,'m'), batiDV39P(c,425,245,145,'g'), routeDV39P(c,-85,495,345,170,Math.min(1.999,(T-t0)*.28)); et(t0,T>=t?'aller-retour : 53 km':'aller-retour',205,62,52,BLEU,{maxW:580}); if(T>=n2('Combien')) et(n2('Combien'),`l'aller : ? km`,205,560,70,ROSE,{lueur:1}); }
       else { const t=p2('Cinquante-trois'), a=p2('cinquante-deux'), u=p2('un'), m=p2('vingt-six'), z=p2('zéro'), F=p2('vingt-six',2); fo([[t,'53'],[p2("c'est"),' = '],[a,'52',BLEU],[p2('plus'),' + '],[u,'1',ORANGE]],205,65,68); coupeDV39P(c,T,205,185,560,96,['52','26','1','0,5'],[a,u,m,z],T>=F&&T<p2('écrit')?1:0);
-        fo([[m,'26',BLEU],[p2('plus',2),' + '],[z,'0,5',ORANGE],[F,' = 26,5 km',VERT]],205,325,66,{maxW:580,lueur:T>=F&&T<p2('écrit')?1:0}); et(p2('écrit')-.2,['✗ A : le reste 1 écrit','après la virgule'],205,480,48,ROUGE,{maxW:580}); et(p2('oublie')-.2,'✗ C : il manque 0,5',205,630,48,ROUGE,{maxW:580}); }
+        fo([[m,'26',BLEU],[p2('plus',2),' + '],[z,'0,5',ORANGE],[F,' = 26,5 km',VERT]],205,325,66,{maxW:540,lueur:T>=F&&T<p2('écrit')?1:0}); et(p2('écrit')-.2,['✗ A : le reste 1 écrit','après la virgule'],205,480,48,ROUGE,{maxW:580}); et(p2('oublie')-.2,'✗ C : il manque 0,5',205,630,48,ROUGE,{maxW:580}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const client=(x,k)=>persoDV39P(c,x,k.y,k.s,k.o), C1={peau:'#8d5524',haut:'#e64980',bas:'#343a40',coupe:'long',cheveux:'#1a1008'}, C2={peau:'#f1c27d',haut:'#2b8a3e',bas:'#1c3f7a'};
       if(!rep){ const t=n1('quinze'); if(T>=t) for(let k=0;k<15;k++) pieceDV39P(c,(k<8?-40:-5)+(k%8)*70,155+Math.floor(k/8)*72,31); et(n1('course'),T>=t?`course : 15${NBSP}€`:'course',205,62,52,BLEU); if(T>=n1('Deux')){ client(-5,{y:585,s:.58,o:C1}); client(415,{y:585,s:.58,o:C2}); } if(T>=n1('même')) et(n1('même'),['la même','part'],205,420,44,ORANGE); et(n1('Combien'),`chacun : ?${NBSP}€`,205,655,56,ROSE,{lueur:1}); }
@@ -130,7 +130,7 @@ FILMS['moitie-impair']=function(outils){
       const L=[['gare',640,'g'],["l'hôpital",850,'h'],['maison',1060,'m']]; for(const [w,x,k] of L){ batiDV39P(c,x,470,165,k); if(T>=m0(w)) et(m0(w),{g:'gare',h:'hôpital',m:'maison'}[k],x,250,40,ORANGE); }
       c.fillStyle='#343a40'; c.fillRect(395,200,14,330); c.fillStyle='#ffe066'; c.strokeStyle='#212529'; c.lineWidth=5; c.beginPath(); c.roundRect(322,180,160,70,12); c.fill(); c.stroke(); ecrire(c,'TAXI',402,217,48,'#212529');
       voitureDV39P(c,640,672,560,'#f8f9fa',{taxi:1,coffre:1}); const b=.5+.5*Math.sin(T*1.6); persoDV39P(c,160,706,1.02,{peau:'#8d5524',cheveux:'#1a1008',haut:'#4263eb',bas:'#343a40',coiffe:'casquette',teinte:'#212529',mains:[[66,-262-b*34],[128,-262-b*34]]}); valiseDV39P(c,160+100,706-(225+b*34)*1.02+14,96,'#e03131'); c.fillStyle='#8d5524'; for(const a of [78,124]){ c.beginPath(); c.arc(160+a*1.02,706-(300+b*34)*1.02,15,0,7); c.fill(); } valiseDV39P(c,20,700,110,'#2b8a3e');
-      et(m0('Paul'),'Paul',20,72,60,BLEU); et(m0('taxi'),'chauffeur de taxi',860,80,58,VERT,{maxW:560}); et(m0('valises'),'valises',-2,570,46,ROSE);
+      et(m0('Paul'),'Paul',20,72,60,BLEU); et(m0('taxi'),'chauffeur de taxi',860,80,58,VERT,{maxW:560}); et(m0('valises'),'valises',8,570,42,ROSE);
     }
     tab.maj();
   }
