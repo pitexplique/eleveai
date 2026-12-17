@@ -107,7 +107,7 @@ FILMS['autant']=function(outils){
   }
   /* Q1 (x < 470) : cinq enfants à table ; six yaourts en vrac sur un plateau, en bas */
   const KQ=[-10,148,306,464,622], yT1=250, YA=[[190,572],[352,562],[514,574],[262,694],[424,688],[586,694]];
-  function question1(c,T){ const enR=T>=r1; cantineAU(c,{sol:430});
+  function question1(c,T){ const enR=T>=r1; cantineAU(c,{sol:370}); /* la table est posée sur le sol */
     KQ.forEach((x,k)=>eleveG(c,x,yT1+38*2,2,COULK[k],{k})); tableAU(c,-96,708,yT1,{h:60,p:92});
     c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(96,520,584,188,24); c.fill(); c.stroke();
     YA.forEach(([x,y],i)=>{ let px=x, py=y;
