@@ -99,7 +99,7 @@ FILMS['probleme-multiplication']=function(outils){
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); for(let i=0;i<6;i++) papa(i,95+i*172,545,1.25); et(mc('six'),`6 papas × 150 bébés = ?`,XG,650,56,ROSE,{lueur:1}); tab.maj(); return; }
     for(let i=0;i<4;i++) papa(i,160+i*240,505,1.32,{lueur:enR&&T>=mr('Cent')+i*.35&&T<mr('six')+.4&&(i<3||T>=mr('quatre'))?1:0});
     const tC=enR?r:mq('cent'); if(T>=tC) for(let i=0;i<4;i++) et(tC+i*.12*(enR?0:1),'150',165+i*240,553,46,ORANGE);
-    if(!enR){ et(mq('Quatre'),'4 papas',190,70,56,BLEU); et(mq('cent'),'150 bébés chacun',700,70,56,ORANGE); et(mq('Combien'),`combien de bébés en tout${NBSP}?`,XG,665,52,ROSE,{lueur:1}); tab.maj(); return; }
+    if(!enR){ et(mq('Quatre'),'4 papas',190,70,56,BLEU); et(mq('cent'),'150 bébés chacun',700,70,56,ORANGE); et(mq('Combien'),`combien de bébés en tout${NBSP}?`,XG,654,48,ROSE,{lueur:1}); tab.maj(); return; }
     et(mr('Chacun'),'chacun → ×',230,70,56,ORANGE,{lueur:T<mr('Cent')?1:0}); fo([[mr('Cent'),'150'],[mr('fois'),' × '],[mr('quatre'),'4'],[mr('six'),' = 600',VERT]],745,70,66,{lueur:T>=mr('six')&&T<mr('ajoute')?1:0});
     et(mr('ajoute')-.3,'✗ A : 150 + 4',270,660,50,ROUGE); et(mr('oublie')-.3,'✗ C : 150 × 3',785,660,50,ROUGE);
     tab.maj();

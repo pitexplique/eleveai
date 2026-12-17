@@ -91,9 +91,9 @@ FILMS['multiplier-5-50']=function(outils){
     if(T<q){ lampeMU28(c,170,690,1.5); chauveMU28(c,520+20*Math.sin(T),365,1.5,T,{}); chauveMU28(c,330+15*Math.sin(T*1.2),268,.75,T,{ph:2}); chauveMU28(c,900+15*Math.cos(T),400,.85,T,{ph:4});
       if(T>=m0('cinquante')) for(let k=0;k<50;k++) moustiqueMU28(c,425+(k%10)*62,495+Math.floor(k/10)*31,.95,T+k);
       et(m0('chauve-souris'),'1 chauve-souris :',300,65,50,BLEU,{maxW:560}); et(m0('cinquante'),'50 moustiques par heure',690,160,50,ORANGE,{maxW:700}); if(T>=m0('Merci')) et(m0('Merci'),'merci !',885,680,44,VERT); tab.maj(); return; }
-    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); if(T>=mc('vingt-quatre')){ vol(24,8,112,215,119,125,.54); } et(mc('vingt-quatre'),'24 chauves-souris',XG,543,48,BLEU); fo([[mc('vingt-quatre')+.5,`24 × 50 = ?`]],XG,660,64,{coul:ROSE,lueur:1}); tab.maj(); return; }
-    if(!enR){ vol(36,9,96,205,108,100,.48); et(q,'36 chauves-souris',245,70,50,BLEU,{maxW:430}); et(q,'50 moustiques chacune',775,70,50,ORANGE,{maxW:500}); fo([[mq('Combien'),`36 × 50 = ?`]],XG,648,74,{coul:ROSE,lueur:1}); tab.maj(); return; }
-    const t3=mr('trois'), tm=mr('moitié'), t1=mr('mille',2); vol(9,9,96,80,108,0,.48);
+    if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); if(T>=mc('vingt-quatre')){ vol(24,8,112,215,119,125,.54); } et(mc('vingt-quatre'),'24 chauves-souris',XG,540,48,BLEU); fo([[mc('vingt-quatre')+.5,`24 × 50 = ?`]],XG,654,56,{coul:ROSE,lueur:1}); tab.maj(); return; }
+    if(!enR){ vol(36,9,96,205,108,100,.48); et(q,'36 chauves-souris',245,70,50,BLEU,{maxW:430}); et(q,'50 moustiques chacune',775,70,50,ORANGE,{maxW:500}); fo([[mq('Combien'),`36 × 50 = ?`]],XG,642,66,{coul:ROSE,lueur:1}); tab.maj(); return; }
+    const t3=mr('trois'), tm=mr('moitié'), t1=mr('mille',2); chauveMU28(c,XG-70,78,1,T,{ph:1}); ecrire(c,'× 36',XG+110,80,62);
     fo([[mr('Trente-six'),'36'],[mr('fois'),' × '],[mr('cent'),'100'],[t3,` = 3${NBSP}600`,ORANGE]],XG,215,80);
     if(T>=t3){ const x=178,y=300,w=700,h=84,u=entreE(T,tm,tm+.6); c.fillStyle='#e7f5ff'; c.beginPath(); c.roundRect(x,y,w,h,12); c.fill(); if(u>0){ c.fillStyle='#ffd43b'; c.beginPath(); c.roundRect(x,y,w/2*u,h,12); c.fill(); } c.strokeStyle='#1c5d99'; c.lineWidth=6; c.beginPath(); c.roundRect(x,y,w,h,12); c.moveTo(x+w/2,y); c.lineTo(x+w/2,y+h); c.stroke(); if(u>=.6) ecrire(c,T>=t1?`1${NBSP}800`:'la moitié',x+w/4,y+h/2+3,54,'#17303f'); }
     fo([[tm,`3${NBSP}600 ÷ 2`],[t1,` = 1${NBSP}800`,VERT]],XG,490,80,{lueur:T>=t1&&T<mr('ajoute')?1:0});

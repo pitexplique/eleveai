@@ -104,7 +104,7 @@ FILMS['multiplication-defi']=function(outils){
       if(!rep){ if(T>=n2('huit')) for(let k=0;k<8;k++){ cartonMU27P(c,-72+(k%4)*143,125+Math.floor(k/4)*140,122,112); if(T>=n2('vingt-cinq')) ecrire(c,'25',-11+(k%4)*143,200+Math.floor(k/4)*140,52,'#4a2c12'); }
         if(T>=n2('huit')) et(n2('huit'),T>=n2('vingt-cinq')?'8 cartons de 25 boîtiers':'8 cartons',205,62,48,BLEU,{maxW:580});
         if(T>=n2('posé')){ boitierMU27P(c,-45,480,1.15); } et(n2('cent'),'déjà posés : 130',245,480,50,ORANGE);
-        et(n2('Combien'),`combien en reste-t-il${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:575}); }
+        et(n2('Combien'),`combien en reste-t-il${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:555}); }
       else { const tM=p2('Huit'), tR=p2('deux',2), t7=p2('soixante-dix'); for(let k=0;k<8;k++){ cartonMU27P(c,-84+k*74,24,62,62,{lueur:T>=tM&&T<p2('deux')?1:0}); ecrire(c,'25',-53+k*74,66,30,'#4a2c12'); }
         fo([[tM,'8'],[p2('fois'),' × '],[p2('vingt-cinq'),'25'],[p2('deux'),' = 200',ORANGE]],205,165,60);
         /* la barre des 200 boîtiers : 130 posés, 70 qui restent */
@@ -114,8 +114,8 @@ FILMS['multiplication-defi']=function(outils){
         et(p2("s'arrête"),'✗ A : étape 2 oubliée',205,560,46,ROUGE); et(p2('additionne')-.3,'✗ B : 8 + 25',205,655,46,ROUGE); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ const tS=n1('six'), t5=n1('cinq'); if(T>=n1('immeuble')) immeubleMU27P(c,-88,690,262,560,6,5,(i,j)=>T>=t5?entreE(T,t5+j*.1,t5+.2+j*.1):(T>=tS+i*.12?.35:0));
-        et(tS,'6 étages',345,165,48,BLEU,{maxW:300}); et(t5,['de 5','appartements'],345,283,44,ORANGE,{maxW:300}); et(n1('douze'),['12 m par','appartement'],345,425,44,VERT,{maxW:300}); if(T>=n1('câble')) cableMU27P(c,[[205,528],[260,508],[320,542],[385,508],[480,528]],entreE(T,n1('câble'),n1('câble')+.8),8);
-        et(n1('Combien'),[`combien`,`de mètres${NBSP}?`],345,648,44,ROSE,{lueur:1,maxW:290}); }
+        et(tS,'6 étages',345,165,48,BLEU,{maxW:300}); et(t5,['de 5','appartements'],345,283,44,ORANGE,{maxW:300}); et(n1('douze'),['12 m par','appartement'],345,425,44,VERT,{maxW:300}); if(T>=n1('câble')) cableMU27P(c,[[205,522],[260,504],[320,536],[385,504],[480,522]],entreE(T,n1('câble'),n1('câble')+.8),8);
+        et(n1('Combien'),[`combien`,`de mètres${NBSP}?`],345,642,42,ROSE,{lueur:1,maxW:270}); }
       else { const t30=p1('trente'); immeubleMU27P(c,-88,410,180,370,6,5,(i,j)=>entreE(T,p1('six')+(i*5+j)*.04,p1('six')+.2+(i*5+j)*.04));
         et(p1("D'abord"),'étape 1',310,55,44,GRIS); fo([[p1('six'),'6'],[p1('fois'),' × '],[p1('cinq'),'5'],[t30,' = 30',ORANGE]],310,140,56,{maxW:380}); et(t30+.25,'appartements',310,229,42,ORANGE,{maxW:380});
         et(p1('Puis'),'étape 2',310,315,44,GRIS); fo([[p1('trente',2),'30'],[p1('fois',2),' × '],[p1('douze'),'12'],[p1('trois'),' = 360 m',VERT]],205,480,64,{maxW:580,lueur:T>=p1('trois')&&T<p1('oublie')?1:0}); if(T>=p1('câble')) cableMU27P(c,[[120,400],[180,385],[250,412],[330,385],[410,412],[490,392]],entreE(T,p1('câble'),p1('câble')+1),8);
@@ -140,7 +140,7 @@ FILMS['multiplication-defi']=function(outils){
       const b=.5+.5*Math.sin(T*2.4), hx=330-70*1.06, hy=-296-b*26, dx=98, dy=-330+b*30; bobineMU27P(c,10,560,108,T*1.4,.9-.02*T);
       cableMU27P(c,[[85,492],[255,690+hy*1.04],[330+dx*1.04,690+dy*1.04],[470,300],[486,250],[486,40]],1,10);
       persoMU27P(c,330,690,1.04,{peau:'#f1c27d',cheveux:'#7a3e12',coupe:'long',haut:'#1c7ed6',bas:'#364fc7',chauss:'#5c3a1e',coiffe:'casque',harnais:1,gants:'#ffd43b',mains:[[-72,hy],[dx,dy]]});
-      et(m0('Elsa'),'Elsa',345,75,60,BLEU,{}); et(m0('câbleuse'),'câbleuse',65,75,56,VERT); et(m0('fibre'),'câble de fibre',60,335,44,ORANGE,{maxW:300}); et(m0('immeubles'),'immeuble',800,72,54,GRIS); et(m0('défi'),'un défi en 2 étapes !',760,663,60,ROSE,{lueur:1});
+      et(m0('Elsa'),'Elsa',345,75,60,BLEU,{}); et(m0('câbleuse'),'câbleuse',65,75,56,VERT); et(m0('fibre'),'câble de fibre',74,335,44,ORANGE,{maxW:300}); et(m0('immeubles'),'immeuble',800,72,54,GRIS); et(m0('défi'),'un défi en 2 étapes !',760,646,56,ROSE,{lueur:1});
     }
     tab.maj();
   }

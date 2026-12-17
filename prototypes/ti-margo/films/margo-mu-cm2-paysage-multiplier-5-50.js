@@ -108,7 +108,7 @@ FILMS['multiplier-5-50']=function(outils){
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const lot=(y0,dx,dy,s)=>{ for(let k=0;k<48;k++) couteauMU28P(c,-52+(k%8)*dx,y0+Math.floor(k/8)*dy,s,-.75); };
       if(!rep){ if(T>=n1('quarante-huit')) lot(152,73.5,66,.6); et(n1('quarante-huit'),T>=n1('cinq')?`48 couteaux à 5${NBSP}€`:'48 couteaux',205,65,52,BLEU,{maxW:580}); fo([[n1('Combien'),`48 × 5 = ?`]],205,625,76,{coul:ROSE,lueur:1}); }
-      else { const t4=p1('quatre'), t2=p1('deux'); for(let k=0;k<8;k++) couteauMU28P(c,-48+k*73,60,.55,-.5);
+      else { const t4=p1('quatre'), t2=p1('deux'); couteauMU28P(c,0,68,1,-.12); ecrire(c,'× 48',385,68,62); et(r1,`5${NBSP}€`,215,68,50,BLEU);
         fo([[p1('Quarante-huit'),'48'],[p1('fois'),' × '],[p1('dix'),'10'],[t4,' = 480',ORANGE]],205,180,66); if(T>=t4) moitieMU28P(c,-55,250,520,66,entreE(T,p1('moitié'),p1('moitié')+.6),{coul:'#ffd43b'}); if(T>=p1('moitié')+.4) ecrire(c,T>=t2?'240':'la moitié',75,285,44,'#17303f');
         fo([[p1('moitié'),'480 ÷ 2'],[t2,` = 240${NBSP}€`,VERT]],205,405,64,{maxW:545,lueur:T>=t2&&T<p1('oublie')?1:0});
         et(p1('oublie'),'✗ A : la moitié oubliée',205,540,46,ROUGE,{maxW:580}); et(p1('ajoute')-.3,'✗ B : 48 + 5',205,640,46,ROUGE); }

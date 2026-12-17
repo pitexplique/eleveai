@@ -107,12 +107,12 @@ FILMS['probleme-multiplication']=function(outils){
         et(n2('Dimanche'),['dimanche :'],205,265,46,BLEU); if(T>=n2('trente-cinq')) for(let i=0;i<35;i++) pouletMU26P(c,-38+(i%7)*81,345+Math.floor(i/7)*52,.64,T+i*.3);
         if(T>=n2('trente-cinq')) et(n2('Dimanche'),'dimanche : 35 poulets',205,265,46,BLEU,{maxW:580});
         et(n2('Combien'),`combien d'euros${NBSP}?`,205,658,50,ROSE,{lueur:1}); }
-      else { const tP=p2('Prix'), tN=p2('nombre'); pouletMU26P(c,-25,75,1.2,T); prixMU26P(c,140,75,`12${NBSP}€`,46,{lueur:T>=tP&&T<tN?1:0}); ecrire(c,'×',250,73,58); et(r2,'35 poulets',393,75,42,BLEU,{lueur:T>=tN&&T<p2('trente-cinq')?1:0,maxW:215});
-        fo([[p2('trente-cinq'),'35'],[p2('fois',2),' × '],[p2('douze'),'12']],205,185,56);
-        fo([[p2('Trente-cinq',2),'35'],[p2('fois',3),' × '],[p2('dix'),'10'],[p2('trois'),' = 350',ORANGE]],205,285,56);
-        fo([[p2('trente-cinq',3),'35'],[p2('fois',4),' × '],[p2('deux'),'2'],[p2('soixante-dix'),' = 70',ORANGE]],205,385,56);
-        fo([[p2('soixante-dix')+.5,'350 + 70'],[p2('quatre'),` = 420${NBSP}€`,VERT]],205,490,62,{maxW:580,lueur:T>=p2('quatre')&&T<p2("s'arrête")?1:0});
-        et(p2("s'arrête"),'✗ A : × 10 seulement',205,590,44,ROUGE); et(p2('ajoute')-.3,'✗ B : 35 + 12',205,672,44,ROUGE); }
+      else { const tP=p2('Prix'), tN=p2('nombre'); pouletMU26P(c,-28,75,1.15,T); prixMU26P(c,125,75,`12${NBSP}€`,46,{lueur:T>=tP&&T<tN?1:0}); ecrire(c,'×',228,73,58); et(r2,'35 poulets',378,75,40,BLEU,{lueur:T>=tN&&T<p2('trente-cinq')?1:0,maxW:205});
+        fo([[p2('trente-cinq'),'35'],[p2('fois',2),' × '],[p2('douze'),'12']],205,182,56);
+        fo([[p2('Trente-cinq',2),'35'],[p2('fois',3),' × '],[p2('dix'),'10'],[p2('trois'),' = 350',ORANGE]],205,277,56);
+        fo([[p2('trente-cinq',3),'35'],[p2('fois',4),' × '],[p2('deux'),'2'],[p2('soixante-dix'),' = 70',ORANGE]],205,372,56);
+        fo([[p2('soixante-dix')+.5,'350 + 70'],[p2('quatre'),` = 420${NBSP}€`,VERT]],205,490,60,{maxW:555,lueur:T>=p2('quatre')&&T<p2("s'arrête")?1:0});
+        et(p2("s'arrête"),'✗ A : × 10 seulement',205,596,44,ROUGE); et(p2('ajoute')-.3,'✗ B : 35 + 12',205,672,44,ROUGE); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ et(n1('Mardi'),T>=n1('vingt-quatre')?'mardi : 24 poulets':'mardi',205,70,50,BLEU,{maxW:580}); if(T>=n1('vingt-quatre')) for(let i=0;i<24;i++) pouletMU26P(c,-45+(i%8)*72,155+Math.floor(i/8)*62,.6,T+i*.3);
         if(T>=n1('Samedi')) et(n1('Samedi'),T>=n1('trois')?'samedi : 3 fois plus':'samedi',205,390,50,ORANGE,{maxW:580});
@@ -121,7 +121,7 @@ FILMS['probleme-multiplication']=function(outils){
       else { fo([[p1('Trois'),'3 fois plus'],[p1('fois',2),' : × 3',ORANGE]],205,65,54);
         const tt=[p1('Trois'),p1('fois'),p1('plus')]; for(let j=0;j<3;j++) if(T>=tt[j]){ const y=130+j*112; c.fillStyle='rgba(255,192,120,.16)'; c.strokeStyle='#ffc078'; c.lineWidth=5; c.beginPath(); c.roundRect(-92,y,594,98,14); c.fill(); c.stroke(); for(let i=0;i<24;i++) pouletMU26P(c,-62+(i%12)*48.5,y+28+Math.floor(i/12)*43,.42,T+i*.3); }
         fo([[p1('vingt-quatre'),'24'],[p1('fois',3),' × '],[p1('trois',3),'3'],[p1('soixante-douze'),' = 72',VERT]],205,530,68,{lueur:T>=p1('soixante-douze')&&T<p1('divise')?1:0});
-        et(p1('divise')-.2,'✗ B : divisé',50,652,44,ROUGE); et(p1('ajoute')-.3,'✗ C : 24 + 3',360,652,44,ROUGE); }
+        et(p1('divise')-.2,'✗ B : divisé',52,652,41,ROUGE); et(p1('ajoute')-.3,'✗ C : 24 + 3',350,652,41,ROUGE); }
     } else if(T>=l3){
       for(let k=0;k<7;k++) brocheMU26P(c,40,430,160+k*28,1,.6,T,{vide:1});
       for(let i=0;i<6;i++) pouletMU26P(c,715+(i%3)*130,195+Math.floor(i/3)*98,1,T+i*.5); ecrire(c,'+',555,238,110,CRAIE.jaune);
@@ -130,18 +130,18 @@ FILMS['probleme-multiplication']=function(outils){
       if(T>=m3('rien')){ const u=entreE(T,m3('rien'),m3('rien')+.5); c.strokeStyle='#e03131'; c.lineWidth=14; c.lineCap='round'; c.beginPath(); c.moveTo(190,490); c.lineTo(190+676*u,490-110*u); c.stroke(); }
       et(m3('rien'),'ça ne veut rien dire !',528,600,66,ROUGE);
     } else if(T>=l2){
-      fourMU26P(c,-40,470,1136,190,T); brocheMU26P(c,50,1050,565,7,1.25,T*1.2);
+      fourMU26P(c,-40,470,1136,190,T); brocheMU26P(c,50,1050,565,6,1.35,T*1.2);
       et(m2('chaque'),'chaque',125,130,84,BLEU); et(m2('chacun'),'chacun',510,130,84,VERT); et(m2('fois'),'fois plus',920,130,84,ORANGE);
       et(m2('multiplication'),'souvent : ×',528,325,92,ROSE,{lueur:1});
     } else if(T>=l1){
-      fourMU26P(c,-70,168,790,515,T); const tS=m1('sept'), tB=m1('quarante-deux'); for(let j=0;j<7;j++) if(T>=tS-.3+j*.14) brocheMU26P(c,-5,680,205+j*73,6,.92,T*1.2+j*.4,{lueur:T>=m1('chaque')&&T<m1('Le')&&j===0?1:0});
+      fourMU26P(c,-70,178,790,505,T); const tS=m1('sept'), tB=m1('quarante-deux'); for(let j=0;j<7;j++) if(T>=tS-.3+j*.14) brocheMU26P(c,-5,680,213+j*72,6,.92,T*1.2+j*.4,{lueur:T>=m1('chaque')&&T<m1('Le')&&j===0?1:0});
       et(tS,'7 broches',950,235,66,BLEU); et(m1('six'),['6 poulets','par broche'],950,390,60,ORANGE,{maxW:400}); et(m1('multiplie'),'je multiplie',950,545,58,VERT,{maxW:400});
-      fo([[m1('Sept',2),'7'],[m1('fois'),' × '],[m1('six',2),'6'],[tB,' = 42 poulets',VERT]],528,65,74,{lueur:T>=tB?1:0});
+      fo([[m1('Sept',2),'7'],[m1('fois'),' × '],[m1('six',2),'6'],[tB,' = 42 poulets',VERT]],528,82,66,{lueur:T>=tB?1:0});
     } else { /* l'accroche */
       c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#ffe8cc'; c.fillRect(-120,170,1300,400); c.fillStyle='#e8590c'; for(const [x,w,h] of [[-120,170,220],[60,150,170],[900,290,200]]){ c.fillStyle='#ffd8a8'; c.fillRect(x,330-h,w,h+200); c.fillStyle='#c0623a'; c.beginPath(); c.moveTo(x-12,330-h); c.lineTo(x+w/2,270-h); c.lineTo(x+w+12,330-h); c.fill(); }
       c.fillStyle='#b9a58c'; c.fillRect(-120,560,1300,160); c.strokeStyle='rgba(0,0,0,.12)'; c.lineWidth=3; for(let k=0;k<9;k++){ c.beginPath(); c.moveTo(-120+k*160,560); c.lineTo(-180+k*175,720); c.stroke(); }
       c.fillStyle='#8a5a2b'; c.fillRect(-90,150,16,500); c.fillRect(690,150,16,500); for(let k=0;k<10;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(-110+k*84,130); c.lineTo(-26+k*84,130); c.lineTo(-26+k*84,190); c.arc(-68+k*84,190,42,0,Math.PI); c.closePath(); c.fill(); }
-      fourMU26P(c,-30,285,620,300,T); for(let j=0;j<3;j++) brocheMU26P(c,30,560,340+j*95,4,1.02,T*1.6+j*.5);
+      fourMU26P(c,-30,285,620,300,T); for(let j=0;j<3;j++) brocheMU26P(c,30,560,340+j*95,6,.8,T*1.6+j*.5);
       c.fillStyle='#6b4a2b'; c.fillRect(-50,606,660,70);
       const b=.5+.5*Math.sin(T*2.2), mx=-138, my=-262+b*36; persoMU26P(c,850,700,1.04,{peau:'#8d5524',cheveux:'#1a1008',haut:'#fff',tablier:'#c92a2a',coiffe:'toque',bas:'#343a40',mains:[[mx,my],[92,-238]]});
       c.save(); c.translate(850+mx*1.04,700+my*1.04); c.rotate(-.25); c.strokeStyle='#868e96'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(16,0); c.lineTo(-92,0); c.stroke(); c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.arc(-104,0,22,0,Math.PI); c.closePath(); c.fill(); c.stroke(); c.restore();
