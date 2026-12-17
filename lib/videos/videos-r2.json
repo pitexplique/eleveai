@@ -27879,5 +27879,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_calcul_surcompter&display=simple"
+ },
+ "margo-gs-premier-dernier": {
+  "fichier": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-paysage.mp4",
+  "poster": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-paysage-miniature.vignette.webp",
+  "titre": "La file du marchand de glaces : premier, dernier — Ti Margo — épisode 19 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_premier_dernier&display=simple"
+ },
+ "margo-gs-premier-dernier-short": {
+  "fichier": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-short.mp4",
+  "poster": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/19-gs-premier-dernier/eleveai-maths-margo-gs-premier-dernier-short-miniature.vignette.webp",
+  "titre": "La course des escargots : qui est deuxième ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_premier_dernier&display=simple"
  }
 }
