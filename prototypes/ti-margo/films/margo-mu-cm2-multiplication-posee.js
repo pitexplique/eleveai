@@ -99,7 +99,7 @@ FILMS['multiplication-posee']=function(outils){
   const phraseQ=[ph('Combien de',mq('Combien'),mq('de')),ph(`battements${NBSP}?`,mq('battements'))], choix=[`1${NBSP}262`,'318',`1${NBSP}272`];
   const rep=[ph(`212 + 1${NBSP}060`,mr('deux'),mr('mille'),mr('mille')),ph(`= 1${NBSP}272`,mr('mille',2))];
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`53 battements d’ailes<br>par seconde&nbsp;!`,ardoiseMini([['53 × 24','#ffd43b'],['= ?','#ff8787']]));
+  poserMiniature(outils,q-.3,`53 battements<br>par seconde&nbsp;!`,ardoiseMini([['53 × 24','#ffd43b'],['= ?','#ff8787']]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le colibri",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
