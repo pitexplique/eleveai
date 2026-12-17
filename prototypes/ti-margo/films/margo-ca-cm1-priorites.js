@@ -91,7 +91,7 @@ FILMS['priorites']=function(outils){
     phrase:[ph('Combien',tComb),ph(`de rebonds${NBSP}?`,mq('rebonds',2))],pause:pauseQ,
     choix:[['35','trente-cinq'],['12','douze'],['23','vingt-trois']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`23${NBSP}rebonds`,d23)],suite:[] };
-  poserMiniature(outils,q-.3,'3 + 4 × 5',ardoiseMini([['1 caillou : 3 rebonds','#ffd43b'],['4 cailloux : 5 rebonds'],['3 + 4 × 5 = ?']],560,310));
+  poserMiniature(outils,q-.3,'3 + 4 × 5',ardoiseMini([['3 rebonds','#ffd43b'],['puis 4 fois 5'],['3 + 4 × 5 = ?']],560,310));
   return { clips,FIN,titre:"Les ricochets",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
