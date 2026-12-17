@@ -27789,5 +27789,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=nombre_decimal&microId=decimal_defi&display=simple"
+ },
+ "margo-gs-composer": {
+  "fichier": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-paysage-miniature.vignette.webp",
+  "titre": "Les bouquets de la fleuriste : combien en tout ? — Ti Margo — épisode 14 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_composer&display=simple"
+ },
+ "margo-gs-composer-short": {
+  "fichier": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-short.mp4",
+  "poster": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/14-gs-composer/eleveai-maths-margo-gs-composer-short-miniature.vignette.webp",
+  "titre": "Les moutons du pré : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=composition&microId=gs_compo_composer&display=simple"
  }
 }
