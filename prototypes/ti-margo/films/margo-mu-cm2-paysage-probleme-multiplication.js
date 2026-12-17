@@ -141,12 +141,12 @@ FILMS['probleme-multiplication']=function(outils){
       c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#ffe8cc'; c.fillRect(-120,170,1300,400); c.fillStyle='#e8590c'; for(const [x,w,h] of [[-120,170,220],[60,150,170],[900,290,200]]){ c.fillStyle='#ffd8a8'; c.fillRect(x,330-h,w,h+200); c.fillStyle='#c0623a'; c.beginPath(); c.moveTo(x-12,330-h); c.lineTo(x+w/2,270-h); c.lineTo(x+w+12,330-h); c.fill(); }
       c.fillStyle='#b9a58c'; c.fillRect(-120,560,1300,160); c.strokeStyle='rgba(0,0,0,.12)'; c.lineWidth=3; for(let k=0;k<9;k++){ c.beginPath(); c.moveTo(-120+k*160,560); c.lineTo(-180+k*175,720); c.stroke(); }
       c.fillStyle='#8a5a2b'; c.fillRect(-90,150,16,500); c.fillRect(690,150,16,500); for(let k=0;k<10;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(-110+k*84,130); c.lineTo(-26+k*84,130); c.lineTo(-26+k*84,190); c.arc(-68+k*84,190,42,0,Math.PI); c.closePath(); c.fill(); }
-      fourMU26P(c,-30,285,620,300,T); for(let j=0;j<3;j++) brocheMU26P(c,30,560,340+j*95,6,.8,T*1.6+j*.5);
-      c.fillStyle='#6b4a2b'; c.fillRect(-50,606,660,70);
+      fourMU26P(c,-30,266,620,264,T); for(let j=0;j<3;j++) brocheMU26P(c,30,560,315+j*83,6,.8,T*1.6+j*.5);
+      c.fillStyle='#6b4a2b'; c.fillRect(-30,548,620,20); c.fillRect(-10,568,26,40); c.fillRect(544,568,26,40);
       const b=.5+.5*Math.sin(T*2.2), mx=-138, my=-262+b*36; persoMU26P(c,850,700,1.04,{peau:'#8d5524',cheveux:'#1a1008',haut:'#fff',tablier:'#c92a2a',coiffe:'toque',bas:'#343a40',mains:[[mx,my],[92,-238]]});
       c.save(); c.translate(850+mx*1.04,700+my*1.04); c.rotate(-.25); c.strokeStyle='#868e96'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(16,0); c.lineTo(-92,0); c.stroke(); c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.arc(-104,0,22,0,Math.PI); c.closePath(); c.fill(); c.stroke(); c.restore();
       c.fillStyle='#f08c00'; for(let k=0;k<3;k++){ const u=(T*1.3+k/3)%1; c.beginPath(); c.ellipse(598-k*8,my*1.04+730+u*60-k*4,4,7,0,0,7); c.fill(); }
-      et(m0('Karim'),'Karim',715,60,58,BLEU); et(m0('rôtisseur'),'rôtisseur',1000,60,54,VERT); et(m0('marché'),'le marché',230,60,54,GRIS); et(m0('poulets'),'poulets',60,658,48,ORANGE); et(m0('broches'),'longues broches',435,658,48,ROSE);
+      et(m0('Karim'),'Karim',705,52,52,BLEU); et(m0('rôtisseur'),'rôtisseur',1008,52,50,VERT); et(m0('marché'),'le marché',230,60,54,GRIS); et(m0('poulets'),'poulets',60,658,48,ORANGE); et(m0('broches'),'longues broches',435,658,48,ROSE);
     }
     tab.maj();
   }

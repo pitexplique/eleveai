@@ -116,9 +116,9 @@ FILMS['multiplication-defi']=function(outils){
       if(!rep){ const tS=n1('six'), t5=n1('cinq'); if(T>=n1('immeuble')) immeubleMU27P(c,-88,690,262,560,6,5,(i,j)=>T>=t5?entreE(T,t5+j*.1,t5+.2+j*.1):(T>=tS+i*.12?.35:0));
         et(tS,'6 étages',345,165,48,BLEU,{maxW:300}); et(t5,['de 5','appartements'],345,283,44,ORANGE,{maxW:300}); et(n1('douze'),['12 m par','appartement'],345,425,44,VERT,{maxW:300}); if(T>=n1('câble')) cableMU27P(c,[[205,522],[260,504],[320,536],[385,504],[480,522]],entreE(T,n1('câble'),n1('câble')+.8),8);
         et(n1('Combien'),[`combien`,`de mètres${NBSP}?`],345,642,42,ROSE,{lueur:1,maxW:270}); }
-      else { const t30=p1('trente'); immeubleMU27P(c,-88,410,180,370,6,5,(i,j)=>entreE(T,p1('six')+(i*5+j)*.04,p1('six')+.2+(i*5+j)*.04));
+      else { const t30=p1('trente'); immeubleMU27P(c,-88,394,180,354,6,5,(i,j)=>entreE(T,p1('six')+(i*5+j)*.04,p1('six')+.2+(i*5+j)*.04));
         et(p1("D'abord"),'étape 1',310,55,44,GRIS); fo([[p1('six'),'6'],[p1('fois'),' × '],[p1('cinq'),'5'],[t30,' = 30',ORANGE]],310,140,56,{maxW:380}); et(t30+.25,'appartements',310,229,42,ORANGE,{maxW:380});
-        et(p1('Puis'),'étape 2',310,315,44,GRIS); fo([[p1('trente',2),'30'],[p1('fois',2),' × '],[p1('douze'),'12'],[p1('trois'),' = 360 m',VERT]],205,480,64,{maxW:580,lueur:T>=p1('trois')&&T<p1('oublie')?1:0}); if(T>=p1('câble')) cableMU27P(c,[[120,400],[180,385],[250,412],[330,385],[410,412],[490,392]],entreE(T,p1('câble'),p1('câble')+1),8);
+        et(p1('Puis'),'étape 2',310,315,44,GRIS); fo([[p1('trente',2),'30'],[p1('fois',2),' × '],[p1('douze'),'12'],[p1('trois'),' = 360 m',VERT]],205,484,64,{maxW:580,lueur:T>=p1('trois')&&T<p1('oublie')?1:0}); if(T>=p1('câble')) cableMU27P(c,[[120,382],[180,368],[250,394],[330,368],[410,394],[490,374]],entreE(T,p1('câble'),p1('câble')+1),8);
         et(p1('oublie')-.1,'✗ A : 6 × 12, étape 1 oubliée',205,588,40,ROUGE,{maxW:580}); et(p1('additionne')-.2,'✗ C : 6 + 5 + 12',205,668,40,ROUGE); }
     } else if(T>=l3){
       const tB=m3('six'), tA=m3('assez'), tR=m3('restera'), t6=m3('soixante'); bobineMU27P(c,110,270,175,T*.3,T>=tA?1-.9*entreE(T,tA,tA+1.4):1); et(tB,'600 m',110,515,74,ORANGE);
@@ -134,13 +134,13 @@ FILMS['multiplication-defi']=function(outils){
       const tN=m1('neuf'), t4=m1('quatre'), tF=m1('trente-six'); immeubleMU27P(c,-60,700,420,670,9,4,(i,j)=>T>=m1('Neuf',2)?entreE(T,m1('Neuf',2)+(i*4+j)*.035,m1('Neuf',2)+.2+(i*4+j)*.035):(T>=tN&&T<t4?entreE(T,tN+i*.1,tN+i*.1+.2)*.4:(T>=t4&&i===0?1:0)));
       et(tN,'9 étages',770,130,78,BLEU); et(t4,['4 appartements','par étage'],770,310,70,ORANGE); fo([[m1('Neuf',2),'9'],[m1('fois'),' × '],[m1('quatre',2),'4'],[tF,' = 36',VERT]],770,510,104,{lueur:T>=tF?1:0}); et(m1('appartements',2),'appartements',770,660,62,VERT);
     } else { /* l'accroche */
-      c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); c.fillStyle='rgba(255,255,255,.8)'; for(const [x,y] of [[120,110],[190,95],[255,115]]){ c.beginPath(); c.arc(x,y+50,38,0,7); c.fill(); } c.fillStyle='#c9b79c'; c.fillRect(-120,610,1300,110);
-      immeubleMU27P(c,520,620,560,590,5,4,(i,j)=>T>=m0('jusqu\'à')?entreE(T,m0("jusqu'à")+(i*4+j)*.07,m0("jusqu'à")+.2+(i*4+j)*.07):0);
-      c.strokeStyle='#868e96'; c.lineWidth=8; for(const x of [500,1100]){ c.beginPath(); c.moveTo(x,620); c.lineTo(x,20); c.stroke(); } c.lineWidth=6; for(let k=0;k<5;k++){ c.beginPath(); c.moveTo(494,620-k*118); c.lineTo(1106,620-k*118); c.stroke(); }
+      c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); c.fillStyle='rgba(255,255,255,.8)'; for(const [x,y] of [[120,110],[190,95],[255,115]]){ c.beginPath(); c.arc(x,y+50,38,0,7); c.fill(); } c.fillStyle='#c9b79c'; c.fillRect(-120,555,1300,165);
+      immeubleMU27P(c,520,570,560,435,5,4,(i,j)=>T>=m0('jusqu\'à')?entreE(T,m0("jusqu'à")+(i*4+j)*.07,m0("jusqu'à")+.2+(i*4+j)*.07):0);
+      c.strokeStyle='#868e96'; c.lineWidth=8; for(const x of [500,1100]){ c.beginPath(); c.moveTo(x,570); c.lineTo(x,118); c.stroke(); } c.lineWidth=6; for(let k=0;k<5;k++){ c.beginPath(); c.moveTo(494,570-k*87); c.lineTo(1106,570-k*87); c.stroke(); }
       const b=.5+.5*Math.sin(T*2.4), hx=330-70*1.06, hy=-296-b*26, dx=98, dy=-330+b*30; bobineMU27P(c,10,560,108,T*1.4,.9-.02*T);
-      cableMU27P(c,[[85,492],[255,690+hy*1.04],[330+dx*1.04,690+dy*1.04],[470,300],[486,250],[486,40]],1,10);
+      cableMU27P(c,[[85,492],[255,690+hy*1.04],[330+dx*1.04,690+dy*1.04],[470,300],[486,250],[486,130]],1,10);
       persoMU27P(c,330,690,1.04,{peau:'#f1c27d',cheveux:'#7a3e12',coupe:'long',haut:'#1c7ed6',bas:'#364fc7',chauss:'#5c3a1e',coiffe:'casque',harnais:1,gants:'#ffd43b',mains:[[-72,hy],[dx,dy]]});
-      et(m0('Elsa'),'Elsa',345,75,60,BLEU,{}); et(m0('câbleuse'),'câbleuse',65,75,56,VERT); et(m0('fibre'),'câble de fibre',74,335,44,ORANGE,{maxW:300}); et(m0('immeubles'),'immeuble',800,72,54,GRIS); et(m0('défi'),'un défi en 2 étapes !',760,646,56,ROSE,{lueur:1});
+      et(m0('Elsa'),'Elsa',345,75,60,BLEU,{}); et(m0('câbleuse'),'câbleuse',65,75,56,VERT); et(m0('fibre'),'câble de fibre',74,335,44,ORANGE,{maxW:300}); et(m0('immeubles'),'immeuble',800,72,54,GRIS); et(m0('défi'),'un défi en 2 étapes !',760,650,56,ROSE,{lueur:1});
     }
     tab.maj();
   }

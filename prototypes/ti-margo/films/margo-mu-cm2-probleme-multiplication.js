@@ -93,9 +93,9 @@ FILMS['probleme-multiplication']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqMU26(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleMU26(c,T,parts,x,y,taille,o);
     const enR=T>=r&&T<com;
     merMU26(c,T); const COL=[['#f59f00','#b35c00','#ffe3a3'],['#f06595','#a61e4d','#ffdeeb'],['#fab005','#a66a00','#fff3bf'],['#9775fa','#5f3dc4','#e5dbff'],['#ff8787','#c92a2a','#ffe3e3'],['#63e6be','#087f5b','#e6fcf5']];
-    const papa=(i,x,y,s,o={})=>{ algueMU26(c,x+22*s,y+40*s,280*s,T,'#2b8a3e'); hippoMU26(c,x,y,s,{coul:COL[i][0],fonce:COL[i][1],clair:COL[i][2],T,bebes:1,...o}); };
-    if(T<q){ plongeurMU26(c,180,690,1.65); papa(0,500,630,1.75,{lueur:T>=m0('papa')&&T<m0('bébés')?1:0}); papa(1,850,600,1.4,{dir:-1,bebes:0,poche:0});
-      et(m0('hippocampes'),'les hippocampes',700,70,58,BLEU); et(m0('papa'),'le papa',300,160,52,VERT); if(T>=m0('poche')){ c.strokeStyle='#e67700'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(680,600); c.lineTo(580,478); c.moveTo(582,512); c.lineTo(580,478); c.lineTo(612,488); c.stroke(); } et(m0('poche'),'ses bébés dans une poche',710,655,44,ORANGE,{lueur:1}); tab.maj(); return; }
+    const papa=(i,x,y,s,o={})=>{ algueMU26(c,x+22*s,o.sol||y+40*s,280*s,T,'#2b8a3e'); hippoMU26(c,x,y,s,{coul:COL[i][0],fonce:COL[i][1],clair:COL[i][2],T,bebes:1,...o}); };
+    if(T<q){ plongeurMU26(c,180,690,1.65); papa(0,500,580,1.75,{sol:606,lueur:T>=m0('papa')&&T<m0('bébés')?1:0}); papa(1,850,560,1.4,{sol:606,dir:-1,bebes:0,poche:0});
+      et(m0('hippocampes'),'les hippocampes',700,70,58,BLEU); et(m0('papa'),'le papa',278,160,52,VERT); if(T>=m0('poche')){ c.strokeStyle='#e67700'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(680,588); c.lineTo(584,430); c.moveTo(584,466); c.lineTo(584,430); c.lineTo(616,442); c.stroke(); } et(m0('poche'),'ses bébés dans une poche',710,655,44,ORANGE,{lueur:1}); tab.maj(); return; }
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,70,58,ORANGE); for(let i=0;i<6;i++) papa(i,95+i*172,545,1.25); et(mc('six'),`6 papas × 150 bébés = ?`,XG,650,56,ROSE,{lueur:1}); tab.maj(); return; }
     for(let i=0;i<4;i++) papa(i,160+i*240,505,1.32,{lueur:enR&&T>=mr('Cent')+i*.35&&T<mr('six')+.4&&(i<3||T>=mr('quatre'))?1:0});
     const tC=enR?r:mq('cent'); if(T>=tC) for(let i=0;i<4;i++) et(tC+i*.12*(enR?0:1),'150',165+i*240,553,46,ORANGE);
