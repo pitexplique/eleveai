@@ -28,13 +28,13 @@ export const MS: Record<string, BulleMaternelle[]> = {
       libre(300, 335, cadre(4, 4, 292, 208, "#fefce8", JAUNE), rang("pomme", 6, 62, 58, 88, 88, { cols: 3, pasY: 96 }), cadre(4, 224, 292, 106), rang("pomme", 2, 106, 278, 88, 88)),
     ]),
     b("Un verre par assiette", "Un verre pour chaque assiette : il y en a autant.", [
-      libre(300, 335, ...[[76, 82], [226, 82], [76, 250], [226, 250]].flatMap(([x, y]) => [assiette(x - 12, y, 112), verre(x + 46, y - 34, 66)])),
+      libre(300, 335, ...[[76, 82], [226, 82], [76, 250], [226, 250]].flatMap(([x, y]) => [assiette(x - 24, y, 96), verre(x + 46, y - 34, 66)])),
     ]),
     b("Quatre voitures, six vélos", "Six, c'est plus que quatre : il y a plus de vélos.", [
       libre(300, 335, ...[0, 1, 2, 3].map((i) => voiture(85 + (i % 2) * 130, 38 + Math.floor(i / 2) * 68, 92)), ligne(10, 152, 290, 152, "#cbd5e1"), rang("velo", 6, 52, 200, 98, 92, { cols: 3, pasY: 84 })),
     ]),
     b("Même nombre", "Cinq billes serrées, cinq billes écartées : le même nombre.", [
-      libre(300, 335, cadre(4, 4, 292, 120, "#f8fafc", "#cbd5e1"), rang("bille", 5, 74, 64, 38, 58, { c: BLEU }), cadre(4, 140, 292, 190, "#f8fafc", "#cbd5e1"),
+      libre(300, 335, cadre(4, 4, 292, 120, "#f8fafc", "#cbd5e1"), rang("bille", 5, 64, 64, 43, 58, { c: BLEU }), cadre(4, 140, 292, 190, "#f8fafc", "#cbd5e1"),
         ...[[50, 190], [150, 235], [250, 190], [60, 288], [240, 288]].map(([x, y]) => p("bille", x, y, 58, ROUGE))),
     ]),
   ],
@@ -42,11 +42,11 @@ export const MS: Record<string, BulleMaternelle[]> = {
   "ms/composition": [
     b("Et après ?", "Un, deux, trois, quatre… et après ? Cinq !", [libre(300, 330, cases(1, 4, 6, 20, 72), fleche(150, 112, 150, 182, ORANGE), cases(5, 5, 85, 194, 130, [5]))]),
     b("Un de plus", "Trois lapins, et encore un : quatre lapins.", [
-      libre(300, 335, cadre(4, 4, 292, 130, "#f0fdf4", "#86efac"), rang("lapin", 3, 58, 70, 92, 100), fleche(150, 206, 150, 150), p("lapin", 150, 266, 118)),
+      libre(300, 335, cadre(4, 4, 292, 130, "#f0fdf4", "#86efac"), rang("lapin", 3, 58, 70, 92, 100), fleche(150, 196, 150, 148), p("lapin", 150, 274, 114)),
     ]),
     b("Deux et trois, cinq", "Deux et trois, ça fait cinq.", [libre(300, 330, rang("ballon", 2, 102, 85, 95, 150, { c: BLEU }), rang("ballon", 3, 55, 245, 95, 150, { c: ROUGE }))]),
     b("Cinq, c'est…", "Cinq, c'est quatre et un. C'est aussi trois et deux.", [
-      libre(300, 320, ...[4, 3].flatMap((n, i) => [cadre(4, 6 + i * 162, 292, 146, "#f8fafc", "#cbd5e1"), ...rang("jeton", n, 40, 80 + i * 162, 55, 78, { c: ORANGE }), ...rang("jeton", 5 - n, 40 + n * 55, 80 + i * 162, 55, 78, { c: BLEU })])),
+      libre(300, 320, ...[4, 3].flatMap((n, i) => [cadre(4, 6 + i * 162, 292, 146, "#f8fafc", "#cbd5e1"), ...rang("jeton", n, 40, 80 + i * 162, 55, 69, { c: ORANGE }), ...rang("jeton", 5 - n, 40 + n * 55, 80 + i * 162, 55, 69, { c: BLEU })])),
     ]),
   ],
 
@@ -58,9 +58,9 @@ export const MS: Record<string, BulleMaternelle[]> = {
   ],
 
   "ms/probleme": [
-    b("Combien en tout ?", "Trois poussins et deux poules : cinq animaux en tout.", [libre(300, 335, rang("poule", 2, 80, 85, 140, 142), rang("poussin", 3, 52, 255, 98, 100))]),
+    b("Combien en tout ?", "Trois poussins et deux poules : cinq animaux en tout.", [libre(300, 335, rang("poule", 2, 76, 85, 148, 140), rang("poussin", 3, 52, 255, 98, 100))]),
     b("Les kiwis de Lilou", "Lilou avait cinq kiwis. Elle en a mangé deux : il en reste trois.", [
-      libre(300, 335, kiwi(60, 60, 98), kiwi(150, 60, 98), kiwi(240, 60, 98), ligne(10, 124, 290, 124, "#cbd5e1"), p("poupee", 66, 236, 156, VIOLET), kiwi(176, 250, 84, 0.35), kiwi(256, 250, 84, 0.35)),
+      libre(300, 335, kiwi(54, 60, 98), kiwi(150, 60, 98), kiwi(246, 60, 98), ligne(10, 124, 290, 124, "#cbd5e1"), p("poupee", 66, 236, 156, VIOLET), kiwi(176, 250, 84, 0.35), kiwi(256, 250, 84, 0.35)),
     ]),
     b("Sous le chapeau", "Il y a cinq billes. J'en vois trois : deux sont sous le chapeau.", [
       libre(640, 230, p("bille", 435, 160, 100, BLEU), p("bille", 515, 160, 100, BLEU), grandChapeau(475, 208, 250, 180), rang("bille", 3, 70, 160, 110, 126, { c: BLEU })),

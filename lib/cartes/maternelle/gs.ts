@@ -25,10 +25,10 @@ export const GS: Record<string, BulleMaternelle[]> = {
     b("Voir d'un coup d'œil", "Trois points. Cinq points. Je les vois sans compter.", [de(3, ROUGE)], [de(5, BLEU)]),
     b("Compter une collection", "Je touche chaque poussin une seule fois. Il y en a sept.", [libre(300, 345, comptes("poussin", [3, 3, 1], 100, 82))]),
     b("Compter sans oublier", "Je coche chaque fleur comptée. Je n'en oublie aucune.", [
-      libre(300, 335, rang("fleur", 6, 80, 55, 130, 112, { cols: 2, pasY: 112 }), ...[0, 1, 2, 3].map((i) => coche(120 + (i % 2) * 130, 84 + Math.floor(i / 2) * 112, 48))),
+      libre(300, 335, rang("fleur", 6, 80, 55, 130, 112, { cols: 2, pasY: 112 }), ...[0, 1, 2, 3].map((i) => coche(127 + (i % 2) * 130, 84 + Math.floor(i / 2) * 112, 48))),
     ]),
     b("Prendre juste ce qu'il faut", "Cinq lapins : je prends cinq carottes, d'un seul coup.", [
-      libre(300, 345, ...[[52, 48], [150, 48], [248, 48], [100, 222], [200, 222]].flatMap(([x, y]) => [p("lapin", x, y, 92), p("carotte", x, y + 84, 78)])),
+      libre(300, 345, ...[[52, 48], [150, 48], [248, 48], [100, 222], [200, 222]].flatMap(([x, y]) => [p("lapin", x, y, 92), p("carotte", x, y + 86, 74)])),
     ]),
     b("Les nombres avec les doigts", "Sept, c'est une main entière et encore deux doigts.", [doigts(7)]),
     b("Quantité, mot, chiffre", "Quatre points, le mot « quatre », le chiffre 4 : c'est le même nombre.", [de(4, VIOLET), libre(120, 120, texte(4, 60, 100, 120, VIOLET))], [libre(240, 90, cadre(10, 12, 220, 66), texte("quatre", 120, 60, 46))]),
@@ -64,14 +64,14 @@ export const GS: Record<string, BulleMaternelle[]> = {
       libre(300, 330, p("grenouille", 114, 48, 90), p("grenouille", 258, 48, 90), cases(1, 4, 6, 88, 72, [2, 4]), p("grenouille", 114, 214, 90), p("grenouille", 258, 214, 90), cases(5, 8, 6, 254, 72, [6, 8])),
     ]),
     b("Un de plus, un de moins", "Cinq. Un de plus : six. Un de moins : quatre.", [
-      libre(320, 335, ...[4, 5, 6].flatMap((n, i) => [...rang("cube", n, 26, 55 + i * 112, 43, 56, { c: i === 1 ? BLEU : JAUNE }), texte(n, 292, 78 + i * 112, 66, i === 1 ? BLEU : "#1f2937")])),
+      libre(320, 335, ...[4, 5, 6].flatMap((n, i) => [...rang("cube", n, 26, 55 + i * 112, 42, 50, { c: i === 1 ? BLEU : JAUNE }), texte(n, 298, 78 + i * 112, 66, i === 1 ? BLEU : "#1f2937")])),
     ]),
   ],
 
   "gs/composition": [
     b("Trois et deux, ça fait…", "Trois et deux, ça fait cinq.", [libre(300, 330, rang("ballon", 3, 55, 85, 95, 150, { c: ROUGE }), rang("ballon", 2, 102, 245, 95, 150, { c: BLEU }))]),
     b("Décomposer un nombre", "Six, c'est cinq et un, quatre et deux, trois et trois.", [
-      libre(330, 335, ...[5, 4, 3].flatMap((n, i) => [...rang("jeton", n, 32, 55 + i * 112, 50, 72, { c: ORANGE }), ...rang("jeton", 6 - n, 48 + n * 50, 55 + i * 112, 50, 72, { c: BLEU })])),
+      libre(330, 335, ...[5, 4, 3].flatMap((n, i) => [...rang("jeton", n, 32, 55 + i * 112, 50, 64, { c: ORANGE }), ...rang("jeton", 6 - n, 48 + n * 50, 55 + i * 112, 50, 64, { c: BLEU })])),
     ]),
     b("Le repère cinq", "Huit, c'est cinq et encore trois.", [doigts(8)]),
     b("Les doubles", "Trois et trois, ça fait six. C'est un double.", [de(3, VERT), de(3, VERT)]),
@@ -89,7 +89,7 @@ export const GS: Record<string, BulleMaternelle[]> = {
   ],
 
   "gs/probleme": [
-    b("Combien en tout ?", "Trois poules et quatre canards : sept animaux en tout.", [libre(300, 335, rang("poule", 3, 52, 55, 98, 102), rang("canard", 4, 100, 165, 100, 102, { cols: 2, pasY: 112 }))]),
+    b("Combien en tout ?", "Trois poules et quatre canards : sept animaux en tout.", [libre(300, 335, rang("poule", 3, 50, 55, 100, 94), rang("canard", 4, 94, 165, 112, 102, { cols: 2, pasY: 112 }))]),
     b("On en rajoute", "Il y a quatre œufs. J'en ajoute deux : il y en a six.", [
       libre(300, 345, cadre(4, 4, 292, 202, "#fffbeb", "#fbbf24"), rang("oeuf", 4, 100, 58, 100, 104, { cols: 2, pasY: 94 }), fleche(150, 290, 150, 222), rang("oeuf", 2, 80, 290, 140, 108, { c: ORANGE })),
     ]),
@@ -100,7 +100,7 @@ export const GS: Record<string, BulleMaternelle[]> = {
       libre(640, 170, cadre(10, 10, 620, 150, "#fef3c7", "#d97706"), rang("oeuf", 4, 70, 84, 100, 120, { c: "#ffffff" }), oeufVide(470, 84, 120), oeufVide(570, 84, 120)),
     ]),
     b("De plus, de moins", "Cinq billes bleues, trois billes rouges : deux bleues de plus.", [
-      libre(560, 220, cadre(318, 4, 224, 104, "#dbeafe", BLEU), rang("bille", 5, 60, 56, 105, 120, { c: BLEU }), rang("bille", 3, 60, 162, 105, 120, { c: ROUGE })),
+      libre(560, 220, cadre(322, 4, 212, 104, "#dbeafe", BLEU), rang("bille", 5, 60, 56, 105, 108, { c: BLEU }), rang("bille", 3, 60, 162, 105, 108, { c: ROUGE })),
     ]),
   ],
 
@@ -157,7 +157,7 @@ export const GS: Record<string, BulleMaternelle[]> = {
     b("La perle cachée", "Rouge, jaune, jaune, rouge, jaune… Sous le gobelet, elle est jaune.", [collier(ROUGE, JAUNE, JAUNE, ROUGE, JAUNE, "?")]),
     b("L'intrus", "Vert, orange, vert, orange… La perle violette casse la règle.", [collier(VERT, ORANGE, VERT, ORANGE, VIOLET, ORANGE, VERT, ORANGE)]),
     b("Un de plus à chaque fois", "Un, deux, trois, quatre : un cube de plus à chaque fois.", [
-      libre(640, 110, ...[1, 2, 3, 4].flatMap((n, i) => rang("cube", n, [30, 114, 250, 438][i], 55, 52, 70, { c: [ROUGE, ORANGE, VERT, BLEU][i] }))),
+      libre(640, 110, ...[1, 2, 3, 4].flatMap((n, i) => rang("cube", n, [30, 114, 250, 438][i], 55, 52, 62, { c: [ROUGE, ORANGE, VERT, BLEU][i] }))),
     ]),
     b("La même règle", "Rouge, bleu, rouge, bleu. Carré, disque, carré, disque. La même règle !", [collier(ROUGE, BLEU, ROUGE, BLEU)], [rangee([e("carre", JAUNE), e("disque", VERT), e("carre", JAUNE), e("disque", VERT)])]),
     b("Le motif qu'on entend", "Clap, clap, boum ! Clap, clap, boum ! Et on recommence.", [rangee([e("mains"), e("mains"), e("tambour"), e("mains"), e("mains"), e("tambour")].map((x) => ({ ...x, taille: 0.95 })))]),

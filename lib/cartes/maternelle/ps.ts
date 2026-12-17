@@ -16,7 +16,7 @@ export const PS: Record<string, BulleMaternelle[]> = {
     b("Donne-m'en deux", "Le lapin veut deux carottes. Je lui en donne deux.", [libre(300, 335, p("lapin", 150, 92, 178), rang("carotte", 2, 98, 260, 104, 140))]),
     b("Et encore un", "Un. Et encore un : deux. Et encore un : trois.", [libre(300, 335, ...[1, 2, 3].flatMap((n, i) => rang("cube", n, 56, 58 + i * 108, 94, 112, { c: [ROUGE, JAUNE, BLEU][i] })))]),
     b("Un de plus", "Deux canards, et encore un : trois canards.", [
-      libre(300, 335, cadre(4, 4, 292, 146, "#f0f9ff", "#7dd3fc"), rang("canard", 2, 92, 78, 116, 126), fleche(150, 210, 150, 164), p("canard", 150, 272, 126)),
+      libre(300, 335, cadre(4, 4, 292, 146, "#f0f9ff", "#7dd3fc"), rang("canard", 2, 83, 78, 134, 120), fleche(150, 210, 150, 164), p("canard", 150, 272, 120)),
     ]),
     b("Comme mes doigts", "Trois doigts, trois fraises : c'est pareil.", [doigts(3)], [libre(300, 130, rang("fraise", 3, 55, 65, 95, 124))]),
     b("Les points et le chiffre", "Un, deux, trois : des points, et le nombre écrit.", [
