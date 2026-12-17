@@ -50,6 +50,30 @@ function Ligne({ children, couleur }: { children: ReactNode; couleur: string }) 
   );
 }
 
+function AvisEleves() {
+  return (
+    <>
+      <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-amber-700">Ce que disent les élèves</p>
+      <div className="mt-2 space-y-2">
+        {AVIS.slice(0, 2).map((a) => (
+          <figure key={a.name} className="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
+            <blockquote className="text-sm font-bold text-slate-800">
+              <span className="mr-1 text-amber-500" aria-label={`${a.note} étoiles sur 5`}>
+                {"★".repeat(a.note)}
+                <span className="text-amber-200">{"★".repeat(5 - a.note)}</span>
+              </span>
+              « {a.quote} »
+            </blockquote>
+            <figcaption className="mt-1 text-xs font-bold text-slate-500">
+              {a.name} · {a.classe}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function ColonneDroite({
   inscription,
   choisi: vu,
@@ -70,19 +94,23 @@ export default function ColonneDroite({
   return (
     <div className="relative w-full overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50 text-slate-900 [color-scheme:light] md:w-1/2">
       <div className="relative mx-auto flex h-full max-w-xl flex-col px-4 py-8 md:px-8 md:py-10 lg:px-12">
-        <div className="rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
+        {/* ⛔ 17/12/2026, Frédéric : pas de « Choisissez votre profil » ici, on le
+            choisit déjà à gauche ; « mets des messages à droite ». Sans profil
+            choisi, les messages valent pour tout le monde. */}
+        <div className="mb-5 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
           {vu === null && (
-            <div className="flex items-center gap-3">
-              <Image src="/ti-margo/animations/salut.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
-              <div>
-                <p className="text-2xl font-black leading-snug text-slate-900">
-                  {tu ? "Choisis ton profil" : "Choisissez votre profil"}
-                </p>
-                <p className="font-bold text-slate-700">
-                  {tu ? "Tu verras ce qu’EleveAI fait pour toi." : "Vous verrez ce qu’EleveAI fait pour vous."}
-                </p>
+            <>
+              <div className="flex items-center gap-3">
+                <Image src="/ti-margo/animations/salut.png" alt="" width={320} height={320} sizes="64px" className="h-16 w-16 shrink-0" />
+                <p className="text-2xl font-black leading-snug text-slate-900">Les maths, un peu chaque jour.</p>
               </div>
-            </div>
+              <ul className="mt-3 space-y-1.5 text-base font-bold text-slate-700">
+                <Ligne couleur="text-emerald-600">Le coach corrige tout de suite</Ligne>
+                <Ligne couleur="text-emerald-600">{tu ? "La vidéo de Ti Margo si tu bloques" : "La vidéo de Ti Margo quand on bloque"}</Ligne>
+                <Ligne couleur="text-emerald-600">{tu ? "Tu vois ce que tu as compris et ce qu’il faut revoir" : "On voit ce qui est compris et ce qu’il faut revoir"}</Ligne>
+              </ul>
+              <AvisEleves />
+            </>
           )}
 
           {vu === "eleve" && (
@@ -96,23 +124,7 @@ export default function ColonneDroite({
                 <Ligne couleur="text-emerald-600">La vidéo de Ti Margo si tu bloques</Ligne>
                 <Ligne couleur="text-emerald-600">Avec ton compte, tu retrouves tes progrès partout</Ligne>
               </ul>
-              <p className="mt-4 text-xs font-black uppercase tracking-[0.2em] text-amber-700">Ce que disent les élèves</p>
-              <div className="mt-2 space-y-2">
-                {AVIS.slice(0, 2).map((a) => (
-                  <figure key={a.name} className="rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
-                    <blockquote className="text-sm font-bold text-slate-800">
-                      <span className="mr-1 text-amber-500" aria-label={`${a.note} étoiles sur 5`}>
-                        {"★".repeat(a.note)}
-                        <span className="text-amber-200">{"★".repeat(5 - a.note)}</span>
-                      </span>
-                      « {a.quote} »
-                    </blockquote>
-                    <figcaption className="mt-1 text-xs font-bold text-slate-500">
-                      {a.name} · {a.classe}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+              <AvisEleves />
             </>
           )}
 
@@ -216,7 +228,7 @@ export default function ColonneDroite({
         {/* LA PREUVE, LA MÊME QUE SUR L'ACCUEIL */}
         {/* La bande est pensée pour toute la largeur (4 chiffres dès 640 px) :
             dans une demi-page, 2 par ligne jusqu'aux grands écrans. */}
-        <div className="mt-5 [&_dl]:!grid-cols-2 xl:[&_dl]:!grid-cols-4">{chiffres}</div>
+        <div className="[&_dl]:!grid-cols-2 xl:[&_dl]:!grid-cols-4">{chiffres}</div>
 
         <LigneFrederic />
       </div>
