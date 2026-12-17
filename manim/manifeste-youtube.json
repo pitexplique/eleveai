@@ -179380,6 +179380,429 @@
         "art-design",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ta-cm1-table-10",
+      "pas_avant": "2028-09-13",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_10",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-paysage-miniature.png",
+      "titre": "Les pansements de la secouriste : connaître la table de 10 — Ti Margo — épisode 25 · Maths CM1",
+      "accroche": "Ludivine est secouriste : pendant les matchs et les concerts, elle soigne les petites blessures. Dans son sac, des boîtes de 10 pansements.\n\nDans cette vidéo :\n• fois 10 : les unités deviennent des dizaines\n• dans 80, il y a 8 dizaines : 8 × 10 = 80\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_10&display=simple\n\n🦎 Épisode 25 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pansements de la secouriste"
+        ],
+        [
+          "00:12",
+          "De 10 en 10 : 4 × 10 = 40"
+        ],
+        [
+          "00:23",
+          "7 × 10 : 7 dizaines"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 10",
+        "multiplication",
+        "dizaines",
+        "multiplier par 10",
+        "secouriste",
+        "pansements",
+        "écrevisse",
+        "ruisseau",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Pour un grand match, Ludivine prépare 9 boîtes de 10 pansements. Combien de pansements ?",
+          "choix": [
+            "90",
+            "19",
+            "80"
+          ],
+          "reponse": 0,
+          "explication": "9 × 10, c'est 9 dizaines : 90 pansements. B additionne 9 et 10, et C oublie une boîte !"
+        },
+        {
+          "t": "01:21",
+          "question": "Ludivine range 80 bandes, 10 par carton. Combien de cartons remplit-elle ?",
+          "choix": [
+            "70",
+            "8",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "80, c'est 8 dizaines : 8 cartons. A enlève 10 au lieu de compter les dizaines. Et 9 cartons, ce serait 90 bandes !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-table-10-short",
+      "pas_avant": "2028-09-13",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "table_10",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-table-10",
+      "fichier": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-short.mp4",
+      "miniature": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-short-miniature.png",
+      "titre": "Les écrevisses : connaître la table de 10 — CM1 #Shorts",
+      "accroche": "Sous les pierres de ce ruisseau, il y a des écrevisses. Une écrevisse a 10 pattes, en comptant ses 2 grandes pinces.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'écrevisses pour 100 pattes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_10&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "table de 10",
+        "multiplication",
+        "dizaines",
+        "multiplier par 10",
+        "secouriste",
+        "pansements",
+        "écrevisse",
+        "ruisseau",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Sous les pierres de ce ruisseau, il y a des écrevisses. Une écrevisse a 10 pattes, en comptant ses 2 grandes pinces. 6 écrevisses, 10 pattes chacune. Combien de pattes ?",
+          "choix": [
+            "50",
+            "16",
+            "60"
+          ],
+          "reponse": 2,
+          "explication": "6 × 10, c'est 6 dizaines : 60 pattes. A oublie une écrevisse, et B additionne 6 et 10 !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-tables-melangees",
+      "pas_avant": "2028-09-14",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_melangees",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-paysage-miniature.png",
+      "titre": "Les plateaux du traiteur : réviser les tables mélangées — Ti Margo — épisode 26 · Maths CM1",
+      "accroche": "Raphaël est traiteur : il cuisine pour les mariages et les fêtes. Ce soir, il prépare des plateaux de toutes les tailles.\n\nDans cette vidéo :\n• je choisis l'ordre le plus facile\n• pour 4, 2 doubles ; pour 9, 10 fois, moins une fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_melangees&display=simple\n\n🦎 Épisode 26 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plateaux du traiteur"
+        ],
+        [
+          "00:11",
+          "Je choisis l'ordre : 3 × 8 = 8 × 3"
+        ],
+        [
+          "00:23",
+          "4 × 7 : je double 2 fois"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables mélangées",
+        "réviser les tables",
+        "multiplication",
+        "astuces de calcul",
+        "traiteur",
+        "plateaux",
+        "plongeon",
+        "concours",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "8 plateaux de 7 mini-quiches. Combien de mini-quiches ?",
+          "choix": [
+            "54",
+            "56",
+            "48"
+          ],
+          "reponse": 1,
+          "explication": "8 × 5 = 40 et 8 × 2 = 16 : 40 + 16 = 56. A confond avec 9 × 6, et C avec 8 × 6 !"
+        },
+        {
+          "t": "01:21",
+          "question": "Raphaël veut exactement 36 verrines. Quels plateaux choisir ?",
+          "choix": [
+            "4 plateaux de 9",
+            "6 plateaux de 7",
+            "4 plateaux de 8"
+          ],
+          "reponse": 0,
+          "explication": "4 × 9 = 36. B confond avec 6 × 6 : 6 × 7 = 42. Et C s'arrête un cran trop tôt : 4 × 8 = 32 !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-tables-melangees-short",
+      "pas_avant": "2028-09-14",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_melangees",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-tables-melangees",
+      "fichier": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-short.mp4",
+      "miniature": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-short-miniature.png",
+      "titre": "Le concours de plongeon : réviser les tables mélangées — CM1 #Shorts",
+      "accroche": "Je participe à un concours de plongeon. Mes points, c'est la note du jury, fois la difficulté du saut.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : note 9, difficulté 3. Combien de points ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_melangees&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "tables mélangées",
+        "réviser les tables",
+        "multiplication",
+        "astuces de calcul",
+        "traiteur",
+        "plateaux",
+        "plongeon",
+        "concours",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je participe à un concours de plongeon. Mes points, c'est la note du jury, fois la difficulté du saut. Le jury me donne 8, et la difficulté de mon saut est 4. Combien de points ?",
+          "choix": [
+            "28",
+            "12",
+            "32"
+          ],
+          "reponse": 2,
+          "explication": "Fois 4, c'est 2 doubles : 16, puis 32 points. A confond avec 7 × 4. Et B additionne au lieu de multiplier !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-tables-trous",
+      "pas_avant": "2028-09-15",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_trous",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-paysage-miniature.png",
+      "titre": "Les chaises de la projectionniste : trouver un facteur manquant — Ti Margo — épisode 27 · Maths CM1",
+      "accroche": "Anouk est projectionniste : elle installe l'écran, règle l'image et le son. Ce soir, cinéma en plein air ! Il faut aussi ranger les chaises.\n\nDans cette vidéo :\n• pour trouver le nombre caché, je récite la table, ou je divise\n• puis je vérifie : 7 × 8 = 56\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_trous&display=simple\n\n🦎 Épisode 27 de Ti Margo d'EleveAI en CM1, série « Les tables de multiplication ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les chaises de la projectionniste"
+        ],
+        [
+          "00:14",
+          "Combien de fois 6 font 24 ?"
+        ],
+        [
+          "00:29",
+          "C'est une division : 24 ÷ 6 = 4"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables à trous",
+        "facteur manquant",
+        "nombre caché",
+        "multiplication",
+        "division",
+        "projectionniste",
+        "cinéma en plein air",
+        "VTT",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Anouk installe 56 chaises, par rangées de 8. Combien de rangées ?",
+          "choix": [
+            "48",
+            "6",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "7 × 8 = 56 : 7 rangées. A enlève 8 au lieu de chercher dans la table. Et avec 6 rangées, on ne place que 48 chaises !"
+        },
+        {
+          "t": "01:30",
+          "question": "4 guirlandes toutes pareilles portent 36 ampoules en tout. Combien d'ampoules sur chacune ?",
+          "choix": [
+            "32",
+            "9",
+            "40"
+          ],
+          "reponse": 1,
+          "explication": "4 × 9 = 36 : 9 ampoules sur chaque guirlande. A fait une soustraction, et C une addition. Mais 4 guirlandes pareilles, c'est une multiplication !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ta-cm1-tables-trous-short",
+      "pas_avant": "2028-09-15",
+      "notionId": "tables_multiplication",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "tables_trous",
+      "type": "short",
+      "renvoie_vers": "margo-ta-cm1-tables-trous",
+      "fichier": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-short.mp4",
+      "miniature": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-short-miniature.png",
+      "titre": "Les tours de VTT : trouver un facteur manquant — CM1 #Shorts",
+      "accroche": "Je fais une course de vélo tout-terrain dans la forêt. Un tour mesure 6 kilomètres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un tour de 9 kilomètres, une course de 45. Combien de tours ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_trous&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #tables #cm1",
+      "tags": [
+        "tables à trous",
+        "facteur manquant",
+        "nombre caché",
+        "multiplication",
+        "division",
+        "projectionniste",
+        "cinéma en plein air",
+        "VTT",
+        "tables de multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je fais une course de vélo tout-terrain dans la forêt. Un tour mesure 6 kilomètres. La course fait 42 kilomètres. Combien de tours ?",
+          "choix": [
+            "7",
+            "36",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "7 × 6 = 42 : 7 tours. B enlève 6 au lieu de chercher dans la table. Et 8 tours, ce serait 48 kilomètres !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
     }
   ]
 }

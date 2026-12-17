@@ -10131,5 +10131,80 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ta-cm1-table-10-short": {
+    "question": [
+      "6 écrevisses",
+      "10 pattes chacune"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "50 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "60 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-tables-melangees-short": {
+    "question": [
+      "Note du jury : 8",
+      "fois difficulté : 4"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "28 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "32 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ta-cm1-tables-trous-short": {
+    "question": [
+      "Un tour : 6 km",
+      "La course : 42 km"
+    ],
+    "accroche": "COMBIEN DE TOURS ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

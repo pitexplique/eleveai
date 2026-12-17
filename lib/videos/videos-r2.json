@@ -28365,5 +28365,59 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_9&display=simple"
+ },
+ "margo-ta-cm1-table-10": {
+  "fichier": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-paysage-miniature.vignette.webp",
+  "titre": "Les pansements de la secouriste : connaître la table de 10 — Ti Margo — épisode 25 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_10&display=simple"
+ },
+ "margo-ta-cm1-table-10-short": {
+  "fichier": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-short.mp4",
+  "poster": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/25-cm1-table-10/eleveai-maths-margo-ta-cm1-table-10-short-miniature.vignette.webp",
+  "titre": "Les écrevisses : connaître la table de 10 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=table_10&display=simple"
+ },
+ "margo-ta-cm1-tables-melangees": {
+  "fichier": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-paysage-miniature.vignette.webp",
+  "titre": "Les plateaux du traiteur : réviser les tables mélangées — Ti Margo — épisode 26 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_melangees&display=simple"
+ },
+ "margo-ta-cm1-tables-melangees-short": {
+  "fichier": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-short.mp4",
+  "poster": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/26-cm1-tables-melangees/eleveai-maths-margo-ta-cm1-tables-melangees-short-miniature.vignette.webp",
+  "titre": "Le concours de plongeon : réviser les tables mélangées — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_melangees&display=simple"
+ },
+ "margo-ta-cm1-tables-trous": {
+  "fichier": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-paysage-miniature.vignette.webp",
+  "titre": "Les chaises de la projectionniste : trouver un facteur manquant — Ti Margo — épisode 27 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_trous&display=simple"
+ },
+ "margo-ta-cm1-tables-trous-short": {
+  "fichier": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-short.mp4",
+  "poster": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/27-cm1-tables-trous/eleveai-maths-margo-ta-cm1-tables-trous-short-miniature.vignette.webp",
+  "titre": "Les tours de VTT : trouver un facteur manquant — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=tables_multiplication&microId=tables_trous&display=simple"
  }
 }
