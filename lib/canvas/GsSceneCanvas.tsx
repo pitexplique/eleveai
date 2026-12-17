@@ -21,7 +21,7 @@ const PEAU = "#fcd9b6";
 const estAnimal = (c: GsChose): c is AnimalId => c in FICHES;
 
 /** Les objets de la GS, dessinés dans un carré 60 × 60, traits calmes. */
-function dessinObjet(o: GsObjetId, c?: string): React.ReactNode {
+export function dessinObjet(o: GsObjetId, c?: string): React.ReactNode {
   const t = { stroke: ENCRE, strokeWidth: 2, strokeLinejoin: "round" as const };
   switch (o) {
     case "bille":

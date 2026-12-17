@@ -1406,6 +1406,8 @@ const LASTMOD_PAYS = new Date("2026-12-12");
    la même source que le hub et les cartes : une notion ajoutée au coach entre
    seule au sitemap). */
 const LASTMOD_CARTES = new Date("2026-10-27");
+// 17/12/2026 : les cartes en dessins de maternelle.
+const LASTMOD_CARTES_MATERNELLE = new Date("2026-12-17");
 const cartesMentalesRoutes: RouteConfig[] = [
   { path: "/cartes-mentales", priority: 0.85, changeFrequency: "weekly" as const, lastMod: LASTMOD_CARTES },
   ...Object.keys(CARTES_MENTALES)
@@ -1414,7 +1416,7 @@ const cartesMentalesRoutes: RouteConfig[] = [
       path: `/cartes-mentales/maths/${cle}`,
       priority: 0.7,
       changeFrequency: "monthly" as const,
-      lastMod: LASTMOD_CARTES,
+      lastMod: /^(ps|ms|gs)\//.test(cle) ? LASTMOD_CARTES_MATERNELLE : LASTMOD_CARTES,
     })),
 ];
 // 12/12/2026 : /pays, la page de tous les pays (jusque-là une 404).

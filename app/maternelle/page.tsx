@@ -103,6 +103,16 @@ export default function MaternellePage() {
               </li>
             ))}
           </ul>
+
+          <h3 className="mt-8 text-xl font-black">Des cartes en dessins, à imprimer</h3>
+          <p className="mt-2 max-w-3xl text-slate-700">Un thème par carte, de grands dessins, une phrase courte que vous lisez. À coller au mur ou à regarder ensemble.</p>
+          <p className="mt-3 flex flex-wrap gap-3">
+            {PORTES.map((p) => (
+              <Link key={p.classe} href={`/cartes-mentales#${p.classe}`} className={`rounded-2xl border-2 ${p.bord} ${p.fond} px-4 py-2 font-bold hover:shadow`}>
+                {p.nom}
+              </Link>
+            ))}
+          </p>
           <p className="mt-8 text-sm text-slate-600">
             Les questions suivent le programme officiel de l&apos;école maternelle (Bulletin officiel du 31 octobre 2024). C&apos;est l&apos;âge qui guide, pas la classe : un enfant de 4 ans
             peut très bien commencer par la porte « 3 ans ».

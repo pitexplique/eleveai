@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { BookOpen, Network, PencilLine, Play } from "lucide-react";
 import { libelleClasse } from "@/lib/fiches/registre";
 import NOTIONS from "@/lib/videos/bilans-notions.json";
+import { carteMaternelle } from "@/lib/cartes/maternelle";
 import { carteRemplie } from "@/lib/cartes/cartes-remplies";
 import TexteMaths from "@/components/cartes/TexteMaths";
 
@@ -14,16 +15,19 @@ import TexteMaths from "@/components/cartes/TexteMaths";
 // (scripts/generer-bilans-videos.mjs). Jamais de liste en dur ici.
 
 export const metadata: Metadata = {
-  title: "Cartes mentales de maths à imprimer, du CP à la Terminale",
+  title: "Cartes mentales de maths à imprimer, de la maternelle à la Terminale",
   description:
-    "Une carte mentale par notion de maths : la notion au centre, chaque compétence dans sa bulle, à cocher (compris, pas tout à fait, pas compris) et à compléter avec ce que l'élève a retenu. A4 recto verso, gratuites.",
+    "Une carte mentale par notion de maths : la notion au centre, chaque compétence dans sa bulle, à cocher (compris, pas tout à fait, pas compris) et à compléter avec ce que l'élève a retenu. En maternelle, tout est en dessins. A4 recto verso, gratuites.",
   alternates: { canonical: "/cartes-mentales" },
 };
 
 type Notion = { classe: string; notion: string; micros: string[] };
 
-// L'ordre de l'école, du CP à la Terminale (les adultes à part, pas ici).
-const ORDRE = ["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "terminale-spe", "stmg"];
+// L'ordre de l'école, de la petite section (17/12/2026) à la Terminale (les adultes à part, pas ici).
+const ORDRE = ["ps", "ms", "gs", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "premiere-spe", "terminale-spe", "stmg"];
+
+const MATERNELLE: Record<string, string> = { ps: "petite section", ms: "moyenne section", gs: "grande section" };
+const nomClasse = (c: string) => MATERNELLE[c] ?? libelleClasse(c);
 
 export default function CartesMentalesPage() {
   const toutes = Object.entries(NOTIONS as Record<string, Notion>);
@@ -45,7 +49,7 @@ export default function CartesMentalesPage() {
             <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
               Une carte par notion : la notion au centre, chaque compétence dans sa bulle. Après les vidéos,
               l&apos;élève coche ce qu&apos;il a compris et écrit ce qu&apos;il a retenu. Une feuille A4, recto verso,
-              à imprimer.
+              à imprimer. En maternelle, la carte est en grands dessins : l&apos;adulte lit, l&apos;enfant raconte.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -66,7 +70,7 @@ export default function CartesMentalesPage() {
           <nav className="flex flex-wrap gap-1.5" aria-label="Classes">
             {groupes.map((g) => (
               <a key={g.classe} href={`#${g.classe}`} className="rounded-full bg-white px-3 py-1 text-sm font-black text-teal-800 ring-1 ring-teal-200 hover:bg-teal-50">
-                {libelleClasse(g.classe)}
+                {nomClasse(g.classe)}
               </a>
             ))}
           </nav>
@@ -76,7 +80,7 @@ export default function CartesMentalesPage() {
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         {groupes.map((g) => (
           <div key={g.classe} id={g.classe} className="mb-10 scroll-mt-24">
-            <h2 className="mb-3 text-xl font-black text-slate-900">Maths {libelleClasse(g.classe)}</h2>
+            <h2 className="mb-3 text-xl font-black text-slate-900">Maths {nomClasse(g.classe)}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.notions.map((n) => (
                 <Link
@@ -91,8 +95,8 @@ export default function CartesMentalesPage() {
                     <span className="block font-black leading-tight text-slate-900 group-hover:text-teal-800"><TexteMaths texte={n.notion} /></span>
                     <span className="text-sm text-slate-500">
                       {n.micros.length} compétence{n.micros.length > 1 ? "s" : ""}
-                      {n.micros.length > 8 ? " · carte sur 2 faces" : ""}
-                      {carteRemplie(n.cle, n.micros.length) ? <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-black text-amber-800">remplie</span> : null}
+                      {n.micros.length > 8 && !carteMaternelle(n.cle, n.micros) ? " · carte sur 2 faces" : ""}
+                      {carteMaternelle(n.cle, n.micros) ? <span className="ml-1.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[11px] font-black text-emerald-800">en dessins</span> : carteRemplie(n.cle, n.micros.length) ? <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-black text-amber-800">remplie</span> : null}
                     </span>
                   </span>
                 </Link>

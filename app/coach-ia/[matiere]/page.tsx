@@ -32,6 +32,7 @@ import { ficheExercicesHrefPourCoach } from "@/lib/fiches-exercices/registre";
 import { estShortVideo } from "@/lib/videos/lienVideo";
 import LienVideoModal from "@/components/LienVideoModal";
 import { ficheClasseSource, ficheHrefPourCoach, libelleClasse } from "@/lib/fiches/registre";
+import NOTIONS_AVEC_CARTE from "@/lib/cartes/notions-avec-carte.json";
 import { useNotionsPliees } from "@/components/coach/useNotionsPliees";
 import VisiteGuidee, { BoutonVisiteGuidee } from "@/components/coach/VisiteGuidee";import { track } from "@vercel/analytics";
 
@@ -218,6 +219,7 @@ const CASE_FICHE = `${CASE} min-w-16`;
 const CASE_EXERCICES = `${CASE} w-23`;
 const CASE_VIDEO = `${CASE} w-16`;
 // ⭐ 27/10/2026 — « à côté de cours, exercices, vidéos : CM, comme carte mentale ».
+const CARTES_MENTALES = new Set<string>(NOTIONS_AVEC_CARTE as string[]);
 const CASE_CM = `${CASE} w-11`;
 const BOUTON_SECONDAIRE =
   "rounded-full border border-slate-200 bg-white px-1.5 font-bold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50";
@@ -1280,8 +1282,12 @@ export default function CoachIA() {
                             </LienVideoModal>
                           ) : <span aria-hidden="true" className={CASE_VIDEO} />}
                           {/* La carte mentale de la notion, à imprimer : une par
-                              notion du coach qui a des micros (/cartes-mentales). */}
-                          {matiere === "maths" && micros.length > 0 ? (
+                              notion du coach qui a des micros (/cartes-mentales).
+                              ⛔ 17/12/2026 — seulement si la carte EXISTE : le
+                              bouton s'affichait toujours, et les notions de
+                              maternelle, absentes de la liste en ligne, menaient
+                              à une page introuvable. */}
+                          {matiere === "maths" && CARTES_MENTALES.has(`${classe}/${notionId}`) ? (
                             <Link
                               href={`/cartes-mentales/maths/${classe}/${notionId}`}
                               className={[CASE_CM, BOUTON_SECONDAIRE].join(" ")}

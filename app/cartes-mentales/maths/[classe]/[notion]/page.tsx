@@ -42,6 +42,8 @@ import { enClair } from "@/lib/cartes/texte-maths";
 import { carteRemplie, type BulleRemplie } from "@/lib/cartes/cartes-remplies";
 import { QRCodeSVG } from "qrcode.react";
 import ChoixVersion from "@/components/cartes/ChoixVersion";
+import { carteMaternelle } from "@/lib/cartes/maternelle";
+import CarteMaternelle from "@/components/cartes/CarteMaternelle";
 
 // ⭐ 16/12/2026 — EN CACHE (ISR). `searchParams.version` lu ici rendait la page
 // dynamique : 3 400 appels de fonction Vercel en 12 h. Le contenu ne change
@@ -86,6 +88,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const classe = nomClasse(n.classe);
   const notion = enClair(n.notion);
   const remplie = carteRemplie(n.cle, n.micros.length);
+  if (carteMaternelle(n.cle, n.micros))
+    return {
+      title: `Carte mentale en dessins : ${notion} (maths ${classe}, maternelle)`,
+      description: `${notion} en ${classe} : ${n.micros.length} grands dessins et une phrase courte à lire à l'enfant. À regarder ensemble, à afficher ou à imprimer en A4, gratuit.`,
+      alternates: { canonical: `/cartes-mentales/maths/${n.cle}` },
+    };
   // Indexée (au sitemap, 27/10) : la requête est « carte mentale <notion> <classe> ».
   return {
     title: `Carte mentale : ${notion} (maths ${classe})${remplie ? "" : " à imprimer"}`,
@@ -396,6 +404,16 @@ function Encadre({ id, titre, ecartMm, className }: { id: string; titre: string;
 export default async function PageCarteMentale({ params }: Props) {
   const n = await lire(params);
   if (!n) notFound();
+  // ⭐ 17/12/2026 — PS, MS, GS : l'enfant ne lit pas, sa carte est en grands dessins.
+  const dessinee = carteMaternelle(n.cle, n.micros);
+  if (dessinee) {
+    const feuille = (aDessiner: boolean) => <CarteMaternelle cle={n.cle} notion={n.notion} classe={nomClasse(n.classe)} bulles={dessinee} aDessiner={aDessiner} />;
+    return (
+      <Suspense fallback={feuille(false)}>
+        <ChoixVersion remplie={feuille(false)} aCompleter={feuille(true)} />
+      </Suspense>
+    );
+  }
   const pilote = carteRemplie(n.cle, n.micros.length);
   if (!pilote) return <Carte n={n} pilote={null} remplies={null} />;
   // Carte pilote : les deux versions sont rendues ; `?version=a-completer` est lu
