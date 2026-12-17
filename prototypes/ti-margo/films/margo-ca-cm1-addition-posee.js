@@ -92,7 +92,7 @@ FILMS['addition-posee']=function(outils){
     phrase:[ph('Combien de phoques',tComb,mq('de'),mq('phoques')),ph(`en tout${NBSP}?`,mq('en',2),mq('tout'))],pause:pauseQ,
     choix:[['633','six'],['139','cent',3],['523','cinq']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`633${NBSP}phoques`,c633)],suite:[] };
-  poserMiniature(outils,q-.3,'386 phoques,<br>et 247 de plus !',ardoiseMini([['386'],['+ 247','#ffd43b'],['= ?']],420,330));
+  poserMiniature(outils,q-.3,'386 phoques,<br>et 247 de plus !',ardoiseMini([['386'],['+ 247','#ffd43b'],['= ?']],420,306));
   return { clips,FIN,titre:"Les phoques",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

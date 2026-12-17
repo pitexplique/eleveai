@@ -95,7 +95,7 @@ FILMS['soustraction-posee']=function(outils){
     phrase:[ph('Combien de kilos',tComb,mq('de'),mq('kilos')),ph(`de plus${NBSP}?`,mq('de',2),mq('plus'))],pause:pauseQ,
     choix:[[`2${NBSP}130`,'deux'],[`1${NBSP}870`,'mille',2],[`2${NBSP}970`,'deux',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph(`1${NBSP}870 kilos`,e1870)],suite:[] };
-  poserMiniature(outils,q-.3,'4 250 − 2 380 = ?',ardoiseMini([['4 250'],['− 2 380','#ffd43b'],['= ?']],440,330));
+  poserMiniature(outils,q-.3,'4 250 − 2 380 = ?',ardoiseMini([['4 250'],['− 2 380','#ffd43b'],['= ?']],440,306));
   return { clips,FIN,titre:"Les éléphants",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
