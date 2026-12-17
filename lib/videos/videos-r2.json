@@ -28779,5 +28779,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_double_decimal&display=simple"
+ },
+ "margo-ca-cm2-calcul-mental": {
+  "fichier": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-paysage-miniature.vignette.webp",
+  "titre": "La caisse de la caissière : calculer mentalement — Ti Margo — épisode 41 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_mental&display=simple"
+ },
+ "margo-ca-cm2-calcul-mental-short": {
+  "fichier": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-short.mp4",
+  "poster": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-short-miniature.vignette.webp",
+  "titre": "Le trampoline : calculer mentalement — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_mental&display=simple"
+ },
+ "margo-ca-cm2-addition-posee": {
+  "fichier": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-paysage-miniature.vignette.webp",
+  "titre": "Le stade de l'agent d'entretien : poser une addition — Ti Margo — épisode 42 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple"
+ },
+ "margo-ca-cm2-addition-posee-short": {
+  "fichier": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-short.mp4",
+  "poster": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-short-miniature.vignette.webp",
+  "titre": "Les hirondelles : poser une addition — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple"
+ },
+ "margo-ca-cm2-soustraction-posee": {
+  "fichier": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-paysage-miniature.vignette.webp",
+  "titre": "Les photos de la photographe : poser une soustraction — Ti Margo — épisode 43 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple"
+ },
+ "margo-ca-cm2-soustraction-posee-short": {
+  "fichier": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-short.mp4",
+  "poster": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-short-miniature.vignette.webp",
+  "titre": "Le chameau : poser une soustraction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple"
+ },
+ "margo-ca-cm2-ajouter-decimaux": {
+  "fichier": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-paysage-miniature.vignette.webp",
+  "titre": "La balance du vétérinaire : additionner des décimaux — Ti Margo — épisode 44 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple"
+ },
+ "margo-ca-cm2-ajouter-decimaux-short": {
+  "fichier": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-short.mp4",
+  "poster": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-short-miniature.vignette.webp",
+  "titre": "Le ski de fond : additionner des décimaux — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple"
+ },
+ "margo-ca-cm2-soustraire-decimaux": {
+  "fichier": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-paysage-miniature.vignette.webp",
+  "titre": "Le papier peint de la décoratrice : soustraire des décimaux — Ti Margo — épisode 45 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple"
+ },
+ "margo-ca-cm2-soustraire-decimaux-short": {
+  "fichier": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-short.mp4",
+  "poster": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-short-miniature.vignette.webp",
+  "titre": "L'équitation : soustraire des décimaux — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple"
+ },
+ "margo-ca-cm2-priorites": {
+  "fichier": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-paysage-miniature.vignette.webp",
+  "titre": "Le chariot de la femme de chambre : les priorités de calcul — Ti Margo — épisode 46 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple"
+ },
+ "margo-ca-cm2-priorites-short": {
+  "fichier": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-short.mp4",
+  "poster": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-short-miniature.vignette.webp",
+  "titre": "Le hockey : les priorités de calcul — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple"
+ },
+ "margo-ca-cm2-ordre-de-grandeur": {
+  "fichier": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-paysage-miniature.vignette.webp",
+  "titre": "Les briques de l'ouvrier : estimer un résultat — Ti Margo — épisode 47 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_ordre_grandeur&display=simple"
+ },
+ "margo-ca-cm2-ordre-de-grandeur-short": {
+  "fichier": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-short.mp4",
+  "poster": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-short-miniature.vignette.webp",
+  "titre": "Le koala : estimer un résultat — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_ordre_grandeur&display=simple"
+ },
+ "margo-ca-cm2-calcul-defi": {
+  "fichier": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-paysage-miniature.vignette.webp",
+  "titre": "L'armoire de l'infirmier : un défi de calcul — Ti Margo — épisode 48 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
+ },
+ "margo-ca-cm2-calcul-defi-short": {
+  "fichier": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-short-miniature.vignette.webp",
+  "titre": "La pétanque : un défi de calcul — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
  }
 }

@@ -182645,6 +182645,1126 @@
         "cuisine",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-ca-cm2-calcul-mental",
+      "pas_avant": "2029-01-18",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_mental",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-paysage-miniature.png",
+      "titre": "La caisse de la caissière : calculer mentalement — Ti Margo — épisode 41 · Maths CM2",
+      "accroche": "Clémence est caissière : elle passe les articles, encaisse et rend la monnaie. Sa caisse calcule, mais elle vérifie de tête !\n\nDans cette vidéo :\n• + 29 : j'ajoute 30, puis j'enlève 1 ; + 99 : j'ajoute 100, puis j'enlève 1\n• − 29 : j'enlève 30, puis j'ajoute 1\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_mental&display=simple\n\n🦎 Épisode 41 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La caisse de la caissière"
+        ],
+        [
+          "00:11",
+          "Ajouter 29"
+        ],
+        [
+          "00:27",
+          "Enlever 19"
+        ],
+        [
+          "00:41",
+          "Rendre la monnaie sur 100 €"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calcul mental",
+        "ajouter 29",
+        "enlever 19",
+        "ajouter 99",
+        "rendre la monnaie",
+        "caissière",
+        "trampoline",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Une trottinette à 156 € et une tente à 99 €. Combien en tout ?",
+          "choix": [
+            "256 €",
+            "255 €",
+            "257 €"
+          ],
+          "reponse": 1,
+          "explication": "156 + 100 = 256. C'est 1 de trop : 255 €. A oublie de l'enlever, et C l'ajoute encore !"
+        },
+        {
+          "t": "01:35",
+          "question": "Un achat de 143 €, avec un bon de 29 €. Combien paie le client ?",
+          "choix": [
+            "113 €",
+            "112 €",
+            "114 €"
+          ],
+          "reponse": 2,
+          "explication": "143 − 30 = 113. J'ai enlevé 1 de trop, je le rends : 114 €. A oublie de le rendre, et B enlève encore 1 !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-calcul-mental-short",
+      "pas_avant": "2029-01-18",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_mental",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-calcul-mental",
+      "fichier": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-short.mp4",
+      "miniature": "cm2/maths/ti-margo/41-cm2-calcul-mental/eleveai-maths-margo-ca-cm2-calcul-mental-short-miniature.png",
+      "titre": "Le trampoline : calculer mentalement — CM2 #Shorts",
+      "accroche": "Au trampoline, j'ai fait 68 sauts sans tomber !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et 68 + 29 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_mental&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "calcul mental",
+        "ajouter 29",
+        "enlever 19",
+        "ajouter 99",
+        "rendre la monnaie",
+        "caissière",
+        "trampoline",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Au trampoline, j'ai fait 68 sauts sans tomber ! J'en fais encore 19. Combien de sauts en tout ?",
+          "choix": [
+            "87",
+            "88",
+            "77"
+          ],
+          "reponse": 0,
+          "explication": "68 + 20 = 88. C'est 1 de trop : 87 sauts ! B oublie d'enlever 1, et C n'ajoute que 9."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-addition-posee",
+      "pas_avant": "2029-01-19",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_addition_posee",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-paysage-miniature.png",
+      "titre": "Le stade de l'agent d'entretien : poser une addition — Ti Margo — épisode 42 · Maths CM2",
+      "accroche": "Gaspard est agent d'entretien dans un grand stade : après chaque match, il lave les tribunes avec son équipe. Samedi, 24 865 sièges ; dimanche, 13 752.\n\nDans cette vidéo :\n• j'aligne les unités sous les unités, et je commence par la droite\n• je n'oublie pas les retenues : 24 865 + 13 752 = 38 617\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple\n\n🦎 Épisode 42 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le stade de l'agent d'entretien"
+        ],
+        [
+          "00:10",
+          "Poser 24 865 + 13 752"
+        ],
+        [
+          "00:25",
+          "Les retenues"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Question 2"
+        ],
+        [
+          "02:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition posée",
+        "poser une addition",
+        "retenues",
+        "grands nombres",
+        "agent d'entretien",
+        "stade",
+        "hirondelles",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Gaspard lave 6 480 m² de tribunes et 2 750 m² de couloirs. Combien de mètres carrés en tout ?",
+          "choix": [
+            "8 130",
+            "3 730",
+            "9 230"
+          ],
+          "reponse": 2,
+          "explication": "0 unité. 8 + 5 = 13 : 3, je retiens 1. 4 + 7 + 1 = 12 : 2, je retiens 1. 6 + 2 + 1 = 9. En tout, 9 230. A oublie les retenues, et B soustrait !"
+        },
+        {
+          "t": "01:41",
+          "question": "En trois jours, il utilise 3 540 L, 285 L, puis 1 060 L d'eau. Combien de litres en tout ?",
+          "choix": [
+            "4 885",
+            "4 785",
+            "7 450"
+          ],
+          "reponse": 0,
+          "explication": "5 unités. 4 + 8 + 6 = 18 : 8, je retiens 1. 5 + 2 + 0 + 1 = 8. 3 + 1 = 4. En tout, 4 885 L. B oublie la retenue, et C aligne mal 285 !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-addition-posee-short",
+      "pas_avant": "2029-01-19",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_addition_posee",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-addition-posee",
+      "fichier": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-short.mp4",
+      "miniature": "cm2/maths/ti-margo/42-cm2-addition-posee/eleveai-maths-margo-ca-cm2-addition-posee-short-miniature.png",
+      "titre": "Les hirondelles : poser une addition — CM2 #Shorts",
+      "accroche": "Avant l'hiver, ces hirondelles partent vers les pays chauds. Elles ont déjà volé 4 650 km !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 5 270 + 2 960 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_addition_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #additionsoustraction #cm2",
+      "tags": [
+        "addition posée",
+        "poser une addition",
+        "retenues",
+        "grands nombres",
+        "agent d'entretien",
+        "stade",
+        "hirondelles",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Avant l'hiver, ces hirondelles partent vers les pays chauds. Elles ont déjà volé 4 650 km ! Il leur reste 3 870 km. Quelle est la longueur du voyage, en kilomètres ?",
+          "choix": [
+            "7 420",
+            "8 520",
+            "780"
+          ],
+          "reponse": 1,
+          "explication": "5 + 7 = 12 : 2, je retiens 1. 6 + 8 + 1 = 15 : 5, je retiens 1. 4 + 3 + 1 = 8. En tout, 8 520 km ! A oublie les retenues, et C soustrait."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-soustraction-posee",
+      "pas_avant": "2029-01-20",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_soustraction_posee",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-paysage-miniature.png",
+      "titre": "Les photos de la photographe : poser une soustraction — Ti Margo — épisode 43 · Maths CM2",
+      "accroche": "Fatou est photographe : elle règle les lumières, prend des photos, puis elle les trie. Sur 3 542 photos, elle en efface 1 218 floues.\n\nDans cette vidéo :\n• si le chiffre du haut est trop petit, je casse le rang d'à côté\n• je ne calcule jamais une colonne à l'envers, et je vérifie par une addition : 2 324 + 1 218 = 3 542\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple\n\n🦎 Épisode 43 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les photos de la photographe"
+        ],
+        [
+          "00:10",
+          "Poser 3 542 − 1 218"
+        ],
+        [
+          "00:24",
+          "Casser une dizaine"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:45",
+          "Question 2"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraction posée",
+        "poser une soustraction",
+        "casser une dizaine",
+        "vérifier une soustraction",
+        "photographe",
+        "photos",
+        "chameau",
+        "désert",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Sur 4 352 photos, Fatou en efface 1 187. Combien de photos reste-t-il ?",
+          "choix": [
+            "3 165",
+            "5 539",
+            "3 235"
+          ],
+          "reponse": 0,
+          "explication": "Je casse une dizaine : 12 − 7 = 5. Je casse une centaine : 14 − 8 = 6. 2 − 1 = 1. 4 − 1 = 3. Il reste 3 165 photos. B ajoute, et C calcule des colonnes à l'envers !"
+        },
+        {
+          "t": "01:45",
+          "question": "Sa carte mémoire peut garder 2 000 photos. Elle en a déjà 648. Combien de photos peut-elle encore prendre ?",
+          "choix": [
+            "2 648",
+            "1 352",
+            "2 462"
+          ],
+          "reponse": 1,
+          "explication": "Je casse un millier : il en reste 1, et j'ai 9 centaines, 9 dizaines et 10 unités. 10 − 8 = 2. 9 − 4 = 5. 9 − 6 = 3. Encore 1 352 photos. A ajoute, et C oublie de diminuer les rangs cassés !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-soustraction-posee-short",
+      "pas_avant": "2029-01-20",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_soustraction_posee",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-soustraction-posee",
+      "fichier": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-short.mp4",
+      "miniature": "cm2/maths/ti-margo/43-cm2-soustraction-posee/eleveai-maths-margo-ca-cm2-soustraction-posee-short-miniature.png",
+      "titre": "Le chameau : poser une soustraction — CM2 #Shorts",
+      "accroche": "Mon chameau traverse le désert : 1 320 km en tout !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et après 680 km, combien en reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_soustraction_posee&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #additionsoustraction #cm2",
+      "tags": [
+        "soustraction posée",
+        "poser une soustraction",
+        "casser une dizaine",
+        "vérifier une soustraction",
+        "photographe",
+        "photos",
+        "chameau",
+        "désert",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon chameau traverse le désert : 1 320 km en tout ! Nous avons déjà fait 475 km. Combien de kilomètres reste-t-il ?",
+          "choix": [
+            "1 155",
+            "1 795",
+            "845"
+          ],
+          "reponse": 2,
+          "explication": "Je casse une dizaine : 10 − 5 = 5. Une centaine : 11 − 7 = 4. Le millier : 12 − 4 = 8. Il reste 845 km ! A calcule à l'envers, et B ajoute."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-ajouter-decimaux",
+      "pas_avant": "2029-01-21",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_decimal_addition",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-paysage-miniature.png",
+      "titre": "La balance du vétérinaire : additionner des décimaux — Ti Margo — épisode 44 · Maths CM2",
+      "accroche": "Ousmane est vétérinaire : il soigne les animaux. D'abord, il pèse chaque chiot, pour donner la bonne dose de médicament.\n\nDans cette vidéo :\n• la virgule sous la virgule, avec des zéros si besoin : 1,8 = 1,80\n• 10 dixièmes font 1 unité : la retenue passe au-dessus de la virgule\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple\n\n🦎 Épisode 44 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance du vétérinaire"
+        ],
+        [
+          "00:11",
+          "Virgule sous virgule"
+        ],
+        [
+          "00:27",
+          "Calculer 3,75 + 1,8"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition de décimaux",
+        "nombres décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "vétérinaire",
+        "chiot",
+        "chaton",
+        "ski de fond",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Un chaton pesait 2,45 kg. Il a pris 0,7 kg. Combien de kilos pèse-t-il ?",
+          "choix": [
+            "2,52",
+            "3,15",
+            "2,115"
+          ],
+          "reponse": 1,
+          "explication": "0,7 = 0,70. 5 centièmes. 4 + 7 = 11 dixièmes : 1, je retiens 1 unité. 2 + 1 = 3. Il pèse 3,15 kg. A aligne mal les chiffres, et C oublie la retenue !"
+        },
+        {
+          "t": "01:43",
+          "question": "Ousmane porte trois sacs de croquettes : 12,6 kg, 3,45 kg et 5 kg. Combien de kilos en tout ?",
+          "choix": [
+            "21,05",
+            "16,1",
+            "20,05"
+          ],
+          "reponse": 0,
+          "explication": "5 = 5,00. 5 centièmes. 6 + 4 = 10 dixièmes : 0, je retiens 1. 2 + 3 + 5 + 1 = 11 : 1, je retiens 1. 1 + 1 = 2. En tout, 21,05 kg. B range le 5 dans les centièmes, et C oublie une retenue !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-ajouter-decimaux-short",
+      "pas_avant": "2029-01-21",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_decimal_addition",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-ajouter-decimaux",
+      "fichier": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-short.mp4",
+      "miniature": "cm2/maths/ti-margo/44-cm2-ajouter-decimaux/eleveai-maths-margo-ca-cm2-ajouter-decimaux-short-miniature.png",
+      "titre": "Le ski de fond : additionner des décimaux — CM2 #Shorts",
+      "accroche": "En ski de fond, je fais d'abord une boucle de 3,6 km.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien font 4,9 + 2,35 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_addition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "addition de décimaux",
+        "nombres décimaux",
+        "virgule sous virgule",
+        "dixièmes",
+        "vétérinaire",
+        "chiot",
+        "chaton",
+        "ski de fond",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "En ski de fond, je fais d'abord une boucle de 3,6 km. Puis une autre de 2,75 km. Combien de kilomètres en tout ?",
+          "choix": [
+            "5,35",
+            "3,11",
+            "6,35"
+          ],
+          "reponse": 2,
+          "explication": "3,6 = 3,60. 5 centièmes. 6 + 7 = 13 dixièmes : 3, je retiens 1. 3 + 2 + 1 = 6. En tout, 6,35 km ! A oublie la retenue, et B aligne mal les chiffres."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-soustraire-decimaux",
+      "pas_avant": "2029-01-22",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_decimal_soustraction",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-paysage-miniature.png",
+      "titre": "Le papier peint de la décoratrice : soustraire des décimaux — Ti Margo — épisode 45 · Maths CM2",
+      "accroche": "Salomé est décoratrice : elle choisit les couleurs, pose le papier peint et installe les rideaux. Son rouleau mesure 8,7 m, et elle coupe une bande de 3,25 m.\n\nDans cette vidéo :\n• la virgule sous la virgule, avec des zéros si besoin : 10 = 10,00\n• si c'est trop petit, je casse le rang d'à côté\n• je vérifie par une addition : 5,45 + 3,25 = 8,70\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple\n\n🦎 Épisode 45 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le papier peint de la décoratrice"
+        ],
+        [
+          "00:25",
+          "Casser un dixième"
+        ],
+        [
+          "00:41",
+          "Vérifier par une addition"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:47",
+          "Question 2"
+        ],
+        [
+          "02:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraction de décimaux",
+        "nombres décimaux",
+        "virgule sous virgule",
+        "casser une unité",
+        "décoratrice",
+        "papier peint",
+        "équitation",
+        "cheval",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Sur un rouleau de 10 m, Salomé coupe 3,65 m. Combien de mètres reste-t-il ?",
+          "choix": [
+            "7,45",
+            "7,65",
+            "6,35"
+          ],
+          "reponse": 2,
+          "explication": "10 = 10,00. Je casse une unité : 9 unités, 9 dixièmes et 10 centièmes. 10 − 5 = 5. 9 − 6 = 3. 9 − 3 = 6. Il reste 6,35 m. A oublie de diminuer les rangs cassés, et B recopie 65 !"
+        },
+        {
+          "t": "01:47",
+          "question": "Dans un tissu de 6,4 m, elle coupe un rideau de 2,85 m. Combien de mètres reste-t-il ?",
+          "choix": [
+            "4,45",
+            "3,55",
+            "3,65"
+          ],
+          "reponse": 1,
+          "explication": "6,4 = 6,40. Je casse un dixième : 10 − 5 = 5. Je casse une unité : 13 − 8 = 5. 5 − 2 = 3. Il reste 3,55 m. A calcule à l'envers, et C oublie d'enlever le dixième cassé !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-soustraire-decimaux-short",
+      "pas_avant": "2029-01-22",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_decimal_soustraction",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-soustraire-decimaux",
+      "fichier": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-short.mp4",
+      "miniature": "cm2/maths/ti-margo/45-cm2-soustraire-decimaux/eleveai-maths-margo-ca-cm2-soustraire-decimaux-short-miniature.png",
+      "titre": "L'équitation : soustraire des décimaux — CM2 #Shorts",
+      "accroche": "En début d'année, mon cheval sautait une barre à 0,95 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et s'il saute 1,5 m ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_decimal_soustraction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #decimaux #cm2",
+      "tags": [
+        "soustraction de décimaux",
+        "nombres décimaux",
+        "virgule sous virgule",
+        "casser une unité",
+        "décoratrice",
+        "papier peint",
+        "équitation",
+        "cheval",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "En début d'année, mon cheval sautait une barre à 0,95 m. Aujourd'hui, il saute 1,3 m. Combien de mètres en plus ?",
+          "choix": [
+            "0,35",
+            "1,65",
+            "0,45"
+          ],
+          "reponse": 0,
+          "explication": "1,3 = 1,30. Je casse un dixième : 10 − 5 = 5. Je casse l'unité : 12 − 9 = 3. C'est 0,35 m de plus ! B calcule à l'envers, et C oublie d'enlever le dixième cassé."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-priorites",
+      "pas_avant": "2029-01-23",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_priorite",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-paysage-miniature.png",
+      "titre": "Le chariot de la femme de chambre : les priorités de calcul — Ti Margo — épisode 46 · Maths CM2",
+      "accroche": "Camille est femme de chambre dans un hôtel : elle fait les lits, nettoie les chambres et change les serviettes.\n\nDans cette vidéo :\n• d'abord les parenthèses, puis × et ÷, enfin + et −\n• la multiplication passe avant l'addition : 5 + 3 × 4 = 17\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple\n\n🦎 Épisode 46 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chariot de la femme de chambre"
+        ],
+        [
+          "00:26",
+          "3 × (4 + 2) : la parenthèse d'abord"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "priorités opératoires",
+        "parenthèses",
+        "multiplication d'abord",
+        "calcul en ligne",
+        "femme de chambre",
+        "hôtel",
+        "hockey",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "8 draps sur le chariot, plus 5 piles de 6 draps : 8 + 5 × 6. Combien de draps ?",
+          "choix": [
+            "38",
+            "78",
+            "19"
+          ],
+          "reponse": 0,
+          "explication": "La multiplication d'abord : 5 × 6 = 30. Puis 8 + 30 = 38 draps. B commence par 8 + 5, et C ajoute tout !"
+        },
+        {
+          "t": "01:34",
+          "question": "2 chambres en bas, 4 en haut. Dans chacune, 3 coussins et 1 couverture : (2 + 4) × (3 + 1). Combien d'objets en tout ?",
+          "choix": [
+            "15",
+            "10",
+            "24"
+          ],
+          "reponse": 2,
+          "explication": "Les parenthèses d'abord : 2 + 4 = 6 chambres, et 3 + 1 = 4 objets par chambre. 6 × 4 = 24 objets ! A oublie les parenthèses, et B ajoute tout !"
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-priorites-short",
+      "pas_avant": "2029-01-23",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_priorite",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-priorites",
+      "fichier": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-short.mp4",
+      "miniature": "cm2/maths/ti-margo/46-cm2-priorites/eleveai-maths-margo-ca-cm2-priorites-short-miniature.png",
+      "titre": "Le hockey : les priorités de calcul — CM2 #Shorts",
+      "accroche": "À l'entraînement de hockey, nous avons 60 palets.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 5 joueurs ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_priorite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm2",
+      "tags": [
+        "priorités opératoires",
+        "parenthèses",
+        "multiplication d'abord",
+        "calcul en ligne",
+        "femme de chambre",
+        "hôtel",
+        "hockey",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "À l'entraînement de hockey, nous avons 60 palets. 4 joueurs tirent 9 palets chacun : 60 − 4 × 9. Combien de palets reste-t-il ?",
+          "choix": [
+            "504",
+            "24",
+            "47"
+          ],
+          "reponse": 1,
+          "explication": "La multiplication d'abord : 4 × 9 = 36. Puis 60 − 36 = 24 palets ! A commence par 60 − 4, et C enlève 4, puis 9."
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-ordre-de-grandeur",
+      "pas_avant": "2029-01-24",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_ordre_grandeur",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-paysage-miniature.png",
+      "titre": "Les briques de l'ouvrier : estimer un résultat — Ti Margo — épisode 47 · Maths CM2",
+      "accroche": "Mathis est ouvrier sur un chantier : il porte les briques, prépare le ciment et monte les murs. Un mur de 398 briques, un autre de 205 : combien, à peu près ?\n\nDans cette vidéo :\n• je prends des nombres ronds, tout proches, et je calcule de tête\n• je compare avec le résultat : s'il est trop loin, il y a une erreur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_ordre_grandeur&display=simple\n\n🦎 Épisode 47 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les briques de l'ouvrier"
+        ],
+        [
+          "00:22",
+          "4 murs de 298 briques"
+        ],
+        [
+          "00:32",
+          "Contrôler la calculatrice"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ordre de grandeur",
+        "estimer un résultat",
+        "nombres ronds",
+        "vérifier un calcul",
+        "calculatrice",
+        "ouvrier",
+        "briques",
+        "chantier",
+        "koala",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Mathis commande 6 palettes de 412 briques. Combien de briques, à peu près ?",
+          "choix": [
+            "240",
+            "2 400",
+            "400"
+          ],
+          "reponse": 1,
+          "explication": "412, c'est presque 400. 6 × 400 = 2 400 : environ 2 400 briques. A oublie un zéro, et C ne compte qu'une palette !"
+        },
+        {
+          "t": "01:30",
+          "question": "4 sacs de ciment de 24,8 kg. Sans poser, quel résultat est possible ?",
+          "choix": [
+            "992 kg",
+            "9,92 kg",
+            "99,2 kg"
+          ],
+          "reponse": 2,
+          "explication": "24,8, c'est presque 25. 4 × 25 = 100, et 99,2 kg, c'est tout près ! A, c'est beaucoup trop, et B, c'est moins qu'un seul sac !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-ordre-de-grandeur-short",
+      "pas_avant": "2029-01-24",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_ordre_grandeur",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-ordre-de-grandeur",
+      "fichier": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-short.mp4",
+      "miniature": "cm2/maths/ti-margo/47-cm2-ordre-de-grandeur/eleveai-maths-margo-ca-cm2-ordre-de-grandeur-short-miniature.png",
+      "titre": "Le koala : estimer un résultat — CM2 #Shorts",
+      "accroche": "Ce koala mange 512 g de feuilles par jour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et s'il mange 689 g par jour, environ combien en 7 jours ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_ordre_grandeur&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "ordre de grandeur",
+        "estimer un résultat",
+        "nombres ronds",
+        "vérifier un calcul",
+        "calculatrice",
+        "ouvrier",
+        "briques",
+        "chantier",
+        "koala",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ce koala mange 512 g de feuilles par jour. Et en 7 jours, à peu près ?",
+          "choix": [
+            "3 500 g",
+            "35 000 g",
+            "500 g"
+          ],
+          "reponse": 0,
+          "explication": "512, c'est presque 500. 7 × 500 = 3 500 : environ 3 500 g ! B a un zéro de trop, et C ne compte qu'un jour."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-calcul-defi",
+      "pas_avant": "2029-01-25",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-paysage-miniature.png",
+      "titre": "L'armoire de l'infirmier : un défi de calcul — Ti Margo — épisode 48 · Maths CM2",
+      "accroche": "Damien est infirmier : il fait les piqûres, change les pansements, et compte bien ce qui reste dans son armoire. Il a 100 pansements : 8 pour chacun de ses 4 patients, et 12 pour sa trousse.\n\nDans cette vidéo :\n• je cherche ce qu'on me demande, et j'écris un calcul par étape\n• je relis la question avant de répondre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_defi&display=simple\n\n🦎 Épisode 48 de Ti Margo d'EleveAI en CM2, série « Le calcul mental et posé ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'armoire de l'infirmier"
+        ],
+        [
+          "00:10",
+          "Lire : 100 pansements"
+        ],
+        [
+          "00:21",
+          "Étape par étape"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de calcul",
+        "problème à étapes",
+        "plusieurs étapes",
+        "parenthèses",
+        "infirmier",
+        "pansements",
+        "pétanque",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Damien a 80 gants. Il en utilise 6 par jour pendant 5 jours, puis il en donne 14. Combien de gants reste-t-il ?",
+          "choix": [
+            "44",
+            "64",
+            "36"
+          ],
+          "reponse": 2,
+          "explication": "5 × 6 = 30, puis 30 + 14 = 44 gants partis. 80 − 44 = 36 gants ! A donne les gants partis, et B ajoute 14 au lieu de les enlever !"
+        },
+        {
+          "t": "01:31",
+          "question": "Il achète 3 flacons à 4,50 € et 2 boîtes à 6 €. Il paie avec un billet de 50 €. Combien lui rend-on ?",
+          "choix": [
+            "24,50 €",
+            "39,50 €",
+            "25,50 €"
+          ],
+          "reponse": 0,
+          "explication": "Les flacons : 13,50 €. Les boîtes : 12 €. En tout : 25,50 €. 50 − 25,50 = 24,50 : on lui rend 24,50 €. B compte un seul article de chaque, et C donne le prix, pas la monnaie !"
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ca-cm2-calcul-defi-short",
+      "pas_avant": "2029-01-25",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ca-cm2-calcul-defi",
+      "fichier": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/48-cm2-calcul-defi/eleveai-maths-margo-ca-cm2-calcul-defi-short-miniature.png",
+      "titre": "La pétanque : un défi de calcul — CM2 #Shorts",
+      "accroche": "À la pétanque, j'ai gagné 3 parties à 13 points, puis marqué 7 points dans la dernière.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et s'il faut 100 points ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cm2",
+      "tags": [
+        "défi de calcul",
+        "problème à étapes",
+        "plusieurs étapes",
+        "parenthèses",
+        "infirmier",
+        "pansements",
+        "pétanque",
+        "calcul",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "À la pétanque, j'ai gagné 3 parties à 13 points, puis marqué 7 points dans la dernière. Il me faut 60 points pour la coupe. Combien m'en manque-t-il ?",
+          "choix": [
+            "46",
+            "14",
+            "28"
+          ],
+          "reponse": 1,
+          "explication": "3 × 13 = 39, puis 39 + 7 = 46 points. 60 − 46 = 14 : il m'en manque 14 ! A donne mes points, et C ajoute 7 au lieu de les enlever."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "sport"
+      ]
     }
   ]
 }
