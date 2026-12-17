@@ -130,7 +130,7 @@ FILMS['compter-possibilites']=function(outils){
         et(n1('une'),'une perruque ET un chapeau',205,530,44,VERT,{maxW:575}); et(n1('Combien'),`combien de têtes${NBSP}?`,205,640,50,ROSE,{lueur:1}); }
       else { const x0=-90, y0=15, l=90, w=100, e=78, h=86, t1=p1('cinq'), tq=p1('Quatre'); if(T>=p1('chaque')){ c.fillStyle='rgba(255,255,255,.08)'; c.fillRect(x0,y0,l+5*w,e+4*h); for(let i=0;i<4;i++) perruquePB53P(c,x0+l/2,y0+e+(i+.5)*h-6,.46,PERPB53P[i]); }
         if(T>=t1) for(let k=0;k<5;k++) chapeauPB53P(c,x0+l+(k+.5)*w,y0+63,.55,k);
-        for(let i=0;i<4;i++) for(let k=0;k<5;k++) if(T>=(i?tq-.35+i*.4:t1+.15)+k*.08) tetePB53P(c,x0+l+(k+.5)*w,y0+e+(i+.5)*h+16,.5,PERPB53P[i],k);
+        for(let i=0;i<4;i++) for(let k=0;k<5;k++) if(T>=(i?tq-.35+i*.4:t1+.15)+k*.08) tetePB53P(c,x0+l+(k+.5)*w,y0+e+(i+.5)*h+12,.45,PERPB53P[i],k);
         if(T>=p1('chaque')){ c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.beginPath(); for(let i=0;i<=5;i++){ const y=i?y0+e+(i-1)*h:y0; c.moveTo(x0,y); c.lineTo(x0+l+5*w,y); } for(let k=0;k<=6;k++){ const x=k?x0+l+(k-1)*w:x0; c.moveTo(x,y0); c.lineTo(x,y0+e+4*h); } c.stroke(); }
         fo([[tq,'4'],[p1('fois'),' × '],[p1('cinq',2),'5'],[p1('vingt'),' = 20',VERT]],205,508,68,{lueur:T>=p1('vingt')&&T<p1('B')?1:0}); et(p1('ajoute')-.2,'✗ B : 4 + 5',205,604,42,ROUGE); et(p1('compte'),'✗ C : tout compté 2 fois',205,680,40,ROUGE,{maxW:560}); }
     } else if(T>=l3){

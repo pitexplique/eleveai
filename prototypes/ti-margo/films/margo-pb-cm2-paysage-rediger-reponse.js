@@ -26,7 +26,7 @@ function etiqPB52P(c,T,t,txt,x,y,taille,coul,{lueur=0,maxW=2000,fond='#fff9db'}=
 function lignePB52P(c,T,t,txt,x,y,taille,coul,maxW=1090){ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(txt).width;
   ecrire(c,txt,x,y,taille*Math.min(Math.min(1.08,zoom(T,t,.2)),maxW/w),coul,'left'); c.restore(); }
 /* La personne au travail, de face : (x, yBas) = les pieds, ≈ 490 px à s = 1 ; mains = les deux mains [xG, yG], [xD, yD] ; tenue et coiffe en options */
-function persoPB52P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss='#212529',bottes=0,tablier=null,salopette=null,cheveux='#3b2314',coupe='court',coiffe=null,gants=null,ruban=0,cire=0,lunettes=0,harnais=0,mains=[[-74,-250],[74,-250]]}={}){
+function persoPB52P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss='#212529',bottes=0,tablier=null,salopette=null,cheveux='#3b2314',coupe='court',coiffe=null,gants=null,ruban=0,cire=0,lunettes=0,harnais=0,perplexe=0,mains=[[-74,-250],[74,-250]]}={}){
   c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
   if(coupe==='chignon'){ c.fillStyle=cheveux; c.beginPath(); c.arc(0,-506,22,0,7); c.fill(); }
   if(coupe==='long'){ c.fillStyle=cheveux; c.beginPath(); c.roundRect(-50,-470,100,96,30); c.fill(); }
@@ -53,7 +53,7 @@ function persoPB52P(c,x,yBas,s,{peau='#e0ac69',haut='#fff',bas='#495057',chauss=
   if(coiffe==='casque'){ c.fillStyle='#ffd43b'; c.strokeStyle='#c98a00'; c.lineWidth=3; c.beginPath(); c.arc(0,-468,49,Math.PI,0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-58,-474,116,13,6); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-9,-519,18,46,6); c.fill(); c.stroke(); }
   if(harnais){ c.strokeStyle='#e8590c'; c.lineWidth=13; c.beginPath(); c.moveTo(-38,-380); c.lineTo(30,-215); c.moveTo(38,-380); c.lineTo(-30,-215); c.moveTo(-56,-210); c.lineTo(56,-210); c.stroke(); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.arc(0,-297,12,0,7); c.fill(); c.stroke(); }
   c.fillStyle='#212529'; c.beginPath(); c.arc(-14,-444,5,0,7); c.arc(14,-444,5,0,7); c.fill();
-  c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke(); if(lunettes){ c.fillStyle='rgba(190,235,255,.45)'; c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.roundRect(-34,-460,30,28,9); c.roundRect(4,-460,30,28,9); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-4,-448); c.lineTo(4,-448); c.stroke(); } c.restore(); }
+  c.strokeStyle='#5c2d12'; c.lineWidth=4; c.beginPath(); perplexe?c.arc(0,-410,12,1.2*Math.PI,1.8*Math.PI):c.arc(0,-430,12,.15*Math.PI,.85*Math.PI); c.stroke(); if(lunettes){ c.fillStyle='rgba(190,235,255,.45)'; c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.roundRect(-34,-460,30,28,9); c.roundRect(4,-460,30,28,9); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-4,-448); c.lineTo(4,-448); c.stroke(); } c.restore(); }
 /* Un CARNET à spirale, (x, y) = coin haut gauche */
 function carnetPB52P(c,x,y,w,h){ c.fillStyle='#fffdf5'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x,y,w,h,14); c.fill(); c.stroke(); c.fillStyle='#c92a2a'; c.beginPath(); c.roundRect(x,y,w,h*.11,[14,14,0,0]); c.fill(); c.stroke(); c.strokeStyle='#ced4da'; c.lineWidth=2.5; const n=Math.round(h*.8/(w*.13)); for(let k=1;k<=n;k++){ const yy=y+h*.14+k*h*.82/(n+1); c.beginPath(); c.moveTo(x+w*.05,yy); c.lineTo(x+w*.95,yy); c.stroke(); }
   c.strokeStyle='#868e96'; c.lineWidth=Math.max(3,w*.012); const m=Math.max(5,Math.round(w/55)); for(let k=0;k<m;k++){ const xx=x+w*(k+.5)/m; c.beginPath(); c.ellipse(xx,y,w*.012+2,h*.035+4,0,0,7); c.stroke(); } }
@@ -124,7 +124,7 @@ FILMS['rediger-reponse']=function(outils){
       et(m3('clair')-.4,'✔ tout est clair !',528,652,58,VERT);
     } else if(T>=l2){
       unePB52P(c,-60,50,470,610,'LA COURSE'); c.strokeStyle='#ced4da'; c.lineWidth=7; for(let k=0;k<5;k++){ c.beginPath(); c.moveTo(-25,430+k*44); c.lineTo(375,430+k*44); c.stroke(); } if(T>=m2('deux')) ecrire(c,'213',175,275,170,'#212529');
-      const b=Math.sin(T*9)*5, te=m2('Le'); persoPB52P(c,1050,700,1.06,{peau:'#8d5524',cheveux:'#1a1008',haut:'#9775fa',bas:'#343a40',mains:[[-70,-235],T>=m2('quoi')?[66+b,-478]:[74,-250]]});
+      const b=Math.sin(T*9)*5, te=m2('Le'); persoPB52P(c,1050,700,1.06,{peau:'#8d5524',cheveux:'#1a1008',haut:'#9775fa',bas:'#343a40',perplexe:1,mains:[[-70,-235],T>=m2('quoi')?[66+b,-478]:[74,-250]]});
       et(m2('quoi')-.5,`213 quoi${NBSP}?`,660,110,66,ROSE,{lueur:T<te?1:0}); et(m2('coureurs')-.1,`des coureurs${NBSP}?`,660,265,52,BLEU); et(m2('kilomètres')-.1,`des kilomètres${NBSP}?`,660,370,52,VERT); et(m2('euros')-.1,`des euros${NBSP}?`,660,475,52,ORANGE);
       if(T>=te){ ecrire(c,'?',955,80+6*Math.sin(T*3),100,CRAIE.jaune); ecrire(c,'?',1108,75-6*Math.sin(T*3),100,CRAIE.jaune); } et(m2('rien')-.9,['le lecteur ne','comprend rien !'],660,615,46,ROUGE);
     } else if(T>=l1){

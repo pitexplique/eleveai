@@ -126,14 +126,14 @@ FILMS['choisir-operation']=function(outils){
 
     if(T>=l1){ /* 01 : réunir +, enlever − */
       ardoise(c); const t=m1('Cent'), t2=m1('soixante-quinze'), tr=m1('réunis'), td=m1('Deux'), tv=m1('quarante-huit'), u=entreE(T,tr,tr+.8), e=u*u*(3-2*u);
-      if(T>=t) cartonPB49P(c,270+e*125,140,236,['125','BD'],{t:68}); if(T>=t2) cartonPB49P(c,786-e*125,140,236,['75','romans'],{t:60}); et(tr,'je réunis',95,340,56,BLEU); li([[t,'125'],[m1("j'additionne"),' + '],[t2,'75'],[td,' = '],[td,'200',VERT]],690,340,96);
+      if(T>=t) cartonPB49P(c,270+e*125,140,236,['125','BD'],{t:68}); if(T>=t2) cartonPB49P(c,786-e*125,140,236,['75','romans'],{t:54}); et(tr,'je réunis',95,340,56,BLEU); li([[t,'125'],[m1("j'additionne"),' + '],[t2,'75'],[td,' = '],[td,'200',VERT]],690,340,96);
       et(m1("j'enlève"),"j'enlève",95,560,56,ROUGE); li([[td+.9,'200'],[m1('soustrais'),' − '],[tv,'48']],560,560,96); if(T>=tv){ cartonPB49P(c,1000,560,190,['48','vendus'],{t:48}); } tab.maj(); return; }
 
     /* l'accroche : la librairie, Iris ouvre un carton et range les livres */
     c.fillStyle='#fff4e0'; c.fillRect(-120,0,1300,570); c.fillStyle='#c89b6d'; c.fillRect(-120,570,1300,150); c.strokeStyle='#a87b4f'; c.lineWidth=4; c.beginPath(); for(let k=1;k<4;k++){ c.moveTo(-120,570+k*40); c.lineTo(1180,570+k*40); } c.stroke();
     c.fillStyle='#8a5a33'; c.strokeStyle='#5c3a1c'; c.lineWidth=6; c.beginPath(); c.rect(560,130,570,480); c.fill(); c.stroke(); for(let j=0;j<3;j++){ c.fillStyle='#5c3a1c'; c.fillRect(580,150+j*150,530,130); livresPB49P(c,586,280+j*150,j===1?Math.min(17,11+Math.floor(Math.max(0,T-m0('range'))*3)):17,30.6,112,j*2); c.fillStyle='#a87346'; c.fillRect(566,280+j*150,558,16); }
     iris(c,360,690,1.02,[[-120,-215],[170,-330]]); livrePB49P(c,537,338,58,80,'#e03131',''); cartonPB49P(c,110,560,270,['LIVRES'],{ouvert:1,t:54}); c.fillStyle='#c89b6d';
-    et(m0('Iris'),'Iris',15,72,62,BLEU); et(m0('libraire'),'libraire',255,72,56,VERT); et(m0('ouvre'),'elle ouvre les cartons',88,285,36,ORANGE,{maxW:335}); et(m0('range'),'elle range',672,66,44,ORANGE); et(m0('conseille'),'elle conseille',980,66,44,ORANGE); et(m0('calcule')-.2,['et elle','calcule !'],28,400,44,ROSE);
+    et(m0('Iris'),'Iris',15,72,62,BLEU); et(m0('libraire'),'libraire',255,72,56,VERT); et(m0('ouvre'),'elle ouvre les cartons',88,208,36,ORANGE,{maxW:335}); et(m0('range'),'elle range',672,66,44,ORANGE); et(m0('conseille'),'elle conseille',980,66,44,ORANGE); et(m0('calcule')-.2,['et elle','calcule !'],28,330,44,ROSE);
     tab.maj();
   }
 

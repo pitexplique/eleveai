@@ -1,5 +1,5 @@
 /* ============================================================
-   Série Ti Margo, problèmes CM2 (lot 6 de la fin du CM2) — SHORT 54 : « Les araignées<br>et les scarabées », 17/12/2026.
+   Série Ti Margo, problèmes CM2 (lot 6 de la fin du CM2) — SHORT 54 : « Araignées et scarabées », 17/12/2026.
    Voix (« go » du 16/12) : manim/voix/margo-pb-cm2-toutes-les-solutions-short.json.
    Araignée : 8 pattes, scarabée : 6 pattes, 48 pattes en tout : A 1, B 3, C 2 → B (8 scarabées ; 3 araignées + 4 scarabées ; 6 araignées). À toi : 24 pattes.
    Ceinture blanche. Dessins propres à l'épisode (suffixe PB54).
@@ -52,10 +52,10 @@ function margoPB54(c,x,yBas,s,{coiffe=null,maillot=null,guidon=false,echarpe=nul
   c.strokeStyle=V; c.lineWidth=13; c.beginPath(); c.moveTo(10,-120); if(guidon) c.lineTo(74,-100); else { c.lineTo(48,-112); c.lineTo(70,-140); } c.stroke();
   c.restore(); }
 /* Une ARAIGNÉE vue de dessus : 8 pattes bien séparées, (x, y) = le centre, ≈ 150 px à s = 1 */
-function araigneePB54(c,x,y,s,T=0,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.4*lueur})`; c.beginPath(); c.arc(0,0,82,0,7); c.fill(); } c.strokeStyle='#5f3dc4'; c.lineWidth=8; for(const d of [-1,1]) [[-58,-62],[-74,-22],[-74,22],[-56,64]].forEach(([a,b],k)=>{ const w=3*Math.sin(T*5+k*1.7+d); c.beginPath(); c.moveTo(d*14,-10+k*7); c.lineTo(d*-a*.62,b*.45-16+w); c.lineTo(d*-a,b+w); c.stroke(); });
+function araigneePB54(c,x,y,s,T=0,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.4*lueur})`; c.beginPath(); c.arc(0,0,74,0,7); c.fill(); } c.strokeStyle='#5f3dc4'; c.lineWidth=8; for(const d of [-1,1]) [[-58,-62],[-74,-22],[-74,22],[-56,64]].forEach(([a,b],k)=>{ const w=3*Math.sin(T*5+k*1.7+d); c.beginPath(); c.moveTo(d*14,-10+k*7); c.lineTo(d*-a*.62,b*.45-16+w); c.lineTo(d*-a,b+w); c.stroke(); });
   c.fillStyle='#7950f2'; c.strokeStyle='#3b2494'; c.lineWidth=4; c.beginPath(); c.ellipse(0,22,27,32,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(0,-18,19,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; for(const d of [-8,8]){ c.beginPath(); c.arc(d,-23,6.5,0,7); c.fill(); } c.fillStyle='#212529'; for(const d of [-8,8]){ c.beginPath(); c.arc(d,-24,3,0,7); c.fill(); } c.restore(); }
 /* Un SCARABÉE vu de dessus : 6 pattes */
-function scarabeePB54(c,x,y,s,T=0,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.4*lueur})`; c.beginPath(); c.arc(0,0,82,0,7); c.fill(); } c.strokeStyle='#1b5e2a'; c.lineWidth=9; for(const d of [-1,1]) [[60,-42],[68,8],[58,58]].forEach(([a,b],k)=>{ const w=3*Math.sin(T*5+k*2+d); c.beginPath(); c.moveTo(d*26,-14+k*18); c.lineTo(d*a*.82,b*.7-4+w); c.lineTo(d*a,b+w); c.stroke(); });
+function scarabeePB54(c,x,y,s,T=0,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.4*lueur})`; c.beginPath(); c.arc(0,0,74,0,7); c.fill(); } c.strokeStyle='#1b5e2a'; c.lineWidth=9; for(const d of [-1,1]) [[60,-42],[68,8],[58,58]].forEach(([a,b],k)=>{ const w=3*Math.sin(T*5+k*2+d); c.beginPath(); c.moveTo(d*26,-14+k*18); c.lineTo(d*a*.82,b*.7-4+w); c.lineTo(d*a,b+w); c.stroke(); });
   c.fillStyle='#37b24d'; c.strokeStyle='#1b5e2a'; c.lineWidth=4; c.beginPath(); c.ellipse(0,14,36,44,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0,-28); c.lineTo(0,57); c.stroke(); c.fillStyle='#2b8a3e'; c.beginPath(); c.ellipse(0,-36,24,17,0,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-16,4,7,17,.2,0,7); c.fill(); c.fillStyle='#fff'; for(const d of [-11,11]){ c.beginPath(); c.arc(d,-43,6,0,7); c.fill(); } c.fillStyle='#212529'; for(const d of [-11,11]){ c.beginPath(); c.arc(d,-44,3,0,7); c.fill(); } c.restore(); }
 function terrePB54(c){ c.fillStyle='#bfe3ff'; c.fillRect(0,0,1056,330); c.fillStyle='#6fbf5f'; c.fillRect(0,300,1056,130); c.strokeStyle='#4f9e42'; c.lineWidth=6; c.lineCap='round'; for(let k=0;k<45;k++){ c.beginPath(); c.moveTo(k*24,312); c.lineTo(k*24+(k%3-1)*7,278-(k%4)*8); c.stroke(); } c.fillStyle='#c79a63'; c.fillRect(0,390,1056,330); c.fillStyle='#a67b48'; for(let k=0;k<26;k++){ c.beginPath(); c.ellipse((k*211)%1050,420+(k*67)%290,8,4,0,0,7); c.fill(); } }
 
@@ -80,9 +80,9 @@ FILMS['toutes-les-solutions']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqPB54(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formulePB54(c,T,parts,x,y,taille,o);
     const enR=T>=r&&T<com;
-    if(T<q){ terrePB54(c); const up=entreE(T,.4,1.6); c.fillStyle='rgba(70,45,20,.55)'; c.beginPath(); c.ellipse(680,520,290,78,0,0,7); c.fill(); const ta=m0('araignée'), ts=m0('scarabée'); araigneePB54(c,570,520,.95,T,{lueur:T>=ta&&T<ts-.2?1:0}); scarabeePB54(c,820,525,.95,T,{lueur:T>=ts?1:0});
+    if(T<q){ terrePB54(c); const up=entreE(T,.4,1.6); c.fillStyle='rgba(70,45,20,.55)'; c.beginPath(); c.ellipse(680,520,290,78,0,0,7); c.fill(); const ta=m0('araignée'), ts=m0('scarabée'); araigneePB54(c,570,516,.95,T,{lueur:T>=ta&&T<ts-.2?1:0}); scarabeePB54(c,820,516,.95,T,{lueur:T>=ts?1:0});
       c.save(); c.translate(1010,470); c.rotate(.135*up); c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.moveTo(-660,0); c.quadraticCurveTo(-665,-120,-520,-150); c.quadraticCurveTo(-330,-215,-160,-165); c.quadraticCurveTo(10,-130,10,0); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#ced4da'; c.beginPath(); c.ellipse(-400,-125,120,26,-.06,0,7); c.fill(); c.restore();
-      margoPB54(c,235,695,2.2); et(ta,T>=m0('huit')?['araignée','8 pattes']:'araignée',570,652,44,'#5f3dc4'); et(ts,T>=m0('six')?['scarabée','6 pattes']:'scarabée',820,652,44,VERT); et(m0('petites'),'des petites bêtes',300,70,50,ORANGE); tab.maj(); return; }
+      margoPB54(c,250,695,2.13); et(ta,T>=m0('huit')?['araignée','8 pattes']:'araignée',570,652,44,'#5f3dc4'); et(ts,T>=m0('six')?['scarabée','6 pattes']:'scarabée',820,652,44,VERT); et(m0('petites'),'des petites bêtes',300,70,50,ORANGE); tab.maj(); return; }
     c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,68,58,ORANGE); araigneePB54(c,290,235,1.15,T); scarabeePB54(c,766,235,1.15,T); ecrire(c,'8 pattes',290,365,46,'#d0bfff'); ecrire(c,'6 pattes',766,365,46,'#8ce99a'); et(mc('vingt-quatre'),'24 pattes en tout',XG,480,62,BLEU); et(mc('Réponds')-.5,`combien de solutions${NBSP}?`,XG,625,62,ROSE,{lueur:1}); tab.maj(); return; }
     if(!enR){ et(mq('quarante-huit'),'48 pattes en tout',XG,80,66,BLEU); const ta=mq('araignées'), ts=mq('scarabées'); if(T>=ta) araigneePB54(c,290,265,1.3,T); et(ta,'8 pattes',290,425,50,ORANGE); if(T>=ts) scarabeePB54(c,766,265,1.3,T); et(ts,'6 pattes',766,425,50,VERT); et(mq('ou'),'ou les deux',XG,512,44,GRIS); et(mq('Combien'),`combien de solutions${NBSP}?`,XG,635,62,ROSE,{lueur:1}); tab.maj(); return; }
@@ -99,7 +99,7 @@ FILMS['toutes-les-solutions']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`Combien<br>de solutions${NBSP}?`,ardoiseMini([["48 pattes","#ffd43b"],["8 ou 6","#ff8787"]]));
   const tRepC=mc('Réponds');
-  return { clips,FIN,titre:"Les araignées<br>et les scarabées",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
+  return { clips,FIN,titre:"Araignées et scarabées",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:'ABC'.indexOf('B'),tBon:lettre('01b-reponse','B')-r,
       phrase:phraseQ,pause:pauseQ,
