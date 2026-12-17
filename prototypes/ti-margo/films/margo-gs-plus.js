@@ -38,15 +38,24 @@ FILMS['plus']=function(outils){
   function tasPL(c,x,yBas,n,{r=34,lueur=0,z=1}={}){ if(z<=0) return; const P=[]; let reste=n, rang=0, large=n>=7?4:n>=4?3:Math.min(n,2);
     while(reste>0){ const m=Math.min(reste,Math.max(1,large-rang)); for(let i=0;i<m;i++) P.push([x+(i-(m-1)/2)*r*2.32,yBas-r-rang*r*2.26]); reste-=m; rang++; }
     if(lueur>0) P.forEach(([px,py])=>{ c.fillStyle=`rgba(255,212,59,${.8*lueur})`; c.beginPath(); c.arc(px,py,r*1.3,0,7); c.fill(); });
-    P.forEach(([px,py])=>noisetteE(c,px,py,r,z)); }
+    P.forEach(([px,py])=>noisettePL(c,px,py,r*Math.min(1.15,z))); }
+  /* une noisette : la pointe en haut, la base claire en bas */
+  function noisettePL(c,x,y,r){ c.save(); c.translate(x,y); c.scale(r,r); c.lineWidth=.09; c.lineJoin='round';
+    const corps=()=>{ c.beginPath(); c.moveTo(0,-1.12); c.bezierCurveTo(.3,-.82,1.02,-.62,1,.12); c.bezierCurveTo(.98,.7,.55,.98,0,.98); c.bezierCurveTo(-.55,.98,-.98,.7,-1,.12); c.bezierCurveTo(-1.02,-.62,-.3,-.82,0,-1.12); c.closePath(); };
+    c.fillStyle='#b5651d'; corps(); c.fill(); c.save(); corps(); c.clip();
+    c.fillStyle='#e9c98f'; c.beginPath(); c.ellipse(0,1.02,.95,.5,0,0,7); c.fill(); c.strokeStyle='#8a4b14'; c.lineWidth=.06; c.stroke();
+    c.strokeStyle='rgba(107,62,18,.45)'; c.beginPath(); for(const d of [-.5,0,.5]){ c.moveTo(0,-1.05); c.quadraticCurveTo(d*1.5,-.4,d,.5); } c.stroke();
+    c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(-.5,-.15,.13,.3,.35,0,7); c.fill(); c.restore();
+    c.strokeStyle='#6b3e12'; c.lineWidth=.09; corps(); c.stroke(); c.restore(); }
   function lueurPL(c,x,y,rx,ry,l){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.5*Math.min(1,l)})`; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,7); c.fill(); }
-  /* une main d'adulte ouverte, paume vers le haut : (x, y) = le creux de la paume */
-  function paumePL(c,x,y,s=1,{manche='#e64980',gauche=false}={}){ c.save(); c.translate(x,y); c.scale(gauche?-s:s,s);
-    c.fillStyle=manche; c.beginPath(); c.roundRect(60,-6,110,56,14); c.fill();
-    c.fillStyle='#f1c27d'; c.strokeStyle='#a0612b'; c.lineWidth=3;
-    c.beginPath(); c.ellipse(0,10,100,34,0,0,7); c.fill(); c.stroke();
-    c.beginPath(); c.roundRect(-150,-6,70,22,11); c.fill(); c.stroke();
-    c.beginPath(); c.roundRect(-30,-58,22,56,11); c.fill(); c.stroke(); c.restore(); }
+  /* une main d'adulte ouverte, paume vers nous : (x, y) = le milieu de la paume ; le pouce vers l'extérieur */
+  function paumePL(c,x,y,s=1,{manche='#e64980',gauche=false}={}){ c.save(); c.translate(x,y); c.scale(gauche?-s:s,s); c.lineJoin='round'; c.lineCap='round';
+    c.fillStyle=manche; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.beginPath(); c.roundRect(-92,132,184,220,18); c.fill(); c.stroke();
+    c.fillStyle='#f1c27d'; c.strokeStyle='#a0612b';
+    c.save(); c.translate(-118,52); c.rotate(-.62); c.beginPath(); c.roundRect(-30,-150,60,190,30); c.fill(); c.stroke(); c.restore();
+    [[-105,-222],[-36,-250],[34,-240],[104,-200]].forEach(([dx,h])=>{ c.beginPath(); c.roundRect(dx-32,h,64,-h,32); c.fill(); c.stroke(); });
+    c.beginPath(); c.roundRect(-140,-112,280,256,[34,34,80,80]); c.fill(); c.stroke();
+    c.fillRect(-134,-80,20,110); c.strokeStyle='rgba(160,97,43,.35)'; c.beginPath(); c.moveTo(-84,104); c.quadraticCurveTo(0,66,96,88); c.stroke(); c.restore(); }
   function raisinPL(c,x,y,r=20){ const g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r); g.addColorStop(0,'#d8f5a2'); g.addColorStop(1,'#66a80f');
     c.fillStyle=g; c.strokeStyle='#5c940d'; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke(); }
 
@@ -56,10 +65,10 @@ FILMS['plus']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* les parents : deux raisins dans une main, huit dans l'autre ; « ? » */
       c.fillStyle='#fff4e6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ffe3e3'; c.fillRect(-200,520,1456,400);
-      { paumePL(c,268,425,1.4); paumePL(c,788,425,1.4,{gauche:true}); }
-      if(T>=tDeuxC){ [[232,391],[304,391]].forEach(([x,y])=>raisinPL(c,x,y,31)); bulleNbGS(c,268,128,2,{r:84,z:zoom(T,tDeuxC,.45)}); }
-      if(T>=tHuitC){ [0,1,2,3,4,5,6,7].forEach(k=>raisinPL(c,788+(k%4-1.5)*71,k<4?391:320,31)); bulleNbGS(c,788,128,8,{r:84,z:zoom(T,tHuitC,.45)}); }
-      if(T>=tDemandez) etiquetteME(c,'?',528,624,130,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
+      paumePL(c,262,456,1); paumePL(c,794,456,1,{gauche:true});
+      if(T>=tDeuxC){ [[229,430],[295,430]].forEach(([x,y])=>raisinPL(c,x,y,29)); bulleNbGS(c,262,104,2,{r:72,z:zoom(T,tDeuxC,.45)}); }
+      if(T>=tHuitC){ [0,1,2,3,4,5,6,7].forEach(k=>raisinPL(c,794+(k%4-1.5)*65,k<4?465:398,29)); bulleNbGS(c,794,104,8,{r:72,z:zoom(T,tHuitC,.45)}); }
+      if(T>=tDemandez) etiquetteME(c,'?',528,300,120,{z:zoom(T,tDemandez,.45),coul:'#c2255c',lueur:1});
       tab.maj(); return; }
     foretPL(c,T);
     const enR=T>=r;
