@@ -100,7 +100,7 @@ FILMS['multiplier-de-tete']=function(outils){
     if(T>=q1){ /* Q1 : 18 colliers de 9 perles rouges ; réponse : 162 */
       ardoise(c);
       if(T<r1){ const t=n1('dix-huit'), n9=n1('neuf'); for(let k=0;k<18;k++) if(T>=t+k*.05) collierMU22P(c,-46+(k%6)*100,205+Math.floor(k/6)*114,39); et(t,'18 colliers',XG,70,58,BLEU); et(n9,'9 perles rouges sur chacun',XG,525,44,ROUGE,{maxW:556}); if(T>=n1('Combien')) li([[n1('Combien'),'18 × 9 = ?',ROSE]],XG,640,72,{lueur:1}); }
-      else { const t=p1('Dix-huit'), tm=p1('moins'), tB=P1('B'), tA=P1('A'); for(let k=0;k<18;k++) collierMU22P(c,-70+(k%9)*69,52+Math.floor(k/9)*78,27);
+      else { const t=p1('Dix-huit'), tm=p1('moins'), tB=P1('B'), tA=P1('A'); for(let k=0;k<18;k++) collierMU22P(c,-59+(k%9)*66,54+Math.floor(k/9)*76,25);
         li([[t,'18 × 10'],[p1('cent'),' = 180']],XG,250,72); li([[tm,'180 − 18'],[p1('cent',2),' = '],[p1('cent',2),'162',VERT]],XG,384,76,{maxW:535,lueur:T>=p1('cent',2)&&T<tB?1:0});
         et(tB,'✗ B : rien enlevé',XG,508,52,ROUGE); et(tA,['✗ A : − 9','au lieu de − 18'],XG,628,50,ROUGE); }
       tab.maj(); return; }
