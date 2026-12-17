@@ -66,9 +66,9 @@ FILMS['compter']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois dessins, sans texte */
       marcheGS(c,{auvent:false,yEtal:660});
-      if(T<tDernierA-.5){ citronCe2E(c,528,460,150); if(T>=tToucheA-.3) mainToucheGS(c,528,400,2); }
+      if(T<tDernierA-.5){ citronCe2E(c,528,530,150); if(T>=tToucheA-.3) mainToucheGS(c,528,470,2); }
       else if(T<tDeA-.5){ panierE(c,370,660,480); [[230,390],[370,378],[510,390],[300,278],[440,278],[370,168]].forEach(([x,y])=>citronCe2E(c,x,y,66)); bulleNbGS(c,840,330,6,{r:150,z:Math.min(1.08,zoom(T,tDernierA-.5,.45)),lueur:1}); }
-      else { deCal(c,290,370,380,4,{z:zoom(T,tDeA-.5,.45)}); if(T>=tDoigtsA) mainLeveeE(c,780,640,3.3,5,'#4dabf7',{lueur:.5}); }
+      else { deCal(c,290,468,380,4,{z:zoom(T,tDeA-.5,.45)}); if(T>=tDoigtsA) mainLeveeE(c,780,640,3.3,5,'#4dabf7',{lueur:.5}); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=dg){ /* 06 : une main entière = 5 ; une main et encore un doigt = 6 */
@@ -84,7 +84,7 @@ FILMS['compter']=function(outils){
       cagetteGS(c,cx,640,520,440);
       if(T>=tPeches5){ const P=[[-1,-1],[1,-1],[-1,1],[1,1]]; if(cinq) P.push([0,0]);
         P.forEach(([i,j],k)=>pecheGS(c,cx+i*e,cy+j*e,74,{lueur:(k<4&&((T>=tCarre5&&T<tCinq5)||(T>=tCarreB5&&T<tMilieu5)))||(k===4&&T>=tMilieu5)?1:0})); }
-      if(T>=tDe5) deCal(c,740,430,290,cinq?5:4,{z:zoom(T,cinq?tCinq5:tDe5,.45)});
+      if(T>=tDe5) deCal(c,740,493,290,cinq?5:4,{z:zoom(T,cinq?tCinq5:tDe5,.45)});
       const n=cinq?5:(T>=tQuatre5?4:0);
       if(n) bulleNbGS(c,950,190,n,{r:86,z:zoom(T,cinq?tCinq5:tQuatre5,.45)});
       tab.maj(); return; }
