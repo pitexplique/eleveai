@@ -83,8 +83,8 @@ FILMS['addition-posee']=function(outils){
     else { /* 386 + 247, posée ; à la réponse, les calculs à gauche */
       ardoise(c); const rep=T>=a6-.12; const o=poseeCA(c,T,945,rep?140:165,['386','247'],{taille:rep?120:128,tNb:rep?[]:[q+.3,t247],res:'633',tRes:{u:a3,d:b3,c:c6},retenues:[{r:'d',t:r1},{r:'c',t:r2}],lueurs:{u:dans(T,a6-.12,b8-.1),d:dans(T,b8-.1,c3-.1),c:dans(T,c3-.1,c633-.1)}});
       if(!rep){ if(T>=tComb) ecrire(c,'?',842,o.yRes,130*Math.min(1.06,zoom(T,tComb,.35)),RG); et(c,T,q+.3,`plage${NBSP}: 386`,265,75,62,BLEU); c.fillStyle='#b9b4ab'; c.beginPath(); c.roundRect(40,268,450,56,20); c.fill(); phoqueCa30(c,260,290,330,{coul:'#a3aeb9'}); et(c,T,tRo,`rochers${NBSP}: 247`,265,410,62,ORANGE); if(T>=t247){ rocheCa30(c,265,690,430,95); phoqueCa30(c,250,604,300); } }
-      else { ligneTA(c,T,280,85,[['6',a6],['+',a6+.3,J],['7',a7],['=',a13],['13',a13,U]],90,{maxW:520}); ligneTA(c,T,280,215,[['8',b8],['+',b8+.2,J],['4',b4],['+',b4+.3,J],['1',b1,RT],['=',b13],['13',b13,D]],88,{maxW:540}); ligneTA(c,T,280,345,[['3',c3],['+',c3+.2,J],['2',c2],['+',c2+.2,J],['1',c1,RT],['=',c6],['6',c6,C]],88,{maxW:540}); ligneTA(c,T,280,470,[['633',c633,OK],['phoques',c633+1.2]],92,{maxW:530});
-        piegeTA(c,T,'B',110,580,['386 − 247 = 139'],LB,tSou,tSou+.5,{taille:66,r:40,maxW:840}); piegeTA(c,T,'C',110,668,[`523${NBSP}: retenues oubliées`],LC,tOu,tRe+.4,{taille:66,r:40,maxW:840}); } }
+      else { ligneTA(c,T,280,85,[['6',a6],['+',a6+.3,J],['7',a7],['=',a13],['13',a13,U]],90,{maxW:520}); ligneTA(c,T,280,215,[['8',b8],['+',b8+.2,J],['4',b4],['+',b4+.3,J],['1',b1,RT],['=',b13],['13',b13,D]],84,{maxW:505}); ligneTA(c,T,280,345,[['3',c3],['+',c3+.2,J],['2',c2],['+',c2+.2,J],['1',c1,RT],['=',c6],['6',c6,C]],84,{maxW:505}); ligneTA(c,T,280,470,[['633',c633,OK],['phoques',c633+1.2]],92,{maxW:505});
+        piegeTA(c,T,'B',110,580,['386 − 247 = 139'],LB,tSou,tSou+.5,{taille:64,r:36,maxW:840}); piegeTA(c,T,'C',110,668,[`523${NBSP}: retenues oubliées`],LC,tOu,tRe+.4,{taille:64,r:36,maxW:840}); } }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

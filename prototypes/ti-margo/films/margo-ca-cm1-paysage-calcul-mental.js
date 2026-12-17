@@ -86,18 +86,18 @@ FILMS['calcul-mental']=function(outils){
       apprisCa29P(c,T,3,-20,542,[`un aller-retour${NBSP}:`,T>=tA3b?'le double':''],tA3,{taille:74,coul:'#ffd43b'});
       voitureCa29P(c,925,220,330); }
     else if(T>=rep2){ /* 64 → 70 → 100 */
-      sautsCA(c,T,-42,432,168,[[64,rep2],[70,v70],[100,v100]],[['+ 6',v6],['+ 30',v30]],{taille:66});
-      ligneTA(c,T,200,328,[['64',v36-.2],['+',v36-.1,J],['36',v36,OK],['=',v36+.5],['100',v36+.6]],100,{maxW:540}); routeCa29P(c,-92,496,478,26); voitureCa29P(c,-92+110+Math.min(1,Math.max(0,(T-v6)/(v36-v6)))*300,494,156,{u:Math.min(T,v36)*5}); 
+      sautsCA(c,T,-42,432,176,[[64,rep2],[70,v70],[100,v100]],[['+ 6',v6],['+ 30',v30]],{taille:66});
+      ligneTA(c,T,200,333,[['64',v36-.2],['+',v36-.1,J],['36',v36,OK],['=',v36+.5],['100',v36+.6]],100,{maxW:540}); routeCa29P(c,-92,496,478,26); voitureCa29P(c,-92+110+Math.min(1,Math.max(0,(T-v6)/(v36-v6)))*300,494,156,{u:Math.min(T,v36)*5}); 
       piegeTA(c,T,'B',-50,580,['100 + 64 = 164'],R2('B'),vAj,vC2+.5,{taille:60,maxW:490}); piegeTA(c,T,'C',-50,672,['64 + 46 = 110'],v46-.3,v46,vTr,{taille:60,maxW:490}); }
     else if(T>=q2){ /* de 64 km à 100 km */
-      routeCa29P(c,-99,505,400,90); voitureCa29P(c,60,458,300,{u:0}); et(c,T,t64Q,'64 km',50,205,66,BLEU); if(T>=t100Q-.3) drapeauCa29P(c,462,440,235); et(c,T,t100Q,'100 km',385,120,66,VERT);
+      routeCa29P(c,-99,505,400,90); voitureCa29P(c,60,458,300,{u:0}); et(c,T,t64Q,'64 km',50,205,66,BLEU); if(T>=t100Q-.3) drapeauCa29P(c,462,440,235); et(c,T,t100Q,'100 km',364,120,62,VERT);
       if(T>=tComb2) ligneTA(c,T,200,605,[['64',tComb2],['+',tComb2+.1,J],['?',tComb2+.2,RG],['=',t100Q],['100',t100Q]],110,{maxW:540}); }
     else if(T>=rep1){ /* 80 + 13 = 93 */
-      ligneTA(c,T,200,52,[['50',r50,D],['+',r50+.4,J],['30',r30,D],['=',r80],['80',r80,D]],104,{maxW:540}); ligneTA(c,T,200,157,[['7',r7,U],['+',r7+.4,J],['6',r6,U],['=',r13],['13',r13,U]],104,{maxW:540});
-      ligneTA(c,T,200,268,[['80',r93-.6,D],['+',r93-.5,J],['13',r93-.4,U],['=',r93],['93',r93,OK]],112,{maxW:560}); routeCa29P(c,-92,496,428,28); voitureCa29P(c,200,446,172);
+      ligneTA(c,T,200,63,[['50',r50,D],['+',r50+.4,J],['30',r30,D],['=',r80],['80',r80,D]],104,{maxW:540}); ligneTA(c,T,200,166,[['7',r7,U],['+',r7+.4,J],['6',r6,U],['=',r13],['13',r13,U]],104,{maxW:540});
+      ligneTA(c,T,200,274,[['80',r93-.6,D],['+',r93-.5,J],['13',r93-.4,U],['=',r93],['93',r93,OK]],112,{maxW:560}); routeCa29P(c,-92,496,428,28); voitureCa29P(c,200,446,172);
       piegeTA(c,T,'A',-50,556,[`83${NBSP}: la dizaine`,'de 13 oubliée'],R1('A'),rOu,rTr+.4,{taille:50,maxW:490}); piegeTA(c,T,'B',-50,672,['57 − 36 = 21'],R1('B'),rFa,rSo+.4,{taille:60,maxW:490}); }
     else if(T>=q1){ /* matin et après-midi */
-      et(c,T,t57Q,`matin${NBSP}: 57 km`,200,70,66,BLEU); et(c,T,t36Q,`après-midi${NBSP}: 36 km`,200,192,56,ORANGE); routeCa29P(c,-99,505,490,86); const p=Math.min(1,Math.max(0,(T-q1)/3)); voitureCa29P(c,200-(1-p)*(1-p)*420,548,380,{u:p*9}); et(c,T,tComb,`en tout${NBSP}: ? km`,200,650,62,ROSE); }
+      et(c,T,t57Q,`matin${NBSP}: 57 km`,200,70,66,BLEU); et(c,T,t36Q,`après-midi${NBSP}: 36 km`,200,192,52,ORANGE); routeCa29P(c,-99,505,490,86); const p=Math.min(1,Math.max(0,(T-q1)/3)); voitureCa29P(c,200-(1-p)*(1-p)*420,548,380,{u:p*9}); et(c,T,tComb,`en tout${NBSP}: ? km`,200,650,62,ROSE); }
     else if(T>=l3){ /* l'aller et le retour : le double */
       routeCa29P(c,-40,1080,98,60); routeCa29P(c,-40,1080,272,60); const P=(a,d)=>{ const u=Math.max(0,Math.min(1,(T-a)/d)); return u*u*(3-2*u); }, p1=P(tAl,1.6), p2=P(tRt-.2,1.2);
       if(T<tRt-.2) voitureCa29P(c,110+p1*830,139,190,{u:p1*14}); else voitureCa29P(c,940-p2*830,313,190,{dir:-1,u:-p2*14});

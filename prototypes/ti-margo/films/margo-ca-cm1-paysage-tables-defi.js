@@ -82,8 +82,8 @@ FILMS['tables-defi']=function(outils){
       apprisCa28P(c,T,3,-20,542,[`devinette${NBSP}: j'écris`,T>=tA3b?'les deux tables':''],tA3,{taille:74,coul:'#ffd43b'});
       boiteCa28P(c,990,130,220,170,8,ROCa28P); for(let i=0;i<3;i++) fuseeCa28P(c,910+i*80,700,200,[ROCa28P,BLCa28P,DOCa28P][i]); }
     else if(T>=rep2){ /* 6 rampes de 8, reste 2 */
-      ligneTA(c,T,200,55,[['6',tSi,OK],['×',tSi+.2,J],['8',tH],['=',t48R],['48',t48R]],98,{maxW:540});
-      ligneTA(c,T,200,165,[['50',tReR-.2],['−',tReR-.1,J],['48',tReR],['=',t2R],['2',t2R,OK]],98,{maxW:540});
+      ligneTA(c,T,200,66,[['6',tSi,OK],['×',tSi+.2,J],['8',tH],['=',t48R],['48',t48R]],98,{maxW:540});
+      ligneTA(c,T,200,172,[['50',tReR-.2],['−',tReR-.1,J],['48',tReR],['=',t2R],['2',t2R,OK]],98,{maxW:540});
       for(let i=0;i<6;i++){ const t=T>=tSr?0:tSi+i*.18; if(T>=t) rampeCa28P(c,36+(i%2)*258,318+Math.floor(i/2)*98,244,8,8,80,[ROCa28P,BLCa28P][i%2]); }
       if(T>=t2R) for(let i=0;i<2;i++) fuseeCa28P(c,443+i*38,510,112,DOCa28P,zoom(T,t2R+i*.1,.3));
       piegeTA(c,T,'A',-50,580,[`5 rampes${NBSP}: 50 − 40 = 10`],R2('A'),tCi,tEnc,{taille:50,maxW:490});
@@ -92,9 +92,9 @@ FILMS['tables-defi']=function(outils){
       et(c,T,t50Q,'50 fusées',200,52,62,ORANGE); if(T>=t50Q) for(let i=0;i<50;i++){ const l=Math.floor(i/13), n=l<3?13:11, j=i%13; fuseeCa28P(c,200+(j-(n-1)/2)*44,186+l*88,82,[ROCa28P,BLCa28P,DOCa28P,VECa28P][(j+l)%4],zoom(T,t50Q+i*.012,.2)); }
       tristanCa28P(c,-30,1010,.98,{brasD:[[96,-330],[118,-380]]}); if(T>=tRaQ) rampeCa28P(c,298,600,400,8,0,150,ROCa28P,zoom(T,tRaQ,.3)); et(c,T,t8Q,'8 places',298,502,46,BLEU); if(T>=tComb2) ligneTA(c,T,298,668,[['reste',tComb2],['=',tComb2+.1],['?',tComb2+.2,RG]],80,{maxW:380}); }
     else if(T>=rep1){ /* 42 + 36 = 78 */
-      ligneTA(c,T,200,55,[['7',tS],['×',tS+.3,J],['6',tS6],['=',t42],['42',t42,J]],98,{maxW:540});
-      ligneTA(c,T,200,162,[['4',tQ],['×',tQ+.3,J],['9',tQ9],['=',t36],['36',t36,'#8ce99a']],98,{maxW:540});
-      ligneTA(c,T,200,275,[['42',tEn1,J],['+',tEn1+.1,J],['36',tEn1+.2,'#8ce99a'],['=',t78],['78',t78,OK]],108,{maxW:560});
+      ligneTA(c,T,200,66,[['7',tS],['×',tS+.3,J],['6',tS6],['=',t42],['42',t42,J]],98,{maxW:540});
+      ligneTA(c,T,200,170,[['4',tQ],['×',tQ+.3,J],['9',tQ9],['=',t36],['36',t36,'#8ce99a']],98,{maxW:540});
+      ligneTA(c,T,200,280,[['42',tEn1,J],['+',tEn1+.1,J],['36',tEn1+.2,'#8ce99a'],['=',t78],['78',t78,OK]],108,{maxW:560});
       for(let i=0;i<7;i++) boiteCa28P(c,200+(i-3)*83,390,76,72,6,DOCa28P); for(let i=0;i<4;i++) boiteCa28P(c,200+(i-1.5)*83,478,76,72,9,VECa28P);
       piegeTA(c,T,'A',-50,580,[`42${NBSP}: sans les vertes`],R1('A'),tOu,tVe+.4,{taille:54,maxW:490});
       piegeTA(c,T,'C',-50,672,['7 + 6 + 4 + 9 = 26'],R1('C'),tAd,tTo+.4,{taille:54,maxW:490}); }
@@ -124,7 +124,7 @@ FILMS['tables-defi']=function(outils){
       preCa28P(c); gerbeCa28P(c,625,185,105,'#ffd43b',(T-tFeu)/.8); gerbeCa28P(c,880,225,120,'#ff8787',(T-tFeu-.5)/.8); gerbeCa28P(c,725,290,66,'#74c0fc',(T-tFeu-.9)/.8);
       c.fillStyle='#8a5a2b'; c.fillRect(350,665,200,14); for(let i=0;i<3;i++){ c.save(); c.translate(390+i*60,670); c.rotate((i-1)*.08); if(T<tFeu) fuseeCa28P(c,0,-70,125,[ROCa28P,BLCa28P,DOCa28P][i]); c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.roundRect(-21,-110,42,112,6); c.fill(); c.stroke(); c.restore(); }
       tristanCa28P(c,205,705,1.02,{brasD:T>=tRe&&T<tFeu?[[112,-300],[160,-190]]:[[104,-290],[130,-210]]}); boiteCa28P(c,740,600,220,180,8,ROCa28P); boiteCa28P(c,975,600,220,180,8,BLCa28P);
-      et(c,T,finTitre+.08,'Tristan',50,62,62,BLEU); et(c,T,tArt,'artificier',360,62,62,VERT); et(c,T,tNe,'ne touche jamais une fusée !',T>=tNe?690:0,432,52,'#c92a2a',1); }
+      et(c,T,finTitre+.08,'Tristan',50,62,62,BLEU); et(c,T,tArt,'artificier',360,62,62,VERT); et(c,T,tNe,'ne touche jamais une fusée !',T>=tNe?748:0,432,48,'#c92a2a',1); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

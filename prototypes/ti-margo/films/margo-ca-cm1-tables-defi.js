@@ -89,7 +89,7 @@ FILMS['tables-defi']=function(outils){
       piegeTA(c,T,'B',110,540,[`35${NBSP}: sans les pieuvres`],LB,tOu,tPiR+.4,{taille:70,r:42,maxW:820}); piegeTA(c,T,'C',110,650,['9 × 5 = 45'],LC,tDo,tTo,{taille:70,r:42,maxW:820}); }
     else { /* 7 étoiles de mer et 2 pieuvres */
       merCa28(c,T,650); et(c,T,q+.15,`étoile${NBSP}: 5 bras`,300,60,52,ORANGE); et(c,T,q+.15,`pieuvre${NBSP}: 8 bras`,810,60,52,ROSE);
-      for(let i=0;i<7;i++){ const l=i<2?0:i<5?1:2, n=[2,3,2][l], j=i-[0,2,5][l], t=t7+i*.08; if(T>=t) etoileCa28(c,308+(j-(n-1)/2)*195,208+l*188,93,{z:zoom(T,t,.25),coul:COULCa28[i],rot:(i%3-1)*.16}); }
+      for(let i=0;i<7;i++){ const l=i<2?0:i<5?1:2, n=[2,3,2][l], j=i-[0,2,5][l], t=t7+i*.08; if(T>=t) etoileCa28(c,308+(j-(n-1)/2)*195,208+l*188,84,{z:zoom(T,t,.25),coul:COULCa28[i],rot:(i%3-1)*.16}); }
       for(let i=0;i<2;i++){ const t=t2+i*.12; if(T>=t) pieuvreCa28(c,825,250+i*292,300,{z:zoom(T,t,.25),u:T+i}); } }
     tab.maj(); }
 

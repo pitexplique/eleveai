@@ -81,13 +81,13 @@ FILMS['soustraction-posee']=function(outils){
       savaneCa31(c,330); elephantCa31(c,235,650,430); rhinoCa31(c,840,650,360,-1); margoCa31(c,535,700,1.15,{coiffe:'chapeau'});
       et(c,T,t4250,`4${NBSP}250 kg`,240,255,74,BLEU,1); et(c,T,tRh,T>=t2380?`2${NBSP}380 kg`:'rhinocéros',835,378,T>=t2380?74:60,ROSE,T>=t2380?1:0); }
     else if(T>=com){ /* à toi : l'hippopotame */
-      savaneCa31(c,225); et(c,T,com+.2,`À toi${NBSP}!`,528,58,58,ORANGE); elephantCa31(c,255,515,400); et(c,T,com+.3,`4${NBSP}250 kg`,430,165,54,BLEU); if(T>=tHi-.1) hippoCa31(c,820,515,320,-1); et(c,T,t1640,`1${NBSP}640 kg`,830,295,60,ROSE);
+      savaneCa31(c,225); et(c,T,com+.2,`À toi${NBSP}!`,528,58,58,ORANGE); elephantCa31(c,255,515,400); et(c,T,com+.3,`4${NBSP}250 kg`,430,165,54,BLEU); if(T>=tHi-.1) hippoCa31(c,820,515,320,-1); et(c,T,t1640,`1${NBSP}640 kg`,830,281,60,ROSE);
       if(T>=tCc){ c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.roundRect(50,548,956,145,36); c.fill(); c.stroke(); ligneTA(c,T,528,622,[[`4${NBSP}250`,tCc],['−',tCc+.2,J],[`1${NBSP}640`,tCc+.3],['=',tCc+.6],['?',tCc+.7,J]],112,{maxW:880}); } }
     else { /* 4 250 − 2 380, posée */
       ardoise(c); const rep=T>=a0-.12; const o=poseeCA(c,T,965,rep?135:170,['4250','2380'],{taille:rep?108:118,signe:'−',res:'1870',tRes:{u:a0c,d:b7,c:c8,m:d1},casses:[{r:'c',t:kC,v:'1'},{r:'d',t:b15,v:'15'},{r:'m',t:kM,v:'3'},{r:'c',t:c11,v:'11'}],lueurs:{u:dans(T,a0-.12,k1-.1),d:dans(T,k1-.1,k2-.1),c:dans(T,k2-.1,d3-.1),m:dans(T,d3-.1,e1870-.1)}});
       if(!rep){ if(T>=tComb) ecrire(c,'?',823,o.yRes,128*Math.min(1.06,zoom(T,tComb,.35)),RG); elephantCa31(c,235,305,370); et(c,T,q+.2,`4${NBSP}250 kg`,235,365,56,BLEU); rhinoCa31(c,235,582,300); et(c,T,q+.2,`2${NBSP}380 kg`,235,648,56,ROSE); }
       else { ligneTA(c,T,235,70,[['0',a0],['−',a0+.3,J],['0',a0b],['=',a0c],['0',a0c,U]],96,{maxW:430}); ligneTA(c,T,235,175,[['15',b15],['−',b15+.3,J],['8',b8],['=',b7],['7',b7,D]],96,{maxW:430}); ligneTA(c,T,235,280,[['11',c11],['−',c11+.3,J],['3',c3],['=',c8],['8',c8,C]],96,{maxW:430}); ligneTA(c,T,235,385,[['3',d3],['−',d3+.2,J],['2',d2],['=',d1],['1',d1,M4]],96,{maxW:430}); if(T>=e1870) ecrire(c,`1${NBSP}870 kg de plus`,528,505,82*Math.min(1.06,zoom(T,e1870,.35)),OK);
-        piegeTA(c,T,'A',95,600,[`2${NBSP}130${NBSP}: colonnes à l'envers`],LA,tCal,tEnv+.4,{taille:60,r:36,maxW:880}); piegeTA(c,T,'C',95,678,[`2${NBSP}970${NBSP}: rangs cassés, pas diminués`],LC,tOu,tCas+.4,{taille:54,r:36,maxW:845}); } }
+        piegeTA(c,T,'A',95,596,[`2${NBSP}130${NBSP}: colonnes à l'envers`],LA,tCal,tEnv+.4,{taille:60,r:33,maxW:880}); piegeTA(c,T,'C',95,678,[`2${NBSP}970${NBSP}: rangs cassés, pas diminués`],LC,tOu,tCas+.4,{taille:54,r:33,maxW:845}); } }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
