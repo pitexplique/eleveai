@@ -138,9 +138,9 @@ FILMS['addition-posee']=function(outils){
 
     if(T>=q1){ /* Q1 : tribunes et couloirs ; réponse : 9 230 m² */
       const tc=n1('Combien');
-      if(T<tc){ c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); tribuneCA42P(c,-120,700,395,4,66,(i,j)=>i<5?.5+.5*Math.sin(T*2+i*2+j):0); c.fillStyle='#ced4da'; c.fillRect(-120,412,1300,310); c.fillStyle='#868e96'; c.fillRect(-120,412,1300,8);
-        c.fillStyle='#495057'; c.beginPath(); c.roundRect(120,452,330,212,14); c.fill(); for(let k=0;k<4;k++){ c.fillStyle=k%2?'#adb5bd':'#f1f3f5'; c.beginPath(); c.moveTo(285-165+k*82,664); c.lineTo(285-165+(k+1)*82,664); c.lineTo(285-58+(k+1)*29,530); c.lineTo(285-58+k*29,530); c.closePath(); c.fill(); } c.fillStyle='#ffe066'; c.beginPath(); c.roundRect(252,470,66,14,7); c.fill(); 
-        gaspardCA42P(c,10,706,.5,T); et(n1('six'),nb('tribunes : 6 480 m²'),XG,60,54,BLEU); if(T>=n1('deux')) et(n1('deux'),nb('couloirs : 2 750 m²'),285,600,44,ORANGE,{maxW:400}); tab.maj(); return; }
+      if(T<tc){ c.fillStyle='#bfe3ff'; c.fillRect(-120,0,1300,720); tribuneCA42P(c,-120,700,395,4,58,(i,j)=>i<5?.5+.5*Math.sin(T*2+i*2+j):0); c.fillStyle='#ced4da'; c.fillRect(-120,412,1300,310); c.fillStyle='#868e96'; c.fillRect(-120,412,1300,8);
+        c.fillStyle='#495057'; c.beginPath(); c.roundRect(120,518,330,172,14); c.fill(); for(let k=0;k<4;k++){ c.fillStyle=k%2?'#adb5bd':'#f1f3f5'; c.beginPath(); c.moveTo(285-165+k*82,690); c.lineTo(285-165+(k+1)*82,690); c.lineTo(285-58+(k+1)*29,582); c.lineTo(285-58+k*29,582); c.closePath(); c.fill(); } c.fillStyle='#ffe066'; c.beginPath(); c.roundRect(252,536,66,14,7); c.fill(); 
+        gaspardCA42P(c,-20,706,.5,T); et(n1('six'),nb('tribunes : 6 480 m²'),XG,60,54,BLEU); if(T>=n1('deux')) et(n1('deux'),nb('couloirs : 2 750 m²'),285,467,44,ORANGE,{maxW:400}); tab.maj(); return; }
       ardoise(c);
       if(T<r1){ et(tc,nb('tribunes : 6 480 m²'),XG,56,48,BLEU); et(tc,nb('couloirs : 2 750 m²'),XG,140,48,ORANGE); const o=poseeCA42P(c,T,350,352,['6480','2750'],{t:88}); ecrire(c,'?',XG+25,o.yRes,96*Math.min(1.15,zoom(T,tc,.5)),'#ff8787'); for(let k=0;k<6;k++) siegeCA42P(c,-60+k*106,704,80,['#1c7ed6','#e03131','#f08c00'][k%3],.5+.5*Math.sin(T*2+k)); }
       else { const t0=p1('Zéro'), t8=p1('Huit'), t4=p1('Quatre'), t6=p1('Six'), tf=p1('Neuf',2), tA=P1('A'), tB=P1('B');

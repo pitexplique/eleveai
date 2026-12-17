@@ -119,7 +119,7 @@ FILMS['calcul-mental']=function(outils){
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ if(T>=n1('trottinette')) trottinetteCA41P(c,40,355,1.12); if(T>=n1('tente')) tenteCA41P(c,335,382,1.02);
         et(n1('cent'),'156 €',40,465,68,BLEU); et(n1('quatre-vingt-dix-neuf'),'99 €',335,465,68,ORANGE); et(n1('Combien'),`combien en tout${NBSP}?`,205,630,54,ROSE,{lueur:1}); }
-      else { trottinetteCA41P(c,-30,140,.5); ecrire(c,'156 €',105,95,54,CRAIE.blanc); tenteCA41P(c,290,150,.6); ecrire(c,'99 €',425,95,54,CRAIE.blanc);
+      else { trottinetteCA41P(c,-30,140,.5); ecrire(c,'156 €',117,95,50,CRAIE.blanc); tenteCA41P(c,298,150,.6); ecrire(c,'99 €',437,95,50,CRAIE.blanc);
         fo([[p1('cent'),'156'],[p1('plus'),' + '],[p1('cent',2),'100'],[p1('deux'),' = 256',ORANGE]],212,235,68,{maxW:540}); et(p1('un')-.05,'1 de trop',205,338,48,ORANGE);
         fo([[p1('trop'),'256'],[p1('trop'),' − 1'],[p1('deux',2),' = 255 €',VERT]],212,450,78,{maxW:540,lueur:T>=p1('deux',2)&&T<p1('oublie')?1:0});
         et(p1('oublie')-.1,'✗ A : 1 de trop',205,575,46,ROUGE); et(p1("l'ajoute")-.1,'✗ C : + 1 au lieu de − 1',205,665,46,ROUGE,{maxW:580}); }
@@ -133,7 +133,7 @@ FILMS['calcul-mental']=function(outils){
       if(T>=tf-.35){ pieceCA41P(c,-25,600,52,'2 €'); pieceCA41P(c,95,600,52,'2 €'); billetCA41P(c,275,600,210,'20 €'); } fo([[tf-.3,'4 + 20'],[tf,' = 24 €',VERT]],785,600,88,{lueur:T>=tf?1:0});
     } else if(T>=l2){
       const tb=m2('dix-neuf'), ta=m2('quatre-vingt-quatre'), t2=m2('quatre-vingt-quatre',2), tm=m2('moins'), tv=m2('vingt'), ts=m2('soixante-quatre'), tr=m2('rends'), tf=m2('soixante-cinq');
-      if(T>=m2('client')) chariotCA41P(c,90,200,1.3); et(ta,'84 €',90,395,74,BLEU); if(T>=m2('bon')) bonCA41P(c,90,565,300,160,T>=tb?'− 19 €':'');
+      if(T>=m2('client')) chariotCA41P(c,90,174,1.3); et(ta,'84 €',90,400,74,BLEU); if(T>=m2('bon')) bonCA41P(c,90,565,300,160,T>=tb?'− 19 €':'');
       fo([[ta,'84 € − 19 €',BLEU]],740,90,78); fo([[t2,'84'],[tm,' − '],[tv,'20'],[ts,' = 64',ORANGE]],740,255,96); et(m2('enlevé'),'1 de trop : je le rends',740,405,58,ORANGE); fo([[tr,'64 + 1'],[tf,' = 65 €',VERT]],740,570,104,{lueur:T>=tf?1:0});
     } else if(T>=l1){
       const t4=m1('quarante-sept'), t2=m1('vingt-neuf'), tp=m1('vingt-neuf',2), t30=m1('trente'), tq=m1('quarante-sept',2), ts=m1('soixante-dix-sept'), tj=m1('ajouté'), tf=m1('soixante-seize');
