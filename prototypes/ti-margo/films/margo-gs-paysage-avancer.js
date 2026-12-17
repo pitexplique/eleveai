@@ -61,7 +61,7 @@ FILMS['avancer']=function(outils){
       if(enR) arcsAV(c,T,fin&&T<t9f-.2?J5.slice(0,2):J5,9,-1,XQ,ORA); { const [x,y]=enR?sautsAV(T,J5,9,-1,XQ):[XQ(9),YN(9)-16]; if(T>=t9q-.4) pionAV(c,x,y,1.2); }
       if(!enR&&T>=tSurQ2) demandeCT(c,470,122,82,zoom(T,tSurQ2,.4)); if(enR&&n===3&&!fin) bulleNbGS(c,470,122,6,{r:88,z:zoom(T,J5[2],.4),lueur:1});
       tab.maj(); return; }
-    if(T>=q1){ const enR=T>=r1, n=enR?nbDitGS(T,J4):0, fin=enR&&T>=tSi-.1; if(T<tDeQ-.1) eliseAV(c,60,500,1.22,.3);
+    if(T>=q1){ const enR=T>=r1, n=enR?nbDitGS(T,J4):0, fin=enR&&T>=tSi-.1; if(T<tDeQ-.1) eliseAV(c,60,500,1.12,.3);
       platQ(k=>!enR?(k===4&&T>=t4q&&T<tDeQ?1:0):fin?(T>=t4f-.2?(k===4?1:k===8?.4:0):k===7&&T>=t7r-.1?1:k===8?.4:0):n===4&&k===8?1:0);
       if(T>=tDeQ-.1) deAV(c,60,122,200,4,n,{z:enR?1:zoom(T,tDeQ-.1,.4),lueur:!enR&&T>=t4d&&T<t4d+1.4?1:0});
       if(enR) arcsAV(c,T,J4,4,1,XQ,VERT); { const [x,y]=enR?sautsAV(T,J4,4,1,XQ):[XQ(4),YN(4)-16]; if(T>=t4q-.4) pionAV(c,x,y,1.2); }
