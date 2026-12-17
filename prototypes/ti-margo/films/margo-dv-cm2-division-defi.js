@@ -57,12 +57,12 @@ FILMS['division-defi']=function(outils){
     const enR=T>=r&&T<com;
     if(T<q){ laguneDV37(c,T,230); for(let k=0;k<5;k++) pelicanDV37(c,95+k*203,395,.97,T,{poisson:T>=m0('pêché')}); if(T>=m0('cent')){ let i=0; [25,23,21,19,17,15,15].forEach((n,j)=>{ for(let k=0;k<n;k++,i++) poissonDV37(c,XG+(k-(n-1)/2)*38+Math.sin(i*7)*3,690-j*24+Math.cos(i*5)*3,42,i,Math.sin(i*3)*.25); }); }
       et(m0('pélicans'),'5 pélicans',250,75,62,BLEU); et(m0('cent'),T>=m0('poissons')?'135 poissons':'135',740,75,66,ROSE,{lueur:1}); et(m0('autant'),'autant chacun',XG,470,50,ORANGE); tab.maj(); return; }
-    if(T>=com){ laguneDV37(c,T,180); for(let k=0;k<5;k++) pelicanDV37(c,95+k*203,400,.97,T); et(mc('toi'),`À toi${NBSP}!`,XG,68,58,ORANGE); if(T>=mc('six')) for(let k=0;k<5;k++){ repasDV37(c,108+k*210,485,150); et(mc('six'),'6 repas',108+k*210,564,42,BLEU); } et(mc('repas'),'1 repas = 9 poissons',XG,165,52,ORANGE); et(mc('repas'),`combien de poissons en tout${NBSP}?`,XG,660,56,ROSE,{lueur:1,maxW:900}); tab.maj(); return; }
+    if(T>=com){ laguneDV37(c,T,180); for(let k=0;k<5;k++) pelicanDV37(c,95+k*203,402,.93,T); et(mc('toi'),`À toi${NBSP}!`,XG,68,58,ORANGE); if(T>=mc('six')) for(let k=0;k<5;k++){ repasDV37(c,116+k*206,478,145); et(mc('six'),'6 repas',116+k*206,549,36,BLEU); } et(mc('repas'),'1 repas = 9 poissons',XG,165,52,ORANGE); et(mc('repas'),`combien de poissons en tout${NBSP}?`,XG,646,52,ROSE,{lueur:1,maxW:900}); tab.maj(); return; }
     if(!enR){ laguneDV37(c,T,150); for(let k=0;k<5;k++) pelicanDV37(c,92+k*135,375,.68,T); et(q,'135 poissons pour 5 pélicans',XG,68,56,BLEU); if(T>=mq('neuf')) repasDV37(c,895,335,270); et(mq('neuf'),'1 repas = 9 poissons',690,500,54,ORANGE); et(mq('Combien'),`chaque pélican : ? repas`,XG,640,58,ROSE,{lueur:1,maxW:900}); tab.maj(); return; }
     laguneDV37(c,T,130); const t27=mr('vingt-sept'), tv=mr('Vingt-sept',2), t3=mr('trois'), tX=mr('compte')-.2;
     fo([[mr('Cent'),'135'],[mr('divisé'),' ÷ '],[mr('cinq'),'5'],[t27,' = 27 poissons chacun',ORANGE]],XG,62,62,{maxW:1010}); for(let k=0;k<5;k++){ pelicanDV37(c,112+k*203,262,.72,T,{lueur:T>=t27&&T<tv?1:0}); if(T>=t27) et(t27,'27',104+k*203,312,44,ORANGE); }
-    fo([[tv,'27'],[mr('divisé',2),' ÷ '],[mr('neuf'),'9'],[t3,' = 3 repas',VERT]],XG,415,74,{lueur:T>=t3&&T<tX?1:0}); if(T>=mr('neuf')) for(let k=0;k<3;k++) if(T>=mr('neuf')+k*.2) repasDV37(c,255+k*273,545,205,{lueur:T>=t3&&T<tX?1:0});
-    et(tX,'✗ A : repas des 5 ensemble',270,667,44,ROUGE,{maxW:510}); et(mr("s'arrête")-.2,'✗ B : étape 2 oubliée',800,667,41,ROUGE,{maxW:490});
+    fo([[tv,'27'],[mr('divisé',2),' ÷ '],[mr('neuf'),'9'],[t3,' = 3 repas',VERT]],XG,426,70,{lueur:T>=t3&&T<tX?1:0}); if(T>=mr('neuf')) for(let k=0;k<3;k++) if(T>=mr('neuf')+k*.2) repasDV37(c,255+k*273,558,186,{lueur:T>=t3&&T<tX?1:0});
+    et(tX,'✗ A : 135 ÷ 9',265,664,44,ROUGE); et(mr("s'arrête")-.2,'✗ B : étape 2 oubliée',770,664,44,ROUGE,{maxW:490});
     tab.maj();
   }
 
