@@ -97,7 +97,7 @@ FILMS['probleme-une-etape']=function(outils){
   const phraseQ=[ph('Combien pèse',mq('Combien'),mq('pèse',2)),ph(`le zèbre${NBSP}?`,mq('zèbre',2)-.2,mq('zèbre',2))], choix=['300'+KG,`7${NBSP}500${KG}`,`1${NBSP}495${KG}`];
   const rep=[ph(`1${NBSP}500 ÷ 5 = 300`,mr('Mille'),mr('divisé'),mr('cinq',1),mr('trois')),ph(`Le zèbre${NBSP}: 300${KG}`,mr('kilos'))];
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`1${NBSP}500${KG}, 5 fois plus<br>qu'un zèbre&nbsp;!`,ardoiseMini([[`1${NBSP}500${KG}`,'#ffd43b'],['le zèbre&nbsp;?','#ff8787']]));
+  poserMiniature(outils,q-.3,`1${NBSP}500${KG}, 5 fois plus<br>qu'un zèbre&nbsp;!`,ardoiseMini([[`1${NBSP}500${KG}`,'#ffd43b'],['× ou ÷&nbsp;?','#ff8787']]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"L'hippopotame",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],

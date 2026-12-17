@@ -92,7 +92,7 @@ FILMS['choisir-operation']=function(outils){
   const phraseQ=[ph(`Quel calcul${NBSP}?`,mq('Quel'),mq('calcul')),ph('18 fruits, 7 jours',mq('fruits'),mq('fruits'),mq('sept'),mq('jours'))], choix=[`18${NBSP}+${NBSP}7`,`18${NBSP}÷${NBSP}7`,`18${NBSP}×${NBSP}7`];
   const rep=[ph('18 × 7 = 126',mr('multiplie')-.3,mr('multiplie')-.3,mr('multiplie')-.3,mr('Cent'))];
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`18 fruits par jour,<br>7 jours&nbsp;: quel calcul&nbsp;?`,ardoiseMini([['+ − ×','#ffd43b'],['÷ ?','#ff8787']]));
+  poserMiniature(outils,q-.3,`7 jours de 18 fruits&nbsp;:<br>quel calcul&nbsp;?`,ardoiseMini([['+ − ×','#ffd43b'],['÷ ?','#ff8787']]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le toucan",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
