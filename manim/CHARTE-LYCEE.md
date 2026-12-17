@@ -47,7 +47,9 @@ LaTeX y sont très nettes. Mais c'est éblouissant une fois projeté.
 2. **Le pied de page nomme le métier** pendant toute la vidéo (fil « Les maths des métiers »).
 3. **Sobre, pas de dessin animé.** Pas de personnage qui parle : la voix est celle de Frédéric (synthèse), le héros est
    le lycéen « dans cinq ans ».
-4. **Ti Margo est une signature.** Un margouillat dessiné sur le mur, en haut à droite, IMMOBILE. Il ne bouge qu'UNE
+4. **Ti Margo est une signature.** ⛔ Depuis le 17/12/2026 (Frédéric : « je préfère Ti Margo pour le lycée », « Oui,
+   partout ») : le VRAI Ti Margo au crayon, petit, en haut à droite, IMMOBILE. Le margouillat dessiné vu de dessus ne
+   reste que dans les séries déjà rendues (primitives et intégrales, Python : `MARGO_LYCEE=dessin`). Il ne bouge qu'UNE
    fois par vidéo, à l'instant clé (l'erreur classique, l'idée qui débloque) : `margo_court` puis `margo_rentre`.
    Aucun titre ne passe dessous (largeur des titres ≤ 10,2 unités).
 5. **Une notion de lycée = la ou les vidéos ET un simulateur** où l'élève agit sur le dessin (05/12, modèle
@@ -70,7 +72,7 @@ LaTeX y sont très nettes. Mais c'est éblouissant une fois projeté.
 3. 2 à 4 écrans de méthode animée, une idée par écran ; le théorème encadré.
 4. 2 à 3 questions-pauses (QCM A/B/C, bonne réponse au hasard, compte à rebours, « mets pause »).
 5. Retour au métier : la réponse chiffrée à son problème.
-6. Le piège classique (c'est là que le margouillat bouge).
+6. Le piège classique (c'est là que Ti Margo bouge).
 7. « Au bac » : la rédaction attendue, en quelques lignes.
 8. Défi + correction.
 9. « Ce que tu as appris », titre en haut et centré.

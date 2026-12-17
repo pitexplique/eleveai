@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+__import__("os").environ.setdefault("MARGO_LYCEE", "dessin")  # série rendue avec le margouillat dessiné (07-08/12) : voir CHARTE-LYCEE.md
 from lycee_commun import *  # noqa: E402,F401,F403
 from lycee_commun import _muet  # noqa: E402
 

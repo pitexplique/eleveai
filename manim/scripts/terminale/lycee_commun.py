@@ -8,8 +8,8 @@
 # l'audit de synchro et les questions-pauses) :
 #   · le fond : un papier quadrillé clair, plus le noir ;
 #   · l'encre : bleu nuit pour tout, UN seul accent orange, le vert pour « c'est juste » ;
-#   · Ti Margo devient une SIGNATURE : un margouillat DESSINÉ, posé sur le mur en haut à
-#     droite, immobile. Il ne bouge qu'UNE fois par vidéo, à l'instant clé (`margo_court`,
+#   · Ti Margo devient une SIGNATURE : le VRAI Ti Margo au crayon (17/12 ; avant, un margouillat
+#     dessiné, voir MARGO_LYCEE), petit, en haut à droite, immobile. Il ne bouge qu'UNE fois par vidéo, à l'instant clé (`margo_court`,
 #     puis `margo_rentre`) ;
 #   · le fil « Les maths des métiers » : le pied de page nomme le métier.
 # ⛔ Exception assumée à REGLES.md (fond noir, couleurs de charte.py, mascotte PNG en bas à
@@ -34,6 +34,8 @@ if _MIKTEX.is_dir() and str(_MIKTEX) not in os.environ.get("PATH", ""):
 
 from exp_commun import *  # noqa: E402,F401,F403
 from exp_commun import ExpBase, Graphe, formule  # noqa: E402
+from mascotte import TI_MARGO  # noqa: E402
+from PIL import Image  # noqa: E402
 from signes_expression_2de import CEINTURES  # noqa: E402
 
 PAPIER = "#f7f3e8"
@@ -68,6 +70,13 @@ if STYLE_LYCEE == "ardoise":
     MARGO_CORPS, MARGO_TRAIT = "#93b25a", "#c7dba0"
 MARGO_PLACE = (5.95, 2.95)      # le mur, en haut à droite
 MARGO_ANGLE = 25 * DEGREES
+# ⛔ 17/12/2026, Frédéric : « je préfère Ti Margo pour le lycée », « Oui, partout » : le VRAI Ti Margo au crayon
+# (mascotte.py, le même que dans le coach), petit et immobile en haut à droite. Les séries déjà rendues gardent
+# le margouillat dessiné, pour qu'une correction ne change pas de style : le carnet clair (primitives et
+# intégrales) d'office, la série Python par MARGO_LYCEE=dessin (python_commun.py).
+MARGO_LYCEE = os.environ.get("MARGO_LYCEE", "dessin" if STYLE_LYCEE == "clair" else "vrai")
+MARGO_VRAI = MARGO_LYCEE != "dessin"
+MARGO_VRAI_PLACE, MARGO_VRAI_H = (6.1, 3.2), 1.1     # entre 2,65 et 3,75 : au-dessus du compte à rebours (2,44)
 TITRE_LARG = 10.2              # un titre ne passe jamais sous le margouillat
 POLICE = "Segoe UI"            # l'écriture du carnet : une linéale, comme le prototype
 Text.set_default(font=POLICE)
@@ -155,6 +164,17 @@ def margouillat(s=1.0):
     return _muet(g.scale(s))
 
 
+def ti_margo_vrai(h=MARGO_VRAI_H):
+    """Le vrai Ti Margo au crayon, sans les marges vides du PNG, haut de `h`."""
+    img = Image.open(TI_MARGO).convert("RGBA")
+    img = img.crop(img.getchannel("A").getbbox())
+    px = round(h * config.pixel_height / config.frame_height)     # réduite à sa taille d'écran : sinon elle crénelle
+    img = img.resize((round(px * img.width / img.height), px), Image.LANCZOS)
+    m = ImageMobject(np.array(img))
+    m.height = h
+    return _muet(m)
+
+
 class CompteAReboursClair(VGroup):
     """L'anneau du compte à rebours, à l'encre (même principe que CompteARebours)."""
 
@@ -198,7 +218,8 @@ class LyceeBase(ExpBase):
         pied.move_to(P(0, -3.42)).align_to(P(-6.6, 0), LEFT)
         self.add(_muet(pied))
         if getattr(self, "_margo", None) is None:
-            self._margo = margouillat().rotate(MARGO_ANGLE).move_to(P(*MARGO_PLACE))
+            self._margo = (ti_margo_vrai().move_to(P(*MARGO_VRAI_PLACE)) if MARGO_VRAI
+                           else margouillat().rotate(MARGO_ANGLE).move_to(P(*MARGO_PLACE)))
         self.add(self._margo)
         self.bring_to_front(self._margo)
 
@@ -219,9 +240,14 @@ class LyceeBase(ExpBase):
         return self._margo
 
     def margo_court(self, vers, angle=None, run_time=1.4):
-        """L'instant clé : le margouillat court se poser près de `vers` (un point)."""
+        """L'instant clé : Ti Margo va se poser près de `vers` (un point). `angle` : le dessin seulement."""
         m = self._margo
         self.bring_to_front(m)
+        if MARGO_VRAI:                         # debout : il ne tourne pas, il arrive puis hoche la tête une fois
+            self.play(m.animate(rate_func=smooth).move_to(vers), run_time=run_time + 0.35)
+            for a in (0.08, -0.16, 0.08):
+                self.play(Rotate(m, a, about_point=m.get_bottom()), run_time=0.12)
+            return
         d = np.array(vers) - m.get_center()
         cap = np.arctan2(d[1], d[0]) if angle is None else angle
         self.play(m.animate.shift(0.45 * d / np.linalg.norm(d)), run_time=0.15)   # il quitte le coin avant de tourner (la queue ne sort pas du cadre)
@@ -233,6 +259,9 @@ class LyceeBase(ExpBase):
 
     def margo_rentre(self, run_time=1.2):
         m = self._margo
+        if MARGO_VRAI:
+            self.play(m.animate(rate_func=smooth).move_to(P(*MARGO_VRAI_PLACE)), run_time=run_time + 0.5)
+            return
         d = np.array(P(*MARGO_PLACE)) - m.get_center()
         cap = np.arctan2(d[1], d[0])
         self.play(Rotate(m, cap - self._margo_cap, about_point=m.get_center()), run_time=0.25)
@@ -524,4 +553,5 @@ class EssaiStyleLycee(LyceeBase):
         cartes[0].set_opacity(0.3)
         cartes[1].set_opacity(0.3)
         self.add(self.col(Text("L'arrivée moins le départ.", font_size=30, color=VERT_L, weight=BOLD), cartes.get_bottom()[1] - 0.45))
-        self._margo.rotate(-115 * DEGREES).move_to(b[0].get_right() + RIGHT * 0.32 + UP * 0.25)
+        if not MARGO_VRAI:
+            self._margo.rotate(-115 * DEGREES).move_to(b[0].get_right() + RIGHT * 0.32 + UP * 0.25)
