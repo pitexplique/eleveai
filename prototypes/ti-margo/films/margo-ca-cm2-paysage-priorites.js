@@ -120,7 +120,7 @@ FILMS['priorites']=function(outils){
       if(!rep){ const tc=n1('huit',2); if(T>=n1('Huit')) for(let k=0;k<8;k++) pileCA46P(c,-54+k*74,110,1,66,{drap:1}); et(n1('draps'),'8 draps',205,175,48,BLEU);
         if(T>=n1('cinq')) for(let k=0;k<5;k++) pileCA46P(c,-36+k*120,420,6,104,{drap:1}); et(n1('piles'),T>=n1('six')?'5 piles de 6':'5 piles',205,485,48,ORANGE);
         calculCA46P(c,T,[[tc,'8'],[n1('plus',2),' + '],[n1('cinq',2),'5'],[n1('fois'),' × '],[n1('six',2),'6'],[n1('Combien'),' = ?',ROSE]],210,617,82,{lueur:1,maxW:540}); }
-      else { const t30=p1('trente'), tm=p1('multiplication'); for(let k=0;k<8;k++) pileCA46P(c,-72+k*30,118,1,27,{drap:1}); ecrire(c,'+',190,108,50,CRAIE.blanc); for(let k=0;k<5;k++) pileCA46P(c,240+k*60,122,6,52,{drap:1,lueur:T>=tm&&T<p1('Huit')?.9:0});
+      else { const t30=p1('trente'), tm=p1('multiplication'); for(let k=0;k<8;k++) pileCA46P(c,-58+(k%4)*58,k<4?88:120,1,50,{drap:1}); ecrire(c,'+',174,96,50,CRAIE.blanc); for(let k=0;k<5;k++) pileCA46P(c,240+k*60,122,6,52,{drap:1,lueur:T>=tm&&T<p1('Huit')?.9:0});
         const g=calculCA46P(c,T,[[r1,'8'],[r1,' + '],[r1,'5'],[r1,' × '],[r1,'6']],145,235,76,{anneaux:[[tm,2,4]]}); descenteCA46P(c,T,t30-.3,g.R[0],308,360);
         calculCA46P(c,T,[[p1('Huit'),'8'],[p1('plus'),' + '],[t30,'30',ORANGE],[p1('trente-huit'),' = 38',VERT]],205,432,76,{sous:[2,g.R[0]],lueur:T>=p1('trente-huit')&&T<p1('commence')?1:0});
         et(p1('commence')-.1,'✗ B : 8 + 5 d\'abord',205,577,46,ROUGE); et(p1('ajoute')-.1,'✗ C : tout ajouté',205,667,46,ROUGE); }
