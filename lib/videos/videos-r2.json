@@ -28923,5 +28923,113 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_defi&display=simple"
+ },
+ "margo-dv-cm2-division-reste": {
+  "fichier": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-paysage-miniature.vignette.webp",
+  "titre": "Les bouteilles de la trieuse : le reste d'une division — Ti Margo — épisode 35 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_reste&display=simple"
+ },
+ "margo-dv-cm2-division-reste-short": {
+  "fichier": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-short.mp4",
+  "poster": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-short-miniature.vignette.webp",
+  "titre": "Le bobsleigh : le reste d'une division — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_reste&display=simple"
+ },
+ "margo-dv-cm2-probleme-division": {
+  "fichier": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-paysage-miniature.vignette.webp",
+  "titre": "Les pneus du garagiste : problèmes de division — Ti Margo — épisode 36 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_probleme&display=simple"
+ },
+ "margo-dv-cm2-probleme-division-short": {
+  "fichier": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-short.mp4",
+  "poster": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-short-miniature.vignette.webp",
+  "titre": "Les marmottes : problèmes de division — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_probleme&display=simple"
+ },
+ "margo-dv-cm2-division-defi": {
+  "fichier": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-paysage-miniature.vignette.webp",
+  "titre": "Le courrier de la concierge : un défi de division — Ti Margo — épisode 37 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_defi&display=simple"
+ },
+ "margo-dv-cm2-division-defi-short": {
+  "fichier": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-short-miniature.vignette.webp",
+  "titre": "Les pélicans : un défi de division — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_defi&display=simple"
+ },
+ "margo-dv-cm2-diviser-4-8": {
+  "fichier": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-paysage-miniature.vignette.webp",
+  "titre": "Le beurre de la crémière : diviser par 4 ou par 8 — Ti Margo — épisode 38 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_diviser_4_8&display=simple"
+ },
+ "margo-dv-cm2-diviser-4-8-short": {
+  "fichier": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-short.mp4",
+  "poster": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-short-miniature.vignette.webp",
+  "titre": "Le poulpe : diviser par 4 ou par 8 — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_diviser_4_8&display=simple"
+ },
+ "margo-dv-cm2-moitie-impair": {
+  "fichier": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-paysage-miniature.vignette.webp",
+  "titre": "Les trajets du chauffeur de taxi : la moitié d'un nombre impair — Ti Margo — épisode 39 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_impair&display=simple"
+ },
+ "margo-dv-cm2-moitie-impair-short": {
+  "fichier": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-short.mp4",
+  "poster": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-short-miniature.vignette.webp",
+  "titre": "Le curling : la moitié d'un nombre impair — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_impair&display=simple"
+ },
+ "margo-dv-cm2-moitie-decimal": {
+  "fichier": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-paysage-miniature.vignette.webp",
+  "titre": "Le puits de la foreuse : la moitié d'un décimal — Ti Margo — épisode 40 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_decimal&display=simple"
+ },
+ "margo-dv-cm2-moitie-decimal-short": {
+  "fichier": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-short.mp4",
+  "poster": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-short-miniature.vignette.webp",
+  "titre": "La loutre de mer : la moitié d'un décimal — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_decimal&display=simple"
  }
 }

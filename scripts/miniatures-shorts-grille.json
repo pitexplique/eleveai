@@ -10911,5 +10911,155 @@
       1015,
       700
     ]
+  },
+  "margo-dv-cm2-division-reste-short": {
+    "question": [
+      "27 athlètes,",
+      "4 par bob :"
+    ],
+    "accroche": "COMBIEN DE BOBS ?",
+    "calcul": [
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-probleme-division-short": {
+    "question": [
+      "180 jours de sommeil,",
+      "30 jours par mois :"
+    ],
+    "accroche": "COMBIEN DE MOIS ?",
+    "calcul": [
+      [
+        "150 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 400 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-division-defi-short": {
+    "question": [
+      "5 pélicans, 135 poissons,",
+      "9 poissons par repas :"
+    ],
+    "accroche": "REPAS DE CHACUN ?",
+    "calcul": [
+      [
+        "15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "27 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-diviser-4-8-short": {
+    "question": [
+      "1 600 ventouses,",
+      "8 bras :"
+    ],
+    "accroche": "COMBIEN PAR BRAS ?",
+    "calcul": [
+      [
+        "200 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 592 ?",
+        "jaune",
+        110
+      ],
+      [
+        "400 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-moitie-impair-short": {
+    "question": [
+      "Une piste de 45 m,",
+      "arrêt à la moitié :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "22,5 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "22 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "23 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-dv-cm2-moitie-decimal-short": {
+    "question": [
+      "5,6 kg par jour,",
+      "la moitié le matin :"
+    ],
+    "accroche": "COMBIEN DE KILOS ?",
+    "calcul": [
+      [
+        "2,3 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,8 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "2,5 kg ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

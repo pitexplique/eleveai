@@ -183765,6 +183765,848 @@
         "corps-sante",
         "sport"
       ]
+    },
+    {
+      "id": "margo-dv-cm2-division-reste",
+      "pas_avant": "2029-01-12",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_reste",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-paysage-miniature.png",
+      "titre": "Les bouteilles de la trieuse : le reste d'une division — Ti Margo — épisode 35 · Maths CM2",
+      "accroche": "Chloé est trieuse : au centre de tri, elle sépare le plastique, le carton et le métal pour qu'on les recycle. Elle range aussi 50 bouteilles en verre dans des caisses de 6.\n\nDans cette vidéo :\n• le reste est toujours plus petit que le diviseur : 50 = 6 × 8 + 2\n• pour tout ranger, il faut souvent un groupe de plus\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_reste&display=simple\n\n🦎 Épisode 35 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bouteilles de la trieuse"
+        ],
+        [
+          "00:10",
+          "50 bouteilles, caisses de 6"
+        ],
+        [
+          "00:24",
+          "Caisses pleines, ou tout ranger ?"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reste d'une division",
+        "division avec reste",
+        "quotient",
+        "interpréter le reste",
+        "trieuse",
+        "recyclage",
+        "tri",
+        "bobsleigh",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Chloé range 38 canettes dans des sacs de 5. Combien de sacs faut-il pour tout ranger ?",
+          "choix": [
+            "7",
+            "8",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "38 divisé par 5 : 7, il reste 3. 7 sacs pleins, et 1 sac de plus pour les 3 dernières : 8. A oublie les 3 canettes, et C donne le reste !"
+        },
+        {
+          "t": "01:28",
+          "question": "Chloé empile 45 cartons pliés, par piles de 8. Combien de piles complètes ?",
+          "choix": [
+            "5",
+            "360",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "45 divisé par 8 : 5, il reste 5. 5 piles complètes : la 6e n'aurait que 5 cartons. B multiplie, et C compte une pile pas finie !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-division-reste-short",
+      "pas_avant": "2029-01-12",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_reste",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-division-reste",
+      "fichier": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-short.mp4",
+      "miniature": "cm2/maths/ti-margo/35-cm2-division-reste/eleveai-maths-margo-dv-cm2-division-reste-short-miniature.png",
+      "titre": "Le bobsleigh : le reste d'une division — CM2 #Shorts",
+      "accroche": "Au bobsleigh, on descend à 4 dans un bob. Aujourd'hui, nous sommes 27 athlètes !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pour 30 athlètes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_reste&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #cm2",
+      "tags": [
+        "reste d'une division",
+        "division avec reste",
+        "quotient",
+        "interpréter le reste",
+        "trieuse",
+        "recyclage",
+        "tri",
+        "bobsleigh",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Au bobsleigh, on descend à 4 dans un bob. Aujourd'hui, nous sommes 27 athlètes ! Combien de bobs faut-il pour que tout le monde descende en même temps ?",
+          "choix": [
+            "6",
+            "3",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "27 divisé par 4 : 6, il reste 3. 6 bobs pleins, et 1 de plus pour les 3 derniers : 7 ! A laisse 3 athlètes en haut, et B donne le reste."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-probleme-division",
+      "pas_avant": "2029-01-13",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_probleme",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-paysage-miniature.png",
+      "titre": "Les pneus du garagiste : problèmes de division — Ti Margo — épisode 36 · Maths CM2",
+      "accroche": "Malik est garagiste : il répare les voitures et les camions, et il change leurs pneus. Il a reçu 148 pneus neufs, et une voiture en prend 4.\n\nDans cette vidéo :\n• partager, répartir, faire des groupes : je divise\n• je vérifie par une multiplication : 37 × 4 = 148\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_probleme&display=simple\n\n🦎 Épisode 36 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pneus du garagiste"
+        ],
+        [
+          "00:24",
+          "Les mots qui annoncent une division"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de division",
+        "partager",
+        "répartir",
+        "combien de groupes",
+        "garagiste",
+        "pneus",
+        "marmotte",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Malik a payé 960 € pour 8 pneus identiques. Combien d'euros coûte un pneu ?",
+          "choix": [
+            "952",
+            "7 680",
+            "120"
+          ],
+          "reponse": 2,
+          "explication": "Le prix total partagé entre 8 pneus : 960 ÷ 8 = 120, donc 120 €, car 8 × 120 = 960. A soustrait, et B multiplie !"
+        },
+        {
+          "t": "01:22",
+          "question": "Un camion a 6 pneus. Avec 90 pneus, combien de camions Malik peut-il équiper ?",
+          "choix": [
+            "15",
+            "540",
+            "84"
+          ],
+          "reponse": 0,
+          "explication": "Des groupes de 6 : 90 ÷ 6 = 15 camions, car 6 × 15 = 90. B multiplie, et C soustrait !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-probleme-division-short",
+      "pas_avant": "2029-01-13",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-probleme-division",
+      "fichier": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-short.mp4",
+      "miniature": "cm2/maths/ti-margo/36-cm2-probleme-division/eleveai-maths-margo-dv-cm2-probleme-division-short-miniature.png",
+      "titre": "Les marmottes : problèmes de division — CM2 #Shorts",
+      "accroche": "Les marmottes dorment tout l'hiver : environ 180 jours !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un ours dort parfois 90 jours. Combien de mois ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #cm2",
+      "tags": [
+        "problème de division",
+        "partager",
+        "répartir",
+        "combien de groupes",
+        "garagiste",
+        "pneus",
+        "marmotte",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Les marmottes dorment tout l'hiver : environ 180 jours ! Un mois, c'est à peu près 30 jours. Combien de mois dorment-elles ?",
+          "choix": [
+            "150",
+            "6",
+            "5 400"
+          ],
+          "reponse": 1,
+          "explication": "Combien de fois 30 dans 180 ? 6 fois, car 30 × 6 = 180. 6 mois de sommeil ! A soustrait, et C multiplie."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-division-defi",
+      "pas_avant": "2029-01-14",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-paysage-miniature.png",
+      "titre": "Le courrier de la concierge : un défi de division — Ti Margo — épisode 37 · Maths CM2",
+      "accroche": "Lucie est concierge : elle nettoie l'immeuble, change les ampoules et distribue le courrier. Aujourd'hui, un défi en deux étapes : 96 lettres le matin, 84 l'après-midi, à ranger en paquets de 12.\n\nDans cette vidéo :\n• je découpe le défi en étapes, et je choisis l'opération à chaque étape\n• je vérifie par une multiplication : 12 × 15 = 180\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_defi&display=simple\n\n🦎 Épisode 37 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le courrier de la concierge"
+        ],
+        [
+          "00:12",
+          "Étape 1 : 96 + 84"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de division",
+        "problème à étapes",
+        "deux étapes",
+        "vérifier une division",
+        "concierge",
+        "courrier",
+        "lettres",
+        "pélican",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Lucie glisse 3 journaux dans chacune des 120 boîtes aux lettres. Les journaux arrivent par paquets de 40. Combien de paquets lui faut-il ?",
+          "choix": [
+            "9",
+            "3",
+            "360"
+          ],
+          "reponse": 0,
+          "explication": "D'abord les journaux : 120 × 3 = 360. Puis les paquets : 360 ÷ 40 = 9. B oublie la première étape, et C oublie la deuxième !"
+        },
+        {
+          "t": "01:21",
+          "question": "Lucie achète 9 grosses ampoules à 15 € l'une. 3 immeubles partagent la dépense, la même part chacun. Combien d'euros paie un immeuble ?",
+          "choix": [
+            "135",
+            "45",
+            "405"
+          ],
+          "reponse": 1,
+          "explication": "D'abord la dépense : 9 × 15 = 135. Puis la part : 135 ÷ 3 = 45, donc 45 €. A s'arrête à la première étape, et C multiplie au lieu de diviser !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-division-defi-short",
+      "pas_avant": "2029-01-14",
+      "notionId": "division",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "division_defi",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-division-defi",
+      "fichier": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/37-cm2-division-defi/eleveai-maths-margo-dv-cm2-division-defi-short-miniature.png",
+      "titre": "Les pélicans : un défi de division — CM2 #Shorts",
+      "accroche": "5 pélicans ont pêché 135 poissons, autant chacun.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de poissons faut-il pour que chaque pélican fasse 6 repas ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=division&microId=division_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #division #cm2",
+      "tags": [
+        "défi de division",
+        "problème à étapes",
+        "deux étapes",
+        "vérifier une division",
+        "concierge",
+        "courrier",
+        "lettres",
+        "pélican",
+        "division",
+        "diviser",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "5 pélicans ont pêché 135 poissons, autant chacun. Un pélican mange 9 poissons par repas. Combien de repas pour chaque pélican ?",
+          "choix": [
+            "15",
+            "27",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "135 ÷ 5 = 27 poissons chacun, puis 27 ÷ 9 = 3 repas ! A compte les repas des 5 ensemble, et B s'arrête aux poissons."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-diviser-4-8",
+      "pas_avant": "2029-01-15",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_diviser_4_8",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-paysage-miniature.png",
+      "titre": "Le beurre de la crémière : diviser par 4 ou par 8 — Ti Margo — épisode 38 · Maths CM2",
+      "accroche": "Agathe est crémière : elle vend le lait, la crème, les œufs et le beurre, qu'elle coupe à la demande.\n\nDans cette vidéo :\n• ÷ 4 : je prends la moitié de la moitié\n• ÷ 8 : je prends trois fois la moitié : 240, 120, 60, 30\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_diviser_4_8&display=simple\n\n🦎 Épisode 38 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le beurre de la crémière"
+        ],
+        [
+          "00:23",
+          "240 ÷ 8 : trois fois la moitié"
+        ],
+        [
+          "00:36",
+          "Pourquoi ça marche ?"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diviser par 4",
+        "diviser par 8",
+        "moitié de la moitié",
+        "astuce de calcul",
+        "crémière",
+        "beurre",
+        "œufs",
+        "poulpe",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Agathe range 136 pots de crème sur 4 étagères, autant sur chacune. Combien de pots par étagère ?",
+          "choix": [
+            "68",
+            "34",
+            "132"
+          ],
+          "reponse": 1,
+          "explication": "La moitié de 136, c'est 68 ; la moitié de 68, c'est 34. A ne prend qu'une moitié, et C soustrait !"
+        },
+        {
+          "t": "01:26",
+          "question": "Une motte de 400 g de beurre est coupée en 8 parts égales. Combien de grammes par part ?",
+          "choix": [
+            "100",
+            "200",
+            "50"
+          ],
+          "reponse": 2,
+          "explication": "Trois fois la moitié : 200, puis 100, puis 50 g. A s'arrête à deux moitiés, et B à une seule !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-diviser-4-8-short",
+      "pas_avant": "2029-01-15",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_diviser_4_8",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-diviser-4-8",
+      "fichier": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-short.mp4",
+      "miniature": "cm2/maths/ti-margo/38-cm2-diviser-4-8/eleveai-maths-margo-dv-cm2-diviser-4-8-short-miniature.png",
+      "titre": "Le poulpe : diviser par 4 ou par 8 — CM2 #Shorts",
+      "accroche": "Un poulpe a 8 bras, et à peu près 1 600 ventouses, autant sur chaque bras !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un poulpe géant a 2 000 ventouses. Combien par bras ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_diviser_4_8&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "diviser par 4",
+        "diviser par 8",
+        "moitié de la moitié",
+        "astuce de calcul",
+        "crémière",
+        "beurre",
+        "œufs",
+        "poulpe",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Un poulpe a 8 bras, et à peu près 1 600 ventouses, autant sur chaque bras ! Combien de ventouses sur un bras ?",
+          "choix": [
+            "200",
+            "1 592",
+            "400"
+          ],
+          "reponse": 0,
+          "explication": "Trois fois la moitié : 800, puis 400, puis 200 ventouses par bras ! B soustrait, et C s'arrête à deux moitiés."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-moitie-impair",
+      "pas_avant": "2029-01-16",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_moitie_impair",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-paysage-miniature.png",
+      "titre": "Les trajets du chauffeur de taxi : la moitié d'un nombre impair — Ti Margo — épisode 39 · Maths CM2",
+      "accroche": "Paul est chauffeur de taxi : il charge les valises et conduit ses clients à la gare, à l'hôpital ou à la maison. Un aller-retour fait 37 km : combien fait l'aller ?\n\nDans cette vidéo :\n• la moitié d'un nombre impair finit toujours par ,5\n• je coupe en deux morceaux : 37 = 36 + 1. La moitié : 18 + 0,5 = 18,5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_impair&display=simple\n\n🦎 Épisode 39 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les trajets du chauffeur de taxi"
+        ],
+        [
+          "00:10",
+          "La moitié de 37"
+        ],
+        [
+          "00:29",
+          "Impair : la moitié finit par ,5"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "moitié d'un nombre impair",
+        "nombre impair",
+        "diviser par 2",
+        "virgule cinq",
+        "chauffeur de taxi",
+        "taxi",
+        "curling",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Une course coûte 15 €. 2 clients la partagent, la même part chacun. Combien d'euros paie chaque client ?",
+          "choix": [
+            "7",
+            "8",
+            "7,5"
+          ],
+          "reponse": 2,
+          "explication": "15 = 14 + 1. La moitié : 7 + 0,5 = 7,5. Chacun paie 7,5 €. A oublie 0,5, et B ferait 16 € en tout !"
+        },
+        {
+          "t": "01:29",
+          "question": "Un autre aller-retour fait 53 km. Combien de kilomètres fait l'aller ?",
+          "choix": [
+            "26,1",
+            "26,5",
+            "26"
+          ],
+          "reponse": 1,
+          "explication": "53 = 52 + 1. La moitié : 26 + 0,5 = 26,5 km. A écrit le reste après la virgule, et C oublie le demi-kilomètre !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-moitie-impair-short",
+      "pas_avant": "2029-01-16",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_moitie_impair",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-moitie-impair",
+      "fichier": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-short.mp4",
+      "miniature": "cm2/maths/ti-margo/39-cm2-moitie-impair/eleveai-maths-margo-dv-cm2-moitie-impair-short-miniature.png",
+      "titre": "Le curling : la moitié d'un nombre impair — CM2 #Shorts",
+      "accroche": "Au curling, je fais glisser une lourde pierre sur une piste de glace de 45 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle est la moitié de 29 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_impair&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "moitié d'un nombre impair",
+        "nombre impair",
+        "diviser par 2",
+        "virgule cinq",
+        "chauffeur de taxi",
+        "taxi",
+        "curling",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au curling, je fais glisser une lourde pierre sur une piste de glace de 45 m. Ma pierre s'arrête pile à la moitié de la piste. À combien de mètres ?",
+          "choix": [
+            "22,5",
+            "22",
+            "23"
+          ],
+          "reponse": 0,
+          "explication": "45 = 44 + 1. La moitié : 22 + 0,5 = 22,5 m ! B oublie le demi-mètre, et C dépasse."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-moitie-decimal",
+      "pas_avant": "2029-01-17",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_moitie_decimal",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-paysage-miniature.png",
+      "titre": "Le puits de la foreuse : la moitié d'un décimal — Ti Margo — épisode 40 · Maths CM2",
+      "accroche": "Margaux est foreuse : avec sa grande machine, elle creuse des puits pour trouver l'eau sous la terre. En 2 jours, elle a creusé 8,6 m, autant chaque jour.\n\nDans cette vidéo :\n• je coupe en deux la partie entière, puis la partie après la virgule\n• si la partie entière est impaire, je découpe : 7,4 = 6 + 1,4. La moitié : 3 + 0,7 = 3,7\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_decimal&display=simple\n\n🦎 Épisode 40 de Ti Margo d'EleveAI en CM2, série « La division et les moitiés ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le puits de la foreuse"
+        ],
+        [
+          "00:25",
+          "La moitié de 7,4"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "moitié d'un décimal",
+        "nombres décimaux",
+        "diviser par 2",
+        "dixièmes",
+        "foreuse",
+        "puits",
+        "eau",
+        "loutre de mer",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Un tuyau de 6,8 m est coupé en 2 moitiés. Combien de mètres mesure chaque moitié ?",
+          "choix": [
+            "3,4",
+            "13,6",
+            "3,8"
+          ],
+          "reponse": 0,
+          "explication": "La moitié de 6, c'est 3 ; la moitié de 0,8, c'est 0,4. 3 + 0,4 = 3,4 m ! B calcule le double, et C ne coupe que la partie entière !"
+        },
+        {
+          "t": "01:29",
+          "question": "Margaux creuse 9,2 m en 2 jours, autant chaque jour. Combien de mètres par jour ?",
+          "choix": [
+            "4,1",
+            "18,4",
+            "4,6"
+          ],
+          "reponse": 2,
+          "explication": "9,2 = 8 + 1,2. La moitié : 4 + 0,6 = 4,6 m. A oublie l'unité qui reste, et B calcule le double !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-dv-cm2-moitie-decimal-short",
+      "pas_avant": "2029-01-17",
+      "notionId": "calcul",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "calcul_moitie_decimal",
+      "type": "short",
+      "renvoie_vers": "margo-dv-cm2-moitie-decimal",
+      "fichier": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-short.mp4",
+      "miniature": "cm2/maths/ti-margo/40-cm2-moitie-decimal/eleveai-maths-margo-dv-cm2-moitie-decimal-short-miniature.png",
+      "titre": "La loutre de mer : la moitié d'un décimal — CM2 #Shorts",
+      "accroche": "La loutre de mer mange beaucoup : 5,6 kg de nourriture par jour !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle est la moitié de 7,8 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_decimal&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calculmental #cm2",
+      "tags": [
+        "moitié d'un décimal",
+        "nombres décimaux",
+        "diviser par 2",
+        "dixièmes",
+        "foreuse",
+        "puits",
+        "eau",
+        "loutre de mer",
+        "calcul mental",
+        "moitié",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "La loutre de mer mange beaucoup : 5,6 kg de nourriture par jour ! Elle en mange la moitié le matin. Combien de kilos ?",
+          "choix": [
+            "2,3",
+            "2,8",
+            "2,5"
+          ],
+          "reponse": 1,
+          "explication": "5,6 = 4 + 1,6. La moitié : 2 + 0,8 = 2,8 kg ! A oublie l'unité qui reste, et C oublie les dixièmes."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
     }
   ]
 }
