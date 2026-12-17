@@ -77,7 +77,7 @@ FILMS['soustraire-decimaux']=function(outils){
   const n65=m3('six'), n225=m3('deux'), d65=m3('Six',2), dC=m3("c'est"), d50=m3('cinquante'), tCd=m3('casse'), e10=m3('dix'), eM=m3('moins',2), e5=m3('cinq',3), e5r=m3('cinq',4), f4=m3('Quatre'), fM=m3('moins',3), f2=m3('deux',2), f2r=m3('deux',3), g6=m3('Six',4), gM=m3('moins',4), g2=m3('deux',4), g4=m3('quatre',2), t425=m3('Quatre',3);
   const q82=mq1('huit'), qCo=mq1('coupe'), q35=mq1('trois'), tComb=mq1('Combien');
   const R1=w=>lettreT('04b-reponse',w), rC=mr1('casse'), r12=mr1('douze'), rM=mr1('moins'), r5=mr1('cinq'), r7=mr1('sept'), s7=mr1('sept',3), sM=mr1('moins',2), s3=mr1('trois'), s4=mr1('quatre'), t47=mr1('Quatre',2), tCal=mr1('calcule'), tEnv=mr1("l'envers"), tOu=mr1('oublie'), tCas=mr1('cassée');
-  const qMu=mq2('mur'), q5=mq2('cinq'), qMa=mq2('matelas'), q14=mq2('un'), tComb2=mq2('quelle');
+  const qMu=mq2('mur'), q5=mq2('cinq'), qMa=mq2('matelas'), q14=mq2('un',2), tComb2=mq2('quelle');
   const R2=w=>lettreT('05b-reponse',w), v5=mr2('Cinq'), vC=mr2("c'est"), v0=mr2('zéro'), vCa=mr2('casse'), u10=mr2('dix'), uM=mr2('moins'), u4=mr2('quatre'), u6=mr2('six'), w4=mr2('Quatre',2), wM=mr2('moins',2), w1=mr2('un'), w3=mr2('trois'), t36=mr2('Trois',2), tRec=mr2('recopie'), tRq=mr2('quatre',3), tOu2=mr2('oublie'), tCas2=mr2('cassée');
   const tA1=mA('virgule'), tA2=mA('Cinq'), tA2b=mA('zéro'), tA3=mA('trop'), tA3b=mA('casse'), tA3c=mA('dix'), tA4=mA('vérifie'), tA36=mA('trois'), tA14=mA('un'), tA5=mA('cinq',3);
   const rep1=rC-.5, rep2=v5-.15, tA=R1('A')-.1, tAA=R2('A')-.1, E74=66, E82=62, M5=84;
@@ -90,15 +90,15 @@ FILMS['soustraire-decimaux']=function(outils){
       poseeCA(c,T,130,142,['5','1,4'],{taille:108,signe:'−',zeros:[{l:0,r:'di',t:v0}],casses:[{r:'u',t:vCa,v:'4'},{r:'di',t:vCa+.5,v:'10'}],res:'3,6',tRes:{di:u6,u:w3}});
       murCa34P(c,330,400,44,300); matelasCa34P(c,386,400,104,84); if(T>=w3){ coteCa34P(c,438,102,438,312,OK); } ligneTA(c,T,405,50,[['3,6 m',t36,OK]],56);
       if(T<tAA){ zeroCa34P(c,T,200,506,'5',',0',v5,vC,v0,70); ligneTA(c,T,200,594,[['10',u10],['−',uM,J],['4',u4],['=',u6],['6',u6]],70); ligneTA(c,T,200,680,[['4',w4],['−',wM,J],['1',w1],['=',w3],['3',w3]],70); }
-      piegeTA(c,T,'A',-50,520,['4 recopié'],R2('A'),tRec,tRq+.3,{taille:50}); piegeTA(c,T,'B',-50,640,['unité cassée,','pas enlevée'],R2('B'),tOu2,tCas2,{taille:50}); }
+      piegeTA(c,T,'A',-38,520,['4 recopié'],R2('A'),tRec,tRq+.3,{taille:50}); piegeTA(c,T,'B',-38,640,['unité cassée,','pas enlevée'],R2('B'),tOu2,tCas2,{taille:50}); }
     else if(T>=q2){ /* le mur de 5 m, le matelas de 1,4 m, à l'échelle */
       const yS=668, yM=yS-5*M5; c.save(); c.fillStyle='#6b4f3a'; c.fillRect(-99,yS,620,70); c.restore(); murCa34P(c,52,yS,116,5*M5); youssefCa34P(c,108,yM,.36,{brasG:[[-96,-330],[-122,-388]],brasD:[[96,-330],[122,-388]]});
-      if(T>=q5){ coteCa34P(c,20,yM,20,yS,J); ecrire(c,'5 m',-42,yM+210,56,J); } if(T>=qMa) matelasCa34P(c,206,yS,210,1.4*M5); if(T>=q14) ligneTA(c,T,311,yS-48,[['1,4 m',q14]],66);
+      if(T>=q5){ coteCa34P(c,20,yM,20,yS,J); ecrire(c,'5 m',-36,yM+210,50,J); } if(T>=qMa) matelasCa34P(c,206,yS,210,1.4*M5); if(T>=q14) ligneTA(c,T,311,yS-48,[['1,4 m',q14]],66);
       if(T>=tComb2){ c.save(); c.setLineDash([14,10]); c.strokeStyle=CRAIE.blanc; c.lineWidth=4; c.beginPath(); c.moveTo(172,yM); c.lineTo(420,yM); c.stroke(); c.restore(); coteCa34P(c,300,yM+6,300,yS-1.4*M5-6,'#ff8787',8); ecrire(c,'? m',396,(yM+yS-1.4*M5)/2,76,J); ligneTA(c,T,340,84,[['5',tComb2],['−',tComb2+.15,J],['1,4',tComb2+.3],['=',tComb2+.45],['?',tComb2+.45,J]],74,{maxW:310}); } }
     else if(T>=rep1){ /* 8,2 − 3,5 */
       poseeCA(c,T,220,142,['8,2','3,5'],{taille:112,signe:'−',casses:[{r:'u',t:rC,v:'7'},{r:'di',t:r12,v:'12'}],res:'4,7',tRes:{di:r7,u:s4}});
       if(T<tA){ ligneTA(c,T,200,514,[['12',r12],['−',rM,J],['5',r5],['=',r7],['7',r7]],70); ligneTA(c,T,200,604,[['7',s7],['−',sM,J],['3',s3],['=',s4],['4',s4]],70); ligneTA(c,T,200,688,[['4,7 m',t47,OK]],64); }
-      piegeTA(c,T,'A',-50,520,["dixièmes à l'envers"],R1('A'),tCal,tEnv+.3,{taille:46}); piegeTA(c,T,'C',-50,640,['unité cassée,','pas enlevée'],R1('C'),tOu,tCas,{taille:50}); }
+      piegeTA(c,T,'A',-38,520,["dixièmes à l'envers"],R1('A'),tCal,tEnv+.3,{taille:46}); piegeTA(c,T,'C',-38,640,['unité cassée,','pas enlevée'],R1('C'),tOu,tCas,{taille:50}); }
     else if(T>=q1){ /* le câble de 8,2 m, à l'échelle */
       const x0=-30, xF=x0+8.2*E82, xC=xF-3.5*E82; if(T>=q82){ coteCa34P(c,x0,150,xF,150,J); et(c,T,q82,`8,2${NBSP}m`,x0+1.8*E82,84,58,BLEU); } cableCa34P(c,x0,xF,220,34,ORGCa34P,T>=q82?(T-q82)/.8:0);
       if(T>=q35){ cableCa34P(c,xC,xF,220,34,GRISCa34P); coteCa34P(c,xC,286,xF,286,'#ff8787'); } et(c,T,q35,`3,5${NBSP}m`,(xC+xF)/2,346,54,ROSE); if(T>=qCo) ciseauxCa34P(c,xC,208,.82); youssefCa34P(c,6,1010,1,{brasD:[[96,-330],[112,-392]]});
@@ -114,9 +114,9 @@ FILMS['soustraire-decimaux']=function(outils){
       else { ligneTA(c,T,810,70,[['1 unité',bU,J],['=',bD],['10 dixièmes',bD,J]],70,{maxW:590}); casseCa34P(c,640,130,340,96,T>=bD?Math.min(1,(T-bD)/.6):0); ligneTA(c,T,810,310,[['14',b14],['−',bM,J],['6',b6-.0],['=',b8],['8',b8]],98); ligneTA(c,T,810,430,[['6',b6b],['−',bM2,J],['2',b2],['=',b4],['4',b4]],98);
         if(T>=t48) cableCa34P(c,810-2.4*E74,810+2.4*E74,528,32,ORGCa34P,(T-t48)/.5); ligneTA(c,T,810,630,[['4,8 m',t48,OK]],112); } }
     else { /* l'accroche : le plateau de cinéma */
-      plateauCa34P(c); matelasCa34P(c,370,652,520,130); rouleauCa34P(c,150,690,74); const b=Math.sin(T*1.3)*5; c.save(); c.strokeStyle=ORGCa34P; c.lineWidth=9; c.beginPath(); c.moveTo(630,-60); c.lineTo(630,200+b); c.stroke(); c.restore(); youssefCa34P(c,630,490+b,.72,{brasG:[[-104,-330],[-160,-380]],brasD:[[104,-330],[160,-380]]});
-      c.save(); c.fillStyle='#ffd43b'; c.strokeStyle='#8a6a00'; c.lineWidth=5; c.beginPath(); c.roundRect(20,560,112,92,16); c.fill(); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(70,606,22,0,7); c.fill(); if(T>=tMe){ c.fillStyle='#ffec99'; c.beginPath(); c.rect(132,632,170,18); c.fill(); c.stroke(); c.lineWidth=3; for(let i=1;i<12;i++){ c.beginPath(); c.moveTo(132+i*14,650); c.lineTo(132+i*14,i%5?642:636); c.stroke(); } } c.restore();
-      et(c,T,finTitre+.08,'Youssef',60,66,62,BLEU); et(c,T,tCa,'cascadeur',425,66,62,VERT); et(c,T,tCi,'au cinéma',920,66,58,ORANGE); et(c,T,tMe,'il mesure tout',130,480,54,BLEU); et(c,T,tSur,'ne fais jamais ça chez toi !',660,672,52,'#c92a2a',1); }
+      c.save(); c.translate(0,-40); plateauCa34P(c); c.fillStyle='#6b4f3a'; c.fillRect(-140,780,1340,200); matelasCa34P(c,370,652,520,104); rouleauCa34P(c,150,694,74); c.restore(); const b=Math.sin(T*1.3)*5; c.save(); c.strokeStyle=ORGCa34P; c.lineWidth=9; c.beginPath(); c.moveTo(630,-60); c.lineTo(630,200+b); c.stroke(); c.restore(); youssefCa34P(c,630,488+b,.72,{brasG:[[-104,-330],[-160,-380]],brasD:[[104,-330],[160,-380]]});
+      c.save(); c.fillStyle='#ffd43b'; c.strokeStyle='#8a6a00'; c.lineWidth=5; c.beginPath(); c.roundRect(20,520,112,92,16); c.fill(); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(70,566,22,0,7); c.fill(); if(T>=tMe){ c.fillStyle='#ffec99'; c.beginPath(); c.rect(132,592,170,18); c.fill(); c.stroke(); c.lineWidth=3; for(let i=1;i<12;i++){ c.beginPath(); c.moveTo(132+i*14,610); c.lineTo(132+i*14,i%5?602:596); c.stroke(); } } c.restore();
+      et(c,T,finTitre+.08,'Youssef',60,66,62,BLEU); et(c,T,tCa,'cascadeur',425,66,62,VERT); et(c,T,tCi,'au cinéma',920,66,58,ORANGE); et(c,T,tMe,'il mesure tout',130,440,54,BLEU); et(c,T,tSur,'ne fais jamais ça chez toi !',660,668,52,'#c92a2a',1); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

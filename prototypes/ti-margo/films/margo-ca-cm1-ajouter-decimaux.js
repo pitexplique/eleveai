@@ -71,14 +71,14 @@ FILMS['ajouter-decimaux']=function(outils){
   const c6=mc('six'), cP=mc('plus'), c8=mc('huit');
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la patinoire */
-      glaceCa33(c,500,T); patineurCa33(c,250+Math.sin(T*.9)*26,690,1.75,T); noteCa33(c,T,590,280,290,210,'sauts',tSa,'?',tJu); noteCa33(c,T,885,440,290,210,'danse',tDa,'?',tJu); et(c,T,tPa,'patinage artistique',528,78,70,ROSE,1); }
+      glaceCa33(c,500,T); patineurCa33(c,250+Math.sin(T*.9)*26,690,1.75,T); noteCa33(c,T,595,280,264,210,'sauts',tSa,'?',tJu); noteCa33(c,T,890,440,264,210,'danse',tDa,'?',tJu); et(c,T,tPa,'patinage artistique',528,78,70,ROSE,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,740,80,62,ORANGE); c.save(); c.beginPath(); c.roundRect(26,40,360,420,36); c.clip(); glaceCa33(c,300,T); patineurCa33(c,210,440,1.45,T); c.restore();
       noteCa33(c,T,564,300,284,240,'sauts',c6,'6,9',c6); noteCa33(c,T,880,300,284,240,'danse',cP,'8,4',c8); ligneTA(c,T,528,585,[['6,9',c6],['+',cP,J],['8,4',c8],['=',c8+.5],['?',c8+.5,J]],140); }
     else if(T>=r5-.1){ /* 7,5 + 8,7, la retenue */
       ardoise(c); poseeCA(c,T,320,200,['7,5','8,7'],{taille:140,retenues:[{r:'u',t:rR,v:1}],res:'16,2',tRes:{di:r2,u:s16,d:s16+.12},lueurs:{di:T<s7-.1?1:0,u:T>=s7-.1&&T<t162?1:0}});
       if(T<LB-.1){ ligneTA(c,T,790,170,[['5',r5],['+',rP,J],['7',r7],['=',r12],['12',r12]],92); ligneTA(c,T,790,265,[['dixièmes',r12+.4]],70); ligneTA(c,T,800,430,[['7',s7],['+',sP,J],['8',s8],['+',sP2,J],['1',s1,CRAIE.ret],['=',s16],['16',s16]],92,{maxW:460}); }
-      else { piegeTA(c,T,'B',580,200,['12 dixièmes','écrits en entier'],LB,tEc,tAp+.5,{taille:62,r:42,maxW:390}); piegeTA(c,T,'C',580,420,['retenue','oubliée'],LC,tOu,tRe+.4,{taille:62,r:42,maxW:390}); }
+      else { piegeTA(c,T,'B',600,200,['12 écrit','en entier'],LB,tEc,tAp+.5,{taille:62,r:42,maxW:390}); piegeTA(c,T,'C',600,420,['retenue','oubliée'],LC,tOu,tRe+.4,{taille:62,r:42,maxW:390}); }
       ligneTA(c,T,790,630,[['16,2 points',t162,OK]],84); }
     else { /* les deux notes */
       glaceCa33(c,540,T); patineurCa33(c,170,690,1.35,T); noteCa33(c,T,500,330,310,270,'sauts',q,'7,5',n75); noteCa33(c,T,850,330,310,270,'danse',q,'8,7',n87); bandeauCa33(c,T,[['7,5',tComb],['+',tComb+.15,J],['8,7',tComb+.3],['=',tComb+.45],['?',tComb+.45,J]],92); }

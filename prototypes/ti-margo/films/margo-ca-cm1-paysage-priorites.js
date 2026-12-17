@@ -88,14 +88,14 @@ FILMS['priorites']=function(outils){
     else if(T>=rep2){ /* 3 × (8 + 2) = 30 câbles */
       prioriteCA(c,T,205,80,['3','×','(','8','+','2',')'],{taille:84,maxW:540,de:2,a:6,tE:y8,tF:y10-.3,dessous:[['3',z3],['×',zF],['10',y10],['=',z30],['30',z30]],tP:rep2});
       for(let i=0;i<3;i++) coffreCa35P(c,T,12+i*192,376,178,150,0,0); c.save(); if(T>=y1&&T<z3){ c.strokeStyle=J; c.lineWidth=8; c.beginPath(); c.roundRect(-86,292,196,168,18); c.stroke(); } c.restore();
-      piegeTA(c,T,'A',-50,520,['3 × 8 + 2 = 26',"rouges d'un seul coffre"],R2('A'),t26,tSe+.5,{taille:46}); piegeTA(c,T,'C',-50,650,['8 + 2 × 3 = 14',"noirs d'un seul coffre"],R2('C'),t14,tSe2+.5,{taille:46}); }
+      piegeTA(c,T,'A',-38,520,['3 × 8 + 2 = 26',"rouges d'un seul coffre"],R2('A'),t26,tSe+.5,{taille:46}); piegeTA(c,T,'C',-38,650,['8 + 2 × 3 = 14',"noirs d'un seul coffre"],R2('C'),t14,tSe2+.5,{taille:46}); }
     else if(T>=q2){ /* 3 coffres ouverts, dans chacun 8 noirs et 2 rouges */
       for(let i=0;i<3;i++) if(T>=k3+i*.15) coffreCa35P(c,T,320,122+i*218,350,200,k8,k2,zoom(T,k3+i*.15,.25)); ophelieCa35P(c,12,1000,1,{brasD:[[90,-320],[104,-378]]});
       ligneTA(c,T,20,90,[['3',k3,J]],120); ligneTA(c,T,20,180,[['coffres',k3+.3]],54); ligneTA(c,T,18,296,[['8 noirs',k8]],50); ligneTA(c,T,18,366,[['2 rouges',k2,RG]],50); }
     else if(T>=rep1){ /* 7 + 5 × 4 = 27 */
       prioriteCA(c,T,205,82,['7','+','5','×','4'],{taille:88,maxW:520,de:2,a:4,tE:tM1,tF:w20-.4,dessous:[['7',x7],['+',xP],['20',w20],['=',x27],['27',x27]],tP:rep1});
       for(let i=0;i<7;i++) lampeCa35P(c,-30+i*78,340,25,JACa35P); for(let k=0;k<5;k++){ const x=-28+k*117, f=T>=w5&&T<x7; c.fillStyle=f?'rgba(255,146,43,.45)':'rgba(255,255,255,.16)'; c.beginPath(); c.roundRect(x-52,400,104,112,12); c.fill(); for(let i=0;i<4;i++) lampeCa35P(c,x-23+(i%2)*46,426+Math.floor(i/2)*50,16,BLCa35P); }
-      piegeTA(c,T,'B',-50,574,["7 + 5 d'abord"],R1('B'),tCo,tC5+.3,{taille:54}); piegeTA(c,T,'C',-50,668,['7 + 5 + 4 = 16'],R1('C'),tAj,tTo+.3,{taille:54}); }
+      piegeTA(c,T,'B',-38,574,["7 + 5 d'abord"],R1('B'),tCo,tC5+.3,{taille:54}); piegeTA(c,T,'C',-38,668,['7 + 5 + 4 = 16'],R1('C'),tAj,tTo+.3,{taille:54}); }
     else if(T>=q1){ /* 7 lampes, et 5 barres de 4 */
       ligneTA(c,T,205,74,[['7',v7],['+',vP,J],['5',v5],['×',vF,J],['4',v4],['=',tComb],['?',tComb,J]],92,{maxW:530});
       for(let i=0;i<7;i++) if(T>=u7+i*.08) lampeCa35P(c,-30+i*78,190,30,JACa35P,zoom(T,u7+i*.08,.2)); for(let k=0;k<5;k++){ const t=u5+k*.2; if(T<t) continue; const x=k<4?(k%2?370:60):370, y=k<4?312+Math.floor(k/2)*128:568; c.save(); c.globalAlpha=Math.min(1,zoom(T,t,.25)); c.fillStyle='rgba(255,255,255,.18)'; c.strokeStyle='#f8f9fa'; c.lineWidth=5; c.beginPath(); c.roundRect(x-138,y-46,276,102,16); c.fill(); c.stroke(); for(let i=0;i<4;i++) lampeCa35P(c,x-96+i*64,y-4,25,BLCa35P); c.restore(); }
@@ -109,7 +109,7 @@ FILMS['priorites']=function(outils){
     else { /* l'accroche : la régie, dans le noir */
       theatreCa35P(c,T>=tAl?Math.min(1,(T-tAl)/.5):0); ophelieCa35P(c,120,760,1.06,{brasD:[[110,-316],[176,-244]],brasG:[[-92,-290],[-30,-228]]}); tableCa35P(c,225,520,560,205,T); if(T>=tSo){ c.save(); c.translate(40,-20); c.strokeStyle='#69db7c'; c.lineWidth=8; c.lineCap='round'; for(let i=0;i<3;i++){ c.beginPath(); c.arc(872,600,26+i*24,-.8,.8); c.stroke(); } c.fillStyle='#69db7c'; c.beginPath(); c.moveTo(838,586); c.lineTo(856,586); c.lineTo(880,562); c.lineTo(880,638); c.lineTo(856,614); c.lineTo(838,614); c.closePath(); c.fill(); c.restore(); }
       if(T>=tDe){ const d=Math.min(1,(T-tDe+.6)/1); c.save(); c.translate(760+40*d,452); c.fillStyle='#8a5a2b'; c.fillRect(-11,-60,22,60); c.fillStyle='#2b8a3e'; c.beginPath(); c.arc(0,-96,48,0,7); c.arc(-34,-70,32,0,7); c.arc(34,-70,32,0,7); c.fill(); c.restore(); }
-      et(c,T,finTitre+.08,'Ophélie',36,62,56,BLEU); et(c,T,tRe,'régisseuse de théâtre',530,62,56,VERT); et(c,T,tNo,'dans le noir',950,682,50,ORANGE); }
+      et(c,T,finTitre+.08,'Ophélie',36,62,56,BLEU); et(c,T,tRe,'régisseuse de théâtre',530,62,56,VERT); et(c,T,tNo,'dans le noir',958,674,50,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

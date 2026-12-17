@@ -82,15 +82,15 @@ FILMS['ajouter-decimaux']=function(outils){
       apprisCa33P(c,T,3,-20,510,['un zéro si besoin'],tA3,{taille:88,coul:'#ffd43b'}); zeroCa33P(c,T,520,630,'2,5',tA25,tA250-.3,tA250+.5,96); }
     else if(T>=rep2){ /* 3,4 + 1,25 */
       const R=poseeCA(c,T,62,112,['3,4','1,25'],{taille:104,zeros:[{l:0,r:'ce',t:v40+.3}],res:'4,65',tRes:{ce:u5r,di:w6,u:x4}}); tubeCa33P(c,440,352,84,290,T>=x4?4.65:0,MAUVECa33P); ligneTA(c,T,418,412,[['4,65 mL',t465,OK]],46);
-      if(T<tAA){ zeroCa33P(c,T,200,480,'3,4',v34,vC,v40+.3,68); ligneTA(c,T,36,580,[['0',u0,'#ff6b6b'],['+',uP,J],['5',u5],['=',u5r],['5',u5r]],58); ligneTA(c,T,376,580,[['4',w4],['+',wP,J],['2',w2],['=',w6],['6',w6]],58); ligneTA(c,T,200,670,[['3',x3],['+',xP,J],['1',x1],['=',x4],['4',x4]],58); }
-      piegeTA(c,T,'A',-50,510,['4 + 25 = 29','dixièmes et centièmes'],R2('A'),tAj,tCe+.2,{taille:46}); piegeTA(c,T,'C',-50,640,['virgules mal alignées'],R2('C'),tAl,tVs+.5,{taille:46}); }
+      if(T<tAA){ zeroCa33P(c,T,200,480,'3,4',v34,vC,v40+.3,68); ligneTA(c,T,46,580,[['0',u0,'#ff6b6b'],['+',uP,J],['5',u5],['=',u5r],['5',u5r]],58); ligneTA(c,T,382,580,[['4',w4],['+',wP,J],['2',w2],['=',w6],['6',w6]],58); ligneTA(c,T,200,670,[['3',x3],['+',xP,J],['1',x1],['=',x4],['4',x4]],58); }
+      piegeTA(c,T,'A',-38,510,['4 + 25 = 29','dixièmes et centièmes'],R2('A'),tAj,tCe+.2,{taille:46}); piegeTA(c,T,'C',-38,640,['virgules mal alignées'],R2('C'),tAl,tVs+.5,{taille:46}); }
     else if(T>=q2){ /* deux tubes : 3,4 mL et 1,25 mL */
       tubeCa33P(c,190,540,100,400,T>=q34?3.4*Math.min(1,(T-q34)/1.2):0,BLEUCa33P); tubeCa33P(c,410,540,100,400,T>=q125?1.25*Math.min(1,(T-q125)/1.2):0,ROSECa33P); inayaCa33P(c,-14,1010,1,{brasD:[[84,-300],[96,-352]]});
       et(c,T,q34,`3,4${NBSP}mL`,185,600,44,BLEU); et(c,T,q125,`1,25${NBSP}mL`,410,600,44,ROSE); if(T>=tComb2) ligneTA(c,T,318,678,[['3,4',tComb2],['+',tComb2+.15,J],['1,25',tComb2+.3],['=',tComb2+.45],['?',tComb2+.45,J]],66,{maxW:362}); }
     else if(T>=rep1){ /* 6,8 + 2,6 */
       poseeCA(c,T,160,126,['6,8','2,6'],{taille:112,retenues:[{r:'u',t:rR,v:1}],res:'9,4',tRes:{di:r4,u:s9}}); tubeCa33P(c,440,372,84,300,T>=s9?9.4:0,MAUVECa33P); ligneTA(c,T,432,432,[['9,4 mL',t94,OK]],50);
       if(T<tA){ ligneTA(c,T,205,526,[['8',r8],['+',rP,J],['6',r6],['=',r14],['14 dixièmes',r14]],66,{maxW:560}); ligneTA(c,T,205,636,[['6',s6],['+',sP,J],['2',s2],['+',sP2,J],['1',s1,CRAIE.ret],['=',s9],['9',s9]],66,{maxW:560}); }
-      piegeTA(c,T,'A',-50,520,['retenue oubliée'],R1('A'),tOu,tRe+.4,{taille:50}); piegeTA(c,T,'B',-50,636,['14 dixièmes','écrits en entier'],R1('B'),tEc,tAp+.6,{taille:50}); }
+      piegeTA(c,T,'A',-38,520,['retenue oubliée'],R1('A'),tOu,tRe+.4,{taille:50}); piegeTA(c,T,'B',-38,636,['14 dixièmes','écrits en entier'],R1('B'),tEc,tAp+.6,{taille:50}); }
     else if(T>=q1){ /* deux tubes : 6,8 mL et 2,6 mL */
       tubeCa33P(c,190,540,100,400,T>=q68?6.8*Math.min(1,(T-q68)/1.2):0,BLEUCa33P); tubeCa33P(c,410,540,100,400,T>=q26?2.6*Math.min(1,(T-q26)/1.2):0,ROSECa33P); inayaCa33P(c,-14,1010,1,{brasD:[[84,-300],[96,-352]]});
       et(c,T,q68,`6,8${NBSP}mL`,185,600,44,BLEU); et(c,T,q26,`2,6${NBSP}mL`,410,600,44,ROSE); if(T>=tComb) ligneTA(c,T,318,678,[['6,8',tComb],['+',tComb+.15,J],['2,6',tComb+.3],['=',tComb+.45],['?',tComb+.45,J]],66,{maxW:362}); }
@@ -110,7 +110,7 @@ FILMS['ajouter-decimaux']=function(outils){
       c.save(); c.translate(378,312); c.rotate(.95); c.fillStyle='rgba(231,245,255,.9)'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(-13,-66); c.lineTo(-13,-28); c.lineTo(-42,42); c.lineTo(42,42); c.lineTo(13,-28); c.lineTo(13,-66); c.closePath(); c.fill(); c.stroke(); c.fillStyle=BLEUCa33P; c.beginPath(); c.moveTo(13,-60); c.lineTo(2,-60); c.lineTo(-30,18); c.lineTo(-40,39); c.lineTo(39,39); c.lineTo(13,-26); c.closePath(); c.fill(); c.restore();
       const v=Math.min(6,2+T*.35); c.strokeStyle=BLEUCa33P; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(436,272); c.quadraticCurveTo(478,276,480,330); c.lineTo(480,600-28*v); c.stroke(); c.save(); c.fillStyle='rgba(24,100,171,.16)'; c.beginPath(); c.roundRect(436,300,88,306,8); c.fill(); c.restore(); tubeCa33P(c,480,620,92,280,v,BLEUCa33P,{nums:true,bord:'#1864ab',trait:'#1864ab'});
       tubeCa33P(c,760,620,78,170,5,'#ff8787',{bord:'#495057',trait:'#495057'}); tubeCa33P(c,930,620,78,170,7.5,'#69db7c',{bord:'#495057',trait:'#495057'});
-      et(c,T,finTitre+.08,'Inaya',30,66,62,BLEU); et(c,T,tLab,'laborantine',385,66,62,VERT); et(c,T,tMes,'mesurer, mélanger, observer',785,152,42,ORANGE); et(c,T,tMil,'mL = millilitre',800,682,50,BLEU); } 
+      et(c,T,finTitre+.08,'Inaya',30,66,62,BLEU); et(c,T,tLab,'laborantine',385,66,62,VERT); et(c,T,tMes,'mesurer, mélanger, observer',785,160,42,ORANGE); et(c,T,tMil,'mL = millilitre',800,682,50,BLEU); } 
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

@@ -82,7 +82,7 @@ FILMS['priorites']=function(outils){
       ardoise(c); if(T<LA-.1){ prioriteCA(c,T,528,130,['3','+','4','×','5'],{taille:140,de:2,a:4,tE:tMu,tF:c20-.4,dessous:[['3',d3],['+',dP],['20',c20],['=',d23],['23',d23]],tP:tMu-.6}); ligneTA(c,T,528,600,[['23',d23,OK],['rebonds',d23+.6,OK]],124); }
       else { ligneTA(c,T,528,130,[['3',q],['+',q,J],['4',q],['×',q,J],['5',q],['=',q],['23',q,OK]],130); piegeTA(c,T,'A',150,340,["3 + 4 d'abord",'7 × 5 = 35'],LA,tCo,tQ+.3,{taille:74,r:46,maxW:800}); piegeTA(c,T,'B',150,560,['tout ajouté','3 + 4 + 5 = 12'],LB,tAj,tTo+.2,{taille:74,r:46,maxW:800}); } }
     else { /* 1 caillou de 3 rebonds, 4 cailloux de 5 */
-      lacCa35(c,186); eauCa35(c,T,330,262,104,112,40,q,k4); c.fillStyle='rgba(27,42,92,.82)'; for(let k=0;k<2;k++){ if(k&&T<k4) continue; c.beginPath(); c.roundRect(20,k?318:208,270,k?386:92,18); c.fill(); } ecrire(c,'1 caillou',155,254,56,'#fff'); if(T>=k4){ ecrire(c,'4',155,430,130,'#ffe066'); ecrire(c,'cailloux',155,536,58,'#fff'); if(T>=k5) ecrire(c,'5 chacun',155,622,56,'#ffe066'); }
+      lacCa35(c,186); eauCa35(c,T,330,262,104,112,40,q,k4); c.fillStyle='rgba(27,42,92,.82)'; for(let k=0;k<2;k++){ if(k&&T<k4) continue; c.beginPath(); c.roundRect(20,k?318:208,270,k?386:92,18); c.fill(); } ecrire(c,'1 caillou',155,254,56,'#fff'); if(T>=k4){ ecrire(c,'4',155,430,130,'#ffe066'); ecrire(c,'cailloux',155,536,58,'#fff'); if(T>=k5) ecrire(c,'5 chacun',155,622,52,'#ffe066'); }
       bandeauCa35(c,T,[['3',b3],['+',bP,J],['4',b4],['×',bF,J],['5',b5],['=',tComb],['?',tComb,J]],96); }
     tab.maj(); }
 

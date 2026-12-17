@@ -88,9 +88,9 @@ FILMS['multiplication-posee']=function(outils){
       apprisCa32P(c,T,1,-20,120,[`je multiplie,`],tA1,{taille:88,coul:'#74c0fc'}); if(T>=tA1b) ecrire(c,"puis j'ajoute la retenue",46,232,88,'#74c0fc','left');
       apprisCa32P(c,T,2,-20,420,[`× 24${NBSP}: une ligne pour × 4`],tA2,{taille:80}); if(T>=tA20) ecrire(c,'une ligne pour × 20',206,530,80,'#8ce99a','left'); }
     else if(T>=rep2){ /* 48 × 23, deux lignes */
-      poseeCA(c,T,452,84,['48','23'],{taille:82,signe:'×',partiels:[{n:'144',t:suiteCa32P(v144)},{n:'960',t:suiteCa32P(w960),zero:true}],tSomme:tTout,res:'1104',tRes:suiteCa32P(t1104)});
-      ligneTA(c,T,-88,281,[['48',v48,J],['×',vF,J],['3',v3,J]],56,{align:'left'}); ligneTA(c,T,-88,375,[['48',w48,J],['×',wF,J],['20',w20,J]],56,{align:'left'});
-      piegeTA(c,T,'A',-50,582,['48 × 2',"au lieu de 48 × 20"],R2('A'),tMu,tLieu+.3,{taille:46}); piegeTA(c,T,'C',-50,682,['une retenue oubliée'],tEt2,tRet-.3,tAd2+.3,{taille:46}); }
+      poseeCA(c,T,468,84,['48','23'],{taille:82,signe:'×',partiels:[{n:'144',t:suiteCa32P(v144)},{n:'960',t:suiteCa32P(w960),zero:true}],tSomme:tTout,res:'1104',tRes:suiteCa32P(t1104)});
+      ligneTA(c,T,-74,281,[['48',v48,J],['×',vF,J],['3',v3,J]],56,{align:'left'}); ligneTA(c,T,-74,375,[['48',w48,J],['×',wF,J],['20',w20,J]],56,{align:'left'});
+      piegeTA(c,T,'A',-38,574,['48 × 2',"au lieu de 48 × 20"],R2('A'),tMu,tLieu+.3,{taille:46}); piegeTA(c,T,'C',-38,666,['une retenue oubliée'],tEt2,tRet-.3,tAd2+.3,{taille:46}); }
     else if(T>=q2){ /* 23 paniers de 48 fourchettes */
       if(T>=q48) poseeCA(c,T,330,96,['48','23'],{taille:108,signe:'×',tNb:[q48,q48+.5]});
       ibrahimCa32P(c,-2,1000,1,{brasD:[[96,-330],[112,-392]]}); panierCa32P(c,330,620,270,78,'fourchettes',10,T>=q23?zoom(T,q23,.3):0);
@@ -98,7 +98,7 @@ FILMS['multiplication-posee']=function(outils){
     else if(T>=rep1){ /* 167 × 4, retenues */
       poseeCA(c,T,360,126,['167','4'],{taille:104,signe:'×',retenues:[{r:'d',t:rr2,v:2},{r:'c',t:sr2,v:2}],res:'668',tRes:{u:r8,d:s6b,c:u6},lueurs:{u:T<s6-.1?1:0,d:T>=s6-.1&&T<u1-.1?1:0,c:T>=u1-.1&&T<t668?1:0}});
       if(T<tB1){ ligneTA(c,T,200,494,[['7',r7],['×',rF,J],['4',r4],['=',r28],['28',r28]],70,{maxW:540}); ligneTA(c,T,200,582,[['6',s6],['×',sF,J],['4',s4],['+',sP,J],['2',s2,CRAIE.ret],['=',s26],['26',s26]],70,{maxW:540}); ligneTA(c,T,200,670,[['1',u1],['×',uF,J],['4',u4],['+',uP,J],['2',u2,CRAIE.ret],['=',u6],['6',u6]],70,{maxW:540}); }
-      piegeTA(c,T,'B',-50,510,['retenue ajoutée','avant de multiplier'],R1('B'),tAjo,tAva+.2,{taille:48}); piegeTA(c,T,'C',-50,640,['retenues oubliées'],tEt,tOu,tOu+.4,{taille:48}); }
+      piegeTA(c,T,'B',-38,510,['retenue ajoutée','avant de multiplier'],R1('B'),tAjo,tAva+.2,{taille:48}); piegeTA(c,T,'C',-38,640,['retenues oubliées'],tEt,tOu,tOu+.4,{taille:48}); }
     else if(T>=q1){ /* 167 assiettes par jour, 4 jours */
       if(T>=t167) poseeCA(c,T,370,110,['167','4'],{taille:110,signe:'×',tNb:[t167,t4]});
       ibrahimCa32P(c,-2,1000,1,{brasD:[[96,-330],[112,-392]]}); for(let i=0;i<4;i++) if(T>=t4+i*.15) pileCa32P(c,212+i*82,616,74,11,9,zoom(T,t4+i*.15,.25));
