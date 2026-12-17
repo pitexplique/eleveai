@@ -27915,5 +27915,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_compter&display=simple"
+ },
+ "margo-gs-sens": {
+  "fichier": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-paysage.mp4",
+  "poster": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-paysage-miniature.vignette.webp",
+  "titre": "Les portes du peintre : je pars de l'autre bout — Ti Margo — épisode 21 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_sens&display=simple"
+ },
+ "margo-gs-sens-short": {
+  "fichier": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-short.mp4",
+  "poster": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/21-gs-sens/eleveai-maths-margo-gs-sens-short-miniature.vignette.webp",
+  "titre": "Les perroquets de la branche : qui est deuxième ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=rang&microId=gs_rang_sens&display=simple"
  }
 }
