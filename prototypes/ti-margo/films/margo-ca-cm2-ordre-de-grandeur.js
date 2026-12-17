@@ -92,7 +92,7 @@ FILMS['ordre-de-grandeur']=function(outils){
     if(T>=com){ et(mc('toi'),`À toi${NBSP}!`,XG,66,58,ORANGE); koalaCA47(c,170,330,.95,M); et(mc('six'),'689 g par jour',640,190,70,BLEU); et(mc('jour'),'7 jours',640,325,66,VERT); et(mc('jour')+.5,`environ combien${NBSP}?`,XG,580,78,ROSE,{lueur:1}); tab.maj(); return; }
     if(!enR){ koalaCA47(c,150,165,.78,M); et(q,'512 g par jour',640,90,66,BLEU); semaine(315,170,mq('sept')); et(mq('jours'),'en 7 jours',640,225,56,VERT); et(mq('à'),`environ combien${NBSP}?`,XG,600,70,ROSE,{lueur:1}); tab.maj(); return; }
     const t5=mr('cinq',2), t3=mr('trois'); semaine(25,130,0); fo([[mr('Cinq'),'512',BLEU],[mr('presque'),' ≈ '],[t5,'500',VERT]],XG,245,92);
-    fo([[mr('Sept'),'7'],[mr('fois'),' × '],[mr('cinq',3),'500'],[t3,' = 3 500',ORANGE]],XG,395,92); et(mr('environ'),'environ 3 500 g',XG,535,66,VERT,{lueur:T<mr('zéro')?1:0});
+    fo([[mr('Sept'),'7'],[mr('fois'),' × '],[mr('cinq',3),'500'],[t3,' = 3 500',ORANGE]],XG,395,92); et(mr('environ'),'environ 3 500 g',XG,552,66,VERT,{lueur:T<mr('zéro')?1:0});
     et(mr('zéro')-.2,'✗ B : un zéro de trop',280,655,46,ROUGE); et(mr('compte')-.1,'✗ C : un seul jour',800,655,46,ROUGE);
     tab.maj();
   }

@@ -113,16 +113,16 @@ FILMS['priorites']=function(outils){
       if(!rep){ const tc=n2('calcul'); hotelCA46P(c,-72,80,556,390,{bas:T>=n2('Deux'),haut:T>=n2('quatre'),nc:T>=n2('trois')?Math.min(3,1+Math.floor((T-n2('trois'))/.15)):0,co:T>=n2('couverture')});
         calculCA46P(c,T,[[tc,'(2 + 4)'],[tc,' × '],[tc,'(3 + 1)'],[n2('Combien'),' = ?',ROSE]],206,590,74,{maxW:570,lueur:1}); }
       else { const t6=p2('six'), t4=p2('quatre',2), t24=p2('vingt-quatre'), tp=p2('parenthèses'); hotelCA46P(c,-27,34,490,170,{bas:1,haut:1,nc:3,co:1,lueur:T>=p2('Deux')&&T<p2('Trois')?1:0});
-        const g=calculCA46P(c,T,[[r2,'(2 + 4)'],[r2,' × '],[r2,'(3 + 1)']],218,272,64,{maxW:575,anneaux:[[tp,0,0],[tp+.25,2,2,'#1c7ed6']]}); descenteCA46P(c,T,t6-.3,g.R[0],326,352); descenteCA46P(c,T,t4-.3,g.R[1],326,352,'#4dabf7'); et(t6,'6 chambres',g.R[0],391,40,ORANGE); et(t4,'4 objets',g.R[1],391,40,BLEU);
-        calculCA46P(c,T,[[p2('Six',2),'6',ORANGE],[p2('fois'),' × '],[p2('quatre',3),'4',BLEU],[t24,' = 24',VERT]],218,492,66,{lueur:T>=t24&&T<p2('oublie')?1:0});
+        const g=calculCA46P(c,T,[[r2,'(2 + 4)'],[r2,' × '],[r2,'(3 + 1)']],214,272,64,{maxW:545,anneaux:[[tp,0,0],[tp+.25,2,2,'#1c7ed6']]}); descenteCA46P(c,T,t6-.3,g.R[0],326,352); descenteCA46P(c,T,t4-.3,g.R[1],326,352,'#4dabf7'); et(t6,'6 chambres',g.R[0],391,40,ORANGE); et(t4,'4 objets',g.R[1],391,40,BLEU);
+        calculCA46P(c,T,[[p2('Six',2),'6',ORANGE],[p2('fois'),' × '],[p2('quatre',3),'4',BLEU],[t24,' = 24',VERT]],218,503,66,{lueur:T>=t24&&T<p2('oublie')?1:0});
         et(p2('oublie')-.1,'✗ A : parenthèses oubliées',218,602,40,ROUGE,{maxW:575}); et(p2('ajoute')-.1,'✗ B : tout ajouté',218,675,40,ROUGE); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ const tc=n1('huit',2); if(T>=n1('Huit')) for(let k=0;k<8;k++) pileCA46P(c,-54+k*74,110,1,66,{drap:1}); et(n1('draps'),'8 draps',205,175,48,BLEU);
         if(T>=n1('cinq')) for(let k=0;k<5;k++) pileCA46P(c,-36+k*120,420,6,104,{drap:1}); et(n1('piles'),T>=n1('six')?'5 piles de 6':'5 piles',205,485,48,ORANGE);
-        calculCA46P(c,T,[[tc,'8'],[n1('plus',2),' + '],[n1('cinq',2),'5'],[n1('fois'),' × '],[n1('six',2),'6'],[n1('Combien'),' = ?',ROSE]],205,617,82,{lueur:1}); }
+        calculCA46P(c,T,[[tc,'8'],[n1('plus',2),' + '],[n1('cinq',2),'5'],[n1('fois'),' × '],[n1('six',2),'6'],[n1('Combien'),' = ?',ROSE]],210,617,82,{lueur:1,maxW:540}); }
       else { const t30=p1('trente'), tm=p1('multiplication'); for(let k=0;k<8;k++) pileCA46P(c,-72+k*30,118,1,27,{drap:1}); ecrire(c,'+',190,108,50,CRAIE.blanc); for(let k=0;k<5;k++) pileCA46P(c,240+k*60,122,6,52,{drap:1,lueur:T>=tm&&T<p1('Huit')?.9:0});
-        const g=calculCA46P(c,T,[[r1,'8'],[r1,' + '],[r1,'5'],[r1,' × '],[r1,'6']],145,235,80,{anneaux:[[tm,2,4]]}); descenteCA46P(c,T,t30-.3,g.R[0],308,360);
-        calculCA46P(c,T,[[p1('Huit'),'8'],[p1('plus'),' + '],[t30,'30',ORANGE],[p1('trente-huit'),' = 38',VERT]],205,432,80,{sous:[2,g.R[0]],lueur:T>=p1('trente-huit')&&T<p1('commence')?1:0});
+        const g=calculCA46P(c,T,[[r1,'8'],[r1,' + '],[r1,'5'],[r1,' × '],[r1,'6']],145,235,76,{anneaux:[[tm,2,4]]}); descenteCA46P(c,T,t30-.3,g.R[0],308,360);
+        calculCA46P(c,T,[[p1('Huit'),'8'],[p1('plus'),' + '],[t30,'30',ORANGE],[p1('trente-huit'),' = 38',VERT]],205,432,76,{sous:[2,g.R[0]],lueur:T>=p1('trente-huit')&&T<p1('commence')?1:0});
         et(p1('commence')-.1,'✗ B : 8 + 5 d\'abord',205,577,46,ROUGE); et(p1('ajoute')-.1,'✗ C : tout ajouté',205,667,46,ROUGE); }
     } else if(T>=l3){
       const ts=m3('Sans'), tq=m3('quatorze'), tb=m3('manquerait'), ta=m3('parenthèses',2);

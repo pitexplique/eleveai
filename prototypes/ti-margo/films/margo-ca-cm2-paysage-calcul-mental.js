@@ -109,19 +109,19 @@ FILMS['calcul-mental']=function(outils){
       li(360,['− 29','− 30','+ 1'],mA('vingt-neuf',2),mA("j'enlève",2),mA('trente',2),mA('puis',2),mA("j'ajoute",2),ORANGE);
       li(560,['+ 99','+ 100','− 1'],mA('quatre-vingt-dix-neuf'),mA("j'ajoute",3),mA('cent'),mA('puis',3),mA("j'enlève",3),BLEU);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      if(!rep){ if(T>=n2('achat')) chariotCA41P(c,90,190,1.2); et(n2('cent'),'143 €',395,190,76,BLEU,{maxW:250});
+      if(!rep){ if(T>=n2('achat')) chariotCA41P(c,90,190,1.2); et(n2('cent'),'143 €',388,190,76,BLEU,{maxW:220});
         if(T>=n2('bon')) bonCA41P(c,205,450,330,170,T>=n2('vingt-neuf')?'− 29 €':'',{lueur:T<n2('Combien')?1:0});
         et(n2('Combien'),`combien paie le client${NBSP}?`,212,640,46,ROSE,{lueur:1,maxW:530}); }
       else { chariotCA41P(c,-5,95,.62); ecrire(c,'143 €',180,100,56,CRAIE.blanc); bonCA41P(c,392,98,196,120,'− 29 €');
         fo([[p2('cent'),'143'],[p2('moins'),' − '],[p2('trente'),'30'],[p2('cent',2),' = 113',ORANGE]],215,235,68,{maxW:570}); et(p2('un')-.05,'1 de trop enlevé : je le rends',205,335,40,ORANGE,{maxW:580});
-        fo([[p2('rends'),'113'],[p2('rends'),' + 1'],[p2('cent',3),' = 114 €',VERT]],215,450,78,{maxW:570,lueur:T>=p2('cent',3)&&T<p2('oublie')?1:0});
+        fo([[p2('rends'),'113'],[p2('rends'),' + 1'],[p2('cent',3),' = 114 €',VERT]],212,450,78,{maxW:540,lueur:T>=p2('cent',3)&&T<p2('oublie')?1:0});
         et(p2('oublie')-.1,'✗ A : 1 pas rendu',205,575,46,ROUGE); et(p2('enlève',2)-.1,'✗ B : − 1 au lieu de + 1',205,665,46,ROUGE,{maxW:580}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       if(!rep){ if(T>=n1('trottinette')) trottinetteCA41P(c,40,355,1.12); if(T>=n1('tente')) tenteCA41P(c,335,382,1.02);
         et(n1('cent'),'156 €',40,465,68,BLEU); et(n1('quatre-vingt-dix-neuf'),'99 €',335,465,68,ORANGE); et(n1('Combien'),`combien en tout${NBSP}?`,205,630,54,ROSE,{lueur:1}); }
       else { trottinetteCA41P(c,-30,140,.5); ecrire(c,'156 €',105,95,54,CRAIE.blanc); tenteCA41P(c,290,150,.6); ecrire(c,'99 €',425,95,54,CRAIE.blanc);
-        fo([[p1('cent'),'156'],[p1('plus'),' + '],[p1('cent',2),'100'],[p1('deux'),' = 256',ORANGE]],215,235,68,{maxW:570}); et(p1('un')-.05,'1 de trop',205,338,48,ORANGE);
-        fo([[p1('trop'),'256'],[p1('trop'),' − 1'],[p1('deux',2),' = 255 €',VERT]],215,450,78,{maxW:570,lueur:T>=p1('deux',2)&&T<p1('oublie')?1:0});
+        fo([[p1('cent'),'156'],[p1('plus'),' + '],[p1('cent',2),'100'],[p1('deux'),' = 256',ORANGE]],212,235,68,{maxW:540}); et(p1('un')-.05,'1 de trop',205,338,48,ORANGE);
+        fo([[p1('trop'),'256'],[p1('trop'),' − 1'],[p1('deux',2),' = 255 €',VERT]],212,450,78,{maxW:540,lueur:T>=p1('deux',2)&&T<p1('oublie')?1:0});
         et(p1('oublie')-.1,'✗ A : 1 de trop',205,575,46,ROUGE); et(p1("l'ajoute")-.1,'✗ C : + 1 au lieu de − 1',205,665,46,ROUGE,{maxW:580}); }
     } else if(T>=l3){
       const X=n=>40+(n-76)*42, y=370, t76=m3('soixante-seize'), tq=m3('quatre'), t80=m3('quatre-vingts'), tv=m3('vingt'), tc=m3('cent',2), tf=m3('vingt-quatre');
