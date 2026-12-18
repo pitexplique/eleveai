@@ -80,10 +80,10 @@ FILMS['paralleles']=function(outils){
       const a=Math.sin(T*2.2)*.15; margoDA76(c,528,525,1,{a,mains:[[-60,-200],[60,-200]],pieds:[[-14,0],[14,0]],apres:k=>{ k.fillStyle='#e64980'; k.fillRect(-36,-130,72,60); }});
       et(m0('gymnastique'),'gymnastique',528,70,58,BLEU); et(m0('parallèles'),'les barres parallèles',528,650,52,VERT,{lueur:1}); tab.maj(); return; }
     c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#4dabf7'; c.fillRect(60,170,936,380);
-    const k=enR?lisse(T,mr('coupais'),mr('courte')+.3):0, X2=X1-300*k;
+    const k=enR?lisse(entreE(T,mr('coupais'),mr('courte')+.3)):0, X2=X1-300*k;
     barresDA76(c,X0,X1,X2,Y1,Y2,{lueur:!enR&&T>=mq('barres')&&T<mq('parallèles')+1?1:0});
     if(!enR){ et(mq('Pourquoi'),'vues de dessus',528,90,50,BLEU); et(mq('parallèles'),`pourquoi «${NBSP}parallèles${NBSP}»${NBSP}?`,528,640,52,ROSE,{lueur:1}); tab.maj(); return; }
-    if(T>=mr("l'écart")) for(const x of [200,528,856]){ if(x>X2-40) continue; ecartDA76(c,[x,Y1+16],[x,Y2-16],{coul:'#e8590c',lw:8}); }
+    if(T>=mr("l'écart")) for(let i=0;i<3;i++){ const x=X0+90+i*(X2-X0-180)/2; ecartDA76(c,[x,Y1+16],[x,Y2-16],{coul:'#e8590c',lw:8}); } /* 3 doubles flèches égales, toujours sous la barre coupée */
     et(mr("l'écart"),'même écart',528,90,60,VERT,{lueur:T<mr('Même')?1:0}); et(mr('resteraient'),'toujours parallèles',528,640,56,VERT,{lueur:1});
     tab.maj();
   }
@@ -92,7 +92,7 @@ FILMS['paralleles']=function(outils){
   const phraseQ=[phraseE('Pourquoi dit-on que',[mq('Pourquoi'),mq('dit-on'),mq('que')]),phraseE(`ces barres sont parallèles${NBSP}?`,[mq('ces'),mq('barres'),mq('sont'),mq('parallèles')])];
   const rep=[phraseE("l'écart ne change pas",[mr("l'écart"),mr('ne'),mr('change'),mr('pas')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`Pourquoi<br>parallèles${NBSP}?`,ardoiseMini([["même écart ?","#ffd43b"]]));
+  poserMiniature(outils,q-.3,`Pourquoi<br>parallèles${NBSP}?`,ardoiseMini([["2 barres","#f8f9fa"],["parallèles ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Les barres parallèles",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
