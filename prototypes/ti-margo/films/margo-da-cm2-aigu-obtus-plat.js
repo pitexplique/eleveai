@@ -106,8 +106,8 @@ FILMS['aigu-obtus-plat']=function(outils){
     if(T>=mr('plat')){ c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.arc(...S,150,0,Math.PI,true); c.stroke(); }
     et(mr('plat'),'angle plat',XG,86,58,VERT,{lueur:T<mr('Attention')?1:0});
     if(T>=mr('droit')){ const P=[150,680], a1=0, a2=90; droitDA85(a1,a2); coinFeuilleDA85(c,P,a1,1,{L1:200,L2:170,z:Math.min(1,(T-mr('droit'))/.5)}); c.strokeStyle='#1864ab'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(...versDA85(P,a2,175)); c.lineTo(...P); c.lineTo(...versDA85(P,a1,205)); c.stroke(); codeFA(c,P,versDA85(P,a1,1),versDA85(P,a2,1),{t:36}); }
-    et(mr('piège'),['piège :','ligne droite ≠ angle droit'],690,486,44,ROUGE,{maxW:620});
-    et(mr('coin'),["l'angle droit :","le coin d'une feuille"],690,620,46,BLEU,{maxW:640});
+    et(mr('piège'),['piège :','ligne droite ≠ angle droit'],690,506,40,ROUGE,{maxW:620});
+    et(mr('coin'),["l'angle droit :","le coin d'une feuille"],690,634,42,BLEU,{maxW:640});
     tab.maj();
   }
 
