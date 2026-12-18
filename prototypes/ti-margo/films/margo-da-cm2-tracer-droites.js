@@ -80,11 +80,11 @@ FILMS['tracer-droites']=function(outils){
     const Y=560, XA=150, XB=906, H=300, YP=Y-H;
     c.fillStyle='#5c6b7a'; c.fillRect(0,0,1056,720);
     if(T>=com){ c.fillStyle='#fffdf5'; c.fillRect(0,0,1056,720);
-      regleRD(c,90,250,60,{n:6}); equerreFA(c,650,450,{a:0,sens:1,L1:300,L2:200}); compasFA(c,260,620,150,{a:0}); gommeDA78(c,780,560);
-      et(mc('toi'),`À toi${NBSP}!`,528,58,60,ORANGE); et(mc('parallèle'),`une parallèle${NBSP}: ? et ?`,528,180,52,ROSE,{lueur:1}); tab.maj(); return; }
+      regleRD(c,90,270,60,{n:6}); equerreFA(c,650,450,{a:0,sens:1,L1:300,L2:200}); compasFA(c,260,620,150,{a:0}); gommeDA78(c,780,560);
+      et(mc('toi'),`À toi${NBSP}!`,528,70,56,ORANGE); et(mc('parallèle'),`une parallèle${NBSP}: ? et ?`,528,192,52,ROSE,{lueur:1}); tab.maj(); return; }
     craieTDA78(c,[XA,Y],[XB,Y]); ecrire(c,'ligne du fond',528,Y+60,40,'#dee2e6');
     if(T<q){ margoDA78(c,300,520,1.1,{mains:[[-30,-110],[60,-150]],apres:k=>{ balleDA78(k,-38,-104,28); k.fillStyle='#fff'; k.fillRect(56,-176,12,34); }});
-      if(T>=m0('parallèle')){ c.save(); c.setLineDash([18,14]); craieTDA78(c,[XA,YP],[XB,YP],{coul:'rgba(255,212,59,.8)'}); c.restore(); } et(m0('cinq'),'à 5 m',740,YP-70,52,ORANGE); et(m0('prisonnier'),'balle au prisonnier',528,62,50,BLEU); tab.maj(); return; }
+      if(T>=m0('parallèle')){ c.save(); c.setLineDash([18,14]); craieTDA78(c,[XA,YP],[XB,YP],{coul:'rgba(255,212,59,.8)'}); c.restore(); } et(m0('cinq'),'à 5 m',740,YP-70,52,ORANGE); et(m0('prisonnier'),'balle au prisonnier',528,68,50,BLEU); tab.maj(); return; }
     const P1=[XA,YP], P2=[XB,YP], tB=enR?mr('cinq',2):1e9;
     codeFA(c,[XA,Y],[XA+80,Y],[XA,Y-80],{t:36}); ecartDA78(c,[XA-50,Y-8],[XA-50,YP+8],{coul:'#ffc078'}); craieTDA78(c,[XA,Y],[XA,YP],{lw:4,coul:'rgba(255,255,255,.5)'});
     c.save(); c.translate(XA-86,(Y+YP)/2); c.rotate(-Math.PI/2); ecrire(c,'5 m',0,0,46,'#ffc078'); c.restore();
