@@ -69,7 +69,7 @@ function ecartDA76P(c,P,Q,{coul='#ffc078',lw=6,txt='',tx=0,ty=0,taille=44}={}){ 
   for(const [p,s] of [[P,1],[Q,-1]]){ c.beginPath(); c.moveTo(...p); c.lineTo(p[0]+s*ux*h-uy*h*.55,p[1]+s*uy*h+ux*h*.55); c.lineTo(p[0]+s*ux*h+uy*h*.55,p[1]+s*uy*h-ux*h*.55); c.fill(); }
   if(txt) ecrire(c,txt,tx,ty,taille,coul); }
 /* LES RAILS vus de dessus, de x0 à x1 : les deux rails aux hauteurs y1 et y2 (traverses en bois, rails en acier) */
-function railsDA76P(c,x0,x1,y1,y2,{lueur=0}={}){ c.fillStyle='#a47148'; c.strokeStyle='#6b4423'; c.lineWidth=3; for(let x=x0+20;x<x1-10;x+=62){ c.beginPath(); c.rect(x,y1-34,30,y2-y1+68); c.fill(); c.stroke(); }
+function railsDA76P(c,x0,x1,y1,y2,{lueur=0}={}){ c.fillStyle='#a47148'; c.strokeStyle='#6b4423'; c.lineWidth=3; for(let x=x0+20;x<x1-10;x+=62){ if(x<-83||x+30>1139) continue; /* traverses loin du cadre */ c.beginPath(); c.rect(x,y1-34,30,y2-y1+68); c.fill(); c.stroke(); }
   for(const y of [y1,y2]){ if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.6*lueur})`; c.lineWidth=34; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); }
     c.strokeStyle='#495057'; c.lineWidth=16; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); c.strokeStyle='#ced4da'; c.lineWidth=5; c.beginPath(); c.moveTo(x0,y-3); c.lineTo(x1,y-3); c.stroke(); } }
 /* UNE RÈGLE posée debout : le bord gradué à x (graduations vers la droite), de yH à yB */
@@ -111,22 +111,22 @@ FILMS['paralleles']=function(outils){
       if(T>=mA('parallèles')){ for(const y of [300,470]) traitDA76P(c,[930,y],[1080,y],'droite',{coul:'#ffc078',lw:8,loin:30,bouts:false}); }
       if(T>=mA('mesure')) for(const x of [915,1005,1095]) ecartDA76P(c,[x,312],[x,458],{coul:'#8ce99a',lw:5});
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      const XG=-80, XD=60, YH=130, Y=x=>310-45*(x-XG)/140, XC=XG+4*140;
-      c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.fillRect(-100,80,240,290); c.strokeRect(-100,80,240,290);
+      const XG=-50, XD=80, YH=130, Y=x=>310-45*(x-XG)/130, XC=XG+4*130;   /* feuille à 35 px du cadre gauche (6e tour) */
+      c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.fillRect(-70,80,240,290); c.strokeRect(-70,80,240,290);
       const ligneD=(x0,x1,pt)=>{ c.strokeStyle='#e8590c'; c.lineWidth=8; if(pt) c.setLineDash([16,10]); c.beginPath(); c.moveTo(x0,YH); c.lineTo(x1,YH); c.moveTo(x0,Y(x0)); c.lineTo(x1,Y(x1)); c.stroke(); c.setLineDash([]); };
-      ligneD(-100,140,0);
+      ligneD(-70,170,0);
       const cm=(x,txt,t)=>{ if(T<t) return; ecartDA76P(c,[x,YH+10],[x,Y(x)-10],{coul:'#1c7ed6',lw:6}); c.save(); c.translate(x+30,(YH+Y(x))/2); c.rotate(-Math.PI/2); ecrire(c,txt,0,0,38,'#1c7ed6'); c.restore(); };
       cm(XG,'4 cm',n2('quatre')); cm(XD,'3 cm',n2('trois'));
-      if(!rep){ et(n2('Sont-elles'),`parallèles${NBSP}?`,195,470,58,ROSE,{lueur:1}); }
-      else { if(T>=p2('prolonge')) ligneD(140,140+(XC+20-140)*lisse(entreE(T,p2('prolonge'),p2('couper'))),1); if(T>=p2('couper')) pointDA76P(c,XC,YH,'',{lueur:1});
-        et(p2('diminue'),"l'écart diminue",195,425,44,ORANGE); et(p2('oublie'),['✗ A : une droite continue','en dehors de la feuille'],195,525,36,ROUGE); et(p2('C'),['✗ C : bien droites,','elles se coupent quand même'],195,640,36,ROUGE); }
+      if(!rep){ et(n2('Sont-elles'),`parallèles${NBSP}?`,215,470,58,ROSE,{lueur:1,maxW:480}); }
+      else { if(T>=p2('prolonge')) ligneD(170,170+(XC+20-170)*lisse(entreE(T,p2('prolonge'),p2('couper'))),1); if(T>=p2('couper')) pointDA76P(c,XC,YH,'',{lueur:1});
+        et(p2('diminue'),"l'écart diminue",215,425,44,ORANGE,{maxW:480}); et(p2('oublie'),['✗ A : une droite continue','en dehors de la feuille'],215,525,36,ROUGE,{maxW:500}); et(p2('C'),['✗ C : bien droites,','elles se coupent quand même'],215,640,36,ROUGE,{maxW:500}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      const Y1=110, Y2=270; c.fillStyle='#868e96'; c.fillRect(-120,0,640,720); railsDA76P(c,-110,500,Y1,Y2,{lueur:!rep&&T>=n1('rails')&&T<n1('Que')?1:0});
-      if(!rep){ et(n1('parallèles'),`parallèles${NBSP}?`,195,430,60,ROSE,{lueur:1}); }
+      const Y1=110, Y2=270; c.fillStyle='#868e96'; c.fillRect(-120,0,640,720); railsDA76P(c,-62,500,Y1,Y2,{lueur:!rep&&T>=n1('rails')&&T<n1('Que')?1:0});
+      if(!rep){ et(n1('parallèles'),`parallèles${NBSP}?`,215,430,60,ROSE,{lueur:1,maxW:480}); }
       else { if(T>=p1('début')) ecartDA76P(c,[-40,Y1+12],[-40,Y2-12],{coul:'#e8590c',lw:8}); if(T>=p1('loin')) ecartDA76P(c,[440,Y1+12],[440,Y2-12],{coul:'#e8590c',lw:8});
-        et(p1('parallèles'),'même écart → parallèles',195,355,44,VERT);
-        if(T>=p1('long')){ c.strokeStyle='#ced4da'; c.lineWidth=12; c.beginPath(); c.moveTo(-90,445); c.lineTo(490,445); c.stroke(); } if(T>=p1('court')){ c.beginPath(); c.moveTo(80,520); c.lineTo(330,520); c.stroke(); }
-        et(p1('long'),['✗ B : un long et un court','peuvent être parallèles'],195,630,38,ROUGE); }
+        et(p1('parallèles'),'même écart → parallèles',215,355,44,VERT,{maxW:480});
+        if(T>=p1('long')){ c.strokeStyle='#ced4da'; c.lineWidth=12; c.beginPath(); c.moveTo(-60,445); c.lineTo(470,445); c.stroke(); } if(T>=p1('court')){ c.beginPath(); c.moveTo(80,520); c.lineTo(330,520); c.stroke(); }
+        et(p1('long'),['✗ B : un long et un court','peuvent être parallèles'],215,630,38,ROUGE,{maxW:480}); }
     } else if(T>=l3){
       const Y1=200, Y2=420; c.fillStyle='#868e96'; c.fillRect(-120,0,1300,720); railsDA76P(c,-120,1180,Y1,Y2);
       if(T>=m3('règle')) regleVDA76P(c,330,Y1-50,Y2+30);
@@ -149,7 +149,7 @@ FILMS['paralleles']=function(outils){
       for(const y of [656,700]){ c.strokeStyle='#495057'; c.lineWidth=9; c.beginPath(); c.moveTo(-120,y); c.lineTo(1180,y); c.stroke(); }
       const o=lisse(entreE(T,m0('Ousmane'),m0('Ousmane')+1)); c.save(); c.beginPath(); c.rect(-200,0,1500,560); c.clip(); persoDA76P(c,165,720,.98,{peau:'#8d5524',cheveux:'#1a1008',haut:'#1864ab',bas:'#212529',mains:[[-70,-250],[90-20*o,-300]]}); c.restore();
       tramDA76P(c,0,668); c.fillStyle='rgba(165,216,255,.25)'; c.beginPath(); c.moveTo(30,378); c.lineTo(60,258); c.lineTo(330,258); c.lineTo(330,428); c.lineTo(40,428); c.closePath(); c.fill();
-      et(m0('Ousmane'),'Ousmane',175,60,58,BLEU); et(m0('conduit'),'conducteur de tramway',820,78,50,VERT); et(m0('rails'),'2 rails tout droits',820,174,46,ORANGE,{lueur:T>=m0('rails')&&T<m0("l'un")+1?1:0});
+      et(m0('Ousmane'),'Ousmane',175,76,54,BLEU); et(m0('conduit'),'conducteur de tramway',740,76,44,VERT,{maxW:600}); et(m0('rails'),'2 rails tout droits',740,168,42,ORANGE,{lueur:T>=m0('rails')&&T<m0("l'un")+1?1:0});
     }
     tab.maj();
   }
