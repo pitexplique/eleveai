@@ -113,8 +113,8 @@ FILMS['aigu-obtus-plat']=function(outils){
 
   const qd=dit('01-question');
   const phraseQ=[phraseE('Ses 2 ailes sont sur une même ligne.',[mq('ses'),mq('deux'),mq('ailes'),mq('sont'),mq('sur'),mq('une'),mq('même'),mq('ligne')]),
-    phraseE(`Quel angle forment-elles${NBSP}?`,[mq('Quel'),mq('angle'),mq('forment-elles')])];
-  const rep=[phraseE('Une même ligne : angle plat.',[mr('une'),mr('même'),mr('ligne'),mr("c'est"),mr('angle'),mr('plat')])];
+    phraseE('Quel angle',[mq('Quel'),mq('angle')]),phraseE(`forment-elles${NBSP}?`,[mq('forment-elles')])];
+  const rep=[phraseE(`Une même ligne${NBSP}:`,[mr('une'),mr('même'),mr('ligne')]),phraseE('angle plat.',[mr('angle'),mr('plat')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`Les ailes de l'albatros&nbsp;:<br>quel angle${NBSP}?`,ardoiseMini([["droit ?","#74c0fc"],["obtus ?","#ffc078"],["plat ?","#b2f2bb"]]));
   const tRepC=mc('Réponds');
