@@ -100,7 +100,7 @@ FILMS['angles-defi']=function(outils){
     if(T>=tt&&T<tc){ c.fillStyle='rgba(255,107,107,.45)'; c.beginPath(); c.moveTo(...C); c.arc(...C,200,Math.PI/2,0,true); c.closePath(); c.fill(); }
     heliceDA86(c,C,P3,L,{axe:1,alpha:T>=t3&&T<tc?.35:1}); if(T>=tc) arcsEgauxDA86(c,C,P3,95);
     if(T>=tq&&T<tc){ /* la croix = 4 angles droits : UN petit carré dans CHAQUE angle, la croix repassée par-dessus pour les séparer */
-      for(let k=0;k<4;k++) codeFA(c,C,versDA86(C,90*k,1),versDA86(C,90*k+90,1),{t:32});
+      for(const [sx,sy] of [[1,1],[1,-1],[-1,1],[-1,-1]]){ const g=11, t=30, x0=C[0]+sx*g+(sx<0?-t:0), y0=C[1]+sy*g+(sy<0?-t:0); c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); }
       c.strokeStyle='#74c0fc'; c.lineWidth=6; c.lineCap='butt'; c.beginPath(); c.moveTo(C[0]-48,C[1]); c.lineTo(C[0]+48,C[1]); c.moveTo(C[0],C[1]-48); c.lineTo(C[0],C[1]+48); c.stroke(); }
     et(tq,'1 tour = 4 angles droits',XG,50,46,BLEU,{maxW:900});
     if(T<tc) et(tt,'un trou !',900,565,48,ROUGE);
@@ -109,8 +109,8 @@ FILMS['angles-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  const phraseQ=[phraseE('3 angles égaux font 1 tour complet.',[mq('Trois'),mq('angles'),mq('égaux'),mq('font'),mq('un'),mq('tour'),mq('complet')]),
-    phraseE(`Comment est chaque angle${NBSP}?`,[mq('Comment'),mq('est'),mq('chaque'),mq('angle')])];
+  const phraseQ=[phraseE('3 angles égaux font',[mq('Trois'),mq('angles'),mq('égaux'),mq('font')]),phraseE(`1${NBSP}tour complet.`,[mq('un'),mq('complet')]),
+    phraseE('Comment est',[mq('Comment'),mq('est')]),phraseE(`chaque angle${NBSP}?`,[mq('chaque'),mq('angle')])];
   const rep=[phraseE('1 tour = 4 angles droits.',[mr('Un'),mr('tour'),mr("c'est"),mr('quatre'),mr('angles'),mr('droits')]),phraseE('Chaque angle est obtus.',[mr('Chaque'),mr('angle'),mr('est',2),mr('obtus')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`L'éolienne&nbsp;:<br>quel angle${NBSP}?`,ardoiseMini([["3 pales","#74c0fc"],["3 angles égaux","#ffd43b"]]));
