@@ -29,7 +29,7 @@ function pullDA83P(c,S,ouv,L,{coul='#e64980',bas=150,w=150,lueurCotes=0,manche=5
   c.strokeStyle='#212529'; c.lineWidth=16; c.beginPath(); c.moveTo(...G); c.lineTo(...S); c.lineTo(...D); c.stroke(); c.strokeStyle='#f8f9fa'; c.lineWidth=10; c.stroke();
   c.restore(); return {G,D}; }
 /* LE CALQUE : feuille transparente ; l'angle recopié au crayon, sommet en S, un côté vers a1, l'autre vers a2 ; u = le crayon trace (0 → 2) ; L = longueur */
-function calqueDA83P(c,S,a1,a2,L,{u=2,feuille=true,lueur2=0}={}){ c.save(); if(feuille){ const m=(a1+a2)/2, C=versDA83P(S,m,L*.5); c.translate(...C); c.rotate(-radDA83P(m-90)); c.fillStyle='rgba(255,255,255,.55)'; c.strokeStyle='rgba(134,142,150,.9)'; c.lineWidth=3; c.fillRect(-L*.62,-L*.72,L*1.24,L*1.3); c.strokeRect(-L*.62,-L*.72,L*1.24,L*1.3); c.restore(); c.save(); }
+function calqueDA83P(c,S,a1,a2,L,{u=2,feuille=true,lueur2=0}={}){ c.save(); if(feuille){ const m=(a1+a2)/2, C=versDA83P(S,m,L*.5); c.translate(...C); c.rotate(-radDA83P(m-90)); c.fillStyle='rgba(255,255,255,.55)'; c.strokeStyle='rgba(134,142,150,.9)'; c.lineWidth=3; c.fillRect(-L*.62,-L*.62,L*1.24,L*1.2); c.strokeRect(-L*.62,-L*.62,L*1.24,L*1.2); c.restore(); c.save(); }
   c.lineCap='round'; [[a1,Math.min(1,u)],[a2,Math.max(0,Math.min(1,u-1))]].forEach(([a,v],i)=>{ if(v<=0) return; const P=versDA83P(S,a,L*v);
     if(i===1&&lueur2>0){ c.strokeStyle=`rgba(255,212,59,${.85*lueur2})`; c.lineWidth=22; c.beginPath(); c.moveTo(...S); c.lineTo(...P); c.stroke(); }
     c.strokeStyle='#1864ab'; c.lineWidth=6; c.setLineDash([]); c.beginPath(); c.moveTo(...S); c.lineTo(...P); c.stroke(); });
@@ -126,11 +126,11 @@ FILMS['comparer-angles']=function(outils){
     et(p1('dessus'),['✗ C :','juste dessus'],386,182,32,ROUGE);
   }
   /* Q2 : col 3 (longs côtés, peu ouvert), col 4 (côtés courts, très ouvert) → B le col 4 */
-  const S3=[92,500], S4=[350,500];   /* pulls remontés : les étiquettes « col 3 », « col 4 » ne les touchent plus */   /* manche du col 3 décollée du cadre gauche */
+  const S3=[92,500], S4=[365,500];   /* mère 12 : col 4 décalé, pulls plus étroits : la manche orange ne mord plus sur le pull vert */   /* pulls remontés : les étiquettes « col 3 », « col 4 » ne les touchent plus */   /* manche du col 3 décollée du cadre gauche */
   function question2(c,T,et){ const enR=T>=r2; atelierDA83P(c); c.fillStyle='#f8f9fa'; c.fillRect(-120,0,1300,600);
-    pullDA83P(c,S3,O3,380,{coul:'#2b8a3e',w:115,bas:110}); arcDA83P(c,S3,90+O3/2,90-O3/2,80);
+    pullDA83P(c,S3,O3,380,{coul:'#2b8a3e',w:110,bas:110}); arcDA83P(c,S3,90+O3/2,90-O3/2,80);
     const allonge=enR?entreE(T,p2('allonger')-.2,p2('quatre')+.6):0, L4=110+90*allonge;   /* s'arrête loin du bras du col 3 et de la carte */
-    pullDA83P(c,S4,O4,110,{coul:'#e8590c',w:115,bas:110}); arcDA83P(c,S4,90+O4/2,90-O4/2,60,{lueur:enR&&T>=p2('compte')&&T<p2('Je')+.4?1:0});
+    pullDA83P(c,S4,O4,110,{coul:'#e8590c',w:100,bas:110,manche:30}); arcDA83P(c,S4,90+O4/2,90-O4/2,60,{lueur:enR&&T>=p2('compte')&&T<p2('Je')+.4?1:0});
     if(allonge>0){ c.setLineDash([14,10]); c.strokeStyle='#e8590c'; c.lineWidth=8; c.lineCap='round'; for(const a of [90+O4/2,90-O4/2]){ c.beginPath(); c.moveTo(...versDA83P(S4,a,110)); c.lineTo(...versDA83P(S4,a,L4)); c.stroke(); } c.setLineDash([]); }
     et(q2+.3,'col 3',S3[0],662,40,'#2b8a3e'); et(q2+.3,'col 4',S4[0],662,40,'#d9480f');
     if(!enR){ et(n2('longs'),'longs côtés',54,75,36,'#495057'); et(n2('courts'),'côtés courts',356,75,36,'#495057'); return; }   /* écartées l'une de l'autre */
