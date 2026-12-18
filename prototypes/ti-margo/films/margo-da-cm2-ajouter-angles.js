@@ -95,16 +95,16 @@ FILMS['ajouter-angles']=function(outils){
       for(const [x,k] of [[300,0],[760,1]]){ c.fillStyle='#d0ebff'; c.strokeStyle='#1c7ed6'; c.lineWidth=8; c.beginPath(); c.arc(x,320,140,0,7); c.fill(); c.stroke(); if(T>=mc('deux')+k*.4){ tourneDA84(c,x,320,175,'#ffe066'); ecrire(c,k?'2':'1',x,320,96,'#1864ab'); } }
       fo([[mc('deux'),'2 tours'],[mc('combien'),` = ? angles droits`,ROSE]],XG,590,62,{lueur:T>=mc('combien')?1:0});
       tab.maj(); return; }
-    const S1=[290,320], S2=[770,410], R=165, enR=T>=r;
+    const S1=[290,310], S2=[770,400], R=165, enR=T>=r;   /* mère 12 : remontés de 10, loin de « 1 quart de tour » */
     /* le tour (disque) et le demi-tour (demi-disque) vus de dessus */
     c.fillStyle='#d0ebff'; c.strokeStyle='#1c7ed6'; c.lineWidth=8; c.beginPath(); c.arc(...S1,R,0,7); c.fill(); c.stroke();
     c.fillStyle='#ffe8cc'; c.strokeStyle='#e8590c'; c.beginPath(); c.moveTo(S2[0]-R,S2[1]); c.arc(...S2,R,Math.PI,0); c.closePath(); c.fill(); c.stroke();
-    ecrire(c,'+',530,330,110,'#f8f9fa');
+    ecrire(c,'+',530,320,110,'#f8f9fa');
     et(q+.2,'1 tour',S1[0],70,56,BLEU); et(q+.2,'1 demi-tour',S2[0],70,56,ORANGE);
     if(!enR){
       if(T>=mq('quart')){ secteurDA84(c,S1,0,90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:7}); codeFA(c,S1,[S1[0]+R,S1[1]],[S1[0],S1[1]-R],{t:40,u:Math.min(1,(T-mq('quart'))/.6)}); }
-      et(mq('droit'),`1 quart de tour = 1 angle droit`,XG,535,48,'#212529',{maxW:1000});
-      et(mq('Combien'),`combien d'angles droits${NBSP}?`,XG,636,54,ROSE,{lueur:1});
+      et(mq('droit'),`1 quart de tour = 1 angle droit`,XG,530,46,'#212529',{maxW:1000});
+      et(mq('Combien'),`combien d'angles droits${NBSP}?`,XG,641,50,ROSE,{lueur:1});
       tab.maj(); return; }
     /* la réponse : 4 quarts dans le tour, 2 dans le demi-tour */
     const t4=mr('quatre'), t2=mr('deux');
