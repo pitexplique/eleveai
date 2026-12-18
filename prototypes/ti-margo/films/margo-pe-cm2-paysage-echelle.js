@@ -116,7 +116,7 @@ FILMS['echelle']=function(outils){
       fo([[J('un'),'1 cm',BLEU],[J('représente'),'  →  '],[J('deux'),'2 m',ORANGE]],528,600,112,{lueur:T>=J('deux')?1:0});
     } else { /* l'accroche */
       c.fillStyle='#cdeafd'; c.fillRect(-120,0,1300,720); c.fillStyle='#fff'; for(const [x,y] of [[470,310],[515,295],[560,314]]){ c.beginPath(); c.arc(x,y,28,0,7); c.fill(); } c.fillStyle='#d8b27a'; c.fillRect(-120,590,1300,130); chantierPE71P(c,800,615,480);
-      const o=lisse(T,m0('Soraya'),m0('Soraya')+1), d=45+80*o, px=215, py=712; persoPE71P(c,px,py,.99,{peau:'#c68642',cheveux:'#1a1008',coupe:'queue',coiffe:'casque',gilet:1,haut:'#1c7ed6',bas:'#343a40',mains:[[-d,-262],[d,-262]]}); papierPE71P(c,px-d*.99,py-268,2*d*.99,150); if(o>.9) facadePE71P(c,px,py-138,112,1); c.fillStyle='#c68642'; for(const s of [-1,1]){ c.beginPath(); c.arc(px+s*d*.99,py-255,15,0,7); c.fill(); }
+      const o=lisse(entreE(T,m0('Soraya'),m0('Soraya')+1)), d=45+80*o, px=215, py=712; persoPE71P(c,px,py,.99,{peau:'#c68642',cheveux:'#1a1008',coupe:'queue',coiffe:'casque',gilet:1,haut:'#1c7ed6',bas:'#343a40',mains:[[-d,-262],[d,-262]]}); papierPE71P(c,px-d*.99,py-268,2*d*.99,150); if(o>.9) facadePE71P(c,px,py-138,112,1); c.fillStyle='#c68642'; for(const s of [-1,1]){ c.beginPath(); c.arc(px+s*d*.99,py-255,15,0,7); c.fill(); }
       et(m0('Soraya'),'Soraya',35,62,58,BLEU); et(m0('cheffe'),'cheffe de chantier',445,62,52,VERT); et(m0('plans'),'les plans',440,170,42,ORANGE); et(m0('équipes'),'les équipes',710,170,42,ROSE); et(m0('sécurité'),'la sécurité',980,170,42,BLEU);
     }
     tab.maj();
