@@ -97,31 +97,31 @@ FILMS['angle']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA80(c,T,t,txt,x,y,taille,coul,o);
     if(T>=com){ /* à toi : des objets qui s'ouvrent */
-      merDA80(c,T); et(mc('toi'),`À toi${NBSP}!`,528,60,50,ORANGE);
+      merDA80(c,T); et(mc('toi'),`À toi${NBSP}!`,528,68,50,ORANGE);
       const o=T<mc('objet')?0:douxE(entreE(T,mc('objet'),mc("s'ouvre")+.6));
-      const Sc=[290,190], Sl=[600,480], Sp=[830,470];
+      const Sc=[290,190], Sl=[600,480], Sp=[810,470];
       if(T>=mc('objet')){ ciseauxDA80(c,Sc,8+44*o); livreDA80(c,Sl,10+80*o); porteDA80(c,Sp,60*o);
-        et(mc('objet'),'les ciseaux',240,370,40,BLEU); et(mc('objet')+.3,'le livre',600,550,40,BLEU); et(mc('objet')+.6,'la porte',830,550,40,BLEU);
+        et(mc('objet'),'les ciseaux',240,370,40,BLEU); et(mc('objet')+.3,'le livre',600,540,40,BLEU); et(mc('objet')+.6,'la porte',810,540,40,BLEU);
         if(T>=mc('angle')){ arcDA80(c,Sc,180+(8+44*o)/2,180-(8+44*o)/2,70); arcDA80(c,Sl,90+(10+80*o)/2,90-(10+80*o)/2,70); arcDA80(c,Sp,60*o,0,70); } }
-      et(mc('angle'),`un objet qui forme un angle${NBSP}?`,528,650,48,ROSE,{lueur:1});
+      et(mc('angle'),`un objet qui forme un angle${NBSP}?`,528,635,48,ROSE,{lueur:1});
       tab.maj(); return; }
     merDA80(c,T);
     const enQ=T>=q, enR=T>=r, o=enQ?OUV:ouvert(T), A2=A1-o;
     /* Ti Margo recule quand il voit la pince */
-    if(!enQ){ const rec=entreE(T,m0('Attention')-.2,m0('doigts')+.4); margoDA80(c,190-rec*70,690,.9,{nage:rec}); }
+    if(!enQ){ const rec=entreE(T,m0('Attention')-.2,m0('doigts')+.4); margoDA80(c,200-rec*70,662,.9,{nage:rec}); }
     homardDA80(c,S,A1,A2,{T,lueur:enQ&&!enR&&T>=mq('bords')&&T<mq('angle')+.8?1:0});
-    if(!enQ){ et(m0('homard'),'un homard',800,70,52,ROUGE); if(T>=m0('angle')) arcDA80(c,S,A2,A1,92); et(m0('angle'),'un angle !',245,85,52,ORANGE,{lueur:1}); tab.maj(); return; }
+    if(!enQ){ et(m0('homard'),'un homard',845,72,52,ROUGE); if(T>=m0('angle')) arcDA80(c,S,A2,A1,92); et(m0('angle'),'un angle !',245,85,52,ORANGE,{lueur:1}); tab.maj(); return; }
     if(T>=mq('angle')) arcDA80(c,S,A2,A1,92);
-    if(!enR){ et(mq('bords'),'les deux bords de la pince',528,660,46,BLEU); tab.maj(); return; }
+    if(!enR){ et(mq('bords'),'les deux bords de la pince',528,652,46,BLEU); tab.maj(); return; }
     /* la réponse : deux demi-droites de même origine, le sommet */
     const td=mr('demi-droites'), u=entreE(T,td-.2,td+.6);
     if(u>0){ c.strokeStyle='#ffd43b'; c.lineWidth=9; c.lineCap='round'; for(const a of [A1,A2]){ const P=versDA80(S,a,380*u); c.beginPath(); c.moveTo(...S); c.lineTo(...P); c.stroke(); } }
     if(T>=mr('point')){ const cl=T<mr('sommet')+1.2?.5+.5*Math.sin(T*10):1; c.fillStyle=`rgba(255,212,59,${.55*cl})`; c.beginPath(); c.arc(...S,34,0,7); c.fill(); c.fillStyle='#ffd43b'; c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.arc(...S,14,0,7); c.fill(); c.stroke(); }
-    et(td,'deux demi-droites',300,60,48,'#1864ab');
+    et(td,'deux demi-droites',300,66,48,'#1864ab');
     et(mr('sommet'),'le sommet',480,470,50,VERT,{lueur:1});
-    if(T>=mr('parallèles')){ c.save(); c.fillStyle='rgba(255,255,255,.88)'; c.beginPath(); c.roundRect(30,560,996,140,22); c.fill(); c.strokeStyle='#c92a2a'; c.lineWidth=7; c.lineCap='round';
-      for(const y of [598,662]){ c.beginPath(); c.moveTo(70,y); c.lineTo(400,y); c.stroke(); } c.restore();
-      et(mr('parallèles'),'✗ A : jamais de sommet',716,630,48,ROUGE); }
+    if(T>=mr('parallèles')){ c.save(); c.fillStyle='rgba(255,255,255,.88)'; c.beginPath(); c.roundRect(30,560,996,128,22); c.fill(); c.strokeStyle='#c92a2a'; c.lineWidth=7; c.lineCap='round';
+      for(const y of [596,652]){ c.beginPath(); c.moveTo(70,y); c.lineTo(400,y); c.stroke(); } c.restore();
+      et(mr('parallèles'),'✗ A : jamais de sommet',716,624,48,ROUGE); }
     tab.maj();
   }
 
