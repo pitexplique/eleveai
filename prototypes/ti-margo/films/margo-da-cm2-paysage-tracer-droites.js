@@ -111,7 +111,7 @@ FILMS['tracer-droites']=function(outils){
       pointDA78P(c,...F,'F',{cote:[-42,-4],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:!rep&&T>=n1('F')&&T<n1('Le')+1?1:0});
       if(!rep){ et(n1('Comment'),`où mettre l'angle droit${NBSP}?`,205,480,46,ROSE,{lueur:1,maxW:460}); }
       else { equerreFA(c,...H,{a:0,sens:1,L1:280,L2:250,lueurCoin:T>=p1("l'angle")&&T<p1('A')?1:0,z:zoom(T,r1+.1,.4)}); if(T>=p1('ligne')) craieTDA78P(c,F,H,{u:entreE(T,p1('passe'),p1('F')+.4),coul:'#ffd43b'}); if(T>=p1("l'angle")) codeFA(c,H,[H[0]-50,Y],[H[0],Y-50],{t:34});
-        et(lettre('04b-reponse','A'),["✗ A : l'angle droit doit","être sur la ligne"],210,520,38,ROUGE,{maxW:500}); et(lettre('04b-reponse','C'),'✗ C : ça ne passe pas par F',210,650,38,ROUGE,{maxW:500}); }
+        et(lettre('04b-reponse','A'),["✗ A : l'angle droit doit","être sur la ligne"],210,520,38,ROUGE,{maxW:500}); et(lettre('04b-reponse','C'),['✗ C : ça ne passe','pas par F'],210,635,38,ROUGE,{maxW:500}); }
     } else if(T>=l3){
       const Y=520, X=400, Y2=280, k=lisse(entreE(T,m3('glisser'),m3('règle')+.4)), yc=Y-(Y-Y2)*k; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
       regleBDA78P(c,[X,Y+90],90,560,{s:1}); if(T>=m3('trace')) craieTDA78P(c,[X,Y2],[1130,Y2],{u:entreE(T,m3('trace'),m3('trace')+1),coul:'#ffd43b'});
