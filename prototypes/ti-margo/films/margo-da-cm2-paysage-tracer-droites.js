@@ -94,8 +94,8 @@ FILMS['tracer-droites']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqDA78P(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDA78P(c,T,parts,x,y,taille,o);
     if(T>=ap){ /* ce que tu as appris */
       ligneDA78P(c,T,mA('perpendiculaire'),"perpendiculaire : l'équerre sur la ligne",-60,170,54,CRAIE.jaune,960); ligneDA78P(c,T,mA('parallèle'),"parallèle : l'équerre glisse",-60,360,54,CRAIE.jaune,960); ligneDA78P(c,T,mA('règle',2),'la règle ne bouge pas',-60,550,54,CRAIE.jaune,960);
-      if(T>=mA('perpendiculaire')){ craieTDA78P(c,[930,250],[1150,250],{lw:6}); equerreFA(c,1000,250,{a:0,sens:1,L1:130,L2:90}); }
-      if(T>=mA('parallèle')){ craieTDA78P(c,[930,470],[1150,470],{lw:6}); regleBDA78P(c,[1000,500],90,140,{s:1,l:30}); equerreFA(c,1000,430,{a:0,sens:1,L1:130,L2:70}); }
+      if(T>=mA('perpendiculaire')){ craieTDA78P(c,[890,250],[1110,250],{lw:6}); equerreFA(c,960,250,{a:0,sens:1,L1:130,L2:90}); }
+      if(T>=mA('parallèle')){ craieTDA78P(c,[890,470],[1110,470],{lw:6}); regleBDA78P(c,[960,500],90,140,{s:1,l:30}); equerreFA(c,960,430,{a:0,sens:1,L1:130,L2:70}); }
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
       const Y=420, R=[10,Y+40], Ln=420; courDA78P(c,-105,0,610,470); craieTDA78P(c,[-70,Y],[485,Y]);
       const bouge=rep&&T>=p2('bouge'), th=bouge?-14*lisse(entreE(T,p2('bouge'),p2('bouge')+.8)):0, t=-(90+th)*Math.PI/180, u=[Math.cos(t),Math.sin(t)], nr=[-u[1],u[0]];
@@ -105,19 +105,19 @@ FILMS['tracer-droites']=function(outils){
       equerreFA(c,...C0,{a:th,sens:1,L1:260,L2:170});
       if(rep&&T>=p2('tiens')&&!bouge) mainDA78P(c,R[0]-18,R[1]-340,0);
       if(!rep){ et(n2('que'),`et la règle${NBSP}?`,195,560,52,ROSE,{lueur:1}); }
-      else { et(p2('rail'),'la règle sert de rail',195,555,44,VERT,{maxW:560}); et(p2('travers'),'✗ règle qui bouge : de travers !',195,650,38,ROUGE,{maxW:560}); }
+      else { et(p2('rail'),'la règle sert de rail',210,520,44,VERT,{maxW:500}); et(p2('travers'),['✗ règle qui bouge :','de travers !'],210,625,38,ROUGE,{maxW:500}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const Y=330, F=[200,110], H=[200,Y]; courDA78P(c,-105,0,610,400); craieTDA78P(c,[-70,Y],[485,Y]);
       pointDA78P(c,...F,'F',{cote:[-42,-4],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:!rep&&T>=n1('F')&&T<n1('Le')+1?1:0});
-      if(!rep){ et(n1('Comment'),`où mettre l'angle droit${NBSP}?`,195,480,46,ROSE,{lueur:1,maxW:528}); }
+      if(!rep){ et(n1('Comment'),`où mettre l'angle droit${NBSP}?`,205,480,46,ROSE,{lueur:1,maxW:460}); }
       else { equerreFA(c,...H,{a:0,sens:1,L1:280,L2:250,lueurCoin:T>=p1("l'angle")&&T<p1('A')?1:0,z:zoom(T,r1+.1,.4)}); if(T>=p1('ligne')) craieTDA78P(c,F,H,{u:entreE(T,p1('passe'),p1('F')+.4),coul:'#ffd43b'}); if(T>=p1("l'angle")) codeFA(c,H,[H[0]-50,Y],[H[0],Y-50],{t:34});
-        et(lettre('04b-reponse','A'),["✗ A : l'angle droit doit","être sur la ligne"],195,520,38,ROUGE,{maxW:560}); et(lettre('04b-reponse','C'),'✗ C : ça ne passe pas par F',195,650,38,ROUGE,{maxW:560}); }
+        et(lettre('04b-reponse','A'),["✗ A : l'angle droit doit","être sur la ligne"],210,520,38,ROUGE,{maxW:500}); et(lettre('04b-reponse','C'),'✗ C : ça ne passe pas par F',210,650,38,ROUGE,{maxW:500}); }
     } else if(T>=l3){
       const Y=520, X=400, Y2=280, k=lisse(entreE(T,m3('glisser'),m3('règle')+.4)), yc=Y-(Y-Y2)*k; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
       regleBDA78P(c,[X,Y+90],90,560,{s:1}); if(T>=m3('trace')) craieTDA78P(c,[X,Y2],[1130,Y2],{u:entreE(T,m3('trace'),m3('trace')+1),coul:'#ffd43b'});
       equerreFA(c,X,yc,{a:0,sens:1,L1:320,L2:240,alpha:T>=m3('parallèle')?.5:1});
       if(T>=m3('parallèle')) for(const x of [620,850,1080]) ecartDA78P(c,[x,Y2+14],[x,Y-14],{coul:'#8ce99a',lw:6});
-      et(m3('glisser'),"je fais glisser l'équerre",820,90,46,VERT); et(m3('parallèle'),'parallèle à la première !',820,645,46,ORANGE,{lueur:1});
+      et(m3('glisser'),"je fais glisser l'équerre",820,90,46,VERT); et(m3('parallèle'),'parallèle à la première !',790,645,46,ORANGE,{lueur:1});
     } else if(T>=l2){
       const Y=520, X=400; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
       if(T>=m2("l'équerre")) equerreFA(c,X,Y,{a:0,sens:1,L1:320,L2:240,z:zoom(T,m2("l'équerre"),.4)});
@@ -131,11 +131,11 @@ FILMS['tracer-droites']=function(outils){
       et(m1('perpendiculaire'),'une perpendiculaire',300,600+40,54,ORANGE); et(m1('ligne'),'un côté sur la ligne',880,640,44,VERT);
     } else { /* l'accroche */
       courDA78P(c,-120,0,1300,720); craieTDA78P(c,[420,560],[1130,560]);
-      for(const [x,y] of [[940,260],[1060,260],[1000,380]]){ c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=6; c.strokeRect(x-55,y-55,110,110); }
-      regleBDA78P(c,[460,650],0,620,{s:-1}); equerreFA(c,820,640,{a:0,sens:1,L1:280,L2:180,coul:'rgba(233,196,106,.9)',bord:'#8a5a2b'});
-      const o=lisse(entreE(T,m0('trace'),m0('trace')+.8)); persoDA78P(c,200,712,.98,{peau:'#e0ac69',cheveux:'#8a5a2b',coupe:'chignon',haut:'#2b8a3e',bas:'#343a40',mains:[[-70,-260],[100+80*o,-250+60*o]]});
-      c.fillStyle='#fff'; c.beginPath(); c.roundRect(200+100+80*o-6,712-250+60*o-30,12,36,4); c.fill();
-      et(m0('Claire'),'Claire',200,62,58,BLEU); et(m0("d'école"),"maîtresse d'école",620,62,52,VERT); et(m0('marelle'),'une marelle',1000,150,46,ORANGE); et(m0('règle'),'règle',380,665,38,BLEU); et(m0('équerre'),'équerre',1070,490,38,BLEU);
+      for(const [x,y] of [[940,280],[1060,280],[1000,400]]){ c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=6; c.strokeRect(x-55,y-55,110,110); }
+      regleBDA78P(c,[460,632],0,620,{s:-1}); equerreFA(c,820,622,{a:0,sens:1,L1:280,L2:180,coul:'rgba(233,196,106,.9)',bord:'#8a5a2b'});
+      const o=lisse(entreE(T,m0('trace'),m0('trace')+.8)); persoDA78P(c,200,690,.98,{peau:'#e0ac69',cheveux:'#8a5a2b',coupe:'chignon',haut:'#2b8a3e',bas:'#343a40',mains:[[-70,-260],[100+80*o,-250+60*o]]});
+      c.fillStyle='#fff'; c.beginPath(); c.roundRect(200+100+80*o-6,690-250+60*o-30,12,36,4); c.fill();
+      et(m0('Claire'),'Claire',200,70,58,BLEU); et(m0("d'école"),"maîtresse d'école",590,70,52,VERT); et(m0('marelle'),'une marelle',965,170,46,ORANGE); et(m0('règle'),'règle',380,648,38,BLEU); et(m0('équerre'),'équerre',690,490,38,BLEU);
     }
     tab.maj();
   }
