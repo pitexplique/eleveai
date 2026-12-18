@@ -78,13 +78,13 @@ FILMS['paralleles']=function(outils){
       c.fillStyle='#868e96'; for(const x of [200,856]) for(const dy of [0,40]){ c.fillRect(x-8,300+dy,16,260-dy); }
       for(const [y,cl] of [[300,'#a0642c'],[340,'#8a5a2b']]){ c.strokeStyle=cl; c.lineWidth=20; c.lineCap='round'; c.beginPath(); c.moveTo(150,y); c.lineTo(906,y); c.stroke(); }
       const a=Math.sin(T*2.2)*.15; margoDA76(c,528,525,1,{a,mains:[[-60,-200],[60,-200]],pieds:[[-14,0],[14,0]],apres:k=>{ k.fillStyle='#e64980'; k.fillRect(-36,-130,72,60); }});
-      et(m0('gymnastique'),'gymnastique',528,70,58,BLEU); et(m0('parallèles'),'les barres parallèles',528,650,52,VERT,{lueur:1}); tab.maj(); return; }
+      et(m0('gymnastique'),'gymnastique',528,80,58,BLEU); et(m0('parallèles'),'les barres parallèles',528,638,52,VERT,{lueur:1}); tab.maj(); return; }
     c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#4dabf7'; c.fillRect(60,170,936,380);
     const k=enR?lisse(entreE(T,mr('coupais'),mr('courte')+.3)):0, X2=X1-300*k;
     barresDA76(c,X0,X1,X2,Y1,Y2,{lueur:!enR&&T>=mq('barres')&&T<mq('parallèles')+1?1:0});
     if(!enR){ et(mq('Pourquoi'),'vues de dessus',528,90,50,BLEU); et(mq('parallèles'),`pourquoi «${NBSP}parallèles${NBSP}»${NBSP}?`,528,640,52,ROSE,{lueur:1}); tab.maj(); return; }
     if(T>=mr("l'écart")) for(let i=0;i<3;i++){ const x=X0+90+i*(X2-X0-180)/2; ecartDA76(c,[x,Y1+16],[x,Y2-16],{coul:'#e8590c',lw:8}); } /* 3 doubles flèches égales, toujours sous la barre coupée */
-    et(mr("l'écart"),'même écart',528,90,60,VERT,{lueur:T<mr('Même')?1:0}); et(mr('resteraient'),'toujours parallèles',528,640,56,VERT,{lueur:1});
+    et(mr("l'écart"),'même écart',528,90,60,VERT,{lueur:T<mr('Même')?1:0}); et(mr('resteraient'),'toujours parallèles',528,632,56,VERT,{lueur:1});
     tab.maj();
   }
 
