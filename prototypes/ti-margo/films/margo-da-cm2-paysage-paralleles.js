@@ -119,7 +119,7 @@ FILMS['paralleles']=function(outils){
       cm(XG,'4 cm',n2('quatre')); cm(XD,'3 cm',n2('trois'));
       if(!rep){ et(n2('Sont-elles'),`parallèles${NBSP}?`,215,470,58,ROSE,{lueur:1,maxW:480}); }
       else { if(T>=p2('prolonge')) ligneD(170,170+(XC+20-170)*lisse(entreE(T,p2('prolonge'),p2('couper'))),1); if(T>=p2('couper')) pointDA76P(c,XC,YH,'',{lueur:1});
-        et(p2('diminue'),"l'écart diminue",215,425,44,ORANGE,{maxW:480}); et(p2('oublie'),['✗ A : une droite continue','en dehors de la feuille'],215,525,36,ROUGE,{maxW:500}); et(p2('C'),['✗ C : bien droites,','elles se coupent quand même'],215,640,36,ROUGE,{maxW:500}); }
+        et(p2('diminue'),"l'écart diminue",215,425,44,ORANGE,{maxW:480}); et(p2('oublie'),['✗ A : une droite continue','en dehors de la feuille'],215,525,36,ROUGE,{maxW:500}); et(p2('C'),['✗ C : bien droites, elles','se coupent quand même'],215,640,36,ROUGE,{maxW:500}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const Y1=110, Y2=270; c.fillStyle='#868e96'; c.fillRect(-120,0,640,720); railsDA76P(c,-62,500,Y1,Y2,{lueur:!rep&&T>=n1('rails')&&T<n1('Que')?1:0});
       if(!rep){ et(n1('parallèles'),`parallèles${NBSP}?`,215,430,60,ROSE,{lueur:1,maxW:480}); }
