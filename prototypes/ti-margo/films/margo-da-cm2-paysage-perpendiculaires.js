@@ -81,7 +81,7 @@ FILMS['perpendiculaires']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:46px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;} #carte .choix{font-size:44px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:39px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.8em;line-height:1.08;} #carte .choix{font-size:40px!important;}'; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', GRIS='#495057';
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
@@ -98,7 +98,7 @@ FILMS['perpendiculaires']=function(outils){
       const D=(C,a1,a2,t,cd)=>{ if(T<t) return; for(const a of [a1,a2]){ const [dx,dy]=dirDA77P(a); c.strokeStyle='#ffc078'; c.lineWidth=7; c.beginPath(); c.moveTo(C[0]-dx*80,C[1]-dy*80); c.lineTo(C[0]+dx*80,C[1]+dy*80); c.stroke(); } if(cd){ const [ax,ay]=dirDA77P(a1), [bx,by]=dirDA77P(a2); codeFA(c,C,[C[0]+ax*50,C[1]+ay*50],[C[0]+bx*50,C[1]+by*50],{t:26}); } };
       D([1040,190],20,140,mA('sécantes'),0); D([1040,380],0,90,mA('perpendiculaires'),1); D([1040,570],35,125,mA('penchées'),1);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      const C=[200,220], k=rep?lisse(T,p2('tourne'),p2('changé')):0, r0=30*(1-k);
+      const C=[200,220], k=rep?lisse(entreE(T,p2('tourne'),p2('changé'))):0, r0=30*(1-k);
       c.save(); c.beginPath(); c.rect(-105,10,605,400); c.clip(); quartierDA77P(c,-105,10,605,400); ruesDA77P(c,C,[r0,r0+90],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-105,10,605,400);
       if(!rep||T<p2('tourne')) equerreFA(c,...C,{a:r0,sens:1,L1:240,L2:180,lueurCoin:!rep&&T>=n2('colle')?1:0});
       if(rep){ const [ax,ay]=dirDA77P(r0), [bx,by]=dirDA77P(r0+90); codeFA(c,C,[C[0]+ax*100,C[1]+ay*100],[C[0]+bx*100,C[1]+by*100],{t:44}); }
@@ -107,7 +107,7 @@ FILMS['perpendiculaires']=function(outils){
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const C=[150,260], aM=115; c.save(); c.beginPath(); c.rect(-105,10,605,400); c.clip(); quartierDA77P(c,-105,10,605,400); ruesDA77P(c,C,[0,aM],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-105,10,605,400);
       equerreFA(c,...C,{a:0,sens:1,L1:300,L2:230});
-      const nm=(t,txt,x,y,a)=>{ if(T<t) return; c.save(); c.translate(x,y); c.rotate(a); ecrire(c,txt,0,0,30,'#1864ab'); c.restore(); }; if(T>=n1('Stade')) ecrire(c,'rue du Stade',380,312,30,'#1864ab'); nm(n1('Marché'),'rue du Marché',C[0]+dirDA77P(aM)[0]*120-40,C[1]+dirDA77P(aM)[1]*120,-radDA77P(aM));
+      const nm=(t,txt,x,y,a)=>{ if(T<t) return; c.save(); c.translate(x,y); c.rotate(a); ecrire(c,txt,0,0,26,'#1864ab'); c.restore(); }; if(T>=n1('Stade')) ecrire(c,'rue du Stade',380,312,30,'#1864ab'); nm(n1('Marché'),'rue du Marché',C[0]+dirDA77P(aM)[0]*195+dirDA77P(aM)[1]*68,C[1]+dirDA77P(aM)[1]*195-dirDA77P(aM)[0]*68,-radDA77P(aM)); /* le long de la rue, à 68 px de son axe : hors de la chaussée */
       if(!rep){ if(T>=n1('pas')) coinDA77P(c,C,90,aM,200,.8+.2*Math.sin(T*6)); et(n1('Comment'),`comment sont ces rues${NBSP}?`,195,500,46,ROSE,{lueur:1,maxW:528}); }
       else { if(T>=p1('coupent')) pointDA77P(c,...C,'',{coul:'#212529',lueur:.6+.4*Math.sin(T*8)}); if(T>=p1("l'angle")) coinDA77P(c,C,90,aM,200,1);
         et(p1('sécantes'),'sécantes : elles se coupent',195,470,42,VERT,{maxW:560}); et(p1('perpendiculaires'),'pas perpendiculaires : il reste un jour',195,560,36,VERT,{maxW:560}); et(p1('parallèles'),'✗ B : ne se coupent jamais',195,650,42,ROUGE,{maxW:560}); }
@@ -115,20 +115,20 @@ FILMS['perpendiculaires']=function(outils){
       const C=[530,330], A=[[0,90],[90,180],[180,270],[270,360]], t4=m3('quatre'); quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,90],{lignes:1});
       coinDA77P(c,C,0,90,110,T>=m3('coin')?1:0); A.slice(1).forEach(([a,b],i)=>coinDA77P(c,C,a,b,110,T>=t4+.3*i?1:0));
       const cs=T>=m3('carré'); codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]-100],{t:44}); if(!cs&&T>=m3('droits')){ codeFA(c,C,[C[0]-100,C[1]],[C[0],C[1]-100],{t:44}); codeFA(c,C,[C[0]-100,C[1]],[C[0],C[1]+100],{t:44}); codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]+100],{t:44}); }
-      et(m3('droits'),'1 angle droit → les 4 sont droits',530,650,52,VERT,{lueur:T<m3('Un')?1:0}); et(m3('carré'),'un seul petit carré suffit',880,90,44,ROSE);
+      et(m3('droits'),['1 angle droit','→ les 4 sont droits'],190,600,48,VERT,{lueur:T<m3('Un')?1:0}); et(m3('carré'),'un seul petit carré suffit',880,90,44,ROSE);
     } else if(T>=l2){
       const C=[530,330], t0=m2('équerre'), tc=m2('colle'), tD=m2('droit'); quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,90],{lignes:1});
-      if(T>=t0){ const g=1-lisse(T,t0,tc+.3); equerreFA(c,C[0]+90*g,C[1]-90*g,{a:0,sens:1,L1:300,L2:220,lueurCoin:T>=tc&&T<tD+.6?1:0,alpha:T<tD+.8?1:.35}); }
+      if(T>=t0){ const g=1-lisse(entreE(T,t0,tc+.3)); equerreFA(c,C[0]+90*g,C[1]-90*g,{a:0,sens:1,L1:300,L2:220,lueurCoin:T>=tc&&T<tD+.6?1:0,alpha:T<tD+.8?1:.35}); }
       if(T>=tD) codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]-100],{t:44,u:entreE(T,tD,tD+.5)});
-      et(tD,'angle droit',880,520,50,VERT); et(m2('perpendiculaires'),'perpendiculaires : à angle droit',530,650,52,VERT,{lueur:1});
+      et(tD,'angle droit',870,520,50,VERT); et(m2('perpendiculaires'),['perpendiculaires :','à angle droit'],190,600,50,VERT,{lueur:1});
     } else if(T>=l1){
-      const C=[530,330]; quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,58],{lignes:lisse(T,m1('droites'),m1('droites')+.6)});
+      const C=[530,330]; quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,58],{lignes:lisse(entreE(T,m1('droites'),m1('droites')+.6))});
       pointDA77P(c,...C,'',{coul:'#fff',lueur:T>=m1('point')?(.6+.4*Math.sin(T*8)):0});
-      et(m1('sécantes'),'sécantes : elles se coupent',530,650,54,VERT,{lueur:1});
+      et(m1('sécantes'),['sécantes :','elles se coupent'],840,600,54,VERT,{lueur:1});
     } else { /* l'accroche */
       c.fillStyle='#e7f5ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#ced4da'; c.fillRect(-120,600,1300,120);
       scooterDA77P(c,820,640);
-      const o=lisse(T,m0('plan'),m0('plan')+.8), px=170, py=712; persoDA77P(c,px,py,.98,{peau:'#f1c27d',cheveux:'#6b3a10',haut:'#c92a2a',bas:'#1864ab',mains:[[-90,-300],[90,-300]]});
+      const o=lisse(entreE(T,m0('plan'),m0('plan')+.8)), px=170, py=712; persoDA77P(c,px,py,.98,{peau:'#f1c27d',cheveux:'#6b3a10',haut:'#c92a2a',bas:'#1864ab',mains:[[-90,-300],[90,-300]]});
       c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.save(); c.translate(px,py-300); c.fillRect(-100,-60,200,120); c.strokeRect(-100,-60,200,120); if(o>.5){ c.beginPath(); c.rect(-100,-60,200,120); c.clip(); ruesDA77P(c,[0,0],[0,90],{L:200,larg:16}); } c.restore();
       
       et(m0('Théo'),'Théo',170,62,58,BLEU); et(m0('livreur'),'livreur de pizzas',760,90,52,VERT); et(m0('droites'),'des rues = des droites',760,200,46,ORANGE);
@@ -139,7 +139,7 @@ FILMS['perpendiculaires']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   const questions=[
     question('04-question','04b-reponse','C',[phraseE('Les rues se coupent,',[n1('La'),n1('rue'),n1('se'),n1('coupent')]),phraseE("mais l'équerre ne colle pas.",[n1('mais'),n1("l'équerre"),n1('ne'),n1('colle'),n1('pas')]),phraseE(`Comment sont ces 2 rues${NBSP}?`,[n1('Comment'),n1('sont'),n1('ces'),n1('deux'),n1('rues')])],['perpendiculaires','parallèles','<span class="deux">sécantes, mais pas<br>perpendiculaires</span>'],[phraseE('sécantes, pas perpendiculaires',[p1('sécantes'),p1('pas'),p1('perpendiculaires')])]),
-    question('05-question','05b-reponse','A',[phraseE(`2 rues penchées${NBSP};`,[n2('deux'),n2('rues'),n2('penchées')]),phraseE("l'équerre colle.",[n2("l'équerre"),n2('colle')]),phraseE(`Perpendiculaires${NBSP}?`,[n2('perpendiculaires')])],['<span class="deux">oui, l\'angle<br>est droit</span>','<span class="deux">non, elles<br>sont penchées</span>','<span class="deux">non, l\'une devrait<br>être couchée</span>'],[phraseE("l'angle droit n'a pas changé",[p2("l'angle"),p2('droit'),p2("n'a"),p2('pas'),p2('changé')])])
+    question('05-question','05b-reponse','A',[phraseE(`2 rues penchées${NBSP};`,[n2('deux'),n2('rues'),n2('penchées')]),phraseE("l'équerre colle.",[n2("l'équerre"),n2('colle')]),phraseE(`Perpendiculaires${NBSP}?`,[n2('perpendiculaires')])],['<span class="deux">oui, l\'angle<br>est droit</span>','<span class="deux">non, elles<br>sont penchées</span>','<span class="deux">non, l\'une devrait<br>être couchée</span>'],[phraseE("l'angle droit",[p2("l'angle"),p2('droit')]),phraseE("n'a pas changé",[p2("n'a"),p2('pas'),p2('changé')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
