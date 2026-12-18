@@ -79,8 +79,8 @@ FILMS['pourcentage-defi']=function(outils){
     if(T>=r&&T<com){ /* la réponse : × 5 sur les deux nombres */
       ardoise(c); const t=mr('Cent'), tf=mr('soixante-cinq'), tA=R('A'); doublePE70(c,T,400,185,'13','20','65','100',5,[r,t,mr('cinq'),mr('cinq',2),tf],T>=tf&&T<tA?1:0); et(tf+.6,'65'+PC,890,297,94,VERT,{lueur:T<tA?1:0}); et(tA,'✗ A : 13 sur 100',290,565,56,ROUGE); et(R('C'),'✗ C : × 2',795,565,60,ROUGE); tab.maj(); return; }
     sallePE70(c);
-    if(T>=com){ ciblePE70(c,XC,350,180); planteesPE70(c,XC,350,180,.8,7,3); et(mc('toi'),`À toi${NBSP}!`,150,80,62,ORANGE); et(mc('sept'),'7 sur 10 = ? %',XC,635,96,ROSE,{lueur:1}); tab.maj(); return; }
-    if(T<q){ ciblePE70(c,690,300,205); planteesPE70(c,690,300,205,.86); margoPE70(c,200,655,1.65,{mains:[[-48,-96],[70,-128]]}); et(m0('vingt'),'20 fléchettes',225,62,54,BLEU); et(m0('treize'),'13 dans la cible',690,655,58,VERT,{lueur:1}); tab.maj(); return; }
+    if(T>=com){ ciblePE70(c,XC,350,180); planteesPE70(c,XC,350,180,.8,7,3); et(mc('toi'),`À toi${NBSP}!`,150,80,62,ORANGE); et(mc('sept'),'7 sur 10 = ? %',XC,622,86,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T<q){ ciblePE70(c,690,300,205); planteesPE70(c,690,300,205,.86); margoPE70(c,200,655,1.65,{mains:[[-48,-96],[70,-128]]}); et(m0('vingt'),'20 fléchettes',225,62,54,BLEU); et(m0('treize'),'13 dans la cible',690,640,54,VERT,{lueur:1}); tab.maj(); return; }
     ciblePE70(c,270,320,155); planteesPE70(c,270,320,155,.72); et(mq('Treize'),'13 sur 20',795,200,80,BLEU); et(mq('Quel'),'? % de réussite',795,430,52,ROSE,{lueur:1});
     tab.maj();
   }
