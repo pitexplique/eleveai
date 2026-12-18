@@ -89,7 +89,7 @@ FILMS['paralleles']=function(outils){
   }
 
   const qd=dit('01-question');
-  const phraseQ=[phraseE('Pourquoi dit-on que',[mq('Pourquoi'),mq('dit-on'),mq('que')]),phraseE(`ces barres sont parallèles${NBSP}?`,[mq('ces'),mq('barres'),mq('sont'),mq('parallèles')])];
+  const phraseQ=[phraseE('Pourquoi dit-on',[mq('Pourquoi'),mq('dit-on')]),phraseE('que ces barres',[mq('que'),mq('ces'),mq('barres')]),phraseE(`sont parallèles${NBSP}?`,[mq('sont'),mq('parallèles')])];
   const rep=[phraseE("l'écart ne change pas",[mr("l'écart"),mr('ne'),mr('change'),mr('pas')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`Pourquoi<br>parallèles${NBSP}?`,ardoiseMini([["2 barres","#f8f9fa"],["parallèles ?","#ffd43b"]]));
