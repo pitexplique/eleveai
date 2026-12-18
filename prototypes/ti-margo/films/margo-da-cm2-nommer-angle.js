@@ -96,7 +96,7 @@ FILMS['nommer-angle']=function(outils){
   const rd=dit('01b-reponse'); rd.jusque('la'); const rep=[rd('la lettre du milieu,'),phraseE("c'est M.",[mr("c'est"),mr('M',2)])];
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#0b1a3a"/>`+
     `<path d="M60 80 L160 120 L175 200" fill="none" stroke="#ffd43b" stroke-width="7"/><circle cx="160" cy="120" r="14" fill="#fff3bf"/><circle cx="60" cy="80" r="9" fill="#fff3bf"/><circle cx="175" cy="200" r="9" fill="#fff3bf"/>`+
-    `<text x="240" y="90" font-size="56" font-weight="900" fill="#fff" font-family="Segoe UI" text-anchor="middle">M</text><path d="M200 40 L240 22 L280 40" fill="none" stroke="#fff" stroke-width="6"/></svg>`;
+    `<text x="240" y="92" font-size="50" font-weight="900" fill="#fff" font-family="Segoe UI" text-anchor="middle">DMP</text><path d="M180 42 L240 24 L300 42" fill="none" stroke="#fff" stroke-width="6"/></svg>`;
   poserMiniature(outils,q-.3,'Quelle étoile<br>est le sommet&nbsp;?',miniC);
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:'La Grande Ourse',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
