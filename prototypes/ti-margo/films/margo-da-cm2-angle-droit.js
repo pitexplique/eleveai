@@ -27,10 +27,10 @@ function coinFeuilleDA81(c,S,a,sens,{L1=260,L2=200,z=1,lueurCoin=0,ombre=true}={
   c.restore(); }
 /* Le pré : ciel, collines, herbe rayée, fleurs */
 function preDA81(c){ const g=c.createLinearGradient(0,0,0,420); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1056,720);
-  c.fillStyle='#fff'; for(const [x,y] of [[140,80],[820,60]]){ for(const [a,b,r] of [[0,0,34],[38,-12,42],[80,0,32]]){ c.beginPath(); c.arc(x+a,y+b,r,0,7); c.fill(); } }
+  c.fillStyle='#fff'; for(const [x,y] of [[140,80],[890,80]]){ for(const [a,b,r] of [[0,0,34],[38,-12,42],[80,0,32]]){ c.beginPath(); c.arc(x+a,y+b,r,0,7); c.fill(); } }
   c.fillStyle='#8ce99a'; c.beginPath(); c.moveTo(0,420); c.quadraticCurveTo(260,330,540,410); c.quadraticCurveTo(800,350,1056,400); c.lineTo(1056,720); c.lineTo(0,720); c.closePath(); c.fill();
   for(let k=0;k<7;k++){ c.fillStyle=k%2?'#51cf66':'#69db7c'; c.fillRect(0,440+k*40,1056,40); }
-  for(let k=0;k<12;k++){ const x=(k*257)%1030+12, y=455+(k*83)%250; c.fillStyle=['#fff','#ffd43b','#f783ac'][k%3]; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); } }
+  for(let k=0;k<12;k++){ const x=(k*257)%990+30, y=455+(k*83)%225;   /* fleurs à 24 du cadre au moins */ c.fillStyle=['#fff','#ffd43b','#f783ac'][k%3]; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); } }
 /* Une BRANCHE bien droite de P à Q (écorce, nœuds) ; lueur = elle brille */
 function brancheDA81(c,P,Q,{lw=26,lueur=0}={}){ c.save(); c.lineCap='round';
   if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.8*Math.min(1,lueur)})`; c.lineWidth=lw+22; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); }
@@ -65,10 +65,10 @@ FILMS['angle-droit']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA81(c,T,t,txt,x,y,taille,coul,o);
     if(T>=com){ /* à toi : une porte rectangulaire vue de face */
-      preDA81(c); et(mc('toi'),`À toi${NBSP}!`,528,56,50,ORANGE);
-      if(T>=mc('porte')-.6){ const z=Math.min(1,zoom(T,mc('porte')-.6,.5)), x=420, y=150, w=230*z, h=440*z; c.fillStyle='rgba(0,0,0,.2)'; c.fillRect(x+10,y+10,w,h); c.fillStyle='#b5835a'; c.strokeStyle='#6b3e1f'; c.lineWidth=8; c.fillRect(x,y,w,h); c.strokeRect(x,y,w,h);
+      preDA81(c); et(mc('toi'),`À toi${NBSP}!`,528,66,50,ORANGE);
+      if(T>=mc('porte')-.6){ const z=Math.min(1,zoom(T,mc('porte')-.6,.5)), x=420, y=130, w=230*z, h=420*z; c.fillStyle='rgba(0,0,0,.2)'; c.fillRect(x+10,y+10,w,h); c.fillStyle='#b5835a'; c.strokeStyle='#6b3e1f'; c.lineWidth=8; c.fillRect(x,y,w,h); c.strokeRect(x,y,w,h);
         c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.strokeRect(x+30*z,y+36*z,w-60*z,h*.36); c.strokeRect(x+30*z,y+h*.5,w-60*z,h*.42); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x+w-36*z,y+h*.5,12*z,0,7); c.fill(); }
-      et(mc('droits'),`combien d'angles droits${NBSP}?`,528,662,46,ROSE,{lueur:1});
+      et(mc('droits'),`combien d'angles droits${NBSP}?`,528,640,46,ROSE,{lueur:1});   /* halo loin du bas et de la porte */
       tab.maj(); return; }
     preDA81(c);
     const enQ=T>=q, enR=T>=r, tb=m0('branches');
@@ -87,8 +87,8 @@ FILMS['angle-droit']=function(outils){
     if(!enR){ et(mq('colle'),'il colle !',700,330,52,VERT); if(T>=mq('angle')) rondNombreE(c,'?',640,470,56,{z:zoom(T,mq('angle'),.5),coul:ROSE,fond:'#fff'}); ballonDA81(c,150,370,34); tab.maj(); return; }
     /* la réponse : le petit carré, 90° ; 180° = deux angles droits ; 45° = la moitié */
     if(T>=mr('droit')) codeFA(c,CI,[CI[0]+100,CI[1]],[CI[0],CI[1]+100],{t:40,u:entreE(T,mr('droit'),mr('droit')+.5)});
-    et(mr('quatre-vingt-dix'),'angle droit : 90°',540,70,52,VERT,{lueur:1});
-    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,276,24); c.fill();
+    et(mr('quatre-vingt-dix'),'angle droit : 90°',540,80,52,VERT,{lueur:1});
+    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(28,420,1000,276,24); c.fill();
       const S=[290,660]; droitDA81(0,90); droitDA81(90,180); c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(S[0]-200,S[1]); c.lineTo(S[0]+200,S[1]); c.stroke();
       /* un petit carré dans CHAQUE angle droit, séparés par le trait vertical (plein sur les carrés, pointillé au-dessus) */
       for(const sx of [1,-1]){ const g=11, t=40, x0=S[0]+sx*g+(sx<0?-t:0), y0=S[1]-5-t; c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); }   /* deux carrés FERMÉS, à 8 px du trait vertical */
