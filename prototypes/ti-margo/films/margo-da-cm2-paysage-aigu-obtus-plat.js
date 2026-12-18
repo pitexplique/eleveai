@@ -106,7 +106,7 @@ FILMS['aigu-obtus-plat']=function(outils){
       for(const [a1,a2,nom,t,x] of liste){ if(T<t) continue; const S=[x,y]; arcDA85P(c,S,a1,a2,62); c.strokeStyle='#f8f9fa'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(...versDA85P(S,a2,L)); c.lineTo(...S); c.lineTo(...versDA85P(S,a1,L)); c.stroke(); if(nom==='droit') codeFA(c,S,versDA85P(S,0,1),versDA85P(S,90,1),{t:32}); et(t,nom,nom==='plat'?x:x+60,y+90,56,nom==='droit'?BLEU:VERT); }
       et(mA('compare'),"je compare avec le coin d'une feuille",528,630,54,ORANGE,{maxW:1150});
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : le bras de la lampe */
-      const S=[50,430]; lampeDA85P(c,S,...LAMPE,300,290); arcDA85P(c,S,...LAMPE,80);
+      const S=[50,405]; lampeDA85P(c,S,...LAMPE,300,290); arcDA85P(c,S,...LAMPE,80);
       if(T>=n2('fermé')) coinFeuilleDA85P(c,S,LAMPE[0],1,{L1:250,L2:220,z:Math.min(1,(T-n2('fermé'))/.5),lueurCoin:rep&&T>=p2('fermé')?1:0});
       if(T>=n2('fermé')){ c.strokeStyle='#212529'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(...versDA85P(S,LAMPE[1],290)); c.lineTo(...S); c.stroke(); }
       if(!rep){ et(n2('plié'),'le bras est plié',205,55,44,BLEU); et(n2('fermé'),["plus fermé que le coin","d'une feuille"],205,152,38,ORANGE,{maxW:560}); et(n2('Comment'),`comment est-il${NBSP}?`,205,650,52,ROSE,{lueur:1,maxW:560}); }
@@ -116,10 +116,10 @@ FILMS['aigu-obtus-plat']=function(outils){
       if(!rep){ arcDA85P(c,S,0,Q1,70);
         if(T>=n1('ouvert')){ coinFeuilleDA85P(c,S,0,1,{L1:190,L2:230,z:Math.min(1,(T-n1('ouvert'))/.5)}); c.strokeStyle='#212529'; c.lineWidth=7; c.beginPath(); c.moveTo(...versDA85P(S,Q1,330)); c.lineTo(...S); c.stroke(); }
         if(T>=n1('coin')){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.moveTo(...S); c.arc(...S,230,-90*Math.PI/180,-Q1*Math.PI/180,true); c.closePath(); c.fill(); }
-        et(n1('ouvert'),["plus ouvert que le coin","d'une feuille"],205,80,40,ORANGE,{maxW:560}); et(n1('couché'),'pas couché',205,205,48,BLEU); et(n1('Comment'),`comment est cet angle${NBSP}?`,205,655,46,ROSE,{lueur:1,maxW:510}); }
+        et(n1('ouvert'),["plus ouvert que le coin","d'une feuille"],205,80,40,ORANGE,{maxW:560}); et(n1('couché'),'pas couché',230,185,48,BLEU); et(n1('Comment'),`comment est cet angle${NBSP}?`,205,655,46,ROSE,{lueur:1,maxW:510}); }
       else { if(T>=p1('droit')) repereDA85P(c,S,90,250,'#74c0fc'); if(T>=p1('plat')) repereDA85P(c,S,180,370,'#b2f2bb'); arcDA85P(c,S,0,Q1,70);
         if(T>=p1('droit')){ codeFA(c,S,versDA85P(S,0,1),versDA85P(S,90,1),{t:30}); ecrire(c,'droit',S[0]+70,S[1]-215,40,'#74c0fc'); } if(T>=p1('plat')) ecrire(c,'plat',S[0]-300,S[1]+40,40,'#b2f2bb');
-        et(p1('obtus'),'droit < obtus < plat',205,80,50,VERT,{lueur:T<p1('Un')-.3?1:0,maxW:560}); et(p1('aigu'),'✗ aigu : plus fermé',205,185,44,ROUGE,{maxW:560}); et(p1('tout'),'✗ plat : tout couché',205,665,44,ROUGE,{maxW:560}); }
+        et(p1('obtus'),'droit < obtus < plat',205,80,50,VERT,{lueur:T<p1('Un')-.3?1:0,maxW:560}); et(p1('aigu'),'✗ aigu : plus fermé',230,178,44,ROUGE,{maxW:560}); et(p1('tout'),'✗ plat : tout couché',205,665,44,ROUGE,{maxW:560}); }
     } else if(T>=l1){ /* le fauteuil de profil : droit, aigu, obtus, plat */
       const S=[300,470]; let a=90, nom='', col=VERT;
       if(T<l2){ a=anim(T,m1('referme'),90,AIGU); } else if(T<l3){ a=anim(T,m2('part'),90,OBTUS); } else a=anim(T,m3('couché')-.6,OBTUS,180,1.2);
