@@ -185910,6 +185910,1142 @@
         "jeux-defis",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-al-cm2-egalite",
+      "pas_avant": "2029-02-04",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_egalite",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-paysage-miniature.png",
+      "titre": "Les colis de la postière : comprendre une égalité — Ti Margo — épisode 58 · Maths CM2",
+      "accroche": "Farida est postière : elle pèse les colis, colle les timbres et trie le courrier. Sur sa grande balance, 12 kg et 8 kg à gauche, 15 kg et 5 kg à droite : la balance est en équilibre !\n\nDans cette vidéo :\n• le signe = veut dire : autant des deux côtés, et pas « voici le résultat »\n• pour vérifier une égalité, je calcule chaque côté : 18 + 7 = 30 − 5 est vraie, car 25 de chaque côté\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple\n\n🦎 Épisode 58 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colis de la postière"
+        ],
+        [
+          "00:20",
+          "Le signe = : autant des deux côtés"
+        ],
+        [
+          "00:32",
+          "Vérifier une égalité"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "égalité",
+        "signe égal",
+        "autant des deux côtés",
+        "balance",
+        "postière",
+        "colis",
+        "haltérophilie",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Farida prend 9 feuilles de 4 timbres. Quelle égalité est vraie ?",
+          "choix": [
+            "9 × 4 = 36 + 4",
+            "9 × 4 = 40 − 4",
+            "9 × 4 = 30 + 4"
+          ],
+          "reponse": 1,
+          "explication": "9 × 4 = 36, et 40 − 4 = 36 aussi : autant des deux côtés ! A écrit le résultat, puis continue à compter : 36 + 4 = 40. Et C ne fait que 34 !"
+        },
+        {
+          "t": "01:31",
+          "question": "La balance est cachée derrière un rideau. À gauche : 4,5 kg et 3,5 kg. À droite : 6,2 kg et 1,9 kg. Que fait la balance ?",
+          "choix": [
+            "Elle penche à droite",
+            "Elle est en équilibre",
+            "Elle penche à gauche"
+          ],
+          "reponse": 0,
+          "explication": "À gauche : 4,5 + 3,5 = 8 kg. À droite : 6,2 + 1,9 = 8,1 kg, un tout petit peu plus lourd ! B oublie le dixième : 8,1, ce n'est pas 8. Et C choisit le côté le plus léger !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-egalite-short",
+      "pas_avant": "2029-02-04",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_egalite",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-egalite",
+      "fichier": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-short.mp4",
+      "miniature": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-short-miniature.png",
+      "titre": "L'haltérophilie : comprendre une égalité — CM2 #Shorts",
+      "accroche": "Sur ma barre d'haltérophilie, à gauche, il y a un disque de 15 kg et un de 10 kg.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : à gauche, 20 kg et 15 kg. Trouve deux autres disques pour la droite ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "égalité",
+        "signe égal",
+        "autant des deux côtés",
+        "balance",
+        "postière",
+        "colis",
+        "haltérophilie",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Sur ma barre d'haltérophilie, à gauche, il y a un disque de 15 kg et un de 10 kg. Que faut-il mettre à droite, pour que la barre soit équilibrée ?",
+          "choix": [
+            "20 + 10",
+            "15 + 5",
+            "20 + 5"
+          ],
+          "reponse": 2,
+          "explication": "15 + 10 = 25, et 20 + 5 = 25 aussi : autant des deux côtés ! A fait 30, trop lourd, et B fait 20, trop léger."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-completer-egalite",
+      "pas_avant": "2029-02-05",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_completer_egalite",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-paysage-miniature.png",
+      "titre": "Les rayons du magasinier : compléter une égalité — Ti Margo — épisode 59 · Maths CM2",
+      "accroche": "Noé est magasinier : il décharge les camions, range les cartons et prépare les commandes. Son étagère a 70 places, et 45 cartons sont déjà rangés : 45 plus combien égale 70 ?\n\nDans cette vidéo :\n• je calcule d'abord le côté complet : 36 + 14 = 50\n• je cherche ce qui manque avec l'opération contraire : 50 − 20 = 30\n• je vérifie qu'il y a autant des deux côtés : 36 + 14 = 20 + 30\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple\n\n🦎 Épisode 59 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rayons du magasinier"
+        ],
+        [
+          "00:20",
+          "L'opération contraire"
+        ],
+        [
+          "00:34",
+          "Un calcul de chaque côté"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter une égalité",
+        "nombre manquant",
+        "opération contraire",
+        "magasinier",
+        "entrepôt",
+        "cartons",
+        "suricates",
+        "savane",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Noé range 84 cartons sur 6 étagères pareilles, autant sur chacune : 6 × ? = 84. Combien de cartons sur une étagère ?",
+          "choix": [
+            "78",
+            "504",
+            "14"
+          ],
+          "reponse": 2,
+          "explication": "Le contraire de « × 6 », c'est « ÷ 6 » : 84 ÷ 6 = 14 cartons, et 6 × 14 = 84. A soustrait : 84 − 6. Et B multiplie : 84 × 6 !"
+        },
+        {
+          "t": "01:32",
+          "question": "Autant de cartons dans les deux allées : 52 + 18 = 40 + combien ?",
+          "choix": [
+            "70",
+            "30",
+            "110"
+          ],
+          "reponse": 1,
+          "explication": "À gauche, 52 + 18 = 70. Et 70 − 40 = 30 : 52 + 18 = 40 + 30. A donne le total de gauche et oublie le 40. Et C ajoute tous les nombres : 110 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-completer-egalite-short",
+      "pas_avant": "2029-02-05",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_completer_egalite",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-completer-egalite",
+      "fichier": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-short.mp4",
+      "miniature": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-short-miniature.png",
+      "titre": "Les suricates : compléter une égalité — CM2 #Shorts",
+      "accroche": "Ces suricates ont deux terriers, avec autant de suricates dans chacun.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 18 + 9 = 20 + combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "compléter une égalité",
+        "nombre manquant",
+        "opération contraire",
+        "magasinier",
+        "entrepôt",
+        "cartons",
+        "suricates",
+        "savane",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Ces suricates ont deux terriers, avec autant de suricates dans chacun. À gauche, 17 grands et 8 petits. À droite, 12 grands : 17 + 8 = 12 + combien de petits ?",
+          "choix": [
+            "13",
+            "37",
+            "25"
+          ],
+          "reponse": 0,
+          "explication": "À gauche, 17 + 8 = 25 suricates. Et 25 − 12 = 13 petits ! B ajoute tout : 17 + 8 + 12 = 37. Et C donne le total de gauche."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-nombre-inconnu",
+      "pas_avant": "2029-02-06",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_nombre_inconnu",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-paysage-miniature.png",
+      "titre": "Les valises du réceptionniste : trouver un nombre inconnu — Ti Margo — épisode 60 · Maths CM2",
+      "accroche": "Kenzo est réceptionniste dans un hôtel : il accueille les clients, donne les clés et porte les valises. Sur son chariot, 3 valises pareilles et un sac de 6 kg : 60 kg en tout. Combien pèse une valise ?\n\nDans cette vidéo :\n• le nombre que je cherche, je peux l'appeler x\n• je remonte à l'envers : le contraire de + est −, le contraire de × est ÷ ; ici, 60 − 6 = 54, puis 54 ÷ 3 = 18\n• je vérifie : 3 × 18 + 6 = 60\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple\n\n🦎 Épisode 60 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les valises du réceptionniste"
+        ],
+        [
+          "00:23",
+          "Remonter à l'envers"
+        ],
+        [
+          "00:38",
+          "Vérifier : x vaut 18"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombre inconnu",
+        "la lettre x",
+        "remonter à l'envers",
+        "opération contraire",
+        "réceptionniste",
+        "hôtel",
+        "valises",
+        "BMX",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Il y a x clients dans l'hôtel. 27 personnes arrivent : maintenant, il y en a 63. Combien vaut x ?",
+          "choix": [
+            "36",
+            "90",
+            "44"
+          ],
+          "reponse": 0,
+          "explication": "Je fais le contraire : 63 − 27 = 36 clients, et 36 + 27 = 63. B ajoute au lieu d'enlever : 63 + 27 = 90. Et C calcule 7 − 3 au lieu de 13 − 7 !"
+        },
+        {
+          "t": "01:34",
+          "question": "Kenzo range des petits savons : 5 boîtes pareilles, et 4 savons à part. 64 savons en tout. Combien de savons dans une boîte ?",
+          "choix": [
+            "55",
+            "60",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "5 × x + 4 = 64. J'enlève les 4 savons : 64 − 4 = 60. Puis 60 ÷ 5 = 12 savons par boîte ! A enlève 5 au lieu de diviser : 64 − 4 − 5 = 55. Et B donne les 5 boîtes ensemble."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-nombre-inconnu-short",
+      "pas_avant": "2029-02-06",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_nombre_inconnu",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-nombre-inconnu",
+      "fichier": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-short.mp4",
+      "miniature": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-short-miniature.png",
+      "titre": "Le BMX : trouver un nombre inconnu — CM2 #Shorts",
+      "accroche": "En BMX, je fais 4 tours de piste, et encore 150 m : 1 350 m en tout !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 tours et 100 m, 900 m en tout. Combien mesure un tour ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "nombre inconnu",
+        "la lettre x",
+        "remonter à l'envers",
+        "opération contraire",
+        "réceptionniste",
+        "hôtel",
+        "valises",
+        "BMX",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "En BMX, je fais 4 tours de piste, et encore 150 m : 1 350 m en tout ! 4 × ? + 150 = 1 350 : combien mesure un tour ?",
+          "choix": [
+            "1 200 m",
+            "300 m",
+            "1 500 m"
+          ],
+          "reponse": 1,
+          "explication": "1 350 − 150 = 1 200 : ce sont les 4 tours. Et 1 200 ÷ 4 = 300 m ! A donne les 4 tours, et C ajoute au lieu d'enlever : 1 350 + 150 = 1 500."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-schema-barres",
+      "pas_avant": "2029-02-07",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_schema_barre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-paysage-miniature.png",
+      "titre": "Les plans de l'architecte : utiliser un schéma en barres — Ti Margo — épisode 61 · Maths CM2",
+      "accroche": "Paula est architecte : elle écoute les familles, dessine les plans des maisons et surveille les travaux. Une maison de 110 m² : 64 m² en bas, le reste à l'étage. Une barre pour le tout, deux morceaux : 110 − 64 = 46 m² à l'étage.\n\nDans cette vidéo :\n• un tout et ses morceaux : une barre, coupée en morceaux\n• 3 fois plus : 3 barres pareilles ; 10 de plus : un bout qui dépasse\n• le schéma montre quoi calculer : 160 ÷ 4 = 40\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple\n\n🦎 Épisode 61 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plans de l'architecte"
+        ],
+        [
+          "00:25",
+          "3 fois plus grand : 4 parts égales"
+        ],
+        [
+          "00:38",
+          "Calculer : 160 ÷ 4 = 40"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "schéma en barres",
+        "problème",
+        "fois plus",
+        "de plus",
+        "architecte",
+        "plans",
+        "maison",
+        "tatou géant",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Paula dessine une école de 280 m² : 4 classes pareilles et une cantine de 60 m². Combien mesure une classe ?",
+          "choix": [
+            "70 m²",
+            "55 m²",
+            "220 m²"
+          ],
+          "reponse": 1,
+          "explication": "J'enlève la cantine : 280 − 60 = 220. Puis 220 ÷ 4 = 55 m² ! A oublie la cantine : 280 ÷ 4 = 70. Et C donne les 4 classes ensemble."
+        },
+        {
+          "t": "01:39",
+          "question": "Deux immeubles mesurent 90 m à eux deux. Le grand a 10 m de plus que le petit. Combien mesure le petit ?",
+          "choix": [
+            "40 m",
+            "50 m",
+            "45 m"
+          ],
+          "reponse": 0,
+          "explication": "J'enlève le bout qui dépasse : 90 − 10 = 80. Deux barres pareilles : 80 ÷ 2 = 40 m. Le petit mesure 40 m, et le grand 50 m ! B donne le grand, et C coupe 90 en deux sans regarder la différence."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-schema-barres-short",
+      "pas_avant": "2029-02-07",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_schema_barre",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-schema-barres",
+      "fichier": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-short.mp4",
+      "miniature": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-short-miniature.png",
+      "titre": "Le tatou géant : utiliser un schéma en barres — CM2 #Shorts",
+      "accroche": "Voici un tatou géant et son petit. Ensemble, ils pèsent 36 kg !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et s'ils pesaient 42 kg ensemble ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "schéma en barres",
+        "problème",
+        "fois plus",
+        "de plus",
+        "architecte",
+        "plans",
+        "maison",
+        "tatou géant",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici un tatou géant et son petit. Ensemble, ils pèsent 36 kg ! La mère pèse 5 fois plus que son petit. Combien pèse le petit ?",
+          "choix": [
+            "7,2 kg",
+            "30 kg",
+            "6 kg"
+          ],
+          "reponse": 2,
+          "explication": "1 part pour le petit, 5 pour la mère : 6 parts égales. 36 ÷ 6 = 6 kg ! A oublie la part du petit : 36 ÷ 5 = 7,2. Et B donne la mère : 30 kg."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-motif",
+      "pas_avant": "2029-02-08",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_motif",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-paysage-miniature.png",
+      "titre": "La vitrine de la commerçante : continuer un motif — Ti Margo — épisode 62 · Maths CM2",
+      "accroche": "Manon est commerçante : elle commande les jouets, décore sa vitrine et conseille ses clients. Dans sa vitrine, elle fait grandir un L avec des boîtes : 3 boîtes, puis 5, puis 7.\n\nDans cette vidéo :\n• je dessine les étapes et je regarde ce qui s'ajoute : ici, 2 boîtes à chaque étape\n• je vérifie la règle sur toutes les étapes, puis je continue : 7 + 2 = 9, puis 9 + 2 = 11\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif&display=simple\n\n🦎 Épisode 62 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La vitrine de la commerçante"
+        ],
+        [
+          "00:20",
+          "La règle : 2 boîtes de plus"
+        ],
+        [
+          "00:30",
+          "Les étapes 4 et 5"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "motif qui grandit",
+        "suite de nombres",
+        "trouver la règle",
+        "commerçante",
+        "vitrine",
+        "jouets",
+        "mille-pattes",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Manon colle des étoiles en croix : 5 étoiles à l'étape 1, 9 à l'étape 2, 13 à l'étape 3. Combien à l'étape 4 ?",
+          "choix": [
+            "26",
+            "14",
+            "17"
+          ],
+          "reponse": 2,
+          "explication": "Une étoile de plus à chaque bout de la croix : 4 de plus à chaque étape. 13 + 4 = 17 étoiles ! A double : 13 × 2 = 26. Et B n'ajoute qu'une seule étoile : 13 + 1 = 14."
+        },
+        {
+          "t": "01:26",
+          "question": "Plus difficile : un escalier de cubes. 1 cube à l'étape 1, 3 à l'étape 2, 6 à l'étape 3. Combien à l'étape 4 ?",
+          "choix": [
+            "10",
+            "9",
+            "12"
+          ],
+          "reponse": 0,
+          "explication": "J'ajoute 2, puis 3, puis 4 : chaque nouvelle colonne a un cube de plus. 6 + 4 = 10 cubes ! B ajoute encore 3 : 6 + 3 = 9. Et C double : 6 × 2 = 12."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-motif-short",
+      "pas_avant": "2029-02-08",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_motif",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-motif",
+      "fichier": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-short.mp4",
+      "miniature": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-short-miniature.png",
+      "titre": "Le mille-pattes : continuer un motif — CM2 #Shorts",
+      "accroche": "Quand un mille-pattes grandit, il change de peau : c'est une mue. Et il gagne des anneaux !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et à la sixième mue ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "motif",
+        "motif qui grandit",
+        "suite de nombres",
+        "trouver la règle",
+        "commerçante",
+        "vitrine",
+        "jouets",
+        "mille-pattes",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Quand un mille-pattes grandit, il change de peau : c'est une mue. Et il gagne des anneaux ! Première mue : 12 anneaux. Deuxième : 17. Troisième : 22. Combien d'anneaux à la cinquième mue ?",
+          "choix": [
+            "27",
+            "32",
+            "23"
+          ],
+          "reponse": 1,
+          "explication": "5 anneaux de plus à chaque mue. Quatrième : 22 + 5 = 27. Cinquième : 27 + 5 = 32 anneaux ! A s'arrête une mue trop tôt, et C n'ajoute qu'un anneau : 22 + 1 = 23."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-motif-loin",
+      "pas_avant": "2029-02-09",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_motif_rang",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-paysage-miniature.png",
+      "titre": "Les tables du restaurateur : calculer une étape éloignée — Ti Margo — épisode 63 · Maths CM2",
+      "accroche": "Rémi est restaurateur : il choisit les menus, prépare la salle et accueille les clients. Ce soir, il reçoit un grand groupe, et il colle des petites tables en ligne. 1 table : 4 places ; 2 tables : 6 places ; 3 tables : 8 places.\n\nDans cette vidéo :\n• je cherche ce qui se répète : 2 places par table, une en haut et une en bas\n• et ce qui ne change pas : 2 places aux bouts\n• puis je calcule directement : pour 20 tables, 2 × 20 + 2 = 42 places\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif_rang&display=simple\n\n🦎 Épisode 63 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tables du restaurateur"
+        ],
+        [
+          "00:12",
+          "1, 2, 3 tables en ligne"
+        ],
+        [
+          "00:23",
+          "2 par table, 2 aux bouts"
+        ],
+        [
+          "00:36",
+          "20 tables : 42 places"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "étape éloignée",
+        "règle de calcul",
+        "ce qui se répète",
+        "restaurateur",
+        "restaurant",
+        "tables",
+        "guêpes",
+        "alvéoles",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Rémi colle 10 tables en ligne. Combien de places ?",
+          "choix": [
+            "20",
+            "40",
+            "22"
+          ],
+          "reponse": 2,
+          "explication": "2 places par table : 2 × 10 = 20. Plus les 2 bouts : 2 × 10 + 2 = 22 places ! A oublie les bouts. Et B compte 4 places par table, comme si elles étaient séparées : 10 × 4 = 40."
+        },
+        {
+          "t": "01:23",
+          "question": "30 clients veulent manger ensemble, sur une seule ligne, sans place vide. Combien de tables ?",
+          "choix": [
+            "14",
+            "28",
+            "15"
+          ],
+          "reponse": 0,
+          "explication": "Je remonte à l'envers. J'enlève les 2 bouts : 30 − 2 = 28. Puis 28 ÷ 2 = 14 tables, et 2 × 14 + 2 = 30. B oublie de diviser par 2, et C oublie les bouts : 30 ÷ 2 = 15."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-motif-loin-short",
+      "pas_avant": "2029-02-09",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_motif_rang",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-motif-loin",
+      "fichier": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-short.mp4",
+      "miniature": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-short-miniature.png",
+      "titre": "Les guêpes : calculer une étape éloignée — CM2 #Shorts",
+      "accroche": "Ces guêpes construisent des alvéoles collées en ligne. 1 alvéole : 6 murs. 2 alvéoles : 11 murs. 3 alvéoles : 16 murs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pour 50 alvéoles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif_rang&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "motif",
+        "étape éloignée",
+        "règle de calcul",
+        "ce qui se répète",
+        "restaurateur",
+        "restaurant",
+        "tables",
+        "guêpes",
+        "alvéoles",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Ces guêpes construisent des alvéoles collées en ligne. 1 alvéole : 6 murs. 2 alvéoles : 11 murs. 3 alvéoles : 16 murs. Combien de murs pour 20 alvéoles ?",
+          "choix": [
+            "100",
+            "101",
+            "25"
+          ],
+          "reponse": 1,
+          "explication": "Un premier mur, puis 5 murs par alvéole : 5 × 20 = 100, plus 1, 101 murs ! A oublie le premier mur, et C ajoute 5 et 20 : 5 + 20 = 25."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-relation",
+      "pas_avant": "2029-02-10",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_relation",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-paysage-miniature.png",
+      "titre": "Les meubles de la monteuse : trouver une règle — Ti Margo — épisode 64 · Maths CM2",
+      "accroche": "Salomé est monteuse de meubles : elle vient chez les gens, ouvre les cartons, et visse les armoires et les étagères. Ses prix : 1 meuble, 50 € ; 2 meubles, 80 € ; 3 meubles, 110 €.\n\nDans cette vidéo :\n• je cherche la règle qui donne un nombre à partir de l'autre : prix = 30 × meubles + 20\n• je vérifie qu'elle marche à chaque fois, puis je calcule tout : pour 5 meubles, 30 × 5 + 20 = 170 €\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_relation&display=simple\n\n🦎 Épisode 64 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les meubles de la monteuse"
+        ],
+        [
+          "00:10",
+          "Le tableau des prix"
+        ],
+        [
+          "00:21",
+          "La règle : 30 × meubles + 20"
+        ],
+        [
+          "00:36",
+          "5 meubles : 170 €"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "relation entre deux nombres",
+        "trouver la règle",
+        "tableau",
+        "monteuse de meubles",
+        "meubles",
+        "prix",
+        "parapente",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "1 chaise : 4 vis. 2 chaises : 8 vis. 6 chaises : 24 vis. Comment trouver le nombre de vis ?",
+          "choix": [
+            "chaises × 4",
+            "chaises + 3",
+            "chaises + 6"
+          ],
+          "reponse": 0,
+          "explication": "« × 4 » marche partout : 1 × 4 = 4, 2 × 4 = 8, 6 × 4 = 24. B ne marche que pour 1 chaise, et C que pour 2 chaises. Une règle doit marcher à chaque fois !"
+        },
+        {
+          "t": "01:32",
+          "question": "Salomé prend 30 € par meuble, plus 20 € de déplacement. Combien pour 8 meubles ?",
+          "choix": [
+            "400 €",
+            "240 €",
+            "260 €"
+          ],
+          "reponse": 2,
+          "explication": "30 × 8 = 240, plus 20 : 260 € ! A fait payer 8 déplacements au lieu d'un seul, et B oublie le déplacement."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-relation-short",
+      "pas_avant": "2029-02-10",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_relation",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-relation",
+      "fichier": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-short.mp4",
+      "miniature": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-short-miniature.png",
+      "titre": "Le parapente : trouver une règle — CM2 #Shorts",
+      "accroche": "Avec mon parapente, quand je descends de 10 m, j'avance de 80 m. 20 m : 160 m. 30 m : 240 m !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour avancer de 800 m, de combien est-ce que je descends ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_relation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "relation entre deux nombres",
+        "trouver la règle",
+        "tableau",
+        "monteuse de meubles",
+        "meubles",
+        "prix",
+        "parapente",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Avec mon parapente, quand je descends de 10 m, j'avance de 80 m. 20 m : 160 m. 30 m : 240 m ! Je descends de 150 m. De combien est-ce que j'avance ?",
+          "choix": [
+            "220 m",
+            "1 200 m",
+            "158 m"
+          ],
+          "reponse": 1,
+          "explication": "La règle, c'est « × 8 » : 150 × 8 = 1 200 m ! A ajoute 70 : ça ne marche que pour 10 m. Et C ajoute 8 au lieu de multiplier."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-algebre-defi",
+      "pas_avant": "2029-02-11",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-paysage-miniature.png",
+      "titre": "Les fruits du barman : un défi d'algèbre — Ti Margo — épisode 65 · Maths CM2",
+      "accroche": "Yacine est barman : il presse les fruits, invente des jus et décore les verres. Aujourd'hui, sa balance lui pose une énigme : 1 orange et 1 citron, 300 g ; 3 oranges et 1 citron, 700 g.\n\nDans cette vidéo :\n• je compare deux pesées : qu'est-ce qui change ? Ici, 2 oranges de plus, et 700 − 300 = 400 g de plus\n• j'enlève la même chose des deux côtés de la balance, ou je remonte à l'envers\n• et à la fin, je vérifie : 3 × 200 + 100 = 700\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_defi&display=simple\n\n🦎 Épisode 65 de Ti Margo d'EleveAI en CM2, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fruits du barman"
+        ],
+        [
+          "00:12",
+          "Deux pesées"
+        ],
+        [
+          "00:24",
+          "Qu'est-ce qui change ?"
+        ],
+        [
+          "00:35",
+          "L'orange et le citron"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi d'algèbre",
+        "balance",
+        "deux pesées",
+        "remonter à l'envers",
+        "barman",
+        "jus de fruits",
+        "paresseux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "La balance est en équilibre. À gauche, 4 pommes pareilles et 60 g. À droite, 2 pommes et 360 g. Combien pèse une pomme ?",
+          "choix": [
+            "150 g",
+            "300 g",
+            "210 g"
+          ],
+          "reponse": 0,
+          "explication": "J'enlève 2 pommes de chaque côté : la balance reste en équilibre. 2 pommes et 60 g font 360 g. Donc 360 − 60 = 300 g pour 2 pommes, et 300 ÷ 2 = 150 g pour une ! B donne 2 pommes, et C ajoute 60 au lieu de l'enlever."
+        },
+        {
+          "t": "01:43",
+          "question": "Le matin, Yacine presse la moitié de ses oranges. À midi, il en presse encore 15. Il en reste 10. Combien en avait-il au départ ?",
+          "choix": [
+            "40",
+            "25",
+            "50"
+          ],
+          "reponse": 2,
+          "explication": "Je remonte à l'envers : 10 + 15 = 25, c'est la moitié. Donc le double au départ : 25 × 2 = 50 oranges ! A double seulement les 15 : 15 × 2 + 10 = 40. Et B s'arrête à la moitié."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-al-cm2-algebre-defi-short",
+      "pas_avant": "2029-02-11",
+      "notionId": "algebre",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algebre_defi",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm2-algebre-defi",
+      "fichier": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-short-miniature.png",
+      "titre": "Le paresseux : un défi d'algèbre — CM2 #Shorts",
+      "accroche": "Ce paresseux grimpe tout doucement dans son arbre. À quelle hauteur est-il ? C'est une énigme !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je triple sa hauteur, j'ajoute 2, et je trouve 47. À quelle hauteur est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm2",
+      "tags": [
+        "défi d'algèbre",
+        "balance",
+        "deux pesées",
+        "remonter à l'envers",
+        "barman",
+        "jus de fruits",
+        "paresseux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ce paresseux grimpe tout doucement dans son arbre. À quelle hauteur est-il ? C'est une énigme ! Si je double sa hauteur et que j'ajoute 5, je trouve 41. À quelle hauteur est le paresseux ?",
+          "choix": [
+            "23 m",
+            "18 m",
+            "36 m"
+          ],
+          "reponse": 1,
+          "explication": "À l'envers : 41 − 5 = 36, puis la moitié : 36 ÷ 2 = 18 m ! A ajoute 5 au lieu de l'enlever, et C oublie de prendre la moitié."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
     }
   ]
 }

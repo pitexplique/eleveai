@@ -29193,5 +29193,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probabilite&microId=probabilite_deux_etapes&display=simple"
+ },
+ "margo-al-cm2-egalite": {
+  "fichier": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-paysage-miniature.vignette.webp",
+  "titre": "Les colis de la postière : comprendre une égalité — Ti Margo — épisode 58 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple"
+ },
+ "margo-al-cm2-egalite-short": {
+  "fichier": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-short.mp4",
+  "poster": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/58-cm2-egalite/eleveai-maths-margo-al-cm2-egalite-short-miniature.vignette.webp",
+  "titre": "L'haltérophilie : comprendre une égalité — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple"
+ },
+ "margo-al-cm2-completer-egalite": {
+  "fichier": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-paysage-miniature.vignette.webp",
+  "titre": "Les rayons du magasinier : compléter une égalité — Ti Margo — épisode 59 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple"
+ },
+ "margo-al-cm2-completer-egalite-short": {
+  "fichier": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-short.mp4",
+  "poster": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/59-cm2-completer-egalite/eleveai-maths-margo-al-cm2-completer-egalite-short-miniature.vignette.webp",
+  "titre": "Les suricates : compléter une égalité — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple"
+ },
+ "margo-al-cm2-nombre-inconnu": {
+  "fichier": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-paysage-miniature.vignette.webp",
+  "titre": "Les valises du réceptionniste : trouver un nombre inconnu — Ti Margo — épisode 60 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple"
+ },
+ "margo-al-cm2-nombre-inconnu-short": {
+  "fichier": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-short.mp4",
+  "poster": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/60-cm2-nombre-inconnu/eleveai-maths-margo-al-cm2-nombre-inconnu-short-miniature.vignette.webp",
+  "titre": "Le BMX : trouver un nombre inconnu — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple"
+ },
+ "margo-al-cm2-schema-barres": {
+  "fichier": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-paysage-miniature.vignette.webp",
+  "titre": "Les plans de l'architecte : utiliser un schéma en barres — Ti Margo — épisode 61 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple"
+ },
+ "margo-al-cm2-schema-barres-short": {
+  "fichier": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-short.mp4",
+  "poster": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/61-cm2-schema-barres/eleveai-maths-margo-al-cm2-schema-barres-short-miniature.vignette.webp",
+  "titre": "Le tatou géant : utiliser un schéma en barres — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple"
+ },
+ "margo-al-cm2-motif": {
+  "fichier": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-paysage-miniature.vignette.webp",
+  "titre": "La vitrine de la commerçante : continuer un motif — Ti Margo — épisode 62 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif&display=simple"
+ },
+ "margo-al-cm2-motif-short": {
+  "fichier": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-short.mp4",
+  "poster": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/62-cm2-motif/eleveai-maths-margo-al-cm2-motif-short-miniature.vignette.webp",
+  "titre": "Le mille-pattes : continuer un motif — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif&display=simple"
+ },
+ "margo-al-cm2-motif-loin": {
+  "fichier": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-paysage-miniature.vignette.webp",
+  "titre": "Les tables du restaurateur : calculer une étape éloignée — Ti Margo — épisode 63 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif_rang&display=simple"
+ },
+ "margo-al-cm2-motif-loin-short": {
+  "fichier": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-short.mp4",
+  "poster": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/63-cm2-motif-loin/eleveai-maths-margo-al-cm2-motif-loin-short-miniature.vignette.webp",
+  "titre": "Les guêpes : calculer une étape éloignée — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_motif_rang&display=simple"
+ },
+ "margo-al-cm2-relation": {
+  "fichier": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-paysage-miniature.vignette.webp",
+  "titre": "Les meubles de la monteuse : trouver une règle — Ti Margo — épisode 64 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_relation&display=simple"
+ },
+ "margo-al-cm2-relation-short": {
+  "fichier": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-short.mp4",
+  "poster": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/64-cm2-relation/eleveai-maths-margo-al-cm2-relation-short-miniature.vignette.webp",
+  "titre": "Le parapente : trouver une règle — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_relation&display=simple"
+ },
+ "margo-al-cm2-algebre-defi": {
+  "fichier": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-paysage-miniature.vignette.webp",
+  "titre": "Les fruits du barman : un défi d'algèbre — Ti Margo — épisode 65 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_defi&display=simple"
+ },
+ "margo-al-cm2-algebre-defi-short": {
+  "fichier": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/65-cm2-algebre-defi/eleveai-maths-margo-al-cm2-algebre-defi-short-miniature.vignette.webp",
+  "titre": "Le paresseux : un défi d'algèbre — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algebre&microId=algebre_defi&display=simple"
  }
 }

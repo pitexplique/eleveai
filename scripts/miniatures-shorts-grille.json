@@ -11286,5 +11286,205 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-al-cm2-egalite-short": {
+    "question": [
+      "À gauche : 15 + 10.",
+      "Et à droite ?"
+    ],
+    "accroche": "QUELS DISQUES ?",
+    "calcul": [
+      [
+        "20 + 10 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 + 5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 + 5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-completer-egalite-short": {
+    "question": [
+      "À gauche : 17 + 8.",
+      "À droite : 12 + ?"
+    ],
+    "accroche": "COMBIEN DE PETITS ?",
+    "calcul": [
+      [
+        "13 ?",
+        "jaune",
+        110
+      ],
+      [
+        "37 ?",
+        "jaune",
+        110
+      ],
+      [
+        "25 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-nombre-inconnu-short": {
+    "question": [
+      "4 tours + 150 m",
+      "= 1 350 m :"
+    ],
+    "accroche": "UN TOUR, COMBIEN ?",
+    "calcul": [
+      [
+        "1 200 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "300 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 500 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-schema-barres-short": {
+    "question": [
+      "36 kg à eux deux,",
+      "la mère 5 fois plus :"
+    ],
+    "accroche": "ET LE PETIT ?",
+    "calcul": [
+      [
+        "7,2 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "30 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 kg ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-motif-short": {
+    "question": [
+      "12, 17, 22 anneaux…",
+      "et à la mue 5 ?"
+    ],
+    "accroche": "COMBIEN D'ANNEAUX ?",
+    "calcul": [
+      [
+        "27 ?",
+        "jaune",
+        110
+      ],
+      [
+        "32 ?",
+        "jaune",
+        110
+      ],
+      [
+        "23 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-motif-loin-short": {
+    "question": [
+      "6, 11, 16 murs…",
+      "et 20 alvéoles ?"
+    ],
+    "accroche": "COMBIEN DE MURS ?",
+    "calcul": [
+      [
+        "100 ?",
+        "jaune",
+        110
+      ],
+      [
+        "101 ?",
+        "jaune",
+        110
+      ],
+      [
+        "25 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-relation-short": {
+    "question": [
+      "10 m en bas : 80 m.",
+      "Et 150 m en bas ?"
+    ],
+    "accroche": "J'AVANCE DE COMBIEN ?",
+    "calcul": [
+      [
+        "220 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 200 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "158 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm2-algebre-defi-short": {
+    "question": [
+      "Sa hauteur × 2, puis + 5,",
+      "ça fait 41 :"
+    ],
+    "accroche": "QUELLE HAUTEUR ?",
+    "calcul": [
+      [
+        "23 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
