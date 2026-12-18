@@ -29031,5 +29031,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=calcul&microId=calcul_moitie_decimal&display=simple"
+ },
+ "margo-pb-cm2-choisir-operation": {
+  "fichier": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-paysage-miniature.vignette.webp",
+  "titre": "Les livres de la libraire : choisir la bonne opération — Ti Margo — épisode 49 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple"
+ },
+ "margo-pb-cm2-choisir-operation-short": {
+  "fichier": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-short.mp4",
+  "poster": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-short-miniature.vignette.webp",
+  "titre": "Le toucan : choisir la bonne opération — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple"
+ },
+ "margo-pb-cm2-probleme-une-etape": {
+  "fichier": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-paysage-miniature.vignette.webp",
+  "titre": "Les étagères du pharmacien : résoudre un problème à une étape — Ti Margo — épisode 50 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple"
+ },
+ "margo-pb-cm2-probleme-une-etape-short": {
+  "fichier": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-short.mp4",
+  "poster": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-short-miniature.vignette.webp",
+  "titre": "L'hippopotame : résoudre un problème à une étape — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple"
+ },
+ "margo-pb-cm2-probleme-plusieurs-etapes": {
+  "fichier": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-paysage-miniature.vignette.webp",
+  "titre": "Les lunettes de l'opticienne : un problème à plusieurs étapes — Ti Margo — épisode 51 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple"
+ },
+ "margo-pb-cm2-probleme-plusieurs-etapes-short": {
+  "fichier": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-short.mp4",
+  "poster": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-short-miniature.vignette.webp",
+  "titre": "Le karaté : un problème à plusieurs étapes — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple"
+ },
+ "margo-pb-cm2-rediger-reponse": {
+  "fichier": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-paysage-miniature.vignette.webp",
+  "titre": "L'article du journaliste : rédiger une réponse claire — Ti Margo — épisode 52 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple"
+ },
+ "margo-pb-cm2-rediger-reponse-short": {
+  "fichier": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-short.mp4",
+  "poster": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-short-miniature.vignette.webp",
+  "titre": "Le tennis de table : rédiger une réponse claire — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple"
+ },
+ "margo-pb-cm2-compter-possibilites": {
+  "fichier": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-paysage-miniature.vignette.webp",
+  "titre": "Les couleurs de la maquilleuse : compter les possibilités — Ti Margo — épisode 53 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_denombrement&display=simple"
+ },
+ "margo-pb-cm2-compter-possibilites-short": {
+  "fichier": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-short.mp4",
+  "poster": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-short-miniature.vignette.webp",
+  "titre": "Le motocross : compter les possibilités — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_denombrement&display=simple"
+ },
+ "margo-pb-cm2-toutes-les-solutions": {
+  "fichier": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-paysage-miniature.vignette.webp",
+  "titre": "Les équipes de l'animatrice : trouver toutes les solutions — Ti Margo — épisode 54 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_toutes_solutions&display=simple"
+ },
+ "margo-pb-cm2-toutes-les-solutions-short": {
+  "fichier": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-short.mp4",
+  "poster": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-short-miniature.vignette.webp",
+  "titre": "Araignées et scarabées : trouver toutes les solutions — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_toutes_solutions&display=simple"
+ },
+ "margo-pb-cm2-minimum-maximum": {
+  "fichier": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-paysage-miniature.vignette.webp",
+  "titre": "L'enclos de l'éleveur : chercher le minimum ou le maximum — Ti Margo — épisode 55 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_optimisation&display=simple"
+ },
+ "margo-pb-cm2-minimum-maximum-short": {
+  "fichier": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-short.mp4",
+  "poster": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-short-miniature.vignette.webp",
+  "titre": "Le karting : chercher le minimum ou le maximum — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_optimisation&display=simple"
+ },
+ "margo-pb-cm2-probleme-defi": {
+  "fichier": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-paysage-miniature.vignette.webp",
+  "titre": "L'enquête de la policière : résoudre un défi — Ti Margo — épisode 56 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_defi&display=simple"
+ },
+ "margo-pb-cm2-probleme-defi-short": {
+  "fichier": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-short-miniature.vignette.webp",
+  "titre": "L'escrime : résoudre un défi — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_defi&display=simple"
+ },
+ "margo-pb-cm2-deux-epreuves": {
+  "fichier": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-paysage-miniature.vignette.webp",
+  "titre": "Le tour du magicien : les issues de deux épreuves — Ti Margo — épisode 57 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probabilite&microId=probabilite_deux_etapes&display=simple"
+ },
+ "margo-pb-cm2-deux-epreuves-short": {
+  "fichier": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-short.mp4",
+  "poster": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-short-miniature.vignette.webp",
+  "titre": "Pierre, feuille, ciseaux : les issues de deux épreuves — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=probabilite&microId=probabilite_deux_etapes&display=simple"
  }
 }

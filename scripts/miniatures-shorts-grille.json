@@ -11061,5 +11061,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-pb-cm2-choisir-operation-short": {
+    "question": [
+      "18 fruits par jour,",
+      "pendant 7 jours :"
+    ],
+    "accroche": "QUEL CALCUL ?",
+    "calcul": [
+      [
+        "18 + 7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 ÷ 7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 × 7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-probleme-une-etape-short": {
+    "question": [
+      "1 500 kg : 5 fois plus",
+      "que le zèbre."
+    ],
+    "accroche": "ET LE ZÈBRE ?",
+    "calcul": [
+      [
+        "300 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 500 kg ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 495 kg ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-probleme-plusieurs-etapes-short": {
+    "question": [
+      "6 rangées de 8 élèves,",
+      "en 3 équipes égales :"
+    ],
+    "accroche": "COMBIEN PAR ÉQUIPE ?",
+    "calcul": [
+      [
+        "48 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "144 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-rediger-reponse-short": {
+    "question": [
+      "3 manches gagnées,",
+      "11 points à chaque fois :"
+    ],
+    "accroche": "LA BONNE PHRASE ?",
+    "calcul": [
+      [
+        "J'ai marqué 33 points ?",
+        "jaune",
+        85
+      ],
+      [
+        "J'ai gagné 33 manches ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 × 11 = 33 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-compter-possibilites-short": {
+    "question": [
+      "3 autocollants : 2, 5, 7.",
+      "J'en colle 2 :"
+    ],
+    "accroche": "COMBIEN DE NUMÉROS ?",
+    "calcul": [
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-toutes-les-solutions-short": {
+    "question": [
+      "Araignées et scarabées :",
+      "48 pattes en tout."
+    ],
+    "accroche": "COMBIEN DE SOLUTIONS ?",
+    "calcul": [
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-minimum-maximum-short": {
+    "question": [
+      "1 tour : 4 €, 5 tours : 17 €.",
+      "Pour 7 tours :"
+    ],
+    "accroche": "LE MOINS CHER ?",
+    "calcul": [
+      [
+        "28 € ?",
+        "jaune",
+        110
+      ],
+      [
+        "34 € ?",
+        "jaune",
+        110
+      ],
+      [
+        "25 € ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-probleme-defi-short": {
+    "question": [
+      "26 touches à nous deux,",
+      "j'en ai 4 de plus :"
+    ],
+    "accroche": "COMBIEN POUR MOI ?",
+    "calcul": [
+      [
+        "15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "17 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pb-cm2-deux-epreuves-short": {
+    "question": [
+      "Pierre, feuille, ciseaux,",
+      "au hasard. Une égalité :"
+    ],
+    "accroche": "QUELLE CHANCE ?",
+    "calcul": [
+      [
+        "1 chance sur 9 ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 chances sur 9 ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 chance sur 6 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

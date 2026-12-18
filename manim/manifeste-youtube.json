@@ -184607,6 +184607,1309 @@
         "nature-ecologie",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-pb-cm2-choisir-operation",
+      "pas_avant": "2029-01-26",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_choisir_operation",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-paysage-miniature.png",
+      "titre": "Les livres de la libraire : choisir la bonne opération — Ti Margo — épisode 49 · Maths CM2",
+      "accroche": "Iris est libraire : elle ouvre les cartons, range les livres et conseille les lecteurs. Et elle calcule toute la journée !\n\nDans cette vidéo :\n• réunir : +, enlever ou comparer : −, des groupes pareils : ×, partager ou faire des paquets : ÷\n• attention aux mots pièges : « de plus » ne veut pas toujours dire additionner, je fais un dessin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple\n\n🦎 Épisode 49 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les livres de la libraire"
+        ],
+        [
+          "00:11",
+          "Réunir ou enlever"
+        ],
+        [
+          "00:24",
+          "Des groupes pareils, un partage"
+        ],
+        [
+          "00:36",
+          "Le piège de « de plus »"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "mots pièges",
+        "de plus",
+        "de moins",
+        "libraire",
+        "livres",
+        "toucan",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Iris a 360 marque-pages. Elle fait des paquets de 15. Quel calcul donne le nombre de paquets ?",
+          "choix": [
+            "360 × 15",
+            "360 ÷ 15",
+            "360 − 15"
+          ],
+          "reponse": 1,
+          "explication": "Je cherche combien de fois il y a 15 dans 360 : je divise. 360 ÷ 15 = 24 paquets. A donnerait 360 paquets de 15, et C n'enlève qu'un seul paquet !"
+        },
+        {
+          "t": "01:41",
+          "question": "Un roman coûte 12 €. C'est 4 € de moins qu'une BD. Quel calcul donne le prix de la BD ?",
+          "choix": [
+            "12 + 4",
+            "12 − 4",
+            "12 × 4"
+          ],
+          "reponse": 0,
+          "explication": "Le roman coûte moins cher, donc la BD coûte plus cher : 12 + 4 = 16 €. B se laisse piéger par les mots « de moins », et C calcule 4 fois plus !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-choisir-operation-short",
+      "pas_avant": "2029-01-26",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_choisir_operation",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-choisir-operation",
+      "fichier": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-short.mp4",
+      "miniature": "cm2/maths/ti-margo/49-cm2-choisir-operation/eleveai-maths-margo-pb-cm2-choisir-operation-short-miniature.png",
+      "titre": "Le toucan : choisir la bonne opération — CM2 #Shorts",
+      "accroche": "Ce toucan mange 18 fruits par jour avec son grand bec !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 5 toucans se partagent 90 fruits. Quel calcul ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_choisir_operation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "mots pièges",
+        "de plus",
+        "de moins",
+        "libraire",
+        "livres",
+        "toucan",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ce toucan mange 18 fruits par jour avec son grand bec ! Quel calcul donne le nombre de fruits pour 7 jours ?",
+          "choix": [
+            "18 + 7",
+            "18 ÷ 7",
+            "18 × 7"
+          ],
+          "reponse": 2,
+          "explication": "7 jours, c'est 7 fois 18 fruits : je multiplie. 18 × 7 = 126 fruits ! A ajoute des fruits et des jours, et B fait un partage."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-une-etape",
+      "pas_avant": "2029-01-27",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_une_etape",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-paysage-miniature.png",
+      "titre": "Les étagères du pharmacien : résoudre un problème à une étape — Ti Margo — épisode 50 · Maths CM2",
+      "accroche": "Basile est pharmacien : il prépare les médicaments, explique comment les prendre, et range ses étagères. Il reçoit 168 brosses à dents, à ranger par 12 dans des boîtes.\n\nDans cette vidéo :\n• je cherche ce que je sais, et ce qu'on me demande\n• je fais un dessin, puis un calcul : 168 ÷ 12 = 14 boîtes\n• je vérifie, et je réponds par une phrase\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple\n\n🦎 Épisode 50 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étagères du pharmacien"
+        ],
+        [
+          "00:10",
+          "Lire : 168 brosses à dents"
+        ],
+        [
+          "00:24",
+          "Un dessin, un calcul"
+        ],
+        [
+          "00:37",
+          "Vérifier et répondre"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème à une étape",
+        "fois plus",
+        "fois moins",
+        "schéma en barres",
+        "vérifier",
+        "pharmacien",
+        "pharmacie",
+        "hippopotame",
+        "zèbre",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Un grand flacon de savon contient 750 mL : 3 fois plus que le petit. Combien contient le petit ?",
+          "choix": [
+            "747 mL",
+            "2 250 mL",
+            "250 mL"
+          ],
+          "reponse": 2,
+          "explication": "Dans le grand, il y a 3 fois le petit : 750 ÷ 3 = 250 mL. A enlève 3, et B multiplie : le petit serait plus grand que le grand !"
+        },
+        {
+          "t": "01:35",
+          "question": "Le matin, Basile sert 48 clients. L'après-midi, 4 fois plus. Combien de clients l'après-midi ?",
+          "choix": [
+            "52",
+            "192",
+            "12"
+          ],
+          "reponse": 1,
+          "explication": "4 fois plus : 4 × 48 = 192 clients. A ajoute 4 : c'est 4 de plus, pas 4 fois plus. Et C divise : c'est 4 fois moins !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-une-etape-short",
+      "pas_avant": "2029-01-27",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_une_etape",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-probleme-une-etape",
+      "fichier": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-short.mp4",
+      "miniature": "cm2/maths/ti-margo/50-cm2-probleme-une-etape/eleveai-maths-margo-pb-cm2-probleme-une-etape-short-miniature.png",
+      "titre": "L'hippopotame : résoudre un problème à une étape — CM2 #Shorts",
+      "accroche": "Cet hippopotame pèse 1 500 kg !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un hippopotame de 2 000 kg pèse 8 fois plus qu'un autre zèbre. Combien pèse ce zèbre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_une_etape&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "problème à une étape",
+        "fois plus",
+        "fois moins",
+        "schéma en barres",
+        "vérifier",
+        "pharmacien",
+        "pharmacie",
+        "hippopotame",
+        "zèbre",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Cet hippopotame pèse 1 500 kg ! Il pèse 5 fois plus que ce zèbre. Combien pèse le zèbre ?",
+          "choix": [
+            "300 kg",
+            "7 500 kg",
+            "1 495 kg"
+          ],
+          "reponse": 0,
+          "explication": "Le zèbre est plus léger : je divise. 1 500 ÷ 5 = 300 kg ! B multiplie, et C enlève 5."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-plusieurs-etapes",
+      "pas_avant": "2029-01-28",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_plusieurs_etapes",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-paysage-miniature.png",
+      "titre": "Les lunettes de l'opticienne : un problème à plusieurs étapes — Ti Margo — épisode 51 · Maths CM2",
+      "accroche": "Awa est opticienne : elle taille les verres, règle les montures, et aide chacun à bien voir. Dans son magasin, 5 présentoirs de 24 lunettes ; elle en vend 38.\n\nDans cette vidéo :\n• je cherche d'abord la question cachée : 5 × 24 = 120 lunettes au début\n• une étape, un calcul : 120 − 38 = 82 lunettes\n• à la fin, je relis la question\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple\n\n🦎 Épisode 51 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les lunettes de l'opticienne"
+        ],
+        [
+          "00:19",
+          "La question cachée"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème à étapes",
+        "plusieurs étapes",
+        "question cachée",
+        "rendre la monnaie",
+        "opticienne",
+        "lunettes",
+        "karaté",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Awa reçoit 4 cartons de 15 étuis, et encore 25 étuis dans un sac. Combien d'étuis en tout ?",
+          "choix": [
+            "85",
+            "60",
+            "160"
+          ],
+          "reponse": 0,
+          "explication": "4 × 15 = 60 étuis dans les cartons, puis 60 + 25 = 85 étuis. B s'arrête à la première étape, et C compte 4 sacs au lieu d'un !"
+        },
+        {
+          "t": "01:23",
+          "question": "Une famille achète 3 paires de lunettes à 45 €. Elle donne 200 €. Combien Awa lui rend-elle ?",
+          "choix": [
+            "135 €",
+            "155 €",
+            "65 €"
+          ],
+          "reponse": 2,
+          "explication": "3 × 45 = 135 € à payer, puis 200 − 135 = 65 € rendus. A donne le prix, pas la monnaie, et B ne compte qu'une seule paire !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-plusieurs-etapes-short",
+      "pas_avant": "2029-01-28",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_plusieurs_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-probleme-plusieurs-etapes",
+      "fichier": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-short.mp4",
+      "miniature": "cm2/maths/ti-margo/51-cm2-probleme-plusieurs-etapes/eleveai-maths-margo-pb-cm2-probleme-plusieurs-etapes-short-miniature.png",
+      "titre": "Le karaté : un problème à plusieurs étapes — CM2 #Shorts",
+      "accroche": "Au karaté, nous sommes 6 rangées de 8 élèves.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 4 équipes égales ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_plusieurs_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "problème à étapes",
+        "plusieurs étapes",
+        "question cachée",
+        "rendre la monnaie",
+        "opticienne",
+        "lunettes",
+        "karaté",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Au karaté, nous sommes 6 rangées de 8 élèves. Le professeur forme 3 équipes égales. Combien d'élèves par équipe ?",
+          "choix": [
+            "48",
+            "16",
+            "144"
+          ],
+          "reponse": 1,
+          "explication": "6 × 8 = 48 élèves, puis 48 ÷ 3 = 16 par équipe ! A s'arrête à la première étape, et C multiplie au lieu de partager."
+        }
+      ],
+      "centres": [
+        "sport",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-rediger-reponse",
+      "pas_avant": "2029-01-29",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_rediger",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-paysage-miniature.png",
+      "titre": "L'article du journaliste : rédiger une réponse claire — Ti Margo — épisode 52 · Maths CM2",
+      "accroche": "Simon est journaliste : il pose des questions, prend des notes, puis écrit son article. Tout le monde doit le comprendre ! 248 coureurs au départ, 35 abandonnent : combien finissent ?\n\nDans cette vidéo :\n• ma réponse est une phrase entière, qui reprend les mots de la question\n• je donne le nombre ET son unité : 213 coureurs finissent la course\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple\n\n🦎 Épisode 52 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'article du journaliste"
+        ],
+        [
+          "00:11",
+          "Calculer : 248 − 35"
+        ],
+        [
+          "00:25",
+          "213 quoi ?"
+        ],
+        [
+          "00:40",
+          "Une phrase claire"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "rédiger une réponse",
+        "phrase réponse",
+        "unité",
+        "durée",
+        "journaliste",
+        "journal",
+        "course",
+        "tennis de table",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Le journal a 12 pages, avec 4 photos par page. Combien de photos dans le journal ? Quelle est la réponse claire ?",
+          "choix": [
+            "48",
+            "Il y a 48 photos dans le journal.",
+            "Il y a 48 pages dans le journal."
+          ],
+          "reponse": 1,
+          "explication": "12 × 4 = 48, et on me demande des photos : il y a 48 photos dans le journal. A ne dit pas 48 quoi, et C parle des pages !"
+        },
+        {
+          "t": "01:36",
+          "question": "Simon part à 9 h 15, et il arrive à 10 h 40. Combien de temps dure le trajet ?",
+          "choix": [
+            "Il arrive à 10 h 40.",
+            "Le trajet dure 85 km.",
+            "Le trajet dure 1 h 25 min."
+          ],
+          "reponse": 2,
+          "explication": "De 9 h 15 à 10 h 15, 1 h ; puis 25 min : le trajet dure 1 h 25 min. A répond à une autre question, et B se trompe d'unité : un temps ne se compte pas en kilomètres !"
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-rediger-reponse-short",
+      "pas_avant": "2029-01-29",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_rediger",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-rediger-reponse",
+      "fichier": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-short.mp4",
+      "miniature": "cm2/maths/ti-margo/52-cm2-rediger-reponse/eleveai-maths-margo-pb-cm2-rediger-reponse-short-miniature.png",
+      "titre": "Le tennis de table : rédiger une réponse claire — CM2 #Shorts",
+      "accroche": "Au tennis de table, j'ai gagné 3 manches, avec 11 points à chaque fois.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 4 manches de 11 points ? Écris ta phrase en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_rediger&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "rédiger une réponse",
+        "phrase réponse",
+        "unité",
+        "durée",
+        "journaliste",
+        "journal",
+        "course",
+        "tennis de table",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au tennis de table, j'ai gagné 3 manches, avec 11 points à chaque fois. Combien de points ai-je marqués ? Quelle est la réponse bien écrite ?",
+          "choix": [
+            "J'ai marqué 33 points.",
+            "J'ai gagné 33 manches.",
+            "3 × 11 = 33"
+          ],
+          "reponse": 0,
+          "explication": "Une phrase, avec les mots de la question : j'ai marqué 33 points. B se trompe de mot, et C donne le calcul, mais pas de phrase."
+        }
+      ],
+      "centres": [
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-compter-possibilites",
+      "pas_avant": "2029-01-30",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_denombrement",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-paysage-miniature.png",
+      "titre": "Les couleurs de la maquilleuse : compter les possibilités — Ti Margo — épisode 53 · Maths CM2",
+      "accroche": "Olivia est maquilleuse au cinéma : avec ses pinceaux, elle transforme les acteurs en tigres, en fées ou en monstres ! Pour une fée : 3 couleurs pour les yeux, et 2 pour les lèvres.\n\nDans cette vidéo :\n• je fais un tableau ou un arbre, pour ne rien oublier\n• un choix, puis un autre : je multiplie, je n'ajoute pas (3 × 2 = 6 maquillages)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_denombrement&display=simple\n\n🦎 Épisode 53 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les couleurs de la maquilleuse"
+        ],
+        [
+          "00:10",
+          "Un tableau des maquillages"
+        ],
+        [
+          "00:24",
+          "3 × 2 = 6"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "dénombrer",
+        "compter les possibilités",
+        "tableau",
+        "arbre",
+        "maquilleuse",
+        "cinéma",
+        "costumes",
+        "motocross",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Olivia a 4 perruques et 5 chapeaux. Chaque acteur porte une perruque et un chapeau. Combien de têtes différentes ?",
+          "choix": [
+            "20",
+            "9",
+            "40"
+          ],
+          "reponse": 0,
+          "explication": "Pour chaque perruque, 5 chapeaux : 4 × 5 = 20 têtes différentes. B ajoute, et C compte chaque tête 2 fois !"
+        },
+        {
+          "t": "01:26",
+          "question": "Pour un super-héros : 3 masques, 2 capes et 4 paires de bottes. Il prend un objet de chaque sorte. Combien de costumes différents ?",
+          "choix": [
+            "9",
+            "24",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "3 × 2 = 6, et pour chacun, 4 paires de bottes : 6 × 4 = 24 costumes. A ajoute tout, et C oublie les bottes !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-compter-possibilites-short",
+      "pas_avant": "2029-01-30",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_denombrement",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-compter-possibilites",
+      "fichier": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-short.mp4",
+      "miniature": "cm2/maths/ti-margo/53-cm2-compter-possibilites/eleveai-maths-margo-pb-cm2-compter-possibilites-short-miniature.png",
+      "titre": "Le motocross : compter les possibilités — CM2 #Shorts",
+      "accroche": "Pour ma moto de cross, j'ai 3 autocollants : un 2, un 5 et un 7.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec un quatrième autocollant, le 8 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_denombrement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "dénombrer",
+        "compter les possibilités",
+        "tableau",
+        "arbre",
+        "maquilleuse",
+        "cinéma",
+        "costumes",
+        "motocross",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour ma moto de cross, j'ai 3 autocollants : un 2, un 5 et un 7. J'en colle 2, un seul de chaque, pour faire mon numéro. Combien de numéros différents sont possibles ?",
+          "choix": [
+            "9",
+            "3",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "3 choix pour le premier chiffre, puis il en reste 2 : 3 × 2 = 6 numéros, 25, 27, 52, 57, 72 et 75 ! A répète un autocollant, et B confond 25 et 52."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-toutes-les-solutions",
+      "pas_avant": "2029-01-31",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_toutes_solutions",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-paysage-miniature.png",
+      "titre": "Les équipes de l'animatrice : trouver toutes les solutions — Ti Margo — épisode 54 · Maths CM2",
+      "accroche": "Nour est animatrice dans un centre de vacances : elle invente des jeux, forme les équipes et prépare les goûters. 22 enfants, en équipes de 4 ou de 6 : comment faire ?\n\nDans cette vidéo :\n• j'essaie dans l'ordre : 0, 1, 2, 3 équipes de 6…\n• je note ce qui marche, et je m'arrête quand c'est trop : 2 solutions\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_toutes_solutions&display=simple\n\n🦎 Épisode 54 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les équipes de l'animatrice"
+        ],
+        [
+          "00:10",
+          "Des équipes de 4 ou de 6"
+        ],
+        [
+          "00:22",
+          "Essayer dans l'ordre"
+        ],
+        [
+          "00:37",
+          "S'arrêter quand c'est trop"
+        ],
+        [
+          "00:55",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "toutes les solutions",
+        "essayer dans l'ordre",
+        "ne rien oublier",
+        "animatrice",
+        "centre de vacances",
+        "araignées",
+        "scarabées",
+        "petites bêtes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:55",
+          "question": "Nour trace un terrain rectangulaire de 24 m². Ses côtés sont des nombres entiers de mètres. Combien de rectangles différents ?",
+          "choix": [
+            "8",
+            "3",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Dans l'ordre : 1 × 24, 2 × 12, 3 × 8 et 4 × 6. 4 rectangles ! A compte 2 fois le même rectangle, 4 × 6 et 6 × 4, et B oublie 1 × 24 !"
+        },
+        {
+          "t": "01:40",
+          "question": "Nour veut exactement 30 bouteilles d'eau : des packs de 4, des packs de 6, ou les deux. Combien de solutions ?",
+          "choix": [
+            "3",
+            "2",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "1 pack de 6 et 6 packs de 4 ; 3 packs de 6 et 3 packs de 4 ; ou 5 packs de 6. 3 solutions ! B oublie la dernière, et C garde un essai qui ne tombe pas juste !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-toutes-les-solutions-short",
+      "pas_avant": "2029-01-31",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_toutes_solutions",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-toutes-les-solutions",
+      "fichier": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-short.mp4",
+      "miniature": "cm2/maths/ti-margo/54-cm2-toutes-les-solutions/eleveai-maths-margo-pb-cm2-toutes-les-solutions-short-miniature.png",
+      "titre": "Araignées et scarabées : trouver toutes les solutions — CM2 #Shorts",
+      "accroche": "Sous cette pierre, il y a des petites bêtes. Une araignée a 8 pattes, et un scarabée en a 6.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et avec 24 pattes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_toutes_solutions&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "toutes les solutions",
+        "essayer dans l'ordre",
+        "ne rien oublier",
+        "animatrice",
+        "centre de vacances",
+        "araignées",
+        "scarabées",
+        "petites bêtes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sous cette pierre, il y a des petites bêtes. Une araignée a 8 pattes, et un scarabée en a 6. Je compte 48 pattes : des araignées, des scarabées, ou les deux. Combien de solutions ?",
+          "choix": [
+            "1",
+            "3",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "8 scarabées ; ou 3 araignées et 4 scarabées ; ou 6 araignées. 3 solutions ! A s'arrête trop tôt, et C en oublie une."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-minimum-maximum",
+      "pas_avant": "2029-02-01",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_optimisation",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-paysage-miniature.png",
+      "titre": "L'enclos de l'éleveur : chercher le minimum ou le maximum — Ti Margo — épisode 55 · Maths CM2",
+      "accroche": "Gabriel est éleveur de chèvres : il les nourrit, les trait, et construit leurs enclos. Avec 24 m de grillage, quel enclos rectangulaire est le plus grand ?\n\nDans cette vidéo :\n• j'essaie dans l'ordre, et je note tout dans un tableau\n• je compare tous les résultats : 6 × 6 = 36 m², c'est le maximum\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_optimisation&display=simple\n\n🦎 Épisode 55 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'enclos de l'éleveur"
+        ],
+        [
+          "00:22",
+          "Essayer dans l'ordre"
+        ],
+        [
+          "00:38",
+          "Le maximum : 36 m²"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "minimum",
+        "maximum",
+        "le moins cher",
+        "périmètre et aire",
+        "éleveur",
+        "chèvres",
+        "enclos",
+        "karting",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Pour les chevreaux, un enclos rectangulaire de 12 m², avec des côtés en mètres entiers. Combien de grillage, au minimum ?",
+          "choix": [
+            "16 m",
+            "14 m",
+            "26 m"
+          ],
+          "reponse": 1,
+          "explication": "1 sur 12 : 26 m de tour. 2 sur 6 : 16 m. 3 sur 4 : 14 m, c'est le minimum ! A et C entourent bien 12 m², mais avec plus de grillage."
+        },
+        {
+          "t": "01:40",
+          "question": "Une botte de foin coûte 7 €, et un lot de 5 bottes, 30 €. Gabriel veut 13 bottes. Combien paie-t-il, au minimum ?",
+          "choix": [
+            "81 €",
+            "91 €",
+            "90 €"
+          ],
+          "reponse": 0,
+          "explication": "2 lots : 60 €, et 3 bottes de plus : 21 €. 60 + 21 = 81 € ! B achète tout à l'unité, et C prend 3 lots, avec 2 bottes de trop."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-minimum-maximum-short",
+      "pas_avant": "2029-02-01",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_optimisation",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-minimum-maximum",
+      "fichier": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-short.mp4",
+      "miniature": "cm2/maths/ti-margo/55-cm2-minimum-maximum/eleveai-maths-margo-pb-cm2-minimum-maximum-short-miniature.png",
+      "titre": "Le karting : chercher le minimum ou le maximum — CM2 #Shorts",
+      "accroche": "Au karting, un tour coûte 4 €, et un carnet de 5 tours, 17 €.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et pour 9 tours, au minimum ? Attention, compare bien ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_optimisation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "minimum",
+        "maximum",
+        "le moins cher",
+        "périmètre et aire",
+        "éleveur",
+        "chèvres",
+        "enclos",
+        "karting",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au karting, un tour coûte 4 €, et un carnet de 5 tours, 17 €. Je veux faire 7 tours. Combien je paie, au minimum ?",
+          "choix": [
+            "28 €",
+            "34 €",
+            "25 €"
+          ],
+          "reponse": 2,
+          "explication": "1 carnet : 17 €, et 2 tours : 8 €. 17 + 8 = 25 € ! A paie chaque tour à l'unité, et B achète 2 carnets."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-defi",
+      "pas_avant": "2029-02-02",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-paysage-miniature.png",
+      "titre": "L'enquête de la policière : résoudre un défi — Ti Margo — épisode 56 · Maths CM2",
+      "accroche": "Alice est policière : elle protège les gens, cherche des indices et mène des enquêtes. Aujourd'hui, une voiture a disparu !\n\nDans cette vidéo :\n• un indice à la fois : entre 400 et 500, impair, multiple de 5, somme des chiffres 12\n• un essai ou un dessin, puis je vérifie tous les indices : 435\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_defi&display=simple\n\n🦎 Épisode 56 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'enquête de la policière"
+        ],
+        [
+          "00:11",
+          "Les indices du témoin"
+        ],
+        [
+          "00:26",
+          "Un indice à la fois"
+        ],
+        [
+          "00:41",
+          "Le nombre : 435"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "problème de recherche",
+        "indices",
+        "nombre mystère",
+        "schéma en barres",
+        "policière",
+        "enquête",
+        "escrime",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Sur le parking, il y a 12 véhicules : des motos à 2 roues et des voitures à 4 roues. Alice compte 34 roues. Combien de motos ?",
+          "choix": [
+            "5",
+            "17",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "12 motos feraient 24 roues : il en manque 10. Chaque voiture en ajoute 2 : 5 voitures. 12 − 5 = 7 motos ! A donne les voitures, et B oublie qu'il n'y a que 12 véhicules."
+        },
+        {
+          "t": "01:42",
+          "question": "Alice retrouve 3 bijoux : 600 € en tout. La bague vaut autant que la montre, et le collier vaut 2 fois plus que la montre. Combien vaut le collier ?",
+          "choix": [
+            "200 €",
+            "300 €",
+            "150 €"
+          ],
+          "reponse": 1,
+          "explication": "1 part pour la montre, 1 pour la bague, 2 pour le collier : 4 parts égales. 600 ÷ 4 = 150, et 2 parts : 300 € ! A partage en 3, et C donne le prix de la montre."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-probleme-defi-short",
+      "pas_avant": "2029-02-02",
+      "notionId": "probleme",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probleme_defi",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-probleme-defi",
+      "fichier": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/56-cm2-probleme-defi/eleveai-maths-margo-pb-cm2-probleme-defi-short-miniature.png",
+      "titre": "L'escrime : résoudre un défi — CM2 #Shorts",
+      "accroche": "À l'escrime, mon adversaire et moi, nous avons marqué 26 touches à nous deux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 30 touches à nous deux, et 6 de plus pour moi. Combien en ai-je ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probleme&microId=probleme_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #cm2",
+      "tags": [
+        "défi",
+        "problème de recherche",
+        "indices",
+        "nombre mystère",
+        "schéma en barres",
+        "policière",
+        "enquête",
+        "escrime",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "À l'escrime, mon adversaire et moi, nous avons marqué 26 touches à nous deux. J'en ai 4 de plus que mon adversaire. Combien de touches ai-je marquées ?",
+          "choix": [
+            "15",
+            "17",
+            "13"
+          ],
+          "reponse": 0,
+          "explication": "26 − 4 = 22, et la moitié : 11 pour mon adversaire. 11 + 4 = 15 touches pour moi ! B ajoute 4 à la moitié de 26, et C donne juste la moitié."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-deux-epreuves",
+      "pas_avant": "2029-02-03",
+      "notionId": "probabilite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probabilite_deux_etapes",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-paysage-miniature.png",
+      "titre": "Le tour du magicien : les issues de deux épreuves — Ti Margo — épisode 57 · Maths CM2",
+      "accroche": "Tiago est magicien : il s'entraîne des heures pour que ses mains aillent plus vite que tes yeux. Mais ici, il n'y a pas de truc, que du hasard !\n\nDans cette vidéo :\n• un arbre ou un tableau : une pièce, puis une carte parmi 3 couleurs (2 × 3 = 6 issues)\n• je compte toutes les issues, puis celles que je cherche : 1 chance sur 6\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probabilite&microId=probabilite_deux_etapes&display=simple\n\n🦎 Épisode 57 de Ti Margo d'EleveAI en CM2, série « Les problèmes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le tour du magicien"
+        ],
+        [
+          "00:12",
+          "Une pièce, puis une carte"
+        ],
+        [
+          "00:29",
+          "2 × 3 = 6 issues"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "deux épreuves",
+        "issues",
+        "arbre",
+        "tableau",
+        "chances",
+        "magicien",
+        "pile ou face",
+        "pierre-feuille-ciseaux",
+        "raton laveur",
+        "probabilités",
+        "hasard",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Tiago lance une pièce 2 fois. Quelle chance a-t-il d'obtenir 2 fois Pile ?",
+          "choix": [
+            "1 chance sur 4",
+            "1 chance sur 2",
+            "1 chance sur 3"
+          ],
+          "reponse": 0,
+          "explication": "Pile Pile, Pile Face, Face Pile, Face Face : 4 issues, et une seule avec 2 fois Pile. B ne pense qu'à un seul lancer, et C confond Pile Face et Face Pile !"
+        },
+        {
+          "t": "01:30",
+          "question": "Deux paquets, avec les cartes 1, 2, 3 et 4. Tiago tire une carte au hasard dans chaque paquet, et il les ajoute. Quelle chance d'obtenir 5 ?",
+          "choix": [
+            "1 chance sur 16",
+            "4 chances sur 8",
+            "4 chances sur 16"
+          ],
+          "reponse": 2,
+          "explication": "Un tableau : 4 × 4 = 16 cases. 5 apparaît 4 fois : 1 + 4, 2 + 3, 3 + 2 et 4 + 1. 4 chances sur 16 ! A ne compte qu'une case, et B ajoute 4 et 4 au lieu de multiplier."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pb-cm2-deux-epreuves-short",
+      "pas_avant": "2029-02-03",
+      "notionId": "probabilite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "probabilite_deux_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-pb-cm2-deux-epreuves",
+      "fichier": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-short.mp4",
+      "miniature": "cm2/maths/ti-margo/57-cm2-deux-epreuves/eleveai-maths-margo-pb-cm2-deux-epreuves-short-miniature.png",
+      "titre": "Pierre, feuille, ciseaux : les issues de deux épreuves — CM2 #Shorts",
+      "accroche": "Je joue à pierre, feuille, ciseaux contre un raton laveur. Chacun choisit au hasard !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et quelle est la chance que je gagne ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=probabilite&microId=probabilite_deux_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #probabilités #cm2",
+      "tags": [
+        "deux épreuves",
+        "issues",
+        "arbre",
+        "tableau",
+        "chances",
+        "magicien",
+        "pile ou face",
+        "pierre-feuille-ciseaux",
+        "raton laveur",
+        "probabilités",
+        "hasard",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je joue à pierre, feuille, ciseaux contre un raton laveur. Chacun choisit au hasard ! Quelle est la chance de faire égalité, avec le même signe tous les deux ?",
+          "choix": [
+            "1 chance sur 9",
+            "3 chances sur 9",
+            "1 chance sur 6"
+          ],
+          "reponse": 1,
+          "explication": "3 × 3 = 9 issues. 2 pierres, 2 feuilles ou 2 ciseaux : 3 chances sur 9 ! A ne compte qu'une égalité, et C ajoute 3 et 3 au lieu de multiplier."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
     }
   ]
 }
