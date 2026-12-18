@@ -87,7 +87,7 @@ function phareDA75P(c,x,y,w,h,lx,ly){ c.save(); c.beginPath(); c.rect(x,y,w,h); 
   c.fillStyle='#ffe066'; c.beginPath(); c.rect(lx-20,ly-18,40,44); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.beginPath(); c.moveTo(lx-28,ly-18); c.lineTo(lx,ly-46); c.lineTo(lx+28,ly-18); c.fill(); c.restore();
   c.strokeStyle='#212529'; c.lineWidth=8; c.strokeRect(x,y,w,h); }
 /* UN MUR et sa FENÊTRE : le bas de la fenêtre va de (mx, my) à (nx, my) */
-function fenetreDA75P(c,mx,nx,my){ c.fillStyle='#e9c46a'; c.fillRect(-100,20,600,400); c.strokeStyle='rgba(138,90,43,.35)'; c.lineWidth=3; for(let y=60;y<420;y+=40){ c.beginPath(); c.moveTo(-100,y); c.lineTo(500,y); c.stroke(); }
+function fenetreDA75P(c,mx,nx,my){ c.fillStyle='#e9c46a'; c.fillRect(-78,32,578,366); c.strokeStyle='rgba(138,90,43,.35)'; c.lineWidth=3; for(let y=72;y<398;y+=40){ c.beginPath(); c.moveTo(-78,y); c.lineTo(500,y); c.stroke(); }
   c.fillStyle='#a5d8ff'; c.strokeStyle='#5c3d1e'; c.lineWidth=8; c.beginPath(); c.rect(mx,my-230,nx-mx,230); c.fill(); c.stroke(); c.lineWidth=6; c.beginPath(); c.moveTo((mx+nx)/2,my-230); c.lineTo((mx+nx)/2,my); c.moveTo(mx,my-115); c.lineTo(nx,my-115); c.stroke(); }
 
 FILMS['droite-segment']=function(outils){
@@ -123,46 +123,46 @@ FILMS['droite-segment']=function(outils){
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
       const M=[60,330], N=[340,330]; fenetreDA75P(c,M[0],N[0],M[1]);
       traitDA75P(c,M,N,'segment',{coul:'#e8590c',lw:12,lueur:!rep&&T>=n2('bord')&&T<n2('Comment')?1:0});
-      pointDA75P(c,...M,'M',{cote:[-30,46]}); pointDA75P(c,...N,'N',{cote:[30,46]});
-      if(!rep){ et(n2('Comment'),`comment l'écrire${NBSP}?`,205,500,54,ROSE,{lueur:1}); }
+      pointDA75P(c,...M,'M',{cote:[-32,40]}); pointDA75P(c,...N,'N',{cote:[32,40]});
+      if(!rep){ et(n2('Comment'),`comment l'écrire${NBSP}?`,215,500,54,ROSE,{lueur:1,maxW:480}); }
       else { const cl=T>=p2('crochet')&&T<p2('ici')+.6||T>=p2('deux')&&T<p2('crochets')+.6, b=cl?.55+.45*Math.sin(T*9):1;
         for(const [x,s] of [[M[0]+34,'['],[N[0]-34,']']]){ if(cl){ c.fillStyle=`rgba(255,212,59,${.55*b})`; c.beginPath(); c.arc(x,268,46,0,7); c.fill(); } ecrire(c,s,x,268,96,'#c92a2a'); }
-        et(r2+.1,'[MN]',205,478,80,VERT,{lueur:T<p2('Avec')?1:0}); et(p2('droite'),'✗ A : (MN), une droite',205,590,44,ROUGE); et(p2('demi-droite'),'✗ B : [MN), une demi-droite',205,668,40,ROUGE,{maxW:560}); }
+        et(r2+.1,'[MN]',215,478,68,VERT,{lueur:T<p2('Avec')?1:0}); et(p2('droite'),'✗ A : (MN), une droite',215,580,42,ROUGE,{maxW:480}); et(p2('demi-droite'),'✗ B : [MN), une demi-droite',215,664,40,ROUGE,{maxW:480}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      const X=-90, Y=30, W=510, H=280, S=[30,120], Tt=[200,176];
+      const X=-76, Y=30, W=496, H=280, S=[30,120], Tt=[200,176];
       phareDA75P(c,X,Y,W,H,...S); c.save(); c.beginPath(); c.rect(X,Y,W,H); c.clip(); c.fillStyle='rgba(255,236,153,.45)'; c.beginPath(); c.moveTo(S[0],S[1]-10); c.lineTo(X+W+10,Y+H*.55-60); c.lineTo(X+W+10,Y+H*.55+40); c.lineTo(S[0],S[1]+12); c.fill(); c.restore();
       c.strokeStyle='#212529'; c.lineWidth=8; c.strokeRect(X,Y,W,H);
       traitDA75P(c,S,Tt,'demi',{coul:'#f59f00',lw:10,loin:rep&&T>=p1('continue')?290:250,bouts:rep&&T>=p1('continue'),lueur:rep&&T>=p1('continue')&&T<p1('demi-droite')+1?1:0});
-      pointDA75P(c,...S,'S',{cote:[-52,-8],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:rep&&T>=p1('origine')?1:0}); pointDA75P(c,...Tt,'T',{cote:[0,46],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52});
-      if(!rep){ et(n1("Qu'est-ce"),`qu'est-ce que c'est${NBSP}?`,205,470,46,ROSE,{lueur:1,maxW:540}); }
-      else { et(p1('origine'),`une origine${NBSP}: S`,205,370,44,VERT); et(p1('demi-droite'),'demi-droite [ST)',205,470,52,VERT,{lueur:T<p1('droite')?1:0}); et(p1('droite'),'✗ A : sans fin des 2 côtés',205,575,44,ROUGE); et(p1('segment'),"✗ C : s'arrête en T",205,660,44,ROUGE); }
+      pointDA75P(c,...S,'S',{cote:[-52,-8],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:rep&&T>=p1('origine')?1:0}); pointDA75P(c,...Tt,'T',{cote:[0,-48],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52});
+      if(!rep){ et(n1("Qu'est-ce"),`qu'est-ce que c'est${NBSP}?`,215,470,46,ROSE,{lueur:1,maxW:480}); }
+      else { et(p1('origine'),`une origine${NBSP}: S`,215,375,44,VERT,{maxW:480}); et(p1('demi-droite'),'demi-droite [ST)',215,472,52,VERT,{lueur:T<p1('droite')?1:0,maxW:480}); et(p1('droite'),'✗ A : sans fin des 2 côtés',215,575,42,ROUGE,{maxW:480}); et(p1('segment'),"✗ C : s'arrête en T",215,655,42,ROUGE,{maxW:480}); }
     } else if(T>=l3){
-      const p=caseBDDA75P(c,90,40,1), E=p(440,360), F=p(560,360), tD=m3('droite');
+      const p=caseBDDA75P(c,107,32,.96), E=p(440,360), F=p(560,360), tD=m3('droite');
       traitDA75P(c,E,F,'droite',{coul:'#e8590c',lw:12,loin:380,loinP:520,u:entreE(T,m3("l'horizon"),m3('dessin')+.6),lueur:T>=m3('continue')&&T<m3('Je')?1:0,bouts:T>=m3('continue')});
       pointDA75P(c,...E,'E',{cote:[0,-44],z:zoom(T,m3("l'horizon"),.4)}); pointDA75P(c,...F,'F',{cote:[0,-44],z:zoom(T,m3("l'horizon"),.4)});
-      if(T<m3('morceau')) et(m3('côtés'),'sans fin des 2 côtés',770,640,52,VERT); et(tD,'droite (EF)',150,640,56,ORANGE,{lueur:T>=tD&&T<m3('Je')?1:0});
-      if(T>=m3('morceau')){ c.strokeStyle='#e64980'; c.lineWidth=6; c.setLineDash([16,10]); c.strokeRect(90,40,880,520); c.setLineDash([]); et(m3('morceau'),`je n'en dessine qu'un morceau`,770,640,44,ROSE,{maxW:820}); }
+      if(T<m3('morceau')) et(m3('côtés'),'sans fin des 2 côtés',760,628,52,VERT); et(tD,'droite (EF)',150,628,56,ORANGE,{lueur:T>=tD&&T<m3('Je')?1:0});
+      if(T>=m3('morceau')){ c.strokeStyle='#e64980'; c.lineWidth=6; c.setLineDash([16,10]); c.strokeRect(107,32,880*.96,520*.96); c.setLineDash([]); et(m3('morceau'),[`je n'en dessine`,`qu'un morceau`],700,628,44,ROSE); }
     } else if(T>=l2){
-      const p=caseBDDA75P(c,90,40,1), E=p(748,129), F=p(810,175), tD=m2('demi-droite');
+      const p=caseBDDA75P(c,107,32,.96), E=p(748,129), F=p(810,175), tD=m2('demi-droite');
       traitDA75P(c,E,F,'demi',{coul:'#e8590c',lw:12,loin:185,u:entreE(T,m2('part'),m2('continue')+.6),lueur:T>=tD?1:0,bouts:T>=m2('continue')});
       pointDA75P(c,...E,'E',{cote:[-30,72],z:zoom(T,m2('E'),.4),lueur:T>=m2('origine')?1:0}); pointDA75P(c,...F,'F',{cote:[37,-50],z:zoom(T,m2('F'),.4)});
-      et(tD,'demi-droite [EF)',260,640,60,ORANGE,{lueur:T>=tD&&T<m2('origine')?1:0}); et(m2('origine'),'1 origine : E',740,640,56,VERT);
+      et(tD,'demi-droite [EF)',260,628,60,ORANGE,{lueur:T>=tD&&T<m2('origine')?1:0}); et(m2('origine'),'1 origine : E',740,628,56,VERT);
     } else if(T>=l1){
-      const p=caseBDDA75P(c,90,40,1), E=p(90,260), F=p(230,140), tS=m1('segment');
+      const p=caseBDDA75P(c,107,32,.96), E=p(90,260), F=p(230,140), tS=m1('segment');
       traitDA75P(c,E,F,'segment',{coul:'#e8590c',lw:12,u:entreE(T,m1('bord'),m1('bord')+.8),lueur:T>=tS?1:0});
       pointDA75P(c,...E,'E',{cote:[-38,8],z:zoom(T,m1('E'),.4),lueur:T>=m1('E')&&T<m1('E')+1.2?1:0}); pointDA75P(c,...F,'F',{cote:[0,-44],z:zoom(T,m1('F'),.4),lueur:T>=m1('F')&&T<m1('F')+1.2?1:0});
       if(T>=m1('extrémités')){ pointDA75P(c,...E,'',{lueur:1}); pointDA75P(c,...F,'',{lueur:1}); }
-      et(tS,'segment [EF]',260,640,60,ORANGE,{lueur:T>=tS&&T<m1('extrémités')?1:0}); et(m1('extrémités'),'2 extrémités',720,640,56,VERT);
+      et(tS,'segment [EF]',260,628,60,ORANGE,{lueur:T>=tS&&T<m1('extrémités')?1:0}); et(m1('extrémités'),'2 extrémités',720,628,56,VERT);
       if(T>=m1('mesurer')) ecartDA75P(c,[E[0]-30,E[1]-34],[F[0]-30,F[1]-34],{coul:'#e8590c',lw:5});
     } else { /* l'accroche */
       c.fillStyle='#fff4e6'; c.fillRect(-120,0,1300,720); c.fillStyle='#ced4da'; c.fillRect(-120,600,1300,120);
-      c.fillStyle='#8a5a2b'; c.beginPath(); c.moveTo(420,600); c.lineTo(440,560); c.lineTo(1100,560); c.lineTo(1120,600); c.fill(); c.fillRect(470,600,26,120); c.fillRect(1044,600,26,120);
-      c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(430,555); c.lineTo(470,95); c.lineTo(1110,95); c.lineTo(1100,555); c.closePath(); c.fill(); c.stroke();
-      caseBDDA75P(c,480,130,.68,{lueur:T>=m0('traits')?Math.min(1,(T-m0('traits'))*2):0});
-      const o=lisse(entreE(T,m0('Mei'),m0('Mei')+1)); persoDA75P(c,175,712,1,{peau:'#f1c27d',cheveux:'#111',coupe:'long',haut:'#7048e8',bas:'#343a40',mains:[[-70,-250],[110+150*o,-330-60*o]]});
+      c.fillStyle='#8a5a2b'; c.beginPath(); c.moveTo(420,600); c.lineTo(440,560); c.lineTo(1100,560); c.lineTo(1120,600); c.fill(); c.fillRect(470,600,26,88); c.fillRect(1044,600,26,88);
+      c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(430,555); c.lineTo(468,122); c.lineTo(1108,122); c.lineTo(1100,555); c.closePath(); c.fill(); c.stroke();
+      caseBDDA75P(c,480,150,.68,{lueur:T>=m0('traits')?Math.min(1,(T-m0('traits'))*2):0});
+      const o=lisse(entreE(T,m0('Mei'),m0('Mei')+1)); c.save(); c.translate(175,688); c.scale(.94,.94); c.translate(-175,-712); /* Mei un peu plus petite, pieds à 32 du bas */ persoDA75P(c,175,712,1,{peau:'#f1c27d',cheveux:'#111',coupe:'long',haut:'#7048e8',bas:'#343a40',mains:[[-70,-250],[110+150*o,-330-60*o]]});
       c.save(); c.translate(212,262); c.rotate(-1.05); c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=3; c.beginPath(); c.rect(-40,-7,72,14); c.fill(); c.stroke(); c.fillStyle='#f8c291'; c.beginPath(); c.moveTo(32,-7); c.lineTo(48,0); c.lineTo(32,7); c.fill(); c.restore();
-      c.save(); c.translate(175+110+150*o,712-330-60*o); c.rotate(.5); c.fillStyle='#4dabf7'; c.fillRect(-6,-60,12,60); c.fillStyle='#212529'; c.beginPath(); c.moveTo(-6,0); c.lineTo(0,16); c.lineTo(6,0); c.fill(); c.restore();
-      et(m0('Mei'),'Mei',175,62,58,BLEU); et(m0('dessinatrice'),'dessinatrice de BD',175,152,46,VERT); et(m0('traits'),'des traits droits !',760,48,48,ORANGE);
+      c.save(); c.translate(175+110+150*o,712-330-60*o); c.rotate(.5); c.fillStyle='#4dabf7'; c.fillRect(-6,-60,12,60); c.fillStyle='#212529'; c.beginPath(); c.moveTo(-6,0); c.lineTo(0,16); c.lineTo(6,0); c.fill(); c.restore(); c.restore();
+      et(m0('Mei'),'Mei',175,70,54,BLEU); et(m0('dessinatrice'),'dessinatrice de BD',175,168,44,VERT); et(m0('traits'),'des traits droits !',760,64,48,ORANGE);
     }
     tab.maj();
   }
