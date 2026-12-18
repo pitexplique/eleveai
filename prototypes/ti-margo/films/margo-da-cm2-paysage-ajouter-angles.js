@@ -53,6 +53,11 @@ const ptDA84P=(S,a,d)=>[S[0]+d*Math.cos(-a*Math.PI/180),S[1]+d*Math.sin(-a*Math.
 function cameraDA84P(c,x,y,a,s=1,coul='#495057'){ c.save(); c.translate(x,y); c.rotate(-a*Math.PI/180); c.scale(s,s); c.fillStyle='#212529'; c.beginPath(); c.arc(0,0,13,0,7); c.fill(); c.fillStyle=coul; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.roundRect(-8,-16,56,32,7); c.fill(); c.stroke(); c.fillStyle='#4dabf7'; c.beginPath(); c.arc(50,0,10,0,7); c.fill(); c.stroke(); c.fillStyle='#fa5252'; c.beginPath(); c.arc(8,-6,4,0,7); c.fill(); c.restore(); }
 /* Le PLAN de la salle (feuille claire) */
 function planDA84P(c,x,y,w,h){ c.fillStyle='rgba(0,0,0,.28)'; c.fillRect(x+8,y+8,w,h); c.fillStyle='#f1f3f5'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.rect(x,y,w,h); c.fill(); c.stroke(); }
+/* L'ANGLE PLAT = 2 ANGLES DROITS : un petit carré dans CHAQUE quart, séparés par le rayon vertical (plein sur les carrés) */
+function deuxCarresDA84P(c,S,t,coul='#e67700'){ codeFA(c,S,ptDA84P(S,0,1),ptDA84P(S,90,1),{t}); codeFA(c,S,ptDA84P(S,90,1),ptDA84P(S,180,1),{t});
+  c.strokeStyle=coul; c.lineWidth=6; c.lineCap='round'; c.setLineDash([]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-t-14); c.stroke(); }
+/* L'angle dit droit doit faire 90° exact (contrôle au banc) */
+function droitDA84P(a1,a2){ if(Math.abs(Math.abs(a2-a1)-90)>1e-9) throw new Error('angle dit droit = '+Math.abs(a2-a1)+'°'); }
 /* Un petit MARQUEUR d'égalité : un arc court au rayon r dans le secteur a1 → a2 */
 function egalDA84P(c,S,a1,a2,r,coul='#e8590c'){ c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.arc(S[0],S[1],r,-a1*Math.PI/180,-a2*Math.PI/180,true); c.stroke(); }
 
@@ -88,27 +93,28 @@ FILMS['ajouter-angles']=function(outils){
       ligneDA84P(c,T,mA('Deux'),'2. le même 2 fois : le double',-60,300,58,CRAIE.jaune,960);
       if(T>=mA('Deux')){ const S=[960,380]; secteurDA84P(c,S,0,30,140,BL); secteurDA84P(c,S,30,60,140,BL); egalDA84P(c,S,0,30,95); egalDA84P(c,S,30,60,95); }
       ligneDA84P(c,T,mA('Et'),'3. angle plat = 2 angles droits',-60,490,58,CRAIE.jaune,960);
-      if(T>=mA('Et')){ const S=[1040,640]; secteurDA84P(c,S,0,90,120,JA); secteurDA84P(c,S,90,180,120,JA); codeFA(c,S,ptDA84P(S,0,1),ptDA84P(S,90,1),{t:30}); codeFA(c,S,ptDA84P(S,90,1),ptDA84P(S,180,1),{t:30}); }
+      if(T>=mA('Et')){ const S=[1000,640]; secteurDA84P(c,S,0,90,120,JA); secteurDA84P(c,S,90,180,120,JA); deuxCarresDA84P(c,S,30); }
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      const S=[190,560], R=300; planDA84P(c,-95,20,600,690);
+      const S=[190,560], R=300; planDA84P(c,-95,20,600,690); droitDA84P(40,130);
+      /* les caméras d'abord : les secteurs passent dessus, le sommet reste visible */
+      cameraDA84P(c,...S,85,1.1); if(T>=n2('ajoute')) cameraDA84P(c,S[0]+6,S[1]+4,25,1.1,'#d9480f');
       secteurDA84P(c,S,40,130,R,BL); codeFA(c,S,ptDA84P(S,40,1),ptDA84P(S,130,1),{t:38});
       if(T>=n2('ajoute')){ const lu=rep&&T>=p2('dépasse')&&T<p2('C')-.2; if(lu){ c.fillStyle='rgba(255,212,59,.5)'; c.beginPath(); c.moveTo(...S); c.arc(...S,R+24,-40*Math.PI/180,-8*Math.PI/180); c.closePath(); c.fill(); } secteurDA84P(c,S,10,40,R,OR); }
-      cameraDA84P(c,...S,85,1.1); if(T>=n2('ajoute')) cameraDA84P(c,S[0]+6,S[1]+4,25,1.1,'#d9480f');
+      c.fillStyle='#212529'; c.beginPath(); c.arc(...S,7,0,7); c.fill();
       if(!rep){ et(n2('droit'),'un angle droit',205,80,50,BLEU); et(n2('petit'),'+ un petit angle',205,172,50,ORANGE); et(n2('Que'),`ensemble${NBSP}?`,205,655,56,ROSE,{lueur:1}); }
       else { if(T>=r2+.3) equerreFA(c,...S,{a:40,sens:1,L1:270,L2:230,z:Math.min(1,(T-r2-.3)/.5)});
         et(p2('encore'),'droit + un peu',205,80,52,VERT,{lueur:T>=p2('encore')&&T<p2('C')-.3?1:0}); et(lettre('05b-reponse','C'),'✗ C : la petite caméra seule',205,175,44,ROUGE,{maxW:560}); et(lettre('05b-reponse','A'),"✗ A : oublie le petit angle",205,655,44,ROUGE,{maxW:560}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const S=[205,530], R=250; planDA84P(c,-95,20,600,690);
       c.fillStyle='#868e96'; c.fillRect(-95,S[1],600,26); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-95,S[1],600,26);
-      if(!rep){ secteurDA84P(c,S,0,180,R,{fond:'rgba(255,212,59,.35)',trait:'#e67700',cotes:0});
-        if(T>=n1('deux')){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); codeFA(c,S,ptDA84P(S,0,1),ptDA84P(S,90,1),{t:36}); codeFA(c,S,ptDA84P(S,90,1),ptDA84P(S,180,1),{t:36}); }
-        cameraDA84P(c,S[0],S[1]-2,90,1.1);
+      if(!rep){ c.save(); if(T>=n1('deux')) c.globalAlpha=.3; cameraDA84P(c,S[0],S[1]-2,90,1.1); c.restore(); secteurDA84P(c,S,0,180,R,{fond:'rgba(255,212,59,.35)',trait:'#e67700',cotes:0});
+        if(T>=n1('deux')){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); deuxCarresDA84P(c,S,36); }
         et(n1('Trois'),'3 caméras : 1 angle droit',205,72,48,BLEU,{maxW:570}); et(n1('plat'),'angle plat = 2 angles droits',205,176,46,ORANGE,{maxW:570}); et(n1('Combien'),`combien de caméras${NBSP}?`,205,630,50,ROSE,{lueur:1,maxW:520}); }
-      else { const tD=p1('Deux'), t3=p1('trois'), tc=p1('chacun');
+      else { const tD=p1('Deux'), t3=p1('trois'), tc=p1('chacun'); c.save(); if(T>=tD) c.globalAlpha=.3; cameraDA84P(c,S[0],S[1]-2,90,1.1); c.restore();
         for(let k=0;k<6;k++){ const tk=k<3?t3+k*.2:tc+(k-3)*.2; if(T>=tk){ secteurDA84P(c,S,30*k,30*k+30,R,k<3?BL:OR); numDA84P(c,S,30*k+15,R*.72,String(k+1)); } }
         if(T<t3) secteurDA84P(c,S,0,180,R,{fond:'rgba(255,212,59,.35)',trait:'#e67700',cotes:0});
-        if(T>=tD){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); codeFA(c,S,ptDA84P(S,0,1),ptDA84P(S,90,1),{t:36}); codeFA(c,S,ptDA84P(S,90,1),ptDA84P(S,180,1),{t:36}); }
-        cameraDA84P(c,S[0],S[1]-2,90,1.1);
+        if(T>=tD){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); deuxCarresDA84P(c,S,36); }
+        c.fillStyle='#212529'; c.beginPath(); c.arc(...S,7,0,7); c.fill();
         const t6=p1('six'); fo([[p1('trois',2),'3'],[p1('fois'),' × '],[p1('deux',2),'2'],[t6,' = 6 caméras',VERT]],205,72,52,{lueur:T>=t6&&T<lettre('04b-reponse','A')-.3?1:0,maxW:580});
         et(lettre('04b-reponse','A'),'✗ A : 3 + 2',205,180,46,ROUGE); et(lettre('04b-reponse','B'),'✗ B : un seul angle droit',205,632,44,ROUGE,{maxW:570}); }
     } else if(T>=l1){ /* la salle vue de dessus : ajouter, doubler, l'équerre */

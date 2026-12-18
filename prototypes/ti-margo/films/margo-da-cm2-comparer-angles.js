@@ -94,14 +94,15 @@ FILMS['comparer-angles']=function(outils){
       const oo=T<m0('ouvre')-.2?6:6+(OO-6)*douxE(entreE(T,m0('ouvre')-.2,m0('grand')+.2));
       oisillonDA83(c,[190,300],1,115,oo); if(T>=m0('grand')) arcDA83(c,[190,300],115-oo/2,115+oo/2,62);
       const tete=heronDA83(c,[660,180],.9,OH,{L:300,yPieds:600}); if(T>=m0('ouvert')) arcDA83(c,[660,180],180-OH/2,180+OH/2,150);
-      et(m0('héron'),'un héron',830,60,50,'#495057'); et(m0('long'),'un très long bec',560,330,42,BLEU);
+      et(m0('héron'),'un héron',830,60,50,'#495057'); et(m0('long'),'un très long bec',460,262,42,BLEU);
       et(m0('oisillon'),'un oisillon',180,90,48,'#a35d00'); et(m0('grand'),'grand ouvert !',215,560,46,ORANGE);
       tab.maj(); return; }
     /* la question : les deux becs côte à côte, en vue rapprochée, un arc dans chacun */
     const lH=enR&&T>=mr('héron')&&T<mr('compte')?1:0, lO=enR&&T>=mr('ouvert')&&T<mr('Le',2)?1:0;
     vueDA83(c,24,30,500,480,c2=>{ heronDA83(c2,[330,270],1.1,OH,{L:240}); arcDA83(c2,[330,270],180-OH/2,180+OH/2,170,{lueur:lH}); });
     vueDA83(c,540,30,492,480,c2=>{ c2.fillStyle='#d3f9d8'; c2.fillRect(540,30,492,480); oisillonDA83(c2,[760,300],1.35,115,OO,{L:120}); arcDA83(c2,[760,300],115-OO/2,115+OO/2,95,{lueur:lO||(enR&&T>=mr('grand')&&T<mr('Le',2))?1:0});
-      if(enR&&T>=mr('compte')){ const u=entreE(T,mr('compte')-.3,mr('pas')+.2), G=versDA83([760,300],115,150*(1-u)+20); c2.fillStyle='#a0693a'; c2.beginPath(); c2.ellipse(G[0],G[1]-(1-u)*60,12,8,.4,0,7); c2.fill(); } });
+      if(enR&&T>=mr('ouvert')){ /* la graine tombe dans le bec grand ouvert, puis y reste */ const u=douxE(entreE(T,mr('ouvert'),mr('ouvert')+1.2)), G=versDA83([760,300],115,195*(1-u)+45);
+        c2.fillStyle='#c58b3a'; c2.strokeStyle='#6b3e1f'; c2.lineWidth=3; c2.beginPath(); c2.ellipse(G[0],G[1],18,11,-.4,0,7); c2.fill(); c2.stroke(); c2.fillStyle='rgba(255,255,255,.55)'; c2.beginPath(); c2.ellipse(G[0]-5,G[1]-3,6,3,-.4,0,7); c2.fill(); } });
     et(q+.3,'le héron',274,562,44,'#495057'); et(q+.3,"l'oisillon",786,562,44,'#a35d00');
     if(!enR){ tab.maj(); return; }
     et(mr('ouvert'),'plus ouvert',786,656,44,VERT);
