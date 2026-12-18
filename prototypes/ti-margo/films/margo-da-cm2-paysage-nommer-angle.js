@@ -135,7 +135,7 @@ FILMS['nommer-angle']=function(outils){
     const u=enR?2:T<n1('décolle')?0:T<n1('tourne')?entreE(T,n1('décolle'),n1('tourne')+.2):1+entreE(T,n1('tourne')+.2,n1('G')+.3);
     routeDA82P(c,EFG,{u}); if(T>=n1('F')) arcDA82P(c,F,E,G,60); const [p,t]=surRouteDA82P(EFG,u); if(!enR&&T>=n1('décolle')) avionDA82P(c,...p,t,.7);
     lettreDA82P(c,'E',E[0]+10,E[1]+64); lettreDA82P(c,'F',F[0],F[1]-62,{lueur:enR&&T>=p1('F')?.6+.4*Math.sin(T*8):0}); lettreDA82P(c,'G',G[0]-6,G[1]+64);
-    if(!enR){ et(n1('virage'),`le nom du virage${NBSP}?`,200,650,40,ROSE,{lueur:1}); return; }
+    if(!enR){ et(n1('virage'),`le nom du virage${NBSP}?`,210,640,38,ROSE); return; }
     sommetDA82P(c,F,T,p1('F'));
     cartonNomDA82P(c,T,p1('sommet'),'EFG',30,165,70,{milieu:'#e8590c',lueur:1});
     et(lettre('04b-reponse','A')+.1,'✗ A : sommet G',200,560,42,ROUGE);
