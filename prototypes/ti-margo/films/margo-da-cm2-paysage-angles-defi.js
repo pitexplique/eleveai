@@ -94,16 +94,16 @@ FILMS['angles-defi']=function(outils){
       ligneDA86P(c,T,mA('ligne'),'4. une même ligne : plat',-60,570,58,CRAIE.jaune,760);
       if(T>=mA('cherche')){ const C=[985,410]; horlogeDA86P(c,C,140,{h:3,lus:{0:1,1:1,2:1},taille:28}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,90,1),{t:30}); }
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : l'angle plat */
-      const C=[205,338], R=190;
+      const C=[205,356], R=190;   /* horloge descendue : la carte du haut sur 2 lignes reste loin du cadre */
       if(!rep){ horlogeDA86P(c,C,R); et(n2('plat'),`angle plat${NBSP}?`,205,62,50,ORANGE); et(n2('quelle'),`à quelle heure pile${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:540}); }
       else { const t6=p2('six'), t9=p2('neuf'), tm=p2('midi'); const h=T>=tm?'midi':T>=t9?9:6;
         horlogeDA86P(c,C,R,{h,lus:h===6?suite(T,t6,6,.2):{},rayons:h===6?1:0});
         if(h===6&&T>=p2('plat')){ /* UN petit carré dans CHAQUE angle droit, séparés par le trait vers 3 posé PAR-DESSUS ; le trait s'arrête avant le « 3 » */
-          codeFA(c,C,versDA86P(C,90,1),versDA86P(C,0,1),{t:30}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,-90,1),{t:30});
+          for(const sy of [-1,1]){ const g=11, t=30, x0=C[0]+6, y0=sy<0?C[1]-g-t:C[1]+g; c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); }   /* deux carrés FERMÉS, à 8 px du trait vers 3 */
           c.strokeStyle='#e8590c'; c.lineCap='butt'; c.lineWidth=6; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,0,44)); c.stroke(); c.setLineDash([14,10]); c.beginPath(); c.moveTo(...versDA86P(C,0,44)); c.lineTo(...versDA86P(C,0,R*.56)); c.stroke(); c.setLineDash([]); }
         if(h===9) codeFA(c,C,versDA86P(C,90,1),versDA86P(C,180,1),{t:34});
-        et(p2('plat'),['6 h : 2 angles droits','= angle plat'],205,62,38,VERT,{maxW:510});
-        et(t9,'✗ 9 h : angle droit',205,600,42,ROUGE,{maxW:540}); et(tm,"✗ midi : l'une sur l'autre",205,672,40,ROUGE,{maxW:540}); }
+        et(p2('plat'),['6 h : 2 angles droits','= angle plat'],205,72,34,VERT,{maxW:510});
+        et(t9,'✗ 9 h : angle droit',205,598,42,ROUGE,{maxW:540}); et(tm,"✗ midi : l'une sur l'autre",205,664,40,ROUGE,{maxW:540}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : 5 h pile */
       const C=[205,338], R=190;
       if(!rep){ horlogeDA86P(c,C,R,{h:5}); et(n1('cinq'),'5 h pile',205,62,52,BLEU); et(n1('Comment'),`comment est l'angle${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:540}); }
@@ -112,11 +112,11 @@ FILMS['angles-defi']=function(outils){
         if(T>=t3) equerreFA(c,...C,{a:0,sens:1,L1:R*.44,L2:R*.42,z:Math.min(1,(T-t3)/.5)}); /* petite : les chiffres rouges 1 à 3 restent hors de l'équerre */
         if(T>=tl){ c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,-90,R*.56)); c.stroke(); c.setLineDash([]); }
         for(let k=0;k<5;k++) if(T>=t5+k*.22){ const [x,y]=versDA86P(C,dirDA86P(k+.5),R*.56); ecrire(c,String(k+1),x,y,30,'#c92a2a'); }
-        et(p1('plus'),['5 > 3 : plus grand',"que l'angle droit"],205,62,40,VERT,{maxW:560}); et(tl,['pas sur une même ligne :','obtus'],205,632,42,BLEU,{lueur:1,maxW:520}); }
+        et(p1('plus'),['5 > 3 : plus grand',"que l'angle droit"],205,72,36,VERT,{maxW:560}); et(tl,['pas sur une même ligne :','obtus'],205,632,42,BLEU,{lueur:1,maxW:520}); }
     } else if(T>=l1){ /* le cadran : 12 petits angles, 3 h, le repère */
       const C=[330,360], R=290;
       if(T<l2){ const J=m1; horlogeDA86P(c,C,R,{rayons:(T-J('nombre'))/2.5,lus:{0:T>=J('petit')?1:0},coul:{0:'rgba(255,212,59,.85)'}});
-        et(J('petit'),'1 petit angle',905,180,58,ORANGE); et(J('douze'),['12 petits angles','égaux'],905,420,58,VERT,{maxW:500}); }
+        et(J('petit'),'1 petit angle',905,180,58,ORANGE); et(J('douze'),['12 petits angles','égaux'],890,420,56,VERT,{maxW:450}); }
       else if(T<l3){ const J=m2; horlogeDA86P(c,C,R,{h:3,rayons:1,lus:suite(T,J('trois',2),3,.3)});
         if(T>=J('équerre')) equerreFA(c,...C,{a:0,sens:1,L1:R*.92,L2:R*.86,z:Math.min(1,(T-J('équerre'))/.5),lueurCoin:T>=J('colle')?1:0});
         if(T>=J('droit')) codeFA(c,C,versDA86P(C,0,1),versDA86P(C,90,1),{t:40});
@@ -131,7 +131,7 @@ FILMS['angles-defi']=function(outils){
       c.fillStyle='#adb5bd'; c.fillRect(-120,430,1300,290); c.fillStyle='#fab005'; c.fillRect(-120,450,1300,16);
       c.fillStyle='#495057'; c.fillRect(856,250,18,300); horlogeDA86P(c,[865,170],120,{h:10,taille:26}); if(T>=m0('angle')){ const C=[865,170]; c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.arc(...C,44,-90*Math.PI/180,-dirDA86P(10)*Math.PI/180,true); c.stroke(); }
       chefGareDA86P(c,330,712,.9);
-      et(m0('Yann'),'Yann',140,90,58,BLEU); et(m0('chef'),'chef de gare',520,90,54,VERT); et(m0('horloge'),['la grande','horloge'],1025,530,44,ORANGE,{maxW:240}); et(m0('angle'),'un angle',530,205,56,ROUGE,{lueur:1});
+      et(m0('Yann'),'Yann',140,90,58,BLEU); et(m0('chef'),'chef de gare',520,90,54,VERT); et(m0('horloge'),['la grande','horloge'],1008,530,44,ORANGE,{maxW:240}); et(m0('angle'),'un angle',552,205,50,ROUGE,{lueur:1});
     }
     tab.maj();
   }
