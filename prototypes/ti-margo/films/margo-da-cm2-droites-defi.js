@@ -76,17 +76,17 @@ FILMS['droites-defi']=function(outils){
     const Y1=540, X2=420, Y3=200, A=[60,Y1], B=[X2,Y1], C=[X2,Y3], D=[996,Y3], X4=880;
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720);
     if(T<q){ c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); batSDA79(c,40,560,220,360,'#ffa8a8'); batSDA79(c,300,560,180,280,'#ffe066'); batSDA79(c,520,560,240,420,'#b197fc'); batSDA79(c,800,560,200,320,'#8ce99a'); c.fillStyle='#868e96'; c.fillRect(0,560,1056,160);
-      const x=lisse(T,acc+1,q-1)*500+250; margoDA79(c,x,660,1.05,{mains:[[-60,-90],[70,-140]],pieds:[[-30+20*Math.sin(T*9),0],[30-20*Math.sin(T*9),0]],apres:k=>{ k.fillStyle='#fff'; k.fillRect(-20,-118,48,40); k.fillStyle='#c92a2a'; k.font='900 26px "Segoe UI"'; k.textAlign='center'; k.fillText('12',4,-90); k.fillStyle='#e64980'; k.fillRect(-26,-210,88,12); }});
+      const x=lisse(entreE(T,acc+1,q-1))*500+250; margoDA79(c,x,660,1.05,{mains:[[-60,-90],[70,-140]],pieds:[[-30+20*Math.sin(T*9),0],[30-20*Math.sin(T*9),0]],apres:k=>{ k.fillStyle='#fff'; k.fillRect(-20,-118,48,40); k.fillStyle='#c92a2a'; k.font='900 26px "Segoe UI"'; k.textAlign='center'; k.fillText('12',4,-90); k.fillStyle='#e64980'; k.fillRect(-26,-210,88,12); }});
       for(const [k,dx] of [[0,-180],[1,180]]){ c.fillStyle='rgba(73,80,87,.55)'; c.beginPath(); c.arc(x+dx,520,26,0,7); c.fill(); c.fillRect(x+dx-18,545,36,100); }
       et(m0('droit'),'à angle droit !',528,70,56,ORANGE); tab.maj(); return; }
     const lu13=T>=r&&T<com&&T>=mr('rue')?1:0;
     rueSDA79(c,A,[B[0]+35,B[1]],{lueur:lu13}); rueSDA79(c,[X2,Y1+35],[X2,Y3-35]); rueSDA79(c,[C[0]-35,C[1]],D,{lueur:lu13});
-    if(T>=com) rueSDA79(c,[X4,Y3-35],[X4,680],{coul:'#c2255c'});
+    if(T>=com) rueSDA79(c,[X4,Y3-35],[X4,640],{coul:'#c2255c'});
     nomRDA79(c,'rue 1',200,Y1+70); nomRDA79(c,'rue 2',X2+80,370); nomRDA79(c,'rue 3',700,Y3-70);
     codeFA(c,B,[B[0]-60,B[1]],[B[0],B[1]-60],{t:36}); codeFA(c,C,[C[0],C[1]+60],[C[0]+60,C[1]],{t:36});
     if(T>=com){ codeFA(c,[X4,Y3],[X4-60,Y3],[X4,Y3+60],{t:36}); nomRDA79(c,'rue 4',X4+80,420,'#c2255c'); et(mc('toi'),`À toi${NBSP}!`,200,90,58,ORANGE); et(mc('Est-elle'),`rue 4 et rue 1${NBSP}: ?`,560,640,50,ROSE,{lueur:1}); tab.maj(); return; }
     if(T<r){ et(mq('Comment'),`rue 1 et rue 3${NBSP}?`,760,400,46,ROSE,{lueur:1}); tab.maj(); return; }
-    if(T>=mr('parallèles')){ c.save(); c.setLineDash([16,12]); c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(B[0]+35,Y1); c.lineTo(1056,Y1); c.moveTo(0,Y3); c.lineTo(C[0]-35,Y3); c.stroke(); c.restore(); ecartDA79(c,[230,Y3+8],[230,Y1-8],{coul:'#2b8a3e',lw:7}); ecartDA79(c,[760,Y3+8],[760,Y1-8],{coul:'#2b8a3e',lw:7}); }
+    if(T>=mr('parallèles')){ c.save(); c.setLineDash([16,12]); c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(B[0]+35,Y1); c.lineTo(1020,Y1); c.moveTo(36,Y3); c.lineTo(C[0]-35,Y3); c.stroke(); c.restore(); ecartDA79(c,[230,Y3+8],[230,Y1-8],{coul:'#2b8a3e',lw:7}); ecartDA79(c,[760,Y3+8],[760,Y1-8],{coul:'#2b8a3e',lw:7}); }
     et(mr('parallèles'),'parallèles entre elles',600,640,52,VERT,{lueur:1});
     tab.maj();
   }
