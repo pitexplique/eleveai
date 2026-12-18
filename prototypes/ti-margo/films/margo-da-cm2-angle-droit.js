@@ -78,26 +78,28 @@ FILMS['angle-droit']=function(outils){
     if(vu(1)) brancheDA81(c,BD,[D[0],D[1]-lw/2],{lueur:!enQ&&T>=tb+.3&&T<tb+.8?1:0});
     if(vu(2)) brancheDA81(c,[G[0]-lw/2,G[1]],[D[0]+lw/2,D[1]],{lueur:!enQ&&T>=tb+.6&&T<tb+1.1?1:0});
     /* le ballon, puis le tir */
-    const tir=enR?entreE(T,mr('tire')-.1,mr('but')):0, bx=180+tir*440, by=650-tir*300+Math.sin(tir*Math.PI)*-120;
+    const tir=enR?entreE(T,mr('tire')-.1,mr('but')):0, bx=150+tir*550, by=370+tir*5+Math.sin(tir*Math.PI)*-90;
     if(!enQ){ ballonDA81(c,180,650,34); if(T>=m0('coins')){ for(const P of [CI,[D[0]-lw/2,D[1]+lw/2]]){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.arc(...P,46,0,7); c.fill(); } }
       et(m0('but'),'un but de foot',580,70,52,BLEU); et(m0('branches'),'3 branches',580,320,52,'#6b3e1f'); et(m0('droits'),`des coins bien droits${NBSP}?`,580,450,48,ROSE,{lueur:1}); tab.maj(); return; }
     /* la question : le coin de la feuille glisse dans le coin du but, il colle */
     const pose=enR?1:douxE(entreE(T,mq('feuille')-.3,mq('colle')+.2));
     coinFeuilleDA81(c,[CI[0]+(1-pose)*140,CI[1]+(1-pose)*170],0,-1,{L1:230,L2:180,lueurCoin:(!enR&&T>=mq('parfaitement')&&T<mq('dans')+.8)||(enR&&T>=mr('droit')&&T<mr('Cent'))?1:0});
-    if(!enR){ et(mq('colle'),'il colle !',640,330,52,VERT); if(T>=mq('angle')) rondNombreE(c,'?',640,470,56,{z:zoom(T,mq('angle'),.5),coul:ROSE,fond:'#fff'}); ballonDA81(c,180,650,34); tab.maj(); return; }
+    if(!enR){ et(mq('colle'),'il colle !',700,330,52,VERT); if(T>=mq('angle')) rondNombreE(c,'?',640,470,56,{z:zoom(T,mq('angle'),.5),coul:ROSE,fond:'#fff'}); ballonDA81(c,150,370,34); tab.maj(); return; }
     /* la réponse : le petit carré, 90° ; 180° = deux angles droits ; 45° = la moitié */
     if(T>=mr('droit')) codeFA(c,CI,[CI[0]+100,CI[1]],[CI[0],CI[1]+100],{t:40,u:entreE(T,mr('droit'),mr('droit')+.5)});
     et(mr('quatre-vingt-dix'),'angle droit : 90°',580,70,52,VERT,{lueur:1});
-    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${.92*Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,292,24); c.fill();
+    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,292,24); c.fill();
       const S=[290,660]; droitDA81(0,90); droitDA81(90,180); c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(S[0]-200,S[1]); c.lineTo(S[0]+200,S[1]); c.stroke();
-      c.setLineDash([12,9]); c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-150); c.stroke(); c.setLineDash([]);
-      codeFA(c,S,[S[0]+70,S[1]],[S[0],S[1]-70],{t:42}); codeFA(c,S,[S[0]-70,S[1]],[S[0],S[1]-70],{t:42}); c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill();
+      /* un petit carré dans CHAQUE angle droit, séparés par le trait vertical (plein sur les carrés, pointillé au-dessus) */
+      codeFA(c,S,[S[0]+70,S[1]],[S[0],S[1]-70],{t:42}); codeFA(c,S,[S[0]-70,S[1]],[S[0],S[1]-70],{t:42});
+      c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-56); c.stroke();
+      c.setLineDash([12,9]); c.beginPath(); c.moveTo(S[0],S[1]-56); c.lineTo(S[0],S[1]-150); c.stroke(); c.setLineDash([]); c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill();
       et(mr('double'),'180° : 2 angles droits',290,462,40,ROUGE); }
-    if(T>=mr('quarante-cinq')){ const S=[640,680]; c.setLineDash([12,9]); c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-200); c.stroke(); c.setLineDash([]);
-      c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; for(const a of [0,45]){ c.beginPath(); c.moveTo(...S); c.lineTo(...versDA81(S,a,300)); c.stroke(); }
+    if(T>=mr('quarante-cinq')){ const S=[640,680]; c.setLineDash([12,9]); c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-160); c.stroke(); c.setLineDash([]);
+      c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; for(const a of [0,45]){ c.beginPath(); c.moveTo(...S); c.lineTo(...versDA81(S,a,230)); c.stroke(); }
       c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill(); et(mr('moitié'),'45° : la moitié',800,462,40,ROUGE); }
     if(tir<1) ballonDA81(c,bx,by,34,tir*9);
-    else { ballonDA81(c,620,350,30); et(mr('but'),'BUT !',580,230,64,ORANGE,{lueur:1}); }
+    else { ballonDA81(c,700,375,30); et(mr('but'),'BUT !',700,270,56,ORANGE,{lueur:1}); }
     tab.maj();
   }
 

@@ -61,7 +61,7 @@ function cuisineDA81P(c,{lueurCoin=0}={}){ c.fillStyle='#f8f9fa'; c.fillRect(-12
   c.fillStyle='#dee2e6'; c.beginPath(); c.moveTo(1000,0); c.lineTo(1180,0); c.lineTo(1180,640); c.lineTo(1000,520); c.closePath(); c.fill(); c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.moveTo(1000,0); c.lineTo(1000,520); c.stroke();
   if(lueurCoin>0){ c.strokeStyle=`rgba(255,212,59,${.85*lueurCoin})`; c.lineWidth=18; c.beginPath(); c.moveTo(1000,40); c.lineTo(1000,520); c.stroke(); }
   c.fillStyle='#c9a36b'; c.beginPath(); c.moveTo(-120,520); c.lineTo(1000,520); c.lineTo(1180,640); c.lineTo(1180,720); c.lineTo(-120,720); c.closePath(); c.fill();
-  c.fillStyle='#adb5bd'; c.fillRect(-60,30,220,90); c.fillStyle='#ced4da'; for(let k=0;k<3;k++) c.fillRect(-50+k*72,40,62,70); }
+  c.fillStyle='#adb5bd'; c.fillRect(-110,30,200,90); c.fillStyle='#ced4da'; for(let k=0;k<3;k++) c.fillRect(-102+k*64,40,56,70); }
 function meubleDA81P(c,x,yBas){ c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(x+10,yBas-8,300,14); c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=4; c.fillRect(x,yBas-260,300,260); c.strokeRect(x,yBas-260,300,260);
   c.fillStyle='#6b3e1f'; c.fillRect(x-14,yBas-284,328,26); for(const k of [0,1]){ c.strokeStyle='#adb5bd'; c.strokeRect(x+14+k*142,yBas-240,130,226); c.fillStyle='#495057'; c.fillRect(x+60+k*142,yBas-130,40,8); } }
 
@@ -96,9 +96,9 @@ FILMS['angle-droit']=function(outils){
       ligneDA81P(c,T,mA('vérifie'),"je vérifie avec l'équerre",-70,110,58,CRAIE.jaune);
       ligneDA81P(c,T,mA('ou'),'ou avec un coin de feuille',-70,250,58,CRAIE.blanc);
       ligneDA81P(c,T,mA('droit',2),'angle droit : 90°',-70,390,64,CRAIE.ok);
-      if(T>=mA('équerre')) equerreSurDA81P(c,[820,650],0,90,{L1:300,L2:220});
-      if(T>=mA('feuille')) coinFeuilleDA81P(c,[1150,650],180,-1,{L1:200,L2:180});
-      if(T>=mA('droit',2)){ codeFA(c,[820,650],[900,650],[820,570],{t:36}); }
+      if(T>=mA('équerre')) equerreSurDA81P(c,[560,650],0,90,{L1:260,L2:200});
+      if(T>=mA('feuille')) coinFeuilleDA81P(c,[1130,650],180,-1,{L1:200,L2:180});
+      if(T>=mA('droit',2)){ codeFA(c,[560,650],[640,650],[560,570],{t:36}); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T,et); tab.maj(); return; }
     if(T>=q1){ question1(c,T,et); tab.maj(); return; }
@@ -112,7 +112,7 @@ FILMS['angle-droit']=function(outils){
       et(m3('petit'),["plus petit que","l'angle droit"],960,420,42,ROUGE,{lueur:1});
       tab.maj(); return; }
     if(T>=l2){ /* 02 : un angle droit mesure 90° */
-      const S=[300,640]; angleFA(c,S,0,90,{L:520,coul:CRAIE.blanc,lw:12}); codeFA(c,S,[S[0]+100,S[1]],[S[0],S[1]-100],{t:60});
+      const S=[300,640]; angleFA(c,S,0,90,{L:470,coul:CRAIE.blanc,lw:12}); codeFA(c,S,[S[0]+100,S[1]],[S[0],S[1]-100],{t:60});
       et(m2('degrés'),'on mesure les angles en degrés',640,90,50,BLEU);
       et(m2('droit'),'angle droit',780,300,60,VERT);
       if(T>=m2('quatre-vingt-dix')) etiqDA81P(c,T,m2('quatre-vingt-dix'),'90°',780,450,110,VERT,{lueur:T>=m2('retenir')?1:0});
@@ -130,8 +130,8 @@ FILMS['angle-droit']=function(outils){
     /* l'accroche : la cuisine en travaux, Marco pousse le meuble vers le coin */
     cuisineDA81P(c,{lueurCoin:T>=m0('coin')&&T<m0('il')+1?1:0}); const v=douxE(entreE(T,m0('meuble')-.4,m0('vérifie')));
     meubleDA81P(c,380+v*260,600); marcoDA81P(c,260+v*260,640,.95,{mains:[[60,-300],[110,-280]]});
-    et(m0('Marco'),'Marco',140,230,58,BLEU); et(m0('installateur'),'installateur de cuisines',520,90,52,ORANGE);
-    et(m0('murs'),'deux murs',870,240,46,'#495057'); et(m0('droit'),`angle droit${NBSP}?`,870,380,52,ROSE,{lueur:1});
+    et(m0('Marco'),'Marco',140,230,58,BLEU); et(m0('installateur'),'installateur de cuisines',430,75,48,ORANGE);
+    et(m0('murs'),'deux murs',870,160,44,'#495057'); et(m0('droit'),`angle droit${NBSP}?`,860,255,44,ROSE,{lueur:1});
     tab.maj();
   }
   /* Q1 : l'équerre colle au premier mur (vers le haut), le deuxième mur s'écarte (118°) → B plus grand que l'angle droit */
@@ -139,7 +139,7 @@ FILMS['angle-droit']=function(outils){
     if(enR&&T>=p1('place')){ c.fillStyle='rgba(255,146,43,.65)'; c.beginPath(); c.moveTo(...CQ); c.arc(CQ[0],CQ[1],300,-radDA81P(180),-radDA81P(AQ),true); c.closePath(); c.fill(); }
     equerreSurDA81P(c,CQ,90,180,{L1:330,L2:300,lueurCoin:!enR&&T>=n1('colle')&&T<n1('mur')+.6?1:0});
     if(!enR){ et(n1('premier'),'1er mur',380,50,44,'#495057'); et(n1('deuxième'),'2e mur',160,680,44,'#495057'); return; }
-    et(p1('place'),'de la place',210,672,42,ORANGE);
+    et(p1('place'),'de la place',385,650,40,ORANGE);
     et(p1('ouvert'),['plus ouvert','que l\'équerre'],110,150,44,VERT,{lueur:1});
   }
   /* Q2 : Marco a oublié son équerre ; un verre rond, une ficelle, un coin de feuille → C */
@@ -147,7 +147,7 @@ FILMS['angle-droit']=function(outils){
     if(!enR){ marcoDA81P(c,40,700,.95,{equerre:false,mains:[[-70,-250],[70,-250]]}); if(T>=n2('oublié')) rondNombreE(c,'?',150,140,48,{z:zoom(T,n2('oublié'),.5),coul:ROSE,fond:'#fff'});
       if(T>=n2('verre')){ const x=330, y=160; c.fillStyle='rgba(208,235,255,.85)'; c.strokeStyle='#4dabf7'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y,70,70,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(x,y,48,48,0,0,7); c.stroke(); et(n2('verre'),'un verre rond',330,265,42,'#495057'); }
       if(T>=n2('ficelle')){ c.strokeStyle='#e8590c'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(220,370); c.bezierCurveTo(280,310,320,450,370,370); c.bezierCurveTo(410,310,440,420,470,380); c.stroke(); et(n2('ficelle'),'une ficelle',340,450,42,'#495057'); }
-      if(T>=n2('feuille')){ coinFeuilleDA81P(c,[250,500],0,-1,{L1:220,L2:140}); et(n2('papier'),'un coin de feuille',310,664,38,'#495057'); }
+      if(T>=n2('feuille')){ coinFeuilleDA81P(c,[250,500],0,-1,{L1:220,L2:120}); et(n2('papier'),'un coin de feuille',310,664,38,'#495057'); }
       return; }
     if(T<lettre('05b-reponse','C')) return;
     const S=[40,640], pose=douxE(entreE(T,p2('coin')-.4,p2('feuille')+.2));

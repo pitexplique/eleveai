@@ -35,7 +35,7 @@ function inayaDA80P(c,H,s,{jambe=60,Lj=290,main=null,pale=0,brasHaut=false}={}){
   /* le tutu court, le justaucorps, les bras, la tête et le chignon */
   c.fillStyle='#f8f0fc'; c.strokeStyle='#e599f7'; c.lineWidth=3; c.beginPath(); c.ellipse(H[0],H[1]-8*s,78*s,20*s,0,0,7); c.fill(); c.stroke();
   c.fillStyle=ROSE; c.beginPath(); c.roundRect(H[0]-34*s,H[1]-190*s,68*s,186*s,26*s); c.fill();
-  const E=[H[0]-26*s,H[1]-170*s], E2=[H[0]+26*s,H[1]-170*s], M=main||[H[0]-150*s,H[1]-60*s], M2=brasHaut?[H[0]+22*s,H[1]-345*s]:[H[0]+120*s,H[1]-270*s];
+  const E=[H[0]-26*s,H[1]-170*s], E2=[H[0]+26*s,H[1]-170*s], M=main||[H[0]-150*s,H[1]-60*s], M2=brasHaut?[H[0]+22*s,H[1]-300*s]:[H[0]+120*s,H[1]-270*s];
   c.strokeStyle=PEAU; c.lineWidth=18*s; c.beginPath(); c.moveTo(...E); c.quadraticCurveTo((E[0]+M[0])/2,(E[1]+M[1])/2-20*s,...M); c.stroke();
   c.beginPath(); c.moveTo(...E2); if(brasHaut) c.quadraticCurveTo(E2[0]+36*s,E2[1]-90*s,...M2); else c.quadraticCurveTo(E2[0]+70*s,E2[1]-40*s,...M2); c.stroke();
   c.fillStyle=PEAU; c.fillRect(H[0]-10*s,H[1]-214*s,20*s,30*s); c.beginPath(); c.arc(H[0],H[1]-240*s,36*s,0,7); c.fill();
@@ -91,7 +91,7 @@ FILMS['angle']=function(outils){
       studioDA80P(c); barreDA80P(c,BARRE,-110,440);
       const j=55+50*douxE(entreE(T,m3('monte')-.2,m3("s'écartent")+.6)), d=inayaDA80P(c,H0,SH,{jambe:j,main:[H0[0]-150,BARRE]});
       arcDA80P(c,H0,-90,-90+j,95,{lueur:T>=m3('ouverture')?1:0}); angleDA80P(c,H0,-90,-90+j,{L:420,u:1,lw:7,coul:'#1864ab'});
-      et(m3("s'écartent"),"les côtés s'écartent",880,110,50,BLEU);
+      et(m3("s'écartent"),"les côtés s'écartent",200,120,50,BLEU);
       et(m3('ouverture'),"l'angle : l'ouverture",850,625,56,ORANGE,{lueur:1});
       tab.maj(); return; }
     if(T>=l1){ /* 01 et 02 : les deux jambes deviennent deux demi-droites de même origine ; sommet, côtés */
@@ -100,8 +100,8 @@ FILMS['angle']=function(outils){
       if(T>=m1('arc')||en2) arcDA80P(c,H0,-90,-90+j,95);
       angleDA80P(c,H0,-90,-90+j,{L:420,lw:11,coul:'#1864ab',u:en2?1:entreE(T,td-.3,td+.7),point:en2||T>=m1('point'),lueur:en2&&T>=m2('côtés')?1:0});
       if(en2) sommetDA80P(c,H0,T,m2('sommet'));
-      if(!en2){ et(td,'deux demi-droites',900,110,52,BLEU); et(m1('point'),'du même point',900,230,52,BLEU); et(m1('arc'),'un angle',900,640,60,ORANGE,{lueur:1}); }
-      else { et(m2('sommet'),'le sommet',400,190,56,VERT,{lueur:1}); et(m2('côtés'),'les côtés',440,600,56,ORANGE); }
+      if(!en2){ et(td,'deux demi-droites',190,110,52,BLEU); et(m1('point'),'du même point',190,230,52,BLEU); et(m1('arc'),'un angle',900,640,60,ORANGE,{lueur:1}); }
+      else { et(m2('sommet'),'le sommet',250,170,56,VERT,{lueur:1}); et(m2('côtés'),'les côtés',440,600,56,ORANGE); }
       tab.maj(); return; }
     /* l'accroche : le studio, Inaya lève une jambe tendue */
     studioDA80P(c,{lueurMiroir:T>=m0('miroir')&&T<m0('elle')+.4?1:0}); barreDA80P(c,BARRE,-110,440);
@@ -119,7 +119,7 @@ FILMS['angle']=function(outils){
     const th=p1('hanche');
     if(T>=p1('jambes')) angleDA80P(c,HQ,-90,-90+JQ,{L:330,lw:6,coul:'#1864ab',point:false,lueur:T>=p1('partent')&&T<p1('sommet')+1?1:0});
     sommetDA80P(c,HQ,T,th);
-    et(p1('sommet'),['le sommet :','le point','de départ'],330,150,46,VERT,{lueur:1,maxW:320});
+    et(p1('sommet'),['le sommet :','le point','de départ'],372,200,46,VERT,{lueur:1,maxW:270});
     if(T>=p1('pied')) marqueFA(c,d.pied[0]+18,d.pied[1]-62,false,{s:44});
     if(T>=p1('genou')) marqueFA(c,d.genou[0]+48,d.genou[1]-40,false,{s:44});
     et(p1('côté'),'sur un côté',350,640,46,ROUGE);
@@ -137,7 +137,7 @@ FILMS['angle']=function(outils){
         c.beginPath(); c.moveTo(...Pa); c.lineTo(...Pb); c.stroke(); for(const Q of [Pa,Pb]){ const m=versDA80P([0,0],a+90,14); c.beginPath(); c.moveTo(Q[0]-m[0],Q[1]-m[1]); c.lineTo(Q[0]+m[0],Q[1]+m[1]); c.stroke(); } }
       et(p2('jambes'),'même longueur',300,660,46,VERT); }
     sommetDA80P(c,H,T,p2('sommet'),12);
-    et(p2('point',2),['un point','ne grandit','pas !'],370,215,44,BLEU,{maxW:250});
+    et(p2('point',2),['un point','ne grandit','pas !'],398,180,40,BLEU,{maxW:220});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
