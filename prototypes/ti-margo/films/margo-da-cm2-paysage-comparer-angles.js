@@ -134,8 +134,8 @@ FILMS['comparer-angles']=function(outils){
     if(allonge>0){ c.setLineDash([14,10]); c.strokeStyle='#e8590c'; c.lineWidth=8; c.lineCap='round'; for(const a of [90+O4/2,90-O4/2]){ c.beginPath(); c.moveTo(...versDA83P(S4,a,110)); c.lineTo(...versDA83P(S4,a,L4)); c.stroke(); } c.setLineDash([]); }
     et(q2+.3,'col 3',S3[0],662,40,'#2b8a3e'); et(q2+.3,'col 4',S4[0],662,40,'#d9480f');
     if(!enR){ et(n2('longs'),'longs côtés',54,75,36,'#495057'); et(n2('courts'),'côtés courts',356,75,36,'#495057'); return; }   /* écartées l'une de l'autre */
-    if(T>=p2('change')) calqueDA83P(c,S4,90+O4/2,90+O4/2-O3,200,{feuille:false});
-    et(p2('change'),["l'angle","ne change pas"],370,180,34,VERT,{lueur:1});   /* loin du côté du col 3 */
+    if(T>=p2('change')) calqueDA83P(c,S4,90+O4/2,90+O4/2-O3,180,{feuille:false});   /* calque raccourci : son bout gauche loin du pull du col 3 */
+    et(p2('change'),["l'angle ne","change pas"],395,180,32,VERT,{lueur:1});   /* plus étroite, à droite : halo loin de l'épaule du col 3, de « ✗ A » et du cadre */
     et(p2('longueur'),'✗ A : la longueur',100,75,34,ROUGE);
   }
 
