@@ -82,9 +82,9 @@ FILMS['droites-defi']=function(outils){
     const lu13=T>=r&&T<com&&T>=mr('rue')?1:0;
     rueSDA79(c,A,[B[0]+35,B[1]],{lueur:lu13}); rueSDA79(c,[X2,Y1+35],[X2,Y3-35]); rueSDA79(c,[C[0]-35,C[1]],D,{lueur:lu13});
     if(T>=com) rueSDA79(c,[X4,Y3-35],[X4,640],{coul:'#c2255c'});
-    nomRDA79(c,'rue 1',200,Y1+70); nomRDA79(c,'rue 2',X2+80,370); nomRDA79(c,'rue 3',700,Y3-70);
+    nomRDA79(c,'rue 1',200,Y1+80); nomRDA79(c,'rue 2',X2+100,370); nomRDA79(c,'rue 3',700,Y3-70);
     codeFA(c,B,[B[0]-60,B[1]],[B[0],B[1]-60],{t:36}); codeFA(c,C,[C[0],C[1]+60],[C[0]+60,C[1]],{t:36});
-    if(T>=com){ codeFA(c,[X4,Y3],[X4-60,Y3],[X4,Y3+60],{t:36}); nomRDA79(c,'rue 4',X4+80,420,'#c2255c'); et(mc('toi'),`À toi${NBSP}!`,200,90,58,ORANGE); et(mc('Est-elle'),`rue 4 et rue 1${NBSP}: ?`,560,640,50,ROSE,{lueur:1}); tab.maj(); return; }
+    if(T>=com){ codeFA(c,[X4,Y3],[X4-60,Y3],[X4,Y3+60],{t:36}); nomRDA79(c,'rue 4',X4-105,420,'#c2255c'); et(mc('toi'),`À toi${NBSP}!`,200,90,58,ORANGE); et(mc('Est-elle'),`rue 4 et rue 1${NBSP}: ?`,560,640,50,ROSE,{lueur:1}); tab.maj(); return; }
     if(T<r){ et(mq('Comment'),`rue 1 et rue 3${NBSP}?`,760,400,46,ROSE,{lueur:1}); tab.maj(); return; }
     if(T>=mr('parallèles')){ c.save(); c.setLineDash([16,12]); c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(B[0]+35,Y1); c.lineTo(1020,Y1); c.moveTo(36,Y3); c.lineTo(C[0]-35,Y3); c.stroke(); c.restore(); ecartDA79(c,[230,Y3+8],[230,Y1-8],{coul:'#2b8a3e',lw:7}); ecartDA79(c,[760,Y3+8],[760,Y1-8],{coul:'#2b8a3e',lw:7}); }
     et(mr('parallèles'),'parallèles entre elles',600,640,52,VERT,{lueur:1});
@@ -92,7 +92,7 @@ FILMS['droites-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  const phraseQ=[phraseE('Rue 2 perpendiculaire à rue 1.',[mq('rue'),mq('deux'),mq('perpendiculaire'),mq('à'),mq('rue',2),mq('un')]),phraseE('Rue 3 perpendiculaire à rue 2.',[mq('rue',3),mq('trois'),mq('perpendiculaire',2),mq('à',2),mq('rue',4),mq('deux',2)]),phraseE(`Rue 1 et rue 3${NBSP}?`,[mq('Comment'),mq('un',2),mq('et'),mq('rue',6),mq('trois',2)])];
+  const phraseQ=[phraseE('Rue 2 perpendiculaire',[mq('rue'),mq('deux'),mq('perpendiculaire')]),phraseE('à rue 1.',[mq('à'),mq('rue',2),mq('un')]),phraseE('Rue 3 perpendiculaire',[mq('rue',3),mq('trois'),mq('perpendiculaire',2)]),phraseE('à rue 2.',[mq('à',2),mq('rue',4),mq('deux',2)]),phraseE(`Rue 1 et rue 3${NBSP}?`,[mq('Comment'),mq('un',2),mq('et'),mq('rue',6),mq('trois',2)])];
   const rep=[phraseE('parallèles',[mr('parallèles')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`Rue 1 et rue 3${NBSP}?`,ardoiseMini([["rue 1, rue 3","#ffd43b"],["→ ?","#ff8787"]]));
