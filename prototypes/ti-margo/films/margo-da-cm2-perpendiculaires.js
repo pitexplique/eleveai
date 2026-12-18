@@ -41,7 +41,7 @@ function texteDA77(c,s,x,y,taille,coul,cv='#e03131',trace=true){ c.save(); c.tex
   for(const m of l){ if(!m) continue; const v=m===',', lx=m==='¤'; c.font=lx?`italic 700 ${taille*1.16}px Cambria, Georgia, serif`:`800 ${v?taille*1.22:taille}px "Segoe UI"`; const t=lx?'x':m; if(trace){ c.fillStyle=lx?(coul==='#fff'||coul==='#f8f9fa'?'#e599f7':'#9c36b5'):v?cv:coul; c.fillText(t,x,lx?y-taille*.05:y); } x+=c.measureText(t).width+(lx?taille*.06:0); } c.restore(); return x-x0; }
 /* LE H : poteaux à xg et xd, du sol yS jusqu'en haut yH ; la barre à la hauteur yB ; lueurs = {g, d, b} */
 function hRugbyDA77(c,xg,xd,yS,yH,yB,{lu={}}={}){ const L=(x0,y0,x1,y1,l)=>{ if(l>0){ c.strokeStyle=`rgba(255,212,59,${.65*Math.min(1,l)})`; c.lineWidth=46; c.lineCap='round'; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); } };
-  L(xg,yS,xg,yH,lu.g); L(xd,yS,xd,yH,lu.d); L(xg,yB,xd,yB,lu.b); c.lineCap='butt';
+  L(xg,yS-110,xg,yH,lu.g); L(xd,yS-110,xd,yH,lu.d);   /* lueur au-dessus du socle bleu : les cartes du bas restent loin */ L(xg,yB,xd,yB,lu.b); c.lineCap='butt';
   c.strokeStyle='#f8f9fa'; c.lineWidth=20; c.beginPath(); c.moveTo(xg,yS); c.lineTo(xg,yH); c.moveTo(xd,yS); c.lineTo(xd,yH); c.moveTo(xg,yB); c.lineTo(xd,yB); c.stroke();
   c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.moveTo(xg+10,yS); c.lineTo(xg+10,yH); c.moveTo(xd+10,yS); c.lineTo(xd+10,yH); c.moveTo(xg,yB+10); c.lineTo(xd,yB+10); c.stroke();
   c.fillStyle='#1c7ed6'; for(const x of [xg,xd]) c.fillRect(x-22,yS-110,44,110); }
@@ -72,15 +72,15 @@ FILMS['perpendiculaires']=function(outils){
     const XG=300, XD=760, YS=600, YH=50, YB=420, Cn=[XG,YB];
     c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); c.fillStyle='#51cf66'; c.fillRect(0,560,1056,160); c.strokeStyle='#fff'; c.lineWidth=6; c.beginPath(); c.moveTo(0,600); c.lineTo(1056,600); c.stroke();
     if(T>=com){ hRugbyDA77(c,XG,XD,YS,YH,YB,{lu:{g:T>=mc('poteaux')?1:0,d:T>=mc('poteaux')?1:0}}); et(mc('toi'),`À toi${NBSP}!`,528,150,60,ORANGE);
-      if(T>=mc('parallèles')){ rondNombreE(c,'?',528,290,56,{coul:'#fff'}); et(mc('parallèles'),'parallèles ou perpendiculaires ?',528,650,40,ROSE,{lueur:1,maxW:900}); } tab.maj(); return; }
+      if(T>=mc('parallèles')){ rondNombreE(c,'?',528,290,56,{coul:'#fff'}); et(mc('parallèles'),'parallèles ou perpendiculaires ?',528,656,40,ROSE,{maxW:900}); } tab.maj(); return; }
     if(T<q){ hRugbyDA77(c,XG,XD,YS,YH,YB,{lu:{g:T>=m0('grands')?1:0,d:T>=m0('grands')?1:0,b:T>=m0('barre')?1:0}});
-      margoDA77(c,150,690,1.15,{mains:[[-30,-110],[60,-160]],apres:k=>ballonDA77(k,72,-172,-.5,.8)});
-      et(m0('rugby'),'les poteaux de rugby',528,678,40,BLEU); tab.maj(); return; }
+      margoDA77(c,145,682,1.02,{mains:[[-30,-110],[62,-128]],apres:k=>ballonDA77(k,80,-132,-.5,.8)});
+      et(m0('rugby'),'les poteaux de rugby',528,662,40,BLEU); tab.maj(); return; }
     hRugbyDA77(c,XG,XD,YS,YH,YB,{lu:{g:!enR&&T>=mq('poteau')?1:0,b:!enR&&T>=mq('barre')?1:0}});
     equerreFA(c,...Cn,{a:0,sens:1,L1:280,L2:200,lueurCoin:!enR&&T>=mq('colle')?1:0,alpha:enR&&T>=mr('droit')?.45:1});
-    if(!enR){ et(mq('Comment'),`comment sont-ils${NBSP}?`,528,660,46,ROSE,{lueur:1}); tab.maj(); return; }
+    if(!enR){ et(mq('Comment'),`comment sont-ils${NBSP}?`,528,655,46,ROSE);   /* 6e tour : sans halo, à 25 px du cadre bas */ tab.maj(); return; }
     if(T>=mr('angle')) codeFA(c,Cn,[XG+100,YB],[XG,YB-100],{t:46,u:entreE(T,mr('angle'),mr('angle')+.5)});
-    et(mr('droit'),'angle droit',540,515,48,VERT); et(mr('perpendiculaires'),'perpendiculaires',528,658,52,VERT,{lueur:1});
+    et(mr('droit'),'angle droit',540,515,48,VERT); et(mr('perpendiculaires'),'perpendiculaires',528,657,48,VERT);
     if(T>=mr('passe')){ const v=lisse(entreE(T,mr('passe'),mr('poteaux')+.4)); ballonDA77(c,180+350*v,560-420*v+120*v*v,-1.2+3*v,1); }
     tab.maj();
   }
