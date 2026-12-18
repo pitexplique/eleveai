@@ -107,7 +107,7 @@ FILMS['angle-droit']=function(outils){
   const rd=dit('01b-reponse'); rd.jusque("C'est"); const rep=[rd("C'est un angle droit :"),phraseE('90°',[mr('quatre-vingt-dix')])];
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#51cf66"/>`+
     `<path d="M70 230V50H260V230" fill="none" stroke="#8a5a2b" stroke-width="18"/><path d="M79 59H189V139L179 149H79Z" fill="#fffdf5" stroke="#495057" stroke-width="4"/>`+
-    `<path d="M79 89H109V59" fill="none" stroke="#e03131" stroke-width="6"/><circle cx="180" cy="205" r="22" fill="#fff" stroke="#212529" stroke-width="4"/></svg>`;
+    `<circle cx="180" cy="205" r="22" fill="#fff" stroke="#212529" stroke-width="4"/></svg>`;
   poserMiniature(outils,q-.3,'Combien<br>de degrés&nbsp;?',miniC);
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:'Le but en branches',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
