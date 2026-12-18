@@ -89,18 +89,21 @@ FILMS['angles-defi']=function(outils){
       et(mc('toi'),`À toi${NBSP}!`,XG,62,54,ORANGE); const C=[528,310]; heliceDA86(c,C,P4,250,{axe:1}); if(T>=mc('quatre')) arcsEgauxDA86(c,C,P4,90);
       et(mc('quatre'),'4 pales bien réparties',XG,545,48,BLEU,{maxW:900}); et(mc('comment'),`chaque angle${NBSP}?`,XG,650,52,ROSE,{lueur:1});
       tab.maj(); return; }
-    const C=[528,320], L=265, enR=T>=r;
+    const C=[528,355], L=238, enR=T>=r;
     if(!enR){ heliceDA86(c,C,P3,L,{axe:1}); if(T>=mq('égaux')) arcsEgauxDA86(c,C,P3,95);
       et(mq('complet'),'3 angles égaux = 1 tour',XG,540,46,'#212529',{maxW:900}); et(mq('Comment'),`comment est chaque angle${NBSP}?`,XG,650,52,ROSE,{lueur:1,maxW:900});
       tab.maj(); return; }
     /* la réponse : un tour = 4 angles droits ; 3 coins de feuille laissent un trou */
     const tq=mr('quatre'), t3=mr('trois'), tt=mr('trou'), tc=mr('Chaque');
     if(T>=tq&&T<tc){ c.strokeStyle='#74c0fc'; c.lineWidth=6; c.setLineDash([16,12]); c.beginPath(); c.moveTo(C[0]-L,C[1]); c.lineTo(C[0]+L,C[1]); c.moveTo(C[0],C[1]-L); c.lineTo(C[0],C[1]+L); c.stroke(); c.setLineDash([]); }
-    if(T>=t3&&T<tc) for(let k=0;k<3;k++) coinFeuilleDA86(c,C,90*k,1,{L1:220,L2:220,z:Math.min(1,(T-t3-k*.35)/.4)});
-    if(T>=tt&&T<tc){ c.fillStyle='rgba(255,107,107,.45)'; c.beginPath(); c.moveTo(...C); c.arc(...C,220,Math.PI/2,0,true); c.closePath(); c.fill(); }
+    if(T>=t3&&T<tc) for(let k=0;k<3;k++) coinFeuilleDA86(c,C,90*k,1,{L1:200,L2:200,z:Math.min(1,(T-t3-k*.35)/.4)});
+    if(T>=tt&&T<tc){ c.fillStyle='rgba(255,107,107,.45)'; c.beginPath(); c.moveTo(...C); c.arc(...C,200,Math.PI/2,0,true); c.closePath(); c.fill(); }
     heliceDA86(c,C,P3,L,{axe:1,alpha:T>=t3&&T<tc?.35:1}); if(T>=tc) arcsEgauxDA86(c,C,P3,95);
+    if(T>=tq&&T<tc){ /* la croix = 4 angles droits : UN petit carré dans CHAQUE angle, la croix repassée par-dessus pour les séparer */
+      for(let k=0;k<4;k++) codeFA(c,C,versDA86(C,90*k,1),versDA86(C,90*k+90,1),{t:32});
+      c.strokeStyle='#74c0fc'; c.lineWidth=6; c.lineCap='butt'; c.beginPath(); c.moveTo(C[0]-48,C[1]); c.lineTo(C[0]+48,C[1]); c.moveTo(C[0],C[1]-48); c.lineTo(C[0],C[1]+48); c.stroke(); }
     et(tq,'1 tour = 4 angles droits',XG,50,46,BLEU,{maxW:900});
-    if(T<tc) et(tt,'un trou !',890,470,52,ROUGE);
+    if(T<tc) et(tt,'un trou !',900,565,48,ROUGE);
     et(mr('grand'),"plus grand que l'angle droit",XG,535,46,'#212529',{maxW:900}); et(mr('obtus'),'obtus',XG,640,58,VERT,{lueur:1});
     tab.maj();
   }
