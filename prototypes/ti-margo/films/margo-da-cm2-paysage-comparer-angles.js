@@ -108,8 +108,8 @@ FILMS['comparer-angles']=function(outils){
     atelierDA83P(c); fatouDA83P(c,110,640,.95,{mains:[[90,-300],[-70,-250]]});
     const vus=[[545,340,40,'#e64980'],[790,340,64,'#4c6ef5'],[1035,340,28,'#2b8a3e']];   /* trois pulls séparés, loin du bord */
     vus.forEach(([x,y,o,col],k)=>{ if(T>=m0('dessine')+k*.4){ pullDA83P(c,[x,y],o,115,{coul:col,w:62,bas:130,manche:30}); if(T>=m0('angle')) arcDA83P(c,[x,y],90+o/2,90-o/2,64); } });
-    et(m0('Fatou'),'Fatou',110,52,52,BLEU); et(m0('styliste'),'styliste',315,270,46,ORANGE);
-    et(m0('V'),'des cols en V',830,580,52,ROSE); et(m0('angle'),'chaque col : un angle',830,110,46,VERT,{lueur:1});
+    et(m0('Fatou'),'Fatou',110,52,52,BLEU); et(m0('styliste'),'styliste',330,585,44,ORANGE);
+    et(m0('V'),'des cols en V',830,580,52,ROSE); et(m0('angle'),'chaque col : un angle',830,130,46,VERT,{lueur:1});
     tab.maj();
   }
   /* Q1 : le calque du col 1 posé sur le col 2 ; l'autre côté tombe à l'intérieur → A moins ouvert */
@@ -135,13 +135,13 @@ FILMS['comparer-angles']=function(outils){
     et(q2+.3,'col 3',S3[0],660,44,'#2b8a3e'); et(q2+.3,'col 4',S4[0],660,44,'#d9480f');
     if(!enR){ et(n2('longs'),'longs côtés',62,75,40,'#495057'); et(n2('courts'),'côtés courts',345,75,42,'#495057'); return; }
     if(T>=p2('change')) calqueDA83P(c,S4,90+O4/2,90+O4/2-O3,200,{feuille:false});
-    et(p2('change'),["l'angle","ne change pas"],320,180,36,VERT,{lueur:1});
+    et(p2('change'),["l'angle","ne change pas"],345,180,34,VERT,{lueur:1});
     et(p2('longueur'),'✗ A : la longueur',90,75,34,ROUGE);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa.jusque('Fatou'); const phr1=[qa('Fatou pose le calque'),phraseE('du col 1 sur le col 2.',[n1('du'),n1('col'),n1('un'),n1('sur'),n1('le',2),n1('col',2),n1('deux')]),qa.jusque("L'autre")("L'autre côté tombe"),qa("à l'intérieur"),phraseE('du col 2.',[n1('du',2),n1('col',3),n1('deux',2)]),qa.jusque('Que')(`Que peut-elle dire${NBSP}?`)];
-  qb.jusque('Le'); const phr2=[phraseE('Le col 3 a de longs côtés,',[n2('Le'),n2('col'),n2('trois'),n2('a'),n2('de'),n2('longs'),n2('côtés')]),qb.jusque('mais')('mais il est peu ouvert.'),phraseE('Le col 4 a des côtés courts,',[n2('Le',2),n2('col',2),n2('quatre'),n2('a',2),n2('des'),n2('côtés',2),n2('courts')]),qb.jusque('mais')('mais il est très ouvert.'),qb.jusque('Quel')(`Quel est le plus grand angle${NBSP}?`)];
+  qb.jusque('Le'); const phr2=[phraseE('Le col 3 a de longs côtés,',[n2('Le'),n2('col'),n2('trois'),n2('a'),n2('de'),n2('longs'),n2('côtés')]),qb.jusque('mais')('mais il est peu ouvert.'),phraseE(`Le col 4 a des côtés${NBSP}courts,`,[n2('Le',2),n2('col',2),n2('quatre'),n2('a',2),n2('des'),n2('côtés',2),n2('courts')]),qb.jusque('mais')('mais il est très ouvert.'),qb.jusque('Quel')(`Quel est le plus grand${NBSP}angle${NBSP}?`)];
   const ra=dit('04b-reponse'); const rep1=[phraseE('Le col 1 tient dans le col 2,',[p1('Le'),p1('col'),p1('un'),p1('tient'),p1('dans'),p1('le',2),p1('col',2),p1('deux')]),ra.jusque('et')('et il reste de la place :'),ra('il est moins ouvert.')];
   const rb=dit('05b-reponse'); rb.jusque('Seule'); const rep2=[rb("Seule l'ouverture compte.")];
   const questions=[
