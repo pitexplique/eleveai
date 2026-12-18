@@ -45,7 +45,7 @@ function horlogeDA86P(c,C,R,{h=null,lus={},rayons=0,taille=null,coul={}}={}){ co
   const nr=Math.round(12*Math.min(1,rayons)); c.strokeStyle='#adb5bd'; c.lineWidth=3; for(let n=0;n<nr;n++){ c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,dirDA86P(n),R-4)); c.stroke(); }
   c.strokeStyle='#343a40'; c.lineCap='round'; for(let n=0;n<60;n++){ const g=n%5===0; c.lineWidth=g?6:2.5; c.beginPath(); c.moveTo(...versDA86P(C,90-6*n,R-(g?22:12))); c.lineTo(...versDA86P(C,90-6*n,R-2)); c.stroke(); }
   c.font=`800 ${tn}px "Segoe UI"`; c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; for(let n=1;n<=12;n++){ const [x,y]=versDA86P(C,dirDA86P(n),R-22-tn*.75); c.fillText(String(n),x,y+tn*.04); }
-  if(h!==null){ const ah=h==='midi'?90:dirDA86P(h); c.strokeStyle='#212529'; c.lineWidth=R*.06; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,ah,R*.55)); c.stroke(); c.strokeStyle='#1864ab'; c.lineWidth=R*.035; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,90,R*.82)); c.stroke(); }
+  if(h!==null){ const ah=h==='midi'?90:dirDA86P(h); c.strokeStyle='#212529'; c.lineWidth=R*.06; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,ah,R*.45)); c.stroke(); c.strokeStyle='#1864ab'; c.lineWidth=R*.035; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,90,R*.82)); c.stroke(); }
   c.fillStyle='#c92a2a'; c.beginPath(); c.arc(...C,R*.05,0,7); c.fill(); c.restore(); }
 /* UN COIN DE FEUILLE (recopié de la fille 2) */
 function coinFeuilleDA86P(c,S,a,sens,{L1=260,L2=200,z=1,lueurCoin=0,ombre=true,alpha=1}={}){ if(!(z>0)) return; const k=Math.min(1.06,z), t1=a*Math.PI/180, t2=(a+90*sens)*Math.PI/180;
@@ -92,24 +92,26 @@ FILMS['angles-defi']=function(outils){
       ligneDA86P(c,T,mA('Plus'),'2. moins de 3 : aigu',-60,270,58,CRAIE.jaune,760);
       ligneDA86P(c,T,mA('Plus',2),'3. plus de 3 : obtus',-60,420,58,CRAIE.jaune,760);
       ligneDA86P(c,T,mA('ligne'),'4. une même ligne : plat',-60,570,58,CRAIE.jaune,760);
-      if(T>=mA('cherche')){ const C=[1000,400]; horlogeDA86P(c,C,150,{h:3,lus:{0:1,1:1,2:1},taille:30}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,90,1),{t:30}); }
+      if(T>=mA('cherche')){ const C=[985,410]; horlogeDA86P(c,C,140,{h:3,lus:{0:1,1:1,2:1},taille:28}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,90,1),{t:30}); }
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : l'angle plat */
-      const C=[205,330], R=200;
+      const C=[205,338], R=190;
       if(!rep){ horlogeDA86P(c,C,R); et(n2('plat'),`angle plat${NBSP}?`,205,62,50,ORANGE); et(n2('quelle'),`à quelle heure pile${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:540}); }
       else { const t6=p2('six'), t9=p2('neuf'), tm=p2('midi'); const h=T>=tm?'midi':T>=t9?9:6;
         horlogeDA86P(c,C,R,{h,lus:h===6?suite(T,t6,6,.2):{},rayons:h===6?1:0});
-        if(h===6&&T>=p2('plat')){ c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,0,R-10)); c.stroke(); c.setLineDash([]); codeFA(c,C,versDA86P(C,90,1),versDA86P(C,0,1),{t:30}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,-90,1),{t:30}); }
+        if(h===6&&T>=p2('plat')){ /* UN petit carré dans CHAQUE angle droit, séparés par le trait vers 3 posé PAR-DESSUS ; le trait s'arrête avant le « 3 » */
+          codeFA(c,C,versDA86P(C,90,1),versDA86P(C,0,1),{t:30}); codeFA(c,C,versDA86P(C,0,1),versDA86P(C,-90,1),{t:30});
+          c.strokeStyle='#e8590c'; c.lineCap='butt'; c.lineWidth=6; c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,0,44)); c.stroke(); c.setLineDash([14,10]); c.beginPath(); c.moveTo(...versDA86P(C,0,44)); c.lineTo(...versDA86P(C,0,R*.56)); c.stroke(); c.setLineDash([]); }
         if(h===9) codeFA(c,C,versDA86P(C,90,1),versDA86P(C,180,1),{t:34});
         et(p2('plat'),['6 h : 2 angles droits','= angle plat'],205,62,38,VERT,{maxW:510});
         et(t9,'✗ 9 h : angle droit',205,600,42,ROUGE,{maxW:540}); et(tm,"✗ midi : l'une sur l'autre",205,672,40,ROUGE,{maxW:540}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : 5 h pile */
-      const C=[205,330], R=200;
+      const C=[205,338], R=190;
       if(!rep){ horlogeDA86P(c,C,R,{h:5}); et(n1('cinq'),'5 h pile',205,62,52,BLEU); et(n1('Comment'),`comment est l'angle${NBSP}?`,205,640,48,ROSE,{lueur:1,maxW:540}); }
       else { const t5=p1('cinq',2), t3=p1('trois'), tl=p1('ligne');
         horlogeDA86P(c,C,R,{h:5,lus:suite(T,t5,5,.22),rayons:T>=t5?1:0});
-        if(T>=t3) equerreFA(c,...C,{a:0,sens:1,L1:R*.95,L2:R*.9,z:Math.min(1,(T-t3)/.5)});
-        if(T>=tl){ c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,-90,R-10)); c.stroke(); c.setLineDash([]); }
-        for(let k=0;k<5;k++) if(T>=t5+k*.22){ const [x,y]=versDA86P(C,dirDA86P(k+.5),R*.38); ecrire(c,String(k+1),x,y,34,'#c92a2a'); }
+        if(T>=t3) equerreFA(c,...C,{a:0,sens:1,L1:R*.44,L2:R*.42,z:Math.min(1,(T-t3)/.5)}); /* petite : les chiffres rouges 1 à 3 restent hors de l'équerre */
+        if(T>=tl){ c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...C); c.lineTo(...versDA86P(C,-90,R*.56)); c.stroke(); c.setLineDash([]); }
+        for(let k=0;k<5;k++) if(T>=t5+k*.22){ const [x,y]=versDA86P(C,dirDA86P(k+.5),R*.56); ecrire(c,String(k+1),x,y,30,'#c92a2a'); }
         et(p1('plus'),['5 > 3 : plus grand',"que l'angle droit"],205,62,40,VERT,{maxW:560}); et(tl,['pas sur une même ligne :','obtus'],205,632,42,BLEU,{lueur:1,maxW:520}); }
     } else if(T>=l1){ /* le cadran : 12 petits angles, 3 h, le repère */
       const C=[330,360], R=290;
@@ -122,14 +124,14 @@ FILMS['angles-defi']=function(outils){
       else { const J=m3; horlogeDA86P(c,C,R,{h:2,rayons:1,lus:T>=J('court')?{0:1,1:1}:{}});
         if(T>=J('repère')&&T<J('court')) coinFeuilleDA86P(c,C,0,1,{L1:R*.9,L2:R*.9,alpha:.82,z:Math.min(1,(T-J('repère'))/.5)});
         if(T>=J('court')){ c.strokeStyle='#ffd43b'; c.lineWidth=10; c.beginPath(); c.arc(...C,R*.32,-90*Math.PI/180,-dirDA86P(2)*Math.PI/180,false); c.stroke(); }
-        et(J('court'),['le côté','le plus court'],905,130,56,ORANGE,{maxW:500}); et(J('aigu'),'moins de 3 : aigu',905,300,52,VERT,{maxW:500}); et(J('grand'),['plus de 3 : plus grand',"que l'angle droit"],905,500,46,BLEU,{maxW:500}); }
+        et(J('court'),['le côté','le plus court'],905,130,56,ORANGE,{maxW:500}); et(J('aigu'),'moins de 3 : aigu',900,300,46,VERT,{maxW:460}); et(J('grand'),['plus de 3 : plus grand',"que l'angle droit"],905,500,46,BLEU,{maxW:500}); }
     } else { /* l'accroche : le quai */
       c.fillStyle='#d0ebff'; c.fillRect(-120,0,1300,720); c.fillStyle='#868e96'; c.fillRect(-120,0,1300,40); for(let x=-100;x<1180;x+=160){ c.fillStyle='#495057'; c.fillRect(x,40,14,330); }
       c.fillStyle='#1c7ed6'; c.strokeStyle='#0b3d73'; c.lineWidth=4; c.beginPath(); c.roundRect(-140,230,860,200,30); c.fill(); c.stroke(); c.fillStyle='#e7f5ff'; for(let x=-80;x<680;x+=150) c.fillRect(x,260,100,80); c.fillStyle='#ffd43b'; c.fillRect(-140,370,860,16);
       c.fillStyle='#adb5bd'; c.fillRect(-120,430,1300,290); c.fillStyle='#fab005'; c.fillRect(-120,450,1300,16);
       c.fillStyle='#495057'; c.fillRect(856,250,18,300); horlogeDA86P(c,[865,170],120,{h:10,taille:26}); if(T>=m0('angle')){ const C=[865,170]; c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.arc(...C,44,-90*Math.PI/180,-dirDA86P(10)*Math.PI/180,true); c.stroke(); }
       chefGareDA86P(c,330,712,.9);
-      et(m0('Yann'),'Yann',140,90,58,BLEU); et(m0('chef'),'chef de gare',520,90,54,VERT); et(m0('horloge'),'la grande horloge',870,360,44,ORANGE,{maxW:470}); et(m0('angle'),'un angle',580,205,56,ROUGE,{lueur:1});
+      et(m0('Yann'),'Yann',140,90,58,BLEU); et(m0('chef'),'chef de gare',520,90,54,VERT); et(m0('horloge'),['la grande','horloge'],1025,530,44,ORANGE,{maxW:240}); et(m0('angle'),'un angle',530,205,56,ROUGE,{lueur:1});
     }
     tab.maj();
   }
