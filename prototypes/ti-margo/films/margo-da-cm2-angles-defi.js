@@ -78,20 +78,20 @@ FILMS['angles-defi']=function(outils){
       const g=c.createLinearGradient(0,0,0,500); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1056,720);
       c.fillStyle='#fff'; for(const [x,y] of [[160,110],[420,70]]){ const dx=(T*14)%1200; c.beginPath(); c.ellipse(x+dx-100,y,64,22,0,0,7); c.ellipse(x+dx-60,y-12,40,20,0,0,7); c.fill(); }
       c.fillStyle='#69db7c'; c.beginPath(); c.moveTo(0,720); c.lineTo(0,560); c.quadraticCurveTo(420,400,1056,520); c.lineTo(1056,720); c.fill(); c.fillStyle='#51cf66'; c.beginPath(); c.moveTo(0,720); c.lineTo(0,640); c.quadraticCurveTo(500,560,1056,650); c.lineTo(1056,720); c.fill();
-      const H=[720,230]; c.fillStyle='#f1f3f5'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(H[0]-12,H[1]); c.lineTo(H[0]+12,H[1]); c.lineTo(H[0]+22,480); c.lineTo(H[0]-22,480); c.closePath(); c.fill(); c.stroke();
+      const H=[720,248]; c.fillStyle='#f1f3f5'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.moveTo(H[0]-12,H[1]); c.lineTo(H[0]+12,H[1]); c.lineTo(H[0]+22,480); c.lineTo(H[0]-22,480); c.closePath(); c.fill(); c.stroke();
       c.fillStyle='#e9ecef'; c.beginPath(); c.roundRect(H[0]-12,H[1]-22,70,40,14); c.fill(); c.stroke();
       const rot=T*70; heliceDA86(c,H,P3.map(a=>a-rot),215);
       margoDA86(c,250,600,1.05,{echarpe:1,v:T*6,mains:[[-40,-120],[70,-170]],ouverte:1});
-      et(m0('trois'),'3 pales',330,120,58,BLEU); et(m0('égaux'),'3 angles égaux',330,250,52,VERT);
+      et(m0('trois'),'3 pales',300,120,58,BLEU); et(m0('égaux'),['3 angles','égaux'],300,265,52,VERT);
       tab.maj(); return; }
     c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
     if(T>=com){ /* à toi : 4 pales */
-      et(mc('toi'),`À toi${NBSP}!`,XG,62,54,ORANGE); const C=[528,310]; heliceDA86(c,C,P4,250,{axe:1}); if(T>=mc('quatre')) arcsEgauxDA86(c,C,P4,90);
-      et(mc('quatre'),'4 pales bien réparties',XG,545,48,BLEU,{maxW:900}); et(mc('comment'),`chaque angle${NBSP}?`,XG,650,52,ROSE,{lueur:1});
+      et(mc('toi'),`À toi${NBSP}!`,XG,70,54,ORANGE); const C=[528,292]; heliceDA86(c,C,P4,250,{axe:1}); if(T>=mc('quatre')) arcsEgauxDA86(c,C,P4,90);
+      et(mc('quatre'),'4 pales bien réparties',XG,538,48,BLEU,{maxW:900}); et(mc('comment'),`chaque angle${NBSP}?`,XG,638,52,ROSE,{lueur:1});
       tab.maj(); return; }
     const C=[528,355], L=238, enR=T>=r;
     if(!enR){ heliceDA86(c,C,P3,L,{axe:1}); if(T>=mq('égaux')) arcsEgauxDA86(c,C,P3,95);
-      et(mq('complet'),'3 angles égaux = 1 tour',XG,540,46,'#212529',{maxW:900}); et(mq('Comment'),`comment est chaque angle${NBSP}?`,XG,650,52,ROSE,{lueur:1,maxW:900});
+      et(mq('complet'),'3 angles égaux = 1 tour',XG,535,46,'#212529',{maxW:900}); et(mq('Comment'),`comment est chaque angle${NBSP}?`,XG,638,52,ROSE,{lueur:1,maxW:900});
       tab.maj(); return; }
     /* la réponse : un tour = 4 angles droits ; 3 coins de feuille laissent un trou */
     const tq=mr('quatre'), t3=mr('trois'), tt=mr('trou'), tc=mr('Chaque');
@@ -102,9 +102,9 @@ FILMS['angles-defi']=function(outils){
     if(T>=tq&&T<tc){ /* la croix = 4 angles droits : UN petit carré dans CHAQUE angle, la croix repassée par-dessus pour les séparer */
       for(const [sx,sy] of [[1,1],[1,-1],[-1,1],[-1,-1]]){ const g=11, t=30, x0=C[0]+sx*g+(sx<0?-t:0), y0=C[1]+sy*g+(sy<0?-t:0); c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); }
       c.strokeStyle='#74c0fc'; c.lineWidth=6; c.lineCap='butt'; c.beginPath(); c.moveTo(C[0]-48,C[1]); c.lineTo(C[0]+48,C[1]); c.moveTo(C[0],C[1]-48); c.lineTo(C[0],C[1]+48); c.stroke(); }
-    et(tq,'1 tour = 4 angles droits',XG,50,46,BLEU,{maxW:900});
-    if(T<tc) et(tt,'un trou !',900,565,48,ROUGE);
-    et(mr('grand'),"plus grand que l'angle droit",XG,535,46,'#212529',{maxW:900}); et(mr('obtus'),'obtus',XG,640,58,VERT,{lueur:1});
+    et(tq,'1 tour = 4 angles droits',XG,60,44,BLEU,{maxW:900});
+    if(T<tc) et(tt,'un trou !',875,565,48,ROUGE);
+    et(mr('grand'),"plus grand que l'angle droit",XG,535,46,'#212529',{maxW:900}); et(mr('obtus'),'obtus',XG,634,58,VERT,{lueur:1});
     tab.maj();
   }
 
