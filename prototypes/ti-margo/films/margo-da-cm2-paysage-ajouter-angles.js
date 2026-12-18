@@ -104,13 +104,13 @@ FILMS['ajouter-angles']=function(outils){
       c.fillStyle='#212529'; c.beginPath(); c.arc(...S,7,0,7); c.fill();
       if(!rep){ et(n2('droit'),'un angle droit',205,80,50,BLEU); et(n2('petit'),'+ un petit angle',205,172,50,ORANGE); et(n2('Que'),`ensemble${NBSP}?`,205,655,56,ROSE,{lueur:1}); }
       else { if(T>=r2+.3) equerreFA(c,...S,{a:40,sens:1,L1:270,L2:230,z:Math.min(1,(T-r2-.3)/.5)});
-        et(p2('encore'),'droit + un peu',205,80,52,VERT,{lueur:T>=p2('encore')&&T<p2('C')-.3?1:0}); et(lettre('05b-reponse','C'),'✗ C : la petite caméra seule',205,175,44,ROUGE,{maxW:560}); et(lettre('05b-reponse','A'),"✗ A : oublie le petit angle",205,658,36,ROUGE,{maxW:560}); }
+        et(p2('encore'),'droit + un peu',205,80,52,VERT,{lueur:T>=p2('encore')&&T<p2('C')-.3?1:0}); et(lettre('05b-reponse','C'),'✗ C : la petite caméra seule',205,175,44,ROUGE,{maxW:515}); et(lettre('05b-reponse','A'),"✗ A : oublie le petit angle",205,658,36,ROUGE,{maxW:560}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const S=[205,530], R=250; planDA84P(c,-95,20,600,690);
       c.fillStyle='#868e96'; c.fillRect(-95,S[1],600,26); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-95,S[1],600,26);
       if(!rep){ c.save(); if(T>=n1('deux')) c.globalAlpha=.3; cameraDA84P(c,S[0],S[1]-2,90,1.1); c.restore(); secteurDA84P(c,S,0,180,R,{fond:'rgba(255,212,59,.35)',trait:'#e67700',cotes:0});
         if(T>=n1('deux')){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); deuxCarresDA84P(c,S,36); }
-        et(n1('Trois'),'3 caméras : 1 angle droit',205,74,44,BLEU,{maxW:540}); et(n1('plat'),'angle plat = 2 angles droits',205,176,46,ORANGE,{maxW:570}); et(n1('Combien'),`combien de caméras${NBSP}?`,205,630,50,ROSE,{lueur:1,maxW:520}); }
+        et(n1('Trois'),'3 caméras : 1 angle droit',205,74,44,BLEU,{maxW:515}); et(n1('plat'),'angle plat = 2 angles droits',205,176,46,ORANGE,{maxW:515}); et(n1('Combien'),`combien de caméras${NBSP}?`,205,630,50,ROSE,{lueur:1,maxW:520}); }
       else { const tD=p1('Deux'), t3=p1('trois'), tc=p1('chacun'); c.save(); if(T>=tD) c.globalAlpha=.3; cameraDA84P(c,S[0],S[1]-2,90,1.1); c.restore();
         for(let k=0;k<6;k++){ const tk=k<3?t3+k*.2:tc+(k-3)*.2; if(T>=tk){ secteurDA84P(c,S,30*k,30*k+30,R,k<3?BL:OR); numDA84P(c,S,30*k+15,R*.72,String(k+1)); } }
         if(T<t3) secteurDA84P(c,S,0,180,R,{fond:'rgba(255,212,59,.35)',trait:'#e67700',cotes:0});
@@ -143,7 +143,7 @@ FILMS['ajouter-angles']=function(outils){
       c.fillStyle='#5c3a1e'; c.fillRect(250,560,300,24); c.fillRect(268,584,18,130); c.fillRect(514,584,18,130);
       for(const [x,y] of [[270,440],[410,440],[340,330]]){ c.fillStyle='#212529'; c.beginPath(); c.roundRect(x,y,128,96,8); c.fill(); c.fillStyle='#74c0fc'; c.fillRect(x+8,y+8,112,80); c.fillStyle='#4c6ef5'; c.fillRect(x+14,y+56,40,26); c.fillStyle='#a5d8ff'; c.fillRect(x+64,y+20,46,30); } c.fillStyle='#212529'; c.fillRect(330,536,10,24); c.fillRect(470,536,10,24);
       const b=8*Math.sin(T*3); persoDA84P(c,130,712,.95,{mains:[[-74,-230],[58,-410+b]]});
-      et(m0('Bakary'),'Bakary',70,90,56,BLEU); et(m0('agent'),'agent de sécurité',330,190,48,VERT,{maxW:500}); et(m0('caméras'),'des caméras',770,120,46,ORANGE); et(m0('angle'),'un angle',860,470,56,'#e67700',{lueur:1});
+      et(m0('Bakary'),'Bakary',70,90,56,BLEU); et(m0('agent'),'agent de sécurité',330,190,48,VERT,{maxW:500}); et(m0('caméras'),'des caméras',640,80,46,ORANGE); et(m0('angle'),'un angle',855,605,52,'#e67700',{lueur:1});   /* carte à gauche de la caméra ; « un angle » au large, entre les deux côtés du cône */
     }
     tab.maj();
   }
@@ -151,7 +151,7 @@ FILMS['ajouter-angles']=function(outils){
 
   const questions=[
     question('04-question','04b-reponse','C',[phraseE(`3 caméras : 1${NBSP}angle${NBSP}droit.`,[n1('Trois'),n1('caméras'),n1('couvrent'),n1('un'),n1('angle'),n1('droit')]),phraseE(`Angle plat = 2${NBSP}angles${NBSP}droits.`,[n1('angle',2),n1('plat'),n1("c'est"),n1('deux'),n1('angles'),n1('droits')]),phraseE(`Combien de caméras pour 1 angle plat${NBSP}?`,[n1('Combien'),n1('de'),n1('caméras',2),n1('pour'),n1('un',3),n1('angle',3),n1('plat',2)])],['5','3','6'],[phraseE('3 × 2 = 6',[p1('trois',2),p1('fois'),p1('deux',2),p1('six'),p1('six')])]),
-    question('05-question','05b-reponse','B',[phraseE('1 caméra : 1 angle droit.',[n2('Une'),n2('caméra'),n2('voit'),n2('un'),n2('angle'),n2('droit')]),phraseE(`Une autre : 1${NBSP}petit${NBSP}angle.`,[n2('une',2),n2('autre'),n2('avec'),n2('un',2),n2('petit'),n2('angle',2)]),phraseE(`Ensemble${NBSP}?`,[n2('ensemble')])],['un angle droit',`plus${NBSP}grand${NBSP}que l'angle${NBSP}droit`,`plus petit que l'angle${NBSP}droit`],[phraseE('droit + un peu',[p2('droit'),p2('et'),p2('un',2),p2('peu')])])
+    question('05-question','05b-reponse','B',[phraseE('1 caméra : 1 angle droit.',[n2('Une'),n2('caméra'),n2('voit'),n2('un'),n2('angle'),n2('droit')]),phraseE(`Une autre : 1${NBSP}petit${NBSP}angle.`,[n2('une',2),n2('autre'),n2('avec'),n2('un',2),n2('petit'),n2('angle',2)]),phraseE(`Les${NBSP}2${NBSP}ensemble${NBSP}?`,[n2('ensemble')])],['un angle droit',`plus${NBSP}grand${NBSP}que l'angle${NBSP}droit`,`plus petit que l'angle${NBSP}droit`],[phraseE('droit + un peu',[p2('droit'),p2('et'),p2('un',2),p2('peu')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
