@@ -108,11 +108,15 @@ FILMS['ajouter-angles']=function(outils){
       tab.maj(); return; }
     /* la réponse : 4 quarts dans le tour, 2 dans le demi-tour */
     const t4=mr('quatre'), t2=mr('deux');
-    for(let k=0;k<4;k++) if(T>=t4+k*.25){ secteurDA84(c,S1,90*k,90*k+90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:6}); codeFA(c,S1,[S1[0]+R*Math.cos(-k*Math.PI/2),S1[1]+R*Math.sin(-k*Math.PI/2)],[S1[0]+R*Math.cos(-(k+1)*Math.PI/2),S1[1]+R*Math.sin(-(k+1)*Math.PI/2)],{t:30}); numDA84(c,S1,45+90*k,108,String(k+1),54); }
-    for(let k=0;k<2;k++) if(T>=t2+k*.25){ secteurDA84(c,S2,90*k,90*k+90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:6}); codeFA(c,S2,[S2[0]+R*Math.cos(-k*Math.PI/2),S2[1]+R*Math.sin(-k*Math.PI/2)],[S2[0]+R*Math.cos(-(k+1)*Math.PI/2),S2[1]+R*Math.sin(-(k+1)*Math.PI/2)],{t:30}); numDA84(c,S2,45+90*k,108,String(k+1),54); }
+    /* UN petit carré FERMÉ par angle droit, dans son quart, écarté des rayons (comme l'éolienne, épisode 86) ; k = 0 : en haut à droite, 1 : en haut à gauche, 2 : en bas à gauche, 3 : en bas à droite */
+    const carreDA84=(S,k)=>{ const sx=k===0||k===3?1:-1, sy=k<2?-1:1, g=13, t=30, x0=S[0]+sx*g+(sx<0?-t:0), y0=S[1]+sy*g+(sy<0?-t:0); c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); };
+    for(let k=0;k<4;k++) if(T>=t4+k*.25){ secteurDA84(c,S1,90*k,90*k+90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:6}); numDA84(c,S1,45+90*k,108,String(k+1),54); }
+    for(let k=0;k<4;k++) if(T>=t4+k*.25) carreDA84(S1,k);   /* après les 4 secteurs : aucun rayon ne repasse sur un carré */
+    for(let k=0;k<2;k++) if(T>=t2+k*.25){ secteurDA84(c,S2,90*k,90*k+90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:6}); numDA84(c,S2,45+90*k,108,String(k+1),54); }
+    for(let k=0;k<2;k++) if(T>=t2+k*.25) carreDA84(S2,k);
     const t6=mr('six');
     fo([[mr('quatre',2),'4'],[mr('plus'),' + '],[mr('deux',2),'2'],[t6,' = 6 angles droits',VERT]],XG,560,64,{lueur:T>=t6&&T<mr('B')-.3?1:0});
-    et(lettre('01b-reponse','B'),'✗ B : 3 demi-tours',264,655,44,ROUGE,{maxW:440}); et(lettre('01b-reponse','C'),'✗ C : le tour seulement',772,655,44,ROUGE,{maxW:470});
+    et(lettre('01b-reponse','B'),'✗ B : 3 demi-tours',247,662,40,ROUGE); et(lettre('01b-reponse','C'),'✗ C : le tour seulement',750,662,40,ROUGE);   /* même taille, aucune rétrécie ; plus bas : loin du carton 4 + 2 = 6 */
     tab.maj();
   }
 
