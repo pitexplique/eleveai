@@ -108,7 +108,7 @@ FILMS['angle-droit']=function(outils){
       if(T>=m3('fond')){ c.fillStyle='rgba(255,146,43,.6)'; c.beginPath(); c.moveTo(...C3); c.lineTo(...E); c.lineTo(E[0],E[1]-250); c.closePath(); c.fill(); }
       equerreFA(c,E[0]-(1-pose)*200,E[1],{a:90,sens:1,L1:250,L2:320,z:pose>0?1:0});
       et(m3("l'équerre"),"l'équerre ne rentre pas",200,90,44,ROUGE);
-      et(m3('fermé'),'angle trop fermé',945,200,44,ORANGE);
+      et(m3('fermé'),'angle trop fermé',925,200,44,ORANGE);
       et(m3('petit'),["plus petit que","l'angle droit"],960,420,42,ROUGE,{lueur:1});
       tab.maj(); return; }
     if(T>=l2){ /* 02 : un angle droit mesure 90° */
@@ -130,8 +130,8 @@ FILMS['angle-droit']=function(outils){
     /* l'accroche : la cuisine en travaux, Marco pousse le meuble vers le coin */
     cuisineDA81P(c,{lueurCoin:T>=m0('coin')&&T<m0('il')+1?1:0}); const v=douxE(entreE(T,m0('meuble')-.4,m0('vérifie')));
     meubleDA81P(c,380+v*260,600); marcoDA81P(c,260+v*260,640,.95,{mains:[[60,-300],[110,-280]]});
-    et(m0('Marco'),'Marco',140,230,58,BLEU); et(m0('installateur'),'installateur de cuisines',430,75,48,ORANGE);
-    et(m0('murs'),'deux murs',870,160,44,'#495057'); et(m0('droit'),`angle droit${NBSP}?`,820,255,44,ROSE,{lueur:1});
+    et(m0('Marco'),'Marco',68,180,58,BLEU); et(m0('installateur'),'installateur de cuisines',430,75,48,ORANGE);
+    et(m0('murs'),'deux murs',845,160,44,'#495057'); et(m0('droit'),`angle droit${NBSP}?`,800,255,44,ROSE,{lueur:1});
     tab.maj();
   }
   /* Q1 : l'équerre colle au premier mur (vers le haut), le deuxième mur s'écarte (118°) → B plus grand que l'angle droit */
@@ -155,8 +155,8 @@ FILMS['angle-droit']=function(outils){
     coinFeuilleDA81P(c,[S[0]+(1-pose)*120,S[1]-(1-pose)*200],0,1,{L1:300,L2:250,lueurCoin:T>=p2('droit')&&T<p2('Un')?1:0});
     if(T>=p2('droit')) codeFA(c,S,[S[0]+80,S[1]],[S[0],S[1]-80],{t:40,u:entreE(T,p2('droit'),p2('droit')+.5)});
     et(p2('remplace'),"il remplace l'équerre",260,60,42,VERT);
-    et(p2('coin',2),['✗ verre rond :','pas de coin'],370,190,38,ROUGE,{maxW:250});
-    et(p2('tord'),['✗ ficelle :','elle se tord'],370,330,38,ROUGE,{maxW:250});
+    et(p2('coin',2),['✗ verre rond :','pas de coin'],370,190,42,ROUGE,{maxW:300});
+    et(p2('tord'),['✗ ficelle :','elle se tord'],370,330,42,ROUGE,{maxW:300});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
