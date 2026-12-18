@@ -97,45 +97,45 @@ FILMS['tracer-droites']=function(outils){
       if(T>=mA('perpendiculaire')){ craieTDA78P(c,[930,250],[1150,250],{lw:6}); equerreFA(c,1000,250,{a:0,sens:1,L1:130,L2:90}); }
       if(T>=mA('parallèle')){ craieTDA78P(c,[930,470],[1150,470],{lw:6}); regleBDA78P(c,[1000,500],90,140,{s:1,l:30}); equerreFA(c,1000,430,{a:0,sens:1,L1:130,L2:70}); }
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      const Y=420, R=[10,Y+40], Ln=520; courDA78P(c,-105,0,610,470); craieTDA78P(c,[-105,Y],[505,Y]);
-      const bouge=rep&&T>=p2('bouge'), th=bouge?-14*lisse(T,p2('bouge'),p2('bouge')+.8):0, t=-(90+th)*Math.PI/180, u=[Math.cos(t),Math.sin(t)], nr=[-u[1],u[0]];
-      regleBDA78P(c,R,90+th,Ln,{s:1}); const g=rep&&T>=p2('glisse')?lisse(T,p2('glisse'),p2('glisse')+1.2):0, d=40+170*g, C0=[R[0]+u[0]*d,R[1]+u[1]*d];
-      if(rep&&T>=p2('glisse')&&!bouge){ const y2=C0[1]; craieTDA78P(c,[R[0],y2],[505,y2],{u:lisse(T,p2('glisse')+.6,p2('glisse')+1.6),coul:'#8ce99a'}); }
-      if(bouge){ craieTDA78P(c,[R[0],Y-170],[505,Y-170],{coul:'rgba(140,233,154,.5)'}); const D=nr; craieTDA78P(c,C0,[C0[0]+D[0]*430,C0[1]+D[1]*430],{u:lisse(T,p2('bouge')+.6,p2('travers')),coul:'#ff8787'}); }
+      const Y=420, R=[10,Y+40], Ln=420; courDA78P(c,-105,0,610,470); craieTDA78P(c,[-70,Y],[485,Y]);
+      const bouge=rep&&T>=p2('bouge'), th=bouge?-14*lisse(entreE(T,p2('bouge'),p2('bouge')+.8)):0, t=-(90+th)*Math.PI/180, u=[Math.cos(t),Math.sin(t)], nr=[-u[1],u[0]];
+      regleBDA78P(c,R,90+th,Ln,{s:1}); const g=rep&&T>=p2('glisse')?lisse(entreE(T,p2('glisse'),p2('glisse')+1.2)):0, d=40+170*g, C0=[R[0]+u[0]*d,R[1]+u[1]*d];
+      if(rep&&T>=p2('glisse')&&!bouge){ const y2=C0[1]; craieTDA78P(c,[R[0],y2],[485,y2],{u:lisse(entreE(T,p2('glisse')+.6,p2('glisse')+1.6)),coul:'#8ce99a'}); }
+      if(bouge){ craieTDA78P(c,[R[0],Y-170],[485,Y-170],{coul:'rgba(140,233,154,.5)'}); const D=nr; craieTDA78P(c,C0,[C0[0]+D[0]*430,C0[1]+D[1]*430],{u:lisse(entreE(T,p2('bouge')+.6,p2('travers'))),coul:'#ff8787'}); }
       equerreFA(c,...C0,{a:th,sens:1,L1:260,L2:170});
       if(rep&&T>=p2('tiens')&&!bouge) mainDA78P(c,R[0]-18,R[1]-340,0);
       if(!rep){ et(n2('que'),`et la règle${NBSP}?`,195,560,52,ROSE,{lueur:1}); }
       else { et(p2('rail'),'la règle sert de rail',195,555,44,VERT,{maxW:560}); et(p2('travers'),'✗ règle qui bouge : de travers !',195,650,38,ROUGE,{maxW:560}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      const Y=330, F=[200,110], H=[200,Y]; courDA78P(c,-105,0,610,400); craieTDA78P(c,[-105,Y],[505,Y]);
+      const Y=330, F=[200,110], H=[200,Y]; courDA78P(c,-105,0,610,400); craieTDA78P(c,[-70,Y],[485,Y]);
       pointDA78P(c,...F,'F',{cote:[-42,-4],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:!rep&&T>=n1('F')&&T<n1('Le')+1?1:0});
       if(!rep){ et(n1('Comment'),`où mettre l'angle droit${NBSP}?`,195,480,46,ROSE,{lueur:1,maxW:528}); }
       else { equerreFA(c,...H,{a:0,sens:1,L1:280,L2:250,lueurCoin:T>=p1("l'angle")&&T<p1('A')?1:0,z:zoom(T,r1+.1,.4)}); if(T>=p1('ligne')) craieTDA78P(c,F,H,{u:entreE(T,p1('passe'),p1('F')+.4),coul:'#ffd43b'}); if(T>=p1("l'angle")) codeFA(c,H,[H[0]-50,Y],[H[0],Y-50],{t:34});
         et(lettre('04b-reponse','A'),["✗ A : l'angle droit doit","être sur la ligne"],195,520,38,ROUGE,{maxW:560}); et(lettre('04b-reponse','C'),'✗ C : ça ne passe pas par F',195,650,38,ROUGE,{maxW:560}); }
     } else if(T>=l3){
-      const Y=520, X=400, Y2=280, k=lisse(T,m3('glisser'),m3('règle')+.4), yc=Y-(Y-Y2)*k; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-120,Y],[1180,Y]);
-      regleBDA78P(c,[X,Y+90],90,560,{s:1}); if(T>=m3('trace')) craieTDA78P(c,[X,Y2],[1180,Y2],{u:entreE(T,m3('trace'),m3('trace')+1),coul:'#ffd43b'});
+      const Y=520, X=400, Y2=280, k=lisse(entreE(T,m3('glisser'),m3('règle')+.4)), yc=Y-(Y-Y2)*k; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
+      regleBDA78P(c,[X,Y+90],90,560,{s:1}); if(T>=m3('trace')) craieTDA78P(c,[X,Y2],[1130,Y2],{u:entreE(T,m3('trace'),m3('trace')+1),coul:'#ffd43b'});
       equerreFA(c,X,yc,{a:0,sens:1,L1:320,L2:240,alpha:T>=m3('parallèle')?.5:1});
-      if(T>=m3('parallèle')) for(const x of [620,860,1100]) ecartDA78P(c,[x,Y2+14],[x,Y-14],{coul:'#8ce99a',lw:6});
-      et(m3('glisser'),"je fais glisser l'équerre",820,90,46,VERT); et(m3('parallèle'),'parallèle à la première !',700,640,52,ORANGE,{lueur:1});
+      if(T>=m3('parallèle')) for(const x of [620,850,1080]) ecartDA78P(c,[x,Y2+14],[x,Y-14],{coul:'#8ce99a',lw:6});
+      et(m3('glisser'),"je fais glisser l'équerre",820,90,46,VERT); et(m3('parallèle'),'parallèle à la première !',820,645,46,ORANGE,{lueur:1});
     } else if(T>=l2){
-      const Y=520, X=400; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-120,Y],[1180,Y]);
+      const Y=520, X=400; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
       if(T>=m2("l'équerre")) equerreFA(c,X,Y,{a:0,sens:1,L1:320,L2:240,z:zoom(T,m2("l'équerre"),.4)});
-      if(T>=m2('cale')){ const d=60*(1-lisse(T,m2('cale'),m2('contre')+.3)); regleBDA78P(c,[X-d,Y+90],90,560,{s:1}); }
-      et(m2('parallèle'),'une parallèle',300,80,56,ORANGE); et(m2('cale'),'je cale la règle',820,640,50,VERT);
+      if(T>=m2('cale')){ const d=60*(1-lisse(entreE(T,m2('cale'),m2('contre')+.3))); regleBDA78P(c,[X-d,Y+90],90,560,{s:1}); }
+      et(m2('parallèle'),'une parallèle',820,90,56,ORANGE); et(m2('cale'),'je cale la règle',820,640,50,VERT);
     } else if(T>=l1){
-      const Y=470, E=[600,Y], t0=m1('pose'), tg=m1('glisse'), tE=m1('E'), tt=m1('trace')-.35; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-120,Y],[1180,Y]);
+      const Y=470, E=[600,Y], t0=m1('pose'), tg=m1('glisse'), tE=m1('E'), tt=m1('trace')-.35; courDA78P(c,-120,0,1300,720); craieTDA78P(c,[-70,Y],[1130,Y]);
       pointDA78P(c,...E,'E',{cote:[-34,44],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,z:zoom(T,m1('point'),.4),lueur:T>=tE&&T<tt?1:0});
-      if(T>=t0){ const x=250+(E[0]-250)*lisse(T,tg,tE); equerreFA(c,x,Y,{a:0,sens:1,L1:320,L2:240,lueurCoin:T>=m1("l'angle")&&T<tg?1:0,z:zoom(T,t0,.4)}); }
+      if(T>=t0){ const x=250+(E[0]-250)*lisse(entreE(T,tg,tE)); equerreFA(c,x,Y,{a:0,sens:1,L1:320,L2:240,lueurCoin:T>=m1("l'angle")&&T<tg?1:0,z:zoom(T,t0,.4)}); }
       if(T>=tt){ craieTDA78P(c,E,[E[0],40],{u:entreE(T,tt,tt+.5),coul:'#ffd43b'}); codeFA(c,E,[E[0]+100,Y],[E[0],Y-100],{t:40,u:entreE(T,tt+.4,tt+.7)}); }
       et(m1('perpendiculaire'),'une perpendiculaire',300,600+40,54,ORANGE); et(m1('ligne'),'un côté sur la ligne',880,640,44,VERT);
     } else { /* l'accroche */
-      courDA78P(c,-120,0,1300,720); craieTDA78P(c,[420,560],[1150,560]);
+      courDA78P(c,-120,0,1300,720); craieTDA78P(c,[420,560],[1130,560]);
       for(const [x,y] of [[940,260],[1060,260],[1000,380]]){ c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=6; c.strokeRect(x-55,y-55,110,110); }
       regleBDA78P(c,[460,650],0,620,{s:-1}); equerreFA(c,820,640,{a:0,sens:1,L1:280,L2:180,coul:'rgba(233,196,106,.9)',bord:'#8a5a2b'});
-      const o=lisse(T,m0('trace'),m0('trace')+.8); persoDA78P(c,200,712,.98,{peau:'#e0ac69',cheveux:'#8a5a2b',coupe:'chignon',haut:'#2b8a3e',bas:'#343a40',mains:[[-70,-260],[100+80*o,-250+60*o]]});
+      const o=lisse(entreE(T,m0('trace'),m0('trace')+.8)); persoDA78P(c,200,712,.98,{peau:'#e0ac69',cheveux:'#8a5a2b',coupe:'chignon',haut:'#2b8a3e',bas:'#343a40',mains:[[-70,-260],[100+80*o,-250+60*o]]});
       c.fillStyle='#fff'; c.beginPath(); c.roundRect(200+100+80*o-6,712-250+60*o-30,12,36,4); c.fill();
-      et(m0('Claire'),'Claire',200,62,58,BLEU); et(m0("d'école"),"maîtresse d'école",620,62,52,VERT); et(m0('marelle'),'une marelle',1000,150,46,ORANGE); et(m0('règle'),'règle',620,602,38,BLEU); et(m0('équerre'),'équerre',960,420,38,BLEU);
+      et(m0('Claire'),'Claire',200,62,58,BLEU); et(m0("d'école"),"maîtresse d'école",620,62,52,VERT); et(m0('marelle'),'une marelle',1000,150,46,ORANGE); et(m0('règle'),'règle',380,665,38,BLEU); et(m0('équerre'),'équerre',1070,490,38,BLEU);
     }
     tab.maj();
   }
