@@ -68,7 +68,7 @@ FILMS['angle-droit']=function(outils){
       preDA81(c); et(mc('toi'),`À toi${NBSP}!`,528,56,50,ORANGE);
       if(T>=mc('porte')-.6){ const z=Math.min(1,zoom(T,mc('porte')-.6,.5)), x=420, y=150, w=230*z, h=440*z; c.fillStyle='rgba(0,0,0,.2)'; c.fillRect(x+10,y+10,w,h); c.fillStyle='#b5835a'; c.strokeStyle='#6b3e1f'; c.lineWidth=8; c.fillRect(x,y,w,h); c.strokeRect(x,y,w,h);
         c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.strokeRect(x+30*z,y+36*z,w-60*z,h*.36); c.strokeRect(x+30*z,y+h*.5,w-60*z,h*.42); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x+w-36*z,y+h*.5,12*z,0,7); c.fill(); }
-      et(mc('droits'),`combien d'angles droits${NBSP}?`,528,650,50,ROSE,{lueur:1});
+      et(mc('droits'),`combien d'angles droits${NBSP}?`,528,662,46,ROSE,{lueur:1});
       tab.maj(); return; }
     preDA81(c);
     const enQ=T>=q, enR=T>=r, tb=m0('branches');
@@ -80,18 +80,18 @@ FILMS['angle-droit']=function(outils){
     /* le ballon, puis le tir */
     const tir=enR?entreE(T,mr('tire')-.1,mr('but')):0, bx=150+tir*550, by=370+tir*5+Math.sin(tir*Math.PI)*-90;
     if(!enQ){ ballonDA81(c,180,650,34); if(T>=m0('coins')){ for(const P of [CI,[D[0]-lw/2,D[1]+lw/2]]){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.arc(...P,46,0,7); c.fill(); } }
-      et(m0('but'),'un but de foot',580,70,52,BLEU); et(m0('branches'),'3 branches',580,320,52,'#6b3e1f'); et(m0('droits'),`des coins bien droits${NBSP}?`,580,450,48,ROSE,{lueur:1}); tab.maj(); return; }
+      et(m0('but'),'un but de foot',580,70,52,BLEU); et(m0('branches'),'3 branches',580,285,52,'#6b3e1f'); et(m0('droits'),['des coins',`bien droits${NBSP}?`],580,445,48,ROSE,{lueur:1});   /* entre les poteaux, loin des deux */ tab.maj(); return; }
     /* la question : le coin de la feuille glisse dans le coin du but, il colle */
     const pose=enR?1:douxE(entreE(T,mq('feuille')-.3,mq('colle')+.2));
     coinFeuilleDA81(c,[CI[0]+(1-pose)*140,CI[1]+(1-pose)*170],0,-1,{L1:230,L2:180,lueurCoin:(!enR&&T>=mq('parfaitement')&&T<mq('dans')+.8)||(enR&&T>=mr('droit')&&T<mr('Cent'))?1:0});
     if(!enR){ et(mq('colle'),'il colle !',700,330,52,VERT); if(T>=mq('angle')) rondNombreE(c,'?',640,470,56,{z:zoom(T,mq('angle'),.5),coul:ROSE,fond:'#fff'}); ballonDA81(c,150,370,34); tab.maj(); return; }
     /* la réponse : le petit carré, 90° ; 180° = deux angles droits ; 45° = la moitié */
     if(T>=mr('droit')) codeFA(c,CI,[CI[0]+100,CI[1]],[CI[0],CI[1]+100],{t:40,u:entreE(T,mr('droit'),mr('droit')+.5)});
-    et(mr('quatre-vingt-dix'),'angle droit : 90°',580,70,52,VERT,{lueur:1});
+    et(mr('quatre-vingt-dix'),'angle droit : 90°',540,70,52,VERT,{lueur:1});
     if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,276,24); c.fill();
       const S=[290,660]; droitDA81(0,90); droitDA81(90,180); c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(S[0]-200,S[1]); c.lineTo(S[0]+200,S[1]); c.stroke();
       /* un petit carré dans CHAQUE angle droit, séparés par le trait vertical (plein sur les carrés, pointillé au-dessus) */
-      { const Sd=[S[0]+6,S[1]], Sg=[S[0]-6,S[1]]; codeFA(c,Sd,[Sd[0]+70,Sd[1]],[Sd[0],Sd[1]-70],{t:42}); codeFA(c,Sg,[Sg[0]-70,Sg[1]],[Sg[0],Sg[1]-70],{t:42}); }
+      for(const sx of [1,-1]){ const g=11, t=40, x0=S[0]+sx*g+(sx<0?-t:0), y0=S[1]-5-t; c.fillStyle='rgba(255,201,201,.8)'; c.fillRect(x0,y0,t,t); c.strokeStyle=FA_CODE; c.lineWidth=5; c.lineJoin='miter'; c.strokeRect(x0,y0,t,t); }   /* deux carrés FERMÉS, à 8 px du trait vertical */
       c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-56); c.stroke();
       c.setLineDash([12,9]); c.beginPath(); c.moveTo(S[0],S[1]-56); c.lineTo(S[0],S[1]-150); c.stroke(); c.setLineDash([]); c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill();
       et(mr('double'),'180° : 2 angles droits',290,462,40,ROUGE); }
