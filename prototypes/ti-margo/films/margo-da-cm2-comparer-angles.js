@@ -77,7 +77,7 @@ FILMS['comparer-angles']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA83(c,T,t,txt,x,y,taille,coul,o);
     if(T>=com){ /* à toi : on prolonge les côtés d'un angle avec la règle */
-      c.fillStyle='#fff9db'; c.fillRect(0,0,1056,720); et(mc('toi'),`À toi${NBSP}!`,528,56,50,ORANGE);
+      c.fillStyle='#fff9db'; c.fillRect(0,0,1056,720); et(mc('toi'),`À toi${NBSP}!`,528,66,50,ORANGE);
       const S=[200,560], a1=0, a2=38, Lc=260, ext=entreE(T,mc('prolonge')-.2,mc('règle')+.6), Lx=Lc+400*ext;
       if(T>=mc('angle')) arcDA83(c,S,a1,a2,110);
       c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; for(const a of [a1,a2]){ c.beginPath(); c.moveTo(...S); c.lineTo(...versDA83(S,a,Lc)); c.stroke(); }
@@ -86,7 +86,7 @@ FILMS['comparer-angles']=function(outils){
         const P=versDA83(S,a2,Lc-40); c.save(); c.translate(...P); c.rotate(-radDA83(a2)); c.fillStyle='rgba(255,236,153,.92)'; c.strokeStyle='#e67700'; c.lineWidth=4; c.fillRect(0,8,400*Math.min(1,ext*1.2),56); c.strokeRect(0,8,400*Math.min(1,ext*1.2),56);
         c.strokeStyle='#a35d00'; c.lineWidth=2; for(let k=10;k<400*Math.min(1,ext*1.2);k+=20){ c.beginPath(); c.moveTo(k,8); c.lineTo(k,k%100===10?36:24); c.stroke(); } c.restore(); }
       c.fillStyle='#212529'; c.beginPath(); c.arc(...S,11,0,7); c.fill();
-      et(mc('grandit'),`l'angle grandit${NBSP}?`,690,650,50,ROSE,{lueur:1});
+      et(mc('grandit'),`l'angle grandit${NBSP}?`,690,636,50,ROSE,{lueur:1});   /* halo loin du bas */
       tab.maj(); return; }
     const enQ=T>=q, enR=T>=r;
     if(!enQ){ /* l'accroche : l'étang, le héron à droite, l'oisillon dans son nid à gauche */
@@ -94,19 +94,19 @@ FILMS['comparer-angles']=function(outils){
       const oo=T<m0('ouvre')-.2?6:6+(OO-6)*douxE(entreE(T,m0('ouvre')-.2,m0('grand')+.2));
       oisillonDA83(c,[190,300],1,115,oo); if(T>=m0('grand')) arcDA83(c,[190,300],115-oo/2,115+oo/2,62);
       const tete=heronDA83(c,[660,180],.9,OH,{L:300,yPieds:600}); if(T>=m0('ouvert')) arcDA83(c,[660,180],180-OH/2,180+OH/2,150);
-      et(m0('héron'),'un héron',830,60,50,'#495057'); et(m0('long'),'un très long bec',460,262,42,BLEU);
-      et(m0('oisillon'),'un oisillon',180,90,48,'#a35d00'); et(m0('grand'),'grand ouvert !',215,560,46,ORANGE);
+      et(m0('héron'),'un héron',830,70,50,'#495057'); et(m0('long'),'un très long bec',483,262,40,BLEU);   /* loin de la tête de l'oisillon et du cou du héron */
+      et(m0('oisillon'),'un oisillon',200,90,48,'#a35d00'); et(m0('grand'),'grand ouvert !',235,560,46,ORANGE);
       tab.maj(); return; }
     /* la question : les deux becs côte à côte, en vue rapprochée, un arc dans chacun */
     const lH=enR&&T>=mr('héron')&&T<mr('compte')?1:0, lO=enR&&T>=mr('ouvert')&&T<mr('Le',2)?1:0;
-    vueDA83(c,24,30,500,480,c2=>{ heronDA83(c2,[330,270],1.1,OH,{L:240}); arcDA83(c2,[330,270],180-OH/2,180+OH/2,170,{lueur:lH}); });
-    vueDA83(c,540,30,492,480,c2=>{ c2.fillStyle='#d3f9d8'; c2.fillRect(540,30,492,480); oisillonDA83(c2,[760,300],1.35,115,OO,{L:120}); arcDA83(c2,[760,300],115-OO/2,115+OO/2,95,{lueur:lO||(enR&&T>=mr('grand')&&T<mr('Le',2))?1:0});
+    vueDA83(c,30,30,490,480,c2=>{ heronDA83(c2,[330,270],1.1,OH,{L:240}); arcDA83(c2,[330,270],180-OH/2,180+OH/2,170,{lueur:lH}); });
+    vueDA83(c,536,30,486,480,c2=>{ c2.fillStyle='#d3f9d8'; c2.fillRect(536,30,486,480);   /* vues à 26 du cadre, ombre comprise */ oisillonDA83(c2,[760,300],1.35,115,OO,{L:120}); arcDA83(c2,[760,300],115-OO/2,115+OO/2,95,{lueur:lO||(enR&&T>=mr('grand')&&T<mr('Le',2))?1:0});
       if(enR&&T>=mr('ouvert')){ /* la graine tombe dans le bec grand ouvert, puis y reste */ const u=douxE(entreE(T,mr('ouvert'),mr('ouvert')+1.2)), G=versDA83([760,300],115,195*(1-u)+45);
         c2.fillStyle='#c58b3a'; c2.strokeStyle='#6b3e1f'; c2.lineWidth=3; c2.beginPath(); c2.ellipse(G[0],G[1],18,11,-.4,0,7); c2.fill(); c2.stroke(); c2.fillStyle='rgba(255,255,255,.55)'; c2.beginPath(); c2.ellipse(G[0]-5,G[1]-3,6,3,-.4,0,7); c2.fill(); } });
-    et(q+.3,'le héron',274,562,44,'#495057'); et(q+.3,"l'oisillon",786,562,44,'#a35d00');
+    et(q+.3,'le héron',275,562,44,'#495057'); et(q+.3,"l'oisillon",779,562,44,'#a35d00');
     if(!enR){ tab.maj(); return; }
-    et(mr('ouvert'),'plus ouvert',786,656,44,VERT);
-    et(mr('long'),'plus long',274,656,44,ROUGE);
+    et(mr('ouvert'),'plus ouvert',779,656,44,VERT);
+    et(mr('long'),'plus long',275,656,44,ROUGE);
     tab.maj();
   }
 
