@@ -175,7 +175,7 @@ FILMS['droite-segment']=function(outils){
   questions[1].choix=questions[1].choix.map((x,i)=>[`<span class="gros">${['(MN)','[MN)','[MN]'][i]}</span>`,x[1],x[2]]);
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  miniPaysageE(outils,fin('03-droite')-.3,'Segment, demi-droite<br>ou droite&nbsp;?');
+  miniPaysageE(outils,fin('03-droite')-.3,'Segment,<br>demi-droite<br>ou droite&nbsp;?');
   return { clips,FIN,titre:"Les traits de la dessinatrice",ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
