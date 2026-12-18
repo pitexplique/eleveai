@@ -99,7 +99,7 @@ FILMS['angle-droit']=function(outils){
       c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; for(const a of [0,45]){ c.beginPath(); c.moveTo(...S); c.lineTo(...versDA81(S,a,230)); c.stroke(); }
       c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill(); et(mr('moitié'),'45° : la moitié',800,462,40,ROUGE); }
     if(tir<1) ballonDA81(c,bx,by,34,tir*9);
-    else { ballonDA81(c,700,375,30); et(mr('but'),'BUT !',700,270,56,ORANGE,{lueur:1}); }
+    else { ballonDA81(c,700,375,30); et(mr('but'),'BUT !',700,276,44,ORANGE,{lueur:1}); }
     tab.maj();
   }
 
