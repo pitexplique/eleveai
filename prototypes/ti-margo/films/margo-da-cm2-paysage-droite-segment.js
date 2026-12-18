@@ -54,9 +54,9 @@ function pointDA75P(c,x,y,nom,{cote=[30,-34],taille=44,r=12,coul='#212529',coulN
 /* UN TRAIT DROIT de P vers Q, de trois genres : 'segment' (s'arrête net en P et en Q, petit trait à chaque extrémité), 'demi' (demi-droite : s'arrête net en P,
    passe par Q et continue de « loin » px après Q, puis « … »), 'droite' (déborde de « loin » px des deux côtés, puis « … » des deux côtés).
    u (0 → 1) = tracé depuis P ; lueur = halo jaune ; bouts:false = sans les « … ». */
-function traitDA75P(c,P,Q,genre,{coul='#212529',lw=8,u=1,lueur=0,loin=200,bouts=true}={}){ if(u<=0) return; u=Math.min(1,u);
+function traitDA75P(c,P,Q,genre,{coul='#212529',lw=8,u=1,lueur=0,loin=200,loinP=loin,bouts=true}={}){ if(u<=0) return; u=Math.min(1,u);
   const L=Math.hypot(Q[0]-P[0],Q[1]-P[1])||1, ux=(Q[0]-P[0])/L, uy=(Q[1]-P[1])/L;
-  const a=genre==='droite'?[P[0]-ux*loin,P[1]-uy*loin]:P, b=genre==='segment'?Q:[Q[0]+ux*loin,Q[1]+uy*loin];
+  const a=genre==='droite'?[P[0]-ux*loinP,P[1]-uy*loinP]:P, b=genre==='segment'?Q:[Q[0]+ux*loin,Q[1]+uy*loin];
   const B=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
   if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.6*Math.min(1,lueur)})`; c.lineWidth=lw+20; c.lineCap='round'; c.beginPath(); c.moveTo(...a); c.lineTo(...B); c.stroke(); }
   c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=lw; c.lineCap='butt'; c.beginPath(); c.moveTo(...a); c.lineTo(...B); c.stroke();
@@ -116,7 +116,7 @@ FILMS['droite-segment']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqDA75P(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDA75P(c,T,parts,x,y,taille,o);
     if(T>=ap){ /* ce que tu as appris */
-      const D=(y,g,t)=>{ if(T<t) return; const a=[960,y], b=[1060,y]; traitDA75P(c,g==='segment'?[930,y]:a,g==='segment'?[1110,y]:b,g,{coul:'#ffc078',lw:8,loin:g==='droite'?40:50}); };
+      const D=(y,g,t)=>{ if(T<t) return; const a=[g==='droite'?950:930,y], b=[g==='droite'?1030:1010,y]; traitDA75P(c,g==='segment'?[910,y]:a,g==='segment'?[1090,y]:b,g,{coul:'#ffc078',lw:8,loin:g==='droite'?40:50}); };
       ligneDA75P(c,T,mA('segment'),'segment [EF] : 2 extrémités',-60,170,56,CRAIE.jaune,930); D(250,'segment',mA('segment'));
       ligneDA75P(c,T,mA('demi-droite'),'demi-droite [EF) : 1 origine',-60,360,56,CRAIE.jaune,930); D(440,'demi',mA('demi-droite'));
       ligneDA75P(c,T,mA('droite'),'droite (EF) : sans fin',-60,550,56,CRAIE.jaune,930); D(630,'droite',mA('droite'));
@@ -138,14 +138,14 @@ FILMS['droite-segment']=function(outils){
       else { et(p1('origine'),`une origine${NBSP}: S`,205,370,44,VERT); et(p1('demi-droite'),'demi-droite [ST)',205,470,52,VERT,{lueur:T<p1('droite')?1:0}); et(p1('droite'),'✗ A : sans fin des 2 côtés',205,575,44,ROUGE); et(p1('segment'),"✗ C : s'arrête en T",205,660,44,ROUGE); }
     } else if(T>=l3){
       const p=caseBDDA75P(c,90,40,1), E=p(440,360), F=p(560,360), tD=m3('droite');
-      traitDA75P(c,E,F,'droite',{coul:'#e8590c',lw:12,loin:480,u:entreE(T,m3("l'horizon"),m3('dessin')+.6),lueur:T>=m3('continue')&&T<m3('Je')?1:0,bouts:T>=m3('continue')});
+      traitDA75P(c,E,F,'droite',{coul:'#e8590c',lw:12,loin:380,loinP:520,u:entreE(T,m3("l'horizon"),m3('dessin')+.6),lueur:T>=m3('continue')&&T<m3('Je')?1:0,bouts:T>=m3('continue')});
       pointDA75P(c,...E,'E',{cote:[0,-44],z:zoom(T,m3("l'horizon"),.4)}); pointDA75P(c,...F,'F',{cote:[0,-44],z:zoom(T,m3("l'horizon"),.4)});
       if(T<m3('morceau')) et(m3('côtés'),'sans fin des 2 côtés',770,640,52,VERT); et(tD,'droite (EF)',150,640,56,ORANGE,{lueur:T>=tD&&T<m3('Je')?1:0});
       if(T>=m3('morceau')){ c.strokeStyle='#e64980'; c.lineWidth=6; c.setLineDash([16,10]); c.strokeRect(90,40,880,520); c.setLineDash([]); et(m3('morceau'),`je n'en dessine qu'un morceau`,770,640,44,ROSE,{maxW:820}); }
     } else if(T>=l2){
       const p=caseBDDA75P(c,90,40,1), E=p(748,129), F=p(810,175), tD=m2('demi-droite');
-      traitDA75P(c,E,F,'demi',{coul:'#e8590c',lw:12,loin:240,u:entreE(T,m2('part'),m2('continue')+.6),lueur:T>=tD?1:0,bouts:T>=m2('continue')});
-      pointDA75P(c,...E,'E',{cote:[-37,50],z:zoom(T,m2('E'),.4),lueur:T>=m2('origine')?1:0}); pointDA75P(c,...F,'F',{cote:[37,-50],z:zoom(T,m2('F'),.4)});
+      traitDA75P(c,E,F,'demi',{coul:'#e8590c',lw:12,loin:185,u:entreE(T,m2('part'),m2('continue')+.6),lueur:T>=tD?1:0,bouts:T>=m2('continue')});
+      pointDA75P(c,...E,'E',{cote:[-30,72],z:zoom(T,m2('E'),.4),lueur:T>=m2('origine')?1:0}); pointDA75P(c,...F,'F',{cote:[37,-50],z:zoom(T,m2('F'),.4)});
       et(tD,'demi-droite [EF)',260,640,60,ORANGE,{lueur:T>=tD&&T<m2('origine')?1:0}); et(m2('origine'),'1 origine : E',740,640,56,VERT);
     } else if(T>=l1){
       const p=caseBDDA75P(c,90,40,1), E=p(90,260), F=p(230,140), tS=m1('segment');
