@@ -107,10 +107,10 @@ FILMS['aigu-obtus-plat']=function(outils){
       et(mA('compare'),"je compare avec le coin d'une feuille",528,630,54,ORANGE,{maxW:1150});
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : le bras de la lampe */
       const S=[50,405]; lampeDA85P(c,S,...LAMPE,300,290); arcDA85P(c,S,...LAMPE,80);
-      if(T>=n2('fermé')) coinFeuilleDA85P(c,S,LAMPE[0],1,{L1:250,L2:220,z:Math.min(1,(T-n2('fermé'))/.5),lueurCoin:rep&&T>=p2('fermé')?1:0});
+      if(T>=n2('fermé')) coinFeuilleDA85P(c,S,LAMPE[0],1,{L1:250,L2:190,z:Math.min(1,(T-n2('fermé'))/.5),lueurCoin:rep&&T>=p2('fermé')?1:0});
       if(T>=n2('fermé')){ c.strokeStyle='#212529'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(...versDA85P(S,LAMPE[1],290)); c.lineTo(...S); c.stroke(); }
-      if(!rep){ et(n2('plié'),'le bras est plié',205,55,44,BLEU); et(n2('fermé'),["plus fermé que le coin","d'une feuille"],205,152,38,ORANGE,{maxW:560}); et(n2('Comment'),`comment est-il${NBSP}?`,205,650,52,ROSE,{lueur:1,maxW:560}); }
-      else { et(p2('aigu'),["aigu : plus petit","que l'angle droit"],205,110,46,VERT,{lueur:T<p2('Obtus')-.3?1:0,maxW:560}); et(p2('Obtus'),'✗ obtus : plus ouvert',205,600,42,ROUGE,{maxW:560}); et(p2('droit',2),'✗ droit : la feuille collerait',205,678,40,ROUGE,{maxW:560}); }
+      if(!rep){ et(n2('plié'),'le bras est plié',205,50,44,BLEU); et(n2('fermé'),["plus fermé que le coin","d'une feuille"],205,152,38,ORANGE,{maxW:560}); et(n2('Comment'),`comment est-il${NBSP}?`,205,650,52,ROSE,{lueur:1,maxW:560}); }
+      else { et(p2('aigu'),["aigu : plus petit","que l'angle droit"],205,110,46,VERT,{lueur:T<p2('Obtus')-.3?1:0,maxW:560}); et(p2('Obtus'),'✗ obtus : plus ouvert',205,596,42,ROUGE,{maxW:560}); et(p2('droit',2),'✗ droit : la feuille collerait',205,670,40,ROUGE,{maxW:560}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : le dossier incliné */
       const S=[300,480]; fauteuilDA85P(c,S,Q1,{Ls:200,Ld:330,yS:590});
       if(!rep){ arcDA85P(c,S,0,Q1,70);
@@ -141,8 +141,8 @@ FILMS['aigu-obtus-plat']=function(outils){
   }
 
   const questions=[
-    question('04-question','04b-reponse','B',[phraseE("Plus ouvert que le coin d'une feuille,",[n1('plus'),n1('ouvert'),n1('que'),n1('le',2),n1('coin'),n1("d'une"),n1('feuille')]),phraseE('mais pas couché.',[n1('mais'),n1('pas'),n1('couché')]),phraseE(`Comment est cet angle${NBSP}?`,[n1('Comment'),n1('est',2),n1('cet'),n1('angle')])],['aigu','obtus','plat'],[phraseE('Entre droit et plat : obtus.',[p1('Plus'),p1('droit'),p1('mais'),p1('plat'),p1('est'),p1('obtus')])]),
-    question('05-question','05b-reponse','A',[phraseE('Le bras de la lampe est plié.',[n2('Le'),n2('bras'),n2('de'),n2('la'),n2('lampe'),n2('est'),n2('plié')]),phraseE("Plus fermé que le coin d'une feuille.",[n2('plus'),n2('fermé'),n2('que'),n2('le',2),n2('coin'),n2("d'une"),n2('feuille')]),phraseE(`Comment est-il${NBSP}?`,[n2('Comment'),n2('est-il')])],['aigu','obtus','droit'],[phraseE('Plus fermé : aigu.',[p2('plus'),p2('fermé'),p2('il',2),p2('aigu')])])
+    question('04-question','04b-reponse','B',[phraseE("Plus ouvert que le coin d'une feuille,",[n1('plus'),n1('ouvert'),n1('que'),n1('le',2),n1('coin'),n1("d'une"),n1('feuille')]),phraseE('mais pas couché.',[n1('mais'),n1('pas'),n1('couché')]),phraseE('Comment est',[n1('Comment'),n1('est',2)]),phraseE(`cet angle${NBSP}?`,[n1('cet'),n1('angle')])],['aigu','obtus','plat'],[phraseE('Entre droit',[p1('Plus'),p1('droit')]),phraseE(`et plat${NBSP}: obtus.`,[p1('mais'),p1('plat'),p1('obtus')])]),
+    question('05-question','05b-reponse','A',[phraseE('Le bras de la lampe',[n2('Le'),n2('bras'),n2('de'),n2('la'),n2('lampe')]),phraseE('est plié.',[n2('est'),n2('plié')]),phraseE("Plus fermé que le coin d'une feuille.",[n2('plus'),n2('fermé'),n2('que'),n2('le',2),n2('coin'),n2("d'une"),n2('feuille')]),phraseE(`Comment est-il${NBSP}?`,[n2('Comment'),n2('est-il')])],['aigu','obtus','droit'],[phraseE('Plus fermé : aigu.',[p2('plus'),p2('fermé'),p2('il',2),p2('aigu')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
