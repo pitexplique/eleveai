@@ -187046,6 +187046,1263 @@
         "animaux",
         "cuisine"
       ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage",
+      "pas_avant": "2029-02-12",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_comprendre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/66-cm2-pourcentage/eleveai-maths-margo-pe-cm2-pourcentage-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/66-cm2-pourcentage/eleveai-maths-margo-pe-cm2-pourcentage-paysage-miniature.png",
+      "titre": "Les étiquettes de la vendeuse : comprendre un pourcentage — Ti Margo — épisode 66 · Maths CM2",
+      "accroche": "Aminata est vendeuse dans une boutique de vêtements : elle range les rayons, plie les pulls et conseille les clients. Sur l'étiquette d'un pull, elle lit : 60 % coton.\n\nDans cette vidéo :\n• « pour cent » veut dire « sur 100 » : 60 % de coton, c'est 60 cases sur 100\n• le tout, c'est 100 % ; pour le reste, j'enlève : 100 − 60 = 40, donc 40 % de laine\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_comprendre&display=simple\n\n🦎 Épisode 66 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étiquettes de la vendeuse"
+        ],
+        [
+          "00:10",
+          "60 % coton : que veut dire « pour cent » ?"
+        ],
+        [
+          "00:28",
+          "Le reste : 40 % de laine"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "pourcentage",
+        "pour cent",
+        "sur 100",
+        "100 %",
+        "vendeuse",
+        "étiquette",
+        "vêtements",
+        "méduse",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Une écharpe contient 80 % de soie. Le reste, c'est de la laine. Quel pourcentage de laine ?",
+          "choix": [
+            "80 %",
+            "20 %",
+            "100 %"
+          ],
+          "reponse": 1,
+          "explication": "L'écharpe entière, c'est 100 %. 100 − 80 = 20 : il y a 20 % de laine. A donne la soie, et C donne toute l'écharpe !"
+        },
+        {
+          "t": "01:21",
+          "question": "Sur un tee-shirt, je lis : 100 % coton. Qu'est-ce que ça veut dire ?",
+          "choix": [
+            "tout en coton",
+            "il pèse 100 g",
+            "à moitié en coton"
+          ],
+          "reponse": 0,
+          "explication": "100 sur 100, c'est tout : il n'y a que du coton ! B confond avec une masse en grammes, et C, la moitié, ce serait 50 %."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-short",
+      "pas_avant": "2029-02-12",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_comprendre",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-pourcentage",
+      "fichier": "cm2/maths/ti-margo/66-cm2-pourcentage/eleveai-maths-margo-pe-cm2-pourcentage-short.mp4",
+      "miniature": "cm2/maths/ti-margo/66-cm2-pourcentage/eleveai-maths-margo-pe-cm2-pourcentage-short-miniature.png",
+      "titre": "La méduse : comprendre un pourcentage — CM2 #Shorts",
+      "accroche": "Regarde cette méduse : elle est presque toute en eau !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une pastèque contient environ 92 % d'eau. Quel pourcentage n'est pas de l'eau ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_comprendre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #pourcentages #cm2",
+      "tags": [
+        "pourcentage",
+        "pour cent",
+        "sur 100",
+        "100 %",
+        "vendeuse",
+        "étiquette",
+        "vêtements",
+        "méduse",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Regarde cette méduse : elle est presque toute en eau ! Son corps contient environ 95 % d'eau. Quel pourcentage n'est pas de l'eau ?",
+          "choix": [
+            "15 %",
+            "95 %",
+            "5 %"
+          ],
+          "reponse": 2,
+          "explication": "100 − 95 = 5 : seulement 5 % ! Avec A, le total ferait 95 + 15 = 110 %, et B, c'est l'eau."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-fraction",
+      "pas_avant": "2029-02-13",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_fraction_decimal",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/67-cm2-pourcentage-fraction/eleveai-maths-margo-pe-cm2-pourcentage-fraction-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/67-cm2-pourcentage-fraction/eleveai-maths-margo-pe-cm2-pourcentage-fraction-paysage-miniature.png",
+      "titre": "Les tablettes de l'informaticien : pourcentages et fractions — Ti Margo — épisode 67 · Maths CM2",
+      "accroche": "Loïc est informaticien : il répare les ordinateurs, installe des logiciels et dépanne les écoles. La batterie de cette tablette est à 50 % : c'est la moitié !\n\nDans cette vidéo :\n• 50 % = 50/100 = 1/2 = 0,5 : la moitié\n• 25 % = 1/4 = 0,25 : un quart ; 10 % = 1/10 = 0,1 : un dixième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_fraction_decimal&display=simple\n\n🦎 Épisode 67 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tablettes de l'informaticien"
+        ],
+        [
+          "00:10",
+          "50 % : la moitié"
+        ],
+        [
+          "00:22",
+          "25 % : un quart"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "pourcentage",
+        "fraction",
+        "nombre décimal",
+        "50 % = 1/2",
+        "25 % = 1/4",
+        "informaticien",
+        "batterie",
+        "iceberg",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Loïc installe un logiciel : 75 %, c'est déjà fait. Quelle fraction est déjà faite ?",
+          "choix": [
+            "1/4",
+            "7/5",
+            "3/4"
+          ],
+          "reponse": 2,
+          "explication": "75 = 3 × 25 : c'est 3 fois 25 %, donc 3/4 ! A, c'est ce qui reste à faire, et B recopie les chiffres 7 et 5 : c'est plus grand que 1 !"
+        },
+        {
+          "t": "01:25",
+          "question": "Le disque dur est rempli à 20 %. Quel nombre décimal est égal à 20 % ?",
+          "choix": [
+            "20",
+            "0,2",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "20 sur 100 : 20 centièmes, c'est 2 dixièmes, donc 0,2 ! A oublie « sur 100 », et C divise par 10 au lieu de 100."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-fraction-short",
+      "pas_avant": "2029-02-13",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_fraction_decimal",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-pourcentage-fraction",
+      "fichier": "cm2/maths/ti-margo/67-cm2-pourcentage-fraction/eleveai-maths-margo-pe-cm2-pourcentage-fraction-short.mp4",
+      "miniature": "cm2/maths/ti-margo/67-cm2-pourcentage-fraction/eleveai-maths-margo-pe-cm2-pourcentage-fraction-short-miniature.png",
+      "titre": "L'iceberg : pourcentages et fractions — CM2 #Shorts",
+      "accroche": "De cet iceberg, je ne vois que la pointe. Presque toute la glace est cachée sous l'eau !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 30 %, c'est quelle fraction ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_fraction_decimal&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #pourcentages #cm2",
+      "tags": [
+        "pourcentage",
+        "fraction",
+        "nombre décimal",
+        "50 % = 1/2",
+        "25 % = 1/4",
+        "informaticien",
+        "batterie",
+        "iceberg",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "De cet iceberg, je ne vois que la pointe. Presque toute la glace est cachée sous l'eau ! Environ 90 % de l'iceberg est sous l'eau. Quelle fraction ?",
+          "choix": [
+            "9/10",
+            "1/10",
+            "1/2"
+          ],
+          "reponse": 0,
+          "explication": "90 sur 100, c'est 9 sur 10 : 9/10 ! B, c'est la pointe que je vois, et C, ce serait 50 %."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-calculer",
+      "pas_avant": "2029-02-14",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_calculer",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/68-cm2-pourcentage-calculer/eleveai-maths-margo-pe-cm2-pourcentage-calculer-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/68-cm2-pourcentage-calculer/eleveai-maths-margo-pe-cm2-pourcentage-calculer-paysage-miniature.png",
+      "titre": "Les sièges de l'hôtesse de l'air : calculer un pourcentage — Ti Margo — épisode 68 · Maths CM2",
+      "accroche": "Mélanie est hôtesse de l'air : elle accueille les passagers, explique les consignes de sécurité et sert les repas. Son avion a 200 sièges.\n\nDans cette vidéo :\n• 50 % : je divise par 2 ; 25 % : je divise par 4 ; 10 % : je divise par 10\n• 75 %, c'est 3 fois le quart : 3 × 50 = 150 sièges sur 200\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_calculer&display=simple\n\n🦎 Épisode 68 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sièges de l'hôtesse de l'air"
+        ],
+        [
+          "00:10",
+          "50 % de 200 sièges"
+        ],
+        [
+          "00:22",
+          "25 % et 75 %"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer un pourcentage",
+        "pourcentage",
+        "moitié",
+        "quart",
+        "dixième",
+        "hôtesse de l'air",
+        "avion",
+        "tirs au but",
+        "football",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Mélanie sert 120 repas. 75 % sont des plats chauds. Combien de plats chauds ?",
+          "choix": [
+            "90",
+            "30",
+            "45"
+          ],
+          "reponse": 0,
+          "explication": "Un quart de 120 : 120 ÷ 4 = 30. Trois quarts : 3 × 30 = 90 plats chauds ! B s'arrête à un quart, et C calcule 120 − 75."
+        },
+        {
+          "t": "01:26",
+          "question": "Dans un petit avion, il y a 60 passagers. 10 % sont des enfants. Combien d'enfants ?",
+          "choix": [
+            "10",
+            "50",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "10 %, c'est un dixième : 60 ÷ 10 = 6 enfants ! A, ce serait 10 enfants sur 100 passagers, et B enlève 10."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-calculer-short",
+      "pas_avant": "2029-02-14",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_calculer",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-pourcentage-calculer",
+      "fichier": "cm2/maths/ti-margo/68-cm2-pourcentage-calculer/eleveai-maths-margo-pe-cm2-pourcentage-calculer-short.mp4",
+      "miniature": "cm2/maths/ti-margo/68-cm2-pourcentage-calculer/eleveai-maths-margo-pe-cm2-pourcentage-calculer-short-miniature.png",
+      "titre": "Les tirs au but : calculer un pourcentage — CM2 #Shorts",
+      "accroche": "Aujourd'hui, entraînement de tirs au but. Je tire 20 fois !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 30 tirs, et la gardienne en arrête 10 %. Combien de tirs arrêtés ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #pourcentages #cm2",
+      "tags": [
+        "calculer un pourcentage",
+        "pourcentage",
+        "moitié",
+        "quart",
+        "dixième",
+        "hôtesse de l'air",
+        "avion",
+        "tirs au but",
+        "football",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Aujourd'hui, entraînement de tirs au but. Je tire 20 fois ! Je marque 75 % de mes 20 tirs. Combien de buts ?",
+          "choix": [
+            "5",
+            "15",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "Un quart de 20 : 20 ÷ 4 = 5. Trois quarts : 3 × 5 = 15 buts ! A, c'est 25 %, et C, c'est 50 %."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-probleme",
+      "pas_avant": "2029-02-15",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_probleme",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/69-cm2-pourcentage-probleme/eleveai-maths-margo-pe-cm2-pourcentage-probleme-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/69-cm2-pourcentage-probleme/eleveai-maths-margo-pe-cm2-pourcentage-probleme-paysage-miniature.png",
+      "titre": "Les soldes du brocanteur : un problème de pourcentage — Ti Margo — épisode 69 · Maths CM2",
+      "accroche": "Thibault est brocanteur : il cherche de vieux objets, les nettoie et les revend. Aujourd'hui, il fait des soldes : sa lampe à 80 € baisse de 25 %.\n\nDans cette vidéo :\n• d'abord la réduction : 25 %, c'est un quart, et 80 ÷ 4 = 20 €\n• puis j'enlève la réduction : 80 − 20 = 60 €, c'est le nouveau prix\n• je relis la question : on me demande la partie, ou ce qui reste ?\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_probleme&display=simple\n\n🦎 Épisode 69 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les soldes du brocanteur"
+        ],
+        [
+          "00:10",
+          "Une lampe à 80 €, moins 25 %"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de pourcentage",
+        "réduction",
+        "soldes",
+        "nouveau prix",
+        "brocanteur",
+        "objets anciens",
+        "tortue luth",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Un fauteuil coûte 120 €. Thibault baisse le prix de 10 %. Quel est le nouveau prix ?",
+          "choix": [
+            "110 €",
+            "108 €",
+            "132 €"
+          ],
+          "reponse": 1,
+          "explication": "10 % de 120 €, c'est 120 ÷ 10 = 12 €. Puis 120 − 12 = 108 € ! A enlève 10 €, pas 10 %, et C ajoute la réduction !"
+        },
+        {
+          "t": "01:25",
+          "question": "Thibault a 60 vieux disques. Il en vend 75 %. Combien de disques lui reste-t-il ?",
+          "choix": [
+            "25",
+            "45",
+            "15"
+          ],
+          "reponse": 2,
+          "explication": "Il reste 25 % des disques : un quart de 60, 60 ÷ 4 = 15 disques ! A confond 25 % et 25 disques, et B donne les disques vendus."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-probleme-short",
+      "pas_avant": "2029-02-15",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-pourcentage-probleme",
+      "fichier": "cm2/maths/ti-margo/69-cm2-pourcentage-probleme/eleveai-maths-margo-pe-cm2-pourcentage-probleme-short.mp4",
+      "miniature": "cm2/maths/ti-margo/69-cm2-pourcentage-probleme/eleveai-maths-margo-pe-cm2-pourcentage-probleme-short-miniature.png",
+      "titre": "La tortue luth : un problème de pourcentage — CM2 #Shorts",
+      "accroche": "Chut ! Cette tortue luth vient de pondre 80 œufs dans le sable.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 70 œufs, et 10 % n'éclosent pas. Combien de bébés ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #pourcentages #cm2",
+      "tags": [
+        "problème de pourcentage",
+        "réduction",
+        "soldes",
+        "nouveau prix",
+        "brocanteur",
+        "objets anciens",
+        "tortue luth",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Chut ! Cette tortue luth vient de pondre 80 œufs dans le sable. Mais 25 % des œufs n'éclosent pas. Combien de bébés tortues sortent du nid ?",
+          "choix": [
+            "60",
+            "20",
+            "55"
+          ],
+          "reponse": 0,
+          "explication": "Un quart de 80 : 80 ÷ 4 = 20 œufs perdus. Puis 80 − 20 = 60 bébés ! B compte les œufs perdus, et C enlève 25 œufs, pas 25 %."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-defi",
+      "pas_avant": "2029-02-16",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/70-cm2-pourcentage-defi/eleveai-maths-margo-pe-cm2-pourcentage-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/70-cm2-pourcentage-defi/eleveai-maths-margo-pe-cm2-pourcentage-defi-paysage-miniature.png",
+      "titre": "Le sondage de l'enquêtrice : un défi de pourcentage — Ti Margo — épisode 70 · Maths CM2",
+      "accroche": "Leïla est enquêtrice : elle prépare des questions, interroge les gens et compte les réponses. Elle demande à 200 personnes comment elles vont au travail.\n\nDans cette vidéo :\n• le tout, c'est 100 % : 50 + 25 = 75, et il reste 25 % pour le vélo\n• 25 % de 200 personnes : 200 ÷ 4 = 50 personnes à vélo\n• si je connais un quart, je multiplie par 4 pour trouver le tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_defi&display=simple\n\n🦎 Épisode 70 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le sondage de l'enquêtrice"
+        ],
+        [
+          "00:23",
+          "Le reste : 25 % à vélo"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de pourcentage",
+        "pourcentage",
+        "sondage",
+        "sur 100",
+        "le tout",
+        "enquêtrice",
+        "fléchettes",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Leïla interroge 50 personnes. 30 préfèrent le thé. Quel pourcentage ?",
+          "choix": [
+            "30 %",
+            "80 %",
+            "60 %"
+          ],
+          "reponse": 2,
+          "explication": "Pour avoir 100 personnes, je double : 30 sur 50, c'est 60 sur 100, donc 60 % ! A oublie qu'il n'y a que 50 personnes, et B ajoute 30 et 50 !"
+        },
+        {
+          "t": "01:29",
+          "question": "Dans un autre sondage, 20 personnes répondent non. C'est 25 % de toutes les personnes interrogées. Combien de personnes en tout ?",
+          "choix": [
+            "80",
+            "5",
+            "45"
+          ],
+          "reponse": 0,
+          "explication": "20 personnes, c'est un quart. Le tout, c'est 4 quarts : 4 × 20 = 80 personnes ! B divise 20 par 4 : le tout serait plus petit que la partie ! Et C ajoute 20 et 25."
+        }
+      ],
+      "centres": [
+        "transports",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-pourcentage-defi-short",
+      "pas_avant": "2029-02-16",
+      "notionId": "pourcentage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "pourcentage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-pourcentage-defi",
+      "fichier": "cm2/maths/ti-margo/70-cm2-pourcentage-defi/eleveai-maths-margo-pe-cm2-pourcentage-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/70-cm2-pourcentage-defi/eleveai-maths-margo-pe-cm2-pourcentage-defi-short-miniature.png",
+      "titre": "Les fléchettes : un défi de pourcentage — CM2 #Shorts",
+      "accroche": "J'ai lancé 20 fléchettes, et 13 ont touché la cible !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 7 fléchettes réussies sur 10. Quel pourcentage ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=pourcentage&microId=pourcentage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #pourcentages #cm2",
+      "tags": [
+        "défi de pourcentage",
+        "pourcentage",
+        "sondage",
+        "sur 100",
+        "le tout",
+        "enquêtrice",
+        "fléchettes",
+        "pourcentages",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai lancé 20 fléchettes, et 13 ont touché la cible ! Quel pourcentage de réussite ?",
+          "choix": [
+            "13 %",
+            "65 %",
+            "26 %"
+          ],
+          "reponse": 1,
+          "explication": "Pour avoir 100, je multiplie 20 par 5. Donc je multiplie aussi 13 par 5 : 13 × 5 = 65, soit 65 % ! A, ce serait 13 sur 100, et C multiplie par 2 au lieu de 5."
+        }
+      ],
+      "centres": [
+        "transports",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle",
+      "pas_avant": "2029-02-17",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_comprendre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/71-cm2-echelle/eleveai-maths-margo-pe-cm2-echelle-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/71-cm2-echelle/eleveai-maths-margo-pe-cm2-echelle-paysage-miniature.png",
+      "titre": "Le plan de la cheffe de chantier : comprendre une échelle — Ti Margo — épisode 71 · Maths CM2",
+      "accroche": "Soraya est cheffe de chantier : elle lit les plans, organise les équipes et surveille la sécurité. Sur son plan, 1 cm représente 2 m en vrai.\n\nDans cette vidéo :\n• l'échelle dit ce que représente 1 cm du plan : ici, 2 m en vrai\n• un mur de 3 cm sur le plan mesure 6 m en vrai : tout est rapetissé pareil\n• attention à l'unité : des centimètres sur le plan, des mètres en vrai\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_comprendre&display=simple\n\n🦎 Épisode 71 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan de la cheffe de chantier"
+        ],
+        [
+          "00:22",
+          "Un mur de 3 cm"
+        ],
+        [
+          "00:36",
+          "Tout est rapetissé pareil"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "échelle",
+        "plan",
+        "1 cm représente",
+        "longueur réelle",
+        "cheffe de chantier",
+        "maison",
+        "tyrannosaure",
+        "dinosaure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Sur ce plan, 1 cm représente 2 m. Un couloir mesure 5 cm sur le plan. Et en vrai ?",
+          "choix": [
+            "10 m",
+            "7 m",
+            "10 cm"
+          ],
+          "reponse": 0,
+          "explication": "5 cm, c'est 5 fois 2 m : 5 × 2 = 10 m ! B ajoute 5 et 2, et C se trompe d'unité : dans un couloir de 10 cm, personne ne passe !"
+        },
+        {
+          "t": "01:31",
+          "question": "Sur un autre plan, 1 cm représente 5 m. Quelle phrase est vraie ?",
+          "choix": [
+            "le plan mesure 5 m",
+            "1 cm sur le plan, 5 m en vrai",
+            "1 cm en vrai, 5 m sur le plan"
+          ],
+          "reponse": 1,
+          "explication": "Petit sur le plan, grand en vrai ! A parle de la taille de la feuille : l'échelle ne dit pas ça. Et C dit tout à l'envers."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-short",
+      "pas_avant": "2029-02-17",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_comprendre",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-echelle",
+      "fichier": "cm2/maths/ti-margo/71-cm2-echelle/eleveai-maths-margo-pe-cm2-echelle-short.mp4",
+      "miniature": "cm2/maths/ti-margo/71-cm2-echelle/eleveai-maths-margo-pe-cm2-echelle-short-miniature.png",
+      "titre": "Le tyrannosaure : comprendre une échelle — CM2 #Shorts",
+      "accroche": "Voici mon tyrannosaure. Sur ma figurine, 1 cm représente 2 m !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : à la même échelle, mon diplodocus mesure 13 cm. Et le vrai ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_comprendre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #échelle #cm2",
+      "tags": [
+        "échelle",
+        "plan",
+        "1 cm représente",
+        "longueur réelle",
+        "cheffe de chantier",
+        "maison",
+        "tyrannosaure",
+        "dinosaure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Voici mon tyrannosaure. Sur ma figurine, 1 cm représente 2 m ! Ma figurine mesure 6 cm. Quelle était la longueur du vrai tyrannosaure ?",
+          "choix": [
+            "8 m",
+            "12 cm",
+            "12 m"
+          ],
+          "reponse": 2,
+          "explication": "6 fois 2 m : 6 × 2 = 12 m, aussi long qu'un bus ! A ajoute 6 et 2, et B se trompe d'unité."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-en-vrai",
+      "pas_avant": "2029-02-18",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_distance_reelle",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/72-cm2-echelle-en-vrai/eleveai-maths-margo-pe-cm2-echelle-en-vrai-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/72-cm2-echelle-en-vrai/eleveai-maths-margo-pe-cm2-echelle-en-vrai-paysage-miniature.png",
+      "titre": "Les visites de l'agent immobilier : calculer une distance réelle — Ti Margo — épisode 72 · Maths CM2",
+      "accroche": "Mehdi est agent immobilier : il fait visiter les maisons, prend des photos et aide les gens à trouver leur logement. Un client demande : quelle est la longueur du jardin, en vrai ?\n\nDans cette vidéo :\n• je mesure sur le plan : 7 cm, et 1 cm représente 3 m\n• je multiplie : 7 × 3 = 21, le jardin mesure 21 m\n• je réponds avec la bonne unité : des centimètres sur le plan, des mètres en vrai\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_distance_reelle&display=simple\n\n🦎 Épisode 72 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les visites de l'agent immobilier"
+        ],
+        [
+          "00:10",
+          "Mesurer sur le plan : 7 cm"
+        ],
+        [
+          "00:23",
+          "7 × 3 = 21 m"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "échelle",
+        "distance réelle",
+        "plan",
+        "carte",
+        "multiplier",
+        "agent immobilier",
+        "jardin",
+        "spéléologie",
+        "grotte",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Sur la carte du quartier, 1 cm représente 200 m. L'école est à 4 cm de la maison. Quelle distance, en vrai ?",
+          "choix": [
+            "204 m",
+            "800 m",
+            "50 m"
+          ],
+          "reponse": 1,
+          "explication": "4 × 200 = 800 m ! A ajoute 4, et C divise : 1 cm fait déjà 200 m, alors 50 m, c'est trop petit !"
+        },
+        {
+          "t": "01:29",
+          "question": "Sur le plan de la maison, 1 cm représente 2 m. Le salon mesure 3,5 cm. Et en vrai ?",
+          "choix": [
+            "7 m",
+            "5,5 m",
+            "6 m"
+          ],
+          "reponse": 0,
+          "explication": "3 cm, c'est 6 m, et un demi-centimètre, 1 m. En tout, 7 m ! B ajoute 2, et C oublie le demi-centimètre !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-en-vrai-short",
+      "pas_avant": "2029-02-18",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_distance_reelle",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-echelle-en-vrai",
+      "fichier": "cm2/maths/ti-margo/72-cm2-echelle-en-vrai/eleveai-maths-margo-pe-cm2-echelle-en-vrai-short.mp4",
+      "miniature": "cm2/maths/ti-margo/72-cm2-echelle-en-vrai/eleveai-maths-margo-pe-cm2-echelle-en-vrai-short-miniature.png",
+      "titre": "La spéléologie : calculer une distance réelle — CM2 #Shorts",
+      "accroche": "Casque, lampe, et plan de la grotte : je pars explorer sous la terre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une autre galerie mesure 9 cm sur le même plan. Et en vrai ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_distance_reelle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #échelle #cm2",
+      "tags": [
+        "échelle",
+        "distance réelle",
+        "plan",
+        "carte",
+        "multiplier",
+        "agent immobilier",
+        "jardin",
+        "spéléologie",
+        "grotte",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Casque, lampe, et plan de la grotte : je pars explorer sous la terre ! Sur mon plan, 1 cm représente 20 m. La galerie mesure 7 cm. Et en vrai ?",
+          "choix": [
+            "27 m",
+            "14 m",
+            "140 m"
+          ],
+          "reponse": 2,
+          "explication": "7 × 20 = 140 m ! A ajoute 20 et 7, et B calcule 7 fois 2, et oublie le zéro."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-sur-le-plan",
+      "pas_avant": "2029-02-19",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_distance_plan",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/73-cm2-echelle-sur-le-plan/eleveai-maths-margo-pe-cm2-echelle-sur-le-plan-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/73-cm2-echelle-sur-le-plan/eleveai-maths-margo-pe-cm2-echelle-sur-le-plan-paysage-miniature.png",
+      "titre": "Les terrains de la géomètre : calculer une distance sur un plan — Ti Margo — épisode 73 · Maths CM2",
+      "accroche": "Fanny est géomètre : elle mesure les terrains, plante des repères et dessine les plans. Ce terrain mesure 40 m de long, et sur son plan, 1 cm représente 10 m.\n\nDans cette vidéo :\n• du vrai vers le plan, je divise : 40 ÷ 10 = 4 cm\n• la largeur de 25 m : 25 ÷ 10 = 2,5 cm\n• je réponds en centimètres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_distance_plan&display=simple\n\n🦎 Épisode 73 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les terrains de la géomètre"
+        ],
+        [
+          "00:20",
+          "40 ÷ 10 = 4 cm"
+        ],
+        [
+          "00:32",
+          "La largeur : 2,5 cm"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "échelle",
+        "distance sur le plan",
+        "plan",
+        "carte",
+        "diviser",
+        "géomètre",
+        "terrain",
+        "ours polaire",
+        "banquise",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Une route mesure 600 m. Sur la carte, 1 cm représente 100 m. Quelle longueur sur la carte ?",
+          "choix": [
+            "60 cm",
+            "500 cm",
+            "6 cm"
+          ],
+          "reponse": 2,
+          "explication": "Dans 600 m, il y a 6 fois 100 m : 600 ÷ 100 = 6 cm ! A divise par 10 seulement, et B soustrait : avec 500 cm, la carte serait immense !"
+        },
+        {
+          "t": "01:29",
+          "question": "Un mur mesure 30 m. Sur le plan, 1 cm représente 4 m. Quelle longueur sur le plan ?",
+          "choix": [
+            "26 cm",
+            "7,5 cm",
+            "120 cm"
+          ],
+          "reponse": 1,
+          "explication": "30 ÷ 4 = 7,5 cm, et je vérifie : 7,5 × 4 = 30. A soustrait, et C multiplie, alors que sur un plan, c'est plus petit !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-sur-le-plan-short",
+      "pas_avant": "2029-02-19",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_distance_plan",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-echelle-sur-le-plan",
+      "fichier": "cm2/maths/ti-margo/73-cm2-echelle-sur-le-plan/eleveai-maths-margo-pe-cm2-echelle-sur-le-plan-short.mp4",
+      "miniature": "cm2/maths/ti-margo/73-cm2-echelle-sur-le-plan/eleveai-maths-margo-pe-cm2-echelle-sur-le-plan-short-miniature.png",
+      "titre": "L'ours polaire : calculer une distance sur un plan — CM2 #Shorts",
+      "accroche": "Pour trouver à manger, cet ours polaire a marché 30 km sur la glace !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le lendemain, l'ours marche 45 km. Combien de centimètres sur la même carte ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_distance_plan&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #échelle #cm2",
+      "tags": [
+        "échelle",
+        "distance sur le plan",
+        "plan",
+        "carte",
+        "diviser",
+        "géomètre",
+        "terrain",
+        "ours polaire",
+        "banquise",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour trouver à manger, cet ours polaire a marché 30 km sur la glace ! Sur ma carte, 1 cm représente 5 km. Quelle longueur dois-je dessiner pour 30 km ?",
+          "choix": [
+            "6 cm",
+            "150 cm",
+            "25 cm"
+          ],
+          "reponse": 0,
+          "explication": "30 ÷ 5 = 6 cm ! B multiplie : 150 cm, un mètre et demi, ça ne tient pas sur ma carte ! Et C soustrait."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-defi",
+      "pas_avant": "2029-02-20",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/74-cm2-echelle-defi/eleveai-maths-margo-pe-cm2-echelle-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/74-cm2-echelle-defi/eleveai-maths-margo-pe-cm2-echelle-defi-paysage-miniature.png",
+      "titre": "Les fouilles de l'archéologue : un défi d'échelle — Ti Margo — épisode 74 · Maths CM2",
+      "accroche": "Idir est archéologue : il creuse la terre, nettoie de très vieux objets et dessine tout sur un plan. Sur son plan, 1 cm représente 5 m.\n\nDans cette vidéo :\n• du plan vers le vrai, je multiplie ; du vrai vers le plan, je divise\n• un trajet de 3 cm, puis 4 cm : 3 + 4 = 7 cm, et 7 × 5 = 35 m\n• échelle perdue : un mur de 8 m mesure 4 cm, et 8 ÷ 4 = 2, donc 1 cm représente 2 m\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_defi&display=simple\n\n🦎 Épisode 74 de Ti Margo d'EleveAI en CM2, série « Les pourcentages et les échelles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fouilles de l'archéologue"
+        ],
+        [
+          "00:22",
+          "Un trajet de 7 cm"
+        ],
+        [
+          "00:36",
+          "Retrouver l'échelle"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi d'échelle",
+        "échelle",
+        "plan",
+        "carte",
+        "multiplier ou diviser",
+        "archéologue",
+        "fouilles",
+        "gnous",
+        "savane",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Sur une carte, 1 cm représente 50 m. Un chemin mesure 6 cm, puis encore 4 cm. Quelle distance en vrai ?",
+          "choix": [
+            "500 m",
+            "60 m",
+            "300 m"
+          ],
+          "reponse": 0,
+          "explication": "6 + 4 = 10 cm, et 10 × 50 = 500 m ! B ajoute 10 et 50, et C ne compte que les 6 cm du premier morceau !"
+        },
+        {
+          "t": "01:37",
+          "question": "Un temple de 24 m mesure 8 cm sur le plan. Que représente 1 cm ?",
+          "choix": [
+            "16 m",
+            "192 m",
+            "3 m"
+          ],
+          "reponse": 2,
+          "explication": "Je partage 24 m en 8 : 24 ÷ 8 = 3, donc 1 cm représente 3 m ! A soustrait, et B multiplie : 1 cm serait plus long que tout le temple !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-pe-cm2-echelle-defi-short",
+      "pas_avant": "2029-02-20",
+      "notionId": "echelle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "echelle_defi",
+      "type": "short",
+      "renvoie_vers": "margo-pe-cm2-echelle-defi",
+      "fichier": "cm2/maths/ti-margo/74-cm2-echelle-defi/eleveai-maths-margo-pe-cm2-echelle-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/74-cm2-echelle-defi/eleveai-maths-margo-pe-cm2-echelle-defi-short-miniature.png",
+      "titre": "Les gnous : un défi d'échelle — CM2 #Shorts",
+      "accroche": "Chaque année, ces gnous font un immense voyage pour trouver de l'herbe fraîche !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur une autre carte, 1 cm représente 200 km. Combien de centimètres pour 800 km ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=echelle&microId=echelle_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #échelle #cm2",
+      "tags": [
+        "défi d'échelle",
+        "échelle",
+        "plan",
+        "carte",
+        "multiplier ou diviser",
+        "archéologue",
+        "fouilles",
+        "gnous",
+        "savane",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Chaque année, ces gnous font un immense voyage pour trouver de l'herbe fraîche ! Sur ma carte, 1 cm représente 100 km. L'aller mesure 4,5 cm, et le retour 3,5 cm. Quelle distance en tout, en vrai ?",
+          "choix": [
+            "108 km",
+            "800 km",
+            "450 km"
+          ],
+          "reponse": 1,
+          "explication": "4,5 + 3,5 = 8 cm, et 8 × 100 = 800 km ! A ajoute 100 et 8, et C ne compte que l'aller."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
     }
   ]
 }

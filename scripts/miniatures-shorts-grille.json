@@ -11486,5 +11486,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-pe-cm2-pourcentage-short": {
+    "question": [
+      "95 % d'eau,",
+      "et le reste :"
+    ],
+    "accroche": "QUEL POURCENTAGE ?",
+    "calcul": [
+      [
+        "15 % ?",
+        "jaune",
+        110
+      ],
+      [
+        "95 % ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 % ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-pourcentage-fraction-short": {
+    "question": [
+      "90 % de l'iceberg",
+      "sous l'eau :"
+    ],
+    "accroche": "QUELLE FRACTION ?",
+    "calcul": [
+      [
+        "9 dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 dixième ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 demi ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-pourcentage-calculer-short": {
+    "question": [
+      "20 tirs,",
+      "75 % de buts :"
+    ],
+    "accroche": "COMBIEN DE BUTS ?",
+    "calcul": [
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-pourcentage-probleme-short": {
+    "question": [
+      "80 œufs,",
+      "25 % n'éclosent pas :"
+    ],
+    "accroche": "COMBIEN DE BÉBÉS ?",
+    "calcul": [
+      [
+        "60 ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "55 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-pourcentage-defi-short": {
+    "question": [
+      "13 fléchettes",
+      "réussies sur 20 :"
+    ],
+    "accroche": "QUEL POURCENTAGE ?",
+    "calcul": [
+      [
+        "13 % ?",
+        "jaune",
+        110
+      ],
+      [
+        "65 % ?",
+        "jaune",
+        110
+      ],
+      [
+        "26 % ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-echelle-short": {
+    "question": [
+      "1 cm → 2 m,",
+      "figurine de 6 cm :"
+    ],
+    "accroche": "ET EN VRAI ?",
+    "calcul": [
+      [
+        "8 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-echelle-en-vrai-short": {
+    "question": [
+      "1 cm → 20 m,",
+      "galerie de 7 cm :"
+    ],
+    "accroche": "ET EN VRAI ?",
+    "calcul": [
+      [
+        "27 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "14 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "140 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-echelle-sur-le-plan-short": {
+    "question": [
+      "1 cm → 5 km,",
+      "pour 30 km :"
+    ],
+    "accroche": "COMBIEN DE CM ?",
+    "calcul": [
+      [
+        "6 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "150 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "25 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-pe-cm2-echelle-defi-short": {
+    "question": [
+      "1 cm → 100 km,",
+      "4,5 cm puis 3,5 cm :"
+    ],
+    "accroche": "COMBIEN DE KM ?",
+    "calcul": [
+      [
+        "108 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "800 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "450 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
