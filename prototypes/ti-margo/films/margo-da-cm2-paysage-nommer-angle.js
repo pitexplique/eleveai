@@ -95,7 +95,7 @@ FILMS['nommer-angle']=function(outils){
   const m0=M('00-accroche'), m1=M('01-sommet'), m2=M('02-ecrire'), m3=M('03-cotes'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Hugo')-.08;
   /* la route R → S → T (sommet S) sur la grande carte ; dans l'accroche, la petite carte à droite */
-  const RST=[[140,600],[520,170],[960,560]], petite=P=>P.map(([x,y])=>[620+(x-60)*.5,150+y*.5]);
+  const RST=[[140,600],[520,170],[960,560]], petite=P=>P.map(([x,y])=>[600+(x-60)*.46,160+y*.46]);   /* la petite carte, loin du cadre droit */
   const EFG=[[-40,560],[200,160],[440,540]], KLN=[[-40,250],[230,560],[460,270]];
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA82P(c,T,t,txt,x,y,taille,coul,o);
@@ -110,39 +110,39 @@ FILMS['nommer-angle']=function(outils){
     if(T>=q2){ question2(c,T,et); tab.maj(); return; }
     if(T>=q1){ question1(c,T,et); tab.maj(); return; }
     if(T>=l1){ /* 01 à 03 : la grande carte, la route R S T */
-      carteDA82P(c,-100,30,1260,670); const [R,S,Tt]=RST, en2=T>=l2, en3=T>=l3;
+      carteDA82P(c,-80,24,1205,660); const [R,S,Tt]=RST, en2=T>=l2, en3=T>=l3;
       if(en3){ /* les côtés : deux demi-droites qui partent de S, vers R et vers T (et continuent) */
         for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<m3('côtés')) continue; const on=T>=t, Q=[S[0]+(P[0]-S[0])*1.12,S[1]+(P[1]-S[1])*1.12]; c.strokeStyle=on?'#ffd43b':'rgba(255,212,59,.0)'; c.lineWidth=22; c.lineCap='round'; if(on){ c.beginPath(); c.moveTo(...S); c.lineTo(...Q); c.stroke(); } } }
       routeDA82P(c,RST); arcDA82P(c,S,R,Tt,70,{lueur:!en2&&T>=m1('angle')&&T<m1("L'avion")?1:0});
       if(en3){ for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<t) continue; const Q=[S[0]+(P[0]-S[0])*1.12,S[1]+(P[1]-S[1])*1.12]; c.strokeStyle='#c2255c'; c.lineWidth=9; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); } }
       sommetDA82P(c,S,T,en2?m2('milieu'):m1('S'));
-      lettreDA82P(c,'R',R[0]-60,R[1]-30); lettreDA82P(c,'S',S[0],S[1]-64,{lueur:en2&&T>=m2('milieu')?1:0}); lettreDA82P(c,'T',Tt[0]+50,Tt[1]-40);
+      lettreDA82P(c,'R',R[0]-60,R[1]-30); lettreDA82P(c,'S',S[0],S[1]-78,{lueur:en2&&T>=m2('milieu')?1:0}); lettreDA82P(c,'T',Tt[0]+50,Tt[1]-40);
       if(!en2){ const [p,t]=surRouteDA82P(RST,.4+entreE(T,l1,m1('S'))); avionDA82P(c,...p,t,.9); et(m1('sommet'),'le sommet : S',830,110,54,VERT,{lueur:1}); }
       else if(!en3){ const tR=lettreN('02-ecrire','R'), u=entreE(T,tR-.1,lettreN('02-ecrire','T')+.4); cartonNomDA82P(c,T,m2('lettres')-.2,'RST',850,150,90,{u,milieu:T>=m2('milieu')?'#e8590c':null,lueur:T>=m2('milieu')?1:0});
-        et(m2('sommet'),'au milieu : le sommet',550,430,36,'#e8590c'); }
+        et(m2('sommet'),'au milieu : le sommet',550,470,36,'#e8590c');   /* loin des deux traits de la route */ }
       else { et(m3('R'),'[SR)',200,330,54,ROSE); et(m3('T'),'[ST)',860,300,54,ROSE); et(m3('sommet'),'ils partent du sommet',520,630,46,BLEU); }
       tab.maj(); return; }
     /* l'accroche : le poste de pilotage, Hugo, sa carte */
     cockpitDA82P(c,T); hugoDA82P(c,250,520,1.15); tableauBordDA82P(c);
-    if(T>=m0('carte')){ carteDA82P(c,600,120,540,360); const P=petite(RST); const u=T<m0('décolle')?0:T<m0('tourne')?entreE(T,m0('décolle'),m0('tourne')+.2):1+entreE(T,m0('tourne')+.2,m0('T')+.3);
+    if(T>=m0('carte')){ carteDA82P(c,590,130,520,350); const P=petite(RST); const u=T<m0('décolle')?0:T<m0('tourne')?entreE(T,m0('décolle'),m0('tourne')+.2):1+entreE(T,m0('tourne')+.2,m0('T')+.3);
       if(T>=m0('décolle')) routeDA82P(c,P,{u,lw:7}); const [p,t]=surRouteDA82P(P,u); if(T>=m0('décolle')) avionDA82P(c,...p,t,.6);
       if(T>=m0('R')) lettreDA82P(c,'R',P[0][0]-6,P[0][1]-36,{taille:42}); if(T>=m0('S')) lettreDA82P(c,'S',P[1][0],P[1][1]-40,{taille:42}); if(T>=m0('T')) lettreDA82P(c,'T',P[2][0]+36,P[2][1]+10,{taille:42}); }
-    et(m0('Hugo'),'Hugo',250,60,56,BLEU); et(m0('pilote'),"pilote d'avion",870,60,52,ORANGE);
+    et(m0('Hugo'),'Hugo',250,72,56,BLEU); et(m0('pilote'),"pilote d'avion",765,72,44,ORANGE);   /* loin du haut, entre les montants */
     tab.maj();
   }
   /* Q1 : E, F, G ; l'arc au point F → C EFG */
-  function question1(c,T,et){ const enR=T>=r1; carteDA82P(c,-100,30,610,670); const [E,F,G]=EFG;
+  function question1(c,T,et){ const enR=T>=r1; carteDA82P(c,-80,24,590,660); const [E,F,G]=EFG;
     const u=enR?2:T<n1('décolle')?0:T<n1('tourne')?entreE(T,n1('décolle'),n1('tourne')+.2):1+entreE(T,n1('tourne')+.2,n1('G')+.3);
     routeDA82P(c,EFG,{u}); if(T>=n1('F')) arcDA82P(c,F,E,G,60); const [p,t]=surRouteDA82P(EFG,u); if(!enR&&T>=n1('décolle')) avionDA82P(c,...p,t,.7);
     lettreDA82P(c,'E',E[0]+10,E[1]+64); lettreDA82P(c,'F',F[0],F[1]-62,{lueur:enR&&T>=p1('F')?.6+.4*Math.sin(T*8):0}); lettreDA82P(c,'G',G[0]-6,G[1]+64);
-    if(!enR){ et(n1('virage'),`le nom du virage${NBSP}?`,210,640,38,ROSE); return; }
+    if(!enR){ et(n1('virage'),`le nom du virage${NBSP}?`,201,640,34,ROSE);   /* à égale distance de E et de G */ return; }
     sommetDA82P(c,F,T,p1('F'));
     cartonNomDA82P(c,T,p1('sommet'),'EFG',30,165,70,{milieu:'#e8590c',lueur:1});
-    et(lettre('04b-reponse','A')+.1,'✗ A : sommet G',200,560,42,ROUGE);
-    et(lettre('04b-reponse','B')+.1,'✗ B : sommet E',200,640,42,ROUGE);
+    et(lettre('04b-reponse','A')+.1,'✗ A : sommet G',200,552,42,ROUGE);
+    et(lettre('04b-reponse','B')+.1,'✗ B : sommet E',200,630,42,ROUGE);   /* loin du bas de la carte */
   }
   /* Q2 : l'angle KLN (sommet L) ; un autre nom → A NLK (l'avion refait la route dans l'autre sens) */
-  function question2(c,T,et){ const enR=T>=r2; carteDA82P(c,-100,30,610,670); const [K,L,N]=KLN;
+  function question2(c,T,et){ const enR=T>=r2; carteDA82P(c,-80,24,590,660); const [K,L,N]=KLN;
     routeDA82P(c,KLN,{coul:'#1c7ed6'}); arcDA82P(c,L,K,N,60);
     lettreDA82P(c,'K',K[0]-8,K[1]+66); lettreDA82P(c,'L',L[0]+62,L[1]-8,{lueur:enR&&T>=p2('L',2)?.6+.4*Math.sin(T*8):0}); lettreDA82P(c,'N',N[0]+8,N[1]+66);
     if(!enR){ cartonNomDA82P(c,T,lettreN('05-question','K'),'KLN',230,130,70); return; }
@@ -151,7 +151,7 @@ FILMS['nommer-angle']=function(outils){
     if(T<p2('même')) cartonNomDA82P(c,T,lettreN('05b-reponse','N'),'NLK',230,130,70,{u:entreE(T,lettreN('05b-reponse','N')-.1,lettreN('05b-reponse','K')+.4)});
     else { c.save(); c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(-40,70,500,130,22); c.fill(); c.stroke(); c.restore();
       nomAngleDA82P(c,'KLN',90,148,66,{milieu:'#e8590c'}); ecrire(c,'=',210,150,66,'#212529'); nomAngleDA82P(c,'NLK',330,148,66,{milieu:'#e8590c'}); }
-    et(p2('changé'),'✗ B, C : le sommet a changé',200,636,36,ROUGE);
+    et(p2('changé'),'✗ B, C : le sommet a changé',215,636,34,ROUGE);   /* dans la carte, même en grossissant */
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
