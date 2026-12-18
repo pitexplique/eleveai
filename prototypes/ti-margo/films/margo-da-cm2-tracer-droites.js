@@ -93,7 +93,7 @@ FILMS['tracer-droites']=function(outils){
     if(T>=tB){ codeFA(c,[XB,Y],[XB-80,Y],[XB,Y-80],{t:36}); ecartDA78(c,[XB+50,Y-8],[XB+50,YP+8],{coul:'#ffc078'}); craieTDA78(c,[XB,Y],[XB,YP],{lw:4,coul:'rgba(255,255,255,.5)'}); c.save(); c.translate(XB+86,(Y+YP)/2); c.rotate(-Math.PI/2); ecrire(c,'5 m',0,0,46,'#ffc078'); c.restore(); pointDA78(c,...P2,'',{coul:'#fff',lueur:T<mr('relie')?1:0}); }
     if(T>=mr('relie')) craieTDA78(c,P1,P2,{u:entreE(T,mr('relie'),mr('points')+.3),coul:'#ffd43b'});
     et(mr('écart'),`même écart${NBSP}: 5 m`,528,170,52,VERT); et(mr('parallèle'),'parallèle !',528,420,52,VERT,{lueur:1});
-    if(T>=mr('joue')){ const v=lisse(T,mr('joue'),com-.2); balleDA78(c,200+600*v,420-160*Math.sin(v*Math.PI)); }
+    if(T>=mr('joue')){ const v=lisse(entreE(T,mr('joue'),com-.2)); balleDA78(c,200+600*v,420-160*Math.sin(v*Math.PI)); }
     tab.maj();
   }
 

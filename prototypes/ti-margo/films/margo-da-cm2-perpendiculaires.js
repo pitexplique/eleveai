@@ -81,7 +81,7 @@ FILMS['perpendiculaires']=function(outils){
     if(!enR){ et(mq('Comment'),`comment sont-ils${NBSP}?`,528,660,46,ROSE,{lueur:1}); tab.maj(); return; }
     if(T>=mr('angle')) codeFA(c,Cn,[XG+100,YB],[XG,YB-100],{t:46,u:entreE(T,mr('angle'),mr('angle')+.5)});
     et(mr('droit'),'angle droit',540,515,48,VERT); et(mr('perpendiculaires'),'perpendiculaires',528,658,52,VERT,{lueur:1});
-    if(T>=mr('passe')){ const v=lisse(T,mr('passe'),mr('poteaux')+.4); ballonDA77(c,180+350*v,560-420*v+120*v*v,-1.2+3*v,1); }
+    if(T>=mr('passe')){ const v=lisse(entreE(T,mr('passe'),mr('poteaux')+.4)); ballonDA77(c,180+350*v,560-420*v+120*v*v,-1.2+3*v,1); }
     tab.maj();
   }
 
