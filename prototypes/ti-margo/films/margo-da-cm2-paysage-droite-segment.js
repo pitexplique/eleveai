@@ -159,10 +159,10 @@ FILMS['droite-segment']=function(outils){
       c.fillStyle='#8a5a2b'; c.beginPath(); c.moveTo(420,600); c.lineTo(440,560); c.lineTo(1100,560); c.lineTo(1120,600); c.fill(); c.fillRect(470,600,26,120); c.fillRect(1044,600,26,120);
       c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(430,555); c.lineTo(470,95); c.lineTo(1110,95); c.lineTo(1100,555); c.closePath(); c.fill(); c.stroke();
       caseBDDA75P(c,480,130,.68,{lueur:T>=m0('traits')?Math.min(1,(T-m0('traits'))*2):0});
-      const o=lisse(T,m0('Mei'),m0('Mei')+1); persoDA75P(c,175,712,1,{peau:'#f1c27d',cheveux:'#111',coupe:'long',haut:'#7048e8',bas:'#343a40',mains:[[-70,-250],[110+150*o,-330-60*o]]});
+      const o=lisse(entreE(T,m0('Mei'),m0('Mei')+1)); persoDA75P(c,175,712,1,{peau:'#f1c27d',cheveux:'#111',coupe:'long',haut:'#7048e8',bas:'#343a40',mains:[[-70,-250],[110+150*o,-330-60*o]]});
       c.save(); c.translate(212,262); c.rotate(-1.05); c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=3; c.beginPath(); c.rect(-40,-7,72,14); c.fill(); c.stroke(); c.fillStyle='#f8c291'; c.beginPath(); c.moveTo(32,-7); c.lineTo(48,0); c.lineTo(32,7); c.fill(); c.restore();
       c.save(); c.translate(175+110+150*o,712-330-60*o); c.rotate(.5); c.fillStyle='#4dabf7'; c.fillRect(-6,-60,12,60); c.fillStyle='#212529'; c.beginPath(); c.moveTo(-6,0); c.lineTo(0,16); c.lineTo(6,0); c.fill(); c.restore();
-      et(m0('Mei'),'Mei',175,62,58,BLEU); et(m0('dessinatrice'),'dessinatrice de BD',760,650,52,VERT); et(m0('traits'),'des traits droits !',760,48,48,ORANGE);
+      et(m0('Mei'),'Mei',175,62,58,BLEU); et(m0('dessinatrice'),'dessinatrice de BD',175,152,46,VERT); et(m0('traits'),'des traits droits !',760,48,48,ORANGE);
     }
     tab.maj();
   }
