@@ -117,8 +117,8 @@ FILMS['ajouter-angles']=function(outils){
   }
 
   const qd=dit('01-question');
-  const phraseQ=[phraseE('1 quart de tour = 1 angle droit.',[mq('Un'),mq('quart'),mq('de'),mq('tour'),mq("c'est"),mq('un',2),mq('angle'),mq('droit')]),
-    phraseE(`Combien d'angles droits dans 1 tour et demi${NBSP}?`,[mq('Combien'),mq("d'angles"),mq('droits'),mq('dans'),mq('un',3),mq('tour',2),mq('et'),mq('demi')])];
+  const phraseQ=[phraseE('1 quart de tour =',[mq('Un'),mq('quart'),mq('de'),mq('tour'),mq("c'est")]),phraseE(`1${NBSP}angle droit.`,[mq('un',2),mq('droit')]),
+    phraseE("Combien d'angles",[mq('Combien'),mq("d'angles")]),phraseE('droits dans',[mq('droits'),mq('dans')]),phraseE(`1${NBSP}tour et demi${NBSP}?`,[mq('un',3),mq('et'),mq('demi')])];
   const rep=[phraseE('4 + 2 = 6',[mr('quatre',2),mr('plus'),mr('deux',2),mr('six'),mr('six')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   poserMiniature(outils,q-.3,`Un tour et demi&nbsp;:<br>combien d'angles droits${NBSP}?`,ardoiseMini([["1 tour","#74c0fc"],["+ 1 demi-tour","#ffc078"]]));
