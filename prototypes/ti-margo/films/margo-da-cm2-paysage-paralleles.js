@@ -118,7 +118,7 @@ FILMS['paralleles']=function(outils){
       const cm=(x,txt,t)=>{ if(T<t) return; ecartDA76P(c,[x,YH+10],[x,Y(x)-10],{coul:'#1c7ed6',lw:6}); c.save(); c.translate(x+30,(YH+Y(x))/2); c.rotate(-Math.PI/2); ecrire(c,txt,0,0,38,'#1c7ed6'); c.restore(); };
       cm(XG,'4 cm',n2('quatre')); cm(XD,'3 cm',n2('trois'));
       if(!rep){ et(n2('Sont-elles'),`parallèles${NBSP}?`,195,470,58,ROSE,{lueur:1}); }
-      else { if(T>=p2('prolonge')) ligneD(140,140+(XC+20-140)*lisse(T,p2('prolonge'),p2('couper')),1); if(T>=p2('couper')) pointDA76P(c,XC,YH,'',{lueur:1});
+      else { if(T>=p2('prolonge')) ligneD(140,140+(XC+20-140)*lisse(entreE(T,p2('prolonge'),p2('couper'))),1); if(T>=p2('couper')) pointDA76P(c,XC,YH,'',{lueur:1});
         et(p2('diminue'),"l'écart diminue",195,425,44,ORANGE); et(p2('oublie'),['✗ A : une droite continue','en dehors de la feuille'],195,525,36,ROUGE); et(p2('C'),['✗ C : bien droites,','elles se coupent quand même'],195,640,36,ROUGE); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const Y1=110, Y2=270; c.fillStyle='#868e96'; c.fillRect(-120,0,640,720); railsDA76P(c,-110,500,Y1,Y2,{lueur:!rep&&T>=n1('rails')&&T<n1('Que')?1:0});
@@ -135,9 +135,9 @@ FILMS['paralleles']=function(outils){
       if(T>=m3('travers')){ c.save(); c.globalAlpha=.9; regleVDA76P(c,760,Y1-90,Y2+30,{coul:'#ffc9c9',bord:'#c92a2a',a:.45}); c.restore(); marqueFA(c,1075,560,false,{s:50}); et(m3('travers'),'de travers',850,560,46,ROUGE); }
       if(T>=m3('fausse')) et(m3('fausse'),'mesure fausse !',850,650,46,ROUGE);
     } else if(T>=l2){
-      const Y1=230, Y2=450, k=lisse(T,l2,l2+1.2);
+      const Y1=230, Y2=450, k=lisse(entreE(T,l2,l2+1.2));
       if(k<1){ c.save(); c.globalAlpha=1-k; railsDA76P(c,-120,1180,Y1,Y2); c.restore(); }
-      for(const y of [Y1,Y2]) traitDA76P(c,[150,y],[910,y],'droite',{coul:'#ffc078',lw:10,loin:200,u:k});
+      for(const y of [Y1,Y2]) traitDA76P(c,[150,y],[910,y],'droite',{coul:'#ffc078',lw:10,loin:140,u:k});
       for(const x of [30,530,1030]) ecartDA76P(c,[x,Y1+12],[x,Y2-12],{coul:'#adb5bd',lw:5});
       et(m2('coupent'),'elles ne se coupent jamais',530,90,52,ORANGE); et(m2('parallèles'),'parallèles',530,620,72,VERT,{lueur:1});
     } else if(T>=l1){
@@ -147,7 +147,7 @@ FILMS['paralleles']=function(outils){
     } else { /* l'accroche */
       c.fillStyle='#e7f5ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#ced4da'; c.fillRect(-120,640,1300,80);
       for(const y of [656,700]){ c.strokeStyle='#495057'; c.lineWidth=9; c.beginPath(); c.moveTo(-120,y); c.lineTo(1180,y); c.stroke(); }
-      const o=lisse(T,m0('Ousmane'),m0('Ousmane')+1); c.save(); c.beginPath(); c.rect(-200,0,1500,560); c.clip(); persoDA76P(c,165,720,.98,{peau:'#8d5524',cheveux:'#1a1008',haut:'#1864ab',bas:'#212529',mains:[[-70,-250],[90-20*o,-300]]}); c.restore();
+      const o=lisse(entreE(T,m0('Ousmane'),m0('Ousmane')+1)); c.save(); c.beginPath(); c.rect(-200,0,1500,560); c.clip(); persoDA76P(c,165,720,.98,{peau:'#8d5524',cheveux:'#1a1008',haut:'#1864ab',bas:'#212529',mains:[[-70,-250],[90-20*o,-300]]}); c.restore();
       tramDA76P(c,0,668); c.fillStyle='rgba(165,216,255,.25)'; c.beginPath(); c.moveTo(30,378); c.lineTo(60,258); c.lineTo(330,258); c.lineTo(330,428); c.lineTo(40,428); c.closePath(); c.fill();
       et(m0('Ousmane'),'Ousmane',175,60,58,BLEU); et(m0('conduit'),'conducteur de tramway',820,78,50,VERT); et(m0('rails'),'2 rails tout droits',820,174,46,ORANGE,{lueur:T>=m0('rails')&&T<m0("l'un")+1?1:0});
     }
@@ -156,7 +156,7 @@ FILMS['paralleles']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   const questions=[
-    question('04-question','04b-reponse','A',[phraseE('2 rails tout droits.',[n1('deux'),n1('rails'),n1('tout'),n1('droits')]),phraseE('Que faut-il mesurer',[n1('Que'),n1('faut-il'),n1('mesurer')]),phraseE(`pour savoir s'ils sont parallèles${NBSP}?`,[n1('pour'),n1('savoir'),n1("s'ils"),n1('sont'),n1('parallèles')])],['<span class="deux">l\'écart, à<br>plusieurs endroits</span>','<span class="deux">la longueur<br>des rails</span>','<span class="deux">la largeur<br>d\'un rail</span>'],[phraseE("l'écart, au début et plus loin",[p1("l'écart"),p1('au'),p1('début'),p1('puis'),p1('plus'),p1('loin')])]),
+    question('04-question','04b-reponse','A',[phraseE('2 rails tout droits.',[n1('deux'),n1('rails'),n1('tout'),n1('droits')]),phraseE('Que faut-il mesurer',[n1('Que'),n1('faut-il'),n1('mesurer')]),phraseE(`pour savoir s'ils sont parallèles${NBSP}?`,[n1('pour'),n1('savoir'),n1("s'ils"),n1('sont'),n1('parallèles')])],['<span class="deux">l\'écart, à<br>plusieurs endroits</span>','<span class="deux">la longueur<br>des rails</span>','<span class="deux">la largeur<br>d\'un rail</span>'],[phraseE("l'écart, au début",[p1("l'écart"),p1('au'),p1('début')]),phraseE('et plus loin',[p1('puis'),p1('plus'),p1('loin')])]),
     question('05-question','05b-reponse','B',[phraseE(`Écart${NBSP}: 4 cm à gauche,`,[n2("l'écart"),n2('quatre'),n2('centimètres'),n2('à'),n2('gauche')]),phraseE('3 cm à droite.',[n2('trois'),n2('centimètres',2),n2('à',2),n2('droite')]),phraseE(`Sont-elles parallèles${NBSP}?`,[n2('Sont-elles'),n2('parallèles')])],['<span class="deux">oui, elles ne<br>se touchent pas</span>','<span class="deux">non, elles se<br>couperont plus loin</span>','<span class="deux">oui, elles sont<br>bien droites</span>'],[phraseE('elles finissent par se couper',[p2('elles'),p2('finissent'),p2('par'),p2('se'),p2('couper')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
