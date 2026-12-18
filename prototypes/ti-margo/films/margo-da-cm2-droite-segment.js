@@ -96,7 +96,7 @@ FILMS['droite-segment']=function(outils){
       if(T>=mc('fin')) et(mc('fin'),'sans fin',820,540,48,ORANGE);
       tab.maj(); return; }
     parcDA75(c,X1,X2,Y,{lueurArbres:enR&&T>=mr('extrémités')&&T<mr('Une')?1:0});
-    if(T<q){ traitDA75(c,P1,P2,'segment',{coul:'#e8590c',lw:10,bouts:false}); const x=lisse(T,acc+1,q-1)*520+260, b=Math.sin(T*3)*.08;
+    if(T<q){ traitDA75(c,P1,P2,'segment',{coul:'#e8590c',lw:10,bouts:false}); const x=lisse(entreE(T,acc+1,q-1))*520+260, b=Math.sin(T*3)*.08;
       margoDA75(c,x,Y-5,1,{a:b,mains:[[-110,-150],[130,-160]],pieds:[[-16,0],[18,0]]});
       et(m0('slackline'),'slackline',528,70,62,BLEU); et(m0('tendue'),'une sangle bien tendue',528,665,50,VERT); tab.maj(); return; }
     if(enR&&T>=mr('traverserait')){ c.strokeStyle='#c92a2a'; c.lineWidth=8; c.setLineDash([18,12]); c.beginPath(); c.moveTo(36,Y); c.lineTo(X1,Y); c.moveTo(X2,Y); c.lineTo(1020,Y); c.stroke(); c.setLineDash([]); }
@@ -106,7 +106,7 @@ FILMS['droite-segment']=function(outils){
     if(!enR){ et(mq('ressemble'),`elle ressemble à quoi${NBSP}?`,528,648,52,ROSE,{lueur:1}); tab.maj(); return; }
     et(mr('extrémités'),'2 extrémités',528,80,60,VERT,{lueur:T<mr('Une')?1:0});
     et(mr('traverserait'),'✗ B : sans fin',290,665,48,ROUGE); et(mr('jamais')+.6,'✗ C : 1 origine',766,665,48,ROUGE);
-    if(T>=mr('Bonne')){ const x=lisse(T,mr('Bonne'),com-.3)*600+230; margoDA75(c,x,Y-5,1,{a:Math.sin(T*3)*.08,mains:[[-110,-150],[130,-160]],pieds:[[-16,0],[18,0]]}); }
+    if(T>=mr('Bonne')){ const x=lisse(entreE(T,mr('Bonne'),com-.3))*600+230; margoDA75(c,x,Y-5,1,{a:Math.sin(T*3)*.08,mains:[[-110,-150],[130,-160]],pieds:[[-16,0],[18,0]]}); }
     tab.maj();
   }
 
