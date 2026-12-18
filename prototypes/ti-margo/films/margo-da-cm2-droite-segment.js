@@ -62,7 +62,7 @@ function arbreDA75(c,x,yBas,{lueur=0}={}){ if(lueur>0){ c.fillStyle=`rgba(255,21
   c.fillStyle='#2f9e44'; c.strokeStyle='#1b5e2a'; for(const [a,b,r] of [[0,-330,95],[-70,-280,70],[70,-280,70],[0,-250,80]]){ c.beginPath(); c.arc(x+a,yBas+b,r,0,7); c.fill(); c.stroke(); } }
 /* LE PARC : ciel, herbe, deux arbres, la sangle de (x1, y) à (x2, y) */
 function parcDA75(c,x1,x2,y,{nuit=0,lueurArbres=0}={}){ c.fillStyle=nuit?'#16243f':'#cfe8ff'; c.fillRect(0,0,1056,720); c.fillStyle=nuit?'#1f3b2c':'#8ce99a'; c.fillRect(0,560,1056,160);
-  if(nuit){ c.fillStyle='#fff'; for(const [a,b] of [[120,80],[300,140],[520,60],[700,120],[880,70],[980,180],[420,220]]){ c.beginPath(); c.arc(a,b,3,0,7); c.fill(); } c.fillStyle='#fff3bf'; c.beginPath(); c.arc(930,110,40,0,7); c.fill(); return; }
+  if(nuit){ c.fillStyle='#fff'; for(const [a,b] of [[120,80],[300,140],[520,60],[700,120],[880,70],[1010,250],[420,220]]){ c.beginPath(); c.arc(a,b,3,0,7); c.fill(); } c.fillStyle='#fff3bf'; c.beginPath(); c.arc(965,76,34,0,7); c.fill(); return; }
   arbreDA75(c,x1-24,600,{lueur:lueurArbres}); arbreDA75(c,x2+24,600,{lueur:lueurArbres}); }
 
 FILMS['droite-segment']=function(outils){
@@ -88,8 +88,8 @@ FILMS['droite-segment']=function(outils){
     const enR=T>=r&&T<com;
     const X1=150, X2=906, Y=430, P1=[X1,Y], P2=[X2,Y];
     if(T>=com){ parcDA75(c,X1,X2,Y,{nuit:1}); const L=[300,420];
-      c.fillStyle='rgba(255,236,153,.38)'; c.beginPath(); c.moveTo(L[0]+4,L[1]-10); c.lineTo(1060,L[1]-70); c.lineTo(1060,L[1]+70); c.lineTo(L[0]+4,L[1]+10); c.fill();
-      c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.moveTo(...L); c.lineTo(1060,L[1]); c.stroke();
+      c.fillStyle='rgba(255,236,153,.38)'; c.beginPath(); c.moveTo(L[0]+4,L[1]-10); c.lineTo(1010,L[1]-66); c.lineTo(1010,L[1]+66); c.lineTo(L[0]+4,L[1]+10); c.fill();
+      c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.moveTo(...L); c.lineTo(1010,L[1]); c.stroke();
       margoDA75(c,200,620,1.05,{mains:[[-40,-80],[58,-150]],apres:c=>{ c.fillStyle='#343a40'; c.fillRect(-26,-214,84,12); c.fillStyle='#ffe066'; c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.arc(60,-208,13,0,7); c.fill(); c.stroke(); }});
       pointDA75(c,...L,'',{coul:'#fff',lueur:T>=mc('point')&&T<mc('Segment')?1:0});
       et(mc('toi'),`À toi${NBSP}!`,528,62,60,ORANGE); et(mc('Segment'),'segment ?',205,190,46,BLEU); et(mc('droite'),'droite ?',520,190,46,BLEU); et(mc('demi-droite'),'demi-droite ?',835,190,46,BLEU);
@@ -99,7 +99,7 @@ FILMS['droite-segment']=function(outils){
     if(T<q){ traitDA75(c,P1,P2,'segment',{coul:'#e8590c',lw:10,bouts:false}); const x=lisse(T,acc+1,q-1)*520+260, b=Math.sin(T*3)*.08;
       margoDA75(c,x,Y-5,1,{a:b,mains:[[-110,-150],[130,-160]],pieds:[[-16,0],[18,0]]});
       et(m0('slackline'),'slackline',528,70,62,BLEU); et(m0('tendue'),'une sangle bien tendue',528,665,50,VERT); tab.maj(); return; }
-    if(enR&&T>=mr('traverserait')){ c.strokeStyle='#c92a2a'; c.lineWidth=8; c.setLineDash([18,12]); c.beginPath(); c.moveTo(0,Y); c.lineTo(X1,Y); c.moveTo(X2,Y); c.lineTo(1056,Y); c.stroke(); c.setLineDash([]); }
+    if(enR&&T>=mr('traverserait')){ c.strokeStyle='#c92a2a'; c.lineWidth=8; c.setLineDash([18,12]); c.beginPath(); c.moveTo(36,Y); c.lineTo(X1,Y); c.moveTo(X2,Y); c.lineTo(1020,Y); c.stroke(); c.setLineDash([]); }
     traitDA75(c,P1,P2,'segment',{coul:'#e8590c',lw:12,lueur:!enR&&T>=mq('droite')&&T<mq('et')+.3?1:0});
     const lp=!enR?(T>=mq("s'arrête")&&T<mq('Elle',2)?1:0):(T>=mr('extrémités')&&T<mr('Une')?1:0);
     pointDA75(c,...P1,'',{lueur:lp}); pointDA75(c,...P2,'',{lueur:lp});
@@ -114,7 +114,7 @@ FILMS['droite-segment']=function(outils){
   const phraseQ=[phraseE("Ma sangle s'arrête aux 2 arbres.",[mq('Ma'),mq('sangle'),mq("s'arrête"),mq('aux'),mq('deux'),mq('arbres')]),phraseE(`Elle ressemble à quoi${NBSP}?`,[mq('Elle',2),mq('ressemble'),mq('à'),mq('quoi')])];
   const rep=[phraseE('un segment',[mr('segment'),mr('segment')])];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  poserMiniature(outils,q-.3,`Segment<br>ou droite${NBSP}?`,ardoiseMini([["segment ?","#ffd43b"],["droite ?","#ff8787"]]));
+  poserMiniature(outils,q-.3,`Segment<br>ou droite${NBSP}?`,ardoiseMini([["\u00a0segment ?\u00a0","#ffd43b"],["droite ?","#ff8787"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"La slackline",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
