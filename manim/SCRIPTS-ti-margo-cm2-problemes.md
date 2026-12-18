@@ -34,7 +34,7 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 49 à 57.
 | 51 | `probleme_plusieurs_etapes` | probleme-plusieurs-etapes | Les lunettes de l'opticienne | Le karaté | A, C · B | 28/01/2029 |
 | 52 | `probleme_rediger` | rediger-reponse | L'article du journaliste | Le tennis de table | B, C · A | 29/01/2029 |
 | 53 | `probleme_denombrement` | compter-possibilites | Les couleurs de la maquilleuse | Le motocross | A, B · C | 30/01/2029 |
-| 54 | `probleme_toutes_solutions` | toutes-les-solutions | Les équipes de l'animatrice | Les araignées et les scarabées | C, A · B | 31/01/2029 |
+| 54 | `probleme_toutes_solutions` | toutes-les-solutions | Les équipes de l'animatrice | Araignées et scarabées | C, A · B | 31/01/2029 |
 | 55 | `probleme_optimisation` | minimum-maximum | L'enclos de l'éleveur | Le karting | B, A · C | 01/02/2029 |
 | 56 | `probleme_defi` | probleme-defi | L'enquête de la policière | L'escrime | C, B · A | 02/02/2029 |
 | 57 | `probabilite_deux_etapes` | deux-epreuves | Le tour du magicien | Pierre, feuille, ciseaux | A, C · B | 03/02/2029 |
@@ -192,7 +192,7 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 49 à 57.
 | 06-appris | « Ce que tu as appris », en haut, centré ; « 1. j'essaie dans l'ordre : 0, 1, 2, 3… » ; « 2. je note ce qui marche » ; « 3. je m'arrête quand c'est trop ». | Pour trouver toutes les solutions, j'essaie dans l'ordre : zéro, un, deux, trois. Je note ce qui marche. Et je m'arrête quand c'est trop ! |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
 
-### Short (≈ 45 s) — « Les araignées et les scarabées »
+### Short (≈ 45 s) — « Araignées et scarabées »
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Ti Margo soulève une grosse pierre ; des pattes dépassent de l'ombre ; « araignée : 8 pattes », « scarabée : 6 pattes ». | Salut ! Sous cette pierre, il y a des petites bêtes. Une araignée a huit pattes, et un scarabée en a six. |
