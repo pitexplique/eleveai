@@ -76,21 +76,21 @@ FILMS['angle']=function(outils){
       phrase,pause:[d('Mets pause,'),d(`et choisis${NBSP}!`)],choix:choixDe(qc,txts),tete:[[tr+.1,'Réponse '],[lettre(rc,L),L+' !']],reponse,suite:[] }; };
   const m0=M('00-accroche'), m1=M('01-angle'), m2=M('02-mots'), m3=M('03-ouverture'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Inaya')-.08;
-  const H0=[620,350], BARRE=380, SH=1.1;    /* la hanche d'Inaya dans le studio */
+  const H0=[620,350], BARRE=380, SH=1.02;    /* la hanche d'Inaya dans le studio */
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA80P(c,T,t,txt,x,y,taille,coul,o);
     if(T>=ap){ /* ce que tu as appris (l'ardoise) */
       ligneDA80P(c,T,mA('sommet'),'le sommet : le point de départ',-70,110,58,CRAIE.jaune);
       ligneDA80P(c,T,mA('côtés'),'les côtés : deux demi-droites',-70,250,58,CRAIE.blanc);
       ligneDA80P(c,T,mA("l'ouverture"),"l'angle : l'ouverture",-70,390,58,CRAIE.ok);
-      if(T>=mA('sommet')){ const S=[760,620]; if(T>=mA("l'ouverture")) arcDA80P(c,S,0,55,110); angleDA80P(c,S,0,55,{L:390,coul:CRAIE.blanc,u:T>=mA('côtés')?1:.12}); sommetDA80P(c,S,T,mA('sommet'),12); }
+      if(T>=mA('sommet')){ const S=[760,620]; if(T>=mA("l'ouverture")) arcDA80P(c,S,0,55,110); angleDA80P(c,S,0,55,{L:355,coul:CRAIE.blanc,u:T>=mA('côtés')?1:.12}); sommetDA80P(c,S,T,mA('sommet'),12); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T,et); tab.maj(); return; }
     if(T>=q1){ question1(c,T,et); tab.maj(); return; }
     if(T>=l3){ /* 03 : la jambe monte, les côtés s'écartent, l'arc s'ouvre */
       studioDA80P(c); barreDA80P(c,BARRE,-110,440);
       const j=55+50*douxE(entreE(T,m3('monte')-.2,m3("s'écartent")+.6)), d=inayaDA80P(c,H0,SH,{jambe:j,main:[H0[0]-150,BARRE]});
-      arcDA80P(c,H0,-90,-90+j,95,{lueur:T>=m3('ouverture')?1:0}); angleDA80P(c,H0,-90,-90+j,{L:420,u:1,lw:7,coul:'#1864ab'});
+      arcDA80P(c,H0,-90,-90+j,95,{lueur:T>=m3('ouverture')?1:0}); angleDA80P(c,H0,-90,-90+j,{L:340,u:1,lw:7,coul:'#1864ab'});
       et(m3("s'écartent"),"les côtés s'écartent",200,120,50,BLEU);
       et(m3('ouverture'),"l'angle : l'ouverture",310,625,48,ORANGE,{lueur:1});
       tab.maj(); return; }
@@ -98,26 +98,26 @@ FILMS['angle']=function(outils){
       studioDA80P(c); barreDA80P(c,BARRE,-110,440); const j=70; inayaDA80P(c,H0,SH,{jambe:j,main:[H0[0]-150,BARRE],pale:1});
       const en2=T>=l2, td=m1('demi-droites');
       if(T>=m1('arc')||en2) arcDA80P(c,H0,-90,-90+j,95);
-      angleDA80P(c,H0,-90,-90+j,{L:420,lw:11,coul:'#1864ab',u:en2?1:entreE(T,td-.3,td+.7),point:en2||T>=m1('point'),lueur:en2&&T>=m2('côtés')?1:0});
+      angleDA80P(c,H0,-90,-90+j,{L:325,lw:11,coul:'#1864ab',u:en2?1:entreE(T,td-.3,td+.7),point:en2||T>=m1('point'),lueur:en2&&T>=m2('côtés')?1:0});
       if(en2) sommetDA80P(c,H0,T,m2('sommet'));
-      if(!en2){ et(td,'deux demi-droites',190,110,52,BLEU); et(m1('point'),'du même point',190,230,52,BLEU); et(m1('arc'),'un angle',900,640,60,ORANGE,{lueur:1}); }
-      else { et(m2('sommet'),'le sommet',250,170,56,VERT,{lueur:1}); et(m2('côtés'),'les côtés',440,600,56,ORANGE); }
+      if(!en2){ et(td,'deux demi-droites',215,110,52,BLEU); et(m1('point'),'du même point',215,230,52,BLEU); et(m1('arc'),'un angle',900,622,60,ORANGE,{lueur:1}); }
+      else { et(m2('sommet'),'le sommet',250,170,56,VERT,{lueur:1}); et(m2('côtés'),'les côtés',440,625,56,ORANGE); }
       tab.maj(); return; }
     /* l'accroche : le studio, Inaya lève une jambe tendue */
     studioDA80P(c,{lueurMiroir:T>=m0('miroir')&&T<m0('elle')+.4?1:0}); barreDA80P(c,BARRE,-110,440);
     const j=8+62*douxE(entreE(T,m0('lève')-.1,m0('tendue')+.6)); inayaDA80P(c,H0,SH,{jambe:j,main:[H0[0]-150,BARRE]});
     if(T>=m0('angle')) arcDA80P(c,H0,-90,-90+j,95);
-    et(m0('Inaya'),'Inaya',330,90,60,BLEU); et(m0('danseuse'),'danseuse',330,200,56,ROSE);
-    et(m0('miroir'),'le miroir',960,90,52,'#1864ab'); et(m0('angle'),'un angle !',920,640,56,ORANGE,{lueur:1});
+    et(m0('Inaya'),'Inaya',100,90,60,BLEU); et(m0('danseuse'),'danseuse',100,200,52,ROSE);
+    et(m0('miroir'),'le miroir',930,110,52,'#1864ab'); et(m0('angle'),'un angle !',920,625,56,ORANGE,{lueur:1});
     tab.maj();
   }
   /* Q1 : Inaya, une jambe levée, l'arc entre les deux jambes ; le sommet ? → A la hanche */
   const HQ=[150,340], JQ=72;
   function question1(c,T,et){ const enR=T>=r1; studioDA80P(c); barreDA80P(c,370,-110,60);
     const d=inayaDA80P(c,HQ,1,{jambe:JQ,main:[-20,370],brasHaut:true}); arcDA80P(c,HQ,-90,-90+JQ,80);
-    if(!enR){ et(n1('sommet'),`le sommet${NBSP}?`,332,638,44,ROSE,{lueur:1}); return; }
+    if(!enR){ et(n1('sommet'),`le sommet${NBSP}?`,340,638,40,ROSE,{lueur:1}); return; }
     const th=p1('hanche');
-    if(T>=p1('jambes')) angleDA80P(c,HQ,-90,-90+JQ,{L:330,lw:6,coul:'#1864ab',point:false,lueur:T>=p1('partent')&&T<p1('sommet')+1?1:0});
+    if(T>=p1('jambes')) angleDA80P(c,HQ,-90,-90+JQ,{L:305,lw:6,coul:'#1864ab',point:false,lueur:T>=p1('partent')&&T<p1('sommet')+1?1:0});
     sommetDA80P(c,HQ,T,th);
     et(p1('sommet'),['le sommet :','le point','de départ'],372,200,46,VERT,{lueur:1,maxW:270});
     if(T>=p1('pied')) marqueFA(c,d.pied[0]+18,d.pied[1]-62,false,{s:44});
@@ -126,14 +126,14 @@ FILMS['angle']=function(outils){
   }
   /* Q2 : deux images, jambe un peu levée puis très levée ; qu'est-ce qui grandit ? → C l'angle */
   function question2(c,T,et){ const enR=T>=r2; studioDA80P(c);
-    if(!enR){ for(const [x,j,k] of [[20,30,'1'],[260,95,'2']]){ const H=[x,330]; inayaDA80P(c,H,.72,{jambe:j}); arcDA80P(c,H,-90,-90+j,58); et(q2+.3,k,x,60,48,'#495057'); }
-      c.fillStyle='#495057'; c.beginPath(); c.moveTo(160,420); c.lineTo(205,445); c.lineTo(160,470); c.closePath(); c.fill();
-      et(n2('grand'),`plus grand${NBSP}?`,250,655,52,ROSE,{lueur:1}); return; }
+    if(!enR){ for(const [x,j,k] of [[40,30,'1'],[265,95,'2']]){ const H=[x,330]; inayaDA80P(c,H,.72,{jambe:j}); arcDA80P(c,H,-90,-90+j,58); et(q2+.3,k,x,60,48,'#495057'); }
+      c.fillStyle='#495057'; c.beginPath(); c.moveTo(170,420); c.lineTo(215,445); c.lineTo(170,470); c.closePath(); c.fill();
+      et(n2('grand'),`plus grand${NBSP}?`,250,635,52,ROSE,{lueur:1}); return; }
     const H=[100,350], j=30+65*douxE(entreE(T,p2("s'écartent")-.3,p2("s'écartent")+.8)), d=inayaDA80P(c,H,.85,{jambe:j});
     arcDA80P(c,H,-90,-90+j,85,{lueur:T>=p2('grandit')&&T<p2('Ses')?1:0});
-    et(p2('grandit'),"l'angle grandit",320,52,40,ORANGE);
+    et(p2('grandit'),"l'angle grandit",320,62,40,ORANGE);
     if(T>=p2('jambes')){ /* même longueur : deux traits égaux à côté des jambes */
-      c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.lineCap='round'; for(const [P,a] of [[d.pied2,-90],[d.pied,-90+j]]){ const n=versDA80P([0,0],a+90,40), Pa=[H[0]+n[0],H[1]+n[1]], Pb=[P[0]+n[0],P[1]+n[1]];
+      c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.lineCap='round'; for(const [P,a] of [[d.pied2,-90],[d.pied,-90+j]]){ const n=versDA80P([0,0],a+90,40), Pa=[H[0]+n[0]+(P[0]-H[0])*.45,H[1]+n[1]+(P[1]-H[1])*.45], Pb=[P[0]+n[0],P[1]+n[1]];
         c.beginPath(); c.moveTo(...Pa); c.lineTo(...Pb); c.stroke(); for(const Q of [Pa,Pb]){ const m=versDA80P([0,0],a+90,14); c.beginPath(); c.moveTo(Q[0]-m[0],Q[1]-m[1]); c.lineTo(Q[0]+m[0],Q[1]+m[1]); c.stroke(); } }
       et(p2('jambes'),'même longueur',345,660,40,VERT); }
     sommetDA80P(c,H,T,p2('sommet'),12);
