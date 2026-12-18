@@ -90,10 +90,10 @@ FILMS['comparer-angles']=function(outils){
     if(T>=q1){ question1(c,T,et); tab.maj(); return; }
     if(T>=l1){ /* 01 à 03 : deux cols ; le calque recopie le col 1, puis se pose sur le col 2 */
       atelierDA83P(c); c.fillStyle='#f8f9fa'; c.fillRect(-120,0,1300,600);
-      pullDA83P(c,S1,O1,LC,{coul:'#e64980'}); arcDA83P(c,S1,90+O1/2,90-O1/2,100);
-      pullDA83P(c,S2,O2,LC,{coul:'#4c6ef5',lueurCotes:T>=m3('côté')&&T<m3('Et')?1:0}); arcDA83P(c,S2,90+O2/2,90-O2/2,100);
+      pullDA83P(c,S1,O1,LC,{coul:'#e64980',bas:128}); arcDA83P(c,S1,90+O1/2,90-O1/2,100);
+      pullDA83P(c,S2,O2,LC,{coul:'#4c6ef5',bas:128,lueurCotes:T>=m3('côté')&&T<m3('Et')?1:0}); arcDA83P(c,S2,90+O2/2,90-O2/2,100);
       et(l1+.2,'col 1',S1[0],660,46,'#a61e4d'); et(l1+.2,'col 2',S2[0],660,46,'#364fc7');
-      if(T<l2){ et(m1('ouvert'),['le plus ouvert :','le plus grand angle'],960,150,40,VERT,{lueur:1,maxW:360}); tab.maj(); return; }
+      if(T<l2){ et(m1('ouvert'),['le plus ouvert :','le plus grand angle'],920,150,40,VERT,{lueur:1,maxW:360});   /* halo loin du cadre droit, même en grossissant */ tab.maj(); return; }
       if(T<l3){ const u=2*entreE(T,m2('recopie'),m2('angle',1)+.6); calqueDA83P(c,S1,90+O1/2,90-O1/2,LC*.95,{u});
         if(T>=m2('recopie')){ const P=u<1?versDA83P(S1,90+O1/2,LC*.95*u):versDA83P(S1,90-O1/2,LC*.95*(u-1)); crayonDA83P(c,P); }
         et(m2('calque'),'un papier calque',930,150,42,BLEU,{maxW:360}); tab.maj(); return; }
@@ -101,42 +101,42 @@ FILMS['comparer-angles']=function(outils){
       const g=douxE(entreE(T,m3('pose'),m3('angle')+.4)), rot=douxE(entreE(T,m3('côté')-.2,m3('côté',2)+.3)), Sx=[S1[0]+(S2[0]-S1[0])*g,S1[1]], a1=90+O1/2+((90+O2/2)-(90+O1/2))*rot;
       calqueDA83P(c,Sx,a1,a1-O1,LC*.95,{lueur2:T>=m3('tombe')?1:0});
       if(T>=m3('sommet')&&T<m3('un')+.5){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.arc(...S2,30,0,7); c.fill(); }
-      et(m3('sommet'),['sommet','sur sommet'],1005,110,36,BLEU,{maxW:240}); et(m3('côté',2),['un côté','sur un côté'],1005,250,36,BLEU,{maxW:240});
-      et(m3('tombe'),["et l'autre",`côté${NBSP}?`],1005,400,36,ROSE,{lueur:1,maxW:240});
+      et(m3('sommet'),['sommet','sur sommet'],1000,110,36,BLEU,{maxW:240}); et(m3('côté',2),['un côté','sur un côté'],1000,240,36,BLEU,{maxW:240});
+      et(m3('tombe'),["et l'autre",`côté${NBSP}?`],1008,365,34,ROSE,{lueur:1,maxW:240});   /* au-dessus de la manche du col 2 */
       tab.maj(); return; }
     /* l'accroche : l'atelier, Fatou dessine des pulls à col en V */
     atelierDA83P(c); fatouDA83P(c,110,640,.95,{mains:[[90,-300],[-70,-250]]});
     const vus=[[515,340,40,'#e64980'],[760,340,64,'#4c6ef5'],[1000,340,28,'#2b8a3e']];   /* trois pulls séparés, loin du bord */
     vus.forEach(([x,y,o,col],k)=>{ if(T>=m0('dessine')+k*.4){ pullDA83P(c,[x,y],o,115,{coul:col,w:62,bas:130,manche:30}); if(T>=m0('angle')) arcDA83P(c,[x,y],90+o/2,90-o/2,64); } });
-    et(m0('Fatou'),'Fatou',110,52,52,BLEU); et(m0('styliste'),'styliste',330,585,44,ORANGE);
+    et(m0('Fatou'),'Fatou',110,72,52,BLEU);   /* loin du haut, au-dessus de sa tête */ et(m0('styliste'),'styliste',330,585,44,ORANGE);
     et(m0('V'),'des cols en V',800,596,52,ROSE); et(m0('angle'),'chaque col : un angle',800,130,46,VERT,{lueur:1});
     tab.maj();
   }
   /* Q1 : le calque du col 1 posé sur le col 2 ; l'autre côté tombe à l'intérieur → A moins ouvert */
-  const SQ=[190,500];
+  const SQ=[160,550];   /* plus bas et plus à gauche : les 4 cartes de la réponse tiennent au-dessus du calque */
   function question1(c,T,et){ const enR=T>=r1; atelierDA83P(c); c.fillStyle='#f8f9fa'; c.fillRect(-120,0,1300,600);
-    pullDA83P(c,SQ,O2,LC,{coul:'#4c6ef5',w:150,bas:110});
+    pullDA83P(c,SQ,O2,LC,{coul:'#4c6ef5',w:150,bas:60});
     if(enR&&T>=p1('place')){ c.fillStyle='rgba(255,146,43,.65)'; c.beginPath(); c.moveTo(...SQ); c.arc(...SQ,LC-20,-radDA83P(90+O2/2-O1),-radDA83P(90-O2/2),false); c.closePath(); c.fill(); }
     calqueDA83P(c,SQ,90+O2/2,90+O2/2-O1,LC-20,{lueur2:!enR&&T>=n1("L'autre")&&T<n1('Que')?1:0});
-    et(q1+.3,'col 2',SQ[0],665,46,'#364fc7'); if(!enR) et(n1('calque'),'le calque du col 1',220,60,40,BLEU);
-    if(!enR){ et(n1("l'intérieur"),"à l'intérieur",400,665,34,ROSE); return; }
-    et(p1('place'),'il reste de la place',92,55,36,ORANGE);
-    et(p1('ouvert'),'col 1 moins ouvert',92,145,36,VERT,{lueur:1});
-    et(p1("l'extérieur"),['✗ B :',"à l'extérieur"],405,70,30,ROUGE);
-    et(p1('dessus'),['✗ C :','juste dessus'],405,180,30,ROUGE);
+    et(q1+.3,'col 2',SQ[0],662,40,'#364fc7'); if(!enR) et(n1('calque'),'le calque du col 1',220,60,40,BLEU);
+    if(!enR){ et(n1("l'intérieur"),"à l'intérieur",400,662,34,ROSE); return; }
+    et(p1('place'),['il reste','de la place'],76,78,36,ORANGE);   /* 2 colonnes de cartes, loin du cadre et du calque */
+    et(p1('ouvert'),['col 1','moins ouvert'],80,198,36,VERT,{lueur:1});
+    et(p1("l'extérieur"),['✗ B :',"à l'extérieur"],386,70,32,ROUGE);
+    et(p1('dessus'),['✗ C :','juste dessus'],386,182,32,ROUGE);
   }
   /* Q2 : col 3 (longs côtés, peu ouvert), col 4 (côtés courts, très ouvert) → B le col 4 */
-  const S3=[92,560], S4=[350,560];   /* manche du col 3 décollée du cadre gauche */
+  const S3=[92,500], S4=[350,500];   /* pulls remontés : les étiquettes « col 3 », « col 4 » ne les touchent plus */   /* manche du col 3 décollée du cadre gauche */
   function question2(c,T,et){ const enR=T>=r2; atelierDA83P(c); c.fillStyle='#f8f9fa'; c.fillRect(-120,0,1300,600);
     pullDA83P(c,S3,O3,380,{coul:'#2b8a3e',w:115,bas:110}); arcDA83P(c,S3,90+O3/2,90-O3/2,80);
     const allonge=enR?entreE(T,p2('allonger')-.2,p2('quatre')+.6):0, L4=110+90*allonge;   /* s'arrête loin du bras du col 3 et de la carte */
     pullDA83P(c,S4,O4,110,{coul:'#e8590c',w:115,bas:110}); arcDA83P(c,S4,90+O4/2,90-O4/2,60,{lueur:enR&&T>=p2('compte')&&T<p2('Je')+.4?1:0});
     if(allonge>0){ c.setLineDash([14,10]); c.strokeStyle='#e8590c'; c.lineWidth=8; c.lineCap='round'; for(const a of [90+O4/2,90-O4/2]){ c.beginPath(); c.moveTo(...versDA83P(S4,a,110)); c.lineTo(...versDA83P(S4,a,L4)); c.stroke(); } c.setLineDash([]); }
-    et(q2+.3,'col 3',S3[0],660,44,'#2b8a3e'); et(q2+.3,'col 4',S4[0],660,44,'#d9480f');
-    if(!enR){ et(n2('longs'),'longs côtés',85,75,40,'#495057'); et(n2('courts'),'côtés courts',368,75,40,'#495057'); return; }
+    et(q2+.3,'col 3',S3[0],662,40,'#2b8a3e'); et(q2+.3,'col 4',S4[0],662,40,'#d9480f');
+    if(!enR){ et(n2('longs'),'longs côtés',54,75,36,'#495057'); et(n2('courts'),'côtés courts',356,75,36,'#495057'); return; }   /* écartées l'une de l'autre */
     if(T>=p2('change')) calqueDA83P(c,S4,90+O4/2,90+O4/2-O3,200,{feuille:false});
-    et(p2('change'),["l'angle","ne change pas"],345,180,34,VERT,{lueur:1});
-    et(p2('longueur'),'✗ A : la longueur',90,75,34,ROUGE);
+    et(p2('change'),["l'angle","ne change pas"],370,180,34,VERT,{lueur:1});   /* loin du côté du col 3 */
+    et(p2('longueur'),'✗ A : la longueur',100,75,34,ROUGE);
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
