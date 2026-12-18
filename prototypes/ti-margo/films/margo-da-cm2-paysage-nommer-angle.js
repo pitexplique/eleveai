@@ -112,14 +112,14 @@ FILMS['nommer-angle']=function(outils){
     if(T>=l1){ /* 01 à 03 : la grande carte, la route R S T */
       carteDA82P(c,-100,30,1260,670); const [R,S,Tt]=RST, en2=T>=l2, en3=T>=l3;
       if(en3){ /* les côtés : deux demi-droites qui partent de S, vers R et vers T (et continuent) */
-        for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<m3('côtés')) continue; const on=T>=t, Q=[S[0]+(P[0]-S[0])*1.22,S[1]+(P[1]-S[1])*1.22]; c.strokeStyle=on?'#ffd43b':'rgba(255,212,59,.0)'; c.lineWidth=22; c.lineCap='round'; if(on){ c.beginPath(); c.moveTo(...S); c.lineTo(...Q); c.stroke(); } } }
+        for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<m3('côtés')) continue; const on=T>=t, Q=[S[0]+(P[0]-S[0])*1.12,S[1]+(P[1]-S[1])*1.12]; c.strokeStyle=on?'#ffd43b':'rgba(255,212,59,.0)'; c.lineWidth=22; c.lineCap='round'; if(on){ c.beginPath(); c.moveTo(...S); c.lineTo(...Q); c.stroke(); } } }
       routeDA82P(c,RST); arcDA82P(c,S,R,Tt,70,{lueur:!en2&&T>=m1('angle')&&T<m1("L'avion")?1:0});
-      if(en3){ for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<t) continue; const Q=[S[0]+(P[0]-S[0])*1.22,S[1]+(P[1]-S[1])*1.22]; c.strokeStyle='#c2255c'; c.lineWidth=9; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); } }
+      if(en3){ for(const [P,t] of [[R,m3('R')],[Tt,m3('T')]]){ if(T<t) continue; const Q=[S[0]+(P[0]-S[0])*1.12,S[1]+(P[1]-S[1])*1.12]; c.strokeStyle='#c2255c'; c.lineWidth=9; c.beginPath(); c.moveTo(...P); c.lineTo(...Q); c.stroke(); } }
       sommetDA82P(c,S,T,en2?m2('milieu'):m1('S'));
-      lettreDA82P(c,'R',R[0]-58,R[1]+20); lettreDA82P(c,'S',S[0],S[1]-64,{lueur:en2&&T>=m2('milieu')?1:0}); lettreDA82P(c,'T',Tt[0]+58,Tt[1]+20);
+      lettreDA82P(c,'R',R[0]-60,R[1]-30); lettreDA82P(c,'S',S[0],S[1]-64,{lueur:en2&&T>=m2('milieu')?1:0}); lettreDA82P(c,'T',Tt[0]+50,Tt[1]-40);
       if(!en2){ const [p,t]=surRouteDA82P(RST,.4+entreE(T,l1,m1('S'))); avionDA82P(c,...p,t,.9); et(m1('sommet'),'le sommet : S',830,110,54,VERT,{lueur:1}); }
       else if(!en3){ const tR=lettreN('02-ecrire','R'), u=entreE(T,tR-.1,lettreN('02-ecrire','T')+.4); cartonNomDA82P(c,T,m2('lettres')-.2,'RST',850,150,90,{u,milieu:T>=m2('milieu')?'#e8590c':null,lueur:T>=m2('milieu')?1:0});
-        et(m2('sommet'),'au milieu : le sommet',820,330,46,'#e8590c'); }
+        et(m2('sommet'),'au milieu : le sommet',550,430,36,'#e8590c'); }
       else { et(m3('R'),'[SR)',200,330,54,ROSE); et(m3('T'),'[ST)',860,300,54,ROSE); et(m3('sommet'),'ils partent du sommet',520,630,46,BLEU); }
       tab.maj(); return; }
     /* l'accroche : le poste de pilotage, Hugo, sa carte */
@@ -137,9 +137,9 @@ FILMS['nommer-angle']=function(outils){
     lettreDA82P(c,'E',E[0]+10,E[1]+64); lettreDA82P(c,'F',F[0],F[1]-62,{lueur:enR&&T>=p1('F')?.6+.4*Math.sin(T*8):0}); lettreDA82P(c,'G',G[0]-6,G[1]+64);
     if(!enR){ et(n1('virage'),`le nom du virage${NBSP}?`,200,650,40,ROSE,{lueur:1}); return; }
     sommetDA82P(c,F,T,p1('F'));
-    cartonNomDA82P(c,T,p1('sommet'),'EFG',200,410,78,{milieu:'#e8590c',lueur:1});
-    et(lettre('04b-reponse','A')+.1,'✗ A : sommet G',200,582,44,ROUGE);
-    et(lettre('04b-reponse','B')+.1,'✗ B : sommet E',200,668,44,ROUGE);
+    cartonNomDA82P(c,T,p1('sommet'),'EFG',30,165,70,{milieu:'#e8590c',lueur:1});
+    et(lettre('04b-reponse','A')+.1,'✗ A : sommet G',200,560,42,ROUGE);
+    et(lettre('04b-reponse','B')+.1,'✗ B : sommet E',200,640,42,ROUGE);
   }
   /* Q2 : l'angle KLN (sommet L) ; un autre nom → A NLK (l'avion refait la route dans l'autre sens) */
   function question2(c,T,et){ const enR=T>=r2; carteDA82P(c,-100,30,610,670); const [K,L,N]=KLN;
@@ -171,6 +171,8 @@ FILMS['nommer-angle']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* « KL̂N » de la question : même chapeau sur les 3 lettres que les choix et le panneau */
+      try{ for(const sp of document.querySelectorAll('#cq .mot')) if(sp.textContent==="KL̂N. ") sp.innerHTML='<span class="chap">KLN</span>. '; }catch(e){}
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

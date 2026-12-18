@@ -52,7 +52,8 @@ FILMS['nommer-angle']=function(outils){
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:96px;font-size:54px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:46px!important;} #carte .choix{min-height:96px;font-size:54px!important;}'+
+    `#carte .chap{display:inline-block;position:relative;padding-top:.3em;line-height:1;} #carte .chap::before{content:'';position:absolute;left:5%;right:5%;top:.04em;height:.32em;background:center/100% 100% no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'><path d='M4 27 L50 4 L96 27' fill='none' stroke='%23212529' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/></svg>");}`; document.head.append(css);
 
   const VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', JAUNE='#ffd43b', BLANC='#f8f9fa';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
@@ -60,12 +61,12 @@ FILMS['nommer-angle']=function(outils){
   /* les sept étoiles de la Grande Ourse : le manche (0-2), puis la casserole (3-6) ; D = 2, M = 3, P = 6 */
   const ET=[[120,330],[255,255],[395,250],[525,300],[790,215],[815,455],[545,470]], LI=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
   const D=ET[2], Mx=ET[3], Px=ET[6];
-  const LET=[['D',D[0],D[1]-62],['M',Mx[0]+62,Mx[1]+8],['P',Px[0]-8,Px[1]+66]];   /* les lettres, dehors, loin des traits */
+  const LET=[['D',D[0]+60,D[1]-45],['M',Mx[0]+62,Mx[1]+8],['P',Px[0]-65,Px[1]+30]];   /* les lettres, dehors, loin des traits */
 
   function ciel(c,T,{lignes=1,lettres=1,angle=0,eclatM=0}={}){ nuitDA82(c,T);
     if(lignes>0){ c.save(); c.globalAlpha=Math.min(1,lignes)*.55; c.strokeStyle='#a5d8ff'; c.lineWidth=4; c.setLineDash([12,10]); for(const [a,b] of LI){ c.beginPath(); c.moveTo(...ET[a]); c.lineTo(...ET[b]); c.stroke(); } c.restore(); }
     if(angle>0){ /* l'angle DMP : deux côtés qui partent de M vers D et vers P (et continuent un peu) */
-      c.strokeStyle=JAUNE; c.lineWidth=8; c.lineCap='round'; for(const P of [D,Px]){ const dx=P[0]-Mx[0], dy=P[1]-Mx[1]; c.beginPath(); c.moveTo(...Mx); c.lineTo(Mx[0]+dx*1.35*Math.min(1,angle),Mx[1]+dy*1.35*Math.min(1,angle)); c.stroke(); }
+      c.strokeStyle=JAUNE; c.lineWidth=8; c.lineCap='round'; for(const P of [D,Px]){ const dx=P[0]-Mx[0], dy=P[1]-Mx[1]; c.beginPath(); c.moveTo(...Mx); const k=P===Px?1.12:1.35; c.lineTo(Mx[0]+dx*k*Math.min(1,angle),Mx[1]+dy*k*Math.min(1,angle)); c.stroke(); }
       const t1=Math.atan2(D[1]-Mx[1],D[0]-Mx[0]), t2=Math.atan2(Px[1]-Mx[1],Px[0]-Mx[0]); c.fillStyle='rgba(255,192,120,.5)'; c.strokeStyle='#ffa94d'; c.lineWidth=6; c.beginPath(); c.moveTo(...Mx); c.arc(...Mx,62,t2,t1); c.closePath(); c.fill(); c.beginPath(); c.arc(...Mx,62,t2,t1); c.stroke(); }
     ET.forEach(([x,y],k)=>{ if(T>=m0('Grande')+k*.18||T>=q) etoileDA82(c,x,y,k===3?24+10*eclatM:20,{eclat:k===3&&eclatM>0?eclatM:.35}); });
     if(lettres>0) LET.forEach(([L,x,y],k)=>{ const t=[m0('D'),m0('M'),m0('P')][k]; if(T>=t||T>=q){ c.save(); c.font='900 54px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=k===1&&eclatM>0?JAUNE:BLANC; c.fillText(L,x,y); c.restore(); } }); }
@@ -107,6 +108,8 @@ FILMS['nommer-angle']=function(outils){
       tete:[[r+.1,'Réponse '],[lettre('01b-reponse','B'),'B !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* « DM̂P » de la question : même chapeau sur les 3 lettres que le panneau */
+      try{ for(const sp of document.querySelectorAll('#cq .mot')) if(sp.textContent==="DM\u0302P. ") sp.innerHTML='<span class="chap">DMP</span>. '; }catch(e){}
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
