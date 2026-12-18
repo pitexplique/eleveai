@@ -73,7 +73,7 @@ FILMS['droites-defi']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:46px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;} #carte .choix{font-size:44px!important;} #titre{font-size:50px!important;white-space:nowrap;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:46px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:1em;line-height:1.08;} #carte .choix{font-size:44px!important;} #titre{font-size:50px!important;white-space:nowrap;}'; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', GRIS='#495057';
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
@@ -87,15 +87,15 @@ FILMS['droites-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqDA79P(c,T,t,txt,x,y,taille,coul,o), fo=(parts,x,y,taille,o)=>formuleDA79P(c,T,parts,x,y,taille,o);
     if(T>=ap){ /* ce que tu as appris */
       ligneDA79P(c,T,mA('dessine'),'je dessine et je code',-60,150,56,CRAIE.jaune,930); ligneDA79P(c,T,mA('perpendiculaires'),'deux perpendiculaires à une même droite',-60,330,50,CRAIE.jaune,1000); ligneDA79P(c,T,mA('parallèles'),'→ parallèles entre elles',-60,510,56,CRAIE.jaune,930);
-      if(T>=mA('perpendiculaires')){ c.strokeStyle='#74c0fc'; c.lineWidth=7; c.beginPath(); c.moveTo(900,620); c.lineTo(1150,620); c.stroke(); c.strokeStyle='#ffc078'; for(const x of [960,1090]){ c.beginPath(); c.moveTo(x,630); c.lineTo(x,420); c.stroke(); codeFA(c,[x,620],[x+34,620],[x,586],{t:26}); } }
-      if(T>=mA('parallèles')) ecartDA79P(c,[968,480],[1082,480],{coul:'#8ce99a',lw:5});
+      if(T>=mA('perpendiculaires')){ c.strokeStyle='#74c0fc'; c.lineWidth=7; c.beginPath(); c.moveTo(880,620); c.lineTo(1115,620); c.stroke(); c.strokeStyle='#ffc078'; for(const x of [940,1055]){ c.beginPath(); c.moveTo(x,630); c.lineTo(x,420); c.stroke(); codeFA(c,[x,620],[x+34,620],[x,586],{t:26}); } }
+      if(T>=mA('parallèles')) ecartDA79P(c,[948,480],[1047,480],{coul:'#8ce99a',lw:5});
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
       planDA79P(c,-100,12,600,420); const Y=128, XJ=40, XP=330, B=338;
       alleeDA79P(c,[-75,Y],[475,Y],{coul:'#1c7ed6',b:.76}); nomADA79P(c,'grand passage',200,46,'#1c7ed6',28);
       for(const [x,n,t] of [[XJ,'jus',n2('jus')],[XP,'pains',n2('pains')]]) if(T>=t){ alleeDA79P(c,[x,Y],[x,B],{b:.76}); codeFA(c,[x,Y],[x+50,Y],[x,Y+50],{t:30}); nomADA79P(c,`allée des ${n}`,x,B+42,'#1864ab',28); }
       if(rep&&T>=p2("l'écart")) for(const y of [215,300]) ecartDA79P(c,[XJ+52,y],[XP-52,y],{coul:'#2b8a3e',lw:6});
       if(!rep){ et(n2('Comment'),`et entre elles${NBSP}?`,195,500,50,ROSE,{lueur:1,maxW:528}); }
-      else { et(p2('parallèles'),'même écart → parallèles',195,470,42,VERT,{maxW:560}); et(lettre('05b-reponse','A'),'✗ A : sans faire le dessin',195,565,38,ROUGE,{maxW:560}); et(p2('C'),'✗ C : elles ne se coupent jamais',195,655,36,ROUGE,{maxW:560}); }
+      else { et(p2('parallèles'),'même écart → parallèles',195,487,42,VERT,{maxW:560}); et(lettre('05b-reponse','A'),'✗ A : sans faire le dessin',195,565,38,ROUGE,{maxW:560}); et(p2('C'),'✗ C : elles ne se coupent jamais',195,655,36,ROUGE,{maxW:560}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       planDA79P(c,-100,12,600,420); const X=150, Y1=128, Y2=288, ty=rep?p1("l'équerre"):1e9, tc=rep?p1('colle'):1e9;
       alleeDA79P(c,[-75,Y1],[475,Y1],{b:.76}); alleeDA79P(c,[-75,Y2],[475,Y2],{b:.76}); nomADA79P(c,'allée 1',-30,Y1-82,'#1864ab',28); nomADA79P(c,'allée 2',-30,Y2+76,'#1864ab',28);
@@ -136,8 +136,8 @@ FILMS['droites-defi']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   const questions=[
-    question('04-question','04b-reponse','C',[phraseE('Allées 1 et 2 : parallèles.',[n1('allées'),n1('un'),n1('et'),n1('deux'),n1('deux'),n1('parallèles')]),phraseE(`Passage perpendiculaire à l'allée${NBSP}1.`,[n1('passage'),n1('perpendiculaire'),n1('à'),n1("l'allée")]),phraseE(`Passage et allée 2${NBSP}?`,[n1('passage',2),n1('et',2),n1("l'allée",2),n1('deux',2)])],['parallèles','<span class="deux">on ne peut<br>pas savoir</span>','perpendiculaires'],[phraseE('perpendiculaires',[p1('perpendiculaires')])]),
-    question('05-question','05b-reponse','B',[phraseE(`Jus${NBSP}: perpendiculaire au passage.`,[n2('jus'),n2('perpendiculaire'),n2('au'),n2('passage')]),phraseE(`Pains${NBSP}: aussi.`,[n2('pains'),n2('aussi')]),phraseE(`Et entre elles${NBSP}?`,[n2('Comment'),n2('entre'),n2('elles')])],['perpendiculaires','parallèles','sécantes'],[phraseE('parallèles',[p2('parallèles')])])
+    question('04-question','04b-reponse','C',[phraseE('Allées 1 et 2 : parallèles.',[n1('allées'),n1('un'),n1('et'),n1('deux'),n1('deux'),n1('parallèles')]),phraseE('Le grand passage',[n1('grand'),n1('grand'),n1('passage')]),phraseE('perpendiculaire à',[n1('perpendiculaire'),n1('à')]),phraseE(`l'allée${NBSP}1.`,[n1("l'allée")]),phraseE(`Passage et allée 2${NBSP}?`,[n1('passage',2),n1('et',2),n1("l'allée",2),n1('deux',2)])],['parallèles','<span class="deux">on ne peut<br>pas savoir</span>','perpendiculaires'],[phraseE('perpendiculaires',[p1('perpendiculaires')])]),
+    question('05-question','05b-reponse','B',[phraseE(`Jus${NBSP}: perpendiculaire`,[n2('jus'),n2('perpendiculaire')]),phraseE('au passage.',[n2('au'),n2('passage')]),phraseE(`Pains${NBSP}: aussi.`,[n2('pains'),n2('aussi')]),phraseE(`Et entre elles${NBSP}?`,[n2('Comment'),n2('entre'),n2('elles')])],['perpendiculaires','parallèles','sécantes'],[phraseE('parallèles',[p2('parallèles')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
