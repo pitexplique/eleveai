@@ -137,13 +137,13 @@ FILMS['angle']=function(outils){
         c.beginPath(); c.moveTo(...Pa); c.lineTo(...Pb); c.stroke(); for(const Q of [Pa,Pb]){ const m=versDA80P([0,0],a+90,14); c.beginPath(); c.moveTo(Q[0]-m[0],Q[1]-m[1]); c.lineTo(Q[0]+m[0],Q[1]+m[1]); c.stroke(); } }
       et(p2('jambes'),'même longueur',345,660,40,VERT); }
     sommetDA80P(c,H,T,p2('sommet'),12);
-    et(p2('point',2),['un point','ne grandit pas !'],385,185,34,BLEU,{maxW:300});
+    et(p2('point',2),['un point ne','grandit pas !'],355,185,34,BLEU,{maxW:300});
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa.jusque('Ses'); const phr1=[qa('Ses deux jambes tendues'),qa('forment un angle.'),qa('Où est le sommet'),qa(`de cet angle${NBSP}?`)];
+  qa.jusque('Ses'); const phr1=[qa('Ses deux jambes'),qa('tendues forment'),qa('un angle.'),qa('Où est le sommet'),qa(`de cet angle${NBSP}?`)];
   qb.jusque('Inaya'); const phr2=[qb('Inaya écarte encore'),qb('plus les jambes.'),qb("Qu'est-ce qui devient"),qb(`plus grand${NBSP}?`)];
-  const ra=dit('04b-reponse'); ra.jusque('Les'); const rep1=[ra('Les deux jambes partent'),ra('de la hanche.')];
+  const ra=dit('04b-reponse'); ra.jusque('Les'); const rep1=[ra('Les deux jambes'),ra('partent de la hanche.')];
   const rb=dit('05b-reponse'); rb.jusque('Les'); const rep2=[rb("Les côtés s'écartent,"),rb("donc l'angle grandit.")];
   const questions=[
     question('04-question','04b-reponse','A',phr1,['à la hanche','au bout du pied','au genou'],rep1),
