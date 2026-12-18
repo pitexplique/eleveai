@@ -90,46 +90,46 @@ FILMS['droites-defi']=function(outils){
       if(T>=mA('perpendiculaires')){ c.strokeStyle='#74c0fc'; c.lineWidth=7; c.beginPath(); c.moveTo(880,620); c.lineTo(1115,620); c.stroke(); c.strokeStyle='#ffc078'; for(const x of [940,1055]){ c.beginPath(); c.moveTo(x,630); c.lineTo(x,420); c.stroke(); codeFA(c,[x,620],[x+34,620],[x,586],{t:26}); } }
       if(T>=mA('parallèles')) ecartDA79P(c,[948,480],[1047,480],{coul:'#8ce99a',lw:5});
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
-      planDA79P(c,-100,12,600,420); const Y=128, XJ=40, XP=330, B=338;
-      alleeDA79P(c,[-75,Y],[475,Y],{coul:'#1c7ed6',b:.76}); nomADA79P(c,'grand passage',200,46,'#1c7ed6',28);
-      for(const [x,n,t] of [[XJ,'jus',n2('jus')],[XP,'pains',n2('pains')]]) if(T>=t){ alleeDA79P(c,[x,Y],[x,B],{b:.76}); codeFA(c,[x,Y],[x+50,Y],[x,Y+50],{t:30}); nomADA79P(c,`allée des ${n}`,x,B+42,'#1864ab',28); }
-      if(rep&&T>=p2("l'écart")) for(const y of [215,300]) ecartDA79P(c,[XJ+52,y],[XP-52,y],{coul:'#2b8a3e',lw:6});
-      if(!rep){ et(n2('Comment'),`et entre elles${NBSP}?`,195,500,50,ROSE,{lueur:1,maxW:528}); }
-      else { et(p2('parallèles'),'même écart → parallèles',195,487,42,VERT,{maxW:560}); et(lettre('05b-reponse','A'),'✗ A : sans faire le dessin',195,565,38,ROUGE,{maxW:560}); et(p2('C'),'✗ C : elles ne se coupent jamais',195,655,36,ROUGE,{maxW:560}); }
+      planDA79P(c,-80,24,575,366); const Y=128, XJ=40, XP=330, B=310;
+      alleeDA79P(c,[-55,Y],[470,Y],{coul:'#1c7ed6',b:.76}); nomADA79P(c,'grand passage',200,46,'#1c7ed6',28);
+      for(const [x,n,t] of [[XJ,'jus',n2('jus')],[XP,'pains',n2('pains')]]) if(T>=t){ alleeDA79P(c,[x,Y],[x,B],{b:.76}); codeFA(c,[x,Y],[x+50,Y],[x,Y+50],{t:30}); nomADA79P(c,`allée des ${n}`,x,B+40,'#1864ab',28); }
+      if(rep&&T>=p2("l'écart")) for(const y of [200,265]) ecartDA79P(c,[XJ+66,y],[XP-66,y],{coul:'#2b8a3e',lw:6});
+      if(!rep){ et(n2('Comment'),`et entre elles${NBSP}?`,205,500,50,ROSE,{lueur:1,maxW:460}); }
+      else { et(p2('parallèles'),'même écart → parallèles',208,440,42,VERT,{maxW:500}); et(lettre('05b-reponse','A'),'✗ A : sans faire le dessin',208,520,38,ROUGE,{maxW:500}); et(p2('C'),['✗ C : elles ne se','coupent jamais'],208,622,38,ROUGE,{maxW:500}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      planDA79P(c,-100,12,600,420); const X=150, Y1=128, Y2=288, ty=rep?p1("l'équerre"):1e9, tc=rep?p1('colle'):1e9;
-      alleeDA79P(c,[-75,Y1],[475,Y1],{b:.76}); alleeDA79P(c,[-75,Y2],[475,Y2],{b:.76}); nomADA79P(c,'allée 1',-30,Y1-82,'#1864ab',28); nomADA79P(c,'allée 2',-30,Y2+76,'#1864ab',28);
+      planDA79P(c,-80,24,575,366); const X=150, Y1=128, Y2=288, ty=rep?p1("l'équerre"):1e9, tc=rep?p1('colle'):1e9;
+      alleeDA79P(c,[-55,Y1],[470,Y1],{b:.76}); alleeDA79P(c,[-55,Y2],[470,Y2],{b:.76}); nomADA79P(c,'allée 1',-5,Y1-78,'#1864ab',28); nomADA79P(c,'allée 2',-5,Y2+70,'#1864ab',28);
       const bas=rep&&T>=p1('prolonge')?Y1+70+(Y2+70-Y1-70)*lisse(entreE(T,p1('prolonge'),p1('passage')+.5)):Y1+70;
-      alleeDA79P(c,[X,34],[X,bas],{rayons:false,coul:'#1c7ed6'}); nomADA79P(c,'grand passage',X+150,46,'#1c7ed6',28);
+      alleeDA79P(c,[X,42],[X,bas],{rayons:false,coul:'#1c7ed6'}); nomADA79P(c,'grand passage',X+150,46,'#1c7ed6',28);
       codeFA(c,[X,Y1],[X-50,Y1],[X,Y1+50],{t:30});
       if(rep&&T>=ty){ const y=Y1+(Y2-Y1)*lisse(entreE(T,ty,tc)); equerreFA(c,X,y,{a:0,sens:1,L1:170,L2:110,lueurCoin:T>=tc?1:0}); }
       if(rep&&T>=tc) codeFA(c,[X,Y2],[X-50,Y2],[X,Y2+50],{t:30});
-      if(!rep){ et(n1('Comment'),`passage et allée 2${NBSP}?`,195,500,46,ROSE,{lueur:1,maxW:528}); }
-      else { et(p1('direction'),'même direction que l’allée 1',195,480,38,VERT,{maxW:560}); et(p1('perpendiculaires'),'perpendiculaires',195,590,52,VERT,{lueur:1,maxW:528}); }
+      if(!rep){ et(n1('Comment'),`passage et allée 2${NBSP}?`,205,500,46,ROSE,{lueur:1,maxW:460}); }
+      else { et(p1('direction'),'même direction que l’allée 1',208,445,38,VERT,{maxW:500}); et(p1('perpendiculaires'),'perpendiculaires',208,560,52,VERT,{lueur:1,maxW:460}); }
     } else if(T>=l3){
-      planDA79P(c,-90,30,1240,570); const Ys=[150,320,490], lu=T>=m3("l'allée")?1:0;
+      planDA79P(c,-80,30,1215,545); const Ys=[150,320,490], lu=T>=m3("l'allée")?1:0;
       Ys.forEach((y,i)=>{ alleeDA79P(c,[80,y],[760,y],{lueur:i!==1?lu:0}); nomADA79P(c,`allée ${i+1}`,-10,y,'#1864ab',34); });
       if(T>=m3('couperont')) for(const x of [420]) ecartDA79P(c,[x,Ys[0]+8],[x,Ys[2]-8],{coul:'#2b8a3e',lw:6});
-      et(m3('parallèles'),'1 et 3 : parallèles entre elles',560,660,42,VERT,{lueur:1});
+      et(m3('parallèles'),'1 et 3 : parallèles entre elles',560,640,42,VERT,{lueur:1});
     } else if(T>=l2){
-      planDA79P(c,-90,30,1240,600); const Ys=[150,320,490], tt=[m2('un'),m2('deux'),m2('trois')];
+      planDA79P(c,-80,30,1215,600); const Ys=[150,320,490], tt=[m2('un'),m2('deux'),m2('trois')];
       Ys.forEach((y,i)=>{ if(T>=tt[i]-.3){ alleeDA79P(c,[80,y],[760,y],{u:entreE(T,tt[i]-.3,tt[i]+.4)}); nomADA79P(c,`allée ${i+1}`,-10,y,'#1864ab',34); } });
       if(T>=m2('parallèle')) for(const x of [250,600]) ecartDA79P(c,[x,Ys[0]+8],[x,Ys[1]-8],{coul:'#2b8a3e',lw:6});
       if(T>=m2('parallèle',2)) for(const x of [250,600]) ecartDA79P(c,[x,Ys[1]+8],[x,Ys[2]-8],{coul:'#2b8a3e',lw:6});
       et(m2('parallèle'),['1 et 2 :','même écart'],955,235,40,VERT); if(T>=m2('parallèle',2)) et(m2('parallèle',2),['3 et 2 :','même écart'],955,405,40,VERT);
     } else if(T>=l1){
-      planDA79P(c,680,60,460,520);
+      planDA79P(c,670,60,455,520);
       ligneDA79P(c,T,m1('défi'),'Défi :',-60,110,64,'#f8f9fa'); ligneDA79P(c,T,m1('dessin'),'1. je dessine',-60,260,60,CRAIE.jaune); ligneDA79P(c,T,m1('code'),'2. je code',-60,410,60,CRAIE.jaune); ligneDA79P(c,T,m1('regarde'),'3. je regarde',-60,560,60,CRAIE.jaune);
       if(T>=m1('dessin')){ const u=entreE(T,m1('dessin'),m1('dessin')+.8); alleeDA79P(c,[710,200],[1110,200],{rayons:false,u}); alleeDA79P(c,[710,420],[1110,420],{rayons:false,u}); alleeDA79P(c,[910,90],[910,550],{rayons:false,u,coul:'#1c7ed6'}); }
       if(T>=m1('code')){ codeFA(c,[910,200],[860,200],[910,250],{t:30}); codeFA(c,[910,420],[860,420],[910,470],{t:30}); }
-      if(T>=m1('regarde')){ c.fillStyle='rgba(255,212,59,.35)'; c.fillRect(690,70,440,500); }
+      if(T>=m1('regarde')){ c.fillStyle='rgba(255,212,59,.35)'; c.fillRect(680,70,435,500); }
     } else { /* l'accroche */
       c.fillStyle='#f1f3f5'; c.fillRect(-120,0,1300,720); c.fillStyle='#dee2e6'; c.fillRect(-120,600,1300,120);
       const cols=['#ff8787','#ffd43b','#69db7c','#74c0fc','#b197fc'];
       for(const x0 of [420,800]){ c.fillStyle='#868e96'; c.fillRect(x0,170,300,430); for(let j=0;j<4;j++){ c.fillStyle='#495057'; c.fillRect(x0,250+j*95,300,10); for(let i=0;i<7;i++){ c.fillStyle=cols[(i+j+(x0>500?2:0))%5]; c.fillRect(x0+10+i*41,195+j*95,32,52); } } }
-      const o=lisse(entreE(T,m0('dessine'),m0('dessine')+.8)), px=190, py=712; persoDA79P(c,px,py,.98,{peau:'#c68642',cheveux:'#1a1008',coupe:'queue',gilet:'#2b8a3e',bandes:'#fff',haut:'#fff',bas:'#343a40',mains:[[-80,-290],[80,-290]]});
-      planDA79P(c,px-95,py-350,190,120); if(o>0){ c.strokeStyle='#e8590c'; c.lineWidth=4; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(px-80,py-325+k*35); c.lineTo(px-80+160*o,py-325+k*35); c.stroke(); } }
-      et(m0('Nora'),'Nora',190,62,58,BLEU); et(m0('directrice'),'directrice de supermarché',740,80,50,VERT); et(m0('plan'),'le nouveau plan',190,170,42,ORANGE);
+      const o=lisse(entreE(T,m0('dessine'),m0('dessine')+.8)), px=190, py=690; persoDA79P(c,px,py,.9,{peau:'#c68642',cheveux:'#1a1008',coupe:'queue',gilet:'#2b8a3e',bandes:'#fff',haut:'#fff',bas:'#343a40',mains:[[-80,-290],[80,-290]]});
+      planDA79P(c,px-95,py-318,190,120); if(o>0){ c.strokeStyle='#e8590c'; c.lineWidth=4; for(const k of [0,1,2]){ c.beginPath(); c.moveTo(px-80,py-293+k*35); c.lineTo(px-80+160*o,py-293+k*35); c.stroke(); } }
+      et(m0('Nora'),'Nora',190,72,58,BLEU); et(m0('directrice'),'directrice de supermarché',740,80,50,VERT); et(m0('plan'),'le nouveau plan',190,170,42,ORANGE);
     }
     tab.maj();
   }
