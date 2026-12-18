@@ -110,7 +110,7 @@ FILMS['angle']=function(outils){
     /* Ti Margo recule quand il voit la pince */
     if(!enQ){ const rec=entreE(T,m0('Attention')-.2,m0('doigts')+.4); margoDA80(c,190-rec*70,690,.9,{nage:rec}); }
     homardDA80(c,S,A1,A2,{T,lueur:enQ&&!enR&&T>=mq('bords')&&T<mq('angle')+.8?1:0});
-    if(!enQ){ et(m0('homard'),'un homard',800,70,52,ROUGE); if(T>=m0('angle')) arcDA80(c,S,A2,A1,92); et(m0('angle'),'un angle !',245,110,56,ORANGE,{lueur:1}); tab.maj(); return; }
+    if(!enQ){ et(m0('homard'),'un homard',800,70,52,ROUGE); if(T>=m0('angle')) arcDA80(c,S,A2,A1,92); et(m0('angle'),'un angle !',245,85,52,ORANGE,{lueur:1}); tab.maj(); return; }
     if(T>=mq('angle')) arcDA80(c,S,A2,A1,92);
     if(!enR){ et(mq('bords'),'les deux bords de la pince',528,660,46,BLEU); tab.maj(); return; }
     /* la réponse : deux demi-droites de même origine, le sommet */

@@ -88,10 +88,10 @@ FILMS['angle-droit']=function(outils){
     /* la réponse : le petit carré, 90° ; 180° = deux angles droits ; 45° = la moitié */
     if(T>=mr('droit')) codeFA(c,CI,[CI[0]+100,CI[1]],[CI[0],CI[1]+100],{t:40,u:entreE(T,mr('droit'),mr('droit')+.5)});
     et(mr('quatre-vingt-dix'),'angle droit : 90°',580,70,52,VERT,{lueur:1});
-    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,292,24); c.fill();
+    if(T>=mr('Cent')){ c.fillStyle=`rgba(255,255,255,${Math.min(1,(T-mr('Cent'))/.3)})`; c.beginPath(); c.roundRect(20,420,1016,276,24); c.fill();
       const S=[290,660]; droitDA81(0,90); droitDA81(90,180); c.strokeStyle='#212529'; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(S[0]-200,S[1]); c.lineTo(S[0]+200,S[1]); c.stroke();
       /* un petit carré dans CHAQUE angle droit, séparés par le trait vertical (plein sur les carrés, pointillé au-dessus) */
-      codeFA(c,S,[S[0]+70,S[1]],[S[0],S[1]-70],{t:42}); codeFA(c,S,[S[0]-70,S[1]],[S[0],S[1]-70],{t:42});
+      { const Sd=[S[0]+6,S[1]], Sg=[S[0]-6,S[1]]; codeFA(c,Sd,[Sd[0]+70,Sd[1]],[Sd[0],Sd[1]-70],{t:42}); codeFA(c,Sg,[Sg[0]-70,Sg[1]],[Sg[0],Sg[1]-70],{t:42}); }
       c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-56); c.stroke();
       c.setLineDash([12,9]); c.beginPath(); c.moveTo(S[0],S[1]-56); c.lineTo(S[0],S[1]-150); c.stroke(); c.setLineDash([]); c.fillStyle='#212529'; c.beginPath(); c.arc(...S,10,0,7); c.fill();
       et(mr('double'),'180° : 2 angles droits',290,462,40,ROUGE); }
@@ -106,7 +106,7 @@ FILMS['angle-droit']=function(outils){
   const qd=dit('01-question');
   qd.jusque('Le'); const phraseQ=[qd('Le coin de ma feuille'),qd('colle parfaitement'),qd('dans le coin du but.'),qd('Combien mesure'),qd(`cet angle${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const rd=dit('01b-reponse'); rd.jusque("C'est"); const rep=[rd("C'est un angle droit :"),phraseE('90°',[mr('quatre-vingt-dix')])];
+  const rd=dit('01b-reponse'); rd.jusque("C'est"); const rep1=rd("C'est un angle"), rep2=rd('droit :'); const rep=[rep1,[rep2[0],mr('quatre-vingt-dix'),'droit : 90°',rep2[3].concat([mr('quatre-vingt-dix')])]];
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#51cf66"/>`+
     `<path d="M70 230V50H260V230" fill="none" stroke="#8a5a2b" stroke-width="18"/><path d="M79 59H189V139L179 149H79Z" fill="#fffdf5" stroke="#495057" stroke-width="4"/>`+
     `<circle cx="180" cy="205" r="22" fill="#fff" stroke="#212529" stroke-width="4"/></svg>`;
