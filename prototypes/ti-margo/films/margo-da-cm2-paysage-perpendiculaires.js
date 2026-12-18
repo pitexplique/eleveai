@@ -59,7 +59,8 @@ function ruesDA77P(c,C,angs,{L=1400,larg=66,lignes=0,lueur=0,noms=null}={}){ con
   if(lignes>0) for(const a of angs){ const [dx,dy]=dirDA77P(a); if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.6*lueur})`; c.lineWidth=28; c.beginPath(); c.moveTo(x-dx*L,y-dy*L); c.lineTo(x+dx*L,y+dy*L); c.stroke(); }
     c.globalAlpha=Math.min(1,lignes); c.strokeStyle='#e8590c'; c.lineWidth=8; c.beginPath(); c.moveTo(x-dx*L,y-dy*L); c.lineTo(x+dx*L,y+dy*L); c.stroke(); c.globalAlpha=1; } }
 /* LE QUARTIER : fond d'îlots verts et de toits */
-function quartierDA77P(c,x,y,w,h){ c.fillStyle='#d3f9d8'; c.fillRect(x,y,w,h); c.fillStyle='#ffd8a8'; for(let i=0;i*140<w;i++) for(let j=0;j*140<h;j++){ c.fillRect(x+i*140+30,y+j*140+30,46,40); c.fillRect(x+i*140+86,y+j*140+80,40,46); } }
+function quartierDA77P(c,x,y,w,h,trous=[]){ c.fillStyle='#d3f9d8'; c.fillRect(x,y,w,h); c.fillStyle='#ffd8a8'; const libre=(a,b,l,m)=>a>=-83&&a+l<=1139&&!trous.some(([x0,y0,x1,y1])=>a<x1&&a+l>x0&&b<y1&&b+m>y0); /* trous = zones des cartes, sans toits dessous */
+  for(let i=0;i*140<w;i++) for(let j=0;j*140<h;j++){ const a=x+i*140, b=y+j*140; if(libre(a+30,b+30,46,40)) c.fillRect(a+30,b+30,46,40); if(libre(a+86,b+80,40,46)) c.fillRect(a+86,b+80,40,46); } }
 /* LE COIN entre les directions a1 et a2 au carrefour C : secteur jaune */
 function coinDA77P(c,C,a1,a2,r=90,l=1){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.65*Math.min(1,l)})`; c.beginPath(); c.moveTo(...C); c.arc(C[0],C[1],r,-radDA77P(a1),-radDA77P(a2),true); c.closePath(); c.fill(); }
 /* LE SCOOTER de livraison, (x, yBas) = le milieu du bas */
@@ -99,39 +100,39 @@ FILMS['perpendiculaires']=function(outils){
       D([1040,190],20,140,mA('sécantes'),0); D([1040,380],0,90,mA('perpendiculaires'),1); D([1040,570],35,125,mA('penchées'),1);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 et sa réponse */
       const C=[200,220], k=rep?lisse(entreE(T,p2('tourne'),p2('changé'))):0, r0=30*(1-k);
-      c.save(); c.beginPath(); c.rect(-105,10,605,400); c.clip(); quartierDA77P(c,-105,10,605,400); ruesDA77P(c,C,[r0,r0+90],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-105,10,605,400);
+      c.save(); c.beginPath(); c.rect(-78,30,578,370); c.clip(); quartierDA77P(c,-78,30,578,370); ruesDA77P(c,C,[r0,r0+90],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-78,30,578,370); /* plan loin du cadre (relecture 18/12) */
       if(!rep||T<p2('tourne')) equerreFA(c,...C,{a:r0,sens:1,L1:240,L2:180,lueurCoin:!rep&&T>=n2('colle')?1:0});
       if(rep){ const [ax,ay]=dirDA77P(r0), [bx,by]=dirDA77P(r0+90); codeFA(c,C,[C[0]+ax*100,C[1]+ay*100],[C[0]+bx*100,C[1]+by*100],{t:44}); }
-      if(!rep){ et(n2('Sont-elles'),`perpendiculaires${NBSP}?`,195,500,52,ROSE,{lueur:1}); }
-      else { et(p2('changé'),"l'angle droit n'a pas changé",195,490,42,VERT,{maxW:560}); et(p2('perpendiculaires'),['perpendiculaires,','même penchées !'],195,605,42,VERT,{lueur:1,maxW:528}); }
+      if(!rep){ et(n2('Sont-elles'),`perpendiculaires${NBSP}?`,215,500,52,ROSE,{lueur:1,maxW:480}); }
+      else { et(p2('changé'),"l'angle droit n'a pas changé",215,480,42,VERT,{maxW:480}); et(p2('perpendiculaires'),['perpendiculaires,','même penchées !'],215,600,42,VERT,{lueur:1,maxW:480}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
-      const C=[150,260], aM=115; c.save(); c.beginPath(); c.rect(-105,10,605,400); c.clip(); quartierDA77P(c,-105,10,605,400); ruesDA77P(c,C,[0,aM],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-105,10,605,400);
-      equerreFA(c,...C,{a:0,sens:1,L1:300,L2:230});
-      const nm=(t,txt,x,y,a)=>{ if(T<t) return; c.save(); c.translate(x,y); c.rotate(a); ecrire(c,txt,0,0,26,'#1864ab'); c.restore(); }; if(T>=n1('Stade')) ecrire(c,'rue du Stade',380,312,30,'#1864ab'); nm(n1('Marché'),'rue du Marché',C[0]+dirDA77P(aM)[0]*183+dirDA77P(aM)[1]*68,C[1]+dirDA77P(aM)[1]*183-dirDA77P(aM)[0]*68,-radDA77P(aM)); /* le long de la rue, à 68 px de son axe : hors de la chaussée */
-      if(!rep){ if(T>=n1('pas')) coinDA77P(c,C,90,aM,200,.8+.2*Math.sin(T*6)); et(n1('Comment'),`comment sont ces rues${NBSP}?`,195,500,46,ROSE,{lueur:1,maxW:528}); }
+      const C=[150,260], aM=115, dM=dirDA77P(aM), pM=[C[0]+dM[0]*166+dM[1]*68,C[1]+dM[1]*166-dM[0]*68]; c.save(); c.beginPath(); c.rect(-78,30,578,370); c.clip(); quartierDA77P(c,-78,30,578,370,[[pM[0]-110,pM[1]-110,pM[0]+110,pM[1]+110],[280,290,480,335]]); ruesDA77P(c,C,[0,aM],{lignes:1,larg:56}); c.restore(); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-78,30,578,370); /* plan loin du cadre ; pas de toits sous les noms des rues */
+      equerreFA(c,...C,{a:0,sens:1,L1:300,L2:200});
+      const nm=(t,txt,x,y,a)=>{ if(T<t) return; c.save(); c.translate(x,y); c.rotate(a); ecrire(c,txt,0,0,26,'#1864ab'); c.restore(); }; if(T>=n1('Stade')) ecrire(c,'rue du Stade',380,312,30,'#1864ab'); nm(n1('Marché'),'rue du Marché',...pM,-radDA77P(aM)); /* le long de la rue, à 68 px de son axe : hors de la chaussée */
+      if(!rep){ if(T>=n1('pas')) coinDA77P(c,C,90,aM,200,.8+.2*Math.sin(T*6)); et(n1('Comment'),`comment sont ces rues${NBSP}?`,215,500,46,ROSE,{lueur:1,maxW:480}); }
       else { if(T>=p1('coupent')) pointDA77P(c,...C,'',{coul:'#212529',lueur:.6+.4*Math.sin(T*8)}); if(T>=p1("l'angle")) coinDA77P(c,C,90,aM,200,1);
-        et(p1('sécantes'),'sécantes : elles se coupent',195,452,42,VERT,{maxW:560}); et(p1('perpendiculaires'),['pas perpendiculaires :','il reste un jour'],195,555,40,VERT,{maxW:560}); et(p1('parallèles'),'✗ B : ne se coupent jamais',195,662,42,ROUGE,{maxW:560}); }
+        et(p1('sécantes'),'sécantes : elles se coupent',215,448,40,VERT,{maxW:480}); et(p1('perpendiculaires'),['pas perpendiculaires :','il reste un jour'],215,553,38,VERT,{maxW:480}); et(p1('parallèles'),'✗ B : ne se coupent jamais',215,656,40,ROUGE,{maxW:480}); }
     } else if(T>=l3){
-      const C=[530,330], A=[[0,90],[90,180],[180,270],[270,360]], t4=m3('quatre'); quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,90],{lignes:1});
+      const C=[530,330], A=[[0,90],[90,180],[180,270],[270,360]], t4=m3('quatre'); quartierDA77P(c,-120,0,1300,720,[[-100,520,480,700],[520,30,1140,150]]); ruesDA77P(c,C,[0,90],{lignes:1});
       coinDA77P(c,C,0,90,110,T>=m3('coin')?1:0); A.slice(1).forEach(([a,b],i)=>coinDA77P(c,C,a,b,110,T>=t4+.3*i?1:0));
       const cs=T>=m3('carré'); codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]-100],{t:44}); if(!cs&&T>=m3('droits')){ codeFA(c,C,[C[0]-100,C[1]],[C[0],C[1]-100],{t:44}); codeFA(c,C,[C[0]-100,C[1]],[C[0],C[1]+100],{t:44}); codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]+100],{t:44}); }
-      et(m3('droits'),['1 angle droit','→ les 4 sont droits'],190,600,48,VERT,{lueur:T<m3('Un')?1:0}); et(m3('carré'),'un seul petit carré suffit',845,90,44,ROSE);
+      et(m3('droits'),['1 angle droit','→ les 4 sont droits'],190,600,48,VERT,{lueur:T<m3('Un')?1:0}); et(m3('carré'),'un seul petit carré suffit',845,90,44,ROSE,{maxW:480});
     } else if(T>=l2){
-      const C=[530,330], t0=m2('équerre'), tc=m2('colle'), tD=m2('droit'); quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,90],{lignes:1});
+      const C=[530,330], t0=m2('équerre'), tc=m2('colle'), tD=m2('droit'); quartierDA77P(c,-120,0,1300,720,[[-100,520,480,700],[700,450,1050,590]]); ruesDA77P(c,C,[0,90],{lignes:1});
       if(T>=t0){ const g=1-lisse(entreE(T,t0,tc+.3)); equerreFA(c,C[0]+90*g,C[1]-90*g,{a:0,sens:1,L1:300,L2:220,lueurCoin:T>=tc&&T<tD+.6?1:0,alpha:T<tD+.8?1:.35}); }
       if(T>=tD) codeFA(c,C,[C[0]+100,C[1]],[C[0],C[1]-100],{t:44,u:entreE(T,tD,tD+.5)});
-      et(tD,'angle droit',870,520,50,VERT); et(m2('perpendiculaires'),['perpendiculaires :','à angle droit'],190,600,50,VERT,{lueur:1});
+      et(tD,'angle droit',870,520,50,VERT); et(m2('perpendiculaires'),['perpendiculaires :','à angle droit'],205,600,46,VERT,{lueur:1});
     } else if(T>=l1){
-      const C=[530,330]; quartierDA77P(c,-120,0,1300,720); ruesDA77P(c,C,[0,58],{lignes:lisse(entreE(T,m1('droites'),m1('droites')+.6))});
+      const C=[530,330]; quartierDA77P(c,-120,0,1300,720,[[540,490,1140,710]]); ruesDA77P(c,C,[0,58],{lignes:lisse(entreE(T,m1('droites'),m1('droites')+.6))});
       pointDA77P(c,...C,'',{coul:'#fff',lueur:T>=m1('point')?(.6+.4*Math.sin(T*8)):0});
       et(m1('sécantes'),['sécantes :','elles se coupent'],840,600,54,VERT,{lueur:1});
     } else { /* l'accroche */
       c.fillStyle='#e7f5ff'; c.fillRect(-120,0,1300,720); c.fillStyle='#ced4da'; c.fillRect(-120,600,1300,120);
       scooterDA77P(c,820,640);
-      const o=lisse(entreE(T,m0('plan'),m0('plan')+.8)), px=170, py=712; persoDA77P(c,px,py,.98,{peau:'#f1c27d',cheveux:'#6b3a10',haut:'#c92a2a',bas:'#1864ab',mains:[[-90,-300],[90,-300]]});
-      c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.save(); c.translate(px,py-300); c.fillRect(-100,-60,200,120); c.strokeRect(-100,-60,200,120); if(o>.5){ c.beginPath(); c.rect(-100,-60,200,120); c.clip(); ruesDA77P(c,[0,0],[0,90],{L:200,larg:16}); } c.restore();
+      const o=lisse(entreE(T,m0('plan'),m0('plan')+.8)), px=170, py=712; c.save(); c.translate(px,688); c.scale(.94,.94); c.translate(-px,-py); /* Théo un peu plus petit, pieds à 32 du bas */ persoDA77P(c,px,py,.98,{peau:'#f1c27d',cheveux:'#6b3a10',haut:'#c92a2a',bas:'#1864ab',mains:[[-90,-300],[90,-300]]});
+      c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.save(); c.translate(px,py-300); c.fillRect(-100,-60,200,120); c.strokeRect(-100,-60,200,120); if(o>.5){ c.beginPath(); c.rect(-100,-60,200,120); c.clip(); ruesDA77P(c,[0,0],[0,90],{L:200,larg:16}); } c.restore(); c.restore();
       
-      et(m0('Théo'),'Théo',170,62,58,BLEU); et(m0('livreur'),'livreur de pizzas',760,90,52,VERT); et(m0('droites'),'des rues = des droites',760,200,46,ORANGE);
+      et(m0('Théo'),'Théo',170,76,54,BLEU); et(m0('livreur'),'livreur de pizzas',760,90,52,VERT); et(m0('droites'),'des rues = des droites',760,200,46,ORANGE);
     }
     tab.maj();
   }
