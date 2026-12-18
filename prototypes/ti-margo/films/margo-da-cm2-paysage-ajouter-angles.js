@@ -104,7 +104,7 @@ FILMS['ajouter-angles']=function(outils){
       c.fillStyle='#212529'; c.beginPath(); c.arc(...S,7,0,7); c.fill();
       if(!rep){ et(n2('droit'),'un angle droit',205,80,50,BLEU); et(n2('petit'),'+ un petit angle',205,172,50,ORANGE); et(n2('Que'),`ensemble${NBSP}?`,205,636,56,ROSE,{lueur:1}); }
       else { if(T>=r2+.3) equerreFA(c,...S,{a:40,sens:1,L1:270,L2:230,z:Math.min(1,(T-r2-.3)/.5)});
-        et(p2('encore'),'droit + un peu',205,80,52,VERT,{lueur:T>=p2('encore')&&T<p2('C')-.3?1:0}); et(lettre('05b-reponse','C'),'✗ C : la petite caméra seule',205,175,44,ROUGE,{maxW:470}); et(lettre('05b-reponse','A'),"✗ A : oublie le petit angle",205,658,36,ROUGE,{maxW:560}); }
+        et(p2('encore'),'droit + un peu',205,80,52,VERT,{lueur:T>=p2('encore')&&T<p2('C')-.3?1:0}); et(lettre('05b-reponse','C'),'✗ C : la petite caméra seule',205,175,44,ROUGE,{maxW:470}); et(lettre('05b-reponse','A'),"✗ A : oublie le petit angle",205,622,36,ROUGE,{maxW:560}); }   /* remontée : loin du bas de la feuille et de la caméra */
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const S=[205,530], R=250; planDA84P(c,-80,28,585,656);
       c.fillStyle='#868e96'; c.fillRect(-80,S[1],585,26); c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(-80,S[1],585,26);
@@ -117,7 +117,7 @@ FILMS['ajouter-angles']=function(outils){
         if(T>=tD){ c.strokeStyle='#e67700'; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(...S); c.lineTo(S[0],S[1]-R); c.stroke(); c.setLineDash([]); deuxCarresDA84P(c,S,36); }
         c.fillStyle='#212529'; c.beginPath(); c.arc(...S,7,0,7); c.fill();
         const t6=p1('six'); fo([[p1('trois',2),'3'],[p1('fois'),' × '],[p1('deux',2),'2'],[t6,' = 6 caméras',VERT]],205,78,52,{lueur:T>=t6&&T<lettre('04b-reponse','A')-.3?1:0,maxW:580});
-        et(lettre('04b-reponse','A'),'✗ A : 3 + 2',205,180,46,ROUGE); et(lettre('04b-reponse','B'),'✗ B : un seul angle droit',205,632,44,ROUGE,{maxW:470}); }
+        et(lettre('04b-reponse','A'),'✗ A : 3 + 2',205,180,40,ROUGE); et(lettre('04b-reponse','B'),'✗ B : un seul angle droit',205,628,40,ROUGE,{maxW:520}); }   /* même taille visible : ✗ B n'est plus rétrécie */
     } else if(T>=l1){ /* la salle vue de dessus : ajouter, doubler, l'équerre */
       const S=[0,640], R=540; planDA84P(c,-80,28,680,656);
       c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=3; for(const [x,y,w,h] of [[260,520,180,46],[260,400,180,46],[450,250,46,180],[140,180,46,170],[470,580,90,50]]){ c.beginPath(); c.rect(x,y,w,h); c.fill(); c.stroke(); }
