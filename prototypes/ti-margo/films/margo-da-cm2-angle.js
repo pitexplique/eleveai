@@ -126,7 +126,7 @@ FILMS['angle']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd.jusque('Les'); const phraseQ=[qd('Les deux bords de sa pince'),qd('forment un angle.'),qd('De quoi'),qd(`est-il fait${NBSP}?`)];
+  qd.jusque('Les'); const phraseQ=[qd('Les deux bords'),qd('de sa pince'),qd('forment un angle.'),qd('De quoi'),qd(`est-il fait${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const rd=dit('01b-reponse'); rd.jusque('Les'); const rep=[rd('Les deux demi-droites'),rd('partent du même point.')];
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#1c7ed6"/>`+
