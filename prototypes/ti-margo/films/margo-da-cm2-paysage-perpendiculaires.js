@@ -81,7 +81,7 @@ FILMS['perpendiculaires']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:39px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.8em;line-height:1.08;} #carte .choix{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:39px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:1em;line-height:1.08;} #carte .choix{font-size:40px!important;}'; document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', GRIS='#495057';
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
@@ -138,7 +138,7 @@ FILMS['perpendiculaires']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   const questions=[
-    question('04-question','04b-reponse','C',[phraseE('Les rues se coupent,',[n1('La'),n1('rue'),n1('se'),n1('coupent')]),phraseE("mais l'équerre ne colle pas.",[n1('mais'),n1("l'équerre"),n1('ne'),n1('colle'),n1('pas')]),phraseE(`Comment sont ces 2 rues${NBSP}?`,[n1('Comment'),n1('sont'),n1('ces'),n1('deux'),n1('rues')])],['perpendiculaires','parallèles','<span class="deux">sécantes, mais pas<br>perpendiculaires</span>'],[phraseE('sécantes, pas perpendiculaires',[p1('sécantes'),p1('pas'),p1('perpendiculaires')])]),
+    question('04-question','04b-reponse','C',[phraseE('Les rues se coupent,',[n1('La'),n1('rue'),n1('se'),n1('coupent')]),phraseE("mais l'équerre ne colle pas.",[n1('mais'),n1("l'équerre"),n1('ne'),n1('colle'),n1('pas')]),phraseE(`Comment sont ces 2 rues${NBSP}?`,[n1('Comment'),n1('sont'),n1('ces'),n1('deux'),n1('rues')])],['perpendiculaires','parallèles','<span class="deux">sécantes, mais pas<br>perpendiculaires</span>'],[phraseE('Elles sont sécantes,',[p1('elles',2),p1('sont'),p1('sécantes')]),phraseE('pas perpendiculaires',[p1('pas'),p1('perpendiculaires')])]),
     question('05-question','05b-reponse','A',[phraseE(`2 rues penchées${NBSP};`,[n2('deux'),n2('rues'),n2('penchées')]),phraseE("l'équerre colle.",[n2("l'équerre"),n2('colle')]),phraseE(`Perpendiculaires${NBSP}?`,[n2('perpendiculaires')])],['<span class="deux">oui, l\'angle<br>est droit</span>','<span class="deux">non, elles<br>sont penchées</span>','<span class="deux">non, l\'une devrait<br>être couchée</span>'],[phraseE("l'angle droit",[p2("l'angle"),p2('droit')]),phraseE("n'a pas changé",[p2("n'a"),p2('pas'),p2('changé')])])
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
