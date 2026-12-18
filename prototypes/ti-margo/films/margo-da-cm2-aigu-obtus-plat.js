@@ -90,7 +90,7 @@ FILMS['aigu-obtus-plat']=function(outils){
     c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
     if(T>=com){ /* à toi : le pouce et l'index */
       et(mc('toi'),`À toi${NBSP}!`,XG,70,54,ORANGE);
-      const S=mainDA85(c,600,360,170,78); if(T>=mc('pouce')){ c.strokeStyle='#ffd43b'; c.lineWidth=9; c.beginPath(); c.arc(S[0],S[1],185,-80*Math.PI/180,-168*Math.PI/180,true); c.stroke(); const [qx,qy]=versDA85(S,124,235); ecrire(c,'?',qx,qy,90,'#ffd43b'); }
+      const S=mainDA85(c,600,360,170,78); if(T>=mc('pouce')){ c.strokeStyle='#ffd43b'; c.lineWidth=9; c.beginPath(); c.arc(S[0],S[1],185,-80*Math.PI/180,-168*Math.PI/180,true); c.stroke(); const [qx,qy]=versDA85(S,124,222); ecrire(c,'?',qx,qy,90,'#ffd43b'); }
       et(mc('pouce'),["j'écarte le pouce","et l'index"],225,452,50,BLEU,{maxW:360});
       et(mc('Ton'),`aigu, droit ou obtus${NBSP}?`,XG,638,54,ROSE,{lueur:1,maxW:900});
       tab.maj(); return; }
@@ -99,11 +99,11 @@ FILMS['aigu-obtus-plat']=function(outils){
     albatrosDA85(c,...S,W,1.5);
     if(T>=mq('ligne')){ c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([18,12]); c.beginPath(); c.moveTo(60,S[1]); c.lineTo(996,S[1]); c.stroke(); c.setLineDash([]); c.fillStyle='#e8590c'; c.beginPath(); c.arc(...S,13,0,7); c.fill(); c.strokeStyle='#fff'; c.lineWidth=3; c.stroke(); }
     if(!enR){
-      et(mq('ligne'),'2 ailes sur une même ligne',XG,535,48,'#212529',{maxW:900});
-      et(mq('Quel'),`quel angle${NBSP}?`,XG,638,54,ROSE,{lueur:1});
+      et(mq('ligne'),'2 ailes sur une même ligne',XG,530,46,'#212529',{maxW:900});
+      et(mq('Quel'),`quel angle${NBSP}?`,XG,643,50,ROSE,{lueur:1});
       tab.maj(); return; }
     /* la réponse : l'angle plat, puis le piège de l'angle droit */
-    if(T>=mr('plat')){ c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.arc(...S,150,0,Math.PI,true); c.stroke(); }
+    if(T>=mr('plat')){ c.strokeStyle='#ffd43b'; c.lineWidth=8; c.beginPath(); c.arc(...S,165,0,Math.PI,true); c.stroke(); }
     et(mr('plat'),'angle plat',XG,86,58,VERT,{lueur:T<mr('Attention')?1:0});
     if(T>=mr('droit')){ const P=[150,680], a1=0, a2=90; droitDA85(a1,a2); coinFeuilleDA85(c,P,a1,1,{L1:200,L2:170,z:Math.min(1,(T-mr('droit'))/.5)}); c.strokeStyle='#1864ab'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(...versDA85(P,a2,175)); c.lineTo(...P); c.lineTo(...versDA85(P,a1,205)); c.stroke(); codeFA(c,P,versDA85(P,a1,1),versDA85(P,a2,1),{t:36}); }
     et(mr('piège'),['piège :','ligne droite ≠ angle droit'],690,506,40,ROUGE,{maxW:620});
