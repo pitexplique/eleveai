@@ -127,12 +127,12 @@ FILMS['droite-segment']=function(outils){
       if(!rep){ et(n2('Comment'),`comment l'écrire${NBSP}?`,215,500,54,ROSE,{lueur:1,maxW:480}); }
       else { const cl=T>=p2('crochet')&&T<p2('ici')+.6||T>=p2('deux')&&T<p2('crochets')+.6, b=cl?.55+.45*Math.sin(T*9):1;
         for(const [x,s] of [[M[0]+34,'['],[N[0]-34,']']]){ if(cl){ c.fillStyle=`rgba(255,212,59,${.55*b})`; c.beginPath(); c.arc(x,268,46,0,7); c.fill(); } ecrire(c,s,x,268,96,'#c92a2a'); }
-        et(r2+.1,'[MN]',215,478,68,VERT,{lueur:T<p2('Avec')?1:0}); et(p2('droite'),'✗ A : (MN), une droite',215,580,42,ROUGE,{maxW:480}); et(p2('demi-droite'),'✗ B : [MN), une demi-droite',215,664,40,ROUGE,{maxW:480}); }
+        et(r2+.1,'[MN]',215,478,68,VERT,{lueur:T<p2('Avec')?1:0}); et(p2('droite'),'✗ A : (MN), une droite',215,580,42,ROUGE,{maxW:480}); et(p2('demi-droite'),'✗ B : [MN), demi-droite',215,664,42,ROUGE,{maxW:480}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 et sa réponse */
       const X=-76, Y=30, W=496, H=280, S=[30,120], Tt=[200,176];
       phareDA75P(c,X,Y,W,H,...S); c.save(); c.beginPath(); c.rect(X,Y,W,H); c.clip(); c.fillStyle='rgba(255,236,153,.45)'; c.beginPath(); c.moveTo(S[0],S[1]-10); c.lineTo(X+W+10,Y+H*.55-60); c.lineTo(X+W+10,Y+H*.55+40); c.lineTo(S[0],S[1]+12); c.fill(); c.restore();
       c.strokeStyle='#212529'; c.lineWidth=8; c.strokeRect(X,Y,W,H);
-      traitDA75P(c,S,Tt,'demi',{coul:'#f59f00',lw:10,loin:rep&&T>=p1('continue')?290:250,bouts:rep&&T>=p1('continue'),lueur:rep&&T>=p1('continue')&&T<p1('demi-droite')+1?1:0});
+      traitDA75P(c,S,Tt,'demi',{coul:'#f59f00',lw:10,loin:rep&&T>=p1('continue')?250:215,bouts:rep&&T>=p1('continue'),lueur:rep&&T>=p1('continue')&&T<p1('demi-droite')+1?1:0});
       pointDA75P(c,...S,'S',{cote:[-52,-8],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52,lueur:rep&&T>=p1('origine')?1:0}); pointDA75P(c,...Tt,'T',{cote:[0,-48],coul:'#fff',coulNom:'#ffd43b',fond:'#1b2a22',taille:52});
       if(!rep){ et(n1("Qu'est-ce"),`qu'est-ce que c'est${NBSP}?`,215,470,46,ROSE,{lueur:1,maxW:480}); }
       else { et(p1('origine'),`une origine${NBSP}: S`,215,375,44,VERT,{maxW:480}); et(p1('demi-droite'),'demi-droite [ST)',215,472,52,VERT,{lueur:T<p1('droite')?1:0,maxW:480}); et(p1('droite'),'✗ A : sans fin des 2 côtés',215,575,42,ROUGE,{maxW:480}); et(p1('segment'),"✗ C : s'arrête en T",215,655,42,ROUGE,{maxW:480}); }
