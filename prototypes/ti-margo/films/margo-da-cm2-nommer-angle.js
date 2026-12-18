@@ -25,7 +25,7 @@ function nomAngleDA82(c,txt,x,y,taille,{coul='#212529',milieu=null,u=1,lueur=0,c
   c.restore(); return [x-W/2,x+W/2]; }
 /* Le ciel de nuit, des petites étoiles, la colline d'herbe */
 function nuitDA82(c,T){ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#0b1a3a'); g.addColorStop(1,'#243b73'); c.fillStyle=g; c.fillRect(0,0,1056,720);
-  for(let k=0;k<70;k++){ const x=(k*397)%1050+3, y=(k*211)%560+6, a=.35+.3*Math.sin(T*2+k); c.fillStyle=`rgba(255,255,255,${a})`; c.beginPath(); c.arc(x,y,1.6+(k%3)*.6,0,7); c.fill(); }
+  for(let k=0;k<70;k++){ const x=(k*397)%1004+26, y=(k*211)%536+26,   /* étoiles à 26 du cadre au moins */ a=.35+.3*Math.sin(T*2+k); c.fillStyle=`rgba(255,255,255,${a})`; c.beginPath(); c.arc(x,y,1.6+(k%3)*.6,0,7); c.fill(); }
   c.fillStyle='#1b3d2a'; c.beginPath(); c.moveTo(0,640); c.quadraticCurveTo(400,590,1056,630); c.lineTo(1056,720); c.lineTo(0,720); c.closePath(); c.fill(); }
 /* Une étoile à cinq branches en (x, y) ; r = taille ; eclat = halo (0 → 1) */
 function etoileDA82(c,x,y,r,{eclat=0,coul='#fff3bf'}={}){ if(eclat>0){ const g=c.createRadialGradient(x,y,0,x,y,r*3.4); g.addColorStop(0,`rgba(255,236,153,${.85*Math.min(1,eclat)})`); g.addColorStop(1,'rgba(255,236,153,0)'); c.fillStyle=g; c.beginPath(); c.arc(x,y,r*3.4,0,7); c.fill(); }
@@ -61,7 +61,7 @@ FILMS['nommer-angle']=function(outils){
   /* les sept étoiles de la Grande Ourse : le manche (0-2), puis la casserole (3-6) ; D = 2, M = 3, P = 6 */
   const ET=[[120,330],[255,255],[395,250],[525,300],[790,215],[815,455],[545,470]], LI=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
   const D=ET[2], Mx=ET[3], Px=ET[6];
-  const LET=[['D',D[0]+60,D[1]-45],['M',Mx[0]+62,Mx[1]+8],['P',Px[0]-65,Px[1]+30]];   /* les lettres, dehors, loin des traits */
+  const LET=[['D',D[0]+60,D[1]-45],['M',Mx[0]+66,Mx[1]+22],['P',Px[0]-65,Px[1]+30]];   /* les lettres, dehors, loin des traits */
 
   function ciel(c,T,{lignes=1,lettres=1,angle=0,eclatM=0}={}){ nuitDA82(c,T);
     if(lignes>0){ c.save(); c.globalAlpha=Math.min(1,lignes)*.55; c.strokeStyle='#a5d8ff'; c.lineWidth=4; c.setLineDash([12,10]); for(const [a,b] of LI){ c.beginPath(); c.moveTo(...ET[a]); c.lineTo(...ET[b]); c.stroke(); } c.restore(); }
@@ -73,21 +73,21 @@ FILMS['nommer-angle']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqDA82(c,T,t,txt,x,y,taille,coul,o);
     if(T>=com){ /* à toi : un autre nom pour l'angle DMP */
-      ciel(c,T,{lignes:.5,angle:1}); et(mc('toi'),`À toi${NBSP}!`,528,56,50,ORANGE);
+      ciel(c,T,{lignes:.5,angle:1}); et(mc('toi'),`À toi${NBSP}!`,528,66,50,ORANGE);
       if(T>=mc('nom')){ c.save(); c.fillStyle='rgba(255,249,219,.95)'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(640,560,390,120,24); c.fill(); c.stroke(); c.restore();
         nomAngleDA82(c,'DMP',745,632,64,{coul:'#212529'}); c.save(); c.font='900 64px "Segoe UI"'; c.fillStyle=ROSE; c.textAlign='left'; c.textBaseline='middle'; c.fillText(`=${NBSP}?`,850,634); c.restore(); }
       tab.maj(); return; }
     const enQ=T>=q, enR=T>=r;
     if(!enQ){ ciel(c,T,{lignes:entreE(T,m0('casserole')-.3,m0('casserole')+.6),lettres:1}); margoCoucheDA82(c,190,640,1.1);
-      et(m0('Ourse'),'la Grande Ourse',800,70,52,'#1864ab'); et(m0('casserole'),'une casserole !',820,600,46,ORANGE); tab.maj(); return; }
+      et(m0('Ourse'),'la Grande Ourse',755,72,52,'#1864ab');   /* loin du cadre droit, même en grossissant */ et(m0('casserole'),'une casserole !',820,600,46,ORANGE); tab.maj(); return; }
     ciel(c,T,{lignes:.5,angle:entreE(T,mq('dessine')-.2,mq('dessine')+.6),eclatM:enR&&T>=mr('M')?(T<mr('sommet')+1?.75+.25*Math.sin(T*9):1):0});
     /* le nom de l'angle, en haut à gauche */
     const tN=mq('D'); if(T>=tN){ c.save(); c.fillStyle='rgba(255,249,219,.95)'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(110,36,290,128,24); c.fill(); c.stroke(); c.restore();
       nomAngleDA82(c,'DMP',255,112,72,{u:entreE(T,tN-.1,mq('P')+.4),milieu:enR&&T>=mr('milieu')?'#e8590c':null,lueur:enR&&T>=mr('milieu')?1:0}); }
     if(!enR){ et(mq('sommet'),`le sommet${NBSP}?`,820,610,50,ROSE,{lueur:1}); tab.maj(); return; }
-    et(mr('milieu'),'la lettre du milieu',820,80,44,'#e8590c');
-    et(mr('sommet'),'le sommet : M',800,610,52,VERT,{lueur:1});
-    et(mr('côtés'),'D et P : sur les côtés',290,610,46,'#1864ab');
+    et(mr('milieu'),'la lettre du milieu',775,80,44,'#e8590c');
+    et(mr('sommet'),'le sommet : M',775,610,52,VERT,{lueur:1});
+    et(mr('côtés'),['D et P :','sur les côtés'],240,610,46,'#1864ab');   /* sur 2 lignes : loin du cadre gauche et de « le sommet : M » */
     tab.maj();
   }
 
