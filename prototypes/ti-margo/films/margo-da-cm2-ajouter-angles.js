@@ -76,12 +76,12 @@ FILMS['ajouter-angles']=function(outils){
     if(T<q){ /* la piste de neige */
       const g=c.createLinearGradient(0,0,0,420); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1056,720);
       c.fillStyle='#ffd43b'; c.beginPath(); c.arc(930,90,46,0,7); c.fill();
-      for(const [x,h,w] of [[160,250,260],[430,310,330],[760,230,300],[1000,280,260]]){ c.fillStyle='#adb5bd'; c.beginPath(); c.moveTo(x-w,420); c.lineTo(x,420-h); c.lineTo(x+w,420); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x-w*.28,420-h*.72); c.lineTo(x,420-h); c.lineTo(x+w*.28,420-h*.72); c.lineTo(x+w*.1,420-h*.64); c.lineTo(x-w*.08,420-h*.7); c.fill(); }
+      for(const [x,h,w] of [[160,250,260],[430,260,330],[760,230,300],[1000,280,260]]){ c.fillStyle='#adb5bd'; c.beginPath(); c.moveTo(x-w,420); c.lineTo(x,420-h); c.lineTo(x+w,420); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x-w*.28,420-h*.72); c.lineTo(x,420-h); c.lineTo(x+w*.28,420-h*.72); c.lineTo(x+w*.1,420-h*.64); c.lineTo(x-w*.08,420-h*.7); c.fill(); }
       for(const x of [70,860,990]){ const y=solDA84(x); c.fillStyle='#5c3a1e'; c.fillRect(x-6,y-30,12,30); c.fillStyle='#2b8a3e'; c.beginPath(); c.moveTo(x-38,y-26); c.lineTo(x,y-130); c.lineTo(x+38,y-26); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x-16,y-90); c.lineTo(x,y-130); c.lineTo(x+16,y-90); c.fill(); }
       c.fillStyle='#f8f9fa'; c.strokeStyle='#a5d8ff'; c.lineWidth=5; c.beginPath(); c.moveTo(0,720); for(let x=0;x<=1056;x+=8) c.lineTo(x,solDA84(x)); c.lineTo(1056,720); c.closePath(); c.fill(); c.stroke();
       /* position de Ti Margo */
       let x, y, th=0;
-      if(T<tSaut){ const p=Math.max(0,(T-1.2)/(tSaut-1.2)); x=90+p*210; y=solDA84(x); }
+      if(T<tSaut){ const p=Math.max(0,(T-1.2)/(tSaut-1.2)); x=108+p*192; y=solDA84(x); }
       else if(T<tSol){ const p=(T-tSaut)/(tSol-tSaut); x=300+p*480; y=solDA84(300)+(solDA84(780)-solDA84(300))*p-170*Math.sin(Math.PI*p); }
       else { const p=Math.min(1,(T-tSol)/3); x=780+p*150; y=solDA84(x); }
       if(T>=tTour) th=T<tUn?2*Math.PI*(T-tTour)/(tUn-tTour):2*Math.PI+Math.PI*Math.min(1,(T-tUn)/(tDemi-tUn));
@@ -91,7 +91,7 @@ FILMS['ajouter-angles']=function(outils){
       tab.maj(); return; }
     c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
     if(T>=com){ /* à toi : deux tours complets */
-      et(mc('toi'),`À toi${NBSP}!`,XG,62,54,ORANGE);
+      et(mc('toi'),`À toi${NBSP}!`,XG,70,54,ORANGE);
       for(const [x,k] of [[300,0],[760,1]]){ c.fillStyle='#d0ebff'; c.strokeStyle='#1c7ed6'; c.lineWidth=8; c.beginPath(); c.arc(x,320,140,0,7); c.fill(); c.stroke(); if(T>=mc('deux')+k*.4){ tourneDA84(c,x,320,175,'#ffe066'); ecrire(c,k?'2':'1',x,320,96,'#1864ab'); } }
       fo([[mc('deux'),'2 tours'],[mc('combien'),` = ? angles droits`,ROSE]],XG,590,62,{lueur:T>=mc('combien')?1:0});
       tab.maj(); return; }
@@ -100,11 +100,11 @@ FILMS['ajouter-angles']=function(outils){
     c.fillStyle='#d0ebff'; c.strokeStyle='#1c7ed6'; c.lineWidth=8; c.beginPath(); c.arc(...S1,R,0,7); c.fill(); c.stroke();
     c.fillStyle='#ffe8cc'; c.strokeStyle='#e8590c'; c.beginPath(); c.moveTo(S2[0]-R,S2[1]); c.arc(...S2,R,Math.PI,0); c.closePath(); c.fill(); c.stroke();
     ecrire(c,'+',530,330,110,'#f8f9fa');
-    et(q+.2,'1 tour',S1[0],64,56,BLEU); et(q+.2,'1 demi-tour',S2[0],64,56,ORANGE);
+    et(q+.2,'1 tour',S1[0],70,56,BLEU); et(q+.2,'1 demi-tour',S2[0],70,56,ORANGE);
     if(!enR){
       if(T>=mq('quart')){ secteurDA84(c,S1,0,90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:7}); codeFA(c,S1,[S1[0]+R,S1[1]],[S1[0],S1[1]-R],{t:40,u:Math.min(1,(T-mq('quart'))/.6)}); }
-      et(mq('droit'),`1 quart de tour = 1 angle droit`,XG,545,48,'#212529',{maxW:1000});
-      et(mq('Combien'),`combien d'angles droits${NBSP}?`,XG,652,54,ROSE,{lueur:1});
+      et(mq('droit'),`1 quart de tour = 1 angle droit`,XG,535,48,'#212529',{maxW:1000});
+      et(mq('Combien'),`combien d'angles droits${NBSP}?`,XG,636,54,ROSE,{lueur:1});
       tab.maj(); return; }
     /* la réponse : 4 quarts dans le tour, 2 dans le demi-tour */
     const t4=mr('quatre'), t2=mr('deux');
@@ -112,7 +112,7 @@ FILMS['ajouter-angles']=function(outils){
     for(let k=0;k<2;k++) if(T>=t2+k*.25){ secteurDA84(c,S2,90*k,90*k+90,R,{fond:'rgba(255,212,59,.85)',trait:'#e67700',lw:6}); codeFA(c,S2,[S2[0]+R*Math.cos(-k*Math.PI/2),S2[1]+R*Math.sin(-k*Math.PI/2)],[S2[0]+R*Math.cos(-(k+1)*Math.PI/2),S2[1]+R*Math.sin(-(k+1)*Math.PI/2)],{t:30}); numDA84(c,S2,45+90*k,108,String(k+1),54); }
     const t6=mr('six');
     fo([[mr('quatre',2),'4'],[mr('plus'),' + '],[mr('deux',2),'2'],[t6,' = 6 angles droits',VERT]],XG,560,64,{lueur:T>=t6&&T<mr('B')-.3?1:0});
-    et(lettre('01b-reponse','B'),'✗ B : 3 demi-tours',272,662,44,ROUGE,{maxW:490}); et(lettre('01b-reponse','C'),'✗ C : le tour seulement',790,662,44,ROUGE,{maxW:490});
+    et(lettre('01b-reponse','B'),'✗ B : 3 demi-tours',264,655,44,ROUGE,{maxW:440}); et(lettre('01b-reponse','C'),'✗ C : le tour seulement',772,655,44,ROUGE,{maxW:470});
     tab.maj();
   }
 
