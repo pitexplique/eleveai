@@ -100,7 +100,7 @@ FILMS['placer-point']=function(outils){
         if(T>=tg) et(tg,`c'est G${NBSP}!`,528,672,48,VERT,{lueur:1,maxW:1000}); }
       tab.maj(); return; }
     const ta=mc('avance'), k=pr(T,ta,1.2), [gx,gy]=pt(3,2); if(T>=ta) flecheSR104(c,gx,gy-70,gx+S,gy-70,ORANGE,k,7);
-    tortueSR104(c,gx+S*k,gy,95,b);
+    tortueSR104(c,gx,gy,95,b); /* 19/12 : la tortue reste en (3 ; 2), la flèche seule montre le pas : sinon « À toi » donnait la réponse */
     et(com,`À toi${NBSP}!`,528,48,56,ORANGE); if(T>=ta) et(mc('carreau'),`+ 1 carreau →`,gx+S/2,gy-130,36,ORANGE,{fond:'#fff'});
     et(mc('Quelles'),`ses nouvelles coordonnées${NBSP}?`,528,672,44,ROSE,{lueur:1,maxW:1000});
     tab.maj();
