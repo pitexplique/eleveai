@@ -43,9 +43,10 @@ FILMS['longueur-comparer']=function(outils){
   /* un poisson couché, la tête à gauche contre le départ x0, longueur L */
   function poisson(c,x0,y,L,co,{l=0,z=1}={}){ if(z<=0) return; const h=L*.3; lueurPS(c,x0+L/2,y,L*.6,h*1.2,l); c.save(); c.globalAlpha=z; c.lineJoin='round';
     c.fillStyle=co[0]; c.strokeStyle=co[1]; c.lineWidth=6;
+    /* 19/12 : la nageoire du dos, pleine et nette (plus de tache floue), dessinée AVANT le corps, et qui reste sur la planche */
+    c.beginPath(); c.moveTo(x0+L*.33,y-h/2+14); c.quadraticCurveTo(x0+L*.47,y-h*.75,x0+L*.62,y-h/2+16); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(x0+L,y-h*.55); c.lineTo(x0+L*.8,y); c.lineTo(x0+L,y+h*.55); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(x0+L*.42,y,L*.42,h/2,0,0,7); c.fill(); c.stroke();
-    c.fillStyle=co[1]; c.globalAlpha*=.35; c.beginPath(); c.moveTo(x0+L*.35,y-h/2+4); c.quadraticCurveTo(x0+L*.48,y-h*.95,x0+L*.62,y-h/2+6); c.fill(); c.globalAlpha=z;
     c.fillStyle='#fff'; c.beginPath(); c.arc(x0+L*.15,y-h*.12,h*.13,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(x0+L*.14,y-h*.12,h*.07,0,7); c.fill();
     c.strokeStyle=co[1]; c.lineWidth=4; c.beginPath(); c.arc(x0+L*.28,y,h*.3,-1,1); c.stroke(); c.restore(); }
   const GRIS=['#adb5bd','#495057'], ORANGE=['#ffa94d','#d9480f'];
