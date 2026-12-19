@@ -73,8 +73,12 @@ function preparerVideo(){
   function mots(cont,phrases,T){
     if(cont._cle!==phrases){ cont._cle=phrases; cont.innerHTML='';
       /* Une phrase peut porter un 4e élément : l'instant exact de chaque mot */
-      cont._m=[]; for(const [a,b,t,exact] of phrases){ const li=document.createElement('span'); li.className='ligne'; let av=0;
-        t.split(' ').forEach((w,i)=>{ const sp=document.createElement('span'); sp.className='mot'; sp.textContent=w+' '; li.append(sp); cont._m.push({sp,t:exact?exact[i]:a+(b-a)*av/t.length}); av+=w.length+1; });
+      /* Un mot sans instant (liste trop courte) ou à l'instant invalide (NaN) n'est plus jamais caché : il paraît avec le mot d'avant,
+         et ceux qui dépassent la liste avec le dernier instant (19/12 : des fins de phrase ne s'affichaient jamais) */
+      cont._m=[]; for(const [a,b,t,exact] of phrases){ const li=document.createElement('span'); li.className='ligne'; let av=0, prec=null;
+        const ok=x=>typeof x==='number'&&isFinite(x), fin=exact?Math.max(a,...exact.filter(ok)):b;
+        t.split(' ').forEach((w,i)=>{ const sp=document.createElement('span'); sp.className='mot'; sp.textContent=w+' '; li.append(sp);
+          const ti=exact?(ok(exact[i])?exact[i]:(i>=exact.length||prec===null?fin:prec)):a+(b-a)*av/t.length; prec=ti; cont._m.push({sp,t:ti}); av+=w.length+1; });
         cont.append(li); } }
     for(const m of cont._m) m.sp.classList.toggle('vu',T>=m.t);
   }
