@@ -92,17 +92,17 @@ FILMS['convertir-durees']=function(outils){
     if(T<q){ tortueAD109(c,440,600,420); et(m0('tortues'),'la tortue géante',528,60,48,VERT,{maxW:900}); et(m0('cinquante'),`150 ans`,528,672,56,ROSE,{lueur:1,maxW:900}); tab.maj(); return; }
     if(T<com){ const rep=T>=r; tortueAD109(c,528,340,260);
       if(!rep) et(mq('siècles'),`150 ans = ? siècles`,528,60,50,ROSE,{lueur:1,maxW:1000});
-      else { const X0=140, U=5, Y=500, t1=mr('siècle'), t2=mr('cinquante',2); c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(90,400,880,300);
+      else { const X0=100, U=4.6, Y=500, t1=mr('siècle'), t2=mr('cinquante',2); c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(50,400,800,300); /* 19/12 : carte et frise à gauche du palmier */
         bandeAD109(c,X0,X0+100*U,Y,BLEU,pr(T,t1,1)); bandeAD109(c,X0+100*U,X0+150*U,Y,VERT,pr(T,t2,.8)); friseAD109(c,X0,X0+150*U,Y+30,[X0,X0+100*U,X0+150*U]);
         et(t1,'1 siècle',X0+50*U,Y-62,42,BLEU); et(mr('cent'),'100 ans',X0+50*U,Y+80,40,BLEU); et(t2,'50 ans',X0+125*U,Y+80,40,VERT);
         et(t2+.3,`150 ans = 1 siècle et 50 ans`,528,60,42,ROSE,{lueur:1,fond:'#fff',maxW:1000});
         if(T>=mr('demi')) et(mr('demi'),`un siècle et demi${NBSP}!`,528,660,44,ORANGE,{maxW:1000}); }
       tab.maj(); return; }
-    tortueAD109(c,200,700,240); c.fillStyle='rgba(255,255,255,.7)'; c.fillRect(300,170,700,330);
+    tortueAD109(c,200,700,240); c.fillStyle='rgba(255,255,255,.7)'; c.fillRect(30,170,715,330); /* 19/12 : le calendrier à gauche du palmier */
     et(com,`À toi${NBSP}!`,528,60,56,ORANGE);
-    if(T>=mc('semaine')){ const J=['lun','mar','mer','jeu','ven','sam','dim']; for(let k=0;k<7;k++){ const x=330+k*95; c.fillStyle='#fff'; c.fillRect(x,230,85,110); c.strokeStyle='#495057'; c.lineWidth=3; c.strokeRect(x,230,85,110); c.fillStyle='#e03131'; c.fillRect(x,230,85,30);
+    if(T>=mc('semaine')){ const J=['lun','mar','mer','jeu','ven','sam','dim']; for(let k=0;k<7;k++){ const x=60+k*95; c.fillStyle='#fff'; c.fillRect(x,230,85,110); c.strokeStyle='#495057'; c.lineWidth=3; c.strokeRect(x,230,85,110); c.fillStyle='#e03131'; c.fillRect(x,230,85,30);
         c.fillStyle='#fff'; c.font='800 22px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(J[k],x+42,246); }
-      et(mc('semaine'),'1 semaine = 7 jours',650,420,42,BLEU,{maxW:640}); }
+      et(mc('semaine'),'1 semaine = 7 jours',388,420,42,BLEU,{maxW:640}); }
     et(mc("d'heures"),`? heures`,650,580,50,ROSE,{lueur:1,maxW:640});
     tab.maj();
   }
