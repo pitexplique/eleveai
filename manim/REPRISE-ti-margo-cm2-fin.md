@@ -133,3 +133,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   sur les lots 10-12 (480 clips, `side-session-notes/local_92174a7c-…/cm2-fin/pauses.py <abr>`) : 2 manquaient au lot 11 (« ne se superposent
   pas. Mets pause », « il n'en a pas. Mets pause ») → `md2json-lots10-12.py` écrit aussi « pas . » devant une majuscule ; 5 JSON réécrits,
   réenregistrés, instants sr et ad refaits ; 0 pause manquante. Rien poussé, rien en file HD. Suite : consignes des filles, sur l'ordre du chef.
+- 19/12 ~06 h 40 PC (mère n° 14, ordre du chef q : films du lot 10 par la mère, un à la fois, sans fille) : n° 87 figures short + paysage
+  commités (b4be1625d), aperçus vus, HD en file, miniatures vues. Lots 1-9 : « pas. » présent 7 fois, pauses toutes bonnes, rien à corriger.
+  Passation à la mère n° 15 : `side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-14.md` ; état `filles-etat-lot10.md`. Suite : 88 → 96.
