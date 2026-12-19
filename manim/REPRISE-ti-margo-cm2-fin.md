@@ -119,3 +119,9 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - [x] 19/12 (mère n° 12) : lot 9 (75-86, droites et angles, 24 vidéos) FINI : 15 tours de relecture HD, 24/24 bons ; branché 4bb14f149, R2 vérifié (0 differences ×12),
   poussé (…3800e74b2), 24 pages /video en 200, COACH BRANCHÉ (24 lignes notion_ressources). YouTube : rien (21/02 → 04/03/2029 réservé, attend le mot de Frédéric).
   Restent les lots 10 (87-96), 11 (97-106), 12 (107-118) : voix pas écrites.
+- [ ] 19/12 (mère n° 13) : voix des lots 10, 11 et 12 écrites, SOUMISES à Frédéric. ⛔ Aucun JSON, WAV ni film avant son « go », lot par lot.
+  Lot 10 `SCRIPTS-ti-margo-cm2-figures.md` (n° 87-96, 30 questions 10/10/10 ; b6ad7fb84, 8e0cadab9) ; lot 11 `SCRIPTS-ti-margo-cm2-symetrie-reperage.md`
+  (n° 97-106, 30 questions ; fe93dbfa9) ; lot 12 `SCRIPTS-ti-margo-cm2-durees-algo.md` (n° 107-118, 36 questions ; be3be3e7b). verifier-voix.py sans erreur
+  sur les trois ; métiers grep à 0 sur les autres scripts ; La Réunion : 2 shorts (105 parapente à Saint-Leu, 111 Grand Raid). Chaque fichier
+  commence par « À trancher » (10 paysages aux lots 10-11 → 5 femmes, 5 hommes). Au go : md2json-<abr>.py et voix-<abr>.sh (copies de da),
+  séries `margo-fp-cm2`, `margo-sr-cm2`, `margo-ad-cm2` [-paysage], dates à RÉSERVER.
