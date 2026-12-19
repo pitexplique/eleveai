@@ -78,6 +78,8 @@ function preparerVideo(){
       cont._m=[]; for(const [a,b,t,exact] of phrases){ const li=document.createElement('span'); li.className='ligne'; let av=0, prec=null;
         const ok=x=>typeof x==='number'&&isFinite(x), fin=exact?Math.max(a,...exact.filter(ok)):b;
         t.split(' ').forEach((w,i)=>{ const sp=document.createElement('span'); sp.className='mot'; sp.textContent=w+' '; li.append(sp);
+          /* « : », « ? », « ! », « ; » seuls ne passent jamais seuls à la ligne : espace insécable avant (19/12) */
+          if(/^[:;?!]$/.test(w)&&sp.previousSibling) sp.previousSibling.textContent=sp.previousSibling.textContent.replace(/ $/,'\u00a0');
           const ti=exact?(ok(exact[i])?exact[i]:(i>=exact.length||prec===null?fin:prec)):a+(b-a)*av/t.length; prec=ti; cont._m.push({sp,t:ti}); av+=w.length+1; });
         cont.append(li); } }
     for(const m of cont._m) m.sp.classList.toggle('vu',T>=m.t);
