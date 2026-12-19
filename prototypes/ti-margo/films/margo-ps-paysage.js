@@ -37,10 +37,13 @@ function gestesPS(P,T){ return Object.assign(gestes(P,T),{
   regarde(){ P.gesteD='ouverte'; P.md.set(.98,1.95,.45); P.cd.set(.8,1.58,.16); P.tetY=.34; P.regY=.32; } }); }
 
 /* ---------- halo doré, lumière pâle, ceinture ---------- */
-/* chemin(c) trace la forme ; l = 0 → 1 ; pale = la lumière calme de l'autre choix (blanche) */
-function haloPS(c,chemin,l,{pale=false,ep=30}={}){ if(l<=0) return; const k=Math.min(1,l); c.save(); c.globalAlpha=k*(pale?.75:1);
-  c.shadowColor=pale?'#ffffff':'#ffc400'; c.shadowBlur=pale?34:60; c.strokeStyle=pale?'#ffffff':'#ffd43b'; c.lineWidth=pale?ep*.55:ep; c.lineJoin='round';
-  c.beginPath(); chemin(c); c.stroke(); if(!pale) c.stroke(); c.restore(); }
+/* chemin(c) trace la forme ; l = 0 → 1 ; pale = la lumière calme de l'autre choix : un trait blanc dans un halo bleu doux
+   (19/12 : le blanc seul ne se voyait pas sur la neige ni sur un mur crème) */
+function haloPS(c,chemin,l,{pale=false,ep=30}={}){ if(l<=0) return; const k=Math.min(1,l); c.save(); c.lineJoin='round';
+  if(pale){ c.globalAlpha=k*.9; c.shadowColor='#4c6ef5'; c.shadowBlur=30; c.strokeStyle='rgba(116,143,252,.8)'; c.lineWidth=ep*.9;
+    c.beginPath(); chemin(c); c.stroke(); c.shadowBlur=0; c.strokeStyle='#ffffff'; c.lineWidth=ep*.38; c.beginPath(); chemin(c); c.stroke(); c.restore(); return; }
+  c.globalAlpha=k; c.shadowColor='#ffc400'; c.shadowBlur=60; c.strokeStyle='#ffd43b'; c.lineWidth=ep;
+  c.beginPath(); chemin(c); c.stroke(); c.stroke(); c.restore(); }
 /* un halo rond et flou derrière un objet */
 function lueurPS(c,x,y,rx,ry,l){ if(l<=0) return; const k=Math.min(1,l); c.save(); c.translate(x,y); c.scale(rx,ry); const g=c.createRadialGradient(0,0,.35,0,0,1);
   g.addColorStop(0,`rgba(255,212,59,${.95*k})`); g.addColorStop(.6,`rgba(255,212,59,${.6*k})`); g.addColorStop(1,'rgba(255,212,59,0)'); c.fillStyle=g; c.beginPath(); c.arc(0,0,1,0,7); c.fill(); c.restore(); }
