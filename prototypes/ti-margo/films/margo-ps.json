@@ -1,0 +1,7 @@
+{
+  "voix": "margo-ps-{ep}-short",
+  "sons": "public/sons/margo-ps-{ep}-short",
+  "sortie": "manim/sorties/margo-ps/{num}-ps-{ep}",
+  "nom": "eleveai-maths-margo-ps-{ep}-short",
+  "episodes": {}
+}
