@@ -89,7 +89,7 @@ FILMS['lire-coordonnees']=function(outils){
         if(T>=tf) et(tf,`(3${NBSP};${NBSP}4)`,OX+3*S,OY-4*S-62,46,ROSE,{lueur:1,fond:'#fff'}); et(mr('pointe'),`je pointe ou je tire${NBSP}?`,528,672,40,BLEU,{maxW:1000}); }
       tab.maj(); return; }
     cochonnetSR103(c,...pt(3,4)); if(T>=mc('boule')) bouleSR103(c,...pt(5,4),27);
-    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(com+.3,'le cochonnet',140,OY-4*S,34,ORANGE,{maxW:240}); et(mc('boule'),['ma boule',`(5${NBSP};${NBSP}4)`],920,OY-4*S,36,BLEU,{maxW:230});
+    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(com+.3,'le cochonnet',OX+3*S,OY-4*S-50,32,ORANGE,{fond:'#fff',maxW:300}); /* 19/12 : au-dessus du cochonnet, plus sur la graduation 4 */ et(mc('boule'),['ma boule',`(5${NBSP};${NBSP}4)`],920,OY-4*S,36,BLEU,{maxW:230});
     et(mc('hauteur'),`à la même hauteur${NBSP}?`,528,672,46,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
