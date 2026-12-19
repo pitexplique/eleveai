@@ -137,3 +137,4 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   commités (b4be1625d), aperçus vus, HD en file, miniatures vues. Lots 1-9 : « pas. » présent 7 fois, pauses toutes bonnes, rien à corriger.
   Passation à la mère n° 15 : `side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-14.md` ; état `filles-etat-lot10.md`. Suite : 88 → 96.
   Mère n° 15 (19/12 08 h 25 PC) : 88, 89, 91, 92 commités et en file HD ; 90, 93, 94 écrits non commités (aperçus en file) ; 95-96 à faire. Passation : side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-15.md.
+  Mère n° 16 (19/12 ~10 h PC) : LOT 10 FINI — 87-96 tous commités et en file HD (20 lignes fp-cm2) ; 90 44d06414c, 93 c38989987, 94 968847a49 (+ dd3c04678), 95 97567d614, 96 22b6ec69b ; miniatures vues sans la réponse. Suite : lots 11-12 après relecture des HD du lot 10. Specs : side-session-notes/local_92174a7c-…/cm2-fin/gen-mere-15/ (s95-96, p95-96 ajoutées).
