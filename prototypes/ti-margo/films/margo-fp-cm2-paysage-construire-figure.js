@@ -132,7 +132,7 @@ FILMS['construire-figure']=function(outils){
         const kh=T<l3?kk(T,m2('cinq')):1; segFP95P(c,E,H,'#e64980',8,kh); segFP95P(c,F,G,'#e64980',8,kh);
         if(T>=m2('cinq')){ et(m2('cinq'),'5 cm',30,385,36,ROSE); et(m2('cinq'),'5 cm',730,385,36,ROSE); }
         pointFP95P(c,H,'H',[-32,-22],T,m2('voici')); pointFP95P(c,G,'G',[32,-22],T,m2('voici'));
-        if(T<l3) et(m2("l'équerre"),['2. les angles droits',"à l'équerre"],960,260,44,VERT,{lueur:1,maxW:420});
+        if(T<l3) et(m2("l'équerre"),['2. les angles droits',"à l'équerre"],930,260,44,VERT,{lueur:1,maxW:360});
         else { segFP95P(c,H,G,'#212529',8,kk(T,m3('relie')));
           if(T>=m3('aussi')) et(m3('aussi'),'8 cm',380,170,36,BLEU);
           if(T>=m3('angles')){ const cl=T<m3('angles')+1.6&&Math.sin(T*10)>0?'#e03131':'#2b8a3e'; [[E,F,H],[F,G,E],[G,H,F],[H,E,G]].forEach(([o,a,b])=>carreFP95P(c,o,a,b,{s:34,coul:cl})); }
