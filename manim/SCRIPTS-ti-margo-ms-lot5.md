@@ -62,6 +62,8 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 ### Paysage — « La barrière du jardin »
 
+> ⚠️ **Voix, 19/12** : Julie lit « … » suivi d'une minuscule comme une virgule (0,15 s de silence). Dans `margo-ms-intrus-paysage.json`, trois pauses sont écrites avec un point précédé d'une espace, mêmes mots dits : « Rouge . bleue ? » (01-dire), « Jaune . orange ? » (03b-reponse) et « une cuillère . et il cache » (04-jeu), soit environ 1 s de silence. Ne pas les écraser en régénérant le JSON depuis ce tableau.
+
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Un jardin. Une barrière de huit larges planches, que Ti Margo vient de peindre : rouge, blanche, rouge, blanche, rouge, bleue, rouge, blanche. Ti Margo tient encore son pinceau. | Coucou ! J'ai repeint la barrière. Une planche rouge, une planche blanche. Comme c'est joli ! Mais j'ai fait une petite bêtise. |
