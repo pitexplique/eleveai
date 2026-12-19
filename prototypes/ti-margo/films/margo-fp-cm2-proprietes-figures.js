@@ -83,7 +83,7 @@ FILMS['proprietes-figures']=function(outils){
   }
   const phraseQ=[phraseE('Est-ce aussi',[mq('Est-ce'),mq('aussi')]),phraseE(`un rectangle${NBSP}?`,[mq('un',2),mq('rectangle')])];
   const rep=[phraseE('4 angles droits :',[mr('quatre'),mr('angles'),mr('droits'),mr('droits')+.1]),phraseE('un rectangle',[mr('un',2),mr('rectangle',2)])];
-  poserMiniature(outils,q-.3,`Est-ce aussi<br>un rectangle${NBSP}?`,ardoiseMini([["le tatami : un carré","#f8f9fa"],["un rectangle ?","#ffd43b"]]));
+  poserMiniature(outils,q-.3,`Est-ce aussi<br>un rectangle${NBSP}?`,ardoiseMini([["un carré","#f8f9fa"],["rectangle ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le tatami de judo",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
