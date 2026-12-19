@@ -1,5 +1,7 @@
 # Ti Margo MOYENNE SECTION, lot 5 : « Les motifs » et « Où et quand » (9 micros), voix paysage et short
 
+> ⛔ **19/12, Frédéric : « on reste toujours avec Ti Margo ».** Ni Papi, ni Mamie, ni copains à prénom : Ti Margo fait tout lui-même. Seule exception, comme dans les paysages de GS : une personne de métier citée une fois dans un film. Voix et images corrigées dans ce fichier.
+
 ⏳ **À VALIDER par Frédéric.** Écrit le 19/12/2026 sur son ordre (« prépare toutes les voix des maternelles »). Aucun JSON de voix, aucun WAV, aucun film. **C'est le dernier lot de la MS : les 41 micros sont écrites.**
 
 Notions `motifs` et `reperes` du plan (`manim/PLAN-petite-moyenne-section.md`, §5). Les paysages de `ms_motif_continuer` (« Le collier d'Engel ») et de `ms_espace_position` (« Le manteau jaune ») existent déjà : ici, seulement leur short.
@@ -10,9 +12,9 @@ Ce lot : **7 paysages nouveaux + 9 shorts = 16 voix.**
 1. **Le motif sonore (micro 4)** : la voix de Julie dit « Clap » et « Boum ». Il faudra sans doute ajouter un vrai bruit de mains et de tambour sous chaque mot, au montage. À écouter avant tout rendu.
 2. **Les moments du jour (micro 6)** : cinq mots sont dits (matin, midi, après-midi, soir, nuit), c'est l'énoncé de la micro. La question ne porte que sur le matin (paysage) et le soir (short).
 3. **Les sept jours (micro 8)** : les sept noms sont récités une fois, comme une comptine, chaque wagon s'allume. La question ne porte que sur « demain » (paysage) et « hier » (short). « Sept » n'est jamais en fin de phrase (voix Julie).
-4. **Les saisons (micro 9)** : aucun mois n'est dit. Le paysage montre l'hiver avec de la neige. ⭐ **Le short est le film de La Réunion de la MS** (1 sur 80 voix environ) : chez le cousin Noah, l'hiver est frais et sans neige, l'été est très chaud. Sa question (« il fait très chaud : qu'est-ce que je mets ? ») marche partout.
+4. **Les saisons (micro 9)** : aucun mois n'est dit. Le paysage montre l'hiver avec de la neige. ⭐ **Le short est le film de La Réunion de la MS** (1 sur 80 voix environ) : Ti Margo y est en vacances : l'hiver est frais et sans neige, l'été est très chaud. Sa question (« il fait très chaud : qu'est-ce que je mets ? ») marche partout.
 5. **L'intrus (micro 2)** : l'intrus est une couleur qui n'a rien à faire là, pas deux couleurs échangées (plus difficile à voir).
-6. **Prénoms nouveaux** : Rita (la musicienne), Noah (le cousin).
+6. **Personnages** (décision du 19/12 : « on reste toujours avec Ti Margo ») : ni famille ni copains à prénom. Reste Rita, la musicienne, une personne de métier citée une fois, comme dans les paysages de GS.
 
 ## Les règles (rappel)
 
@@ -21,14 +23,14 @@ Mêmes règles que les lots 1 à 4 : une idée, un vrai lieu en plein écran, gr
 | N° | Micro | Paysage | Short | Réponse paysage | Réponse short |
 |---|---|---|---|---|---|
 | 1 | `ms_motif_continuer` | *(pilote : Le collier d'Engel)* | Les lampions de la fête | *(à gauche, la perle jaune)* | à droite, le lampion violet |
-| 2 | `ms_motif_intrus` | La barrière de Papi | La brochette de fruits | au milieu, la planche orange | à droite, le kiwi |
+| 2 | `ms_motif_intrus` | La barrière du jardin | La brochette de fruits | au milieu, la planche orange | à droite, le kiwi |
 | 3 | `ms_motif_cache` | Le rang du potager | Les ballons de la kermesse | au milieu, la fleur rose | à gauche, le ballon jaune |
 | 4 | `ms_motif_sonore` | La leçon de musique | La cuisine en musique | à droite, la carte bleue | au milieu, la carte jaune |
 | 5 | `ms_espace_position` | *(pilote : Le manteau jaune)* | Le doudou sur le canapé | *(à droite, le dernier crochet)* | à gauche, l'image verte |
 | 6 | `ms_temps_moments` | La journée de Ti Margo | Le soir | à gauche, l'image jaune | à droite, l'image bleue |
-| 7 | `ms_temps_ordre` | Le gâteau au yaourt | Le dessin pour Mamie | au milieu, l'image de la graine | à droite, le dessin accroché |
+| 7 | `ms_temps_ordre` | Le gâteau au yaourt | Le beau dessin | au milieu, l'image de la graine | à droite, le dessin accroché |
 | 8 | `ms_temps_jours` | Le train de la semaine | Hier, aujourd'hui, demain | à droite, le wagon du dimanche | à gauche, l'image de la pluie |
-| 9 | `ms_temps_saisons` | L'arbre du jardin | Chez mon cousin Noah | à gauche, l'image de la neige | au milieu, le maillot de bain |
+| 9 | `ms_temps_saisons` | L'arbre du jardin | En vacances à La Réunion | à gauche, l'image de la neige | au milieu, le maillot de bain |
 
 Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
@@ -58,28 +60,28 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 **Idée unique** : je dis le motif tout haut ; là où ça ne va plus, j'ai trouvé l'intrus.
 
-### Paysage — « La barrière de Papi »
+### Paysage — « La barrière du jardin »
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Un jardin. Une barrière de huit larges planches, que Papi vient de peindre : rouge, blanche, rouge, blanche, rouge, bleue, rouge, blanche. Papi tient encore son pinceau. | Coucou ! Papi a repeint sa barrière. Une planche rouge, une planche blanche. Comme c'est joli ! Mais Papi a fait une petite bêtise. |
+| 00-accroche | Un jardin. Une barrière de huit larges planches, que Ti Margo vient de peindre : rouge, blanche, rouge, blanche, rouge, bleue, rouge, blanche. Ti Margo tient encore son pinceau. | Coucou ! J'ai repeint la barrière. Une planche rouge, une planche blanche. Comme c'est joli ! Mais j'ai fait une petite bêtise. |
 | 01-dire | Ti Margo longe la barrière. Chaque planche s'éclaire quand sa couleur est dite. Arrêt sur la sixième. | Je dis les couleurs tout haut. Rouge, blanche. Rouge, blanche. Rouge… bleue ? Oh ! Ça ne va plus. |
-| 02-intrus | La planche bleue brille seule. Papi rit, la repeint en blanc. Toute la barrière s'éclaire, deux par deux. | Après une rouge, il faut une blanche. La planche bleue casse la règle. C'est l'intrus ! Papi la repeint. Rouge, blanche. Rouge, blanche. Rouge, blanche. Rouge, blanche. Voilà ! |
+| 02-intrus | La planche bleue brille seule. Ti Margo rit, la repeint en blanc. Toute la barrière s'éclaire, deux par deux. | Après une rouge, il faut une blanche. La planche bleue casse la règle. C'est l'intrus ! Je la repeins. Rouge, blanche. Rouge, blanche. Rouge, blanche. Rouge, blanche. Voilà ! |
 | 03-question | Une autre barrière, huit planches : jaune, verte, jaune, verte, jaune, orange, jaune, verte. Trois planches sont marquées d'une étoile : la troisième (jaune, à gauche), la sixième (orange, au milieu), la huitième (verte, à droite). Silence de 12 s. | À toi ! Voici la barrière de la voisine. Dis les couleurs tout haut. Jaune, verte… Quelle planche casse la règle ? Montre-la avec ton doigt. |
 | 03b-reponse | Les planches s'éclairent une à une. Arrêt sur la sixième, qui brille. Elle devient verte. | On le dit ensemble. Jaune, verte. Jaune, verte. Jaune… orange ? Ça ne va plus. C'est la planche orange, l'intrus ! Ici, il faut une verte. |
 | 04-jeu | Des chaussettes et des cuillères en ligne, une fourchette au milieu. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Ferme les yeux. Un grand pose une chaussette, une cuillère, une chaussette, une cuillère… et il cache un intrus. Trouve-le ! À bientôt ! |
 
 - **Bonne réponse** : la planche orange, au milieu des trois étoiles. L'orange ressemble au jaune : il faut dire les couleurs, pas seulement regarder.
-- **Vérification** : barrière de Papi, la 6e planche devrait être blanche ; barrière de la voisine, la 6e devrait être verte.
+- **Vérification** : barrière du jardin, la 6e planche devrait être blanche ; barrière de la voisine, la 6e devrait être verte.
 - **Jeu sans écran** : chaussette, cuillère, chaussette, cuillère… avec une fourchette glissée dans la file.
-- **Il manque** : la barrière à larges planches (couleur réglable par planche), Papi et son pinceau, l'étoile de repère.
+- **Il manque** : la barrière à larges planches (couleur réglable par planche), le pinceau, l'étoile de repère.
 
 ### Short — « La brochette de fruits »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
 | 00-accroche | Une table de goûter. Une grande brochette : fraise, banane, fraise, banane. Chaque fruit s'éclaire quand il est dit. | Coucou ! Je prépare des brochettes de fruits. Je suis toujours la même règle. Fraise, banane. Fraise, banane. |
-| 01-question | Une autre brochette de six gros morceaux : fraise, banane, fraise, banane, kiwi, banane. Trois morceaux sont marqués d'une étoile : la première fraise (à gauche), la deuxième banane (au milieu), le kiwi (à droite). Silence de 12 s. | À toi ! Voici la brochette de Lilou. Dis les fruits tout haut. Fraise, banane… Quel fruit casse la règle ? Montre-le avec ton doigt. |
+| 01-question | Une autre brochette de six gros morceaux : fraise, banane, fraise, banane, kiwi, banane. Trois morceaux sont marqués d'une étoile : la première fraise (à gauche), la deuxième banane (au milieu), le kiwi (à droite). Silence de 12 s. | À toi ! Voici une autre brochette. Dis les fruits tout haut. Fraise, banane… Quel fruit casse la règle ? Montre-le avec ton doigt. |
 | 01b-reponse | Les fruits s'éclairent un à un. Le kiwi brille ; une fraise prend sa place. | On le dit ensemble. Fraise, banane. Fraise, banane. Kiwi ? Ça ne va plus. C'est le kiwi, l'intrus ! Ici, il faut une fraise. |
 | 02-jeu | Des morceaux de banane et de pomme sur une assiette. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, pose sur une assiette : banane, pomme, banane, pomme. Puis mange-les dans l'ordre ! À bientôt ! |
 
@@ -97,7 +99,7 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Le potager de Mamie, une longue planche de terre. Un rang bien droit : salade, tomate, salade, tomate, un trou dans la terre, tomate. Mamie, à genoux, une caisse de plants à côté. | Coucou ! Je jardine avec Mamie. On plante un rang. Mais il reste un trou. Qu'est-ce qu'on plante ici ? |
+| 00-accroche | Un potager, une longue planche de terre. Un rang bien droit : salade, tomate, salade, tomate, un trou dans la terre, tomate. Ti Margo, à genoux, une caisse de plants à côté. | Coucou ! Je jardine. Je plante un rang. Mais il reste un trou. Qu'est-ce que je plante ici ? |
 | 01-dire | Chaque plant s'éclaire quand il est dit. Arrêt sur le trou. | Je dis le rang depuis le début. Salade, tomate. Salade, tomate. Et ici ? |
 | 02-trouver | Ti Margo plante une salade dans le trou. Le rang s'éclaire, deux par deux. | Après une tomate, il vient une salade. Je plante une salade ! Je vérifie. Salade, tomate. Salade, tomate. Salade, tomate. C'est bon ! |
 | 03-question | Un rang de grosses fleurs : rose, rose, blanche, rose, un trou, blanche. Dessous, trois pots : à gauche une fleur blanche, au milieu une fleur rose, à droite une fleur bleue. Silence de 12 s. | À toi ! Voici le rang de fleurs. Dis les couleurs tout haut. Rose, rose, blanche. Rose… Quelle fleur est-ce que je plante dans le trou ? Montre-la avec ton doigt. |
@@ -106,7 +108,7 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 - **Bonne réponse** : la fleur rose, au milieu. La blanche : l'enfant qui dit « rose, blanche, rose, blanche ».
 - **Jeu sans écran** : chaussure, chaussette… l'adulte en retire une pendant que l'enfant ferme les yeux, en laissant la place vide.
-- **Il manque** : le plant de salade et le plant de tomate en gros, le trou dans la terre, la grosse fleur (trois couleurs), Mamie à genoux.
+- **Il manque** : le plant de salade et le plant de tomate en gros, le trou dans la terre, la grosse fleur (trois couleurs), la caisse de plants.
 
 ### Short — « Les ballons de la kermesse »
 
@@ -167,13 +169,13 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Un salon, un grand canapé. Papi à un bout, Mamie à l'autre. Ti Margo grimpe et s'assoit au milieu ; Papi s'éclaire, puis Mamie. | Coucou ! C'est l'heure de l'histoire. D'un côté, Papi. De l'autre côté, Mamie. Je m'assois entre les deux. Je suis au milieu ! |
+| 00-accroche | Un salon, un grand canapé. Un ours en peluche à un bout, un lapin à l'autre. Ti Margo grimpe et s'assoit au milieu ; l'ours s'éclaire, puis le lapin. | Coucou ! C'est l'heure de l'histoire. D'un côté, mon ours. De l'autre côté, mon lapin. Je m'assois entre les deux. Je suis au milieu ! |
 | 01-question | Trois images du même canapé avec deux coussins rouges et un doudou lapin : à gauche le cadre vert (le doudou entre les deux coussins), au milieu le rose (le doudou au bord, les deux coussins du même côté), à droite le bleu (le doudou posé sur un coussin). Silence de 12 s. | À toi ! Voici mon doudou, et deux coussins. Regarde les trois images. Où est-ce que mon doudou est entre les deux coussins ? Montre avec ton doigt. |
 | 01b-reponse | L'image verte s'éclaire : un coussin, puis l'autre, puis le doudou. | On regarde ensemble. C'est l'image verte ! D'un côté, un coussin. De l'autre côté, un coussin. Mon doudou est entre les deux. |
 | 02-jeu | Un enfant assis entre deux grands sur un canapé. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Assieds-toi entre deux grands. Puis mets ton doudou entre toi et un grand ! À bientôt ! |
 
 - **Bonne réponse** : l'image verte, à gauche.
-- **Il manque** : le canapé, le coussin, le doudou lapin, Papi et Mamie assis.
+- **Il manque** : le canapé, le coussin, le doudou lapin, l'ours en peluche.
 
 ---
 
@@ -221,24 +223,24 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | La cuisine de Papi. Sur la table, un grand saladier, un pot de yaourt, des œufs, de la farine. Papi en tablier. | Coucou ! Je fais un gâteau au yaourt avec Papi. Il faut tout faire dans l'ordre ! |
+| 00-accroche | La cuisine. Sur la table, un grand saladier, un pot de yaourt, des œufs, de la farine. Ti Margo en tablier. | Coucou ! Je fais un gâteau au yaourt. Il faut tout faire dans l'ordre ! |
 | 01-debut | Ti Margo verse dans le saladier et tourne avec une grande cuillère. | Au début, je verse tout dans le saladier. Et je mélange, je mélange. |
-| 02-ensuite | Papi verse la pâte dans un moule et met le moule au four. La vitre du four s'allume, le gâteau gonfle. | Ensuite, Papi met le gâteau au four. Il faut attendre. Hmm, ça sent bon ! |
+| 02-ensuite | Ti Margo verse la pâte dans un moule. Deux grandes mains (un grand, hors de l'image) mettent le moule au four. La vitre du four s'allume, le gâteau gonfle. | Ensuite, un grand met le gâteau au four. Il faut attendre. Hmm, ça sent bon ! |
 | 03-fin | Le gâteau doré sur la table, une part dans chaque assiette. | À la fin, le gâteau est cuit. On le mange ! Au début, ensuite, à la fin : c'est l'ordre de mon histoire. |
 | 04-question | Trois images en désordre : à gauche une fleur ouverte, au milieu une main qui met une graine dans la terre, à droite une petite pousse verte. Silence de 12 s. | À toi ! Voici une autre histoire : je fais pousser une fleur. Les images sont mélangées. Quelle image vient au début ? Montre-la avec ton doigt. |
 | 04b-reponse | Les trois images se rangent dans l'ordre : la graine, la pousse, la fleur. Chacune s'éclaire quand elle est dite. | On regarde ensemble. Au début, je mets une graine dans la terre. Ensuite, une petite pousse sort. À la fin, la fleur s'ouvre. C'est l'image de la graine ! |
 | 05-jeu | Un enfant qui met ses chaussettes, puis ses chaussures. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Raconte à un grand comment tu t'habilles. Au début… Ensuite… À la fin ! À bientôt ! |
 
 - **Bonne réponse** : l'image de la graine, au milieu.
-- ⚠️ Le four : c'est Papi qui s'en occupe, jamais Ti Margo.
+- ⚠️ Le four : ce sont les mains d'un grand, jamais Ti Margo.
 - **Jeu sans écran** : raconter comment on s'habille, comment on se lave les mains ; l'adulte reprend les trois mots.
 - **Il manque** : le saladier, le four à vitre, le gâteau doré, les trois images de la fleur (graine, pousse, fleur).
 
-### Short — « Le dessin pour Mamie »
+### Short — « Le beau dessin »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Une table, une feuille blanche, de gros feutres. Ti Margo dessine un soleil et une maison, puis accroche le dessin au mur. | Coucou ! Je fais un dessin pour Mamie. Au début, ma feuille est toute blanche. Ensuite, je dessine. À la fin, j'accroche mon dessin ! |
+| 00-accroche | Une table, une feuille blanche, de gros feutres. Ti Margo dessine un soleil et une maison, puis accroche le dessin au mur. | Coucou ! Je fais un beau dessin. Au début, ma feuille est toute blanche. Ensuite, je dessine. À la fin, j'accroche mon dessin ! |
 | 01-question | Trois images en désordre : à gauche le dessin à moitié fait, au milieu la feuille blanche, à droite le dessin fini accroché au mur. Silence de 12 s. | À toi ! Les images de mon histoire sont mélangées. Quelle image vient à la fin ? Montre-la avec ton doigt. |
 | 01b-reponse | Les images se rangent : la feuille blanche, le dessin commencé, le dessin accroché. | On regarde ensemble. Au début, la feuille blanche. Ensuite, je dessine. À la fin, le dessin est accroché. C'est cette image ! |
 | 02-jeu | Une feuille et des feutres. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Fais un dessin pour quelqu'un. Puis raconte : au début, ensuite, à la fin ! À bientôt ! |
@@ -261,7 +263,7 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 | 02-aujourdhui | Une grosse pince à linge verte se pose sur le wagon de la bouée (le troisième). | Aujourd'hui, c'est mercredi. Je mets la pince sur le wagon. Aujourd'hui, je vais à la piscine ! |
 | 03-hier-demain | Le wagon d'avant (le pinceau) s'éclaire, puis le wagon d'après (le livre). | Hier, c'était le wagon d'avant : j'ai fait de la peinture. Demain, ce sera le wagon d'après : j'irai à la bibliothèque. Hier, aujourd'hui, demain. |
 | 04-question | La pince verte est sur le wagon du panier (le sixième). Trois wagons s'éclairent doucement : le ballon (à gauche), le panier (au milieu), la maison au cœur (à droite). Silence de 12 s. | À toi ! Regarde la pince. Aujourd'hui, c'est samedi : je vais au marché. Quel wagon montre demain ? Montre-le avec ton doigt. |
-| 04b-reponse | Le wagon du panier brille, puis le wagon de la maison, plus fort. Puis le wagon du ballon. | On regarde ensemble. Aujourd'hui, la pince est ici. Demain, c'est le wagon d'après : celui de la maison. Demain, je vais chez Mamie ! Le wagon du ballon, c'était hier. |
+| 04b-reponse | Le wagon du panier brille, puis le wagon de la maison, plus fort. Puis le wagon du ballon. | On regarde ensemble. Aujourd'hui, la pince est ici. Demain, c'est le wagon d'après : celui de la maison. Demain, je reste à la maison ! Le wagon du ballon, c'était hier. |
 | 05-jeu | Un enfant et un grand qui parlent. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Raconte à un grand ce que tu as fait hier. Puis demande-lui : qu'est-ce qu'on fait demain ? À bientôt ! |
 
 - **Bonne réponse** : le wagon de la maison au cœur (dimanche), à droite. Le ballon, c'est hier.
@@ -304,15 +306,15 @@ Bonnes réponses (pilotes compris) : 6 à gauche, 5 au milieu, 7 à droite.
 - **Jeu sans écran** : regarder dehors, choisir ses habits : « Aujourd'hui, il fait froid ou chaud ? »
 - **Il manque** : le grand arbre en deux états (nu sous la neige, feuillu), la balançoire, Ti Margo en habits d'hiver et d'été, le bonhomme de neige.
 
-### Short — « Chez mon cousin Noah »
+### Short — « En vacances à La Réunion »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Une case créole colorée, un jardin, la montagne derrière. Noah, le cousin, en pull, un nuage sur la montagne. Puis le même jardin au grand soleil : Noah en maillot, une grappe de letchis à la main. | Coucou ! Voici mon cousin Noah. Il habite à La Réunion. L'hiver, chez lui, il n'y a pas de neige. Mais il fait frais : Noah met un pull. L'été, il fait très chaud ! |
-| 01-question | Un grand soleil au-dessus de la plage. Trois tenues posées : à gauche un gros manteau et un bonnet, au milieu un maillot de bain et un chapeau, à droite un pull et un pantalon. Silence de 12 s. | À toi ! C'est l'été. Il fait très chaud, et je vais à la plage avec Noah. Qu'est-ce que je mets ? Montre avec ton doigt. |
-| 01b-reponse | Le maillot et le chapeau s'éclairent ; Ti Margo et Noah courent vers l'eau. | On regarde ensemble. Il fait très chaud : je mets mon maillot de bain et mon chapeau ! Le manteau, c'est pour quand il fait froid. |
+| 00-accroche | Une case créole colorée, un jardin, la montagne derrière. Ti Margo en pull, un nuage sur la montagne. Puis le même jardin au grand soleil : Ti Margo en maillot, une grappe de letchis à la main. | Coucou ! Je suis en vacances à La Réunion. Ici, l'hiver, il n'y a pas de neige. Mais il fait frais : je mets un pull. L'été, il fait très chaud ! |
+| 01-question | Un grand soleil au-dessus de la plage. Trois tenues posées : à gauche un gros manteau et un bonnet, au milieu un maillot de bain et un chapeau, à droite un pull et un pantalon. Silence de 12 s. | À toi ! C'est l'été. Il fait très chaud, et je vais à la plage. Qu'est-ce que je mets ? Montre avec ton doigt. |
+| 01b-reponse | Le maillot et le chapeau s'éclairent ; Ti Margo court vers l'eau. | On regarde ensemble. Il fait très chaud : je mets mon maillot de bain et mon chapeau ! Le manteau, c'est pour quand il fait froid. |
 | 02-jeu | Un manteau et un tee-shirt sur un lit. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, sors un habit pour quand il fait chaud. Et un habit pour quand il fait froid ! À bientôt ! |
 
 - **Bonne réponse** : le maillot de bain et le chapeau, au milieu.
-- ⭐ **Le film réunionnais de la MS.** À vérifier par Frédéric : « il fait frais, Noah met un pull » pour l'hiver, les letchis pour l'été.
-- **Il manque** : la case créole et son jardin, Noah (pull, puis maillot), la grappe de letchis, les trois tenues.
+- ⭐ **Le film réunionnais de la MS.** À vérifier par Frédéric : « il fait frais, je mets un pull » pour l'hiver, les letchis pour l'été.
+- **Il manque** : la case créole et son jardin, Ti Margo en pull puis en maillot, la grappe de letchis, les trois tenues.

@@ -1,5 +1,7 @@
 # Ti Margo MOYENNE SECTION, lot 4 : « Les petits problèmes » et « Les formes » (9 micros), voix paysage et short
 
+> ⛔ **19/12, Frédéric : « on reste toujours avec Ti Margo ».** Ni Papi, ni Mamie, ni copains à prénom : Ti Margo fait tout lui-même. Seule exception, comme dans les paysages de GS : une personne de métier citée une fois dans un film. Voix et images corrigées dans ce fichier.
+
 ⏳ **À VALIDER par Frédéric.** Écrit le 19/12/2026 sur son ordre (« prépare toutes les voix des maternelles »). Aucun JSON de voix, aucun WAV, aucun film.
 
 Notions `probleme` et `formes` du plan (`manim/PLAN-petite-moyenne-section.md`, §5). Ce lot : **9 paysages + 9 shorts = 18 voix.**
@@ -21,10 +23,10 @@ Métiers du lot : Mila la magicienne, Sam le réparateur de vélos, Emma qui soi
 | N° | Micro | Paysage | Short | Réponse paysage | Réponse short |
 |---|---|---|---|---|---|
 | 1 | `ms_pb_tout` | Le pique-nique | Les camions de pompiers | au milieu, la carte orange (cinq) | à droite, la carte violette (six) |
-| 2 | `ms_pb_retrait` | Les kiwis de Lilou | Les quilles | à gauche, la carte verte (trois) | au milieu, la carte orange (quatre) |
+| 2 | `ms_pb_retrait` | Les kiwis du goûter | Les quilles | à gauche, la carte verte (trois) | au milieu, la carte orange (quatre) |
 | 3 | `ms_pb_chapeau` | Le chapeau de la magicienne | Cache-cache des doudous | au milieu, la carte orange (deux) | à droite, la carte violette (trois) |
 | 4 | `ms_pb_groupement` | Le réparateur de vélos | Les nids | à gauche, la carte verte (quatre) | à droite, la carte violette (six) |
-| 5 | `ms_pb_partage` | Les pommes des poneys | Les crêpes de Mamie | à droite, l'image jaune | à gauche, l'image verte |
+| 5 | `ms_pb_partage` | Les pommes des poneys | Les crêpes des doudous | à droite, l'image jaune | à gauche, l'image verte |
 | 6 | `ms_forme_pareille` | Le mobile du bébé | Le tampon | à droite, le triangle retourné | au milieu, le carré penché |
 | 7 | `ms_forme_classer` | Les coussins du coin calme | Le goûter en formes | à droite, le panier des triangles | à gauche, l'assiette des triangles |
 | 8 | `ms_forme_poser` | Le carreleur | La boîte à formes | à gauche, le carreau carré | au milieu, le trou carré |
@@ -42,16 +44,16 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Un pré au bord d'une rivière, une grande nappe à carreaux. Dessus, quatre gros sandwichs. Mamie arrive au loin avec un panier. | Coucou ! Aujourd'hui, c'est pique-nique au bord de la rivière. J'ai posé les sandwichs sur la nappe. |
+| 00-accroche | Un pré au bord d'une rivière, une grande nappe à carreaux. Dessus, quatre gros sandwichs. À côté, un panier fermé. | Coucou ! Aujourd'hui, c'est pique-nique au bord de la rivière. J'ai posé les sandwichs sur la nappe. |
 | 01-quatre | Ti Margo touche chaque sandwich ; une main lève un doigt à chaque fois. | Combien de sandwichs ? Un sandwich. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Quatre sandwichs. |
-| 02-ajout | Mamie pose deux sandwichs de plus sur la nappe, l'un après l'autre. Les doigts continuent : toute la main, puis un doigt de l'autre main. | Oh ! Mamie en apporte encore. Combien en tout ? Je continue à compter. Quatre. Et encore un, ça fait cinq. Et encore un, ça fait six. En tout, il y a six sandwichs ! |
-| 03-question | Un panier avec trois grosses pommes. Papi tient deux pommes au-dessus du panier. Dessous, trois cartes à points : à gauche la verte (quatre points), au milieu l'orange (cinq), à droite la violette (six). Silence de 12 s. | À toi ! Dans le panier, il y a trois pommes. Papi ajoute deux pommes. Combien de pommes en tout ? Montre la bonne carte. |
-| 03b-reponse | Les trois pommes brillent ensemble. Papi pose les siennes une à une. La carte orange s'éclaire. | On compte ensemble. Dans le panier : trois pommes. Papi ajoute. Et encore une, ça fait quatre. Et encore une, ça fait cinq. En tout, cinq pommes. C'est la carte orange ! |
+| 02-ajout | Ti Margo ouvre le panier et pose deux sandwichs de plus sur la nappe, l'un après l'autre. Les doigts continuent : toute la main, puis un doigt de l'autre main. | Oh ! Il en reste dans mon panier. J'en ajoute encore. Combien en tout ? Je continue à compter. Quatre. Et encore un, ça fait cinq. Et encore un, ça fait six. En tout, il y a six sandwichs ! |
+| 03-question | Un panier avec trois grosses pommes. Ti Margo tient deux pommes au-dessus du panier. Dessous, trois cartes à points : à gauche la verte (quatre points), au milieu l'orange (cinq), à droite la violette (six). Silence de 12 s. | À toi ! Dans le panier, il y a trois pommes. J'ajoute deux pommes. Combien de pommes en tout ? Montre la bonne carte. |
+| 03b-reponse | Les trois pommes brillent ensemble. Ti Margo pose les siennes une à une. La carte orange s'éclaire. | On compte ensemble. Dans le panier : trois pommes. J'ajoute. Et encore une, ça fait quatre. Et encore une, ça fait cinq. En tout, cinq pommes. C'est la carte orange ! |
 | 04-jeu | Des cuillères sur une table. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, pose trois cuillères. Ajoute deux cuillères. Combien en tout ? À bientôt ! |
 
 - **Bonne réponse** : cinq, la carte orange au milieu. La verte (quatre) : une pomme oubliée.
 - **Jeu sans écran** : trois cuillères, puis deux de plus ; puis quatre et une, deux et deux. L'enfant dit combien en tout.
-- **Il manque** : la nappe à carreaux, le sandwich en gros, Mamie debout avec un panier, la pomme (`pommeE`).
+- **Il manque** : la nappe à carreaux, le sandwich en gros, le panier, la pomme (`pommeE`).
 
 ### Short — « Les camions de pompiers »
 
@@ -67,17 +69,17 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 
 ---
 
-## 2. `ms_pb_retrait` — Les kiwis de Lilou
+## 2. `ms_pb_retrait` — Les kiwis (micro « Les kiwis de Lilou » du coach)
 
 **Idée unique** : quand on en enlève, il y en a moins ; je compte ceux qui restent.
 
-### Paysage — « Les kiwis de Lilou »
+### Paysage — « Les kiwis du goûter »
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | La cuisine de Lilou. Sur la table, une corbeille avec cinq gros kiwis. Lilou et Ti Margo, une petite cuillère à la main. | Coucou ! Je goûte chez Lilou. Miam, des kiwis ! |
+| 00-accroche | La cuisine. Sur la table, une corbeille avec cinq gros kiwis. Ti Margo, une petite cuillère à la main. | Coucou ! C'est l'heure du goûter. Miam, des kiwis ! |
 | 01-cinq | Ti Margo touche chaque kiwi ; une main lève un doigt à chaque fois. | Combien de kiwis dans la corbeille ? Un kiwi. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Cinq kiwis. |
-| 02-manges | Lilou prend un kiwi et le mange ; Ti Margo aussi. Deux moitiés de peau vides restent sur la table. La corbeille brille. | Lilou mange un kiwi. Moi aussi, j'en mange un. Deux kiwis sont mangés. Il y en a moins dans la corbeille ! |
+| 02-manges | Ti Margo prend un kiwi et le mange, puis un autre. Deux moitiés de peau vides restent sur la table. La corbeille brille. | Je mange un kiwi. Miam ! Et encore un. Deux kiwis sont mangés. Il y en a moins dans la corbeille ! |
 | 03-reste | Ti Margo touche les kiwis de la corbeille ; la main repart de un doigt. | Combien de kiwis reste-t-il ? Je compte ceux qui restent. Un kiwi. Et encore un, ça fait deux. Et encore un, ça fait trois. Il reste trois kiwis. |
 | 04-question | Un plat avec six grosses tranches de pastèque. Trois tranches s'en vont (trois écorces vides à côté). Dessous, trois cartes à points : à gauche la verte (trois), au milieu l'orange (quatre), à droite la violette (deux). Silence de 12 s. | À toi ! Voici six tranches de pastèque. On mange trois tranches. Combien de tranches reste-t-il dans le plat ? Montre la bonne carte. |
 | 04b-reponse | Les trois tranches du plat brillent une à une. La carte verte s'éclaire. | On compte ensemble. Je compte ce qui reste dans le plat. Une tranche. Et encore une, ça fait deux. Et encore une, ça fait trois. Il reste trois tranches. C'est la carte verte ! |
@@ -86,7 +88,7 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 - **Bonne réponse** : trois, la carte verte à gauche (six moins trois).
 - **Scène 04** : les six tranches sont d'abord toutes dans le plat quand la voix dit « six » ; trois s'en vont quand elle dit « on mange trois tranches ».
 - **Jeu sans écran** : cinq cuillères, on en enlève deux ; puis quatre et on en enlève une.
-- **Il manque** : la corbeille, le kiwi entier et la peau vide, la tranche de pastèque et son écorce, Lilou assise.
+- **Il manque** : la corbeille, le kiwi entier et la peau vide, la tranche de pastèque et son écorce.
 
 ### Short — « Les quilles »
 
@@ -192,13 +194,13 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 - **Jeu sans écran** : six cuillères pour deux doudous, puis quatre. Toujours « une pour toi, une pour toi ».
 - **Il manque** : le poney (deux robes), la barrière, Emma, le seau, les lapins (short « Les carottes » du lot 1), les cadres de couleur.
 
-### Short — « Les crêpes de Mamie »
+### Short — « Les crêpes des doudous »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | La cuisine de Mamie. Une pile de quatre crêpes. Deux assiettes : celle de Lilou, celle de Ti Margo. Les crêpes partent une à une, chacun son tour. | Coucou ! Mamie a fait quatre crêpes, pour Lilou et pour moi. Une crêpe pour Lilou. Une crêpe pour moi. Une pour Lilou. Une pour moi. Deux crêpes chacun : c'est pareil ! |
-| 01-question | Six grosses cerises à partager. Trois images de deux bols : à gauche le cadre vert (trois cerises et trois), au milieu le rose (quatre et deux), à droite le bleu (cinq et une). Silence de 12 s. | À toi ! Voici six cerises, pour Lilou et pour moi. Regarde les trois images. Où est-ce que c'est pareil pour chacun ? Montre avec ton doigt. |
-| 01b-reponse | L'image verte s'éclaire, les cerises de chaque bol brillent. | On regarde ensemble. C'est l'image verte ! Trois cerises pour Lilou, trois cerises pour moi : c'est pareil. |
+| 00-accroche | La cuisine. Une pile de quatre crêpes. Un ours et un lapin en peluche assis à table, une assiette devant chacun. Les crêpes partent une à une, chacun son tour. | Coucou ! J'ai fait quatre crêpes, pour mon ours et pour mon lapin. Une crêpe pour l'ours. Une crêpe pour le lapin. Une pour l'ours. Une pour le lapin. Deux crêpes chacun : c'est pareil ! |
+| 01-question | Six grosses cerises à partager. Trois images de deux bols : à gauche le cadre vert (trois cerises et trois), au milieu le rose (quatre et deux), à droite le bleu (cinq et une). Silence de 12 s. | À toi ! Voici six cerises, pour l'ours et pour le lapin. Regarde les trois images. Où est-ce que c'est pareil pour chacun ? Montre avec ton doigt. |
+| 01b-reponse | L'image verte s'éclaire, les cerises de chaque bol brillent. | On regarde ensemble. C'est l'image verte ! Trois cerises pour l'ours, trois cerises pour le lapin : c'est pareil. |
 | 02-jeu | Deux assiettes, quatre biscuits. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, partage quatre biscuits dans deux assiettes. Un par un ! Est-ce que c'est pareil ? À bientôt ! |
 
 - **Bonne réponse** : l'image verte, à gauche (trois et trois).
@@ -214,7 +216,7 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Une chambre de bébé, un berceau. Au-dessus, un grand mobile : un carré rouge, un triangle bleu, un disque jaune, très gros, qui tournent lentement. | Coucou ! Voici la chambre de mon petit cousin. Au-dessus de son lit, il y a un mobile. Les formes tournent doucement. |
+| 00-accroche | Une chambre de bébé, un berceau. Au-dessus, un grand mobile : un carré rouge, un triangle bleu, un disque jaune, très gros, qui tournent lentement. | Coucou ! Voici une chambre de bébé. Au-dessus du lit, il y a un mobile. Les formes tournent doucement. |
 | 01-carre | Gros plan sur le carré rouge : il est droit, puis il tourne et se retrouve sur une pointe. Ses quatre côtés s'éclairent l'un après l'autre. | Regarde le carré rouge. Il tourne. Oh ! Il est sur sa pointe. Est-ce qu'il a changé ? Je regarde ses côtés. Un côté. Et encore un, et encore un, et encore un. Quatre côtés, tous pareils. C'est toujours le même carré ! |
 | 02-triangle | Gros plan sur le triangle bleu : pointe en haut, puis il tourne, pointe en bas. Ses trois côtés s'éclairent. | Et le triangle bleu ? Il tourne. Sa pointe est en bas. Un côté. Et encore un, et encore un. Trois côtés. C'est toujours le même triangle ! Tournée, une forme reste la même. |
 | 03-question | Ti Margo tient un triangle vert, pointe en haut. Dessous, trois formes penchées, de la même couleur orange : à gauche un carré sur sa pointe, au milieu un disque, à droite un triangle pointe en bas. Silence de 12 s. | À toi ! Voici ma forme verte. Regarde les trois formes orange. Laquelle est la même forme que la mienne ? Montre-la avec ton doigt. |
@@ -298,7 +300,7 @@ Bonnes réponses : 6 à gauche, 6 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Un tapis de jeu, une grosse boîte à formes vue de dessus. Ti Margo tient une pièce triangle ; elle bute sur le trou, il la tourne, elle tombe dedans. | Coucou ! Je joue avec mon petit cousin. Voici sa boîte à formes. Ma pièce n'entre pas. Je la tourne. Encore un peu. Toc ! Elle entre. |
+| 00-accroche | Un tapis de jeu, une grosse boîte à formes vue de dessus. Ti Margo tient une pièce triangle ; elle bute sur le trou, il la tourne, elle tombe dedans. | Coucou ! Je joue avec ma boîte à formes. Ma pièce n'entre pas. Je la tourne. Encore un peu. Toc ! Elle entre. |
 | 01-question | Ti Margo tient une pièce carrée violette, sur sa pointe. Sur la boîte, trois trous : à gauche un disque, au milieu un carré droit, à droite un triangle. Silence de 12 s. | À toi ! Voici une autre pièce. Dans quel trou est-ce qu'elle entre, si je la tourne ? Montre le trou avec ton doigt. |
 | 01b-reponse | La pièce tourne, se redresse, tombe dans le trou du milieu. | On regarde ensemble. Je la tourne. Encore un peu. Toc ! Elle entre dans le trou du milieu. |
 | 02-jeu | Un couvercle qu'on tourne pour fermer une boîte carrée. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, ferme une boîte avec son couvercle. S'il n'entre pas, tourne-le ! À bientôt ! |

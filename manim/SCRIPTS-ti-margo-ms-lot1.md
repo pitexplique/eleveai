@@ -1,5 +1,7 @@
 # Ti Margo MOYENNE SECTION, lot 1 : « Compter jusqu'à six » (7 micros), voix paysage et short
 
+> ⛔ **19/12, Frédéric : « on reste toujours avec Ti Margo ».** Ni Papi, ni Mamie, ni copains à prénom : Ti Margo fait tout lui-même. Seule exception, comme dans les paysages de GS : une personne de métier citée une fois dans un film. Voix et images corrigées dans ce fichier.
+
 ⏳ **À VALIDER par Frédéric** (le script se valide à deux). Écrit le 19/12/2026. Aucun JSON de voix, aucun film, aucun rendu tant qu'il n'a pas dit oui.
 
 Notion `quantite` du plan (`manim/PLAN-petite-moyenne-section.md`, §5). Le paysage de `ms_quantite_compter` (« Les canards du bain ») existe déjà : ici, seulement son short.
@@ -21,7 +23,7 @@ Ce lot : **6 paysages nouveaux + 7 shorts = 13 voix.**
 | 3 | `ms_quantite_sans_oublier` | Les fleurs du balcon | Les œufs de la ferme | à gauche, le bac rouge | à gauche, la boîte verte |
 | 4 | `ms_quantite_donner` | Les cuillères du dessert | Les carottes des lapins | à droite, le torchon jaune | au milieu, le panier jaune |
 | 5 | `ms_quantite_doigts` | Les croissants du dimanche | Le jeu des doigts (train) | à gauche, le bonnet vert | au milieu, la carte violette |
-| 6 | `ms_quantite_associer` | Le loto de Mamie | Les bougies de Lilou | à droite, la case rose | au milieu, le ballon jaune |
+| 6 | `ms_quantite_associer` | Le loto des nombres | Mes cinq bougies | à droite, la case rose | au milieu, le ballon jaune |
 | 7 | `ms_quantite_chiffres` | La tournée de la factrice | Les chiffres dans le sable | à gauche, la porte violette | à gauche, le seau bleu |
 
 Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
@@ -124,7 +126,7 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | La salle à manger de Mamie. Sur la table, quatre gros bols de yaourt, sans cuillère. Au fond, la porte de la cuisine. | Coucou ! C'est l'heure du dessert chez Mamie. Miam, du yaourt ! Mais il manque les cuillères. Elles sont loin, dans la cuisine. |
+| 00-accroche | La salle à manger. Sur la table, quatre gros bols de yaourt, sans cuillère. Au fond, la porte de la cuisine. | Coucou ! C'est l'heure du dessert. Miam, du yaourt ! Mais il manque les cuillères. Elles sont loin, dans la cuisine. |
 | 01-compter | Ti Margo touche chaque bol. Dans une bulle au-dessus de sa tête, un doigt se lève à chaque bol : quatre doigts à la fin. | Combien de cuillères ? Je compte d'abord les bols. Un bol. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Quatre bols : il me faut quatre cuillères. Je garde quatre dans ma tête. |
 | 02-prendre | La cuisine, un tiroir ouvert plein de cuillères. La bulle aux quatre doigts suit Ti Margo. Il prend les cuillères une par une et les tient en éventail. Main levée : stop. | Dans le tiroir, il y a beaucoup de cuillères. Je prends une cuillère. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Stop ! Je n'en prends pas plus. |
 | 03-retour | Retour à table. Une cuillère dans chaque bol, l'une après l'autre. Les mains de Ti Margo sont vides, les quatre bols brillent. | Je reviens. Une cuillère dans chaque bol. Il n'en manque pas, il n'en reste pas. Un seul voyage : c'est juste ce qu'il faut ! |
@@ -159,9 +161,9 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Une boulangerie, la vitrine pleine de croissants. Papi et Ti Margo devant le comptoir, la boulangère derrière. Du monde, des petites notes de bruit dans l'air. | Coucou ! C'est dimanche. Je suis à la boulangerie avec Papi. Hmm, ça sent bon ! Mais il y a du bruit. Alors, je montre avec mes doigts. |
+| 00-accroche | Une boulangerie, la vitrine pleine de croissants. Ti Margo devant le comptoir, la boulangère derrière. Du monde, des petites notes de bruit dans l'air. | Coucou ! C'est dimanche. Je suis à la boulangerie. Hmm, ça sent bon ! Mais il y a du bruit. Alors, je montre avec mes doigts. |
 | 01-cinq | Gros plan : la main de Ti Margo, les doigts se lèvent un par un. La main ouverte brille. | Je voudrais cinq croissants. Je lève un doigt. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Cinq doigts : c'est toute ma main ! |
-| 02-six | Papi se penche. La première main reste ouverte ; un doigt se lève sur la deuxième main. Les deux mains brillent, côte à côte. | Papi dit : et un croissant pour la voisine ! Ma main est pleine. Alors, je lève un doigt de l'autre main. Cinq, et encore un : ça fait six. Six, c'est une main, et un doigt ! |
+| 02-six | Ti Margo se tape le front. La première main reste ouverte ; un doigt se lève sur la deuxième main. Les deux mains brillent, côte à côte. | Oh ! J'oublie la voisine. Il lui faut un croissant aussi ! Ma main est pleine. Alors, je lève un doigt de l'autre main. Cinq, et encore un : ça fait six. Six, c'est une main, et un doigt ! |
 | 03-merci | La boulangère pose les croissants sur le comptoir : une rangée de cinq, et un à côté. Elle sourit, la main et le doigt levés elle aussi. | La boulangère a compris. Une main, et un doigt : six croissants ! Merci ! |
 | 04-question | Trois copains en gros plan, les mains levées : à gauche le bonnet vert (une main et un doigt), au milieu le bonnet rouge (une main), à droite le bonnet bleu (quatre doigts). Silence de 12 s. | À toi ! Trois copains attendent. Chacun montre ses doigts. Qui veut six brioches ? Montre-le avec ton doigt. |
 | 04b-reponse | Les mains du bonnet vert s'éclairent : la main, puis le doigt. Puis le bonnet rouge, puis le bleu. La boulangère donne six brioches au bonnet vert (cinq et une). | On regarde ensemble. C'est le copain au bonnet vert ! Une main, ça fait cinq. Et encore un doigt : ça fait six. Le copain au bonnet rouge montre cinq doigts. Le copain au bonnet bleu montre quatre doigts. |
@@ -169,19 +171,19 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
 
 - **Question** : qui montre six ? **Bonne réponse** : le bonnet vert, à gauche. Le bonnet rouge (cinq) est le leurre : il a oublié le doigt de plus.
 - **Jeu sans écran** : l'adulte dit un nombre jusqu'à six, l'enfant le montre ; puis on échange. Pour six, toujours « une main, et un doigt ».
-- **Il manque** : la boulangerie, la boulangère, le croissant et la brioche en gros, les copains à bonnet (un enfant, trois couleurs de bonnet), Papi (celui du pilote PS).
+- **Il manque** : la boulangerie, la boulangère, le croissant et la brioche en gros, les copains à bonnet (un enfant, trois couleurs de bonnet).
 
 ### Short — « Le jeu des doigts »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Dans un train, le paysage défile doucement à la fenêtre. Mamie et Ti Margo face à face. Ti Margo ouvre une main entière. | Coucou ! Je suis dans le train avec Mamie. Le voyage est long. Alors, on joue au jeu des doigts ! Mamie dit : montre-moi cinq. Cinq, c'est toute ma main ! |
-| 01-question | Trois cartes : à gauche l'orange (une main ouverte), au milieu la violette (une main ouverte et un doigt de l'autre main), à droite la verte (quatre doigts). Silence de 12 s. | À toi ! Mamie dit : montre-moi six. Regarde ces mains. Où est-ce qu'il y a six doigts levés ? Montre la carte avec ton doigt. |
+| 00-accroche | Dans un train, le paysage défile doucement à la fenêtre. Ti Margo, assis près de la fenêtre, ouvre une main entière. | Coucou ! Je suis dans le train. Le voyage est long. Alors, je joue au jeu des doigts ! Je montre cinq. Cinq, c'est toute ma main ! |
+| 01-question | Trois cartes : à gauche l'orange (une main ouverte), au milieu la violette (une main ouverte et un doigt de l'autre main), à droite la verte (quatre doigts). Silence de 12 s. | À toi ! Maintenant, je veux montrer six. Regarde ces mains. Où est-ce qu'il y a six doigts levés ? Montre la carte avec ton doigt. |
 | 01b-reponse | La carte violette s'éclaire : la main, puis le doigt. | On regarde ensemble. C'est la carte violette ! Une main : cinq. Et encore un doigt : six. Bravo ! |
 | 02-jeu | Deux mains d'enfant qui montrent trois. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, joue au jeu des doigts. Montre trois. Montre cinq. Montre six ! À bientôt ! |
 
 - **Bonne réponse** : la carte violette, au milieu. ⚠️ Aucune carte « trois et trois » : ce serait aussi six.
-- **Il manque** : l'intérieur du train avec la fenêtre, Mamie assise (celle des films du lot), les cartes de mains.
+- **Il manque** : l'intérieur du train avec la fenêtre, les cartes de mains.
 
 ---
 
@@ -189,33 +191,33 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
 
 **Idée unique** : les points, le mot qu'on dit et le chiffre montrent le même nombre.
 
-### Paysage — « Le loto de Mamie »
+### Paysage — « Le loto des nombres »
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Le salon de Mamie, la pluie à la fenêtre. Sur la table, un grand carton de loto : six cases, les chiffres 1 à 6 en très gros, dans le désordre. Mamie tient un paquet de cartes à points. | Coucou ! Il pleut. Alors, je joue au loto avec Mamie. Mamie tire une carte. Moi, je cherche le chiffre sur mon carton. |
-| 01-trois | Mamie montre une carte : trois gros points. Ils brillent un par un. Sur le carton, la case du 3 s'éclaire ; Ti Margo y pose un gros jeton, à côté du chiffre (sans le cacher). | Mamie montre sa carte. Un point, et encore un, et encore un. Mamie dit : trois ! Je cherche… Voici le chiffre trois. Je pose mon jeton. |
-| 02-cinq | Une autre carte : cinq points, comme sur un dé. À l'écran, la carte, la bouche de Mamie et la case du 5 sont reliées par une lueur. Jeton posé. | Encore une carte. Oh, comme sur le dé ! Mamie dit : cinq ! Cinq points. Le mot cinq. Et voici le chiffre cinq. C'est le même nombre ! Je pose mon jeton. |
-| 03-question | La carte de Mamie : six points (trois et trois). Sur le carton, trois cases brillent : à gauche la verte (le chiffre 4), au milieu l'orange (le 2), à droite la rose (le 6). Silence de 12 s. | À toi ! Regarde la carte de Mamie. Combien de points ? Puis montre le bon chiffre sur mon carton. |
-| 03b-reponse | Les deux colonnes de points brillent. La case rose s'éclaire, la boucle du 6 est suivie par une lueur. Jeton posé. Mamie applaudit. | On regarde ensemble. Trois points, et encore trois points. Mamie dit : six ! Le chiffre six est ici, sur la case rose. Il fait une grande boucle. Je pose mon jeton. Merci, Mamie ! |
+| 00-accroche | Le salon, la pluie à la fenêtre. Sur la table, un grand carton de loto : six cases, les chiffres 1 à 6 en très gros, dans le désordre. À côté, une pile de cartes à points, retournées. | Coucou ! Il pleut. Alors, je joue au loto. Je tire une carte. Puis je cherche le chiffre sur mon carton. |
+| 01-trois | Ti Margo retourne une carte : trois gros points. Ils brillent un par un. Sur le carton, la case du 3 s'éclaire ; Ti Margo y pose un gros jeton, à côté du chiffre (sans le cacher). | Je retourne ma carte. Un point, et encore un, et encore un. Je dis : trois ! Je cherche… Voici le chiffre trois. Je pose mon jeton. |
+| 02-cinq | Une autre carte : cinq points, comme sur un dé. À l'écran, la carte, la bouche de Ti Margo et la case du 5 sont reliées par une lueur. Jeton posé. | Encore une carte. Oh, comme sur le dé ! Je dis : cinq ! Cinq points. Le mot cinq. Et voici le chiffre cinq. C'est le même nombre ! Je pose mon jeton. |
+| 03-question | La carte retournée : six points (trois et trois). Sur le carton, trois cases brillent : à gauche la verte (le chiffre 4), au milieu l'orange (le 2), à droite la rose (le 6). Silence de 12 s. | À toi ! Regarde ma carte. Combien de points ? Puis montre le bon chiffre sur mon carton. |
+| 03b-reponse | Les deux colonnes de points brillent. La case rose s'éclaire, la boucle du 6 est suivie par une lueur. Jeton posé. Ti Margo lève les bras. | On regarde ensemble. Trois points, et encore trois points. Je dis : six ! Le chiffre six est ici, sur la case rose. Il fait une grande boucle. Je pose mon jeton. Mon carton se remplit ! |
 | 04-jeu | Un dé, une horloge au mur. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, lance un dé. Dis le nombre. Puis cherche ce chiffre dans la maison ! À bientôt ! |
 
 - **Question** : quel chiffre va avec six points ? **Bonne réponse** : le 6, case rose à droite. Le 4 et le 2 sont déjà loin du 6 par leur dessin : première rencontre avec les chiffres, on ne tend pas de piège.
 - **Premier film du lot avec des chiffres écrits** : 1 à 6 sur le carton, en très gros. Seuls trois, cinq et six sont dits, et chacun s'éclaire quand il est dit.
 - **Jeu sans écran** : un dé, et les chiffres de la maison (horloge, télécommande, livre). ⚠️ L'adulte montre un chiffre de 1 à 6 ; les autres attendront.
-- **Il manque** : le carton de loto à six cases, les cartes à points (film 1), le gros jeton, Mamie assise à table, les chiffres dessinés à la main, bien ronds (les mêmes que dans le coach).
+- **Il manque** : le carton de loto à six cases, les cartes à points (film 1), le gros jeton, les chiffres dessinés à la main, bien ronds (les mêmes que dans le coach).
 
-### Short — « Les bougies de Lilou »
+### Short — « Mes cinq bougies »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Une table de fête, des guirlandes. Lilou (une copine, couronne en papier) devant un gros gâteau. Cinq grosses bougies ; chacune s'allume quand Ti Margo la compte. | Coucou ! C'est l'anniversaire de Lilou. Voici le gâteau ! Je compte les bougies. Une bougie. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq. Cinq bougies : Lilou a cinq ans ! |
-| 01-question | Trois gros ballons, un chiffre sur chacun : à gauche le rouge (le 3), au milieu le jaune (le 5), à droite le bleu (le 6). Le gâteau aux cinq bougies reste visible en haut. Silence de 12 s. | À toi ! Il manque le ballon de Lilou. Sur quel ballon est-ce qu'il y a le chiffre cinq ? Montre-le avec ton doigt. |
-| 01b-reponse | Le ballon jaune s'éclaire et s'envole jusqu'à Lilou. Les cinq bougies brillent. | On regarde ensemble. C'est le ballon jaune ! Cinq bougies, et le chiffre cinq. Joyeux anniversaire, Lilou ! |
+| 00-accroche | Une table de fête, des guirlandes. Ti Margo, une couronne en papier sur la tête, devant un gros gâteau. Cinq grosses bougies ; chacune s'allume quand Ti Margo la compte. | Coucou ! C'est mon anniversaire. Voici mon gâteau ! Je compte les bougies. Une bougie. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq. Cinq bougies : j'ai cinq ans ! |
+| 01-question | Trois gros ballons, un chiffre sur chacun : à gauche le rouge (le 3), au milieu le jaune (le 5), à droite le bleu (le 6). Le gâteau aux cinq bougies reste visible en haut. Silence de 12 s. | À toi ! Il manque mon ballon. Sur quel ballon est-ce qu'il y a le chiffre cinq ? Montre-le avec ton doigt. |
+| 01b-reponse | Le ballon jaune s'éclaire et s'envole jusqu'à Ti Margo. Les cinq bougies brillent. | On regarde ensemble. C'est le ballon jaune ! Cinq bougies, et le chiffre cinq. Joyeux anniversaire à moi ! |
 | 02-jeu | Une main d'enfant qui montre quatre doigts. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, montre ton âge avec tes doigts. Puis cherche le chiffre de ton âge ! À bientôt ! |
 
 - **Bonne réponse** : le ballon jaune, au milieu (le 5).
-- **Il manque** : le gâteau à cinq bougies, Lilou, le ballon à chiffre (trois couleurs).
+- **Il manque** : le gâteau à cinq bougies, la couronne en papier, le ballon à chiffre (trois couleurs).
 
 ---
 
@@ -259,4 +261,4 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 4 à droite (pilote compris).
 2. **La fin** : j'ai gardé « C'est fini. On éteint l'écran, et on joue », aussi dans les shorts, sans « eleveai.fr » ni YouTube dits à l'enfant.
 3. **Les chiffres écrits** dans les films 6 et 7 : en très gros, de 1 à 6 seulement. Les pilotes disaient « ni chiffre » ; le plan les permet en MS.
 4. **« Les cuillères du dessert »** fait environ 2 min : on garde les sept clés, ou on retire la scène du retour ?
-5. **Les prénoms** : Nina (la factrice), Lilou (déjà dans le plan pour les kiwis), Papi et Mamie. D'autres prénoms voulus ?
+5. **Les personnages** (décision du 19/12 : « on reste toujours avec Ti Margo ») : ni famille ni copains à prénom. Reste Nina, la factrice, une personne de métier citée une fois, comme dans les paysages de GS.

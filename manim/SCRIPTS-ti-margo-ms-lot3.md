@@ -1,5 +1,7 @@
 # Ti Margo MOYENNE SECTION, lot 3 : « La file et la piste » et « Long, lourd » (8 micros), voix paysage et short
 
+> ⛔ **19/12, Frédéric : « on reste toujours avec Ti Margo ».** Ni Papi, ni Mamie, ni copains à prénom : Ti Margo fait tout lui-même. Seule exception, comme dans les paysages de GS : une personne de métier citée une fois dans un film. Voix et images corrigées dans ce fichier.
+
 ⏳ **À VALIDER par Frédéric.** Écrit le 19/12/2026 sur son ordre (« prépare toutes les voix des maternelles »), sans attendre la validation du lot 2. Aucun JSON de voix, aucun WAV, aucun film.
 
 Notions `rang` et `grandeurs` du plan (`manim/PLAN-petite-moyenne-section.md`, §5). Ce lot : **8 paysages + 8 shorts = 16 voix.**
@@ -9,7 +11,7 @@ Notions `rang` et `grandeurs` du plan (`manim/PLAN-petite-moyenne-section.md`, �
 1. **La balance (micro 8) n'a que DEUX choix**, pas trois : il y a deux objets sur les plateaux, l'enfant montre le plus lourd. Un troisième dessin aurait été artificiel.
 2. **« Plus long » (micro 5)** : dans la question, les trois épuisettes sont déjà posées au même départ. Variante plus dure, non retenue : une épuisette décalée qui dépasse sans être la plus longue.
 3. **Les mots « premier, deuxième… sixième »** sont dits sans chiffre à l'écran ; l'objet nommé s'éclaire quand son rang est dit. Les chiffres écrits (1 à 6) n'apparaissent que dans la micro 3, « La bande des nombres ».
-4. **Engel** fait une apparition dans « Les dalles de Papi » (micro 3) : Engel dort sur une dalle. Aucun accord, aucun « il » ni « elle ».
+4. **Engel** fait une apparition dans « Les dalles du jardin » (micro 3) : Engel dort sur une dalle. Aucun accord, aucun « il » ni « elle ».
 5. **Avancer, reculer (micro 4)** : la piste est faite de vraies pierres et de cerceaux, pas d'un jeu de société. Chaque pierre porte un gros dessin pour qu'on puisse la nommer.
 6. **Deux mots nouveaux dans la micro 8** : « lourd » et « léger ». Je n'ai pas trouvé comment dire l'un sans l'autre.
 
@@ -20,13 +22,13 @@ Mêmes règles que les lots 1 et 2 : une idée, un vrai lieu en plein écran, gr
 | N° | Micro | Paysage | Short | Réponse paysage | Réponse short |
 |---|---|---|---|---|---|
 | 1 | `ms_rang_premier_dernier` | Le marchand de glaces | La course dans la cour | à gauche, le bonnet violet | à droite, le maillot rouge |
-| 2 | `ms_rang_compter` | Les cabines de la plage | Le train de Mamie | au milieu, la cabine orange | à gauche, le wagon rose |
-| 3 | `ms_rang_bande` | Les dalles de Papi | Les casiers de la piscine | au milieu, le carton bleu | à droite, la plaque violette |
+| 2 | `ms_rang_compter` | Les cabines de la plage | Le doudou dans le train | au milieu, la cabine orange | à gauche, le wagon rose |
+| 3 | `ms_rang_bande` | Les dalles du jardin | Les casiers de la piscine | au milieu, le carton bleu | à droite, la plaque violette |
 | 4 | `ms_rang_avancer` | Les pierres du ruisseau | Les cerceaux | au milieu, la pierre du papillon | à gauche, le cerceau rouge |
 | 5 | `ms_longueur_comparer` | Les cannes à pêche | Les écharpes | à droite, l'épuisette orange | au milieu, l'écharpe verte |
 | 6 | `ms_longueur_groupes` | Les bâtons de la cabane | Les crayons | à droite, le tas au ruban bleu | à gauche, le pot rouge |
-| 7 | `ms_longueur_ranger` | L'escalier de livres | Les poupées de Mamie | à gauche, l'étagère jaune | au milieu, la poupée verte |
-| 8 | `ms_masse_balance` | L'atelier de Papi | La balançoire à bascule | à droite, le pot de peinture | à droite, Lilou |
+| 7 | `ms_longueur_ranger` | L'escalier de livres | Les poupées en bois | à gauche, l'étagère jaune | au milieu, la poupée verte |
+| 8 | `ms_masse_balance` | La balance de l'atelier | La balançoire à bascule | à droite, le pot de peinture | à droite, le seau de sable |
 
 Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
@@ -74,9 +76,9 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Une plage. Six grandes cabines en ligne : rouge, bleue, jaune, verte, orange, violette. À gauche, un grand drapeau. Mamie, un sac de plage au bras. | Coucou ! Je suis à la plage avec Mamie. Voici les cabines. Mamie dit : notre cabine, c'est la quatrième, en partant du drapeau. |
+| 00-accroche | Une plage. Six grandes cabines en ligne : rouge, bleue, jaune, verte, orange, violette. À gauche, un grand drapeau. Ti Margo, un sac de plage au bras. | Coucou ! Je suis à la plage. Voici les cabines. Ma cabine, c'est la quatrième, en partant du drapeau. |
 | 01-compter | Ti Margo part du drapeau et touche chaque porte. Chaque cabine s'éclaire quand son rang est dit. | Je pars du drapeau. Je touche chaque cabine. La première. La deuxième. La troisième. La quatrième ! C'est la cabine verte. |
-| 02-ouvrir | La porte verte s'ouvre : une grosse bouée dedans. | Toc, toc ! J'ouvre. Ma bouée est là ! La quatrième cabine, c'est bien la nôtre. Je compte toujours en partant du drapeau. |
+| 02-ouvrir | La porte verte s'ouvre : une grosse bouée dedans. | Toc, toc ! J'ouvre. Ma bouée est là ! La quatrième cabine, c'est bien la mienne. Je compte toujours en partant du drapeau. |
 | 03-question | Les six cabines, portes fermées. Trois s'éclairent doucement : la bleue (à gauche), l'orange (au milieu des trois), la violette (à droite). Silence de 12 s. | À toi ! Ma pelle est dans la cinquième cabine, en partant du drapeau. Compte avec ton doigt. Quelle cabine est-ce que j'ouvre ? |
 | 03b-reponse | Les cabines s'éclairent une à une depuis le drapeau. La porte orange s'ouvre : une grande pelle. | On compte ensemble, en partant du drapeau. La première. La deuxième. La troisième. La quatrième. La cinquième ! C'est la cabine orange. Voici ma pelle ! |
 | 04-jeu | Six chaussures en file contre un mur. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, mets six chaussures en file contre le mur. Montre la deuxième. Puis la quatrième ! À bientôt ! |
@@ -85,17 +87,17 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 - **Jeu sans écran** : six chaussures en file. L'adulte dit toujours d'où l'on part : « en partant de la porte ».
 - **Il manque** : la cabine de plage (six couleurs, porte qui s'ouvre), le drapeau, la bouée, la pelle.
 
-### Short — « Le train de Mamie »
+### Short — « Le doudou dans le train »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
 | 00-accroche | Un quai de gare. Un train : la locomotive à gauche, puis quatre gros wagons. Chaque wagon s'éclaire quand son rang est dit ; Ti Margo monte dans le troisième. | Coucou ! Je prends le train. Mon wagon, c'est le troisième, en partant de la locomotive. Le premier. Le deuxième. Le troisième ! Je monte. |
-| 01-question | Un autre train : la locomotive est à droite. Trois wagons : à gauche le rose, au milieu le bleu, à droite le jaune (contre la locomotive). Silence de 12 s. | À toi ! Voici le train de Mamie. Mamie est dans le troisième wagon, en partant de la locomotive. Où est Mamie ? Montre le wagon. |
-| 01b-reponse | Les wagons s'éclairent depuis la locomotive : jaune, bleu, rose. Mamie fait coucou à la fenêtre du wagon rose. | On compte ensemble, en partant de la locomotive. Le premier. Le deuxième. Le troisième ! C'est le wagon rose. Coucou, Mamie ! |
+| 01-question | Un autre train : la locomotive est à droite. Trois wagons : à gauche le rose, au milieu le bleu, à droite le jaune (contre la locomotive). Silence de 12 s. | À toi ! Voici un autre train. Mon doudou est dans le troisième wagon, en partant de la locomotive. Où est mon doudou ? Montre le wagon. |
+| 01b-reponse | Les wagons s'éclairent depuis la locomotive : jaune, bleu, rose. Le doudou lapin est à la fenêtre du wagon rose. | On compte ensemble, en partant de la locomotive. Le premier. Le deuxième. Le troisième ! C'est le wagon rose. Coucou, mon doudou ! |
 | 02-jeu | Trois chaises en file, un doudou sur la dernière. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, fais un train de trois chaises. Assieds ton doudou sur la troisième chaise ! À bientôt ! |
 
 - **Bonne réponse** : le wagon rose, à gauche. La locomotive a changé de côté : on part d'elle, pas de la gauche.
-- **Il manque** : la locomotive et le wagon (quatre couleurs), le quai, Mamie à la fenêtre.
+- **Il manque** : la locomotive et le wagon (quatre couleurs), le quai, le doudou lapin à la fenêtre.
 
 ---
 
@@ -103,20 +105,20 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 **Idée unique** : sur le chemin, les chiffres sont rangés dans l'ordre de la comptine ; pour trouver celui qui manque, je dis la comptine.
 
-### Paysage — « Les dalles de Papi »
+### Paysage — « Les dalles du jardin »
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Le jardin de Papi. Un chemin de six grosses dalles en ligne. Papi, un pinceau à la main, un pot de peinture blanche. | Coucou ! Dans le jardin de Papi, il y a un chemin de six dalles. Papi peint un chiffre sur chaque dalle. Dans l'ordre ! |
-| 01-ordre | Papi peint 1, 2, 3 : chaque chiffre apparaît, très gros, quand il est dit. Engel dort en boule sur la quatrième dalle. Papi l'enjambe et peint 5, puis 6. | Regarde. Un. Deux. Trois. Oh ! Engel dort sur cette dalle. Papi continue plus loin. Cinq. Six. |
-| 02-manque | Engel s'étire et s'en va. La quatrième dalle est vide. Ti Margo saute de dalle en dalle, s'arrête sur la troisième. Papi peint le 4. | Engel se réveille. Cette dalle est vide. Quel chiffre manque ? Je dis la comptine. Un. Deux. Trois. Après trois, je dis quatre. Papi peint le quatre ! |
-| 03-question | Un autre chemin, vers la cabane : 1, 2, 3, 4, une dalle vide, 6. Dessous, trois cartons, un chiffre découpé dans chacun : à gauche le rouge (le 2), au milieu le bleu (le 5), à droite le jaune (le 4). Silence de 12 s. | À toi ! Voici un autre chemin. Il manque un chiffre. Dis la comptine avec ton doigt. Quel chiffre est-ce que Papi doit peindre ? Montre le bon carton. |
-| 03b-reponse | Les dalles s'éclairent une à une. Le carton bleu se pose sur la dalle vide ; Papi peint, le 5 apparaît. | On le dit ensemble. Un. Deux. Trois. Quatre. Après quatre, je dis cinq. Et après, six. Il manque le cinq ! C'est le carton bleu. |
+| 00-accroche | Un jardin. Un chemin de six grosses dalles en ligne. Ti Margo, un pinceau à la main, un pot de peinture blanche. | Coucou ! Dans le jardin, il y a un chemin de six dalles. Je peins un chiffre sur chaque dalle. Dans l'ordre ! |
+| 01-ordre | Ti Margo peint 1, 2, 3 : chaque chiffre apparaît, très gros, quand il est dit. Engel dort en boule sur la quatrième dalle. Ti Margo l'enjambe et peint 5, puis 6. | Regarde. Un. Deux. Trois. Oh ! Engel dort sur cette dalle. Je continue plus loin. Cinq. Six. |
+| 02-manque | Engel s'étire et s'en va. La quatrième dalle est vide. Ti Margo saute de dalle en dalle, s'arrête sur la troisième, puis peint le 4. | Engel se réveille. Cette dalle est vide. Quel chiffre manque ? Je dis la comptine. Un. Deux. Trois. Après trois, je dis quatre. Je peins le quatre ! |
+| 03-question | Un autre chemin, vers la cabane : 1, 2, 3, 4, une dalle vide, 6. Dessous, trois cartons, un chiffre découpé dans chacun : à gauche le rouge (le 2), au milieu le bleu (le 5), à droite le jaune (le 4). Silence de 12 s. | À toi ! Voici un autre chemin. Il manque un chiffre. Dis la comptine avec ton doigt. Quel chiffre est-ce que je dois peindre ? Montre le bon carton. |
+| 03b-reponse | Les dalles s'éclairent une à une. Le carton bleu se pose sur la dalle vide ; Ti Margo peint, le 5 apparaît. | On le dit ensemble. Un. Deux. Trois. Quatre. Après quatre, je dis cinq. Et après, six. Il manque le cinq ! C'est le carton bleu. |
 | 04-jeu | Six feuilles par terre, un chiffre sur chacune. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, écris les chiffres de un à six sur six feuilles. Pose-les par terre, dans l'ordre. Puis saute de l'une à l'autre ! À bientôt ! |
 
 - **Bonne réponse** : le 5, carton bleu au milieu. Le 2 et le 4 sont déjà sur le chemin.
 - **Chiffres écrits** : 1 à 6, très gros, chacun apparaît quand il est dit. C'est le seul film du lot avec des chiffres.
-- **Il manque** : la dalle à chiffre, Papi avec son pinceau, Engel en boule (`engelMA`), les cartons à chiffre découpé.
+- **Il manque** : la dalle à chiffre, le pinceau et le pot de peinture, Engel en boule (`engelMA`), les cartons à chiffre découpé.
 
 ### Short — « Les casiers de la piscine »
 
@@ -140,10 +142,10 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Une forêt, un ruisseau. Six grosses pierres plates en ligne pour traverser. Sur chacune, un gros dessin : une feuille, une fleur, un escargot, un papillon, une grenouille, un oiseau. Papi sur la rive. Ti Margo sur la pierre de la feuille. | Coucou ! Je me promène en forêt avec Papi. Voici le ruisseau, et ses six grosses pierres. On joue ! Papi dit, et moi, je saute. |
-| 01-avance | Deux sauts : feuille → fleur → escargot. Un arc se dessine à chaque saut. | Papi dit : avance de deux ! Je ne compte pas ma pierre. Un saut. Et encore un saut. Deux sauts ! Je suis sur la pierre de l'escargot. |
-| 02-recule | Un saut : escargot → papillon. Puis deux sauts en arrière : papillon → escargot → fleur. | Papi dit : avance de un ! Un saut. Je suis sur la pierre du papillon. Papi dit : recule de deux ! Un saut en arrière. Et encore un. Je suis sur la pierre de la fleur. |
-| 03-question | Ti Margo sur la pierre de la fleur. Trois pierres s'éclairent doucement : l'escargot (à gauche), le papillon (au milieu), la grenouille (à droite). Silence de 12 s. | À toi ! Je suis sur la pierre de la fleur. Papi dit : avance de deux ! Sur quelle pierre est-ce que j'arrive ? Montre-la avec ton doigt. |
+| 00-accroche | Une forêt, un ruisseau. Six grosses pierres plates en ligne pour traverser. Sur chacune, un gros dessin : une feuille, une fleur, un escargot, un papillon, une grenouille, un oiseau. Ti Margo sur la pierre de la feuille. | Coucou ! Je me promène en forêt. Voici le ruisseau, et ses six grosses pierres. Je joue à sauter ! |
+| 01-avance | Deux sauts : feuille → fleur → escargot. Un arc se dessine à chaque saut. | J'avance de deux ! Je ne compte pas ma pierre. Un saut. Et encore un saut. Deux sauts ! Je suis sur la pierre de l'escargot. |
+| 02-recule | Un saut : escargot → papillon. Puis deux sauts en arrière : papillon → escargot → fleur. | J'avance de un ! Un saut. Je suis sur la pierre du papillon. Je recule de deux ! Un saut en arrière. Et encore un. Je suis sur la pierre de la fleur. |
+| 03-question | Ti Margo sur la pierre de la fleur. Trois pierres s'éclairent doucement : l'escargot (à gauche), le papillon (au milieu), la grenouille (à droite). Silence de 12 s. | À toi ! Je suis sur la pierre de la fleur. J'avance de deux ! Sur quelle pierre est-ce que j'arrive ? Montre-la avec ton doigt. |
 | 03b-reponse | Deux sauts, deux arcs : fleur → escargot → papillon. La pierre du papillon brille. | On saute ensemble. Je ne compte pas ma pierre. Un saut. Et encore un saut. Deux sauts ! J'arrive sur la pierre du papillon. |
 | 04-jeu | Six coussins en ligne. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, pose six coussins en ligne. Monte sur le premier. Avance de deux. Puis recule de un ! À bientôt ! |
 
@@ -174,7 +176,7 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Un ponton au bord d'un lac, le matin. Papi, un chapeau de paille. Deux cannes à pêche posées à plat sur le ponton, une rouge et une verte. | Coucou ! Je vais à la pêche avec Papi, au bord du lac. Voici nos deux cannes. Laquelle est la plus longue ? |
+| 00-accroche | Un ponton au bord d'un lac, le matin. Ti Margo, un chapeau de paille. Deux cannes à pêche posées à plat sur le ponton, une rouge et une verte. | Coucou ! Je vais à la pêche, au bord du lac. Voici mes deux cannes. Laquelle est la plus longue ? |
 | 01-decalees | La canne verte est posée plus à droite : son bout dépasse. L'autre bout des deux cannes s'éclaire : ils ne sont pas alignés. | La canne verte dépasse de ce côté. On dirait qu'elle est plus longue. Mais regarde l'autre bout : les cannes ne partent pas du même endroit ! |
 | 02-depart | Ti Margo pousse les deux cannes contre une caisse : les deux bouts de gauche se touchent. À droite, la rouge dépasse nettement. | Je pose les deux bouts contre la caisse : au même départ. Maintenant, je vois bien. La canne rouge dépasse. La canne rouge est plus longue. La canne verte est plus courte. |
 | 03-question | Trois épuisettes debout contre la cabane, le manche posé au sol : à gauche la bleue (moyenne), au milieu la jaune (courte), à droite l'orange (longue). Silence de 12 s. | À toi ! Voici trois épuisettes. Elles sont toutes posées par terre : au même départ. Laquelle est la plus longue ? Montre-la avec ton doigt. |
@@ -189,7 +191,7 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | L'entrée de la maison, en hiver, de la neige à la fenêtre. Ti Margo tient deux écharpes par un bout, à la même hauteur : la sienne, jaune, et celle de Papi, grise, qui descend bien plus bas. | Coucou ! Brr, il fait froid. Voici mon écharpe, et l'écharpe de Papi. Je les tiens par un bout, à la même hauteur. Celle de Papi descend plus bas : elle est plus longue ! |
+| 00-accroche | L'entrée de la maison, en hiver, de la neige à la fenêtre. Ti Margo tient deux écharpes par un bout, à la même hauteur : la petite, jaune, et la grande, grise, qui descend bien plus bas. | Coucou ! Brr, il fait froid. Voici ma petite écharpe jaune, et ma grande écharpe grise. Je les tiens par un bout, à la même hauteur. La grise descend plus bas : elle est plus longue ! |
 | 01-question | Trois écharpes pendues à la même barre : à gauche la rouge (longue), au milieu la verte (courte), à droite la bleue (moyenne). Silence de 12 s. | À toi ! Trois écharpes sont pendues à la même barre. Laquelle est la plus courte ? Montre-la avec ton doigt. |
 | 01b-reponse | La barre s'éclaire, puis le bas de l'écharpe verte. | On regarde ensemble. Elles partent toutes de la barre. L'écharpe verte s'arrête la première : c'est la plus courte ! |
 | 02-jeu | Deux chaussettes tenues par le haut. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, tiens deux chaussettes par le haut, à la même hauteur. Laquelle est la plus longue ? À bientôt ! |
@@ -253,11 +255,11 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 - **Métier** : le bibliothécaire.
 - **Il manque** : la bibliothèque, Léon, le livre debout (six hauteurs, écart net entre deux voisins), l'étagère en trois couleurs.
 
-### Short — « Les poupées de Mamie »
+### Short — « Les poupées en bois »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Le buffet de Mamie. Cinq poupées en bois, rondes, rangées de la plus petite à la plus grande. Une lueur monte de tête en tête. | Coucou ! Mamie a des poupées en bois. Je les range, de la plus petite à la plus grande. Ça monte, comme un escalier ! |
+| 00-accroche | Un buffet. Cinq poupées en bois, rondes, rangées de la plus petite à la plus grande. Une lueur monte de tête en tête. | Coucou ! Voici des poupées en bois. Je les range, de la plus petite à la plus grande. Ça monte, comme un escalier ! |
 | 01-question | La même rangée, avec un trou à la troisième place. Dessous, trois poupées : à gauche la rose (plus grande que toutes), au milieu la verte (la taille qui manque), à droite la bleue (plus petite que toutes). Silence de 12 s. | À toi ! Oh ! Il y a un trou dans l'escalier. Quelle poupée va dans le trou ? Montre-la avec ton doigt. |
 | 01b-reponse | La poupée verte glisse dans le trou. La lueur remonte l'escalier complet. | On regarde ensemble. C'est la poupée verte ! Elle est plus grande que sa voisine d'avant, et plus petite que sa voisine d'après. |
 | 02-jeu | Trois chaussures : une petite, une moyenne, une grande. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, range trois chaussures : la plus petite, la moyenne, la plus grande ! À bientôt ! |
@@ -271,11 +273,11 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 **Idée unique** : la balance descend du côté le plus lourd ; gros ne veut pas dire lourd.
 
-### Paysage — « L'atelier de Papi »
+### Paysage — « La balance de l'atelier »
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | L'atelier de Papi, un établi, des outils au mur. Au centre, une grande balance à deux plateaux, vide, bien droite. | Coucou ! Je suis dans l'atelier de Papi. Voici sa vieille balance. Elle montre ce qui est le plus lourd. |
+| 00-accroche | La balance de l'atelier, un établi, des outils au mur. Au centre, une grande balance à deux plateaux, vide, bien droite. | Coucou ! Je suis dans l'atelier. Voici une vieille balance. Elle montre ce qui est le plus lourd. |
 | 01-balance | Une brique d'un côté, une éponge de la même taille de l'autre. Le plateau de la brique descend, celui de l'éponge monte. | Je pose une brique d'un côté. Et une éponge de l'autre. Oh ! Le plateau de la brique descend. La brique est plus lourde. L'éponge est plus légère : son plateau monte. |
 | 02-gros | Balance vidée. Un énorme ballon de plage d'un côté ; une petite boule de pétanque de l'autre. La balance hésite une seconde, puis le plateau de la boule descend. | Et maintenant ? Un gros ballon de plage, et une petite boule de pétanque. Le ballon est très gros. Est-ce qu'il est plus lourd ? Je pose. Oh ! C'est la boule qui descend. La petite boule est plus lourde. Gros ne veut pas dire lourd ! |
 | 03-question | La balance : à gauche un gros coussin (plateau en haut), à droite un petit pot de peinture (plateau en bas). Silence de 12 s. | À toi ! Sur la balance : un gros coussin, et un petit pot de peinture. Regarde bien les plateaux. Lequel est le plus lourd ? Montre-le avec ton doigt. |
@@ -290,10 +292,10 @@ Bonnes réponses : 5 à gauche, 5 au milieu, 6 à droite.
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Un square. Une balançoire à bascule : Papi d'un côté, en bas ; Ti Margo de l'autre, en l'air, les pattes qui pendent. | Coucou ! Je suis sur la balançoire avec Papi. Oh ! Papi descend, et moi, je monte. Papi est plus lourd que moi ! |
-| 01-question | La même balançoire : à gauche un énorme nounours en peluche, en l'air ; à droite Lilou, en bas. Silence de 12 s. | À toi ! Voici Lilou, et son énorme nounours. Regarde bien la balançoire. Qui est le plus lourd ? Montre avec ton doigt. |
-| 01b-reponse | Le côté de Lilou s'éclaire, puis le nounours. | On regarde ensemble. Le côté de Lilou est descendu. C'est Lilou la plus lourde ! Le nounours est gros, mais il est léger. |
+| 00-accroche | Un square. Une balançoire à bascule : Ti Margo d'un côté, en bas ; un gros ballon de plage de l'autre, en l'air. | Coucou ! Je suis sur la balançoire. De l'autre côté, j'ai posé mon ballon. Oh ! Je descends, et mon ballon monte. Je suis plus lourd que mon ballon ! |
+| 01-question | La même balançoire : à gauche un énorme nounours en peluche, en l'air ; à droite un petit seau plein de sable, en bas. Silence de 12 s. | À toi ! Voici un énorme nounours, et un petit seau plein de sable. Regarde bien la balançoire. Lequel est le plus lourd ? Montre avec ton doigt. |
+| 01b-reponse | Le côté du seau s'éclaire, puis le nounours. | On regarde ensemble. Le côté du seau est descendu. C'est le seau le plus lourd ! Le nounours est gros, mais il est léger. |
 | 02-jeu | Un gros coussin et une bouteille d'eau. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, soulève un gros coussin. Puis une bouteille d'eau. Lequel est le plus lourd ? À bientôt ! |
 
-- **Bonne réponse** : Lilou, à droite. Deux choix seulement, comme dans le paysage.
-- **Il manque** : la balançoire à bascule qui penche, le nounours géant, Lilou assise.
+- **Bonne réponse** : le seau de sable, à droite. Deux choix seulement, comme dans le paysage.
+- **Il manque** : la balançoire à bascule qui penche, le nounours géant, le seau plein de sable.

@@ -1,5 +1,7 @@
 # Ti Margo MOYENNE SECTION, lot 2 : « Comparer » et « Les nombres se suivent » (8 micros), voix paysage et short
 
+> ⛔ **19/12, Frédéric : « on reste toujours avec Ti Margo ».** Ni Papi, ni Mamie, ni copains à prénom : Ti Margo fait tout lui-même. Seule exception, comme dans les paysages de GS : une personne de métier citée une fois dans un film. Voix et images corrigées dans ce fichier.
+
 ⏳ **À VALIDER par Frédéric.** Écrit le 19/12/2026, après son « Lot 1 validé ». Aucun JSON de voix, aucun film, aucun rendu avant son oui.
 
 Notions `comparer` et `composition` du plan (`manim/PLAN-petite-moyenne-section.md`, §5). Le paysage de `ms_comparer_autant` (« Le goûter des doudous ») existe déjà : ici, seulement son short.
@@ -19,7 +21,7 @@ Ce lot : **7 paysages nouveaux + 8 shorts = 15 voix.**
 | 1 | `ms_comparer_plus_moins` | Les moineaux du matin | Les fraises du goûter | au milieu, le toit bleu | à droite, le bol bleu |
 | 2 | `ms_comparer_autant` | *(pilote : Le goûter des doudous)* | Les parapluies de la sortie | *(au milieu, le plateau bleu)* | à gauche, le seau jaune |
 | 3 | `ms_comparer_compter` | Devant l'école | Les cagettes du marché | à droite, les tricycles | à gauche, les citrons |
-| 4 | `ms_comparer_meme` | La gym sous le préau | Les biscuits de Mamie | à gauche, le tapis rouge | au milieu, l'assiette rose |
+| 4 | `ms_comparer_meme` | La gym sous le préau | Les biscuits | à gauche, le tapis rouge | au milieu, l'assiette rose |
 | 5 | `ms_comptine_apres` | Le grand toboggan | La corde à sauter | « neuf », dit tout haut | « onze », dit tout haut |
 | 6 | `ms_quantite_un_de_plus` | Le manège | La tour de cubes | au milieu, la carte orange | à droite, la tour jaune |
 | 7 | `ms_compo_composer` | Le bouquet de la maîtresse | Les voiliers du bassin | à gauche, la carte verte | au milieu, la carte orange |
@@ -53,7 +55,7 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Une table de jardin, deux grands bols. Le bol de Papi : six grosses fraises. Le bol de Ti Margo : deux. Chaque bol s'éclaire à son tour. | Coucou ! Papi a cueilli des fraises. Dans le bol de Papi, il y a plus de fraises. Dans mon bol, il y a moins de fraises. Je le vois sans compter ! |
+| 00-accroche | Une table de jardin, deux grands bols. Le bol rouge : six grosses fraises. Le bol jaune : deux. Chaque bol s'éclaire à son tour. | Coucou ! J'ai cueilli des fraises. Dans le bol rouge, il y a plus de fraises. Dans le bol jaune, il y a moins de fraises. Je le vois sans compter ! |
 | 01-question | Trois bols : à gauche le vert (deux fraises), au milieu le rose (trois), à droite le bleu (six). Silence de 12 s. | À toi ! Voici trois bols. Ne compte pas. Où est-ce qu'il y a le plus de fraises ? Montre le bol avec ton doigt. |
 | 01b-reponse | Le bol bleu s'éclaire. | On regarde ensemble. C'est le bol bleu ! Il est bien rempli. C'est là qu'il y en a le plus. |
 | 02-jeu | Deux bols, des cuillères dedans. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, mets beaucoup de cuillères dans un bol, et pas beaucoup dans un autre. Où est-ce qu'il y en a le plus ? À bientôt ! |
@@ -108,7 +110,7 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | Un étal de marché, Mamie avec son cabas. Trois cagettes de gros fruits. | Coucou ! Je suis au marché avec Mamie. Des citrons, des oranges, des pommes ! C'est presque pareil. Pour savoir, je compte. |
+| 00-accroche | Un étal de marché, Ti Margo avec son cabas. Trois cagettes de gros fruits. | Coucou ! Je suis au marché. Des citrons, des oranges, des pommes ! C'est presque pareil. Pour savoir, je compte. |
 | 01-question | Trois cagettes : à gauche quatre citrons, au milieu six oranges, à droite cinq pommes. Silence de 12 s. | À toi ! Compte les fruits de chaque cagette. Où est-ce qu'il y en a le moins ? Montre avec ton doigt. |
 | 01b-reponse | Les fruits s'allument un à un dans chaque cagette. La cagette de citrons brille. | On compte ensemble. Quatre citrons. Six oranges. Cinq pommes. Quatre, c'est le plus petit nombre. Il y a moins de citrons ! |
 | 02-jeu | Une corbeille de fruits. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, compte les pommes et les bananes de la maison. Où est-ce qu'il y en a le moins ? À bientôt ! |
@@ -138,11 +140,11 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 - **Jeu sans écran** : cinq cuillères serrées, puis écartées, puis en rond. « Est-ce qu'il y en a plus ? On recompte. »
 - **Il manque** : le préau, le copain en jogging (cinq couleurs), le gros ballon et la petite balle, les tapis de gym.
 
-### Short — « Les biscuits de Mamie »
+### Short — « Les biscuits »
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | La cuisine de Mamie. Une pile de quatre gros biscuits ronds. Ti Margo les étale sur la table, bien écartés, puis les touche un à un. | Coucou ! Mamie a fait des biscuits. Quatre biscuits, en pile. Je les pose sur la table, bien écartés. Est-ce qu'il y en a plus ? Je recompte : toujours quatre ! |
+| 00-accroche | La cuisine. Une pile de quatre gros biscuits ronds. Ti Margo les étale sur la table, bien écartés, puis les touche un à un. | Coucou ! J'ai fait des biscuits. Quatre biscuits, en pile. Je les pose sur la table, bien écartés. Est-ce qu'il y en a plus ? Je recompte : toujours quatre ! |
 | 01-question | Les quatre biscuits de Ti Margo en haut. Trois assiettes : à gauche la verte (trois gros biscuits écartés), au milieu la rose (quatre petits biscuits serrés), à droite la bleue (cinq petits biscuits). Silence de 12 s. | À toi ! Moi, j'ai quatre biscuits. Compte sur chaque assiette. Où est-ce qu'il y a le même nombre ? Montre avec ton doigt. |
 | 01b-reponse | Les biscuits de l'assiette rose s'allument un à un. | On compte ensemble. Sur l'assiette rose : un biscuit. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Quatre petits biscuits : c'est le même nombre ! |
 | 02-jeu | Une pile de quatre livres, puis les livres étalés. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, fais une pile de quatre livres. Compte. Puis pose-les par terre, et recompte ! À bientôt ! |
@@ -229,11 +231,11 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
-| 00-accroche | Le jardin de Mamie, de très grosses fleurs rouges d'un côté, jaunes de l'autre. Ti Margo arrive, les mains vides. | Coucou ! Demain, c'est la fête de la maîtresse. Je lui prépare un bouquet, dans le jardin de Mamie. |
+| 00-accroche | Le jardin, de très grosses fleurs rouges d'un côté, jaunes de l'autre. Ti Margo arrive, les mains vides. | Coucou ! Demain, c'est la fête de la maîtresse. Je lui prépare un bouquet, dans le jardin. |
 | 01-deux | Ti Margo cueille deux fleurs rouges, dans une main. | Je cueille des fleurs rouges. Une fleur. Et encore une, ça fait deux. Deux fleurs rouges, dans ma main. |
 | 02-trois | Il cueille trois fleurs jaunes, dans l'autre main. | Je cueille des fleurs jaunes. Une fleur. Et encore une, ça fait deux. Et encore une, ça fait trois. Trois fleurs jaunes, dans mon autre main. |
 | 03-ensemble | Les deux mains se rejoignent : un seul bouquet, tenu bien haut. Chaque fleur brille quand elle est comptée. | Je mets tout ensemble. Combien de fleurs dans mon bouquet ? Je compte tout. Une fleur. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Et encore une, ça fait cinq. Deux et trois, ça fait cinq ! |
-| 04-question | Sur la table du jardin : quatre fleurs bleues d'un côté, deux fleurs blanches de l'autre, un vase vide au milieu. Dessous, trois cartes à points : à gauche la verte (six points), au milieu l'orange (cinq), à droite la violette (quatre). Silence de 12 s. | À toi ! Voici un bouquet pour Mamie. Quatre fleurs bleues, et deux fleurs blanches. Combien de fleurs en tout ? Montre la bonne carte. |
+| 04-question | Sur la table du jardin : quatre fleurs bleues d'un côté, deux fleurs blanches de l'autre, un vase vide au milieu. Dessous, trois cartes à points : à gauche la verte (six points), au milieu l'orange (cinq), à droite la violette (quatre). Silence de 12 s. | À toi ! Voici un autre bouquet. Quatre fleurs bleues, et deux fleurs blanches. Combien de fleurs en tout ? Montre la bonne carte. |
 | 04b-reponse | Les fleurs entrent une à une dans le vase, les bleues puis les blanches. La carte verte s'éclaire. | On compte ensemble. Les bleues : une fleur. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Puis les blanches. Et encore une, ça fait cinq. Et encore une, ça fait six. Quatre et deux, ça fait six. C'est la carte verte ! |
 | 05-jeu | Deux mains qui tiennent des cuillères. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, prends deux cuillères dans une main, et trois dans l'autre. Mets tout ensemble. Combien de cuillères ? À bientôt ! |
 
