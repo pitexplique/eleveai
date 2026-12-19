@@ -29715,5 +29715,266 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_defi&display=simple"
+ },
+ "margo-ps-voir": {
+  "fichier": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-paysage.mp4",
+  "poster": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-paysage-miniature.vignette.webp",
+  "titre": "Les bottes de pluie : je vois deux — Ti Margo — épisode 1 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_voir&display=simple"
+ },
+ "margo-ps-voir-short": {
+  "fichier": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-short.mp4",
+  "poster": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/01-ps-voir/eleveai-maths-margo-ps-voir-short-miniature.vignette.webp",
+  "titre": "Les deux cochons : je vois deux — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_voir&display=simple"
+ },
+ "margo-ps-donner": {
+  "fichier": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-paysage.mp4",
+  "poster": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-paysage-miniature.vignette.webp",
+  "titre": "La compote de Papi : donne-m'en deux — Ti Margo — épisode 2 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_donner&display=simple"
+ },
+ "margo-ps-donner-short": {
+  "fichier": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-short.mp4",
+  "poster": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/02-ps-donner/eleveai-maths-margo-ps-donner-short-miniature.vignette.webp",
+  "titre": "Le château de sable : donne-m'en deux — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_donner&display=simple"
+ },
+ "margo-ps-plus": {
+  "fichier": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-paysage.mp4",
+  "poster": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-paysage-miniature.vignette.webp",
+  "titre": "Les feuilles du parc : où y en a-t-il plus ? — Ti Margo — épisode 3 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_plus_moins&display=simple"
+ },
+ "margo-ps-plus-short": {
+  "fichier": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-short.mp4",
+  "poster": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/03-ps-plus/eleveai-maths-margo-ps-plus-short-miniature.vignette.webp",
+  "titre": "Les chaussettes sur le fil : où y en a-t-il plus ? — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_plus_moins&display=simple"
+ },
+ "margo-ps-position": {
+  "fichier": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-paysage.mp4",
+  "poster": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-paysage-miniature.vignette.webp",
+  "titre": "Engel et le carton : dans, ou à côté — Ti Margo — épisode 4 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_espace_position&display=simple"
+ },
+ "margo-ps-compter": {
+  "fichier": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-paysage.mp4",
+  "poster": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-paysage-miniature.vignette.webp",
+  "titre": "Les bougies du doudou : et encore un — Ti Margo — épisode 5 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_compter&display=simple"
+ },
+ "margo-ps-compter-short": {
+  "fichier": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-short.mp4",
+  "poster": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/05-ps-compter/eleveai-maths-margo-ps-compter-short-miniature.vignette.webp",
+  "titre": "Les oiseaux à la fenêtre : et encore un — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_compter&display=simple"
+ },
+ "margo-ps-encore-un": {
+  "fichier": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-paysage.mp4",
+  "poster": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-paysage-miniature.vignette.webp",
+  "titre": "Le bonhomme de neige : un de plus — Ti Margo — épisode 6 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_encore_un&display=simple"
+ },
+ "margo-ps-encore-un-short": {
+  "fichier": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-short.mp4",
+  "poster": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/06-ps-encore-un/eleveai-maths-margo-ps-encore-un-short-miniature.vignette.webp",
+  "titre": "Au marché : un de plus — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_encore_un&display=simple"
+ },
+ "margo-ps-doigts": {
+  "fichier": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-paysage.mp4",
+  "poster": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-paysage-miniature.vignette.webp",
+  "titre": "Les citrouilles : comme mes doigts — Ti Margo — épisode 7 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_doigts&display=simple"
+ },
+ "margo-ps-doigts-short": {
+  "fichier": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-short.mp4",
+  "poster": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/07-ps-doigts/eleveai-maths-margo-ps-doigts-short-miniature.vignette.webp",
+  "titre": "À la boulangerie : comme mes doigts — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_doigts&display=simple"
+ },
+ "margo-ps-associer": {
+  "fichier": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-paysage.mp4",
+  "poster": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-paysage-miniature.vignette.webp",
+  "titre": "Les grandes cartes : les points et le chiffre — Ti Margo — épisode 8 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_associer&display=simple"
+ },
+ "margo-ps-associer-short": {
+  "fichier": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-short.mp4",
+  "poster": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/08-ps-associer/eleveai-maths-margo-ps-associer-short-miniature.vignette.webp",
+  "titre": "La marelle : les points et le chiffre — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_associer&display=simple"
+ },
+ "margo-ps-comptine": {
+  "fichier": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-paysage.mp4",
+  "poster": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-paysage-miniature.vignette.webp",
+  "titre": "L'escalier du soir : la comptine jusqu'à six — Ti Margo — épisode 9 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_comptine&display=simple"
+ },
+ "margo-ps-comptine-short": {
+  "fichier": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-short.mp4",
+  "poster": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/09-ps-comptine/eleveai-maths-margo-ps-comptine-short-miniature.vignette.webp",
+  "titre": "Cache-cache au camping : la comptine jusqu'à six — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=quantite&microId=ps_quantite_comptine&display=simple"
+ },
+ "margo-ps-chacun": {
+  "fichier": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-paysage.mp4",
+  "poster": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-paysage-miniature.vignette.webp",
+  "titre": "Le bus : un pour chacun — Ti Margo — épisode 10 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_chacun&display=simple"
+ },
+ "margo-ps-chacun-short": {
+  "fichier": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-short.mp4",
+  "poster": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/10-ps-chacun/eleveai-maths-margo-ps-chacun-short-miniature.vignette.webp",
+  "titre": "La balade à vélo : un pour chacun — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_chacun&display=simple"
+ },
+ "margo-ps-pareil": {
+  "fichier": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-paysage.mp4",
+  "poster": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-paysage-miniature.vignette.webp",
+  "titre": "Au zoo : trois, petits ou grands — Ti Margo — épisode 11 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_pareil&display=simple"
+ },
+ "margo-ps-pareil-short": {
+  "fichier": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-short.mp4",
+  "poster": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/11-ps-pareil/eleveai-maths-margo-ps-pareil-short-miniature.vignette.webp",
+  "titre": "Le chantier : trois, petits ou grands — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=comparer&microId=ps_comparer_pareil&display=simple"
+ },
+ "margo-ps-ajout": {
+  "fichier": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-paysage.mp4",
+  "poster": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-paysage-miniature.vignette.webp",
+  "titre": "La valise : j'en ajoute — Ti Margo — épisode 12 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_pb_ajout&display=simple"
+ },
+ "margo-ps-ajout-short": {
+  "fichier": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-short.mp4",
+  "poster": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/12-ps-ajout/eleveai-maths-margo-ps-ajout-short-miniature.vignette.webp",
+  "titre": "La cabane : j'en ajoute — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_pb_ajout&display=simple"
+ },
+ "margo-ps-retrait": {
+  "fichier": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-paysage.mp4",
+  "poster": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-paysage-miniature.vignette.webp",
+  "titre": "La boîte de crayons : j'en enlève — Ti Margo — épisode 13 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_pb_retrait&display=simple"
+ },
+ "margo-ps-retrait-short": {
+  "fichier": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-short.mp4",
+  "poster": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/13-ps-retrait/eleveai-maths-margo-ps-retrait-short-miniature.vignette.webp",
+  "titre": "Le panier du pique-nique : j'en enlève — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_pb_retrait&display=simple"
+ },
+ "margo-ps-composer": {
+  "fichier": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-paysage.mp4",
+  "poster": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-paysage-miniature.vignette.webp",
+  "titre": "Les bateaux du port : deux et un, trois — Ti Margo — épisode 14 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_compo_composer&display=simple"
+ },
+ "margo-ps-composer-short": {
+  "fichier": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-short.mp4",
+  "poster": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/14-ps-composer/eleveai-maths-margo-ps-composer-short-miniature.vignette.webp",
+  "titre": "Au square : deux et un, trois — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=probleme&microId=ps_compo_composer&display=simple"
+ },
+ "margo-ps-forme-pareille": {
+  "fichier": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-paysage.mp4",
+  "poster": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-paysage-miniature.vignette.webp",
+  "titre": "L'éponge ronde : la même forme — Ti Margo — épisode 15 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_pareille&display=simple"
+ },
+ "margo-ps-forme-pareille-short": {
+  "fichier": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-short.mp4",
+  "poster": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/15-ps-forme-pareille/eleveai-maths-margo-ps-forme-pareille-short-miniature.vignette.webp",
+  "titre": "La part de pizza : la même forme — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_pareille&display=simple"
  }
 }
