@@ -90,7 +90,7 @@ FILMS['symetrie-defi']=function(outils){
   const clair=(c,x1=1300)=>{ c.fillStyle='#fff4e6'; c.fillRect(-120,0,x1+120,720); };
   const TE=polySR101P(3,250,410,230), TI=[[250,110],[110,620],[390,620]];
   const LO=[[200,110],[350,370],[200,630],[50,370]];
-  const CA=polySR101P(4,-10,320,100,-Math.PI/4), HX=polySR101P(6,205,320,100,-Math.PI/2), CE=[420,320];
+  const CA=polySR101P(4,-20,320,80,-Math.PI/4), HX=polySR101P(6,180,320,80,-Math.PI/2), CE=[400,320]; /* 19/12 : formes plus petites et espacées, axes séparés, loin du bord */
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqSR101P(c,T,t,txt,x,y,taille,coul,o);
     if(T>=ap){ /* ce que tu as appris */
       ligneSR101P(c,T,mA('triangle'),'triangle équilatéral : 3 axes',-60,150,50,CRAIE.jaune,1180);
@@ -98,22 +98,22 @@ FILMS['symetrie-defi']=function(outils){
       ligneSR101P(c,T,mA('carré'),'carré : 4 axes',-60,410,50,CR,1180);
       ligneSR101P(c,T,mA('cercle'),'cercle : une infinité',-60,540,50,CRAIE.jaune,1180);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : carré, hexagone, cercle */
-      clair(c,520); boisSR101P(c,CA); boisSR101P(c,HX); c.fillStyle='#deb887'; c.strokeStyle='#8a5a2b'; c.lineWidth=10; c.beginPath(); c.arc(...CE,95,0,7); c.fill(); c.stroke();
-      et(n2('carré'),'carré',-10,470,34,BLEU,{fond:'#fff'}); et(n2('hexagone'),['hexagone','régulier'],205,485,34,BLEU,{fond:'#fff'}); et(n2('cercle'),'cercle',420,470,34,BLEU,{fond:'#fff'});
+      clair(c,520); boisSR101P(c,CA); boisSR101P(c,HX); c.fillStyle='#deb887'; c.strokeStyle='#8a5a2b'; c.lineWidth=10; c.beginPath(); c.arc(...CE,76,0,7); c.fill(); c.stroke();
+      et(n2('carré'),'carré',-20,470,34,BLEU,{fond:'#fff'}); et(n2('hexagone'),['hexagone','régulier'],180,485,34,BLEU,{fond:'#fff'}); et(n2('cercle'),'cercle',400,470,34,BLEU,{fond:'#fff'});
       if(!rep) et(n2('Laquelle'),`le plus d'axes${NBSP}?`,200,630,40,ROSE,{lueur:1,maxW:600});
       else { const t1=p2('quatre'), t2=p2('six'), t3=p2('infinité');
-        [[0,2],[1,3],[0,1],[1,2]].forEach(([i,j],k)=>{ const a=k<2?CA[i]:mil(CA[i],CA[j]), b=k<2?CA[i+2]:mil(CA[i+2],CA[(j+2)%4]); axeSR101P(c,T,t1+k*.2,a,b,'#2b8a3e',18); });
-        for(let k=0;k<3;k++){ axeSR101P(c,T,t2+k*.15,HX[k],HX[k+3],'#2b8a3e',18); axeSR101P(c,T,t2+.45+k*.15,mil(HX[k],HX[k+1]),mil(HX[k+3],HX[(k+4)%6]),'#e67700',18); }
-        if(T>=t3) for(let k=0;k<8;k++){ const a=T*.6+k*Math.PI/8, dx=Math.cos(a)*112, dy=Math.sin(a)*112; axeSR101P(c,T,t3,[CE[0]-dx,CE[1]-dy],[CE[0]+dx,CE[1]+dy],k%2?'#e67700':'#2b8a3e',0); }
-        et(t1,'4',-10,575,56,VERT,{fond:'#fff'}); et(t2,'6',205,585,56,VERT,{fond:'#fff'}); et(t3,'une infinité',420,575,36,ROSE,{lueur:1,fond:'#fff',maxW:200});
+        [[0,2],[1,3],[0,1],[1,2]].forEach(([i,j],k)=>{ const a=k<2?CA[i]:mil(CA[i],CA[j]), b=k<2?CA[i+2]:mil(CA[i+2],CA[(j+2)%4]); axeSR101P(c,T,t1+k*.2,a,b,'#2b8a3e',14); });
+        for(let k=0;k<3;k++){ axeSR101P(c,T,t2+k*.15,HX[k],HX[k+3],'#2b8a3e',14); axeSR101P(c,T,t2+.45+k*.15,mil(HX[k],HX[k+1]),mil(HX[k+3],HX[(k+4)%6]),'#e67700',14); }
+        if(T>=t3) for(let k=0;k<8;k++){ const a=T*.6+k*Math.PI/8, dx=Math.cos(a)*90, dy=Math.sin(a)*90; axeSR101P(c,T,t3,[CE[0]-dx,CE[1]-dy],[CE[0]+dx,CE[1]+dy],k%2?'#e67700':'#2b8a3e',0); }
+        et(t1,'4',-20,575,56,VERT,{fond:'#fff'}); et(t2,'6',180,585,56,VERT,{fond:'#fff'}); et(t3,'une infinité',400,575,36,ROSE,{lueur:1,fond:'#fff',maxW:200});
         et(p2('diamètre'),`chaque diamètre est un axe`,200,660,36,VERT,{maxW:600}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : le losange */
       clair(c,520); boisSR101P(c,LO);
       if(!rep) et(n1('Combien'),`combien d'axes${NBSP}?`,200,680,40,ROSE,{lueur:1,maxW:600});
-      else { axeSR101P(c,T,p1('diagonales'),LO[0],LO[2]); axeSR101P(c,T,p1('diagonales')+.3,LO[1],LO[3]);
-        et(p1('diagonales'),'ses 2 diagonales',200,44,38,VERT,{lueur:1,maxW:600});
-        if(T>=p1('milieux')){ axeSR101P(c,T,p1('milieux'),mil(LO[0],LO[1]),mil(LO[2],LO[3]),'#e03131',16); et(p1('marchent'),['par les','milieux :','ça dépasse'],420,170,32,ROUGE,{maxW:200}); }
-        if(T>=p1('confond')) et(p1('confond'),[`B : c'est`,'pour le carré'],420,580,32,ROUGE,{maxW:200}); }
+      else { axeSR101P(c,T,p1('diagonales'),LO[0],LO[2],'#2b8a3e',18); axeSR101P(c,T,p1('diagonales')+.3,LO[1],LO[3],'#2b8a3e',18); /* 19/12 : l'axe ne touche plus « ses 2 diagonales » */
+        et(p1('diagonales'),'ses 2 diagonales',200,40,36,VERT,{lueur:1,maxW:600});
+        if(T>=p1('milieux')){ axeSR101P(c,T,p1('milieux'),mil(LO[0],LO[1]),mil(LO[2],LO[3]),'#e03131',16); et(p1('marchent'),['par les','milieux :','ça dépasse'],408,160,32,ROUGE,{maxW:200}); }
+        if(T>=p1('confond')) et(p1('confond'),[`B : c'est`,'pour le carré'],408,580,32,ROUGE,{maxW:200}); }
     } else if(T>=l1){
       clair(c);
       if(T>=l3){ boisSR101P(c,TI); if(T>=m3('égaux')){ codeSR101P(c,TI[0],TI[1],2,VIOLET); codeSR101P(c,TI[0],TI[2],2,VIOLET); }
