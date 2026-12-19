@@ -142,9 +142,9 @@ FILMS['calculer-duree']=function(outils){
       c.fillStyle='#5c0a0a'; c.fillRect(-120,0,1300,720); c.fillStyle='#a61e1e'; for(let k=0;k<14;k++) c.fillRect(-120+k*95,0,60,560);
       c.fillStyle='#8a5a2b'; c.fillRect(-120,560,1300,160); pianoAD110P(c,560,600,420);
       persoAD110P(c,200,720,.95,{peau:'#e0ac69',cheveux:'#212529',coupe:'long',haut:'#212529',bas:'#212529',mains:[[110,-260],[150,-250]]});
-      c.fillStyle='#fff9db'; c.fillRect(730,170,300,200); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.strokeRect(730,170,300,200);
-      et(m0('Lou'),'Lou',200,60,52,BLEU); et(m0('pianiste'),'pianiste',880,60,46,VERT,{maxW:600}); et(m0('concert'),'concert',880,220,40,'#343a40',{maxW:280});
-      if(T>=m0('quarante-cinq')) et(m0('quarante-cinq'),['début :','20 h 45'],880,310,40,ROSE,{maxW:280});
+      c.fillStyle='#fff9db'; c.fillRect(872,170,250,200); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.strokeRect(872,170,250,200); /* 19/12 : la carte à droite du couvercle du piano */
+      et(m0('Lou'),'Lou',200,60,52,BLEU); et(m0('pianiste'),'pianiste',997,60,46,VERT,{maxW:600}); et(m0('concert'),'concert',997,220,40,'#343a40',{maxW:225});
+      if(T>=m0('quarante-cinq')) et(m0('quarante-cinq'),['début :','20 h 45'],997,310,40,ROSE,{maxW:225});
     }
     tab.maj();
   }
