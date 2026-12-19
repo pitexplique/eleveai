@@ -188303,6 +188303,1702 @@
         "histoire-geographie",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-da-cm2-droite-segment",
+      "pas_avant": "2029-02-21",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_reconnaitre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/75-cm2-droite-segment/eleveai-maths-margo-da-cm2-droite-segment-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/75-cm2-droite-segment/eleveai-maths-margo-da-cm2-droite-segment-paysage-miniature.png",
+      "titre": "Les traits de la dessinatrice : droite, segment, demi-droite — Ti Margo — épisode 75 · Maths CM2",
+      "accroche": "Mei est dessinatrice de bandes dessinées : elle invente des histoires et les dessine, case par case. Dans sa case, il y a des traits droits partout !\n\nDans cette vidéo :\n• un segment [EF] a deux extrémités : il commence en E et s'arrête en F\n• une demi-droite [EF) a une seule origine, E, et continue sans fin\n• une droite (EF) continue sans fin des deux côtés\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple\n\n🦎 Épisode 75 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les traits de la dessinatrice"
+        ],
+        [
+          "00:20",
+          "La demi-droite [EF) : 1 origine"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droite",
+        "segment",
+        "demi-droite",
+        "extrémité",
+        "origine",
+        "notation",
+        "dessinatrice",
+        "bande dessinée",
+        "slackline",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Mei dessine la lumière d'un phare : elle part du point S, passe par le point T, et continue sans fin. Qu'est-ce que c'est ?",
+          "choix": [
+            "la droite (ST)",
+            "la demi-droite [ST)",
+            "le segment [ST]"
+          ],
+          "reponse": 1,
+          "explication": "Elle a une origine, le point S, et elle continue d'un seul côté : c'est une demi-droite. A continuerait des deux côtés, et C s'arrêterait au point T !"
+        },
+        {
+          "t": "01:24",
+          "question": "Le bord d'une fenêtre commence au point M et s'arrête au point N. Comment l'écrire ?",
+          "choix": [
+            "(MN)",
+            "[MN)",
+            "[MN]"
+          ],
+          "reponse": 2,
+          "explication": "Un crochet veut dire : le trait s'arrête ici. Le segment s'arrête des deux côtés, donc deux crochets ! A, avec deux parenthèses, c'est une droite, et B, avec une seule parenthèse, une demi-droite."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-droite-segment-short",
+      "pas_avant": "2029-02-21",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-droite-segment",
+      "fichier": "cm2/maths/ti-margo/75-cm2-droite-segment/eleveai-maths-margo-da-cm2-droite-segment-short.mp4",
+      "miniature": "cm2/maths/ti-margo/75-cm2-droite-segment/eleveai-maths-margo-da-cm2-droite-segment-short-miniature.png",
+      "titre": "La slackline : droite, segment, demi-droite — CM2 #Shorts",
+      "accroche": "Je marche sur une slackline : une sangle bien tendue entre deux arbres !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la lumière de ma lampe frontale part d'un point, et file tout droit, sans fin. Segment, droite ou demi-droite ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm2",
+      "tags": [
+        "droite",
+        "segment",
+        "demi-droite",
+        "extrémité",
+        "origine",
+        "notation",
+        "dessinatrice",
+        "bande dessinée",
+        "slackline",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je marche sur une slackline : une sangle bien tendue entre deux arbres ! Ma sangle est bien droite, et elle s'arrête aux deux arbres. Elle ressemble à quoi ?",
+          "choix": [
+            "un segment",
+            "une droite",
+            "une demi-droite"
+          ],
+          "reponse": 0,
+          "explication": "Elle a deux extrémités, une à chaque arbre : c'est un segment. B, une droite, traverserait les arbres sans jamais s'arrêter, et C, une demi-droite, ne s'arrêterait que d'un côté."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-paralleles",
+      "pas_avant": "2029-02-22",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_parallele",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/76-cm2-paralleles/eleveai-maths-margo-da-cm2-paralleles-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/76-cm2-paralleles/eleveai-maths-margo-da-cm2-paralleles-paysage-miniature.png",
+      "titre": "Les rails du conducteur de tramway : droites parallèles — Ti Margo — épisode 76 · Maths CM2",
+      "accroche": "Ousmane conduit un tramway : il transporte les passagers, d'arrêt en arrêt, et respecte les feux. Devant lui, deux rails filent tout droit, l'un à côté de l'autre.\n\nDans cette vidéo :\n• deux droites parallèles gardent toujours le même écart : elles ne se coupent jamais\n• une droite continue hors de la feuille : un écart qui diminue, et elles finiront par se couper\n• pour vérifier, je mesure l'écart à plusieurs endroits, la règle bien à angle droit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_parallele&display=simple\n\n🦎 Épisode 76 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rails du conducteur de tramway"
+        ],
+        [
+          "00:19",
+          "Des droites parallèles"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droites parallèles",
+        "parallèles",
+        "écart",
+        "ne se coupent jamais",
+        "conducteur de tramway",
+        "tramway",
+        "rails",
+        "gymnastique",
+        "barres parallèles",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "On vient de poser deux rails tout droits, côte à côte. Que faut-il mesurer pour savoir s'ils sont parallèles ?",
+          "choix": [
+            "l'écart, à plusieurs endroits",
+            "la longueur des rails",
+            "la largeur d'un rail"
+          ],
+          "reponse": 0,
+          "explication": "Je mesure l'écart au début, puis plus loin : s'il est le même, les rails sont parallèles. B : un rail long et un rail court peuvent être parallèles. Et C ne dit rien de l'écart entre les deux rails."
+        },
+        {
+          "t": "01:21",
+          "question": "Sur un plan, deux droites ne se touchent pas. L'écart entre elles est de 4 cm à gauche, et de 3 cm à droite. Sont-elles parallèles ?",
+          "choix": [
+            "oui, elles ne se touchent pas",
+            "non, elles se couperont plus loin",
+            "oui, elles sont bien droites"
+          ],
+          "reponse": 1,
+          "explication": "L'écart diminue : si je prolonge les deux droites, elles finissent par se couper. A oublie qu'une droite continue en dehors de la feuille, et C : deux droites bien droites peuvent quand même se couper."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-paralleles-short",
+      "pas_avant": "2029-02-22",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_parallele",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-paralleles",
+      "fichier": "cm2/maths/ti-margo/76-cm2-paralleles/eleveai-maths-margo-da-cm2-paralleles-short.mp4",
+      "miniature": "cm2/maths/ti-margo/76-cm2-paralleles/eleveai-maths-margo-da-cm2-paralleles-short-miniature.png",
+      "titre": "Les barres parallèles : droites parallèles — CM2 #Shorts",
+      "accroche": "En gymnastique, je me balance entre deux barres. On les appelle : les barres parallèles !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans un rectangle, combien y a-t-il de paires de côtés parallèles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_parallele&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm2",
+      "tags": [
+        "droites parallèles",
+        "parallèles",
+        "écart",
+        "ne se coupent jamais",
+        "conducteur de tramway",
+        "tramway",
+        "rails",
+        "gymnastique",
+        "barres parallèles",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "En gymnastique, je me balance entre deux barres. On les appelle : les barres parallèles ! Pourquoi dit-on que ces barres sont parallèles ?",
+          "choix": [
+            "elles ont la même longueur",
+            "elles ont la même couleur",
+            "elles gardent le même écart"
+          ],
+          "reponse": 2,
+          "explication": "D'un bout à l'autre, l'écart ne change pas : elles sont parallèles. A : même si j'en coupais une plus courte, elles resteraient parallèles ! Et B : la couleur ne dit rien de l'écart."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-perpendiculaires",
+      "pas_avant": "2029-02-23",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_perpendiculaire",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/77-cm2-perpendiculaires/eleveai-maths-margo-da-cm2-perpendiculaires-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/77-cm2-perpendiculaires/eleveai-maths-margo-da-cm2-perpendiculaires-paysage-miniature.png",
+      "titre": "Les rues du livreur de pizzas : droites perpendiculaires — Ti Margo — épisode 77 · Maths CM2",
+      "accroche": "Théo est livreur de pizzas : il les prend toutes chaudes à la sortie du four, et les apporte en scooter. Sur son plan, les rues sont des droites, et elles se coupent à chaque carrefour.\n\nDans cette vidéo :\n• deux droites sécantes se coupent en un point\n• si elles se coupent à angle droit, elles sont perpendiculaires : l'équerre colle dans le coin\n• un coin du carrefour est droit ? Alors les quatre coins sont droits, même quand les rues sont penchées\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple\n\n🦎 Épisode 77 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rues du livreur de pizzas"
+        ],
+        [
+          "00:10",
+          "Des droites sécantes"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:58",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droites perpendiculaires",
+        "perpendiculaires",
+        "sécantes",
+        "angle droit",
+        "équerre",
+        "livreur de pizzas",
+        "carrefour",
+        "rugby",
+        "poteaux de rugby",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "La rue du Stade et la rue du Marché se coupent, mais l'équerre ne colle pas dans le coin. Comment sont ces deux rues ?",
+          "choix": [
+            "perpendiculaires",
+            "parallèles",
+            "sécantes, mais pas perpendiculaires"
+          ],
+          "reponse": 2,
+          "explication": "Elles se coupent, donc elles sont sécantes. Mais l'angle n'est pas droit : A est faux. Et B : des rues parallèles ne se couperaient jamais !"
+        },
+        {
+          "t": "01:17",
+          "question": "Deux rues sont penchées sur le plan, et l'équerre, penchée elle aussi, colle à leur croisement. Sont-elles perpendiculaires ?",
+          "choix": [
+            "oui, l'angle est droit",
+            "non, elles sont penchées",
+            "non, l'une devrait être couchée"
+          ],
+          "reponse": 0,
+          "explication": "Je tourne le plan : l'angle droit ne change pas ! B et C se trompent : penchées ou pas, deux droites sont perpendiculaires dès qu'elles se coupent à angle droit."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-perpendiculaires-short",
+      "pas_avant": "2029-02-23",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_perpendiculaire",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-perpendiculaires",
+      "fichier": "cm2/maths/ti-margo/77-cm2-perpendiculaires/eleveai-maths-margo-da-cm2-perpendiculaires-short.mp4",
+      "miniature": "cm2/maths/ti-margo/77-cm2-perpendiculaires/eleveai-maths-margo-da-cm2-perpendiculaires-short-miniature.png",
+      "titre": "Les poteaux de rugby : droites perpendiculaires — CM2 #Shorts",
+      "accroche": "Avant de tirer, je regarde les poteaux de rugby : deux grands poteaux, et une barre entre les deux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : les deux grands poteaux, entre eux, sont-ils parallèles ou perpendiculaires ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm2",
+      "tags": [
+        "droites perpendiculaires",
+        "perpendiculaires",
+        "sécantes",
+        "angle droit",
+        "équerre",
+        "livreur de pizzas",
+        "carrefour",
+        "rugby",
+        "poteaux de rugby",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Avant de tirer, je regarde les poteaux de rugby : deux grands poteaux, et une barre entre les deux. L'équerre colle dans le coin, entre la barre et un poteau. Comment sont-ils tous les deux ?",
+          "choix": [
+            "parallèles",
+            "perpendiculaires",
+            "alignés"
+          ],
+          "reponse": 1,
+          "explication": "La barre touche le poteau en formant un angle droit : ils sont perpendiculaires. A : des parallèles ne se toucheraient jamais, et C : alignés, ils seraient sur une même ligne, sans faire de coin."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-tracer-droites",
+      "pas_avant": "2029-02-24",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_tracer",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/78-cm2-tracer-droites/eleveai-maths-margo-da-cm2-tracer-droites-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/78-cm2-tracer-droites/eleveai-maths-margo-da-cm2-tracer-droites-paysage-miniature.png",
+      "titre": "La marelle de la maîtresse : tracer des droites — Ti Margo — épisode 78 · Maths CM2",
+      "accroche": "Claire est maîtresse d'école : elle fait la classe, corrige les cahiers et surveille la récréation. Aujourd'hui, elle trace une grande marelle dans la cour, avec une règle et une équerre !\n\nDans cette vidéo :\n• une perpendiculaire : un côté de l'angle droit de l'équerre sur la ligne, je glisse jusqu'au point, et je trace\n• une parallèle : je cale la règle contre l'équerre, puis je fais glisser l'équerre le long de la règle\n• la règle ne bouge pas : elle sert de rail\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_tracer&display=simple\n\n🦎 Épisode 78 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La marelle de la maîtresse"
+        ],
+        [
+          "00:11",
+          "Tracer une perpendiculaire"
+        ],
+        [
+          "00:23",
+          "Caler la règle contre l'équerre"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer une perpendiculaire",
+        "tracer une parallèle",
+        "équerre",
+        "règle",
+        "maîtresse d'école",
+        "marelle",
+        "balle au prisonnier",
+        "cour de récréation",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Claire veut la perpendiculaire à une ligne, qui passe par le point F. Le point F est au-dessus de la ligne. Comment placer l'angle droit de l'équerre ?",
+          "choix": [
+            "son coin sur le point F",
+            "un côté sur la ligne, l'autre passe par F",
+            "au bout de la ligne"
+          ],
+          "reponse": 1,
+          "explication": "Un côté sur la ligne, l'autre qui passe par F : l'angle droit se forme sur la ligne, là où les deux droites se coupent. A met l'angle droit au mauvais endroit, et C oublie le point F !"
+        },
+        {
+          "t": "01:28",
+          "question": "Pour tracer une parallèle, l'équerre glisse le long de la règle. Et la règle, que fait-elle ?",
+          "choix": [
+            "elle ne bouge plus",
+            "elle glisse avec l'équerre",
+            "je l'enlève"
+          ],
+          "reponse": 0,
+          "explication": "La règle sert de rail : je la tiens bien fort, et seule l'équerre glisse. Avec B, la règle bouge, et avec C, il n'y a plus de rail : la ligne part de travers !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-tracer-droites-short",
+      "pas_avant": "2029-02-24",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_tracer",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-tracer-droites",
+      "fichier": "cm2/maths/ti-margo/78-cm2-tracer-droites/eleveai-maths-margo-da-cm2-tracer-droites-short.mp4",
+      "miniature": "cm2/maths/ti-margo/78-cm2-tracer-droites/eleveai-maths-margo-da-cm2-tracer-droites-short-miniature.png",
+      "titre": "La balle au prisonnier : tracer des droites — CM2 #Shorts",
+      "accroche": "Je trace mon terrain de balle au prisonnier. Il me faut une ligne parallèle à la ligne du fond, à 5 m !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quels sont les deux instruments pour tracer une parallèle sur ton cahier ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_tracer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm2",
+      "tags": [
+        "tracer une perpendiculaire",
+        "tracer une parallèle",
+        "équerre",
+        "règle",
+        "maîtresse d'école",
+        "marelle",
+        "balle au prisonnier",
+        "cour de récréation",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je trace mon terrain de balle au prisonnier. Il me faut une ligne parallèle à la ligne du fond, à 5 m ! À un bout de la ligne du fond, j'ai mesuré 5 m, bien à angle droit, et j'ai marqué un point. Et maintenant ?",
+          "choix": [
+            "je trace à l'œil",
+            "je mesure la ligne du fond",
+            "je mesure 5 m à l'autre bout"
+          ],
+          "reponse": 2,
+          "explication": "5 m d'un côté, 5 m de l'autre : le même écart ! Je relie les deux points, et ma ligne est parallèle. A : à l'œil, la ligne part de travers, et B : la longueur de la ligne du fond ne donne pas l'écart."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-droites-defi",
+      "pas_avant": "2029-02-25",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/79-cm2-droites-defi/eleveai-maths-margo-da-cm2-droites-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/79-cm2-droites-defi/eleveai-maths-margo-da-cm2-droites-defi-paysage-miniature.png",
+      "titre": "Les allées de la directrice de supermarché : un défi de droites — Ti Margo — épisode 79 · Maths CM2",
+      "accroche": "Nora est directrice de supermarché : elle organise le travail de l'équipe et veille sur les rayons. Elle change les allées de place, et elle dessine le nouveau plan.\n\nDans cette vidéo :\n• dans un défi, je dessine, je code tout ce que je sais, puis je regarde\n• deux droites parallèles à une même droite sont parallèles entre elles\n• deux droites perpendiculaires à une même droite sont parallèles entre elles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_defi&display=simple\n\n🦎 Épisode 79 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les allées de la directrice de supermarché"
+        ],
+        [
+          "00:10",
+          "Dessiner, coder, regarder"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi sur les droites",
+        "parallèles",
+        "perpendiculaires",
+        "coder une figure",
+        "directrice de supermarché",
+        "supermarché",
+        "plan",
+        "course à pied",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Les allées 1 et 2 sont parallèles. Le grand passage est perpendiculaire à l'allée 1. Comment sont le grand passage et l'allée 2 ?",
+          "choix": [
+            "parallèles",
+            "on ne peut pas savoir",
+            "perpendiculaires"
+          ],
+          "reponse": 2,
+          "explication": "Je prolonge le grand passage : l'allée 2 a la même direction que l'allée 1, et l'équerre colle encore. Ils sont perpendiculaires ! A : le grand passage coupe l'allée 2, il ne lui est pas parallèle. Et B : le dessin codé suffit pour savoir."
+        },
+        {
+          "t": "01:21",
+          "question": "L'allée des jus est perpendiculaire au grand passage. L'allée des pains aussi. Comment sont ces deux allées entre elles ?",
+          "choix": [
+            "perpendiculaires",
+            "parallèles",
+            "sécantes"
+          ],
+          "reponse": 1,
+          "explication": "Elles partent toutes les deux bien droit du grand passage : l'écart reste le même, elles sont parallèles ! A répète le mot « perpendiculaire » sans faire le dessin. Et C : elles ne se coupent jamais."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-droites-defi-short",
+      "pas_avant": "2029-02-25",
+      "notionId": "droite",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "droite_defi",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-droites-defi",
+      "fichier": "cm2/maths/ti-margo/79-cm2-droites-defi/eleveai-maths-margo-da-cm2-droites-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/79-cm2-droites-defi/eleveai-maths-margo-da-cm2-droites-defi-short-miniature.png",
+      "titre": "La course en ville : un défi de droites — CM2 #Shorts",
+      "accroche": "Je cours dans les rues de la ville, et à chaque carrefour, je tourne à angle droit !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je tourne encore une fois à angle droit, dans la rue 4. Est-elle parallèle ou perpendiculaire à la rue 1 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=droite&microId=droite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm2",
+      "tags": [
+        "défi sur les droites",
+        "parallèles",
+        "perpendiculaires",
+        "coder une figure",
+        "directrice de supermarché",
+        "supermarché",
+        "plan",
+        "course à pied",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je cours dans les rues de la ville, et à chaque carrefour, je tourne à angle droit ! La rue 2 est perpendiculaire à la rue 1. La rue 3 est perpendiculaire à la rue 2. Comment sont la rue 1 et la rue 3 ?",
+          "choix": [
+            "parallèles",
+            "perpendiculaires",
+            "sécantes"
+          ],
+          "reponse": 0,
+          "explication": "La rue 1 et la rue 3 sont toutes les deux perpendiculaires à la rue 2 : elles sont parallèles entre elles ! B et C se trompent : elles ne se coupent jamais."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angle",
+      "pas_avant": "2029-02-26",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_reconnaitre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/80-cm2-angle/eleveai-maths-margo-da-cm2-angle-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/80-cm2-angle/eleveai-maths-margo-da-cm2-angle-paysage-miniature.png",
+      "titre": "Les pas de la danseuse : reconnaître un angle — Ti Margo — épisode 80 · Maths CM2",
+      "accroche": "Inaya est danseuse : chaque jour, elle répète ses pas devant le miroir. Elle lève une jambe bien tendue : entre ses deux jambes, je vois un angle !\n\nDans cette vidéo :\n• un angle, ce sont deux demi-droites qui partent du même point\n• ce point s'appelle le sommet, et les deux demi-droites, les côtés\n• l'angle, c'est l'ouverture, pas la longueur des côtés\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_reconnaitre&display=simple\n\n🦎 Épisode 80 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pas de la danseuse"
+        ],
+        [
+          "00:12",
+          "Qu'est-ce qu'un angle ?"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle",
+        "sommet",
+        "côtés",
+        "demi-droites",
+        "ouverture",
+        "danseuse",
+        "danse",
+        "homard",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Inaya lève une jambe : ses deux jambes tendues forment un angle. Où est le sommet de cet angle ?",
+          "choix": [
+            "à la hanche",
+            "au bout du pied",
+            "au genou"
+          ],
+          "reponse": 0,
+          "explication": "Les deux jambes partent de la hanche : c'est le sommet. B et C : le bout du pied et le genou sont sur un côté de l'angle, mais les deux côtés ne s'y rejoignent pas !"
+        },
+        {
+          "t": "01:12",
+          "question": "Inaya écarte encore plus les jambes. Qu'est-ce qui devient plus grand ?",
+          "choix": [
+            "la longueur de ses jambes",
+            "le sommet",
+            "l'angle"
+          ],
+          "reponse": 2,
+          "explication": "Les côtés s'écartent, donc l'angle grandit. A : ses jambes n'ont pas poussé ! Et B : le sommet n'est qu'un point, et un point ne grandit pas."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angle-short",
+      "pas_avant": "2029-02-26",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-angle",
+      "fichier": "cm2/maths/ti-margo/80-cm2-angle/eleveai-maths-margo-da-cm2-angle-short.mp4",
+      "miniature": "cm2/maths/ti-margo/80-cm2-angle/eleveai-maths-margo-da-cm2-angle-short-miniature.png",
+      "titre": "La pince du homard : reconnaître un angle — CM2 #Shorts",
+      "accroche": "Ce homard ouvre sa grosse pince. Attention à mes doigts : je vois un angle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trouve autour de toi un objet qui s'ouvre et qui forme un angle. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "angle",
+        "sommet",
+        "côtés",
+        "demi-droites",
+        "ouverture",
+        "danseuse",
+        "danse",
+        "homard",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Ce homard ouvre sa grosse pince. Attention à mes doigts : je vois un angle ! Les deux bords de sa pince forment un angle. De quoi est-il fait ?",
+          "choix": [
+            "deux droites parallèles",
+            "deux demi-droites de même origine",
+            "un seul segment"
+          ],
+          "reponse": 1,
+          "explication": "Les deux demi-droites partent du même point : le sommet ! A : deux droites parallèles ne se rejoignent jamais, elles ne forment pas d'angle. Et C : avec un seul trait, il n'y a pas d'ouverture."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angle-droit",
+      "pas_avant": "2029-02-27",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_droit",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/81-cm2-angle-droit/eleveai-maths-margo-da-cm2-angle-droit-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/81-cm2-angle-droit/eleveai-maths-margo-da-cm2-angle-droit-paysage-miniature.png",
+      "titre": "Les meubles de l'installateur de cuisines : l'angle droit — Ti Margo — épisode 81 · Maths CM2",
+      "accroche": "Marco est installateur de cuisines : il monte les meubles, pose les plans de travail et branche l'évier. Avant de poser un meuble dans un coin, il vérifie que les deux murs forment un angle droit.\n\nDans cette vidéo :\n• je pose l'équerre dans le coin, sommet contre sommet : si elle colle aux deux côtés, l'angle est droit\n• un angle droit mesure toujours 90°\n• sans équerre, le coin d'une feuille de papier fait l'affaire\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_droit&display=simple\n\n🦎 Épisode 81 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les meubles de l'installateur de cuisines"
+        ],
+        [
+          "00:11",
+          "L'équerre dans le coin"
+        ],
+        [
+          "00:21",
+          "Un angle droit : 90°"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle droit",
+        "90°",
+        "équerre",
+        "coin de feuille",
+        "installateur de cuisines",
+        "cuisine",
+        "but de foot",
+        "football",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "L'équerre est au fond du coin : elle colle au premier mur, mais le deuxième mur s'écarte. Comment est cet angle ?",
+          "choix": [
+            "il est droit",
+            "il est plus grand que l'angle droit",
+            "il est plus petit que l'angle droit"
+          ],
+          "reponse": 1,
+          "explication": "Il reste de la place entre l'équerre et le deuxième mur : l'angle est plus ouvert que l'équerre, donc plus grand que l'angle droit. A : s'il était droit, l'équerre collerait des deux côtés. Et C : plus petit, l'équerre ne rentrerait pas jusqu'au fond."
+        },
+        {
+          "t": "01:22",
+          "question": "Marco a oublié son équerre. Que peut-il prendre pour vérifier un angle droit ?",
+          "choix": [
+            "un verre rond",
+            "une ficelle",
+            "le coin d'une feuille de papier"
+          ],
+          "reponse": 2,
+          "explication": "Le coin d'une feuille est un angle droit : il remplace l'équerre ! A : un verre rond n'a pas de coin, et B : une ficelle, toute seule, se tord."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angle-droit-short",
+      "pas_avant": "2029-02-27",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_droit",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-angle-droit",
+      "fichier": "cm2/maths/ti-margo/81-cm2-angle-droit/eleveai-maths-margo-da-cm2-angle-droit-short.mp4",
+      "miniature": "cm2/maths/ti-margo/81-cm2-angle-droit/eleveai-maths-margo-da-cm2-angle-droit-short-miniature.png",
+      "titre": "Le but en branches : l'angle droit — CM2 #Shorts",
+      "accroche": "J'ai fabriqué un but de foot avec trois branches. Je veux des coins bien droits !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'angles droits vois-tu sur une porte rectangulaire ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_droit&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "angle droit",
+        "90°",
+        "équerre",
+        "coin de feuille",
+        "installateur de cuisines",
+        "cuisine",
+        "but de foot",
+        "football",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai fabriqué un but de foot avec trois branches. Je veux des coins bien droits ! Le coin de ma feuille colle parfaitement dans le coin du but. Combien mesure cet angle ?",
+          "choix": [
+            "90°",
+            "180°",
+            "45°"
+          ],
+          "reponse": 0,
+          "explication": "C'est un angle droit : il mesure 90°. B, 180°, c'est le double, et C, 45°, c'est la moitié !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-nommer-angle",
+      "pas_avant": "2029-02-28",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_notation",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/82-cm2-nommer-angle/eleveai-maths-margo-da-cm2-nommer-angle-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/82-cm2-nommer-angle/eleveai-maths-margo-da-cm2-nommer-angle-paysage-miniature.png",
+      "titre": "Les virages du pilote d'avion : nommer un angle — Ti Margo — épisode 82 · Maths CM2",
+      "accroche": "Hugo est pilote d'avion : il prépare son vol, fait décoller l'avion et le pose en douceur. Sur sa carte, il décolle du point R, il tourne au point S, et il atterrit au point T.\n\nDans cette vidéo :\n• l'avion tourne au point S : c'est le sommet de l'angle\n• un angle s'écrit avec trois lettres et un chapeau, le sommet au milieu : l'angle RŜT\n• je peux lire dans les deux sens : le sommet reste au milieu, c'est le même angle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_notation&display=simple\n\n🦎 Épisode 82 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les virages du pilote d'avion"
+        ],
+        [
+          "00:11",
+          "Le sommet : S"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nommer un angle",
+        "notation",
+        "trois lettres",
+        "chapeau",
+        "sommet",
+        "pilote d'avion",
+        "avion",
+        "Grande Ourse",
+        "étoiles",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Hugo décolle de E, il tourne en F, et il atterrit en G. Comment s'écrit l'angle de son virage ?",
+          "choix": [
+            "EĜF",
+            "FÊG",
+            "EF̂G"
+          ],
+          "reponse": 2,
+          "explication": "L'avion tourne en F : le sommet F doit être au milieu, EF̂G. A met G au milieu, et B met E au milieu : ce ne sont pas les points du virage !"
+        },
+        {
+          "t": "01:15",
+          "question": "Voici l'angle KL̂N : son sommet est L, et ses côtés vont vers K et vers N. Quel autre nom peut-on lui donner ?",
+          "choix": [
+            "NL̂K",
+            "LK̂N",
+            "KN̂L"
+          ],
+          "reponse": 0,
+          "explication": "L'avion fait la route dans l'autre sens : N, L, K. Le virage est le même, et le sommet L reste au milieu. Dans B et dans C, le sommet a changé !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-nommer-angle-short",
+      "pas_avant": "2029-02-28",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_notation",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-nommer-angle",
+      "fichier": "cm2/maths/ti-margo/82-cm2-nommer-angle/eleveai-maths-margo-da-cm2-nommer-angle-short.mp4",
+      "miniature": "cm2/maths/ti-margo/82-cm2-nommer-angle/eleveai-maths-margo-da-cm2-nommer-angle-short-miniature.png",
+      "titre": "La Grande Ourse : nommer un angle — CM2 #Shorts",
+      "accroche": "Regarde la Grande Ourse : on dirait une casserole ! J'ai donné des lettres à trois de ses étoiles : D, M et P.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : donne un autre nom à l'angle DM̂P. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_notation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "nommer un angle",
+        "notation",
+        "trois lettres",
+        "chapeau",
+        "sommet",
+        "pilote d'avion",
+        "avion",
+        "Grande Ourse",
+        "étoiles",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Regarde la Grande Ourse : on dirait une casserole ! J'ai donné des lettres à trois de ses étoiles : D, M et P. Je dessine l'angle DM̂P. Quelle étoile est le sommet ?",
+          "choix": [
+            "l'étoile D",
+            "l'étoile M",
+            "l'étoile P"
+          ],
+          "reponse": 1,
+          "explication": "Dans DM̂P, la lettre du milieu, c'est M : voilà le sommet ! A et C : les étoiles D et P sont sur les côtés."
+        }
+      ],
+      "centres": [
+        "transports",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-comparer-angles",
+      "pas_avant": "2029-03-01",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_comparer_sans_mesure",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/83-cm2-comparer-angles/eleveai-maths-margo-da-cm2-comparer-angles-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/83-cm2-comparer-angles/eleveai-maths-margo-da-cm2-comparer-angles-paysage-miniature.png",
+      "titre": "Les cols de la styliste : comparer des angles — Ti Margo — épisode 83 · Maths CM2",
+      "accroche": "Fatou est styliste : elle dessine des vêtements et choisit les tissus. Aujourd'hui, elle compare des cols en V : chaque col forme un angle !\n\nDans cette vidéo :\n• pour comparer deux angles, je regarde l'ouverture : le plus ouvert est le plus grand\n• trop juste à l'œil ? Je recopie un angle sur un calque, et je le pose sur l'autre : sommet sur sommet, un côté sur un côté\n• la longueur des côtés ne compte pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_comparer_sans_mesure&display=simple\n\n🦎 Épisode 83 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cols de la styliste"
+        ],
+        [
+          "00:12",
+          "Regarder l'ouverture"
+        ],
+        [
+          "00:28",
+          "Sommet sur sommet"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des angles",
+        "angle",
+        "ouverture",
+        "papier calque",
+        "superposer",
+        "styliste",
+        "col en V",
+        "héron",
+        "oisillon",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Fatou pose le calque du col 1 sur le col 2 : sommet sur sommet, un côté sur un côté. L'autre côté tombe à l'intérieur du col 2. Que peut-elle dire ?",
+          "choix": [
+            "le col 1 est moins ouvert",
+            "le col 1 est plus ouvert",
+            "ils sont égaux"
+          ],
+          "reponse": 0,
+          "explication": "Le col 1 tient dans le col 2, et il reste de la place : il est moins ouvert. B : s'il était plus ouvert, le côté tomberait à l'extérieur. Et C : s'ils étaient égaux, il tomberait juste dessus !"
+        },
+        {
+          "t": "01:24",
+          "question": "Le col 3 a de longs côtés, mais il est peu ouvert. Le col 4 a des côtés courts, mais il est très ouvert. Quel est le plus grand angle ?",
+          "choix": [
+            "le col 3",
+            "le col 4",
+            "les deux angles sont égaux"
+          ],
+          "reponse": 1,
+          "explication": "Seule l'ouverture compte : si j'allonge les côtés du col 4, son angle ne change pas ! A regarde la longueur des côtés, et C oublie que le col 4 est bien plus ouvert."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-comparer-angles-short",
+      "pas_avant": "2029-03-01",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_comparer_sans_mesure",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-comparer-angles",
+      "fichier": "cm2/maths/ti-margo/83-cm2-comparer-angles/eleveai-maths-margo-da-cm2-comparer-angles-short.mp4",
+      "miniature": "cm2/maths/ti-margo/83-cm2-comparer-angles/eleveai-maths-margo-da-cm2-comparer-angles-short-miniature.png",
+      "titre": "Le héron et l'oisillon : comparer des angles — CM2 #Shorts",
+      "accroche": "Ce héron a un très long bec, à peine ouvert. Et ce petit oisillon affamé ouvre le sien tout grand !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si je prolonge les côtés d'un angle avec ma règle, est-ce que l'angle grandit ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_comparer_sans_mesure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "comparer des angles",
+        "angle",
+        "ouverture",
+        "papier calque",
+        "superposer",
+        "styliste",
+        "col en V",
+        "héron",
+        "oisillon",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ce héron a un très long bec, à peine ouvert. Et ce petit oisillon affamé ouvre le sien tout grand ! Quel bec forme le plus grand angle ?",
+          "choix": [
+            "le bec du héron",
+            "les deux sont égaux",
+            "le bec de l'oisillon"
+          ],
+          "reponse": 2,
+          "explication": "Le bec de l'oisillon est plus ouvert, donc son angle est plus grand. A : le bec du héron est plus long, mais la longueur ne compte pas ! Et B : les deux becs ne sont pas ouverts pareil."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-ajouter-angles",
+      "pas_avant": "2029-03-02",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_somme_multiple",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/84-cm2-ajouter-angles/eleveai-maths-margo-da-cm2-ajouter-angles-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/84-cm2-ajouter-angles/eleveai-maths-margo-da-cm2-ajouter-angles-paysage-miniature.png",
+      "titre": "Les caméras de l'agent de sécurité : ajouter des angles — Ti Margo — épisode 84 · Maths CM2",
+      "accroche": "Bakary est agent de sécurité : il fait des rondes et surveille un grand magasin avec des caméras. Chaque caméra voit un angle de la salle !\n\nDans cette vidéo :\n• pour ajouter deux angles, je les mets bord contre bord, avec le même sommet\n• deux fois le même angle, c'est le double ; trois fois, le triple\n• un angle plat, c'est deux angles droits\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_somme_multiple&display=simple\n\n🦎 Épisode 84 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les caméras de l'agent de sécurité"
+        ],
+        [
+          "00:12",
+          "Ajouter deux angles"
+        ],
+        [
+          "00:23",
+          "Le double, le triple"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter des angles",
+        "doubler un angle",
+        "angle droit",
+        "angle plat",
+        "agent de sécurité",
+        "caméras",
+        "snowboard",
+        "quart de tour",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Trois caméras pareilles couvrent ensemble un angle droit. Un angle plat, comme le long d'un mur tout droit, c'est deux angles droits. Combien de caméras pour un angle plat ?",
+          "choix": [
+            "5",
+            "3",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "Deux angles droits, trois caméras pour chacun : 3 × 2 = 6 caméras ! A ajoute 3 et 2, et B ne couvre qu'un seul angle droit."
+        },
+        {
+          "t": "01:20",
+          "question": "Une caméra voit un angle droit. Bakary en ajoute une autre juste à côté, bord contre bord, avec un petit angle. Que voient-elles ensemble ?",
+          "choix": [
+            "un angle droit",
+            "plus grand que l'angle droit",
+            "plus petit que l'angle droit"
+          ],
+          "reponse": 1,
+          "explication": "Un angle droit, et encore un peu : ça dépasse l'équerre, c'est plus grand que l'angle droit ! A oublie la petite caméra, et C ne regarde qu'elle."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-ajouter-angles-short",
+      "pas_avant": "2029-03-02",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_somme_multiple",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-ajouter-angles",
+      "fichier": "cm2/maths/ti-margo/84-cm2-ajouter-angles/eleveai-maths-margo-da-cm2-ajouter-angles-short.mp4",
+      "miniature": "cm2/maths/ti-margo/84-cm2-ajouter-angles/eleveai-maths-margo-da-cm2-ajouter-angles-short-miniature.png",
+      "titre": "Le snowboard : ajouter des angles — CM2 #Shorts",
+      "accroche": "En snowboard, je saute, et je tourne sur moi-même dans les airs : un tour complet, et encore un demi-tour !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si je fais deux tours complets, ça fait combien d'angles droits ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_somme_multiple&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "ajouter des angles",
+        "doubler un angle",
+        "angle droit",
+        "angle plat",
+        "agent de sécurité",
+        "caméras",
+        "snowboard",
+        "quart de tour",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "En snowboard, je saute, et je tourne sur moi-même dans les airs : un tour complet, et encore un demi-tour ! Un quart de tour, c'est un angle droit. Combien d'angles droits dans un tour et demi ?",
+          "choix": [
+            "6",
+            "3",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "Un tour complet, 4 angles droits. Un demi-tour, 2. Et 4 + 2 = 6 ! B compte les demi-tours, et C s'arrête au premier tour."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-aigu-obtus-plat",
+      "pas_avant": "2029-03-03",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_type",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/85-cm2-aigu-obtus-plat/eleveai-maths-margo-da-cm2-aigu-obtus-plat-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/85-cm2-aigu-obtus-plat/eleveai-maths-margo-da-cm2-aigu-obtus-plat-paysage-miniature.png",
+      "titre": "Le fauteuil de la dentiste : aigu, obtus ou plat — Ti Margo — épisode 85 · Maths CM2",
+      "accroche": "Salomé est dentiste : elle soigne les dents, et apprend aux enfants à bien les brosser. Son fauteuil se règle : entre l'assise et le dossier, il y a un angle qui s'ouvre et se ferme !\n\nDans cette vidéo :\n• plus petit que l'angle droit, l'angle est aigu ; plus grand, il est obtus\n• les deux côtés sur une même ligne : c'est un angle plat\n• du plus fermé au plus ouvert : aigu, droit, obtus, plat ; je compare avec le coin d'une feuille\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_type&display=simple\n\n🦎 Épisode 85 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le fauteuil de la dentiste"
+        ],
+        [
+          "00:11",
+          "Angle droit, angle aigu"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle aigu",
+        "angle obtus",
+        "angle plat",
+        "angle droit",
+        "dentiste",
+        "fauteuil",
+        "albatros",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Pour soigner une dent, Salomé incline le dossier vers l'arrière. L'angle est plus ouvert que le coin d'une feuille, mais le fauteuil n'est pas couché. Comment est cet angle ?",
+          "choix": [
+            "aigu",
+            "obtus",
+            "plat"
+          ],
+          "reponse": 1,
+          "explication": "Plus grand que l'angle droit, mais plus petit que l'angle plat : il est obtus. A : un angle aigu serait plus fermé que la feuille, et C : un angle plat serait tout couché !"
+        },
+        {
+          "t": "01:20",
+          "question": "Le bras de la lampe de la dentiste est plié. Son angle est plus fermé que le coin d'une feuille. Comment est-il ?",
+          "choix": [
+            "aigu",
+            "obtus",
+            "droit"
+          ],
+          "reponse": 0,
+          "explication": "Plus fermé que l'angle droit : il est aigu, comme une pointe. B, obtus, c'est le contraire : plus ouvert ! Et C : s'il était droit, la feuille collerait pile."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-aigu-obtus-plat-short",
+      "pas_avant": "2029-03-03",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_type",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-aigu-obtus-plat",
+      "fichier": "cm2/maths/ti-margo/85-cm2-aigu-obtus-plat/eleveai-maths-margo-da-cm2-aigu-obtus-plat-short.mp4",
+      "miniature": "cm2/maths/ti-margo/85-cm2-aigu-obtus-plat/eleveai-maths-margo-da-cm2-aigu-obtus-plat-short-miniature.png",
+      "titre": "L'albatros : aigu, obtus ou plat — CM2 #Shorts",
+      "accroche": "Voici l'albatros : ses ailes ouvertes peuvent mesurer plus de 3 m d'un bout à l'autre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écarte le pouce et l'index. Ton angle est-il aigu, droit ou obtus ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_type&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "angle aigu",
+        "angle obtus",
+        "angle plat",
+        "angle droit",
+        "dentiste",
+        "fauteuil",
+        "albatros",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici l'albatros : ses ailes ouvertes peuvent mesurer plus de 3 m d'un bout à l'autre ! Il plane, et ses deux ailes sont sur une même ligne. Quel angle forment-elles ?",
+          "choix": [
+            "un angle droit",
+            "un angle obtus",
+            "un angle plat"
+          ],
+          "reponse": 2,
+          "explication": "Les deux côtés sont sur une même ligne : c'est un angle plat. A est un piège : la ligne est droite, mais l'angle droit, c'est le coin d'une feuille ! Et B : un angle obtus est moins ouvert qu'un angle plat."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angles-defi",
+      "pas_avant": "2029-03-04",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/86-cm2-angles-defi/eleveai-maths-margo-da-cm2-angles-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/86-cm2-angles-defi/eleveai-maths-margo-da-cm2-angles-defi-paysage-miniature.png",
+      "titre": "L'horloge du chef de gare : un défi d'angles — Ti Margo — épisode 86 · Maths CM2",
+      "accroche": "Yann est chef de gare : il surveille les quais, et donne le départ des trains. Il regarde toujours la grande horloge du quai : ses deux aiguilles forment un angle !\n\nDans cette vidéo :\n• d'un nombre au suivant, un petit angle : le cadran en compte 12, tous égaux\n• 3 petits angles font un angle droit : moins, c'est aigu ; plus, c'est obtus\n• je compte du côté le plus court ; et les aiguilles sur une même ligne forment un angle plat\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_defi&display=simple\n\n🦎 Épisode 86 de Ti Margo d'EleveAI en CM2, série « Les droites et les angles ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'horloge du chef de gare"
+        ],
+        [
+          "00:11",
+          "12 petits angles égaux"
+        ],
+        [
+          "00:29",
+          "Mon repère : 3 petits angles"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:58",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi sur les angles",
+        "horloge",
+        "aiguilles",
+        "angle aigu",
+        "angle obtus",
+        "angle plat",
+        "chef de gare",
+        "éolienne",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Il est 5 h pile sur la grande horloge. Comment est l'angle entre les deux aiguilles ?",
+          "choix": [
+            "obtus",
+            "aigu",
+            "droit"
+          ],
+          "reponse": 0,
+          "explication": "De 12 à 5, je compte 5 petits angles : c'est plus que 3, donc plus grand que l'angle droit, et les aiguilles ne sont pas sur une même ligne. L'angle est obtus ! B aurait moins de 3 petits angles, et C, 3 pile."
+        },
+        {
+          "t": "01:20",
+          "question": "À quelle heure pile les deux aiguilles forment-elles un angle plat ?",
+          "choix": [
+            "à midi",
+            "à 9 h",
+            "à 6 h"
+          ],
+          "reponse": 2,
+          "explication": "À 6 h, une aiguille en haut, l'autre en bas : une même ligne, donc un angle plat. B : à 9 h, l'angle est droit. Et A : à midi, les deux aiguilles sont l'une sur l'autre !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-da-cm2-angles-defi-short",
+      "pas_avant": "2029-03-04",
+      "notionId": "angle",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "angle_defi",
+      "type": "short",
+      "renvoie_vers": "margo-da-cm2-angles-defi",
+      "fichier": "cm2/maths/ti-margo/86-cm2-angles-defi/eleveai-maths-margo-da-cm2-angles-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/86-cm2-angles-defi/eleveai-maths-margo-da-cm2-angles-defi-short-miniature.png",
+      "titre": "L'éolienne : un défi d'angles — CM2 #Shorts",
+      "accroche": "Cette éolienne a trois pales, et les trois angles entre ses pales sont égaux !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec quatre pales bien réparties, comment est chaque angle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=angle&microId=angle_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm2",
+      "tags": [
+        "défi sur les angles",
+        "horloge",
+        "aiguilles",
+        "angle aigu",
+        "angle obtus",
+        "angle plat",
+        "chef de gare",
+        "éolienne",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Cette éolienne a trois pales, et les trois angles entre ses pales sont égaux ! Trois angles égaux font un tour complet. Comment est chaque angle ?",
+          "choix": [
+            "droit",
+            "obtus",
+            "aigu"
+          ],
+          "reponse": 1,
+          "explication": "Un tour complet, c'est 4 angles droits : avec 3 angles droits, il resterait un trou ! Chaque angle est donc plus grand que l'angle droit : il est obtus. A laisse un trou, et C en laisserait un encore plus grand."
+        }
+      ],
+      "centres": [
+        "transports",
+        "nature-ecologie"
+      ]
     }
   ]
 }

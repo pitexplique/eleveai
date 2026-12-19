@@ -11711,5 +11711,310 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-da-cm2-droite-segment-short": {
+    "question": [
+      "Une sangle tendue",
+      "entre deux arbres :"
+    ],
+    "accroche": "C'EST QUOI ?",
+    "calcul": [
+      [
+        "un segment ?",
+        "jaune",
+        85
+      ],
+      [
+        "une droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "une demi-droite ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-paralleles-short": {
+    "question": [
+      "Deux barres",
+      "parallèles :"
+    ],
+    "accroche": "POURQUOI ?",
+    "calcul": [
+      [
+        "même longueur ?",
+        "jaune",
+        85
+      ],
+      [
+        "même couleur ?",
+        "jaune",
+        85
+      ],
+      [
+        "même écart ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-perpendiculaires-short": {
+    "question": [
+      "La barre",
+      "et le poteau :"
+    ],
+    "accroche": "COMMENT SONT-ILS ?",
+    "calcul": [
+      [
+        "parallèles ?",
+        "jaune",
+        85
+      ],
+      [
+        "perpendiculaires ?",
+        "jaune",
+        85
+      ],
+      [
+        "alignés ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-tracer-droites-short": {
+    "question": [
+      "Une parallèle",
+      "à 5 m de la ligne :"
+    ],
+    "accroche": "ET MAINTENANT ?",
+    "calcul": [
+      [
+        "à l'œil ?",
+        "jaune",
+        85
+      ],
+      [
+        "la ligne du fond ?",
+        "jaune",
+        85
+      ],
+      [
+        "5 m à l'autre bout ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-droites-defi-short": {
+    "question": [
+      "Je tourne 2 fois",
+      "à angle droit :"
+    ],
+    "accroche": "RUES 1 ET 3 ?",
+    "calcul": [
+      [
+        "parallèles ?",
+        "jaune",
+        85
+      ],
+      [
+        "perpendiculaires ?",
+        "jaune",
+        85
+      ],
+      [
+        "sécantes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-angle-short": {
+    "question": [
+      "La pince du homard",
+      "forme un angle :"
+    ],
+    "accroche": "IL EST FAIT DE QUOI ?",
+    "calcul": [
+      [
+        "droites parallèles ?",
+        "jaune",
+        85
+      ],
+      [
+        "deux demi-droites ?",
+        "jaune",
+        85
+      ],
+      [
+        "un seul segment ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-angle-droit-short": {
+    "question": [
+      "Le coin de ma feuille",
+      "colle dans le coin :"
+    ],
+    "accroche": "COMBIEN DE DEGRÉS ?",
+    "calcul": [
+      [
+        "90° ?",
+        "jaune",
+        110
+      ],
+      [
+        "180° ?",
+        "jaune",
+        110
+      ],
+      [
+        "45° ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche",
+    "margo": [
+      290,
+      1010,
+      450
+    ]
+  },
+  "margo-da-cm2-nommer-angle-short": {
+    "question": [
+      "Les étoiles D, M, P",
+      "forment un angle :"
+    ],
+    "accroche": "QUEL SOMMET ?",
+    "calcul": [
+      [
+        "l'étoile D ?",
+        "jaune",
+        85
+      ],
+      [
+        "l'étoile M ?",
+        "jaune",
+        85
+      ],
+      [
+        "l'étoile P ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-comparer-angles-short": {
+    "question": [
+      "Un long bec",
+      "et un petit bec :"
+    ],
+    "accroche": "LE PLUS GRAND ANGLE ?",
+    "calcul": [
+      [
+        "le bec du héron ?",
+        "jaune",
+        85
+      ],
+      [
+        "les deux sont égaux ?",
+        "jaune",
+        85
+      ],
+      [
+        "le bec de l'oisillon ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-ajouter-angles-short": {
+    "question": [
+      "1 tour",
+      "+ 1 demi-tour :"
+    ],
+    "accroche": "COMBIEN D'ANGLES DROITS ?",
+    "calcul": [
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-aigu-obtus-plat-short": {
+    "question": [
+      "Deux ailes",
+      "sur une même ligne :"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "un angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle obtus ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle plat ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-da-cm2-angles-defi-short": {
+    "question": [
+      "3 angles égaux",
+      "font un tour :"
+    ],
+    "accroche": "COMMENT EST CHACUN ?",
+    "calcul": [
+      [
+        "droit ?",
+        "jaune",
+        110
+      ],
+      [
+        "obtus ?",
+        "jaune",
+        110
+      ],
+      [
+        "aigu ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
