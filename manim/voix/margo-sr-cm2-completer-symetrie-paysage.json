@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yasmine est réalisatrice de dessins animés. Elle dessine la moitié du visage d'un robot, puis elle complète l'autre moitié par symétrie !",
+  "01-compter": "Pour chaque point, je compte les carreaux jusqu'à l'axe. Ce coin est à trois carreaux à gauche : son symétrique sera à trois carreaux à droite, sur la même ligne.",
+  "02-relier": "Je fais pareil pour chaque coin, puis je relie les points dans le même ordre. L'autre moitié apparaît !",
+  "03-verifier": "Pour vérifier, je plie le long de l'axe : les deux moitiés doivent se superposer.",
+  "04-question": "Question ! L'œil gauche est à deux carreaux de l'axe. Où dessiner l'œil droit ? A : en E, à quatre carreaux. B : en F, à deux carreaux, sur la même ligne. C : en G, à deux carreaux, une ligne plus haut. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Même distance de l'axe, et même ligne : F . E est à quatre carreaux, et G est monté d'une ligne : le robot loucherait !",
+  "05-question": "Question ! À gauche, l'antenne part vers la gauche, en montant. Comment part l'antenne symétrique, de l'autre côté ? A : vers la droite, en montant. B : vers la gauche, en montant. C : vers la droite, en descendant. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dans le miroir de l'axe, la gauche devient la droite, mais le haut reste en haut. B a recopié l'antenne sans la retourner, et C l'a fait descendre !",
+  "06-appris": "Pour compléter par symétrie, je compte les carreaux jusqu'à l'axe, je reporte de l'autre côté sur la même ligne, puis je relie dans le même ordre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

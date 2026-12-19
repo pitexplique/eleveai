@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Naël crée des jeux vidéo. Dans son nouveau jeu, il cache des figures, et le joueur doit les trouver !",
+  "01-methode": "Dans un défi de figures, je lis les codes, je vérifie chaque propriété, et je compte sans rien oublier.",
+  "02-exemple": "Un exemple ! Je coupe ce rectangle par une diagonale : j'obtiens deux triangles, et chacun a un angle droit.",
+  "03-grands": "Avec les deux diagonales du carré, je vois quatre petits triangles. Mais attention : il y a aussi de grands triangles, faits de deux petits !",
+  "04-question": "Question ! Dans ce carré coupé par ses deux diagonales, combien y a-t-il de triangles en tout ? A : six. B : quatre. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre petits triangles, et quatre grands, chacun fait de deux petits : huit en tout. B oublie les grands, et A en oublie deux !",
+  "05-question": "Question ! Devinette du jeu : je suis un quadrilatère. Mes diagonales ont la même longueur, et elles se coupent à angle droit. Qui suis-je ? A : un losange. B : un carré. C : un rectangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Des diagonales de même longueur : c'est un rectangle. Des diagonales perpendiculaires : c'est un losange. Les deux à la fois : c'est un carré !",
+  "06-appris": "Dans un défi de figures, je lis les codes, je vérifie toutes les propriétés, et je compte les petites figures comme les grandes !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

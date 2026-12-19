@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hana est navigatrice. Sur son voilier, elle coud des pavillons pour faire des signaux. Ses figures doivent avoir les bonnes propriétés !",
+  "01-losange": "Ce fanion est un losange : quatre côtés de même longueur. Et ses deux bandes, d'un coin à l'autre, sont ses diagonales : elles se coupent à angle droit.",
+  "02-rectangle": "Ce pavillon est un rectangle. Ses deux diagonales ont la même longueur, et elles se coupent en leur milieu.",
+  "03-carre": "Le carré a toutes ces propriétés à la fois : c'est un rectangle, et c'est aussi un losange !",
+  "04-question": "Question ! Hana croise deux bandes de quatre-vingts centimètres, en leur milieu, mais pas à angle droit. Quelle figure obtient-elle en reliant les bouts ? A : un losange. B : un rectangle. C : un carré. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Des diagonales de même longueur, qui se coupent en leur milieu : c'est un rectangle. Pour un losange ou un carré, les bandes devraient se croiser à angle droit !",
+  "05-question": "Question ! Le côté de ce fanion en losange mesure trente centimètres. Combien de ruban faut-il pour en faire le tour ? A : cent vingt centimètres. B : soixante centimètres. C : quatre-vingt-dix centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un losange a quatre côtés égaux : trente, fois quatre, cent vingt centimètres. B ne compte que deux côtés, et C en oublie un !",
+  "06-appris": "Le rectangle : quatre angles droits, et des diagonales de même longueur. Le losange : quatre côtés égaux, et des diagonales perpendiculaires. Le carré : tout à la fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

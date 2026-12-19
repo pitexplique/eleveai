@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nolan est astronome : il observe les étoiles. Sur sa carte du ciel, il place chaque nouvelle étoile avec ses coordonnées !",
+  "01-placer": "Pour placer l'étoile deux, cinq, je pars de l'origine. J'avance de deux vers la droite, puis je monte de cinq. Je marque le point.",
+  "02-croisement": "Attention : le point se place sur un croisement de lignes, pas au milieu d'une case.",
+  "03-verifier": "Je vérifie : sous mon étoile, je lis deux ; à sa hauteur, je lis cinq. C'est juste !",
+  "04-question": "Question ! Nolan doit placer une comète en six, un. Où la met-il ? A : en E . B : en F . C : en G . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six vers la droite, puis un vers le haut : c'est F . E, c'est un, six : l'ordre inversé. Et G est trop haut !",
+  "05-question": "Question ! Nolan place une planète en zéro, quatre. Où sera-t-elle ? A : sur l'axe vertical. B : sur l'axe horizontal. C : à l'origine. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Zéro vers la droite : je ne bouge pas. Puis je monte de quatre, le long de l'axe vertical. L'origine, c'est zéro, zéro !",
+  "06-appris": "Pour placer un point, je pars de l'origine : le premier nombre vers la droite, le second vers le haut. Et je marque le croisement !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

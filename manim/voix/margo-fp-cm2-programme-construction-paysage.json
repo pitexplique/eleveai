@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jules construit des cabanes dans les arbres. Avant de scier, il écrit un programme de construction pour son équipe !",
+  "01-etape-1": "Un programme de construction, ce sont des étapes, dans l'ordre. Étape un : trace un segment E F de six centimètres.",
+  "02-etapes-2-3": "Étape deux : trace la perpendiculaire à E F qui passe par E . Étape trois : place le point G sur cette droite, à quatre centimètres de E.",
+  "03-etape-4": "Étape quatre : trace le segment F G . Voilà un triangle rectangle en E ! Avec ce programme, tout le monde trace la même figure.",
+  "04-question": "Question ! Jules veut un angle droit au point F . Quel mot manque dans son étape ? A : parallèle. B : droite. C : perpendiculaire. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Perpendiculaire veut dire : à angle droit. Une parallèle ne couperait jamais E F, et le mot droite ne dit pas comment la tracer !",
+  "05-question": "Question ! Quelle étape est juste, pour tracer le cercle de centre O et de rayon trois centimètres ? A : pique le compas en O, écarte-le de trois centimètres. B : pique le compas en O, écarte-le de six centimètres. C : écarte le compas de trois centimètres, pique-le n'importe où. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La pointe va au centre, et l'écart du compas, c'est le rayon. B écarte le compas du diamètre, et C oublie le centre !",
+  "06-appris": "Un programme de construction donne les étapes dans l'ordre, avec les mots justes : segment, perpendiculaire, parallèle, centre, rayon.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

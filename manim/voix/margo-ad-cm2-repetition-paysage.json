@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lucas est moniteur de roller. Au lieu de répéter dix fois la même consigne, il utilise un mot magique : répète !",
+  "01-repete": "Répète quatre fois : avance de cinq mètres, quart de tour à droite. Quatre côtés, quatre quarts de tour : un carré !",
+  "02-compter": "Pour savoir combien je roule, je multiplie : quatre fois cinq mètres, vingt mètres.",
+  "03-court": "Sans le mot répète, il faudrait écrire huit lignes. Avec, deux suffisent !",
+  "04-question": "Question ! Lucas écrit : répète six fois, avance de quinze mètres. Combien de mètres en tout ? A : vingt-et-un mètres. B : quatre-vingt-dix mètres. C : soixante-quinze mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six fois quinze, quatre-vingt-dix mètres. A ajoute au lieu de multiplier, et C ne compte que cinq fois !",
+  "05-question": "Question ! Lucas veut un carré, qui revient au départ : répète combien de fois, avance de quatre mètres, quart de tour à droite ? A : quatre fois. B : deux fois. C : trois fois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un carré a quatre côtés : il faut quatre fois. Avec trois, il manquerait le dernier côté ; avec deux, on ferait seulement un coin !",
+  "06-appris": "Une boucle répète fait la même action plusieurs fois. Pour un carré : répète quatre fois, avance, quart de tour à droite !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

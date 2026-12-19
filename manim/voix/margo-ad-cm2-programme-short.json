@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! À la piscine, un panneau décide où je peux nager !",
+  "01-question": "Question ! Le panneau dit : si tu mesures moins de un mètre quarante, alors petit bain ; sinon, grand bain. Je mesure un mètre trente-cinq. Où vais-je ? A : le petit bain. B : le grand bain. C : les deux à la fois. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Un mètre trente-cinq, c'est moins que un mètre quarante : la condition est vraie, petit bain ! Plouf !",
+  "02-commentaire": "À toi : et toi, tu mesures combien ? Où irais-tu nager ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

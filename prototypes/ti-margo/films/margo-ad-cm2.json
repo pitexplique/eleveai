@@ -1,0 +1,20 @@
+{
+  "voix": "margo-ad-cm2-{ep}-short",
+  "sons": "public/sons/margo-ad-cm2-{ep}-short",
+  "sortie": "manim/sorties/margo-ad/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-ad-cm2-{ep}-short",
+  "episodes": {
+    "lire-heure": "107",
+    "placer-aiguilles": "108",
+    "convertir-durees": "109",
+    "calculer-duree": "110",
+    "probleme-durees": "111",
+    "durees-defi": "112",
+    "instructions": "113",
+    "suite-logique": "114",
+    "coder-deplacement": "115",
+    "programme": "116",
+    "repetition": "117",
+    "algo-defi": "118"
+  }
+}

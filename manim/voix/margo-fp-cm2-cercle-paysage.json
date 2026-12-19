@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Arthur est directeur de cirque. Sa piste est un grand cercle, et il la trace lui-même !",
+  "01-centre": "Il plante un piquet au milieu : c'est le centre, le point O . Puis il tend une corde jusqu'au bord, et il fait le tour.",
+  "02-rayon": "La corde va du centre jusqu'au cercle : c'est un rayon. Ici, il mesure six virgule cinq mètres.",
+  "03-diametre": "Un segment qui traverse le cercle en passant par le centre, c'est un diamètre. Il vaut deux rayons : treize mètres !",
+  "04-question": "Question ! Voici trois segments sur la piste. Lequel est un diamètre ? A : O E . B : E F . C : G H . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! E F traverse la piste en passant par le centre O : c'est un diamètre. O E part du centre : c'est un rayon. Et G H ne passe pas par le centre !",
+  "05-question": "Question ! Le cerceau du jongleur a un diamètre de quatre-vingts centimètres. Combien mesure son rayon ? A : quarante centimètres. B : cent soixante centimètres. C : quatre-vingts centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le rayon, c'est la moitié du diamètre : quatre-vingts divisé par deux, quarante centimètres. B a multiplié par deux, et C confond le rayon et le diamètre !",
+  "06-appris": "Le rayon va du centre au cercle. Le diamètre traverse le cercle en passant par le centre. Et le diamètre vaut deux rayons !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

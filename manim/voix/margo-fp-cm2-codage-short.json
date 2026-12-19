@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Avant la course, je regarde le plan de la piscine, avec ses couloirs !",
+  "01-question": "Question ! Sur le plan, chaque couloir porte le même petit trait. Qu'est-ce que je sais ? A : ils ont la même largeur. B : ils font un mètre de large. C : ils sont perpendiculaires. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Même petit trait, même largeur : la course est juste ! Le code ne dit pas combien de mètres, et les couloirs sont parallèles, pas perpendiculaires. Partez !",
+  "02-commentaire": "À toi : pour coder un carré, combien de petits traits pareils faut-il dessiner sur ses côtés ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

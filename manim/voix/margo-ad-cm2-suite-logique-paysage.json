@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Eva est gardienne de phare. Chaque phare a sa façon de clignoter : une suite logique, un motif qui se répète !",
+  "01-motif": "Regarde : long, court, court, long, court, court. Le motif, c'est long, court, court. Il se répète toute la nuit.",
+  "02-rang": "Le motif a trois éclats. Les longs tombent à l'éclat un, quatre, sept : je compte de trois en trois.",
+  "03-nombres": "Une suite de nombres peut aussi avoir une règle : cinq, douze, dix-neuf, vingt-six. Chaque fois, j'ajoute sept.",
+  "04-question": "Question ! Avec le motif long, court, court, comment est le dixième éclat ? A : court. B : long. C : pas d'éclat. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois motifs font neuf éclats. Le dixième recommence le motif : long ! A, c'est le neuvième éclat.",
+  "05-question": "Question ! Quel nombre vient après : trois, sept, onze, quinze ? A : dix-huit. B : vingt. C : dix-neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! De trois à sept, j'ajoute quatre ; de sept à onze, encore quatre. Quinze plus quatre : dix-neuf. A et B se trompent de règle !",
+  "06-appris": "Dans une suite logique, je cherche le motif ou la règle. Puis je la continue, pas à pas, sans changer de règle !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Au golf, je dois mettre la balle dans le trou, en un minimum de coups !",
+  "01-question": "Question ! Ma balle est en un, deux, et le trou en cinq, deux. Quel déplacement pour la balle ? A : quatre vers la droite. B : cinq vers la droite. C : quatre vers le haut. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Même second nombre : la balle reste à la même hauteur. De un à cinq, quatre carreaux vers la droite. Dans le trou !",
+  "02-commentaire": "À toi : le trou suivant est en cinq, six. Quel déplacement depuis cinq, deux ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

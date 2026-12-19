@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je trace le terrain de foot, mais je n'ai fait que la moitié gauche !",
+  "01-question": "Question ! La ligne du milieu est l'axe de symétrie. Mon but gauche est collé au bord gauche. Où dessiner l'autre but ? A : au milieu du terrain. B : juste à droite de la ligne du milieu. C : collé au bord droit. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Le but gauche est au plus loin de l'axe : son symétrique aussi, collé au bord droit. Coup d'envoi !",
+  "02-commentaire": "À toi : le rond central, faut-il le compléter, ou est-il déjà symétrique ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

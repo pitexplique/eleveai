@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathilde dirige un cinéma. Elle programme la machine à billets : selon l'âge, le prix change !",
+  "01-programme": "Voici son programme. Si la personne a moins de douze ans, alors le billet coûte cinq euros. Sinon, il coûte huit euros.",
+  "02-tester": "Je teste. Léo a neuf ans : neuf est plus petit que douze, donc cinq euros. Son papa a quarante ans : c'est le sinon, huit euros.",
+  "03-chaque": "Et la machine fait ça pour chaque personne de la file.",
+  "04-question": "Question ! Inès a douze ans pile. Combien paie-t-elle ? A : cinq euros. B : treize euros. C : huit euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Moins de douze ans ? Douze n'est pas plus petit que douze : c'est le sinon, huit euros. B additionne les deux prix, mais la machine n'en choisit qu'un !",
+  "05-question": "Question ! Une famille arrive : deux enfants de sept ans et de dix ans, et un adulte. Combien paie-t-elle en tout ? A : vingt-et-un euros. B : dix-huit euros. C : vingt-quatre euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Les deux enfants ont moins de douze ans : cinq euros chacun. L'adulte : huit euros. Cinq plus cinq plus huit, dix-huit euros. A compte un enfant comme un adulte, et C fait payer tout le monde comme un adulte !",
+  "06-appris": "Un programme avec si, alors, sinon, choisit : si la condition est vraie, il fait la première action ; sinon, il fait l'autre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

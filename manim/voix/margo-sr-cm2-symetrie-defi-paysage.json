@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lise est sculptrice. Ses sculptures sont des figures géantes, et elle cherche tous leurs axes de symétrie !",
+  "01-methode": "Dans un défi de symétrie, je plie dans ma tête, je vérifie que chaque coin retombe sur un coin, et je compte tous les axes, sans en oublier.",
+  "02-equilateral": "Ce triangle équilatéral a trois axes : chacun part d'un sommet et coupe le côté d'en face en son milieu.",
+  "03-isocele": "Un triangle isocèle n'en a qu'un seul : celui qui passe entre ses deux côtés égaux.",
+  "04-question": "Question ! Combien d'axes de symétrie a ce losange ? A : deux. B : quatre. C : un. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Ses deux axes sont ses diagonales. Les plis par les milieux des côtés ne marchent pas : ça, c'est pour le carré. B le confond avec le carré !",
+  "05-question": "Question ! Lise hésite entre trois sculptures : un carré, un hexagone régulier, et un grand cercle. Laquelle a le plus d'axes de symétrie ? A : le carré. B : l'hexagone régulier. C : le cercle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le carré a quatre axes, l'hexagone régulier six. Mais le cercle en a une infinité : chaque diamètre est un axe !",
+  "06-appris": "Dans un défi de symétrie, je plie dans ma tête et je compte tous les axes : trois pour le triangle équilatéral, deux pour le losange, quatre pour le carré, et une infinité pour le cercle !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

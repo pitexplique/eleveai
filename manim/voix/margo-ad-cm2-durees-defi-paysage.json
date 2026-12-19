@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sonia est présentatrice de télévision. Ce soir, elle présente une grande émission en direct : elle prépare son planning à l'envers, en partant de la fin !",
+  "01-methode": "Dans un défi de durées, je note ce que je sais, je dessine une frise du temps, puis je calcule et je vérifie.",
+  "02-frise": "La grande soirée commence à vingt-trois heures. Avant, une première émission dure deux heures trente. Et avant encore, la répétition : quarante-cinq minutes.",
+  "03-a-rebours": "Je remonte le temps : vingt-trois heures moins deux heures trente, vingt heures trente. Moins quarante-cinq minutes : la répétition commence à dix-neuf heures quarante-cinq.",
+  "04-question": "Question ! Un autre soir, l'émission commence à vingt-trois heures quinze, et dure trois heures cinquante. À quelle heure finit-il ? A : trois heures cinq du matin. B : vingt-sept heures cinq. C : deux heures cinq du matin. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quarante-cinq minutes jusqu'à minuit. Il reste trois heures cinq : l'émission finit à trois heures cinq du matin. B oublie qu'après minuit, on repart de zéro, et C oublie l'heure cachée dans soixante-cinq minutes !",
+  "05-question": "Question ! Le tournage commence à seize heures trente. Avant, il faut une heure quinze pour le décor, et cinquante minutes pour le maquillage. À quelle heure l'équipe doit-elle commencer ? A : quinze heures quinze. B : dix-huit heures trente-cinq. C : quatorze heures vingt-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Une heure quinze plus cinquante minutes : deux heures cinq. Seize heures trente moins deux heures : quatorze heures trente. Moins cinq minutes : quatorze heures vingt-cinq. A oublie le maquillage, et B ajoute au lieu de remonter le temps !",
+  "06-appris": "Dans un défi de durées, je fais une frise. Pour trouver un début, je remonte le temps. Et je fais attention à minuit !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

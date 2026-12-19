@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rayan est graphiste : il dessine des logos pour les magasins. Ses logos sont faits de figures !",
+  "01-polygone": "Une figure fermée, faite seulement de segments, s'appelle un polygone. Ses segments sont ses côtés.",
+  "02-nommer": "Pour le nommer, je compte ses côtés. Trois côtés : un triangle. Quatre : un quadrilatère. Cinq : un pentagone. Six : un hexagone.",
+  "03-cercle": "Et le cercle ? Il est tout rond : il n'a aucun côté droit. Ce n'est pas un polygone !",
+  "04-question": "Question ! Rayan dessine une petite maison : deux murs, un sol, et deux pans de toit. Quel est ce polygone ? A : un quadrilatère. B : un pentagone. C : un hexagone. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je compte : un, deux, trois, quatre, cinq côtés. C'est un pentagone. Un quadrilatère en aurait quatre, et un hexagone six !",
+  "05-question": "Question ! Lequel de ces trois logos n'est pas un polygone ? A : l'hexagone. B : le triangle. C : le demi-disque. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le demi-disque a un bord arrondi. Un polygone n'a que des côtés droits. L'hexagone et le triangle, eux, sont bien des polygones !",
+  "06-appris": "Un polygone est une figure fermée, faite de segments. Je compte ses côtés pour le nommer : triangle, quadrilatère, pentagone, hexagone !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

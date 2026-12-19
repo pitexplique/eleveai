@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Louise est chanteuse. Sur son cahier, elle dessine le plan de sa scène : un rectangle de huit centimètres sur cinq.",
+  "01-cote": "Je commence par un côté : un segment E F de huit centimètres, à la règle.",
+  "02-angles": "Avec l'équerre, je trace les perpendiculaires en E et en F . Sur chacune, je mesure cinq centimètres : voici H et G.",
+  "03-fermer": "Je relie G et H . Je vérifie : G H mesure aussi huit centimètres, et les quatre angles sont droits. Mon rectangle est juste !",
+  "04-question": "Question ! Louise veut maintenant un côté à angle droit, au point E . Quel instrument prend-elle ? A : l'équerre. B : le compas. C : la règle seule. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! L'équerre a un angle droit : je pose un côté sur E F, et je trace le long de l'autre. Le compas trace des cercles, et la règle seule ne donne pas l'angle droit !",
+  "05-question": "Question ! Pour le pupitre, Louise dessine un carré de cinq centimètres de côté. Elle a tracé E F et les deux perpendiculaires. Combien mesure-t-elle sur chacune ? A : dix centimètres. B : deux virgule cinq centimètres. C : cinq centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Dans un carré, tous les côtés sont égaux : cinq centimètres partout. A a pris le double, et B la moitié !",
+  "06-appris": "Pour construire un rectangle ou un carré : un côté à la règle, les angles droits à l'équerre, les longueurs à la règle. Et à la fin, je vérifie !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

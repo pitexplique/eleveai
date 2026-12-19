@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léna est ingénieure : elle construit des ponts. Regarde ce pont en métal : il est plein de triangles !",
+  "01-isocele": "Ce triangle a deux côtés de même longueur, marqués d'un petit trait. On dit qu'il est isocèle.",
+  "02-equilateral": "Celui-là a ses trois côtés de même longueur : il est équilatéral.",
+  "03-rectangle": "Et celui-ci a un angle droit, marqué d'un petit carré : c'est un triangle rectangle.",
+  "04-question": "Question ! Les trois poutres de ce triangle mesurent quatre mètres, quatre mètres, et quatre mètres. Comment est ce triangle ? A : équilatéral. B : rectangle. C : quelconque. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Ses trois côtés ont la même longueur : il est équilatéral. Il n'a pas d'angle droit, donc il n'est pas rectangle. Et quelconque veut dire : sans côtés égaux !",
+  "05-question": "Question ! Ce triangle a un angle droit, et les deux côtés de l'angle droit mesurent trois mètres chacun. Comment est-il ? A : équilatéral. B : rectangle et isocèle. C : rectangle seulement. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Il a un angle droit, donc il est rectangle. Et deux côtés de même longueur, donc il est aussi isocèle. C oublie les côtés égaux, et A : le troisième côté est plus long !",
+  "06-appris": "Isocèle : deux côtés égaux. Équilatéral : trois côtés égaux. Rectangle : un angle droit. Et un triangle peut être rectangle et isocèle à la fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lou est pianiste. Ce soir, elle donne un concert. Il commence à vingt heures quarante-cinq.",
+  "01-heure-ronde": "Pour calculer une durée, je passe par l'heure ronde. De vingt heures quarante-cinq à vingt-et-une heures : quinze minutes.",
+  "02-suite": "Le concert finit à vingt-deux heures dix. De vingt-et-une heures à vingt-deux heures dix : une heure dix minutes.",
+  "03-total": "J'ajoute : quinze minutes, plus une heure dix minutes. Le concert dure une heure vingt-cinq minutes.",
+  "04-question": "Question ! L'après-midi, Lou répète de quatorze heures quarante à seize heures quinze. Combien de temps répète-t-elle ? A : deux heures vingt-cinq minutes. B : une heure trente-cinq minutes. C : une heure soixante-quinze minutes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! De quatorze heures quarante à quinze heures : vingt minutes. Puis une heure quinze jusqu'à seize heures quinze. Vingt minutes plus une heure quinze : une heure trente-cinq. A a soustrait les minutes à l'envers, et C oublie qu'une heure n'a que soixante minutes !",
+  "05-question": "Question ! Un morceau commence à vingt-et-une heures cinquante, et dure dix-huit minutes. À quelle heure finit-il ? A : vingt-deux heures huit. B : vingt-et-une heures soixante-huit. C : vingt-deux heures dix-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Dix minutes pour arriver à vingt-deux heures, puis encore huit : vingt-deux heures huit. B oublie qu'après cinquante-neuf minutes, on passe à l'heure suivante, et C ajoute dix minutes de trop !",
+  "06-appris": "Pour calculer une durée, je passe par l'heure ronde, et j'ajoute les morceaux. Une heure, c'est soixante minutes, jamais cent !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

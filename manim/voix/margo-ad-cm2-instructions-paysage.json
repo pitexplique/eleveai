@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Liam est professeur de sport. Pour l'échauffement, il écrit des instructions, et chaque élève les suit dans l'ordre !",
+  "01-instructions": "Une instruction, c'est un ordre clair. Je les suis une par une, dans l'ordre, sans en sauter.",
+  "02-ordre": "Si je change l'ordre, je ne fais plus la même chose : revenir avant d'être parti, c'est impossible !",
+  "03-nombres": "Liam joue aussi avec les nombres. Pars de quatre. Ajoute six : dix. Multiplie par deux : vingt.",
+  "04-question": "Question ! Pars de cinq. Multiplie par trois. Enlève quatre. Quel nombre trouves-tu ? A : vingt-sept . B : trois. C : onze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq fois trois, quinze. Moins quatre, onze. B a fait les instructions dans le désordre, et A a ajouté au lieu d'enlever !",
+  "05-question": "Question ! Je regarde vers le haut. J'avance de deux carreaux, je tourne à droite, et j'avance d'un carreau. Où suis-je ? A : en E . B : en F . C : en G . Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux carreaux vers le haut, un quart de tour à droite, puis un carreau : j'arrive en E . F, c'est en tournant à gauche. Et G, en faisant les déplacements dans le désordre !",
+  "06-appris": "Une instruction est un ordre clair. Je les suis une par une, dans l'ordre : si l'ordre change, le résultat change !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

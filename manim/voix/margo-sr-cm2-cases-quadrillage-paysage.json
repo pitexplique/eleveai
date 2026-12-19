@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sacha est agent de voyages. Pour que ses clients trouvent tout dans la ville, il leur donne un plan quadrillé !",
+  "01-colonnes-lignes": "Sur le plan, chaque colonne a une lettre, et chaque ligne a un nombre.",
+  "02-case": "Une case se nomme avec sa colonne, puis sa ligne. Cette case est dans la colonne E, sur la ligne trois : c'est la case E trois.",
+  "03-ordre": "D'abord la lettre de la colonne, ensuite le nombre de la ligne.",
+  "04-question": "Question ! Dans quelle case est la statue du lion ? A : deux F . B : F trois. C : F deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Colonne F, ligne deux : F deux. A met le nombre en premier, et B se trompe de ligne !",
+  "05-question": "Question ! Le musée est en G cinq, et la fontaine en G deux. Qu'ont-elles en commun ? A : la même colonne. B : la même ligne. C : rien du tout. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Même lettre G : même colonne. Elles sont l'une au-dessus de l'autre. B confond la lettre et le nombre !",
+  "06-appris": "Sur un quadrillage, une case se nomme avec la lettre de sa colonne, puis le nombre de sa ligne. Même lettre : même colonne. Même nombre : même ligne !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

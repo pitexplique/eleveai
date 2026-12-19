@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Romain est pilote de course. Chaque tour de circuit est chronométré, en minutes et en secondes !",
+  "01-reperes": "Mes repères : une minute, c'est soixante secondes. Une heure, soixante minutes. Un jour, vingt-quatre heures. Et un siècle, cent ans.",
+  "02-convertir": "Son premier tour : une minute vingt secondes. Une minute, c'est soixante secondes ; plus vingt : quatre-vingts secondes.",
+  "03-demi": "Attention ! La course dure un virgule cinq heure. Le virgule cinq, c'est une demi-heure : trente minutes, pas cinquante !",
+  "04-question": "Question ! Un tour dure deux minutes quinze secondes. Combien de secondes en tout ? A : deux cent quinze secondes. B : soixante-quinze secondes. C : cent trente-cinq secondes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux minutes, c'est deux fois soixante, cent vingt secondes. Plus quinze : cent trente-cinq. A colle les nombres, et B ne compte qu'une minute !",
+  "05-question": "Question ! Une course d'endurance dure deux virgule cinq heures. Combien de temps est-ce ? A : deux heures trente minutes. B : deux heures cinquante minutes. C : deux heures cinq minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Zéro virgule cinq heure, c'est une demi-heure : trente minutes. B et C lisent le cinq comme des minutes, mais une heure compte soixante minutes, pas cent !",
+  "06-appris": "Pour convertir, j'utilise mes repères : soixante secondes, soixante minutes, vingt-quatre heures, cent ans. Et une demi-heure, c'est trente minutes !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

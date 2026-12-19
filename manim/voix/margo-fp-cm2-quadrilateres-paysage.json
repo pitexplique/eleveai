@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elio est couturier. Pour coudre une veste, il découpe des pièces de tissu. Beaucoup ont quatre côtés !",
+  "01-quadrilatere": "Une figure à quatre côtés, c'est un quadrilatère. Mais certains ont un nom à eux !",
+  "02-rectangle-carre": "Le rectangle a quatre angles droits. Le carré a quatre angles droits, et en plus ses quatre côtés ont la même longueur.",
+  "03-losange": "Et voici le losange : ses quatre côtés ont la même longueur, mais ses angles ne sont pas droits.",
+  "04-question": "Question ! Cette poche a quatre côtés de douze centimètres, et quatre angles droits. Quel est son nom le plus précis ? A : un losange. B : un rectangle. C : un carré. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre angles droits et quatre côtés égaux : c'est un carré. C'est aussi un rectangle, et aussi un losange, mais le mot carré dit tout !",
+  "05-question": "Question ! Ce morceau de col a quatre côtés de huit centimètres, mais aucun angle droit. Comment s'appelle-t-il ? A : un losange. B : un carré. C : un rectangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre côtés égaux, sans angle droit : c'est un losange. Un carré et un rectangle ont besoin de quatre angles droits !",
+  "06-appris": "Le rectangle a quatre angles droits. Le losange a quatre côtés égaux. Et le carré a les deux à la fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

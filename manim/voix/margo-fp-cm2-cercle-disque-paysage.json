@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ambre est médecin à la campagne. Elle va soigner les malades chez eux, jusqu'à dix kilomètres de son cabinet.",
+  "01-cercle": "Je place sur la carte les maisons à dix kilomètres pile du cabinet. Elles sont toutes sur un cercle de centre O !",
+  "02-definition": "Le cercle, ce sont tous les points qui sont à la même distance du centre. Cette distance, c'est le rayon.",
+  "03-disque": "Et toutes les maisons à dix kilomètres ou moins ? Elles remplissent l'intérieur : c'est le disque. Le cercle, c'est seulement le bord.",
+  "04-question": "Question ! La maison E est à quatre kilomètres du cabinet, la maison F à dix kilomètres, et la maison G à treize kilomètres. Laquelle est sur le cercle ? A : F, à dix kilomètres. B : E, à quatre kilomètres. C : G, à treize kilomètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! La maison F est à dix kilomètres pile, comme le rayon : elle est sur le cercle. E est à l'intérieur, dans le disque. Et G est dehors : trop loin pour Ambre !",
+  "05-question": "Question ! Une ferme est à sept kilomètres du cabinet. Où est-elle ? A : sur le cercle. B : en dehors du disque. C : dans le disque, mais pas sur le cercle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Sept kilomètres, c'est moins que dix : la ferme est à l'intérieur, dans le disque. Pour être sur le cercle, il faudrait dix kilomètres pile !",
+  "06-appris": "Sur le cercle, tous les points sont à la même distance du centre. Le disque, c'est le cercle et tout son intérieur !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

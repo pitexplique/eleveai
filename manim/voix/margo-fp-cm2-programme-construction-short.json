@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je dessine le drapeau de mon équipe. D'abord, j'écris mon programme !",
+  "01-question": "Question ! Voici trois étapes, dans le désordre. Laquelle vient en premier ? A : trace la perpendiculaire en E . B : trace un segment E F de neuf centimètres. C : place G à six centimètres de E . Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Sans le segment E F, je ne peux pas tracer sa perpendiculaire, ni placer G dessus. On part toujours du premier trait. Allez l'équipe !",
+  "02-commentaire": "À toi : écris l'étape pour tracer le cercle de centre O et de rayon deux centimètres. Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

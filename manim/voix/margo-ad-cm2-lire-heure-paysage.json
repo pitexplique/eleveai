@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Kylian est animateur à la radio. Il doit toujours savoir l'heure exacte, pour annoncer les informations pile à l'heure !",
+  "01-aiguilles": "Sur l'horloge, la petite aiguille montre les heures, et la grande les minutes. Quand la grande fait un tour complet, une heure passe : soixante minutes.",
+  "02-lire": "Ici, la petite aiguille est entre le deux et le trois : il est deux heures passées. La grande est sur le neuf : neuf fois cinq, quarante-cinq minutes. Deux heures quarante-cinq. L'après-midi, on dit quatorze heures quarante-cinq.",
+  "03-duree": "Une heure dit quand ça arrive. Une durée dit combien de temps ça dure. Son émission va de quatorze heures à quinze heures trente : elle dure une heure trente.",
+  "04-question": "Question ! C'est la fin de l'après-midi. La petite aiguille est juste après le cinq, la grande est sur le quatre. Quelle heure est-il ? A : dix-sept heures quatre. B : dix-sept heures vingt. C : quatre heures vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La grande aiguille sur le quatre : quatre fois cinq, vingt minutes. La petite après le cinq : cinq heures, donc dix-sept heures l'après-midi. A lit le quatre comme quatre minutes, et C inverse les aiguilles !",
+  "05-question": "Question ! Le bulletin météo commence à sept heures cinquante-cinq, et finit à huit heures cinq. Combien de temps dure-t-il ? A : cinquante minutes. B : une heure cinquante. C : dix minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! De sept heures cinquante-cinq à huit heures : cinq minutes. Puis encore cinq minutes jusqu'à huit heures cinq : dix minutes en tout. A et B ont soustrait les nombres sans regarder l'horloge !",
+  "06-appris": "La petite aiguille donne l'heure, la grande les minutes, de cinq en cinq. Et une durée, c'est le temps entre le début et la fin !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

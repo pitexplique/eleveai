@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maëlys est cartographe : elle dessine des cartes. Sur sa carte, chaque refuge a des coordonnées !",
+  "01-origine": "Tout part de l'origine, le point zéro, zéro, en bas à gauche.",
+  "02-lire": "Pour lire les coordonnées du refuge R, je pars de l'origine : j'avance de quatre vers la droite, puis je monte de trois. R a pour coordonnées quatre, trois.",
+  "03-ordre": "L'ordre compte ! D'abord vers la droite, ensuite vers le haut. Quatre, trois et trois, quatre : deux endroits différents.",
+  "04-question": "Question ! Quelles sont les coordonnées du lac L ? A : cinq, deux. B : deux, cinq. C : cinq, cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! De l'origine, j'avance de cinq vers la droite, puis je monte de deux : cinq, deux. B inverse l'ordre, et C monte trop haut !",
+  "05-question": "Question ! Le pont P est posé sur l'axe du bas, à six. Quelles sont ses coordonnées ? A : zéro, six. B : six, six. C : six, zéro. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! J'avance de six vers la droite, et je ne monte pas du tout : six, zéro. A met le zéro au mauvais endroit, et B monte de six !",
+  "06-appris": "Pour lire les coordonnées, je pars de l'origine : d'abord vers la droite, ensuite vers le haut. Et j'écris les deux nombres dans cet ordre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

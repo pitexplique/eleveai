@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Aux échecs, chaque case a un nom : une lettre, puis un chiffre !",
+  "01-question": "Question ! Regarde la colonne et la ligne. Comment s'appelle la case de mon cavalier ? A : un g . B : g un. C : h un. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! La lettre de la colonne, puis le chiffre de la ligne : g un. Et hop, le cavalier saute !",
+  "02-commentaire": "À toi : huit colonnes, et huit lignes. Combien y a-t-il de cases sur l'échiquier ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

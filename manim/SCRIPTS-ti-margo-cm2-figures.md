@@ -31,9 +31,9 @@ hexagone), triangles isocèle / équilatéral / rectangle, carré / rectangle / 
 - Leçons des lots passés : titre « Ce que tu as appris » hors de l'ardoise ; poing de Ti Margo loin du bord ; compteur visible ; cartes coupées à la
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; tableau du résumé rempli dès la première phrase.
 
-État : voix écrites le 19/12/2026, À SOUMETTRE à Frédéric. ⛔ Aucun JSON, WAV ni film avant son « go ».
+État : voix écrites le 19/12/2026 ; « go » de Frédéric le 19/12, sans retouche ; JSON, WAV (Julie −6) et instants faits. Aucun film sans ordre du chef d'orchestre.
 
-Séries prévues : `margo-fp-cm2` (shorts) et `margo-fp-cm2-paysage`. YouTube : une paire par jour, du 05/03/2029 au 14/03/2029 (pré-réservé).
+Séries prévues : `margo-fp-cm2` (shorts) et `margo-fp-cm2-paysage`. YouTube : une paire par jour, du 05/03/2029 au 14/03/2029 (RÉSERVÉ le 19/12, après le go).
 Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 87 à 96.
 
 | N° | Micro | Épisode | Paysage (métier) | Short | Bonnes réponses (paysage Q1, Q2 · short) | Date YouTube |

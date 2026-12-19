@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sofia est scientifique : elle étudie les plantes et les insectes. Et beaucoup sont symétriques !",
+  "01-plier": "Je plie cette feuille le long de sa nervure : les deux moitiés se superposent exactement. Ce pli est un axe de symétrie.",
+  "02-pas-axe": "Si je plie ailleurs, les deux moitiés ne se superposent pas : ce n'est pas un axe de symétrie.",
+  "03-figures": "Les figures aussi ont des axes. Le rectangle en a deux. Le carré en a quatre : deux par les milieux des côtés, et deux par les coins.",
+  "04-question": "Question ! Sofia dessine un scarabée vu de dessus. Lequel de ces traits est un axe de symétrie ? A : le trait du milieu, dans la longueur. B : le trait en travers. C : le trait en biais. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Plié dans la longueur, chaque patte tombe sur sa jumelle. Plié en travers, la tête tomberait sur l'arrière du scarabée : ça ne marche pas !",
+  "05-question": "Question ! Sofia trace une diagonale dans son rectangle. Est-ce un axe de symétrie ? A : oui, elle coupe le rectangle en deux. B : oui, comme dans le carré. C : non, les moitiés ne se superposent pas. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je plie le long de la diagonale : les coins dépassent ! Couper en deux parties égales ne suffit pas, il faut que les moitiés se superposent. Seul le carré a ses diagonales pour axes.",
+  "06-appris": "Un axe de symétrie partage une figure en deux moitiés qui se superposent par pliage. Le rectangle a deux axes, le carré en a quatre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

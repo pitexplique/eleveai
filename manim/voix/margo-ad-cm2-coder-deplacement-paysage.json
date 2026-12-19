@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malo pilote un robot sur la planète Mars, depuis la Terre ! Il lui envoie un code de déplacement, flèche par flèche.",
+  "01-fleches": "Chaque flèche fait avancer le robot d'un carreau : à droite, en haut, à gauche, ou en bas.",
+  "02-coder": "Pour aller jusqu'à ce caillou, j'écris : flèche droite, trois fois, puis flèche haut, deux fois.",
+  "03-obstacle": "Un cratère bloque le chemin ? J'écris un autre code, qui passe d'abord par le haut. Il y a souvent plusieurs bons codes !",
+  "04-question": "Question ! Quel code mène le robot jusqu'au rocher E ? A : quatre flèches droite, puis une flèche bas. B : trois flèches droite, puis une flèche bas. C : quatre flèches bas, puis une flèche droite. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quatre carreaux vers la droite, puis un vers le bas : le robot touche le rocher. B s'arrête un carreau trop tôt, et C inverse les directions !",
+  "05-question": "Question ! Le robot part de sa base et suit le code : haut, haut, droite, bas. Où arrive-t-il ? A : deux carreaux en haut, et un à droite. B : trois carreaux en haut, et un à droite. C : un carreau en haut, et un à droite. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux vers le haut, un vers la droite, puis un vers le bas : il redescend d'un carreau. Au final, un en haut et un à droite. A oublie la flèche bas, et B la compte vers le haut !",
+  "06-appris": "Pour coder un déplacement, j'écris une flèche par carreau, dans l'ordre. Et pour lire un code, je le suis flèche par flèche !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

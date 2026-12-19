@@ -1,0 +1,19 @@
+{
+  "format": "paysage",
+  "voix": "margo-sr-cm2-{ep}-paysage",
+  "sons": "public/sons/margo-sr-cm2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-sr/{num}-cm2-{ep}",
+  "nom": "eleveai-maths-margo-sr-cm2-{ep}-paysage",
+  "episodes": {
+    "axe-symetrie": "97",
+    "completer-symetrie": "98",
+    "symetrique-point": "99",
+    "proprietes-symetrie": "100",
+    "symetrie-defi": "101",
+    "cases-quadrillage": "102",
+    "lire-coordonnees": "103",
+    "placer-point": "104",
+    "deplacement": "105",
+    "reperage-defi": "106"
+  }
+}

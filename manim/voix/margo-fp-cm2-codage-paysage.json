@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maya est professeure de dessin. Au tableau, elle code ses figures, pour que ses élèves les recopient sans se tromper.",
+  "01-un-trait": "Deux segments qui portent le même petit trait ont la même longueur. Pas besoin d'écrire les centimètres !",
+  "02-deux-traits": "Si d'autres côtés portent deux petits traits, ils sont égaux entre eux, mais pas forcément égaux aux premiers.",
+  "03-petit-carre": "Et un petit carré dans un coin, c'est un angle droit.",
+  "04-question": "Question ! Quatre petits carrés, et deux sortes de traits sur les côtés. Quelle figure Maya a-t-elle codée ? A : un carré. B : un losange. C : un rectangle. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre angles droits, et des côtés égaux deux par deux : c'est un rectangle. Pour un carré, les quatre côtés porteraient le même trait !",
+  "05-question": "Question ! Dans ce triangle, les côtés K L et K M portent chacun un petit trait. Qu'est-ce que ça veut dire ? A : ils sont parallèles. B : ils ont la même longueur. C : ils mesurent un centimètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le même petit trait veut dire : même longueur. Il ne donne pas la mesure. Et ces deux côtés se touchent en K : ils ne sont pas parallèles !",
+  "06-appris": "Le même petit trait : même longueur. Un petit carré : un angle droit. Le code dit tout, sans aucune mesure !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
