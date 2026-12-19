@@ -119,13 +119,13 @@ FILMS['probleme-durees']=function(outils){
         if(T>=p2('quinze',2)) et(p2('quinze',2),`arrivée : 23 h 15`,200,90,46,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`départ : 22 h 40`,200,90,42,BLEU,{maxW:600});
         if(T>=p2('oublie')) et(p2('oublie'),`A : oublie de changer d'heure`,200,560,30,ROUGE,{maxW:600});
         if(T>=p2("n'existe")) et(p2("n'existe"),`C : 75 min, ça n'existe pas`,200,640,30,ROUGE,{maxW:600}); }
-    } else if(T>=q1){ const rep=T>=r1, X=mn=>-80+mn*6, Y=380; /* question 1 : 1 h 30 avant 20 h 30, frise à rebours de 19 h 00 à 20 h 30, 6 px par minute */
+    } else if(T>=q1){ const rep=T>=r1, X=mn=>-30+mn*5.5, Y=380; /* 19/12 : frise resserrée, loin du cadre ; « 19 h 00 » sous « 19 h 30 » */ /* question 1 : 1 h 30 avant 20 h 30, frise à rebours de 19 h 00 à 20 h 30, 6 px par minute */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       if(!rep){ miroirAD111P(c,40,300,320,180); et(q1+.3,`début : 20 h 30`,200,90,44,BLEU,{maxW:600}); et(n1('trente'),`arriver 1 h 30 avant`,200,190,40,VERT,{maxW:600});
         et(n1('quelle'),`à quelle heure${NBSP}?`,200,620,44,ROSE,{lueur:1,maxW:600}); }
       else { const t1=p1('moins'), t2=p1('moins',2);
         bandeAD111P(c,X(90),X(30),Y,ORANGE,pr(T,t1,p1('heure')-t1+.3)); bandeAD111P(c,X(30),X(0),Y,VERT,pr(T,t2,p1('minutes')-t2+.2)); friseAD111P(c,X(0),X(90),Y,[X(0),X(30),X(90)]);
-        et(r1+.1,'20 h 30',X(90)-40,Y+60,32,'#343a40'); if(T>=p1('trente',2)) et(p1('trente',2),'19 h 30',X(30),Y+60,32,'#343a40'); if(T>=p1('heures',3)) et(p1('heures',3),'19 h 00',X(0)+40,Y+60,32,'#343a40');
+        et(r1+.1,'20 h 30',X(90)-40,Y+60,32,'#343a40'); if(T>=p1('trente',2)) et(p1('trente',2),'19 h 30',X(30),Y+60,32,'#343a40'); if(T>=p1('heures',3)) et(p1('heures',3),'19 h 00',X(0)+45,Y+115,32,'#343a40');
         et(p1('heure'),'− 1 h',X(60),Y-60,38,ORANGE); if(T>=p1('minutes')) et(p1('minutes'),'− 30 min',X(15)+20,Y-60,36,VERT);
         if(T>=p1('heures',3)) et(p1('heures',3),`arrivée : 19 h 00`,200,90,46,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r1+.1,`début : 20 h 30`,200,90,42,BLEU,{maxW:600});
         if(T>=p1("n'enlève")) et(p1("n'enlève"),`B : n'enlève que l'heure`,200,560,30,ROUGE,{maxW:600});
