@@ -130,12 +130,12 @@ FILMS['figures-defi']=function(outils){
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','C',[phraseE('Carré coupé par',[n1('carré'),n1('coupé'),n1('par')]),phraseE('ses 2 diagonales :',[n1('ses'),n1('deux'),n1('diagonales')]),phraseE(`combien de triangles${NBSP}?`,[n1('combien'),n1('de'),n1('triangles')])],
+    question('04-question','04b-reponse','C',[phraseE('Carré coupé par',[n1('carré'),n1('coupé'),n1('par')]),phraseE('ses 2 diagonales :',[n1('ses'),n1('deux'),n1('diagonales'),n1('diagonales')]),phraseE(`combien de triangles${NBSP}?`,[n1('combien'),n1('de'),n1('triangles')])],
       ['<span class="deux">6</span>','<span class="deux">4</span>','<span class="deux">8</span>'],
-      [phraseE('4 petits, 4 grands :',[p1('Quatre'),p1('petits'),p1('quatre',2),p1('grands')]),phraseE('8 en tout',[p1('huit'),p1('en'),p1('tout')])]),
+      [phraseE('4 petits, 4 grands :',[p1('Quatre'),p1('petits'),p1('quatre',2),p1('grands'),p1('grands')]),phraseE('8 en tout',[p1('huit'),p1('en'),p1('tout')])]),
     question('05-question','05b-reponse','B',[phraseE('Diagonales égales',[n2('diagonales'),n2('même')]),phraseE('et à angle droit.',[n2('et'),n2('à'),n2('angle'),n2('droit')]),phraseE(`Qui suis-je${NBSP}?`,[n2('Qui'),n2('suis-je')])],
       ['<span class="deux">un losange</span>','<span class="deux">un carré</span>','<span class="deux">un rectangle</span>'],
-      [phraseE('les deux à la fois :',[p2('deux'),p2('à'),p2('la'),p2('fois')]),phraseE('un carré',[p2('carré')-.3,p2('carré')])])
+      [phraseE('les deux à la fois :',[p2('Les'),p2('deux'),p2('à'),p2('la'),p2('fois'),p2('fois')]),phraseE('un carré',[p2('carré')-.3,p2('carré')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Combien de<br>triangles&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
