@@ -74,7 +74,7 @@ FILMS['associer']=function(outils){
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1740,110,1);
     K.nuit(T); }
 
-  miniPS(tro+5.5,'Le chiffre dit<br><span style="color:#d9480f">combien</span> il y en a',{y:22,fs:62,x:1080,w:800});
+  miniPS(tro+5.5,'Le chiffre dit<br><span style="color:#d9480f">combien</span> il y en a',{y:22,fs:56,x:30,w:600});
   const f=K.film({ titre:'Les grandes cartes', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); dessiner(T); scene.x=X_PS(300); scene.ry=.2;
       if(T<acc+1.3) g.salut(T-acc,1.4);

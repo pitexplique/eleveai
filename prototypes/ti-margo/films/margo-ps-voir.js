@@ -66,14 +66,14 @@ FILMS['voir']=function(outils){
     c.beginPath(); c.moveTo(-a,-b); c.quadraticCurveTo(0,-b+26,a,-b); c.quadraticCurveTo(a-26,0,a,b); c.quadraticCurveTo(0,b-26,-a,b); c.quadraticCurveTo(-a+26,0,-a,-b); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.arc(0,0,w*.08,0,7); c.fill(); c.restore(); }
 
-  const Y=1010, S=1.08, BG=[272,Y], BD=[808,Y];
+  const Y=1010, S=1.08, BG=[290,Y], BD=[808,Y];
   function dessiner(T){ K.debut();
     if(T>=jeu){ coussinPS(fond,320,Y-20,560,'#f783ac','#a61e4d',entreE(T,tCous-.9,tCous-.2),Math.max(luPS(T,tJG-.1,tJP-.3),luPS(T,tJP+.9))); coussinPS(fond,830,Y-20,330,'#74c0fc','#1864ab',entreE(T,tCous-.6,tCous+.1),Math.max(luPS(T,tJP-.1),0)); }
     else if(T>=q){ const enR=T>=r, z=entreE(T,tReg-.6,tReg);
       const sc=([x,y],fn)=>{ fond.save(); fond.translate(x,y); fond.scale(S,S); fn(); fond.restore(); };
       sc(BG,()=>haloPS(fond,BRT(0,0),enR?luPS(T,tRouge-.1):0,{ep:40})); sc(BD,()=>haloPS(fond,BRT(0,0),enR?luPS(T,tVerte-.1):0,{pale:true}));
       const l1=enR?Math.max(luPS(T,tP1-.2,tP2-.3),luPS(T,tRD-.1,tVerte-.3)):0, l2=enR?Math.max(luPS(T,tP2-.2),0)*(T<tVerte-.3?1:0):0, l3=enR?luPS(T,tSeule-.2):0;
-      fond.save(); fond.globalAlpha=z; sc(BG,()=>brouettePS(fond,0,0,'#e03131','#8f1d1d',[[-95,1.12],[120,.7]],[l1,l2])); sc(BD,()=>brouettePS(fond,0,0,'#40c057','#2b8a3e',[[0,1.12]],[l3])); fond.restore(); }
+      fond.save(); fond.globalAlpha=z; sc(BG,()=>brouettePS(fond,0,0,'#e03131','#8f1d1d',[[-45,1.12],[125,.7]],[l1,l2])); sc(BD,()=>brouettePS(fond,0,0,'#40c057','#2b8a3e',[[0,1.12]],[l3])); fond.restore(); }
     else { const xg=355+600*(1-douxE(entreE(T,tGros-1.6,tGros-.2))), xp=862+400*(1-douxE(entreE(T,tPetit-1.4,tPetit-.1)));
       const lb=Math.max(luPS(T,tC1-.2,tPetit-.4),luPS(T,tDeux-.1)), lp=Math.max(luPS(T,tC2-.2,tDeux-.4),luPS(T,tDeux-.1));
       if(T>tGros-1.6) cochonPS(fond,xg,Y-10,1.18,lb); if(T>tPetit-1.4) cochonPS(fond,xp,Y-10,.66,lp);

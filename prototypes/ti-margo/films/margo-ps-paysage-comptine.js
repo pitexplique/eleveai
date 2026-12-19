@@ -78,7 +78,7 @@ FILMS['comptine']=function(outils){
     if(T<acc+DUR['00-accroche']) ceinturePS(fond,1740,110,1);
     K.nuit(T); }
 
-  miniPS(c1+4,'La comptine :<br><span style="color:#d9480f">un, deux, trois…</span>',{y:22,fs:74,x:1040,w:840});
+  miniPS(c1+4,'La comptine :<br><span style="color:#d9480f">un, deux, trois…</span>',{y:470,fs:58,x:20,w:560});
   const f=K.film({ titre:"L'escalier du soir", cuts:[c1,q,r,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); dessiner(T); scene.taille=.78;
       const [px,py]=T>=jeu?[300,940]:ouEst(T,CLES(T)); scene.x=X_PS(px); scene.y=scene.ySol=H_PS(940-py); scene.ry=T>=jeu?.2:(T>=c1&&T<r?.5:.25);
