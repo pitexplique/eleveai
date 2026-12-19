@@ -30156,5 +30156,23 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple"
+ },
+ "margo-fp-cm2-proprietes-figures-short": {
+  "fichier": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-short.mp4",
+  "poster": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-short-miniature.vignette.webp",
+  "titre": "Le tatami de judo : les propriétés des figures — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple"
+ },
+ "margo-fp-cm2-figures-defi": {
+  "fichier": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-paysage-miniature.vignette.webp",
+  "titre": "Le jeu vidéo des figures cachées : défi sur les figures planes — Ti Margo — épisode 96 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
  }
 }

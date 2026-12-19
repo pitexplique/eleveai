@@ -12266,5 +12266,30 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fp-cm2-proprietes-figures-short": {
+    "question": [
+      "Le tatami carré :",
+      "un rectangle ?"
+    ],
+    "accroche": "OUI OU NON ?",
+    "calcul": [
+      [
+        "non, côtés égaux ?",
+        "jaune",
+        85
+      ],
+      [
+        "non, jamais ?",
+        "jaune",
+        85
+      ],
+      [
+        "oui, 4 angles droits ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
