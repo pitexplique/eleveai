@@ -30273,5 +30273,59 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple"
+ },
+ "margo-ad-cm2-lire-heure-short": {
+  "fichier": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-short.mp4",
+  "poster": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-short-miniature.vignette.webp",
+  "titre": "L'horloge du stade : lire l'heure et une durée — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_lire&display=simple"
+ },
+ "margo-ad-cm2-placer-aiguilles": {
+  "fichier": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "Les naissances de la sage-femme : placer les aiguilles — Ti Margo — épisode 108 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple"
+ },
+ "margo-ad-cm2-placer-aiguilles-short": {
+  "fichier": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-short.mp4",
+  "poster": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/108-cm2-placer-aiguilles/eleveai-maths-margo-ad-cm2-placer-aiguilles-short-miniature.vignette.webp",
+  "titre": "Le départ de la course de vélo : placer les aiguilles — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_positionner_aiguilles&display=simple"
+ },
+ "margo-ad-cm2-convertir-durees": {
+  "fichier": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-paysage-miniature.vignette.webp",
+  "titre": "Les tours du pilote de course : convertir des durées — Ti Margo — épisode 109 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_convertir&display=simple"
+ },
+ "margo-ad-cm2-calculer-duree-short": {
+  "fichier": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-short.mp4",
+  "poster": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-short-miniature.vignette.webp",
+  "titre": "Le match de tennis : calculer une durée — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_calculer&display=simple"
+ },
+ "margo-ad-cm2-durees-defi-short": {
+  "fichier": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-short-miniature.vignette.webp",
+  "titre": "Le match de rugby : un défi de durées — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_defi&display=simple"
  }
 }

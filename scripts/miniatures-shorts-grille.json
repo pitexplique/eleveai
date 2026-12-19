@@ -12365,5 +12365,105 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ad-cm2-lire-heure-short": {
+    "question": [
+      "L'horloge du stade,",
+      "l'après-midi :"
+    ],
+    "accroche": "QUELLE HEURE EST-IL ?",
+    "calcul": [
+      [
+        "16 h 30 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 h 20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 h 06 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-placer-aiguilles-short": {
+    "question": [
+      "Le départ de la course :",
+      "13 h 45"
+    ],
+    "accroche": "OÙ VONT LES AIGUILLES ?",
+    "calcul": [
+      [
+        "grande 1, petite 9 ?",
+        "jaune",
+        85
+      ],
+      [
+        "grande 9, petite pile 1 ?",
+        "jaune",
+        85
+      ],
+      [
+        "grande 9, petite vers 2 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-calculer-duree-short": {
+    "question": [
+      "Le match de tennis :",
+      "14 h 50 → 17 h 05"
+    ],
+    "accroche": "COMBIEN DE TEMPS ?",
+    "calcul": [
+      [
+        "2 h 55 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 h 15 min ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 h 15 min ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-durees-defi-short": {
+    "question": [
+      "Coup d'envoi : 15 h",
+      "2 mi-temps de 40 min"
+    ],
+    "accroche": "FIN DU MATCH ?",
+    "calcul": [
+      [
+        "16 h 20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 h 35 ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 h 55 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
