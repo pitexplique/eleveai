@@ -136,3 +136,4 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - 19/12 ~06 h 40 PC (mère n° 14, ordre du chef q : films du lot 10 par la mère, un à la fois, sans fille) : n° 87 figures short + paysage
   commités (b4be1625d), aperçus vus, HD en file, miniatures vues. Lots 1-9 : « pas. » présent 7 fois, pauses toutes bonnes, rien à corriger.
   Passation à la mère n° 15 : `side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-14.md` ; état `filles-etat-lot10.md`. Suite : 88 → 96.
+  Mère n° 15 (19/12 08 h 25 PC) : 88, 89, 91, 92 commités et en file HD ; 90, 93, 94 écrits non commités (aperçus en file) ; 95-96 à faire. Passation : side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-15.md.
