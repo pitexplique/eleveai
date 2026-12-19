@@ -125,3 +125,7 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   sur les trois ; métiers grep à 0 sur les autres scripts ; La Réunion : 2 shorts (105 parapente à Saint-Leu, 111 Grand Raid). Chaque fichier
   commence par « À trancher » (10 paysages aux lots 10-11 → 5 femmes, 5 hommes). Au go : md2json-<abr>.py et voix-<abr>.sh (copies de da),
   séries `margo-fp-cm2`, `margo-sr-cm2`, `margo-ad-cm2` [-paysage], dates à RÉSERVER.
+- [x] 19/12 (mère n° 13) : « go » de Frédéric pour les voix des lots 10-12, sans retouche. 64 JSON et 6 séries faits ; lots 10 (fp) et 11 (sr) :
+  300 WAV Julie −6 (ignorés) et instants faits ; lot 12 (ad) : WAV et instants PAS faits. Dates 05/03 → 05/04/2029 RÉSERVÉES. Commit c01f8f0da.
+  Passation à la mère n° 14 : `side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-13.md` (commandes, pièges) ; consignes des filles :
+  `consignes-filles-lots10-12.md`.
