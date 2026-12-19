@@ -87,20 +87,20 @@ FILMS['completer-symetrie']=function(outils){
       margoSR98(c,800,600,1.1,{a:.1*Math.max(0,Math.sin(Math.min(T,3)*1.2)),haut:'#e03131'});
       et(m0('terrain'),'le terrain de foot',528,70,56,BLEU); et(m0('moitié'),'seulement la moitié gauche',528,664,46,ORANGE,{lueur:1}); tab.maj(); return; }
     if(T<com){ const rep=T>=r; terrainSR98(c,X0,Y0,X1,Y1,{droite:rep&&T>=mr('collé')}); axeSR98(c,XM,Y0-30,Y1+30); butSR98(c,X0,YM,-1);
-      if(!rep){ butSR98(c,XM-19,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'}); butSR98(c,XM+12,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'}); butSR98(c,X1,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'});
-        et(mq('A'),'A',XM,YM-95,38,ROSE,{fond:'#fff3bf'}); et(mq('B'),'B',XM+80,YM+95,38,ROSE,{fond:'#fff3bf'}); et(mq('C'),'C',X1-40,YM-95,38,ROSE,{fond:'#fff3bf'});
+      if(!rep){ /* 19/12 : A sur la ligne, B nettement à droite (ils se superposaient) */ butSR98(c,XM-19,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'}); butSR98(c,XM+70,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'}); butSR98(c,X1,YM,1,{a:.9,coul:'rgba(255,255,255,.2)',trait:'#ffd43b'});
+        et(mq('A'),'A',XM,YM-95,38,ROSE,{fond:'#fff3bf'}); et(mq('B'),'B',XM+89,YM+95,38,ROSE,{fond:'#fff3bf'}); et(mq('C'),'C',X1-40,YM-95,38,ROSE,{fond:'#fff3bf'});
         et(mq("l'axe"),'ligne du milieu = axe',528,70,50,VERT); et(mq('Où'),`où dessiner l'autre but${NBSP}?`,528,664,46,ROSE,{lueur:1}); }
       else { const vu=T>=mr('collé')||Math.sin(T*9)>0; if(vu) butSR98(c,X1,YM,1,{coul:T<mr('collé')?'#ffd43b':'#f8f9fa'});
         if(T>=mr('loin')){ flecheSR98(c,X0,XM,500,'#fff3bf'); } if(T>=mr('symétrique')) flecheSR98(c,XM,X1,500,'#fff3bf');
         et(mr('loin'),`au plus loin de l'axe`,528,664,44,BLEU,{maxW:1000}); et(mr('collé'),'collé au bord droit',528,70,52,VERT,{lueur:1});
-        if(T>=mr('Coup')) et(mr('Coup'),`Coup d'envoi${NBSP}!`,528,YM,64,ROUGE); }
+        if(T>=mr('Coup')) et(mr('Coup'),`Coup d'envoi${NBSP}!`,290,205,52,ROUGE) /* 19/12 : hors du rond central */; }
       tab.maj(); return; }
     terrainSR98(c,X0,Y0,X1,Y1,{droite:true}); axeSR98(c,XM,Y0-30,Y1+30); butSR98(c,X0,YM,-1); butSR98(c,X1,YM,1);
     et(com,`À toi${NBSP}!`,528,70,60,ORANGE); et(mc('central'),'?',XM+150,YM,80,ROSE,{lueur:1}); et(mc('compléter'),`le compléter, ou déjà symétrique${NBSP}?`,528,664,42,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
   const phraseQ=[phraseE('Mon but est collé au bord gauche.',[mq('Mon'),mq('but'),mq('est',2),mq('collé'),mq('au'),mq('bord'),mq('gauche',2)]),phraseE(`Où dessiner l'autre but${NBSP}?`,[mq('Où'),mq('dessiner'),mq("l'autre"),mq('but',2)])];
-  const rep=[phraseE(`au plus loin de l'axe :`,[mr('au'),mr('plus'),mr('loin'),mr('de'),mr("l'axe")]),phraseE('collé au bord droit',[mr('collé'),mr('au',2),mr('bord'),mr('droit')])];
+  const rep=[phraseE(`au plus loin de l'axe :`,[mr('au'),mr('plus'),mr('loin'),mr('de'),mr("l'axe"),mr("l'axe")]),phraseE('collé au bord droit',[mr('collé'),mr('au',2),mr('bord'),mr('droit')])];
   poserMiniature(outils,q-.3,`Où va l'autre but${NBSP}?`,ardoiseMini([["le terrain de foot","#f8f9fa"],["où va l'autre but ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le terrain de foot",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
