@@ -148,8 +148,8 @@ FILMS['lire-heure']=function(outils){
       horlogeAD107P(c,870,300,150,9,0);
       persoAD107P(c,200,720,.95,{peau:'#8d5524',cheveux:'#1b1b1b',coupe:'court',haut:'#1c7ed6',bas:'#343a40',mains:[[120,-250],[150,-240]]});
       c.fillStyle='#495057'; c.fillRect(-120,520,1300,40); c.fillStyle='#343a40'; c.fillRect(-120,560,1300,160); microAD107P(c,400,520);
-      c.fillStyle='#e03131'; c.beginPath(); c.arc(560,470,20,0,7); c.fill(); et(m0('radio'),'ON AIR',640,470,30,ROUGE,{fond:'#fff'});
-      et(m0('Kylian'),'Kylian',200,50,52,BLEU); et(m0('animateur'),'animateur radio',870,50,46,VERT,{maxW:600}); et(m0('exacte'),`l'heure exacte`,870,520,48,ORANGE,{lueur:1,maxW:600});
+      c.fillStyle='#e03131'; c.beginPath(); c.arc(560,470,20,0,7); c.fill(); et(m0('radio'),'ON AIR',654,470,30,ROUGE,{fond:'#fff'}); /* 19/12 : décollé du voyant rouge */
+      et(m0('Kylian'),'Kylian',200,50,52,BLEU); et(m0('animateur'),'animateur radio',870,50,46,VERT,{maxW:600}); et(m0('exacte'),`l'heure exacte`,870,622,48,ORANGE,{lueur:1,maxW:600}); /* 19/12 : sur le bureau sombre, loin de « ON AIR » */
     }
     tab.maj();
   }
