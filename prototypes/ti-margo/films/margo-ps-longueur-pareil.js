@@ -57,8 +57,8 @@ FILMS['longueur-pareil']=function(outils){
       baguette(fond,X0,YR,LR,ROUGE); baguette(fond,X0,YBL,LB,BLEU,{l:luPS(T,tBleue-.2,tLongQ+.4)*.7}); baguette(fond,X0,YV,LB,VERT,{l:enR?luPS(T,tVerte-.2,tBoutR-.6)*.7:0});
       if(enR){ haloPS(fond,cc=>cc.roundRect(X0+LR-6,YR-60,LB-LR+12,120,40),luPS(T,tRouge-.2),{pale:true,ep:30}); } }
     else { tambour(fond); const z=entreE(T,tBag-.7,tBag);
-      for(const y of [600,675]) lueurPS(fond,292,y,70,70,luPS(T,tDepart0-.3,tBout0-.4)); finL(fond,820,[600,675],luPS(T,tBout0-.2,tLong0+1.2));
-      fond.save(); fond.globalAlpha=z; baguette(fond,290,600,530,JAUNE); baguette(fond,290,675,530,JAUNE); fond.restore();
+      for(const y of [570,704]) lueurPS(fond,292,y,70,70,luPS(T,tDepart0-.3,tBout0-.4)); finL(fond,820,[570,704],luPS(T,tBout0-.2,tLong0+1.2));
+      fond.save(); fond.globalAlpha=z; baguette(fond,290,570,530,JAUNE); baguette(fond,290,704,530,JAUNE); /* 19/12 : 134 px d'écart, les boules ne se chevauchent plus */ fond.restore();
       if(T<acc+3.5) ceinturePS(fond,540,420,.8); }
     K.nuit(T); }
 
