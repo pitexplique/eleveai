@@ -71,9 +71,9 @@ FILMS['proprietes-figures']=function(outils){
       et(mc('toi'),`À toi${NBSP}!`,528,80,60,ORANGE); et(mc('losange'),`aussi un losange${NBSP}?`,528,664,50,ROSE,{lueur:1});
       tab.maj(); return; }
     if(T<q){ c.fillStyle='#e6d3b3'; c.fillRect(0,0,1056,720); c.strokeStyle='#c8a97e'; c.lineWidth=3; for(let x=0;x<1056;x+=88){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,720); c.stroke(); }
-      c.save(); c.translate(60,560); c.scale(1,.42); tatamiFP94(c,0,-560,560); c.restore();
+      tatamiFP94(c,150,170,400); /* vu de dessus : un vrai carré (19/12, il était écrasé en perspective) */
       margoFP94(c,820,610,1.2,{a:.12*Math.max(0,Math.sin(Math.min(T,3)*1.2)),haut:'#f8f9fa',mains:[[-20,-70],[44,-70]],apres:k=>{ k.fillStyle='#e9ecef'; k.strokeStyle='#adb5bd'; k.lineWidth=2; k.beginPath(); k.roundRect(-36,-88,76,14,5); k.fill(); k.stroke(); }});
-      et(m0('judo'),'le judo',528,80,58,BLEU); et(m0('tatami'),'le tatami : un carré',340,640,48,VERT,{lueur:1}); tab.maj(); return; }
+      et(m0('judo'),'le judo',528,80,58,BLEU); et(m0('tatami'),'le tatami : un carré',350,640,48,VERT,{lueur:1}); tab.maj(); return; }
     c.fillStyle='#fff9db'; c.fillRect(0,0,1056,720); const P=tatamiFP94(c,X0,Y0,S), enR=T>=r; codes(c,P,T,enR?mr('angles'):9e9);
     if(!enR){ et(mq('carré'),'un carré',528,80,54,BLEU); et(mq('Est-ce'),`aussi un rectangle${NBSP}?`,528,664,50,ROSE,{lueur:1}); tab.maj(); return; }
     et(mr('droits'),'rectangle = 4 angles droits',528,80,48,VERT,{lueur:T<mr('Le')?1:0});
