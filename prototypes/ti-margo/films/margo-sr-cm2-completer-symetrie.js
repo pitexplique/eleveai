@@ -93,7 +93,7 @@ FILMS['completer-symetrie']=function(outils){
       else { const vu=T>=mr('collé')||Math.sin(T*9)>0; if(vu) butSR98(c,X1,YM,1,{coul:T<mr('collé')?'#ffd43b':'#f8f9fa'});
         if(T>=mr('loin')){ flecheSR98(c,X0,XM,500,'#fff3bf'); } if(T>=mr('symétrique')) flecheSR98(c,XM,X1,500,'#fff3bf');
         et(mr('loin'),`au plus loin de l'axe`,528,664,44,BLEU,{maxW:1000}); et(mr('collé'),'collé au bord droit',528,70,52,VERT,{lueur:1});
-        if(T>=mr('Coup')) et(mr('Coup'),`Coup d'envoi${NBSP}!`,290,205,52,ROUGE) /* 19/12 : hors du rond central */; }
+        if(T>=mr('Coup')) et(mr('Coup'),`Coup d'envoi${NBSP}!`,290,588,36,ROUGE) /* 19/12 (2) : sous le terrain, entre la ligne de fond et « au plus loin » (il cachait la surface) */; }
       tab.maj(); return; }
     terrainSR98(c,X0,Y0,X1,Y1,{droite:true}); axeSR98(c,XM,Y0-30,Y1+30); butSR98(c,X0,YM,-1); butSR98(c,X1,YM,1);
     et(com,`À toi${NBSP}!`,528,70,60,ORANGE); et(mc('central'),'?',XM+150,YM,80,ROSE,{lueur:1}); et(mc('compléter'),`le compléter, ou déjà symétrique${NBSP}?`,528,664,42,ROSE,{lueur:1,maxW:1000});
