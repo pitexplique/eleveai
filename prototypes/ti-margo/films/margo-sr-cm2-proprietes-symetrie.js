@@ -92,7 +92,7 @@ FILMS['proprietes-symetrie']=function(outils){
     tab.maj();
   }
   const phraseQ=[phraseE('Je suis à 2 m du miroir.',[mq('Je'),mq('suis'),mq('à'),mq('deux'),mq('mètres'),mq('du'),mq('miroir')]),phraseE(`À quelle distance de moi est mon reflet${NBSP}?`,[mq('à',2),mq('quelle'),mq('distance'),mq('de'),mq('moi'),mq('est'),mq('mon'),mq('reflet')])];
-  const rep=[phraseE('2 m devant, 2 m derrière :',[mr('moi'),mr('devant'),mr('derrière')]),phraseE('2 + 2 = 4 m',[mr('deux',3),mr('plus'),mr('deux',4),mr('quatre')])];
+  const rep=[phraseE('2 m devant, 2 m derrière :',[mr('deux',2),mr('mètres',2),mr('devant'),mr('devant'),mr('devant'),mr('devant'),mr('devant')]),phraseE('2 + 2 = 4 m',[mr('deux',3),mr('plus'),mr('deux',4),mr('quatre'),mr('quatre'),mr('mètres',3)])];
   poserMiniature(outils,q-.3,`À quelle distance, mon reflet${NBSP}?`,ardoiseMini([["le miroir du gymnase","#f8f9fa"],["à quelle distance, mon reflet ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le miroir du gymnase",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
