@@ -9,8 +9,8 @@ hexagone), triangles isocèle / équilatéral / rectangle, carré / rectangle / 
 (6e) ; aucun calcul d'aire.
 
 ## À trancher (le choix le plus simple est déjà pris)
-1. **Six femmes et six hommes** : ce lot n'a que 10 paysages → **5 femmes, 5 hommes** (ingénieure, professeure de dessin, médecin, fabricante de
-   cerfs-volants, chanteuse ; graphiste, couturier, directeur de cirque, constructeur de cabanes, créateur de jeux vidéo).
+1. **Six femmes et six hommes** : ce lot n'a que 10 paysages → **5 femmes, 5 hommes** (ingénieure, professeure de dessin, médecin, navigatrice,
+   chanteuse ; graphiste, couturier, directeur de cirque, constructeur de cabanes, créateur de jeux vidéo).
 2. **La Réunion** : aucune touche dans ce lot (deux films sur les 64 des lots 10-12, au lot 11 et au lot 12 : ≈ 3 %).
 3. **Pentagone et hexagone** (87, 96) : gardés, la banque du coach CM2 les emploie ; « octogone » n'est pas dit (le panneau stop est en commentaire,
    l'élève compte).
@@ -45,7 +45,7 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 87 à 96.
 | 91 | `figure_codage` | codage | Le tableau de la professeure de dessin | Les couloirs de la piscine | C, B · A | 09/03/2029 |
 | 92 | `cercle_ensemble_points` | cercle-disque | Les visites de la médecin | La chèvre au piquet | A, C · B | 10/03/2029 |
 | 93 | `figure_programme_construction` | programme-construction | La cabane du constructeur | Le drapeau de mon équipe | C, A · B | 11/03/2029 |
-| 94 | `figure_propriete` | proprietes-figures | Les cerfs-volants de la fabricante | Le tatami de judo | B, A · C | 12/03/2029 |
+| 94 | `figure_propriete` | proprietes-figures | Les pavillons de la navigatrice | Le tatami de judo | B, A · C | 12/03/2029 |
 | 95 | `figure_construire` | construire-figure | La scène de la chanteuse | Le but de handball | A, C · B | 13/03/2029 |
 | 96 | `figure_defi` | figures-defi | Le jeu du créateur de jeux vidéo | Le ballon de foot | C, B · A | 14/03/2029 |
 
@@ -242,16 +242,16 @@ Dossiers R2 : `cm2/maths/ti-margo/<num>-cm2-<ep>/`, numéros 87 à 96.
 
 ## 94 — `figure_propriete` — « Utiliser les propriétés des figures planes »
 
-### Paysage (≈ 1 min 50) — « Les cerfs-volants de la fabricante »
+### Paysage (≈ 1 min 50) — « Les pavillons de la navigatrice »
 | Clé | Image | Voix |
 |---|---|---|
-| 00-accroche | Un atelier lumineux ; Hana, ciseaux et baguettes de bois, colle du papier sur des cerfs-volants. | Salut ! Hana fabrique des cerfs-volants. Pour qu'ils volent bien, ses figures doivent avoir les bonnes propriétés ! |
-| 01-losange | Un cerf-volant en losange, 4 petits traits ; ses deux baguettes se croisent, petit carré au croisement ; « losange : 4 côtés égaux » ; « diagonales perpendiculaires ». | Celui-ci est un losange : quatre côtés de même longueur. Et ses deux baguettes, les diagonales, se coupent à angle droit. |
-| 02-rectangle | Un cerf-volant rectangle ; ses deux diagonales codées pareil ; « rectangle : diagonales de même longueur » ; « se coupent en leur milieu ». | Celui-là est un rectangle. Ses deux diagonales ont la même longueur, et elles se coupent en leur milieu. |
-| 03-carre | Un cerf-volant carré ; « carré : rectangle ET losange ». | Le carré a toutes ces propriétés à la fois : c'est un rectangle, et c'est aussi un losange ! |
-| 04-question | Deux baguettes de « 80 cm », croisées en leur milieu, sans angle droit. Choix A « un losange », B « un rectangle », C « un carré ». | Question ! Hana croise deux baguettes de quatre-vingts centimètres, en leur milieu, mais pas à angle droit. Quelle figure obtient-elle en reliant les bouts ? A : un losange. B : un rectangle. C : un carré. Mets pause, et choisis ! |
-| 04b-reponse | Les bouts se relient : un rectangle ; 4 petits carrés apparaissent ; « diagonales égales, coupées en leur milieu » ; le choix B s'éclaire. | Réponse B ! Des diagonales de même longueur, qui se coupent en leur milieu : c'est un rectangle. Pour un losange ou un carré, les baguettes devraient se croiser à angle droit ! |
-| 05-question | Un cerf-volant en losange : « côté : 30 cm » ; un ruban à coudre tout autour. Choix A « 120 cm », B « 60 cm », C « 90 cm ». | Question ! Le côté de ce losange mesure trente centimètres. Combien de ruban faut-il pour en faire le tour ? A : cent vingt centimètres. B : soixante centimètres. C : quatre-vingt-dix centimètres. Mets pause, et choisis ! |
+| 00-accroche | Le pont d'un voilier ; Hana, navigatrice, ciré jaune, coud des pavillons de toutes les formes, des bandes de tissu croisées dessus. | Salut ! Hana est navigatrice. Sur son voilier, elle coud des pavillons pour faire des signaux. Ses figures doivent avoir les bonnes propriétés ! |
+| 01-losange | Un fanion en losange, 4 petits traits ; deux bandes cousues d'un coin à l'autre, petit carré au croisement ; « losange : 4 côtés égaux » ; « diagonales perpendiculaires ». | Ce fanion est un losange : quatre côtés de même longueur. Et ses deux bandes, d'un coin à l'autre, sont ses diagonales : elles se coupent à angle droit. |
+| 02-rectangle | Un pavillon rectangle, une croix blanche d'un coin à l'autre ; ses deux diagonales codées pareil ; « rectangle : diagonales de même longueur » ; « se coupent en leur milieu ». | Ce pavillon est un rectangle. Ses deux diagonales ont la même longueur, et elles se coupent en leur milieu. |
+| 03-carre | Un pavillon carré ; « carré : rectangle ET losange ». | Le carré a toutes ces propriétés à la fois : c'est un rectangle, et c'est aussi un losange ! |
+| 04-question | Deux bandes de « 80 cm », croisées en leur milieu, sans angle droit. Choix A « un losange », B « un rectangle », C « un carré ». | Question ! Hana croise deux bandes de quatre-vingts centimètres, en leur milieu, mais pas à angle droit. Quelle figure obtient-elle en reliant les bouts ? A : un losange. B : un rectangle. C : un carré. Mets pause, et choisis ! |
+| 04b-reponse | Les bouts se relient : un rectangle ; 4 petits carrés apparaissent ; « diagonales égales, coupées en leur milieu » ; le choix B s'éclaire. | Réponse B ! Des diagonales de même longueur, qui se coupent en leur milieu : c'est un rectangle. Pour un losange ou un carré, les bandes devraient se croiser à angle droit ! |
+| 05-question | Un fanion en losange : « côté : 30 cm » ; un ruban à coudre tout autour. Choix A « 120 cm », B « 60 cm », C « 90 cm ». | Question ! Le côté de ce fanion en losange mesure trente centimètres. Combien de ruban faut-il pour en faire le tour ? A : cent vingt centimètres. B : soixante centimètres. C : quatre-vingt-dix centimètres. Mets pause, et choisis ! |
 | 05b-reponse | Les 4 côtés s'éclairent un à un ; « 30 × 4 = 120 » ; sous B : « 2 côtés » ; sous C : « 3 côtés » ; le choix A s'éclaire. | Réponse A ! Un losange a quatre côtés égaux : trente, fois quatre, cent vingt centimètres. B ne compte que deux côtés, et C en oublie un ! |
 | 06-appris | « Ce que tu as appris », en haut, centré ; « rectangle : 4 angles droits, diagonales égales » ; « losange : 4 côtés égaux, diagonales perpendiculaires » ; « carré : tout à la fois ». | Le rectangle : quatre angles droits, et des diagonales de même longueur. Le losange : quatre côtés égaux, et des diagonales perpendiculaires. Le carré : tout à la fois ! |
 | 07-abonne | Écran de fin. | Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! |
