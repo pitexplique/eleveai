@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Je range ma chambre. Oh ! Tous ces coussins !",
+  "01-deux-paniers": "Un coussin rond. Je le range dans le panier vert. Un coussin carré. Je le range dans le panier violet.",
+  "02-la-forme": "Encore un coussin. Il est rouge, mais il est rond. Je le range dans le panier vert, avec les ronds !",
+  "03-question": "À toi ! Voici un coussin jaune. Regarde bien sa forme. Dans quel panier je le range ? Montre avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. C'est le panier vert ! Le coussin est rond : je le range avec les ronds. Dans le panier violet, il y a les carrés.",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, fais deux tas : les ronds ensemble, les carrés ensemble. À bientôt !"
+}

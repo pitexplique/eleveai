@@ -1,6 +1,6 @@
 # Ti Margo : PETITE SECTION, lot 2 — « Ajouter, enlever » (3 micros) et « Les formes et les longueurs » (7), 19/12/2026
 
-⏳ **À valider par Frédéric avant tout JSON de voix.** Écriture seulement : aucun enregistrement, aucun film, aucun rendu.
+✅ **Lot 2 validé par Frédéric le 19/12/2026**, sans correction. Les 20 JSON de voix sont écrits dans `manim/voix/` (`margo-ps-<nom>-paysage.json`, `margo-ps-<nom>-short.json`). Aucun enregistrement, aucun film, aucun rendu.
 Lot 1 validé le 19/12 sans remarque : mêmes règles, même format (`manim/SCRIPTS-ti-margo-ps-lot1.md`), shorts d'environ 40 s avec un vrai silence, porté à 12 s (ordre du 19/12).
 
 ## À trancher par Frédéric

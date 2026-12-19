@@ -1,6 +1,6 @@
 # Ti Margo : PETITE SECTION, lot 3 — « Les colliers » (3 micros) et « Où et quand » (4), 19/12/2026
 
-⏳ **À valider par Frédéric avant tout JSON de voix.** Écriture seulement : aucun enregistrement, aucun film, aucun rendu.
+✅ **Lot 3 validé par Frédéric le 19/12/2026**, sans correction. Les 13 JSON de voix sont écrits dans `manim/voix/` (`margo-ps-<nom>-paysage.json`, `margo-ps-<nom>-short.json`). Aucun enregistrement, aucun film, aucun rendu.
 Lot 1 validé le 19/12 sans remarque : mêmes règles, même format (`manim/SCRIPTS-ti-margo-ps-lot1.md`), shorts d'environ 40 s avec un vrai silence, porté à 12 s (ordre du 19/12).
 Le paysage de `ps_espace_position` (« Engel et le carton ») existe déjà (pilote) : ici, seulement son short.
 

@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! J'attends le docteur. Oh ! Dans la salle d'attente, il y a un jeu.",
+  "01-rond": "Voici un trou rond. Je prends la pièce ronde. Elle entre !",
+  "02-carre": "Voici un trou carré. J'essaie une pièce ronde. Oh ! Elle n'entre pas. J'essaie la pièce carrée. Elle entre ! Chaque pièce a sa place.",
+  "03-question": "À toi ! Regarde bien le trou. Quelle pièce entre dedans ? La rouge, ou la bleue ? Montre avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. C'est la pièce rouge ! Je la tourne un peu, et elle entre. La pièce bleue n'a pas la même forme.",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, sors trois boîtes, et cherche le couvercle de chaque boîte. À bientôt !"
+}
