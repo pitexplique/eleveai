@@ -65,7 +65,7 @@ FILMS['cases-quadrillage']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('échecs')-.08, tB=lettre('01b-reponse','B');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const X0=288, Y0=100, S=60, ctr=(i,r)=>[X0+(i+.5)*S,Y0+(8-r+.5)*S];
+  const X0=304, Y0=108, S=56, /* 19/12 (2) : échiquier plus petit, loin du titre et des étiquettes du bas */ ctr=(i,r)=>[X0+(i+.5)*S,Y0+(8-r+.5)*S];
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqSR102(c,T,t,txt,x,y,taille,coul,o);
     c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720);
     if(T<q){ echiquierSR102(c,X0,Y0,S); cavalierSR102(c,...ctr(1,8),54); cavalierSR102(c,...ctr(6,8),54);
@@ -75,11 +75,11 @@ FILMS['cases-quadrillage']=function(outils){
       let p=ctr(6,1); if(T>=ts){ const k=Math.min(1,(T-ts)/.6), a=ctr(6,1), b=ctr(5,3); p=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k-Math.sin(k*Math.PI)*90]; }
       cavalierSR102(c,...p,54);
       if(!rep){ et(mq('colonne'),'la colonne et la ligne',528,48,44,BLEU,{maxW:1000}); et(mq('Comment'),`le nom de sa case${NBSP}?`,528,672,44,ROSE,{lueur:1,maxW:1000}); }
-      else { et(mr('lettre'),[`d'abord la lettre, puis le chiffre`],528,48,40,VERT,{maxW:1000}); if(T>=tg) et(tg,'g1',528,672,60,ROSE,{lueur:1}); }
+      else { et(mr('lettre'),[`d'abord la lettre, puis le chiffre`],528,48,40,VERT,{maxW:1000}); if(T>=tg) et(tg,'g1',528,662,50,ROSE,{lueur:1}); }
       tab.maj(); return; }
     echiquierSR102(c,X0,Y0,S);
-    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(mc('colonnes'),'8 colonnes',130,300,38,VERT,{maxW:200}); et(mc('lignes'),'8 lignes',926,300,38,ORANGE,{maxW:200});
-    et(mc('Combien'),`combien de cases${NBSP}?`,528,672,46,ROSE,{lueur:1,maxW:1000});
+    et(com,`À toi${NBSP}!`,528,46,50,ORANGE); et(mc('colonnes'),'8 colonnes',130,300,38,VERT,{maxW:200}); et(mc('lignes'),'8 lignes',926,300,38,ORANGE,{maxW:200});
+    et(mc('Combien'),`combien de cases${NBSP}?`,528,662,42,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
   const phraseQ=[phraseE('Regarde la colonne et la ligne.',[mq('Regarde'),mq('la'),mq('colonne'),mq('et'),mq('la',2),mq('ligne')]),phraseE(`Comment s'appelle la case de mon cavalier${NBSP}?`,[mq('Comment'),mq("s'appelle"),mq('la',3),mq('case'),mq('de'),mq('mon'),mq('cavalier')])];
