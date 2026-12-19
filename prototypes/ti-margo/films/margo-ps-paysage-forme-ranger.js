@@ -83,7 +83,7 @@ FILMS['forme-ranger']=function(outils){
       /* où sont les coussins */
       let pB=traj(T,[[0,B0],[tRond1,MONTRE,.7],[tVert1,[...GL,1],1]]), pC=traj(T,[[0,C0],[tCarre1,MONTRE,.7],[tViolet1,[...VL,1],1]]);
       let pR=traj(T,[[0,R0p],[tEnc,MONTRE,.8],[tVert2,[...GR,1],1]]);
-      let pYC=enQ?[...VR,1]:YC0, pYR=enQ?traj(T,[[0,[720,430,1.1]],[tVertR,[...GM,1],1.1]]):YR0;
+      let pYC=enQ?[...VR,1]:YC0, pYR=enQ?traj(T,[[0,[1210,958,1]],[tVertR,[...GM,1],1.1]]):YR0; /* 19/12 : posé par terre ENTRE les paniers (plus au-dessus du violet) */
       if(enQ){ pB=[...GL,1]; pC=[...VL,1]; pR=[...GR,1]; }
       const dansPanier=p=>p[1]<760&&p[1]>500&&p[2]<1.05;
       /* les lueurs */
@@ -100,7 +100,7 @@ FILMS['forme-ranger']=function(outils){
       if(lVio>0) for(const p of [pC,pYC]) haloPS(fond,carreT(...p),lVio,{pale:true});
       for(const [p,f,co] of ranges) (f==='rond'?coussinRond:coussinCarre)(fond,p,co,0);
       panierDevant(fond,PV,VIOLET); panierDevant(fond,PG,VERT);
-      for(const [p,f,co,l] of libres){ if(!enQ&&p[1]>900) ombrePS(fond,p[0],p[1]+86,110,14,.25); haloPS(fond,(f==='rond'?rondT:carreT)(...p),l*.9); (f==='rond'?coussinRond:coussinCarre)(fond,p,co,0); }
+      for(const [p,f,co,l] of libres){ if(p[1]>900) ombrePS(fond,p[0],p[1]+86,110,14,.25); haloPS(fond,(f==='rond'?rondT:carreT)(...p),l*.9); (f==='rond'?coussinRond:coussinCarre)(fond,p,co,0); }
       if(T<acc+DUR['00-accroche']) ceinturePS(fond,1760,560,.85); }
     K.nuit(T); }
 
