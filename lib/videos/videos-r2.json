@@ -30237,5 +30237,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_escalier&display=simple"
+ },
+ "margo-sr-cm2-axe-symetrie": {
+  "fichier": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-paysage-miniature.vignette.webp",
+  "titre": "Les feuilles de la scientifique : reconnaître un axe de symétrie — Ti Margo — épisode 97 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_axe&display=simple"
+ },
+ "margo-sr-cm2-axe-symetrie-short": {
+  "fichier": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-short.mp4",
+  "poster": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/97-cm2-axe-symetrie/eleveai-maths-margo-sr-cm2-axe-symetrie-short-miniature.vignette.webp",
+  "titre": "L'étoile de mer : reconnaître un axe de symétrie — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_axe&display=simple"
+ },
+ "margo-sr-cm2-proprietes-symetrie-short": {
+  "fichier": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-short.mp4",
+  "poster": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-short-miniature.vignette.webp",
+  "titre": "Le miroir du gymnase : propriétés de la symétrie — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_propriete&display=simple"
+ },
+ "margo-sr-cm2-deplacement-short": {
+  "fichier": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-short.mp4",
+  "poster": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-short-miniature.vignette.webp",
+  "titre": "Le parapente : décrire un déplacement — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple"
  }
 }

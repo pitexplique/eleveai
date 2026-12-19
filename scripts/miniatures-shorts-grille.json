@@ -12291,5 +12291,79 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sr-cm2-axe-symetrie-short": {
+    "question": [
+      "L'étoile de mer :",
+      "5 bras pareils"
+    ],
+    "accroche": "COMBIEN D'AXES ?",
+    "calcul": [
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-proprietes-symetrie-short": {
+    "question": [
+      "À 2 m du miroir :"
+    ],
+    "accroche": "ET MON REFLET ?",
+    "calcul": [
+      [
+        "2 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-deplacement-short": {
+    "question": [
+      "De (2 ; 5)",
+      "à (6 ; 1) :"
+    ],
+    "accroche": "QUEL DÉPLACEMENT ?",
+    "calcul": [
+      [
+        "4 à droite, 4 en bas ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 à droite, 4 en haut ?",
+        "jaune",
+        85
+      ],
+      [
+        "6 à droite, 1 en bas ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
