@@ -92,7 +92,7 @@ FILMS['cases-quadrillage']=function(outils){
   const m0=M('00-accroche'), m1=M('01-colonnes-lignes'), m2=M('02-case'), m3=M('03-ordre'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Sacha')-.08;
   const clig=(T,t,d=1.4)=>T>=t&&T<t+d?`rgba(240,101,149,${.55+.45*Math.sin(T*9)})`:null;
-  const X0=-20, Y0=140, S=100, /* 19/12 : plans décalés à droite, les numéros de ligne ne sont plus coupés par le cadre */ ctr=(i,r)=>[X0+(i+.5)*S,Y0+(5-r+.5)*S], QX=-48, QY=150, QS=74, cq=(i,r)=>[QX+(i+.5)*QS,QY+(5-r+.5)*QS];
+  const X0=-20, Y0=140, S=100, /* 19/12 : plans décalés à droite, les numéros de ligne ne sont plus coupés par le cadre */ ctr=(i,r)=>[X0+(i+.5)*S,Y0+(5-r+.5)*S], QX=-62, QY=150, QS=66, /* 19/12 (2) : plan plus petit, les étiquettes de droite ne mordent plus la colonne H */ cq=(i,r)=>[QX+(i+.5)*QS,QY+(5-r+.5)*QS];
   const VERTC='rgba(105,219,124,.5)', ORC='rgba(255,169,77,.5)', ROSEC='rgba(240,101,149,.8)';
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqSR102P(c,T,t,txt,x,y,taille,coul,o);
     if(T>=ap){ /* ce que tu as appris */
@@ -105,16 +105,16 @@ FILMS['cases-quadrillage']=function(outils){
       et(n2('musée'),'musée : G5',90,676,32,BLEU,{fond:'#fff'}); et(n2('fontaine'),'fontaine : G2',330,676,32,BLEU,{fond:'#fff'});
       if(!rep) et(n2('commun'),`en commun${NBSP}?`,200,44,40,ROSE,{lueur:1,maxW:600});
       else { et(p2('lettre'),'même lettre G : même colonne',200,44,36,VERT,{lueur:1,maxW:600});
-        if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],420,300,32,VERT,{maxW:200});
-        if(T>=p2('confond')) et(p2('confond'),'B : lettre ≠ nombre',420,460,32,ROUGE,{maxW:200}); }
+        if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],398,300,32,VERT,{maxW:212});
+        if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],398,450,32,ROUGE,{maxW:212}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la statue du lion */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       const tc=rep?p1('Colonne'):1e9, tl=rep?p1('ligne'):1e9, tf=rep?p1('F',2):1e9;
       planSR102P(c,QX,QY,QS,{teinte:(i,l)=>T>=tf&&i===2&&l===2?ROSEC:T>=tl&&l===2?ORC:T>=tc&&i===2?VERTC:null}); lionSR102P(c,...cq(2,2),QS*1.5);
       if(!rep) et(n1('quelle'),`dans quelle case${NBSP}?`,200,676,40,ROSE,{lueur:1,maxW:600});
-      else { et(p1('Colonne'),'colonne F, puis ligne 2',200,676,36,VERT,{maxW:600}); if(T>=tf) et(tf,'F2',420,150,52,ROSE,{lueur:1,fond:'#fff'});
-        if(T>=p1('premier')) et(p1('premier'),['A : le nombre','d\'abord ? non'],420,300,32,ROUGE,{maxW:200});
-        if(T>=p1('trompe')) et(p1('trompe'),['B : mauvaise','ligne'],420,450,32,ROUGE,{maxW:200}); }
+      else { et(p1('Colonne'),'colonne F, puis ligne 2',200,676,36,VERT,{maxW:600}); if(T>=tf) et(tf,'F2',398,150,52,ROSE,{lueur:1,fond:'#fff'});
+        if(T>=p1('premier')) et(p1('premier'),['A : le nombre','d\'abord ? non'],398,300,32,ROUGE,{maxW:212});
+        if(T>=p1('trompe')) et(p1('trompe'),['B : mauvaise','ligne'],398,450,32,ROUGE,{maxW:212}); }
     } else if(T>=l1){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720);
       const tc=T>=l2?m2('E'):1e9, tl=T>=l2?m2('trois'):1e9, te=T>=l2?m2('E',2):1e9;
       planSR102P(c,X0,Y0,S,{lettres:T>=m1('lettre'),nombres:T>=m1('nombre'),teinte:(i,l)=>T>=te&&i===1&&l===3?ROSEC:T>=tl&&l===3?ORC:T>=tc&&i===1?VERTC:null});
