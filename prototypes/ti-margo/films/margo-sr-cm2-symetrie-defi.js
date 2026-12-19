@@ -66,9 +66,9 @@ FILMS['symetrie-defi']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('flocon')-.08, tB=lettre('01b-reponse','B');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const FX=528, FY=370, FR=230;
+  const FX=528, FY=365, FR=210; /* 19/12 : flocon et axes plus courts, loin des étiquettes du haut et du bas */
   /* un axe passant par le centre du flocon, à l'angle a (en degrés), qui paraît à t */
-  const axe=(c,T,t,a,coul)=>{ if(T<t) return; const r=FR*1.25*Math.min(1,(T-t)/.4), dx=Math.cos(a*Math.PI/180)*r, dy=Math.sin(a*Math.PI/180)*r;
+  const axe=(c,T,t,a,coul)=>{ if(T<t) return; const r=FR*1.08*Math.min(1,(T-t)/.4), dx=Math.cos(a*Math.PI/180)*r, dy=Math.sin(a*Math.PI/180)*r;
     c.save(); c.setLineDash([22,14]); c.lineCap='round'; c.strokeStyle='#212529'; c.lineWidth=17; c.beginPath(); c.moveTo(FX-dx,FY-dy); c.lineTo(FX+dx,FY+dy); c.stroke(); c.strokeStyle=coul; c.lineWidth=11; c.stroke(); c.restore(); };
   const neige=c=>{ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#f8f9fa'; c.fillRect(0,560,1056,160);
     for(const [x,h] of [[90,300],[220,220],[860,260],[990,320]]) sapinSR101(c,x,580,h); };
@@ -84,7 +84,7 @@ FILMS['symetrie-defi']=function(outils){
         [90,30,150].forEach((a,i)=>axe(c,T,t1+i*.35,a,'#69db7c')); [0,60,120].forEach((a,i)=>axe(c,T,t2+i*.35,a,'#ffa94d'));
         et(t1,'3 par les branches',528,70,44,VERT,{maxW:1000});
         if(T>=t2&&T<mr('six')) et(t2,'+ 3 entre les branches',528,664,44,ORANGE,{maxW:1000});
-        if(T>=mr('six')) et(mr('six'),'3 + 3 = 6',528,664,54,ROSE,{lueur:1}); }
+        if(T>=mr('six')) et(mr('six'),'3 + 3 = 6',528,666,50,ROSE,{lueur:1}); }
       tab.maj(); return; }
     et(com,`À toi${NBSP}!`,528,70,60,ORANGE);
     if(T>=mc('prénom')){ c.save(); c.globalAlpha=Math.min(1,(T-mc('prénom'))/.5); c.fillStyle='#1c7ed6'; c.font='900 120px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('TON PRÉNOM',528,330); c.restore(); }
