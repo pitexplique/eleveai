@@ -117,7 +117,7 @@ FILMS['reperage-defi']=function(outils){
         if(T>=p2('oublie')) et(p2('oublie'),'A : oublie ←',90,688,24,ROUGE,{maxW:240}); if(T>=p2("l'ajoute")) et(p2("l'ajoute"),'B : + 1 au lieu de − 1',340,688,24,ROUGE,{maxW:240}); }
     } else if(T>=q1){ const rep=T>=r1, ts=rep?p1('sept'):1e9, tc=rep?p1('quatre',2):1e9; /* question 1 : le centre du cratère */
       ROCHE(c,640); const C1=cq(1,3), C2=cq(7,3), M=cq(4,3);
-      c.fillStyle='#ffc9c9'; c.beginPath(); c.ellipse(M[0],M[1],3*QS,1.6*QS,0,0,7); c.fill(); c.fillStyle='rgba(250,82,82,.55)'; c.beginPath(); c.ellipse(M[0],M[1],1.6*QS,.8*QS,0,0,7); c.fill();
+      /* 19/12 : le cœur du cratère (son centre) n'apparaît qu'avec la réponse, et le cratère s'arrête avant les capteurs */ c.fillStyle='#ffc9c9'; c.beginPath(); c.ellipse(M[0],M[1],2.5*QS,1.5*QS,0,0,7); c.fill(); if(T>=tc){ c.fillStyle='rgba(250,82,82,.55)'; c.beginPath(); c.ellipse(M[0],M[1],1.4*QS,.75*QS,0,0,7); c.fill(); }
       repereSR106P(c,QX,QY,QS,7,5); capteurSR106P(c,...C1,QS*1.2); capteurSR106P(c,...C2,QS*1.2);
       if(T>=ts){ c.strokeStyle=ORANGE; c.lineWidth=5; for(let i=1;i<7;i++){ if(T<ts+i*.12) break; c.beginPath(); c.moveTo(QX+(i+.15)*QS,C1[1]+16); c.lineTo(QX+(i+.85)*QS,C1[1]+16); c.stroke(); } }
       if(T>=tc){ c.fillStyle='#fff'; c.beginPath(); c.arc(...M,15,0,7); c.fill(); c.fillStyle=ROSE; c.beginPath(); c.arc(...M,11,0,7); c.fill(); }
