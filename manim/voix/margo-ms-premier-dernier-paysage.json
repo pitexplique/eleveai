@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Coucou ! Il fait chaud. Le marchand de glaces est là ! Mes copains font la file. Chacun attend son tour.",
+  "01-premier": "Qui est le premier ? Le premier est tout devant, près du marchand. C'est le copain en rouge. Il est servi avant tout le monde.",
+  "02-dernier": "Qui est le dernier ? Le dernier est tout au bout de la file. C'est le copain en vert. Derrière lui, il n'y a personne.",
+  "03-avance": "Le copain en rouge a sa glace. Il s'en va. La file avance. Maintenant, le premier, c'est le copain en jaune ! Et le dernier ? Toujours le copain en vert.",
+  "04-question": "À toi ! Voici la file du bus. Le bus est là, la porte est ouverte. Qui est le dernier de la file ? Montre-le avec ton doigt.",
+  "04b-reponse": "On regarde ensemble. Le premier est près de la porte du bus : c'est le copain au bonnet orange. Le dernier est tout au bout : c'est le copain au bonnet violet ! Derrière lui, il n'y a personne.",
+  "05-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, mets tes doudous en file devant la porte. Qui est le premier ? Qui est le dernier ? À bientôt !"
+}

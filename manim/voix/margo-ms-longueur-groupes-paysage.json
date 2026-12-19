@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Je construis une cabane dans la forêt. J'ai ramassé plein de bâtons. Je les range, pour bien construire.",
+  "01-trois": "Voici un bâton court. Voici un bâton long. Et celui-ci ? Ni court, ni long : c'est un bâton moyen. Je fais trois tas : les courts, les moyens, les longs.",
+  "02-trier": "Ce bâton ? Je le pose à côté, au même départ. Il est comme le long : dans le tas des longs. Et celui-ci ? Il est comme le court : dans le tas des courts. Et celui-ci ? Comme le moyen : dans le tas des moyens.",
+  "03-question": "À toi ! Voici encore un bâton. Regarde bien sa longueur. Dans quel tas est-ce que je le range ? Montre le tas avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. Je le pose au même départ. Il est aussi long que les bâtons longs. Il va dans le tas au ruban bleu ! Et voilà ma cabane.",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, sors les cuillères. Fais trois tas : les courtes, les moyennes, les longues ! À bientôt !"
+}

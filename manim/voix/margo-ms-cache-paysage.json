@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Je jardine. Je plante un rang. Mais il reste un trou. Qu'est-ce que je plante ici ?",
+  "01-dire": "Je dis le rang depuis le début. Salade, tomate. Salade, tomate. Et ici ?",
+  "02-trouver": "Après une tomate, il vient une salade. Je plante une salade ! Je vérifie. Salade, tomate. Salade, tomate. Salade, tomate. C'est bon !",
+  "03-question": "À toi ! Voici le rang de fleurs. Dis les couleurs tout haut. Rose, rose, blanche. Rose… Quelle fleur est-ce que je plante dans le trou ? Montre-la avec ton doigt.",
+  "03b-reponse": "On le dit ensemble. Rose, rose, blanche. Rose, rose, blanche. Il manque une fleur rose ! Je la plante.",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Un grand pose : une chaussure, une chaussette, une chaussure, une chaussette. Ferme les yeux. Il en enlève une. Laquelle manque ? À bientôt !"
+}

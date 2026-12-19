@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Dans le jardin, il y a un chemin de six dalles. Je peins un chiffre sur chaque dalle. Dans l'ordre !",
+  "01-ordre": "Regarde. Un. Deux. Trois. Oh ! Engel dort sur cette dalle. Je continue plus loin. Cinq. Six.",
+  "02-manque": "Engel se réveille. Cette dalle est vide. Quel chiffre manque ? Je dis la comptine. Un. Deux. Trois. Après trois, je dis quatre. Je peins le quatre !",
+  "03-question": "À toi ! Voici un autre chemin. Il manque un chiffre. Dis la comptine avec ton doigt. Quel chiffre est-ce que je dois peindre ? Montre le bon carton.",
+  "03b-reponse": "On le dit ensemble. Un. Deux. Trois. Quatre. Après quatre, je dis cinq. Et après, six. Il manque le cinq ! C'est le carton bleu.",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, écris les chiffres de un à six sur six feuilles. Pose-les par terre, dans l'ordre. Puis saute de l'une à l'autre ! À bientôt !"
+}

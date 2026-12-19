@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Coucou ! J'arrive devant l'école. Il y a des voitures, et il y a des vélos. Est-ce qu'il y a plus de voitures, ou plus de vélos ?",
+  "01-doute": "Les voitures sont grosses : elles prennent beaucoup de place. Les vélos sont fins. Je ne le vois pas d'un coup d'œil. Alors, je compte !",
+  "02-compter": "Je compte les voitures. Une voiture. Et encore une, ça fait deux. Et encore une, ça fait trois. Et encore une, ça fait quatre. Quatre voitures. Je compte les vélos. Un vélo. Et encore un, ça fait deux. Et encore un, ça fait trois. Et encore un, ça fait quatre. Et encore un, ça fait cinq. Et encore un, ça fait six. Six vélos.",
+  "03-comparer": "Quatre voitures, six vélos. Six, c'est plus que quatre. Il y a plus de vélos !",
+  "04-question": "À toi ! Voici le garage de l'école. Compte les poussettes, les trottinettes et les tricycles. Où est-ce qu'il y en a le plus ? Montre avec ton doigt.",
+  "04b-reponse": "On compte ensemble. Ici, trois poussettes. Ici, quatre trottinettes. Ici, cinq tricycles. Cinq, c'est plus que trois, et plus que quatre. Il y a plus de tricycles !",
+  "05-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, prends des cuillères et des fourchettes. Compte-les. Où est-ce qu'il y en a le plus ? À bientôt !"
+}

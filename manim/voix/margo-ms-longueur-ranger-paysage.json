@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Coucou ! Aujourd'hui, j'aide Léon, le bibliothécaire. Six livres sont tombés. On les range, du plus petit au plus grand.",
+  "01-plus-petit": "Je cherche le plus petit. Le voici ! Je le pose en premier. Puis je cherche le plus petit de ceux qui restent. Je le pose à côté.",
+  "02-suite": "Et je recommence. Le plus petit de ceux qui restent. Encore. Encore. Et voici le plus grand, tout au bout !",
+  "03-escalier": "Regarde : ça monte, comme un escalier. Marche après marche. Les livres sont bien rangés !",
+  "04-question": "À toi ! Voici trois étagères. Sur quelle étagère est-ce que les livres montent comme un escalier, du plus petit au plus grand ? Montre-la avec ton doigt.",
+  "04b-reponse": "On regarde ensemble. Sur l'étagère jaune, ça monte, marche après marche : c'est bien rangé ! Sur l'étagère bleue, un grand livre est au début. Sur l'étagère rouge, un livre est trop petit pour sa place.",
+  "05-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, prends cinq livres. Range-les du plus petit au plus grand. Est-ce que ça fait un escalier ? À bientôt !"
+}

@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Aujourd'hui, j'aide Hugo, le carreleur. Il pose des carreaux sur la terrasse. Regarde : il reste un trou.",
+  "01-essai": "Je prends un carreau. Je le pose. Oh ! Il n'entre pas. Les pointes dépassent.",
+  "02-tourner": "Je ne change pas de carreau. Je le tourne. Encore un peu. Et je pose. Clac ! Il entre. Il fallait juste le tourner !",
+  "03-question": "À toi ! Voici un autre trou. Quel carreau peut entrer dans ce trou, si je le tourne ? Montre-le avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. C'est le carreau bleu ! Je le tourne. Encore un peu. Clac ! Il entre. La terrasse est finie. Merci, Hugo !",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, trace le tour d'un livre sur une feuille. Tourne la feuille. Puis repose le livre, juste dans son tour ! À bientôt !"
+}

@@ -1,0 +1,10 @@
+{
+  "00-accroche": "Coucou ! Je vais te raconter ma journée. Regarde bien le soleil, par la fenêtre.",
+  "01-matin": "C'est le matin. Le soleil se lève. Je me réveille, et je prends mon petit-déjeuner.",
+  "02-midi": "C'est le midi. Le soleil est tout en haut. J'ai faim : je mange mon repas.",
+  "03-apres-midi": "C'est l'après-midi. Je joue dehors.",
+  "04-soir-nuit": "C'est le soir. Le soleil se couche. Je mets mon pyjama. Et voici la nuit. La lune brille. Je dors. Chut…",
+  "05-question": "À toi ! Voici trois moments de ma journée. Quelle image montre le matin ? Montre-la avec ton doigt.",
+  "05b-reponse": "On regarde ensemble. C'est l'image jaune ! Le soleil se lève, et je prends mon petit-déjeuner : c'est le matin. Ici, c'est le midi. Et là, c'est la nuit.",
+  "06-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, regarde par la fenêtre. Est-ce le matin, l'après-midi, ou le soir ? À bientôt !"
+}
