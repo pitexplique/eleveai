@@ -138,10 +138,10 @@ FILMS['symetrie-defi']=function(outils){
   const questions=[
     question('04-question','04b-reponse','A',[phraseE(`Combien d'axes de symétrie`,[n1('Combien'),n1("d'axes"),n1('de'),n1('symétrie')]),phraseE(`a ce losange${NBSP}?`,[n1('a'),n1('ce'),n1('losange')])],
       ['2','4','1'],
-      [phraseE('ses 2 diagonales',[p1('deux'),p1('diagonales')]),phraseE(`4, c'est pour le carré`,[p1('milieux'),p1('carré')])]),
-    question('05-question','05b-reponse','C',[phraseE('Un carré, un hexagone régulier, un cercle :',[n2('carré'),n2('hexagone'),n2('régulier'),n2('cercle')]),phraseE(`lequel a le plus d'axes${NBSP}?`,[n2('Laquelle'),n2('plus'),n2("d'axes")])],
+      [phraseE('ses 2 diagonales',[p1('Ses'),p1('deux'),p1('diagonales')]),phraseE(`4, c'est pour le carré`,[p1("c'est"),p1("c'est"),p1('pour'),p1('le'),p1('carré')])]),
+    question('05-question','05b-reponse','C',[phraseE('Un carré, un hexagone régulier, un cercle :',[n2('un'),n2('carré'),n2('un',2),n2('hexagone'),n2('régulier'),n2('un',3),n2('cercle'),n2('cercle')]),phraseE(`lequel a le plus d'axes${NBSP}?`,[n2('Laquelle'),n2('a'),n2('le'),n2('plus'),n2("d'axes")])],
       ['le carré',`<span class="deux">l'hexagone régulier</span>`,'le cercle'],
-      [phraseE('carré 4, hexagone 6,',[p2('carré'),p2('quatre'),p2("l'hexagone"),p2('six')]),phraseE('cercle : une infinité',[p2('cercle'),p2('infinité')])])
+      [phraseE('carré 4, hexagone 6,',[p2('carré'),p2('quatre'),p2("l'hexagone"),p2('six')]),phraseE('cercle : une infinité',[p2('cercle'),p2('cercle'),p2('une'),p2('infinité')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,`Combien<br>d'axes&nbsp;?`);
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
