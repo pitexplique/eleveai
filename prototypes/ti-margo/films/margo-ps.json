@@ -13,6 +13,16 @@
     "associer": "08",
     "comptine": "09",
     "chacun": "10",
-    "pareil": "11"
+    "pareil": "11",
+    "ajout": "12",
+    "retrait": "13",
+    "composer": "14",
+    "forme-pareille": "15",
+    "forme-ranger": "16",
+    "forme-trou": "17",
+    "forme-assembler": "18",
+    "longueur-comparer": "19",
+    "longueur-pareil": "20",
+    "longueur-escalier": "21"
   }
 }
