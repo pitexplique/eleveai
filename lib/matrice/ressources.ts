@@ -1668,11 +1668,32 @@ export const RESSOURCES: RessourceEleveAI[] = [
     titre: "Toutes les vidéos EleveAI",
     promesse: "Les leçons en vidéo et les shorts, rangés par classe, avec une recherche.",
     url: "/video",
-    motsCles: ["video", "videos", "youtube", "regarder", "short", "shorts", "film", "lecon en video"],
+    motsCles: ["video", "videos", "youtube", "regarder", "short", "shorts", "film", "lecon en video", "dessin anime", "dessins animes", "ti margo"],
     niveaux: ["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "terminale", "prof", "parent"],
     matiere: "transversal",
     notions: ["*"],
     intentions: ["comprendre"],
+    type: "video",
+    statut: "validee",
+  },
+  {
+    /**
+     * ⭐ LA MATERNELLE (19/12/2026). Frédéric : « mets en ligne le lot 1 PS »,
+     * puis « mettre à jour ressources.ts avec les nouvelles vidéos ». Les dessins
+     * animés Ti Margo de petite section (29 vidéos, épisodes 01-15) sont sur le
+     * coach PS, que la page /maternelle ouvre ; la recherche ne connaissait pas
+     * la maternelle. Pas de profil PS/MS/GS dans la matrice : ce sont les
+     * parents et les profs qui cherchent.
+     */
+    id: "maternelle",
+    titre: "La maternelle avec Ti Margo",
+    promesse: "Petite, moyenne et grande section : des dessins animés et un coach qui parle, rien à lire.",
+    url: "/maternelle",
+    motsCles: ["maternelle", "petite section", "moyenne section", "grande section", "ps", "ms", "gs", "3 ans", "4 ans", "5 ans", "dessin anime", "ti margo"],
+    niveaux: ["parent", "prof"],
+    matiere: "maths",
+    notions: ["*"],
+    intentions: ["comprendre", "entrainer"],
     type: "video",
     statut: "validee",
   },
