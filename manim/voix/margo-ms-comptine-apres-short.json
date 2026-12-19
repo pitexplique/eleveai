@@ -1,6 +1,6 @@
 {
-  "00-accroche": "Coucou ! Je saute à la corde. Compte mes sauts avec moi ! Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix. Onze. Douze ! Ouf !",
-  "01-question": "À toi ! Je recommence. Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix. Et après ? Dis-le tout haut !",
-  "01b-reponse": "On le dit ensemble. Neuf. Dix. Onze ! Après dix, c'est onze. Et encore un saut : douze !",
+  "00-accroche": "Coucou ! Je saute à la corde. Compte mes sauts avec moi ! Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix . Onze. Douze ! Ouf !",
+  "01-question": "À toi ! Je recommence. Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix . Et après ? Dis-le tout haut !",
+  "01b-reponse": "On le dit ensemble. Neuf. Dix . Onze ! Après dix, c'est onze. Et encore un saut : douze !",
   "02-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, saute sur place. Compte tes sauts tout haut, jusqu'à douze ! À bientôt !"
 }

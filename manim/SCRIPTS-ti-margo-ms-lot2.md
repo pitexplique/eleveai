@@ -14,6 +14,7 @@ Ce lot : **7 paysages nouveaux + 8 shorts = 15 voix.**
 - ⚠️ **Shorts plus courts qu'au lot 1.** Mesure faite sur les voix du lot 1 : un short y fait 92 à 119 mots, soit environ 1 min 10 avec le débit lent de Julie et le silence, pas 30 à 45 s comme je l'avais écrit. Ici, je vise 70 à 90 mots (environ 55 s à 1 min).
 - ⚠️ **La comptine (micro 5) va jusqu'à douze**, comme le veut le BO en MS. C'est le seul film où l'on dit des nombres au-dessus de six ; chacun s'allume sur un barreau ou un fanion quand il est dit. La réponse se **dit tout haut** : il n'y a pas trois dessins au choix (on ne peut pas dessiner « neuf » sans chiffre ni grande collection).
 - Voix Julie : « Sept . » est écrit avec une espace avant le point, pour qu'elle marque la pause.
+- ⚠️ 19/12, à l'enregistrement : Julie avalait aussi la pause après « Dix. » (0,39 s jusqu'au mot suivant, contre 1,4 s entre les autres nombres). Écrit « Dix . » dans les voix de la comptine (1,45 s mesuré). Ne pas écraser en régénérant les JSON.
 - Métier du lot : Zoé, la bergère. Aucun contexte de La Réunion (il viendra au lot 3 ou 4). Engel n'apparaît pas.
 
 | N° | Micro | Paysage | Short | Réponse paysage | Réponse short |
@@ -164,9 +165,9 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 |---|---|---|
 | 00-accroche | Un parc. Un très grand toboggan vu de côté : son échelle de douze gros barreaux prend toute la hauteur de l'écran. Ti Margo au pied. | Coucou ! Je suis au parc. Voici le grand toboggan ! Son échelle est très haute. Je monte, et je compte les barreaux. |
 | 01-six | Ti Margo monte. Chaque barreau s'allume quand son nombre est dit. Arrêt au sixième, à mi-hauteur. | Un. Deux. Trois. Quatre. Cinq. Six. Ces nombres, je les connais bien ! |
-| 02-douze | Ti Margo reprend la montée, barreau après barreau, jusqu'en haut. Il glisse. | Et après ? Je continue. Sept . Huit. Neuf. Dix. Onze. Douze. Douze barreaux : je suis tout en haut ! Youpi ! |
+| 02-douze | Ti Margo reprend la montée, barreau après barreau, jusqu'en haut. Il glisse. | Et après ? Je continue. Sept . Huit. Neuf. Dix . Onze. Douze. Douze barreaux : je suis tout en haut ! Youpi ! |
 | 03-question | Ti Margo remonte ; les barreaux s'allument jusqu'au huitième. Le neuvième clignote doucement. Ti Margo, la main à l'oreille. Silence de 12 s. | À toi ! Je remonte. Dis les nombres avec moi. Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Et après ? Dis-le tout haut ! |
-| 03b-reponse | Le septième et le huitième se rallument, puis le neuvième brille fort. Ti Margo finit la montée et glisse. | On le dit ensemble. Sept . Huit. Neuf ! Après huit, c'est neuf. Et je continue. Dix. Onze. Douze. Youpi ! |
+| 03b-reponse | Le septième et le huitième se rallument, puis le neuvième brille fort. Ti Margo finit la montée et glisse. | On le dit ensemble. Sept . Huit. Neuf ! Après huit, c'est neuf. Et je continue. Dix . Onze. Douze. Youpi ! |
 | 04-jeu | Un escalier de maison. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, monte un escalier. Compte les marches tout haut, jusqu'à douze ! À bientôt ! |
 
 - **Question** : après huit ? **Réponse dite tout haut** : neuf. Pas de dessins au choix (voir le haut du fichier).
@@ -179,9 +180,9 @@ Bonnes réponses (pilote compris, comptine à part) : 5 à gauche, 5 au milieu, 
 
 | Clé | Ce qu'on voit | Voix |
 |---|---|---|
-| 00-accroche | La cour de récré. Deux copains tournent une grande corde, Ti Margo saute. Au-dessus, une guirlande de douze gros fanions : un fanion s'allume à chaque saut. | Coucou ! Je saute à la corde. Compte mes sauts avec moi ! Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix. Onze. Douze ! Ouf ! |
-| 01-question | La guirlande s'éteint. Ti Margo ressaute : dix fanions s'allument, le onzième clignote. Main à l'oreille. Silence de 12 s. | À toi ! Je recommence. Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix. Et après ? Dis-le tout haut ! |
-| 01b-reponse | Le neuvième et le dixième se rallument, le onzième brille fort, puis le douzième. | On le dit ensemble. Neuf. Dix. Onze ! Après dix, c'est onze. Et encore un saut : douze ! |
+| 00-accroche | La cour de récré. Deux copains tournent une grande corde, Ti Margo saute. Au-dessus, une guirlande de douze gros fanions : un fanion s'allume à chaque saut. | Coucou ! Je saute à la corde. Compte mes sauts avec moi ! Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix . Onze. Douze ! Ouf ! |
+| 01-question | La guirlande s'éteint. Ti Margo ressaute : dix fanions s'allument, le onzième clignote. Main à l'oreille. Silence de 12 s. | À toi ! Je recommence. Un. Deux. Trois. Quatre. Cinq. Six. Sept . Huit. Neuf. Dix . Et après ? Dis-le tout haut ! |
+| 01b-reponse | Le neuvième et le dixième se rallument, le onzième brille fort, puis le douzième. | On le dit ensemble. Neuf. Dix . Onze ! Après dix, c'est onze. Et encore un saut : douze ! |
 | 02-jeu | Un enfant qui saute sur place. L'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, saute sur place. Compte tes sauts tout haut, jusqu'à douze ! À bientôt ! |
 
 - **Réponse dite tout haut** : onze.
