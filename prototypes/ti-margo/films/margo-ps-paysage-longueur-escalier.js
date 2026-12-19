@@ -47,13 +47,13 @@ FILMS['longueur-escalier']=function(outils){
   const SOL=900, PET=170, MOY=280, GRA=400;
   const XB=[720,920,1120];
   /* le panier d'osier, debout : milieu x, bas au sol y, hauteur H */
-  const WP=140;
+  const WP=124; /* 19/12 : paniers plus étroits, groupes décalés : loin de la queue de Ti Margo, tapis bien séparés */
   function panier(c,x,yb,H,l=0){ lueurPS(c,x,yb-H/2,WP,H*.6+30,l); c.save(); c.fillStyle='#e0a96d'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.moveTo(x-WP/2,yb-H); c.lineTo(x+WP/2,yb-H); c.lineTo(x+WP/2-10,yb); c.lineTo(x-WP/2+10,yb); c.closePath(); c.fill(); c.stroke();
     c.save(); c.clip(); c.strokeStyle='rgba(138,90,43,.45)'; c.lineWidth=5; for(let y=yb-H+18;y<yb;y+=22){ c.beginPath(); c.moveTo(x-WP/2,y); c.lineTo(x+WP/2,y); c.stroke(); } for(let k=-2;k<=2;k++){ c.beginPath(); c.moveTo(x+k*24,yb-H); c.lineTo(x+k*22,yb); c.stroke(); } c.restore();
     c.fillStyle='#a0703f'; c.beginPath(); c.roundRect(x-WP/2-6,yb-H-10,WP+12,18,8); c.fill(); c.restore(); }
   function tapis(c,x0,x1,co,l=0,pale=false){ if(l>0) haloPS(c,cc=>cc.roundRect(x0-8,SOL-14,x1-x0+16,58,24),l*.9,{pale,ep:26}); c.fillStyle=co[0]; c.strokeStyle=co[1]; c.lineWidth=6; c.beginPath(); c.roundRect(x0,SOL-6,x1-x0,42,18); c.fill(); c.stroke(); }
   const HP=[170,280,400];
-  const RX=[690,850,1010], VX=[1180,1340,1500];
+  const RX=[745,883,1021], VX=[1230,1368,1506];
   /* le jeu : trois bouteilles en plastique */
   function bouteille(c,x,yb,H,z,l){ if(z<=0) return; c.save(); c.globalAlpha=z; lueurPS(c,x,yb-H/2,90,H*.6,l); c.fillStyle='rgba(165,216,255,.85)'; c.strokeStyle='#1c7ed6'; c.lineWidth=6;
     c.beginPath(); c.moveTo(x-46,yb); c.lineTo(x-46,yb-H*.68); c.quadraticCurveTo(x-46,yb-H*.82,x-18,yb-H*.88); c.lineTo(x-18,yb-H+14); c.lineTo(x+18,yb-H+14); c.lineTo(x+18,yb-H*.88); c.quadraticCurveTo(x+46,yb-H*.82,x+46,yb-H*.68); c.lineTo(x+46,yb); c.closePath(); c.fill(); c.stroke();
@@ -63,7 +63,7 @@ FILMS['longueur-escalier']=function(outils){
     if(T>=jeu){ const hs=[200,300,420], xs=[800,980,1160], ts=[tPetiteJ,tMoyJ,tGrJ];
       xs.forEach((x,i)=>bouteille(fond,x,SOL,hs[i],entreE(T,tBout-.7+i*.25,tBout+i*.25),luPS(T,ts[i]-.2,ts[i]+1.2))); }
     else if(T>=q){ const enR=T>=r;
-      tapis(fond,604,1096,['#ff8787','#c92a2a'],enR?luPS(T,tRouge-.2,tPetit-.4):0); tapis(fond,1104,1576,['#8ce99a','#2b8a3e']);
+      tapis(fond,668,1098,['#ff8787','#c92a2a'],enR?luPS(T,tRouge-.2,tPetit-.4):0); tapis(fond,1153,1583,['#8ce99a','#2b8a3e']);
       panier(fond,RX[0],SOL,HP[0]); panier(fond,RX[1],SOL,HP[1]); panier(fond,RX[2],SOL,HP[2]);
       panier(fond,VX[0],SOL,HP[0]); panier(fond,VX[1],SOL,HP[2]); panier(fond,VX[2],SOL,HP[1]);
       if(enR){ const nR=T<tPetit-.2?0:T<tMoyen-.2?1:T<tGrand-.2?2:3; trait(fond,RX.map((x,i)=>[x-WP/2-6,x+WP/2+6,SOL-HP[i]-12]),nR,luPS(T,tPetit-.3,tVert-.5));
