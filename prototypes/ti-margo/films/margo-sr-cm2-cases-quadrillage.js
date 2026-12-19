@@ -83,7 +83,7 @@ FILMS['cases-quadrillage']=function(outils){
     tab.maj();
   }
   const phraseQ=[phraseE('Regarde la colonne et la ligne.',[mq('Regarde'),mq('la'),mq('colonne'),mq('et'),mq('la',2),mq('ligne')]),phraseE(`Comment s'appelle la case de mon cavalier${NBSP}?`,[mq('Comment'),mq("s'appelle"),mq('la',3),mq('case'),mq('de'),mq('mon'),mq('cavalier')])];
-  const rep=[phraseE('la lettre, puis le chiffre :',[mr('lettre'),mr('puis'),mr('chiffre')]),phraseE('g1',[mr('g')])];
+  const rep=[phraseE('la lettre, puis le chiffre :',[mr('La'),mr('lettre'),mr('puis'),mr('le'),mr('chiffre'),mr('chiffre')]),phraseE('g1',[mr('g')])];
   poserMiniature(outils,q-.3,`Le nom de cette case${NBSP}?`,ardoiseMini([["l'échiquier","#f8f9fa"],["le nom de la case du cavalier ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"L'échiquier",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
