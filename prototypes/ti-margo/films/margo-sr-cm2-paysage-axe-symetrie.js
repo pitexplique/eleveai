@@ -121,8 +121,8 @@ FILMS['axe-symetrie']=function(outils){
         if(T>=t0){ poly(c,[RECT[0],RECT[1],RECT[2]],'#fff9db',null); poly(c,[RECT[0],M,RECT[2]],'rgba(250,162,193,.85)','#c2255c',6);
           if(T>=p2('dépassent')&&Math.sin(T*9)>0){ c.strokeStyle='#e03131'; c.lineWidth=7; c.beginPath(); c.arc(M[0],M[1],34,0,7); c.stroke(); } }
         pointSR97P(c,RECT[0],RECT[2],'#e64980',7);
-        et(p2('dépassent'),'les coins dépassent !',200,612,38,ROUGE,{lueur:1,maxW:600});
-        if(T>=p2('Seul')) et(p2('Seul'),'seul le carré : diagonales = axes',200,666,32,VERT,{maxW:600});
+        et(p2('dépassent'),'les coins dépassent !',200,640,36,ROUGE,{lueur:1,maxW:600});
+        if(T>=p2('Seul')) et(p2('Seul'),'seul le carré : diagonales = axes',200,692,30,VERT,{maxW:600});
         et(p2('superposent'),'les moitiés doivent se superposer',200,70,36,VERT,{maxW:600}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : le scarabée */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
@@ -168,12 +168,12 @@ FILMS['axe-symetrie']=function(outils){
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','A',[phraseE('Le scarabée :',[n1('scarabée'),n1('scarabée')]),phraseE('lequel de ces traits',[n1('Lequel'),n1('de',2),n1('ces'),n1('traits')]),phraseE(`est un axe${NBSP}?`,[n1('est'),n1('un',2),n1('axe')])],
+    question('04-question','04b-reponse','A',[phraseE('Le scarabée :',[n1('scarabée'),n1('scarabée'),n1('scarabée')]),phraseE('lequel de ces traits',[n1('Lequel'),n1('de',2),n1('ces'),n1('traits')]),phraseE(`est un axe${NBSP}?`,[n1('est'),n1('un',2),n1('axe')])],
       ['<span class="deux">le trait du milieu, dans la longueur</span>','<span class="deux">le trait en travers</span>','<span class="deux">le trait en biais</span>'],
-      [phraseE('plié dans la longueur :',[p1('Plié'),p1('longueur')]),phraseE('chaque patte sur sa jumelle',[p1('chaque'),p1('jumelle')])]),
-    question('05-question','05b-reponse','C',[phraseE('Une diagonale du rectangle :',[n2('diagonale'),n2('rectangle')]),phraseE(`est-ce un axe${NBSP}?`,[n2('Est-ce'),n2('axe')])],
+      [phraseE('plié dans la longueur :',[p1('Plié'),p1('dans'),p1('la'),p1('longueur'),p1('longueur')]),phraseE('chaque patte sur sa jumelle',[p1('chaque'),p1('patte'),p1('sur'),p1('sa'),p1('jumelle')])]),
+    question('05-question','05b-reponse','C',[phraseE('Une diagonale du rectangle :',[n2('une'),n2('diagonale'),n2('diagonale'),n2('rectangle'),n2('rectangle')]),phraseE(`est-ce un axe${NBSP}?`,[n2('Est-ce'),n2('un'),n2('axe')])],
       ['<span class="deux">oui, elle coupe le rectangle en deux</span>','<span class="deux">oui, comme dans le carré</span>','<span class="deux">non, les moitiés ne se superposent pas</span>'],
-      [phraseE('les coins dépassent :',[p2('coins'),p2('dépassent')]),phraseE('ce n\'est pas un axe',[p2('Couper'),p2('suffit')])])
+      [phraseE('les coins dépassent :',[p2('les'),p2('coins'),p2('dépassent'),p2('dépassent')]),phraseE('ce n\'est pas un axe',[p2('Couper'),p2('ne'),p2('pas'),p2('pas'),p2('pas')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Lequel est<br>un axe&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
