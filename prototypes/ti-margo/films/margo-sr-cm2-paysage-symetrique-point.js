@@ -114,10 +114,10 @@ FILMS['symetrique-point']=function(outils){
         et(p1('distance'),`même distance, de l'autre côté`,200,612,34,VERT,{lueur:1,maxW:600}); }
     } else if(T>=l1){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720); grille(c); nez(c); moust(c,-1);
       rond(c,E,12,'#1c7ed6'); nom(c,T,m1('E'),'E',E,-36,0,BLEU);
-      if(T>=l2){ const t0=m2('quatre')-.9; compte(c,T,t0,6,-1,4,BLEU);
+      if(T>=l2){ const t0=m2('quatre')-.9; compte(c,T,t0,6,-1,4,BLEU,{dy:30}); /* 19/12 : numéros sous la ligne, pas sur la moustache */
         if(T>=m2('pars')) pointSR99P(c,E,P(0,6),'rgba(28,126,214,.5)',4,[8,8]);
         if(T>=m2('angle')){ c.strokeStyle='#e03131'; c.lineWidth=4; c.strokeRect(AX-22,Y0+6*S-22,22,22); } }
-      if(T>=l3){ compte(c,T,m3('quatre')-.9,6,1,4,ROSE,{versAxe:false}); if(T>=m3('Voici')){ rond(c,E2,12,'#c2255c'); nom(c,T,m3('Voici'),'E′',E2,36,0,ROSE); } if(T>=m3('symétrique')) moust(c,1); }
+      if(T>=l3){ compte(c,T,m3('quatre')-.9,6,1,4,ROSE,{versAxe:false,dy:30}); if(T>=m3('Voici')){ rond(c,E2,12,'#c2255c'); nom(c,T,m3('Voici'),'E′',E2,36,0,ROSE); } if(T>=m3('symétrique')) moust(c,1); }
       if(T>=l3){ et(m3('continue'),['je continue tout droit :','encore 4 carreaux'],880,190,42,ROSE,{maxW:480}); et(m3('Voici'),['E′ (E prime) :','le symétrique de E'],880,430,46,VERT,{lueur:1,maxW:480}); }
       else if(T>=l2){ et(m2('pars'),[`de E, tout droit`,`vers l'axe`],880,170,44,BLEU,{maxW:480}); et(m2('angle'),'à angle droit',880,340,46,ROUGE,{maxW:480}); et(m2('quatre'),'4 carreaux',880,500,52,BLEU,{lueur:1,maxW:480}); }
       else { et(m1("L'axe"),[`l'axe passe`,`au milieu du nez`],880,170,44,VERT,{maxW:480}); et(m1('E'),'le bout : le point E',880,340,44,BLEU,{maxW:480}); et(m1('cherche'),[`son symétrique,`,`de l'autre côté ?`],880,510,44,ROSE,{lueur:1,maxW:480}); }
@@ -134,10 +134,10 @@ FILMS['symetrique-point']=function(outils){
   const questions=[
     question('04-question','04b-reponse','C',[phraseE(`F est à 3 carreaux à droite de l'axe.`,[n1('F'),n1('est'),n1('à'),n1('trois'),n1('carreaux'),n1('à',2),n1('droite'),n1('de'),n1("l'axe")]),phraseE(`Où est son symétrique${NBSP}?`,[n1('Où'),n1('est',2),n1('son'),n1('symétrique')])],
       [`<span class="deux">à 3 carreaux à droite de F</span>`,`<span class="deux">à 6 carreaux à gauche de l'axe</span>`,`<span class="deux">à 3 carreaux à gauche de l'axe</span>`],
-      [phraseE(`même distance, de l'autre côté :`,[p1('même'),p1('distance'),p1('côté')]),phraseE(`3 carreaux à gauche`,[p1('trois'),p1('carreaux'),p1('gauche')])]),
+      [phraseE(`même distance, de l'autre côté :`,[p1('même'),p1('distance'),p1('de'),p1("l'autre"),p1('côté'),p1('côté')]),phraseE(`3 carreaux à gauche`,[p1('trois'),p1('carreaux'),p1('à',2),p1('gauche')])]),
     question('05-question','05b-reponse','B',[phraseE(`G est pile sur l'axe.`,[n2('G'),n2('est'),n2('pile'),n2('sur'),n2("l'axe")]),phraseE(`Quel est son symétrique${NBSP}?`,[n2('Quel'),n2('est',2),n2('son'),n2('symétrique')])],
       [`<span class="deux">un point de l'autre côté, à 1 carreau</span>`,`<span class="deux">le point G lui-même</span>`,`<span class="deux">il n'en a pas</span>`],
-      [phraseE(`0 carreau de l'axe :`,[p2('zéro'),p2('carreau')]),phraseE('G lui-même',[p2('G',2),p2('lui-même')])])
+      [phraseE(`0 carreau de l'axe :`,[p2('zéro'),p2('carreau'),p2('de'),p2("l'axe"),p2("l'axe")]),phraseE('G lui-même',[p2('G',2),p2('lui-même')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Où est le<br>symétrique&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
