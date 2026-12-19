@@ -106,11 +106,11 @@ FILMS['proprietes-symetrie']=function(outils){
       ligneSR100P(c,T,mA('distance'),`2. même distance de l'axe`,-60,350,52,CR,1180);
       ligneSR100P(c,T,mA('droit'),`3. [EE′] coupé à angle droit, en son milieu`,-60,500,52,CR,1180);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : ce que la symétrie garde */
-      const X=200, Y=370, YB=320, K=1.05; lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
-      if(!rep) et(n2('garde'),`qu'est-ce qui est gardé${NBSP}?`,200,48,38,ROSE,{lueur:1,maxW:600});
+      const X=200, Y=370, YB=345, K=.95; /* 19/12 : haut du ballon (E) plus bas que les étiquettes du haut */ lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
+      if(!rep) et(n2('garde'),`qu'est-ce qui est gardé${NBSP}?`,200,44,36,ROSE,{lueur:1,maxW:600});
       else { if(T>=p2('longueurs')){ codeSR100P(c,G(X,YB,K,34,-98),G(X,YB,K,28,-50),1,VIOLET,30); codeSR100P(c,Gs(X,YB,K,Y,34,-98),Gs(X,YB,K,Y,28,-50),1,VIOLET,30);
           arc(c,G(X,YB,K,-30,-50),Math.PI,Math.PI*1.5,ORANGE); arc(c,Gs(X,YB,K,Y,-30,-50),Math.PI*.5,Math.PI,ORANGE); }
-        et(p2('longueurs'),'mêmes longueurs, mêmes angles',200,48,34,VERT,{lueur:1,maxW:600});
+        et(p2('longueurs'),'mêmes longueurs, mêmes angles',200,44,32,VERT,{lueur:1,maxW:600});
         if(T>=p2("l'envers")){ const h=G(X,YB,K,0,-255), hs=Gs(X,YB,K,Y,0,-255); for(const p of [h,hs]){ c.fillStyle='#c2255c'; c.beginPath(); c.arc(p[0],p[1],11,0,7); c.fill(); }
           et(p2("l'envers"),'le haut',410,170,32,ROSE,{maxW:200}); et(p2('bas'),'… en bas',410,600,32,ROSE,{maxW:200}); } }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la nacelle à 12 m */
@@ -145,11 +145,11 @@ FILMS['proprietes-symetrie']=function(outils){
   const VIOLET='#5f3dc4';
   const questions=[
     question('04-question','04b-reponse','A',[phraseE('La nacelle est à 12 m au-dessus du lac.',[n1('La'),n1('nacelle'),n1('est'),n1('à'),n1('douze'),n1('mètres'),n1('au-dessus'),n1('du'),n1('lac')]),phraseE(`À quelle profondeur voit-on son reflet${NBSP}?`,[n1('à',2),n1('quelle'),n1('profondeur'),n1('voit-on'),n1('son'),n1('reflet')])],
-      [`12 m sous l'eau`,`24 m sous l'eau`,`6 m sous l'eau`],
-      [phraseE(`même distance de l'axe :`,[p1('même'),p1('distance'),p1("l'axe")]),phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres')])]),
-    question('05-question','05b-reponse','B',[phraseE('Dans le reflet,',[n2('Dans'),n2('reflet')]),phraseE(`que garde la symétrie${NBSP}?`,[n2('symétrie'),n2('garde')])],
+      [`<span class="deux">12 m sous l'eau</span>`,`<span class="deux">24 m sous l'eau</span>`,`<span class="deux">6 m sous l'eau</span>`],
+      [phraseE(`même distance de l'axe :`,[p1('même'),p1('distance'),p1('de'),p1("l'axe"),p1("l'axe")]),phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres'),p1('mètres'),p1('mètres')])]),
+    question('05-question','05b-reponse','B',[phraseE('Dans le reflet,',[n2('Dans'),n2('le'),n2('reflet')]),phraseE(`que garde la symétrie${NBSP}?`,[n2('que'),n2('garde'),n2('garde'),n2('garde')])],
       [`<span class="deux">le haut reste en haut</span>`,`<span class="deux">les longueurs et les angles</span>`,`<span class="deux">rien, tout est changé</span>`],
-      [phraseE('les longueurs et les angles',[p2('longueurs'),p2('angles')]),phraseE(`mais le reflet est à l'envers`,[p2('Mais'),p2("l'envers")])])
+      [phraseE('les longueurs et les angles',[p2('Les'),p2('longueurs'),p2('et'),p2('les',2),p2('angles')]),phraseE(`mais le reflet est à l'envers`,[p2('Mais'),p2('le'),p2('reflet'),p2('est'),p2('à'),p2("l'envers")])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Où est<br>le reflet&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
