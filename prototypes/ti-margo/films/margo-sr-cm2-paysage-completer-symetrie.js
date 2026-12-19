@@ -112,7 +112,7 @@ FILMS['completer-symetrie']=function(outils){
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grille(c); visage(c);
       const og=P(-2,5), E=P(4,5), F=P(2,5), Gp=P(2,4);
       rond(c,og,15,'#212529'); compte(c,T,n1('deux')-.45,5,-1,2,BLEU,32);
-      if(!rep){ [[E,'E',36,0],[F,'F',0,36],[Gp,'G',0,-36]].forEach(([p,L,dx,dy])=>{ c.strokeStyle='#c2255c'; c.lineWidth=5; c.beginPath(); c.arc(p[0],p[1],15,0,7); c.stroke(); et(n1(L),L,p[0]+dx,p[1]+dy,30,ROSE,{fond:'#fff3bf'}); });
+      if(!rep){ [[E,'E',48,0],[F,'F',0,50],[Gp,'G',-40,-40]].forEach(([p,L,dx,dy])=>{ c.strokeStyle='#c2255c'; c.lineWidth=5; c.beginPath(); c.arc(p[0],p[1],15,0,7); c.stroke(); et(n1(L),L,p[0]+dx,p[1]+dy,26,ROSE,{fond:'#fff3bf'}); }); /* 19/12 : étiquettes plus petites, écartées de leur rond (G en diagonale, loin de F) */
         et(n1('Où'),`où dessiner l'œil droit${NBSP}?`,200,630,38,ROSE,{lueur:1,maxW:600}); }
       else { if(T>=p1('Même')||Math.sin(T*9)>0) rond(c,F,15,'#212529'); compte(c,T,p1('distance'),5,1,2,VERT,32);
         if(T>=p1('E')) croixSR98P(c,...E,'#e03131'); if(T>=p1('G')) croixSR98P(c,...Gp,'#e03131');
