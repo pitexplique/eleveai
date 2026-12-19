@@ -237,7 +237,7 @@ La comptine est récitée ; on ne dit jamais « il y a six marches ». Chaque mo
 - **Question** : quel nombre Ti Margo a-t-il oublié ? **Bonne réponse** : trois, la carte bleue, à droite. Deux a bien été dit.
 - **Jeu sans écran** : un pas pour chaque mot, de un à six, dans le couloir ou dans un escalier en tenant la main. Puis l'adulte oublie un nombre exprès : « Qu'est-ce que j'ai oublié ? »
 - **Il manque** : l'escalier de six marches larges qui s'allument une par une, l'entrée le soir, Ti Margo en pyjama, les traces de pas.
-- **Voix** : le trou de « Un, deux… quatre » demande une vraie pause d'une seconde. À régler à l'enregistrement (deux morceaux si Julie ne marque pas la pause).
+- **Voix** : le trou de « Un, deux… quatre » demande une vraie pause d'une seconde. À régler à l'enregistrement (deux morceaux si Julie ne marque pas la pause). ⚠️ 19/12 : Julie lit « … » comme une virgule (0,5 s). Dans les deux JSON de voix `comptine`, le trou est écrit « deux . quatre » et « Un . trois » (espace avant le point, mêmes mots dits) : ne pas l'écraser en régénérant les JSON depuis ce tableau.
 
 ### SHORT « Cache-cache au camping »
 
