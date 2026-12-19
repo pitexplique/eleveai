@@ -1,8 +1,8 @@
 {
-  "00-accroche": "Coucou ! C'est le carnaval. Lina a un beau collier. Je veux le même !",
+  "00-accroche": "Coucou ! C'est le carnaval. Oh, un beau collier ! Je veux le même !",
   "01-regarder": "Je regarde bien. Jaune, bleue, jaune. Je le dis encore : jaune, bleue, jaune.",
-  "02-cache": "Oh ! Lina part danser. Je ne vois plus son collier. Mais je m'en souviens ! Jaune. Bleue. Jaune. Lina revient : c'est le même collier !",
-  "03-question": "À toi ! Regarde bien le collier de Sami. Rouge, verte, rouge. Hop ! Il est caché. Quel collier est le même ? Montre avec ton doigt.",
-  "03b-reponse": "On regarde ensemble. Sami ouvre sa cape. Rouge, verte, rouge. C'est le collier du plateau jaune ! Tu t'en souviens ?",
+  "02-cache": "Oh ! Le rideau se ferme. Je ne vois plus le collier. Mais je m'en souviens ! Jaune. Bleue. Jaune. Le rideau s'ouvre : c'est le même collier !",
+  "03-question": "À toi ! Regarde bien ce collier. Rouge, verte, rouge. Hop ! Il est caché. Quel collier est le même ? Montre avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. Le rideau s'ouvre. Rouge, verte, rouge. C'est le collier du plateau jaune ! Tu t'en souviens ?",
   "04-jeu": "C'est fini. On éteint l'écran, et on joue. Un grand pose un livre, un coussin, un livre. Regarde bien. Il les cache. Et toi, tu refais la même file ! À bientôt !"
 }
