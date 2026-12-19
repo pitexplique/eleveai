@@ -3,5 +3,16 @@
   "sons": "public/sons/margo-ps-{ep}-short",
   "sortie": "manim/sorties/margo-ps/{num}-ps-{ep}",
   "nom": "eleveai-maths-margo-ps-{ep}-short",
-  "episodes": {}
+  "episodes": {
+    "voir": "01",
+    "donner": "02",
+    "plus": "03",
+    "compter": "05",
+    "encore-un": "06",
+    "doigts": "07",
+    "associer": "08",
+    "comptine": "09",
+    "chacun": "10",
+    "pareil": "11"
+  }
 }

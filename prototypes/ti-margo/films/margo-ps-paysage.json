@@ -8,6 +8,13 @@
     "voir": "01",
     "donner": "02",
     "plus": "03",
-    "position": "04"
+    "position": "04",
+    "compter": "05",
+    "encore-un": "06",
+    "doigts": "07",
+    "associer": "08",
+    "comptine": "09",
+    "chacun": "10",
+    "pareil": "11"
   }
 }
