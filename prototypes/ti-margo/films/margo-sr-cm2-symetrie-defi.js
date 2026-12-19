@@ -93,7 +93,7 @@ FILMS['symetrie-defi']=function(outils){
     tab.maj();
   }
   const phraseQ=[phraseE(`Combien d'axes de symétrie`,[mq('Combien'),mq("d'axes"),mq('de'),mq('symétrie')]),phraseE(`a mon flocon${NBSP}?`,[mq('a'),mq('mon'),mq('flocon')])];
-  const rep=[phraseE('3 par les branches, 3 entre :',[mr('Trois'),mr('branches'),mr('trois',2),mr('entre')]),phraseE('6 en tout',[mr('six'),mr('tout')])];
+  const rep=[phraseE('3 par les branches, 3 entre :',[mr('Trois'),mr('par'),mr('les'),mr('branches'),mr('trois',2),mr('entre'),mr('entre')]),phraseE('6 en tout',[mr('six'),mr('en'),mr('tout')])];
   poserMiniature(outils,q-.3,`Combien d'axes${NBSP}?`,ardoiseMini([["le flocon de neige","#f8f9fa"],["combien d'axes de symétrie ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le flocon de neige",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
