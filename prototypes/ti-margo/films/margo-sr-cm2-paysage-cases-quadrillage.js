@@ -92,7 +92,7 @@ FILMS['cases-quadrillage']=function(outils){
   const m0=M('00-accroche'), m1=M('01-colonnes-lignes'), m2=M('02-case'), m3=M('03-ordre'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Sacha')-.08;
   const clig=(T,t,d=1.4)=>T>=t&&T<t+d?`rgba(240,101,149,${.55+.45*Math.sin(T*9)})`:null;
-  const X0=-50, Y0=140, S=100, ctr=(i,r)=>[X0+(i+.5)*S,Y0+(5-r+.5)*S], QX=-80, QY=150, QS=80, cq=(i,r)=>[QX+(i+.5)*QS,QY+(5-r+.5)*QS];
+  const X0=-20, Y0=140, S=100, /* 19/12 : plans décalés à droite, les numéros de ligne ne sont plus coupés par le cadre */ ctr=(i,r)=>[X0+(i+.5)*S,Y0+(5-r+.5)*S], QX=-48, QY=150, QS=74, cq=(i,r)=>[QX+(i+.5)*QS,QY+(5-r+.5)*QS];
   const VERTC='rgba(105,219,124,.5)', ORC='rgba(255,169,77,.5)', ROSEC='rgba(240,101,149,.8)';
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqSR102P(c,T,t,txt,x,y,taille,coul,o);
     if(T>=ap){ /* ce que tu as appris */
@@ -135,10 +135,10 @@ FILMS['cases-quadrillage']=function(outils){
   const questions=[
     question('04-question','04b-reponse','C',[phraseE(`Dans quelle case est la statue du lion${NBSP}?`,[n1('Dans'),n1('quelle'),n1('case'),n1('est'),n1('la'),n1('statue'),n1('du'),n1('lion')])],
       ['2F','F3','F2'],
-      [phraseE('colonne F, ligne 2 :',[p1('Colonne'),p1('F'),p1('ligne'),p1('deux')]),phraseE('F2',[p1('F',2)])]),
-    question('05-question','05b-reponse','A',[phraseE('Le musée est en G5, la fontaine en G2.',[n2('Le'),n2('musée'),n2('est'),n2('en'),n2('G'),n2('fontaine'),n2('en',2),n2('G',2)]),phraseE(`Qu'ont-elles en commun${NBSP}?`,[n2('commun')])],
-      ['la même colonne','la même ligne','rien du tout'],
-      [phraseE('même lettre G :',[p2('Même'),p2('lettre'),p2('G')]),phraseE('même colonne',[p2('même',2),p2('colonne')])])
+      [phraseE('colonne F, ligne 2 :',[p1('Colonne'),p1('F'),p1('ligne'),p1('deux'),p1('deux')]),phraseE('F2',[p1('F',2)])]),
+    question('05-question','05b-reponse','A',[phraseE('Le musée est en G5, la fontaine en G2.',[n2('Le'),n2('musée'),n2('est'),n2('en'),n2('G'),n2('la'),n2('fontaine'),n2('en',2),n2('G',2)]),phraseE(`Qu'ont-elles en commun${NBSP}?`,[n2("Qu'ont-elles"),n2('en',3),n2('commun')])],
+      ['<span class="deux">la même colonne</span>','<span class="deux">la même ligne</span>','<span class="deux">rien du tout</span>'],
+      [phraseE('même lettre G :',[p2('Même'),p2('lettre'),p2('G'),p2('G')]),phraseE('même colonne',[p2('même',2),p2('colonne')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Quelle<br>case&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
