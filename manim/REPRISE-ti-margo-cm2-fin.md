@@ -129,3 +129,7 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
   300 WAV Julie −6 (ignorés) et instants faits ; lot 12 (ad) : WAV et instants PAS faits. Dates 05/03 → 05/04/2029 RÉSERVÉES. Commit c01f8f0da.
   Passation à la mère n° 14 : `side-session-notes/local_92174a7c-…/cm2-fin/reprise-mere-13.md` (commandes, pièges) ; consignes des filles :
   `consignes-filles-lots10-12.md`.
+- 19/12 (mère n° 14) : lot 12 (ad, 107-118) : 180 WAV Julie −6 (ignorés) et instants faits. Pauses de fin de phrase contrôlées par calcul
+  sur les lots 10-12 (480 clips, `side-session-notes/local_92174a7c-…/cm2-fin/pauses.py <abr>`) : 2 manquaient au lot 11 (« ne se superposent
+  pas. Mets pause », « il n'en a pas. Mets pause ») → `md2json-lots10-12.py` écrit aussi « pas . » devant une majuscule ; 5 JSON réécrits,
+  réenregistrés, instants sr et ad refaits ; 0 pause manquante. Rien poussé, rien en file HD. Suite : consignes des filles, sur l'ordre du chef.

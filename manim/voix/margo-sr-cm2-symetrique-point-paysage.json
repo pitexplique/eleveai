@@ -5,7 +5,7 @@
   "03-reporter": "Puis je continue tout droit, encore quatre carreaux, de l'autre côté. Voici le point E prime, le symétrique de E !",
   "04-question": "Question ! Le point F est à trois carreaux à droite de l'axe. Où est son symétrique ? A : à trois carreaux à droite de F . B : à six carreaux à gauche de l'axe. C : à trois carreaux à gauche de l'axe. Mets pause, et choisis !",
   "04b-reponse": "Réponse C ! Le symétrique est à la même distance de l'axe, de l'autre côté : trois carreaux à gauche. B a compté six carreaux depuis l'axe : c'est la distance depuis F ! Et A reste du même côté.",
-  "05-question": "Question ! Le point G est pile sur l'axe, au bout du nez. Quel est son symétrique ? A : un point de l'autre côté, à un carreau. B : le point G lui-même. C : il n'en a pas. Mets pause, et choisis !",
+  "05-question": "Question ! Le point G est pile sur l'axe, au bout du nez. Quel est son symétrique ? A : un point de l'autre côté, à un carreau. B : le point G lui-même. C : il n'en a pas . Mets pause, et choisis !",
   "05b-reponse": "Réponse B ! G est à zéro carreau de l'axe : son symétrique est à zéro carreau aussi. C'est G lui-même ! Un point de l'axe ne bouge pas.",
   "06-appris": "Pour construire le symétrique d'un point, je vais vers l'axe à angle droit, je compte, et je reporte la même distance de l'autre côté. Un point de l'axe ne bouge pas !",
   "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"

@@ -6,7 +6,7 @@
   "04-question": "Question ! La nacelle est à douze mètres au-dessus du lac. À quelle profondeur voit-on son reflet ? A : douze mètres sous l'eau. B : vingt-quatre mètres sous l'eau. C : six mètres sous l'eau. Mets pause, et choisis !",
   "04b-reponse": "Réponse A ! Le reflet est à la même distance de l'axe que la nacelle : douze mètres. B a compté de la nacelle jusqu'au reflet, et C a pris la moitié !",
   "05-question": "Question ! Dans le reflet, qu'est-ce que la symétrie garde ? A : le haut reste en haut. B : les longueurs et les angles. C : rien, tout est changé. Mets pause, et choisis !",
-  "05b-reponse": "Réponse B ! Les longueurs et les angles ne changent pas. Mais le reflet est à l'envers : le haut du ballon se retrouve en bas ! Et C oublie que les tailles sont gardées.",
+  "05b-reponse": "Réponse B ! Les longueurs et les angles ne changent pas . Mais le reflet est à l'envers : le haut du ballon se retrouve en bas ! Et C oublie que les tailles sont gardées.",
   "06-appris": "La symétrie garde les longueurs et les angles. Un point et son symétrique sont à la même distance de l'axe, et le segment qui les relie coupe l'axe à angle droit, en son milieu !",
   "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
 }
