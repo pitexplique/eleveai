@@ -88,7 +88,7 @@ FILMS['axe-symetrie']=function(outils){
     tab.maj();
   }
   const phraseQ=[phraseE(`Combien d'axes de symétrie`,[mq('Combien'),mq("d'axes"),mq('de'),mq('symétrie')]),phraseE(`a mon étoile de mer${NBSP}?`,[mq('a'),mq('mon'),mq('étoile'),mq('de',2),mq('mer')])];
-  const rep=[phraseE('1 axe par bras :',[mr('Chaque'),mr('axe'),mr('par'),mr('bras')]),phraseE('5 axes',[mr('cinq',2),mr('axes')])];
+  const rep=[phraseE('1 axe par bras :',[mr('axe'),mr('axe'),mr('par'),mr('bras'),mr('bras')]),phraseE('5 axes',[mr('cinq',2),mr('axes')])];
   poserMiniature(outils,q-.3,`Combien d'axes${NBSP}?`,ardoiseMini([["l'étoile de mer","#f8f9fa"],["combien d'axes ?","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"L'étoile de mer",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
