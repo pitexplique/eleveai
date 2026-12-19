@@ -12241,5 +12241,30 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sr-cm2-symetrique-point-short": {
+    "question": [
+      "Moi : 2 carreaux",
+      "à gauche de l'axe"
+    ],
+    "accroche": "ET MA PARTENAIRE ?",
+    "calcul": [
+      [
+        "2 carreaux à droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 carreaux à droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 carreaux à gauche ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

@@ -30138,5 +30138,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
+ },
+ "margo-sr-cm2-symetrique-point-short": {
+  "fichier": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-short.mp4",
+  "poster": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-short-miniature.vignette.webp",
+  "titre": "La natation synchronisée : construire le symétrique d'un point — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_construire&display=simple"
+ },
+ "margo-sr-cm2-lire-coordonnees": {
+  "fichier": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-paysage-miniature.vignette.webp",
+  "titre": "La carte de la cartographe : lire les coordonnées d'un point — Ti Margo — épisode 103 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple"
  }
 }
