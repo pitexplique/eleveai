@@ -30174,5 +30174,68 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
+ },
+ "margo-ps-forme-ranger-short": {
+  "fichier": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-short.mp4",
+  "poster": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-short-miniature.vignette.webp",
+  "titre": "L'atelier : chaque forme dans sa boîte — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_ranger&display=simple"
+ },
+ "margo-ps-forme-trou": {
+  "fichier": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-paysage.mp4",
+  "poster": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-paysage-miniature.vignette.webp",
+  "titre": "Le jeu du docteur : la bonne place — Ti Margo — épisode 17 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_trou&display=simple"
+ },
+ "margo-ps-forme-trou-short": {
+  "fichier": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-short.mp4",
+  "poster": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/17-ps-forme-trou/eleveai-maths-margo-ps-forme-trou-short-miniature.vignette.webp",
+  "titre": "Les couvercles : la bonne place — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_trou&display=simple"
+ },
+ "margo-ps-forme-assembler-short": {
+  "fichier": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-short.mp4",
+  "poster": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-short-miniature.vignette.webp",
+  "titre": "Les gros blocs : le petit puzzle — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_assembler&display=simple"
+ },
+ "margo-ps-longueur-comparer": {
+  "fichier": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-paysage.mp4",
+  "poster": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les frites de la piscine : le plus long — Ti Margo — épisode 19 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_comparer&display=simple"
+ },
+ "margo-ps-longueur-pareil": {
+  "fichier": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-paysage.mp4",
+  "poster": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-paysage-miniature.vignette.webp",
+  "titre": "Le radeau : aussi long — Ti Margo — épisode 20 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_pareil&display=simple"
+ },
+ "margo-ps-longueur-escalier-short": {
+  "fichier": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-short.mp4",
+  "poster": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-short-miniature.vignette.webp",
+  "titre": "Les trois livres : l'escalier de trois — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_escalier&display=simple"
  }
 }
