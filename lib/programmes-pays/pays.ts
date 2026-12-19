@@ -94,7 +94,7 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   // Suisse romande (PER, CIIP) : HarmoS 1-8 (primaire), 9-11 (cycle 3), puis le secondaire II.
   // Le PER ne distingue les années qu'au cycle 3 ; avant, il va par paires
   // (1-2H, 3-4H, 5-6H, 7-8H). Matrices : suisse-romande-cycle1/2/3.ts ; 1-2H
-  // (école enfantine) reste grisé.
+  // (école enfantine) relié à la maternelle du coach le 19/12/2026.
   suisse: [
     { titre: "Primaire", classes: ["1-2", "3-4", "5-6", "7-8"].map((a) => ({ cle: `${a}h`, court: `${a}H` })) },
     { titre: "Secondaire I", classes: [9, 10, 11].map((n) => ({ cle: `${n}h`, court: `${n}H` })) },

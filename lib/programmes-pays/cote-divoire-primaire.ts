@@ -42,14 +42,14 @@ const base = (cle: string, niveau: string, equivalentFrance: Classe, contenus: C
 });
 
 export const COTE_DIVOIRE_CP1 = base("cp1", "CP1", "cp", [
-  c("L1", MILIEU, "Repérage dans un milieu : sur / sous, au-dessus / au-dessous, devant / derrière, gauche / droite, près de / loin de.", "complete", [...m("cp", "cp_reperage_vocabulaire", "cp_reperage_gauche_droite", "cp_longueur_lexique"), ...m("ce1", "ce1_espace_positions", "ce1_espace_situer")]),
-  c("L2", MILIEU, "Les lignes : courbe, droite, brisée, ouverte, fermée.", "partielle", [...m("cp", "cp_figure_alignement"), ...m("ce1", "ce1_droite_segment_reconnaitre")], "Seule la droite est travaillée : manquent les lignes courbes, brisées, ouvertes et fermées."),
-  c("L3", PRENUM, "Tri et classement d'objets selon leur forme, leur taille, leur couleur.", "complete", m("ce1", "ce1_tri_critere")),
-  c("L4", PRENUM, "Rangement : sériation, rangement, rythme.", "complete", m("cp", "cp_algo_suite_logique", "cp_masse_contenance_estimer")),
-  c("L5", PRENUM, "Correspondance « un pour un » et « paquet à paquet », pour introduire la comparaison.", "partielle", m("cp", "cp_entier_comparer"), "Pas de micro de correspondance terme à terme."),
-  c("L6", NB, "Les nombres de 0 à 20 : lire, écrire en chiffres et en lettres, dénombrer, construire une collection.", "complete", m("cp", "cp_entier_denombre", "cp_entier_lire_ecrire", "cp_entier_construire_collection")),
-  c("L7", NB, "Rangement des nombres de 0 à 20 : comparer (>, <, =), ranger.", "complete", m("cp", "cp_entier_comparer", "cp_entier_ordonner")),
-  c("L8", NB, "L'addition : situation d'addition, écriture additive, table d'addition.", "complete", m("cp", "cp_add_sens", "cp_add_calculer", "cp_calcul_tables_addition", "cp_calcul_complements_10", "cp_calcul_doubles", "cp_signe_egal", "cp_probleme_additif", "cp_add_sous_defi")),
+  c("L1", MILIEU, "Repérage dans un milieu : sur / sous, au-dessus / au-dessous, devant / derrière, gauche / droite, près de / loin de.", "complete", [...m("cp", "cp_reperage_vocabulaire", "cp_reperage_gauche_droite", "cp_longueur_lexique"), ...m("ce1", "ce1_espace_positions", "ce1_espace_situer"), ...m("gs", "gs_espace_position", "gs_espace_gauche_droite", "gs_espace_fleches")]),
+  c("L2", MILIEU, "Les lignes : courbe, droite, brisée, ouverte, fermée.", "partielle", [...m("cp", "cp_figure_alignement"), ...m("ce1", "ce1_droite_segment_reconnaitre"), ...m("gs", "gs_forme_trier")], "La droite (CP, CE1) ; « ouvert / fermé » seulement en triant les formes (gs_forme_trier) ; manquent les lignes courbes et brisées."),
+  c("L3", PRENUM, "Tri et classement d'objets selon leur forme, leur taille, leur couleur.", "complete", [...m("ce1", "ce1_tri_critere"), ...m("gs", "gs_forme_trier", "gs_forme_classer")]),
+  c("L4", PRENUM, "Rangement : sériation, rangement, rythme.", "complete", [...m("cp", "cp_algo_suite_logique", "cp_masse_contenance_estimer"), ...m("gs", "gs_longueur_ranger", "gs_masse_ranger", "gs_quantite_ranger", "gs_motif_continuer", "gs_motif_meme_regle")]),
+  c("L5", PRENUM, "Correspondance « un pour un » et « paquet à paquet », pour introduire la comparaison.", "partielle", [...m("cp", "cp_entier_comparer"), ...m("gs", "gs_quantite_autant", "gs_quantite_meme_nombre")], "Le « un pour un » : gs_quantite_autant (grande section) ; le « paquet à paquet » n'a pas de micro."),
+  c("L6", NB, "Les nombres de 0 à 20 : lire, écrire en chiffres et en lettres, dénombrer, construire une collection.", "complete", [...m("cp", "cp_entier_denombre", "cp_entier_lire_ecrire", "cp_entier_construire_collection"), ...m("gs", "gs_quantite_denombrer", "gs_quantite_constituer", "gs_quantite_chiffres")]),
+  c("L7", NB, "Rangement des nombres de 0 à 20 : comparer (>, <, =), ranger.", "complete", [...m("cp", "cp_entier_comparer", "cp_entier_ordonner"), ...m("gs", "gs_quantite_comparer", "gs_quantite_ranger")]),
+  c("L8", NB, "L'addition : situation d'addition, écriture additive, table d'addition.", "complete", [...m("cp", "cp_add_sens", "cp_add_calculer", "cp_calcul_tables_addition", "cp_calcul_complements_10", "cp_calcul_doubles", "cp_signe_egal", "cp_probleme_additif", "cp_add_sous_defi"), ...m("gs", "gs_pb_reunion", "gs_pb_ajout", "gs_compo_composer")]),
 ]);
 
 export const COTE_DIVOIRE_CP2 = base("cp2", "CP2", "cp", [

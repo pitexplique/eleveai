@@ -13,6 +13,7 @@ import {
   COTE_DIVOIRE_CP2,
 } from "./cote-divoire-primaire";
 import { ETATS_UNIS_GRADE_8 } from "./etats-unis-grade-8";
+import { ETATS_UNIS_GRADE_K } from "./etats-unis-grade-k";
 import { MAROC_3AC } from "./maroc-3ac";
 import { MAROC_1AC, MAROC_2AC } from "./maroc-college";
 import { MAROC_1BAC, MAROC_2BAC, MAROC_TC } from "./maroc-lycee";
@@ -36,7 +37,7 @@ import {
 } from "./senegal-elementaire";
 import { SENEGAL_3E, SENEGAL_4E, SENEGAL_5E, SENEGAL_6E } from "./senegal-moyen";
 import { SENEGAL_1RE, SENEGAL_2NDE, SENEGAL_TLE } from "./senegal-secondaire";
-import { SUISSE_3_4H } from "./suisse-romande-cycle1";
+import { SUISSE_1_2H, SUISSE_3_4H } from "./suisse-romande-cycle1";
 import { SUISSE_5_6H, SUISSE_7_8H } from "./suisse-romande-cycle2";
 import { SUISSE_10H, SUISSE_11H, SUISSE_9H } from "./suisse-romande-cycle3";
 import { SUISSE_GYMNASE } from "./suisse-romande-gymnase";
@@ -63,10 +64,13 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   MAROC_1BAC,
   MAROC_2BAC,
   ETATS_UNIS_GRADE_8,
+  // Le grade 8 d'abord : /pays/etats-unis sans classe l'ouvre toujours.
+  ETATS_UNIS_GRADE_K,
   // Suisse romande (PER) : le cycle 3 d'abord, /pays/suisse sans classe ouvre 9H.
   SUISSE_9H,
   SUISSE_10H,
   SUISSE_11H,
+  SUISSE_1_2H,
   SUISSE_3_4H,
   SUISSE_5_6H,
   SUISSE_7_8H,
