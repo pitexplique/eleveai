@@ -3,6 +3,7 @@
 ✅ **Lot 3 validé par Frédéric le 19/12/2026**, sans correction. Les 13 JSON de voix sont écrits dans `manim/voix/` (`margo-ps-<nom>-paysage.json`, `margo-ps-<nom>-short.json`). Aucun enregistrement, aucun film, aucun rendu.
 Lot 1 validé le 19/12 sans remarque : mêmes règles, même format (`manim/SCRIPTS-ti-margo-ps-lot1.md`), shorts d'environ 40 s avec un vrai silence, porté à 12 s (ordre du 19/12).
 Le paysage de `ps_espace_position` (« Engel et le carton ») existe déjà (pilote) : ici, seulement son short.
+⚠️ 19/12 (voix) : Julie lit « … » comme une virgule (0,3 à 0,4 s). Dans deux JSON de voix, le « … » est écrit « . » avec une espace avant le point et une majuscule ensuite, mêmes mots dits : `margo-ps-motif-cache-paysage.json`, clé `02-tunnel` (« Rouge, jaune . Et après ? ») et `margo-ps-parcours-paysage.json`, clé `04-jeu` (« d'abord . Et après ? »). Pause obtenue : environ 1,1 s et 1,2 s. Les tableaux ci-dessous gardent « … » : ne pas écraser ces deux clés en régénérant les JSON depuis les tableaux.
 
 ## À trancher par Frédéric
 
