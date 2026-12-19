@@ -29976,5 +29976,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_pareille&display=simple"
+ },
+ "margo-fp-cm2-figures": {
+  "fichier": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-paysage-miniature.vignette.webp",
+  "titre": "Les logos du graphiste : reconnaître une figure plane — Ti Margo — épisode 87 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_reconnaitre&display=simple"
+ },
+ "margo-fp-cm2-figures-short": {
+  "fichier": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-short.mp4",
+  "poster": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-short-miniature.vignette.webp",
+  "titre": "Les alvéoles des abeilles : reconnaître une figure plane — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_reconnaitre&display=simple"
+ },
+ "margo-fp-cm2-triangles": {
+  "fichier": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-paysage-miniature.vignette.webp",
+  "titre": "Le pont de l'ingénieure : les triangles particuliers — Ti Margo — épisode 88 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple"
+ },
+ "margo-fp-cm2-triangles-short": {
+  "fichier": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-short.mp4",
+  "poster": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-short-miniature.vignette.webp",
+  "titre": "La tente : les triangles particuliers — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple"
+ },
+ "margo-fp-cm2-quadrilateres": {
+  "fichier": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-paysage-miniature.vignette.webp",
+  "titre": "Les pièces du couturier : les quadrilatères — Ti Margo — épisode 89 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple"
+ },
+ "margo-fp-cm2-quadrilateres-short": {
+  "fichier": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-short.mp4",
+  "poster": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-short-miniature.vignette.webp",
+  "titre": "La table de ping-pong : les quadrilatères — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple"
+ },
+ "margo-fp-cm2-cercle": {
+  "fichier": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-paysage-miniature.vignette.webp",
+  "titre": "La piste du directeur de cirque : centre, rayon, diamètre — Ti Margo — épisode 90 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple"
+ },
+ "margo-fp-cm2-cercle-short": {
+  "fichier": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-short.mp4",
+  "poster": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-short-miniature.vignette.webp",
+  "titre": "La cible du tir à l'arc : centre, rayon, diamètre — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple"
+ },
+ "margo-fp-cm2-codage": {
+  "fichier": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-paysage-miniature.vignette.webp",
+  "titre": "Le tableau de la professeure de dessin : le codage des figures — Ti Margo — épisode 91 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple"
+ },
+ "margo-fp-cm2-codage-short": {
+  "fichier": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-short.mp4",
+  "poster": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-short-miniature.vignette.webp",
+  "titre": "Les couloirs de la piscine : le codage des figures — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple"
+ },
+ "margo-fp-cm2-cercle-disque": {
+  "fichier": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-paysage-miniature.vignette.webp",
+  "titre": "Les visites de la médecin : cercle et disque — Ti Margo — épisode 92 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple"
+ },
+ "margo-fp-cm2-cercle-disque-short": {
+  "fichier": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-short.mp4",
+  "poster": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-short-miniature.vignette.webp",
+  "titre": "La chèvre au piquet : cercle et disque — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple"
+ },
+ "margo-fp-cm2-programme-construction": {
+  "fichier": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-paysage-miniature.vignette.webp",
+  "titre": "La cabane du constructeur : écrire un programme de construction — Ti Margo — épisode 93 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_programme_construction&display=simple"
+ },
+ "margo-fp-cm2-programme-construction-short": {
+  "fichier": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-short.mp4",
+  "poster": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-short-miniature.vignette.webp",
+  "titre": "Le drapeau de mon équipe : écrire un programme de construction — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_programme_construction&display=simple"
+ },
+ "margo-fp-cm2-proprietes-figures": {
+  "fichier": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-paysage-miniature.vignette.webp",
+  "titre": "Les pavillons de la navigatrice : les propriétés des figures — Ti Margo — épisode 94 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple"
+ },
+ "margo-fp-cm2-construire-figure": {
+  "fichier": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-paysage-miniature.vignette.webp",
+  "titre": "La scène de la chanteuse : construire un rectangle, un carré — Ti Margo — épisode 95 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple"
+ },
+ "margo-fp-cm2-construire-figure-short": {
+  "fichier": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-short.mp4",
+  "poster": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-short-miniature.vignette.webp",
+  "titre": "Le but à la craie : construire un rectangle, un carré — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple"
+ },
+ "margo-fp-cm2-figures-defi-short": {
+  "fichier": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-short-miniature.vignette.webp",
+  "titre": "Le ballon de foot : défi sur les figures planes — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
  }
 }

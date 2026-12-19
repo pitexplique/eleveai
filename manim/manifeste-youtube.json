@@ -189999,6 +189999,1298 @@
         "transports",
         "nature-ecologie"
       ]
+    },
+    {
+      "id": "margo-fp-cm2-figures",
+      "pas_avant": "2029-03-05",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_reconnaitre",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-paysage-miniature.png",
+      "titre": "Les logos du graphiste : reconnaître une figure plane — Ti Margo — épisode 87 · Maths CM2",
+      "accroche": "Rayan est graphiste : il dessine des logos pour les magasins. Ses logos sont faits de figures !\n\nDans cette vidéo :\n• un polygone est une figure fermée, faite seulement de segments : ce sont ses côtés\n• pour le nommer, je compte ses côtés : triangle (3), quadrilatère (4), pentagone (5), hexagone (6)\n• le cercle n'a aucun côté droit : ce n'est pas un polygone\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_reconnaitre&display=simple\n\n🦎 Épisode 87 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les logos du graphiste"
+        ],
+        [
+          "00:10",
+          "Un polygone : fermé, fait de segments"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "polygone",
+        "côtés",
+        "triangle",
+        "quadrilatère",
+        "pentagone",
+        "hexagone",
+        "cercle",
+        "graphiste",
+        "logo",
+        "abeilles",
+        "alvéoles",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Rayan dessine le logo d'une boulangerie : une petite maison, avec deux murs, un sol et deux pans de toit. Quel est ce polygone ?",
+          "choix": [
+            "un quadrilatère",
+            "un pentagone",
+            "un hexagone"
+          ],
+          "reponse": 1,
+          "explication": "Je compte : 2 murs, 1 sol et 2 pans de toit, cela fait 5 côtés. C'est un pentagone ! A, un quadrilatère, aurait 4 côtés, et C, un hexagone, en aurait 6."
+        },
+        {
+          "t": "01:23",
+          "question": "Lequel de ces trois logos n'est pas un polygone ?",
+          "choix": [
+            "l'hexagone",
+            "le triangle",
+            "le demi-disque"
+          ],
+          "reponse": 2,
+          "explication": "Le demi-disque a un bord arrondi, et un polygone n'a que des côtés droits. A et B, l'hexagone et le triangle, sont bien des polygones !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-figures-short",
+      "pas_avant": "2029-03-05",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-figures",
+      "fichier": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-short.mp4",
+      "miniature": "cm2/maths/ti-margo/87-cm2-figures/eleveai-maths-margo-fp-cm2-figures-short-miniature.png",
+      "titre": "Les alvéoles des abeilles : reconnaître une figure plane — CM2 #Shorts",
+      "accroche": "Dans la ruche, les abeilles rangent le miel dans de petites cases de cire : les alvéoles !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : compte les côtés d'un panneau stop. Combien en a-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "polygone",
+        "côtés",
+        "triangle",
+        "quadrilatère",
+        "pentagone",
+        "hexagone",
+        "cercle",
+        "graphiste",
+        "logo",
+        "abeilles",
+        "alvéoles",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Dans la ruche, les abeilles rangent le miel dans de petites cases de cire : les alvéoles ! Regarde bien une alvéole, et compte ses côtés. Quelle figure est-ce ?",
+          "choix": [
+            "un hexagone",
+            "un pentagone",
+            "un cercle"
+          ],
+          "reponse": 0,
+          "explication": "Elle a 6 côtés bien droits : c'est un hexagone. B, un pentagone, aurait un côté de moins, et C, un cercle, n'a aucun côté droit !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-triangles",
+      "pas_avant": "2029-03-06",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_triangle",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-paysage-miniature.png",
+      "titre": "Le pont de l'ingénieure : les triangles particuliers — Ti Margo — épisode 88 · Maths CM2",
+      "accroche": "Léna est ingénieure : elle construit des ponts. Ce pont en métal est plein de triangles !\n\nDans cette vidéo :\n• isocèle : deux côtés de même longueur\n• équilatéral : trois côtés de même longueur\n• rectangle : un angle droit ; un triangle peut être rectangle et isocèle à la fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple\n\n🦎 Épisode 88 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pont de l'ingénieure"
+        ],
+        [
+          "00:10",
+          "Le triangle isocèle"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:58",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "triangle isocèle",
+        "triangle équilatéral",
+        "triangle rectangle",
+        "codage",
+        "angle droit",
+        "ingénieure",
+        "pont",
+        "tente",
+        "bivouac",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Les trois poutres d'un triangle du pont mesurent 4 m, 4 m et 4 m. Comment est ce triangle ?",
+          "choix": [
+            "équilatéral",
+            "rectangle",
+            "quelconque"
+          ],
+          "reponse": 0,
+          "explication": "Ses trois côtés ont la même longueur : il est équilatéral. Il n'a pas d'angle droit, donc B est faux. Et C, quelconque, veut dire : sans côtés égaux !"
+        },
+        {
+          "t": "01:14",
+          "question": "Ce triangle a un angle droit, et les deux côtés de l'angle droit mesurent 3 m chacun. Comment est-il ?",
+          "choix": [
+            "équilatéral",
+            "rectangle et isocèle",
+            "rectangle seulement"
+          ],
+          "reponse": 1,
+          "explication": "Il a un angle droit : il est rectangle. Et deux côtés de même longueur : il est aussi isocèle. C oublie les côtés égaux, et A est faux : le troisième côté est plus long !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-triangles-short",
+      "pas_avant": "2029-03-06",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_triangle",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-triangles",
+      "fichier": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-short.mp4",
+      "miniature": "cm2/maths/ti-margo/88-cm2-triangles/eleveai-maths-margo-fp-cm2-triangles-short-miniature.png",
+      "titre": "La tente : les triangles particuliers — CM2 #Shorts",
+      "accroche": "Ce soir, je dors sous la tente, au milieu de la forêt !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un panneau « attention » a trois côtés égaux. Comment s'appelle ce triangle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "triangle isocèle",
+        "triangle équilatéral",
+        "triangle rectangle",
+        "codage",
+        "angle droit",
+        "ingénieure",
+        "pont",
+        "tente",
+        "bivouac",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ce soir, je dors sous la tente, au milieu de la forêt ! L'entrée de ma tente est un triangle : les deux pans de toile mesurent 2 m chacun, et le sol 3 m. Comment est ce triangle ?",
+          "choix": [
+            "équilatéral",
+            "rectangle",
+            "isocèle"
+          ],
+          "reponse": 2,
+          "explication": "Deux côtés de même longueur : il est isocèle. A est faux, car le sol est plus long, et B aussi : il n'a pas d'angle droit."
+        }
+      ],
+      "centres": [
+        "sciences",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-quadrilateres",
+      "pas_avant": "2029-03-07",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_quadrilatere",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-paysage-miniature.png",
+      "titre": "Les pièces du couturier : les quadrilatères — Ti Margo — épisode 89 · Maths CM2",
+      "accroche": "Elio est couturier. Pour coudre une veste, il découpe des pièces de tissu : beaucoup ont quatre côtés !\n\nDans cette vidéo :\n• une figure à quatre côtés est un quadrilatère\n• le rectangle a quatre angles droits ; le losange a quatre côtés égaux\n• le carré a les deux à la fois : quatre angles droits et quatre côtés égaux\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple\n\n🦎 Épisode 89 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pièces du couturier"
+        ],
+        [
+          "00:11",
+          "Le quadrilatère : 4 côtés"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrilatère",
+        "rectangle",
+        "carré",
+        "losange",
+        "angle droit",
+        "côtés égaux",
+        "couturier",
+        "couture",
+        "ping-pong",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Cette poche a quatre côtés de 12 cm, et quatre angles droits. Quel est son nom le plus précis ?",
+          "choix": [
+            "un losange",
+            "un rectangle",
+            "un carré"
+          ],
+          "reponse": 2,
+          "explication": "Quatre angles droits et quatre côtés égaux : c'est un carré. C'est aussi un rectangle, et aussi un losange, mais A et B en disent moins : le mot carré dit tout !"
+        },
+        {
+          "t": "01:14",
+          "question": "Ce morceau de col a quatre côtés de 8 cm, mais aucun angle droit. Comment s'appelle-t-il ?",
+          "choix": [
+            "un losange",
+            "un carré",
+            "un rectangle"
+          ],
+          "reponse": 0,
+          "explication": "Quatre côtés égaux, sans angle droit : c'est un losange. B et C, le carré et le rectangle, ont besoin de quatre angles droits !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-quadrilateres-short",
+      "pas_avant": "2029-03-07",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_quadrilatere",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-quadrilateres",
+      "fichier": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-short.mp4",
+      "miniature": "cm2/maths/ti-margo/89-cm2-quadrilateres/eleveai-maths-margo-fp-cm2-quadrilateres-short-miniature.png",
+      "titre": "La table de ping-pong : les quadrilatères — CM2 #Shorts",
+      "accroche": "On joue au ping-pong ? Regarde la table, vue d'en haut !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cite un objet de ta maison qui a la forme d'un rectangle. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "quadrilatère",
+        "rectangle",
+        "carré",
+        "losange",
+        "angle droit",
+        "côtés égaux",
+        "couturier",
+        "couture",
+        "ping-pong",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "On joue au ping-pong ? Regarde la table, vue d'en haut ! La table a quatre angles droits, mais elle est plus longue que large. Qu'est-ce que c'est ?",
+          "choix": [
+            "un carré",
+            "un rectangle",
+            "un losange"
+          ],
+          "reponse": 1,
+          "explication": "Quatre angles droits : c'est un rectangle. Ses côtés ne sont pas tous égaux, donc ce n'est ni A, un carré, ni C, un losange."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-cercle",
+      "pas_avant": "2029-03-08",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_cercle",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-paysage-miniature.png",
+      "titre": "La piste du directeur de cirque : centre, rayon, diamètre — Ti Margo — épisode 90 · Maths CM2",
+      "accroche": "Arthur est directeur de cirque. Sa piste est un grand cercle, et il la trace lui-même !\n\nDans cette vidéo :\n• le centre est au milieu ; le rayon va du centre jusqu'au cercle\n• le diamètre traverse le cercle en passant par le centre\n• le diamètre vaut deux rayons : le rayon est la moitié du diamètre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple\n\n🦎 Épisode 90 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La piste du directeur de cirque"
+        ],
+        [
+          "00:19",
+          "Le rayon"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "centre",
+        "rayon",
+        "diamètre",
+        "directeur de cirque",
+        "piste de cirque",
+        "jongleur",
+        "tir à l'arc",
+        "cible",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Voici trois segments sur la piste : [OE], [EF] et [GH]. Lequel est un diamètre ?",
+          "choix": [
+            "[OE]",
+            "[EF]",
+            "[GH]"
+          ],
+          "reponse": 1,
+          "explication": "[EF] traverse la piste en passant par le centre O : c'est un diamètre. A, [OE], part du centre : c'est un rayon. Et C, [GH], ne passe pas par le centre !"
+        },
+        {
+          "t": "01:16",
+          "question": "Le cerceau du jongleur a un diamètre de 80 cm. Combien mesure son rayon ?",
+          "choix": [
+            "40 cm",
+            "160 cm",
+            "80 cm"
+          ],
+          "reponse": 0,
+          "explication": "Le rayon, c'est la moitié du diamètre : 80 ÷ 2 = 40, donc 40 cm. B a multiplié par 2, et C confond le rayon et le diamètre !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-cercle-short",
+      "pas_avant": "2029-03-08",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_cercle",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-cercle",
+      "fichier": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-short.mp4",
+      "miniature": "cm2/maths/ti-margo/90-cm2-cercle/eleveai-maths-margo-fp-cm2-cercle-short-miniature.png",
+      "titre": "La cible du tir à l'arc : centre, rayon, diamètre — CM2 #Shorts",
+      "accroche": "Au tir à l'arc, je vise le centre de la cible, en plein dans le jaune !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une assiette a un diamètre de 24 cm. Quel est son rayon ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "cercle",
+        "centre",
+        "rayon",
+        "diamètre",
+        "directeur de cirque",
+        "piste de cirque",
+        "jongleur",
+        "tir à l'arc",
+        "cible",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au tir à l'arc, je vise le centre de la cible, en plein dans le jaune ! Le rond jaune de la cible a un rayon de 6 cm. Combien mesure son diamètre ?",
+          "choix": [
+            "6 cm",
+            "3 cm",
+            "12 cm"
+          ],
+          "reponse": 2,
+          "explication": "Le diamètre vaut deux rayons : 6 × 2 = 12, donc 12 cm. A confond le rayon et le diamètre, et B a pris la moitié !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-codage",
+      "pas_avant": "2029-03-09",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_codage",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-paysage-miniature.png",
+      "titre": "Le tableau de la professeure de dessin : le codage des figures — Ti Margo — épisode 91 · Maths CM2",
+      "accroche": "Maya est professeure de dessin. Au tableau, elle code ses figures, pour que ses élèves les recopient sans se tromper.\n\nDans cette vidéo :\n• deux segments qui portent le même petit trait ont la même longueur\n• deux petits traits : égaux entre eux, mais pas forcément égaux aux premiers\n• un petit carré dans un coin, c'est un angle droit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple\n\n🦎 Épisode 91 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le tableau de la professeure de dessin"
+        ],
+        [
+          "00:11",
+          "Même code, même longueur"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "codage",
+        "petit trait",
+        "petit carré",
+        "même longueur",
+        "angle droit",
+        "professeure de dessin",
+        "piscine",
+        "natation",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Le quadrilatère EFGH a un petit carré dans chaque coin ; [EF] et [GH] portent un petit trait, [FG] et [HE] deux petits traits. Quelle figure Maya a-t-elle codée ?",
+          "choix": [
+            "un carré",
+            "un losange",
+            "un rectangle"
+          ],
+          "reponse": 2,
+          "explication": "Quatre angles droits, et des côtés égaux deux par deux : c'est un rectangle. Pour A, un carré, les quatre côtés porteraient le même trait ; et B, un losange, n'a pas d'angle droit codé ici."
+        },
+        {
+          "t": "01:10",
+          "question": "Dans le triangle KLM, les côtés [KL] et [KM] portent chacun un petit trait. Qu'est-ce que ça veut dire ?",
+          "choix": [
+            "ils sont parallèles",
+            "ils ont la même longueur",
+            "ils mesurent 1 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le même petit trait veut dire : même longueur. Il ne donne pas la mesure, donc C est faux. Et A aussi : ces deux côtés se touchent en K, ils ne sont pas parallèles !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-codage-short",
+      "pas_avant": "2029-03-09",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_codage",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-codage",
+      "fichier": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-short.mp4",
+      "miniature": "cm2/maths/ti-margo/91-cm2-codage/eleveai-maths-margo-fp-cm2-codage-short-miniature.png",
+      "titre": "Les couloirs de la piscine : le codage des figures — CM2 #Shorts",
+      "accroche": "Avant la course, je regarde le plan de la piscine, avec ses couloirs !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour coder un carré, combien de petits traits pareils faut-il dessiner sur ses côtés ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "codage",
+        "petit trait",
+        "petit carré",
+        "même longueur",
+        "angle droit",
+        "professeure de dessin",
+        "piscine",
+        "natation",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Avant la course, je regarde le plan de la piscine, avec ses couloirs ! Sur le plan, chaque couloir porte le même petit trait. Qu'est-ce que je sais ?",
+          "choix": [
+            "ils ont la même largeur",
+            "ils font 1 m de large",
+            "ils sont perpendiculaires"
+          ],
+          "reponse": 0,
+          "explication": "Même petit trait, même largeur : la course est juste ! B est faux, le code ne dit pas combien de mètres. Et C aussi : les couloirs sont parallèles, pas perpendiculaires."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-cercle-disque",
+      "pas_avant": "2029-03-10",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "cercle_ensemble_points",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-paysage-miniature.png",
+      "titre": "Les visites de la médecin : cercle et disque — Ti Margo — épisode 92 · Maths CM2",
+      "accroche": "Ambre est médecin à la campagne. Elle va soigner les malades chez eux, jusqu'à 10 km de son cabinet.\n\nDans cette vidéo :\n• le cercle : tous les points à la même distance du centre ; cette distance, c'est le rayon\n• le disque : le cercle et tout son intérieur\n• plus près que le rayon : dans le disque ; plus loin : en dehors\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple\n\n🦎 Épisode 92 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les visites de la médecin"
+        ],
+        [
+          "00:10",
+          "Les maisons à 10 km pile"
+        ],
+        [
+          "00:29",
+          "Le disque : le cercle et son intérieur"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "disque",
+        "distance au centre",
+        "rayon",
+        "médecin",
+        "visites à domicile",
+        "chèvre",
+        "piquet",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Ambre va jusqu'à 10 km de son cabinet. La maison E est à 4 km, la maison F à 10 km, et la maison G à 13 km. Laquelle est sur le cercle ?",
+          "choix": [
+            "F, à 10 km",
+            "E, à 4 km",
+            "G, à 13 km"
+          ],
+          "reponse": 0,
+          "explication": "La maison F est à 10 km pile, comme le rayon : elle est sur le cercle. B, la maison E, est à l'intérieur, dans le disque. Et C, la maison G, est dehors : trop loin pour Ambre !"
+        },
+        {
+          "t": "01:26",
+          "question": "Une ferme est à 7 km du cabinet. Où est-elle ?",
+          "choix": [
+            "sur le cercle",
+            "en dehors du disque",
+            "dans le disque, pas sur le cercle"
+          ],
+          "reponse": 2,
+          "explication": "7 km, c'est moins que 10 km : la ferme est à l'intérieur, dans le disque. Pour être sur le cercle, A, il faudrait 10 km pile ; et pour être en dehors, B, plus de 10 km."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-cercle-disque-short",
+      "pas_avant": "2029-03-10",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "cercle_ensemble_points",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-cercle-disque",
+      "fichier": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-short.mp4",
+      "miniature": "cm2/maths/ti-margo/92-cm2-cercle-disque/eleveai-maths-margo-fp-cm2-cercle-disque-short-miniature.png",
+      "titre": "La chèvre au piquet : cercle et disque — CM2 #Shorts",
+      "accroche": "Cette chèvre est attachée à un piquet, avec une corde de 3 m.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel est le diamètre du rond d'herbe broutée ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "cercle",
+        "disque",
+        "distance au centre",
+        "rayon",
+        "médecin",
+        "visites à domicile",
+        "chèvre",
+        "piquet",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Cette chèvre est attachée à un piquet, avec une corde de 3 m. Où la chèvre peut-elle brouter l'herbe ?",
+          "choix": [
+            "seulement sur un cercle",
+            "dans un disque",
+            "dans un carré"
+          ],
+          "reponse": 1,
+          "explication": "Corde tendue, elle fait un cercle de 3 m de rayon. Mais elle peut aussi s'approcher du piquet : elle broute tout le disque ! A oublie l'intérieur, et C : une corde autour d'un piquet ne fait pas de coins."
+        }
+      ],
+      "centres": [
+        "corps-sante",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-programme-construction",
+      "pas_avant": "2029-03-11",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_programme_construction",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-paysage-miniature.png",
+      "titre": "La cabane du constructeur : écrire un programme de construction — Ti Margo — épisode 93 · Maths CM2",
+      "accroche": "Jules construit des cabanes dans les arbres. Avant de scier, il écrit un programme de construction pour son équipe !\n\nDans cette vidéo :\n• un programme de construction donne les étapes, dans l'ordre\n• chaque étape emploie les mots justes : segment, perpendiculaire, parallèle, centre, rayon\n• pour un cercle : la pointe du compas au centre, et l'écart du compas, c'est le rayon\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_programme_construction&display=simple\n\n🦎 Épisode 93 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La cabane du constructeur"
+        ],
+        [
+          "00:11",
+          "Étape 1 : le segment [EF]"
+        ],
+        [
+          "00:21",
+          "Étapes 2 et 3 : la perpendiculaire, le point G"
+        ],
+        [
+          "00:32",
+          "Étape 4 : un triangle rectangle"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programme de construction",
+        "étapes",
+        "perpendiculaire",
+        "compas",
+        "centre",
+        "rayon",
+        "constructeur de cabanes",
+        "cabane",
+        "drapeau",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Jules veut un angle droit au point F. Quel mot manque dans son étape : « Trace la … à [EF] qui passe par F » ?",
+          "choix": [
+            "parallèle",
+            "droite",
+            "perpendiculaire"
+          ],
+          "reponse": 2,
+          "explication": "Perpendiculaire veut dire : à angle droit. A, une parallèle, ne couperait jamais [EF], et B, le mot droite, ne dit pas comment la tracer !"
+        },
+        {
+          "t": "01:21",
+          "question": "Quelle étape est juste, pour tracer le cercle de centre O et de rayon 3 cm ?",
+          "choix": [
+            "pique en O, écarte de 3 cm",
+            "pique en O, écarte de 6 cm",
+            "écarte de 3 cm, pique n'importe où"
+          ],
+          "reponse": 0,
+          "explication": "La pointe du compas va au centre O, et l'écart du compas, c'est le rayon : 3 cm. B écarte le compas du diamètre, et C oublie le centre !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-programme-construction-short",
+      "pas_avant": "2029-03-11",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_programme_construction",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-programme-construction",
+      "fichier": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-short.mp4",
+      "miniature": "cm2/maths/ti-margo/93-cm2-programme-construction/eleveai-maths-margo-fp-cm2-programme-construction-short-miniature.png",
+      "titre": "Le drapeau de mon équipe : écrire un programme de construction — CM2 #Shorts",
+      "accroche": "Je dessine le drapeau de mon équipe. D'abord, j'écris mon programme !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris l'étape pour tracer le cercle de centre O et de rayon 2 cm. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_programme_construction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "programme de construction",
+        "étapes",
+        "perpendiculaire",
+        "compas",
+        "centre",
+        "rayon",
+        "constructeur de cabanes",
+        "cabane",
+        "drapeau",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je dessine le drapeau de mon équipe. D'abord, j'écris mon programme ! Voici trois étapes, dans le désordre. Laquelle vient en premier ?",
+          "choix": [
+            "la perpendiculaire en E",
+            "le segment [EF]",
+            "le point G"
+          ],
+          "reponse": 1,
+          "explication": "Sans le segment [EF], je ne peux pas tracer sa perpendiculaire, ni placer G dessus : on part toujours du premier trait. A et C viennent après !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-proprietes-figures",
+      "pas_avant": "2029-03-12",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_propriete",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/94-cm2-proprietes-figures/eleveai-maths-margo-fp-cm2-proprietes-figures-paysage-miniature.png",
+      "titre": "Les pavillons de la navigatrice : les propriétés des figures — Ti Margo — épisode 94 · Maths CM2",
+      "accroche": "Hana est navigatrice. Sur son voilier, elle coud des pavillons pour faire des signaux : ses figures doivent avoir les bonnes propriétés !\n\nDans cette vidéo :\n• losange : quatre côtés égaux, et des diagonales perpendiculaires\n• rectangle : quatre angles droits, et des diagonales de même longueur, qui se coupent en leur milieu\n• carré : toutes ces propriétés à la fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple\n\n🦎 Épisode 94 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pavillons de la navigatrice"
+        ],
+        [
+          "00:13",
+          "Le losange et ses diagonales"
+        ],
+        [
+          "00:24",
+          "Le rectangle et ses diagonales"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "propriétés",
+        "diagonales",
+        "losange",
+        "rectangle",
+        "carré",
+        "tour d'une figure",
+        "navigatrice",
+        "pavillons",
+        "judo",
+        "tatami",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Hana croise deux bandes de 80 cm, en leur milieu, mais pas à angle droit. Quelle figure obtient-elle en reliant les bouts ?",
+          "choix": [
+            "un losange",
+            "un rectangle",
+            "un carré"
+          ],
+          "reponse": 1,
+          "explication": "Des diagonales de même longueur, qui se coupent en leur milieu : c'est un rectangle. Pour A, un losange, ou C, un carré, les bandes devraient se croiser à angle droit !"
+        },
+        {
+          "t": "01:22",
+          "question": "Le côté de ce fanion en losange mesure 30 cm. Combien de ruban faut-il pour en faire le tour ?",
+          "choix": [
+            "120 cm",
+            "60 cm",
+            "90 cm"
+          ],
+          "reponse": 0,
+          "explication": "Un losange a quatre côtés égaux : 30 × 4 = 120, donc 120 cm. B ne compte que deux côtés, et C en oublie un !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-construire-figure",
+      "pas_avant": "2029-03-13",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_construire",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-paysage-miniature.png",
+      "titre": "La scène de la chanteuse : construire un rectangle, un carré — Ti Margo — épisode 95 · Maths CM2",
+      "accroche": "Louise est chanteuse. Sur son cahier, elle dessine le plan de sa scène : un rectangle de 8 cm sur 5 cm.\n\nDans cette vidéo :\n• un côté à la règle\n• les angles droits à l'équerre, puis les longueurs à la règle\n• à la fin, je vérifie les longueurs et les angles droits\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple\n\n🦎 Épisode 95 de Ti Margo d'EleveAI en CM2, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La scène de la chanteuse"
+        ],
+        [
+          "00:11",
+          "Un côté à la règle"
+        ],
+        [
+          "00:29",
+          "Fermer, et vérifier"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "construire",
+        "règle",
+        "équerre",
+        "rectangle",
+        "carré",
+        "angle droit",
+        "chanteuse",
+        "scène",
+        "handball",
+        "but",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Louise a tracé [EF]. Elle veut maintenant un côté à angle droit, au point E. Quel instrument prend-elle ?",
+          "choix": [
+            "l'équerre",
+            "le compas",
+            "la règle seule"
+          ],
+          "reponse": 0,
+          "explication": "L'équerre a un angle droit : je pose un côté sur [EF], et je trace le long de l'autre. B, le compas, trace des cercles, et C, la règle seule, ne donne pas l'angle droit !"
+        },
+        {
+          "t": "01:20",
+          "question": "Pour le pupitre, Louise dessine un carré de 5 cm de côté. Elle a tracé [EF] et les deux perpendiculaires. Combien mesure-t-elle sur chacune ?",
+          "choix": [
+            "10 cm",
+            "2,5 cm",
+            "5 cm"
+          ],
+          "reponse": 2,
+          "explication": "Dans un carré, tous les côtés sont égaux : 5 cm partout. A a pris le double, et B la moitié !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-construire-figure-short",
+      "pas_avant": "2029-03-13",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_construire",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-construire-figure",
+      "fichier": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-short.mp4",
+      "miniature": "cm2/maths/ti-margo/95-cm2-construire-figure/eleveai-maths-margo-fp-cm2-construire-figure-short-miniature.png",
+      "titre": "Le but à la craie : construire un rectangle, un carré — CM2 #Shorts",
+      "accroche": "Pas de but ? Je le dessine à la craie sur le mur : un rectangle de 3 m sur 2 m !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'angles droits faut-il vérifier dans mon but rectangle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "construire",
+        "règle",
+        "équerre",
+        "rectangle",
+        "carré",
+        "angle droit",
+        "chanteuse",
+        "scène",
+        "handball",
+        "but",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Pas de but ? Je le dessine à la craie sur le mur : un rectangle de 3 m sur 2 m ! J'ai tracé le bas : 3 m. Pour que mes poteaux soient bien droits, que dois-je vérifier ?",
+          "choix": [
+            "ils mesurent 3 m",
+            "un angle droit avec le bas",
+            "parallèles au bas"
+          ],
+          "reponse": 1,
+          "explication": "Les poteaux doivent faire un angle droit avec le bas : ils sont perpendiculaires. A est faux, ils mesurent 2 m, pas 3 m. Et parallèles au bas, C, ils seraient couchés !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fp-cm2-figures-defi-short",
+      "pas_avant": "2029-03-14",
+      "notionId": "figure_plane",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "figure_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fp-cm2-figures-defi",
+      "fichier": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/96-cm2-figures-defi/eleveai-maths-margo-fp-cm2-figures-defi-short-miniature.png",
+      "titre": "Le ballon de foot : défi sur les figures planes — CM2 #Shorts",
+      "accroche": "Regarde mon ballon de foot : il est cousu de pièces noires et de pièces blanches !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mon ballon a 12 pièces noires. Combien de côtés noirs en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm2",
+      "tags": [
+        "défi",
+        "figures cachées",
+        "compter les triangles",
+        "diagonales",
+        "carré",
+        "pentagone",
+        "hexagone",
+        "créateur de jeux vidéo",
+        "ballon de foot",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Regarde mon ballon de foot : il est cousu de pièces noires et de pièces blanches ! Regarde bien une pièce noire. Quelle figure est-ce ?",
+          "choix": [
+            "un pentagone",
+            "un hexagone",
+            "un carré"
+          ],
+          "reponse": 0,
+          "explication": "5 côtés : c'est un pentagone. Les pièces blanches, autour, ont 6 côtés : ce sont des hexagones, comme B. Et C, un carré, aurait quatre angles droits."
+        }
+      ],
+      "centres": [
+        "jeux-video",
+        "sport"
+      ]
     }
   ]
 }

@@ -12016,5 +12016,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fp-cm2-figures-short": {
+    "question": [
+      "Une alvéole",
+      "des abeilles :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un hexagone ?",
+        "jaune",
+        85
+      ],
+      [
+        "un pentagone ?",
+        "jaune",
+        85
+      ],
+      [
+        "un cercle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-triangles-short": {
+    "question": [
+      "L'entrée",
+      "de ma tente :"
+    ],
+    "accroche": "QUEL TRIANGLE ?",
+    "calcul": [
+      [
+        "équilatéral ?",
+        "jaune",
+        85
+      ],
+      [
+        "rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "isocèle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-quadrilateres-short": {
+    "question": [
+      "La table",
+      "de ping-pong :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "un rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "un losange ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-cercle-short": {
+    "question": [
+      "Le rayon : 6 cm.",
+      "Et le diamètre ?"
+    ],
+    "accroche": "COMBIEN ?",
+    "calcul": [
+      [
+        "6 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-codage-short": {
+    "question": [
+      "Le même petit trait",
+      "sur chaque couloir :"
+    ],
+    "accroche": "QUE SAIS-JE ?",
+    "calcul": [
+      [
+        "même largeur ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 m de large ?",
+        "jaune",
+        85
+      ],
+      [
+        "perpendiculaires ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-cercle-disque-short": {
+    "question": [
+      "La chèvre broute",
+      "autour du piquet :"
+    ],
+    "accroche": "OÙ ?",
+    "calcul": [
+      [
+        "le cercle seul ?",
+        "jaune",
+        85
+      ],
+      [
+        "dans un disque ?",
+        "jaune",
+        85
+      ],
+      [
+        "dans un carré ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-programme-construction-short": {
+    "question": [
+      "Trois étapes",
+      "dans le désordre :"
+    ],
+    "accroche": "LAQUELLE D'ABORD ?",
+    "calcul": [
+      [
+        "la perpendiculaire ?",
+        "jaune",
+        85
+      ],
+      [
+        "le segment [EF] ?",
+        "jaune",
+        85
+      ],
+      [
+        "le point G ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-construire-figure-short": {
+    "question": [
+      "Des poteaux",
+      "bien droits :"
+    ],
+    "accroche": "QUE VÉRIFIER ?",
+    "calcul": [
+      [
+        "ils mesurent 3 m ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "parallèles au bas ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fp-cm2-figures-defi-short": {
+    "question": [
+      "Une pièce noire",
+      "du ballon :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un pentagone ?",
+        "jaune",
+        85
+      ],
+      [
+        "un hexagone ?",
+        "jaune",
+        85
+      ],
+      [
+        "un carré ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
