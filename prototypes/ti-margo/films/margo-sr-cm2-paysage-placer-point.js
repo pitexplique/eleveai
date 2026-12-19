@@ -112,7 +112,7 @@ FILMS['placer-point']=function(outils){
     } else if(T>=q2){ const rep=T>=r2, t0=rep?p2('Zéro'):1e9, t4=rep?p2('quatre'):1e9, tv=rep?p2('vertical'):1e9; /* question 2 : la planète (0 ; 4) */
       fondCiel(c,640); repereSR104P(c,QX,QY,QS,6,6,CIEL);
       if(T>=tv){ c.strokeStyle=`rgba(240,101,149,${.5+.4*Math.sin(T*8)})`; c.lineWidth=16; c.beginPath(); c.moveTo(QX,QY); c.lineTo(QX,QY-6.4*QS); c.stroke(); }
-      flecheSR104P(c,QX,QY,...cq(0,4),'#69db7c',pr(T,t4),8); if(T>=t4+.7) planeteSR104P(c,...cq(0,4),QS*1.3);
+      flecheSR104P(c,QX,QY,...cq(0,4),'#69db7c',pr(T,t4),8); if(T>=t4+.7) planeteSR104P(c,...cq(0,4),QS*.55); /* 19/12 : plus petite, la graduation 4 reste lisible */
       et(n2('planète'),`planète : (0${NBSP};${NBSP}4)`,200,50,40,ROSE,{lueur:1,maxW:600});
       if(rep){ et(t0,['→ 0 : je ne','bouge pas'],420,200,30,ORANGE,{maxW:190}); if(T>=t4) et(t4,'↑ 4',QX+.75*QS,QY-2*QS,30,VERT);
         if(T>=tv) et(tv,['axe','vertical'],420,340,32,ROSE,{lueur:1,maxW:190});
