@@ -147,12 +147,12 @@ FILMS['completer-symetrie']=function(outils){
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','B',[phraseE(`L'œil gauche : 2 carreaux de l'axe.`,[n1("L'œil"),n1('gauche'),n1('deux'),n1('carreaux'),n1("l'axe")]),phraseE(`Où dessiner l'œil droit${NBSP}?`,[n1('Où'),n1('dessiner'),n1("l'œil",2),n1('droit')])],
+    question('04-question','04b-reponse','B',[phraseE(`L'œil gauche : 2 carreaux de l'axe.`,[n1("L'œil"),n1('gauche'),n1('gauche'),n1('deux'),n1('carreaux'),n1('de'),n1("l'axe")]),phraseE(`Où dessiner l'œil droit${NBSP}?`,[n1('Où'),n1('dessiner'),n1("l'œil",2),n1('droit')])],
       ['<span class="deux">en E, à 4 carreaux</span>','<span class="deux">en F, à 2 carreaux, sur la même ligne</span>','<span class="deux">en G, à 2 carreaux, une ligne plus haut</span>'],
-      [phraseE('même distance de l\'axe',[p1('Même'),p1('distance'),p1('de'),p1("l'axe")]),phraseE('et même ligne : F',[p1('et'),p1('même',2),p1('ligne'),p1('F')])]),
-    question('05-question','05b-reponse','A',[phraseE('À gauche, vers la gauche en montant.',[n2('gauche'),n2('montant')]),phraseE(`Et l'antenne symétrique${NBSP}?`,[n2('Comment'),n2('symétrique')])],
+      [phraseE('même distance de l\'axe',[p1('Même'),p1('distance'),p1('de'),p1("l'axe")]),phraseE('et même ligne : F',[p1('et'),p1('même',2),p1('ligne'),p1('ligne'),p1('F')])]),
+    question('05-question','05b-reponse','A',[phraseE('À gauche, vers la gauche en montant.',[n2('À'),n2('gauche'),n2('vers'),n2('la'),n2('gauche',2),n2('en'),n2('montant')]),phraseE(`Et l'antenne symétrique${NBSP}?`,[n2("l'antenne",2),n2("l'antenne",2),n2('symétrique')])],
       ['<span class="deux">vers la droite, en montant</span>','<span class="deux">vers la gauche, en montant</span>','<span class="deux">vers la droite, en descendant</span>'],
-      [phraseE('la gauche devient la droite,',[p2('gauche'),p2('droite')]),phraseE('le haut reste en haut',[p2('haut'),p2('haut',2)])])
+      [phraseE('la gauche devient la droite,',[p2('la'),p2('gauche'),p2('devient'),p2('la',2),p2('droite')]),phraseE('le haut reste en haut',[p2('le',2),p2('haut'),p2('reste'),p2('en'),p2('haut',2)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Compléter<br>par symétrie&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
