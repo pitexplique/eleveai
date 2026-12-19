@@ -116,3 +116,6 @@ Total 9 + 11 + 9 + 11 + 8 + 9 + 8 + 9 + 12 + 10 + 10 + 12 = 118.
 - [x] 17/12 (mère n° 8) : lot 9 : « Go avec 2 retouches » de Frédéric (80 short, question ; 86 paysage, « du côté le plus court ») ; 180 WAV Julie −6 (ignorés),
   pauses contrôlées par calcul (≥ 0,8 s à chaque fin de phrase), instants des mots, durées `durees-wav-da.json` ; 21/02 → 04/03/2029 RÉSERVÉ. ⛔ Aucun film sans ordre
   du chef : 35-40 et 41-74 passent avant. Reste à écrire : consignes-filles-lot9.md.
+- [x] 19/12 (mère n° 12) : lot 9 (75-86, droites et angles, 24 vidéos) FINI : 15 tours de relecture HD, 24/24 bons ; branché 4bb14f149, R2 vérifié (0 differences ×12),
+  poussé (…3800e74b2), 24 pages /video en 200, COACH BRANCHÉ (24 lignes notion_ressources). YouTube : rien (21/02 → 04/03/2029 réservé, attend le mot de Frédéric).
+  Restent les lots 10 (87-96), 11 (97-106), 12 (107-118) : voix pas écrites.
