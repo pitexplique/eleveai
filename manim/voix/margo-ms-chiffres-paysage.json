@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Coucou ! Aujourd'hui, j'aide Nina, la factrice. Elle apporte les lettres. Sur chaque porte, il y a un chiffre.",
+  "01-suite": "Regarde les portes. Je dis les chiffres. Un. Deux. Trois. Quatre. Cinq. Six.",
+  "02-lettre": "Voici une lettre. Dessus, il y a le chiffre quatre. Je cherche le même dessin sur une porte. Pas ici. Pas ici non plus. Le voilà ! C'est le quatre. Toc, toc ! Une lettre pour vous !",
+  "03-question": "À toi ! Voici un colis. Dessus, il y a le chiffre cinq. Regarde bien son dessin. Sur quelle porte est-ce qu'il y a le même chiffre ? Montre-la avec ton doigt.",
+  "03b-reponse": "On regarde ensemble. C'est la porte violette ! Le cinq a un petit chapeau, et un gros ventre. Sur la porte verte, c'est le deux. Sur la porte orange, c'est le six. Toc, toc ! Un colis pour vous !",
+  "04-jeu": "C'est fini. On éteint l'écran, et on joue. Avec un grand, cherche des chiffres dans la rue : sur les portes, sur les boîtes aux lettres. Lequel reconnais-tu ? À bientôt !"
+}
