@@ -65,7 +65,7 @@ function nuitAD111(c,T,lampes=1){ c.fillStyle='#1b2a4a'; c.fillRect(0,0,1056,720
   c.fillStyle='#2f3e5c'; c.beginPath(); c.moveTo(0,720); c.lineTo(0,330); c.lineTo(220,180); c.lineTo(420,320); c.lineTo(640,150); c.lineTo(860,300); c.lineTo(1056,220); c.lineTo(1056,720); c.closePath(); c.fill();
   c.fillStyle='#22304a'; c.beginPath(); c.moveTo(0,720); c.lineTo(0,480); c.lineTo(300,380); c.lineTo(600,470); c.lineTo(1056,360); c.lineTo(1056,720); c.closePath(); c.fill();
   if(lampes){ const P=[[80,690],[300,640],[180,590],[420,540],[300,500],[560,470],[480,430]]; c.strokeStyle='#8a6d3b'; c.lineWidth=6; c.beginPath(); P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.stroke();
-    for(let k=0;k<9;k++){ const s=(k/9+T*.02)%1, i=Math.floor(s*(P.length-1)), u=s*(P.length-1)-i, x=P[i][0]+(P[i+1][0]-P[i][0])*u, y=P[i][1]+(P[i+1][1]-P[i][1])*u;
+    for(let k=0;k<9;k++){ const s=((k/9+T*.02)%1+1)%1, i=Math.min(P.length-2,Math.floor(s*(P.length-1))), u=s*(P.length-1)-i, x=P[i][0]+(P[i+1][0]-P[i][0])*u, y=P[i][1]+(P[i+1][1]-P[i][1])*u;
       c.fillStyle='rgba(255,236,153,.35)'; c.beginPath(); c.arc(x,y-12,16,0,7); c.fill(); c.fillStyle='#ffe066'; c.beginPath(); c.arc(x,y-12,6,0,7); c.fill(); } } }
 
 FILMS['probleme-durees']=function(outils){
@@ -96,7 +96,7 @@ FILMS['probleme-durees']=function(outils){
       else { const X=h=>128+h*40, Y=430, t1=mr('minuit'), t2=mr('Puis'); c.fillStyle='rgba(255,255,255,.92)'; c.fillRect(48,150,960,470);
         c.fillStyle='rgba(27,42,74,.15)'; c.fillRect(X(0),Y-50,X(8)-X(0),100); et(r+.1,'la nuit',(X(2)+X(8))/2+20,Y-90,30,'#343a40');
         bandeAD111(c,X(0),X(2),Y,ORANGE,pr(T,t1,.6)); bandeAD111(c,X(2),X(20),Y,VERT,pr(T,t2,mr("l'arrivée")-t2)); friseAD111(c,X(0),X(20),Y,[X(0),X(2),X(8),X(14),X(20)]);
-        et(r+.1,['jeudi','22 h'],X(0)+10,Y+80,32,'#343a40'); et(t1,'minuit',X(2),Y-56,32,'#343a40'); et(t1,'vendredi',X(11),Y+62,32,'#343a40'); if(T>=mr('dix-huit')) et(mr('dix-huit'),'18 h',X(20)-10,Y+62,32,'#343a40');
+        et(r+.1,['jeudi','22 h'],X(0)+10,Y+104,32,'#343a40'); et(t1,'minuit',X(2),Y-90,32,'#343a40'); /* 19/12 : hors de la bande de la nuit */ et(t1,'vendredi',X(11),Y+62,32,'#343a40'); if(T>=mr('dix-huit')) et(mr('dix-huit'),'18 h',X(20)-10,Y+62,32,'#343a40');
         et(mr('deux'),'2 h',X(1),Y-160,40,ORANGE); if(T>=mr('dix-huit')) et(mr('dix-huit'),'18 h de course',X(14),Y-160,40,VERT,{maxW:420});
         if(T>=mr('vingt')) et(mr('vingt'),`2 h + 18 h = 20 h`,528,210,44,ROSE,{lueur:1,fond:'#fff',maxW:960});
         if(T>=mr('soustrait')) et(mr('soustrait'),`B : 22 − 18, sans voir la nuit`,528,672,38,ROUGE,{fond:'#fff',maxW:960}); }
