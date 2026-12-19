@@ -1,8 +1,20 @@
 # Ti Margo : PETITE SECTION, lot 3 — « Les colliers » (3 micros) et « Où et quand » (4), 19/12/2026
 
 ⏳ **À valider par Frédéric avant tout JSON de voix.** Écriture seulement : aucun enregistrement, aucun film, aucun rendu.
-Lot 1 validé le 19/12 sans remarque : mêmes règles, même format (`manim/SCRIPTS-ti-margo-ps-lot1.md`), shorts d'environ 40 s avec le vrai silence de 10 s.
+Lot 1 validé le 19/12 sans remarque : mêmes règles, même format (`manim/SCRIPTS-ti-margo-ps-lot1.md`), shorts d'environ 40 s avec un vrai silence, porté à 12 s (ordre du 19/12).
 Le paysage de `ps_espace_position` (« Engel et le carton ») existe déjà (pilote) : ici, seulement son short.
+
+## À trancher par Frédéric
+
+Pour chaque doute, le choix écrit dans ce fichier est le plus simple pour un enfant de 3 ans ; l'autre voie est dite à côté.
+
+1. **`ps_motif_memoire`** : les deux choix n'apparaissent qu'après que le modèle est caché. Trois perles, dites deux fois, montrées 5 s : est-ce assez long pour un enfant de 3 ans ? À régler devant de vrais enfants ; le short (brochette) ne dit le modèle qu'une fois.
+2. **Motifs copiés** (micro 21) : la question porte sur la dernière boule seulement. La micro dit « perle après perle » : le film le montre dans les scènes 01 et 02, et l'enfant le fait en entier dans le jeu sans écran.
+3. **« D'abord, après, à la fin »** (micro 25) : trois mots de temps dans un film d'espace. « D'abord » est le mot nouveau ; « après » revient dans la micro 27, où il est travaillé pour lui-même.
+4. **Avant, après** (micro 27) : le paysage passe du bain au repas pour la question. Si un seul décor doit tenir tout le film, la question peut rester dans la salle de bain (la baignoire pleine de mousse, puis vide).
+5. **Jour, nuit** : la micro dit aussi « matin ou soir ». Les deux films ne travaillent que jour et nuit ; matin et soir demanderaient une autre idée (le lever, le coucher). À ajouter au coach plutôt qu'au film ?
+6. **Ti Margo assis dans le chariot** (short 24) : c'est ce que vit un enfant de 3 ans, mais il faut dessiner le siège du chariot.
+7. **La Réunion** : deux films sur les 54 de petite section (pique-nique au lagon, sentier de la cascade), soit la limite de 1 sur 25.
 
 ## Ce qui est propre à ce lot
 
@@ -50,7 +62,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | 00-accroche | Un salon, un grand sapin vert, sans décoration. Mamie tient une guirlande de quatre très grosses boules sur un fil : rouge, jaune, rouge, jaune. Ti Margo a un fil vide et un panier de boules. | Coucou ! On décore le sapin. Mamie a fait une guirlande. Je veux faire la même ! |
 | 01-regarder | La guirlande de Mamie est tendue en haut, le fil de Ti Margo juste dessous. La première boule du modèle brille : Ti Margo enfile une rouge dessous. Puis la deuxième : il enfile une jaune. | Je regarde la guirlande de Mamie. D'abord, une boule rouge : je mets une boule rouge. Après, une boule jaune : je mets une boule jaune. |
 | 02-la-meme | Pareil pour les deux dernières. Puis les deux guirlandes brillent ensemble, boule contre boule. | Je regarde encore. Rouge : je mets rouge. Jaune : je mets jaune. Rouge, jaune, rouge, jaune. C'est la même guirlande ! |
-| 03-question | En haut, un autre modèle : bleue, orange, bleue, orange. Dessous, le fil de Ti Margo : bleue, orange, bleue, puis une place vide qui brille. Tout en bas, deux boules : à gauche l'orange, à droite la bleue. Silence de 10 s. | À toi ! Voici une autre guirlande. Je fais la même. Regarde bien le modèle. Quelle boule je mets ? Montre avec ton doigt. |
+| 03-question | En haut, un autre modèle : bleue, orange, bleue, orange. Dessous, le fil de Ti Margo : bleue, orange, bleue, puis une place vide qui brille. Tout en bas, deux boules : à gauche l'orange, à droite la bleue. Silence de 12 s. | À toi ! Voici une autre guirlande. Je fais la même. Regarde bien le modèle. Quelle boule je mets ? Montre avec ton doigt. |
 | 03b-reponse | La dernière boule du modèle brille. La boule orange monte dans la place vide. Les deux guirlandes brillent, boule contre boule. | On regarde ensemble. En haut, la dernière boule est orange. Je mets la boule orange ! Bleue, orange, bleue, orange : c'est la même guirlande. |
 | 04-jeu | Une file : une chaussure, un livre, une chaussure ; dessous, la même file. Ti Margo et Mamie font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose une chaussure, un livre, une chaussure. Et toi, tu fais la même file, juste à côté. À bientôt ! |
 
@@ -63,7 +75,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Une place de village, des tables, des lampions. Entre deux poteaux, la ficelle de Sami : trois grands fanions, rose, vert, rose. Dessous, la ficelle de Ti Margo : il accroche un rose, puis un vert. | Coucou ! C'est la fête. Je fais la même guirlande que Sami. Un fanion rose : je mets rose. Un fanion vert : je mets vert. |
-| 01-question | Sur la ficelle de Ti Margo, une place vide brille sous le dernier fanion de Sami. Tout en bas, deux fanions : à gauche le vert, à droite le rose. Silence de 10 s. | À toi ! Regarde bien la guirlande de Sami. Quel fanion je mets ? Montre avec ton doigt. |
+| 01-question | Sur la ficelle de Ti Margo, une place vide brille sous le dernier fanion de Sami. Tout en bas, deux fanions : à gauche le vert, à droite le rose. Silence de 12 s. | À toi ! Regarde bien la guirlande de Sami. Quel fanion je mets ? Montre avec ton doigt. |
 | 01b-reponse | Le dernier fanion de Sami brille. Le fanion rose monte à sa place. Les deux guirlandes brillent. | On regarde ensemble. Le dernier fanion de Sami est rose. Je mets le fanion rose ! Rose, vert, rose : c'est la même guirlande. |
 | 02-jeu | Sur un canapé : un coussin, un doudou, un coussin ; dessous, par terre, la même file. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose un coussin, un doudou, un coussin. Et toi, tu fais la même file ! À bientôt ! |
 
@@ -82,7 +94,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | 00-accroche | Une fête foraine, le jour. Un petit train pour enfants sur ses rails, un tunnel au milieu. Ti Margo, sur le quai, fait signe. | Coucou ! Je suis à la fête foraine. Regarde le petit train ! |
 | 01-couleurs | Le train passe lentement, devant le tunnel : six gros wagons, rouge, jaune, rouge, jaune, rouge, jaune. Chaque wagon brille quand sa couleur est dite. | Je dis les couleurs des wagons. Rouge, jaune. Rouge, jaune. Rouge, jaune. C'est toujours pareil ! |
 | 02-tunnel | Le train recule et s'arrête : le troisième wagon est dans le tunnel. Ti Margo montre les deux premiers, puis le tunnel. Le train avance : un wagon rouge sort. | Oh ! Un wagon est caché dans le tunnel. Rouge, jaune… et après ? Rouge ! Le train avance. Le voilà : il est rouge. |
-| 03-question | Un autre train, arrêté : vert, blanc, vert, le tunnel sur le quatrième wagon, puis vert, blanc. Dessous, deux wagons : à gauche un vert, à droite un blanc. Silence de 10 s. | À toi ! Voici un autre train. Dis les couleurs avec moi. Vert, blanc. Vert… Quel wagon est caché ? Montre avec ton doigt. |
+| 03-question | Un autre train, arrêté : vert, blanc, vert, le tunnel sur le quatrième wagon, puis vert, blanc. Dessous, deux wagons : à gauche un vert, à droite un blanc. Silence de 12 s. | À toi ! Voici un autre train. Dis les couleurs avec moi. Vert, blanc. Vert… Quel wagon est caché ? Montre avec ton doigt. |
 | 03b-reponse | Les wagons brillent deux par deux. Puis le train avance : le wagon blanc sort du tunnel. | On dit les couleurs ensemble. Vert, blanc. Vert, blanc. Vert, blanc. C'est le wagon blanc ! Le train avance. Le voilà ! |
 | 04-jeu | Une file : cuillère, livre, cuillère, livre, et un torchon posé sur l'un. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose une cuillère, un livre, une cuillère, un livre. Il en cache un sous un torchon. Devine lequel ! À bientôt ! |
 
@@ -95,7 +107,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | La boutique d'une fleuriste. Sur une grande marche, six gros pots en ligne, une grosse fleur dans chacun : rose, orange, rose, orange, rose, orange. Les quatre premières brillent quand leur couleur est dite. | Coucou ! Je suis chez la fleuriste. Les fleurs sont bien rangées. Rose, orange. Rose, orange. |
-| 01-question | Engel saute sur la marche et s'assoit devant le quatrième pot : on ne voit plus sa fleur. Dessous, deux fleurs : à gauche l'orange, à droite la rose. Silence de 10 s. | Oh ! Engel cache une fleur. À toi ! Rose, orange. Rose… Quelle fleur est cachée ? Montre avec ton doigt. |
+| 01-question | Engel saute sur la marche et s'assoit devant le quatrième pot : on ne voit plus sa fleur. Dessous, deux fleurs : à gauche l'orange, à droite la rose. Silence de 12 s. | Oh ! Engel cache une fleur. À toi ! Rose, orange. Rose… Quelle fleur est cachée ? Montre avec ton doigt. |
 | 01b-reponse | Les fleurs brillent deux par deux. Engel descend de la marche : la fleur orange apparaît. | On dit les couleurs ensemble. Rose, orange. Rose, orange. Rose, orange. C'est la fleur orange ! Coucou, Engel ! |
 | 02-jeu | Une file : coussin, chaussure, coussin, chaussure, et une couverture posée sur l'une. Ti Margo et Engel font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose un coussin, une chaussure, un coussin, une chaussure. Il en cache une. Devine laquelle ! À bientôt ! |
 
@@ -114,7 +126,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | 00-accroche | La cour de l'école, des confettis, des guirlandes. Lina, déguisée en fée, porte un collier de trois très grosses perles : jaune, bleue, jaune. Ti Margo a un chapeau pointu et un fil vide. | Coucou ! C'est le carnaval. Lina a un beau collier. Je veux le même ! |
 | 01-regarder | Le collier de Lina en gros. Chaque perle brille quand sa couleur est dite, deux fois de suite. | Je regarde bien. Jaune, bleue, jaune. Je le dis encore : jaune, bleue, jaune. |
 | 02-cache | Lina s'en va danser, de dos : on ne voit plus son collier. Ti Margo ferme les yeux, puis enfile trois perles : jaune, bleue, jaune. Lina revient : les deux colliers brillent ensemble. | Oh ! Lina part danser. Je ne vois plus son collier. Mais je m'en souviens ! Jaune. Bleue. Jaune. Lina revient : c'est le même collier ! |
-| 03-question | Sami, déguisé en pirate, montre son collier pendant 5 s : rouge, verte, rouge. Puis il ferme sa cape : le collier est caché. Alors seulement, deux plateaux : à gauche le jaune, un collier rouge, verte, rouge ; à droite le bleu, un collier verte, rouge, verte. Silence de 10 s. | À toi ! Regarde bien le collier de Sami. Rouge, verte, rouge. Hop ! Il est caché. Quel collier est le même ? Montre avec ton doigt. |
+| 03-question | Sami, déguisé en pirate, montre son collier pendant 5 s : rouge, verte, rouge. Puis il ferme sa cape : le collier est caché. Alors seulement, deux plateaux : à gauche le jaune, un collier rouge, verte, rouge ; à droite le bleu, un collier verte, rouge, verte. Silence de 12 s. | À toi ! Regarde bien le collier de Sami. Rouge, verte, rouge. Hop ! Il est caché. Quel collier est le même ? Montre avec ton doigt. |
 | 03b-reponse | Sami ouvre sa cape. Son collier descend à côté du plateau jaune : perle contre perle. Puis le plateau bleu, calmement. | On regarde ensemble. Sami ouvre sa cape. Rouge, verte, rouge. C'est le collier du plateau jaune ! Tu t'en souviens ? |
 | 04-jeu | Trois gros objets en ligne : un livre, un coussin, un livre ; puis un drap dessus. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose un livre, un coussin, un livre. Regarde bien. Il les cache. Et toi, tu refais la même file ! À bientôt ! |
 
@@ -128,7 +140,7 @@ Bonne réponse : 7 fois à gauche, 7 fois à droite, pilote compris. Treize situ
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Une terrasse au soleil, une table de goûter. Mamie tient une grande brochette : une grosse fraise, un gros morceau de banane, une grosse fraise. Chaque fruit brille quand il est dit. | Coucou ! On fait des brochettes de fruits. Regarde bien celle de Mamie. Fraise, banane, fraise. |
-| 01-question | Mamie pose une serviette sur sa brochette. Alors seulement, deux assiettes : à gauche la verte, une brochette banane, fraise, banane ; à droite la rose, une brochette fraise, banane, fraise. Silence de 10 s. | Hop ! Elle est cachée. À toi ! Quelle brochette est la même ? Montre avec ton doigt. |
+| 01-question | Mamie pose une serviette sur sa brochette. Alors seulement, deux assiettes : à gauche la verte, une brochette banane, fraise, banane ; à droite la rose, une brochette fraise, banane, fraise. Silence de 12 s. | Hop ! Elle est cachée. À toi ! Quelle brochette est la même ? Montre avec ton doigt. |
 | 01b-reponse | Mamie soulève la serviette. Sa brochette descend à côté de l'assiette rose : fruit contre fruit. | On soulève la serviette. Fraise, banane, fraise. C'est la brochette de l'assiette rose ! Miam ! |
 | 02-jeu | Deux gros objets : une chaussure, un coussin ; puis une couverture dessus. Ti Margo et Mamie font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Un grand pose une chaussure et un coussin. Il les cache. Et toi, tu refais la même file ! À bientôt ! |
 
@@ -149,7 +161,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Une allée de supermarché, des rayons de fruits. Un grand chariot : Ti Margo est assis dans le siège du chariot. Papa est debout, à côté. | Coucou ! Je fais les courses, avec Papa. Je suis dans le chariot. Et Papa ? Papa est à côté du chariot ! |
-| 01-question | Deux images. À gauche, une grosse pastèque posée à côté d'un grand sac de courses. À droite, la pastèque dans le même sac : on voit le haut qui dépasse. Silence de 10 s. | À toi ! Voici le sac des courses. Regarde les deux images. Montre l'image où la pastèque est dans le sac. |
+| 01-question | Deux images. À gauche, une grosse pastèque posée à côté d'un grand sac de courses. À droite, la pastèque dans le même sac : on voit le haut qui dépasse. Silence de 12 s. | À toi ! Voici le sac des courses. Regarde les deux images. Montre l'image où la pastèque est dans le sac. |
 | 01b-reponse | L'image de droite s'éclaire, puis celle de gauche, calmement. | On regarde ensemble. Ici, la pastèque est dans le sac. Et là, la pastèque est à côté du sac. |
 | 02-jeu | Un gros sac et un doudou. Ti Margo et Papa font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, mets ton doudou dans un sac. Puis à côté du sac. À bientôt ! |
 
@@ -168,7 +180,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | 00-accroche | Un village vu d'un peu haut, un seul chemin clair qui va de gauche à droite : un très grand arbre, une fontaine, la maison de Mamie, aux volets bleus. Ti Margo et Papa, au début du chemin. | Coucou ! Je vais chez Mamie, à pied, avec Papa. Regarde le chemin ! |
 | 01-marcher | Ti Margo et Papa marchent. Ils passent devant l'arbre, qui brille ; puis devant la fontaine, qui brille ; puis ils arrivent à la maison, où Mamie ouvre la porte. | D'abord, je passe devant le grand arbre. Après, je passe devant la fontaine. Et à la fin, j'arrive chez Mamie ! |
 | 02-ordre | On revoit tout le chemin. Les trois lieux brillent l'un après l'autre, dans l'ordre. | Le grand arbre. La fontaine. La maison de Mamie. Toujours dans cet ordre ! |
-| 03-question | Ti Margo est revenu au début du chemin. On ne voit que l'arbre ; la suite du chemin est sous un nuage doux. Dessous, deux images : à gauche la fontaine, à droite la maison de Mamie. Silence de 10 s. | À toi ! On refait le chemin. D'abord, le grand arbre. Et après l'arbre ? La fontaine, ou la maison de Mamie ? Montre avec ton doigt. |
+| 03-question | Ti Margo est revenu au début du chemin. On ne voit que l'arbre ; la suite du chemin est sous un nuage doux. Dessous, deux images : à gauche la fontaine, à droite la maison de Mamie. Silence de 12 s. | À toi ! On refait le chemin. D'abord, le grand arbre. Et après l'arbre ? La fontaine, ou la maison de Mamie ? Montre avec ton doigt. |
 | 03b-reponse | Le nuage s'en va. Ti Margo marche : la fontaine brille, puis la maison. Mamie fait coucou. | On regarde ensemble. Après l'arbre, c'est la fontaine ! Et à la fin, la maison de Mamie. Bonjour, Mamie ! |
 | 04-jeu | Un couloir de maison : une porte, un tapis, un lit au bout. Ti Margo, Papa et Mamie font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, va jusqu'à ton lit. Dis tout ce que tu vois sur le chemin : d'abord… et après ? À bientôt ! |
 
@@ -182,7 +194,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Un sentier de La Réunion qui monte, du bas vers le haut de l'écran : un champ de cannes, un petit pont de bois, une cascade. Ti Margo et Papi, sac au dos, marchent ; chaque lieu brille à son tour. | Coucou ! On marche jusqu'à la cascade. D'abord, le champ de cannes. Après, le petit pont. Et à la fin, la cascade ! |
-| 01-question | Ti Margo et Papi sont revenus en bas. Tout le sentier est sous un nuage doux. Dessous, deux images : à gauche le petit pont, à droite le champ de cannes. Silence de 10 s. | À toi ! On repart du début. Qu'est-ce que je vois d'abord ? Le petit pont, ou le champ de cannes ? Montre avec ton doigt. |
+| 01-question | Ti Margo et Papi sont revenus en bas. Tout le sentier est sous un nuage doux. Dessous, deux images : à gauche le petit pont, à droite le champ de cannes. Silence de 12 s. | À toi ! On repart du début. Qu'est-ce que je vois d'abord ? Le petit pont, ou le champ de cannes ? Montre avec ton doigt. |
 | 01b-reponse | Le nuage s'en va. Les trois lieux brillent dans l'ordre, du bas vers le haut. | On regarde ensemble. D'abord, c'est le champ de cannes ! Après, le petit pont. Et à la fin, la cascade. |
 | 02-jeu | Un couloir : une porte, puis une table, puis un canapé. Ti Margo et Papi font au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, va jusqu'au canapé. Qu'est-ce que tu vois d'abord ? À bientôt ! |
 
@@ -202,7 +214,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | 00-accroche | Une rue calme, trois maisons, un lampadaire, un grand ciel. Ti Margo devant sa porte. | Coucou ! Voici ma rue. Regarde le ciel ! |
 | 01-jour | Le ciel est bleu, un gros soleil. Deux enfants jouent au ballon, un oiseau chante sur le toit. | C'est le jour. Le soleil brille. Il fait clair. Les enfants jouent dehors. |
 | 02-nuit | La même rue, sans bouger. Le ciel devient bleu nuit, lentement : une grosse lune, des étoiles. Le lampadaire et une fenêtre s'allument. La rue est vide, Ti Margo bâille, en pyjama. | C'est la nuit. La lune est là. Il fait noir. Les lampes s'allument, et tout le monde va dormir. |
-| 03-question | Deux images d'une mare. À gauche : ciel bleu, soleil, deux canards qui nagent. À droite : ciel bleu nuit, lune, les deux canards qui dorment, la tête sous l'aile. Silence de 10 s. | À toi ! Voici la mare aux canards. Regarde les deux images. Montre l'image de la nuit. |
+| 03-question | Deux images d'une mare. À gauche : ciel bleu, soleil, deux canards qui nagent. À droite : ciel bleu nuit, lune, les deux canards qui dorment, la tête sous l'aile. Silence de 12 s. | À toi ! Voici la mare aux canards. Regarde les deux images. Montre l'image de la nuit. |
 | 03b-reponse | L'image de droite s'éclaire doucement : la lune brille, puis les canards. Puis l'image de gauche : le soleil brille. | On regarde ensemble. Ici, c'est la nuit : la lune est là, il fait noir, les canards dorment. Et là, c'est le jour : le soleil brille. |
 | 04-jeu | Une fenêtre de maison, le ciel derrière. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, regarde par la fenêtre. C'est le jour, ou c'est la nuit ? À bientôt ! |
 
@@ -216,7 +228,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Un grand phare au bord de la mer, plein cadre. D'abord ciel bleu, soleil, lampe éteinte. Puis le ciel devient bleu nuit, la lune arrive, la lampe du phare s'allume et tourne lentement. | Coucou ! Voici le phare. Le jour, il fait clair : le phare dort. La nuit, il fait noir : le phare s'allume ! |
-| 01-question | Deux images d'une petite maison au bord de la mer. À gauche : ciel bleu, soleil, le linge qui sèche. À droite : ciel bleu nuit, lune, une fenêtre allumée. Silence de 10 s. | À toi ! Voici une petite maison. Regarde les deux images. Montre l'image du jour. |
+| 01-question | Deux images d'une petite maison au bord de la mer. À gauche : ciel bleu, soleil, le linge qui sèche. À droite : ciel bleu nuit, lune, une fenêtre allumée. Silence de 12 s. | À toi ! Voici une petite maison. Regarde les deux images. Montre l'image du jour. |
 | 01b-reponse | L'image de gauche s'éclaire : le soleil brille. Puis l'image de droite : la lune brille. | On regarde ensemble. Ici, c'est le jour : le soleil brille, il fait clair. Et là, c'est la nuit : la lune est là. |
 | 02-jeu | Une lampe de chevet éteinte, puis allumée. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, cherche les lampes de la maison. On les allume quand ? La nuit ! À bientôt ! |
 
@@ -235,7 +247,7 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | 00-accroche | Une salle de bain claire, la baignoire pleine de mousse. Ti Margo arrive, couvert de boue, des traces de pas derrière lui. | Coucou ! J'ai joué dans la boue. Oh là là ! Vite, au bain ! |
 | 01-avant | Ti Margo, plein de boue, devant la baignoire. Il se montre. | Avant le bain : je suis plein de boue. |
 | 02-apres | Ti Margo dans la mousse, il se frotte. Puis il sort, dans une grande serviette : il brille de propreté. À la fin, deux petites images côte à côte : lui avec la boue, lui dans la serviette. | Plouf ! Je me lave. Frotte, frotte. Après le bain : je suis tout propre ! Avant, la boue. Après, tout propre. |
-| 03-question | Deux images d'une table. À gauche, sur une nappe verte : une assiette pleine de purée et de carottes. À droite, sur une nappe orange : la même assiette, vide, la cuillère dedans. Silence de 10 s. | À toi ! Maintenant, c'est le repas. Regarde les deux images. Montre l'assiette avant le repas. |
+| 03-question | Deux images d'une table. À gauche, sur une nappe verte : une assiette pleine de purée et de carottes. À droite, sur une nappe orange : la même assiette, vide, la cuillère dedans. Silence de 12 s. | À toi ! Maintenant, c'est le repas. Regarde les deux images. Montre l'assiette avant le repas. |
 | 03b-reponse | L'image de gauche s'éclaire. Puis Ti Margo mange, et l'image de droite s'éclaire. | On regarde ensemble. Avant le repas, l'assiette est pleine : c'est sur la nappe verte. Après le repas, l'assiette est vide. Miam ! |
 | 04-jeu | Un lit défait, puis le même lit fait. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, regarde ton lit. Puis fais ton lit. Avant, après : qu'est-ce qui a changé ? À bientôt ! |
 
@@ -249,22 +261,10 @@ Paysage : « Engel et le carton », déjà écrit (`SCRIPTS-maternelle-pilote.md
 | Clé | Ce qu'on voit, ce que fait Ti Margo | Voix |
 |---|---|---|
 | 00-accroche | Un salon de coiffure, un grand miroir, un fauteuil. Sami, de longs cheveux qui tombent sur les yeux. Le coiffeur coupe : clic, clic. Sami, les cheveux courts, sourit. Ti Margo regarde, assis sur une chaise. | Coucou ! Sami est chez le coiffeur. Avant : de longs cheveux. Clic, clic ! Après : des cheveux courts ! |
-| 01-question | Lina tient une pomme. Deux images : à gauche, sur une serviette jaune, une pomme croquée ; à droite, sur une serviette bleue, une pomme entière. Silence de 10 s. | À toi ! Lina croque une pomme. Regarde les deux images. Montre la pomme avant. |
+| 01-question | Lina tient une pomme. Deux images : à gauche, sur une serviette jaune, une pomme croquée ; à droite, sur une serviette bleue, une pomme entière. Silence de 12 s. | À toi ! Lina croque une pomme. Regarde les deux images. Montre la pomme avant. |
 | 01b-reponse | L'image de droite s'éclaire. Puis Lina croque, et l'image de gauche s'éclaire. | On regarde ensemble. Avant, la pomme est entière : c'est sur la serviette bleue. Croc ! Après, la pomme est croquée. |
 | 02-jeu | Une banane entière, puis la banane épluchée. Ti Margo fait au revoir, l'écran s'assombrit. | C'est fini. On éteint l'écran, et on joue. Avec un grand, épluche une banane. Avant, après : qu'est-ce qui a changé ? À bientôt ! |
 
 - **Question** : quelle pomme est celle d'avant ? **Bonne réponse** : la pomme entière, sur la serviette bleue, à droite.
 - **Jeu sans écran** : éplucher une banane ensemble : « Avant, elle avait sa peau. Après… » Puis la manger.
 - **Il manque** : le salon de coiffure, Sami aux cheveux longs puis courts, le coiffeur, la pomme entière et la pomme croquée.
-
----
-
-## Doutes à trancher par Frédéric
-
-1. **`ps_motif_memoire`** : les deux choix n'apparaissent qu'après que le modèle est caché. Trois perles, dites deux fois, montrées 5 s : est-ce assez long pour un enfant de 3 ans ? À régler devant de vrais enfants ; le short (brochette) ne dit le modèle qu'une fois.
-2. **Motifs copiés** (micro 21) : la question porte sur la dernière boule seulement. La micro dit « perle après perle » : le film le montre dans les scènes 01 et 02, et l'enfant le fait en entier dans le jeu sans écran.
-3. **« D'abord, après, à la fin »** (micro 25) : trois mots de temps dans un film d'espace. « D'abord » est le mot nouveau ; « après » revient dans la micro 27, où il est travaillé pour lui-même.
-4. **Avant, après** (micro 27) : le paysage passe du bain au repas pour la question. Si un seul décor doit tenir tout le film, la question peut rester dans la salle de bain (la baignoire pleine de mousse, puis vide).
-5. **Jour, nuit** : la micro dit aussi « matin ou soir ». Les deux films ne travaillent que jour et nuit ; matin et soir demanderaient une autre idée (le lever, le coucher). À ajouter au coach plutôt qu'au film ?
-6. **Ti Margo assis dans le chariot** (short 24) : c'est ce que vit un enfant de 3 ans, mais il faut dessiner le siège du chariot.
-7. **La Réunion** : deux films sur les 54 de petite section (pique-nique au lagon, sentier de la cascade), soit la limite de 1 sur 25.
