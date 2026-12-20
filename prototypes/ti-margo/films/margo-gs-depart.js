@@ -11,14 +11,14 @@ FILMS['depart']=function(outils){
   const {clips,FIN,tab,m,question}=K, [acc,q,r,com,f]=K.t;
   const m0=m('00-accroche'), tKang=m0('kangourou'), tBonds0=m0('bonds'), tBoing=m0('Boing'), tSaute=m0('saute'), tPoche=m0('poche');
   const mq=m('01-question'), tTroisQ=mq('trois'), tDixQ=mq('dix'), tDeQ=mq('De');
-  const mr=m('01b-reponse'), tPars=mr('pars'), tDixR=mr('dix'), J=[mr('neuf'),mr('huit'),mr('sept')], tParti=mr('parti'), tDix2=mr('Dix'), tHuit2=mr('huit',2), tCompte=mr('compté');
+  const mr=m('01b-reponse'), tPars=mr('pars'), tDixR=mr('dix'), J=[mr('neuf'),mr('huit'),mr('sept')], tParti=mr('parti'), tDix2=mr('dix',2), tHuit2=mr('huit',2), tCompte=mr('compté');
   const mc=m('02-commentaire'), tPiste=mc('piste'), tDeux=mc('deux'), tSix=mc('six'), tDem=mc('Demandez-lui'), tEcrivez=mc('Écrivez');
   const finTitre=tKang-.3;
 
   /* ---------- dessins locaux (suffixe KG) ---------- */
   const X=n=>118+((n-1)%5)*205, YN=n=>n<6?296:636, ORA='#e8590c';
   function plaineKG(c){ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#ffe8cc'); g.addColorStop(.32,'#ffd8a8'); c.fillStyle=g; c.fillRect(-200,-200,1456,1120);
-    c.fillStyle='#ffe066'; c.beginPath(); c.arc(960,70,46,0,7); c.fill(); c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(-200,190); c.quadraticCurveTo(300,140,620,180); c.quadraticCurveTo(900,210,1256,160); c.lineTo(1256,900); c.lineTo(-200,900); c.closePath(); c.fill();
+    c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(-200,190); c.quadraticCurveTo(300,140,620,180); c.quadraticCurveTo(900,210,1256,160); c.lineTo(1256,900); c.lineTo(-200,900); c.closePath(); c.fill();
     c.fillStyle='#d9480f'; c.fillRect(-200,250,1456,800); c.fillStyle='#c2410c'; for(const [x,y] of [[40,470],[520,450],[980,480],[260,720],[760,712]]){ c.beginPath(); c.ellipse(x,y,26,8,0,0,7); c.fill(); }
     c.strokeStyle='#5c940d'; c.lineWidth=5; for(const x of [20,470,1030]){ for(const a of [-.5,0,.5]){ c.beginPath(); c.moveTo(x,250); c.lineTo(x+Math.sin(a)*30,214); c.stroke(); } } }
   /* un rocher plat, son numéro à la craie */
@@ -45,13 +45,13 @@ FILMS['depart']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* la piste à la craie */ c.fillStyle='#b2f2bb'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#868e96'; c.fillRect(-200,232,1456,520); c.strokeStyle='#dee2e6'; c.lineWidth=8; for(const y of [232,716]){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); }
-      for(let n=1;n<=10;n++){ const t=tPiste+(n-1)*.1; if(T<t) continue; const x=X(n), y=n<6?354:596, lu=n===6&&T>=tSix, xn=n===6?x-56:x; c.strokeStyle=lu?'#ffd43b':'#fff'; c.lineWidth=lu?9:6; c.strokeRect(x-94,y-100,188,200); c.fillStyle='#fff'; c.font=`900 ${n>9?112:n===6?104:128}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),xn,y+12); }
-      if(T>=tSix-.4) enfantE(c,X(6)+38,684,.8,{k:1,bras:0,T}); if(T>=tDeux-.1) mainLeveeE(c,560,172,1.05,2,'#1c7ed6'); if(T>=tDem) demandeCT(c,880,116,84,zoom(T,tDem,.4)); tab.maj(); return; }
+      for(let n=1;n<=10;n++){ const t=tPiste+(n-1)*.1; if(T<t) continue; const x=X(n), y=n<6?354:596, lu=n===6&&T>=tSix, xn=n===6?x-48:x; c.strokeStyle=lu?'#ffd43b':'#fff'; c.lineWidth=lu?9:6; c.strokeRect(x-94,y-100,188,200); c.fillStyle='#fff'; c.font=`900 ${n>9?112:n===6?96:128}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),xn,y+12); }
+      if(T>=tSix-.4) enfantE(c,X(6)+44,684,.76,{k:1,bras:0,T}); if(T>=tDeux-.1) mainLeveeE(c,560,172,1.05,2,'#1c7ed6'); if(T>=tDem) demandeCT(c,880,116,84,zoom(T,tDem,.4)); tab.maj(); return; }
     plaineKG(c); const enR=T>=r, n=enR?nbDitGS(T,J.map(t=>t-.05)):0, fin=enR&&T>=tDix2-.1;
     const lum=k=>!enR?(T>=q&&k===10&&T>=tDixQ-.1?1:0):fin?(k===10&&T<tHuit2?1:k===8&&T>=tHuit2?1:k===7?.4:0):n===3&&k===7?1:n>0&&k===10-n?.5:k===10&&T>=tDixR-.1&&n===0?1:0;
     for(let k=1;k<=10;k++) rocherKG(c,k,lum(k));
     if(T<q){ /* il bondit d'un rocher à l'autre, de 1 à 4 */ const B=[tBonds0,tBoing,tSaute+.2,tPoche-.6], nb=nbDitGS(T,B), a=1+nb; let x=X(a), y=YN(a)-14, v=0;
-      if(nb<B.length&&T>=B[nb]-.8){ const u=douxE(entreE(T,B[nb]-.8,B[nb])); x=X(a)+(X(a+1)-X(a))*u; y-=Math.sin(Math.PI*u)*40; v=u>0&&u<1?1:0; } kangourouKG(c,x,y,.9,{vol:v,T}); tab.maj(); return; }
+      if(nb<B.length&&T>=B[nb]-.8){ const u=douxE(entreE(T,B[nb]-.8,B[nb])); x=X(a)+(X(a+1)-X(a))*u; y-=Math.sin(Math.PI*u)*40; v=u>0&&u<1?1:0; } kangourouKG(c,x+12,y,.9,{vol:v,T}); tab.maj(); return; }
     kangourouKG(c,X(10)+12,YN(10)-14,.9,{T,salut:enR&&T>=tParti&&T<tDix2});
     if(!enR&&T>=tTroisQ-.1) troisArcsKG(c,tTroisQ-.1,T,0,T<tTroisQ+2?.7:0); if(!enR&&T>=tDeQ) demandeCT(c,940,96,70,zoom(T,tDeQ,.4));
     if(enR){ troisArcsKG(c,-9,T,n,0); J.forEach((t,k)=>flecheCT(c,X(10-k)-30,X(9-k)+30,YN(10-k)-40,entreE(T,t-.75,t-.05),{coul:ORA,h:46}));
