@@ -60,8 +60,8 @@ FILMS['groupement']=function(outils){
 
   /* ---------- mise en place ---------- */
   const X1=i=>170+i*265, Y1=160, W1=240;            /* les trois lampes des scènes */
-  const XQ=i=>14+i*194, YQ=150, WQ=176, CQ=[300,480,76], GQ=[600,600,58];   /* les quatre lampes de la cuisine (question 1) */
-  const XL=i=>-20+i*158, YL=110, WL=140, BX=i=>-50+i*70, YT=580, CL=[300,340,62], GL=[600,350,54], CART=[694,YT,126,150];   /* question 2 */
+  const XQ=i=>14+i*194, YQ=150, WQ=176, CQ=[300,480,76], GQ=[640,500,56];   /* les quatre lampes de la cuisine (question 1) */
+  const XL=i=>-20+i*158, YL=110, WL=140, BX=i=>-60+i*67, YT=580, CL=[945,565,62], GL=[400,330,54], CART=[654,YT,126,150];   /* question 2 */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* trois dessins : deux ampoules entourées ; les lampes qui s'allument une à une ; la pièce toute claire */ pieceLG(c,1);
@@ -78,10 +78,10 @@ FILMS['groupement']=function(outils){
       for(let k=0;k<5;k++){ if(!enR) break; const t0=P4[k]-.5, u=douxE(entreE(T,t0,t0+.8)); if(u<=0) continue; const x=CART[0]+(XL(k)-CART[0])*u, y=CART[1]-CART[3]*.6+(YL-(CART[1]-CART[3]*.6))*u;
         const on=T>=C4[k]-.1?allume(T,C4[k]):0, dans=[0,1].map(j=>entreE(T,P4[k]+.2+j*.15,P4[k]+1+j*.15));
         lampeLG(c,x,u>=1?-20:y-40,y,WL,{on:[on,on],zb:dans.map(v=>v>=1?1:0),l:T>=C4[k]-.1&&T<C4[k]+1?.9:0}); }
-      for(let i=0;i<10;i++){ const k=Math.floor(i/2), j=i%2; let x=BX(i), y=YT-39, v=0;
+      for(let i=0;i<10;i++){ const k=Math.floor(i/2), j=i%2; let x=BX(i), y=YT-38, v=0;
         if(enR){ v=douxE(entreE(T,P4[k]+.2+j*.15,P4[k]+1+j*.15)); if(v>=1) continue; const tx=XL(k)+(j?1:-1)*WL*.2, ty=YL+WL*.42+WL*.15*1.25; x+=(tx-x)*v; y+=(ty-y)*v-80*Math.sin(Math.PI*v); }
-        ampouleLG(c,x,y,28,{culotBas:v<.5,l:enR&&T>=P4[k]-.2&&v<1?.8:!enR&&T>=t10-.1&&T<t2m-.3?.6:0,z:enR?1:zoom(T,t10-.6+i*.05,.3)}); }
-      if(enR&&T>=tReste2-.1&&T<tDeuxF-.3) for(const i of [8,9]) ampouleLG(c,BX(i),YT-39,28,{culotBas:true,alpha:.55,l:.9});
+        ampouleLG(c,x,y,27,{culotBas:v<.5,l:enR&&T>=P4[k]-.2&&v<1?.8:!enR&&T>=t10-.1&&T<t2m-.3?.6:0,z:enR?1:zoom(T,t10-.6+i*.05,.3)}); }
+      if(enR&&T>=tReste2-.1&&T<tDeuxF-.3) for(const i of [8,9]) ampouleLG(c,BX(i),YT-38,27,{culotBas:true,alpha:.55,l:.9});
       if(T>=t10) bulleNbGS(c,130,440,10,{r:56,z:zoom(T,t10,.4),coul:'#e8590c'});
       if(!enR&&T>=tCombQ2) demandeCT(c,CL[0],CL[1],CL[2],zoom(T,tCombQ2,.4));
       if(nL) bulleNbGS(c,CL[0],CL[1],nL,{r:CL[2],z:zoom(T,C4[nL-1],.4),lueur:nL===5&&T<tAvec4-.3?1:0});
@@ -121,9 +121,10 @@ FILMS['groupement']=function(outils){
       choix:[[lampeSvgLG(2),mq2('deux',3)],[lampeSvgLG(5),mq2('cinq')],[lampeSvgLG(4),mq2('quatre')]],reponse:phraseCT(`🏮${NBSP}${NBSP}5`,[C4[4]])})];
   /* la miniature : trois lampes au plafond, deux ampoules dans chacune (aucune réponse) */
   const lpM=x=>`<g transform="translate(${x} 0)"><path d="M0 0 V110" stroke="#343a40" stroke-width="6"/><circle cx="-42" cy="230" r="34" fill="#ffe066" stroke="#e8a400" stroke-width="5"/><circle cx="42" cy="230" r="34" fill="#ffe066" stroke="#e8a400" stroke-width="5"/><path d="M-38 110 H38 L105 200 H-105 Z" fill="#20c997" stroke="#343a40" stroke-width="6"/></g>`;
-  miniPaysageGS(outils,s1+3,`Combien d’ampoules${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff3d6"/><circle cx="210" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="500" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="790" cy="230" r="150" fill="rgba(255,236,153,.7)"/>${lpM(210)+lpM(500)+lpM(790)}<path d="M0 420 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#c0803e"/></svg></div>`);
+  miniPaysageGS(outils,s1+3,`Combien d’ampoules${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="920" height="442" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff3d6"/><circle cx="210" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="500" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="790" cy="230" r="150" fill="rgba(255,236,153,.7)"/>${lpM(210)+lpM(500)+lpM(790)}<path d="M0 420 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#c0803e"/></svg></div>`);
+  const LAMPE_ICONE=`<svg width="62" height="58" viewBox="0 0 86 80" style="vertical-align:-8px"><path d="M43 0 V14" stroke="#343a40" stroke-width="4"/><path d="M33 14 H53 L78 46 H8 Z" fill="#20c997" stroke="#343a40" stroke-width="4"/><circle cx="29" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/><circle cx="57" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/></svg>`;
   const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
-  const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
+  const jouer=(P,T,cam)=>{ joue(P,T,cam); /* l'icône de la question 2 : la lampe verte dessinée, pas l'emoji */ for(const sp of document.querySelectorAll('.mot')) if(sp.textContent.startsWith('🏮')) sp.innerHTML=LAMPE_ICONE+sp.textContent.slice(2); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
   return { clips,FIN,titre:"Les lampes de l'électricien",ceinture:1,finTitre,groupes:[],finClip:'06-abonne',cuts:[finTitre,s1,s2,q1,r1,q2,r2,ap,f],
     question:questions[0],questions, jouer };
 };
