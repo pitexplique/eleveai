@@ -55,7 +55,9 @@ FILMS['parcours']=function(outils){
     c.fillStyle='#e9c98f'; c.strokeStyle='#c99a5b'; c.lineWidth=5; c.beginPath(); c.moveTo(380,1920); c.quadraticCurveTo(470,1300,470,1050); c.lineTo(490,480); c.lineTo(590,480); c.lineTo(610,1050); c.quadraticCurveTo(610,1300,700,1920); c.closePath(); c.fill(); c.stroke(); }
 
   function nuage(c,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.shadowColor='rgba(80,100,140,.25)'; c.shadowBlur=40; c.fillStyle='#f8f9fa';
-    for(const [a,b,rr] of [[140,300,200],[420,240,230],[720,260,240],[960,330,200],[100,620,230],[380,600,300],[740,620,300],[1000,640,220],[160,900,210],[540,920,260],[900,930,220]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
+    /* corps plein jusqu'à 1010, bosses en haut ; en bas, des bosses seulement au-dessus des cannes : au milieu, le nuage s'arrête loin de la tête de Ti Margo */
+    c.beginPath(); c.roundRect(-50,180,1180,830,100); c.fill();
+    for(const [a,b,rr] of [[140,200,120],[420,170,130],[720,180,130],[960,210,120],[0,1000,80],[120,1000,110],[260,1010,90],[400,1000,75],[690,1000,75],[820,1010,90],[960,1000,110],[1080,1000,80]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
     c.shadowBlur=0; c.restore(); }
   /* une image posée sur le nuage : 0 le petit pont (à gauche), 1 le champ de cannes (à droite) */
   function image(c,i,z,l,pale){ if(z<=0) return; const x=[280,800][i], y0=380, w=460, h=500; c.save(); c.globalAlpha=z;
@@ -71,11 +73,11 @@ FILMS['parcours']=function(outils){
     const z=k=>entreE(T,jeu+.3+k*.3,jeu+.9+k*.3);
     c.save(); c.globalAlpha=z(0); lueurPS(c,190,700,190,360,luPS(T,tAbordJ-.2,tAbordJ+1.4)); c.fillStyle='#a0641e'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(60,420,260,590,[16,16,0,0]); c.fill(); c.stroke();
       c.strokeStyle='rgba(92,58,30,.5)'; c.lineWidth=6; c.strokeRect(100,470,180,220); c.strokeRect(100,730,180,220); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(285,730,16,0,7); c.fill(); c.restore();
-    c.save(); c.globalAlpha=z(1); c.fillStyle='#e0a96d'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(390,800,300,36,10); c.fill(); c.stroke();
-      for(const x of [410,650]){ c.beginPath(); c.roundRect(x,834,26,176,6); c.fill(); c.stroke(); } c.restore();
-    c.save(); c.globalAlpha=z(2); lueurPS(c,890,880,200,190,luPS(T,tCanape-.2,tCanape+1.4)); c.fillStyle='#e64980'; c.strokeStyle='#a61e4d'; c.lineWidth=7;
-      c.beginPath(); c.roundRect(735,720,320,170,26); c.fill(); c.stroke(); c.beginPath(); c.roundRect(720,840,350,130,26); c.fill(); c.stroke();
-      c.fillStyle='#a61e4d'; for(const x of [745,1035]){ c.fillRect(x,968,20,40); } c.restore(); }
+    c.save(); c.globalAlpha=z(1); c.fillStyle='#e0a96d'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(365,800,300,36,10); c.fill(); c.stroke();
+      for(const x of [385,625]){ c.beginPath(); c.roundRect(x,834,26,176,6); c.fill(); c.stroke(); } c.restore();
+    c.save(); c.globalAlpha=z(2); lueurPS(c,855,880,200,190,luPS(T,tCanape-.2,tCanape+1.4));  /* canapé à ~40 px du bord droit */ c.fillStyle='#e64980'; c.strokeStyle='#a61e4d'; c.lineWidth=7;
+      c.beginPath(); c.roundRect(700,720,320,170,26); c.fill(); c.stroke(); c.beginPath(); c.roundRect(685,840,350,130,26); c.fill(); c.stroke();
+      c.fillStyle='#a61e4d'; for(const x of [710,1000]){ c.fillRect(x,968,20,40); } c.restore(); }
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ couloir(fond,T); K.nuit(T); return; }
