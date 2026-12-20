@@ -88,7 +88,7 @@ FILMS['programme']=function(outils){
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:37px!important;line-height:1.04;} #carte .choix{min-height:70px;font-size:42px!important;line-height:1.08;} #carte #pause{font-size:38px;} #carte .q .ligne{text-wrap:balance;}'; /* corr-3 (20/12) : carte resserrée, « et choisis ! » reste dans l'image */ document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:37px!important;line-height:1.04;margin-bottom:8px;} #carte .choix{min-height:70px;font-size:42px!important;line-height:1.08;} #carte #pause{font-size:38px;} #carte .q .ligne{text-wrap:balance;}'; /* corr-3 (20/12) : carte resserrée, « et choisis ! » reste dans l'image */ document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
@@ -98,7 +98,7 @@ FILMS['programme']=function(outils){
   const OR='#f08c00', BLC='#4263eb';
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD116(c,T,t,txt,x,y,taille,coul,o);
     piscineAD116(c,450); panneauAD116(c,90,20,876,320); /* corr-3b : panneau raccourci, les étiquettes tiennent entre lui et l'eau */
-    if(T<q){ c.fillStyle='#dee2e6'; for(let k=0;k<4;k++) c.fillRect(150,70+k*75,500-k*80,30); et(m0('panneau'),`un panneau`,528,382,36,BLEU);
+    if(T<q){ c.fillStyle='#dee2e6'; for(let k=0;k<4;k++) c.fillRect(150,70+k*75,500-k*80,30); et(m0('panneau'),`un panneau`,528,380,35,BLEU);
       if(T>=m0('nager')) et(m0('nager'),`où je peux nager${NBSP}?`,528,600,46,ROSE,{lueur:1,maxW:900}); tab.maj(); return; }
     const vrai=T>=r&&T>=mr('vraie'); /* corr-3b : une seule lueur pour « si » et « petit bain », 12 px sous le bord du panneau */
     if(vrai){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.roundRect(110,36,552,78,16); c.roundRect(180,110,452,69.6,16); c.fill(); }
@@ -107,7 +107,7 @@ FILMS['programme']=function(outils){
     if(T>=mq('bain')) et(mq('bain'),`petit bain`,264,640,40,BLEU); if(T>=mq('bain',2)) et(mq('bain',2),`grand bain`,792,640,40,'#fff',{fond:'#1864ab'});
     if(T<com){ const rep=T>=r;
       if(!rep){ et(mq('trente-cinq'),`moi : 1,35 m`,528,520,46,ROSE,{lueur:1,fond:'#fff'}); }
-      else { et(mr('quarante'),`1,35 m < 1,40 m`,500,382,36,VERT,{fond:'#fff'}); if(vrai) et(mr('vraie'),`vrai${NBSP}!`,820,382,36,VERT,{fond:'#d3f9d8'});
+      else { et(mr('quarante'),`1,35 m < 1,40 m`,500,380,35,VERT,{fond:'#fff'}); if(vrai) et(mr('vraie'),`vrai${NBSP}!`,820,380,35,VERT,{fond:'#d3f9d8'});
         if(T>=mr('Plouf')){ const k=pr(T,mr('Plouf'),.6); c.fillStyle='rgba(255,255,255,.9)'; for(let i=0;i<8;i++){ const a=i/8*6.28; c.beginPath(); c.arc(264+Math.cos(a)*90*k,540+Math.sin(a)*30*k-40*k*Math.abs(Math.sin(a)),14,0,7); c.fill(); } et(mr('Plouf'),`Plouf${NBSP}!`,264,540,48,BLEU,{fond:'#fff'}); } }
       tab.maj(); return; }
     c.fillStyle='rgba(255,255,255,.45)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,645,52,ORANGE); /* corr-3b : dans l'eau, loin du panneau */
