@@ -194031,6 +194031,362 @@
         "sciences",
         "sport"
       ]
+    },
+    {
+      "id": "margo-sr-cm2-cases-quadrillage",
+      "pas_avant": "2029-03-20",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_quadrillage",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-paysage-miniature.png",
+      "titre": "Le plan de l'agent de voyages : se repérer sur un quadrillage — Ti Margo — épisode 102 · Maths CM2",
+      "accroche": "Sacha est agent de voyages. Pour que ses clients trouvent tout dans la ville, il leur donne un plan quadrillé !\n\nDans cette vidéo :\n• chaque colonne a une lettre, chaque ligne a un nombre\n• une case se nomme avec la lettre de sa colonne, puis le nombre de sa ligne : E3\n• même lettre : même colonne ; même nombre : même ligne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple\n\n🦎 Épisode 102 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan de l'agent de voyages"
+        ],
+        [
+          "00:10",
+          "Des colonnes et des lignes"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrillage",
+        "se repérer",
+        "case",
+        "colonne",
+        "ligne",
+        "plan de ville",
+        "agent de voyages",
+        "échecs",
+        "échiquier",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Sur le plan, dans quelle case est la statue du lion ?",
+          "choix": [
+            "2F",
+            "F3",
+            "F2"
+          ],
+          "reponse": 2,
+          "explication": "Colonne F, ligne 2 : F2. A met le nombre en premier, et B se trompe de ligne !"
+        },
+        {
+          "t": "01:03",
+          "question": "Le musée est en G5, et la fontaine en G2. Qu'ont-elles en commun ?",
+          "choix": [
+            "la même colonne",
+            "la même ligne",
+            "rien du tout"
+          ],
+          "reponse": 0,
+          "explication": "Même lettre G : même colonne. Elles sont l'une au-dessus de l'autre. B confond la lettre et le nombre !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-placer-point",
+      "pas_avant": "2029-03-22",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_placer_point",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-paysage-miniature.png",
+      "titre": "Les étoiles de l'astronome : placer un point repéré — Ti Margo — épisode 104 · Maths CM2",
+      "accroche": "Nolan est astronome : il observe les étoiles. Sur sa carte du ciel, il place chaque nouvelle étoile avec ses coordonnées !\n\nDans cette vidéo :\n• je pars de l'origine : le premier nombre vers la droite, le second vers le haut\n• l'étoile (2 ; 5) : 2 vers la droite, puis 5 vers le haut\n• le point se place sur un croisement de lignes, pas au milieu d'une case\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple\n\n🦎 Épisode 104 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étoiles de l'astronome"
+        ],
+        [
+          "00:12",
+          "Placer l'étoile (2 ; 5)"
+        ],
+        [
+          "00:24",
+          "Sur un croisement de lignes"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "placer un point",
+        "coordonnées",
+        "repère",
+        "origine",
+        "croisement",
+        "astronome",
+        "étoiles",
+        "carte du ciel",
+        "tortue marine",
+        "repérage",
+        "quadrillage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Nolan doit placer une comète en (6 ; 1). Où la met-il ?",
+          "choix": [
+            "en E",
+            "en F",
+            "en G"
+          ],
+          "reponse": 1,
+          "explication": "6 vers la droite, puis 1 vers le haut : c'est F. E, c'est (1 ; 6) : l'ordre inversé. Et G, en (6 ; 6), est trop haut !"
+        },
+        {
+          "t": "01:16",
+          "question": "Nolan place une planète en (0 ; 4). Où sera-t-elle ?",
+          "choix": [
+            "sur l'axe vertical",
+            "sur l'axe horizontal",
+            "à l'origine"
+          ],
+          "reponse": 0,
+          "explication": "0 vers la droite : je ne bouge pas. Puis je monte de 4, le long de l'axe vertical. L'origine, C, c'est (0 ; 0) !"
+        }
+      ],
+      "centres": [
+        "espace",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-deplacement",
+      "pas_avant": "2029-03-23",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_deplacement",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-paysage-miniature.png",
+      "titre": "Les colis de la pilote de drone : décrire un déplacement — Ti Margo — épisode 105 · Maths CM2",
+      "accroche": "Léonie est pilote de drone : elle livre des colis dans les villages. Elle guide son drone sur un quadrillage.\n\nDans cette vidéo :\n• le drone part de (1 ; 1), va de 3 vers la droite, puis de 2 vers le haut : il arrive en (4 ; 3)\n• vers la droite ou vers le haut, j'ajoute\n• vers la gauche ou vers le bas, j'enlève\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple\n\n🦎 Épisode 105 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colis de la pilote de drone"
+        ],
+        [
+          "00:10",
+          "Décrire un déplacement"
+        ],
+        [
+          "00:21",
+          "Vers la droite, vers le haut : j'ajoute"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "coordonnées",
+        "ajouter",
+        "enlever",
+        "pilote de drone",
+        "drone",
+        "colis",
+        "parapente",
+        "Saint-Leu",
+        "La Réunion",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Le drone part de (2 ; 1), et doit arriver en (5 ; 4). Quel déplacement ?",
+          "choix": [
+            "3 vers le haut, 4 vers la droite",
+            "4 vers la droite, 3 vers le haut",
+            "3 vers la droite, 3 vers le haut"
+          ],
+          "reponse": 2,
+          "explication": "De 2 à 5, j'avance de 3 vers la droite : 5 − 2 = 3. De 1 à 4, je monte de 3 : 4 − 1 = 3. A et B ont compté un carreau de trop vers la droite !"
+        },
+        {
+          "t": "01:16",
+          "question": "Le drone est en (6 ; 5). Il va de 2 vers la gauche, puis de 3 vers le bas. Où arrive-t-il ?",
+          "choix": [
+            "(8 ; 8)",
+            "(4 ; 2)",
+            "(4 ; 8)"
+          ],
+          "reponse": 1,
+          "explication": "Vers la gauche : 6 − 2 = 4. Vers le bas : 5 − 3 = 2. Arrivée : (4 ; 2). A a tout ajouté, et C a ajouté en descendant !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-reperage-defi",
+      "pas_avant": "2029-03-24",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-paysage-miniature.png",
+      "titre": "Les capteurs du volcanologue : un défi de repérage — Ti Margo — épisode 106 · Maths CM2",
+      "accroche": "Ethan est volcanologue : il surveille les volcans. Il pose des capteurs autour du cratère, et il les note sur un repère.\n\nDans cette vidéo :\n• dans un défi de repérage, je dessine sur le quadrillage, je compte les carreaux, et je vérifie mes coordonnées\n• trois capteurs en (1 ; 1), (5 ; 1) et (5 ; 5) : le quatrième coin du carré est en (1 ; 5)\n• je vérifie chaque nombre : d'abord vers la droite, ensuite vers le haut\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple\n\n🦎 Épisode 106 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les capteurs du volcanologue"
+        ],
+        [
+          "00:11",
+          "La méthode du défi"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de repérage",
+        "coordonnées",
+        "quadrillage",
+        "milieu",
+        "carré",
+        "déplacement",
+        "volcanologue",
+        "volcan",
+        "capteurs",
+        "golf",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Deux capteurs sont en (1 ; 3) et en (7 ; 3). Le centre du cratère est pile au milieu. Quelles sont ses coordonnées ?",
+          "choix": [
+            "(3 ; 3)",
+            "(4 ; 3)",
+            "(4 ; 6)"
+          ],
+          "reponse": 1,
+          "explication": "De 1 à 7, il y a 6 carreaux. La moitié : 6 ÷ 2 = 3. Je pars de 1, et j'avance de 3 : 1 + 3 = 4. Le centre est en (4 ; 3). A oublie de partir de 1, et C double la hauteur !"
+        },
+        {
+          "t": "01:26",
+          "question": "Le robot d'Ethan part de (3 ; 2). Il va de 4 vers la droite, de 3 vers le haut, puis d'un carreau vers la gauche. Où arrive-t-il ?",
+          "choix": [
+            "(7 ; 5)",
+            "(8 ; 5)",
+            "(6 ; 5)"
+          ],
+          "reponse": 2,
+          "explication": "3 + 4 − 1 = 6, et 2 + 3 = 5 : il arrive en (6 ; 5). A oublie le pas vers la gauche, et B l'ajoute au lieu de l'enlever !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
     }
   ]
 }

@@ -30741,5 +30741,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple"
+ },
+ "margo-sr-cm2-cases-quadrillage": {
+  "fichier": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-paysage-miniature.vignette.webp",
+  "titre": "Le plan de l'agent de voyages : se repérer sur un quadrillage — Ti Margo — épisode 102 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple"
+ },
+ "margo-sr-cm2-placer-point": {
+  "fichier": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-paysage-miniature.vignette.webp",
+  "titre": "Les étoiles de l'astronome : placer un point repéré — Ti Margo — épisode 104 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple"
+ },
+ "margo-sr-cm2-deplacement": {
+  "fichier": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/105-cm2-deplacement/eleveai-maths-margo-sr-cm2-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Les colis de la pilote de drone : décrire un déplacement — Ti Margo — épisode 105 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple"
+ },
+ "margo-sr-cm2-reperage-defi": {
+  "fichier": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-paysage-miniature.vignette.webp",
+  "titre": "Les capteurs du volcanologue : un défi de repérage — Ti Margo — épisode 106 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple"
  }
 }
