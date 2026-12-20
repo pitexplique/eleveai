@@ -58,7 +58,7 @@ FILMS['composer']=function(outils){
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
     K.nuit(T); }
 
-  miniMSv(tQuatre0+.6,'Trois et un,<br><span style="color:#e8590c">ça fait quatre</span> !',{y:215,fs:64,x:90,w:900});
+  miniMSv(tQuatre0+.6,'Trois et un,<br><span style="color:#e8590c">ça fait quatre</span> !',{y:860,fs:64,x:90,w:900});   /* relecture 4 : le titre dans l'herbe vide, sous le bassin (en haut il couvrait les arbres) */
   const f=K.film({ titre:'Les voiliers du bassin', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
