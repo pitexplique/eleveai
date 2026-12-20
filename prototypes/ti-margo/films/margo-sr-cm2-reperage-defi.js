@@ -3,7 +3,7 @@
    Voix (« go » du 19/12) : manim/voix/margo-sr-cm2-reperage-defi-short.json.
    La balle en (1 ; 2), le trou en (5 ; 2) : quel déplacement ? → A 4 vers la droite (même 2e nombre : même hauteur).
    À toi : le trou suivant en (5 ; 6), quel déplacement depuis (5 ; 2) ? (réponse non donnée).
-   Ceinture blanche. Dessins propres à l'épisode (suffixe SR106). Repère sur le green : carreau 74 px, origine (290, 590), 0 → 6 et 0 → 6.
+   Ceinture blanche. Dessins propres à l'épisode (suffixe SR106). Repère sur le green : carreau 72 px, origine (290, 566), 0 → 6 et 0 → 6 (corr-3b).
    ============================================================ */
 
 /* Une étiquette d'une ou plusieurs lignes centrées, qui paraît à t ; réduite pour tenir dans maxW */
@@ -76,26 +76,26 @@ FILMS['reperage-defi']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('golf')-.08, tB=lettre('01b-reponse','A');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const OX=290, OY=590, S=74, pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
+  const OX=290, OY=566, S=72, /* corr-3b (20/12) : repère plus petit et remonté, halos du bas loin des nombres et du cadre */ pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   const GREEN={trait:'rgba(255,255,255,.55)',axe:'#fff',num:'#fff'};
   function gazon(c){ c.fillStyle='#40c057'; c.fillRect(0,0,1056,720); c.fillStyle='rgba(255,255,255,.08)'; for(let k=0;k<12;k++) c.fillRect(k*96,0,48,720); }
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqSR106(c,T,t,txt,x,y,taille,coul,o);
     gazon(c);
     if(T<q){ trouSR106(c,760,430,120); balleSR106(c,300,470,20);
-      et(m0('balle'),'la balle',300,560,44,BLEU,{maxW:400}); et(m0('trou'),'le trou',760,560,44,ROUGE,{maxW:400}); et(m0('minimum'),'un minimum de coups',528,672,44,ORANGE,{lueur:1,maxW:1000}); tab.maj(); return; }
+      et(m0('balle'),'la balle',300,560,44,BLEU,{maxW:400}); et(m0('trou'),'le trou',760,560,44,ROUGE,{maxW:400}); et(m0('minimum'),'un minimum de coups',528,660,44,ORANGE,{lueur:1,maxW:1000}); tab.maj(); return; }
     repereSR106(c,OX,OY,S,6,6,GREEN); const B=pt(1,2), H=pt(5,2);
     if(T<com){ const rep=T>=r, tm=rep?mr('Même'):1e9, t5=rep?mr('cinq'):1e9, t4=rep?mr('quatre'):1e9, td=rep?mr('Dans'):1e9;
       if(T>=tm){ c.strokeStyle='rgba(255,212,59,.9)'; c.lineWidth=6; c.setLineDash([14,10]); c.beginPath(); c.moveTo(OX,B[1]); c.lineTo(OX+6.3*S,B[1]); c.stroke(); c.setLineDash([]); }
       flecheSR106(c,B[0],B[1]-34,H[0]-6,H[1]-34,ORANGE,pr(T,t4));
       trouSR106(c,...H,70); const kb=pr(T,td,1); if(kb<1) balleSR106(c,B[0]+(H[0]-B[0])*kb,B[1]);
-      if(!rep){ et(mq('balle'),`balle (1${NBSP};${NBSP}2)`,B[0]+56,B[1]+58,32,BLEU,{fond:'#fff'}); et(mq('trou'),`trou (5${NBSP};${NBSP}2)`,H[0]+12,H[1]+58,32,ROUGE,{fond:'#fff'}); /* corr-3 (20/12) : sous les points, loin de la graduation 3 et du drapeau */
-        et(mq('déplacement'),`quel déplacement${NBSP}?`,528,672,46,ROSE,{lueur:1,maxW:1000}); }
-      else { et(tm,'même 2e nombre : même hauteur',528,48,38,VERT,{maxW:1000}); if(T>=t5) et(t5,'5 − 1 = 4 →',528,672,46,ORANGE,{lueur:1,maxW:1000});
-        if(T>=td) et(td,`dans le trou${NBSP}!`,H[0],H[1]-150,36,ROSE,{fond:'#fff',maxW:400}); }
+      if(!rep){ et(mq('balle'),`balle (1${NBSP};${NBSP}2)`,B[0]+110,B[1]+36,29,BLEU,{fond:'#fff'}); et(mq('trou'),`trou (5${NBSP};${NBSP}2)`,H[0]+100,H[1]+36,29,ROUGE,{fond:'#fff'}); /* corr-3 (20/12) : sous les points, loin de la graduation 3 et du drapeau ; corr-3b : au milieu de la rangée 1-2, à droite des points, plus sur la ligne 1 */
+        et(mq('déplacement'),`quel déplacement${NBSP}?`,528,663,42,ROSE,{lueur:1,maxW:1000}); }
+      else { et(tm,'même 2e nombre : même hauteur',528,44,38,VERT,{maxW:1000}); if(T>=t5) et(t5,'5 − 1 = 4 →',528,663,42,ORANGE,{lueur:1,maxW:1000});
+        if(T>=td) et(td,`dans le trou${NBSP}!`,H[0],H[1]-2*S,36,ROSE,{fond:'#fff',maxW:400}); }
       tab.maj(); return; }
     const N=pt(5,6); trouSR106(c,...H,70); trouSR106(c,...N,70,'#fab005');
-    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(mc('suivant'),['le trou suivant',`(5${NBSP};${NBSP}6)`],N[0]+225,N[1]+40,30,BLEU,{fond:'#fff',maxW:230}); /* corr-3 : loin du bout des lignes de la grille */
-    et(mc('déplacement'),`quel déplacement depuis (5${NBSP};${NBSP}2)${NBSP}?`,528,672,38,ROSE,{lueur:1,maxW:1000});
+    et(com,`À toi${NBSP}!`,430,58,56,ORANGE); et(mc('suivant'),['le trou suivant',`(5${NBSP};${NBSP}6)`],N[0]+225,N[1]+40,30,BLEU,{fond:'#fff',maxW:230}); /* corr-3 : loin du bout des lignes de la grille */
+    et(mc('déplacement'),`quel déplacement depuis (5${NBSP};${NBSP}2)${NBSP}?`,528,663,38,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
   const phraseQ=[phraseE(`Ma balle est en (1${NBSP};${NBSP}2),`,[mq('Ma'),mq('balle'),mq('est'),mq('en'),mq('un')]),phraseE(`et le trou en (5${NBSP};${NBSP}2).`,[mq('et'),mq('le'),mq('trou'),mq('en',2),mq('cinq')]),phraseE(`Quel déplacement pour la balle${NBSP}?`,[mq('Quel'),mq('déplacement'),mq('pour'),mq('la'),mq('balle',2)])];
