@@ -75,19 +75,19 @@ FILMS['avant-apres']=function(outils){
     c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=12; for(const dy of [330,510]){ c.beginPath(); c.moveTo(x-190,y0+dy); c.lineTo(x+190,y0+dy); c.stroke(); }
     pomme(c,x-10,y0+330,1.25,i?'':'#ffd43b'); c.restore(); c.restore(); }
   /* la banane : entière, ou épluchée (u : 0 → 1) */
-  function banane(c,x,y,u,l=0){ c.save(); c.translate(x,y); lueurPS(c,0,-40,240,200,l); c.lineJoin='round';
-    if(u<1){ c.save(); c.globalAlpha=1-u; c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=8; c.beginPath(); c.moveTo(-200,-60); c.quadraticCurveTo(0,120,200,-60); c.quadraticCurveTo(0,40,-200,-60); c.fill(); c.stroke();
+  function banane(c,x,yb,u,l=0){ c.save(); c.translate(x,yb); lueurPS(c,0,-120,240,200,l); c.lineJoin='round';   /* corr-3 : yb = le dessus de la planche, la banane y est posée */
+    if(u<1){ c.save(); c.translate(0,-34); c.globalAlpha=1-u; c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=8; c.beginPath(); c.moveTo(-200,-60); c.quadraticCurveTo(0,120,200,-60); c.quadraticCurveTo(0,40,-200,-60); c.fill(); c.stroke();
       c.fillStyle='#5c3a1e'; c.beginPath(); c.arc(-200,-60,10,0,7); c.fill(); c.fillRect(196,-74,26,18); c.restore(); }
-    if(u>0){ c.save(); c.globalAlpha=u; c.fillStyle='#fff3bf'; c.strokeStyle='#e8c56e'; c.lineWidth=6; c.beginPath(); c.roundRect(-36,-210,72,230,36); c.fill(); c.stroke();
-      c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=7; for(const a of [-1,0,1]){ c.save(); c.translate(0,0); c.rotate(a*.7); c.beginPath(); c.moveTo(-30,0); c.quadraticCurveTo(-34,90,0,160); c.quadraticCurveTo(34,90,30,0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    if(u>0){ c.save(); c.translate(0,-164); c.globalAlpha=u; c.fillStyle='#fff3bf'; c.strokeStyle='#e8c56e'; c.lineWidth=6; c.beginPath(); c.roundRect(-36,-210,72,230,36); c.fill(); c.stroke();
+      c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=7; for(const a of [-1,0,1]){ c.save(); c.transform(1,0,a*.69,1,0,0);   /* corr-3 : peaux en jupe, les trois pointes posées sur la planche */ c.beginPath(); c.moveTo(-30,0); c.quadraticCurveTo(-34,90,0,160); c.quadraticCurveTo(34,90,30,0); c.closePath(); c.fill(); c.stroke(); c.restore(); }
       c.fillStyle='#ffd43b'; c.beginPath(); c.roundRect(-40,-10,80,40,14); c.fill(); c.stroke(); c.restore(); }
     c.restore(); }
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ fond.fillStyle='#fff3d6'; fond.fillRect(0,0,1080,1010); fond.fillStyle='rgba(255,212,120,.22)'; for(let x=0;x<1080;x+=90) fond.fillRect(x,0,38,1010);
       fond.fillStyle='#d8a36c'; fond.fillRect(0,1010,1080,910); fond.fillStyle='#e0a96d'; fond.strokeStyle='#8a5a2b'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(60,860,960,50,14); fond.fill(); fond.stroke();
-      const z=entreE(T,jeu+.3,jeu+.9), z2=entreE(T,tEpl-.2,tEpl+.5); fond.save(); fond.globalAlpha=z; banane(fond,300,760,0,luPS(T,tAvantJ-.2,tAvantJ+1.2)); fond.restore();
-      if(z2>0){ fond.save(); fond.globalAlpha=z2; banane(fond,790,800,entreE(T,tEpl+.3,tBanane+.9),luPS(T,tApresJ-.2,tApresJ+1.4)); fond.restore(); }
+      const z=entreE(T,jeu+.3,jeu+.9), z2=entreE(T,tEpl-.2,tEpl+.5); fond.save(); fond.globalAlpha=z; banane(fond,300,857,0,luPS(T,tAvantJ-.2,tAvantJ+1.2)); fond.restore();
+      if(z2>0){ fond.save(); fond.globalAlpha=z2; banane(fond,790,857,entreE(T,tEpl+.3,tBanane+.9),luPS(T,tApresJ-.2,tApresJ+1.4)); fond.restore(); }
       K.nuit(T); return; }
     if(T<q){ const p=1-.5*douxE(entreE(T,tClic1-.1,tClic1+.3))-.5*douxE(entreE(T,tClic2-.1,tClic2+.3));
       touffes(fond,(T>=tClic1?3:0)+(T>=tClic2?3:0));
@@ -95,7 +95,10 @@ FILMS['avant-apres']=function(outils){
       const o=T<tClic1-.4?.8:Math.min(...[tClic1,tClic2].map(t=>Math.min(1,Math.abs(T-t)*3)));
       coiffeur(fond,XC+130,560,o,Math.min(entreE(T,tCoif-.5,tCoif+.3),1-entreE(T,tApres0-.6,tApres0)));
       if(T<acc+3.5) ceinturePS(fond,200,330,.6); }
-    else { fond.fillStyle='rgba(255,255,255,.55)'; fond.fillRect(0,0,1080,1920); const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
+    else { /* corr-3 : l'écran repeint en entier (mur, carrelage) : ni miroir ni table autour des images */
+      fond.fillStyle='#f3fcf9'; fond.fillRect(0,0,1080,1000); fond.fillStyle='rgba(99,230,190,.12)'; for(let x=0;x<1080;x+=90) fond.fillRect(x,0,40,1000);
+      fond.fillStyle='#fff'; fond.fillRect(0,1000,1080,920); fond.strokeStyle='rgba(134,142,150,.3)'; fond.lineWidth=3; for(let y=1080;y<1920;y+=120){ fond.beginPath(); fond.moveTo(0,y); fond.lineTo(1080,y); fond.stroke(); } for(let x=0;x<1080;x+=120){ fond.beginPath(); fond.moveTo(x,1000); fond.lineTo(x,1920); fond.stroke(); }
+      const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
       const lI=enR?[luPS(T,tApresR-.2,tCroquee+1.6)*.9,luPS(T,tAvantR-.3)]:[luPS(T,tImages-.2,tImages+1.2)*.5,luPS(T,tImages-.2,tImages+1.2)*.5];
       image(fond,0,z,lI[0],enR); image(fond,1,z,lI[1],false); }
     K.nuit(T); }
