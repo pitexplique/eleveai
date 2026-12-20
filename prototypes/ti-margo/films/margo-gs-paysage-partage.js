@@ -97,7 +97,7 @@ FILMS['partage']=function(outils){
   const MX0=430, MX1=720, YH=372, YL=476;
   function meublePT(c){ c.fillStyle='#c08550'; c.strokeStyle='#7c4a1e'; c.lineWidth=4; for(const x of [MX0,MX1-20]){ c.beginPath(); c.roundRect(x,YH-6,20,650-YH+6,4); c.fill(); c.stroke(); } for(const y of [YH,YL]){ c.beginPath(); c.roundRect(MX0-14,y,MX1-MX0+28,18,5); c.fill(); c.stroke(); } }
   /* les places sur le meuble : 3 en haut puis le reste en bas (ou 4 et 4) */
-  const placeMeuble=(n,h)=>{ const haut=n>6?4:3, e=n>6?70:84; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
+  const placeMeuble=(n,h)=>{ const haut=n>6?4:3, e=n>6?70:96; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
   /* une rangée devant un animal : j = la place */
   const rang=(X,y,e)=>j=>[X+(j-1.5)*e,y];
 
@@ -113,44 +113,44 @@ FILMS['partage']=function(outils){
       const P=[[30,ap-.2],[363,tChacunA-.3],[696,tEtA-.2]];
       P.forEach(([x0,t],k)=>{ if(T<t) return; const l=k===0&&T>=tDonneA-.2&&T<tChacunA+.4||k===2&&T>=tArreteA-.2; if(l){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0-12,58,354,624,34); c.fill(); }
         c.fillStyle='#fff'; c.strokeStyle='#38d9a9'; c.lineWidth=8; c.beginPath(); c.roundRect(x0,70,330,600,28); c.fill(); c.stroke(); });
-      { const x0=P[0][0], T1=[0,1,2,3].map(k=>tDonneA+.3+k*.45), n=nbDitGS(T,T1.map(t=>t-.75)), [ox,oy]=mainTientPT(c,x0+165,330,1.1,'#fff'), st=()=>[ox,oy], pl=(r,j)=>[x0+(r?245:85)+(j-.5)*58,630];
+      { const x0=P[0][0], T1=[0,1].map(k=>tDonneA+.3+k*.6), n=nbDitGS(T,T1.map(t=>t-.75)), ox=x0+165, oy=74+72, st=()=>[ox,oy], pl=(r,j)=>[x0+(r?245:85),630]; c.save(); c.translate(ox,74); c.rotate(Math.PI); mainLeveeE(c,0,0,1,5,'#fff'); c.restore();
         chiotPT(c,x0+85,575,.8,'marron',{T,regard:1}); chiotPT(c,x0+245,575,.8,'blanc',{T,dir:-1,regard:-1});
-        for(let i=0;i<4;i++){ if(i<n){ const [x,y]=posDon(T,i,T1,2,st,pl,80); osPT(c,x,y,50); } else if(i===n) osPT(c,ox,oy,56); } }
+        for(let i=0;i<3;i++){ if(i<n){ const [x,y]=posDon(T,i,T1,2,st,pl,40); osPT(c,x,y,80); } else if(i===n) osPT(c,ox,oy,80); } }
       if(T>=P[1][1]){ const x0=P[1][0], l=T>=tChacunA&&T<tEtA?.8:0; chiotPT(c,x0+85,565,.8,'marron',{T,content:1}); chiotPT(c,x0+245,565,.8,'blanc',{T,dir:-1,content:1});
-        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?245:85)+(j-1)*48,630,21,{lueur:l}); }
-      if(T>=P[2][1]){ const x0=P[2][0], [ox,oy]=mainTientPT(c,x0+165,560,1.45,'#fff'); osPT(c,ox,oy,96,{lueur:T>=tArreteA?.9:0}); }
+        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?245:85)+(j-1)*52,630,20,{lueur:l}); }
+      if(T>=P[2][1]){ const x0=P[2][0], [ox,oy]=mainTientPT(c,x0+165,664,1.45,'#fff'); osPT(c,ox,oy,96,{lueur:T>=tArreteA?.9:0}); }
       tab.maj(); return; }
-    if(T>=q2){ const enR=T>=r2, st=stockF(7,334,84,16), pl=(r,j)=>[XK[r]+(j-.5)*90,YRQ]; cabinetPT(c); etagerePT(c,-70,664,YE);
+    if(T>=q2){ const enR=T>=r2, st=stockF(7,334,84,16), pl=(r,j)=>[XK[r]+(j-.5)*80,YRQ]; cabinetPT(c); etagerePT(c,-70,664,YE);
       const tAll=Math.max(q2+.3,tSeptQ-1.4); for(let r=0;r<3;r++){ coussinPT(c,XK[r],YQ-4,180,'#ffd8a8'); chatonPT(c,XK[r],YQ,1.02,CHAT[r],{T,content:enR&&T>=tDeuxR2?1:0,lueur:!enR?(T>=tTroisQ2+r*.25&&T<tChatons+1.4?.8:0):(T>=tTroisR2&&T<tDeuxR2-.2?.7:0),regard:enR&&T>=tReste2?1:0}); }
-      const lev=enR&&T>=tReste2-.9&&T<tChacunR2+.4, [ax,ay]=maudPT(c,646,678,.88,lev?.75:0); let hx=ax, hy=ay; if(lev) [hx,hy]=mainTientPT(c,ax,ay+14,.5,'#fff');
+      const lev=enR&&T>=tReste2-.9&&T<tChacunR2+.4, [ax,ay]=maudPT(c,646,678,.88,lev?.75:0); let hx=ax, hy=ay-16;
       for(let i=0;i<7;i++){ const t=tAll+i*.12; if(T<t) continue; let [x,y]=enR?posDon(T,i,TOIR2,3,st,pl):st(i);
         if(i===6&&enR){ const u=douxE(entreE(T,tReste2-.9,tReste2-.1)), v=douxE(entreE(T,tChacunR2+.2,tChacunR2+1.1)); x+=(hx-x)*u; y+=(hy-y)*u-Math.sin(Math.PI*u)*80; x+=(XB-x)*v; y+=(YE-34-y)*v-Math.sin(Math.PI*v)*140; }
-        const l=enR?(i===6&&T>=tReste2-.1&&T<tDeuxR2-.2?.9:i<6&&T>=tDeuxR2&&T<tChacunR2?.8:0):0; poissonPT(c,x,y,70,{z:enR?1:zoom(T,t,.4),lueur:l}); }
+        const l=enR?(i===6&&T>=tReste2-.1&&T<tDeuxR2-.2?.9:i<6&&T>=tDeuxR2&&T<tChacunR2?.8:0):0; poissonPT(c,x,y,64,{z:enR?1:zoom(T,t,.4),lueur:l}); }
       bocalPT(c,XB,YE);
-      if(!enR&&T>=tSeptQ) bulleNbGS(c,334,62,7,{r:56,z:zoom(T,tSeptQ,.4)}); if(!enR&&T>=tCombien2) demandeCT(c,600,70,60,zoom(T,tCombien2,.4));
-      if(enR&&T>=tUnR2&&T<tDeuxR2-.2) bulleNbGS(c,555,290,1,{r:50,z:zoom(T,tUnR2,.4),lueur:1});
-      if(enR&&T>=tDeuxR2) for(let r=0;r<3;r++) bulleNbGS(c,XK[r],262,2,{r:48,z:zoom(T,tDeuxR2,.4)});
+      if(!enR&&T>=tSeptQ) bulleNbGS(c,334,84,7,{r:52,z:zoom(T,tSeptQ,.4)}); if(!enR&&T>=tCombien2) demandeCT(c,600,86,54,zoom(T,tCombien2,.4));
+      if(enR&&T>=tUnR2&&T<tDeuxR2-.2) bulleNbGS(c,536,312,1,{r:46,z:zoom(T,tUnR2,.4),lueur:1});
+      if(enR&&T>=tDeuxR2) for(let r=0;r<3;r++) bulleNbGS(c,XK[r],292,2,{r:44,z:zoom(T,tDeuxR2,.4)});
       tab.maj(); return; }
     if(T>=q1&&T<s4){ const enR=T>=r1, st=stockF(8,290,80), pl=(r,j)=>rang(XQ[r],YRQ,88)(j); cabinetPT(c); etagerePT(c,-70,650,YE);
       for(let r=0;r<2;r++){ coussinPT(c,XQ[r],YQ-4,240,'#ffd8a8'); chiotPT(c,XQ[r],YQ,SQ,['marron','blanc'][r],{T,dir:r?-1:1,content:enR&&T>=tQuatreR?1:0,lueur:!enR&&T>=tChiotsQ-.2&&T<tAutantQ+1?.6:0}); }
       const tAll=Math.max(q1+.3,tHuitQ-1.4);
       for(let i=0;i<8;i++){ const t=tAll+i*.12; if(T<t) continue; const [x,y]=enR?posDon(T,i,TOIR1,2,st,pl):st(i), j=Math.floor(i/2);
         const l=!enR?0:T>=tDeuxR?(j===3?1:0):T>=tTroisR?(j<3?.7:0):T>=tHuitR?.7:0; osPT(c,x,y,58,{z:enR?1:zoom(T,t,.4),lueur:l}); }
-      if(!enR&&T>=tHuitQ) bulleNbGS(c,290,62,8,{r:56,z:zoom(T,tHuitQ,.4)}); if(!enR&&T>=tCombien1) demandeCT(c,650,70,58,zoom(T,tCombien1,.4));
-      if(enR&&T>=tQuatreR){ const n=T>=tTroisR?3:4, tz=T>=tTroisR?tTroisR:tQuatreR; if(T<tHuitR||T>=tTroisR) for(let r=0;r<2;r++) bulleNbGS(c,XQ[r],244,n,{r:44,z:zoom(T,tz,.4)}); }
-      if(enR&&T>=tHuitR&&T<tTroisR) bulleNbGS(c,290,62,8,{r:56,z:zoom(T,tHuitR,.4),lueur:1});
-      if(enR&&T>=tDeuxR) bulleNbGS(c,290,62,2,{r:56,z:zoom(T,tDeuxR,.4),lueur:1});
+      if(!enR&&T>=tHuitQ) bulleNbGS(c,290,84,8,{r:52,z:zoom(T,tHuitQ,.4)}); if(!enR&&T>=tCombien1) demandeCT(c,650,86,54,zoom(T,tCombien1,.4));
+      if(enR&&T>=tQuatreR){ const n=T>=tTroisR?3:4, tz=T>=tTroisR?tTroisR:tQuatreR; if(T<tHuitR||T>=tTroisR) for(let r=0;r<2;r++) bulleNbGS(c,XQ[r],224,n,{r:42,z:zoom(T,tz,.4)}); }
+      if(enR&&T>=tHuitR&&T<tTroisR) bulleNbGS(c,290,84,8,{r:52,z:zoom(T,tHuitR,.4),lueur:1});
+      if(enR&&T>=tDeuxR) bulleNbGS(c,290,84,2,{r:52,z:zoom(T,tDeuxR,.4),lueur:1});
       tab.maj(); return; }
     /* tout le tableau : Maud derrière le meuble, un chiot de chaque côté */
     cabinetPT(c);
-    if(T>=s4){ const st=placeMeuble(5,20), pl=(r,j)=>[XF[r]+(j-.5)*124,YR], lev=T>=tReste4-.9, voit=T>=tOh;
-      let [hx,hy]=maudPT(c,575,650,1.15,lev?1.2:0); meublePT(c); if(lev) [hx,hy]=mainTientPT(c,hx,hy+14,.55,'#fff');
-      chiotsF(c,T,{0:{regard:voit?1:0,content:!voit&&T>=TOI4[0]},1:{regard:voit?-1:0,content:!voit&&T>=TOI4[1]}});
+    if(T>=s4){ const st0=placeMeuble(5,20), st=i=>st0([0,2,3,4,1][i]), pl=(r,j)=>[XF[r]+(j-.5)*124,YR], lev=T>=tReste4-.9, voit=T>=tOh;
+      let [hx,hy]=maudPT(c,575,650,1.15,lev?1.2:0); hy-=22; meublePT(c);
+      chiotsF(c,T,{0:{regard:T>=tReste4-.4?1:0,content:!voit&&T>=TOI4[0]},1:{regard:T>=tReste4-.4?-1:0,content:!voit&&T>=TOI4[1]}});
       for(let i=0;i<5;i++){ const t=s4+.3+i*.12; if(T<t) continue; let [x,y]=posDon(T,i,TOI4,2,st,pl,150);
         if(i===4){ const u=douxE(entreE(T,tReste4-.9,tReste4-.1)); x+=(hx-x)*u; y+=(hy-y)*u-Math.sin(Math.PI*u)*80; }
-        osPT(c,x,y,i===4?64:64+28*Math.max(0,Math.min(1,(y-480)/150)),{z:zoom(T,t,.4),lueur:i===4&&T>=tOh-.1?.9:0}); }
-      if(T>=tCinq&&T<TOI4[0]-.8) bulleNbGS(c,575,120,5,{r:56,z:zoom(T,tCinq,.4)});
-      if(T>=tUn4) bulleNbGS(c,hx,hy-140,1,{r:50,z:zoom(T,T>=tUn4b?tUn4b:tUn4,.4),lueur:T<tSeul||T>=tUn4b?1:0});
+        osPT(c,x,y,64+28*Math.max(0,Math.min(1,i===4?douxE(entreE(T,tReste4-.9,tReste4-.1)):(y-480)/150)),{z:zoom(T,t,.4),lueur:i===4&&T>=tOh-.1?.9:0}); }
+      if(T>=tCinq&&T<TOI4[0]-.8) bulleNbGS(c,575,74,5,{r:50,z:zoom(T,tCinq,.4)});
+      if(T>=tUn4) bulleNbGS(c,hx-40,hy-120,1,{r:48,z:zoom(T,T>=tUn4b?tUn4b:tUn4,.4),lueur:T<tSeul||T>=tUn4b?1:0});
       tab.maj(); return; }
     maudPT(c,575,650,1.15,T<s1&&T>=tSoigne&&T<tMieux?.35:0); meublePT(c);
     const lumC=()=>T>=s1&&T<s2&&T>=tAutant1-.2&&T<tAutant1+1.2?.6:T>=s2&&T>=tMeme-.2?.7:0;
@@ -158,9 +158,9 @@ FILMS['partage']=function(outils){
       chiotsF(c,T,{0:{content:T>=tMieux-.3?1:0},1:{content:T>=tMieux-.3?1:0}});
       if(T>=tJouets-.1) ballePT(c,520,YH-30,30,{z:zoom(T,tJouets-.1,.4)}); if(T>=tBisc0-.1) osPT(c,630,YH-20,70,{z:zoom(T,tBisc0-.1,.4)});
       tab.maj(); return; }
-    const st=placeMeuble(6,30), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
+    const st0=placeMeuble(6,30), st=i=>st0([0,2,1,5,3,4][i]), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
     if(T<s2){ chiotsF(c,T,{0:{content:T>=TOI1[0],lueur:lumC()},1:{content:T>=TOI1[1],lueur:lumC()}});
-      for(let i=0;i<6;i++){ const [x,y]=posDon(T,i,TOI1,2,st,pl,150); ballePT(c,x,y,30,{lueur:T>=tTrois1-.1?.6:0}); }
+      for(let i=0;i<6;i++){ const [x,y]=posDon(T,i,TOI1,2,st,pl,100); ballePT(c,x,y,30,{lueur:T>=tTrois1-.1?.6:0}); }
       if(T>=tSix&&T<TOI1[0]-.8) bulleNbGS(c,575,120,6,{r:56,z:zoom(T,tSix,.4)});
       if(T>=tTrois1) for(let r=0;r<2;r++) bulleNbGS(c,XF[r],140,3,{r:54,z:zoom(T,tTrois1,.4)});
       tab.maj(); return; }
@@ -170,10 +170,10 @@ FILMS['partage']=function(outils){
       const w=va*(1-re), XM0=j=>XF[0]+(j-1-.5*w)*80, XB1=j=>XF[1]+(j-1+.5*w)*80;
       for(let j=0;j<3;j++) ballePT(c,XM0(j),YR,30,{lueur:lumC()}); for(let j=0;j<2;j++) ballePT(c,XB1(j),YR,30,{lueur:lumC()});
       /* la balle qui voyage : de la 3e place du blanc à la 4e du marron, puis retour, par-dessus Maud */
-      const ax=XF[1]+80, bx=XM0(3), x=ax+(bx-ax)*w, y=YR-Math.sin(Math.PI*w)*500;
+      const ax=XF[1]+80, bx=XM0(3), x=ax+(bx-ax)*w, y=YR-Math.sin(Math.PI*w)*600;
       ballePT(c,x,y,30,{lueur:lumC()});
       if(T>=tQuatre2&&T<tPartager) bulleNbGS(c,XF[0],140,4,{r:54,z:zoom(T,tQuatre2,.4)}); if(T>=tDeux2&&T<tPartager) bulleNbGS(c,XF[1],140,2,{r:54,z:zoom(T,tDeux2,.4)});
-      if(T>=tJuste-.1&&T<tPartager+.3) croixE(c,575,120,120,entreE(T,tJuste-.1,tJuste+.5));
+      if(T>=tJuste-.1&&T<tPartager+1.2) croixE(c,575,88,96,entreE(T,tJuste-.1,tJuste+.5));
       tab.maj(); }
   }
 
@@ -182,8 +182,8 @@ FILMS['partage']=function(outils){
   const questions=[
     question({qc:'03-question',rc:'03b-reponse',bonne:0,phrase:phraseCT(`🦴 🐶🐶 ${E}`,[tHuitQ,tChiotsQ,tCombien1]),pause:phraseCT('👉',[mq1('doigt')]),
       choix:[[mainsSvgGS(4),mq1('quatre')],[mainsSvgGS(8),mq1('huit',2)],[mainsSvgGS(3),mq1('trois')]],reponse:phraseCT(`🐶${NBSP}4`,[tQuatreR])}),
-    question({qc:'05-question',rc:'05b-reponse',bonne:1,phrase:phraseCT(`🐟 🐱🐱🐱 ${E}`,[tSeptQ,tChatons,tCombien2]),pause:phraseCT('👉',[mq2('doigt')]),
-      choix:[[poisSvg(2),mq2('deux')],[poisSvg(1),mq2('un',3)],[poisSvg(3),mq2('trois',2)]],reponse:phraseCT(`🐟${NBSP}1`,[tUnR2])})];
+    question({qc:'05-question',rc:'05b-reponse',bonne:1,phrase:phraseCT(`🍪 🐱🐱🐱${NBSP}?`,[tSeptQ,tChatons]),pause:phraseCT('👉',[mq2('doigt')]),
+      choix:[[poisSvg(2),mq2('deux')],[poisSvg(1),mq2('un',3)],[poisSvg(3),mq2('trois',2)]],reponse:phraseCT(`🍪${NBSP}1`,[tUnR2])})];
   const chiotSvg=(x,y,s,P,O,V,COL,tache)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#495057" stroke-width="4" stroke-linejoin="round"><path d="M44 -34 Q98 -50 92 -108" fill="none" stroke="#495057" stroke-width="20" stroke-linecap="round"/><path d="M44 -34 Q98 -50 92 -108" fill="none" stroke="${P}" stroke-width="13" stroke-linecap="round"/><ellipse cx="0" cy="-78" rx="64" ry="76" fill="${P}"/><ellipse cx="0" cy="-64" rx="34" ry="50" fill="${V}" stroke="none"/><ellipse cx="-30" cy="-12" rx="25" ry="15" fill="${P}"/><ellipse cx="30" cy="-12" rx="25" ry="15" fill="${P}"/><rect x="-44" y="-156" width="88" height="17" rx="8" fill="${COL}"/><circle cx="0" cy="-196" r="60" fill="${P}"/>${tache?'<ellipse cx="23" cy="-210" rx="21" ry="19" fill="#d9b38c" stroke="none"/>':''}<ellipse cx="-54" cy="-192" rx="21" ry="44" fill="${O}" transform="rotate(-11 -54 -226)"/><ellipse cx="54" cy="-192" rx="21" ry="44" fill="${O}" transform="rotate(11 54 -226)"/><ellipse cx="0" cy="-172" rx="33" ry="24" fill="${V}"/><circle cx="-22" cy="-208" r="9" fill="#212529" stroke="none"/><circle cx="22" cy="-208" r="9" fill="#212529" stroke="none"/><circle cx="-19" cy="-211" r="3" fill="#fff" stroke="none"/><circle cx="25" cy="-211" r="3" fill="#fff" stroke="none"/><ellipse cx="0" cy="-184" rx="13" ry="9" fill="#212529" stroke="none"/><path d="M-18 -167 Q-9 -158 0 -167 Q9 -158 18 -167" fill="none" stroke="#212529"/></g>`;
   const balleSvg=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="30" fill="#fa5252" stroke="#a61e4d" stroke-width="5"/><path d="M${x-26} ${y-14} Q${x-4} ${y} ${x-12} ${y+27}" fill="none" stroke="#fff" stroke-width="9"/></g>`;
   miniPaysageGS(outils,s2-.8,`Partager${NBSP}pareil${NBSP}!<div style="margin-top:22px;line-height:0"><svg width="1000" height="430" viewBox="0 0 1000 430"><rect width="1000" height="430" rx="36" fill="#e6fcf5"/><path d="M0 330 H1000 V394 Q1000 430 964 430 H36 Q0 430 0 394 Z" fill="#f1f3f5"/>${chiotSvg(250,320,1.2,'#a8652c','#6b3b1f','#f1c79a','#1c7ed6',0)}${chiotSvg(750,320,1.2,'#f8f9fa','#ced4da','#fff','#e64980',1)}${[160,250,340,660,750,840].map(x=>balleSvg(x,388)).join('')}</svg></div>`);
