@@ -2,7 +2,7 @@
    Série Ti Margo, symétrie et repérage CM2 (lot 11 de la fin du CM2) — SHORT 103 : « La pétanque », 19/12/2026 (mère n° 19).
    Voix (« go » du 19/12) : manim/voix/margo-sr-cm2-lire-coordonnees-short.json.
    Le cochonnet sur un croisement : ses coordonnées ? → B (3 ; 4) (3 vers la droite, puis 4 vers le haut). À toi : ma boule en (5 ; 4), même hauteur ? (réponse non donnée).
-   Ceinture blanche. Dessins propres à l'épisode (suffixe SR103). Repère : carreau 84 px, origine (276, 560), 0 → 6 et 0 → 4 (corr-3b).
+   Ceinture blanche. Dessins propres à l'épisode (suffixe SR103). Repère : carreau 84 px, origine (276, 555), 0 → 6 et 0 → 4 (corr-3b).
    ============================================================ */
 
 /* Une étiquette d'une ou plusieurs lignes centrées, qui paraît à t ; réduite pour tenir dans maxW */
@@ -75,22 +75,22 @@ FILMS['lire-coordonnees']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('gagné')-.08, tB=lettre('01b-reponse','B');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const OX=276, OY=560, S=84, /* corr-3 (20/12) : repère remonté, les halos du bas ne touchent plus les graduations ; corr-3b : 0 → 4 en hauteur (plus de ligne 5 contre les étiquettes du haut), halos du bas à 663, loin du cadre */ pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
+  const OX=276, OY=555, S=84, /* corr-3 (20/12) : repère remonté, les halos du bas ne touchent plus les graduations ; corr-3b : 0 → 4 en hauteur (plus de ligne 5 contre les étiquettes du haut), halos du bas à 661, loin du cadre et des nombres */ pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   function sable(c){ c.fillStyle='#e9d8b4'; c.fillRect(0,0,1056,720); c.fillStyle='rgba(176,141,87,.35)'; for(let k=0;k<90;k++){ c.beginPath(); c.arc((k*397)%1056,(k*211)%720,2+(k%3),0,7); c.fill(); } }
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqSR103(c,T,t,txt,x,y,taille,coul,o);
     sable(c); repereSR103(c,OX,OY,S,6,4);
     if(T<q){ bouleSR103(c,OX+1.4*S,OY-1.6*S); bouleSR103(c,OX+4.6*S,OY-2.5*S); cochonnetSR103(c,...pt(3,4));
-      et(m0('cochonnet'),'le cochonnet',528,100,44,ORANGE,{maxW:600}); et(m0('quadrillage'),'mon quadrillage',528,663,42,BLEU,{lueur:1,maxW:900}); tab.maj(); return; }
+      et(m0('cochonnet'),'le cochonnet',528,100,44,ORANGE,{maxW:600}); et(m0('quadrillage'),'mon quadrillage',528,661,42,BLEU,{lueur:1,maxW:900}); tab.maj(); return; }
     if(T<com){ const rep=T>=r, t3=rep?mr('Trois'):1e9, t4=rep?mr('quatre'):1e9, tf=rep?mr('trois',2):1e9;
       flecheSR103(c,OX,OY,...pt(3,0),ORANGE,pr(T,t3)); flecheSR103(c,...pt(3,0),...pt(3,4),VERT,pr(T,t4));
       cochonnetSR103(c,...pt(3,4));
-      if(!rep) et(mq('coordonnées'),`ses coordonnées${NBSP}?`,528,663,42,ROSE,{lueur:1,maxW:1000});
+      if(!rep) et(mq('coordonnées'),`ses coordonnées${NBSP}?`,528,661,42,ROSE,{lueur:1,maxW:1000});
       else { et(mr('droite'),`d'abord →, ensuite ↑`,528,48,42,BLEU,{maxW:1000}); et(t3,'→ 3',OX+1.5*S,OY-.53*S,38,ORANGE); et(t4,'↑ 4',OX+3.75*S,OY-2*S,38,VERT);
-        if(T>=tf) et(tf,`(3${NBSP};${NBSP}4)`,OX+3*S,OY-4*S-78,46,ROSE,{lueur:1,fond:'#fff'}); et(mr('pointe'),`je pointe ou je tire${NBSP}?`,528,663,40,BLEU,{maxW:1000}); }
+        if(T>=tf) et(tf,`(3${NBSP};${NBSP}4)`,OX+3*S,OY-4*S-78,46,ROSE,{lueur:1,fond:'#fff'}); et(mr('pointe'),`je pointe ou je tire${NBSP}?`,528,661,40,BLEU,{maxW:1000}); }
       tab.maj(); return; }
     cochonnetSR103(c,...pt(3,4)); if(T>=mc('boule')) bouleSR103(c,...pt(5,4),27);
     et(com,`À toi${NBSP}!`,528,58,56,ORANGE); et(com+.3,'le cochonnet',OX+3*S,OY-4*S-56,32,ORANGE,{fond:'#fff',maxW:300}); /* 19/12 : au-dessus du cochonnet, plus sur la graduation 4 */ et(mc('boule'),['ma boule',`(5${NBSP};${NBSP}4)`],920,OY-4*S,36,BLEU,{maxW:230});
-    et(mc('hauteur'),`à la même hauteur${NBSP}?`,528,663,42,ROSE,{lueur:1,maxW:1000});
+    et(mc('hauteur'),`à la même hauteur${NBSP}?`,528,661,42,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
   const phraseQ=[phraseE(`Quelles sont les coordonnées du cochonnet${NBSP}?`,[mq('Quelles'),mq('sont'),mq('les'),mq('coordonnées'),mq('du'),mq('cochonnet')])];
