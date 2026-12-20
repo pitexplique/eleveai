@@ -3,7 +3,7 @@
    Question : un trou à la troisième place ; sur le buffet, rose à gauche (plus grande que toutes), VERTE au milieu (la taille qui manque),
    bleue à droite (plus petite que toutes) → la verte, qui glisse dans le trou. */
 FILMS['longueur-ranger']=function(outils){
-  const RH=[140,195,250,305,360], RX=[110,245,410,610,850], RC=['#fab005','#e03131','#2f9e44','#f76707','#7048e8'], ET=600, BUF=1010;
+  const RH=[140,195,250,305,360], RX=[110,245,410,610,850], RC=['#fab005','#e03131','#2f9e44','#f76707','#7048e8'], ET=585, BUF=1010;   /* relecture 4 : étagère un peu plus haute, la grande poupée rose ne la touche plus */
   const CH=[[195,380,'#e64980'],[540,250,'#2f9e44'],[880,115,'#1c7ed6']];        /* les choix : x, hauteur, couleur */
   const DUR={'00-accroche':11.536,'01-question':10.606,'01b-reponse':10.898,'02-jeu':13.647};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
@@ -15,7 +15,7 @@ FILMS['longueur-ranger']=function(outils){
   function decor(c){ c.fillStyle='#fff4e6'; c.fillRect(0,0,1080,BUF); c.fillStyle='rgba(255,169,77,.12)'; for(let x=0;x<1080;x+=120) c.fillRect(x,0,60,BUF);
     /* l'étagère murale */
     c.fillStyle='#b5793f'; c.strokeStyle='#7c4f24'; c.lineWidth=6; c.beginPath(); c.roundRect(20,ET,1040,28,6); c.fill(); c.stroke();
-    for(const x of [140,940]){ c.beginPath(); c.moveTo(x,ET+28); c.lineTo(x,ET+90); c.lineTo(x+40,ET+28); c.fill(); c.stroke(); }
+    for(const x of [30,1010]){ /* relecture 4 : équerres aux bouts, loin de la tête de la grande poupée rose */ c.beginPath(); c.moveTo(x,ET+28); c.lineTo(x,ET+90); c.lineTo(x+40,ET+28); c.fill(); c.stroke(); }
     /* le buffet */
     c.fillStyle='#c08552'; c.fillRect(0,BUF,1080,910); c.fillStyle='#a86d3c'; c.fillRect(0,BUF,1080,34); c.strokeStyle='#7c4f24'; c.lineWidth=7; c.beginPath(); c.moveTo(0,BUF); c.lineTo(1080,BUF); c.stroke();
     c.lineWidth=6; for(const x of [40,560]){ c.beginPath(); c.roundRect(x,BUF+80,480,700,14); c.stroke(); c.fillStyle='#7c4f24'; c.beginPath(); c.arc(x+(x<300?440:40),BUF+430,16,0,7); c.fill(); } }
