@@ -101,15 +101,15 @@ FILMS['suite-logique']=function(outils){
     pisteAD114(c);
     if(T<q){ const ts=[m0('rouge'),m0('bleu'),m0('bleu',2),m0('rouge',2),m0('bleu',3),m0('bleu',4)];
       ts.forEach((t,i)=>{ if(T>=t) piquetAD114(c,140+i*155,560,230,motif(i)); });
-      if(T>=m0('motif')){ c.strokeStyle=ORANGE; c.lineWidth=5; c.beginPath(); c.roundRect(98,310,470,282,16); c.stroke(); } et(m0('motif'),`un motif${NBSP}!`,333,650,48,BLEU,{maxW:900}); /* corr-3b : « un motif » sous les 3 premiers piquets, encadrés */ tab.maj(); return; }
+      if(T>=m0('motif')){ c.strokeStyle=ORANGE; c.lineWidth=5; c.beginPath(); c.roundRect(98,310,458,282,16); c.stroke(); } et(m0('motif'),`un motif${NBSP}!`,327,650,48,BLEU,{maxW:900}); /* corr-3b : « un motif » sous les 3 premiers piquets, encadrés */ tab.maj(); return; }
     const n=12, rep=T>=r;
     for(let i=0;i<n;i++){ piquetAD114(c,X(i),470,150,motif(i)); }
     c.fillStyle='#343a40'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; for(let i=0;i<(T<com?13:12);i++) c.fillText(String(i+1),X(i)+8,505); /* corr-3 : « À toi » = 12 piquets, graduation jusqu'à 12 */
     if(T<com){
       if(!rep){ piquetAD114(c,X(12),470,150,null,T>=mq('treizième')); et(mq('treizième'),`piquet n°${NBSP}13 : ?`,528,620,50,ROSE,{lueur:1,maxW:900}); }
       else { const a=mr('Quatre'), b=mr('douze'); for(let k=0;k<4;k++){ if(T<a+(b-a)*k/4) continue; c.strokeStyle=ORANGE; c.lineWidth=5; c.beginPath(); c.roundRect(X(3*k)-22,285,204,245,16); c.stroke(); }
-        if(T>=b) et(b,`4 motifs = 12 piquets`,528,573,42,ORANGE,{maxW:900});
-        const ok=T>=mr('rouge'); piquetAD114(c,X(12),470,150,ok?RG:null,ok); if(ok) et(mr('rouge'),`n°${NBSP}13 : rouge`,528,660,42,ROSE,{lueur:1,fond:'#fff',maxW:900});
+        if(T>=b) et(b,`4 motifs = 12 piquets`,528,571,40,ORANGE,{maxW:900});
+        const ok=T>=mr('rouge'); piquetAD114(c,X(12),470,150,ok?RG:null,ok); if(ok) et(mr('rouge'),`n°${NBSP}13 : rouge`,528,662,40,ROSE,{lueur:1,fond:'#fff',maxW:900});
         if(T>=mr('file')) et(mr('file'),`je file${NBSP}!`,528,200,48,VERT); }
       tab.maj(); return; }
     c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,90,56,ORANGE);
