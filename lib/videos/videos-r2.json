@@ -30453,5 +30453,59 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple"
+ },
+ "margo-ps-motif-copier-short": {
+  "fichier": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-short.mp4",
+  "poster": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-short-miniature.vignette.webp",
+  "titre": "Les fanions de la fête : le même motif — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_copier&display=simple"
+ },
+ "margo-ps-motif-cache-short": {
+  "fichier": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-short.mp4",
+  "poster": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-short-miniature.vignette.webp",
+  "titre": "Le chat de la fleuriste : le motif caché — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_cache&display=simple"
+ },
+ "margo-ps-parcours": {
+  "fichier": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-paysage.mp4",
+  "poster": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-paysage-miniature.vignette.webp",
+  "titre": "Le chemin de l'école : d'abord, après, à la fin — Ti Margo — épisode 25 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_espace_parcours&display=simple"
+ },
+ "margo-ps-parcours-short": {
+  "fichier": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-short.mp4",
+  "poster": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/25-ps-parcours/eleveai-maths-margo-ps-parcours-short-miniature.vignette.webp",
+  "titre": "Le sentier de la cascade : d'abord, après, à la fin — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_espace_parcours&display=simple"
+ },
+ "margo-ps-jour-nuit-short": {
+  "fichier": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-short.mp4",
+  "poster": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-short-miniature.vignette.webp",
+  "titre": "Le phare : le jour, la nuit — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_jour_nuit&display=simple"
+ },
+ "margo-ps-avant-apres-short": {
+  "fichier": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-short.mp4",
+  "poster": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-short-miniature.vignette.webp",
+  "titre": "Le coiffeur des chiens : avant, après — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_avant_apres&display=simple"
  }
 }
