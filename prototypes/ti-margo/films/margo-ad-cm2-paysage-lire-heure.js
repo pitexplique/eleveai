@@ -62,12 +62,12 @@ const ctrAD107P=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)
 function horlogeAD107P(c,x,y,r,h,m,{lp=0,lg=0,cadre='#343a40',fond='#fffdf5'}={}){ c.save(); c.translate(x,y); c.lineCap='round';
   c.fillStyle=cadre; c.beginPath(); c.arc(0,0,r*1.08,0,7); c.fill(); c.fillStyle=fond; c.beginPath(); c.arc(0,0,r,0,7); c.fill();
   for(let i=0;i<60;i++){ const a=i/60*2*Math.PI, l=i%5?r*.05:r*.11; c.strokeStyle='#495057'; c.lineWidth=i%5?r*.012:r*.03; c.beginPath(); c.moveTo(Math.sin(a)*(r*.95-l),-Math.cos(a)*(r*.95-l)); c.lineTo(Math.sin(a)*r*.95,-Math.cos(a)*r*.95); c.stroke(); }
-  c.fillStyle='#212529'; c.font=`800 ${Math.round(r*.2)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
-  for(let n=1;n<=12;n++){ const a=n/12*2*Math.PI; c.fillText(String(n),Math.sin(a)*r*.72,-Math.cos(a)*r*.72+r*.01); }
+  c.fillStyle='#212529'; c.font=`800 ${Math.round(r*.17)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(let n=1;n<=12;n++){ const a=n/12*2*Math.PI; c.fillText(String(n),Math.sin(a)*r*.74,-Math.cos(a)*r*.74+r*.01); } /* corr-3b (20/12) : chiffres plus près du bord, aiguilles plus courtes : la grande ne passe plus sur les chiffres */
   const ap=((h%12)+m/60)/12*2*Math.PI, ag=m/60*2*Math.PI;
   const aiguille=(a,L,lw,coul,lu)=>{ if(lu>0){ c.save(); c.globalAlpha=.6*Math.min(1,lu); c.strokeStyle='#ffd43b'; c.lineWidth=lw*3.2; c.beginPath(); c.moveTo(0,0); c.lineTo(Math.sin(a)*L,-Math.cos(a)*L); c.stroke(); c.restore(); }
     c.strokeStyle=coul; c.lineWidth=lw; c.beginPath(); c.moveTo(-Math.sin(a)*r*.1,Math.cos(a)*r*.1); c.lineTo(Math.sin(a)*L,-Math.cos(a)*L); c.stroke(); };
-  aiguille(ap,r*.5,r*.075,'#1c7ed6',lp); aiguille(ag,r*.82,r*.045,'#e8590c',lg);
+  aiguille(ap,r*.4,r*.075,'#1c7ed6',lp); aiguille(ag,r*.6,r*.045,'#e8590c',lg);
   c.fillStyle='#212529'; c.beginPath(); c.arc(0,0,r*.065,0,7); c.fill(); c.restore(); }
 /* UNE FRISE DU TEMPS : de x0 à x1 sur y ; un segment coloré de a à b (en px), tracé jusqu'à la fraction k */
 function friseAD107P(c,x0,x1,y,ticks){ c.save(); c.strokeStyle='#343a40'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke();
@@ -120,7 +120,7 @@ FILMS['lire-heure']=function(outils){
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : l'horloge à 17 h 20 */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       const lp=(!rep&&T>=n1('petite')&&T<n1('grande'))||(rep&&T>=p1('petite')&&T<p1('lit'))?1:0, lg=(!rep&&T>=n1('grande')&&T<n1('Quelle'))||(rep&&T>=p1('grande')&&T<p1('petite'))?1:0;
-      horlogeAD107P(c,100,370,180,5,20,{lp,lg}); /* corr-3 (20/12) : horloge et étiquettes de droite écartées (≥ 25 px) */
+      horlogeAD107P(c,110,370,165,5,20,{lp,lg}); /* corr-3 (20/12) : horloge et étiquettes de droite écartées (≥ 25 px) ; corr-3b : à ≥ 30 px du bord gauche */
       if(!rep){ et(n1("l'après-midi"),`fin de l'après-midi`,200,70,36,VERT,{maxW:600}); et(n1('Quelle'),`quelle heure${NBSP}?`,200,665,38,ROSE,{lueur:1,maxW:600}); }
       else { et(p1('vingt'),['4 × 5','= 20 min'],408,170,36,ORANGE,{maxW:172}); et(p1('heures'),'5 h 20',408,290,38,BLEU,{maxW:172});
         if(T>=p1('dix-sept')) et(p1('dix-sept'),`17 h 20`,200,70,44,ROSE,{lueur:1,fond:'#fff',maxW:600});
