@@ -1,5 +1,5 @@
 /* MOYENNE SECTION, SHORT 25 « La balançoire à bascule » (ms_masse_balance), 20/12/2026. Script : manim/SCRIPTS-ti-margo-ms-lot3.md §8.
-   Au square : Ti Margo debout sur un bout de la balançoire à bascule, son ballon de plage sur l'autre ; Ti Margo descend, le ballon monte.
+   Au square : Ti Margo debout au milieu, puis sur un bout de la balançoire à bascule, son ballon de plage sur l'autre ; Ti Margo descend, le ballon monte.
    Question (DEUX choix) : énorme nounours à gauche, en l'air ; petit seau plein de sable à droite, en bas → le seau. */
 FILMS['masse-balance']=function(outils){
   let PV=[560,1420]; const PVA=[560,1420], PVQ=[540,780], BL=400, DO=330, AM=.22, SOLH=1690;
@@ -31,7 +31,7 @@ FILMS['masse-balance']=function(outils){
     c.fillStyle='#ffd43b'; c.strokeStyle='#a35200'; c.lineWidth=6; c.beginPath(); c.arc(0,0,24,0,7); c.fill(); c.stroke(); c.restore(); }
 
   /* ---------- les objets : (x, yBas) le bas, posé sur la planche ---------- */
-  function ballon(c,x,y,l=0){ const R=125; if(l>0) lueurMS(c,x,y-R,R+50,R+50,l*.85); c.save(); c.translate(x,y-R); c.lineWidth=6; c.strokeStyle='#343a40';
+  function ballon(c,x,y,l=0){ const R=110;   /* relecture 4 : posé tout au bout (DB), loin de la queue de Ti Margo */ if(l>0) lueurMS(c,x,y-R,R+50,R+50,l*.85); c.save(); c.translate(x,y-R); c.lineWidth=6; c.strokeStyle='#343a40';
     ['#ff6b6b','#fff','#4dabf7','#fff','#ffd43b','#fff'].forEach((k,i)=>{ c.fillStyle=k; c.beginPath(); c.moveTo(0,0); c.arc(0,0,R,i*1.047,(i+1)*1.047); c.closePath(); c.fill(); });
     c.beginPath(); c.arc(0,0,R,0,7); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(0,0,24,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(-50,-60,26,15,-.6,0,7); c.fill(); c.restore(); }
   function nounours(c,x,y,l=0){ if(l>0) lueurMS(c,x,y-210,210,250,l*.85); c.save(); c.translate(x,y); c.lineWidth=6; c.strokeStyle='#6b3e1e'; const E=(a,b,rx,ry,f)=>{ c.fillStyle=f; c.beginPath(); c.ellipse(a,b,rx,ry,0,0,7); c.fill(); c.stroke(); };
@@ -56,7 +56,10 @@ FILMS['masse-balance']=function(outils){
   function banc(c){ c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; for(const x of [150,890]){ c.beginPath(); c.roundRect(x,1000,40,170,6); c.fill(); c.stroke(); }
     c.fillStyle='#c4864a'; c.beginPath(); c.roundRect(100,980,880,36,10); c.fill(); c.stroke(); c.beginPath(); c.roundRect(110,840,860,30,10); c.roundRect(110,890,860,30,10); c.fill(); c.stroke(); }
 
-  function angleA(T){ return -AM*douxE(entreE(T,tOh0-.1,tDesc0+.5)); }
+  /* relecture 4 : Ti Margo commence debout AU MILIEU de la planche (sur le pivot : elle reste à plat) ; le ballon posé, le côté du ballon
+     penche un peu ; à « Oh », Ti Margo saute sur son bout : son côté descend, le ballon monte */
+  const DB=380, dTM=T=>-40-(DO-40)*douxE(entreE(T,tOh0-.8,tOh0+.1)), sautTM=T=>Math.sin(Math.PI*entreE(T,tOh0-.8,tOh0+.1))*70;
+  function angleA(T){ const b=.07*douxE(entreE(T,tBallon0-.1,tBallon0+.6)), s=douxE(entreE(T,tOh0-.1,tDesc0+.5)); return b*(1-s)-AM*s; }
 
   /* pour la question, la balançoire est sur la butte, au-dessus de Ti Margo : on voit les deux bouts */
   function butte(c){ c.fillStyle='#40c057'; c.strokeStyle='#2b8a3e'; c.lineWidth=6; c.beginPath(); c.ellipse(540,1110,620,70,0,Math.PI,0); c.lineTo(1160,1320); c.lineTo(-80,1320); c.closePath(); c.fill(); c.beginPath(); c.ellipse(540,1110,620,70,0,Math.PI,0); c.stroke(); }
@@ -66,7 +69,7 @@ FILMS['masse-balance']=function(outils){
       if(z2>0){ fond.save(); fond.globalAlpha=z2; bouteille(fond,760,985,Math.max(luMS(T,tBout-.3,tBout+1.2)*.9,lq)); fond.restore(); }
       K.nuit(T); return; }
     if(T<q){ const a=angleA(T); bascule(fond,a,{l:luMS(T,tBalancoire-.3,tBalancoire+1.4)*.8,ld:[luMS(T,tDesc0-.3,tMonte0-.3)*.9,luMS(T,tMonte0-.3,tLourd0+1)*.9]});
-      const u=douxE(entreE(T,tBallon0-.3,tBallon0+.5)); if(u>0){ const [x,y]=point(a,DO); fond.save(); fond.globalAlpha=Math.min(1,u*2); ballon(fond,x,y-16-(1-u)*320,luMS(T,tMonte0-.3,tLourd0+.6)*.8); fond.restore(); }
+      const u=douxE(entreE(T,tBallon0-.3,tBallon0+.5)); if(u>0){ const [x,y]=point(a,DB); fond.save(); fond.globalAlpha=Math.min(1,u*2); ballon(fond,x,y-16-(1-u)*320,luMS(T,tMonte0-.3,tLourd0+.6)*.8); fond.restore(); }
       if(T<tBalancoire+1.5) ceintureMS(fond,540,640,.7);
       K.nuit(T); return; }
     /* la question : le nounours à gauche en l'air, le seau à droite en bas */
@@ -81,7 +84,7 @@ FILMS['masse-balance']=function(outils){
   { const mm=window.tiMargoMiniature; window.tiMargoMiniature=()=>{ mm(); for(const d of document.querySelectorAll('div.cv')) if(d.textContent.startsWith('Moyenne section')) d.style.top='360px'; }; }   /* le bandeau sous le titre : en bas, il cachait la balançoire */
   const f=K.film({ titre:'La balançoire à bascule', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); scene.taille=.85;
-      if(T<q){ PV=PVA; const a=angleA(T), [x,y]=point(a,-DO); placerV(x,.15); scene.y=H_V(SOLH-(y-16)); } else { placerV(540,0); scene.y=0; }
+      if(T<q){ PV=PVA; const a=angleA(T), [x,y]=point(a,dTM(T)); placerV(x,.15); scene.y=H_V(SOLH-(y-16)+sautTM(T)); } else { placerV(540,0); scene.y=0; }
       dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T<tBallon0-.3?g.ouvre():T<tOh0-.3?g.montre():T<tLourd0-.3?g.regarde():g.fier();
