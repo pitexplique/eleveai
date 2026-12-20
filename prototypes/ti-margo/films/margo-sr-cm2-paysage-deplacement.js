@@ -117,7 +117,7 @@ FILMS['deplacement']=function(outils){
       else { /* 19/12 : « 5 − 3 = 2 » plus bas, il cachait le départ (6 ; 5) */ et(t6,'6 − 2 = 4',428,216,34,ROSE,{fond:'#fff',maxW:150}); /* corr-3b : colonne de droite en 353 → 503, loin du bout des lignes et du bord */ /* 19/12 (2) : sous le halo d'« arrivée » */ if(T>=t5) et(t5,'5 − 3 = 2',428,375,34,VIOLET,{fond:'#fff',maxW:150});
         if(T>=ta) et(ta,`arrivée (4${NBSP};${NBSP}2)`,200,140,40,VERT,{lueur:1,fond:'#fff',maxW:600});
         if(T>=p2('tout')) et(p2('tout'),['A : tout','ajouté'],428,455,28,ROUGE,{maxW:160});
-        if(T>=p2('descendant')) et(p2('descendant'),['C : ajouté en','descendant'],428,545,28,ROUGE,{maxW:150}); } /* 19/12 (2) : remonté, la flèche de l'axe ne le touche plus */
+        if(T>=p2('descendant')) et(p2('descendant'),['C : ajouté','vers le bas'],430,545,28,ROUGE,{maxW:160}); /* relecture 4 (20/12) : lignes courtes, même taille que « A : tout ajouté » */ } /* 19/12 (2) : remonté, la flèche de l'axe ne le touche plus */
     } else if(T>=q1){ const rep=T>=r1, t5=rep?p1('cinq'):1e9, t4=rep?p1('quatre'):1e9; /* question 1 : de (2 ; 1) à (5 ; 4) */
       CHAMP(c,640); repereSR105P(c,QX,QY,QS,6,5); const D=cq(2,1), M=cq(5,1), Ar=cq(5,4);
       flecheSR105P(c,...D,...M,ORANGE,pr(T,t5),8); flecheSR105P(c,...M,...Ar,VERT,pr(T,t4),8);
@@ -148,7 +148,7 @@ FILMS['deplacement']=function(outils){
     question('04-question','04b-reponse','C',[phraseE(`Le drone part de (2${NBSP};${NBSP}1)`,[n1('Le'),n1('drone'),n1('part'),n1('de'),n1('deux')]),phraseE(`et doit arriver en (5${NBSP};${NBSP}4).`,[n1('et'),n1('doit'),n1('arriver'),n1('en'),n1('cinq')]),phraseE(`Quel déplacement${NBSP}?`,[n1('Quel'),n1('déplacement')])],
       ['<span class="deux">3 vers le haut,<br>4 vers la droite</span>','<span class="deux">4 vers la droite,<br>3 vers le haut</span>','<span class="deux">3 vers la droite,<br>3 vers le haut</span>'],
       [phraseE(`de 2 à 5 : 3${NBSP}vers${NBSP}la${NBSP}droite`,[p1('De'),p1('deux'),p1('à'),p1('cinq'),p1('cinq'),p1('trois')]), /* corr-3b (20/12) : « 3 vers la droite » ensemble, « droite » n'est plus seul sur sa ligne */phraseE('de 1 à 4 : je monte de 3',[p1('De',3),p1('un'),p1('à',2),p1('quatre'),p1('quatre'),p1('je'),p1('monte'),p1('de',4),p1('trois',2)])]),
-    question('05-question','05b-reponse','B',[phraseE(`Le drone est en (6${NBSP};${NBSP}5).`,[n2('Le'),n2('drone'),n2('est'),n2('en'),n2('six')]),phraseE('Il va de 2 vers la gauche,',[n2('Il'),n2('va'),n2('de'),n2('deux'),n2('vers'),n2('la'),n2('gauche')]),phraseE('puis de 3 vers le bas.',[n2('puis'),n2('de',2),n2('trois'),n2('vers',2),n2('le'),n2('bas')]),phraseE(`Où arrive-t-il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
+    question('05-question','05b-reponse','B',[phraseE(`Le drone est en (6${NBSP};${NBSP}5).`,[n2('Le'),n2('drone'),n2('est'),n2('en'),n2('six')]),phraseE(`Il va de 2${NBSP}vers la${NBSP}gauche,`,[n2('Il'),n2('va'),n2('de'),n2('deux'),n2('la')]) /* relecture 4 : « gauche, » n'est plus seul sur sa ligne */,phraseE('puis de 3 vers le bas.',[n2('puis'),n2('de',2),n2('trois'),n2('vers',2),n2('le'),n2('bas')]),phraseE(`Où arrive-t-il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
       [`(8${NBSP};${NBSP}8)`,`(4${NBSP};${NBSP}2)`,`(4${NBSP};${NBSP}8)`],
       [phraseE('6 − 2 = 4 ; 5 − 3 = 2',[p2('six'),p2('moins'),p2('deux'),p2('quatre'),p2('quatre'),p2('cinq'),p2('cinq'),p2('moins',2),p2('trois'),p2('trois'),p2('deux',2)]),phraseE(`arrivée : (4${NBSP};${NBSP}2)`,[p2('Arrivée'),p2('Arrivée'),p2('quatre',2)])])
   ];
