@@ -3,9 +3,9 @@
    jamais un personnage entier) mettent le moule au four ; à la fin, le gâteau doré. Question : trois images mélangées (fleur, graine, pousse) ;
    laquelle vient au début ? → la graine, au milieu. 12 s de silence. */
 FILMS['ordre']=function(){
-  const TX0=610, TX1=1470, TY=690, SX=790, OX0=1515, OX1=1895, OY0=380, VX=1705, VY=700, CX=[800,1220,1640], CY=560, CW=380, CH=460;
+  const TX0=610, TX1=1470, TY=690, SX=730, OX0=1515, OX1=1895, OY0=380, VX=1705, VY=700, CX=[800,1220,1640], CY=560, CW=380, CH=460;
   const K=kitMS({'00-accroche':7.075,'01-debut':6.737,'02-ensuite':8.322,'03-fin':10.287,'04-question':13.918,'04b-reponse':15.251,'05-jeu':14.695},
-    {cuisine:c=>cuisine(c,true),cuisine2:c=>cuisine(c,false),jardin,chambre:c=>{ chambreMS(c,{sol:640,fenetre:[1500,60,340,300]}); tapisMS(c,1150,930,640,110,'#e7f0d8','#8fae6b'); }},{'04-question':12.4});
+    {cuisine:c=>cuisine(c,true),cuisine2:c=>cuisine(c,true),jardin,chambre:c=>{ chambreMS(c,{sol:640,fenetre:[1500,60,340,300]}); tapisMS(c,1150,930,640,110,'#e7f0d8','#8fae6b'); }},{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,deb,ens,fin]=K.t;
   const m1=K.m('01-debut'), tVerse=m1('verse'), tSal=m1('saladier'), tMel1=m1('melange',1), tMel2=m1('melange',2);
   const m2=K.m('02-ensuite'), tEns=m2('ensuite'), tGrand=m2('grand'), tFour=m2('four'), tAtt=m2('attendre'), tHmm=m2('hmm'), tBon=m2('bon');
@@ -31,7 +31,7 @@ FILMS['ordre']=function(){
   /* le four : la porte (vitre) fermée, ou ouverte (o = 0 → 1) ; lum = la lumière ; g = le gâteau qui gonfle (0 → 1) ; moule dedans ? */
   function four(c,{o=0,lum=0,g=0,dedans=false}={}){ c.save(); c.lineJoin='round'; c.fillStyle='#f1f3f5'; c.strokeStyle='#868e96'; c.lineWidth=7; c.beginPath(); c.roundRect(OX0,OY0,OX1-OX0,900-OY0,16); c.fill(); c.stroke();
     c.fillStyle='#dee2e6'; c.beginPath(); c.roundRect(OX0+20,OY0+20,OX1-OX0-40,90,12); c.fill(); c.stroke();
-    for(const k of [0,1,2]){ c.fillStyle='#495057'; c.beginPath(); c.arc(OX0+80+k*115,OY0+65,24,0,7); c.fill(); c.fillStyle='#adb5bd'; c.fillRect(OX0+77+k*115,OY0+44,6,22); }
+    for(const k of [0,1,2]){ c.fillStyle='#495057'; c.beginPath(); c.arc(OX0+115+k*50,OY0+65,21,0,7); c.fill(); c.fillStyle='#adb5bd'; c.fillRect(OX0+112+k*50,OY0+47,6,19); }  /* relecture 4 : les boutons au milieu, entre les bras du grand */
     /* la cavité */
     const ix=OX0+40, iy=OY0+140, iw=OX1-OX0-80, ih=330;
     c.fillStyle=lum>0?`rgb(${90+130*lum},${60+60*lum},${30})`:'#5c4a3a'; c.beginPath(); c.roundRect(ix,iy,iw,ih,14); c.fill();
@@ -76,9 +76,11 @@ FILMS['ordre']=function(){
     c.strokeStyle='#c08a2b'; c.lineWidth=5; c.beginPath(); c.moveTo(0,-30); c.lineTo(0,-120); c.stroke(); c.fillStyle='#e0a83a'; for(let k=0;k<4;k++) for(const d of [-1,1]){ c.beginPath(); c.ellipse(d*12,-110+k*20,9,15,d*.5,0,7); c.fill(); } c.restore(); }
   function cuillere(c,x0,y0,x1,y1){ c.save(); c.lineCap='round'; c.strokeStyle='#8a5a2b'; c.lineWidth=20; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle='#d39a5c'; c.lineWidth=13; c.stroke(); c.fillStyle='#d39a5c'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.ellipse(x1,y1,26,16,Math.atan2(y1-y0,x1-x0),0,7); c.fill(); c.stroke(); c.restore(); }
   /* les deux mains d'un grand (manches bleues, maniques rouges) qui entrent par le bord droit et tiennent quelque chose en (x, y) */
+  /* relecture 4 : les bras entrent par le haut à droite, AU-DESSUS du four (plus de tuyaux sur ses boutons), plus courts ; mains à 150 px du milieu */
+  const SPG=150;
   function mainsGrand(c,x,y){ c.save(); c.lineCap='round'; c.lineJoin='round';
-    for(const [hx,hy,bx,by] of [[x-170,y,2000,y-330],[x+170,y,2000,y-120]]){ for(const [k,w] of [['#1d3f72',86],['#3b6fb6',74]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(bx,by); c.quadraticCurveTo((hx+bx)/2,Math.min(hy,by)-60,hx+(hx<x?-10:10),hy-30); c.stroke(); } }
-    for(const d of [-1,1]){ const hx=x+d*170; c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(hx,y-20,52,66,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx-d*40,y-58,20,32,-d*.6,0,7); c.fill(); c.stroke();
+    for(const [hx,hy,bx,by] of [[x-SPG,y,1990,60],[x+SPG,y,1990,130]]){ for(const [k,w] of [['#1d3f72',80],['#3b6fb6',68]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(bx,by); c.quadraticCurveTo(hx+(bx-hx)*.35,by,hx+(hx<x?-10:10),hy-30); c.stroke(); } }
+    for(const d of [-1,1]){ const hx=x+d*SPG; c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(hx,y-20,52,66,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx-d*40,y-58,20,32,-d*.6,0,7); c.fill(); c.stroke();
       c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=3; for(const e of [-20,0,20]){ c.beginPath(); c.moveTo(hx-30,y-20+e); c.lineTo(hx+30,y-20+e); c.stroke(); } }
     c.restore(); }
   /* les images de l'histoire de la fleur : 0 = la graine, 1 = la pousse, 2 = la fleur */
@@ -127,10 +129,10 @@ FILMS['ordre']=function(){
         if(R){ const tk=[tGr1,tPou,tFle][k]; l=Math.max(luMS(T,tk-.5,tk+1.6)*.85,k===0?luMS(T,tCest-.2):0); }
         if(pale>0) lueurMS(fond,x,y,CW*.68,CH*.6,pale*.45); vignetteFleur(fond,k,x,y,{l,pale,s:T<tVoici-.2?0:Math.min(1,zoom(T,tVoici-.2+k*.2,.3))}); }
       K.nuit(T); return; }
-    if(T>=fin){ K.debut('cuisine2');
+    if(T>=fin){ K.debut('cuisine2'); four(fond);  /* relecture 4 : la fenêtre et le four restent (même cuisine) */
       const zg=zoom(T,tFin1-.1,.35); if(zg>0) gateau(fond,850,TY,1.05*zg,{part:T>=tMange-.3,l:luMS(T,tCuit-.2,tMange)*.8});
       if(T>=tMange-.3) [1170,1345].forEach((x,k)=>{ const z=zoom(T,tMange-.2+k*.3,.3); if(z>0) part(fond,x,TY-6,.72*z); });
-      [tD3,tE3,tF3].forEach((t,k)=>{ const z=zoom(T,t-.25,.35); if(z<=0) return; fond.save(); const x=820+k*390, y=210; fond.translate(x,y); fond.scale(z,z); fond.translate(-x,-y);
+      [tD3,tE3,tF3].forEach((t,k)=>{ const z=zoom(T,t-.25,.35); if(z<=0) return; fond.save(); const x=1195+k*275, y=210; fond.translate(x,y); fond.scale(z*.86,z*.86); fond.translate(-x,-y);
         vignette(fond,k,x,y,Math.max(luMS(T,t-.1,t+1.1),luMS(T,tOrdre-.2)*.7)); fond.restore(); });
       K.nuit(T); return; }
     K.debut('cuisine');
@@ -140,25 +142,25 @@ FILMS['ordre']=function(){
       ING.forEach(([x,t],k)=>{ const u=T<deb?0:(T-tING[k])/.7; if(u>=1) return; const s=t==='y'?1.1:1; if(u<=0){ ingredient(fond,k,x,TY,s); return; }
         const [px,py]=volMA([x,TY],[SX,TY-140],u,140); fond.save(); fond.globalAlpha=1-Math.max(0,(u-.75)/.25); ingredient(fond,k,px,py,s*(1-.4*u)); fond.restore(); });
       saladier(fond,SX,TY,1,{pate,tourne,l:T>=deb?luMS(T,tSal-.3,tSal+1.2)*.7:0});
-      if(T>=tMel1-.5){ const a=tourne, tx=SX+Math.cos(a)*80, ty=TY-148+Math.sin(a)*16; cuillere(dev,tx-40,ty-230,tx,ty); brasMS(dev,tx-40,ty-205); }
+      if(T>=tMel1-.5){ const a=tourne, tx=SX+Math.cos(a)*80, ty=TY-148+Math.sin(a)*16; cuillere(dev,tx-200,ty-95,tx,ty); brasMS(dev,tx-180,ty-86); }  /* relecture 4 : la cuillère penchée vers Ti Margo, le bras plus court */
       four(fond); if(T<acc+6.4) ceintureMS(fond,1240,140,1.1);
       K.nuit(T); return; }
     /* « ensuite » : on verse dans le moule, les mains du grand le mettent au four, il gonfle, ça sent bon */
-    const MX=1180, uV=entreE(T,tEns-.1,tEns+.9), retour=entreE(T,tEns+.9,tEns+1.3);
+    const MX=1120, uV=entreE(T,tEns-.1,tEns+.9), retour=entreE(T,tEns+.9,tEns+1.3);
     const ouv=douxE(entreE(T,tGrand-.2,tGrand+.4))*(1-douxE(entreE(T,tFour+.9,tFour+1.4)));
     const uIn=entreE(T,tGrand+.6,tFour+.8), dedans=uIn>=1, lum=luMS(T,tAtt-.4), gon=entreE(T,tAtt-.2,tAtt+1.8);
     four(fond,{o:ouv,lum,g:gon,dedans});
-    { const k=uV*(1-retour), sx=SX+(MX-140-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; fond.beginPath(); fond.moveTo(sx+120,sy-60); fond.quadraticCurveTo(MX-20,sy-20,MX,TY-60); fond.stroke(); fond.restore(); }
+    { const k=uV*(1-retour), sx=SX+(MX-300-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; fond.beginPath(); fond.moveTo(sx+120,sy-60); fond.quadraticCurveTo(MX-20,sy-20,MX,TY-60); fond.stroke(); fond.restore(); }
       if(T<tEns+1.3) brasMS(dev,sx-150*Math.cos(.75*k),sy-130+60*k); }
     if(!dedans){ /* le moule sur la table, puis dans les mains du grand vers le four */
       const p=volMA([MX,TY],[VX,OY0+140+214],uIn,120); moule(fond,p[0],p[1],1-.1*uIn,{pate:entreE(T,tEns+.2,tEns+1)});
-      const uM=entreE(T,tGrand-.2,tGrand+.6); if(T>=tGrand-.2){ const hx=2100+(p[0]-2100)*douxE(uM), hy=p[1]-60; mainsGrand(dev,hx,hy+(1-uM)*-120); } }
-    else { const uS=entreE(T,tFour+.8,tFour+1.6); if(uS<1) mainsGrand(dev,VX+(2150-VX)*douxE(uS),OY0+140+154-uS*160); }
+      const uM=entreE(T,tGrand-.2,tGrand+.6); if(T>=tGrand-.2){ const v=1-douxE(uM), hx=p[0]+v*300, hy=p[1]-60-v*760; mainsGrand(dev,hx,hy); }  /* relecture 4 : les mains descendent d'en haut, pas à travers le four */ }
+    else { const uS=entreE(T,tFour+.8,tFour+1.6); if(uS<1) mainsGrand(dev,VX+douxE(uS)*260,OY0+140+154-douxE(uS)*820); }
     if(T>=tHmm-.4){ dev.save(); dev.lineCap='round'; for(const d of [-90,0,90]){ const ph=(T-tHmm)*2+d*.01; dev.globalAlpha=.75*luMS(T,tHmm-.4,fin-1.4); dev.strokeStyle='#adb5bd'; dev.lineWidth=12; dev.beginPath();
       for(let i=0;i<=20;i++){ const yy=OY0-20-i*12, xx=VX+d+Math.sin(i*.6+ph*3)*22; i?dev.lineTo(xx,yy):dev.moveTo(xx,yy); } dev.stroke(); } dev.restore(); }
     K.nuit(T); }
 
-  miniMS(tF3+.6,'Au début, ensuite, <span style="color:#d9480f">à la fin</span>',{x:560,w:1320,y:380,fs:80,bas:20,px:560,pw:1320});
+  miniMS(tF3+.6,'<span style="white-space:nowrap">Au début, ensuite, <span style="color:#d9480f">à la fin</span></span>',{x:560,w:920,y:368,fs:64,bas:20,px:560,pw:1320});  /* relecture 4 : une ligne, entre la fenêtre et le gâteau */
   const f=K.film({ cuts:[ens,fin,q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; tablier.visible=T<q;
       if(T<acc+1.4) g.salut(T-acc,1.5);
