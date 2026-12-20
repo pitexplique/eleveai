@@ -30,7 +30,7 @@ function camPSv(cam){ cam.x=0; cam.y=(SOL_V-960)/PPU_V; cam.d=D_V; cam.e=.04; }
 function placerV(x,ry=.15){ scene.x=X_V(x); scene.ry=ry; }
 
 /* La miniature d'un short : une image du film, une phrase pour l'adulte en haut (dans la zone sûre), « Dessin animé » en bas */
-function miniPSv(t,html,{y=230,fs=84,x=60,w=960}={}){ window.tiMargoMiniature=()=>{ window.MINI=true; window.tiMargo.aller(t);
+function miniPSv(t,html,{y=230,fs=84,x=60,w=960,bx=325}={}){ window.tiMargoMiniature=()=>{ window.MINI=true; window.tiMargo.aller(t);
   const pose=(txt,css)=>{ const d=document.createElement('div'); d.className='cv'; d.innerHTML=txt; d.style.cssText=css; document.body.append(d); };
   pose(html,`left:${x}px;width:${w}px;top:${y}px;z-index:6;font-size:${fs}px;line-height:1.08;text-align:center;background:#fff;border:8px solid #17452a;border-radius:40px;padding:18px 20px 24px;box-sizing:border-box;`);
-  pose('Dessin animé','left:325px;top:1560px;width:430px;box-sizing:border-box;text-align:center;font-size:52px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:6px 0 10px;z-index:6;'); }; }
+  pose('Dessin animé',`left:${bx}px;top:1560px;width:430px;box-sizing:border-box;text-align:center;font-size:52px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:6px 0 10px;z-index:6;`); }; }

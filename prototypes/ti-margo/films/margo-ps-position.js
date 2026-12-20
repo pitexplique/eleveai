@@ -32,14 +32,14 @@ FILMS['position']=function(outils){
     c.fillStyle='#868e96'; c.fillRect(0,1000,1080,12); }
 
   /* le chariot : le fond du panier (derrière), puis ce qu'il contient, puis le grillage et le cadre (devant) */
-  const PAN=[[600,1150],[1060,1150],[1000,1450],[650,1450]];
+  const PAN=[[600,1150],[1040,1150],[985,1450],[650,1450]];
   function trace(c){ c.beginPath(); PAN.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); }
   function chariotFond(c){ ombrePS(c,820,1675,260,26,.28); c.fillStyle='rgba(173,181,189,.35)'; trace(c); c.fill(); }
   function chariotDevant(c){ c.save(); trace(c); c.clip(); c.strokeStyle='#868e96'; c.lineWidth=5;
       for(let x=560;x<1100;x+=46){ c.beginPath(); c.moveTo(x,1140); c.lineTo(x,1460); c.stroke(); } for(let y=1190;y<1460;y+=46){ c.beginPath(); c.moveTo(560,y); c.lineTo(1100,y); c.stroke(); } c.restore();
     c.strokeStyle='#495057'; c.lineWidth=10; c.lineJoin='round'; trace(c); c.stroke();
     c.lineWidth=12; c.beginPath(); c.moveTo(680,1450); c.lineTo(700,1600); c.lineTo(960,1600); c.lineTo(985,1450); c.stroke();   /* le pied */
-    c.strokeStyle='#e03131'; c.lineWidth=20; c.lineCap='round'; c.beginPath(); c.moveTo(1060,1150); c.lineTo(1066,1085); c.stroke(); c.lineCap='butt';   /* la poignée */
+    c.strokeStyle='#e03131'; c.lineWidth=20; c.lineCap='round'; c.beginPath(); c.moveTo(1040,1150); c.lineTo(1046,1085); c.stroke(); c.lineCap='butt';   /* la poignée */
     for(const x of [705,955]){ c.fillStyle='#343a40'; c.beginPath(); c.arc(x,1640,30,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(x,1640,11,0,7); c.fill(); } }
   /* le gros pain : une baguette dorée, penchée */
   function pain(c,l){ lueurPS(c,830,1210,170,140,l); c.save(); c.translate(830,1250); c.rotate(-.55);  /* plus courte : reste DANS le panier */ c.fillStyle='#f4b860'; c.strokeStyle='#a0641e'; c.lineWidth=7;
@@ -88,10 +88,10 @@ FILMS['position']=function(outils){
       [0,1].forEach(i=>image(fond,i,enR?1:entreE(T,q+.2,q+.9),lI[i],enR&&i===0)); }
     else { chariotFond(fond); pain(fond,Math.max(luPS(T,tPain-.2,tPain+1.4),luPS(T,tDans0-.1,tDans0+1.6)*.8)); chariotDevant(fond);
       lueurPS(fond,300,1380,240,330,luPS(T,tCote0-.3,tCote0+1.6)*.8);
-      if(T<acc+3.5) ceinturePS(fond,860,300,.7); }
+      if(T<acc+3.5) ceinturePS(fond,860,85,.7); }
     K.nuit(T); }
 
-  miniPSv(tCote0+.5,'<span style="color:#1971c2">Dans</span> le chariot,<br>ou <span style="color:#c92a2a">à côté</span> ?',{y:230,fs:62,x:60,w:960});
+  miniPSv(tCote0+.5,'<span style="color:#1971c2">Dans</span> le chariot,<br>ou <span style="color:#c92a2a">à côté</span> ?',{y:230,fs:62,x:60,w:960,bx:40});  /* « Dessin animé » à gauche : loin du pied du chariot */
   const f=K.film({ titre:'Les courses', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); dessiner(T); placerV(T<q?300:540,T<q?.25:.15);
       if(T<acc+1.4) g.salut(T-acc,1.4);
