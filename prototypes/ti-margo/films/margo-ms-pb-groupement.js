@@ -34,7 +34,7 @@ FILMS['pb-groupement']=function(outils){
   /* un nid de brindilles : (x, y) = le haut du bord ; w = sa largeur ; les deux oisillons sont dedans (lo = leurs lumières) */
   function nid(c,x,y,w,{l=0,lo=[0,0],h=[0,0]}={}){ const s=w/300; if(l>0) lueurMS(c,x,y-30*s,w*.75,w*.55,l*.8);
     c.save(); c.fillStyle='#8a5a2b'; c.beginPath(); c.ellipse(x,y,w/2-6,26*s,0,0,7); c.fill(); c.restore();
-    [-1,1].forEach((d,k)=>oisillon(c,x+d*62*s,y+18*s,1.15*s,lo[k],h[k]));
+    [-1,1].forEach((d,k)=>oisillon(c,x+d*85*s,y+18*s,1.15*s,lo[k],h[k]));
     c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.fillStyle='#a9733d'; c.strokeStyle='#6b4420'; c.lineWidth=5;
     c.beginPath(); c.moveTo(-150,0); c.quadraticCurveTo(-140,96,0,100); c.quadraticCurveTo(140,96,150,0); c.quadraticCurveTo(0,30,-150,0); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='#6b4420'; c.lineWidth=4; for(const [a,b,e,f] of [[-130,20,40,60],[-90,70,110,30],[-40,10,130,70],[-150,10,-40,90],[20,90,150,10],[-110,40,90,80]]){ c.beginPath(); c.moveTo(a,b); c.quadraticCurveTo((a+e)/2,(b+f)/2-14,e,f); c.stroke(); }
@@ -48,7 +48,10 @@ FILMS['pb-groupement']=function(outils){
   const saut=(T,t,k)=>T>=t&&T<t+2.2?Math.abs(Math.sin((T-t)*7+k))*16:0;
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ fond.save(); fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(20,858,1040,40,10); fond.fill(); fond.stroke(); fond.restore();
+    if(T>=jeu){ fond.save(); fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=7;
+      /* la grande table du jardin : ses deux pieds descendent jusque dans l'herbe (relecture 4 : plus d'étagère en l'air) */
+      for(const x of [60,990]){ fond.beginPath(); fond.roundRect(x,880,30,560,8); fond.fill(); fond.stroke(); fond.beginPath(); fond.roundRect(x-22,1428,74,22,8); fond.fill(); fond.stroke(); }
+      fond.beginPath(); fond.roundRect(20,858,1040,40,10); fond.fill(); fond.stroke(); fond.restore();
       const lq=luMS(T,tCombienJ-.3,tBye)*.6;
       [['#4dabf7',185],['#ff8787',540],['#ffd43b',895]].forEach(([co,x],k)=>{ const z=entreE(T,tBols-.5+k*.2,tBols+k*.2); if(z<=0) return; fond.save(); fond.globalAlpha=z;
         fond.translate(x,760); fond.scale(1.2,1.2); bol(fond,0,0,co,entreE(T,tCuil-.4+k*.25,tCuil+.1+k*.25),Math.max(lq,luMS(T,tCuil-.3+k*.25,tCuil+1.2)*.7)); fond.restore(); });
