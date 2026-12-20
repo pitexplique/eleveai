@@ -76,7 +76,7 @@ function vestiaireAD113(c){ c.fillStyle='#e9ecef'; c.fillRect(0,0,1056,720); c.f
 function cadenasAD113(c,x,y,s,txt,ouv=0){ c.save(); c.translate(x,y); c.scale(s,s); c.strokeStyle='#868e96'; c.lineWidth=22; c.lineCap='round';
   c.beginPath(); c.moveTo(-50,-20-ouv*40); c.lineTo(-50,-80-ouv*40); c.arc(0,-80-ouv*40,50,Math.PI,0); c.lineTo(50,-20-(ouv>0?ouv*40+30:0)); c.stroke();
   c.fillStyle='#f59f00'; c.strokeStyle='#e67700'; c.lineWidth=6; c.beginPath(); c.roundRect(-90,-30,180,160,24); c.fill(); c.stroke();
-  c.fillStyle='#212529'; c.beginPath(); c.roundRect(-66,14,132,72,10); c.fill(); c.fillStyle='#69db7c'; c.font='800 52px Consolas,"Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,0,52); c.restore(); }
+  c.fillStyle='#212529'; c.beginPath(); c.roundRect(-66,14,132,72,10); c.fill(); c.fillStyle='#69db7c'; c.font='800 52px Consolas,"Segoe UI"'; const tl=52*Math.min(1,108/c.measureText(txt).width); c.font=`800 ${tl}px Consolas,"Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,0,52); c.restore(); } /* corr-3 (20/12) : le texte réduit pour garder 12 px de marge dans l'écran */
 /* LA FEUILLE de notes, lignes bleues */
 function feuilleAD113(c,x,y,w,h){ c.fillStyle='#fff'; c.fillRect(x,y,w,h); c.strokeStyle='#a5d8ff'; c.lineWidth=3; for(let yy=y+60;yy<y+h;yy+=55){ c.beginPath(); c.moveTo(x+20,yy); c.lineTo(x+w-20,yy); c.stroke(); }
   c.strokeStyle='#ff8787'; c.beginPath(); c.moveTo(x+70,y); c.lineTo(x+70,y+h); c.stroke(); c.strokeStyle='#868e96'; c.lineWidth=4; c.strokeRect(x,y,w,h); }
