@@ -3,7 +3,7 @@
    La carte de la main lève un doigt à chaque enfant. Question au petit train : trois enfants, un de plus monte ; cartes à points
    verte (5) à gauche, ORANGE (4) au milieu, violette (3) à droite → l'orange. 12 s de silence. */
 FILMS['un-de-plus']=function(){
-  const HX=[710,920,1130,1340,1550,1760], HY=700, PLAT=860, HABIT=[['#e03131','#f1c27d'],['#1c7ed6','#8d5524'],['#2f9e44','#e0ac69'],['#f08c00','#c68642'],['#c2255c','#f1c27d'],['#7048e8','#5c3a1e']];
+  const HX=[715,915,1115,1315,1515,1715], HY=700, PLAT=860, MC=1220, HABIT=[['#e03131','#f1c27d'],['#1c7ed6','#8d5524'],['#2f9e44','#e0ac69'],['#f08c00','#c68642'],['#c2255c','#f1c27d'],['#7048e8','#5c3a1e']];
   const WX=[880,1090,1300,1510], TRY=620, CX=[800,1240,1680], CY=840, CS=225;
   const K=kitMS({'00-accroche':9.843,'01-quatre':15.328,'02-cinq':16.006,'03-six':15.317,'04-question':15.334,'04b-reponse':13.519,'05-jeu':14.882},
     {fete:decorFete,gare:decorGare,salon:decorSalon},{'04-question':12.4});
@@ -21,14 +21,15 @@ FILMS['un-de-plus']=function(){
     c.fillStyle='rgba(255,255,255,.8)'; for(let k=0;k<26;k++){ c.beginPath(); c.arc((k*331)%1920,40+(k*97)%220,3,0,7); c.fill(); }
     c.fillStyle='#495057'; c.fillRect(0,920,1920,160); c.fillStyle='#343a40'; c.fillRect(0,920,1920,12);
     /* le manège : le toit rayé, le mât, la plate-forme */
-    c.save(); c.lineJoin='round'; for(let k=0;k<12;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(1235,90); c.lineTo(600+k*106,300); c.lineTo(706+k*106,300); c.closePath(); c.fill(); }
-    c.strokeStyle='#a61e4d'; c.lineWidth=6; c.beginPath(); c.moveTo(1235,90); c.lineTo(600,300); c.lineTo(1872,300); c.closePath(); c.stroke();
-    c.fillStyle='#ffd43b'; c.fillRect(600,300,1272,34); c.fillStyle='#fff'; for(let x=630;x<1870;x+=60){ c.beginPath(); c.arc(x,317,8,0,7); c.fill(); }
-    c.fillStyle='#fab005'; c.beginPath(); c.arc(1235,82,22,0,7); c.fill();
-    c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.ellipse(1236,PLAT+16,650,52,0,0,7); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.fillRect(586,PLAT+16,1300,28); c.restore(); }
+    c.save(); c.lineJoin='round'; /* (20/12, relecture 4) toit plus bas (la phrase de la miniature ne le couvre plus), manège recentré (le cheval de droite loin du bord) */
+    for(let k=0;k<12;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(MC,200); c.lineTo(MC-630+k*105,334); c.lineTo(MC-525+k*105,334); c.closePath(); c.fill(); }
+    c.strokeStyle='#a61e4d'; c.lineWidth=6; c.beginPath(); c.moveTo(MC,200); c.lineTo(MC-630,334); c.lineTo(MC+630,334); c.closePath(); c.stroke();
+    c.fillStyle='#ffd43b'; c.fillRect(MC-630,334,1260,34); c.fillStyle='#fff'; for(let x=MC-600;x<MC+620;x+=60){ c.beginPath(); c.arc(x,351,8,0,7); c.fill(); }
+    c.fillStyle='#fab005'; c.beginPath(); c.arc(MC,190,18,0,7); c.fill();
+    c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.ellipse(MC,PLAT+16,620,52,0,0,7); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.fillRect(MC-634,PLAT+16,1268,28); c.restore(); }
   function decorGare(c){ decorFete(c); c.fillStyle='#4263eb'; c.fillRect(560,60,1360,800); const g=c.createLinearGradient(0,0,0,940); g.addColorStop(0,'#3b5bdb'); g.addColorStop(1,'#9775fa'); c.fillStyle=g; c.fillRect(0,0,1920,920);
     c.fillStyle='rgba(255,255,255,.8)'; for(let k=0;k<26;k++){ c.beginPath(); c.arc((k*331)%1920,40+(k*97)%220,3,0,7); c.fill(); }
-    c.fillStyle='#e9ecef'; c.fillRect(560,TRY+30,1360,30); c.strokeStyle='#868e96'; c.lineWidth=8; c.beginPath(); c.moveTo(560,TRY+34); c.lineTo(1920,TRY+34); c.stroke();
+    c.fillStyle='#e9ecef'; c.fillRect(610,TRY+30,1310,30); c.strokeStyle='#868e96'; c.lineWidth=8; c.beginPath(); c.moveTo(610,TRY+34); c.lineTo(1920,TRY+34); c.stroke();
     c.fillStyle='#495057'; c.fillRect(0,920,1920,160); }
   function decorSalon(c){ c.fillStyle='#fff4e6'; c.fillRect(0,0,1920,800); c.fillStyle='rgba(255,192,120,.18)'; for(let x=0;x<1920;x+=150) c.fillRect(x,0,64,800); plancherMS(c,800);
     c.save(); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=8; c.beginPath(); c.roundRect(760,420,1020,260,40); c.fill(); c.stroke(); c.beginPath(); c.roundRect(700,600,1140,180,40); c.fill(); c.stroke();
@@ -69,7 +70,7 @@ FILMS['un-de-plus']=function(){
     if(T<q){ K.debut('fete'); const tourne=T>=tParti-.3, bob=k=>tourne?Math.sin((T-tParti)*3+k*1.1)*22:0;
       /* qui est assis : 4 au début ; le 5e arrive en courant (« arrive ») et monte (« monte ») ; le 6e de même */
       const arr=[[tArrive-.6,tMonte+.1],[tEnfant3-.8,tPlus3-.3]];
-      HX.forEach((x,k)=>{ const y=HY+bob(k); fond.save(); fond.fillStyle='#adb5bd'; fond.fillRect(x-7,334,14,PLAT-334); fond.restore(); cheval(fond,x,y,k);
+      HX.forEach((x,k)=>{ const y=HY+bob(k); fond.save(); fond.fillStyle='#adb5bd'; fond.fillRect(x-7,368,14,PLAT-368); fond.restore(); cheval(fond,x,y,k);
         let l=0; if(T>=quatre&&T<cinq&&k<4){ const n=nb(T,c1); l=k<n?(k===n-1?Math.max(.4,lueurMA(T,c1[k]-.1,c1[k]+.8)):.35):0; if(T>=t4-.3) l=Math.max(l,luMS(T,t4-.3,cinq-.5)*.8); }
         if(T>=cinq&&T<six&&k===4) l=Math.max(luMS(T,tPlus2-.3,tRecompte),luMS(T,tApres2-.3)*.7); if(T>=six&&k===5) l=Math.max(luMS(T,tPlus3-.3,tChaque3-.3),luMS(T,t6b-.3,tChaque3)*.7);
         if(T>=six&&T>=tChaque3-.3) l=Math.max(l,luMS(T,tChaque3-.3,tParti)*.6);
