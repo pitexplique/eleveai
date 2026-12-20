@@ -115,7 +115,7 @@ FILMS['coder-deplacement']=function(outils){
     et(mc('autre'),`un autre code${NBSP}?`,528,658,44,ROSE,{lueur:1,maxW:900});
     tab.maj();
   }
-  const phraseQ=[phraseE(`La fourmilière est 2 dalles à gauche et 3${NBSP}en${NBSP}haut.`,[mq('La'),mq('fourmilière'),mq('est'),mq('deux'),mq('dalles'),mq('à'),mq('gauche'),mq('et'),mq('trois')]),phraseE(`Quel code pour${NBSP}la${NBSP}fourmi${NBSP}?`,[mq('Quel'),mq('code'),mq('pour')])];
+  const phraseQ=[phraseE(`La fourmilière est 2${NBSP}dalles à gauche et 3${NBSP}en${NBSP}haut.`,[mq('La'),mq('fourmilière'),mq('est'),mq('deux'),mq('à'),mq('gauche'),mq('et'),mq('trois')]),phraseE(`Quel code pour${NBSP}la${NBSP}fourmi${NBSP}?`,[mq('Quel'),mq('code'),mq('pour')])];
   const rep=[phraseE(`← ← puis ↑ ↑ ↑`,[mr('Deux'),mr('gauche'),mr('puis'),mr('trois'),mr('trois'),mr('haut')])];
   poserMiniature(outils,q-.3,`Quel code${NBSP}?`,ardoiseMini([["la fourmi et sa miette","#f8f9fa"],["→ ↑ ← ↓","#ffd43b"]]));
   const tRepC=mc('Réponds');
