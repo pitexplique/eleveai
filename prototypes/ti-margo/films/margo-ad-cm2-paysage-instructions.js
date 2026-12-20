@@ -91,7 +91,7 @@ function plotAD113P(c,x,y,s,coul='#fa5252'){ c.fillStyle=coul; c.beginPath(); c.
 
 FILMS['instructions']=function(outils){
   const NBSP='\u00a0';
-  const DUR={"00-accroche":9.755,"01-instructions":7.69,"02-ordre":7.175,"03-nombres":9.47,"04-question":17.1,"04b-reponse":11.785,"05-question":17.875,"05b-reponse":14.105,"06-appris":8.945,"07-abonne":6.1};
+  const DUR={"00-accroche":9.755,"01-instructions":7.69,"02-ordre":7.175,"03-nombres":9.47,"04-question":17.1,"04b-reponse":18.07,"05-question":17.875,"05b-reponse":14.105,"06-appris":8.945,"07-abonne":6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{"00-accroche":1.1,"01-instructions":1.2,"02-ordre":1.2,"03-nombres":1.2,"04-question":8.4,"04b-reponse":1.6,"05-question":8.4,"05b-reponse":1.6,"06-appris":1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A), CL=window.CUES['instructions'];
   const [acc,l1,l2,l3,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
