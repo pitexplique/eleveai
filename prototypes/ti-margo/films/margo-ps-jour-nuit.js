@@ -26,7 +26,7 @@ FILMS['jour-nuit']=function(outils){
 
   /* le phare : x milieu, bas y ; on = la lampe allumée ; T pour faire tourner le faisceau */
   function phare(c,x,y,on,T,l=0){ c.save(); lueurPS(c,x,y-420,260,480,l);
-    if(on>0){ const a=T*.9, Y=y-740; c.save(); for(const sg of [0,Math.PI]){ const cx=Math.cos(a+sg), L=900*cx; if(Math.abs(cx)<.08) continue;
+    if(on>0){ const a=T*.9, Y=y-740; c.save(); for(const sg of [0,Math.PI]){ const cx=Math.cos(a+sg), L=(cx<0?420:900)*cx;  /* vers la gauche, 420 : s'efface avant la lune */ if(Math.abs(cx)<.08) continue;
         const g=c.createLinearGradient(x,Y,x+L,Y); g.addColorStop(0,`rgba(255,240,170,${.85*on})`); g.addColorStop(1,'rgba(255,240,170,0)'); c.fillStyle=g;
         c.beginPath(); c.moveTo(x,Y-18); c.lineTo(x+L,Y-170*Math.abs(cx)); c.lineTo(x+L,Y+170*Math.abs(cx)); c.lineTo(x,Y+18); c.closePath(); c.fill(); } c.restore(); }
     c.lineJoin='round'; c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x-120,y); c.lineTo(x-80,y-660); c.lineTo(x+80,y-660); c.lineTo(x+120,y); c.closePath(); c.fill(); c.stroke();
