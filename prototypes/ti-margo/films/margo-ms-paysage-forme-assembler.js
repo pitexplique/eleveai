@@ -20,8 +20,8 @@ FILMS['forme-assembler']=function(){
   /* ---------- décors ---------- */
   function decorAtelier(c){ c.fillStyle='#e7f5ff'; c.fillRect(0,0,1920,TAB); c.fillStyle='rgba(116,192,252,.18)'; for(let x=30;x<1920;x+=150) c.fillRect(x,0,75,TAB);
     /* des rouleaux de papier, un pot de crayons */
-    [['#ff8787',720],['#ffd43b',790],['#69db7c',860],['#74c0fc',930]].forEach(([k,x])=>{ c.fillStyle=k; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.beginPath(); c.roundRect(x,40,52,TAB-40,10); c.fill(); c.stroke(); });
-    c.fillStyle='#868e96'; c.beginPath(); c.roundRect(1700,90,90,90,12); c.fill(); for(const [k,d] of [['#e03131',-24],['#1c7ed6',0],['#2f9e44',24]]){ c.fillStyle=k; c.fillRect(1745+d-6,30,12,64); }
+    [['#ff8787',80],['#ffd43b',150],['#69db7c',220],['#74c0fc',290]].forEach(([k,x])=>{ c.fillStyle=k; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.beginPath(); c.roundRect(x,40,52,TAB-40,10); c.fill(); c.stroke(); });
+    c.fillStyle='#868e96'; c.beginPath(); c.roundRect(400,90,90,90,12); c.fill(); for(const [k,d] of [['#e03131',-24],['#1c7ed6',0],['#2f9e44',24]]){ c.fillStyle=k; c.fillRect(445+d-6,30,12,64); }   /* relecture 4 : rouleaux et pot à gauche, hors du titre de la miniature */
     const g=c.createLinearGradient(0,TAB,0,1080); g.addColorStop(0,'#f1d4a8'); g.addColorStop(1,'#e0b47c'); c.fillStyle=g; c.fillRect(0,TAB,1920,900); c.fillStyle='#c4864a'; c.fillRect(0,TAB,1920,14);
     c.strokeStyle='rgba(138,90,43,.15)'; c.lineWidth=4; for(let y=TAB+70;y<1080;y+=90){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); } }
   function decorMaison(c){ chambreMS(c,{sol:700}); }
@@ -78,13 +78,13 @@ FILMS['forme-assembler']=function(){
         for(const [k,w,h] of [['#ff922b',120,130],['#ffd43b',70,90]]){ fond.fillStyle=k; fond.beginPath(); fond.moveTo(BF[0]-w/2,fy); fond.quadraticCurveTo(BF[0],fy+h*(1.2+.15*Math.sin(T*30)),BF[0]+w/2,fy); fond.closePath(); fond.fill(); } fond.restore(); }
       for(const h of [1,0]) for(const k of DESS){ const e=E[k], dy=e.pose?-90*decol:0, l=e.pose?lf:Math.max(lv,e.o*.5); if(h&&!(l>0)) continue; papier(fond,FOR[k],BF[2],e.x,e.y+dy,e.a,COUL[k],{l:h?l:0,ombre:h?0:e.o,halo:h}); }
       /* trois, deux, un : la main sous le modèle */
-      if(T>=par){ const n=T<tDeux-.15?3:T<tUn-.15?2:1, z=luMS(T,tTrois-.4,tDecol-.1); if(z>0){ dev.save(); dev.globalAlpha=Math.min(1,z); mainMS(dev,760,1050,1.5,n,'#4dabf7',{index:true,lueur:.6}); dev.restore(); } }
+      if(T>=par){ const n=T<tDeux-.15?3:T<tUn-.15?2:1, z=luMS(T,tTrois-.4,tDecol-.1); if(z>0){ dev.save(); dev.globalAlpha=Math.min(1,z); mainMS(dev,760,1000,1.3,n,'#4dabf7',{index:true,lueur:.6})   /* relecture 4 : la main entière, poignet compris */; dev.restore(); } }
       if(T<acc+3.5) ceintureMS(fond,1180,330,.7);
       K.nuit(T); return; }
     /* la question : le modèle complet, une fusée sans son petit triangle de droite, trois pièces */
     const R=T>=r, Q={car1:'violet',car2:'violet',grand:'orange',petit1:'vert',petit2:'vert'};
     const LM={}; if(R) LM.petit2=luMS(T,tIci-.4,tVerte-.2); else LM.petit2=0;
-    carte(fond,CARTE,{l:!R?luMS(T,tModeleQ-.3,tModeleQ+1.4)*.8:0}); modele(fond,LM);
+    carte(fond,CARTE,{l:!R?luMS(T,tModeleQ-.3,tModeleQ+1.4)*.8:0}); modele(fond,LM,Q);   /* relecture 4 : le modèle a les couleurs de la fusée à finir */
     carte(fond,FEU,{l:!R?luMS(T,tFuseeQ-.3,tFuseeQ+1.4)*.8:0});
     const lfin=R?luMS(T,tFinie-.3):0;
     if(lfin>0) papier(fond,'petit',BF[2],...PF.petit2,'vert',{l:lfin,halo:1});
