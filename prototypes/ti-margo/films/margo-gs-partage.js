@@ -68,10 +68,10 @@ FILMS['partage']=function(outils){
     const sec=T<q&&T>=tDisp&&T<tAider?Math.sin(T*22)*5:0;
     for(let i=0;i<9;i++){ const t0=T<q?tBan0-.4+i*.06:-1; if(T<t0) continue; const [x,y]=enR?posDon(i)(T):stock(i), j=Math.floor(i/3);
       const l=enR?(T>=tNeufR&&T<tQuatreR-.2?.7:0):0; bananeBS(c,x+(enR?0:sec*(i%2?1:-1)),y,enR?LB+(LS-LB)*entreE(T,TOI[i]-.75,TOI[i]-.05):LB,{z:T<q?zoom(T,t0,.4):1,lueur:l,rot:ROT}); }
-    if(!enR&&T>=tNeufQ) bulleNbGS(c,528,58,9,{r:44,z:zoom(T,tNeufQ,.4)}); if(!enR&&T>=tComb) demandeCT(c,950,70,46,zoom(T,tComb,.4));
+    if(!enR&&T>=tNeufQ) bulleNbGS(c,528,56,9,{r:38,z:zoom(T,tNeufQ,.4)}); if(!enR&&T>=tComb) demandeCT(c,950,70,46,zoom(T,tComb,.4));
     if(enR&&T>=tTroisR&&T<tNeufR) for(let k=0;k<3;k++) bulleNbGS(c,XS[k],214,3,{r:40,z:zoom(T,tTroisR,.4)});
-    if(enR&&T>=tNeufR&&T<tQuatreR-.2) bulleNbGS(c,528,58,9,{r:44,z:zoom(T,tNeufR,.4),lueur:1});
-    if(enR&&T>=tQuatreR-.1){ bulleNbGS(c,528,58,4,{r:44,z:zoom(T,tQuatreR-.1,.4)}); if(T>=tAssez-.3) croixE(c,528,58,72,entreE(T,tAssez-.3,tAssez+.3)); }
+    if(enR&&T>=tNeufR&&T<tQuatreR-.2) bulleNbGS(c,528,56,9,{r:38,z:zoom(T,tNeufR,.4),lueur:1});
+    if(enR&&T>=tQuatreR-.1){ bulleNbGS(c,528,56,4,{r:38,z:zoom(T,tQuatreR-.1,.4)}); if(T>=tAssez-.3) croixE(c,528,58,72,entreE(T,tAssez-.3,tAssez+.3)); }
     tab.maj(); }
 
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR:com,phrase:phraseCT(`🍌 🐒🐒🐒 …${NBSP}?`,[tNeufQ,tSinges,tComb]),pause:phraseCT('👉',[mq('doigt')]),
