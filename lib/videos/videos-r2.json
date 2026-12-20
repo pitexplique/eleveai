@@ -30975,5 +30975,113 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_ordre&display=simple"
+ },
+ "margo-ms-plus-moins": {
+  "fichier": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-paysage.mp4",
+  "poster": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-paysage-miniature.vignette.webp",
+  "titre": "Les moineaux du matin : plus, moins — Ti Margo — épisode 11 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_plus_moins&display=simple"
+ },
+ "margo-ms-plus-moins-short": {
+  "fichier": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-short.mp4",
+  "poster": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/11-ms-plus-moins/eleveai-maths-margo-ms-plus-moins-short-miniature.vignette.webp",
+  "titre": "Les fraises du goûter : plus, moins — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_plus_moins&display=simple"
+ },
+ "margo-ms-composer": {
+  "fichier": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-paysage-miniature.vignette.webp",
+  "titre": "Le bouquet de la maîtresse : deux et trois, cinq — Ti Margo — épisode 16 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_compo_composer&display=simple"
+ },
+ "margo-ms-composer-short": {
+  "fichier": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-short.mp4",
+  "poster": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/16-ms-composer/eleveai-maths-margo-ms-composer-short-miniature.vignette.webp",
+  "titre": "Les voiliers du bassin : deux et trois, cinq — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_compo_composer&display=simple"
+ },
+ "margo-ms-decomposer": {
+  "fichier": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-paysage-miniature.vignette.webp",
+  "titre": "Les cinq moutons : cinq, c'est… — Ti Margo — épisode 17 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_compo_decomposer&display=simple"
+ },
+ "margo-ms-rang-compter": {
+  "fichier": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-paysage.mp4",
+  "poster": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-paysage-miniature.vignette.webp",
+  "titre": "Les cabines de la plage : le bon rang — Ti Margo — épisode 19 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_compter&display=simple"
+ },
+ "margo-ms-rang-bande": {
+  "fichier": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-paysage.mp4",
+  "poster": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-paysage-miniature.vignette.webp",
+  "titre": "Les dalles du jardin : la bande des nombres — Ti Margo — épisode 20 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_bande&display=simple"
+ },
+ "margo-ms-rang-bande-short": {
+  "fichier": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-short.mp4",
+  "poster": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/20-ms-rang-bande/eleveai-maths-margo-ms-rang-bande-short-miniature.vignette.webp",
+  "titre": "Les casiers de la piscine : la bande des nombres — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_bande&display=simple"
+ },
+ "margo-ms-masse-balance": {
+  "fichier": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-paysage.mp4",
+  "poster": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-paysage-miniature.vignette.webp",
+  "titre": "La balance de l'atelier : le plus lourd — Ti Margo — épisode 25 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_masse_balance&display=simple"
+ },
+ "margo-ms-masse-balance-short": {
+  "fichier": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-short.mp4",
+  "poster": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/25-ms-masse-balance/eleveai-maths-margo-ms-masse-balance-short-miniature.vignette.webp",
+  "titre": "La balançoire à bascule : le plus lourd — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_masse_balance&display=simple"
+ },
+ "margo-ms-pb-retrait": {
+  "fichier": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-paysage.mp4",
+  "poster": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-paysage-miniature.vignette.webp",
+  "titre": "Les kiwis du goûter : j'en enlève — Ti Margo — épisode 27 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_retrait&display=simple"
+ },
+ "margo-ms-sonore-short": {
+  "fichier": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-short.mp4",
+  "poster": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-short-miniature.vignette.webp",
+  "titre": "La cuisine en musique : le motif en musique — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_sonore&display=simple"
  }
 }
