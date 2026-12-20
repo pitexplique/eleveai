@@ -58,7 +58,11 @@ function cheminAD118(c,P,coul='#e8590c',lw=8,p=1,pt=0){ if(p<=0||P.length<2) ret
   c.stroke(); c.setLineDash([]); const a=Math.atan2(fin[1]-av[1],fin[0]-av[0]), t=lw*2.6; c.fillStyle=coul; c.beginPath(); c.moveTo(fin[0]+Math.cos(a)*t*.5,fin[1]+Math.sin(a)*t*.5);
   c.lineTo(fin[0]-Math.cos(a-.5)*t,fin[1]-Math.sin(a-.5)*t); c.lineTo(fin[0]-Math.cos(a+.5)*t,fin[1]-Math.sin(a+.5)*t); c.closePath(); c.fill(); c.restore(); }
 /* LE PION DE TI MARGO vu d'en haut : tête verte, deux yeux, un nez qui montre où il regarde ; dir = angle (0 = vers le haut, π/2 = vers la droite) */
-function pionAD118(c,x,y,r,dir=0){ c.save(); c.translate(x,y); c.rotate(dir); c.fillStyle='#7cc242'; c.strokeStyle='#2b8a3e'; c.lineWidth=r*.12;
+function pionAD118(c,x,y,r,dir=0){ c.save(); c.translate(x,y); c.rotate(dir);
+  /* relecture 4 (20/12) : Ti Margo roule sur son SKATE, vu d'en haut (planche bleue, roues jaunes), dans le sens de la marche */
+  c.fillStyle='#fab005'; for(const sx of [-1,1]) for(const sy of [-1,1]){ c.beginPath(); c.roundRect(sx*r*.8-r*.17,sy*r*1.1-r*.24,r*.34,r*.48,r*.08); c.fill(); }
+  c.fillStyle='#1971c2'; c.strokeStyle='#0b3d6e'; c.lineWidth=r*.1; c.beginPath(); c.roundRect(-r*.62,-r*1.65,r*1.24,r*3.3,r*.6); c.fill(); c.stroke();
+  c.fillStyle='#7cc242'; c.strokeStyle='#2b8a3e'; c.lineWidth=r*.12;
   c.beginPath(); c.moveTo(0,-r*1.25); c.lineTo(r*.45,-r*.75); c.lineTo(-r*.45,-r*.75); c.closePath(); c.fillStyle='#2b8a3e'; c.fill();
   c.fillStyle='#7cc242'; c.beginPath(); c.arc(0,0,r*.85,0,7); c.fill(); c.stroke();
   for(const ex of [-.35,.35]){ c.fillStyle='#fff'; c.beginPath(); c.arc(ex*r,-r*.3,r*.26,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(ex*r,-r*.38,r*.13,0,7); c.fill(); }
@@ -82,6 +86,12 @@ FILMS['algo-defi']=function(outils){
   const choixDe=(clip,txts)=>{ const l=CL[clip], ix=['A','B','C','Mets'].map(L=>l.findIndex(x=>x[1]===L)); return txts.map((s,i)=>[s,l[ix[i]][0],l[s.length>14?ix[i]+1:ix[i+1]-1][0]]); };
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  /* relecture 4 (20/12) : « sur mon skate » : un skate 3D sous les pieds de Ti Margo pendant tout le film (planche bleue, roues jaunes) ; Ti Margo est monté dessus */
+  const skate=new THREE.Group(); racine.add(skate); const bois=toon(0x1971c2), jaune=toon(0xfab005), gris=toon(0xadb5bd);
+  piece(skate,new RoundedBoxGeometry(1.5,.07,.6,4,.03),bois,[0,-.045,.16],CONTOUR_SOMBRE);
+  for(const sx of [-.52,.52]){ piece(skate,new THREE.BoxGeometry(.1,.05,.46),gris,[sx,-.1,.16],CONTOUR_FIN);
+    for(const sz of [-.11,.43]){ const g=new THREE.CylinderGeometry(.075,.075,.08,18); g.rotateX(Math.PI/2); piece(skate,g,jaune,[sx,-.15,sz],CONTOUR_FIN); } }
+  const HSK=.225; /* hauteur du skate sous les pieds (roues comprises), en unités de Ti Margo */
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:48px!important;} #carte .choix{min-height:96px;font-size:42px!important;line-height:1.08;}'; document.head.append(css);
 
@@ -127,6 +137,7 @@ FILMS['algo-defi']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
       if(T>=finTitre&&T<f) tiMargoCoteE();
+      scene.y=HSK*(scene.taille||1); /* relecture 4 : debout SUR le skate, les roues posées au sol */
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.ouvre();
       else if(T<q) g.montre();
@@ -134,6 +145,6 @@ FILMS['algo-defi']=function(outils){
       else if(T<com) g.montre();
       else if(T<f){ T<tRepC?g.montre():g.ouvre(); }
       else g.ouvre();
-      if(window.MINI){ scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.62; cam.d=9.2; cam.e=.04; P.jaw=.62; g.fier(); }
+      if(window.MINI){ scene.x=.1; scene.ry=-.12; cam.x=.2; cam.y=2.62; cam.d=9.2; cam.e=.04; P.jaw=.62; g.fier(); scene.y=HSK*(scene.taille||1); }
     } };
 };
