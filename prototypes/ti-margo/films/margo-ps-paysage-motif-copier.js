@@ -57,14 +57,14 @@ FILMS['motif-copier']=function(outils){
   /* une boule qui part du panier (ou d'ailleurs) et monte se pendre au fil */
   function vole(c,[x0,y0],[x1,y1],u,co,l=0){ const v=douxE(u); boule(c,x0+(x1-x0)*v,y0+(y1-y0)*v-130*Math.sin(Math.PI*v),co,l,{attache:v>.97}); }
   /* le jeu : une chaussure, un livre */
-  function chaussure(c,x,y,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.translate(x,y); c.scale(1.45,1.45); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.lineJoin='round';
+  function chaussure(c,x,y,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.translate(x,y); c.scale(1.3,1.3); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.lineJoin='round';
     c.beginPath(); c.moveTo(-110,40); c.lineTo(-110,-60); c.quadraticCurveTo(-60,-70,-30,-40); c.quadraticCurveTo(40,-10,100,0); c.quadraticCurveTo(125,10,120,40); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(-116,34,242,18); c.strokeRect(-116,34,242,18); c.strokeStyle='#fff'; c.lineWidth=6; for(const k of [-50,-25,0]){ c.beginPath(); c.moveTo(k-12,-38-k*.35); c.lineTo(k+12,-22-k*.35); c.stroke(); } c.restore(); }
   function livre(c,x,y,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.translate(x,y); c.scale(1.35,1.35); c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=7; c.beginPath(); c.roundRect(-85,-105,170,210,10); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(70,-95,14,190); c.fillStyle='#ffe066'; c.beginPath(); c.arc(0,-10,40,0,7); c.fill(); c.restore(); }
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ const xs=[830,1140,1450], haut=[[chaussure,tCh1],[livre,tLiv],[chaussure,tCh2]];
+    if(T>=jeu){ const xs=[810,1130,1450], haut=[[chaussure,tCh1],[livre,tLiv],[chaussure,tCh2]];
       haut.forEach(([f,t],i)=>f(fond,xs[i],330,entreE(T,t-.6,t)));
       haut.forEach(([f],i)=>f(fond,xs[i],720,entreE(T,tMemeJ-.6+i*.25,tMemeJ+i*.25))); }
     else if(T>=q){ const enR=T>=r, mod=['bleue','orange','bleue','orange'], sien=['bleue','orange','bleue'];
@@ -74,7 +74,7 @@ FILMS['motif-copier']=function(outils){
       sien.forEach((co,i)=>boule(fond,XS[i],CY(FB),co,enR?Math.max(luPS(T,tPr[i]-.15,tPr[i]+.5)*.9,luPS(T,tMemeR-.3)):0));
       /* le plateau des deux choix */
       ombrePS(fond,1135,945,430,24,.28); fond.fillStyle='#ffd8a8'; fond.strokeStyle='#c2570c'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(735,900,800,34,14); fond.fill(); fond.stroke();
-      const OR=[930,770], BL=[1340,770], monte=enR?entreE(T,tOr2-.7,tOr2+.1):0;
+      const OR=[930,797], BL=[1340,797], monte=enR?entreE(T,tOr2-.7,tOr2+.1):0;
       if(monte<1) place(fond,XS[3],CY(FB),T);
       boule(fond,BL[0],BL[1],'bleue',0,{attache:false});
       if(monte<=0) boule(fond,OR[0],OR[1],'orange',0,{attache:false});
