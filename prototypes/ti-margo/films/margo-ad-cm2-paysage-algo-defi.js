@@ -86,7 +86,7 @@ function blocAD118P(c,T,t,x,y,w,txt,coul='#4263eb',taille=40){ if(T<t) return; c
   let tl=taille; while(c.measureText(txt).width>w-taille*.8&&tl>14){ tl-=1; c.font=`800 ${tl}px "Segoe UI"`; } c.fillText(txt,x+taille*.4,y+h/2+2); c.restore(); }
 
 /* LA SALLE DE DANSE : parquet, miroir, barre */
-function salleAD118P(c){ c.fillStyle='#f3d9fa'; c.fillRect(-120,0,1300,720); c.fillStyle='#d0ebff'; c.fillRect(380,60,780,400); c.strokeStyle='#adb5bd'; c.lineWidth=8; c.strokeRect(380,60,780,400);
+function salleAD118P(c){ c.fillStyle='#f3d9fa'; c.fillRect(-120,0,1300,720); c.fillStyle='#d0ebff'; c.fillRect(380,106,780,354); c.strokeStyle='#adb5bd'; c.lineWidth=8; c.strokeRect(380,106,780,354); /* corr-3b (20/12) : miroir descendu, « chorégraphe » ne s'y pose plus */
   c.strokeStyle='#8a5a2b'; c.lineWidth=12; c.beginPath(); c.moveTo(380,330); c.lineTo(1160,330); c.stroke(); c.fillStyle='#c08552'; c.fillRect(-120,520,1300,200); c.strokeStyle='#a9744f'; c.lineWidth=3; for(let x=-120;x<1180;x+=90){ c.beginPath(); c.moveTo(x,520); c.lineTo(x,720); c.stroke(); } }
 
 FILMS['algo-defi']=function(outils){
@@ -139,8 +139,8 @@ FILMS['algo-defi']=function(outils){
       else { const a1=p1('Trois'), b1=p1('avant'), a2=p1('trois',2), b2=p1('revenir'), k1=pr(T,a1,b1-a1+.2), k2=pr(T,a2,b2-a2+.3), d1=pr(T,p1('demi-tour'),.5), d2=pr(T,p1('demi-tour',2),.5);
         if(k1>0) cheminAD118P(c,[[X(0),Y],[X(0)+3*130*k1,Y]],ORANGE,7,1); if(k2>0) cheminAD118P(c,[[X(3),Y+40],[X(3)-3*130*k2,Y+40]],'#e67700',7,1);
         const x=X(0)+3*130*k1-3*130*k2, y=k2>0?Y+40:Y; pionAD118P(c,x,y,24,Math.PI/2+Math.PI*d1+Math.PI*d2);
-        if(T>=p1('place')) et(p1('place'),`il est revenu à sa place${NBSP}!`,200,530,42,VERT,{lueur:1,fond:'#fff',maxW:600});
-        if(T>=p1('oublie')) et(p1('oublie'),`B : sans demi‑tour, 6 pas`,200,618,40,ROUGE,{maxW:620}); if(T>=p1('première')) et(p1('première'),`C : arrêté après la 1re fois`,200,690,40,ROUGE,{maxW:620}); }
+        if(T>=p1('place')) et(p1('place'),`il est revenu à sa place${NBSP}!`,200,505,40,VERT,{lueur:1,fond:'#fff',maxW:600}); /* corr-3b : les trois étiquettes remontées, C loin du bas */
+        if(T>=p1('oublie')) et(p1('oublie'),`B : sans demi‑tour, 6 pas`,200,587,40,ROUGE,{maxW:620}); if(T>=p1('première')) et(p1('première'),`C : arrêté après la 1re fois`,200,655,40,ROUGE,{maxW:620}); }
     } else if(T>=l1){
       if(T<l2){ et(l1,`Un défi d'algorithme`,530,60,46,BLEU); li(m1('programme'),`1. je lis le programme`,200); li(m1('pas',2),`2. je le joue pas à pas`,340); li(m1("l'erreur"),`3. résultat faux → je cherche l'erreur`,480,CRAIE.jaune); }
       else if(T<l3){ repete(c,T,m2('fois'),-60,80,560,`répète 4 fois`,[[m2('avant'),`2 pas en avant`],[m2('droite'),`quart de tour à droite`]],40);
@@ -151,16 +151,16 @@ FILMS['algo-defi']=function(outils){
         if(T>=m3('côté')){ cheminAD118P(c,[[1080,560],[720,560]],ROUGE,6,pr(T,m3('côté'),.6),1); et(m3('côté'),`il manque un côté`,900,650,38,ROUGE); }
         if(T>=m3('bug')) et(m3('bug'),`bug${NBSP}!`,260,520,64,ROUGE,{lueur:1}); }
     } else { /* l'accroche : la salle de danse */
-      salleAD118P(c); c.fillStyle='#fff'; c.fillRect(470,110,360,200); c.strokeStyle='#495057'; c.lineWidth=5; c.strokeRect(470,110,360,200); c.fillStyle='#ae3ec9'; for(let k=0;k<3;k++) c.fillRect(495+(k?30:0),135+k*55,260-k*40,30);
+      salleAD118P(c); c.fillStyle='#fff'; c.fillRect(470,146,360,164); c.strokeStyle='#495057'; c.lineWidth=5; c.strokeRect(470,146,360,164); c.fillStyle='#ae3ec9'; for(let k=0;k<3;k++) c.fillRect(495+(k?30:0),166+k*46,260-k*40,26);
       persoAD118P(c,250,720,.95,{peau:'#e0ac69',cheveux:'#212529',coupe:'chignon',haut:'#f783ac',bas:'#212529',mains:[[-150,-430],[200,-380]]});
-      et(m0('Zoé'),'Zoé',250,50,52,BLEU); et(m0('chorégraphe'),'chorégraphe',980,40,44,VERT,{maxW:420});
+      et(m0('Zoé'),'Zoé',250,50,52,BLEU); et(m0('chorégraphe'),'chorégraphe',950,48,44,VERT,{maxW:420});
       if(T>=m0('danses')) et(m0('danses'),'elle invente des danses',830,580,40,'#343a40',{maxW:640});
       if(T>=m0('boucles')) et(m0('boucles'),`des programmes avec des boucles`,700,670,38,ROSE,{maxW:820});
     }
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','A',[phraseE(`Zoé écrit${NBSP}: répète 2 fois, 3 pas en avant, puis un demi‑tour.`,[n1('Zoé'),n1('écrit'),n1('répète'),n1('deux'),n1('fois'),n1('trois'),n1('pas'),n1('en'),n1('avant'),n1('puis'),n1('un'),n1('demi-tour')]),phraseE(`Où finit le danseur${NBSP}?`,[n1('Où'),n1('finit'),n1('le'),n1('danseur')])],
+    question('04-question','04b-reponse','A',[phraseE(`Zoé écrit${NBSP}: répète 2${NBSP}fois, 3${NBSP}pas en avant, puis un${NBSP}demi‑tour.`,[n1('Zoé'),n1('écrit'),n1('répète'),n1('deux'),n1('trois'),n1('en'),n1('avant'),n1('puis'),n1('un')]),phraseE(`Où finit le danseur${NBSP}?`,[n1('Où'),n1('finit'),n1('le'),n1('danseur')])],
       [`à${NBSP}son${NBSP}point de${NBSP}départ`,`6${NBSP}pas devant`,`3${NBSP}pas devant`],
       [phraseE(`3 pas, demi‑tour, 3 pas, demi‑tour${NBSP}:`,[p1('Trois'),p1('pas'),p1('demi-tour'),p1('trois',2),p1('pas',2),p1('demi-tour',2)]),phraseE(`il est revenu à sa place${NBSP}!`,[p1('il'),p1('est'),p1('revenu'),p1('à',2),p1('sa'),p1('place')])]),
     question('05-question','05b-reponse','B',[phraseE(`Zoé veut 10 sauts en tout, mais son programme dit${NBSP}:`,[n2('Zoé'),n2('veut'),n2('dix'),n2('sauts'),n2('en'),n2('tout'),n2('mais'),n2('son'),n2('programme'),n2('dit')]),phraseE(`répète 5 fois, 3 sauts.`,[n2('répète'),n2('cinq'),n2('fois'),n2('trois'),n2('sauts',2)]),phraseE(`Quel programme est juste${NBSP}?`,[n2('Quel'),n2('programme',2),n2('est'),n2('juste')])],
