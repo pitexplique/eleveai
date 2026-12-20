@@ -114,18 +114,18 @@ FILMS['placer-point']=function(outils){
       if(T>=tv){ c.strokeStyle=`rgba(240,101,149,${.5+.4*Math.sin(T*8)})`; c.lineWidth=16; c.beginPath(); c.moveTo(QX,QY); c.lineTo(QX,QY-6.4*QS); c.stroke(); }
       flecheSR104P(c,QX,QY,...cq(0,4),'#69db7c',pr(T,t4),8); if(T>=t4+.7) planeteSR104P(c,...cq(0,4),QS*.55); /* 19/12 : plus petite, la graduation 4 reste lisible */
       et(n2('planète'),`planète : (0${NBSP};${NBSP}4)`,200,50,40,ROSE,{lueur:1,maxW:600});
-      if(rep){ et(t0,['→ 0 : je ne','bouge pas'],420,200,30,ORANGE,{maxW:190}); if(T>=t4) et(t4,'↑ 4',QX+.75*QS,QY-2*QS,30,VERT);
-        if(T>=tv) et(tv,['axe','vertical'],420,340,32,ROSE,{lueur:1,maxW:190});
-        if(T>=p2("L'origine")) et(p2("L'origine"),[`origine :`,`(0${NBSP};${NBSP}0)`],420,480,30,BLEU,{maxW:190}); }
+      if(rep){ et(t0,['→ 0 : je ne','bouge pas'],410,200,30,ORANGE,{maxW:172}); if(T>=t4) et(t4,'↑ 4',QX+QS,QY-2*QS,30,VERT); /* corr-3b : « ↑ 4 » sur le croisement (1 ; 2), loin du trait vert */
+        if(T>=tv) et(tv,['axe','vertical'],410,340,32,ROSE,{lueur:1,maxW:172});
+        if(T>=p2("L'origine")) et(p2("L'origine"),[`origine :`,`(0${NBSP};${NBSP}0)`],410,480,30,BLEU,{maxW:172}); }
     } else if(T>=q1){ const rep=T>=r1, t6=rep?p1('Six'):1e9, t1=rep?p1('un'):1e9, tf=rep?p1("c'est"):1e9; /* question 1 : la comète (6 ; 1) */
       fondCiel(c,640); repereSR104P(c,QX,QY,QS,6,6,CIEL);
       flecheSR104P(c,QX,QY,...cq(6,0),ORANGE,pr(T,t6),8); flecheSR104P(c,...cq(6,0),...cq(6,1),'#69db7c',pr(T,t1),8);
-      const coulF=T>=tf?ROSE:VIOLET; pointSR104P(c,...cq(1,6),VIOLET,'E',26,-6); pointSR104P(c,...cq(6,1),coulF,'F',30,-26); pointSR104P(c,...cq(6,6),VIOLET,'G',-30,-6);
+      const coulF=T>=tf?ROSE:VIOLET; pointSR104P(c,...cq(1,6),VIOLET,'E',34,-34); pointSR104P(c,...cq(6,1),coulF,'F',38,-34); pointSR104P(c,...cq(6,6),VIOLET,'G',-34,-34); /* corr-3b (20/12) : lettres écartées de leur point */
       if(T>=tf) cometeSR104P(c,...cq(6,1),QS*1.3);
       et(n1('comète'),`comète : (6${NBSP};${NBSP}1)`,200,50,40,ROSE,{lueur:1,maxW:600});
-      if(rep){ if(T>=t6) et(t6,'→ 6',QX+3*QS,QY-.55*QS,30,ORANGE); if(T>=t1) et(t1,'↑ 1',QX+6.6*QS,QY-.5*QS,28,VERT,{maxW:190});
-        if(T>=p1("l'ordre")) et(p1("l'ordre"),[`E (1${NBSP};${NBSP}6) :`,'ordre inversé'],420,340,28,ROUGE,{maxW:190});
-        if(T>=p1('trop')) et(p1('trop'),['G : trop','haut'],420,450,30,ROUGE,{maxW:190}); }
+      if(rep){ if(T>=t6) et(t6,'→ 6',QX+3*QS,QY+1.12*QS,27,ORANGE); if(T>=t1) et(t1,'↑ 1',QX+7.0*QS,QY-.75*QS,28,VERT,{maxW:190}); /* corr-3b : « → 6 » sous les nombres, loin de la flèche ; « ↑ 1 » loin du trait vert, de la pointe de l'axe et de la comète */
+        if(T>=p1("l'ordre")) et(p1("l'ordre"),[`E (1${NBSP};${NBSP}6) :`,'ordre','inversé'],410,330,28,ROUGE,{maxW:172}); /* corr-3b : loin du bord du tableau */
+        if(T>=p1('trop')) et(p1('trop'),['G : trop','haut'],410,460,30,ROUGE,{maxW:172}); }
     } else if(T>=l1){ fondCiel(c,1300); repereSR104P(c,X0,Y0,S,7,6,CIEL); const E=pt(2,5);
       if(T>=l3){ etoileSR104P(c,...E,30); c.save(); c.setLineDash([10,9]); c.strokeStyle='#ffd43b'; c.lineWidth=4; c.beginPath(); c.moveTo(E[0],E[1]+30); c.lineTo(E[0],Y0); c.moveTo(E[0]-30,E[1]); c.lineTo(X0,E[1]); c.stroke(); c.restore();
         const t2=m3('deux'), t5=m3('cinq'); c.lineWidth=5; c.strokeStyle=ROSE; if(T>=t2){ c.beginPath(); c.arc(E[0],Y0+S*.4,24,0,7); c.stroke(); } if(T>=t5){ c.beginPath(); c.arc(X0-S*.36,E[1],24,0,7); c.stroke(); }
