@@ -53,7 +53,7 @@ FILMS['associer']=function(outils){
   function noeud(c,x,y){ c.save(); c.fillStyle='#868e96'; c.beginPath(); c.arc(x,y,8,0,7); c.fill(); c.restore(); }
 
   /* la question : les ballons en haut, sous la guirlande ; les ficelles, en biais, attachées au bord de la table ; le gâteau à gauche, entre deux ficelles (le ballon jaune s'envole sans passer devant) */
-  const QB=[['rouge',3,180,330,120],['jaune',5,540,330,700],['bleu',6,900,330,1000]], GX=360;
+  const QB=[['rouge',3,180,378,120],['jaune',5,540,378,700],['bleu',6,900,378,1000]], GX=360;   /* relecture 4 : ballons descendus (le haut était à y 190, hors zone sûre) */
 
   /* la couronne en papier, en 3D, sur la tête : elle suit chaque mouvement */
   if(!window.couronneMS){ const g=new THREE.Group(), mat=toon(0xffd43b,{side:THREE.DoubleSide});
