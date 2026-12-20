@@ -4,7 +4,7 @@
    Question : deux trottinettes ; cartes à points VERTE (4) à gauche, orange (3) au milieu, violette (2) à droite → la verte. 12 s de silence. */
 FILMS['pb-groupement']=function(){
   const YG=930, R=82, BX=[826,1250,1674], BC=['#e03131','#1c7ed6','#f59f00'];
-  const TG=650, R2=72, TX=[920,1420], TC=['#7048e8','#2f9e44'], CX=[800,1240,1680], CY=842, CS=225;
+  const PSAM=[1805], PPOMPE=[1676,450], TG=650, R2=72, TX=[920,1420], TC=['#7048e8','#2f9e44'], CX=[800,1240,1680], CY=842, CS=225;
   const K=kitMS({'00-accroche':10.845,'01-un-velo':9.112,'02-trois-velos':16.119,'03-question':12.607,'03b-reponse':17.269,'04-jeu':16.131},
     {atelier:decorAtelier,atelierQ:decorAtelierQ,maison:decorMaison},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,un,trois]=K.t;
@@ -22,16 +22,16 @@ FILMS['pb-groupement']=function(){
     c.save(); c.fillStyle='#fff'; c.strokeStyle='#5c7080'; c.lineWidth=8; c.beginPath(); c.roundRect(700,90,560,330,16); c.fill(); c.stroke();
     c.beginPath(); c.rect(722,112,516,286); c.clip(); c.fillStyle='#bfe6fb'; c.fillRect(700,90,560,330); nuageMS(c,1000,200,.8); c.fillStyle='#8fd07f'; c.beginPath(); c.ellipse(900,398,260,70,0,Math.PI,0); c.fill(); c.restore();
     c.fillStyle='#5c7080'; c.fillRect(976,90,8,330); }
-  function comptoir(c,x0){ c.save(); c.fillStyle='#e8c99c'; c.strokeStyle='#9c6b3a'; c.lineWidth=7; c.beginPath(); c.roundRect(x0,560,1960-x0,40,8); c.fill(); c.stroke();
-    c.fillStyle='#dcb886'; c.beginPath(); c.roundRect(x0+20,600,1920-x0,340,4); c.fill(); c.stroke(); c.restore(); }
+  function comptoir(c,x0,y=560){ c.save(); c.fillStyle='#e8c99c'; c.strokeStyle='#9c6b3a'; c.lineWidth=7; c.beginPath(); c.roundRect(x0,y,1960-x0,40,8); c.fill(); c.stroke();
+    c.fillStyle='#dcb886'; c.beginPath(); c.roundRect(x0+20,y+40,1920-x0,900-y,4); c.fill(); c.stroke(); c.restore(); }
   function decorAtelier(c){ mur(c); comptoir(c,1430); plancherMS(c,940,'#b7bcc2','#8d949b'); }
-  function decorAtelierQ(c){ mur(c,false); comptoir(c,1730); plancherMS(c,940,'#b7bcc2','#8d949b'); }
+  function decorAtelierQ(c){ mur(c,false); comptoir(c,1720,640); plancherMS(c,940,'#b7bcc2','#8d949b'); }
   function decorMaison(c){ chambreMS(c,{sol:700,fenetre:[1250,150,420,300]}); }
 
   /* Sam, le réparateur : un buste derrière le comptoir, la casquette */
-  function sam(c,x,s=.78){ personneMS(c,x,600,s,{coul:'#1971c2',peau:'#c68642',chev:'#212529',coupe:'court'});
-    c.save(); c.fillStyle='#e03131'; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=5; c.beginPath(); c.arc(x,600-330*s,92*s,Math.PI,0); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.roundRect(x-10*s,600-340*s,130*s,24*s,10*s); c.fill(); c.stroke(); c.restore(); }
+  function sam(c,x,s=.78,yb=600){ personneMS(c,x,yb,s,{coul:'#1971c2',peau:'#c68642',chev:'#212529',coupe:'court'});
+    c.save(); c.fillStyle='#e03131'; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=5; c.beginPath(); c.arc(x,yb-330*s,92*s,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(x-10*s,yb-340*s,130*s,24*s,10*s); c.fill(); c.stroke(); c.restore(); }
   /* la pompe à vélo, debout : (x, yBas) le pied */
   function pompe(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.strokeStyle='#343a40'; c.lineWidth=5;
     c.fillStyle='#495057'; c.beginPath(); c.roundRect(-46,-14,92,14,5); c.fill(); c.stroke(); c.fillStyle='#fab005'; c.beginPath(); c.roundRect(-16,-190,32,178,10); c.fill(); c.stroke();
@@ -87,7 +87,10 @@ FILMS['pb-groupement']=function(){
       if(T<acc+4) ceintureMS(fond,1240,1012,.7);
       K.nuit(T); return; }
     /* la question : deux trottinettes, trois cartes à points */
-    K.debut('atelierQ'); sam(fond,1850,.7); const R2b=T>=r;
+    K.debut('atelierQ'); sam(fond,PSAM[0],.82,640); const R2b=T>=r;
+    /* la pompe, dans la main de Sam */
+    pompe(fond,PPOMPE[0],TG,.8); fond.save(); fond.lineCap='round'; fond.strokeStyle='rgba(0,0,0,.45)'; fond.lineWidth=40; fond.beginPath(); fond.moveTo(PSAM[0]-60,560); fond.quadraticCurveTo(PSAM[0]-90,470,PPOMPE[0]+8,PPOMPE[1]); fond.stroke(); fond.strokeStyle='#1971c2'; fond.lineWidth=32; fond.stroke();
+    fond.fillStyle='#c68642'; fond.strokeStyle='#6b432a'; fond.lineWidth=5; fond.beginPath(); fond.arc(PPOMPE[0]+4,PPOMPE[1],22,0,7); fond.fill(); fond.stroke(); fond.restore();
     let LR=[[0,0],[0,0]], LT=[0,0], n=0, lc=0;
     if(!R2b){ LT=[luMS(T,tTrottQ-.3,tChaqueQ+1),luMS(T,tTrottQ,tChaqueQ+1)]; const l=luMS(T,tDeuxQ-.3,tCombienQ+.4)*.7; LR=[[l,l],[l,l]]; }
     else { const ti=[tDR1,tDR1+.45,tDR2,tDR2+.45]; LT=[luMS(T,tT1-.3,tT2-.3),luMS(T,tT2-.3,tQuatreR-.3)]; LR=[0,1].map(b=>[allume(T,ti[2*b]),allume(T,ti[2*b+1])]);
@@ -97,8 +100,8 @@ FILMS['pb-groupement']=function(){
       if(pa>0) lueurMS(fond,CX[i],CY,CS*.85,CS*.85,pa); cartePointsMS(fond,CX[i],CY,CS,k,co,{lueur:lu}); });
     if(R2b) carteMain(dev,n,lc);
     /* Pschitt, pschitt : la pompe de Sam gonfle la dernière roue */
-    if(R2b&&T>=tPsch-.6){ const z=entreE(T,tPsch-.6,tPsch-.2); dev.save(); dev.globalAlpha=z; pompe(dev,1700,TG+4,.9);
-      dev.strokeStyle='#343a40'; dev.lineWidth=7; dev.beginPath(); dev.moveTo(1700,TG-196); dev.quadraticCurveTo(1690,TG-150,TX[1]+150,TG-R2-20); dev.stroke();
+    if(R2b&&T>=tPsch-.6){ const z=entreE(T,tPsch-.6,tPsch-.2); dev.save(); dev.globalAlpha=z; 
+      dev.strokeStyle='#343a40'; dev.lineWidth=7; dev.beginPath(); dev.moveTo(PPOMPE[0]-14,TG-8); dev.quadraticCurveTo(PPOMPE[0]-30,TG-40,TX[1]+150,TG-R2-20); dev.stroke();
       for(const tp of [tPsch,tPsch2]){ const u=entreE(T,tp-.1,tp+.7); if(u>0&&u<1){ dev.strokeStyle=`rgba(255,255,255,${1-u})`; dev.lineWidth=7; for(const a of [-.9,-.4,.1]){ dev.beginPath(); dev.arc(TX[1]+150,TG-R2-20,40+u*60,a-.2,a+.2); dev.stroke(); } } }
       dev.restore(); }
     K.nuit(T); }
