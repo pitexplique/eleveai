@@ -147,7 +147,7 @@ FILMS['proprietes-symetrie']=function(outils){
   const questions=[
     question('04-question','04b-reponse','A',[phraseE('La nacelle est à 12 m au\u2011dessus du lac.',[n1('La'),n1('nacelle'),n1('est'),n1('à'),n1('douze'),n1('mètres'),n1('au-dessus'),n1('du'),n1('lac')]),phraseE(`À quelle profondeur voit-on son reflet${NBSP}?`,[n1('à',2),n1('quelle'),n1('profondeur'),n1('voit-on'),n1('son'),n1('reflet')])],
       [`<span class="deux">12 m sous l'eau</span>`,`<span class="deux">24 m sous l'eau</span>`,`<span class="deux">6 m sous l'eau</span>`],
-      [phraseE(`même distance de l'axe :`,[p1('même'),p1('distance'),p1('de'),p1("l'axe"),p1("l'axe")]),phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres'),p1('mètres'),p1('mètres')])]),
+      [phraseE(`même distance`,[p1('même'),p1('distance')]),phraseE(`de l'axe :`,[p1('de'),p1("l'axe"),p1("l'axe")]), /* corr-3b : « l'axe : » n'est plus seul sur sa ligne */phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres'),p1('mètres'),p1('mètres')])]),
     question('05-question','05b-reponse','B',[phraseE('Dans le reflet,',[n2('Dans'),n2('le'),n2('reflet')]),phraseE(`que garde la symétrie${NBSP}?`,[n2('que'),n2('garde'),n2('garde'),n2('garde')])],
       [`<span class="deux">le haut reste${NBSP}en${NBSP}haut</span>`,`<span class="deux">les longueurs et${NBSP}les${NBSP}angles</span>`,`<span class="deux">rien, tout${NBSP}est${NBSP}changé</span>`], /* corr-3b : plus de mot seul sur sa ligne */
       [phraseE('les longueurs',[p2('Les'),p2('longueurs')]),phraseE('et les angles',[p2('et'),p2('les',2),p2('angles')]),phraseE('mais le reflet',[p2('Mais'),p2('le'),p2('reflet')]),phraseE(`est à l'envers`,[p2('est'),p2('à'),p2("l'envers")])])
