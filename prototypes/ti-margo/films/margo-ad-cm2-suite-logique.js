@@ -72,7 +72,7 @@ function blocAD114(c,T,t,x,y,w,txt,coul='#4263eb',taille=40){ if(T<t) return; c.
 function pisteAD114(c){ c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); c.fillStyle='#dee2e6'; c.beginPath(); c.moveTo(0,260); c.lineTo(220,90); c.lineTo(420,230); c.lineTo(640,60); c.lineTo(860,210); c.lineTo(1056,110); c.lineTo(1056,720); c.lineTo(0,720); c.fill();
   c.fillStyle='#fff'; c.beginPath(); c.moveTo(220,90); c.lineTo(270,130); c.lineTo(180,122); c.fill(); c.beginPath(); c.moveTo(640,60); c.lineTo(700,105); c.lineTo(590,100); c.fill(); c.fillStyle='#f8f9fa'; c.fillRect(0,300,1056,420); }
 /* UN PIQUET DE SLALOM, pied (x, y), hauteur h ; coul = null → « ? » */
-function piquetAD114(c,x,y,h,coul,lueur=0){ c.save(); if(lueur){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.arc(x,y-h*.6,h*.55,0,7); c.fill(); }
+function piquetAD114(c,x,y,h,coul,lueur=0){ c.save(); if(lueur){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.roundRect(x-h*.18-7,y-h-7,h*.5+14,h+14,12); c.fill(); } /* corr-3 (20/12) : halo serré autour du piquet, il ne mord plus le voisin */
   if(!coul){ c.strokeStyle='#868e96'; c.lineWidth=4; c.setLineDash([10,8]); c.strokeRect(x-h*.18,y-h,h*.5,h); c.setLineDash([]); c.fillStyle='#c2255c'; c.font=`800 ${h*.5}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText('?',x+h*.07,y-h*.5); c.restore(); return; }
   c.fillStyle='#495057'; c.fillRect(x-4,y-h,8,h); c.fillStyle=coul; c.beginPath(); c.moveTo(x+4,y-h); c.lineTo(x+h*.32,y-h*.82); c.lineTo(x+4,y-h*.64); c.closePath(); c.fill();
   c.fillRect(x-6,y-h,12,h*.5); c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.ellipse(x,y,h*.12,h*.04,0,0,7); c.fill(); c.restore(); }
@@ -96,7 +96,7 @@ FILMS['suite-logique']=function(outils){
   const finTitre=m0('slalom')-.08, tB=lettre('01b-reponse','A');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
-  const RG='#e03131', BL='#1c7ed6', motif=i=>i%3===0?RG:BL, X=i=>50+i*76;
+  const RG='#e03131', BL='#1c7ed6', motif=i=>i%3===0?RG:BL, X=i=>50+i*76+(i>=12?28:0); /* corr-3 : le 13e un peu à l'écart */
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD114(c,T,t,txt,x,y,taille,coul,o);
     pisteAD114(c);
     if(T<q){ const ts=[m0('rouge'),m0('bleu'),m0('bleu',2),m0('rouge',2),m0('bleu',3),m0('bleu',4)];
@@ -104,10 +104,10 @@ FILMS['suite-logique']=function(outils){
       et(m0('motif'),`un motif${NBSP}!`,528,640,48,BLEU,{maxW:900}); tab.maj(); return; }
     const n=12, rep=T>=r;
     for(let i=0;i<n;i++){ piquetAD114(c,X(i),470,150,motif(i)); }
-    c.fillStyle='#343a40'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; for(let i=0;i<13;i++) c.fillText(String(i+1),X(i)+8,505);
+    c.fillStyle='#343a40'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; for(let i=0;i<(T<com?13:12);i++) c.fillText(String(i+1),X(i)+8,505); /* corr-3 : « À toi » = 12 piquets, graduation jusqu'à 12 */
     if(T<com){
       if(!rep){ piquetAD114(c,X(12),470,150,null,T>=mq('treizième')); et(mq('treizième'),`piquet n°${NBSP}13 : ?`,528,620,50,ROSE,{lueur:1,maxW:900}); }
-      else { const a=mr('Quatre'), b=mr('douze'); for(let k=0;k<4;k++){ if(T<a+(b-a)*k/4) continue; c.strokeStyle=ORANGE; c.lineWidth=5; c.beginPath(); c.roundRect(X(3*k)-30,290,3*78-6,240,16); c.stroke(); }
+      else { const a=mr('Quatre'), b=mr('douze'); for(let k=0;k<4;k++){ if(T<a+(b-a)*k/4) continue; c.strokeStyle=ORANGE; c.lineWidth=5; c.beginPath(); c.roundRect(X(3*k)-32,290,244,240,16); c.stroke(); }
         if(T>=b) et(b,`4 motifs = 12 piquets`,528,600,46,ORANGE,{maxW:900});
         const ok=T>=mr('rouge'); piquetAD114(c,X(12),470,150,ok?RG:null,ok); if(ok) et(mr('rouge'),`n°${NBSP}13 : rouge`,528,680,46,ROSE,{lueur:1,fond:'#fff',maxW:900});
         if(T>=mr('file')) et(mr('file'),`je file${NBSP}!`,528,200,48,VERT); }
