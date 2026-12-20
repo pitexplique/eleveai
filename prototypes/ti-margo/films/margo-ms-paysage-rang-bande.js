@@ -4,8 +4,8 @@
    Question : 1 2 3 4 _ 6 vers la cabane ; cartons rouge (2) à gauche, BLEU (5) au milieu, jaune (4) à droite → le bleu. 12 s de silence.
    Seul film du lot avec des chiffres écrits : chacun apparaît quand il est dit. */
 FILMS['rang-bande']=function(){
-  const DX=[670,898,1126,1354,1582,1810], DY=925, DW=200, DH=160;
-  const QX=[600,805,1010,1215,1420,1625], QY=610, QW=190, QH=145, CX=[800,1150,1500], CY=900, CART=[['#e03131',2],['#1c7ed6',5],['#fab005',4]];
+  const DX=[700,918,1136,1354,1572,1790], DY=925, DW=186, DH=160;   /* (20/12, relecture 4) les dalles loin de la queue et du bord droit */
+  const QX=[680,875,1070,1265,1460,1655], QY=650, QW=175, QH=145, CX=[800,1150,1500], CY=900, CART=[['#e03131',2],['#1c7ed6',5],['#fab005',4]];
   const K=kitMS({'00-accroche':10.701,'01-ordre':14.998,'02-manque':17.976,'03-question':14.714,'03b-reponse':17.612,'04-jeu':17.49},
     {jardin:decorJardin,cabane:decorCabane,chambre:decorChambre},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,ord,man]=K.t;
@@ -24,21 +24,22 @@ FILMS['rang-bande']=function(){
     c.strokeStyle='#40c057'; c.lineWidth=4; for(let k=0;k<34;k++){ const x=30+(k*233)%1880, yy=y+60+(k*97)%(1000-y); c.beginPath(); c.moveTo(x-8,yy-12); c.lineTo(x,yy); c.lineTo(x+8,yy-12); c.stroke(); } }
   function fleurs(c,L){ for(const [x,y,k] of L){ c.strokeStyle='#2b8a3e'; c.lineWidth=5; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+50); c.stroke(); c.fillStyle=k; for(let a=0;a<5;a++){ c.beginPath(); c.arc(x+Math.cos(a*1.26)*14,y+Math.sin(a*1.26)*14,11,0,7); c.fill(); } c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); } }
   function haie(c,y){ c.fillStyle='#2f9e44'; for(let x=0;x<1960;x+=90){ c.beginPath(); c.arc(x,y,70,Math.PI,0); c.fill(); } c.fillRect(0,y,1920,40); }
-  function decorJardin(c){ ciel(c,520); nuageMS(c,800,120,.7); nuageMS(c,1500,170,.5); haie(c,520); pelouse(c,550); fleurs(c,[[560,620,'#f783ac'],[1880,640,'#ffa94d'],[1200,630,'#b197fc'],[760,660,'#f783ac'],[1500,650,'#74c0fc']]);
+  function decorJardin(c){ ciel(c,520); nuageMS(c,800,120,.7); nuageMS(c,1500,255,.5); haie(c,520); pelouse(c,550); fleurs(c,[[620,600,'#f783ac'],[1875,600,'#ffa94d'],[1200,595,'#b197fc'],[780,610,'#f783ac'],[1500,600,'#74c0fc']]);   /* (relecture 4) nuage et fleurs hors des bandeaux de la miniature */
     /* le pot de peinture blanche, posé dans l'herbe */
     c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.roundRect(395,968,100,90,10); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.ellipse(445,970,50,15,0,0,7); c.fill(); c.stroke();
     c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.arc(445,970,49,Math.PI,0); c.stroke(); c.restore(); }
   function decorCabane(c){ ciel(c,470); nuageMS(c,900,110,.6); haie(c,470); pelouse(c,500);
     /* la cabane de jardin, au bout du chemin */
-    c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; c.beginPath(); c.roundRect(1730,420,200,280,6); c.fill(); c.stroke();
-    c.fillStyle='#2f9e44'; c.beginPath(); c.moveTo(1700,430); c.lineTo(1830,300); c.lineTo(1960,430); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(1770,520,100,180,6); c.fill(); c.stroke(); c.restore(); fleurs(c,[[520,560,'#ffa94d'],[1690,760,'#f783ac']]); }
+    c.save(); c.lineJoin='round'; /* (20/12, relecture 4) la cabane entière dans l'image, au-dessus du bout du chemin */
+    c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; c.beginPath(); c.roundRect(1765,400,120,200,6); c.fill(); c.stroke();
+    c.fillStyle='#2f9e44'; c.beginPath(); c.moveTo(1742,410); c.lineTo(1825,300); c.lineTo(1900,410); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(1795,470,60,130,6); c.fill(); c.stroke(); c.restore(); fleurs(c,[[1500,505,'#ffa94d'],[1830,800,'#f783ac']]); }
   function decorChambre(c){ chambreMS(c,{sol:600,fenetre:[1450,110,360,280]}); }
 
   /* ---------- une dalle de pierre ; n = son chiffre (u = la part peinte) ---------- */
   function dalle(c,x,y,w,h,{n=0,u=1,l=0,pale=0,pinceau=false}={}){ if(pale>0) haloMS(c,cc=>cc.roundRect(x-w/2,y-h/2,w,h,30),pale,{pale:true}); if(l>0){ lueurMS(c,x,y,w*.75,h*.8,l*.8); haloMS(c,cc=>cc.roundRect(x-w/2,y-h/2,w,h,30),l*.9,{ep:20}); }
-    c.save(); c.fillStyle='#868e96'; c.beginPath(); c.roundRect(x-w/2,y-h/2+10,w,h,30); c.fill(); c.fillStyle='#ced4da'; c.strokeStyle='#6c757d'; c.lineWidth=6; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,30); c.fill(); c.stroke();
-    c.fillStyle='rgba(134,142,150,.35)'; for(const [a,b,rr] of [[-.3,-.2,9],[.32,.25,7],[.1,-.3,5]]){ c.beginPath(); c.arc(x+a*w,y+b*h,rr,0,7); c.fill(); } c.restore();
+    c.save(); c.fillStyle='#495057'; c.beginPath(); c.roundRect(x-w/2,y-h/2+10,w,h,30); c.fill(); c.fillStyle='#7c858d'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,30); c.fill(); c.stroke();
+    c.fillStyle='rgba(73,80,87,.35)'; for(const [a,b,rr] of [[-.3,-.2,9],[.32,.25,7],[.1,-.3,5]]){ c.beginPath(); c.arc(x+a*w,y+b*h,rr,0,7); c.fill(); } c.restore();
     if(n&&u>0){ const bout=chiffreCH(c,n,x,y,h*.74,'#fff',{u,ep:.17}); if(pinceau&&u<1&&bout) pinceauMS(c,...bout); } }
   function pinceauMS(c,x,y){ c.save(); c.translate(x,y); c.rotate(-.7); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(0,-16,11,20,0,0,7); c.fill(); c.stroke();
     c.fillStyle='#adb5bd'; c.fillRect(-9,-50,18,22); c.strokeRect(-9,-50,18,22); c.fillStyle='#e8590c'; c.beginPath(); c.roundRect(-7,-150,14,102,6); c.fill(); c.stroke(); c.restore(); }
@@ -59,7 +60,7 @@ FILMS['rang-bande']=function(){
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
-      for(let k=0;k<6;k++){ const z=entreE(T,tFeuilles-.6+k*.18,tFeuilles+k*.18); if(z<=0) continue; const x=620+k*225, saut=tSaute+k*.35, l=Math.max(luMS(T,tOrdreJ-.3+k*.12,tOrdreJ+.7+k*.12)*.6,luMS(T,saut-.1,saut+.35,.2)*.9);
+      for(let k=0;k<6;k++){ const z=entreE(T,tFeuilles-.6+k*.18,tFeuilles+k*.18); if(z<=0) continue; const x=720+k*215, saut=tSaute+k*.35, l=Math.max(luMS(T,tOrdreJ-.3+k*.12,tOrdreJ+.7+k*.12)*.6,luMS(T,saut-.1,saut+.35,.2)*.9);
         if(l>0) lueurMS(fond,x,860,120,90,l); fond.save(); fond.globalAlpha=z; fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=5; fond.beginPath(); fond.roundRect(x-85,800,170,124,8); fond.fill(); fond.stroke();
         chiffreCH(fond,k+1,x,862,96,'#343a40',{ep:.16,ombre:false}); fond.restore(); }
       K.nuit(T); return; }
