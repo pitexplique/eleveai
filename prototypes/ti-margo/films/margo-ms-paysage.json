@@ -14,6 +14,13 @@
     "donner": "07",
     "doigts": "08",
     "associer": "09",
-    "chiffres": "10"
+    "chiffres": "10",
+    "plus-moins": "11",
+    "comparer-compter": "12",
+    "meme": "13",
+    "comptine-apres": "14",
+    "un-de-plus": "15",
+    "composer": "16",
+    "decomposer": "17"
   }
 }

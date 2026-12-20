@@ -113,7 +113,7 @@ function miniMS(t,html,{x=640,w=1240,y=30,fs=100,bas=44,px=x,pw=w}={}){ window.t
 function posPointsMS(x,y,s,n){ const a=s*.29, P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[-1,1],[1,-1],[1,1]],5:[[-1,-1],[-1,1],[0,0],[1,-1],[1,1]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[n]; return P.map(([i,j])=>[x+i*a,y+j*a]); }
 /* des points ronds : L(k) = la lumière du point k (0 → 1) */
 function pointsMS(c,x,y,s,n,{pt='#fff',bord='#343a40',L=()=>0}={}){ const r=s*.095; posPointsMS(x,y,s,n).forEach(([a,b],k)=>{ const l=L(k); if(l>0) lueurMS(c,a,b,r*2.4,r*2.4,l); c.save(); c.translate(a,b); c.scale(1+.18*Math.min(1,l),1+.18*Math.min(1,l)); c.fillStyle=pt; c.strokeStyle=bord; c.lineWidth=Math.max(3,s*.018); c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke(); c.restore(); }); }
-const DE_MS={bleu:['#4dabf7','#1864ab','#1c7ed6'],rouge:['#ff6b6b','#c92a2a','#e03131'],jaune:['#ffd43b','#e67700','#fab005'],vert:['#69db7c','#2b8a3e','#40c057'],blanc:['#ffffff','#868e96','#dee2e6']};
+const DE_MS={bleu:['#4dabf7','#1864ab','#1c7ed6'],rouge:['#ff6b6b','#c92a2a','#e03131'],jaune:['#ffd43b','#e67700','#fab005'],vert:['#69db7c','#2b8a3e','#40c057'],blanc:['#ffffff','#868e96','#dee2e6'],orange:['#ffa94d','#d9480f','#fd7e14'],violet:['#b197fc','#5f3dc4','#7950f2'],rose:['#faa2c1','#c2255c','#e64980']};  /* orange, violet, rose : lot 2 (20/12) */
 /* un gros dé en mousse : (x, y) = le centre de la face, s = son côté ; a = l'angle (il roule) ; n = 0 : face sans point */
 function deMS(c,x,y,s,coul,n,{a=0,L=()=>0,lueur=0,pt}={}){ const [cl,cf,cm]=DE_MS[coul], e=s*.2; if(lueur>0) lueurMS(c,x,y,s*.95,s*.95,lueur);
   c.save(); c.translate(x,y); c.rotate(a); c.lineJoin='round'; c.lineWidth=Math.max(4,s*.025); c.strokeStyle=cf;
