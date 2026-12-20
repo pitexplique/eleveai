@@ -192592,6 +192592,326 @@
         "histoire-geographie",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-ad-cm2-convertir-durees-short",
+      "pas_avant": "2029-03-27",
+      "notionId": "duree",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "duree_convertir",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-convertir-durees",
+      "fichier": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-short.mp4",
+      "miniature": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-short-miniature.png",
+      "titre": "La tortue géante : convertir des durées — CM2 #Shorts",
+      "accroche": "Les tortues géantes vivent très longtemps : celle-ci a 150 ans !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'heures y a-t-il dans une semaine ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_convertir&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm2",
+      "tags": [
+        "convertir des durées",
+        "secondes",
+        "minutes",
+        "heures",
+        "siècle",
+        "demi-heure",
+        "pilote de course",
+        "circuit",
+        "chronomètre",
+        "tortue géante",
+        "durées",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Les tortues géantes vivent très longtemps : celle-ci a 150 ans ! 150 ans, combien de siècles est-ce ?",
+          "choix": [
+            "15 siècles",
+            "1 siècle et 50 ans",
+            "1 siècle et 5 ans"
+          ],
+          "reponse": 1,
+          "explication": "1 siècle, c'est 100 ans. 150 = 100 + 50 : 1 siècle et 50 ans, un siècle et demi. A lit 15 siècles dans 150, et C oublie le zéro de 50 !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-calculer-duree",
+      "pas_avant": "2029-03-28",
+      "notionId": "duree",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "duree_calculer",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-paysage-miniature.png",
+      "titre": "Le concert de la pianiste : calculer une durée — Ti Margo — épisode 110 · Maths CM2",
+      "accroche": "Lou est pianiste. Ce soir, elle donne un concert. Il commence à 20 h 45.\n\nDans cette vidéo :\n• pour calculer une durée, je passe par l'heure ronde : de 20 h 45 à 21 h, 15 min\n• puis de 21 h à 22 h 10 : 1 h 10 min\n• j'ajoute les morceaux : le concert dure 1 h 25 min ; une heure, c'est 60 minutes, jamais 100\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_calculer&display=simple\n\n🦎 Épisode 110 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le concert de la pianiste"
+        ],
+        [
+          "00:10",
+          "Passer par l'heure ronde"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer une durée",
+        "heure ronde",
+        "heures et minutes",
+        "horaires",
+        "pianiste",
+        "concert",
+        "piano",
+        "tennis",
+        "match de tennis",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "L'après-midi, Lou répète de 14 h 40 à 16 h 15. Combien de temps répète-t-elle ?",
+          "choix": [
+            "2 h 25 min",
+            "1 h 35 min",
+            "1 h 75 min"
+          ],
+          "reponse": 1,
+          "explication": "De 14 h 40 à 15 h : 20 minutes. Puis 1 h 15 jusqu'à 16 h 15. 20 minutes plus 1 h 15 : 1 h 35 min. A a soustrait les minutes à l'envers, et C oublie qu'une heure n'a que 60 minutes !"
+        },
+        {
+          "t": "01:26",
+          "question": "Un morceau commence à 21 h 50, et dure 18 minutes. À quelle heure finit-il ?",
+          "choix": [
+            "22 h 08",
+            "21 h 68",
+            "22 h 18"
+          ],
+          "reponse": 0,
+          "explication": "10 minutes pour arriver à 22 h, puis encore 8 : 22 h 08. B oublie qu'après 59 minutes, on passe à l'heure suivante, et C ajoute 10 minutes de trop !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-durees-defi",
+      "pas_avant": "2029-03-30",
+      "notionId": "duree",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "duree_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-paysage-miniature.png",
+      "titre": "Le direct de la présentatrice : un défi de durées — Ti Margo — épisode 112 · Maths CM2",
+      "accroche": "Sonia est présentatrice de télévision. Ce soir, elle présente une grande émission en direct : elle prépare son planning à l'envers, en partant de la fin !\n\nDans cette vidéo :\n• dans un défi de durées : je note ce que je sais, je fais une frise du temps, je calcule, puis je vérifie\n• pour trouver un début, je remonte le temps : 23 h moins 2 h 30, 20 h 30 ; moins 45 min, 19 h 45\n• attention à minuit : après minuit, on repart de zéro\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_defi&display=simple\n\n🦎 Épisode 112 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le direct de la présentatrice"
+        ],
+        [
+          "00:14",
+          "La méthode du défi"
+        ],
+        [
+          "00:36",
+          "Remonter le temps"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de durées",
+        "frise du temps",
+        "remonter le temps",
+        "minuit",
+        "présentatrice",
+        "télévision",
+        "émission en direct",
+        "rugby",
+        "mi-temps",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Un autre soir, l'émission commence à 23 h 15, et dure 3 h 50. À quelle heure finit-elle ?",
+          "choix": [
+            "3 h 05 du matin",
+            "27 h 05",
+            "2 h 05 du matin"
+          ],
+          "reponse": 0,
+          "explication": "45 minutes jusqu'à minuit. Il reste 3 h 05 : l'émission finit à 3 h 05 du matin. B oublie qu'après minuit, on repart de zéro, et C oublie l'heure cachée dans 65 minutes !"
+        },
+        {
+          "t": "01:35",
+          "question": "Le tournage commence à 16 h 30. Avant, il faut 1 h 15 pour le décor, et 50 minutes pour le maquillage. À quelle heure l'équipe doit-elle commencer ?",
+          "choix": [
+            "15 h 15",
+            "18 h 35",
+            "14 h 25"
+          ],
+          "reponse": 2,
+          "explication": "1 h 15 plus 50 minutes : 2 h 05. 16 h 30 moins 2 h : 14 h 30. Moins 5 minutes : 14 h 25. A oublie le maquillage, et B ajoute au lieu de remonter le temps !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-suite-logique",
+      "pas_avant": "2029-04-01",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_logique",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-paysage-miniature.png",
+      "titre": "Les éclats de la gardienne de phare : une suite logique — Ti Margo — épisode 114 · Maths CM2",
+      "accroche": "Eva est gardienne de phare. Chaque phare a sa façon de clignoter : une suite logique, un motif qui se répète !\n\nDans cette vidéo :\n• le motif « long, court, court » se répète toute la nuit\n• le motif a 3 éclats : les longs tombent aux éclats 1, 4, 7, de 3 en 3\n• une suite de nombres a une règle : 5, 12, 19, 26… j'ajoute 7 à chaque fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple\n\n🦎 Épisode 114 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les éclats de la gardienne de phare"
+        ],
+        [
+          "00:11",
+          "Le motif qui se répète"
+        ],
+        [
+          "00:23",
+          "Compter de 3 en 3"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suite logique",
+        "motif",
+        "règle",
+        "suite de nombres",
+        "algorithmique",
+        "gardienne de phare",
+        "phare",
+        "slalom",
+        "ski",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Le phare clignote avec le motif long, court, court, qui se répète. Comment est le 10e éclat ?",
+          "choix": [
+            "court",
+            "long",
+            "pas d'éclat"
+          ],
+          "reponse": 1,
+          "explication": "3 motifs font 9 éclats. Le 10e recommence le motif : long ! A, c'est le 9e éclat."
+        },
+        {
+          "t": "01:18",
+          "question": "Quel nombre vient après : 3, 7, 11, 15 ?",
+          "choix": [
+            "18",
+            "20",
+            "19"
+          ],
+          "reponse": 2,
+          "explication": "De 3 à 7, j'ajoute 4 ; de 7 à 11, encore 4. 15 + 4 = 19. A et B se trompent de règle !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
     }
   ]
 }

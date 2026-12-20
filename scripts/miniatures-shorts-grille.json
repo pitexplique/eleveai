@@ -12540,5 +12540,30 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ad-cm2-convertir-durees-short": {
+    "question": [
+      "La tortue géante :",
+      "150 ans"
+    ],
+    "accroche": "COMBIEN DE SIÈCLES ?",
+    "calcul": [
+      [
+        "15 siècles ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 siècle et 50 ans ?",
+        "jaune",
+        85
+      ],
+      [
+        "1 siècle et 5 ans ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

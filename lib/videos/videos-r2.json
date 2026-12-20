@@ -30417,5 +30417,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple"
+ },
+ "margo-ad-cm2-convertir-durees-short": {
+  "fichier": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-short.mp4",
+  "poster": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/109-cm2-convertir-durees/eleveai-maths-margo-ad-cm2-convertir-durees-short-miniature.vignette.webp",
+  "titre": "La tortue géante : convertir des durées — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_convertir&display=simple"
+ },
+ "margo-ad-cm2-calculer-duree": {
+  "fichier": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/110-cm2-calculer-duree/eleveai-maths-margo-ad-cm2-calculer-duree-paysage-miniature.vignette.webp",
+  "titre": "Le concert de la pianiste : calculer une durée — Ti Margo — épisode 110 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_calculer&display=simple"
+ },
+ "margo-ad-cm2-durees-defi": {
+  "fichier": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/112-cm2-durees-defi/eleveai-maths-margo-ad-cm2-durees-defi-paysage-miniature.vignette.webp",
+  "titre": "Le direct de la présentatrice : un défi de durées — Ti Margo — épisode 112 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_defi&display=simple"
+ },
+ "margo-ad-cm2-suite-logique": {
+  "fichier": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-paysage-miniature.vignette.webp",
+  "titre": "Les éclats de la gardienne de phare : une suite logique — Ti Margo — épisode 114 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple"
  }
 }
