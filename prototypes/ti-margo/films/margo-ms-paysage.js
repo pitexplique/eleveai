@@ -125,3 +125,55 @@ function deMS(c,x,y,s,coul,n,{a=0,L=()=>0,lueur=0,pt}={}){ const [cl,cf,cm]=DE_M
 function cartePointsMS(c,x,y,s,n,coul,{L=()=>0,lueur=0,allumes=n}={}){ const [cl,cf]=DE_MS[coul]; if(lueur>0) haloMS(c,cc=>cc.roundRect(x-s*.55,y-s*.55,s*1.1,s*1.1,s*.16),lueur);
   c.save(); c.fillStyle='#fff'; c.strokeStyle=cf; c.lineWidth=Math.max(6,s*.04); c.beginPath(); c.roundRect(x-s*.55,y-s*.55,s*1.1,s*1.1,s*.16); c.fill(); c.stroke(); c.restore();
   posPointsMS(x,y,s,n).forEach(([a,b],k)=>{ const l=L(k), r=s*.1; if(l>0) lueurMS(c,a,b,r*2.4,r*2.4,l); c.fillStyle=k<allumes?cl:'#f1f3f5'; c.strokeStyle=k<allumes?cf:'#ced4da'; c.lineWidth=Math.max(3,s*.02); c.beginPath(); c.arc(a,b,r,0,7); c.fill(); c.stroke(); }); }
+
+/* ---------- lot 1 (20/12) : les chiffres TRACÉS en traits, recopiés de films/margo-gs-paysage-chiffres.js (les mêmes que la GS) ----------
+   chiffreCH(c, n, x, y, h, couleur, {u, lueur:{nom du trait: 0 → 1}, ep}) ; 5 = « ventre » + « chapeau », 3 = « haut » + « bas », 6 = « tige » + « ventre » */
+const arcCH=(cx,cy,rx,ry,a0,a1,n=30)=>Array.from({length:n+1},(_,k)=>{ const a=a0+(a1-a0)*k/n; return [cx+rx*Math.cos(a),cy+ry*Math.sin(a)]; });
+function traitsCH(n){ const P=Math.PI;
+  switch(n){
+    case 0: return [{nom:'rond',p:arcCH(0,0,.27,.5,-P/2,-P/2-2*P)}];
+    case 1: return [{nom:'petit',p:[[-.19,-.28],[.06,-.5]]},{nom:'tige',p:[[.06,-.5],[.06,.5]]}];
+    case 2: return [{nom:'haut',p:[...arcCH(0,-.22,.26,.27,P*1.08,P*2.25),[-.27,.5]]},{nom:'bas',p:[[-.27,.5],[.3,.5]]}];
+    case 3: return [{nom:'haut',p:arcCH(0,-.25,.23,.25,-2.6,P/2)},{nom:'bas',p:arcCH(0,.25,.27,.25,-P/2,2.6)}];
+    case 4: return [{nom:'coin',p:[[.13,-.5],[-.3,.17],[.33,.17]]},{nom:'tige',p:[[.13,-.5],[.13,.5]]}];
+    case 5: return [{nom:'ventre',p:[[-.2,-.5],[-.22,0],...arcCH(0,.19,.27,.29,-2.5,2.55)]},{nom:'chapeau',p:[[-.2,-.5],[.28,-.5]]}];
+    case 6: return [{nom:'tige',p:arcCH(.22,.2,.48,.69,-1.72,-P)},{nom:'ventre',p:arcCH(0,.22,.26,.27,P,-P,40)}];
+    case 7: return [{nom:'plat',p:[[-.28,-.5],[.3,-.5]]},{nom:'descend',p:[[.3,-.5],[-.06,.5]]}];
+    case 8: return [{nom:'haut',p:arcCH(0,-.27,.2,.23,P/2,P/2+2*P,36)},{nom:'bas',p:arcCH(0,.23,.26,.27,-P/2,-P/2+2*P,40)}];
+    case 9: return traitsCH(6).reverse().map(t=>({nom:t.nom==='ventre'?'tete':'tige',p:t.p.map(([x,y])=>[-x,-y]).reverse()}));
+  } return []; }
+const lgCH=p=>{ let s=0; for(let i=1;i<p.length;i++) s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]); return s; };
+/* Les traits d'un nombre de 1 à 10 (10 = un 1 et un 0 côte à côte), décalés */
+function traitsNbCH(n){ if(n!==10) return traitsCH(n).map(t=>({...t,lu:t.nom}));
+  return [...traitsCH(1).map(t=>({...t,lu:'un',p:t.p.map(([x,y])=>[x-.34,y])})),...traitsCH(0).map(t=>({...t,lu:'zero',p:t.p.map(([x,y])=>[x+.3,y])}))]; }
+/* La part de la longueur faite après les k premiers traits */
+function partCH(n,k){ const T=traitsNbCH(n), L=T.reduce((s,t)=>s+lgCH(t.p),0); return T.slice(0,k).reduce((s,t)=>s+lgCH(t.p),0)/L; }
+function cheminCH(c,p,reste){ c.beginPath(); c.moveTo(...p[0]); let bout=p[0];
+  for(let i=1;i<p.length&&reste>0;i++){ const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+    if(d<=reste){ c.lineTo(...p[i]); bout=p[i]; reste-=d; } else { const v=reste/d; bout=[p[i-1][0]+(p[i][0]-p[i-1][0])*v,p[i-1][1]+(p[i][1]-p[i-1][1])*v]; c.lineTo(...bout); reste=0; } }
+  return bout; }
+/* Dessine le nombre n (1 → 10) centré sur (x, y), de hauteur h. u (0 → 1) = la part tracée ; lueur = {nom du trait : 0 → 1} ;
+   lumineux = un halo doré sous le trait (le doigt qui trace dans l'air). Renvoie le bout du trait (pour y poser le doigt). */
+function chiffreCH(c,n,x,y,h,coul,{u=1,z=1,lueur={},ep=.14,lumineux=false,ombre=true,alpha=1}={}){
+  if(z<=0||u<=0) return null; const k=Math.min(1.3,z), s=k*h;
+  const T=traitsNbCH(n), L=T.reduce((a,t)=>a+lgCH(t.p),0);
+  c.save(); c.globalAlpha=alpha; c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round';
+  /* les halos des parties allumées (la boucle, le trait plat…) */
+  T.forEach(t=>{ const a=lueur[t.lu]||0; if(a<=0) return; c.strokeStyle=`rgba(255,212,59,${.8*Math.min(1,a)})`; c.lineWidth=ep*2.3; cheminCH(c,t.p,9); c.stroke(); });
+  if(lueur.ouvert>0){ c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,lueur.ouvert)})`; c.beginPath(); c.ellipse(-.2,0,.17,.27,0,0,7); c.fill(); }
+  const passe=(fn)=>{ let reste=u*L, bout=null; for(const t of T){ if(reste<=0) break; const l=lgCH(t.p); bout=cheminCH(c,t.p,reste); fn(); reste-=l; } return bout; };
+  if(lumineux){ c.strokeStyle='rgba(255,212,59,.55)'; c.lineWidth=ep*2.4; passe(()=>c.stroke()); }
+  if(ombre){ c.save(); c.translate(.025,.035); c.strokeStyle='rgba(0,0,0,.2)'; c.lineWidth=ep; passe(()=>c.stroke()); c.restore(); }
+  c.strokeStyle=coul; c.lineWidth=ep; const bout=passe(()=>c.stroke());
+  c.restore(); return bout?[x+bout[0]*s,y+bout[1]*s]:null; }
+
+/* ---------- lot 1 (20/12) : la main de mainDoigtsMA (margo-dessins-maternelle.js), avec en plus index = true : UN doigt levé = l'INDEX
+   (le pouce seul se lisait mal : « un poing », vu sur les planches du film « doigts »). Sans index, c'est exactement mainDoigtsMA. ---------- */
+function mainMS(c,x,yBas,s,n,manche='#4dabf7',{droite=true,lueur=0,index=false}={}){ if(!(index&&n===1)) return mainDoigtsMA(c,x,yBas,s,n,manche,{droite,lueur});
+  haloMA(c,x,yBas-78*s,95*s,110*s,lueur); c.save(); c.translate(x,yBas); c.scale(droite?s:-s,s); c.lineJoin='round'; c.strokeStyle='#8a4f22'; c.lineWidth=4; const peau='#f1c27d';
+  c.fillStyle=manche; c.beginPath(); c.roundRect(-28,-14,56,44,9); c.fill(); c.stroke();
+  const D=[[-27,-70,-.36,72],[-9,-78,-.11,82],[11,-77,.13,78],[29,-66,.4,62]]; c.fillStyle=peau;
+  { const [dx,dy,a,h]=D[0]; c.save(); c.translate(dx,dy); c.rotate(a); c.beginPath(); c.roundRect(-10,-h+8,20,h+12,10); c.fill(); c.stroke(); c.restore(); }
+  c.beginPath(); c.roundRect(-40,-86,80,80,[24,24,28,28]); c.fill(); c.stroke();
+  c.lineWidth=3; D.forEach(([dx,dy],i)=>{ if(i===0) return; c.beginPath(); c.roundRect(dx-9,-84,18,32,9); c.fillStyle='#e6b06a'; c.fill(); c.stroke(); });
+  c.fillStyle=peau; c.lineWidth=4; c.beginPath(); c.ellipse(-30,-30,13,22,-.5,0,7); c.fill(); c.stroke(); c.restore(); }
