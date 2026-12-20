@@ -120,12 +120,12 @@ FILMS['lire-heure']=function(outils){
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : l'horloge à 17 h 20 */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       const lp=(!rep&&T>=n1('petite')&&T<n1('grande'))||(rep&&T>=p1('petite')&&T<p1('lit'))?1:0, lg=(!rep&&T>=n1('grande')&&T<n1('Quelle'))||(rep&&T>=p1('grande')&&T<p1('petite'))?1:0;
-      horlogeAD107P(c,125,370,180,5,20,{lp,lg});
+      horlogeAD107P(c,100,370,180,5,20,{lp,lg}); /* corr-3 (20/12) : horloge et étiquettes de droite écartées (≥ 25 px) */
       if(!rep){ et(n1("l'après-midi"),`fin de l'après-midi`,200,70,36,VERT,{maxW:600}); et(n1('Quelle'),`quelle heure${NBSP}?`,200,665,38,ROSE,{lueur:1,maxW:600}); }
-      else { et(p1('vingt'),['4 × 5','= 20 min'],420,170,36,ORANGE,{maxW:190}); et(p1('heures'),'5 h 20',420,290,38,BLEU,{maxW:190});
+      else { et(p1('vingt'),['4 × 5','= 20 min'],408,170,36,ORANGE,{maxW:172}); et(p1('heures'),'5 h 20',408,290,38,BLEU,{maxW:172});
         if(T>=p1('dix-sept')) et(p1('dix-sept'),`17 h 20`,200,70,44,ROSE,{lueur:1,fond:'#fff',maxW:600});
-        if(T>=p1('lit')) et(p1('lit'),['A : le 4 n\'est','pas 4 min'],420,420,32,ROUGE,{maxW:190});
-        if(T>=p1('inverse')) et(p1('inverse'),['C : aiguilles','inversées'],420,550,32,ROUGE,{maxW:190}); }
+        if(T>=p1('lit')) et(p1('lit'),['A : le 4 n\'est','pas 4 min'],408,420,32,ROUGE,{maxW:172});
+        if(T>=p1('inverse')) et(p1('inverse'),['C : aiguilles','inversées'],408,550,32,ROUGE,{maxW:172}); }
     } else if(T>=l3){ /* heure ou durée : frise de 14 h à 16 h, à l'échelle (480 px par heure) */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720); const X=mn=>30+mn*8, Y=450, tq=m3('quatorze'), tf=m3('trente');
       et(m3('heure'),`une heure : quand ça arrive`,530,80,42,BLEU,{maxW:1150}); et(m3('durée'),`une durée : combien de temps ça dure`,530,165,42,VERT,{maxW:1150});
