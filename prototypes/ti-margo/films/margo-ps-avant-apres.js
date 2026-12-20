@@ -16,15 +16,14 @@ FILMS['avant-apres']=function(outils){
   const mr=m('01b-reponse'), tAvantR=mr('avant'), tBleue=mr('bleue'), tCroc=mr('croc'), tApresR=mr('apres'), tCroquee=mr('croquee');
   const mj=m('02-jeu'), tEpl=mj('epluche'), tBanane=mj('banane'), tAvantJ=mj('avant'), tApresJ=mj('apres'), tBye=mj('bientot');
 
-  function decor(c){ /* le salon : le mur vert d'eau, le grand miroir, le carrelage */
+  function decor(c){ /* le salon : le mur vert d'eau, la porte à rideau de l'arrière-boutique, le carrelage */
     c.fillStyle='#e6fcf5'; c.fillRect(0,0,1080,1010); c.fillStyle='rgba(99,230,190,.18)'; for(let x=0;x<1080;x+=90) c.fillRect(x,0,40,1010);
-    c.save(); c.translate(60,-100);  /* le miroir plus haut et à droite : loin des poils et des oreilles du chien */
-    c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=10; c.beginPath(); c.roundRect(640,230,360,420,40); c.fill(); c.stroke();
-    const g=c.createLinearGradient(660,250,980,630); g.addColorStop(0,'#e7f5ff'); g.addColorStop(1,'#a5d8ff'); c.fillStyle=g; c.beginPath(); c.roundRect(664,254,312,372,28); c.fill();
-    c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=14; c.beginPath(); c.moveTo(720,320); c.lineTo(800,280); c.moveTo(720,380); c.lineTo(860,300); c.stroke(); c.restore();
+    /* la porte de l'arrière-boutique et son rideau (le coiffeur est derrière) : 810 → 1050, dans le cadre */
+    c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(810,190,240,812,[20,20,0,0]); c.fill(); c.stroke(); c.fillStyle='#3b2f4a'; c.fillRect(832,212,196,788);
+    rideau(c,832); rideau(c,955); c.fillStyle='#5c3a1e'; c.fillRect(822,200,216,14);
     c.fillStyle='#fff'; c.fillRect(0,1000,1080,920); c.strokeStyle='rgba(134,142,150,.3)'; c.lineWidth=3; for(let y=1080;y<1920;y+=120){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=0;x<1080;x+=120){ c.beginPath(); c.moveTo(x,1000); c.lineTo(x,1920); c.stroke(); }
     /* la table de toilettage */
-    c.fillStyle='#868e96'; c.fillRect(XC-200,YT+20,24,80); c.fillRect(XC+176,YT+20,24,80); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.beginPath(); c.roundRect(XC-290,YT-10,580,40,14); c.fill(); c.stroke(); }
+    c.fillStyle='#868e96'; c.fillRect(XC-200,YT+20,24,80); c.fillRect(XC+176,YT+20,24,80); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.beginPath(); c.roundRect(XC-290,YT-10,520,40,14); c.fill(); c.stroke(); }  /* 270 → 790 : loin de la porte (810) */
 
   /* le chien assis sur la table : p = longueur des poils (1 longs → 0 courts) */
   function chien(c,x,y,p,T,l=0){ c.save(); c.translate(x,y); lueurPS(c,0,-200,260,240,l); c.lineJoin='round'; const F='#e0b07a', Fd='#a0641e';
@@ -46,10 +45,13 @@ FILMS['avant-apres']=function(outils){
     c.restore(); }
   /* les touffes de poils coupés, par terre et sur la table */
   function touffes(c,n){ c.save(); c.strokeStyle='#e0b07a'; c.lineWidth=10; c.lineCap='round';
-    [[XC-230,YT-18],[XC+220,YT-16],[XC-150,YT-20],[XC+150,YT-18],[XC+260,YT-14],[XC-260,YT-16]].slice(0,n).forEach(([x,y])=>{ for(const d of [-12,0,12]){ c.beginPath(); c.moveTo(x+d,y); c.quadraticCurveTo(x+d+10,y-20,x+d+4,y-34); c.stroke(); } }); c.restore(); }
+    [[XC-230,YT-18],[XC+195,YT-16],[XC-150,YT-20],[XC+150,YT-18],[XC-190,YT-14],[XC-260,YT-16]].slice(0,n).forEach(([x,y])=>{ for(const d of [-12,0,12]){ c.beginPath(); c.moveTo(x+d,y); c.quadraticCurveTo(x+d+10,y-20,x+d+4,y-34); c.stroke(); } }); c.restore(); }
+  /* un pan du rideau de l'arrière-boutique (x gauche) */
+  function rideau(c,x){ c.save(); c.fillStyle='#f783ac'; c.strokeStyle='#c2255c'; c.lineWidth=6; c.beginPath(); c.roundRect(x,212,75,786,[0,0,12,12]); c.fill(); c.stroke();
+    c.strokeStyle='rgba(194,37,92,.45)'; c.lineWidth=5; for(const dx of [22,48]){ c.beginPath(); c.moveTo(x+dx,220); c.lineTo(x+dx,990); c.stroke(); } c.restore(); }
   /* le bras du coiffeur et ses ciseaux : (x, y) les ciseaux ; o = ouverture (1 ouvert, 0 fermé) */
   function coiffeur(c,x,y,o,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.lineCap='round';
-    c.strokeStyle='#4263eb'; c.lineWidth=70; c.beginPath(); c.moveTo(1140,y+180); c.quadraticCurveTo(x+220,y+140,x+90,y+30); c.stroke();
+    c.strokeStyle='#4263eb'; c.lineWidth=70; c.beginPath(); c.moveTo(985,y+200); c.quadraticCurveTo(x+180,y+150,x+90,y+30); c.stroke(); rideau(c,955);  /* le bras sort de derrière le rideau droit */
     c.fillStyle='#f3c9a0'; c.strokeStyle='#c08552'; c.lineWidth=5; c.beginPath(); c.ellipse(x+70,y+16,46,36,-.5,0,7); c.fill(); c.stroke();
     const a=.12+.32*o; c.strokeStyle='#adb5bd'; c.lineWidth=12; for(const sg of [-1,1]){ c.save(); c.translate(x+30,y); c.rotate(Math.PI+sg*a); c.beginPath(); c.moveTo(0,0); c.lineTo(120,0); c.stroke(); c.restore(); }
     c.strokeStyle='#e03131'; c.lineWidth=8; for(const sg of [-1,1]){ c.beginPath(); c.arc(x+56,y+sg*22,16,0,7); c.stroke(); } c.restore(); }
