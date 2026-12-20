@@ -5,7 +5,7 @@
    bleu au milieu, jaune à droite → le rouge. Aucun nombre dit. 12 s de silence. */
 FILMS['sans-oublier']=function(){
   const K=kitMS({'00-accroche':11.037,'01-desordre':15.802,'02-ligne':26.598,'03-question':14.383,'03b-reponse':19.7,'04-jeu':13.953},
-    {balcon:c=>decorBalcon(c,1780),lendemain:c=>decorBalcon(c,150),chambre:c=>chambreMS(c,{sol:600,fenetre:[1420,70,360,330]})},{'03-question':12.4});
+    {balcon:c=>decorBalcon(c,1780),lendemain:c=>decorBalcon(c,150),chambre:c=>chambreMS(c,{sol:600,fenetre:[430,60,300,260]})},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,des,lig]=K.t;
   const m0=K.m('00-accroche'), tSoif0=m0('soif'), tArroser=m0('arroser'), tOublier0=m0('oublier');
   const m1=K.m('01-desordre'), tD=[m1('ici',1),m1('la',1),m1('la-bas'),m1('ici',2),m1('la',2)], tOh=m1('oh'), tCette=m1('cette'), tOubliee=m1('oubliee');
@@ -35,17 +35,17 @@ FILMS['sans-oublier']=function(){
     c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.beginPath(); c.arc(0,0,24*s,0,7); c.fill(); c.stroke();
     if(v>.6){ c.fillStyle='#5c3a1e'; for(const d of [-1,1]){ c.beginPath(); c.arc(d*8*s,-4*s,3.5*s,0,7); c.fill(); } c.strokeStyle='#5c3a1e'; c.lineWidth=3*s; c.beginPath(); c.arc(0,2*s,9*s,.3,Math.PI-.3); c.stroke(); } c.restore(); }
   /* une tulipe (question) : étroite, pour que quatre tiennent dans un bac sans se toucher */
-  function tulipe(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+60*s*(1-v), hy=yTop-(100+80*v)*s;
+  function tulipe(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+30*s*(1-v), hy=yTop-(100+80*v)*s;
     c.save(); c.lineCap='round'; c.strokeStyle='#2b8a3e'; c.lineWidth=10*s; c.beginPath(); c.moveTo(x,yTop); c.quadraticCurveTo(x+4*s,yTop-120*s,hx,hy); c.stroke();
     c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(x-16*s,yTop-50*s,22*s,9*s,.6,0,7); c.fill(); c.restore();
     if(l>0) lueurMS(c,hx,hy-30*s,70*s,80*s,l);
-    c.save(); c.translate(hx,hy); c.rotate(1.3*(1-v)); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.lineJoin='round';
+    c.save(); c.translate(hx,hy); c.rotate(.6*(1-v)); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.lineJoin='round';
     c.beginPath(); c.moveTo(-30*s,-62*s); c.lineTo(-15*s,-42*s); c.lineTo(0,-66*s); c.lineTo(15*s,-42*s); c.lineTo(30*s,-62*s); c.quadraticCurveTo(36*s,0,0,4*s); c.quadraticCurveTo(-36*s,0,-30*s,-62*s); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   function pot(c,x,yBas,w=150,h=140,k='#d9480f'){ ombreMS(c,x,yBas+4,w*.7,14); c.save(); c.fillStyle=k; c.strokeStyle='#862e0d'; c.lineWidth=6; c.lineJoin='round';
     c.beginPath(); c.moveTo(x-w/2,yBas-h+26); c.lineTo(x+w/2,yBas-h+26); c.lineTo(x+w*.38,yBas); c.lineTo(x-w*.38,yBas); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(x-w/2-10,yBas-h,w+20,32,8); c.fill(); c.stroke(); c.restore(); }
   /* l'arrosoir vert : (x, y) = le bout du bec ; verse = 0 → 1 */
-  function arrosoir(c,x,y,verse=0,s=1){ c.save(); c.translate(x,y); /* au bout de la ligne, il se retourne : il reste dans l'écran */ c.scale(s*Math.max(-1,Math.min(1,(1780-x)/40)),s);
+  function arrosoir(c,x,y,verse=0,s=1){ c.save(); c.translate(x,y); /* au bout de la ligne, il se retourne : il reste dans l'écran */ c.scale(s*Math.max(-1,Math.min(1,(1650-x)/40)),s);
     if(verse>0){ c.strokeStyle=`rgba(28,126,214,${.95*Math.min(1,verse)})`; c.lineWidth=9; c.lineCap='round'; for(let k=0;k<6;k++){ const o=(k*.17+verse*3)%1; const dx=-26+k*9; c.beginPath(); c.moveTo(dx,18+o*80); c.lineTo(dx-3,44+o*80); c.stroke(); } }
     c.rotate(-.35*Math.min(1,verse*3)); c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=6; c.lineJoin='round';
     c.beginPath(); c.moveTo(0,0); c.lineTo(100,60); c.lineTo(112,44); c.lineTo(10,-14); c.closePath(); c.fill(); c.stroke();
@@ -54,9 +54,10 @@ FILMS['sans-oublier']=function(){
     c.lineWidth=12; c.strokeStyle='#1b5e20'; c.beginPath(); c.arc(175,10,58,Math.PI*1.05,Math.PI*1.95); c.stroke(); c.strokeStyle='#40c057'; c.lineWidth=6; c.stroke(); c.restore(); }
 
   /* les six pots ; la tête de chaque fleur bien droite est à (PX[k], HY) */
-  const PX=[748,960,1172,1384,1596,1808], PB=915, PT=PB-170, HY=PT-205*1.2;
+  /* relecture 4 : pots plus étroits et plus espacés (ils ne se touchent plus, le dernier loin du bord) ; bacs et tulipes plus grands */
+  const PX=[720,925,1130,1335,1540,1745], PB=915, PT=PB-170, HY=PT-205*1.2;
   /* les bacs de la question : ROUGE (3e oubliée), bleu, jaune */
-  const BX=[815,1225,1635], BB=905, BW=380, BT=BB-150, BC=[['#e03131','#a51111'],['#1c7ed6','#0b4f91'],['#fab005','#b07700']];
+  const BX=[810,1240,1670], BB=905, BW=400, BT=BB-150, OFF=[-144,-48,48,144], GY=BT-352, BC=[['#e03131','#a51111'],['#1c7ed6','#0b4f91'],['#fab005','#b07700']];
   const repos=[600,520];
   /* où est le bec de l'arrosoir : il vole d'un point à l'autre ; arrose(t) = au-dessus de la fleur, à l'instant t */
   function bec(T,cibles){ let x=repos[0], y=repos[1], v=0; for(const [t,cx,cy] of cibles){ const u=douxE(entreE(T,t-.75,t-.15)), w=1-douxE(entreE(T,t+1.05,t+1.4)); }
@@ -68,34 +69,34 @@ FILMS['sans-oublier']=function(){
     if(T>=j){ K.debut('chambre'); /* le lit, les doudous en ligne ; un cœur pour chacun au « bisou » */
       fond.fillStyle='#e599f7'; fond.strokeStyle='#862e9c'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(700,520,1180,300,30); fond.fill(); fond.stroke();
       fond.fillStyle='#fff'; fond.beginPath(); fond.roundRect(720,480,1140,90,30); fond.fill(); fond.stroke(); fond.fillStyle='#862e9c'; fond.fillRect(730,820,40,110); fond.fillRect(1810,820,40,110);
-      ['ours','lapin','elephant','chat'].forEach((ty,k)=>{ const x=860+k*300, z=entreE(T,tDoudous-.4+k*.2,tDoudous+k*.2); if(z<=0) return; fond.save(); fond.globalAlpha=z; doudouMA(fond,x,575,1.6,ty); fond.restore();
+      ['ours','lapin','elephant','chat'].forEach((ty,k)=>{ const x=860+k*300, z=entreE(T,tDoudous-.4+k*.2,tDoudous+k*.2); if(z<=0) return; fond.save(); fond.globalAlpha=z; doudouMA(fond,x,575,1.35,ty); fond.restore();
         const h=luMS(T,tBisou+k*.55,tBye); if(h>0){ fond.save(); fond.globalAlpha=h; fond.fillStyle='#f03e3e'; fond.translate(x+95,215-10*h); fond.scale(1.6,1.6); fond.beginPath(); fond.moveTo(0,10); fond.bezierCurveTo(-26,-8,-14,-30,0,-16); fond.bezierCurveTo(14,-30,26,-8,0,10); fond.fill(); fond.restore(); } });
       K.nuit(T); return; }
     if(T>=q){ K.debut('lendemain'); const R=T>=r;
       BX.forEach((x,b)=>{ const [k1,k2]=BC[b]; let lu=0; if(R&&b===0) lu=luMS(T,tRougeR-.3,tRougeR+1.4)*.6+luMS(T,tRouge2-.3)*.9; if(!R&&T>=tBacs-.3) lu=luMS(T,tBacs-.3+b*.3,tBacs+.6+b*.3)*.55;
         if(lu>0) haloMS(fond,cc=>cc.roundRect(x-BW/2,BT,BW,BB-BT,20),lu);
-        [-135,-45,45,135].forEach((d,k)=>{ const oubli=b===0&&k===2, eau=oubli&&R?entreE(T,tEau,tEau+.6):0, v=oubli?.15+.85*douxE(entreE(T,tEau+.3,tEau+1.1)):1;
-          tulipe(fond,x+d,BT+4,v,PET[(k+b*2)%6],1.15,R&&b===0?lueurMA(T,tG[k]-.2,tG[k]+.8)*.8:0);
+        OFF.forEach((d,k)=>{ const oubli=b===0&&k===2, eau=oubli&&R?entreE(T,tEau,tEau+.6):0, v=oubli?.15+.85*douxE(entreE(T,tEau+.3,tEau+1.1)):1;
+          tulipe(fond,x+d,BT+4,v,PET[(k+b*2)%6],1.25,R&&b===0?lueurMA(T,tG[k]-.2,tG[k]+.8)*.8:0);
           /* la goutte au-dessus de la fleur arrosée */
-          if(!oubli||eau>0){ const gx=x+d, gy=BT-332, a=oubli?eau:1, lg=(R&&b===0?lueurMA(T,tG[k]-.2,tG[k]+.8):0)+(!R&&T>=tGoutte-.3?luMS(T,tGoutte-.3,tGoutte+1)*.6:0); if(lg>0) lueurMS(fond,gx,gy,40,40,lg);
+          if(!oubli||eau>0){ const gx=x+d, gy=GY, a=oubli?eau:1, lg=(R&&b===0?lueurMA(T,tG[k]-.2,tG[k]+.8):0)+(!R&&T>=tGoutte-.3?luMS(T,tGoutte-.3,tGoutte+1)*.6:0); if(lg>0) lueurMS(fond,gx,gy,40,40,lg);
             fond.save(); fond.globalAlpha=a; fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=4; fond.beginPath(); fond.moveTo(gx,gy-40); fond.bezierCurveTo(gx+30,gy-3,gx+27,gy+24,gx,gy+24); fond.bezierCurveTo(gx-27,gy+24,gx-30,gy-3,gx,gy-40); fond.fill(); fond.stroke(); fond.restore(); }
-          if(oubli&&R) lueurMS(fond,x+d,BT-332,56,56,luMS(T,tPas-.3,tVite)*.9*(.7+.3*Math.sin(T*8))); });
+          if(oubli&&R) lueurMS(fond,x+d,GY,56,56,luMS(T,tPas-.3,tVite)*.9*(.7+.3*Math.sin(T*8))); });
         fond.save(); fond.fillStyle=k1; fond.strokeStyle=k2; fond.lineWidth=7; fond.beginPath(); fond.roundRect(x-BW/2,BT,BW,BB-BT,20); fond.fill(); fond.stroke(); fond.fillStyle='rgba(255,255,255,.25)'; fond.fillRect(x-BW/2+12,BT+14,BW-24,16); fond.restore(); ombreMS(fond,x,BB+6,BW*.55,14); });
       if(R){ /* la main qui suit la ligne du bac rouge ; puis l'arrosoir pour la fleur oubliée */
-        const z=luMS(T,tG[0]-.8,tG[3]+.9,.3); if(z>0){ const k=Math.min(3,tG.filter(t=>T>=t-.45).length-1), u=k<0?0:k; const x=BX[0]+[-135,-45,45,135][Math.max(0,u)], y=BT-150; mainMA(dev,x+10,y,1.05,z); }
-        const [bx,by,v]=bec(T,[[tEau-.1,BX[0]+45+30,BT-380]]); if(T>=tVite-.6) arrosoir(dev,bx,by,v,.9); }
+        const z=luMS(T,tG[0]-.8,tG[3]+.9,.3); if(z>0){ const k=Math.min(3,tG.filter(t=>T>=t-.45).length-1), u=k<0?0:k; const x=BX[0]+OFF[Math.max(0,u)], y=BT-150; mainMA(dev,x+10,y,1.05,z); }
+        const [bx,by,v]=bec(T,[[tEau-.1,BX[0]+48+20,GY-40]]); if(T>=tVite-.6) arrosoir(dev,bx,by,v,.68);   /* plus petit : il ne couvre pas les gouttes du bac bleu */ }
       K.nuit(T); return; }
     const deux=T>=lig; K.debut(deux?'lendemain':'balcon');
     /* chaque fleur : baissée, puis droite quand l'arrosoir passe */
     const arrose=deux?tL.map(t=>t+.2):[tD[2],tD[0],tD[4],null,tD[1],tD[3]].map(t=>t==null?null:t+.2);
     PX.forEach((x,k)=>{ const ta=arrose[k], v=(T<des)?0:(ta==null?0:douxE(entreE(T,ta+.15,ta+1))); let l=0;
       if(!deux&&k===3&&T>=tCette-.3) l=luMS(T,tCette-.3,tOubliee+1.2)*.9; if(deux) l=luMS(T,tChaque-.3,tPers+1)*.8+(k===0?luMS(T,tBout-.3,tBout+1.1)*.8:0); if(T<des) l=luMS(T,tSoif0-.3,tSoif0+1)*.5;
-      fleur(fond,x,PT,v,PET[k],1.2,l); pot(fond,x,PB,186,170); });
+      fleur(fond,x,PT,v,PET[k],1.2,l); pot(fond,x,PB,160,170); });
     /* la flèche dorée sous les pots : je pars du bout, je suis la ligne */
-    if(deux&&!window.MINI){ const u=douxE(entreE(T,tLigne-.2,tLigne+1.2)), z=1-luMS(T,tPers+1.2); if(u>0&&z>0){ const x0=680, x1=680+(1890-680)*u; fond.save(); fond.globalAlpha=z; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=16; fond.lineCap='round'; fond.beginPath(); fond.moveTo(x0,975); fond.lineTo(x1,975); fond.stroke(); fond.beginPath(); fond.moveTo(x1-40,950); fond.lineTo(x1,975); fond.lineTo(x1-40,1000); fond.stroke(); fond.restore(); } }
+    if(deux&&!window.MINI){ const u=douxE(entreE(T,tLigne-.2,tLigne+1.2)), z=1-luMS(T,tPers+1.2); if(u>0&&z>0){ const x0=650, x1=650+(1800-650)*u; fond.save(); fond.globalAlpha=z; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=16; fond.lineCap='round'; fond.beginPath(); fond.moveTo(x0,975); fond.lineTo(x1,975); fond.stroke(); fond.beginPath(); fond.moveTo(x1-40,950); fond.lineTo(x1,975); fond.lineTo(x1-40,1000); fond.stroke(); fond.restore(); } }
     const cibles=deux?tL.map((t,k)=>[t,...vers(k)]):(T>=des?[[tD[0],...vers(1)],[tD[1],...vers(4)],[tD[2],...vers(0)],[tD[3],...vers(5)],[tD[4],...vers(2)]]:[]);
     const [bx,by,v]=bec(T,cibles); arrosoir(dev,bx,by,v);
-    if(T<acc+4) ceintureMS(fond,1635,235,1.15);
+    if(T<acc+4) ceintureMS(fond,1450,70,1);   /* relecture 4 : dans le ciel, au-dessus des toits */
     K.nuit(T); }
 
   miniMS(tL[4]+.3,'Je suis la ligne :<br>je n’<span style="color:#d9480f">oublie</span> personne !',{x:40,w:1250,y:24,fs:90,bas:20,px:560,pw:1300});
