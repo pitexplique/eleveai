@@ -21,14 +21,14 @@ FILMS['compter']=function(outils){
     /* le sol de l'entrée : un carrelage clair */
     c.fillStyle='#e9ecef'; c.fillRect(0,600,1080,1320); c.strokeStyle='rgba(134,142,150,.35)'; c.lineWidth=4; for(let y=660;y<1920;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=0;x<1080;x+=135){ c.beginPath(); c.moveTo(x,600); c.lineTo(x+(x-540)*.5,1920); c.stroke(); }
     c.fillStyle='#fff'; c.fillRect(0,592,1080,16);
-    /* le meuble à chaussures : deux planches, trois places chacune */
-    c.fillStyle='#e8c39e'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(100,218,880,370,14); c.fill(); c.stroke();
-    c.fillStyle='#f6e1c6'; c.fillRect(124,236,832,150); c.fillRect(124,410,832,146);
-    c.fillStyle='#b5793f'; for(const y of BOARD){ c.beginPath(); c.roundRect(110,y,860,22,6); c.fill(); c.stroke(); }
     /* le grand paillasson de l'entrée */
     c.save(); c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=10; c.beginPath(); c.roundRect(30,612,1020,330,30); c.fill(); c.stroke(); c.globalAlpha=.6; c.lineWidth=6; c.beginPath(); c.roundRect(58,636,964,282,20); c.stroke(); c.restore(); }
 
-  function dessiner(T){ K.debut();
+  /* le meuble à chaussures : deux planches, trois places chacune ; relecture 4 : peint à chaque image, absent de la miniature (le titre le couvrait) */
+  function meuble(c){ if(window.MINI) return; c.save(); c.fillStyle='#e8c39e'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(100,218,880,370,14); c.fill(); c.stroke();
+    c.fillStyle='#f6e1c6'; c.fillRect(124,236,832,150); c.fillRect(124,410,832,146);
+    c.fillStyle='#b5793f'; for(const y of BOARD){ c.beginPath(); c.roundRect(110,y,860,22,6); c.fill(); c.stroke(); } c.restore(); }
+  function dessiner(T){ K.debut(); if(T<jeu) meuble(fond);
     if(T>=jeu){ /* une porte, six chaussures devant, en deux rangées de trois (relecture 4 : plus grandes) */
       fond.fillStyle='#fff3d6'; fond.fillRect(0,0,1080,760); fond.fillStyle='#e9ecef'; fond.fillRect(0,760,1080,1160); fond.fillStyle='#fff'; fond.fillRect(0,752,1080,16);
       fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(390,240,300,520,[30,30,0,0]); fond.fill(); fond.stroke(); fond.fillStyle='#ffd43b'; fond.beginPath(); fond.arc(650,520,18,0,7); fond.fill(); fond.stroke();
