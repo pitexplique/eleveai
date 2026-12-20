@@ -36,11 +36,11 @@ FILMS['motif-cache']=function(outils){
     c.fillStyle='#868e96'; c.fillRect(590,RY+4,1340,10); c.fillStyle='#5c3a1e'; for(let x=600;x<1920;x+=48) c.fillRect(x,RY+12,26,8); }
 
   /* un wagon d'enfant : milieu x, couleur, lumière */
-  function wagon(c,x,co,l=0){ lueurPS(c,x,RY-70,WW*.75,110,l); const [cl,cf]=CO[co]; c.save(); c.lineJoin='round';
+  function wagon(c,x,co,l=0,attelage=true){ lueurPS(c,x,RY-70,WW*.75,110,l); const [cl,cf]=CO[co]; c.save(); c.lineJoin='round';
     c.fillStyle='#495057'; for(const dx of [-38,38]){ c.beginPath(); c.arc(x+dx,RY-12,22,0,7); c.fill(); } c.fillStyle='#adb5bd'; for(const dx of [-38,38]){ c.beginPath(); c.arc(x+dx,RY-12,8,0,7); c.fill(); }
     c.fillStyle=cl; c.strokeStyle=cf; c.lineWidth=7; c.beginPath(); c.roundRect(x-WW/2,RY-150,WW,124,16); c.fill(); c.stroke();
     c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.roundRect(x-WW/2+16,RY-136,WW-32,40,10); c.fill();
-    c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.moveTo(x+WW/2,RY-50); c.lineTo(x+WW/2+24,RY-50); c.stroke(); c.restore(); }
+    if(attelage){ c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.moveTo(x+WW/2,RY-50); c.lineTo(x+WW/2+24,RY-50); c.stroke(); } c.restore(); }
   /* la locomotive bleue, cheminée et cloche */
   function loco(c,x){ c.save(); c.lineJoin='round';
     c.fillStyle='#495057'; for(const dx of [-50,40]){ c.beginPath(); c.arc(x+dx,RY-16,28,0,7); c.fill(); } c.fillStyle='#adb5bd'; for(const dx of [-50,40]){ c.beginPath(); c.arc(x+dx,RY-16,10,0,7); c.fill(); }
@@ -50,7 +50,7 @@ FILMS['motif-cache']=function(outils){
     c.fillStyle='#343a40'; c.beginPath(); c.moveTo(x-62,RY-140); c.lineTo(x-68,RY-208); c.lineTo(x-30,RY-208); c.lineTo(x-36,RY-140); c.closePath(); c.fill();
     c.fillStyle='#fab005'; c.beginPath(); c.arc(x-60,RY-80,16,0,7); c.fill(); c.restore(); }
   /* un train : décalage dx, couleurs des 6 wagons, lumières */
-  function train(c,dx,cols,ls=[]){ loco(c,XL+dx); cols.forEach((co,i)=>wagon(c,X0+i*SP+dx,co,ls[i]||0)); }
+  function train(c,dx,cols,ls=[]){ loco(c,XL+dx); cols.forEach((co,i)=>wagon(c,X0+i*SP+dx,co,ls[i]||0,i<cols.length-1)); }
   /* le tunnel : une colline de pierres, opaque, centrée en x */
   function tunnel(c,x,l=0){ const w=184; if(l>0) haloPS(c,cc=>{ cc.moveTo(x-w/2,RY+4); cc.lineTo(x-w/2,RY-200); cc.quadraticCurveTo(x,RY-330,x+w/2,RY-200); cc.lineTo(x+w/2,RY+4); },l,{ep:22});
     c.save(); c.fillStyle='#8ce99a'; c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.lineJoin='round'; c.beginPath(); c.moveTo(x-w/2,RY+4); c.lineTo(x-w/2,RY-200); c.quadraticCurveTo(x,RY-330,x+w/2,RY-200); c.lineTo(x+w/2,RY+4); c.closePath(); c.fill(); c.stroke();
@@ -66,15 +66,15 @@ FILMS['motif-cache']=function(outils){
     c.fillStyle='rgba(224,49,49,.55)'; for(let k=-150;k<160;k+=60){ c.fillRect(k,-220,26,440); c.fillRect(-160,k,320,26); } c.restore(); c.restore(); }
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ const xs=[880,1130,1380,1630], Y=560;
+    if(T>=jeu){ const xs=[860,1120,1380,1640], Y=[574,634,574,634];  /* tout posé sur la planche (haut y 760) */
       fond.fillStyle='#ffd8a8'; fond.strokeStyle='#c2570c'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(720,760,1080,34,12); fond.fill(); fond.stroke();
-      xs.forEach((x,i)=>{ const z=entreE(T,tJ[i]-.6,tJ[i]), l=luPS(T,tJ[i]-.1,tJ[i]+1); (i%2?livre:cuillere)(fond,x,Y,z,l); });
-      torchon(fond,xs[2],Y,entreE(T,tTorchon-.8,tTorchon)); }
-    else if(T>=q){ const enR=T>=r, cols=['vert','blanc','vert','blanc','vert','blanc'], XT=X0+3*SP;
+      xs.forEach((x,i)=>{ const z=entreE(T,tJ[i]-.6,tJ[i]), l=luPS(T,tJ[i]-.1,tJ[i]+1); (i%2?livre:cuillere)(fond,x,Y[i],z,l); });
+      torchon(fond,xs[2],570,entreE(T,tTorchon-.8,tTorchon)); }
+    else if(T>=q){ const enR=T>=r, cols=['vert','blanc','vert','blanc','vert','blanc'], B=SP, XT=X0+3*SP+B;  /* B : le train de la question part un wagon plus à droite, la loco s'arrête loin de la queue */
       const ls=cols.map((co,i)=>enR?Math.max(luPS(T,tPr[i]-.15,tPr[i]+.5)*.95,i===3?luPS(T,tVoilaR-.3):0):(i<3?luPS(T,tQ[i]-.2,tQ[i]+.6):0));
-      const dx=enR?-SP*douxE(entreE(T,tAvR,tAvR+1.3)):0;
+      const dx=B-(enR?SP*douxE(entreE(T,tAvR,tAvR+1.3)):0);
       train(fond,dx,cols,ls);
-      const lT=enR?luPS(T,tPr[3]-.15,tPr[3]+.5)*(dx>-SP*.3?1:0):luPS(T,tQuel-.2,K.fin('03-question'))*.8;
+      const lT=enR?luPS(T,tPr[3]-.15,tPr[3]+.5)*(dx>B-SP*.3?1:0):luPS(T,tQuel-.2,K.fin('03-question'))*.8;
       tunnel(fond,XT,lT);
       /* les deux wagons à choisir, sur leur bout de rail : vert à gauche, blanc à droite */
       for(const [x,co,l] of [[1060,'vert',0],[1480,'blanc',enR?luPS(T,tBlanc-.3):0]]){ fond.save(); fond.translate(x,1020); fond.scale(1.5,1.5); fond.translate(-x,-RY); fond.fillStyle='#868e96'; fond.fillRect(x-110,RY+4,220,10); wagon(fond,x,co,l); fond.restore(); } }
