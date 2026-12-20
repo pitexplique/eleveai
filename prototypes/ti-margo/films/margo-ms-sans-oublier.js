@@ -10,11 +10,12 @@ FILMS['sans-oublier']=function(outils){
   const mj=m('02-jeu'), tGob=mj('gobelets'), tCuil=mj('cuillere'), tBye=mj('bientot');
 
   function decor(c){ let g=c.createLinearGradient(0,0,0,560); g.addColorStop(0,'#8fd3fe'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1080,600);
-    nuageMS(c,640,250,.7);
+    nuageMS(c,640,160,.6);
     /* la grange rouge, au fond à gauche ; un arbre à droite */
-    c.fillStyle='#c92a2a'; c.strokeStyle='#7a1414'; c.lineWidth=6; c.beginPath(); c.moveTo(-20,330); c.lineTo(170,230); c.lineTo(360,330); c.lineTo(360,580); c.lineTo(-20,580); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#fff'; c.beginPath(); c.roundRect(110,410,120,170,6); c.fill(); c.strokeStyle='#c92a2a'; c.lineWidth=8; c.beginPath(); c.moveTo(110,410); c.lineTo(230,580); c.moveTo(230,410); c.lineTo(110,580); c.stroke();
-    c.fillStyle='#8a5a2b'; c.fillRect(950,330,40,260); c.fillStyle='#51cf66'; for(const [x,y,rr] of [[970,300,100],[900,350,70],[1050,350,70]]){ c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); }
+    c.fillStyle='#c92a2a'; c.strokeStyle='#7a1414'; c.lineWidth=6; c.beginPath(); c.moveTo(-20,450); c.lineTo(170,372); c.lineTo(360,450); c.lineTo(360,580); c.lineTo(-20,580); c.closePath(); c.fill(); c.stroke();
+    /* relecture 4 : grange et arbre plus bas, le titre de la miniature ne les couvre plus */
+    c.fillStyle='#fff'; c.beginPath(); c.roundRect(110,470,120,110,6); c.fill(); c.strokeStyle='#c92a2a'; c.lineWidth=8; c.beginPath(); c.moveTo(110,470); c.lineTo(230,580); c.moveTo(230,470); c.lineTo(110,580); c.stroke();
+    c.fillStyle='#8a5a2b'; c.fillRect(950,470,40,120); c.fillStyle='#51cf66'; for(const [x,y,rr] of [[970,450,85],[905,485,60],[1040,485,60]]){ c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); }
     /* la barrière, la cour en paille */
     c.fillStyle='#e8c39e'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.fillRect(0,520,1080,16); c.fillRect(0,560,1080,16); for(let x=380;x<1080;x+=100){ c.beginPath(); c.roundRect(x,500,24,100,4); c.fill(); c.stroke(); }
     g=c.createLinearGradient(0,600,0,1920); g.addColorStop(0,'#e9d18f'); g.addColorStop(1,'#c9a35b'); c.fillStyle=g; c.fillRect(0,596,1080,1324);
@@ -39,7 +40,8 @@ FILMS['sans-oublier']=function(outils){
   const trou=(x,y,w,h,i)=>[x+(i%2?1:-1)*w*.24,y+(Math.floor(i/2)-1)*h*.3];
   function boite(c,x,y,w,h,coul,pleins,{lueur=0,L=()=>0,vide=()=>0}={}){ const [cl,cf]=BOX[coul]; if(lueur>0) haloMS(c,cc=>cc.roundRect(x-w/2,y-h/2,w,h,26),lueur);
     ombreMS(c,x+10,y+h/2+6,w*.6,16); c.save(); c.fillStyle=cl; c.strokeStyle=cf; c.lineWidth=7; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,26); c.fill(); c.stroke(); c.restore();
-    for(let i=0;i<6;i++){ const [a,b]=trou(x,y,w,h,i), rr=w*.19; c.save(); c.fillStyle='rgba(0,0,0,.16)'; c.strokeStyle=cf; c.lineWidth=4; c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); c.stroke(); c.restore();
+    for(let i=0;i<6;i++){ const [a,b]=trou(x,y,w,h,i), rr=w*.19; c.save(); c.fillStyle='rgba(0,0,0,.1)'; c.strokeStyle=cf; c.lineWidth=4; c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); c.stroke();
+        /* relecture 4 : un trou se voit creux (l'ombre du bord en haut), il ne ressemble plus à un œuf foncé */ c.clip(); c.fillStyle='rgba(0,0,0,.22)'; c.beginPath(); c.arc(a,b-rr*.55,rr,0,7); c.fill(); c.fillStyle='rgba(255,255,255,.35)'; c.beginPath(); c.arc(a,b+rr*.75,rr*.7,0,7); c.fill(); c.restore();
       const v=vide(i); if(v>0){ c.save(); c.globalAlpha=Math.min(1,v); c.setLineDash([14,10]); c.strokeStyle='#343a40'; c.lineWidth=7; c.beginPath(); c.arc(a,b,rr+10,0,7); c.stroke(); c.restore(); }
       const u=pleins[i]; if(u>=1) oeuf(c,a,b,w*.16,w*.2,i%3===1?'#f1d3a5':'#fff8e7',L(i)); } }
 
@@ -70,10 +72,10 @@ FILMS['sans-oublier']=function(outils){
     NIDS.forEach(([x,y],k)=>{ fond.fillStyle='#d4a017'; fond.strokeStyle='#9c6b10'; fond.lineWidth=5; fond.beginPath(); fond.ellipse(x,y+10,120,34,0,0,7); fond.fill(); fond.stroke(); poule(fond,x,y,1.05,k?-1:1,k?'#c47a3a':'#fff'); });
     const pleins=tPose.map(t=>T>=t?1:0); boite(fond,BX,BY,BW,BH,'carton',pleins,{L:k=>luMS(T,tPose[k]-.05,tPose[k]+.6)*.9+luMS(T,tChaque-.3,tChaque+1.2)*.6});
     tPose.forEach((t,k)=>{ const u=(T-t+.75)/.75; if(u>0&&u<1){ const [a,b]=trou(BX,BY,BW,BH,k), [nx,ny]=NIDS[k%2]; const [x,y]=volMA([nx,ny-20],[a,b],u,160); oeuf(dev,x,y,BW*.16,BW*.2,k%3===1?'#f1d3a5':'#fff8e7'); } });
-    if(T<tFerme) ceintureMS(fond,540,1110,.7);
+    if(T<tFerme) ceintureMS(fond,190,1150,.7);   /* relecture 4 : sur la paille libre, à gauche, plus derrière la tête de Ti Margo */
     K.nuit(T); }
 
-  miniMSv(q+4.6,'Quelle boîte<br>est <span style="color:#2b8a3e">pleine</span> ?',{y:236,fs:84,x:110,w:860});
+  miniMSv(q+4.6,'Quelle boîte est <span style="color:#2b8a3e">pleine</span> ?',{y:215,fs:72,x:50,w:980});
   const f=K.film({ titre:'Les œufs de la ferme', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
