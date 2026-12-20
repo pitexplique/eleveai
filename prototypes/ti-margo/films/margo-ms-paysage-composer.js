@@ -3,8 +3,8 @@
    dans le vase et compte tout. Question : seau de quatre fleurs bleues, seau de deux blanches, vase vide ; cartes à points
    VERTE (6) à gauche, orange (5) au milieu, violette (4) à droite → la verte. 12 s de silence. */
 FILMS['composer']=function(){
-  const RF=66, BED=[[790,'r'],[960,'r'],[1140,'j'],[1290,'j'],[1440,'j']], HY0=560, SOL=940;
-  const VX=1700, VY=700, SLOT=[[-140,-340],[-70,-230],[0,-340],[70,-230],[140,-340]];      /* le bouquet dans le vase : ordre de gauche à droite */
+  const RF=66, BED=[[760,'r'],[920,'r'],[1090,'j'],[1240,'j'],[1390,'j']], HY0=560, SOL=940;
+  const VX=1610, VY=700, SLOT=[[-150,-360],[-76,-215],[0,-360],[76,-215],[150,-360]];      /* le bouquet dans le vase : ordre de gauche à droite (20/12, relecture 4 : vase plus à gauche, fleurs plus écartées) */
   const QV=1210, QSLOT=[[-165,-330],[-55,-330],[55,-330],[165,-330],[-55,-220],[55,-220]], QB=760, QW=1660, BANC=560;
   const CX=[820,1240,1660], CY=800, CS=200;
   const COUL={r:['#ff6b6b','#c92a2a'],j:['#ffd43b','#e67700'],b:['#74c0fc','#1864ab'],w:['#ffffff','#868e96']};
@@ -24,14 +24,14 @@ FILMS['composer']=function(){
   const HR=[470,600], HL=[150,770];
 
   /* ---------- décors ---------- */
-  function ciel(c,h){ const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1920,h); nuageMS(c,560,140,.8); nuageMS(c,1500,110,.65); }
+  function ciel(c,h){ const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1920,h); nuageMS(c,330,130,.8); nuageMS(c,1500,110,.65); }   /* (relecture 4) le nuage de gauche hors de la phrase de la miniature */
   function decorJardin(c){ ciel(c,700); const g=c.createLinearGradient(0,640,0,1080); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g; c.fillRect(0,640,1920,440);
     c.fillStyle='#69db7c'; for(const [x,w] of [[0,300],[1880,260]]){ c.beginPath(); c.ellipse(x,650,w,90,0,Math.PI,0); c.fill(); }
     /* le massif de terre */
-    c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(690,912,860,50,24); c.fill(); c.stroke();
+    c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(660,904,820,50,24); c.fill(); c.stroke();
     /* la petite table du jardin */
-    c.fillStyle='#e9c07a'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(1555,VY,290,28,8); c.fill(); c.stroke();
-    for(const x of [1580,1800]){ c.beginPath(); c.roundRect(x,VY+28,22,SOL-VY-28,6); c.fill(); c.stroke(); } }
+    c.fillStyle='#e9c07a'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(VX-145,VY,290,28,8); c.fill(); c.stroke();
+    for(const x of [VX-120,VX+100]){ c.beginPath(); c.roundRect(x,VY+28,22,SOL-VY-28,6); c.fill(); c.stroke(); } }
   function decorBanc(c){ ciel(c,700); const g=c.createLinearGradient(0,640,0,1080); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g; c.fillRect(0,640,1920,440);
     c.fillStyle='#e9c07a'; c.strokeStyle='#8a5a2b'; c.lineWidth=8; c.beginPath(); c.roundRect(560,BANC,1320,36,10); c.fill(); c.stroke();
     for(const x of [610,1810]){ c.beginPath(); c.roundRect(x,BANC+36,26,SOL-BANC-36,6); c.fill(); c.stroke(); } }
@@ -93,7 +93,7 @@ FILMS['composer']=function(){
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
     K.nuit(T); }
 
-  miniMS(t5+.5,'Deux et trois, <span style="color:#e8590c">ça fait cinq</span> !',{x:560,w:1320,y:10,fs:78,bas:20,px:560,pw:1320});
+  miniMS(t5+.5,'Deux et trois, <span style="color:#e8590c">ça fait cinq</span> !',{x:560,w:1320,y:10,fs:78,bas:12,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
