@@ -2,7 +2,8 @@
    Ti Margo tient ses deux écharpes par un bout, à la même hauteur (la main 3D est posée au pixel MAIN) : la grise descend plus bas.
    Question : trois écharpes pendues à la même barre ; rouge (longue) à gauche, VERTE (courte) au milieu, bleue (moyenne) à droite → la verte. */
 FILMS['longueur-comparer']=function(outils){
-  const MAIN=[700,1215], BARRE=420, QX=[280,540,800], QL=[560,250,410], QC=[['#e03131','#fff'],['#2f9e44','#ffe066'],['#1c7ed6','#fff']];
+  const MAIN=[740,1060], EJ=95, EG=215,   /* relecture 4 : main plus haute, écharpes à droite de la queue, la grise finit bien au-dessus de y 1700 */
+        BARRE=420, QX=[280,540,800], QL=[560,250,410], QC=[['#e03131','#fff'],['#2f9e44','#ffe066'],['#1c7ed6','#fff']];
   const DUR={'00-accroche':17.183,'01-question':10.371,'01b-reponse':10.288,'02-jeu':14.027};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const a0=m('00-accroche'), tFroid=a0('froid'), tVoici=a0('voici'), tJaune=a0('jaune'), tGrise=a0('grise'), tTiens=a0('tiens'), tHauteur=a0('hauteur'), tDescend=a0('descend'), tLongue=a0('longue');
@@ -34,10 +35,10 @@ FILMS['longueur-comparer']=function(outils){
       const z=entreE(T,tVoici-.4,tVoici+.3); if(z>0){ const [x,y]=MAIN, lh=luMS(T,tHauteur-.4,tDescend-.4);
         dev.save(); dev.globalAlpha=z; const Y=y+70;
         /* les deux bouts, noués dans le poing */
-        for(const [cx,co] of [[x+185,'#868e96'],[x+75,'#fab005']]){ dev.fillStyle=co; dev.strokeStyle='rgba(0,0,0,.4)'; dev.lineWidth=4; dev.beginPath(); dev.moveTo(x+6,y+4); dev.lineTo(x+22,y+12); dev.lineTo(cx+44,Y+4); dev.lineTo(cx-44,Y+4); dev.closePath(); dev.fill(); dev.stroke(); }
-        echarpe(dev,x+185,Y,400,'#868e96','#dee2e6',{l:Math.max(luMS(T,tGrise-.3,tTiens-.3)*.8,luMS(T,tLongue-.3)*.9),lb:luMS(T,tDescend-.3,tLongue-.3)});
-        echarpe(dev,x+75,Y,220,'#fab005','#fff',{l:luMS(T,tJaune-.3,tGrise-.3)*.8,lb:luMS(T,tDescend-.3,tLongue-.3)*.6});
-        if(lh>0){ dev.globalAlpha=z*lh; dev.setLineDash([16,12]); dev.strokeStyle='#e8590c'; dev.lineWidth=7; dev.beginPath(); dev.moveTo(x+10,Y); dev.lineTo(x+260,Y); dev.stroke(); } dev.restore(); }
+        for(const [cx,co] of [[x+EG,'#868e96'],[x+EJ,'#fab005']]){ dev.fillStyle=co; dev.strokeStyle='rgba(0,0,0,.4)'; dev.lineWidth=4; dev.beginPath(); dev.moveTo(x+6,y+4); dev.lineTo(x+22,y+12); dev.lineTo(cx+44,Y+4); dev.lineTo(cx-44,Y+4); dev.closePath(); dev.fill(); dev.stroke(); }
+        echarpe(dev,x+EG,Y,360,'#868e96','#dee2e6',{l:Math.max(luMS(T,tGrise-.3,tTiens-.3)*.8,luMS(T,tLongue-.3)*.9),lb:luMS(T,tDescend-.3,tLongue-.3)});
+        echarpe(dev,x+EJ,Y,200,'#fab005','#fff',{l:luMS(T,tJaune-.3,tGrise-.3)*.8,lb:luMS(T,tDescend-.3,tLongue-.3)*.6});
+        if(lh>0){ dev.globalAlpha=z*lh; dev.setLineDash([16,12]); dev.strokeStyle='#e8590c'; dev.lineWidth=7; dev.beginPath(); dev.moveTo(x+10,Y); dev.lineTo(x+EG+70,Y); dev.stroke(); } dev.restore(); }
       if(T<tFroid+1.5) ceintureMS(fond,540,760,.7);
       K.nuit(T); return; }
     /* la barre et les trois écharpes */
