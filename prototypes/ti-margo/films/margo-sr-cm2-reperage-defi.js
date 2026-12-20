@@ -89,8 +89,8 @@ FILMS['reperage-defi']=function(outils){
       flecheSR106(c,B[0],B[1]-34,H[0]-6,H[1]-34,ORANGE,pr(T,t4));
       trouSR106(c,...H,70); const kb=pr(T,td,1); if(kb<1) balleSR106(c,B[0]+(H[0]-B[0])*kb,B[1]);
       if(!rep){ et(mq('balle'),`balle (1${NBSP};${NBSP}2)`,B[0]+110,B[1]+36,29,BLEU,{fond:'#fff'}); et(mq('trou'),`trou (5${NBSP};${NBSP}2)`,H[0]+100,H[1]+36,29,ROUGE,{fond:'#fff'}); /* corr-3 (20/12) : sous les points, loin de la graduation 3 et du drapeau ; corr-3b : au milieu de la rangée 1-2, à droite des points, plus sur la ligne 1 */
-        et(mq('déplacement'),`quel déplacement${NBSP}?`,528,663,42,ROSE,{lueur:1,maxW:1000}); }
-      else { et(tm,'même 2e nombre : même hauteur',528,44,38,VERT,{maxW:1000}); if(T>=t5) et(t5,'5 − 1 = 4 →',528,663,42,ORANGE,{lueur:1,maxW:1000});
+        et(mq('déplacement'),`quel déplacement${NBSP}?`,528,661,40,ROSE,{lueur:1,maxW:1000}); }
+      else { et(tm,'même 2e nombre : même hauteur',528,44,38,VERT,{maxW:1000}); if(T>=t5) et(t5,'5 − 1 = 4 →',528,661,40,ORANGE,{lueur:1,maxW:1000});
         if(T>=td) et(td,`dans le trou${NBSP}!`,H[0],H[1]-2*S,36,ROSE,{fond:'#fff',maxW:400}); }
       tab.maj(); return; }
     const N=pt(5,6); trouSR106(c,...H,70); trouSR106(c,...N,70,'#fab005');
