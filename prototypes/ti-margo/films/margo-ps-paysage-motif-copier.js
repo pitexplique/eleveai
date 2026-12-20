@@ -65,8 +65,12 @@ FILMS['motif-copier']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ const xs=[810,1130,1450], haut=[[chaussure,tCh1],[livre,tLiv],[chaussure,tCh2]];
-      haut.forEach(([f,t],i)=>f(fond,xs[i],330,entreE(T,t-.6,t)));
-      haut.forEach(([f],i)=>f(fond,xs[i],720,entreE(T,tMemeJ-.6+i*.25,tMemeJ+i*.25))); }
+      /* ml4 : la file du grand posée sur une étagère (dessus y 480), la copie posée sur le parquet (y 930) ; bas du livre = y + 142, de la chaussure = y + 68 */
+      const ES=480, SO=930, yB=(f,b)=>f===livre?b-142:b-68;
+      fond.fillStyle='#c98a4b'; fond.strokeStyle='#7c4f30'; fond.lineWidth=6; for(const x of [700,1560]){ fond.beginPath(); fond.moveTo(x-14,ES+26); fond.lineTo(x+14,ES+26); fond.lineTo(x,ES+96); fond.closePath(); fond.fill(); fond.stroke(); }
+      fond.beginPath(); fond.roundRect(640,ES,980,28,8); fond.fill(); fond.stroke();
+      haut.forEach(([f,t],i)=>f(fond,xs[i],yB(f,ES),entreE(T,t-.6,t)));
+      haut.forEach(([f],i)=>{ const z=entreE(T,tMemeJ-.6+i*.25,tMemeJ+i*.25); if(z>0) ombrePS(fond,xs[i],SO+4,150,16,.25*z); f(fond,xs[i],yB(f,SO),z); }); }
     else if(T>=q){ const enR=T>=r, mod=['bleue','orange','bleue','orange'], sien=['bleue','orange','bleue'];
       fil(fond,FH); fil(fond,FB);
       mod.forEach((co,i)=>{ let l=0; if(enR){ l=i===3?luPS(T,tDern-.3,tOr2-.2):0; l=Math.max(l,luPS(T,tPr[i]-.15,tPr[i]+.5)*.9,luPS(T,tMemeR-.3)); }
