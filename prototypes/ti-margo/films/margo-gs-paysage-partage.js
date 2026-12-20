@@ -73,7 +73,7 @@ FILMS['partage']=function(outils){
     c.save(); c.beginPath(); c.arc(x,y,r-2,0,7); c.clip(); c.strokeStyle='#fff'; c.lineWidth=r*.3; c.beginPath(); c.arc(x-r*1.5,y+r*.3,r*1.6,-.7,.55); c.stroke(); c.restore();
     c.fillStyle='rgba(255,255,255,.55)'; c.beginPath(); c.arc(x+r*.35,y-r*.4,r*.18,0,7); c.fill(); }
   /* un petit biscuit en poisson (tête à gauche) */
-  function poissonPT(c,x,y,L=66,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); haloCT(c,x,y,L*.78,L*.56,lueur); c.save(); c.translate(x,y); c.scale(k*L/66,k*L/66);
+  function poissonPT(c,x,y,L=66,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); haloCT(c,x,y,L*.7,L*.5,lueur); c.save(); c.translate(x,y); c.scale(k*L/66,k*L/66);
     c.fillStyle='#e8a15c'; c.strokeStyle='#a0522d'; c.lineWidth=4; c.lineJoin='round'; c.beginPath(); c.moveTo(18,0); c.lineTo(34,-15); c.lineTo(34,15); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(-32,0); c.quadraticCurveTo(-4,-26,22,0); c.quadraticCurveTo(-4,26,-32,0); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='rgba(160,82,45,.6)'; c.lineWidth=3; for(const a of [0,9]){ c.beginPath(); c.arc(-4+a,0,9,-1,1); c.stroke(); } c.fillStyle='#212529'; c.beginPath(); c.arc(-19,-4,3.6,0,7); c.fill(); c.restore(); }
@@ -97,7 +97,7 @@ FILMS['partage']=function(outils){
   const MX0=430, MX1=720, YH=372, YL=476;
   function meublePT(c){ c.fillStyle='#c08550'; c.strokeStyle='#7c4a1e'; c.lineWidth=4; for(const x of [MX0,MX1-20]){ c.beginPath(); c.roundRect(x,YH-6,20,650-YH+6,4); c.fill(); c.stroke(); } for(const y of [YH,YL]){ c.beginPath(); c.roundRect(MX0-14,y,MX1-MX0+28,18,5); c.fill(); c.stroke(); } }
   /* les places sur le meuble : 3 en haut puis le reste en bas (ou 4 et 4) */
-  const placeMeuble=(n,h)=>{ const haut=n>6?4:3, e=n>6?70:96; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
+  const placeMeuble=(n,h)=>{ if(n===6) return i=>i<2?[(MX0+MX1)/2+(i?115:-115),YH-h]:[(MX0+MX1)/2+(i-3.5)*70,YL-h]; const haut=n>6?4:3, e=n>6?70:96; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
   /* une rangée devant un animal : j = la place */
   const rang=(X,y,e)=>j=>[X+(j-1.5)*e,y];
 
@@ -117,10 +117,10 @@ FILMS['partage']=function(outils){
         chiotPT(c,x0+85,575,.8,'marron',{T,regard:1}); chiotPT(c,x0+245,575,.8,'blanc',{T,dir:-1,regard:-1});
         for(let i=0;i<3;i++){ if(i<n){ const [x,y]=posDon(T,i,T1,2,st,pl,40); osPT(c,x,y,80); } else if(i===n) osPT(c,ox,oy,80); } }
       if(T>=P[1][1]){ const x0=P[1][0], l=T>=tChacunA&&T<tEtA?.8:0; chiotPT(c,x0+85,565,.8,'marron',{T,content:1}); chiotPT(c,x0+245,565,.8,'blanc',{T,dir:-1,content:1});
-        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?245:85)+(j-1)*52,630,20,{lueur:l}); }
+        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?245:85)+(j<2?(j?30:-30):0),j<2?636:592,17,{lueur:l}); }
       if(T>=P[2][1]){ const x0=P[2][0], [ox,oy]=mainTientPT(c,x0+165,664,1.45,'#fff'); osPT(c,ox,oy,96,{lueur:T>=tArreteA?.9:0}); }
       tab.maj(); return; }
-    if(T>=q2){ const enR=T>=r2, st=stockF(7,334,84,16), pl=(r,j)=>[XK[r]+(j-.5)*80,YRQ]; cabinetPT(c); etagerePT(c,-70,664,YE);
+    if(T>=q2){ const enR=T>=r2, st=stockF(7,334,84,16), pl=(r,j)=>[XK[r]+(j-.5)*100,YRQ]; cabinetPT(c); etagerePT(c,-70,664,YE);
       const tAll=Math.max(q2+.3,tSeptQ-1.4); for(let r=0;r<3;r++){ coussinPT(c,XK[r],YQ-4,180,'#ffd8a8'); chatonPT(c,XK[r],YQ,1.02,CHAT[r],{T,content:enR&&T>=tDeuxR2?1:0,lueur:!enR?(T>=tTroisQ2+r*.25&&T<tChatons+1.4?.8:0):(T>=tTroisR2&&T<tDeuxR2-.2?.7:0),regard:enR&&T>=tReste2?1:0}); }
       const lev=enR&&T>=tReste2-.9&&T<tChacunR2+.4, [ax,ay]=maudPT(c,646,678,.88,lev?.75:0); let hx=ax, hy=ay-16;
       for(let i=0;i<7;i++){ const t=tAll+i*.12; if(T<t) continue; let [x,y]=enR?posDon(T,i,TOIR2,3,st,pl):st(i);
@@ -158,7 +158,7 @@ FILMS['partage']=function(outils){
       chiotsF(c,T,{0:{content:T>=tMieux-.3?1:0},1:{content:T>=tMieux-.3?1:0}});
       if(T>=tJouets-.1) ballePT(c,520,YH-30,30,{z:zoom(T,tJouets-.1,.4)}); if(T>=tBisc0-.1) osPT(c,630,YH-20,70,{z:zoom(T,tBisc0-.1,.4)});
       tab.maj(); return; }
-    const st0=placeMeuble(6,30), st=i=>st0([0,2,1,5,3,4][i]), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
+    const st0=placeMeuble(6,30), st=i=>st0([0,1,2,5,3,4][i]), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
     if(T<s2){ chiotsF(c,T,{0:{content:T>=TOI1[0],lueur:lumC()},1:{content:T>=TOI1[1],lueur:lumC()}});
       for(let i=0;i<6;i++){ const [x,y]=posDon(T,i,TOI1,2,st,pl,100); ballePT(c,x,y,30,{lueur:T>=tTrois1-.1?.6:0}); }
       if(T>=tSix&&T<TOI1[0]-.8) bulleNbGS(c,575,120,6,{r:56,z:zoom(T,tSix,.4)});
@@ -182,8 +182,8 @@ FILMS['partage']=function(outils){
   const questions=[
     question({qc:'03-question',rc:'03b-reponse',bonne:0,phrase:phraseCT(`🦴 🐶🐶 ${E}`,[tHuitQ,tChiotsQ,tCombien1]),pause:phraseCT('👉',[mq1('doigt')]),
       choix:[[mainsSvgGS(4),mq1('quatre')],[mainsSvgGS(8),mq1('huit',2)],[mainsSvgGS(3),mq1('trois')]],reponse:phraseCT(`🐶${NBSP}4`,[tQuatreR])}),
-    question({qc:'05-question',rc:'05b-reponse',bonne:1,phrase:phraseCT(`🍪 🐱🐱🐱${NBSP}?`,[tSeptQ,tChatons]),pause:phraseCT('👉',[mq2('doigt')]),
-      choix:[[poisSvg(2),mq2('deux')],[poisSvg(1),mq2('un',3)],[poisSvg(3),mq2('trois',2)]],reponse:phraseCT(`🍪${NBSP}1`,[tUnR2])})];
+    question({qc:'05-question',rc:'05b-reponse',bonne:1,phrase:phraseCT(`🐠 🐱🐱🐱${NBSP}?`,[tSeptQ,tChatons]),pause:phraseCT('👉',[mq2('doigt')]),
+      choix:[[poisSvg(2),mq2('deux')],[poisSvg(1),mq2('un',3)],[poisSvg(3),mq2('trois',2)]],reponse:phraseCT(`🐠${NBSP}1`,[tUnR2])})];
   const chiotSvg=(x,y,s,P,O,V,COL,tache)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#495057" stroke-width="4" stroke-linejoin="round"><path d="M44 -34 Q98 -50 92 -108" fill="none" stroke="#495057" stroke-width="20" stroke-linecap="round"/><path d="M44 -34 Q98 -50 92 -108" fill="none" stroke="${P}" stroke-width="13" stroke-linecap="round"/><ellipse cx="0" cy="-78" rx="64" ry="76" fill="${P}"/><ellipse cx="0" cy="-64" rx="34" ry="50" fill="${V}" stroke="none"/><ellipse cx="-30" cy="-12" rx="25" ry="15" fill="${P}"/><ellipse cx="30" cy="-12" rx="25" ry="15" fill="${P}"/><rect x="-44" y="-156" width="88" height="17" rx="8" fill="${COL}"/><circle cx="0" cy="-196" r="60" fill="${P}"/>${tache?'<ellipse cx="23" cy="-210" rx="21" ry="19" fill="#d9b38c" stroke="none"/>':''}<ellipse cx="-54" cy="-192" rx="21" ry="44" fill="${O}" transform="rotate(-11 -54 -226)"/><ellipse cx="54" cy="-192" rx="21" ry="44" fill="${O}" transform="rotate(11 54 -226)"/><ellipse cx="0" cy="-172" rx="33" ry="24" fill="${V}"/><circle cx="-22" cy="-208" r="9" fill="#212529" stroke="none"/><circle cx="22" cy="-208" r="9" fill="#212529" stroke="none"/><circle cx="-19" cy="-211" r="3" fill="#fff" stroke="none"/><circle cx="25" cy="-211" r="3" fill="#fff" stroke="none"/><ellipse cx="0" cy="-184" rx="13" ry="9" fill="#212529" stroke="none"/><path d="M-18 -167 Q-9 -158 0 -167 Q9 -158 18 -167" fill="none" stroke="#212529"/></g>`;
   const balleSvg=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="30" fill="#fa5252" stroke="#a61e4d" stroke-width="5"/><path d="M${x-26} ${y-14} Q${x-4} ${y} ${x-12} ${y+27}" fill="none" stroke="#fff" stroke-width="9"/></g>`;
   miniPaysageGS(outils,s2-.8,`Partager${NBSP}pareil${NBSP}!<div style="margin-top:22px;line-height:0"><svg width="1000" height="430" viewBox="0 0 1000 430"><rect width="1000" height="430" rx="36" fill="#e6fcf5"/><path d="M0 330 H1000 V394 Q1000 430 964 430 H36 Q0 430 0 394 Z" fill="#f1f3f5"/>${chiotSvg(250,320,1.2,'#a8652c','#6b3b1f','#f1c79a','#1c7ed6',0)}${chiotSvg(750,320,1.2,'#f8f9fa','#ced4da','#fff','#e64980',1)}${[160,250,340,660,750,840].map(x=>balleSvg(x,388)).join('')}</svg></div>`);
