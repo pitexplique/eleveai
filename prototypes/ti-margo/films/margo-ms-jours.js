@@ -2,7 +2,7 @@
    Trois grandes images côte à côte, dans l'ordre : hier (les bottes sous la pluie), aujourd'hui (le grand soleil, la pince verte), demain (le gâteau d'anniversaire).
    Question : quelle image montre hier ? → la pluie, à gauche. 12 s de silence. Aucun mot écrit. */
 FILMS['jours']=function(outils){
-  const CX=[190,540,890], CY=690, CW=320, CH=500;
+  const CX=[190,540,890], CY=740,  /* relecture 4 : 690 → 740 (la pince loin du titre de la miniature) */ CW=320, CH=500;
   const DUR={'00-accroche':11.139,'01-question':10.277,'01b-reponse':10.261,'02-jeu':13.25};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const a0=m('00-accroche'), tHier=a0('hier'), tBottes=a0('bottes'), tAuj=a0('aujourdhui'), tBeau=a0('beau'), tDem=a0('demain'), tAnniv=a0('anniversaire');
@@ -48,11 +48,14 @@ FILMS['jours']=function(outils){
   const PX=CX[1]-110, PY=CY-CH/2+26;
   function dessiner(T){ K.debut();
     if(T>=jeu){ const zf=zoom(T,jeu+.2,.3);
-      /* le fauteuil du grand */ fond.save(); fond.strokeStyle='#4d6f52'; fond.lineWidth=8; fond.fillStyle='#8fb58f'; fond.beginPath(); fond.roundRect(600,560,420,470,56); fond.fill(); fond.stroke(); fond.fillStyle='#a3c5a1'; fond.beginPath(); fond.roundRect(630,830,360,120,30); fond.fill(); fond.stroke(); fond.restore();
-      personneMS(fond,810,860,.9,{coul:'#3f9d7a',peau:'#c98f62',chev:'#2a1c14',coupe:'chignon',assis:true});
-      enfantMS(fond,300,1080,1.45*Math.min(1,zf),{coul:'#e03131',dir:1});
-      bulle(fond,250,330,zoom(T,tHierJ-.2,.35),1,c=>pinceau(c));
-      bulle(fond,800,270,zoom(T,tDemJ-.2,.35),1,c=>parc(c));
+      /* relecture 4 : un salon au sol plus haut (y 1040) : le fauteuil et l'enfant posés dessus, au-dessus de Ti Margo ; les bulles dans la zone sûre */
+      { const g=fond.createLinearGradient(0,1040,0,1920); g.addColorStop(0,'#dcae78'); g.addColorStop(1,'#c99256'); fond.fillStyle=g; fond.fillRect(0,1040,1080,880); fond.fillStyle='#fff'; fond.fillRect(0,1022,1080,22);
+        fond.strokeStyle='rgba(138,90,43,.26)'; fond.lineWidth=4; for(const y of [1090,1160,1260,1390,1560,1760]){ fond.beginPath(); fond.moveTo(0,y); fond.lineTo(1080,y); fond.stroke(); } }
+      /* le fauteuil du grand */ fond.save(); fond.strokeStyle='#4d6f52'; fond.lineWidth=8; fond.fillStyle='#8fb58f'; fond.beginPath(); fond.roundRect(650,640,390,420,56); fond.fill(); fond.stroke(); fond.fillStyle='#a3c5a1'; fond.beginPath(); fond.roundRect(676,880,338,110,30); fond.fill(); fond.stroke(); fond.restore();
+      personneMS(fond,845,905,.8,{coul:'#3f9d7a',peau:'#c98f62',chev:'#2a1c14',coupe:'chignon',assis:true});
+      enfantMS(fond,235,1060,1.3*Math.min(1,zf),{coul:'#e03131',dir:1});
+      bulle(fond,215,345,zoom(T,tHierJ-.2,.35),1,c=>pinceau(c));
+      bulle(fond,640,370,zoom(T,tDemJ-.2,.35),1,c=>parc(c));
       K.nuit(T); return; }
     const Q=T>=q, R=T>=r;
     for(let k=0;k<3;k++){ const t0=[tHier,tAuj,tDem][k], z=Q?1:zoom(T,t0-.3,.35); if(z<=0) continue; let l=0, pale=0;
@@ -60,12 +63,12 @@ FILMS['jours']=function(outils){
       else if(!R) pale=luMS(T,tHierQ-.3)*.9;
       else { if(k===1) l=luMS(T,tHierR-.3,tAvant+.6)*.6; if(k===0) l=luMS(T,tAvant+.2); }
       fond.save(); fond.translate(CX[k],CY); fond.scale(z,z); fond.translate(-CX[k],-CY); image(fond,k,CX[k],CY,{l,pale,T}); fond.restore(); }
-    if(T>=tAuj){ const u=Q?1:entreE(T,tAuj+.2,tAuj+1); const y=PY-(1-douxE(u))*420; dev.save(); dev.globalAlpha=Math.min(1,u*3); pince(dev,PX,y,{l:Q&&!R?Math.max(luMS(T,tPince-.2,tPince+1.2),luMS(T,tAujQ-.2,tAujQ+1))*.85:(!Q?luMS(T,tAuj+.8,tBeau+1)*.6:0)}); dev.restore(); }
+    if(T>=tAuj){ const u=Q?1:entreE(T,tAuj+.2,tAuj+1); const y=PY;  /* relecture 4 : la pince apparaît sur place (plus de chute seule depuis le haut) */ dev.save(); dev.globalAlpha=Math.min(1,u*3); pince(dev,PX,y,{l:Q&&!R?Math.max(luMS(T,tPince-.2,tPince+1.2),luMS(T,tAujQ-.2,tAujQ+1))*.85:(!Q?luMS(T,tAuj+.8,tBeau+1)*.6:0)}); dev.restore(); }
     if(R) fleche(dev,[CX[1]-30,CY+CH/2+34],[CX[0]+30,CY+CH/2+34],entreE(T,tAvant-.6,tAvant+.3),-70);
     if(T<acc+3) ceintureMS(fond,540,300,.9);
     K.nuit(T); }
 
-  miniMSv(tHierQ+.8,'<span style="color:#1c7ed6">Hier</span>, c\'est le jour d\'avant',{y:225,fs:64,x:90,w:900});
+  miniMSv(tHierQ+.8,'<span style="color:#1c7ed6">Hier</span>, c\'est le jour d\'avant',{y:218,fs:60,x:90,w:900});
   const f=K.film({ titre:'Hier, aujourd\'hui, demain', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
