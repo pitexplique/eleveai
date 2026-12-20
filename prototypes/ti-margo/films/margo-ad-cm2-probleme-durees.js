@@ -98,10 +98,10 @@ FILMS['probleme-durees']=function(outils){
         bandeAD111(c,X(0),X(2),Y,ORANGE,pr(T,t1,.6)); bandeAD111(c,X(2),X(20),Y,VERT,pr(T,t2,mr("l'arrivée")-t2)); friseAD111(c,X(0),X(20),Y,[X(0),X(2),X(8),X(14),X(20)]);
         et(r+.1,['jeudi','22 h'],X(0)+10,Y+104,32,'#343a40'); et(t1,'minuit',X(2),Y-90,32,'#343a40'); /* 19/12 : hors de la bande de la nuit */ et(t1,'vendredi',X(11),Y+62,32,'#343a40'); if(T>=mr('dix-huit')) et(mr('dix-huit'),'18 h',X(20)-10,Y+62,32,'#343a40');
         et(mr('deux'),'2 h',X(1),Y-160,40,ORANGE); if(T>=mr('dix-huit')) et(mr('dix-huit'),'18 h de course',X(14),Y-160,40,VERT,{maxW:420});
-        if(T>=mr('vingt')) et(mr('vingt'),`2 h + 18 h = 20 h`,528,210,44,ROSE,{lueur:1,fond:'#fff',maxW:960});
+        if(T>=mr('vingt')) et(mr('vingt'),`2 h + 18 h = 20 h`,528,88,44,ROSE,{lueur:1,fond:'#fff',maxW:960}); /* corr-3 (20/12) : au-dessus du panneau, loin de « 18 h de course » */
         if(T>=mr('soustrait')) et(mr('soustrait'),`B : 22 − 18, sans voir la nuit`,528,672,38,ROUGE,{fond:'#fff',maxW:960}); }
       tab.maj(); return; }
-    et(com,`À toi${NBSP}!`,528,60,56,ORANGE,{fond:'#fff'}); et(mc('course'),`20 h de course`,528,240,52,BLEU,{fond:'#fff',maxW:900}); et(mc('minutes'),`= ? min`,528,380,60,ROSE,{lueur:1,fond:'#fff',maxW:900});
+    et(com,`À toi${NBSP}!`,528,60,56,ORANGE,{fond:'#fff'}); et(mc('course'),`20 h de course`,528,200,52,BLEU,{fond:'#fff',maxW:900}); et(mc('minutes'),`= ? min`,528,320,60,ROSE,{lueur:1,fond:'#fff',maxW:900});
     tab.maj();
   }
   const phraseQ=[phraseE(`Jeudi 22${NBSP}h → vendredi 18${NBSP}h.`,[mq('jeudi'),mq('vingt-deux'),mq("j'arrive"),mq('vendredi'),mq('dix-huit')]),phraseE(`Combien de temps ai-je couru${NBSP}?`,[mq('Combien'),mq('de'),mq('temps'),mq('ai-je'),mq('couru')])];
