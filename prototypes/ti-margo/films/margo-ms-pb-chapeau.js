@@ -39,7 +39,7 @@ FILMS['pb-chapeau']=function(outils){
       const v=entreE(T,tUn-.3,tUn+.9);
       A3.forEach(([x,ty],k)=>{ let l=luMS(T,tTrois0-.3,tHop-.4)*.7; if(k<2) l=Math.max(l,luMS(T,tVois-.3,tEnc-.3)*.8); else l=Math.max(l,luMS(T,tUn-.1)*.9); doudou(fond,x,ty,l); });
       couverture(dev,720,990,entreE(T,tHop-.2,tHop+.5),v,luMS(T,tEnc-.3,tUn-.3)*.9);
-      if(T<tTrois0+1.5) ceintureMS(fond,540,250,.7);
+      if(T<tTrois0+1.5) ceintureMS(fond,540,232,.6);   /* relecture 4 : au-dessus de la tête de lit (y 300), sans la toucher */
       K.nuit(T); return; }
     const R=T>=r, v=R?entreE(T,tTroisR-.4,tTroisR+.8):0;
     Q4.forEach(([x,ty],k)=>{ let l=0;
