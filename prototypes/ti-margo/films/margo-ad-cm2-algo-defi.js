@@ -103,7 +103,7 @@ FILMS['algo-defi']=function(outils){
       if(!rep){ pionAD118(c,X0,Y0,26,0); et(mq('arriver'),`où vais‑je arriver${NBSP}?`,528,330,46,ROSE,{lueur:1,fond:'#fff'}); }
       else { const t0=mr('Quatre'), t1=mr('carré'), k=pr(T,t0,t1-t0)*4, n=Math.floor(k), fr=k-n, pts=P.slice(0,Math.min(4,n)+1); if(n<4&&fr>0) pts.push([P[n][0]+(P[n+1][0]-P[n][0])*fr,P[n][1]+(P[n+1][1]-P[n][1])*fr]);
         if(k>0) cheminAD118(c,pts,ORANGE,9,1); const fin=pts[pts.length-1]; pionAD118(c,fin[0],fin[1],26,Math.min(3,n)*Math.PI/2+(n<4&&fr>.85?Math.PI/2*(fr-.85)/.15:0));
-        for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const M=[[X0-80,Y0-CT/2],[X0+CT/2,Y0-CT-45],[X0+CT+80,Y0-CT/2],[X0+CT/2,Y0+38]][i]; /* corr-3b (20/12) : « 10 m » des côtés écartés, le pion ne les frôle plus */ et(t0,'10 m',M[0],M[1],30,'#343a40',{fond:'#fff'}); }
+        for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const M=[[X0-88,Y0-CT/2],[X0+CT/2,Y0-CT-45],[X0+CT+88,Y0-CT/2],[X0+CT/2,Y0+38]][i]; /* corr-3b (20/12) : « 10 m » des côtés écartés, le pion ne les frôle plus */ et(t0,'10 m',M[0],M[1],30,'#343a40',{fond:'#fff'}); }
         if(T>=mr('départ')) et(mr('départ'),[`je reviens`,`au départ${NBSP}!`],820,212,42,VERT,{lueur:1,fond:'#fff',maxW:440}); /* corr-3 : sur 2 lignes, au-dessus du « 10 m » du haut */
         if(T>=mr('oublie')){ flecheAD118(c,X0-150,Y0,X0-150,350,ROUGE,7,pr(T,mr('oublie'),.6),1); et(mr('oublie'),[`A : sans quart`,`de tour, tout droit`],260,560,42,ROUGE,{fond:'#fff',maxW:420}); } }
       tab.maj(); return; }
