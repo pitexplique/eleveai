@@ -10,12 +10,12 @@ FILMS['premier-dernier']=function(outils){
   const mr=m('01b-reponse'), tRouge=mr('rouge'), tDevant=mr('devant'), tLigneR=mr('ligne'), tBravo=mr('bravo');
   const mj=m('02-jeu'), tChauss=mj('chaussures'), tPremJ=mj('premiere'), tDernJ=mj('derniere'), tBye=mj('bientot');
 
-  function decor(c){ const g=c.createLinearGradient(0,0,0,560); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1080,560); nuageMS(c,830,190,.6);
-    /* l'école : le mur, les fenêtres, le toit */
-    c.fillStyle='#ffe8cc'; c.strokeStyle='#c08552'; c.lineWidth=6; c.fillRect(60,330,700,330); c.strokeRect(60,330,700,330);
-    c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(30,336); c.lineTo(410,200); c.lineTo(790,336); c.closePath(); c.fill();
-    c.fillStyle='#d0ebff'; c.strokeStyle='#c08552'; for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(110+k*165,390,110,110,10); c.fill(); c.stroke(); }
-    c.fillStyle='#8d5524'; c.fillRect(940,380,30,280); c.fillStyle='#40c057'; for(const [a,b,rr] of [[955,330,100],[890,390,70],[1020,390,70]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
+  function decor(c){ const g=c.createLinearGradient(0,0,0,560); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1080,560); nuageMS(c,600,130,.6);
+    /* l'école : le mur, les fenêtres, le toit (relecture 4 : plus bas, sous le titre de la miniature) */
+    c.fillStyle='#ffe8cc'; c.strokeStyle='#c08552'; c.lineWidth=6; c.fillRect(60,450,700,210); c.strokeRect(60,450,700,210);
+    c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(30,456); c.lineTo(410,378); c.lineTo(790,456); c.closePath(); c.fill();
+    c.fillStyle='#d0ebff'; c.strokeStyle='#c08552'; for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(110+k*165,488,110,100,10); c.fill(); c.stroke(); }
+    c.fillStyle='#8d5524'; c.fillRect(925,500,30,160); c.fillStyle='#40c057'; for(const [a,b,rr] of [[945,455,85],[885,500,60],[1005,500,60]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
     /* la cour */
     const h=c.createLinearGradient(0,660,0,1920); h.addColorStop(0,'#dee2e6'); h.addColorStop(1,'#ced4da'); c.fillStyle=h; c.fillRect(0,660,1080,1260);
     c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=10; c.beginPath(); c.moveTo(0,1050); c.lineTo(1080,1050); c.stroke(); c.beginPath(); c.moveTo(0,760); c.lineTo(1080,760); c.stroke();
@@ -35,14 +35,15 @@ FILMS['premier-dernier']=function(outils){
         enfantMS(fond,x-120+d,RY,RS,{coul:['#7950f2','#20c997','#e8590c'][i],dir:1,l,pas:court?1:0,T:T*1.4,k:i}); });
       if(T<tCourse+2.5) ceintureMS(fond,880,1180,.6);
       K.nuit(T); return; }
-    const R=T>=r; arrivee(fond,!R?luMS(T,tLigne-.4,tPremierQ)*1:(R?luMS(T,tLigneR-.4,tBravo)*.8:0));
+    const R=T>=r, la=!R?luMS(T,tLigne-.4,tPremierQ)*1:luMS(T,tLigneR-.4,tBravo)*.8; if(la>0) lueurMS(fond,LIGNE,880,90,240,la*.8);
     RX.forEach((x,i)=>{ let xx=x, p=1, l=!R?luMS(T,tPremierQ-.4)*.55:0;
-      if(R&&i===2){ l=luMS(T,tRouge-.3)*1; xx=x+150*douxE(entreE(T,tLigneR,tBravo+.6)); }
+      if(R&&i===2){ l=luMS(T,tRouge-.3)*1; xx=x+12*douxE(entreE(T,tLigneR,tBravo+.6)); }   /* relecture 4 : « tout près de la ligne », il s'arrête devant le damier (plus de drapeau sur la tête) */
       if(R&&i<2) xx=x+60*douxE(entreE(T,tLigneR,tBravo+.6));
       enfantMS(fond,xx,RY,RS,{coul:['#2f9e44','#fab005','#e03131'][i],dir:1,l,pas:p,T:T*1.4,k:i+2,maillot:true}); });
+    arrivee(fond,0);   /* le damier par-dessus les lueurs des coureurs */
     K.nuit(T); }
 
-  miniMSv(tDernier0+.6,'Le <span style="color:#e8590c">premier</span>,<br>le dernier',{y:215,fs:84,x:140,w:800});
+  miniMSv(tDernier0+.6,'Le <span style="color:#e8590c">premier</span>, le dernier',{y:215,fs:66,x:100,w:880});
   const f=K.film({ titre:'La course dans la cour', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
