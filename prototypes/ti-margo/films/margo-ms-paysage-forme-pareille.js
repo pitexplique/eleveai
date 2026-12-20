@@ -47,9 +47,13 @@ FILMS['forme-pareille']=function(){
   const fil=(c,x,y0,y1)=>{ c.save(); c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(x,y0); c.lineTo(x,y1); c.stroke(); c.restore(); };
 
   function dessiner(T){
-    if(T>=j){ K.debut('maison'); const a=.5*douxE(entreE(T,tTourneJ-.1,tTourneJ+1.3)), l=luMS(T,tChangeJ-.3,tBye)*.8, z=entreE(T,tLivre-.5,tLivre+.1);
-      if(z>0){ fond.save(); fond.globalAlpha=z; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(820,840,800,40,10); fond.fill(); fond.stroke();
-        if(l>0) lueurMS(fond,1220,640,260,280,l); fond.translate(1220,660); fond.rotate(a); livreMA(fond,0,0,2.4,'#1c7ed6'); fond.restore(); }
+    /* relecture 4 : une table basse sur pieds ; le livre debout sur la table bascule sur son coin et se couche sur le côté, toujours posé */
+    if(T>=j){ K.debut('maison'); const a=Math.PI/2*douxE(entreE(T,tTourneJ-.1,tTourneJ+1.3)), l=luMS(T,tChangeJ-.3,tBye)*.8, z=entreE(T,tLivre-.5,tLivre+.1);
+      if(z>0){ fond.save(); fond.globalAlpha=z; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=7;
+        for(const x of [800,1660]){ fond.beginPath(); fond.roundRect(x,870,36,120,8); fond.fill(); fond.stroke(); }
+        fond.beginPath(); fond.roundRect(760,840,960,40,10); fond.fill(); fond.stroke();
+        const PX=1324, PY=836, cx=PX+(-144*Math.cos(a)+176*Math.sin(a)), cy=PY+(-144*Math.sin(a)-176*Math.cos(a));
+        if(l>0) lueurMS(fond,cx,cy,260,280,l); fond.translate(PX,PY); fond.rotate(a); fond.translate(-144,-176); livreMA(fond,0,0,2.4,'#1c7ed6'); fond.restore(); }
       K.nuit(T); return; }
     if(T<car){ K.debut('chambre');
       [['rouge',4],['bleu',3],['jaune',0]].forEach(([co,n],k)=>{ const x=MX[k], a=Math.sin(T*.7+k*2)*.4, lk=Math.max(luMS(T,tFormes0-.3+k*.2,tTournent+1.4)*.8,luMS(T,tMobile-.3,tMobile+1)*.5);
@@ -79,7 +83,7 @@ FILMS['forme-pareille']=function(){
       forme(dev,x,y,3,260,a,'orange',{l:R?Math.max(luMS(T,tCelleci-.3,tTourneR)*.7,luMS(T,tFormeR-.3)*.6):0,cotes:cot,pointes:po,alpha:u>=1?.88:1}); }
     K.nuit(T); }
 
-  miniMS(tPareils1+.8,'Tournée,<br><span style="color:#e8590c">c’est la même forme</span> !',{x:600,w:1280,y:10,fs:74,bas:20,px:560,pw:1320});
+  miniMS(tPareils1+.8,'Tournée,<br><span style="color:#e8590c">c’est la même forme</span> !',{x:600,w:1280,y:10,fs:64,bas:20,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.y=0; scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
