@@ -44,13 +44,15 @@ FILMS['motif-copier']=function(outils){
   function place(c,x,y,T){ const p=.55+.45*Math.sin(T*4); haloPS(c,cc=>{ cc.moveTo(x-W/2,y); cc.lineTo(x+W/2,y); cc.lineTo(x,y+H); cc.closePath(); },.5+.5*p,{ep:18});
     c.save(); c.setLineDash([20,14]); c.strokeStyle='#fff'; c.lineWidth=8; c.beginPath(); c.moveTo(x-W/2,y); c.lineTo(x+W/2,y); c.lineTo(x,y+H); c.closePath(); c.stroke(); c.restore(); }
   /* un fanion qui vole : de (x0, y0) à (x1, y1), u = 0 → 1 */
-  function vole(c,[x0,y0],[x1,y1],u,co,l=0){ const v=douxE(u); fanion(c,x0+(x1-x0)*v,y0+(y1-y0)*v-110*Math.sin(Math.PI*v),co,l); }
-  /* le panier des fanions, à droite de Ti Margo */
-  function panier(c){ const x=900, y=1330; ombrePS(c,x,y+6,150,18,.3);
+  function vole(c,[x0,y0],[x1,y1],u,co,l=0,s0=1){ const v=douxE(u), s=s0+(1-s0)*v; c.save(); c.translate(x0+(x1-x0)*v,y0+(y1-y0)*v-110*Math.sin(Math.PI*v)); c.scale(s,s); fanion(c,0,0,co,l); c.restore(); }
+  /* un fanion qui attend sur la ficelle basse, un peu plus petit (0,9) : loin des pointes du dessus et du sol */
+  const SA=.9; function fanionA(c,x,y,co){ c.save(); c.translate(x,y); c.scale(SA,SA); fanion(c,0,0,co); c.restore(); }
+  /* le panier des fanions, par terre à gauche de Ti Margo */
+  function panier(c){ const x=190, y=1740; ombrePS(c,x,y+6,150,18,.3);
     for(const [dx,co,a] of [[-50,'rose',-.25],[40,'vert',.2],[0,'rose',0]]){ c.save(); c.translate(x+dx,y-150); c.rotate(a); c.scale(.55,.55); fanion(c,0,-60,co); c.restore(); }
     c.fillStyle='#e0a96d'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.moveTo(x-140,y-150); c.lineTo(x+140,y-150); c.lineTo(x+115,y); c.lineTo(x-115,y); c.closePath(); c.fill(); c.stroke();
     c.save(); c.clip(); c.strokeStyle='rgba(138,90,43,.45)'; c.lineWidth=5; for(let k=y-128;k<y;k+=24){ c.beginPath(); c.moveTo(x-140,k); c.lineTo(x+140,k); c.stroke(); } c.restore(); }
-  const PB=[900,1150];
+  const PB=[190,1560];
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* le canapé : coussin, doudou, coussin ; dessous, par terre, la même file */
@@ -75,12 +77,12 @@ FILMS['motif-copier']=function(outils){
       else { const sien=['rose','vert'];
         sien.forEach((co,i)=>fanion(fond,XS[i],FB,co,enR?Math.max(luPS(T,tPr[i]-.15,tPr[i]+.5)*.9,luPS(T,tMemeR-.3)):0));
         /* la ficelle basse et ses deux fanions qui attendent : vert à gauche, rose à droite */
-        const Y3=768, VE=[230,Y3], RO=[850,Y3], monte=enR?entreE(T,tRoseR-.7,tRoseR+.1):0;
+        const Y3=782, VE=[230,Y3], RO=[850,Y3], monte=enR?entreE(T,tRoseR-.7,tRoseR+.1):0;
         fond.strokeStyle='#5c3a1e'; fond.lineWidth=6; fond.beginPath(); fond.moveTo(24,Y3); fond.quadraticCurveTo(540,Y3+12,1056,Y3); fond.stroke();
         if(monte<1) place(fond,XS[2],FB,T);
-        fanion(fond,VE[0],VE[1],'vert');
-        if(monte<=0) fanion(fond,RO[0],RO[1],'rose');
-        else vole(fond,RO,[XS[2],FB],monte,'rose',Math.max(luPS(T,tRoseR-.4),luPS(T,tPr[2]-.15,tPr[2]+.5)*.9)); } }
+        fanionA(fond,VE[0],VE[1],'vert');
+        if(monte<=0) fanionA(fond,RO[0],RO[1],'rose');
+        else vole(fond,RO,[XS[2],FB],monte,'rose',Math.max(luPS(T,tRoseR-.4),luPS(T,tPr[2]-.15,tPr[2]+.5)*.9),SA); } }
     K.nuit(T); }
 
   miniPSv(acc+12.6,'Je fais la <span style="color:#c2255c">même</span><br>guirlande !',{y:790,fs:60,x:90,w:640});
