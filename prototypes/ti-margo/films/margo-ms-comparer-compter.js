@@ -2,7 +2,7 @@
    C'est presque pareil : pour savoir, je compte. Cagettes : CITRONS (4) à gauche, oranges (6) au milieu, pommes (5) à droite.
    Question : où y en a-t-il le moins ? → les citrons. Chaque fruit s'allume avant que le nombre soit dit. 12 s de silence. */
 FILMS['comparer-compter']=function(outils){
-  const ETAL=900, QX=[180,540,900], QF=[['citron',4],['orange',6],['pomme',5]];
+  const ETAL=900, QX=[178,540,902], QF=[['citron',4],['orange',6],['pomme',5]];
   const DUR={'00-accroche':13.081,'01-question':9.394,'01b-reponse':13.905,'02-jeu':13.479};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tMarche=m0('marche'), tFr=[m0('citrons'),m0('oranges'),m0('pommes')], tPareil=m0('pareil'), tCompte=m0('compte');
@@ -14,7 +14,7 @@ FILMS['comparer-compter']=function(outils){
     c.fillStyle='#e9ecef'; c.fillRect(0,780,1080,1140); c.strokeStyle='rgba(73,80,87,.18)'; c.lineWidth=4; for(let y=820;y<1920;y+=90){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); }
     /* le store rayé de l'étal, ses poteaux, la table */
     for(let k=0;k<9;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.fillRect(k*120,240,120,110); c.beginPath(); c.arc(k*120+60,350,60,0,Math.PI); c.fill(); }
-    c.fillStyle='#8a5a2b'; for(const x of [24,1036]) c.fillRect(x,350,22,560);
+    c.fillStyle='#8a5a2b'; for(const x of [0,1062]) c.fillRect(x,350,18,560);   /* relecture 4 : les poteaux au bord, les cagettes ne les touchent plus */
     c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; c.beginPath(); c.roundRect(0,ETAL,1080,44,8); c.fill(); c.stroke();
     c.fillStyle='#a9744f'; c.beginPath(); c.rect(30,ETAL+44,1020,300); c.fill(); c.stroke(); }
 
@@ -29,9 +29,9 @@ FILMS['comparer-compter']=function(outils){
     c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-r*.35,-r*.3,r*.2,r*.12,-.6,0,7); c.fill(); c.restore(); }
   /* le tas de n fruits sur une cagette : rangées 3, 2, 1 (4 = 3 + 1) */
   const TAS={4:[[-1,0],[0,0],[1,0],[-.5,-1]],5:[[-1,0],[0,0],[1,0],[-.5,-1],[.5,-1]],6:[[-1,0],[0,0],[1,0],[-.5,-1],[.5,-1],[0,-2]]};
-  function cagette(c,x,type,n,{lueur=0,pale=0,L=()=>0,z=1}={}){ if(z<=0) return; const w=340, h=130, y0=ETAL-h, r=48;
-    c.save(); c.globalAlpha=Math.min(1,z); const ch=cc=>cc.roundRect(x-w/2-8,y0-290,w+16,h+300,26); haloMS(c,ch,lueur); haloMS(c,ch,pale,{pale:true});
-    TAS[n].forEach(([i,j],k)=>fruit(c,x+i*(type==='citron'?114:106),y0-r+6+j*90,r*(type==='citron'?.94:1),type,L(k)));
+  function cagette(c,x,type,n,{lueur=0,pale=0,L=()=>0,z=1}={}){ if(z<=0) return; const w=290, h=130, y0=ETAL-h, r=44;   /* relecture 4 : cagettes moins larges, à 30 px des bords et 70 px l'une de l'autre */
+    c.save(); c.globalAlpha=Math.min(1,z); const ch=cc=>cc.roundRect(x-w/2-4,y0-290,w+8,h+300,26); haloMS(c,ch,lueur); haloMS(c,ch,pale,{pale:true});
+    TAS[n].forEach(([i,j],k)=>fruit(c,x+i*(type==='citron'?100:98),y0-r+6+j*84,r*(type==='citron'?.9:1),type,L(k)));
     c.fillStyle='#e9c07a'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; for(let k=0;k<3;k++){ c.beginPath(); c.roundRect(x-w/2,y0+k*44,w,34,6); c.fill(); c.stroke(); }
     c.fillStyle='#c99256'; for(const d of [-1,1]){ c.beginPath(); c.roundRect(x+d*(w/2-12)-12,y0-6,24,h+6,5); c.fill(); c.stroke(); } c.restore(); }
 
@@ -48,7 +48,7 @@ FILMS['comparer-compter']=function(outils){
       else { const d=i===0?.85:(tNb[i]-tMots[i-1]-.5)/n, t0=i===0?r+.6:tMots[i-1]+.2;
         L=k=>Math.max(lueurMA(T,t0+k*d,tNb[i]+1.2),i===0?luMS(T,tQ2-.3)*.8:0); if(i===0) lu=luMS(T,tQ2-.3); }
       cagette(fond,QX[i],ty,n,{lueur:lu,pale:pa,L,z}); });
-    if(T<tMarche+2) ceintureMS(fond,540,140,.7);
+    if(T<Math.min(tMarche+2,tFr[1]-.6)) ceintureMS(fond,540,500,.8);   /* relecture 4 : dans la zone sûre, sur le ciel libre */
     K.nuit(T); }
 
   miniMSv(tQ2+.5,'Où y en a-t-il<br>le <span style="color:#e8590c">moins</span> ?',{y:220,fs:82,x:90,w:900});
