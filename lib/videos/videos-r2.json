@@ -30786,5 +30786,59 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple"
+ },
+ "margo-ps-position-short": {
+  "fichier": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-short.mp4",
+  "poster": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/04-ps-position/eleveai-maths-margo-ps-position-short-miniature.vignette.webp",
+  "titre": "Les courses : dans, ou à côté — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_espace_position&display=simple"
+ },
+ "margo-ps-motif-copier": {
+  "fichier": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-paysage.mp4",
+  "poster": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/22-ps-motif-copier/eleveai-maths-margo-ps-motif-copier-paysage-miniature.vignette.webp",
+  "titre": "La guirlande du sapin : le même motif — Ti Margo — épisode 22 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_copier&display=simple"
+ },
+ "margo-ps-motif-cache": {
+  "fichier": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-paysage.mp4",
+  "poster": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/23-ps-motif-cache/eleveai-maths-margo-ps-motif-cache-paysage-miniature.vignette.webp",
+  "titre": "Le petit train : le motif caché — Ti Margo — épisode 23 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_cache&display=simple"
+ },
+ "margo-ps-motif-memoire": {
+  "fichier": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-paysage.mp4",
+  "poster": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-paysage-miniature.vignette.webp",
+  "titre": "Le collier du carnaval : je m'en souviens — Ti Margo — épisode 24 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_memoire&display=simple"
+ },
+ "margo-ps-jour-nuit": {
+  "fichier": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-paysage.mp4",
+  "poster": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/26-ps-jour-nuit/eleveai-maths-margo-ps-jour-nuit-paysage-miniature.vignette.webp",
+  "titre": "Ma rue : le jour, la nuit — Ti Margo — épisode 26 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_jour_nuit&display=simple"
+ },
+ "margo-ps-avant-apres": {
+  "fichier": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-paysage.mp4",
+  "poster": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/27-ps-avant-apres/eleveai-maths-margo-ps-avant-apres-paysage-miniature.vignette.webp",
+  "titre": "Le bain : avant, après — Ti Margo — épisode 27 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_avant_apres&display=simple"
  }
 }
