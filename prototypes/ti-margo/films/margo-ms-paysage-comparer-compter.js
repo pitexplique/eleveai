@@ -4,8 +4,9 @@
    Question au garage de l'école : 3 grosses poussettes rouges (le piège : elles prennent le plus de place), 4 trottinettes bleues,
    5 petits TRICYCLES jaunes à droite → les tricycles. 12 s de silence. */
 FILMS['comparer-compter']=function(){
-  const CX=[720,1060,1400,1740], CY=600, BX=[712,933,1154,1375,1596,1817], BY=930, VCOUL=['#e03131','#1c7ed6','#2f9e44','#f08c00'];
-  const BAIE=[[555,690,1140,955],[1085,300,1560,585],[1235,610,1815,955]], PX=[650,845,1040], TX=[1150,1265,1380,1495], RX=[[1330,940],[1525,940],[1720,940],[1427,790],[1622,790]];
+  const CX=[720,1060,1400,1740], CY=600, BX=[684,907,1130,1353,1576,1799], BY=930, VCOUL=['#e03131','#1c7ed6','#2f9e44','#f08c00'];
+  /* relecture 4 : les vélos et le garage s'écartent du bord droit et de la queue de Ti Margo */
+  const BAIE=[[610,690,1200,955],[1085,300,1560,585],[1235,610,1815,955]], PX=[705,895,1085], TX=[1150,1265,1380,1495], RX=[[1330,940],[1525,940],[1720,940],[1427,790],[1622,790]];
   const K=kitMS({'00-accroche':11.988,'01-doute':12.184,'02-compter':36.03,'03-comparer':8.382,'04-question':13.878,'04b-reponse':17.864,'05-jeu':14.922},
     {ecole:decorEcole,garage:decorGarage,cuisine:decorCuisine},{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,doute,compter,comparer]=K.t;
@@ -26,16 +27,16 @@ FILMS['comparer-compter']=function(){
     c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(950,272); c.lineTo(1430,252); c.lineTo(1910,272); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#a5d8ff'; c.strokeStyle='#495057'; c.lineWidth=5; for(let x=1030;x<1860;x+=130){ c.beginPath(); c.roundRect(x,300,80,70,6); c.fill(); c.stroke(); }
     c.restore();
-    for(const x of [140,600]){ c.fillStyle='#8a5a2b'; c.fillRect(x-14,300,28,130); c.fillStyle='#51cf66'; c.beginPath(); c.arc(x,270,80,0,7); c.fill(); }
+    for(const x of [520,760]){ c.fillStyle='#8a5a2b'; c.fillRect(x-14,330,28,100);   /* relecture 4 : plus d'arbre derrière la tête de Ti Margo */ c.fillStyle='#51cf66'; c.beginPath(); c.arc(x,305,70,0,7); c.fill(); }
     /* la rue, puis le trottoir */
     c.fillStyle='#868e96'; c.fillRect(0,420,1920,230); c.fillStyle='#fff'; for(let x=40;x<1920;x+=220) c.fillRect(x,628,120,10);
     c.fillStyle='#dee2e6'; c.fillRect(0,650,1920,430); c.fillStyle='#adb5bd'; c.fillRect(0,650,1920,14); c.strokeStyle='rgba(73,80,87,.2)'; c.lineWidth=3; for(let x=0;x<1920;x+=160){ c.beginPath(); c.moveTo(x,664); c.lineTo(x-60,1080); c.stroke(); }
     /* la grille de l'école, derrière les vélos */
-    c.strokeStyle='#2b8a3e'; c.lineWidth=9; c.beginPath(); c.moveTo(610,700); c.lineTo(1920,700); c.moveTo(610,880); c.lineTo(1920,880); c.stroke(); c.lineWidth=7; for(let x=620;x<1920;x+=44){ c.beginPath(); c.moveTo(x,690); c.lineTo(x,900); c.stroke(); } }
+    c.strokeStyle='rgba(43,138,62,.45)'; c.lineWidth=9; c.beginPath(); c.moveTo(610,700);   /* relecture 4 : la grille, plus pâle, ne barre plus les vélos */ c.lineTo(1920,700); c.moveTo(610,880); c.lineTo(1920,880); c.stroke(); c.lineWidth=7; for(let x=620;x<1920;x+=44){ c.beginPath(); c.moveTo(x,690); c.lineTo(x,900); c.stroke(); } }
   function decorGarage(c){ ciel(c,1080); c.fillStyle='#c5f6fa'; c.fillRect(0,0,1920,1080); ciel(c,300);
     c.fillStyle='#e9ecef'; c.fillRect(0,300,1920,780); c.fillStyle='#ced4da'; c.fillRect(0,690,1920,390);
-    c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.roundRect(540,230,1380,60,10); c.fill(); c.stroke();
-    for(const x of [560,1900]){ c.beginPath(); c.roundRect(x-10,290,20,650,6); c.fill(); }
+    c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.roundRect(575,230,1345,60,10); c.fill(); c.stroke();
+    for(const x of [590,1900]){ c.beginPath(); c.roundRect(x-10,290,20,650,6); c.fill(); }
     BAIE.forEach(([a,b,cx,d],i)=>{ c.fillStyle=['rgba(255,135,135,.2)','rgba(116,192,252,.22)','rgba(255,212,59,.24)'][i]; c.beginPath(); c.roundRect(a,b,cx-a,d-b,20); c.fill(); });
     /* l'étagère murale des trottinettes */
     c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=6; c.beginPath(); c.roundRect(1090,560,460,22,6); c.fill(); c.stroke(); for(const x of [1120,1500]){ c.beginPath(); c.moveTo(x,582); c.lineTo(x+16,624); c.lineTo(x+32,582); c.fill(); c.stroke(); } }
@@ -108,7 +109,7 @@ FILMS['comparer-compter']=function(){
     [3,4,0,1,2].forEach(k=>tricycle(fond,RX[k][0],RX[k][1],un(2,k),1.4));
     K.nuit(T); }
 
-  miniMS(tPlus3+.6,'Je <span style="color:#e8590c">compte</span> des deux côtés !',{x:40,w:700,y:20,fs:66,bas:20,px:560,pw:1320});
+  miniMS(tPlus3+.6,'Je <span style="color:#e8590c">compte</span><br>des deux côtés !',{x:40,w:560,y:20,fs:62,bas:20,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
