@@ -118,7 +118,7 @@ FILMS['coder-deplacement']=function(outils){
   const clig=(T,t,d=1.4)=>T>=t&&T<t+d?`rgba(240,101,149,${.55+.45*Math.sin(T*9)})`:null;
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   const MARS={trait:'#a0522d',fond:'#e8a87c',lw:3};
-  function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqAD115P(c,T,t,txt,x,y,taille,coul,o), li=(t,txt,y,coul=CR,taille=56)=>ligneAD115P(c,T,t,txt,-60,y,taille,coul,1180);
+  function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqAD115P(c,T,t,txt,x,y,taille,coul,o), cartes=(L,xc,y,taille,coul,gap=14)=>{ /* corr-3b (20/12) : cartes du code à écart égal */ const w=L.map(([,s])=>texteAD115P(c,s,0,0,taille,'','',false)+taille*.8), tot=w.reduce((a,b)=>a+b,0)+gap*(L.length-1); let x=xc-tot/2; L.forEach(([t,s],i)=>{ et(t,s,x+w[i]/2,y,taille,coul); x+=w[i]+gap; }); }, li=(t,txt,y,coul=CR,taille=56)=>ligneAD115P(c,T,t,txt,-60,y,taille,coul,1180);
     if(T>=ap){ /* ce que tu as appris */
       li(mA('carreau'),`une flèche = un carreau`,200);
       li(mA("l'ordre"),`j'écris les flèches dans l'ordre`,340);
@@ -135,12 +135,12 @@ FILMS['coder-deplacement']=function(outils){
           if(T>=p1('tôt')) et(p1('tôt'),`B : un carreau trop tôt`,200,560,40,ROUGE,{maxW:600});
           if(T>=p1('directions')) et(p1('directions'),`C : ↓ et → inversées`,200,645,40,ROUGE,{maxW:600}); }
       } else { const rep=T>=r2, b=[1,3]; baseAD115P(c,cx(1),cy(3),K);
-        if(!rep){ robotAD115P(c,cx(1),cy(3)-10,.85); [[n2('haut'),'↑'],[n2('haut',2),'↑'],[n2('droite'),'→'],[n2('bas'),'↓']].forEach(([t,s],i)=>{ if(T>=t) et(t,s,80+i*80,80,52,ORANGE); });
+        if(!rep){ robotAD115P(c,cx(1),cy(3)-10,.85); cartes([[n2('haut'),'↑'],[n2('haut',2),'↑'],[n2('droite'),'→'],[n2('bas'),'↓']],200,80,52,ORANGE);
           et(n2('arrive-t-il'),`où arrive‑t‑il${NBSP}?`,200,600,42,ROSE,{lueur:1,maxW:600}); }
         else { const s1=[p2('Deux'),p2('haut')], s2=[p2('un'),p2('droite')], s3=[p2('un',2),p2('bas')], k1=pr(T,s1[0],s1[1]-s1[0]+.2), k2=pr(T,s2[0],s2[1]-s2[0]+.2), k3=pr(T,s3[0],s3[1]-s3[0]+.2);
           if(k1>0) cheminAD115P(c,[[cx(1),cy(3)],[cx(1),cy(3)-2*K*k1]],ORANGE,8,1); if(k2>0) cheminAD115P(c,[[cx(1),cy(1)],[cx(1)+K*k2,cy(1)]],ORANGE,8,1); if(k3>0) cheminAD115P(c,[[cx(2),cy(1)],[cx(2),cy(1)+K*k3]],ORANGE,8,1);
           robotAD115P(c,cx(1)+K*k2,cy(3)-2*K*k1+K*k3-10,.85);
-          [['↑',s1[0]],['↑',s1[0]+.3],['→',s2[1]],['↓',s3[1]]].forEach(([s,t],i)=>{ if(T>=t) et(t,s,80+i*80,80,52,ORANGE); });
+          cartes([[s1[0],'↑'],[s1[0]+.3,'↑'],[s2[1],'→'],[s3[1],'↓']],200,80,52,ORANGE);
           if(T>=p2('final')) et(p2('final'),`1 en haut, 1 à droite`,200,540,42,ROSE,{lueur:1,fond:'#fff',maxW:600});
           if(T>=p2('oublie')) et(p2('oublie'),[`A oublie`,`la flèche ↓`],50,640,38,ROUGE,{maxW:300}); if(T>=p2('compte')) et(p2('compte'),[`B compte ↓`,`vers le haut`],350,640,38,ROUGE,{maxW:300}); }
       }
@@ -174,10 +174,10 @@ FILMS['coder-deplacement']=function(outils){
   const questions=[
     question('04-question','04b-reponse','A',[phraseE(`Quel code mène le robot jusqu'au rocher E${NBSP}?`,[n1('Quel'),n1('code'),n1('mène'),n1('le'),n1('robot'),n1("jusqu'au"),n1('rocher'),n1('E')])],
       [`→ → → → ↓`,`→ → → ↓`,`↓ ↓ ↓ ↓ →`],
-      [phraseE(`4 carreaux → puis 1 carreau ↓`,[p1('Quatre'),p1('carreaux'),p1('droite'),p1('puis'),p1('un'),p1('un'),p1('bas')])]),
+      [phraseE(`4 carreaux${NBSP}→ puis 1${NBSP}carreau${NBSP}↓`,[p1('Quatre'),p1('carreaux'),p1('puis'),p1('un')])]),
     question('05-question','05b-reponse','C',[phraseE(`Le robot part de sa base et suit le code ↑ ↑ → ↓.`,[n2('Le'),n2('robot'),n2('part'),n2('de'),n2('sa'),n2('base'),n2('et'),n2('suit'),n2('le',2),n2('code'),n2('haut'),n2('haut',2),n2('droite'),n2('bas')]),phraseE(`Où arrive‑t‑il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
       [`2${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`,`3${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`,`1${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`],
-      [phraseE(`↑ ↑ → ↓`,[p2('Deux'),p2('haut'),p2('droite'),p2('bas')]),phraseE(`au final${NBSP}: 1 en haut et 1 à droite`,[p2('Au'),p2('final'),p2('un',3),p2('en'),p2('haut',2),p2('et'),p2('un',4),p2('à'),p2('droite',2)])])
+      [phraseE(`↑ ↑ → ↓`,[p2('Deux'),p2('haut'),p2('droite'),p2('bas')]),phraseE(`au final${NBSP}: 1${NBSP}en${NBSP}haut et 1${NBSP}à${NBSP}droite`,[p2('Au'),p2('final'),p2('un',3),p2('et'),p2('un',4)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'→ ↑ ← ↓');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
