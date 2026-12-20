@@ -32,7 +32,7 @@ FILMS['forme-assembler']=function(outils){
   function carte(c,[x,y,w,h],l=0){ const f=cc=>cc.roundRect(x-w/2,y-h/2,w,h,18); haloMS(c,f,l,{ep:20}); c.save(); c.fillStyle='rgba(60,40,20,.15)'; c.beginPath(); c.roundRect(x-w/2+10,y-h/2+12,w,h,18); c.fill();
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; c.beginPath(); f(c); c.fill(); c.stroke(); c.restore(); }
   const CM={murs:'orange',fen:'bleu',toit:'violet'};
-  function modele(c,L={}){ for(const k of ORD) papier(c,FOR[k],BM[2],...PM[k],0,CM[k],{l:L[k]||0}); }
+  function modele(c,L={},C=CM){ for(const k of ORD) papier(c,FOR[k],BM[2],...PM[k],0,C[k],{l:L[k]||0}); }
 
   /* le début : les trois pièces en bas, puis posées sur la feuille quand on les nomme */
   const VRAC={murs:[200,ROW,.12],fen:[540,ROW,-.2],toit:[880,ROW+10,.22]}, VOL={murs:[tCarre0-.2,tMurs+.3],fen:[tPetit0-.2,tFenetre+.2],toit:[tTri0-.2,tToit0+.2]};
@@ -52,7 +52,7 @@ FILMS['forme-assembler']=function(outils){
       K.nuit(T); return; }
     /* la question */
     const R=T>=r, CQ={murs:'vert',fen:'jaune'};
-    carte(fond,CARTE,!R?luMS(T,tModeleQ-.3,tModeleQ+1.4)*.8:luMS(T,tModeleR-.3,tHaut-.3)*.7); modele(fond,{toit:R?luMS(T,tHaut-.4,tRouge-.2)*.95:0});
+    carte(fond,CARTE,!R?luMS(T,tModeleQ-.3,tModeleQ+1.4)*.8:luMS(T,tModeleR-.3,tHaut-.3)*.7); modele(fond,{toit:R?luMS(T,tHaut-.4,tRouge-.2)*.95:0},{...CQ,toit:'rouge'});   /* relecture 4 : le modèle a les couleurs de la maison à finir */
     carte(fond,FEU,!R?luMS(T,tMaisonQ-.3,tMaisonQ+1.4)*.8:0);
     const lfin=R?luMS(T,tToitR-.3):0; for(const k of ['murs','fen']) papier(fond,FOR[k],BF[2],...PF[k],0,CQ[k],{l:lfin});
     const ve=entreE(T,tPieceQ-.4,tPieceQ+.2), u=R?douxE(entreE(T,tRouge+.2,tRouge+1.3)):0; if(u<1&&ve>0) papier(fond,'grand',BF[2],...PF.toit,0,'rouge',{vide:ve*(.6+.4*(!R?luMS(T,tPieceQ-.3,tLaquelle+.4):1))});
