@@ -101,7 +101,7 @@ FILMS['avant-apres']=function(outils){
       boue(dev,window.MINI?XM:ouEst(T)[0],T<tPlouf-.9?1:1-entreE(T,tPlouf-.9,tPlouf-.5));
       if(T>=tApres2-.6&&T<q) serviette(dev,XM,entreE(T,tApres2-.6,tApres2),T);
       if(T>=tAvant2-.6) petites(fond,entreE(T,tAvant2-.6,tAvant2),luPS(T,tAvant2-.2,tBoue2+1.2),luPS(T,tApres2b-.2,tPropre2b+1.4));
-      if(T<acc+3.5) ceinturePS(fond,860,1010,.6); }
+      if(T<acc+3.5) ceinturePS(fond,720,1012,.6); }   /* ml4 : loin du pied de la baignoire */
     else { const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
       /* corr-3 : l'écran repeint en entier, opaque (mur crème, sol) : plus de lavabo ni de miroir en transparence */
       fond.fillStyle='#fff9db'; fond.fillRect(0,0,1920,780); { const g=fond.createLinearGradient(0,780,0,1080); g.addColorStop(0,'#f1f3f5'); g.addColorStop(1,'#dee2e6'); fond.fillStyle=g; fond.fillRect(0,780,1920,300); }
@@ -111,7 +111,7 @@ FILMS['avant-apres']=function(outils){
 
   /* où est Ti Margo : il arrive, saute dans le bain, ressort */
   function ouEst(T){ if(T>=q) return [300,0,false];
-    if(T<acc+1.4) return [140+(XM-140)*douxE(entreE(T,acc,acc+1.4)),0,T>=acc&&T<acc+1.4];
+    if(T<acc+1.4) return [290+(XM-290)*douxE(entreE(T,acc,acc+1.4)),0,T>=acc&&T<acc+1.4]   /* ml4 : part de 290, entier dans l'image */;
     if(T<tPlouf-.9) return [XM,0,false];
     if(T<tPlouf-.05){ const u=entreE(T,tPlouf-.9,tPlouf-.05); return [XM+(XB-XM)*douxE(u),H_PS(260)*Math.sin(Math.PI*u),false]; }
     if(T<tApres2-1.1) return [XB,0,false];
