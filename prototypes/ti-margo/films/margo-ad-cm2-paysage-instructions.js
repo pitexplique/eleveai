@@ -112,22 +112,22 @@ FILMS['instructions']=function(outils){
   const finTitre=m0('sport')-.08;
   const clig=(T,t,d=1.4)=>T>=t&&T<t+d?`rgba(240,101,149,${.55+.45*Math.sin(T*9)})`:null;
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
-  const K=80, X0=-40, Y0=125, cx=i=>X0+i*K+K/2, cy=j=>Y0+j*K+K/2;
+  const K=96, X0=-50, Y0=29, /* relecture 4 (20/12) : cases plus grandes (5 colonnes, lignes 1 à 4 seulement), lettres E F G lisibles */ cx=i=>X0+i*K+K/2, cy=j=>Y0+j*K+K/2;
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqAD113P(c,T,t,txt,x,y,taille,coul,o), li=(t,txt,y,coul=CR,taille=54)=>ligneAD113P(c,T,t,txt,-60,y,taille,coul,1180);
     if(T>=ap){ /* ce que tu as appris */
       li(mA('clair'),`une instruction : un ordre clair`,200,CR,56);
       li(mA("l'ordre"),`une par une, dans l'ordre`,340,CR,56);
       li(mA('résultat'),`l'ordre change → le résultat change`,490,CRAIE.jaune,56);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : le quadrillage, ↑ 2, quart de tour à droite, → 1 */
-      c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grilleAD113P(c,X0,Y0,6,5,K);
-      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 21px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+4,Y0+j*K+2); } /* corr-3b : E à 11 px de la tête du jeton */ /* corr-3 (20/12) : lettre plus petite, dans le coin, loin du jeton posé au centre */
-      if(!rep){ pionAD113P(c,cx(2),cy(4),20,0); et(n2('haut'),`je regarde vers le haut`,200,80,40,BLEU,{maxW:600});
+      c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grilleAD113P(c,X0,Y0+K,5,4,K);
+      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 30px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+7,Y0+j*K+5); } /* corr-3b : E à 11 px de la tête du jeton */ /* corr-3 (20/12) : lettre plus petite, dans le coin, loin du jeton posé au centre */
+      if(!rep){ pionAD113P(c,cx(2),cy(4),22,0); et(n2('haut'),`je regarde vers le haut`,200,80,40,BLEU,{maxW:600});
         et(n2('deux'),`avance de 2`,200,562,32,VERT,{maxW:600}); et(n2('droite'),`tourne à droite`,200,621,32,VERT,{maxW:600}); et(n2('carreau'),`avance de 1`,200,680,32,VERT,{maxW:600}); } /* corr-3b : étiquettes séparées, loin du cadre bas */
       else { const a1=p2('Deux'), b1=p2('haut'), a2=p2('quart'), b2=p2('droite'), a3=p2('puis'), b3=p2('carreau');
         if(T>=p2('gauche')) cheminAD113P(c,[[cx(2),cy(2)],[cx(1),cy(2)]],'#7048e8',6,pr(T,p2('gauche'),.8),1); /* corr-3b : part du virage, sa pointe ne dépasse plus sous le tracé orange */
         if(T>=p2('désordre')) cheminAD113P(c,[[cx(2),cy(3)],[cx(4),cy(3)]],ROUGE,6,pr(T,p2('désordre'),.8),1);
         const k1=pr(T,a1,b1-a1), k3=pr(T,a3,b3-a3); cheminAD113P(c,[[cx(2),cy(4)],[cx(2),cy(4)-2*K*k1]],ORANGE,9,k1>0?1:0); if(k3>0) cheminAD113P(c,[[cx(2),cy(2)],[cx(2)+K*k3,cy(2)]],ORANGE,9,1);
-        pionAD113P(c,cx(2)+K*k3,cy(4)-2*K*k1,20,Math.PI/2*pr(T,a2,b2-a2));
+        pionAD113P(c,cx(2)+K*k3,cy(4)-2*K*k1,22,Math.PI/2*pr(T,a2,b2-a2));
         if(T>=p2('E')) et(p2('E'),`j'arrive en E`,200,68,40,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`↑ 2, quart de tour à droite, → 1`,200,80,34,BLEU,{maxW:600});
         if(T>=p2('gauche')) et(p2('gauche'),`F : quart de tour à gauche`,200,590,36,'#7048e8',{maxW:620});
         if(T>=p2('désordre')) et(p2('désordre'),`G : 1 puis 2, dans le désordre`,200,670,36,ROUGE,{maxW:620}); }
