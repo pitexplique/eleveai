@@ -99,9 +99,9 @@ FILMS['moments']=function(){
     /* sur la table : le petit-déjeuner, le repas, puis le pyjama et la brosse à dents */
     if(T<midi){ const z=T>=matin?zoom(T,tPetit-.3,.4):0; if(z>0){ bol(dev,1010,TY+6,1.25*z,lueurMA(T,tPetit-.2,tPetit+1.6)); tartines(dev,1440,TY+10,1.05*z,lueurMA(T,tPetit+.1,tPetit+1.6)); } }
     else if(T<soir){ const z=zoom(T,tRepas-.4,.4); if(z>0){ assietteMA(dev,1120,TY-8,3.2*z,{lueur:lueurMA(T,tRepas-.3,tRepas+1.6)}); verreMA(dev,1580,TY+14,2.9*z,{lueur:lueurMA(T,tRepas,tRepas+1.6)}); } }
-    else if(T<tNuit4-.4){ chaise(fond,1480,TY-30); const z=zoom(T,tPyj-.4,.4); if(z>0){ pyjama(dev,1480,TY-90,1.35*z,lueurMA(T,tPyj-.2,tPyj+1.6)); brosse(dev,1000,TY+8,1.5*z,lueurMA(T,tPyj+.2,tPyj+1.6)); } }
+    else if(T<tNuit4-.4){ const z=zoom(T,tPyj-.4,.4); if(z>0){ pyjama(dev,1440,TY+14,1.3*z,lueurMA(T,tPyj-.2,tPyj+1.6)); brosse(dev,1000,TY+8,1.5*z,lueurMA(T,tPyj+.2,tPyj+1.6)); } }
     /* la nuit : la cuisine s'éteint, la fenêtre reste éclairée par la lune */
-    const n=entreE(T,tNuit4-.4,tNuit4+1.2); if(n>0){ fond.save(); fond.fillStyle=`rgba(12,18,46,${.62*n})`; fond.fillRect(0,0,1920,1080); fond.restore(); vue(fond,x,y,w,h,e,{lun:lueurMA(T,tLune4-.2,tLune4+1.6)}); cadreFenetre(fond,x,y,w,h); if(n<1) chaise(fond,1480,TY-30); }
+    const n=entreE(T,tNuit4-.4,tNuit4+1.2); if(n>0){ fond.save(); fond.fillStyle=`rgba(12,18,46,${.62*n})`; fond.fillRect(0,0,1920,1080); fond.restore(); vue(fond,x,y,w,h,e,{lun:lueurMA(T,tLune4-.2,tLune4+1.6)}); cadreFenetre(fond,x,y,w,h); }
     if(T<acc+6.5) ceintureMS(fond,300,130,.9);
     K.nuit(T); }
 
