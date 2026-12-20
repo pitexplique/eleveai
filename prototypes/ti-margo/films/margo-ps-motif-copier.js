@@ -73,7 +73,7 @@ FILMS['motif-copier']=function(outils){
         fanion(fond,XS[i],FH,co,l); });
       if(!enQ){ if(!window.MINI) panier(fond);   /* miniature : pas de panier sous le badge « Dessin animé » */ const pose=[tRo2,tVe2];
         ['rose','vert'].forEach((co,i)=>{ const u=entreE(T,pose[i]-.8,pose[i]+.05); if(u>0) vole(fond,PB,[XS[i],FB],u,co); });
-        if(T<acc+3.5) ceinturePS(fond,540,860,.8); }
+        if(T<acc+3.5) ceinturePS(fond,540,905,.8); }
       else { const sien=['rose','vert'];
         sien.forEach((co,i)=>fanion(fond,XS[i],FB,co,enR?Math.max(luPS(T,tPr[i]-.15,tPr[i]+.5)*.9,luPS(T,tMemeR-.3)):0));
         /* la ficelle basse et ses deux fanions qui attendent : vert à gauche, rose à droite */
@@ -85,7 +85,7 @@ FILMS['motif-copier']=function(outils){
         else vole(fond,RO,[XS[2],FB],monte,'rose',Math.max(luPS(T,tRoseR-.4),luPS(T,tPr[2]-.15,tPr[2]+.5)*.9),SA); } }
     K.nuit(T); }
 
-  miniPSv(acc+12.6,'Je fais la <span style="color:#c2255c">même</span><br>guirlande !',{y:790,fs:60,x:90,w:640});
+  miniPSv(acc+12.6,'Je fais la <span style="color:#c2255c">même</span><br>guirlande !',{y:790,fs:60,x:400,w:640});  /* à droite : loin de la pointe du fanion rose */
   const f=K.film({ titre:'Les fanions de la fête', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); dessiner(T); placerV(540,0);
       if(T<acc+1.4) g.salut(T-acc,1.4);
