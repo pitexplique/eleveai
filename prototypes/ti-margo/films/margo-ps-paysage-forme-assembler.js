@@ -36,7 +36,7 @@ FILMS['forme-assembler']=function(outils){
     c.restore(); c.strokeStyle='#495057'; c.lineWidth=18; c.beginPath(); c.moveTo(1190,FEN[1]); c.lineTo(1190,FEN[3]); c.stroke(); }
   /* la tablette (face à nous) */
   function tablette(c){ ombrePS(c,1190,940,620,22,.3); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.roundRect(1160,900,60,44,8); c.fill(); c.stroke();
-    c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=7; c.beginPath(); c.roundRect(600,520,1180,390,26); c.fill(); c.stroke(); }
+    c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=7; c.beginPath(); c.roundRect(650,520,1130,390,26); c.fill(); c.stroke(); }
 
   /* LES PIÈCES : le carré (centre, côté), le toit (milieu du bas, largeur, hauteur), la boule, le cornet (milieu du haut) */
   const ROUGE=['#ff6b6b','#c92a2a'], BLEU=['#4dabf7','#1864ab'], CREME=['#ffe8cc','#d9480f'], GAUF=['#f4c06a','#a5631b'];
@@ -53,7 +53,7 @@ FILMS['forme-assembler']=function(outils){
   function carte(c,[x0,y0,x1,y1],bord,l=0){ if(l>0) haloPS(c,cc=>cc.roundRect(x0-10,y0-10,x1-x0+20,y1-y0+20,24),l*.9,{ep:30}); c.fillStyle='#fff'; c.strokeStyle=bord; c.lineWidth=10; c.beginPath(); c.roundRect(x0,y0,x1-x0,y1-y0,18); c.fill(); c.stroke(); }
 
   /* la maison : la carte modèle (petite) et les pièces de Ti Margo */
-  const CM=[660,560,1020,880], MX=840;
+  const CM=[700,560,1060,880], MX=880;   /* ml4 : la tablette commence à 650, loin de la queue de Ti Margo */
   const C0=[1260,758,-.35], T0=[1630,775,.9], CF=[1420,800,0], TF=[1420,700,0], S=200, TW=270, TH=150;
   const lerp3=(a,b,u)=>{ const v=douxE(Math.max(0,Math.min(1,u))); return a.map((x,i)=>x+(b[i]-x)*v); };
   /* la glace : le modèle en haut, deux plateaux en bas */
@@ -82,7 +82,7 @@ FILMS['forme-assembler']=function(outils){
       piece(fond,carreT(MX,800,130),ROUGE,{l:lC,ombre:false,ep:6}); piece(fond,toitT(MX,735,176,98),BLEU,{l:lT,ombre:false,ep:6});
       const pC=lerp3(C0,CF,entreE(T,tPose1-.2,tBas1)), pT=lerp3(T0,TF,entreE(T,tPose2-.2,tHaut1));
       piece(fond,carreT(pC[0],pC[1],S,pC[2]),ROUGE,{l:Math.max(lC*(T>=tPose1?1:0),lP)}); piece(fond,toitT(pT[0],pT[1],TW,TH,pT[2]),BLEU,{l:Math.max(lT*(T>=tPose2?1:0),lP)});
-      if(T<acc+DUR['00-accroche']) ceinturePS(fond,1640,600,.7); }
+      if(T<acc+DUR['00-accroche']) ceinturePS(fond,1500,1010,.6); }   /* ml4 : sur le sol libre, plus sur le toit bleu */
     K.nuit(T); }
   /* la glace : en haut la boule, en bas le cornet ; enHaut=false → la boule SOUS la pointe du cornet */
   function bouleCornet(c,x,y,k,lB,lC,enHaut,pale=0){ const R=72*k, w=170*k, h=200*k;
