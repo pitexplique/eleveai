@@ -13,9 +13,9 @@ const SOL_MS=940, PPU_MS=176.6, D_MS=8.4;             /* le sol en pixels ; pixe
 const X_MS=px=>(px-960)/PPU_MS, H_MS=px=>px/PPU_MS;   /* pixels → unités 3D (abscisse ; hauteur) */
 
 /* Le cadre d'un film : clips, instants, deux toiles. decors = { nom : c => … } ; K.debut(nom) repeint le décor choisi. */
-function kitMS(DUR,decors){
+function kitMS(DUR,decors,apres={}){   /* apres (20/12, lot 1) : le calme après une scène, ex. {'03-question':12.4} pour 12 s de silence */
   const noms=Object.keys(DUR), qc=noms.find(n=>n.endsWith('question')), rc=noms.find(n=>n.endsWith('reponse')), dernier=noms[noms.length-1];
-  const clips=enchainer(.8,noms,DUR,Object.fromEntries(noms.map(n=>[n,n===qc?10.4:2]))), A=Object.fromEntries(clips), {mot}=voixDe(A);
+  const clips=enchainer(.8,noms,DUR,Object.assign(Object.fromEntries(noms.map(n=>[n,n===qc?10.4:2])),apres)), A=Object.fromEntries(clips), {mot}=voixDe(A);
   const css=document.createElement('style'); css.textContent='#titre,#echelle,#carte,#fin,#panneau,#legende{display:none!important;}'; document.head.append(css);
   const toile=z=>{ const cv=document.createElement('canvas'); cv.width=1920; cv.height=1080; cv.style.zIndex=z; document.body.append(cv); return cv.getContext('2d'); };
   const fond=toile(1), dev=toile(4), peints={};
@@ -107,3 +107,21 @@ function miniMS(t,html,{x=640,w=1240,y=30,fs=100,bas=44,px=x,pw=w}={}){ window.t
   const pose=(txt,css)=>{ const d=document.createElement('div'); d.className='cv'; d.innerHTML=txt; d.style.cssText=css; document.body.append(d); };
   pose(html,`left:${x}px;width:${w}px;top:${y}px;z-index:6;font-size:${fs}px;line-height:1.08;text-align:center;background:#fff;border:8px solid #17452a;border-radius:40px;padding:14px 20px 20px;box-sizing:border-box;`);
   pose('Moyenne section · Dessin animé',`left:${px}px;width:${pw}px;bottom:${bas}px;box-sizing:border-box;text-align:center;font-size:62px;line-height:1.1;background:#17452a;color:#fff;border-radius:999px;padding:10px 0 14px;z-index:6;`); }; }
+
+/* ---------- lot 1 (20/12) : les points d'un dé, un gros dé, une carte à points ---------- */
+/* les places des n points (1 → 6) dans un carré de côté s centré en (x, y) ; 4 et 6 = la colonne de gauche, puis celle de droite ; 5 : le milieu est le n° 2 */
+function posPointsMS(x,y,s,n){ const a=s*.29, P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[-1,1],[1,-1],[1,1]],5:[[-1,-1],[-1,1],[0,0],[1,-1],[1,1]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]}[n]; return P.map(([i,j])=>[x+i*a,y+j*a]); }
+/* des points ronds : L(k) = la lumière du point k (0 → 1) */
+function pointsMS(c,x,y,s,n,{pt='#fff',bord='#343a40',L=()=>0}={}){ const r=s*.095; posPointsMS(x,y,s,n).forEach(([a,b],k)=>{ const l=L(k); if(l>0) lueurMS(c,a,b,r*2.4,r*2.4,l); c.save(); c.translate(a,b); c.scale(1+.18*Math.min(1,l),1+.18*Math.min(1,l)); c.fillStyle=pt; c.strokeStyle=bord; c.lineWidth=Math.max(3,s*.018); c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke(); c.restore(); }); }
+const DE_MS={bleu:['#4dabf7','#1864ab','#1c7ed6'],rouge:['#ff6b6b','#c92a2a','#e03131'],jaune:['#ffd43b','#e67700','#fab005'],vert:['#69db7c','#2b8a3e','#40c057'],blanc:['#ffffff','#868e96','#dee2e6']};
+/* un gros dé en mousse : (x, y) = le centre de la face, s = son côté ; a = l'angle (il roule) ; n = 0 : face sans point */
+function deMS(c,x,y,s,coul,n,{a=0,L=()=>0,lueur=0,pt}={}){ const [cl,cf,cm]=DE_MS[coul], e=s*.2; if(lueur>0) lueurMS(c,x,y,s*.95,s*.95,lueur);
+  c.save(); c.translate(x,y); c.rotate(a); c.lineJoin='round'; c.lineWidth=Math.max(4,s*.025); c.strokeStyle=cf;
+  c.fillStyle=cm; c.beginPath(); c.moveTo(-s/2,-s/2); c.lineTo(-s/2+e,-s/2-e*.8); c.lineTo(s/2+e,-s/2-e*.8); c.lineTo(s/2+e,s/2-e*.8); c.lineTo(s/2,s/2); c.lineTo(s/2,-s/2); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(s/2,-s/2); c.lineTo(s/2+e,-s/2-e*.8); c.stroke();
+  c.fillStyle=cl; c.beginPath(); c.roundRect(-s/2,-s/2,s,s,s*.14); c.fill(); c.stroke();
+  if(n) pointsMS(c,0,0,s,n,{pt:pt||(coul==='blanc'?'#343a40':'#fff'),bord:coul==='blanc'?'#343a40':cf,L}); c.restore(); }
+/* une carte à points (comme sur un dé), (x, y) = son centre */
+function cartePointsMS(c,x,y,s,n,coul,{L=()=>0,lueur=0,allumes=n}={}){ const [cl,cf]=DE_MS[coul]; if(lueur>0) haloMS(c,cc=>cc.roundRect(x-s*.55,y-s*.55,s*1.1,s*1.1,s*.16),lueur);
+  c.save(); c.fillStyle='#fff'; c.strokeStyle=cf; c.lineWidth=Math.max(6,s*.04); c.beginPath(); c.roundRect(x-s*.55,y-s*.55,s*1.1,s*1.1,s*.16); c.fill(); c.stroke(); c.restore();
+  posPointsMS(x,y,s,n).forEach(([a,b],k)=>{ const l=L(k), r=s*.1; if(l>0) lueurMS(c,a,b,r*2.4,r*2.4,l); c.fillStyle=k<allumes?cl:'#f1f3f5'; c.strokeStyle=k<allumes?cf:'#ced4da'; c.lineWidth=Math.max(3,s*.02); c.beginPath(); c.arc(a,b,r,0,7); c.fill(); c.stroke(); }); }

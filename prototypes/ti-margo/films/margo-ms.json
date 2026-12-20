@@ -3,5 +3,13 @@
   "sons": "public/sons/margo-ms-{ep}-short",
   "sortie": "manim/sorties/margo-ms/{num}-ms-{ep}",
   "nom": "eleveai-maths-margo-ms-{ep}-short",
-  "episodes": {}
+  "episodes": {
+    "compter": "01",
+    "voir": "05",
+    "sans-oublier": "06",
+    "donner": "07",
+    "doigts": "08",
+    "associer": "09",
+    "chiffres": "10"
+  }
 }

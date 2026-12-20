@@ -8,6 +8,12 @@
     "compter": "01",
     "autant": "02",
     "continuer": "03",
-    "position": "04"
+    "position": "04",
+    "voir": "05",
+    "sans-oublier": "06",
+    "donner": "07",
+    "doigts": "08",
+    "associer": "09",
+    "chiffres": "10"
   }
 }
