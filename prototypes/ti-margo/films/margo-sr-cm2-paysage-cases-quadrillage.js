@@ -65,7 +65,12 @@ function planSR102P(c,x0,y0,s,{teinte=()=>null,lettres=true,nombres=true}={}){ c
   c.font=`800 ${s*.42}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
   if(lettres){ c.fillStyle='#1c7ed6'; for(let i=0;i<5;i++) c.fillText('DEFGH'[i],x0+(i+.5)*s,y0-s*.32); }
   if(nombres){ c.fillStyle='#e67700'; for(let r=1;r<=5;r++) c.fillText(String(r),x0-s*.32,y0+(5-r+.5)*s); } }
-function lionSR102P(c,x,y,s){ c.fillStyle='#868e96'; c.fillRect(x-s*.32,y+s*.12,s*.64,s*.26); c.fillStyle='#e67700'; c.beginPath(); c.arc(x,y-s*.08,s*.26,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y-s*.08,s*.16,0,7); c.fill(); }
+/* relecture 4 (20/12) : une vraie tête de lion (crinière en festons, oreilles, museau) sur son socle, entière dans sa case */
+function lionSR102P(c,x,y,s){ c.fillStyle='#868e96'; c.fillRect(x-s*.3,y+s*.22,s*.6,s*.16); c.fillStyle='#adb5bd'; c.fillRect(x-s*.22,y+s*.17,s*.44,s*.07);
+  const hy=y-s*.05; c.fillStyle='#b35c00'; for(let k=0;k<12;k++){ const a=k*Math.PI/6; c.beginPath(); c.arc(x+Math.cos(a)*s*.24,hy+Math.sin(a)*s*.24,s*.07,0,7); c.fill(); }
+  c.beginPath(); c.arc(x,hy,s*.25,0,7); c.fill(); c.fillStyle='#ffc078'; for(const d of [-1,1]){ c.beginPath(); c.arc(x+d*s*.11,hy-s*.12,s*.05,0,7); c.fill(); }
+  c.beginPath(); c.arc(x,hy+s*.01,s*.15,0,7); c.fill(); c.fillStyle='#fff4e6'; c.beginPath(); c.ellipse(x,hy+s*.07,s*.08,s*.055,0,0,7); c.fill();
+  c.fillStyle='#212529'; for(const d of [-1,1]){ c.beginPath(); c.arc(x+d*s*.055,hy-s*.03,s*.022,0,7); c.fill(); } c.beginPath(); c.moveTo(x-s*.03,hy+s*.035); c.lineTo(x+s*.03,hy+s*.035); c.lineTo(x,hy+s*.065); c.closePath(); c.fill(); }
 function museeSR102P(c,x,y,s){ c.fillStyle='#adb5bd'; c.beginPath(); c.moveTo(x-s*.38,y-s*.12); c.lineTo(x,y-s*.38); c.lineTo(x+s*.38,y-s*.12); c.closePath(); c.fill(); c.fillStyle='#dee2e6'; c.fillRect(x-s*.34,y-s*.1,s*.68,s*.42);
   c.fillStyle='#868e96'; for(let k=-2;k<=2;k++) c.fillRect(x+k*s*.14-s*.03,y-s*.06,s*.06,s*.32); }
 function fontaineSR102P(c,x,y,s){ c.fillStyle='#4dabf7'; c.beginPath(); c.ellipse(x,y+s*.18,s*.36,s*.14,0,0,7); c.fill(); c.strokeStyle='#1c7ed6'; c.lineWidth=s*.05; for(const d of [-1,1]){ c.beginPath(); c.moveTo(x,y+s*.1); c.quadraticCurveTo(x+d*s*.18,y-s*.4,x+d*s*.3,y+s*.08); c.stroke(); } }
@@ -101,20 +106,20 @@ FILMS['cases-quadrillage']=function(outils){
       ligneSR102P(c,T,mA('nombre',2),'même nombre : même ligne',-60,500,52,CR,1180);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : musée G5, fontaine G2 */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
-      planSR102P(c,QX,QY,QS,{teinte:(i,l)=>rep&&T>=p2('colonne')&&i===3?VERTC:null}); museeSR102P(c,...cq(3,5),QS*1.15); fontaineSR102P(c,...cq(3,2),QS*1.5);
+      planSR102P(c,QX,QY,QS,{teinte:(i,l)=>rep&&T>=p2('colonne')&&i===3?VERTC:null}); museeSR102P(c,...cq(3,5),QS); fontaineSR102P(c,...cq(3,2),QS); /* relecture 4 : musée et fontaine entiers dans leur case */
       et(n2('musée'),'musée : G5',90,676,32,BLEU,{fond:'#fff'}); et(n2('fontaine'),'fontaine : G2',330,676,32,BLEU,{fond:'#fff'});
       if(!rep) et(n2('commun'),`en commun${NBSP}?`,200,60,40,ROSE,{lueur:1,maxW:560}); /* corr-3 (20/12) : halo loin du cadre haut */
       else { et(p2('lettre'),'même lettre G : même colonne',200,60,36,VERT,{lueur:1,maxW:540}); /* corr-3 : loin du cadre haut et du bord gauche */
-        if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],392,300,32,VERT,{maxW:196});
-        if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],392,450,32,ROUGE,{maxW:196}); }
+        if(T>=p2("l'une")) et(p2("l'une"),`l'une au-dessus de l'autre`,200,576,36,VERT,{maxW:600}); /* relecture 4 : sur une ligne, sous le plan, à la taille des autres */
+        if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],396,450,32,ROUGE,{maxW:220}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la statue du lion */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       const tc=rep?p1('Colonne'):1e9, tl=rep?p1('ligne'):1e9, tf=rep?p1('F',2):1e9;
-      planSR102P(c,QX,QY,QS,{teinte:(i,l)=>T>=tf&&i===2&&l===2?ROSEC:T>=tl&&l===2?ORC:T>=tc&&i===2?VERTC:null}); lionSR102P(c,...cq(2,2),QS*1.5);
+      planSR102P(c,QX,QY,QS,{teinte:(i,l)=>T>=tf&&i===2&&l===2?ROSEC:T>=tl&&l===2?ORC:T>=tc&&i===2?VERTC:null}); lionSR102P(c,...cq(2,2),QS);
       if(!rep) et(n1('quelle'),`dans quelle case${NBSP}?`,200,660,40,ROSE,{lueur:1,maxW:600}); /* corr-3b : halo loin du cadre du bas */
       else { et(p1('Colonne'),'colonne F, puis ligne 2',200,676,36,VERT,{maxW:600}); if(T>=tf) et(tf,'F2',392,150,52,ROSE,{lueur:1,fond:'#fff'});
-        if(T>=p1('premier')) et(p1('premier'),['A : le nombre','d\'abord ? non'],392,300,32,ROUGE,{maxW:196}); /* corr-3b : loin de la bande sombre */
-        if(T>=p1('trompe')) et(p1('trompe'),['B : mauvaise','ligne'],392,450,32,ROUGE,{maxW:196}); }
+        if(T>=p1('premier')) et(p1('premier'),['A : nombre','en premier'],396,300,32,ROUGE,{maxW:220}); /* relecture 4 : lignes courtes, plus de texte rétréci */
+        if(T>=p1('trompe')) et(p1('trompe'),['B : erreur','de ligne'],396,450,32,ROUGE,{maxW:220}); }
     } else if(T>=l1){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720);
       const tc=T>=l2?m2('E'):1e9, tl=T>=l2?m2('trois'):1e9, te=T>=l2?m2('E',2):1e9;
       planSR102P(c,X0,Y0,S,{lettres:T>=m1('lettre'),nombres:T>=m1('nombre'),teinte:(i,l)=>T>=te&&i===1&&l===3?ROSEC:T>=tl&&l===3?ORC:T>=tc&&i===1?VERTC:null});
