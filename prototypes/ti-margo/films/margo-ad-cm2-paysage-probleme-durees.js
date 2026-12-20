@@ -114,7 +114,7 @@ FILMS['probleme-durees']=function(outils){
       if(!rep){ et(n2('quarante'),`départ : 22 h 40`,200,130,44,BLEU,{maxW:600}); et(n2('minutes'),`trajet : 35 min`,200,260,44,VERT,{maxW:600}); et(n2('quelle'),`arrivée : ?`,200,560,48,ROSE,{lueur:1,maxW:600}); }
       else { const t1=p2('Vingt'), t2=p2('encore');
         bandeAD111P(c,X(0),X(20),Y,ORANGE,pr(T,t1,.8)); bandeAD111P(c,X(20),X(35),Y,VERT,pr(T,t2,.6)); friseAD111P(c,X(0),X(35),Y,[X(0),X(20),X(35)]);
-        et(r2+.1,'22 h 40',X(0)+40,Y+60,32,'#343a40'); et(p2('vingt-trois'),'23 h 00',X(20),Y+60,32,'#343a40'); if(T>=p2('quinze',2)) et(p2('quinze',2),'23 h 15',X(35)-20,Y+60,32,'#343a40');
+        et(r2+.1,'22 h 40',X(0)+60,Y+60,32,'#343a40'); /* corr-3 (20/12) : à ~25 px du bord gauche */ et(p2('vingt-trois'),'23 h 00',X(20),Y+60,32,'#343a40'); if(T>=p2('quinze',2)) et(p2('quinze',2),'23 h 15',X(35)-20,Y+60,32,'#343a40');
         et(p2('minutes'),'+ 20 min',X(10),Y-60,36,ORANGE); if(T>=p2('quinze')) et(p2('quinze'),'+ 15 min',X(28),Y-60,36,VERT);
         if(T>=p2('quinze',2)) et(p2('quinze',2),`arrivée : 23 h 15`,200,90,46,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`départ : 22 h 40`,200,90,42,BLEU,{maxW:600});
         if(T>=p2('oublie')) et(p2('oublie'),`A : oublie de changer d'heure`,200,560,30,ROUGE,{maxW:600});
