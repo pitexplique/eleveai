@@ -137,7 +137,7 @@ FILMS['algo-defi']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
       if(T>=finTitre&&T<f) tiMargoCoteE();
-      if(!gros) cam.y-=dansF?.36:.2; /* relecture 4 (2) : toute la scène un peu plus haut, les roues du skate restent au-dessus de y 1680 (zone sûre) */
+      if(!gros) cam.y-=dansF?.62:.2; /* relecture 4 (2) : toute la scène un peu plus haut, les roues du skate restent au-dessus de y 1680 (zone sûre) */
       scene.y=HSK*(scene.taille||1); /* relecture 4 : debout SUR le skate, les roues posées au sol */
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.ouvre();
