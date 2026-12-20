@@ -67,8 +67,8 @@ FILMS['parcours']=function(outils){
   function couloir(c,T){ c.fillStyle='#fff9db'; c.fillRect(0,0,1920,800); c.fillStyle='rgba(250,176,5,.12)'; for(let x=0;x<1920;x+=110) c.fillRect(x,0,50,800);
     const g=c.createLinearGradient(0,800,0,1080); g.addColorStop(0,'#d9a066'); g.addColorStop(1,'#b87a3f'); c.fillStyle=g; c.fillRect(0,800,1920,280); c.fillStyle='#fff'; c.fillRect(0,790,1920,14);
     const z=k=>entreE(T,jeu+.3+k*.3,jeu+.9+k*.3);
-    c.save(); c.globalAlpha=z(0); lueurPS(c,760,520,200,320,luPS(T,tAbord-.2,tAbord+1.4)); c.fillStyle='#a0641e'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(630,250,260,550,[16,16,0,0]); c.fill(); c.stroke();
-      c.strokeStyle='rgba(92,58,30,.5)'; c.lineWidth=6; c.strokeRect(670,300,180,200); c.strokeRect(670,540,180,200); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(850,540,16,0,7); c.fill(); c.restore();
+    c.save(); c.globalAlpha=z(0); lueurPS(c,810,520,200,320,luPS(T,tAbord-.2,tAbord+1.4)); c.fillStyle='#a0641e'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(680,250,260,550,[16,16,0,0]); c.fill(); c.stroke();  /* 680 : loin de la queue de Ti Margo */
+      c.strokeStyle='rgba(92,58,30,.5)'; c.lineWidth=6; c.strokeRect(720,300,180,200); c.strokeRect(720,540,180,200); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(900,540,16,0,7); c.fill(); c.restore();
     c.save(); c.globalAlpha=z(1); lueurPS(c,1170,900,280,90,luPS(T,tApresJ-.2,tApresJ+1.4)); c.fillStyle='#e64980'; c.strokeStyle='#a61e4d'; c.lineWidth=7; c.beginPath(); c.moveTo(960,950); c.lineTo(1380,950); c.lineTo(1330,850); c.lineTo(1010,850); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle='#fcc2d7'; c.lineWidth=8; c.beginPath(); c.moveTo(1000,900); c.lineTo(1340,900); c.stroke(); c.restore();
     c.save(); c.globalAlpha=z(2); lueurPS(c,1650,640,290,220,luPS(T,tLit-.2,tLit+1.4)); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(1430,430,60,400,10); c.fill(); c.stroke();
