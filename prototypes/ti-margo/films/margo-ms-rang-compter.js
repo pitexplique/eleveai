@@ -40,7 +40,7 @@ FILMS['rang-compter']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ [820,560,300].forEach((x,k)=>{ const z=entreE(T,tChaises-.6+k*.15,tChaises+k*.15); if(z<=0) return; fond.save(); fond.globalAlpha=z; chaise(fond,x,k===2?luMS(T,tTroisJ-.3,tBye)*.9:0); fond.restore(); });
-      const u=entreE(T,tDoudouJ-.5,tDoudouJ+.6); if(u>0){ const [a,b]=volMA([820,780],[300,840],u,20); fond.save(); fond.globalAlpha=Math.min(1,u*4); doudouMA(fond,a,b,1,'lapin',{lueur:luMS(T,tTroisJ-.3,tBye)*.8}); fond.restore(); if(u<1) mainMA(dev,a+34,b-196,1,Math.min(1,u*4)); }   /* tenu par la main jusqu'à la chaise */
+      const u=entreE(T,tDoudouJ-.5,tDoudouJ+.6); if(u>0){ const [a,b]=volMA([300,560],[300,840],u,0); fond.save(); fond.globalAlpha=Math.min(1,u*4); doudouMA(fond,a,b,1,'lapin',{lueur:luMS(T,tTroisJ-.3,tBye)*.8}); fond.restore(); if(u<1) mainMA(dev,a+34,b-196,1,Math.min(1,u*4)); }   /* tenu par la main jusqu'à la chaise */
       K.nuit(T); return; }
     if(T<q){ /* la locomotive à gauche, quatre wagons ; Ti Margo prend le troisième */
       const W=[['#e03131',0],['#2f9e44',1],['#f76707',2],['#1c7ed6',3]];
