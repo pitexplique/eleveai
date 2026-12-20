@@ -148,7 +148,7 @@ FILMS['programme']=function(outils){
       else { c.fillStyle=VI; c.globalAlpha=Math.min(1,(T-m3('chaque'))/.3); if(T>=m3('chaque')){ c.beginPath(); c.roundRect(-40,20,800,80,14); c.fill(); c.fillRect(-40,20,34,500); c.beginPath(); c.roundRect(-40,500,330,44,10); c.fill(); }
         c.globalAlpha=1; if(T>=m3('chaque')){ c.fillStyle='#fff'; c.font='800 46px "Segoe UI"'; c.textAlign='left'; c.textBaseline='middle'; c.fillText('pour chaque personne de la file',-10,62); }
         prog(c,T,20,120,42,P0);
-        if(T>=m3('file')) for(let k=0;k<4;k++) personnage(c,800+k*110,710,.5+(k%2)*.07,['#e0ac69','#8d5524','#f1c27d','#c68642','#e0ac69'][k]); }
+        if(T>=m3('file')) for(let k=0;k<4;k++) personnage(c,760+k*105,710,.5+(k%2)*.07,['#e0ac69','#8d5524','#f1c27d','#c68642','#e0ac69'][k]); } /* corr-3 (20/12) : file décalée à gauche, le bras de la 4e personne ne touche plus le cadre droit */
     } else { /* l'accroche : le hall du cinéma */
       c.fillStyle='#5c0a0a'; c.fillRect(-120,0,1300,720); c.fillStyle='#343a40'; c.fillRect(-120,600,1300,120);
       [['#ffd43b',420],['#74c0fc',560],['#69db7c',700]].forEach(([co,x])=>{ c.fillStyle='#212529'; c.fillRect(x-58,80,116,170); c.fillStyle=co; c.fillRect(x-50,88,100,154); });
