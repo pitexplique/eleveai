@@ -21,7 +21,7 @@ FILMS['retrait']=function(outils){
   const EAU=420;
   function lacFL(c,T){ const g=c.createLinearGradient(0,0,0,EAU); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(-200,-200,1456,EAU+200);
     c.fillStyle='#ffd43b'; c.beginPath(); c.arc(70,64,44,0,7); c.fill();
-    c.fillStyle='#fff'; for(const [x,y,r] of [[700,70,26],[734,60,34],[770,72,24],[300,110,20],[326,100,28],[354,112,18]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
+    c.fillStyle='#fff'; for(const [x,y,r] of [[668,52,22],[698,44,28],[728,54,20],[300,110,20],[326,100,28],[354,112,18]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
     c.fillStyle='#b2d8a8'; c.beginPath(); c.ellipse(250,EAU+6,420,70,0,Math.PI,0); c.fill(); c.fillStyle='#a3cf98'; c.beginPath(); c.ellipse(860,EAU+6,380,90,0,Math.PI,0); c.fill();
     const h=c.createLinearGradient(0,EAU,0,760); h.addColorStop(0,'#74c0fc'); h.addColorStop(1,'#339af0'); c.fillStyle=h; c.fillRect(-200,EAU,1456,560);
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4; for(let k=0;k<14;k++){ const x=((k*173+T*14)%1300)-120, y=EAU+40+(k*61)%260; c.beginPath(); c.moveTo(x,y); c.lineTo(x+60,y); c.stroke(); } }
@@ -63,7 +63,7 @@ FILMS['retrait']=function(outils){
     c.fillStyle='#5c3b1e'; for(const g of [-1,1]){ c.beginPath(); c.ellipse(g*w*.09,-w*.04,w*.035,w*.06,g*.4,0,7); c.fill(); } c.restore(); }
 
   /* neuf flamants aérés (23 px entre deux) ; les quatre de DROITE s'envolent, de droite à gauche, chacun vers sa place dans le ciel à droite (loin des mains et de la bulle) */
-  const X9=i=>67+i*114, YP=700, S9=.68, VOLE=[8,7,6,5], BUL=[528,128,90], CIEL=[[900,190],[940,350],[700,190],[760,360]], SC=.45;
+  const X9=i=>67+i*114, YP=700, S9=.68, VOLE=[8,7,6,5], BUL=[528,128,90], CIEL=[[900,190],[940,350],[740,258],[770,378]], SC=.45;
   /* le vol : d'abord une montée VERTICALE, pattes pendantes, jusqu'au-dessus des têtes des voisins (il ne croise personne), puis il plane vers sa place en rapetissant */
   const volFL=(k,u)=>{ const x0=X9(VOLE[k]), [X,Y]=CIEL[k], x1=k===0?x0-30:x0; if(u<.3){ const v=douxE(u/.3); return [x0+(x1-x0)*v,YP-140*v,S9,1]; } const v=douxE((u-.3)/.7); return [x1+(X-x1)*v,YP-140+(Y-YP+140)*v-40*Math.sin(Math.PI*v),S9+(SC-S9)*v,0]; };
 
