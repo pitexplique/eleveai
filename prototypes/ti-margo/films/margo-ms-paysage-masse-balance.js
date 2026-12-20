@@ -3,7 +3,7 @@
    Brique / éponge ; gros ballon de plage / petite boule de pétanque (la boule descend).
    Question (DEUX choix) : gros coussin à gauche, plateau en haut ; petit pot de peinture à droite, plateau en bas → le pot. 12 s de silence. */
 FILMS['masse-balance']=function(){
-  const PV=[1200,450], BL=400, HG=190, ETB=770, AMAX=.2;
+  const PV=[1200,450], BL=400, HG=190, ETB=770, AMAX=.2, SOLB=[900], SOLP=[1560];
   const K=kitMS({'00-accroche':9.819,'01-balance':15.843,'02-gros':22.112,'03-question':14.494,'03b-reponse':12.583,'04-jeu':15.196},
     {atelier:decorAtelier,maison:decorMaison},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,bal,gro]=K.t;
@@ -17,13 +17,13 @@ FILMS['masse-balance']=function(){
   /* ---------- décors ---------- */
   function outils(c){ c.save(); c.strokeStyle='#495057'; c.fillStyle='#868e96'; c.lineWidth=6; c.lineCap='round';
     /* marteau, scie, clé, tournevis : des ombres peintes sur le panneau */
-    c.fillStyle='#8d5524'; c.fillRect(812,120,18,160); c.fillStyle='#868e96'; c.fillRect(780,110,82,36);
-    c.fillStyle='#adb5bd'; c.beginPath(); c.moveTo(960,130); c.lineTo(1180,150); c.lineTo(1180,210); c.lineTo(960,170); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#e8590c'; c.beginPath(); c.roundRect(910,120,60,70,14); c.fill(); c.stroke();
-    c.strokeStyle='#868e96'; c.lineWidth=22; c.beginPath(); c.moveTo(1290,120); c.lineTo(1290,270); c.stroke(); c.lineWidth=8; c.beginPath(); c.arc(1290,112,26,.6,Math.PI*2-.6+Math.PI); c.stroke();
-    c.fillStyle='#fab005'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(1430,110,40,90,12); c.fill(); c.stroke(); c.fillStyle='#adb5bd'; c.fillRect(1443,200,14,90); c.restore(); }
+    c.fillStyle='#8d5524'; c.fillRect(942,120,18,160); c.fillStyle='#868e96'; c.fillRect(910,110,82,36);
+    c.fillStyle='#adb5bd'; c.beginPath(); c.moveTo(1080,130); c.lineTo(1230,150); c.lineTo(1230,210); c.lineTo(1080,170); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#e8590c'; c.beginPath(); c.roundRect(1030,120,60,70,14); c.fill(); c.stroke();
+    c.strokeStyle='#868e96'; c.lineWidth=22; c.beginPath(); c.moveTo(1340,120); c.lineTo(1340,270); c.stroke(); c.lineWidth=8; c.beginPath(); c.arc(1340,112,26,.6,Math.PI*2-.6+Math.PI); c.stroke();
+    c.fillStyle='#fab005'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(1460,110,40,90,12); c.fill(); c.stroke(); c.fillStyle='#adb5bd'; c.fillRect(1473,200,14,90); c.restore(); }
   function decorAtelier(c){ c.fillStyle='#ead9c0'; c.fillRect(0,0,1920,960); c.strokeStyle='rgba(138,90,43,.18)'; c.lineWidth=4; for(let y=60;y<960;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
-    c.fillStyle='#c99a62'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.roundRect(720,70,860,260,12); c.fill(); c.stroke();
-    c.fillStyle='rgba(92,58,30,.35)'; for(let x=750;x<1560;x+=40) for(let y=95;y<320;y+=40){ c.beginPath(); c.arc(x,y,4,0,7); c.fill(); } outils(c);
+    c.fillStyle='#c99a62'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.roundRect(880,70,700,260,12); c.fill(); c.stroke();   /* relecture 4 : le panneau commence à droite du ballon */
+    c.fillStyle='rgba(92,58,30,.35)'; for(let x=910;x<1560;x+=40) for(let y=95;y<320;y+=40){ c.beginPath(); c.arc(x,y,4,0,7); c.fill(); } outils(c);
     plancherMS(c,940);
     /* l'établi */
     c.fillStyle='#a0682e'; c.strokeStyle='#6b4420'; c.lineWidth=7; for(const x of [700,1660]){ c.beginPath(); c.roundRect(x,ETB,46,180,6); c.fill(); c.stroke(); }
@@ -55,7 +55,7 @@ FILMS['masse-balance']=function(){
     c.strokeStyle='rgba(122,46,22,.6)'; c.lineWidth=4; c.beginPath(); c.moveTo(x-100,y-45); c.lineTo(x+100,y-45); c.moveTo(x-20,y-90); c.lineTo(x-20,y-45); c.moveTo(x+40,y-45); c.lineTo(x+40,y); c.moveTo(x-60,y-45); c.lineTo(x-60,y); c.stroke(); }
   function eponge(c,x,y,l=0){ lueurObj(c,x,y-45,150,80,l); c.fillStyle='#ffe066'; c.strokeStyle='#c99a00'; c.lineWidth=6; c.beginPath(); c.roundRect(x-100,y-90,200,90,16); c.fill(); c.stroke();
     c.fillStyle='#51cf66'; c.beginPath(); c.roundRect(x-100,y-90,200,26,[16,16,0,0]); c.fill(); c.stroke(); c.fillStyle='rgba(201,154,0,.45)'; for(const [a,b,rr] of [[-60,-40,9],[-20,-22,7],[30,-44,10],[70,-20,7],[0,-48,5]]){ c.beginPath(); c.arc(x+a,y+b,rr,0,7); c.fill(); } }
-  function ballon(c,x,y,l=0){ const R=150; lueurObj(c,x,y-R,R+50,R+50,l); c.save(); c.translate(x,y-R); c.lineWidth=6; c.strokeStyle='#343a40';
+  function ballon(c,x,y,l=0){ const R=120; lueurObj(c,x,y-R,R+50,R+50,l); c.save(); c.translate(x,y-R); c.lineWidth=6; c.strokeStyle='#343a40';
     ['#ff6b6b','#fff','#4dabf7','#fff','#ffd43b','#fff'].forEach((k,i)=>{ c.fillStyle=k; c.beginPath(); c.moveTo(0,0); c.arc(0,0,R,i*1.047,(i+1)*1.047); c.closePath(); c.fill(); });
     c.beginPath(); c.arc(0,0,R,0,7); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(0,0,28,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(-60,-70,30,18,-.6,0,7); c.fill(); c.restore(); }
   function boule(c,x,y,l=0){ const R=48; lueurObj(c,x,y-R,R+50,R+50,l); c.save(); c.translate(x,y-R); const g=c.createRadialGradient(-16,-18,6,0,0,R); g.addColorStop(0,'#f1f3f5'); g.addColorStop(1,'#868e96');
@@ -83,8 +83,11 @@ FILMS['masse-balance']=function(){
       if(z>0){ fond.save(); fond.globalAlpha=z; coussin(fond,880,960,Math.max(luMS(T,tCoussinJ-.3,tCoussinJ+1.2)*.9,lq),1.7); fond.restore(); }
       if(z2>0){ fond.save(); fond.globalAlpha=z2; fond.translate(1450,960); fond.scale(1.6,1.6); conserve(fond,0,0,Math.max(luMS(T,tBoite-.3,tBoite+1.2)*.9,lq)); fond.restore(); }
       K.nuit(T); return; }
-    K.debut('atelier'); const a=angle(T), [lx,ly]=plat(a,-1), [rx,ry]=plat(a,1);
-    if(T<bal){ { const lb=luMS(T,tBal0-.3,tLourd0+.8)*.9; balance(fond,a,{l:lb,lp:[lb,lb]}); } if(T<acc+3.5) ceintureMS(fond,1200,880,.7); K.nuit(T); return; }
+    K.debut('atelier');
+    /* miniature : le titre est en haut ; on cache le panneau à outils (mur nu) pour qu'il ne passe pas dessous */
+    if(window.MINI){ fond.fillStyle='#ead9c0'; fond.fillRect(700,50,900,300); fond.strokeStyle='rgba(138,90,43,.18)'; fond.lineWidth=4; for(let y=60;y<350;y+=110){ fond.beginPath(); fond.moveTo(700,y); fond.lineTo(1600,y); fond.stroke(); } }
+    const a=angle(T), [lx,ly]=plat(a,-1), [rx,ry]=plat(a,1);
+    if(T<bal){ { const lb=luMS(T,tBal0-.3,tLourd0+.8)*.9; balance(fond,a,{l:lb,lp:[lb,lb]}); } if(T<acc+3.5) ceintureMS(fond,1760,230,.7); K.nuit(T); return; }
     if(T<gro){ balance(fond,a,{lp:[0,luMS(T,tMonte1-.4)*.9]});
       const u1=pose(T,tBrique1), u2=pose(T,tEponge1);
       if(u1>0) brique(fond,lx,ly-(1-u1)*300,luMS(T,tBrique2-.3,tLourde1+1)*.9);
@@ -93,10 +96,11 @@ FILMS['masse-balance']=function(){
     if(T<q){ balance(fond,a,{lp:[0,luMS(T,tDesc2-.4,tDire2-.4)*.9]});
       /* la brique et l'éponge s'en vont */
       const v=1-entreE(T,tMaint-.3,tMaint+.3); if(v>0){ fond.save(); fond.globalAlpha=v; brique(fond,lx,ly); eponge(fond,rx,ry); fond.restore(); }
-      /* le ballon et la boule : montrés au-dessus, puis posés */
-      const zb=entreE(T,tBallon2-.4,tBallon2+.2), zp=entreE(T,tBoule2-.4,tBoule2+.2), u=douxE(entreE(T,tPose2-.1,tPose2+.6)), haut=150*(1-u)+Math.sin(T*2.2)*8*(1-u);
-      if(zb>0){ fond.save(); fond.globalAlpha=zb; ballon(fond,lx,ly-haut,Math.max(luMS(T,tGros2-.3,tLourd2+.6)*.7,0)); fond.restore(); }
-      if(zp>0){ fond.save(); fond.globalAlpha=zp; boule(fond,rx,ry-haut,luMS(T,tDesc2-.5,tDire2-.4)*.95); fond.restore(); }
+      /* le ballon et la boule : d'abord posés PAR TERRE devant l'établi, puis montés sur leur plateau (relecture 4 : plus rien ne flotte) */
+      const zb=entreE(T,tBallon2-.4,tBallon2+.2), zp=entreE(T,tBoule2-.4,tBoule2+.2), u=douxE(entreE(T,tPose2-.1,tPose2+.7)), arc=Math.sin(Math.PI*u)*140;
+      const bx=SOLB[0]+(lx-SOLB[0])*u, by=1060+(ly-1060)*u-arc, px=SOLP[0]+(rx-SOLP[0])*u, py=1060+(ry-1060)*u-arc;
+      if(zb>0){ fond.save(); fond.globalAlpha=zb; if(u<.05) ombreMS(fond,bx,1058,105,16); ballon(fond,bx,by,Math.max(luMS(T,tGros2-.3,tLourd2+.6)*.7,0)); fond.restore(); }
+      if(zp>0){ fond.save(); fond.globalAlpha=zp; if(u<.05) ombreMS(fond,px,1058,50,10); boule(fond,px,py,luMS(T,tDesc2-.5,tDire2-.4)*.95); fond.restore(); }
       K.nuit(T); return; }
     /* la question : coussin à gauche (en haut), pot de peinture à droite (en bas) */
     const R=T>=r, pale=!R&&T>=tLequel-.4?luMS(T,tLequel-.4)*.55:0;
