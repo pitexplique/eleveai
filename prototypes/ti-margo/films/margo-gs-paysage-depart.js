@@ -13,13 +13,13 @@ FILMS['depart']=function(outils){
   const {clips,FIN,tab,m,question}=K, [acc,s1,s2,q1,r1,s4,q2,r2,ap,f]=K.t;
 
   const m0=m('00-accroche'), tSol=m0('Solène',2), tRamasse=m0('ramasse'), tPropre=m0('propre'), tNum=m0('numéro'), tUn0=m0('un',2), tDix0=m0('dix'), tCamion0=m0('camion');
-  const m1=m('01-envers'), tDeux1=m1('deux'), tCinq1=m1('cinq'), tDou=m1("D'où"), tRecule1=m1('recule'), J1=[m1('Quatre'),m1('Trois')], tParti1=m1('parti');
+  const m1=m('01-envers'), tDeux1=m1('deux'), tCinq1=m1('cinq'), tDou=m1("D'où"), tRecule1=m1('recule'), J1=[m1('Quatre'),m1('Trois')], tParti1=m1('parti',2);
   const m2=m('02-verifier'), tPars2=m2('pars'), tTrois2=m2('trois'), tDeux2=m2('deux'), J2=[m2('Quatre'),m2('Cinq')], tArrive=m2("J'arrive");
-  const mq1=m('03-question'), tTroisQ=mq1('trois'), tHuitQ=mq1('huit'), tDeQ=mq1('De');
-  const mr1=m('03b-reponse'), tParsR=mr1('pars'), tReculeR=mr1('recule'), JR1=[mr1('sept'),mr1('six'),mr1('cinq')], tPartiR=mr1('parti'), tHuitR=mr1('Huit'), tSixR=mr1('six',2), tCompte=mr1('compté');
+  const mq1=m('03-question'), tTroisQ=mq1('trois'), tHuitQ=mq1('huit'), tDeQ=mq1('De',2);
+  const mr1=m('03b-reponse'), tParsR=mr1('pars'), tReculeR=mr1('recule'), JR1=[mr1('sept'),mr1('six'),mr1('cinq')], tPartiR=mr1('parti'), tHuitR=mr1('huit',2), tSixR=mr1('six',2), tCompte=mr1('compté');
   const m4=m('04-recule'), BIP4=[m4('Bip'),m4('bip',2),m4('bip',3)], tDeux4=m4('deux'), tSept4=m4('sept'), tEnvers4=m4("l'envers"), J4=[m4('Huit'),m4('Neuf')], tNeuf4=m4('neuf',2);
-  const mq2=m('05-question'), BIPQ=[mq2('Bip'),mq2('bip',2)], tDeuxQ=mq2('deux'), tQuatreQ=mq2('quatre'), tDeQ2=mq2('De');
-  const mr2=m('05b-reponse'), tAvR2=mr2("j'avance"), JR2=[mr2('cinq'),mr2('six')], tPartiR2=mr2('parti'), tQuatreR2=mr2('Quatre'), tEtR2=mr2('Et'), tDeuxR2=mr2('deux',2), tMauvais=mr2('mauvais');
+  const mq2=m('05-question'), BIPQ=[mq2('Bip'),mq2('bip',2)], tDeuxQ=mq2('deux'), tQuatreQ=mq2('quatre'), tDeQ2=mq2('De',2);
+  const mr2=m('05b-reponse'), tAvR2=mr2("j'avance"), JR2=[mr2('cinq'),mr2('six')], tPartiR2=mr2('parti'), tQuatreR2=mr2('Quatre'), tEtR2=mr2('Et'), tDeuxR2=mr2('deux',3), tMauvais=mr2('mauvais');
   const mA=m('06-appris'), tPourA=mA('Pour'), tEnversA=mA("l'envers"), tAvanceA=mA('avancé'), tReculeA=mA('recule'), tReculeA2=mA('reculé'), tAvA=mA("J'avance");
   const finTitre=tSol-.2;
 
@@ -92,7 +92,7 @@ FILMS['depart']=function(outils){
       if(T>=tDeuxQ-.1&&!enR) mainLeveeE(c,60,160,.8,2,'#1c7ed6',{lueur:T<tDeuxQ+1.4?1:0});
       if(!enR&&T>=tDeQ2) demandeCT(c,620,88,62,zoom(T,tDeQ2,.4));
       if(enR&&!faux){ arcsDP(c,G,T,JR2,4,1,VERT); doigtArc(c,G,T,JR2,4,1,tAvR2); if(T>=JR2[0]&&T<tPartiR2) mainLeveeE(c,60,160,.8,nbDitGS(T,JR2.map(t=>t-.05)),'#1c7ed6'); }
-      if(faux){ const J=[tDeuxR2-.6,tDeuxR2]; arcsDP(c,G,T,J,4,-1,ORA); if(T>=tMauvais-.1) croixE(c,G.X(2),yPlaque(G),80,entreE(T,tMauvais-.1,tMauvais+.5)); }
+      if(faux){ const J=[tDeuxR2-.6,tDeuxR2]; arcsDP(c,G,T,J,4,-1,ORA); if(T>=tMauvais-.1) croixE(c,G.X(2),G.yB-G.w*.42,56,entreE(T,tMauvais-.1,tMauvais+.5)); }
       tab.maj(); return; }
     if(T>=s4){ const G=F;
       rue(c,G,n=>n===7&&T>=tSept4&&T<J4[0]-.7?1:n===8&&T>=J4[0]-.05&&T<J4[1]-.05?.5:n===9&&T>=J4[1]-.05?1:0);
@@ -106,7 +106,7 @@ FILMS['depart']=function(outils){
       if(!enR&&T>=tTroisQ-.1) mainLeveeE(c,60,160,.8,3,'#1c7ed6',{lueur:T<tTroisQ+1.4?1:0});
       if(!enR&&T>=tDeQ) demandeCT(c,620,88,62,zoom(T,tDeQ,.4));
       if(enR){ arcsDP(c,G,T,JR1,8,-1,ORA); if(!fin) doigtArc(c,G,T,JR1,8,-1,tParsR); if(T>=JR1[0]-.05&&!fin) mainLeveeE(c,60,160,.8,n,'#1c7ed6');
-        if(T>=tCompte-.1) croixE(c,G.X(8),yPlaque(G),80,entreE(T,tCompte-.1,tCompte+.5)); }
+        if(T>=tCompte-.1) croixE(c,G.X(8),G.yB-G.w*.42,56,entreE(T,tCompte-.1,tCompte+.5)); }
       tab.maj(); return; }
     if(T>=s2){ const G=F, n=nbDitGS(T,J2.map(t=>t-.05));
       rue(c,G,k=>k===3&&T>=tTrois2-.1&&T<J2[0]-.7?1:k===4&&n===1?.5:k===5&&(n===2)?1:0);
@@ -135,8 +135,8 @@ FILMS['depart']=function(outils){
     question({qc:'05-question',rc:'05b-reponse',bonne:2,phrase:phraseCT(`🚛 4 …${NBSP}?`,[mq2('camion'),tQuatreQ,tDeQ2]),pause:phraseCT('👉',[mq2('doigt')]),
       choix:[[maisonSvg(4),mq2('quatre',2)],[maisonSvg(2),mq2('deux',2)],[maisonSvg(6),mq2('six')]],reponse:phraseCT('4 → 6',[mr2('deux'),JR2[1],JR2[1]])})];
   const mSvg=(x,n)=>`<g transform="translate(${x} 40)"><path d="M-6 120 L90 40 L186 120 Z" fill="${TOIT[(n-1)%5]}" stroke="#495057" stroke-width="7" stroke-linejoin="round"/><rect x="6" y="120" width="168" height="250" fill="${MUR[n-1]}" stroke="#495057" stroke-width="7"/><circle cx="90" cy="186" r="58" fill="#fff" stroke="#495057" stroke-width="6"/><text x="90" y="220" font-family="Segoe UI" font-weight="900" font-size="94" fill="#212529" text-anchor="middle">${n}</text><path d="M66 370 V310 Q90 290 114 310 V370 Z" fill="#8a5a2b" stroke="#495057" stroke-width="6"/></g>`;
-  const camSvg=`<g transform="translate(842 476) scale(1.32)" stroke="#1e4620" stroke-width="4" stroke-linejoin="round"><rect x="-92" y="-128" width="122" height="96" rx="10" fill="#2f9e44"/><rect x="-92" y="-74" width="122" height="12" fill="#ffd43b"/><path d="M34 -32 V-106 H72 Q92 -100 94 -66 V-32 Z" fill="#40c057"/><path d="M46 -96 H70 Q84 -92 86 -70 H46 Z" fill="#d0ebff"/><rect x="50" y="-120" width="16" height="14" rx="4" fill="#ff922b"/><rect x="-100" y="-34" width="196" height="10" fill="#495057" stroke="none"/><circle cx="-58" cy="-22" r="22" fill="#212529"/><circle cx="54" cy="-22" r="22" fill="#212529"/><circle cx="-58" cy="-22" r="9" fill="#adb5bd" stroke="none"/><circle cx="54" cy="-22" r="9" fill="#adb5bd" stroke="none"/></g>`;
-  miniPaysageGS(outils,s1+3,`D’où${NBSP}est-il${NBSP}parti${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#d0ebff"/><path d="M0 410 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#868e96"/>${[4,5,6,7].map((n,k)=>mSvg(20+k*245,n)).join('')}${camSvg}</svg></div>`);
+  const camSvg=`<g transform="translate(845 468) scale(1.2)" stroke="#1e4620" stroke-width="4" stroke-linejoin="round"><rect x="-92" y="-128" width="122" height="96" rx="10" fill="#2f9e44"/><rect x="-92" y="-74" width="122" height="12" fill="#ffd43b"/><path d="M34 -32 V-106 H72 Q92 -100 94 -66 V-32 Z" fill="#40c057"/><path d="M46 -96 H70 Q84 -92 86 -70 H46 Z" fill="#d0ebff"/><rect x="50" y="-120" width="16" height="14" rx="4" fill="#ff922b"/><rect x="-100" y="-34" width="196" height="10" fill="#495057" stroke="none"/><circle cx="-58" cy="-22" r="22" fill="#212529"/><circle cx="54" cy="-22" r="22" fill="#212529"/><circle cx="-58" cy="-22" r="9" fill="#adb5bd" stroke="none"/><circle cx="54" cy="-22" r="9" fill="#adb5bd" stroke="none"/></g>`;
+  miniPaysageGS(outils,s1+3,`D’où${NBSP}est-il${NBSP}parti${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#d0ebff"/><path d="M0 410 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#868e96"/>${[4,5,6].map((n,k)=>mSvg(30+k*235,n)).join('')}${camSvg}</svg></div>`);
   const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
   const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&(T<s4||T>=q2)&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
   return { clips,FIN,titre:"La rue de l'éboueuse",ceinture:1,finTitre,groupes:[],finClip:'07-abonne',cuts:[finTitre,s1,s2,q1,r1,s4,q2,r2,ap,f],
