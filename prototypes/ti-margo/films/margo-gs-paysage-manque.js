@@ -78,7 +78,7 @@ FILMS['manque']=function(outils){
   /* 01 : cinq pompiers ; 02 : l'étagère aux cinq places */
   const X5=i=>30+i*245, Y5=702, S5=1.3, XP=i=>130+i*205, YE=380;
   /* Q1 : six pompiers, la table, quatre vestes ; Q2 : le camion, sept places */
-  const X6=i=>-30+i*114, Y6=500, S6=.8, XV=i=>10+i*140, YV=500, YT=606;
+  const X6=i=>-30+i*114, Y6=500, S6=.8, XV=i=>10+i*140, YV=540, YT=646; /* table et vestes 40 px plus bas : rien ne touche les chaussures */
   const PL=[[38,275],[166,275],[294,275],[422,275],[102,460],[230,460],[358,460]], RT=54; /* places centrées dans le coffre, aucune ne touche le bord */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -147,7 +147,15 @@ FILMS['manque']=function(outils){
   const pM=(x,p,ch,cas)=>`<g transform="translate(${x} 470)" stroke="#343a40" stroke-width="5"><rect x="-30" y="-110" width="24" height="110" fill="#343a40"/><rect x="6" y="-110" width="24" height="110" fill="#343a40"/><path d="M-48 -270 H48 L60 -100 H-60 Z" fill="#f8f9fa"/><circle cy="-318" r="50" fill="${p}"/><path d="M-52 -330 A52 52 0 0 1 52 -330 Z" fill="${ch}" stroke="none"/><circle cx="-17" cy="-318" r="6" fill="#212529" stroke="none"/><circle cx="17" cy="-318" r="6" fill="#212529" stroke="none"/><path d="M-16 -298 Q0 -284 16 -298" fill="none"/>${cas?'<path d="M-58 -346 Q-58 -428 0 -430 Q58 -428 58 -346 Z" fill="#e03131" stroke="#8b1a1a"/><ellipse cy="-344" rx="72" ry="12" fill="#b02525" stroke="#8b1a1a"/><circle cy="-388" r="10" fill="#ffd43b" stroke="none"/>':'<path d="M-66 -346 Q-64 -432 0 -434 Q64 -432 66 -346 Z" fill="none" stroke="#e8590c" stroke-width="6" stroke-dasharray="14 10"/>'}</g>`;
   miniPaysageGS(outils,s1+9,`Combien<br>en manque-t-il${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="910" height="437" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#f3d9c6"/><path d="M0 400 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#ced4da"/>${[['#8d5524','#212529',1],['#f1c27d','#a0522d',1],['#c68642','#343a40',1],['#e0ac69','#7a4a2a',0],['#5c3a1e','#212529',0]].map(([p,ch,cas],i)=>pM(110+i*195,p,ch,cas)).join('')}</svg></div>`);
   const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
-  const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
+  /* sur la carte, les objets comptés en petits dessins (il n'existe pas d'emoji « tuyau ») : l'emoji posé par phraseCT est remplacé par son dessin */
+  const svgTuyau='<svg width="1.1em" height="1.1em" viewBox="-64 -64 128 128" style="vertical-align:-.2em"><circle r="54" fill="#e9d8a6" stroke="#8a6d2b" stroke-width="6"/><g fill="none" stroke="#8a6d2b" stroke-width="5"><circle r="42"/><circle r="30"/><circle r="19"/></g><circle r="10" fill="#868e96" stroke="#8a6d2b" stroke-width="4"/><rect x="32" y="-60" width="28" height="16" rx="5" fill="#f59f00" stroke="#8a5a00" stroke-width="4"/></svg>';
+  const svgVeste='<svg width="1.1em" height="1.1em" viewBox="-70 -6 140 124" style="vertical-align:-.2em"><path d="M-22 0 L-48 6 L-64 70 L-48 76 L-40 40 L-40 112 L40 112 L40 40 L48 76 L64 70 L48 6 L22 0 Q0 18 -22 0 Z" fill="#1c3d6e" stroke="#0b1f3a" stroke-width="4"/><rect x="-40" y="72" width="80" height="10" fill="#ffd43b"/><rect x="-40" y="94" width="80" height="8" fill="#ffd43b"/><path d="M0 12 V112" stroke="#0b1f3a" stroke-width="3"/></svg>';
+  /* observateur posé une fois sur la carte (modèle alInsecables de 6e-algebre.js) : dès que short.js écrit la phrase, l'emoji devient le dessin ; le mot remplacé ne contient plus d'emoji, donc pas de boucle */
+  let iconesPosees=false;
+  function iconesMQ(){ if(iconesPosees) return; const el=document.getElementById('carte'); if(!el) return; iconesPosees=true;
+    const f=()=>el.querySelectorAll('.mot').forEach(sp=>{ if(sp.textContent.includes('🚒')) sp.innerHTML=sp.innerHTML.replace('🚒',svgTuyau); if(sp.textContent.includes('🧥')) sp.innerHTML=sp.innerHTML.replace('🧥',svgVeste); });
+    new MutationObserver(f).observe(el,{childList:true,subtree:true}); f(); }
+  const jouer=(P,T,cam)=>{ joue(P,T,cam); iconesMQ(); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
   return { clips,FIN,titre:'Les casques de la pompière',ceinture:1,finTitre,groupes:[],finClip:'06-abonne',cuts:[finTitre,s1,s2,q1,r1,q2,r2,ap,f],
     question:questions[0],questions, jouer };
 };
