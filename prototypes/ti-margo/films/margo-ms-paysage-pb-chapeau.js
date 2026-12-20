@@ -3,7 +3,7 @@
    en cache une, puis deux. Question : cinq balles, on en voit trois ; cartes à points verte (1) à gauche, ORANGE (2) au milieu,
    violette (3) à droite → l'orange. 12 s de silence. */
 FILMS['pb-chapeau']=function(){
-  const TABLE=640, BR=72, BY=TABLE-BR+2, B4=[760,950,1140,1460], B4b=[760,950,1380,1540], BQ=[760,950,1140,1380,1540], HX=1460;
+  const TABLE=640, BR=72, BY=TABLE-BR+2, B4=[750,940,1130,1440], B4b=[750,940,1363,1517], BQ=[750,940,1130,1363,1517], HX=1440, SPR=[1350,1540];   /* relecture 4 : cachées = serrées SOUS le chapeau (1,15 fois plus grand), découvertes = elles s'écartent */
   const MILA=[1765,TABLE], MS=.92, TETE=[MILA[0],TABLE-400*MS], CX=[800,1240,1680], CY=845, CS=225;
   const K=kitMS({'00-accroche':8.604,'01-quatre':14.803,'02-une-cachee':16.392,'03-deux-cachees':14.99,'04-question':14.741,'04b-reponse':19.745,'05-jeu':17.62},
     {scene:decorScene,cuisine:decorCuisine},{'04-question':12.4});
@@ -43,7 +43,7 @@ FILMS['pb-chapeau']=function(){
     c.fillStyle='rgba(255,255,255,.18)'; c.fillRect(-110,-230,30,150); c.restore(); }
   function mila(c){ personneMS(c,MILA[0],MILA[1]+30,MS,{coul:'#5f3dc4',coupe:'long',chev:'#3b2314',peau:'#c68642',pantalon:'#343a40'}); }
   /* où est le chapeau : sur la tête de Mila, posé sur les balles, levé */
-  const TETEc=[TETE[0],TETE[1]+6,.5], POSE=[HX,TABLE+4,1], LEVE=[HX,TABLE-190,1];
+  const TETEc=[TETE[0],TETE[1]+6,.5], POSE=[HX,TABLE+4,1.15], LEVE=[HX,TABLE-190,1.15];
   function ouChapeau(T){ let L;
     if(T<une) L=[]; else if(T<deux) L=[[tPose2-.2,tPose2+.7,POSE],[tIl2-.3,tIl2+.3,LEVE]];
     else if(T<q) L=[[deux-.6,deux+.4,TETEc],[tMaint3-.4,tMaint3+.5,POSE],[tIl3-.3,tIl3+.3,LEVE]];
@@ -70,7 +70,8 @@ FILMS['pb-chapeau']=function(){
     mila(fond); table(fond);
     /* les balles */
     if(!Q){ const ph=T<deux?0:douxE(entreE(T,deux+.3,deux+1.3));
-      for(let k=0;k<4;k++){ const x=B4[k]+(B4b[k]-B4[k])*ph; let l=0;
+      const sp=T>=deux?douxE(entreE(T,tIl3-.1,tIl3+.6)):0;
+      for(let k=0;k<4;k++){ const x=B4[k]+(B4b[k]-B4[k])*ph+(k>=2?(SPR[k-2]-B4b[k])*sp:0); let l=0;
         if(T<quatre) l=luMS(T,tBalles0-.3,tBalles0+1.4)*.6;
         else if(T<une){ const n=nb(T,c1); l=k<n?(k===n-1?Math.max(.4,lueurMA(T,c1[k]-.1,c1[k]+.8)):.35):0; if(T>=t4-.3) l=Math.max(l,luMS(T,t4-.3,une-.6)*.8); }
         else if(T<deux){ if(k<3) l=Math.max(luMS(T,tTrois2-.3,tAvait-.3)*.8,luMS(T,tTroisB-.3,tEnc2-.3)*.8); else l=luMS(T,tIl2-.2)*.9; }
@@ -79,7 +80,9 @@ FILMS['pb-chapeau']=function(){
     else for(let k=0;k<5;k++){ let l=0;
       if(!R) l=Math.max(luMS(T,tCinqQ-.3,tAbraQ-.2)*.7,k<3?luMS(T,tTroisQ-.3,tChapQ-.3)*.8:0);
       else l=k<3?Math.max(luMS(T,tVoisR-.3,tER[0]-.3)*.85):luMS(T,tIlR-.2)*.9;
-      balle(fond,BQ[k],l); }
+      const ser=douxE(entreE(T,tAbraQ+.05,tAbraQ+.7)), spR=R?douxE(entreE(T,tIlR-.1,tIlR+.6)):0;
+      const x=k<3?BQ[k]:SPR[k-3]+(BQ[k]-SPR[k-3])*(R?1-spR:ser);
+      balle(fond,x,l); }
     /* le chapeau : sur la tête de Mila, posé, levé ; il brille quand on compte ce qu'il cache */
     { const [x,y,s]=ouChapeau(T); let l=0;
       if(T>=une&&T<deux) l=luMS(T,tEnc2-.3,tIl2-.3)*.9; else if(T>=deux&&T<q) l=luMS(T,tE3[0]-.3,tIl3-.3)*.9;
@@ -98,7 +101,7 @@ FILMS['pb-chapeau']=function(){
     if(T<acc+3.5) ceintureMS(fond,1150,300,.7);
     K.nuit(T); }
 
-  miniMS(tIl2+.8,'Combien <span style="color:#e8590c">sous le chapeau</span> ?',{x:600,w:1280,y:10,fs:80,bas:830,px:600,pw:1280});
+  miniMS(tIl2-.9,'Combien <span style="color:#e8590c">sous le chapeau</span> ?',{x:600,w:1280,y:10,fs:80,bas:20,px:600,pw:1280});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
