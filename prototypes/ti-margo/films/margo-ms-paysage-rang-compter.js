@@ -3,7 +3,7 @@
    Six cabines (rouge, bleue, jaune, verte, orange, violette) à partir du drapeau ; la quatrième (verte) cache la bouée.
    Question : la pelle est dans la cinquième ; bleue à gauche, ORANGE au milieu, violette à droite → l'orange. 12 s de silence. */
 FILMS['rang-compter']=function(){
-  const CX=[710,915,1120,1325,1530,1735], CB=830, CW=180, DRAP=600;
+  const CX=[722,926,1130,1334,1538,1742], CB=830, CW=160, DRAP=600;   /* (20/12, relecture 4) cabines plus étroites : les toits ne se touchent plus, le mât est dégagé */
   const COUL=[['#e03131','#ffc9c9'],['#1c7ed6','#d0ebff'],['#fab005','#fff3bf'],['#2f9e44','#d3f9d8'],['#f76707','#ffe8cc'],['#7950f2','#e5dbff']];
   const K=kitMS({'00-accroche':11.208,'01-compter':15.326,'02-ouvrir':13.143,'03-question':11.204,'03b-reponse':18.553,'04-jeu':15.776},
     {plage:decorPlage,chambre:decorChambre},{'03-question':12.4});
@@ -17,7 +17,7 @@ FILMS['rang-compter']=function(){
 
   /* ---------- décors ---------- */
   function decorPlage(c){ const g=c.createLinearGradient(0,0,0,470); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1920,470);
-    c.fillStyle='#ffe066'; c.beginPath(); c.arc(1700,110,60,0,7); c.fill(); nuageMS(c,900,110,.7); nuageMS(c,1400,190,.5);
+    c.fillStyle='#ffe066'; c.beginPath(); c.arc(1700,110,60,0,7); c.fill(); nuageMS(c,900,110,.7); nuageMS(c,1400,248,.5);
     const m=c.createLinearGradient(0,330,0,470); m.addColorStop(0,'#1c7ed6'); m.addColorStop(1,'#74c0fc'); c.fillStyle=m; c.fillRect(0,330,1920,140);
     c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=5; for(const [x,y] of [[300,380],[760,420],[1240,370],[1620,430]]){ c.beginPath(); c.moveTo(x-50,y); c.quadraticCurveTo(x,y-16,x+50,y); c.stroke(); }
     const s=c.createLinearGradient(0,470,0,1080); s.addColorStop(0,'#ffe8a3'); s.addColorStop(1,'#f2c96b'); c.fillStyle=s; c.fillRect(0,470,1920,610);
@@ -29,14 +29,14 @@ FILMS['rang-compter']=function(){
 
   /* ---------- une cabine rayée : ouvre (0 → 1) = la porte qui s'ouvre ; dedans = ce qu'il y a derrière ---------- */
   function cabine(c,i,{l=0,pale=0,ouvre=0,dedans=null,secoue=0}={}){ const x=CX[i], [k,clair]=COUL[i], y0=CB-330;
-    const contour=cc=>{ cc.moveTo(x-CW/2,CB); cc.lineTo(x-CW/2,y0+4); cc.lineTo(x-CW/2-18,y0+4); cc.lineTo(x,y0-86); cc.lineTo(x+CW/2+18,y0+4); cc.lineTo(x+CW/2,y0+4); cc.lineTo(x+CW/2,CB); cc.closePath(); };
+    const contour=cc=>{ cc.moveTo(x-CW/2,CB); cc.lineTo(x-CW/2,y0+4); cc.lineTo(x-CW/2-12,y0+4); cc.lineTo(x,y0-86); cc.lineTo(x+CW/2+12,y0+4); cc.lineTo(x+CW/2,y0+4); cc.lineTo(x+CW/2,CB); cc.closePath(); };
     if(pale>0) haloMS(c,contour,pale,{pale:true}); if(l>0){ lueurMS(c,x,CB-200,150,260,l*.7); haloMS(c,contour,l*.9,{ep:22}); }
     c.save(); c.translate(secoue,0); c.lineJoin='round';
     c.fillStyle=clair; c.fillRect(x-CW/2,y0,CW,330); c.fillStyle=k; for(let a=0;a<6;a+=2) c.fillRect(x-CW/2+a*CW/6,y0,CW/6,330);
     c.strokeStyle='#495057'; c.lineWidth=6; c.strokeRect(x-CW/2,y0,CW,330);
-    c.fillStyle=k; c.beginPath(); c.moveTo(x-CW/2-18,y0+4); c.lineTo(x,y0-86); c.lineTo(x+CW/2+18,y0+4); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle=k; c.beginPath(); c.moveTo(x-CW/2-12,y0+4); c.lineTo(x,y0-86); c.lineTo(x+CW/2+12,y0+4); c.closePath(); c.fill(); c.stroke();
     /* l'intérieur, puis la porte (elle tourne vers la gauche) */
-    const dw=116, dh=236, dx=x-dw/2, dy=CB-dh; c.fillStyle='#343a40'; c.fillRect(dx,dy,dw,dh); if(dedans&&ouvre>0) dedans(c,x,CB-110);
+    const dw=110, dh=236, dx=x-dw/2, dy=CB-dh; c.fillStyle='#343a40'; c.fillRect(dx,dy,dw,dh); if(dedans&&ouvre>0) dedans(c,x,CB-110);
     const w=dw*(1-.82*ouvre); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(dx,dy,w,dh,8); c.fill(); c.stroke();
     c.fillStyle=k; c.beginPath(); c.arc(dx+w/2,dy+60,Math.max(4,22*(1-.8*ouvre)),0,7); c.fill(); c.fillStyle='#495057'; c.beginPath(); c.arc(dx+w-16,dy+140,6,0,7); c.fill();
     c.restore(); }
@@ -50,8 +50,8 @@ FILMS['rang-compter']=function(){
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
-      for(let k=0;k<6;k++){ const z=entreE(T,tChauss-.5+k*.12,tChauss+k*.12); if(z<=0) continue; const x=620+k*215, l=k===1?luMS(T,tDeuxJ-.3,tQuatJ-.4)*.95:k===3?luMS(T,tQuatJ-.3,tBye)*.95:0;
-        if(l>0) lueurMS(fond,x,820,150,100,l); fond.save(); fond.globalAlpha=z; chaussureMA(fond,x,840,1.4,['#e03131','#4dabf7','#fab005','#2f9e44','#f76707','#7950f2'][k]); fond.restore(); }
+      for(let k=0;k<6;k++){ const z=entreE(T,tChauss-.5+k*.12,tChauss+k*.12); if(z<=0) continue; const x=750+k*205, l=k===1?luMS(T,tDeuxJ-.3,tQuatJ-.4)*.95:k===3?luMS(T,tQuatJ-.3,tBye)*.95:0;
+        if(l>0) lueurMS(fond,x,820,150,100,l); fond.save(); fond.globalAlpha=z; chaussureMA(fond,x,840,1.25,['#e03131','#4dabf7','#fab005','#2f9e44','#f76707','#7950f2'][k]); fond.restore(); }
       K.nuit(T); return; }
     K.debut('plage');
     if(T<q){ let dl=0; if(T>=cpt&&T<ouv) dl=luMS(T,tDrap1-.3,tTouche)*.9; if(T<cpt) dl=luMS(T,tDrap0-.3,tDrap0+1.2)*.9; if(T>=ouv) dl=luMS(T,tDrap2-.3)*.9; drapeauLueur(fond,dl);
