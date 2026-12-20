@@ -103,16 +103,16 @@ FILMS['algo-defi']=function(outils){
       if(!rep){ pionAD118(c,X0,Y0,26,0); et(mq('arriver'),`où vais‑je arriver${NBSP}?`,528,330,46,ROSE,{lueur:1,fond:'#fff'}); }
       else { const t0=mr('Quatre'), t1=mr('carré'), k=pr(T,t0,t1-t0)*4, n=Math.floor(k), fr=k-n, pts=P.slice(0,Math.min(4,n)+1); if(n<4&&fr>0) pts.push([P[n][0]+(P[n+1][0]-P[n][0])*fr,P[n][1]+(P[n+1][1]-P[n][1])*fr]);
         if(k>0) cheminAD118(c,pts,ORANGE,9,1); const fin=pts[pts.length-1]; pionAD118(c,fin[0],fin[1],26,Math.min(3,n)*Math.PI/2+(n<4&&fr>.85?Math.PI/2*(fr-.85)/.15:0));
-        for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const M=[[X0-60,Y0-CT/2],[X0+CT/2,Y0-CT-45],[X0+CT+60,Y0-CT/2],[X0+CT/2,Y0+38]][i]; et(t0,'10 m',M[0],M[1],30,'#343a40',{fond:'#fff'}); }
-        if(T>=mr('départ')) et(mr('départ'),[`je reviens`,`au départ${NBSP}!`],820,240,42,VERT,{lueur:1,fond:'#fff',maxW:440}); /* corr-3 : sur 2 lignes, au-dessus du « 10 m » du haut */
+        for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const M=[[X0-80,Y0-CT/2],[X0+CT/2,Y0-CT-45],[X0+CT+80,Y0-CT/2],[X0+CT/2,Y0+38]][i]; /* corr-3b (20/12) : « 10 m » des côtés écartés, le pion ne les frôle plus */ et(t0,'10 m',M[0],M[1],30,'#343a40',{fond:'#fff'}); }
+        if(T>=mr('départ')) et(mr('départ'),[`je reviens`,`au départ${NBSP}!`],820,212,42,VERT,{lueur:1,fond:'#fff',maxW:440}); /* corr-3 : sur 2 lignes, au-dessus du « 10 m » du haut */
         if(T>=mr('oublie')){ flecheAD118(c,X0-150,Y0,X0-150,350,ROUGE,7,pr(T,mr('oublie'),.6),1); et(mr('oublie'),[`A : sans quart`,`de tour, tout droit`],260,560,42,ROUGE,{fond:'#fff',maxW:420}); } }
       tab.maj(); return; }
-    pionAD118(c,X0,Y0,26,0); c.fillStyle='rgba(255,255,255,.4)'; c.fillRect(0,250,1056,470); et(com,`À${NBSP}toi${NBSP}!`,850,60,56,ORANGE);
+    pionAD118(c,X0,Y0,26,0); c.fillStyle='rgba(255,255,255,.4)'; c.fillRect(0,312,1056,408); /* corr-3b : voile sous le programme */ et(com,`À${NBSP}toi${NBSP}!`,850,60,56,ORANGE);
     et(mc('arrivé'),`où serais‑je arrivé${NBSP}?`,528,400,46,ROSE,{lueur:1,fond:'#fff'});
     tab.maj();
   }
   const phraseQ=[phraseE(`Où vais‑je arriver${NBSP}?`,[mq('Où'),mq('vais-je'),mq('arriver')])];
-  const rep=[phraseE(`4 côtés, 4 quarts de tour${NBSP}:`,[mr('Quatre'),mr('côtés'),mr('quatre',2),mr('quarts'),mr('de'),mr('tour')]),phraseE(`un carré, je reviens au départ${NBSP}!`,[mr('un'),mr('carré'),mr('je',2),mr('reviens'),mr('au'),mr('départ')])];
+  const rep=[phraseE(`4${NBSP}côtés, 4${NBSP}quarts${NBSP}de${NBSP}tour${NBSP}:`,[mr('Quatre'),mr('quatre',2)]),phraseE(`un carré, je reviens au${NBSP}départ${NBSP}!`,[mr('un'),mr('carré'),mr('je',2),mr('reviens'),mr('au')])];
   poserMiniature(outils,q-.3,`Où vais‑je arriver${NBSP}?`,ardoiseMini([["le skate","#f8f9fa"],["répète 4 fois","#ffd43b"]]));
   const tRepC=mc('Réponds');
   return { clips,FIN,titre:"Le skate",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
