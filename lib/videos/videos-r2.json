@@ -30840,5 +30840,140 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_avant_apres&display=simple"
+ },
+ "margo-ms-compter-short": {
+  "fichier": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-short.mp4",
+  "poster": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-short-miniature.vignette.webp",
+  "titre": "Les chaussures de l'entrée : compter jusqu'à six — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_compter&display=simple"
+ },
+ "margo-ms-voir": {
+  "fichier": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-paysage.mp4",
+  "poster": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-paysage-miniature.vignette.webp",
+  "titre": "Le gros dé de la cour : d'un coup d'œil — Ti Margo — épisode 5 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_voir&display=simple"
+ },
+ "margo-ms-doigts": {
+  "fichier": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-paysage.mp4",
+  "poster": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-paysage-miniature.vignette.webp",
+  "titre": "Les croissants du dimanche : sur une main, sur deux — Ti Margo — épisode 8 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_doigts&display=simple"
+ },
+ "margo-ms-doigts-short": {
+  "fichier": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-short.mp4",
+  "poster": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/08-ms-doigts/eleveai-maths-margo-ms-doigts-short-miniature.vignette.webp",
+  "titre": "Le jeu des doigts : sur une main, sur deux — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_doigts&display=simple"
+ },
+ "margo-ms-un-de-plus": {
+  "fichier": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-paysage.mp4",
+  "poster": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-paysage-miniature.vignette.webp",
+  "titre": "Le manège : un de plus — Ti Margo — épisode 15 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_quantite_un_de_plus&display=simple"
+ },
+ "margo-ms-un-de-plus-short": {
+  "fichier": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-short.mp4",
+  "poster": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/15-ms-un-de-plus/eleveai-maths-margo-ms-un-de-plus-short-miniature.vignette.webp",
+  "titre": "La tour de cubes : un de plus — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_quantite_un_de_plus&display=simple"
+ },
+ "margo-ms-longueur-groupes": {
+  "fichier": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-paysage.mp4",
+  "poster": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-paysage-miniature.vignette.webp",
+  "titre": "Les bâtons de la cabane : courts, moyens, longs — Ti Margo — épisode 23 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_groupes&display=simple"
+ },
+ "margo-ms-pb-tout-short": {
+  "fichier": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-short.mp4",
+  "poster": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-short-miniature.vignette.webp",
+  "titre": "Les camions de pompiers : combien en tout ? — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_tout&display=simple"
+ },
+ "margo-ms-pb-chapeau-short": {
+  "fichier": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-short.mp4",
+  "poster": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-short-miniature.vignette.webp",
+  "titre": "Cache-cache des doudous : combien sont cachés ? — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_chapeau&display=simple"
+ },
+ "margo-ms-pb-groupement": {
+  "fichier": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-paysage.mp4",
+  "poster": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-paysage-miniature.vignette.webp",
+  "titre": "Le réparateur de vélos : par deux — Ti Margo — épisode 29 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_groupement&display=simple"
+ },
+ "margo-ms-pb-groupement-short": {
+  "fichier": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-short.mp4",
+  "poster": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/29-ms-pb-groupement/eleveai-maths-margo-ms-pb-groupement-short-miniature.vignette.webp",
+  "titre": "Les nids : par deux — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_groupement&display=simple"
+ },
+ "margo-ms-pb-partage-short": {
+  "fichier": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-short.mp4",
+  "poster": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-short-miniature.vignette.webp",
+  "titre": "Les crêpes des doudous : pareil pour chacun — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_partage&display=simple"
+ },
+ "margo-ms-forme-pareille-short": {
+  "fichier": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-short.mp4",
+  "poster": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-short-miniature.vignette.webp",
+  "titre": "Le tampon : la même forme — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_pareille&display=simple"
+ },
+ "margo-ms-forme-assembler": {
+  "fichier": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-paysage.mp4",
+  "poster": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-paysage-miniature.vignette.webp",
+  "titre": "La fusée de papier : le puzzle — Ti Margo — épisode 34 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_assembler&display=simple"
+ },
+ "margo-ms-ordre-short": {
+  "fichier": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-short.mp4",
+  "poster": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-short-miniature.vignette.webp",
+  "titre": "Le beau dessin : au début, ensuite, à la fin — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_ordre&display=simple"
  }
 }
