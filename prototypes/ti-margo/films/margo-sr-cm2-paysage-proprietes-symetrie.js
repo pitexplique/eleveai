@@ -112,7 +112,8 @@ FILMS['proprietes-symetrie']=function(outils){
           arc(c,G(X,YB,K,-30,-50),Math.PI,Math.PI*1.5,ORANGE); arc(c,Gs(X,YB,K,Y,-30,-50),Math.PI*.5,Math.PI,ORANGE); }
         et(p2('longueurs'),'mêmes longueurs, mêmes angles',200,44,32,VERT,{lueur:1,maxW:600});
         if(T>=p2("l'envers")){ const h=G(X,YB,K,0,-255), hs=Gs(X,YB,K,Y,0,-255); for(const p of [h,hs]){ c.fillStyle='#c2255c'; c.beginPath(); c.arc(p[0],p[1],11,0,7); c.fill(); }
-          et(p2("l'envers"),'le haut',410,170,32,ROSE,{maxW:200}); et(p2('bas'),'… en bas',410,600,32,ROSE,{maxW:200}); } }
+          et(p2("l'envers"),'le haut',410,170,32,ROSE,{maxW:200}); et(p2('bas'),'… en bas',410,600,32,ROSE,{maxW:200}); }
+        if(T>=p2('C')) et(p2('C'),`C : oublie que les tailles sont gardées`,200,690,26,ROUGE,{maxW:600}); } /* corr-3 (20/12) : la voix dit « Et C oublie que les tailles sont gardées » : c'est maintenant écrit */
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la nacelle à 12 m */
       const X=90, Y=360, YB=250, K=.85; lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K);
       flecheVSR100P(c,X+70,YB,Y,BLEU); et(n1('douze'),'12 m',X+150,(YB+Y)/2,34,BLEU,{fond:'#fff'});
