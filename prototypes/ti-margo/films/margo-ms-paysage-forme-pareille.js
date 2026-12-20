@@ -4,7 +4,7 @@
    Question : le triangle vert de Ti Margo ; trois formes orange : carré sur sa pointe à gauche, disque au milieu, TRIANGLE pointe en bas
    à droite → il tourne et vient recouvrir le vert. 12 s de silence. */
 FILMS['forme-pareille']=function(){
-  const MX=[1150,1450,1750], MY=380, MS=220, GX=1200, GY=500, CX=[800,1240,1680], CY=780, CW=345, VERT=[1240,320], SQ=260;
+  const MX=[1150,1450,1750], MY=380, MS=220, GX=1200, GY=500, CX=[800,1240,1680], CY=780, CW=345, VERT=[580,318], SQ=260;
   const K=kitMS({'00-accroche':10.499,'01-carre':23.813,'02-triangle':18.86,'03-question':13.235,'03b-reponse':13.197,'04-jeu':14.766},
     {chambre:decorChambre,chambreQ:decorChambreQ,mur:decorMur,maison:decorMaison},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,car,tri]=K.t;
@@ -28,7 +28,7 @@ FILMS['forme-pareille']=function(){
     c.save(); c.strokeStyle='#b08968'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(1450,0); c.lineTo(1450,150); c.stroke(); c.beginPath(); c.moveTo(1100,150); c.quadraticCurveTo(1450,120,1800,150); c.stroke(); c.restore(); }
   function decorMur(c){ c.fillStyle='#fff3d6'; c.fillRect(0,0,1920,1080); c.fillStyle='rgba(255,208,110,.22)'; for(let x=20;x<1920;x+=160) c.fillRect(x,0,80,1080);
     const g=c.createRadialGradient(GX,GY,60,GX,GY,620); g.addColorStop(0,'rgba(255,255,255,.85)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.fillRect(0,0,1920,1080); }
-  function decorChambreQ(c){ chambreMS(c,{sol:790,fenetre:[620,150,380,290]}); }
+  function decorChambreQ(c){ chambreMS(c,{sol:790,fenetre:[1360,140,380,290]}); }
   function decorMaison(c){ chambreMS(c,{sol:700,fenetre:[1300,150,420,300]}); }
 
   /* ---------- les formes plates : sommets, dessin, côtés qui s'éclairent ---------- */
@@ -86,8 +86,7 @@ FILMS['forme-pareille']=function(){
       else if(T<car) T<tMobile-.3?g.ouvre():g.montre();
       else if(T<tri) T<tTourne1-.3?g.montre():T<c1[0]-.3?g.reflechit():T<tQuatre1-.3?g.regarde():g.fier();
       else if(T<q) T<tTourne2-.3?g.montre():T<c2[0]-.3?g.reflechit():T<tTrois2-.3?g.regarde():g.fier();
-      else if(T<r) T<tMontre-.3?g.montre():T<K.finQ?g.montre():g.ecoute();
-      else if(T<j) T<tCelleci-.3?g.regarde():g.fier();
+      else if(T<j) g.vers(VERT[0]-10,VERT[1]+112,'poing');   /* il tient son triangle vert, sous la pointe du bas */
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
       if(window.MINI) g.fier(); } });
   f.question.rebours=12; return f;
