@@ -105,16 +105,16 @@ FILMS['cases-quadrillage']=function(outils){
       et(n2('musée'),'musée : G5',90,676,32,BLEU,{fond:'#fff'}); et(n2('fontaine'),'fontaine : G2',330,676,32,BLEU,{fond:'#fff'});
       if(!rep) et(n2('commun'),`en commun${NBSP}?`,200,60,40,ROSE,{lueur:1,maxW:560}); /* corr-3 (20/12) : halo loin du cadre haut */
       else { et(p2('lettre'),'même lettre G : même colonne',200,60,36,VERT,{lueur:1,maxW:540}); /* corr-3 : loin du cadre haut et du bord gauche */
-        if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],398,300,32,VERT,{maxW:212});
-        if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],398,450,32,ROUGE,{maxW:212}); }
+        if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],392,300,32,VERT,{maxW:196});
+        if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],392,450,32,ROUGE,{maxW:196}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la statue du lion */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       const tc=rep?p1('Colonne'):1e9, tl=rep?p1('ligne'):1e9, tf=rep?p1('F',2):1e9;
       planSR102P(c,QX,QY,QS,{teinte:(i,l)=>T>=tf&&i===2&&l===2?ROSEC:T>=tl&&l===2?ORC:T>=tc&&i===2?VERTC:null}); lionSR102P(c,...cq(2,2),QS*1.5);
-      if(!rep) et(n1('quelle'),`dans quelle case${NBSP}?`,200,676,40,ROSE,{lueur:1,maxW:600});
-      else { et(p1('Colonne'),'colonne F, puis ligne 2',200,676,36,VERT,{maxW:600}); if(T>=tf) et(tf,'F2',398,150,52,ROSE,{lueur:1,fond:'#fff'});
-        if(T>=p1('premier')) et(p1('premier'),['A : le nombre','d\'abord ? non'],398,300,32,ROUGE,{maxW:212});
-        if(T>=p1('trompe')) et(p1('trompe'),['B : mauvaise','ligne'],398,450,32,ROUGE,{maxW:212}); }
+      if(!rep) et(n1('quelle'),`dans quelle case${NBSP}?`,200,660,40,ROSE,{lueur:1,maxW:600}); /* corr-3b : halo loin du cadre du bas */
+      else { et(p1('Colonne'),'colonne F, puis ligne 2',200,676,36,VERT,{maxW:600}); if(T>=tf) et(tf,'F2',392,150,52,ROSE,{lueur:1,fond:'#fff'});
+        if(T>=p1('premier')) et(p1('premier'),['A : le nombre','d\'abord ? non'],392,300,32,ROUGE,{maxW:196}); /* corr-3b : loin de la bande sombre */
+        if(T>=p1('trompe')) et(p1('trompe'),['B : mauvaise','ligne'],392,450,32,ROUGE,{maxW:196}); }
     } else if(T>=l1){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720);
       const tc=T>=l2?m2('E'):1e9, tl=T>=l2?m2('trois'):1e9, te=T>=l2?m2('E',2):1e9;
       planSR102P(c,X0,Y0,S,{lettres:T>=m1('lettre'),nombres:T>=m1('nombre'),teinte:(i,l)=>T>=te&&i===1&&l===3?ROSEC:T>=tl&&l===3?ORC:T>=tc&&i===1?VERTC:null});
@@ -135,7 +135,7 @@ FILMS['cases-quadrillage']=function(outils){
   const questions=[
     question('04-question','04b-reponse','C',[phraseE(`Dans quelle case est la statue du lion${NBSP}?`,[n1('Dans'),n1('quelle'),n1('case'),n1('est'),n1('la'),n1('statue'),n1('du'),n1('lion')])],
       ['2F','F3','F2'],
-      [phraseE('colonne F, ligne 2 :',[p1('Colonne'),p1('F'),p1('ligne'),p1('deux'),p1('deux')]),phraseE('F2',[p1('F',2)])]),
+      [phraseE('colonne F,',[p1('Colonne'),p1('F')]),phraseE('ligne 2 : F2',[p1('ligne'),p1('deux'),p1('deux'),p1('F',2)])] /* corr-3b : « F2 » n'est plus seul sur sa ligne */),
     question('05-question','05b-reponse','A',[phraseE('Le musée est en G5, la fontaine en G2.',[n2('Le'),n2('musée'),n2('est'),n2('en'),n2('G'),n2('la'),n2('fontaine'),n2('en',2),n2('G',2)]),phraseE(`Qu'ont-elles en commun${NBSP}?`,[n2("Qu'ont-elles"),n2('en',3),n2('commun')])],
       ['<span class="deux">la même colonne</span>','<span class="deux">la même ligne</span>','<span class="deux">rien du tout</span>'],
       [phraseE('même lettre G :',[p2('Même'),p2('lettre'),p2('G'),p2('G')]),phraseE('même colonne',[p2('même',2),p2('colonne')])])
