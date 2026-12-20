@@ -9,7 +9,7 @@
 FILMS['parcours']=function(outils){
   const DUR={'00-accroche':6.774,'01-marcher':10.498,'02-ordre':8.24,'03-question':13.894,'03b-reponse':10.083,'04-jeu':15.445};
   const YC=880, XA=760, XF=1210, XE=1665;            /* le bord haut du chemin ; l'arbre, la fontaine, l'école */
-  const P0=250, P1=560, P2=870, P3=1440, TL=.72;      /* les arrêts de Ti Margo ; sa taille sur le chemin */
+  const P0=250, P1=560, P2=870, P3=1520, TL=.72;   /* P3 : devant la porte, loin du bassin (~30 px) */      /* les arrêts de Ti Margo ; sa taille sur le chemin */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,mar,ord,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tChemin0=m0('chemin');
   const m1=m('01-marcher'), tArbre1=m1('arbre'), tApres1=m1('apres'), tFont1=m1('fontaine'), tEt1=m1('et'), tEcole1=m1('lecole');
@@ -53,10 +53,12 @@ FILMS['parcours']=function(outils){
     c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.moveTo(150,-470); c.lineTo(150,-700); c.stroke(); c.fillStyle='#4dabf7'; c.beginPath(); c.moveTo(150,-700); c.lineTo(230,-675); c.lineTo(150,-650); c.closePath(); c.fill(); c.restore(); }
   /* le nuage doux qui cache la suite du chemin (z : 0 → 1) */
   function nuage(c,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.shadowColor='rgba(80,100,140,.25)'; c.shadowBlur=40; c.fillStyle='#f8f9fa';
-    for(const [a,b,r] of [[1100,330,220],[1380,240,240],[1680,300,250],[1840,560,230],[1500,560,300],[1130,600,250],[1300,760,170],[1720,780,180],[1080,840,120]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); }
+    /* un corps plein (rien ne transparaît : ni l'école ni la fontaine), des bosses ; bord gauche ≥ 1020, loin du feuillage de l'arbre */
+    c.beginPath(); c.roundRect(1080,150,900,750,140); c.fill();
+    for(const [a,b,r] of [[1120,280,95],[1125,500,85],[1110,770,95],[1120,870,80],[1320,160,110],[1620,150,120],[1880,170,110],[1350,890,70],[1650,890,70]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); }
     c.shadowBlur=0; c.restore(); }
   /* une image posée sur le nuage : 0 la fontaine, 1 l'école */
-  function image(c,i,z,l,pale,T){ if(z<=0) return; const x=[XF,XE][i], y0=210, w=400, h=420; c.save(); c.globalAlpha=z;
+  function image(c,i,z,l,pale,T){ if(z<=0) return; const x=[1290,1710][i], y0=210, w=380, h=420;  /* 1100 → 1900, sur le nuage */ c.save(); c.globalAlpha=z;
     if(l>0) haloPS(c,cc=>cc.roundRect(x-w/2,y0,w,h,30),l,{pale,ep:26});
     c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.roundRect(x-w/2,y0,w,h,30); c.fill(); c.stroke();
     c.save(); c.beginPath(); c.roundRect(x-w/2+4,y0+4,w-8,h-8,26); c.clip(); c.fillStyle='#e7f5ff'; c.fillRect(x-w/2,y0,w,h); c.fillStyle='#8ce99a'; c.fillRect(x-w/2,y0+h-90,w,90);
@@ -71,7 +73,7 @@ FILMS['parcours']=function(outils){
       c.strokeStyle='#fcc2d7'; c.lineWidth=8; c.beginPath(); c.moveTo(1000,900); c.lineTo(1340,900); c.stroke(); c.restore();
     c.save(); c.globalAlpha=z(2); lueurPS(c,1650,640,290,220,luPS(T,tLit-.2,tLit+1.4)); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(1430,430,60,400,10); c.fill(); c.stroke();
       c.beginPath(); c.roundRect(1830,600,50,230,10); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.roundRect(1480,620,360,90,16); c.fill(); c.stroke();
-      c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.beginPath(); c.roundRect(1580,600,260,140,18); c.fill(); c.stroke(); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.beginPath(); c.ellipse(1530,600,48,32,0,0,7); c.fill(); c.stroke(); c.restore(); }
+      c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.beginPath(); c.roundRect(1580,600,242,140,18); c.fill(); c.stroke(); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.beginPath(); c.ellipse(1548,588,48,32,0,0,7);  /* oreiller posé sur le matelas */ c.fill(); c.stroke(); c.restore(); }
 
   /* où est Ti Margo ? [instant de départ, d'arrivée, x de départ, x d'arrivée] */
   const TRAJ=[[mar+.2,tArbre1,P0,P1],[tApres1-.1,tFont1,P1,P2],[tEt1-.2,tEcole1,P2,P3],[tApresR-.7,tFontR,P0,P2],[tEtR-.4,tEcoleR,P2,P3]];
