@@ -81,7 +81,7 @@ FILMS['placer-point']=function(outils){
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const finTitre=m0('balise')-.08, tB=lettre('01b-reponse','C');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
-  const VIOLET='#7048e8', OX=300, OY=585, S=90, pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
+  const VIOLET='#7048e8', OX=300, OY=568, S=90, /* corr-3 (20/12) : repère remonté, halos du bas loin des graduations */ pt=(i,j)=>[OX+i*S,OY-j*S], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   const EAU={trait:'rgba(231,245,255,.55)',axe:'#fff',num:'#fff'};
   function mer(c,T){ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#4dabf7'); g.addColorStop(1,'#1864ab'); c.fillStyle=g; c.fillRect(0,0,1056,720);
     c.fillStyle='rgba(255,255,255,.35)'; for(let k=0;k<14;k++){ const y=(720-((T*40+k*97)%720)); c.beginPath(); c.arc(60+(k*137)%950,y,4+k%4,0,7); c.fill(); }
@@ -89,20 +89,20 @@ FILMS['placer-point']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqSR104(c,T,t,txt,x,y,taille,coul,o);
     mer(c,T); repereSR104(c,OX,OY,S,5,4,EAU); const b=T*5;
     if(T<q){ const k=pr(T,acc+.5,5); tortueSR104(c,150+k*260,260+Math.sin(T*1.5)*20,110,b);
-      et(m0('balise'),'une balise',528,48,46,ROSE,{maxW:900}); et(m0('grille'),'une grille',528,672,46,BLEU,{lueur:1,maxW:900}); tab.maj(); return; }
+      et(m0('balise'),'une balise',528,48,46,ROSE,{maxW:900}); et(m0('grille'),'une grille',528,674,42,BLEU,{lueur:1,maxW:900}); tab.maj(); return; }
     if(T<com){ const rep=T>=r, t3=rep?mr('Trois'):1e9, t2=rep?mr('deux'):1e9, tg=rep?mr("c'est"):1e9;
       flecheSR104(c,OX,OY,...pt(3,0),ORANGE,pr(T,t3)); flecheSR104(c,...pt(3,0),...pt(3,2),'#69db7c',pr(T,t2));
-      pointSR104(c,...pt(2,3),VIOLET,'E',-28,-26); pointSR104(c,...pt(3,3),VIOLET,'F',28,-26); pointSR104(c,...pt(3,2),VIOLET,'G',30,26);
-      const k=pr(T,tg,.9), x0=150, y0=170, [gx,gy]=pt(3,2); tortueSR104(c,x0+(gx-x0)*k,y0+(gy-y0)*k+(k<1?Math.sin(T*1.5)*12:0),k>=1?95:80,b);
+      pointSR104(c,...pt(2,3),VIOLET,'E',-28,-26); pointSR104(c,...pt(3,3),VIOLET,'F',28,-26); pointSR104(c,...pt(3,2),VIOLET,'G',46,42); /* corr-3 : G hors de la tortue */
+      const k=pr(T,tg,.9), x0=150, y0=170, [gx,gy]=pt(3,2); tortueSR104(c,x0+(gx-x0)*k,y0+(gy-y0)*k+(k<1?Math.sin(T*1.5)*12:0),66,b); /* corr-3 : plus petite, sa nageoire ne touche plus F */
       et(mq('balise'),`balise : (3${NBSP};${NBSP}2)`,528,48,46,ROSE,{lueur:1,maxW:1000});
       if(!rep) et(mq('Où'),`où est-elle${NBSP}?`,528,672,46,ROSE,{maxW:1000});
-      else { et(t3,'→ 3',OX+1.5*S,OY-.5*S,38,ORANGE,{fond:'#fff'}); et(t2,'↑ 2',OX+3.75*S,OY-1*S,38,VERT,{fond:'#fff'});
-        if(T>=tg) et(tg,`c'est G${NBSP}!`,528,672,48,VERT,{lueur:1,maxW:1000}); }
+      else { et(t3,'→ 3',OX+1.5*S,OY-.5*S,38,ORANGE,{fond:'#fff'}); et(t2,'↑ 2',OX+3.75*S,OY-.68*S,38,VERT,{fond:'#fff'}); /* corr-3 : loin de la lettre G */
+        if(T>=tg) et(tg,`c'est G${NBSP}!`,528,674,42,VERT,{lueur:1,maxW:1000}); }
       tab.maj(); return; }
     const ta=mc('avance'), k=pr(T,ta,1.2), [gx,gy]=pt(3,2); if(T>=ta) flecheSR104(c,gx,gy-70,gx+S,gy-70,ORANGE,k,7);
-    tortueSR104(c,gx,gy,95,b); /* 19/12 : la tortue reste en (3 ; 2), la flèche seule montre le pas : sinon « À toi » donnait la réponse */
+    tortueSR104(c,gx,gy,66,b); /* 19/12 : la tortue reste en (3 ; 2), la flèche seule montre le pas : sinon « À toi » donnait la réponse */
     et(com,`À toi${NBSP}!`,528,48,56,ORANGE); if(T>=ta) et(mc('carreau'),`+ 1 carreau →`,gx+S/2,gy-130,36,ORANGE,{fond:'#fff'});
-    et(mc('Quelles'),`ses nouvelles coordonnées${NBSP}?`,528,672,44,ROSE,{lueur:1,maxW:1000});
+    et(mc('Quelles'),`ses nouvelles coordonnées${NBSP}?`,528,674,42,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
   const phraseQ=[phraseE(`La balise de la tortue indique (3${NBSP};${NBSP}2).`,[mq('La'),mq('balise'),mq('de'),mq('la',2),mq('tortue'),mq('indique'),mq('trois')]),phraseE(`Où est-elle sur la grille${NBSP}?`,[mq('Où'),mq('est-elle'),mq('sur'),mq('la',3),mq('grille')])];
