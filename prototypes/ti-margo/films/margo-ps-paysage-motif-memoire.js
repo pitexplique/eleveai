@@ -58,7 +58,7 @@ FILMS['motif-memoire']=function(outils){
   function plateau(c,cx,co,l=0,pale=false){ if(l>0) haloPS(c,cc=>cc.roundRect(cx-240,826,480,162,30),l,{pale,ep:24}); c.fillStyle=co[0]; c.strokeStyle=co[1]; c.lineWidth=8; c.beginPath(); c.roundRect(cx-240,826,480,162,30); c.fill(); c.stroke();
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=6; c.beginPath(); c.roundRect(cx-218,846,436,122,22); c.stroke(); }
   /* le jeu */
-  function livre(c,x,y,z,l){ if(z<=0) return; c.save(); c.globalAlpha=z; lueurPS(c,x,y,150,170,l); c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=7; c.beginPath(); c.roundRect(x-110,y-150,220,300,12); c.fill(); c.stroke();
+  function livre(c,x,y,z,l){ if(z<=0) return; c.save(); c.globalAlpha=z; lueurPS(c,x,y,150,170,l); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.beginPath(); c.roundRect(x-110,y-150,220,300,12);  /* ml4 : bleus, pas rouges devant le rideau rouge */ c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(x+92,y-138,16,276); c.fillStyle='#ffe066'; c.beginPath(); c.arc(x,y-10,54,0,7); c.fill(); c.restore(); }
   function drap(c,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(0,-420*(1-v)); c.translate(1380,0); c.scale(.775,1); c.translate(-1305,0);  /* le drap reste entre les poteaux (950 → 1810) */
     c.globalAlpha=Math.min(1,u*2); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=7;
@@ -84,7 +84,11 @@ FILMS['motif-memoire']=function(outils){
       else if(T<cac) ls=cols.map((c_,i)=>Math.max(luPS(T,t1[i]-.2,t1[i]+.6),luPS(T,t1[i+3]-.2,t1[i+3]+.6)));
       else { o=1-douxE(entreE(T,tFerme-.3,tFerme+.6))+douxE(entreE(T,tOuvre-.3,tOuvre+.6)); ls=ls.map(()=>luPS(T,tMeme2-.3)); }
       collier(fond,XB,YB,RB,cols,ls); rideau(fond,Math.min(1,o));
-      if(T>=cac){ banc(fond); fond.strokeStyle='#495057'; fond.lineWidth=7; fond.beginPath(); fond.moveTo(XS[0]-RS-60,YS); fond.lineTo(XS[2]+RS+60,YS); fond.stroke();
+      if(T>=cac){ banc(fond);
+        /* ml4 : le fil est couché sur le banc (y 984) ; il passe dans le trou de chaque perle arrivée, puis redescend sur le banc */
+        { const BY=984, pos=[0,1,2].filter(i=>entreE(T,tE[i]-.8,tE[i]+.05)>=1), pts=[[XS[0]-RS-60,BY]];
+          for(const i of pos) pts.push([XS[i],YS]); if(pos.length) pts.push([XS[pos[pos.length-1]]+RS+20,BY]); pts.push([XS[2]+RS+60,BY]);
+          fond.strokeStyle='#495057'; fond.lineWidth=7; fond.lineJoin='round'; fond.beginPath(); pts.forEach(([x,y],k)=>k?fond.lineTo(x,y):fond.moveTo(x,y)); fond.stroke(); }
         cols.forEach((co,i)=>{ const u=entreE(T,tE[i]-.8,tE[i]+.05); if(u<=0) return; const v=douxE(u), x=760+(XS[i]-760)*v, y=760+(YS-760)*v-120*Math.sin(Math.PI*v);
           perle(fond,x,y,RS,co,Math.max(luPS(T,tE[i]-.2,tE[i]+.7),luPS(T,tMeme2-.3))); }); }
       if(T<reg) ceinturePS(fond,820,900,.6); }
