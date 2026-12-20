@@ -74,7 +74,9 @@ FILMS['jour-nuit']=function(outils){
     if(T<q){ const u=douxE(entreE(T,tNuit0-.4,tNoir0+.2)), on=entreE(T,tAllume0-.3,tAllume0+.5);
       rivage(fond,T,u,on,luPS(T,tJour0-.2,tClair0+1.2),Math.max(luPS(T,tPhare0-.2,tPhare0+1.2)*.6,luPS(T,tDort-.3,tDort+1)*.4));
       if(T<acc+3.5) ceinturePS(fond,320,800,.6); }
-    else { rivage(fond,T,0,0); fond.fillStyle='rgba(255,255,255,.4)'; fond.fillRect(0,0,1080,1920);
+    else { /* corr-3 : l'écran repeint en entier (fond clair, sable) : ni soleil ni phare autour des deux images */
+      { let g=fond.createLinearGradient(0,0,0,1090); g.addColorStop(0,'#f8f0fc'); g.addColorStop(1,'#eebefa'); fond.fillStyle=g; fond.fillRect(0,0,1080,1090);
+        g=fond.createLinearGradient(0,1080,0,1920); g.addColorStop(0,'#ffe8a8'); g.addColorStop(1,'#f4c58f'); fond.fillStyle=g; fond.fillRect(0,1090,1080,830); }
       const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
       const lI=enR?[luPS(T,tIci-.3),luPS(T,tEtR-.2,tLuneR+1.6)*.9]:[luPS(T,tImages-.2,tImages+1.2)*.5,luPS(T,tImages-.2,tImages+1.2)*.5];
       maison(fond,0,z,lI[0],false,enR?luPS(T,tSoleilR-.2,tSoleilR+1.4):0); maison(fond,1,z,lI[1],enR,enR?luPS(T,tLuneR-.2,tLuneR+1.4):0); }
