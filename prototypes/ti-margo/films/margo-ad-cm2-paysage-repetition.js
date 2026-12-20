@@ -141,7 +141,7 @@ FILMS['repetition']=function(outils){
         if(T>=p1('ajoute')) et(p1('ajoute'),`A : 6 + 15 = 21`,200,550,40,ROUGE,{maxW:600}); if(T>=p1('cinq')) et(p1('cinq'),`C : 5 × 15 = 75`,200,640,40,ROUGE,{maxW:600}); }
     } else if(T>=l1){ /* le programme et le carré ; compter ; programme court */
       if(T<l3){ repete(c,T,T<l2?m1('fois'):l2,-60,60,600,`répète 4 fois`,[[T<l2?m1('mètres'):l2,`avance de 5 m`],[T<l2?m1('droite'):l2,`quart de tour à droite`]],44);
-        const a=m1('côtés'), b=m1('carré'), k=T>=l2?4:pr(T,a,b-a)*4; carre(c,720,120,320,k); if(k>0) for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const P=[[690,280],[880,95],[1075,280],[880,470]][i]; et(a,'5 m',P[0],P[1],32,CR,{fond:'#1f3b2c'}); }
+        const a=m1('côtés'), b=m1('carré'), k=T>=l2?4:pr(T,a,b-a)*4; carre(c,720,120,320,k); if(k>0) for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const P=[[655,280],[880,80],[1100,280],[880,482]][i]; /* corr-3 : hors des côtés */ et(a,'5 m',P[0],P[1],32,CR,{fond:'#1f3b2c'}); }
         if(T<l2){ if(T>=b) et(b,`un carré${NBSP}!`,880,590,48,ROSE,{lueur:1}); }
         else { if(T>=m2('cinq')) et(m2('cinq'),T>=m2('vingt')?`4 × 5 m = 20 m`:`4 × 5 m`,260,560,54,ROSE,{lueur:T>=m2('vingt'),maxW:640}); } }
       else { const L=[`avance de 5 m`,`quart de tour à droite`]; if(T>=m3('lignes')) for(let i=0;i<8;i++) blocAD117P(c,T,m3('lignes'),-90,14+i*70,540,L[i%2],BLC,38);
@@ -155,7 +155,7 @@ FILMS['repetition']=function(outils){
       c.fillStyle='#1c7ed6'; c.beginPath(); c.arc(260,720-470,58,Math.PI,0); c.fill(); c.fillStyle='#495057'; for(const dx of [-30,30]){ for(let k=0;k<3;k++){ c.beginPath(); c.arc(260+dx+(k-1)*14,712,7,0,7); c.fill(); } }
       et(m0('Lucas'),'Lucas',260,40,50,BLEU); et(m0('roller'),'moniteur de roller',800,70,44,VERT,{maxW:600});
       if(T>=m0('dix')) et(m0('dix'),`10 fois la même consigne${NBSP}?`,800,250,38,'#343a40',{maxW:600});
-      if(T>=m0('répète')) et(m0('répète'),`répète${NBSP}!`,800,370,56,VI,{lueur:1});
+      if(T>=m0('répète')) et(m0('répète'),`répète${NBSP}!`,800,345,56,VI,{lueur:1}); /* corr-3 : halo au-dessus du plot */
     }
     tab.maj();
   }
