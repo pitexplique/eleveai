@@ -39,7 +39,7 @@ FILMS['motif-cache']=function(outils){
     c.beginPath(); c.roundRect(x-68,yb-126,136,26,6); c.fill(); c.stroke(); c.restore(); }
   /* le gros chat roux assis, vu de face : milieu x, bas yb */
   function chat(c,x,yb,l=0,s=1){ lueurPS(c,x,yb-170*s,130*s,170*s,l); c.save(); c.translate(x,yb); c.scale(s,s); c.lineJoin='round'; c.lineWidth=6; c.strokeStyle='#a0410d';
-    c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(70,-10); c.quadraticCurveTo(150,-30,120,-120); c.lineWidth=22; c.strokeStyle='#ff922b'; c.stroke(); c.lineWidth=6; c.strokeStyle='#a0410d';
+    c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(50,-8); c.quadraticCurveTo(100,-15,92,-100); c.lineWidth=22; c.strokeStyle='#ff922b'; c.stroke(); c.lineWidth=6; c.strokeStyle='#a0410d';
     c.beginPath(); c.ellipse(0,-105,95,112,0,0,7); c.fill(); c.stroke();
     c.fillStyle='#ffe8cc'; c.beginPath(); c.ellipse(0,-80,52,72,0,0,7); c.fill();
     c.fillStyle='#ff922b'; for(const dx of [-40,40]){ c.beginPath(); c.ellipse(dx,-8,30,18,0,0,7); c.fill(); c.stroke(); }
@@ -51,7 +51,7 @@ FILMS['motif-cache']=function(outils){
     c.strokeStyle='#495057'; c.lineWidth=3; for(const sx of [-1,1]) for(const dy of [-6,6]){ c.beginPath(); c.moveTo(sx*24,-232+dy*.4); c.lineTo(sx*80,-238+dy*2); c.stroke(); }
     c.strokeStyle='#a0410d'; c.lineWidth=4; c.beginPath(); c.moveTo(0,-228); c.quadraticCurveTo(-12,-214,-22,-220); c.moveTo(0,-228); c.quadraticCurveTo(12,-214,22,-220); c.stroke(); c.restore(); }
   /* le saut du chat, d'un point à l'autre */
-  function chatVole(c,[x0,y0],[x1,y1],u,l){ const v=douxE(u); chat(c,x0+(x1-x0)*v,y0+(y1-y0)*v-200*Math.sin(Math.PI*v),l,.95); }
+  function chatVole(c,[x0,y0],[x1,y1],u,l){ const v=douxE(u); chat(c,x0+(x1-x0)*v,y0+(y1-y0)*v-200*Math.sin(Math.PI*v),l,.9); }
   function couverture(c,x,y,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(x,y-260*(1-v)); c.scale(.85,1); c.globalAlpha=Math.min(1,u*2); c.fillStyle='#748ffc';  /* .85 : loin du coussin voisin */ c.strokeStyle='#364fc7'; c.lineWidth=7;
     c.beginPath(); c.moveTo(-135,-120); c.quadraticCurveTo(0,-170,135,-120); c.lineTo(150,130); c.quadraticCurveTo(0,110,-150,130); c.closePath(); c.fill(); c.stroke(); c.save(); c.clip();
     c.fillStyle='rgba(255,255,255,.35)'; for(let k=-150;k<160;k+=70){ c.beginPath(); c.arc(k,-20,16,0,7); c.fill(); c.beginPath(); c.arc(k+35,60,16,0,7); c.fill(); } c.restore(); c.restore(); }
@@ -66,18 +66,19 @@ FILMS['motif-cache']=function(outils){
         if(!enQ) l=i<4?luPS(T,tA[i]-.2,tA[i]+.6):0;
         else if(!enR) l=i<3?luPS(T,tQ[i]-.2,tQ[i]+.6):0;
         else l=Math.max(i!==3?luPS(T,tPr[i]-.15,tPr[i]+.5)*.95:0,i===3?luPS(T,tCoucou-.2):0);
+        if(i===3&&enQ&&T<(enR?tCoucou-.5:Infinity)&&T>=tCacheQ+.5) return; /* caché derrière le chat : rien ne dépasse */
         pot(fond,XP[i],YM,co,l); });
       if(!enQ){ if(T<acc+3.5) ceinturePS(fond,540,860,.8); }
       else { /* le chat saute sur la marche, devant le 4e pot ; à la fin, il redescend au milieu, par terre */
         const POS=[XP[3],YM+4], BAS=[540,1004], ARR=[1180,1004];
         const lc=enR?luPS(T,tPr[3]-.15,tPr[3]+.5)*.95:0;
-        if(!enR){ const u=entreE(T,tChat-.3,tCacheQ+.5); if(u<1) chatVole(fond,ARR,POS,u,0); else chat(fond,POS[0],POS[1],0); }
-        else { const u=entreE(T,tCoucou-.5,tCoucou+.4); if(u<=0) chat(fond,POS[0],POS[1],lc); else if(u<1) chatVole(fond,POS,BAS,u,0); else chat(fond,BAS[0],BAS[1],0,.9); }
+        if(!enR){ const u=entreE(T,tChat-.3,tCacheQ+.5); if(u<1) chatVole(fond,ARR,POS,u,0); else chat(fond,POS[0],POS[1],0,.9); }
+        else { const u=entreE(T,tCoucou-.5,tCoucou+.4); if(u<=0) chat(fond,POS[0],POS[1],lc,.9); else if(u<1) chatVole(fond,POS,BAS,u,0); else chat(fond,BAS[0],BAS[1],0,.9); }
         /* les deux fleurs à choisir, par terre : orange à gauche, rose à droite */
         const zc=enR?1:entreE(T,tCacheQ+.6,tCacheQ+1.2); if(zc>0){ fond.save(); fond.globalAlpha=zc; pot(fond,230,1004,'orange',enR?luPS(T,tOr-.3):0); pot(fond,850,1004,'rose'); fond.restore(); } } }
     K.nuit(T); }
 
-  miniPSv(tCacheQ+.55,'Rose, orange…<br>Quelle fleur est <span style="color:#d9480f">cachée</span> ?',{y:730,fs:56,x:60,w:960});
+  miniPSv(tCacheQ+.55,'Rose, orange…<br>Quelle fleur est <span style="color:#d9480f">cachée</span> ?',{y:755,fs:56,x:60,w:960});  /* plus bas : loin de la planche */
   const f=K.film({ titre:'Le chat de la fleuriste', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPSv(cam); dessiner(T); placerV(540,0);
       if(T<acc+1.4) g.salut(T-acc,1.4);
