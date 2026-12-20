@@ -20,12 +20,13 @@ FILMS['doigts']=function(outils){
   function sieges(c){ for(const x of [40,760]){ c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f91'; c.lineWidth=6; c.beginPath(); c.roundRect(x,760,280,420,30); c.fill(); c.stroke(); c.beginPath(); c.roundRect(x-10,1120,300,110,26); c.fill(); c.stroke(); } }
   /* une carte de mains, (x, y) = son centre ; mains = [n] ou [5, 1] */
   const CC={orange:['#ffe8cc','#e8590c'],violet:['#f3d9fa','#862e9c'],vert:['#d3f9d8','#2b8a3e']};
-  function carte(c,x,y,coul,mains,{lueur=0,L=()=>0}={}){ const [cl,cf]=CC[coul], w=334, h=470; if(lueur>0) haloMS(c,cc=>cc.roundRect(x-w/2,y-h/2,w,h,30),lueur);
+  /* relecture 4 : cartes plus hautes et moins larges (plus collées aux bords) ; la violette empile la main et le doigt, en grand */
+  function carte(c,x,y,coul,mains,{lueur=0,L=()=>0}={}){ const [cl,cf]=CC[coul], w=310, h=600; if(lueur>0) haloMS(c,cc=>cc.roundRect(x-w/2,y-h/2,w,h,30),lueur);
     c.save(); c.fillStyle=cl; c.strokeStyle=cf; c.lineWidth=9; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,30); c.fill(); c.stroke(); c.restore();
-    if(mains.length===1) mainDoigtsMA(c,x,y+175,1.75,mains[0],cf,{droite:false,lueur:L(0)});
-    else { mainDoigtsMA(c,x-66,y+165,1.15,mains[0],cf,{droite:false,lueur:L(0)}); mainMS(c,x+98,y+165,1.15,mains[1],cf,{lueur:L(1),index:true}); } }
+    if(mains.length===1) mainDoigtsMA(c,x,y+108,1.75,mains[0],cf,{droite:false,lueur:L(0)});
+    else { mainDoigtsMA(c,x-22,y-72,1.4,mains[0],cf,{droite:false,lueur:L(0)}); mainMS(c,x+26,y+243,1.4,mains[1],cf,{lueur:L(1),index:true}); } }
 
-  const QX=[180,540,900], QY=770;
+  const QX=[185,540,895], QY=752;
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,1920); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,1920);
@@ -41,10 +42,10 @@ FILMS['doigts']=function(outils){
       K.nuit(T); return; }
     /* Ti Margo montre cinq : une grande main sur un panneau blanc, devant la fenêtre */
     const v=entreE(T,tCinq0-.6,tCinq0-.1); if(v>0){ fond.save(); fond.globalAlpha=v; carteMS(fond,540,500,520,520); mainDoigtsMA(fond,540,700,2.3,5,'#69db7c',{droite:false,lueur:luMS(T,tMain0-.3)}); fond.restore(); }
-    if(T<tTrain) ceintureMS(fond,540,1300,.7);
+    if(T<tTrain) ceintureMS(fond,540,870,.9);   /* relecture 4 : sur la paroi libre entre les sièges (elle était cachée derrière Ti Margo) */
     K.nuit(T); }
 
-  miniMSv(r+9,'<span style="color:#862e9c">Six</span> : une main<br>et un doigt !',{y:216,fs:82,x:90,w:900});
+  miniMSv(r+9,'<span style="color:#862e9c">Six</span> : une main<br>et un doigt !',{y:216,fs:76,x:90,w:900});
   const f=K.film({ titre:'Le jeu des doigts', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
