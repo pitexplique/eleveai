@@ -30327,5 +30327,50 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_defi&display=simple"
+ },
+ "margo-ps-forme-ranger": {
+  "fichier": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-paysage.mp4",
+  "poster": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/16-ps-forme-ranger/eleveai-maths-margo-ps-forme-ranger-paysage-miniature.vignette.webp",
+  "titre": "Les coussins : chaque forme dans sa boîte — Ti Margo — épisode 16 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_ranger&display=simple"
+ },
+ "margo-ps-longueur-comparer-short": {
+  "fichier": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-short.mp4",
+  "poster": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/19-ps-longueur-comparer/eleveai-maths-margo-ps-longueur-comparer-short-miniature.vignette.webp",
+  "titre": "La pêche : le plus long — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_comparer&display=simple"
+ },
+ "margo-ps-longueur-pareil-short": {
+  "fichier": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-short.mp4",
+  "poster": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/20-ps-longueur-pareil/eleveai-maths-margo-ps-longueur-pareil-short-miniature.vignette.webp",
+  "titre": "Le tambour : aussi long — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_pareil&display=simple"
+ },
+ "margo-ps-longueur-escalier": {
+  "fichier": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-paysage.mp4",
+  "poster": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/21-ps-longueur-escalier/eleveai-maths-margo-ps-longueur-escalier-paysage-miniature.vignette.webp",
+  "titre": "Les trois bûches : l'escalier de trois — Ti Margo — épisode 21 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_longueur_escalier&display=simple"
+ },
+ "margo-ps-motif-memoire-short": {
+  "fichier": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-short.mp4",
+  "poster": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-short-miniature.png",
+  "vignette": "ps/maths/ti-margo/24-ps-motif-memoire/eleveai-maths-margo-ps-motif-memoire-short-miniature.vignette.webp",
+  "titre": "La brochette de fruits : je m'en souviens — petite section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_memoire&display=simple"
  }
 }
