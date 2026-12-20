@@ -103,8 +103,8 @@ FILMS['cases-quadrillage']=function(outils){
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       planSR102P(c,QX,QY,QS,{teinte:(i,l)=>rep&&T>=p2('colonne')&&i===3?VERTC:null}); museeSR102P(c,...cq(3,5),QS*1.15); fontaineSR102P(c,...cq(3,2),QS*1.5);
       et(n2('musée'),'musée : G5',90,676,32,BLEU,{fond:'#fff'}); et(n2('fontaine'),'fontaine : G2',330,676,32,BLEU,{fond:'#fff'});
-      if(!rep) et(n2('commun'),`en commun${NBSP}?`,200,44,40,ROSE,{lueur:1,maxW:600});
-      else { et(p2('lettre'),'même lettre G : même colonne',200,44,36,VERT,{lueur:1,maxW:600});
+      if(!rep) et(n2('commun'),`en commun${NBSP}?`,200,60,40,ROSE,{lueur:1,maxW:560}); /* corr-3 (20/12) : halo loin du cadre haut */
+      else { et(p2('lettre'),'même lettre G : même colonne',200,60,36,VERT,{lueur:1,maxW:540}); /* corr-3 : loin du cadre haut et du bord gauche */
         if(T>=p2("l'une")) et(p2("l'une"),[`l'une au-dessus`,`de l'autre`],398,300,32,VERT,{maxW:212});
         if(T>=p2('confond')) et(p2('confond'),['B : lettre','≠ nombre'],398,450,32,ROUGE,{maxW:212}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la statue du lion */
