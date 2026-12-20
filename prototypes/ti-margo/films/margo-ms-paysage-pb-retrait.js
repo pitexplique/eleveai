@@ -6,7 +6,7 @@ FILMS['pb-retrait']=function(){
   /* la corbeille : cinq places ; les deux de droite sont mangées ; les peaux vides devant, sur la table */
   const KX=[830,1035,1240,1445,1650], KY=515, KR=92, PEAU=[[1390,880],[1650,880]], BOUCHE=[330,520];
   /* la question : le plat aux six tranches, les cartes */
-  const TX=[690,900,1110,1320,1530,1740], TY=560, TR=100, CX=[800,1240,1680], CY=845, CS=225;
+  const TX=[775,974,1173,1372,1571,1770], TY=690, TR=84, CX=[800,1240,1680], CY=900, CS=225;   /* relecture 4 : le plat POSÉ sur la table, tranches espacées */
   const K=kitMS({'00-accroche':6.185,'01-cinq':18.427,'02-manges':10.93,'03-reste':15.242,'04-question':12.965,'04b-reponse':18.167,'05-jeu':14.599},
     {cuisine:decorCuisine,salon:decorSalon},{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,cinq,manges,reste]=K.t;
@@ -47,7 +47,7 @@ FILMS['pb-retrait']=function(){
     c.save(); c.clip(); c.strokeStyle='rgba(138,90,43,.5)'; c.lineWidth=4; for(let k=1;k<3;k++){ c.beginPath(); c.moveTo(x-w/2,y+k*h/3); c.lineTo(x+w/2,y+k*h/3); c.stroke(); } for(let k=-8;k<=8;k++){ c.beginPath(); c.moveTo(x+k*w/17,y); c.lineTo(x+k*w/18.5,y+h); c.stroke(); } c.restore();
     c.fillStyle='#c98a4b'; c.beginPath(); c.roundRect(x-w/2-8,y-10,w+16,22,10); c.fill(); c.stroke(); c.restore(); }
   /* une tranche de pastèque debout : (x, y) = le milieu du bas ; ecorce = la tranche mangée, il ne reste que l'écorce */
-  function tranche(c,x,y,R,{l=0,ecorce=false}={}){ if(l>0) lueurMS(c,x,y-R*.45,R*1.3,R*1.05,l); c.save(); c.translate(x,y); c.lineJoin='round';
+  function tranche(c,x,y,R,{l=0,ecorce=false}={}){ if(l>0) lueurMS(c,x,y-R*.6,R*1.3,R*1.3,l); c.save(); c.translate(x,y); c.scale(1,1.3); c.lineJoin='round';   /* relecture 4 : tranches plus hautes (plus grandes) */
     if(ecorce){ c.fillStyle='#2f9e44'; c.strokeStyle='#1b5e20'; c.lineWidth=4; c.beginPath(); c.arc(0,0,R,Math.PI,0); c.arc(0,0,R*.84,0,Math.PI,true); c.closePath(); c.fill(); c.stroke();
       c.fillStyle='#e9fac8'; c.beginPath(); c.arc(0,0,R*.84,Math.PI,0); c.arc(0,0,R*.74,0,Math.PI,true); c.closePath(); c.fill(); c.restore(); return; }
     c.fillStyle='#2f9e44'; c.strokeStyle='#1b5e20'; c.lineWidth=4; c.beginPath(); c.arc(0,0,R,Math.PI,0); c.closePath(); c.fill(); c.stroke();
@@ -55,8 +55,8 @@ FILMS['pb-retrait']=function(){
     c.fillStyle='#fa5252'; c.beginPath(); c.arc(0,0,R*.76,Math.PI,0); c.closePath(); c.fill();
     c.fillStyle='#212529'; for(const [a,d] of [[-2.5,.5],[-2,.4],[-1.57,.55],[-1.1,.4],[-.6,.5],[-1.57,.25]]){ c.beginPath(); c.ellipse(Math.cos(a)*R*d,Math.sin(a)*R*d,5,8,a+1.57,0,7); c.fill(); }
     c.restore(); }
-  function plat(c){ c.save(); c.fillStyle='#fff'; c.strokeStyle='#74c0fc'; c.lineWidth=8; c.beginPath(); c.ellipse(1215,TY+10,650,44,0,0,7); c.fill(); c.stroke();
-    c.strokeStyle='#a5d8ff'; c.lineWidth=4; c.beginPath(); c.ellipse(1215,TY+10,590,30,0,0,7); c.stroke(); c.restore(); }
+  function plat(c){ c.save(); c.fillStyle='#fff'; c.strokeStyle='#74c0fc'; c.lineWidth=8; c.beginPath(); c.ellipse(1272,TY+10,600,40,0,0,7); c.fill(); c.stroke();
+    c.strokeStyle='#a5d8ff'; c.lineWidth=4; c.beginPath(); c.ellipse(1272,TY+10,540,27,0,0,7); c.stroke(); c.restore(); }
   function cuillere(c,x,y,l){ if(l>0) lueurMS(c,x,y,80,190,l); c.save(); c.translate(x,y); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5;
     c.beginPath(); c.roundRect(-14,-20,28,190,14); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-90,46,72,0,0,7); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(-14,-104,12,26,0,0,7); c.fill(); c.restore(); }
@@ -91,13 +91,13 @@ FILMS['pb-retrait']=function(){
       /* la carte de la main : 1 → 5, puis de nouveau 1 → 3 */
       const n=T<cinq?0:(T<manges?nb(T,c1):(T<reste?0:nb(T,c3)));
       carteMain(dev,n,T<manges?luMS(T,t5-.3,t5+1.2):luMS(T,t3-.3,t3+1.4));
-      if(T<acc+3.5) ceintureMS(fond,1240,400,.7);
+      if(T<acc+3.5) ceintureMS(fond,1100,250,.7);
       K.nuit(T); return; }
-    /* la question : le plat aux six tranches ; trois sont mangées, leurs écorces devant le plat */
+    /* la question : le plat aux six tranches ; trois sont mangées, leurs écorces restent à leur place sur le plat */
     K.debut('cuisine'); const R=T>=r;
     plat(fond);
     for(let k=0;k<6;k++){ const iv=5-k; if(iv<3){ const [a,b]=VOLSQ[iv]; if(T>=a){ if(T<b){ const u=entreE(T,a,b), [x,y]=volMA([TX[k],TY],BOUCHE,u,140); tranche(dev,x,y,TR*(1-.5*u)); }
-          if(T>=b){ fond.save(); fond.globalAlpha=entreE(T,b,b+.4); tranche(fond,TX[k],TY+135,TR*.8,{ecorce:true}); fond.restore(); } continue; } }
+          if(T>=b){ fond.save(); fond.globalAlpha=entreE(T,b,b+.4); tranche(fond,TX[k],TY,TR,{ecorce:true}); fond.restore(); } continue; } }
       let l=0; if(!R) l=luMS(T,tSix-.3,tMangeQ-.4)*.7; else if(k<3){ const n=nb(T,cR); l=k<n?(k===n-1?Math.max(.45,lueurMA(T,cR[k]-.1,cR[k]+.8)):.4):0; if(T>=t3R-.3) l=Math.max(l,luMS(T,t3R-.3)*.8); }
       if(!R&&k<3&&T>=tPlatQ-.3) l=Math.max(l,luMS(T,tPlatQ-.3,tCarte-.3)*.7);
       tranche(fond,TX[k],TY,TR,{l}); }
