@@ -64,10 +64,10 @@ FILMS['moments']=function(outils){
   const etat=T=>etapesMS(T,0,[[tSoir0-.4,tCouche0+.6,3]]);
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* un pyjama sur le lit, la nuit tombe à la fenêtre */
-      vue(fond,...WIN,3.4); cadreFenetre(fond,...WIN); lit(fond); const z=entreE(T,jeu+3.2,jeu+3.8); if(z>0){ fond.save(); fond.globalAlpha=z; pyjama(fond,240,1340,1.1,luMS(T,tSoirJ-.3,tBye)*.8); fond.restore(); }
+      vue(fond,...WIN,3.4); cadreFenetre(fond,...WIN); lit(fond); const z=entreE(T,jeu+3.2,jeu+3.8); if(z>0){ fond.save(); fond.globalAlpha=z; pyjama(fond,935,1335,.95,luMS(T,tSoirJ-.3,tBye)*.8); fond.restore(); }
       K.nuit(T); return; }
     if(T<q){ const e=etat(T); vue(fond,...WIN,e,{sun:Math.max(lueurMA(T,tLeve0-.2,tLeve0+1.4),lueurMA(T,tCouche0-.2,tCouche0+1.6))}); cadreFenetre(fond,...WIN); lit(fond);
-      const z=zoom(T,tPrepare-.3,.4); if(z>0) pyjama(fond,240,1330,1.0*z,lueurMA(T,tPrepare-.2,tNuit0+1.2));
+      const z=zoom(T,tPrepare-.3,.4); if(z>0) pyjama(fond,935,1335,.95*z,lueurMA(T,tPrepare-.2,tNuit0+1.2));
       if(T<tMatin0-.2) ceintureMS(fond,540,280,.8);
       K.nuit(T); return; }
     /* la question, puis la réponse ; la chambre reste derrière Ti Margo */

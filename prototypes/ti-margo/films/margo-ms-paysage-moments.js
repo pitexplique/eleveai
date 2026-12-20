@@ -61,7 +61,7 @@ FILMS['moments']=function(){
     c.fillStyle='#fff'; for(const d of [-50,10,55]){ c.beginPath(); c.arc(d,-26,10,0,7); c.fill(); } c.restore(); }
   function tartines(c,x,y,s=1,l=0){ if(l>0) lueurMS(c,x,y-30*s,160*s,90*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round';
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.ellipse(0,0,150,30,0,0,7); c.fill(); c.stroke();
-    for(const [d,a] of [[-55,-.12],[55,.1]]){ c.save(); c.translate(d,-28); c.rotate(a); c.fillStyle='#e9b872'; c.strokeStyle='#a0682e'; c.lineWidth=5; c.beginPath(); c.roundRect(-58,-34,116,68,18); c.fill(); c.stroke(); c.fillStyle='#e8590c'; c.beginPath(); c.roundRect(-44,-22,88,44,12); c.fill(); c.restore(); } c.restore(); }
+    for(const [d,a] of [[-55,-.12],[55,.1]]){ c.save(); c.translate(d,-28); c.rotate(a); c.fillStyle='#f8e0b0'; c.strokeStyle='#b5742f'; c.lineWidth=5; c.beginPath(); c.roundRect(-58,-34,116,68,18); c.fill(); c.stroke(); c.fillStyle='#d9304a'; c.beginPath(); c.roundRect(-40,-20,80,40,14); c.fill(); c.restore(); } c.restore(); }
   function pyjama(c,x,y,s=1,l=0){ if(l>0) lueurMS(c,x,y-90*s,170*s,170*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=6;
     c.beginPath(); c.moveTo(-70,-190); c.lineTo(-130,-150); c.lineTo(-104,-100); c.lineTo(-70,-118); c.lineTo(-70,-20); c.lineTo(70,-20); c.lineTo(70,-118); c.lineTo(104,-100); c.lineTo(130,-150); c.lineTo(70,-190); c.quadraticCurveTo(0,-160,-70,-190); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#fff3bf'; for(const [a,b] of [[-30,-140],[30,-100],[-20,-60],[40,-160]]){ c.beginPath(); c.arc(a,b,10,0,7); c.fill(); } c.restore(); }
