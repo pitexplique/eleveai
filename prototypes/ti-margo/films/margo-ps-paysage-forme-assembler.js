@@ -54,7 +54,7 @@ FILMS['forme-assembler']=function(outils){
 
   /* la maison : la carte modèle (petite) et les pièces de Ti Margo */
   const CM=[660,560,1020,880], MX=840;
-  const C0=[1260,758,-.35], T0=[1600,800,.5], CF=[1420,800,0], TF=[1420,700,0], S=200, TW=270, TH=150;
+  const C0=[1260,758,-.35], T0=[1630,775,.9], CF=[1420,800,0], TF=[1420,700,0], S=200, TW=270, TH=150;
   const lerp3=(a,b,u)=>{ const v=douxE(Math.max(0,Math.min(1,u))); return a.map((x,i)=>x+(b[i]-x)*v); };
   /* la glace : le modèle en haut, deux plateaux en bas */
   const GM=[1030,90,1350,470], PJ=[640,520,1150,930], PV=[1270,520,1780,930];
