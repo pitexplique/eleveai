@@ -28,19 +28,19 @@ FILMS['ecart']=function(outils){
   const vert=(c)=>{ c.fillStyle='#51cf66'; c.strokeStyle='#2b8a3e'; c.lineWidth=5; };
   const piquants=(c,pts)=>{ c.strokeStyle='#f8f9fa'; c.lineWidth=2; for(const [x,y] of pts){ c.beginPath(); c.moveTo(x-6,y-4); c.lineTo(x+6,y+4); c.moveTo(x-6,y+4); c.lineTo(x+6,y-4); c.stroke(); } };
   /* le grand cactus (deux bras) : (x, yBas) = le pied ; ses six fleurs, bien séparées */
-  const FG=[[0,-452],[-112,-374],[112,-324],[-37,-300],[37,-396],[37,-196]];
+  const FG=[[0,-452],[-112,-374],[112,-324],[-37,-300],[37,-378],[37,-196]];
   function grandCA(c,x,yBas,{z=[],l=0}={}){ c.save(); c.translate(x,yBas); vert(c);
     c.beginPath(); c.roundRect(-112-26,-374,52,150,26); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-112-26,-250,100,52,26); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(112-26,-324,52,150,26); c.fill(); c.stroke(); c.beginPath(); c.roundRect(12,-200,126,52,26); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(-38,-452,76,452,38); c.fill(); c.stroke(); c.fillStyle='#51cf66'; c.fillRect(-36,-246,4,44); c.fillRect(32,-196,4,44);
     c.strokeStyle='rgba(43,138,62,.5)'; c.lineWidth=3; for(const d of [-14,14]){ c.beginPath(); c.moveTo(d,-430); c.lineTo(d,-8); c.stroke(); }
     piquants(c,[[-26,-380],[26,-330],[-26,-250],[26,-120],[-26,-60],[-124,-330],[124,-280],[-90,-224],[90,-174]]); c.restore();
-    FG.forEach(([dx,dy],i)=>fleurCA(c,x+dx,yBas+dy,28,{z:z[i]??1,l})); }
+    FG.forEach(([dx,dy],i)=>fleurCA(c,x+dx,yBas+dy,32,{z:z[i]??1,l})); }
   /* le petit cactus rond : ses quatre fleurs sur le dessus */
-  const FP=[[-64,-150],[-23,-196],[23,-196],[64,-150]];
+  const FP=[[-74,-118],[-34,-186],[34,-186],[74,-118]];
   function petitCA(c,x,yBas,{fl=0,l=0}={}){ c.save(); c.translate(x,yBas); vert(c); c.beginPath(); c.ellipse(0,-96,88,100,0,0,7); c.fill(); c.stroke();
     c.strokeStyle='rgba(43,138,62,.5)'; c.lineWidth=3; for(const d of [-50,-18,18,50]){ c.beginPath(); c.ellipse(d*.4,-96,Math.abs(d)*.9+8,96,0,-1.4,1.4); c.stroke(); }
-    piquants(c,[[-40,-120],[40,-120],[0,-60],[-60,-60],[60,-60]]); c.restore(); if(fl>0) FP.forEach(([dx,dy])=>fleurCA(c,x+dx,yBas+dy,24,{z:fl,l})); }
+    piquants(c,[[-40,-120],[40,-120],[0,-60],[-60,-60],[60,-60]]); c.restore(); if(fl>0) FP.forEach(([dx,dy])=>fleurCA(c,x+dx,yBas+dy,30,{z:fl,l})); }
   function rocherCA(c,x,yBas){ c.fillStyle='#b08968'; c.strokeStyle='#7f5539'; c.lineWidth=5; c.beginPath(); c.moveTo(x-120,yBas); c.bezierCurveTo(x-130,yBas-150,x-70,yBas-270,x+10,yBas-262); c.bezierCurveTo(x+96,yBas-250,x+130,yBas-120,x+120,yBas); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.ellipse(x+40,yBas-190,40,24,-.4,0,7); c.fill(); c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(x-70,yBas-60,46,40,0,0,7); c.fill(); }
   /* le drap posé sur le petit cactus (a = 1 → 0 quand il tombe) */
@@ -61,7 +61,7 @@ FILMS['ecart']=function(outils){
     c.fillStyle=adulte?'#e64980':'#2f9e44'; c.beginPath(); c.ellipse(x,y+R*1.9,R*1.3,R*.9,0,0,7); c.fill();
     c.fillStyle=adulte?'#e0a370':'#c68642'; c.beginPath(); c.arc(x,y,R,0,7); c.fill(); c.fillStyle=adulte?'#5c3a1e':'#212529'; c.beginPath(); c.arc(x,y-R*.15,R*1.03,Math.PI*1.05,Math.PI*1.95); c.fill();
     c.fillStyle='#212529'; for(const g of [-1,1]){ c.beginPath(); c.arc(x+g*R*.34,y,R*.11,0,7); c.fill(); } c.strokeStyle='#c92a2a'; c.lineWidth=3; c.beginPath(); c.arc(x,y+R*.24,R*.34,.25,Math.PI-.25); c.stroke(); c.restore(); }
-  const XG=190, XP=470, XR=690, HM=[890,350,1.3], CPT=[470,262,60], GRISP=[640,170,58];
+  const XG=190, XP=470, XR=690, HM=[855,320,1.2], CPT=[470,262,60], GRISP=[610,150,58];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ tableCT(c,250); const XC=i=>320+i*150;
@@ -80,7 +80,7 @@ FILMS['ecart']=function(outils){
       tab.maj(); return; }
     if(!enR&&T>=tPetit-.1&&T<tComb-.3){ c.strokeStyle='#ffd43b'; c.lineWidth=10; c.beginPath(); c.ellipse(XP,SOL-100,120,130,0,0,7); c.stroke(); }
     if(T>=t6) bulleNbGS(c,XG,80,6,{r:62,z:zoom(T,t6,.4),lueur:enR&&T>=tSix-.1&&T<tMoins1?1:0});
-    if(!enR&&T>=t2){ bulleNbGS(c,640,170,2,{r:52,z:zoom(T,t2,.4),coul:'#e8590c',lueur:T<tComb-.3?.8:0}); }
+    if(!enR&&T>=t2){ bulleNbGS(c,610,150,2,{r:52,z:zoom(T,t2,.4),coul:'#e8590c',lueur:T<tComb-.3?.8:0}); }
     if(!enR&&T>=tComb) demandeCT(c,CPT[0],CPT[1],CPT[2],zoom(T,tComb,.4));
     /* les doigts : six levés, puis on en baisse un, puis encore un */
     const nd=enR?(T>=tMoins2?4:T>=tMoins1?5:6):6; if(T>=t6d) mainsGS(c,HM[0],HM[1],nd,HM[2]*(enR?1:Math.min(1.08,zoom(T,t6d,.4))),{manche:'#1c7ed6',lueur1:enR&&T>=tSix-.1&&T<tHuit-.3?.6:0,lueur2:enR&&T>=tSix-.1&&T<tHuit-.3?.6:0});
@@ -88,8 +88,8 @@ FILMS['ecart']=function(outils){
       if(T>=tDeuxF) bulleNbGS(c,GRISP[0],GRISP[1],2,{r:GRISP[2],z:zoom(T,tDeuxF,.4),coul:GRIS}); else if(T>=tHuit) bulleNbGS(c,GRISP[0],GRISP[1],8,{r:GRISP[2],z:zoom(T,tHuit,.4),coul:GRIS}); }
     tab.maj(); }
 
-  const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR:com,phrase:phraseCT(`🌵 …${NBSP}?`,[tComb,tComb+.6]),pause:phraseCT('✋',[tLeve]),
-    choix:[[mainsSvgGS(2),mq('deux',2)],[mainsSvgGS(8),mq('huit')],[mainsSvgGS(4),mq('quatre')]],reponse:phraseCT(`🌵${NBSP}${NBSP}4`,[t4])});
+  const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR:com,phrase:phraseCT(`🌸 …${NBSP}?`,[tComb,tComb+.6]),pause:phraseCT('✋',[tLeve]),
+    choix:[[mainsSvgGS(2),mq('deux',2)],[mainsSvgGS(8),mq('huit')],[mainsSvgGS(4),mq('quatre')]],reponse:phraseCT(`🌸${NBSP}${NBSP}4`,[t4])});
   const fl=(x,y)=>`<g transform="translate(${x} ${y})">${[0,1,2,3,4].map(p=>{ const a=p*1.2566-1.57; return `<ellipse cx="${Math.cos(a)*15}" cy="${Math.sin(a)*15}" rx="14" ry="9" transform="rotate(${a*57.3} ${Math.cos(a)*15} ${Math.sin(a)*15})" fill="#f06595" stroke="#a61e4d" stroke-width="2"/>`; }).join('')}<circle r="9" fill="#ffd43b"/></g>`;
   const miniD=`<svg width="1000" height="536" viewBox="0 0 1000 536"><defs><linearGradient id="gca" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#fff3bf"/></linearGradient></defs><rect width="1000" height="536" rx="40" fill="url(#gca)"/><path d="M0 470 H1000 V496 A40 40 0 0 1 960 536 H40 A40 40 0 0 1 0 496 Z" fill="#f5c26b"/>
 <g fill="#51cf66" stroke="#2b8a3e" stroke-width="6"><rect x="94" y="150" width="46" height="130" rx="23"/><rect x="94" y="258" width="90" height="46" rx="23"/><rect x="306" y="190" width="46" height="130" rx="23"/><rect x="216" y="298" width="136" height="46" rx="23"/><rect x="190" y="70" width="70" height="400" rx="35"/></g>${[[225,66],[117,146],[329,186],[190,170],[260,140],[260,330]].map(([x,y])=>fl(x,y)).join('')}
