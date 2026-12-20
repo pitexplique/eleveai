@@ -26,7 +26,7 @@ FILMS['sans-oublier']=function(){
 
   /* un pot de terre, (x, yBas) ; sa fleur : v = 0 la tête baissée, 1 bien droite */
   const PET=['#f06595','#fcc419','#ff6b6b','#cc5de8','#ff922b','#4dabf7'];
-  function fleur(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+70*s*(1-v), hy=yTop-(110+95*v)*s;
+  function fleur(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+38*s*(1-v), hy=yTop-(110+95*v)*s;
     c.save(); c.lineCap='round'; c.strokeStyle='#2b8a3e'; c.lineWidth=11*s; c.beginPath(); c.moveTo(x,yTop); c.quadraticCurveTo(x+6*s,yTop-150*s,hx,hy); c.stroke();
     c.fillStyle='#51cf66'; for(const d of [-1,1]){ c.beginPath(); c.ellipse(x+d*24*s,yTop-58*s,26*s,11*s,d*.5,0,7); c.fill(); } c.restore();
     if(l>0) lueurMS(c,hx,hy,90*s,90*s,l);
@@ -45,7 +45,7 @@ FILMS['sans-oublier']=function(){
     c.beginPath(); c.moveTo(x-w/2,yBas-h+26); c.lineTo(x+w/2,yBas-h+26); c.lineTo(x+w*.38,yBas); c.lineTo(x-w*.38,yBas); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.roundRect(x-w/2-10,yBas-h,w+20,32,8); c.fill(); c.stroke(); c.restore(); }
   /* l'arrosoir vert : (x, y) = le bout du bec ; verse = 0 → 1 */
-  function arrosoir(c,x,y,verse=0,s=1){ c.save(); c.translate(x,y); c.scale(s,s);
+  function arrosoir(c,x,y,verse=0,s=1){ c.save(); c.translate(x,y); /* au bout de la ligne, il se retourne : il reste dans l'écran */ c.scale(s*Math.max(-1,Math.min(1,(1780-x)/40)),s);
     if(verse>0){ c.strokeStyle=`rgba(28,126,214,${.95*Math.min(1,verse)})`; c.lineWidth=9; c.lineCap='round'; for(let k=0;k<6;k++){ const o=(k*.17+verse*3)%1; const dx=-26+k*9; c.beginPath(); c.moveTo(dx,18+o*80); c.lineTo(dx-3,44+o*80); c.stroke(); } }
     c.rotate(-.35*Math.min(1,verse*3)); c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=6; c.lineJoin='round';
     c.beginPath(); c.moveTo(0,0); c.lineTo(100,60); c.lineTo(112,44); c.lineTo(10,-14); c.closePath(); c.fill(); c.stroke();
@@ -92,7 +92,7 @@ FILMS['sans-oublier']=function(){
       if(!deux&&k===3&&T>=tCette-.3) l=luMS(T,tCette-.3,tOubliee+1.2)*.9; if(deux) l=luMS(T,tChaque-.3,tPers+1)*.8+(k===0?luMS(T,tBout-.3,tBout+1.1)*.8:0); if(T<des) l=luMS(T,tSoif0-.3,tSoif0+1)*.5;
       fleur(fond,x,PT,v,PET[k],1.2,l); pot(fond,x,PB,186,170); });
     /* la flèche dorée sous les pots : je pars du bout, je suis la ligne */
-    if(deux){ const u=douxE(entreE(T,tLigne-.2,tLigne+1.2)), z=1-luMS(T,tPers+1.2); if(u>0&&z>0){ const x0=680, x1=680+(1890-680)*u; fond.save(); fond.globalAlpha=z; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=16; fond.lineCap='round'; fond.beginPath(); fond.moveTo(x0,975); fond.lineTo(x1,975); fond.stroke(); fond.beginPath(); fond.moveTo(x1-40,950); fond.lineTo(x1,975); fond.lineTo(x1-40,1000); fond.stroke(); fond.restore(); } }
+    if(deux&&!window.MINI){ const u=douxE(entreE(T,tLigne-.2,tLigne+1.2)), z=1-luMS(T,tPers+1.2); if(u>0&&z>0){ const x0=680, x1=680+(1890-680)*u; fond.save(); fond.globalAlpha=z; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=16; fond.lineCap='round'; fond.beginPath(); fond.moveTo(x0,975); fond.lineTo(x1,975); fond.stroke(); fond.beginPath(); fond.moveTo(x1-40,950); fond.lineTo(x1,975); fond.lineTo(x1-40,1000); fond.stroke(); fond.restore(); } }
     const cibles=deux?tL.map((t,k)=>[t,...vers(k)]):(T>=des?[[tD[0],...vers(1)],[tD[1],...vers(4)],[tD[2],...vers(0)],[tD[3],...vers(5)],[tD[4],...vers(2)]]:[]);
     const [bx,by,v]=bec(T,cibles); arrosoir(dev,bx,by,v);
     if(T<acc+4) ceintureMS(fond,1635,235,1.15);

@@ -31,10 +31,10 @@ FILMS['donner']=function(outils){
     c.save(); c.fillStyle=cl; c.strokeStyle=cf; c.lineWidth=7; c.lineJoin='round'; c.beginPath(); c.moveTo(x-w/2,y-h); c.lineTo(x+w/2,y-h); c.lineTo(x+w*.4,y); c.lineTo(x-w*.4,y); c.closePath(); c.fill(); c.stroke();
     c.clip(); c.strokeStyle='rgba(0,0,0,.18)'; c.lineWidth=5; for(let yy=y-h+30;yy<y;yy+=32){ c.beginPath(); c.moveTo(x-w/2,yy); c.lineTo(x+w/2,yy); c.stroke(); } c.restore();
     c.save(); c.fillStyle=cf; c.beginPath(); c.roundRect(x-w/2-8,y-h-12,w+16,22,8); c.fill(); c.restore(); }
-  /* la bulle « dans ma tête », à droite de Ti Margo */
-  function bulle(c,n,l=0,z=1){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); if(l>0) lueurMS(c,850,1000,200,160,l);
-    c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; for(const [x,y,rr] of [[650,1150,14],[690,1118,22]]){ c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); c.stroke(); }
-    c.beginPath(); c.ellipse(860,1000,175,140,0,0,7); c.fill(); c.stroke(); if(n>0) mainDoigtsMA(c,866,1118,1.15,n,'#51cf66',{lueur:l*.6}); c.restore(); }
+  /* la bulle « dans ma tête », à droite de Ti Margo, sous les lapins et les paniers (elle ne les touche pas) */
+  function bulle(c,n,l=0,z=1){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); if(l>0) lueurMS(c,850,1080,200,160,l);
+    c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; for(const [x,y,rr] of [[650,1230,14],[690,1198,22]]){ c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); c.stroke(); }
+    c.beginPath(); c.ellipse(860,1080,175,140,0,0,7); c.fill(); c.stroke(); if(n>0) mainDoigtsMA(c,866,1198,1.15,n,'#51cf66',{lueur:l*.6}); c.restore(); }
 
   const QX=[180,540,900], QY=900, QP=[['bleu',2],['jaune',3],['rouge',4]];
 

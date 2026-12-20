@@ -40,7 +40,7 @@ FILMS['associer']=function(){
     else cartePointsMS(c,0,0,PS,n,'rouge',opts); c.restore(); }
   /* le fil doré : la carte, la bouche de Ti Margo, le chiffre */
   function fil(c,x,y,l){ if(l<=0) return; c.save(); c.globalAlpha=Math.min(1,l); c.strokeStyle='#ffd43b'; c.shadowColor='#ffc400'; c.shadowBlur=20; c.lineWidth=10; c.setLineDash([22,14]); c.lineCap='round';
-    c.beginPath(); c.moveTo(PX,PY-120); c.quadraticCurveTo(560,170,360,330); c.stroke(); c.beginPath(); c.moveTo(PX+110,PY-40); c.quadraticCurveTo((PX+x)/2,y-260,x-60,y-60); c.stroke(); c.restore(); lueurMS(c,300,420,120,90,l*.8); }
+    c.beginPath(); c.moveTo(PX,PY-120); c.quadraticCurveTo(560,170,360,330); c.stroke(); c.beginPath(); c.moveTo(PX+110,PY-40); c.quadraticCurveTo((PX+x)/2,y-260,x-60,y-60); c.stroke(); c.restore(); lueurMS(c,350,300,80,60,l*.8); }
 
   function dessiner(T){
     if(T>=j){ K.debut('salonJeu'); const u=entreE(T,tLance-.1,tLance+1.1), [x,y]=volMA([1000,690],[1260,690],u,180);
@@ -67,7 +67,7 @@ FILMS['associer']=function(){
     K.nuit(T); }
   function horlogeLueur(T){ lueurMS(fond,1500,230,170,170,luMS(T,tMaison-.4,tBye)*.6); }
 
-  miniMS(tMeme+.3,'Les points, le mot,<br>le <span style="color:#862e9c">chiffre</span> !',{x:40,w:1000,y:760,fs:84,bas:20,px:1080,pw:820});
+  miniMS(tMeme+.3,'Les points, le mot,<br>le <span style="color:#862e9c">chiffre</span> !',{x:40,w:900,y:24,fs:84,bas:20,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(270); scene.ry=.18; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
