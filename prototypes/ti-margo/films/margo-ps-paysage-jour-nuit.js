@@ -99,7 +99,9 @@ FILMS['jour-nuit']=function(outils){
       const lS=Math.max(luPS(T,tCiel-.2,tCiel+1.2)*.6,T<nui?luPS(T,tSoleil1-.2,tClair+1.4):0), lL=luPS(T,tLune2-.2,tNoir+1);
       rue(fond,T,u,on,enf,lS,lL);
       if(T<acc+3.5) ceinturePS(fond,1500,960,.6); }
-    else { rue(fond,T,0,0,0); fond.fillStyle='rgba(255,255,255,.35)'; fond.fillRect(0,0,1920,1080);
+    else { /* corr-3 : l'écran repeint en entier (mur clair, trottoir) : ni soleil ni lampadaire de la rue autour des deux images */
+      { const g=fond.createLinearGradient(0,0,0,800); g.addColorStop(0,'#f8f0fc'); g.addColorStop(1,'#eebefa'); fond.fillStyle=g; fond.fillRect(0,0,1920,800); }
+      fond.fillStyle='#adb5bd'; fond.fillRect(0,800,1920,280); fond.fillStyle='#ced4da'; fond.fillRect(0,800,1920,30);
       const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
       const lI=enR?[luPS(T,tEtR-.2,tSoleilR+1.6)*.9,luPS(T,tIci-.3)]:[luPS(T,tImages-.2,tImages+1.2)*.5,luPS(T,tImages-.2,tImages+1.2)*.5];
       mare(fond,0,z,lI[0],enR,[enR?luPS(T,tSoleilR-.2,tSoleilR+1.4):0,0]);
