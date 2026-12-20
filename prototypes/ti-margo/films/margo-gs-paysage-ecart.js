@@ -81,7 +81,7 @@ FILMS['ecart']=function(outils){
     else { c.lineCap='round'; for(const [st,lw] of [['rgba(0,0,0,.35)',24],[haut,18]]){ c.strokeStyle=st; c.lineWidth=lw; c.beginPath(); c.moveTo(-40,-280); c.lineTo(-60,-180); c.stroke(); c.beginPath(); c.moveTo(40,-280); c.lineTo(62+30*bras,-190-80*bras); c.stroke(); } c.lineCap='butt';
       c.fillStyle=gant; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=3; c.beginPath(); c.arc(-60,-176,12,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(62+30*bras,-186-80*bras,12,0,7); c.fill(); c.stroke(); }
     c.restore(); teteEC(c,x,yBas+(dy-335)*s,44*s,qui);
-    if(caisse){ const cy=yBas+(dy-150)*s, cw=170*s; for(let i=0;i<3;i++) potEC(c,x+(i-1)*cw*.3,cy-cw*.12,cw*.27); cagetteGS(c,x,cy+cw*.12,cw,cw*.3); c.fillStyle=peau; for(const g of [-1,1]){ c.beginPath(); c.arc(x+g*62*s,cy-cw*.06,11*s,0,7); c.fill(); } }
+    if(caisse){ const cy=yBas+(dy-150)*s, cw=170*s; for(let i=0;i<3;i++) potEC(c,x+(i-1)*cw*.33,cy-cw*.12,cw*.25); cagetteGS(c,x,cy+cw*.12,cw,cw*.3); c.fillStyle=peau; for(const g of [-1,1]){ c.beginPath(); c.arc(x+g*62*s,cy-cw*.06,11*s,0,7); c.fill(); } }
     if(objet) objet(x+(62+30*bras)*s,yBas+(dy-200-80*bras)*s); }
   /* une ruche de couleur : trois caisses empilées, un toit, un trou d'entrée */
   function rucheEC(c,x,yBas,w,coul){ const h=w*.36; c.fillStyle='#8b4513'; c.fillRect(x-w*.42,yBas-w*.18,w*.1,w*.18); c.fillRect(x+w*.32,yBas-w*.18,w*.1,w*.18);
@@ -103,7 +103,7 @@ FILMS['ecart']=function(outils){
   /* ---------- mise en place ----------
      Scènes (caméra normale) : têtes à gauche, pots de x 174 à 1036, planches à y 330 et 630.
      Questions (caméra proche, visible x de -95 à 730) : têtes à x -40, pots de x 24 à 698, planches à y 330 et 640. */
-  const XS=i=>258+i*140, WS=100, YSH=330, YSB=630, HX=96, HZ=255, HM=560, RS=46;
+  const XS=i=>258+i*140, WS=100, YSH=330, YSB=630, HX=76, HZ=255, HM=560, RS=46;
   const XQ=i=>86+i*87, WQ=66, YQH=330, YQB=640, QX=-12, QZ=282, QM=592, RQ=32, CPT=[582,140,60];
   const totaux=(c,T,nz,tz,nm,tm,{x,yz,ym,r},lz=0,lm=0)=>{ if(nz&&T>=tz) bulleNbGS(c,x,yz,nz,{r,z:zoom(T,tz,.4),lueur:lz,coul:'#e8590c'}); if(nm&&T>=tm) bulleNbGS(c,x,ym,nm,{r,z:zoom(T,tm,.4),lueur:lm}); };
 
@@ -144,7 +144,7 @@ FILMS['ecart']=function(outils){
       if(n) bulleNbGS(c,CPT[0],CPT[1],n,{r:CPT[2],z:zoom(T,T>=tTrois2?tTrois2:R1[n-1],.4),lueur:n===3&&T>=tTrois2-.1&&T<tHuitR-.2?1:0});
       tab.maj(); return; }
     /* les scènes : le présentoir de Zoé, six pots en haut, ceux de Malo en bas */
-    prairieEC(c,{sol:520}); presentoirEC(c,120,1090,YSH,YSB);
+    prairieEC(c,{sol:520}); presentoirEC(c,162,1090,YSH,YSB);
     const enS2=T>=s2, al=enS2?1:douxE(entreE(T,tMets-.1,tFace+.4)), XM=i=>(254+i*138)*(1-al)+XS(i)*al;
     const deuxH=enS2?(T>=tPl2-.1&&T<tMemes+1.6?.9:0):(T>=tD1-.2?(T<tD2+1.2?1:.5):0), deuxB=enS2&&T>=tManque-.2?(T<tDm2+1.2||T>=tMo2-.1&&T<tMemes+1.6?.9:.35):0;
     teteEC(c,HX,HZ,RS,'zoe',{medaillon:true,l:!enS2&&T>=s1&&T<t6+.8?.8:0}); teteEC(c,HX,HM,RS,'malo',{medaillon:true,l:!enS2&&T>=tMalo1-.1&&T<t4+.8?.8:0});
@@ -158,7 +158,7 @@ FILMS['ecart']=function(outils){
     if(T>=s1){ tab.maj(); return; }
     /* l'accroche : la prairie en fleurs, les ruches, les abeilles ; Zoé et son frère Malo qui porte des pots */
     { const c2=c; tab.effacer(); prairieEC(c2,{sol:600,soleil:true}); [[290,'#74c0fc'],[470,'#ffd43b'],[650,'#f783ac']].forEach(([x,k])=>rucheEC(c2,x,600,140,k));
-      const nb=T>=tAb-.3?7:2; for(let k=0;k<nb;k++){ const z=k<2?1:Math.min(1,zoom(T,tAb-.3+(k-2)*.1,.4)); if(z<=0) continue; abeilleEC(c2,470+300*Math.sin(T*.7+k*.9),290+110*Math.sin(T*1.2+k*1.7),1.1*z,T,k); }
+      const nb=T>=tAb-.3?7:2; for(let k=0;k<nb;k++){ const z=k<2?1:Math.min(1,zoom(T,tAb-.3+(k-2)*.1,.4)); if(z<=0) continue; abeilleEC(c2,540+190*Math.sin(T*.7+k*.9),290+110*Math.sin(T*1.2+k*1.7),1.1*z,T,k); }
       const lev=T>=tMiel-.5?douxE(entreE(T,tMiel-.5,tMiel)):0; gensEC(c2,915,668,1.22,'zoe',{bras:lev,objet:lev>0?(hx,hy)=>potEC(c2,hx+6,hy+20,74,{l:T>=tMiel&&T<tMiel+1.4?.8:0}):null});
       const u=douxE(entreE(T,tMalo0-1.4,tMalo0+.2)); if(u>0) gensEC(c2,-160+320*u,680,1.06,'malo',{caisse:true,T,marche:u<1?1:0}); }
     tab.maj(); }
