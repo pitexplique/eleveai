@@ -98,7 +98,7 @@ FILMS['reperage-defi']=function(outils){
   const m0=M('00-accroche'), m1=M('01-methode'), m2=M('02-trois-coins'), m3=M('03-quatrieme'), n1=M('04-question'), p1=M('04b-reponse'), n2=M('05-question'), p2=M('05b-reponse'), mA=M('06-appris');
   const finTitre=m0('Ethan')-.08;
   const clig=(T,t,d=1.4)=>T>=t&&T<t+d?`rgba(240,101,149,${.55+.45*Math.sin(T*9)})`:null;
-  const X0=-20, Y0=650, S=80, pt=(i,j)=>[X0+i*S,Y0-j*S], QX=-60, QY=600, QS=56, cq=(i,j)=>[QX+i*QS,QY-j*QS], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
+  const X0=-20, Y0=650, S=80, pt=(i,j)=>[X0+i*S,Y0-j*S], QX=-60, QY=610, QS=52, /* relecture 4 (20/12) : repère un peu plus petit, une colonne libre à droite pour les étiquettes d'erreur */ cq=(i,j)=>[QX+i*QS,QY-j*QS], pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   const VIOLET='#7048e8', le=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
   const ROCHE=(c,w)=>{ c.fillStyle='#fff4e6'; c.fillRect(-120,0,w,720); };
   function dessiner(T){ const c=tab.c; tab.effacer(); ardoise(c); const et=(t,txt,x,y,taille,coul,o)=>etiqSR106P(c,T,t,txt,x,y,taille,coul,o);
@@ -114,17 +114,17 @@ FILMS['reperage-defi']=function(outils){
       if(!rep) et(n2('gauche'),`→ 4, ↑ 3, puis ← 1`,200,130,36,ORANGE,{fond:'#fff',maxW:600});
       else { if(T>=p2('six')) et(p2('six'),'3 + 4 − 1 = 6',200,130,36,ORANGE,{fond:'#fff',maxW:600}); if(T>=p2('cinq')) et(p2('cinq'),'2 + 3 = 5',200,205,36,VERT,{fond:'#fff',maxW:600});
         if(T>=ta) et(ta,`(6${NBSP};${NBSP}5)`,420,240,40,ROSE,{lueur:1,fond:'#fff',maxW:190});
-        if(T>=p2('oublie')) et(p2('oublie'),'A : oublie ←',90,688,24,ROUGE,{maxW:240}); if(T>=p2("l'ajoute")) et(p2("l'ajoute"),'B : + 1 au lieu de − 1',340,688,24,ROUGE,{maxW:240}); }
+        if(T>=p2('oublie')) et(p2('oublie'),['A : oublie','le pas ←'],428,390,28,ROUGE,{maxW:168}); if(T>=p2("l'ajoute")) et(p2("l'ajoute"),['B : + 1 au','lieu de − 1'],428,520,28,ROUGE,{maxW:168}); } /* relecture 4 : étiquettes d'erreur dans la colonne de droite, plus grandes, loin du bas */
     } else if(T>=q1){ const rep=T>=r1, ts=rep?p1('sept'):1e9, tc=rep?p1('quatre',2):1e9; /* question 1 : le centre du cratère */
       ROCHE(c,640); const C1=cq(1,3), C2=cq(7,3), M=cq(4,3);
       /* 19/12 : le cœur du cratère (son centre) n'apparaît qu'avec la réponse, et le cratère s'arrête avant les capteurs */ c.fillStyle='#ffc9c9'; c.beginPath(); c.ellipse(M[0],M[1],2.5*QS,1.5*QS,0,0,7); c.fill(); if(T>=tc){ c.fillStyle='rgba(250,82,82,.55)'; c.beginPath(); c.ellipse(M[0],M[1],1.4*QS,.75*QS,0,0,7); c.fill(); }
       repereSR106P(c,QX,QY,QS,7,5); capteurSR106P(c,...C1,QS*1.2); capteurSR106P(c,...C2,QS*1.2);
-      if(T>=ts){ c.strokeStyle=ORANGE; c.lineWidth=5; for(let i=1;i<7;i++){ if(T<ts+i*.12) break; c.beginPath(); c.moveTo(QX+(i+.15)*QS,C1[1]+16); c.lineTo(QX+(i+.85)*QS,C1[1]+16); c.stroke(); } }
+      if(T>=ts){ c.strokeStyle=ORANGE; c.lineWidth=5; for(let i=1;i<7;i++){ if(T<ts+i*.12) break; c.beginPath(); c.moveTo(QX+(i+.25)*QS,C1[1]); c.lineTo(QX+(i+.75)*QS,C1[1]); c.stroke(); /* relecture 4 : les 6 carreaux comptés SUR la ligne 3, entre les capteurs */ } }
       if(T>=tc){ c.fillStyle='#fff'; c.beginPath(); c.arc(...M,15,0,7); c.fill(); c.fillStyle=ROSE; c.beginPath(); c.arc(...M,11,0,7); c.fill(); }
       if(!rep){ et(n1('capteurs'),`capteurs : (1${NBSP};${NBSP}3) et (7${NBSP};${NBSP}3)`,200,50,30,BLEU,{fond:'#fff',maxW:620}); et(n1('milieu'),`le centre, pile au milieu${NBSP}?`,200,130,34,ROSE,{lueur:1,fond:'#fff',maxW:620}); }
       else { et(ts,'de 1 à 7 : 6 carreaux',200,50,34,ORANGE,{fond:'#fff',maxW:620}); if(T>=p1('moitié')) et(p1('moitié'),'moitié : 6 ÷ 2 = 3',200,120,34,VERT,{fond:'#fff',maxW:620});
         if(T>=p1("j'avance")) et(p1("j'avance"),'1 + 3 = 4',200,190,34,BLEU,{fond:'#fff',maxW:620}); if(T>=tc) et(tc,`(4${NBSP};${NBSP}3)`,M[0],M[1]-48,32,ROSE,{fond:'#fff'});
-        if(T>=p1('oublie')) et(p1('oublie'),'A : oublie le départ 1',100,688,22,ROUGE,{maxW:250}); if(T>=p1('double')) et(p1('double'),'C : double la hauteur',360,688,22,ROUGE,{maxW:250}); }
+        if(T>=p1('oublie')) et(p1('oublie'),['A : oublie','le départ 1'],428,330,28,ROUGE,{maxW:168}); if(T>=p1('double')) et(p1('double'),['C : double','la hauteur'],428,560,28,ROUGE,{maxW:168}); } /* relecture 4 : idem */
     } else if(T>=l2){ ROCHE(c,1300); repereSR106P(c,X0,Y0,S,7,6); const A1=pt(1,1), A2=pt(5,1), A3=pt(5,5), A4=pt(1,5);
       const t1=m2('un'), t2=m2('cinq'), t3=m2('cinq',2), td=m2('dessinent');
       c.strokeStyle=ORANGE; c.lineWidth=7; c.lineCap='round'; if(T>=td){ const k=pr(T,td,1.2); c.beginPath(); c.moveTo(...A1); c.lineTo(...le(A1,A2,Math.min(1,k*2))); if(k>.5) c.lineTo(...le(A2,A3,(k-.5)*2)); c.stroke(); }
@@ -154,7 +154,7 @@ FILMS['reperage-defi']=function(outils){
     question('04-question','04b-reponse','B',[phraseE(`Deux capteurs sont en (1${NBSP};${NBSP}3) et en (7${NBSP};${NBSP}3).`,[n1('Deux'),n1('capteurs'),n1('sont'),n1('en'),n1('un'),n1('et'),n1('en',2),n1('sept')]),phraseE('Le centre du cratère est pile au milieu.',[n1('Le'),n1('centre'),n1('du'),n1('cratère'),n1('est'),n1('pile'),n1('au'),n1('milieu')]),phraseE(`Quelles sont ses coordonnées${NBSP}?`,[n1('Quelles'),n1('sont',2),n1('ses'),n1('coordonnées')])],
       [`(3${NBSP};${NBSP}3)`,`(4${NBSP};${NBSP}3)`,`(4${NBSP};${NBSP}6)`],
       [phraseE('de 1 à 7 : 6 carreaux',[p1('De'),p1('un'),p1('à'),p1('sept'),p1('sept'),p1('six'),p1('carreaux')]),phraseE('moitié : 3 ; 1 + 3 = 4',[p1('moitié'),p1('moitié'),p1('trois'),p1('trois'),p1('un',2),p1('un',2),p1('trois',2),p1('trois',2),p1('quatre')]),phraseE(`centre : (4${NBSP};${NBSP}3)`,[p1('centre'),p1('centre'),p1('quatre',2)])]),
-    question('05-question','05b-reponse','C',[phraseE(`Le robot d'Ethan part de (3${NBSP};${NBSP}2).`,[n2('Le'),n2('robot'),n2("d'Ethan"),n2('part'),n2('de'),n2('trois')]),phraseE('Il va de 4 vers la droite,',[n2('Il'),n2('va'),n2('de',2),n2('quatre'),n2('vers'),n2('la'),n2('droite')]),phraseE('de 3 vers le haut,',[n2('de',3),n2('trois',2),n2('vers',2),n2('le',2),n2('haut')]),phraseE("puis d'un vers la gauche.",[n2('puis'),n2("d'un"),n2('vers',3),n2('la',2),n2('gauche')]),phraseE(`Où arrive-t-il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
+    question('05-question','05b-reponse','C',[phraseE(`Le robot d'Ethan part de (3${NBSP};${NBSP}2).`,[n2('Le'),n2('robot'),n2("d'Ethan"),n2('part'),n2('de'),n2('trois')]),phraseE('Il va de 4 vers la droite,',[n2('Il'),n2('va'),n2('de',2),n2('quatre'),n2('vers'),n2('la'),n2('droite')]),phraseE('de 3 vers le haut,',[n2('de',3),n2('trois',2),n2('vers',2),n2('le',2),n2('haut')]),phraseE(`puis d'un${NBSP}vers la${NBSP}gauche.`,[n2('puis'),n2("d'un"),n2('la',2)]) /* relecture 4 : « gauche. » n'est plus seul sur sa ligne */,phraseE(`Où arrive-t-il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
       [`(7${NBSP};${NBSP}5)`,`(8${NBSP};${NBSP}5)`,`(6${NBSP};${NBSP}5)`],
       [phraseE('3 + 4 − 1 = 6',[p2('Trois'),p2('plus'),p2('quatre'),p2('moins'),p2('un'),p2('six'),p2('six')]),phraseE('2 + 3 = 5',[p2('deux'),p2('plus',2),p2('trois',2),p2('cinq'),p2('cinq')]),phraseE(`arrivée : (6${NBSP};${NBSP}5)`,[p2('arrive'),p2('arrive'),p2('six',2)])])
   ];
