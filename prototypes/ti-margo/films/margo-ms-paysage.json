@@ -29,6 +29,15 @@
     "longueur-comparer": "22",
     "longueur-groupes": "23",
     "longueur-ranger": "24",
-    "masse-balance": "25"
+    "masse-balance": "25",
+    "pb-tout": "26",
+    "pb-retrait": "27",
+    "pb-chapeau": "28",
+    "pb-groupement": "29",
+    "pb-partage": "30",
+    "forme-pareille": "31",
+    "forme-classer": "32",
+    "forme-poser": "33",
+    "forme-assembler": "34"
   }
 }
