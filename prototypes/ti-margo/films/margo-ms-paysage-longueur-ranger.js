@@ -45,7 +45,7 @@ FILMS['longueur-ranger']=function(){
     if(pouce>0){ c.save(); c.globalAlpha=pouce; c.translate(1880,600-30*pouce); c.fillStyle='#c68642'; c.strokeStyle='#6b432a'; c.lineWidth=5;
       c.beginPath(); c.roundRect(-34,-24,62,56,18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-20,-74,24,58,12); c.fill(); c.stroke(); c.restore(); } }
   /* une étagère de la question : colonne i, couleur, hauteurs des cinq livres ; l = lueur sur le meuble, lk = [livre, lueur] */
-  const QX=[840,1250,1660], QE=[['#fab005','#e67700'],['#1c7ed6','#1864ab'],['#e03131','#a61e1e']], QH=[[110,160,210,260,310],[310,110,160,210,260],[110,160,210,140,310]];
+  const QX=[840,1250,1660], QE=[['#ffd43b','#c9a100'],['#1c7ed6','#1864ab'],['#e03131','#a61e1e']], QH=[[110,160,210,260,310],[310,110,160,210,260],[110,160,210,140,310]];
   const QC=[['#2f9e44','#e64980','#1c7ed6','#f08c00','#7048e8'],['#c2255c','#f08c00','#2f9e44','#7048e8','#e03131'],['#1c7ed6','#2f9e44','#e64980','#fab005','#7048e8']];
   function etagere(c,i,{pale=0,l=0,lk=null,esc=0}={}){ const x=QX[i], [k,f]=QE[i], yb=820;
     if(pale>0) lueurMS(c,x,yb-150,230,240,pale); if(l>0) haloMS(c,cc=>cc.roundRect(x-196,yb-380,392,520,20),l,{ep:22});
