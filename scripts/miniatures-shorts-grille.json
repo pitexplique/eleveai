@@ -12715,5 +12715,80 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sr-cm2-lire-coordonnees-short": {
+    "question": [
+      "Le cochonnet",
+      "sur le quadrillage :"
+    ],
+    "accroche": "SES COORDONNÉES ?",
+    "calcul": [
+      [
+        "(4 ; 3) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(3 ; 4) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(3 ; 3) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-placer-point-short": {
+    "question": [
+      "La balise :",
+      "(3 ; 2)"
+    ],
+    "accroche": "OÙ EST LA TORTUE ?",
+    "calcul": [
+      [
+        "en E ?",
+        "jaune",
+        110
+      ],
+      [
+        "en F ?",
+        "jaune",
+        110
+      ],
+      [
+        "en G ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-reperage-defi-short": {
+    "question": [
+      "Balle en (1 ; 2),",
+      "trou en (5 ; 2) :"
+    ],
+    "accroche": "QUEL DÉPLACEMENT ?",
+    "calcul": [
+      [
+        "4 vers la droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "5 vers la droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 vers le haut ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

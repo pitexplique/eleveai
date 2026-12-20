@@ -193688,6 +193688,349 @@
         "musique",
         "sport"
       ]
+    },
+    {
+      "id": "margo-sr-cm2-symetrique-point",
+      "pas_avant": "2029-03-17",
+      "notionId": "symetrie",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "symetrie_construire",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-paysage-miniature.png",
+      "titre": "La moustache du barbier : construire le symétrique d'un point — Ti Margo — épisode 99 · Maths CM2",
+      "accroche": "Ilyes est barbier : il taille les barbes et les moustaches. Une belle moustache doit être symétrique ! L'axe passe au milieu du nez.\n\nDans cette vidéo :\n• je pars du point, et je vais tout droit vers l'axe, à angle droit, en comptant les carreaux\n• je continue tout droit, la même distance, de l'autre côté : voici le symétrique E′\n• un point posé sur l'axe ne bouge pas : il est son propre symétrique\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_construire&display=simple\n\n🦎 Épisode 99 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La moustache du barbier"
+        ],
+        [
+          "00:10",
+          "L'axe, et le point E"
+        ],
+        [
+          "00:20",
+          "Vers l'axe, à angle droit"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'un point",
+        "symétrie axiale",
+        "axe de symétrie",
+        "angle droit",
+        "quadrillage",
+        "barbier",
+        "moustache",
+        "natation synchronisée",
+        "symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Le point F est à 3 carreaux à droite de l'axe. Où est son symétrique ?",
+          "choix": [
+            "à 3 carreaux à droite de F",
+            "à 6 carreaux à gauche de l'axe",
+            "à 3 carreaux à gauche de l'axe"
+          ],
+          "reponse": 2,
+          "explication": "Le symétrique est à la même distance de l'axe, de l'autre côté : 3 carreaux à gauche. B a compté 6 carreaux depuis l'axe : c'est la distance depuis F ! Et A reste du même côté."
+        },
+        {
+          "t": "01:21",
+          "question": "Le point G est pile sur l'axe, au bout du nez. Quel est son symétrique ?",
+          "choix": [
+            "un point de l'autre côté, à 1 carreau",
+            "le point G lui-même",
+            "il n'en a pas"
+          ],
+          "reponse": 1,
+          "explication": "G est à 0 carreau de l'axe : son symétrique est à 0 carreau aussi. C'est G lui-même ! Un point de l'axe ne bouge pas."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-proprietes-symetrie",
+      "pas_avant": "2029-03-18",
+      "notionId": "symetrie",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "symetrie_propriete",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-paysage-miniature.png",
+      "titre": "Le reflet du pilote de montgolfière : propriétés de la symétrie — Ti Margo — épisode 100 · Maths CM2",
+      "accroche": "Jonas est pilote de montgolfière. Au-dessus du lac, il voit son ballon, et son reflet dans l'eau : une figure symétrique ! Le bord de l'eau est l'axe.\n\nDans cette vidéo :\n• la symétrie garde les longueurs et les angles : le reflet a la même taille que le ballon\n• un point et son symétrique sont à la même distance de l'axe\n• le segment qui les relie coupe l'axe à angle droit, en son milieu\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_propriete&display=simple\n\n🦎 Épisode 100 de Ti Margo d'EleveAI en CM2, série « La symétrie et le repérage ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le reflet du pilote de montgolfière"
+        ],
+        [
+          "00:12",
+          "Le bord de l'eau : l'axe"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "propriétés de la symétrie",
+        "symétrie axiale",
+        "longueurs",
+        "angles",
+        "distance à l'axe",
+        "reflet",
+        "pilote de montgolfière",
+        "montgolfière",
+        "miroir",
+        "gymnastique",
+        "symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "La nacelle est à 12 m au-dessus du lac. À quelle profondeur voit-on son reflet ?",
+          "choix": [
+            "12 m sous l'eau",
+            "24 m sous l'eau",
+            "6 m sous l'eau"
+          ],
+          "reponse": 0,
+          "explication": "Le reflet est à la même distance de l'axe que la nacelle : 12 m. B a compté de la nacelle jusqu'au reflet, et C a pris la moitié !"
+        },
+        {
+          "t": "01:17",
+          "question": "Dans le reflet, qu'est-ce que la symétrie garde ?",
+          "choix": [
+            "le haut reste en haut",
+            "les longueurs et les angles",
+            "rien, tout est changé"
+          ],
+          "reponse": 1,
+          "explication": "Les longueurs et les angles ne changent pas. Mais le reflet est à l'envers : le haut du ballon se retrouve en bas, donc pas A ! Et C oublie que les tailles sont gardées."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-lire-coordonnees-short",
+      "pas_avant": "2029-03-21",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_coordonnees",
+      "type": "short",
+      "renvoie_vers": "margo-sr-cm2-lire-coordonnees",
+      "fichier": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-short.mp4",
+      "miniature": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-short-miniature.png",
+      "titre": "La pétanque : lire les coordonnées d'un point — CM2 #Shorts",
+      "accroche": "Pour savoir qui a gagné, je repère le cochonnet sur mon quadrillage !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ma boule est en (5 ; 4). Est-elle à la même hauteur que le cochonnet ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm2",
+      "tags": [
+        "coordonnées",
+        "repère",
+        "origine",
+        "lire les coordonnées",
+        "quadrillage",
+        "cartographe",
+        "carte",
+        "pétanque",
+        "cochonnet",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour savoir qui a gagné, je repère le cochonnet sur mon quadrillage ! Quelles sont les coordonnées du cochonnet ?",
+          "choix": [
+            "(4 ; 3)",
+            "(3 ; 4)",
+            "(3 ; 3)"
+          ],
+          "reponse": 1,
+          "explication": "3 vers la droite, puis 4 vers le haut : (3 ; 4). A inverse l'ordre, et C ne monte pas assez !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-placer-point-short",
+      "pas_avant": "2029-03-22",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_placer_point",
+      "type": "short",
+      "renvoie_vers": "margo-sr-cm2-placer-point",
+      "fichier": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-short.mp4",
+      "miniature": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-short-miniature.png",
+      "titre": "La tortue marine : placer un point repéré — CM2 #Shorts",
+      "accroche": "Cette tortue marine porte une balise. Grâce à elle, on la repère sur une grille !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la tortue avance d'un carreau vers la droite. Quelles sont ses nouvelles coordonnées ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm2",
+      "tags": [
+        "placer un point",
+        "coordonnées",
+        "repère",
+        "origine",
+        "croisement",
+        "astronome",
+        "étoiles",
+        "carte du ciel",
+        "tortue marine",
+        "repérage",
+        "quadrillage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Cette tortue marine porte une balise. Grâce à elle, on la repère sur une grille ! La balise de la tortue indique (3 ; 2). Où est-elle sur la grille ?",
+          "choix": [
+            "en E",
+            "en F",
+            "en G"
+          ],
+          "reponse": 2,
+          "explication": "3 vers la droite, puis 2 vers le haut : c'est G. E, en (2 ; 3), inverse l'ordre, et F, en (3 ; 3), est trop haut."
+        }
+      ],
+      "centres": [
+        "espace",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sr-cm2-reperage-defi-short",
+      "pas_avant": "2029-03-24",
+      "notionId": "reperage",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "reperage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-sr-cm2-reperage-defi",
+      "fichier": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-short-miniature.png",
+      "titre": "Le golf : un défi de repérage — CM2 #Shorts",
+      "accroche": "Au golf, je dois mettre la balle dans le trou, en un minimum de coups !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le trou suivant est en (5 ; 6). Quel déplacement depuis (5 ; 2) ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm2",
+      "tags": [
+        "défi de repérage",
+        "coordonnées",
+        "quadrillage",
+        "milieu",
+        "carré",
+        "déplacement",
+        "volcanologue",
+        "volcan",
+        "capteurs",
+        "golf",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au golf, je dois mettre la balle dans le trou, en un minimum de coups ! Ma balle est en (1 ; 2), et le trou en (5 ; 2). Quel déplacement pour la balle ?",
+          "choix": [
+            "4 vers la droite",
+            "5 vers la droite",
+            "4 vers le haut"
+          ],
+          "reponse": 0,
+          "explication": "Même second nombre : la balle reste à la même hauteur. De 1 à 5 : 5 − 1 = 4 carreaux vers la droite. B compte un carreau de trop, et C monte au lieu d'avancer !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "sport"
+      ]
     }
   ]
 }

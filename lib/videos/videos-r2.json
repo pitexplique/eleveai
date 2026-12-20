@@ -30696,5 +30696,50 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple"
+ },
+ "margo-sr-cm2-symetrique-point": {
+  "fichier": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/99-cm2-symetrique-point/eleveai-maths-margo-sr-cm2-symetrique-point-paysage-miniature.vignette.webp",
+  "titre": "La moustache du barbier : construire le symétrique d'un point — Ti Margo — épisode 99 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_construire&display=simple"
+ },
+ "margo-sr-cm2-proprietes-symetrie": {
+  "fichier": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/100-cm2-proprietes-symetrie/eleveai-maths-margo-sr-cm2-proprietes-symetrie-paysage-miniature.vignette.webp",
+  "titre": "Le reflet du pilote de montgolfière : propriétés de la symétrie — Ti Margo — épisode 100 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_propriete&display=simple"
+ },
+ "margo-sr-cm2-lire-coordonnees-short": {
+  "fichier": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-short.mp4",
+  "poster": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/103-cm2-lire-coordonnees/eleveai-maths-margo-sr-cm2-lire-coordonnees-short-miniature.vignette.webp",
+  "titre": "La pétanque : lire les coordonnées d'un point — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple"
+ },
+ "margo-sr-cm2-placer-point-short": {
+  "fichier": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-short.mp4",
+  "poster": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/104-cm2-placer-point/eleveai-maths-margo-sr-cm2-placer-point-short-miniature.vignette.webp",
+  "titre": "La tortue marine : placer un point repéré — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple"
+ },
+ "margo-sr-cm2-reperage-defi-short": {
+  "fichier": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/106-cm2-reperage-defi/eleveai-maths-margo-sr-cm2-reperage-defi-short-miniature.vignette.webp",
+  "titre": "Le golf : un défi de repérage — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple"
  }
 }
