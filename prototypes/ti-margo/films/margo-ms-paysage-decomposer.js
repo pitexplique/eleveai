@@ -3,10 +3,10 @@
    Cinq moutons dans le pré ; un entre dans la bergerie ouverte (quatre et un), puis un autre (trois et deux) : toujours cinq.
    Question, le soir : trois images, cadre ROUGE (2 + 2) à gauche, BLEU (3 + 3) au milieu, JAUNE (1 + 4) à droite → la jaune. 12 s de silence. */
 FILMS['decomposer']=function(){
-  const SM=1.3, PRE=[[690,720],[920,720],[1150,720],[805,930],[1035,930]], BERG=[[1720,930],[1470,930]], QUI=[4,2];   /* QUI[k] : le mouton qui entre en k-ième */
-  const BX0=1290, BX1=1910, BY=560, FY=930;                 /* la bergerie : de BX0 à BX1, le mur du fond à partir de BY, la paille en FY */
+  const SM=1.3, PRE=[[690,720],[920,720],[1150,720],[805,930],[1035,930]], BERG=[[1690,930],[1450,930]], QUI=[4,2];   /* QUI[k] : le mouton qui entre en k-ième */
+  const BX0=1290, BX1=1870, BY=560, FY=930;                 /* la bergerie : de BX0 à BX1, le mur du fond à partir de BY, la paille en FY */
   const ZX=960, ZY=540, ZS=.62, BAR=[470,512];              /* Zoé derrière la barrière du pré ; les deux lisses */
-  const CX=[800,1240,1680], CW=420, CH=560, CY=600, SQ=.68;  /* les trois images du soir */
+  const CX=[800,1235,1670], CW=390, CH=740, CY=540, SQ=.9;   /* les trois images du soir (20/12, relecture 4 : plus hautes, moutons plus grands, en rangées de deux) */
   const IMG=[{coul:'#e03131',pre:2,berg:2},{coul:'#1c7ed6',pre:3,berg:3},{coul:'#fab005',pre:1,berg:4}];
   const K=kitMS({'00-accroche':10.221,'01-cinq':17.907,'02-quatre-un':12.747,'03-trois-deux':13.103,'04-question':13.617,'04b-reponse':22.005,'05-jeu':17.441},
     {pre:decorPre,soir:decorSoir,chambre:decorChambre},{'04-question':12.4});
@@ -49,11 +49,11 @@ FILMS['decomposer']=function(){
     const hy=ZY-372*ZS; c.fillStyle='#f4d58d'; c.strokeStyle='#b07d2b'; c.lineWidth=6; c.beginPath(); c.ellipse(ZX,hy,128*ZS*1.25,22,0,0,7); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(ZX-70*ZS*1.1,hy); c.quadraticCurveTo(ZX-70*ZS,hy-92*ZS,ZX,hy-96*ZS); c.quadraticCurveTo(ZX+70*ZS,hy-92*ZS,ZX+70*ZS*1.1,hy); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#e03131'; c.fillRect(ZX-70*ZS*1.08,hy-24,140*ZS*1.08,14); c.restore(); }
-  function decorPre(c){ ciel(c,480); nuageMS(c,560,120,.7); nuageMS(c,1400,90,.6); montagnes(c);
+  function decorPre(c){ ciel(c,480); nuageMS(c,330,120,.7); nuageMS(c,1400,90,.6); montagnes(c);
     const g=c.createLinearGradient(0,440,0,1080); g.addColorStop(0,'#8ce99a'); g.addColorStop(1,'#51cf66'); c.fillStyle=g; c.fillRect(0,440,1920,640);
     c.strokeStyle='#40c057'; c.lineWidth=4; for(let k=0;k<30;k++){ const x=40+(k*211)%1240, y=600+(k*83)%420; if(x>560&&x<1280&&y<960) continue; c.beginPath(); c.moveTo(x-8,y-12); c.lineTo(x,y); c.lineTo(x+8,y-12); c.stroke(); }
     zoe(c); barriere(c); bergerie(c); }
-  function decorSoir(c){ ciel(c,560,'#5f3dc4','#ffa94d'); c.fillStyle='#fff3bf'; c.beginPath(); c.arc(1780,110,44,0,7); c.fill(); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(1800,96,40,0,7); c.fill();
+  function decorSoir(c){ ciel(c,560,'#5f3dc4','#ffa94d'); c.fillStyle='#fff3bf'; c.beginPath(); c.arc(470,100,44,0,7); c.fill(); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(490,86,40,0,7); c.fill();   /* (relecture 4) la lune à gauche, loin des images */
     c.fillStyle='#6b7fa6'; for(const [x,w,h] of [[300,700,300],[1100,800,340],[1800,700,280]]){ c.beginPath(); c.moveTo(x-w/2,560); c.lineTo(x,560-h); c.lineTo(x+w/2,560); c.closePath(); c.fill(); }
     const g=c.createLinearGradient(0,540,0,1080); g.addColorStop(0,'#5c940d'); g.addColorStop(1,'#2b8a3e'); c.fillStyle=g; c.fillRect(0,540,1920,540); }
   function decorChambre(c){ chambreMS(c,{sol:600,fenetre:[1360,120,420,300]});
@@ -62,7 +62,7 @@ FILMS['decomposer']=function(){
     c.beginPath(); c.roundRect(640,470,44,360,12); c.fill(); c.stroke(); c.beginPath(); c.roundRect(1216,560,44,270,12); c.fill(); c.stroke(); c.beginPath(); c.roundRect(660,688,580,40,8); c.fill(); c.stroke();
     c.fillStyle='#a5d8ff'; c.strokeStyle='#1c7ed6'; c.beginPath(); c.roundRect(680,624,540,68,20); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.beginPath(); c.roundRect(696,586,104,44,20); c.fill(); c.stroke(); c.restore();
-    tapisMS(c,1600,900,318,92); }
+    tapisMS(c,1570,900,300,92); }
 
   /* ---------- un gros mouton blanc, de profil (tête à droite) : (x, yBas) = les pattes ; hauteur ≈ 122 s ; pas = il trotte ---------- */
   function mouton(c,x,yBas,s,{l=0,T=0,k=0,pas=0}={}){ if(l>0) lueurMS(c,x+6*s,yBas-64*s,120*s,96*s,l); c.save(); c.translate(x,yBas); c.scale(s,s);
@@ -80,18 +80,18 @@ FILMS['decomposer']=function(){
     const g=c.createLinearGradient(0,y0,0,y0+90); g.addColorStop(0,'#7048e8'); g.addColorStop(1,'#ffa94d'); c.fillStyle=g; c.fillRect(x0,y0,CW,90);
     c.fillStyle='#8ce99a'; c.fillRect(x0,y0+80,CW,CH-80);
     /* la bergerie en bas : un toit bas, le mur de planches, la paille */
-    const by=y0+300, fy=y0+CH-22; c.fillStyle='#c08552'; c.fillRect(x0+12,by,CW-24,fy-by); c.fillStyle='#ffd43b'; c.fillRect(x0+12,fy-14,CW-24,30);
+    const by=y0+400, fy=y0+CH-22; c.fillStyle='#c08552'; c.fillRect(x0+12,by,CW-24,fy-by); c.fillStyle='#ffd43b'; c.fillRect(x0+12,fy-14,CW-24,30);
     c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=5; c.beginPath(); c.moveTo(x0-4,by+6); c.lineTo(x,by-40); c.lineTo(x0+CW+4,by+6); c.closePath(); c.fill(); c.stroke(); c.restore();
-    const rang=n=>n===1?[0]:n===2?[-78,78]:[-128,0,128];
-    rang(pre).forEach((d,k)=>mouton(c,x+d-6,y0+238,SQ,{l:lp,k}));
-    const B=berg===4?[[-78,fy-118],[78,fy-118],[-78,fy-4],[78,fy-4]]:rang(berg).map(d=>[d,fy-4]);
-    B.forEach(([d,y],k)=>mouton(c,x+d-6,y,SQ,{l:lb,k:k+3}));
+    /* deux par rangée : celle du fond d'abord ; (d, y) = le décalage et les pattes */
+    const pl=(n,yb,ya)=>n===1?[[0,yb]]:n===2?[[-85,yb],[85,yb]]:n===3?[[-85,ya],[85,ya],[0,yb]]:[[-85,ya],[85,ya],[-85,yb],[85,yb]];
+    pl(pre,y0+340,y0+215).forEach(([d,y],k)=>mouton(c,x+d-6,y,SQ,{l:lp,k}));
+    pl(berg,fy-4,fy-134).forEach(([d,y],k)=>mouton(c,x+d-6,y,SQ,{l:lb,k:k+3}));
     c.save(); c.strokeStyle=coul; c.lineWidth=16; c.beginPath(); c.roundRect(x0,y0,CW,CH,34); c.stroke(); c.restore(); }
   const nb=(T,L)=>L.filter(t=>T>=t-.1).length;
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
-      const D=[[900,628,'ours',tLit],[1100,628,'lapin',tLit+.25],[1385,900,'elephant',tTapis],[1600,900,'chat',tTapis+.25],[1815,900,'ours',tTapis+.5]];
+      const D=[[900,628,'ours',tLit],[1100,628,'lapin',tLit+.25],[1380,900,'elephant',tTapis],[1570,900,'chat',tTapis+.25],[1760,900,'ours',tTapis+.5]];
       D.forEach(([x,y,ty,t],k)=>{ const u=entreE(T,t-.5,t+.2); if(u<=0) return; const l=k<2?luMS(T,tIci-.3,tLa-.4)*.9:luMS(T,tLa-.3,tBye)*.9; const [a,b]=volMA([x,y-160],[x,y],u,0);
         fond.save(); fond.globalAlpha=Math.min(1,u*1.5); doudouMA(fond,a,b,1.05,ty,{lueur:l}); fond.restore(); });
       K.nuit(T); return; }
