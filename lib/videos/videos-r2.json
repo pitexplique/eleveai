@@ -30372,5 +30372,50 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=motifs&microId=ps_motif_memoire&display=simple"
+ },
+ "margo-sr-cm2-completer-symetrie": {
+  "fichier": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-paysage-miniature.vignette.webp",
+  "titre": "Le robot de la réalisatrice : compléter une figure par symétrie — Ti Margo — épisode 98 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_completer&display=simple"
+ },
+ "margo-sr-cm2-completer-symetrie-short": {
+  "fichier": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-short.mp4",
+  "poster": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/98-cm2-completer-symetrie/eleveai-maths-margo-sr-cm2-completer-symetrie-short-miniature.vignette.webp",
+  "titre": "Le terrain de foot : compléter une figure par symétrie — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_completer&display=simple"
+ },
+ "margo-sr-cm2-symetrie-defi": {
+  "fichier": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-paysage-miniature.vignette.webp",
+  "titre": "Les sculptures de la sculptrice : un défi de symétrie — Ti Margo — épisode 101 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_defi&display=simple"
+ },
+ "margo-sr-cm2-symetrie-defi-short": {
+  "fichier": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/101-cm2-symetrie-defi/eleveai-maths-margo-sr-cm2-symetrie-defi-short-miniature.vignette.webp",
+  "titre": "Le flocon de neige : un défi de symétrie — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=symetrie&microId=symetrie_defi&display=simple"
+ },
+ "margo-sr-cm2-cases-quadrillage-short": {
+  "fichier": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-short.mp4",
+  "poster": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/102-cm2-cases-quadrillage/eleveai-maths-margo-sr-cm2-cases-quadrillage-short-miniature.vignette.webp",
+  "titre": "L'échiquier : se repérer sur un quadrillage — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple"
  }
 }

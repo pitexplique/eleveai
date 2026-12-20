@@ -12465,5 +12465,80 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sr-cm2-completer-symetrie-short": {
+    "question": [
+      "Un but collé",
+      "au bord gauche :"
+    ],
+    "accroche": "ET L'AUTRE BUT ?",
+    "calcul": [
+      [
+        "au milieu ?",
+        "jaune",
+        85
+      ],
+      [
+        "juste à droite de l'axe ?",
+        "jaune",
+        85
+      ],
+      [
+        "collé au bord droit ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-symetrie-defi-short": {
+    "question": [
+      "Le flocon :",
+      "6 branches pareilles"
+    ],
+    "accroche": "COMBIEN D'AXES ?",
+    "calcul": [
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sr-cm2-cases-quadrillage-short": {
+    "question": [
+      "L'échiquier :",
+      "la case du cavalier"
+    ],
+    "accroche": "SON NOM ?",
+    "calcul": [
+      [
+        "1g ?",
+        "jaune",
+        110
+      ],
+      [
+        "g1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "h1 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
