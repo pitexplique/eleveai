@@ -30777,5 +30777,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=reperage&microId=reperage_defi&display=simple"
+ },
+ "margo-ad-cm2-instructions": {
+  "fichier": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-paysage-miniature.vignette.webp",
+  "titre": "L'échauffement du professeur de sport : suivre des instructions — Ti Margo — épisode 113 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple"
  }
 }
