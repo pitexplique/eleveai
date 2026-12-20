@@ -149,7 +149,7 @@ FILMS['proprietes-symetrie']=function(outils){
       [`<span class="deux">12 m sous l'eau</span>`,`<span class="deux">24 m sous l'eau</span>`,`<span class="deux">6 m sous l'eau</span>`],
       [phraseE(`même distance`,[p1('même'),p1('distance')]),phraseE(`de l'axe :`,[p1('de'),p1("l'axe"),p1("l'axe")]), /* corr-3b : « l'axe : » n'est plus seul sur sa ligne */phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres'),p1('mètres'),p1('mètres')])]),
     question('05-question','05b-reponse','B',[phraseE('Dans le reflet,',[n2('Dans'),n2('le'),n2('reflet')]),phraseE(`que garde la symétrie${NBSP}?`,[n2('que'),n2('garde'),n2('garde'),n2('garde')])],
-      [`<span class="deux">le haut reste${NBSP}en${NBSP}haut</span>`,`<span class="deux">les longueurs et${NBSP}les${NBSP}angles</span>`,`<span class="deux">rien, tout${NBSP}est${NBSP}changé</span>`], /* corr-3b : plus de mot seul sur sa ligne */
+      [`<span class="deux">le haut reste${NBSP}en${NBSP}haut</span>`,`<span class="deux">les longueurs et${NBSP}les${NBSP}angles</span>`,`<span class="deux">rien,${NBSP}tout est${NBSP}changé</span>`], /* corr-3b : plus de mot seul sur sa ligne */
       [phraseE('les longueurs',[p2('Les'),p2('longueurs')]),phraseE('et les angles',[p2('et'),p2('les',2),p2('angles')]),phraseE('mais le reflet',[p2('Mais'),p2('le'),p2('reflet')]),phraseE(`est à l'envers`,[p2('est'),p2('à'),p2("l'envers")])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Où est<br>le reflet&nbsp;?');
