@@ -52,7 +52,7 @@ FILMS['motif-cache']=function(outils){
     c.strokeStyle='#a0410d'; c.lineWidth=4; c.beginPath(); c.moveTo(0,-228); c.quadraticCurveTo(-12,-214,-22,-220); c.moveTo(0,-228); c.quadraticCurveTo(12,-214,22,-220); c.stroke(); c.restore(); }
   /* le saut du chat, d'un point à l'autre */
   function chatVole(c,[x0,y0],[x1,y1],u,l){ const v=douxE(u); chat(c,x0+(x1-x0)*v,y0+(y1-y0)*v-200*Math.sin(Math.PI*v),l,.95); }
-  function couverture(c,x,y,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(x,y-260*(1-v)); c.globalAlpha=Math.min(1,u*2); c.fillStyle='#748ffc'; c.strokeStyle='#364fc7'; c.lineWidth=7;
+  function couverture(c,x,y,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(x,y-260*(1-v)); c.scale(.85,1); c.globalAlpha=Math.min(1,u*2); c.fillStyle='#748ffc';  /* .85 : loin du coussin voisin */ c.strokeStyle='#364fc7'; c.lineWidth=7;
     c.beginPath(); c.moveTo(-135,-120); c.quadraticCurveTo(0,-170,135,-120); c.lineTo(150,130); c.quadraticCurveTo(0,110,-150,130); c.closePath(); c.fill(); c.stroke(); c.save(); c.clip();
     c.fillStyle='rgba(255,255,255,.35)'; for(let k=-150;k<160;k+=70){ c.beginPath(); c.arc(k,-20,16,0,7); c.fill(); c.beginPath(); c.arc(k+35,60,16,0,7); c.fill(); } c.restore(); c.restore(); }
 
