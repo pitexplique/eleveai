@@ -19,8 +19,8 @@ FILMS['sonore']=function(){
 
   /* ---------- décors ---------- */
   function mur(c){ c.fillStyle='#f4effc'; c.fillRect(0,0,1920,SOLR); c.fillStyle='rgba(177,151,252,.16)'; for(let x=30;x<1920;x+=170) c.fillRect(x,0,84,SOLR); plancherMS(c,SOLR); }
-  function decorSalle(c){ mur(c); fenetreMS(c,60,60,360,300); tapisMS(c,RX,930,330,90,'#ffe8cc','#e8590c'); }
-  function decorJeu(c){ mur(c); fenetreMS(c,60,60,360,300); tapisMS(c,RX+40,950,300,80,'#ffe8cc','#e8590c');
+  function decorSalle(c){ mur(c); fenetreMS(c,70,36,300,250); tapisMS(c,RX,930,240,84,'#ffe8cc','#e8590c'); }  /* relecture 4 : fenêtre plus petite (loin de la tête de Ti Margo), tapis entier */
+  function decorJeu(c){ mur(c); fenetreMS(c,70,36,300,250); tapisMS(c,RX+30,950,220,76,'#ffe8cc','#e8590c');
     /* la table de la cuisine */
     c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; for(const x of [760,1300]){ c.beginPath(); c.roundRect(x,740,44,220,8); c.fill(); c.stroke(); }
     c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(680,700,720,56,12); c.fill(); c.stroke(); c.restore(); }
@@ -46,7 +46,13 @@ FILMS['sonore']=function(){
   /* ---------- Rita, la musicienne, assise derrière son tambour ; ses mains tapent à chaque « boum » ---------- */
   const leve=T=>{ let u=0; for(const t of BOUMS){ const d=t-T; if(d>0&&d<.42) u=Math.max(u,Math.sin(Math.PI*d/.42)); } return u; };
   const vibre=T=>{ let v=0; for(const t of BOUMS){ const d=T-t; if(d>=0&&d<.55) v=Math.max(v,1-d/.55); } return v; };
+  /* relecture 4 : dans le jeu, Rita est assise sur un tabouret en bois (posé sur le tapis) */
+  function tabouret(c,x,y,s){ c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=6;
+    for(const d of [-1,1]){ c.beginPath(); c.moveTo(x+d*s*112,y+s*40); c.lineTo(x+d*s*160,y+s*252); c.lineTo(x+d*s*124,y+s*252); c.lineTo(x+d*s*84,y+s*40); c.closePath(); c.fill(); c.stroke(); }
+    c.beginPath(); c.roundRect(x-s*130,y+s*150,s*260,s*20,6); c.fill(); c.stroke();
+    c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(x-s*165,y-s*2,s*330,s*46,14); c.fill(); c.stroke(); c.restore(); }
   function rita(c,T,{jeu=false,salut=0}={}){ const s=RS, x=jeu?RX+60:RX, y=jeu?RY+20:RY;
+    if(jeu) tabouret(c,x,y,s);
     personneMS(c,x,y,s,{coul:'#7048e8',peau:'#8d5a35',chev:'#2a1c14',coupe:'boucles',assis:true,pantalon:'#343a40'});
     /* un foulard orange dans les cheveux */
     c.save(); c.fillStyle='#ff922b'; c.strokeStyle='#c2410c'; c.lineWidth=4; c.beginPath(); c.ellipse(x,y-s*392,s*92,s*20,0,Math.PI,0); c.fill(); c.stroke(); c.restore();
