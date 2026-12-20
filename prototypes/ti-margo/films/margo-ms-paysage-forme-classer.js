@@ -18,7 +18,7 @@ FILMS['forme-classer']=function(){
 
   /* ---------- décors ---------- */
   function decorClasse(c){ c.fillStyle='#e3f2e1'; c.fillRect(0,0,1920,SOLC); c.fillStyle='rgba(120,180,120,.16)'; for(let x=30;x<1920;x+=150) c.fillRect(x,0,75,SOLC);
-    fenetreMS(c,1540,30,320,250);
+    fenetreMS(c,1540,20,320,236);   /* relecture 4 : un peu plus haute, cachée en entier par le titre et le bandeau de la miniature */
     /* une étagère à livres, un pot de fleurs */
     c.fillStyle='#b5793f'; c.strokeStyle='#7c4f24'; c.lineWidth=5; c.beginPath(); c.roundRect(640,190,420,22,6); c.fill(); c.stroke();
     [['#e599a6',110],['#9cc8e8',130],['#f5c46b',100],['#a9d8a4',122],['#c5b3e6',108]].forEach(([k,h],i)=>{ c.fillStyle=k; c.strokeStyle='#5b4a3a'; c.lineWidth=4; c.beginPath(); c.roundRect(670+i*44,190-h,38,h,5); c.fill(); c.stroke(); });
@@ -85,21 +85,22 @@ FILMS['forme-classer']=function(){
 
   /* le coussin de la question : un triangle jaune, penché */
   function etatQ(T){ const z=entreE(T,tVoiciQ-.4,tVoiciQ+.3); let x=1270, y=480, s=140, a=.5;
-    if(T>=r){ a=.5*(1-douxE(entreE(T,tMaisR+.2,tMaisR+1.4))); const u=douxE(entreE(T,tPanierR-.8,tPanierR+.4)), [x1,y1]=place(2,0,'tri',SB,140);
+    if(T>=r){ a=.5*(1-douxE(entreE(T,tMaisR+.2,tMaisR+1.4))); const u=douxE(entreE(T,tPanierR-.8,tPanierR+.4)), [x1,y1]=place(2,0,'tri',SB,30);   /* relecture 4 : au fond du panier, entre les deux triangles (plus en équilibre dessus) */
       x+=(x1-x)*u; y+=(y1-y)*u-Math.sin(Math.PI*u)*140; s+=(SB-s)*u; }
     return {x,y,s,a,z,range:T>=r&&T>=tPanierR+.4}; }
 
   function dessiner(T){
-    if(T>=j){ K.debut('maison'); const zr=entreE(T,tRondsJ-.5,tRondsJ+.1), zc=entreE(T,tCarresJ-.5,tCarresJ+.1), lt=luMS(T,tTas-.3,tBye-.3)*.8;
+    /* relecture 4 : les deux tas sont là dès le début du jeu (plus de décor vide) ; chacun s'allume quand on le nomme */
+    if(T>=j){ K.debut('maison'); const zr=entreE(T,j+.2,j+.8), zc=entreE(T,j+.4,j+1), lt0=luMS(T,tTas-.3,tBye-.3)*.8;
       const disque=(x,y,rr,k,b,f)=>{ fond.fillStyle=k; fond.strokeStyle=b; fond.lineWidth=7; fond.beginPath(); fond.arc(x,y,rr,0,7); fond.fill(); fond.stroke(); f&&f(x,y,rr); };
       const carre=(x,y,h,a,k,b,f)=>{ fond.save(); fond.translate(x,y); fond.rotate(a); fond.fillStyle=k; fond.strokeStyle=b; fond.lineWidth=7; fond.lineJoin='round'; fond.beginPath(); fond.roundRect(-h,-h,2*h,2*h,10); fond.fill(); fond.stroke(); f&&f(h); fond.restore(); };
-      if(zr>0){ fond.save(); fond.globalAlpha=zr; if(lt>0) lueurMS(fond,990,870,300,230,lt);
+      if(zr>0){ const lt=Math.max(lt0,luMS(T,tRondsJ-.3,tRondsJ+1.4)*.75); fond.save(); fond.globalAlpha=zr; if(lt>0) lueurMS(fond,990,870,300,230,lt);
         /* le tas des objets tout ronds : une assiette, un couvercle dessus, un dessous de verre */
         disque(960,880,160,'#fff','#4dabf7',(x,y,rr)=>{ fond.strokeStyle='#a5d8ff'; fond.lineWidth=10; fond.beginPath(); fond.arc(x,y,rr*.7,0,7); fond.stroke(); });
         disque(1030,850,100,'#adb5bd','#495057',(x,y)=>{ fond.fillStyle='#495057'; fond.beginPath(); fond.arc(x,y,22,0,7); fond.fill(); });
         disque(905,800,58,'#e8590c','#a33d08',(x,y)=>{ fond.fillStyle='#ffa94d'; fond.beginPath(); fond.arc(x,y,32,0,7); fond.fill(); });
         fond.restore(); }
-      if(zc>0){ fond.save(); fond.globalAlpha=zc; if(lt>0) lueurMS(fond,1580,870,300,230,lt);
+      if(zc>0){ const lt=Math.max(lt0,luMS(T,tCarresJ-.3,tCarresJ+1.4)*.75); fond.save(); fond.globalAlpha=zc; if(lt>0) lueurMS(fond,1580,870,300,230,lt);
         /* le tas des objets carrés : un livre, une serviette pliée dessus, une petite boîte */
         carre(1580,880,150,.04,'#7950f2','#4c2fa8',h=>{ fond.fillStyle='#5f3dc4'; fond.fillRect(-h+5,-h+5,34,2*h-10); });
         carre(1620,850,100,-.12,'#ffe066','#c99a00',h=>{ fond.strokeStyle='#c99a00'; fond.lineWidth=5; fond.beginPath(); fond.moveTo(-h,-h); fond.lineTo(h,h); fond.stroke(); });
@@ -117,18 +118,20 @@ FILMS['forme-classer']=function(){
     for(let b=0;b<3;b++) panierFond(fond,PX[b],Math.max(pale,lp[b]));
     /* les coussins rangés, derrière le devant des paniers ; le reste après */
     const E=C.map(o=>etat(o,T)), Q=T>=q?etatQ(T):null;
-    C.forEach((o,k)=>{ if(E[k].range) coussin(fond,o.f,E[k].x,E[k].y,E[k].s,o.k,{a:E[k].a,...lum(k,T)}); });
+    const dessQ=()=>{ fond.save(); fond.globalAlpha=Q.z; const lq=R?0:Math.max(luMS(T,tVoiciQ-.3,tVoiciQ+1.4)*.6,luMS(T,tFormeQ-.4,tFormeQ+1.2)*.8);
+      const cotes=R?unAun(T,3,tTroisR-.1,1e9,.3):[], pointes=R?unAun(T,3,tTroisR2-.1,tPanierR-.4,.3):[];
+      coussin(fond,'tri',Q.x,Q.y,Q.s,'jaune',{a:Q.a,l:lq,cotes,pointes}); fond.restore(); };
+    /* à la réponse, le coussin jaune passe derrière les coussins rangés : il se glisse au fond du panier sans saut de plan */
     if(Q&&Q.range) coussin(fond,'tri',Q.x,Q.y,Q.s,'jaune',{cotes:[1,1,1].map(v=>v*luMS(T,tTroisR-.1,K.fin('03b-reponse'))),l:luMS(T,tPanierR-.3)*.6});
+    else if(Q&&R&&Q.z>0) dessQ();
+    C.forEach((o,k)=>{ if(E[k].range) coussin(fond,o.f,E[k].x,E[k].y,E[k].s,o.k,{a:E[k].a,...lum(k,T)}); });
     for(let b=0;b<3;b++) panierDevant(fond,PX[b],b===2?halo:0);
     C.forEach((o,k)=>{ if(!E[k].range) coussin(fond,o.f,E[k].x,E[k].y,E[k].s,o.k,{a:E[k].a,...lum(k,T)}); });
-    if(Q&&!Q.range&&Q.z>0){ fond.save(); fond.globalAlpha=Q.z;
-      const lq=R?0:Math.max(luMS(T,tVoiciQ-.3,tVoiciQ+1.4)*.6,luMS(T,tFormeQ-.4,tFormeQ+1.2)*.8);
-      const cotes=R?unAun(T,3,tTroisR-.1,1e9,.3):[], pointes=R?unAun(T,3,tTroisR2-.1,tPanierR-.4,.3):[];
-      coussin(fond,'tri',Q.x,Q.y,Q.s,'jaune',{a:Q.a,l:lq,cotes,pointes}); fond.restore(); }
+    if(Q&&!R&&Q.z>0) dessQ();
     if(T<acc+3.5) ceintureMS(fond,1270,150,.7);
     K.nuit(T); }
 
-  miniMS(tTroisR2+1.0,'Je range par <span style="color:#e8590c">forme</span> !',{x:560,w:1320,y:24,fs:84,bas:830,px:560,pw:1320});
+  miniMS(tTroisR2+1.0,'Je range par <span style="color:#e8590c">forme</span> !',{x:560,w:1320,y:14,fs:100,bas:817,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.y=0; scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
