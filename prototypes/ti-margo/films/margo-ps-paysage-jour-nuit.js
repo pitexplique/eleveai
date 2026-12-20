@@ -28,7 +28,7 @@ FILMS['jour-nuit']=function(outils){
     c.fillStyle='#fff3bf'; c.beginPath(); c.arc(x,y,R,0,7); c.fill(); c.shadowBlur=0; c.fillStyle='rgba(230,200,120,.45)';
     for(const [a,b,r] of [[-.35,-.2,.2],[.3,.25,.16],[.1,-.45,.11],[-.15,.45,.12]]){ c.beginPath(); c.arc(x+a*R,y+b*R,r*R,0,7); c.fill(); } c.restore(); }
   function etoiles(c,pts,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.fillStyle='#fff9db'; for(const [x,y,r] of pts){ c.beginPath(); for(let k=0;k<10;k++){ const a=k*Math.PI/5-Math.PI/2, rr=k%2?r*.45:r; c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); } c.closePath(); c.fill(); } c.restore(); }
-  const ETO=[[300,90,16],[560,160,12],[820,70,18],[1040,190,12],[1250,90,15],[1450,230,11],[1820,330,14],[700,300,10]];
+  const ETO=[[300,90,16],[470,190,12],[820,70,18],[1040,190,12],[1250,90,15],[1450,230,11],[1820,330,14],[700,300,10]];
   /* une maison de la rue : x gauche, largeur, haut du mur, couleur du mur, du toit ; fen = la fenêtre allumée la nuit */
   function maison(c,x,w,y,mur,toit,porte){ c.fillStyle=mur; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=5; c.fillRect(x,y,w,800-y); c.strokeRect(x,y,w,800-y);
     c.fillStyle=toit; c.beginPath(); c.moveTo(x-30,y); c.lineTo(x+w/2,y-150); c.lineTo(x+w+30,y); c.closePath(); c.fill(); c.stroke();
@@ -47,7 +47,7 @@ FILMS['jour-nuit']=function(outils){
     c.fillStyle='#212529'; for(const sx of [-1,1]){ c.beginPath(); c.arc(sx*20,-290,6,0,7); c.fill(); }
     c.strokeStyle='#c92a2a'; c.lineWidth=5; c.beginPath(); c.arc(0,-272,16,.3,Math.PI-.3); c.stroke(); c.lineCap='butt'; c.restore(); }
   /* la rue entière ; u = nuit (0 → 1), on = les lampes allumées, enf = les enfants et l'oiseau */
-  function rue(c,T,u,on,enf,lS=0,lL=0){ ciel(c,0,0,1920,800,u); soleil(c,1650,170,95,1-u,lS);
+  function rue(c,T,u,on,enf,lS=0,lL=0){ ciel(c,0,0,1920,800,u); soleil(c,1720,170,95,1-u,lS);
     c.fillStyle='#69db7c'; c.fillRect(0,740,1920,60);
     maison(c,60,430,430,'#ffe8cc','#e8590c',true); maison(c,720,380,470,'#d3f9d8','#c92a2a',false); maison(c,1380,420,450,'#fff3bf','#1c7ed6',false);
     lampadaire(c,1190,on);
@@ -58,7 +58,7 @@ FILMS['jour-nuit']=function(outils){
       c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=4; c.beginPath(); c.ellipse(910,318,34,24,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.arc(938,300,16,0,7); c.fill(); c.stroke();
       c.fillStyle='#fab005'; c.beginPath(); c.moveTo(952,298); c.lineTo(970,304); c.lineTo(952,308); c.fill(); c.fillStyle='#000'; c.beginPath(); c.arc(942,296,3,0,7); c.fill();
       c.strokeStyle='#1864ab'; c.lineWidth=5; for(const k of [0,1]){ const d=(T*1.3+k*.5)%1; c.globalAlpha=enf*(1-d); c.beginPath(); c.arc(985+30*d+k*20,270-50*d,9,0,7); c.stroke(); c.beginPath(); c.moveTo(994+30*d+k*20,270-50*d); c.lineTo(994+30*d+k*20,236-50*d); c.stroke(); } c.restore(); }
-    if(u>0){ c.fillStyle=`rgba(16,28,72,${.42*u})`; c.fillRect(0,0,1920,1080); lune(c,1650,170,90,u,lL); etoiles(c,ETO,u);
+    if(u>0){ c.fillStyle=`rgba(16,28,72,${.42*u})`; c.fillRect(0,0,1920,1080); lune(c,1720,170,90,u,lL); etoiles(c,ETO,u);
       if(on>0){ c.save(); c.globalAlpha=on; const g=c.createRadialGradient(1265,450,10,1265,560,420); g.addColorStop(0,'rgba(255,236,153,.75)'); g.addColorStop(1,'rgba(255,236,153,0)'); c.fillStyle=g; c.beginPath(); c.moveTo(1235,440); c.lineTo(1300,440); c.lineTo(1500,800); c.lineTo(1030,800); c.closePath(); c.fill();
         lampadaire(c,1190,on); c.fillStyle='#ffe066'; c.fillRect(796,530,76,76); c.fillStyle='rgba(255,224,102,.35)'; c.fillRect(780,514,108,108); c.restore(); } } }
 
