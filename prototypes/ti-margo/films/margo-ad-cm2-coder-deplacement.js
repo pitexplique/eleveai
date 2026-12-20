@@ -95,27 +95,27 @@ FILMS['coder-deplacement']=function(outils){
   const finTitre=m0('fourmi')-.08, tB=lettre('01b-reponse','B');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
-  const K=103, X0=219, Y0=90, /* corr-3 (20/12) : quadrillage plus petit, les étiquettes du bas passent dessous */ cx=i=>X0+i*K+K/2, cy=j=>Y0+j*K+K/2;
+  const K=100, X0=228, Y0=90, /* corr-3 (20/12) : quadrillage plus petit, les étiquettes du bas passent dessous ; corr-3b : encore un peu plus petit */ cx=i=>X0+i*K+K/2, cy=j=>Y0+j*K+K/2;
   function sol(c){ c.fillStyle='#ced4da'; c.fillRect(0,0,1056,720); grilleAD115(c,X0,Y0,6,5,K,{trait:'#868e96',fond:'#f1f3f5',lw:5}); }
-  function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD115(c,T,t,txt,x,y,taille,coul,o);
+  function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD115(c,T,t,txt,x,y,taille,coul,o), cartes=(L,xc,y,taille,coul,gap=14)=>{ /* corr-3b (20/12) : cartes du code à écart égal */ const w=L.map(([,s])=>texteAD115(c,s,0,0,taille,'','',false)+taille*.8), tot=w.reduce((a,b)=>a+b,0)+gap*(L.length-1); let x=xc-tot/2; L.forEach(([t,s],i)=>{ et(t,s,x+w[i]/2,y,taille,coul); x+=w[i]+gap; }); };
     sol(c);
     if(T<q){ if(T>=m0('fourmilière')) fourmiliereAD115(c,cx(2),cy(1),K); fourmiAD115(c,cx(4),cy(4),1.35,-.3+.15*Math.sin(T*3));
       et(m0('fourmi'),`une fourmi et sa miette`,528,50,44,BLEU,{maxW:900}); if(T>=m0('dalle')) et(m0('dalle'),`de dalle en dalle`,528,670,42,VERT,{maxW:900}); tab.maj(); return; }
     fourmiliereAD115(c,cx(2),cy(1),K);
     if(T<com){ const rep=T>=r;
       if(!rep){ fourmiAD115(c,cx(4),cy(4),1.35,0); et(mq('gauche'),`2 dalles à gauche`,300,45,40,BLEU,{maxW:520}); if(T>=mq('haut')) et(mq('haut'),`et 3 en haut`,760,45,40,BLEU,{maxW:420});
-        et(mq('code'),`quel code${NBSP}?`,528,668,46,ROSE,{lueur:1}); }
+        et(mq('code'),`quel code${NBSP}?`,528,658,44,ROSE,{lueur:1}); /* corr-3b : étiquettes du bas remontées, halo loin du cadre */ }
       else { const a1=mr('Deux'), b1=mr('gauche'), a2=mr('trois'), b2=mr('haut'), k1=pr(T,a1,b1-a1+.2), k2=pr(T,a2,b2-a2+.3);
         if(k1>0) cheminAD115(c,[[cx(4),cy(4)],[cx(4)-2*K*k1,cy(4)]],ORANGE,10,1); if(k2>0) cheminAD115(c,[[cx(2),cy(4)],[cx(2),cy(4)-3*K*k2]],ORANGE,10,1);
         fourmiAD115(c,cx(4)-2*K*k1,cy(4)-3*K*k2,1.35,k2>0?0:-Math.PI/2);
-        const code=[[a1,'←'],[a1+(b1-a1)/2,'←'],[a2,'↑'],[a2+(b2-a2)/3,'↑'],[b2,'↑']]; code.forEach(([t,s],i)=>{ if(T>=t) et(t,s,370+i*80,42,44,ORANGE); });
-        if(T>=mr('maison')) et(mr('maison'),`la miette est à la maison${NBSP}!`,528,668,44,VERT,{lueur:1,fond:'#fff',maxW:900}); }
+        const code=[[a1,'←'],[a1+(b1-a1)/2,'←'],[a2,'↑'],[a2+(b2-a2)/3,'↑'],[b2,'↑']]; cartes(code,528,42,44,ORANGE);
+        if(T>=mr('maison')) et(mr('maison'),`la miette est à la maison${NBSP}!`,528,658,44,VERT,{lueur:1,fond:'#fff',maxW:900}); }
       tab.maj(); return; }
     c.fillStyle='rgba(255,255,255,.45)'; c.fillRect(0,0,1056,720); if(T>=mc('autre')) cheminAD115(c,[[cx(4),cy(4)],[cx(4),cy(1)],[cx(2),cy(1)]],'#e8590c',7,pr(T,mc('autre'),1.2),1); fourmiAD115(c,cx(4),cy(4),1.35,0); et(com,`À${NBSP}toi${NBSP}!`,528,44,48,ORANGE); /* corr-3 : un autre chemin en pointillés (script) */
-    et(mc('autre'),`un autre code${NBSP}?`,528,670,48,ROSE,{lueur:1,maxW:900});
+    et(mc('autre'),`un autre code${NBSP}?`,528,658,44,ROSE,{lueur:1,maxW:900});
     tab.maj();
   }
-  const phraseQ=[phraseE(`La fourmilière est 2 dalles à gauche et 3 en haut.`,[mq('La'),mq('fourmilière'),mq('est'),mq('deux'),mq('dalles'),mq('à'),mq('gauche'),mq('et'),mq('trois'),mq('en'),mq('haut')]),phraseE(`Quel code pour la fourmi${NBSP}?`,[mq('Quel'),mq('code'),mq('pour'),mq('la',2),mq('fourmi')])];
+  const phraseQ=[phraseE(`La fourmilière est 2 dalles à gauche et 3${NBSP}en${NBSP}haut.`,[mq('La'),mq('fourmilière'),mq('est'),mq('deux'),mq('dalles'),mq('à'),mq('gauche'),mq('et'),mq('trois')]),phraseE(`Quel code pour${NBSP}la${NBSP}fourmi${NBSP}?`,[mq('Quel'),mq('code'),mq('pour')])];
   const rep=[phraseE(`← ← puis ↑ ↑ ↑`,[mr('Deux'),mr('gauche'),mr('puis'),mr('trois'),mr('trois'),mr('haut')])];
   poserMiniature(outils,q-.3,`Quel code${NBSP}?`,ardoiseMini([["la fourmi et sa miette","#f8f9fa"],["→ ↑ ← ↓","#ffd43b"]]));
   const tRepC=mc('Réponds');
