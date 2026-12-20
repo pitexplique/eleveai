@@ -17,27 +17,31 @@ FILMS['un-de-plus']=function(outils){
   /* une tour de n cubes posée sur l'étagère ; lum(k) = la lumière du cube k (0 = en bas) */
   const yC=(k,s=S)=>BASE-s/2-k*(s+3);
   function tour(c,x,n,coul,{s=S,lum=()=>0,lueur=0}={}){ if(lueur>0) haloMS(c,cc=>cc.roundRect(x-s/2-10,yC(n-1,s)-s/2-10,s+20,n*(s+3)+14,18),lueur);
-    for(let k=0;k<n;k++){ const l=lum(k); if(l>0) lueurMS(c,x,yC(k,s),s*.85,s*.85,l); cubeMA(c,x,yC(k,s),s,coul); } }
+    for(let k=0;k<n;k++){ const l=lum(k); if(l>0) lueurMS(c,x,yC(k,s),s*.85,s*.85,l); } for(let k=0;k<n;k++) cubeMA(c,x,yC(k,s),s,coul); }   /* toutes les lueurs d'abord : aucune ne voile un cube */
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ const z=entreE(T,tEmpile-.4,tEmpile+.2); if(z>0){ fond.save(); fond.globalAlpha=z; tour(fond,540,4,'#fd7e14',{s:150,lum:()=>luMS(T,tCombien-.3,tBye)*.5}); fond.restore(); }
-      const u=entreE(T,tPoseJ-.4,tPoseJ+.6); if(u>0){ const [x,y]=volMA([880,yC(4,150)-250],[540,yC(4,150)],u,80); cubeMA(fond,x,y,150,'#fd7e14'); lueurMS(fond,x,y,120,120,luMS(T,tCombien-.3,tBye)*.5); }
+    if(T>=jeu){ const z=entreE(T,tEmpile-.4,tEmpile+.2), u=entreE(T,tPoseJ-.4,tPoseJ+.6), [x5,y5]=volMA([880,yC(4,150)-250],[540,yC(4,150)],u,80); if(u>0) lueurMS(fond,x5,y5,120,120,luMS(T,tCombien-.3,tBye)*.5);
+      if(z>0){ fond.save(); fond.globalAlpha=z; tour(fond,540,4,'#fd7e14',{s:150,lum:()=>luMS(T,tCombien-.3,tBye)*.5}); fond.restore(); }
+      if(u>0){ cubeMA(fond,x5,y5,150,'#fd7e14'); if(u<1) mainMA(dev,x5+40,y5-81,1,1); }
       K.nuit(T); return; }
     if(T<q){ /* la tour de trois gros cubes, puis le quatrième */
       const s=window.MINI?150:170, z=entreE(T,tTour-.4,tTour+.2); if(z<=0){ K.nuit(T); return; }
+      const u=entreE(T,tPose-.2,tEncore+.2), [x4,y4]=volMA([880,yC(3,s)-240],[540,yC(3,s)],u,60); if(T>=tPose-.2) lueurMS(fond,x4,y4,s*.9,s*.9,Math.max(luMS(T,tEncore-.3,tEncore+1)*.9,luMS(T,tQuatre-.3,tQuatre+1.4)*.6,luMS(T,tQuatre2-.3)*.5));
       fond.save(); fond.globalAlpha=z; tour(fond,540,3,'#7950f2',{s,lum:k=>Math.max(luMS(T,tTrois-.3,tPose-.3)*.7,luMS(T,tQuatre-.3,tQuatre+1.4)*.6,luMS(T,tQuatre2-.3)*.5)}); fond.restore();
-      const u=entreE(T,tPose-.2,tEncore+.2); if(T>=tPose-.2){ const [x,y]=volMA([880,yC(3,s)-240],[540,yC(3,s)],u,60); lueurMS(fond,x,y,s*.9,s*.9,Math.max(luMS(T,tEncore-.3,tEncore+1)*.9,luMS(T,tQuatre-.3,tQuatre+1.4)*.6,luMS(T,tQuatre2-.3)*.5)); cubeMA(fond,x,y,s,'#7950f2'); if(u<1) mainMA(dev,x+40,y-s/2-6,1,1); }
-      if(T<tTour+2) ceintureMS(fond,540,240,.7);
+      if(T>=tPose-.2){ cubeMA(fond,x4,y4,s,'#7950f2'); if(u<1) mainMA(dev,x4+40,y4-s/2-6,1,1); }
+      if(T<tTour+2) ceintureMS(fond,540,300,.7);
       K.nuit(T); return; }
     const R=T>=r;
+    /* le halo de la tour violette (cinq cubes) se peint AVANT les tours, pour ne pas voiler les cubes (relecture 4) */
+    if(R) haloMS(fond,cc=>cc.roundRect(TX[0]-S/2-10,yC(4)-S/2-10,S+20,5*(S+3)+14,18),luMS(T,tJaune-.3));
+    /* le cube de plus, tenu au-dessus de la tour violette ; il se pose au « encore un » ; sa lueur passe sous les tours (ne voile pas le cube du dessous) */
+    const u=R?entreE(T,tEncoreR-.3,tEncoreR+.4):0, y=yC(4)-100*(1-douxE(u)), l=R?Math.max(luMS(T,tEncoreR-.3,tCinq+1.2),luMS(T,tJaune-.3)*.8):luMS(T,tPoseQ-.3,tQuelle)*.7;
+    lueurMS(fond,TX[0],y,S*.85,S*.85,l);
     TOURS.forEach(([co,n],i)=>{ const lu=R&&(i===3)?luMS(T,tJaune-.3):0, pa=!R&&i>0?luMS(T,tQuelle-.3+i*.25)*.7:0;
       if(pa>0) haloMS(fond,cc=>cc.roundRect(TX[i]-S/2-10,yC(n-1)-S/2-10,S+20,n*(S+3)+14,18),pa,{pale:true});
       tour(fond,TX[i],n,co,{lueur:lu,lum:i===0?(k=>luMS(T,tQuatreQ-.3,tQuatreQ+1.2)*.6):()=>0}); });
-    /* le cube de plus, tenu au-dessus de la tour violette ; il se pose au « encore un » */
-    const u=R?entreE(T,tEncoreR-.3,tEncoreR+.4):0, y=yC(4)-140*(1-douxE(u)), l=R?Math.max(luMS(T,tEncoreR-.3,tCinq+1.2),luMS(T,tJaune-.3)*.8):luMS(T,tPoseQ-.3,tQuelle)*.7;
-    if(R) haloMS(fond,cc=>cc.roundRect(TX[0]-S/2-10,yC(4)-S/2-10,S+20,5*(S+3)+14,18),luMS(T,tJaune-.3));
-    lueurMS(fond,TX[0],y,S*.85,S*.85,l); cubeMA(fond,TX[0],y,S,'#7950f2'); if(u<1) mainMA(dev,TX[0]+36,y-S/2-6,.9,1);
-    if(R&&T>=tCinq2-.3){ fond.save(); fond.strokeStyle='#f59f00'; fond.lineWidth=8; fond.setLineDash([22,14]); fond.globalAlpha=luMS(T,tCinq2-.3); fond.beginPath(); fond.moveTo(TX[0]-70,yC(4)-S/2-8); fond.lineTo(TX[3]+70,yC(4)-S/2-8); fond.stroke(); fond.restore(); }
+    cubeMA(fond,TX[0],y,S,'#7950f2'); if(u<1) mainMA(dev,TX[0]+36,y-S/2-6,.9,1);
+    if(R&&T>=tCinq2-.3){ fond.save(); fond.strokeStyle='#f59f00'; fond.lineWidth=8; fond.setLineDash([22,14]); fond.globalAlpha=luMS(T,tCinq2-.3); const yP=yC(4)-S/2-8; fond.beginPath(); fond.moveTo(TX[0]-70,yP); fond.lineTo(TX[2]-S/2-16,yP); fond.moveTo(TX[2]+S/2+16,yP); fond.lineTo(TX[3]+70,yP); fond.stroke(); fond.restore(); }
     K.nuit(T); }
 
   miniMSv(tEncore+.9,'Trois, et <span style="color:#7950f2">un de plus</span> !',{y:220,fs:82,x:90,w:900});
