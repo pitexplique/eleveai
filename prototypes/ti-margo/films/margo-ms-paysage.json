@@ -38,6 +38,13 @@
     "forme-pareille": "31",
     "forme-classer": "32",
     "forme-poser": "33",
-    "forme-assembler": "34"
+    "forme-assembler": "34",
+    "intrus": "35",
+    "cache": "36",
+    "sonore": "37",
+    "moments": "38",
+    "ordre": "39",
+    "jours": "40",
+    "saisons": "41"
   }
 }
