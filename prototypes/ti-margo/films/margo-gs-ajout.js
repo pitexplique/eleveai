@@ -8,9 +8,9 @@
 FILMS['ajout']=function(outils){
   const NBSP=' ', GRIS='#868e96';
   /* ---------- places (avant le kit : les décors les lisent) ---------- */
-  const GR={x:520,yB:680,w:460,h:330}, CIEL=[[640,112],[870,104],[700,230],[915,224]], BC=[430,118,66], B6=[520,548,80], PEN=[150,128,98,40,352];
+  const GR={x:520,yB:680,w:460,h:330}, CIEL=[[600,110],[850,104],[650,234],[890,228]], BC=[405,118,66], B6=[520,548,80], PEN=[150,128,98,40,352];
   /* dans la grotte éclairée : dix chauves-souris, la tête en bas, cinq au plafond et cinq sous la branche */
-  const PEND=Array.from({length:10},(_,i)=>[388+(i%5)*66,i<5?458:592]);
+  const PEND=Array.from({length:10},(_,i)=>[372+(i%5)*74,i<5?458:592]);
 
   const DUR={'00-accroche':8.93,'01-question':22.465,'01b-reponse':24.705,'02-commentaire':13.405,'03-abonne':6.1};
   const K=kitCT(outils,DUR,{'00-accroche':1.2,'01-question':10.4,'01b-reponse':2.2,'02-commentaire':1.6},false);
@@ -60,11 +60,11 @@ FILMS['ajout']=function(outils){
     const enR=T>=r, ecl=enR?douxE(entreE(T,tDix2-.5,tDix2+.3))*(T>=tNuit?1-.6*entreE(T,tNuit,tNuit+1.2):1):0; const zk=enR?1+.45*douxE(entreE(T,tDix2-.6,tDix2+.4)):1; c.save(); c.translate(GR.x,GR.yB); c.scale(zk,zk); c.translate(-GR.x,-GR.yB); falaiseAJ(c,T,{eclaire:ecl});
     if(T<q){ /* elles rentrent dans la grotte, l'une après l'autre */ for(let k=0;k<5;k++){ const t0=tChut-.6+k*1.1, u=entreE(T,t0,t0+2.6); if(u<=0||u>=1) continue; const a=douxE(u), X=1100+(GR.x-1100)*a+Math.sin(u*9)*30, Y=60+(GR.yB-150-60)*a; chauveAJ(c,X,Y,1.2*(1-.5*a),{T,k,a:u>.85?1-(u-.85)/.15:1}); } c.restore(); tab.maj(); return; }
     /* la grotte éclairée : dix chauves-souris, la tête en bas */
-    if(ecl>0) PEND.forEach(([x,y],i)=>{ const l=T>=tSixF&&T<tNeufF?(i<6?.85:0):T>=tNeufF?(i<9?.6:0):T<tSixF&&T>=tDix2?.8:0; chauveAJ(c,x,y,.85,{enBas:true,l,a:ecl*(T>=tNeufF&&i===9?.4:1)}); });
+    if(ecl>0) PEND.forEach(([x,y],i)=>{ const l=T>=tSixF&&T<tNeufF?(i<6?.85:0):T>=tNeufF?(i<9?.6:0):T<tSixF&&T>=tDix2?.8:0; chauveAJ(c,x,y,.8,{enBas:true,l,a:ecl*(T>=tNeufF&&i===9?.4:1)}); });
     if(enR&&T>=tNeufF&&ecl>0) oublieAJ(c,PEND[9][0],PEND[9][1],38,58); c.restore();
     /* les quatre qui arrivent ; dans la réponse, elles entrent une à une */
-    for(let k=0;k<4;k++){ const [x,y]=CIEL[k]; if(!enR){ const v=entreE(T,tQ4-.8+k*.25,tQ4+.2+k*.25); if(v<=0) continue; chauveAJ(c,x+(1-douxE(v))*380,y+Math.sin(T*2+k)*8,1.15,{T,k,l:T>=tQ4-.1&&T<tComb-.3?.8:0}); continue; }
-      const u=entreE(T,D[k]-1.4,D[k]-.05); if(u>=1) continue; const a=douxE(u); chauveAJ(c,x+(B6[0]-x)*a,y+(B6[1]+20-y)*a+Math.sin(T*2+k)*8*(1-a),1.15*(1-.5*a),{T,k,a:u>.85?1-(u-.85)/.15:1}); }
+    for(let k=0;k<4;k++){ const [x,y]=CIEL[k]; if(!enR){ const v=entreE(T,tQ4-.8+k*.25,tQ4+.2+k*.25); if(v<=0) continue; chauveAJ(c,x+(1-douxE(v))*380,y+Math.sin(T*2+k)*8,1.0,{T,k,l:T>=tQ4-.1&&T<tComb-.3?.8:0}); continue; }
+      const u=entreE(T,D[k]-1.4,D[k]-.05); if(u>=1) continue; const a=douxE(u); chauveAJ(c,x+(B6[0]-x)*a,y+(B6[1]+20-y)*a+Math.sin(T*2+k)*8*(1-a),1.0*(1-.5*a),{T,k,a:u>.85?1-(u-.85)/.15:1}); }
     /* les bulles : six dans la grotte, puis dans ma tête */
     if(!enR){ if(T>=t6){ const u=douxE(entreE(T,tTete-.9,tTete)); if(u<1) bulleNbGS(c,B6[0]+(PEN[0]-B6[0])*u,B6[1]+(PEN[1]-B6[1])*u-60*Math.sin(Math.PI*u),6,{r:B6[2],z:zoom(T,t6,.4),lueur:u>0?.9:0}); else penseeCT(c,PEN[0],PEN[1],PEN[2],6,PEN[3],PEN[4],{z:zoom(T,tTete,.35)}); }
       if(T>=tComb) demandeCT(c,...BC,zoom(T,tComb,.4)); if(T>=tDoigts-.2) mainLeveeE(c,930,648,1.05,0,'#1c7ed6'); }
