@@ -54,11 +54,11 @@ FILMS['parcours']=function(outils){
   /* le nuage doux qui cache la suite du chemin (z : 0 → 1) */
   function nuage(c,z){ if(z<=0) return; c.save(); c.globalAlpha=z; c.shadowColor='rgba(80,100,140,.25)'; c.shadowBlur=40; c.fillStyle='#f8f9fa';
     /* un corps plein (rien ne transparaît : ni l'école ni la fontaine), des bosses ; bord gauche ≥ 1020, loin du feuillage de l'arbre */
-    c.beginPath(); c.roundRect(1080,150,900,750,140); c.fill();
-    for(const [a,b,r] of [[1120,280,95],[1125,500,85],[1110,770,95],[1120,870,80],[1320,160,110],[1620,150,120],[1880,170,110],[1350,890,70],[1650,890,70]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); }
+    c.beginPath(); c.roundRect(1080,150,800,750,140); c.fill();  /* droite à 1880 : tout le nuage dans le cadre */
+    for(const [a,b,r] of [[1120,280,95],[1125,500,85],[1110,770,95],[1120,870,80],[1320,160,110],[1620,150,120],[1760,170,100],[1350,890,70],[1650,890,70]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); }
     c.shadowBlur=0; c.restore(); }
   /* une image posée sur le nuage : 0 la fontaine, 1 l'école */
-  function image(c,i,z,l,pale,T){ if(z<=0) return; const x=[1290,1710][i], y0=210, w=380, h=420;  /* 1100 → 1900, sur le nuage */ c.save(); c.globalAlpha=z;
+  function image(c,i,z,l,pale,T){ if(z<=0) return; const x=[1265,1665][i], y0=210, w=360, h=420;  /* 1085 → 1845, sur le nuage */ c.save(); c.globalAlpha=z;
     if(l>0) haloPS(c,cc=>cc.roundRect(x-w/2,y0,w,h,30),l,{pale,ep:26});
     c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.roundRect(x-w/2,y0,w,h,30); c.fill(); c.stroke();
     c.save(); c.beginPath(); c.roundRect(x-w/2+4,y0+4,w-8,h-8,26); c.clip(); c.fillStyle='#e7f5ff'; c.fillRect(x-w/2,y0,w,h); c.fillStyle='#8ce99a'; c.fillRect(x-w/2,y0+h-90,w,90);
