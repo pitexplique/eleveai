@@ -120,15 +120,15 @@ FILMS['instructions']=function(outils){
       li(mA('résultat'),`l'ordre change → le résultat change`,490,CRAIE.jaune,56);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : le quadrillage, ↑ 2, quart de tour à droite, → 1 */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grilleAD113P(c,X0,Y0,6,5,K);
-      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 23px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+5,Y0+j*K+3); } /* corr-3 (20/12) : lettre plus petite, dans le coin, loin du jeton posé au centre */
-      if(!rep){ pionAD113P(c,cx(2),cy(4),22,0); et(n2('haut'),`je regarde vers le haut`,200,80,40,BLEU,{maxW:600});
-        et(n2('deux'),`avance de 2`,200,578,38,VERT,{maxW:600}); et(n2('droite'),`tourne à droite`,200,634,38,VERT,{maxW:600}); et(n2('carreau'),`avance de 1`,200,690,38,VERT,{maxW:600}); }
+      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 21px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+4,Y0+j*K+2); } /* corr-3b : E à 11 px de la tête du jeton */ /* corr-3 (20/12) : lettre plus petite, dans le coin, loin du jeton posé au centre */
+      if(!rep){ pionAD113P(c,cx(2),cy(4),20,0); et(n2('haut'),`je regarde vers le haut`,200,80,40,BLEU,{maxW:600});
+        et(n2('deux'),`avance de 2`,200,562,32,VERT,{maxW:600}); et(n2('droite'),`tourne à droite`,200,621,32,VERT,{maxW:600}); et(n2('carreau'),`avance de 1`,200,680,32,VERT,{maxW:600}); } /* corr-3b : étiquettes séparées, loin du cadre bas */
       else { const a1=p2('Deux'), b1=p2('haut'), a2=p2('quart'), b2=p2('droite'), a3=p2('puis'), b3=p2('carreau');
-        if(T>=p2('gauche')) cheminAD113P(c,[[cx(2),cy(4)],[cx(2),cy(2)],[cx(1),cy(2)]],'#7048e8',6,pr(T,p2('gauche'),.8),1);
-        if(T>=p2('désordre')) cheminAD113P(c,[[cx(2),cy(4)],[cx(2),cy(3)],[cx(4),cy(3)]],ROUGE,6,pr(T,p2('désordre'),.8),1);
+        if(T>=p2('gauche')) cheminAD113P(c,[[cx(2),cy(2)],[cx(1),cy(2)]],'#7048e8',6,pr(T,p2('gauche'),.8),1); /* corr-3b : part du virage, sa pointe ne dépasse plus sous le tracé orange */
+        if(T>=p2('désordre')) cheminAD113P(c,[[cx(2),cy(3)],[cx(4),cy(3)]],ROUGE,6,pr(T,p2('désordre'),.8),1);
         const k1=pr(T,a1,b1-a1), k3=pr(T,a3,b3-a3); cheminAD113P(c,[[cx(2),cy(4)],[cx(2),cy(4)-2*K*k1]],ORANGE,9,k1>0?1:0); if(k3>0) cheminAD113P(c,[[cx(2),cy(2)],[cx(2)+K*k3,cy(2)]],ORANGE,9,1);
-        pionAD113P(c,cx(2)+K*k3,cy(4)-2*K*k1,22,Math.PI/2*pr(T,a2,b2-a2));
-        if(T>=p2('E')) et(p2('E'),`j'arrive en E`,200,80,44,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`↑ 2, quart de tour à droite, → 1`,200,80,34,BLEU,{maxW:600});
+        pionAD113P(c,cx(2)+K*k3,cy(4)-2*K*k1,20,Math.PI/2*pr(T,a2,b2-a2));
+        if(T>=p2('E')) et(p2('E'),`j'arrive en E`,200,68,40,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`↑ 2, quart de tour à droite, → 1`,200,80,34,BLEU,{maxW:600});
         if(T>=p2('gauche')) et(p2('gauche'),`F : quart de tour à gauche`,200,590,36,'#7048e8',{maxW:620});
         if(T>=p2('désordre')) et(p2('désordre'),`G : 1 puis 2, dans le désordre`,200,670,36,ROUGE,{maxW:620}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : 5, × 3, − 4 */
@@ -149,8 +149,8 @@ FILMS['instructions']=function(outils){
         c.strokeStyle=CR; c.lineWidth=4; c.beginPath(); c.moveTo(40,560); c.lineTo(40,700); c.stroke(); plotAD113P(c,900,690,110);
         flecheAD113P(c,60,600,860,600,'#69db7c',8,pr(T,m1('suis'),1));
         if(T>=m1('par')) et(m1('par'),`5 sauts`,1050,600,34,'#e8590c'); flecheAD113P(c,860,670,60,670,'#74c0fc',7,pr(T,m1("l'ordre"),1),1); }
-      else { if(T>=m2('revenir')) et(m2('revenir'),`revenir avant d'être parti${NBSP}?`,530,560,46,ROSE,{maxW:1100});
-        if(T>=m2('impossible')){ et(m2('impossible'),`impossible${NBSP}!`,530,660,52,ROUGE,{lueur:1}); } }
+      else { if(T>=m2('revenir')) et(m2('revenir'),`revenir avant d'être parti${NBSP}?`,530,550,46,ROSE,{maxW:1100});
+        if(T>=m2('impossible')){ et(m2('impossible'),`impossible${NBSP}!`,530,648,52,ROUGE,{lueur:1}); } }
     } else { /* l'accroche : le gymnase */
       c.fillStyle='#ffe8cc'; c.fillRect(-120,0,1300,520); c.fillStyle='#d9a066'; c.fillRect(-120,520,1300,200); c.strokeStyle='#b07d3e'; c.lineWidth=3; for(let x=-120;x<1180;x+=110){ c.beginPath(); c.moveTo(x,520); c.lineTo(x-60,720); c.stroke(); }
       c.strokeStyle='#e03131'; c.lineWidth=6; c.beginPath(); c.moveTo(-120,640); c.lineTo(1180,640); c.stroke();
@@ -169,7 +169,7 @@ FILMS['instructions']=function(outils){
       [`27`,`3`,`11`],
       [phraseE(`5 × 3 = 15`,[p1('Cinq'),p1('fois'),p1('trois'),p1('quinze'),p1('quinze')]),phraseE(`15 − 4 = 11`,[p1('Moins'),p1('Moins'),p1('quatre'),p1('onze'),p1('onze')])]),
     question('05-question','05b-reponse','A',[phraseE(`Je regarde vers le haut.`,[n2('Je'),n2('regarde'),n2('vers'),n2('le'),n2('haut')]),phraseE(`J'avance de 2 carreaux, je tourne à droite,`,[n2("J'avance"),n2('de'),n2('deux'),n2('carreaux'),n2('je',2),n2('tourne'),n2('à'),n2('droite')]),
-       phraseE(`et j'avance d'un carreau.`,[n2('et'),n2("j'avance",2),n2("d'un"),n2('carreau')]),phraseE(`Où suis‑je${NBSP}?`,[n2('Où'),n2('suis-je')])],
+       phraseE(`et j'avance d'un${NBSP}carreau.`,[n2('et'),n2("j'avance",2),n2("d'un")]),phraseE(`Où suis‑je${NBSP}?`,[n2('Où'),n2('suis-je')])],
       [`en E`,`en F`,`en G`],
       [phraseE(`↑ 2 carreaux, quart de tour à droite,`,[p2('Deux'),p2('Deux'),p2('carreaux'),p2('quart'),p2('de'),p2('tour'),p2('à',2),p2('droite')]),phraseE(`puis → 1 carreau, j'arrive en E.`,[p2('puis'),p2('puis'),p2('carreau'),p2('carreau'),p2("j'arrive"),p2('en'),p2('E')])])
   ];
