@@ -23,21 +23,22 @@ FILMS['chiffres']=function(){
     c.fillStyle=toit; c.beginPath(); c.moveTo(x-20,y); c.lineTo(x+w/2,y-110); c.lineTo(x+w+20,y); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#d0ebff'; for(const k of [.22,.78]){ c.beginPath(); c.rect(x+w*k-36,y+50,72,72); c.fill(); c.stroke(); } c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x+w/2-38,760-150,76,150,[30,30,0,0]); c.fill(); c.stroke(); }
   function decorRue(c){ ciel(c,760); nuageMS(c,560,120,.9); nuageMS(c,1500,90,.7);
-    maisonette(c,20,330,380,'#ffe8cc','#e8590c'); maisonette(c,420,300,330,'#e6fcf5','#c92a2a'); maisonette(c,790,360,400,'#fff3bf','#5f3dc4'); maisonette(c,1220,320,350,'#f3f0ff','#2b8a3e'); maisonette(c,1610,300,390,'#ffe3e3','#1864ab');
+    /* relecture 4 : les maisons commencent à droite de la queue de Ti Margo (x > 590) */
+    maisonette(c,620,290,380,'#ffe8cc','#e8590c'); maisonette(c,960,300,330,'#e6fcf5','#c92a2a'); maisonette(c,1310,290,400,'#fff3bf','#5f3dc4'); maisonette(c,1650,240,350,'#f3f0ff','#2b8a3e');
     trottoir(c); }
   /* l'immeuble aux six portes : 2 étages ; le balcon du haut est une dalle sous les portes 1, 2, 3 */
   const DX=[1000,1350,1700], DW=210, DH=330, DB=[470,920];
-  function decorImmeuble(c){ ciel(c,760); nuageMS(c,420,140,.8); maisonette(c,40,300,300,'#e6fcf5','#c92a2a'); maisonette(c,400,280,260,'#fff3bf','#5f3dc4'); trottoir(c);
-    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(810,20,1100,920); c.fill(); c.stroke();
-    c.fillStyle='rgba(201,162,126,.18)'; for(let y=60;y<920;y+=60) c.fillRect(810,y,1100,4);
-    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(800,470,1120,30,6); c.fill(); c.stroke();
+  function decorImmeuble(c){ ciel(c,760); nuageMS(c,420,140,.8); maisonette(c,40,300,300,'#e6fcf5','#c92a2a'); trottoir(c);   /* relecture 4 : plus de maison sous la queue de Ti Margo */
+    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(830,40,1060,900); c.fill(); c.stroke();   /* relecture 4 : l'immeuble entier, loin des bords */
+    c.fillStyle='rgba(201,162,126,.18)'; for(let y=80;y<920;y+=60) c.fillRect(830,y,1060,4);
+    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(820,470,1080,30,6); c.fill(); c.stroke();
     c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(860,920,1000,22,6); c.fill(); c.stroke(); }
   /* les trois grandes portes de la question */
   const TX=[1010,1340,1670], TW=260, TH=470, TB=900, TQ=[5,2,6];
   function decorTrois(c){ ciel(c,760); nuageMS(c,440,130,.8); maisonette(c,30,320,320,'#ffe8cc','#e8590c'); trottoir(c);
-    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(860,260,1060,680); c.fill(); c.stroke(); c.fillStyle='rgba(201,162,126,.18)'; for(let y=300;y<920;y+=60) c.fillRect(860,y,1060,4);
-    c.fillStyle='#c9a27e'; c.beginPath(); c.moveTo(840,262); c.lineTo(1390,150); c.lineTo(1940,262); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(870,900,1040,40,6); c.fill(); c.stroke(); }
+    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(860,260,1030,680); c.fill(); c.stroke(); c.fillStyle='rgba(201,162,126,.18)'; for(let y=300;y<920;y+=60) c.fillRect(860,y,1030,4);
+    c.fillStyle='#c9a27e'; c.beginPath(); c.moveTo(845,262); c.lineTo(1375,150); c.lineTo(1905,262); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(870,900,1010,40,6); c.fill(); c.stroke(); }
   /* la maison du jeu : une porte avec son numéro, une boîte aux lettres */
   function decorMaison(c){ ciel(c,760); nuageMS(c,700,110,.9); trottoir(c);
     c.fillStyle='#fff3bf'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(880,180,1000,700); c.fill(); c.stroke();
@@ -94,7 +95,7 @@ FILMS['chiffres']=function(){
 
   /* où est la lettre : près de Ti Margo, puis devant la porte 1, la 2, la 4 ; elle entre au « pour vous » */
   const devantD=i=>[DX[i%3],DB[Math.floor(i/3)]-64];
-  const L0=[720,600];
+  const L0=[660,525];   /* relecture 4 : la lettre ne touche plus l'immeuble */
 
   function dessiner(T){
     if(T>=j){ K.debut('maison'); /* la vraie porte avec son numéro (le 3), la boîte aux lettres */
