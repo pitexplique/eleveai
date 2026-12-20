@@ -92,19 +92,19 @@ FILMS['repetition']=function(outils){
   const finTitre=m0('piste')-.08, tB=lettre('01b-reponse','C');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
-  const VI='#ae3ec9', BLC='#4263eb', PX=528, PY=400, RX=430, RY=250;
+  const VI='#ae3ec9', BLC='#4263eb', PX=528, PY=330, RX=430, RY=200; /* corr-3 (20/12) : piste moins haute, les étiquettes du bas passent dessous */
   const pos=a=>[PX+Math.sin(a)*(RX-44),PY+Math.cos(a)*(RY-44)];
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD117(c,T,t,txt,x,y,taille,coul,o);
     pisteAD117(c,PX,PY,RX,RY);
-    const prog=()=>{ blocAD117(c,T,m0('fois'),300,280,456,`répète 3 fois`,VI,38); if(T>=m0('fois')){ c.fillStyle=VI; c.fillRect(300,330,22,110); c.beginPath(); c.roundRect(300,430,200,26,8); c.fill(); } blocAD117(c,T,m0('piste'),340,345,400,`1 tour de piste`,BLC,38); };
+    const prog=()=>{ blocAD117(c,T,m0('fois'),320,248,416,`répète 3 fois`,VI,32); if(T>=m0('fois')){ c.fillStyle=VI; c.fillRect(320,290,20,92); c.beginPath(); c.roundRect(320,376,180,22,7); c.fill(); } blocAD117(c,T,m0('piste'),354,306,382,`1 tour de piste`,BLC,32); };
     if(T<q){ prog(); const [x,y]=pos(T*.9); pionAD117(c,x,y,22,-T*.9-Math.PI/2); tab.maj(); return; }
     prog();
     if(T<com){ const rep=T>=r;
-      if(!rep){ const [x,y]=pos(0); pionAD117(c,x,y,22,-Math.PI/2); et(mq('cents'),`1 tour = 400 m`,528,60,50,BLEU,{fond:'#fff'}); if(T>=mq('tout')) et(mq('tout'),`en tout : ?`,528,560,46,ROSE,{lueur:1,fond:'#fff'}); }
+      if(!rep){ const [x,y]=pos(0); pionAD117(c,x,y,22,-Math.PI/2); et(mq('cents'),`1 tour = 400 m`,528,60,50,BLEU,{fond:'#fff'}); if(T>=mq('tout')) et(mq('tout'),`en tout : ?`,528,590,46,ROSE,{lueur:1,fond:'#fff'}); }
       else { const t0=r+.3, t1=mr('cents',2), k=pr(T,t0,t1-t0), a=k*3*2*Math.PI, [x,y]=pos(a); pionAD117(c,x,y,22,-a-Math.PI/2);
         et(r+.1,`1 tour = 400 m`,528,60,44,BLEU,{fond:'#fff'}); et(t0,`tour ${Math.min(3,1+Math.floor(k*3-1e-9))}`,850,60,40,VERT,{fond:'#fff'});
-        if(T>=t1) et(t1,`3 × 400 m = 1 200 m`,528,560,50,ROSE,{lueur:1,fond:'#fff'});
-        if(T>=mr('tours')) et(mr('tours'),`A : 2 × 400 = 800`,290,660,44,ROUGE,{fond:'#fff'}); if(T>=mr('multiplier')) et(mr('multiplier'),`B : 400 + 3 = 403`,770,660,44,ROUGE,{fond:'#fff'});
+        if(T>=t1) et(t1,`3 × 400 m = 1 200 m`,528,590,46,ROSE,{lueur:1,fond:'#fff'});
+        if(T>=mr('tours')) et(mr('tours'),`A : 2 × 400 = 800`,290,676,40,ROUGE,{fond:'#fff'}); if(T>=mr('multiplier')) et(mr('multiplier'),`B : 400 + 3 = 403`,770,676,40,ROUGE,{fond:'#fff'});
         if(T>=mr('Ouf')) et(mr('Ouf'),`Ouf${NBSP}!`,180,60,48,VERT,{fond:'#fff'}); }
       tab.maj(); return; }
     c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,60,56,ORANGE);
