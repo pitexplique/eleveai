@@ -46,17 +46,19 @@ FILMS['ordre']=function(outils){
   function dessiner(T){ K.debut();
     if(T>=jeu){ const ud=entreE(T,tDesJ-.2,tDesJ+1.6);
       feuille(fond,FX,520,.9,ud,{coeur:true,l:luMS(T,tDesJ+1.4,tRac)*.6});
-      if(ud>0&&ud<1){ const t=Math.PI*2*ud, px=FX+16*Math.pow(Math.sin(t),3)*9*.9, py=520-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*9*.9; feutre(dev,px,py,'#e64980'); }
-      else { feutre(fond,860,860,'#e64980',.3); feutre(fond,930,860,'#1c7ed6',.3); }
-      [[tDJ,0,false],[tEJ,1,true],[tFJ,1,false]].forEach(([t,u,ct],k)=>{ const z=zoom(T,t-.2,.35); if(z<=0) return; const x=[200,540,880][k], y=900; fond.save(); fond.translate(x,y); fond.scale(z,z); fond.translate(-x,-y);
+      /* relecture 4 : la feuille a son rebord (une étagère au mur), les deux feutres y sont couchés ; plus de feutre qui dessine tout seul */
+      fond.save(); fond.lineJoin='round'; fond.fillStyle='#b5793f'; fond.strokeStyle='#7c4f24'; fond.lineWidth=6; for(const x of [300,900]){ fond.beginPath(); fond.moveTo(x-14,754); fond.lineTo(x+14,754); fond.lineTo(x,778); fond.closePath(); fond.fill(); fond.stroke(); }
+      fond.beginPath(); fond.roundRect(230,724,730,30,8); fond.fill(); fond.stroke(); fond.restore();
+      feutre(fond,900,732,'#e64980',-1.42); feutre(fond,935,732,'#1c7ed6',-1.48);
+      [[tDJ,0,false],[tEJ,1,true],[tFJ,1,false]].forEach(([t,u,ct],k)=>{ const z=zoom(T,t-.2,.35); if(z<=0) return; const x=[200,540,880][k], y=925; fond.save(); fond.translate(x,y); fond.scale(z,z); fond.translate(-x,-y);
         carteMS(fond,x,y,310,250,{lueur:luMS(T,t-.1,t+1.2)}); feuille(fond,x,y,.42,u,{coeur:true,contour:ct}); fond.restore(); });
       K.nuit(T); return; }
     if(T<q){ /* l'accroche : la feuille blanche, le dessin, accroché */
       const ud=entreE(T,tEns+.3,tFin-.2), ua=douxE(entreE(T,tAcc-.4,tAcc+.6));
       if(ua<1) chevalet(fond);
       feuille(fond,FX,FY+(470-FY)*ua,1-.12*ua,ud,{mur:ua>=1,l:Math.max(luMS(T,tFeu-.3,tEns-.3)*.5,luMS(T,tAcc+.4,q-.6)*.7)});
-      if(ud>0&&ud<1){ const [bx,by]=bout(ud); feutre(dev,FX+bx,FY+by,ud<.5?'#f59f00':'#1c7ed6'); }
-      else if(ua<1){ feutre(fond,840,FY+FH/2+8,'#e03131',-1.3); feutre(fond,700,FY+FH/2+8,'#1c7ed6',-1.4); }
+      /* relecture 4 : le dessin se trace, les feutres restent couchés sur le chevalet (plus de feutre qui dessine tout seul) */
+      if(ua<1){ feutre(fond,840,FY+FH/2+8,'#e03131',-1.3); feutre(fond,700,FY+FH/2+8,'#1c7ed6',-1.4); }
       if(T<tBeau+2) ceintureMS(fond,540,300,.9);
       K.nuit(T); return; }
     const R=T>=r, u=R?entreE(T,r+.3,r+2):0;
