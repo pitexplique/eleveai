@@ -96,7 +96,9 @@ FILMS['reunion']=function(outils){
   function comptoirRE(c,yT){ c.fillStyle='#d4a373'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-200,yT,1456,900,8); c.fill(); c.stroke(); c.fillStyle='#c4925f'; c.fillRect(-200,yT+22,1456,8); }
   /* sur la carte, un vrai petit bouton à quatre trous à la place du repère ⊙ (rouge) ou ⊚ (bleu) */
   const btnSvgRE=k=>`<svg width="0.95em" height="0.95em" viewBox="-60 -60 120 120" style="vertical-align:-0.12em"><circle r="54" fill="${COUL[k]}" stroke="${BORD[k]}" stroke-width="8"/><circle r="37" fill="none" stroke="${BORD[k]}" stroke-width="5"/>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<circle cx="${a*12}" cy="${b*12}" r="6.5" fill="${BORD[k]}"/>`).join('')}</svg>`;
-  function boutonCarteRE(){ if(typeof document==='undefined') return; document.querySelectorAll('#cq .mot').forEach(sp=>{ const t=sp.textContent, k=t[0]==='⊙'?'rouge':t[0]==='⊚'?'bleu':null; if(k) sp.innerHTML=btnSvgRE(k)+t.slice(1).replace(/ /g,'&nbsp;'); }); }
+  /* Q1 : on compte toutes les couleurs, donc trois petits boutons vert, rouge, blanc, bien séparés */
+  const troisBtnRE=()=>`<svg width="3em" height="0.9em" viewBox="-26 -26 172 52" style="vertical-align:-0.1em">${['vert','rouge','blanc'].map((k,i)=>`<g transform="translate(${i*60} 0) scale(.4)"><circle r="54" fill="${COUL[k]}" stroke="${BORD[k]}" stroke-width="10"/>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<circle cx="${a*15}" cy="${b*15}" r="8" fill="${BORD[k]}"/>`).join('')}</g>`).join('')}</svg>`;
+  function boutonCarteRE(){ if(typeof document==='undefined') return; document.querySelectorAll('#cq .mot').forEach(sp=>{ const t=sp.textContent, k=t[0]==='⊙'?'multi':t[0]==='⊚'?'bleu':null; if(k) sp.innerHTML=(k==='multi'?troisBtnRE():btnSvgRE(k))+t.slice(1).replace(/ /g,'&nbsp;'); }); }
   function dessiner(T){ const c=tab.c; tab.effacer(); boutonCarteRE();
     /* ---- ce que tu as appris : trois dessins, sans texte ---- */
     if(T>=ap){ atelierRE(c,640,{x1:-300}); const X=[180,528,876], Y=380, z=i=>douxE(entreE(T,ap-.25+i*.15,ap+.15+i*.15));
