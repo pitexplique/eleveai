@@ -5,10 +5,11 @@
 FILMS['plus-moins']=function(){
   /* constantes lues par les décors : AVANT kitMS */
   const WX0=640, WX1=1800, WY0=60, WY1=760, SOLP=850, FIL=[300,600], XF=[745,935,1125,1315,1505,1695];
-  const HX=[815,1255,1690], TOIT=[['#e03131','#8f1d1d'],['#1c7ed6','#0b4a8b'],['#fab005','#a06a00']], NB=[6,2,5];
+  const HX=[805,1245,1685],   /* relecture 4 : toits un peu moins larges, 40 px entre eux */
+         TOIT=[['#e03131','#8f1d1d'],['#1c7ed6','#0b4a8b'],['#fab005','#a06a00']], NB=[6,2,5];
   const yFil=(k,x)=>FIL[k]+16*(1-((x-1220)/580)**2);
-  const toitChemin=i=>cc=>{ const x=HX[i]; cc.moveTo(x-165,400); cc.lineTo(x+165,400); cc.lineTo(x+215,600); cc.lineTo(x-215,600); cc.closePath(); };
-  const PLACES=[[-112,400],[0,400],[112,400],[-118,540],[0,540],[118,540]];
+  const toitChemin=i=>cc=>{ const x=HX[i]; cc.moveTo(x-160,400); cc.lineTo(x+160,400); cc.lineTo(x+200,600); cc.lineTo(x-200,600); cc.closePath(); };
+  const PLACES=[[-124,400],[0,400],[124,400],[-126,540],[0,540],[126,540]];   /* relecture 4 : moineaux plus écartés */
   const placesToit=(i,n)=>(n===2?[[-80,400],[80,400]]:PLACES.slice(0,n)).map(([d,y])=>[HX[i]+d,y]);
   const K=kitMS({'00-accroche':10.43,'01-plus':13.971,'02-moins':12.579,'03-question':13.87,'03b-reponse':12.268,'04-jeu':13.742},
     {fenetre:decorFenetre,rue:decorRue,jeu:decorJeu},{'03-question':12.4});
@@ -40,7 +41,7 @@ FILMS['plus-moins']=function(){
   function ciel(c){ let g=c.createLinearGradient(0,0,0,700); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#fff0e0'); c.fillStyle=g; c.fillRect(0,0,1920,SOL_MS); nuageMS(c,360,150,.6); nuageMS(c,1500,120,.5); }
   function decorRue(c){ ciel(c);
     c.fillStyle='#ced4da'; c.fillRect(0,SOL_MS-30,1920,1080); c.fillStyle='#adb5bd'; c.fillRect(0,SOL_MS-30,1920,14);
-    HX.forEach((x,i)=>{ c.save(); c.fillStyle=['#fff3bf','#ffe8cc','#e6fcf5'][i]; c.strokeStyle='#8a6a42'; c.lineWidth=7; c.beginPath(); c.rect(x-180,600,360,SOL_MS-30-600); c.fill(); c.stroke();
+    HX.forEach((x,i)=>{ c.save(); c.fillStyle=['#fff3bf','#ffe8cc','#e6fcf5'][i]; c.strokeStyle='#8a6a42'; c.lineWidth=7; c.beginPath(); c.rect(x-170,600,340,SOL_MS-30-600); c.fill(); c.stroke();
       c.fillStyle='#a5d8ff'; c.strokeStyle='#495057'; c.lineWidth=5; for(const d of [-100,100]){ c.beginPath(); c.roundRect(x+d-42,650,84,80,8); c.fill(); c.stroke(); }
       c.fillStyle='#a9744f'; c.strokeStyle='#5c3d1e'; c.beginPath(); c.roundRect(x-44,760,88,SOL_MS-30-760,[40,40,0,0]); c.fill(); c.stroke(); c.restore(); toit(c,i,0); }); }
   /* le toit i : un trapèze, haut y = 400 (380 de large), bas y = 600 (500 de large) */
@@ -97,7 +98,7 @@ FILMS['plus-moins']=function(){
         else moineau(fond,px,py,.5,{dir:k%2?-1:1,l}); }); });
     K.nuit(T); }
 
-  miniMS(tPlus1+.8,'Plus ? <span style="color:#1c7ed6">Moins</span> ?',{x:600,w:1200,y:4,fs:84,bas:20,px:560,pw:1320});
+  miniMS(tPlus1+.8,'Plus ? <span style="color:#1c7ed6">Moins</span> ?',{x:24,w:528,y:24,fs:66,bas:20,px:560,pw:1320});   /* relecture 4 : la bulle à gauche, sur le mur, plus sur la fenêtre */
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
