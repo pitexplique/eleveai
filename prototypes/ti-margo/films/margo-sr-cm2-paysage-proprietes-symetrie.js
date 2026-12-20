@@ -106,27 +106,27 @@ FILMS['proprietes-symetrie']=function(outils){
       ligneSR100P(c,T,mA('distance'),`2. même distance de l'axe`,-60,350,52,CR,1180);
       ligneSR100P(c,T,mA('droit'),`3. [EE′] coupé à angle droit, en son milieu`,-60,500,52,CR,1180);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : ce que la symétrie garde */
-      const X=200, Y=370, YB=345, K=.95; /* 19/12 : haut du ballon (E) plus bas que les étiquettes du haut */ lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
-      if(!rep) et(n2('garde'),`qu'est-ce qui est gardé${NBSP}?`,200,44,36,ROSE,{lueur:1,maxW:600});
+      const X=200, Y=370, YB=355, K=.95; /* 19/12 : haut du ballon (E) plus bas que les étiquettes du haut ; corr-3b : encore 10 px plus bas */ lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
+      if(!rep) et(n2('garde'),`qu'est-ce qui est gardé${NBSP}?`,200,58,36,ROSE,{lueur:1,maxW:600});
       else { if(T>=p2('longueurs')){ codeSR100P(c,G(X,YB,K,34,-98),G(X,YB,K,28,-50),1,VIOLET,30); codeSR100P(c,Gs(X,YB,K,Y,34,-98),Gs(X,YB,K,Y,28,-50),1,VIOLET,30);
           arc(c,G(X,YB,K,-30,-50),Math.PI,Math.PI*1.5,ORANGE); arc(c,Gs(X,YB,K,Y,-30,-50),Math.PI*.5,Math.PI,ORANGE); }
-        et(p2('longueurs'),'mêmes longueurs, mêmes angles',200,44,32,VERT,{lueur:1,maxW:600});
+        et(p2('longueurs'),'mêmes longueurs, mêmes angles',200,58,32,VERT,{lueur:1,maxW:600});
         if(T>=p2("l'envers")){ const h=G(X,YB,K,0,-255), hs=Gs(X,YB,K,Y,0,-255); for(const p of [h,hs]){ c.fillStyle='#c2255c'; c.beginPath(); c.arc(p[0],p[1],11,0,7); c.fill(); }
           et(p2("l'envers"),'le haut',410,170,32,ROSE,{maxW:200}); et(p2('bas'),'… en bas',410,600,32,ROSE,{maxW:200}); }
-        if(T>=p2('C')) et(p2('C'),`C : oublie que les tailles sont gardées`,200,690,26,ROUGE,{maxW:600}); } /* corr-3 (20/12) : la voix dit « Et C oublie que les tailles sont gardées » : c'est maintenant écrit */
+        if(T>=p2('C')) et(p2('C'),`C : oublie que les tailles sont gardées`,200,678,26,ROUGE,{maxW:600}); } /* corr-3 (20/12) : la voix dit « Et C oublie que les tailles sont gardées » : c'est maintenant écrit */
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : la nacelle à 12 m */
       const X=90, Y=360, YB=250, K=.85; lac(c,Y,-120,520,true); ballonSR100P(c,X,YB,K);
       flecheVSR100P(c,X+70,YB,Y,BLEU); et(n1('douze'),'12 m',X+150,(YB+Y)/2,34,BLEU,{fond:'#fff'});
       if(!rep) et(n1('profondeur'),['son reflet :','à quelle',`profondeur${NBSP}?`],370,560,36,ROSE,{lueur:1,maxW:280});
       else { const vu=T>=p1('distance')||Math.sin(T*9)>0; if(vu) reflet(c,X,YB,K,Y);
         if(T>=p1('distance')){ flecheVSR100P(c,X+70,Y,2*Y-YB,ROSE); et(p1('distance'),'12 m',X+150,Y+(Y-YB)/2,34,ROSE,{fond:'#fff'}); }
-        et(p1('distance'),[`même distance`,`de l'axe`],370,170,34,VERT,{lueur:1,maxW:280});
+        et(p1('distance'),[`même distance`,`de l'axe`],360,170,34,VERT,{lueur:1,maxW:240}); /* corr-3b : halo loin de la bande sombre */
         if(T>=p1('compté')) et(p1('compté'),['B : 24 m, de la','nacelle au reflet'],370,600,28,ROUGE,{maxW:280});
         if(T>=p1('moitié')) et(p1('moitié'),'C : la moitié',370,680,28,ROUGE,{maxW:280}); }
     } else if(T>=l1){ /* l'axe, les longueurs, le segment [EE′] */
-      const X=250, Y=375, YB=340, K=1.1; lac(c,Y,-120,620,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
+      const X=250, Y=375, YB=355, K=1; /* corr-3b : ballon plus petit, E et E′ hors du ballon et loin du cadre */ lac(c,Y,-120,620,true); ballonSR100P(c,X,YB,K); reflet(c,X,YB,K,Y);
       if(T>=l3){ const E=G(X,YB,K,0,-255), E2=Gs(X,YB,K,Y,0,-255);
-        if(T>=m3('relie')){ pointilleSR100P(c,E,E2,'#c2255c',6,[14,10]); for(const [p,n] of [[E,'E'],[E2,'E′']]){ c.fillStyle='#c2255c'; c.beginPath(); c.arc(p[0],p[1],11,0,7); c.fill(); etiqSR100P(c,T,m3('relie'),n,p[0]-48,p[1],30,ROSE,{fond:'#fff3bf'}); } }
+        if(T>=m3('relie')){ pointilleSR100P(c,E,E2,'#c2255c',6,[14,10]); for(const [p,n] of [[E,'E'],[E2,'E′']]){ c.fillStyle='#c2255c'; c.beginPath(); c.arc(p[0],p[1],11,0,7); c.fill(); etiqSR100P(c,T,m3('relie'),n,p[0]-55,p[1]+(n==='E'?-32:32),30,ROSE,{fond:'#fff3bf'}); } }
         if(T>=m3('angle')){ c.strokeStyle='#e03131'; c.lineWidth=4; c.strokeRect(X,Y-24,24,24); }
         if(T>=m3('milieu')){ codeSR100P(c,E,[X,Y],2,VIOLET,30); codeSR100P(c,[X,Y],E2,2,VIOLET,30); }
         et(m3('relie'),['je relie E','et son reflet E′'],880,170,44,ROSE,{maxW:480}); et(m3('angle'),`l'axe à angle droit`,880,340,44,ROUGE,{maxW:480}); et(m3('milieu'),['et coupé','en son milieu'],880,510,46,VERT,{lueur:1,maxW:480});
@@ -136,7 +136,7 @@ FILMS['proprietes-symetrie']=function(outils){
         et(m2('longueurs'),'même longueur',880,190,48,VIOLET,{maxW:480}); et(m2('taille'),'même taille',880,350,48,BLEU,{maxW:480}); et(m2('angles'),'mêmes angles',880,510,48,ORANGE,{lueur:1,maxW:480});
       } else { et(m1("l'axe"),[`le bord de l'eau :`,`l'axe de symétrie`],880,200,44,VERT,{maxW:480}); et(m1('symétrique'),['le reflet :','le symétrique du ballon'],880,440,44,ROSE,{lueur:1,maxW:480}); }
     } else { /* l'accroche : le lac au lever du jour */
-      const Y=400, X=330, YB=375+Math.max(0,40-T*8)*Math.min(1,0), K=1.15; c.fillStyle='#ffd8a8'; c.fillRect(-120,0,1300,Y); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(900,Y,90,Math.PI,0); c.fill();
+      const Y=400, X=330, YB=375+Math.max(0,40-T*8)*Math.min(1,0), K=1.05; /* corr-3b : reflet loin du cadre du bas */ c.fillStyle='#ffd8a8'; c.fillRect(-120,0,1300,Y); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(900,Y,90,Math.PI,0); c.fill();
       c.fillStyle='#74c0fc'; c.fillRect(-120,Y,1300,720-Y); c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=3; for(let y=Y+40;y<720;y+=48){ c.beginPath(); c.moveTo(-100,y); c.lineTo(1160,y); c.stroke(); }
       ballonSR100P(c,X,YB,K,{jonas:true}); if(T>=m0('reflet')) reflet(c,X,YB,K,Y,{jonas:true});
       et(m0('Jonas'),'Jonas',330,50,52,BLEU); et(m0('pilote'),'pilote de montgolfière',800,50,44,VERT,{maxW:700}); et(m0('symétrique'),'une figure symétrique',820,620,46,ORANGE,{lueur:1,maxW:600});
@@ -145,12 +145,12 @@ FILMS['proprietes-symetrie']=function(outils){
   }
   const VIOLET='#5f3dc4';
   const questions=[
-    question('04-question','04b-reponse','A',[phraseE('La nacelle est à 12 m au-dessus du lac.',[n1('La'),n1('nacelle'),n1('est'),n1('à'),n1('douze'),n1('mètres'),n1('au-dessus'),n1('du'),n1('lac')]),phraseE(`À quelle profondeur voit-on son reflet${NBSP}?`,[n1('à',2),n1('quelle'),n1('profondeur'),n1('voit-on'),n1('son'),n1('reflet')])],
+    question('04-question','04b-reponse','A',[phraseE('La nacelle est à 12 m au\u2011dessus du lac.',[n1('La'),n1('nacelle'),n1('est'),n1('à'),n1('douze'),n1('mètres'),n1('au-dessus'),n1('du'),n1('lac')]),phraseE(`À quelle profondeur voit-on son reflet${NBSP}?`,[n1('à',2),n1('quelle'),n1('profondeur'),n1('voit-on'),n1('son'),n1('reflet')])],
       [`<span class="deux">12 m sous l'eau</span>`,`<span class="deux">24 m sous l'eau</span>`,`<span class="deux">6 m sous l'eau</span>`],
       [phraseE(`même distance de l'axe :`,[p1('même'),p1('distance'),p1('de'),p1("l'axe"),p1("l'axe")]),phraseE(`12 m sous l'eau`,[p1('douze'),p1('mètres'),p1('mètres'),p1('mètres')])]),
     question('05-question','05b-reponse','B',[phraseE('Dans le reflet,',[n2('Dans'),n2('le'),n2('reflet')]),phraseE(`que garde la symétrie${NBSP}?`,[n2('que'),n2('garde'),n2('garde'),n2('garde')])],
-      [`<span class="deux">le haut reste en haut</span>`,`<span class="deux">les longueurs et les angles</span>`,`<span class="deux">rien, tout est changé</span>`],
-      [phraseE('les longueurs et les angles',[p2('Les'),p2('longueurs'),p2('et'),p2('les',2),p2('angles')]),phraseE(`mais le reflet est à l'envers`,[p2('Mais'),p2('le'),p2('reflet'),p2('est'),p2('à'),p2("l'envers")])])
+      [`<span class="deux">le haut reste${NBSP}en${NBSP}haut</span>`,`<span class="deux">les longueurs et${NBSP}les${NBSP}angles</span>`,`<span class="deux">rien, tout${NBSP}est${NBSP}changé</span>`], /* corr-3b : plus de mot seul sur sa ligne */
+      [phraseE('les longueurs',[p2('Les'),p2('longueurs')]),phraseE('et les angles',[p2('et'),p2('les',2),p2('angles')]),phraseE('mais le reflet',[p2('Mais'),p2('le'),p2('reflet')]),phraseE(`est à l'envers`,[p2('est'),p2('à'),p2("l'envers")])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Où est<br>le reflet&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
