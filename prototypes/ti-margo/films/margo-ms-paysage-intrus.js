@@ -3,7 +3,7 @@
    Question : la barrière de la voisine, jaune, verte… la 6e est ORANGE ; trois planches marquées d'une étoile :
    la 3e (jaune, à gauche), la 6e (orange, au milieu), la 8e (verte, à droite) → l'orange. 12 s de silence. Ti Margo seul. */
 FILMS['intrus']=function(){
-  const XP=k=>760+k*156, WP=118, YH=360, YB=935, POT=[640,1035];
+  const XP=k=>740+k*152, WP=118, YH=360, YB=935, POT=[600,1035];   /* relecture 4 : la 8e planche loin du bord droit, le pot loin de la 1re */
   const COUL={rouge:['#e03131','#a51d1d'],blanche:['#f8f9fa','#868e96'],bleue:['#1c7ed6','#0b4f8a'],jaune:['#ffd43b','#c99700'],verte:['#40c057','#237a35'],orange:['#fd7e14','#b4510a']};
   const RB=['rouge','blanche','rouge','blanche','rouge','bleue','rouge','blanche'], JV=['jaune','verte','jaune','verte','jaune','orange','jaune','verte'], ETO=[2,5,7];
   const K=kitMS({'00-accroche':12.78,'01-dire':12.98,'02-intrus':20.618,'03-question':14.533,'03b-reponse':17.985,'04-jeu':18.709},
@@ -34,6 +34,7 @@ FILMS['intrus']=function(){
     c.save(); if(z!==1){ c.translate(x,YB); c.scale(1,z); c.translate(-x,-YB); } c.lineJoin='round';
     const [co,tr]=COUL[nom]; c.fillStyle=co; c.strokeStyle=tr; c.lineWidth=6; c.beginPath(); planche(c,x); c.fill();
     if(neuve&&u>0){ c.save(); c.clip(); c.fillStyle=COUL[neuve][0]; c.fillRect(x-WP,YH-60,WP*2,(YB-YH+60)*u); c.restore(); }
+    if(neuve&&u>=1) c.strokeStyle=COUL[neuve][1];   /* relecture 4 : repeinte, le contour prend aussi la nouvelle couleur */
     c.stroke(); c.strokeStyle='rgba(0,0,0,.12)'; c.lineWidth=4; for(const d of [-26,8,32]){ c.beginPath(); c.moveTo(x+d,YH+40); c.lineTo(x+d,YB-40); c.stroke(); }
     c.fillStyle='#868e96'; for(const y of [470,790]){ c.beginPath(); c.arc(x,y,7,0,7); c.fill(); } c.restore(); }
   /* le pinceau : (x, y) = l'endroit où on le tient ; a = l'angle (0 : poils en haut, π : poils en bas) ; co = la peinture des poils */
@@ -54,6 +55,10 @@ FILMS['intrus']=function(){
     c.beginPath(); c.roundRect(-9,-10,18,140,8); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-50,30,46,0,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-9,-62,8,16,0,0,7); c.fill(); c.restore(); }
   function fourchette(c,x,y,s=1,l=0){ if(l>0) lueurMS(c,x,y,70*s,130*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#dee2e6'; c.strokeStyle='#495057'; c.lineWidth=4;
     c.beginPath(); c.roundRect(-8,0,16,110,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-22,-30,44,34,8); c.fill(); c.stroke(); for(const d of [-16,-5.5,5.5,16]){ c.beginPath(); c.roundRect(d-3.5,-86,7,60,3); c.fill(); c.stroke(); } c.restore(); }
+  /* relecture 4 : la cuillère et la fourchette tiennent debout dans un verre posé par terre */
+  function verre(c,x,yBas){ c.save(); c.lineJoin='round'; c.fillStyle='rgba(165,216,255,.55)'; c.strokeStyle='#4c8fbf'; c.lineWidth=5;
+    c.beginPath(); c.moveTo(x-52,yBas-160); c.lineTo(x+52,yBas-160); c.lineTo(x+44,yBas); c.lineTo(x-44,yBas); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(x-38,yBas-146,12,120); c.restore(); }
   function chaussette(c,x,yBas,s,coul){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=6;
     c.beginPath(); c.moveTo(-34,-190); c.lineTo(26,-190); c.lineTo(26,-60); c.quadraticCurveTo(70,-58,70,-24); c.quadraticCurveTo(70,0,40,0); c.lineTo(-14,0); c.quadraticCurveTo(-34,0,-34,-24); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(-32,-186,56,30); c.restore(); }
@@ -63,13 +68,24 @@ FILMS['intrus']=function(){
   const DANS_POT=[POT[0]+6,POT[1]-235], A_POT=Math.PI-.22, A_MAIN=.35;
   const ALLER=(t,co)=>({t0:t-1.25,t1:t-.45,t2:t+1.05,t3:t+1.85,co});
   const VOLS=[ALLER(tRepeins,'#f8f9fa'),ALLER(tIci+.35,'#40c057')];
-  function lePinceau(T){ const pA=[XP(5),0];
+  /* relecture 4 : le pinceau ne vole plus seul. Une main de grand (le bras vient du haut de l'image) le prend dans le pot, repeint, le repose ;
+     au début, il quitte la main de Ti Margo en fondu et réapparaît dans le pot. */
+  const prise=(x,y,a)=>[x-40*Math.sin(a),y+40*Math.cos(a)];
+  function brasGrand(c,gx,gy,ouverte=false){ const sx=gx+150, sy=-40; c.save(); c.lineCap='round'; c.lineJoin='round';
+    for(const [k,w] of [['rgba(0,0,0,.45)',54],['#7048e8',46]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo(gx+110,(sy+gy)/2,gx+18,gy-34); c.stroke(); }
+    c.fillStyle='#e8b48c'; c.strokeStyle='#8a4f22'; c.lineWidth=5; c.beginPath(); if(ouverte) c.ellipse(gx+6,gy-8,30,24,0,0,7); else c.roundRect(gx-30,gy-26,60,52,18); c.fill(); c.stroke();
+    if(!ouverte){ c.lineWidth=3; for(const d of [-12,2,16]){ c.beginPath(); c.moveTo(gx-30,gy+d); c.lineTo(gx-12,gy+d); c.stroke(); } } c.restore(); }
+  function lePinceau(T){ const pA=[XP(5),0], gP=prise(...DANS_POT,A_POT);
     if(T<dire){ if(T<acc+1.6) return; const [hx,hy]=mainPxMS(); pinceau(dev,hx+6,hy-6,A_MAIN); return; }
-    if(T<dire+.8){ const [hx,hy]=mainPxMS(), u=douxE(entreE(T,dire,dire+.8)), p=volMA([hx+6,hy-6],DANS_POT,u,120); pinceau(dev,p[0],p[1],A_MAIN+(A_POT-A_MAIN)*u); return; }
-    for(const v of VOLS){ if(T<v.t0||T>v.t3) continue; const yP=YH-46+(YB-30-YH+46)*douxE(entreE(T,v.t1,v.t2)), haut=[pA[0],YH-46-170];
-      if(T<v.t1){ const u=entreE(T,v.t0,v.t1), p=volMA(DANS_POT,haut,u,160); pinceau(dev,p[0],p[1],A_POT+(Math.PI-A_POT)*douxE(u),v.co); return; }
-      if(T<v.t2){ pinceau(dev,pA[0]+Math.sin(T*18)*14,yP-180,Math.PI,v.co); return; }
-      const u=entreE(T,v.t2,v.t3), p=volMA([pA[0],YB-30-180],DANS_POT,u,160); pinceau(dev,p[0],p[1],Math.PI+(A_POT-Math.PI)*douxE(u),v.co); return; }
+    if(T<dire+.8){ const [hx,hy]=mainPxMS(), u=entreE(T,dire,dire+.8); dev.save(); dev.globalAlpha=1-u; pinceau(dev,hx+6,hy-6,A_MAIN); dev.globalAlpha=u; pinceau(dev,...DANS_POT,A_POT); dev.restore(); return; }
+    for(const v of VOLS){ if(T<v.t0-.6||T>v.t3+.6) continue; const yP=YH-46+(YB-30-YH+46)*douxE(entreE(T,v.t1,v.t2)), haut=[pA[0],YH-46-170];
+      /* la main descend du haut jusqu'au pot, et remonte après */
+      if(T<v.t0||T>v.t3){ pinceau(dev,...DANS_POT,A_POT); const u=T<v.t0?douxE(entreE(T,v.t0-.6,v.t0)):1-douxE(entreE(T,v.t3,v.t3+.6)); brasGrand(dev,gP[0],gP[1]-(1-u)*(gP[1]+120),u<1); return; }
+      let x,y,a;
+      if(T<v.t1){ const u=entreE(T,v.t0,v.t1), p=volMA(DANS_POT,haut,u,160); [x,y,a]=[p[0],p[1],A_POT+(Math.PI-A_POT)*douxE(u)]; }
+      else if(T<v.t2){ [x,y,a]=[pA[0]+Math.sin(T*18)*14,yP-180,Math.PI]; }
+      else { const u=entreE(T,v.t2,v.t3), p=volMA([pA[0],YB-30-180],DANS_POT,u,160); [x,y,a]=[p[0],p[1],Math.PI+(A_POT-Math.PI)*douxE(u)]; }
+      pinceau(dev,x,y,a,v.co); brasGrand(dev,...prise(x,y,a)); return; }
     pinceau(dev,...DANS_POT,A_POT); }
   const peint=(T,v)=>douxE(entreE(T,v.t1,v.t2));
 
@@ -77,8 +93,8 @@ FILMS['intrus']=function(){
     if(T>=j){ /* le jeu : chaussette, cuillère, chaussette, cuillère… et une fourchette, l'intrus */
       K.debut('chambre'); const X=k=>740+k*262, Y=985;
       tO.forEach((t,k)=>{ const z=zoom(T,t-.1,.35); if(z<=0) return; ombreMS(fond,X(k),Y,110,18); fond.save(); fond.translate(X(k),Y); fond.scale(z,z); fond.translate(-X(k),-Y);
-        k%2?cuillere(fond,X(k),Y-247,1.9):chaussette(fond,X(k)-14,Y,1.6,'#f06595'); fond.restore(); });
-      { const z=zoom(T,tIntrusJ-.2,.35); if(z>0){ const l=luMS(T,tTrouve-.3,tBye+.4)*.9; ombreMS(fond,X(4),Y,110,18); fond.save(); fond.translate(X(4),Y); fond.scale(z,z); fond.translate(-X(4),-Y); fourchette(fond,X(4),Y-220,2,l); fond.restore(); } }
+        k%2?(cuillere(fond,X(k),Y-247,1.9),verre(fond,X(k),Y)):chaussette(fond,X(k)-14,Y,1.6,'#f06595'); fond.restore(); });
+      { const z=zoom(T,tIntrusJ-.2,.35); if(z>0){ const l=luMS(T,tTrouve-.3,tBye+.4)*.9; ombreMS(fond,X(4),Y,110,18); fond.save(); fond.translate(X(4),Y); fond.scale(z,z); fond.translate(-X(4),-Y); fourchette(fond,X(4),Y-220,2,l); verre(fond,X(4),Y); fond.restore(); } }
       K.nuit(T); return; }
     if(T>=q){ const R=T>=r; K.debut('voisine');
       const v=VOLS[1], u=R?peint(T,v):0;
