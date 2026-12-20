@@ -36,7 +36,9 @@ FILMS['pb-tout']=function(outils){
       if(roule){ c.strokeStyle='#495057'; c.lineWidth=4; const b=roule*6; c.beginPath(); c.moveTo(a+Math.cos(b)*12,62+Math.sin(b)*12); c.lineTo(a+Math.cos(b)*26,62+Math.sin(b)*26); c.stroke(); } }
     c.restore(); }
   /* un camion qui rentre : de la droite (hors de l'écran) à sa place, entre a et b */
-  function rentre(c,x,y,w,T,a,b,l){ if(T<a) return; const u=douxE(entreE(T,a,b)), px=1300+(x-1300)*u; camion(c,px,y,w,{l,roule:u<1?T*3:0}); }
+  /* un camion qui rentre : il arrive par la route (dans la cour, devant la façade), puis monte à sa place par la grande porte ouverte, entre a et b */
+  const ROUTE=985;
+  function rentre(c,x,y,w,T,a,b,l){ if(T<a) return; const m=a+(b-a)*.62, u=douxE(entreE(T,a,m)), v=douxE(entreE(T,m,b)), px=1300+(x-1300)*u, py=ROUTE+(y-ROUTE)*v; camion(c,px,py,w,{l,roule:v<1?T*3:0}); }
   function fondPorte(c){ /* le jeu : une porte d'entrée, un paillasson */ c.fillStyle='#fff3bf'; c.fillRect(0,0,1080,1920); c.fillStyle='rgba(250,176,5,.12)'; for(let x=30;x<1080;x+=120) c.fillRect(x,0,60,1300);
     c.fillStyle='#1c7ed6'; c.strokeStyle='#0b3d73'; c.lineWidth=8; c.beginPath(); c.roundRect(310,300,460,700,[20,20,0,0]); c.fill(); c.stroke(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(700,660,18,0,7); c.fill();
     const g=c.createLinearGradient(0,1000,0,1920); g.addColorStop(0,'#dcae78'); g.addColorStop(1,'#c99256'); c.fillStyle=g; c.fillRect(0,1000,1080,920); c.fillStyle='#fff'; c.fillRect(0,984,1080,20); }
@@ -50,8 +52,8 @@ FILMS['pb-tout']=function(outils){
     if(T<q){ /* deux garés, puis un, puis un autre */
       const lg=Math.max(luMS(T,tDeux-.3,tRentre-.3)*.7,luMS(T,tDeux2-.3,tE2-.3)*.9,luMS(T,tTout-.4)*.7);
       for(const x of XA) camion(fond,x,YA,380,{l:lg});
-      rentre(fond,XA[0],YB,380,T,tRentre-.6,tRentre+1.2,Math.max(luMS(T,tE2-.3,tE3-.3)*.9,luMS(T,tTout-.4)*.7));
-      rentre(fond,XA[1],YB,380,T,tE1-.6,tE1+1.2,Math.max(luMS(T,tE3-.3,tTout-.4)*.9,luMS(T,tTout-.4)*.7));
+      rentre(fond,XA[0],YB,380,T,tRentre-.7,tRentre+.9,Math.max(luMS(T,tE2-.3,tE3-.3)*.9,luMS(T,tTout-.4)*.7));
+      rentre(fond,XA[1],YB,380,T,tE1-.5,tE1+1.1,Math.max(luMS(T,tE3-.3,tTout-.4)*.9,luMS(T,tTout-.4)*.7));
       if(T<tCaserne+1.5) ceintureMS(fond,540,960,.7);
       K.nuit(T); return; }
     const R=T>=r;
@@ -59,10 +61,11 @@ FILMS['pb-tout']=function(outils){
     const lg=!R?luMS(T,tTroisQ-.3,tTrois2Q-.3)*.8:Math.max(luMS(T,tTroisR-.3,E[0]-.3)*.9,luMS(T,tToutR-.4)*.7);
     for(const x of XQ) camion(fond,x,QA,310,{l:lg});
     XQ.forEach((x,k)=>{ const a=tRentrent-.9+k*.7, l=!R?luMS(T,tTrois2Q-.3,tCombien)*.7:Math.max(luMS(T,E[k]-.3,(E[k+1]||tToutR)-.4)*.9,luMS(T,tToutR-.4)*.7);
-      rentre(fond,x,QB,310,T,a,a+1.4,l); });
+      rentre(fond,x,QB,310,T,a,a+1.3,l); });
     for(const k of [0,1,2]) if(R&&T>=E[k]-.2&&T<E[k]+1) mainMA(dev,XQ[k]+40,QB-20,1,1);
     [['vert',5],['orange',4],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===2?luMS(T,tViolette-.3):0;
-      if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
+      const zc=R?1:entreE(T,tRentrent+1.85,tRentrent+2.35); if(zc<=0) return; fond.save(); fond.globalAlpha=zc;   /* les cartes arrivent quand les camions sont rentrés */
+      if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); fond.restore(); });
     K.nuit(T); }
 
   miniMSv(tTout+.6,'Combien <span style="color:#e8590c">en tout</span> ?',{y:935,fs:84,x:90,w:900});
