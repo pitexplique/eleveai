@@ -88,7 +88,7 @@ FILMS['programme']=function(outils){
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:48px!important;} #carte .choix{min-height:96px;font-size:42px!important;line-height:1.08;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{font-size:40px!important;line-height:1.08;} #carte .choix{min-height:70px;font-size:42px!important;line-height:1.08;} #carte #pause{font-size:38px;} #carte .q .ligne{text-wrap:balance;}'; /* corr-3 (20/12) : carte resserrée, « et choisis ! » reste dans l'image */ document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a';
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
