@@ -31,9 +31,9 @@ FILMS['motif-cache']=function(outils){
     /* le sol de la fête */
     g=c.createLinearGradient(0,780,0,1080); g.addColorStop(0,'#e9d8a6'); g.addColorStop(1,'#d4b483'); c.fillStyle=g; c.fillRect(0,760,1920,320);
     /* l'estrade du petit train et ses rails */
-    c.fillStyle='#c98a4b'; c.strokeStyle='#7c4f30'; c.lineWidth=6; c.beginPath(); c.rect(590,RY+12,1340,70); c.fill(); c.stroke();
-    c.strokeStyle='rgba(124,79,48,.5)'; c.lineWidth=4; for(let x=640;x<1920;x+=110){ c.beginPath(); c.moveTo(x,RY+12); c.lineTo(x,RY+82); c.stroke(); }
-    c.fillStyle='#868e96'; c.fillRect(590,RY+4,1340,10); c.fillStyle='#5c3a1e'; for(let x=600;x<1920;x+=48) c.fillRect(x,RY+12,26,8); }
+    c.fillStyle='#c98a4b'; c.strokeStyle='#7c4f30'; c.lineWidth=6; c.beginPath(); c.rect(632,RY+12,1298,70); c.fill(); c.stroke();
+    c.strokeStyle='rgba(124,79,48,.5)'; c.lineWidth=4; for(let x=680;x<1920;x+=110){ c.beginPath(); c.moveTo(x,RY+12); c.lineTo(x,RY+82); c.stroke(); }
+    c.fillStyle='#868e96'; c.fillRect(632,RY+4,1298,10); c.fillStyle='#5c3a1e'; for(let x=642;x<1920;x+=48) c.fillRect(x,RY+12,26,8); }
 
   /* un wagon d'enfant : milieu x, couleur, lumière */
   function wagon(c,x,co,l=0,attelage=true){ lueurPS(c,x,RY-70,WW*.75,110,l); const [cl,cf]=CO[co]; c.save(); c.lineJoin='round';
