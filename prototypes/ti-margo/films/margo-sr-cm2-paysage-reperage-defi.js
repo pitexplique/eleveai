@@ -131,9 +131,9 @@ FILMS['reperage-defi']=function(outils){
       if(T>=l3){ c.save(); c.setLineDash([14,10]); c.strokeStyle=VIOLET; c.lineWidth=5; c.beginPath(); c.moveTo(...A1); c.lineTo(...le(A1,A4,pr(T,m3('au-dessus'),.9))); c.stroke(); c.beginPath(); c.moveTo(...A3); c.lineTo(...le(A3,A4,pr(T,m3('hauteur'),.9))); c.stroke(); c.restore(); }
       for(const [p,t] of [[A1,t1],[A2,t2],[A3,t3]]) if(T>=t) capteurSR106P(c,...p,S*1.1);
       if(T>=l3&&T>=m3('cinq')) capteurSR106P(c,...A4,S*1.1);
-      if(T>=t1) et(t1,`(1${NBSP};${NBSP}1)`,A1[0]+20,A1[1]+46,26,BLEU,{fond:'#fff'}); if(T>=t2) et(t2,`(5${NBSP};${NBSP}1)`,A2[0]+20,A2[1]+46,26,BLEU,{fond:'#fff'}); if(T>=t3) et(t3,`(5${NBSP};${NBSP}5)`,A3[0]+74,A3[1]-34,26,BLEU,{fond:'#fff'});
+      if(T>=t1) et(t1,`(1${NBSP};${NBSP}1)`,A1[0]+20,A1[1]+47,26,BLEU,{fond:'#fff'}); if(T>=t2) et(t2,`(5${NBSP};${NBSP}1)`,A2[0]+20,A2[1]+47,26,BLEU,{fond:'#fff'}); if(T>=t3) et(t3,`(5${NBSP};${NBSP}5)`,A3[0]+80,A3[1]-34,26,BLEU,{fond:'#fff'});
       if(T>=l3){ et(m3('au-dessus'),['au-dessus du 1er :','1er nombre 1'],880,170,40,VIOLET,{maxW:480}); et(m3('hauteur'),['à la hauteur du 3e :','2e nombre 5'],880,340,40,VIOLET,{maxW:480});
-        if(T>=m3('cinq')){ et(m3('cinq'),`(1${NBSP};${NBSP}5)`,880,520,58,ROSE,{lueur:1,maxW:480}); et(m3('cinq'),`(1${NBSP};${NBSP}5)`,A4[0]+74,A4[1]-34,26,ROSE,{fond:'#fff'}); } } /* corr-3b (20/12) : (1 ; 5) à droite de l'antenne comme (5 ; 5), plus sur la boule rouge ; (1 ; 1) et (5 ; 1) plus bas, loin des capteurs */
+        if(T>=m3('cinq')){ et(m3('cinq'),`(1${NBSP};${NBSP}5)`,880,520,58,ROSE,{lueur:1,maxW:480}); et(m3('cinq'),`(1${NBSP};${NBSP}5)`,A4[0]+80,A4[1]-34,26,ROSE,{fond:'#fff'}); } } /* corr-3b (20/12) : (1 ; 5) à droite de l'antenne comme (5 ; 5), plus sur la boule rouge ; (1 ; 1) et (5 ; 1) plus bas, loin des capteurs */
       else { et(m2('exemple'),'un exemple',880,150,46,BLEU,{maxW:480}); et(td,['trois coins','d\'un carré'],880,340,50,ORANGE,{lueur:1,maxW:480}); }
     } else if(T>=l1){ /* la méthode du défi */
       ligneSR106P(c,T,m1('défi'),'Défi de repérage :',-60,150,60,CRAIE.jaune,1180);
