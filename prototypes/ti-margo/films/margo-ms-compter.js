@@ -4,10 +4,11 @@
    bleue (5) à gauche, ROUGE (6) au milieu, verte (4) à droite → la rouge. Ti Margo un peu plus petit (taille 0,8) pour laisser la place aux cartes. */
 FILMS['compter']=function(outils){
   const DUR={'00-accroche':11.747,'01-question':10.859,'01b-reponse':26.209,'02-jeu':14.015};
-  const COUL={r:'#fa5252',b:'#4dabf7',g:'#69db7c'}, S=1.35, SR=1.2;
-  const V=[[235,690,-.35,'r'],[540,670,.25,'b'],[835,695,-.2,'g'],[330,835,.3,'b'],[640,825,-.25,'g'],[905,835,.15,'r']];
-  const BOARD=[400,575], RS=[[260,0],[540,0],[820,0],[260,1],[540,1],[820,1]].map(([x,b])=>[x,BOARD[b]-44*SR]);
-  const CX=[190,540,890], CY=1030, CS=170, CARTES=[[5,'bleu'],[6,'rouge'],[4,'vert']];
+  /* relecture 4 : chaussures plus grandes (1,45), sur un grand paillasson rectangulaire, en deux rangées qui ne se touchent pas */
+  const COUL={r:'#fa5252',b:'#4dabf7',g:'#69db7c'}, S=1.45, SR=1.3;
+  const V=[[210,698,-.1,'r'],[540,698,.08,'b'],[870,698,-.08,'g'],[290,858,.1,'b'],[600,858,-.1,'g'],[890,858,.06,'r']];
+  const BOARD=[392,560], RS=[[260,0],[540,0],[820,0],[260,1],[540,1],[820,1]].map(([x,b])=>[x,BOARD[b]-44*SR]);
+  const CX=[190,540,890], CY=1050, CS=165, CARTES=[[5,'bleu'],[6,'rouge'],[4,'vert']];
 
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tOh=m0('oh'), tPartout=m0('partout'), tRanger=m0('ranger'), tCompte=m0('compte');
@@ -16,22 +17,22 @@ FILMS['compter']=function(outils){
   const dits=NB.map((w,k)=>k?mr(w):mr('une',1)), touche=dits.map((t,k)=>k?mr('encore',k):t-.35), tSix=mr('six',2), tRouge=mr('rouge');
   const mj=m('02-jeu'), tPose=mj('pose'), tRange=mj('range-les'), tBye=mj('bientot');
 
-  function decor(c){ c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,640); c.fillStyle='rgba(255,208,110,.22)'; for(let x=30;x<1080;x+=130) c.fillRect(x,0,62,640);
+  function decor(c){ c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,600); c.fillStyle='rgba(255,208,110,.22)'; for(let x=30;x<1080;x+=130) c.fillRect(x,0,62,600);
     /* le sol de l'entrée : un carrelage clair */
-    c.fillStyle='#e9ecef'; c.fillRect(0,640,1080,1280); c.strokeStyle='rgba(134,142,150,.35)'; c.lineWidth=4; for(let y=700;y<1920;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=0;x<1080;x+=135){ c.beginPath(); c.moveTo(x,640); c.lineTo(x+(x-540)*.5,1920); c.stroke(); }
-    c.fillStyle='#fff'; c.fillRect(0,630,1080,16);
+    c.fillStyle='#e9ecef'; c.fillRect(0,600,1080,1320); c.strokeStyle='rgba(134,142,150,.35)'; c.lineWidth=4; for(let y=660;y<1920;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=0;x<1080;x+=135){ c.beginPath(); c.moveTo(x,600); c.lineTo(x+(x-540)*.5,1920); c.stroke(); }
+    c.fillStyle='#fff'; c.fillRect(0,592,1080,16);
     /* le meuble à chaussures : deux planches, trois places chacune */
-    c.fillStyle='#e8c39e'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(100,222,880,380,14); c.fill(); c.stroke();
-    c.fillStyle='#f6e1c6'; c.fillRect(124,240,832,140); c.fillRect(124,414,832,140);
+    c.fillStyle='#e8c39e'; c.strokeStyle='#8a5a2b'; c.lineWidth=7; c.beginPath(); c.roundRect(100,218,880,370,14); c.fill(); c.stroke();
+    c.fillStyle='#f6e1c6'; c.fillRect(124,236,832,150); c.fillRect(124,410,832,146);
     c.fillStyle='#b5793f'; for(const y of BOARD){ c.beginPath(); c.roundRect(110,y,860,22,6); c.fill(); c.stroke(); }
-    /* le tapis de l'entrée */
-    tapisMS(c,540,765,480,150,'#ffd8a8','#d9480f'); }
+    /* le grand paillasson de l'entrée */
+    c.save(); c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=10; c.beginPath(); c.roundRect(30,612,1020,330,30); c.fill(); c.stroke(); c.globalAlpha=.6; c.lineWidth=6; c.beginPath(); c.roundRect(58,636,964,282,20); c.stroke(); c.restore(); }
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ /* une porte, six chaussures en ligne devant */
-      fond.fillStyle='#fff3d6'; fond.fillRect(0,0,1080,920); fond.fillStyle='#e9ecef'; fond.fillRect(0,920,1080,1000); fond.fillStyle='#fff'; fond.fillRect(0,910,1080,16);
-      fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(330,270,420,650,[30,30,0,0]); fond.fill(); fond.stroke(); fond.fillStyle='#ffd43b'; fond.beginPath(); fond.arc(700,620,18,0,7); fond.fill(); fond.stroke();
-      ['r','r','b','b','g','g'].forEach((k,i)=>{ const z=entreE(T,tPose+i*.25,tPose+i*.25+.3); if(z<=0) return; const l=luMS(T,tRange+.3+i*.3,tRange+.3+i*.3+.5); fond.save(); fond.globalAlpha=z; if(l>0) lueurMS(fond,128+i*165,980,100,66,l); chaussureMA(fond,128+i*165,990,1.05*bondMA(T,tRange+.3+i*.3,.15,.5),COUL[k]); fond.restore(); });
+    if(T>=jeu){ /* une porte, six chaussures devant, en deux rangées de trois (relecture 4 : plus grandes) */
+      fond.fillStyle='#fff3d6'; fond.fillRect(0,0,1080,760); fond.fillStyle='#e9ecef'; fond.fillRect(0,760,1080,1160); fond.fillStyle='#fff'; fond.fillRect(0,752,1080,16);
+      fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(390,240,300,520,[30,30,0,0]); fond.fill(); fond.stroke(); fond.fillStyle='#ffd43b'; fond.beginPath(); fond.arc(650,520,18,0,7); fond.fill(); fond.stroke();
+      ['r','r','b','b','g','g'].forEach((k,i)=>{ const z=entreE(T,tPose+i*.25,tPose+i*.25+.3); if(z<=0) return; const x=[200,540,880][i%3], y=i<3?845:985, l=luMS(T,tRange+.3+i*.3,tRange+.3+i*.3+.5); fond.save(); fond.globalAlpha=z; if(l>0) lueurMS(fond,x,y-10,120,74,l); chaussureMA(fond,x,y,1.4*bondMA(T,tRange+.3+i*.3,.15,.5),COUL[k]); fond.restore(); });
       K.nuit(T); return; }
     const R=T>=r, n=R?dits.filter(t=>T>=t).length:0;
     /* les chaussures : en vrac sur le tapis ; à la réponse, chacune vole au meuble quand on la touche */
