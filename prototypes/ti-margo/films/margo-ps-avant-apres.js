@@ -18,9 +18,10 @@ FILMS['avant-apres']=function(outils){
 
   function decor(c){ /* le salon : le mur vert d'eau, le grand miroir, le carrelage */
     c.fillStyle='#e6fcf5'; c.fillRect(0,0,1080,1010); c.fillStyle='rgba(99,230,190,.18)'; for(let x=0;x<1080;x+=90) c.fillRect(x,0,40,1010);
+    c.save(); c.translate(60,-100);  /* le miroir plus haut et à droite : loin des poils et des oreilles du chien */
     c.fillStyle='#ffd43b'; c.strokeStyle='#e8a400'; c.lineWidth=10; c.beginPath(); c.roundRect(640,230,360,420,40); c.fill(); c.stroke();
     const g=c.createLinearGradient(660,250,980,630); g.addColorStop(0,'#e7f5ff'); g.addColorStop(1,'#a5d8ff'); c.fillStyle=g; c.beginPath(); c.roundRect(664,254,312,372,28); c.fill();
-    c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=14; c.beginPath(); c.moveTo(720,320); c.lineTo(800,280); c.moveTo(720,380); c.lineTo(860,300); c.stroke();
+    c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=14; c.beginPath(); c.moveTo(720,320); c.lineTo(800,280); c.moveTo(720,380); c.lineTo(860,300); c.stroke(); c.restore();
     c.fillStyle='#fff'; c.fillRect(0,1000,1080,920); c.strokeStyle='rgba(134,142,150,.3)'; c.lineWidth=3; for(let y=1080;y<1920;y+=120){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=0;x<1080;x+=120){ c.beginPath(); c.moveTo(x,1000); c.lineTo(x,1920); c.stroke(); }
     /* la table de toilettage */
     c.fillStyle='#868e96'; c.fillRect(XC-200,YT+20,24,80); c.fillRect(XC+176,YT+20,24,80); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=7; c.beginPath(); c.roundRect(XC-290,YT-10,580,40,14); c.fill(); c.stroke(); }
