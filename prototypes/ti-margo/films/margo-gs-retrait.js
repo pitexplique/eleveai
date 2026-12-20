@@ -26,8 +26,8 @@ FILMS['retrait']=function(outils){
     const h=c.createLinearGradient(0,EAU,0,760); h.addColorStop(0,'#74c0fc'); h.addColorStop(1,'#339af0'); c.fillStyle=h; c.fillRect(-200,EAU,1456,560);
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=4; for(let k=0;k<14;k++){ const x=((k*173+T*14)%1300)-120, y=EAU+40+(k*61)%260; c.beginPath(); c.moveTo(x,y); c.lineTo(x+60,y); c.stroke(); } }
   /* un flamant rose tourné vers la droite : (x, y) = les pattes (dans l'eau) ; aile = les ailes levées (0 → 1) ; patte = une seule patte ; dort = les yeux fermés */
-  function flamantFL(c,x,y,s,{aile=0,patte=0,dort=0,vol=0,T=0,l=0,a=1}={}){ if(a<=0) return; c.save(); c.globalAlpha=Math.min(1,a); c.translate(x,y); haloCT(c,4*s,-215*s,62*s,170*s,l); c.scale(s,s);
-    if(!vol){ c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(0,0,46,10,0,0,7); c.fill(); }
+  function flamantFL(c,x,y,s,{aile=0,patte=0,dort=0,vol=0,envol=0,T=0,l=0,a=1}={}){ if(a<=0) return; c.save(); c.globalAlpha=Math.min(1,a); c.translate(x,y); haloCT(c,4*s,-215*s,62*s,170*s,l); c.scale(s,s);
+    if(!vol&&!envol){ c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(0,0,46,10,0,0,7); c.fill(); }
     c.strokeStyle='#e8829a'; c.lineWidth=7; c.lineCap='round';
     if(vol){ c.beginPath(); c.moveTo(-30,-212); c.lineTo(-110,-186); c.moveTo(-30,-205); c.lineTo(-108,-176); c.stroke(); }
     else { c.beginPath(); c.moveTo(-6,-190); c.lineTo(-8,-95); c.lineTo(-6,0); c.stroke(); if(patte){ c.beginPath(); c.moveTo(8,-190); c.lineTo(26,-128); c.lineTo(6,-108); c.stroke(); } else { c.beginPath(); c.moveTo(8,-190); c.lineTo(10,-95); c.lineTo(8,0); c.stroke(); } }
@@ -62,7 +62,10 @@ FILMS['retrait']=function(outils){
     c.fillStyle='#fff3bf'; c.beginPath(); c.moveTo(-w*.44,-w*.02); c.quadraticCurveTo(0,w*.3,w*.44,-w*.02); c.quadraticCurveTo(0,-w*.34,-w*.44,-w*.02); c.closePath(); c.fill();
     c.fillStyle='#5c3b1e'; for(const g of [-1,1]){ c.beginPath(); c.ellipse(g*w*.09,-w*.04,w*.035,w*.06,g*.4,0,7); c.fill(); } c.restore(); }
 
-  const X9=i=>60+i*114, YP=700, S9=.8, VOLE=[1,3,5,7], BUL=[528,128,90];
+  /* neuf flamants aérés (23 px entre deux) ; les quatre de DROITE s'envolent, de droite à gauche, chacun vers sa place dans le ciel à droite (loin des mains et de la bulle) */
+  const X9=i=>67+i*114, YP=700, S9=.68, VOLE=[8,7,6,5], BUL=[528,128,90], CIEL=[[900,190],[940,350],[700,190],[760,360]], SC=.45;
+  /* le vol : d'abord une montée VERTICALE, pattes pendantes, jusqu'au-dessus des têtes des voisins (il ne croise personne), puis il plane vers sa place en rapetissant */
+  const volFL=(k,u)=>{ const x0=X9(VOLE[k]), [X,Y]=CIEL[k], x1=k===0?x0-30:x0; if(u<.3){ const v=douxE(u/.3); return [x0+(x1-x0)*v,YP-140*v,S9,1]; } const v=douxE((u-.3)/.7); return [x1+(X-x1)*v,YP-140+(Y-YP+140)*v-40*Math.sin(Math.PI*v),S9+(SC-S9)*v,0]; };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ tableCT(c,430);
@@ -79,9 +82,11 @@ FILMS['retrait']=function(outils){
     const enR=T>=r, n=enR?nbDitGS(T,N):0, gr=enR&&T>=tF4-.1;
     for(let i=0;i<9;i++){ const k=VOLE.indexOf(i), a=enR?1:Math.min(1,entreE(T,q+.2+i*.07,q+.5+i*.07));
       if(k>=0){ const u=enR?entreE(T,U[k]-.1,N[k]+.6):0;
-        if(u>0){ const v=douxE(u); flamantFL(c,X9(i)+170*v,YP-470*v,S9,{aile:1,vol:1,T,a:1-entreE(u,.45,.9),l:.8}); continue; }
+        if(u>0){ const [x,y,s,monte]=volFL(k,Math.min(1,u)); /* il monte tout droit, pattes pendantes, puis il plane */ flamantFL(c,x,y,s,{aile:1,vol:monte?0:1,envol:1,T,a:1-entreE(u,.75,1),l:u<.75?.8:0}); continue; }
         flamantFL(c,X9(i),YP,S9,{aile:enR?1:entreE(T,t4-.1,t4+.5),a,l:!enR&&T>=t4-.1&&T<tComb-.3?.8:0}); continue; }
       flamantFL(c,X9(i),YP,S9,{a,l:enR&&T>=tReste-.1&&!gr?.75:!enR&&T>=tFlQ-.1&&T<t4-.4?.5:0}); }
+    /* « Quatre, ce sont ceux qui s'envolent » : les quatre partis reviennent un instant dans le ciel, en transparence */
+    if(enR){ const z=entreE(T,tF4-.2,tF4+.3)-entreE(T,tF6-.6,tF6-.2); if(z>0) for(let k=0;k<4;k++) flamantFL(c,CIEL[k][0],CIEL[k][1],SC,{aile:1,vol:1,T,a:.5*z,l:.6*z}); }
     if(enR){ if(T>=tF6){ bulleNbGS(c,...BUL.slice(0,2),6,{r:BUL[2],z:zoom(T,tF6,.4),coul:GRIS}); croixFL(c,BUL[0],BUL[1],58,zoom(T,tF6+.5,.4)); }
       else if(T>=tF4){ bulleNbGS(c,...BUL.slice(0,2),4,{r:BUL[2],z:zoom(T,tF4,.4),coul:GRIS}); croixFL(c,BUL[0],BUL[1],58,zoom(T,tF4+.5,.4)); }
       else { const i=n, t0=i?N[i-1]:r, u=entreE(T,t0,t0+.55), dy=i?32*Math.sin(Math.PI*u):0; bulleNbGS(c,BUL[0],BUL[1]+dy,9-n,{r:BUL[2],lueur:i===4&&T>=tReste-.1||u<1&&i>0||T>=t9r-.1&&T<t9r+.8?1:0});
@@ -93,7 +98,7 @@ FILMS['retrait']=function(outils){
     choix:[[mainsSvgGS(5),mq('cinq')],[mainsSvgGS(4),mq('quatre',3)],[mainsSvgGS(6),mq('six')]],reponse:phraseCT(`🦩${NBSP}${NBSP}5`,[N[3]])});
   /* la miniature : le lac, des flamants posés, deux qui s'envolent (aucune réponse) */
   const flM=(x,y,s,vol)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#c2255c" stroke-width="4">${vol?'<path d="M-30 -212 L-110 -186 M-30 -205 L-108 -176" stroke="#e8829a" stroke-width="7"/>':'<path d="M-6 -190 L-6 0 M8 -190 L8 0" stroke="#e8829a" stroke-width="7"/>'}<path d="${vol?'M34 -232 Q70 -250 92 -250':'M34 -232 C88 -262 -18 -298 30 -345'}" fill="none" stroke="#f783ac" stroke-width="14"/><circle cx="${vol?96:34}" cy="${vol?-256:-351}" r="19" fill="#f783ac"/><path d="M${vol?110:48} ${vol?-262:-357} q26 6 22 30 l-14 -14 z" fill="#fff"/><circle cx="${vol?101:39}" cy="${vol?-260:-355}" r="4" fill="#212529" stroke="none"/><ellipse cx="-44" cy="-206" rx="16" ry="9" fill="#212529" stroke="none"/><ellipse cx="0" cy="-214" rx="48" ry="32" fill="#f783ac"/>${vol?'<ellipse cx="-14" cy="-290" rx="20" ry="64" fill="#faa2c1" transform="rotate(-25 -10 -228)"/><ellipse cx="14" cy="-290" rx="20" ry="64" fill="#faa2c1" transform="rotate(25 10 -228)"/>':'<ellipse cx="-4" cy="-220" rx="34" ry="18" fill="#faa2c1"/>'}</g>`;
-  const miniD=`<svg width="1000" height="540" viewBox="0 0 1000 540"><rect width="1000" height="540" rx="40" fill="#d0ebff"/><path d="M0 300 H1000 V500 A40 40 0 0 1 960 540 H40 A40 40 0 0 1 0 500 Z" fill="#4dabf7"/>${[120,320,520].map(x=>flM(x,520,1.18,0)).join('')}${flM(700,480,.9,1)}${flM(860,390,.9,1)}</svg>`;
+  const miniD=`<svg width="1000" height="540" viewBox="0 0 1000 540"><rect width="1000" height="540" rx="40" fill="#d0ebff"/><path d="M0 300 H1000 V500 A40 40 0 0 1 960 540 H40 A40 40 0 0 1 0 500 Z" fill="#4dabf7"/>${[120,320,520].map(x=>flM(x,520,1.18,0)).join('')}${flM(690,500,.8,1)}${flM(845,335,.8,1)}</svg>`;
   miniShortGS(outils,q-.3,`Combien vont rester${NBSP}?`,miniD);
   return { clips,FIN,titre:'Les flamants roses du lac',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',cuts:[finTitre,q,r,com,f],question:laQuestion,
     jouer:jouerShortCT(tab,dessiner,{acc,finTitre,q,r,com,f,tFier:N[3],tEcrivez,special:(P,T,g)=>{ if(T<tPatte-.3||T>=tArrive+1.4) return false; /* Ti Margo essaie de tenir sur une patte, et vacille */
