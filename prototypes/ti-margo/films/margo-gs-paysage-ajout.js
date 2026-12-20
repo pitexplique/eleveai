@@ -11,11 +11,11 @@ FILMS['ajout']=function(outils){
   /* ---------- places (avant le kit : les décors les lisent) ---------- */
   /* le grand camion des scènes ; ses six cartons (deux rangées de trois) */
   const GC={x0:290,yBas:560,w:740,h:296}, SLOTC=[[392,502],[547,502],[702,502],[392,392],[547,392],[702,392]], ATTC=[[290,692],[480,692]];
-  const GT=[78,120,100,-70,300], GB=[560,100,86];
+  const GT=[78,120,100,-70,300], GB=[545,140,62];
   /* le camion des questions (la cabine est sous la carte) ; huit places de chaises */
-  const PC={x0:-80,yBas:600,w:1000,h:380}, SLOTQ=k=>60+(k%4)*150, YCHQ=k=>k<4?518:346, ATTQ=[166,291,416], PT=[118,104,70,-40,215], PB=[310,100,68], PQ=[585,100,70];
+  const PC={x0:-80,yBas:600,w:1000,h:380}, SLOTQ=k=>60+(k%4)*150, YCHQ=k=>k<4?484:320, ATTQ=[170,268,366], PT=[118,104,70,-40,215], PB=[310,100,68], PQ=[648,96,62];
   /* la caisse de la question 2 : cinq peluches devant, quatre derrière */
-  const CA={x0:-85,yBas:600,w:560,h:290}, OURS=[[-15,0],[89,0],[193,0],[297,0],[401,0],[37,1],[141,1],[245,1],[349,1]], FILLE=548;
+  const CA={x0:-85,yBas:600,w:560,h:290}, OURS=[[-15,0],[89,0],[193,0],[297,0],[401,0],[37,1],[141,1],[245,1],[349,1]], FILLE=593;
 
   const DUR={'00-accroche':14.255,'01-ferme':22.18,'02-ouvre':9.845,'03-question':22.55,'03b-reponse':20.295,'04-question':21.87,'04b-reponse':16.73,'05-appris':10.43,'06-abonne':6.1};
   const K=kitCT(outils,DUR,{'00-accroche':1.1,'01-ferme':1.2,'02-ouvre':1.4,'03-question':10.4,'03b-reponse':1.4,'04-question':10.4,'04b-reponse':1.4,'05-appris':1.4},true);
@@ -105,7 +105,7 @@ FILMS['ajout']=function(outils){
         c.fillStyle='rgba(255,255,255,.85)'; c.strokeStyle='#74c0fc'; c.lineWidth=5; c.beginPath(); c.roundRect(x-160,Y-220,320,440,26); c.fill(); c.stroke();
         if(i===0){ const v=douxE(entreE(T,ap+.8,tAf)); camionAJ(c,{x0:x-150,yBas:Y+150,w:300,h:180},{ferme:v,contenu:cc=>{ cartonAJ(cc,x-92,Y+116,.6); cartonAJ(cc,x-12,Y+116,.6); }}); flecheBasAJ(c,x-50,Y-190,70); }
         if(i===1){ penseeCT(c,x+10,Y-20,120,'',x-120,Y+190,{z:1}); for(let k=0;k<4;k++) cartonAJ(c,x-38+(k%2)*96,Y-48+Math.floor(k/2)*78,.5); }
-        if(i===2){ const v=entreE(T,tAr-.2,tAc+.4), [cx2,cy2,a]=entreAJ([x+60,Y+205],porteAJ({x0:x-150,yBas:Y+150,w:300,h:180}),v); camionAJ(c,{x0:x-150,yBas:Y+150,w:300,h:180},{ferme:1,petite:1}); cartonAJ(c,cx2,cy2,.55,{a}); }
+        if(i===2){ const v=entreE(T,tAr-.2,tAc+.4), [cx2,cy2,a]=entreAJ([x-126,Y+150],porteAJ({x0:x-95,yBas:Y+150,w:245,h:150}),v); camionAJ(c,{x0:x-95,yBas:Y+150,w:245,h:150},{ferme:1,petite:1}); cartonAJ(c,cx2,cy2,.55,{a}); }
         c.restore(); });
       tab.maj(); return; }
     /* ---- question 2 et sa réponse : la caisse de peluches ---- */
@@ -116,7 +116,7 @@ FILMS['ajout']=function(outils){
       caisseAJ(c,CA,{ferme,contenu:cc=>{ const yb=CA.yBas-18-4; [5,6,7,8,0,1,2,3,4].forEach(i=>{ if(i>=nIn) return; const [ox,ar]=OURS[i]; oursAJ(cc,ox,yb-ar*102,.68,i,{l:lumO(i),a:aO(i)}); }); }});
       if(enR&&T>=tHuitF2){ const [ox,ar]=OURS[8]; oublieAJ(c,ox,CA.yBas-22-ar*102-46,44,56); }
       /* la petite fille et ses deux peluches */
-      const fx=enR?FILLE:FILLE+120*(1-douxE(entreE(T,tFille-.6,tFille+.6))), marche=!enR&&T>=tFille-.6&&T<tFille+.6;
+      const fx=enR?FILLE:FILLE+90*(1-douxE(entreE(T,tFille-.6,tFille+.6))), marche=!enR&&T>=tFille-.6&&T<tFille+.6;
       if(T>=tFille-.6&&!(enR&&T>=tNeuf2-.5)){ c.save(); c.globalAlpha=enR?1-entreE(T,tNeuf2-.5,tNeuf2):entreE(T,tFille-.6,tFille); filleAJ(c,fx,688,1.4,T,{marche}); c.restore(); }
       for(let k=0;k<2;k++){ const dep=[fx+(k?40:-40),688-120*1.4+60], t1=enR?R2[k]:1e9, u=entreE(T,t1-1.3,t1-.05);
         if(T<tFille-.6||u>=1) continue; const lt=!enR&&T>=tDeuxQ-.1&&T<tComb2-.2?.8:0; if(u<=0) oursAJ(c,dep[0],dep[1],.7,7+k,{l:lt}); else { const a=douxE(u), X=dep[0]+(195-dep[0])*a, Y=dep[1]+(CA.yBas-CA.h+30-dep[1])*a-120*Math.sin(Math.PI*a); oursAJ(c,X,Y,.7-.02*a,7+k,{a:u>.85?1-(u-.85)/.15:1}); } }
@@ -132,10 +132,10 @@ FILMS['ajout']=function(outils){
       const ouvre=enR?douxE(entreE(T,tHuit2-.4,tHuit2+.3)):0, ferme=enR?1-ouvre:douxE(entreE(T,tFermeQ-.2,tFermeQ+.6)), nIn=enR?5+nbDitGS(T,R1.map(t=>t-.05)):5;
       const lumC=k=>{ if(!enR) return T>=tC5-.1&&T<tFermeQ-.3&&k<5?.8:0; if(T>=tTroisF&&T<tSeptF) return k>=5?.9:0; if(T>=tSeptF) return k<7?.7:0; if(T>=tHuit2-.1) return .9; return 0; };
       const entr=k=>enR?entreE(T,R1[k]-1.3,R1[k]-.05):0, petite=enR&&R1.some(t=>T>=t-1.5&&T<t+.1)?1:0;
-      camionAJ(c,PC,{ferme,petite,contenu:cc=>{ cc.fillStyle='#b07040'; cc.strokeStyle='#6b4420'; cc.lineWidth=4; cc.fillRect(-70,346,680,12); cc.strokeRect(-70,346,680,12); for(let k=0;k<nIn;k++) chaiseAJ(cc,SLOTQ(k),YCHQ(k)-(k<4?0:12)+12,1.15,{l:lumC(k),a:enR&&T>=tSeptF&&k===7?.35:1}); }});
-      if(enR&&T>=tSeptF) oublieAJ(c,SLOTQ(7),YCHQ(7)-80,58,100);
-      for(let k=0;k<3;k++){ if(T<tRaj-.3) continue; const u=entr(k); if(u>=1) continue; const z=enR?1:Math.min(1,entreE(T,tRaj-.3+k*.2,tRaj+.2+k*.2)); if(z<=0) continue; const [x,y,a]=entreAJ([ATTQ[k],688],porte,u);
-        chaiseAJ(c,x,y,.85*(u>0?1-.3*u:1)*z,{a,l:!enR&&T>=tTrois-.1&&T<tComb1-.2?.8:0}); }
+      camionAJ(c,PC,{ferme,petite,contenu:cc=>{ cc.fillStyle='#b07040'; cc.strokeStyle='#6b4420'; cc.lineWidth=4; cc.fillRect(-70,320,680,12); cc.strokeRect(-70,320,680,12); cc.fillStyle='#c08a5a'; cc.fillRect(-70,496,680,40); cc.strokeRect(-70,496,680,40); for(let k=0;k<nIn;k++) chaiseAJ(cc,SLOTQ(k),YCHQ(k)+12-(k<4?0:12),.95,{l:lumC(k),a:enR&&T>=tSeptF&&k===7?.35:1}); }});
+      if(enR&&T>=tSeptF) oublieAJ(c,SLOTQ(7),YCHQ(7)-66,52,86);
+      for(let k=0;k<3;k++){ if(T<tRaj-.3) continue; const u=entr(k); if(u>=1) continue; const z=enR?1:Math.min(1,entreE(T,tRaj-.3+k*.2,tRaj+.2+k*.2)); if(z<=0) continue; const [x,y,a]=entreAJ([ATTQ[k],692],porte,u);
+        chaiseAJ(c,x,y,.75*(u>0?1-.3*u:1)*z,{a,l:!enR&&T>=tTrois-.1&&T<tComb1-.2?.8:0}); }
       if(!enR){ if(T>=tC5) voleAJ(c,T,tTete1-.8,5,PB,PT); if(T>=tComb1) demandeCT(c,...PQ,zoom(T,tComb1,.4)); if(T>=tDoigts1-.2) mainLeveeE(c,650,640,.95,0,'#1c7ed6'); }
       else { penseeCT(c,PT[0],PT[1],PT[2],5,PT[3],PT[4],{z:1+.14*Math.max(0,1-Math.abs(T-tCinqR-.3)*3)});
         const n=nbDitGS(T,R1); if(T<tTroisF){ if(n) bulleNbGS(c,...PQ.slice(0,2),5+n,{r:PQ[2],z:zoom(T,T>=tHuit2?tHuit2:R1[n-1],.4),lueur:n===3?1:0}); if(n&&T<tHuit2) mainLeveeE(c,650,640,.95,n,'#1c7ed6',{lueur:.8}); }
@@ -145,7 +145,7 @@ FILMS['ajout']=function(outils){
     /* ---- 02 : la porte s'ouvre, six cartons ---- */
     if(T>=s2){ rueAJ(c,GC.yBas); const o=douxE(entreE(T,tOuvre-.2,tOuvre+.7)), lc=T>=tSix-.1&&T<tRajoute-.2?.7:0;
       camionAJ(c,GC,{ferme:1-o,contenu:cc=>SLOTC.forEach(([x,y])=>cartonAJ(cc,x,y,1.05,{l:lc}))}); fabienAJ(c,135,690,1.12);
-      if(T>=tSix){ const g=1+.32*douxE(entreE(T,tPlus-.3,tPlus+.5)); bulleNbGS(c,GB[0],GB[1]+10*(g-1),6,{r:GB[2]*g,z:zoom(T,tSix,.4),lueur:1}); }
+      if(T>=tSix){ const g=1+.2*douxE(entreE(T,tPlus-.3,tPlus+.5)); bulleNbGS(c,GB[0],GB[1]+10*(g-1),6,{r:GB[2]*g,z:zoom(T,tSix,.4),lueur:1}); }
       tab.maj(); return; }
     /* ---- 01 : quatre cartons, la porte se ferme, je garde quatre dans ma tête, et on en met encore deux ---- */
     if(T>=s1){ rueAJ(c,GC.yBas); const porte=porteAJ(GC), ferme=douxE(entreE(T,tFerme-.2,tFerme+.7)), n=nbDitGS(T,D1);
