@@ -4,9 +4,9 @@
    violette (6) à droite → l'orange. 12 s de silence. */
 FILMS['pb-tout']=function(){
   /* les sandwichs : quatre au fond de la nappe, les deux du panier devant */
-  const SW=262, SX=[790,1080,1370,1660,940,1230], SY=[700,700,700,700,890,890], PAN=[1700,1045];
+  const SW=262, SX=[770,1050,1330,1610,940,1230], SY=[700,700,700,700,890,890], PAN=[1740,1060];
   /* la question : le grand panier à cinq places, les cartes */
-  const PX=[940,1090,1240,1390,1540], PY=520, PR=58, HY=300, CX=[800,1240,1680], CY=845, CS=225;
+  const PX=[940,1090,1240,1390,1540], PY=520, PR=58, HY=330, CX=[800,1240,1680], CY=845, CS=225;
   const K=kitMS({'00-accroche':9.156,'01-quatre':15.352,'02-ajout':21.567,'03-question':11.979,'03b-reponse':18.242,'04-jeu':14.307},
     {pre:decorPre,verger:decorVerger,table:decorTable},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,quatre,ajout]=K.t;
@@ -44,7 +44,7 @@ FILMS['pb-tout']=function(){
   function sandwich(c,x,y,l){ if(l>0) lueurMS(c,x,y,SW*.75,SW*.55,l); ombreMS(c,x,y+SW*.33,SW*.5,SW*.08,.3); sandwichE(c,x,y,SW); }
   /* le panier du pique-nique : fermé (couvercle), puis ouvert ; dedans, n sandwichs qui dépassent */
   function panier(c,ouvert,n){ const [x,y]=PAN, w=300, h=150; c.save(); c.lineJoin='round';
-    c.strokeStyle='#8a5a2b'; c.lineWidth=12; c.beginPath(); c.arc(x,y-h,w*.36,Math.PI,0); c.stroke();
+    c.strokeStyle='#8a5a2b'; c.lineWidth=12; c.beginPath(); c.arc(x,y-h,w*.3,Math.PI,0); c.stroke();
     for(let k=0;k<n;k++) sandwichE(c,x-60+k*120,y-h-24,150,{a:k?.25:-.25});
     c.fillStyle='#e0b37e'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.roundRect(x-w/2,y-h,w,h,[8,8,30,30]); c.fill(); c.stroke();
     c.strokeStyle='rgba(138,90,43,.5)'; c.lineWidth=4; for(let k=1;k<4;k++){ c.beginPath(); c.moveTo(x-w/2,y-h+k*h/4); c.lineTo(x+w/2,y-h+k*h/4); c.stroke(); }
@@ -64,6 +64,12 @@ FILMS['pb-tout']=function(){
     c.fillStyle='#8fc71e'; c.strokeStyle='#14602a'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y+22,78,26,0,0,7); c.fill(); c.stroke();
     for(const [a,b] of [[66,6],[76,20],[70,34]]){ c.beginPath(); c.ellipse(x+a,y+b,20,11,-.6,0,7); c.fill(); c.stroke(); }
     c.beginPath(); c.ellipse(x-58,y+4,13,22,-.4,0,7); c.fill(); c.stroke(); c.restore(); }
+  /* le pommier du verger (relecture 4 : les deux pommes ajoutées pendent à ses branches, plus de mains sans bras) */
+  const POM=[1640,1800];
+  function pommier(c){ c.save(); c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(1702,300,52,262,10); c.fill(); c.stroke();
+    c.fillStyle='rgba(40,60,30,.25)'; c.beginPath(); c.ellipse(1728,566,90,16,0,0,7); c.fill();
+    c.fillStyle='#2f9e44'; for(const [x,y,r] of [[1640,250,105],[1800,250,100],[1720,180,120],[1720,290,110]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
+    c.fillStyle='#40c057'; for(const [x,y,r] of [[1680,190,50],[1790,220,40]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } c.restore(); }
   function pomme(c,x,y,l){ if(l>0) lueurMS(c,x,y,PR*1.5,PR*1.5,l); pommeE(c,x,y,PR); }
   /* une cuillère couchée en long : (x, y) = le milieu */
   function cuillere(c,x,y,l){ if(l>0) lueurMS(c,x,y,80,190,l); c.save(); c.translate(x,y); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5;
@@ -102,14 +108,14 @@ FILMS['pb-tout']=function(){
       K.nuit(T); return; }
     /* la question : le grand panier, trois pommes dedans, deux tenues au-dessus */
     K.debut('verger'); const R=T>=r;
-    grandPanier(fond,true);
+    pommier(fond); grandPanier(fond,true);
     const lt=!R?luMS(T,tTroisQ-.3,tAjouteQ)*.8:Math.max(luMS(T,tTroisR-.3,tJajR)*.9,luMS(T,tToutR-.4)*.7);
     for(let k=0;k<3;k++) pomme(fond,PX[k],PY,lt);
     const desc=[R?entreE(T,tE4-.3,tE4+.4):0,R?entreE(T,tE5R-.3,tE5R+.4):0];
     for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1){ pomme(fond,PX[3+k],PY,Math.max(luMS(T,[tE4,tE5R][k]-.3,[t4R,t5R][k]+1)*.9,luMS(T,tToutR-.4)*.7)); } }
     grandPanier(fond,false);
     for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const y=HY+(PY-HY)*douxE(u), l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9;
-      const hx=[1320,1630][k], x=hx+(PX[3+k]-hx)*douxE(u); paume(dev,hx,HY+44,1-douxE(entreE(u,0,.35))); pomme(dev,x,y,l); }
+      const hx=POM[k], x=hx+(PX[3+k]-hx)*douxE(u); pomme(dev,x,y-Math.sin(Math.PI*u)*80,l); }
     [['vert',4],['orange',5],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===1?luMS(T,tOrange-.3):0;
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
     K.nuit(T); }
