@@ -64,12 +64,6 @@ FILMS['pb-tout']=function(){
     c.fillStyle='#8fc71e'; c.strokeStyle='#14602a'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y+22,78,26,0,0,7); c.fill(); c.stroke();
     for(const [a,b] of [[66,6],[76,20],[70,34]]){ c.beginPath(); c.ellipse(x+a,y+b,20,11,-.6,0,7); c.fill(); c.stroke(); }
     c.beginPath(); c.ellipse(x-58,y+4,13,22,-.4,0,7); c.fill(); c.stroke(); c.restore(); }
-  /* le pommier du verger (relecture 4 : les deux pommes ajoutées pendent à ses branches, plus de mains sans bras) */
-  const POM=[1640,1800];
-  function pommier(c){ c.save(); c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(1702,300,52,262,10); c.fill(); c.stroke();
-    c.fillStyle='rgba(40,60,30,.25)'; c.beginPath(); c.ellipse(1728,566,90,16,0,0,7); c.fill();
-    c.fillStyle='#2f9e44'; for(const [x,y,r] of [[1640,250,105],[1800,250,100],[1720,180,120],[1720,290,110]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
-    c.fillStyle='#40c057'; for(const [x,y,r] of [[1680,190,50],[1790,220,40]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } c.restore(); }
   function pomme(c,x,y,l){ if(l>0) lueurMS(c,x,y,PR*1.5,PR*1.5,l); pommeE(c,x,y,PR); }
   /* une cuillère couchée en long : (x, y) = le milieu */
   function cuillere(c,x,y,l){ if(l>0) lueurMS(c,x,y,80,190,l); c.save(); c.translate(x,y); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5;
@@ -108,14 +102,17 @@ FILMS['pb-tout']=function(){
       K.nuit(T); return; }
     /* la question : le grand panier, trois pommes dedans, deux tenues au-dessus */
     K.debut('verger'); const R=T>=r;
-    pommier(fond); grandPanier(fond,true);
+    grandPanier(fond,true);
     const lt=!R?luMS(T,tTroisQ-.3,tAjouteQ)*.8:Math.max(luMS(T,tTroisR-.3,tJajR)*.9,luMS(T,tToutR-.4)*.7);
     for(let k=0;k<3;k++) pomme(fond,PX[k],PY,lt);
-    const desc=[R?entreE(T,tE4-.3,tE4+.4):0,R?entreE(T,tE5R-.3,tE5R+.4):0];
+    const desc=[R?entreE(T,tE4-.6,tE4+.4):0,R?entreE(T,tE5R-.6,tE5R+.4):0];
     for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1){ pomme(fond,PX[3+k],PY,Math.max(luMS(T,[tE4,tE5R][k]-.3,[t4R,t5R][k]+1)*.9,luMS(T,tToutR-.4)*.7)); } }
     grandPanier(fond,false);
-    for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const y=HY+(PY-HY)*douxE(u), l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9;
-      const hx=POM[k], x=hx+(PX[3+k]-hx)*douxE(u); pomme(dev,x,y-Math.sin(Math.PI*u)*80,l); }
+    /* relecture 4 : « J'ajoute deux pommes » = Ti Margo les tient dans sa main, puis chacune vole de sa main au panier */
+    if(T>=tAjouteQ-.3){ const [hx,hy]=mainPxMS(), z=douxE(entreE(T,tAjouteQ-.3,tAjouteQ+.2));
+      for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9, x0=hx+22+k*96*(1-douxE(Math.min(1,desc[0]*1.4))), y0=hy-PR*.62;
+        const [x,y]=u<=0?[x0,y0]:volMA([x0,y0],[PX[3+k],PY],douxE(u),160), s=u<=0?.8*z:.8+.2*douxE(u);
+        dev.save(); dev.translate(x,y); dev.scale(s,s); dev.translate(-x,-y); pomme(dev,x,y,l); dev.restore(); } }
     [['vert',4],['orange',5],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===1?luMS(T,tOrange-.3):0;
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
     K.nuit(T); }
@@ -127,8 +124,8 @@ FILMS['pb-tout']=function(){
       else if(T<quatre) T<tPique-.3?g.ouvre():g.montre();
       else if(T<ajout) T<c1[0]-.3?g.reflechit():(T<t4-.2?g.regarde():g.fier());
       else if(T<q) T<tPanier-.3?g.ouvre():(T<tCombien2-.3?g.donne():(T<tTout2-.3?g.regarde():g.fier()));
-      else if(T<r) T<tCarte-.3?g.montre():T<K.finQ?g.montre():g.ecoute();
-      else if(T<j) T<tOrange-.3?g.regarde():g.fier();
+      else if(T<r) T<tAjouteQ-.3?g.montre():g.donne();
+      else if(T<j) T<tE5R+.5?g.donne():(T<tOrange-.3?g.regarde():g.fier());
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
       if(window.MINI) g.fier(); } });
   f.question.rebours=12; return f;
