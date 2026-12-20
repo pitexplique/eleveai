@@ -31083,5 +31083,68 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_sonore&display=simple"
+ },
+ "margo-ms-sans-oublier-short": {
+  "fichier": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-short.mp4",
+  "poster": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-short-miniature.vignette.webp",
+  "titre": "Les œufs de la ferme : sans en oublier — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_sans_oublier&display=simple"
+ },
+ "margo-ms-meme": {
+  "fichier": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-paysage.mp4",
+  "poster": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-paysage-miniature.vignette.webp",
+  "titre": "La gym sous le préau : le même nombre — Ti Margo — épisode 13 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_meme&display=simple"
+ },
+ "margo-ms-rang-avancer": {
+  "fichier": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-paysage-miniature.vignette.webp",
+  "titre": "Les pierres du ruisseau : j'avance de deux — Ti Margo — épisode 21 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_avancer&display=simple"
+ },
+ "margo-ms-longueur-groupes-short": {
+  "fichier": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-short.mp4",
+  "poster": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/23-ms-longueur-groupes/eleveai-maths-margo-ms-longueur-groupes-short-miniature.vignette.webp",
+  "titre": "Les crayons : courts, moyens, longs — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_groupes&display=simple"
+ },
+ "margo-ms-longueur-ranger-short": {
+  "fichier": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-short.mp4",
+  "poster": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-short-miniature.vignette.webp",
+  "titre": "Les poupées en bois : du plus court au plus long — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_ranger&display=simple"
+ },
+ "margo-ms-forme-classer": {
+  "fichier": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-paysage-miniature.vignette.webp",
+  "titre": "Les coussins du coin calme : trier les formes — Ti Margo — épisode 32 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_classer&display=simple"
+ },
+ "margo-ms-forme-classer-short": {
+  "fichier": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-short.mp4",
+  "poster": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/32-ms-forme-classer/eleveai-maths-margo-ms-forme-classer-short-miniature.vignette.webp",
+  "titre": "Le goûter en formes : trier les formes — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_classer&display=simple"
  }
 }
