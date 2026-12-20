@@ -142,11 +142,11 @@ FILMS['reperage-defi']=function(outils){
       ligneSR106P(c,T,m1('vérifie'),'3. je vérifie mes coordonnées',-60,560,52,CR,1180);
     } else { /* l'accroche : le volcan */
       c.fillStyle='#ffd8a8'; c.fillRect(-120,0,1300,720); c.fillStyle='#868e96'; c.beginPath(); c.moveTo(520,560); c.lineTo(760,200); c.lineTo(900,200); c.lineTo(1180,560); c.closePath(); c.fill();
-      c.fillStyle='#fa5252'; c.beginPath(); c.ellipse(830,204,70,14,0,0,7); c.fill(); c.fillStyle='rgba(73,80,87,.5)'; for(let k=0;k<5;k++){ const y=170-((T*30+k*40)%200); c.beginPath(); c.arc(830+Math.sin(T+k)*30,y,30+k*6,0,7); c.fill(); }
+      c.fillStyle='#fa5252'; c.beginPath(); c.ellipse(830,204,70,14,0,0,7); c.fill(); for(let k=0;k<5;k++){ const u=((T*30+k*40)%200)/200, y=170-u*100; c.fillStyle=`rgba(73,80,87,${.5*(1-u*.5)})`; c.beginPath(); c.arc(830+Math.sin(T+k)*30,y,24+u*26,0,7); c.fill(); } /* corr-3 (20/12) : la fumée reste dans le tableau, loin de « volcanologue » */
       c.fillStyle='#5c3d1e'; c.fillRect(-120,560,1300,160);
       persoSR106P(c,200,720,.95,{peau:'#e0ac69',cheveux:'#3b2314',haut:'#f76707',bas:'#f76707',bottes:1,mains:[[80,-200],[130,-210]]});
       capteurSR106P(c,330,530,80); capteurSR106P(c,700,540,70);
-      et(m0('Ethan'),'Ethan',200,50,52,BLEU); et(m0('volcanologue'),'volcanologue',600,60,46,ROUGE,{maxW:500}); et(m0('capteurs'),'des capteurs',460,420,40,ORANGE,{fond:'#fff',maxW:400}); et(m0('repère'),'sur un repère',870,640,48,BLEU,{lueur:1,maxW:600});
+      et(m0('Ethan'),'Ethan',200,50,52,BLEU); et(m0('volcanologue'),'volcanologue',520,60,46,ROUGE,{maxW:500}); et(m0('capteurs'),'des capteurs',460,420,40,ORANGE,{fond:'#fff',maxW:400}); et(m0('repère'),'sur un repère',870,640,48,BLEU,{lueur:1,maxW:600});
     }
     tab.maj();
   }
