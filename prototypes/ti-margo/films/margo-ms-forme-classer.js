@@ -2,7 +2,7 @@
    Une table de fête vue de dessus, trois grands plats : à gauche les sandwichs en triangle, au milieu les crêpes, à droite les toasts carrés.
    Question : une part de quiche en triangle, la pointe en bas → le plat des triangles, à gauche (les sandwichs glissent pour lui faire la place). */
 FILMS['forme-classer']=function(outils){
-  const PX=[190,540,890], PY=575, RX=162, RY=220, SI=80, SP=64, QP=[540,935];
+  const PX=[190,540,890], PY=575, RX=162, RY=220, SI=80, SP=58, QP=[540,922];
   const DUR={'00-accroche':14.933,'01-question':13.12,'01b-reponse':10.901,'02-jeu':13.124};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const a0=m('00-accroche'), tGouter=a0('gouter'), tForme0=a0('forme'), tCrepes=a0('crepes'), tRondes=a0('rondes'), tToasts=a0('toasts'), tCarres0=a0('carres'), tSandw=a0('sandwichs'), tTri0=a0('triangle');
@@ -48,8 +48,9 @@ FILMS['forme-classer']=function(outils){
   function dessiner(T){ K.debut();
     if(T>=jeu){ const zr=entreE(T,tRondsJ-.5,tRondsJ+.1), zc=entreE(T,tCarresJ-.5,tCarresJ+.1);
       for(const [x,z,lt,f,coul] of [[290,zr,luMS(T,tRondsJ-.3,tBye)*.8,'dis','#e9a23b'],[790,zc,luMS(T,tCarresJ-.3,tBye)*.8,'car','#c98a3a']]){
-        if(z<=0) continue; fond.save(); fond.globalAlpha=z; if(lt>0) lueurMS(fond,x,640,300,300,lt);
-        fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=6; fond.beginPath(); fond.arc(x,640,230,0,7); fond.fill(); fond.stroke();
+        /* relecture 4 : les deux assiettes sont posées dès le début du jeu (plus de nappe vide), les biscuits arrivent quand on les nomme */
+        const zp=entreE(T,jeu+.2,jeu+.8); fond.save(); fond.globalAlpha=zp; if(lt>0) lueurMS(fond,x,640,300,300,lt);
+        fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=6; fond.beginPath(); fond.arc(x,640,230,0,7); fond.fill(); fond.stroke(); fond.globalAlpha=Math.max(0,z); if(z<=0){ fond.restore(); continue; }
         for(const [u,v] of [[-90,-65],[90,-65],[0,95]]){ fond.fillStyle=coul; fond.strokeStyle='#8a5a2b'; fond.lineWidth=5; fond.beginPath(); if(f==='dis') fond.arc(x+u,640+v,72,0,7); else fond.roundRect(x+u-66,640+v-66,132,132,12); fond.fill(); fond.stroke();
           fond.fillStyle='#7c4f24'; for(const [p,o] of [[-24,-18],[22,-10],[0,24]]){ fond.beginPath(); fond.arc(x+u+p,640+v+o,8,0,7); fond.fill(); } }
         fond.restore(); }
@@ -62,15 +63,18 @@ FILMS['forme-classer']=function(outils){
     const tArr=[tSandw,tCrepes,tToasts], glisse=R?douxE(entreE(T,tVaR-.4,tVaR+.6)):0;
     for(let i=0;i<3;i++){ const [u,dy]=arrive(T,tArr[i]); if(u<=0) continue;
       for(let k=0;k<2;k++){ let y=PY+DY[k]+dy; const L={};
-        if(i===0&&k===1) y=PY+105+dy-(105*glisse);
+        if(i===0&&k===1) y=PY+105+dy-(110*glisse);
         if(i===0&&k===0) y=PY-105+dy-(30*glisse);
         if(T<q){ if(i===0) L.cotes=unAun(T,3,tTri0-.2,tTri0+2,.25); if(i===1) L.rond=luMS(T,tRondes-.3,tRondes+1.8); if(i===2) L.cotes=unAun(T,4,tCarres0-.2,tCarres0+1.8,.2); }
         aliment(fond,TYPES[i],PX[i],y,i===0?SI+(SP-SI)*glisse:SI,{z:u,...L}); } }
     /* la part de quiche */
-    if(T>=q){ const z=entreE(T,tVoiciQ-.4,tVoiciQ+.3); if(z>0){ let [x,y]=QP, s=100, a=Math.PI;
+    if(T>=q){ const z=entreE(T,tVoiciQ-.4,tVoiciQ+.3); if(z>0){ let [x,y]=QP, s=84, a=Math.PI;
         let L={l:!R?Math.max(luMS(T,tVoiciQ-.3,tVoiciQ+1.4)*.6,luMS(T,tFormeQ-.4,tFormeQ+1.2)*.8):0};
         if(R){ L.cotes=unAun(T,3,tTroisR-.1,1e9,.3); L.pointes=unAun(T,3,tTroisR2-.1,tVaR,.3); const u=douxE(entreE(T,tVaR-.2,tVaR+.9));
-          x+=(PX[0]-x)*u; y+=(PY+135-y)*u-Math.sin(Math.PI*u)*160; s+=(SP-s)*u; }
+          x+=(PX[0]-x)*u; y+=(PY+120-y)*u-Math.sin(Math.PI*u)*160; s+=(SP-s)*u; a=Math.PI*(1-u); }
+        /* relecture 4 : la part attend sur une petite assiette posée sur la nappe ; elle se retourne pointe en haut en rejoignant les sandwichs */
+        fond.save(); fond.globalAlpha=z; fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=6; fond.beginPath(); fond.arc(QP[0],QP[1],113,0,7); fond.fill(); fond.stroke();
+        fond.strokeStyle='#d0ebff'; fond.lineWidth=8; fond.beginPath(); fond.arc(QP[0],QP[1],93,0,7); fond.stroke(); fond.restore();
         fond.save(); fond.globalAlpha=z; aliment(fond,'quiche',x,y,s,{a,...L}); fond.restore(); } }
     if(T<tGouter+1.5) ceintureMS(fond,540,900,.7);
     K.nuit(T); }
