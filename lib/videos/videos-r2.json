@@ -31146,5 +31146,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_classer&display=simple"
+ },
+ "margo-ad-cm2-lire-heure": {
+  "fichier": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/107-cm2-lire-heure/eleveai-maths-margo-ad-cm2-lire-heure-paysage-miniature.vignette.webp",
+  "titre": "Le studio de l'animateur radio : lire l'heure et une durée — Ti Margo — épisode 107 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_lire&display=simple"
  }
 }
