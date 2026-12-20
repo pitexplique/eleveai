@@ -104,14 +104,14 @@ FILMS['symetrique-point']=function(outils){
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grille(c); nez(c); moust(c,-1); moust(c,1);
       const vu=!rep||T>=p2('lui-même')||Math.sin(T*9)>0; if(vu) rond(c,Gp,12,'#c2255c'); nom(c,T,n2('G'),'G',Gp,72,-36,ROSE); /* 19/12 : à droite du nez, plus sur sa pointe */
       if(!rep) et(n2('Quel'),`son symétrique${NBSP}?`,200,630,40,ROSE,{lueur:1,maxW:600});
-      else { et(p2('zéro'),`G : 0 carreau de l'axe`,200,612,36,BLEU,{maxW:600}); et(p2('bouge'),`un point de l'axe ne bouge pas`,200,664,34,VERT,{lueur:1,maxW:600}); }
+      else { et(p2('zéro'),`G : 0 carreau de l'axe`,200,622,36,BLEU,{maxW:600}); et(p2('bouge'),`un point de l'axe ne bouge pas`,200,48,32,VERT,{lueur:1,maxW:600}); } /* corr-3 (20/12) : la phrase verte en haut, loin de « G : 0 » et de l'axe */
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : le point F */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grille(c); nez(c); moust(c,-1); moust(c,1);
       rond(c,F,12,'#1c7ed6'); nom(c,T,n1('F'),'F',F,0,-36,BLEU); compte(c,T,n1('trois')-.6,8,1,3,BLEU,{dy:30});
       if(!rep) et(n1('Où'),`où est son symétrique${NBSP}?`,200,630,40,ROSE,{lueur:1,maxW:600});
       else { compte(c,T,p1('trois')-.6,8,-1,3,ROSE,{versAxe:false,dy:30}); if(T>=p1('trois')){ rond(c,F2,12,'#c2255c'); nom(c,T,p1('trois'),'F′',F2,0,-36,ROSE); }
         if(T>=p1('six')){ croixSR99P(c,...FB,'#e03131'); et(p1('six'),'B : 6, compté depuis F',200,668,30,ROUGE,{maxW:600}); }
-        et(p1('distance'),`même distance, de l'autre côté`,200,600,34,VERT,{lueur:1,maxW:600}); } /* 19/12 : le halo ne touche plus « B : 6 » */
+        et(p1('distance'),`même distance, de l'autre côté`,200,48,32,VERT,{lueur:1,maxW:600}); } /* corr-3 : en haut, loin du quadrillage */ /* 19/12 : le halo ne touche plus « B : 6 » */
     } else if(T>=l1){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720); grille(c); nez(c); moust(c,-1);
       rond(c,E,12,'#1c7ed6'); nom(c,T,m1('E'),'E',E,-36,0,BLEU);
       if(T>=l2){ const t0=m2('quatre')-.9; compte(c,T,t0,6,-1,4,BLEU,{dy:30}); /* 19/12 : numéros sous la ligne, pas sur la moustache */
