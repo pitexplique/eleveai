@@ -113,11 +113,11 @@ FILMS['deplacement']=function(outils){
       flecheSR105P(c,...D,...M,ROSE,rep?pr(T,t6):0,8); flecheSR105P(c,...M,...Ar,VIOLET,rep?pr(T,t5):0,8); pointSR105P(c,...D,BLEU);
       if(T>=ta) pointSR105P(c,...Ar,VERT); const kd=pr(T,ta,1.4); droneSR105P(c,...(kd<.5?le(D,M,kd*2):le(M,Ar,(kd-.5)*2)),QS*.9,T);
       et(n2('drone'),`départ (6${NBSP};${NBSP}5)`,200,50,38,BLEU,{fond:'#fff',maxW:600});
-      if(!rep){ et(n2('gauche'),'← 2',QX+5*QS,QY-5.55*QS,30,ROSE,{fond:'#fff'}); et(n2('bas'),'↓ 3',420,QY-3.5*QS,32,VIOLET,{fond:'#fff',maxW:190}); }
-      else { /* 19/12 : « 5 − 3 = 2 » plus bas, il cachait le départ (6 ; 5) */ et(t6,'6 − 2 = 4',420,216,34,ROSE,{fond:'#fff',maxW:190}); /* 19/12 (2) : sous le halo d'« arrivée » */ if(T>=t5) et(t5,'5 − 3 = 2',420,375,34,VIOLET,{fond:'#fff',maxW:190});
+      if(!rep){ et(n2('gauche'),'← 2',QX+4.5*QS,QY-5.95*QS,30,ROSE,{fond:'#fff'}); /* corr-3 (20/12) : loin de l'hélice du drone ; étiquettes de droite à ≥ 12 px de la ligne x = 6 et du bord */ et(n2('bas'),'↓ 3',422,QY-3.5*QS,32,VIOLET,{fond:'#fff',maxW:170}); }
+      else { /* 19/12 : « 5 − 3 = 2 » plus bas, il cachait le départ (6 ; 5) */ et(t6,'6 − 2 = 4',422,216,34,ROSE,{fond:'#fff',maxW:170}); /* 19/12 (2) : sous le halo d'« arrivée » */ if(T>=t5) et(t5,'5 − 3 = 2',422,375,34,VIOLET,{fond:'#fff',maxW:170});
         if(T>=ta) et(ta,`arrivée (4${NBSP};${NBSP}2)`,200,140,40,VERT,{lueur:1,fond:'#fff',maxW:600});
-        if(T>=p2('tout')) et(p2('tout'),['A : tout','ajouté'],420,465,28,ROUGE,{maxW:190});
-        if(T>=p2('descendant')) et(p2('descendant'),['C : ajouté en','descendant'],420,552,28,ROUGE,{maxW:190}); } /* 19/12 (2) : remonté, la flèche de l'axe ne le touche plus */
+        if(T>=p2('tout')) et(p2('tout'),['A : tout','ajouté'],422,465,28,ROUGE,{maxW:170});
+        if(T>=p2('descendant')) et(p2('descendant'),['C : ajouté en','descendant'],422,552,28,ROUGE,{maxW:170}); } /* 19/12 (2) : remonté, la flèche de l'axe ne le touche plus */
     } else if(T>=q1){ const rep=T>=r1, t5=rep?p1('cinq'):1e9, t4=rep?p1('quatre'):1e9; /* question 1 : de (2 ; 1) à (5 ; 4) */
       CHAMP(c,640); repereSR105P(c,QX,QY,QS,6,5); const D=cq(2,1), M=cq(5,1), Ar=cq(5,4);
       flecheSR105P(c,...D,...M,ORANGE,pr(T,t5),8); flecheSR105P(c,...M,...Ar,VERT,pr(T,t4),8);
