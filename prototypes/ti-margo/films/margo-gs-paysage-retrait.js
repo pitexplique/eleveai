@@ -65,13 +65,14 @@ FILMS['retrait']=function(outils){
     c.fillStyle='rgba(255,120,120,.45)'; c.beginPath(); c.arc(-26,-322,8,0,7); c.arc(26,-322,8,0,7); c.fill(); c.restore(); }
   const gaspardFR=(c,x,yBas,s,o={})=>personFR(c,x,yBas,s,{haut:'#4dabf7',tablier:'#fff',coiffe:'calot',cheveux:'#343a40',peau:'#e0a370',...o});
   /* la boîte ronde en bois : (x, yB) = le milieu du bas ; u = le couvercle (0 fermé → 1 ouvert, debout derrière) ; n fromages dedans, vus seulement si vu */
-  function boiteFR(c,x,yB,rx,{u=0,n=0,vu=false,l=0,lc=0}={}){ const ry=rx*.5, hs=rx*.6, yT=yB-hs; haloCT(c,x,yT,rx*1.3,ry+hs,l);
+  function boiteFR(c,x,yB,rx,{u=0,n=0,vu=false,linge=false,l=0,lc=0}={}){ const ry=rx*.5, hs=rx*.6, yT=yB-hs; haloCT(c,x,yT,rx*1.3,ry+hs,l);
     const yL=yT-6-rx*.97*u, rL=rx+6;
     if(u>.5){ const k=2*u-1; c.fillStyle='#e8bf7f'; c.strokeStyle='#9c6b30'; c.lineWidth=5; c.beginPath(); c.ellipse(x,yL,rL,ry*1.25*k+2,0,0,7); c.fill(); c.stroke(); c.fillStyle='#f3d9a4'; c.beginPath(); c.ellipse(x,yL,rL*.82,(ry*1.25*k+2)*.82,0,0,7); c.fill(); }
     c.fillStyle='rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(x+5,yB+6,rx*1.02,ry*1.02,0,0,7); c.fill();
     c.fillStyle='#e3b778'; c.strokeStyle='#9c6b30'; c.lineWidth=5; c.beginPath(); c.moveTo(x-rx,yT); c.lineTo(x-rx,yB); c.ellipse(x,yB,rx,ry,0,Math.PI,0,true); c.lineTo(x+rx,yT); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='rgba(156,107,48,.45)'; c.lineWidth=3; for(const k of [-.7,-.35,0,.35,.7]){ c.beginPath(); c.moveTo(x+k*rx,yT+ry*Math.sqrt(1-k*k)); c.lineTo(x+k*rx,yB+ry*Math.sqrt(1-k*k)); c.stroke(); }
-    if(u>0){ c.save(); c.beginPath(); c.ellipse(x,yT,rx,ry,0,0,7); c.fillStyle=vu?'#f3d9a4':'#4a2f17'; c.fill(); c.clip();
+    if(u>0){ c.save(); c.beginPath(); c.ellipse(x,yT,rx,ry,0,0,7); c.fillStyle=vu?'#f3d9a4':linge?'#fff':'#4a2f17'; c.fill(); c.clip();
+      if(!vu&&linge){ /* le torchon à carreaux rouges qui couvre les fromages : on ne voit pas combien il en reste */ c.fillStyle='rgba(224,49,49,.35)'; for(let k=-6;k<=6;k++){ c.fillRect(x+k*rx*.2-rx*.05,yT-ry,rx*.1,ry*2); c.fillRect(x-rx,yT+k*ry*.2-ry*.05,rx*2,ry*.1); } }
       if(vu&&n){ haloCT(c,x,yT,rx*.95,ry*.95,lc); const P=n===6?[[-.56,-.34],[0,-.34],[.56,-.34],[-.56,.36],[0,.36],[.56,.36]]:[[-.56,0],[0,0],[.56,0]];
         for(const [p,q] of P){ const cx=x+p*rx, cy=yT+q*ry+rx*.05, a=rx*.235, b=rx*.11; c.fillStyle='#dee2e6'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.ellipse(cx,cy+rx*.07,a,b,0,0,7); c.fill(); c.stroke(); c.fillRect(cx-a,cy,a*2,rx*.07); c.fillStyle='#fff'; c.beginPath(); c.ellipse(cx,cy,a,b,0,0,7); c.fill(); c.stroke(); } }
       c.restore(); c.strokeStyle='#9c6b30'; c.lineWidth=5; c.beginPath(); c.ellipse(x,yT,rx,ry,0,0,7); c.stroke(); }
@@ -87,10 +88,10 @@ FILMS['retrait']=function(outils){
   function voleFR(c,T,t0,n,[x,y,r],[X,Y,R,qx,qy],{z=1,lueur=0}={}){ const u=douxE(entreE(T,t0,t0+.9)); if(u<1) bulleNbGS(c,x+(X-x)*u,y+(Y-y)*u-60*Math.sin(Math.PI*u),n,{r,z,lueur:u>0?.9:lueur}); else penseeCT(c,X,Y,R,n,qx,qy,{z:zoom(T,t0+.9,.35)}); }
 
   /* 01 et 02 : la planche de cinq tommes ; la dame et son panier à droite du comptoir */
-  const X5=[100,285,470,655,840], W5=160, YB5=566, XC=940;
-  const dameX=T=>T<s2?1320-245*douxE(entreE(T,tDame-.7,tDame+.6)):1075+300*douxE(entreE(T,s2+.2,tVerif+1.8)), dameA=T=>T<s2?entreE(T,tDame-.7,tDame-.2):1-entreE(T,tVerif+.6,tVerif+1.8);
+  const X5=[125,285,445,605,765], W5=136, YB5=566, XC=1300;
+  const dameX=T=>T<s2?1300-270*douxE(entreE(T,tDame-.7,tDame+.6)):1030+300*douxE(entreE(T,s2+.2,tVerif+1.8)), dameA=T=>T<s2?entreE(T,tDame-.7,tDame-.2):1-entreE(T,tVerif+.6,tVerif+1.8);
   const PANIER5=(x)=>[x-63,715-210+76+85];
-  function planche5FR(c,T,n=5){ c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(0,540,935,52,10); c.fill(); c.stroke(); c.fillStyle='#b8834a'; c.beginPath(); c.roundRect(0,590,935,16,6); c.fill(); c.stroke(); }
+  function planche5FR(c,T,n=5){ c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(40,540,810,52,10); c.fill(); c.stroke(); c.fillStyle='#b8834a'; c.beginPath(); c.roundRect(40,590,810,16,6); c.fill(); c.stroke(); }
   /* Q1 : l'étagère à deux étages ; Q2 : la boîte et l'assiette */
   const TOP=[-15,115,245,375], BOT=[50,180,310], YT1=436, YB1=650, W7=104, PAN1=[575,655,200], DANS1=[-62,0,62];
   const SORT=[['T',3],['B',2],['T',2]], posQ1=([r,i])=>r==='T'?[TOP[i],YT1]:[BOT[i],YB1];
@@ -101,27 +102,27 @@ FILMS['retrait']=function(outils){
       const P=[[18,'p1'],[378,'p2'],[738,'p3']], lum=[T>=tAPart-.2&&T<tARec-.3,T>=tARec-.2&&T<tAEt-.2,T>=tATrouve-.2];
       P.forEach(([x],k)=>{ haloCT(c,x+150,415,190,265,lum[k]?.9:0); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.roundRect(x,190,300,450,28); c.fill(); c.stroke(); });
       /* 1 : la planche, un fromage s'envole dans le panier */
-      c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(58,372,220,30,8); c.fill(); c.stroke();
+      c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(58,372,220,30,8); c.fill(); c.stroke(); c.fillStyle='#8a5a2b'; for(const x of [80,232]){ c.beginPath(); c.moveTo(x,402); c.lineTo(x+24,402); c.lineTo(x+12,436); c.closePath(); c.fill(); } /* ses deux équerres : la planche est fixée au mur */
       const u=entreE(T,tAPart-.3,tAPart+.8), [x1,y1,w1]=volFR(u,[168,384,150],[168,540,112],60);
       panierFR(c,168,615,180,(c,x,y)=>{ if(u>=1) tommeFR(c,x,y+14,112); }); if(u<1) tommeFR(c,x1,y1,w1,{l:u>0?.8:0});
       /* 2 : la main, cinq doigts, puis quatre, puis trois */
-      mainLeveeE(c,528,575,2.3,T>=tAM2?3:T>=tAM1?4:5,'#1c7ed6',{lueur:(T>=tAM1&&T<tAM1+.6)||(T>=tAM2&&T<tAM2+.6)?.9:0});
+      mainLeveeE(c,528,540,2.3,T>=tAM2?3:T>=tAM1?4:5,'#1c7ed6',{lueur:(T>=tAM1&&T<tAM1+.6)||(T>=tAM2&&T<tAM2+.6)?.9:0});
       /* 3 : la boîte s'ouvre sur ceux qui restent */
-      boiteFR(c,888,566,132,{u:douxE(entreE(T,tATrouve-.4,tATrouve+.5)),n:3,vu:true,lc:T>=tATrouve+.5?.8:0});
+      boiteFR(c,888,548,132,{u:douxE(entreE(T,tATrouve-.4,tATrouve+.5)),n:3,vu:true,lc:T>=tATrouve+.5?.8:0});
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2; const bras=enR?(T>=tOuvre-.4&&T<tOuvre+1.4):(T>=tSort-.5&&T<tSort+1.6);
-      boutiqueFR(c,{yS:560,yF:700,derriere:c=>gaspardFR(c,620,790,1.25,{G:bras?[-96,-330]:[-62,-190],D:bras?[96,-330]:[62,-190],l:!enR&&T>=tGasp-.1&&T<tSort-.4?.7:0})});
+      boutiqueFR(c,{yS:560,yF:700,derriere:c=>gaspardFR(c,585,790,1.25,{G:bras?[-96,-330]:[-62,-190],D:bras?[96,-330]:[62,-190],l:!enR&&T>=tGasp-.1&&T<tSort-.4?.7:0})});
       /* l'assiette et les deux petits fromages sortis */
       c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.ellipse(476,648,98,24,0,0,7); c.fill(); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.ellipse(472,642,96,22,0,0,7); c.fill(); c.stroke(); c.strokeStyle='#e9ecef'; c.beginPath(); c.ellipse(472,640,70,14,0,0,7); c.stroke();
-      const uB=enR?douxE(entreE(T,tOuvre-.2,tOuvre+.8)):.3*(entreE(T,tSort-.45,tSort-.05)-entreE(T,tSort+1.05,tSort+1.45));
-      boiteFR(c,BX,BYB,BRX,{u:uB,n:6,vu:enR&&T>=tOuvre,lc:enR&&T>=t6ok-.1&&T<tDeuxF-.3?.9:0,l:!enR&&T>=tComb2&&T<tComb2+1.6?.6:0});
+      const uB=enR?douxE(entreE(T,tOuvre-.2,tOuvre+.8)):douxE(entreE(T,tSort-.9,tSort-.1))-douxE(entreE(T,tSort+1.2,tSort+1.9));
+      boiteFR(c,BX,BYB,BRX,{u:uB,n:6,vu:enR&&T>=tOuvre-.2,linge:!enR,lc:enR&&T>=t6ok-.1&&T<tDeuxF-.3?.9:0,l:!enR&&T>=tComb2&&T<tComb2+1.6?.6:0});
       for(let k=0;k<2;k++){ const v=enR?1:entreE(T,tSort+k*.25,tSort+.7+k*.25); if(v<=0) continue; const [x,y,w]=volFR(v,[BX,BYB-110,44],[ASS[k][0],ASS[k][1],62],110);
         const l=enR?(T>=U2[k]-.05&&T<tOuvre-.4?(T<(k?R2[1]:R2[0])+.6?1:.35):T>=tDeuxF-.1&&T<tF7-.3?.9:0):(T>=tGout-.2&&T<tComb2-.3?.6:0); chevreFR(c,x,y,w,{l}); }
       if(enR){ penseeCT(c,PT[0],PT[1],PT[2],8,PT[3],PT[4],{z:1+.12*Math.max(0,1-Math.abs(T-t8r-.3)*3)});
         if(T>=tF7){ bulleNbGS(c,CPT[0],CPT[1],7,{r:CPT[2],z:zoom(T,tF7,.4),coul:GRIS}); croixFR(c,CPT[0],CPT[1],46,zoom(T,tF7+.5,.4)); }
         else if(T>=tDeuxF){ bulleNbGS(c,CPT[0],CPT[1],2,{r:CPT[2],z:zoom(T,tDeuxF,.4),coul:GRIS}); croixFR(c,CPT[0],CPT[1],46,zoom(T,tDeuxF+.5,.4)); }
         else compteFR(c,T,CPT[0],CPT[1],CPT[2],[7,6],R2,{lueurs:i=>T>=t6ok-.1?1:T<R2[i]+.6?.9:0,hop:true}); }
-      else { if(T>=t8q) voleFR(c,T,tTeteQ-.9,8,[BX,300,72],PT,{z:zoom(T,t8q,.4),lueur:T<t8q+1?1:0}); if(T>=tComb2) demandeCT(c,CPT[0],CPT[1],62,zoom(T,tComb2,.4)); }
+      else { if(T>=t8q) voleFR(c,T,tTeteQ-.9,8,[BX,128,72],PT,{z:zoom(T,t8q,.4),lueur:T<t8q+1?1:0}); if(T>=tComb2) demandeCT(c,CPT[0],CPT[1],62,zoom(T,tComb2,.4)); }
       tab.maj(); return; }
     if(T>=q1){ const enR=T>=r1;
       /* le monsieur et son panier ; pendant la question il lève trois doigts */
@@ -141,20 +142,20 @@ FILMS['retrait']=function(outils){
         else { compteFR(c,T,20,110,70,[7,6,5,4],[r1,...R1],{lueurs:i=>i===0?(T>=t7r-.1&&T<t7r+.8?1:0):T>=t4r2-.1?1:T<R1[i-1]+.6?.9:0}); if(T>=t7r-.2) mainsCT(c,250,282,7-nbDitGS(T,R1),.95); } }
       else { if(T>=t7q) bulleNbGS(c,20,110,7,{r:70,z:zoom(T,t7q,.4),lueur:T<t7q+1?1:0}); if(T>=tComb1) demandeCT(c,440,86,58,zoom(T,tComb1,.4)); if(T>=t7q2-.1) mainsCT(c,250,282,7,.95*Math.min(1,zoom(T,t7q2-.1,.4))); }
       tab.maj(); return; }
-    if(T>=s1){ const v=T>=s2; boutiqueFR(c,{yS:520,yF:612,xC:XC,derriere:c=>gaspardFR(c,-30,690,1.1)}); planche5FR(c,T);
+    if(T>=s1){ const v=T>=s2; boutiqueFR(c,{yS:520,yF:612,xC:XC,derriere:c=>gaspardFR(c,40,720,1.3)}); planche5FR(c,T);
       /* la dame entre, achète deux tommes, puis s'en va avec son panier */
-      const dx=dameX(T), da=dameA(T); if(da>0){ personFR(c,dx,715,1.25,{haut:'#e64980',chapeau:'#be4bdb',cheveux:'#7a4a2a',peau:'#f1c27d',a:da}); c.save(); c.globalAlpha=da;
-        panierFR(c,dx-78,648,180,(c,x,y)=>{ for(let k=0;k<2;k++) if(v||T>=N1[k]-.15) tommeFR(c,x+(k?42:-42),y+10,80); }); c.restore(); }
+      const dx=dameX(T), da=dameA(T); if(da>0){ personFR(c,dx,715,1.2,{haut:'#e64980',chapeau:'#be4bdb',cheveux:'#7a4a2a',peau:'#f1c27d',a:da}); c.save(); c.globalAlpha=da;
+        panierFR(c,dx-74,630,150,(c,x,y)=>{ for(let k=0;k<2;k++) if(v||T>=N1[k]-.15) tommeFR(c,x+(k?36:-36),y+10,68); }); c.restore(); }
       for(let i=0;i<5;i++){ if(i>=3&&v){ if(T>=tPart-.1){ const l=.5+.4*Math.sin((T-tPart)*6); c.save(); c.setLineDash([12,10]); c.strokeStyle=`rgba(232,89,12,${Math.min(1,(T-tPart+.1)*3)})`; c.lineWidth=6; c.beginPath(); c.ellipse(X5[i],YB5-34,W5*.55,60,0,0,7); c.stroke(); c.restore(); haloCT(c,X5[i],YB5-34,W5*.6,70,l*.6); } continue; }
-        if(i>=3){ const k=4-i, u=entreE(T,D1[k]-.1,N1[k]-.15); if(u>=1) continue; if(u>0){ const [x,y,w]=volFR(u,[X5[i],YB5,W5],[dameX(T)-78+(k?42:-42),568,80],170); tommeFR(c,x,y,w,{l:.8}); continue; } }
+        if(i>=3){ const k=4-i, u=entreE(T,D1[k]-.1,N1[k]-.15); if(u>=1) continue; if(u>0){ const [x,y,w]=volFR(u,[X5[i],YB5,W5],[dameX(T)-74+(k?36:-36),565,68],170); tommeFR(c,x,y,w,{l:.8}); continue; } }
         const l=v?(T>=C2[i]-.1?(T<C2[i]+.9?1:.4):0):(i>=3&&T>=tDeux1-.1&&T<t5b-.3?.7:i<3&&T>=tReste1-.1?.75:0); tommeFR(c,X5[i],YB5,W5,{l}); }
-      if(v){ for(let k=0;k<3;k++) if(T>=C2[k]-.4&&T<C2[k]+.8) mainToucheGS(c,X5[k]+10,468,1.25,{manche:'#1c7ed6'}); compteFR(c,T,285,120,92,[1,2,3],C2,{hop:false,lueurs:i=>i===2&&T>=tPetit-.2?1:T<C2[i]+.7?.9:0}); }
-      else { compteFR(c,T,470,120,92,[5,4,3],[t5a,...N1],{lueurs:i=>i===0?(T<t5a+.9||T>=t5b-.1&&T<t5b+.8?1:0):i===2&&T>=tReste1-.1?1:T<N1[i-1]+.6?.9:0}); if(T>=t5b-.2) mainLeveeE(c,165,340,1.4,5-nbDitGS(T,N1),'#1c7ed6',{lueur:N1.some(t=>T>=t&&T<t+.6)?.9:0}); }
+      if(v){ compteFR(c,T,285,120,92,[1,2,3],C2,{hop:false,lueurs:i=>i===2&&T>=tPetit-.2?1:T<C2[i]+.7?.9:0}); }
+      else { compteFR(c,T,445,120,92,[5,4,3],[t5a,...N1],{lueurs:i=>i===0?(T<t5a+.9||T>=t5b-.1&&T<t5b+.8?1:0):i===2&&T>=tReste1-.1?1:T<N1[i-1]+.6?.9:0}); if(T>=t5b-.2) mainLeveeE(c,262,330,1.3,5-nbDitGS(T,N1),'#1c7ed6',{lueur:N1.some(t=>T>=t&&T<t+.6)?.9:0}); }
       tab.maj(); return; }
     /* l'accroche : la boutique, les étagères de grosses tommes, Gaspard derrière son comptoir */
     const lf=T>=tFab-.1&&T<tVend+.6?.6:0, salue=T>=tG1-.2&&T<tG1+1.6;
     boutiqueFR(c,{yS:560,yF:640,derriere:c=>{
-    for(const y of [250,440]){ c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(470,y,690,20,6); c.fill(); c.stroke(); for(let k=0;k<4;k++) tommeFR(c,555+k*170,y,140,{l:lf}); }
+    for(const y of [250,440]){ c.fillStyle='#e0b47a'; c.strokeStyle='#8a5a2b'; c.lineWidth=4; c.beginPath(); c.roundRect(445,y,715,20,6); c.fill(); c.stroke(); for(let k=0;k<4;k++) tommeFR(c,528+k*160,y,136,{l:lf}); }
     for(let k=0;k<3;k++){ const x=560+k*230+Math.sin(T*1.3+k)*8; c.strokeStyle='rgba(130,201,30,.55)'; c.lineWidth=6; c.beginPath(); c.moveTo(x,120); c.bezierCurveTo(x+25,95,x-25,70,x,45); c.stroke(); }
 
     gaspardFR(c,220,850,1.45,{G:salue?[-100,-380]:[-62,-190],l:T>=tG2-.1&&T<tG2+2?.7:0}); }});
@@ -164,8 +165,8 @@ FILMS['retrait']=function(outils){
   const questions=[
     question({qc:'03-question',rc:'03b-reponse',bonne:1,phrase:phraseCT(`🧀 …${NBSP}?`,[tComb1,tComb1+.6]),pause:phraseCT('✋',[tLeve]),
       choix:[[mainsSvgGS(10),mq1('dix')],[mainsSvgGS(4),mq1('quatre')],[mainsSvgGS(5),mq1('cinq')]],reponse:phraseCT(`🧀${NBSP}${NBSP}4`,[R1[2]])}),
-    question({qc:'04-question',rc:'04b-reponse',bonne:2,phrase:phraseCT(`📦 …${NBSP}?`,[tComb2,tComb2+.6]),pause:phraseCT('💭',[tTeteQ]),
-      choix:[[mainsSvgGS(7),mq2('sept')],[mainsSvgGS(2),mq2('deux',2)],[mainsSvgGS(6),mq2('six')]],reponse:phraseCT(`📦${NBSP}${NBSP}6`,[R2[1]])})];
+    question({qc:'04-question',rc:'04b-reponse',bonne:2,phrase:phraseCT(`🧀 …${NBSP}?`,[tComb2,tComb2+.6]),pause:phraseCT('💭',[tTeteQ]),
+      choix:[[mainsSvgGS(7),mq2('sept')],[mainsSvgGS(2),mq2('deux',2)],[mainsSvgGS(6),mq2('six')]],reponse:phraseCT(`🧀${NBSP}${NBSP}6`,[R2[1]])})];
   /* la miniature : cinq tommes sur la planche, une s'envole vers le panier (aucune réponse) */
   const tomM=(x,y,w)=>{ const rx=w/2, ry=w*.17, hs=w*.42; return `<g stroke="#9c5700" stroke-width="5"><path d="M${x-rx} ${y-hs} V${y} A${rx} ${ry} 0 0 0 ${x+rx} ${y} V${y-hs} Z" fill="#f59f00"/><ellipse cx="${x}" cy="${y-hs}" rx="${rx}" ry="${ry}" fill="#ffe066"/><ellipse cx="${x-rx*.4}" cy="${y-hs}" rx="${rx*.12}" ry="${ry*.4}" fill="#fcc419" stroke="none"/><ellipse cx="${x+rx*.35}" cy="${y-hs+ry*.3}" rx="${rx*.1}" ry="${ry*.35}" fill="#fcc419" stroke="none"/></g>`; };
   miniPaysageGS(outils,s1+2,`Combien<br>en reste-t-il${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="910" height="437" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff4e0"/><path d="M0 330 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#d6a66c"/><rect x="20" y="350" width="600" height="40" rx="10" fill="#e0b47a" stroke="#8a5a2b" stroke-width="5"/>${[120,300,480].map(x=>tomM(x,372,156)).join('')}<path d="M575 300 Q610 190 650 175" fill="none" stroke="#e8590c" stroke-width="9" stroke-dasharray="18 14"/>${tomM(720,190,130)}<g stroke="#8a5a2b" stroke-width="10" fill="none"><path d="M770 330 A100 110 0 0 1 970 330"/></g><path d="M740 330 H990 L960 440 H770 Z" fill="#d4a056" stroke="#8a5a2b" stroke-width="6"/><path d="M752 372 H978 M762 408 H968" stroke="rgba(138,90,43,.6)" stroke-width="4"/></svg></div>`);
