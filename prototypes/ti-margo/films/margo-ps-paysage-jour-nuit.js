@@ -49,7 +49,7 @@ FILMS['jour-nuit']=function(outils){
   /* la rue entière ; u = nuit (0 → 1), on = les lampes allumées, enf = les enfants et l'oiseau */
   function rue(c,T,u,on,enf,lS=0,lL=0){ ciel(c,0,0,1920,800,u); soleil(c,1720,170,95,1-u,lS);
     c.fillStyle='#69db7c'; c.fillRect(0,740,1920,60);
-    maison(c,60,430,430,'#ffe8cc','#e8590c',true); maison(c,720,380,470,'#d3f9d8','#c92a2a',false); maison(c,1380,420,450,'#fff3bf','#1c7ed6',false);
+    maison(c,40,300,430,'#ffe8cc','#e8590c',true); maison(c,720,380,470,'#d3f9d8','#c92a2a',false); maison(c,1380,420,450,'#fff3bf','#1c7ed6',false);   /* ml4 : la maison orange s'arrête à 340, loin de la queue */
     lampadaire(c,1190,on);
     c.fillStyle='#adb5bd'; c.fillRect(0,800,1920,280); c.fillStyle='#ced4da'; c.fillRect(0,800,1920,30); c.fillStyle='#fff'; for(let x=40;x<1920;x+=220) c.fillRect(x,950,120,14);
     if(enf>0){ c.save(); c.globalAlpha=enf; const v=Math.abs(Math.sin(T*2.6));
