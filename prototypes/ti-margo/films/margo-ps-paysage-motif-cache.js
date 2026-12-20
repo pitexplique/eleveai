@@ -90,7 +90,7 @@ FILMS['motif-cache']=function(outils){
       if(T<cou) ceinturePS(fond,1220,900,.7); }
     K.nuit(T); }
 
-  miniPS(tApres+.3,'Un wagon est <span style="color:#2b8a3e">caché</span> !<br>Lequel ?',{y:330,fs:70,x:700,w:820});
+  miniPS(tApres+.3,'Un wagon est <span style="color:#2b8a3e">caché</span> !<br>Lequel ?',{y:250,fs:70,x:700,w:820});  /* plus haut : loin du train */
   const f=K.film({ titre:'Le petit train', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); dessiner(T); scene.x=X_PS(290); scene.ry=.2;
       if(T<acc+1.3) g.salut(T-acc,1.4);
