@@ -4,7 +4,7 @@
    Question : deux trottinettes ; cartes à points VERTE (4) à gauche, orange (3) au milieu, violette (2) à droite → la verte. 12 s de silence. */
 FILMS['pb-groupement']=function(){
   const YG=930, R=82, BX=[826,1250,1674], BC=['#e03131','#1c7ed6','#f59f00'];
-  const PSAM=[1805], PPOMPE=[1676,450], TG=650, R2=72, TX=[920,1420], TC=['#7048e8','#2f9e44'], CX=[800,1240,1680], CY=842, CS=225;
+  const PSAM=[1805], PPOMPE=[1676,450], TG=650, R2=72, TX=[880,1360], TC=['#7048e8','#2f9e44'], CX=[800,1240,1680], CY=842, CS=225;
   const K=kitMS({'00-accroche':10.845,'01-un-velo':9.112,'02-trois-velos':16.119,'03-question':12.607,'03b-reponse':17.269,'04-jeu':16.131},
     {atelier:decorAtelier,atelierQ:decorAtelierQ,maison:decorMaison},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,un,trois]=K.t;
@@ -25,7 +25,11 @@ FILMS['pb-groupement']=function(){
   function comptoir(c,x0,y=560){ c.save(); c.fillStyle='#e8c99c'; c.strokeStyle='#9c6b3a'; c.lineWidth=7; c.beginPath(); c.roundRect(x0,y,1960-x0,40,8); c.fill(); c.stroke();
     c.fillStyle='#dcb886'; c.beginPath(); c.roundRect(x0+20,y+40,1920-x0,900-y,4); c.fill(); c.stroke(); c.restore(); }
   function decorAtelier(c){ mur(c); comptoir(c,1430); plancherMS(c,940,'#b7bcc2','#8d949b'); }
-  function decorAtelierQ(c){ mur(c,false); comptoir(c,1720,640); plancherMS(c,940,'#b7bcc2','#8d949b'); }
+  function decorAtelierQ(c){ mur(c,false); comptoir(c,1720,640); plancherMS(c,940,'#b7bcc2','#8d949b'); etagere(c); }
+  /* l'étagère de l'atelier : les trottinettes et la pompe y sont posées (relecture 4 : plus rien en l'air) */
+  function etagere(c){ c.save(); c.fillStyle='#c8a27a'; c.strokeStyle='#8a5a2b'; c.lineWidth=6;
+    for(const x of [610,990,1430]){ c.beginPath(); c.moveTo(x,TG+22); c.lineTo(x+60,TG+22); c.lineTo(x,TG+62); c.closePath(); c.fill(); c.stroke(); }
+    c.fillStyle='#e0b98a'; c.beginPath(); c.roundRect(600,TG,1124,24,6); c.fill(); c.stroke(); c.restore(); }
   function decorMaison(c){ chambreMS(c,{sol:700,fenetre:[1250,150,420,300]}); }
 
   /* Sam, le réparateur : un buste derrière le comptoir, la casquette */
