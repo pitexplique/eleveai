@@ -103,19 +103,19 @@ FILMS['instructions']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); const et=(t,txt,x,y,taille,coul,o)=>etiqAD113(c,T,t,txt,x,y,taille,coul,o);
     vestiaireAD113(c);
     if(T<q){ cadenasAD113(c,528,400,1.1,'? ?'); et(m0('cadenas'),'mon cadenas à code',528,660,46,BLEU,{maxW:900});
-      if(T>=m0('instructions')) et(m0('instructions'),`des instructions${NBSP}!`,528,40,44,VERT,{maxW:900}); tab.maj(); return; }
+      if(T>=m0('instructions')) et(m0('instructions'),`des instructions${NBSP}!`,528,48,40,VERT,{maxW:900}); /* corr-3b : loin du cadre haut */ tab.maj(); return; }
     if(T<com){ const rep=T>=r; c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(0,0,1056,720); feuilleAD113(c,90,40,876,420);
       const L=[[rep?r+.05:mq('neuf'),'Pars de 9.'],[rep?r+.05:mq('Double'),'Double.'],[rep?r+.05:mq('cinq'),'Enlève 5.']];
-      L.forEach(([t,s],i)=>et(t,s,rep?300:528,130+i*120,50,'#212529',{fond:'#fff',maxW:rep?400:800}));
-      if(!rep){ cadenasAD113(c,528,560,.75,'? ?'); et(mq('code'),`code : ?`,860,600,48,ROSE,{lueur:1}); }
+      L.forEach(([t,s],i)=>et(t,s,rep?320:528,130+i*120,50,'#212529',{fond:'#fff',maxW:rep?400:800}));
+      if(!rep){ cadenasAD113(c,528,580,.75,'? ?'); /* corr-3b : l'anse sous la feuille */ et(mq('code'),`code : ?`,860,600,48,ROSE,{lueur:1}); }
       else { et(mr('dix-huit'),`9 × 2 = 18`,730,250,50,VERT,{fond:'#fff'}); et(mr('treize'),`18 − 5 = 13`,730,370,50,VERT,{fond:'#fff',lueur:T<mr("s'ouvre")+1.2?1:0});
         const ok=T>=mr("s'ouvre"); cadenasAD113(c,930,600,.62,ok?'13':'? ?',pr(T,mr("s'ouvre"),.5));
         if(T>=mr('désordre')) et(mr('désordre'),[`A : 9 − 5 = 4,`,`puis 4 × 2 = 8`],235,580,42,ROUGE,{maxW:360});
         if(T>=mr('doubler')) et(mr('doubler'),[`C : 9 − 5 = 4,`,`sans doubler`],615,580,42,ROUGE,{maxW:360}); }
       tab.maj(); return; }
-    c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,50,56,ORANGE);
-    feuilleAD113(c,150,110,756,400); for(let i=0;i<3;i++) et(mc('instructions'),`${i+1}. …`,300,190+i*110,48,'#212529',{fond:'#fff'});
-    cadenasAD113(c,528,600,.6,'? ? ?'); et(mc('réponse'),`la réponse${NBSP}?`,860,620,44,ROSE,{lueur:1,maxW:380});
+    c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,45,44,ORANGE); /* corr-3b : au-dessus des casiers */
+    feuilleAD113(c,150,110,756,400); for(let i=0;i<3;i++) et(mc('instructions'),`${i+1}. …`,315,190+i*110,48,'#212529',{fond:'#fff'});
+    cadenasAD113(c,528,612,.6,'? ? ?'); et(mc('réponse'),`la réponse${NBSP}?`,860,620,44,ROSE,{lueur:1,maxW:380});
     tab.maj();
   }
   const phraseQ=[phraseE(`Pars de 9. Double. Enlève 5.`,[mq('Pars'),mq('de'),mq('neuf'),mq('Double'),mq('Enlève'),mq('cinq')]),phraseE(`Quel est mon code${NBSP}?`,[mq('Quel'),mq('est'),mq('mon'),mq('code')])];
