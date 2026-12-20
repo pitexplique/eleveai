@@ -60,7 +60,7 @@ FILMS['voir']=function(){
     if(T>=trois&&T<six){ const l=luMS(T,tLigne-.25); L=()=>l; lu=l*.5; }
     if(T>=six&&n===6&&T>=tHop2+1){ L=k=>Math.max(k<3?luMS(T,tIci-.25):luMS(T,tLa-.25),luMS(T,tEt-.2,tEt+1.2)); lu=luMS(T,tSix2-.2); }
     deMS(fond,x,y,s,'bleu',n,{a,L,lueur:lu});
-    if(T<tHop-.4) ceintureMS(fond,1635,235,1.15);
+    if(T<tHop-.4) ceintureMS(fond,1520,92,1.15);   /* relecture 4 : dans le ciel libre, entre le nuage et le soleil, plus sur le toit ni l'arbre */
     K.nuit(T); }
 
   miniMS(tOeil+.4,'Six, je le vois<br><span style="color:#1c7ed6">d’un coup d’œil</span> !',{x:560,w:1300,y:24,fs:96,bas:20});
