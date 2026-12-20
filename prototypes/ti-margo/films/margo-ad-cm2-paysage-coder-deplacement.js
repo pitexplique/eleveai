@@ -106,7 +106,7 @@ FILMS['coder-deplacement']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:46px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:44px!important;line-height:1.08;} #carte .q{font-size:40px!important;line-height:1.1;margin-bottom:10px;} #carte .tete{font-size:48px;margin-bottom:6px;} #pause{font-size:46px;margin-top:6px;} #rebours{margin:8px 30px 2px;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;}'; /* corr-3 (20/12) : carte resserrée, « et choisis ! » reste dans l'image */ document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', CR='#f8f9fa';
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
@@ -176,7 +176,7 @@ FILMS['coder-deplacement']=function(outils){
       [`→ → → → ↓`,`→ → → ↓`,`↓ ↓ ↓ ↓ →`],
       [phraseE(`4 carreaux → puis 1 carreau ↓`,[p1('Quatre'),p1('carreaux'),p1('droite'),p1('puis'),p1('un'),p1('un'),p1('bas')])]),
     question('05-question','05b-reponse','C',[phraseE(`Le robot part de sa base et suit le code ↑ ↑ → ↓.`,[n2('Le'),n2('robot'),n2('part'),n2('de'),n2('sa'),n2('base'),n2('et'),n2('suit'),n2('le',2),n2('code'),n2('haut'),n2('haut',2),n2('droite'),n2('bas')]),phraseE(`Où arrive‑t‑il${NBSP}?`,[n2('Où'),n2('arrive-t-il')])],
-      [`2 en haut, 1 à droite`,`3 en haut, 1 à droite`,`1 en haut, 1 à droite`],
+      [`2${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`,`3${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`,`1${NBSP}en${NBSP}haut, 1${NBSP}à${NBSP}droite`],
       [phraseE(`↑ ↑ → ↓`,[p2('Deux'),p2('haut'),p2('droite'),p2('bas')]),phraseE(`au final${NBSP}: 1 en haut et 1 à droite`,[p2('Au'),p2('final'),p2('un',3),p2('en'),p2('haut',2),p2('et'),p2('un',4),p2('à'),p2('droite',2)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'→ ↑ ← ↓');
