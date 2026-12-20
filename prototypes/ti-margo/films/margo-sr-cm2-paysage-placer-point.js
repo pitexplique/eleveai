@@ -58,14 +58,14 @@ function carreSR104P(c,o,a,b,{coul='#1c7ed6',s=38}={}){ const u=[(a[0]-o[0]),(a[
 function horsSR104P(p,q,g,e){ const mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2, d=Math.hypot(q[0]-p[0],q[1]-p[1]); let nx=-(q[1]-p[1])/d, ny=(q[0]-p[0])/d; if((mx-g[0])*nx+(my-g[1])*ny<0){ nx=-nx; ny=-ny; } return [mx+nx*e,my+ny*e]; }
 const ctrSR104P=P=>[P.reduce((a,p)=>a+p[0],0)/P.length,P.reduce((a,p)=>a+p[1],0)/P.length];
 /* LE REPÈRE : origine (ox, oy), carreau s, n carreaux vers la droite, m vers le haut ; axes fléchés, nombres sous l'axe du bas et à gauche */
-function repereSR104P(c,ox,oy,s,n,m,{trait='#adb5bd',axe='#343a40',num='#343a40'}={}){ c.save(); c.lineCap='round';
+function repereSR104P(c,ox,oy,s,n,m,{trait='#adb5bd',axe='#343a40',num='#343a40',dj=.36}={}){ c.save(); c.lineCap='round';
   c.strokeStyle=trait; c.lineWidth=2.5; for(let i=1;i<=n;i++){ c.beginPath(); c.moveTo(ox+i*s,oy); c.lineTo(ox+i*s,oy-m*s-s*.2); c.stroke(); }
   for(let j=1;j<=m;j++){ c.beginPath(); c.moveTo(ox,oy-j*s); c.lineTo(ox+n*s+s*.2,oy-j*s); c.stroke(); }
   c.strokeStyle=axe; c.fillStyle=axe; c.lineWidth=5; const X=ox+n*s+s*.5, Y=oy-m*s-s*.5;
   c.beginPath(); c.moveTo(ox,oy); c.lineTo(X,oy); c.moveTo(ox,oy); c.lineTo(ox,Y); c.stroke();
   c.beginPath(); c.moveTo(X+14,oy); c.lineTo(X-6,oy-11); c.lineTo(X-6,oy+11); c.closePath(); c.fill(); c.beginPath(); c.moveTo(ox,Y-14); c.lineTo(ox-11,Y+6); c.lineTo(ox+11,Y+6); c.closePath(); c.fill();
   c.fillStyle=num; c.font=`800 ${s*.38}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
-  for(let i=0;i<=n;i++) c.fillText(String(i),i?ox+i*s:ox-s*.26,oy+s*.4); for(let j=1;j<=m;j++) c.fillText(String(j),ox-s*.36,oy-j*s); c.restore(); }
+  for(let i=0;i<=n;i++) c.fillText(String(i),i?ox+i*s:ox-s*.26,oy+s*.4); for(let j=1;j<=m;j++) c.fillText(String(j),ox-s*dj,oy-j*s); c.restore(); }
 /* Une flèche de (x1, y1) vers (x2, y2), tracée jusqu'à la fraction k */
 function flecheSR104P(c,x1,y1,x2,y2,coul,k=1,lw=9){ if(k<=0) return; const x=x1+(x2-x1)*k, y=y1+(y2-y1)*k, a=Math.atan2(y2-y1,x2-x1); c.save(); c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=lw; c.lineCap='round';
   c.beginPath(); c.moveTo(x1,y1); c.lineTo(x-Math.cos(a)*lw,y-Math.sin(a)*lw); c.stroke(); c.translate(x,y); c.rotate(a); c.beginPath(); c.moveTo(lw*1.2,0); c.lineTo(-lw*1.6,-lw*1.5); c.lineTo(-lw*1.6,lw*1.5); c.closePath(); c.fill(); c.restore(); }
@@ -110,7 +110,7 @@ FILMS['placer-point']=function(outils){
       ligneSR104P(c,T,mA('second'),'2e nombre : vers le haut ↑',-60,350,54,CR,1180);
       ligneSR104P(c,T,mA('croisement'),'je marque le point sur un croisement',-60,500,50,CRAIE.jaune,1180);
     } else if(T>=q2){ const rep=T>=r2, t0=rep?p2('Zéro'):1e9, t4=rep?p2('quatre'):1e9, tv=rep?p2('vertical'):1e9; /* question 2 : la planète (0 ; 4) */
-      fondCiel(c,640); repereSR104P(c,QX,QY,QS,6,6,CIEL);
+      fondCiel(c,640); repereSR104P(c,QX,QY,QS,6,6,{...CIEL,dj:.62}); /* corr-3 (20/12) : nombres de l'axe vertical plus à gauche, la planète en (0 ; 4) ne touche plus le « 4 » */
       if(T>=tv){ c.strokeStyle=`rgba(240,101,149,${.5+.4*Math.sin(T*8)})`; c.lineWidth=16; c.beginPath(); c.moveTo(QX,QY); c.lineTo(QX,QY-6.4*QS); c.stroke(); }
       flecheSR104P(c,QX,QY,...cq(0,4),'#69db7c',pr(T,t4),8); if(T>=t4+.7) planeteSR104P(c,...cq(0,4),QS*.55); /* 19/12 : plus petite, la graduation 4 reste lisible */
       et(n2('planète'),`planète : (0${NBSP};${NBSP}4)`,200,50,40,ROSE,{lueur:1,maxW:600});
@@ -140,8 +140,8 @@ FILMS['placer-point']=function(outils){
         et(tm,'je marque le point',880,560,44,BLEU,{maxW:480}); }
     } else { /* l'accroche : l'observatoire, la nuit */
       fondCiel(c,1300); c.fillStyle='#343a40'; c.fillRect(-120,560,1300,160);
-      c.fillStyle='#ced4da'; c.beginPath(); c.arc(1000,560,170,Math.PI,0); c.fill(); c.fillStyle='#212529'; c.fillRect(985,390,30,170);
-      c.save(); c.translate(330,330); c.rotate(-.55); c.fillStyle='#868e96'; c.fillRect(-20,-22,230,44); c.fillStyle='#495057'; c.fillRect(190,-30,30,60); c.restore(); c.strokeStyle='#495057'; c.lineWidth=10; c.beginPath(); c.moveTo(390,330); c.lineTo(350,560); c.moveTo(390,330); c.lineTo(450,560); c.stroke();
+      c.fillStyle='#ced4da'; c.beginPath(); c.arc(975,560,160,Math.PI,0); c.fill(); c.fillStyle='#212529'; c.fillRect(960,400,30,160); /* corr-3 : coupole dans le cadre */
+      c.save(); c.translate(330,330); c.rotate(-.55); c.fillStyle='#868e96'; c.fillRect(-20,-22,200,44); c.fillStyle='#495057'; c.fillRect(160,-30,30,60); c.restore(); /* corr-3 : télescope raccourci, loin de la carte du ciel */ c.strokeStyle='#495057'; c.lineWidth=10; c.beginPath(); c.moveTo(390,330); c.lineTo(350,560); c.moveTo(390,330); c.lineTo(450,560); c.stroke();
       persoSR104P(c,200,720,.95,{peau:'#e0ac69',cheveux:'#3b2314',haut:'#5f3dc4',bas:'#343a40',mains:[[110,-300],[170,-330]]});
       c.save(); c.translate(560,140); c.fillStyle='#fff9db'; c.fillRect(-30,-20,300,250); repereSR104P(c,0,200,36,6,4,{}); etoileSR104P(c,72,92,14); etoileSR104P(c,180,128,14); etoileSR104P(c,144,56,14); c.restore();
       et(m0('Nolan'),'Nolan',200,50,52,BLEU); et(m0('astronome'),'astronome',940,50,46,VIOLET,{maxW:400}); et(m0('coordonnées'),'avec ses coordonnées',710,640,46,ORANGE,{lueur:1,maxW:700});
