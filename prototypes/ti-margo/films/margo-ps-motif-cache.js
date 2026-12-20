@@ -50,10 +50,12 @@ FILMS['motif-cache']=function(outils){
     c.fillStyle='#f06595'; c.beginPath(); c.moveTo(-10,-240); c.lineTo(10,-240); c.lineTo(0,-228); c.closePath(); c.fill();
     c.strokeStyle='#495057'; c.lineWidth=3; for(const sx of [-1,1]) for(const dy of [-6,6]){ c.beginPath(); c.moveTo(sx*24,-232+dy*.4); c.lineTo(sx*80,-238+dy*2); c.stroke(); }
     c.strokeStyle='#a0410d'; c.lineWidth=4; c.beginPath(); c.moveTo(0,-228); c.quadraticCurveTo(-12,-214,-22,-220); c.moveTo(0,-228); c.quadraticCurveTo(12,-214,22,-220); c.stroke(); c.restore(); }
+  /* un pot par terre, à .8 : sa fleur reste sous la marche */
+  function potBas(x,co,l=0){ fond.save(); fond.translate(x,1004); fond.scale(.8,.8); pot(fond,0,0,co,l); fond.restore(); }
   /* le saut du chat, d'un point à l'autre */
-  function chatVole(c,[x0,y0],[x1,y1],u,l){ const v=douxE(u); chat(c,x0+(x1-x0)*v,y0+(y1-y0)*v-200*Math.sin(Math.PI*v),l,.9); }
+  function chatVole(c,[x0,y0],[x1,y1],u,l,s0=.9,s1=.9){ const v=douxE(u); chat(c,x0+(x1-x0)*v,y0+(y1-y0)*v-200*Math.sin(Math.PI*v),l,s0+(s1-s0)*v); }
   function couverture(c,x,y,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(x,y-260*(1-v)); c.scale(.85,1); c.globalAlpha=Math.min(1,u*2); c.fillStyle='#748ffc';  /* .85 : loin du coussin voisin */ c.strokeStyle='#364fc7'; c.lineWidth=7;
-    c.beginPath(); c.moveTo(-135,-120); c.quadraticCurveTo(0,-170,135,-120); c.lineTo(150,130); c.quadraticCurveTo(0,110,-150,130); c.closePath(); c.fill(); c.stroke(); c.save(); c.clip();
+    c.beginPath(); c.moveTo(-135,-120); c.quadraticCurveTo(0,-170,135,-120); c.lineTo(150,90); c.quadraticCurveTo(0,80,-150,90);  /* bas à 90 : ne dépasse pas sous la marche */ c.closePath(); c.fill(); c.stroke(); c.save(); c.clip();
     c.fillStyle='rgba(255,255,255,.35)'; for(let k=-150;k<160;k+=70){ c.beginPath(); c.arc(k,-20,16,0,7); c.fill(); c.beginPath(); c.arc(k+35,60,16,0,7); c.fill(); } c.restore(); c.restore(); }
 
   function dessiner(T){ K.debut();
@@ -73,9 +75,9 @@ FILMS['motif-cache']=function(outils){
         const POS=[XP[3],YM+4], BAS=[540,1004], ARR=[1180,1004];
         const lc=enR?luPS(T,tPr[3]-.15,tPr[3]+.5)*.95:0;
         if(!enR){ const u=entreE(T,tChat-.3,tCacheQ+.5); if(u<1) chatVole(fond,ARR,POS,u,0); else chat(fond,POS[0],POS[1],0,.9); }
-        else { const u=entreE(T,tCoucou-.5,tCoucou+.4); if(u<=0) chat(fond,POS[0],POS[1],lc,.9); else if(u<1) chatVole(fond,POS,BAS,u,0); else chat(fond,BAS[0],BAS[1],0,.9); }
+        else { const u=entreE(T,tCoucou-.5,tCoucou+.4); if(u<=0) chat(fond,POS[0],POS[1],lc,.9); else if(u<1) chatVole(fond,POS,BAS,u,0,.9,.65); else chat(fond,BAS[0],BAS[1],0,.65); }  /* .65 en bas : les oreilles restent sous la marche */
         /* les deux fleurs à choisir, par terre : orange à gauche, rose à droite */
-        const zc=enR?1:entreE(T,tCacheQ+.6,tCacheQ+1.2); if(zc>0){ fond.save(); fond.globalAlpha=zc; pot(fond,230,1004,'orange',enR?luPS(T,tOr-.3):0); pot(fond,850,1004,'rose'); fond.restore(); } } }
+        const zc=enR?1:entreE(T,tCacheQ+.6,tCacheQ+1.2); if(zc>0){ fond.save(); fond.globalAlpha=zc; potBas(230,'orange',enR?luPS(T,tOr-.3):0); potBas(850,'rose'); fond.restore(); } } }
     K.nuit(T); }
 
   miniPSv(tCacheQ+.55,'Rose, orange…<br>Quelle fleur est <span style="color:#d9480f">cachée</span> ?',{y:755,fs:56,x:60,w:960});  /* plus bas : loin de la planche */
