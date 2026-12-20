@@ -42,17 +42,18 @@ FILMS['voir']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,1920); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,1920);
-      const v=entreE(T,tLeve-.5,tLeve), l=luMS(T,tTT-.25,tBye-.5); if(v>0){ fond.save(); fond.globalAlpha=v; mainDoigtsMA(fond,770,960,3,3,'#f783ac',{lueur:l}); mainDoigtsMA(fond,310,960,3,3,'#4dabf7',{droite:false,lueur:l}); fond.restore(); }
+      /* relecture 4 : les deux poings sont là dès le début du jeu (plus d'écran vide), les doigts se lèvent au « lève » ; mains écartées, les pouces ne se touchent plus */
+      const v=entreE(T,jeu+.2,jeu+.8), n=T>=tLeve-.1?3:0, l=luMS(T,tTT-.25,tBye-.5); if(v>0){ fond.save(); fond.globalAlpha=v; mainDoigtsMA(fond,830,960,3,n,'#f783ac',{lueur:l}); mainDoigtsMA(fond,250,960,3,n,'#4dabf7',{droite:false,lueur:l}); fond.restore(); }
       K.nuit(T); return; }
     if(T>=q){ const R=T>=r;
-      QC.forEach(([coul,g,d],i)=>{ const lv=!R&&T<tVoici+2?luMS(T,tVoici-.2+i*.35,tVoici+.5+i*.35)*.6:0; feuille(fond,QX[i],QY,334,470,lv);
-        const bon=i===2&&R; cocci(fond,QX[i],QY,252,coul,g,d,{lueur:bon?luMS(T,tJaune-.25):0,LG:bon?Math.max(luMS(T,tT1-.2),luMS(T,tSixR-.2,tSixR+.9)):0,LD:bon?Math.max(luMS(T,tT2-.2),luMS(T,tSixR-.2,tSixR+.9)):0}); });
+      QC.forEach(([coul,g,d],i)=>{ const lv=!R&&T<tVoici+2?luMS(T,tVoici-.2+i*.35,tVoici+.5+i*.35)*.6:0; feuille(fond,QX[i],QY,300,440,lv);
+        const bon=i===2&&R; cocci(fond,QX[i],QY,230,coul,g,d,{lueur:bon?luMS(T,tJaune-.25):0,LG:bon?Math.max(luMS(T,tT1-.2),luMS(T,tSixR-.2,tSixR+.9)):0,LD:bon?Math.max(luMS(T,tT2-.2),luMS(T,tSixR-.2,tSixR+.9)):0}); });
       K.nuit(T); return; }
     /* la grande feuille ; la coccinelle arrive en marchant, s'arrête au milieu */
-    feuille(fond,540,640,860,720);
-    const u=entreE(T,tChut+.2,tAile1-.4), x=250+(540-250)*douxE(u), y=900+((window.MINI?700:620)-900)*douxE(u), a=-.55*(1-douxE(u))+.08*Math.sin(u*Math.PI*3)*(1-u);
+    feuille(fond,540,700,860,660);   /* relecture 4 : un peu plus bas, le titre de la miniature ne la couvre plus */
+    const u=entreE(T,tChut+.2,tAile1-.4), x=300+(540-300)*douxE(u), y=820+(690-820)*douxE(u), a=-.55*(1-douxE(u))+.08*Math.sin(u*Math.PI*3)*(1-u);
     cocci(fond,x,y,380,'rouge',3,3,{pas:u<1&&u>0?T:0,a,LG:Math.max(luMS(T,tAile1-.25,tAile2-.3),luMS(T,tEt-.2)),LD:Math.max(luMS(T,tAile2-.25,tEt-.3),luMS(T,tEt-.2)),lueur:luMS(T,tSix-.2)});
-    if(T<tChut) ceintureMS(fond,880,1120,.7);
+    if(T<tChut) ceintureMS(fond,880,1050,.7);
     K.nuit(T); }
 
   miniMSv(tSix+.3,'Six, <span style="color:#c92a2a">d’un coup d’œil</span> !',{y:216,fs:74,x:50,w:980});
