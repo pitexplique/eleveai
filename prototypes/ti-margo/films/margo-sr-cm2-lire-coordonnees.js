@@ -85,7 +85,7 @@ FILMS['lire-coordonnees']=function(outils){
       flecheSR103(c,OX,OY,...pt(3,0),ORANGE,pr(T,t3)); flecheSR103(c,...pt(3,0),...pt(3,4),VERT,pr(T,t4));
       cochonnetSR103(c,...pt(3,4));
       if(!rep) et(mq('coordonnées'),`ses coordonnées${NBSP}?`,528,663,42,ROSE,{lueur:1,maxW:1000});
-      else { et(mr('droite'),`d'abord →, ensuite ↑`,528,48,42,BLEU,{maxW:1000}); et(t3,'→ 3',OX+1.5*S,OY-.5*S,38,ORANGE); et(t4,'↑ 4',OX+3.75*S,OY-2*S,38,VERT);
+      else { et(mr('droite'),`d'abord →, ensuite ↑`,528,48,42,BLEU,{maxW:1000}); et(t3,'→ 3',OX+1.5*S,OY-.53*S,38,ORANGE); et(t4,'↑ 4',OX+3.75*S,OY-2*S,38,VERT);
         if(T>=tf) et(tf,`(3${NBSP};${NBSP}4)`,OX+3*S,OY-4*S-78,46,ROSE,{lueur:1,fond:'#fff'}); et(mr('pointe'),`je pointe ou je tire${NBSP}?`,528,663,40,BLEU,{maxW:1000}); }
       tab.maj(); return; }
     cochonnetSR103(c,...pt(3,4)); if(T>=mc('boule')) bouleSR103(c,...pt(5,4),27);
