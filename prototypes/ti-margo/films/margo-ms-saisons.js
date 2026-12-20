@@ -3,7 +3,7 @@
    sur la montagne, Ti Margo en pull. L'été : le grand soleil, Ti Margo en maillot, une grappe de letchis à la main.
    Question (à la plage, il fait très chaud) : manteau et bonnet, maillot et chapeau, pull et pantalon → le maillot, au milieu. 12 s de silence. */
 FILMS['saisons']=function(outils){
-  const CX=[190,540,890], CY=820, CW=320, CH=430;
+  const CX=[190,540,890], CY=790,  /* relecture 4 : cartes plus haut (le chapeau ne les touche plus) */ CW=320, CH=430;
   const DUR={'00-accroche':14.952,'01-question':11.173,'01b-reponse':10.727,'02-jeu':13.826};
   const K=kitMSv(outils,DUR,{decor:c=>{}}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const a0=m('00-accroche'), tReu=a0('reunion'), tIci=a0('ici'), tNeige=a0('neige'), tFrais=a0('frais'), tPull=a0('pull'), tEte=a0('lete'), tChaud0=a0('chaud');
@@ -41,17 +41,17 @@ FILMS['saisons']=function(outils){
     c.fillStyle='#fff'; for(let x=204;x<880;x+=34){ c.beginPath(); c.moveTo(x,798); c.lineTo(x+34,798); c.lineTo(x+34,812); c.arc(x+17,812,17,0,Math.PI); c.closePath(); c.fill(); c.beginPath(); c.arc(x+17,826,4,0,7); c.fill(); }
     for(const x of [310,620]){ c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=5; c.beginPath(); c.roundRect(x,870,150,170,6); c.fill(); c.stroke(); c.beginPath(); c.moveTo(x+75,870); c.lineTo(x+75,1040); c.stroke(); for(let y=890;y<1040;y+=20){ c.beginPath(); c.moveTo(x+8,y); c.lineTo(x+142,y); c.stroke(); } }
     c.fillStyle='#e67700'; c.beginPath(); c.roundRect(490,900,100,230,6); c.fill(); c.strokeStyle='#a5420a'; c.stroke();
-    c.fillStyle='#ced4da'; c.fillRect(440,1130,200,24); c.fillRect(420,1150,240,24); }
+    /* relecture 4 : plus de marche grise (elle dépassait de la tête de Ti Margo) */ }
   function plage(c){ const g=c.createLinearGradient(0,0,0,700); g.addColorStop(0,'#339af0'); g.addColorStop(1,'#a5d8ff'); c.fillStyle=g; c.fillRect(0,0,1080,700);
     /* le soleil (sur la miniature : plus petit, à droite, sous la phrase) */
-    c.save(); if(window.MINI){ c.translate(935,505); c.scale(.48,.48); } else c.translate(540,360);
+    c.save(); if(window.MINI){ c.translate(960,488); c.scale(.38,.38); } else c.translate(540,360);
     c.fillStyle='#ffe066'; c.beginPath(); c.arc(0,0,130,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(0,0,96,0,7); c.fill();
     c.strokeStyle='#fab005'; c.lineWidth=12; c.lineCap='round'; for(let i=0;i<12;i++){ const a=i*Math.PI/6; c.beginPath(); c.moveTo(Math.cos(a)*148,Math.sin(a)*148); c.lineTo(Math.cos(a)*190,Math.sin(a)*190); c.stroke(); } c.restore();
     c.fillStyle='#1c7ed6'; c.fillRect(0,600,1080,200); c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=5; for(const [x,y] of [[150,650],[520,690],[860,640],[330,740],[750,760]]){ c.beginPath(); c.moveTo(x-40,y); c.quadraticCurveTo(x,y-14,x+40,y); c.stroke(); }
     c.fillStyle='#ffe8a3'; c.fillRect(0,780,1080,1140); c.fillStyle='#fff'; c.beginPath(); c.moveTo(0,790); for(let x=0;x<=1080;x+=60) c.quadraticCurveTo(x+30,770,x+60,790); c.lineTo(1080,800); c.lineTo(0,800); c.fill(); }
   function chambre(c){ c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,1300); c.fillStyle='rgba(255,208,110,.22)'; for(let x=20;x<1080;x+=160) c.fillRect(x,0,80,1300);
     const g=c.createLinearGradient(0,1300,0,1920); g.addColorStop(0,'#dcae78'); g.addColorStop(1,'#c99256'); c.fillStyle=g; c.fillRect(0,1300,1080,620); c.fillStyle='#fff'; c.fillRect(0,1280,1080,22);
-    /* le lit */ c.save(); c.lineJoin='round'; c.fillStyle='#b5793f'; c.strokeStyle='#7c4f24'; c.lineWidth=7; c.beginPath(); c.roundRect(60,560,70,620,14); c.fill(); c.stroke(); c.beginPath(); c.roundRect(950,760,70,420,14); c.fill(); c.stroke();
+    /* le lit */ c.save(); c.lineJoin='round'; c.fillStyle='#b5793f'; c.strokeStyle='#7c4f24'; c.lineWidth=7; c.beginPath(); c.roundRect(60,560,70,730,14); c.fill(); c.stroke(); c.beginPath(); c.roundRect(950,760,70,530,14);  /* relecture 4 : les pieds du lit jusqu'au sol */ c.fill(); c.stroke();
     c.fillStyle='#e7f5ff'; c.strokeStyle='#748ffc'; c.beginPath(); c.roundRect(110,820,860,200,22); c.fill(); c.stroke(); c.fillStyle='#bac8ff'; c.beginPath(); c.roundRect(110,900,860,170,22); c.fill(); c.stroke(); c.restore(); }
 
   /* ---------- les habits dessinés ---------- */
@@ -89,7 +89,7 @@ FILMS['saisons']=function(outils){
       K.nuit(T); return; }
     if(T>=q){ plage(fond); const R=T>=r;
       for(let k=0;k<3;k++){ const z=zoom(T,tMets-.6+k*.15,.3); if(z<=0) continue; let l=0, pale=0, b=1;
-        if(!R) pale=luMS(T,tMets+.2)*.9; else { if(k===1) l=luMS(T,tMaillot-.4); if(k===0) b=bondMA(T,tMant-.1,.12,.7); }
+        if(!R) pale=luMS(T,tMets+.2)*.9; else { if(k===1) l=luMS(T,tMaillot-.4); if(k===0) b=bondMA(T,tMant-.1,.06,.7);  /* relecture 4 : petit bond (la carte reste à 20 px du bord) */ }
         fond.save(); fond.translate(CX[k],CY); fond.scale(z,z); fond.translate(-CX[k],-CY); tenue(fond,k,CX[k],CY,{l,pale,b}); fond.restore(); }
       K.nuit(T); return; }
     const h=hiverDe(T), e=eteDe(T); jardin(fond,h>.5?h:0,e);
