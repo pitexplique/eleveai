@@ -120,7 +120,7 @@ FILMS['instructions']=function(outils){
       li(mA('résultat'),`l'ordre change → le résultat change`,490,CRAIE.jaune,56);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : le quadrillage, ↑ 2, quart de tour à droite, → 1 */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720); grilleAD113P(c,X0,Y0,6,5,K);
-      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 30px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+7,Y0+j*K+5); }
+      for(const [L,i,j] of [['E',3,2],['F',1,2],['G',4,3]]){ caseAD113P(c,X0,Y0,K,i,j,'#ffd8a8'); c.fillStyle='#5f3dc4'; c.font='800 23px "Segoe UI"'; c.textAlign='left'; c.textBaseline='top'; c.fillText(L,X0+i*K+5,Y0+j*K+3); } /* corr-3 (20/12) : lettre plus petite, dans le coin, loin du jeton posé au centre */
       if(!rep){ pionAD113P(c,cx(2),cy(4),22,0); et(n2('haut'),`je regarde vers le haut`,200,80,40,BLEU,{maxW:600});
         et(n2('deux'),`avance de 2`,200,578,38,VERT,{maxW:600}); et(n2('droite'),`tourne à droite`,200,634,38,VERT,{maxW:600}); et(n2('carreau'),`avance de 1`,200,690,38,VERT,{maxW:600}); }
       else { const a1=p2('Deux'), b1=p2('haut'), a2=p2('quart'), b2=p2('droite'), a3=p2('puis'), b3=p2('carreau');
