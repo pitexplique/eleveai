@@ -5,7 +5,7 @@
    → le violet. 12 s de silence. */
 FILMS['premier-dernier']=function(){
   const FX=[1090,1250,1410,1570,1730], FY=930, FS=1, COUL=['#e03131','#fab005','#1c7ed6','#f76707','#2f9e44'];   /* la file des glaces */
-  const BX=[670,835,1000,1165,1330], BY=930, BS=.9, BON=['#7950f2','#e03131','#1c7ed6','#fab005','#f76707'], MAN=['#d8c3a5','#adb5bd','#c9a77c','#a9b4c2','#d6b48a'];
+  const BX=[750,895,1040,1185,1330], BY=930, BS=.9, BON=['#7950f2','#e03131','#1c7ed6','#fab005','#f76707'], MAN=['#d8c3a5','#adb5bd','#c9a77c','#a9b4c2','#d6b48a'];
   const CH=[0,2,4], PORTE=1500;                                                       /* les trois choix ; l'entrée du bus */
   const K=kitMS({'00-accroche':11.412,'01-premier':11.39,'02-dernier':11.231,'03-avance':15.86,'04-question':12.927,'04b-reponse':16.133,'05-jeu':15.035},
     {place:decorPlace,bus:decorBus,chambre:decorChambre},{'04-question':12.4});
@@ -35,8 +35,8 @@ FILMS['premier-dernier']=function(){
     for(const x of [520,790]){ c.fillStyle='#343a40'; c.beginPath(); c.arc(x,872,52,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(x,872,22,0,7); c.fill(); } c.restore(); }
   function marchand(c){ c.save(); c.translate(600,470); c.scale(.88,.88); c.translate(-420,-470); c.beginPath(); c.rect(483,575,344,152); c.clip(); personneMS(c,650,880,.62,{coul:'#fff',coupe:'court',chev:'#343a40',peau:'#c68642'});
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(615,602,70,40,10); c.fill(); c.stroke(); c.restore(); }
-  function decorPlace(c){ ciel(c,560); nuageMS(c,1250,120,.7); nuageMS(c,1720,200,.5); c.fillStyle='#ffe066'; c.beginPath(); c.arc(980,110,56,0,7); c.fill();
-    arbre(c,1100,560,1); arbre(c,1500,560,.9); arbre(c,1850,560,1.05);
+  function decorPlace(c){ ciel(c,560); nuageMS(c,1250,120,.7); nuageMS(c,1620,245,.5);   /* (relecture 4) le petit nuage sous la phrase de la miniature */ c.fillStyle='#ffe066'; c.beginPath(); c.arc(980,110,56,0,7); c.fill();
+    arbre(c,1100,560,1); arbre(c,1500,560,.9); arbre(c,1800,560,1.05);
     sol(c,560,'#f3d9b1','#e2bd8a'); c.strokeStyle='rgba(160,110,60,.25)'; c.lineWidth=4; for(let y=620;y<1080;y+=70){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
     camion(c); marchand(c); }
   function bus(c){ c.save(); c.lineJoin='round'; c.fillStyle='#fcc419'; c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.roundRect(1420,360,600,520,[40,0,0,40]); c.fill(); c.stroke();
@@ -50,22 +50,23 @@ FILMS['premier-dernier']=function(){
     for(const [x,w,h,k] of [[200,300,360,'#ced4da'],[560,260,300,'#dee2e6'],[1240,280,330,'#ced4da']]){ c.fillStyle=k; c.fillRect(x-w/2,560-h,w,h); c.fillStyle='#fff'; for(let a=0;a<3;a++) for(let b=0;b<3;b++) c.fillRect(x-w/2+30+a*(w-60)/3,560-h+40+b*90,(w-60)/3-24,56); }
     sol(c,560,'#ced4da','#adb5bd'); c.fillStyle='#868e96'; c.fillRect(0,960,1920,120); c.fillStyle='#fff'; c.fillRect(0,950,1920,14);
     /* le poteau de l'arrêt : un rond avec un petit bus */
-    c.fillStyle='#868e96'; c.fillRect(472,320,16,620); c.fillStyle='#1c7ed6'; c.strokeStyle='#fff'; c.lineWidth=8; c.beginPath(); c.arc(480,300,62,0,7); c.fill(); c.stroke();
-    c.fillStyle='#fff'; c.beginPath(); c.roundRect(448,278,64,40,8); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(456,284,20,14); c.fillRect(484,284,20,14);
+    /* (20/12, relecture 4) poteau à droite de la queue de Ti Margo (x 600), son pied un peu en arrière de la file */
+    c.fillStyle='#868e96'; c.fillRect(592,320,16,580); c.fillStyle='#1c7ed6'; c.strokeStyle='#fff'; c.lineWidth=8; c.beginPath(); c.arc(600,300,62,0,7); c.fill(); c.stroke();
+    c.fillStyle='#fff'; c.beginPath(); c.roundRect(568,278,64,40,8); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(576,284,20,14); c.fillRect(604,284,20,14);
     bus(c); }
   function decorChambre(c){ chambreMS(c,{sol:600,fenetre:[260,110,360,280]});
     /* la porte de la chambre, à droite, avec sa poignée */
     c.save(); c.fillStyle='#c08552'; c.strokeStyle='#7c4f24'; c.lineWidth=8; c.beginPath(); c.roundRect(1560,170,280,450,[16,16,0,0]); c.fill(); c.stroke();
     c.strokeStyle='rgba(124,79,36,.5)'; c.lineWidth=5; for(const [y,h] of [[210,170],[410,170]]){ c.beginPath(); c.roundRect(1600,y,200,h,10); c.stroke(); }
-    c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.arc(1610,420,16,0,7); c.fill(); c.stroke(); c.restore(); tapisMS(c,1200,860,520,110); }
+    c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.arc(1610,420,16,0,7); c.fill(); c.stroke(); c.restore(); }
 
   /* ---------- le film ---------- */
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
-      const D=[['lapin',860],['chat',1030],['elephant',1200],['ours',1370],['lapin',1540]];
+      const D=[['lapin',880],['chat',1090],['elephant',1300],['ours',1510],['lapin',1720]];   /* en file vers la porte (20/12, relecture 4 : espacés, sans tapis) */
       D.forEach(([ty,x],k)=>{ const u=entreE(T,tDoudous-.5+k*.2,tDoudous+.2+k*.2); if(u<=0) return;
-        const l=k===4?luMS(T,tPremJ-.3,tDernJ-.4)*.9:k===0?luMS(T,tDernJ-.3,tBye)*.9:0; const [a,b]=volMA([x,700],[x,860],u,0);
-        fond.save(); fond.globalAlpha=Math.min(1,u*1.5); doudouMA(fond,a,b,1.1,ty,{lueur:l}); fond.restore(); });
+        const l=k===4?luMS(T,tPremJ-.3,tDernJ-.4)*.9:k===0?luMS(T,tDernJ-.3,tBye)*.9:0; const [a,b]=volMA([x,680],[x,840],u,0);
+        fond.save(); fond.globalAlpha=Math.min(1,u*1.5); doudouMA(fond,a,b,1.05,ty,{lueur:l}); fond.restore(); });
       K.nuit(T); return; }
     if(T<q){ K.debut('place');
       /* la file : après « avance », tout le monde fait un pas vers le camion */
@@ -95,7 +96,7 @@ FILMS['premier-dernier']=function(){
       if(!R) l=ch?luMS(T,tDernierQ-.4)*.55:0;
       else { if(i===4) l=luMS(T,tPorteR-.3,tDernierR-.3)*.9; if(i===0) l=luMS(T,tViolet-.3)*1; }
       fond.save(); fond.globalAlpha=al; enfantMS(fond,x,BY,BS,{coul:MAN[i],bonnet:BON[i],dir:1,l,pas:p,T,k:i+1}); fond.restore(); }
-    if(R&&T>=tPersR-.4&&T<tMonte){ const l=luMS(T,tPersR-.4); fond.save(); fond.globalAlpha=.8*l; fond.setLineDash([22,16]); fond.strokeStyle='#fff'; fond.lineWidth=8; fond.beginPath(); fond.ellipse(BX[0]-150,BY-4,58,20,0,0,7); fond.stroke(); fond.restore(); }
+    if(R&&T>=tPersR-.4&&T<tMonte){ const l=luMS(T,tPersR-.4); fond.save(); fond.globalAlpha=.8*l; fond.setLineDash([22,16]); fond.strokeStyle='#fff'; fond.lineWidth=8; fond.beginPath(); fond.ellipse(BX[0]-125,BY-4,50,20,0,0,7); fond.stroke(); fond.restore(); }
     K.nuit(T); }
 
   miniMS(tVert2+.6,'Le premier, <span style="color:#e8590c">le dernier</span>',{x:560,w:1320,y:24,fs:96,bas:20,px:560,pw:1320});
