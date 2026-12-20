@@ -145,7 +145,7 @@ FILMS['repetition']=function(outils){
         if(T<l2){ if(T>=b) et(b,`un carré${NBSP}!`,880,590,48,ROSE,{lueur:1}); }
         else { if(T>=m2('cinq')) et(m2('cinq'),T>=m2('vingt')?`4 × 5 m = 20 m`:`4 × 5 m`,260,560,54,ROSE,{lueur:T>=m2('vingt'),maxW:640}); } }
       else { const L=[`avance de 5 m`,`quart de tour à droite`]; if(T>=m3('lignes')) for(let i=0;i<8;i++) blocAD117P(c,T,m3('lignes'),-90,14+i*70,540,L[i%2],BLC,38);
-        if(T>=m3('lignes')) et(m3('lignes'),`8 lignes`,180,600+80,50,ROUGE);
+        if(T>=m3('lignes')) et(m3('lignes'),`8 lignes`,180,630,50,ROUGE); /* corr-3b : loin du cadre bas */
         if(T>=m3('Avec')) repete(c,T,m3('Avec'),560,120,560,`répète 4 fois`,[[m3('Avec'),L[0]],[m3('Avec'),L[1]]],40);
         if(T>=m3('suffisent')) et(m3('suffisent'),`2 lignes dedans${NBSP}!`,840,480,44,VERT); }
     } else { /* l'accroche : la place et les plots */
@@ -153,14 +153,14 @@ FILMS['repetition']=function(outils){
       [[620,560],[820,620],[1020,560],[820,480]].forEach(([x,y])=>plotAD117P(c,x,y,70));
       persoAD117P(c,260,720,.95,{peau:'#f1c27d',cheveux:'#a0522d',coupe:'court',coiffe:null,haut:'#e03131',bas:'#212529',gants:'#212529',mains:[[-74,-250],[160,-360]]});
       c.fillStyle='#1c7ed6'; c.beginPath(); c.arc(260,720-470,58,Math.PI,0); c.fill(); c.fillStyle='#495057'; for(const dx of [-30,30]){ for(let k=0;k<3;k++){ c.beginPath(); c.arc(260+dx+(k-1)*14,712,7,0,7); c.fill(); } }
-      et(m0('Lucas'),'Lucas',260,40,50,BLEU); et(m0('roller'),'moniteur de roller',800,70,44,VERT,{maxW:600});
+      et(m0('Lucas'),'Lucas',260,54,50,BLEU); /* corr-3b : loin du cadre haut */ et(m0('roller'),'moniteur de roller',800,70,44,VERT,{maxW:600});
       if(T>=m0('dix')) et(m0('dix'),`10 fois la même consigne${NBSP}?`,800,250,38,'#343a40',{maxW:600});
       if(T>=m0('répète')) et(m0('répète'),`répète${NBSP}!`,800,345,56,VI,{lueur:1}); /* corr-3 : halo au-dessus du plot */
     }
     tab.maj();
   }
   const questions=[
-    question('04-question','04b-reponse','B',[phraseE(`Lucas écrit${NBSP}: répète 6 fois, avance de 15${NBSP}m.`,[n1('Lucas'),n1('écrit'),n1('répète'),n1('six'),n1('fois'),n1('avance'),n1('de'),n1('quinze')]),phraseE(`Combien de mètres en tout${NBSP}?`,[n1('Combien'),n1('de',2),n1('mètres'),n1('en'),n1('tout')])],
+    question('04-question','04b-reponse','B',[phraseE(`Lucas écrit${NBSP}: répète 6 fois, avance de 15${NBSP}m.`,[n1('Lucas'),n1('écrit'),n1('répète'),n1('six'),n1('fois'),n1('avance'),n1('de'),n1('quinze')]),phraseE(`Combien de mètres en${NBSP}tout${NBSP}?`,[n1('Combien'),n1('de',2),n1('mètres'),n1('en')])],
       [`21${NBSP}m`,`90${NBSP}m`,`75${NBSP}m`],
       [phraseE(`6 × 15${NBSP}m = 90${NBSP}m`,[p1('Six'),p1('fois'),p1('quinze'),p1('quatre-vingt-dix'),p1('quatre-vingt-dix')])]),
     question('05-question','05b-reponse','A',[phraseE(`Lucas veut un carré qui revient au départ.`,[n2('Lucas'),n2('veut'),n2('un'),n2('carré'),n2('qui'),n2('revient'),n2('au'),n2('départ')]),
