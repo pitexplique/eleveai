@@ -3,7 +3,7 @@
    Question : le carré rouge bien droit en haut ; trois empreintes vertes : triangle penché à gauche, CARRÉ SUR SA POINTE au milieu,
    disque à droite → le carré tourne et recouvre le rouge. 12 s de silence. */
 FILMS['forme-pareille']=function(outils){
-  const P1=[320,700], P2=[760,700], PS=230, QS=250, ROUGE=[540,440], CX=[195,540,885], CY=820;
+  const P1=[320,700], P2=[760,700], PS=230, QS=250, ROUGE=[540,440], CX=[230,540,865], CY=820;
   const DUR={'00-accroche':19.063,'01-question':13.259,'01b-reponse':10.619,'02-jeu':15.307};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const a0=m('00-accroche'), tTampon0=a0('tampon',1), tTchac1=a0('tchac',1), tCarre0=a0('carre',1), tTourne0=a0('tourne'), tTchac2=a0('tchac',2), tOh0=a0('oh'), tPenche=a0('penche'), tTampon2=a0('tampon',3), tMeme2=a0('meme',2);
@@ -48,9 +48,10 @@ FILMS['forme-pareille']=function(outils){
       const zt=entreE(T,tTampon0-.6,tTampon0); if(zt>0&&!window.MINI){
         /* où est le tampon, son angle, sa hauteur */
         const v=douxE(entreE(T,tTchac1+.5,tTchac1+1.6)), w=douxE(entreE(T,tTchac2+.5,tTchac2+1.8));
-        let x=P1[0]+(P2[0]-P1[0])*v+(860-P2[0])*w, y=P1[1]+(P2[1]-P1[1])*v+(330-P2[1])*w;
-        const a=Math.PI/4*douxE(entreE(T,tTourne0-.1,tTourne0+1.1)), pr=t=>Math.max(0,1-Math.abs(T-t)/.25);
-        dev.save(); dev.globalAlpha=zt; tampon(dev,x,y,a,T<tTchac1?1-pr(tTchac1):(T<tTchac2?1-pr(tTchac2):1-pr(tTchac2)),luMS(T,tTampon2-.3,tTampon2+1.4)*.8); dev.restore(); }
+        /* relecture 4 : après le 2e coup, le tampon se redresse et se pose sur la table, en bas à gauche, hors de la feuille (plus en haut hors zone sûre) */
+        let x=P1[0]+(P2[0]-P1[0])*v+(200-P2[0])*w, y=P1[1]+(P2[1]-P1[1])*v+(1250-P2[1])*w;
+        const a=Math.PI/4*douxE(entreE(T,tTourne0-.1,tTourne0+1.1))*(1-w), pr=t=>Math.max(0,1-Math.abs(T-t)/.25);
+        dev.save(); dev.globalAlpha=zt; tampon(dev,x,y,a,(T<tTchac1?1-pr(tTchac1):1-pr(tTchac2))*(1-w),luMS(T,tTampon2-.3,tTampon2+1.4)*.8); dev.restore(); }
       if(T<acc+4) ceintureMS(fond,540,240,.7);
       K.nuit(T); return; }
     const R=T>=r;
@@ -59,7 +60,7 @@ FILMS['forme-pareille']=function(outils){
     /* les trois empreintes vertes */
     [0,1,2].forEach(i=>{ const pa=!R?Math.max(luMS(T,tVertes-.3+i*.25,tLaquelle)*.7,luMS(T,tMontre-.4)*.6):0, lu=R&&i===1?luMS(T,tMilieu-.3,tTourneR+.2)*.9:0;
       if(pa>0||lu>0) lueurMS(fond,CX[i],CY,200,200,Math.max(pa,lu)); });
-    forme(fond,CX[0],CY,3,260,.45,'vert'); forme(fond,CX[2],CY,0,240,0,'vert');
+    forme(fond,CX[0],CY,3,240,.45,'vert'); forme(fond,CX[2],CY,0,240,0,'vert');
     { const u=R?douxE(entreE(T,tTourneR-.2,tTourneR+1.6)):0, x=CX[1]+(ROUGE[0]-CX[1])*u, y=CY+(ROUGE[1]-CY)*u, a=Math.PI/4*(1-u), cot=R?[0,1,2,3].map(()=>luMS(T,tCotes-.3,tForme+1.2)*.85):[];
       forme(dev,x,y,4,QS,a,'vert',{alpha:u>=1?.85:1,cotes:cot,l:R?luMS(T,tForme-.3)*.6:0}); }
     K.nuit(T); }
