@@ -114,7 +114,7 @@ FILMS['probleme-durees']=function(outils){
       if(!rep){ et(n2('quarante'),`départ : 22 h 40`,200,130,44,BLEU,{maxW:600}); et(n2('minutes'),`trajet : 35 min`,200,260,44,VERT,{maxW:600}); et(n2('quelle'),`arrivée : ?`,200,560,48,ROSE,{lueur:1,maxW:600}); }
       else { const t1=p2('Vingt'), t2=p2('encore');
         bandeAD111P(c,X(0),X(20),Y,ORANGE,pr(T,t1,.8)); bandeAD111P(c,X(20),X(35),Y,VERT,pr(T,t2,.6)); friseAD111P(c,X(0),X(35),Y,[X(0),X(20),X(35)]);
-        et(r2+.1,'22 h 40',X(0)+60,Y+60,32,'#343a40'); /* corr-3 (20/12) : à ~25 px du bord gauche */ et(p2('vingt-trois'),'23 h 00',X(20),Y+60,32,'#343a40'); if(T>=p2('quinze',2)) et(p2('quinze',2),'23 h 15',X(35)-20,Y+60,32,'#343a40');
+        et(r2+.1,'22 h 40',X(0)+78,Y+60,32,'#343a40'); /* corr-3 (20/12) : à ~25 px du bord gauche ; corr-3b : ~40 px */ et(p2('vingt-trois'),'23 h 00',X(20),Y+60,32,'#343a40'); if(T>=p2('quinze',2)) et(p2('quinze',2),'23 h 15',X(35)-20,Y+60,32,'#343a40');
         et(p2('minutes'),'+ 20 min',X(10),Y-60,36,ORANGE); if(T>=p2('quinze')) et(p2('quinze'),'+ 15 min',X(28),Y-60,36,VERT);
         if(T>=p2('quinze',2)) et(p2('quinze',2),`arrivée : 23 h 15`,200,90,46,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r2+.1,`départ : 22 h 40`,200,90,42,BLEU,{maxW:600});
         if(T>=p2('oublie')) et(p2('oublie'),`A : oublie de changer d'heure`,200,560,30,ROUGE,{maxW:600});
@@ -125,11 +125,11 @@ FILMS['probleme-durees']=function(outils){
         et(n1('quelle'),`à quelle heure${NBSP}?`,200,620,44,ROSE,{lueur:1,maxW:600}); }
       else { const t1=p1('moins'), t2=p1('moins',2);
         bandeAD111P(c,X(90),X(30),Y,ORANGE,pr(T,t1,p1('heure')-t1+.3)); bandeAD111P(c,X(30),X(0),Y,VERT,pr(T,t2,p1('minutes')-t2+.2)); friseAD111P(c,X(0),X(90),Y,[X(0),X(30),X(90)]);
-        et(r1+.1,'20 h 30',X(90)-40,Y+60,32,'#343a40'); if(T>=p1('trente',2)) et(p1('trente',2),'19 h 30',X(30),Y+60,32,'#343a40'); if(T>=p1('heures',3)) et(p1('heures',3),'19 h 00',X(0)+45,Y+115,32,'#343a40');
+        et(r1+.1,'20 h 30',X(90)-40,Y+60,32,'#343a40'); if(T>=p1('trente',2)) et(p1('trente',2),'19 h 30',X(30),Y+60,32,'#343a40'); if(T>=p1('heures',3)) et(p1('heures',3),'19 h 00',X(0)+45,Y+128,32,'#343a40'); /* corr-3b : plus bas, à ≥ 15 px de « 19 h 30 » */
         et(p1('heure'),'− 1 h',X(60),Y-60,38,ORANGE); if(T>=p1('minutes')) et(p1('minutes'),'− 30 min',X(15)+20,Y-60,36,VERT);
         if(T>=p1('heures',3)) et(p1('heures',3),`arrivée : 19 h 00`,200,90,46,ROSE,{lueur:1,fond:'#fff',maxW:600}); else et(r1+.1,`début : 20 h 30`,200,90,42,BLEU,{maxW:600});
-        if(T>=p1("n'enlève")) et(p1("n'enlève"),`B : n'enlève que l'heure`,200,560,30,ROUGE,{maxW:600});
-        if(T>=p1('enlève')) et(p1('enlève'),`A : une heure de trop`,200,640,30,ROUGE,{maxW:600}); }
+        if(T>=p1("n'enlève")) et(p1("n'enlève"),`B : n'enlève que l'heure`,200,580,30,ROUGE,{maxW:600});
+        if(T>=p1('enlève')) et(p1('enlève'),`A : une heure de trop`,200,650,30,ROUGE,{maxW:600}); }
     } else if(T>=l3){ c.fillStyle='#fff9db'; c.fillRect(-120,0,1300,720); /* la fin : 20 h 30 + 1 h 45, 8 px par minute */
       const X=mn=>100+mn*8, Y=380, tp=m3('plus'), tq=m3('quarante-cinq');
       bandeAD111P(c,X(0),X(105),Y,ROSE,pr(T,tp,tq-tp+.3)); friseAD111P(c,X(0),X(105),Y,[X(0),X(30),X(90),X(105)]);
@@ -161,7 +161,7 @@ FILMS['probleme-durees']=function(outils){
       [phraseE(`20${NBSP}h${NBSP}30 − 1${NBSP}h = 19${NBSP}h${NBSP}30,`,[p1('trente'),p1('moins'),p1('heure'),p1('dix-neuf'),p1('trente',2)]),phraseE(`19${NBSP}h${NBSP}30 − 30${NBSP}min = 19${NBSP}h${NBSP}00`,[p1('moins',2),p1('moins',2),p1('minutes'),p1('dix-neuf',2),p1('heures',3)])]),
     question('05-question','05b-reponse','B',[phraseE(`Gabriel quitte le théâtre à 22${NBSP}h${NBSP}40`,[n2('Gabriel'),n2('quitte'),n2('le'),n2('théâtre'),n2('à'),n2('quarante')]),phraseE(`et met 35${NBSP}min pour rentrer.`,[n2('et'),n2('met'),n2('minutes'),n2('pour'),n2('rentrer')]),phraseE(`À quelle heure arrive\u2011t\u2011il${NBSP}?`,[n2('à',2),n2('quelle'),n2('heure'),n2('arrive-t-il')])],
       [`22${NBSP}h${NBSP}15`,`23${NBSP}h${NBSP}15`,`22${NBSP}h${NBSP}75`],
-      [phraseE(`22${NBSP}h${NBSP}40 + 20${NBSP}min → 23${NBSP}h,`,[p2('Vingt'),p2('Vingt'),p2('minutes'),p2("jusqu'à"),p2('heures')]),phraseE(`+ 15${NBSP}min → 23${NBSP}h${NBSP}15`,[p2('encore'),p2('quinze'),p2('vingt-trois',2),p2('quinze',2)])])
+      [phraseE(`22${NBSP}h${NBSP}40`,[p2('Vingt')]),phraseE(`+ 20${NBSP}min → 23${NBSP}h,`,[p2('Vingt'),p2('minutes'),p2("jusqu'à"),p2('heures')]), /* corr-3b : « 23 h, » n'est plus seul sur sa ligne */phraseE(`+ 15${NBSP}min → 23${NBSP}h${NBSP}15`,[p2('encore'),p2('quinze'),p2('vingt-trois',2),p2('quinze',2)])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'À quelle<br>heure&nbsp;?');
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
