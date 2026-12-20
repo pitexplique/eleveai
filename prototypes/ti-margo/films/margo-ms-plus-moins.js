@@ -19,9 +19,9 @@ FILMS['plus-moins']=function(outils){
 
   /* un grand bol posé sur la table : (x) = son milieu, w = sa largeur ; n fraises en tas (rangées 3, 2, 1) ; L(k) = la lumière de la fraise k */
   const TAS={2:[[-.29,0],[.29,0]],3:[[-.29,0],[.29,0],[0,-1]],6:[[-.58,0],[0,0],[.58,0],[-.29,-1],[.29,-1],[0,-2]]};
-  function bol(c,x,w,coul,n,{lueur=0,pale=0,L=()=>0,cuilleres=0}={}){ const [cl,cf]=BOL[coul], h=w*.42, yr=TABLE-h, rx=w/2, ry=w*.11, r=w*.105;
+  function bol(c,x,w,coul,n,{lueur=0,pale=0,L=()=>0,cuilleres=0,rf=.105}={}){ const [cl,cf]=BOL[coul], h=w*.42, yr=TABLE-h, rx=w/2, ry=w*.11, r=w*rf;
     const chemin=cc=>{ cc.moveTo(x-rx,yr); cc.bezierCurveTo(x-rx,yr+h*1.05,x+rx,yr+h*1.05,x+rx,yr); cc.ellipse(x,yr,rx,ry,0,0,Math.PI,true); };
-    haloMS(c,cc=>{ cc.moveTo(x-rx-10,yr-r*4.6); cc.lineTo(x+rx+10,yr-r*4.6); cc.lineTo(x+rx+10,TABLE); cc.lineTo(x-rx-10,TABLE); cc.closePath(); },lueur); haloMS(c,chemin,pale,{pale:true});
+    haloMS(c,cc=>{ cc.moveTo(x-rx-4,yr-r*5.6); cc.lineTo(x+rx+4,yr-r*5.6); cc.lineTo(x+rx+4,TABLE); cc.lineTo(x-rx-4,TABLE); cc.closePath(); },lueur,{ep:20}); haloMS(c,chemin,pale,{pale:true});
     ombreMS(c,x,TABLE+4,rx*.9,14);
     c.save(); c.fillStyle=cf; c.globalAlpha=.55; c.beginPath(); c.ellipse(x,yr,rx-8,ry-4,0,0,7); c.fill(); c.restore();
     for(let k=0;k<cuilleres;k++){ const a=(k-(cuilleres-1)/2)*.22; c.save(); c.translate(x+(k-(cuilleres-1)/2)*w*.1,yr+10); c.rotate(a); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-7,-150,14,150,6); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-170,22,32,0,0,7); c.fill(); c.stroke(); c.restore(); }
@@ -29,7 +29,8 @@ FILMS['plus-moins']=function(outils){
     c.save(); c.fillStyle=cl; c.strokeStyle=cf; c.lineWidth=7; c.lineJoin='round'; c.beginPath(); c.moveTo(x-rx,yr); c.bezierCurveTo(x-rx,yr+h*1.05,x+rx,yr+h*1.05,x+rx,yr); c.ellipse(x,yr,rx,ry,0,0,Math.PI,false); c.fill(); c.stroke();
     c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=8; c.beginPath(); c.moveTo(x-rx*.7,yr+h*.35); c.quadraticCurveTo(x-rx*.55,yr+h*.65,x-rx*.25,yr+h*.75); c.stroke(); c.restore(); }
 
-  const QX=[180,540,900], QB=[['vert',2],['rose',3],['bleu',6]];
+  const QX=[170,540,910],   /* relecture 4 : bols de 280 px, à 30 px des bords, fraises plus grosses */
+         QB=[['vert',2],['rose',3],['bleu',6]];
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ bol(fond,300,360,'rouge',0,{cuilleres:entreE(T,tBeau-.3,tBeau+.9)>0?Math.min(6,1+Math.floor(entreE(T,tBeau-.3,tBeau+.9)*6)):0,lueur:luMS(T,tPlusJ-.3,tBye)});
@@ -43,7 +44,7 @@ FILMS['plus-moins']=function(outils){
     QB.forEach(([co,n],i)=>{ const bon=i===2; let lu=0, pa=0, L=()=>0;
       if(!R) pa=luMS(T,tBols-.3+i*.35,tBols+.7+i*.35)*.8+luMS(T,tPlusQ-.3)*.6;
       if(R&&bon){ lu=luMS(T,tBleu-.3); L=()=>luMS(T,tPlusR-.3)*.8; }
-      bol(fond,QX[i],320,co,n,{lueur:lu,pale:pa,L}); });
+      bol(fond,QX[i],280,co,n,{lueur:lu,pale:pa,L,rf:.125}); });
     K.nuit(T); }
 
   miniMSv(q+3.4,'Où y en a-t-il<br>le <span style="color:#1c7ed6">plus</span> ?',{y:220,fs:82,x:90,w:900});
