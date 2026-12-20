@@ -42,7 +42,7 @@ FILMS['reunion']=function(outils){
     c.lineWidth=Math.max(2,r*.06); c.beginPath(); c.arc(x,y,r*.7,0,7); c.stroke();
     c.fillStyle=BORD[k]; for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ c.beginPath(); c.arc(x+a*r*.2,y+b*r*.2,r*.1,0,7); c.fill(); }
     c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x-r*.45,y-r*.45,r*.2,r*.1,-.75,0,7); c.fill();
-    if(ombre>0){ c.fillStyle=`rgba(37,38,51,${.62*Math.min(1,ombre)})`; c.beginPath(); c.arc(x,y,r+3,0,7); c.fill(); } }
+    if(ombre>0){ c.fillStyle=`rgba(70,72,90,${.3*Math.min(1,ombre)})`; c.beginPath(); c.arc(x,y,r+3,0,7); c.fill(); } }
   /* un cercle rouge en pointillés : « oublié » */
   function oublieRE(c,x,y,r,z,ry=r){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath(); c.ellipse(x,y,r,ry,0,0,7); c.stroke(); c.restore(); }
   const croixRE=(c,x,y,d,z)=>{ if(z<=0) return; c.save(); c.globalAlpha=.6*Math.min(1,z); c.strokeStyle='#e03131'; c.lineWidth=d*.15; c.lineCap='round'; c.beginPath(); c.moveTo(x-d,y-d); c.lineTo(x+d,y+d); c.moveTo(x+d,y-d); c.lineTo(x-d,y+d); c.stroke(); c.restore(); };
@@ -75,8 +75,8 @@ FILMS['reunion']=function(outils){
   function boitePetiteRE(c,cx,cy,{lum=()=>0,ombre=()=>0,halo=0}={}){ haloCT(c,cx,cy,190,200,halo);
     c.fillStyle='#b07040'; c.strokeStyle='#6b4420'; c.lineWidth=6; c.beginPath(); c.roundRect(cx-150,cy-156,300,312,18); c.fill(); c.stroke();
     c.fillStyle='#fff4e6'; c.beginPath(); c.roundRect(cx-136,cy-142,272,284,10); c.fill(); c.stroke(); c.fillStyle='#b07040'; for(const dy of [-50,50]){ c.beginPath(); c.roundRect(cx-140,cy+dy-6,280,12,5); c.fill(); c.stroke(); }
-    const P=[[-90,-98,'rouge'],[0,-98,'rouge'],[90,-98,'rouge'],[0,0,'bleu'],[-46,98,'jaune'],[46,98,'jaune']];
-    P.forEach(([dx,dy,k],i)=>boutonRE(c,cx+dx,cy+dy,38,k,{l:lum(i),ombre:ombre(i)})); }
+    const P=[[-82,-98,'rouge'],[0,-98,'rouge'],[82,-98,'rouge'],[0,0,'bleu'],[-44,98,'jaune'],[44,98,'jaune']];
+    P.forEach(([dx,dy,k],i)=>boutonRE(c,cx+dx,cy+dy,34,k,{l:lum(i),ombre:ombre(i)})); }
   /* la robe sur son mannequin : f(i) = lueur des boutons de devant, g(j) = des manches ; o(j) = manche dans l'ombre */
   function robeRE(c,{lf=()=>0,lm=()=>0,om=()=>0}={}){ const x=RX; c.save(); c.translate(0,DYR);
     c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x-7,560,14,140,4); c.fill(); c.stroke(); c.beginPath(); c.ellipse(x,702,96,14,0,0,7); c.fill(); c.stroke();
@@ -92,12 +92,17 @@ FILMS['reunion']=function(outils){
   const doigtRE=(c,x,y,s=1.1)=>mainToucheGS(c,x,y,s,{manche:'#1c7ed6'});
   const carteRE=(c,x,y,w,h,z)=>{ c.fillStyle='rgba(255,255,255,.75)'; c.strokeStyle='#e6a6c0'; c.lineWidth=5; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,26); c.fill(); c.stroke(); };
 
-  function dessiner(T){ const c=tab.c; tab.effacer();
+  /* le comptoir seul, redessiné devant Hélène : elle se tient derrière la table */
+  function comptoirRE(c,yT){ c.fillStyle='#d4a373'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-200,yT,1456,900,8); c.fill(); c.stroke(); c.fillStyle='#c4925f'; c.fillRect(-200,yT+22,1456,8); }
+  /* sur la carte, un vrai petit bouton à quatre trous à la place du repère ⊙ (rouge) ou ⊚ (bleu) */
+  const btnSvgRE=k=>`<svg width="0.95em" height="0.95em" viewBox="-60 -60 120 120" style="vertical-align:-0.12em"><circle r="54" fill="${COUL[k]}" stroke="${BORD[k]}" stroke-width="8"/><circle r="37" fill="none" stroke="${BORD[k]}" stroke-width="5"/>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<circle cx="${a*12}" cy="${b*12}" r="6.5" fill="${BORD[k]}"/>`).join('')}</svg>`;
+  function boutonCarteRE(){ if(typeof document==='undefined') return; document.querySelectorAll('#cq .mot').forEach(sp=>{ const t=sp.textContent, k=t[0]==='⊙'?'rouge':t[0]==='⊚'?'bleu':null; if(k) sp.innerHTML=btnSvgRE(k)+t.slice(1).replace(/ /g,'&nbsp;'); }); }
+  function dessiner(T){ const c=tab.c; tab.effacer(); boutonCarteRE();
     /* ---- ce que tu as appris : trois dessins, sans texte ---- */
     if(T>=ap){ atelierRE(c,640,{x1:-300}); const X=[180,528,876], Y=380, z=i=>douxE(entreE(T,ap-.25+i*.15,ap+.15+i*.15));
       X.forEach((x,i)=>{ const u=z(i); if(u<=0) return; c.save(); c.translate(x,Y); c.scale(u,u); c.translate(-x,-Y); carteRE(c,x,Y,330,470);
         if(i===0){ const on=T>=tAc-.2&&T<tAco-.2; boitePetiteRE(c,x,Y+40,{lum:j=>j<3&&on?1:0}); if(on) doigtRE(c,x+90+3,Y+40-98-50,.95); }
-        if(i===1){ const on=T>=tAco-.2&&T<tAo-.2; boitePetiteRE(c,x,Y+40,{lum:()=>on?.9:0,halo:on?.8:0}); pointsRE(c,x,Y-160,58); }
+        if(i===1){ const on=T>=tAco-.2&&T<tAo-.2; boitePetiteRE(c,x,Y+40,{lum:()=>on?.9:0,halo:on?.8:0}); pointsRE(c,x,Y-186,58); }
         if(i===2){ const on=T>=tAo-.2; boitePetiteRE(c,x,Y+40,{lum:j=>on&&j<4?.7:0,ombre:j=>j>=4?1:0}); oublieRE(c,x,Y+40+96,100,1,52); }
         c.restore(); });
       tab.maj(); return; }
@@ -148,20 +153,20 @@ FILMS['reunion']=function(outils){
       if(n) bulleNbGS(c,...BUL.slice(0,2),n,{r:BUL[2],z:zoom(T,fini?tSix-.1:D1[n-1],.4),lueur:fini||n===6?1:0});
       tab.maj(); return; }
     /* ---- l'accroche : l'atelier, la machine, Hélène et sa boîte à boutons ---- */
-    atelierRE(c,560,{x0:30,x1:560}); machineRE(c,170,560,1.05); heleneRE(c,915,690,1.3,T>=tCout&&T<tRobes+1?.6:.2);
+    atelierRE(c,560,{x0:30,x1:560}); machineRE(c,170,560,1.05); heleneRE(c,915,640,1.3,T>=tCout&&T<tRobes+1?.6:.2); comptoirRE(c,560);
     { const l=T>=tBout0-.1?.9:0; c.save(); c.translate(680,515); c.scale(.23,.23); c.translate(-528,-510); boiteRE(c,{lum:()=>l}); c.restore(); }
     if(T>=tRobes-.1){ c.save(); c.translate(455,425); c.scale(.42,.42); c.translate(-RX,-380+22); robeRE(c); c.restore(); }
     tab.maj(); }
 
   const E=`…${NBSP}?`;
   const questions=[
-    question({qc:'03-question',rc:'03b-reponse',bonne:2,phrase:phraseCT(`🔘 ${E}`,[tCombQ1,tCombQ1+.6]),pause:phraseCT('✋',[tDoigts1]),
-      choix:[[mainsSvgGS(5),mq1('cinq')],[mainsSvgGS(8),mq1('huit')],[mainsSvgGS(7),mq1('sept')]],reponse:phraseCT(`🔘${NBSP}${NBSP}7`,[R1[4]])}),
-    question({qc:'04-question',rc:'04b-reponse',bonne:0,phrase:phraseCT(`🔘 ${E}`,[tCombQ2,tCombQ2+.6]),pause:phraseCT('✋',[tDoigts2]),
-      choix:[[mainsSvgGS(6),mq2('six')],[mainsSvgGS(4),mq2('quatre',2)],[mainsSvgGS(5),mq2('cinq')]],reponse:phraseCT(`🔘${NBSP}${NBSP}6`,[R2[1]])})];
+    question({qc:'03-question',rc:'03b-reponse',bonne:2,phrase:phraseCT(`⊙ ${E}`,[tCombQ1,tCombQ1+.6]),pause:phraseCT('✋',[tDoigts1]),
+      choix:[[mainsSvgGS(5),mq1('cinq')],[mainsSvgGS(8),mq1('huit')],[mainsSvgGS(7),mq1('sept')]],reponse:phraseCT(`⊙${NBSP}${NBSP}7`,[R1[4]])}),
+    question({qc:'04-question',rc:'04b-reponse',bonne:0,phrase:phraseCT(`⊚ ${E}`,[tCombQ2,tCombQ2+.6]),pause:phraseCT('✋',[tDoigts2]),
+      choix:[[mainsSvgGS(6),mq2('six')],[mainsSvgGS(4),mq2('quatre',2)],[mainsSvgGS(5),mq2('cinq')]],reponse:phraseCT(`⊚${NBSP}${NBSP}6`,[R2[1]])})];
   /* la miniature : la boîte à boutons de trois couleurs, sans bulle ni réponse */
   const bt=(x,y,k)=>`<g transform="translate(${x} ${y})"><circle r="54" fill="${COUL[k]}" stroke="${BORD[k]}" stroke-width="7"/><circle r="37" fill="none" stroke="${BORD[k]}" stroke-width="4"/>${[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>`<circle cx="${a*11}" cy="${b*11}" r="6" fill="${BORD[k]}"/>`).join('')}</g>`;
-  miniPaysageGS(outils,s1+3,`Combien${NBSP}en tout${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff0f6"/><rect x="30" y="110" width="940" height="300" rx="26" fill="#b07040" stroke="#6b4420" stroke-width="8"/><rect x="52" y="132" width="896" height="256" rx="14" fill="#fff4e6" stroke="#6b4420" stroke-width="6"/><rect x="478" y="122" width="18" height="276" rx="6" fill="#b07040" stroke="#6b4420" stroke-width="5"/><rect x="646" y="122" width="18" height="276" rx="6" fill="#b07040" stroke="#6b4420" stroke-width="5"/>${bt(127,260,'rouge')+bt(262,260,'rouge')+bt(397,260,'rouge')+bt(571,260,'bleu')+bt(738,260,'jaune')+bt(875,260,'jaune')}</svg></div>`);
+  miniPaysageGS(outils,s1+3,`<span style="font-size:.88em">Combien${NBSP}en tout${NBSP}?</span><div style="margin-top:22px;line-height:0"><svg width="1000" height="480" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff0f6"/><rect x="30" y="110" width="940" height="300" rx="26" fill="#b07040" stroke="#6b4420" stroke-width="8"/><rect x="52" y="132" width="896" height="256" rx="14" fill="#fff4e6" stroke="#6b4420" stroke-width="6"/><rect x="478" y="122" width="18" height="276" rx="6" fill="#b07040" stroke="#6b4420" stroke-width="5"/><rect x="646" y="122" width="18" height="276" rx="6" fill="#b07040" stroke="#6b4420" stroke-width="5"/>${bt(127,260,'rouge')+bt(262,260,'rouge')+bt(397,260,'rouge')+bt(571,260,'bleu')+bt(738,260,'jaune')+bt(875,260,'jaune')}</svg></div>`);
   const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
   /* Pendant une question et sa réponse, la caméra s'approche : Ti Margo est hors champ ; visible à gauche de la carte : x de -95 à 730 */
   const jouer=(P,T,cam)=>{ joue(P,T,cam); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
