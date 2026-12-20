@@ -8,7 +8,7 @@ FILMS['chiffres']=function(outils){
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tPlage=m0('plage'), tDoigt0=m0('doigt'), tTrace0=m0('trace'), tPetit=m0('petit'), tMonte=m0('monte'), tGrand=m0('grand'), tDescend=m0('descend'), tUn=m0('un',4);
   const mq=m('01-question'), tTrace=mq('trace'), tChiffresQ=mq('chiffres'), tTroisQ=mq('trois'), tMontre=mq('montre-le');
-  const mr=m('01b-reponse'), tTrois=mr('trois'), tBleu=mr('bleu'), tRonds=mr('ronds'), tAutre=mr("l'autre"), tRouge=mr('rouge'), tDeux=mr('deux'), tJaune=mr('jaune'), tSix=mr('six'), tOh=mr('oh'), tVague=mr('vague'), tTout=mr('tout');
+  const mr=m('01b-reponse'), tTrois=mr('trois'), tBleu=mr('bleu'), tRonds=mr('ronds'), tAutre=mr("l'autre"), tRouge=mr('rouge'), tDeux=mr('deux',2), tJaune=mr('jaune'), tSix=mr('six'), tOh=mr('oh'), tVague=mr('vague'), tTout=mr('tout');
   const mj=m('02-jeu'), tVerse=mj('verse'), tFarine=mj('farine'), tPlat=mj('plat'), tTraceJ=mj('trace'), tDoigtJ=mj('doigt'), tBye=mj('bientot');
 
   function decor(c){ /* la plage : le ciel, la mer, le sable mouillé (plus foncé près de l'eau), le sable sec en bas */
@@ -38,13 +38,14 @@ FILMS['chiffres']=function(outils){
   const QX=[180,540,900], QY=680, QH=300, QS=[[3,'bleu'],[2,'rouge'],[6,'jaune']], SB=1075;
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ /* un plat de farine ; un chiffre tracé au doigt */
-      fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,1920); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,1920);
-      fond.fillStyle='#b5793f'; fond.fillRect(0,1000,1080,920);
-      const v=entreE(T,tVerse-.5,tVerse); if(v>0){ fond.save(); fond.globalAlpha=v; ombreMS(fond,540,975,430,40);
-        fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=10; fond.beginPath(); fond.roundRect(110,420,860,540,70); fond.fill(); fond.stroke();
-        const f=entreE(T,tFarine-.3,tFarine+.8); fond.fillStyle='#f8f9fa'; fond.beginPath(); fond.roundRect(150,460,780,460,50); fond.globalAlpha=v*f; fond.fill(); fond.restore();
-        const u=entreE(T,tTraceJ-.1,tDoigtJ+.4); if(u>0){ const b=chiffreCH(fond,2,540,690,330,'#c8b89a',{u,ep:.15,lumineux:true}); if(b&&u<1) mainMA(dev,b[0]+6,b[1]+4,1,1); } }
+    if(T>=jeu){ /* un plat de farine, posé à plat sur la table ; un chiffre tracé au doigt */
+      fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,640); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,640);
+      fond.fillStyle='#d9a066'; fond.fillRect(0,640,1080,420); fond.fillStyle='#a9744f'; fond.fillRect(0,1060,1080,50); fond.fillStyle='#c99a63'; fond.fillRect(0,1110,1080,810);
+      const v=entreE(T,tVerse-.5,tVerse); if(v>0){ fond.save(); fond.globalAlpha=v; ombreMS(fond,540,1020,440,34);
+        fond.save(); fond.translate(540,850); fond.scale(1,.62); fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=12; fond.beginPath(); fond.roundRect(-430,-270,860,540,70); fond.fill(); fond.stroke();
+        const f=entreE(T,tFarine-.3,tFarine+.8); fond.fillStyle='#f8f9fa'; fond.globalAlpha=v*f; fond.beginPath(); fond.roundRect(-390,-230,780,460,50); fond.fill(); fond.globalAlpha=v;
+        const u=entreE(T,tTraceJ-.1,tDoigtJ+.4); let b=null; if(u>0) b=chiffreCH(fond,2,0,0,330,'#c8b89a',{u,ep:.15,lumineux:true}); fond.restore(); fond.restore();
+        if(b&&u<1) mainMA(dev,540+b[0]+6,850+b[1]*.62+4,1,1); }
       K.nuit(T); return; }
     if(T>=q){ const R=T>=r, w=R?entreE(T,tVague-.6,tVague+1.2):0, ret=R?entreE(T,tTout,tTout+1.2):0, front=MER+(850-MER)*douxE(w)*(1-douxE(ret)), efface=R?douxE(entreE(T,tVague+.4,tVague+1.2)):0;
       QS.forEach(([n,co],i)=>{ const u=R?1:entreE(T,tTrace-.2+i*.45,tTrace+.6+i*.45); let lc={}, lu=0, ls=0;
