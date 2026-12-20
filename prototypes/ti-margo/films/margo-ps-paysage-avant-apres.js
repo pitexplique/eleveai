@@ -10,7 +10,7 @@
    ============================================================ */
 FILMS['avant-apres']=function(outils){
   const DUR={'00-accroche':7.464,'01-avant':3.316,'02-apres':13.805,'03-question':9.787,'03b-reponse':12.456,'04-jeu':15.097};
-  const XM=520, XB=1230;                               /* Ti Margo devant la baignoire ; dans la baignoire */
+  const XM=470, XB=1230;   /* corr-3 : XM 470, la queue loin du rebord de la baignoire */                               /* Ti Margo devant la baignoire ; dans la baignoire */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,ava,apr,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tBoue0=m0('boue'), tOh=m0('oh'), tVite=m0('vite'), tBain0=m0('bain');
   const m1=m('01-avant'), tAvant1=m1('avant'), tBoue1=m1('boue');
@@ -54,7 +54,7 @@ FILMS['avant-apres']=function(outils){
       c.beginPath(); for(let j=0;j<8;j++){ const b=j*Math.PI/4, q_=j%2?s*.35:s; c.lineTo(px+Math.cos(b)*q_,py+Math.sin(b)*q_); } c.closePath(); c.fill(); } c.restore(); }
   /* les deux petites images de la fin de 02 : la flaque de boue (avant), la serviette pliée (après) */
   function petites(c,z,lA,lP){ if(z<=0) return; c.save(); c.globalAlpha=z;
-    for(const [x,i,l] of [[1150,0,lA],[1500,1,lP]]){ if(l>0) haloPS(c,cc=>cc.roundRect(x-150,120,300,260,26),l,{ep:22});
+    for(const [x,i,l] of [[1080,0,lA],[1420,1,lP]]){   /* corr-3 : loin du miroir (1650) */ if(l>0) haloPS(c,cc=>cc.roundRect(x-150,120,300,260,26),l,{ep:22});
       c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.roundRect(x-150,120,300,260,26); c.fill(); c.stroke();
       if(!i){ c.fillStyle='#7a4a1e'; c.beginPath(); c.ellipse(x,290,110,44,0,0,7); c.fill(); for(const [a,b,r_] of [[-90,220,16],[70,210,20],[10,180,12],[-30,240,10]]){ c.beginPath(); c.arc(x+a,b,r_,0,7); c.fill(); } }
       else { c.fillStyle='#ffa8a8'; c.strokeStyle='#e03131'; c.lineWidth=6; for(const dy of [0,-44]){ c.beginPath(); c.roundRect(x-100,300+dy,200,50,12); c.fill(); c.stroke(); }
@@ -103,7 +103,8 @@ FILMS['avant-apres']=function(outils){
       if(T>=tAvant2-.6) petites(fond,entreE(T,tAvant2-.6,tAvant2),luPS(T,tAvant2-.2,tBoue2+1.2),luPS(T,tApres2b-.2,tPropre2b+1.4));
       if(T<acc+3.5) ceinturePS(fond,860,1010,.6); }
     else { const enR=T>=r, z=enR?1:entreE(T,q+.2,q+.9);
-      fond.fillStyle='rgba(255,249,219,.85)'; fond.fillRect(0,0,1920,1080);
+      /* corr-3 : l'écran repeint en entier, opaque (mur crème, sol) : plus de lavabo ni de miroir en transparence */
+      fond.fillStyle='#fff9db'; fond.fillRect(0,0,1920,780); { const g=fond.createLinearGradient(0,780,0,1080); g.addColorStop(0,'#f1f3f5'); g.addColorStop(1,'#dee2e6'); fond.fillStyle=g; fond.fillRect(0,780,1920,300); }
       const lI=enR?[luPS(T,tAvantR-.3),luPS(T,tApresR-.2,tVide+1.4)*.9]:[luPS(T,tImages-.2,tImages+1.2)*.5,luPS(T,tImages-.2,tImages+1.2)*.5];
       repas(fond,0,z,lI[0],false); repas(fond,1,z,lI[1],enR); }
     K.nuit(T); }
