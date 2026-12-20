@@ -41,11 +41,11 @@ FILMS['chiffres']=function(outils){
     if(T>=jeu){ /* un plat de farine, posé à plat sur la table ; un chiffre tracé au doigt */
       fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,640); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,640);
       fond.fillStyle='#d9a066'; fond.fillRect(0,640,1080,420); fond.fillStyle='#a9744f'; fond.fillRect(0,1060,1080,50); fond.fillStyle='#c99a63'; fond.fillRect(0,1110,1080,810);
-      const v=entreE(T,tVerse-.5,tVerse); if(v>0){ fond.save(); fond.globalAlpha=v; ombreMS(fond,540,1020,440,34);
-        fond.save(); fond.translate(540,850); fond.scale(1,.62); fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=12; fond.beginPath(); fond.roundRect(-430,-270,860,540,70); fond.fill(); fond.stroke();
+      const v=entreE(T,tVerse-.5,tVerse); if(v>0){ fond.save(); fond.globalAlpha=v; ombreMS(fond,540,975,440,34);
+        fond.save(); fond.translate(540,800); fond.scale(1,.62); fond.fillStyle='#4dabf7'; fond.strokeStyle='#1864ab'; fond.lineWidth=12; fond.beginPath(); fond.roundRect(-430,-270,860,540,70); fond.fill(); fond.stroke();
         const f=entreE(T,tFarine-.3,tFarine+.8); fond.fillStyle='#f8f9fa'; fond.globalAlpha=v*f; fond.beginPath(); fond.roundRect(-390,-230,780,460,50); fond.fill(); fond.globalAlpha=v;
-        const u=entreE(T,tTraceJ-.1,tDoigtJ+.4); let b=null; if(u>0) b=chiffreCH(fond,2,0,0,330,'#c8b89a',{u,ep:.15,lumineux:true}); fond.restore(); fond.restore();
-        if(b&&u<1) mainMA(dev,540+b[0]+6,850+b[1]*.62+4,1,1); }
+        const u=entreE(T,tTraceJ-.1,tDoigtJ+.4); let b=null; if(u>0) b=chiffreCH(fond,2,0,0,300,'#c8b89a',{u,ep:.15,lumineux:true}); fond.restore(); fond.restore();
+        if(b&&u<1) mainMA(dev,540+b[0]+6,800+b[1]*.62+4,1,1); }
       K.nuit(T); return; }
     if(T>=q){ const R=T>=r, w=R?entreE(T,tVague-.6,tVague+1.2):0, ret=R?entreE(T,tTout,tTout+1.2):0, front=MER+(850-MER)*douxE(w)*(1-douxE(ret)), efface=R?douxE(entreE(T,tVague+.4,tVague+1.2)):0;
       QS.forEach(([n,co],i)=>{ const u=R?1:entreE(T,tTrace-.2+i*.45,tTrace+.6+i*.45); let lc={}, lu=0, ls=0;
