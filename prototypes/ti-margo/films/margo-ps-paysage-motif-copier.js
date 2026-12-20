@@ -31,7 +31,7 @@ FILMS['motif-copier']=function(outils){
     c.fillStyle='#fff'; c.fillRect(0,766,1920,16);
     /* le sapin, tout à droite, dans son pot */
     c.fillStyle='#8a5a2b'; c.fillRect(1745,770,50,70);
-    for(const [y0,y1,w] of [[200,460,165],[360,660,205],[520,830,240]]){ c.fillStyle='#2b8a3e'; c.strokeStyle='#1b5e20'; c.lineWidth=6; c.lineJoin='round';
+    for(const [y0,y1,w] of [[200,460,165],[360,660,205],[520,830,215]]){ c.fillStyle='#2b8a3e'; c.strokeStyle='#1b5e20'; c.lineWidth=6; c.lineJoin='round';
       c.beginPath(); c.moveTo(1770,y0); c.lineTo(1770+w*.62,y1); c.quadraticCurveTo(1770,y1+30,1770-w*.62,y1); c.closePath(); c.fill(); c.stroke(); }
     c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=6; c.beginPath(); c.moveTo(1700,830); c.lineTo(1840,830); c.lineTo(1820,940); c.lineTo(1720,940); c.closePath(); c.fill(); c.stroke(); }
 
@@ -79,7 +79,7 @@ FILMS['motif-copier']=function(outils){
       boule(fond,BL[0],BL[1],'bleue',0,{attache:false});
       if(monte<=0) boule(fond,OR[0],OR[1],'orange',0,{attache:false});
       else vole(fond,OR,[XS[3],CY(FB)],monte,'orange',Math.max(luPS(T,tOr2-.4),luPS(T,tPr[3]-.15,tPr[3]+.5)*.9)); }
-    else { const n1=T>=reg; fil(fond,FH); fil(fond,FB); panier(fond,PX);
+    else { const n1=T>=reg; fil(fond,FH); fil(fond,FB); if(!window.MINI) panier(fond,PX);  /* miniature : sans le panier, la phrase descend sur le plancher */
       const mod=['rouge','jaune','rouge','jaune'], dit=[tR1,tJ1,tR3,tJ3], pose=[tR2,tJ2,tR4,tJ4];
       mod.forEach((co,i)=>{ let l=0; if(!n1) l=luPS(T,tGuir0-.3,tGuir0+1.3)*.7;
         else { l=luPS(T,dit[i]-.25,pose[i]+.6); if(T>=mem) l=Math.max(l,luPS(T,tP[i]-.15,tP[i]+.5)*.9,luPS(T,tMeme2-.3)); }
@@ -89,7 +89,7 @@ FILMS['motif-copier']=function(outils){
       if(T<acc+DUR['00-accroche']) ceinturePS(fond,1450,860,.62); }
     K.nuit(T); }
 
-  miniPS(tMeme2+.5,'Je regarde,<br>et je fais la <span style="color:#d9480f">même</span> !',{y:600,fs:72,x:690,w:900});
+  miniPS(tMeme2+.5,'Je regarde,<br>et je fais la <span style="color:#d9480f">même</span> !',{y:665,fs:72,x:690,w:900});
   const f=K.film({ titre:'La guirlande du sapin', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesPS(P,T); camPS(cam); dessiner(T); scene.x=X_PS(290); scene.ry=.2;
       if(T<acc+1.3) g.salut(T-acc,1.4);
