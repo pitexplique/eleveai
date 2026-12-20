@@ -10,10 +10,10 @@ FILMS['rang-compter']=function(outils){
   const mr=m('01b-reponse'), tLocoR=mr('locomotive'), cr=[mr('premier'),mr('deuxieme'),mr('troisieme')], tRose=mr('rose'), tCoucou=mr('coucou');
   const mj=m('02-jeu'), tChaises=mj('chaises'), tDoudouJ=mj('doudou'), tTroisJ=mj('troisieme'), tBye=mj('bientot');
 
-  function decor(c){ const g=c.createLinearGradient(0,0,0,700); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1080,700); nuageMS(c,300,330,.6);
+  function decor(c){ const g=c.createLinearGradient(0,0,0,700); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1080,700); nuageMS(c,760,470,.6);
     /* le toit de la gare, ses piliers, l'horloge */
-    c.fillStyle='#495057'; c.beginPath(); c.moveTo(0,230); c.lineTo(1080,230); c.lineTo(1080,290); c.lineTo(0,290); c.fill(); c.fillStyle='#868e96'; for(const x of [120,960]) c.fillRect(x-12,290,24,700);
-    c.fillStyle='#fff'; c.strokeStyle='#343a40'; c.lineWidth=8; c.beginPath(); c.arc(540,380,62,0,7); c.fill(); c.stroke(); c.lineWidth=6; c.beginPath(); c.moveTo(540,380); c.lineTo(540,340); c.moveTo(540,380); c.lineTo(570,392); c.stroke();
+    c.fillStyle='#495057'; c.beginPath(); c.moveTo(0,120); c.lineTo(1080,120); c.lineTo(1080,180); c.lineTo(0,180); c.fill(); c.fillStyle='#868e96'; for(const x of [120,960]) c.fillRect(x-12,180,24,810);   /* relecture 4 : le toit monte au-dessus du titre de la miniature */
+    c.fillStyle='#fff'; c.strokeStyle='#343a40'; c.lineWidth=8; c.fillStyle='#868e96'; c.fillRect(534,180,12,230); c.fillStyle='#fff'; c.beginPath(); c.arc(540,470,62,0,7); c.fill(); c.stroke(); c.lineWidth=6; c.beginPath(); c.moveTo(540,470); c.lineTo(540,430); c.moveTo(540,470); c.lineTo(570,482); c.stroke();   /* relecture 4 : l'horloge descend sous le titre de la miniature, pendue au toit */
     /* les rails, le ballast, le quai */
     c.fillStyle='#ced4da'; c.fillRect(0,700,1080,250); c.fillStyle='#8d6e63'; for(let x=10;x<1080;x+=60) c.fillRect(x,RAIL-6,34,22); c.fillStyle='#495057'; c.fillRect(0,RAIL-12,1080,10);
     c.fillStyle='#adb5bd'; c.fillRect(0,960,1080,960); c.fillStyle='#fab005'; c.fillRect(0,968,1080,16); c.fillStyle='#ced4da'; c.fillRect(0,984,1080,940); }
@@ -25,7 +25,9 @@ FILMS['rang-compter']=function(outils){
     for(const [a,rr] of [[54,34],[150,30],[214,30]]){ c.fillStyle='#212529'; c.beginPath(); c.arc(a,-28,rr,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(a,-28,rr*.4,0,7); c.fill(); }
     c.restore(); }
   /* un wagon : (x, w) = le bord gauche et la largeur ; doudou = le lapin à la fenêtre (0 → 1) */
-  function wagon(c,x,w,coul,{l=0,pale=0,doudou=0}={}){ if(pale>0) lueurMS(c,x+w/2,RAIL-140,w*.62,140,pale); if(l>0){ lueurMS(c,x+w/2,RAIL-140,w*.7,150,l); haloMS(c,cc=>cc.roundRect(x-4,RAIL-264,w+8,232,18),l*.8,{ep:20}); }
+  /* relecture 4 : les lueurs de tous les wagons d'abord (lueursW), puis les wagons : une lueur ne voile plus le wagon voisin */
+  function lueursW(c,L){ for(const [x,w,o] of L){ const {l=0,pale=0}=o; if(pale>0) lueurMS(c,x+w/2,RAIL-140,w*.62,140,pale); if(l>0){ lueurMS(c,x+w/2,RAIL-140,w*.7,150,l); haloMS(c,cc=>cc.roundRect(x-4,RAIL-264,w+8,232,18),l*.8,{ep:20}); } } }
+  function wagon(c,x,w,coul,{doudou=0}={}){
     c.save(); c.lineJoin='round'; c.strokeStyle='#343a40'; c.lineWidth=6; c.fillStyle=coul; c.beginPath(); c.roundRect(x,RAIL-250,w,200,16); c.fill(); c.stroke();
     c.fillStyle='#495057'; c.beginPath(); c.roundRect(x-8,RAIL-264,w+16,22,8); c.fill();
     c.fillStyle='#e7f5ff'; c.beginPath(); c.roundRect(x+w/2-58,RAIL-226,116,90,10); c.fill(); c.stroke();
@@ -38,17 +40,18 @@ FILMS['rang-compter']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ [820,560,300].forEach((x,k)=>{ const z=entreE(T,tChaises-.6+k*.15,tChaises+k*.15); if(z<=0) return; fond.save(); fond.globalAlpha=z; chaise(fond,x,k===2?luMS(T,tTroisJ-.3,tBye)*.9:0); fond.restore(); });
-      const u=entreE(T,tDoudouJ-.3,tDoudouJ+.6); if(u>0){ const [a,b]=volMA([540,560],[300,840],u,120); doudouMA(fond,a,b,1,'lapin',{lueur:luMS(T,tTroisJ-.3,tBye)*.8}); }
+      const u=entreE(T,tDoudouJ-.5,tDoudouJ+.6); if(u>0){ const [a,b]=volMA([820,780],[300,840],u,20); fond.save(); fond.globalAlpha=Math.min(1,u*4); doudouMA(fond,a,b,1,'lapin',{lueur:luMS(T,tTroisJ-.3,tBye)*.8}); fond.restore(); if(u<1) mainMA(dev,a+34,b-196,1,Math.min(1,u*4)); }   /* tenu par la main jusqu'à la chaise */
       K.nuit(T); return; }
     if(T<q){ /* la locomotive à gauche, quatre wagons ; Ti Margo prend le troisième */
-      loco(fond,262,-1); const W=[['#e03131',0],['#2f9e44',1],['#f76707',2],['#1c7ed6',3]];
-      W.forEach(([co,i])=>{ let l=lum(T,c0,i); if(i===2) l=Math.max(l,luMS(T,tTrois0-.3,tLoco0)*.6,luMS(T,tMonte-.3)*1); wagon(fond,286+i*200,180,co,{l}); });
-      if(T<tTrain+2.5) ceintureMS(fond,540,560,.7);
+      const W=[['#e03131',0],['#2f9e44',1],['#f76707',2],['#1c7ed6',3]];
+      const LW=W.map(([co,i])=>{ let l=lum(T,c0,i); if(i===2) l=Math.max(l,luMS(T,tTrois0-.3,tLoco0)*.6,luMS(T,tMonte-.3)*1); return [314+i*184,156,{l}]; });
+      lueursW(fond,LW); loco(fond,290,-1); W.forEach(([co,i])=>wagon(fond,314+i*184,156,co));
+      if(T<tTrain+2.5) ceintureMS(fond,300,540,.7);
       K.nuit(T); return; }
     /* la question : la locomotive À DROITE */
-    const R=T>=r; lueurMS(fond,925,RAIL-150,150,150,(!R?luMS(T,tLocoQ-.3,tOu-.4):luMS(T,tLocoR-.3,cr[0]-.2))*.55); loco(fond,800,1); const W=['#f06595','#1c7ed6','#fab005'];
-    W.forEach((co,i)=>{ const k=2-i; let l=R?lum(T,cr,k):0, pale=!R?luMS(T,tOu-.4)*.5:0; if(R&&i===0) l=Math.max(l,luMS(T,tRose-.3)*1);
-      wagon(fond,30+i*256,236,co,{l,pale,doudou:R&&i===0?douxE(entreE(T,tRose,tCoucou+.2)):0}); });
+    const R=T>=r; lueurMS(fond,883,RAIL-150,150,150,(!R?luMS(T,tLocoQ-.3,tOu-.4):luMS(T,tLocoR-.3,cr[0]-.2))*.55); const W=['#f06595','#1c7ed6','#fab005'];
+    lueursW(fond,W.map((co,i)=>{ const k=2-i; let l=R?lum(T,cr,k):0, pale=!R?luMS(T,tOu-.4)*.5:0; if(R&&i===0) l=Math.max(l,luMS(T,tRose-.3)*1); return [40+i*240,212,{l,pale}]; }));
+    loco(fond,752,1); W.forEach((co,i)=>wagon(fond,40+i*240,212,co,{doudou:R&&i===0?douxE(entreE(T,tRose,tCoucou+.2)):0}));
     K.nuit(T); }
 
   miniMSv(tMonte+.5,'Le <span style="color:#e8590c">troisième</span> wagon',{y:215,fs:80,x:90,w:900});
