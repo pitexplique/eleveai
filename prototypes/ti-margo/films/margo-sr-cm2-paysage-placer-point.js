@@ -142,7 +142,7 @@ FILMS['placer-point']=function(outils){
       fondCiel(c,1300); c.fillStyle='#343a40'; c.fillRect(-120,560,1300,160);
       c.fillStyle='#ced4da'; c.beginPath(); c.arc(975,560,160,Math.PI,0); c.fill(); c.fillStyle='#212529'; c.fillRect(960,400,30,160); /* corr-3 : coupole dans le cadre */
       c.save(); c.translate(330,330); c.rotate(-.55); c.fillStyle='#868e96'; c.fillRect(-20,-22,200,44); c.fillStyle='#495057'; c.fillRect(160,-30,30,60); c.restore(); /* corr-3 : télescope raccourci, loin de la carte du ciel */ c.strokeStyle='#495057'; c.lineWidth=10; c.beginPath(); c.moveTo(390,330); c.lineTo(350,560); c.moveTo(390,330); c.lineTo(450,560); c.stroke();
-      persoSR104P(c,200,720,.95,{peau:'#e0ac69',cheveux:'#3b2314',haut:'#5f3dc4',bas:'#343a40',mains:[[110,-300],[170,-330]]});
+      persoSR104P(c,200,720,.95,{peau:'#e0ac69',cheveux:'#3b2314',haut:'#5f3dc4',bas:'#4dabf7',chauss:'#f1f3f5',mains:[[110,-300],[170,-330]]}); /* relecture 4 (20/12) : jean bleu clair et baskets blanches, les jambes se voient sur le sol sombre */
       c.save(); c.translate(560,140); c.fillStyle='#fff9db'; c.fillRect(-30,-20,300,250); repereSR104P(c,0,200,36,6,4,{}); etoileSR104P(c,72,92,14); etoileSR104P(c,180,128,14); etoileSR104P(c,144,56,14); c.restore();
       et(m0('Nolan'),'Nolan',200,50,52,BLEU); et(m0('astronome'),'astronome',940,50,46,VIOLET,{maxW:400}); et(m0('coordonnées'),'avec ses coordonnées',710,640,46,ORANGE,{lueur:1,maxW:700});
     }
