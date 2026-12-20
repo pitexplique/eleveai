@@ -12565,5 +12565,155 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ad-cm2-probleme-durees-short": {
+    "question": [
+      "Le Grand Raid :",
+      "jeudi 22 h → vendredi 18 h"
+    ],
+    "accroche": "COMBIEN DE TEMPS ?",
+    "calcul": [
+      [
+        "20 h ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 h ?",
+        "jaune",
+        110
+      ],
+      [
+        "44 h ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-instructions-short": {
+    "question": [
+      "Pars de 9, double,",
+      "puis enlève 5 :"
+    ],
+    "accroche": "QUEL EST MON CODE ?",
+    "calcul": [
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-suite-logique-short": {
+    "question": [
+      "Rouge, bleu, bleu,",
+      "rouge, bleu, bleu…"
+    ],
+    "accroche": "LE 13e PIQUET ?",
+    "calcul": [
+      [
+        "rouge ?",
+        "jaune",
+        110
+      ],
+      [
+        "bleu ?",
+        "jaune",
+        110
+      ],
+      [
+        "jaune ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-coder-deplacement-short": {
+    "question": [
+      "La fourmilière :",
+      "2 à gauche, 3 en haut"
+    ],
+    "accroche": "QUEL CODE ?",
+    "calcul": [
+      [
+        "← ← ↓ ↓ ↓ ?",
+        "jaune",
+        110
+      ],
+      [
+        "← ← ↑ ↑ ↑ ?",
+        "jaune",
+        110
+      ],
+      [
+        "→ → ↑ ↑ ↑ ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-programme-short": {
+    "question": [
+      "Moins de 1,40 m : petit bain,",
+      "sinon grand bain. Moi : 1,35 m"
+    ],
+    "accroche": "OÙ VAIS-JE NAGER ?",
+    "calcul": [
+      [
+        "le petit bain ?",
+        "jaune",
+        85
+      ],
+      [
+        "le grand bain ?",
+        "jaune",
+        85
+      ],
+      [
+        "les deux ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ad-cm2-repetition-short": {
+    "question": [
+      "1 tour de 400 m,",
+      "répète 3 fois :"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "800 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "403 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 200 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

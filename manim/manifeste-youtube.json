@@ -192912,6 +192912,782 @@
         "transports",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ad-cm2-probleme-durees",
+      "pas_avant": "2029-03-29",
+      "notionId": "duree",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "duree_probleme",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-paysage-miniature.png",
+      "titre": "Le spectacle de l'acteur : un problème de durées — Ti Margo — épisode 111 · Maths CM2",
+      "accroche": "Gabriel est acteur. Ce soir, il joue au théâtre, et il doit tout prévoir, à la minute près !\n\nDans cette vidéo :\n• je note les heures et les durées : début à 20 h 30, puis 50 min, 15 min d'entracte et 40 min\n• j'ajoute les durées : 50 + 15 + 40 = 105 minutes, soit 1 h 45\n• je passe par l'heure ronde : le spectacle finit à 22 h 15\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_probleme&display=simple\n\n🦎 Épisode 111 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le spectacle de l'acteur"
+        ],
+        [
+          "00:10",
+          "Noter les heures et les durées"
+        ],
+        [
+          "00:24",
+          "Ajouter les durées : 1 h 45"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "problème de durées",
+        "heure de fin",
+        "heure de début",
+        "entracte",
+        "acteur",
+        "théâtre",
+        "Grand Raid",
+        "trail",
+        "La Réunion",
+        "minuit",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Le spectacle commence à 20 h 30. Gabriel doit arriver 1 h 30 avant, pour se maquiller. À quelle heure arrive-t-il ?",
+          "choix": [
+            "18 h 30",
+            "19 h 30",
+            "19 h 00"
+          ],
+          "reponse": 2,
+          "explication": "20 h 30 moins 1 h : 19 h 30. Moins 30 minutes : 19 h. B n'enlève que l'heure, et A enlève une heure de trop !"
+        },
+        {
+          "t": "01:23",
+          "question": "Gabriel quitte le théâtre à 22 h 40, et met 35 minutes pour rentrer. À quelle heure arrive-t-il chez lui ?",
+          "choix": [
+            "22 h 15",
+            "23 h 15",
+            "22 h 75"
+          ],
+          "reponse": 1,
+          "explication": "20 minutes jusqu'à 23 h, puis encore 15 : 23 h 15. A oublie de changer d'heure. Et C : 75 minutes, ça n'existe pas, c'est 1 h 15 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-probleme-durees-short",
+      "pas_avant": "2029-03-29",
+      "notionId": "duree",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "duree_probleme",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-probleme-durees",
+      "fichier": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-short.mp4",
+      "miniature": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-short-miniature.png",
+      "titre": "Le Grand Raid : un problème de durées — CM2 #Shorts",
+      "accroche": "Je cours le Grand Raid, à La Réunion : on traverse l'île à pied, à travers les montagnes !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 20 heures de course, c'est combien de minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #cm2",
+      "tags": [
+        "problème de durées",
+        "heure de fin",
+        "heure de début",
+        "entracte",
+        "acteur",
+        "théâtre",
+        "Grand Raid",
+        "trail",
+        "La Réunion",
+        "minuit",
+        "durées",
+        "heures",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je cours le Grand Raid, à La Réunion : on traverse l'île à pied, à travers les montagnes ! Je pars jeudi à 22 h, et j'arrive vendredi à 18 h. Combien de temps ai-je couru ?",
+          "choix": [
+            "20 h",
+            "4 h",
+            "44 h"
+          ],
+          "reponse": 0,
+          "explication": "Jusqu'à minuit : 2 h. Puis 18 h jusqu'à l'arrivée : 2 + 18 = 20 heures en tout. B a soustrait sans voir qu'on passait la nuit, et C compte une journée de trop !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-instructions-short",
+      "pas_avant": "2029-03-31",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_instruction",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-instructions",
+      "fichier": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-short.mp4",
+      "miniature": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-short-miniature.png",
+      "titre": "Le cadenas du vestiaire : suivre des instructions — CM2 #Shorts",
+      "accroche": "J'ai oublié le code de mon cadenas ! Heureusement, j'ai noté des instructions.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : invente un code avec trois instructions, et donne la réponse ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "instructions",
+        "algorithmique",
+        "suivre un algorithme",
+        "ordre des instructions",
+        "programme de calcul",
+        "quadrillage",
+        "professeur de sport",
+        "échauffement",
+        "cadenas",
+        "vestiaire",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai oublié le code de mon cadenas ! Heureusement, j'ai noté des instructions. Pars de 9. Double. Enlève 5. Quel est mon code ?",
+          "choix": [
+            "8",
+            "13",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "9 doublé : 9 × 2 = 18. Puis 18 − 5 = 13. Ça s'ouvre ! A a fait les instructions dans le désordre, et C a oublié de doubler."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-suite-logique-short",
+      "pas_avant": "2029-04-01",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_logique",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-suite-logique",
+      "fichier": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-short.mp4",
+      "miniature": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-short-miniature.png",
+      "titre": "Les piquets du slalom : une suite logique — CM2 #Shorts",
+      "accroche": "Sur la piste de slalom, les piquets suivent un motif : rouge, bleu, bleu, rouge, bleu, bleu !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle est la couleur du 20e piquet ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "suite logique",
+        "motif",
+        "règle",
+        "suite de nombres",
+        "algorithmique",
+        "gardienne de phare",
+        "phare",
+        "slalom",
+        "ski",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sur la piste de slalom, les piquets suivent un motif : rouge, bleu, bleu, rouge, bleu, bleu ! Quelle est la couleur du 13e piquet ?",
+          "choix": [
+            "rouge",
+            "bleu",
+            "jaune"
+          ],
+          "reponse": 0,
+          "explication": "4 motifs font 12 piquets. Le 13e recommence le motif : rouge ! B, c'est la couleur du 12e, et il n'y a aucun piquet jaune."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-coder-deplacement",
+      "pas_avant": "2029-04-02",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_deplacement",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-paysage-miniature.png",
+      "titre": "Le robot du pilote sur Mars : coder un déplacement — Ti Margo — épisode 115 · Maths CM2",
+      "accroche": "Malo pilote un robot sur la planète Mars, depuis la Terre ! Il lui envoie un code de déplacement, flèche par flèche.\n\nDans cette vidéo :\n• chaque flèche fait avancer le robot d'un carreau : → à droite, ↑ en haut, ← à gauche, ↓ en bas\n• pour aller au caillou : → → → ↑ ↑, une flèche par carreau, dans l'ordre\n• un cratère bloque le chemin ? Un autre code marche : ↑ ↑ → → →\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple\n\n🦎 Épisode 115 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot du pilote sur Mars"
+        ],
+        [
+          "00:11",
+          "Une flèche, un carreau"
+        ],
+        [
+          "00:27",
+          "Un cratère : un autre code"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coder un déplacement",
+        "flèches",
+        "quadrillage",
+        "code",
+        "algorithmique",
+        "robot",
+        "Mars",
+        "pilote de robot",
+        "fourmi",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Le rocher E est à 4 carreaux à droite, et 1 carreau en bas de la base du robot. Quel code mène le robot jusqu'au rocher E ?",
+          "choix": [
+            "→ → → → ↓",
+            "→ → → ↓",
+            "↓ ↓ ↓ ↓ →"
+          ],
+          "reponse": 0,
+          "explication": "4 flèches vers la droite, puis 1 vers le bas : le robot touche le rocher. B s'arrête un carreau trop tôt, et C inverse les directions !"
+        },
+        {
+          "t": "01:18",
+          "question": "Le robot part de sa base, et suit le code ↑ ↑ → ↓. Où arrive-t-il ?",
+          "choix": [
+            "2 en haut, 1 à droite",
+            "3 en haut, 1 à droite",
+            "1 en haut, 1 à droite"
+          ],
+          "reponse": 2,
+          "explication": "2 vers le haut, 1 vers la droite, puis 1 vers le bas : il redescend d'un carreau. Au final, 1 en haut et 1 à droite. A oublie la flèche ↓, et B la compte vers le haut !"
+        }
+      ],
+      "centres": [
+        "espace",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-coder-deplacement-short",
+      "pas_avant": "2029-04-02",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-coder-deplacement",
+      "fichier": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-short.mp4",
+      "miniature": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-short-miniature.png",
+      "titre": "La fourmi : coder un déplacement — CM2 #Shorts",
+      "accroche": "Cette fourmi rapporte une miette à sa fourmilière, de dalle en dalle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris un autre code qui marche aussi pour la fourmi. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "coder un déplacement",
+        "flèches",
+        "quadrillage",
+        "code",
+        "algorithmique",
+        "robot",
+        "Mars",
+        "pilote de robot",
+        "fourmi",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Cette fourmi rapporte une miette à sa fourmilière, de dalle en dalle ! La fourmilière est 2 dalles à gauche, et 3 en haut. Quel code pour la fourmi ?",
+          "choix": [
+            "← ← ↓ ↓ ↓",
+            "← ← ↑ ↑ ↑",
+            "→ → ↑ ↑ ↑"
+          ],
+          "reponse": 1,
+          "explication": "2 flèches ← puis 3 flèches ↑ : la miette est à la maison ! A descend au lieu de monter, et C part à droite."
+        }
+      ],
+      "centres": [
+        "espace",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-programme",
+      "pas_avant": "2029-04-03",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_programme",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-paysage-miniature.png",
+      "titre": "La machine de la directrice de cinéma : lire un programme — Ti Margo — épisode 116 · Maths CM2",
+      "accroche": "Mathilde dirige un cinéma. Elle programme la machine à billets : selon l'âge, le prix change !\n\nDans cette vidéo :\n• le programme : si l'âge est plus petit que 12 ans, alors le billet coûte 5 € ; sinon, 8 €\n• je teste : Léo, 9 ans, paie 5 € ; son papa, 40 ans, c'est le sinon : 8 €\n• la machine fait ça pour chaque personne de la file\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple\n\n🦎 Épisode 116 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La machine de la directrice de cinéma"
+        ],
+        [
+          "00:10",
+          "Si… alors… sinon"
+        ],
+        [
+          "00:21",
+          "Je teste le programme"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programme",
+        "si alors sinon",
+        "condition",
+        "algorithmique",
+        "directrice de cinéma",
+        "cinéma",
+        "billets",
+        "piscine",
+        "toise",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "La machine dit : si âge < 12 ans, alors 5 € ; sinon, 8 €. Inès a 12 ans pile. Combien paie-t-elle ?",
+          "choix": [
+            "5 €",
+            "13 €",
+            "8 €"
+          ],
+          "reponse": 2,
+          "explication": "Moins de 12 ans ? 12 n'est pas plus petit que 12 : c'est le sinon, 8 €. A croit que 12 est plus petit que 12, et B additionne les deux prix, mais la machine n'en choisit qu'un !"
+        },
+        {
+          "t": "01:14",
+          "question": "La machine dit : si âge < 12 ans, alors 5 € ; sinon, 8 €. Une famille arrive : deux enfants de 7 ans et de 10 ans, et un adulte. Combien paie-t-elle en tout ?",
+          "choix": [
+            "21 €",
+            "18 €",
+            "24 €"
+          ],
+          "reponse": 1,
+          "explication": "Les deux enfants ont moins de 12 ans : 5 € chacun. L'adulte : 8 €. 5 + 5 + 8 = 18 €. A compte un enfant comme un adulte, et C fait payer tout le monde comme un adulte !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-programme-short",
+      "pas_avant": "2029-04-03",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_programme",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-programme",
+      "fichier": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-short.mp4",
+      "miniature": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-short-miniature.png",
+      "titre": "Le panneau de la piscine : lire un programme — CM2 #Shorts",
+      "accroche": "À la piscine, un panneau décide où je peux nager !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et toi, tu mesures combien ? Où irais-tu nager ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "programme",
+        "si alors sinon",
+        "condition",
+        "algorithmique",
+        "directrice de cinéma",
+        "cinéma",
+        "billets",
+        "piscine",
+        "toise",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "À la piscine, un panneau décide où je peux nager ! Le panneau dit : si tu mesures moins de 1,40 m, alors petit bain ; sinon, grand bain. Je mesure 1,35 m. Où vais-je ?",
+          "choix": [
+            "le petit bain",
+            "le grand bain",
+            "les deux à la fois"
+          ],
+          "reponse": 0,
+          "explication": "1,35 m, c'est moins que 1,40 m : la condition est vraie, petit bain ! B prend le « sinon » alors que la condition est vraie, et C oublie que le programme choisit une seule action."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-repetition",
+      "pas_avant": "2029-04-04",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_repetition",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-paysage-miniature.png",
+      "titre": "Le parcours du moniteur de roller : la boucle « répète » — Ti Margo — épisode 117 · Maths CM2",
+      "accroche": "Lucas est moniteur de roller. Au lieu de répéter dix fois la même consigne, il utilise un mot magique : répète !\n\nDans cette vidéo :\n• « répète 4 fois : avance de 5 m, quart de tour à droite » dessine un carré\n• pour savoir combien je roule, je multiplie : 4 × 5 m, 20 m\n• sans le mot « répète », il faudrait 8 lignes ; avec, 2 suffisent\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple\n\n🦎 Épisode 117 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le parcours du moniteur de roller"
+        ],
+        [
+          "00:11",
+          "La boucle « répète » : un carré"
+        ],
+        [
+          "00:21",
+          "Combien de mètres ?"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "boucle",
+        "répéter",
+        "répétition",
+        "algorithmique",
+        "programme",
+        "carré",
+        "quart de tour",
+        "moniteur de roller",
+        "roller",
+        "athlétisme",
+        "piste",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Lucas écrit : répète 6 fois, avance de 15 m. Combien de mètres en tout ?",
+          "choix": [
+            "21 m",
+            "90 m",
+            "75 m"
+          ],
+          "reponse": 1,
+          "explication": "6 × 15 = 90 mètres. A ajoute au lieu de multiplier, et C ne compte que 5 fois !"
+        },
+        {
+          "t": "01:15",
+          "question": "Lucas veut un carré, qui revient au départ. Combien de fois répéter « avance de 4 m, quart de tour à droite » ?",
+          "choix": [
+            "4 fois",
+            "2 fois",
+            "3 fois"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a 4 côtés : il faut 4 fois. Avec 3, il manquerait le dernier côté ; avec 2, on ferait seulement un coin !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-repetition-short",
+      "pas_avant": "2029-04-04",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_repetition",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-repetition",
+      "fichier": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-short.mp4",
+      "miniature": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-short-miniature.png",
+      "titre": "Les tours de piste : la boucle « répète » — CM2 #Shorts",
+      "accroche": "Mon entraîneur m'a donné un programme : répète 3 fois, un tour de piste !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de tours pour courir 2 000 mètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "boucle",
+        "répéter",
+        "répétition",
+        "algorithmique",
+        "programme",
+        "carré",
+        "quart de tour",
+        "moniteur de roller",
+        "roller",
+        "athlétisme",
+        "piste",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon entraîneur m'a donné un programme : répète 3 fois, un tour de piste ! Un tour, c'est 400 mètres. Combien de mètres en tout ?",
+          "choix": [
+            "800 m",
+            "403 m",
+            "1 200 m"
+          ],
+          "reponse": 2,
+          "explication": "3 × 400 = 1 200 mètres. A compte 2 tours, et B ajoute 3 au lieu de multiplier !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ad-cm2-algo-defi",
+      "pas_avant": "2029-04-05",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_defi",
+      "type": "longue",
+      "fichier": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-paysage.mp4",
+      "miniature": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-paysage-miniature.png",
+      "titre": "La danse de la chorégraphe : un défi d'algorithmique — Ti Margo — épisode 118 · Maths CM2",
+      "accroche": "Zoé est chorégraphe : elle invente des danses. Elle les écrit comme des programmes, avec des boucles !\n\nDans cette vidéo :\n• dans un défi d'algorithme : je lis le programme, je le joue pas à pas, et si le résultat est faux, je cherche l'erreur\n• « répète 4 fois : 2 pas en avant, quart de tour à droite » : le danseur dessine un carré, et revient à sa place\n• avec « répète 3 fois », il manque un côté : c'est un bug !\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple\n\n🦎 Épisode 118 de Ti Margo d'EleveAI en CM2, série « Les durées et l'algorithmique ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La danse de la chorégraphe"
+        ],
+        [
+          "00:10",
+          "La méthode du défi"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi d'algorithmique",
+        "programme",
+        "boucle",
+        "bug",
+        "pas à pas",
+        "quart de tour",
+        "demi-tour",
+        "chorégraphe",
+        "danse",
+        "skate",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Zoé écrit : répète 2 fois, 3 pas en avant, puis un demi-tour. Où finit le danseur ?",
+          "choix": [
+            "à son point de départ",
+            "6 pas devant",
+            "3 pas devant"
+          ],
+          "reponse": 0,
+          "explication": "3 pas en avant, demi-tour, 3 pas pour revenir, demi-tour : il est revenu à sa place. B oublie les demi-tours, et C s'arrête après la première fois !"
+        },
+        {
+          "t": "01:22",
+          "question": "Zoé veut 10 sauts en tout, mais son programme dit : répète 5 fois, 3 sauts. Quel programme est juste ?",
+          "choix": [
+            "répète 3 fois, 5 sauts",
+            "répète 5 fois, 2 sauts",
+            "répète 10 fois, 10 sauts"
+          ],
+          "reponse": 1,
+          "explication": "5 × 3 = 15 sauts : trop. 5 × 2 = 10 sauts, pile ! A fait encore 3 × 5 = 15 sauts, et C en fait 10 × 10 = 100 !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "sport"
+      ]
     }
   ]
 }

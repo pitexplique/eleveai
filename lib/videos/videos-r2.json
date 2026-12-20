@@ -30597,5 +30597,104 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_cache&display=simple"
+ },
+ "margo-ad-cm2-probleme-durees": {
+  "fichier": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-paysage-miniature.vignette.webp",
+  "titre": "Le spectacle de l'acteur : un problème de durées — Ti Margo — épisode 111 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_probleme&display=simple"
+ },
+ "margo-ad-cm2-probleme-durees-short": {
+  "fichier": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-short.mp4",
+  "poster": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/111-cm2-probleme-durees/eleveai-maths-margo-ad-cm2-probleme-durees-short-miniature.vignette.webp",
+  "titre": "Le Grand Raid : un problème de durées — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_probleme&display=simple"
+ },
+ "margo-ad-cm2-instructions-short": {
+  "fichier": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-short.mp4",
+  "poster": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/113-cm2-instructions/eleveai-maths-margo-ad-cm2-instructions-short-miniature.vignette.webp",
+  "titre": "Le cadenas du vestiaire : suivre des instructions — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple"
+ },
+ "margo-ad-cm2-suite-logique-short": {
+  "fichier": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-short.mp4",
+  "poster": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/114-cm2-suite-logique/eleveai-maths-margo-ad-cm2-suite-logique-short-miniature.vignette.webp",
+  "titre": "Les piquets du slalom : une suite logique — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple"
+ },
+ "margo-ad-cm2-coder-deplacement": {
+  "fichier": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Le robot du pilote sur Mars : coder un déplacement — Ti Margo — épisode 115 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple"
+ },
+ "margo-ad-cm2-coder-deplacement-short": {
+  "fichier": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-short.mp4",
+  "poster": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/115-cm2-coder-deplacement/eleveai-maths-margo-ad-cm2-coder-deplacement-short-miniature.vignette.webp",
+  "titre": "La fourmi : coder un déplacement — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple"
+ },
+ "margo-ad-cm2-programme": {
+  "fichier": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-paysage-miniature.vignette.webp",
+  "titre": "La machine de la directrice de cinéma : lire un programme — Ti Margo — épisode 116 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple"
+ },
+ "margo-ad-cm2-programme-short": {
+  "fichier": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-short.mp4",
+  "poster": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/116-cm2-programme/eleveai-maths-margo-ad-cm2-programme-short-miniature.vignette.webp",
+  "titre": "Le panneau de la piscine : lire un programme — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple"
+ },
+ "margo-ad-cm2-repetition": {
+  "fichier": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-paysage-miniature.vignette.webp",
+  "titre": "Le parcours du moniteur de roller : la boucle « répète » — Ti Margo — épisode 117 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple"
+ },
+ "margo-ad-cm2-repetition-short": {
+  "fichier": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-short.mp4",
+  "poster": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/117-cm2-repetition/eleveai-maths-margo-ad-cm2-repetition-short-miniature.vignette.webp",
+  "titre": "Les tours de piste : la boucle « répète » — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple"
+ },
+ "margo-ad-cm2-algo-defi": {
+  "fichier": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-paysage.mp4",
+  "poster": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-paysage-miniature.vignette.webp",
+  "titre": "La danse de la chorégraphe : un défi d'algorithmique — Ti Margo — épisode 118 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple"
  }
 }
