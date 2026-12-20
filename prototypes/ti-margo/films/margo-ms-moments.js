@@ -77,7 +77,7 @@ FILMS['moments']=function(outils){
     if(!R&&T>=tSoirQ-.3){ /* « le soir » : rien ne s'allume, la question attend */ }
     K.nuit(T); }
 
-  miniMSv(tPrepare+.9,'<span style="color:#e8590c">Le soir</span>, le soleil se couche',{y:215,fs:74,x:60,w:960});
+  miniMSv(tNuit0+.4,'<span style="white-space:nowrap"><span style="color:#e8590c">Le soir</span>, le soleil se couche</span>',{y:220,fs:70,x:30,w:1020});  /* relecture 4 : une ligne au-dessus de la fenêtre ; le pyjama posé (fin du zoom), loin du bord */
   const f=K.film({ titre:'Le soir', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85; scene.y=T<q?saut(T):0; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);

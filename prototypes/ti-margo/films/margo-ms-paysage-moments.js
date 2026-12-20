@@ -105,7 +105,7 @@ FILMS['moments']=function(){
     if(T<acc+6.5) ceintureMS(fond,300,130,.9);
     K.nuit(T); }
 
-  miniMS(tPetit+.6,'Le <span style="color:#e67700">matin</span>, le soleil se lève',{x:600,w:1280,y:20,fs:84,bas:20,px:560,pw:1320});
+  miniMS(tPetit+.6,'Le <span style="color:#e67700">matin</span>,<br>le soleil<br>se lève',{x:30,w:560,y:30,fs:72,bas:20,px:560,pw:1320});  /* relecture 4 : le titre sur le mur de gauche, la fenêtre libre */
   const f=K.film({ cuts:[am,soir,q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
