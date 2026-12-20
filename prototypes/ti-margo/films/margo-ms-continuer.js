@@ -4,7 +4,8 @@
    Question : le fil continue, orange, orange, une place vide (juste sous le violet) ; trois cartes : orange à gauche, vert au milieu,
    VIOLET à droite → le violet, qui monte sur le fil. Jeu : cuillère, cuillère, fourchette… 12 s de silence. Ti Margo seul. */
 FILMS['continuer']=function(outils){
-  const XL=k=>105+k*174, Y1=360, Y2=600, CX=[190,540,890], CY=935;
+  /* relecture 4 : lampions un peu plus grands (LS) ; la carte violette garde son lampion quand elle s'allume ; une nappe à carreaux au jeu */
+  const XL=k=>105+k*174, Y1=340, Y2=580, CX=[190,540,890], CY=950, LS=1.12;
   const LA={orange:['#ff922b','#d9480f','#ffd8a8'],violet:['#9775fa','#5f3dc4','#e5dbff'],vert:['#69db7c','#2b8a3e','#d3f9d8']};
   const MO=['orange','orange','violet'], CH=['orange','vert','violet'];
   const DUR={'00-accroche':15.6,'01-question':10.779,'01b-reponse':14.088,'02-jeu':15.504};
@@ -25,7 +26,7 @@ FILMS['continuer']=function(outils){
       c.fillStyle='#ffd43b'; for(let i=0;i<2;i++) for(let j=0;j<2;j++) c.fillRect(x+30+i*(w-100),yb-h+50+j*110,40,56); }
     c.fillStyle='#8a7560'; c.fillRect(0,1250,1080,670); c.strokeStyle='rgba(60,45,30,.4)'; c.lineWidth=4;
     for(let y=1290,k=0;y<1920;y+=70,k++){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); for(let x=(k%2)*60;x<1080;x+=120){ c.beginPath(); c.moveTo(x,y-70); c.lineTo(x,y); c.stroke(); } }
-    c.fillStyle='#495057'; for(const x of [12,1068]){ c.fillRect(x-10,Y1-30,20,1300); } }
+    c.fillStyle='#495057'; for(const x of [22,1058]){ c.fillRect(x-10,Y1-30,20,1300); } }
   function fil(c,y){ c.save(); c.strokeStyle='#212529'; c.lineWidth=5; c.beginPath(); for(let i=0;i<=40;i++){ const x=1080*i/40; i?c.lineTo(x,pend(x,y)):c.moveTo(x,y); } c.stroke(); c.restore(); }
   /* un lampion pendu au fil en (x, yFil) ; allume (0 → 1) ; l = halo doré ; pa = lueur pâle ; s = la taille */
   function lampion(c,x,yF,nom,{allume=0,l=0,pa=0,s=1,z=1,corde=true}={}){ if(z<=0) return; const [co,tr,cl]=LA[nom], rx=56*s, ry=64*s, cy=yF+24*s+ry;
@@ -39,8 +40,8 @@ FILMS['continuer']=function(outils){
     c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-rx*.45,-ry-8*s,rx*.9,16*s,4); c.fill(); c.beginPath(); c.roundRect(-rx*.45,ry-8*s,rx*.9,16*s,4); c.fill();
     c.strokeStyle=tr; c.lineWidth=4; for(const d of [-8,0,8]){ c.beginPath(); c.moveTo(d*s,ry+8*s); c.lineTo(d*s*1.4,ry+30*s); c.stroke(); } c.restore(); }
   /* la place vide qui brille, sur le fil 2 */
-  function placeVide(c,x,yF,l){ const cy=yF+24+64; c.save(); if(l>0) lueurMS(c,x,cy,140,140,l*.8); c.fillStyle='rgba(255,255,255,.2)'; c.beginPath(); c.ellipse(x,cy,62,70,0,0,7); c.fill();
-    c.setLineDash([14,11]); c.strokeStyle='#fff'; c.lineWidth=6; c.stroke(); c.setLineDash([]); c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.moveTo(x,pend(x,yF)); c.lineTo(x,cy-70); c.stroke(); c.restore(); }
+  function placeVide(c,x,yF,l){ const cy=pend(x,yF)+(24+64)*LS; c.save(); if(l>0) lueurMS(c,x,cy,150,150,l*.8); c.fillStyle='rgba(255,255,255,.2)'; c.beginPath(); c.ellipse(x,cy,62*LS,70*LS,0,0,7); c.fill();
+    c.setLineDash([14,11]); c.strokeStyle='#fff'; c.lineWidth=6; c.stroke(); c.setLineDash([]); c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.moveTo(x,pend(x,yF)); c.lineTo(x,cy-70*LS); c.stroke(); c.restore(); }
   function cuillere(c,x,y,s=1,l=0){ if(l>0) lueurMS(c,x,y,70*s,130*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#dee2e6'; c.strokeStyle='#495057'; c.lineWidth=5;
     c.beginPath(); c.roundRect(-9,-10,18,140,8); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-50,30,46,0,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.ellipse(-9,-62,8,16,0,0,7); c.fill(); c.restore(); }
   function fourchette(c,x,y,s=1,l=0){ if(l>0) lueurMS(c,x,y,70*s,130*s,l); c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#dee2e6'; c.strokeStyle='#495057'; c.lineWidth=4;
@@ -49,25 +50,25 @@ FILMS['continuer']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* le jeu : sur la nappe de la fête, cuillère, cuillère, fourchette, et encore… et après ? */
-      const X=k=>100+k*147, Y=690; fond.save(); fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(20,380,1040,600,30); fond.fill(); fond.stroke(); fond.restore();
+      const X=k=>110+k*142, Y=690;   /* relecture 4 : nappe entre les deux poteaux, sans les toucher */ fond.save(); fond.fillStyle='#fff'; fond.strokeStyle='#c92a2a'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(46,380,988,600,30); fond.fill(); fond.clip(); fond.fillStyle='rgba(255,135,135,.28)'; for(let x=46;x<1034;x+=104) fond.fillRect(x,380,52,600); for(let y=380;y<980;y+=104) fond.fillRect(46,y,988,52); fond.restore(); fond.save(); fond.strokeStyle='#c92a2a'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(46,380,988,600,30); fond.stroke(); fond.restore();
       for(let k=0;k<6;k++){ const t=k<3?tj[k]:tEncore-.1+(k-3)*.3, z=zoom(T,t-.1,.35); if(z<=0) continue; fond.save(); fond.translate(X(k),Y); fond.scale(z,z); fond.translate(-X(k),-Y);
         k%3===2?fourchette(fond,X(k),Y-50,1.65):cuillere(fond,X(k),Y-30,1.6); fond.restore(); }
       if(T>=tApres-.2){ fond.save(); lueurMS(fond,X(6),Y,110,240,luMS(T,tApres-.2)*.85); fond.setLineDash([18,14]); fond.strokeStyle='#17452a'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(X(6)-60,Y-210,120,420,22); fond.stroke(); fond.restore(); }
       K.nuit(T); return; }
     fil(fond,Y1);
-    if(T<q){ for(let k=0;k<6;k++){ const z=zoom(T,tLamp-.4+k*.2,.3), al=luMS(T,ta[k]-.15,1e9,.3); lampion(fond,XL(k),yL(k,Y1),MO[k%3],{z,allume:al,l:dit(T,ta[k])}); }
+    if(T<q){ for(let k=0;k<6;k++){ const z=zoom(T,tLamp-.4+k*.2,.3), al=luMS(T,ta[k]-.15,1e9,.3); lampion(fond,XL(k),yL(k,Y1),MO[k%3],{z,allume:al,l:dit(T,ta[k]),s:LS}); }
       if(T<tFete+2) ceintureMS(fond,540,900,.75);
       K.nuit(T); return; }
     const R=T>=r, uV=R?entreE(T,tr[8]-.55,tr[8]+.15):0;
-    for(let k=0;k<6;k++) lampion(fond,XL(k),yL(k,Y1),MO[k%3],{allume:1,l:R?dit(T,tr[k]):0});
+    for(let k=0;k<6;k++) lampion(fond,XL(k),yL(k,Y1),MO[k%3],{allume:1,l:R?dit(T,tr[k]):0,s:LS});
     { const z=entreE(T,tCont-.6,tCont); if(z>0){ fond.save(); fond.globalAlpha=z; fil(fond,Y2); fond.restore(); } }
-    for(let k=0;k<2;k++){ const z=zoom(T,tCont-.2+k*.2,.3), al=Math.max(luMS(T,tq[k]-.15,1e9,.3),R?1:0); lampion(fond,XL(k),yL(k,Y2),'orange',{z,allume:al,l:!R?dit(T,tq[k]):dit(T,tr[6+k])}); }
+    for(let k=0;k<2;k++){ const z=zoom(T,tCont-.2+k*.2,.3), al=Math.max(luMS(T,tq[k]-.15,1e9,.3),R?1:0); lampion(fond,XL(k),yL(k,Y2),'orange',{z,allume:al,l:!R?dit(T,tq[k]):dit(T,tr[6+k]),s:LS}); }
     if(uV<1&&T>=tCont) placeVide(fond,XL(2),Y2,!R?luMS(T,tQuel-.3):luMS(T,tr[7]+.2,tr[8]));
-    if(uV>=1) lampion(fond,XL(2),yL(2,Y2),'violet',{allume:1,l:Math.max(dit(T,tr[8]),luMS(T,tLampV-.3))});
+    if(uV>=1) lampion(fond,XL(2),yL(2,Y2),'violet',{allume:1,l:Math.max(dit(T,tr[8]),luMS(T,tLampV-.3)),s:LS});
     if(T>=tQuel-.4) CH.forEach((n,i)=>{ const z=zoom(T,tQuel-.3+i*.15,.35), pa=!R?luMS(T,tMontre-.3):0, l=R&&i===2?luMS(T,tLampV-.3):0;
       dev.save(); dev.translate(CX[i],CY); dev.scale(z,z); dev.translate(-CX[i],-CY); if(pa>0) lueurMS(dev,CX[i],CY,180,160,pa*.75);
-      carteMS(dev,CX[i],CY,250,210,{lueur:l}); if(!(i===2&&uV>0)) lampion(dev,CX[i],CY-100,n,{allume:1,s:.85,corde:false}); dev.restore(); });
-    if(uV>0&&uV<1){ const p=volMA([CX[2],CY-100],[XL(2),yL(2,Y2)],douxE(uV),140); lampion(dev,p[0],p[1],'violet',{allume:1,s:.85+.15*douxE(uV),l:.6,corde:false}); }
+      carteMS(dev,CX[i],CY,250,200,{lueur:l}); lampion(dev,CX[i],CY-100,n,{allume:1,s:.85,corde:false}); dev.restore(); });
+    if(uV>0&&uV<1){ const p=volMA([CX[2],CY-100],[XL(2),yL(2,Y2)],douxE(uV),140); lampion(dev,p[0],p[1],'violet',{allume:1,s:.85+(LS-.85)*douxE(uV),l:.6,corde:false}); }
     K.nuit(T); }
 
   miniMSv(tMontre+.9,'Quel lampion <span style="color:#d9480f">vient après</span> ?',{y:215,fs:58,x:90,w:900});
