@@ -5,7 +5,7 @@
    dessous, un carré bleu posé droit (à gauche), un triangle rouge, un disque jaune → le carré bleu, qui tourne et descend. 12 s de silence. */
 FILMS['forme-poser']=function(){
   const LT=220, HT=LT*.866, RT=LT/Math.sqrt(3), X0=400, Y0=170, ZX=[620,1500], ZY=[170,932], HOLE=[1060,Y0+2*HT+HT/3];
-  const SQ=190, DQ=SQ*Math.SQRT2, HQ=[1060,475], ZQ=[170,780], CH=[[820,905],[1100,915],[1380,905]];
+  const SQ=190, DQ=SQ*Math.SQRT2, HQ=[1060,475], ZQ=[170,780], CH=[[820,922],[1100,932],[1380,922]];
   const PAL=['#a5d8ff','#b2f2bb','#ffec99'], PAL2=['#fcc2d7','#d0bfff','#fff3bf'], CT=['#ff6b6b','#c92a2a'];
   const K=kitMS({'00-accroche':11.437,'01-essai':9.456,'02-tourner':14.205,'03-question':10.889,'03b-reponse':16.331,'04-jeu':17.17},
     {terrasse:decorTerrasse,terrasse2:decorTerrasse2,maison:decorMaison},{'03-question':12.4});
@@ -57,11 +57,18 @@ FILMS['forme-poser']=function(){
     /* la casquette */ c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f8a'; c.lineWidth=5; c.beginPath(); c.arc(1760,880-.9*352,.9*88,Math.PI,0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.roundRect(1760,880-.9*360,.9*130,.9*22,8); c.fill(); c.stroke();
     /* le seau */ c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.moveTo(1665,870); c.lineTo(1865,870); c.lineTo(1835,1060); c.lineTo(1695,1060); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#868e96'; c.beginPath(); c.ellipse(1765,870,100,20,0,0,7); c.fill(); c.stroke();
-    if(pouce>0){ c.save(); c.globalAlpha=pouce; c.translate(1885,720-30*pouce); c.fillStyle='#8d5524'; c.strokeStyle='#4a2c12'; c.lineWidth=5;
-      c.beginPath(); c.roundRect(-34,-24,62,56,18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-20,-74,24,58,12); c.fill(); c.stroke(); c.restore(); } }
+    /* relecture 4 : ses deux bras, bien visibles : les mains posées sur le bord du seau ; le bras gauche se lève pour le pouce */
+    const bras=(sx,sy,hx,hy)=>{ c.save(); c.lineCap='round'; c.lineJoin='round'; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=46; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo((sx+hx)/2+(hx>sx?18:-18),(sy+hy)/2,hx,hy); c.stroke(); c.strokeStyle='#f08c00'; c.lineWidth=38; c.stroke(); c.restore(); };
+    const main=(x,y)=>{ c.save(); c.fillStyle='#8d5524'; c.strokeStyle='#4a2c12'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y,26,19,0,0,7); c.fill(); c.stroke(); c.restore(); };
+    bras(1848,735,1838,846); main(1838,858);
+    /* le pouce : le bras gauche se lève, côté terrasse, bien dégagé du corps */
+    const hx=1690+(1608-1690)*pouce, hy=858+(664-858)*pouce; bras(1672,735,hx,hy-12);
+    if(pouce<1){ c.save(); c.globalAlpha=1-pouce; main(hx,hy); c.restore(); }
+    if(pouce>0){ c.save(); c.globalAlpha=pouce; c.translate(hx,hy); c.fillStyle='#8d5524'; c.strokeStyle='#4a2c12'; c.lineWidth=5;
+      c.beginPath(); c.roundRect(-31,-24,62,56,18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-18,-74,24,58,12); c.fill(); c.stroke(); c.restore(); } }
 
   /* le carreau orange du début : où est-il, tourné de combien, levé ? */
-  const PILE=[1585,1000];
+  const PILE=[1585,985];   /* relecture 4 : la pile remonte (plus collée au bord bas ni au seau) */
   function etatT(T){ let [x,y]=PILE, a=0, h=1, z=entreE(T,tPrends-.4,tPrends);
     const u=douxE(entreE(T,tPrends,tPose1-.4)), sc=.8+.2*u; x+=(HOLE[0]-x)*u; y+=(HOLE[1]-12-y)*u-Math.sin(Math.PI*u)*120;
     const p=douxE(entreE(T,tPose1-.2,tPose1+.5)); h=1-p*.75;                                   /* il descend sur le trou… */
@@ -83,7 +90,7 @@ FILMS['forme-poser']=function(){
 
   function dessiner(T){
     if(T>=j){ K.debut('maison'); const zf=entreE(T,tTrace-.6,tTrace), tr=entreE(T,tTrace-.1,tFeuille), ang=.5*douxE(entreE(T,tTourneJ-.1,tTourneJ+1.1));
-      if(zf>0){ fond.save(); fond.globalAlpha=zf; const [fx,fy]=[1150,880];
+      if(zf>0){ fond.save(); fond.globalAlpha=zf; const [fx,fy]=[1150,875]; fond.translate(fx,fy); fond.scale(.8,.8); fond.translate(-fx,-fy);   /* relecture 4 : feuille et livre un peu plus petits, posés sur le sol, plus coupés par le bas */
         fond.save(); fond.translate(fx,fy); fond.rotate(ang); fond.fillStyle='#fff'; fond.strokeStyle='#ced4da'; fond.lineWidth=5; fond.beginPath(); fond.roundRect(-175,-160,350,320,10); fond.fill(); fond.stroke();
         if(tr>0){ fond.setLineDash([18,10]); fond.strokeStyle='#e8590c'; fond.lineWidth=7; fond.beginPath(); const L=4*220*tr; let k=L; const pts=[[-110,-110],[110,-110],[110,110],[-110,110],[-110,-110]]; fond.moveTo(...pts[0]);
           for(let i=1;i<5&&k>0;i++){ const d=Math.min(220,k), [ax,ay]=pts[i-1], [bx,by]=pts[i]; fond.lineTo(ax+(bx-ax)*d/220,ay+(by-ay)*d/220); k-=220; } fond.stroke();
