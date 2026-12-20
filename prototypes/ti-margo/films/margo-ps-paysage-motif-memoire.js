@@ -10,7 +10,7 @@
   const s=document.createElement('script'); s.textContent=x.responseText; document.head.append(s); })();
 FILMS['motif-memoire']=function(outils){
   const DUR={'00-accroche':8.063,'01-regarder':9.147,'02-cache':16.449,'03-question':15.118,'03b-reponse':12.678,'04-jeu':17.689};
-  const OUV=[940,1860], OY=[236,745];                  /* l'ouverture du stand (où passe le rideau) */
+  const OUV=[940,1820], OY=[236,745];                  /* l'ouverture du stand (où passe le rideau) */
   const K=kitPS(outils,DUR,{qc:'03-question',rc:'03b-reponse',decor,apres:{'03-question':12.4}}), {fond,dev,m}=K, [acc,reg,cac,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tCarn=m0('carnaval'), tCol0=m0('collier'), tMeme0=m0('meme');
   const m1=m('01-regarder'), t1=[m1('jaune',1),m1('bleue',1),m1('jaune',2),m1('jaune',3),m1('bleue',2),m1('jaune',4)];
@@ -19,7 +19,7 @@ FILMS['motif-memoire']=function(outils){
   const mr=m('03b-reponse'), tOuvR=mr("s'ouvre"), tR=[mr('rouge',1),mr('verte'),mr('rouge',2)], tPlat=mr('plateau'), tSouvR=mr('souviens');
   const mj=m('04-jeu'), tJ=[mj('livre',1),mj('coussin'),mj('livre',2)], tCacheJ=mj('cache'), tMemeJ=mj('meme'), tBye=mj('bientot');
 
-  const XB=[1150,1400,1650], YB=470, RB=100;           /* les perles du présentoir */
+  const XB=[1130,1380,1630], YB=470, RB=100;           /* les perles du présentoir */
   const XS=[1150,1400,1650], YS=905, RS=82;            /* les perles de Ti Margo, sur le banc */
   const CO={jaune:['#ffe066','#e8a400'],bleue:['#74c0fc','#1864ab'],rouge:['#ff6b6b','#c92a2a'],verte:['#69db7c','#2b8a3e']};
 
@@ -35,10 +35,10 @@ FILMS['motif-memoire']=function(outils){
     /* le stand : deux poteaux, l'auvent rayé, le velours du présentoir, le comptoir */
     c.fillStyle='#7048e8'; c.fillRect(OUV[0],OY[0],OUV[1]-OUV[0],OY[1]-OY[0]);
     c.fillStyle='rgba(255,255,255,.08)'; for(let x=OUV[0];x<OUV[1];x+=60) c.fillRect(x,OY[0],24,OY[1]-OY[0]);
-    c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; for(const x of [915,1885]){ c.beginPath(); c.roundRect(x-22,150,44,650,8); c.fill(); c.stroke(); }
-    for(let k=0;k<9;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(890+k*115,110); c.lineTo(1005+k*115,110); c.lineTo(1005+k*115,215); c.quadraticCurveTo(947+k*115,250,890+k*115,215); c.closePath(); c.fill(); }
-    c.strokeStyle='#a61e1e'; c.lineWidth=6; c.strokeRect(890,100,1035,14);
-    c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.beginPath(); c.rect(900,745,1020,56); c.fill(); c.stroke(); }
+    c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; for(const x of [915,1845]){ c.beginPath(); c.roundRect(x-22,150,44,650,8); c.fill(); c.stroke(); }
+    for(let k=0;k<9;k++){ c.fillStyle=k%2?'#fff':'#e03131'; c.beginPath(); c.moveTo(890+k*110,110); c.lineTo(1000+k*110,110); c.lineTo(1000+k*110,215); c.quadraticCurveTo(945+k*110,250,890+k*110,215); c.closePath(); c.fill(); }
+    c.strokeStyle='#a61e1e'; c.lineWidth=6; c.strokeRect(890,100,990,14);
+    c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.beginPath(); c.rect(900,745,960,56); c.fill(); c.stroke(); }
 
   /* une très grosse perle (trou au milieu, reflet) */
   function perle(c,x,y,R,co,l=0){ lueurPS(c,x,y,R+44,R+44,l); const [cl,cf]=CO[co]; const g=c.createRadialGradient(x-R*.35,y-R*.35,R*.1,x,y,R);
@@ -55,18 +55,19 @@ FILMS['motif-memoire']=function(outils){
   /* le banc devant le stand */
   function banc(c){ ombrePS(c,1400,1050,560,20,.3); c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.roundRect(800,988,1100,30,8); c.fill(); c.stroke();
     for(const x of [860,1840]){ c.beginPath(); c.roundRect(x-14,1016,28,50,4); c.fill(); c.stroke(); } }
-  function plateau(c,cx,co,l=0,pale=false){ if(l>0) haloPS(c,cc=>cc.roundRect(cx-262,806,524,182,30),l,{pale,ep:24}); c.fillStyle=co[0]; c.strokeStyle=co[1]; c.lineWidth=8; c.beginPath(); c.roundRect(cx-262,806,524,182,30); c.fill(); c.stroke();
-    c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=6; c.beginPath(); c.roundRect(cx-240,826,480,142,22); c.stroke(); }
+  function plateau(c,cx,co,l=0,pale=false){ if(l>0) haloPS(c,cc=>cc.roundRect(cx-240,826,480,162,30),l,{pale,ep:24}); c.fillStyle=co[0]; c.strokeStyle=co[1]; c.lineWidth=8; c.beginPath(); c.roundRect(cx-240,826,480,162,30); c.fill(); c.stroke();
+    c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=6; c.beginPath(); c.roundRect(cx-218,846,436,122,22); c.stroke(); }
   /* le jeu */
   function livre(c,x,y,z,l){ if(z<=0) return; c.save(); c.globalAlpha=z; lueurPS(c,x,y,150,170,l); c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=7; c.beginPath(); c.roundRect(x-110,y-150,220,300,12); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(x+92,y-138,16,276); c.fillStyle='#ffe066'; c.beginPath(); c.arc(x,y-10,54,0,7); c.fill(); c.restore(); }
-  function drap(c,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(0,-420*(1-v)); c.globalAlpha=Math.min(1,u*2); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=7;
+  function drap(c,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(0,-420*(1-v)); c.translate(1380,0); c.scale(.847,1); c.translate(-1305,0);  /* le drap reste sur le stand (910 → 1850) */
+    c.globalAlpha=Math.min(1,u*2); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=7;
     c.beginPath(); c.moveTo(780,360); c.quadraticCurveTo(1300,300,1820,360); c.lineTo(1860,770); c.quadraticCurveTo(1580,740,1300,775); c.quadraticCurveTo(1030,740,750,770); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='rgba(134,142,150,.35)'; c.lineWidth=5; for(const x of [980,1300,1620]){ c.beginPath(); c.moveTo(x,380); c.quadraticCurveTo(x+30,560,x-10,760); c.stroke(); } c.restore(); }
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ const xs=[1000,1320,1640], Y=560; rideau(fond,0);
-      fond.fillStyle='#ffd8a8'; fond.strokeStyle='#c2570c'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(800,712,1060,34,10); fond.fill(); fond.stroke();
+    if(T>=jeu){ const xs=[1075,1365,1655], Y=560; rideau(fond,0);
+      fond.fillStyle='#ffd8a8'; fond.strokeStyle='#c2570c'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(910,712,940,34,10);  /* la planche, posée sur le comptoir (900 → 1860) */ fond.fill(); fond.stroke();
       xs.forEach((x,i)=>{ const z=entreE(T,tJ[i]-.6,tJ[i]), l=luPS(T,tJ[i]-.1,tJ[i]+1); if(i===1){ if(z>0){ fond.save(); fond.globalAlpha=z; lueurPS(fond,x,Y+30,200,150,l); coussinMA(fond,x,Y+40,280,'#69db7c'); fond.restore(); } } else livre(fond,x,Y,z,l); });
       drap(fond,entreE(T,tCacheJ-.8,tCacheJ)); }
     else if(T>=q){ const enR=T>=r, cols=['rouge','verte','rouge'];
@@ -74,9 +75,9 @@ FILMS['motif-memoire']=function(outils){
       collier(fond,XB,YB,RB,cols,ls); rideau(fond,o);
       const z=enR?1:entreE(T,tHop+.7,tHop+1.3);
       if(z>0){ fond.save(); fond.globalAlpha=z; banc(fond);
-        const XJ=[870,1040,1210], XU=[1470,1640,1810];
-        plateau(fond,1040,['#ffe066','#e8a400'],enR?luPS(T,tPlat-.3):0); plateau(fond,1640,['#74c0fc','#1864ab'],enR?luPS(T,tSouvR-.6)*.9:0,true);
-        cols.forEach((co,i)=>perle(fond,XJ[i],YS+2,RS,co,enR?luPS(T,tR[i]-.2,tR[i]+.7):0)); ['verte','rouge','verte'].forEach((co,i)=>perle(fond,XU[i],YS+2,RS,co)); fond.restore(); } }
+        const XJ=[920,1070,1220], XU=[1480,1630,1780], RP=66;  /* plateaux 830 → 1310 et 1390 → 1870, sur le banc */
+        plateau(fond,1070,['#ffe066','#e8a400'],enR?luPS(T,tPlat-.3):0); plateau(fond,1630,['#74c0fc','#1864ab'],enR?luPS(T,tSouvR-.6)*.9:0,true);
+        cols.forEach((co,i)=>perle(fond,XJ[i],YS+2,RP,co,enR?luPS(T,tR[i]-.2,tR[i]+.7):0)); ['verte','rouge','verte'].forEach((co,i)=>perle(fond,XU[i],YS+2,RP,co)); fond.restore(); } }
     else { const cols=['jaune','bleue','jaune'];
       let ls=[0,0,0], o=1;
       if(T<reg) ls=ls.map(()=>luPS(T,tCol0-.3,tCol0+1.4)*.6);
