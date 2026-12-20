@@ -32,7 +32,11 @@ FILMS['pb-partage']=function(){
   function decorMaison(c){ chambreMS(c,{sol:700,fenetre:[1260,140,420,300]}); }
 
   /* Emma, qui soigne les poneys : le buste, derrière la barrière, à droite */
-  function emma(c,l=0){ if(l>0) lueurMS(c,1830,420,150,230,l*.7); personneMS(c,1830,640,.72,{coul:'#2b8a3e',peau:'#f1c27d',chev:'#c98a1a',coupe:'long'}); }
+  /* relecture 4 : Emma entière (jambes jusqu'à l'herbe), debout derrière la barrière, plus coupée par le bord droit */
+  function emma(c,l=0){ const x=1780, yb=560, s=.62; if(l>0) lueurMS(c,x,yb-200,150,230,l*.7);
+    c.save(); c.lineCap='round'; for(const d of [-1,1]){ for(const [k,w] of [['rgba(0,0,0,.55)',46],['#44566c',38]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(x+d*30,yb); c.lineTo(x+d*32,700); c.stroke(); }
+      c.fillStyle='#5b4a3a'; c.beginPath(); c.ellipse(x+d*38,708,34,15,0,0,7); c.fill(); } c.restore();
+    personneMS(c,x,yb,s,{coul:'#2b8a3e',peau:'#f1c27d',chev:'#c98a1a',coupe:'long'}); barriere(c,1650,1940); }
   /* un poney, la tête par-dessus la barrière (de face) : robe, crinière */
   function poney(c,x,robe,crin,trait,l=0,mange=0){ const y=PY; if(l>0) lueurMS(c,x,y+30,190,230,l);
     c.save(); c.lineJoin='round'; c.lineWidth=6; c.strokeStyle=trait;
@@ -79,10 +83,16 @@ FILMS['pb-partage']=function(){
     if(T>=j){ K.debut('maison'); const lp=luMS(T,tPareilJ-.3,tBye)*.7;
       [['ours',780],['lapin',1620]].forEach(([ty,x],k)=>{ const z=entreE(T,tDoudous-.5+k*.2,tDoudous+k*.2); if(z>0){ fond.save(); fond.globalAlpha=z; doudouMA(fond,x,880,1.6,ty,{lueur:lp*.6}); fond.restore(); } });
       /* six grandes cuillères debout sur la table basse ; une pour l'ours, une pour le lapin, posées devant eux */
-      const zc=entreE(T,tCuil-.5,tCuil+.1); if(zc>0){ fond.save(); fond.globalAlpha=zc; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(1000,860,400,30,8); fond.fill(); fond.stroke(); fond.restore();
-        for(let k=0;k<6;k++){ const u=k===0?entreE(T,tUne1-.2,tUne1+.5):k===1?entreE(T,tUne2-.2,tUne2+.5):0, src=[1035+k*66,860], dst=k===0?[940,1000]:[1780,1000];
-          const [x,y]=u>0?volMA(src,dst,u,140):src, l=k<2&&u>=1?lp:0; fond.save(); fond.globalAlpha=zc; if(l>0) lueurMS(fond,x,y-110,60,130,l); fond.translate(x,y); fond.scale(1.3,1.3); fond.fillStyle='#ced4da'; fond.strokeStyle='#495057'; fond.lineWidth=4;
-          fond.beginPath(); fond.roundRect(-7,-150,14,150,7); fond.fill(); fond.stroke(); fond.beginPath(); fond.ellipse(0,-164,20,28,0,0,7); fond.fill(); fond.stroke(); fond.restore(); } }
+      /* relecture 4 : les six cuillères attendent dans un pot posé sur la table ; les deux données se couchent par terre devant chaque doudou */
+      const zc=entreE(T,tCuil-.5,tCuil+.1); if(zc>0){ fond.save(); fond.globalAlpha=zc; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=6; for(const x of [1024,1352]){ fond.beginPath(); fond.roundRect(x,880,24,80,6); fond.fill(); fond.stroke(); } fond.beginPath(); fond.roundRect(1000,860,400,30,8); fond.fill(); fond.stroke(); fond.restore();
+        const cuil=(k,pot)=>{ const u=k===0?entreE(T,tUne1-.2,tUne1+.5):k===1?entreE(T,tUne2-.2,tUne2+.5):0; if(pot!==(u<=0)) return;
+          const src=[1090+k*44,850], a0=(k-2.5)*.07, dst=k===0?[640,1010]:[1470,1010], [x,y]=u>0?volMA(src,dst,u,140):src, a=a0+(Math.PI/2-a0)*u, l=k<2&&u>=1?lp:0;
+          fond.save(); fond.globalAlpha=zc; if(l>0) lueurMS(fond,x+(u>=1?130:0),y-(u>=1?0:110),u>=1?170:60,u>=1?70:130,l); fond.translate(x,y); fond.rotate(a); fond.scale(1.3,1.3); fond.fillStyle='#ced4da'; fond.strokeStyle='#495057'; fond.lineWidth=4;
+          fond.beginPath(); fond.roundRect(-7,-150,14,150,7); fond.fill(); fond.stroke(); fond.beginPath(); fond.ellipse(0,-164,20,28,0,0,7); fond.fill(); fond.stroke(); fond.restore(); };
+        for(let k=0;k<6;k++) cuil(k,true);
+        fond.save(); fond.globalAlpha=zc; fond.fillStyle='#f08c00'; fond.strokeStyle='#a85d00'; fond.lineWidth=6; fond.beginPath(); fond.moveTo(1070,740); fond.lineTo(1330,740); fond.lineTo(1310,858); fond.lineTo(1090,858); fond.closePath(); fond.fill(); fond.stroke();
+        fond.fillStyle='rgba(255,255,255,.3)'; fond.fillRect(1095,752,24,94); fond.restore();
+        for(let k=0;k<6;k++) cuil(k,false); }
       K.nuit(T); return; }
     if(T<q){ K.debut('club');
       const lEmma=luMS(T,tEmma-.3,tPoneys+1);
