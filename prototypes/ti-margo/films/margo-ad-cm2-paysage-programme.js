@@ -115,7 +115,7 @@ FILMS['programme']=function(outils){
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
   const OR='#f08c00', BLC='#4263eb', VI='#ae3ec9';
   /* le programme en blocs, coin (x, y), taille tl ; ts = instants [si, alors, 5 €, sinon, 8 €] ; lu = [lueur du si/alors, lueur du sinon] */
-  function prog(c,T,x,y,tl,ts,lu=[0,0]){ const h=tl*1.6, g=h+tl*.45, wS=tl*8.2, wA=tl*3.4, wP=tl*6.2, d=tl*1.5;
+  function prog(c,T,x,y,tl,ts,lu=[0,0]){ const h=tl*1.6, g=h+Math.max(tl*.45,30), /* corr-3b : 14 px entre les halos */ wS=tl*8.2, wA=tl*3.4, wP=tl*6.2, d=tl*1.5;
     const L=(on,xx,yy,w)=>{ if(!on) return; c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.roundRect(xx-8,yy-8,w+16,h+16,14); c.fill(); };
     L(lu[0],x,y,wS+wA+tl*.3); L(lu[0],x+d,y+g,wP); L(lu[1],x,y+2*g,wA); L(lu[1],x+d,y+3*g,wP);
     blocAD116P(c,T,ts[0],x,y,wS,`si âge < 12 ans`,OR,tl); blocAD116P(c,T,ts[1],x+wS+tl*.3,y,wA,`alors`,OR,tl);
@@ -128,14 +128,14 @@ FILMS['programme']=function(outils){
       li(mA("l'autre"),`sinon → l'autre action`,490,CRAIE.jaune);
     } else if(T>=q2){ const rep=T>=r2; /* question 2 : la famille */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
-      const fam=[[20,'#e0ac69',.48,'7 ans',n2('sept'),'5 €',p2('chacun')],[200,'#8d5524',.53,'10 ans',n2('dix'),'5 €',p2('chacun')],[390,'#f1c27d',.64,'adulte',n2('adulte'),'8 €',p2('huit')]];
-      fam.forEach(([x,pe,s,lab,t,pri,tp])=>{ if(T<t) return; personnage(c,x,690,s,pe); et(t,lab,x,680,42,BLEU,{maxW:180}); if(rep&&T>=tp) et(tp,pri,x,320,50,VERT,{fond:'#fff'}); });
-      if(!rep){ prog(c,T,-100,15,34,[q2,q2,q2,q2,q2]); if(T>=n2('tout')) et(n2('tout'),`en tout${NBSP}?`,330,250,48,ROSE,{lueur:1}); }
+      const fam=[[20,'#e0ac69',.44,'7 ans',n2('sept'),'5 €',p2('chacun')],[200,'#8d5524',.49,'10 ans',n2('dix'),'5 €',p2('chacun')],[390,'#f1c27d',.58,'adulte',n2('adulte'),'8 €',p2('huit')]];
+      fam.forEach(([x,pe,s,lab,t,pri,tp])=>{ if(T<t) return; personnage(c,x,630,s,pe); et(t,lab,x,676,38,BLEU,{maxW:170}); if(rep&&T>=tp) et(tp,pri,x,292,40,VERT,{fond:'#fff'}); }); /* corr-3b : étiquettes sous les pieds, loin du cadre bas */
+      if(!rep){ prog(c,T,-75,15,34,[q2,q2,q2,q2,q2]); if(T>=n2('tout')) et(n2('tout'),`en tout${NBSP}?`,360,250,48,ROSE,{lueur:1}); }
       else { if(T>=p2('dix-huit')) et(p2('dix-huit'),`5 € + 5 € + 8 € = 18 €`,200,60,48,ROSE,{lueur:1,fond:'#fff',maxW:600});
-        if(T>=p2('enfant')) et(p2('enfant'),`A : 5 € + 8 € + 8 € = 21 €`,200,150,42,ROUGE,{maxW:620}); if(T>=p2('monde')) et(p2('monde'),`C : 8 € + 8 € + 8 € = 24 €`,200,230,42,ROUGE,{maxW:620}); }
+        if(T>=p2('enfant')) et(p2('enfant'),`A : 5 € + 8 € + 8 € = 21 €`,200,145,42,ROUGE,{maxW:620}); if(T>=p2('monde')) et(p2('monde'),`C : 8 € + 8 € + 8 € = 24 €`,200,215,42,ROUGE,{maxW:620}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : Inès, 12 ans */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
-      prog(c,T,-100,20,40,[q1,q1,q1,q1,q1],[0,rep&&T>=p1('sinon')]);
+      prog(c,T,-75,20,40,[q1,q1,q1,q1,q1],[0,rep&&T>=p1('sinon')]);
       if(!rep){ personnage(c,400,710,.56,'#c68642'); et(n1('pile'),`Inès : 12 ans`,110,450,50,BLEU,{fond:'#fff'}); if(T>=n1('paie-t-elle')) et(n1('paie-t-elle'),`prix : ?`,110,570,52,ROSE,{lueur:1}); }
       else { et(p1('douze'),`12 < 12${NBSP}?`,60,430,52,BLEU,{fond:'#fff'}); if(T>=p1("n'est")) et(p1("n'est"),`non${NBSP}!`,320,430,52,ROUGE,{fond:'#fff'});
         if(T>=p1('huit')) et(p1('huit'),`sinon → 8 €`,200,535,54,ROSE,{lueur:1,fond:'#fff'});
@@ -153,9 +153,9 @@ FILMS['programme']=function(outils){
       c.fillStyle='#5c0a0a'; c.fillRect(-120,0,1300,720); c.fillStyle='#343a40'; c.fillRect(-120,600,1300,120);
       [['#ffd43b',420],['#74c0fc',560],['#69db7c',700]].forEach(([co,x])=>{ c.fillStyle='#212529'; c.fillRect(x-58,80,116,170); c.fillStyle=co; c.fillRect(x-50,88,100,154); });
       machineAD116P(c,930,640,1); persoAD116P(c,250,720,.95,{peau:'#8d5524',cheveux:'#212529',coupe:'long',haut:'#c2255c',bas:'#212529',mains:[[-74,-250],[150,-330]]});
-      et(m0('Mathilde'),'Mathilde',250,60,50,BLEU); et(m0('cinéma'),'directrice de cinéma',560,330,40,VERT,{maxW:420});
+      et(m0('Mathilde'),'Mathilde',195,60,50,BLEU); /* corr-3b : loin de l'affiche jaune */ et(m0('cinéma'),'directrice de cinéma',560,330,40,VERT,{maxW:420});
       if(T>=m0('billets')) et(m0('billets'),'la machine à billets',930,170,34,'#343a40',{maxW:300});
-      if(T>=m0('change')) et(m0('change'),`selon l'âge, le prix change`,600,660,40,ROSE,{maxW:700});
+      if(T>=m0('change')) et(m0('change'),`selon l'âge, le prix change`,565,660,40,ROSE,{maxW:470}); /* corr-3b : entre les jambes de Mathilde et la machine */
     }
     tab.maj();
   }
@@ -166,7 +166,7 @@ FILMS['programme']=function(outils){
       [`5${NBSP}€`,`13${NBSP}€`,`8${NBSP}€`],
       [phraseE(`12 n'est pas plus petit que 12,`,[p1('douze',2),p1("n'est"),p1('pas'),p1('plus'),p1('petit'),p1('que'),p1('douze',3)]),phraseE(`c'est le sinon${NBSP}: 8${NBSP}€.`,[p1("c'est"),p1('le'),p1('huit')])]),
     question('05-question','05b-reponse','B',[phraseE(`Une famille arrive${NBSP}:`,[n2('Une'),n2('famille'),n2('arrive')]),phraseE(`2 enfants de 7 ans et de 10 ans, et un adulte.`,[n2('deux'),n2('enfants'),n2('de'),n2('sept'),n2('ans'),n2('et'),n2('de',2),n2('dix'),n2('ans',2),n2('et',2),n2('un'),n2('adulte')]),
-       phraseE(`Combien paie‑t‑elle en tout${NBSP}?`,[n2('Combien'),n2('paie-t-elle'),n2('en'),n2('tout')])],
+       phraseE(`Combien paie‑t‑elle en${NBSP}tout${NBSP}?`,[n2('Combien'),n2('paie-t-elle'),n2('en')])],
       [`21${NBSP}€`,`18${NBSP}€`,`24${NBSP}€`],
       [phraseE(`Enfants${NBSP}: 5${NBSP}€ chacun, adulte${NBSP}: 8${NBSP}€.`,[p2('cinq'),p2('chacun'),p2('huit')]),phraseE(`5${NBSP}€ + 5${NBSP}€ + 8${NBSP}€ = 18${NBSP}€`,[p2('cinq',2),p2('plus'),p2('cinq',3),p2('plus',2),p2('huit',2),p2('dix-huit'),p2('dix-huit')])])
   ];
