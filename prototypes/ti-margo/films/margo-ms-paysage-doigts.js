@@ -47,8 +47,8 @@ FILMS['doigts']=function(){
       const lv=R?luMS(T,tVert-.3):0;
       copain(fond,850,'vert',[[5,-1],[1,1]],{lueur:lv,L:k=>R?(k===0?luMS(T,tMainR-.25):luMS(T,tDoigtR-.25))+luMS(T,tSixR-.2,tSixR+1)*.5:0});
       copain(fond,1250,'rouge',[[5,1]],{L:()=>R?luMS(T,tCinq2-.3,tCinq2+1.4)*.7:0,peau:'#c68e64'});
-      copain(fond,1665,'bleu',[[4,1]],{L:()=>R?luMS(T,tQuatre-.3,tQuatre+1.4)*.7:0,peau:'#f1c9a5'});
-      if(!R&&T>=tCopains-.3) [850,1250,1665].forEach((x,i)=>lueurMS(fond,x,600,150,90,luMS(T,tCopains-.3+i*.3,tCopains+.6+i*.3)*.4));
+      copain(fond,1645,'bleu',[[4,1]],{L:()=>R?luMS(T,tQuatre-.3,tQuatre+1.4)*.7:0,peau:'#f1c9a5'});
+      if(!R&&T>=tCopains-.3) [850,1250,1645].forEach((x,i)=>lueurMS(fond,x,600,150,90,luMS(T,tCopains-.3+i*.3,tCopains+.6+i*.3)*.4));
       K.nuit(T); return; }
     if(T>=cinq&&T<merci){ K.debut('gros'); /* la main de Ti Margo, en grand ; puis un doigt de l'autre main */
       const n=T<six?d1.filter(t=>T>=t).length:5, enSix=T>=six, l1=T<six?luMS(T,tMain1-.3,tMain1+1.4):Math.max(luMS(T,tSix2-.3,tSix2+1.2),luMS(T,tMainS-.3,tDoigtS-.2)), l2=enSix?Math.max(luMS(T,tAutre-.3,tAutre+1),luMS(T,tSix2-.3,tSix2+1.2),luMS(T,tDoigtS-.3)):0;
@@ -61,7 +61,7 @@ FILMS['doigts']=function(){
     if(T>=merci){ /* la boulangère : une rangée de cinq, et un à côté ; ses mains montrent cinq et un */
       for(let k=0;k<6;k++){ const u=entreE(T,merci+.2+k*.3,merci+.5+k*.3); if(u<=0) continue; const x=k<5?815+k*112:1425; fond.save(); fond.globalAlpha=u; croissant(dev,x,505-20*(1-u),.8,luMS(T,k<5?tMain3-.3:tDoigt3-.3,tMerci)); fond.restore(); }
       const v=entreE(T,tMain3-.6,tMain3-.1); if(v>0){ dev.save(); dev.globalAlpha=v; mainDoigtsMA(dev,1395,380,1.05,5,'#fff',{droite:false,lueur:luMS(T,tMain3-.25,tMerci)}); mainMS(dev,1805,380,1.05,1,'#fff',{lueur:luMS(T,tDoigt3-.25,tMerci),index:true}); dev.restore(); } }
-    if(T<acc+4) ceintureMS(fond,1635,235,1.15);
+    if(T<acc+4) ceintureMS(fond,330,205,1.15);   /* relecture 4 : sur le mur libre, au-dessus de Ti Margo (plus sur le visage de la boulangère) */
     K.nuit(T); }
 
   miniMS(tDoigtS+.4,'Six : <span style="color:#2b8a3e">une main</span><br>et un doigt !',{x:40,w:720,y:24,fs:84,bas:20,px:700,pw:1160});
