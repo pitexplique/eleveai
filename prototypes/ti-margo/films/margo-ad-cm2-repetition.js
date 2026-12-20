@@ -104,7 +104,7 @@ FILMS['repetition']=function(outils){
       else { const t0=r+.3, t1=mr('cents',2), k=pr(T,t0,t1-t0), a=k*3*2*Math.PI, [x,y]=pos(a); pionAD117(c,x,y,22,-a-Math.PI/2);
         et(r+.1,`1 tour = 400 m`,528,60,44,BLEU,{fond:'#fff'}); et(t0,`tour ${Math.min(3,1+Math.floor(k*3-1e-9))}`,850,60,40,VERT,{fond:'#fff'});
         if(T>=t1) et(t1,`3 × 400 m = 1 200 m`,528,590,46,ROSE,{lueur:1,fond:'#fff'});
-        if(T>=mr('tours')) et(mr('tours'),`A : 2 × 400 = 800`,290,676,40,ROUGE,{fond:'#fff'}); if(T>=mr('multiplier')) et(mr('multiplier'),`B : 400 + 3 = 403`,770,676,40,ROUGE,{fond:'#fff'});
+        if(T>=mr('tours')) et(mr('tours'),`A : 2 × 400 = 800`,290,682,36,ROUGE,{fond:'#fff'}); if(T>=mr('multiplier')) et(mr('multiplier'),`B : 400 + 3 = 403`,770,682,36,ROUGE,{fond:'#fff'}); /* corr-3b : 19 px sous la lueur de 1 200 m */
         if(T>=mr('Ouf')) et(mr('Ouf'),`Ouf${NBSP}!`,180,60,48,VERT,{fond:'#fff'}); }
       tab.maj(); return; }
     c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(0,0,1056,720); et(com,`À${NBSP}toi${NBSP}!`,528,60,56,ORANGE);
