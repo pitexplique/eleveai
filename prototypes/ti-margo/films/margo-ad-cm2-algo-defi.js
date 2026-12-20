@@ -90,7 +90,7 @@ FILMS['algo-defi']=function(outils){
   const finTitre=m0('skate')-.08, tB=lettre('01b-reponse','C');
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const pr=(T,t,d=.7)=>Math.max(0,Math.min(1,(T-t)/d));
-  const VI='#ae3ec9', BLC='#4263eb', X0=640, Y0=660, CT=260;
+  const VI='#ae3ec9', BLC='#4263eb', X0=640, Y0=640, CT=260; /* corr-3 (20/12) : carré remonté de 20 px, « 10 m » du bas loin du cadre */
   function repete(c,T,t,x,y,w,txt,lignes,tl){ if(T<t) return; const h=tl*1.6, g=h+tl*.35, n=lignes.length; c.fillStyle=VI; c.fillRect(x,y+h-6,tl*.7,n*g+12); c.beginPath(); c.roundRect(x,y+h+n*g,w*.45,tl*.8,8); c.fill();
     blocAD118(c,T,t,x,y,w,txt,VI,tl); lignes.forEach(([tt,s],i)=>blocAD118(c,T,tt,x+tl*.9,y+h+tl*.25+i*g,w-tl*.9,s,BLC,tl)); }
   const P=[[X0,Y0],[X0,Y0-CT],[X0+CT,Y0-CT],[X0+CT,Y0],[X0,Y0]];
@@ -104,7 +104,7 @@ FILMS['algo-defi']=function(outils){
       else { const t0=mr('Quatre'), t1=mr('carré'), k=pr(T,t0,t1-t0)*4, n=Math.floor(k), fr=k-n, pts=P.slice(0,Math.min(4,n)+1); if(n<4&&fr>0) pts.push([P[n][0]+(P[n+1][0]-P[n][0])*fr,P[n][1]+(P[n+1][1]-P[n][1])*fr]);
         if(k>0) cheminAD118(c,pts,ORANGE,9,1); const fin=pts[pts.length-1]; pionAD118(c,fin[0],fin[1],26,Math.min(3,n)*Math.PI/2+(n<4&&fr>.85?Math.PI/2*(fr-.85)/.15:0));
         for(let i=0;i<Math.min(4,Math.ceil(k));i++){ const M=[[X0-60,Y0-CT/2],[X0+CT/2,Y0-CT-45],[X0+CT+60,Y0-CT/2],[X0+CT/2,Y0+38]][i]; et(t0,'10 m',M[0],M[1],30,'#343a40',{fond:'#fff'}); }
-        if(T>=mr('départ')) et(mr('départ'),`je reviens au départ${NBSP}!`,800,300,42,VERT,{lueur:1,fond:'#fff',maxW:560});
+        if(T>=mr('départ')) et(mr('départ'),[`je reviens`,`au départ${NBSP}!`],820,240,42,VERT,{lueur:1,fond:'#fff',maxW:440}); /* corr-3 : sur 2 lignes, au-dessus du « 10 m » du haut */
         if(T>=mr('oublie')){ flecheAD118(c,X0-150,Y0,X0-150,350,ROUGE,7,pr(T,mr('oublie'),.6),1); et(mr('oublie'),[`A : sans quart`,`de tour, tout droit`],260,560,42,ROUGE,{fond:'#fff',maxW:420}); } }
       tab.maj(); return; }
     pionAD118(c,X0,Y0,26,0); c.fillStyle='rgba(255,255,255,.4)'; c.fillRect(0,250,1056,470); et(com,`À${NBSP}toi${NBSP}!`,850,60,56,ORANGE);
