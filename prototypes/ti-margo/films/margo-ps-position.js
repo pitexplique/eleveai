@@ -42,9 +42,9 @@ FILMS['position']=function(outils){
     c.strokeStyle='#e03131'; c.lineWidth=20; c.lineCap='round'; c.beginPath(); c.moveTo(1060,1150); c.lineTo(1066,1085); c.stroke(); c.lineCap='butt';   /* la poignée */
     for(const x of [705,955]){ c.fillStyle='#343a40'; c.beginPath(); c.arc(x,1640,30,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(x,1640,11,0,7); c.fill(); } }
   /* le gros pain : une baguette dorée, penchée */
-  function pain(c,l){ lueurPS(c,800,1180,190,150,l); c.save(); c.translate(800,1230); c.rotate(-.55); c.fillStyle='#f4b860'; c.strokeStyle='#a0641e'; c.lineWidth=7;
-    c.beginPath(); c.roundRect(-250,-52,500,104,52); c.fill(); c.stroke(); c.strokeStyle='#c97f2c'; c.lineWidth=9; c.lineCap='round';
-    for(const x of [-150,-50,50,150]){ c.beginPath(); c.moveTo(x-30,-22); c.lineTo(x+30,18); c.stroke(); } c.restore(); }
+  function pain(c,l){ lueurPS(c,830,1210,170,140,l); c.save(); c.translate(830,1250); c.rotate(-.55);  /* plus courte : reste DANS le panier */ c.fillStyle='#f4b860'; c.strokeStyle='#a0641e'; c.lineWidth=7;
+    c.beginPath(); c.roundRect(-190,-52,380,104,52); c.fill(); c.stroke(); c.strokeStyle='#c97f2c'; c.lineWidth=9; c.lineCap='round';
+    for(const x of [-105,-35,35,105]){ c.beginPath(); c.moveTo(x-30,-22); c.lineTo(x+30,18); c.stroke(); } c.restore(); }
 
   /* le sac de courses en papier : le fond (et ses anses, derrière), puis le devant par-dessus ; milieu x, bas y, échelle s */
   function sacFond(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.strokeStyle='#a0641e'; c.lineWidth=12; for(const sx of [-1,1]){ c.beginPath(); c.arc(sx*45,-240,40,Math.PI,0); c.stroke(); }
@@ -61,7 +61,7 @@ FILMS['position']=function(outils){
     if(l>0) haloPS(c,cc=>cc.roundRect(x-w/2,y0,w,y1-y0,34),l,{pale,ep:26});
     c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.roundRect(x-w/2,y0,w,y1-y0,34); c.fill(); c.stroke();
     c.save(); c.beginPath(); c.roundRect(x-w/2+4,y0+4,w-8,y1-y0-8,30); c.clip(); c.fillStyle='#e9ecef'; c.fillRect(x-w/2,sol,w,y1-sol);
-    if(i===0){ ombrePS(c,x-110,sol+4,105,14,.25); sacFond(c,x-110,sol,.9); sacDevant(c,x-110,sol,.9); ombrePS(c,x+118,sol+4,115,14,.25); pasteque(c,x+118,sol-70,.6); }
+    if(i===0){ ombrePS(c,x-115,sol+4,100,14,.25); sacFond(c,x-115,sol,.85); sacDevant(c,x-115,sol,.85); ombrePS(c,x+105,sol+4,110,14,.25); pasteque(c,x+105,sol-70,.6); }  /* ~20 px des bords de la carte */
     else { ombrePS(c,x,sol+4,120,14,.25); sacFond(c,x,sol,1.15); pasteque(c,x,sol-230,.6); sacDevant(c,x,sol,1.15); }
     c.restore(); c.restore(); }
   /* le jeu : la chambre, le grand sac en tissu et le doudou */
