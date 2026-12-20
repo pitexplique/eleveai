@@ -88,7 +88,7 @@ FILMS['position']=function(outils){
       [0,1].forEach(i=>image(fond,i,enR?1:entreE(T,q+.2,q+.9),lI[i],enR&&i===0)); }
     else { chariotFond(fond); pain(fond,Math.max(luPS(T,tPain-.2,tPain+1.4),luPS(T,tDans0-.1,tDans0+1.6)*.8)); chariotDevant(fond);
       lueurPS(fond,300,1380,240,330,luPS(T,tCote0-.3,tCote0+1.6)*.8);
-      if(T<acc+3.5) ceinturePS(fond,860,85,.7); }
+      if(T<acc+3.5) ceinturePS(fond,540,236,.6)   /* ml4 : dans la zone sûre, sur le mur libre au-dessus des fruits */; }
     K.nuit(T); }
 
   miniPSv(tCote0+.5,'<span style="color:#1971c2">Dans</span> le chariot,<br>ou <span style="color:#c92a2a">à côté</span> ?',{y:230,fs:62,x:60,w:960,bx:40});  /* « Dessin animé » à gauche : loin du pied du chariot */
