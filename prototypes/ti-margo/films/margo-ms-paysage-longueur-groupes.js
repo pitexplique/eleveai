@@ -3,7 +3,7 @@
    le sol est le même départ pour tous. Trois tas noués d'un ruban : courts (rouge), moyens (jaune), longs (bleu).
    Question : un bâton long ; tas rouge à gauche, jaune au milieu, BLEU à droite → le bleu. 12 s de silence. */
 FILMS['longueur-groupes']=function(){
-  const SOL=960, TX=[820,1170,1520], TH=[210,350,500], RUB=['#e03131','#fab005','#1c7ed6'], VRAC=[1790,985];
+  const SOL=960, TX=[740,1020,1300], TH=[210,350,500], RUB=['#e03131','#fab005','#1c7ed6'], VRAC=[1690,990];
   const K=kitMS({'00-accroche':11.469,'01-trois':15.51,'02-trier':19.767,'03-question':12.578,'03b-reponse':13.499,'04-jeu':14.528},
     {foret:decorForet,cuisine:decorCuisine},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,tro,tri]=K.t;
@@ -21,8 +21,7 @@ FILMS['longueur-groupes']=function(){
     for(let k=0;k<12;k++) sapin(c,60+k*170,560,1.3+(k%3)*.2,k%2?'#2b8a3e':'#2f9e44');
     const s=c.createLinearGradient(0,540,0,1080); s.addColorStop(0,'#8ce99a'); s.addColorStop(1,'#69db7c'); c.fillStyle=s; c.fillRect(0,540,1920,540);
     c.fillStyle='#a9744a'; c.fillRect(0,SOL+2,1920,8); c.fillStyle='rgba(92,58,30,.25)'; c.fillRect(600,SOL+10,1320,60);
-    /* le grand arbre de la cabane, et le début de cabane : trois bâtons appuyés */
-    c.fillStyle='#8d5524'; c.fillRect(1820,200,70,760); c.fillStyle='#2f9e44'; c.beginPath(); c.arc(1855,190,170,0,7); c.fill();
+    /* (20/12, relecture 4 : plus de grand arbre au bord droit, le tas de bâtons passait devant son tronc) */
   }
   function decorCuisine(c){ chambreMS(c,{sol:640}); c.fillStyle='#fff'; c.fillRect(0,600,1920,40); }
 
@@ -36,7 +35,7 @@ FILMS['longueur-groupes']=function(){
     for(let k=0;k<n;k++) baton(c,x-w/2+k*48,SOL+(k%2)*4,h-(k%2)*6);
     if(n>1){ if(lr>0) lueurMS(c,x,SOL-h*.5,60+w/2,50,lr); c.fillStyle=RUB[i]; c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2-30,SOL-h*.5-18,w+60,36,10); c.fill(); c.stroke(); c.beginPath(); c.ellipse(x+w/2+38,SOL-h*.5,22,13,.5,0,7); c.fill(); c.stroke(); }
     else if(n===1) baton(c,x,SOL,h,{ruban:RUB[i]}); }
-  function vrac(c,n){ c.save(); c.strokeStyle='#5c3a1e'; c.lineCap='round'; const L=[[-120,-10,.08,260],[-90,8,-.12,380],[-140,-26,.2,200],[-60,-40,-.06,470],[-110,20,.15,330],[-80,-56,-.2,240]];
+  function vrac(c,n){ c.save(); c.strokeStyle='#5c3a1e'; c.lineCap='round'; const L=[[-40,-10,.08,260],[10,8,-.1,380],[-60,-26,.16,200],[0,-40,-.05,420],[-20,20,.12,330],[20,-56,-.16,240]];
     L.slice(0,n).forEach(([dx,dy,a,len])=>{ c.save(); c.translate(VRAC[0]+dx,VRAC[1]+dy); c.rotate(a); c.fillStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-len/2,-20,len,40,18); c.fill(); c.stroke(); c.restore(); }); c.restore(); }
   function cuilleres(c,i,z,l){ if(z<=0) return; const x=[760,1180,1640][i], h=[250,390,560][i], co=['#ced4da','#adb5bd','#d9a066'][i], Y=980; c.save(); c.globalAlpha=z; if(l>0) lueurMS(c,x,Y-h/2,190,h*.6,l);
     for(let k=0;k<3;k++){ const xx=x-80+k*80; c.fillStyle=co; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(xx-13,Y-h+70,26,h-70,11); c.fill(); c.stroke(); c.beginPath(); c.ellipse(xx,Y-h+50,32,50,0,0,7); c.fill(); c.stroke(); } c.restore(); }
@@ -59,14 +58,14 @@ FILMS['longueur-groupes']=function(){
       TRI.forEach((ti,k)=>{ const t0=tri0[k]; if(T<t0-.3||T>=triTas[k]+.5) return; const h=TH[ti], u=douxE(entreE(T,t0-.2,t0+1.4)), v=douxE(entreE(T,triTas[k]-.4,triTas[k]+.5));
         const bx=TX[ti]+120, x=VRAC[0]-80+(bx-VRAC[0]+80)*u, y=VRAC[1]-30+(SOL-VRAC[1]+30)*u-Math.sin(Math.PI*u)*160, a=(1-u)*1.45;
         baton(fond,x-(bx-TX[ti]-30*n[ti])*v,y,h,{l:luMS(T,triVu[k]-.3,triTas[k])*.9,a}); });
-      if(T>=tri&&T<tDepart2+1.5){ const v=luMS(T,tDepart2-.4,tDepart2+1.2); if(v>0){ fond.save(); fond.globalAlpha=v; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=12; fond.beginPath(); fond.moveTo(680,SOL+4); fond.lineTo(1700,SOL+4); fond.stroke(); fond.restore(); } }
+      if(T>=tri&&T<tDepart2+1.5){ const v=luMS(T,tDepart2-.4,tDepart2+1.2); if(v>0){ fond.save(); fond.globalAlpha=v; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=12; fond.beginPath(); fond.moveTo(620,SOL+4); fond.lineTo(1460,SOL+4); fond.stroke(); fond.restore(); } }
       K.nuit(T); return; }
     /* la question : trois tas de trois ; le nouveau bâton long, debout près de Ti Margo */
     const R=T>=r, fin=R?douxE(entreE(T,tCabaneR-.5,tCabaneR+.6)):0;
     if(fin<1){ fond.save(); fond.globalAlpha=1-fin;
       for(let i=0;i<3;i++){ const pale=!R&&T>=tQuel-.4?luMS(T,tQuel-.4)*.55:0, l=R&&i===2?luMS(T,tLongR-.3,tCabaneR-.5)*.9:0, lr=R&&i===2?luMS(T,tBleu-.3)*1:0;
         if(pale>0) lueurMS(fond,TX[i],SOL-TH[i]/2,110,TH[i]*.6,pale); tas(fond,i,3,{l,lr}); }
-      const u=R?douxE(entreE(T,tPoseR-.3,tPoseR+.9)):0, x=640+(TX[2]+110-640)*u; baton(fond,x,SOL,TH[2],{l:!R?luMS(T,tBatonQ-.3,tQuel)*.8:luMS(T,tLongR-.3,tLongsR+.8)*.9}); fond.restore(); }
+      const u=R?douxE(entreE(T,tPoseR-.3,tPoseR+.9)):0, x=610+(TX[2]+110-610)*u; baton(fond,x,SOL,TH[2],{l:!R?luMS(T,tBatonQ-.3,tQuel)*.8:luMS(T,tLongR-.3,tLongsR+.8)*.9}); fond.restore(); }
     if(fin>0){ fond.save(); fond.globalAlpha=fin; fond.strokeStyle='#5c3a1e'; fond.lineCap='round';
       for(let k=0;k<11;k++){ const xb=950+k*60, h=k<4?400:k<8?470:420; fond.lineWidth=24; fond.strokeStyle='#5c3a1e'; fond.beginPath(); fond.moveTo(xb,SOL); fond.lineTo(1250+(xb-1250)*.12,SOL-h-60); fond.stroke(); fond.lineWidth=16; fond.strokeStyle='#8a5a2b'; fond.stroke(); }
       fond.fillStyle='#3b2410'; fond.beginPath(); fond.moveTo(1180,SOL); fond.lineTo(1250,SOL-190); fond.lineTo(1320,SOL); fond.closePath(); fond.fill();
