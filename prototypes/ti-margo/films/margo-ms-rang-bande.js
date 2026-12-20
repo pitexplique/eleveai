@@ -26,14 +26,17 @@ FILMS['rang-bande']=function(outils){
   function plaque(c,x,y,coul,n,ch,l=0,pale=0){ if(pale>0) lueurMS(c,x,y,110,110,pale); if(l>0){ lueurMS(c,x,y,120,120,l); haloMS(c,cc=>cc.arc(x,y,72,0,7),l*.9,{ep:18}); }
     c.save(); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=7; c.beginPath(); c.arc(x,y,70,0,7); c.fill(); c.stroke(); c.restore(); chiffreCH(c,n,x,y,92,ch,{ep:.18,ombre:false}); }
   const nb=(T,L)=>L.filter(t=>T>=t-.15).length;
-  function telecommande(c,z,T){ if(z<=0) return; c.save(); c.globalAlpha=z; c.fillStyle='#343a40'; c.strokeStyle='#212529'; c.lineWidth=8; c.beginPath(); c.roundRect(330,240,420,780,70); c.fill(); c.stroke();
-    c.fillStyle='#e03131'; c.beginPath(); c.arc(540,320,36,0,7); c.fill();
-    for(let k=0;k<9;k++){ const x=420+(k%3)*120, y=440+Math.floor(k/3)*150, l=k<3?Math.max(luMS(T,cj[k]-.3,cj[k]+1.2)*1,luMS(T,tOrdreJ-.3,tBye)*.5):0;
-      if(l>0) lueurMS(c,x,y,80,80,l); c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(x-48,y-48,96,96,24); c.fill(); c.stroke(); chiffreCH(c,k+1,x,y,66,'#212529',{ep:.18,ombre:false}); }
+  /* relecture 4 : télécommande plus large, touches espacées de 44 px, lueurs qui ne se mélangent plus */
+  function telecommande(c,z,T){ if(z<=0) return; c.save(); c.globalAlpha=z; c.fillStyle='#343a40'; c.strokeStyle='#212529'; c.lineWidth=8; c.beginPath(); c.roundRect(250,240,580,780,80); c.fill(); c.stroke();
+    c.fillStyle='#e03131'; c.beginPath(); c.arc(540,325,36,0,7); c.fill();
+    for(let k=0;k<9;k++){ const x=372+(k%3)*168, y=475+Math.floor(k/3)*175, l=k<3?Math.max(luMS(T,cj[k]-.3,cj[k]+1.2)*1,luMS(T,tOrdreJ-.3,tBye)*.5):0;
+      if(l>0){ lueurMS(c,x,y,82,82,l); haloMS(c,cc=>cc.roundRect(x-66,y-66,132,132,30),l*.9,{ep:14}); } c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.roundRect(x-62,y-62,124,124,28); c.fill(); c.stroke(); chiffreCH(c,k+1,x,y,84,'#212529',{ep:.18,ombre:false}); }
     c.restore(); }
 
   function dessiner(T){ K.debut();
-    if(T>=jeu){ telecommande(fond,entreE(T,tTele-.6,tTele+.2),T); K.nuit(T); return; }
+    if(T>=jeu){ const z=entreE(T,tTele-.4,tTele+.2), zc=entreE(T,tTele-1,tTele-.4);   /* les casiers remplis restent jusqu'à la télécommande (plus de scène vide) */
+      if(zc<1){ fond.save(); fond.globalAlpha=1-zc; for(let i=0;i<6;i++) casier(fond,i); fond.restore(); }
+      telecommande(fond,z,T); K.nuit(T); return; }
     if(T<q){ for(let i=0;i<6;i++){ const n=nb(T,c0); let l=i<n?(i===n-1&&T<c0[i]+1.2?1:.3):0; if(T>=tOrdre-.3) l=Math.max(l,luMS(T,tOrdre-.3)*.8); casier(fond,i,{l}); }
       if(T<tCasiers+2) ceintureMS(fond,540,880,.7);
       K.nuit(T); return; }
