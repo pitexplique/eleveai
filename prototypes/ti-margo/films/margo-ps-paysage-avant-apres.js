@@ -74,7 +74,7 @@ FILMS['avant-apres']=function(outils){
       c.fillStyle='#fd7e14'; c.strokeStyle='#d9480f'; c.lineWidth=4; for(const [a,b] of [[70,-30],[100,10],[60,40],[110,-60]]){ c.beginPath(); c.arc(x+a,cy+b,22,0,7); c.fill(); c.stroke(); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(x+a,cy+b,9,0,7); c.fill(); c.fillStyle='#fd7e14'; } }
     else { c.fillStyle='rgba(232,164,0,.25)'; c.beginPath(); c.ellipse(x-30,cy+10,40,18,.2,0,7); c.fill(); }
     /* la cuillère */
-    c.save(); c.translate(i?x+40:x+250,i?cy:cy+30); c.rotate(i?-.5:-1.3); c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.ellipse(0,-70,30,42,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-9,-30,18,150,8); c.fill(); c.stroke(); c.restore();
+    c.save(); c.translate(i?x+40:x+140,i?cy:cy+110); c.rotate(i?-.5:-1.3); if(!i) c.scale(.75,.75);  /* pleine : en bas à droite, le manche loin du bord de l'image */ c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=5; c.beginPath(); c.ellipse(0,-70,30,42,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-9,-30,18,150,8); c.fill(); c.stroke(); c.restore();
     c.restore(); c.restore(); }
   /* le jeu : le lit défait, puis fait */
   function lit(c,T){ c.fillStyle='#fff3d6'; c.fillRect(0,0,1920,800); c.fillStyle='rgba(255,212,120,.22)'; for(let x=0;x<1920;x+=96) c.fillRect(x,0,44,800);
@@ -84,7 +84,7 @@ FILMS['avant-apres']=function(outils){
     c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=8; c.beginPath(); c.roundRect(820,430,60,450,12); c.fill(); c.stroke(); c.beginPath(); c.roundRect(1700,620,50,260,12); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.beginPath(); c.roundRect(870,700,840,90,18); c.fill(); c.stroke();
     /* l'oreiller : par terre (avant), en place (après) */
-    const ox=960+(1-u)*-0, oy=650+(1-u)*270; c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; c.save(); c.translate(u<1?1000-40*(1-u):1000,oy); c.rotate((1-u)*.5); c.beginPath(); c.ellipse(0,0,100,46,0,0,7); c.fill(); c.stroke(); c.restore();
+    const ox=960+(1-u)*-0, oy=650+(1-u)*270; c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; c.save(); c.translate(1000,oy);  /* 1000 : par terre, loin du pied du lit */ c.rotate((1-u)*.5); c.beginPath(); c.ellipse(0,0,100,46,0,0,7); c.fill(); c.stroke(); c.restore();
     /* la couverture : en boule (avant), bien tirée (après) */
     c.fillStyle='#74c0fc'; c.strokeStyle='#1864ab'; c.lineWidth=7;
     if(u<1){ c.save(); c.globalAlpha=z*(1-u); c.beginPath(); c.moveTo(1150,700); c.quadraticCurveTo(1180,560,1320,600); c.quadraticCurveTo(1420,520,1500,640); c.quadraticCurveTo(1640,650,1620,780); c.quadraticCurveTo(1500,860,1400,780); c.quadraticCurveTo(1300,880,1200,790); c.closePath(); c.fill(); c.stroke();
