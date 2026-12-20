@@ -30507,5 +30507,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=reperes&microId=ps_temps_avant_apres&display=simple"
+ },
+ "margo-ms-chiffres-short": {
+  "fichier": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-short.mp4",
+  "poster": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-short-miniature.vignette.webp",
+  "titre": "Les chiffres dans le sable : les chiffres de 1 à 6 — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_chiffres&display=simple"
+ },
+ "margo-ms-meme-short": {
+  "fichier": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-short.mp4",
+  "poster": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/13-ms-meme/eleveai-maths-margo-ms-meme-short-miniature.vignette.webp",
+  "titre": "Les biscuits : le même nombre — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_meme&display=simple"
+ },
+ "margo-ms-comptine-apres": {
+  "fichier": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-paysage.mp4",
+  "poster": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-paysage-miniature.vignette.webp",
+  "titre": "Le grand toboggan : et après ? — Ti Margo — épisode 14 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_comptine_apres&display=simple"
+ },
+ "margo-ms-comptine-apres-short": {
+  "fichier": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-short.mp4",
+  "poster": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/14-ms-comptine-apres/eleveai-maths-margo-ms-comptine-apres-short-miniature.vignette.webp",
+  "titre": "La corde à sauter : et après ? — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_comptine_apres&display=simple"
+ },
+ "margo-ms-longueur-comparer": {
+  "fichier": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les cannes à pêche : plus long, plus court — Ti Margo — épisode 22 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_comparer&display=simple"
+ },
+ "margo-ms-pb-retrait-short": {
+  "fichier": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-short.mp4",
+  "poster": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/27-ms-pb-retrait/eleveai-maths-margo-ms-pb-retrait-short-miniature.vignette.webp",
+  "titre": "Les quilles : j'en enlève — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_retrait&display=simple"
+ },
+ "margo-ms-forme-poser-short": {
+  "fichier": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-short.mp4",
+  "poster": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-short-miniature.vignette.webp",
+  "titre": "La boîte à formes : tourne et pose — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_poser&display=simple"
+ },
+ "margo-ms-forme-assembler-short": {
+  "fichier": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-short.mp4",
+  "poster": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/34-ms-forme-assembler/eleveai-maths-margo-ms-forme-assembler-short-miniature.vignette.webp",
+  "titre": "La maison de papier : le puzzle — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_assembler&display=simple"
+ },
+ "margo-ms-cache": {
+  "fichier": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-paysage.mp4",
+  "poster": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-paysage-miniature.vignette.webp",
+  "titre": "Le rang du potager : ce qui manque — Ti Margo — épisode 36 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_cache&display=simple"
+ },
+ "margo-ms-cache-short": {
+  "fichier": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-short.mp4",
+  "poster": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/36-ms-cache/eleveai-maths-margo-ms-cache-short-miniature.vignette.webp",
+  "titre": "Les ballons de la kermesse : ce qui manque — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_cache&display=simple"
  }
 }
