@@ -60,7 +60,7 @@ FILMS['motif-memoire']=function(outils){
   /* le jeu */
   function livre(c,x,y,z,l){ if(z<=0) return; c.save(); c.globalAlpha=z; lueurPS(c,x,y,150,170,l); c.fillStyle='#e03131'; c.strokeStyle='#a61e1e'; c.lineWidth=7; c.beginPath(); c.roundRect(x-110,y-150,220,300,12); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(x+92,y-138,16,276); c.fillStyle='#ffe066'; c.beginPath(); c.arc(x,y-10,54,0,7); c.fill(); c.restore(); }
-  function drap(c,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(0,-420*(1-v)); c.translate(1380,0); c.scale(.847,1); c.translate(-1305,0);  /* le drap reste sur le stand (910 → 1850) */
+  function drap(c,u){ if(u<=0) return; const v=douxE(u); c.save(); c.translate(0,-420*(1-v)); c.translate(1380,0); c.scale(.775,1); c.translate(-1305,0);  /* le drap reste entre les poteaux (950 → 1810) */
     c.globalAlpha=Math.min(1,u*2); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=7;
     c.beginPath(); c.moveTo(780,360); c.quadraticCurveTo(1300,300,1820,360); c.lineTo(1860,770); c.quadraticCurveTo(1580,740,1300,775); c.quadraticCurveTo(1030,740,750,770); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='rgba(134,142,150,.35)'; c.lineWidth=5; for(const x of [980,1300,1620]){ c.beginPath(); c.moveTo(x,380); c.quadraticCurveTo(x+30,560,x-10,760); c.stroke(); } c.restore(); }
