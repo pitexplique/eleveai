@@ -3,10 +3,10 @@
    (cartable, pinceau, bouée, livre, ballon, panier, maison au cœur). La pince verte = aujourd'hui ; hier = le wagon d'avant, demain = le wagon d'après.
    Question : la pince sur le panier (samedi) ; quel wagon montre demain ? ballon, panier, maison → la maison, à droite. 12 s de silence. */
 FILMS['jours']=function(){
-  const WX=[960,1230,1500,1770,960,1230,1500], WY=[300,300,300,300,680,680,680], WW=250, WH=190, LX=715;
+  const WX=[960,1230,1500,1770,960,1230,1500], WY=[300,300,300,300,690,690,690], WW=250, WH=190, LX=715;
   const COUL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#4dabf7','#b197fc','#f783ac'], BORD=['#c92a2a','#d9480f','#e67700','#2b8a3e','#1864ab','#5f3dc4','#c2255c'];
   const K=kitMS({'00-accroche':9.498,'01-jours':17.556,'02-aujourdhui':9.101,'03-hier-demain':13.572,'04-question':12.866,'04b-reponse':16.758,'05-jeu':13.835},
-    {classe,salon:c=>{ chambreMS(c,{sol:640,fenetre:[640,50,330,280]}); canape(c); }},{'04-question':12.4});
+    {classe,salon:c=>{ chambreMS(c,{sol:640,fenetre:[80,40,300,250]}); canape(c); }}  /* relecture 4 : la fenêtre à gauche, au-dessus de Ti Margo, loin des bulles */,{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,jou,auj,hd]=K.t;
   const m0=K.m('00-accroche'), tTrain=m0('train'), tWag0=m0('wagons'), tChaque=m0('chaque');
   const m1=K.m('01-jours'), tJ=['lundi','mardi','mercredi','jeudi','vendredi','samedi'].map(w=>m1(w)).concat([m1('dimanche',1)]), tDim2=m1('dimanche',2), tRec=m1('recommence');
@@ -48,7 +48,7 @@ FILMS['jours']=function(){
       c.fillStyle='#e64980'; c.strokeStyle='#a61e4d'; c.beginPath(); c.moveTo(-22,44); c.bezierCurveTo(-56,18,-40,-6,-22,10); c.bezierCurveTo(-4,-6,12,18,-22,44); c.fill(); c.stroke(); } ];
   /* un wagon de papier : (x, y) = son centre ; l = la lueur dorée ; pale = halo pâle ; a = son opacité */
   function wagon(c,k,x,y,{l=0,pale=0,a=1,z=1}={}){ if(z<=0) return; c.save(); c.globalAlpha=a; const f=cc=>cc.roundRect(x-WW/2-8,y-WH/2-8,WW+16,WH+16+40,24);
-    if(l>0) lueurMS(c,x,y+10,WW*.8,WH*.85,l); if(pale>0) lueurMS(c,x,y+10,WW*.72,WH*.78,pale*.45); haloMS(c,f,pale,{pale:true}); c.translate(x,y); c.scale(z,z); c.lineJoin='round';
+    if(l>0) lueurMS(c,x,y+10,WW*.8,WH*.85,l); if(pale>0) lueurMS(c,x,y+10,WW*.78,WH*.84,pale);  /* relecture 4 : lueur dorée (le halo blanc ne se voyait pas sur le mur clair) */ c.translate(x,y); c.scale(z,z); c.lineJoin='round';
     c.fillStyle=COUL[k]; c.strokeStyle=BORD[k]; c.lineWidth=7; c.beginPath(); c.roundRect(-WW/2,-WH/2,WW,WH,18); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.beginPath(); c.roundRect(-WW/2+26,-WH/2+22,WW-52,WH-44,14); c.fill(); c.lineWidth=4; c.stroke();
     for(const d of [-1,1]){ c.fillStyle='#343a40'; c.beginPath(); c.arc(d*72,WH/2+14,30,0,7); c.fill(); c.fillStyle='#adb5bd'; c.beginPath(); c.arc(d*72,WH/2+14,11,0,7); c.fill(); }
@@ -96,17 +96,18 @@ FILMS['jours']=function(){
     /* la pince : dans la main, sur mercredi, puis vole sur samedi */
     if(T>=auj){ let x,y; const [ax,ay]=posP(2), [bx,by]=posP(5);
       if(T<q){ const u=entreE(T,tMets-.2,tPince+.4); if(u<=0){ const [hx,hy]=mainPxMS(); x=hx; y=hy+40; } else { const [hx,hy]=u<1?mainPxMS():[ax,ay]; [x,y]=volMA([hx,hy+40],[ax,ay],u,160); } }
-      else { const u=entreE(T,q+.3,q+1.6); [x,y]=volMA([ax,ay],[bx,by],u,120); }
+      else { /* relecture 4 : plus de pince qui vole seule ; elle s'efface sur la bouée et réapparaît sur le panier (un peu plus petite, sous le rail du haut) */
+        const uo=entreE(T,q+.2,q+.7), ui=entreE(T,q+.7,q+1.2); if(uo<1){ x=ax; y=ay; dev.save(); dev.globalAlpha=1-uo; } else { x=bx; y=by; dev.save(); dev.globalAlpha=ui; } }
       const lp=T<q?Math.max(luMS(T,tPince-.1,tPince+1.2)*.8,allume(T,tA2,.8)):(R?luMS(T,tIci-.4,tIci+1.2)*.85:luMS(T,tPq-.2,tPq+1.4)*.85);
-      pince(dev,x,y,{l:lp,s:T<tPince+.4&&T<q?.8+.2*entreE(T,tMets,tPince+.4):1}); }
+      pince(dev,x,y,{l:lp,s:T<q?(T<tPince+.4?.8+.2*entreE(T,tMets,tPince+.4):1):(x===bx?.8:1)}); if(T>=q) dev.restore(); }
     /* les flèches : hier = d'avant, demain = d'après */
     if(T>=hd&&T<q){ fleche(dev,[WX[2]-30,WY[2]+158],[WX[1]+30,WY[1]+158],entreE(T,tAv-.5,tAv+.4)*(1-entreE(T,tD1-.6,tD1-.2)),{h:-46});
       fleche(dev,[WX[2]+30,WY[2]+158],[WX[3]-30,WY[3]+158],entreE(T,tAp-.5,tAp+.4)*(1-entreE(T,tH2-.6,tH2-.2)),{h:-46}); }
-    if(R) fleche(dev,[WX[5]+30,WY[5]+150],[WX[6]-30,WY[6]+150],entreE(T,tApR-.5,tApR+.4),{h:-34});
+    if(R) fleche(dev,[WX[5]+30,WY[5]+152],[WX[6]-30,WY[6]+152],entreE(T,tApR-.5,tApR+.4),{h:-30});
     if(T<acc+6.2) ceintureMS(fond,1240,84,.9);
     K.nuit(T); }
 
-  miniMS(tAp+.6,'<span style="color:#2b8a3e">Hier</span>, aujourd\'hui, <span style="color:#d9480f">demain</span>',{x:600,w:1280,y:820,fs:80,bas:20,px:600,pw:1280});
+  miniMS(tJ[6]+.4,'<span style="color:#2b8a3e">Hier</span>, aujourd\'hui, <span style="color:#d9480f">demain</span>',{x:780,w:1110,y:20,fs:78,bas:20,px:600,pw:1280});  /* relecture 4 : titre en haut, au-dessus des wagons, rails libres */
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2;
       if(T<acc+1.4) g.salut(T-acc,1.5);
