@@ -3,7 +3,8 @@
    fraise, banane, fraise, banane, KIWI, banane ; trois étoiles : la 1re fraise (à gauche), la 2e banane (au milieu), le kiwi (à droite)
    → le kiwi ; une fraise prend sa place. Jeu : banane, pomme… sur une assiette. 12 s de silence. Ti Margo seul. */
 FILMS['intrus']=function(outils){
-  const YA=600, XA=k=>210+k*220, RA=88, YQ=660, XQ=k=>125+k*166, RQ=62, ETO=[0,3,4];
+  const TB=700;
+  const YA=TB-96, XA=k=>210+k*220, RA=88, YQ=TB-70, XQ=k=>125+k*166, RQ=62, ETO=[0,3,4];
   const ACC=['fraise','banane','fraise','banane'], QB=['fraise','banane','fraise','banane','kiwi','banane'];
   const DUR={'00-accroche':12.54,'01-question':14.037,'01b-reponse':16.355,'02-jeu':15.658};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
@@ -12,17 +13,16 @@ FILMS['intrus']=function(outils){
   const mr=m('01b-reponse'), tr=[mr('fraise',1),mr('banane',1),mr('fraise',2),mr('banane',2),mr('kiwi',1)], tKiwi=mr('kiwi',2), tIci=mr('ici'), tFraise=mr('fraise',3);
   const mj=m('02-jeu'), tAss=mj('assiette'), tj=[mj('banane',1),mj('pomme',1),mj('banane',2),mj('pomme',2)], tMange=mj('mangeles'), tBye=mj('bientot');
 
+  /* relecture 4 : la table monte (dessus à y 700) ; la brochette et l'assiette du jeu y sont posées, sur un long plat ; la fenêtre, petite, va à gauche, entre les étoiles */
   function decor(c){ /* la cuisine du goûter : le mur, la fenêtre, la table (derrière Ti Margo), le carrelage */
-    c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,1180); c.fillStyle='rgba(255,208,110,.22)'; for(let x=20;x<1080;x+=140) c.fillRect(x,0,70,1180);
-    c.save(); c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=8; c.beginPath(); c.roundRect(330,770,420,300,14); c.fill(); c.stroke(); c.beginPath(); c.rect(354,794,372,252); c.clip();
-    c.fillStyle='#bfe6fb'; c.fillRect(330,770,420,300); nuageMS(c,560,880,.6); c.fillStyle='#8fd07f'; c.beginPath(); c.ellipse(450,1050,220,70,0,Math.PI,0); c.fill(); c.restore(); c.fillStyle='#b9a27a'; c.fillRect(536,770,8,300);
-    c.fillStyle='#d8a468'; c.fillRect(0,1150,1080,90); c.fillStyle='#8a5a2b'; c.fillRect(0,1146,1080,8); c.fillRect(0,1236,1080,8); c.fillStyle='#b5793f'; for(const x of [60,1000]) c.fillRect(x-16,1244,32,200);
-    /* sur la table : un verre de jus à gauche, une coupe de fruits à droite (loin de Ti Margo) */
-    c.save(); c.fillStyle='rgba(208,235,255,.8)'; c.strokeStyle='#74a6c8'; c.lineWidth=5; c.beginPath(); c.moveTo(110,1030); c.lineTo(120,1150); c.lineTo(190,1150); c.lineTo(200,1030); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#ffa94d'; c.beginPath(); c.moveTo(114,1062); c.lineTo(120,1146); c.lineTo(190,1146); c.lineTo(196,1062); c.closePath(); c.fill(); c.restore();
-    pommeE(c,895,1078,40); pommeE(c,968,1084,36);
-    c.save(); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.moveTo(840,1100); c.quadraticCurveTo(930,1170,1020,1100); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,1240); c.fillStyle='rgba(255,208,110,.22)'; for(let x=20;x<1080;x+=140) c.fillRect(x,0,70,1240);
+    c.save(); c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=8; c.beginPath(); c.roundRect(200,385,320,115,14); c.fill(); c.stroke(); c.beginPath(); c.rect(220,403,280,79); c.clip();
+    c.fillStyle='#bfe6fb'; c.fillRect(200,385,320,115); nuageMS(c,330,440,.38); c.restore(); c.fillStyle='#b9a27a'; c.fillRect(356,385,8,115);
+    c.fillStyle='#d8a468'; c.fillRect(0,TB,1080,90); c.fillStyle='#8a5a2b'; c.fillRect(0,TB-4,1080,8); c.fillRect(0,TB+86,1080,8); c.fillStyle='#b5793f'; for(const x of [60,1000]) c.fillRect(x-16,TB+94,32,1240-TB-94);
     c.fillStyle='#e9ecef'; c.fillRect(0,1240,1080,680); c.strokeStyle='#ced4da'; c.lineWidth=4; for(let y=1300;y<1920;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=60;x<1080;x+=180){ c.beginPath(); c.moveTo(x,1240); c.lineTo(x,1920); c.stroke(); } }
+  /* le long plat de service, posé sur la table */
+  function plat(c){ c.save(); ombreMS(c,540,TB+8,500,14); c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=6; c.beginPath(); c.ellipse(540,TB-8,505,30,0,0,7); c.fill(); c.stroke();
+    c.strokeStyle='#d0ebff'; c.lineWidth=5; c.beginPath(); c.ellipse(540,TB-10,470,20,0,0,7); c.stroke(); c.restore(); }
 
   /* la pique en bois, de x0 à x1 */
   function pique(c,y,x0,x1){ c.save(); c.fillStyle='#e9c07a'; c.strokeStyle='#a0682e'; c.lineWidth=4; c.beginPath(); c.moveTo(x0,y); c.lineTo(x0+30,y-7); c.lineTo(x1,y-7); c.lineTo(x1,y+7); c.lineTo(x0+30,y+7); c.closePath(); c.fill(); c.stroke(); c.restore(); }
@@ -49,16 +49,16 @@ FILMS['intrus']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* le jeu : banane, pomme, banane, pomme sur une assiette */
-      const z=entreE(T,tAss-.5,tAss+.1); if(z>0){ fond.save(); fond.globalAlpha=z; ombreMS(fond,540,700,470,40); fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=7; fond.beginPath(); fond.ellipse(540,640,470,170,0,0,7); fond.fill(); fond.stroke();
-        fond.strokeStyle='#74c0fc'; fond.lineWidth=6; fond.beginPath(); fond.ellipse(540,640,420,140,0,0,7); fond.stroke(); fond.restore(); }
-      ['banane','pomme','banane','pomme'].forEach((n,k)=>{ const zz=zoom(T,tj[k]-.1,.35); const l=Math.max(dit(T,tj[k]),lueurMA(T,tMange-.4+k*.45,tMange+k*.45,.15)); morceau(fond,210+k*220,640,n==='pomme'?78:84,n,{z:zz,l}); });
+      const z=entreE(T,tAss-.5,tAss+.1); if(z>0){ fond.save(); fond.globalAlpha=z; ombreMS(fond,540,TB+6,480,16); fond.fillStyle='#fff'; fond.strokeStyle='#adb5bd'; fond.lineWidth=7; fond.beginPath(); fond.ellipse(540,TB-10,480,52,0,0,7); fond.fill(); fond.stroke();
+        fond.strokeStyle='#74c0fc'; fond.lineWidth=6; fond.beginPath(); fond.ellipse(540,TB-12,430,38,0,0,7); fond.stroke(); fond.restore(); }
+      ['banane','pomme','banane','pomme'].forEach((n,k)=>{ const zz=zoom(T,tj[k]-.1,.35); const l=Math.max(dit(T,tj[k]),lueurMA(T,tMange-.4+k*.45,tMange+k*.45,.15)); morceau(fond,210+k*220,TB-96,n==='pomme'?78:84,n,{z:zz,l}); });
       K.nuit(T); return; }
-    if(T<q){ const z0=entreE(T,tBroch-.5,tBroch+.1); if(z0>0){ fond.save(); fond.globalAlpha=z0; pique(fond,YA,40,1040); fond.restore(); }
+    if(T<q){ const z0=entreE(T,tBroch-.5,tBroch+.1); if(z0>0){ fond.save(); fond.globalAlpha=z0; plat(fond); pique(fond,YA,40,1040); fond.restore(); }
       ACC.forEach((n,k)=>morceau(fond,XA(k),YA,RA,n,{z:zoom(T,tBroch-.2+k*.15,.3),l:Math.max(dit(T,ta[k]),k<2?luMS(T,tRegle-.3,tRegle+1)*.6:0)}));
-      if(T<tBroch+2.5) ceintureMS(fond,540,300,.75);
+      if(T<tBroch+2.5) ceintureMS(fond,800,330,.75);
       K.nuit(T); return; }
     const R=T>=r, uS=R?douxE(entreE(T,tIci-.2,tFraise+.1)):0;
-    { const z0=entreE(T,tVoici-.5,tVoici+.1); if(z0>0){ fond.save(); fond.globalAlpha=z0; pique(fond,YQ,30,1050); fond.restore(); } }
+    { const z0=entreE(T,tVoici-.5,tVoici+.1); if(z0>0){ fond.save(); fond.globalAlpha=z0; plat(fond); pique(fond,YQ,30,1050); fond.restore(); } }
     QB.forEach((n,k)=>{ const z=zoom(T,tVoici-.2+k*.12,.3); let l=0, pa=0;
       if(!R){ if(k<2) l=dit(T,tq[k]); if(ETO.includes(k)) pa=luMS(T,tMontre-.3); }
       else { if(k<5) l=dit(T,tr[k]); if(k===4) l=Math.max(l,luMS(T,tr[4]+.4,tKiwi-.4)*.55,luMS(T,tKiwi-.3,tIci+.2)); }
