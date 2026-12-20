@@ -1684,6 +1684,9 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * coach PS, que la page /maternelle ouvre ; la recherche ne connaissait pas
      * la maternelle. Pas de profil PS/MS/GS dans la matrice : ce sont les
      * parents et les profs qui cherchent.
+     * 20/12 (mise en ligne n° 4) : + 6 vidéos PS (motifs, parcours, jour/nuit,
+     * avant/après) et les 10 premières de MOYENNE section (chiffres, même
+     * nombre, comptine, longueurs, retrait, formes, motif caché) au coach MS.
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
