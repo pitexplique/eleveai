@@ -3,7 +3,7 @@
    Question : toc, toc, bing ; cartes rouge (boîte, casserole) en haut, JAUNE (boîte, boîte, casserole) au milieu, bleue (casserole, casserole, boîte)
    en bas → la jaune. 12 s de silence. Aucun bruitage ajouté (la voix dit « toc », « bing »). */
 FILMS['sonore']=function(outils){
-  const SOLK=1500, BX=200, PX=885, YO=1330, CW=900, CH=224, CY=[345,605,865], CARTES=[['rouge',['B','P']],['jaune',['B','B','P']],['bleu',['P','P','B']]];
+  const SOLK=1500, BX=200, PX=862, YO=1330, CW=900, CH=224, CY=[345,605,865], CARTES=[['rouge',['B','P']],['jaune',['B','B','P']],['bleu',['P','P','B']]];
   const DUR={'00-accroche':16.714,'01-question':15.54,'01b-reponse':12.642,'02-jeu':14.927};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tCuisine=m0('cuisine'), tToc0=m0('toc',1), tBing0=m0('bing',1), tEcoute=m0('ecoute'), c0=[m0('toc',2),m0('bing',2),m0('toc',3),m0('bing',3)];
@@ -46,18 +46,26 @@ FILMS['sonore']=function(outils){
   /* un tabouret : le dessus en (x, yHaut) ; les pieds jusqu'au sol */
   function tabouret(c,x,yH){ c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; for(const d of [-1,1]){ c.beginPath(); c.moveTo(x+d*90,yH+20); c.lineTo(x+d*120,1640); c.lineTo(x+d*92,1640); c.lineTo(x+d*66,yH+20); c.closePath(); c.fill(); c.stroke(); }
     c.beginPath(); c.roundRect(x-110,yH+130,220,22,8); c.fill(); c.stroke(); c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(x-150,yH,300,34,12); c.fill(); c.stroke(); c.restore(); }
+  function etagere(c){ c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=6;
+    for(const x of [250,830]){ c.beginPath(); c.moveTo(x-16,490); c.lineTo(x+16,490); c.lineTo(x+16,540); c.lineTo(x-16,580); c.closePath(); c.fill(); c.stroke(); }
+    c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(160,466,760,26,8); c.fill(); c.stroke(); c.restore(); }
+  function tableJeu(c){ c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7;
+    for(const x of [130,906]){ c.beginPath(); c.roundRect(x,936,44,SOLK-936+10,8); c.fill(); c.stroke(); }
+    c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(80,898,920,44,12); c.fill(); c.stroke(); c.restore(); }
   function coup(T){ let best=null; for(const [t,k] of COUPS){ const d=T-t; if(d>-.55&&d<.35&&(!best||Math.abs(d)<Math.abs(best[0]))) best=[d,k]; } return best; }
   const lueurCoup=(T,k)=>Math.max(0,...COUPS.filter(x=>x[1]===k).map(([t])=>lueurMA(T,t-.05,t+.45,.12)));
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* la cuillère, la boîte, la casserole, en grand */
       const z1=zoom(T,tCuil-.2,.4), z2=zoom(T,tBoiteJ-.2,.4), z3=zoom(T,tCassJ-.2,.4), lb=Math.max(lueurMA(T,cj[0]-.1,cj[0]+.5),lueurMA(T,cj[1]-.1,cj[1]+.5)), lp=lueurMA(T,cj[2]-.1,cj[2]+.9);
-      if(z1>0){ fond.save(); fond.translate(540,420); fond.scale(z1,z1); cuillere(fond,-300,40,300,-40,1.5); fond.restore(); }
+      /* relecture 4 : la cuillère est posée sur une étagère, la boîte et la casserole sur la table de la cuisine */
+      etagere(fond); tableJeu(fond);
+      if(z1>0){ fond.save(); fond.translate(540,466); fond.scale(z1,z1); cuillere(fond,-300,-20,300,-45,1.5); fond.restore(); }
       if(z2>0){ fond.save(); fond.translate(290,900); fond.scale(z2,z2); boite(fond,0,0,330,lb); fond.restore(); }
       if(z3>0){ fond.save(); fond.translate(780,900); fond.scale(z3,z3); casserole(fond,0,0,360,lp); fond.restore(); }
       K.nuit(T); return; }
     /* la boîte et la casserole retournées, chacune sur un tabouret, de chaque côté de Ti Margo */
-    tabouret(fond,BX,YO); tabouret(fond,PX,YO); boite(fond,BX,YO,250,lueurCoup(T,'B')*.9); casserole(fond,PX,YO,300,lueurCoup(T,'P')*.9);
+    tabouret(fond,BX,YO); tabouret(fond,PX,YO); boite(fond,BX,YO,250,lueurCoup(T,'B')*.9); casserole(fond,PX,YO,290,lueurCoup(T,'P')*.9);  /* relecture 4 : le manche dans l'image */
     /* la cuillère, dans la main de Ti Margo */
     { const [hx,hy]=mainPxV(), c=coup(T); let tx=hx+70, ty=hy-190;
       if(c){ const [d,k]=c, [cx,cy]=CIBLE[k], lev=d<0?Math.sin(Math.PI*Math.min(1,-d/.55))*90:Math.min(1,d/.35)*70; tx=cx; ty=cy-lev; }
@@ -78,7 +86,7 @@ FILMS['sonore']=function(outils){
   /* la main qui tient la cuillère : au repos devant lui, ou au-dessus de l'objet frappé */
   function tient(P,T){ const c=coup(T); if(c){ const [d,k]=c, [mx,my]=MAIN[k]; versV(P,mx,my-(d<0?Math.sin(Math.PI*Math.min(1,-d/.55))*50:0)); P.regX=k==='B'?.3:-.3; P.tetX=k==='B'?.15:-.15; } else versV(P,650,1330); }
 
-  miniMSv(c0[0]+.3,'Toc, <span style="color:#e67700">bing</span> : un motif qui s’entend !',{y:215,fs:72,x:60,w:960});
+  miniMSv(c0[0]+.3,'Toc, <span style="color:#e67700">bing</span> :<br>un motif qui s’entend !',{y:215,fs:72,x:60,w:960});
   const f=K.film({ titre:'La cuisine en musique', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); placerV(540,0); scene.taille=.85;
       if(T>=jeu){ if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6); }
