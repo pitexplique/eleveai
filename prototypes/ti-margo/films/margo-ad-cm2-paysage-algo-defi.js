@@ -101,7 +101,7 @@ FILMS['algo-defi']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:64px!important;} #carte .q{font-size:46px!important;line-height:1.1;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:44px!important;line-height:1.08;} #carte .q{font-size:40px!important;line-height:1.1;margin-bottom:10px;} #carte .tete{font-size:48px;margin-bottom:6px;} #pause{font-size:46px;margin-top:6px;} #rebours{margin:8px 30px 2px;} #carte .choix .deux{display:inline-block;font-size:.6em;line-height:1.08;}'; /* corr-3 (20/12) : carte resserrée, « Mets pause » et la minuterie restent dans l'image */ document.head.append(css);
 
   const BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700', ROUGE='#c92a2a', CR='#f8f9fa';
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-120,0,1300,720); };
@@ -130,7 +130,7 @@ FILMS['algo-defi']=function(outils){
       if(!rep){ if(T>=n2('juste')) et(n2('juste'),[`quel programme`,`est juste${NBSP}?`],200,450,46,ROSE,{lueur:1,maxW:600}); }
       else { if(T>=p2('quinze')) et(p2('quinze'),T>=p2('trop')?`5 × 3 = 15 : trop${NBSP}!`:`5 × 3 = 15`,200,390,50,ROUGE,{fond:'#fff'});
         if(T>=p2('dix')) et(p2('dix'),T>=p2('pile')?`5 × 2 = 10 : pile${NBSP}!`:`5 × 2 = 10`,200,495,52,VERT,{lueur:T>=p2('pile'),fond:'#fff'});
-        if(T>=p2('quinze',2)) et(p2('quinze',2),`A : 3 × 5 = 15`,40,625,42,ROUGE,{maxW:310}); if(T>=p2('cent')) et(p2('cent'),`C : 10 × 10 = 100`,355,625,42,ROUGE,{maxW:320}); }
+        if(T>=p2('quinze',2)) et(p2('quinze',2),`A : 3 × 5 = 15`,200,590,42,ROUGE,{maxW:600}); if(T>=p2('cent')) et(p2('cent'),`C : 10 × 10 = 100`,200,670,42,ROUGE,{maxW:600}); }
     } else if(T>=q1){ const rep=T>=r1; /* question 1 : répète 2 fois (3 pas, demi-tour) */
       c.fillStyle='#fff9db'; c.fillRect(-120,0,640,720);
       repete(c,T,n1('fois'),-60,30,520,`répète 2 fois`,[[n1('avant'),`3 pas en avant`],[n1('demi-tour'),`demi‑tour`]],44);
@@ -161,10 +161,10 @@ FILMS['algo-defi']=function(outils){
   }
   const questions=[
     question('04-question','04b-reponse','A',[phraseE(`Zoé écrit${NBSP}: répète 2 fois, 3 pas en avant, puis un demi‑tour.`,[n1('Zoé'),n1('écrit'),n1('répète'),n1('deux'),n1('fois'),n1('trois'),n1('pas'),n1('en'),n1('avant'),n1('puis'),n1('un'),n1('demi-tour')]),phraseE(`Où finit le danseur${NBSP}?`,[n1('Où'),n1('finit'),n1('le'),n1('danseur')])],
-      [`à son point de départ`,`6${NBSP}pas devant`,`3${NBSP}pas devant`],
+      [`à${NBSP}son${NBSP}point de${NBSP}départ`,`6${NBSP}pas devant`,`3${NBSP}pas devant`],
       [phraseE(`3 pas, demi‑tour, 3 pas, demi‑tour${NBSP}:`,[p1('Trois'),p1('pas'),p1('demi-tour'),p1('trois',2),p1('pas',2),p1('demi-tour',2)]),phraseE(`il est revenu à sa place${NBSP}!`,[p1('il'),p1('est'),p1('revenu'),p1('à',2),p1('sa'),p1('place')])]),
     question('05-question','05b-reponse','B',[phraseE(`Zoé veut 10 sauts en tout, mais son programme dit${NBSP}:`,[n2('Zoé'),n2('veut'),n2('dix'),n2('sauts'),n2('en'),n2('tout'),n2('mais'),n2('son'),n2('programme'),n2('dit')]),phraseE(`répète 5 fois, 3 sauts.`,[n2('répète'),n2('cinq'),n2('fois'),n2('trois'),n2('sauts',2)]),phraseE(`Quel programme est juste${NBSP}?`,[n2('Quel'),n2('programme',2),n2('est'),n2('juste')])],
-      [`répète 3 fois, 5 sauts`,`répète 5 fois, 2 sauts`,`répète 10 fois, 10 sauts`],
+      [`répète${NBSP}3${NBSP}fois, 5${NBSP}sauts`,`répète${NBSP}5${NBSP}fois, 2${NBSP}sauts`,`répète${NBSP}10${NBSP}fois, 10${NBSP}sauts`],
       [phraseE(`5 × 3 = 15 sauts${NBSP}: trop${NBSP}!`,[p2('Cinq'),p2('fois'),p2('trois'),p2('quinze'),p2('quinze'),p2('trop')]),phraseE(`5 × 2 = 10 sauts, pile${NBSP}!`,[p2('cinq',2),p2('fois',2),p2('deux'),p2('dix'),p2('dix'),p2('sauts',2),p2('pile')])])
   ];
   miniPaysageE(outils,fin('00-accroche')-.3,'Trouve<br>le bug&nbsp;!');
