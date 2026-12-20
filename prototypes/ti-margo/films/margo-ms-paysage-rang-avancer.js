@@ -3,7 +3,7 @@
    Pierres : feuille, fleur, escargot, papillon, grenouille, oiseau. feuille +2 = escargot ; +1 = papillon ; −2 = fleur.
    Question : sur la fleur, j'avance de deux ; escargot à gauche, PAPILLON au milieu, grenouille à droite → le papillon. 12 s de silence. */
 FILMS['rang-avancer']=function(){
-  const SX=[300,600,900,1200,1500,1800], SY=938, DESS=['feuille','fleur','escargot','papillon','grenouille','oiseau'];
+  const SX=[255,545,835,1125,1415,1705], SY=938,   /* (20/12, relecture 4) la 6e pierre entière dans l'image */ DESS=['feuille','fleur','escargot','papillon','grenouille','oiseau'];
   const K=kitMS({'00-accroche':10.417,'01-avance':13.319,'02-recule':16.305,'03-question':12.38,'03b-reponse':13.36,'04-jeu':16.486},
     {ruisseau:decorRuisseau,chambre:decorChambre},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,avc,rec]=K.t;
@@ -30,7 +30,7 @@ FILMS['rang-avancer']=function(){
   function decorChambre(c){ chambreMS(c,{sol:600,fenetre:[1450,110,360,280]}); }
 
   /* ---------- une grosse pierre plate, son dessin sur le devant ---------- */
-  function pierre(c,i,{l=0,pale=0}={}){ const x=SX[i], y=SY, rx=136;
+  function pierre(c,i,{l=0,pale=0}={}){ const x=SX[i], y=SY, rx=128;
     const contour=cc=>{ cc.ellipse(x,y,rx,36,0,Math.PI,0); cc.lineTo(x+rx,y+58); cc.quadraticCurveTo(x,y+136,x-rx,y+58); cc.closePath(); };
     if(pale>0) lueurMS(c,x,y+30,rx*1.4,110,pale); if(l>0){ lueurMS(c,x,y+30,rx*1.4,110,l*.8); haloMS(c,contour,l*.9,{ep:20}); }
     c.save(); c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); contour(c); c.fill(); c.stroke();
@@ -52,7 +52,7 @@ FILMS['rang-avancer']=function(){
   function dessiner(T){
     if(T>=j){ K.debut('chambre'); const C=['#e03131','#1c7ed6','#fab005','#2f9e44','#f76707','#7950f2'];
       for(let k=0;k<6;k++){ const z=entreE(T,tCoussins-.6+k*.15,tCoussins+k*.15); if(z<=0) continue; const l=k===0?luMS(T,tPremJ-.3,tDeuxJ-.4)*.9:k===2?luMS(T,tDeuxJ-.3,tUnJ-.4)*.9:k===1?luMS(T,tUnJ-.3,tBye)*.9:0;
-        fond.save(); fond.globalAlpha=z; coussinMA(fond,640+k*215,860,190,C[k],{lueur:l}); fond.restore(); }
+        fond.save(); fond.globalAlpha=z; coussinMA(fond,720+k*210,860,180,C[k],{lueur:l}); fond.restore(); }
       K.nuit(T); return; }
     K.debut('ruisseau'); const R=T>=r, Q=T>=q, {pierre:ici}=ouEst(T);
     for(let i=0;i<6;i++){ let l=0, pale=0;
@@ -66,7 +66,7 @@ FILMS['rang-avancer']=function(){
     if(T<acc+4) ceintureMS(fond,1100,700,.7);
     K.nuit(T); }
 
-  miniMS(tDeux1+.4,'J\'avance de <span style="color:#e8590c">deux</span> !',{x:560,w:1320,y:24,fs:96,bas:830,px:560,pw:1320});
+  miniMS(tDeux1+.4,'J\'avance de <span style="color:#e8590c">deux</span> !',{x:560,w:1320,y:24,fs:96,bas:786,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); const o=ouEst(T), dans=T<j;
       scene.x=X_MS(dans?o.p:225); scene.y=dans?H_MS(o.h):0; scene.ry=.2; dessiner(T); const saute=dans&&o.h>1;
