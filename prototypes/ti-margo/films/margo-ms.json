@@ -18,6 +18,14 @@
     "comptine-apres": "14",
     "un-de-plus": "15",
     "composer": "16",
-    "decomposer": "17"
+    "decomposer": "17",
+    "premier-dernier": "18",
+    "rang-compter": "19",
+    "rang-bande": "20",
+    "rang-avancer": "21",
+    "longueur-comparer": "22",
+    "longueur-groupes": "23",
+    "longueur-ranger": "24",
+    "masse-balance": "25"
   }
 }

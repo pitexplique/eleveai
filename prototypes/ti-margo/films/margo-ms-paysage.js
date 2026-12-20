@@ -177,3 +177,38 @@ function mainMS(c,x,yBas,s,n,manche='#4dabf7',{droite=true,lueur=0,index=false}=
   c.beginPath(); c.roundRect(-40,-86,80,80,[24,24,28,28]); c.fill(); c.stroke();
   c.lineWidth=3; D.forEach(([dx,dy],i)=>{ if(i===0) return; c.beginPath(); c.roundRect(dx-9,-84,18,32,9); c.fillStyle='#e6b06a'; c.fill(); c.stroke(); });
   c.fillStyle=peau; c.lineWidth=4; c.beginPath(); c.ellipse(-30,-30,13,22,-.5,0,7); c.fill(); c.stroke(); c.restore(); }
+
+/* ---------- lot 3 (20/12) : un enfant debout DE PROFIL, en grand (≈ 380 px à s = 1) : (x, yBas) = les pieds ; dir = 1 regarde à droite, −1 à gauche.
+   coul = le tee-shirt ou le manteau ; bonnet = sa couleur (ou rien) ; pas = il marche ; glace = il tient un cornet ; l = la lueur ---------- */
+function enfantMS(c,x,yBas,s,{coul='#e03131',bonnet=null,dir=-1,l=0,pas=0,T=0,k=0,pantalon='#3b5bdb',glace=0,maillot=false}={}){
+  if(l>0) lueurMS(c,x,yBas-190*s,150*s,230*s,l);
+  const PEAU=['#f1c27d','#8d5524','#e0ac69','#c68642','#f5d0a9'][k%5], CHEV=['#7a4a2a','#212529','#a0522d','#343a40','#c98a1a'][k%5], ph=pas?Math.sin(T*9+k*1.3):0;
+  c.save(); c.translate(x,yBas); c.scale(s*dir,s); c.lineJoin='round'; c.lineCap='round';
+  /* les jambes : celle de derrière plus sombre */
+  [[-ph,true],[ph,false]].forEach(([sw,der])=>{ c.save(); c.translate(0,-120); c.rotate(sw*.4); c.fillStyle=maillot?PEAU:pantalon; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=5;
+    c.beginPath(); c.roundRect(-19,0,38,106,14); c.fill(); c.stroke(); c.fillStyle=maillot?'#fff':'#343a40'; c.strokeStyle='#343a40'; c.beginPath(); c.ellipse(12,108,32,15,0,0,7); c.fill(); c.stroke();
+    if(der){ c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.roundRect(-19,0,38,106,14); c.fill(); } c.restore(); });
+  if(maillot){ c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-44,-150,88,40,10); c.fill(); }
+  /* le buste */
+  c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=6; c.beginPath(); c.roundRect(-46,-248,92,142,[32,32,14,14]); c.fill(); c.stroke();
+  /* la tête : le nez d'abord (la tête le recouvre à moitié), l'oreille, l'œil, la joue, le sourire */
+  c.fillStyle=PEAU; c.strokeStyle='#6b432a'; c.lineWidth=5; c.beginPath(); c.ellipse(58,-292,13,11,0,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(0,-302,60,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(-12,-298,12,17,0,0,7); c.fill(); c.stroke();
+  c.fillStyle='rgba(235,110,90,.35)'; c.beginPath(); c.arc(26,-280,13,0,7); c.fill();
+  c.fillStyle='#212529'; c.beginPath(); c.arc(32,-310,7.5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(34,-312,2.5,0,7); c.fill();
+  c.strokeStyle='#7a2f25'; c.lineWidth=5; c.beginPath(); c.arc(36,-282,13,.25,1.5); c.stroke();
+  if(bonnet){ c.fillStyle=bonnet; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=5; c.beginPath(); c.arc(0,-314,64,Math.PI,0); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(-68,-330,136,30,13); c.fill(); c.stroke(); c.strokeStyle='rgba(255,255,255,.55)'; c.lineWidth=5; for(const d of [-36,-12,12,36]){ c.beginPath(); c.moveTo(d,-326); c.lineTo(d,-304); c.stroke(); }
+    c.fillStyle='#fff'; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.beginPath(); c.arc(-6,-382,21,0,7); c.fill(); c.stroke(); }
+  else { c.fillStyle=CHEV; c.beginPath(); c.arc(0,-304,63,Math.PI*.82,Math.PI*1.92); c.quadraticCurveTo(14,-328,-18,-300); c.quadraticCurveTo(-40,-282,-58,-270); c.closePath(); c.fill(); }
+  /* le bras de devant : le long du corps, ou levé avec un cornet */
+  const hx=glace?50:24, hy=glace?-186:-138; c.strokeStyle=coul; c.lineWidth=28; c.beginPath(); c.moveTo(4,-228); c.quadraticCurveTo(14,-170,hx,hy); c.stroke();
+  c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=3; c.beginPath(); c.moveTo(-10,-222); c.quadraticCurveTo(0,-170,hx-12,hy+4); c.stroke();
+  if(glace) glaceMS(c,hx+6,hy-22,1);
+  c.fillStyle=PEAU; c.strokeStyle='#6b432a'; c.lineWidth=4; c.beginPath(); c.arc(hx,hy,15,0,7); c.fill(); c.stroke(); c.restore(); }
+/* un cornet de glace : (x, y) = le haut du cornet */
+function glaceMS(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.fillStyle='#e9b872'; c.strokeStyle='#a0682e'; c.lineWidth=4;
+  c.beginPath(); c.moveTo(-24,0); c.lineTo(24,0); c.lineTo(0,62); c.closePath(); c.fill(); c.stroke(); c.lineWidth=2; for(const d of [-10,4]){ c.beginPath(); c.moveTo(d,0); c.lineTo(d+14,26); c.stroke(); }
+  c.fillStyle='#ffa8c5'; c.strokeStyle='#d6336c'; c.lineWidth=4; c.beginPath(); c.arc(0,-14,27,Math.PI*.9,Math.PI*2.1); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle='#fff'; c.beginPath(); c.arc(-8,-24,6,0,7); c.fill(); c.restore(); }
