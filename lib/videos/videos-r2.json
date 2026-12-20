@@ -31155,5 +31155,23 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=duree&microId=duree_lire&display=simple"
+ },
+ "margo-ms-autant-short": {
+  "fichier": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-short.mp4",
+  "poster": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-short-miniature.vignette.webp",
+  "titre": "Les parapluies de la sortie : autant que — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_autant&display=simple"
+ },
+ "margo-ms-voir-short": {
+  "fichier": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-short.mp4",
+  "poster": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/05-ms-voir/eleveai-maths-margo-ms-voir-short-miniature.vignette.webp",
+  "titre": "La coccinelle du potager : d'un coup d'œil — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_voir&display=simple"
  }
 }
