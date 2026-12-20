@@ -3,9 +3,12 @@
    Ti Margo en short et chapeau, à l'ombre, la balançoire). Aucun mois n'est dit. Question : trois images, bleue (la neige), jaune (la plage),
    verte (le pré en fleurs) ; laquelle montre l'hiver ? → la bleue, à gauche. 12 s de silence. */
 FILMS['saisons']=function(){
-  const AX=760, AY=920, CX=[800,1220,1640], CY=540, CW=380, CH=460;
-  const BR=[[AX,AY-380,520,300,34],[AX,AY-400,610,170,30],[AX,AY-410,760,120,32],[AX,AY-400,930,180,30],[AX,AY-390,1060,320,28],[AX+20,AY-430,1180,455,30]];
-  const FEU=[[560,300,150],[700,200,170],[870,190,170],[1000,310,150],[620,420,130],[880,420,150],[760,330,170],[470,380,100]];
+  const _AX0=760, AX=840, AY=920,  /* relecture 4 : AX 760 → 840, le feuillage loin de la main de Ti Margo */
+   CX=[800,1220,1640], CY=540, CW=380, CH=460;
+  /* relecture 4 : les branches partent du tronc à des hauteurs différentes, et deux petites branches partent des grandes (plus d'éventail) */
+  const BR=[[AX-24,AY-250,AX-270,AY-500,32],[AX+24,AY-310,AX+250,AY-530,30],[AX+30,AY-380,AX+420,AY-460,28],[AX-10,AY-395,AX-120,AY-660,28],[AX+10,AY-395,AX+120,AY-690,28],
+    [AX-150,AY-385,AX-210,AY-600,18],[AX+140,AY-430,AX+215,AY-650,18]];
+  const FEU=[[560,300,150],[700,200,170],[870,190,170],[1000,310,150],[620,420,130],[880,420,150],[760,330,170],[550,380,100]].map(([x,y,r])=>[x+AX-_AX0,y,r]);
   const K=kitMS({'00-accroche':9.391,'01-hiver':11.505,'02-ete':10.881,'03-question':9.35,'03b-reponse':14.621,'04-jeu':15.705},
     {printemps:c=>jardin(c,'printemps'),hiver:c=>jardin(c,'hiver'),ete:c=>jardin(c,'ete'),pre,chambre},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,hiv,ete]=K.t;
@@ -40,14 +43,14 @@ FILMS['saisons']=function(){
       c.fillStyle='rgba(255,255,255,.18)'; for(const [x,y,rr] of FEU){ c.beginPath(); c.arc(x-rr*.3,y-rr*.3,rr*.4,0,7); c.fill(); }
       if(etat==='printemps'){ c.fillStyle='#fff'; for(let k=0;k<26;k++){ const [x,y,rr]=FEU[k%8], a=k*2.4; c.beginPath(); c.arc(x+Math.cos(a)*rr*.7,y+Math.sin(a)*rr*.7,9,0,7); c.fill(); } } }
     /* la balançoire, pendue à la branche de droite */
-    c.strokeStyle='#6b4a2b'; c.lineWidth=7; for(const x of [1030,1140]){ c.beginPath(); c.moveTo(x,465-(x-1030)*.06); c.lineTo(x,780); c.stroke(); }
-    c.fillStyle='#e8590c'; c.strokeStyle='#9c3606'; c.lineWidth=6; c.beginPath(); c.roundRect(1000,774,170,28,8); c.fill(); c.stroke(); c.restore(); }
+    c.strokeStyle='#6b4a2b'; c.lineWidth=7; for(const x of [1110,1220]){ c.beginPath(); c.moveTo(x,465-(x-1110)*.06); c.lineTo(x,780); c.stroke(); }
+    c.fillStyle='#e8590c'; c.strokeStyle='#9c3606'; c.lineWidth=6; c.beginPath(); c.roundRect(1080,774,170,28,8); c.fill(); c.stroke(); c.restore(); }
   function maison(c,neige){ c.save(); c.lineJoin='round'; c.fillStyle='#ffe8cc'; c.strokeStyle='#8a6a42'; c.lineWidth=7; c.beginPath(); c.rect(1430,560,420,360); c.fill(); c.stroke();
     c.fillStyle='#c92a2a'; c.beginPath(); c.moveTo(1400,570); c.lineTo(1640,380); c.lineTo(1880,570); c.closePath(); c.fill(); c.stroke();
     if(neige){ c.fillStyle='#fff'; c.beginPath(); c.moveTo(1396,576); c.lineTo(1640,374); c.lineTo(1884,576); c.lineTo(1860,556); c.lineTo(1640,400); c.lineTo(1420,556); c.closePath(); c.fill(); }
     c.fillStyle='#a5d8ff'; c.beginPath(); c.roundRect(1480,620,130,110,8); c.fill(); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(1690,700,110,220,8); c.fill(); c.stroke(); c.restore(); }
   function jardin(c,etat){ const ciel={hiver:['#9fb3c8','#dfe7ef'],ete:['#339af0','#a5d8ff'],printemps:['#74c0fc','#d0ebff']}[etat], g=c.createLinearGradient(0,0,0,860); g.addColorStop(0,ciel[0]); g.addColorStop(1,ciel[1]); c.fillStyle=g; c.fillRect(0,0,1920,860);
-    if(etat==='ete'){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(1660,150,150,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(1660,150,105,0,7); c.fill(); }
+    if(etat==='ete'){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(1660,190,120,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(1660,190,86,0,7); c.fill();  /* relecture 4 : le soleil entier, loin du bord */ }
     else if(etat==='hiver'){ nuageMS(c,1550,140,1.1,'#eef2f6'); nuageMS(c,1250,90,.8,'#eef2f6'); }
     else { nuageMS(c,1330,110,.8); }
     c.fillStyle=etat==='hiver'?'#f8f9fa':'#8ce99a'; c.fillRect(0,840,1920,240); c.fillStyle=etat==='hiver'?'#e9eef3':'#69db7c'; c.beginPath(); c.ellipse(960,1080,1300,170,0,Math.PI,0); c.fill();
@@ -86,13 +89,16 @@ FILMS['saisons']=function(){
     c.fillStyle='#fff'; c.beginPath(); c.roundRect(-88,-6,176,34,14); c.fill(); c.stroke(); c.beginPath(); c.arc(0,-88,22,0,7); c.fill(); c.stroke(); c.restore(); }
   function chapeau2(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle='#f3d36b'; c.strokeStyle='#a5791d'; c.lineWidth=5; c.beginPath(); c.ellipse(0,0,130,30,0,0,7); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(-60,-4); c.quadraticCurveTo(-60,-80,0,-80); c.quadraticCurveTo(60,-80,60,-4); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.fillRect(-60,-30,120,18); c.restore(); }
+  function portemanteau(c,x){ c.save(); c.lineJoin='round'; c.lineCap='round'; c.strokeStyle='#5c3a1e'; c.lineWidth=26; c.beginPath(); c.moveTo(x,960); c.lineTo(x,640); c.stroke(); c.strokeStyle='#8a5a2b'; c.lineWidth=16; c.stroke();
+    c.strokeStyle='#5c3a1e'; c.lineWidth=12; for(const d of [-1,1]){ c.beginPath(); c.moveTo(x,930); c.lineTo(x+d*80,968); c.stroke(); c.beginPath(); c.moveTo(x,655); c.quadraticCurveTo(x+d*46,646,x+d*52,620); c.stroke(); }
+    c.fillStyle='#8a5a2b'; c.beginPath(); c.arc(x,632,16,0,7); c.fill(); c.restore(); }
   function teeshirt(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,-90); c.quadraticCurveTo(0,-70,40,-90); c.lineTo(110,-50); c.lineTo(80,0); c.lineTo(60,-14); c.lineTo(60,90); c.lineTo(-60,90); c.lineTo(-60,-14); c.lineTo(-80,0); c.lineTo(-110,-50); c.closePath(); c.fill(); c.stroke(); c.restore(); }
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
       const zf=zoom(T,tFroidJ-.2,.35), zc=zoom(T,tChaudJ-.2,.35), lh=luMS(T,tHab-.3,tBye);
-      if(zf>0){ lueurMS(fond,830,790,270,220,Math.max(luMS(T,tFroidJ-.2,tChaudJ+.4),lh*.6)); bonnet2(fond,740,820,1.5*zf); echarpeMA(fond,960,660,2.1*zf); }
-      if(zc>0){ lueurMS(fond,1620,790,280,220,Math.max(luMS(T,tChaudJ-.2,tChaudJ+1.4),lh*.6)); teeshirt(fond,1520,830,1.4*zc); chapeau2(fond,1760,700,1.15*zc); }
+      if(zf>0){ lueurMS(fond,830,790,270,220,Math.max(luMS(T,tFroidJ-.2,tChaudJ+.4),lh*.6)); bonnet2(fond,740,820,1.5*zf); portemanteau(fond,990); echarpeMA(fond,990,668,1.4*zf); }  /* relecture 4 : l'écharpe pendue au portemanteau */
+      if(zc>0){ lueurMS(fond,1620,790,280,220,Math.max(luMS(T,tChaudJ-.2,tChaudJ+1.4),lh*.6)); teeshirt(fond,1520,830,1.4*zc); chapeau2(fond,1748,700,1.15*zc); }
       K.nuit(T); return; }
     if(T>=q){ K.debut('pre'); const R=T>=r;
       for(let k=0;k<3;k++){ const z=zoom(T,q+.3+k*.2,.3); if(z<=0) continue; let l=0, pale=!R?luMS(T,tMontre-.3)*.9:0;
