@@ -33,12 +33,12 @@ FILMS['depart']=function(outils){
     c.beginPath(); c.ellipse(-2,-46,36,30,0,0,7); c.fill(); c.stroke();
     c.save(); c.translate(6,-108); c.rotate(vol?.5:.28); c.beginPath(); c.ellipse(0,0,40,66,0,0,7); c.fill(); c.stroke(); c.fillStyle=V; c.beginPath(); c.ellipse(16,10,22,46,0,0,7); c.fill();
     c.fillStyle=P; c.beginPath(); c.moveTo(4,22); c.quadraticCurveTo(22,40,40,22); c.stroke(); c.fillStyle='#e0a370'; c.beginPath(); c.arc(24,12,13,0,7); c.fill(); c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.arc(29,9,2.8,0,7); c.fill(); c.restore();
-    const bras=salut?[[30,-130],[62,-196+Math.sin(T*10)*10]]:[[30,-130],[58,-104]]; c.strokeStyle=B; c.lineWidth=13; c.beginPath(); c.moveTo(...bras[0]); c.lineTo(...bras[1]); c.stroke(); c.strokeStyle=P; c.lineWidth=7; c.stroke();
+    const bras=salut?[[30,-130],[96,-150+Math.sin(T*10)*8]]:[[30,-130],[58,-104]];
     c.save(); c.translate(42,-176); c.fillStyle=P; c.strokeStyle=B; c.lineWidth=4;
     for(const [a,d] of [[-.5,-6],[-.25,8]]){ c.save(); c.translate(d,-20); c.rotate(a); c.beginPath(); c.ellipse(0,-30,11,30,0,0,7); c.fill(); c.stroke(); c.fillStyle='#ffc9c9'; c.beginPath(); c.ellipse(0,-30,5,20,0,0,7); c.fill(); c.fillStyle=P; c.restore(); }
     c.beginPath(); c.ellipse(0,0,28,24,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(30,8,22,14,.2,0,7); c.fill(); c.stroke();
     c.fillStyle='#212529'; c.beginPath(); c.ellipse(50,4,5,4,0,0,7); c.fill(); c.beginPath(); c.arc(10,-6,5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(11.5,-7.5,1.8,0,7); c.fill();
-    c.strokeStyle=B; c.lineWidth=3; c.beginPath(); c.arc(36,14,8,.2,1.6); c.stroke(); c.restore(); c.restore(); }
+    c.strokeStyle=B; c.lineWidth=3; c.beginPath(); c.arc(36,14,8,.2,1.6); c.stroke(); c.restore(); c.lineCap='round'; c.strokeStyle=B; c.lineWidth=13; c.beginPath(); c.moveTo(...bras[0]); c.lineTo(...bras[1]); c.stroke(); c.strokeStyle=P; c.lineWidth=7; c.stroke(); c.restore(); }
   /* trois petits arcs en haut : le nombre de bonds ; faits = déjà comptés */
   function troisArcsKG(c,t,T,faits,l=0){ for(let k=0;k<3;k++){ const x=290+k*170; if(T<t+k*.22) continue; if(l>0) haloCT(c,x+70,84,82,50,l); flecheCT(c,x,x+144,110,k<faits?1:entreE(T,t+k*.22,t+.3+k*.22),{h:40,coul:k<faits?ORA:'#adb5bd'}); } }
   const rocherSvg=n=>nbSvgCT('<ellipse cx="62" cy="58" rx="56" ry="26" fill="#868e96" stroke="#495057" stroke-width="4"/><ellipse cx="62" cy="48" rx="54" ry="24" fill="#ced4da" stroke="#495057" stroke-width="4"/>',n,62,64,124,92,'#212529',46);
