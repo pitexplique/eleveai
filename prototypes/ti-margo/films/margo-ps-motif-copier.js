@@ -71,7 +71,7 @@ FILMS['motif-copier']=function(outils){
         else if(enR) l=Math.max(i===2?luPS(T,tDern-.3,tRoseR-.2):0,luPS(T,tPr[i]-.15,tPr[i]+.5)*.9,luPS(T,tMemeR-.3));
         else l=luPS(T,tHautQ-.3,tHautQ+1.3)*.6;
         fanion(fond,XS[i],FH,co,l); });
-      if(!enQ){ panier(fond); const pose=[tRo2,tVe2];
+      if(!enQ){ if(!window.MINI) panier(fond);   /* miniature : pas de panier sous le badge « Dessin animé » */ const pose=[tRo2,tVe2];
         ['rose','vert'].forEach((co,i)=>{ const u=entreE(T,pose[i]-.8,pose[i]+.05); if(u>0) vole(fond,PB,[XS[i],FB],u,co); });
         if(T<acc+3.5) ceinturePS(fond,540,860,.8); }
       else { const sien=['rose','vert'];
