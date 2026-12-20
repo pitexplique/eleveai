@@ -2,7 +2,7 @@
    La caserne : deux camions garés, un rentre, puis un autre → deux, trois, quatre. Question : trois garés, trois autres rentrent ;
    cartes à points verte (5) à gauche, orange (4) au milieu, VIOLETTE (6) à droite → la violette. 12 s de silence. */
 FILMS['pb-tout']=function(outils){
-  const YA=440, YB=720, XA=[280,800], QA=420, QB=650, XQ=[190,540,890], CX=[200,540,880], CY=900, CS=190;
+  const YA=440, YB=720, XA=[280,800], QA=420, QB=650, XQ=[200,540,880], WQ=290, CX=[200,540,880], CY=900, CS=190;
   const DUR={'00-accroche':20.137,'01-question':11.95,'01b-reponse':18.179,'02-jeu':14.289};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
   const m0=m('00-accroche'), tCaserne=m0('caserne'), tDeux=m0('deux',1), tGares=m0('gares'), tRentre=m0('rentre'), tE1=m0('encore',1), tDeux2=m0('deux',2),
@@ -59,9 +59,9 @@ FILMS['pb-tout']=function(outils){
     const R=T>=r;
     /* trois garés ; trois autres rentrent, l'un après l'autre */
     const lg=!R?luMS(T,tTroisQ-.3,tTrois2Q-.3)*.8:Math.max(luMS(T,tTroisR-.3,E[0]-.3)*.9,luMS(T,tToutR-.4)*.7);
-    for(const x of XQ) camion(fond,x,QA,310,{l:lg});
+    for(const x of XQ) camion(fond,x,QA,WQ,{l:lg});   /* relecture 4 : un peu plus petits, ≥ 18 px du cadre du garage */
     XQ.forEach((x,k)=>{ const a=tRentrent-.9+k*.7, l=!R?luMS(T,tTrois2Q-.3,tCombien)*.7:Math.max(luMS(T,E[k]-.3,(E[k+1]||tToutR)-.4)*.9,luMS(T,tToutR-.4)*.7);
-      rentre(fond,x,QB,310,T,a,a+1.3,l); });
+      rentre(fond,x,QB,WQ,T,a,a+1.3,l); });
     for(const k of [0,1,2]) if(R&&T>=E[k]-.2&&T<E[k]+1) mainMA(dev,XQ[k]+40,QB-20,1,1);
     [['vert',5],['orange',4],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===2?luMS(T,tViolette-.3):0;
       const zc=R?1:entreE(T,tRentrent+1.85,tRentrent+2.35); if(zc<=0) return; fond.save(); fond.globalAlpha=zc;   /* les cartes arrivent quand les camions sont rentrés */
