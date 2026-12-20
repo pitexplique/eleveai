@@ -88,13 +88,13 @@ FILMS['reperage-defi']=function(outils){
       if(T>=tm){ c.strokeStyle='rgba(255,212,59,.9)'; c.lineWidth=6; c.setLineDash([14,10]); c.beginPath(); c.moveTo(OX,B[1]); c.lineTo(OX+6.3*S,B[1]); c.stroke(); c.setLineDash([]); }
       flecheSR106(c,B[0],B[1]-34,H[0]-6,H[1]-34,ORANGE,pr(T,t4));
       trouSR106(c,...H,70); const kb=pr(T,td,1); if(kb<1) balleSR106(c,B[0]+(H[0]-B[0])*kb,B[1]);
-      if(!rep){ et(mq('balle'),`balle (1${NBSP};${NBSP}2)`,B[0],B[1]-52,32,BLEU,{fond:'#fff'}); et(mq('trou'),`trou (5${NBSP};${NBSP}2)`,H[0],H[1]-52,32,ROUGE,{fond:'#fff'});
+      if(!rep){ et(mq('balle'),`balle (1${NBSP};${NBSP}2)`,B[0]+56,B[1]+58,32,BLEU,{fond:'#fff'}); et(mq('trou'),`trou (5${NBSP};${NBSP}2)`,H[0]+12,H[1]+58,32,ROUGE,{fond:'#fff'}); /* corr-3 (20/12) : sous les points, loin de la graduation 3 et du drapeau */
         et(mq('déplacement'),`quel déplacement${NBSP}?`,528,672,46,ROSE,{lueur:1,maxW:1000}); }
       else { et(tm,'même 2e nombre : même hauteur',528,48,38,VERT,{maxW:1000}); if(T>=t5) et(t5,'5 − 1 = 4 →',528,672,46,ORANGE,{lueur:1,maxW:1000});
         if(T>=td) et(td,`dans le trou${NBSP}!`,H[0],H[1]-150,36,ROSE,{fond:'#fff',maxW:400}); }
       tab.maj(); return; }
     const N=pt(5,6); trouSR106(c,...H,70); trouSR106(c,...N,70,'#fab005');
-    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(mc('suivant'),['le trou suivant',`(5${NBSP};${NBSP}6)`],N[0]+185,N[1]+40,30,BLEU,{fond:'#fff',maxW:230});
+    et(com,`À toi${NBSP}!`,528,48,56,ORANGE); et(mc('suivant'),['le trou suivant',`(5${NBSP};${NBSP}6)`],N[0]+225,N[1]+40,30,BLEU,{fond:'#fff',maxW:230}); /* corr-3 : loin du bout des lignes de la grille */
     et(mc('déplacement'),`quel déplacement depuis (5${NBSP};${NBSP}2)${NBSP}?`,528,672,38,ROSE,{lueur:1,maxW:1000});
     tab.maj();
   }
