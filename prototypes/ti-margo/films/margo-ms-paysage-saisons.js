@@ -51,7 +51,7 @@ FILMS['saisons']=function(){
     c.fillStyle='#a5d8ff'; c.beginPath(); c.roundRect(1480,620,130,110,8); c.fill(); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(1690,700,110,220,8); c.fill(); c.stroke(); c.restore(); }
   function jardin(c,etat){ const ciel={hiver:['#9fb3c8','#dfe7ef'],ete:['#339af0','#a5d8ff'],printemps:['#74c0fc','#d0ebff']}[etat], g=c.createLinearGradient(0,0,0,860); g.addColorStop(0,ciel[0]); g.addColorStop(1,ciel[1]); c.fillStyle=g; c.fillRect(0,0,1920,860);
     if(etat==='ete'){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(1660,190,120,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(1660,190,86,0,7); c.fill();  /* relecture 4 : le soleil entier, loin du bord */ }
-    else if(etat==='hiver'){ nuageMS(c,1550,140,1.1,'#eef2f6'); nuageMS(c,1250,90,.8,'#eef2f6'); }
+    else if(etat==='hiver'){ nuageMS(c,1550,112,.9,'#eef2f6'); nuageMS(c,1250,90,.8,'#eef2f6'); }
     else { nuageMS(c,1330,110,.8); }
     c.fillStyle=etat==='hiver'?'#f8f9fa':'#8ce99a'; c.fillRect(0,840,1920,240); c.fillStyle=etat==='hiver'?'#e9eef3':'#69db7c'; c.beginPath(); c.ellipse(960,1080,1300,170,0,Math.PI,0); c.fill();
     if(etat!=='hiver') for(let k=0;k<18;k++){ const x=1240+(k*97)%660, y=960+(k*53)%100; c.fillStyle=['#ff8787','#ffd43b','#fff'][k%3]; for(let i=0;i<5;i++){ c.beginPath(); c.arc(x+Math.cos(i*1.26)*10,y+Math.sin(i*1.26)*10,8,0,7); c.fill(); } c.fillStyle='#fab005'; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); }
@@ -97,8 +97,10 @@ FILMS['saisons']=function(){
   function dessiner(T){
     if(T>=j){ K.debut('chambre');
       const zf=zoom(T,tFroidJ-.2,.35), zc=zoom(T,tChaudJ-.2,.35), lh=luMS(T,tHab-.3,tBye);
-      if(zf>0){ lueurMS(fond,830,790,270,220,Math.max(luMS(T,tFroidJ-.2,tChaudJ+.4),lh*.6)); bonnet2(fond,740,820,1.5*zf); portemanteau(fond,990); echarpeMA(fond,990,668,1.4*zf); }  /* relecture 4 : l'écharpe pendue au portemanteau */
-      if(zc>0){ lueurMS(fond,1620,790,280,220,Math.max(luMS(T,tChaudJ-.2,tChaudJ+1.4),lh*.6)); teeshirt(fond,1520,830,1.4*zc); chapeau2(fond,1748,700,1.15*zc); }
+      if(zf>0){ lueurMS(fond,830,790,270,220,Math.max(luMS(T,tFroidJ-.2,tChaudJ+.4),lh*.6)); bonnet2(fond,740,850,1.5*zf); portemanteau(fond,990); echarpeMA(fond,990,668,1.4*zf); }  /* relecture 4 : l'écharpe pendue au portemanteau */
+      if(zc>0){ lueurMS(fond,1690,770,215,220,Math.max(luMS(T,tChaudJ-.2,tChaudJ+1.4),lh*.6)); /* relecture 6 : le t-shirt sur un cintre, au 2e portemanteau ; le chapeau posé en haut */
+        portemanteau(fond,1690); fond.save(); fond.lineCap='round'; fond.lineJoin='round'; for(const [k,w] of [['#5c3a1e',14],['#d39a5c',7]]){ fond.strokeStyle=k; fond.lineWidth=w; fond.beginPath(); fond.moveTo(1690,672); fond.lineTo(1636,706); fond.moveTo(1690,672); fond.lineTo(1744,706); fond.stroke(); } fond.restore();
+        teeshirt(fond,1690,812,1.25*zc); chapeau2(fond,1690,628,1.15*zc); }
       K.nuit(T); return; }
     if(T>=q){ K.debut('pre'); const R=T>=r;
       for(let k=0;k<3;k++){ const z=zoom(T,q+.3+k*.2,.3); if(z<=0) continue; let l=0, pale=!R?luMS(T,tMontre-.3)*.9:0;
