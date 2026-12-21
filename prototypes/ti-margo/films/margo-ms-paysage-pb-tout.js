@@ -64,6 +64,8 @@ FILMS['pb-tout']=function(){
     c.fillStyle='#8fc71e'; c.strokeStyle='#14602a'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y+22,78,26,0,0,7); c.fill(); c.stroke();
     for(const [a,b] of [[66,6],[76,20],[70,34]]){ c.beginPath(); c.ellipse(x+a,y+b,20,11,-.6,0,7); c.fill(); c.stroke(); }
     c.beginPath(); c.ellipse(x-58,y+4,13,22,-.4,0,7); c.fill(); c.stroke(); c.restore(); }
+  /* relecture 7 : l'assiette que Ti Margo tient, les deux pommes posées dedans */
+  function assiette(c,x,y,z){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.fillStyle='#fff'; c.strokeStyle='#1c7ed6'; c.lineWidth=6; c.lineJoin='round'; c.beginPath(); c.moveTo(x-104,y); c.quadraticCurveTo(x-80,y+24,x-34,y+26); c.lineTo(x+34,y+26); c.quadraticCurveTo(x+80,y+24,x+104,y); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   function pomme(c,x,y,l){ if(l>0) lueurMS(c,x,y,PR*1.5,PR*1.5,l); pommeE(c,x,y,PR); }
   /* une cuillère couchée en long : (x, y) = le milieu */
   function cuillere(c,x,y,l){ if(l>0) lueurMS(c,x,y,80,190,l); c.save(); c.translate(x,y); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5;
@@ -91,7 +93,7 @@ FILMS['pb-tout']=function(){
           sandwich(fond,SX[k],SY[k],l); continue; }
         if(T<ajout) continue; const [a,b]=vols[k-4]; if(T<a) continue;
         if(k===4) l=Math.max(luMS(T,tE5-.3,tE6-.3)*.9,luMS(T,tTout2-.4)*.7); else l=Math.max(luMS(T,tE6-.3,tTout2-.4)*.9,luMS(T,tTout2-.4)*.7);
-        if(T<b){ const [x,y]=volMA([PAN[0]+(k===4?-60:60),PAN[1]-190],[SX[k],SY[k]],entreE(T,a,b),140); sandwichE(fond,x,y,SW); } else sandwich(fond,SX[k],SY[k],l); }
+        if(T<b){ const [x,y]=volMA([PAN[0]+(k===4?-60:60),PAN[1]-190],[SX[k],SY[k]],entreE(T,a,b),0); /* relecture 7 : tout droit, sous les quatre autres */ sandwichE(fond,x,y,SW); } else sandwich(fond,SX[k],SY[k],l); }
       /* le doigt qui compte */
       if(T>=quatre&&T<ajout){ const n=nb(T,c1); if(n>0&&T<c1[n-1]+.9) mainMA(dev,SX[n-1]+30,SY[n-1]-10,1,1); }
       for(const [t,k] of [[tE5,4],[tE6,5]]) if(T>=t-.2&&T<t+1) mainMA(dev,SX[k]+30,SY[k]-10,1,1);
@@ -109,9 +111,11 @@ FILMS['pb-tout']=function(){
     for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1){ pomme(fond,PX[3+k],PY,Math.max(luMS(T,[tE4,tE5R][k]-.3,[t4R,t5R][k]+1)*.9,luMS(T,tToutR-.4)*.7)); } }
     grandPanier(fond,false);
     /* relecture 4 : « J'ajoute deux pommes » = Ti Margo les tient dans sa main, puis chacune vole de sa main au panier */
-    if(T>=tAjouteQ-.3){ const [hx,hy]=mainPxMS(), z=douxE(entreE(T,tAjouteQ-.3,tAjouteQ+.2));
-      for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9, x0=hx+(k?58-54*douxE(Math.max(0,Math.min(1,(desc[0]-.35)*1.7))):-36), y0=hy-PR*.5;   /* ml6 : deux pommes côte à côte dans la main, sans se chevaucher ; la 2e se recentre quand la 1re est partie */
-        const [x,y]=u<=0?[x0,y0]:volMA([x0,y0],[PX[3+k],PY],douxE(u),160), s=u<=0?.66*z:.66+.34*douxE(u);
+    if(T>=tAjouteQ-.3){ const [hx,hy]=mainPxMS(), z=douxE(entreE(T,tAjouteQ-.3,tAjouteQ+.2)), ax=hx+10, ay=hy-14;
+      assiette(dev,ax,ay,z*(1-entreE(T,tE5R+.4,tE5R+.8)));
+      for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9, x0=ax+(k?47:-47), y0=ay-PR*.42;
+        const w=douxE(u), B=(a,b,d,e)=>(1-w)**3*a+3*(1-w)**2*w*b+3*(1-w)*w*w*d+w**3*e;   /* elle monte tout droit, puis va au panier et y descend */
+        const x=u<=0?x0:B(x0,x0,PX[3+k],PX[3+k]), y=u<=0?y0:B(y0,y0-330,PY-330,PY), s=u<=0?.66*z:.66+.34*w;
         dev.save(); dev.translate(x,y); dev.scale(s,s); dev.translate(-x,-y); pomme(dev,x,y,l); dev.restore(); } }
     [['vert',4],['orange',5],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===1?luMS(T,tOrange-.3):0;
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
