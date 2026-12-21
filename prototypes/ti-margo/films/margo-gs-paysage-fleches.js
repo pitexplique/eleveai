@@ -113,7 +113,7 @@ FILMS['fleches']=function(outils){
   function bulleRV(c,x,y,w,h,z,qx,qy,dedans){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(Math.min(1.1,z),Math.min(1.1,z)); c.fillStyle='#fff'; c.strokeStyle='#17452a'; c.lineWidth=12; c.lineJoin='round'; const a=Math.atan2(qy-y,qx-x), ux=Math.cos(a), uy=Math.sin(a), queue=()=>{ c.beginPath(); c.moveTo(ux*w*.3-uy*30,uy*h*.3+ux*30); c.lineTo(qx-x,qy-y); c.lineTo(ux*w*.3+uy*30,uy*h*.3-ux*30); c.closePath(); }, rond=()=>{ c.beginPath(); c.ellipse(0,0,w/2,h/2,0,0,7); }; queue(); c.stroke(); rond(); c.stroke(); queue(); c.fill(); rond(); c.fill(); dedans(c); c.restore(); }
 
   /* ---------- 00 et la fin ---------- */
-  const TM={droite:{x:1530,sol:1016,ech:186,ry:-.08},cote:{x:1560,sol:1016,ech:176,ry:-.16},appris:{x:255,sol:1000,ech:178,ry:.12},cache:{x:-2500,sol:1010,ech:182,ry:0}};
+  const TM={droite:{x:1530,sol:1016,ech:186,ry:-.08},cote:{x:1560,sol:1016,ech:176,ry:-.16},appris:{x:240,sol:1000,ech:178,ry:.12},cache:{x:-2500,sol:1010,ech:182,ry:0}};
   const XTH=300, YTH=1010, STH=1.62, XR0=690, XC0=1070, XR1=880, YR=1000, SR=1.16;
   /* le petit sol à cases dans l'écran de la tablette */
   function solEcran(d){ d.fillStyle='#f6f9fc'; d.fillRect(-75,-48,150,96); d.strokeStyle='#7587a1'; d.lineWidth=2.5; for(const x of [-60,-20,20,60]){ d.beginPath(); d.moveTo(x,-48); d.lineTo(x,48); d.stroke(); } for(const y of [-20,20]){ d.beginPath(); d.moveTo(-75,y); d.lineTo(75,y); d.stroke(); } robotRV(d,-40,0,16,{}); colisRV(d,40,0,22,'jaune'); }
@@ -141,7 +141,7 @@ FILMS['fleches']=function(outils){
   const allume=(T,tps,k,fin=1.1)=>lumGF(T,tps[k][0],k+1<tps.length?tps[k+1][0]-.1:tps[k][1]+fin);
   function suite(c,T){ FD1(c); const R=trajetRV(T,G1,D2,F2,T2,q=>q[0]===V2[0]&&q[1]===V2[1]?DEC:[0,0]), X=XT(3); F2.forEach((_,k)=>caseRV(c,G1,arriveeRV(D2,F2.slice(0,k+1)),allume(T,T2,k)*.8)); filRV(c,R.fil,FIL,.5,22);
     F2.forEach((k,i)=>tuileRV(c,X[i],YT,TU,k,'bleu',{z:zoom(T,tTrois-.1+i*.2,.35),l:Math.max(allume(T,T2,i),lumGF(T,tUne[i],tUne[i]+.18))}));
-    const [x,y]=centreRV(G1,V2); colisCase(c,G1,V2,'vert',lumGF(T,tTrouve2,1e9)); robotRV(c,R.x,R.y,RR,{reg:R.reg,joie:T>=tTrouve2-.1?1:0}); eclatsRV(c,x+COL[0],y+COL[1],78,T,tTrouve2); }
+    const [x,y]=centreRV(G1,V2); colisCase(c,G1,V2,'vert',lumGF(T,tTrouve2,1e9)); eclatsRV(c,x+COL[0],y+COL[1],78,T,tTrouve2); robotRV(c,R.x,R.y,RR,{reg:R.reg,joie:T>=tTrouve2-.1?1:0}); }
 
   /* ---------- question 1 ---------- */
   const D3=[0,0], F3=['d','d','h','h'], LIEU=[['jaune',[2,1]],['rouge',[2,2]],['bleu',[0,2]]], T3=pasRV(P1); verifieRV('Q1 B',D3,F3,LIEU[1][1]); verifieRV('Q1 A',D3,F3.slice(0,3),LIEU[0][1]); verifieRV('Q1 C',D3,F3.slice(2),LIEU[2][1]);
@@ -153,7 +153,7 @@ FILMS['fleches']=function(outils){
     if(fantB>0){ const B=trajetRV(T,G1,D3,['h','h'],[[tFall-.1,tFall+.5],[tFall+.6,tFall+1.2]],DEC1); filRV(c,B.fil,'#3b8ef0',.5*fantB,18,true); robotRV(c,B.x,B.y,RR,{alpha:.42*fantB}); }
     F3.forEach((k,i)=>tuileRV(c,X[i],YT,TU,k,'bleu',{z:rep?1:zoom(T,tFlQ[i],.35),l:rep?ti[i]:lumGF(T,tFlQ[i],tFlQ[i]+.6),alpha:i<2?pale:1}));
     LIEU.forEach(([k,q],i)=>colisCase(c,G1,q,k,l[i])); if(fantJ>0) robotRV(c,...R.P[3],RR,{alpha:.5*fantJ});
-    robotRV(c,R.x,R.y,RR,{reg:R.reg,joie:rep&&T>=tTrR-.1?1:0}); const [x,y]=centreRV(G1,LIEU[1][1]); if(rep) eclatsRV(c,x+COL[0],y+COL[1],78,T,tTrR); K.pastilles(c,T,0,FP1,O1); }
+    const [x,y]=centreRV(G1,LIEU[1][1]); if(rep) eclatsRV(c,x+COL[0],y+COL[1],78,T,tTrR); robotRV(c,R.x,R.y,RR,{reg:R.reg,joie:rep&&T>=tTrR-.1?1:0}); K.pastilles(c,T,0,FP1,O1); }
 
   /* ---------- question 2 : la prise ---------- */
   const FD2=TABLETTE(G2), D4=[2,0], PRI=[0,1], CH=[['vert',['h','g']],['orange',['h','d','d']],['violet',['h','g','g']]], T4=pasRV(P2); verifieRV('Q2 C',D4,CH[2][1],PRI); verifieRV('Q2 A',D4,CH[0][1],[1,1]); verifieRV('Q2 B',D4,CH[1][1],[4,1]);
