@@ -37,9 +37,9 @@ const HAUTSMu39P=['#4dabf7','#f06595','#69db7c','#ffa94d','#9775fa','#ff8787','#
 /* la même personne garde ses couleurs : mineMu39P(i) */
 const mineMu39P=i=>({haut:HAUTSMu39P[(i*3)%7],peau:PEAUXMu39P[(i*2)%5],cheveux:CHEVMu39P[(i*4+1)%5]});
 /* Sarah, la serveuse : chemise blanche, tablier noir, chignon ; plateau = [x, y] de la main droite qui porte un plateau */
-function sarahMu39P(c,x,yBas,s,{porte=null,...o}={}){ persoMu39P(c,x,yBas,s,{haut:'#f8f9fa',bas:'#343a40',tablier:'#212529',peau:'#c68642',cheveux:'#3b2314',coupe:'chignon',brasD:[[104,-350],[118,-440]],...o});
-  c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(128,-462,104,14,0,0,7); c.fill(); c.stroke();
-  if(porte==='gateau') for(const k of [-52,0,52]) gateauMu39P(c,128+k,-470,44); else for(const k of [-58,0,58]){ c.fillStyle='rgba(165,216,255,.9)'; c.strokeStyle='#1c7ed6'; c.lineWidth=3; c.beginPath(); c.moveTo(128+k-17,-528); c.lineTo(128+k-12,-470); c.lineTo(128+k+12,-470); c.lineTo(128+k+17,-528); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
+function sarahMu39P(c,x,yBas,s,{porte=null,...o}={}){ persoMu39P(c,x,yBas,s,{haut:'#f8f9fa',bas:'#343a40',tablier:'#212529',peau:'#c68642',cheveux:'#3b2314',coupe:'chignon',brasD:[[112,-350],[146,-440]],...o});
+  c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.ellipse(150,-462,84,14,0,0,7); c.fill(); c.stroke();
+  if(porte==='gateau') for(const k of [-50,0,50]) gateauMu39P(c,150+k,-470,38); else for(const k of [-48,0,48]){ c.fillStyle='rgba(165,216,255,.9)'; c.strokeStyle='#1c7ed6'; c.lineWidth=3; c.beginPath(); c.moveTo(150+k-17,-528); c.lineTo(150+k-12,-470); c.lineTo(150+k+12,-470); c.lineTo(150+k+17,-528); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
 /* Une PART de gâteau : (x, yBas), w */
 function gateauMu39P(c,x,yBas,w){ c.save(); c.translate(x,yBas); c.strokeStyle='#7a3b12'; c.lineWidth=Math.max(2,w*.05); c.lineJoin='round'; c.fillStyle='#ffd8a8'; c.beginPath(); c.rect(-w/2,-w*.62,w,w*.62); c.fill(); c.stroke(); c.fillStyle='#f06595'; c.fillRect(-w/2,-w*.36,w,w*.12); c.beginPath(); c.roundRect(-w*.54,-w*.78,w*1.08,w*.24,w*.1); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.beginPath(); c.arc(0,-w*.88,w*.13,0,7); c.fill(); c.stroke(); c.restore(); }
 /* Une TABLE vue de dessus : nappe, n assiettes posées dessus (couverts) ou n chaises autour ; (x, y), r */
@@ -96,7 +96,7 @@ FILMS['multiplier-mental']=function(outils){
     else if(T>=q2){ /* 18 clients, un dessert à 9 euros */
       ligneTA(c,T,205,64,[['18',t18Q],['×',t9Q-.15,J],['9',t9Q],['=',tComb2],['?',tComb2+.1,J]],108,{maxW:540});
       placesTA(18,6,205,262,560,290).forEach((p,i)=>{ const t=t18Q+i*.045; if(T>=t) busteMu39P(c,p.x,p.y-10,27,{...mineMu39P(i),z:zoom(T,t,.25)}); });
-      sarahMu39P(c,-10,1010,1.02,{porte:'gateau'}); et(c,T,t18Q+.5,'18 clients',352,470,48,BLEU); et(c,T,t9Q,`dessert${NBSP}: 9${NBSP}€`,352,668,48,ROSE); }
+      sarahMu39P(c,-10,1010,1.02,{porte:'gateau'}); et(c,T,t18Q+.5,'18 clients',376,456,48,BLEU); et(c,T,t9Q,`dessert${NBSP}: 9${NBSP}€`,352,668,48,ROSE); }
     else if(T>=rep1){ /* 23 × 4 = 80 + 12 */
       for(let i=0;i<23;i++){ const d=i>=20, t=d?t3:tV; tabMu39P(c,-48+(i%10)*56,34+Math.floor(i/10)*58,17,4,{chaises:true,coul:d?'#ffc078':'#a5d8ff',z:d?(T>=t?1:.98):1}); }
       ligneTA(c,T,205,262,[['20',tV],['×',tVf,J],['4',tV4],['=',t80-.05],['80',t80]],92,{maxW:550}); ligneTA(c,T,205,362,[['3',t3],['×',t3f,J],['4',t34],['=',t12-.05],['12',t12]],92,{maxW:550}); ligneTA(c,T,205,472,[['80',t80b],['+',tp,J],['12',t12b],['=',t92-.05],['92',t92,OK]],104,{maxW:550});
@@ -116,12 +116,12 @@ FILMS['multiplier-mental']=function(outils){
       ligneTA(c,T,770,85,[['13',t13],['×',t20-.15,J],['20',t20]],124); et(c,T,tF20,`× 20${NBSP}: × 2, puis × 10`,770,225,48,ORANGE);
       ligneTA(c,T,770,365,[['13',t13b],['×',t2-.2,J],['2',t2],['=',t26-.05],['26',t26]],106,{maxW:680}); ligneTA(c,T,770,505,[['26',t10-.2],['×',t10,J],['10',t10+.25],['=',t260-.05],['260',t260,OK]],106,{maxW:680}); et(c,T,t260+1,`260 €`,770,640,60,VERT); }
     else if(T>=l1){ /* 14 tables de 6 couverts */
-      const cp=T>=tDe, j=cp?70*Math.min(1,(T-tDe)/.5):0; for(let i=0;i<14;i++){ const b=i>=10, t=t14+i*.05; if(T>=t) tabMu39P(c,-32+(i%5)*106,104+Math.floor(i/5)*116+(b?j:0),46,T>=t6?6:0,{coul:!cp?'#f8f9fa':b?'#ffc078':'#a5d8ff',z:zoom(T,t,.25)}); }
-      et(c,T,tD,'10 tables',180,310,50,BLEU); et(c,T,t4,'4 tables',180,520,50,ORANGE); et(c,T,t6+.2,'6 couverts par table',180,650,46,ROSE);
+      const cp=T>=tDe, j=cp?82*Math.min(1,(T-tDe)/.5):0; for(let i=0;i<14;i++){ const b=i>=10, t=t14+i*.05; if(T>=t) tabMu39P(c,-32+(i%5)*106,104+Math.floor(i/5)*116+(b?j:0),46,T>=t6?6:0,{coul:!cp?'#f8f9fa':b?'#ffc078':'#a5d8ff',z:zoom(T,t,.25)}); }
+      et(c,T,tD,'10 tables',180,316,50,BLEU); et(c,T,t4,'4 tables',180,528,50,ORANGE); et(c,T,t6+.2,'6 couverts par table',180,650,46,ROSE);
       ligneTA(c,T,790,80,[['14',t14],['×',t6-.15,J],['6',t6]],124); ligneTA(c,T,790,215,[['14',t14b],['=',tD-.1],['10',tD,'#74c0fc'],['+',t4-.1,J],['4',t4,'#ffc078']],92,{maxW:660});
       ligneTA(c,T,790,345,[['10',tDF,'#74c0fc'],['×',tDF+.25,J],['6',tDF+.45],['=',t60-.05],['60',t60]],96,{maxW:660}); ligneTA(c,T,790,465,[['4',tQF,'#ffc078'],['×',tQF+.25,J],['6',tQF+.45],['=',t24-.05],['24',t24]],96,{maxW:660}); ligneTA(c,T,790,615,[['60',tS],['+',tPs,J],['24',t24b],['=',t84-.05],['84',t84,OK]],116,{maxW:660}); }
     else { /* l'accroche : la salle du restaurant */
-      salleMu39P(c); dresseeMu39P(c,250,560,250); dresseeMu39P(c,930,560,270); sarahMu39P(c,560,770,1.3); dresseeMu39P(c,200,740,350); dresseeMu39P(c,1010,755,300);
+      salleMu39P(c); dresseeMu39P(c,250,560,250); dresseeMu39P(c,930,560,270); sarahMu39P(c,560,770,1.3); dresseeMu39P(c,200,740,350); dresseeMu39P(c,958,755,300);
       et(c,T,finTitre+.08,'Sarah',20,62,58,BLEU); et(c,T,tSe,'serveuse',80,160,52,VERT); if(T<tDr) et(c,T,tCo,'les commandes, les plats',196,262,38,ORANGE); else et(c,T,tDr,T>=tTe-.3?'tout de tête !':'dresser les tables',210,262,T>=tTe-.3?54:46,ROSE,T>=tTe-.3?1:0); }
     tab.maj(); }
 

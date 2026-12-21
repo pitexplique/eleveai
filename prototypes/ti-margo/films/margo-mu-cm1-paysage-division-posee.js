@@ -48,7 +48,7 @@ function casseroleMu47P(c,x,yBas,w,{z=1,coul='#adb5bd',fumee=null,manche=1}={}){
 function boulesMu47P(c,T,t,x0,y0,n,parLigne,pas,r,coul,bord,queue=false,v=.02){ for(let i=0;i<n;i++){ const ti=t+i*v; if(T<ti) return; const x=x0+(i%parLigne)*pas, y=y0+Math.floor(i/parLigne)*pas; c.fillStyle=coul; c.strokeStyle=bord; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r*Math.min(1.08,zoom(T,ti,.2)),0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.arc(x-r*.35,y-r*.35,r*.2,0,7); c.fill(); if(queue){ c.strokeStyle='#2b8a3e'; c.lineWidth=3; c.beginPath(); c.moveTo(x-r*.3,y-r*1.05); c.lineTo(x,y-r*.7); c.lineTo(x+r*.35,y-r*1.05); c.stroke(); } } }
 /* La CUISINE du grand restaurant */
 function cuisineMu47P(c,T){ c.fillStyle='#e6f4f1'; c.fillRect(-140,-60,1340,860); c.strokeStyle='#c3e0da'; c.lineWidth=3; for(let x=-140;x<1200;x+=78){ c.beginPath(); c.moveTo(x,-60); c.lineTo(x,560); c.stroke(); } for(let y=-40;y<560;y+=78){ c.beginPath(); c.moveTo(-140,y); c.lineTo(1200,y); c.stroke(); } c.fillStyle='#868e96'; c.beginPath(); c.moveTo(640,-60); c.lineTo(700,100); c.lineTo(1080,100); c.lineTo(1140,-60); c.closePath(); c.fill(); }
-function fourneauMu47P(c,T){ c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=5; c.beginPath(); c.roundRect(560,470,640,330,12); c.fill(); c.stroke(); c.fillStyle='#212529'; c.fillRect(560,470,640,20); for(let i=0;i<5;i++){ c.fillStyle='#ced4da'; c.beginPath(); c.arc(640+i*96,532,17,0,7); c.fill(); } c.fillStyle='#212529'; c.beginPath(); c.roundRect(640,580,420,170,14); c.fill(); casseroleMu47P(c,680,470,170,{fumee:T,manche:-.6}); casseroleMu47P(c,960,470,210,{coul:'#c9713f',fumee:T+2,manche:.7}); }
+function fourneauMu47P(c,T){ c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=5; c.beginPath(); c.roundRect(560,470,640,330,12); c.fill(); c.stroke(); c.fillStyle='#212529'; c.fillRect(560,470,640,20); for(let i=0;i<5;i++){ c.fillStyle='#ced4da'; c.beginPath(); c.arc(640+i*96,532,17,0,7); c.fill(); } c.fillStyle='#212529'; c.beginPath(); c.roundRect(640,580,420,170,14); c.fill(); casseroleMu47P(c,715,470,160,{fumee:T,manche:-.5}); casseroleMu47P(c,960,470,210,{coul:'#c9713f',fumee:T+2,manche:.7}); }
 /* un pas à pas à côté de la potence : la petite phrase du moment */
 
 FILMS['division-posee']=function(outils){
@@ -88,8 +88,8 @@ FILMS['division-posee']=function(outils){
       piegeTA(c,T,'A',-54,560,['30 au lieu de 35'],R2('A'),tOu2,t30c+.4,{taille:54}); piegeTA(c,T,'C',-54,660,['3 dizaines oubliées'],R2('C'),tOu3,tR4,{taille:50}); }
     else if(T>=q2){ /* 85 tomates cerises sur 5 assiettes */
       potenceMU(c,T,175,80,{div:'85',par:'5',tDiv:t85Q,tPar:t5Q,taille:122,bas:.4});
-      boulesMu47P(c,T,t85Q+.1,-62,244,85,17,33.5,13,'#e03131','#8f1d1d',true,.012); for(let i=0;i<5;i++){ const t=t5Q+i*.1; if(T>=t) assietteMu47P(c,-34+i*120,472,54,T>=tComb2?'?':'',zoom(T,t,.25)); }
-      et(c,T,t85Q+.6,'85 tomates cerises',205,590,48,ROSE); et(c,T,t5Q+.5,'5 assiettes',205,682,48,BLEU); }
+      boulesMu47P(c,T,t85Q+.1,-62,250,85,20,28.2,11,'#e03131','#8f1d1d',true,.012); for(let i=0;i<5;i++){ const t=t5Q+i*.1; if(T>=t) assietteMu47P(c,-34+i*120,472,54,T>=tComb2?'?':'',zoom(T,t,.25)); }
+      et(c,T,t85Q+.6,'85 tomates cerises',205,580,48,ROSE); et(c,T,t5Q+.5,'5 assiettes',205,668,48,BLEU); }
     else if(T>=rep1){ /* 72 ÷ 3 = 24 */
       potenceMU(c,T,60,80,{div:'72',par:'3',tDiv:0,tPar:0,taille:128,quot:[['2',t2d],['4',t4q]],lignes:[[['1',0,t1r],['2',1,t2u,CRAIE.ret,true]],[['0',1,t4q+.5]]],rond:[[0,0,0,t7,t2d+.4],[0,1,1,t12b,t4q+.4]]});
       if(T>=t10&&T<t12b) et(c,T,t10,T>=t12?'10 + 2 = 12':T>=t2u?'10 + 2':'1 dizaine = 10',320,395,44,ORANGE); if(T>=t12b&&T<t24) et(c,T,t12b,T>=t4q?'12 ÷ 3 = 4':'12 ÷ 3',330,395,48,ORANGE); if(T>=t24) et(c,T,t24,'3 × 24 = 72',325,395,52,VERT);
@@ -97,7 +97,7 @@ FILMS['division-posee']=function(outils){
     else if(T>=q1){ /* 72 boulettes dans 3 casseroles */
       potenceMU(c,T,175,80,{div:'72',par:'3',tDiv:t72Q,tPar:t3Q,taille:122,bas:.4});
       boulesMu47P(c,T,t72Q+.1,-58,268,72,18,31.5,13,'#a0522d','#5c2d12',false,.012); for(let i=0;i<3;i++){ const t=t3Q+i*.14; if(T>=t){ casseroleMu47P(c,8+i*186,510,124,{z:zoom(T,t,.25),manche:1}); if(T>=tComb) ecrire(c,'?',8+i*186,477,62,'#212529'); } }
-      et(c,T,t72Q+.6,'72 boulettes',205,588,52,ROSE); et(c,T,t3Q+.5,'3 casseroles',205,676,52,BLEU); }
+      et(c,T,t72Q+.6,'72 boulettes',205,573,52,ROSE); et(c,T,t3Q+.5,'3 casseroles',205,664,52,BLEU); }
     else if(T>=l3){ /* 96 nems pour 6 assiettes */
       potenceMU(c,T,110,125,{div:'96',par:'6',tDiv:t96,tPar:t6a,taille:170,quot:[['1',t1d],['6',t6q]],lignes:[[['3',0,t3d],['6',1,t6u,CRAIE.ret,true]],[['0',1,t6q+.5]]],rond:[[0,0,0,t9,t1d+.4],[0,1,1,t36b,t6q+.4]]});
       et(c,T,t96+.5,'96 nems, 6 assiettes',800,62,48,BLEU);
@@ -112,7 +112,7 @@ FILMS['division-posee']=function(outils){
       else { if(T<tVer) ligneTA(c,T,800,520,[['4 unités',t4u],['÷',tDu+.1,J],['4',tDu+.45],['=',t1u-.05],['1',t1u,OK]],70,{maxW:620}); et(c,T,t21,'21 par plateau',800,622,54,VERT); if(T>=tVer) ligneTA(c,T,800,520,[['4',t4v],['×',tFv,J],['21',t21v],['=',t84v-.05],['84',t84v,OK]],92,{maxW:620}); } }
     else { /* l'accroche : la cuisine */
       cuisineMu47P(c,T); const g=Math.sin(T*1.6)*5; fatouMu47P(c,440,790,1.18,{brasD:[[104,-300],[122,-372+g]],cuillere:[122,-372+g]}); fourneauMu47P(c,T);
-      et(c,T,finTitre+.08,'Fatou',30,62,58,BLEU); et(c,T,tCh,'cheffe de cuisine',135,160,48,VERT); if(T<tVe) et(c,T,tPl,'elle invente les plats',112,256,36,ORANGE); else et(c,T,tVe,'chaque assiette',100,256,44,ROSE); if(T>=tVe) assietteMu47P(c,150,430,96,'',zoom(T,tVe,.4)); if(T>=tVe){ c.fillStyle='#a0522d'; c.beginPath(); c.ellipse(130,430,38,26,-.2,0,7); c.fill(); c.fillStyle='#69b34c'; for(const [a,b] of [[182,408],[196,436],[176,456]]){ c.beginPath(); c.arc(a,b,14,0,7); c.fill(); } } }
+      et(c,T,finTitre+.08,'Fatou',30,62,58,BLEU); et(c,T,tCh,'cheffe de cuisine',135,160,48,VERT); if(T<tVe) et(c,T,tPl,'elle invente les plats',112,256,36,ORANGE); else et(c,T,tVe,'chaque assiette',120,256,44,ROSE); if(T>=tVe) assietteMu47P(c,150,430,96,'',zoom(T,tVe,.4)); if(T>=tVe){ c.fillStyle='#a0522d'; c.beginPath(); c.ellipse(130,430,38,26,-.2,0,7); c.fill(); c.fillStyle='#69b34c'; for(const [a,b] of [[182,408],[196,436],[176,456]]){ c.beginPath(); c.arc(a,b,14,0,7); c.fill(); } } }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

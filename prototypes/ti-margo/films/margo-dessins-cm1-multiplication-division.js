@@ -30,7 +30,7 @@ function glisseMU(c,T,x,y,w,chiffres,{n=4,tCh=0,sauts=[],dur=.9,zeros=true,tT=0,
    div = '96' ; par = '6' ; tDiv, tPar (la potence paraît avec tPar) ; quot = [['1', t], ['6', t]] : les chiffres du quotient, sous le diviseur, en vert ;
    lignes = [[ ['3', col, t, coul], ['6', col, t, coul] ], [ ['0', 1, t] ] ] : les lignes sous le dividende ; col = rang du chiffre dans le dividende (0 = le premier) ;
      un 5e élément true : le chiffre DESCEND depuis le dividende, avec une flèche ;
-   rond = [[col0, col1, ligne, t, fin]] : un rond orange autour des chiffres dont on parle (ligne 0 = le dividende).
+   rond = [[col0, col1, ligne, t, fin]] : un surlignage orange derrière les chiffres dont on parle (ligne 0 = le dividende).
    bas = longueur de la barre sous le dividende, en lignes (dans une question, sans résultat : bas:.4).
    Place : à gauche 0,66 × taille × (chiffres du dividende), à droite 0,55 × taille + le quotient ; en bas (nombre de lignes + 1) × 1,12 × taille.
    Renvoie {X:[abscisse des chiffres du dividende], xB: la barre, xQ:[abscisses du quotient], yL: ligne → ordonnée}. */
@@ -38,6 +38,7 @@ function potenceMU(c,T,x,y,{div,par,tDiv=0,tPar=0,quot=[],lignes=[],rond=[],tail
   const pc=taille*.66, pl=taille*1.12, D=[...String(div)], X=D.map((_,i)=>x-(D.length-1-i)*pc), xB=x+taille*.52, x1=xB+taille*.26, xQ=quot.map((_,i)=>x1+pc*(i+.5)), yL=i=>y+i*pl;
   const lar=Math.max(quot.length,String(par).length,1.6)*pc+taille*.5, nl=bas??Math.max(1,lignes.length);
   c.save(); c.lineCap='round';
+  for(const [a,b,l,t,fin] of rond){ if(T<t||(fin!=null&&T>=fin)) continue; const u=douxMU((T-t)/.3), g=X[a]-taille*.33; c.fillStyle='rgba(255,169,77,.38)'; c.beginPath(); c.roundRect(g,yL(l)-taille*.47,(X[b]-X[a]+taille*.66)*u,taille*.94,taille*.12*u); c.fill(); }
   if(T>=tDiv) D.forEach((s,i)=>ecrire(c,s,X[i],y,taille*Math.min(1.06,zoom(T,tDiv,.35)),CRAIE.blanc));
   if(T>=tPar){ const u=douxMU((T-tPar)/.4); c.strokeStyle=CRAIE.blanc; c.lineWidth=Math.max(5,taille*.055); c.beginPath(); c.moveTo(xB,y-taille*.52); c.lineTo(xB,y-taille*.52+(pl*nl+taille*1.04)*u); c.moveTo(xB,y+taille*.56); c.lineTo(xB+lar*u,y+taille*.56); c.stroke();
     [...String(par)].forEach((s,i)=>ecrire(c,s,x1+pc*(i+.5),y,taille*Math.min(1.06,zoom(T,tPar,.35)),CRAIE.jaune)); }
@@ -45,5 +46,4 @@ function potenceMU(c,T,x,y,{div,par,tDiv=0,tPar=0,quot=[],lignes=[],rond=[],tail
   lignes.forEach((L,l)=>L.forEach(([s,col,t,coul,descend])=>{ if(T<t) return; const u=descend?douxMU((T-t)/.45):1, y1=yL(l+1);
     if(descend){ const a=y+taille*.52, b=y1-taille*.5; if(b-a>taille*.2){ c.strokeStyle=c.fillStyle=CRAIE.ret; c.lineWidth=5; c.beginPath(); c.moveTo(X[col],a); c.lineTo(X[col],a+(b-a)*u-10); c.stroke(); } }
     ecrire(c,s,X[col],y+(y1-y)*u,taille*(descend?1:zoom(T,t,.4)),coul||CRAIE.ret); }));
-  for(const [a,b,l,t,fin] of rond){ if(T<t||(fin!=null&&T>=fin)) continue; const u=Math.min(1,(T-t)/.4), xm=(X[a]+X[b])/2; c.strokeStyle=CRAIE.ret; c.lineWidth=Math.max(5,taille*.05); c.beginPath(); c.ellipse(xm,yL(l),(X[b]-X[a])/2+taille*.36,taille*.5,0,-Math.PI/2,-Math.PI/2+2*Math.PI*u); c.stroke(); }
   c.restore(); return {X,xB,xQ,yL}; }
