@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est pilote d'hélicoptère. Il transporte des secouristes et du matériel jusqu'en montagne, là où les voitures ne passent pas.",
+  "01-deux-etapes": "Lundi, trois vols de quarante-huit kilomètres, puis deux vols de soixante-cinq. Trois fois quarante-huit, cent quarante-quatre. Deux fois soixante-cinq, cent trente. En tout, deux cent soixante-quatorze kilomètres.",
+  "02-prevoir": "Quatre pleins de cent quatre-vingt-dix-huit litres de carburant. Avant de calculer, j'arrondis : deux cents fois quatre, huit cents. Le résultat sera un peu moins de huit cents.",
+  "03-verifier": "Je pose : sept cent quatre-vingt-douze litres. Un peu moins de huit cents : c'est possible !",
+  "04-question": "Question ! L'hélicoptère peut porter cinq cents kilos. Hugo charge huit caisses de quarante-cinq kilos. Combien de kilos peut-il encore ajouter ? A : trois cent soixante. B : quatre cent quarante-sept . C : cent quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Huit fois quarante-cinq, trois cent soixante kilos. Cinq cents moins trois cent soixante, cent quarante kilos. A s'arrête au poids des caisses. Et B enlève quarante-cinq et huit, sans multiplier !",
+  "05-question": "Question ! Ce mois-ci, Hugo vole cent trente-cinq kilomètres par jour, pendant vingt-six jours. Combien de kilomètres ? A : mille quatre-vingts. B : trois mille cinq cent dix. C : deux mille sept cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cent trente-cinq fois six, huit cent dix. Cent trente-cinq fois vingt, deux mille sept cents. En tout, trois mille cinq cent dix kilomètres ! A multiplie par deux au lieu de vingt, et C oublie la ligne du six !",
+  "06-appris": "Un défi, c'est souvent deux étapes : je multiplie, puis j'enlève. J'arrondis pour prévoir le résultat. Et pour fois vingt-six, une ligne pour six, une ligne pour vingt.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

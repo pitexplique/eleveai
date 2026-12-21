@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe est monitrice de ski : elle apprend aux enfants à glisser, à tourner et à freiner. Avec son groupe, elle descend les pistes plusieurs fois par jour.",
+  "01-sans-virgule": "Une piste de deux virgule quatre kilomètres, descendue trois fois. Je multiplie d'abord sans la virgule : vingt-quatre fois trois, soixante-douze.",
+  "02-remettre": "Deux virgule quatre a un chiffre après la virgule. Le résultat aussi : sept virgule deux kilomètres.",
+  "03-possible": "Est-ce possible ? Deux virgule quatre, c'est un peu plus que deux. Deux fois trois, six : sept virgule deux, c'est un peu plus. Soixante-douze kilomètres, ce serait beaucoup trop !",
+  "04-question": "Question ! Une petite piste d'un virgule trente-cinq kilomètre, descendue quatre fois. Combien de kilomètres ? A : cinquante-quatre. B : cinq virgule quatre. C : cinq cent quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cent trente-cinq fois quatre, cinq cent quarante. Deux chiffres après la virgule : cinq virgule quarante, c'est cinq virgule quatre kilomètres. A ne remet qu'un chiffre après la virgule. Et C oublie la virgule : cinq cent quarante kilomètres, impossible !",
+  "05-question": "Question ! Après le ski, Agathe offre un chocolat chaud à six enfants. Un chocolat coûte deux euros soixante-quinze. Combien paie-t-elle ? A : seize euros cinquante. B : cent soixante-cinq euros. C : douze euros vingt. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux cent soixante-quinze fois six, mille six cent cinquante. Deux chiffres après la virgule : seize euros cinquante. B ne remet qu'un chiffre après la virgule, et C oublie les retenues !",
+  "06-appris": "Je multiplie d'abord sans la virgule. Puis je remets autant de chiffres après la virgule. Et j'arrondis pour vérifier que c'est possible.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

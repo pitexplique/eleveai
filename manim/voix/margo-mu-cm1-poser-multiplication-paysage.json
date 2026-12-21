@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rémi est directeur d'école : il accueille les élèves, aide les maîtresses et les maîtres, et commande tout le matériel de l'école.",
+  "01-zero": "Trois cent six élèves, et cinq cahiers pour chacun. Je pose trois cent six fois cinq. Six fois cinq, trente : j'écris zéro, et je retiens trois.",
+  "02-zero-milieu": "Attention au zéro du milieu ! Zéro fois cinq, zéro. Mais j'ajoute la retenue : zéro plus trois, trois. Trois fois cinq, quinze. Mille cinq cent trente cahiers !",
+  "03-possible": "Le résultat est-il possible ? Trois cent six, c'est presque trois cents. Trois cents fois cinq, mille cinq cents. Mille cinq cent trente, c'est tout près : mon résultat est possible !",
+  "04-question": "Question ! Dans une plus grande école, quatre cent sept élèves reçoivent six crayons chacun. Combien de crayons ? A : deux mille quatre cent deux. B : deux cent quatre-vingt-deux. C : deux mille quatre cent quarante-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept fois six, quarante-deux : deux, je retiens quatre. Zéro fois six, zéro, plus quatre, quatre. Quatre fois six, vingt-quatre. Deux mille quatre cent quarante-deux crayons ! A oublie la retenue sur le zéro. Et B oublie le zéro : quatre cents fois six, c'est déjà deux mille quatre cents !",
+  "05-question": "Question ! Rémi reçoit trois cartons de deux cent quatre-vingt-dix-huit gommes. Sans poser l'opération : quel résultat est possible ? A : huit cent quatre-vingt-quatorze. B : six cent soixante-quatorze. C : mille cinq cent trente-quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Deux cent quatre-vingt-dix-huit, c'est presque trois cents. Trois cents fois trois, neuf cents : seul huit cent quatre-vingt-quatorze est tout près. B oublie les retenues, et C les ajoute avant de multiplier !",
+  "06-appris": "Un zéro au milieu donne zéro, mais je n'oublie pas la retenue. Et pour vérifier, j'arrondis : trois cent six, c'est presque trois cents. Mon résultat doit être tout près.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

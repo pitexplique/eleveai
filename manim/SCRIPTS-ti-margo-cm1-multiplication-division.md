@@ -32,7 +32,7 @@ Règles suivies (les mêmes qu'aux lots 1 à 4) :
   main ; étiquettes à ≥ 15 px ; réponses loin des cartes ; objets à compter bien séparés ; espaces des milliers insécables ;
   « sept. » suivi d'une phrase : écrire « sept . » dans le JSON.
 
-État : voix écrites le 18/12/2026, SOUMISES à Frédéric. ⛔ Ni JSON, ni WAV, ni rendu avant son « go ».
+État : voix écrites le 18/12/2026, « go » de Frédéric le 21/12/2026, sans retouche. JSON, WAV et instants faits le 21/12 (mère CM1 n° 9).
 
 Séries prévues : `margo-mu-cm1` (shorts) et `margo-mu-cm1-paysage`. YouTube : une paire par jour, du 27/09/2028 au 08/10/2028 (pré-réservé le 16/12).
 Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 39 à 50.

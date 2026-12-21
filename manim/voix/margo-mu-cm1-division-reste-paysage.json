@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence organise des mariages : la salle, les fleurs, la musique, le repas. Elle place chaque invité, pour que la fête soit réussie.",
+  "01-reste": "Cinquante invités, des tables de huit. Six fois huit, quarante-huit : six tables pleines, et il reste deux invités. Cinquante divisé par huit : six, reste deux.",
+  "02-un-de-plus": "Mais ces deux invités ne vont pas manger debout ! Il faut une table de plus : sept tables.",
+  "03-complets": "Et les dragées ? Soixante-quinze dragées, en sachets de huit. Neuf fois huit, soixante-douze : neuf sachets complets, et trois dragées de reste. Pas de sachet de plus : les trois dragées, Clémence les croque !",
+  "04-question": "Question ! Après la fête, des navettes de huit places ramènent quarante-trois invités. Combien de navettes faut-il ? A : cinq. B : six. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq fois huit, quarante : cinq navettes pleines, et trois invités qui attendent. Il faut une navette de plus : six navettes ! A laisse trois invités sur le trottoir, et C donne le reste, pas le nombre de navettes !",
+  "05-question": "Question ! Clémence a cinquante-trois roses. Elle fait des bouquets de six roses. Combien de bouquets complets ? A : neuf. B : cinq. C : huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Huit fois six, quarante-huit : huit bouquets complets, et cinq roses de reste. Cinq roses, ça ne fait pas un bouquet de six ! A compte un bouquet pas complet, et B donne le reste !",
+  "06-appris": "Le reste, c'est ce qui ne remplit pas un groupe. Si tout le monde doit avoir sa place, j'en ajoute un. Et si je cherche des paquets complets, le reste ne compte pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

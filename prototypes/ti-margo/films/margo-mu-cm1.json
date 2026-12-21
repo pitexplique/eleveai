@@ -1,0 +1,20 @@
+{
+  "voix": "margo-mu-cm1-{ep}-short",
+  "sons": "public/sons/margo-mu-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-mu/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-mu-cm1-{ep}-short",
+  "episodes": {
+    "multiplier-mental": "39",
+    "poser-multiplication": "40",
+    "fois-10-100-1000": "41",
+    "probleme-multiplication": "42",
+    "multiplier-decimal": "43",
+    "multiplication-defi": "44",
+    "division-sens": "45",
+    "division-multiplication": "46",
+    "division-posee": "47",
+    "division-reste": "48",
+    "probleme-division": "49",
+    "division-defi": "50"
+  }
+}

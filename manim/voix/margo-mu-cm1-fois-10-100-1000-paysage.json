@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léonie est contrôleuse aérienne. Dans sa tour, elle guide les avions par radio : quand décoller, quand atterrir. Grâce à elle, ils restent toujours bien loin les uns des autres !",
+  "01-fois-10": "Un petit avion transporte quarante-six passagers. Et dix avions ? Fois dix, chaque chiffre glisse d'un rang vers la gauche : les unités deviennent des dizaines. Quatre cent soixante passagers !",
+  "02-fois-100-1000": "Cent avions ? Les chiffres glissent de deux rangs : quatre mille six cents. Mille avions ? Trois rangs : quarante-six mille passagers !",
+  "03-zero-milieu": "Un gros avion transporte trois cent cinq passagers. Dix vols ? Trois mille cinquante. Le zéro du milieu glisse avec les autres chiffres, et un nouveau zéro arrive aux unités.",
+  "04-question": "Question ! Chaque jour, cinquante-huit avions atterrissent. En cent jours, combien d'atterrissages ? A : cinq mille huit cents. B : cinq cent quatre-vingts. C : cinquante-huit mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Fois cent, les chiffres glissent de deux rangs : cinq mille huit cents atterrissages. B ne glisse que d'un rang : c'est fois dix. Et C glisse de trois rangs : c'est fois mille !",
+  "05-question": "Question ! Un vol mesure deux cent sept kilomètres. Un kilomètre, c'est mille mètres. Combien de mètres ? A : vingt-sept mille. B : deux cent sept mille. C : deux mille soixante-dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Fois mille, les chiffres glissent de trois rangs : deux cent sept mille mètres. A oublie le zéro du milieu. Et C ne glisse que d'un rang !",
+  "06-appris": "Fois dix, les chiffres glissent d'un rang ; fois cent, de deux rangs ; fois mille, de trois rangs. Des zéros arrivent à droite. Et le zéro du milieu ne disparaît jamais !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
