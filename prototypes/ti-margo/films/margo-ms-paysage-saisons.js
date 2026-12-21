@@ -29,7 +29,8 @@ FILMS['saisons']=function(){
   const chapeau=grp(tete); { const b=new THREE.Group(); b.position.set(0,.64,-.2); b.rotation.x=-.22; chapeau.add(b);
     piece(b,new THREE.CylinderGeometry(.82,.82,.03,40),toon(0xf3d36b)); piece(b,new THREE.CylinderGeometry(.36,.42,.28,32),toon(0xf3d36b),[0,.15,0]); piece(b,new THREE.CylinderGeometry(.425,.43,.08,32),toon(0xe03131),[0,.06,0],null); }
   const MANCHE=toon(0xe03131), manches=[brasG,brasD].map(t=>({t,m:racine.children.find(x=>x.geometry===t.geo)}));
-  function habille(hiver,etee){ manteau.visible=bonnet.visible=hiver; short.visible=chapeau.visible=etee;
+  const ventre=tronc.children.filter(o=>o.material===C.jaune), plis=tronc.children.filter(o=>o.geometry&&o.geometry.type==='TorusGeometry'&&o.material.color&&o.material.color.getHex()===0xb9a93a);  /* relecture 7 : le manteau couvre aussi le ventre */
+  function habille(hiver,etee){ ventre.forEach(o=>o.material=hiver?MANCHE:C.jaune); plis.forEach(o=>o.visible=!hiver); manteau.visible=bonnet.visible=hiver; short.visible=chapeau.visible=etee;
     for(const {t,m} of manches){ if(m) m.material=hiver?MANCHE:C.vert; t.taches.forEach(o=>o.m.visible=!hiver); } }
 
   /* ---------- l'arbre ---------- */
@@ -37,7 +38,7 @@ FILMS['saisons']=function(){
     if(etat!=='hiver'){ c.fillStyle='rgba(30,60,20,.22)'; c.beginPath(); c.ellipse(AX,AY+10,etat==='ete'?560:300,50,0,0,7); c.fill(); }
     c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.moveTo(AX-70,AY+10); c.quadraticCurveTo(AX-40,AY-200,AX-40,AY-400); c.lineTo(AX+40,AY-400); c.quadraticCurveTo(AX+40,AY-200,AX+70,AY+10); c.closePath(); c.fill(); c.stroke();
     for(const [x0,y0,x1,y1,w] of BR){ for(const [k,ww] of [['#5c3a1e',w+10],['#8a5a2b',w]]){ c.strokeStyle=k; c.lineWidth=ww; c.beginPath(); c.moveTo(x0,y0); c.quadraticCurveTo((x0+x1)/2,(y0+y1)/2-60,x1,y1); c.stroke(); } }
-    if(etat==='hiver'){ c.fillStyle='#fff'; for(const [x0,y0,x1,y1,w] of BR){ for(let k=1;k<=6;k++){ const u=k/7, x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-Math.sin(Math.PI*u)*30-60*u*(1-u)*2; c.beginPath(); c.ellipse(x,y-w*.5,w*.75,w*.38,Math.atan2(y1-y0,x1-x0),0,7); c.fill(); } } }
+    if(etat==='hiver'){ c.fillStyle='#fff'; for(const [x0,y0,x1,y1,w] of BR){ for(let k=1;k<=6;k++){ const u=k/7, x=x0+(x1-x0)*u, y=y0+(y1-y0)*u-60*u*(1-u)*2;  /* relecture 7 : la neige posée sur la branche */ c.beginPath(); c.ellipse(x,y-w*.5,w*.75,w*.38,Math.atan2(y1-y0,x1-x0),0,7); c.fill(); } } }
     else { const v=etat==='ete'?['#2f9e44','#40c057','#51cf66']:['#51cf66','#69db7c','#8ce99a'];
       FEU.forEach(([x,y,rr],k)=>{ c.fillStyle=v[k%3]; c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); });
       c.fillStyle='rgba(255,255,255,.18)'; for(const [x,y,rr] of FEU){ c.beginPath(); c.arc(x-rr*.3,y-rr*.3,rr*.4,0,7); c.fill(); }
@@ -51,7 +52,7 @@ FILMS['saisons']=function(){
     c.fillStyle='#a5d8ff'; c.beginPath(); c.roundRect(1480,620,130,110,8); c.fill(); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(1690,700,110,220,8); c.fill(); c.stroke(); c.restore(); }
   function jardin(c,etat){ const ciel={hiver:['#9fb3c8','#dfe7ef'],ete:['#339af0','#a5d8ff'],printemps:['#74c0fc','#d0ebff']}[etat], g=c.createLinearGradient(0,0,0,860); g.addColorStop(0,ciel[0]); g.addColorStop(1,ciel[1]); c.fillStyle=g; c.fillRect(0,0,1920,860);
     if(etat==='ete'){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(1660,190,120,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(1660,190,86,0,7); c.fill();  /* relecture 4 : le soleil entier, loin du bord */ }
-    else if(etat==='hiver'){ nuageMS(c,1550,112,.9,'#eef2f6'); nuageMS(c,1250,90,.8,'#eef2f6'); }
+    else if(etat==='hiver'){ nuageMS(c,1550,112,.9,'#eef2f6'); nuageMS(c,1250,104,.8,'#eef2f6'); }
     else { nuageMS(c,1330,110,.8); }
     c.fillStyle=etat==='hiver'?'#f8f9fa':'#8ce99a'; c.fillRect(0,840,1920,240); c.fillStyle=etat==='hiver'?'#e9eef3':'#69db7c'; c.beginPath(); c.ellipse(960,1080,1300,170,0,Math.PI,0); c.fill();
     if(etat!=='hiver') for(let k=0;k<18;k++){ const x=1240+(k*97)%660, y=960+(k*53)%100; c.fillStyle=['#ff8787','#ffd43b','#fff'][k%3]; for(let i=0;i<5;i++){ c.beginPath(); c.arc(x+Math.cos(i*1.26)*10,y+Math.sin(i*1.26)*10,8,0,7); c.fill(); } c.fillStyle='#fab005'; c.beginPath(); c.arc(x,y,6,0,7); c.fill(); }
@@ -122,7 +123,7 @@ FILMS['saisons']=function(){
       habille(T>=hiv&&T<ete,T>=ete&&T<q);
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<hiv) T<tArbre-.3?g.ouvre():g.montre();
-      else if(T<ete){ if(T<tBrr-.3) g.ouvre(); else if(T<tFeu1-.6){ g.oups(); P.tetZ=Math.sin(T*30)*.05; } else if(T<tMant-.3) g.montre(); else g.fier(); }
+      else if(T<ete){ if(T<tBrr-.3) g.ouvre(); else if(T<tFeu1-.6){ g.oups(); P.mg.x=-.62; P.cg.x=-.72;  /* relecture 7 : la main gauche reste dans l'image */ P.tetZ=Math.sin(T*30)*.05; } else if(T<tMant-.3) g.montre(); else g.fier(); }
       else if(T<q) T<tFeu2-.3?g.ouvre():T<tShort-.3?g.montre():g.fier();
       else if(T<r) T<K.finQ?g.montre():g.ecoute();
       else if(T<j) T<tBleue-.3?g.regarde():g.fier();
