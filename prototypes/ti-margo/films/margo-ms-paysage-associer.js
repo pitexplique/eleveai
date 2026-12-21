@@ -4,7 +4,7 @@
    Question : la carte de six points ; les cases verte (4) à gauche, orange (2) au milieu, ROSE (6) à droite → la rose. 12 s de silence. */
 FILMS['associer']=function(){
   const K=kitMS({'00-accroche':12.095,'01-trois':14.893,'02-cinq':18.077,'03-question':9.65,'03b-reponse':19.605,'04-jeu':14.622},
-    {salon:decorSalon,salonJeu:c=>{ decorSalon(c); horloge(c); }},{'03-question':12.4});
+    {salon:decorSalon,salonJeu:c=>{ decorSalon(c); ephemeride(c); }},{'03-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,trois,cinq]=K.t;
   const m0=K.m('00-accroche'), tPleut=m0('pleut'), tLoto=m0('loto'), tTire=m0('tire'), tChiffre0=m0('chiffre'), tCarton0=m0('carton');
   const m1=K.m('01-trois'), tRet=m1('retourne'), p1=[m1('un',1),m1('encore',1)+.4,m1('encore',2)+.4], tDis3=m1('trois',1), tCh3=m1('trois',2), tJ3=m1('jeton');
@@ -18,8 +18,12 @@ FILMS['associer']=function(){
     c.save(); c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=7; c.beginPath(); c.roundRect(600,50,320,250,14); c.fill(); c.stroke(); c.fillStyle='#adb5bd'; c.fillRect(620,70,280,210); c.fillStyle='#ced4da'; nuageMS(c,740,120,.6,'#dee2e6'); c.fillStyle='#fff'; c.fillRect(752,50,16,250); c.restore();
     /* la table, sous le carton */
     c.fillStyle='#a9744f'; c.strokeStyle='#6b4226'; c.lineWidth=7; c.beginPath(); c.roundRect(640,820,1260,46,12); c.fill(); c.stroke(); for(const x of [690,1840]){ c.beginPath(); c.roundRect(x,864,40,220,8); c.fill(); c.stroke(); } }
-  function horloge(c){ c.save(); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=9; c.beginPath(); c.arc(1500,230,130,0,7); c.fill(); c.stroke(); c.lineWidth=7; for(let k=0;k<12;k++){ const a=k*Math.PI/6; c.beginPath(); c.moveTo(1500+Math.cos(a)*100,230+Math.sin(a)*100); c.lineTo(1500+Math.cos(a)*118,230+Math.sin(a)*118); c.stroke(); }
-    c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(1500,230); c.lineTo(1500,150); c.moveTo(1500,230); c.lineTo(1560,250); c.stroke(); c.restore(); }
+  /* relecture 6 : « cherche ce chiffre dans la maison » : un calendrier à feuilles, avec un très gros 4 (le nombre du dé), à la place de l'horloge sans chiffre */
+  function ephemeride(c){ c.save(); c.lineJoin='round'; c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.roundRect(1388,92,240,300,18); c.fill();
+    c.fillStyle='#fff'; c.strokeStyle='#8a5a2b'; c.lineWidth=8; c.beginPath(); c.roundRect(1380,82,240,300,18); c.fill(); c.stroke();
+    c.fillStyle='#e03131'; c.beginPath(); c.roundRect(1384,86,232,62,[14,14,0,0]); c.fill(); c.fillStyle='#fff'; for(const x of [1440,1560]){ c.beginPath(); c.arc(x,117,11,0,7); c.fill(); }
+    c.strokeStyle='#ced4da'; c.lineWidth=4; c.beginPath(); c.moveTo(1396,366); c.lineTo(1604,366); c.stroke(); c.restore();
+    chiffreCH(c,4,1500,256,170,'#343a40',{ep:.15}); }
   function pluie(c,T){ c.save(); c.beginPath(); c.rect(620,70,280,210); c.clip(); c.strokeStyle='rgba(73,80,87,.55)'; c.lineWidth=4; for(let k=0;k<16;k++){ const x=630+(k*67)%270, y=70+((k*53+T*360)%240); c.beginPath(); c.moveTo(x,y); c.lineTo(x-8,y+26); c.stroke(); } c.restore(); }
 
   /* le carton de loto : 2 rangées de 3 cases, un très gros chiffre tracé dans chacune */
@@ -39,9 +43,9 @@ FILMS['associer']=function(){
   function tiree(c,n,u,opts={}){ if(u<=0) return; const v=douxE(bornMA(u)); c.save(); c.translate(PX,PY); c.scale(Math.abs(Math.cos(Math.PI*(1-v)))||.02,1);
     if(v<.5){ c.fillStyle='#4c6ef5'; c.strokeStyle='#283c9c'; c.lineWidth=6; c.beginPath(); c.roundRect(-PS*.55,-PS*.55,PS*1.1,PS*1.1,16); c.fill(); c.stroke(); }
     else cartePointsMS(c,0,0,PS,n,'rouge',opts); c.restore(); }
-  /* le fil doré : la carte, la bouche de Ti Margo, le chiffre */
-  function fil(c,x,y,l){ if(l<=0) return; c.save(); c.globalAlpha=Math.min(1,l); c.strokeStyle='#ffd43b'; c.shadowColor='#ffc400'; c.shadowBlur=20; c.lineWidth=10; c.setLineDash([22,14]); c.lineCap='round';
-    c.beginPath(); c.moveTo(PX,PY-120); c.quadraticCurveTo(560,170,360,330); c.stroke(); c.beginPath(); c.moveTo(PX+110,PY-40); c.quadraticCurveTo((PX+x)/2,y-260,x-60,y-60); c.stroke(); c.restore(); lueurMS(c,350,300,80,60,l*.8); }
+  /* le fil doré : la carte, la bouche de Ti Margo, le chiffre (relecture 6 : il arrive à la bouche ; il passe entre les deux rangées de cases, sur aucun autre chiffre) */
+  function fil(c,x,y,l){ if(l<=0) return; c.save(); c.globalAlpha=Math.min(1,l); c.strokeStyle='#fab005'; c.shadowColor='#ffc400'; c.shadowBlur=20; c.lineWidth=11; c.setLineDash([22,14]); c.lineCap='round';
+    c.beginPath(); c.moveTo(PX,PY-120); c.quadraticCurveTo(570,230,335,488); c.stroke(); const yl=y-CH/2-11; c.beginPath(); c.moveTo(PX+118,yl); c.lineTo(x-90,yl); c.quadraticCurveTo(x-45,yl,x-45,y-88); c.stroke(); c.restore(); lueurMS(c,300,505,90,56,l*.75); }
 
   /* relecture 4 : le dé du jeu, avec les coins de l'arrière cachés par les coins ronds de la face (la face du dessus ne dépasse plus) */
   function deLoto(c,x,y,s,coul,n,{a=0,L=()=>0}={}){ const [cl,cf,cm]=DE_MS[coul], e=s*.2, r=s*.14;
@@ -51,9 +55,10 @@ FILMS['associer']=function(){
     c.fillStyle=cl; c.beginPath(); c.roundRect(-s/2,-s/2,s,s,r); c.fill(); c.stroke();
     if(n) pointsMS(c,0,0,s,n,{pt:'#343a40',bord:'#343a40',L}); c.restore(); }
   function dessiner(T){
-    if(T>=j){ K.debut('salonJeu'); const u=entreE(T,tLance-.1,tLance+1.1), [x,y]=volMA([1000,690],[1260,690],u,180);
+    if(T>=j){ K.debut('salonJeu'); pluie(fond,T); { const l=luMS(T,tMaison-.4,tBye); if(l>0){ haloMS(fond,c=>c.roundRect(1380,82,240,300,18),l); ephemeride(fond); } }
+      const u=entreE(T,tLance-.1,tLance+1.1), [x,y]=volMA([1000,690],[1260,690],u,180);
       ombreMS(fond,x+16,820,150*(1-.4*Math.sin(Math.PI*u)),16); deLoto(fond,x,y,240,'blanc',u<1?1+Math.floor(u*11)%6:4,{a:4*Math.PI*douxE(u),L:()=>luMS(T,tNombre-.4,tBye-.4)});
-      horlogeLueur(T); K.nuit(T); return; }
+      K.nuit(T); return; }
     K.debut('salon'); pluie(fond,T);
     const tous=T>=q, R=T>=r;
     const jetons=[[3,T>=trois?(T-tJ3+.1)/.5:0],[5,T>=cinq?(T-tJ5+.1)/.5:0],[6,R?(T-tJ6+.1)/.5:0]];
@@ -73,7 +78,6 @@ FILMS['associer']=function(){
     if(T>=cinq&&T<q){ const [x,y]=pos(caseDe(5)); fil(dev,x,y,luMS(T,tMot5-.4,tJ5-.3)); }
     if(T<acc+4) ceintureMS(fond,1500,52,.8);
     K.nuit(T); }
-  function horlogeLueur(T){ lueurMS(fond,1500,230,170,170,luMS(T,tMaison-.4,tBye)*.6); }
 
   miniMS(tMeme+.3,'Les points,<br>le mot,<br>le <span style="color:#862e9c">chiffre</span> !',{x:40,w:520,y:24,fs:70,bas:20,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
