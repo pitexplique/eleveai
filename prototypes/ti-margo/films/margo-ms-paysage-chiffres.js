@@ -24,7 +24,7 @@ FILMS['chiffres']=function(){
     c.fillStyle='#d0ebff'; for(const k of [.22,.78]){ c.beginPath(); c.rect(x+w*k-36,y+50,72,72); c.fill(); c.stroke(); } c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x+w/2-38,760-150,76,150,[30,30,0,0]); c.fill(); c.stroke(); }
   function decorRue(c){ ciel(c,760); nuageMS(c,560,120,.9); nuageMS(c,1500,90,.7);
     /* relecture 4 : les maisons commencent à droite de la queue de Ti Margo (x > 590) */
-    maisonette(c,620,290,380,'#ffe8cc','#e8590c'); maisonette(c,960,300,330,'#e6fcf5','#c92a2a'); maisonette(c,1310,290,400,'#fff3bf','#5f3dc4'); maisonette(c,1650,240,350,'#f3f0ff','#2b8a3e');
+    maisonette(c,620,290,380,'#ffe8cc','#e8590c'); maisonette(c,960,300,330,'#e6fcf5','#c92a2a'); maisonette(c,1310,290,400,'#fff3bf','#5f3dc4'); maisonette(c,1636,234,350,'#f3f0ff','#2b8a3e');
     trottoir(c); }
   /* l'immeuble aux six portes : 2 étages ; le balcon du haut est une dalle sous les portes 1, 2, 3 */
   const DX=[1000,1350,1700], DW=210, DH=330, DB=[470,920];
@@ -36,15 +36,15 @@ FILMS['chiffres']=function(){
   /* les trois grandes portes de la question */
   const TX=[1010,1340,1670], TW=260, TH=470, TB=900, TQ=[5,2,6];
   function decorTrois(c){ ciel(c,760); nuageMS(c,440,130,.8); maisonette(c,30,320,320,'#ffe8cc','#e8590c'); trottoir(c);
-    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(860,260,1030,680); c.fill(); c.stroke(); c.fillStyle='rgba(201,162,126,.18)'; for(let y=300;y<920;y+=60) c.fillRect(860,y,1030,4);
-    c.fillStyle='#c9a27e'; c.beginPath(); c.moveTo(845,262); c.lineTo(1375,150); c.lineTo(1905,262); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(870,900,1010,40,6); c.fill(); c.stroke(); }
+    c.fillStyle='#fff4e6'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(860,260,1010,680); c.fill(); c.stroke(); c.fillStyle='rgba(201,162,126,.18)'; for(let y=300;y<920;y+=60) c.fillRect(860,y,1010,4);
+    /* relecture 7 : le toit s'arrête avant le bord droit */ c.lineJoin='round'; c.fillStyle='#c9a27e'; c.beginPath(); c.moveTo(842,262); c.lineTo(1365,150); c.lineTo(1888,262); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#adb5bd'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(870,900,990,40,6); c.fill(); c.stroke(); }
   /* la maison du jeu : une porte avec son numéro, une boîte aux lettres */
   function decorMaison(c){ ciel(c,760); nuageMS(c,700,110,.9); trottoir(c);
-    c.fillStyle='#fff3bf'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(880,180,1000,700); c.fill(); c.stroke();
-    c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(850,182); c.lineTo(1380,40); c.lineTo(1910,182); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#fff3bf'; c.strokeStyle='#c9a27e'; c.lineWidth=8; c.beginPath(); c.rect(880,180,980,700); c.fill(); c.stroke();
+    c.fillStyle='#e8590c'; c.beginPath(); c.lineJoin='round'; c.moveTo(852,182); c.lineTo(1370,40); c.lineTo(1888,182); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#d0ebff'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.rect(1560,300,220,200); c.fill(); c.stroke(); c.beginPath(); c.moveTo(1670,300); c.lineTo(1670,500); c.moveTo(1560,400); c.lineTo(1780,400); c.stroke();
-    c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(900,880,960,40,6); c.fill(); c.stroke(); }
+    c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(900,880,940,40,6); c.fill(); c.stroke(); }
 
   /* ---------- les objets ---------- */
   /* une porte : (x, yBas) = le bas au milieu ; une plaque blanche, un très gros chiffre tracé ; o = 0 fermée → 1 ouverte (elle tourne sur la gauche) */
