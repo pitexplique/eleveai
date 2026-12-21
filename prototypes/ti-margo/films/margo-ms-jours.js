@@ -37,8 +37,9 @@ FILMS['jours']=function(outils){
   function fleche(c,[x0,y0],[x1,y1],u,h=90){ if(u<=0) return; c.save(); c.strokeStyle='#f08c00'; c.fillStyle='#f08c00'; c.lineWidth=14; c.lineCap='round'; const n=30, P=[];
     for(let i=0;i<=n*Math.min(1,u);i++){ const v=i/n; P.push([x0+(x1-x0)*v,y0+(y1-y0)*v-Math.sin(Math.PI*v)*h]); }
     c.beginPath(); P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.stroke(); if(P.length>2){ const [a,b]=P[P.length-1], [pa,pb]=P[P.length-3]; c.translate(a,b); c.rotate(Math.atan2(b-pb,a-pa)); c.beginPath(); c.moveTo(20,0); c.lineTo(-18,-20); c.lineTo(-18,20); c.closePath(); c.fill(); } c.restore(); }
-  function bulle(c,x,y,z,dx,dessin){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(z,z); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.ellipse(0,0,150,120,0,0,7); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(dx*20,104); c.lineTo(dx*60,190); c.lineTo(dx*70,96); c.closePath(); c.fill(); c.stroke(); c.fillRect(dx*20+(dx<0?-50:0),88,52,16); dessin(c); c.restore(); }
+  function bulle(c,x,y,z,dx,dessin){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(z,z); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=6; c.lineJoin='round';
+    /* relecture 6 : la bulle et sa pointe = un seul contour (plus d'encoche à la base de la pointe) */
+    c.save(); c.scale(dx,1); c.beginPath(); c.ellipse(0,0,150,120,0,Math.acos(20/150),Math.acos(74/150)+2*Math.PI); c.lineTo(60,190); c.closePath(); c.fill(); c.stroke(); c.restore(); dessin(c); c.restore(); }
   function pinceau(c){ c.fillStyle='#ff8787'; c.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5, rr=i%2?34:46; c.lineTo(-30+Math.cos(a)*rr,26+Math.sin(a)*rr); } c.closePath(); c.fill();
     c.save(); c.rotate(-.7); c.fillStyle='#e9b872'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.roundRect(-10,-90,20,110,8); c.fill(); c.stroke(); c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(-13,20,26,22,4); c.fill(); c.stroke();
     c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.beginPath(); c.moveTo(-13,42); c.quadraticCurveTo(-14,72,0,86); c.quadraticCurveTo(14,72,13,42); c.closePath(); c.fill(); c.stroke(); c.restore(); }
@@ -54,7 +55,7 @@ FILMS['jours']=function(outils){
       /* le fauteuil du grand */ fond.save(); fond.strokeStyle='#4d6f52'; fond.lineWidth=8; fond.fillStyle='#8fb58f'; fond.beginPath(); fond.roundRect(650,640,390,420,56); fond.fill(); fond.stroke(); fond.fillStyle='#a3c5a1'; fond.beginPath(); fond.roundRect(676,880,338,110,30); fond.fill(); fond.stroke(); fond.restore();
       personneMS(fond,845,905,.8,{coul:'#3f9d7a',peau:'#c98f62',chev:'#2a1c14',coupe:'chignon',assis:true});
       enfantMS(fond,235,1060,1.3*Math.min(1,zf),{coul:'#e03131',dir:1});
-      bulle(fond,215,345,zoom(T,tHierJ-.2,.35),1,c=>pinceau(c));
+      bulle(fond,215,365,zoom(T,tHierJ-.2,.35),1,c=>pinceau(c));
       bulle(fond,640,370,zoom(T,tDemJ-.2,.35),1,c=>parc(c));
       K.nuit(T); return; }
     const Q=T>=q, R=T>=r;
