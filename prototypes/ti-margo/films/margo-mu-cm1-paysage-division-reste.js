@@ -95,22 +95,22 @@ FILMS['division-reste']=function(outils){
       et(c,T,ap+.3,`que faire du reste${NBSP}?`,520,58,58,ORANGE); apprisMu48P(c,T,1,-30,178,[`le reste${NBSP}: ce qui ne remplit`,'pas un groupe'],tA1,{taille:66,coul:'#74c0fc'});
       apprisMu48P(c,T,2,-30,376,T>=tA2b?[`une place pour tous${NBSP}:`,'un groupe de plus']:[`une place pour tous${NBSP}:`],tA2,{taille:66}); apprisMu48P(c,T,3,-30,574,T>=tA3b?[`des paquets complets${NBSP}:`,'le reste ne compte pas']:[`des paquets complets${NBSP}:`],tA3,{taille:66,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* 53 = 8 × 6 + 5 : huit bouquets complets */
-      for(let b=0;b<8;b++) bouquetMu48P(c,-40+(b%4)*113,48+Math.floor(b/4)*118,15.5,T>=f8+b*.15?zoom(T,f8+b*.15,.25):0); if(T>=f5-.4) for(let i=0;i<5;i++) roseMu48P(c,404+(i%3)*37+(i>2?18:0),44+Math.floor(i/3)*112,16,66,zoom(T,f5-.4+i*.08,.25));
+      for(let b=0;b<8;b++) bouquetMu48P(c,-40+(b%4)*113,48+Math.floor(b/4)*121,14.5,T>=f8+b*.15?zoom(T,f8+b*.15,.25):0); if(T>=f5-.4) for(let i=0;i<5;i++) roseMu48P(c,404+(i%3)*37+(i>2?18:0),44+Math.floor(i/3)*112,16,66,zoom(T,f5-.4+i*.08,.25));
       ligneTA(c,T,205,305,[['8',f8],['×',fF,J],['6',f6],['=',f48-.05],['48',f48]],92,{maxW:550}); ligneTA(c,T,205,405,[['53',f5-.5],['−',f5-.4,J],['48',f5-.3],['=',f5-.05],['5',f5,'#ffc078']],92,{maxW:550}); et(c,T,f5+.5,'8 bouquets, reste 5',205,498,48,VERT);
-      piegeTA(c,T,'A',-54,592,['9e pas complet'],R2('A'),fCo,fCp+.3,{taille:58}); piegeTA(c,T,'B',-54,676,[`le reste${NBSP}: 5`],R2('B'),fDo,fRe+.3,{taille:58}); }
+      piegeTA(c,T,'A',-54,592,[`9e${NBSP}: pas complet`],R2('A'),fCo,fCp+.3,{taille:56}); piegeTA(c,T,'B',-54,671,[`le reste${NBSP}: 5`],R2('B'),fDo,fRe+.3,{taille:58}); }
     else if(T>=q2){ /* 53 roses, des bouquets de 6 */
       ligneTA(c,T,205,60,[['53',q53],['÷',q6-.15,J],['6',q6]],108,{maxW:540}); placesTA(53,14,205,252,592,262).forEach((p,i)=>{ const t=q53+i*.02; if(T>=t) roseMu48P(c,p.x,p.y-18,17,46,zoom(T,t,.25)); });
-      clemenceMu48P(c,-10,1000,.98,{carnet:[78,-262],brasD:[[94,-300],[78,-262]]}); et(c,T,q53+.6,'53 roses',330,434,48,ROSE); bouquetMu48P(c,330,524,20,T>=q6-.3?zoom(T,q6-.3,.3):0); et(c,T,q6+.4,'bouquets de 6',318,664,42,BLEU); }
+      clemenceMu48P(c,18,1000,.98,{carnet:[78,-262],brasD:[[94,-300],[78,-262]]}); et(c,T,q53+.6,'53 roses',330,434,48,ROSE); bouquetMu48P(c,330,528,17,T>=q6-.3?zoom(T,q6-.3,.3):0); et(c,T,q6+.4,'bouquets de 6',318,664,42,BLEU); }
     else if(T>=rep1){ /* 43 = 5 × 8 + 3 : une navette de plus */
-      for(let b=0;b<6;b++){ const t=b<5?e5+b*.16:eU; if(T>=t) navetteMu48P(c,54+(b%2)*302,82+Math.floor(b/2)*84,288,b<5?8:3,b*8,zoom(T,t,.25),b<5?'#1c7ed6':'#e67700'); }
-      if(T>=e3&&T<eU) for(let i=0;i<3;i++) busteMu48P(c,290+i*62,196,24,{...mineMu48P(40+i),z:zoom(T,e3+i*.1,.25)});
+      for(let b=0;b<6;b++){ const t=b<5?e5+b*.16:eU; if(T>=t) navetteMu48P(c,54+(b%2)*302,82+Math.floor(b/2)*84,258,b<5?8:3,b*8,zoom(T,t,.25),b<5?'#1c7ed6':'#e67700'); }
+      if(T>=e3&&T<eU) for(let i=0;i<3;i++) busteMu48P(c,300+i*56,206,20,{...mineMu48P(40+i),z:zoom(T,e3+i*.1,.25)});
       ligneTA(c,T,205,310,[['5',e5],['×',eF,J],['8',e8],['=',e40-.05],['40',e40]],84,{maxW:550}); ligneTA(c,T,205,402,[['43',e3-.5],['−',e3-.4,J],['40',e3-.3],['=',e3-.05],['3',e3,'#ffc078']],84,{maxW:550}); ligneTA(c,T,205,494,[['5',eU-.4],['+',eU-.2,J],['1',eU],['=',e6-.05],['6',e6,OK]],88,{maxW:550});
-      piegeTA(c,T,'A',-54,592,['3 invités oubliés'],R1('A'),eLa,eTr+.4,{taille:58}); piegeTA(c,T,'C',-54,676,[`le reste${NBSP}: 3`],R1('C'),eDo,eRe+.4,{taille:58}); }
+      piegeTA(c,T,'A',-54,592,['3 invités oubliés'],R1('A'),eLa,eTr+.4,{taille:58}); piegeTA(c,T,'C',-54,671,[`le reste${NBSP}: 3`],R1('C'),eDo,eRe+.4,{taille:58}); }
     else if(T>=q1){ /* 43 invités, des navettes de 8 places */
       ligneTA(c,T,205,60,[['43',q43],['÷',q43+.4,J],['8',q43+.5]],108,{maxW:540}); placesTA(43,11,205,257,590,274).forEach((p,i)=>{ const t=q43+i*.02; if(T>=t) busteMu48P(c,p.x,p.y-10,20,{...mineMu48P(i),z:zoom(T,t,.25)}); });
-      clemenceMu48P(c,-10,1000,.98,{carnet:[78,-262],brasD:[[94,-300],[78,-262]]}); et(c,T,q43+.6,'43 invités',330,440,48,ROSE); if(T>=qN) navetteMu48P(c,338,602,300,0,0,zoom(T,qN,.3)); et(c,T,q8,'8 places',330,662,48,BLEU); }
+      clemenceMu48P(c,18,1000,.98,{carnet:[78,-262],brasD:[[94,-300],[78,-262]]}); et(c,T,q43+.6,'43 invités',330,440,48,ROSE); if(T>=qN) navetteMu48P(c,338,602,300,0,0,zoom(T,qN,.3)); et(c,T,q8,'8 places',330,662,48,BLEU); }
     else if(T>=l3){ /* 75 dragées, des sachets de 8 */
-      const S=g=>[4+(g%3)*199,84+Math.floor(g/3)*164], tg=g=>v9+g*.24; for(let g=0;g<9;g++) if(T>=tg(g)) sachetMu48P(c,...S(g),176,zoom(T,tg(g),.25));
+      const S=g=>[4+(g%3)*199,90+Math.floor(g/3)*164], tg=g=>v9+g*.24; for(let g=0;g<9;g++) if(T>=tg(g)) sachetMu48P(c,...S(g),176,zoom(T,tg(g),.25));
       for(let i=0;i<75;i++){ const g=Math.floor(i/8), a=[-70+(i%15)*39,526+Math.floor(i/15)*40]; let x,y,z=T>=v75+i*.012?zoom(T,v75+i*.012,.2):0; if(g<9) [x,y]=volMu48P(T,tg(g)+.1,.45,a,placeMu48P(...S(g),i%8)); else { const k=i-72, b=[40+k*74,620]; [x,y]=volMu48P(T,v3-.5,.5,a,b); const tm=vCr-.1+k*.3; if(T>=tm) [x,y]=volMu48P(T,tm,.35,b,[401,588]); if(T>=tm+.38) z=0; if(T>=v3-.5) z*=1.5; } drageeMu48P(c,x,y,17,i,z); }
       if(T>=vCl) clemenceMu48P(c,400,900,.7,{carnet:null}); if(T>=vCl) for(let k=0;k<3;k++){ const tm=vCr-.1+k*.3; if(T>=tm&&T<tm+.38) drageeMu48P(c,...volMu48P(T,tm,.35,[40+k*74,620],[401,588]),24,72+k); }
       et(c,T,v75+.4,'75 dragées',668,56,44,ROSE); et(c,T,v8,'sachets de 8',972,56,42,ORANGE); ligneTA(c,T,820,180,[['9',v9],['×',vF,J],['8',v8b],['=',v72-.05],['72',v72]],116,{maxW:600}); ligneTA(c,T,828,315,[['75',v3-.5],['−',v3-.4,J],['72',v3-.3],['=',v3-.05],['3',v3,'#ffc078']],112,{maxW:570});
