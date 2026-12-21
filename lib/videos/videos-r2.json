@@ -31983,5 +31983,23 @@
   "short": true,
   "youtube": null,
   "coach": null
+ },
+ "margo-gs-gauche-droite": {
+  "fichier": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-paysage.mp4",
+  "poster": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-paysage-miniature.vignette.webp",
+  "titre": "Les pizzas de la livreuse : gauche, droite — Ti Margo — épisode 40 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_gauche_droite&display=simple"
+ },
+ "margo-gs-gauche-droite-short": {
+  "fichier": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-short.mp4",
+  "poster": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/40-gs-gauche-droite/eleveai-maths-margo-gs-gauche-droite-short-miniature.vignette.webp",
+  "titre": "Le gardien de but : gauche ou droite ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_gauche_droite&display=simple"
  }
 }
