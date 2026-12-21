@@ -12815,5 +12815,310 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-mu-cm1-multiplier-mental-short": {
+    "question": [
+      "12 équipes",
+      "de 8 enfants"
+    ],
+    "accroche": "COMBIEN D'ENFANTS ?",
+    "calcul": [
+      [
+        "96 ?",
+        "jaune",
+        110
+      ],
+      [
+        "80 ?",
+        "jaune",
+        110
+      ],
+      [
+        "82 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-poser-multiplication-short": {
+    "question": [
+      "Une traversée : 805 m",
+      "J'en fais 4"
+    ],
+    "accroche": "COMBIEN DE MÈTRES ?",
+    "calcul": [
+      [
+        "3 200 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 220 ?",
+        "jaune",
+        110
+      ],
+      [
+        "340 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-fois-10-100-1000-short": {
+    "question": [
+      "18 kg de plantes par jour",
+      "pendant 100 jours"
+    ],
+    "accroche": "COMBIEN DE KILOS ?",
+    "calcul": [
+      [
+        "180 ?",
+        "jaune",
+        110
+      ],
+      [
+        "18 000 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 800 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-probleme-multiplication-short": {
+    "question": [
+      "7 groupes",
+      "de 6 narvals"
+    ],
+    "accroche": "COMBIEN DE NARVALS ?",
+    "calcul": [
+      [
+        "42 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-multiplier-decimal-short": {
+    "question": [
+      "Un tour : 0,25 km",
+      "J'en fais 8"
+    ],
+    "accroche": "COMBIEN DE KILOMÈTRES ?",
+    "calcul": [
+      [
+        "20 ?",
+        "jaune",
+        110
+      ],
+      [
+        "200 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-multiplication-defi-short": {
+    "question": [
+      "7 rattrapés : + 25 chacun",
+      "3 ratés : − 10 chacun"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "145 ?",
+        "jaune",
+        110
+      ],
+      [
+        "205 ?",
+        "jaune",
+        110
+      ],
+      [
+        "175 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche",
+    "margo": [
+      190,
+      1054,
+      640
+    ]
+  },
+  "margo-mu-cm1-division-sens-short": {
+    "question": [
+      "45 bisons",
+      "5 groupes égaux"
+    ],
+    "accroche": "COMBIEN PAR GROUPE ?",
+    "calcul": [
+      [
+        "40 ?",
+        "jaune",
+        110
+      ],
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "225 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-division-multiplication-short": {
+    "question": [
+      "Une cigale : 6 pattes",
+      "Je compte 42 pattes"
+    ],
+    "accroche": "COMBIEN DE CIGALES ?",
+    "calcul": [
+      [
+        "36 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "252 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-division-posee-short": {
+    "question": [
+      "78 personnes",
+      "6 places par bateau"
+    ],
+    "accroche": "COMBIEN DE BATEAUX ?",
+    "calcul": [
+      [
+        "11 ?",
+        "jaune",
+        110
+      ],
+      [
+        "468 ?",
+        "jaune",
+        110
+      ],
+      [
+        "13 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-division-reste-short": {
+    "question": [
+      "29 gymnastes",
+      "Des équipes de 5"
+    ],
+    "accroche": "COMBIEN D'ÉQUIPES COMPLÈTES ?",
+    "calcul": [
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-probleme-division-short": {
+    "question": [
+      "96 lucioles",
+      "8 buissons"
+    ],
+    "accroche": "COMBIEN PAR BUISSON ?",
+    "calcul": [
+      [
+        "88 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "768 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mu-cm1-division-defi-short": {
+    "question": [
+      "63 morses, par 7",
+      "2 groupes plongent"
+    ],
+    "accroche": "COMBIEN SUR LA GLACE ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "61 ?",
+        "jaune",
+        110
+      ],
+      [
+        "49 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

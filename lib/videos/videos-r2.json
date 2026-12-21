@@ -31623,5 +31623,221 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_saisons&display=simple"
+ },
+ "margo-mu-cm1-multiplier-mental": {
+  "fichier": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-paysage-miniature.vignette.webp",
+  "titre": "Les couverts de la serveuse : multiplier de tête — Ti Margo — épisode 39 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple"
+ },
+ "margo-mu-cm1-multiplier-mental-short": {
+  "fichier": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-short.mp4",
+  "poster": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/39-cm1-multiplier-mental/eleveai-maths-margo-mu-cm1-multiplier-mental-short-miniature.vignette.webp",
+  "titre": "Le tir à la corde : multiplier de tête — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_mental&display=simple"
+ },
+ "margo-mu-cm1-poser-multiplication": {
+  "fichier": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-paysage-miniature.vignette.webp",
+  "titre": "Les cahiers du directeur d'école : poser une multiplication — Ti Margo — épisode 40 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple"
+ },
+ "margo-mu-cm1-poser-multiplication-short": {
+  "fichier": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-short.mp4",
+  "poster": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/40-cm1-poser-multiplication/eleveai-maths-margo-mu-cm1-poser-multiplication-short-miniature.vignette.webp",
+  "titre": "La planche à voile : poser une multiplication — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_posee&display=simple"
+ },
+ "margo-mu-cm1-fois-10-100-1000": {
+  "fichier": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-paysage-miniature.vignette.webp",
+  "titre": "Les avions de la contrôleuse aérienne : fois 10, 100, 1 000 — Ti Margo — épisode 41 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple"
+ },
+ "margo-mu-cm1-fois-10-100-1000-short": {
+  "fichier": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-short.mp4",
+  "poster": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/41-cm1-fois-10-100-1000/eleveai-maths-margo-mu-cm1-fois-10-100-1000-short-miniature.vignette.webp",
+  "titre": "Les gorilles : fois 10, 100, 1 000 — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_puissance_dix&display=simple"
+ },
+ "margo-mu-cm1-probleme-multiplication": {
+  "fichier": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-paysage-miniature.vignette.webp",
+  "titre": "Les musiciens du chef d'orchestre : quand multiplier ? — Ti Margo — épisode 42 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple"
+ },
+ "margo-mu-cm1-probleme-multiplication-short": {
+  "fichier": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-short.mp4",
+  "poster": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/42-cm1-probleme-multiplication/eleveai-maths-margo-mu-cm1-probleme-multiplication-short-miniature.vignette.webp",
+  "titre": "Les narvals : quand multiplier ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_probleme&display=simple"
+ },
+ "margo-mu-cm1-multiplier-decimal": {
+  "fichier": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-paysage-miniature.vignette.webp",
+  "titre": "Les pistes de la monitrice de ski : multiplier un nombre décimal — Ti Margo — épisode 43 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple"
+ },
+ "margo-mu-cm1-multiplier-decimal-short": {
+  "fichier": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-short.mp4",
+  "poster": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/43-cm1-multiplier-decimal/eleveai-maths-margo-mu-cm1-multiplier-decimal-short-miniature.vignette.webp",
+  "titre": "Le cyclisme sur piste : multiplier un nombre décimal — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_decimale_posee&display=simple"
+ },
+ "margo-mu-cm1-multiplication-defi": {
+  "fichier": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-paysage-miniature.vignette.webp",
+  "titre": "Les vols du pilote d'hélicoptère : un défi de multiplication — Ti Margo — épisode 44 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple"
+ },
+ "margo-mu-cm1-multiplication-defi-short": {
+  "fichier": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/44-cm1-multiplication-defi/eleveai-maths-margo-mu-cm1-multiplication-defi-short-miniature.vignette.webp",
+  "titre": "Le boomerang : un défi de multiplication — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=multiplication&microId=multiplication_defi&display=simple"
+ },
+ "margo-mu-cm1-division-sens": {
+  "fichier": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-paysage-miniature.vignette.webp",
+  "titre": "Les équipages du skipper : le sens de la division — Ti Margo — épisode 45 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_sens&display=simple"
+ },
+ "margo-mu-cm1-division-sens-short": {
+  "fichier": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-short.mp4",
+  "poster": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/45-cm1-division-sens/eleveai-maths-margo-mu-cm1-division-sens-short-miniature.vignette.webp",
+  "titre": "Les bisons : le sens de la division — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_sens&display=simple"
+ },
+ "margo-mu-cm1-division-multiplication": {
+  "fichier": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-paysage-miniature.vignette.webp",
+  "titre": "Les élèves du moniteur de surf : multiplication et division — Ti Margo — épisode 46 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_lien_multiplication&display=simple"
+ },
+ "margo-mu-cm1-division-multiplication-short": {
+  "fichier": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-short.mp4",
+  "poster": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/46-cm1-division-multiplication/eleveai-maths-margo-mu-cm1-division-multiplication-short-miniature.vignette.webp",
+  "titre": "Les cigales : multiplication et division — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_lien_multiplication&display=simple"
+ },
+ "margo-mu-cm1-division-posee": {
+  "fichier": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-paysage-miniature.vignette.webp",
+  "titre": "Les plateaux de la cheffe de cuisine : poser une division — Ti Margo — épisode 47 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_posee&display=simple"
+ },
+ "margo-mu-cm1-division-posee-short": {
+  "fichier": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-short.mp4",
+  "poster": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/47-cm1-division-posee/eleveai-maths-margo-mu-cm1-division-posee-short-miniature.vignette.webp",
+  "titre": "Le rafting : poser une division — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_posee&display=simple"
+ },
+ "margo-mu-cm1-division-reste": {
+  "fichier": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-paysage-miniature.vignette.webp",
+  "titre": "Les tables du mariage : que faire du reste ? — Ti Margo — épisode 48 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_reste&display=simple"
+ },
+ "margo-mu-cm1-division-reste-short": {
+  "fichier": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-short.mp4",
+  "poster": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/48-cm1-division-reste/eleveai-maths-margo-mu-cm1-division-reste-short-miniature.vignette.webp",
+  "titre": "La gymnastique rythmique : que faire du reste ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_reste&display=simple"
+ },
+ "margo-mu-cm1-probleme-division": {
+  "fichier": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-paysage-miniature.vignette.webp",
+  "titre": "Les menus de la diététicienne : quand diviser ? — Ti Margo — épisode 49 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_probleme&display=simple"
+ },
+ "margo-mu-cm1-probleme-division-short": {
+  "fichier": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-short.mp4",
+  "poster": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/49-cm1-probleme-division/eleveai-maths-margo-mu-cm1-probleme-division-short-miniature.vignette.webp",
+  "titre": "Les lucioles : quand diviser ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_probleme&display=simple"
+ },
+ "margo-mu-cm1-division-defi": {
+  "fichier": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-paysage-miniature.vignette.webp",
+  "titre": "Les tentes du gardien de camping : un défi de division — Ti Margo — épisode 50 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_defi&display=simple"
+ },
+ "margo-mu-cm1-division-defi-short": {
+  "fichier": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/50-cm1-division-defi/eleveai-maths-margo-mu-cm1-division-defi-short-miniature.vignette.webp",
+  "titre": "Les morses : un défi de division — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_defi&display=simple"
  }
 }
