@@ -51,13 +51,13 @@ const bondMA=(T,t,k=.18,d=.7)=>T<t||T>t+d?1:1+k*Math.sin(Math.PI*(T-t)/d);
 /* va de A à B en arc */
 const volMA=([x0,y0],[x1,y1],u,h=90)=>{ u=douxE(Math.max(0,Math.min(1,u))); return [x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(Math.PI*u)*h]; };
 const bornMA=u=>Math.max(0,Math.min(1,u));
-/* la main verte de Ti Margo, qui montre : main OUVERTE (Frédéric, 21/12 : un seul doigt levé ressemblait à un geste grossier).
-   Le bout des doigts du milieu en (x, y), le bras vient d'en bas à gauche */
+/* la main verte de Ti Margo, qui montre : le bout du doigt en (x, y), le bras vient d'en bas à gauche */
 function mainMA(c,x,y,s=1,z=1){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.translate(x,y); c.rotate(.5); c.scale(s,s); c.fillStyle='#6cc24a'; c.strokeStyle='#14602a'; c.lineWidth=4; c.lineJoin='round';
-  const doigt=(px,py,h,a,l=21)=>{ c.save(); c.translate(px,py); c.rotate(a); c.beginPath(); c.roundRect(-l/2,-h,l,h,10); c.fill(); c.stroke(); c.restore(); };
   c.beginPath(); c.roundRect(-22,86,44,110,18); c.fill(); c.stroke();
-  doigt(-22,64,56,-.3); doigt(25,64,54,.3); doigt(-7,60,66,-.1); doigt(9,60,65,.1); doigt(-26,94,50,-1.05);
-  c.beginPath(); c.roundRect(-36,44,72,64,26); c.fill(); c.stroke(); c.restore(); }
+  c.beginPath(); c.roundRect(-34,44,66,64,26); c.fill(); c.stroke();
+  for(const dx of [22,4]){ c.beginPath(); c.roundRect(dx-9,38,20,34,10); c.fill(); c.stroke(); }
+  c.beginPath(); c.roundRect(-30,-2,25,82,12); c.fill(); c.stroke();
+  c.beginPath(); c.roundRect(-46,62,20,38,10); c.fill(); c.stroke(); c.restore(); }
 /* un cadre de choix : blanc, qui s'éclaire (lueur) ou pâlit (pale) */
 function choixMA(c,x,y,w,h,{lueur=0,pale=0,coul='#17452a',fond='#fff'}={},dedans=()=>{}){ haloMA(c,x,y,w*.72,h*.8,lueur); c.save(); c.translate(x,y); const k=1+.05*lueur; c.scale(k,k);
   c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.roundRect(-w/2+5,-h/2+8,w,h,28); c.fill();
