@@ -31344,5 +31344,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_manque&display=simple"
+ },
+ "margo-gs-ajout-short": {
+  "fichier": "gs/maths/ti-margo/25-gs-ajout/eleveai-maths-margo-gs-ajout-short.mp4",
+  "poster": "gs/maths/ti-margo/25-gs-ajout/eleveai-maths-margo-gs-ajout-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/25-gs-ajout/eleveai-maths-margo-gs-ajout-short-miniature.vignette.webp",
+  "titre": "Les chauves-souris de la grotte : combien maintenant ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_ajout&display=simple"
  }
 }
