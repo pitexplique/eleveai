@@ -125,7 +125,7 @@ FILMS['division-defi']=function(outils){
     else { /* l'accroche : l'entrée du camping */
       campingMu50P(c); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; for(const x of [566,1090]){ c.beginPath(); c.rect(x-14,250,28,460); c.fill(); c.stroke(); } c.beginPath(); c.roundRect(545,200,566,86,14); c.fill(); c.stroke(); ecrire(c,'CAMPING',828,245,60,'#fff3bf');
       persoMu50P(c,735,716,.74,{haut:'#4dabf7',bas:'#343a40',peau:'#8d5524',cheveux:'#1a1008'}); persoMu50P(c,995,716,.72,{haut:'#ffa94d',bas:'#5f3dc4',peau:'#8d5524',cheveux:'#1a1008',coupe:'long'}); persoMu50P(c,866,718,.42,{haut:'#f06595',bas:'#1c7ed6',peau:'#8d5524',cheveux:'#1a1008'});
-      const b=Math.sin(T*1.6)*5; bastienMu50P(c,400,722,1.14,{plan:[104,-262+b],brasD:[[104,-320],[104,-280+b]]}); et(c,T,finTitre+.08,'Bastien',40,62,58,BLEU); et(c,T,tGa,'gardien',45,160,52,VERT); if(T>=tAc) et(c,T,T>=tVe?tVe:T>=tEm?tEm:tAc,T>=tVe?'il veille sur tous':T>=tEm?'les emplacements':'les campeurs',T<tEm?62:T<tVe?104:122,256,40,ORANGE); }
+      const b=Math.sin(T*1.6)*5; bastienMu50P(c,400,722,1.14,{plan:[104,-262+b],brasD:[[104,-320],[104,-280+b]]}); et(c,T,finTitre+.08,'Bastien',40,62,58,BLEU); et(c,T,tGa,'gardien',45,160,52,VERT); if(T>=tAc) et(c,T,T>=tVe?tVe:T>=tEm?tEm:tAc,T>=tVe?'il veille sur tous':T>=tEm?'les emplacements':'les campeurs',T<tEm?62:T<tVe?104:122,256,T>=tEm&&T<tVe?34:40,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

@@ -123,7 +123,7 @@ FILMS['division-reste']=function(outils){
         ligneTA(c,T,828,420,[['50',t2-.55],['−',t2-.45,J],['48',t2-.35],['=',t2-.05],['2',t2,'#ffc078']],112,{maxW:570}); et(c,T,t2+.3,'reste 2 invités',820,535,52,ORANGE); ligneTA(c,T,820,652,[['50',t50b],['÷',tDi,J],['8',t8c],[':',t8c+.2],['6,',t6c,OK],['reste',tRb],['2',t2b,'#ffc078']],80,{maxW:610}); }
       else { et(c,T,l2+.1,'6 tables pleines',820,90,56,VERT); et(c,T,uDe,`2 invités debout${NBSP}?`,820,210,56,ROSE); if(T>=uUn) et(c,T,uUn,'une table de plus',820,340,56,ORANGE); ligneTA(c,T,820,490,[['6',uIl],['+',uUn,J],['1',uUn+.05],['=',u7-.05],['7',u7,OK]],130,{maxW:600}); et(c,T,u7+.3,'7 tables',820,640,66,VERT,1); } }
     else { /* l'accroche : la salle décorée */
-      salleMu48P(c); noceMu48P(c,700,600,190); noceMu48P(c,1010,610,210); clemenceMu48P(c,500,740,1.16,{carnet:[84,-250],brasD:[[96,-300],[84,-250]]}); noceMu48P(c,200,715,300); noceMu48P(c,850,716,270);
+      salleMu48P(c); noceMu48P(c,700,600,190); noceMu48P(c,1010,610,210); clemenceMu48P(c,500,722,1.16,{carnet:[84,-250],brasD:[[96,-300],[84,-250]]}); noceMu48P(c,200,715,300); noceMu48P(c,850,716,270);
       et(c,T,finTitre+.08,'Clémence',76,62,56,BLEU); et(c,T,tOr-.3,'les mariages',98,160,48,VERT); if(T>=tFl&&T<tPl) et(c,T,T>=tRp?tRp:T>=tMs?tMs:tFl,T>=tRp?'le repas':T>=tMs?'la musique':'les fleurs',70,256,48,ORANGE); if(T>=tPl) et(c,T,tPl,'une place pour tous',165,256,46,ROSE,1); }
     tab.maj(); }
 
