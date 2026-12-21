@@ -1,12 +1,12 @@
 # Ti Margo : GRANDE SECTION, LOT 7 — « Longueurs et masses » et « Le temps », épisodes 42 → 52 (21/12/2026)
 
-⏳ **À VALIDER par Frédéric.** Écriture seulement : aucun JSON de voix, aucun WAV, aucun film avant son « go ».
+✅ **VALIDÉ par Frédéric le 21/12/2026** (« Validé, dernier lot »), sans retouche. Aucun JSON de voix, aucun WAV, aucun film avant son « go » pour enregistrer.
 
 Lot : deux notions entières du coach, dans l'ordre du coach (11 micros, 22 vidéos).
 - `grandeurs` (6 micros) : le plus long, l'escalier, la bande témoin, la balance, ranger trois masses, même masse.
 - `temps` (5 micros) : d'abord ensuite enfin, les jours, la date, les mois et les saisons, les durées.
 
-## À trancher
+## Choix du lot (validés avec lui)
 1. **Les saisons (51)** sont celles de l'hémisphère nord, comme dans le coach : la voix dit « dans cette forêt, en janvier, c'est l'hiver ». Aucune mention de La Réunion.
 2. **La date (50)** montre des nombres plus grands que dix (12, 13, 15) sur le calendrier, comme en classe. La voix les dit toujours.
 
