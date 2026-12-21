@@ -29,7 +29,9 @@ FILMS['ecart']=function(outils){
     c.fillStyle='#8ce99a'; c.fillRect(-200,sol,1456,700); c.fillStyle='#69db7c'; c.fillRect(-200,sol+60,1456,700);
     for(let k=0;k<30;k++){ const x=-180+((k*137)%1420), y=sol+14+((k*53)%110); c.fillStyle=['#fff','#f783ac','#ffd43b','#b197fc'][k%4]; for(let p=0;p<5;p++){ const a=p*1.2566; c.beginPath(); c.arc(x+Math.cos(a)*7,y+Math.sin(a)*7,6,0,7); c.fill(); } c.fillStyle='#f08c00'; c.beginPath(); c.arc(x,y,4,0,7); c.fill(); } }
   /* un pot de miel : (cx, yBas) = le milieu du dessous, w = la largeur ; saut = il bondit quand on le compte */
-  function potEC(c,cx,yBas,w,{l=0,saut=0,z=1}={}){ if(z<=0) return; const k=Math.min(1.15,z), h=w*1.25; haloCT(c,cx,yBas-h*.5-saut,w*.64,h*.64,l);
+  /* le halo d'un pot : son contour, à peine plus grand que lui ; il ne touche ni le halo voisin, ni la planche */
+  function haloPotEC(c,cx,yBas,w,h,m,l){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.75*Math.min(1,l)})`; c.beginPath(); c.roundRect(cx-w/2-m,yBas-h-m,w+2*m,h+m,[w*.24+m,w*.24+m,8,8]); c.fill(); }
+  function potEC(c,cx,yBas,w,{l=0,saut=0,z=1}={}){ if(z<=0) return; const k=Math.min(1.15,z), h=w*1.25; haloPotEC(c,cx,yBas-saut,w,h,w*.1,l);
     c.save(); c.translate(cx,yBas-saut); c.scale(k,k); const lw=Math.max(3,w*.045);
     c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(0,saut+2,w*.5,w*.07,0,0,7); c.fill();
     const g=c.createLinearGradient(-w/2,0,w/2,0); g.addColorStop(0,'#ffa94d'); g.addColorStop(.45,'#ffcd4d'); g.addColorStop(1,'#e8890c');
@@ -42,7 +44,7 @@ FILMS['ecart']=function(outils){
     c.beginPath(); c.roundRect(-w*.47,-h*1.0,w*.94,h*.13,w*.06); c.fill(); c.stroke();
     c.fillStyle='#fff'; for(const p of [-.28,0,.28]){ c.beginPath(); c.arc(p*w,-h*.935,w*.035,0,7); c.fill(); } c.restore(); }
   /* une place vide en pointillé (un pot qui manque) */
-  function videEC(c,cx,yBas,w,{l=0,z=1}={}){ if(z<=0) return; const h=w*1.25; haloCT(c,cx,yBas-h*.5,w*.8,h*.7,l); c.save(); c.translate(cx,yBas); c.scale(Math.min(1.12,z),Math.min(1.12,z));
+  function videEC(c,cx,yBas,w,{l=0,z=1}={}){ if(z<=0) return; const h=w*1.25; haloPotEC(c,cx,yBas,w,h,14,l); c.save(); c.translate(cx,yBas); c.scale(Math.min(1.12,z),Math.min(1.12,z));
     c.fillStyle='rgba(255,255,255,.45)'; c.strokeStyle='#e8590c'; c.lineWidth=Math.max(4,w*.05); c.setLineDash([w*.13,w*.1]); c.beginPath(); c.roundRect(-w/2,-h,w,h,w*.2); c.fill(); c.stroke(); c.setLineDash([]); c.restore(); }
   /* le trait qui relie un pot du bas à un pot du haut : il pousse vers le haut (u de 0 à 1) */
   function traitEC(c,x,yHaut,yBas,u){ if(u<=0) return; const y=yBas+(yHaut-yBas)*Math.min(1,u); c.strokeStyle='#e8590c'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x,yBas); c.lineTo(x,y); c.stroke(); c.lineCap='butt';
@@ -52,9 +54,10 @@ FILMS['ecart']=function(outils){
     for(const y of [yH,yB]){ c.fillStyle='#c0803e'; c.beginPath(); c.roundRect(x0,y,x1-x0,ep,5); c.fill(); c.stroke(); c.fillStyle='#d9a066'; c.fillRect(x0+3,y+3,x1-x0-6,ep*.3); } }
   /* la tête de Zoé (chapeau à voile) ou de Malo (casquette), dans un médaillon ; (x, y) = le centre de la tête */
   function teteEC(c,x,y,R,qui,{medaillon=false,l=0}={}){ const zoe=qui==='zoe';
-    if(medaillon){ haloCT(c,x,y,R*1.95,R*1.95,l); c.fillStyle=zoe?'#fff9db':'#e7f5ff'; c.strokeStyle=zoe?'#f08c00':'#1c7ed6'; c.lineWidth=7; c.beginPath(); c.arc(x,y,R*1.55,0,7); c.fill(); c.stroke(); c.save(); c.beginPath(); c.arc(x,y,R*1.55-3,0,7); c.clip(); }
+    if(medaillon){ haloCT(c,x,y,R*1.55+12,R*1.55+12,l*1.4); c.fillStyle=zoe?'#fff9db':'#e7f5ff'; c.strokeStyle=zoe?'#f08c00':'#1c7ed6'; c.lineWidth=7; c.beginPath(); c.arc(x,y,R*1.55,0,7); c.fill(); c.stroke(); c.save(); c.beginPath(); c.arc(x,y,R*1.55-3,0,7); c.clip(); }
     const peau=zoe?'#f1c27d':'#8d5524';
-    if(zoe){ c.fillStyle='#7a4a2a'; c.beginPath(); c.ellipse(x,y+R*.25,R*1.08,R*1.2,0,0,7); c.fill(); }
+    /* ses cheveux longs : une mèche de chaque côté du visage, rien sous le menton (sinon on dirait une barbe) */
+    if(zoe){ c.fillStyle='#7a4a2a'; for(const g of [-1,1]){ c.beginPath(); c.ellipse(x+g*R*.94,y+R*.12,R*.26,R*.86,-g*.06,0,7); c.fill(); } }
     if(medaillon){ c.fillStyle=zoe?'#f8f9fa':'#1c7ed6'; c.beginPath(); c.ellipse(x,y+R*1.9,R*1.3,R*.9,0,0,7); c.fill(); }
     c.fillStyle=peau; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=3; c.beginPath(); c.arc(x,y,R,0,7); c.fill(); c.stroke();
     if(!zoe){ c.fillStyle='#1b1208'; c.beginPath(); c.arc(x,y-R*.12,R*1.03,Math.PI*1.08,Math.PI*1.92); c.fill(); }
@@ -94,7 +97,7 @@ FILMS['ecart']=function(outils){
     c.save(); c.beginPath(); c.ellipse(0,0,24,16,0,0,7); c.clip(); c.fillStyle='#212529'; for(const dx of [-12,0]) c.fillRect(dx-3,-18,7,36); c.restore();
     c.fillStyle='#212529'; c.beginPath(); c.arc(22,-3,10,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(25,-5,3.5,0,7); c.fill(); c.restore(); }
   /* la caisse fermée de Zoé (u = elle s'ouvre : le couvercle monte, la caisse s'efface) */
-  function caisseEC(c,x0,x1,yBas,h,u=0){ if(u>=1) return; c.save(); c.globalAlpha=1-Math.max(0,(u-.35)/.65); const dy=-60*douxE(Math.min(1,u*1.6));
+  function caisseEC(c,x0,x1,yBas,h,u=0){ if(u>=1) return; c.save(); c.globalAlpha=1-Math.max(0,(u-.35)/.65); const dy=-20*douxE(Math.min(1,u*1.6));
     c.fillStyle='#d9a066'; c.strokeStyle='#7c4a1e'; c.lineWidth=5; c.beginPath(); c.roundRect(x0,yBas-h,x1-x0,h,8); c.fill(); c.stroke();
     c.strokeStyle='rgba(124,74,30,.6)'; c.lineWidth=4; for(let k=1;k<3;k++){ c.beginPath(); c.moveTo(x0,yBas-h+k*h/3); c.lineTo(x1,yBas-h+k*h/3); c.stroke(); }
     c.lineWidth=7; for(const x of [x0+24,x1-24]){ c.beginPath(); c.moveTo(x,yBas-h); c.lineTo(x,yBas); c.stroke(); }
@@ -103,9 +106,9 @@ FILMS['ecart']=function(outils){
   /* ---------- mise en place ----------
      Scènes (caméra normale) : têtes à gauche, pots de x 174 à 1036, planches à y 330 et 630.
      Questions (caméra proche, visible x de -95 à 730) : têtes à x -40, pots de x 24 à 698, planches à y 330 et 640. */
-  const XS=i=>258+i*140, WS=100, YSH=330, YSB=630, HX=76, HZ=255, HM=560, RS=46;
-  const XQ=i=>86+i*87, WQ=66, YQH=330, YQB=640, QX=-12, QZ=282, QM=592, RQ=32, CPT=[582,140,60];
-  const totaux=(c,T,nz,tz,nm,tm,{x,yz,ym,r},lz=0,lm=0)=>{ if(nz&&T>=tz) bulleNbGS(c,x,yz,nz,{r,z:zoom(T,tz,.4),lueur:lz,coul:'#e8590c'}); if(nm&&T>=tm) bulleNbGS(c,x,ym,nm,{r,z:zoom(T,tm,.4),lueur:lm}); };
+  const XS=i=>258+i*140, WS=100, YSH=330, YSB=630, HX=84, HZ=255, HM=560, RS=46;
+  const XQ=i=>86+i*87, WQ=66, YQH=330, YQB=640, QX=-24, QZ=282, QM=592, RQ=32, CPT=[582,102,56];
+  const totaux=(c,T,nz,tz,nm,tm,{x,yz,ym,r},lz=0,lm=0)=>{ if(nz&&T>=tz) bulleNbGS(c,x,yz,nz,{r,z:Math.min(1.06,zoom(T,tz,.4)),lueur:lz,coul:'#e8590c'}); if(nm&&T>=tm) bulleNbGS(c,x,ym,nm,{r,z:Math.min(1.06,zoom(T,tm,.4)),lueur:lm}); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* trois dessins : face à face ; les pots seuls allumés ; une caisse qui s'ouvre */ prairieEC(c,{sol:640});
@@ -121,14 +124,15 @@ FILMS['ecart']=function(outils){
     if(T>=q2){ const enR=T>=r2, n=enR?nbDitGS(T,R2):0, ouv=enR?entreE(T,r2+.2,r2+1.4):0; prairieEC(c,{sol:520}); presentoirEC(c,-150,1400,YQH,YQB);
       teteEC(c,QX,QZ,RQ,'zoe',{medaillon:true,l:T>=tZq2&&T<tComb2-.3&&!enR?.8:0}); teteEC(c,QX,QM,RQ,'malo',{medaillon:true,l:!enR&&T>=tMq2&&T<tZq2-.3||enR&&(T>=tComme-.2&&T<tEnc3-.3||T>=tQuatreF-.1)?.8:0});
       for(let i=0;i<4;i++) potEC(c,XQ(i),YQB,WQ,{z:enR?1:zoom(T,tMq2-.2+i*.12,.3),l:enR&&(T>=tComme-.2&&T<tEnc3-.3||T>=tQuatreF-.1)?.8:0});
-      if(enR){ /* la caisse s'ouvre : sept pots */ for(let i=0;i<7;i++){ const dit=i>=4&&T>=R2[i-4]-.1, l=i<4?(T>=t4r-.2&&T<tEnc3-.3||T>=tQ-.1&&T<R2[0]-.3?.9:0):(T>=tEnc3-.1&&T<tQ-.3?.7:dit?(n===i-3&&T<tSept2-.2?1:.35):0)+(T>=tTroisF-.1&&T<tQuatreF-.3?.6:0);
+      if(enR&&ouv>.35){ /* la caisse s'ouvre : sept pots, qui paraissent quand elle s'efface */ c.save(); c.globalAlpha=Math.min(1,(ouv-.35)/.5); for(let i=0;i<7;i++){ const dit=i>=4&&T>=R2[i-4]-.1, l=i<4?(T>=t4r-.2&&T<tEnc3-.3||T>=tQ-.1&&T<R2[0]-.3?.9:0):(T>=tEnc3-.1&&T<tQ-.3?.7:dit?(n===i-3&&T<tSept2-.2?1:.35):0)+(T>=tTroisF-.1&&T<tQuatreF-.3?.6:0);
           potEC(c,XQ(i),YQH,WQ,{l:Math.min(1,l),saut:i>=4?14*Math.max(0,Math.sin(Math.PI*entreE(T,R2[i-4]-.15,R2[i-4]+.35))):0}); }
-        for(let i=0;i<4;i++) traitEC(c,XQ(i),YQH+10,YQB-WQ*1.25-8,douxE(entreE(T,t4r-.1+i*.18,t4r+.3+i*.18))); }
+        c.restore(); }
+      if(enR){ for(let i=0;i<4;i++) traitEC(c,XQ(i),YQH+10,YQB-WQ*1.25-8,douxE(entreE(T,t4r-.1+i*.18,t4r+.3+i*.18))); }
       caisseEC(c,58,690,YQH,118,ouv);
       if(T>=t3q2&&ouv<1){ c.save(); c.globalAlpha=1-ouv; bulleNbGS(c,470,262,3,{r:44,z:zoom(T,t3q2,.4),coul:'#e8590c',lueur:!enR&&T<tComb2-.3?.8:0}); c.restore(); }
-      totaux(c,T,0,0,4,t4q2,{x:QX,yz:170,ym:480,r:42});
+      totaux(c,T,0,0,4,t4q2,{x:QX,yz:153,ym:463,r:42});
       /* quatre dans ma tête : une copie du 4 de Malo s'envole dans la pensée */
-      if(T>=t4tete){ const u=enR?1:douxE(entreE(T,tTete-.9,tTete)), P=[210,102,72,-20,70]; if(u<1) bulleNbGS(c,QX+(P[0]-QX)*u,480+(P[1]-480)*u-60*Math.sin(Math.PI*u),4,{r:42,lueur:.9});
+      if(T>=t4tete){ const u=enR?1:douxE(entreE(T,tTete-.9,tTete)), P=[212,84,72,-20,60]; if(u<1) bulleNbGS(c,QX+(P[0]-QX)*u,463+(P[1]-463)*u-60*Math.sin(Math.PI*u),4,{r:42,lueur:.9});
         else penseeCT(c,P[0],P[1],P[2],4,P[3],P[4],{z:enR?1+.12*Math.max(0,1-Math.abs(T-tQ-.3)*3):zoom(T,tTete,.35)}); }
       if(!enR&&T>=tComb2) demandeCT(c,CPT[0],CPT[1],CPT[2],zoom(T,tComb2,.4));
       if(n) bulleNbGS(c,CPT[0],CPT[1],4+n,{r:CPT[2],z:zoom(T,T>=tSept2?tSept2:R2[n-1],.4),lueur:n===3&&T>=tSept2-.1&&T<tTroisF-.2?1:0});
@@ -139,12 +143,12 @@ FILMS['ecart']=function(outils){
       for(let i=0;i<8;i++){ const seul=i>=5, k=i-5, l=lZ?.7:!enR||!seul?0:T>=R1[k]-.1?(n===k+1&&T<tTrois2+1?1:.45):T>=tSeulsR-.2?.5:0;
         potEC(c,XQ(i),YQH,WQ,{z:enR?1:zoom(T,tZq1-.3+i*.1,.3),l,saut:seul&&enR?14*Math.max(0,Math.sin(Math.PI*entreE(T,R1[k]-.15,R1[k]+.35))):0}); }
       for(let i=0;i<5;i++){ potEC(c,XQ(i),YQB,WQ,{z:enR?1:zoom(T,tMq1-.2+i*.1,.3),l:lM?.7:0}); if(enR) traitEC(c,XQ(i),YQH+10,YQB-WQ*1.25-8,douxE(entreE(T,tMetsR-.1+i*.2,tMetsR+.3+i*.2))); }
-      totaux(c,T,8,t8q,5,t5q,{x:QX,yz:170,ym:480,r:42},lZ?1:0,lM?1:0);
+      totaux(c,T,8,t8q,5,t5q,{x:QX,yz:153,ym:463,r:42},lZ?1:0,lM?1:0);
       if(!enR&&T>=tComb1) demandeCT(c,CPT[0],CPT[1],CPT[2],zoom(T,tComb1,.4));
       if(n) bulleNbGS(c,CPT[0],CPT[1],n,{r:CPT[2],z:zoom(T,T>=tTrois2?tTrois2:R1[n-1],.4),lueur:n===3&&T>=tTrois2-.1&&T<tHuitR-.2?1:0});
       tab.maj(); return; }
     /* les scènes : le présentoir de Zoé, six pots en haut, ceux de Malo en bas */
-    prairieEC(c,{sol:520}); presentoirEC(c,162,1090,YSH,YSB);
+    prairieEC(c,{sol:520}); presentoirEC(c,182,1090,YSH,YSB);
     const enS2=T>=s2, al=enS2?1:douxE(entreE(T,tMets-.1,tFace+.4)), XM=i=>(254+i*138)*(1-al)+XS(i)*al;
     const deuxH=enS2?(T>=tPl2-.1&&T<tMemes+1.6?.9:0):(T>=tD1-.2?(T<tD2+1.2?1:.5):0), deuxB=enS2&&T>=tManque-.2?(T<tDm2+1.2||T>=tMo2-.1&&T<tMemes+1.6?.9:.35):0;
     teteEC(c,HX,HZ,RS,'zoe',{medaillon:true,l:!enS2&&T>=s1&&T<t6+.8?.8:0}); teteEC(c,HX,HM,RS,'malo',{medaillon:true,l:!enS2&&T>=tMalo1-.1&&T<t4+.8?.8:0});
@@ -152,9 +156,9 @@ FILMS['ecart']=function(outils){
     for(let i=0;i<4;i++){ potEC(c,XM(i),YSB,WS,{z:enS2?1:zoom(T,tMalo1-.2+i*.12,.3)}); traitEC(c,XS(i),YSH+12,YSB-WS*1.25-10,enS2?1:douxE(entreE(T,tFace+.3+i*.25,tFace+.7+i*.25))); }
     if(enS2) for(let i=4;i<6;i++) videEC(c,XS(i),YSB,WS,{z:zoom(T,tManque-.2+(i-4)*.15,.4),l:deuxB});
     if(enS2&&T>=tMemes-.2){ c.strokeStyle='#e8590c'; c.lineWidth=8; c.setLineDash([18,12]); c.globalAlpha=Math.min(1,(T-tMemes+.2)*3); c.beginPath(); c.roundRect(XS(4)-WS*.5-22,YSH-WS*1.25-22,XS(5)-XS(4)+WS+44,YSB-YSH+WS*1.25+44,30); c.stroke(); c.setLineDash([]); c.globalAlpha=1; }
-    totaux(c,T,6,t6,4,t4,{x:HX,yz:110,ym:418,r:50});
-    if(!enS2&&T>=tD1) bulleNbGS(c,(XS(4)+XS(5))/2,108,2,{r:60,z:zoom(T,tD1,.4),lueur:T>=tD2-.1?1:0,coul:'#e8590c'});
-    if(enS2&&T>=tDm) bulleNbGS(c,(XS(4)+XS(5))/2,412,2,{r:54,z:zoom(T,T>=tDm2?tDm2:tDm,.4),lueur:T>=tDm2-.1&&T<tDm2+1.2||T>=tMemes-.1?1:0,coul:'#e8590c'});
+    totaux(c,T,6,t6,4,t4,{x:HX,yz:102,ym:410,r:50});
+    if(!enS2&&T>=tD1) bulleNbGS(c,(XS(4)+XS(5))/2,94,2,{r:55,z:zoom(T,tD1,.4),lueur:T>=tD2-.1?1:0,coul:'#e8590c'});
+    if(enS2&&T>=tDm) bulleNbGS(c,(XS(4)+XS(5))/2,424,2,{r:42,z:zoom(T,T>=tDm2?tDm2:tDm,.4),lueur:T>=tDm2-.1&&T<tDm2+1.2||T>=tMemes-.1?1:0,coul:'#e8590c'});
     if(T>=s1){ tab.maj(); return; }
     /* l'accroche : la prairie en fleurs, les ruches, les abeilles ; Zoé et son frère Malo qui porte des pots */
     { const c2=c; tab.effacer(); prairieEC(c2,{sol:600,soleil:true}); [[290,'#74c0fc'],[470,'#ffd43b'],[650,'#f783ac']].forEach(([x,k])=>rucheEC(c2,x,600,140,k));
