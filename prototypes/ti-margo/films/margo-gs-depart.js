@@ -58,7 +58,8 @@ FILMS['depart']=function(outils){
     kangourouKG(c,X(10)+12,YN(10)-14,.9,{T,salut:enR&&T>=tParti&&T<tDix2});
     if(!enR&&T>=tTroisQ-.1) troisArcsKG(c,tTroisQ-.1,T,0,T<tTroisQ+2?.7:0); if(!enR&&T>=tDeQ) demandeCT(c,940,96,70,zoomKG(T,tDeQ,.4));
     if(enR){ troisArcsKG(c,-9,T,n,0); J.forEach((t,k)=>flecheCT(c,X(10-k)-30,X(9-k)+30,YN(10-k)-40,entreE(T,t-.75,t-.05),{coul:CLAIR,h:46}));
-      if(T>=tCompte-.1) croixE(c,X(10),YN(10),120,entreE(T,tCompte-.1,tCompte+.5)); }
+      if(T>=tCompte-.1){ /* relecture 7 : une petite pastille barrée à côté du rocher 10, elle ne cache ni le nombre ni le kangourou */ const u=douxE(entreE(T,tCompte-.1,tCompte+.3)); c.save(); c.translate(1020,577); c.scale(u,u);
+        c.fillStyle='#fff'; c.strokeStyle='#e03131'; c.lineWidth=5; c.beginPath(); c.arc(0,0,27,0,7); c.fill(); c.stroke(); c.lineCap='round'; c.lineWidth=8; c.beginPath(); c.moveTo(-11,-11); c.lineTo(11,11); c.moveTo(11,-11); c.lineTo(-11,11); c.stroke(); c.restore(); } }
     tab.maj(); }
 
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR:com,phrase:phraseCT(`🦘 10 …${NBSP}?`,[mq('kangourou'),tDixQ,tDeQ]),pause:phraseCT('👉',[mq('doigt')]),
