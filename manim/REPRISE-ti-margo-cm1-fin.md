@@ -87,3 +87,4 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 21/12 (mère CM1 lots 6 à 11) : inventaire refait, 61 micros sans vidéo, 51 à 111, exactement le plan. Voix du LOT 6 écrites (`SCRIPTS-ti-margo-cm1-algebre.md`,
   51-58, 8 A / 8 B / 8 C, `verifier-voix.py` sans erreur), SOUMISES à Frédéric. ⛔ Ni JSON ni WAV avant son « go ». Sources compactes, générateur et contrôles :
   `side-session-notes/local_7785aba2…/cm1-lots-6-11/` (`bash go.sh lot6 SCRIPTS-ti-margo-cm1-algebre.md` ; modifier `lotN.txt`, jamais le .md produit).
+- [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 7 écrites (`SCRIPTS-ti-margo-cm1-problemes-durees.md`, 59-69, 11 A / 11 B / 11 C), SOUMISES à Frédéric. ⛔ Rien avant son « go ».
