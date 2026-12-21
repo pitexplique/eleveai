@@ -92,6 +92,6 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 9 écrites (`SCRIPTS-ti-margo-cm1-angles-symetrie.md`, 82-92, 11 A / 11 B / 11 C), SOUMISES à Frédéric. ⛔ Rien avant son « go ».
 - [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 10 (`SCRIPTS-ti-margo-cm1-figures.md`, 93-100, 8 A / 8 B / 8 C) et du LOT 11 (`SCRIPTS-ti-margo-cm1-reperage-algorithmique.md`, 101-111, 11 A / 11 B / 11 C) écrites, SOUMISES à Frédéric.
   **Les 122 textes des lots 6 à 11 sont écrits.** Mauvais choix chiffrés recalculés par `calc-mu.py` (même dossier de notes). ⛔ Ni JSON ni WAV avant son « go », lot par lot, et après la fin du lot 5.
-- [x] 21/12 (mères CM1 n° 9, 10 et 11) : LOT 5 (39-50) ENTIER, « Go voix 39-50 » du 21/12, 24 vidéos relues en HD par un second relecteur, R2 sans écart (72 fichiers), BRANCHÉ EN LOCAL (5a110320a).
+- [x] 21/12 (mères CM1 n° 9, 10 et 11) : LOT 5 (39-50) ENTIER, « Go voix 39-50 » du 21/12, 24 vidéos relues en HD, R2 sans écart (72 fichiers), BRANCHÉ EN LOCAL (5a110320a).
   Reste : le coach 39-50, après « push fait ». Rapports de relecture : `side-session-notes/local_7785aba2…/relecture-hd-*.md`.
   À reprendre pour les lots 6 à 11 : personnage assez loin du bord gauche du tableau pendant les questions (bras coupé), aucun objet qui flotte dans un décor, `etiquettes.js` avant la HD.
