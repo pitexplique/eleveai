@@ -13,13 +13,13 @@ FILMS['saisons']=function(outils){
 
   /* ---------- les habits 3D de Ti Margo ---------- */
   const grp=p=>{ const g=new THREE.Group(); p.add(g); g.visible=false; return g; };
-  const pull=grp(tronc); piece(pull,ell(.4,.7,.31),toon(0x7950f2),[0,.54,0]); for(const y of [.1,.98]) piece(pull,new THREE.TorusGeometry(.33,.04,8,30).rotateX(Math.PI/2).scale(1.12,1,.82),toon(0x9775fa),[0,y,0],CONTOUR_FIN);
+  const pull=grp(tronc); piece(pull,new THREE.SphereGeometry(1,32,24,0,Math.PI*2,0,Math.acos((.09-.54)/.7)).scale(.4,.7,.31),toon(0x7950f2),[0,.54,0]); /* relecture 9 : le pull s'arrête net à l'ourlet, plus de pointe violette dessous */ for(const y of [.1,.98]) piece(pull,new THREE.TorusGeometry(.33,.04,8,30).rotateX(Math.PI/2).scale(1.12,1,.82),toon(0x9775fa),[0,y,0],CONTOUR_FIN);
   const maillot=grp(tronc); piece(maillot,ell(.385,.24,.295),toon(0xff6b6b),[0,.0,0]);
   const chapeau=grp(tete); { const b=new THREE.Group(); b.position.set(0,.66,-.2); b.rotation.x=-.22; b.scale.setScalar(1.2); chapeau.add(b);
     piece(b,new THREE.CylinderGeometry(.82,.82,.03,40),toon(0xf3d36b)); piece(b,new THREE.CylinderGeometry(.36,.42,.28,32),toon(0xf3d36b),[0,.15,0]); piece(b,new THREE.CylinderGeometry(.425,.43,.08,32),toon(0xe03131),[0,.06,0],null); }
   const MANCHE=toon(0x7950f2), manches=[brasG,brasD].map(t=>({t,m:racine.children.find(x=>x.geometry===t.geo)}));
   const ventre=tronc.children.filter(o=>o.material===C.jaune), plis=tronc.children.filter(o=>o.geometry&&o.geometry.type==='TorusGeometry'&&o.material.color&&o.material.color.getHex()===0xb9a93a);  /* relecture 7 : le pull couvre aussi le ventre */
-  function habille(p,ma,ch){ ventre.forEach(o=>o.material=p?MANCHE:C.jaune); plis.forEach(o=>o.visible=!p); pull.visible=p; maillot.visible=ma; chapeau.visible=ch; for(const {t,m} of manches){ if(m) m.material=p?MANCHE:C.vert; t.taches.forEach(o=>o.m.visible=!p); } }
+  function habille(p,ma,ch){ ventre.forEach(o=>o.visible=!p); plis.forEach(o=>o.visible=!p); pull.visible=p; maillot.visible=ma; chapeau.visible=ch; for(const {t,m} of manches){ if(m) m.material=p?MANCHE:C.vert; t.taches.forEach(o=>o.m.visible=!p); } }
 
   /* ---------- la case créole et son jardin ; f = l'été (0 → 1), h = l'hiver frais (0 → 1) ---------- */
   function jardin(c,h,e){ const ciel=h>0?['#b8c7d3','#e3eaef']:['#4dabf7','#d0ebff']; const g=c.createLinearGradient(0,0,0,900); g.addColorStop(0,ciel[0]); g.addColorStop(1,ciel[1]); c.fillStyle=g; c.fillRect(0,0,1080,1200);
