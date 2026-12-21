@@ -88,7 +88,7 @@ FILMS['pb-partage']=function(){
       /* relecture 4 : les six cuillères attendent dans un pot posé sur la table ; les deux données se couchent par terre devant chaque doudou */
       const zc=entreE(T,tCuil-.5,tCuil+.1); if(zc>0){ fond.save(); fond.globalAlpha=zc; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=6; for(const x of [1024,1352]){ fond.beginPath(); fond.roundRect(x,880,24,80,6); fond.fill(); fond.stroke(); } fond.beginPath(); fond.roundRect(1000,860,400,30,8); fond.fill(); fond.stroke(); fond.restore();
         const cuil=(k,pot)=>{ const u=k===0?entreE(T,tUne1-.2,tUne1+.5):k===1?entreE(T,tUne2-.2,tUne2+.5):0; if(pot!==(u<=0)) return;
-          const src=[1090+k*44,850], a0=(k-2.5)*.07, dst=k===0?[640,1010]:[1470,1010], [x,y]=u>0?volMA(src,dst,u,140):src, a=a0+(Math.PI/2-a0)*u, l=k<2&&u>=1?lp:0;
+          const src=[1200+(k-2.5)*34,850], a0=(k-2.5)*.115,  /* relecture 7 : les six manches entrent dans le pot */ dst=k===0?[640,1010]:[1470,1010], [x,y]=u>0?volMA(src,dst,u,140):src, a=a0+(Math.PI/2-a0)*u, l=k<2&&u>=1?lp:0;
           fond.save(); fond.globalAlpha=zc; if(l>0) lueurMS(fond,x+(u>=1?130:0),y-(u>=1?0:110),u>=1?170:60,u>=1?70:130,l); fond.translate(x,y); fond.rotate(a); fond.scale(1.3,1.3); fond.fillStyle='#ced4da'; fond.strokeStyle='#495057'; fond.lineWidth=4;
           fond.beginPath(); fond.roundRect(-7,-150,14,150,7); fond.fill(); fond.stroke(); fond.beginPath(); fond.ellipse(0,-164,20,28,0,0,7); fond.fill(); fond.stroke(); fond.restore(); };
         for(let k=0;k<6;k++) cuil(k,true);
