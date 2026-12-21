@@ -31371,5 +31371,23 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_manque&display=simple"
+ },
+ "margo-ms-intrus": {
+  "fichier": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-paysage.mp4",
+  "poster": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-paysage-miniature.vignette.webp",
+  "titre": "La barrière du jardin : l'intrus — Ti Margo — épisode 35 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_intrus&display=simple"
+ },
+ "margo-ms-sonore": {
+  "fichier": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-paysage.mp4",
+  "poster": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/37-ms-sonore/eleveai-maths-margo-ms-sonore-paysage-miniature.vignette.webp",
+  "titre": "La leçon de musique : le motif en musique — Ti Margo — épisode 37 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_sonore&display=simple"
  }
 }
