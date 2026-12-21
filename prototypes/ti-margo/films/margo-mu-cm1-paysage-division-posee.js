@@ -88,8 +88,8 @@ FILMS['division-posee']=function(outils){
       piegeTA(c,T,'A',-54,560,['30 au lieu de 35'],R2('A'),tOu2,t30c+.4,{taille:54}); piegeTA(c,T,'C',-54,660,['3 dizaines oubliées'],R2('C'),tOu3,tR4,{taille:50}); }
     else if(T>=q2){ /* 85 tomates cerises sur 5 assiettes */
       potenceMU(c,T,175,80,{div:'85',par:'5',tDiv:t85Q,tPar:t5Q,taille:122,bas:.4});
-      boulesMu47P(c,T,t85Q+.1,-62,262,85,17,33.5,13,'#e03131','#8f1d1d',true,.012); for(let i=0;i<5;i++){ const t=t5Q+i*.1; if(T>=t) assietteMu47P(c,-34+i*120,492,54,T>=tComb2?'?':'',zoom(T,t,.25)); }
-      et(c,T,t85Q+.6,'85 tomates cerises',205,600,50,ROSE); et(c,T,t5Q+.5,'5 assiettes',205,682,50,BLEU); }
+      boulesMu47P(c,T,t85Q+.1,-62,244,85,17,33.5,13,'#e03131','#8f1d1d',true,.012); for(let i=0;i<5;i++){ const t=t5Q+i*.1; if(T>=t) assietteMu47P(c,-34+i*120,472,54,T>=tComb2?'?':'',zoom(T,t,.25)); }
+      et(c,T,t85Q+.6,'85 tomates cerises',205,590,48,ROSE); et(c,T,t5Q+.5,'5 assiettes',205,682,48,BLEU); }
     else if(T>=rep1){ /* 72 ÷ 3 = 24 */
       potenceMU(c,T,60,80,{div:'72',par:'3',tDiv:0,tPar:0,taille:128,quot:[['2',t2d],['4',t4q]],lignes:[[['1',0,t1r],['2',1,t2u,CRAIE.ret,true]],[['0',1,t4q+.5]]],rond:[[0,0,0,t7,t2d+.4],[0,1,1,t12b,t4q+.4]]});
       if(T>=t10&&T<t12b) et(c,T,t10,T>=t12?'10 + 2 = 12':T>=t2u?'10 + 2':'1 dizaine = 10',320,395,44,ORANGE); if(T>=t12b&&T<t24) et(c,T,t12b,T>=t4q?'12 ÷ 3 = 4':'12 ÷ 3',330,395,48,ORANGE); if(T>=t24) et(c,T,t24,'3 × 24 = 72',325,395,52,VERT);
