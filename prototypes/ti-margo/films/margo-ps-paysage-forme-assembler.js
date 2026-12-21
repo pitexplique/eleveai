@@ -50,11 +50,11 @@ FILMS['forme-assembler']=function(outils){
   function cornet(c,x,y,w,h,l,pale){ piece(c,cornetT(x,y,w,h),GAUF,{l,pale}); c.save(); c.beginPath(); cornetT(x,y,w,h)(c); c.clip(); c.strokeStyle='rgba(165,99,27,.5)'; c.lineWidth=4;
     for(let k=-6;k<=6;k++){ c.beginPath(); c.moveTo(x+k*30-h,y); c.lineTo(x+k*30+h,y+2*h); c.stroke(); c.beginPath(); c.moveTo(x+k*30+h,y); c.lineTo(x+k*30-h,y+2*h); c.stroke(); } c.restore(); }
   /* une carte (blanche, bord de couleur) */
-  function carte(c,[x0,y0,x1,y1],bord,l=0){ if(l>0) haloPS(c,cc=>cc.roundRect(x0-10,y0-10,x1-x0+20,y1-y0+20,24),l*.9,{ep:30}); c.fillStyle='#fff'; c.strokeStyle=bord; c.lineWidth=10; c.beginPath(); c.roundRect(x0,y0,x1-x0,y1-y0,18); c.fill(); c.stroke(); }
+  function carte(c,[x0,y0,x1,y1],bord,l=0,ep=10){ if(l>0) haloPS(c,cc=>cc.roundRect(x0-10,y0-10,x1-x0+20,y1-y0+20,24),l*.9,{ep:30}); c.fillStyle='#fff'; c.strokeStyle=bord; c.lineWidth=ep; c.beginPath(); c.roundRect(x0,y0,x1-x0,y1-y0,18); c.fill(); c.stroke(); }
 
   /* la maison : la carte modèle (petite) et les pièces de Ti Margo */
   const CM=[700,560,1060,880], MX=880;   /* ml4 : la tablette commence à 650, loin de la queue de Ti Margo */
-  const C0=[1260,758,-.35], T0=[1630,775,.9], CF=[1420,800,0], TF=[1420,700,0], S=200, TW=270, TH=150;
+  const C0=[1260,758,-.35], T0=[1630,775,.9], CF=[1345,788,0], TF=[1345,688,0], S=200, TW=270, TH=150;   /* relecture 7 : la maison se construit plus à gauche et un peu plus haut, loin du triangle qui attend */
   const lerp3=(a,b,u)=>{ const v=douxE(Math.max(0,Math.min(1,u))); return a.map((x,i)=>x+(b[i]-x)*v); };
   /* la glace : le modèle en haut, deux plateaux en bas */
   const GM=[1030,90,1350,440], PJ=[700,520,1210,960], PV=[1310,520,1820,960];   /* ml6 : les plateaux plus à droite, la carte jaune allumée ne touche plus la queue */
@@ -72,8 +72,7 @@ FILMS['forme-assembler']=function(outils){
       const lBo=enR?luPS(T,tBoule-.2,tCornet-.4):0, lCo=enR?luPS(T,tCornet-.2,tComme-.4):0, lTout=enR?luPS(T,tComme-.2,tVertR-.6):0, lV=enR?luPS(T,tVertR-.2):0;
       carte(fond,GM,'#495057',luPS(T,tGlace-.3,tPlatQ)*.9);
       bouleCornet(fond,1190,165,.82,Math.max(lBo,lTout),Math.max(lCo,lTout),true);
-      carte(fond,PJ,'#fab005',enR?Math.max(luPS(T,tJauneR-.2,tBoule-.4),lTout):0); carte(fond,PV,'#40c057',lV);
-      if(lV>0) haloPS(fond,cc=>cc.roundRect(PV[0]-10,PV[1]-10,PV[2]-PV[0]+20,PV[3]-PV[1]+20,24),lV,{pale:true,ep:30});
+      carte(fond,PJ,'#fab005',enR?Math.max(luPS(T,tJauneR-.2,tBoule-.4),lTout):0); carte(fond,PV,'#40c057',0,10+14*lV);   /* relecture 7 : le plateau vert reste VERT : son cadre s'épaissit, plus de halo blanc et doré */
       bouleCornet(fond,955,605,1,Math.max(lBo,lTout),Math.max(lCo,lTout),true);
       bouleCornet(fond,1565,545,1,0,0,false,lV); }
     else { tablette(fond); const l0=T<reg?luPS(T,tModele0-.2,tMaison0+1.2):0;
