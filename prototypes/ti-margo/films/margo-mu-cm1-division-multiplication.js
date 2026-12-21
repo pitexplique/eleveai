@@ -75,10 +75,10 @@ FILMS['division-multiplication']=function(outils){
   const t54=mc('cinquante-quatre'), tPa=mc('pattes');
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le pin */
-      pinedeMu46(c,T); const v=T<tUn?Math.sin(T*30):0; if(T<tUn){ cigaleMu46(c,660,250,190,{an:.12,vib:v}); cigaleMu46(c,850,330,190,{an:-.15,vib:-v}); cigaleMu46(c,690,480,190,{an:-.05,vib:v}); cigaleMu46(c,860,560,170,{an:.2,vib:-v}); } else cigaleMu46(c,755,390,420*Math.min(1,.45+.55*(T-tUn)/.4),{});
+      pinedeMu46(c,T); const v=T<tUn?Math.sin(T*30):0; if(T<tUn){ cigaleMu46(c,660,275,165,{an:.12,vib:v}); cigaleMu46(c,850,330,165,{an:-.15,vib:-v}); cigaleMu46(c,672,470,165,{an:-.05,vib:v}); cigaleMu46(c,850,560,160,{an:.2,vib:-v}); } else cigaleMu46(c,755,390,370*Math.min(1,.45+.55*(T-tUn)/.4),{});
       margoMu46(c,240,690,1.75,{coiffe:'chapeau'}); if(T<tUn) et(c,T,tCi,'les cigales',528,82,70,VERT); else et(c,T,t6,'6 pattes',528,82,76,ORANGE,1); }
     else if(T>=com){ /* à toi */
-      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE); cigaleMu46(c,250,270,250,{}); et(c,T,t54,'54 pattes',724,235,84,BLEU); et(c,T,tPa+.3,`combien de cigales${NBSP}?`,724,370,54,ROSE); ligneTA(c,T,528,570,[['6',tPa+.5],['×',tPa+.55,J],['?',tPa+.6,J],['=',tPa+.65],['54',tPa+.7]],180); }
+      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE); ecorceMu46(c,96,128,270,284,24); cigaleMu46(c,231,270,240,{}); et(c,T,t54,'54 pattes',724,235,84,BLEU); et(c,T,tPa+.3,`combien de cigales${NBSP}?`,724,370,54,ROSE); ligneTA(c,T,528,570,[['6',tPa+.5],['×',tPa+.55,J],['?',tPa+.6,J],['=',tPa+.65],['54',tPa+.7]],180); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['6',q],['×',q,J],['7',q,OK],['=',q],['42',q]],140);
       piegeTA(c,T,'A',130,350,['42 − 6 = 36'],LA,tEn,tCg+.4,{taille:92,r:44,maxW:800}); piegeTA(c,T,'C',130,530,['42 × 6 = 252'],LC,tMu,tMu+.5,{taille:92,r:44,maxW:800}); }
@@ -87,7 +87,7 @@ FILMS['division-multiplication']=function(outils){
       ligneTA(c,T,528,310,[['6',t6r],['×',tF,J],['7',t7],['=',t42r-.05],['42',t42r]],150); ligneTA(c,T,528,475,[['42',t7c-.35],['÷',t7c-.3,J],['6',t7c-.2],['=',t7c-.05],['7',t7c,OK]],150); et(c,T,t7c+.4,'7 cigales',528,634,78,VERT); }
     else { /* 42 pattes sur le tronc */
       ardoise(c); ecorceMu46(c,388,162,650,546,24); for(let i=0;i<42;i++){ const l=Math.floor(i/11), t=t42+i*.03; if(T>=t) patteMu46(c,713+((i%11)-(l<3?5:4))*56,216+l*112,84,zoom(T,t,.2)); }
-      cigaleMu46(c,196,340,320,{}); et(c,T,q+.2,'6 pattes',196,560,64,ORANGE); et(c,T,t42+1.1,'42 pattes',713,650,62,BLEU); bandeauMu46(c,T,[['6',t42-.6],['×',t42-.5,J],['?',t42-.3,J],['=',t42-.1],['42',t42]],96); }
+      ecorceMu46(c,14,162,364,340,24); cigaleMu46(c,196,334,300,{}); et(c,T,q+.2,'6 pattes',196,560,64,ORANGE); et(c,T,t42+1.1,'42 pattes',713,655,62,BLEU); bandeauMu46(c,T,[['6',t42-.6],['×',t42-.5,J],['?',t42-.3,J],['=',t42-.1],['42',t42]],96); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

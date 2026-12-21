@@ -86,13 +86,13 @@ FILMS['division-multiplication']=function(outils){
       et(c,T,ap+.3,'× et ÷ vont ensemble',520,62,62,ORANGE); apprisMu46P(c,T,1,-30,195,T>=tA1b?[`56 ÷ 8${NBSP}: je cherche`,'8 × ? = 56']:[`56 ÷ 8${NBSP}: je cherche`],tA1,{taille:70,coul:'#74c0fc'});
       apprisMu46P(c,T,2,-30,415,[`une famille de 4 calculs${NBSP}:`,'7 × 8, 8 × 7, 56 ÷ 8, 56 ÷ 7'],tA2,{taille:66}); apprisMu46P(c,T,3,-30,630,['je vérifie en multipliant'],tA3,{taille:70,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* 6 × 8 = 48 : la division est juste */
-      cahierMu46P(c,205,104,560,162); ecrire(c,'48 ÷ 6 = 8',T>=tJ2?178:205,106,T>=tJ2?82:92,'#1c3f7a'); cocheMu46P(c,436,104,32,T>=tJ2?zoom(T,tJ2,.35):0,'#2b8a3e');
+      cahierMu46P(c,205,104,560,162); ecrire(c,'48 ÷ 6 = 8',T>=tJ2?186:216,106,T>=tJ2?80:88,'#1c3f7a'); cocheMu46P(c,436,104,32,T>=tJ2?zoom(T,tJ2,.35):0,'#2b8a3e');
       ligneTA(c,T,205,275,[['6',g6],['×',gF,J],['8',g8],['=',g48-.05],['48',g48,OK]],112,{maxW:550}); et(c,T,tJ2,'la division est juste',205,405,50,VERT);
       piegeTA(c,T,'B',-54,540,['48 × 6 = 288'],R2('B'),tMu2,tNb+.4,{taille:58}); piegeTA(c,T,'C',-54,650,['48 − 6 = 42'],R2('C'),tEn2,g6c+.4,{taille:58}); }
     else if(T>=q2){ /* le cahier d'un élève */
       if(T>=tEl-.2){ cahierMu46P(c,205,126,570,206); ligneTA(c,T,228,130,[['48',f48,'#1c3f7a'],['÷',fD,'#e67700'],['6',f6,'#1c3f7a'],['=',f8-.1,'#1c3f7a'],['8',f8,'#1c3f7a']],98,{maxW:455}); }
       et(c,T,tQu,'quel calcul',235,300,54,ORANGE); et(c,T,tVf,`le vérifie${NBSP}?`,235,398,54,ORANGE);
-      yanisMu46P(c,0,1000,.98,{brasD:[[84,-330],[56,-268]]}); if(T>=tEl-.2) busteMu46P(c,330,560,62,{haut:'#ff8787',peau:'#f1c27d',cheveux:'#b5651d',z:zoom(T,tEl-.2,.3)}); }
+      yanisMu46P(c,20,1000,.98,{haut:'#5c6770',brasD:[[84,-330],[56,-268]]}); if(T>=tEl-.2) busteMu46P(c,330,560,62,{haut:'#ff8787',peau:'#f1c27d',cheveux:'#b5651d',z:zoom(T,tEl-.2,.3)}); }
     else if(T>=rep1){ /* 9 × 7 = 63 : sept rangées de neuf */
       for(let l=0;l<7;l++){ const x=l<4?57:357, y=38+(l%4)*62+(l<4?0:31), t=e9+.1+l*.14; if(T<t) continue; c.strokeStyle='#c98a4b'; c.lineWidth=5; c.beginPath(); c.moveTo(x-140,y+28); c.lineTo(x+140,y+28); c.stroke(); for(let i=0;i<9;i++) plancheMu46P(c,x+(i-4)*31,y,52,PLMu46P[l%6],0,zoom(T,t+i*.02,.2)); }
       ligneTA(c,T,205,325,[['9',e9],['×',eF,J],['7',e7],['=',e63-.05],['63',e63]],100,{maxW:550}); ligneTA(c,T,205,438,[['63',e7r-.35],['÷',e7r-.3,J],['9',e7r-.2],['=',e7r-.05],['7',e7r,OK]],100,{maxW:550});
@@ -100,7 +100,7 @@ FILMS['division-multiplication']=function(outils){
     else if(T>=q1){ /* 63 planches, par rangées de 9 */
       ligneTA(c,T,205,64,[['9',t9Q],['×',t9Q+.1,J],['?',tComb,J],['=',tComb+.1],['63',t63Q]],108,{maxW:540});
       placesTA(63,21,205,250,590,264).forEach((p,i)=>{ const t=t63Q+i*.02; if(T>=t) plancheMu46P(c,p.x,p.y,80,PLMu46P[(i*5)%6],0,zoom(T,t,.25)); });
-      yanisMu46P(c,-20,1000,.98,{brasD:[[84,-330],[56,-268]]}); et(c,T,t63Q+.6,'63 planches',330,430,50,ROSE);
+      yanisMu46P(c,20,1000,.98,{haut:'#5c6770',brasD:[[84,-330],[56,-268]]}); et(c,T,t63Q+.6,'63 planches',330,430,50,ROSE);
       if(T>=t9Q){ c.strokeStyle='#c98a4b'; c.lineWidth=8; c.beginPath(); c.moveTo(172,600); c.lineTo(488,600); c.stroke(); for(let i=0;i<9;i++) plancheMu46P(c,330+(i-4)*34,545,100,'#ffd43b',0,zoom(T,t9Q+i*.05,.2)); } et(c,T,t9Q+.5,'rangées de 9',318,662,46,BLEU); }
     else if(T>=l3){ /* 72 combinaisons, 8 rangées de 9 : je vérifie */
       for(let l=0;l<8;l++){ const y=48+l*88, t=T>=t9?0:t72+l*.09; if(T>=t9+l*.07){ c.strokeStyle='#c98a4b'; c.lineWidth=6; c.beginPath(); c.moveTo(-89,y-38); c.lineTo(493,y-38); c.stroke(); } for(let i=0;i<9;i++){ const ti=t72+l*.09+i*.02; if(T>=ti) combiMu46P(c,-62+i*66,y+4,74,l,zoom(T,ti,.2)); } }
@@ -116,7 +116,7 @@ FILMS['division-multiplication']=function(outils){
       et(c,T,t56+.5,'56 élèves',660,56,46,BLEU); et(c,T,t8,'groupes de 8',962,56,44,ORANGE); ligneTA(c,T,820,190,[['56',t56b],['÷',tDi,J],['8',t8b],['=',t8b+.35],T>=t7g?['7',t7g,OK]:['?',t8b+.45,J]],112,{maxW:610});
       ligneTA(c,T,820,335,[['8',t8c],['×',tF,J],['?',tCo,J],['=',t56c-.05],['56',t56c]],112,{maxW:610}); ligneTA(c,T,820,480,[['8',t8d],['×',tFb,J],['7',t7,OK],['=',t7+.35],['56',t7+.4]],112,{maxW:610}); et(c,T,t7g+.1,`7 groupes${NBSP}!`,820,635,60,VERT); }
     else { /* l'accroche : la plage */
-      plageMu46P(c,T); const b=Math.sin(T*2.6); rameMu46P(c,820,560,.92,1,b); rameMu46P(c,985,690,.72,4,-b); rameMu46P(c,720,700,.72,5,Math.sin(T*2.6+1)); plancheMu46P(c,300,520,410,'#ffd43b',.06); const g=Math.sin(T*1.8)*7; yanisMu46P(c,440,722,1.1,{brasD:[[104,-340],[150,-286+g]]});
+      plageMu46P(c,T); const b=Math.sin(T*2.6); rameMu46P(c,820,560,.92,1,b); rameMu46P(c,985,690,.72,4,-b); rameMu46P(c,720,700,.72,5,Math.sin(T*2.6+1)); plancheMu46P(c,300,498,410,'#ffd43b',.06); const g=Math.sin(T*1.8)*7; yanisMu46P(c,440,722,1.1,{brasG:[[-102,-300],[-90,-230]],brasD:[[104,-340],[150,-286+g]]});
       et(c,T,finTitre+.08,'Yanis',30,62,58,BLEU); et(c,T,tMo,'moniteur de surf',145,160,48,VERT); if(T>=tRa) et(c,T,T>=tRs?tRs:T>=tLe?tLe:tRa,T>=tRs?'respecter la mer':T>=tLe?'se lever':'ramer',T>=tRs?120:52,256,T>=tRs?44:50,ORANGE); }
     tab.maj(); }
 
