@@ -15,14 +15,15 @@ FILMS['premier-dernier']=function(outils){
     c.fillStyle='#ffe8cc'; c.strokeStyle='#c08552'; c.lineWidth=6; c.fillRect(60,450,700,180); c.strokeRect(60,450,700,180);   /* mur plus court et coureurs 15 px plus bas : leurs têtes ne touchent plus le mur */
     c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(30,456); c.lineTo(410,378); c.lineTo(790,456); c.closePath(); c.fill();
     c.fillStyle='#d0ebff'; c.strokeStyle='#c08552'; for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(110+k*165,488,110,100,10); c.fill(); c.stroke(); }
-    c.fillStyle='#8d5524'; c.fillRect(925,500,30,140); c.fillStyle='#40c057'; for(const [a,b,rr] of [[945,455,85],[885,500,60],[1005,500,60]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
+    /* relecture 6 : l'arbre un peu plus petit, à droite du mât du drapeau */
+    c.fillStyle='#8d5524'; c.fillRect(964,530,24,110); c.fillStyle='#40c057'; for(const [a,b,rr] of [[976,488,68],[930,526,46],[1022,526,46]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
     /* la cour */
     const h=c.createLinearGradient(0,630,0,1920); h.addColorStop(0,'#dee2e6'); h.addColorStop(1,'#ced4da'); c.fillStyle=h; c.fillRect(0,630,1080,1290);
     c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=10; c.beginPath(); c.moveTo(0,1050); c.lineTo(1080,1050); c.stroke(); c.beginPath(); c.moveTo(0,760); c.lineTo(1080,760); c.stroke();
   }
   /* la ligne d'arrivée, un damier debout */
   function arrivee(c,l=0){ if(l>0) lueurMS(c,LIGNE,880,90,240,l*.8); c.save(); for(let k=0;k<12;k++) for(let i=0;i<2;i++){ c.fillStyle=(k+i)%2?'#212529':'#fff'; c.fillRect(LIGNE-24+i*24,700+k*30,24,30); }
-    c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(LIGNE-24,700,48,360); c.fillStyle='#e03131'; c.fillRect(LIGNE-6,620,12,90); c.beginPath(); c.moveTo(LIGNE+6,622); c.lineTo(LIGNE+70,646); c.lineTo(LIGNE+6,672); c.fill(); c.restore(); }
+    c.strokeStyle='#495057'; c.lineWidth=4; c.strokeRect(LIGNE-24,700,48,360); c.fillStyle='#e03131'; c.fillRect(LIGNE-6,646,12,62); c.beginPath(); c.moveTo(LIGNE+6,647); c.lineTo(LIGNE+66,668); c.lineTo(LIGNE+6,690); c.fill(); c.restore(); }
   /* une chaussure posée, en file */
   function chaussure(c,x,y,l){ if(l>0) lueurMS(c,x,y-20,100,70,l); chaussureMA(c,x,y,1.05,'#4dabf7'); }
 
