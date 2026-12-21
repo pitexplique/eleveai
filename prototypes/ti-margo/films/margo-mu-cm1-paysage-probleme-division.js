@@ -87,19 +87,19 @@ FILMS['probleme-division']=function(outils){
       et(c,T,ap+.3,'un problème de division',520,62,60,ORANGE); apprisMu49P(c,T,1,-30,205,['partage égal, ou',`combien de groupes${NBSP}: ÷`],tA1,{taille:70,coul:'#74c0fc'});
       apprisMu49P(c,T,2,-30,435,['je vérifie en multipliant'],tA2,{taille:70}); apprisMu49P(c,T,3,-30,600,['je réponds par une phrase'],tA3,{taille:70,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* 72 ÷ 6 = 12 : douze sachets */
-      for(let i=0;i<12;i++) sachetMu49P(c,-43+(i%6)*99,116+Math.floor(i/6)*118,86,108,T>=gC+i*.15?zoom(T,gC+i*.15,.25):0);
+      for(let i=0;i<12;i++) sachetMu49P(c,-43+(i%6)*99,114+Math.floor(i/6)*118,86,100,T>=gC+i*.15?zoom(T,gC+i*.15,.25):0);
       ligneTA(c,T,205,304,[['72',g72],['÷',g72-.1,J],['6',g6],['=',g12b-.05],['12',g12b,OK]],96,{maxW:550}); ligneTA(c,T,205,406,[['6',g6b],['×',gF,J],['12',g12],['=',g72b-.05],['72',g72b]],96,{maxW:550}); et(c,T,gSa,'sans reste',205,502,50,VERT);
-      piegeTA(c,T,'B',-54,595,['72 × 6 = 432'],R2('B'),gMu,gMu+.7,{taille:58}); piegeTA(c,T,'C',-54,677,['un sachet en trop'],R2('C'),gAj,gSc+.4,{taille:54}); }
+      piegeTA(c,T,'B',-54,590,['72 × 6 = 432'],R2('B'),gMu,gMu+.7,{taille:58}); piegeTA(c,T,'C',-54,670,['un sachet en trop'],R2('C'),gAj,gSc+.4,{taille:54}); }
     else if(T>=q2){ /* 72 portions, 6 par sachet */
       ligneTA(c,T,205,60,[['72',f72],['÷',f72+.4,J],['6',f72+.5],['=',fC],['?',fC+.1,J]],108,{maxW:540}); placesTA(72,16,205,250,592,256).forEach((p,i)=>{ const t=f72+i*.015; if(T>=t) bolMu49P(c,p.x,p.y,33,zoom(T,t,.25)); });
-      manonMu49P(c,-20,1006,.98); et(c,T,f72+.6,'72 portions',330,424,48,ROSE); if(T>=fSa) sachetMu49P(c,325,615,132,132,zoom(T,fSa,.3)); et(c,T,f6,'6 portions',325,664,44,BLEU); }
+      manonMu49P(c,18,1006,.98); et(c,T,f72+.6,'72 portions',330,424,48,ROSE); if(T>=fSa) sachetMu49P(c,325,615,132,132,zoom(T,fSa,.3)); et(c,T,f6,'6 portions',325,664,44,BLEU); }
     else if(T>=rep1){ /* 90 ÷ 6 = 15 */
       for(let i=0;i<6;i++) sortieMu49P(c,5+(i%3)*200,68+Math.floor(i/3)*118,186,104,T>=e15?'15':'',1);
       ligneTA(c,T,205,304,[['90',e90],['÷',eD,J],['6',e6],['=',e15-.05],['15',e15,OK]],96,{maxW:550}); ligneTA(c,T,205,408,[['6',e6b],['×',eF,J],['15',e15b],['=',e90b-.05],['90',e90b]],96,{maxW:550}); et(c,T,e15+.3,'15 minutes par sortie',205,506,46,VERT);
-      piegeTA(c,T,'A',-54,592,['90 − 6 = 84'],R1('A'),eEn,e6c+.4,{taille:58}); piegeTA(c,T,'B',-54,676,['90 × 6 = 540'],R1('B'),eMu,eTr+.2,{taille:58}); }
+      piegeTA(c,T,'A',-54,592,['90 − 6 = 84'],R1('A'),eEn,e6c+.4,{taille:58}); piegeTA(c,T,'B',-54,671,['90 × 6 = 540'],R1('B'),eMu,eTr+.2,{taille:58}); }
     else if(T>=q1){ /* 90 minutes de marche, 6 sorties */
       ligneTA(c,T,205,64,[['90',q90],['÷',q6-.15,J],['6',q6],['=',qC],['?',qC+.1,J]],108,{maxW:540}); for(let i=0;i<6;i++){ const t=q6+i*.12; if(T>=t) sortieMu49P(c,5+(i%3)*200,192+Math.floor(i/3)*122,186,108,T>=qC?'?':'',zoom(T,t,.3)); }
-      manonMu49P(c,-20,1006,.98); et(c,T,q90+.6,'90 minutes',330,438,48,ROSE); et(c,T,q90+1.2,'de marche',330,530,48,ROSE); et(c,T,q6+.8,'6 sorties égales',318,640,42,BLEU); }
+      manonMu49P(c,18,1006,.98); et(c,T,q90+.6,'90 minutes',330,438,48,ROSE); et(c,T,q90+1.2,'de marche',330,530,48,ROSE); et(c,T,q6+.8,'6 sorties égales',318,640,42,BLEU); }
     else if(T>=l3){ /* je vérifie, et je réponds par une phrase */
       semaine(c,T,-9,null); ligneTA(c,T,480,90,[['7',v7],['×',vF,J],['4',v4],['=',v28-.05],['28',v28]],130,{maxW:700}); if(T>=v28+.3) cocheMu49P(c,905,90,48,zoom(T,v28+.3,.35)); if(T>=vPh&&T<vIl) et(c,T,vPh,'une phrase',520,280,66,ORANGE); et(c,T,vIl,'Il faut 4 fruits par jour.',520,280,72,VERT,1); }
     else if(T>=l2){ /* les mots du problème */
@@ -108,8 +108,8 @@ FILMS['probleme-division']=function(outils){
     else if(T>=l1){ /* 28 fruits pour 7 jours */
       semaine(c,T,t7,tAu); et(c,T,t28+.4,'28 fruits',62,56,54,ROSE); et(c,T,t7+.2,'7 jours',345,56,54,BLEU); ligneTA(c,T,820,105,[['28',t28b],['÷',tDv,J],['7',t7b],['=',t4-.05],['4',t4,OK]],120,{maxW:610}); et(c,T,t4+.3,'4 fruits par jour',820,265,58,VERT); }
     else { /* l'accroche : le bureau de Manon */
-      bureauMu49P(c); persoMu49P(c,800,716,.98,{haut:'#4dabf7',bas:'#343a40',peau:'#e0ac69',cheveux:'#3b2314'}); persoMu49P(c,1035,716,.93,{haut:'#ffa94d',bas:'#5f3dc4',peau:'#c68642',cheveux:'#1a1008',coupe:'long'}); persoMu49P(c,920,722,.64,{haut:'#f06595',bas:'#1c7ed6',peau:'#c68642',cheveux:'#3b2314'});
-      const b=Math.sin(T*1.6)*5; manonMu49P(c,420,740,1.14,{brasD:[[100,-318],[88,-338+b]]}); assietteMu49P(c,612,330+b*1.1,92); c.fillStyle='#8d5524'; c.beginPath(); c.ellipse(526,352+b*1.1,24,13,-.35,0,7); c.fill(); et(c,T,finTitre+.08,'Manon',46,62,58,BLEU); et(c,T,tDi,'diététicienne',95,160,48,VERT); if(T>=tMa) et(c,T,T>=tMe?tMe:T>=tVa?tVa-.3:tMa-.3,T>=tMe?'des menus':T>=tVa?'des repas variés':'bien manger',T>=tVa&&T<tMe?102:88,256,T>=tVa&&T<tMe?42:48,ORANGE); }
+      bureauMu49P(c); persoMu49P(c,768,716,.84,{haut:'#4dabf7',bas:'#343a40',peau:'#e0ac69',cheveux:'#3b2314'}); persoMu49P(c,1052,716,.8,{brasD:[[80,-290],[56,-240]],haut:'#ffa94d',bas:'#5f3dc4',peau:'#c68642',cheveux:'#1a1008',coupe:'long'}); persoMu49P(c,913,718,.44,{haut:'#f06595',bas:'#1c7ed6',peau:'#c68642',cheveux:'#3b2314'});
+      const b=Math.sin(T*1.6)*5; manonMu49P(c,420,722,1.14,{brasD:[[100,-318],[88,-338+b]]}); assietteMu49P(c,612,312+b*1.1,92); c.fillStyle='#8d5524'; c.beginPath(); c.ellipse(526,334+b*1.1,24,13,-.35,0,7); c.fill(); et(c,T,finTitre+.08,'Manon',46,62,58,BLEU); et(c,T,tDi,'diététicienne',95,160,48,VERT); if(T>=tMa) et(c,T,T>=tMe?tMe:T>=tVa?tVa-.3:tMa-.3,T>=tMe?'des menus':T>=tVa?'des repas variés':'bien manger',T>=tVa&&T<tMe?102:88,256,T>=tVa&&T<tMe?42:48,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
