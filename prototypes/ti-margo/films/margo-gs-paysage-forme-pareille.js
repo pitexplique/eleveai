@@ -59,15 +59,15 @@ FILMS['forme-pareille']=function(outils){
     c.strokeStyle='#343a40'; c.lineWidth=6; c.beginPath(); c.arc(0,-352,45,PI*1.12,PI*1.88); c.stroke(); c.lineWidth=4; for(const g of [-1,1]){ c.fillStyle='#a5d8ff'; c.beginPath(); c.ellipse(g*17,-383,16,11,0,0,7); c.fill(); c.stroke(); }
     c.fillStyle='#212529'; for(const g of [-1,1]){ c.beginPath(); c.arc(g*15,-338,7,0,7); c.fill(); } c.fillStyle='#fff'; for(const g of [-1,1]){ c.beginPath(); c.arc(g*15+2.5,-340.5,2.5,0,7); c.fill(); }
     c.lineCap='round'; for(const g of [-1,1]) for(const [coul,l] of [['#1c2f8f',25],['#4263eb',19]]){ /* les manches, bien visibles sur le mur */ c.strokeStyle=coul; c.lineWidth=l; c.beginPath(); c.moveTo(g*38,-276); c.lineTo(g*(62+30*bras),-190-70*bras); c.stroke(); } c.lineCap='butt';
-    c.fillStyle='#ffc078'; c.strokeStyle='#8f4d00'; c.lineWidth=3; for(const g of [-1,1]){ const u=62+30*bras, v=-190-70*bras; c.beginPath(); c.arc(g*u,v,19,0,7); c.fill(); c.stroke(); } c.restore(); }
+    c.fillStyle=PEAU_GF.gant[0]; c.strokeStyle='#8f4d00'; c.lineWidth=3; for(const g of [-1,1]){ const u=62+30*bras, v=-190-70*bras; c.beginPath(); c.arc(g*u,v,19,0,7); c.fill(); c.stroke(); } c.restore(); }
   const FLX=1665, FLY=1010, FLS=1.86, gantFP=b=>[FLX-(62+30*b)*FLS,FLY-(190+70*b)*FLS];
-  function dessinerAtelier(T,finie){ const c=K.fond; ATELIER[finie?1:0](c); const l=finie?(T<f?lumGF(T,tReg-.2,1e9,1.2):1):.75+.25*lumGF(T,tCouleurs-1.4,tCouleurs+1.2,.6); rayonsFP(c,T,finie,l); poussiereFP(c,T);
+  function dessinerAtelier(T,finie){ const c=K.fond; ATELIER[finie?1:0](c); const l=finie?(T<f?lumGF(T,tReg-.2,1e9,1.2):1):.75+.25*lumGF(T,tCouleurs-1.4,tCouleurs+1.2,.6,.6); rayonsFP(c,T,finie,l); poussiereFP(c,T);
     if(!finie){ /* « de toutes les couleurs » : chaque vitre brille à son tour */ VITRES.filter(v=>!v[2]).forEach(([k,F],i)=>{ const t=tCouleurs-1.5+i*.35, h=lumGF(T,t,t+.5); if(h>0) formeGF(c,vEcran(F),{coul:k,verre:true,ep:12,lueur:h}); }); }
     else if(T<f) [5,6].forEach(i=>{ const [k,F]=VITRES[i]; const h=lumGF(T,tReg+.7+(i-5)*.5,tReg+4.2); if(h>0) formeGF(c,vEcran(F),{coul:k,verre:true,ep:12,lueur:h}); });
     /* Flora lève une vitre triangle, le bord posé sur son gant : elle tourne autour du gant */
-    const b=finie?1.6:douxE(entreE(T,tRetr-.9,tRetr-.2)), [gx,gy]=gantFP(b); floraFP(c,FLX,FLY,FLS,.15+.85*b);
-    if(!finie&&T>=tRetr-.9){ const [hx,hy]=gantFP(.15+.85*b), t=208, ri=t/(2*Math.sqrt(3)), dx=-52, a=-.8*douxE(entreE(T,tTourne0-.9,tTourne0+.7)), z=Math.min(1,.05+b);
-      formeGF(c,{type:'triangle',x:hx+(dx*Math.cos(a)+Math.sin(a)*(ri+4))*z,y:hy+(dx*Math.sin(a)-Math.cos(a)*(ri+4))*z,t:t*z,a},{coul:'bleu',verre:true,ep:14}); c.fillStyle='#ffc078'; c.strokeStyle='#8f4d00'; c.lineWidth=5; c.beginPath(); c.arc(hx,hy,19*FLS,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx-10,hy-22,12,24,.35,0,7); c.fill(); c.stroke(); } }
+    const b=finie?1:douxE(entreE(T,tRetr-.9,tRetr-.2)), [gx,gy]=gantFP(b); floraFP(c,FLX,FLY,FLS,.15+.85*b);
+    if(!finie&&T>=tRetr-.9){ const [hx,hy]=gantFP(.15+.85*b), t=175, ri=t/(2*Math.sqrt(3)), dx=-44, a=-.8*douxE(entreE(T,tTourne0-.9,tTourne0+.7)), z=Math.min(1,.05+b);
+      formeGF(c,{type:'triangle',x:hx+(dx*Math.cos(a)+Math.sin(a)*(ri+4))*z,y:hy+(dx*Math.sin(a)-Math.cos(a)*(ri+4))*z,t:t*z,a},{coul:'bleu',verre:true,ep:14}); c.fillStyle=PEAU_GF.gant[0]; c.strokeStyle='#8f4d00'; c.lineWidth=5; c.beginPath(); c.arc(hx,hy,19*FLS,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx-10,hy-22,12,24,.35,0,7); c.fill(); c.stroke(); } }
 
   /* ---------- l'établi lumineux, vu d'en haut ---------- */
   const ETABLI=decorGF(c=>{ c.fillStyle='#8a5530'; c.fillRect(-106,0,1268,720); c.strokeStyle='rgba(60,30,10,.35)'; c.lineWidth=3; for(const y of [6,14,706,714]){ c.beginPath(); c.moveTo(-106,y); c.lineTo(1162,y); c.stroke(); }
@@ -76,13 +76,14 @@ FILMS['forme-pareille']=function(outils){
   const vitre=(c,F,coul,o={})=>formeGF(c,F,{coul,verre:true,ep:14,...o});
 
   /* les questions : le modèle en haut à gauche, un « ? » à la place de la réponse, trois vitres sur l'établi (les mêmes que sur la carte) */
-  const YM=190, XM=175, XR=520, YC=546, XC=[74,335,598];
-  const V1={type:'carre',x:XM,y:YM,t:256,a:0}, C1=[['rouge',{type:'triangle',x:XC[0],y:YC+16,t:216,a:.22}],['jaune',{type:'carre',x:XC[1],y:YC,t:156,a:.5}],['bleu',{type:'rectangle',x:XC[2],y:YC,t:222,r:1.85,a:-.3}]];
-  const V2={type:'rectangle',x:XM,y:YM,t:272,r:1.8,a:-PI/2}, C2=[['orange',{type:'rectangle',x:XC[0],y:YC,t:218,r:1.8,a:-.42}],['rose',{type:'carre',x:XC[1],y:YC,t:156,a:.24}],['vert',{type:'triangle',x:XC[2],y:YC+14,t:216,a:-.3}]];
+  const YM=190, XM=175, XR=520, YC=546, XC=[86,322,588];
+  const V1={type:'carre',x:XM,y:YM,t:256,a:0}, C1=[['rouge',{type:'triangle',x:XC[0],y:YC+16,t:216,a:.22}],['jaune',{type:'carre',x:XC[1],y:YC,t:156,a:.5}],['bleu',{type:'rectangle',x:XC[2],y:YC,t:206,r:1.85,a:-.3}]];
+  const V2={type:'rectangle',x:XM,y:YM,t:272,r:1.8,a:-PI/2}, C2=[['orange',{type:'rectangle',x:XC[0]-12,y:YC,t:206,r:1.8,a:-.42}],['rose',{type:'carre',x:XC[1],y:YC,t:156,a:.24}],['vert',{type:'triangle',x:XC[2]-12,y:YC+14,t:216,a:-.3}]];
+  const P1=C1.map(v=>v[1]), P2q=C2.map(v=>v[1]), D1p={dirs:[-2.2,-.9,-1.3],tourne:[0,1,0]}, D2={dirs:[-2.2,-.9,-.75],tourne:[1,0,0]};   /* les pastilles A, B, C */
   /* la vitre glisse sur l'établi, poussée par le gant de Flora */
   function arrive(c,T,t,F,coul){ const u=douxE(entreE(T,t-1.1,t-.1)), y=F.y-420*(1-u); if(T<t-1.1) return; /* la main vient d'en haut à droite */ vitre(c,{...F,y},coul,{lueur:lumGF(T,t,t+1)}); const v=douxE(entreE(T,t+.5,t+1.2)); if(v<1) { const d=(F.type==='rectangle'?F.t/F.r:F.t)/2, a=-.5; doigtGF(c,F.x+d-14+520*v*Math.cos(a),y+10+520*v*Math.sin(a),.95,a,{qui:'gant'}); }; }
 
-  function questionFP(c,T,q,V,coulV,C,noms,tV){ ETABLI(c); arrive(c,T,tV,V,coulV); if(T>=tV+1.4) demandeCT(c,XR,YM,84,zoom(T,tV+1.4,.4)); C.forEach(([k,F],i)=>{ const l=lumGF(T,noms[i],noms[i]+1.1); vitre(c,{...F,t:F.t*(1+.08*l)},k,{lueur:l}); }); }
+  function questionFP(c,T,q,V,coulV,C,noms,tV){ ETABLI(c); arrive(c,T,tV,V,coulV); if(T>=tV+1.4) demandeCT(c,XR,YM,84,zoom(T,tV+1.4,.4)); C.forEach(([k,F],i)=>{ const l=lumGF(T,noms[i],noms[i]+1.1); vitre(c,{...F,t:F.t*(1+.08*l)},k,{lueur:l}); }); if(q===q1) K.pastilles(c,T,0,P1,D1p); else K.pastilles(c,T,1,P2q,D2); }
 
   const cq1=['rouge','jaune','bleue'].map(w=>mq(w)), cq2=['orange','rose','verte'].map(w=>mq2(w));
   function reponse1(c,T){ ETABLI(c); const J=C1[1][1], droit={...J,a:0}, sur={...V1}, cote={...V1,x:XR};
@@ -90,11 +91,11 @@ FILMS['forme-pareille']=function(outils){
     const F=T<t4-1.15?melangeGF(J,droit,a):T<tVerR-1.15?melangeGF(droit,sur,g):melangeGF(sur,cote,d);
     const tr=lumGF(T,t3,tBleR-.3), lo=lumGF(T,tLong,tCourt-.05), co=lumGF(T,tCourt);
     const cj=Math.max(lumGF(T,t4,tCar-.4),lumGF(T,tVerR,tPench-.7)), cv=lumGF(T,tVerR,tPench-.7), li=Math.max(lumGF(T,tPench,tRouR-.3),0);
-    if(T>=t4-1.15) formeGF(c,J,{coul:'jaune',pointille:true,ep:9,alpha:1}); if(li>0){ formeGF(c,J,{coul:'jaune',verre:true,ep:14,alpha:.85*li,lueur:lumGF(T,tPench,tRouR-.3)}); }
+    if(T>=t4-1.15) formeGF(c,J,{coul:'jaune',pointille:true,ep:9,alpha:1}); if(li>0){ formeGF(c,J,{coul:'jaune',verre:true,ep:14,alpha:li,lueur:lumGF(T,tPench,tRouR-.3)}); }
     vitre(c,V1,'vert',{cotes:cotesGF(4,[0,1,2,3],cv)}); vitre(c,C1[0][1],'rouge',{cotes:cotesGF(3,[0,1,2],tr)}); vitre(c,C1[2][1],'bleu',{cotes:[0,1,2,3].map(k=>k%2?co:lo)});
     vitre(c,F,'jaune',{cotes:cotesGF(4,[0,1,2,3],cj),lueur:lumGF(T,tCar,tVerR-1.3)*.9});
     if(T>=tTourR-.5&&T<t4+.1){ const v=douxE(entreE(T,t4-.2,t4+.1)), [x,y]=pointCoteGF(F,2,.5); doigtGF(c,x+24,y-30+420*v,.9,PI/2-.25); }
-    if(T>=t4&&T<tVerR-1.2) bulle(c,XM,YM,4,t4); if(T>=t3&&T<tBleR-.2) bulle(c,XC[0],YC+16,3,t3,{r:40}); }
+    if(T>=t4&&T<tVerR-1.2) bulle(c,XM,YM,4,t4); if(T>=t3&&T<tBleR-.2) bulle(c,XC[0],YC+16,3,t3,{r:40}); K.pastilles(c,T,0,P1,D1p); }
   function reponse2(c,T){ ETABLI(c); const O=C2[0][1], droit={...O,a:-PI/2,x:O.x+0}, sur={...V2}, cote={...V2,x:XR};
     const a=douxE(entreE(T,tRed-.1,tRed+1.05)), g=douxE(entreE(T,tLo2-1.15,tLo2-.15)), d=douxE(entreE(T,tVioR-1.15,tVioR-.1));
     const F=T<tLo2-1.15?melangeGF(O,droit,a):T<tVioR-1.15?melangeGF(droit,sur,g):melangeGF(sur,cote,d);
@@ -103,7 +104,7 @@ FILMS['forme-pareille']=function(outils){
     vitre(c,C2[1][1],'rose',{cotes:cotesGF(4,[0,1,2,3],rs)}); vitre(c,C2[2][1],'vert',{cotes:cotesGF(3,[0,1,2],vt)});
     vitre(c,F,'orange',{cotes:T>=tVioR-.2?cotesGF(4,[0,1,2,3],deux):[0,1,2,3].map(k=>k%2?co:lo),lueur:lumGF(T,tRect,tVioR-1.3)*.9});
     if(T>=tRed-.5&&T<tLo2+.1){ const v=douxE(entreE(T,tLo2-.2,tLo2+.1)); doigtGF(c,F.x+20,F.y+40+420*v,.9,PI/2-.25); }
-    if(T>=t4r&&T<tVer2-.2) bulle(c,XC[1],YC,4,t4r,{r:46}); if(T>=t3r) bulle(c,XC[2],YC+14,3,t3r,{r:40}); }
+    if(T>=t4r&&T<tVer2-.2) bulle(c,XC[1],YC,4,t4r,{r:46}); if(T>=t3r) bulle(c,XC[2]-12,YC+14,3,t3r,{r:40}); K.pastilles(c,T,1,P2q,D2); }
 
   /* 01 : la vitre bleue, le doigt suit ses côtés, puis la tourne */
   const T1={type:'triangle',x:490,y:398,t:440,a:0}, E1=[[0,D1[0]-2.1,D1[0],.75],[1,D1[1]-1.3,D1[1],PI/2],[2,D1[2]-1.3,D1[2],2.35]];
@@ -121,11 +122,11 @@ FILMS['forme-pareille']=function(outils){
   /* 05 : trois petits établis, un par idée ; tout est là dès le début */
   const PAN=[-86,331,748], PL=394;
   const FOND5=decorGF(c=>{ c.fillStyle='#8a5530'; c.fillRect(-106,0,1268,720); c.strokeStyle='rgba(60,30,10,.3)'; c.lineWidth=4; for(let y=60;y<720;y+=90){ c.beginPath(); c.moveTo(-106,y); c.lineTo(1162,y); c.stroke(); } for(const x of PAN){ const g=c.createRadialGradient(x+PL/2,350,40,x+PL/2,360,440); g.addColorStop(0,'#fffef8'); g.addColorStop(1,'#ffe6ad'); c.fillStyle=g; c.strokeStyle='#5c3317'; c.lineWidth=6; c.beginPath(); c.roundRect(x,56,PL,608,26); c.fill(); c.stroke(); } });
-  function scene5(c,T){ FOND5(c); const vifs=[lumGF(T,tTouA,tGrA-.3),lumGF(T,tGrA,tCotA-.4),lumGF(T,tCotA)]; vifs.forEach((l,i)=>{ if(l>0){ c.save(); c.globalAlpha=l; c.strokeStyle='#ffd43b'; c.lineWidth=14; c.beginPath(); c.roundRect(PAN[i],56,PL,608,26); c.stroke(); c.restore(); } });
+  function scene5(c,T){ FOND5(c); const vifs=[lumGF(T,tTouA,tGrA-.3),lumGF(T,tGrA,tCotA-.4),lumGF(T,tCotA)]; vifs.forEach((l,i)=>{ if(l>.02){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=14*l; c.beginPath(); c.roundRect(PAN[i],56,PL,608,26); c.stroke(); c.restore(); } });
     const cx=i=>PAN[i]+PL/2; vitre(c,{type:'triangle',x:cx(0),y:372,t:290,a:2*PI*douxE(entreE(T,tTouA-.6,tGrA+.2))},'bleu');
     const gr=douxE(entreE(T,tGrA-.1,tGrA+.7)), pc=douxE(entreE(T,tCoA-.25,tCoA)); const F={type:'carre',x:cx(1),y:360,t:130+150*gr,a:0}; if(pc<1) vitre(c,F,'rouge'); if(pc>0) vitre(c,F,'vert',{alpha:pc});
-    c.save(); c.beginPath(); c.roundRect(PAN[2]+3,59,PL-6,602,24); c.clip(); const R={type:'rectangle',x:cx(2),y:330,t:330,r:1.8,a:PI/2}, S=[[0,-.0],[1,.95],[2,PI/2],[3,2.2]], d=(tRecA-tCotA)/4;
-    const et=[0,1,2,3].map(k=>[(k+3)%4,tCotA+k*d-.1,tCotA+(k+1)*d-.18,[.35,.7,1.35,2.1][k]]); const tous=lumGF(T,tRecA); vitre(c,R,'violet',{cotes:[0,1,2,3].map(k=>{ const i=et.findIndex(e=>e[0]===k); return Math.max(tous,lumGF(T,et[i][2])); })}); const e=suiviGF(T,R,et), so=(1-douxE(entreE(T,tCotA-.75,tCotA-.1))+douxE(entreE(T,tRecA,tRecA+.7)))*560; doigtGF(c,e.x+Math.cos(e.a)*so,e.y+Math.sin(e.a)*so,.72,e.a); c.restore(); }
+    c.save(); c.beginPath(); c.roundRect(PAN[2]+3,59,PL-6,602,24); c.clip(); const R={type:'rectangle',x:cx(2),y:330,t:330,r:1.8,a:PI/2}, d=(tRecA-tCotA)/4;
+    const et=[0,1,2,3].map(k=>[(k+3)%4,tCotA+k*d-.1,tCotA+(k+1)*d-.18,[PI/2-.12,PI/2-.14,PI/2,PI/2+.14][k]]); const tous=lumGF(T,tRecA); vitre(c,R,'violet',{cotes:[0,1,2,3].map(k=>{ const i=et.findIndex(e=>e[0]===k); return Math.max(tous,lumGF(T,et[i][2])); })}); const e=suiviGF(T,R,et), so=(1-douxE(entreE(T,tCotA-.75,tCotA-.1))+douxE(entreE(T,tRecA,tRecA+.7)))*560; doigtGF(c,e.x+Math.cos(e.a)*so,e.y+Math.sin(e.a)*so,.72,e.a,{cadre:[PAN[2]+3,59,PL-6,602]}); c.restore(); }
 
   const plein=T=>T<s1||(T>=tReg-.25&&T<ap)||T>=f?{x:T>=f?420:400,sol:1000,ech:190,ry:.12}:null;
   function dessiner(T){ T_=T; if(plein(T)){ dessinerAtelier(T,T>=s1); return; } const c=tab.c; tab.effacer();
@@ -135,7 +136,7 @@ FILMS['forme-pareille']=function(outils){
   const svg=([k,F])=>choixSvgGF(F,{coul:k,verre:true,ep:14},{w:330,h:222,k:.94});
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:1,finR:q2,choix:C1.map((v,i)=>[svg(v),cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:tReg-.25,choix:C2.map((v,i)=>[svg(v),cq2[i]])})];
   const mv=(F,k)=>formeSvgGF(F,{coul:k,verre:true,ep:16});
-  miniPaysageGS(outils,s1+.5,`La même forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><rect width="1000" height="560" rx="36" fill="#fff0c2"/>${mv({type:'carre',x:208,y:280,t:310,a:0},'vert')}${mv({type:'triangle',x:540,y:170,t:236,a:.22},'rouge')}${mv({type:'carre',x:672,y:408,t:176,a:.5},'jaune')}${mv({type:'rectangle',x:828,y:150,t:246,r:1.85,a:-.3},'bleu')}</svg></div>`);
+  miniPaysageGS(outils,s1+.5,`La même forme${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><rect width="1000" height="560" rx="36" fill="#fff0c2"/>${mv({type:'carre',x:208,y:280,t:310,a:0},'vert')}${mv({type:'triangle',x:540,y:170,t:236,a:.22},'rouge')}${mv({type:'carre',x:728,y:418,t:166,a:.5},'jaune')}${mv({type:'rectangle',x:828,y:150,t:246,r:1.85,a:-.3},'bleu')}</svg></div>`);
   return { clips,FIN,titre:'Les vitres de la verrière',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,tReg-.25,ap,f],question:questions[0],questions,
     jouer:jouerGF(K,dessiner,{acc,qs:[[q1,r1,q2],[q2,r2,tReg-.25]],f,plein}) };
 };
