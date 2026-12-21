@@ -31434,5 +31434,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_depart&display=simple"
+ },
+ "margo-ms-donner-short": {
+  "fichier": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-short.mp4",
+  "poster": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-short-miniature.vignette.webp",
+  "titre": "Les carottes des lapins : juste ce qu'il faut — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_donner&display=simple"
+ },
+ "margo-ms-comparer-compter-short": {
+  "fichier": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-short.mp4",
+  "poster": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-short-miniature.vignette.webp",
+  "titre": "Les cagettes du marché : compter pour comparer — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_compter&display=simple"
+ },
+ "margo-ms-pb-tout": {
+  "fichier": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-paysage.mp4",
+  "poster": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/26-ms-pb-tout/eleveai-maths-margo-ms-pb-tout-paysage-miniature.vignette.webp",
+  "titre": "Le pique-nique : combien en tout ? — Ti Margo — épisode 26 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_tout&display=simple"
+ },
+ "margo-ms-forme-pareille": {
+  "fichier": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-paysage.mp4",
+  "poster": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/31-ms-forme-pareille/eleveai-maths-margo-ms-forme-pareille-paysage-miniature.vignette.webp",
+  "titre": "Le mobile du bébé : la même forme — Ti Margo — épisode 31 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_pareille&display=simple"
  }
 }
