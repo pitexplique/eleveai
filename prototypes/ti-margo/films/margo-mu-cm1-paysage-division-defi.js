@@ -93,18 +93,18 @@ FILMS['division-defi']=function(outils){
       for(let i=0;i<13;i++){ const t=i<12?g12+i*.14:gUn-.1; if(T>=t) abriMu50P(c,(i<10?-31+(i%5)*118:87+(i-10)*118),82+Math.floor(i/5)*82,110,68,i<12?3:2,i*3,i<12?'#2b8a3e':'#e8590c',zoom(T,t,.25)); }
       if(T>=g2-.1&&T<gUn-.1) for(let i=0;i<2;i++) scoutMu50P(c,300+i*60,206,20,36+i,zoom(T,g2-.1+i*.12,.25));
       ligneTA(c,T,205,306,[['12',g12],['×',gF,J],['3',g3],['=',g36-.05],['36',g36]],84,{maxW:550}); ligneTA(c,T,205,400,[['38',g2-.5],['−',g2-.4,J],['36',g2-.3],['=',g2-.05],['2',g2,'#ffc078']],84,{maxW:550}); ligneTA(c,T,205,494,[['12',gUn-.3],['+',gUn-.1,J],['1',gUn],['=',g13-.05],['13',g13,OK]],88,{maxW:550});
-      piegeTA(c,T,'A',-54,592,['2 scouts dehors'],R2('A'),gLa,gDe+.4,{taille:58}); piegeTA(c,T,'C',-54,676,[`le reste${NBSP}: 2`],R2('C'),gDo,gRe+.4,{taille:58}); }
+      piegeTA(c,T,'A',-54,592,['2 scouts dehors'],R2('A'),gLa,gDe+.4,{taille:58}); piegeTA(c,T,'C',-54,671,[`le reste${NBSP}: 2`],R2('C'),gDo,gRe+.4,{taille:58}); }
     else if(T>=q2){ /* 38 scouts, des tentes de 3 places */
       ligneTA(c,T,205,60,[['38',f38],['÷',f3-.15,J],['3',f3]],108,{maxW:540}); placesTA(38,10,205,250,590,268).forEach((p,i)=>{ const t=f38+i*.02; if(T>=t) scoutMu50P(c,p.x,p.y-10,20,i,zoom(T,t,.25)); });
-      bastienMu50P(c,-15,1006,.98); et(c,T,f38+.6,'38 scouts',330,437,48,ROSE); if(T>=fTe) abriMu50P(c,328,602,196,112,0,0,'#2b8a3e',zoom(T,fTe,.3)); et(c,T,f3,'3 places',328,658,48,BLEU); }
+      bastienMu50P(c,20,1006,.98); et(c,T,f38+.6,'38 scouts',330,437,48,ROSE); if(T>=fTe) abriMu50P(c,328,602,196,112,0,0,'#2b8a3e',zoom(T,fTe,.3)); et(c,T,f3,'3 places',328,658,48,BLEU); }
     else if(T>=rep1){ /* 56 ÷ 8 = 7, puis + 2 */
-      for(let n=0;n<8;n++){ const x=-16+(n%4)*148, y=112+Math.floor(n/4)*116; tenteMu50P(c,x,y,104,52,COMu50P[n]); for(let i=0;i<9;i++){ const t=i<7?e56+.15+(i*8+n)*.03:ePl+(i-7)*.2; if(T>=t) bouteilleMu50P(c,x+(i-4)*15.4,y-56,42,i>6,zoom(T,t,.2)); } }
+      for(let n=0;n<8;n++){ const x=-16+(n%4)*148, y=112+Math.floor(n/4)*116; tenteMu50P(c,x,y,104,52,COMu50P[n]); for(let i=0;i<9;i++){ const t=i<7?e56+.15+(i*8+n)*.03:ePl+(i-7)*.2; if(T>=t) bouteilleMu50P(c,x+(i-4)*15.4,y-57,38,i>6,zoom(T,t,.2)); } }
       ligneTA(c,T,205,300,[['56',e56],['÷',eD,J],['8',e8],['=',e7-.05],['7',e7]],100,{maxW:550}); ligneTA(c,T,205,410,[['7',ePl-.3],['+',ePl,J],['2',e2,'#ffc078'],['=',e9-.05],['9',e9,OK]],100,{maxW:550}); et(c,T,e9+.3,'9 bouteilles par tente',205,508,44,VERT);
-      piegeTA(c,T,'B',-54,598,['7 − 2 = 5'],R1('B'),eEn,e2b+.4,{taille:58}); piegeTA(c,T,'C',-54,680,['2e étape oubliée'],R1('C'),eOu,eEt+.4,{taille:54}); }
+      piegeTA(c,T,'B',-54,590,['7 − 2 = 5'],R1('B'),eEn,e2b+.4,{taille:58}); piegeTA(c,T,'C',-54,670,['2e étape oubliée'],R1('C'),eOu,eEt+.4,{taille:54}); }
     else if(T>=q1){ /* 56 bouteilles, 8 tentes, puis 2 de plus */
       ligneTA(c,T,205,60,[['56',q56],['÷',q8-.15,J],['8',q8]],108,{maxW:540}); placesTA(56,15,205,240,592,240).forEach((p,i)=>{ const t=q56+i*.015; if(T>=t) bouteilleMu50P(c,p.x,p.y+27,54,false,zoom(T,t,.25)); });
       for(let i=0;i<8;i++){ const t=q8+i*.06; if(T>=t) tenteMu50P(c,-55+i*74.3,428,68,54,COMu50P[i],zoom(T,t,.25)); }
-      bastienMu50P(c,-15,1022,.98); et(c,T,q56+.6,'56 bouteilles',330,480,46,BLEU); et(c,T,q8+.2,'8 tentes',330,568,46,ORANGE); et(c,T,qPl-.3,'+ 2 par tente',358,658,42,ROSE); if(T>=q2p) for(let i=0;i<2;i++) bouteilleMu50P(c,136+i*28,692,62,true,zoom(T,q2p+i*.1,.25)); }
+      bastienMu50P(c,20,1024,.98); et(c,T,q56+.6,'56 bouteilles',330,480,46,BLEU); et(c,T,q8+.2,'8 tentes',330,568,46,ORANGE); et(c,T,qPl-.3,'+ 2 par tente',358,658,42,ROSE); if(T>=q2p) for(let i=0;i<2;i++) bouteilleMu50P(c,138+i*27,692,58,true,zoom(T,q2p+i*.1,.25)); }
     else if(T>=l3){ /* le prix d'une seule pile */
       const cadre=(x,t,coul)=>{ if(T<t) return; c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); c.roundRect(x-288,14,576,196,24); c.stroke(); };
       cadre(207,v6,T>=vLe?'#8ce99a':'#adb5bd'); cadre(833,v4,'#adb5bd'); for(let i=0;i<6;i++) if(T>=v6+i*.05) pileMu50P(c,-13+i*88,116,62,zoom(T,v6+i*.05,.25)); for(let i=0;i<4;i++) if(T>=v4+i*.05) pileMu50P(c,701+i*88,116,62,zoom(T,v4+i*.05,.25));
@@ -124,8 +124,8 @@ FILMS['division-defi']=function(outils){
       ligneTA(c,T,845,66,[['12',tBr],['−',t3-.15,J],['3',t3,'#ffc078'],['=',t9-.05],['9',t9,OK]],98,{maxW:540}); if(T>=t9+.3) et(c,T,t9+.3,'9 bûches par feu',845,182,50,VERT); }
     else { /* l'accroche : l'entrée du camping */
       campingMu50P(c); c.fillStyle='#8a5a2b'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; for(const x of [566,1090]){ c.beginPath(); c.rect(x-14,250,28,460); c.fill(); c.stroke(); } c.beginPath(); c.roundRect(545,200,566,86,14); c.fill(); c.stroke(); ecrire(c,'CAMPING',828,245,60,'#fff3bf');
-      persoMu50P(c,770,716,.78,{haut:'#4dabf7',bas:'#343a40',peau:'#8d5524',cheveux:'#1a1008'}); persoMu50P(c,980,716,.76,{haut:'#ffa94d',bas:'#5f3dc4',peau:'#8d5524',cheveux:'#1a1008',coupe:'long'}); persoMu50P(c,875,722,.52,{haut:'#f06595',bas:'#1c7ed6',peau:'#8d5524',cheveux:'#1a1008'});
-      const b=Math.sin(T*1.6)*5; bastienMu50P(c,400,740,1.14,{plan:[104,-262+b],brasD:[[104,-320],[104,-280+b]]}); et(c,T,finTitre+.08,'Bastien',40,62,58,BLEU); et(c,T,tGa,'gardien',45,160,52,VERT); if(T>=tAc) et(c,T,T>=tVe?tVe:T>=tEm?tEm:tAc,T>=tVe?'il veille sur tous':T>=tEm?'les emplacements':'les campeurs',T<tEm?62:122,256,40,ORANGE); }
+      persoMu50P(c,735,716,.74,{haut:'#4dabf7',bas:'#343a40',peau:'#8d5524',cheveux:'#1a1008'}); persoMu50P(c,995,716,.72,{haut:'#ffa94d',bas:'#5f3dc4',peau:'#8d5524',cheveux:'#1a1008',coupe:'long'}); persoMu50P(c,866,718,.42,{haut:'#f06595',bas:'#1c7ed6',peau:'#8d5524',cheveux:'#1a1008'});
+      const b=Math.sin(T*1.6)*5; bastienMu50P(c,400,722,1.14,{plan:[104,-262+b],brasD:[[104,-320],[104,-280+b]]}); et(c,T,finTitre+.08,'Bastien',40,62,58,BLEU); et(c,T,tGa,'gardien',45,160,52,VERT); if(T>=tAc) et(c,T,T>=tVe?tVe:T>=tEm?tEm:tAc,T>=tVe?'il veille sur tous':T>=tEm?'les emplacements':'les campeurs',T<tEm?62:T<tVe?104:122,256,40,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
