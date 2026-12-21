@@ -69,15 +69,17 @@ FILMS['longueur-ranger']=function(){
     if(T<q){
       leon(fond,T>=esc?luMS(T,tRanges3-.3):0); meuble(fond);
       /* les livres : par terre, en route, ou debout sur l'étagère */
-      for(let k=0;k<6;k++){ const [a0,a1]=MV[k], u=douxE(entreE(T,a0,a1)), [cx,cy,ag]=SOLV[k], x1=SX(k), y1=PL-H[k]/2;
+      for(let k=0;k<6;k++){ const [a0,a1]=MV[k], u=Math.max(0,Math.min(1,(T-a0)/(a1-a0))), [cx,cy,ag]=SOLV[k], x1=SX(k), y1=PL-H[k]/2;
         let l=luMS(T,CHERCHE[k],a1+.3)*.85; if(T>=esc){ l=Math.max(l,luMS(T,tMarche3-.3+k*.32,tMarche3+1.2+k*.32)*.9); }
         if(T>=acc&&T<pp&&T>=tRange0-.3) l=Math.max(l,luMS(T,tRange0-.3,tRange0+2.4)*.35);
         const tombe=T<tTombes+.6?douxE(entreE(T,tTombes-.5,tTombes+.3)):1, bond=Math.sin(Math.PI*Math.min(1,Math.max(0,(T-tTombes+.5)/.8)))*30;
         if(u<=0){ livre(fond,cx,cy-(1-tombe)*0-bond*(k%2),H[k],CO[k],{a:Math.PI/2+ag,l}); continue; }
-        const x=cx+(x1-cx)*u, y=cy+(y1-cy)*u-Math.sin(Math.PI*u)*170, a=(Math.PI/2+ag)*(1-u); livre(u<1?dev:fond,x,y,H[k],CO[k],{a,l}); }
+        /* relecture 9 : couché, il glisse devant le meuble jusque sous sa place ; il se redresse (le haut penche à droite, du côté vide) ; puis il monte tout droit : jamais devant un livre rangé, ni devant Léon */
+        const ph=(d,f)=>douxE(Math.max(0,Math.min(1,(u-d)/(f-d)))), a=(Math.PI/2+ag)*(1-ph(.42,.78)), tient=H[k]/2*Math.abs(Math.cos(a))+W/2*Math.abs(Math.sin(a)), v0=ph(0,.25);
+        const x=cx+(x1-cx)*ph(.06,.55)-(k===5?30*Math.sin(2*Math.min(a,Math.PI/2)):0), y=u<.25?cy+(920-tient-cy)*v0:920-tient-160*ph(.74,1); livre(u<1?dev:fond,x,y,H[k],CO[k],{a,l}); }
       /* l'escalier : le trait doré qui monte de haut en haut */
       if(T>=esc){ const v=luMS(T,tMonte3-.3,tRanges3+.6), p=entreE(T,tMonte3-.2,tEsc3+.6); if(v>0){ fond.save(); fond.globalAlpha=v; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=12; fond.lineJoin='round'; fond.lineCap='round';
-        fond.beginPath(); for(let k=0;k<6;k++){ const xa=SX(k)-W/2-6, xb=SX(k)+W/2+6+(k<5?42:0), y=PL-H[k]-14; if(k/6>p) break; if(k===0) fond.moveTo(xa,y); else fond.lineTo(xa,y); fond.lineTo(xb,y); } fond.stroke(); fond.restore(); } }
+        fond.beginPath(); for(let k=0;k<6;k++){ /* contremarches bien droites, au milieu de l'espace entre deux livres */ const xa=SX(k)-(k?60:45), xb=SX(k)+(k<5?60:45), y=PL-H[k]-14; if(k/6>p) break; if(k===0) fond.moveTo(xa,y); else fond.lineTo(xa,y); fond.lineTo(xb,y); } fond.stroke(); fond.restore(); } }
       if(T<acc+3.5) ceintureMS(fond,1060,470,.7);
       K.nuit(T); return; }
     /* la question : trois étagères de cinq livres */
