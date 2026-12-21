@@ -44,6 +44,8 @@ FILMS['forme-pareille']=function(){
     if(n){ const P=sommets(x,y,n,s,a); cotes.forEach((lc,k)=>{ if(lc>0) haloMS(c,cc=>{ cc.moveTo(...P[k]); cc.lineTo(...P[(k+1)%n]); },lc,{ep:Math.max(18,s*.07)}); });
       if(pointes>0) P.forEach(([u,v])=>{ lueurMS(c,u,v,s*.14,s*.14,pointes); c.save(); c.fillStyle='#fff'; c.strokeStyle='#e67700'; c.lineWidth=5; c.globalAlpha=Math.min(1,pointes); c.beginPath(); c.arc(u,v,s*.035+6,0,7); c.fill(); c.stroke(); c.restore(); }); } }
   const allume=(T,ti)=>T<ti-.1?0:Math.max(.45,lueurMA(T,ti-.1,ti+.8));
+  /* relecture 7 : le fil s'arrête sur la forme, là où la verticale de son centre coupe le bord du haut, à tout angle */
+  const attache=(x,y,n,s,a)=>{ if(!n) return y-s/2; const P=sommets(x,y,n,s,a); return Math.min(...P.map(([u,v],k)=>{ const [w,z]=P[(k+1)%n]; return Math.min(u,w)>x+.01||Math.max(u,w)<x-.01?1e9:Math.abs(w-u)<.01?Math.min(v,z):v+(z-v)*Math.min(1,Math.max(0,(x-u)/(w-u))); })); };
   const fil=(c,x,y0,y1)=>{ c.save(); c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(x,y0); c.lineTo(x,y1); c.stroke(); c.restore(); };
 
   function dessiner(T){
@@ -58,17 +60,17 @@ FILMS['forme-pareille']=function(){
       K.nuit(T); return; }
     if(T<car){ K.debut('chambre');
       [['rouge',4],['bleu',3],['jaune',0]].forEach(([co,n],k)=>{ const x=MX[k], a=Math.sin(T*.7+k*2)*.4, lk=Math.max(luMS(T,tFormes0-.3+k*.2,tTournent+1.4)*.8,luMS(T,tMobile-.3,tMobile+1)*.5);
-        fil(fond,x,150,MY-MS*.5); forme(fond,x,MY,n,MS,a,co,{l:lk}); });
+        fil(fond,x,150,attache(x,MY,n,MS,a)); forme(fond,x,MY,n,MS,a,co,{l:lk}); });
       if(T<acc+4) ceintureMS(fond,1450,1012,.7);
       K.nuit(T); return; }
     if(T<tri){ /* gros plan : le carré rouge */
       K.debut('mur'); const a=Math.PI/4*douxE(entreE(T,tTourne1-.1,tOh1-.2)), cot=[0,1,2,3].map(k=>Math.max(allume(T,c1[k]),luMS(T,tQuatre1-.3,tMeme1+1.4)*.85));
-      fil(fond,GX,0,sommets(GX,GY,4,SQ*1.45,a).reduce((m,p)=>Math.min(m,p[1]),1e9));
+      fil(fond,GX,0,attache(GX,GY,4,SQ*1.45,a));
       forme(fond,GX,GY,4,SQ*1.45,a,'rouge',{l:Math.max(luMS(T,tCarre1-.3,tCarre1+1.4)*.8,luMS(T,tPointe1-.3,tPointe1+1.4)*.7,luMS(T,tMeme1-.3)*.7),cotes:T>=c1[0]-.2?cot:[]});
       K.nuit(T); return; }
     if(T<q){ /* gros plan : le triangle bleu */
       K.debut('mur'); const a=Math.PI*douxE(entreE(T,tTourne2-.1,tPointe2-.2)), cot=[0,1,2].map(k=>Math.max(allume(T,c2[k]),luMS(T,tTrois2-.3,tMeme2+1.4)*.85)), s=SQ*1.75;
-      const haut=sommets(GX,GY+40,3,s,a).reduce((m,p)=>Math.min(m,p[1]),1e9); fil(fond,GX,0,haut);
+      fil(fond,GX,0,attache(GX,GY+40,3,s,a));
       forme(fond,GX,GY+40,3,s,a,'bleu',{l:Math.max(luMS(T,tTri2-.3,tTri2+1.4)*.8,luMS(T,tPointe2-.3,tPointe2+1.4)*.7,luMS(T,tMeme2-.3,tTournee2+2.2)*.7),cotes:T>=c2[0]-.2?cot:[]});
       K.nuit(T); return; }
     /* la question */
