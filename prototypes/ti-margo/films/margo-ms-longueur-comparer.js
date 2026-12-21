@@ -2,7 +2,7 @@
    Ti Margo tient ses deux écharpes par un bout, à la même hauteur (la main 3D est posée au pixel MAIN) : la grise descend plus bas.
    Question : trois écharpes pendues à la même barre ; rouge (longue) à gauche, VERTE (courte) au milieu, bleue (moyenne) à droite → la verte. */
 FILMS['longueur-comparer']=function(outils){
-  const MAIN=[740,1060], EJ=95, EG=215,   /* relecture 4 : main plus haute, écharpes à droite de la queue, la grise finit bien au-dessus de y 1700 */
+  const YC=310, MAIN=[740,1060], EJ=95, EG=215,   /* relecture 4 : main plus haute, écharpes à droite de la queue, la grise finit bien au-dessus de y 1700 */
         BARRE=420, QX=[280,540,800], QL=[560,250,410], QC=[['#e03131','#fff'],['#2f9e44','#ffe066'],['#1c7ed6','#fff']];
   const DUR={'00-accroche':17.183,'01-question':10.371,'01b-reponse':10.288,'02-jeu':14.027};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
@@ -23,13 +23,19 @@ FILMS['longueur-comparer']=function(outils){
     c.fillStyle=raie; for(let k=60;k<L-40;k+=90) c.fillRect(x-w/2+5,y+k,w-10,18);
     c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round'; for(let d=-38;d<=38;d+=15){ c.beginPath(); c.moveTo(x+d,y+L-4); c.lineTo(x+d,y+L+30); c.stroke(); } c.restore(); }
   function chaussette(c,x,y,L,coul,l){ if(l>0) lueurMS(c,x+20,y+L/2,100,L*.6,l); c.save(); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=5; c.lineJoin='round';
-    c.beginPath(); c.moveTo(x-40,y); c.lineTo(x+40,y); c.lineTo(x+40,y+L-50); c.quadraticCurveTo(x+40,y+L,x+100,y+L); c.quadraticCurveTo(x+130,y+L-30,x+100,y+L-70); c.lineTo(x+40,y+L-70); c.closePath(); c.fill(); c.stroke();
+    /* relecture 6 : une vraie chaussette (la jambe était un triangle) */ c.beginPath(); c.moveTo(x-40,y); c.lineTo(x+40,y); c.lineTo(x+40,y+L-74); c.lineTo(x+92,y+L-74); c.quadraticCurveTo(x+130,y+L-37,x+92,y+L); c.lineTo(x-6,y+L); c.quadraticCurveTo(x-40,y+L,x-40,y+L-36); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.fillRect(x-38,y+6,76,26); c.restore(); c.fillStyle='#fab005'; c.fillRect(x-12,y-26,24,40); }
 
+  /* relecture 6 : une plaque de bois vissée au mur, qui porte le bout de la barre ou de la corde */
+  function plaque(c,x,y){ c.save(); c.fillStyle='#d9a866'; c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.roundRect(x-38,y-64,76,128,14); c.fill(); c.stroke(); c.fillStyle='#8a5a2b'; for(const d of [-46,46]){ c.beginPath(); c.arc(x,y+d,7,0,7); c.fill(); } c.restore(); }
+
   function dessiner(T){ K.debut();
-    if(T>=jeu){ const z=entreE(T,tChauss-.5,tChauss+.2); if(z>0){ fond.save(); fond.globalAlpha=z; fond.strokeStyle='#495057'; fond.lineWidth=6; fond.beginPath(); fond.moveTo(100,560); fond.lineTo(980,560); fond.stroke();
-        chaussette(fond,380,560,300,'#4dabf7',luMS(T,tLongueJ-.3,tBye)*.9); chaussette(fond,640,560,220,'#f06595',0);
-        const h=luMS(T,tHautJ-.3,tLongueJ-.4); if(h>0) lueurMS(fond,540,560,420,40,h*.8); fond.restore(); }
+    if(T>=jeu){ const z=entreE(T,tChauss-.5,tChauss+.2); if(z>0){ fond.save(); fond.globalAlpha=z; 
+        /* relecture 6 : la corde est nouée à deux crochets vissés au mur ; tout monte au-dessus de la fenêtre */
+        for(const x of [90,990]) plaque(fond,x,YC); fond.strokeStyle='#495057'; fond.lineWidth=7; fond.beginPath(); fond.moveTo(90,YC); fond.lineTo(990,YC); fond.stroke();
+        for(const x of [90,990]){ fond.fillStyle='#868e96'; fond.strokeStyle='#343a40'; fond.lineWidth=5; fond.beginPath(); fond.arc(x,YC,17,0,7); fond.fill(); fond.stroke(); }
+        chaussette(fond,350,YC,300,'#4dabf7',luMS(T,tLongueJ-.3,tBye)*.9); chaussette(fond,660,YC,220,'#f06595',0);
+        const h=luMS(T,tHautJ-.3,tLongueJ-.4); if(h>0) lueurMS(fond,540,YC,420,40,h*.8); fond.restore(); }
       K.nuit(T); return; }
     if(T<q){ /* les deux écharpes tenues par un bout, dans la main de Ti Margo */
       const z=entreE(T,tVoici-.4,tVoici+.3); if(z>0){ const [x,y]=MAIN, lh=luMS(T,tHauteur-.4,tDescend-.4);
@@ -42,7 +48,7 @@ FILMS['longueur-comparer']=function(outils){
       if(T<tFroid+1.5) ceintureMS(fond,540,760,.7);
       K.nuit(T); return; }
     /* la barre et les trois écharpes */
-    const R=T>=r; fond.save(); fond.fillStyle='#8a5a2b'; fond.strokeStyle='#5c3a1e'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(120,BARRE-20,840,34,14); fond.fill(); fond.stroke();
+    const R=T>=r; for(const x of [130,950]) plaque(fond,x,BARRE-3);   /* relecture 6 : la barre est portée par deux plaques vissées au mur */ fond.save(); fond.fillStyle='#8a5a2b'; fond.strokeStyle='#5c3a1e'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(120,BARRE-20,840,34,14); fond.fill(); fond.stroke();
     for(const x of [130,950]){ fond.beginPath(); fond.arc(x,BARRE-3,26,0,7); fond.fill(); fond.stroke(); } fond.restore();
     const lb=!R?luMS(T,tBarreQ-.3,tLaquelle)*.8:luMS(T,tBarreR-.3,tVerte-.3)*.9; if(lb>0) haloMS(fond,cc=>cc.roundRect(120,BARRE-20,840,34,14),lb,{ep:18});
     for(let i=0;i<3;i++){ const pale=!R?luMS(T,tLaquelle-.4)*.55:0; let l=0, lbas=0; if(R&&i===1){ l=luMS(T,tVerte-.3)*.9; lbas=luMS(T,tPremiere-.3)*1; }
