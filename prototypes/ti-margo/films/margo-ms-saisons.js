@@ -44,7 +44,7 @@ FILMS['saisons']=function(outils){
     /* relecture 4 : plus de marche grise (elle dépassait de la tête de Ti Margo) */ }
   function plage(c){ const g=c.createLinearGradient(0,0,0,700); g.addColorStop(0,'#339af0'); g.addColorStop(1,'#a5d8ff'); c.fillStyle=g; c.fillRect(0,0,1080,700);
     /* le soleil (sur la miniature : plus petit, à droite, sous la phrase) */
-    c.save(); if(window.MINI){ c.translate(960,488); c.scale(.38,.38); } else c.translate(540,360);
+    c.save(); if(window.MINI){ c.translate(960,488); c.scale(.38,.38); } else { c.translate(540,345); c.scale(.9,.9); }   /* relecture 6 : loin des cartes */
     c.fillStyle='#ffe066'; c.beginPath(); c.arc(0,0,130,0,7); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(0,0,96,0,7); c.fill();
     c.strokeStyle='#fab005'; c.lineWidth=12; c.lineCap='round'; for(let i=0;i<12;i++){ const a=i*Math.PI/6; c.beginPath(); c.moveTo(Math.cos(a)*148,Math.sin(a)*148); c.lineTo(Math.cos(a)*190,Math.sin(a)*190); c.stroke(); } c.restore();
     c.fillStyle='#1c7ed6'; c.fillRect(0,600,1080,200); c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=5; for(const [x,y] of [[150,650],[520,690],[860,640],[330,740],[750,760]]){ c.beginPath(); c.moveTo(x-40,y); c.quadraticCurveTo(x,y-14,x+40,y); c.stroke(); }
@@ -75,7 +75,7 @@ FILMS['saisons']=function(outils){
   /* les trois tenues : 0 = manteau et bonnet, 1 = maillot et chapeau, 2 = pull et pantalon */
   function tenue(c,k,x,y,{l=0,pale=0,b=1}={}){ const f=cc=>cc.roundRect(x-CW/2,y-CH/2,CW,CH,30); if(l>0) lueurMS(c,x,y,CW*.78,CH*.68,l); if(pale>0) lueurMS(c,x,y,CW*.7,CH*.62,pale*.45); haloMS(c,f,l); haloMS(c,f,pale,{pale:true});
     c.save(); c.translate(x,y); c.scale(b,b); c.translate(-x,-y); c.fillStyle='#fffdf7'; c.strokeStyle='#8a6a42'; c.lineWidth=8; c.beginPath(); f(c); c.fill(); c.stroke();
-    if(k===0){ manteau2(c,x,y-100,1.25); bonnet2(c,x,y-150,.78); }
+    if(k===0){ manteau2(c,x,y-86,1.2); bonnet2(c,x,y-114,.78);   /* relecture 6 : le pompon reste dans la carte */ }
     if(k===1){ chapeau2(c,x,y-90,.95); maillot2(c,x,y+90,.95); }
     if(k===2){ pull2(c,x,y-80,1.05); pantalon(c,x,y+90,.75); }
     c.restore(); }
