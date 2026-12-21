@@ -11,7 +11,7 @@ FILMS['moments']=function(){
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mix=(a,b,u)=>{ const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*u)).join(',')})`; };
   const couleurs=e=>{ const i=Math.min(3,Math.floor(e)), u=e-i; return [mix(CIEL[i][0],CIEL[i+1][0],u),mix(CIEL[i][1],CIEL[i+1][1],u)]; };
   const SOL=[0,.5,.72,.97,1.15], soleilS=e=>{ const i=Math.min(3,Math.floor(e)); return SOL[i]+(SOL[i+1]-SOL[i])*(e-i); };
-  const ETO=[[.08,.18],[.2,.42],[.33,.12],[.46,.3],[.6,.16],[.7,.44],[.86,.26],[.94,.1],[.52,.5]];
+  const ETO=[[.08,.18],[.2,.42],[.33,.12],[.46,.3],[.6,.16],[.8,.62],[.86,.26],[.94,.1],[.52,.5]];
   const K=kitMS({'00-accroche':8.617,'01-matin':8.414,'02-midi':7.459,'03-apres-midi':4.098,'04-soir-nuit':14.337,'05-question':9.799,'05b-reponse':15.179,'06-jeu':14.289},
     {cuisine:decorCuisine,jardin:decorJardin,mur:decorMur,jeu:decorJeu},{'05-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,matin,midi,am,soir]=K.t;
@@ -26,18 +26,18 @@ FILMS['moments']=function(){
 
   function soleil(c,x,y,R,l=0){ if(l>0) lueurMS(c,x,y,R*2.2,R*2.2,l); c.save(); c.strokeStyle='#fab005'; c.lineWidth=R*.13; c.lineCap='round'; for(let k=0;k<12;k++){ const a=k*Math.PI/6; c.beginPath(); c.moveTo(x+Math.cos(a)*R*1.25,y+Math.sin(a)*R*1.25); c.lineTo(x+Math.cos(a)*R*1.6,y+Math.sin(a)*R*1.6); c.stroke(); }
     c.fillStyle='#ffd43b'; c.strokeStyle='#f08c00'; c.lineWidth=R*.08; c.beginPath(); c.arc(x,y,R,0,7); c.fill(); c.stroke(); c.restore(); }
-  function lune(c,x,y,R,l=0){ if(l>0) lueurMS(c,x,y,R*2.2,R*2.2,l); c.save(); c.shadowColor='#fff3bf'; c.shadowBlur=R*.6; c.fillStyle='#fff3bf'; c.beginPath(); c.arc(x,y,R,0,7); c.fill(); c.shadowBlur=0;
-    c.globalCompositeOperation='destination-out'; c.beginPath(); c.arc(x+R*.48,y-R*.22,R*.86,0,7); c.fill(); c.restore(); }
+  function lune(c,x,y,R,l=0){ if(l>0) lueurMS(c,x,y,R*2.2,R*2.2,l); c.save(); c.shadowColor='#fff3bf'; c.shadowBlur=R*.4; c.fillStyle='#fff3bf'; /* relecture 9 : le croissant se trace avec deux arcs, il ne perce plus le ciel */
+    const F=Math.atan2(-.22,.48), A=1.035, B=1.55; c.beginPath(); c.arc(x,y,R,F+A,F-A+2*Math.PI); c.arc(x+R*.48,y-R*.22,R*.86,F+Math.PI+B,F+Math.PI-B,true); c.closePath(); c.fill(); c.restore(); }
   function etoiles(c,x,y,w,h,z,s=1){ if(z<=0) return; c.save(); c.globalAlpha=z; c.fillStyle='#fff9db'; for(const [a,b] of ETO){ const px=x+a*w, py=y+b*h, rr=14*s; c.beginPath(); for(let k=0;k<10;k++){ const t=k*Math.PI/5-Math.PI/2, q2=k%2?rr*.45:rr; c.lineTo(px+Math.cos(t)*q2,py+Math.sin(t)*q2); } c.closePath(); c.fill(); } c.restore(); }
   /* le paysage dans une fenêtre (x, y, w, h) à l'état e ; sun = la lumière du soleil ; lun = celle de la lune */
   function vue(c,x,y,w,h,e,{sun=0,lun=0,s=1}={}){ c.save(); c.beginPath(); c.rect(x,y,w,h); c.clip(); const [a,b]=couleurs(e), g=c.createLinearGradient(0,y,0,y+h); g.addColorStop(0,a); g.addColorStop(1,b); c.fillStyle=g; c.fillRect(x,y,w,h);
     const n=entreE(e,3.3,4); etoiles(c,x,y,w,h*.7,n,s);
     const ss=soleilS(e), sx=x+w*(.1+.8*ss), sy=y+h*.74-h*.56*Math.sin(Math.PI*Math.max(0,Math.min(1,ss))); if(ss<1.12) soleil(c,sx,sy+(ss>1?(ss-1)*h*3:0),h*.13,sun);
     if(n>0){ c.globalAlpha=n; lune(c,x+w*.7,y+h*.26,h*.12,lun); c.globalAlpha=1; }
-    /* le jardin : deux collines, un arbre ; plus sombres la nuit */
-    for(const [k,rx,col] of [[.28,.42,'#8fd07f'],[.78,.36,'#74c069']]){ c.fillStyle=col; c.beginPath(); c.ellipse(x+w*k,y+h,w*rx,h*.24,0,Math.PI,0); c.fill(); }
-    c.fillStyle='#8d5524'; c.fillRect(x+w*.86-8*s,y+h*.66,16*s,h*.2); c.fillStyle='#40c057'; c.beginPath(); c.arc(x+w*.86,y+h*.64,h*.1,0,7); c.fill();
-    const nuit=entreE(e,3,4)*.55; if(nuit>0){ c.fillStyle=`rgba(10,16,48,${nuit})`; c.fillRect(x,y+h*.6,w,h*.4); }
+    /* le jardin : deux collines, un arbre (relecture 9 : au milieu, il ne cache plus le soleil qui se couche) ; plus sombres la nuit, par leur couleur (relecture 9 : plus de voile qui coupait l'arbre et le ciel) */
+    const nuit=entreE(e,3,4)*.55, no=col=>mix(col,'#0a1030',nuit);
+    for(const [k,rx,col] of [[.28,.42,'#8fd07f'],[.78,.36,'#74c069']]){ c.fillStyle=no(col); c.beginPath(); c.ellipse(x+w*k,y+h,w*rx,h*.24,0,Math.PI,0); c.fill(); }
+    c.fillStyle=no('#8d5524'); c.fillRect(x+w*.6-8*s,y+h*.66,16*s,h*.2); c.fillStyle=no('#40c057'); c.beginPath(); c.arc(x+w*.6,y+h*.64,h*.1,0,7); c.fill();
     c.restore(); }
   function cadreFenetre(c,x,y,w,h){ c.save(); c.strokeStyle='#fff'; c.lineWidth=26; c.strokeRect(x,y,w,h); c.lineWidth=16; c.beginPath(); c.moveTo(x+w/2,y); c.lineTo(x+w/2,y+h); c.stroke(); c.strokeStyle='#b9a27a'; c.lineWidth=5; c.strokeRect(x-13,y-13,w+26,h+26); c.restore(); }
 
@@ -76,7 +76,7 @@ FILMS['moments']=function(){
     haloMS(c,f,lueur); haloMS(c,f,pale,{pale:true}); c.save(); c.fillStyle='#fff'; c.strokeStyle=co==='jaune'?'#f5b800':cf; c.lineWidth=16; c.beginPath(); f(c); c.fill(); c.stroke(); c.restore();
     const vx=x-CW/2+34, vy=CY-CH/2+34, vw=CW-68, vh=300; vue(c,vx,vy,vw,vh,e,{sun,lun,s:.55}); cadreFenetre(c,vx,vy,vw,vh);
     c.save(); c.fillStyle='#e9ecef'; c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.roundRect(x-CW/2+24,CY+150,CW-48,26,8); c.fill(); c.stroke(); c.restore();
-    if(o==='bol') bol(c,x,CY+148,.7,obj); if(o==='assiette') assietteMA(c,x,CY+132,1.9,{lueur:obj}); if(o==='') { c.save(); c.fillStyle='rgba(16,26,66,.12)'; c.fillRect(x-CW/2+24,CY+60,CW-48,90); c.restore(); } }
+    if(o==='bol') bol(c,x,CY+148,.7,obj); if(o==='assiette') assietteMA(c,x,CY+132,1.9,{lueur:obj}); }
 
   /* l'état du ciel pendant l'histoire */
   const etat=T=>etapesMS(T,0,[[midi-.4,midi+tHaut-midi+.6,1],[am-.6,am,2],[soir,tCouche+.8,3],[tNuit4-.4,tNuit4+1.2,4]]);
