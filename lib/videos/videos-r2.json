@@ -31317,5 +31317,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_ajout&display=simple"
+ },
+ "margo-ms-associer-short": {
+  "fichier": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-short.mp4",
+  "poster": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-short-miniature.vignette.webp",
+  "titre": "Mes cinq bougies : les points, le mot, le chiffre — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_associer&display=simple"
  }
 }
