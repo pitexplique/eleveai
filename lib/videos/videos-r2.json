@@ -31173,5 +31173,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_voir&display=simple"
+ },
+ "margo-gs-groupement-short": {
+  "fichier": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-short.mp4",
+  "poster": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-short-miniature.vignette.webp",
+  "titre": "Les cerises du merle : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_groupement&display=simple"
  }
 }
