@@ -21,16 +21,19 @@ FILMS['saisons']=function(){
 
   /* ---------- les habits 3D de Ti Margo ---------- */
   const grp=p=>{ const g=new THREE.Group(); p.add(g); g.visible=false; return g; };
-  const manteau=grp(tronc); piece(manteau,ell(.4,.7,.31),toon(0xe03131),[0,.54,0]); for(const y of [.32,.55,.78]) piece(manteau,new THREE.SphereGeometry(.04,12,8),toon(0xffd43b),[0,y,.31],CONTOUR_FIN);
+  const manteau=grp(tronc); piece(manteau,new THREE.SphereGeometry(1,32,24,0,Math.PI*2,0,Math.acos((.09-.54)/.7)).scale(.4,.7,.31),toon(0xe03131),[0,.54,0]); /* relecture 9 : le manteau s'arrête net à l'ourlet, plus de pointe rouge entre les jambes */ piece(manteau,new THREE.TorusGeometry(.33,.04,8,30).rotateX(Math.PI/2).scale(1.12,1,.82),toon(0xb92525),[0,.1,0],CONTOUR_FIN); for(const y of [.32,.55,.78]) piece(manteau,new THREE.SphereGeometry(.04,12,8),toon(0xffd43b),[0,y,.31],CONTOUR_FIN);
   const bonnet=grp(tete); { const b=new THREE.Group(); b.position.set(0,.25,-.25); b.rotation.x=-.5; bonnet.add(b);
     piece(b,new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2).scale(.58,.5,.52),toon(0x1c7ed6)); piece(b,new THREE.TorusGeometry(.56,.07,10,36).rotateX(Math.PI/2).scale(1,1,.92),toon(0xffffff),[0,.02,0],CONTOUR_FIN);
     piece(b,new THREE.SphereGeometry(.13,16,12),toon(0xffffff),[0,.52,0],CONTOUR_FIN); }
   const short=grp(tronc); piece(short,ell(.385,.24,.295),toon(0x1c7ed6),[0,.0,0]);
+  /* relecture 9 : un vrai short, avec deux jambes courtes qui suivent les jambes de Ti Margo */
+  const canons=[jambeG,jambeD].map(jb=>{ const t=new Tube(racine,u=>.19+.02*u,toon(0x1c7ed6),{seg:10}), m=racine.children.find(x=>x.geometry===t.geo); m.visible=false;
+    jb.maj=function(pts){ Tube.prototype.maj.call(this,pts); if(m.visible) t.maj([0,5,10].map(i=>this.frames[i].p.clone())); }; return {m}; });
   const chapeau=grp(tete); { const b=new THREE.Group(); b.position.set(0,.64,-.2); b.rotation.x=-.22; chapeau.add(b);
     piece(b,new THREE.CylinderGeometry(.82,.82,.03,40),toon(0xf3d36b)); piece(b,new THREE.CylinderGeometry(.36,.42,.28,32),toon(0xf3d36b),[0,.15,0]); piece(b,new THREE.CylinderGeometry(.425,.43,.08,32),toon(0xe03131),[0,.06,0],null); }
   const MANCHE=toon(0xe03131), manches=[brasG,brasD].map(t=>({t,m:racine.children.find(x=>x.geometry===t.geo)}));
   const ventre=tronc.children.filter(o=>o.material===C.jaune), plis=tronc.children.filter(o=>o.geometry&&o.geometry.type==='TorusGeometry'&&o.material.color&&o.material.color.getHex()===0xb9a93a);  /* relecture 7 : le manteau couvre aussi le ventre */
-  function habille(hiver,etee){ ventre.forEach(o=>o.material=hiver?MANCHE:C.jaune); plis.forEach(o=>o.visible=!hiver); manteau.visible=bonnet.visible=hiver; short.visible=chapeau.visible=etee;
+  function habille(hiver,etee){ ventre.forEach(o=>o.visible=!hiver); canons.forEach(o=>o.m.visible=etee); plis.forEach(o=>o.visible=!hiver); manteau.visible=bonnet.visible=hiver; short.visible=chapeau.visible=etee;
     for(const {t,m} of manches){ if(m) m.material=hiver?MANCHE:C.vert; t.taches.forEach(o=>o.m.visible=!hiver); } }
 
   /* ---------- l'arbre ---------- */
@@ -106,7 +109,7 @@ FILMS['saisons']=function(){
     if(T>=q){ K.debut('pre'); const R=T>=r;
       for(let k=0;k<3;k++){ const z=zoom(T,q+.3+k*.2,.3); if(z<=0) continue; let l=0, pale=!R?luMS(T,tMontre-.3)*.9:0;
         if(R){ if(k===0) l=luMS(T,tBleue-.3); if(k===1) l=luMS(T,tJaune-.3,tChaudR+2)*.6; }
-        fond.save(); fond.translate(CX[k],CY); fond.scale(z,z); fond.translate(-CX[k],-CY); image(fond,k,CX[k],CY,{l,pale}); fond.restore(); }
+        fond.save(); fond.translate(CX[k],CY); fond.scale(Math.min(1,z),Math.min(1,z)); fond.translate(-CX[k],-CY); image(fond,k,CX[k],CY,{l,pale}); fond.restore(); }
       K.nuit(T); return; }
     if(T<hiv){ K.debut('printemps'); if(T<acc+6.4) ceintureMS(fond,1640,150,1.1); K.nuit(T); return; }
     if(T<ete){ K.debut('hiver');
