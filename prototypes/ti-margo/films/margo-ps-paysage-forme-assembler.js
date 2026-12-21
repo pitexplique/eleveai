@@ -57,7 +57,7 @@ FILMS['forme-assembler']=function(outils){
   const C0=[1260,758,-.35], T0=[1630,775,.9], CF=[1420,800,0], TF=[1420,700,0], S=200, TW=270, TH=150;
   const lerp3=(a,b,u)=>{ const v=douxE(Math.max(0,Math.min(1,u))); return a.map((x,i)=>x+(b[i]-x)*v); };
   /* la glace : le modèle en haut, deux plateaux en bas */
-  const GM=[1030,90,1350,440], PJ=[640,520,1150,960], PV=[1270,520,1780,960];
+  const GM=[1030,90,1350,440], PJ=[700,520,1210,960], PV=[1310,520,1820,960];   /* ml6 : les plateaux plus à droite, la carte jaune allumée ne touche plus la queue */
 
   /* le jeu : deux livres et un coussin, posés d'une façon ; à côté, pareil */
   function tas(c,x,l){ lueurPS(c,x,700,260,230,l); ombrePS(c,x,905,220,20,.3);
@@ -74,8 +74,8 @@ FILMS['forme-assembler']=function(outils){
       bouleCornet(fond,1190,165,.82,Math.max(lBo,lTout),Math.max(lCo,lTout),true);
       carte(fond,PJ,'#fab005',enR?Math.max(luPS(T,tJauneR-.2,tBoule-.4),lTout):0); carte(fond,PV,'#40c057',lV);
       if(lV>0) haloPS(fond,cc=>cc.roundRect(PV[0]-10,PV[1]-10,PV[2]-PV[0]+20,PV[3]-PV[1]+20,24),lV,{pale:true,ep:30});
-      bouleCornet(fond,895,605,1,Math.max(lBo,lTout),Math.max(lCo,lTout),true);
-      bouleCornet(fond,1525,545,1,0,0,false,lV); }
+      bouleCornet(fond,955,605,1,Math.max(lBo,lTout),Math.max(lCo,lTout),true);
+      bouleCornet(fond,1565,545,1,0,0,false,lV); }
     else { tablette(fond); const l0=T<reg?luPS(T,tModele0-.2,tMaison0+1.2):0;
       const lC=T>=reg&&T<par?luPS(T,tCarre1-.2,tBas1+.6):0, lT=T>=reg&&T<par?luPS(T,tToit1-.2,tHaut1+.6):0, lP=T>=par?Math.max(luPS(T,tMaison2-.2),luPS(T,tPareil2-.1)):0;
       carte(fond,CM,'#495057',Math.max(l0,lP)*.9);
