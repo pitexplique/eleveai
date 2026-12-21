@@ -283,7 +283,7 @@ FILMS['solides']=function(outils){
     traceEP(c,{type:'carre',x:X7[1],y:740,t:220},0); }
 
   /* ---------- la fin : l'épicerie, la tour sur le comptoir ---------- */
-  const TM={shop:{x:196,sol:1012,ech:180,ry:.08},gros:{x:262,sol:1640,ech:330,ry:.12},appris:{x:255,sol:1000,ech:178,ry:.12},cache:{x:-1500,sol:1010,ech:182,ry:0}};
+  const TM={shop:{x:230,sol:1012,ech:180,ry:.08},gros:{x:262,sol:1640,ech:330,ry:.12},appris:{x:255,sol:1000,ech:178,ry:.12},cache:{x:-1500,sol:1010,ech:182,ry:0}};
   const plein=T=>T>=f?TM.shop:T>=ap?TM.appris:T>=q1?TM.cache:T>=tG?TM.gros:TM.shop;
   function dessiner(T){ const c=K.fond; if(T>=f) { shop(c,T,{tour:true,salue:1}); } else if(T>=ap) appris(c,T); else if(T>=r2) reponse5(c,T); else if(T>=q2) question5(c,T); else if(T>=s4) trace4(c,T); else if(T>=r1) reponseQ(c,T); else if(T>=q1) questionQ(c,T); else if(T>=s2) conserveScene(c,T); else if(T>=s1) pente(c,T); else accroche(c,T); }
 
