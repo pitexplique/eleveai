@@ -72,6 +72,7 @@ FILMS['rang-compter']=function(outils){
       else if(T<r) T<K.fin('01-question')?g.montre():g.ecoute();
       else if(T<jeu) T<tRose-.3?g.regarde():g.fier();
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
+      if(!window.MINI&&T<q&&T>tMonte+.8){ g.range(); P.tetX=P.tetY=P.regX=P.regY=0; }   /* relecture 7 : dans le wagon, les bras contre le corps (un bout de main dépassait dans la fenêtre) */
       if(window.MINI) g.fier(); } });
   f.question.rebours=12; return f;
 };
