@@ -1,6 +1,6 @@
 # Ti Margo : GRANDE SECTION, LOT 6 — « Les formes » et « Se repérer dans l'espace », épisodes 32 → 41 (21/12/2026)
 
-⏳ **À VALIDER par Frédéric.** Écriture seulement : aucun JSON de voix, aucun WAV, aucun film avant son « go ».
+✅ **VALIDÉ par Frédéric le 21/12/2026** (« Validé, lot suivant »), sans retouche. Aucun JSON de voix, aucun WAV, aucun film avant son « go » pour enregistrer.
 
 Lot : 10 micros, 20 vidéos.
 - `formes` (5 micros du coach) : la même forme, triangle ou pas, ranger, nommer, assembler.
@@ -12,10 +12,10 @@ Lot : 10 micros, 20 vidéos.
 - lot 7 : 42 → 52, longueurs, masses et temps (11) ;
 - lot 8 : 53 → 59, motifs, dont « inventer un motif » avec de vrais objets (7).
 
-## À trancher
+## Choix du lot (validés avec lui)
 1. **La fin** : tranchée par Frédéric le 21/12, « C'est fini. À bientôt ! », sans « On éteint l'écran, et on joue… ». Le petit jeu qui suivait est donc retiré aussi.
 2. **Les solides (37) et la règle (38)** ont ici un paysage ET un short. Le plan ne prévoyait qu'un paysage.
-3. **Le bousier (short 37)** : la voix dit le mot « caca ». Les enfants vont rire ; à garder ou à remplacer par « de la crotte ».
+3. **Le bousier (short 37)** : la voix dit le mot « caca ». Gardé.
 
 ## Règles du lot
 Mêmes règles que les lots 1 à 5 : rien à lire, un chiffre n'apparaît que quand la voix le dit, on répond avec le corps puis A, B ou C en grands dessins, compte à rebours de 10 s, aucune touche réunionnaise, une personne de métier citée dans le paysage, Ti Margo seul dans le short.
