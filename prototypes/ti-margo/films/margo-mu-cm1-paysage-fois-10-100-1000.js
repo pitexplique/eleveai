@@ -90,7 +90,7 @@ FILMS['fois-10-100-1000']=function(outils){
     else if(T>=q2){ /* un vol de 207 km */
       ligneTA(c,T,205,64,[['207',t207],['×',t1m-.15,J],[`1${NBSP}000`,t1m],['=',tComb2],['?',tComb2+.1,J]],104,{maxW:550});
       pisteMu41P(c,-80,130,570,236); const u=.5+.5*Math.sin(T*.6-1.2); avionMu41P(c,60+u*180,212-Math.sin(u*Math.PI)*8,190,{coul:'#2b8a3e',a:-.04});
-      et(c,T,t207+.5,`vol${NBSP}: 207 km`,205,418,50,BLEU); leonieMu41P(c,-6,1030,1); et(c,T,t1k,T>=t1m?`1 km = 1${NBSP}000 m`:'1 km',330,512,46,ORANGE); radarMu41P(c,T,330,640,66); }
+      et(c,T,t207+.5,`vol${NBSP}: 207 km`,205,418,50,BLEU); leonieMu41P(c,28,1036,1,{brasG:[[-98,-350],[-68,-430]],brasD:[[98,-350],[94,-408]]}); et(c,T,t1k,T>=t1m?`1 km = 1${NBSP}000 m`:'1 km',330,512,46,ORANGE); radarMu41P(c,T,330,634,60); }
     else if(T>=rep1){ /* 58 × 100 */
       const G=glisseMU(c,T,205,214,138,'58',{n:4,tCh:rF-.1,sauts:[[rG,2]],dur:.9,zeros:false}); zerosMu41P(c,T,G.X,214,138,2,t5800+.3);
       ligneTA(c,T,205,360,[['58',rF],['×',rC-.15,J],['100',rC],['=',t5800-.05],[`5${NBSP}800`,t5800,OK]],104,{maxW:550}); et(c,T,r2r,'2 rangs vers la gauche',205,462,46,ORANGE);
@@ -98,7 +98,7 @@ FILMS['fois-10-100-1000']=function(outils){
     else if(T>=q1){ /* 58 atterrissages par jour */
       ligneTA(c,T,205,64,[['58',t58],['×',t100-.15,J],['100',t100],['=',tComb],['?',tComb+.1,J]],108,{maxW:550});
       pisteMu41P(c,-80,130,570,236); const u=Math.min(1,((T-q1)*.22)%1.5); c.save(); c.beginPath(); c.roundRect(-80,130,570,236,16); c.clip(); avionMu41P(c,-10+u*300,178+Math.min(1,u*1.5)*104,190,{a:u<.66?.16:0,roues:true}); c.restore();
-      et(c,T,t58+.6,'58 avions par jour',205,418,50,BLEU); leonieMu41P(c,-6,1030,1); et(c,T,t100,'100 jours',330,512,50,ORANGE); radarMu41P(c,T,330,640,66); }
+      et(c,T,t58+.6,'58 avions par jour',205,418,50,BLEU); leonieMu41P(c,28,1036,1,{brasG:[[-98,-350],[-68,-430]],brasD:[[98,-350],[94,-408]]}); et(c,T,t100,'100 jours',330,512,50,ORANGE); radarMu41P(c,T,330,634,60); }
     else if(T>=l3){ /* 305 × 10 : le zéro du milieu */
       avionMu41P(c,160,158,440,{coul:'#c2255c',z:zoom(T,l3+.3,.5)}); et(c,T,t305,'305 passagers',160,312,58,BLEU); if(T>=tDix) et(c,T,tDix,'10 vols',160,406,54,ORANGE);
       const G=glisseMU(c,T,775,300,168,'305',{n:4,tT:t305-.2,tCh:t305,sauts:[[g1,1]],dur:1.1,zeros:false}); if(T>=tZ&&T<tNo){ c.save(); c.strokeStyle=CRAIE.ret; c.lineWidth=9; c.beginPath(); c.arc(G.X[1]-168*glis(T,g1,1.1),302,68,-Math.PI/2,-Math.PI/2+Math.min(1,(T-tZ)/.5)*2*Math.PI); c.stroke(); c.restore(); } zerosMu41P(c,T,G.X,300,168,1,tNz);
@@ -114,7 +114,7 @@ FILMS['fois-10-100-1000']=function(outils){
       if(T>=tGl){ const u=Math.min(1,(T-tGl)/1.2), xa=G.X[0], xb=xa-168*u; c.strokeStyle=c.fillStyle=CRAIE.ret; c.lineWidth=9; c.lineCap='round'; if(u>.15){ c.beginPath(); c.moveTo(xa,418); c.lineTo(xb+22,418); c.stroke(); c.beginPath(); c.moveTo(xb,418); c.lineTo(xb+34,400); c.lineTo(xb+34,436); c.closePath(); c.fill(); } }
       ligneTA(c,T,440,545,[['46',tF10],['×',tF10+.2,J],['10',tF10+.35],['=',t460-.05],['460',t460,OK]],124); et(c,T,tRa,'1 rang',985,496,54,ROSE); if(T>=tUn&&T<t460) et(c,T,tUn,T>=tDz-.2?'unités → dizaines':'les unités…',440,660,52,ORANGE); et(c,T,t460+.9,'460 passagers',440,660,58,VERT); }
     else { /* l'accroche : dans la tour de contrôle */
-      tourMu41P(c,T); leonieMu41P(c,560,770,1.2,{brasG:[[-104,-300],[-86,-368]],brasD:[[104,-300],[140,-250]]}); c.fillStyle='#495057'; c.fillRect(-140,640,1340,200); c.fillStyle='#868e96'; c.fillRect(-140,632,1340,16); radarMu41P(c,T,900,600,112); c.fillStyle='#212529'; c.beginPath(); c.roundRect(250,596,190,46,10); c.fill(); c.fillStyle='#69db7c'; for(let i=0;i<5;i++){ c.beginPath(); c.arc(280+i*33,619,9,0,7); c.fill(); }
+      tourMu41P(c,T); leonieMu41P(c,560,770,1.2,{brasG:[[-104,-300],[-86,-368]],brasD:[[104,-300],[140,-250]]}); c.fillStyle='#495057'; c.fillRect(-140,640,1340,200); c.fillStyle='#868e96'; c.fillRect(-140,632,1340,16); radarMu41P(c,T,900,580,104); c.fillStyle='#212529'; c.beginPath(); c.roundRect(250,596,190,46,10); c.fill(); c.fillStyle='#69db7c'; for(let i=0;i<5;i++){ c.beginPath(); c.arc(280+i*33,619,9,0,7); c.fill(); }
       et(c,T,finTitre+.08,'Léonie',30,62,58,BLEU); et(c,T,tCo,'contrôleuse aérienne',180,160,48,VERT); if(T<tDe) et(c,T,tGu,'elle guide les avions',128,254,40,ORANGE); else if(T<tLo-.4) et(c,T,tDe,'décoller, atterrir',128,254,42,ROSE); else et(c,T,tLo-.4,'toujours bien loin',128,254,42,ORANGE); }
     tab.maj(); }
 
@@ -126,7 +126,7 @@ FILMS['fois-10-100-1000']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:lettreT('04b-reponse','A')-r1,
       phrase:[ph('Combien',tComb),ph(`d'atterrissages${NBSP}?`,mq1("d'atterrissages"))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[[`5${NBSP}800`,'cinq'],['580','cinq',2],[`58${NBSP}000`,'cinquante-huit',2]]),
-      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph(`5${NBSP}800${NBSP}avions`,t5800)],suite:[] },
+      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph(`5${NBSP}800${NBSP}atterrissages`,t5800)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:lettreT('05b-reponse','B')-r2,
       phrase:[ph('Combien',tComb2),ph(`de mètres${NBSP}?`,mq2('de'),mq2('mètres',2))],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`27${NBSP}000`,'vingt-sept'],[`207${NBSP}000`,'deux',2],[`2${NBSP}070`,'deux',3]]),
