@@ -50,15 +50,20 @@ FILMS['continuer']=function(outils){
 
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* le jeu : sur la nappe de la fête, cuillère, cuillère, fourchette, et encore… et après ? */
-      const X=k=>118+k*140, Y=690;   /* relecture 4 : nappe entre les deux poteaux, sans les toucher */ fond.save(); fond.fillStyle='#fff'; fond.strokeStyle='#c92a2a'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(46,380,988,600,30); fond.fill(); fond.clip(); fond.fillStyle='rgba(255,135,135,.28)'; for(let x=46;x<1034;x+=104) fond.fillRect(x,380,52,600); for(let y=380;y<980;y+=104) fond.fillRect(46,y,988,52); fond.restore(); fond.save(); fond.strokeStyle='#c92a2a'; fond.lineWidth=7; fond.beginPath(); fond.roundRect(46,380,988,600,30); fond.stroke(); fond.restore();
+      const X=k=>112+k*142, Y=690, TX=18, TW=1044;
+      /* relecture 6 : une vraie table (deux pieds posés sur les pavés, la nappe qui retombe devant), plus large : la 7e place y tient avec sa lueur */
+      ombreMS(fond,540,1342,540,30,.4);
+      for(const x of [62,980]){ fond.save(); fond.fillStyle='#a9713d'; fond.strokeStyle='#5c3a1e'; fond.lineWidth=6; fond.beginPath(); fond.roundRect(x,990,38,352,6); fond.fill(); fond.stroke(); fond.restore(); }
+      { const pan=(y,h,rr)=>{ fond.save(); fond.fillStyle='#fff'; fond.strokeStyle='#c92a2a'; fond.lineWidth=7; fond.lineJoin='round'; fond.beginPath(); fond.roundRect(TX,y,TW,h,rr); fond.fill(); fond.save(); fond.clip(); fond.fillStyle='rgba(255,135,135,.28)'; for(let x=TX;x<TX+TW;x+=104) fond.fillRect(x,y,52,h); for(let b=380;b<1050;b+=104) fond.fillRect(TX,b,TW,52); fond.restore(); fond.stroke(); fond.restore(); };
+        pan(960,74,[0,0,16,16]); fond.fillStyle='rgba(120,20,20,.13)'; fond.fillRect(TX+4,964,TW-8,66); pan(380,584,[30,30,6,6]); }
       /* relecture 4 : dès l'apparition de la nappe, un pot de couverts posé sur les pavés ; chaque couvert en sort et vole à sa place quand on le dit */
-      const PX=k=>848+k*26, PY=1100, pose=k=>k%3===2?[Y-50,1.65,.8]:[Y-30,1.6,.78];
+      const PX=k=>800+k*24, PY=1125, pose=k=>k%3===2?[Y-50,1.65,.8]:[Y-30,1.6,.78];
       fond.save(); fond.setLineDash([16,14]); fond.strokeStyle='rgba(134,142,150,.75)'; fond.lineWidth=6; for(let k=0;k<6;k++){ fond.beginPath(); fond.roundRect(X(k)-52,Y-205,104,410,22); fond.stroke(); } fond.restore();   /* les six places à remplir, en pointillés, dès le début du jeu */
       for(let k=0;k<6;k++){ const t=k<3?tj[k]:tEncore-.1+(k-3)*.3, u=(T-t+.1)/.6; if(u>0) continue; const [,,s0]=pose(k); k%3===2?fourchette(fond,PX(k),PY,s0):cuillere(fond,PX(k),PY+12,s0); }
-      fond.save(); fond.fillStyle='#1c7ed6'; fond.strokeStyle='#0b4f8a'; fond.lineWidth=7; fond.beginPath(); fond.moveTo(798,1120); fond.lineTo(1018,1120); fond.lineTo(998,1300); fond.lineTo(818,1300); fond.closePath(); fond.fill(); fond.stroke(); fond.fillStyle='rgba(255,255,255,.35)'; fond.fillRect(820,1148,176,16); fond.restore();
+      fond.save(); fond.fillStyle='#1c7ed6'; fond.strokeStyle='#0b4f8a'; fond.lineWidth=7; fond.beginPath(); fond.moveTo(762,1120); fond.lineTo(954,1120); fond.lineTo(936,1300); fond.lineTo(780,1300); fond.closePath(); fond.fill(); fond.stroke(); fond.fillStyle='rgba(255,255,255,.35)'; fond.fillRect(784,1148,148,16); fond.restore();
       for(let k=0;k<6;k++){ const t=k<3?tj[k]:tEncore-.1+(k-3)*.3, u=(T-t+.1)/.6; if(u<=0) continue; const [ty,s1,s0]=pose(k), v=douxE(bornMA(u)), [x,y]=volMA([PX(k),PY],[X(k),ty],u,160), c=u<1?dev:fond;
         k%3===2?fourchette(c,x,y,s0+(s1-s0)*v):cuillere(c,x,y,s0+(s1-s0)*v); }
-      if(T>=tApres-.2){ fond.save(); lueurMS(fond,X(6),Y,110,240,luMS(T,tApres-.2)*.85); fond.setLineDash([18,14]); fond.strokeStyle='#17452a'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(X(6)-60,Y-210,120,420,22); fond.stroke(); fond.restore(); }
+      if(T>=tApres-.2){ fond.save(); lueurMS(fond,X(6),Y,92,240,luMS(T,tApres-.2)*.85); fond.setLineDash([18,14]); fond.strokeStyle='#17452a'; fond.lineWidth=8; fond.beginPath(); fond.roundRect(X(6)-60,Y-210,120,420,22); fond.stroke(); fond.restore(); }
       K.nuit(T); return; }
     fil(fond,Y1);
     if(T<q){ for(let k=0;k<6;k++){ const z=zoom(T,tLamp-.4+k*.2,.3), al=luMS(T,ta[k]-.15,1e9,.3); lampion(fond,XL(k),yL(k,Y1),MO[k%3],{z,allume:al,l:dit(T,ta[k]),s:LS}); }
