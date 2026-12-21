@@ -76,7 +76,7 @@ FILMS['poser-multiplication']=function(outils){
   const t3c=mc('trois'), t608=mc('six');
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la baie */
-      baieMu40(c,T,250); boueeMu40(c,T,110,500,120); boueeMu40(c,T,946,500,120); plancheMu40(c,T,540+Math.sin(T*.7)*36,560,1); if(T<t805) et(c,T,tPl,'planche à voile',290,80,66,ROSE); if(T>=tBo) flecheMu40(c,130,926,640,(T-tBo)/.7,'#ffd43b'); et(c,T,t805,'805 m',528,640,76,ORANGE,1); }
+      baieMu40(c,T,250); boueeMu40(c,T,110,500,120); boueeMu40(c,T,946,500,120); plancheMu40(c,T,540+Math.sin(T*.7)*36,560,1); if(T<t805) et(c,T,tPl,'planche à voile',290,80,66,ROSE); if(T>=tBo) flecheMu40(c,110,946,648,(T-tBo)/.7,'#ffd43b'); et(c,T,t805,'805 m',528,648,70,ORANGE,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); et(c,T,t3c,'3 traversées',528,215,76,BLEU); et(c,T,t608,'de 608 m',528,345,76,ROSE); ligneTA(c,T,528,550,[['608',t608],['×',t608+.8,J],['3',t608+.9],['=',t608+1.2],['?',t608+1.3,J]],180); }
     else if(T>=LA-.12){ /* les deux pièges */
@@ -86,7 +86,7 @@ FILMS['poser-multiplication']=function(outils){
       ardoise(c); poseeCA(c,T,500,170,['805','4'],{taille:132,signe:'×',retenues:[{r:'d',t:tR2,v:2}],res:'3220',tRes:{u:tE0,d:b22,c:t32,m:t32+.15},lueurs:{u:T<b0-.1?1:0,d:T>=b0-.1&&T<c8-.1?1:0,c:T>=c8-.1&&T<t3220?1:0}});
       ligneTA(c,T,810,110,[['5',a5],['×',af,J],['4',a4],['=',t20-.05],['20',t20]],88,{maxW:440}); ligneTA(c,T,810,250,[['0',b0],['×',bf,J],['4',b4],['=',b00-.05],['0',b00]],88,{maxW:440}); ligneTA(c,T,810,360,[['0',bp-.2],['+',bp,J],['2',b2,CRAIE.ret],['=',b22-.05],['2',b22,OK]],88,{maxW:440}); ligneTA(c,T,810,500,[['8',c8],['×',cf,J],['4',c4],['=',t32-.05],['32',t32,OK]],88,{maxW:440}); et(c,T,t3220,`3${NBSP}220 mètres`,528,645,74,VERT); }
     else { /* 4 traversées de 805 m */
-      baieMu40(c,T,290); boueeMu40(c,T,90,560,110); boueeMu40(c,T,966,560,110); plancheMu40(c,T,540+Math.sin(T*.8)*50,588,.86); et(c,T,t4T,'4 traversées',256,215,64,ROSE); flecheMu40(c,130,926,668,1,'#ffd43b'); et(c,T,q-.5,'805 m',528,664,62,ORANGE);
+      baieMu40(c,T,290); boueeMu40(c,T,90,560,110); boueeMu40(c,T,966,560,110); plancheMu40(c,T,540+Math.sin(T*.8)*50,588,.86); et(c,T,t4T,'4 traversées',256,215,64,ROSE); flecheMu40(c,90,966,668,1,'#ffd43b'); et(c,T,q-.5,'805 m',528,664,62,ORANGE);
       bandeauMu40(c,T,[['805',t4T],['×',t4T+.2,J],['4',t4T+.3],['=',tComb],['?',tComb+.1,J]],96); }
     tab.maj(); }
 
