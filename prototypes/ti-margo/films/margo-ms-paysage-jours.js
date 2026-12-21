@@ -91,6 +91,7 @@ FILMS['jours']=function(){
     else { A=[.4,.4,.4,.4,1,1,1];
       if(!R){ L[5]=Math.max(luMS(T,tSam-.2,tMar+1.2)*.8,0); for(const k of [4,5,6]) P[k]=luMS(T,tDemQ-.3)*.9; }
       else { L[5]=Math.max(luMS(T,tAujR-.2,tDemR)*.8,.0); L[6]=luMS(T,tMai1-.5)*1; L[4]=luMS(T,tBal-.2)*.55; } }
+    if(window.MINI) L.fill(0);   /* relecture 6 : la miniature n'allume aucun wagon (la maison = la bonne réponse) */
     loco(fond,LX,WY[0]+10,A[0]);
     for(let k=0;k<7;k++){ const z=T<acc+.2?1:1; wagon(fond,k,WX[k],WY[k],{l:L[k],pale:P[k],a:A[k],z:k<4?1:1}); }
     /* la pince : dans la main, sur mercredi, puis vole sur samedi */
