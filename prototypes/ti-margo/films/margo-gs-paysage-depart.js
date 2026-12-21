@@ -27,16 +27,17 @@ FILMS['depart']=function(outils){
   const MUR=['#ffc9c9','#ffec99','#b2f2bb','#a5d8ff','#d0bfff','#ffd8a8','#c3fae8','#fcc2d7','#e9ecef','#d8f5a2'], TOIT=['#c92a2a','#e8590c','#5c940d','#1864ab','#862e9c'];
   /* une maison haute de la rue ; (x, yBas) = le milieu du bas ; n = son numéro (vu = déjà dit) ; croix = elle n'aurait pas dû compter */
   function maisonDP(c,x,yBas,w,n,{vu=1,lueur=0,h=w*1.9}={}){ const hr=w*.45, x0=x-w/2, y0=yBas-h;
-    if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.8*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x0-9,y0-hr-12,w+18,h+hr+18,14); c.fill(); }
-    c.lineJoin='round'; c.fillStyle=MUR[n-1]; c.strokeStyle='#495057'; c.lineWidth=3.5; c.fillRect(x0,y0,w,h); c.strokeRect(x0,y0,w,h);
+    /* la maison allumée : une lueur au-dessus de SON toit et son mur doré ; rien ne déborde sur les voisines (moins de .45 : seul le numéro est doré) */
+    const lum=lueur>=.45; if(lum){ c.fillStyle=`rgba(255,200,30,${.5+.45*Math.min(1,lueur)})`; c.beginPath(); c.moveTo(x0-3,y0-6); c.lineTo(x-w*.2,y0-hr-13); c.quadraticCurveTo(x,y0-hr-24,x+w*.2,y0-hr-13); c.lineTo(x0+w+3,y0-6); c.closePath(); c.fill(); }
+    c.lineJoin='round'; c.fillStyle=lum?'#ffd43b':MUR[n-1]; c.strokeStyle='#495057'; c.lineWidth=3.5; c.fillRect(x0,y0,w,h); c.strokeRect(x0,y0,w,h);
     c.fillStyle=TOIT[(n-1)%5]; c.beginPath(); c.moveTo(x0-4,y0); c.lineTo(x,y0-hr); c.lineTo(x0+w+4,y0); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-w*.18,yBas-h*.3,w*.36,h*.3,[w*.18,w*.18,0,0]); c.fill(); c.stroke();
     c.fillStyle='#d0ebff'; c.fillRect(x-w*.3,y0+h*.48,w*.6,h*.16); c.strokeRect(x-w*.3,y0+h*.48,w*.6,h*.16); c.beginPath(); c.moveTo(x,y0+h*.48); c.lineTo(x,y0+h*.64); c.stroke();
-    const pr=w*.44, py=y0+pr+w*.1; c.fillStyle=lueur>.5?'#fff3bf':'#fff'; c.strokeStyle=lueur>.5?'#e8590c':'#495057'; c.lineWidth=lueur>.5?5:3.5; c.beginPath(); c.arc(x,py,pr,0,7); c.fill(); c.stroke();
+    const pr=w*.44, py=y0+pr+w*.1; c.fillStyle=lueur>.5?'#fff3bf':lueur>0?'#ffe066':'#fff'; c.strokeStyle=lueur>.5?'#e8590c':'#495057'; c.lineWidth=lueur>.5?5:3.5; c.beginPath(); c.arc(x,py,pr,0,7); c.fill(); c.stroke();
     if(vu){ c.fillStyle='#212529'; c.font=`900 ${Math.round(w*(n>9?.46:.64))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(n),x,py+3); } }
   /* la rue : ciel, trottoir, route */
   function rueDP(c,yB,{soleil=1}={}){ const g=c.createLinearGradient(0,-100,0,yB); g.addColorStop(0,'#ffd8a8'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(-200,-200,1456,yB+200);
-    if(soleil){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(980,150,44,Math.PI,0); c.fill(); }
+    if(soleil){ c.fillStyle='#ffe066'; c.beginPath(); c.arc(1040,78,44,0,7); c.fill(); }
     c.fillStyle='#ced4da'; c.fillRect(-200,yB,1456,34); c.fillStyle='#adb5bd'; c.fillRect(-200,yB+34,1456,6); c.fillStyle='#868e96'; c.fillRect(-200,yB+40,1456,800);
     c.strokeStyle='#f8f9fa'; c.lineWidth=7; c.setLineDash([50,36]); c.beginPath(); c.moveTo(-200,yB+232); c.lineTo(1300,yB+232); c.stroke(); c.setLineDash([]); }
   /* le camion-poubelle vert, tourné vers la droite ; (x, yR) = le milieu, sous les roues ; recule = feux blancs à l'arrière et ondes du bip */
@@ -79,7 +80,7 @@ FILMS['depart']=function(outils){
       P.forEach(([x0,t],k)=>{ if(T<t) return; const l=k===1?Math.max(hl(tReculeA),hl(tAvA)):k===0?Math.max(hl(tAvanceA),hl(tReculeA2)):0; if(l){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0-12,118,324,544,32); c.fill(); }
         c.fillStyle='#fff'; c.strokeStyle='#4dabf7'; c.lineWidth=8; c.beginPath(); c.roundRect(x0,130,300,520,26); c.fill(); c.stroke(); });
       for(const [k,[x0,t]] of P.entries()){ if(T<t) continue; const Xp=X(x0); for(let n=1;n<=3;n++) maisonDP(c,Xp(n),470,80,n+(k===2?3:k===1?2:0),{lueur:k===2&&n===2?1:0,h:210}); }
-      if(T>=P[0][1]){ const x0=P[0][0], u=douxE(entreE(T,P[0][1]+.2,P[0][1]+1.6)), re=T>=tReculeA2-.2&&T<tAvA+1.2; camionDP(c,x0+76+u*96-(re?douxE(entreE(T,tReculeA2-.2,tReculeA2+1))*96:0),566,.6,{T,recule:re}); flecheCT(c,x0+56,x0+244,604,entreE(T,P[0][1]+.2,P[0][1]+1.6),{coul:VERT,h:-22}); }
+      if(T>=P[0][1]){ const x0=P[0][0], u=douxE(entreE(T,P[0][1]+.2,P[0][1]+1.6)), re=T>=tReculeA2-.2&&T<tAvA+1.2; camionDP(c,x0+122+u*100-(re?douxE(entreE(T,tReculeA2-.2,tReculeA2+1))*100:0),566,.55,{T,recule:re}); flecheCT(c,x0+56,x0+244,604,entreE(T,P[0][1]+.2,P[0][1]+1.6),{coul:VERT,h:-22}); }
       if(T>=P[1][1]){ const x0=P[1][0], Xp=X(x0), J=[P[1][1]+.7,P[1][1]+1.4]; arcsDP(c,{X:Xp,yA:212},T,J,3,-1,ORA); }
       if(T>=P[2][1]){ const x0=P[2][0]; c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); for(let p=0;p<10;p++){ const a=-Math.PI/2+p*Math.PI/5, r=p%2?30:66; c.lineTo(x0+150+Math.cos(a)*r,566+Math.sin(a)*r); } c.closePath(); c.fill(); c.stroke(); }
       tab.maj(); return; }
@@ -118,12 +119,12 @@ FILMS['depart']=function(outils){
       rue(c,G,k=>k===5&&T>=tCinq1-.1&&T<J1[0]-.7?1:k===4&&n===1?.5:k===3&&n===2?1:0);
       camionDP(c,G.X(5),G.yR,G.s,{T});
       if(T>=tDeux1-.1) mainLeveeE(c,986,300,.72,2,'#1c7ed6',{lueur:T<tDeux1+1.4?1:0});
-      if(T>=tDou&&T<tRecule1) demandeCT(c,620,82,56,zoom(T,tDou,.4));
+      if(T>=tDou&&T<tRecule1) demandeCT(c,620,78,56,Math.min(1.06,zoom(T,tDou,.4)));
       arcsDP(c,G,T,J1,5,-1,ORA); doigtArc(c,G,T,J1,5,-1,tRecule1);
       tab.maj(); return; }
     /* l'accroche : la rue au lever du jour ; les numéros arrivent quand la voix dit « de un à dix » ; Solène ; le camion entre */
     { const G=F, tN=k=>tUn0+(tDix0-tUn0)*(k-1)/9; rue(c,G,()=>0,k=>T>=tN(k)-.05);
-      if(T>=tSol-.4) soleneDP(c,990,704,1,T>=tRamasse&&T<tPropre+.6?.6:0);
+      if(T>=tSol-.4) soleneDP(c,1034,704,1,T>=tRamasse&&T<tPropre+.6?.6:0);
       const u=douxE(entreE(T,tCamion0-1.2,acc+DUR['00-accroche']+.6)); if(u>0) camionDP(c,-200+(G.X(5)+200)*u,G.yR,G.s,{T});
       tab.maj(); }
   }
