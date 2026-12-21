@@ -1,12 +1,12 @@
 # Ti Margo : GRANDE SECTION, LOT 8 — « Les motifs », épisodes 53 → 59 (21/12/2026)
 
-⏳ **À VALIDER par Frédéric.** Écriture seulement : aucun JSON de voix, aucun WAV, aucun film avant son « go ».
+✅ **VALIDÉ par Frédéric le 21/12/2026** (« Validé »), sans retouche. Aucun JSON de voix, aucun WAV, aucun film avant son « go » pour enregistrer.
 
 **Dernier lot de la GS : avec lui, les 59 notions sont écrites.** 7 micros, 14 vidéos.
 - `motifs` (6 micros du coach) : continuer, la perle cachée, l'intrus, un de plus à chaque fois, la même règle, le motif qu'on entend.
 - 1 micro « avec de vrais objets », hors du coach (plan §3 H) : inventer un motif.
 
-## À trancher
+## Choix du lot (validés avec lui)
 1. **Les bruits (58)** : la voix dit « Boum », « Tching », « Toc », « Coucou ». Il faudra ajouter les vrais sons sous chaque mot, au montage, comme pour le motif sonore de la MS.
 2. **Inventer (59)** : l'enfant invente avec ses jouets, après la vidéo. Les questions, elles, ont une seule bonne réponse : reconnaître un motif, puis le suivre.
 
