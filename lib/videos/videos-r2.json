@@ -31551,5 +31551,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple"
+ },
+ "margo-ms-sans-oublier": {
+  "fichier": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-paysage.mp4",
+  "poster": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/06-ms-sans-oublier/eleveai-maths-margo-ms-sans-oublier-paysage-miniature.vignette.webp",
+  "titre": "Les fleurs du balcon : sans en oublier — Ti Margo — épisode 6 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_sans_oublier&display=simple"
+ },
+ "margo-ms-longueur-ranger": {
+  "fichier": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-paysage.mp4",
+  "poster": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/24-ms-longueur-ranger/eleveai-maths-margo-ms-longueur-ranger-paysage-miniature.vignette.webp",
+  "titre": "L'escalier de livres : du plus court au plus long — Ti Margo — épisode 24 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_ranger&display=simple"
+ },
+ "margo-ms-pb-chapeau": {
+  "fichier": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-paysage.mp4",
+  "poster": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/28-ms-pb-chapeau/eleveai-maths-margo-ms-pb-chapeau-paysage-miniature.vignette.webp",
+  "titre": "Le chapeau de la magicienne : combien sont cachés ? — Ti Margo — épisode 28 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_chapeau&display=simple"
+ },
+ "margo-ms-pb-partage": {
+  "fichier": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-paysage.mp4",
+  "poster": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/30-ms-pb-partage/eleveai-maths-margo-ms-pb-partage-paysage-miniature.vignette.webp",
+  "titre": "Les pommes des poneys : pareil pour chacun — Ti Margo — épisode 30 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=probleme&microId=ms_pb_partage&display=simple"
+ },
+ "margo-ms-moments": {
+  "fichier": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-paysage.mp4",
+  "poster": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-paysage-miniature.vignette.webp",
+  "titre": "La journée de Ti Margo : les moments du jour — Ti Margo — épisode 38 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_moments&display=simple"
+ },
+ "margo-ms-ordre": {
+  "fichier": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-paysage.mp4",
+  "poster": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/39-ms-ordre/eleveai-maths-margo-ms-ordre-paysage-miniature.vignette.webp",
+  "titre": "Le gâteau au yaourt : au début, ensuite, à la fin — Ti Margo — épisode 39 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_ordre&display=simple"
+ },
+ "margo-ms-saisons": {
+  "fichier": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-paysage.mp4",
+  "poster": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-paysage-miniature.vignette.webp",
+  "titre": "L'arbre du jardin : l'hiver, l'été — Ti Margo — épisode 41 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_saisons&display=simple"
+ },
+ "margo-ms-saisons-short": {
+  "fichier": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-short.mp4",
+  "poster": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/41-ms-saisons/eleveai-maths-margo-ms-saisons-short-miniature.vignette.webp",
+  "titre": "En vacances à La Réunion : l'hiver, l'été — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_saisons&display=simple"
  }
 }
