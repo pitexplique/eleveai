@@ -31524,5 +31524,23 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_depart&display=simple"
+ },
+ "margo-ms-donner": {
+  "fichier": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-paysage.mp4",
+  "poster": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/07-ms-donner/eleveai-maths-margo-ms-donner-paysage-miniature.vignette.webp",
+  "titre": "Les cuillères du dessert : juste ce qu'il faut — Ti Margo — épisode 7 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_donner&display=simple"
+ },
+ "margo-ms-chiffres": {
+  "fichier": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-paysage.mp4",
+  "poster": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/10-ms-chiffres/eleveai-maths-margo-ms-chiffres-paysage-miniature.vignette.webp",
+  "titre": "La tournée de la factrice : les chiffres de 1 à 6 — Ti Margo — épisode 10 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_chiffres&display=simple"
  }
 }
