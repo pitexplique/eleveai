@@ -40,7 +40,7 @@ const mineMu43P=i=>({haut:HAUTSMu43P[(i*3)%7],peau:PEAUXMu43P[(i*2)%5],cheveux:C
 function casqueSkiMu43P(c,coul){ c.fillStyle=coul; c.strokeStyle='#343a40'; c.lineWidth=5; c.beginPath(); c.moveTo(-48,-462); c.quadraticCurveTo(-54,-526,0,-528); c.quadraticCurveTo(54,-526,48,-462); c.lineTo(36,-484); c.lineTo(-36,-484); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#ffa94d'; c.beginPath(); c.roundRect(-36,-506,72,25,11); c.fill(); c.stroke(); }
 /* Agathe : combinaison rouge, casque blanc, bâtons ; skis = true pour la voir en entier sur ses skis */
 function agatheMu43P(c,x,yBas,s,{skis=false,...o}={}){ if(skis){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.strokeStyle='#1c7ed6'; c.lineWidth=17; for(const g of [-1,1]){ c.beginPath(); c.moveTo(g*18,-28); c.lineTo(g*62,34); c.stroke(); } c.restore(); }
-  c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; for(const g of [-1,1]){ c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.moveTo(g*104,-330); c.lineTo(g*142,-24); c.stroke(); c.lineWidth=6; c.beginPath(); c.ellipse(g*139,-46,20,7,0,0,7); c.stroke(); } c.restore();
+  c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; if(skis) for(const g of [-1,1]){ c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.moveTo(g*104,-330); c.lineTo(g*142,-24); c.stroke(); c.lineWidth=6; c.beginPath(); c.ellipse(g*139,-46,20,7,0,0,7); c.stroke(); } c.restore();
   persoMu43P(c,x,yBas,s,{haut:'#e03131',bas:'#e03131',peau:'#f1c27d',cheveux:'#b5651d',coupe:'long',bottes:'#343a40',brasG:[[-104,-266],[-106,-318]],brasD:[[104,-266],[106,-318]],...o}); c.save(); c.translate(x,yBas); c.scale(s,s); c.strokeStyle='#fff'; c.lineWidth=9; c.beginPath(); c.moveTo(-60,-300); c.lineTo(60,-300); c.stroke(); c.lineWidth=5; c.beginPath(); c.moveTo(0,-396); c.lineTo(0,-200); c.stroke(); casqueSkiMu43P(c,'#f8f9fa'); c.restore(); }
 /* Un ENFANT en chasse-neige, de face : (x, yBas), s */
 function eleveSkiMu43P(c,x,yBas,s,coul,casque,i){ const m=mineMu43P(i); c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.strokeStyle='#5f3dc4'; c.lineWidth=20; for(const g of [-1,1]){ c.beginPath(); c.moveTo(g*8,16); c.lineTo(g*92,-54); c.stroke(); } c.restore(); persoMu43P(c,x,yBas,s,{haut:coul,bas:'#495057',peau:m.peau,cheveux:m.cheveux,bottes:'#212529',brasG:[[-104,-310],[-128,-252]],brasD:[[104,-310],[128,-252]]}); c.save(); c.translate(x,yBas); c.scale(s,s); casqueSkiMu43P(c,casque); c.restore(); }
@@ -97,14 +97,14 @@ FILMS['multiplier-decimal']=function(outils){
         piegeTA(c,T,'B',-54,430,['1 seul chiffre','après la virgule'],R2('B'),bRe,bUn+.5,{taille:54}); piegeTA(c,T,'C',-54,600,['retenues oubliées'],R2('C'),dOu,dRe+.3,{taille:54}); } }
     else if(T>=q2){ /* 6 chocolats à 2,75 € */
       et(c,T,tCh,'chocolat chaud',205,52,50,ROSE); if(T<t6Q) chocoMu43P(c,T,205,476,230,zoom(T,q2,.3)); for(let i=0;i<6;i++){ const t=t6Q+i*.09, x=26+(i%3)*182, y=Math.floor(i/3); if(T>=t){ chocoMu43P(c,T,x+38,240+y*166,74,zoom(T,t,.25)); busteMu43P(c,x-52,190+y*166,28,{...mineMu43P(i),z:zoom(T,t,.25)}); } }
-      et(c,T,t6Q+.8,'6 enfants',355,470,50,BLEU); et(c,T,t275,`2,75${NBSP}€`,355,570,64,VERT); et(c,T,t275+.6,'un chocolat',355,668,46,VERT); agatheMu43P(c,10,1060,1); }
+      et(c,T,t6Q+.8,'6 enfants',355,470,50,BLEU); et(c,T,t275,`2,75${NBSP}€`,355,570,64,VERT); et(c,T,t275+.6,'un chocolat',355,668,46,VERT); agatheMu43P(c,28,1044,1,{brasG:[[-98,-350],[-92,-408]],brasD:[[98,-350],[92,-408]]}); }
     else if(T>=rep1){ /* 135 × 4 = 540, puis 5,40 */
       if(T<R1('A')-.12){ poseeCA(c,T,330,112,['135','4'],{taille:96,signe:'×',retenues:[{r:'d',t:a540,v:2},{r:'c',t:a540,v:1}],res:'540',tRes:tous('540',a540)});
         et(c,T,aD,'2 chiffres après la virgule',205,470,40,ORANGE); if(T<a54-.1){ if(T>=aD) decimMu43P(c,T,46,600,'1','35',100,aD+.2,aD+.7); if(T>=a5){ ecrire(c,'→',206,600,74,J); decimMu43P(c,T,366,600,'5','40',112,a5,a5+.5,OK); } } else ligneTA(c,T,205,600,[['5,40',a54-1],['=',a54-.1,J],['5,4 km',a54,OK]],108,{maxW:550}); }
       else { ligneTA(c,T,205,66,[['135',rep1],['×',rep1,J],['4',rep1],['=',rep1],['540',rep1]],92,{maxW:550}); ligneTA(c,T,205,182,[['1,35',rep1],['×',rep1,J],['4',rep1],['=',rep1],['5,40',rep1,OK]],92,{maxW:550}); et(c,T,rep1,'2 chiffres après la virgule',205,282,40,ORANGE);
         piegeTA(c,T,'A',-54,430,['1 seul chiffre','après la virgule'],R1('A'),aRe,aUn+.5,{taille:54}); piegeTA(c,T,'C',-54,600,['virgule oubliée',...(T>=c540?[T>=cIm?`540 km${NBSP}: impossible${NBSP}!`:'540 km']:[])],R1('C'),cOu,cOu+.8,{taille:50}); } }
     else if(T>=q1){ /* une petite piste de 1,35 km, 4 descentes */
-      ligneTA(c,T,205,62,[['1,35',t135],['×',t4Q-.15,J],['4',t4Q],['=',tComb],['?',tComb+.1,J]],108,{maxW:550}); pisteSkiMu43P(c,-80,128,570,300,((T-q1)*.22)%1.15,'#2b8a3e'); et(c,T,t135+.5,'1,35 km',352,498,56,BLEU); et(c,T,t4Q+.3,'4 descentes',345,604,50,ORANGE); agatheMu43P(c,10,1060,1); }
+      ligneTA(c,T,205,62,[['1,35',t135],['×',t4Q-.15,J],['4',t4Q],['=',tComb],['?',tComb+.1,J]],108,{maxW:550}); pisteSkiMu43P(c,-80,128,570,300,((T-q1)*.22)%1.15,'#2b8a3e'); et(c,T,t135+.5,'1,35 km',352,498,56,BLEU); et(c,T,t4Q+.3,'4 descentes',345,604,50,ORANGE); agatheMu43P(c,28,1044,1,{brasG:[[-98,-350],[-92,-408]],brasD:[[98,-350],[92,-408]]}); }
     else if(T>=l3){ /* 7,2 : est-ce possible ? */
       if(T<e24-.1){ ligneTA(c,T,520,250,[['2,4',l3-1],['×',l3-1,J],['3',l3-1],['=',l3-1],['7,2 km',l3-1]],140); et(c,T,l3+.3,`est-ce possible${NBSP}?`,520,450,72,ORANGE,1); }
       else { ligneTA(c,T,520,80,[['2,4',e24],['≈',eP,J],['2',e2]],128); ligneTA(c,T,520,220,[['2',f2],['×',ff,J],['3',f3],['=',f6-.05],['6',f6]],128); ligneTA(c,T,520,385,[['7,2 km',g72,OK]],150); et(c,T,gP,`un peu plus que 6${NBSP}: possible${NBSP}!`,520,510,52,VERT);
@@ -118,7 +118,7 @@ FILMS['multiplier-decimal']=function(outils){
       if(T>=p24) poseeCA(c,T,880,368,['24','3'],{taille:112,signe:'×',tNb:[p24,p3],retenues:[{r:'d',t:p72,v:1}],res:'72',tRes:{u:p72,d:p72+.2}}); }
     else { /* l'accroche : la piste */
       neigeMu43P(c); [[1040,452,.4,'#4dabf7','#fcc419'],[925,492,.45,'#69db7c','#1c7ed6'],[795,550,.5,'#ffa94d','#5f3dc4']].forEach(([x,y,s,a,b],i)=>eleveSkiMu43P(c,x+Math.sin(T*1.4+i)*7,y,s,a,b,i)); agatheMu43P(c,452+Math.sin(T*1.4)*8,666,1,{skis:true});
-      et(c,T,finTitre+.08,'Agathe',40,62,58,BLEU); et(c,T,tMo,'monitrice de ski',124,160,48,VERT); if(T<tPi){ et(c,T,tGl,'glisser',16,254,44,ORANGE); et(c,T,tTo,'tourner',216,254,44,ROSE); et(c,T,tFr,'freiner',16,346,44,VERT); } else et(c,T,tPi,'elle descend les pistes',154,254,38,ORANGE); }
+      et(c,T,finTitre+.08,'Agathe',40,62,58,BLEU); et(c,T,tMo,'monitrice de ski',124,160,48,VERT); if(T<tPi){ et(c,T,tGl,'glisser',16,254,44,ORANGE); et(c,T,tTo,'tourner',226,254,44,ROSE); et(c,T,tFr,'freiner',16,346,44,VERT); } else et(c,T,tPi,'elle descend',64,254,44,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
