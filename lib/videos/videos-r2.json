@@ -31479,5 +31479,50 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_assembler&display=simple"
+ },
+ "margo-gs-ecart-short": {
+  "fichier": "gs/maths/ti-margo/28-gs-ecart/eleveai-maths-margo-gs-ecart-short.mp4",
+  "poster": "gs/maths/ti-margo/28-gs-ecart/eleveai-maths-margo-gs-ecart-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/28-gs-ecart/eleveai-maths-margo-gs-ecart-short-miniature.vignette.webp",
+  "titre": "Les deux cactus du désert : combien de fleurs ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_ecart&display=simple"
+ },
+ "margo-gs-groupement": {
+  "fichier": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-paysage.mp4",
+  "poster": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/29-gs-groupement/eleveai-maths-margo-gs-groupement-paysage-miniature.vignette.webp",
+  "titre": "Les lampes de l'électricien : combien d'ampoules ? — Ti Margo — épisode 29 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_groupement&display=simple"
+ },
+ "margo-gs-partage": {
+  "fichier": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-paysage.mp4",
+  "poster": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-paysage-miniature.vignette.webp",
+  "titre": "Les chiots de la vétérinaire : partager pareil — Ti Margo — épisode 30 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_partage&display=simple"
+ },
+ "margo-gs-partage-short": {
+  "fichier": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-short.mp4",
+  "poster": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/30-gs-partage/eleveai-maths-margo-gs-partage-short-miniature.vignette.webp",
+  "titre": "Les bananes des singes : partager pareil — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_partage&display=simple"
+ },
+ "margo-gs-depart": {
+  "fichier": "gs/maths/ti-margo/31-gs-depart/eleveai-maths-margo-gs-depart-paysage.mp4",
+  "poster": "gs/maths/ti-margo/31-gs-depart/eleveai-maths-margo-gs-depart-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/31-gs-depart/eleveai-maths-margo-gs-depart-paysage-miniature.vignette.webp",
+  "titre": "La rue de l'éboueuse : d'où est parti le camion ? — Ti Margo — épisode 31 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_depart&display=simple"
  }
 }
