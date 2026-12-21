@@ -31965,5 +31965,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_position&display=simple"
+ },
+ "margo-gs-regle": {
+  "fichier": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-paysage.mp4",
+  "poster": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-paysage-miniature.vignette.webp",
+  "titre": "Les plans de l'architecte : tracer à la règle — Ti Margo — épisode 38 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": null
+ },
+ "margo-gs-regle-short": {
+  "fichier": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-short.mp4",
+  "poster": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-short-miniature.vignette.webp",
+  "titre": "Le fil de l'araignée : quel fil est bien droit ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": null
  }
 }

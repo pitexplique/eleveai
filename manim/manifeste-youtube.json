@@ -173472,6 +173472,141 @@
       ]
     },
     {
+      "id": "margo-gs-regle",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-paysage-miniature.png",
+      "titre": "Les plans de l'architecte : tracer à la règle — Ti Margo — épisode 38 · Maths grande section",
+      "accroche": "Aline est architecte : elle dessine les maisons avant qu'on les construise. Les murs doivent être bien droits ! Avec Ti Margo, on apprend à tracer un trait avec une règle.\n\nDans cette vidéo :\n• j'appuie au milieu de la règle, avec ma main bien à plat\n• mes doigts restent loin du bord\n• je pose la règle sur les deux points, et mon crayon glisse le long du bord\n\n⏸ 2 questions-pauses : l'enfant fait le geste avec sa main, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n🦎 Épisode 38 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plans de l'architecte"
+        ],
+        [
+          "00:17",
+          "Sans règle : des vagues !"
+        ],
+        [
+          "00:26",
+          "Le bon geste"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer à la règle",
+        "tenir sa règle",
+        "trait droit",
+        "relier deux points",
+        "architecte",
+        "plans",
+        "araignée",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Quelle règle est bien tenue ?",
+          "choix": [
+            "la règle jaune",
+            "la règle bleue",
+            "la règle rouge"
+          ],
+          "reponse": 1,
+          "explication": "La main est bien à plat, au milieu : la règle ne bouge pas. Avec la jaune, un doigt dépasse : le trait fait une bosse ! Et avec la rouge, un seul doigt appuie au bout : la règle tourne."
+        },
+        {
+          "t": "01:27",
+          "question": "Je veux tracer un trait, du point rouge jusqu'au point bleu. Quelle règle est bien posée ?",
+          "choix": [
+            "la règle verte",
+            "la règle orange",
+            "la règle violette"
+          ],
+          "reponse": 0,
+          "explication": "Le bord de la règle verte touche les deux points. Mon crayon part du rouge, et il arrive au bleu. La règle orange touche un seul point. Et la violette ne touche pas les points."
+        }
+      ],
+      "centres": [
+        "construction",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-regle-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "short",
+      "renvoie_vers": "margo-gs-regle",
+      "fichier": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-short.mp4",
+      "miniature": "gs/maths/ti-margo/38-gs-regle/eleveai-maths-margo-gs-regle-short-miniature.png",
+      "titre": "Le fil de l'araignée : quel fil est bien droit ? — grande section #Shorts",
+      "accroche": "Regarde cette petite araignée. Elle fabrique un fil, elle le tend, et hop, elle marche dessus !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "tracer à la règle",
+        "tenir sa règle",
+        "trait droit",
+        "relier deux points",
+        "architecte",
+        "plans",
+        "araignée",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "L'araignée veut un fil bien droit, comme un trait fait à la règle. Quel fil est bien droit ?",
+          "choix": [
+            "le fil bleu",
+            "le fil rose",
+            "le fil doré"
+          ],
+          "reponse": 2,
+          "explication": "Je pose ma règle contre le fil doré. Il touche la règle tout le long : il est bien droit ! Le bleu fait des vagues. Et le rose fait une grande courbe."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
