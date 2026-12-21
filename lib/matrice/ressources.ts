@@ -1691,6 +1691,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * composer, ranger, balance, petits problèmes, formes) aux coachs PS et MS.
      * 21/12 (mise en ligne n° 7) : + 10 vidéos MS (jours, premier et dernier, comparer,
      * décomposer, formes, motif) et 2 de grande section (réunion, groupement).
+     * 21/12 (mise en ligne n° 9) : + 22 vidéos MS (donner, associer, partager, intrus,
+     * moments, saisons), 14 de grande section (petits problèmes) et 1 PS (assembler).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
