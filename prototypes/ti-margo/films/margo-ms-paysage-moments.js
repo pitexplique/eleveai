@@ -98,7 +98,7 @@ FILMS['moments']=function(){
     vue(fond,x,y,w,h,e,{sun:Math.max(lueurMA(T,tSoleil0-.2,tSoleil0+1.4),lueurMA(T,tLeve1-.2,tLeve1+1.4),lueurMA(T,tHaut-.6,tHaut+1.2),lueurMA(T,tCouche-.4,tCouche+1.2)),lun:lueurMA(T,tLune4-.2,tLune4+1.6)}); cadreFenetre(fond,x,y,w,h);
     /* sur la table : le petit-déjeuner, le repas, puis le pyjama et la brosse à dents */
     if(T<midi){ const z=T>=matin?zoom(T,tPetit-.3,.4):0; if(z>0){ bol(dev,1010,TY+6,1.25*z,lueurMA(T,tPetit-.2,tPetit+1.6)); tartines(dev,1440,TY+10,1.05*z,lueurMA(T,tPetit+.1,tPetit+1.6)); } }
-    else if(T<soir){ const z=zoom(T,tRepas-.4,.4); if(z>0){ assietteMA(dev,1120,TY-8,3.2*z,{lueur:lueurMA(T,tRepas-.3,tRepas+1.6)}); verreMA(dev,1580,TY+14,2.9*z,{lueur:lueurMA(T,tRepas,tRepas+1.6)}); } }
+    else if(T<soir){ const z=zoom(T,tRepas-.4,.4); if(z>0){ assietteMA(dev,1120,TY-8,3.2*z,{lueur:lueurMA(T,tRepas-.3,tRepas+1.6)}); repas(dev,1120,TY-8,3.2*z); verreMA(dev,1580,TY+14,2.9*z,{lueur:lueurMA(T,tRepas,tRepas+1.6)}); } }
     else if(T<tNuit4-.4){ const z=zoom(T,tPyj-.4,.4); if(z>0){ pyjama(dev,1440,TY+14,1.3*z,lueurMA(T,tPyj-.2,tPyj+1.6)); brosse(dev,1000,TY+8,1.5*z,lueurMA(T,tPyj+.2,tPyj+1.6)); } }
     /* la nuit : la cuisine s'éteint, la fenêtre reste éclairée par la lune */
     const n=entreE(T,tNuit4-.4,tNuit4+1.2); if(n>0){ fond.save(); fond.fillStyle=`rgba(12,18,46,${.62*n})`; fond.fillRect(0,0,1920,1080); fond.restore(); vue(fond,x,y,w,h,e,{lun:lueurMA(T,tLune4-.2,tLune4+1.6)}); cadreFenetre(fond,x,y,w,h); }
@@ -106,14 +106,21 @@ FILMS['moments']=function(){
     K.nuit(T); }
 
   miniMS(tPetit+.6,'Le <span style="color:#e67700">matin</span>,<br>le soleil<br>se lève',{x:30,w:560,y:30,fs:72,bas:20,px:560,pw:1320});  /* relecture 4 : le titre sur le mur de gauche, la fenêtre libre */
+  /* relecture 9 : le repas dans l'assiette (riz, carottes, petits pois) */
+  function repas(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.lineWidth=1.6; const rond=(a,b,r,f,t)=>{ c.fillStyle=f; c.strokeStyle=t; c.beginPath(); c.ellipse(a,b,r,r*.8,0,0,7); c.fill(); c.stroke(); };
+    c.fillStyle='#fffdf2'; c.strokeStyle='#c9b98a'; c.beginPath(); c.moveTo(-34,0); c.quadraticCurveTo(-32,-25,-14,-25); c.quadraticCurveTo(5,-25,6,2); c.quadraticCurveTo(-14,8,-34,0); c.fill(); c.stroke();
+    c.fillStyle='#d9cba0'; for(const [a,b] of [[-25,-8],[-18,-17],[-10,-9],[-3,-15],[-15,-2],[-2,-4]]){ c.beginPath(); c.ellipse(a,b,2.6,1.2,a,0,7); c.fill(); }
+    for(const [a,b] of [[13,-8],[23,-7],[17,-1]]) rond(a,b,6.5,'#ff922b','#d9480f');
+    for(const [a,b] of [[29,0],[34,-4],[25,4],[10,5],[17,6]]) rond(a,b,3.6,'#69b83a','#3d7a1c');
+    c.restore(); }
   const f=K.film({ cuts:[am,soir,q,j],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T); { const dort=(T>=tDors-.05&&T<q)||(T>=acc+1.65&&T<tJournee+.3); yeux.forEach(o=>o.globe.visible=!dort); } /* relecture 9 : les yeux vraiment fermés quand il dort */ camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
-      else if(T<matin){ if(T<tJournee+.4){ /* il bâille */ P.gesteD='ouverte'; P.md.set(.22,3.1,.62); P.cd.set(.7,2,.3); P.jaw=.8; P.paupiere=1.2; P.tetX=-.12; } else g.montre(); }
+      else if(T<matin){ if(T<tJournee+.4){ /* il bâille */ P.gesteD='ouverte'; P.md.set(.1,2.4,1.12); P.cd.set(.75,1.8,.6); /* relecture 9 : la main DEVANT la bouche, plus à travers la tête */ P.jaw=.8; P.paupiere=1.2; P.tetX=-.12; } else g.montre(); }
       else if(T<midi) T<tReveil-.3?g.montre():T<tPetit-.3?g.ouvre():g.fier();
       else if(T<am) T<tFaim-.3?g.montre():g.ouvre();
       else if(T<soir) g.ouvre();
-      else if(T<q){ if(T<tNuit4-.4) T<tPyj-.3?g.montre():g.ouvre(); else if(T<tDors-.3) g.montre(); else { g.ouvre(); P.paupiere=1.55; P.tetZ=.18; P.jaw=0; if(T>=tChut-.3){ P.gesteD='index'; P.md.set(.12,3.0,.66); P.cd.set(.62,2.0,.3); } } }
+      else if(T<q){ if(T<tNuit4-.4) T<tPyj-.3?g.montre():g.ouvre(); else if(T<tDors-.3) g.montre(); else { g.ouvre(); P.paupiere=1.55; P.tetZ=.18; P.jaw=0; if(T>=tChut-.3){ P.gesteD='index'; P.md.set(.05,2.35,1.18); P.cd.set(.7,1.75,.6); } } }
       else if(T<r) T<tQuelle-.3?g.ouvre():T<K.finQ?g.montre():g.ecoute();
       else if(T<j) T<tJaune-.3?g.regarde():g.fier();
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
