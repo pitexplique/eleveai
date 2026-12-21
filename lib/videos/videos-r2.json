@@ -31353,5 +31353,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_ajout&display=simple"
+ },
+ "margo-gs-retrait": {
+  "fichier": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-paysage.mp4",
+  "poster": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-paysage-miniature.vignette.webp",
+  "titre": "Les fromages du fromager : combien en reste-t-il ? — Ti Margo — épisode 26 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_retrait&display=simple"
  }
 }
