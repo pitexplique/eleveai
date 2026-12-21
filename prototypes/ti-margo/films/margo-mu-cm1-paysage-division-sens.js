@@ -89,14 +89,14 @@ FILMS['division-sens']=function(outils){
       et(c,T,ap+.3,'le sens de la division',520,62,62,ORANGE); apprisMu45P(c,T,1,-30,200,['partager :','combien dans chaque part ?'],tA1,{taille:70,coul:'#74c0fc'});
       apprisMu45P(c,T,2,-30,415,['grouper :','combien de parts ?'],tA2,{taille:70}); apprisMu45P(c,T,3,-30,630,[`dans les deux cas${NBSP}: ÷`],tA3,{taille:70,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* 42 ÷ 7 = 6 : six sacs de sept bouées */
-      for(let g=0;g<6;g++){ const x=5+(g%3)*200, y=126+Math.floor(g/3)*130, t=tCs+.2+g*.42; if(T<t) continue; sacMu45P(c,x,y,186,116,zoom(T,t,.25)); for(let i=0;i<7;i++){ const l=i<4?0:1; boueeMu45P(c,x+(l?(i-5)*44:(i-1.5)*42),y-82+l*46,20,zoom(T,t+.08+i*.04,.2)); } }
+      for(let g=0;g<6;g++){ const x=5+(g%3)*200, y=126+Math.floor(g/3)*130, t=tCs+.2+g*.42; if(T<t) continue; sacMu45P(c,x,y,178,110,zoom(T,t,.25)); for(let i=0;i<7;i++){ const l=i<4?0:1; boueeMu45P(c,x+(l?(i-5)*44:(i-1.5)*42),y-82+l*46,20,zoom(T,t+.08+i*.04,.2)); } }
       ligneTA(c,T,205,325,[['42',t42],['÷',t42,J],['7',t7r],['=',t6s-.05],['6',t6s,OK]],100,{maxW:550}); ligneTA(c,T,205,440,[['6',t6r],['×',tF6,J],['7',t7s],['=',t42b-.05],['42',t42b]],96,{maxW:550});
       piegeTA(c,T,'A',-54,560,['un seul sac rempli'],R2('A'),tRe,tSac+.3,{taille:54}); piegeTA(c,T,'B',-54,662,['42 + 7 = 49'],R2('B'),tAj,t7a+.4,{taille:58}); }
     else if(T>=q2){ /* 42 bouées, des sacs de 7 */
       ligneTA(c,T,205,64,[['42',t42Q],['÷',t7Q-.15,J],['7',t7Q],['=',tComb2],['?',tComb2+.1,J]],108,{maxW:540});
       placesTA(42,13,205,236,590,208).forEach((p,i)=>{ const t=t42Q+i*.03; if(T>=t) boueeMu45P(c,p.x,p.y,19.5,zoom(T,t,.25)); });
-      maloMu45P(c,-20,930,.98,{brasD:[[84,-350],[112,-330]]}); et(c,T,t42Q+.6,'42 bouées',330,398,48,ROSE);
-      if(T>=t7Q-.4){ sacMu45P(c,330,600,186,142,zoom(T,t7Q-.4,.3)); if(T>=t7Q) for(let i=0;i<7;i++){ const l=i<4?0:1; boueeMu45P(c,330+(l?(i-5)*44:(i-1.5)*42),600-96+l*50,20,zoom(T,t7Q+i*.05,.2)); } } et(c,T,t7Q+.5,'sacs de 7',330,658,48,BLEU); }
+      maloMu45P(c,20,930,.98,{brasD:[[84,-350],[112,-330]]}); et(c,T,t42Q+.6,'42 bouées',330,398,48,ROSE);
+      if(T>=t7Q-.4){ sacMu45P(c,330,600,186,142,zoom(T,t7Q-.4,.3)); } et(c,T,t7Q+.5,'sacs de 7',330,658,48,BLEU); }
     else if(T>=rep1){ /* 36 ÷ 4 = 9 : les gilets sont distribués un par un */
       for(let b=0;b<4;b++){ const x=-20+b*150; c.save(); c.translate(x,206); coqueMu45P(c,140,BATMu45P[b]); c.restore(); }
       for(let i=0;i<36;i++){ const b=i%4, n=Math.floor(i/4), t=t36+.1+i*.05; if(T>=t) giletMu45P(c,-20+b*150+(n%3-1)*42,148-Math.floor(n/3)*52,36,zoom(T,t,.2)); }
@@ -106,7 +106,7 @@ FILMS['division-sens']=function(outils){
       ligneTA(c,T,205,64,[['36',t36Q],['÷',t4Q-.15,J],['4',t4Q],['=',tComb],['?',tComb+.1,J]],108,{maxW:540});
       placesTA(36,12,205,226,588,174).forEach((p,i)=>{ const t=t36Q+i*.03; if(T>=t) giletMu45P(c,p.x,p.y,40,zoom(T,t,.25)); });
       for(let b=0;b<4;b++){ const t=t4Q+b*.12, x=-20+b*150; if(T>=t){ voilierMu45P(c,x,470,138,{z:zoom(T,t,.25),coul:BATMu45P[b],hv:108}); if(T>=tComb) ecrire(c,'?',x+(b%2?0:0),405,72,'#212529'); } }
-      maloMu45P(c,-20,1010,.98,{brasD:[[84,-350],[112,-330]]}); et(c,T,t36Q+.6,'36 gilets',345,555,52,ORANGE); et(c,T,t4Q+.5,'4 bateaux',345,656,52,BLEU); }
+      maloMu45P(c,20,1026,.98,{brasD:[[84,-350],[112,-330]]}); et(c,T,t36Q+.6,'36 gilets',345,555,52,ORANGE); et(c,T,t4Q+.5,'4 bateaux',345,656,52,BLEU); }
     else if(T>=l3){ /* deux questions, une seule opération */
       const cadre=(x,t,titre,coul)=>{ if(T<t) return; c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); c.roundRect(x-285,30,570,440,26); c.stroke(); ecrire(c,titre[0],x,82,50,coul); ecrire(c,titre[1],x,144,50,coul); };
       cadre(208,tD1,['combien dans','chaque part ?'],'#74c0fc'); cadre(832,tD2,['combien','de parts ?'],'#ffc078');
@@ -124,9 +124,9 @@ FILMS['division-sens']=function(outils){
       for(let b=0;b<4;b++) if(T>=t4+b*.12+.3){ c.save(); c.translate(xb(b),712); coqueMu45P(c,286,BATMu45P[b]); c.restore(); }
       et(c,T,t24+.5,'24 marins',160,52,52,BLEU); et(c,T,t4+.3,'4 bateaux',790,222,52,ORANGE); ligneTA(c,T,790,95,[['24',t24b],['÷',tDi,J],['4',t4b],['=',t6-.05],['6',t6,OK]],124,{maxW:660}); et(c,T,t6+.3,'6 marins par bateau',790,320,52,VERT); }
     else { /* l'accroche : le port de plaisance */
-      portMu45P(c,T,360); const b=Math.sin(T*1.3)*4; voilierMu45P(c,330,470+b,190,{coul:'#1c7ed6'}); voilierMu45P(c,680,490-b,250,{coul:'#e03131'}); voilierMu45P(c,1010,480+b,220,{coul:'#2b8a3e'});
+      portMu45P(c,T,360); const b=Math.sin(T*1.3)*4; voilierMu45P(c,330,470+b,190,{coul:'#1c7ed6'}); voilierMu45P(c,622,490-b,215,{coul:'#e03131'}); voilierMu45P(c,118,486+b,140,{coul:'#2b8a3e'});
       c.fillStyle='#a9713a'; c.fillRect(-140,600,1340,200); c.strokeStyle='#7a4a1e'; c.lineWidth=4; for(let i=0;i<14;i++){ c.beginPath(); c.moveTo(-140+i*98,600); c.lineTo(-170+i*102,800); c.stroke(); } c.beginPath(); c.moveTo(-140,600); c.lineTo(1200,600); c.stroke();
-      const g=Math.sin(T*1.8)*8; maloMu45P(c,470,712,1.08,{brasD:[[100,-352],[162,-392+g]]}); marinMu45P(c,745,706,.92,1); marinMu45P(c,882,706,.92,2); marinMu45P(c,1019,706,.92,3);
+      const g=Math.sin(T*1.8)*8; maloMu45P(c,470,712,1.08,{brasD:[[100,-352],[162,-392+g]]}); for(let i=0;i<3;i++) marinMu45P(c,756+i*140,706,.78,i+1,{brasG:[[-70,-290],[-50,-236]],brasD:[[70,-290],[50,-240]]});
       et(c,T,finTitre+.08,'Malo',20,62,58,BLEU); et(c,T,tSk,'skipper',55,160,52,VERT); if(T<tCo) et(c,T,T>=tEq?tEq:T>=tRo?tRo:tVo,T>=tEq?'l’équipage':T>=tRo?'la route':'un voilier',74,258,48,ORANGE); else et(c,T,tCo,'la course',74,258,52,ROSE,1); }
     tab.maj(); }
 
