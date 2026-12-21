@@ -90,8 +90,13 @@ FILMS['chiffres']=function(){
     c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,yHanche-450*s,14*s,0,7); c.fill(); c.restore(); }
   /* toc, toc : trois petits arcs à côté de la porte */
   function toc(c,x,y,l,d=1){ if(l<=0) return; const a=d>0?0:Math.PI; c.save(); c.globalAlpha=Math.min(1,l); c.strokeStyle='#495057'; c.lineWidth=7; c.lineCap='round'; for(const k of [0,1,2]){ c.beginPath(); c.arc(x,y,30+k*22,a-.6,a+.6); c.stroke(); } c.restore(); }
-  /* la main qui sort de l'entrée et prend */
-  function mainPrend(c,x,y,z){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); mainDoigtsMA(c,x,y,1,5,'#e9ecef',{droite:true}); c.restore(); }
+  /* relecture 6 : un habitant entier derrière la porte (plus de main seule) ; la porte (w × h, bas en yb) le découvre en s'ouvrant ; H = la hauteur des hanches */
+  function habitant(c,x,yb,w,h,o,s,H,k){ if(o<=0) return; const cx=x+.09*w, yh=yb-H, x0=x-w/2+w*(1-.82*o)+4; c.save(); c.beginPath(); c.rect(x0,yb-h,x+w/2-x0,h); c.clip();
+    c.lineCap='round'; for(const d of [-1,1]){ for(const [q,l] of [['rgba(0,0,0,.5)',62*s],[k.pantalon,52*s]]){ c.strokeStyle=q; c.lineWidth=l; c.beginPath(); c.moveTo(cx+d*42*s,yh); c.lineTo(cx+d*46*s,yb-26*s); c.stroke(); } c.fillStyle='#ced4da'; c.beginPath(); c.ellipse(cx+d*54*s,yb-16*s,44*s,16*s,0,0,7); c.fill(); }
+    personneMS(c,cx,yh,s,k); c.restore(); }
+  /* ses deux mains, par-dessus ce qu'il tient */
+  function tient(c,x,y,s,peau,z){ if(z<=0) return; c.save(); c.globalAlpha*=z; c.fillStyle=peau; c.strokeStyle='#6b432a'; c.lineWidth=3; for(const d of [-1,1]){ c.beginPath(); c.ellipse(x+d*54,y,26*s,20*s,0,0,7); c.fill(); c.stroke(); } c.restore(); }
+  const H4={coul:'#f783ac',coupe:'boucles',chev:'#ced4da',peau:'#f1c27d',pantalon:'#5f3dc4'}, H5={coul:'#20c997',coupe:'court',chev:'#212529',peau:'#c68e64',pantalon:'#868e96'};
 
   /* où est la lettre : près de Ti Margo, puis devant la porte 1, la 2, la 4 ; elle entre au « pour vous » */
   const devantD=i=>[DX[i%3],DB[Math.floor(i/3)]-64];
@@ -116,8 +121,8 @@ FILMS['chiffres']=function(){
       if(R) toc(fond,TX[0]-TW/2-30,TB-300,luMS(T,tTocR-.2,tTocR+1.2),-1);   /* à gauche de la porte : à droite, il toucherait la porte verte */
       const u=R?douxE(entreE(T,tViolette-.2,tViolette+.9)):0, e=R?douxE(entreE(T,tColisR,tColisR+1)):0;
       const cx=745+(TX[0]-745)*u, cy=(940-.62*300-58)+(TB-90-(940-.62*300-58))*u-90*Math.sin(Math.PI*u);
-      mainPrend(fond,TX[0]-10,TB-8,R?luMS(T,tColisR-.6,tColisR+1.6):0);
-      if(e<1){ dev.save(); dev.globalAlpha=1-e; colis(dev,cx,cy-30*e,.62*(1-.3*e),5,{lueur:R?0:luMS(T,tCinqQ-.3,tDessin+1.4)*.8,lc:R?{chapeau:luMS(T,tChapeau-.3,tVerte-.3),ventre:luMS(T,tVentre-.3,tVerte-.3)}:{tout:luMS(T,tDessin-.3,tDessin+1.4)}}); dev.restore(); }
+      habitant(fond,TX[0],TB,TW,TH,ou,.7,130,H5);
+      { const hx=TX[0]+.09*TW, hy=TB-130; dev.save(); colis(dev,cx+(hx-cx)*e,cy+(hy-28-cy)*e,.62-.1*e,5,{lueur:R?0:luMS(T,tCinqQ-.3,tDessin+1.4)*.8,lc:R?{chapeau:luMS(T,tChapeau-.3,tVerte-.3),ventre:luMS(T,tVentre-.3,tVerte-.3)}:{tout:luMS(T,tDessin-.3,tDessin+1.4)}}); tient(dev,hx,hy,.7,H5.peau,entreE(e,.85,1)); dev.restore(); }
       K.nuit(T); return; }
     if(T>=suite){ K.debut('immeuble'); const L=T>=lettre;
       const o4=L?douxE(entreE(T,tToc2+.4,tToc2+1.3)):0;
@@ -131,8 +136,8 @@ FILMS['chiffres']=function(){
         const etape=[[tCherche+.6,0],[tPas2-.7,1],[tVoila-.7,3]]; let [x,y]=L0, s=1;
         for(const [t,i] of etape){ const v=douxE(entreE(T,t,t+.8)); const [tx,ty]=devantD(i); x+=(tx-x)*v; y+=(ty-y)*v; s+=(.62-s)*v; }
         const e=douxE(entreE(T,tPour-.2,tPour+.8)), z=entreE(T,tLettre-.5,tLettre);
-        mainPrend(fond,DX[0]-6,DB[1]-6,luMS(T,tPour-.8,tPour+1.6));
-        if(z>0&&e<1){ dev.save(); dev.globalAlpha=z*(1-e); lettreF(dev,x,y-20*e,s,4,{lueur:luMS(T,tQuatre-.3,tCherche)*.8+luMS(T,tQuatre2-.3,tToc-.2)*.6,lc:{tout:luMS(T,tQuatre-.3,tCherche)+luMS(T,tQuatre2-.3,tToc-.2)}}); dev.restore(); } }
+        habitant(fond,DX[0],DB[1],DW,DH,o4,.5,90,H4);
+        if(z>0){ const hx=DX[0]+.09*DW, hy=DB[1]-90; dev.save(); dev.globalAlpha=z; lettreF(dev,x+(hx-x)*e,y+(hy-24-y)*e,s-(s-.48)*e,4,{lueur:luMS(T,tQuatre-.3,tCherche)*.8+luMS(T,tQuatre2-.3,tToc-.2)*.6,lc:{tout:luMS(T,tQuatre-.3,tCherche)+luMS(T,tQuatre2-.3,tToc-.2)}}); tient(dev,hx,hy,.55,H4.peau,entreE(e,.85,1)); dev.restore(); } }
       K.nuit(T); return; }
     /* la rue : Nina pousse son chariot jaune */
     K.debut('rue'); chariot(fond,1290,940,1); nina(fond,1640,650,.82);
@@ -141,7 +146,7 @@ FILMS['chiffres']=function(){
     if(T<acc+4) ceintureMS(fond,1060,80,.8);
     K.nuit(T); }
 
-  miniMS(tVentre+.4,'Chaque <span style="color:#6741d9">chiffre</span><br>a son dessin !',{x:40,w:780,y:24,fs:84,bas:20,px:700,pw:1160});
+  miniMS(tDessin+.6,   /* relecture 6 : pendant la question, aucune porte allumée */ 'Chaque <span style="color:#6741d9">chiffre</span><br>a son dessin !',{x:40,w:780,y:24,fs:84,bas:20,px:700,pw:1160});
   const f=K.film({ cuts:[suite,q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(250); scene.ry=.18; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
