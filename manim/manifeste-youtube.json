@@ -194573,6 +194573,62 @@
         "musique",
         "sport"
       ]
+    },
+    {
+      "id": "margo-ad-cm2-algo-defi-short",
+      "pas_avant": "2029-04-05",
+      "notionId": "algorithmique",
+      "classe": "cm2",
+      "ceinture": "blanche",
+      "serie": "Maths CM2",
+      "microId": "algo_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ad-cm2-algo-defi",
+      "fichier": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-short.mp4",
+      "miniature": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-short-miniature.png",
+      "titre": "Le skate : un défi d'algorithmique — CM2 #Shorts",
+      "accroche": "J'essaie un programme sur mon skate : répète 4 fois, roule 10 m, quart de tour à droite !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec répète 3 fois, où serais-je arrivé ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm2",
+      "tags": [
+        "défi d'algorithmique",
+        "programme",
+        "boucle",
+        "bug",
+        "pas à pas",
+        "quart de tour",
+        "demi-tour",
+        "chorégraphe",
+        "danse",
+        "skate",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'essaie un programme sur mon skate : répète 4 fois, roule 10 m, quart de tour à droite ! Où vais-je arriver ?",
+          "choix": [
+            "40 m devant moi",
+            "10 m à droite",
+            "à mon point de départ"
+          ],
+          "reponse": 2,
+          "explication": "4 côtés, 4 quarts de tour : je dessine un carré, et je reviens au départ. A oublie les quarts de tour, et B ne fait pas les 4 côtés !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "sport"
+      ]
     }
   ]
 }

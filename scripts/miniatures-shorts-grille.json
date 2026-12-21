@@ -12790,5 +12790,30 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ad-cm2-algo-defi-short": {
+    "question": [
+      "Répète 4 fois : roule 10 m,",
+      "quart de tour à droite"
+    ],
+    "accroche": "OÙ VAIS-JE ARRIVER ?",
+    "calcul": [
+      [
+        "40 m devant moi ?",
+        "jaune",
+        85
+      ],
+      [
+        "10 m à droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "au point de départ ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

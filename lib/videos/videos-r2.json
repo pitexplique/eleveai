@@ -31542,5 +31542,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_chiffres&display=simple"
+ },
+ "margo-ad-cm2-algo-defi-short": {
+  "fichier": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-short.mp4",
+  "poster": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-short-miniature.png",
+  "vignette": "cm2/maths/ti-margo/118-cm2-algo-defi/eleveai-maths-margo-ad-cm2-algo-defi-short-miniature.vignette.webp",
+  "titre": "Le skate : un défi d'algorithmique — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple"
  }
 }
