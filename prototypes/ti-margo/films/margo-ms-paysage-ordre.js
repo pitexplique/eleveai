@@ -31,7 +31,7 @@ FILMS['ordre']=function(){
   /* le four : la porte (vitre) fermée, ou ouverte (o = 0 → 1) ; lum = la lumière ; g = le gâteau qui gonfle (0 → 1) ; moule dedans ? */
   function four(c,{o=0,lum=0,g=0,dedans=false}={}){ c.save(); c.lineJoin='round'; c.fillStyle='#f1f3f5'; c.strokeStyle='#868e96'; c.lineWidth=7; c.beginPath(); c.roundRect(OX0,OY0,OX1-OX0,900-OY0,16); c.fill(); c.stroke();
     c.fillStyle='#dee2e6'; c.beginPath(); c.roundRect(OX0+20,OY0+20,OX1-OX0-40,90,12); c.fill(); c.stroke();
-    for(const k of [0,1,2]){ c.fillStyle='#495057'; c.beginPath(); c.arc(OX0+115+k*50,OY0+65,21,0,7); c.fill(); c.fillStyle='#adb5bd'; c.fillRect(OX0+112+k*50,OY0+47,6,19); }  /* relecture 4 : les boutons au milieu, entre les bras du grand */
+    for(const k of [0,1,2]){ c.fillStyle='#495057'; c.beginPath(); c.arc(VX-50+k*50,OY0+65,21,0,7); c.fill(); c.fillStyle='#adb5bd'; c.fillRect(VX-53+k*50,OY0+47,6,19); }  /* relecture 6 : les boutons bien au milieu, entre les gants du grand */
     /* la cavité */
     const ix=OX0+40, iy=OY0+140, iw=OX1-OX0-80, ih=330;
     c.fillStyle=lum>0?`rgb(${90+130*lum},${60+60*lum},${30})`:'#5c4a3a'; c.beginPath(); c.roundRect(ix,iy,iw,ih,14); c.fill();
@@ -44,7 +44,7 @@ FILMS['ordre']=function(){
         c.save(); c.beginPath(); c.roundRect(ix+20,y0+60,iw-40,hh-100,12); c.clip(); if(dedans) moule(c,VX,iy+214,.9,{pate:1,g}); if(lum>0){ c.fillStyle=`rgba(255,170,60,${.45*lum})`; c.fillRect(ix,iy,iw,ih); } c.restore();
         c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(ix+20,y0+60,iw-40,hh-100,12); c.stroke(); }
       c.fillStyle='#adb5bd'; c.beginPath(); c.roundRect(ix+30,y0+18,iw-60,20,10); c.fill(); c.stroke(); }
-    else { c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(ix-20,iy+ih+20); c.lineTo(ix+iw+20,iy+ih+20); c.lineTo(ix+iw+60,iy+ih+70); c.lineTo(ix-60,iy+ih+70); c.closePath(); c.fill(); c.stroke(); }
+    else { c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(ix-20,iy+ih+20); c.lineTo(ix+iw+20,iy+ih+20); c.lineTo(ix+iw+42,iy+ih+70); c.lineTo(ix-42,iy+ih+70); c.closePath(); c.fill(); c.stroke(); }
     c.restore(); }
   /* le saladier : (x, yBas) posé ; pate = 0 → 1 ; a = l'angle (il penche pour verser) */
   function saladier(c,x,yBas,s,{pate=0,a=0,tourne=0,l=0}={}){ if(l>0) lueurMS(c,x,yBas-80*s,250*s,170*s,l); c.save(); c.translate(x,yBas); c.rotate(a); c.scale(s,s); c.lineJoin='round'; c.strokeStyle='#1c7ed6'; c.lineWidth=7;
@@ -75,11 +75,11 @@ FILMS['ordre']=function(){
   function farine(c,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.fillStyle='#f1e3c6'; c.strokeStyle='#8a6a42'; c.lineWidth=5; c.beginPath(); c.moveTo(-55,0); c.lineTo(-55,-150); c.lineTo(-40,-175); c.lineTo(40,-175); c.lineTo(55,-150); c.lineTo(55,0); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='#c08a2b'; c.lineWidth=5; c.beginPath(); c.moveTo(0,-30); c.lineTo(0,-120); c.stroke(); c.fillStyle='#e0a83a'; for(let k=0;k<4;k++) for(const d of [-1,1]){ c.beginPath(); c.ellipse(d*12,-110+k*20,9,15,d*.5,0,7); c.fill(); } c.restore(); }
   function cuillere(c,x0,y0,x1,y1){ c.save(); c.lineCap='round'; c.strokeStyle='#8a5a2b'; c.lineWidth=20; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle='#d39a5c'; c.lineWidth=13; c.stroke(); c.fillStyle='#d39a5c'; c.strokeStyle='#8a5a2b'; c.lineWidth=5; c.beginPath(); c.ellipse(x1,y1,26,16,Math.atan2(y1-y0,x1-x0),0,7); c.fill(); c.stroke(); c.restore(); }
-  /* les deux mains d'un grand (manches bleues, maniques rouges) qui entrent par le bord droit et tiennent quelque chose en (x, y) */
-  /* relecture 4 : les bras entrent par le haut à droite, AU-DESSUS du four (plus de tuyaux sur ses boutons), plus courts ; mains à 150 px du milieu */
+  /* les deux mains d'un grand (manches bleues, maniques rouges) qui entrent par le haut et tiennent quelque chose en (x, y) */
+  /* relecture 6 : les deux bras descendent du haut de l'image, presque droits, de chaque côté des boutons du four ; mains à 150 px du milieu */
   const SPG=150;
   function mainsGrand(c,x,y){ c.save(); c.lineCap='round'; c.lineJoin='round';
-    for(const [hx,hy,bx,by] of [[x-SPG,y,1990,60],[x+SPG,y,1990,130]]){ for(const [k,w] of [['#1d3f72',80],['#3b6fb6',68]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(bx,by); c.quadraticCurveTo(hx+(bx-hx)*.35,by,hx+(hx<x?-10:10),hy-30); c.stroke(); } }
+    for(const [hx,hy,bx] of [[x-SPG,y,x-SPG+40],[x+SPG,y,x+SPG-40]]){ const by=Math.min(-60,hy-200); for(const [k,w] of [['#1d3f72',80],['#3b6fb6',68]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(bx,by); c.quadraticCurveTo(hx,(by+hy)/2,hx,hy-30); c.stroke(); } }
     for(const d of [-1,1]){ const hx=x+d*SPG; c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=6; c.beginPath(); c.ellipse(hx,y-20,52,66,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(hx-d*40,y-58,20,32,-d*.6,0,7); c.fill(); c.stroke();
       c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=3; for(const e of [-20,0,20]){ c.beginPath(); c.moveTo(hx-30,y-20+e); c.lineTo(hx+30,y-20+e); c.stroke(); } }
     c.restore(); }
@@ -116,8 +116,8 @@ FILMS['ordre']=function(){
   function ingredient(c,k,x,y,s){ const t=ING[k][1]; if(t==='y') yaourt(c,x,y,s); else if(t==='o') oeuf(c,x,y,s); else farine(c,x,y,s); }
 
   function dessiner(T){
-    if(T>=j){ K.debut('chambre'); const it=[[tDJ,765],[tEJ,1130],[tFJ,1480]];
-      it.forEach(([t,x],k)=>{ const z=zoom(T,t-.15,.35); if(z<=0) return; const l=luMS(T,t-.1,t+1.6)*.85; lueurMS(fond,x,800,170,170,l); ombreMS(fond,x,950,140,18);
+    if(T>=j){ K.debut('chambre'); const it=[[tDJ,765],[tEJ,1145],[tFJ,1480]];
+      it.forEach(([t,x],k)=>{ const z=zoom(T,t-.15,.35); if(z<=0) return; const l=luMS(T,t-.1,t+1.6)*.85; lueurMS(fond,x,[840,890,800][k],170,170,l);  /* relecture 6 : la lumière derrière l'objet nommé */ ombreMS(fond,x,950,140,18);
         if(k===0) chaussettes(fond,x,920,1.2*z); if(k===1){ chaussureMA(fond,x-90,905,1.15*z,'#4dabf7'); chaussureMA(fond,x+90,905,1.15*z,'#4dabf7'); } if(k===2) manteauMA(fond,x,640,1.45*z,'#ffc933'); });
       if(T>=tRac-.3){ const z=zoom(T,tRac-.3,.4); enfantMS(fond,1765,990,1.6*Math.min(1,z),{coul:'#e03131',dir:-1}); }
       K.nuit(T); return; }
@@ -155,7 +155,7 @@ FILMS['ordre']=function(){
     if(!dedans){ /* le moule sur la table, puis dans les mains du grand vers le four */
       const p=volMA([MX,TY],[VX,OY0+140+214],uIn,120); moule(fond,p[0],p[1],1-.1*uIn,{pate:entreE(T,tEns+.2,tEns+1)});
       const uM=entreE(T,tGrand-.2,tGrand+.6); if(T>=tGrand-.2){ const v=1-douxE(uM), hx=p[0]+v*300, hy=p[1]-60-v*760; mainsGrand(dev,hx,hy); }  /* relecture 4 : les mains descendent d'en haut, pas à travers le four */ }
-    else { const uS=entreE(T,tFour+.8,tFour+1.6); if(uS<1) mainsGrand(dev,VX+douxE(uS)*260,OY0+140+154-douxE(uS)*820); }
+    else { const uS=entreE(T,tFour+.8,tFour+1.6); if(uS<1) mainsGrand(dev,VX,OY0+140+154-douxE(uS)*820); }
     if(T>=tHmm-.4){ dev.save(); dev.lineCap='round'; for(const d of [-90,0,90]){ const ph=(T-tHmm)*2+d*.01; dev.globalAlpha=.75*luMS(T,tHmm-.4,fin-1.4); dev.strokeStyle='#adb5bd'; dev.lineWidth=12; dev.beginPath();
       for(let i=0;i<=20;i++){ const yy=OY0-20-i*12, xx=VX+d+Math.sin(i*.6+ph*3)*22; i?dev.lineTo(xx,yy):dev.moveTo(xx,yy); } dev.stroke(); } dev.restore(); }
     K.nuit(T); }
