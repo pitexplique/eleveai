@@ -52,7 +52,7 @@ FILMS['pb-chapeau']=function(){
     else if(T<r) L=[[tAbraQ-.1,tAbraQ+.8,POSE]];
     else L=[[r-1,r-.9,POSE],[tIlR-.3,tIlR+.3,LEVE]];
     let v=(T>=une&&T<deux)||(T>=deux&&T<q)?(T<deux?TETEc:LEVE):(T>=r?POSE:TETEc), h=0;
-    for(const [a,b,w] of L){ const u=douxE(entreE(T,a,b)); if(u>0&&u<1) h=Math.sin(Math.PI*u)*(w===LEVE||v===LEVE?0:90); v=v.map((x,i)=>x+(w[i]-x)*u); }
+    for(const [a,b,w] of L){ const u=douxE(entreE(T,a,b)); if(u>0&&u<1) h=Math.sin(Math.PI*u)*(w===TETEc?110:w===LEVE||v===LEVE?0:160); /* relecture 9 : il passe au-dessus du visage de Mila */ v=v.map((x,i)=>x+(w[i]-x)*u); }
     return [v[0],v[1]-h,v[2]]; }
   function cuillere(c,x,y,l){ if(l>0) lueurMS(c,x,y,80,190,l); c.save(); c.translate(x,y); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=5;
     c.beginPath(); c.roundRect(-14,-20,28,190,14); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,-90,46,72,0,0,7); c.fill(); c.stroke();
