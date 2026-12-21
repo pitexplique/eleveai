@@ -76,7 +76,7 @@ FILMS['forme-assembler']=function(outils){
   const XO=228, XF=716, GRAND={x:492,sol:1650,ech:205,ry:.06}, PETIT={x:206,sol:1690,ech:150,ry:.14};
   const O={dirs:[-PI/2,-2.6,-2.2],tourne:[0,1,0],ep:10};
   function dessiner(T){ const c=K.fond, grand=T<q||T>=tCam, dy=grand?DY:0; VUE[grand?1:0](c); neige(c,T); c.save(); c.translate(0,dy);
-    if(T<q){ /* l'accroche */ trouPO(c,TROU,{bord:lumGF(T,tTrou-.1,1e9,.3)}); const u=passe(T,tLe-.2,tRej+.1), app=passe(T,tMam-.3,tMam+.2)-passe(T,tMais+.2,tMais+.8); mamanOurs(c,905,YT,{bras:[mel(-62,-128+10*Math.sin(T*8),app),mel(-60,-138+12*Math.sin(T*8+1),app)]}); petitOurs(c,mel(66,XO,u),YT,{ph:u>0&&u<1?u*11:null,penche:passe(T,tMais,tTrou)}); buee(c,mel(66,XO,u)+140,YT-118,T,tBrr,lumGF(T,tBrr,tBrr+1.8,.3,.5)); buee(c,764,YT-238,T,tBrr+.3,lumGF(T,tBrr+.3,tBrr+2,.3,.5),-1); c.restore();
+    if(T<q){ /* l'accroche */ trouPO(c,TROU,{bord:lumGF(T,tTrou-.1,1e9,.3)}); const u=passe(T,tLe-.2,tRej+.1), app=passe(T,tMam-.3,tMam+.2)-passe(T,tMais+.2,tMais+.8); mamanOurs(c,905,YT,{bras:[mel(-62,-128+10*Math.sin(T*8),app),mel(-60,-138+12*Math.sin(T*8+1),app)]}); petitOurs(c,mel(128,XO,u),YT,{ph:u>0&&u<1?u*7:null,penche:passe(T,tMais,tTrou)}); buee(c,mel(128,XO,u)+140,YT-118,T,tBrr,lumGF(T,tBrr,tBrr+1.8,.3,.5)); buee(c,764,YT-238,T,tBrr+.3,lumGF(T,tBrr+.3,tBrr+2,.3,.5),-1); c.restore();
       const lb=lumGF(T,tBrr-.1,tLe-.1,.3,.4); if(lb>0){ const v=tete.getWorldPosition(new THREE.Vector3()).project(camera); buee(c,(v.x+1)*540+105,(1-v.y)*960+30,T,tBrr,lb); } return; }
     if(T>=tCam){ /* le petit ours traverse, le gros câlin */ blocPO(c,TROU,'bleu'); const u=passe(T,tFin,tGros-.05), cal=T>=f?1:passe(T,tGros-.25,tGros+.3), x=mel(XO,XF,entreE(T,tFin,tGros-.05)); for(const i of [0,2]) blocPO(c,BL[i][1],BL[i][0]);
       mamanOurs(c,905,YT,{derriere:cal>.02,content:cal>.6,bras:[mel(-62,-196,cal),mel(-60,-112,cal)]}); petitOurs(c,x+3*cal*Math.sin(T*3),YT,{ph:u>0&&u<1?(T-tFin)*9:null,content:cal>.6});
@@ -86,7 +86,7 @@ FILMS['forme-assembler']=function(outils){
     const ca=enR?passe(T,tCrt-.75,tCrt-.2):0, cc=enR?passe(T,tFor-.75,tFor-.3):0; c.save(); if(ca>0){ c.globalAlpha=ca; trouPO(c,COPA,{bord:Math.max(lumGF(T,tVid-.7,tVid-.1),lumGF(T,tVid+.15,tVer-.5))}); } if(cc>0){ c.globalAlpha=cc; trouPO(c,COPC); } c.restore();
     if(enR&&T>=t1+.08) pointsPO(c,{...B,t:HL-14,r:(HL-14)/(HH-14)},'#ffffff');
     const lu=i=>enR?0:lumGF(T,noms[i],noms[i]+1.1); blocPO(c,BL[0][1],'blanc',{lueur:enR?lumGF(T,tBla,tCrt-.8):lu(0)}); blocPO(c,BL[2][1],'vert',{lueur:enR?Math.max(lumGF(T,tVer,tVer+.4),lumGF(T,tTri,tFor-.8)):lu(2)}); if(cc>.5) pointsPO(c,COPC,'#ffffff',9);
-    K.pastilles(c,T,0,BL.map(v=>v[1]),O);
+    K.pastilles(c,T,0,BL.map((v,i)=>i===1?{...v[1],x:v[1].x-34}:v[1]),O);
     if(!pose) blocPO(c,F,'bleu',{lueur:lu(1)}); if(enR&&T<tToc+1.3) cordePO(c,540,mel(-60,F.y,passe(T,tCou-1.35,tCou-.35))-passe(T,tToc+.25,tToc+1.2)*(TROU.y+80));
     c.restore(); }
 
@@ -96,7 +96,7 @@ FILMS['forme-assembler']=function(outils){
   miniShortGS(outils,q-.3,`Quel bloc de glace${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const plein=T=>T>=tCam||T<q?GRAND:PETIT;
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,tCam]],f,plein,
-    geste:(P,T,g)=>{ if(T>=tCam){ g.fier(); return true; } if(T>=tBrr-.15&&T<tLe-.2){ /* il a froid : les bras serrés, il tremble */ const v=.02*Math.sin(T*48); P.md.set(.2+v,1.02,.5); P.cd.set(.62,1.0,.2); P.mg.set(-.2+v,.98,.5); P.cg.set(-.62,1.0,.2); P.gesteD='poing'; P.tetZ=v*1.5; P.jaw=.2; return true; } return false; }});
+    geste:(P,T,g)=>{ if(T>=tCam){ g.fier(); return true; } if(T>=tBrr-.15&&T<tLe-.2){ /* il a froid : les moufles serrées sur la poitrine, il tremble */ const v=.02*Math.sin(T*48); P.md.set(.2+v,1.84,.5); P.cd.set(.7,1.36,.2); P.mg.set(-.2+v,1.78,.5); P.cg.set(-.7,1.36,.2); P.gesteD='poing'; P.tetZ=v*1.5; P.jaw=.2; return true; } return false; }});
   return { clips,FIN,titre:'Le pont des ours blancs',ceinture:1,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,tCam,f],question:laQuestion,
     jouer:(P,T,cam)=>{ joue(P,T,cam); if(window.MINI) scene.taille=.485; } };
 };
