@@ -3,9 +3,10 @@
    derrière son bureau ; six livres tombés par terre montent un à un sur l'étagère basse. Question : étagère JAUNE à gauche (bien rangée),
    bleue au milieu (un grand livre au début), rouge à droite (le quatrième trop petit) → la jaune. 12 s de silence. */
 FILMS['longueur-ranger']=function(){
-  const H=[130,185,240,295,350,405], CO=['#e03131','#f08c00','#2f9e44','#1c7ed6','#7048e8','#c2255c'], W=78, PL=760, SX=k=>760+k*120;
+  const H=[130,181,232,283,334,385], CO=['#e03131','#f08c00','#2f9e44','#1c7ed6','#7048e8','#c2255c'], W=78, PL=760, SX=k=>760+k*120;
+  /* relecture 7 : livres un peu moins hauts : l'escalier doré passe sous la planche du fond ; ceux du bas remontent de 10 px */
   /* par terre : [cx, cy, angle] de chaque livre (par taille) ; deux rangs, le second devant */
-  const SOLV=[[1080,965,.04],[790,1030,-.03],[1320,965,-.05],[840,965,.03],[1520,1030,.05],[1120,1030,-.02]];
+  const SOLV=[[1080,965,.04],[790,1020,-.03],[1320,965,-.05],[840,965,.03],[1520,1020,.04],[1120,1020,-.02]];
   const K=kitMS({'00-accroche':12.015,'01-plus-petit':13.437,'02-suite':11.988,'03-escalier':9.172,'04-question':13.308,'04b-reponse':17.695,'05-jeu':15.707},
     {biblio:decorBiblio,maison:decorMaison},{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,pp,su,esc]=K.t;
