@@ -16,7 +16,7 @@ FILMS['forme-pareille']=function(){
   const mj=K.m('04-jeu'), tLivre=mj('livre'), tTourneJ=mj('tournele'), tChangeJ=mj('change'), tBye=mj('bientot');
 
   /* ---------- décors ---------- */
-  function decorChambre(c){ chambreMS(c,{sol:790,fenetre:[620,150,380,290]});
+  function decorChambre(c){ chambreMS(c,{sol:790,fenetre:[592,150,380,290]});
     /* le berceau : montants, barreaux, matelas, couverture */
     c.save(); c.lineJoin='round'; c.fillStyle='#fff'; c.strokeStyle='#b08968'; c.lineWidth=7;
     c.beginPath(); c.roundRect(1180,650,600,40,10); c.fill(); c.stroke(); c.beginPath(); c.roundRect(1180,880,600,36,10); c.fill(); c.stroke();
@@ -52,7 +52,8 @@ FILMS['forme-pareille']=function(){
       if(z>0){ fond.save(); fond.globalAlpha=z; fond.fillStyle='#c08552'; fond.strokeStyle='#6b4226'; fond.lineWidth=7;
         for(const x of [800,1660]){ fond.beginPath(); fond.roundRect(x,870,36,120,8); fond.fill(); fond.stroke(); }
         fond.beginPath(); fond.roundRect(760,840,960,40,10); fond.fill(); fond.stroke();
-        const PX=1324, PY=836, cx=PX+(-144*Math.cos(a)+176*Math.sin(a)), cy=PY+(-144*Math.sin(a)-176*Math.cos(a));
+        /* relecture 6 : son point le plus bas (coins arrondis de la page et de la couverture, trait compris) est calculé à chaque angle : il touche toujours la table */
+        const PX=1324, bas=Math.max(...[[-52,-64],[-60,-72]].flatMap(([u,v])=>[[u+8,v+8],[u+104,v+8],[u+8,v+128],[u+104,v+128]]).map(([u,v])=>(u*2.4-144)*Math.sin(a)+(v*2.4-176)*Math.cos(a)+10.5*2.4)), PY=837-bas, cx=PX+(-144*Math.cos(a)+176*Math.sin(a)), cy=PY+(-144*Math.sin(a)-176*Math.cos(a));
         if(l>0) lueurMS(fond,cx,cy,260,280,l); fond.translate(PX,PY); fond.rotate(a); fond.translate(-144,-176); livreMA(fond,0,0,2.4,'#1c7ed6'); fond.restore(); }
       K.nuit(T); return; }
     if(T<car){ K.debut('chambre');
@@ -78,7 +79,7 @@ FILMS['forme-pareille']=function(){
     /* le triangle vert de Ti Margo, en haut */
     const lv=!R?luMS(T,tVerteQ-.3,tVerteQ+1.6)*.8:0; forme(fond,...VERT,3,260,0,'vert',{l:lv});
     /* le triangle orange : pointe en bas sur sa carte ; à la réponse, il tourne et vient recouvrir le vert */
-    { const u=R?douxE(entreE(T,tTourneR-.2,tTourneR+1.8)):0, x=CX[2]+(VERT[0]-CX[2])*u, y=CY+20+(VERT[1]-CY-20)*u-Math.sin(Math.PI*u)*80, a=Math.PI*(1-u);
+    { const u=R?douxE(entreE(T,tTourneR-.2,tTourneR+1.8)):0, x=CX[2]+(VERT[0]-CX[2])*u, y=CY-30+(VERT[1]-CY+30)*u-Math.sin(Math.PI*u)*80, a=Math.PI*(1-u);
       const cot=R?[0,1,2].map(()=>luMS(T,tCotesR-.3,tFormeR+1.2)*.85):[], po=R?luMS(T,tPointesR-.3,tFormeR+1.2):0;
       forme(dev,x,y,3,260,a,'orange',{l:R?Math.max(luMS(T,tCelleci-.3,tTourneR)*.7,luMS(T,tFormeR-.3)*.6):0,cotes:cot,pointes:po,alpha:u>=1?.88:1}); }
     K.nuit(T); }
