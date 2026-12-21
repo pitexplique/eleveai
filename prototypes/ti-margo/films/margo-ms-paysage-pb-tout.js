@@ -99,7 +99,7 @@ FILMS['pb-tout']=function(){
       for(const [t,k] of [[tE5,4],[tE6,5]]) if(T>=t-.2&&T<t+1) mainMA(dev,SX[k]+30,SY[k]-10,1,1);
       /* la carte de la main : 4, puis 5, puis 6 */
       const n=T<quatre?0:(T<ajout?nb(T,c1):(T<tE5-.1?4:(T<tE6-.1?5:6)));
-      carteMain(dev,n,Math.max(luMS(T,t4-.3,t4+1.2),luMS(T,tQuatre2-.3,tQuatre2+1),luMS(T,t5-.3,t5+1.2),luMS(T,t6-.3,t6+1.2),luMS(T,tTout2-.4)));
+      if(!window.MINI) carteMain(dev,n,Math.max(luMS(T,t4-.3,t4+1.2),luMS(T,tQuatre2-.3,tQuatre2+1),luMS(T,t5-.3,t5+1.2),luMS(T,t6-.3,t6+1.2),luMS(T,tTout2-.4)));
       if(T<acc+4) ceintureMS(fond,1700,250,.7);
       K.nuit(T); return; }
     /* la question : le grand panier, trois pommes dedans, deux tenues au-dessus */
