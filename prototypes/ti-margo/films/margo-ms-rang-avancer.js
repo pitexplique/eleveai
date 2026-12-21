@@ -2,7 +2,8 @@
    Six cerceaux (rouge, orange, jaune, vert, bleu, violet) ; Ti Margo saute lui-même : rouge + 2 = jaune.
    Question : « recule de deux » depuis le jaune ; ROUGE à gauche, orange au milieu, bleu à droite → le rouge. 12 s de silence. */
 FILMS['rang-avancer']=function(outils){
-  const HX=[150,318,486,654,822,990], HY=1650, LEVE=13, TM=.75,   /* relecture 4 : Ti Margo un peu plus petit (0,75) et pieds rapprochés pendant les cerceaux : ses pieds ne touchent plus les cerceaux voisins ; bras jamais coupé, bas des cerceaux dans la zone sûre */
+  /* relecture 6 : les cerceaux un peu plus à droite, le poing gauche de Ti Margo n'est plus au bord */
+  const HX=[195,357,519,681,843,1005], HY=1650, LEVE=13, TM=.73,   /* relecture 4 : Ti Margo un peu plus petit (0,75) et pieds rapprochés pendant les cerceaux : ses pieds ne touchent plus les cerceaux voisins ; bras jamais coupé, bas des cerceaux dans la zone sûre */
     COUL=['#e03131','#f76707','#fab005','#2f9e44','#1c7ed6','#7950f2'];
   const DUR={'00-accroche':16.437,'01-question':10.326,'01b-reponse':9.195,'02-jeu':13.665};
   const K=kitMSv(outils,DUR,{decor}), {fond,dev,m}=K, [acc,q,r,jeu]=K.t;
@@ -17,7 +18,7 @@ FILMS['rang-avancer']=function(outils){
     c.fillStyle='#ffe8cc'; c.strokeStyle='#c08552'; c.lineWidth=6; c.fillRect(80,380,640,320); c.strokeRect(80,380,640,320);
     c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(50,386); c.lineTo(400,250); c.lineTo(750,386); c.closePath(); c.fill();
     c.fillStyle='#d0ebff'; c.strokeStyle='#c08552'; for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(120+k*150,440,100,100,10); c.fill(); c.stroke(); }
-    c.fillStyle='#8d5524'; c.fillRect(920,420,30,280); c.fillStyle='#40c057'; for(const [a,b,rr] of [[935,370,100],[870,430,70],[1000,430,70]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
+    c.fillStyle='#8d5524'; c.fillRect(900,420,30,280); c.fillStyle='#40c057'; for(const [a,b,rr] of [[915,370,96],[852,430,66],[978,430,66]]){ c.beginPath(); c.arc(a,b,rr,0,7); c.fill(); }
     const h=c.createLinearGradient(0,700,0,1920); h.addColorStop(0,'#dee2e6'); h.addColorStop(1,'#ced4da'); c.fillStyle=h; c.fillRect(0,700,1080,1220);
     c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=10; c.beginPath(); c.moveTo(0,800); c.lineTo(1080,800); c.stroke(); }
   /* un cerceau posé par terre */
@@ -47,8 +48,8 @@ FILMS['rang-avancer']=function(outils){
     if(T<tCerceaux+2) ceintureMS(fond,540,900,.7);
     K.nuit(T); }
 
-  miniMSv(tJaune0+.5,'J\'avance de <span style="color:#e8590c">deux</span> !',{y:830,fs:80,x:90,w:900});
-  { const mm=window.tiMargoMiniature; window.tiMargoMiniature=()=>{ mm(); for(const d of document.querySelectorAll('div.cv')) if(d.textContent.startsWith('Moyenne section')) d.style.top='975px'; }; }   /* titre et bandeau dans la cour vide (relecture 4 : en haut, ils couvraient le toit et l'arbre ; en bas, les cerceaux) */
+  miniMSv(tJaune0+.5,'J\'avance de <span style="color:#e8590c">deux</span> !',{y:825,fs:80,x:90,w:900});
+  { const mm=window.tiMargoMiniature; window.tiMargoMiniature=()=>{ mm(); for(const d of document.querySelectorAll('div.cv')) if(d.textContent.startsWith('Moyenne section')) d.style.top='1000px'; }; }   /* titre et bandeau dans la cour vide (relecture 4 : en haut, ils couvraient le toit et l'arbre ; en bas, les cerceaux) */
   const f=K.film({ titre:'Les cerceaux', cuts:[q,jeu],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMSv(cam); mainD.g.scale.setScalar(1); const o=ouEst(T), dans=T<jeu; placerV(dans?o.p:540,.15); scene.y=dans?H_V(o.h+LEVE):0; scene.taille=dans?TM:.85; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.4);
