@@ -64,16 +64,16 @@ FILMS['partage']=function(outils){
     c.strokeStyle='#495057'; c.lineWidth=2.5; for(const g of [-1,1]) for(const a of [-.12,.12]){ c.beginPath(); c.moveTo(g*22,16); c.lineTo(g*60,16+a*90); c.stroke(); }
     c.restore(); c.lineCap='butt'; c.restore(); }
   /* un biscuit en os ; (x, y) = le milieu */
-  function osPT(c,x,y,L=64,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); haloCT(c,x,y,L*.78,L*.56,lueur); c.save(); c.translate(x,y); c.scale(k*L/64,k*L/64);
+  function osPT(c,x,y,L=64,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); if(lueur>0){ /* le halo suit l'os, à peine plus grand que lui */ const w=L*.52*k+6, h=L*.31*k+6; c.fillStyle=`rgba(255,212,59,${.75*Math.min(1,lueur)})`; c.beginPath(); c.roundRect(x-w,y-h,2*w,2*h,h*.8); c.fill(); } c.save(); c.translate(x,y); c.scale(k*L/64,k*L/64);
     c.fillStyle='#f3d9a4'; c.strokeStyle='#a0622d'; c.lineWidth=4; c.beginPath(); for(const [a,b] of [[-24,-9],[-24,9],[24,-9],[24,9]]){ c.moveTo(a+11,b); c.arc(a,b,11,0,7); } c.fill(); c.stroke();
     c.beginPath(); c.rect(-25,-9,50,18); c.fill(); c.beginPath(); c.moveTo(-17,-9); c.lineTo(17,-9); c.moveTo(-17,9); c.lineTo(17,9); c.stroke(); c.restore(); }
   /* une balle rouge à bande blanche */
-  function ballePT(c,x,y,r=28,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); r*=k; haloCT(c,x,y,r*1.55,r*1.55,lueur);
+  function ballePT(c,x,y,r=28,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); r*=k; haloCT(c,x,y,r+9,r+9,lueur*1.4);
     c.fillStyle='#fa5252'; c.strokeStyle='#a61e4d'; c.lineWidth=4; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
     c.save(); c.beginPath(); c.arc(x,y,r-2,0,7); c.clip(); c.strokeStyle='#fff'; c.lineWidth=r*.3; c.beginPath(); c.arc(x-r*1.5,y+r*.3,r*1.6,-.7,.55); c.stroke(); c.restore();
     c.fillStyle='rgba(255,255,255,.55)'; c.beginPath(); c.arc(x+r*.35,y-r*.4,r*.18,0,7); c.fill(); }
   /* un petit biscuit en poisson (tête à gauche) */
-  function poissonPT(c,x,y,L=66,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); haloCT(c,x,y,L*.7,L*.5,lueur); c.save(); c.translate(x,y); c.scale(k*L/66,k*L/66);
+  function poissonPT(c,x,y,L=66,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.min(1.15,z); haloCT(c,x,y,L*.68,L*.46,lueur*1.3); c.save(); c.translate(x,y); c.scale(k*L/66,k*L/66);
     c.fillStyle='#e8a15c'; c.strokeStyle='#a0522d'; c.lineWidth=4; c.lineJoin='round'; c.beginPath(); c.moveTo(18,0); c.lineTo(34,-15); c.lineTo(34,15); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(-32,0); c.quadraticCurveTo(-4,-26,22,0); c.quadraticCurveTo(-4,26,-32,0); c.closePath(); c.fill(); c.stroke();
     c.strokeStyle='rgba(160,82,45,.6)'; c.lineWidth=3; for(const a of [0,9]){ c.beginPath(); c.arc(-4+a,0,9,-1,1); c.stroke(); } c.fillStyle='#212529'; c.beginPath(); c.arc(-19,-4,3.6,0,7); c.fill(); c.restore(); }
@@ -97,56 +97,63 @@ FILMS['partage']=function(outils){
   const MX0=430, MX1=720, YH=372, YL=476;
   function meublePT(c){ c.fillStyle='#c08550'; c.strokeStyle='#7c4a1e'; c.lineWidth=4; for(const x of [MX0,MX1-20]){ c.beginPath(); c.roundRect(x,YH-6,20,650-YH+6,4); c.fill(); c.stroke(); } for(const y of [YH,YL]){ c.beginPath(); c.roundRect(MX0-14,y,MX1-MX0+28,18,5); c.fill(); c.stroke(); } }
   /* les places sur le meuble : 3 en haut puis le reste en bas (ou 4 et 4) */
-  const placeMeuble=(n,h)=>{ if(n===6) return i=>i<2?[(MX0+MX1)/2+(i?115:-115),YH-h]:[(MX0+MX1)/2+(i-3.5)*70,YL-h]; const haut=n>6?4:3, e=n>6?70:96; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
+  const placeMeuble=(n,h)=>{ if(n<=6) return i=>i<2?[(MX0+MX1)/2+(i?110:-110),YH-h]:[(MX0+MX1)/2+(i-2-(n-3)/2)*(n===6?70:88),YL-h]; const haut=n>6?4:3, e=n>6?70:96; return i=>{ const bas=i>=haut, k=bas?i-haut:i, m=bas?n-haut:haut; return [(MX0+MX1)/2+(k-(m-1)/2)*e,(bas?YL:YH)-h]; }; };
   /* une rangée devant un animal : j = la place */
   const rang=(X,y,e)=>j=>[X+(j-1.5)*e,y];
 
   /* F = tout le tableau : les chiots de chaque côté du meuble ; Q1, Q2 = la caméra proche (x de -95 à 720, y jusqu'à 690) */
-  const XB=-22, YCH=560, SCH=1.35, YR=650, YE=176, XF=[225,925], DIRF=[1,-1], XQ=[110,500], XK=[10,215,420], CHAT=['roux','gris','noir'], YQ=600, SQ=1.2, YRQ=648;
+  const XB=-22, YCH=560, SCH=1.35, YR=650, YE=176, XF=[225,925], DIRF=[1,-1], XQ=[110,500], XK=[10,215,420], CHAT=['roux','gris','noir'], YQ=600, SQ=1.02, YRQ=658;
   const stockF=(n,xc,e=80,h=20)=>i=>[xc+((n-1-i)-(n-1)/2)*e,YE-h];
   /* donner un par un : l'objet i part de stock(i), arrive à place(r, j) au mot « toi » numéro i ; R = le nombre d'animaux */
-  const posDon=(T,i,TOI,R,stock,place,lev=110)=>{ let [x,y]=stock(i); if(i>=TOI.length) return [x,y]; const u=douxE(entreE(T,TOI[i]-.75,TOI[i]-.05)), [x1,y1]=place(i%R,Math.floor(i/R)); return [x+(x1-x)*u,y+(y1-y)*u-Math.sin(Math.PI*u)*lev]; };
+  const posDon=(T,i,TOI,R,stock,place,lev=110,ret=0)=>{ /* ret : il descend d'abord devant l'étagère, puis va de côté (il ne passe pas sur le suivant) */ let [x,y]=stock(i); if(i>=TOI.length) return [x,y]; const u=douxE(entreE(T,TOI[i]-.75,TOI[i]-.05)), [x1,y1]=place(i%R,Math.floor(i/R)); return [x+(x1-x)*(ret?douxE(Math.max(0,(u-ret)/(1-ret))):u),y+(y1-y)*u-Math.sin(Math.PI*u)*lev]; };
+  /* donner pendant une question (caméra proche) : l'objet descend de l'étagère, passe dans l'espace libre à côté de l'animal (jamais sur un visage), puis glisse devant lui */
+  const surLigne=(P,u)=>{ const d=[]; let L=0; for(let k=1;k<P.length;k++){ d.push(Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1])); L+=d[k-1]; } let r=douxE(u)*L; for(let k=0;k<d.length;k++){ if(r<=d[k]||k===d.length-1){ const v=d[k]?Math.min(1,r/d[k]):1; return [P[k][0]+(P[k+1][0]-P[k][0])*v,P[k][1]+(P[k+1][1]-P[k][1])*v]; } r-=d[k]; } };
+  const donner=(T,i,TOI,R,stock,place,voie)=>{ const [x,y]=stock(i); if(i>=TOI.length) return [x,y]; const r=i%R, [x1,y1]=place(r,Math.floor(i/R)), v=voie(r); return surLigne([[x,y],[x,248],[v,300],[v,y1],[x1,y1]],entreE(T,TOI[i]-.85,TOI[i]-.05)); };
   const chiotsF=(c,T,o={})=>{ for(let r=0;r<2;r++){ coussinPT(c,XF[r],YCH-4,270,'#ffd8a8'); chiotPT(c,XF[r],YCH,SCH,['marron','blanc'][r],{T,dir:DIRF[r],...(o[r]||{})}); } };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ cabinetPT(c); /* trois dessins : on donne un par un ; autant chacun ; le reste seul dans une main */
-      const P=[[30,ap-.2],[363,tChacunA-.3],[696,tEtA-.2]];
-      P.forEach(([x0,t],k)=>{ if(T<t) return; const l=k===0&&T>=tDonneA-.2&&T<tChacunA+.4||k===2&&T>=tArreteA-.2; if(l){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0-12,58,354,624,34); c.fill(); }
-        c.fillStyle='#fff'; c.strokeStyle='#38d9a9'; c.lineWidth=8; c.beginPath(); c.roundRect(x0,70,330,600,28); c.fill(); c.stroke(); });
-      { const x0=P[0][0], T1=[0,1].map(k=>tDonneA+.3+k*.6), n=nbDitGS(T,T1.map(t=>t-.75)), ox=x0+165, oy=74+72, st=()=>[ox,oy], pl=(r,j)=>[x0+(r?245:85),630]; c.save(); c.translate(ox,74); c.rotate(Math.PI); mainLeveeE(c,0,0,1,5,'#fff'); c.restore();
-        chiotPT(c,x0+85,575,.8,'marron',{T,regard:1}); chiotPT(c,x0+245,575,.8,'blanc',{T,dir:-1,regard:-1});
-        for(let i=0;i<3;i++){ if(i<n){ const [x,y]=posDon(T,i,T1,2,st,pl,40); osPT(c,x,y,80); } else if(i===n) osPT(c,ox,oy,80); } }
-      if(T>=P[1][1]){ const x0=P[1][0], l=T>=tChacunA&&T<tEtA?.8:0; chiotPT(c,x0+85,565,.8,'marron',{T,content:1}); chiotPT(c,x0+245,565,.8,'blanc',{T,dir:-1,content:1});
-        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?245:85)+(j<2?(j?30:-30):0),j<2?636:592,17,{lueur:l}); }
-      if(T>=P[2][1]){ const x0=P[2][0], [ox,oy]=mainTientPT(c,x0+165,664,1.45,'#fff'); osPT(c,ox,oy,96,{lueur:T>=tArreteA?.9:0}); }
+      const P=[[0,ap-.2],[363,tChacunA-.3],[726,tEtA-.2]];
+      P.forEach(([x0,t],k)=>{ if(T<t) return; const l=k===0&&T>=tDonneA-.2&&T<tChacunA+.4||k===2&&T>=tArreteA-.2; if(l){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0-13,57,356,626,36); c.fill(); }
+        c.fillStyle='#fff'; c.strokeStyle='#38d9a9'; c.lineWidth=8; c.beginPath(); c.roundRect(x0,70,330,600,28); c.fill(); c.save(); c.clip(); c.fillStyle='#e9ecef'; c.fillRect(x0,470,330,200); c.restore(); c.beginPath(); c.roundRect(x0,70,330,600,28); c.stroke(); });
+      const carteChiots=(x0,yBas,o)=>{ chiotPT(c,x0+68,yBas,.68,'marron',{T,...o}); chiotPT(c,x0+262,yBas,.68,'blanc',{T,dir:-1,...o}); };
+      { /* Maud entière, au fond, donne un par un : l'os passe devant sa blouse, descend entre les chiots, puis glisse devant le sien */
+        const x0=P[0][0], T1=[0,1].map(k=>tDonneA+.3+k*.9), xM=x0+165, yM=500, [mx,my]=maudPT(c,xM,yM,.9,1), ox=mx, oy=my-14;
+        carteChiots(x0,585,{});
+        const via=[[ox,oy],[xM,oy+90],[xM,628]], pas=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+        for(let i=0;i<3;i++){ const u=i<2?entreE(T,T1[i]-.8,T1[i]):0, but=[x0+(i?262:68),628]; if(i>0&&T<T1[i-1]-.25) continue;
+          const [x,y]=u<.25?pas(via[0],via[1],douxE(u/.25)):u<.7?pas(via[1],via[2],(u-.25)/.45):pas(via[2],but,douxE((u-.7)/.3)); osPT(c,x,y,64); } }
+      if(T>=P[1][1]){ const x0=P[1][0], l=T>=tChacunA&&T<tEtA?.8:0; carteChiots(x0,540,{content:1});
+        for(let r=0;r<2;r++) for(let j=0;j<3;j++) ballePT(c,x0+(r?262:68)+(j<2?(j?30:-30):0),j<2?636:582,17,{lueur:l}); }
+      if(T>=P[2][1]){ /* Maud s'arrête : le biscuit de trop reste seul dans sa main */ const x0=P[2][0], [mx,my]=maudPT(c,x0+196,648,1.2,.75); osPT(c,mx-8,my-20,88,{lueur:T>=tArreteA?.9:0}); }
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2, st=stockF(7,334,84,16), pl=(r,j)=>[XK[r]+(j-.5)*100,YRQ]; cabinetPT(c); etagerePT(c,-70,664,YE);
       const tAll=Math.max(q2+.3,tSeptQ-1.4); for(let r=0;r<3;r++){ coussinPT(c,XK[r],YQ-4,180,'#ffd8a8'); chatonPT(c,XK[r],YQ,1.02,CHAT[r],{T,content:enR&&T>=tDeuxR2?1:0,lueur:!enR?(T>=tTroisQ2+r*.25&&T<tChatons+1.4?.8:0):(T>=tTroisR2&&T<tDeuxR2-.2?.7:0),regard:enR&&T>=tReste2?1:0}); }
       const lev=enR&&T>=tReste2-.9&&T<tChacunR2+.4, [ax,ay]=maudPT(c,646,678,.88,lev?.75:0); let hx=ax, hy=ay-16;
-      for(let i=0;i<7;i++){ const t=tAll+i*.12; if(T<t) continue; let [x,y]=enR?posDon(T,i,TOIR2,3,st,pl):st(i);
+      for(let i=0;i<7;i++){ const t=tAll+i*.12; if(T<t) continue; let [x,y]=enR?donner(T,i,TOIR2,3,st,pl,r=>[92,297,500][r]):st(i);
         if(i===6&&enR){ const u=douxE(entreE(T,tReste2-.9,tReste2-.1)), v=douxE(entreE(T,tChacunR2+.2,tChacunR2+1.1)); x+=(hx-x)*u; y+=(hy-y)*u-Math.sin(Math.PI*u)*80; x+=(XB-x)*v; y+=(YE-34-y)*v-Math.sin(Math.PI*v)*140; }
         const l=enR?(i===6&&T>=tReste2-.1&&T<tDeuxR2-.2?.9:i<6&&T>=tDeuxR2&&T<tChacunR2?.8:0):0; poissonPT(c,x,y,64,{z:enR?1:zoom(T,t,.4),lueur:l}); }
       bocalPT(c,XB,YE);
-      if(!enR&&T>=tSeptQ) bulleNbGS(c,334,84,7,{r:52,z:zoom(T,tSeptQ,.4)}); if(!enR&&T>=tCombien2) demandeCT(c,600,86,54,zoom(T,tCombien2,.4));
+      if(!enR&&T>=tSeptQ) bulleNbGS(c,334,68,7,{r:46,z:Math.min(1.06,zoom(T,tSeptQ,.4))}); if(!enR&&T>=tCombien2) demandeCT(c,686,80,50,Math.min(1.06,zoom(T,tCombien2,.4)));
       if(enR&&T>=tUnR2&&T<tDeuxR2-.2) bulleNbGS(c,536,312,1,{r:46,z:zoom(T,tUnR2,.4),lueur:1});
-      if(enR&&T>=tDeuxR2) for(let r=0;r<3;r++) bulleNbGS(c,XK[r],292,2,{r:44,z:zoom(T,tDeuxR2,.4)});
+      if(enR&&T>=tDeuxR2&&T<tChacunR2) for(let r=0;r<3;r++) bulleNbGS(c,XK[r],292,2,{r:44,z:zoom(T,tDeuxR2,.4)});
       tab.maj(); return; }
-    if(T>=q1&&T<s4){ const enR=T>=r1, st=stockF(8,290,80), pl=(r,j)=>rang(XQ[r],YRQ,88)(j); cabinetPT(c); etagerePT(c,-70,650,YE);
-      for(let r=0;r<2;r++){ coussinPT(c,XQ[r],YQ-4,240,'#ffd8a8'); chiotPT(c,XQ[r],YQ,SQ,['marron','blanc'][r],{T,dir:r?-1:1,content:enR&&T>=tQuatreR?1:0,lueur:!enR&&T>=tChiotsQ-.2&&T<tAutantQ+1?.6:0}); }
+    if(T>=q1&&T<s4){ const enR=T>=r1, st=stockF(8,270,80), pl=(r,j)=>rang(XQ[r],YRQ,88)(j); cabinetPT(c); etagerePT(c,-70,650,YE);
+      for(let r=0;r<2;r++){ coussinPT(c,XQ[r],YQ-4,214,'#ffd8a8'); chiotPT(c,XQ[r],YQ,SQ,['marron','blanc'][r],{T,dir:r?-1:1,content:enR&&T>=tQuatreR?1:0,lueur:!enR&&T>=tChiotsQ-.2&&T<tAutantQ+1?.6:0}); }
       const tAll=Math.max(q1+.3,tHuitQ-1.4);
-      for(let i=0;i<8;i++){ const t=tAll+i*.12; if(T<t) continue; const [x,y]=enR?posDon(T,i,TOIR1,2,st,pl):st(i), j=Math.floor(i/2);
+      for(let i=0;i<8;i++){ const t=tAll+i*.12; if(T<t) continue; const [x,y]=enR?donner(T,i,TOIR1,2,st,(r,j)=>pl(r,r?3-j:j),r=>r?322:296):st(i), j=Math.floor(i/2);
         const l=!enR?0:T>=tDeuxR?(j===3?1:0):T>=tTroisR?(j<3?.7:0):T>=tHuitR?.7:0; osPT(c,x,y,58,{z:enR?1:zoom(T,t,.4),lueur:l}); }
-      if(!enR&&T>=tHuitQ) bulleNbGS(c,290,84,8,{r:52,z:zoom(T,tHuitQ,.4)}); if(!enR&&T>=tCombien1) demandeCT(c,650,86,54,zoom(T,tCombien1,.4));
-      if(enR&&T>=tQuatreR){ const n=T>=tTroisR?3:4, tz=T>=tTroisR?tTroisR:tQuatreR; if(T<tHuitR||T>=tTroisR) for(let r=0;r<2;r++) bulleNbGS(c,XQ[r],224,n,{r:42,z:zoom(T,tz,.4)}); }
-      if(enR&&T>=tHuitR&&T<tTroisR) bulleNbGS(c,290,84,8,{r:52,z:zoom(T,tHuitR,.4),lueur:1});
-      if(enR&&T>=tDeuxR) bulleNbGS(c,290,84,2,{r:52,z:zoom(T,tDeuxR,.4),lueur:1});
+      if(!enR&&T>=tHuitQ) bulleNbGS(c,270,66,8,{r:45,z:Math.min(1.06,zoom(T,tHuitQ,.4))}); if(!enR&&T>=tCombien1) demandeCT(c,656,84,52,Math.min(1.06,zoom(T,tCombien1,.4)));
+      if(enR&&T>=tQuatreR){ const n=T>=tTroisR?3:4, tz=T>=tTroisR?tTroisR:tQuatreR; if(T<tHuitR||T>=tTroisR) for(let r=0;r<2;r++) bulleNbGS(c,XQ[r],260,n,{r:47,z:zoom(T,tz,.4)}); }
+      if(enR&&T>=tHuitR&&T<tTroisR) bulleNbGS(c,290,86,8,{r:52,z:Math.min(1.06,zoom(T,tHuitR,.4)),lueur:1});
+      if(enR&&T>=tDeuxR) bulleNbGS(c,290,86,2,{r:52,z:Math.min(1.06,zoom(T,tDeuxR,.4)),lueur:1});
       tab.maj(); return; }
     /* tout le tableau : Maud derrière le meuble, un chiot de chaque côté */
     cabinetPT(c);
-    if(T>=s4){ const st0=placeMeuble(5,20), st=i=>st0([0,2,3,4,1][i]), pl=(r,j)=>[XF[r]+(j-.5)*124,YR], lev=T>=tReste4-.9, voit=T>=tOh;
+    if(T>=s4){ const st0=placeMeuble(5,20), st=i=>st0([2,1,3,4,0][i]), pl=(r,j)=>[XF[r]+(j-.5)*124,YR], lev=T>=tReste4-.9, voit=T>=tOh;
       let [hx,hy]=maudPT(c,575,650,1.15,lev?1.2:0); hy-=22; meublePT(c);
       chiotsF(c,T,{0:{regard:T>=tReste4-.4?1:0,content:!voit&&T>=TOI4[0]},1:{regard:T>=tReste4-.4?-1:0,content:!voit&&T>=TOI4[1]}});
-      for(let i=0;i<5;i++){ const t=s4+.3+i*.12; if(T<t) continue; let [x,y]=posDon(T,i,TOI4,2,st,pl,150);
+      for(let i=0;i<5;i++){ const t=s4+.3+i*.12; if(T<t) continue; let [x,y]=posDon(T,i,TOI4,2,st,pl,90);
         if(i===4){ const u=douxE(entreE(T,tReste4-.9,tReste4-.1)); x+=(hx-x)*u; y+=(hy-y)*u-Math.sin(Math.PI*u)*80; }
         osPT(c,x,y,64+28*Math.max(0,Math.min(1,i===4?douxE(entreE(T,tReste4-.9,tReste4-.1)):(y-480)/150)),{z:zoom(T,t,.4),lueur:i===4&&T>=tOh-.1?.9:0}); }
       if(T>=tCinq&&T<TOI4[0]-.8) bulleNbGS(c,575,74,5,{r:50,z:zoom(T,tCinq,.4)});
@@ -158,22 +165,22 @@ FILMS['partage']=function(outils){
       chiotsF(c,T,{0:{content:T>=tMieux-.3?1:0},1:{content:T>=tMieux-.3?1:0}});
       if(T>=tJouets-.1) ballePT(c,520,YH-30,30,{z:zoom(T,tJouets-.1,.4)}); if(T>=tBisc0-.1) osPT(c,630,YH-20,70,{z:zoom(T,tBisc0-.1,.4)});
       tab.maj(); return; }
-    const st0=placeMeuble(6,30), st=i=>st0([0,1,2,5,3,4][i]), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
+    const st0=placeMeuble(6,28), st=i=>st0([0,1,2,5,3,4][i]), pl=(r,j)=>[XF[r]+(j-1)*80,YR];
     if(T<s2){ chiotsF(c,T,{0:{content:T>=TOI1[0],lueur:lumC()},1:{content:T>=TOI1[1],lueur:lumC()}});
-      for(let i=0;i<6;i++){ const [x,y]=posDon(T,i,TOI1,2,st,pl,100); ballePT(c,x,y,30,{lueur:T>=tTrois1-.1?.6:0}); }
-      if(T>=tSix&&T<TOI1[0]-.8) bulleNbGS(c,575,120,6,{r:56,z:zoom(T,tSix,.4)});
-      if(T>=tTrois1) for(let r=0;r<2;r++) bulleNbGS(c,XF[r],140,3,{r:54,z:zoom(T,tTrois1,.4)});
+      for(let i=0;i<6;i++){ const [x,y]=posDon(T,i,TOI1,2,st,pl,100); ballePT(c,x,y,27,{lueur:T>=tTrois1-.1?.6:0}); }
+      if(T>=tSix&&T<TOI1[0]-.8) bulleNbGS(c,575,96,6,{r:55,z:Math.min(1.06,zoom(T,tSix,.4))});
+      if(T>=tTrois1) for(let r=0;r<2;r++) bulleNbGS(c,XF[r],140,3,{r:54,z:Math.min(1.06,zoom(T,tTrois1,.4))});
       tab.maj(); return; }
     /* 02 : quatre pour le marron, deux pour le blanc qui boude ; puis une balle repasse au blanc */
     { const va=douxE(entreE(T,s2+.1,s2+.8)), re=douxE(entreE(T,tPartager,tMeme-.1)), boude=T>=tBlanc2-.3&&T<tMeme;
       chiotsF(c,T,{0:{content:1,lueur:lumC()},1:{content:T>=tMeme,boude,lueur:lumC()}});
-      const w=va*(1-re), XM0=j=>XF[0]+(j-1-.5*w)*80, XB1=j=>XF[1]+(j-1+.5*w)*80;
-      for(let j=0;j<3;j++) ballePT(c,XM0(j),YR,30,{lueur:lumC()}); for(let j=0;j<2;j++) ballePT(c,XB1(j),YR,30,{lueur:lumC()});
-      /* la balle qui voyage : de la 3e place du blanc à la 4e du marron, puis retour, par-dessus Maud */
-      const ax=XF[1]+80, bx=XM0(3), x=ax+(bx-ax)*w, y=YR-Math.sin(Math.PI*w)*600;
-      ballePT(c,x,y,30,{lueur:lumC()});
-      if(T>=tQuatre2&&T<tPartager) bulleNbGS(c,XF[0],140,4,{r:54,z:zoom(T,tQuatre2,.4)}); if(T>=tDeux2&&T<tPartager) bulleNbGS(c,XF[1],140,2,{r:54,z:zoom(T,tDeux2,.4)});
-      if(T>=tJuste-.1&&T<tPartager+1.2) croixE(c,575,88,96,entreE(T,tJuste-.1,tJuste+.5));
+      const w=va*(1-re), XM0=j=>XF[0]+(j-1-.5*w)*80, XB1=j=>XF[1]+(j-.5*w)*80; /* c'est la balle de gauche du chiot blanc qui roule par terre : elle ne passe sur personne */
+      for(let j=0;j<3;j++) ballePT(c,XM0(j),YR,27,{lueur:lumC()}); for(let j=0;j<2;j++) ballePT(c,XB1(j),YR,27,{lueur:lumC()});
+      /* la balle qui voyage : de la place de gauche du blanc à la 4e du marron, puis retour, en roulant par terre */
+      const ax=XF[1]-80, bx=XM0(3), x=ax+(bx-ax)*w, y=YR;
+      ballePT(c,x,y,27,{lueur:lumC()});
+      if(T>=tQuatre2&&T<tPartager) bulleNbGS(c,XF[0],140,4,{r:54,z:Math.min(1.06,zoom(T,tQuatre2,.4))}); if(T>=tDeux2&&T<tPartager) bulleNbGS(c,XF[1],140,2,{r:54,z:Math.min(1.06,zoom(T,tDeux2,.4))});
+      if(T>=tJuste-.1&&T<tPartager) croixE(c,575,88,96,entreE(T,tJuste-.1,tJuste+.5));
       tab.maj(); }
   }
 
