@@ -7,6 +7,7 @@
    Ceinture jaune. Compte à rebours 10 s. Rien à lire sauf les chiffres. Pendant une question : caméra proche, dessins à gauche de la carte (x < 730).
    ============================================================ */
 FILMS['groupement']=function(outils){
+  const zoomB=(T,t,d)=>Math.min(1.08,zoom(T,t,d)); /* une bulle grossit à peine : sa lueur ne mord ni sur le bord ni sur un objet */
   const NBSP=' ';
   const DUR={'00-accroche':14.985,'01-chaque':18.9,'02-piege':11.795,'03-question':19.94,'03b-reponse':18.815,'04-question':18.945,'04b-reponse':22.98,'05-appris':9.275,'06-abonne':6.1};
   const K=kitCT(outils,DUR,{'00-accroche':1.1,'01-chaque':1.2,'02-piege':1.4,'03-question':10.4,'03b-reponse':1.4,'04-question':10.4,'04b-reponse':1.4,'05-appris':1.4},true);
@@ -18,7 +19,7 @@ FILMS['groupement']=function(outils){
   const mq1=m('03-question'), t4q=mq1('quatre'), t2q=mq1('deux'), tCombQ1=mq1('Combien'), tCompteQ=mq1('Compte');
   const mr1=m('03b-reponse'), L3=[mr1('Deux'),mr1('deux',2),mr1('deux',3),mr1('deux',4)], N3=[mr1('Deux'),mr1('quatre'),mr1('six'),mr1('huit')], tH2=mr1('Huit',2), tQ4=mr1('quatre',2), tS6=mr1('six',2), tOub=mr1('oublié');
   const mq2=m('04-question'), t10=mq2('dix'), t2m=mq2('deux'), tCombQ2=mq2('Combien'), tMets=mq2('Mets');
-  const mr2=m('04b-reponse'), P4=[mr2('deux'),mr2('deux',2),mr2('deux',4),mr2('deux',5),mr2('deux',6)], C4=[mr2('une'),mr2('deux',3),mr2('trois'),mr2('quatre'),mr2('cinq')], tAvec4=mr2('quatre',2), tReste2=mr2('deux',7), tDeuxF=mr2('deux',8);
+  const mr2=m('04b-reponse'), P4=[mr2('deux'),mr2('deux',2),mr2('deux',4),mr2('deux',5),mr2('deux',6)], C4=[mr2('une'),mr2('deux',3),mr2('trois'),mr2('quatre'),mr2('cinq')], tAvec4=mr2('quatre',2), tReste2=mr2('deux',7), /* chaque paire est arrivée dans sa lampe quand la voix dit le nombre de lampes */ FS=P4.map((t,k)=>Math.min(t+.2,C4[k]-1)), tDeuxF=mr2('deux',8);
   const mA=m('05-appris'), tAutant=mA('autant'), tCompteA=mA('compte'), DA=[mA('deux'),mA('deux',2),mA('deux',3)];
   const finTitre=tSamir2-.3, GRIS='#868e96';
 
@@ -31,8 +32,8 @@ FILMS['groupement']=function(outils){
     if(cuisine){ c.fillStyle=mel('#5c7cfa','#a5d8ff',lum); for(let x=-120;x<820;x+=170){ c.beginPath(); c.roundRect(x,300,150,120,8); c.fill(); } c.fillStyle=mel('#868e96','#f1f3f5',lum); c.fillRect(-200,440,1456,30); }
     c.fillStyle=mel('#5c3a1e','#c0803e',lum); c.fillRect(-200,ySol,1456,700); c.strokeStyle='rgba(0,0,0,.18)'; c.lineWidth=3; for(let y=ySol+40;y<900;y+=46){ c.beginPath(); c.moveTo(-200,y); c.lineTo(1256,y); c.stroke(); } }
   /* une ampoule : (x, y) = le centre du verre, r = le rayon ; en bas = le culot vers le bas (posée) ou vers le haut (dans la lampe) */
-  function ampouleLG(c,x,y,r,{on=0,l=0,culotBas=false,alpha=1,z=1}={}){ if(z<=0||alpha<=0) return; const k=Math.min(1.15,z); c.save(); c.globalAlpha=alpha; c.translate(x,y); c.scale(k,k);
-    haloCT(c,0,0,r*1.8,r*1.8,l); if(on>0){ const g=c.createRadialGradient(0,0,r*.4,0,0,r*3.2); g.addColorStop(0,`rgba(255,236,153,${.85*on})`); g.addColorStop(1,'rgba(255,236,153,0)'); c.fillStyle=g; c.beginPath(); c.arc(0,0,r*3.2,0,7); c.fill(); }
+  function ampouleLG(c,x,y,r,{on=0,l=0,culotBas=false,alpha=1,z=1,hl=1.8}={}){ if(z<=0||alpha<=0) return; const k=Math.min(1.15,z); c.save(); c.globalAlpha=alpha; c.translate(x,y); c.scale(k,k);
+    haloCT(c,0,0,r*hl,r*hl,l); if(on>0){ const g=c.createRadialGradient(0,0,r*.4,0,0,r*2.2); g.addColorStop(0,`rgba(255,236,153,${.85*on})`); g.addColorStop(1,'rgba(255,236,153,0)'); c.fillStyle=g; c.beginPath(); c.arc(0,0,r*2.2,0,7); c.fill(); }
     const sg=culotBas?1:-1; c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=2.5; c.beginPath(); c.rect(-r*.42,sg>0?r*.75:-r*1.35,r*.84,r*.6); c.fill(); c.stroke();
     c.strokeStyle='#868e96'; c.lineWidth=2; for(const d of [.2,.4]){ const yy=sg>0?r*.75+r*d:-r*1.35+r*d; c.beginPath(); c.moveTo(-r*.42,yy); c.lineTo(r*.42,yy); c.stroke(); }
     c.fillStyle=on>0?mel('#f1f3f5','#ffe066',on):'#f1f3f5'; c.strokeStyle=on>0?'#e8a400':'#868e96'; c.lineWidth=3; c.beginPath(); c.arc(0,-sg*r*.1,r,0,7); c.fill(); c.stroke();
@@ -40,7 +41,7 @@ FILMS['groupement']=function(outils){
   /* une lampe au plafond : le fil depuis y0, l'abat-jour en (x, y), deux ampoules dessous ; on = [a, b] (0 → 1), nb = combien d'ampoules */
   function lampeLG(c,x,y0,y,w,{on=[0,0],nb=2,l=0,z=1,coul='#20c997',zb=[1,1]}={}){ if(z<=0) return; const k=Math.min(1.12,z), h=w*.42, r=w*.15;
     c.strokeStyle='#343a40'; c.lineWidth=4; c.beginPath(); c.moveTo(x,y0); c.lineTo(x,y); c.stroke();
-    c.save(); c.translate(x,y); c.scale(k,k); haloCT(c,0,h*.9,w*.75,h*1.6,l);
+    c.save(); c.translate(x,y); c.scale(k,k); haloCT(c,0,h*.9,w*.59,w*.56,l); /* la lueur entoure UNE lampe : jamais sur sa voisine */
     for(let i=0;i<nb;i++) ampouleLG(c,(i?1:-1)*w*.2,h+r*1.25,r,{on:on[i],z:zb[i]});
     c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=4; c.beginPath(); c.moveTo(-w*.18,0); c.lineTo(w*.18,0); c.lineTo(w*.5,h); c.lineTo(-w*.5,h); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.3)'; c.beginPath(); c.moveTo(-w*.12,6); c.lineTo(-w*.04,6); c.lineTo(-w*.22,h-6); c.lineTo(-w*.36,h-6); c.closePath(); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.roundRect(-w*.1,-10,w*.2,12,4); c.fill(); c.restore(); }
@@ -59,49 +60,49 @@ FILMS['groupement']=function(outils){
   const lampeSvgLG=n=>`<svg width="86" height="80" viewBox="0 0 86 80" style="vertical-align:middle"><path d="M43 0 V14" stroke="#343a40" stroke-width="4"/><path d="M33 14 H53 L78 46 H8 Z" fill="#20c997" stroke="#343a40" stroke-width="4"/><circle cx="29" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/><circle cx="57" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/></svg><span style="font-weight:900;margin-left:14px">${n}</span>`;
 
   /* ---------- mise en place ---------- */
-  const X1=i=>170+i*265, Y1=160, W1=240;            /* les trois lampes des scènes */
-  const XQ=i=>14+i*194, YQ=150, WQ=176, CQ=[300,480,76], GQ=[640,500,56];   /* les quatre lampes de la cuisine (question 1) */
-  const XL=i=>-20+i*158, YL=110, WL=140, BX=i=>-66+i*64, YT=580, CL=[945,565,62], GL=[400,330,54], CART=[618,YT,126,150];   /* question 2 */
+  const X1=i=>170+i*265, Y1=160, W1=210;            /* les trois lampes des scènes */
+  const XQ=i=>14+i*202, YQ=138, WQ=160, CQ=[300,562,63], GQ=[560,564,54];   /* les quatre lampes de la cuisine (question 1) */
+  const XL=i=>-18+i*162, YL=110, WL=128, RA=22, BX=i=>-68+i*64.5, YT=580, CL=[945,565,62], GL=[400,330,54], CART=[618,YT,126,150];   /* question 2 */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* trois dessins : deux ampoules entourées ; les lampes qui s'allument une à une ; la pièce toute claire */ pieceLG(c,1);
       const P=[8,363,718], lp=[T>=tAutant-.3&&T<tCompteA-.3,T>=tCompteA-.3&&T<DA[2]+.6,T>=DA[2]+.6];
       P.forEach((x,j)=>{ c.fillStyle=j===2?'#fff3bf':'#fff'; c.strokeStyle=lp[j]?'#fcc419':'#495057'; c.lineWidth=lp[j]?16:6; c.beginPath(); c.roundRect(x,150,330,524,26); c.fill(); c.stroke(); });
-      lampeLG(c,P[0]+165,154,270,220,{on:[0,0]}); if(T>=tAutant-.3){ c.strokeStyle='#e8590c'; c.lineWidth=8; c.beginPath(); c.ellipse(P[0]+165,270+92+40,128,72,0,0,7); c.stroke(); }
-      for(let k=0;k<3;k++){ const u=allume(T,DA[k]); lampeLG(c,P[1]+65+k*100,154,340,96,{on:[u,u],l:T>=DA[k]-.1&&T<DA[k]+.9?.8:0}); }
-      for(let k=0;k<3;k++) lampeLG(c,P[2]+65+k*100,154,230,90,{on:[1,1]}); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(P[2]+165,520,70,0,7); c.fill(); c.fillStyle='#212529'; for(const g of [-1,1]){ c.beginPath(); c.arc(P[2]+165+g*24,505,8,0,7); c.fill(); } c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.arc(P[2]+165,525,30,.3,Math.PI-.3); c.stroke();
+      lampeLG(c,P[0]+165,154,270,220,{on:[0,0]}); if(T>=tAutant-.3){ c.strokeStyle='#e8590c'; c.lineWidth=8; c.beginPath(); c.ellipse(P[0]+165,418,104,49,0,0,7); c.stroke(); }
+      for(let k=0;k<3;k++){ const u=allume(T,DA[k]); lampeLG(c,P[1]+65+k*100,154,340,78,{on:[u,u],l:T>=DA[k]-.1&&T<DA[k]+.9?.8:0}); }
+      for(let k=0;k<3;k++) lampeLG(c,P[2]+65+k*100,154,230,78,{on:[1,1]}); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(P[2]+165,520,70,0,7); c.fill(); c.fillStyle='#212529'; for(const g of [-1,1]){ c.beginPath(); c.arc(P[2]+165+g*24,505,8,0,7); c.fill(); } c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.arc(P[2]+165,525,30,.3,Math.PI-.3); c.stroke();
       c.strokeStyle='#fcc419'; c.lineWidth=8; c.lineCap='round'; for(let k=0;k<12;k++){ const a=k*Math.PI/6; c.beginPath(); c.moveTo(P[2]+165+Math.cos(a)*84,520+Math.sin(a)*84); c.lineTo(P[2]+165+Math.cos(a)*112,520+Math.sin(a)*112); c.stroke(); } c.lineCap='butt';
       tab.maj(); return; }
     if(T>=q2){ const enR=T>=r2, nL=enR?nbDitGS(T,C4):0; pieceLG(c,enR?nL/5:0,{ySol:690}); tableLG(c,-130,820,YT);
       cartonLG(c,CART[0],CART[1],CART[2],CART[3],enR?douxE(entreE(T,r2+.2,r2+1)):0);
       /* les lampes sortent du carton et montent au plafond ; deux ampoules volent dans chacune */
-      for(let k=0;k<5;k++){ if(!enR) break; const t0=P4[k]-.5, u=douxE(entreE(T,t0,t0+.8)); if(u<=0) continue; const x=CART[0]+(XL(k)-CART[0])*u, y=CART[1]-CART[3]*.6+(YL-(CART[1]-CART[3]*.6))*u;
-        const on=T>=C4[k]-.1?allume(T,C4[k]):0, dans=[0,1].map(j=>entreE(T,P4[k]+.2+j*.15,P4[k]+1+j*.15));
+      for(let k=0;k<5;k++){ if(!enR) break; const t0=FS[k]-.7, u=douxE(entreE(T,t0,t0+.8)); if(u<=0) continue; const ux=douxE(entreE(T,t0+.25,t0+.8)), uy=douxE(entreE(T,t0,t0+.65)), x=CART[0]+(XL(k)-CART[0])*ux, y=CART[1]-CART[3]*.6+(YL-(CART[1]-CART[3]*.6))*uy; /* elle sort tout droit du carton, puis glisse : jamais sur les ampoules */
+        const on=T>=C4[k]-.1?allume(T,C4[k]):0, dans=[0,1].map(j=>entreE(T,FS[k]+j*.15,FS[k]+.8+j*.15));
         lampeLG(c,x,u>=1?-20:y-40,y,WL,{on:[on,on],zb:dans.map(v=>v>=1?1:0),l:T>=C4[k]-.1&&T<C4[k]+1?.9:0}); }
-      for(let i=0;i<10;i++){ const k=Math.floor(i/2), j=i%2; let x=BX(i), y=YT-35, v=0;
-        if(enR){ v=douxE(entreE(T,P4[k]+.2+j*.15,P4[k]+1+j*.15)); if(v>=1) continue; const tx=XL(k)+(j?1:-1)*WL*.2, ty=YL+WL*.42+WL*.15*1.25; x+=(tx-x)*v; y+=(ty-y)*v-80*Math.sin(Math.PI*v); }
-        ampouleLG(c,x,y,25,{culotBas:v<.5,l:enR&&T>=P4[k]-.2&&v<1?.8:!enR&&T>=t10-.1&&T<t2m-.3?.6:0,z:enR?1:zoom(T,t10-.6+i*.05,.3)}); }
-      if(enR&&T>=tReste2-.1&&T<tDeuxF-.3) for(const i of [8,9]) ampouleLG(c,BX(i),YT-35,25,{culotBas:true,alpha:.55,l:.9});
-      if(T>=t10) bulleNbGS(c,130,440,10,{r:56,z:zoom(T,t10,.4),coul:'#e8590c'});
-      if(!enR&&T>=tCombQ2) demandeCT(c,CL[0],CL[1],CL[2],zoom(T,tCombQ2,.4));
-      if(nL) bulleNbGS(c,CL[0],CL[1],nL,{r:CL[2],z:zoom(T,C4[nL-1],.4),lueur:nL===5&&T<tAvec4-.3?1:0});
-      if(enR){ if(T>=tDeuxF) bulleNbGS(c,GL[0],GL[1],2,{r:GL[2],z:zoom(T,tDeuxF,.4),coul:GRIS}); else if(T>=tAvec4) bulleNbGS(c,GL[0],GL[1],4,{r:GL[2],z:zoom(T,tAvec4,.4),coul:GRIS}); }
+      for(let i=0;i<10;i++){ const k=Math.floor(i/2), j=i%2; let x=BX(i), y=YT-RA*1.4, v=0;
+        if(enR){ v=douxE(entreE(T,FS[k]+j*.15,FS[k]+.8+j*.15)); if(v>=1) continue; const tx=XL(k)+(j?1:-1)*WL*.2, ty=YL+WL*.42+WL*.15*1.25; x+=(tx-x)*v; y+=(ty-y)*v-80*Math.sin(Math.PI*v); }
+        ampouleLG(c,x,y,RA,{culotBas:v<.5,hl:1.32,l:enR&&T>=FS[k]-.6&&v<=0?.9:!enR&&T>=t10-.1&&T<t2m-.3?.8:0,z:enR?1:Math.min(1,entreE(T,t10-.6+i*.05,t10-.4+i*.05))}); }
+      if(enR&&T>=tReste2-.1&&T<tDeuxF-.3) for(const i of [8,9]) ampouleLG(c,BX(i),YT-RA*1.4,RA,{culotBas:true,alpha:.55,hl:1.32,l:.9});
+      /* la bulle « 10 » s'efface quand les ampoules quittent la table : aucune ne passe derrière elle */ if(T>=t10&&T<FS[0]-.6) bulleNbGS(c,218,436,10,{r:56,z:enR?1-entreE(T,FS[0]-.9,FS[0]-.6):zoomB(T,t10,.4),coul:'#e8590c'});
+      if(!enR&&T>=tCombQ2) demandeCT(c,CL[0],CL[1],CL[2],zoomB(T,tCombQ2,.4));
+      if(nL) bulleNbGS(c,CL[0],CL[1],nL,{r:CL[2],z:zoomB(T,C4[nL-1],.4),lueur:nL===5&&T<tAvec4-.3?1:0});
+      if(enR){ if(T>=tDeuxF) bulleNbGS(c,GL[0],GL[1],2,{r:GL[2],z:zoomB(T,tDeuxF,.4),coul:GRIS}); else if(T>=tAvec4) bulleNbGS(c,GL[0],GL[1],4,{r:GL[2],z:zoomB(T,tAvec4,.4),coul:GRIS}); }
       tab.maj(); return; }
     if(T>=q1){ const enR=T>=r1, nb=enR?nbDitGS(T,N3):0, lit=enR?L3.filter(t=>T>=t-.1).length:0; pieceLG(c,enR?lit/4:0,{cuisine:true});
       for(let k=0;k<4;k++){ const u=enR&&T>=L3[k]-.15?allume(T,L3[k]):0, zb=enR?[1,1]:[0,1].map(j=>T>=t2q-.3+k*.12+j*.06?1:0);
         lampeLG(c,XQ(k),-20,YQ,WQ,{on:[u,u],zb,z:enR?1:zoom(T,t4q-.5+k*.15,.3),l:enR&&(T>=L3[k]-.15&&T<L3[k]+1||T>=tQ4-.1&&T<tS6-.3)?.85:0});
-        if(enR&&k===3&&T>=tOub-.2){ c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath(); c.ellipse(XQ(3),YQ+WQ*.55,WQ*.66,WQ*.66,0,0,7); c.stroke(); c.setLineDash([]); } }
-      if(!enR&&T>=tCombQ1) demandeCT(c,CQ[0],CQ[1],CQ[2],zoom(T,tCombQ1,.4));
-      if(nb) bulleNbGS(c,CQ[0],CQ[1],2*nb,{r:CQ[2],z:zoom(T,T>=tH2?tH2:N3[nb-1],.4),lueur:nb===4&&T>=N3[3]-.1&&T<tQ4-.3?1:0});
-      if(enR){ if(T>=tS6) bulleNbGS(c,GQ[0],GQ[1],6,{r:GQ[2],z:zoom(T,tS6,.4),coul:GRIS}); else if(T>=tQ4) bulleNbGS(c,GQ[0],GQ[1],4,{r:GQ[2],z:zoom(T,tQ4,.4),coul:GRIS}); }
+        if(enR&&k===3&&T>=tOub-.2){ c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath(); c.ellipse(XQ(3),YQ+54,99,88,0,0,7); c.stroke(); c.setLineDash([]); } }
+      if(!enR&&T>=tCombQ1) demandeCT(c,CQ[0],CQ[1],CQ[2],zoomB(T,tCombQ1,.4));
+      if(nb) bulleNbGS(c,CQ[0],CQ[1],2*nb,{r:CQ[2],z:zoomB(T,T>=tH2?tH2:N3[nb-1],.4),lueur:nb===4&&T>=N3[3]-.1&&T<tQ4-.3?1:0});
+      if(enR){ if(T>=tS6) bulleNbGS(c,GQ[0],GQ[1],6,{r:GQ[2],z:zoomB(T,tS6,.4),coul:GRIS}); else if(T>=tQ4) bulleNbGS(c,GQ[0],GQ[1],4,{r:GQ[2],z:zoomB(T,tQ4,.4),coul:GRIS}); }
       tab.maj(); return; }
     if(T>=s1){ /* trois lampes, deux ampoules dans chacune ; elles s'allument lampe après lampe */ const enS2=T>=s2, lit=enS2?3:L1.filter(t=>T>=t-.1).length; pieceLG(c,lit/3);
       samirLG(c,955,700,1.3,.3);
       for(let k=0;k<3;k++){ const u=enS2?1:T>=L1[k]-.15?allume(T,L1[k]):0, zb=enS2?[1,1]:[0,1].map(j=>T>=tDeuxA-.3+k*.15+j*.07?1:0);
         const l=enS2?(T>=tLamp2-.1+k*.35&&T<t3p+.8?.9:T>=tAmpP-.1&&T<tAmpP+1.6||T>=tAmpP2-.1?.7:0):(T>=L1[k]-.15&&T<L1[k]+1||k===0&&T>=tChaque-.1&&T<tDeuxA+.8?.85:0);
         lampeLG(c,X1(k),-40,Y1,W1,{on:[u,u],zb,z:enS2?1:zoom(T,tPose-.3+k*.2,.3),l}); }
-      const nb=enS2?3:nbDitGS(T,N1); if(nb) bulleNbGS(c,X1(1),500,2*nb,{r:84,z:enS2?1:zoom(T,nb===3&&T>=tSix2?tSix2:N1[nb-1],.4),lueur:!enS2&&nb===3&&T>=tSix2-.1||enS2&&(T>=tAmpP-.1&&T<tAmpP+1.6||T>=tAmpP2-.1)?1:0});
-      if(enS2&&T>=t3p&&T<tAmpP-.2){ bulleNbGS(c,X1(0),500,3,{r:70,z:zoom(T,t3p,.4),coul:GRIS}); croixLG(c,X1(0),500,46,zoom(T,tMais,.4)); }
+      const nb=enS2?3:nbDitGS(T,N1); if(nb) bulleNbGS(c,X1(1),500,2*nb,{r:84,z:enS2?1:zoomB(T,nb===3&&T>=tSix2?tSix2:N1[nb-1],.4),lueur:!enS2&&nb===3&&T>=tSix2-.1||enS2&&(T>=tAmpP-.1&&T<tAmpP+1.6||T>=tAmpP2-.1)?1:0});
+      if(enS2&&T>=t3p&&T<tAmpP-.2){ bulleNbGS(c,X1(0),500,3,{r:70,z:zoomB(T,t3p,.4),coul:GRIS}); croixLG(c,X1(0),500,46,zoom(T,tMais,.4)); }
       tab.maj(); return; }
     /* l'accroche : la maison en travaux, un peu sombre ; l'escabeau, le fil sans lampe, la prise, le tableau électrique ; Samir, une ampoule à la main */
     pieceLG(c,.25,{travaux:true}); escabeauLG(c,640,640,330);
@@ -121,7 +122,7 @@ FILMS['groupement']=function(outils){
       choix:[[lampeSvgLG(2),mq2('deux',3)],[lampeSvgLG(5),mq2('cinq')],[lampeSvgLG(4),mq2('quatre')]],reponse:phraseCT(`LAMPE${NBSP}${NBSP}5`,[C4[4]])})];
   /* la miniature : trois lampes au plafond, deux ampoules dans chacune (aucune réponse) */
   const lpM=x=>`<g transform="translate(${x} 0)"><path d="M0 0 V110" stroke="#343a40" stroke-width="6"/><circle cx="-42" cy="230" r="34" fill="#ffe066" stroke="#e8a400" stroke-width="5"/><circle cx="42" cy="230" r="34" fill="#ffe066" stroke="#e8a400" stroke-width="5"/><path d="M-38 110 H38 L105 200 H-105 Z" fill="#20c997" stroke="#343a40" stroke-width="6"/></g>`;
-  miniPaysageGS(outils,s1+3,`Combien d’ampoules${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="920" height="442" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff3d6"/><circle cx="210" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="500" cy="230" r="150" fill="rgba(255,236,153,.7)"/><circle cx="790" cy="230" r="150" fill="rgba(255,236,153,.7)"/>${lpM(210)+lpM(500)+lpM(790)}<path d="M0 420 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#c0803e"/></svg></div>`);
+  miniPaysageGS(outils,s1+3,`Combien d’ampoules${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="920" height="442" viewBox="0 0 1000 480"><rect width="1000" height="480" rx="36" fill="#fff3d6"/><circle cx="210" cy="192" r="128" fill="rgba(255,236,153,.7)"/><circle cx="500" cy="192" r="128" fill="rgba(255,236,153,.7)"/><circle cx="790" cy="192" r="128" fill="rgba(255,236,153,.7)"/>${lpM(210)+lpM(500)+lpM(790)}<path d="M0 420 H1000 V444 Q1000 480 964 480 H36 Q0 480 0 444 Z" fill="#c0803e"/></svg></div>`);
   const LAMPE_ICONE=`<svg width="62" height="58" viewBox="0 0 86 80" style="vertical-align:-8px"><path d="M43 0 V14" stroke="#343a40" stroke-width="4"/><path d="M33 14 H53 L78 46 H8 Z" fill="#20c997" stroke="#343a40" stroke-width="4"/><circle cx="29" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/><circle cx="57" cy="60" r="12" fill="#f1f3f5" stroke="#868e96" stroke-width="3"/></svg>`;
   const joue=jouerPaysageCT(tab,dessiner,{acc,finTitre,qs:[[q1,r1],[q2,r2]],ap,f});
   const jouer=(P,T,cam)=>{ joue(P,T,cam); /* l'icône de la question 2 : la lampe verte dessinée, pas l'emoji */ for(const sp of document.querySelectorAll('.mot')) if(sp.textContent.startsWith('LAMPE')) sp.innerHTML=LAMPE_ICONE+sp.textContent.slice(5); if(T>=q1&&T<ap&&!window.MINI){ scene.x=-30; scene.cacherOmbre=true; cam.x=1.85; cam.y=2.75; cam.d=3.58; cam.e=0; } };
