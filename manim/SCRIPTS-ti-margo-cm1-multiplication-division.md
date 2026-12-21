@@ -48,7 +48,7 @@ Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 39 à 50.
 | 45 | `division_sens` | division-sens | Les équipages du skipper | Les bisons | A, C · B | 03/10/2028 |
 | 46 | `division_lien_multiplication` | division-multiplication | Les élèves du moniteur de surf | Les cigales | C, A · B | 04/10/2028 |
 | 47 | `division_posee` | division-posee | Les plateaux de la cheffe de cuisine | Le rafting | A, B · C | 05/10/2028 |
-| 48 | `division_reste` | division-reste | Les tables de l'organisatrice de mariages | La gymnastique rythmique | B, C · A | 06/10/2028 |
+| 48 | `division_reste` | division-reste | Les tables du mariage | La gymnastique rythmique | B, C · A | 06/10/2028 |
 | 49 | `division_probleme` | probleme-division | Les menus de la diététicienne | Les lucioles | C, A · B | 07/10/2028 |
 | 50 | `division_defi` | division-defi | Les tentes du gardien de camping | Les morses | A, B · C | 08/10/2028 |
 
@@ -299,7 +299,7 @@ Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`, numéros 39 à 50.
 
 ## 48 — `division_reste` — « Interpréter le reste d'une division »
 
-### Paysage (≈ 1 min 30) — « Les tables de l'organisatrice de mariages »
+### Paysage (≈ 1 min 30) — « Les tables du mariage »
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Une salle décorée de guirlandes et de fleurs blanches ; Clémence, carnet à la main, pose des cartons de noms sur des tables rondes. | Salut ! Clémence organise des mariages : la salle, les fleurs, la musique, le repas. Elle place chaque invité, pour que la fête soit réussie. |
