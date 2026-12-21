@@ -21,7 +21,7 @@ FILMS['associer']=function(outils){
     for(let k=0;k<9;k++){ const x=60+k*120, u=x/1080, y=40+200*u*(1-u); c.fillStyle=F[k%6]; c.strokeStyle='rgba(0,0,0,.25)'; c.lineWidth=3; c.beginPath(); c.moveTo(x-36,y); c.lineTo(x+36,y); c.lineTo(x,y+70); c.closePath(); c.fill(); c.stroke(); }
     /* la table : un dessus de bois, une nappe à festons qui descend jusqu'au sol */
     c.fillStyle='#ffc9de'; c.strokeStyle='#d6336c'; c.lineWidth=6; c.beginPath(); c.moveTo(70,TABLE); c.lineTo(1010,TABLE); c.lineTo(1010,1000);
-    for(let x=1010;x>70;x-=67){ c.quadraticCurveTo(x-33,1030,x-67,1000); } c.closePath(); c.fill(); c.stroke();
+    for(let k=0;k<14;k++){ const p=940/14, x=1010-k*p; c.quadraticCurveTo(x-p/2,1030,x-p,1000); }   /* relecture 6 : la nappe finit droite à gauche aussi */ c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#fff'; c.beginPath(); c.roundRect(50,TABLE-24,980,30,10); c.fill(); c.stroke(); }
 
   /* le gâteau : (x, yBas) = le bas, posé sur la table ; s = 1 → 520 px de large ; n bougies allumées ; L(k) = la lumière de la bougie k */
@@ -62,6 +62,12 @@ FILMS['associer']=function(outils){
     for(const [a,col] of [[0,0xe03131],[Math.PI*2/3,0x1c7ed6],[-Math.PI*2/3,0x2f9e44]]) piece(g,new THREE.SphereGeometry(.04,10,8),toon(col),[Math.sin(a)*.33,0,Math.cos(a)*.33]);
     g.position.set(0,.6,-.12); g.scale.setScalar(1.15); g.rotation.x=-.1; tete.add(g); window.couronneMS=g; }
 
+  /* la main 3D de Ti Margo au pixel (px, py) du short, poing fermé : il tient la ficelle */
+  const MAIN=[712,1330];
+  function tient(P,[px,py]){ const tl=scene.taille, mz=.5, co=Math.cos(scene.ry), si=Math.sin(scene.ry), cy=(SOL_V-960)/PPU_V; let mx=1;
+    for(let i=0;i<3;i++){ const z=tl*(mz*co-mx*si), k=(D_V-z)/D_V; mx=((X_V(px)*k-scene.x)/tl-mz*si)/co; P.md.set(mx,((cy+(960-py)/PPU_V*k)-scene.y)/tl,mz); }
+    P.cd.set(.31+(P.md.x-.31)*.5+.16,Math.min(2.1,P.md.y*.5+.75),.2); P.gesteD='poing'; }
+
   function dessiner(T){ K.debut(); tNow=T;
     if(T>=jeu){ /* une main qui montre quatre ; puis le chiffre 4 */
       fond.fillStyle='#fff4e6'; fond.fillRect(0,0,1080,1920); fond.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1080;x+=120) fond.fillRect(x,0,52,1920);
@@ -73,9 +79,9 @@ FILMS['associer']=function(outils){
       QB.forEach(([co,n,x,y,fx],i)=>{ let lu=0, lc=0; if(window.MINI&&i!==1) return;   /* la miniature : le ballon jaune seul, sous la phrase */
         if(!R&&T>=tQuel-.3) lu=luMS(T,tQuel-.3+i*.3,tQuel+.6+i*.3)*.5;
         if(R&&i===1){ lu=luMS(T,tJaune-.3,tJoyeux+1.5); lc=luMS(T,tChiffreR-.3,tJoyeux+1.5); }
-        if(i===1&&u>0){ /* il se détache, et s'envole jusqu'à Ti Margo (à sa droite, au-dessus de sa main levée) */
-          const bx=x+(870-x)*u, by=y+(1160-y)*u-60*Math.sin(Math.PI*u), s=1-.15*u;
-          ballon(fond,bx,by,co,n,{fx:bx-40*u,fy:by+150*s+90,lueur:lu,lc,s}); return; }
+        if(i===1&&u>0){ /* il se détache, et s'envole jusqu'à Ti Margo (à sa droite ; relecture 6 : le bout de la ficelle arrive dans sa main, qui la tient) */
+          const bx=x+(860-x)*u, by=y+(1090-y)*u-60*Math.sin(Math.PI*u), s=1-.15*u;
+          ballon(fond,bx,by,co,n,{fx:fx+(MAIN[0]-fx)*u,fy:TABLE-12+(MAIN[1]-TABLE+12)*u,lueur:lu,lc,s}); return; }
         noeud(fond,fx,TABLE-12); ballon(fond,x,y,co,n,{fx,fy:TABLE-12,lueur:lu,lc}); });
       K.nuit(T); return; }
     /* l'anniversaire : le gros gâteau ; une bougie s'allume à chaque nombre dit */
@@ -91,8 +97,8 @@ FILMS['associer']=function(outils){
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(T<q) T<tBougies0-.3?g.fier():(T<tCinq0-.3?g.montre():g.fier());
       else if(T<r) T<tMontre-.2?g.ouvre():T<K.fin('01-question')?g.montre():g.ecoute();
-      else if(T<jeu) T<tJaune-.2?g.ouvre():(T<tJoyeux-.2?g.montre():g.fier());
+      else if(T<jeu){ T<tJaune-.2?g.ouvre():(T<tJaune+1.2?g.montre():g.fier()); if(T>=tJaune+1.2) tient(P,MAIN); }
       else if(T<tBye-.2) g.ouvre(); else g.salut(T-tBye+.2,3.6);
-      if(window.MINI) g.fier(); } });
+      if(window.MINI){ g.fier(); tient(P,MAIN); } } });
   f.question.rebours=12; return f;
 };
