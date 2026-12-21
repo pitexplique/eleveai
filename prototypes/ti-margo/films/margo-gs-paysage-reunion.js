@@ -6,16 +6,17 @@
    Ceinture blanche. Compte à rebours 10 s. Rien à lire sauf les chiffres. Pendant une question : caméra proche, dessins à gauche de la carte (x < 730).
    ============================================================ */
 FILMS['reunion']=function(outils){
+  const zoomB=(T,t,d)=>Math.min(1.08,zoom(T,t,d)); /* une bulle grossit à peine : sa lueur ne mord ni sur le bord ni sur un objet */
   const NBSP=' ';
   /* ---------- couleurs et places (avant le kit : les décors les lisent) ---------- */
   const COUL={rouge:'#e03131',bleu:'#1c7ed6',jaune:'#fcc419',vert:'#2f9e44',blanc:'#f8f9fa'}, BORD={rouge:'#7d1414',bleu:'#0b3d73',jaune:'#8f6a00',vert:'#14502a',blanc:'#6c757d'};
   const GRIS='#868e96';
   /* la boîte de la scène : une case par couleur */
-  const BOX={x:28,y:390,w:1000,h:240}, YB=510, RB=60, POS1=[[127,'rouge'],[275,'rouge'],[423,'rouge'],[602,'bleu'],[775,'jaune'],[925,'jaune']], CLOIS=[514,690], BUL=[528,205,96];
+  const BOX={x:28,y:390,w:1000,h:240}, YB=510, RB=56, POS1=[[127,'rouge'],[275,'rouge'],[423,'rouge'],[602,'bleu'],[775,'jaune'],[925,'jaune']], CLOIS=[514,690], BUL=[528,122,78];
   /* les boutons de la question 1, posés sur le tissu : deux verts, trois rouges, deux blancs */
-  const POSQ=[[-18,'vert'],[84,'vert'],[214,'rouge'],[316,'rouge'],[418,'rouge'],[556,'blanc'],[658,'blanc']], YQ=410, RQ=42, BQ=[320,160,84];
+  const POSQ=[[-38,'vert'],[70,'vert'],[214,'rouge'],[322,'rouge'],[430,'rouge'],[574,'blanc'],[682,'blanc']], YQ=396, RQ=38, BQ=[322,150,80];
   /* la robe de la question 2 */
-  const RX=270, DYR=-22, FRONT=[[RX,250],[RX,330],[RX,410],[RX,490]], MANCHES=[[RX-168,222],[RX+168,222]], RR=31, BR=[622,150,84];
+  const RX=270, DYR=-22, FRONT=[[RX,234],[RX,324],[RX,414],[RX,504]], MANCHES=[[RX-148,215],[RX+148,215]], RR=30, BR=[612,150,72];
 
   const DUR={'00-accroche':11.9,'01-couleurs':29.01,'02-piege':8.66,'03-question':19.26,'03b-reponse':29.02,'04-question':21.335,'04b-reponse':19.08,'05-appris':9.41,'06-abonne':6.1};
   const K=kitCT(outils,DUR,{'00-accroche':1.1,'01-couleurs':1.2,'02-piege':1.4,'03-question':10.4,'03b-reponse':1.4,'04-question':10.4,'04b-reponse':1.4,'05-appris':1.4},true);
@@ -36,15 +37,17 @@ FILMS['reunion']=function(outils){
 
   /* ---------- dessins locaux (suffixe RE) ---------- */
   /* un bouton : quatre trous, un rebord ; ombre = dans l'ombre (oublié) */
-  function boutonRE(c,x,y,r,k,{l=0,ombre=0}={}){ haloCT(c,x,y,r*1.5,r*1.5,l);
+  function boutonRE(c,x,y,r,k,{l=0,ombre=0,h=10}={}){ haloCT(c,x,y,r+h,r+h,l); /* h = la largeur de la lueur : deux lueurs voisines ne se touchent jamais */
     c.fillStyle='rgba(0,0,0,.22)'; c.beginPath(); c.arc(x+r*.08,y+r*.14,r,0,7); c.fill();
     c.fillStyle=COUL[k]; c.strokeStyle=BORD[k]; c.lineWidth=Math.max(3,r*.09); c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
     c.lineWidth=Math.max(2,r*.06); c.beginPath(); c.arc(x,y,r*.7,0,7); c.stroke();
     c.fillStyle=BORD[k]; for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ c.beginPath(); c.arc(x+a*r*.2,y+b*r*.2,r*.1,0,7); c.fill(); }
     c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(x-r*.45,y-r*.45,r*.2,r*.1,-.75,0,7); c.fill();
     if(ombre>0){ c.fillStyle=`rgba(70,72,90,${.3*Math.min(1,ombre)})`; c.beginPath(); c.arc(x,y,r+3,0,7); c.fill(); } }
+  /* une lueur aux coins ronds, autour d'une boîte, sans toucher le bord */
+  function lueurRE(c,x,y,w,h,r,l){ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,l)})`; c.beginPath(); c.roundRect(x,y,w,h,r); c.fill(); }
   /* un cercle rouge en pointillés : « oublié » */
-  function oublieRE(c,x,y,r,z,ry=r){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.strokeStyle='#e03131'; c.lineWidth=7; c.setLineDash([14,10]); c.beginPath(); c.ellipse(x,y,r,ry,0,0,7); c.stroke(); c.restore(); }
+  function oublieRE(c,x,y,r,z,ry=r){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.strokeStyle='#e03131'; c.lineWidth=5; c.setLineDash([13,9]); c.beginPath(); c.ellipse(x,y,r,ry,0,0,7); c.stroke(); c.restore(); }
   const croixRE=(c,x,y,d,z)=>{ if(z<=0) return; c.save(); c.globalAlpha=.6*Math.min(1,z); c.strokeStyle='#e03131'; c.lineWidth=d*.15; c.lineCap='round'; c.beginPath(); c.moveTo(x-d,y-d); c.lineTo(x+d,y+d); c.moveTo(x+d,y-d); c.lineTo(x-d,y+d); c.stroke(); c.restore(); };
   /* l'atelier : le mur, une étagère de tissus (de x0 à x1, à la hauteur yE), la table (yT = le dessus) */
   function atelierRE(c,yT,{x0=-200,x1=1256,yE=170}={}){ c.fillStyle='#fff0f6'; c.fillRect(-200,-200,1456,1120); c.fillStyle='#ffe3ee'; for(let x=-180;x<1256;x+=110) c.fillRect(x,-200,50,1120);
@@ -65,18 +68,18 @@ FILMS['reunion']=function(outils){
     for(const [a,L] of [[-30,108],[18,86]]){ c.beginPath(); c.roundRect(a,-288,13,L,3); c.fill(); c.stroke(); c.strokeStyle='#495057'; c.lineWidth=2; for(let y=-276;y<-288+L-6;y+=12){ c.beginPath(); c.moveTo(a+1,y); c.lineTo(a+7,y); c.stroke(); } c.strokeStyle='#a07800'; c.lineWidth=3; }
     c.restore(); }
   /* la boîte à boutons de la scène (une case par couleur) ; lum(i), ombre(i) pour chaque bouton */
-  function boiteRE(c,{lum=()=>0,ombre=()=>0,halo=0}={}){ const {x,y,w,h}=BOX; haloCT(c,x+w/2,y+h/2,w*.6,h*.95,halo);
+  function boiteRE(c,{lum=()=>0,ombre=()=>0,halo=0}={}){ const {x,y,w,h}=BOX; lueurRE(c,x-16,y-18,w+32,h+30,30,halo);
     c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(x+w/2,y+h+6,w*.52,16,0,0,7); c.fill();
     c.fillStyle='#b07040'; c.strokeStyle='#6b4420'; c.lineWidth=6; c.beginPath(); c.roundRect(x,y,w,h,18); c.fill(); c.stroke();
     c.fillStyle='#fff4e6'; c.beginPath(); c.roundRect(x+16,y+16,w-32,h-32,10); c.fill(); c.stroke();
     c.fillStyle='#b07040'; for(const k of CLOIS){ c.beginPath(); c.roundRect(k-7,y+10,14,h-20,5); c.fill(); c.stroke(); }
-    POS1.forEach(([bx,k],i)=>boutonRE(c,bx,YB,RB,k,{l:lum(i),ombre:ombre(i)})); }
+    POS1.forEach(([bx,k],i)=>boutonRE(c,bx,YB,RB,k,{l:lum(i),ombre:ombre(i),h:13})); }
   /* la petite boîte des « ce que tu as appris » : une rangée par couleur (rouges, bleu, jaunes) */
-  function boitePetiteRE(c,cx,cy,{lum=()=>0,ombre=()=>0,halo=0}={}){ haloCT(c,cx,cy,190,200,halo);
+  function boitePetiteRE(c,cx,cy,{lum=()=>0,ombre=()=>0,halo=0}={}){ lueurRE(c,cx-161,cy-167,322,334,26,halo);
     c.fillStyle='#b07040'; c.strokeStyle='#6b4420'; c.lineWidth=6; c.beginPath(); c.roundRect(cx-150,cy-156,300,312,18); c.fill(); c.stroke();
     c.fillStyle='#fff4e6'; c.beginPath(); c.roundRect(cx-136,cy-142,272,284,10); c.fill(); c.stroke(); c.fillStyle='#b07040'; for(const dy of [-50,50]){ c.beginPath(); c.roundRect(cx-140,cy+dy-6,280,12,5); c.fill(); c.stroke(); }
     const P=[[-82,-98,'rouge'],[0,-98,'rouge'],[82,-98,'rouge'],[0,0,'bleu'],[-44,98,'jaune'],[44,98,'jaune']];
-    P.forEach(([dx,dy,k],i)=>boutonRE(c,cx+dx,cy+dy,34,k,{l:lum(i),ombre:ombre(i)})); }
+    P.forEach(([dx,dy,k],i)=>boutonRE(c,cx+dx,cy+dy,30,k,{l:lum(i),ombre:ombre(i),h:7})); }
   /* la robe sur son mannequin : f(i) = lueur des boutons de devant, g(j) = des manches ; o(j) = manche dans l'ombre */
   function robeRE(c,{lf=()=>0,lm=()=>0,om=()=>0}={}){ const x=RX; c.save(); c.translate(0,DYR);
     c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.roundRect(x-7,560,14,140,4); c.fill(); c.stroke(); c.beginPath(); c.ellipse(x,702,96,14,0,0,7); c.fill(); c.stroke();
@@ -101,11 +104,11 @@ FILMS['reunion']=function(outils){
   function boutonCarteRE(){ if(typeof document==='undefined') return; document.querySelectorAll('#cq .mot').forEach(sp=>{ const t=sp.textContent, k=t[0]==='⊙'?'multi':t[0]==='⊚'?'bleu':null; if(k) sp.innerHTML=(k==='multi'?troisBtnRE():btnSvgRE(k))+t.slice(1).replace(/ /g,'&nbsp;'); }); }
   function dessiner(T){ const c=tab.c; tab.effacer(); boutonCarteRE();
     /* ---- ce que tu as appris : trois dessins, sans texte ---- */
-    if(T>=ap){ atelierRE(c,640,{x1:-300}); const X=[180,528,876], Y=380, z=i=>douxE(entreE(T,ap-.25+i*.15,ap+.15+i*.15));
-      X.forEach((x,i)=>{ const u=z(i); if(u<=0) return; c.save(); c.translate(x,Y); c.scale(u,u); c.translate(-x,-Y); carteRE(c,x,Y,330,470);
-        if(i===0){ const on=T>=tAc-.2&&T<tAco-.2; boitePetiteRE(c,x,Y+40,{lum:j=>j<3&&on?1:0}); if(on) doigtRE(c,x+90+3,Y+40-98-50,.95); }
-        if(i===1){ const on=T>=tAco-.2&&T<tAo-.2; boitePetiteRE(c,x,Y+40,{lum:()=>on?.9:0,halo:on?.8:0}); pointsRE(c,x,Y-186,58); }
-        if(i===2){ const on=T>=tAo-.2; boitePetiteRE(c,x,Y+40,{lum:j=>on&&j<4?.7:0,ombre:j=>j>=4?1:0}); oublieRE(c,x,Y+40+96,100,1,52); }
+    if(T>=ap){ atelierRE(c,640,{x1:-300}); const X=[178,528,878], Y=370, YC=456, z=i=>douxE(entreE(T,ap-.25+i*.15,ap+.15+i*.15));
+      X.forEach((x,i)=>{ const u=z(i); if(u<=0) return; c.save(); c.translate(x,Y); c.scale(u,u); c.translate(-x,-Y); carteRE(c,x,Y,336,520);
+        if(i===0){ const on=T>=tAc-.2&&T<tAco-.2; boitePetiteRE(c,x,YC,{lum:j=>j<3&&on?1:0}); if(on) doigtRE(c,x+82,YC-98-36,.78); }
+        if(i===1){ const on=T>=tAco-.2&&T<tAo-.2; boitePetiteRE(c,x,YC,{lum:()=>on?.9:0,halo:on?.8:0}); pointsRE(c,x,204,62); }
+        if(i===2){ const on=T>=tAo-.2; boitePetiteRE(c,x,YC,{lum:j=>on&&j<4?.7:0,ombre:j=>j>=4?1:0}); oublieRE(c,x,YC+98,92,1,40); }
         c.restore(); });
       tab.maj(); return; }
     /* ---- question 2 et sa réponse : la robe ---- */
@@ -116,14 +119,14 @@ FILMS['reunion']=function(outils){
       else if(T<tQuatreF){ val=6; lf=()=>.9; lm=()=>.9; }
       else if(T<tCinqF2){ val=4; gris=true; lf=()=>.9; om=()=>.6; }
       else { val=5; gris=true; lf=()=>.9; lm=j=>j===0?.9:0; om=j=>j===1?.7:0; }
-      robeRE(c,{lf,lm,om}); if(enR&&T>=tCinqF2) oublieRE(c,MANCHES[1][0],MANCHES[1][1]+DYR,RR+20,1);
+      robeRE(c,{lf,lm,om}); if(enR&&T>=tCinqF2) oublieRE(c,MANCHES[1][0],MANCHES[1][1]+DYR,RR+13,1);
       
-      if(!enR&&T>=tCombQ2) demandeCT(c,...BR,zoom(T,tCombQ2,.4));
-      if(val){ const t0=gris?(val===4?tQuatreF:tCinqF2):(val===4?tQuatreR:val===6&&T>=tSixF?tSixF:R2[val-5]); bulleNbGS(c,BR[0],BR[1],val,{r:BR[2],z:zoom(T,t0,.4),lueur:val===6?1:0,coul:gris?GRIS:'#1c7ed6'}); if(gris&&val===4) croixRE(c,BR[0],BR[1],52,zoom(T,tQuatreF+.5,.4)); if(gris&&val===5) croixRE(c,BR[0],BR[1],52,zoom(T,tCinqF2+.5,.4)); }
-      if(enR&&val) mainsCT(c,BR[0],636,val,.95,gris?GRIS:'#1c7ed6'); else if(!enR&&T>=tDoigts2-.2) mainsCT(c,BR[0],636,0,.95);
+      if(!enR&&T>=tCombQ2) demandeCT(c,...BR,zoomB(T,tCombQ2,.4));
+      if(val){ const t0=gris?(val===4?tQuatreF:tCinqF2):(val===4?tQuatreR:val===6&&T>=tSixF?tSixF:R2[val-5]); bulleNbGS(c,BR[0],BR[1],val,{r:BR[2],z:zoomB(T,t0,.4),lueur:val===6?1:0,coul:gris?GRIS:'#1c7ed6'}); if(gris&&val===4) croixRE(c,BR[0],BR[1],52,zoom(T,tQuatreF+.5,.4)); if(gris&&val===5) croixRE(c,BR[0],BR[1],52,zoom(T,tCinqF2+.5,.4)); }
+      if(enR&&val) mainsCT(c,BR[0],624,val,.95,gris?GRIS:'#1c7ed6'); else if(!enR&&T>=tDoigts2-.2) mainsCT(c,BR[0],624,0,.95);
       tab.maj(); return; }
     /* ---- question 1 et sa réponse : les boutons sur le tissu ---- */
-    if(T>=q1){ const enR=T>=r1; atelierRE(c,275,{x1:-300}); c.fillStyle='#1f2a44'; c.strokeStyle='#0f1626'; c.lineWidth=5; c.beginPath(); c.roundRect(-150,300,920,220,20); c.fill(); c.stroke(); c.strokeStyle='rgba(255,255,255,.25)'; c.setLineDash([10,9]); c.beginPath(); c.roundRect(-134,316,888,188,14); c.stroke(); c.setLineDash([]);
+    if(T>=q1){ const enR=T>=r1; atelierRE(c,275,{x1:-300}); c.fillStyle='#1f2a44'; c.strokeStyle='#0f1626'; c.lineWidth=5; c.beginPath(); c.roundRect(-150,290,920,212,20); c.fill(); c.stroke(); c.strokeStyle='rgba(255,255,255,.25)'; c.setLineDash([10,9]); c.beginPath(); c.roundRect(-134,304,888,184,14); c.stroke(); c.setLineDash([]);
       let lum=()=>0, omb=()=>0, val=0, gris=false;
       if(!enR) lum=i=>i<2?(T>=tV1-.1&&T<tR1q-.1?.9:0):i<5?(T>=tR1q-.1&&T<tEt1-.1?.9:0):(T>=tB1-.1&&T<tCombQ1-.2?.9:0);
       else if(T<tSeptF){ const n=nbDitGS(T,R1); val=T<tDeuxR?0:2+n;
@@ -132,18 +135,18 @@ FILMS['reunion']=function(outils){
       else if(T<tHuitF){ val=5; gris=true; lum=i=>i<5?.8:0; omb=i=>i>=5?.75:0; }
       else { val=8; gris=true; const p=T>=tDeuxF-.9&&T<tDeuxF+.9?(Math.sin((T-tDeuxF+.9)*Math.PI*2/0.9)>0?1:.2):0; lum=i=>i===3?p:0; }
       POSQ.forEach(([x,k],i)=>boutonRE(c,x,YQ,RQ,k,{l:lum(i),ombre:omb(i)}));
-      if(enR&&T>=tCinqF&&T<tHuitF){ oublieRE(c,POSQ[5][0],YQ,RQ+16,1); oublieRE(c,POSQ[6][0],YQ,RQ+16,1); }
-      if(!enR&&T>=tCombQ1) demandeCT(c,...BQ,zoom(T,tCombQ1,.4));
-      if(val){ const t0=gris?(val===5?tCinqF:tHuitF):(val===7&&T>=tSeptF?tSeptF:val===2?tDeuxR:R1[val-3]); bulleNbGS(c,BQ[0],BQ[1],val,{r:BQ[2],z:zoom(T,t0,.4),lueur:val===7&&!gris?1:0,coul:gris?GRIS:'#1c7ed6'}); if(gris) croixRE(c,BQ[0],BQ[1],52,zoom(T,t0+.5,.4)); }
-      if(enR&&val) mainsCT(c,BQ[0],638,val,1,gris?GRIS:'#1c7ed6'); else if(!enR&&T>=tDoigts1-.2) mainsCT(c,BQ[0],638,0,1);
+      if(enR&&T>=tCinqF&&T<tHuitF){ oublieRE(c,POSQ[5][0],YQ,RQ+8,1); oublieRE(c,POSQ[6][0],YQ,RQ+8,1); }
+      if(!enR&&T>=tCombQ1) demandeCT(c,...BQ,zoomB(T,tCombQ1,.4));
+      if(val){ const t0=gris?(val===5?tCinqF:tHuitF):(val===7&&T>=tSeptF?tSeptF:val===2?tDeuxR:R1[val-3]); bulleNbGS(c,BQ[0],BQ[1],val,{r:BQ[2],z:zoomB(T,t0,.4),lueur:val===7&&!gris?1:0,coul:gris?GRIS:'#1c7ed6'}); if(gris) croixRE(c,BQ[0],BQ[1],52,zoom(T,t0+.5,.4)); }
+      if(enR&&val) mainsCT(c,BQ[0],644,val,1,gris?GRIS:'#1c7ed6'); else if(!enR&&T>=tDoigts1-.2) mainsCT(c,BQ[0],644,0,1);
       tab.maj(); return; }
     /* ---- 02 : le piège (les jaunes oubliés) ---- */
     if(T>=s2){ atelierRE(c,640,{x1:-300});
       const o=T<tToutes-.1?douxE(entreE(T,tOub,tOub+.6)):1-douxE(entreE(T,tToutes-.1,tToutes+.4)), tout=T>=tToutes-.1;
       boiteRE(c,{lum:i=>tout?.9:(T>=tQ4-.1&&i<4?.6:0),ombre:i=>i>=4?o:0,halo:tout?.7:0});
       if(T<tOub) bulleNbGS(c,...BUL.slice(0,2),6,{r:BUL[2]});
-      else if(T>=tQ4&&!tout){ bulleNbGS(c,...BUL.slice(0,2),4,{r:BUL[2],z:zoom(T,tQ4,.4),coul:GRIS}); croixRE(c,BUL[0],BUL[1],58,zoom(T,tQ4+.45,.4)); }
-      else if(tout) bulleNbGS(c,...BUL.slice(0,2),6,{r:BUL[2],z:zoom(T,tToutes-.1,.4),lueur:1});
+      else if(T>=tQ4&&!tout){ bulleNbGS(c,...BUL.slice(0,2),4,{r:BUL[2],z:zoomB(T,tQ4,.4),coul:GRIS}); croixRE(c,BUL[0],BUL[1],58,zoom(T,tQ4+.45,.4)); }
+      else if(tout) bulleNbGS(c,...BUL.slice(0,2),6,{r:BUL[2],z:zoomB(T,tToutes-.1,.4),lueur:1});
       tab.maj(); return; }
     /* ---- 01 : les trois couleurs de la boîte ; je compte les rouges et je continue ---- */
     if(T>=s1){ atelierRE(c,640,{x1:-300}); const n=nbDitGS(T,D1), fini=T>=tSix-.1;
@@ -151,12 +154,12 @@ FILMS['reunion']=function(outils){
         if(T>=tRouges2-.3) return i<3?.7:0;
         if(T<tComb1-.2){ if(i<3) return T>=tTroisD-.1&&T<tUnD-.1?.9:0; if(i===3) return T>=tUnD-.1&&T<tDeuxD-.1?.9:0; return T>=tDeuxD-.1?.9:0; } return 0; };
       boiteRE(c,{lum,halo:fini?.75:0});
-      for(let k=0;k<6;k++){ const a=D1[k]-.75, b=k<5?D1[k+1]-.75:tSix-.2; if(T>=a&&T<b) doigtRE(c,POS1[k][0]+4,YB-RB-16,1.3); }
-      if(n) bulleNbGS(c,...BUL.slice(0,2),n,{r:BUL[2],z:zoom(T,fini?tSix-.1:D1[n-1],.4),lueur:fini||n===6?1:0});
+      for(let k=0;k<6;k++){ const a=D1[k]-.75, b=k<5?D1[k+1]-.75:tSix-.2; if(T>=a&&T<b) doigtRE(c,POS1[k][0]+4,YB-RB-18,1.1); }
+      if(n) bulleNbGS(c,...BUL.slice(0,2),n,{r:BUL[2],z:zoomB(T,fini?tSix-.1:D1[n-1],.4),lueur:fini||n===6?1:0});
       tab.maj(); return; }
     /* ---- l'accroche : l'atelier, la machine, Hélène et sa boîte à boutons ---- */
-    atelierRE(c,560,{x0:30,x1:560}); machineRE(c,170,560,1.05); heleneRE(c,915,640,1.3,T>=tCout&&T<tRobes+1?.6:.2); comptoirRE(c,560);
-    { const l=T>=tBout0-.1?.9:0; c.save(); c.translate(680,515); c.scale(.23,.23); c.translate(-528,-510); boiteRE(c,{lum:()=>l}); c.restore(); }
+    atelierRE(c,560,{x0:30,x1:560}); machineRE(c,170,560,1.05); heleneRE(c,925,729,1.4,T>=tCout&&T<tRobes+1?.6:.2); comptoirRE(c,560);
+    { const l=T>=tBout0-.1?.9:0; c.save(); c.translate(680,531); c.scale(.23,.23); c.translate(-528,-510); boiteRE(c,{lum:()=>l}); c.restore(); }
     if(T>=tRobes-.1){ c.save(); c.translate(455,425); c.scale(.42,.42); c.translate(-RX,-380+22); robeRE(c); c.restore(); }
     tab.maj(); }
 
