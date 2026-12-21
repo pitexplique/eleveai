@@ -87,7 +87,7 @@ FILMS['retrait']=function(outils){
     for(let i=0;i<9;i++){ const k=VOLE.indexOf(i), a=enR?1:Math.min(1,entreE(T,q+.2+i*.07,q+.5+i*.07));
       if(k>=0){ const u=enR?entreE(T,U[k]-.1,N[k]+.6):0;
         if(u>0){ const [x,y,s,monte]=volFL(k,Math.min(1,u)); /* il monte tout droit, pattes pendantes, puis il plane */ flamantFL(c,x,y,s,{aile:1,vol:monte?0:1,envol:1,T,a:1-entreE(u,.75,1),l:u<.75?.8:0}); continue; }
-        flamantFL(c,X9(i),YP,S9,{aile:enR?1:entreE(T,t4-.1,t4+.5),a,l:!enR&&T>=t4-.1&&T<tComb-.3?.8:0}); continue; }
+        flamantFL(c,X9(i),YP,S9,{aile:enR?1:entreE(T,t4-.1,t4+.5),a,l:!enR&&T>=t4-.1&&T<tComb-.3?.8:!enR&&T>=tFlQ-.1&&T<t4-.4?.5:0}); continue; } /* « neuf flamants » : les neuf s'allument, pas seulement ceux qui vont rester */
       flamantFL(c,X9(i),YP,S9,{a,l:enR&&T>=tReste-.1&&!gr?.75:!enR&&T>=tFlQ-.1&&T<t4-.4?.5:0}); }
     /* « Quatre, ce sont ceux qui s'envolent » : les quatre partis reviennent un instant dans le ciel, en transparence */
     if(enR){ const z=entreE(T,tF4-.2,tF4+.3)-entreE(T,tF6-.6,tF6-.2); if(z>0) for(let k=0;k<4;k++) flamantFL(c,CIEL[k][0],CIEL[k][1],SC,{aile:1,vol:1,T,a:.5*z,l:.6*z}); }
@@ -105,6 +105,6 @@ FILMS['retrait']=function(outils){
   const miniD=`<svg width="1000" height="540" viewBox="0 0 1000 540"><rect width="1000" height="540" rx="40" fill="#d0ebff"/><path d="M0 300 H1000 V500 A40 40 0 0 1 960 540 H40 A40 40 0 0 1 0 500 Z" fill="#4dabf7"/>${[120,320,520].map(x=>flM(x,520,1.18,0)).join('')}${flM(690,500,.8,1)}${flM(845,335,.8,1)}</svg>`;
   miniShortGS(outils,q-.3,`Combien vont rester${NBSP}?`,miniD);
   return { clips,FIN,titre:'Les flamants roses du lac',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',cuts:[finTitre,q,r,com,f],question:laQuestion,
-    jouer:jouerShortCT(tab,dessiner,{acc,finTitre,q,r,com,f,tFier:N[3],tEcrivez,special:(P,T,g)=>{ if(T<tPatte-.3||T>=tArrive+1.4) return false; /* Ti Margo essaie de tenir sur une patte, et vacille */
+    jouer:jouerShortCT(tab,dessiner,{acc,finTitre,q,r,com,f,tFier:N[3],tEcrivez,special:(P,T,g)=>{ if(T<tPatte-.3||T>=tArrive+1.4) return false; scene.x+=.5*douxE(Math.min(1,(T-tPatte+.3)/.4,(tArrive+1.4-T)/.4)); /* un peu à droite : sa main gauche reste dans l'image */ /* Ti Margo essaie de tenir sur une patte, et vacille */
       const w=T>=tMoi-.2?Math.sin(T*7)*.16:Math.sin(T*3)*.05; g.oups(); P.pg.y=.34; P.pg.z=.3; P.tz=w; P.tx=.03+w*.4; P.md.set(1.3,2.35+w,.3); P.mg.set(-1.3,2.35-w,.3); return true; }}) };
 };
