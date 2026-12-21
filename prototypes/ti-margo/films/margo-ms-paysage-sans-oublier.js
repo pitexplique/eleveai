@@ -35,11 +35,11 @@ FILMS['sans-oublier']=function(){
     c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.beginPath(); c.arc(0,0,24*s,0,7); c.fill(); c.stroke();
     if(v>.6){ c.fillStyle='#5c3a1e'; for(const d of [-1,1]){ c.beginPath(); c.arc(d*8*s,-4*s,3.5*s,0,7); c.fill(); } c.strokeStyle='#5c3a1e'; c.lineWidth=3*s; c.beginPath(); c.arc(0,2*s,9*s,.3,Math.PI-.3); c.stroke(); } c.restore(); }
   /* une tulipe (question) : étroite, pour que quatre tiennent dans un bac sans se toucher */
-  function tulipe(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+30*s*(1-v), hy=yTop-(100+80*v)*s;
+  function tulipe(c,x,yTop,v,coul,s=1,l=0){ v=Math.max(0,Math.min(1,v)); const hx=x+12*s*(1-v), hy=yTop-(100+80*v)*s;   /* relecture 7 : la tulipe oubliée se penche moins, elle ne touche plus la tige voisine */
     c.save(); c.lineCap='round'; c.strokeStyle='#2b8a3e'; c.lineWidth=10*s; c.beginPath(); c.moveTo(x,yTop); c.quadraticCurveTo(x+4*s,yTop-120*s,hx,hy); c.stroke();
     c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(x-16*s,yTop-50*s,22*s,9*s,.6,0,7); c.fill(); c.restore();
     if(l>0) lueurMS(c,hx,hy-30*s,70*s,80*s,l);
-    c.save(); c.translate(hx,hy); c.rotate(.6*(1-v)); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.lineJoin='round';
+    c.save(); c.translate(hx,hy); c.rotate(.42*(1-v)); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=4; c.lineJoin='round';
     c.beginPath(); c.moveTo(-30*s,-62*s); c.lineTo(-15*s,-42*s); c.lineTo(0,-66*s); c.lineTo(15*s,-42*s); c.lineTo(30*s,-62*s); c.quadraticCurveTo(36*s,0,0,4*s); c.quadraticCurveTo(-36*s,0,-30*s,-62*s); c.closePath(); c.fill(); c.stroke(); c.restore(); }
   function pot(c,x,yBas,w=150,h=140,k='#d9480f'){ ombreMS(c,x,yBas+4,w*.7,14); c.save(); c.fillStyle=k; c.strokeStyle='#862e0d'; c.lineWidth=6; c.lineJoin='round';
     c.beginPath(); c.moveTo(x-w/2,yBas-h+26); c.lineTo(x+w/2,yBas-h+26); c.lineTo(x+w*.38,yBas); c.lineTo(x-w*.38,yBas); c.closePath(); c.fill(); c.stroke();
@@ -84,7 +84,7 @@ FILMS['sans-oublier']=function(){
           if(oubli&&R) lueurMS(fond,x+d,GY,56,56,luMS(T,tPas-.3,tVite)*.9*(.7+.3*Math.sin(T*8))); });
         fond.save(); fond.fillStyle=k1; fond.strokeStyle=k2; fond.lineWidth=7; fond.beginPath(); fond.roundRect(x-BW/2,BT,BW,BB-BT,20); fond.fill(); fond.stroke(); fond.fillStyle='rgba(255,255,255,.25)'; fond.fillRect(x-BW/2+12,BT+14,BW-24,16); fond.restore(); ombreMS(fond,x,BB+6,BW*.55,14); });
       if(R){ /* la main qui suit la ligne du bac rouge ; puis l'arrosoir pour la fleur oubliée */
-        const z=luMS(T,tG[0]-.8,tG[3]+.9,.3); if(z>0){ const k=Math.min(3,tG.filter(t=>T>=t-.45).length-1), u=k<0?0:k; const x=BX[0]+OFF[Math.max(0,u)], y=BT-150; mainMA(dev,x+10,y,1.05,z); }
+        const z=luMS(T,tG[0]-.8,tG[3]+.9,.3); if(z>0){ const k=Math.min(3,tG.filter(t=>T>=t-.45).length-1), u=k<0?0:k; const x=BX[0]+OFF[Math.max(0,u)], y=BT-150; if(u===0){ dev.save(); dev.translate(2*x,0); dev.scale(-1,1); mainMA(dev,x+10,y,1.05,z); dev.restore(); } else mainMA(dev,x+10,y,1.05,z); }   /* relecture 7 : pour la 1re tulipe la main vient de la droite, elle ne passe plus sur la queue */
         const [bx,by,v]=bec(T,[[tEau-.1,BX[0]+48+20,GY-165]],[BX[0]+400,-160]);   /* ml6 : il arrive d'en haut et verse au-dessus des gouttes, sans les cacher */
         if(T>=tVite-.6) arrosoir(dev,bx,by,v,.68);   /* plus petit : il ne couvre pas les gouttes du bac bleu */ }
       K.nuit(T); return; }
