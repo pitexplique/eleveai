@@ -16,8 +16,8 @@ FILMS['intrus']=function(outils){
   /* relecture 4 : la table monte (dessus à y 700) ; la brochette et l'assiette du jeu y sont posées, sur un long plat ; la fenêtre, petite, va à gauche, entre les étoiles */
   function decor(c){ /* la cuisine du goûter : le mur, la fenêtre, la table (derrière Ti Margo), le carrelage */
     c.fillStyle='#fff3d6'; c.fillRect(0,0,1080,1240); c.fillStyle='rgba(255,208,110,.22)'; for(let x=20;x<1080;x+=140) c.fillRect(x,0,70,1240);
-    c.save(); c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=8; c.beginPath(); c.roundRect(200,385,320,115,14); c.fill(); c.stroke(); c.beginPath(); c.rect(220,403,280,79); c.clip();
-    c.fillStyle='#bfe6fb'; c.fillRect(200,385,320,115); nuageMS(c,330,440,.38); c.restore(); c.fillStyle='#b9a27a'; c.fillRect(356,385,8,115);
+    c.save(); c.fillStyle='#fff'; c.strokeStyle='#b9a27a'; c.lineWidth=8; c.beginPath(); c.roundRect(200,374,320,104,14); c.fill(); c.stroke(); c.beginPath(); c.rect(220,391,280,70); c.clip();   /* relecture 6 : remontée, loin des feuilles de la fraise */
+    c.fillStyle='#bfe6fb'; c.fillRect(200,374,320,104); nuageMS(c,320,424,.34); c.restore(); c.fillStyle='#b9a27a'; c.fillRect(356,374,8,104);
     c.fillStyle='#d8a468'; c.fillRect(0,TB,1080,90); c.fillStyle='#8a5a2b'; c.fillRect(0,TB-4,1080,8); c.fillRect(0,TB+86,1080,8); c.fillStyle='#b5793f'; for(const x of [60,1000]) c.fillRect(x-16,TB+94,32,1240-TB-94);
     c.fillStyle='#e9ecef'; c.fillRect(0,1240,1080,680); c.strokeStyle='#ced4da'; c.lineWidth=4; for(let y=1300;y<1920;y+=110){ c.beginPath(); c.moveTo(0,y); c.lineTo(1080,y); c.stroke(); } for(let x=60;x<1080;x+=180){ c.beginPath(); c.moveTo(x,1240); c.lineTo(x,1920); c.stroke(); } }
   /* le long plat de service, posé sur la table */
