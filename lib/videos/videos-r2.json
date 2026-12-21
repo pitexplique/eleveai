@@ -31182,5 +31182,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=partage&microId=gs_pb_groupement&display=simple"
+ },
+ "margo-ms-continuer-short": {
+  "fichier": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-short.mp4",
+  "poster": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-short-miniature.vignette.webp",
+  "titre": "Les lampions de la fête : continuer le motif — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_continuer&display=simple"
+ },
+ "margo-ms-comparer-compter": {
+  "fichier": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-paysage.mp4",
+  "poster": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/12-ms-comparer-compter/eleveai-maths-margo-ms-comparer-compter-paysage-miniature.vignette.webp",
+  "titre": "Devant l'école : compter pour comparer — Ti Margo — épisode 12 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_compter&display=simple"
+ },
+ "margo-ms-decomposer-short": {
+  "fichier": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-short.mp4",
+  "poster": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/17-ms-decomposer/eleveai-maths-margo-ms-decomposer-short-miniature.vignette.webp",
+  "titre": "Les grenouilles de la mare : cinq, c'est… — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=composition&microId=ms_compo_decomposer&display=simple"
+ },
+ "margo-ms-premier-dernier": {
+  "fichier": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-paysage.mp4",
+  "poster": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-paysage-miniature.vignette.webp",
+  "titre": "Le marchand de glaces : premier, dernier — Ti Margo — épisode 18 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_premier_dernier&display=simple"
+ },
+ "margo-ms-premier-dernier-short": {
+  "fichier": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-short.mp4",
+  "poster": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/18-ms-premier-dernier/eleveai-maths-margo-ms-premier-dernier-short-miniature.vignette.webp",
+  "titre": "La course dans la cour : premier, dernier — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_premier_dernier&display=simple"
+ },
+ "margo-ms-rang-avancer-short": {
+  "fichier": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-short.mp4",
+  "poster": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/21-ms-rang-avancer/eleveai-maths-margo-ms-rang-avancer-short-miniature.vignette.webp",
+  "titre": "Les cerceaux : j'avance de deux — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_avancer&display=simple"
+ },
+ "margo-ms-longueur-comparer-short": {
+  "fichier": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-short.mp4",
+  "poster": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/22-ms-longueur-comparer/eleveai-maths-margo-ms-longueur-comparer-short-miniature.vignette.webp",
+  "titre": "Les écharpes : plus long, plus court — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=grandeurs&microId=ms_longueur_comparer&display=simple"
+ },
+ "margo-ms-forme-poser": {
+  "fichier": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-paysage.mp4",
+  "poster": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/33-ms-forme-poser/eleveai-maths-margo-ms-forme-poser-paysage-miniature.vignette.webp",
+  "titre": "Le carreleur : tourne et pose — Ti Margo — épisode 33 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_poser&display=simple"
+ },
+ "margo-ms-jours": {
+  "fichier": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-paysage.mp4",
+  "poster": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-paysage-miniature.vignette.webp",
+  "titre": "Le train de la semaine : les jours de la semaine — Ti Margo — épisode 40 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_jours&display=simple"
+ },
+ "margo-ms-jours-short": {
+  "fichier": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-short.mp4",
+  "poster": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/40-ms-jours/eleveai-maths-margo-ms-jours-short-miniature.vignette.webp",
+  "titre": "Hier, aujourd'hui, demain : les jours de la semaine — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_jours&display=simple"
  }
 }
