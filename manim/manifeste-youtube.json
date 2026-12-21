@@ -173331,6 +173331,147 @@
       ]
     },
     {
+      "id": "margo-gs-position",
+      "notionId": "reperes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_espace_position",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/39-gs-position/eleveai-maths-margo-gs-position-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/39-gs-position/eleveai-maths-margo-gs-position-paysage-miniature.png",
+      "titre": "Les objets oubliés de l'hôtel : où est-il ? — Ti Margo — épisode 39 · Maths grande section",
+      "accroche": "Denis s'occupe des chambres d'un hôtel. Les voyageurs oublient toujours quelque chose ! Avec Ti Margo, on cherche les objets oubliés.\n\nDans cette vidéo :\n• sur : c'est posé dessus ; sous : c'est en dessous\n• devant : je le vois en entier ; derrière : quelque chose le cache un peu\n• entre : il y a un objet d'un côté, et un objet de l'autre\n\n⏸ 2 questions-pauses : l'enfant montre avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_position&display=simple\n\n🦎 Épisode 39 de Ti Margo d'EleveAI en grande section, série « Se repérer dans l'espace ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les objets oubliés de l'hôtel"
+        ],
+        [
+          "00:17",
+          "Sur le lit, sous le lit"
+        ],
+        [
+          "00:28",
+          "Devant, derrière"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sur",
+        "sous",
+        "devant",
+        "derrière",
+        "entre",
+        "au milieu",
+        "se repérer dans l'espace",
+        "hôtel",
+        "savane",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Une petite fille a oublié son jouet derrière le fauteuil. Qu'est-ce que c'est ?",
+          "choix": [
+            "le livre",
+            "le ballon",
+            "l'ours en peluche"
+          ],
+          "reponse": 2,
+          "explication": "L'ours est derrière le fauteuil : le fauteuil le cache un peu. Le livre est sur le fauteuil. Et le ballon est devant."
+        },
+        {
+          "t": "01:22",
+          "question": "Un monsieur a oublié un objet sur l'étagère. Il est entre la lampe et le vase. Qu'est-ce que c'est ?",
+          "choix": [
+            "le chapeau",
+            "le réveil",
+            "le livre"
+          ],
+          "reponse": 1,
+          "explication": "D'un côté, il y a la lampe. De l'autre côté, il y a le vase. Et entre les deux, le réveil ! Le livre est à côté de la lampe. Et le chapeau est à côté du vase."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-position-short",
+      "notionId": "reperes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_espace_position",
+      "type": "short",
+      "renvoie_vers": "margo-gs-position",
+      "fichier": "gs/maths/ti-margo/39-gs-position/eleveai-maths-margo-gs-position-short.mp4",
+      "miniature": "gs/maths/ti-margo/39-gs-position/eleveai-maths-margo-gs-position-short-miniature.png",
+      "titre": "Les animaux de la savane : qui est au milieu ? — grande section #Shorts",
+      "accroche": "Dans la savane, il fait très chaud. Alors, le soir, tous les animaux viennent boire.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_position&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "sur",
+        "sous",
+        "devant",
+        "derrière",
+        "entre",
+        "au milieu",
+        "se repérer dans l'espace",
+        "hôtel",
+        "savane",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Regarde les cinq animaux au bord de l'eau. Qui est au milieu ?",
+          "choix": [
+            "le lion",
+            "le zèbre",
+            "l'hippopotame"
+          ],
+          "reponse": 0,
+          "explication": "D'un côté, il y a deux animaux. De l'autre côté, il y a aussi deux animaux. Et au milieu, le lion ! Le zèbre est entre l'autruche et le lion. Et l'hippopotame est tout au bout."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
