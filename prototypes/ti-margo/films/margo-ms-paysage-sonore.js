@@ -20,10 +20,24 @@ FILMS['sonore']=function(){
   /* ---------- décors ---------- */
   function mur(c){ c.fillStyle='#f4effc'; c.fillRect(0,0,1920,SOLR); c.fillStyle='rgba(177,151,252,.16)'; for(let x=30;x<1920;x+=170) c.fillRect(x,0,84,SOLR); plancherMS(c,SOLR); }
   function decorSalle(c){ mur(c); fenetreMS(c,70,36,300,250); tapisMS(c,RX,930,240,84,'#ffe8cc','#e8590c'); }  /* relecture 4 : fenêtre plus petite (loin de la tête de Ti Margo), tapis entier */
-  function decorJeu(c){ mur(c); fenetreMS(c,70,36,300,250); tapisMS(c,RX+30,950,220,76,'#ffe8cc','#e8590c');
-    /* la table de la cuisine */
-    c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; for(const x of [760,1300]){ c.beginPath(); c.roundRect(x,740,44,220,8); c.fill(); c.stroke(); }
+  /* relecture 6 : dans le jeu, c'est Rita, assise derrière la table, qui tape (plus de mains seules) ; son tambour est rangé sur le tapis */
+  function decorJeu(c){ mur(c); fenetreMS(c,70,36,300,250); tapisMS(c,RX+10,960,200,70,'#ffe8cc','#e8590c'); tambour(c,RX+10,700,280); }
+  /* la table de la cuisine (peinte par-dessus Rita) */
+  function table(c){ c.save(); c.lineJoin='round'; c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=7; for(const x of [760,1300]){ c.beginPath(); c.roundRect(x,740,44,220,8); c.fill(); c.stroke(); }
     c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(680,700,720,56,12); c.fill(); c.stroke(); c.restore(); }
+  /* les deux bras de Rita dans le jeu : ec = l'écart des mains (0 : elles se touchent, clap), bas = les mains sur la table (toc), sal = au revoir de la main */
+  const JX=1040, JY=722;
+  function brasJeu(c,T,{ec,bas,sal}){ const s=RS; c.save(); c.lineCap='round'; c.lineJoin='round';
+    for(const d of [-1,1]){ const w=d>0?sal:0; let hx=JX+d*(24+(86-10*bas)*(ec+(1-ec)*bas)), hy=590+72*bas, a=d*(.12+.3*ec)*(1-bas), pl=1-1.5*bas;   /* sur la table, les mains sont à plat, doigts vers nous */
+      hx+=(JX+178-hx)*w; hy+=(430-hy)*w; a+=(.15+Math.sin(T*9)*.25-a)*w;
+      const sx=JX+d*88*s, sy=JY-162*s, ex=JX+d*(150+30*w), ey=(sy+hy)/2+(70-26*bas)*(1-w)+20*w;
+      for(const [k,e] of [['#4a2fa8',50*s],['#7048e8',42*s]]){ c.strokeStyle=k; c.lineWidth=e; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo(ex,ey,hx,hy+26-22*bas); c.stroke(); }
+      /* la main : la paume, quatre doigts serrés, le pouce */
+      c.save(); c.translate(hx,hy+14); c.rotate(a); c.scale(d,pl); c.fillStyle='#8d5a35'; c.strokeStyle='#4a2c18'; c.lineWidth=4;
+      c.beginPath(); c.roundRect(-34,-46,20,44,10); c.fill(); c.stroke();
+      for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(-22+k*11.5,-82+Math.abs(k-1.4)*7,13,56,6.5); c.fill(); c.stroke(); }
+      c.beginPath(); c.roundRect(-24,-42,50,54,18); c.fill(); c.stroke(); c.restore(); }
+    c.restore(); }
 
   /* ---------- un tambour (djembé) vu de face : (x, yHaut) = le milieu de la peau, w = sa largeur ---------- */
   function tambour(c,x,yH,w,l=0){ const h=w*.92, ry=w*.17; if(l>0) lueurMS(c,x,yH+h*.45,w*.85,h*.8,l); c.save(); c.lineJoin='round'; c.lineCap='round';
@@ -51,12 +65,11 @@ FILMS['sonore']=function(){
     for(const d of [-1,1]){ c.beginPath(); c.moveTo(x+d*s*112,y+s*40); c.lineTo(x+d*s*160,y+s*252); c.lineTo(x+d*s*124,y+s*252); c.lineTo(x+d*s*84,y+s*40); c.closePath(); c.fill(); c.stroke(); }
     c.beginPath(); c.roundRect(x-s*130,y+s*150,s*260,s*20,6); c.fill(); c.stroke();
     c.fillStyle='#d9a066'; c.beginPath(); c.roundRect(x-s*165,y-s*2,s*330,s*46,14); c.fill(); c.stroke(); c.restore(); }
-  function rita(c,T,{jeu=false,salut=0}={}){ const s=RS, x=jeu?RX+60:RX, y=jeu?RY+20:RY;
+  function rita(c,T,{jeu=false}={}){ const s=RS, x=jeu?JX:RX, y=jeu?JY:RY;
     if(jeu) tabouret(c,x,y,s);
     personneMS(c,x,y,s,{coul:'#7048e8',peau:'#8d5a35',chev:'#2a1c14',coupe:'boucles',assis:true,pantalon:'#343a40'});
     /* un foulard orange dans les cheveux */
     c.save(); c.fillStyle='#ff922b'; c.strokeStyle='#c2410c'; c.lineWidth=4; c.beginPath(); c.ellipse(x,y-s*392,s*92,s*20,0,Math.PI,0); c.fill(); c.stroke(); c.restore();
-    if(salut>0){ const a=Math.sin(T*9)*.25*salut; c.save(); c.translate(x+s*84,y-s*130); c.rotate(.45+a); c.strokeStyle='#7048e8'; c.lineWidth=46*s; c.lineCap='round'; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-200*s); c.stroke(); c.fillStyle='#8d5a35'; c.strokeStyle='#6b432a'; c.lineWidth=5; c.beginPath(); c.arc(0,-226*s,30*s,0,7); c.fill(); c.stroke(); c.restore(); }
     if(jeu) return;
     const yH=y-6*s, w=330*s; tambour(c,x,yH,w,vibre(T)*.7);
     /* les bras posés sur la peau, les mains qui se lèvent puis tapent */
@@ -67,11 +80,11 @@ FILMS['sonore']=function(){
     c.restore(); }
 
   function dessiner(T){
-    if(T>=j){ K.debut('jeu'); rita(fond,T,{jeu:true,salut:luMS(T,tBye-.3)});
-      /* deux mains au-dessus de la table : clap, clap (elles se touchent), toc (elles tapent la table) */
-      const z=entreE(T,tMainsJ-.5,tMainsJ); if(z>0){ let ec=1, bas=0; cj.forEach((t,k)=>{ const u=Math.max(0,1-Math.abs(T-t)/.24); if(k%3===2) bas=Math.max(bas,u); else ec=Math.min(ec,1-u); });
-        const lt=luMS(T,tTable-.3,tTable+1.2); if(lt>0) lueurMS(fond,1040,728,420,90,lt*.8);
-        dev.save(); dev.globalAlpha=z; for(const d of [-1,1]) mainDoigtsMA(dev,1040+d*(44+86*ec),660+70*bas,1.25,5,'#4dabf7',{droite:d>0,lueur:luMS(T,tInv-.3,tBye)*.4}); dev.restore(); }
+    if(T>=j){ K.debut('jeu'); { const li=luMS(T,tInv-.3,tBye); if(li>0) lueurMS(fond,JX,590,270,190,li*.9); } rita(fond,T,{jeu:true});
+      haloMS(fond,c=>c.roundRect(680,700,720,56,12),luMS(T,tTable-.3,tTable+1.2)); table(fond);
+      /* les mains de Rita, au-dessus de la table : clap, clap (elles se touchent), toc (elles tapent la table) */
+      { let ec=1, bas=0; [tMainsJ,...cj,tTable].forEach((t,k)=>{ const u=douxE(Math.min(1,Math.max(0,1-Math.abs(T-t)/.3)*1.5)); if(k===7||(k>0&&k%3===0)) bas=Math.max(bas,u); else ec=Math.min(ec,1-u); });
+        brasJeu(fond,T,{ec,bas,sal:douxE(luMS(T,tBye-.3))}); }
       K.nuit(T); return; }
     K.debut('salle'); rita(fond,T);
     if(T<q){
