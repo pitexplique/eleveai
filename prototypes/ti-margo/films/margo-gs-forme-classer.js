@@ -57,7 +57,7 @@ FILMS['forme-classer']=function(outils){
   /* le corps n'est pas tout à fait rond : de quoi le monter, tous les dixièmes de seconde, pour qu'il touche toujours le tapis (mesuré sur les images, à partir de T0 + 0,214) */
   const MONTE=[0,-.13,.05,.46,.55,.33,-.2,-.15,-.11,-.18,-.22,-.13,0], monteTG=T=>{ const z=(T-T0-.214)/.1, i=Math.floor(z); return i<0||i>=MONTE.length-1?0:MONTE[i]+(MONTE[i+1]-MONTE[i])*(z-i); };
   const rouleTG=T=>{ const w=entreE(T,T0,T1), u=w<.5?2*w*w*.9+.1*w:1-(1-w)*(1-w)*2*.9-.1*(1-w), bo=douxE(entreE(T,T0-.4,T0+.12))*(1-douxE(entreE(T,T1-.2,T1+.22))); return {u,bo,x:X0+(X1-X0)*u}; };
-  const plein=T=>T>=q&&T<f?PETIT:T>=f?{x:752,sol:SOLG,ech:ECH,ry:-.05}:{x:rouleTG(T).x,sol:SOLG,ech:ECH,ry:.12+1.2*Math.max(rouleTG(T).bo,0)};
+  const plein=T=>T>=q&&T<f?PETIT:T>=f?{x:708,sol:SOLG,ech:ECH,ry:-.05}:{x:rouleTG(T).x,sol:SOLG,ech:ECH,ry:.12+1.2*Math.max(rouleTG(T).bo,0)};
   function dessiner(T){ if(T>=q&&T<f){ sceneHaut(T); return; } const c=K.fond; GYM[T>=f?1:0](c); if(T<q&&rouleTG(T).bo>.02){ c.save(); c.fillStyle='rgba(90,10,10,.35)'; c.beginPath(); c.ellipse(rouleTG(T).x+85*rouleTG(T).bo,SOLG+4,150,15,0,0,7); c.fill(); c.restore(); } }
   const J=jouerGF(K,dessiner,{acc,qs:[[q,r,f]],f,plein,geste:(P,T)=>{ if(T>=q) return false; const {u,bo}=rouleTG(T);
     if(bo>.02){ /* la boule : dos rond, tête rentrée, genoux contre le ventre ; elle tourne autour de son milieu */
