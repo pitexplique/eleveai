@@ -1693,8 +1693,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * décomposer, formes, motif) et 2 de grande section (réunion, groupement).
      * 21/12 (mise en ligne n° 9) : + 22 vidéos MS (donner, associer, partager, intrus,
      * moments, saisons), 14 de grande section (petits problèmes) et 1 PS (assembler).
-     * 21/12 (GS lot 6, 32-36) : + 10 vidéos de grande section (les formes : la même forme,
-     * trier, ranger, nommer, assembler).
+     * 21/12 (GS lot 6, 32-41) : + 20 vidéos de grande section (les formes, les solides, la règle,
+     * la position, gauche et droite, les flèches).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
