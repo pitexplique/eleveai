@@ -172495,6 +172495,699 @@
       "url": "https://youtube.com/shorts/UBWzp9VX49w"
     },
     {
+      "id": "margo-gs-forme-pareille",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_pareille",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-paysage-miniature.png",
+      "titre": "Les vitres de la verrière : la même forme — Ti Margo — épisode 32 · Maths grande section",
+      "accroche": "Flora est verrière : elle fabrique des fenêtres en verre, de toutes les couleurs. Avec Ti Margo, on retrouve la même forme, même quand elle a tourné !\n\nDans cette vidéo :\n• une forme peut tourner, grandir, ou changer de couleur\n• je suis ses côtés avec mon doigt\n• je regarde ses côtés, et je la reconnais\n\n⏸ 2 questions-pauses : l'enfant suit les côtés avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_pareille&display=simple\n\n🦎 Épisode 32 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les vitres de la verrière"
+        ],
+        [
+          "00:16",
+          "La vitre qui tourne"
+        ],
+        [
+          "00:38",
+          "Une petite, une grande"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "la même forme",
+        "triangle",
+        "carré",
+        "rectangle",
+        "formes géométriques",
+        "verrière",
+        "vitres",
+        "cerf-volant",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Flora montre une vitre verte, un carré. Quelle vitre a la même forme ?",
+          "choix": [
+            "la vitre rouge",
+            "la vitre jaune",
+            "la vitre bleue"
+          ],
+          "reponse": 1,
+          "explication": "La vitre jaune a quatre côtés, tous pareils : c'est un carré, comme la vitre verte. Elle était juste penchée, et plus petite. La rouge a trois côtés. Et la bleue a deux côtés longs, et deux côtés courts."
+        },
+        {
+          "t": "01:40",
+          "question": "Voici une vitre violette, un rectangle. Quelle vitre a la même forme ?",
+          "choix": [
+            "la vitre orange",
+            "la vitre rose",
+            "la vitre verte"
+          ],
+          "reponse": 0,
+          "explication": "Deux côtés longs, deux côtés courts : la vitre orange est un rectangle, comme la violette. La rose a quatre côtés tous pareils. Et la verte a trois côtés."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-pareille-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_pareille",
+      "type": "short",
+      "renvoie_vers": "margo-gs-forme-pareille",
+      "fichier": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-short.mp4",
+      "miniature": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-short-miniature.png",
+      "titre": "Les cerfs-volants de la dune : la même forme — grande section #Shorts",
+      "accroche": "Il y a du vent, sur la dune ! Le cerf-volant rouge de Ti Margo monte, tourne, et danse dans le ciel.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_pareille&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "la même forme",
+        "triangle",
+        "carré",
+        "rectangle",
+        "formes géométriques",
+        "verrière",
+        "vitres",
+        "cerf-volant",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Le cerf-volant de Ti Margo est un triangle rouge. Quel cerf-volant a la même forme que le sien ?",
+          "choix": [
+            "le bleu",
+            "le jaune",
+            "le vert"
+          ],
+          "reponse": 2,
+          "explication": "Le vert a trois côtés, comme le rouge. Il est plus grand, et il a la tête en bas, mais c'est la même forme : un triangle ! Le bleu a quatre côtés. Et le jaune n'a pas de sommet."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "meteo-climat"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-trier",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_trier",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-paysage-miniature.png",
+      "titre": "Le toit du charpentier : c'est un triangle ou pas ? — Ti Margo — épisode 33 · Maths grande section",
+      "accroche": "Basile est charpentier : il construit les toits, avec du bois. Et dans un toit, il y a beaucoup de triangles ! Avec Ti Margo, on trouve les vrais.\n\nDans cette vidéo :\n• un triangle a trois côtés, bien droits, et trois sommets\n• il est bien fermé : pas de trou\n• pointu, plat ou penché, c'est un triangle\n\n⏸ 2 questions-pauses : l'enfant suit les côtés avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_trier&display=simple\n\n🦎 Épisode 33 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le toit du charpentier"
+        ],
+        [
+          "00:18",
+          "Le triangle est très solide"
+        ],
+        [
+          "00:35",
+          "Trois côtés, bien fermé"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "triangle",
+        "trois côtés",
+        "sommet",
+        "formes géométriques",
+        "charpentier",
+        "toit",
+        "voiliers",
+        "bateaux",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Une seule de ces formes est un vrai triangle. Laquelle ?",
+          "choix": [
+            "la forme bleue",
+            "la forme rouge",
+            "la forme verte"
+          ],
+          "reponse": 2,
+          "explication": "La verte a trois côtés bien droits, et pas de trou : c'est un triangle, même tout plat ! La bleue est ouverte. Et la rouge a un petit côté en haut : ça fait quatre côtés."
+        },
+        {
+          "t": "01:39",
+          "question": "Attention, je cherche maintenant la forme qui n'est pas un triangle. Laquelle ?",
+          "choix": [
+            "la forme jaune",
+            "la forme violette",
+            "la forme orange"
+          ],
+          "reponse": 1,
+          "explication": "La violette a un côté courbé, comme une part de pizza. Un triangle a trois côtés bien droits. La jaune et l'orange ont trois côtés bien droits : ce sont des triangles."
+        }
+      ],
+      "centres": [
+        "construction",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-trier-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_trier",
+      "type": "short",
+      "renvoie_vers": "margo-gs-forme-trier",
+      "fichier": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-short.mp4",
+      "miniature": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-short-miniature.png",
+      "titre": "Les voiles des bateaux : trouve le triangle — grande section #Shorts",
+      "accroche": "C'est la course des voiliers. Le vent gonfle les voiles… En avant !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_trier&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "triangle",
+        "trois côtés",
+        "sommet",
+        "formes géométriques",
+        "charpentier",
+        "toit",
+        "voiliers",
+        "bateaux",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Un seul bateau a une voile en triangle. Lequel ?",
+          "choix": [
+            "la voile rouge",
+            "la voile bleue",
+            "la voile jaune"
+          ],
+          "reponse": 0,
+          "explication": "La voile rouge a trois côtés bien droits : c'est un triangle. La bleue a quatre côtés. Et la jaune a un bord courbé. Le bateau rouge a gagné !"
+        }
+      ],
+      "centres": [
+        "bateaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-classer",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_classer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-paysage-miniature.png",
+      "titre": "Les panneaux de la route : ranger par formes — Ti Margo — épisode 34 · Maths grande section",
+      "accroche": "Kenza pose les panneaux au bord de la route, pour que tout le monde roule bien. Oh ! Ils sont tout mélangés. Avec Ti Margo, on les range par formes.\n\nDans cette vidéo :\n• pour ranger par formes, je ne regarde pas la couleur\n• je regarde les côtés\n• dans une caisse bien rangée, il n'y a qu'une sorte de forme\n\n⏸ 2 questions-pauses : l'enfant montre avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_classer&display=simple\n\n🦎 Épisode 34 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les panneaux de la route"
+        ],
+        [
+          "00:17",
+          "Triangle, disque, carré"
+        ],
+        [
+          "00:32",
+          "La forme, pas la couleur"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger par formes",
+        "trier",
+        "triangle",
+        "disque",
+        "carré",
+        "panneaux de la route",
+        "gymnastique",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Ti Margo tient un panneau à trois côtés, un sommet en bas. Dans quelle caisse le range-t-il ?",
+          "choix": [
+            "la caisse jaune",
+            "la caisse bleue",
+            "la caisse verte"
+          ],
+          "reponse": 0,
+          "explication": "Il a trois côtés : c'est un triangle, avec un sommet en bas. Il va avec les triangles ! Et sur la route, il veut dire : laisse passer les autres."
+        },
+        {
+          "t": "01:33",
+          "question": "Une seule caisse est bien rangée : dedans, il n'y a qu'une sorte de forme. Laquelle ?",
+          "choix": [
+            "la caisse rose",
+            "la caisse orange",
+            "la caisse violette"
+          ],
+          "reponse": 2,
+          "explication": "Dans la caisse violette, il n'y a que des triangles : un grand, un petit, et un penché. Dans la rose, un carré s'est glissé avec les disques. Et dans l'orange, il y a un triangle avec les rectangles."
+        }
+      ],
+      "centres": [
+        "transports",
+        "voitures-motos"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-classer-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_classer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-forme-classer",
+      "fichier": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-short.mp4",
+      "miniature": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-short-miniature.png",
+      "titre": "Les tapis de gymnastique : combien de triangles ? — grande section #Shorts",
+      "accroche": "C'est l'heure de la gymnastique. Ti Margo fait une roulade sur les gros tapis. Youpi !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_classer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "ranger par formes",
+        "trier",
+        "triangle",
+        "disque",
+        "carré",
+        "panneaux de la route",
+        "gymnastique",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je dois ranger tous les tapis en triangle. Combien y en a-t-il ?",
+          "choix": [
+            "2",
+            "3",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "Un triangle rouge. Et encore un, le bleu, la tête en bas : ça fait deux. Et encore un, le vert, tout plat : ça fait trois. Deux, j'ai oublié le tout plat. Et cinq, j'ai compté aussi les deux carrés."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-nommer",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_nommer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-paysage-miniature.png",
+      "titre": "Le décor du théâtre : le nom des formes — Ti Margo — épisode 35 · Maths grande section",
+      "accroche": "Martin est décorateur : il fabrique les décors du théâtre. Il dit le nom d'une forme, et Ti Margo la lui donne !\n\nDans cette vidéo :\n• le carré : quatre côtés, tous pareils\n• le rectangle : deux côtés longs, et deux côtés courts\n• le triangle : trois côtés ; le disque : pas de sommet, et il roule\n\n⏸ 2 questions-pauses : l'enfant montre avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_nommer&display=simple\n\n🦎 Épisode 35 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le décor du théâtre"
+        ],
+        [
+          "00:20",
+          "Carré, rectangle, triangle, disque"
+        ],
+        [
+          "00:37",
+          "Le toit et la lune"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nommer les formes",
+        "carré",
+        "rectangle",
+        "triangle",
+        "disque",
+        "décorateur de théâtre",
+        "théâtre",
+        "tir à l'arc",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Martin dit : donne-moi le rectangle, pour faire la porte ! Quelle pièce est-ce que je lui donne ?",
+          "choix": [
+            "la pièce rouge",
+            "la pièce verte",
+            "la pièce bleue"
+          ],
+          "reponse": 1,
+          "explication": "La verte a deux côtés longs, et deux côtés courts : c'est le rectangle. Il était couché. Je le redresse, et voilà la porte ! La rouge est un triangle. Et la bleue est un disque."
+        },
+        {
+          "t": "01:39",
+          "question": "Martin dit : donne-moi le carré, pour faire la fenêtre ! Quelle pièce est-ce que je lui donne ?",
+          "choix": [
+            "la pièce jaune",
+            "la pièce orange",
+            "la pièce violette"
+          ],
+          "reponse": 2,
+          "explication": "La violette a quatre côtés, tous pareils : c'est le carré. Il était penché. Je le redresse, et voilà la fenêtre ! La jaune a deux côtés plus longs. Et l'orange a trois côtés."
+        }
+      ],
+      "centres": [
+        "cinema-series",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-nommer-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_nommer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-forme-nommer",
+      "fichier": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-short.mp4",
+      "miniature": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-short-miniature.png",
+      "titre": "Les cibles du tir à l'arc : vise le triangle — grande section #Shorts",
+      "accroche": "Aujourd'hui, Ti Margo fait du tir à l'arc. Sa flèche a une ventouse au bout : elle se colle !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_nommer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "nommer les formes",
+        "carré",
+        "rectangle",
+        "triangle",
+        "disque",
+        "décorateur de théâtre",
+        "théâtre",
+        "tir à l'arc",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je dois viser le triangle. Quelle est ma cible ?",
+          "choix": [
+            "la cible rouge",
+            "la cible bleue",
+            "la cible jaune"
+          ],
+          "reponse": 0,
+          "explication": "La cible rouge a trois côtés : c'est le triangle. Il a la tête en bas, mais c'est bien lui. La bleue est un carré. Et la jaune est un disque."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-assembler",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_assembler",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-paysage-miniature.png",
+      "titre": "Les images de la mosaïste : le bon morceau — Ti Margo — épisode 36 · Maths grande section",
+      "accroche": "Louise est mosaïste : avec des morceaux de carreaux, elle fait de grandes images. C'est comme un puzzle ! Avec Ti Margo, on trouve les bons morceaux.\n\nDans cette vidéo :\n• avec des petites formes, on fabrique une autre forme\n• pour remplir un trou, je cherche la bonne forme, et la bonne taille\n• je peux tourner le morceau\n\n⏸ 2 questions-pauses : l'enfant montre avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_assembler&display=simple\n\n🦎 Épisode 36 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les images de la mosaïste"
+        ],
+        [
+          "00:15",
+          "Deux triangles font un carré"
+        ],
+        [
+          "00:30",
+          "La bonne forme, la bonne taille"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "puzzle",
+        "assembler des formes",
+        "pavage",
+        "mosaïque",
+        "triangle",
+        "carré",
+        "mosaïste",
+        "ours blanc",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Il manque la voile du bateau, un trou en triangle. Quel morceau va dans le trou ?",
+          "choix": [
+            "le morceau jaune",
+            "le morceau vert",
+            "le morceau rouge"
+          ],
+          "reponse": 2,
+          "explication": "Je tourne le morceau rouge : il remplit tout le trou. Le vert est un triangle aussi, mais il est trop petit : il reste du vide. Et le jaune est un carré : il n'entre pas."
+        },
+        {
+          "t": "01:33",
+          "question": "Louise veut faire ce poisson. Dans quelle boîte y a-t-il tous les bons morceaux ?",
+          "choix": [
+            "la boîte bleue",
+            "la boîte rose",
+            "la boîte orange"
+          ],
+          "reponse": 0,
+          "explication": "Deux grands triangles, l'un contre l'autre : c'est le corps. Et un petit triangle : c'est la queue ! Dans la boîte rose, il manque un grand triangle. Et dans la boîte orange, ce sont des carrés : ça ne va pas."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-forme-assembler-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_forme_assembler",
+      "type": "short",
+      "renvoie_vers": "margo-gs-forme-assembler",
+      "fichier": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-short.mp4",
+      "miniature": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-short-miniature.png",
+      "titre": "Le pont des ours blancs : le bon bloc de glace — grande section #Shorts",
+      "accroche": "Brrr, il fait froid ! Le petit ours blanc veut rejoindre sa maman. Mais il y a un trou dans le pont de glace !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_assembler&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "puzzle",
+        "assembler des formes",
+        "pavage",
+        "mosaïque",
+        "triangle",
+        "carré",
+        "mosaïste",
+        "ours blanc",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Quel bloc de glace remplit tout le trou ?",
+          "choix": [
+            "le bloc blanc",
+            "le bloc bleu",
+            "le bloc vert"
+          ],
+          "reponse": 1,
+          "explication": "Je couche le bloc bleu : il remplit tout le trou. Le blanc est trop court : il reste du vide. Et le vert est un triangle : il n'a pas la forme du trou. Le petit ours blanc traverse. Un gros câlin !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

@@ -31839,5 +31839,95 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=division&microId=division_defi&display=simple"
+ },
+ "margo-gs-forme-pareille": {
+  "fichier": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-paysage.mp4",
+  "poster": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-paysage-miniature.vignette.webp",
+  "titre": "Les vitres de la verrière : la même forme — Ti Margo — épisode 32 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_pareille&display=simple"
+ },
+ "margo-gs-forme-pareille-short": {
+  "fichier": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-short.mp4",
+  "poster": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/32-gs-forme-pareille/eleveai-maths-margo-gs-forme-pareille-short-miniature.vignette.webp",
+  "titre": "Les cerfs-volants de la dune : la même forme — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_pareille&display=simple"
+ },
+ "margo-gs-forme-trier": {
+  "fichier": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-paysage.mp4",
+  "poster": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-paysage-miniature.vignette.webp",
+  "titre": "Le toit du charpentier : c'est un triangle ou pas ? — Ti Margo — épisode 33 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_trier&display=simple"
+ },
+ "margo-gs-forme-trier-short": {
+  "fichier": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-short.mp4",
+  "poster": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/33-gs-forme-trier/eleveai-maths-margo-gs-forme-trier-short-miniature.vignette.webp",
+  "titre": "Les voiles des bateaux : trouve le triangle — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_trier&display=simple"
+ },
+ "margo-gs-forme-classer": {
+  "fichier": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-paysage-miniature.vignette.webp",
+  "titre": "Les panneaux de la route : ranger par formes — Ti Margo — épisode 34 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_classer&display=simple"
+ },
+ "margo-gs-forme-classer-short": {
+  "fichier": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-short.mp4",
+  "poster": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/34-gs-forme-classer/eleveai-maths-margo-gs-forme-classer-short-miniature.vignette.webp",
+  "titre": "Les tapis de gymnastique : combien de triangles ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_classer&display=simple"
+ },
+ "margo-gs-forme-nommer": {
+  "fichier": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-paysage.mp4",
+  "poster": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-paysage-miniature.vignette.webp",
+  "titre": "Le décor du théâtre : le nom des formes — Ti Margo — épisode 35 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_nommer&display=simple"
+ },
+ "margo-gs-forme-nommer-short": {
+  "fichier": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-short.mp4",
+  "poster": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/35-gs-forme-nommer/eleveai-maths-margo-gs-forme-nommer-short-miniature.vignette.webp",
+  "titre": "Les cibles du tir à l'arc : vise le triangle — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_nommer&display=simple"
+ },
+ "margo-gs-forme-assembler": {
+  "fichier": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-paysage.mp4",
+  "poster": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-paysage-miniature.vignette.webp",
+  "titre": "Les images de la mosaïste : le bon morceau — Ti Margo — épisode 36 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_assembler&display=simple"
+ },
+ "margo-gs-forme-assembler-short": {
+  "fichier": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-short.mp4",
+  "poster": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/36-gs-forme-assembler/eleveai-maths-margo-gs-forme-assembler-short-miniature.vignette.webp",
+  "titre": "Le pont des ours blancs : le bon bloc de glace — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_assembler&display=simple"
  }
 }
