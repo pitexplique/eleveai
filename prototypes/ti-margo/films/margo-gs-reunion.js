@@ -24,7 +24,7 @@ FILMS['reunion']=function(outils){
 
   /* ---------- dessins locaux (suffixe RE) ---------- */
   /* une feuille : (x, y) = le milieu, a = la pente ; nervures ; ombre = oubliée */
-  function feuilleRE(c,x,y,s,k,{l=0,a=0,ombre=0}={}){ haloCT(c,x,y,92*s,100*s,l); c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s);
+  function feuilleRE(c,x,y,s,k,{l=0,a=0,ombre=0}={}){ haloCT(c,x,y,82*s,100*s,l); /* ml6 : halos plus étroits, ils ne se touchent plus */ c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s);
     c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(8,12,56,80,0,0,7); c.fill();
     c.fillStyle=COUL[k]; c.strokeStyle=BORD[k]; c.lineWidth=5; c.beginPath(); c.moveTo(0,-86);
     c.bezierCurveTo(30,-70,40,-52,50,-38); c.lineTo(66,-40); c.bezierCurveTo(60,-18,62,0,58,10); c.lineTo(70,18); c.bezierCurveTo(48,46,26,62,0,72);
