@@ -31326,5 +31326,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_associer&display=simple"
+ },
+ "margo-ms-moments-short": {
+  "fichier": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-short.mp4",
+  "poster": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/38-ms-moments/eleveai-maths-margo-ms-moments-short-miniature.vignette.webp",
+  "titre": "Le soir : les moments du jour — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_moments&display=simple"
  }
 }
