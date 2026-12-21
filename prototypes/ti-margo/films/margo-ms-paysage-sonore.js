@@ -28,7 +28,7 @@ FILMS['sonore']=function(){
   /* les deux bras de Rita dans le jeu : ec = l'écart des mains (0 : elles se touchent, clap), bas = les mains sur la table (toc), sal = au revoir de la main */
   const JX=1040, JY=722;
   function brasJeu(c,T,{ec,bas,sal}){ const s=RS; c.save(); c.lineCap='round'; c.lineJoin='round';
-    for(const d of [-1,1]){ const w=d>0?sal:0; let hx=JX+d*(24+(86-10*bas)*(ec+(1-ec)*bas)), hy=590+72*bas, a=d*(.12+.3*ec)*(1-bas), pl=1-1.5*bas;   /* sur la table, les mains sont à plat, doigts vers nous */
+    for(const d of [-1,1]){ const w=d>0?sal:0; let hx=JX+d*(24+(86-10*bas)*(ec+(1-ec)*bas)), hy=590+72*bas, a=d*(.12+.3*ec)*(1-bas), pl0=1-1.5*bas, pl=Math.abs(pl0)<.35?(pl0<0?-.35:.35):pl0;   /* sur la table, les mains sont à plat, doigts vers nous */
       hx+=(JX+178-hx)*w; hy+=(430-hy)*w; a+=(.15+Math.sin(T*9)*.25-a)*w;
       const sx=JX+d*88*s, sy=JY-162*s, ex=JX+d*(150+30*w), ey=(sy+hy)/2+(70-26*bas)*(1-w)+20*w;
       for(const [k,e] of [['#4a2fa8',50*s],['#7048e8',42*s]]){ c.strokeStyle=k; c.lineWidth=e; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo(ex,ey,hx,hy+26-22*bas); c.stroke(); }
@@ -104,13 +104,15 @@ FILMS['sonore']=function(){
     K.nuit(T); }
 
   /* Ti Margo tape dans ses mains : elles se touchent à chaque « clap » */
+  const POING=GESTES.poing, MAIN_PLATE={d:[.05,.03,.03,.05],pz:-1.0,px:0,ppos:[-.13,-.01,.03]};   /* la main gauche est un poing dans le cadre commun : ouverte le temps d'un clap */
   function claque(P,T){ let u=1; for(const t of CLAPS) u=Math.min(u,Math.abs(T-t)/.26); u=Math.min(1,u);
-    const x=.1+.46*u; P.gesteD='ouverte'; P.md.set(x,2.42,.62); P.mg.set(-x,2.42,.62); P.cd.set(.7,1.8,.3); P.cg.set(-.7,1.8,.3); P.tetY=.18; P.regY=.2; P.jaw=.25; }
+    /* relecture 8 : devant la poitrine, sous le menton (les doigts ne traversent plus la bouche), les deux mains ouvertes */
+    const x=.13+.46*u; GESTES.poing=MAIN_PLATE; P.gesteD='ouverte'; P.md.set(x,1.98,.9); P.mg.set(-x,1.98,.9); P.cd.set(.74,1.6,.36); P.cg.set(-.74,1.6,.36); P.tetY=.18; P.regY=.2; P.jaw=.25; }
   const pres=(T,L)=>L.some(t=>T>t-.75&&T<t+.45);
 
   miniMS(c2[5]+.8,'Clap, clap, <span style="color:#c92a2a">boum</span> !',{x:590,w:840,y:520,fs:96,bas:22,px:560,pw:1320});
   const f=K.film({ cuts:[q,j],
-    jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.ry=.2; dessiner(T);
+    jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); GESTES.poing=POING; scene.x=X_MS(225); scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
       else if(T<sons) T<tRita0-.3?g.ouvre():T<tMotif0-.3?g.regarde():g.ouvre();
       else if(T<motif){ if(pres(T,[tClap1])) claque(P,T); else T<tClap1?g.ouvre():T<tTamb1-.3?g.montre():T<tTamb1b-.3?g.regarde():g.montre(); }
