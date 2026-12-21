@@ -140,7 +140,7 @@ FILMS['gauche-droite']=function(outils){
   const ombreD=(c,x,y,e)=>{ c.fillStyle='rgba(30,20,50,.3)'; c.beginPath(); c.ellipse(x,y+3,e*.62,e*.12,0,0,7); c.fill(); };
 
   /* ============ les scènes ============ */
-  const TM={rue:{x:330,sol:1010,ech:188,ry:.14},mains:{x:640,sol:1022,ech:222,ry:PI},cache:{x:-3000,sol:1022,ech:182,ry:0},q1:{x:226,sol:1040,ech:124,ry:PI},q2:{x:196,sol:1050,ech:96,ry:PI}};
+  const TM={rue:{x:330,sol:1010,ech:188,ry:.14},mains:{x:640,sol:1022,ech:222,ry:PI},cache:{x:-3000,sol:1022,ech:182,ry:0},q1:{x:258,sol:1040,ech:109,ry:PI},q2:{x:222,sol:1050,ech:92,ry:PI}};
   function plein(T){ const p=cadreT(T); return T>=s1&&T<tPl?{...p,ry:p.ry+versCam(p.x)*p.ry/PI}:p; }
   function cadreT(T){ if(T<s1){ const u=passe(T,.05,1.45); return {...TM.rue,x:mel(-330,TM.rue.x,u),ry:mel(1.1,TM.rue.ry,passe(T,1.0,1.6))}; } if(T<s2) return {...TM.mains,ry:PI*passe(T,tDerr-.55,tDerr+.55)}; if(T<q1) return TM.cache; if(T<q2) return TM.q1; if(T<tPl) return TM.q2; if(T<ap) return TM.rue; if(T<tPouce) return TM.cache; return TM.rue; }
 
@@ -164,11 +164,11 @@ FILMS['gauche-droite']=function(outils){
     rouler(p.x,p.y,p.e,p.ry,{bd:s>0?b:0,bg:s<0?b:0,dist:(dd-arr*560)/p.e,lean:p.lean}); }
 
   /* Q1 : Salomé de dos, sans gants */
-  const SQ=822, EQ=212, YQ=1046, PG={g:[[.9,2.02,-.5],[.86,1.92,.0],-1.1,0],d:[[-1.12,2.36,-.1],[-.98,2.02,.06],.0,0]}, ptF=(x,y,r=40)=>({type:'disque',t:0,x:x-Math.cos(-2.2)*(r+9+14*1.05),y:y-Math.sin(-2.2)*(r+9+14*1.05)});
+  const SQ=822, EQ=212, YQ=1046, PG={g:[[.9,2.02,-.5],[.86,1.92,.0],-1.1,0],d:[[-1.12,2.36,-.1],[-.72,2.08,.06],1.1,0]}, ptF=(x,y,r=40)=>({type:'disque',t:0,x:x-Math.cos(-2.2)*(r+9+14*1.05),y:y-Math.sin(-2.2)*(r+9+14*1.05)});
   const PIXP=[SQ-1.5*EQ,YQ-2.42*EQ], PIXK=[SQ+1.12*EQ,YQ-2.36*EQ], PASTQ=[ptF(PIXP[0]-96,PIXP[1]-196),ptF(PIXK[0]+94,PIXK[1]-150),ptF(SQ,YQ-2.52*EQ)];
   function objets(l=[0,0,0]){ poserObjet(PIZ,...PIXP,EQ*.98*(1+.06*l[0]),1.0,0,0,.25); poserObjet(CLE,PIXK[0],PIXK[1],EQ*1.12*(1+.06*l[1]),0,0,-.06,.06); S.sacG.scale.setScalar(1+.05*l[2]); }
   function scene3(c,T){ RUE(c); c.fillStyle='rgba(38,26,70,.28)'; c.fillRect(0,0,1920,1080); ombreD(c,SQ,YQ,EQ); const enR=T>=r1, l=[0,1,2].map(i=>enR?0:lumGF(T,cq1[i],cq1[i]+1.1));
-    if(enR){ const lT=lumGF(T,tJeG+.6,tPiR+.9); l[0]=lumGF(T,tSaR,tCleR-.3); l[1]=lumGF(T,tCleR,tSacR-.4); l[2]=lumGF(T,tSacR); const e=124*.9; haloPZ(c,226-.92*e,1040-3.02*e,120,lT); raysPZ(c,226-.92*e,1040-3.02*e,60,lT,T); }
+    if(enR){ const lT=lumGF(T,tJeG+.6,tPiR+.9); l[0]=lumGF(T,tSaR,tCleR-.3); l[1]=lumGF(T,tCleR,tSacR-.4); l[2]=lumGF(T,tSacR); const m=TM.q1, e=m.ech*.9, hx=m.x-.92*e, hy=m.sol-3.02*e; haloPZ(c,hx,hy,112,lT); raysPZ(c,hx,hy,56,lT,T); }
     haloPZ(c,...PIXP,290,l[0]*.9); haloPZ(c,PIXK[0],PIXK[1]-30,240,l[1]*.95); debout(SQ,YQ,EQ,PI,{d:PG.d,g:PG.g,gants:false,sac:true}); objets(l);
     if(l[2]>0){ D.save(); D.globalAlpha=l[2]; D.strokeStyle='#ffd43b'; D.shadowColor='#ffb700'; D.shadowBlur=30; D.lineWidth=12; D.beginPath(); D.roundRect(SQ-.6*EQ,YQ-2.98*EQ,1.2*EQ,1.28*EQ,26); D.stroke(); D.restore(); }
     vapeurPZ(D,PIXP[0],PIXP[1]-150,T,.8,.7); K.pastilles(D,T,0,PASTQ,{r:40}); }
@@ -177,7 +177,7 @@ FILMS['gauche-droite']=function(outils){
   const PASTM=[ptF(MQ[0][0]-92,MQ[0][1]-268),ptF(MQ[1][0]-158,MQ[1][1]-196),ptF(MQ[2][0]+82,MQ[2][1]-268)], QT={y0:1010,yT:806,R:95,e0:118,e1:98}, XARR=905;
   function scene4(c,T){ const enR=T>=r2, l=[0,1,2].map(i=>enR?0:lumGF(T,cq2[i],cq2[i]+1.1)); if(enR){ l[0]=lumGF(T,tJauR,tBleR-.6); l[1]=lumGF(T,tBleR); l[2]=lumGF(T,tVerR,tJauR-.5); } decorQ(c,T,l);
     const arr=enR?0:1-passe(T,q2+.3,q2+2.9), Lt=(1010-806-95)+95*PI/2+(XARR-CXQ-95), dd=enR?Lt*passe(T,tTourR-.15,tVerR-.1):0, p=trajet(CXQ,1,-arr*260+dd,QT), b=enR?passe(T,tTendR+.1,tTendR+.75)*(1-passe(T,tTourR+.35,tTourR+.85)):0;
-    if(enR){ const e=96*.9, lt=lumGF(T,tTendR+.6,tTourR-.4); haloPZ(c,196+1.42*e,1050-2.25*e,96,lt); haloPZ(c,p.x+1.56*p.e,p.y-2.9*p.e,105,lt,'255,120,120'); }
+    if(enR){ const m=TM.q2, e=m.ech*.9, lt=lumGF(T,tTendR+.6,tTourR-.4); haloPZ(c,m.x+1.42*e,m.sol-2.25*e,96,lt); haloPZ(c,p.x+1.56*p.e,p.y-2.9*p.e,105,lt,'255,120,120'); }
     ombreV(c,p); rouler(p.x,p.y,p.e,p.ry,{bd:b,dist:(dd-arr*260)/p.e,lean:p.lean}); K.pastilles(D,T,1,PASTM,{r:40}); }
 
   /* la porte de la maison verte, en grand */
@@ -212,8 +212,8 @@ FILMS['gauche-droite']=function(outils){
     const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const c=cv.getContext('2d'); if(fond) fond(c); c.drawImage(renderer.domElement,0,0); vis.forEach(([o,v])=>o.visible=v); camera.aspect=a0; return cv; }
   function ici(o,x,ry){ o.ext.visible=true; o.ext.position.set(x,0,0); o.ext.scale.setScalar(1); o.ext.rotation.set(0,0,0); o.G.position.set(0,0,0); o.G.rotation.set(0,ry,0); }
   function margoDos(x,geste){ const av=action; scene.ry=PI; scene.x=x; scene.y=0; scene.z=0; scene.taille=.9; scene.couper=true; scene.sansCrayon=true; action={nom:'photo',t:0,def:{d:1e9,f:(t,P)=>{ mainsDos(P,geste); P.qSway=0; }}}; pas(1/60); action=av; scene.couper=false; scene.x=0; scene.ry=-.12; racine.visible=true; mainOuv=null; }
-  { const EP5=121, duo=s=>photo(PW-28,660,EP5,2.42,()=>{ margoDos(-.72,s>0?{d:1}:{g:1}); ici(S,1.24,PI); S.maj(s>0?{d:LEVE.d}:{g:LEVE.g}); });
-    PHOTOS={duoD:duo(1),duoG:duo(-1),mains:[1,-1].map(s=>[[(1.24+s*.82)*EP5,-3.9*EP5+4],[(-.72+s*.83)*EP5,-2.75*EP5+4]])};
+  { const EP5=104, XT=-.55, XS=1.39, duo=s=>photo(PW-28,660,EP5,293/EP5,()=>{ margoDos(XT,s>0?{d:1}:{g:1}); ici(S,XS,PI); S.maj(s>0?{d:LEVE.d}:{g:LEVE.g}); });
+    PHOTOS={duoD:duo(1),duoG:duo(-1),mains:[1,-1].map(s=>[[(XS+s*.82)*EP5,-3.9*EP5+4],[(XT+s*.83)*EP5,-2.75*EP5+4]])};
     PHOTOS.pizza=photo(330,222,150,0,()=>{ PIZ.visible=true; PIZ.position.set(0,0,0); PIZ.scale.setScalar(1); PIZ.rotation.set(1.0,0,0); }); PHOTOS.cle=photo(330,222,112,.12,()=>{ CLE.visible=true; CLE.position.set(0,0,0); CLE.scale.setScalar(1); CLE.rotation.set(0,0,-.06); });
     const sacSeul=groupe(scene3d); sacPZ(sacSeul); PHOTOS.sac=photo(330,222,148,.07,()=>{ sacSeul.visible=true; sacSeul.rotation.y=PI; }); scene3d.remove(sacSeul); cacher(); }
   const img=cv=>`<img src="${cv.toDataURL()}" width="${cv.width}" height="${cv.height}" style="display:block">`, mais=n=>{ const cv=document.createElement('canvas'); cv.width=330; cv.height=222; maisonPZ(cv.getContext('2d'),165,214,164,n,{ep:5}); return img(cv); };
