@@ -31281,5 +31281,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_reunion&display=simple"
+ },
+ "margo-ms-associer": {
+  "fichier": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/09-ms-associer/eleveai-maths-margo-ms-associer-paysage-miniature.vignette.webp",
+  "titre": "Le loto des nombres : les points, le mot, le chiffre — Ti Margo — épisode 9 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_associer&display=simple"
+ },
+ "margo-ms-intrus-short": {
+  "fichier": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-short.mp4",
+  "poster": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/35-ms-intrus/eleveai-maths-margo-ms-intrus-short-miniature.vignette.webp",
+  "titre": "La brochette de fruits : l'intrus — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_intrus&display=simple"
  }
 }
