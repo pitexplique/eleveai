@@ -66,13 +66,14 @@ FILMS['intrus']=function(){
   const dit=(T,t)=>lueurMA(T,t,t+.45,.15);
   /* le pinceau : dans la main pendant l'accroche ; dans le pot ensuite ; il vole repeindre la planche 6 (02) puis l'orange (03b) */
   const DANS_POT=[POT[0]+6,POT[1]-235], A_POT=Math.PI-.22, A_MAIN=.35;
-  const ALLER=(t,co)=>({t0:t-1.25,t1:t-.45,t2:t+1.05,t3:t+1.85,co});
+  const ALLER=(t,co)=>({t0:t-1.65,t1:t-.45,t2:t+1.05,t3:t+2.25,co});
   const VOLS=[ALLER(tRepeins,'#f8f9fa'),ALLER(tIci+.35,'#40c057')];
   /* relecture 4 : le pinceau ne vole plus seul. Une main de grand (le bras vient du haut de l'image) le prend dans le pot, repeint, le repose ;
      au début, il quitte la main de Ti Margo en fondu et réapparaît dans le pot. */
   const prise=(x,y,a)=>[x-40*Math.sin(a),y+40*Math.cos(a)];
-  function brasGrand(c,gx,gy,ouverte=false){ const sx=gx+150, sy=-40; c.save(); c.lineCap='round'; c.lineJoin='round';
-    for(const [k,w] of [['rgba(0,0,0,.45)',54],['#7048e8',46]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo(gx+110,(sy+gy)/2,gx+18,gy-34); c.stroke(); }
+  /* relecture 6 : le bras tombe presque droit (dx = son décalage en haut) : il ne passe plus sur les planches voisines */
+  function brasGrand(c,gx,gy,ouverte=false,dx=0){ const sx=gx+18+dx, sy=-60; if(gy<-30) return; c.save(); c.lineCap='round'; c.lineJoin='round';
+    for(const [k,w] of [['rgba(0,0,0,.45)',54],['#7048e8',46]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.quadraticCurveTo(sx,(sy+gy)/2,gx+18,gy-20); c.stroke(); }
     c.fillStyle='#e8b48c'; c.strokeStyle='#8a4f22'; c.lineWidth=5; c.beginPath(); if(ouverte) c.ellipse(gx+6,gy-8,30,24,0,0,7); else c.roundRect(gx-30,gy-26,60,52,18); c.fill(); c.stroke();
     if(!ouverte){ c.lineWidth=3; for(const d of [-12,2,16]){ c.beginPath(); c.moveTo(gx-30,gy+d); c.lineTo(gx-12,gy+d); c.stroke(); } } c.restore(); }
   function lePinceau(T){ const pA=[XP(5),0], gP=prise(...DANS_POT,A_POT);
@@ -82,10 +83,12 @@ FILMS['intrus']=function(){
       /* la main descend du haut jusqu'au pot, et remonte après */
       if(T<v.t0||T>v.t3){ pinceau(dev,...DANS_POT,A_POT); const u=T<v.t0?douxE(entreE(T,v.t0-.6,v.t0)):1-douxE(entreE(T,v.t3,v.t3+.6)); brasGrand(dev,gP[0],gP[1]-(1-u)*(gP[1]+120),u<1); return; }
       let x,y,a;
-      if(T<v.t1){ const u=entreE(T,v.t0,v.t1), p=volMA(DANS_POT,haut,u,160); [x,y,a]=[p[0],p[1],A_POT+(Math.PI-A_POT)*douxE(u)]; }
+      /* du pot à la planche, et retour : la main sort par le haut de l'image et redescend au bon endroit (rien ne passe devant les planches) */
+      const HORS=-240, droit=(a,k)=>a+(Math.PI-a)*Math.min(1,Math.max(0,k)), etape=(P,Q,aP,aQ,u)=>u<.55?[P[0],P[1]+(HORS-P[1])*douxE(u/.55),droit(aP,u/.2)]:[Q[0],HORS+(Q[1]-HORS)*douxE((u-.55)/.45),droit(aQ,(1-u)/.14)];
+      if(T<v.t1) [x,y,a]=etape(DANS_POT,[haut[0],YH-46-180],A_POT,Math.PI,entreE(T,v.t0,v.t1));
       else if(T<v.t2){ [x,y,a]=[pA[0]+Math.sin(T*18)*14,yP-180,Math.PI]; }
-      else { const u=entreE(T,v.t2,v.t3), p=volMA([pA[0],YB-30-180],DANS_POT,u,160); [x,y,a]=[p[0],p[1],Math.PI+(A_POT-Math.PI)*douxE(u)]; }
-      pinceau(dev,x,y,a,v.co); brasGrand(dev,...prise(x,y,a)); return; }
+      else [x,y,a]=etape([pA[0]+Math.sin(v.t2*18)*14,YB-30-180],DANS_POT,Math.PI,A_POT,entreE(T,v.t2,v.t3));
+      pinceau(dev,x,y,a,v.co); brasGrand(dev,...prise(x,y,a),false,x>680?62:0); return; }
     pinceau(dev,...DANS_POT,A_POT); }
   const peint=(T,v)=>douxE(entreE(T,v.t1,v.t2));
 
@@ -112,7 +115,7 @@ FILMS['intrus']=function(){
       else { if(k===5) l=luMS(T,intr-.3,v.t0)*.9; const p=t2[k]; l=Math.max(l,dit(T,p),luMS(T,tVoila-.3)*.8); }
       plancheP(fond,k,n,{l,neuve:k===5?'blanche':null,u:k===5?u:0}); });
     lePinceau(T); pot(dev);
-    if(T<acc+6.4) ceintureMS(fond,1700,240,1.05);
+    if(T<acc+6.4) ceintureMS(fond,1700,196,1.05);
     K.nuit(T); }
 
   miniMS(tMontre+.9,'Où est <span style="color:#d9480f">l’intrus</span> ?',{x:640,w:1200,y:24,fs:96,bas:18,px:740,pw:1140});
