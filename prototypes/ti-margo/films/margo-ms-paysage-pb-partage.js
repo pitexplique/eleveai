@@ -40,6 +40,8 @@ FILMS['pb-partage']=function(){
   /* un poney, la tête par-dessus la barrière (de face) : robe, crinière */
   function poney(c,x,robe,crin,trait,l=0,mange=0){ const y=PY; if(l>0) lueurMS(c,x,y+30,190,230,l);
     c.save(); c.lineJoin='round'; c.lineWidth=6; c.strokeStyle=trait;
+    /* relecture 6 : les pattes de devant, jusqu'à l'herbe */
+    for(const d of [-1,1]){ c.fillStyle=robe; c.beginPath(); c.roundRect(x+d*40-24,620,48,86,8); c.fill(); c.stroke(); c.fillStyle='#5b4a3a'; c.beginPath(); c.roundRect(x+d*40-27,696,54,24,8); c.fill(); c.stroke(); }
     c.fillStyle=robe; c.beginPath(); c.moveTo(x-78,y+60); c.lineTo(x-92,640); c.lineTo(x+92,640); c.lineTo(x+78,y+60); c.closePath(); c.fill(); c.stroke();
     c.fillStyle=crin; for(const d of [-1,1]){ c.beginPath(); c.moveTo(x+d*70,y-40); c.quadraticCurveTo(x+d*120,y+80,x+d*96,630); c.lineTo(x+d*80,630); c.quadraticCurveTo(x+d*92,y+80,x+d*56,y-20); c.closePath(); c.fill(); }
     barriere(c,x-130,x+130);
@@ -60,7 +62,7 @@ FILMS['pb-partage']=function(){
     c.fillStyle='rgba(255,255,255,.3)'; c.fillRect(x-60,y-110,22,96); c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.arc(x,y-130,84,Math.PI*1.05,Math.PI*1.95); c.stroke(); c.restore(); }
 
   /* ---------- la question : lapins, carottes ---------- */
-  function carotte(c,x,yBas,h,l=0){ if(l>0) lueurMS(c,x,yBas-h*.5,h*.42,h*.62,l); c.save(); c.translate(x,yBas); const w=h*.36, haut=-h*.78;
+  function carotte(c,x,yBas,h,l=0){ if(l>0) lueurMS(c,x,yBas-h*.5,h*.34,h*.62,l); c.save(); c.translate(x,yBas); const w=h*.32, haut=-h*.78;
     c.fillStyle='#2f9e44'; for(const a of [-.45,0,.45]){ c.save(); c.translate(0,haut); c.rotate(a); c.beginPath(); c.ellipse(0,-h*.12,w*.16,h*.14,0,0,7); c.fill(); c.restore(); }
     c.fillStyle='#ff922b'; c.strokeStyle='#d9480f'; c.lineWidth=4; c.beginPath(); c.moveTo(-w/2,haut); c.quadraticCurveTo(0,haut-w*.25,w/2,haut); c.lineTo(0,0); c.closePath(); c.fill(); c.stroke();
     c.lineWidth=3; for(const v of [.3,.5,.7]){ c.beginPath(); c.moveTo(-w*.5*(1-v)+2,haut*(1-v)); c.lineTo(-w*.5*(1-v)+w*.18,haut*(1-v)); c.stroke(); } c.restore(); }
@@ -77,7 +79,7 @@ FILMS['pb-partage']=function(){
     if(lueur>0){ lueurMS(c,x,y,FW*.7,FH*.75,lueur*.8); haloMS(c,f,lueur); } if(pale>0) haloMS(c,f,pale,{pale:true});
     c.save(); c.fillStyle='#fffdf7'; c.strokeStyle=FC[i]; c.lineWidth=16; c.beginPath(); f(c); c.fill(); c.stroke();
     c.strokeStyle='rgba(0,0,0,.18)'; c.lineWidth=4; c.setLineDash([12,10]); c.beginPath(); c.moveTo(x,y-FH/2+24); c.lineTo(x,y+FH/2-24); c.stroke(); c.restore();
-    [-1,1].forEach((d,k)=>{ const gx=x+d*100, n=FN[i][k]; tete(c,gx,y-82,k); for(let a=0;a<n;a++) carotte(c,gx+(a-(n-1)/2)*54,y+122,124,lg[k]); }); }
+    [-1,1].forEach((d,k)=>{ const gx=x+d*100, n=FN[i][k]; tete(c,gx,y-82,k); for(let a=0;a<n;a++) carotte(c,gx+(a-(n-1)/2)*58  /* relecture 6 : les carottes ne se touchent plus */,y+122,124,lg[k]); }); }
 
   function dessiner(T){
     if(T>=j){ K.debut('maison'); const lp=luMS(T,tPareilJ-.3,tBye)*.7;
