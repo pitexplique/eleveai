@@ -84,3 +84,6 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 18/12 (mère CM1 n° 8) : voix du LOT 5 écrites, `SCRIPTS-ti-margo-cm1-multiplication-division.md` (n° 39-50, 36 questions 12 A / 12 B / 12 C, `verifier-voix.py` sans erreur,
   128 égalités et 119 mauvais choix recalculés par script). SOUMISES à Frédéric. ⛔ Ni JSON ni WAV avant son « go ».
   40 `multiplication_posee` : zéro au milieu (306 × 5) et « le résultat est-il possible ? », comme prévu.
+- [ ] 21/12 (mère CM1 lots 6 à 11) : inventaire refait, 61 micros sans vidéo, 51 à 111, exactement le plan. Voix du LOT 6 écrites (`SCRIPTS-ti-margo-cm1-algebre.md`,
+  51-58, 8 A / 8 B / 8 C, `verifier-voix.py` sans erreur), SOUMISES à Frédéric. ⛔ Ni JSON ni WAV avant son « go ». Sources compactes, générateur et contrôles :
+  `side-session-notes/local_7785aba2…/cm1-lots-6-11/` (`bash go.sh lot6 SCRIPTS-ti-margo-cm1-algebre.md` ; modifier `lotN.txt`, jamais le .md produit).
