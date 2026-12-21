@@ -31389,5 +31389,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_sonore&display=simple"
+ },
+ "margo-gs-retrait-short": {
+  "fichier": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-short.mp4",
+  "poster": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/26-gs-retrait/eleveai-maths-margo-gs-retrait-short-miniature.vignette.webp",
+  "titre": "Les flamants roses du lac : combien vont rester ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_retrait&display=simple"
  }
 }
