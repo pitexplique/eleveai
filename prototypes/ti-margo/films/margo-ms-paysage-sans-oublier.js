@@ -46,7 +46,7 @@ FILMS['sans-oublier']=function(){
     c.beginPath(); c.roundRect(x-w/2-10,yBas-h,w+20,32,8); c.fill(); c.stroke(); c.restore(); }
   /* l'arrosoir vert : (x, y) = le bout du bec ; verse = 0 → 1 */
   function arrosoir(c,x,y,verse=0,s=1){ c.save(); c.translate(x,y); /* au bout de la ligne, il se retourne : il reste dans l'écran */ c.scale(s*Math.max(-1,Math.min(1,(1650-x)/40)),s);
-    if(verse>0){ c.strokeStyle=`rgba(28,126,214,${.95*Math.min(1,verse)})`; c.lineWidth=9; c.lineCap='round'; for(let k=0;k<6;k++){ const o=(k*.17+verse*3)%1; const dx=-26+k*9; c.beginPath(); c.moveTo(dx,18+o*80); c.lineTo(dx-3,44+o*80); c.stroke(); } }
+    if(verse>0){ c.strokeStyle=`rgba(28,126,214,${.95*Math.min(1,verse)})`; c.lineWidth=9; c.lineCap='round'; for(let k=0;k<6;k++){ const o=(k*.17+verse*3)%1; const dx=-26+k*9; c.beginPath(); c.moveTo(dx,18+o*120); c.lineTo(dx-3,44+o*120); c.stroke(); } }
     c.rotate(-.35*Math.min(1,verse*3)); c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=6; c.lineJoin='round';
     c.beginPath(); c.moveTo(0,0); c.lineTo(100,60); c.lineTo(112,44); c.lineTo(10,-14); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.ellipse(-4,-2,18,10,-.6,0,7); c.fill(); c.stroke();
@@ -58,12 +58,13 @@ FILMS['sans-oublier']=function(){
   const PX=[720,925,1130,1335,1540,1745], PB=915, PT=PB-170, HY=PT-205*1.2;
   /* les bacs de la question : ROUGE (3e oubliée), bleu, jaune */
   const BX=[810,1240,1670], BB=905, BW=400, BT=BB-150, OFF=[-144,-48,48,144], GY=BT-352, BC=[['#e03131','#a51111'],['#1c7ed6','#0b4f91'],['#fab005','#b07700']];
-  const repos=[600,520];
+  /* ml6 : l'arrosoir au repos est posé sur la rambarde, au-dessus de la 1re fleur penchée, qu'il ne cache plus */
+  const repos=[590,350];
   /* où est le bec de l'arrosoir : il vole d'un point à l'autre ; arrose(t) = au-dessus de la fleur, à l'instant t */
-  function bec(T,cibles){ let x=repos[0], y=repos[1], v=0; for(const [t,cx,cy] of cibles){ const u=douxE(entreE(T,t-.75,t-.15)), w=1-douxE(entreE(T,t+1.05,t+1.4)); }
-    let pos=[...repos]; for(const [t,cx,cy] of cibles){ const u=douxE(entreE(T,t-.7,t-.15)); pos=[pos[0]+(cx-pos[0])*u,pos[1]+(cy-pos[1])*u]; v=Math.max(v,luMS(T,t-.15,t+.75,.2)); }
+  function bec(T,cibles,dep=repos){ let v=0;
+    let pos=[...dep]; for(const [t,cx,cy] of cibles){ const u=douxE(entreE(T,t-.7,t-.15)); pos=[pos[0]+(cx-pos[0])*u,pos[1]+(cy-pos[1])*u]; v=Math.max(v,luMS(T,t-.15,t+.75,.2)); }
     return [...pos,v]; }
-  const vers=(k,dy=0)=>[PX[k]+34,HY-125+dy];
+  const vers=(k,dy=k===5?-120:-85)=>[PX[k]+34,HY-125+dy];   /* ml6 : au bout de la ligne, l'arrosoir retourné passe plus haut que la 5e fleur ; partout, il passe au-dessus de la fleur voisine déjà droite */
 
   function dessiner(T){
     if(T>=j){ K.debut('chambre'); /* le lit, les doudous en ligne ; un cœur pour chacun au « bisou » */
@@ -84,7 +85,8 @@ FILMS['sans-oublier']=function(){
         fond.save(); fond.fillStyle=k1; fond.strokeStyle=k2; fond.lineWidth=7; fond.beginPath(); fond.roundRect(x-BW/2,BT,BW,BB-BT,20); fond.fill(); fond.stroke(); fond.fillStyle='rgba(255,255,255,.25)'; fond.fillRect(x-BW/2+12,BT+14,BW-24,16); fond.restore(); ombreMS(fond,x,BB+6,BW*.55,14); });
       if(R){ /* la main qui suit la ligne du bac rouge ; puis l'arrosoir pour la fleur oubliée */
         const z=luMS(T,tG[0]-.8,tG[3]+.9,.3); if(z>0){ const k=Math.min(3,tG.filter(t=>T>=t-.45).length-1), u=k<0?0:k; const x=BX[0]+OFF[Math.max(0,u)], y=BT-150; mainMA(dev,x+10,y,1.05,z); }
-        const [bx,by,v]=bec(T,[[tEau-.1,BX[0]+48+20,GY-40]]); if(T>=tVite-.6) arrosoir(dev,bx,by,v,.68);   /* plus petit : il ne couvre pas les gouttes du bac bleu */ }
+        const [bx,by,v]=bec(T,[[tEau-.1,BX[0]+48+20,GY-165]],[BX[0]+400,-160]);   /* ml6 : il arrive d'en haut et verse au-dessus des gouttes, sans les cacher */
+        if(T>=tVite-.6) arrosoir(dev,bx,by,v,.68);   /* plus petit : il ne couvre pas les gouttes du bac bleu */ }
       K.nuit(T); return; }
     const deux=T>=lig; K.debut(deux?'lendemain':'balcon');
     /* chaque fleur : baissée, puis droite quand l'arrosoir passe */
@@ -95,7 +97,7 @@ FILMS['sans-oublier']=function(){
     /* la flèche dorée sous les pots : je pars du bout, je suis la ligne */
     if(deux&&!window.MINI){ const u=douxE(entreE(T,tLigne-.2,tLigne+1.2)), z=1-luMS(T,tPers+1.2); if(u>0&&z>0){ const x0=650, x1=650+(1800-650)*u; fond.save(); fond.globalAlpha=z; fond.strokeStyle='#ffd43b'; fond.shadowColor='#ffc400'; fond.shadowBlur=24; fond.lineWidth=16; fond.lineCap='round'; fond.beginPath(); fond.moveTo(x0,975); fond.lineTo(x1,975); fond.stroke(); fond.beginPath(); fond.moveTo(x1-40,950); fond.lineTo(x1,975); fond.lineTo(x1-40,1000); fond.stroke(); fond.restore(); } }
     const cibles=deux?tL.map((t,k)=>[t,...vers(k)]):(T>=des?[[tD[0],...vers(1)],[tD[1],...vers(4)],[tD[2],...vers(0)],[tD[3],...vers(5)],[tD[4],...vers(2)]]:[]);
-    const [bx,by,v]=bec(T,cibles); arrosoir(dev,bx,by,v);
+    const [bx,by0,v]=bec(T,cibles), by=by0-600*(deux?douxE(entreE(T,tL[5]+1.1,tL[5]+2)):0); arrosoir(dev,bx,by,v);   /* ml6 : tout est arrosé, il s'en va par le haut : on voit les six fleurs */
     if(T<acc+4) ceintureMS(fond,1450,70,1);   /* relecture 4 : dans le ciel, au-dessus des toits */
     K.nuit(T); }
 
