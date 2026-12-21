@@ -52,6 +52,15 @@ FILMS['forme-poser']=function(){
     c.restore(); cadre(c,ZX[0],ZX[1],ZQ[0],ZQ[1]); }
   function decorMaison(c){ chambreMS(c,{sol:700}); }
 
+  /* ml6 : le bras se lève (u : 0 → 1) et finit par un vrai POUCE LEVÉ : quatre doigts repliés, le gros pouce en haut ; S l'épaule, C0 → C1 le coude, M0 → M1 la main */
+  function brasPouce(c,u,S,C0,C1,M0,M1,manche,peau,trait){ const v=(a,b)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u], C=v(C0,C1), M=v(M0,M1), dx=C[0]-M[0], dy=C[1]-M[1], d=Math.hypot(dx,dy), P=[M[0]+dx/d*26,M[1]+dy/d*26], N=[M[0]+dx/d*52,M[1]+dy/d*52];
+    c.save(); c.lineCap='round'; c.lineJoin='round'; for(const [k,w] of [[trait,36],[peau,27]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...N); c.lineTo(...P); c.stroke(); }
+    c.lineCap='round'; for(const [k,w] of [['#2b2b2b',52],[manche,42]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...S); c.lineTo(...C); c.lineTo(...N); c.stroke(); }
+    c.translate(...M); c.scale(1.12,1.12); c.fillStyle=peau; c.strokeStyle=trait; c.lineWidth=4.5;
+    /* la paume, puis le pouce (large à la base, bout rond, un peu penché), puis les quatre doigts repliés l'un sous l'autre */
+    c.beginPath(); c.roundRect(-24,-30,60,64,20); c.fill(); c.stroke();
+    const p=douxE(u); c.beginPath(); c.moveTo(33,-8); c.bezierCurveTo(36,-30,24,-44,18,-44-40*p); c.bezierCurveTo(15,-62-40*p,-12,-58-40*p,-9,-40-40*p); c.bezierCurveTo(-6,-34-20*p,-6,-38,-14,-24); c.stroke(); c.lineTo(4,0); c.closePath(); c.fill();
+    for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(-38,-27+k*15.5,46-k*2,17,8.5); c.fill(); c.stroke(); } c.restore(); }
   /* Hugo, à genoux derrière son seau de ciment ; pouce levé (0..1) */
   function hugo(c,pouce=0){ personneMS(c,1760,880,.9,{coul:'#f08c00',coupe:'court',chev:'#343a40',peau:'#8d5524',pantalon:'#495057'});
     /* la casquette */ c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4f8a'; c.lineWidth=5; c.beginPath(); c.arc(1760,880-.9*352,.9*88,Math.PI,0); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.roundRect(1760,880-.9*360,.9*130,.9*22,8); c.fill(); c.stroke();
@@ -62,13 +71,11 @@ FILMS['forme-poser']=function(){
     const main=(x,y)=>{ c.save(); c.fillStyle='#8d5524'; c.strokeStyle='#4a2c12'; c.lineWidth=5; c.beginPath(); c.ellipse(x,y,26,19,0,0,7); c.fill(); c.stroke(); c.restore(); };
     bras(1848,735,1838,846); main(1838,858);
     /* le pouce : le bras gauche se lève, côté terrasse, bien dégagé du corps */
-    const hx=1690+(1608-1690)*pouce, hy=858+(664-858)*pouce; bras(1672,735,hx,hy-12);
-    if(pouce<1){ c.save(); c.globalAlpha=1-pouce; main(hx,hy); c.restore(); }
-    if(pouce>0){ c.save(); c.globalAlpha=pouce; c.translate(hx,hy); c.fillStyle='#8d5524'; c.strokeStyle='#4a2c12'; c.lineWidth=5;
-      c.beginPath(); c.roundRect(-31,-24,62,56,18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-18,-74,24,58,12); c.fill(); c.stroke(); c.restore(); } }
+    if(pouce<=0){ bras(1672,735,1690,846); main(1690,858); }
+    else brasPouce(c,pouce,[1676,742],[1664,800],[1652,828],[1690,858],[1592,702],'#f08c00','#8d5524','#4a2c12'); }
 
   /* le carreau orange du début : où est-il, tourné de combien, levé ? */
-  const PILE=[1585,985];   /* relecture 4 : la pile remonte (plus collée au bord bas ni au seau) */
+  const PILE=[1583,970];   /* relecture 4 : la pile remonte (plus collée au bord bas ni au seau) */
   function etatT(T){ let [x,y]=PILE, a=0, h=1, z=entreE(T,tPrends-.4,tPrends);
     const u=douxE(entreE(T,tPrends,tPose1-.4)), sc=.8+.2*u; x+=(HOLE[0]-x)*u; y+=(HOLE[1]-12-y)*u-Math.sin(Math.PI*u)*120;
     const p=douxE(entreE(T,tPose1-.2,tPose1+.5)); h=1-p*.75;                                   /* il descend sur le trou… */
@@ -106,7 +113,7 @@ FILMS['forme-poser']=function(){
       trou(fond,Ph,luMS(T,tTrou0-.4,tPrends)*.9);
       hugo(fond,luMS(T,tClac2-.1,tTourner2-.2));
       /* la pile de carreaux orange, à côté du seau */
-      for(let k=2;k>=0;k--) carreau(fond,triP(PILE[0]-k*10,PILE[1]+k*12,RT*.8,0),...CT);
+      for(let k=2;k>=0;k--) carreau(fond,triP(PILE[0]-k*6,PILE[1]+k*12,RT*.8,0),...CT);
       if(E.z>0){ fond.save(); fond.globalAlpha=E.z; const lP=fit?luMS(T,tClac2-.1,tEntre2+1.4)*.95:luMS(T,tPrends-.2,tPrends+1.2)*.5;
         const P=triP(E.x,E.y,RT*E.sc*(1+.06*E.h),E.a); carreau(fond,P,...CT,{l:lP,ombre:E.h});
         /* les pointes qui dépassent */ const lp=T<tou?luMS(T,tPointes-.3,tDepassent+1.4):0; if(lp>0) for(const [px,py] of P) lueurMS(fond,px,py,46,46,lp);
@@ -127,7 +134,7 @@ FILMS['forme-poser']=function(){
     }
     K.nuit(T); }
 
-  miniMS(tTourner2+.3,'Ça n\'entre pas ? Je le <span style="color:#e8590c">tourne</span> !',{x:560,w:1320,y:20,fs:80,bas:30,px:20,pw:1080});
+  miniMS(tTourner2+.3,'Ça n\'entre pas ? Je le <span style="color:#e8590c">tourne</span> !',{x:560,w:1320,y:20,fs:80,bas:14,px:20,pw:1080});
   const f=K.film({ cuts:[q,j],
     jouer(P,T,cam){ const g=gestesMS(P,T); camMS(cam); mainD.g.scale.setScalar(1); scene.x=X_MS(225); scene.y=0; scene.ry=.2; dessiner(T);
       if(T<acc+1.4) g.salut(T-acc,1.5);
