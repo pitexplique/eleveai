@@ -97,7 +97,7 @@ FILMS['multiplier-mental']=function(outils){
     else if(T>=q2){ /* 18 clients, un dessert à 9 euros */
       ligneTA(c,T,205,64,[['18',t18Q],['×',t9Q-.15,J],['9',t9Q],['=',tComb2],['?',tComb2+.1,J]],108,{maxW:540});
       placesTA(18,6,205,262,560,290).forEach((p,i)=>{ const t=t18Q+i*.045; if(T>=t) busteMu39P(c,p.x,p.y-10,27,{...mineMu39P(i),z:zoom(T,t,.25)}); });
-      sarahMu39P(c,-10,1010,1.02,{porte:'gateau'}); et(c,T,t18Q+.5,'18 clients',376,456,48,BLEU); et(c,T,t9Q,`dessert${NBSP}: 9${NBSP}€`,352,668,48,ROSE); }
+      sarahMu39P(c,2,1040,.98,{porte:'gateau'}); et(c,T,t18Q+.5,'18 clients',376,456,48,BLEU); et(c,T,t9Q,`dessert${NBSP}: 9${NBSP}€`,352,668,48,ROSE); }
     else if(T>=rep1){ /* 23 × 4 = 80 + 12 */
       for(let i=0;i<23;i++){ const d=i>=20, t=d?t3:tV; tabMu39P(c,-48+(i%10)*56,34+Math.floor(i/10)*58,17,4,{chaises:true,coul:d?'#ffc078':'#a5d8ff',z:d?(T>=t?1:.98):1}); }
       ligneTA(c,T,205,262,[['20',tV],['×',tVf,J],['4',tV4],['=',t80-.05],['80',t80]],92,{maxW:550}); ligneTA(c,T,205,362,[['3',t3],['×',t3f,J],['4',t34],['=',t12-.05],['12',t12]],92,{maxW:550}); ligneTA(c,T,205,472,[['80',t80b],['+',tp,J],['12',t12b],['=',t92-.05],['92',t92,OK]],104,{maxW:550});
