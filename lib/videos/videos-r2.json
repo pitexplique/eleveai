@@ -31398,5 +31398,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_retrait&display=simple"
+ },
+ "margo-ms-position-short": {
+  "fichier": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-short.mp4",
+  "poster": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-short-miniature.vignette.webp",
+  "titre": "Le doudou sur le canapé : entre, au milieu — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_espace_position&display=simple"
+ },
+ "margo-ms-rang-compter-short": {
+  "fichier": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-short.mp4",
+  "poster": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-short-miniature.png",
+  "vignette": "ms/maths/ti-margo/19-ms-rang-compter/eleveai-maths-margo-ms-rang-compter-short-miniature.vignette.webp",
+  "titre": "Le doudou dans le train : le bon rang — moyenne section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=rang&microId=ms_rang_compter&display=simple"
  }
 }
