@@ -26,7 +26,7 @@ FILMS['comparer-compter']=function(outils){
     else if(type==='pomme'){ c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.beginPath(); c.moveTo(0,-r*.7); c.bezierCurveTo(r*1.25,-r*1.25,r*1.2,r*.95,0,r*.95); c.bezierCurveTo(-r*1.2,r*.95,-r*1.25,-r*1.25,0,-r*.7); c.fill(); c.stroke();
       c.strokeStyle='#6b4226'; c.lineWidth=5; c.beginPath(); c.moveTo(0,-r*.7); c.lineTo(r*.12,-r*1.05); c.stroke(); c.fillStyle='#51cf66'; c.beginPath(); c.ellipse(r*.36,-r*.98,r*.26,r*.12,-.3,0,7); c.fill(); }
     else { c.rotate(-.25); c.fillStyle='#ffd43b'; c.strokeStyle='#b08000'; c.beginPath(); c.moveTo(-r*1.5,-r*.4); c.quadraticCurveTo(0,r*1.1,r*1.5,-r*.4); c.quadraticCurveTo(0,r*.35,-r*1.5,-r*.4); c.fill(); c.stroke(); c.fillStyle='#6b4226'; c.beginPath(); c.arc(-r*1.5,-r*.4,5,0,7); c.fill(); }
-    c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-r*.35,-r*.3,r*.2,r*.12,-.6,0,7); c.fill(); c.restore(); }
+    c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); type==='banane'?c.ellipse(-r*.35,r*.12,r*.2,r*.06,.25,0,7):c.ellipse(-r*.35,-r*.3,r*.2,r*.12,-.6,0,7); c.fill(); c.restore(); }
   /* le tas de n fruits sur une cagette : rangées 3, 2, 1 (4 = 3 + 1) */
   const TAS={4:[[-1,0],[0,0],[1,0],[-.5,-1]],5:[[-1,0],[0,0],[1,0],[-.5,-1],[.5,-1]],6:[[-1,0],[0,0],[1,0],[-.5,-1],[.5,-1],[0,-2]]};
   function cagette(c,x,type,n,{lueur=0,pale=0,L=()=>0,z=1}={}){ if(z<=0) return; const w=290, h=130, y0=ETAL-h, r=42, dy={citron:61,orange:73,pomme:78}[type];   /* relecture 6 : le fruit du haut est posé dans le creux, ceux du bas sont espacés */   /* relecture 4 : cagettes moins larges, à 30 px des bords et 70 px l'une de l'autre */
@@ -38,8 +38,7 @@ FILMS['comparer-compter']=function(outils){
   function dessiner(T){ K.debut();
     if(T>=jeu){ /* la corbeille de la maison : des pommes et des bananes */
       for(let k=0;k<3;k++){ const z=entreE(T,tPommes-.4+k*.2,tPommes+k*.2); if(z>0){ fond.save(); fond.globalAlpha=z; fruit(fond,180+k*150,ETAL-58,56,'pomme',0); fond.restore(); } }
-      for(let k=0;k<2;k++){ const z=entreE(T,tBananes-.4+k*.2,tBananes+k*.2); if(z>0){ fond.save(); fond.globalAlpha=z; fruit(fond,700+k*220,ETAL-50,62,'banane',luMS(T,tMoinsJ-.3,tBye)); fond.restore(); } }
-      lueurMS(fond,370,ETAL-50,230,90,luMS(T,tPommes-.3,tBananes)*.5);
+      for(let k=0;k<2;k++){ const z=entreE(T,tBananes-.4+k*.2,tBananes+k*.2); if(z>0){ fond.save(); fond.globalAlpha=z; fruit(fond,700+k*220,ETAL-30,62,'banane',luMS(T,tMoinsJ-.3,tBye)); fond.restore(); } }
       K.nuit(T); return; }
     const R=T>=r;
     QF.forEach(([ty,n],i)=>{ let lu=0, pa=0, L=()=>0, z=1;
