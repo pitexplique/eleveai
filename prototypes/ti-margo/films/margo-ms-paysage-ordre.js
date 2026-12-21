@@ -150,7 +150,7 @@ FILMS['ordre']=function(){
     const ouv=douxE(entreE(T,tGrand-.2,tGrand+.4))*(1-douxE(entreE(T,tFour+.9,tFour+1.4)));
     const uIn=entreE(T,tGrand+.6,tFour+.8), dedans=uIn>=1, lum=luMS(T,tAtt-.4), gon=entreE(T,tAtt-.2,tAtt+1.8);
     four(fond,{o:ouv,lum,g:gon,dedans});
-    { const k=uV*(1-retour), sx=SX+(MX-300-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; fond.beginPath(); fond.moveTo(sx+120,sy-60); fond.quadraticCurveTo(MX-20,sy-20,MX,TY-60); fond.stroke(); fond.restore(); }
+    { const k=uV*(1-retour), sx=SX+(MX-300-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; const an=.75*k, bx=sx+168*Math.cos(an)+150*Math.sin(an), by=sy+168*Math.sin(an)-150*Math.cos(an); /* relecture 9 : la pâte coule du bord du saladier */ fond.beginPath(); fond.moveTo(bx,by); fond.quadraticCurveTo(MX,by,MX,TY-60); fond.stroke(); fond.restore(); }
       if(T<tEns+1.3) { const an=.75*k; brasMS(dev,sx-150*Math.cos(an)+130*Math.sin(an),sy-150*Math.sin(an)-130*Math.cos(an)); } /* relecture 9 : la main reste sur le bord du saladier qui se penche */ }
     if(!dedans){ /* le moule sur la table, puis dans les mains du grand vers le four */
       /* relecture 7 : le moule monte, passe AU-DESSUS du four, puis descend tout droit : les manches ne cachent plus les boutons */
