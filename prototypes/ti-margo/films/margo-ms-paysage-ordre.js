@@ -118,7 +118,7 @@ FILMS['ordre']=function(){
   function dessiner(T){
     if(T>=j){ K.debut('chambre'); const it=[[tDJ,765],[tEJ,1145],[tFJ,1480]];
       it.forEach(([t,x],k)=>{ const z=zoom(T,t-.15,.35); if(z<=0) return; const l=luMS(T,t-.1,t+1.6)*.85; lueurMS(fond,x,[840,890,800][k],170,170,l);  /* relecture 6 : la lumière derrière l'objet nommé */ ombreMS(fond,x,950,140,18);
-        if(k===0) chaussettes(fond,x,920,1.2*z); if(k===1){ chaussureMA(fond,x-90,905,1.15*z,'#4dabf7'); chaussureMA(fond,x+90,905,1.15*z,'#4dabf7'); } if(k===2) manteauMA(fond,x,640,1.45*z,'#ffc933'); });
+        if(k===0) chaussettes(fond,x,920,1.2*z); if(k===1){ chaussureMA(fond,x-90,905,1.15*z,'#4dabf7'); chaussureMA(fond,x+90,905,1.15*z,'#4dabf7'); } if(k===2){ /* relecture 9 : le ciré pend à un portemanteau, il ne tient plus debout tout seul */ fond.save(); fond.globalAlpha=Math.min(1,z); fond.lineCap='round'; for(const [co,w] of [['#5c3a1e',26],['#8a5a2b',15]]){ fond.strokeStyle=co; fond.lineWidth=w; fond.beginPath(); fond.moveTo(x,930); fond.lineTo(x,585); fond.moveTo(x-85,955); fond.lineTo(x,915); fond.lineTo(x+85,955); fond.stroke(); } fond.fillStyle='#8a5a2b'; fond.strokeStyle='#5c3a1e'; fond.lineWidth=6; fond.beginPath(); fond.arc(x,578,20,0,7); fond.fill(); fond.stroke(); fond.restore(); manteauMA(fond,x,640,1.45*z,'#ffc933'); } });
       if(T>=tRac-.3){ const z=zoom(T,tRac-.3,.4); enfantMS(fond,1765,990,1.6*Math.min(1,z),{coul:'#e03131',dir:-1}); }
       K.nuit(T); return; }
     if(T>=q){ K.debut('jardin'); const R=T>=r;
@@ -151,7 +151,7 @@ FILMS['ordre']=function(){
     const uIn=entreE(T,tGrand+.6,tFour+.8), dedans=uIn>=1, lum=luMS(T,tAtt-.4), gon=entreE(T,tAtt-.2,tAtt+1.8);
     four(fond,{o:ouv,lum,g:gon,dedans});
     { const k=uV*(1-retour), sx=SX+(MX-300-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; fond.beginPath(); fond.moveTo(sx+120,sy-60); fond.quadraticCurveTo(MX-20,sy-20,MX,TY-60); fond.stroke(); fond.restore(); }
-      if(T<tEns+1.3) brasMS(dev,sx-150*Math.cos(.75*k),sy-130+60*k); }
+      if(T<tEns+1.3) { const an=.75*k; brasMS(dev,sx-150*Math.cos(an)+130*Math.sin(an),sy-150*Math.sin(an)-130*Math.cos(an)); } /* relecture 9 : la main reste sur le bord du saladier qui se penche */ }
     if(!dedans){ /* le moule sur la table, puis dans les mains du grand vers le four */
       /* relecture 7 : le moule monte, passe AU-DESSUS du four, puis descend tout droit : les manches ne cachent plus les boutons */
       const YH=350, p=[MX+(VX-MX)*douxE(entreE(uIn,.1,.62)),etapesMS(uIn,TY,[[0,.3,YH],[.6,1,OY0+140+214]])]; moule(fond,p[0],p[1],1-.1*uIn,{pate:entreE(T,tEns+.2,tEns+1)});
