@@ -31272,5 +31272,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_jours&display=simple"
+ },
+ "margo-gs-reunion-short": {
+  "fichier": "gs/maths/ti-margo/24-gs-reunion/eleveai-maths-margo-gs-reunion-short.mp4",
+  "poster": "gs/maths/ti-margo/24-gs-reunion/eleveai-maths-margo-gs-reunion-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/24-gs-reunion/eleveai-maths-margo-gs-reunion-short-miniature.vignette.webp",
+  "titre": "Les feuilles d'automne : combien en tout ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_reunion&display=simple"
  }
 }
