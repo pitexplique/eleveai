@@ -3,8 +3,8 @@
    en cache une, puis deux. Question : cinq balles, on en voit trois ; cartes à points verte (1) à gauche, ORANGE (2) au milieu,
    violette (3) à droite → l'orange. 12 s de silence. */
 FILMS['pb-chapeau']=function(){
-  const TABLE=640, BR=72, BY=TABLE-BR+2, B4=[750,940,1130,1440], B4b=[750,940,1363,1517], BQ=[750,940,1130,1363,1517], HX=1440, SPR=[1350,1540];   /* relecture 4 : cachées = serrées SOUS le chapeau (1,15 fois plus grand), découvertes = elles s'écartent */
-  const MILA=[1765,TABLE], MS=.92, TETE=[MILA[0],TABLE-400*MS], CX=[800,1240,1680], CY=845, CS=225;
+  const TABLE=640, BR=72, BY=TABLE-BR+2, B4=[740,930,1120,1440], B4b=[740,930,1363,1517], BQ=[740,930,1120,1363,1517], HX=1440, SPR=[1350,1540];   /* relecture 4 : cachées = serrées SOUS le chapeau (1,15 fois plus grand), découvertes = elles s'écartent */
+  const MILA=[1790,TABLE-12], MS=.92, TETE=[MILA[0],MILA[1]-30-400*MS]   /* relecture 7 : Mila est DERRIÈRE la table (élargie jusqu'à elle), les mains posées dessus */, CX=[800,1240,1680], CY=845, CS=225;
   const K=kitMS({'00-accroche':8.604,'01-quatre':14.803,'02-une-cachee':16.392,'03-deux-cachees':14.99,'04-question':14.741,'04b-reponse':19.745,'05-jeu':17.62},
     {scene:decorScene,cuisine:decorCuisine},{'04-question':12.4});
   const {fond,dev,q,r,j}=K, [acc,quatre,une,deux]=K.t;
@@ -22,31 +22,33 @@ FILMS['pb-chapeau']=function(){
     c.strokeStyle='rgba(90,10,30,.45)'; c.lineWidth=6; for(let k=1;k<4;k++){ const x=x0+(x1-x0)*k/4; c.beginPath(); c.moveTo(x,0); c.quadraticCurveTo(x-sens*20,450,x+sens*10,880); c.stroke(); } c.restore(); }
   function decorScene(c){ /* le fond de scène, les rideaux rouges, le plancher, la table de Mila */
     const g=c.createLinearGradient(0,0,0,880); g.addColorStop(0,'#3b2c6b'); g.addColorStop(1,'#6741d9'); c.fillStyle=g; c.fillRect(0,0,1920,880);
-    c.fillStyle='rgba(255,236,153,.85)'; for(let k=0;k<30;k++){ const x=650+(k*397)%1200, y=120+(k*173)%420; c.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, d=i%2?4:10; c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d); } c.closePath(); c.fill(); }
+    c.fillStyle='rgba(255,236,153,.85)'; for(let k=0;k<30;k++){ const x=650+(k*397)%1200, y=120+(k*173)%420; if(y<160||y>420) continue;   /* pas d'étoile derrière les balles, ni à moitié sous le titre de la miniature */ c.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, d=i%2?4:10; c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d); } c.closePath(); c.fill(); }
     rideau(c,1870,1920,-1); rideau(c,0,120,1);
     c.fillStyle='#c92a2a'; c.fillRect(0,0,1920,70); c.fillStyle='#fab005'; for(let x=20;x<1920;x+=60){ c.beginPath(); c.arc(x,74,12,0,Math.PI); c.fill(); }
     plancherMS(c,880,'#c08552','#8a5a2b'); c.fillStyle='#fab005'; c.fillRect(0,858,1920,24); }
-  function table(c){ c.save(); c.fillStyle='#862e9c'; c.strokeStyle='#4a1d5e'; c.lineWidth=6; c.beginPath(); c.roundRect(640,TABLE,1030,22,6); c.fill(); c.stroke();
-    c.fillStyle='#ae3ec9'; c.beginPath(); c.moveTo(650,TABLE+20); c.lineTo(1660,TABLE+20); c.lineTo(1640,860); c.lineTo(670,860); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#fab005'; for(let x=680;x<1650;x+=40){ c.beginPath(); c.moveTo(x,860); c.lineTo(x+20,860); c.lineTo(x+10,880); c.closePath(); c.fill(); }
-    c.fillStyle='rgba(255,236,153,.9)'; for(const x of [800,1150,1500]){ c.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, d=i%2?14:34; c.lineTo(x+Math.cos(a)*d,770+Math.sin(a)*d); } c.closePath(); c.fill(); } c.restore(); }
-  function decorCuisine(c){ c.fillStyle='#fff4e6'; c.fillRect(0,0,1920,560); c.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1920;x+=150) c.fillRect(x,0,64,560); fenetreMS(c,1400,90,380,300);
+  function table(c){ c.save(); c.fillStyle='#862e9c'; c.strokeStyle='#4a1d5e'; c.lineWidth=6; c.beginPath(); c.roundRect(640,TABLE,1255,22,6); c.fill(); c.stroke();
+    c.fillStyle='#ae3ec9'; c.beginPath(); c.moveTo(650,TABLE+20); c.lineTo(1885,TABLE+20); c.lineTo(1865,860); c.lineTo(670,860); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle='#fab005'; for(let x=680;x<1860;x+=40){ c.beginPath(); c.moveTo(x,860); c.lineTo(x+20,860); c.lineTo(x+10,880); c.closePath(); c.fill(); }
+    c.fillStyle='rgba(255,236,153,.9)'; for(const x of [1020,1460]){ c.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, d=i%2?14:34; c.lineTo(x+Math.cos(a)*d,770+Math.sin(a)*d); } c.closePath(); c.fill(); } c.restore(); }
+  function decorCuisine(c){ c.fillStyle='#fff4e6'; c.fillRect(0,0,1920,560); c.fillStyle='rgba(255,192,120,.2)'; for(let x=0;x<1920;x+=150) c.fillRect(x,0,64,560); plancherMS(c,560); fenetreMS(c,1400,90,380,300);   /* relecture 7 : un vrai sol de cuisine */
     c.fillStyle='#d9a066'; c.strokeStyle='#8a5a2b'; c.lineWidth=8; c.beginPath(); c.moveTo(640,560); c.lineTo(1880,560); c.lineTo(1920,1080); c.lineTo(600,1080); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='rgba(138,90,43,.18)'; for(let k=1;k<5;k++) c.fillRect(600,560+k*104,1320,5); }
+    c.fillStyle='rgba(138,90,43,.18)'; for(let k=1;k<5;k++){ const d=40*k*104/520; c.fillRect(640-d+4,560+k*104,1240+2*d-8,5); } }
 
   /* ---------- les objets ---------- */
-  function balle(c,x,l=0){ if(l>0) lueurMS(c,x,BY,BR*1.6,BR*1.6,l); ombreMS(c,x,TABLE+4,BR*.9,BR*.15,.35); balleMA(c,x,BY,BR); }
+  /* relecture 7 : un halo LOCAL, qui ne déborde que de ~20 px (celui du cadre commun mordait sur les voisins) */
+  function haloCha(c,chemin,l,{pale=false}={}){ if(l<=0) return; c.save(); c.globalAlpha=Math.min(1,l)*(pale?.85:1); c.shadowColor=pale?'#ffffff':'#ffc400'; c.shadowBlur=18; c.strokeStyle=pale?'#ffffff':'#ffd43b'; c.lineWidth=24; c.lineJoin='round'; c.beginPath(); chemin(c); c.stroke(); if(!pale) c.stroke(); c.restore(); }
+  function balle(c,x,l=0){ haloCha(c,cc=>cc.arc(x,BY,BR,0,7),l*1.15); ombreMS(c,x,TABLE+4,BR*.9,BR*.15,.35); balleMA(c,x,BY,BR); }
   /* le chapeau haut-de-forme : (x, y) = le milieu du bord, s = la taille ; l = la lueur */
-  function chapeau(c,x,y,s,l=0){ c.save(); c.translate(x,y); c.scale(s,s); if(l>0) haloMS(c,cc=>cc.roundRect(-150,-250,300,250,20),l,{ep:26});
+  function chapeau(c,x,y,s,l=0){ c.save(); c.translate(x,y); c.scale(s,s); if(l>0) haloCha(c,cc=>cc.roundRect(-150,-254,300,250,12),l);
     c.fillStyle='#212529'; c.strokeStyle='#000'; c.lineWidth=5; c.beginPath(); c.moveTo(-140,-8); c.lineTo(-150,-250); c.quadraticCurveTo(0,-270,150,-250); c.lineTo(140,-8); c.closePath(); c.fill(); c.stroke();
     c.fillStyle='#c92a2a'; c.fillRect(-142,-70,284,40); c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,-4,190,26,0,0,7); c.fill(); c.stroke();
     c.fillStyle='rgba(255,255,255,.18)'; c.fillRect(-110,-230,30,150); c.restore(); }
-  function mila(c){ personneMS(c,MILA[0],MILA[1]+30,MS,{coul:'#5f3dc4',coupe:'long',chev:'#3b2314',peau:'#c68642',pantalon:'#343a40'}); }
+  function mila(c){ personneMS(c,MILA[0],MILA[1],MS,{coul:'#5f3dc4',coupe:'long',chev:'#3b2314',peau:'#c68642',pantalon:'#343a40'}); }
   /* où est le chapeau : sur la tête de Mila, posé sur les balles, levé */
-  const TETEc=[TETE[0],TETE[1]+6,.5], POSE=[HX,TABLE+4,1.15], LEVE=[HX,TABLE-190,1.15];
+  const TETEc=[TETE[0],TETE[1]+6,.5], POSE=[HX,TABLE+4,1.15], LEVE=[HX,TABLE-204,1.15];
   function ouChapeau(T){ let L;
     if(T<une) L=[]; else if(T<deux) L=[[tPose2-.2,tPose2+.7,POSE],[tIl2-.3,tIl2+.3,LEVE]];
-    else if(T<q) L=[[deux-.6,deux+.4,TETEc],[tMaint3-.4,tMaint3+.5,POSE],[tIl3-.3,tIl3+.3,LEVE]];
+    else if(T<q) L=[[deux+.05,deux+.95,TETEc],[tMaint3-.4,tMaint3+.5,POSE],[tIl3-.3,tIl3+.3,LEVE]];
     else if(T<r) L=[[tAbraQ-.1,tAbraQ+.8,POSE]];
     else L=[[r-1,r-.9,POSE],[tIlR-.3,tIlR+.3,LEVE]];
     let v=(T>=une&&T<deux)||(T>=deux&&T<q)?(T<deux?TETEc:LEVE):(T>=r?POSE:TETEc), h=0;
@@ -58,13 +60,13 @@ FILMS['pb-chapeau']=function(){
   function torchon(c,x,y,u){ if(u<=0) return; c.save(); c.globalAlpha=Math.min(1,u*2); c.translate(x,y-(1-u)*200); c.beginPath(); c.roundRect(-230,-220,460,420,26); c.clip();
     for(let i=0;i<6;i++) for(let k=0;k<6;k++){ c.fillStyle=(i+k)%2?'#fff':'#74c0fc'; c.fillRect(-230+i*77,-220+k*70,77,70); } c.restore();
     c.save(); c.globalAlpha=Math.min(1,u*2); c.strokeStyle='#1971c2'; c.lineWidth=6; c.beginPath(); c.roundRect(x-230,y-(1-u)*200-220,460,420,26); c.stroke(); c.restore(); }
-  function carteMain(c,n,l){ if(n<=0) return; carteMS(c,330,150,260,230,{lueur:l}); mainMS(c,330,250,1.15,n,'#51cf66',{lueur:l*.5,index:true}); }
+  function carteMain(c,n,l){ if(n<=0) return; haloCha(c,cc=>cc.roundRect(200,50,260,230,36),l); carteMS(c,330,165,260,230); mainMS(c,330,240,1.05,n,'#51cf66',{index:true}); }
   const nb=(T,L)=>L.filter(t=>T>=t-.1).length;
 
   function dessiner(T){
     if(T>=j){ K.debut('cuisine'); const lc=luMS(T,tCombienJ-.3,tBye)*.6;
       [820,1040,1260,1480].forEach((x,k)=>{ const z=entreE(T,tPoseJ-.4+k*.2,tPoseJ+k*.2); if(z>0){ fond.save(); fond.globalAlpha=z; cuillere(fond,x,820,0); fond.restore(); } });
-      torchon(fond,1370,830,entreE(T,tCache-.3,tCache+.5)); if(lc>0) lueurMS(dev,1370,830,280,220,lc*.6);
+      haloCha(fond,cc=>cc.roundRect(1140,610,460,420,26),lc*1.6); torchon(fond,1370,830,entreE(T,tCache-.3,tCache+.5));
       K.nuit(T); return; }
     K.debut('scene'); const R=T>=r, Q=T>=q;
     mila(fond); table(fond);
@@ -74,12 +76,12 @@ FILMS['pb-chapeau']=function(){
       for(let k=0;k<4;k++){ const x=B4[k]+(B4b[k]-B4[k])*ph+(k>=2?(SPR[k-2]-B4b[k])*sp:0); let l=0;
         if(T<quatre) l=luMS(T,tBalles0-.3,tBalles0+1.4)*.6;
         else if(T<une){ const n=nb(T,c1); l=k<n?(k===n-1?Math.max(.4,lueurMA(T,c1[k]-.1,c1[k]+.8)):.35):0; if(T>=t4-.3) l=Math.max(l,luMS(T,t4-.3,une-.6)*.8); }
-        else if(T<deux){ if(k<3) l=Math.max(luMS(T,tTrois2-.3,tAvait-.3)*.8,luMS(T,tTroisB-.3,tEnc2-.3)*.8); else l=luMS(T,tIl2-.2)*.9; }
-        else { if(k<2) l=Math.max(luMS(T,tDeux3-.3,tE3[0]-.3)*.8); else l=luMS(T,tIl3-.2)*.9; }
+        else if(T<deux){ if(k<3) l=Math.max(luMS(T,tTrois2-.3,tAvait-.3)*.8,luMS(T,tTroisB-.3,tEnc2-.3)*.8); else l=luMS(T,tIl2+.3)*.9; }
+        else { if(k<2) l=Math.max(luMS(T,tDeux3-.3,tE3[0]-.3)*.8); else l=luMS(T,tIl3+.55)*.9;   /* relecture 7 : une fois les balles écartées, leurs halos ne se touchent pas */ }
         balle(fond,x,l); } }
     else for(let k=0;k<5;k++){ let l=0;
       if(!R) l=Math.max(luMS(T,tCinqQ-.3,tAbraQ-.2)*.7,k<3?luMS(T,tTroisQ-.3,tChapQ-.3)*.8:0);
-      else l=k<3?Math.max(luMS(T,tVoisR-.3,tER[0]-.3)*.85):luMS(T,tIlR-.2)*.9;
+      else l=k<3?Math.max(luMS(T,tVoisR-.3,tER[0]-.3)*.85):luMS(T,tIlR+.55)*.9;
       const ser=douxE(entreE(T,tAbraQ+.05,tAbraQ+.7)), spR=R?douxE(entreE(T,tIlR-.1,tIlR+.6)):0;
       const x=k<3?BQ[k]:SPR[k-3]+(BQ[k]-SPR[k-3])*(R?1-spR:ser);
       balle(fond,x,l); }
