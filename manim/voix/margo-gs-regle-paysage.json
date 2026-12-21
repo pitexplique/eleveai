@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis chez Aline. Aline est architecte : elle dessine les maisons avant qu'on les construise. Les murs doivent être bien droits ! Aujourd'hui, on apprend à tracer un trait avec une règle.",
+  "01-sans": "J'essaie sans règle… Oh là là ! Mon trait fait des vagues. Mon mur est tout tordu !",
+  "02-geste": "Aline me montre. Je pose la règle. J'appuie au milieu, avec ma main bien à plat. Mes doigts restent loin du bord. Puis mon crayon glisse tout le long de la règle. Je lève la règle… Mon trait est bien droit !",
+  "03-question": "Question ! Quelle règle est bien tenue ? Fais le geste avec ta main ! Puis choisis. A : la règle jaune. B : la règle bleue. C : la règle rouge.",
+  "03b-reponse": "Réponse B ! La main est bien à plat, au milieu : la règle ne bouge pas. Avec la jaune, un doigt dépasse : le trait fait une bosse ! Et avec la rouge, un seul doigt appuie au bout : la règle tourne.",
+  "04-question": "Question ! Je veux tracer un trait, du point rouge jusqu'au point bleu. Quelle règle est bien posée ? Suis le bord avec ton doigt ! Puis choisis. A : la règle verte. B : la règle orange. C : la règle violette.",
+  "04b-reponse": "Réponse A ! Le bord de la règle verte touche les deux points. Mon crayon part du rouge… et il arrive au bleu. Bravo ! La règle orange touche un seul point. Et la violette ne touche pas les points. Regarde : mon trait, c'est le mur de la maison !",
+  "05-appris": "Ce que tu as appris ! Je pose la règle sur les deux points, j'appuie au milieu avec ma main bien à plat, et mon crayon glisse le long du bord !",
+  "06-fin": "C'est fini. À bientôt !"
+}

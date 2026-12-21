@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis sur un chantier, avec Basile. Basile est charpentier : il construit les toits, avec du bois. Et dans un toit, il y a beaucoup de triangles ! Aujourd'hui, on va trouver les vrais triangles.",
+  "01-solide": "Je pousse ce carré en bois… Oh ! Il se penche. Je pousse ce triangle… Il ne bouge pas ! Un triangle, c'est très solide. Voilà pourquoi Basile en met dans les toits.",
+  "02-regle": "Un triangle a trois côtés, bien droits, et trois sommets. Il peut être très pointu, tout plat, ou la tête en bas. C'est toujours un triangle ! Mais là, regarde : il y a un trou. C'est ouvert : ce n'est pas un triangle.",
+  "03-question": "Question ! Une seule de ces formes est un vrai triangle. Laquelle ? Suis le bord avec ton doigt ! Puis choisis. A : la forme bleue. B : la forme rouge. C : la forme verte.",
+  "03b-reponse": "Réponse C ! Je fais le tour de la verte. Trois côtés bien droits, et pas de trou : c'est un triangle, même tout plat ! La bleue est ouverte. Et la rouge a un petit côté en haut : ça fait quatre côtés.",
+  "04-question": "Question ! Attention, je cherche maintenant la forme qui n'est pas un triangle. Regarde bien les côtés ! Puis choisis. A : la forme jaune. B : la forme violette. C : la forme orange.",
+  "04b-reponse": "Réponse B ! La violette a un côté courbé, comme une part de pizza. Un triangle a trois côtés bien droits. La jaune et l'orange ont trois côtés bien droits : ce sont des triangles. Hop, sur le toit !",
+  "05-appris": "Ce que tu as appris ! Un triangle a trois côtés, bien droits, et il est bien fermé. Pointu, plat ou penché, c'est un triangle !",
+  "06-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans l'atelier de Flora. Flora est verrière : elle fabrique des fenêtres en verre, de toutes les couleurs. Aujourd'hui, on va retrouver la même forme, même quand elle a tourné !",
+  "01-tourne": "Voici une vitre bleue. Je suis ses côtés avec mon doigt. Un côté. Et encore un, ça fait deux. Et encore un, ça fait trois. C'est un triangle. Maintenant, je le tourne… Il a toujours trois côtés. C'est toujours la même forme !",
+  "02-taille": "Et ces deux vitres ? Une petite jaune, et une grande rouge. La taille change. La couleur change. Mais c'est la même forme : deux triangles !",
+  "03-question": "Question ! Flora me montre une vitre verte. Quelle vitre a la même forme ? Suis les côtés avec ton doigt ! Puis choisis. A : la vitre rouge. B : la vitre jaune. C : la vitre bleue.",
+  "03b-reponse": "Réponse B ! Je tourne la vitre jaune. Elle a quatre côtés, tous pareils : c'est un carré, comme la vitre verte. Elle était juste penchée, et plus petite. La rouge a trois côtés. Et la bleue a deux côtés longs, et deux côtés courts.",
+  "04-question": "Question ! Voici une vitre violette. Quelle vitre a la même forme ? Tourne-la dans ta tête ! Puis choisis. A : la vitre orange. B : la vitre rose. C : la vitre verte.",
+  "04b-reponse": "Réponse A ! Je redresse la vitre orange. Deux côtés longs, deux côtés courts : c'est un rectangle, comme la violette. La rose a quatre côtés tous pareils. Et la verte a trois côtés. Regarde : la fenêtre est finie !",
+  "05-appris": "Ce que tu as appris ! Une forme peut tourner, grandir, ou changer de couleur. Je regarde ses côtés, et je la reconnais !",
+  "06-fin": "C'est fini. À bientôt !"
+}

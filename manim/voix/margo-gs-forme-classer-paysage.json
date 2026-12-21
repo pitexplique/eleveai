@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis au bord de la route, avec Kenza. Kenza pose les panneaux, pour que tout le monde roule bien. Oh ! Les panneaux sont tout mélangés. Aujourd'hui, on les range par formes.",
+  "01-formes": "Regarde les formes des panneaux. Un triangle, ça veut dire : attention, danger ! Un disque, c'est un ordre : il faut obéir. Et un carré, ça donne un renseignement.",
+  "02-couleur": "Ces deux panneaux ont le même bord rouge. Est-ce que je les range ensemble ? Non ! Je regarde la forme, pas la couleur. Celui-ci a trois côtés : avec les triangles. Celui-là n'a pas de sommet : avec les disques.",
+  "03-question": "Question ! Dans quelle caisse est-ce que je range ce panneau ? Regarde bien ses côtés ! Puis choisis. A : la caisse jaune. B : la caisse bleue. C : la caisse verte.",
+  "03b-reponse": "Réponse A ! Il a trois côtés : c'est un triangle, avec un sommet en bas. Il va avec les triangles ! Et sur la route, il veut dire : laisse passer les autres.",
+  "04-question": "Question ! Une seule caisse est bien rangée : dedans, il n'y a qu'une sorte de forme. Laquelle ? Regarde toutes les formes ! Puis choisis. A : la caisse rose. B : la caisse orange. C : la caisse violette.",
+  "04b-reponse": "Réponse C ! Dans la caisse violette, il n'y a que des triangles : un grand, un petit, et un penché. Dans la rose, un carré s'est glissé avec les disques. Et dans l'orange, il y a un triangle avec les rectangles. Tout est rangé, on peut partir !",
+  "05-appris": "Ce que tu as appris ! Pour ranger par formes, je ne regarde pas la couleur. Je regarde les côtés !",
+  "06-fin": "C'est fini. À bientôt !"
+}

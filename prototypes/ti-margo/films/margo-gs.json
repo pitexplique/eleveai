@@ -34,6 +34,16 @@
     "ecart": "28",
     "groupement": "29",
     "partage": "30",
-    "depart": "31"
+    "depart": "31",
+    "forme-pareille": "32",
+    "forme-trier": "33",
+    "forme-classer": "34",
+    "forme-nommer": "35",
+    "forme-assembler": "36",
+    "solides": "37",
+    "regle": "38",
+    "position": "39",
+    "gauche-droite": "40",
+    "fleches": "41"
   }
 }

@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Chut… Une petite tortue vient de sortir de son œuf, dans le sable. Elle veut aller à la mer. On l'aide ?",
+  "01-question": "Question ! Voici le chemin : vers la droite, vers le bas, vers le bas. La tortue arrive à côté de quoi ? Suis les flèches avec ton doigt ! Puis choisis. A : le rocher. B : l'algue. C : le coquillage.",
+  "01b-reponse": "Réponse A ! Vers la droite. Vers le bas. Encore vers le bas. Elle arrive au rocher ! L'algue, c'est si j'oublie la première flèche. Et le coquillage, c'est si je pars vers la gauche. Plouf ! Bon voyage, petite tortue !",
+  "02-fin": "C'est fini. À bientôt !"
+}

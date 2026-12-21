@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis avec Salomé. Salomé est livreuse : elle apporte les pizzas toutes chaudes, à vélo. Pour ne pas se perdre, elle doit connaître sa gauche et sa droite. On apprend avec elle !",
+  "01-mains": "Mets-toi derrière Salomé, comme moi. On la voit de dos. Elle lève sa main droite : c'est le gant rouge. Lève ta main droite, du même côté ! Maintenant, elle lève sa main gauche : c'est le gant bleu. Lève ta main gauche !",
+  "02-tourne": "Voici un croisement. Salomé tend sa main droite : elle tourne à droite. Et cette fois, elle tend sa main gauche : elle tourne à gauche.",
+  "03-question": "Question ! Salomé est de dos. Qu'est-ce qu'elle tient dans sa main gauche ? Lève ta main gauche, comme elle ! Puis choisis. A : la pizza. B : la clé. C : le sac.",
+  "03b-reponse": "Réponse A ! Je lève ma main gauche. Du même côté, Salomé tient la pizza. La clé est dans sa main droite. Et le sac est sur son dos.",
+  "04-question": "Question ! Salomé arrive au croisement. Elle doit tourner à droite. Devant quelle maison va-t-elle arriver ? Tends ta main droite ! Puis choisis. A : la maison jaune. B : la maison bleue. C : la maison verte.",
+  "04b-reponse": "Réponse C ! Je tends ma main droite : c'est de ce côté. Salomé tourne à droite, et elle arrive à la maison verte. La maison jaune est à gauche. Et la maison bleue est tout droit. Ding dong ! Bon appétit !",
+  "05-appris": "Ce que tu as appris ! Quand quelqu'un est de dos, sa droite est du même côté que ma droite. Et sa gauche, du même côté que ma gauche !",
+  "06-fin": "C'est fini. À bientôt !"
+}

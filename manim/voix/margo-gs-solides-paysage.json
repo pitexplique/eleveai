@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis à l'épicerie, chez Omar. Omar est épicier : il vend des boîtes, des paquets et des fruits. Oups, une orange est tombée, et elle roule ! Aujourd'hui, on va voir ce qui roule, et ce qui ne roule pas.",
+  "01-pente": "Je pose l'orange en haut de la planche. Elle roule ! L'orange est une boule : elle roule dans tous les sens. Je pose un paquet de riz. Il ne roule pas : il est plat de tous les côtés.",
+  "02-conserve": "Et la boîte de conserve ? Je la couche : elle roule ! Je la mets debout : elle ne roule plus. Elle a un côté courbé, et deux bouts plats.",
+  "03-question": "Question ! Omar veut faire une tour. Que met-il tout en bas, pour que la tour ne tombe pas ? Réfléchis : qu'est-ce qui ne roule pas ? Puis choisis. A : la boîte de biscuits. B : l'orange. C : la boîte de conserve, couchée.",
+  "03b-reponse": "Réponse A ! La boîte de biscuits est plate : elle ne roule pas, et la tour tient bien. L'orange roule. Et la boîte de conserve roule aussi, quand elle est couchée. Patatras !",
+  "04-trace": "Maintenant, j'appuie le bout de la boîte de conserve dans la farine. Je la soulève… Elle a laissé une trace. Regarde : c'est un disque !",
+  "05-question": "Question ! Voici une autre trace dans la farine : un carré. Qui a laissé cette trace ? Pose chaque objet dans ta tête ! Puis choisis. A : la boîte de conserve. B : le gros savon. C : l'orange.",
+  "05b-reponse": "Réponse B ! Le savon est un cube : je le pose, et il laisse un carré. Je le tourne : encore un carré ! La boîte de conserve laisse un disque. Et l'orange roule : elle ne laisse pas de carré.",
+  "06-appris": "Ce que tu as appris ! Une boule roule dans tous les sens. Ce qui est plat ne roule pas, et on peut l'empiler !",
+  "07-fin": "C'est fini. À bientôt !"
+}

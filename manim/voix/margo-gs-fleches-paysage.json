@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis avec Théo. Théo fabrique des robots. Ce petit robot va chercher les colis. Il ne comprend pas les mots : il comprend seulement les flèches ! Aujourd'hui, on lui montre le chemin.",
+  "01-une": "Une flèche, c'est une case. Flèche vers la droite : le robot avance d'une case vers la droite. Flèche vers le haut : le robot avance d'une case vers le haut.",
+  "02-suite": "Et avec trois flèches ? Je les suis une par une. Vers la droite. Encore vers la droite. Et vers le haut. Le robot a trouvé le colis !",
+  "03-question": "Question ! Voici les flèches : vers la droite, vers la droite, vers le haut, vers le haut. Quel colis le robot va-t-il trouver à la fin ? Suis les flèches avec ton doigt ! Puis choisis. A : le colis jaune. B : le colis rouge. C : le colis bleu.",
+  "03b-reponse": "Réponse B ! Vers la droite. Encore vers la droite. Vers le haut. Encore vers le haut. Le robot trouve le colis rouge ! Le jaune, il passe devant, mais il reste une flèche. Et pour le bleu, il ne fallait pas aller vers la droite.",
+  "04-question": "Question ! Le robot n'a plus de pile. Il doit aller jusqu'à la prise. Quelles flèches faut-il lui donner ? Essaie chaque chemin avec ton doigt ! Puis choisis. A : les flèches vertes. B : les flèches orange. C : les flèches violettes.",
+  "04b-reponse": "Réponse C ! Vers le haut. Vers la gauche. Encore vers la gauche. Et hop, le robot est branché ! Avec les vertes, il manque une flèche : le robot s'arrête trop tôt. Et avec les orange, il part du mauvais côté.",
+  "05-appris": "Ce que tu as appris ! Une flèche, c'est une case. Je suis les flèches une par une, dans l'ordre, et j'arrive au bon endroit !",
+  "06-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis au théâtre, avec Martin. Martin est décorateur : il fabrique les décors, des maisons, des châteaux, des forêts. Il est en haut de l'échelle, et il a besoin de moi. Il me dit le nom d'une forme, et je la lui donne !",
+  "01-noms": "Voici le carré : quatre côtés, tous pareils. Voici le rectangle : deux côtés longs, et deux côtés courts. Voici le triangle : trois côtés. Et voici le disque : il n'a pas de sommet, et il roule !",
+  "02-toit": "Martin dit : donne-moi le triangle ! Tiens ! C'est le toit de la maison. Martin dit : donne-moi le disque ! Tiens ! C'est la lune.",
+  "03-question": "Question ! Martin dit : donne-moi le rectangle, pour faire la porte ! Quelle pièce est-ce que je lui donne ? Montre-la avec ton doigt ! Puis choisis. A : la pièce rouge. B : la pièce verte. C : la pièce bleue.",
+  "03b-reponse": "Réponse B ! La verte a deux côtés longs, et deux côtés courts : c'est le rectangle. Il était couché. Je le redresse, et voilà la porte ! La rouge est un triangle. Et la bleue est un disque.",
+  "04-question": "Question ! Martin dit : donne-moi le carré, pour faire la fenêtre ! Quelle pièce est-ce que je lui donne ? Regarde bien les côtés ! Puis choisis. A : la pièce jaune. B : la pièce orange. C : la pièce violette.",
+  "04b-reponse": "Réponse C ! La violette a quatre côtés, tous pareils : c'est le carré. Il était penché. Je le redresse, et voilà la fenêtre ! La jaune a deux côtés plus longs. Et l'orange a trois côtés. Le décor est prêt : le spectacle commence !",
+  "05-appris": "Ce que tu as appris ! Le carré, le rectangle, le triangle et le disque : je sais dire leur nom, même quand ils sont penchés !",
+  "06-fin": "C'est fini. À bientôt !"
+}

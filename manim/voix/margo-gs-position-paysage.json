@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans un hôtel, avec Denis. Denis s'occupe des chambres : il fait les lits, et il range tout. Les voyageurs oublient toujours quelque chose ! Aujourd'hui, on va chercher les objets oubliés.",
+  "01-sur-sous": "Le chapeau est sur le lit : il est posé dessus. Et là, en bas ? Des pantoufles ! Elles sont sous le lit.",
+  "02-devant": "La valise est devant le rideau : je la vois en entier. La guitare est derrière le rideau : il en cache un grand bout.",
+  "03-question": "Question ! Une petite fille a oublié son jouet derrière le fauteuil. Qu'est-ce que c'est ? Montre-le avec ton doigt ! Puis choisis. A : le livre. B : le ballon. C : l'ours en peluche.",
+  "03b-reponse": "Réponse C ! L'ours est derrière le fauteuil : le fauteuil le cache un peu. Le livre est sur le fauteuil. Et le ballon est devant. Je t'ai trouvé, petit ours !",
+  "04-question": "Question ! Un monsieur a oublié un objet sur l'étagère. Il est entre la lampe et le vase. Qu'est-ce que c'est ? Pose un doigt sur la lampe, et un doigt sur le vase ! Puis choisis. A : le chapeau. B : le réveil. C : le livre.",
+  "04b-reponse": "Réponse B ! D'un côté, il y a la lampe. De l'autre côté, il y a le vase. Et entre les deux, le réveil ! Dring ! Le livre est à côté de la lampe. Et le chapeau est à côté du vase.",
+  "05-appris": "Ce que tu as appris ! Sur, sous, devant, derrière, entre : avec ces mots, je peux dire où sont les choses, et on les retrouve !",
+  "06-fin": "C'est fini. À bientôt !"
+}
