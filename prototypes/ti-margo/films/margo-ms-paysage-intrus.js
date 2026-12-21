@@ -65,7 +65,8 @@ FILMS['intrus']=function(){
 
   const dit=(T,t)=>lueurMA(T,t,t+.45,.15);
   /* le pinceau : dans la main pendant l'accroche ; dans le pot ensuite ; il vole repeindre la planche 6 (02) puis l'orange (03b) */
-  const DANS_POT=[POT[0]+6,POT[1]-235], A_POT=Math.PI-.22, A_MAIN=.35;
+  const DANS_POT=[POT[0]+2,POT[1]-235], A_POT=Math.PI-.12,   /* relecture 7 : moins penché, les poils restent dans le pot */
+    A_MAIN=.35;
   const ALLER=(t,co)=>({t0:t-1.65,t1:t-.45,t2:t+1.05,t3:t+2.25,co});
   const VOLS=[ALLER(tRepeins,'#f8f9fa'),ALLER(tIci+.35,'#40c057')];
   /* relecture 4 : le pinceau ne vole plus seul. Une main de grand (le bras vient du haut de l'image) le prend dans le pot, repeint, le repose ;
