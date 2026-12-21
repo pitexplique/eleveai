@@ -61,7 +61,7 @@ FILMS['groupement']=function(outils){
 
   /* ---------- mise en place ---------- */
   const X1=i=>170+i*265, Y1=160, W1=210;            /* les trois lampes des scènes */
-  const XQ=i=>14+i*202, YQ=138, WQ=160, CQ=[300,562,63], GQ=[560,564,54];   /* les quatre lampes de la cuisine (question 1) */
+  const XQ=i=>14+i*202, YQ=138, WQ=160, CQ=[300,555,56], GQ=[560,555,50];   /* les quatre lampes de la cuisine (question 1) */
   const XL=i=>-18+i*162, YL=110, WL=128, RA=22, BX=i=>-68+i*64.5, YT=580, CL=[945,565,62], GL=[400,330,54], CART=[618,YT,126,150];   /* question 2 */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -77,10 +77,11 @@ FILMS['groupement']=function(outils){
       cartonLG(c,CART[0],CART[1],CART[2],CART[3],enR?douxE(entreE(T,r2+.2,r2+1)):0);
       /* les lampes sortent du carton et montent au plafond ; deux ampoules volent dans chacune */
       for(let k=0;k<5;k++){ if(!enR) break; const t0=FS[k]-.7, u=douxE(entreE(T,t0,t0+.8)); if(u<=0) continue; const ux=douxE(entreE(T,t0+.25,t0+.8)), uy=douxE(entreE(T,t0,t0+.65)), x=CART[0]+(XL(k)-CART[0])*ux, y=CART[1]-CART[3]*.6+(YL-(CART[1]-CART[3]*.6))*uy; /* elle sort tout droit du carton, puis glisse : jamais sur les ampoules */
-        const on=T>=C4[k]-.1?allume(T,C4[k]):0, dans=[0,1].map(j=>entreE(T,FS[k]+j*.15,FS[k]+.8+j*.15));
-        lampeLG(c,x,u>=1?-20:y-40,y,WL,{on:[on,on],zb:dans.map(v=>v>=1?1:0),l:T>=C4[k]-.1&&T<C4[k]+1?.9:0}); }
+        const on=T>=C4[k]-.1?allume(T,C4[k]):0, dans=[0,1].map(j=>entreE(T,FS[k]+(1-j)*.15,FS[k]+.95-j*.15));
+        /* tant qu'elle n'est pas sortie, on ne voit que ce qui dépasse du carton */ c.save(); if(u<1){ c.beginPath(); c.rect(-200,-200,1456,200+CART[1]-CART[3]); c.clip(); }
+        lampeLG(c,x,u>=1?-20:y-40,y,WL,{on:[on,on],zb:dans.map(v=>v>=1?1:0),l:T>=C4[k]-.1&&T<C4[k]+1?.9:0}); c.restore(); }
       for(let i=0;i<10;i++){ const k=Math.floor(i/2), j=i%2; let x=BX(i), y=YT-RA*1.4, v=0;
-        if(enR){ v=douxE(entreE(T,FS[k]+j*.15,FS[k]+.8+j*.15)); if(v>=1) continue; const tx=XL(k)+(j?1:-1)*WL*.2, ty=YL+WL*.42+WL*.15*1.25; x+=(tx-x)*v; y+=(ty-y)*v-80*Math.sin(Math.PI*v); }
+        if(enR){ v=douxE(entreE(T,FS[k]+(1-j)*.15,FS[k]+.95-j*.15)); if(v>=1) continue; const tx=XL(k)+(j?1:-1)*WL*.2, ty=YL+WL*.42+WL*.15*1.25; x+=(tx-x)*v-(k===4?500*v*(1-v)*(1-v):0); /* la dernière paire contourne le rabat du carton */ y+=(ty-y)*v-80*Math.sin(Math.PI*v); }
         ampouleLG(c,x,y,RA,{culotBas:v<.5,hl:1.32,l:enR&&T>=FS[k]-.6&&v<=0?.9:!enR&&T>=t10-.1&&T<t2m-.3?.8:0,z:enR?1:Math.min(1,entreE(T,t10-.6+i*.05,t10-.4+i*.05))}); }
       if(enR&&T>=tReste2-.1&&T<tDeuxF-.3) for(const i of [8,9]) ampouleLG(c,BX(i),YT-RA*1.4,RA,{culotBas:true,alpha:.55,hl:1.32,l:.9});
       /* la bulle « 10 » s'efface quand les ampoules quittent la table : aucune ne passe derrière elle */ if(T>=t10&&T<FS[0]-.6) bulleNbGS(c,218,436,10,{r:56,z:enR?1-entreE(T,FS[0]-.9,FS[0]-.6):zoomB(T,t10,.4),coul:'#e8590c'});
