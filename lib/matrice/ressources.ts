@@ -1687,6 +1687,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * 20/12 (mise en ligne n° 4) : + 6 vidéos PS (motifs, parcours, jour/nuit,
      * avant/après) et les 10 premières de MOYENNE section (chiffres, même
      * nombre, comptine, longueurs, retrait, formes, motif caché) au coach MS.
+     * 21/12 (mise en ligne n° 6) : + 6 vidéos PS et 36 de moyenne section (compter,
+     * composer, ranger, balance, petits problèmes, formes) aux coachs PS et MS.
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
