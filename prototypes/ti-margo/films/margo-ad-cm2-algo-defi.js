@@ -129,7 +129,7 @@ FILMS['algo-defi']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:'ABC'.indexOf('C'),tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,
-      choix:choixDe('01-question',["40\u00a0m devant moi","10\u00a0m à droite","à mon point de départ"]),
+      choix:choixDe('01-question',["40\u00a0m devant moi","10\u00a0m à droite","à mon point de départ"]).map((x,i)=>i===2?[`<span style="font-size:37px;white-space:nowrap;letter-spacing:-.4px">${x[0]}</span>`,x[1],x[2]]:x),   /* ml6 : la carte C sur une seule ligne */
       tete:[[r+.1,'Réponse '],[tB,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
