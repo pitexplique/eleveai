@@ -2,8 +2,8 @@
    Cinq grenouilles : trois sur le grand nénuphar, deux sur le petit ; hop, une saute : quatre et une, toujours cinq.
    Question : trois mares, cadre VERT (2 et 3) à gauche, ROSE (2 et 2) au milieu, BLEU (3 et 3) à droite → la verte. 12 s de silence. */
 FILMS['decomposer']=function(outils){
-  const N1=[420,690,350,105], N2=[770,930,210,85], GS=.95;                       /* les deux nénuphars : x, y, rx, ry ; la taille des grenouilles */
-  const S1=[-270,-90,90,270].map(d=>N1[0]+d), S2=[680,860];                         /* les places : 3 + la place libre sur le grand, 2 sur le petit (43 px entre deux grenouilles) */
+  const N1=[420,690,350,105], N2=[745,890,210,80], GS=.95;                       /* les deux nénuphars : x, y, rx, ry ; la taille des grenouilles */
+  const S1=[-270,-90,90,270].map(d=>N1[0]+d), S2=[655,835];                         /* les places : 3 + la place libre sur le grand, 2 sur le petit (43 px entre deux grenouilles) */
   /* relecture 4 : les trois mares de la question sont empilées (larges cadres, vert en haut), grenouilles plus grandes et espacées */
   const FY=[240,510,780], FX0=40, FW=1000, FH=240, FS=.85, PX=[290,790];
   const MARES=[{coul:'#2f9e44',a:2,b:3},{coul:'#e64980',a:2,b:2},{coul:'#1c7ed6',a:3,b:3}];
@@ -16,10 +16,10 @@ FILMS['decomposer']=function(outils){
 
   function decor(c){ const g=c.createLinearGradient(0,0,0,430); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(0,0,1080,430); nuageMS(c,260,120,.6); nuageMS(c,860,90,.55);
     const h=c.createLinearGradient(0,400,0,1660); h.addColorStop(0,'#8ce99a'); h.addColorStop(1,'#51cf66'); c.fillStyle=h; c.fillRect(0,400,1080,1260);
-    /* la mare */
-    c.fillStyle='#a9e34b'; c.beginPath(); c.ellipse(540,780,520,348,0,0,7); c.fill();
-    const w=c.createLinearGradient(0,450,0,1110); w.addColorStop(0,'#4dabf7'); w.addColorStop(1,'#1c7ed6'); c.fillStyle=w; c.beginPath(); c.ellipse(540,780,505,330,0,0,7); c.fill();
-    c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=5; for(const [x,y] of [[200,850],[560,540],[900,620],[420,1040],[160,600]]){ c.beginPath(); c.moveTo(x-40,y); c.quadraticCurveTo(x,y-14,x+40,y); c.stroke(); }
+    /* la mare (relecture 6 : plus courte en bas, loin de la tête de Ti Margo) */
+    c.fillStyle='#a9e34b'; c.beginPath(); c.ellipse(540,758,520,318,0,0,7); c.fill();
+    const w=c.createLinearGradient(0,450,0,1060); w.addColorStop(0,'#4dabf7'); w.addColorStop(1,'#1c7ed6'); c.fillStyle=w; c.beginPath(); c.ellipse(540,758,505,302,0,0,7); c.fill();
+    c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=5; for(const [x,y] of [[200,850],[560,540],[900,620],[420,990],[160,600]]){ c.beginPath(); c.moveTo(x-40,y); c.quadraticCurveTo(x,y-14,x+40,y); c.stroke(); }
     /* des roseaux au bord, loin des nénuphars */
     for(const [x,y] of [[46,1110],[1036,1110]]) for(let k=-1;k<=1;k++){ c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.beginPath(); c.moveTo(x+k*14,y); c.lineTo(x+k*22,y-150-Math.abs(k)*-30); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x+k*22-8,y-210-Math.abs(k)*-30,16,56,8); c.fill(); }
     c.fillStyle='#e9c07a'; c.fillRect(0,1660,1080,260); }
