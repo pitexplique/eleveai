@@ -90,3 +90,5 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 7 écrites (`SCRIPTS-ti-margo-cm1-problemes-durees.md`, 59-69, 11 A / 11 B / 11 C), SOUMISES à Frédéric. ⛔ Rien avant son « go ».
 - [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 8 écrites (`SCRIPTS-ti-margo-cm1-perimetre-donnees-solides-droites.md`, 70-81, 12 A / 12 B / 12 C), SOUMISES à Frédéric. ⛔ Rien avant son « go ».
 - [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 9 écrites (`SCRIPTS-ti-margo-cm1-angles-symetrie.md`, 82-92, 11 A / 11 B / 11 C), SOUMISES à Frédéric. ⛔ Rien avant son « go ».
+- [ ] 21/12 (mère CM1 lots 6 à 11) : voix du LOT 10 (`SCRIPTS-ti-margo-cm1-figures.md`, 93-100, 8 A / 8 B / 8 C) et du LOT 11 (`SCRIPTS-ti-margo-cm1-reperage-algorithmique.md`, 101-111, 11 A / 11 B / 11 C) écrites, SOUMISES à Frédéric.
+  **Les 122 textes des lots 6 à 11 sont écrits.** Mauvais choix chiffrés recalculés par `calc-mu.py` (même dossier de notes). ⛔ Ni JSON ni WAV avant son « go », lot par lot, et après la fin du lot 5.

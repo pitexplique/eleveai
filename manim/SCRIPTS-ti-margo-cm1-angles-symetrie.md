@@ -25,7 +25,7 @@ Séries prévues : `margo-as-cm1` (shorts) et `margo-as-cm1-paysage`. Dossiers R
 | 84 | `angle_type` | aigu-droit-obtus | Les transats de la fabricante de transats | Le billard | C, A · B | 11/11/2028 |
 | 85 | `angle_notation` | nommer-angle | Les câbles de la constructrice de parcours | La raie manta | B, A · C | 12/11/2028 |
 | 86 | `angle_comparer_sans_mesure` | comparer-angles | Les éventails du fabricant d'éventails | Le bâillement des hippopotames | A, B · C | 13/11/2028 |
-| 87 | `angle_defi` | angles-defi | Le pont de la pontière | La gymnaste | C, B · A | 14/11/2028 |
+| 87 | `angle_defi` | angles-defi | Le pont de la conductrice de pont | La gymnaste | C, B · A | 14/11/2028 |
 | 88 | `symetrie_axe` | axe-symetrie | Les masques du créateur de masques | Le zèbre | B, C · A | 15/11/2028 |
 | 89 | `symetrie_completer` | completer-symetrie | Le jardin de la jardinière du château | La fusée en briques | C, A · B | 16/11/2028 |
 | 90 | `symetrie_construire` | symetrique-point | Les drones de l'éclairagiste du ciel | La peinture du lapereau | A, B · C | 17/11/2028 |
@@ -171,7 +171,7 @@ Séries prévues : `margo-as-cm1` (shorts) et `margo-as-cm1-paysage`. Dossiers R
 
 ## 87 — `angle_defi` — « Résoudre un défi sur les angles »
 
-### Paysage (≈ 1 min 30) — « Le pont de la pontière »
+### Paysage (≈ 1 min 30) — « Le pont de la conductrice de pont »
 | Clé | Image | Voix |
 |---|---|---|
 | 00-accroche | Un port ; un pont basculant se lève lentement ; Agathe, dans sa cabine vitrée, salue un voilier ; un pélican occupe le meilleur poteau. | Salut ! Agathe fait bouger un pont basculant : quand un grand bateau arrive, la route se lève pour le laisser passer. Tout se joue avec des angles ! |
