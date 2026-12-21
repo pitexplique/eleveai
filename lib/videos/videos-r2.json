@@ -31470,5 +31470,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=formes&microId=ms_forme_pareille&display=simple"
+ },
+ "margo-ps-forme-assembler": {
+  "fichier": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-paysage.mp4",
+  "poster": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-paysage-miniature.png",
+  "vignette": "ps/maths/ti-margo/18-ps-forme-assembler/eleveai-maths-margo-ps-forme-assembler-paysage-miniature.vignette.webp",
+  "titre": "Le puzzle du train : le petit puzzle — Ti Margo — épisode 18 · Maths petite section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ps&matiere=maths&notion=formes&microId=ps_forme_assembler&display=simple"
  }
 }
