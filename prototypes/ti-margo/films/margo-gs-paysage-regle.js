@@ -99,16 +99,17 @@ FILMS['regle']=function(outils){
 
   /* ---------- la maison dessinée, sur une feuille de 1200 × 830 (repère de la feuille) ---------- */
   const MUR=[1030,360,760], vagueMur=v=>[MUR[0]+(20+34*Math.min(1,v*2.2))*Math.sin(v*2*PI*2.35),mel(MUR[1],MUR[2],v)], droitMur=v=>[MUR[0],mel(MUR[1],MUR[2],v)];
-  function maisonAR(c,{mur=null,u=1,coul=0,lignes=1,or=0,vif=0,toit=0}={}){ const Z=(d,w=11)=>{ c.strokeStyle=ENCRE; c.lineWidth=w; c.lineCap='round'; c.lineJoin='round'; c.beginPath(); d(); c.stroke(); }, plein=(k,d)=>{ if(coul<=0) return; c.save(); c.globalAlpha*=coul; c.fillStyle=k; c.beginPath(); d(); c.closePath(); c.fill(); c.restore(); }, p=mur==='vagues'?vagueMur:droitMur;
+  function maisonAR(c,{mur=null,u=1,coul=0,lignes=1,or=0,vif=0,toit=0}={}){ const Z=(d,w=11)=>{ c.strokeStyle=ENCRE; c.lineWidth=w; c.lineCap='round'; c.lineJoin='round'; c.beginPath(); d(); c.stroke(); }, plein=(k,d)=>{ if(coul<=0) return; c.save(); c.globalAlpha*=coul; c.fillStyle=k; c.beginPath(); d(); c.closePath(); c.fill(); c.restore(); }, p=mur==='vagues'?vagueMur:droitMur,
+      /* le mur s'arrête sous la ligne basse du toit penché */ sousToit=d=>{ c.save(); if(toit){ c.translate(410,360); c.rotate(toit); c.beginPath(); c.rect(-900,0,2400,1400); c.rotate(-toit); c.translate(-410,-360); c.clip(); } d(); c.restore(); };
     c.save(); c.globalAlpha*=lignes; plein('#d3efff',()=>c.rect(6,6,1188,754)); plein('#9bd97a',()=>c.rect(6,760,1188,64));
     /* le soleil, l'arbre */ const so=()=>c.arc(150,140,62,0,2*PI); plein('#ffd43b',so); Z(so,9); for(let k=0;k<10;k++){ const a=k*PI/5+.2; Z(()=>{ c.moveTo(150+82*Math.cos(a),140+82*Math.sin(a)); c.lineTo(150+108*Math.cos(a),140+108*Math.sin(a)); },8); }
     const tr=()=>c.rect(196,560,44,200), fe=()=>{ for(const [x,y,r] of [[218,430,92],[150,505,70],[286,505,70]]){ c.moveTo(x+r,y); c.arc(x,y,r,0,2*PI); } }; plein('#a9744f',tr); Z(tr,9); Z(fe,20); c.save(); c.fillStyle='#fffdf6'; c.beginPath(); fe(); c.fill(); c.restore(); plein('#51b85f',fe);
-    /* le corps */ plein('#ffe3ad',()=>{ c.moveTo(470,360); c.lineTo(470,760); if(mur) for(let i=30;i>=0;i--) c.lineTo(...p(i/30)); else { c.lineTo(MUR[0],760); c.lineTo(MUR[0],360); } });
+    /* le corps */ sousToit(()=>plein('#ffe3ad',()=>{ c.moveTo(470,360); c.lineTo(470,760); if(mur) for(let i=30;i>=0;i--) c.lineTo(...p(i/30)); else { c.lineTo(MUR[0],760); c.lineTo(MUR[0],360); } }));
     const po=()=>c.rect(560,560,122,200), fn=()=>c.rect(782,480,140,130); plein('#e8590c',po); plein('#a5dcff',fn); Z(po); Z(fn); Z(()=>{ c.moveTo(852,480); c.lineTo(852,610); c.moveTo(782,545); c.lineTo(922,545); },8); c.fillStyle=ENCRE; c.beginPath(); c.arc(658,662,8,0,7); c.fill();
     Z(()=>{ c.moveTo(60,760); c.lineTo(1140,760); }); Z(()=>{ c.moveTo(470,360); c.lineTo(470,760); });
     if(vif>0){ c.save(); c.strokeStyle='#ffc107'; c.lineCap='round'; c.shadowColor='#ff9500'; c.shadowBlur=24; c.lineWidth=11+16*vif; for(const x of [470,1030]){ c.beginPath(); c.moveTo(x,372); c.lineTo(x,752); c.stroke(); } c.restore(); }
     c.restore();
-    if(mur&&u>0){ traitOr(c,p,or,0,u); if(or<=.02&&vif<=.02) traitAR(c,p,u,{w:14}); }
+    if(mur&&u>0) sousToit(()=>{ traitOr(c,p,or,0,u); if(or<=.02&&vif<=.02) traitAR(c,p,u,{w:14}); });
     /* le toit : il penche quand le mur est tordu */ c.save(); c.globalAlpha*=lignes; c.translate(410,360); c.rotate(toit); c.translate(-410,-360); const ch=()=>c.rect(880,130,70,130); c.save(); c.fillStyle='#fffdf6'; c.beginPath(); ch(); c.fill(); c.restore(); plein('#ced4da',ch); Z(ch,9); const to=()=>{ c.moveTo(410,360); c.lineTo(750,96); c.lineTo(1090,360); c.closePath(); }; c.fillStyle='#fffdf6'; c.beginPath(); to(); c.fill(); plein('#f06a5a',to); Z(to,13); c.restore(); }
 
   /* ---------- le bureau d'Aline ---------- */
@@ -184,7 +185,7 @@ FILMS['regle']=function(outils){
   /* le trait de chaque règle ; u = 0 → 1 le long du bord */
   const U0=60, U1=LR-84, sU=u=>mel(U0,U1,u), droit1=u=>[sU(u),-6.5];
   /* la jaune : la mine contourne le doigt qui dépasse */
-  const DX=LR/2+18, RB=40, bosse1=u=>{ const s=sU(u), a=Math.abs(s-DX); return a>=RB+26?[s,-6.5]:a<RB?[s,-52.5-24*Math.sqrt(1-(a/RB)**2)]:[s,-6.5-46*(1-douxE((a-RB)/26))]; };
+  const DX=LR/2+18, RB=40, /* une seule cloche lisse autour du doigt */ bosse1=u=>{ const s=sU(u), t=Math.max(0,1-((s-DX)/(RB+32))**2); return [s,-6.5-74*t*t*(3-2*t)]; };
   /* la rouge : elle tourne autour du doigt pendant que le crayon avance */
   const PIV=[34,66], TMAX=.27, aR=u=>TMAX*douxE(Math.min(1,u*1.05)), rotR=(p,a)=>{ const X=p[0]-PIV[0], Y=p[1]-PIV[1]; return [PIV[0]+X*Math.cos(a)-Y*Math.sin(a),PIV[1]+X*Math.sin(a)+Y*Math.cos(a)]; }, travers=u=>rotR([sU(u),-6.5],aR(u));
   const tr1=T=>entreE(T,tMiR+.35,tBou+.75), trJ=T=>entreE(T,tFait-.75,tBos+.75), trR=T=>entreE(T,tBout-.1,tTou+.85);
