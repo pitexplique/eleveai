@@ -80,14 +80,14 @@ FILMS['depart']=function(outils){
       P.forEach(([x0,t],k)=>{ if(T<t) return; const l=k===1?Math.max(hl(tReculeA),hl(tAvA)):k===0?Math.max(hl(tAvanceA),hl(tReculeA2)):0; if(l){ c.fillStyle='rgba(255,212,59,.55)'; c.beginPath(); c.roundRect(x0-12,118,324,544,32); c.fill(); }
         c.fillStyle='#fff'; c.strokeStyle='#4dabf7'; c.lineWidth=8; c.beginPath(); c.roundRect(x0,130,300,520,26); c.fill(); c.stroke(); });
       for(const [k,[x0,t]] of P.entries()){ if(T<t) continue; const Xp=X(x0); for(let n=1;n<=3;n++) maisonDP(c,Xp(n),470,80,n+(k===2?3:k===1?2:0),{lueur:k===2&&n===2?1:0,h:210}); }
-      if(T>=P[0][1]){ const x0=P[0][0], u=douxE(entreE(T,P[0][1]+.2,P[0][1]+1.6)), re=T>=tReculeA2-.2&&T<tAvA+1.2; camionDP(c,x0+122+u*100-(re?douxE(entreE(T,tReculeA2-.2,tReculeA2+1))*100:0),566,.55,{T,recule:re}); flecheCT(c,x0+56,x0+244,604,entreE(T,P[0][1]+.2,P[0][1]+1.6),{coul:VERT,h:-22}); }
+      if(T>=P[0][1]){ const x0=P[0][0], u=douxE(entreE(T,P[0][1]+.2,P[0][1]+1.6)), re=T>=tReculeA2-.2&&T<tAvA+1.2; camionDP(c,x0+122+u*100-(re?(douxE(entreE(T,tReculeA2-.2,tReculeA2+1))-douxE(entreE(T,tAvA+.1,tAvA+1.1)))*100:0),566,.55,{T,recule:re}); /* relecture 9 : quand le camion recule, la flèche recule aussi */ if(T>=tReculeA2-.2&&T<tAvA+.1) flecheCT(c,x0+244,x0+56,604,entreE(T,tReculeA2-.2,tReculeA2+1),{coul:ORA,h:-22}); else flecheCT(c,x0+56,x0+244,604,entreE(T,P[0][1]+.2,P[0][1]+1.6),{coul:VERT,h:-22}); }
       if(T>=P[1][1]){ const x0=P[1][0], Xp=X(x0), J=[P[1][1]+.7,P[1][1]+1.4]; arcsDP(c,{X:Xp,yA:212},T,J,3,-1,ORA); }
       if(T>=P[2][1]){ const x0=P[2][0]; c.fillStyle='#ffd43b'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); for(let p=0;p<10;p++){ const a=-Math.PI/2+p*Math.PI/5, r=p%2?30:66; c.lineTo(x0+150+Math.cos(a)*r,566+Math.sin(a)*r); } c.closePath(); c.fill(); c.stroke(); }
       tab.maj(); return; }
     if(T>=q2){ const G=Q, enR=T>=r2, faux=enR&&T>=tEtR2-.1;
       rue(c,G,n=>!enR?(n===4&&T>=tQuatreQ?1:0):faux?(n===2&&T>=tDeuxR2?1:n===4?.4:0):T>=tQuatreR2?(n===4?1:n===6?.4:0):n===6&&T>=JR2[1]-.05?1:n===5&&T>=JR2[0]-.05&&T<JR2[1]-.05?.5:n===4&&T<JR2[0]-.7&&T>=tAvR2?.6:0);
       /* le camion : il recule jusqu'à la 4 ; dans la réponse il disparaît, revient à la 6 et refait la marche arrière */
-      let x=rouleX(G,T,4,4,0,1)+60*(1-douxE(entreE(T,BIPQ[0]-.3,BIPQ[1]+.6))), al=1, rec=T<BIPQ[1]+.9&&T>=BIPQ[0]-.3;
+      /* relecture 9 : « il a reculé » : il est déjà arrêté devant la 4 (feux blancs, bip), sans faux départ entre deux maisons */ let x=G.X(4), al=1, rec=T<BIPQ[1]+.9&&T>=BIPQ[0]-.3;
       if(enR&&T>=tPartiR2-.3){ const o=entreE(T,tPartiR2-.3,tPartiR2), i=entreE(T,tPartiR2+.1,tPartiR2+.4); if(T<tPartiR2+.1){ al=1-o; } else { al=i; x=rouleX(G,T,6,4,tPartiR2+.6,tQuatreR2-.1); rec=T<tQuatreR2+.3; } }
       camionDP(c,x,G.yR,G.s,{T,recule:rec,bip:rec,alpha:al});
       if(T>=tDeuxQ-.1&&!enR) mainLeveeE(c,60,160,.8,2,'#1c7ed6',{lueur:T<tDeuxQ+1.4?1:0});
@@ -97,7 +97,7 @@ FILMS['depart']=function(outils){
       tab.maj(); return; }
     if(T>=s4){ const G=F;
       rue(c,G,n=>n===7&&T>=tSept4&&T<J4[0]-.7?1:n===8&&T>=J4[0]-.05&&T<J4[1]-.05?.5:n===9&&T>=J4[1]-.05?1:0);
-      const rec=T<BIP4[2]+1.2; camionDP(c,G.X(7)+80*(1-douxE(entreE(T,s4,BIP4[2]+.8))),G.yR,G.s,{T,recule:rec,bip:rec});
+      const rec=T<BIP4[2]+1.2; camionDP(c,G.X(7),G.yR,G.s,{T,recule:rec,bip:rec});
       if(T>=tDeux4-.1) mainLeveeE(c,986,300,.72,2,'#1c7ed6',{lueur:T<tDeux4+1.4?1:0});
       arcsDP(c,G,T,J4,7,1,VERT); doigtArc(c,G,T,J4,7,1,tEnvers4);
       tab.maj(); return; }
