@@ -31929,5 +31929,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=formes&microId=gs_forme_assembler&display=simple"
+ },
+ "margo-gs-solides": {
+  "fichier": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-paysage.mp4",
+  "poster": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-paysage-miniature.vignette.webp",
+  "titre": "Les boîtes de l'épicier : ça roule ou pas ? — Ti Margo — épisode 37 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": null
+ },
+ "margo-gs-solides-short": {
+  "fichier": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-short.mp4",
+  "poster": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-short-miniature.vignette.webp",
+  "titre": "La boule du bousier : qu'est-ce qui roule ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": null
  }
 }

@@ -173188,6 +173188,149 @@
       ]
     },
     {
+      "id": "margo-gs-solides",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-paysage-miniature.png",
+      "titre": "Les boîtes de l'épicier : ça roule ou pas ? — Ti Margo — épisode 37 · Maths grande section",
+      "accroche": "Omar est épicier : il vend des boîtes, des paquets et des fruits. Oups, une orange roule ! Avec Ti Margo, on cherche ce qui roule, et ce qui ne roule pas.\n\nDans cette vidéo :\n• une boule roule dans tous les sens\n• ce qui est plat ne roule pas, et on peut l'empiler\n• posé dans la farine, chaque objet laisse sa trace\n\n⏸ 2 questions-pauses : l'enfant réfléchit : est-ce que ça roule ? puis il choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n🦎 Épisode 37 de Ti Margo d'EleveAI en grande section, série « Les formes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boîtes de l'épicier"
+        ],
+        [
+          "00:18",
+          "L'orange et le paquet de riz"
+        ],
+        [
+          "00:34",
+          "La boîte de conserve"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Une trace dans la farine"
+        ],
+        [
+          "01:46",
+          "Question 2"
+        ],
+        [
+          "02:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ça roule ou pas",
+        "solides",
+        "boule",
+        "cube",
+        "empiler",
+        "traces",
+        "épicier",
+        "épicerie",
+        "bousier",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Omar veut faire une tour. Que met-il tout en bas, pour que la tour ne tombe pas ?",
+          "choix": [
+            "la boîte de biscuits",
+            "l'orange",
+            "la boîte de conserve, couchée"
+          ],
+          "reponse": 0,
+          "explication": "La boîte de biscuits est plate : elle ne roule pas, et la tour tient bien. L'orange roule. Et la boîte de conserve roule aussi, quand elle est couchée. Patatras !"
+        },
+        {
+          "t": "01:46",
+          "question": "Voici une autre trace dans la farine : un carré. Qui a laissé cette trace ?",
+          "choix": [
+            "la boîte de conserve",
+            "le gros savon",
+            "l'orange"
+          ],
+          "reponse": 1,
+          "explication": "Le savon est un cube : je le pose, et il laisse un carré. Je le tourne : encore un carré ! La boîte de conserve laisse un disque. Et l'orange roule : elle ne laisse pas de carré."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-solides-short",
+      "notionId": "formes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "type": "short",
+      "renvoie_vers": "margo-gs-solides",
+      "fichier": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-short.mp4",
+      "miniature": "gs/maths/ti-margo/37-gs-solides/eleveai-maths-margo-gs-solides-short-miniature.png",
+      "titre": "La boule du bousier : qu'est-ce qui roule ? — grande section #Shorts",
+      "accroche": "Regarde ce petit scarabée : c'est un bousier. Il pousse une énorme boule ! Tu sais en quoi elle est faite ?\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "ça roule ou pas",
+        "solides",
+        "boule",
+        "cube",
+        "empiler",
+        "traces",
+        "épicier",
+        "épicerie",
+        "bousier",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "La boule du bousier roule dans tous les sens. Quel objet roule dans tous les sens, comme elle ?",
+          "choix": [
+            "la boîte à chaussures",
+            "la boîte de conserve",
+            "la balle"
+          ],
+          "reponse": 2,
+          "explication": "La balle est une boule : elle roule par ici, par là, dans tous les sens. La boîte de conserve roule seulement quand elle est couchée. Et la boîte à chaussures ne roule pas du tout."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
