@@ -31362,5 +31362,14 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_retrait&display=simple"
+ },
+ "margo-gs-manque": {
+  "fichier": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-paysage.mp4",
+  "poster": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-paysage-miniature.vignette.webp",
+  "titre": "Les casques de la pompière : combien en manque-t-il ? — Ti Margo — épisode 27 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_manque&display=simple"
  }
 }
