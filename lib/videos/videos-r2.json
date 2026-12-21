@@ -32001,5 +32001,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_gauche_droite&display=simple"
+ },
+ "margo-gs-fleches": {
+  "fichier": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-paysage.mp4",
+  "poster": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-paysage-miniature.vignette.webp",
+  "titre": "Le robot du roboticien : le chemin en flèches — Ti Margo — épisode 41 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_fleches&display=simple"
+ },
+ "margo-gs-fleches-short": {
+  "fichier": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-short.mp4",
+  "poster": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-short-miniature.vignette.webp",
+  "titre": "La petite tortue va à la mer : suis les flèches — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_fleches&display=simple"
  }
 }

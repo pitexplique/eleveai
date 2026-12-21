@@ -173748,6 +173748,145 @@
       ]
     },
     {
+      "id": "margo-gs-fleches",
+      "notionId": "reperes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_espace_fleches",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-paysage-miniature.png",
+      "titre": "Le robot du roboticien : le chemin en flèches — Ti Margo — épisode 41 · Maths grande section",
+      "accroche": "Théo fabrique des robots. Ce petit robot va chercher les colis, et il comprend seulement les flèches ! Avec Ti Margo, on lui montre le chemin.\n\nDans cette vidéo :\n• une flèche, c'est une case\n• je suis les flèches une par une, dans l'ordre\n• à la fin, j'arrive au bon endroit\n\n⏸ 2 questions-pauses : l'enfant suit les flèches avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_fleches&display=simple\n\n🦎 Épisode 41 de Ti Margo d'EleveAI en grande section, série « Se repérer dans l'espace ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot du roboticien"
+        ],
+        [
+          "00:17",
+          "Une flèche, une case"
+        ],
+        [
+          "00:31",
+          "Trois flèches à la suite"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:38",
+          "Question 2"
+        ],
+        [
+          "02:30",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "chemin en flèches",
+        "quadrillage",
+        "suivre des flèches",
+        "coder un déplacement",
+        "programmer",
+        "roboticien",
+        "robot",
+        "tortue",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Vers la droite, vers la droite, vers le haut, vers le haut. Quel colis le robot va-t-il trouver à la fin ?",
+          "choix": [
+            "le colis jaune",
+            "le colis rouge",
+            "le colis bleu"
+          ],
+          "reponse": 1,
+          "explication": "Vers la droite, encore vers la droite, vers le haut, encore vers le haut : le robot trouve le colis rouge ! Le jaune, il passe devant, mais il reste une flèche. Et pour le bleu, il ne fallait pas aller vers la droite."
+        },
+        {
+          "t": "01:38",
+          "question": "Le robot n'a plus de pile. Il doit aller jusqu'à la prise. Quelles flèches faut-il lui donner ?",
+          "choix": [
+            "les flèches vertes",
+            "les flèches orange",
+            "les flèches violettes"
+          ],
+          "reponse": 2,
+          "explication": "Vers le haut, vers la gauche, encore vers la gauche : le robot est branché ! Avec les vertes, il manque une flèche : le robot s'arrête trop tôt. Et avec les orange, il part du mauvais côté."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-fleches-short",
+      "notionId": "reperes",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_espace_fleches",
+      "type": "short",
+      "renvoie_vers": "margo-gs-fleches",
+      "fichier": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-short.mp4",
+      "miniature": "gs/maths/ti-margo/41-gs-fleches/eleveai-maths-margo-gs-fleches-short-miniature.png",
+      "titre": "La petite tortue va à la mer : suis les flèches — grande section #Shorts",
+      "accroche": "Chut… Une petite tortue vient de sortir de son œuf, dans le sable. Elle veut aller à la mer. On l'aide ?\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_fleches&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "chemin en flèches",
+        "quadrillage",
+        "suivre des flèches",
+        "coder un déplacement",
+        "programmer",
+        "roboticien",
+        "robot",
+        "tortue",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Voici le chemin : vers la droite, vers le bas, vers le bas. La tortue arrive à côté de quoi ?",
+          "choix": [
+            "le rocher",
+            "l'algue",
+            "le coquillage"
+          ],
+          "reponse": 0,
+          "explication": "Vers la droite, vers le bas, encore vers le bas : elle arrive au rocher ! L'algue, c'est si j'oublie la première flèche. Et le coquillage, c'est si je pars vers la gauche."
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
