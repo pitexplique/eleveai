@@ -38,12 +38,20 @@ FILMS['longueur-ranger']=function(){
   /* l'étagère basse du début, en bois */
   function meuble(c){ c.fillStyle='#b5793f'; c.strokeStyle='#7c4f24'; c.lineWidth=6; c.beginPath(); c.roundRect(670,PL,780,170,8); c.fill(); c.stroke();
     c.fillStyle='#9a6532'; c.beginPath(); c.roundRect(690,PL+40,350,110,6); c.roundRect(1080,PL+40,350,110,6); c.fill(); c.stroke(); c.fillStyle='#7c4f24'; c.fillRect(670,PL-6,780,14); }
+  /* ml6 : le bras se lève (u : 0 → 1) et finit par un vrai POUCE LEVÉ : quatre doigts repliés, le gros pouce en haut ; S l'épaule, C0 → C1 le coude, M0 → M1 la main */
+  function brasPouce(c,u,S,C0,C1,M0,M1,manche,peau,trait){ const v=(a,b)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u], C=v(C0,C1), M=v(M0,M1), dx=C[0]-M[0], dy=C[1]-M[1], d=Math.hypot(dx,dy), P=[M[0]+dx/d*26,M[1]+dy/d*26], N=[M[0]+dx/d*52,M[1]+dy/d*52];
+    c.save(); c.lineCap='round'; c.lineJoin='round'; for(const [k,w] of [[trait,36],[peau,27]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...N); c.lineTo(...P); c.stroke(); }
+    c.lineCap='round'; for(const [k,w] of [['#2b2b2b',52],[manche,42]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(...S); c.lineTo(...C); c.lineTo(...N); c.stroke(); }
+    c.translate(...M); c.scale(1.12,1.12); c.fillStyle=peau; c.strokeStyle=trait; c.lineWidth=4.5;
+    /* la paume, puis le pouce (large à la base, bout rond, un peu penché), puis les quatre doigts repliés l'un sous l'autre */
+    c.beginPath(); c.roundRect(-24,-30,60,64,20); c.fill(); c.stroke();
+    const p=douxE(u); c.beginPath(); c.moveTo(33,-8); c.bezierCurveTo(36,-30,24,-44,18,-44-40*p); c.bezierCurveTo(15,-62-40*p,-12,-58-40*p,-9,-40-40*p); c.bezierCurveTo(-6,-34-20*p,-6,-38,-14,-24); c.stroke(); c.lineTo(4,0); c.closePath(); c.fill();
+    for(let k=0;k<4;k++){ c.beginPath(); c.roundRect(-38,-27+k*15.5,46-k*2,17,8.5); c.fill(); c.stroke(); } c.restore(); }
   /* Léon, derrière le bureau de prêt ; pouce levé (0..1) */
-  function leon(c,pouce=0){ personneMS(c,1725,840,1,{coul:'#2b8a3e',coupe:'court',chev:'#495057',peau:'#c68642',pantalon:'#343a40'});
-    c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(1530,800,380,150,8); c.fill(); c.stroke(); c.fillStyle='#a0522d'; c.fillRect(1530,800,380,20);
-    debout(c,1575,800,90,'#ffd43b',{w:60}); debout(c,1635,800,70,'#74c0fc',{w:50});
-    if(pouce>0){ c.save(); c.globalAlpha=pouce; c.translate(1880,600-30*pouce); c.fillStyle='#c68642'; c.strokeStyle='#6b432a'; c.lineWidth=5;
-      c.beginPath(); c.roundRect(-34,-24,62,56,18); c.fill(); c.stroke(); c.beginPath(); c.roundRect(-20,-74,24,58,12); c.fill(); c.stroke(); c.restore(); } }
+  function leon(c,pouce=0){ personneMS(c,1690,840,1,{coul:'#2b8a3e',coupe:'court',chev:'#495057',peau:'#c68642',pantalon:'#343a40'});
+    if(pouce>0) brasPouce(c,pouce,[1602,686],[1592,770],[1578,758],[1590,850],[1494,650],'#2b8a3e','#c68642','#6b432a');
+    c.fillStyle='#8d5524'; c.strokeStyle='#5c3a1e'; c.lineWidth=6; c.beginPath(); c.roundRect(1498,800,380,150,8); c.fill(); c.stroke(); c.fillStyle='#a0522d'; c.fillRect(1498,800,380,20);
+    debout(c,1778,800,90,'#ffd43b',{w:60}); debout(c,1838,800,70,'#74c0fc',{w:50}); }
   /* une étagère de la question : colonne i, couleur, hauteurs des cinq livres ; l = lueur sur le meuble, lk = [livre, lueur] */
   const QX=[840,1250,1660], QE=[['#ffd43b','#c9a100'],['#1c7ed6','#1864ab'],['#e03131','#a61e1e']], QH=[[110,160,210,260,310],[310,110,160,210,260],[110,160,210,140,310]];
   const QC=[['#2f9e44','#e64980','#1c7ed6','#f08c00','#7048e8'],['#c2255c','#f08c00','#2f9e44','#7048e8','#e03131'],['#1c7ed6','#2f9e44','#e64980','#fab005','#7048e8']];
