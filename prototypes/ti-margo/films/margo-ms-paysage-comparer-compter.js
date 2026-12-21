@@ -25,7 +25,7 @@ FILMS['comparer-compter']=function(){
     /* l'école, basse, au fond : murs, fenêtres, la cloche sur le toit */
     c.save(); c.fillStyle='#ffe8cc'; c.strokeStyle='#a9744f'; c.lineWidth=7; c.beginPath(); c.rect(980,270,900,150); c.fill(); c.stroke();
     c.fillStyle='#e8590c'; c.beginPath(); c.moveTo(950,272); c.lineTo(1430,252); c.lineTo(1910,272); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle='#a5d8ff'; c.strokeStyle='#495057'; c.lineWidth=5; for(let x=1030;x<1860;x+=130){ c.beginPath(); c.roundRect(x,300,80,70,6); c.fill(); c.stroke(); }
+    c.fillStyle='#a5d8ff'; c.strokeStyle='#495057'; c.lineWidth=5; for(let x=1065;x<1800;x+=130){ c.beginPath(); c.roundRect(x,300,80,70,6); c.fill(); c.stroke(); }
     c.restore();
     for(const x of [520,760]){ c.fillStyle='#8a5a2b'; c.fillRect(x-14,330,28,100);   /* relecture 4 : plus d'arbre derrière la tête de Ti Margo */ c.fillStyle='#51cf66'; c.beginPath(); c.arc(x,305,70,0,7); c.fill(); }
     /* la rue, puis le trottoir */
@@ -35,11 +35,11 @@ FILMS['comparer-compter']=function(){
     c.strokeStyle='rgba(43,138,62,.45)'; c.lineWidth=9; c.beginPath(); c.moveTo(610,700);   /* relecture 4 : la grille, plus pâle, ne barre plus les vélos */ c.lineTo(1920,700); c.moveTo(610,880); c.lineTo(1920,880); c.stroke(); c.lineWidth=7; for(let x=620;x<1920;x+=44){ c.beginPath(); c.moveTo(x,690); c.lineTo(x,900); c.stroke(); } }
   function decorGarage(c){ ciel(c,1080); c.fillStyle='#c5f6fa'; c.fillRect(0,0,1920,1080); ciel(c,300);
     c.fillStyle='#e9ecef'; c.fillRect(0,300,1920,780); c.fillStyle='#ced4da'; c.fillRect(0,690,1920,390);
-    c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.roundRect(575,230,1345,60,10); c.fill(); c.stroke();
-    for(const x of [590,1900]){ c.beginPath(); c.roundRect(x-10,290,20,650,6); c.fill(); }
+    c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.roundRect(575,230,1320,60,10); c.fill(); c.stroke();
+    for(const x of [590,1880]){   /* relecture 6 : la poutre et son poteau s'arrêtent avant le bord droit */ c.beginPath(); c.roundRect(x-10,290,20,650,6); c.fill(); }
     BAIE.forEach(([a,b,cx,d],i)=>{ c.fillStyle=['rgba(255,135,135,.2)','rgba(116,192,252,.22)','rgba(255,212,59,.24)'][i]; c.beginPath(); c.roundRect(a,b,cx-a,d-b,20); c.fill(); });
     /* l'étagère murale des trottinettes */
-    c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=6; c.beginPath(); c.roundRect(1090,560,460,22,6); c.fill(); c.stroke(); for(const x of [1120,1500]){ c.beginPath(); c.moveTo(x,582); c.lineTo(x+16,624); c.lineTo(x+32,582); c.fill(); c.stroke(); } }
+    c.fillStyle='#c08552'; c.strokeStyle='#6b4226'; c.lineWidth=6; c.beginPath(); c.roundRect(1090,560,460,22,6); c.fill(); c.stroke(); for(const x of [1120,1500]){ c.beginPath(); c.moveTo(x,582); c.lineTo(x+16,597); c.lineTo(x+32,582); c.fill(); c.stroke(); } }
   function decorCuisine(c){ c.fillStyle='#fff4e6'; c.fillRect(0,0,1920,840); plancherMS(c,840);
     c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=8; c.beginPath(); c.roundRect(640,340,1180,640,30); c.fill(); c.stroke();
     c.strokeStyle='rgba(217,72,15,.25)'; c.lineWidth=5; for(let x=700;x<1800;x+=70){ c.beginPath(); c.moveTo(x,350); c.lineTo(x,970); c.stroke(); } }
@@ -77,9 +77,9 @@ FILMS['comparer-compter']=function(){
   const pointe=(T,L)=>{ for(let k=L.length-1;k>=0;k--) if(T>=L[k]-.35) return k; return -1; };
 
   function dessiner(T){
-    if(T>=j){ K.debut('cuisine'); for(let k=0;k<5;k++){ const z=entreE(T,tCuil-.4+k*.12,tCuil+k*.12); if(z>0){ fond.save(); fond.globalAlpha=z; cuillere(fond,830+k*150,520); fond.restore(); } }
+    if(T>=j){ K.debut('cuisine'); lueurMS(fond,1130,520,430,190,luMS(T,tPlusJ-.3,tBye)*.6);  /* relecture 6 : derrière les cinq cuillères */ for(let k=0;k<5;k++){ const z=entreE(T,tCuil-.4+k*.12,tCuil+k*.12); if(z>0){ fond.save(); fond.globalAlpha=z; cuillere(fond,830+k*150,520); fond.restore(); } }
       for(let k=0;k<4;k++){ const z=entreE(T,tFour-.4+k*.12,tFour+k*.12); if(z>0){ fond.save(); fond.globalAlpha=z; cuillere(fond,905+k*150,820,true); fond.restore(); } }
-      lueurMS(fond,1080,540,340,150,luMS(T,tPlusJ-.3,tBye)*.5); K.nuit(T); return; }
+      K.nuit(T); return; }
     if(T<q){ K.debut('ecole');
       const lV=T<doute?luMS(T,tVoit0-.3,tVelo0-.3)*.6+luMS(T,tPlusV-.3,tPlusV+.8)*.4:(T<compter?luMS(T,tGrosses-.3,tFins-.4)*.7:0);
       const lB=T<doute?luMS(T,tVelo0-.3,tPlusV-.3)*.6+luMS(T,tPlusB-.3,tPlusB+.8)*.4:(T<compter?luMS(T,tFins-.3,tVois)*.7:0);
