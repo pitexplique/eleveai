@@ -31335,5 +31335,14 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_temps_moments&display=simple"
+ },
+ "margo-gs-manque-short": {
+  "fichier": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-short.mp4",
+  "poster": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/27-gs-manque/eleveai-maths-margo-gs-manque-short-miniature.vignette.webp",
+  "titre": "Les bernard-l'ermite : combien de coquilles manque-t-il ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=probleme&microId=gs_pb_manque&display=simple"
  }
 }
