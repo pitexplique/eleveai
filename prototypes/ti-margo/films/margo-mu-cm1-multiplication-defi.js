@@ -71,17 +71,17 @@ FILMS['multiplication-defi']=function(outils){
   const c8=mc('huit'), c4=mc('quatre');
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le lancer */
-      pelouseMu44(c,360); lancerMu44(c,T,160,690,1.3,620,310,300,130); et(c,T,tBo,'concours de boomerang',528,72,60,ROSE); if(T>=tRa) plaqueMu44(c,640,560,200,true,zoom(T,tRa,.35),T>=t25); if(T>=tRt) plaqueMu44(c,900,560,200,false,zoom(T,tRt,.35),T>=t10); }
+      pelouseMu44(c,360); lancerMu44(c,T,160,690,1.3,620,285,300,90); et(c,T,tBo,'concours de boomerang',528,72,60,ROSE); if(T>=tRa) plaqueMu44(c,640,560,200,true,zoom(T,tRa,.35),T>=t25); if(T>=tRt) plaqueMu44(c,900,560,200,false,zoom(T,tRt,.35),T>=t10); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE); for(let i=0;i<8;i++){ const t=c8+i*.05; if(T>=t) plaqueMu44(c,80+i*128,210,116,true,zoom(T,t,.25)); } for(let i=0;i<4;i++){ const t=c4+i*.05; if(T>=t) plaqueMu44(c,80+i*128,352,116,false,zoom(T,t,.25)); } et(c,T,c8+.4,'8 rattrapés',330,490,62,VERT); et(c,T,c4+.3,'4 ratés',800,490,62,ROSE); ligneTA(c,T,528,630,[['combien',c4+.8],['?',c4+.9,J]],120); }
     else if(T>=LB-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['175',q],['−',q,J],['30',q],['=',q],['145',q,OK]],140,{maxW:980});
       piegeTA(c,T,'B',130,350,['175 + 30'],LB,tAj,tAj+.6,{taille:100,r:46,maxW:800}); piegeTA(c,T,'C',130,540,['les 3 ratés oubliés'],LC,tOu,tOu+.4,{taille:88,r:46,maxW:820}); }
     else if(T>=a7-.1){ /* deux étapes : ×, puis − */
-      ardoise(c); for(let i=0;i<7;i++) plaqueMu44(c,56+i*102,74,92,true); for(let i=0;i<3;i++) plaqueMu44(c,792+i*102,74,92,false);
+      ardoise(c); for(let i=0;i<7;i++) plaqueMu44(c,60+i*100,74,90,true); for(let i=0;i<3;i++) plaqueMu44(c,792+i*100,74,90,false);
       ligneTA(c,T,528,240,[['7',a7],['×',aF,J],['25',a25],['=',t175-.05],['175',t175,'#8ce99a']],128); ligneTA(c,T,528,405,[['3',b3],['×',bF,J],['10',b10],['=',t30-.05],['30',t30,'#ff8787']],128); ligneTA(c,T,528,590,[['175',t145-.8,'#8ce99a'],['−',t145-.6,J],['30',t145-.4,'#ff8787'],['=',t145-.05],['145',t145,OK]],150,{maxW:1000}); }
     else { /* 7 rattrapés, 3 ratés */
-      pelouseMu44(c,430); for(let i=0;i<7;i++){ const t=t7+i*.07; if(T>=t) plaqueMu44(c,81+i*149,222,134,true,zoom(T,t,.25)); } for(let i=0;i<3;i++){ const t=t3+i*.09; if(T>=t) plaqueMu44(c,677+i*149,374,134,false,zoom(T,t,.25)); } lancerMu44(c,T,130,706,1.05,640,585,320,66);
+      pelouseMu44(c,430); for(let i=0;i<7;i++){ const t=t7+i*.07; if(T>=t) plaqueMu44(c,81+i*149,222,134,true,zoom(T,t,.25)); } for(let i=0;i<3;i++){ const t=t3+i*.09; if(T>=t) plaqueMu44(c,677+i*149,374,134,false,zoom(T,t,.25)); } lancerMu44(c,T,130,706,1.05,640,572,320,56);
       bandeauMu44(c,T,[['7 rattrapés',t7,'#8ce99a'],['et',t3-.2],['3 ratés',t3,'#ff8787'],['=',tComb],['?',tComb+.1,J]],72); }
     tab.maj(); }
 
