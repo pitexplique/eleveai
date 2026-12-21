@@ -131,8 +131,8 @@ FILMS['ordre']=function(){
       K.nuit(T); return; }
     if(T>=fin){ K.debut('cuisine2'); four(fond);  /* relecture 4 : la fenêtre et le four restent (même cuisine) */
       const zg=zoom(T,tFin1-.1,.35); if(zg>0) gateau(fond,850,TY,1.05*zg,{part:T>=tMange-.3,l:luMS(T,tCuit-.2,tMange)*.8});
-      if(T>=tMange-.3) [1170,1345].forEach((x,k)=>{ const z=zoom(T,tMange-.2+k*.3,.3); if(z>0) part(fond,x,TY-6,.72*z); });
-      [tD3,tE3,tF3].forEach((t,k)=>{ const z=zoom(T,t-.25,.35); if(z<=0) return; fond.save(); const x=1195+k*275, y=210; fond.translate(x,y); fond.scale(z*.86,z*.86); fond.translate(-x,-y);
+      if(T>=tMange-.3) [1170,1345].forEach((x,k)=>{ const z=zoom(T,tMange-.2+k*.3,.3); if(z>0) part(fond,x,TY-6,.68*Math.min(1,z)); });
+      [tD3,tE3,tF3].forEach((t,k)=>{ const z=Math.min(1,zoom(T,t-.25,.35)); if(z<=0) return; fond.save(); const x=1195+k*275,  /* relecture 7 : sans rebond, elles ne mordent plus sur la voisine */ y=210; fond.translate(x,y); fond.scale(z*.86,z*.86); fond.translate(-x,-y);
         vignette(fond,k,x,y,Math.max(luMS(T,t-.1,t+1.1),luMS(T,tOrdre-.2)*.7)); fond.restore(); });
       K.nuit(T); return; }
     K.debut('cuisine');
@@ -153,7 +153,8 @@ FILMS['ordre']=function(){
     { const k=uV*(1-retour), sx=SX+(MX-300-SX)*k, sy=TY-140*k; saladier(fond,sx,sy,1,{pate:1-.8*uV,a:.75*k}); if(k>.6&&T<tEns+1.1){ fond.save(); fond.strokeStyle='#ffd8a8'; fond.lineWidth=22; fond.lineCap='round'; fond.beginPath(); fond.moveTo(sx+120,sy-60); fond.quadraticCurveTo(MX-20,sy-20,MX,TY-60); fond.stroke(); fond.restore(); }
       if(T<tEns+1.3) brasMS(dev,sx-150*Math.cos(.75*k),sy-130+60*k); }
     if(!dedans){ /* le moule sur la table, puis dans les mains du grand vers le four */
-      const p=volMA([MX,TY],[VX,OY0+140+214],uIn,120); moule(fond,p[0],p[1],1-.1*uIn,{pate:entreE(T,tEns+.2,tEns+1)});
+      /* relecture 7 : le moule monte, passe AU-DESSUS du four, puis descend tout droit : les manches ne cachent plus les boutons */
+      const YH=350, p=[MX+(VX-MX)*douxE(entreE(uIn,.1,.62)),etapesMS(uIn,TY,[[0,.3,YH],[.6,1,OY0+140+214]])]; moule(fond,p[0],p[1],1-.1*uIn,{pate:entreE(T,tEns+.2,tEns+1)});
       const uM=entreE(T,tGrand-.2,tGrand+.6); if(T>=tGrand-.2){ const v=1-douxE(uM), hx=p[0]+v*300, hy=p[1]-60-v*760; mainsGrand(dev,hx,hy); }  /* relecture 4 : les mains descendent d'en haut, pas à travers le four */ }
     else { const uS=entreE(T,tFour+.8,tFour+1.6); if(uS<1) mainsGrand(dev,VX,OY0+140+154-douxE(uS)*820); }
     if(T>=tHmm-.4){ dev.save(); dev.lineCap='round'; for(const d of [-90,0,90]){ const ph=(T-tHmm)*2+d*.01; dev.globalAlpha=.75*luMS(T,tHmm-.4,fin-1.4); dev.strokeStyle='#adb5bd'; dev.lineWidth=12; dev.beginPath();
