@@ -36,7 +36,7 @@ FILMS['premier-dernier']=function(){
   function marchand(c){ c.save(); c.translate(600,470); c.scale(.88,.88); c.translate(-420,-470); c.beginPath(); c.rect(483,575,344,152); c.clip(); personneMS(c,650,880,.62,{coul:'#fff',coupe:'court',chev:'#343a40',peau:'#c68642'});
     c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(615,602,70,40,10); c.fill(); c.stroke(); c.restore(); }
   function decorPlace(c){ ciel(c,560); nuageMS(c,1250,120,.7); nuageMS(c,1620,245,.5);   /* (relecture 4) le petit nuage sous la phrase de la miniature */ c.fillStyle='#ffe066'; c.beginPath(); c.arc(980,110,56,0,7); c.fill();
-    arbre(c,1100,560,1); arbre(c,1500,560,.9); arbre(c,1800,560,1.05);
+    arbre(c,1100,560,1); arbre(c,1500,560,.9); arbre(c,1766,560,1.05);   /* relecture 6 : loin du bord droit */
     sol(c,560,'#f3d9b1','#e2bd8a'); c.strokeStyle='rgba(160,110,60,.25)'; c.lineWidth=4; for(let y=620;y<1080;y+=70){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); }
     camion(c); marchand(c); }
   function bus(c){ c.save(); c.lineJoin='round'; c.fillStyle='#fcc419'; c.strokeStyle='#495057'; c.lineWidth=8; c.beginPath(); c.roundRect(1420,360,600,520,[40,0,0,40]); c.fill(); c.stroke();
@@ -84,7 +84,7 @@ FILMS['premier-dernier']=function(){
       /* le cornet qui passe de la vitre à la main du copain en rouge */
       if(T>=tServi-.3&&T<tServi+.6){ const u=douxE(entreE(T,tServi-.3,tServi+.6)), [a,b]=volMA([807,672],[FX[0]-56,FY-208],u,60); glaceMS(fond,a,b,1); }
       /* la place vide derrière le dernier */
-      if(T>=dern&&T<av){ const l=luMS(T,tPers2-.4); if(l>0){ fond.save(); fond.globalAlpha=.8*l; fond.setLineDash([22,16]); fond.strokeStyle='#fff'; fond.lineWidth=8; fond.beginPath(); fond.ellipse(1862,FY-6,62,22,0,0,7); fond.stroke(); fond.restore(); } }
+      if(T>=dern&&T<av){ const l=luMS(T,tPers2-.4); if(l>0){ fond.save(); fond.globalAlpha=.8*l; fond.setLineDash([22,16]); fond.strokeStyle='#fff'; fond.lineWidth=8; fond.beginPath(); fond.ellipse(1838,FY-6,56,22,0,0,7); fond.stroke(); fond.restore(); } }
       if(T<acc+4) ceintureMS(fond,1340,1010,.7);
       K.nuit(T); return; }
     /* la file du bus */
