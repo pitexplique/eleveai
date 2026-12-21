@@ -70,7 +70,8 @@ FILMS['division-multiplication']=function(outils){
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
-  const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T>=t) etiquetteME(c,s,x,y,taille,{z:zoom(T,t,.45),coul,lueur}); };
+  const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
+    const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
   const finTitre=m0('Yanis')-.08, tMo=m0('moniteur'), tRa=m0('ramer'), tLe=m0('lever'), tRs=m0('respecter');
   const t56=m1('Cinquante-six'), tG=m1('groupes'), t8=m1('huit'), t56b=m1('Cinquante-six',2), tDi=m1('divisé'), t8b=m1('huit',2), t8c=m1('huit',4), tF=m1('fois'), tCo=m1('combien'), t56c=m1('cinquante-six',3), t8d=m1('Huit',5), tFb=m1('fois',2), t7=m1('sept'), t7g=m1('Sept',2);
@@ -113,11 +114,11 @@ FILMS['division-multiplication']=function(outils){
     else if(T>=l1){ /* 56 élèves, en groupes de 8 */
       const u=douxMU((T-tG)/.8); for(let l=0;l<7;l++){ const y=40+l*99, tr=t8d+.2+l*.26; if(T>=t8+.1){ c.globalAlpha=Math.min(1,(T-t8-.1)/.3); c.strokeStyle=T>=tr?'#ffd43b':'rgba(255,255,255,.35)'; c.lineWidth=T>=tr?5:3; c.beginPath(); c.roundRect(-84,y-33,580,92,16); c.stroke(); c.globalAlpha=1; }
         for(let i=0;i<8;i++){ const n=l*8+i, t=t56+n*.012, jx=Math.sin(n*7.3)*15*(1-u), jy=(l===0?Math.abs(Math.sin(n*4.1)):l===6?-Math.abs(Math.sin(n*4.1)):Math.sin(n*4.1))*13*(1-u); if(T>=t) busteMu46P(c,-44+i*71.4+jx,y+jy,27,{...mineMu46P(n),z:zoom(T,t,.25)}); } }
-      et(c,T,t56+.5,'56 élèves',660,56,46,BLEU); et(c,T,t8,'groupes de 8',962,56,44,ORANGE); ligneTA(c,T,820,190,[['56',t56b],['÷',tDi,J],['8',t8b],['=',t8b+.35],T>=t7g?['7',t7g,OK]:['?',t8b+.45,J]],112,{maxW:610});
+      et(c,T,t56+.5,'56 élèves',640,56,46,BLEU); et(c,T,t8,'groupes de 8',972,56,44,ORANGE); ligneTA(c,T,820,190,[['56',t56b],['÷',tDi,J],['8',t8b],['=',t8b+.35],T>=t7g?['7',t7g,OK]:['?',t8b+.45,J]],112,{maxW:610});
       ligneTA(c,T,820,335,[['8',t8c],['×',tF,J],['?',tCo,J],['=',t56c-.05],['56',t56c]],112,{maxW:610}); ligneTA(c,T,820,480,[['8',t8d],['×',tFb,J],['7',t7,OK],['=',t7+.35],['56',t7+.4]],112,{maxW:610}); et(c,T,t7g+.1,`7 groupes${NBSP}!`,820,635,60,VERT); }
     else { /* l'accroche : la plage */
-      plageMu46P(c,T); const b=Math.sin(T*2.6); rameMu46P(c,820,560,.92,1,b); rameMu46P(c,985,690,.72,4,-b); rameMu46P(c,720,700,.72,5,Math.sin(T*2.6+1)); plancheMu46P(c,300,498,410,'#ffd43b',.06); const g=Math.sin(T*1.8)*7; yanisMu46P(c,440,722,1.1,{brasG:[[-102,-300],[-90,-230]],brasD:[[104,-340],[150,-286+g]]});
-      et(c,T,finTitre+.08,'Yanis',30,62,58,BLEU); et(c,T,tMo,'moniteur de surf',145,160,48,VERT); if(T>=tRa) et(c,T,T>=tRs?tRs:T>=tLe?tLe:tRa,T>=tRs?'respecter la mer':T>=tLe?'se lever':'ramer',T>=tRs?120:52,256,T>=tRs?44:50,ORANGE); }
+      plageMu46P(c,T); const b=Math.sin(T*2.6); rameMu46P(c,820,560,.92,1,b); rameMu46P(c,985,690,.72,4,-b); rameMu46P(c,720,690,.72,5,Math.sin(T*2.6+1)); plancheMu46P(c,300,498,410,'#ffd43b',.06); const g=Math.sin(T*1.8)*7; yanisMu46P(c,440,722,1.1,{brasG:[[-102,-300],[-90,-230]],brasD:[[104,-340],[150,-286+g]]});
+      et(c,T,finTitre+.08,'Yanis',30,62,58,BLEU); et(c,T,tMo,'moniteur de surf',145,160,48,VERT); if(T>=tRa) et(c,T,T>=tRs?tRs:T>=tLe?tLe:tRa,T>=tRs?'respecter la mer':T>=tLe?'se lever':'ramer',T>=tRs?112:52,T>=tRs?244:256,T>=tRs?37:50,ORANGE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

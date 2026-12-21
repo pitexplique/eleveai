@@ -70,7 +70,8 @@ FILMS['probleme-multiplication']=function(outils){
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
-  const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T>=t) etiquetteME(c,s,x,y,taille,{z:zoom(T,t,.45),coul,lueur}); };
+  const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
+    const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
   const finTitre=m0('Karim')-.08, tCh=m0('chef'), tRy=m0('rythme'), tAv=m0('Avant'), tC0=m0('chaises'), tP0=m0('pupitres'), tPa0=m0('partitions');
   const t7=m1('Sept'), t9=m1('neuf'), tAj=m1('neuf',2), tGr=m1('groupes'), tMu=m1('multiplication'), t7b=m1('Sept',3), tf=m1('fois',2), t9b=m1('neuf',3), t63=m1('soixante-trois');
@@ -92,7 +93,7 @@ FILMS['probleme-multiplication']=function(outils){
       ligneTA(c,T,205,372,[['9',s9],['×',sf,J],['6',s6b],['=',t54-.05],[`54${NBSP}€`,t54,OK]],116,{maxW:550});
       piegeTA(c,T,'A',-54,505,['9 + 6 = 15','6 euros de plus'],R2('A'),tAj2,tDe+.3,{taille:50}); piegeTA(c,T,'B',-54,645,['9 + 54 = 63','les deux ensemble'],R2('B'),tDo,tDx+.3,{taille:50}); }
     else if(T>=q2){ /* une baguette 9 €, un pupitre 6 fois plus cher */
-      if(T>=tBa){ const k=Math.min(1,zoom(T,tBa,.3)); c.save(); c.strokeStyle='#fff'; c.lineWidth=11*k; c.lineCap='round'; c.beginPath(); c.moveTo(-60,140); c.lineTo(130,44); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.ellipse(-62,141,24*k,13*k,-.46,0,7); c.fill(); c.restore(); } et(c,T,tBa+.15,'baguette',36,212,46,BLEU); et(c,T,t9Q,`9${NBSP}€`,32,304,66,VERT);
+      if(T>=tBa){ const k=Math.min(1,zoom(T,tBa,.3)); c.save(); c.strokeStyle='#fff'; c.lineWidth=11*k; c.lineCap='round'; c.beginPath(); c.moveTo(-60,140); c.lineTo(130,44); c.stroke(); c.fillStyle='#8a5a2b'; c.beginPath(); c.ellipse(-62,141,24*k,13*k,-.46,0,7); c.fill(); c.restore(); } et(c,T,tBa+.15,'baguette',36,212,46,BLEU); et(c,T,t9Q,`9${NBSP}€`,32,312,66,VERT);
       if(T>=tPu) pupitreMu42P(c,350,264,250,zoom(T,tPu,.3)); et(c,T,tPu+.15,'pupitre',350,318,46,BLEU); et(c,T,t6F,'6 fois plus cher',318,420,48,ORANGE,1); if(T>=tComb2) et(c,T,tComb2,`?${NBSP}€`,372,560,84,ROSE); karimMu42P(c,T,14,1050,1,{brasG:[[-84,-350],[-82,-408]]}); }
     else if(T>=rep1){ /* 6 groupes de 14 */
       for(let i=0;i<6;i++) classeurMu42P(c,-46+i*100,92,80,14,CL[i],1); et(c,T,rG,T>=r14?'6 groupes égaux de 14':'6 groupes égaux',205,142,42,ORANGE);
