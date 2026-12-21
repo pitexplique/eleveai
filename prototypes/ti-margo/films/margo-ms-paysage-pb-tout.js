@@ -110,8 +110,8 @@ FILMS['pb-tout']=function(){
     grandPanier(fond,false);
     /* relecture 4 : « J'ajoute deux pommes » = Ti Margo les tient dans sa main, puis chacune vole de sa main au panier */
     if(T>=tAjouteQ-.3){ const [hx,hy]=mainPxMS(), z=douxE(entreE(T,tAjouteQ-.3,tAjouteQ+.2));
-      for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9, x0=hx+22+k*96*(1-douxE(Math.min(1,desc[0]*1.4))), y0=hy-PR*.62;
-        const [x,y]=u<=0?[x0,y0]:volMA([x0,y0],[PX[3+k],PY],douxE(u),160), s=u<=0?.8*z:.8+.2*douxE(u);
+      for(let k=0;k<2;k++){ const u=desc[k]; if(u>=1) continue; const l=!R?luMS(T,tDeuxQ-.3,tCombienQ)*.8:luMS(T,[tE4,tE5R][k]-.4,[tE4,tE5R][k]+.6)*.9, x0=hx+(k?58-54*douxE(Math.max(0,Math.min(1,(desc[0]-.35)*1.7))):-36), y0=hy-PR*.5;   /* ml6 : deux pommes côte à côte dans la main, sans se chevaucher ; la 2e se recentre quand la 1re est partie */
+        const [x,y]=u<=0?[x0,y0]:volMA([x0,y0],[PX[3+k],PY],douxE(u),160), s=u<=0?.66*z:.66+.34*douxE(u);
         dev.save(); dev.translate(x,y); dev.scale(s,s); dev.translate(-x,-y); pomme(dev,x,y,l); dev.restore(); } }
     [['vert',4],['orange',5],['violet',6]].forEach(([co,n],i)=>{ const pa=!R?luMS(T,tCarte-.4)*.6:0, lu=R&&i===1?luMS(T,tOrange-.3):0;
       if(pa>0) haloMS(fond,cc=>cc.roundRect(CX[i]-CS*.55,CY-CS*.55,CS*1.1,CS*1.1,CS*.16),pa,{pale:true}); cartePointsMS(fond,CX[i],CY,CS,n,co,{lueur:lu}); });
