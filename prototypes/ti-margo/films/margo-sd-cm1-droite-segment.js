@@ -126,7 +126,7 @@ FILMS['droite-segment']=function(outils){
       tunnelSd77(c,UA,UB,120,0); taupeSd77(c,520,UB[1]+6,.8,T);
       pointRD(c,UA[0],UA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.4],taille:56,lueur:cl(T,rDe,2.2)}); pointRD(c,UB[0],UB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.4],taille:56,lueur:cl(T,rFi,2.2)});
       et(c,T,rBo,'deux bouts',528,447,62,VERT);
-      bandeauSd77(c,T,[['un',rSeg],['segment',rSeg],['[AB]',rSeg,'#ffd43b']],96);
+      bandeauSd77(c,T,[['un segment',rSeg],[' ',rSeg],['[AB]',rSeg,'#ffd43b']],96);
       piegeTA(c,T,'B',130,555,['ne s’arrête jamais'],rDr,rDr,rJa+.3,{taille:80,r:44,maxW:800});
       piegeTA(c,T,'C',130,662,['un seul bout'],rDd,rDd,rCo+.3,{taille:84,r:44,maxW:800}); }
     else { /* la question : la coupe du sol, le tunnel du trou A au trou B */
