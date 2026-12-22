@@ -159,7 +159,7 @@ FILMS['nuage-de-points']=function(outils){
       et(c,T,tRe,`je les remets à l’eau${NBSP}!`,528,650,56,ROSE,1); }
     else if(T>=com){ /* à toi : le plus court ? (rien d'allumé) */
       repereSd72(c,GF,{lumX:{}}); nuage(c,T,{lumX:lu(T,cCo)});
-      et(c,T,com+.2,`À toi${NBSP}!`,900,50,54,ORANGE);
+      et(c,T,com+.2,`À toi${NBSP}!`,890,58,50,ORANGE);
       ligneTA(c,T,528,628,[['le plus',cQu],['court',cCo,J],[':',cCo],['?',cCo,J]],92,{maxW:900}); }
     else if(T>=r){ /* A : la carpe, le point le plus haut */
       repereSd72(c,GF,{lumY:{4:lu(T,rHa)*(T<LB-.1?1:0)},lumX:{90:lu(T,rDr)},rouge:{x90:true}}); nuage(c,T,{lumT:lu(T,rMa)*(T<rHa?1:0)});

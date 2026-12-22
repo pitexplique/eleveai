@@ -166,7 +166,7 @@ FILMS['nuage-de-points']=function(outils){
       repereSd72P(c,G2,{lumY:{5:lu(T,g5)},rouge:{}}); titres(c,G2,{ty:[-80,18],tx2:[250,538],tT:30});
       if(T>=gAu){ c.fillStyle=`rgba(255,212,59,${.13*lu(T,gAu,.5)})`; c.fillRect(G2.x0+3,G2.Y(10),G2.xFin-30-G2.x0,G2.Y(5)-G2.Y(10)); }
       if(T>=gLi){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.moveTo(G2.x0,G2.Y(5)); c.lineTo(G2.x0+(G2.xFin-30-G2.x0)*lu(T,gLi,.6),G2.Y(5)); c.stroke(); c.restore(); }
-      if(T>=gLi){ const nx=G2.X(8)+28, ny=G2.Y(5); c.fillStyle='rgba(33,58,46,.92)'; c.fillRect(nx,ny-22,175*lu(T,gLi+.3,.3),44); }
+      if(T>=gLi){ const nx=G2.X(8)+28, ny=G2.Y(5); c.fillStyle='rgba(33,58,46,.92)'; c.fillRect(nx,ny-5,175*lu(T,gLi+.3,.3),10); }
       points(c,T,G2,{r:10,tn:36}); kgQ2(c,1e9);
       anneau(c,G2,'Java',OK,lu(T,gJa,.4)); anneau(c,G2,'Milo',OK,lu(T,gMi,.4)); anneau(c,G2,'Rex',OK,lu(T,gRe,.4)); anneau(c,G2,'Nala','#ff8787',lu(T,gNa,.4));
       piegeTA(c,T,'A',-60,598,[`Nala${NBSP}: 5${NBSP}kg, pas plus`],gA,gCo,g5c+.4,{taille:52,maxW:530}); piegeTA(c,T,'B',-60,676,['tous les chiots'],gB,gTo,gCh+.4,{taille:52,maxW:530}); }
