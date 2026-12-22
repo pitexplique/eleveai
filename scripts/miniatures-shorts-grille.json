@@ -13895,5 +13895,280 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-as-cm1-reconnaitre-angle-short": {
+    "question": [
+      "La part de fromage",
+      "de la souris"
+    ],
+    "accroche": "OÙ EST LE SOMMET ?",
+    "calcul": [
+      [
+        "La pointe de la part ?",
+        "jaune",
+        85
+      ],
+      [
+        "La croûte arrondie ?",
+        "jaune",
+        85
+      ],
+      [
+        "Le milieu de la part ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-angle-droit-short": {
+    "question": [
+      "L'équerre touche",
+      "mon dos et mes jambes"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "Plus petit ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "Plus grand ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-aigu-droit-obtus-short": {
+    "question": [
+      "Le chemin dépasse",
+      "le coin de la feuille"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "Droit ?",
+        "jaune",
+        110
+      ],
+      [
+        "Obtus ?",
+        "jaune",
+        110
+      ],
+      [
+        "Aigu ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-nommer-angle-short": {
+    "question": [
+      "Au bout de l'aile :",
+      "l'angle KND"
+    ],
+    "accroche": "UN AUTRE NOM ?",
+    "calcul": [
+      [
+        "KDN ?",
+        "jaune",
+        110
+      ],
+      [
+        "NKD ?",
+        "jaune",
+        110
+      ],
+      [
+        "DNK ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-comparer-angles-short": {
+    "question": [
+      "Papa ou bébé :",
+      "quel angle est"
+    ],
+    "accroche": "LE PLUS GRAND ?",
+    "calcul": [
+      [
+        "Celui de papa ?",
+        "jaune",
+        85
+      ],
+      [
+        "Celui du bébé ?",
+        "jaune",
+        85
+      ],
+      [
+        "Ils sont égaux ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-angles-defi-short": {
+    "question": [
+      "Je baisse la jambe",
+      "de moitié"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "Un angle aigu ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un angle obtus ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-axe-symetrie-short": {
+    "question": [
+      "Le zèbre,",
+      "bien en face"
+    ],
+    "accroche": "OÙ EST L'AXE ?",
+    "calcul": [
+      [
+        "Entre les deux yeux ?",
+        "jaune",
+        85
+      ],
+      [
+        "Sur un œil ?",
+        "jaune",
+        85
+      ],
+      [
+        "Sous les oreilles ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-completer-symetrie-short": {
+    "question": [
+      "La moitié gauche",
+      "de ma fusée"
+    ],
+    "accroche": "L'AUTRE AILE ?",
+    "calcul": [
+      [
+        "En bas, vers la gauche ?",
+        "jaune",
+        85
+      ],
+      [
+        "En bas, vers la droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "En haut, vers la droite ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-symetrique-point-short": {
+    "question": [
+      "Une tache tout en haut,",
+      "à 2 carreaux du pli"
+    ],
+    "accroche": "OÙ SERA L'AUTRE ?",
+    "calcul": [
+      [
+        "À 2 carreaux, tout en bas ?",
+        "jaune",
+        85
+      ],
+      [
+        "À 4 carreaux, tout en haut ?",
+        "jaune",
+        85
+      ],
+      [
+        "À 2 carreaux, tout en haut ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-proprietes-symetrie-short": {
+    "question": [
+      "Il est à 5 cm",
+      "du miroir"
+    ],
+    "accroche": "ET SON REFLET ?",
+    "calcul": [
+      [
+        "5 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "0 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-as-cm1-symetrie-defi-short": {
+    "question": [
+      "Pliée en deux, puis en deux,",
+      "un trou au milieu"
+    ],
+    "accroche": "COMBIEN DE TROUS ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

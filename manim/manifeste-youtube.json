@@ -203078,6 +203078,1611 @@
         "jeux-defis",
         "art-design"
       ]
+    },
+    {
+      "id": "margo-as-cm1-reconnaitre-angle",
+      "pas_avant": "2028-11-09",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_reconnaitre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/82-cm1-reconnaitre-angle/eleveai-maths-margo-as-cm1-reconnaitre-angle-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/82-cm1-reconnaitre-angle/eleveai-maths-margo-as-cm1-reconnaitre-angle-paysage-miniature.png",
+      "titre": "La patte du prothésiste pour animaux : reconnaître un angle — Ti Margo — épisode 82 · Maths CM1",
+      "accroche": "Soline fabrique des pattes artificielles pour les animaux blessés. Grâce à elle, ce grand chien va pouvoir recourir ! Mais d'abord, elle doit bien régler le genou… et ce coin, c'est un angle !\n\nDans cette vidéo :\n• un angle a un sommet : c'est le coin, ici le genou G\n• deux côtés partent du sommet : l'un vers H, l'autre vers P\n• l'angle, c'est l'ouverture entre les deux côtés : il se ferme quand la patte se plie, il s'ouvre quand elle se déplie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_reconnaitre&display=simple\n\n🦎 Épisode 82 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La patte du prothésiste pour animaux"
+        ],
+        [
+          "00:14",
+          "La patte se plie : un angle"
+        ],
+        [
+          "00:29",
+          "Un sommet et deux côtés"
+        ],
+        [
+          "00:40",
+          "L'ouverture entre les côtés"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle",
+        "sommet",
+        "côtés",
+        "ouverture",
+        "prothésiste pour animaux",
+        "prothèse",
+        "chien",
+        "souris",
+        "fromage",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Sur une autre patte, trois points A, C et B ; le coin de la patte est en C. Quel point est le sommet de l'angle ?",
+          "choix": [
+            "Le point A",
+            "Le point C",
+            "Le point B"
+          ],
+          "reponse": 1,
+          "explication": "Je cherche le point d'où partent les deux traits : c'est C ! A et B sont seulement au bout d'un côté."
+        },
+        {
+          "t": "01:24",
+          "question": "Quels sont les deux côtés de l'angle de sommet C ?",
+          "choix": [
+            "De A vers B, et de B vers C",
+            "De C vers A, et de A vers B",
+            "De C vers A, et de C vers B"
+          ],
+          "reponse": 2,
+          "explication": "Les deux côtés partent du sommet : de C vers A, et de C vers B ! Les choix A et B se servent d'un trait entre A et B : il ne part pas du sommet."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-reconnaitre-angle-short",
+      "pas_avant": "2028-11-09",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-reconnaitre-angle",
+      "fichier": "cm1/maths/ti-margo/82-cm1-reconnaitre-angle/eleveai-maths-margo-as-cm1-reconnaitre-angle-short.mp4",
+      "miniature": "cm1/maths/ti-margo/82-cm1-reconnaitre-angle/eleveai-maths-margo-as-cm1-reconnaitre-angle-short-miniature.png",
+      "titre": "La souris et la part de fromage : reconnaître un angle — CM1 #Shorts",
+      "accroche": "Ma souris veut une part de fromage. Regarde sa forme : je vois un angle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : plie ton bras. Où est le sommet de l'angle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "angle",
+        "sommet",
+        "côtés",
+        "ouverture",
+        "prothésiste pour animaux",
+        "prothèse",
+        "chien",
+        "souris",
+        "fromage",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Ma souris veut une part de fromage. Regarde sa forme : je vois un angle ! La part de fromage, vue du dessus : une pointe, deux bords bien droits et une croûte arrondie. L'angle est formé par les deux bords droits. Où est son sommet ?",
+          "choix": [
+            "La pointe de la part",
+            "La croûte arrondie",
+            "Le milieu de la part"
+          ],
+          "reponse": 0,
+          "explication": "Les deux bords partent de la pointe : c'est le sommet ! B se trompe : la croûte va d'un bord à l'autre. Et aucun bord ne part du milieu."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-angle-droit",
+      "pas_avant": "2028-11-10",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_droit",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/83-cm1-angle-droit/eleveai-maths-margo-as-cm1-angle-droit-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/83-cm1-angle-droit/eleveai-maths-margo-as-cm1-angle-droit-paysage-miniature.png",
+      "titre": "Les étagères du monteur d'étagères : reconnaître un angle droit — Ti Margo — épisode 83 · Maths CM1",
+      "accroche": "Marceau installe des étagères dans une librairie. Si elles penchent, tous les livres glissent… et le chat aussi ! Alors il vérifie chaque coin, avec le coin d'une feuille et son équerre.\n\nDans cette vidéo :\n• un angle droit a l'ouverture du coin d'une feuille : on le code avec un petit carré\n• si la feuille ou l'équerre laisse un trou, l'angle n'est pas droit : l'équerre doit toucher les deux côtés\n• un angle droit reste droit dans toutes les positions, même couché\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_droit&display=simple\n\n🦎 Épisode 83 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étagères du monteur d'étagères"
+        ],
+        [
+          "00:13",
+          "Le coin d'une feuille : un angle droit"
+        ],
+        [
+          "00:26",
+          "Un trou : pas droit"
+        ],
+        [
+          "00:37",
+          "Couché, il reste droit"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle droit",
+        "équerre",
+        "coin de feuille",
+        "petit carré",
+        "monteur d'étagères",
+        "librairie",
+        "chat",
+        "yoga",
+        "bouledogue",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Trois dessins : le coin d'un livre, la pointe d'une part de tarte, des ciseaux à peine ouverts. Où vois-tu un angle droit ?",
+          "choix": [
+            "Le coin d'un livre",
+            "La pointe d'une part de tarte",
+            "Des ciseaux à peine ouverts"
+          ],
+          "reponse": 0,
+          "explication": "Le coin d'un livre a la même ouverture que le coin d'une feuille : c'est un angle droit ! La part de tarte et les ciseaux sont bien plus fermés."
+        },
+        {
+          "t": "01:22",
+          "question": "Marceau pose son équerre dans un coin d'étagère un peu trop ouvert : elle laisse un petit trou. Est-ce un angle droit ?",
+          "choix": [
+            "Oui, il a l'air droit",
+            "Oui, l'équerre touche un côté",
+            "Non, l'équerre laisse un trou"
+          ],
+          "reponse": 2,
+          "explication": "L'équerre laisse un trou : ce n'est pas un angle droit ! A fait confiance à ses yeux. Et B oublie que l'équerre doit toucher les deux côtés. Presque droit, ce n'est pas droit !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-angle-droit-short",
+      "pas_avant": "2028-11-10",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_droit",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-angle-droit",
+      "fichier": "cm1/maths/ti-margo/83-cm1-angle-droit/eleveai-maths-margo-as-cm1-angle-droit-short.mp4",
+      "miniature": "cm1/maths/ti-margo/83-cm1-angle-droit/eleveai-maths-margo-as-cm1-angle-droit-short-miniature.png",
+      "titre": "Le yoga : reconnaître un angle droit — CM1 #Shorts",
+      "accroche": "Ce matin, je fais du yoga ! Je m'assois, les jambes allongées au sol, et le dos bien droit.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trouve un angle droit autour de toi. Où est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_droit&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "angle droit",
+        "équerre",
+        "coin de feuille",
+        "petit carré",
+        "monteur d'étagères",
+        "librairie",
+        "chat",
+        "yoga",
+        "bouledogue",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ce matin, je fais du yoga ! Je m'assois, les jambes allongées au sol, et le dos bien droit. Je suis assise, les jambes allongées au sol, le dos bien droit. L'équerre touche mon dos et mes jambes, sans laisser de trou. Quel angle forment-ils ?",
+          "choix": [
+            "Plus petit qu'un angle droit",
+            "Un angle droit",
+            "Plus grand qu'un angle droit"
+          ],
+          "reponse": 1,
+          "explication": "L'équerre rentre pile : c'est un angle droit ! Si je me penche en avant, l'angle devient plus petit. Et si je me penche en arrière, plus grand !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-aigu-droit-obtus",
+      "pas_avant": "2028-11-11",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_type",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/84-cm1-aigu-droit-obtus/eleveai-maths-margo-as-cm1-aigu-droit-obtus-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/84-cm1-aigu-droit-obtus/eleveai-maths-margo-as-cm1-aigu-droit-obtus-paysage-miniature.png",
+      "titre": "Les transats de la fabricante de transats : aigu, droit ou obtus — Ti Margo — épisode 84 · Maths CM1",
+      "accroche": "Clémence fabrique des transats, pour se reposer au soleil. Le dossier s'incline : on peut lire, manger… ou dormir ! Tout dépend de l'angle, et le carlin a déjà choisi le sien.\n\nDans cette vidéo :\n• angle droit : le coin d'une feuille rentre pile\n• angle obtus : plus grand que l'angle droit, il dépasse de la feuille\n• angle aigu : plus petit que l'angle droit, il se cache sous la feuille\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_type&display=simple\n\n🦎 Épisode 84 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les transats de la fabricante de transats"
+        ],
+        [
+          "00:14",
+          "Le dossier tout droit : angle droit"
+        ],
+        [
+          "00:25",
+          "En arrière : angle obtus"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle aigu",
+        "angle droit",
+        "angle obtus",
+        "coin de feuille",
+        "fabricante de transats",
+        "transat",
+        "carlin",
+        "billard",
+        "furet",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Ce transat est presque replié. Le coin de la feuille cache tout l'angle. Quel est cet angle ?",
+          "choix": [
+            "Obtus",
+            "Droit",
+            "Aigu"
+          ],
+          "reponse": 2,
+          "explication": "L'angle est caché sous la feuille : il est plus petit que l'angle droit. C'est un angle aigu ! Un angle obtus dépasserait. Et un angle droit rentrerait pile."
+        },
+        {
+          "t": "01:26",
+          "question": "Sur un autre transat, un côté de l'angle dépasse du coin de la feuille. Quel est cet angle ?",
+          "choix": [
+            "Obtus",
+            "Aigu",
+            "Droit"
+          ],
+          "reponse": 0,
+          "explication": "Il dépasse : l'angle est plus grand que l'angle droit. C'est un angle obtus ! Un angle aigu serait caché. Et un angle droit rentrerait pile."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-aigu-droit-obtus-short",
+      "pas_avant": "2028-11-11",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_type",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-aigu-droit-obtus",
+      "fichier": "cm1/maths/ti-margo/84-cm1-aigu-droit-obtus/eleveai-maths-margo-as-cm1-aigu-droit-obtus-short.mp4",
+      "miniature": "cm1/maths/ti-margo/84-cm1-aigu-droit-obtus/eleveai-maths-margo-as-cm1-aigu-droit-obtus-short-miniature.png",
+      "titre": "Le billard : aigu, droit ou obtus — CM1 #Shorts",
+      "accroche": "Au billard, la boule rebondit sur le bord. Son chemin dessine un angle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une porte à peine ouverte, ça fait un angle aigu, droit ou obtus ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_type&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "angle aigu",
+        "angle droit",
+        "angle obtus",
+        "coin de feuille",
+        "fabricante de transats",
+        "transat",
+        "carlin",
+        "billard",
+        "furet",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au billard, la boule rebondit sur le bord. Son chemin dessine un angle ! La boule touche le bord au point R, puis repart. L'angle entre les deux morceaux de son chemin dépasse le coin de la feuille. Quel est cet angle ?",
+          "choix": [
+            "Droit",
+            "Obtus",
+            "Aigu"
+          ],
+          "reponse": 1,
+          "explication": "Il est plus ouvert que le coin de la feuille : c'est un angle obtus ! Un angle droit rentrerait pile. Et un angle aigu serait caché dessous."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-nommer-angle",
+      "pas_avant": "2028-11-12",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_notation",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/85-cm1-nommer-angle/eleveai-maths-margo-as-cm1-nommer-angle-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/85-cm1-nommer-angle/eleveai-maths-margo-as-cm1-nommer-angle-paysage-miniature.png",
+      "titre": "Les câbles de la constructrice : nommer un angle — Ti Margo — épisode 85 · Maths CM1",
+      "accroche": "Salomé construit des parcours dans les arbres : des ponts de singe, des tyroliennes. L'écureuil teste tout avant tout le monde ! Sur son plan, chaque plateforme a une lettre : de quoi nommer les angles.\n\nDans cette vidéo :\n• pour nommer un angle, j'écris trois lettres, avec un chapeau dessus\n• le sommet se met toujours au milieu : l'angle RLG a pour sommet L\n• dans les deux sens, RLG ou GLR, c'est le même angle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_notation&display=simple\n\n🦎 Épisode 85 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les câbles de la constructrice"
+        ],
+        [
+          "00:15",
+          "Deux câbles partent de L"
+        ],
+        [
+          "00:29",
+          "Trois lettres, le sommet au milieu"
+        ],
+        [
+          "00:40",
+          "RLG ou GLR : le même angle"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nommer un angle",
+        "notation",
+        "trois lettres",
+        "chapeau",
+        "sommet",
+        "constructrice de parcours",
+        "parcours dans les arbres",
+        "écureuil",
+        "raie manta",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Salomé écrit dans son carnet : angle TMS, avec un chapeau. Quel point est le sommet ?",
+          "choix": [
+            "Le point T",
+            "Le point M",
+            "Le point S"
+          ],
+          "reponse": 1,
+          "explication": "Le sommet, c'est la lettre du milieu : M ! La première et la dernière lettre, T et S, sont au bout des côtés."
+        },
+        {
+          "t": "01:30",
+          "question": "Deux câbles partent de P : l'un va vers B, l'autre vers E. Comment nommer cet angle ?",
+          "choix": [
+            "BPE",
+            "PBE",
+            "BEP"
+          ],
+          "reponse": 0,
+          "explication": "Le sommet P se met au milieu : angle BPE ! Le choix B met la lettre B au milieu. Et le choix C y met la lettre E : ce ne sont pas les bons sommets."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-nommer-angle-short",
+      "pas_avant": "2028-11-12",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_notation",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-nommer-angle",
+      "fichier": "cm1/maths/ti-margo/85-cm1-nommer-angle/eleveai-maths-margo-as-cm1-nommer-angle-short.mp4",
+      "miniature": "cm1/maths/ti-margo/85-cm1-nommer-angle/eleveai-maths-margo-as-cm1-nommer-angle-short-miniature.png",
+      "titre": "La raie manta : nommer un angle — CM1 #Shorts",
+      "accroche": "Regarde cette raie manta : on dirait qu'elle vole ! Je la dessine dans mon carnet, et je nomme ses angles.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans l'angle ZOE, quelle lettre est le sommet ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_notation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "nommer un angle",
+        "notation",
+        "trois lettres",
+        "chapeau",
+        "sommet",
+        "constructrice de parcours",
+        "parcours dans les arbres",
+        "écureuil",
+        "raie manta",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Regarde cette raie manta : on dirait qu'elle vole ! Je la dessine dans mon carnet, et je nomme ses angles. Au bout de l'aile de la raie manta, l'angle KND, avec un chapeau : son sommet est N. Quel autre nom désigne le même angle ?",
+          "choix": [
+            "KDN",
+            "NKD",
+            "DNK"
+          ],
+          "reponse": 2,
+          "explication": "Le sommet N doit rester au milieu : DNK ! C'est le même chemin, dans l'autre sens. A met la lettre D au milieu. Et B y met K !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-comparer-angles",
+      "pas_avant": "2028-11-13",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_comparer_sans_mesure",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/86-cm1-comparer-angles/eleveai-maths-margo-as-cm1-comparer-angles-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/86-cm1-comparer-angles/eleveai-maths-margo-as-cm1-comparer-angles-paysage-miniature.png",
+      "titre": "Les éventails du fabricant d'éventails : comparer des angles — Ti Margo — épisode 86 · Maths CM1",
+      "accroche": "Ugo fabrique des éventails : des lames de bois, un beau papier, et hop, du vent ! Son petit singe adore les ouvrir… et ça donne des angles, qu'on compare sans les mesurer.\n\nDans cette vidéo :\n• plus l'éventail est ouvert, plus l'angle est grand\n• pour comparer, je décalque un angle et je le pose sur l'autre : sommet sur sommet, un côté sur un côté\n• si le deuxième côté dépasse, l'angle du calque est plus grand ; la longueur des côtés ne compte pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_comparer_sans_mesure&display=simple\n\n🦎 Épisode 86 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les éventails du fabricant d'éventails"
+        ],
+        [
+          "00:13",
+          "Plus c'est ouvert, plus c'est grand"
+        ],
+        [
+          "00:31",
+          "Le côté qui dépasse"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des angles",
+        "ouverture",
+        "papier calque",
+        "superposer",
+        "fabricant d'éventails",
+        "éventail",
+        "singe",
+        "hippopotame",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Un petit éventail, grand ouvert. Un grand éventail, à peine ouvert. Lequel forme le plus grand angle ?",
+          "choix": [
+            "Le petit éventail",
+            "Le grand éventail",
+            "Ils sont égaux"
+          ],
+          "reponse": 0,
+          "explication": "Le petit éventail est plus ouvert : son angle est le plus grand ! B regarde la longueur des lames, mais l'angle, c'est l'ouverture. Et ils ne sont pas égaux : le calque dépasse."
+        },
+        {
+          "t": "01:27",
+          "question": "Ugo remplace les lames par des lames plus longues, sans changer l'ouverture. Que devient l'angle ?",
+          "choix": [
+            "Plus grand",
+            "Le même",
+            "Plus petit"
+          ],
+          "reponse": 1,
+          "explication": "L'ouverture n'a pas bougé : c'est le même angle ! Des lames plus longues ne l'agrandissent pas. Et rien ne l'a refermé : il ne rétrécit pas non plus."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-comparer-angles-short",
+      "pas_avant": "2028-11-13",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_comparer_sans_mesure",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-comparer-angles",
+      "fichier": "cm1/maths/ti-margo/86-cm1-comparer-angles/eleveai-maths-margo-as-cm1-comparer-angles-short.mp4",
+      "miniature": "cm1/maths/ti-margo/86-cm1-comparer-angles/eleveai-maths-margo-as-cm1-comparer-angles-short-miniature.png",
+      "titre": "Le bâillement des hippopotames : comparer des angles — CM1 #Shorts",
+      "accroche": "Papa hippopotame et son bébé bâillent en même temps. Quelles grandes gueules !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une grande paire de ciseaux et une petite, ouvertes pareil. Quel angle est le plus grand ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_comparer_sans_mesure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "comparer des angles",
+        "ouverture",
+        "papier calque",
+        "superposer",
+        "fabricant d'éventails",
+        "éventail",
+        "singe",
+        "hippopotame",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Papa hippopotame et son bébé bâillent en même temps. Quelles grandes gueules ! Papa hippopotame et son bébé bâillent. Je décalque l'angle de la gueule du bébé, et je le pose sur celui de papa : ça tombe pile. Quel angle est le plus grand ?",
+          "choix": [
+            "Celui de papa",
+            "Celui du bébé",
+            "Ils sont égaux"
+          ],
+          "reponse": 2,
+          "explication": "Même ouverture : les deux angles sont égaux ! Papa a des mâchoires plus longues, mais elles ne sont pas plus ouvertes. Et celui du bébé ne dépasse pas non plus !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-angles-defi",
+      "pas_avant": "2028-11-14",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/87-cm1-angles-defi/eleveai-maths-margo-as-cm1-angles-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/87-cm1-angles-defi/eleveai-maths-margo-as-cm1-angles-defi-paysage-miniature.png",
+      "titre": "Le pont de la conductrice de pont : un défi sur les angles — Ti Margo — épisode 87 · Maths CM1",
+      "accroche": "Agathe fait bouger un pont basculant : quand un grand bateau arrive, la route se lève pour le laisser passer. Aigu, droit, plat : tout se joue avec des angles !\n\nDans cette vidéo :\n• la route qui se lève fait avec l'eau un angle aigu, puis un angle droit\n• pont baissé, la route et le quai forment une ligne bien droite : un angle plat\n• du plus fermé au plus ouvert : aigu, droit, obtus, plat ; deux angles droits font un angle plat\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_defi&display=simple\n\n🦎 Épisode 87 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pont de la conductrice de pont"
+        ],
+        [
+          "00:12",
+          "La route se lève : aigu, puis droit"
+        ],
+        [
+          "00:24",
+          "Pont baissé : un angle plat"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi sur les angles",
+        "angle aigu",
+        "angle droit",
+        "angle obtus",
+        "angle plat",
+        "conductrice de pont",
+        "pont basculant",
+        "pélican",
+        "gymnastique",
+        "grenouille",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Je colle deux angles droits, l'un contre l'autre, avec le même sommet. Quel angle forment-ils ensemble ?",
+          "choix": [
+            "Un angle aigu",
+            "Un angle droit",
+            "Un angle plat"
+          ],
+          "reponse": 2,
+          "explication": "Leurs deux bords forment une ligne bien droite : c'est un angle plat ! A est plus petit qu'un seul angle droit : impossible. Et B n'en compte qu'un."
+        },
+        {
+          "t": "01:23",
+          "question": "Trois positions du pont : l'angle M est aigu, l'angle N est obtus, l'angle P est droit. Range-les, du plus fermé au plus ouvert.",
+          "choix": [
+            "M, N, P",
+            "M, P, N",
+            "N, P, M"
+          ],
+          "reponse": 1,
+          "explication": "Aigu, puis droit, puis obtus : M, P, N ! A suit l'ordre de l'alphabet. Et C range du plus ouvert au plus fermé : c'est à l'envers."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-angles-defi-short",
+      "pas_avant": "2028-11-14",
+      "notionId": "angle",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "angle_defi",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-angles-defi",
+      "fichier": "cm1/maths/ti-margo/87-cm1-angles-defi/eleveai-maths-margo-as-cm1-angles-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/87-cm1-angles-defi/eleveai-maths-margo-as-cm1-angles-defi-short-miniature.png",
+      "titre": "La gymnaste : un défi sur les angles — CM1 #Shorts",
+      "accroche": "En gymnastique, je lève la jambe devant moi, bien à l'horizontale. Entre mes deux jambes : un angle droit !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un quart de tour, puis encore un quart de tour. Quel angle ai-je fait ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=angle&microId=angle_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #cm1",
+      "tags": [
+        "défi sur les angles",
+        "angle aigu",
+        "angle droit",
+        "angle obtus",
+        "angle plat",
+        "conductrice de pont",
+        "pont basculant",
+        "pélican",
+        "gymnastique",
+        "grenouille",
+        "angles",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "En gymnastique, je lève la jambe devant moi, bien à l'horizontale. Entre mes deux jambes : un angle droit ! Entre mes deux jambes, un angle droit. Je baisse ma jambe de moitié : l'angle droit est partagé en deux angles égaux. Quel angle me reste-t-il ?",
+          "choix": [
+            "Un angle aigu",
+            "Un angle droit",
+            "Un angle obtus"
+          ],
+          "reponse": 0,
+          "explication": "La moitié d'un angle droit est plus petite que l'angle droit : c'est un angle aigu ! B oublie que j'ai baissé la jambe. Et C est plus grand que l'angle du départ : impossible !"
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-axe-symetrie",
+      "pas_avant": "2028-11-15",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_axe",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/88-cm1-axe-symetrie/eleveai-maths-margo-as-cm1-axe-symetrie-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/88-cm1-axe-symetrie/eleveai-maths-margo-as-cm1-axe-symetrie-paysage-miniature.png",
+      "titre": "Les masques du créateur de masques : trouver l'axe de symétrie — Ti Margo — épisode 88 · Maths CM1",
+      "accroche": "Malik crée des masques d'animaux pour le théâtre et les fêtes : lynx, taureau, dragon. Pour que le visage soit réussi, les deux côtés doivent aller ensemble… grâce à l'axe de symétrie !\n\nDans cette vidéo :\n• je plie la figure : si les deux moitiés se superposent exactement, elle est symétrique\n• le pli, c'est l'axe de symétrie : de chaque côté, tout est pareil, comme dans un miroir\n• si les deux moitiés ne se superposent pas, la ligne n'est pas un axe\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_axe&display=simple\n\n🦎 Épisode 88 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les masques du créateur de masques"
+        ],
+        [
+          "00:14",
+          "Je plie : ça se superpose"
+        ],
+        [
+          "00:24",
+          "Le pli : l'axe de symétrie"
+        ],
+        [
+          "00:37",
+          "Une ligne qui n'est pas un axe"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "axe de symétrie",
+        "pliage",
+        "superposer",
+        "miroir",
+        "créateur de masques",
+        "masque",
+        "théâtre",
+        "zèbre",
+        "lettres",
+        "symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Voici un masque de dragon, vu de face, sans aucune ligne tracée. Comment est son axe de symétrie ?",
+          "choix": [
+            "Une ligne horizontale",
+            "Une ligne verticale",
+            "Une ligne en biais"
+          ],
+          "reponse": 1,
+          "explication": "La ligne verticale passe entre les deux yeux : un œil va sur l'autre, une corne sur l'autre ! Avec A, les cornes tombent sur le menton. Et en biais, rien ne se superpose."
+        },
+        {
+          "t": "01:32",
+          "question": "Malik écrit un titre sur sa boîte, avec les lettres F, N et T. Quelle lettre a un axe de symétrie vertical ?",
+          "choix": [
+            "F",
+            "N",
+            "T"
+          ],
+          "reponse": 2,
+          "explication": "Je plie la lettre T de gauche à droite : les deux moitiés se superposent ! Le F a ses barres d'un seul côté. Et le N a une barre penchée : une fois pliée, elle part dans l'autre sens."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-axe-symetrie-short",
+      "pas_avant": "2028-11-15",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_axe",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-axe-symetrie",
+      "fichier": "cm1/maths/ti-margo/88-cm1-axe-symetrie/eleveai-maths-margo-as-cm1-axe-symetrie-short.mp4",
+      "miniature": "cm1/maths/ti-margo/88-cm1-axe-symetrie/eleveai-maths-margo-as-cm1-axe-symetrie-short-miniature.png",
+      "titre": "Le zèbre : trouver l'axe de symétrie — CM1 #Shorts",
+      "accroche": "Je dessine un zèbre, bien en face. Je fais exactement les mêmes rayures des deux côtés.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la lettre H, combien a-t-elle d'axes de symétrie ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_axe&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #cm1",
+      "tags": [
+        "axe de symétrie",
+        "pliage",
+        "superposer",
+        "miroir",
+        "créateur de masques",
+        "masque",
+        "théâtre",
+        "zèbre",
+        "lettres",
+        "symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je dessine un zèbre, bien en face. Je fais exactement les mêmes rayures des deux côtés. Sur mon dessin du zèbre, trois lignes : une entre les deux yeux, une qui passe sur un œil, une à l'horizontale sous les oreilles. Où est l'axe de symétrie ?",
+          "choix": [
+            "La ligne entre les deux yeux",
+            "La ligne qui passe sur un œil",
+            "La ligne qui coupe sous les oreilles"
+          ],
+          "reponse": 0,
+          "explication": "Entre les deux yeux : une fois pliés, les deux côtés se superposent ! Avec B, un côté est plus large. Avec C, les oreilles tombent sur le museau. Et sur un vrai zèbre ? Ses rayures ne sont jamais exactement pareilles !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-completer-symetrie",
+      "pas_avant": "2028-11-16",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_completer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/89-cm1-completer-symetrie/eleveai-maths-margo-as-cm1-completer-symetrie-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/89-cm1-completer-symetrie/eleveai-maths-margo-as-cm1-completer-symetrie-paysage-miniature.png",
+      "titre": "Le jardin de la jardinière du château : compléter par symétrie — Ti Margo — épisode 89 · Maths CM1",
+      "accroche": "Nina est jardinière dans un château. Le jardin est immense, et parfaitement symétrique : ce qui pousse à gauche de l'allée doit pousser à droite ! Alors elle compte les carreaux de son plan.\n\nDans cette vidéo :\n• l'allée du milieu, c'est l'axe de symétrie\n• je compte les carreaux jusqu'à l'axe, puis je compte pareil de l'autre côté, à la même hauteur\n• pour une haie entière, je place le symétrique de chaque coin, puis je les relie dans le même ordre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_completer&display=simple\n\n🦎 Épisode 89 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le jardin de la jardinière du château"
+        ],
+        [
+          "00:13",
+          "L'allée : l'axe de symétrie"
+        ],
+        [
+          "00:23",
+          "Je compte les carreaux"
+        ],
+        [
+          "00:35",
+          "Je relie les coins dans l'ordre"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter une figure",
+        "symétrie",
+        "quadrillage",
+        "compter les carreaux",
+        "jardinière",
+        "jardin du château",
+        "faisan",
+        "fusée",
+        "briques",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Sur le plan quadrillé, une statue de cerf est à 3 carreaux, à gauche de l'allée du milieu, qui est l'axe de symétrie. Où placer la statue jumelle ?",
+          "choix": [
+            "À 3 carreaux, à gauche",
+            "À 6 carreaux, à droite",
+            "À 3 carreaux, à droite"
+          ],
+          "reponse": 2,
+          "explication": "Même distance, de l'autre côté : à 3 carreaux, à droite ! A reste du même côté de l'allée. Et B va deux fois trop loin."
+        },
+        {
+          "t": "01:27",
+          "question": "La moitié d'un bassin touche l'allée, qui est l'axe de symétrie. Elle fait 4 carreaux de large. Quelle sera la largeur du bassin entier ?",
+          "choix": [
+            "8 carreaux",
+            "4 carreaux",
+            "12 carreaux"
+          ],
+          "reponse": 0,
+          "explication": "4 carreaux d'un côté, 4 de l'autre : 4 + 4 = 8 carreaux ! B ne compte qu'une moitié. Et C en ajoute une de trop : 4 + 4 + 4."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-completer-symetrie-short",
+      "pas_avant": "2028-11-16",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_completer",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-completer-symetrie",
+      "fichier": "cm1/maths/ti-margo/89-cm1-completer-symetrie/eleveai-maths-margo-as-cm1-completer-symetrie-short.mp4",
+      "miniature": "cm1/maths/ti-margo/89-cm1-completer-symetrie/eleveai-maths-margo-as-cm1-completer-symetrie-short-miniature.png",
+      "titre": "La fusée en briques : compléter par symétrie — CM1 #Shorts",
+      "accroche": "Je construis une fusée en briques. La moitié gauche est finie, avec son aile qui pointe vers la gauche !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un hublot est à 1 carreau, à gauche de l'axe. Où est son jumeau ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_completer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #cm1",
+      "tags": [
+        "compléter une figure",
+        "symétrie",
+        "quadrillage",
+        "compter les carreaux",
+        "jardinière",
+        "jardin du château",
+        "faisan",
+        "fusée",
+        "briques",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je construis une fusée en briques. La moitié gauche est finie, avec son aile qui pointe vers la gauche ! Je complète ma fusée par symétrie. Sur la moitié gauche, collée à l'axe, l'aile est en bas et pointe vers la gauche. Comment sera l'autre aile ?",
+          "choix": [
+            "En bas, elle pointe vers la gauche",
+            "En bas, elle pointe vers la droite",
+            "En haut, elle pointe vers la droite"
+          ],
+          "reponse": 1,
+          "explication": "Comme dans un miroir, l'aile se retourne : en bas, elle pointe vers la droite ! A l'a fait glisser, sans la retourner. Et C a changé la hauteur : la fusée va tourner en rond !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-symetrique-point",
+      "pas_avant": "2028-11-17",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_construire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/90-cm1-symetrique-point/eleveai-maths-margo-as-cm1-symetrique-point-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/90-cm1-symetrique-point/eleveai-maths-margo-as-cm1-symetrique-point-paysage-miniature.png",
+      "titre": "Les drones de l'éclairagiste du ciel : le symétrique d'un point — Ti Margo — épisode 90 · Maths CM1",
+      "accroche": "Yanis crée des spectacles avec des drones lumineux. Ce soir, un dragon géant va ouvrir ses ailes dans le ciel ! Une aile est prête ; pour l'autre, il place le symétrique de chaque drone.\n\nDans cette vidéo :\n• chaque drone est un point : je compte ses carreaux jusqu'à l'axe\n• je vais tout droit vers l'axe, bien perpendiculaire, puis je compte la même distance de l'autre côté\n• je recommence avec chaque point, un à la fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_construire&display=simple\n\n🦎 Épisode 90 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les drones de l'éclairagiste du ciel"
+        ],
+        [
+          "00:14",
+          "Le drone A, à 2 carreaux de l'axe"
+        ],
+        [
+          "00:38",
+          "Un drone à la fois"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'un point",
+        "symétrie",
+        "axe de symétrie",
+        "perpendiculaire",
+        "quadrillage",
+        "éclairagiste",
+        "drones",
+        "spectacle",
+        "lapereau",
+        "peinture",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Sur le quadrillage, le drone B est à 4 carreaux de l'axe de symétrie. Où est son symétrique ?",
+          "choix": [
+            "À 4 carreaux, de l'autre côté",
+            "À 4 carreaux, du même côté",
+            "À 8 carreaux, de l'autre côté"
+          ],
+          "reponse": 0,
+          "explication": "Même distance, de l'autre côté : à 4 carreaux ! B n'a pas traversé l'axe. Et C compte 8 carreaux depuis l'axe : c'est deux fois trop loin."
+        },
+        {
+          "t": "01:29",
+          "question": "Le drone D est à 5 carreaux de l'axe. Combien de carreaux y a-t-il entre lui et son symétrique ?",
+          "choix": [
+            "5 carreaux",
+            "10 carreaux",
+            "0 carreau"
+          ],
+          "reponse": 1,
+          "explication": "5 carreaux jusqu'à l'axe, puis encore 5 après : 5 + 5 = 10 carreaux ! A s'arrête à l'axe. Et 0, ce serait pour un drone posé sur l'axe."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-symetrique-point-short",
+      "pas_avant": "2028-11-17",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_construire",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-symetrique-point",
+      "fichier": "cm1/maths/ti-margo/90-cm1-symetrique-point/eleveai-maths-margo-as-cm1-symetrique-point-short.mp4",
+      "miniature": "cm1/maths/ti-margo/90-cm1-symetrique-point/eleveai-maths-margo-as-cm1-symetrique-point-short-miniature.png",
+      "titre": "La peinture du lapereau : le symétrique d'un point — CM1 #Shorts",
+      "accroche": "Mon lapereau a marché dans la peinture, puis sur ma feuille ! Si je la referme vite sur le pli, la tache va s'imprimer de l'autre côté.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une tache est à 3 carreaux du pli. Combien de carreaux entre les deux taches ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #cm1",
+      "tags": [
+        "symétrique d'un point",
+        "symétrie",
+        "axe de symétrie",
+        "perpendiculaire",
+        "quadrillage",
+        "éclairagiste",
+        "drones",
+        "spectacle",
+        "lapereau",
+        "peinture",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Mon lapereau a marché dans la peinture, puis sur ma feuille ! Si je la referme vite sur le pli, la tache va s'imprimer de l'autre côté. Sur la feuille quadrillée, la tache est tout en haut, à 2 carreaux du pli. Je referme la feuille sur le pli. Où sera l'autre tache ?",
+          "choix": [
+            "À 2 carreaux du pli, tout en bas",
+            "À 4 carreaux du pli, tout en haut",
+            "À 2 carreaux du pli, tout en haut"
+          ],
+          "reponse": 2,
+          "explication": "Même hauteur, même distance du pli : à 2 carreaux, tout en haut ! A change la hauteur. Et B s'éloigne trop du pli."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-proprietes-symetrie",
+      "pas_avant": "2028-11-18",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_propriete",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/91-cm1-proprietes-symetrie/eleveai-maths-margo-as-cm1-proprietes-symetrie-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/91-cm1-proprietes-symetrie/eleveai-maths-margo-as-cm1-proprietes-symetrie-paysage-miniature.png",
+      "titre": "La dessinatrice de voitures : les propriétés de la symétrie — Ti Margo — épisode 91 · Maths CM1",
+      "accroche": "Élise dessine des voitures. Pour aller plus vite, elle n'en sculpte que la moitié… et la colle contre un grand miroir ! Le miroir fait le reste : c'est la symétrie.\n\nDans cette vidéo :\n• la symétrie ne change pas les longueurs : 90 cm d'un côté, 90 cm de l'autre\n• elle garde les formes et les angles : la figure est juste retournée\n• chaque point reste à sa distance de l'axe, et un point posé sur l'axe ne bouge pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_propriete&display=simple\n\n🦎 Épisode 91 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La dessinatrice de voitures"
+        ],
+        [
+          "00:14",
+          "Les mêmes longueurs"
+        ],
+        [
+          "00:27",
+          "Les mêmes formes, les mêmes angles"
+        ],
+        [
+          "00:38",
+          "Chaque point à sa distance"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "propriétés de la symétrie",
+        "symétrie axiale",
+        "longueurs",
+        "miroir",
+        "dessinatrice de voitures",
+        "maquette",
+        "lévrier",
+        "poisson combattant",
+        "reflet",
+        "symétrie",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "La voiture vue de face : une petite antenne est posée sur le toit, exactement sur l'axe de symétrie. Où est son symétrique ?",
+          "choix": [
+            "Il passe à droite",
+            "Il est au même endroit",
+            "Il est deux fois plus haut"
+          ],
+          "reponse": 1,
+          "explication": "L'antenne est à 0 cm de l'axe : son symétrique aussi. Il est au même endroit ! Avec A, il s'éloignerait de l'axe. Et C agrandit : la symétrie n'agrandit jamais !"
+        },
+        {
+          "t": "01:32",
+          "question": "À gauche de l'axe, Élise trace une bande décorative de 30 cm. Combien mesure la bande symétrique ?",
+          "choix": [
+            "30 cm",
+            "60 cm",
+            "15 cm"
+          ],
+          "reponse": 0,
+          "explication": "La symétrie garde les longueurs : 30 cm ! B compte les deux bandes ensemble. Et C coupe en deux : rien ne rétrécit dans un miroir."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-proprietes-symetrie-short",
+      "pas_avant": "2028-11-18",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_propriete",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-proprietes-symetrie",
+      "fichier": "cm1/maths/ti-margo/91-cm1-proprietes-symetrie/eleveai-maths-margo-as-cm1-proprietes-symetrie-short.mp4",
+      "miniature": "cm1/maths/ti-margo/91-cm1-proprietes-symetrie/eleveai-maths-margo-as-cm1-proprietes-symetrie-short-miniature.png",
+      "titre": "Le poisson combattant : les propriétés de la symétrie — CM1 #Shorts",
+      "accroche": "Mon poisson combattant a vu son reflet dans un miroir. Il croit que c'est un rival, et il gonfle ses nageoires !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : s'il recule à 8 cm du miroir, quelle distance entre lui et son reflet ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #cm1",
+      "tags": [
+        "propriétés de la symétrie",
+        "symétrie axiale",
+        "longueurs",
+        "miroir",
+        "dessinatrice de voitures",
+        "maquette",
+        "lévrier",
+        "poisson combattant",
+        "reflet",
+        "symétrie",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Mon poisson combattant a vu son reflet dans un miroir. Il croit que c'est un rival, et il gonfle ses nageoires ! Mon poisson combattant est à 5 cm du miroir. À quelle distance de lui croit-il voir son rival, son reflet ?",
+          "choix": [
+            "5 cm",
+            "0 cm",
+            "10 cm"
+          ],
+          "reponse": 2,
+          "explication": "5 cm jusqu'au miroir, et 5 cm derrière : 5 + 5 = 10 cm ! A s'arrête au miroir. Et 0, ce serait s'il le touchait."
+        }
+      ],
+      "centres": [
+        "transports",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-symetrie-defi",
+      "pas_avant": "2028-11-19",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/92-cm1-symetrie-defi/eleveai-maths-margo-as-cm1-symetrie-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/92-cm1-symetrie-defi/eleveai-maths-margo-as-cm1-symetrie-defi-paysage-miniature.png",
+      "titre": "Le créateur de livres animés : un défi de symétrie — Ti Margo — épisode 92 · Maths CM1",
+      "accroche": "Auguste crée des livres animés : on ouvre la page, et hop, un château se dresse ! Tout est question de pliages… et d'axes de symétrie : sa méthode, c'est d'essayer tous les plis.\n\nDans cette vidéo :\n• un triangle aux trois côtés égaux a 3 axes de symétrie\n• la diagonale d'un rectangle n'est pas un axe : deux coins dépassent\n• j'essaie tous les plis : de gauche à droite, de haut en bas, en diagonale ; le rectangle a 2 axes, le carré 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_defi&display=simple\n\n🦎 Épisode 92 de Ti Margo d'EleveAI en CM1, série « Les angles et la symétrie ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le créateur de livres animés"
+        ],
+        [
+          "00:12",
+          "Le triangle : 3 axes"
+        ],
+        [
+          "00:28",
+          "La diagonale du rectangle : raté !"
+        ],
+        [
+          "00:41",
+          "Essayer tous les plis"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de symétrie",
+        "axes de symétrie",
+        "rectangle",
+        "carré",
+        "triangle",
+        "pliage",
+        "créateur de livres animés",
+        "livre animé",
+        "souris",
+        "symétrie",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Combien d'axes de symétrie a cette page rectangulaire, bien allongée ?",
+          "choix": [
+            "4",
+            "1",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "De gauche à droite, ça tombe pile. De haut en bas aussi : 2 axes ! A ajoute les deux diagonales, mais elles dépassent. Et B s'arrête après le premier pli."
+        },
+        {
+          "t": "01:31",
+          "question": "Et ce papier carré, combien a-t-il d'axes de symétrie ?",
+          "choix": [
+            "2",
+            "4",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "Deux plis droits, et deux plis en diagonale : cette fois, tout tombe pile, 4 axes ! A oublie les diagonales. Et C n'essaie qu'un seul pli."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-as-cm1-symetrie-defi-short",
+      "pas_avant": "2028-11-19",
+      "notionId": "symetrie",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "symetrie_defi",
+      "type": "short",
+      "renvoie_vers": "margo-as-cm1-symetrie-defi",
+      "fichier": "cm1/maths/ti-margo/92-cm1-symetrie-defi/eleveai-maths-margo-as-cm1-symetrie-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/92-cm1-symetrie-defi/eleveai-maths-margo-as-cm1-symetrie-defi-short-miniature.png",
+      "titre": "Le trou de la souris : un défi de symétrie — CM1 #Shorts",
+      "accroche": "J'avais plié ma feuille en deux, puis encore en deux. Et la souris a fait un trou, bien au milieu du paquet !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si je plie trois fois en deux avant le trou, combien de trous ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=symetrie&microId=symetrie_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #cm1",
+      "tags": [
+        "défi de symétrie",
+        "axes de symétrie",
+        "rectangle",
+        "carré",
+        "triangle",
+        "pliage",
+        "créateur de livres animés",
+        "livre animé",
+        "souris",
+        "symétrie",
+        "axe de symétrie",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "J'avais plié ma feuille en deux, puis encore en deux. Et la souris a fait un trou, bien au milieu du paquet ! La souris a percé toutes les épaisseurs de ma feuille pliée en deux, puis encore en deux. Je déplie toute la feuille. Combien de trous vais-je voir ?",
+          "choix": [
+            "4",
+            "1",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "J'ouvre un pli : 2 trous. J'ouvre l'autre : 4 trous, tous symétriques ! B oublie de déplier. Et C n'ouvre qu'un seul pli."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
     }
   ]
 }
