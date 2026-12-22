@@ -58,7 +58,7 @@ function fuseeAs89(c,ax,y0,s,{cote=-1,u=1}={}){ if(u<=0) return; c.save(); c.tra
   c.save(); c.beginPath(); c.rect(-3*s,0,3*s,10*s); c.clip(); hublotAs89(c,0,3.6*s,.72*s); c.restore(); /* la moitié du hublot, coupée par l'axe */
   c.restore(); }
 /* UNE AILE FANTÔME (les pièges) : le triangle pts (en cases depuis l'axe et le haut), en pointillés */
-function aileFAs89(c,ax,y0,s,pts,coul){ c.save(); c.globalAlpha=.85; c.setLineDash([10,7]); c.strokeStyle=coul; c.lineWidth=5; c.fillStyle='rgba(255,169,77,.25)'; c.beginPath(); pts.forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](ax+a*s,y0+b*s)); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+function aileFAs89(c,ax,y0,s,pts,coul){ c.save(); c.globalAlpha=.9; c.setLineDash([12,8]); c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); pts.forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](ax+a*s,y0+b*s)); c.closePath(); c.stroke(); c.restore(); } /* contour seul, sans remplissage */
 /* LES LIGNES de la plaque, discrètes, sur l'ardoise : de ax − n s à ax + n s, lignes 0 à rows */
 function plaqueAs89(c,ax,y0,s,n,rows){ c.strokeStyle='rgba(255,255,255,.13)'; c.lineWidth=2; for(let k=-n;k<=n;k++){ c.beginPath(); c.moveTo(ax+k*s,y0); c.lineTo(ax+k*s,y0+rows*s); c.stroke(); }
   for(let r=0;r<=rows;r++){ c.beginPath(); c.moveTo(ax-n*s,y0+r*s); c.lineTo(ax+n*s,y0+r*s); c.stroke(); } }
@@ -113,18 +113,21 @@ FILMS['completer-symetrie']=function(outils){
       if(T<tMo) et(c,T,tFu,'une fusée en briques',528,80,66,BLEU); else if(T<tAi) et(c,T,tMo,'la moitié gauche',528,80,66,ROSE); else et(c,T,tAi,'son aile pointe à gauche',528,80,62,ORANGE);
       if(T>=tAi){ flecheRD(c,500,646,340,646,{u:rampeAs89(T,tGa2-.3,.5),coul:'#e67700',lw:14}); } }
     else if(T>=com){ /* à toi : le hublot à 1 carreau */
-      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); const G={x:288,y:180,s:80,cols:6,rows:4};
-      quadrillageRSA(c,G,{fond:'#f8f9fa',trait:'#adb5bd',lw:2,nombres:false,depart:0}); axeRSA(c,AX,170,AX,510,{coul:'#2b8a3e',lw:7});
-      if(T>=cHu) hublotAs89(c,448,340,30*Math.min(1.08,zoom(T,cHu,.35)));
-      if(T>=cCa){ c.strokeStyle='#c2255c'; c.lineWidth=6; c.beginPath(); c.moveTo(452,395); c.lineTo(524,395); c.stroke(); for(const x of [448,528]){ c.beginPath(); c.moveTo(x,380); c.lineTo(x,410); c.stroke(); } et(c,T,cCa,'1 carreau',488,450,44,ROSE); }
+      ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); const G={x:198,y:160,s:110,cols:6,rows:3}; /* grand quadrillage : 660 px de large, l'axe au milieu */
+      quadrillageRSA(c,G,{fond:'#f8f9fa',trait:'#adb5bd',lw:3,nombres:false,depart:0}); axeRSA(c,AX,150,AX,500,{coul:'#2b8a3e',lw:8});
+      if(T>=cHu) hublotAs89(c,AX-110,270,44*Math.min(1.08,zoom(T,cHu,.35))); /* le hublot sur un nœud, à 1 carreau à gauche de l'axe */
+      if(T>=cCa){ c.strokeStyle='#c2255c'; c.lineWidth=7; c.beginPath(); c.moveTo(AX-106,345); c.lineTo(AX-4,345); c.stroke(); for(const x of [AX-110,AX]){ c.beginPath(); c.moveTo(x,327); c.lineTo(x,363); c.stroke(); } et(c,T,cCa,'1 carreau',AX-55,410,58,ROSE); }
       et(c,T,cOu,`où est son jumeau${NBSP}?`,528,610,72,VERT); }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); const s=34, y0=140; fuseeAs89(c,AX,y0,s); fuseeAs89(c,AX,y0,s,{cote:1}); axe(c,y0,s,{lw:6}); et(c,T,r+.1,'en bas, vers la droite',528,80,62,OK);
-      if(T>=tGl){ aileFAs89(c,AX,y0,s,[[5,5],[5,8],[2,8]],'#ffa94d'); ecrire(c,'A',AX+6*s,y0+7*s,40,'#ffa94d'); } if(T>=tHa){ aileFAs89(c,AX,y0,s,[[2,2],[2,5],[5,5]],'#ffa94d'); ecrire(c,'C',AX+6*s,y0+3.5*s,40,'#ffa94d'); }
-      piegeTA(c,T,'A',110,500,['pas retournée'],LA,tGl,tRt,{taille:70,r:44,maxW:800}); piegeTA(c,T,'C',110,640,['pas à la','même hauteur'],LC,tHa-.3,tHa+.3,{taille:70,r:44,maxW:800}); }
+      ardoise(c); const v=douxAs89(rampeAs89(T,LA-.12,.6)), s=S-9*v, y0=Y0+8*v; /* la fusée reste grande (52 → 43) : juste la place des deux pièges dessous */
+      plaqueAs89(c,AX,y0,s,9,9); fuseeAs89(c,AX,y0,s); fuseeAs89(c,AX,y0,s,{cote:1}); axe(c,y0,s); et(c,T,r+.1,'en bas, vers la droite',528,80,62,'#2b8a3e');
+      /* A : l'aile GLISSÉE (même sens que l'aile gauche, pointe vers la gauche), en contour seul, posée à côté de la vraie aile pour ne pas la cacher */
+      if(T>=tGl){ aileFAs89(c,AX,y0,s,[[9,5],[9,8],[6,8]],'#ffa94d'); ecrire(c,'A',AX+9.7*s,y0+6.9*s,46,'#ffa94d'); }
+      if(T>=tHa){ aileFAs89(c,AX,y0,s,[[2,2],[2,5],[5,5]],'#ffa94d'); ecrire(c,'C',AX+5.8*s,y0+3.4*s,46,'#ffa94d'); }
+      piegeTA(c,T,'A',90,590,['pas retournée'],LA,tGl,tRt,{taille:68,r:38,maxW:800}); piegeTA(c,T,'C',90,674,['pas à la même hauteur'],LC,tHa-.3,tHa+.3,{taille:66,r:38,maxW:800}); }
     else if(T>=r){ /* comme dans un miroir : la moitié droite se déplie */
       ardoise(c); plaqueAs89(c,AX,Y0,S,6,9); fuseeAs89(c,AX,Y0,S); fuseeAs89(c,AX,Y0,S,{cote:1,u:douxAs89(rampeAs89(T,tMi-.2,1.1))}); axe(c,Y0,S);
-      if(T<tDr) et(c,T,tMi,'comme dans un miroir',528,80,66,BLEU); else et(c,T,tDr,'en bas, vers la droite',528,80,62,OK);
+      if(T<tDr) et(c,T,tMi,'comme dans un miroir',528,80,66,BLEU); else et(c,T,tDr,'en bas, vers la droite',528,80,62,'#2b8a3e');
       if(T>=tDr) marqueFA(c,900,420,true,{s:90,u:rampeAs89(T,tDr,.4)}); }
     else { /* la demi-fusée et la question */
       ardoise(c); plaqueAs89(c,AX,Y0,S,6,9); fuseeAs89(c,AX,Y0,S); axe(c,Y0,S);

@@ -167,29 +167,35 @@ FILMS['completer-symetrie']=function(outils){
   const bH=nQ(0,5)[1], bB=nQ(0,2)[1]; /* le bassin : du haut au bas, 3 carreaux */
   const axeL=(c,T,t)=>axeRSA(c,AL,GL.y-6,AL,GL.y+GL.rows*GL.s+6,{u:rampeAs89P(T,t,.6),coul:'#2b8a3e',lw:8});
   const axeQ=c=>axeRSA(c,AQ,GQ.y-4,AQ,GQ.y+GQ.rows*GQ.s+4,{coul:'#2b8a3e',lw:6});
+  /* le plan des questions vu en GRAND : échelle k autour de l'axe (posé à l'écran en cx), haut du plan à Y0 ; f dessine en coordonnées du plan de base (tout suit la même échelle) */
+  const vueQ=(c,k,Y0,f,cx=AQ)=>{ c.save(); c.translate(cx,Y0); c.scale(k,k); c.translate(-AQ,-GQ.y); f(); c.restore(); };
+  /* le quadrillage, coupé à n carreaux de chaque côté de l'axe pour tenir dans la zone des questions (n = 5 à l'échelle 1,42, 6 à 1,15, 7 à l'échelle 1) */
+  const planQ=(c,k)=>{ const n=Math.min(7,Math.floor(285/(GQ.s*k)+1e-6)), h=n*GQ.s+5; c.save(); c.beginPath(); c.rect(AQ-h,GQ.y-60,2*h,GQ.rows*GQ.s+120); c.clip(); planAs89P(c,GQ); c.restore(); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       et(c,T,ap+.3,'compléter une figure symétrique',520,62,56,ORANGE); apprisAs89P(c,T,1,-30,200,['je compte les carreaux jusqu’à l’axe'],tA1,{taille:60,coul:'#74c0fc'});
       apprisAs89P(c,T,2,-30,350,['je compte pareil de l’autre côté,','à la même hauteur'],tA2,{taille:60});
       apprisAs89P(c,T,3,-30,580,['je relie les points dans l’ordre'],tA3,{taille:60,coul:'#ffd43b'}); }
     else if(T>=r2){ /* l'autre moitié se déplie : 4 + 4 = 8 */
-      planAs89P(c,GQ); bassinAs89P(c,AQ,bH,bB,160); bassinAs89P(c,AQ,bH,bB,160,{cote:'d',u:douxAs89P(rampeAs89P(T,tQb-.2,.9))}); axeQ(c);
+      const kq=douxAs89P(rampeAs89P(T,r2,.7)), k=1.42-.27*kq, Y0=235-60*kq; /* le grand plan de la question rétrécit un peu pour laisser la place aux pièges */
+      vueQ(c,k,Y0,()=>{ planQ(c,k); bassinAs89P(c,AQ,bH,bB,160); bassinAs89P(c,AQ,bH,bB,160,{cote:'d',u:douxAs89P(rampeAs89P(T,tQb-.2,.9))}); axeQ(c);
+        coteAs89P(c,AQ-160,AQ,bH-26,'4',{u:rampeAs89P(T,tQa,.3),coul:'#c2255c'}); coteAs89P(c,AQ,AQ+160,bH-26,'4',{u:rampeAs89P(T,tQb+.4,.3),coul:'#1c7ed6'});
+        if(T>=tHu) marqueFA(c,AQ+200,bB-20,true,{s:52,u:rampeAs89P(T,tHu,.4)}); },215);
       ligneTA(c,T,AQ,70,[['4',tQa,'#c2255c'],['+',tQb],['4',tQb,'#1c7ed6'],['=',tHu],['8',tHu,OK]],84,{maxW:500});
-      coteAs89P(c,AQ-160,AQ,bH-26,'4',{u:rampeAs89P(T,tQa,.3),coul:'#c2255c'}); coteAs89P(c,AQ,AQ+160,bH-26,'4',{u:rampeAs89P(T,tQb+.4,.3),coul:'#1c7ed6'});
-      if(T>=tHu) marqueFA(c,430,300,true,{s:60,u:rampeAs89P(T,tHu,.4)});
-      piegeTA(c,T,'B',-54,535,['une seule','moitié'],LB2,tSe-.2,tSe+.2,{taille:48}); piegeTA(c,T,'C',-54,658,[`4 + 4 + 4${NBSP}:`,'moitié de trop'],LC2,tAj,tTrop,{taille:48}); }
+      piegeTA(c,T,'B',-29,520,['une seule','moitié'],LB2,tSe-.2,tSe+.2,{taille:48}); piegeTA(c,T,'C',-29,635,[`4 + 4 + 4${NBSP}:`,'moitié de trop'],LC2,tAj,tTrop,{taille:48}); }
     else if(T>=q2){ /* la moitié du bassin contre l'allée */
-      planAs89P(c,GQ); if(T>=tMo) bassinAs89P(c,AQ,bH,bB,160); axeQ(c); if(T>=tQ4) coteAs89P(c,AQ-160,AQ,bH-26,'4 carreaux',{u:rampeAs89P(T,tQ4,.3),coul:'#c2255c'});
+      vueQ(c,1.42,235,()=>{ planQ(c,1.42); if(T>=tMo) bassinAs89P(c,AQ,bH,bB,160); axeQ(c); if(T>=tQ4) coteAs89P(c,AQ-160,AQ,bH-26,'4 carreaux',{u:rampeAs89P(T,tQ4,.3),coul:'#c2255c'}); },215);
       if(T<tQu) et(c,T,q2+.3,'la moitié d’un bassin',205,62,50,BLEU); else et(c,T,tQu,`le bassin entier${NBSP}: ?`,205,62,50,ORANGE); }
     else if(T>=r1){ /* 1, 2, 3 de chaque côté : à 3 carreaux, à droite */
-      planAs89P(c,GQ); axeQ(c); statueAs89P(c,xs,ys,1,1);
-      sautsAs89P(c,xs,ys,GQ.s,3,3*rampeAs89P(T,tMd,1.1),{dir:1,bas:true,taille:28}); sautsAs89P(c,AQ,ys,GQ.s,3,3*rampeAs89P(T,tAc,1.2),{dir:1,bas:true,coul:'#1c7ed6',taille:28});
-      if(T>=tDr1){ statueAs89P(c,2*AQ-xs,ys,1,-1,{z:zoom(T,tDr1,.4)}); marqueFA(c,2*AQ-xs,455,true,{s:56,u:rampeAs89P(T,tDr1+.3,.4)}); }
-      if(T>=tTr1) et(c,T,tTr1,`3 carreaux, à droite`,205,62,48,OK);
-      if(T>=LB1){ statueAs89P(c,AQ+6*GQ.s,ys,1,-1,{fantome:true}); marqueFA(c,AQ+6*GQ.s,455,false,{s:44,u:rampeAs89P(T,tFo,.4)}); }
-      piegeTA(c,T,'A',-54,535,['reste du','même côté'],LA1,tRe1,tCo1,{taille:48}); piegeTA(c,T,'B',-54,658,['deux fois','trop loin'],LB1,tFo,tLo,{taille:48}); }
+      const kq=douxAs89P(rampeAs89P(T,r1,.7)), k=1.42-.42*kq, Y0=250-90*kq; /* le grand plan de la question revient à l'échelle 1 : place pour les 6 carreaux du piège B et pour les pièges */
+      vueQ(c,k,Y0,()=>{ planQ(c,k); axeQ(c); statueAs89P(c,xs,ys,1,1);
+        sautsAs89P(c,xs,ys,GQ.s,3,3*rampeAs89P(T,tMd,1.1),{dir:1,bas:true,taille:28}); sautsAs89P(c,AQ,ys,GQ.s,3,3*rampeAs89P(T,tAc,1.2),{dir:1,bas:true,coul:'#1c7ed6',taille:28});
+        if(T>=tDr1){ statueAs89P(c,2*AQ-xs,ys,1,-1,{z:zoom(T,tDr1,.4)}); marqueFA(c,2*AQ-xs,455,true,{s:56,u:rampeAs89P(T,tDr1+.3,.4)}); }
+        if(T>=LB1){ statueAs89P(c,AQ+6*GQ.s,ys,1,-1,{fantome:true}); marqueFA(c,AQ+6*GQ.s,455,false,{s:44,u:rampeAs89P(T,tFo,.4)}); } },215-7*kq);
+      if(T>=tTr1) et(c,T,tTr1,`3 carreaux, à droite`,205,62,48,'#2b8a3e');
+      piegeTA(c,T,'A',-29,535,['reste du','même côté'],LA1,tRe1,tCo1,{taille:48}); piegeTA(c,T,'B',-29,658,['deux fois','trop loin'],LB1,tFo,tLo,{taille:48}); }
     else if(T>=q1){ /* la statue de cerf à 3 carreaux à gauche */
-      planAs89P(c,GQ); axeQ(c); if(T>=tSt) statueAs89P(c,xs,ys,1,1,{z:zoom(T,tSt,.4)}); if(T>=tTr) coteAs89P(c,xs,AQ,ys+30,'3 carreaux',{u:rampeAs89P(T,tTr,.3),haut:false,taille:32});
+      vueQ(c,1.42,250,()=>{ planQ(c,1.42); axeQ(c); if(T>=tSt) statueAs89P(c,xs,ys,1,1,{z:zoom(T,tSt,.4)}); if(T>=tTr) coteAs89P(c,xs,AQ,ys+30,'3 carreaux',{u:rampeAs89P(T,tTr,.3),haut:false,taille:32}); },215);
       if(T<tOu) et(c,T,tSt,'une statue de cerf',205,62,50,BLEU); else et(c,T,tOu,`la statue jumelle${NBSP}: ?`,205,62,48,ORANGE); }
     else if(T>=l3){ /* la haie en escalier : chaque coin, puis on relie */
       planAs89P(c,GL); axeL(c,T,-1); haieAs89P(c,HG,rampeAs89P(T,tHaie-.3,1)); if(T>=tRe) haieAs89P(c,HD,douxAs89P(rampeAs89P(T,tRe,1.3)));
@@ -201,7 +207,7 @@ FILMS['completer-symetrie']=function(outils){
       if(T>=d1) sautsAs89P(c,AL,ya,GL.s,2,T<d2?rampeAs89P(T,d1-.25,.5):1+rampeAs89P(T,d2-.25,.5),{dir:1,coul:'#1c7ed6',taille:36});
       if(T>=tJu) arbusteAs89P(c,xj,ya,24,zoom(T,tJu,.4));
       if(T>=tHa){ c.save(); c.strokeStyle='#c2255c'; c.lineWidth=4; c.setLineDash([10,8]); c.beginPath(); c.moveTo(xa-80,ya); c.lineTo(xj+80,ya); c.stroke(); c.restore(); et(c,T,tHa,'à la même hauteur',520,670,52,ROSE); }
-      if(T<tAu) et(c,T,l2+.2,'jusqu’à l’axe',520,62,58,ORANGE); else if(T<tJu) et(c,T,tAu,'pareil de l’autre côté',520,62,58,BLEU); else et(c,T,tJu,'son jumeau',520,62,62,OK); }
+      if(T<tAu) et(c,T,l2+.2,'jusqu’à l’axe',520,62,58,ORANGE); else if(T<tJu) et(c,T,tAu,'pareil de l’autre côté',520,62,58,BLEU); else et(c,T,tJu,'son jumeau',520,62,62,'#2b8a3e'); }
     else if(T>=l1){ /* le plan quadrillé, l'allée = l'axe, l'arbuste à 2 carreaux */
       planAs89P(c,GL,{allee:rampeAs89P(T,tAl,.4)}); if(T>=tAx) axeRSA(c,AL,GL.y-6,AL,GL.y+GL.rows*GL.s+6,{u:rampeAs89P(T,tAx,.6),coul:'#2b8a3e',lw:8,lueur:T<tAx+1.4?1:0});
       if(T<tAx) et(c,T,tPla,'le plan du jardin',520,62,58,BLEU); else et(c,T,tAx,`l’allée${NBSP}: l’axe de symétrie`,520,62,56,VERT);
