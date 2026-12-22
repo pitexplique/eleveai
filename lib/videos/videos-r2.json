@@ -32019,5 +32019,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=reperes&microId=gs_espace_fleches&display=simple"
+ },
+ "margo-ms-compter": {
+  "fichier": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-paysage.mp4",
+  "poster": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/01-ms-compter/eleveai-maths-margo-ms-compter-paysage-miniature.vignette.webp",
+  "titre": "Les canards du bain : compter jusqu'à six — Ti Margo — épisode 1 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=quantite&microId=ms_quantite_compter&display=simple"
+ },
+ "margo-ms-autant": {
+  "fichier": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-paysage.mp4",
+  "poster": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/02-ms-autant/eleveai-maths-margo-ms-autant-paysage-miniature.vignette.webp",
+  "titre": "Le goûter des doudous : autant que — Ti Margo — épisode 2 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=comparer&microId=ms_comparer_autant&display=simple"
+ },
+ "margo-ms-continuer": {
+  "fichier": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-paysage.mp4",
+  "poster": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/03-ms-continuer/eleveai-maths-margo-ms-continuer-paysage-miniature.vignette.webp",
+  "titre": "Le collier d'Engel : continuer le motif — Ti Margo — épisode 3 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=motifs&microId=ms_motif_continuer&display=simple"
+ },
+ "margo-ms-position": {
+  "fichier": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-paysage.mp4",
+  "poster": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-paysage-miniature.png",
+  "vignette": "ms/maths/ti-margo/04-ms-position/eleveai-maths-margo-ms-position-paysage-miniature.vignette.webp",
+  "titre": "Le manteau jaune : entre, au milieu — Ti Margo — épisode 4 · Maths moyenne section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ms&matiere=maths&notion=reperes&microId=ms_espace_position&display=simple"
  }
 }
