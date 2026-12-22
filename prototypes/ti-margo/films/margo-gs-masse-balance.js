@@ -74,7 +74,7 @@ FILMS['masse-balance']=function(outils){
   function flecheHE(c,x,y,dir,z){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(Math.min(1.2,z),Math.min(1.2,z)*dir); forme(c,'#ff922b','#a84300',6,d=>{ d.moveTo(-20,-74); d.lineTo(20,-74); d.lineTo(20,6); d.lineTo(46,6); d.lineTo(0,70); d.lineTo(-46,6); d.lineTo(-20,6); d.closePath(); }); c.restore(); }
 
   /* ---------- le sous-bois ---------- */
-  const TAPIS=[142,988];   /* le tapis de mousse, par terre */
+  const TAPIS=[142,968];   /* le tapis de mousse, par terre */
   const BOIS=decorGF(c=>{ let g=c.createLinearGradient(0,0,0,SOL); g.addColorStop(0,'#cfeedd'); g.addColorStop(1,'#a8d8b4'); c.fillStyle=g; c.fillRect(0,0,1080,SOL+20);
     /* des rayons de soleil entre les arbres */ c.fillStyle='rgba(255,250,210,.35)'; for(const [x,w] of [[300,70],[560,40],[760,90]]){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+w,0); c.lineTo(x+w+260,SOL); c.lineTo(x+120,SOL); c.closePath(); c.fill(); }
     /* les arbres au fond, puis plus près */ for(const [x,w,k] of [[120,46,'#7c9a7e'],[420,36,'#86a487'],[690,50,'#7c9a7e'],[980,40,'#86a487']]){ c.fillStyle=k; c.fillRect(x-w/2,0,w,SOL-150); }
@@ -92,7 +92,7 @@ FILMS['masse-balance']=function(outils){
   const HE=[362,966], MAIN0=[222,1300];   /* le hérisson ; la main de Ti Margo qui tient la mousse (accroche) */
   /* le hérisson va au tapis, puis se roule en boule */
   const VA=[tHerR-.2,tLit-.2], ROULE=[tLit-.15,tDou+.2];
-  function heri(c,T){ const u=passe(T,VA[0],VA[1]), x=mel(HE[0],TAPIS[0]-6,u), y=mel(HE[1],TAPIS[1]-38,u), en=T>=VA[0]&&T<VA[1];
+  function heri(c,T){ const u=passe(T,VA[0],VA[1]), x=mel(HE[0],TAPIS[0]-6,u), k=Math.min(1,Math.max(0,(TAPIS[0]+175-x)/70)), y=mel(HE[1],TAPIS[1]-30,k*k*(3-2*k)), en=T>=VA[0]&&T<VA[1];
     herisson(c,x,y,.8,T,{sens:T>=VA[0]?-1:1,boule:passe(T,ROULE[0],ROULE[1]),renifle:T<q?Math.max(lumGF(T,tHer-.4,tJou+1.2),.3):T<VA[0]?.3:0,lum:T<q?lumGF(T,tHer-.1,tJou+.4):0,pas:en?1:0}); }
   const F=[{type:'disque',x:0,y:0,t:130},{type:'disque',x:0,y:0,t:250},{type:'disque',x:LX,y:LY,t:LR*2}], O={dirs:[-PI/2,-PI/2,PI/2],r:42,ep:4};
   function dessiner(T){ const c=K.fond; BOIS(c); tapis(c);
