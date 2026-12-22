@@ -128,7 +128,7 @@ FILMS['nuage-de-points']=function(outils){
   const CH=[['Oslo',2,3,'#74c0fc'],['Java',4,6,'#ffa94d'],['Milo',6,8,'#b197fc'],['Nala',8,5,'#f783ac'],['Rex',10,9,'#63e6be']];
   const XS=[0,2,4,6,8,10,12].map(w=>[w,String(w)]), Y10=[0,1,2,3,4,5,6,7,8,9,10];
   const G1={x0:60,y0:600,X:w=>60+55*w,Y:m=>600-46*m,xs:XS,ys:Y10,xFin:765,yHaut:108,tx:36};
-  const G2={x0:0,y0:440,X:w=>34*w,Y:m=>440-36*m,xs:XS,ys:Y10,xFin:455,yHaut:52,tx:28};
+  const G2={x0:-25,y0:460,X:w=>-25+40*w,Y:m=>460-40*m,xs:XS,ys:Y10,xFin:500,yHaut:42,tx:38};
   const G3={x0:700,y0:600,X:w=>700+34*w,Y:m=>600-36*m,xs:XS,ys:Y10,yTexte:[0,2,4,6,8,10],xFin:1135,yHaut:212,tx:26};
   /* les points : u = 0 → 1 (ils paraissent), noms, taille */
   const points=(c,T,G,{u=()=>1,r=12,tn=38,noms=true,cote={}}={})=>{ for(const [n,w,m,col] of CH){ const z=u(n); if(z<=0) continue; const px=G.X(w), py=G.Y(m);
@@ -151,7 +151,8 @@ FILMS['nuage-de-points']=function(outils){
   /* R2 : 3 chiots */
   const R2=w=>lettreT('05b-reponse',w), gLi=mr2('ligne'), g5=mr2('cinq'), gAu=mr2('au-dessus'), gJa=mr2('Java'), gMi=mr2('Milo'), gRe=mr2('Rex'), gA=R2('A'), gCo=mr2('compte'), gNa=mr2('Nala'), g5c=mr2('cinq',3), gB=R2('B'), gTo=mr2('tous'), gCh=mr2('chiots',2);
   const tA1=mA('point'), tA2=mA('descends'), tA3=mA('gauche');
-  const kgQ2=(c,T)=>CH.forEach(([n,w,m],i)=>{ if(T>=fM[i]) ecrire(c,`${m}${NBSP}kg`,G2.X(w),G2.Y(m)+(n==='Nala'?66:-34),28*Math.min(1.1,zoom(T,fM[i],.35)),'#ffd43b'); });
+  const kgQ2=(c,T)=>CH.forEach(([n,w,m],i)=>{ if(T<fM[i]) return; const px=G2.X(w), py=G2.Y(m), k=34*Math.min(1.1,zoom(T,fM[i],.35)), s=`${m}${NBSP}kg`;
+    if(n==='Oslo'||n==='Nala'){ c.save(); c.font='800 36px "Segoe UI"'; const wn=c.measureText(n).width; c.restore(); ecrire(c,s,px+32+wn+18,py,k,'#ffd43b','left'); } else ecrire(c,s,px-40,py,k,'#ffd43b','right'); });
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       et(c,T,ap+.3,'un nuage de points',250,52,58,ORANGE);
@@ -162,32 +163,33 @@ FILMS['nuage-de-points']=function(outils){
       const px=G3.X(4), py=G3.Y(6); c.fillStyle='#ffa94d'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(px,py,12,0,7); c.fill(); c.stroke();
       flecheSd72P(c,px,py+16,px,G3.y0-6,lu(T,tA2,.7)); flecheSd72P(c,px-16,py,G3.x0+6,py,lu(T,tA3,.7)); }
     else if(T>=r2){ /* 3 chiots au-dessus de la ligne des 5 kg */
-      repereSd72P(c,G2,{lumY:{5:lu(T,g5)},rouge:{}}); titres(c,G2,{ty:[-80,26],tx2:[220,500],tT:30});
+      repereSd72P(c,G2,{lumY:{5:lu(T,g5)},rouge:{}}); titres(c,G2,{ty:[-80,18],tx2:[250,538],tT:30});
       if(T>=gAu){ c.fillStyle=`rgba(255,212,59,${.13*lu(T,gAu,.5)})`; c.fillRect(G2.x0+3,G2.Y(10),G2.xFin-30-G2.x0,G2.Y(5)-G2.Y(10)); }
       if(T>=gLi){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.moveTo(G2.x0,G2.Y(5)); c.lineTo(G2.x0+(G2.xFin-30-G2.x0)*lu(T,gLi,.6),G2.Y(5)); c.stroke(); c.restore(); }
-      points(c,T,G2,{r:10,tn:32,cote:{Oslo:'b',Nala:'b'}}); kgQ2(c,1e9);
+      if(T>=gLi){ const nx=G2.X(8)+28, ny=G2.Y(5); c.fillStyle='rgba(33,58,46,.92)'; c.fillRect(nx,ny-22,175*lu(T,gLi+.3,.3),44); }
+      points(c,T,G2,{r:10,tn:36}); kgQ2(c,1e9);
       anneau(c,G2,'Java',OK,lu(T,gJa,.4)); anneau(c,G2,'Milo',OK,lu(T,gMi,.4)); anneau(c,G2,'Rex',OK,lu(T,gRe,.4)); anneau(c,G2,'Nala','#ff8787',lu(T,gNa,.4));
-      piegeTA(c,T,'A',-60,575,[`Nala${NBSP}: 5${NBSP}kg, pas plus`],gA,gCo,g5c+.4,{taille:52,maxW:530}); piegeTA(c,T,'B',-60,668,['tous les chiots'],gB,gTo,gCh+.4,{taille:52,maxW:530}); }
+      piegeTA(c,T,'A',-60,598,[`Nala${NBSP}: 5${NBSP}kg, pas plus`],gA,gCo,g5c+.4,{taille:52,maxW:530}); piegeTA(c,T,'B',-60,676,['tous les chiots'],gB,gTo,gCh+.4,{taille:52,maxW:530}); }
     else if(T>=q2){ /* combien de chiots pèsent plus de 5 kg ? */
-      repereSd72P(c,G2,{lumY:Object.fromEntries(CH.map(([n,w,m],i)=>[m,lu(T,fM[i])*(T<fCb?1:0)]))}); titres(c,G2,{ty:[-80,26],tx2:[220,500],tT:30,lumT:lu(T,fKi)*(T<fM[0]?1:0)});
-      points(c,T,G2,{r:10,tn:32,cote:{Oslo:'b',Nala:'b'}}); kgQ2(c,T);
+      repereSd72P(c,G2,{lumY:Object.fromEntries(CH.map(([n,w,m],i)=>[m,lu(T,fM[i])*(T<fCb?1:0)]))}); titres(c,G2,{ty:[-80,18],tx2:[250,538],tT:30,lumT:lu(T,fKi)*(T<fM[0]?1:0)});
+      points(c,T,G2,{r:10,tn:36}); kgQ2(c,T);
       hippolyteSd72P(c,-46,712,.34);
-      ligneTA(c,T,300,590,[['combien',fCb],['de chiots',fCh]],54,{maxW:420});
-      ligneTA(c,T,300,668,[['plus de',fPl],['5',f5,J],['kg',fKi2],['?',fKi2,J]],60,{maxW:420}); }
+      ligneTA(c,T,300,605,[['combien',fCb],['de chiots',fCh]],54,{maxW:420});
+      ligneTA(c,T,300,676,[['plus de',fPl],['5',f5,J],['kg',fKi2],['?',fKi2,J]],60,{maxW:420}); }
     else if(T>=r1){ /* Java : 4 semaines, 6 kg */
-      repereSd72P(c,G2,{lumX:{4:lu(T,ePa),6:lu(T,e6b),8:lu(T,e8)},lumY:{6:lu(T,e6)},rouge:{x6:T>=e6b,x8:T>=e8}}); titres(c,G2,{ty:[-80,26],tx2:[220,500],tT:30});
+      repereSd72P(c,G2,{lumX:{4:lu(T,ePa),6:lu(T,e6b),8:lu(T,e8)},lumY:{6:lu(T,e6)},rouge:{x6:T>=e6b,x8:T>=e8}}); titres(c,G2,{ty:[-80,18],tx2:[250,538],tT:30});
       const [jx,jy]=[G2.X(4),G2.Y(6)];
       if(T>=ePa){ c.fillStyle=J; c.beginPath(); c.arc(jx,G2.y0,10*Math.min(1.15,zoom(T,ePa,.4)),0,7); c.fill(); }
       flecheSd72P(c,jx,G2.y0-14,jx,jy+16,lu(T,eMo,e6-eMo+.2)); if(T>=e6) pointilleSd72P(c,G2.x0,jy,jx-14,jy,J,4,lu(T,e6,.5));
-      points(c,T,G2,{r:10,tn:32,cote:{Oslo:'b',Nala:'b'}});
+      points(c,T,G2,{r:10,tn:36,cote:{Oslo:'b'}});
       anneau(c,G2,'Java',OK,lu(T,eJa,.4)); anneau(c,G2,'Milo','#ff8787',lu(T,eMi,.4)); anneau(c,G2,'Nala','#ff8787',lu(T,eNa,.4));
-      piegeTA(c,T,'A',-60,575,[`6${NBSP}semaines${NBSP}: échangés`],eA,eEc,e6b+.5,{taille:52,maxW:530}); piegeTA(c,T,'C',-60,668,[`8${NBSP}semaines`],eC,eTr,eSe2+.4,{taille:52,maxW:530}); }
+      piegeTA(c,T,'A',-60,598,[`6${NBSP}semaines${NBSP}: échangés`],eA,eEc,e6b+.5,{taille:52,maxW:530}); piegeTA(c,T,'C',-60,676,[`8${NBSP}semaines`],eC,eTr,eSe2+.4,{taille:52,maxW:530}); }
     else if(T>=q1){ /* quel chiot a 4 semaines et pèse 6 kg ? */
-      repereSd72P(c,G2,{lumX:{4:lu(T,d4)},lumY:{6:lu(T,d6)}}); titres(c,G2,{ty:[-80,26],tx2:[220,500],tT:30});
-      points(c,T,G2,{r:10,tn:32,cote:{Oslo:'b',Nala:'b'}});
+      repereSd72P(c,G2,{lumX:{4:lu(T,d4)},lumY:{6:lu(T,d6)}}); titres(c,G2,{ty:[-80,18],tx2:[250,538],tT:30});
+      points(c,T,G2,{r:10,tn:36});
       hippolyteSd72P(c,-46,712,.34);
-      ligneTA(c,T,300,590,[['4',d4,J],['semaines,',dSe],['6',d6,J],['kg',dKi]],56,{maxW:420});
-      ligneTA(c,T,300,668,[['qui',dKi+.3],['?',dKi+.3,J]],64,{maxW:420}); }
+      ligneTA(c,T,300,605,[['4',d4,J],['semaines,',dSe],['6',d6,J],['kg',dKi]],56,{maxW:420});
+      ligneTA(c,T,300,676,[['qui',dKi+.3],['?',dKi+.3,J]],64,{maxW:420}); }
     else if(T>=l3){ /* Rex : le plus à droite et le plus haut */
       repereSd72P(c,G1,{lumX:{10:lu(T,c10)},lumY:{9:lu(T,c9)}}); titres(c,G1,{ty:[-60,72],tx2:[410,688],tT:40});
       const [rx,ry]=[G1.X(10),G1.Y(9)];

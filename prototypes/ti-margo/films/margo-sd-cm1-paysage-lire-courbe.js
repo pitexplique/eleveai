@@ -132,8 +132,8 @@ FILMS['lire-courbe']=function(outils){
   const H=[8,9,10,11,12,13], VAL=[[8,200],[9,300],[10,500],[11,800],[12,600],[13,400]], fA=lisseSd71P(VAL), Y100=[0,100,200,300,400,500,600,700,800,900], XS=H.map(h=>[h,`${h}${NBSP}h`]);
   /* le grand repère des leçons, le petit des questions (x < 512), celui de « ce que tu as appris » */
   const G1={x0:40,y0:620,X:h=>110+130*(h-8),Y:v=>620-.5*v,xs:XS,ys:Y100,xFin:815,yHaut:140,tx:38};
-  const G2={x0:-10,y0:430,X:h=>35+84*(h-8),Y:v=>430-.36*v,xs:XS,ys:Y100,xFin:505,yHaut:82,tx:30};
-  const G3={x0:690,y0:600,X:h=>718+78*(h-8),Y:v=>600-.45*v,xs:XS,ys:Y100,yTexte:[0,200,400,600,800],xFin:1135,yHaut:168,tx:27};
+  const G2={x0:-5,y0:460,X:h=>46+86*(h-8),Y:v=>460-.43*v,xs:XS,ys:Y100,xFin:520,yHaut:56,tx:38};
+  const G3={x0:700,y0:600,X:h=>720+75*(h-8),Y:v=>600-.45*v,xs:XS,ys:Y100,yTexte:[0,200,400,600,800],xFin:1135,yHaut:168,tx:32};
   const finTitre=m0('Étienne')-.08, tOr=m0('ornithologue'), tBa=m0('balise'), tVa=m0('vautour'), tAl=m0('altitude'), tCo=m0('courbe');
   /* 01 : les axes, la courbe se trace */
   const aBas=m1('bas'), aHe=m1('heures'), aGa=m1('gauche'), aAl=m1("l'altitude"), aMe=m1('mètres'), aPl=m1('Plus'), aCo=m1('courbe'), aHa=m1('haute'), aHt=m1('haut');
@@ -149,7 +149,7 @@ FILMS['lire-courbe']=function(outils){
   const f9=mq2('neuf'), f300=mq2('trois'), fMe=mq2('mètres'), f11=mq2('onze'), f800=mq2('huit'), fMe2=mq2('mètres',2), fCb=mq2('combien');
   /* R2 : 800 − 300 = 500 */
   const R2=w=>lettreT('05b-reponse',w), gEc=mr2("l'écart"), gHa=mr2('hauteurs'), g800=mr2('huit'), gMo=mr2('moins'), g300=mr2('trois'), g500=mr2('cinq'), gB=R2('B'), gAj=mr2('ajoute'), gEt=mr2('Et'), gC=R2('C'), gDo=mr2('donne'), gDe=mr2('départ');
-  const tA1=mA('pars'), tA2=mA('monte'), tA3=mA('lis'), tAu=mA('augmente'), tDi=mA('diminue');
+  const tA1=mA('pars'), tA2=mA('monte'), tA3=mA('lis'), tAu=mA('monte',2), tDi=mA('descend');
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       et(c,T,ap+.3,'lire une courbe',300,52,60,ORANGE);
@@ -164,8 +164,8 @@ FILMS['lire-courbe']=function(outils){
       const [x9,y3,x11,y8]=[G2.X(9),G2.Y(300),G2.X(11),G2.Y(800)];
       pointilleSd71P(c,G2.x0,y3,x9,y3,HB); pointilleSd71P(c,G2.x0,y8,x11,y8,MR); c.fillStyle=HB; c.beginPath(); c.arc(x9,y3,10,0,7); c.fill(); c.fillStyle=MR; c.beginPath(); c.arc(x11,y8,10,0,7); c.fill();
       { const u=lu(T,gEc,gHa-gEc+.3), ym=(y3+y8)/2; flecheSd71P(c,62,ym,62,ym+(y3-6-ym),u,J,7,20); flecheSd71P(c,62,ym,62,ym-(ym-y8-6),u,J,7,20); }
-      ligneTA(c,T,215,525,[['800',g800,MR],['−',gMo,J],['300',g300,HB],['=',g500-.05],['500',g500,OK]],84,{maxW:520});
-      piegeTA(c,T,'B',-60,606,['800 + 300'],gB,gAj,gEt-.2,{taille:56,faux:true,maxW:520}); piegeTA(c,T,'C',-60,680,['hauteur d’arrivée'],gC,gDo,gDe+.3,{taille:52,maxW:520}); }
+      ligneTA(c,T,215,560,[['800',g800,MR],['−',gMo,J],['300',g300,HB],['=',g500-.05],['500',g500,OK]],62,{maxW:520});
+      piegeTA(c,T,'B',-60,626,['800 + 300'],gB,gAj,gEt-.2,{taille:44,faux:true,maxW:520}); piegeTA(c,T,'C',-60,686,['hauteur d’arrivée'],gC,gDo,gDe+.3,{taille:44,maxW:520}); }
     else if(T>=q2){ /* 9 h : 300 m ; 11 h : 800 m ; de combien ? */
       repereSd71P(c,G2,{lumX:{9:lu(T,f9),11:lu(T,f11)},lumY:{300:lu(T,f300),800:lu(T,f800)}}); courbeSd71P(c,G2,fA,8,13,{coul:MR,lw:6});
       const [x9,y3,x11,y8]=[G2.X(9),G2.Y(300),G2.X(11),G2.Y(800)];
@@ -173,18 +173,18 @@ FILMS['lire-courbe']=function(outils){
       if(T>=f800){ pointilleSd71P(c,G2.x0,y8,x11,y8,MR,4,lu(T,f800,.5)); c.fillStyle=MR; c.beginPath(); c.arc(x11,y8,10*Math.min(1.15,zoom(T,f800,.4)),0,7); c.fill(); }
       if(T>=fCb){ pointilleSd71P(c,62,y3-8,62,y8+8,J,5); ecrire(c,'?',100,(y3+y8)/2,64*Math.min(1.08,zoom(T,fCb,.35)),J); }
       etienneSd71P(c,-46,712,.34,.5);
-      ligneTA(c,T,300,560,[[`9${NBSP}h`,f9,HB],[':',f300],[`300${NBSP}m`,f300,HB]],54,{maxW:400});
-      ligneTA(c,T,300,645,[[`11${NBSP}h`,f11,MR],[':',f800],[`800${NBSP}m`,f800,MR]],54,{maxW:400}); }
+      ligneTA(c,T,300,585,[[`9${NBSP}h`,f9,HB],[':',f300],[`300${NBSP}m`,f300,HB]],54,{maxW:400});
+      ligneTA(c,T,300,662,[[`11${NBSP}h`,f11,MR],[':',f800],[`800${NBSP}m`,f800,MR]],54,{maxW:400}); }
     else if(T>=r1){ /* à 12 h : 600 m */
       repereSd71P(c,G2,{lumX:{12:lu(T,ePa)},lumY:{600:lu(T,e600)},rouge:{y800:T>=eA,x12:T>=eB}}); courbeSd71P(c,G2,fA,8,13,{coul:MR,lw:6});
       lectureSd71P(c,T,G2,12,600,ePa,eMo,eCo+.3,eVa,eGa+.4);
-      et(c,T,e600,`600${NBSP}m`,95,170,50,VERT,1);
+      et(c,T,e600,`600${NBSP}m`,120,150,50,VERT,1);
       if(T>=eA){ c.save(); c.strokeStyle='#ff8787'; c.lineWidth=5; c.beginPath(); c.arc(G2.X(11),G2.Y(800),22*Math.min(1.12,zoom(T,eA,.4)),0,7); c.stroke(); c.restore(); }
-      piegeTA(c,T,'A',-60,560,['le plus haut : 11 h'],eA,ePo,e11+.5,{taille:52,maxW:520}); piegeTA(c,T,'B',-60,652,['12, c’est l’heure'],eB,eLi,eAlt+.3,{taille:52,maxW:520}); }
+      piegeTA(c,T,'A',-60,590,['le plus haut : 11 h'],eA,ePo,e11+.5,{taille:50,maxW:520}); piegeTA(c,T,'B',-60,670,['12, c’est l’heure'],eB,eLi,eAlt+.3,{taille:52,maxW:520}); }
     else if(T>=q1){ /* à 12 h, à quelle altitude ? */
       repereSd71P(c,G2,{lumX:{12:lu(T,d12)}}); courbeSd71P(c,G2,fA,8,13,{coul:MR,lw:6});
       etienneSd71P(c,-46,712,.34,.5);
-      ligneTA(c,T,300,600,[['à',d12],[`12${NBSP}h`,d12,J],[':',dAl],['?',dAl,J]],64,{maxW:400}); }
+      ligneTA(c,T,300,615,[['à',d12],[`12${NBSP}h`,d12,J],[':',dAl],['?',dAl,J]],64,{maxW:400}); }
     else if(T>=l3){ /* elle monte jusqu'à 11 h, puis elle descend */
       repereSd71P(c,G1,{lumX:{11:lu(T,c11)},lumY:{800:lu(T,c800)}});
       courbeSd71P(c,G1,fA,8,13,{coul:MR}); courbeSd71P(c,G1,fA,8,11,{u:lu(T,cMo,.9),coul:VC,lw:11}); courbeSd71P(c,G1,fA,11,13,{u:lu(T,cDe,.7),coul:HB,lw:11});
