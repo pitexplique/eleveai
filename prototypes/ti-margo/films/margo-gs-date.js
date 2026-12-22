@@ -72,7 +72,7 @@ FILMS['date']=function(outils){
     g=c.createLinearGradient(0,NEIGE-40,0,1920); g.addColorStop(0,'#f8fbff'); g.addColorStop(1,'#d6e9fb'); c.fillStyle=g; c.beginPath(); c.moveTo(0,NEIGE); c.quadraticCurveTo(540,NEIGE-80,1080,NEIGE-10); c.lineTo(1080,1920); c.lineTo(0,1920); c.closePath(); c.fill();
     for(const [x,y,h] of [[90,1150,170],[200,1135,140],[980,1120,180],[700,1110,120]]) sapinDS(c,x,y,h);
     c.strokeStyle='rgba(120,160,200,.45)'; c.lineWidth=6; c.lineCap='round'; for(const d of [-14,14]){ c.beginPath(); c.moveTo(-20,1830+d); c.quadraticCurveTo(500,1700+d,1100,1760+d); c.stroke(); }
-    /* le rocher du chamois */ forme(c,'#868e96','#495057',5,d=>{ d.moveTo(20,1210); d.quadraticCurveTo(40,1120,150,1110); d.quadraticCurveTo(270,1110,290,1210); d.closePath(); }); forme(c,'#ffffff','#a5c8e4',3,d=>{ d.moveTo(50,1150); d.quadraticCurveTo(150,1090,262,1150); d.quadraticCurveTo(150,1128,50,1150); d.closePath(); }); }
+    }
   const DECOR=decorGF(c=>decorDS(c),true);
   /* la neige qui tombe doucement */
   function floconsDS(c,T){ c.save(); c.fillStyle='rgba(255,255,255,.9)'; for(let k=0;k<34;k++){ const x=(k*157+Math.sin(T*.8+k)*20+T*8)%1100-10, y=(k*233+T*(50+k%5*12))%1960-20; c.beginPath(); c.arc(x,y,4+k%3*2,0,7); c.fill(); } c.restore(); }
@@ -93,7 +93,7 @@ FILMS['date']=function(outils){
 
   /* ---------- l'accroche et la fin : le grand sapin et son calendrier ---------- */
   const GS=[820,1600,980], CALA=[700,1010,240,290];
-  function montagne(c,T,{lueur=0,dessous=null,saut=0}={}){ DECOR(c); sapinDS(c,...GS); chamoisDS(c,128,1150,.8,T,{saut});
+  function montagne(c,T,{lueur=0,dessous=null,saut=0}={}){ DECOR(c); sapinDS(c,...GS); /* le rocher du chamois, seulement avec lui */ forme(c,'#868e96','#495057',5,d=>{ d.moveTo(20,1210); d.quadraticCurveTo(40,1120,150,1110); d.quadraticCurveTo(270,1110,290,1210); d.closePath(); }); forme(c,'#ffffff','#a5c8e4',3,d=>{ d.moveTo(50,1150); d.quadraticCurveTo(150,1090,262,1150); d.quadraticCurveTo(150,1128,50,1150); d.closePath(); }); chamoisDS(c,128,1150,.8,T,{saut});
     calendrierDS(c,...CALA,{dessous:dessous||{jour:'orange'},lueur,branche:[820,940]}); }
   /* ---------- la question : la page 9 sur le sapin, la flèche qui recule ; le panneau des trois pages ---------- */
   const CQ=[360,170,330,400], PC=[60,415,770].map(x=>[x,655,250,280]), PQ=[{n:10,jour:'jaune'},{n:9,jour:'orange'},{n:8,jour:'rouge'}];
@@ -127,7 +127,7 @@ FILMS['date']=function(outils){
   const tStop=1.25, tRepart=finR+.35, tSaut=tYouR-.12;
   const plein=T=>{ if(T>=q&&T<finR) return PETIT;
     if(T<q){ const u=passe(T,0,tStop); return {...GRAND,x:mel(-260,GRAND.x,u),ry:mel(.95,GRAND.ry,passe(T,tStop-.2,tStop+.35))}; }
-    const u=passe(T,tRepart,tSaut+1.1); return {...GRAND,x:mel(GRAND.x,620,u),ry:T<f-.6?mel(GRAND.ry,.95,passe(T,tRepart-.3,tRepart+.2)):mel(.95,-.12,passe(T,f-.6,f))}; };
+    const u=passe(T,tRepart,tSaut+1.1); return {...GRAND,x:GRAND.x,ry:T<f-.6?mel(GRAND.ry,.95,passe(T,tRepart-.3,tRepart+.2)):mel(.95,-.12,passe(T,f-.6,f))}; };
   const sautY=T=>{ const a=Math.sin(PI*entreE(T,tYou0-.05,tYou0+.5))*.35, b=Math.sin(PI*entreE(T,tSaut,tSaut+.75))*.95; return a+b; };
   function dessiner(T){ const c=K.fond;
     if(T<q||T>=finR){ const pl=plein(T); montagne(c,T,{lueur:T<q?Math.max(lumGF(T,tDate0-.1,tCal0+1.2,.3,.5),0):0,dessous:T<q?null:{n:8,jour:'rouge'},saut:T>=finR?entreE(T,tSaut+.15,tSaut+.85):0}); floconsDS(c,T);
