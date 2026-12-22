@@ -115,11 +115,11 @@ FILMS['aigu-droit-obtus']=function(outils){
       [[tA1,45,250],[tA2,90,450],[tA3,130,640]].forEach(([t,a,y],i)=>{ if(T<t+.3) return; const S=[880,y], u=Math.min(1,(T-t-.3)/.4); angleFA(c,S,0,a,{L:i===2?150:170,coul:B,lw:8,u,arc:u,r:60}); if(i===1) codeFA(c,S,[880,300],[1000,450],{t:40,u:(T-t-.8)/.4}); }); }
     else if(T>=rep2){ /* il dépasse : un angle obtus */
       const S=[110,300], k=.62; transatAs84P(c,S,125,k,{lueurDos:T>=eDe?.6+.4*Math.sin((T-eDe)*6):0}); feuilleAs84P(c,S,0,340*k,300*k,.9); arcAs84P(c,S,125,52);
-      if(T>=eDe) et(c,T,eDe,`ça dépasse${NBSP}!`,340,60,50,ROSE); if(T>=eOb) et(c,T,eOb,'obtus',450,240,58,VERT,1);
+      if(T>=eDe) et(c,T,eDe,`ça dépasse${NBSP}!`,340,60,50,ROSE); if(T>=eOb) et(c,T,eOb,'obtus',428,338,52,VERT,1);
       piegeTA(c,T,'B',-54,470,['un aigu serait','caché'],eAi,eAi+.1,eCa+.3,{taille:50}); piegeTA(c,T,'C',-54,620,['un droit','rentrerait pile'],eDr,eDr+.1,ePile+.3,{taille:50}); }
     else if(T>=q2){ /* un autre transat : un côté dépasse du coin de la feuille */
       const S=[100,480], k=.9, p=eaAs84P((T-(dFe-.7))/.7); transatAs84P(c,S,125,k); if(T>=dFe-.7) feuilleAs84P(c,[S[0]+200*(1-p),S[1]-260*(1-p)],0,340*k,300*k,.95);
-      clemenceAs84P(c,468,708,.4);
+      clemenceAs84P(c,472,708,.52);
       if(T<dQu) et(c,T,dTr,'un autre transat',230,70,52,BLEU); else et(c,T,dQu,`quel angle${NBSP}?`,230,70,54,ORANGE); }
     else if(T>=rep1){ /* la feuille devient transparente : l'angle est caché dessous */
       const S=[70,300], k=.62, tr=T<cCa?.95:.95-.6*Math.min(1,(T-cCa)/.6); transatAs84P(c,S,40,k); if(T>=cPe) arcAs84P(c,S,40,60,Math.min(1,(T-cPe)/.5)); feuilleAs84P(c,S,0,340*k,300*k,tr);
@@ -127,7 +127,7 @@ FILMS['aigu-droit-obtus']=function(outils){
       piegeTA(c,T,'A',-54,470,['un obtus','dépasserait'],cOb,cOb+.1,cDep+.3,{taille:50}); piegeTA(c,T,'B',-54,620,['un droit','rentrerait pile'],cDr,cDr+.1,cPile+.3,{taille:50}); }
     else if(T>=q1){ /* un transat presque replié ; la feuille cache tout l'angle */
       const S=[60,470], p=eaAs84P((T-(aFe-.7))/.7); transatAs84P(c,S,40,1); if(T>=aFe-.7) feuilleAs84P(c,[S[0]+200*(1-p),S[1]-240*(1-p)],0,340,300,.98);
-      clemenceAs84P(c,468,708,.4);
+      clemenceAs84P(c,472,708,.52);
       if(T<aQu) et(c,T,aRe,'presque replié',230,70,52,BLEU); else et(c,T,aQu,`quel angle${NBSP}?`,230,70,54,ORANGE); }
     else if(T>=l3){ /* replié : l'angle se ferme, il se cache sous la feuille */
       const S=[380,470], k=1.3, d=90-45*eaAs84P((T-wRe)/1.2), p=eaAs84P((T-(wPl-.7))/.7);
@@ -150,8 +150,8 @@ FILMS['aigu-droit-obtus']=function(outils){
       if(T<uDr2) et(c,T,uDr,'tout droit',720,60,56,ORANGE); else if(T<uMa) et(c,T,uDr2,'un angle droit',720,60,58,VERT,1); else if(T<uPile) et(c,T,uMa,'parfait pour manger',720,60,56,BLEU); else et(c,T,uPile,`ça rentre pile${NBSP}!`,720,60,58,VERT,1); }
     else { /* l'accroche : la terrasse au soleil */
       terrasseAs84P(c); const S=[560,560], d=dosAcc(T); transatAs84P(c,S,d,.85); if(T>=tAng) arcAs84P(c,S,d,70,Math.min(1,(T-tAng)/.5));
-      clemenceAs84P(c,330,708,.8,{brasD:[[110,-300],[190,-330]]}); carlinAs84P(c,T,960,700,.62);
-      if(T>=finTitre+.08) et(c,T,finTitre+.08,'Clémence',330,200,56,BLEU);
+      clemenceAs84P(c,395,708,.8,{brasD:[[110,-300],[190,-330]]}); carlinAs84P(c,T,960,700,.62);
+      if(T>=finTitre+.08) et(c,T,finTitre+.08,'Clémence',380,200,56,BLEU);
       if(T<tDo) et(c,T,tTr,'des transats',640,60,54,ORANGE); else if(T<tLi) et(c,T,tDo,'le dossier s’incline',640,60,54,ORANGE); else if(T<tMa) et(c,T,tLi,'lire',640,60,58,BLEU); else if(T<tDor) et(c,T,tMa,'manger',640,60,58,BLEU); else if(T<tTout) et(c,T,tDor,'dormir',640,60,58,BLEU); else et(c,T,tTout,'tout dépend de l’angle',640,60,56,VERT,1); }
     tab.maj(); }
 

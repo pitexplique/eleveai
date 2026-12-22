@@ -150,7 +150,7 @@ FILMS['angle-droit']=function(outils){
       if(T<eDr) et(c,T,eTr,`un trou${NBSP}!`,355,365,52,ROSE); else if(T<ePas) et(c,T,eDr,`pas droit${NBSP}!`,355,365,52,ROSE); else et(c,T,ePas,`pas droit${NBSP}!`,355,365,52,ROSE,1);
       piegeTA(c,T,'A',-54,500,['l’œil se trompe'],eA,eFa,eYe+.3,{taille:50}); piegeTA(c,T,'B',-54,630,['il faut toucher','les deux côtés'],eB,eOu,eCo+.3,{taille:50}); }
     else if(T>=q2){ /* l'équerre dans un coin un peu trop ouvert */
-      coinEqAs83P(c,[40,640],1); marceauAs83P(c,440,708,.45,{brasG:[[-100,-300],[-170,-330]]});
+      coinEqAs83P(c,[40,640],1); marceauAs83P(c,440,708,.55,{brasG:[[-100,-300],[-170,-330]]});
       if(T<dDr) et(c,T,dEq,'son équerre',290,80,54,BLEU); else et(c,T,dDr,`un angle droit${NBSP}?`,290,80,54,ORANGE); }
     else if(T>=rep1){ /* le coin du livre */
       livreAs83P(c,-40,90,270,160); const p=eaAs83P((T-(cFe-.7))/.7); if(T>=cFe-.7) feuilleAs83P(c,[-40+140*(1-p),90-70*(1-p)],-90,110,170,.92);
@@ -162,7 +162,7 @@ FILMS['angle-droit']=function(outils){
       lettreAs83P(c,T,aA,'A',-52,200); if(T>=aA) livreAs83P(c,40,128,230,146);
       lettreAs83P(c,T,aB,'B',-52,385); if(T>=aB) tarteAs83P(c,40,385,270,40);
       lettreAs83P(c,T,aC,'C',-52,575); if(T>=aC) ciseauxAs83P(c,190,575,.95,14);
-      marceauAs83P(c,445,708,.42); }
+      marceauAs83P(c,445,708,.52); }
     else if(T>=l3){ /* l'étagère se couche : le petit carré tourne avec elle */
       const th=Math.PI/2*eaAs83P((T-vCou)/1.3)+Math.PI*.75*eaAs83P((T-vTo)/1.6);
       const L=(cx,cy,a,k)=>{ c.save(); c.translate(cx,cy); c.rotate(a); c.translate(-150*k,110*k); coinAs83P(c,[0,0],0,90,300*k,220*k,34*k); codeFA(c,[0,0],[0,-100],[100,0],{t:46*k,lw:Math.max(3,6*k)}); c.restore(); };
@@ -198,7 +198,7 @@ FILMS['angle-droit']=function(outils){
       if(T>=tCoin) for(const [x,y] of [[586,230],[824,230],[586,390],[824,390]]){ const l=.5+.4*Math.sin((T-tCoin)*6); c.fillStyle=`rgba(255,212,59,${l*.7})`; c.beginPath(); c.arc(x,y,26,0,7); c.fill(); }
       caisseAs83P(c,960,712,.9);
       marceauAs83P(c,440,708,.8,{brasD:[[96,-300],[100,-392]]}); visseuseAs83P(c,T,520,395,1,1,T>=finTitre&&T<tPen);
-      if(T>=finTitre+.08) et(c,T,finTitre+.08,'Marceau',420,180,56,BLEU);
+      if(T>=finTitre+.08) et(c,T,finTitre+.08,'Marceau',330,180,56,BLEU);
       if(T<tGli) et(c,T,tEta,'des étagères',700,70,54,ORANGE); else if(T<tAus) et(c,T,tGli,`tout glisse${NBSP}!`,700,70,56,ROSE); else if(T<tVer) et(c,T,tAus,`le chat aussi${NBSP}!`,700,70,56,ROSE); else et(c,T,tVer,'il vérifie chaque coin',640,70,56,VERT); }
     tab.maj(); }
 

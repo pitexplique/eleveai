@@ -64,6 +64,7 @@ FILMS['angle-droit']=function(outils){
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-50,-50,1160,830); };
   const tReponds=mc('Réponds');
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:44px!important;line-height:1.05;min-height:84px!important;}'; document.head.append(s2); }
   const finTitre=m0('Ce')-.08, tYo=m0('yoga'), tAs=m0("m'assois"), tJa=m0('jambes'), tAl=m0('allongées'), tDos=m0('dos'), tDr=m0('droit');
   const tEq=mq("L'équerre"), tMDos=mq('dos'), tMJa=mq('jambes'), tTr=mq('trou'), tQuel=mq('Quel'), tFo=mq('forment-ils');
   const rEq=mr("L'équerre"), rPile=mr('pile'), rDr=mr('droit'), rSi=mr('Si'), rPe=mr('penche'), rAv=mr('avant'), rPt=mr('petit'), rEt=mr('Et'), rPe2=mr('penche',2), rAr=mr('arrière'), rGr=mr('grand');
