@@ -64,6 +64,9 @@ function jardinSd80(c){ c.fillStyle='#a5d8ff'; c.fillRect(-50,-50,1160,380); c.f
   c.fillStyle='#69db7c'; c.fillRect(-50,330,1160,450);
   c.fillStyle='#b5651d'; c.strokeStyle='#7c4a1e'; c.lineWidth=4; c.beginPath(); c.rect(80,470,700,40); c.fill(); c.stroke(); c.fillStyle='#7c4a1e'; c.fillRect(110,510,26,200); c.fillRect(724,510,26,200);
   c.save(); c.translate(430,462); c.rotate(-.03); c.fillStyle='#f8f9fa'; c.strokeStyle='#ced4da'; c.lineWidth=2; c.fillRect(-250,-22,500,30); c.strokeRect(-250,-22,500,30); c.strokeStyle='#212529'; c.lineWidth=4; c.beginPath(); c.moveTo(-220,-6); c.lineTo(200,-6); c.stroke(); c.restore(); }
+/* une ligne de mots qui paraissent au fil de la voix, SANS rebond (le rebond de ligneTA colle les mots longs pendant le zoom) */
+function ligneSRSd80(c,T,cx,y,parts,taille){ c.save(); c.font=`800 ${taille}px "Segoe UI"`; const esp=taille*.3, L=parts.map(([s])=>c.measureText(s).width); let x=cx-(L.reduce((a,b)=>a+b,0)+esp*(parts.length-1))/2;
+  parts.forEach(([s,t],i)=>{ if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1,zoom(T,t,.35)),CRAIE.blanc); x+=L[i]+esp; }); c.restore(); }
 
 FILMS['tracer-droites']=function(outils){
   const NBSP='\u00a0';
@@ -103,8 +106,8 @@ FILMS['tracer-droites']=function(outils){
       if(T<tPa) et(c,T,tCo,'mon corbeau',330,170,70,ROSE); else if(T<tMa) et(c,T,tPa,'deux parallèles',528,90,70,BLEU); else et(c,T,tMa,`une marque${NBSP}!`,505,170,70,ORANGE,1); }
     else if(T>=com){ /* à toi : combien de marques, au minimum ? (réponse non dite) */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      ligneTA(c,T,528,220,[['combien',cCb],['de',cCb],[`marques${NBSP}?`,cMq]],80,{maxW:900});
-      ligneTA(c,T,528,320,[['pour',cDr],['tracer',cDr],['une',cDr],['droite',cDr]],72,{maxW:900});
+      ligneSRSd80(c,T,528,220,[['combien',cCb],['de',cCb],[`marques${NBSP}?`,cMq]],80);
+      ligneTA(c,T,528,320,[['pour tracer une droite',cDr]],72,{maxW:900});
       regleSd80(c,560,470,560,0,{z:lu(T,cRe,.4)});
       margoSd80(c,120,700,.8,{});
       corbeauSd80(c,880,700,.95,{h:.08*Math.sin(T*3)}); }
