@@ -32703,5 +32703,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_defi&display=simple"
+ },
+ "margo-gs-longueur-temoin": {
+  "fichier": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-paysage.mp4",
+  "poster": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-paysage-miniature.vignette.webp",
+  "titre": "L'armoire du brocanteur : la bande de papier — Ti Margo — épisode 44 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_temoin&display=simple"
+ },
+ "margo-gs-longueur-temoin-short": {
+  "fichier": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-short.mp4",
+  "poster": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-short-miniature.vignette.webp",
+  "titre": "Les troncs du castor : lequel va d'un bord à l'autre ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_temoin&display=simple"
  }
 }

@@ -174576,6 +174576,143 @@
       ]
     },
     {
+      "id": "margo-gs-longueur-temoin",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_temoin",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-paysage-miniature.png",
+      "titre": "L'armoire du brocanteur : la bande de papier — Ti Margo — épisode 44 · Maths grande section",
+      "accroche": "Samuel est brocanteur : il répare les vieux meubles, et il les vend. Il veut changer une armoire de place, mais elle est très lourde ! Avec Ti Margo, on compare sans la porter.\n\nDans cette vidéo :\n• quand deux objets sont trop loin, ou trop lourds\n• je prends une bande de papier\n• et c'est elle que je déplace\n\n⏸ 2 questions-pauses : l'enfant regarde le bout de la bande, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_temoin&display=simple\n\n🦎 Épisode 44 de Ti Margo d'EleveAI en grande section, série « Longueurs et masses ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'armoire du brocanteur"
+        ],
+        [
+          "00:19",
+          "Une bande aussi longue que l'armoire"
+        ],
+        [
+          "00:35",
+          "La bande dépasse"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "bande témoin",
+        "comparer des longueurs",
+        "bande de papier",
+        "longueur",
+        "brocanteur",
+        "armoire",
+        "castor",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Ma bande de papier est juste aussi longue que l'armoire. Je la pose contre trois murs. Contre quel mur l'armoire peut-elle rentrer ?",
+          "choix": [
+            "le mur jaune",
+            "le mur bleu",
+            "le mur vert"
+          ],
+          "reponse": 0,
+          "explication": "Contre le mur jaune, la bande rentre, et il reste même un peu de place. Alors, l'armoire rentre aussi ! Contre le bleu et contre le vert, la bande dépasse : ces murs sont trop courts."
+        },
+        {
+          "t": "01:33",
+          "question": "Cette bande est aussi longue qu'un banc. Samuel cherche une table juste aussi longue que le banc. Je pose la bande sur trois tables. Laquelle ?",
+          "choix": [
+            "la table orange",
+            "la table rose",
+            "la table grise"
+          ],
+          "reponse": 1,
+          "explication": "Sur la table rose, la bande s'arrête juste au bout : la table et le banc ont la même longueur. L'orange est plus courte : la bande dépasse. Et la grise est plus longue que la bande."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-gs-longueur-temoin-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_temoin",
+      "type": "short",
+      "renvoie_vers": "margo-gs-longueur-temoin",
+      "fichier": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-short.mp4",
+      "miniature": "gs/maths/ti-margo/44-gs-longueur-temoin/eleveai-maths-margo-gs-longueur-temoin-short-miniature.png",
+      "titre": "Les troncs du castor : lequel va d'un bord à l'autre ? — grande section #Shorts",
+      "accroche": "Regarde ce castor : avec ses dents, il coupe les arbres ! Il veut poser un tronc sur le ruisseau, d'un bord à l'autre. Ti Margo l'aide, avec une ficelle.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_temoin&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "bande témoin",
+        "comparer des longueurs",
+        "bande de papier",
+        "longueur",
+        "brocanteur",
+        "armoire",
+        "castor",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "La ficelle de Ti Margo est juste aussi longue que le ruisseau est large. Quel tronc est aussi long que la ficelle ?",
+          "choix": [
+            "le tronc clair",
+            "le tronc gris",
+            "le tronc brun"
+          ],
+          "reponse": 2,
+          "explication": "Le tronc brun est aussi long que ma ficelle. Il va juste d'un bord à l'autre ! Avec le clair et avec le gris, la ficelle dépasse : ils sont trop courts. Plouf, ils tomberaient dans l'eau !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
