@@ -1699,6 +1699,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * un motif, la position), gardés par Frédéric.
      * 22/12 (GS lots 7-8) : + 2 vidéos de grande section (comparer des longueurs).
      * 22/12 soir (GS lot 7, 48) : + 2 vidéos de grande section (d'abord, ensuite, enfin).
+     * 23/12 (GS lots 7-8, 43, 44, 45, 53) : + 8 vidéos de grande section (ranger en escalier,
+     * la bande témoin, la balance, continuer un collier).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
