@@ -2,7 +2,7 @@
 
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/data/blogPosts";
-import { toutesLesVideos } from "@/lib/videos/r2";
+import { CLASSES_VIDEO, videosDeLaGalerie } from "@/lib/videos/galerie";
 import { NIVEAUX, motsDeLaClasse } from "@/lib/dico";
 import { cgvEnVigueur } from "@/lib/legal/editeur";
 import { UNE_COURANTE } from "@/lib/accueil/une";
@@ -1460,14 +1460,22 @@ const enigmesRoutes: RouteConfig[] = listerProblemes().map((n) => ({
 // ⭐ 22/12/2026, Frédéric : « les vidéos seront réservées aux abonnés au bout de 10 clics,
 // donc on peut les indexer sur Google ». Une ligne par vidéo de la galerie (mêmes
 // exclusions que app/video/page.tsx : écriture en anglais, essais), sous son id du manifeste.
-const videosRoutes: RouteConfig[] = toutesLesVideos()
-  .filter((v) => v.vignette && !/\/(gb|en)\//.test(v.fichier) && !/^(english|writing)\b/i.test(v.titre) && !/^\d-(premier|exemple|essai|version)/.test(v.id))
+const videosRoutes: RouteConfig[] = videosDeLaGalerie()
+  .filter((v) => v.vignette)
   .map((v) => ({
     path: `/video/${v.id}`,
     priority: v.short ? 0.4 : 0.6,
     changeFrequency: "monthly" as const,
     lastMod: new Date("2026-12-22"),
   }));
+
+// 22/12/2026 : une page de vidéos par classe (/video/classe/ps … /video/classe/terminale).
+const videosClassesRoutes: RouteConfig[] = CLASSES_VIDEO.map((c) => ({
+  path: `/video/classe/${c.dossier}`,
+  priority: 0.8,
+  changeFrequency: "weekly" as const,
+  lastMod: new Date("2026-12-22"),
+}));
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Routes statiques
@@ -1484,6 +1492,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...famillesEcritureRoutes,
     ...fichesEcritureRoutes,
     ...enigmesRoutes,
+    ...videosClassesRoutes,
     ...videosRoutes,
   ].map((route) => {
     const videosFiche = VIDEOS_FICHES[route.path];

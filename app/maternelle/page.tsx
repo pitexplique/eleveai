@@ -112,7 +112,7 @@ export default function MaternellePage() {
             {PORTES.map((p) => {
               const films = toutesLesVideos().filter((v) => v.fichier.startsWith(`${p.classe}/`) && !v.short).length;
               return films > 0 ? (
-                <Link key={p.classe} href={`/video?classe=${p.classe}`} className={`rounded-2xl border-2 ${p.bord} ${p.fond} px-4 py-2 font-bold hover:shadow`}>
+                <Link key={p.classe} href={`/video/classe/${p.classe}`} className={`rounded-2xl border-2 ${p.bord} ${p.fond} px-4 py-2 font-bold hover:shadow`}>
                   {p.nom} : {films} films
                 </Link>
               ) : null;

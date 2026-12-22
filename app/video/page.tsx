@@ -3,7 +3,8 @@
 // ⭐ 22/12/2026, Frédéric : « la vidéothèque visible dans Google » → la GALERIE est indexée
 // (elle était noindex) et entre au sitemap, comme la page de chaque vidéo (/video/<id>).
 import type { Metadata } from "next";
-import { toutesLesVideos, trouverVideo, urlR2 } from "@/lib/videos/r2";
+import { trouverVideo, urlR2 } from "@/lib/videos/r2";
+import { cleDeTri, titrePropre, videosDeLaGalerie } from "@/lib/videos/galerie";
 import { VENTE } from "@/lib/legal/editeur";
 import GardeVideotheque from "./GardeVideotheque";
 import VideosClient, { type VideoListe, type VideoUne } from "./VideosClient";
@@ -34,24 +35,15 @@ function une(cle: string): VideoUne | null {
   };
 }
 
-// 22/12/2026 : les dessins animés Ti Margo se rangent par numéro d'ÉPISODE (dossier
-// « ti-margo/12-ps-ajout »), plus par ordre alphabétique de l'id : en PS, l'épisode 12
-// (« ajout ») sortait avant l'épisode 1 (« voir »). Les autres vidéos gardent l'ordre des ids.
-function cleDeTri(id: string, fichier: string) {
-  const episode = fichier.match(/\/ti-margo\/(\d+)-/)?.[1];
-  return episode ? `margo-${episode.padStart(3, "0")}-${id}` : id;
-}
-
 export default function ListeVideos() {
-  // Seulement ce qu'affiche la liste : pas les chemins de fichiers.
+  // Seulement ce qu'affiche la liste : pas les chemins de fichiers (exclusions : lib/videos/galerie.ts).
   // ⛔ 03/11/2026 — Frédéric : le coach est en français, les vidéos d'écriture
   // en anglais (dossiers gb/, « english cursive… », « Writing cursive… »)
   // passaient EN PREMIER au CP. Elles restent sur R2, elles sortent de la liste.
-  const videos: VideoListe[] = toutesLesVideos()
-    .filter((v) => !/\/(gb|en)\//.test(v.fichier) && !/^(english|writing)\b/i.test(v.titre) && !/^\d-(premier|exemple|essai|version)/.test(v.id))
+  const videos: VideoListe[] = videosDeLaGalerie()
     .map((v) => ({
     id: v.id,
-    titre: v.titre,
+    titre: titrePropre(v.titre),
     classe: v.fichier.split("/")[0],
     tri: cleDeTri(v.id, v.fichier),
     short: v.short,

@@ -102,7 +102,7 @@ export default async function PageVideo({ params }: Props) {
           Toutes les vidéos
         </Link>
 
-        <h1 className="mt-3 text-xl font-black leading-tight sm:text-2xl">{v.titre}</h1>
+        <h1 className="mt-3 text-xl font-black leading-tight sm:text-2xl">{propre}</h1>
 
         <LecteurVideo
           key={v.id}

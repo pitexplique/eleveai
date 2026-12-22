@@ -115,7 +115,7 @@ export default function PlanDuSitePage() {
                 <h3 className="text-xl font-black text-emerald-800">{m.label}</h3>
                 <ul className="mt-2 space-y-1">
                   <li><Link href={`/coach-ia/maths?classe=${m.slug}`} className={lien}>Le coach, sans rien lire</Link></li>
-                  <li><Link href={`/video?classe=${m.slug}`} className={lien}>Dessins animés de Ti Margo</Link></li>
+                  <li><Link href={`/video/classe/${m.slug}`} className={lien}>Dessins animés de Ti Margo</Link></li>
                   <li><Link href={`/cartes-mentales#${m.slug}`} className={lien}>Cartes en dessins</Link></li>
                   <li><Link href={`/cahier-vacances#${m.slug}-pdf`} className={lien}>Cahier de vacances</Link></li>
                 </ul>
@@ -134,7 +134,7 @@ export default function PlanDuSitePage() {
                 </h3>
                 <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold">
                   <Link href={`/coach-ia/maths?classe=${c.slug}`} className={lien}>Coach</Link>
-                  <Link href={`/video?classe=${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className={lien}>Vidéos</Link>
+                  <Link href={`/video/classe/${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className={lien}>Vidéos</Link>
                   <Link href={`/fiches-exercices?classe=maths-${c.slug}`} className={lien}>Exercices</Link>
                   {c.cahierSlug && <Link href={`/cahier-vacances/${c.cahierSlug}`} className={lien}>Cahier de vacances</Link>}
                 </p>

@@ -275,7 +275,7 @@ export function ChoisisTaClasse() {
                 {pack.microSkills.length} petits jeux ›
               </Link>
               {nbVideos(m.slug) > 0 && (
-                <Link href={`/video?classe=${m.slug}`} className="text-sky-700 hover:underline">
+                <Link href={`/video/classe/${m.slug}`} className="text-sky-700 hover:underline">
                   {nbVideos(m.slug)} vidéos ›
                 </Link>
               )}
@@ -308,7 +308,7 @@ export function ChoisisTaClasse() {
               </Link>
               {c.videos > 0 && (
                 <>
-                  <Link href={`/video?classe=${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className="text-sky-700 hover:underline">
+                  <Link href={`/video/classe/${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className="text-sky-700 hover:underline">
                     {c.videos} vidéos ›
                   </Link>
                 </>
