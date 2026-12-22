@@ -121,10 +121,10 @@ FILMS['droites-defi']=function(outils){
       piegeTA(c,T,'B',110,350,['ils se croisent'],LB,rTr,rPas+.3,{taille:84,r:44,maxW:820});
       piegeTA(c,T,'C',110,560,['l’équerre rentre'],LC,rNa,rEq+.3,{taille:84,r:44,maxW:820}); }
     else if(T>=r){ /* autour du croisement : quatre angles droits */
-      ardoise(c); feuilleSd81(c,FX,FY,FL,{lu:lu(T,rCr)});
+      const FY=405, FL=320; ardoise(c); feuilleSd81(c,FX,FY,FL,{lu:lu(T,rCr)});
       [[1,-1],[-1,-1],[-1,1],[1,1]].forEach(([a,b],i)=>{ const t=rQ+i*.22; if(T>=t) codeFA(c,[FX,FY],[FX+a,FY],[FX,FY+b],{t:46,lw:6,u:lu(T,t,.4)}); });
       if(T>=rCr){ c.fillStyle='#e03131'; c.beginPath(); c.arc(FX,FY,9,0,7); c.fill(); }
-      et(c,T,rPa,'4 angles pareils',528,190,58,ORANGE); et(c,T,rPe,'perpendiculaires',528,672,66,VERT,1);
+      et(c,T,rPa,'4 angles pareils',528,190,58,ORANGE); et(c,T,rPe,'perpendiculaires',528,640,58,VERT,1);
       bandeauSd81(c,T,[['4',rQ2],['angles',rAn2],['droits',rDr]],96); }
     else { /* la question : la feuille dépliée, deux plis qui se croisent */
       ardoise(c);
