@@ -135,7 +135,7 @@ FILMS['placer-aiguilles']=function(outils){
     phrase:[ph('Où va la petite',mq('Où'),mq('place-t-on'),mq('la'),qPe),ph(`aiguille${NBSP}?`,mq('aiguille'))],pause:pauseQ,
     choix:[['Sur le 11','onze'],['Sur le 1','un'],['Sur le 9','neuf']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph('Sur le 9',r9b)],suite:[] };
-  poserMiniature(outils,q+3,`Où va<br>la petite${NBSP}?`);
+  poserMiniature(outils,q-.3,`Où va<br>la petite${NBSP}?`,ardoiseMini([['la chouette','#ffd43b'],[`21${NBSP}h 00`],[`la petite${NBSP}: ?`]],560,310));
   return { clips,FIN,titre:"La chouette",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
