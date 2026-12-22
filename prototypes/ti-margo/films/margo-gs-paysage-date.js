@@ -297,7 +297,7 @@ FILMS['date']=function(outils){
     piece(b,new THREE.SphereGeometry(.075,14,10).scale(1,1,.4),toon(0xf2b705),[0,.12,.45],null); }
 
   /* ---------- Ti Margo ---------- */
-  const TM={pont:{x:1560,sol:1004,ech:184,ry:-.12},date:{x:1600,sol:1004,ech:184,ry:-.28},appris:{x:262,sol:1000,ech:152,ry:.12},cache:{x:-1500,sol:1000,ech:184,ry:0}};
+  const TM={pont:{x:1560,sol:1004,ech:184,ry:-.12},date:{x:1540,sol:1004,ech:184,ry:-.12},appris:{x:262,sol:1000,ech:152,ry:.12},cache:{x:-1500,sol:1000,ech:184,ry:0}};
   const plein=T=>{ if(T>=finR2&&T<ap||T>=f) return TM.pont; if(T>=ap) return TM.appris; if(T>=s2) return TM.cache; if(T>=s1) return TM.date;
     return {...TM.pont,x:mel(1800,1560,passe(T,0,1.15)),ry:mel(-.9,-.12,passe(T,.85,1.2))}; };
   function dessiner(T){ const c=K.fond;
