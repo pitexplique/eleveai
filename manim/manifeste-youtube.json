@@ -201191,6 +201191,1756 @@
         "transports",
         "sport"
       ]
+    },
+    {
+      "id": "margo-sd-cm1-perimetre",
+      "pas_avant": "2028-10-28",
+      "notionId": "perimetre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "perimetre_comprendre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-paysage-miniature.png",
+      "titre": "Le parcours de l'éducatrice de chiens : comprendre le périmètre — Ti Margo — épisode 70 · Maths CM1",
+      "accroche": "Noémie est éducatrice de chiens : elle leur apprend à écouter, à sauter des haies, à passer dans des tunnels. Aujourd'hui, elle prépare un nouveau terrain : il faut en faire le tour !\n\nDans cette vidéo :\n• le périmètre, c'est la longueur du tour : on suit le bord, sans passer au milieu\n• j'ajoute tous les côtés : 12 + 7 + 12 + 7 = 38 m\n• le dedans, c'est la surface ; le périmètre est une longueur, en mètres ou en centimètres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=perimetre&microId=perimetre_comprendre&display=simple\n\n🦎 Épisode 70 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le parcours de l'éducatrice de chiens"
+        ],
+        [
+          "00:13",
+          "Le périmètre : la longueur du tour"
+        ],
+        [
+          "00:26",
+          "J'ajoute tous les côtés : 38 m"
+        ],
+        [
+          "00:38",
+          "Le tour, pas le dedans"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre",
+        "le tour",
+        "ajouter les côtés",
+        "surface",
+        "éducatrice de chiens",
+        "agility",
+        "chiens",
+        "cochons d'Inde",
+        "longueur",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Pour quel travail Noémie a-t-elle besoin du périmètre de son terrain ?",
+          "choix": [
+            "Semer l'herbe du terrain",
+            "Poser une clôture tout autour",
+            "Remplir la gamelle d'eau"
+          ],
+          "reponse": 1,
+          "explication": "La clôture suit le tour du terrain : c'est le périmètre ! Pour semer l'herbe, il faut connaître tout le dedans : la surface. Et l'eau de la gamelle se mesure en litres."
+        },
+        {
+          "t": "01:29",
+          "question": "L'enclos des chiots a 4 côtés : 9 m, 4 m, 6 m et 5 m. Quel est son périmètre ?",
+          "choix": [
+            "24 m",
+            "36 m",
+            "19 m"
+          ],
+          "reponse": 0,
+          "explication": "Je fais tout le tour : 9 + 4 = 13, 13 + 6 = 19, 19 + 5 = 24 mètres ! B multiplie deux côtés : 9 × 4. Et C oublie le dernier côté : le tour n'est pas fini !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-perimetre-short",
+      "pas_avant": "2028-10-28",
+      "notionId": "perimetre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "perimetre_comprendre",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-perimetre",
+      "fichier": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-short.mp4",
+      "miniature": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-short-miniature.png",
+      "titre": "Les cochons d'Inde : comprendre le périmètre — CM1 #Shorts",
+      "accroche": "Mes cochons d'Inde veulent un enclos dans le jardin. Je dois acheter la barrière qui fait le tour !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un enclos rectangle de 5 mètres sur 3 mètres : quel est son périmètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=perimetre&microId=perimetre_comprendre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #perimetre #cm1",
+      "tags": [
+        "périmètre",
+        "le tour",
+        "ajouter les côtés",
+        "surface",
+        "éducatrice de chiens",
+        "agility",
+        "chiens",
+        "cochons d'Inde",
+        "longueur",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Mes cochons d'Inde veulent un enclos dans le jardin. Je dois acheter la barrière qui fait le tour ! L'enclos est un rectangle de 6 mètres sur 2 mètres. Combien de mètres de barrière faut-il ?",
+          "choix": [
+            "12 m",
+            "8 m",
+            "16 m"
+          ],
+          "reponse": 2,
+          "explication": "Je fais tout le tour : 6 + 2 + 6 + 2 = 16 mètres ! A calcule le dedans : 6 × 2. Et B ne fait que deux côtés : les cochons d'Inde vont s'échapper !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-lire-courbe",
+      "pas_avant": "2028-10-29",
+      "notionId": "graphique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "graphique_courbe_lire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-paysage-miniature.png",
+      "titre": "Le vautour de l'ornithologue : lire une courbe — Ti Margo — épisode 71 · Maths CM1",
+      "accroche": "Étienne est ornithologue : il étudie les oiseaux. Une petite balise, sur le dos d'un vautour, lui envoie son altitude toute la journée. Et ça donne… une courbe !\n\nDans cette vidéo :\n• en bas, je lis les heures ; à gauche, l'altitude, en mètres\n• je pars d'en bas, je monte jusqu'à la courbe, puis je lis à gauche : à 10 h, 500 m\n• quand la courbe monte, la valeur augmente ; quand elle descend, la valeur diminue\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_courbe_lire&display=simple\n\n🦎 Épisode 71 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le vautour de l'ornithologue"
+        ],
+        [
+          "00:15",
+          "En bas les heures, à gauche les mètres"
+        ],
+        [
+          "00:26",
+          "À 10 h : 500 m"
+        ],
+        [
+          "00:39",
+          "La courbe monte, puis descend"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire une courbe",
+        "graphique",
+        "axes",
+        "altitude",
+        "température",
+        "ornithologue",
+        "vautour",
+        "balise",
+        "lézard",
+        "lire un graphique",
+        "statistiques",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Sur la courbe du vautour, à 12 h, à quelle altitude vole-t-il ?",
+          "choix": [
+            "800 m",
+            "12 m",
+            "600 m"
+          ],
+          "reponse": 2,
+          "explication": "Je pars de 12 h, je monte jusqu'à la courbe, je vais à gauche : 600 mètres ! A donne le point le plus haut : c'était à 11 h. Et B lit l'heure, pas l'altitude !"
+        },
+        {
+          "t": "01:32",
+          "question": "À 9 h, le vautour vole à 300 m. À 11 h, à 800 m. De combien est-il monté ?",
+          "choix": [
+            "500 m",
+            "1 100 m",
+            "800 m"
+          ],
+          "reponse": 0,
+          "explication": "Je cherche l'écart entre les deux hauteurs : 800 − 300 = 500 mètres ! B ajoute : 800 + 300. Et C donne la hauteur d'arrivée, en oubliant celle du départ !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-lire-courbe-short",
+      "pas_avant": "2028-10-29",
+      "notionId": "graphique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "graphique_courbe_lire",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-lire-courbe",
+      "fichier": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-short.mp4",
+      "miniature": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-short-miniature.png",
+      "titre": "Le lézard au soleil : lire une courbe — CM1 #Shorts",
+      "accroche": "Mon ami le lézard se chauffe au soleil. Toute la journée, j'ai noté la température de sa pierre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : entre 14 h et 16 h, la pierre chauffe-t-elle, ou refroidit-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_courbe_lire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #statistiques #cm1",
+      "tags": [
+        "lire une courbe",
+        "graphique",
+        "axes",
+        "altitude",
+        "température",
+        "ornithologue",
+        "vautour",
+        "balise",
+        "lézard",
+        "lire un graphique",
+        "statistiques",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Mon ami le lézard se chauffe au soleil. Toute la journée, j'ai noté la température de sa pierre ! Regarde la courbe de la température de la pierre, entre 12 h et 14 h. Que fait-elle ?",
+          "choix": [
+            "Elle monte",
+            "Elle reste au même niveau",
+            "Elle descend"
+          ],
+          "reponse": 1,
+          "explication": "La courbe est plate : 35 degrés à 12 h, et 35 degrés à 14 h. A, c'est le matin, avant 12 h. Et C, c'est après 14 h !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-nuage-de-points",
+      "pas_avant": "2028-10-30",
+      "notionId": "graphique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "graphique_nuage_points",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-paysage-miniature.png",
+      "titre": "Les chiots de l'éleveur de chiens : lire un nuage de points — Ti Margo — épisode 72 · Maths CM1",
+      "accroche": "Hippolyte élève des chiens de montagne. Chaque semaine, il pèse ses chiots pour vérifier qu'ils grandissent bien. Et il range tout dans un drôle de graphique : un nuage de points !\n\nDans cette vidéo :\n• en bas, l'âge en semaines ; à gauche, la masse en kilos ; chaque point, c'est un chiot\n• un point donne deux renseignements : je descends pour lire l'âge, je vais à gauche pour lire la masse\n• le point le plus à droite est le plus âgé, le point le plus haut est le plus lourd\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_nuage_points&display=simple\n\n🦎 Épisode 72 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les chiots de l'éleveur de chiens"
+        ],
+        [
+          "00:14",
+          "Un point par chiot"
+        ],
+        [
+          "00:26",
+          "Un point, deux renseignements"
+        ],
+        [
+          "00:38",
+          "Le plus âgé, le plus lourd"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nuage de points",
+        "graphique",
+        "deux renseignements",
+        "âge",
+        "masse",
+        "éleveur de chiens",
+        "chiots",
+        "pêche",
+        "poissons",
+        "lire un graphique",
+        "statistiques",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Sur le nuage de points des chiots, lequel a 4 semaines et pèse 6 kilos ?",
+          "choix": [
+            "Milo",
+            "Java",
+            "Nala"
+          ],
+          "reponse": 1,
+          "explication": "Je pars de 4, en bas, je monte jusqu'à 6 : je tombe sur Java ! A échange les deux nombres : Milo a 6 semaines. Et C se trompe de colonne : Nala a 8 semaines."
+        },
+        {
+          "t": "01:28",
+          "question": "Les cinq chiots pèsent 3, 6, 8, 5 et 9 kilos. Combien de chiots pèsent plus de 5 kilos ?",
+          "choix": [
+            "4",
+            "5",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "Je trace une ligne à 5 kilos, et je compte les points au-dessus : Java, Milo et Rex, 3 chiots ! A compte aussi Nala : elle pèse 5 kilos, pas plus de 5. Et B compte tous les chiots !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-nuage-de-points-short",
+      "pas_avant": "2028-10-30",
+      "notionId": "graphique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "graphique_nuage_points",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-nuage-de-points",
+      "fichier": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-short.mp4",
+      "miniature": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-short-miniature.png",
+      "titre": "La pêche : lire un nuage de points — CM1 #Shorts",
+      "accroche": "À la pêche, je mesure et je pèse mes poissons, puis je les remets à l'eau !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et quel poisson est le plus court ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_nuage_points&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #statistiques #cm1",
+      "tags": [
+        "nuage de points",
+        "graphique",
+        "deux renseignements",
+        "âge",
+        "masse",
+        "éleveur de chiens",
+        "chiots",
+        "pêche",
+        "poissons",
+        "lire un graphique",
+        "statistiques",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "À la pêche, je mesure et je pèse mes poissons, puis je les remets à l'eau ! Sur ce nuage de points, en bas la longueur, à gauche la masse. La carpe est le point le plus haut, le brochet le plus à droite, la truite en bas à gauche. Quel poisson est le plus lourd ?",
+          "choix": [
+            "La carpe",
+            "Le brochet",
+            "La truite"
+          ],
+          "reponse": 0,
+          "explication": "La masse se lit à gauche : le plus lourd, c'est le point le plus haut. La carpe ! B choisit le point le plus à droite : le brochet est le plus long, pas le plus lourd. Et C prend le plus léger !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-issues",
+      "pas_avant": "2028-10-31",
+      "notionId": "probabilite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probabilite_issues",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-paysage-miniature.png",
+      "titre": "Les dés de l'inventrice de jeux : trouver toutes les issues — Ti Margo — épisode 73 · Maths CM1",
+      "accroche": "Lou invente des jeux de société : elle dessine les cartes, écrit les règles, et joue des centaines de parties pour les essayer. Et son chat est son premier testeur !\n\nDans cette vidéo :\n• une issue, c'est un résultat possible : un dé à 6 faces a 6 issues\n• sur une roue, je compte les couleurs, pas les cases\n• je fais la liste de toutes les issues, sans en oublier, et j'écris chaque résultat une seule fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probabilite&microId=probabilite_issues&display=simple\n\n🦎 Épisode 73 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dés de l'inventrice de jeux"
+        ],
+        [
+          "00:13",
+          "Un dé : 6 issues"
+        ],
+        [
+          "00:28",
+          "Une roue : 3 couleurs, 3 issues"
+        ],
+        [
+          "00:41",
+          "13 avec un dé à 12 faces ? Impossible"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "issues",
+        "résultats possibles",
+        "hasard",
+        "dé",
+        "roue",
+        "inventrice de jeux",
+        "jeux de société",
+        "hamster",
+        "probabilités",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Dans un sac, 5 billes vertes, 2 bleues et 1 rouge. Lou tire une bille. Combien de couleurs différentes peuvent sortir ?",
+          "choix": [
+            "8",
+            "3",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "Vert, bleu ou rouge : 3 couleurs possibles, 3 issues ! A compte toutes les billes. Et C compte seulement les vertes."
+        },
+        {
+          "t": "01:34",
+          "question": "Avec un dé à 6 faces, Lou gagne si elle obtient au moins 5. Combien de faces la font gagner ?",
+          "choix": [
+            "2",
+            "1",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "Au moins 5, c'est 5 ou plus : le 5 et le 6, 2 faces ! B oublie que le 5 gagne aussi. Et C répète le nombre 5, au lieu de compter les faces !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-issues-short",
+      "pas_avant": "2028-10-31",
+      "notionId": "probabilite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "probabilite_issues",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-issues",
+      "fichier": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-short.mp4",
+      "miniature": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-short-miniature.png",
+      "titre": "Le hamster : trouver toutes les issues — CM1 #Shorts",
+      "accroche": "Mon hamster a 4 tunnels pour rentrer dans sa maison : un rouge, un bleu, un vert et un jaune. Lequel va-t-il choisir ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec un dé à 6 faces, quelles issues donnent un nombre pair ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=probabilite&microId=probabilite_issues&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #probabilités #cm1",
+      "tags": [
+        "issues",
+        "résultats possibles",
+        "hasard",
+        "dé",
+        "roue",
+        "inventrice de jeux",
+        "jeux de société",
+        "hamster",
+        "probabilités",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon hamster a 4 tunnels pour rentrer dans sa maison : un rouge, un bleu, un vert et un jaune. Lequel va-t-il choisir ? Quelle liste donne toutes les issues ?",
+          "choix": [
+            "Rouge, bleu et vert",
+            "Rouge, bleu, vert, jaune et noir",
+            "Rouge, bleu, vert et jaune"
+          ],
+          "reponse": 2,
+          "explication": "Rouge, bleu, vert et jaune : 4 tunnels, 4 issues ! A oublie le jaune. Et B invente un tunnel noir : il n'existe pas !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-reconnaitre-solides",
+      "pas_avant": "2028-11-01",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_reconnaitre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-paysage-miniature.png",
+      "titre": "Les bougies de la fabricante de bougies : les solides usuels — Ti Margo — épisode 74 · Maths CM1",
+      "accroche": "Violette fabrique des bougies : elle fait fondre la cire, ajoute la couleur, et la verse dans des moules. Regarde toutes ces formes : ce sont des solides !\n\nDans cette vidéo :\n• des faces plates : le cube, le pavé droit, la pyramide\n• des solides qui roulent : la boule, le cylindre, le cône\n• pour ne pas confondre la pyramide et le cône, je regarde le dessous\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_reconnaitre&display=simple\n\n🦎 Épisode 74 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bougies de la fabricante de bougies"
+        ],
+        [
+          "00:13",
+          "Cube, pavé droit, pyramide"
+        ],
+        [
+          "00:27",
+          "Boule, cylindre, cône"
+        ],
+        [
+          "00:40",
+          "Pyramide ou cône ? Je regarde le dessous"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reconnaître les solides",
+        "cube",
+        "pavé droit",
+        "pyramide",
+        "boule",
+        "cylindre",
+        "cône",
+        "fabricante de bougies",
+        "bougies",
+        "chat",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Une bougie mystère a 2 disques bien plats, et elle peut rouler. Quel est ce solide ?",
+          "choix": [
+            "Un cône",
+            "Une boule",
+            "Un cylindre"
+          ],
+          "reponse": 2,
+          "explication": "Deux disques, et ça roule : c'est un cylindre ! Le cône n'a qu'un seul disque, et une pointe. Et la boule n'a aucune partie plate."
+        },
+        {
+          "t": "01:31",
+          "question": "Une autre bougie a 6 faces, et toutes sont des carrés. Quel est ce solide ?",
+          "choix": [
+            "Un cube",
+            "Un pavé droit, comme une brique",
+            "Une pyramide"
+          ],
+          "reponse": 0,
+          "explication": "6 faces, toutes carrées : c'est un cube ! Une brique a 6 faces aussi, mais ce sont des rectangles. Et la pyramide a des triangles, avec une pointe."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-reconnaitre-solides-short",
+      "pas_avant": "2028-11-01",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-reconnaitre-solides",
+      "fichier": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-short.mp4",
+      "miniature": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-short-miniature.png",
+      "titre": "La cabane du chat : les solides usuels — CM1 #Shorts",
+      "accroche": "Mon chat a une nouvelle cabane : une petite tente toute pointue, avec un fond carré !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et la boîte de pâtée du chat, toute ronde : c'est quel solide ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #cm1",
+      "tags": [
+        "reconnaître les solides",
+        "cube",
+        "pavé droit",
+        "pyramide",
+        "boule",
+        "cylindre",
+        "cône",
+        "fabricante de bougies",
+        "bougies",
+        "chat",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon chat a une nouvelle cabane : une petite tente toute pointue, avec un fond carré ! Une pointe en haut, un fond carré, et des côtés bien plats, en triangle. Quel solide reconnais-tu ?",
+          "choix": [
+            "Un cône",
+            "Une pyramide",
+            "Un pavé droit"
+          ],
+          "reponse": 1,
+          "explication": "Un fond carré, 4 triangles, une pointe : une pyramide ! Le cône a une pointe aussi, mais son fond est rond. Et le pavé droit n'a pas de pointe."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-sommets-aretes-faces",
+      "pas_avant": "2028-11-02",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_sommet_arete_face",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-paysage-miniature.png",
+      "titre": "Les terrariums du fabricant de terrariums : arêtes et sommets — Ti Margo — épisode 75 · Maths CM1",
+      "accroche": "Elias fabrique des terrariums : des maisons en verre pour les geckos, les tortues ou les phasmes. Pour les construire, il doit tout compter, même ce qu'on ne voit pas !\n\nDans cette vidéo :\n• les faces sont les parties plates : un pavé droit en a 6\n• les arêtes sont les bords : 4 en haut, 4 en bas, 4 debout, 12 arêtes\n• les sommets sont les coins : 8 ; et je compte toujours ceux qui sont cachés\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_sommet_arete_face&display=simple\n\n🦎 Épisode 75 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les terrariums du fabricant de terrariums"
+        ],
+        [
+          "00:14",
+          "Les faces : 6 plaques de verre"
+        ],
+        [
+          "00:27",
+          "Les arêtes : 12 bords"
+        ],
+        [
+          "00:38",
+          "Les sommets : 8 coins"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sommets",
+        "arêtes",
+        "faces",
+        "pavé droit",
+        "cube",
+        "pyramide",
+        "fabricant de terrariums",
+        "terrarium",
+        "gecko",
+        "chaton",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Pour un terrarium en forme de cube, Elias pose une bande de colle sur chaque arête. Combien de bandes ?",
+          "choix": [
+            "6",
+            "12",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "4 en haut, 4 en bas, 4 debout : 4 + 4 + 4 = 12 arêtes, comme pour le pavé droit ! A compte les faces. Et C compte les sommets."
+        },
+        {
+          "t": "01:28",
+          "question": "Un client veut un terrarium en pyramide, avec un fond carré. Combien de plaques de verre, avec le fond ?",
+          "choix": [
+            "4",
+            "8",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "4 triangles, plus un carré dessous : 4 + 1 = 5 faces, 5 plaques ! A oublie le fond : le gecko va s'échapper. Et B compte les 8 arêtes !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-sommets-aretes-faces-short",
+      "pas_avant": "2028-11-02",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_sommet_arete_face",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-sommets-aretes-faces",
+      "fichier": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-short.mp4",
+      "miniature": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-short-miniature.png",
+      "titre": "Le chaton et le carton : arêtes et sommets — CM1 #Shorts",
+      "accroche": "Mon chaton préfère le carton à tous ses jouets ! Je le décore : une gommette sur chaque coin.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et si je peins toutes les faces du carton, j'en peins combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_sommet_arete_face&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #cm1",
+      "tags": [
+        "sommets",
+        "arêtes",
+        "faces",
+        "pavé droit",
+        "cube",
+        "pyramide",
+        "fabricant de terrariums",
+        "terrarium",
+        "gecko",
+        "chaton",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Mon chaton préfère le carton à tous ses jouets ! Je le décore : une gommette sur chaque coin. Le carton est un pavé droit. Combien de gommettes faut-il, pour tous les coins du carton ?",
+          "choix": [
+            "8",
+            "12",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "4 coins en haut, 4 en bas : 8 sommets, 8 gommettes ! B compte les arêtes. Et C oublie les coins du bas !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-faces-solide",
+      "pas_avant": "2028-11-03",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_face",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-paysage-miniature.png",
+      "titre": "Les nichoirs du bricoleur de nichoirs : les faces d'un solide — Ti Margo — épisode 76 · Maths CM1",
+      "accroche": "Théophile fabrique des nichoirs : des petites maisons en bois pour les mésanges et les rouges-gorges. Avant de scier, il dessine chaque face.\n\nDans cette vidéo :\n• j'ouvre le solide dans ma tête : un pavé droit a 6 faces, des rectangles, pareilles deux par deux\n• je nomme la forme de chaque face, même celle du fond\n• si ça roule, il y a une surface courbe : un cylindre n'a que 2 faces plates\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_face&display=simple\n\n🦎 Épisode 76 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les nichoirs du bricoleur de nichoirs"
+        ],
+        [
+          "00:12",
+          "Le pavé droit : 6 rectangles"
+        ],
+        [
+          "00:24",
+          "Pareilles deux par deux"
+        ],
+        [
+          "00:38",
+          "Le cylindre : 2 disques"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "faces d'un solide",
+        "pavé droit",
+        "pyramide",
+        "cylindre",
+        "prisme",
+        "surface courbe",
+        "bricoleur",
+        "nichoirs",
+        "mésanges",
+        "teckel",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Une mangeoire en forme de pyramide, avec un fond carré. Quelles pièces Théophile doit-il scier ?",
+          "choix": [
+            "1 carré et 4 triangles",
+            "4 triangles",
+            "5 triangles"
+          ],
+          "reponse": 0,
+          "explication": "Le fond est un carré. Et sur chacun de ses 4 côtés, un triangle : 1 carré et 4 triangles ! B oublie le fond : les graines vont tomber. Et C fait un fond en triangle !"
+        },
+        {
+          "t": "01:37",
+          "question": "Une bûche a la forme d'un cylindre. Combien a-t-elle de faces plates ?",
+          "choix": [
+            "3",
+            "1",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "Un disque à chaque bout : 2 faces plates ! A compte aussi le tour, mais il est courbe : il roule. Et B oublie le disque caché, de l'autre côté."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-faces-solide-short",
+      "pas_avant": "2028-11-03",
+      "notionId": "solide",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "solide_face",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-faces-solide",
+      "fichier": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-short.mp4",
+      "miniature": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-short-miniature.png",
+      "titre": "La niche : les faces d'un solide — CM1 #Shorts",
+      "accroche": "Je répare la niche de mon teckel. Son toit a la forme d'une tente de camping !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un dé, c'est un cube. Combien de faces, et de quelle forme ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_face&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #solides #cm1",
+      "tags": [
+        "faces d'un solide",
+        "pavé droit",
+        "pyramide",
+        "cylindre",
+        "prisme",
+        "surface courbe",
+        "bricoleur",
+        "nichoirs",
+        "mésanges",
+        "teckel",
+        "solides",
+        "géométrie dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je répare la niche de mon teckel. Son toit a la forme d'une tente de camping ! Le toit de la niche a la forme d'une tente de camping. Avec son dessous, quelles sont ses faces ?",
+          "choix": [
+            "5 rectangles",
+            "2 triangles et 3 rectangles",
+            "3 triangles et 2 rectangles"
+          ],
+          "reponse": 1,
+          "explication": "Devant et derrière, 2 triangles. Les deux pentes et le dessous, 3 rectangles ! A oublie les triangles. Et C échange les deux nombres !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-droite-segment",
+      "pas_avant": "2028-11-04",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_reconnaitre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-paysage-miniature.png",
+      "titre": "Les rayons du technicien lumière : droite, segment, demi-droite — Ti Margo — épisode 77 · Maths CM1",
+      "accroche": "Nolan est technicien lumière : aux concerts, il dirige les projecteurs et les rayons lasers. Son travail, c'est de tracer des lignes… avec de la lumière !\n\nDans cette vidéo :\n• un segment a deux bouts : je l'écris [AB]\n• une demi-droite a un seul bout, et continue sans fin de l'autre côté : je l'écris [AB)\n• une droite n'a aucun bout : je l'écris (AB) ; le crochet montre toujours l'endroit où ça s'arrête\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple\n\n🦎 Épisode 77 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rayons du technicien lumière"
+        ],
+        [
+          "00:14",
+          "Le segment [AB] : deux bouts"
+        ],
+        [
+          "00:26",
+          "La demi-droite [AB) : un bout"
+        ],
+        [
+          "00:41",
+          "La droite (AB) : aucun bout"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droite",
+        "segment",
+        "demi-droite",
+        "notation",
+        "crochets",
+        "parenthèses",
+        "technicien lumière",
+        "concert",
+        "laser",
+        "taupe",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Un laser part du point S, et file dans le ciel, sans fin. Qu'est-ce que c'est ?",
+          "choix": [
+            "Un segment",
+            "Une demi-droite",
+            "Une droite"
+          ],
+          "reponse": 1,
+          "explication": "Il commence en S, et il continue sans fin de l'autre côté : un seul bout, c'est une demi-droite ! Un segment a deux bouts. Et une droite n'en a aucun."
+        },
+        {
+          "t": "01:31",
+          "question": "Un câble est tendu entre les poteaux M et N, et il s'arrête à chaque poteau. Comment l'écrire ?",
+          "choix": [
+            "(MN)",
+            "[MN)",
+            "[MN]"
+          ],
+          "reponse": 2,
+          "explication": "Le câble s'arrête en M et en N : deux bouts, deux crochets. C'est le segment [MN] ! A écrit une droite, sans fin des deux côtés. Et B écrit une demi-droite, sans fin d'un seul côté."
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-droite-segment-short",
+      "pas_avant": "2028-11-04",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-droite-segment",
+      "fichier": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-short.mp4",
+      "miniature": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-short-miniature.png",
+      "titre": "La taupe : droite, segment, demi-droite — CM1 #Shorts",
+      "accroche": "Voici la taupe, la reine des tunnels ! Elle creuse tout droit, d'un trou à l'autre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un rayon part du soleil, et file dans l'espace, sans fin. Segment, demi-droite ou droite ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm1",
+      "tags": [
+        "droite",
+        "segment",
+        "demi-droite",
+        "notation",
+        "crochets",
+        "parenthèses",
+        "technicien lumière",
+        "concert",
+        "laser",
+        "taupe",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici la taupe, la reine des tunnels ! Elle creuse tout droit, d'un trou à l'autre. Le tunnel de la taupe, bien droit, commence au trou A et s'arrête au trou B. À quoi ressemble-t-il ?",
+          "choix": [
+            "Un segment",
+            "Une droite",
+            "Une demi-droite"
+          ],
+          "reponse": 0,
+          "explication": "Un début, une fin : deux bouts, c'est un segment ! Une droite ne s'arrête jamais : pauvre taupe ! Et une demi-droite continue sans fin d'un côté."
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-paralleles",
+      "pas_avant": "2028-11-05",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_parallele",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-paysage-miniature.png",
+      "titre": "Les sillons de la conductrice de tracteur : droites parallèles — Ti Margo — épisode 78 · Maths CM1",
+      "accroche": "Mathilde est conductrice de tracteur : elle prépare la terre avant de semer. Derrière elle, les mouettes se régalent ! Et ses sillons doivent être parfaits.\n\nDans cette vidéo :\n• deux droites parallèles ne se coupent jamais, même prolongées très loin\n• je vérifie : l'écart est le même partout, au début, au milieu et au bout\n• des droites penchées peuvent être parallèles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_parallele&display=simple\n\n🦎 Épisode 78 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sillons de la conductrice de tracteur"
+        ],
+        [
+          "00:14",
+          "Le même écart : 2 carreaux"
+        ],
+        [
+          "00:27",
+          "Elles ne se coupent jamais"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droites parallèles",
+        "écart",
+        "prolonger",
+        "conductrice de tracteur",
+        "tracteur",
+        "sillons",
+        "mouettes",
+        "ski nautique",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Deux sillons ne se touchent pas sur le dessin : 3 carreaux d'écart au début, un seul au bout. Ces deux droites sont-elles parallèles ?",
+          "choix": [
+            "Oui, elles ne se touchent pas",
+            "Non, l'écart change",
+            "Non, elles sont penchées"
+          ],
+          "reponse": 1,
+          "explication": "L'écart change : si je les prolonge, elles se coupent plus loin ! A regarde seulement le dessin, sans prolonger. Et C se trompe : deux droites penchées peuvent être parallèles."
+        },
+        {
+          "t": "01:29",
+          "question": "Où vois-tu deux droites parallèles ?",
+          "choix": [
+            "Les deux montants d'une échelle",
+            "Les lames de ciseaux ouverts",
+            "Les deux bords d'un coin de cahier"
+          ],
+          "reponse": 0,
+          "explication": "Les montants d'une échelle gardent le même écart, de bas en haut : ils sont parallèles ! Les lames des ciseaux se croisent. Et les bords du cahier se coupent au coin."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-paralleles-short",
+      "pas_avant": "2028-11-05",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_parallele",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-paralleles",
+      "fichier": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-short.mp4",
+      "miniature": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-short-miniature.png",
+      "titre": "Le ski nautique : droites parallèles — CM1 #Shorts",
+      "accroche": "Je fais du ski nautique ! Derrière moi, mes deux skis laissent deux traces bien droites.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cherche deux droites parallèles autour de toi. Qu'as-tu trouvé ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_parallele&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm1",
+      "tags": [
+        "droites parallèles",
+        "écart",
+        "prolonger",
+        "conductrice de tracteur",
+        "tracteur",
+        "sillons",
+        "mouettes",
+        "ski nautique",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je fais du ski nautique ! Derrière moi, mes deux skis laissent deux traces bien droites. L'écart entre mes deux traces est de 40 cm, partout. Vont-elles se croiser plus loin ?",
+          "choix": [
+            "Oui, si elles sont très longues",
+            "Oui, elles sont penchées",
+            "Non, l'écart ne change pas"
+          ],
+          "reponse": 2,
+          "explication": "L'écart reste de 40 cm : elles sont parallèles, et ne se croisent jamais ! A croit qu'elles finiront par se toucher. Et B regarde si elles sont penchées : ça ne change rien !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-perpendiculaires",
+      "pas_avant": "2028-11-06",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_perpendiculaire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-paysage-miniature.png",
+      "titre": "Les tableaux de l'accrocheur de musée : droites perpendiculaires — Ti Margo — épisode 79 · Maths CM1",
+      "accroche": "Gaspard accroche les tableaux dans un musée. Il porte des gants pour ne pas les abîmer, et il ne se sépare jamais de son équerre !\n\nDans cette vidéo :\n• deux droites perpendiculaires se coupent en faisant un angle droit, codé par un petit carré\n• je vérifie avec l'équerre : son coin doit rentrer parfaitement\n• elles peuvent être penchées ; et parfois, il faut les prolonger pour les voir se couper\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple\n\n🦎 Épisode 79 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tableaux de l'accrocheur de musée"
+        ],
+        [
+          "00:11",
+          "L'équerre rentre : un angle droit"
+        ],
+        [
+          "00:27",
+          "Elles se coupent, sans angle droit"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "droites perpendiculaires",
+        "angle droit",
+        "équerre",
+        "coder un angle droit",
+        "accrocheur de musée",
+        "musée",
+        "tableaux",
+        "trottinette",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Deux barres penchées se croisent, avec un petit carré au croisement. Sont-elles perpendiculaires ?",
+          "choix": [
+            "Non, elles sont penchées",
+            "Non, aucune n'est verticale",
+            "Oui, elles font un angle droit"
+          ],
+          "reponse": 2,
+          "explication": "Le petit carré montre un angle droit : elles sont perpendiculaires, même penchées ! A et B regardent la position des barres. Mais ce qui compte, c'est l'angle !"
+        },
+        {
+          "t": "01:31",
+          "question": "Deux fils ne se touchent pas. L'un monte tout droit, l'autre suit une ligne horizontale du quadrillage. Sont-ils sur des droites perpendiculaires ?",
+          "choix": [
+            "Oui, prolongés, ils font un angle droit",
+            "Non, ils ne se touchent pas",
+            "Non, ils sont parallèles"
+          ],
+          "reponse": 0,
+          "explication": "Je prolonge les deux fils : ils se croisent en angle droit ! B oublie qu'une droite continue sans fin. Et C se trompe : des droites parallèles ne se couperaient jamais."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-perpendiculaires-short",
+      "pas_avant": "2028-11-06",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_perpendiculaire",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-perpendiculaires",
+      "fichier": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-short.mp4",
+      "miniature": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-short-miniature.png",
+      "titre": "La trottinette : droites perpendiculaires — CM1 #Shorts",
+      "accroche": "Le guidon de ma trottinette est tout tordu ! Il doit être bien perpendiculaire à la barre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cherche deux droites perpendiculaires chez toi. Qu'as-tu trouvé ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm1",
+      "tags": [
+        "droites perpendiculaires",
+        "angle droit",
+        "équerre",
+        "coder un angle droit",
+        "accrocheur de musée",
+        "musée",
+        "tableaux",
+        "trottinette",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Le guidon de ma trottinette est tout tordu ! Il doit être bien perpendiculaire à la barre. Quel outil me permet de vérifier l'angle droit ?",
+          "choix": [
+            "La règle",
+            "L'équerre",
+            "Le compas"
+          ],
+          "reponse": 1,
+          "explication": "L'équerre a un angle droit : si elle rentre bien dans le coin, c'est gagné ! La règle mesure des longueurs. Et le compas trace des cercles."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-tracer-droites",
+      "pas_avant": "2028-11-07",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_tracer",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-paysage-miniature.png",
+      "titre": "Les lignes de la traceuse de terrains : tracer à l'équerre — Ti Margo — épisode 80 · Maths CM1",
+      "accroche": "Camille trace les lignes des terrains de sport. Avec sa machine à peinture, pas le droit de se tromper : elle prépare tout sur un plan, à la règle et à l'équerre.\n\nDans cette vidéo :\n• je pose un côté de l'angle droit de l'équerre le long de la droite\n• je fais glisser l'équerre jusqu'au point, je trace, et je code l'angle droit\n• pour une parallèle à 3 cm : deux perpendiculaires, une marque à 3 cm sur chacune, et je relie les deux marques\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_tracer&display=simple\n\n🦎 Épisode 80 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les lignes de la traceuse de terrains"
+        ],
+        [
+          "00:13",
+          "1. Je pose l'équerre"
+        ],
+        [
+          "00:25",
+          "2. Je glisse, 3. je trace"
+        ],
+        [
+          "00:35",
+          "Une parallèle à 3 cm"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer une perpendiculaire",
+        "tracer une parallèle",
+        "équerre",
+        "règle",
+        "coder un angle droit",
+        "traceuse de terrains",
+        "terrain de sport",
+        "hérisson",
+        "corbeau",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Pour tracer la perpendiculaire à une droite d, passant par un point P, que fait Camille en premier ?",
+          "choix": [
+            "Poser l'équerre le long de la droite",
+            "Coder l'angle droit",
+            "Tracer à main levée"
+          ],
+          "reponse": 0,
+          "explication": "D'abord, un côté de l'angle droit bien collé à la droite. B code l'angle droit avant de l'avoir tracé : c'est pour la fin ! Et C trace à main levée : la ligne sera toute tordue."
+        },
+        {
+          "t": "01:31",
+          "question": "On veut la perpendiculaire à la droite d, passant par P. Un stagiaire trace une ligne rouge, avec un petit carré sur d ; le point P est juste à côté de la ligne. Est-ce juste ?",
+          "choix": [
+            "Oui, il est juste",
+            "Non, l'angle n'est pas droit",
+            "Non, il ne passe pas par P"
+          ],
+          "reponse": 2,
+          "explication": "L'angle est bien droit, mais la ligne passe à côté du point P ! Il fallait glisser l'équerre un peu plus loin. A oublie une des deux consignes. Et B n'a pas vérifié avec l'équerre !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-tracer-droites-short",
+      "pas_avant": "2028-11-07",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_tracer",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-tracer-droites",
+      "fichier": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-short.mp4",
+      "miniature": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-short-miniature.png",
+      "titre": "Le corbeau malin : tracer à l'équerre — CM1 #Shorts",
+      "accroche": "Mon corbeau veut m'aider à tracer deux droites parallèles. Il a déjà fait une marque !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien faut-il de marques, au minimum, pour tracer une droite à la règle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_tracer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm1",
+      "tags": [
+        "tracer une perpendiculaire",
+        "tracer une parallèle",
+        "équerre",
+        "règle",
+        "coder un angle droit",
+        "traceuse de terrains",
+        "terrain de sport",
+        "hérisson",
+        "corbeau",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon corbeau veut m'aider à tracer deux droites parallèles. Il a déjà fait une marque ! Il a mis une marque à 4 cm de la droite. À quelle distance mettre l'autre marque, pour tracer une parallèle ?",
+          "choix": [
+            "8 cm",
+            "4 cm",
+            "6 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le même écart des deux côtés : 4 cm ! Avec A, il double : 8 = 2 × 4. Avec C, il grandit de 2 cm. Dans les deux cas, la ligne s'écarte : elle n'est pas parallèle !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-droites-defi",
+      "pas_avant": "2028-11-08",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-paysage-miniature.png",
+      "titre": "Les rues de l'urbaniste : un défi sur les droites — Ti Margo — épisode 81 · Maths CM1",
+      "accroche": "Kenza est urbaniste : elle dessine les rues, les parcs et les places d'une ville, pour que tout le monde circule bien. Même les canards de l'étang !\n\nDans cette vidéo :\n• je me demande d'abord si les droites se coupent : jamais ? elles sont parallèles\n• si elles se coupent en angle droit, elles sont perpendiculaires\n• et parfois, ni l'un ni l'autre : elles se coupent en biais\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_defi&display=simple\n\n🦎 Épisode 81 de Ti Margo d'EleveAI en CM1, série « Le périmètre, les données, les solides et les droites ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rues de l'urbaniste"
+        ],
+        [
+          "00:12",
+          "Perpendiculaires : un angle droit"
+        ],
+        [
+          "00:23",
+          "Parallèles : le même écart"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi sur les droites",
+        "parallèles",
+        "perpendiculaires",
+        "ni l'un ni l'autre",
+        "urbaniste",
+        "plan de ville",
+        "rues",
+        "horloge",
+        "origami",
+        "grue en papier",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "La rue des Lilas est perpendiculaire à l'avenue. La rue des Roses aussi. Comment sont ces deux rues, l'une par rapport à l'autre ?",
+          "choix": [
+            "Perpendiculaires",
+            "Parallèles",
+            "Ni l'un ni l'autre"
+          ],
+          "reponse": 1,
+          "explication": "Elles montent toutes les deux tout droit depuis l'avenue : l'écart ne change jamais. Elles sont parallèles ! A confond : elles sont perpendiculaires à l'avenue, pas entre elles. Et C ne vérifie pas l'écart."
+        },
+        {
+          "t": "01:33",
+          "question": "Sur la place, une grande horloge. À quelle heure ses deux aiguilles ne sont-elles pas perpendiculaires ?",
+          "choix": [
+            "À 3 h",
+            "À 9 h",
+            "À 2 h"
+          ],
+          "reponse": 2,
+          "explication": "À 3 h et à 9 h, l'équerre rentre pile entre les aiguilles : un angle droit. À 2 h, elle ne rentre pas : les aiguilles ne sont pas perpendiculaires !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-sd-cm1-droites-defi-short",
+      "pas_avant": "2028-11-08",
+      "notionId": "droite",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "droite_defi",
+      "type": "short",
+      "renvoie_vers": "margo-sd-cm1-droites-defi",
+      "fichier": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-short-miniature.png",
+      "titre": "La grue en papier : un défi sur les droites — CM1 #Shorts",
+      "accroche": "Je plie une grue en papier. Je plie d'abord la feuille en deux. Puis je replie ce pli exactement sur lui-même !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : deux lignes voisines de ton cahier : parallèles ou perpendiculaires ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #cm1",
+      "tags": [
+        "défi sur les droites",
+        "parallèles",
+        "perpendiculaires",
+        "ni l'un ni l'autre",
+        "urbaniste",
+        "plan de ville",
+        "rues",
+        "horloge",
+        "origami",
+        "grue en papier",
+        "droites",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Je plie une grue en papier. Je plie d'abord la feuille en deux. Puis je replie ce pli exactement sur lui-même ! Je déplie la feuille. Mes deux plis se croisent. Comment sont-ils ?",
+          "choix": [
+            "Perpendiculaires",
+            "Parallèles",
+            "Ni l'un ni l'autre"
+          ],
+          "reponse": 0,
+          "explication": "Autour du croisement, les 4 angles sont pareils : 4 angles droits ! Les plis sont perpendiculaires. B se trompe : des parallèles ne se croisent pas. Et C n'a pas essayé l'équerre !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

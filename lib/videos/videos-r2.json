@@ -32487,5 +32487,221 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_continuer&display=simple"
+ },
+ "margo-sd-cm1-perimetre": {
+  "fichier": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-paysage-miniature.vignette.webp",
+  "titre": "Le parcours de l'éducatrice de chiens : comprendre le périmètre — Ti Margo — épisode 70 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=perimetre&microId=perimetre_comprendre&display=simple"
+ },
+ "margo-sd-cm1-perimetre-short": {
+  "fichier": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-short.mp4",
+  "poster": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/70-cm1-perimetre/eleveai-maths-margo-sd-cm1-perimetre-short-miniature.vignette.webp",
+  "titre": "Les cochons d'Inde : comprendre le périmètre — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=perimetre&microId=perimetre_comprendre&display=simple"
+ },
+ "margo-sd-cm1-lire-courbe": {
+  "fichier": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-paysage-miniature.vignette.webp",
+  "titre": "Le vautour de l'ornithologue : lire une courbe — Ti Margo — épisode 71 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_courbe_lire&display=simple"
+ },
+ "margo-sd-cm1-lire-courbe-short": {
+  "fichier": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-short.mp4",
+  "poster": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/71-cm1-lire-courbe/eleveai-maths-margo-sd-cm1-lire-courbe-short-miniature.vignette.webp",
+  "titre": "Le lézard au soleil : lire une courbe — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_courbe_lire&display=simple"
+ },
+ "margo-sd-cm1-nuage-de-points": {
+  "fichier": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-paysage-miniature.vignette.webp",
+  "titre": "Les chiots de l'éleveur de chiens : lire un nuage de points — Ti Margo — épisode 72 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_nuage_points&display=simple"
+ },
+ "margo-sd-cm1-nuage-de-points-short": {
+  "fichier": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-short.mp4",
+  "poster": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/72-cm1-nuage-de-points/eleveai-maths-margo-sd-cm1-nuage-de-points-short-miniature.vignette.webp",
+  "titre": "La pêche : lire un nuage de points — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=graphique&microId=graphique_nuage_points&display=simple"
+ },
+ "margo-sd-cm1-issues": {
+  "fichier": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-paysage-miniature.vignette.webp",
+  "titre": "Les dés de l'inventrice de jeux : trouver toutes les issues — Ti Margo — épisode 73 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probabilite&microId=probabilite_issues&display=simple"
+ },
+ "margo-sd-cm1-issues-short": {
+  "fichier": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-short.mp4",
+  "poster": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/73-cm1-issues/eleveai-maths-margo-sd-cm1-issues-short-miniature.vignette.webp",
+  "titre": "Le hamster : trouver toutes les issues — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=probabilite&microId=probabilite_issues&display=simple"
+ },
+ "margo-sd-cm1-reconnaitre-solides": {
+  "fichier": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-paysage-miniature.vignette.webp",
+  "titre": "Les bougies de la fabricante de bougies : les solides usuels — Ti Margo — épisode 74 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_reconnaitre&display=simple"
+ },
+ "margo-sd-cm1-reconnaitre-solides-short": {
+  "fichier": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-short.mp4",
+  "poster": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/74-cm1-reconnaitre-solides/eleveai-maths-margo-sd-cm1-reconnaitre-solides-short-miniature.vignette.webp",
+  "titre": "La cabane du chat : les solides usuels — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_reconnaitre&display=simple"
+ },
+ "margo-sd-cm1-sommets-aretes-faces": {
+  "fichier": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-paysage-miniature.vignette.webp",
+  "titre": "Les terrariums du fabricant de terrariums : arêtes et sommets — Ti Margo — épisode 75 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_sommet_arete_face&display=simple"
+ },
+ "margo-sd-cm1-sommets-aretes-faces-short": {
+  "fichier": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-short.mp4",
+  "poster": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/75-cm1-sommets-aretes-faces/eleveai-maths-margo-sd-cm1-sommets-aretes-faces-short-miniature.vignette.webp",
+  "titre": "Le chaton et le carton : arêtes et sommets — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_sommet_arete_face&display=simple"
+ },
+ "margo-sd-cm1-faces-solide": {
+  "fichier": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-paysage-miniature.vignette.webp",
+  "titre": "Les nichoirs du bricoleur de nichoirs : les faces d'un solide — Ti Margo — épisode 76 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_face&display=simple"
+ },
+ "margo-sd-cm1-faces-solide-short": {
+  "fichier": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-short.mp4",
+  "poster": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/76-cm1-faces-solide/eleveai-maths-margo-sd-cm1-faces-solide-short-miniature.vignette.webp",
+  "titre": "La niche : les faces d'un solide — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=solide&microId=solide_face&display=simple"
+ },
+ "margo-sd-cm1-droite-segment": {
+  "fichier": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-paysage-miniature.vignette.webp",
+  "titre": "Les rayons du technicien lumière : droite, segment, demi-droite — Ti Margo — épisode 77 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple"
+ },
+ "margo-sd-cm1-droite-segment-short": {
+  "fichier": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-short.mp4",
+  "poster": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/77-cm1-droite-segment/eleveai-maths-margo-sd-cm1-droite-segment-short-miniature.vignette.webp",
+  "titre": "La taupe : droite, segment, demi-droite — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_reconnaitre&display=simple"
+ },
+ "margo-sd-cm1-paralleles": {
+  "fichier": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-paysage-miniature.vignette.webp",
+  "titre": "Les sillons de la conductrice de tracteur : droites parallèles — Ti Margo — épisode 78 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_parallele&display=simple"
+ },
+ "margo-sd-cm1-paralleles-short": {
+  "fichier": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-short.mp4",
+  "poster": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/78-cm1-paralleles/eleveai-maths-margo-sd-cm1-paralleles-short-miniature.vignette.webp",
+  "titre": "Le ski nautique : droites parallèles — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_parallele&display=simple"
+ },
+ "margo-sd-cm1-perpendiculaires": {
+  "fichier": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-paysage-miniature.vignette.webp",
+  "titre": "Les tableaux de l'accrocheur de musée : droites perpendiculaires — Ti Margo — épisode 79 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple"
+ },
+ "margo-sd-cm1-perpendiculaires-short": {
+  "fichier": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-short.mp4",
+  "poster": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/79-cm1-perpendiculaires/eleveai-maths-margo-sd-cm1-perpendiculaires-short-miniature.vignette.webp",
+  "titre": "La trottinette : droites perpendiculaires — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_perpendiculaire&display=simple"
+ },
+ "margo-sd-cm1-tracer-droites": {
+  "fichier": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-paysage-miniature.vignette.webp",
+  "titre": "Les lignes de la traceuse de terrains : tracer à l'équerre — Ti Margo — épisode 80 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_tracer&display=simple"
+ },
+ "margo-sd-cm1-tracer-droites-short": {
+  "fichier": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-short.mp4",
+  "poster": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/80-cm1-tracer-droites/eleveai-maths-margo-sd-cm1-tracer-droites-short-miniature.vignette.webp",
+  "titre": "Le corbeau malin : tracer à l'équerre — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_tracer&display=simple"
+ },
+ "margo-sd-cm1-droites-defi": {
+  "fichier": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-paysage-miniature.vignette.webp",
+  "titre": "Les rues de l'urbaniste : un défi sur les droites — Ti Margo — épisode 81 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_defi&display=simple"
+ },
+ "margo-sd-cm1-droites-defi-short": {
+  "fichier": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/81-cm1-droites-defi/eleveai-maths-margo-sd-cm1-droites-defi-short-miniature.vignette.webp",
+  "titre": "La grue en papier : un défi sur les droites — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=droite&microId=droite_defi&display=simple"
  }
 }

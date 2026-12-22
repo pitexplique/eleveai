@@ -13595,5 +13595,305 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-sd-cm1-perimetre-short": {
+    "question": [
+      "Un rectangle",
+      "de 6 m sur 2 m"
+    ],
+    "accroche": "COMBIEN DE BARRIÈRE ?",
+    "calcul": [
+      [
+        "12 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "16 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-lire-courbe-short": {
+    "question": [
+      "La pierre du lézard,",
+      "entre 12 h et 14 h"
+    ],
+    "accroche": "QUE FAIT LA COURBE ?",
+    "calcul": [
+      [
+        "Elle monte ?",
+        "jaune",
+        85
+      ],
+      [
+        "Elle reste plate ?",
+        "jaune",
+        85
+      ],
+      [
+        "Elle descend ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-nuage-de-points-short": {
+    "question": [
+      "En bas : la longueur,",
+      "à gauche : la masse"
+    ],
+    "accroche": "LE PLUS LOURD ?",
+    "calcul": [
+      [
+        "La carpe ?",
+        "jaune",
+        85
+      ],
+      [
+        "Le brochet ?",
+        "jaune",
+        85
+      ],
+      [
+        "La truite ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-issues-short": {
+    "question": [
+      "Le hamster a",
+      "des tunnels de couleur"
+    ],
+    "accroche": "TOUTES LES ISSUES ?",
+    "calcul": [
+      [
+        "3 couleurs ?",
+        "jaune",
+        85
+      ],
+      [
+        "5 couleurs ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 couleurs ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-reconnaitre-solides-short": {
+    "question": [
+      "Une pointe,",
+      "un fond carré"
+    ],
+    "accroche": "QUEL SOLIDE ?",
+    "calcul": [
+      [
+        "Un cône ?",
+        "jaune",
+        85
+      ],
+      [
+        "Une pyramide ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un pavé droit ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-sommets-aretes-faces-short": {
+    "question": [
+      "Une gommette",
+      "sur chaque coin"
+    ],
+    "accroche": "COMBIEN DE GOMMETTES ?",
+    "calcul": [
+      [
+        "8 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-faces-solide-short": {
+    "question": [
+      "Le toit de la niche,",
+      "avec son dessous"
+    ],
+    "accroche": "QUELLES FACES ?",
+    "calcul": [
+      [
+        "5 rectangles ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 triangles, 3 rectangles ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 triangles, 2 rectangles ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-droite-segment-short": {
+    "question": [
+      "Du trou A",
+      "au trou B"
+    ],
+    "accroche": "QUELLE LIGNE ?",
+    "calcul": [
+      [
+        "Un segment ?",
+        "jaune",
+        85
+      ],
+      [
+        "Une droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "Une demi-droite ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-paralleles-short": {
+    "question": [
+      "Le même écart :",
+      "40 cm partout"
+    ],
+    "accroche": "VONT-ELLES SE CROISER ?",
+    "calcul": [
+      [
+        "Oui, très loin ?",
+        "jaune",
+        85
+      ],
+      [
+        "Oui, penchées ?",
+        "jaune",
+        85
+      ],
+      [
+        "Non, jamais ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-perpendiculaires-short": {
+    "question": [
+      "Le guidon",
+      "et la barre"
+    ],
+    "accroche": "QUEL OUTIL ?",
+    "calcul": [
+      [
+        "La règle ?",
+        "jaune",
+        110
+      ],
+      [
+        "L'équerre ?",
+        "jaune",
+        110
+      ],
+      [
+        "Le compas ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-tracer-droites-short": {
+    "question": [
+      "Une marque à 4 cm :",
+      "et l'autre ?"
+    ],
+    "accroche": "À QUELLE DISTANCE ?",
+    "calcul": [
+      [
+        "8 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-sd-cm1-droites-defi-short": {
+    "question": [
+      "Un pli, puis le pli",
+      "replié sur lui-même"
+    ],
+    "accroche": "COMMENT SONT LES PLIS ?",
+    "calcul": [
+      [
+        "Perpendiculaires ?",
+        "jaune",
+        85
+      ],
+      [
+        "Parallèles ?",
+        "jaune",
+        85
+      ],
+      [
+        "Ni l'un ni l'autre ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
