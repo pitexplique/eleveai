@@ -140,14 +140,15 @@ FILMS['angle-droit']=function(outils){
       apprisAs83P(c,T,2,-30,390,['je vérifie avec l’équerre'],tA2,{taille:62});
       apprisAs83P(c,T,3,-30,520,['je le code avec','un petit carré'],tA3,{taille:62,coul:'#ffd43b'});
       if(T>=tA1+.3){ const z=Math.min(1,zoom(T,tA1+.3,.4)); c.save(); c.translate(900,300); c.scale(z,z); feuilleAs83P(c,[-90,0],0,230,170); c.restore(); }
-      if(T>=tA3+.3){ const S=[820,640]; angleFA(c,S,0,90,{L:190,coul:B,lw:9,u:Math.min(1,(T-tA3-.3)/.4)}); codeFA(c,S,[820,500],[960,640],{t:56,u:(T-tA3-.9)/.5}); } }
+      if(T>=tA2+.3) equerreFA(c,960,452,{a:0,sens:1,L1:150,L2:100,z:Math.min(1,zoom(T,tA2+.3,.4))});
+      if(T>=tA3+.3){ const S=[820,640]; angleFA(c,S,0,90,{L:150,coul:B,lw:9,u:Math.min(1,(T-tA3-.3)/.4)}); codeFA(c,S,[820,500],[960,640],{t:50,u:(T-tA3-.9)/.5}); } }
     else if(T>=rep2){ /* la loupe sur le trou */
       const S=[0,410], k=.62, zl=Math.min(1,zoom(T,rep2,.5)), lu=T>=eTr?.6+.4*Math.sin((T-eTr)*6):0;
       coinEqAs83P(c,S,k,lu);
-      if(zl>0){ const Lx=330, Ly=190, Rl=125*zl, m=2.4, C=[S[0]-15,S[1]-240];
+      if(zl>0){ const Lx=330, Ly=178, Rl=112*zl, m=2.4, C=[S[0]-15,S[1]-240];
         c.save(); c.beginPath(); c.arc(Lx,Ly,Rl,0,7); c.clip(); c.fillStyle='#1f3b2c'; c.fillRect(Lx-Rl,Ly-Rl,2*Rl,2*Rl); c.translate(Lx,Ly); c.scale(m,m); c.translate(-C[0],-C[1]); coinEqAs83P(c,S,k,lu); c.restore();
         c.save(); c.strokeStyle='#5c3d1e'; c.lineWidth=18; c.lineCap='round'; c.beginPath(); c.moveTo(Lx+Rl*.72,Ly-Rl*.72); c.lineTo(Lx+Rl*1.2,Ly-Rl*1.2); c.stroke(); c.strokeStyle='#495057'; c.lineWidth=12; c.beginPath(); c.arc(Lx,Ly,Rl,0,7); c.stroke(); c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=5; c.beginPath(); c.arc(Lx,Ly,Rl-14,Math.PI*1.1,Math.PI*1.45); c.stroke(); c.restore(); }
-      if(T<eDr) et(c,T,eTr,`un trou${NBSP}!`,355,365,52,ROSE); else if(T<ePas) et(c,T,eDr,`pas droit${NBSP}!`,355,365,52,ROSE); else et(c,T,ePas,`pas droit${NBSP}!`,355,365,52,ROSE,1);
+      if(T<eDr) et(c,T,eTr,`un trou${NBSP}!`,370,350,48,ROSE); else if(T<ePas) et(c,T,eDr,'pas droit',370,350,48,ROSE); else et(c,T,ePas,'pas droit',370,350,48,ROSE,1);
       piegeTA(c,T,'A',-54,500,['l’œil se trompe'],eA,eFa,eYe+.3,{taille:50}); piegeTA(c,T,'B',-54,630,['il faut toucher','les deux côtés'],eB,eOu,eCo+.3,{taille:50}); }
     else if(T>=q2){ /* l'équerre dans un coin un peu trop ouvert */
       coinEqAs83P(c,[40,640],1); marceauAs83P(c,440,708,.55,{brasG:[[-100,-300],[-170,-330]]});
@@ -171,7 +172,7 @@ FILMS['angle-droit']=function(outils){
       if(T>q1-.06){} else if(T<vTo) et(c,T,vCou,'je couche l’étagère',520,56,54,BLEU); else if(T<vRe) et(c,T,vTo,'le petit carré tourne avec elle',520,56,54,ORANGE); else et(c,T,vRe,'il reste un angle droit',520,56,56,VERT,1); }
     else if(T>=l2){ /* une autre étagère : la feuille laisse un trou */
       const S=[350,500], aP=-10, d=[Math.cos(radAs83P(aP)),-Math.sin(radAs83P(aP))];
-      coinAs83P(c,S,aP,90,640,500,50);
+      coinAs83P(c,S,aP,90,640,440,50);
       const g=eaAs83P((T-uGl)/1.2)*90; [[400,'#e03131',96],[436,'#1c7ed6',110],[476,'#2f9e44',90]].forEach(([dd,co,h])=>{ c.save(); c.translate(S[0]+d[0]*(dd+g),S[1]+d[1]*(dd+g)); c.rotate(-radAs83P(aP)); c.fillStyle=co; c.strokeStyle='rgba(0,0,0,.4)'; c.lineWidth=2; c.beginPath(); c.rect(0,-h,30,h); c.fill(); c.stroke(); c.restore(); });
       if(T>=uAn) angleFA(c,S,aP,90,{L:1,coul:'rgba(0,0,0,0)',arc:Math.min(1,(T-uAn)/.5),r:110,sommet:false});
       const p=eaAs83P((T-l2)/(uFe+.3-l2)); feuilleAs83P(c,[S[0]+240*(1-p),S[1]-200*(1-p)],0,380,280);
@@ -182,11 +183,11 @@ FILMS['angle-droit']=function(outils){
       const S=[350,500]; coinAs83P(c,S,0,90,720,460,50);
       if(T>=tMo){ const l=T<tPl?.5+.4*Math.sin((T-tMo)*7):0; if(l>0){ c.fillStyle=`rgba(255,212,59,${l*.5})`; c.fillRect(296,30,58,480); } et(c,T,tMo,'le montant',110,200,54,BLEU); }
       if(T>=tPl){ const l=T<tAn?.5+.4*Math.sin((T-tPl)*7):0; if(l>0){ c.fillStyle=`rgba(255,212,59,${l*.5})`; c.fillRect(346,496,728,58); } et(c,T,tPl,'la planche',720,615,54,BLEU); }
-      if(T>=tAn) angleFA(c,S,0,90,{L:1,coul:'rgba(0,0,0,0)',arc:Math.min(1,(T-tAn)/.5),r:110,sommet:false});
+      if(T>=tAn&&T<tGl) angleFA(c,S,0,90,{L:1,coul:'rgba(0,0,0,0)',r:110,sommet:false,lueur:.5+.4*Math.sin((T-tAn)*6)});
       if(T>=tAn&&T<tGl) et(c,T,tAn,'un angle',620,360,56,ORANGE);
       if(T>=tGl){ const p=eaAs83P((T-tGl)/(tPile-.15-tGl)), al=T<tMon?1:1-.7*Math.min(1,(T-tMon)/.6); feuilleAs83P(c,[S[0]+260*(1-p),S[1]-200*(1-p)],0,380,280,al); }
-      if(T>=tCa){ codeFA(c,S,[350,300],[600,500],{t:60,u:(T-tCa)/.4}); et(c,T,tCa+.2,'un petit carré',620,380,54,ROSE); }
-      if(T<tDr) et(c,T,tPile,`ça rentre pile${NBSP}!`,720,80,56,ORANGE); else et(c,T,tDr,`un angle droit${NBSP}!`,720,80,58,VERT,1); }
+      if(T>=tCa){ codeFA(c,S,[350,300],[600,500],{t:60,u:(T-tCa)/.4,lueur:1}); }
+      if(T<tDr) et(c,T,tPile,`ça rentre pile${NBSP}!`,720,80,56,ORANGE); else if(T<tCa) et(c,T,tDr,`un angle droit${NBSP}!`,720,80,58,VERT,1); else et(c,T,tCa,'un petit carré',720,80,58,ROSE,1); }
     else { /* l'accroche : la librairie */
       librairieAs83P(c); cartonAs83P(c,315,708,120,96); cartonAs83P(c,305,612,96,80);
       const pen=T>=tPen&&T<tVer?-.045*Math.sin(Math.PI*Math.min(1,(T-tPen)/(tVer-tPen))):0;

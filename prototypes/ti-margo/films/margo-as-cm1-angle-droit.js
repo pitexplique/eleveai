@@ -14,7 +14,7 @@ const eaAs83=u=>u<=0?0:u>=1?1:u*u*(3-2*u), radAs83=d=>d*Math.PI/180;
 function margoAssiseAs83(c,T,x,y,s,dos=90){ const V='#7cc242', VF='#2b8a3e', JA='#ffe066'; c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round';
   c.strokeStyle=V; c.lineWidth=20; c.beginPath(); c.moveTo(-60,26); c.quadraticCurveTo(-150,34,-196,22); c.stroke(); c.strokeStyle=VF; c.lineWidth=3; c.beginPath(); c.moveTo(-60,36); c.quadraticCurveTo(-150,44,-196,32); c.stroke();
   c.save(); c.rotate(radAs83(90-dos));
-  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.roundRect(-86,-196,86,226,[40,0,0,36]); c.fill(); c.stroke();
+  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.roundRect(-86,-196,86,206,[40,0,0,40]); c.fill(); c.stroke();
   c.fillStyle=JA; c.beginPath(); c.ellipse(-16,-92,12,62,0,0,7); c.fill();
   c.strokeStyle=VF; c.lineWidth=15; c.beginPath(); c.moveTo(-48,-160); c.lineTo(-40,-96); c.lineTo(-30,-44); c.stroke(); c.fillStyle=VF; c.beginPath(); c.arc(-30,-40,10,0,7); c.fill();
   c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(-22,-244,64,46,0,0,7); c.fill(); c.stroke();
@@ -24,11 +24,14 @@ function margoAssiseAs83(c,T,x,y,s,dos=90){ const V='#7cc242', VF='#2b8a3e', JA=
   c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.roundRect(-30,0,290,38,[0,18,18,18]); c.fill(); c.stroke();
   c.fillStyle=V; c.beginPath(); c.ellipse(266,-16,15,30,.15,0,7); c.fill(); c.stroke();
   c.restore(); }
-/* Le BOULEDOGUE assis, de face : museau écrasé, grosses bajoues, langue qui pend, rides sur le front ; (x, yBas), s (≈ 200 × 330 px à s = 1) */
+/* Le BOULEDOGUE assis qui IMITE Ti Margo : pattes arrière allongées devant lui (vers la droite), tête de face : museau écrasé, grosses bajoues, langue qui pend, rides ; (x, yBas), s (de −100 à +196 × s en largeur, 330 × s de haut) */
 function bouledogueAs83(c,T,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineJoin='round'; c.lineCap='round'; const F='#d4a373', FS='#7f5539', BL='#f8f1e7';
-  c.fillStyle=F; c.strokeStyle=FS; c.lineWidth=4; c.beginPath(); c.ellipse(0,-112,98,108,0,0,7); c.fill(); c.stroke();
-  c.fillStyle=BL; c.beginPath(); c.ellipse(0,-96,52,74,0,0,7); c.fill();
-  for(const sg of [-1,1]){ c.fillStyle=F; c.strokeStyle=FS; c.beginPath(); c.roundRect(sg*44-19,-80,38,78,14); c.fill(); c.stroke(); c.fillStyle=BL; c.beginPath(); c.ellipse(sg*44,-6,24,12,0,0,7); c.fill(); c.stroke(); }
+  c.fillStyle=F; c.strokeStyle=FS; c.lineWidth=4; c.beginPath(); c.ellipse(-84,-34,16,12,-.5,0,7); c.fill(); c.stroke();
+  c.fillStyle='#c4925e'; c.beginPath(); c.roundRect(-10,-44,176,40,20); c.fill(); c.stroke(); c.beginPath(); c.ellipse(170,-30,15,24,.15,0,7); c.fill(); c.stroke();
+  c.fillStyle=F; c.beginPath(); c.ellipse(-6,-112,84,104,0,0,7); c.fill(); c.stroke();
+  c.fillStyle=BL; c.beginPath(); c.ellipse(14,-98,46,70,0,0,7); c.fill();
+  c.fillStyle=F; c.beginPath(); c.roundRect(-4,-42,180,40,20); c.fill(); c.stroke(); c.fillStyle=BL; c.beginPath(); c.ellipse(180,-26,16,26,.15,0,7); c.fill(); c.stroke();
+  for(const dx of [30,62]){ c.fillStyle=F; c.beginPath(); c.roundRect(dx-15,-120,30,84,14); c.fill(); c.stroke(); c.fillStyle=BL; c.beginPath(); c.ellipse(dx+4,-44,20,10,0,0,7); c.fill(); c.stroke(); }
   for(const sg of [-1,1]){ c.fillStyle='#6f4518'; c.strokeStyle=FS; c.beginPath(); c.moveTo(sg*60,-310); c.quadraticCurveTo(sg*104,-322,sg*108,-282); c.quadraticCurveTo(sg*92,-290,sg*74,-282); c.closePath(); c.fill(); c.stroke(); }
   c.fillStyle=F; c.strokeStyle=FS; c.beginPath(); c.ellipse(0,-246,96,74,0,0,7); c.fill(); c.stroke();
   c.strokeStyle='#9c6644'; c.lineWidth=4; for(const [yy,w] of [[-296,34],[-284,46],[-272,30]]){ c.beginPath(); c.moveTo(-w,yy); c.quadraticCurveTo(0,yy-10,w,yy); c.stroke(); }
@@ -41,7 +44,7 @@ function bouledogueAs83(c,T,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,
 /* Le JARDIN du yoga : ciel, soleil, herbe, un arbre ; le TAPIS violet de x0 à x1, dessus à y */
 function jardinAs83(c,x0,x1,y,arbre=true){ c.fillStyle='#a5d8ff'; c.fillRect(-50,-50,1160,830); c.fillStyle='#ffe066'; c.beginPath(); c.arc(930,160,56,0,7); c.fill();
   c.fillStyle='#8ce99a'; c.fillRect(-50,360,1160,420); c.fillStyle='#69db7c'; for(let i=0;i<22;i++){ const a=(i*97)%1060, b=380+(i*53)%330; c.beginPath(); c.moveTo(a,b); c.lineTo(a+6,b-18); c.lineTo(a+12,b); c.closePath(); c.fill(); }
-  if(arbre){ c.fillStyle='#8a5a2b'; c.fillRect(56,170,30,200); c.fillStyle='#2f9e44'; for(const [a,b,r] of [[70,150,70],[20,200,52],[122,196,54]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); } }
+  if(arbre){ c.fillStyle='#8a5a2b'; c.fillRect(156,170,30,200); c.fillStyle='#2f9e44'; for(const [a,b,r] of [[170,150,70],[120,200,52],[222,196,54]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); } }
   c.fillStyle='#9775fa'; c.strokeStyle='#6741d9'; c.lineWidth=4; c.beginPath(); c.moveTo(x0+30,y); c.lineTo(x1+30,y); c.lineTo(x1-10,y+40); c.lineTo(x0-10,y+40); c.closePath(); c.fill(); c.stroke(); }
 
 FILMS['angle-droit']=function(outils){
@@ -73,7 +76,7 @@ FILMS['angle-droit']=function(outils){
   const dosT=T=>T<rPe?90:T<rEt?90-30*eaAs83((T-rPe)/.8):T<rPe2?60+30*eaAs83((T-rEt)/.5):90+30*eaAs83((T-rPe2)/.8);
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le yoga dans le jardin */
-      jardinAs83(c,170,1000,600); margoAssiseAs83(c,T,360,600,1.15,90); bouledogueAs83(c,T,850,640,.78);
+      jardinAs83(c,170,1000,600); margoAssiseAs83(c,T,360,600,1.15,90); bouledogueAs83(c,T,800,632,.78);
       if(T>=tAl&&T<tDos){ c.fillStyle=`rgba(255,212,59,${.35+.25*Math.sin((T-tAl)*7)})`; c.beginPath(); c.roundRect(326,592,320,62,20); c.fill(); }
       if(T>=tDr){ c.fillStyle=`rgba(255,212,59,${.35+.25*Math.sin((T-tDr)*7)})`; c.beginPath(); c.roundRect(252,365,116,240,20); c.fill(); }
       if(T<tAs) et(c,T,tYo,'le yoga',528,72,70,ROSE); else if(T<tAl) et(c,T,tAs,'je m’assois',528,72,70,BLEU); else if(T<tDr) et(c,T,tAl,'les jambes allongées',528,72,66,ORANGE); else et(c,T,tDr,'le dos bien droit',528,72,70,VERT,1); }
@@ -84,13 +87,13 @@ FILMS['angle-droit']=function(outils){
         c.strokeStyle='#ffc078'; c.beginPath(); c.moveTo(420,560); c.lineTo(660,560); c.moveTo(440,560); c.lineTo(440,680); c.moveTo(640,560); c.lineTo(640,680); c.stroke();
         c.strokeStyle='#faa2c1'; c.beginPath(); c.rect(740,520,170,150); c.stroke(); c.beginPath(); c.moveTo(770,520); c.lineTo(770,670); c.stroke(); c.restore(); } }
     else if(T>=rSi){ /* en avant, l'angle se ferme ; en arrière, il s'ouvre */
-      jardinAs83(c,60,640,640,false); c.fillStyle='rgba(31,59,44,.94)'; c.beginPath(); c.roundRect(18,124,640,214,26); c.fill(); const d=dosT(T), O=[250,640];
+      jardinAs83(c,60,640,640,false); const d=dosT(T), O=[250,640], tA=rPe-.2, tC=rPe2-.2; if(T>=tA){ c.fillStyle='rgba(31,59,44,.94)'; c.beginPath(); c.roundRect(18,124,640,214,26); c.fill(); }
       margoAssiseAs83(c,T,O[0],O[1],.95,d); angleFA(c,O,0,d,{L:1,coul:'rgba(0,0,0,0)',arc:1,r:96,coulArc:ORANGE,sommet:false});
-      bouledogueAs83(c,T,880,660,.66);
-      if(T<rEt) piegeTA(c,T,'A',80,230,['en avant :','plus petit'],rSi,rAv,rPt+.3,{taille:80,r:44,maxW:560}); else piegeTA(c,T,'C',80,230,['en arrière :','plus grand'],rEt,rAr,rGr+.3,{taille:80,r:44,maxW:560}); }
+      bouledogueAs83(c,T,820,660,.64);
+      if(T<tC) piegeTA(c,T,'A',80,230,['en avant :','plus petit'],tA,tA,rPt+.3,{taille:80,r:44,maxW:560}); else piegeTA(c,T,'C',80,230,['en arrière :','plus grand'],tC,tC,rGr+.3,{taille:80,r:44,maxW:560}); }
     else { /* la question, puis la réponse : l'équerre contre le dos et les jambes */
       jardinAs83(c,160,960,630,false); const O=[400,590];
-      bouledogueAs83(c,T,900,650,.72); margoAssiseAs83(c,T,O[0],O[1],1.4,90);
+      bouledogueAs83(c,T,880,646,.7); margoAssiseAs83(c,T,O[0],O[1],1.4,90);
       equerreFA(c,O[0],O[1],{a:0,sens:1,L1:300,L2:230,z:T>=tEq?Math.min(1,zoom(T,tEq,.4)):0});
       if(T>=rPile) codeFA(c,O,[O[0],O[1]-100],[O[0]+100,O[1]],{t:52,u:(T-rPile)/.4,lueur:T<rDr+1?1:0});
       if(T>=tMDos&&T<r) et(c,T,tMDos,'mon dos',148,360,56,BLEU);
