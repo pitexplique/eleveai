@@ -94,7 +94,7 @@ FILMS['date']=function(outils){
       forme(c,'#fff3bf','#f2c94c',4,d=>{ d.arc(700,140,52,0,2*PI); }); forme(c,mix('#4dabf7','#0b1638',nuit),null,0,ell(726,124,46)); c.restore(); }
     if(soleil){ const [sx,sy]=soleil; c.save(); c.shadowColor='#ffd43b'; c.shadowBlur=60; forme(c,'#ffd43b','#f08c00',5,ell(sx,sy,70)); c.restore();
       c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=10; c.lineCap='round'; for(let k=0;k<10;k++){ const a=k*PI/5; c.beginPath(); c.moveTo(sx+Math.cos(a)*92,sy+Math.sin(a)*92); c.lineTo(sx+Math.cos(a)*124,sy+Math.sin(a)*124); c.stroke(); } c.restore(); } }
-  function merDA(c){ const g=c.createLinearGradient(0,HZ,0,RAIL); g.addColorStop(0,'#1c7ed6'); g.addColorStop(1,'#4dabf7'); c.fillStyle=g; c.fillRect(0,HZ,1920,RAIL-HZ+40); }
+  function merDA(c){ const g=c.createLinearGradient(0,HZ,0,RAIL); g.addColorStop(0,'#1c7ed6'); g.addColorStop(1,'#4dabf7'); c.fillStyle=g; c.fillRect(0,HZ,1920,PONT-HZ+20); }
   function vaguesDA(c,T){ c.save(); c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=5; c.lineCap='round'; for(let k=0;k<14;k++){ const y=HZ+18+(k%4)*30, x=((k*263+T*(26+(k%3)*10))%2100)-90; c.beginPath(); c.moveTo(x,y); c.quadraticCurveTo(x+22,y-10,x+44,y); c.stroke(); } c.restore(); }
   /* le bastingage et le pont ; cab = [x0, x1, toit] ou null */
   function pontDA(c,cab=null,{bouee=true}={}){ c.fillStyle='#8a5530'; c.fillRect(0,RAIL,1920,16); c.strokeStyle='#4d2c12'; c.lineWidth=4; c.strokeRect(-4,RAIL,1928,16);
@@ -108,7 +108,7 @@ FILMS['date']=function(outils){
       if(bouee&&x1<1900){ const bx=x0+62, by=yt+(yb-yt)*.5; forme(c,'#ffffff','#495057',4,ell(bx,by,46)); c.save(); c.beginPath(); c.arc(bx,by,46,0,7); c.clip(); c.fillStyle='#e03131'; for(let k=0;k<4;k++){ c.beginPath(); c.moveTo(bx,by); c.arc(bx,by,48,k*PI/2-.35,k*PI/2+.35); c.closePath(); c.fill(); } c.restore(); forme(c,'#b5774a','#495057',4,ell(bx,by,22)); }
       const hx=x1-90, hy=yt+150; if(x1<1900){ forme(c,'#adb5bd','#495057',8,ell(hx,hy,46)); const gh=c.createLinearGradient(0,hy-40,0,hy+40); gh.addColorStop(0,'#a5d8ff'); gh.addColorStop(1,'#1c7ed6'); forme(c,gh,null,0,ell(hx,hy,36)); } } }
   /* deux mouettes dans le ciel */
-  function mouettesDA(c,T,y0=150){ c.save(); c.strokeStyle='#343a40'; c.lineWidth=6; c.lineCap='round'; for(const [x,y,p] of [[(T*40+200)%2100-100,y0,0],[(T*40+520)%2100-100,y0+60,1.7]]){ const b=8*Math.sin(T*6+p); c.beginPath(); c.moveTo(x-34,y-b); c.quadraticCurveTo(x-16,y-16-b,x,y); c.quadraticCurveTo(x+16,y-16-b,x+34,y-b); c.stroke(); } c.restore(); }
+  function mouettesDA(c,T,y0=300){ c.save(); c.strokeStyle='#343a40'; c.lineWidth=6; c.lineCap='round'; for(const [x,y,p] of [[(T*40+200)%2100-100,y0,0],[(T*40+520)%2100-100,y0+60,1.7]]){ const b=8*Math.sin(T*6+p); c.beginPath(); c.moveTo(x-34,y-b); c.quadraticCurveTo(x-16,y-16-b,x,y); c.quadraticCurveTo(x+16,y-16-b,x+34,y-b); c.stroke(); } c.restore(); }
   /* la barre (le gouvernail) : (cx, cy) le moyeu, R le rayon, a l'angle */
   function barreDA(c,cx,cy,R,a){ c.save(); c.lineCap='round'; c.lineJoin='round';
     forme(c,'#8a5530','#4d2c12',5,d=>{ d.moveTo(cx-26,cy); d.lineTo(cx-40,PONT+70); d.lineTo(cx+40,PONT+70); d.lineTo(cx+26,cy); d.closePath(); }); forme(c,'rgba(60,30,10,.25)',null,0,ell(cx,PONT+74,70,12));
@@ -264,7 +264,7 @@ FILMS['date']=function(outils){
     halo(c,.6+.4*Math.sin(T*4),()=>forme(c,'#ffd43b','#a86f00',4,boite(780,HZ-270,44,40,6))); forme(c,'#e03131','#7a1111',4,d=>{ d.moveTo(772,HZ-270); d.lineTo(802,HZ-300); d.lineTo(832,HZ-270); d.closePath(); });
     c.restore(); forme(c,'#adb5bd','#495057',4,boite(-10,HZ-6,1000,20,4)); c.restore(); }
   const JF={x:560,y:1004,s:1.02};
-  function portFin(c,T){ cielDA(c,0,[1250,170]); mouettesDA(c,T,120); MER(c); portDA(c,T,passe(T,tTerre-.15,tTerre+.8)); vaguesDA(c,T); PONT_F(c);
+  function portFin(c,T){ cielDA(c,0,[1250,170]); mouettesDA(c,T); MER(c); portDA(c,T,passe(T,tTerre-.15,tTerre+.8)); vaguesDA(c,T); PONT_F(c);
     const w=Math.sin(T*9)*24, main=[JF.x-150*JF.s+w*.4,JF.y-650*JF.s+Math.abs(w)*.3];
     judithDA(c,JF.x,JF.y,JF.s,T,{mains:[main,[JF.x+96*JF.s,JF.y-272*JF.s]],rit:.8}); }
 
