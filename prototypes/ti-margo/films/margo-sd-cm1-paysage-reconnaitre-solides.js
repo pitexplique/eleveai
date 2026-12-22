@@ -174,7 +174,7 @@ FILMS['reconnaitre-solides']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
-  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:44px!important;line-height:1.08;}'; document.head.append(s2); } /* « Un pavé droit, comme une brique » sur 2 lignes, « Une pyramide » sur 1 */
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:38px!important;line-height:1.08;}'; document.head.append(s2); } /* « Un pavé droit, comme une brique » sur 2 lignes, « Une pyramide » sur 1 */
   const lu=(T,t,d=.35)=>T<t?0:Math.min(1,(T-t)/d);
   const CUBE=paveSd74P(2,2,2), PAVE=paveSd74P(2.6,1.4,1.4), PYR=pyraSd74P(2,2.8), PYR3=pyraSd74P(2.2,3);
   const finTitre=m0('Violette')-.08, tFa=m0('fabrique'), tCi=m0('cire'), tCo=m0('couleur'), tMo=m0('moules'), tSo=m0('solides');
