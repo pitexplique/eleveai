@@ -1,5 +1,5 @@
 /* ============================================================
-   Série Ti Margo, algèbre CM1 (lot 6 de la fin du CM1) — PAYSAGE 54 : « Le refuge des chiens et des chats » (micro algebre_schema_barres), 22/12/2026.
+   Série Ti Margo, algèbre CM1 (lot 6 de la fin du CM1) — PAYSAGE 54 : « Les pensionnaires du refuge » (micro algebre_schema_barres), 22/12/2026.
    Voix (« Go voix lot 6 » du 22/12) : manim/voix/margo-al-cm1-schema-barres-paysage.json.
    Élodie, soigneuse au refuge. Le tout : 27 + 18 = 45 ; une partie : 62 − 35 = 27 ; comparer : 24 − 19 = 5.
    Q1 : 80 kg, 46 pour les chiens ; A 44, B 126, C 34 → C. Q2 : 38 chats, 15 chiens de plus ; A 53, B 15, C 23 → A.
@@ -156,7 +156,7 @@ FILMS['schema-barres']=function(outils){
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
 
   miniPaysageE(outils,d5+.5,'Le schéma<br>en barres');
-  return { clips,FIN,titre:"Le refuge des chiens et des chats",ceinture:0,finTitre,groupes,finClip:'07-abonne',
+  return { clips,FIN,titre:"Les pensionnaires du refuge",ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
