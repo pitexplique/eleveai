@@ -13120,5 +13120,205 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-al-cm1-egalite-short": {
+    "question": [
+      "À gauche : 3 × 4 kg",
+      "À droite : ?"
+    ],
+    "accroche": "QUE METTRE À DROITE ?",
+    "calcul": [
+      [
+        "8 + 4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 + 4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 + 4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-completer-egalite-short": {
+    "question": [
+      "À gauche : 9 + 7",
+      "À droite : 11 + ?"
+    ],
+    "accroche": "COMBIEN LE SOIR ?",
+    "calcul": [
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "27 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-nombre-inconnu-short": {
+    "question": [
+      "63 criquets",
+      "en 7 jours"
+    ],
+    "accroche": "COMBIEN PAR JOUR ?",
+    "calcul": [
+      [
+        "56 ?",
+        "jaune",
+        110
+      ],
+      [
+        "70 ?",
+        "jaune",
+        110
+      ],
+      [
+        "9 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-schema-barres-short": {
+    "question": [
+      "90 crottes",
+      "36 sur les pierres"
+    ],
+    "accroche": "COMBIEN DANS L'HERBE ?",
+    "calcul": [
+      [
+        "126 ?",
+        "jaune",
+        110
+      ],
+      [
+        "54 ?",
+        "jaune",
+        110
+      ],
+      [
+        "64 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-motif-short": {
+    "question": [
+      "Étapes 1, 2, 3 :",
+      "3 oies, 5 oies, 7 oies"
+    ],
+    "accroche": "ET À L'ÉTAPE 5 ?",
+    "calcul": [
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "11 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-relation-short": {
+    "question": [
+      "Petit : 2 ans, maman : 15 ans",
+      "Petit : 9 ans, maman : ?"
+    ],
+    "accroche": "QUEL ÂGE AURA LA MAMAN ?",
+    "calcul": [
+      [
+        "22 ans ?",
+        "jaune",
+        110
+      ],
+      [
+        "24 ans ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 ans ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-programme-calcul-short": {
+    "question": [
+      "Je pars de 8",
+      "Double, puis + 4"
+    ],
+    "accroche": "QUEL NOMBRE J'OBTIENS ?",
+    "calcul": [
+      [
+        "16 ?",
+        "jaune",
+        110
+      ],
+      [
+        "24 ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-al-cm1-algebre-defi-short": {
+    "question": [
+      "Le papa : 4 fois plus",
+      "45 feuilles en tout"
+    ],
+    "accroche": "COMBIEN POUR LE PETIT ?",
+    "calcul": [
+      [
+        "9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "41 ?",
+        "jaune",
+        110
+      ],
+      [
+        "36 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

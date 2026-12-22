@@ -32073,5 +32073,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_comparer&display=simple"
+ },
+ "margo-al-cm1-egalite": {
+  "fichier": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-paysage-miniature.vignette.webp",
+  "titre": "La perche de la funambule : comprendre une égalité — Ti Margo — épisode 51 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple"
+ },
+ "margo-al-cm1-egalite-short": {
+  "fichier": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-short.mp4",
+  "poster": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-short-miniature.vignette.webp",
+  "titre": "Le lama : comprendre une égalité — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple"
+ },
+ "margo-al-cm1-completer-egalite": {
+  "fichier": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-paysage-miniature.vignette.webp",
+  "titre": "Les rapaces de la fauconnière : compléter une égalité — Ti Margo — épisode 52 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple"
+ },
+ "margo-al-cm1-completer-egalite-short": {
+  "fichier": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-short.mp4",
+  "poster": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-short-miniature.vignette.webp",
+  "titre": "Les macareux : compléter une égalité — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple"
+ },
+ "margo-al-cm1-nombre-inconnu": {
+  "fichier": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-paysage-miniature.vignette.webp",
+  "titre": "Les chiens de la conductrice de traîneau : le nombre inconnu — Ti Margo — épisode 53 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple"
+ },
+ "margo-al-cm1-nombre-inconnu-short": {
+  "fichier": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-short.mp4",
+  "poster": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-short-miniature.vignette.webp",
+  "titre": "Le caméléon : le nombre inconnu — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple"
+ },
+ "margo-al-cm1-schema-barres": {
+  "fichier": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-paysage-miniature.vignette.webp",
+  "titre": "Les pensionnaires du refuge : le schéma en barres — Ti Margo — épisode 54 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple"
+ },
+ "margo-al-cm1-schema-barres-short": {
+  "fichier": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-short.mp4",
+  "poster": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-short-miniature.vignette.webp",
+  "titre": "Le wombat : le schéma en barres — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple"
+ },
+ "margo-al-cm1-motif": {
+  "fichier": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-paysage-miniature.vignette.webp",
+  "titre": "Les coraux du biologiste marin : poursuivre un motif — Ti Margo — épisode 55 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_motif&display=simple"
+ },
+ "margo-al-cm1-motif-short": {
+  "fichier": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-short.mp4",
+  "poster": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-short-miniature.vignette.webp",
+  "titre": "Le vol des oies : poursuivre un motif — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_motif&display=simple"
+ },
+ "margo-al-cm1-relation": {
+  "fichier": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-paysage-miniature.vignette.webp",
+  "titre": "Les calèches de la cochère : relier deux quantités — Ti Margo — épisode 56 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_relation&display=simple"
+ },
+ "margo-al-cm1-relation-short": {
+  "fichier": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-short.mp4",
+  "poster": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-short-miniature.vignette.webp",
+  "titre": "L'orang-outan et son petit : relier deux quantités — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_relation&display=simple"
+ },
+ "margo-al-cm1-programme-calcul": {
+  "fichier": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-paysage-miniature.vignette.webp",
+  "titre": "Les recettes du parfumeur : un programme de calcul — Ti Margo — épisode 57 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_programme_calcul&display=simple"
+ },
+ "margo-al-cm1-programme-calcul-short": {
+  "fichier": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-short.mp4",
+  "poster": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-short-miniature.vignette.webp",
+  "titre": "Le perroquet savant : un programme de calcul — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_programme_calcul&display=simple"
+ },
+ "margo-al-cm1-algebre-defi": {
+  "fichier": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-paysage-miniature.vignette.webp",
+  "titre": "Les os du paléontologue : un défi d'algèbre — Ti Margo — épisode 58 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_defi&display=simple"
+ },
+ "margo-al-cm1-algebre-defi-short": {
+  "fichier": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-short-miniature.vignette.webp",
+  "titre": "Les pandas roux : un défi d'algèbre — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_defi&display=simple"
  }
 }

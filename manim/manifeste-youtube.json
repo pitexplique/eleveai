@@ -197864,6 +197864,1162 @@
         "nature-ecologie",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-al-cm1-egalite",
+      "pas_avant": "2028-10-09",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_egalite",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-paysage-miniature.png",
+      "titre": "La perche de la funambule : comprendre une égalité — Ti Margo — épisode 51 · Maths CM1",
+      "accroche": "Inès est funambule : elle marche sur un fil, tout en haut du cirque. Pour garder l'équilibre, elle tient une longue perche. Et ses colombes adorent s'y poser !\n\nDans cette vidéo :\n• le signe = veut dire : autant des deux côtés\n• pour savoir si une égalité est vraie, je calcule chaque côté\n• même nombre des deux côtés : l'égalité est vraie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple\n\n🦎 Épisode 51 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La perche de la funambule"
+        ],
+        [
+          "00:14",
+          "Autant des deux côtés"
+        ],
+        [
+          "00:26",
+          "5 + 3 = 6 + 2"
+        ],
+        [
+          "00:37",
+          "6 × 4 = 30 − 6 : vrai ?"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "égalité",
+        "signe égal",
+        "autant des deux côtés",
+        "vérifier une égalité",
+        "funambule",
+        "cirque",
+        "colombes",
+        "lama",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Inès avance de 15 pas, puis de 9, et recule de 4. Elle écrit : 15 + 9 = 24 − 4 = 20. Est-ce bien écrit ?",
+          "choix": [
+            "Oui, le résultat est 20",
+            "Non, 15 + 9 ne vaut pas 24 − 4",
+            "Non, 20 est faux"
+          ],
+          "reponse": 1,
+          "explication": "15 + 9 = 24, puis 24 − 4 = 20. Mais 15 + 9 ne vaut pas 24 − 4 : il fallait écrire 2 égalités ! A regarde seulement le résultat. Et C se trompe : 20 est juste !"
+        },
+        {
+          "t": "01:44",
+          "question": "8 rangées de 5 spectateurs regardent Inès. Quelle égalité est vraie ?",
+          "choix": [
+            "8 × 5 = 40 + 5",
+            "8 × 5 = 8 + 5",
+            "8 × 5 = 50 − 10"
+          ],
+          "reponse": 2,
+          "explication": "8 × 5 = 40, et 50 − 10 = 40 aussi ! A écrit le résultat, puis continue : 40 + 5 = 45. Et B remplace la multiplication par une addition : 8 + 5 = 13 !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-egalite-short",
+      "pas_avant": "2028-10-09",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_egalite",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-egalite",
+      "fichier": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-short.mp4",
+      "miniature": "cm1/maths/ti-margo/51-cm1-egalite/eleveai-maths-margo-al-cm1-egalite-short-miniature.png",
+      "titre": "Le lama : comprendre une égalité — CM1 #Shorts",
+      "accroche": "Ce lama porte mes bagages. Il lui faut le même poids à gauche et à droite, sinon tout glisse !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : à gauche, 5 × 4 kilos. À droite, 10 kilos, plus combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_egalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "égalité",
+        "signe égal",
+        "autant des deux côtés",
+        "vérifier une égalité",
+        "funambule",
+        "cirque",
+        "colombes",
+        "lama",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ce lama porte mes bagages. Il lui faut le même poids à gauche et à droite, sinon tout glisse ! À gauche, 3 paquets de 4 kilos. Que faut-il mettre à droite ?",
+          "choix": [
+            "8 + 4",
+            "3 + 4",
+            "12 + 4"
+          ],
+          "reponse": 0,
+          "explication": "3 × 4 = 12 kilos, et 8 + 4 = 12 aussi ! B additionne : 3 + 4 = 7 kilos, trop léger. Et C ajoute encore 4 : 12 + 4 = 16 kilos, trop lourd !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-completer-egalite",
+      "pas_avant": "2028-10-10",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_completer_egalite",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-paysage-miniature.png",
+      "titre": "Les rapaces de la fauconnière : compléter une égalité — Ti Margo — épisode 52 · Maths CM1",
+      "accroche": "Anouk est fauconnière : elle apprend à des oiseaux, comme les faucons et les chouettes, à voler tout autour d'elle, puis à revenir se poser sur son gant.\n\nDans cette vidéo :\n• je calcule d'abord le côté complet\n• je cherche ce qui manque de l'autre côté\n• je vérifie : autant des deux côtés\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple\n\n🦎 Épisode 52 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les rapaces de la fauconnière"
+        ],
+        [
+          "00:12",
+          "55 plus combien, 90 ?"
+        ],
+        [
+          "00:29",
+          "6 fois combien, 54 ?"
+        ],
+        [
+          "00:40",
+          "Le côté complet d'abord"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter une égalité",
+        "nombre manquant",
+        "autant des deux côtés",
+        "signe égal",
+        "fauconnière",
+        "faucon",
+        "rapaces",
+        "macareux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Anouk prend 15 friandises dans son sac. Il en reste 40. Combien moins 15 égale 40 ?",
+          "choix": [
+            "40",
+            "25",
+            "55"
+          ],
+          "reponse": 2,
+          "explication": "Je remets les 15 friandises dans le sac : 40 + 15 = 55. Je vérifie : 55 − 15 = 40 ! A donne ce qui reste, pas le départ. Et B enlève encore 15 : 40 − 15 = 25 !"
+        },
+        {
+          "t": "01:43",
+          "question": "Autant de spectateurs dans les 2 tribunes : 28 + 12 égale 25 plus combien ?",
+          "choix": [
+            "15",
+            "65",
+            "40"
+          ],
+          "reponse": 0,
+          "explication": "À gauche : 28 + 12 = 40 spectateurs. Puis 40 − 25 = 15 ! B ajoute les 3 nombres. Et C écrit le résultat de gauche, sans regarder le 25 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-completer-egalite-short",
+      "pas_avant": "2028-10-10",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_completer_egalite",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-completer-egalite",
+      "fichier": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-short.mp4",
+      "miniature": "cm1/maths/ti-margo/52-cm1-completer-egalite/eleveai-maths-margo-al-cm1-completer-egalite-short-miniature.png",
+      "titre": "Les macareux : compléter une égalité — CM1 #Shorts",
+      "accroche": "Voici des macareux ! Ils portent plusieurs poissons à la fois dans leur gros bec orange.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 8 + 7 égale 9 plus combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_completer_egalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "compléter une égalité",
+        "nombre manquant",
+        "autant des deux côtés",
+        "signe égal",
+        "fauconnière",
+        "faucon",
+        "rapaces",
+        "macareux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici des macareux ! Ils portent plusieurs poissons à la fois dans leur gros bec orange. À gauche, 9 poissons le matin et 7 le soir. À droite, 11 le matin. Ils en rapportent autant l'un que l'autre. Combien le soir, à droite ?",
+          "choix": [
+            "16",
+            "5",
+            "27"
+          ],
+          "reponse": 1,
+          "explication": "9 + 7 = 16 poissons, et 16 − 11 = 5 ! A donne le total de gauche, et C ajoute tous les poissons !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-nombre-inconnu",
+      "pas_avant": "2028-10-11",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_nombre_inconnu",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-paysage-miniature.png",
+      "titre": "Les chiens de la conductrice de traîneau : le nombre inconnu — Ti Margo — épisode 53 · Maths CM1",
+      "accroche": "Solveig est conductrice de traîneau : dans la neige, elle guide ses chiens avec sa voix, sans volant ni moteur. Elle les nourrit, les soigne, et connaît chacun par son nom.\n\nDans cette vidéo :\n• pour trouver un nombre caché, je fais le contraire\n• le contraire de plus, c'est moins ; le contraire de fois, c'est divisé par\n• je vérifie en repartant du début\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple\n\n🦎 Épisode 53 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les chiens de la conductrice de traîneau"
+        ],
+        [
+          "00:14",
+          "Combien plus 9, 41 ?"
+        ],
+        [
+          "00:30",
+          "Combien fois 4, 48 ?"
+        ],
+        [
+          "00:43",
+          "Le contraire de divisé par"
+        ],
+        [
+          "00:58",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombre inconnu",
+        "nombre caché",
+        "opération contraire",
+        "vérifier",
+        "conductrice de traîneau",
+        "chiens de traîneau",
+        "neige",
+        "caméléon",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "14 chiens partent en course. Il en reste 28 dans l'enclos. Combien y en avait-il avant ?",
+          "choix": [
+            "42",
+            "14",
+            "32"
+          ],
+          "reponse": 0,
+          "explication": "Je fais revenir les chiens partis : 28 + 14 = 42 chiens. Je vérifie : 42 − 14 = 28 ! B enlève encore 14 chiens : 28 − 14 = 14. Et C oublie la retenue de l'addition !"
+        },
+        {
+          "t": "01:41",
+          "question": "Solveig glisse toute la matinée, puis 26 kilomètres l'après-midi : 75 kilomètres en tout. Quel calcul donne les kilomètres du matin ?",
+          "choix": [
+            "75 + 26",
+            "75 − 26",
+            "75 × 26"
+          ],
+          "reponse": 1,
+          "explication": "Le contraire de plus 26, c'est moins 26 : 75 − 26 = 49 kilomètres le matin. A trouverait 101 kilomètres, plus que toute la journée ! Et C se trompe : le contraire de plus, ce n'est pas fois."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-nombre-inconnu-short",
+      "pas_avant": "2028-10-11",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_nombre_inconnu",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-nombre-inconnu",
+      "fichier": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-short.mp4",
+      "miniature": "cm1/maths/ti-margo/53-cm1-nombre-inconnu/eleveai-maths-margo-al-cm1-nombre-inconnu-short-miniature.png",
+      "titre": "Le caméléon : le nombre inconnu — CM1 #Shorts",
+      "accroche": "Regarde ce caméléon ! Il attrape des criquets avec sa langue : elle est plus longue que son corps !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien fois 6 égale 48 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_nombre_inconnu&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "nombre inconnu",
+        "nombre caché",
+        "opération contraire",
+        "vérifier",
+        "conductrice de traîneau",
+        "chiens de traîneau",
+        "neige",
+        "caméléon",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Regarde ce caméléon ! Il attrape des criquets avec sa langue : elle est plus longue que son corps ! Il en mange autant chaque jour. En 7 jours, 63 criquets. Combien par jour ?",
+          "choix": [
+            "56",
+            "70",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "Combien de fois 7, 63 ? 9 × 7 = 63 : 9 criquets par jour ! A enlève 7, et B ajoute 7 : ils oublient que c'est une multiplication !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-schema-barres",
+      "pas_avant": "2028-10-12",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_schema_barre",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-paysage-miniature.png",
+      "titre": "Les pensionnaires du refuge : le schéma en barres — Ti Margo — épisode 54 · Maths CM1",
+      "accroche": "Élodie s'occupe d'un refuge : elle accueille les chiens et les chats abandonnés, les soigne, les caresse, et leur cherche une nouvelle famille.\n\nDans cette vidéo :\n• je cherche le tout ? J'ajoute les parties\n• je cherche une partie ? J'enlève au tout ce que je connais\n• pour comparer, je dessine 2 barres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple\n\n🦎 Épisode 54 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pensionnaires du refuge"
+        ],
+        [
+          "00:11",
+          "Je cherche le tout"
+        ],
+        [
+          "00:27",
+          "Je cherche une partie"
+        ],
+        [
+          "00:41",
+          "Deux barres pour comparer"
+        ],
+        [
+          "00:58",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "schéma en barres",
+        "le tout et les parties",
+        "comparer",
+        "problème",
+        "refuge",
+        "chiens et chats",
+        "adoption",
+        "wombat",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "Élodie reçoit 80 kilos de croquettes : 46 pour les chiens, le reste pour les chats. Combien pour les chats ?",
+          "choix": [
+            "44 kg",
+            "126 kg",
+            "34 kg"
+          ],
+          "reponse": 2,
+          "explication": "Je connais le tout et une partie : 80 − 46 = 34 kilos. Je vérifie : 46 + 34 = 80 ! A oublie d'enlever la dizaine cassée. Et B ajoute : la partie serait plus grande que le tout !"
+        },
+        {
+          "t": "01:43",
+          "question": "Cette année, 38 chats sont adoptés, et 15 chiens de plus que de chats. Combien de chiens sont adoptés ?",
+          "choix": [
+            "53",
+            "15",
+            "23"
+          ],
+          "reponse": 0,
+          "explication": "La barre des chiens est plus longue : 38 + 15 = 53 chiens. B donne seulement ce qui dépasse. Et C fait 15 de moins : 38 − 15 = 23 !"
+        }
+      ],
+      "centres": [
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-schema-barres-short",
+      "pas_avant": "2028-10-12",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_schema_barre",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-schema-barres",
+      "fichier": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-short.mp4",
+      "miniature": "cm1/maths/ti-margo/54-cm1-schema-barres/eleveai-maths-margo-al-cm1-schema-barres-short-miniature.png",
+      "titre": "Le wombat : le schéma en barres — CM1 #Shorts",
+      "accroche": "Voici le wombat, et son secret… il fait des crottes en forme de cube ! Ça ne roule pas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 70 crottes, 28 sur les pierres. Combien dans l'herbe ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_schema_barre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "schéma en barres",
+        "le tout et les parties",
+        "comparer",
+        "problème",
+        "refuge",
+        "chiens et chats",
+        "adoption",
+        "wombat",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Voici le wombat, et son secret… il fait des crottes en forme de cube ! Ça ne roule pas ! Cette nuit, 90 crottes : 36 sur les pierres, les autres dans l'herbe. Combien dans l'herbe ?",
+          "choix": [
+            "126",
+            "54",
+            "64"
+          ],
+          "reponse": 1,
+          "explication": "Le tout moins une partie : 90 − 36 = 54 crottes. Je vérifie : 36 + 54 = 90 ! A ajoute la partie au tout. Et C oublie d'enlever la dizaine cassée !"
+        }
+      ],
+      "centres": [
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-motif",
+      "pas_avant": "2028-10-13",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_motif",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-paysage-miniature.png",
+      "titre": "Les coraux du biologiste marin : poursuivre un motif — Ti Margo — épisode 55 · Maths CM1",
+      "accroche": "Loïc est biologiste marin : il étudie la vie dans la mer. En ce moment, il replante du corail, petit bout par petit bout, pour que les poissons retrouvent une maison.\n\nDans cette vidéo :\n• je regarde ce qui s'ajoute d'une étape à l'autre : c'est la règle\n• je vérifie qu'elle marche à chaque étape\n• puis j'avance, pas à pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_motif&display=simple\n\n🦎 Épisode 55 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les coraux du biologiste marin"
+        ],
+        [
+          "00:14",
+          "Un corail en étoile"
+        ],
+        [
+          "00:24",
+          "La règle : + 3"
+        ],
+        [
+          "00:41",
+          "Étapes 4 et 5"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "suite de nombres",
+        "règle",
+        "étapes",
+        "biologiste marin",
+        "corail",
+        "mer",
+        "oies sauvages",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Loïc pose des plots en carré. Étape 1 : 4 plots. Étape 2 : 8. Étape 3 : 12. Combien à l'étape 4 ?",
+          "choix": [
+            "13",
+            "24",
+            "16"
+          ],
+          "reponse": 2,
+          "explication": "Un plot de plus sur chacun des 4 côtés : 4 de plus. 12 + 4 = 16 plots ! A n'en ajoute qu'un seul. Et B double : 12 × 2 = 24 !"
+        },
+        {
+          "t": "01:37",
+          "question": "Étape 3 de l'étoile : 10 coraux, et 3 de plus à chaque étape. Combien à l'étape 6 ?",
+          "choix": [
+            "19",
+            "20",
+            "13"
+          ],
+          "reponse": 0,
+          "explication": "J'avance pas à pas. Étape 4 : 13. Étape 5 : 16. Étape 6 : 19 coraux ! B double 10, mais l'étape 6 n'est pas le double de l'étape 3. Et C s'arrête à l'étape 4 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-motif-short",
+      "pas_avant": "2028-10-13",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_motif",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-motif",
+      "fichier": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-short.mp4",
+      "miniature": "cm1/maths/ti-margo/55-cm1-motif/eleveai-maths-margo-al-cm1-motif-short-miniature.png",
+      "titre": "Le vol des oies : poursuivre un motif — CM1 #Shorts",
+      "accroche": "Les oies sauvages s'en vont pour l'hiver. Regarde : elles volent en forme de V !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et à l'étape 7 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_motif&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "motif",
+        "suite de nombres",
+        "règle",
+        "étapes",
+        "biologiste marin",
+        "corail",
+        "mer",
+        "oies sauvages",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Les oies sauvages s'en vont pour l'hiver. Regarde : elles volent en forme de V ! Je dessine leur V. Étape 1 : 3 oies. Étape 2 : 5. Étape 3 : 7. Combien à l'étape 5 ?",
+          "choix": [
+            "9",
+            "11",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "Une oie de plus de chaque côté : 2 de plus à chaque étape. Étape 4 : 9. Étape 5 : 11 oies ! A s'arrête une étape trop tôt, et C n'ajoute qu'une oie !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-relation",
+      "pas_avant": "2028-10-14",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_relation",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-paysage-miniature.png",
+      "titre": "Les calèches de la cochère : relier deux quantités — Ti Margo — épisode 56 · Maths CM1",
+      "accroche": "Apolline est cochère : elle conduit une calèche tirée par des chevaux. Elle promène les visiteurs dans les allées du château, et brosse ses chevaux chaque soir.\n\nDans cette vidéo :\n• je cherche ce qui relie les 2 nombres : fois plus, ou de plus\n• j'écris la règle avec une phrase\n• je vérifie qu'elle marche pour chaque colonne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_relation&display=simple\n\n🦎 Épisode 56 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les calèches de la cochère"
+        ],
+        [
+          "00:13",
+          "Calèches et chevaux"
+        ],
+        [
+          "00:26",
+          "La règle : 2 fois plus"
+        ],
+        [
+          "00:37",
+          "4 ans de plus, toujours"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "relation entre deux quantités",
+        "fois plus",
+        "de plus",
+        "tableau",
+        "cochère",
+        "calèche",
+        "chevaux",
+        "orang-outan",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "2 calèches : 12 passagers. 3 calèches : 18. 5 calèches : 30. Comment passer des calèches aux passagers ?",
+          "choix": [
+            "+ 10",
+            "× 6",
+            "+ 6"
+          ],
+          "reponse": 1,
+          "explication": "2 × 6 = 12. 3 × 6 = 18. 5 × 6 = 30 ! A marche pour la première colonne seulement : 3 + 10 = 13, pas 18. Et C donne 2 + 6 = 8, pas 12 !"
+        },
+        {
+          "t": "01:42",
+          "question": "Un cheval porte 4 fers. Le maréchal-ferrant vient de poser 36 fers neufs. Combien de chevaux a-t-il ferrés ?",
+          "choix": [
+            "32",
+            "144",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "Le nombre de fers, c'est 4 fois le nombre de chevaux. Combien de fois 4, 36 ? 9 × 4 = 36 : 9 chevaux ! A enlève seulement les fers d'un cheval. Et B multiplie : plus de chevaux que de fers, impossible !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-relation-short",
+      "pas_avant": "2028-10-14",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_relation",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-relation",
+      "fichier": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-short.mp4",
+      "miniature": "cm1/maths/ti-margo/56-cm1-relation/eleveai-maths-margo-al-cm1-relation-short-miniature.png",
+      "titre": "L'orang-outan et son petit : relier deux quantités — CM1 #Shorts",
+      "accroche": "Voici une maman orang-outan. Son petit reste avec elle pendant des années !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et quand le petit aura 12 ans ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_relation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "relation entre deux quantités",
+        "fois plus",
+        "de plus",
+        "tableau",
+        "cochère",
+        "calèche",
+        "chevaux",
+        "orang-outan",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Voici une maman orang-outan. Son petit reste avec elle pendant des années ! Le petit a 2 ans, et sa maman 15. Quand il aura 9 ans, quel âge aura-t-elle ?",
+          "choix": [
+            "22 ans",
+            "24 ans",
+            "15 ans"
+          ],
+          "reponse": 0,
+          "explication": "15 − 2 = 13 : elle a 13 ans de plus. L'écart ne change jamais : 9 + 13 = 22 ans ! B ajoute son âge, pas l'écart. Et C oublie que la maman vieillit aussi !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "transports"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-programme-calcul",
+      "pas_avant": "2028-10-15",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_programme_calcul",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-paysage-miniature.png",
+      "titre": "Les recettes du parfumeur : un programme de calcul — Ti Margo — épisode 57 · Maths CM1",
+      "accroche": "Amir est parfumeur : avec son nez, il reconnaît des centaines d'odeurs, et il les mélange, goutte après goutte. Pour ne jamais se tromper, il suit un programme.\n\nDans cette vidéo :\n• je suis les étapes dans l'ordre, une par une\n• j'écris le résultat de chaque étape\n• si je change l'ordre, le résultat change\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_programme_calcul&display=simple\n\n🦎 Épisode 57 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les recettes du parfumeur"
+        ],
+        [
+          "00:14",
+          "Le programme : × 3, puis + 5"
+        ],
+        [
+          "00:31",
+          "Si je change l'ordre"
+        ],
+        [
+          "00:44",
+          "Un autre nombre au départ"
+        ],
+        [
+          "00:57",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programme de calcul",
+        "étapes dans l'ordre",
+        "calcul mental",
+        "parfumeur",
+        "parfum",
+        "gouttes",
+        "perroquet",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:57",
+          "question": "Nouveau programme : je multiplie par 4, puis j'enlève 7. Je pars de 9. Quel nombre j'obtiens ?",
+          "choix": [
+            "29",
+            "8",
+            "36"
+          ],
+          "reponse": 0,
+          "explication": "9 × 4 = 36, puis 36 − 7 = 29 ! B change l'ordre : 9 − 7, puis fois 4. Et C oublie la dernière étape !"
+        },
+        {
+          "t": "01:40",
+          "question": "Une tache sur la fiche ! Je pars de 7, je multiplie par 2, puis… mystère. J'obtiens 20. Quelle étape est sous la tache ?",
+          "choix": [
+            "+ 13",
+            "+ 6",
+            "× 6"
+          ],
+          "reponse": 1,
+          "explication": "7 × 2 = 14. De 14 à 20, j'ajoute 6 : 14 + 6 = 20 ! A part de 7, et oublie de multiplier par 2. Et C obtient 14 × 6 = 84, beaucoup trop !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-programme-calcul-short",
+      "pas_avant": "2028-10-15",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_programme_calcul",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-programme-calcul",
+      "fichier": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-short.mp4",
+      "miniature": "cm1/maths/ti-margo/57-cm1-programme-calcul/eleveai-maths-margo-al-cm1-programme-calcul-short-miniature.png",
+      "titre": "Le perroquet savant : un programme de calcul — CM1 #Shorts",
+      "accroche": "Mon perroquet répète tout, même un programme de calcul : « Double ! Ajoute 4 ! »\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : même programme, avec 15 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_programme_calcul&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "programme de calcul",
+        "étapes dans l'ordre",
+        "calcul mental",
+        "parfumeur",
+        "parfum",
+        "gouttes",
+        "perroquet",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon perroquet répète tout, même un programme de calcul : « Double ! Ajoute 4 ! » Je pars de 8. Je prends le double, puis j'ajoute 4. Quel nombre j'obtiens ?",
+          "choix": [
+            "16",
+            "24",
+            "20"
+          ],
+          "reponse": 2,
+          "explication": "Le double de 8 : 8 × 2 = 16. Plus 4 : 16 + 4 = 20 ! A oublie la dernière étape. Et B ajoute 4 d'abord : 12 × 2 = 24 !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-algebre-defi",
+      "pas_avant": "2028-10-16",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-paysage-miniature.png",
+      "titre": "Les os du paléontologue : un défi d'algèbre — Ti Margo — épisode 58 · Maths CM1",
+      "accroche": "Gabin est paléontologue : il cherche des os de dinosaures cachés dans la roche. Il les dégage au pinceau, tout doucement, puis il reconstruit l'animal, comme un puzzle géant.\n\nDans cette vidéo :\n• je pars de la fin, et je remonte\n• j'enlève d'abord ce qui est en plus\n• je partage, puis je vérifie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_defi&display=simple\n\n🦎 Épisode 58 de Ti Margo d'EleveAI en CM1, série « L'algèbre et les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les os du paléontologue"
+        ],
+        [
+          "00:14",
+          "Je remonte depuis la fin"
+        ],
+        [
+          "00:32",
+          "3 os et un sac : 30 kilos"
+        ],
+        [
+          "00:45",
+          "50 os, 10 de plus"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:41",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "remonter depuis la fin",
+        "balance",
+        "partage inégal",
+        "paléontologue",
+        "dinosaures",
+        "fossiles",
+        "panda roux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "4 os du dos, tous pareils, et un marteau de 2 kilos pèsent 26 kilos. Combien pèse un os ?",
+          "choix": [
+            "7 kg",
+            "24 kg",
+            "6 kg"
+          ],
+          "reponse": 2,
+          "explication": "J'enlève le marteau : 26 − 2 = 24 kilos. Je partage en 4 : 24 ÷ 4 = 6 kilos par os. A ajoute le marteau au lieu de l'enlever. Et B donne le poids des 4 os ensemble !"
+        },
+        {
+          "t": "01:41",
+          "question": "Bout à bout, un tricératops et un tyrannosaure mesurent 21 mètres. Le tyrannosaure mesure 5 mètres de plus. Combien mesure le tricératops ?",
+          "choix": [
+            "16 m",
+            "8 m",
+            "13 m"
+          ],
+          "reponse": 1,
+          "explication": "J'enlève les 5 mètres de plus : 21 − 5 = 16. Je partage en 2 : 16 ÷ 2 = 8 mètres pour le tricératops. Et 13 pour le tyrannosaure : 8 + 13 = 21 ! A oublie de partager, et C donne la longueur de l'autre !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-al-cm1-algebre-defi-short",
+      "pas_avant": "2028-10-16",
+      "notionId": "algebre",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algebre_defi",
+      "type": "short",
+      "renvoie_vers": "margo-al-cm1-algebre-defi",
+      "fichier": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/58-cm1-algebre-defi/eleveai-maths-margo-al-cm1-algebre-defi-short-miniature.png",
+      "titre": "Les pandas roux : un défi d'algèbre — CM1 #Shorts",
+      "accroche": "Des pandas roux ! Ils sont à peine plus gros qu'un chat, et ils adorent le bambou.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 fois plus, et 32 feuilles en tout. Combien pour le petit ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #cm1",
+      "tags": [
+        "défi",
+        "remonter depuis la fin",
+        "balance",
+        "partage inégal",
+        "paléontologue",
+        "dinosaures",
+        "fossiles",
+        "panda roux",
+        "algèbre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Des pandas roux ! Ils sont à peine plus gros qu'un chat, et ils adorent le bambou. Le papa mange 4 fois plus de feuilles que son petit. À eux deux, 45 feuilles. Combien pour le petit ?",
+          "choix": [
+            "9",
+            "41",
+            "36"
+          ],
+          "reponse": 0,
+          "explication": "Une part pour le petit, 4 pour le papa : 1 + 4 = 5 parts. 45 ÷ 5 = 9 feuilles ! B enlève seulement 4 feuilles. Et C donne les feuilles du papa : 4 × 9 = 36 !"
+        }
+      ],
+      "centres": [
+        "sciences",
+        "animaux"
+      ]
     }
   ]
 }
