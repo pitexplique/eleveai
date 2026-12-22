@@ -89,8 +89,7 @@ function ciseauxSd78P(c,x,y,{lueur=0}={}){ c.lineCap='round'; c.lineJoin='round'
   c.fillStyle='#212529'; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); }
 /* LE COIN D'UNE PAGE DE CAHIER : le coin en (x, y) (en bas à gauche), une page déchirée vers la droite (w) et vers le haut (h) ; les deux BORDS du coin en bleu foncé */
 function coinCahierSd78P(c,x,y,w,h,{lueur=0}={}){ c.save(); c.beginPath(); c.moveTo(x,y); c.lineTo(x+w,y); c.lineTo(x+w*.92,y-h*.3); c.lineTo(x+w*.7,y-h*.42); c.lineTo(x+w*.55,y-h*.7); c.lineTo(x+w*.3,y-h*.82); c.lineTo(x+w*.12,y-h); c.lineTo(x,y-h); c.closePath();
-  c.fillStyle='#fffdf5'; c.fill(); c.clip(); c.strokeStyle='#a5d8ff'; c.lineWidth=2.5; for(let yy=y-22;yy>y-h;yy-=22){ c.beginPath(); c.moveTo(x,yy); c.lineTo(x+w,yy); c.stroke(); }
-  c.strokeStyle='#ff8787'; c.lineWidth=3; c.beginPath(); c.moveTo(x+40,y); c.lineTo(x+40,y-h); c.stroke(); c.restore();
+  c.fillStyle='#fffdf5'; c.fill(); c.restore(); /* page blanche : aucune ligne à l'intérieur, seuls les deux bords comptent */
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.6*lueur})`; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); }
   c.strokeStyle='#1864ab'; c.lineWidth=9; c.lineCap='round'; c.lineJoin='round'; c.beginPath(); c.moveTo(x+w,y); c.lineTo(x,y); c.lineTo(x,y-h); c.stroke(); }
 /* Une LETTRE de choix dans un rond orange */
@@ -157,8 +156,9 @@ FILMS['paralleles']=function(outils){
       apprisSd78P(c,T,2,-30,340,['le même écart','partout'],tA2,{taille:56,coul:JA});
       apprisSd78P(c,T,3,-30,540,['même quand elles','sont penchées'],tA3,{taille:56,coul:'#74c0fc'});
       if(T>=tA1){ const th=-eas(lu(T,tA3,1.2))*Math.PI/7.2, k=1; /* deux droites : direction (cos th, sin th), décalées de ±60 le long de la normale */
-        c.save(); c.translate(950,400); c.rotate(th); if(T>=tA2) for(const lx of [-120,0,120]){ c.save(); c.translate(lx,0); ecartSd78P(c,0,-60,60,60,{u:lu(T,tA2+(lx+120)/600,.4),coul:JA}); c.restore(); }
-        c.restore(); for(const ly of [-60,60]){ const [x1,y1]=P(-175,ly,k,th,950,400), [x2,y2]=P(175,ly,k,th,950,400); sillonSd78P(c,x1,y1,x2,y2,{lw:12,u:lu(T,tA1,.6)}); } } }
+        for(const ly of [-60,60]){ const [x1,y1]=P(-150,ly,k,th,930,400), [x2,y2]=P(150,ly,k,th,930,400); sillonSd78P(c,x1,y1,x2,y2,{lw:12,u:lu(T,tA1,.6)}); }
+        c.save(); c.translate(930,400); c.rotate(th); if(T>=tA2) for(const lx of [-100,0,100]){ c.save(); c.translate(lx,0); ecartSd78P(c,0,-60,60,60,{u:lu(T,tA2+(lx+100)/500,.4),coul:JA}); c.restore(); }
+        c.restore(); } }
     else if(T>=r2){ /* l'échelle : même écart en bas et en haut */
       troisDessins(c,T,{lA:lu(T,gPa),lB:lu(T,gCr),lC:lu(T,gCi)});
       for(const [t,y] of [[gMe,412],[gHa,186]]) if(T>=t){ const u=lu(T,t,.4); c.fillStyle=`rgba(255,212,59,${.42*u})`; c.fillRect(-52,y-14,104,28); c.strokeStyle=JA; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(-50*u,y); c.lineTo(50*u,y); c.stroke();
@@ -169,7 +169,6 @@ FILMS['paralleles']=function(outils){
       piegeTA(c,T,'B',-54,572,['elles se croisent'],gLa,gCr,gCr+.6,{taille:50});
       piegeTA(c,T,'C',-54,668,['elles se coupent','au coin'],gBo,gCo,gCi+.4,{taille:46}); }
     else if(T>=q2){ /* où sont les parallèles ? */
-      tracteurSd78P(c,48,138,.36,{T,charrue:false});
       troisDessins(c,T); }
     else if(T>=r1){ /* prolongées, elles se coupent plus loin */
       quad(c);
@@ -191,19 +190,22 @@ FILMS['paralleles']=function(outils){
     else if(T>=l3){ /* le champ tourne : toujours 2 carreaux */
       const th=-eas(lu(T,cTr,1.3))*Math.PI*22/180, k=.75;
       c.save(); c.translate(520,380); c.rotate(th); c.scale(k,k); c.translate(0,0); champSd78P(c,480,180,CC);
-      for(const lx of [-300,240]) ecartSd78P(c,lx,-60,60,CC,{u:lu(T,c2,.5)}); c.restore();
+      c.restore();
       for(const ly of [-60,60]){ const [x1,y1]=P(-1500,ly,k,th,520,380), [x2,y2]=P(1500,ly,k,th,520,380); sillonSd78P(c,x1,y1,x2,y2,{lw:12}); }
+      c.save(); c.translate(520,380); c.rotate(th); c.scale(k,k); for(const lx of [-300,240]) ecartSd78P(c,lx,-60,60,CC,{u:lu(T,c2,.5)}); c.restore();
       et(c,T,c2,'toujours 2 carreaux',300,70,52,ORANGE); et(c,T,cPa,'parallèles',220,170,54,VERT); et(c,T,cPe,`même penchées${NBSP}!`,800,675,54,BLEU); }
     else if(T>=l2){ /* prolongées très loin : jamais elles ne se coupent */
       const k=.9-.45*eas(lu(T,bPr,1)), v=eas(lu(T,bPr+.5,1.5));
-      c.save(); c.translate(520,360); c.scale(k,k); champSd78P(c,600,240,CC); for(const lx of [-480,0,420]) ecartSd78P(c,lx,-60,60,CC); c.restore();
+      c.save(); c.translate(520,360); c.scale(k,k); champSd78P(c,600,240,CC); c.restore();
       for(const ly of [-60,60]){ const y=360+ly*k, xa=520-600*k+(-40-(520-600*k))*v, xb=520+600*k+(1080-(520+600*k))*v; sillonSd78P(c,xa,y,xb,y,{lw:12});
         if(v>=1){ c.fillStyle='#e3b77a'; for(const kk of [1,2,3]){ c.beginPath(); c.arc(-40-kk*17,y,5,0,7); c.arc(1080+kk*17,y,5,0,7); c.fill(); } } }
+      c.save(); c.translate(520,360); c.scale(k,k); for(const lx of [-480,0,420]) ecartSd78P(c,lx,-60,60,CC); c.restore();
       et(c,T,bJa,'elles ne se coupent jamais',520,520,54,ROSE); et(c,T,bPa,'droites parallèles',520,200,62,VERT); }
     else if(T>=l1){ /* deux sillons : 2 carreaux au début, au milieu, au bout */
       c.save(); c.translate(520,360); c.scale(.9,.9); champSd78P(c,600,240,CC);
-      ecartSd78P(c,-480,-60,60,CC,{u:lu(T,aDe,.5)}); ecartSd78P(c,0,-60,60,CC,{u:lu(T,aMi,.5)}); ecartSd78P(c,420,-60,60,CC,{u:lu(T,aBo,.5)}); c.restore();
+      c.restore();
       for(const ly of [-60,60]){ const [x1,y1]=P(-600,ly,.9), [x2,y2]=P(600,ly,.9); sillonSd78P(c,x1,y1,x2,y2,{lw:12,u:lu(T,aSi-.3,.8)}); }
+      c.save(); c.translate(520,360); c.scale(.9,.9); ecartSd78P(c,-480,-60,60,CC,{u:lu(T,aDe,.5)}); ecartSd78P(c,0,-60,60,CC,{u:lu(T,aMi,.5)}); ecartSd78P(c,420,-60,60,CC,{u:lu(T,aBo,.5)}); c.restore();
       et(c,T,a2,'2 carreaux',115,630,50,ORANGE); et(c,T,a2b,'2 carreaux',547,630,50,ORANGE); et(c,T,a2c,'2 carreaux',925,630,50,ORANGE);
       et(c,T,aNe,'l’écart ne change jamais',520,75,56,ROSE); }
     else { /* l'accroche : Mathilde laboure, les mouettes suivent */
@@ -212,7 +214,7 @@ FILMS['paralleles']=function(outils){
       tracteurSd78P(c,xT,606,1,{T});
       if(T>=tDe-.4) for(const [dx,y,s,ph] of [[-330,330,1.15,0],[-500,240,1.25,1.1],[-160,320,1.05,2.3]]){ const v=eas(lu(T,tDe-.4,1.6)); mouetteSd78P(c,xT+dx-260*(1-v),y+14*Math.sin(T*2+ph)-40*(1-v),s,{vol:1,a:T*5+ph,sens:1}); }
       et(c,T,finTitre+.08,'Mathilde',640,62,58,BLEU); et(c,T,tCo,'conductrice de tracteur',640,150,52,VERT);
-      et(c,T,tMo,'les mouettes',130,450,52,ROSE); et(c,T,tPa,'des sillons parfaits',300,684,52,ORANGE,1); }
+      et(c,T,tMo,'les mouettes',130,450,52,ROSE); et(c,T,tPa,'des sillons parfaits',300,664,52,ORANGE,1); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
