@@ -140,7 +140,7 @@ FILMS['lire-heure']=function(outils){
     phrase:[ph(`Quelle heure est-il${NBSP}?`,mq('Quelle'),mq('heure'),mq('est-il'))],pause:pauseQ,
     choix:[[`6${NBSP}h${NBSP}35`,'six',2],[`7${NBSP}h${NBSP}25`,'sept',2],[`5${NBSP}h${NBSP}35`,'cinq',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`5${NBSP}h${NBSP}35`,r5c)],suite:[] };
-  poserMiniature(outils,q+3,`Quelle<br>heure${NBSP}?`);
+  poserMiniature(outils,q-.3,`Quelle<br>heure${NBSP}?`,ardoiseMini([['le coq','#ffd43b'],[`petite${NBSP}: entre 5 et 6`],[`grande${NBSP}: sur le 7`]],560,310));
   return { clips,FIN,titre:"Le coq",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
