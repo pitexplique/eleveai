@@ -102,7 +102,7 @@ FILMS['lire-programme']=function(outils){
 
   poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:58px!important;min-height:100px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:58px!important;min-height:100px;} #carte .q{font-size:54px!important;}'; document.head.append(css);
 
   const m0=M('00-accroche'), mq=M('01-question'), mr=M('01b-reponse'), mc=M('02-commentaire');
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
@@ -145,8 +145,8 @@ FILMS['lire-programme']=function(outils){
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:lettreT('01b-reponse','B')-r,
-    phrase:[ph(`Que fait‑il en premier${NBSP}?`,qQu,mq('fait-il'),mq('en'),qPr)],pause:pauseQ,
-    choix:[['Il avance de 10 pas','avance'],['Il devient rouge','devient'],['Il crache du feu','crache']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
+    phrase:[ph(`Que fait‑il en${NBSP}premier${NBSP}?`,qQu,mq('fait-il'),mq('en'))],pause:pauseQ,
+    choix:[['Il avance de 10\u00a0pas','avance'],['Il devient rouge','devient'],['Il crache du feu','crache']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('il devient rouge',mr('il'),mr('devient'),rRo)],suite:[] };
   poserMiniature(outils,q+4,'Que fait-il<br>en premier ?',ardoiseMini([['Drapeau vert,','#8ce99a'],['rouge, avancer, feu…'],['quoi en premier ?']],560,310));
   return { clips,FIN,titre:"Le petit dragon",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
