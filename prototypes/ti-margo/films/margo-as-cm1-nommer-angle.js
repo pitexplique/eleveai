@@ -70,7 +70,8 @@ function mantaAs85(c,K,N,D,O,{queue=150}={}){ const mil=(A,B,d)=>{ const mx=(A[0
   let m=mil(K,N,-14); c.quadraticCurveTo(m[0],m[1],N[0],N[1]); m=mil(N,D,24); c.quadraticCurveTo(m[0],m[1],D[0],D[1]); m=mil(D,O,24); c.quadraticCurveTo(m[0],m[1],O[0],O[1]); m=mil(O,K,-14); c.quadraticCurveTo(m[0],m[1],K[0],K[1]); c.closePath(); c.fill(); c.stroke();
   for(const sg of [-1,1]){ c.save(); c.translate(K[0]+sg*26,K[1]+4); c.rotate(sg*.18); c.fillStyle='#2b3d5a'; c.strokeStyle='#0b1a2e'; c.lineWidth=3; c.beginPath(); c.ellipse(0,-22,11,28,0,0,7); c.fill(); c.stroke(); c.restore(); }
   const cx=(K[0]+D[0])/2, cy=(K[1]+D[1])/2, h=D[1]-K[1];
-  c.fillStyle='rgba(233,236,239,.85)'; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(cx+sg*h*.2,K[1]+h*.3,h*.13,h*.06,sg*.5,0,7); c.fill(); }
+  c.fillStyle='rgba(222,226,230,.6)'; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(cx+sg*h*.34,K[1]+h*.3,h*.2,h*.035,sg*.42,0,7); c.fill(); }
+  c.strokeStyle='#dee2e6'; c.lineWidth=4; c.beginPath(); c.moveTo(K[0]-22,K[1]+10); c.quadraticCurveTo(K[0],K[1]+20,K[0]+22,K[1]+10); c.stroke();
   c.fillStyle='#3b5277'; c.beginPath(); c.ellipse(cx,cy+h*.05,h*.1,h*.3,0,0,7); c.fill();
   c.fillStyle='#0b1a2e'; for(const sg of [-1,1]){ c.beginPath(); c.arc(K[0]+sg*30,K[1]+18,5,0,7); c.fill(); }
   c.restore(); }
@@ -140,7 +141,7 @@ FILMS['nommer-angle']=function(outils){
       et(c,T,rMi,'le sommet au milieu',760,668,52,VERT,1); }
     else { /* la raie, un losange étiré ; l'angle KND au bout de l'aile */
       merAs85(c,T,{clair:true}); mantaAs85(c,K,N,D,O,{queue:112}); coins(c,T,{u:(T-qAn)/.5,lN:T>=qAi&&T<qAn+.6?1:0,zK:z3(T,qK),zN:z3(T,qN),zD:z3(T,qD)});
-      bandAs85(c); if(T>=qAn) ecrire(c,'l’angle',400,90,76,B); nomAs85(c,'KND',650,96,84,{z:[z3(T,qK),z3(T,qN),z3(T,qD)],chap:(T-qD-.1)/.4});
+      if(T>=qAn){ bandAs85(c); ecrire(c,'l’angle',400,90,76,B); } nomAs85(c,'KND',650,96,84,{z:[z3(T,qK),z3(T,qN),z3(T,qD)],chap:(T-qD-.1)/.4});
       et(c,T,qNo,`un autre nom${NBSP}: ?`,780,650,56,ORANGE); }
     tab.maj(); }
 

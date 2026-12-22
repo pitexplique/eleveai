@@ -116,7 +116,7 @@ function foretAs85P(c,T,tL){ c.fillStyle='#d0ebff'; c.fillRect(-140,-60,1340,860
   const s=.56, xs=210; salomeAs85P(c,xs,440,s,{brasD:[[84,-382],[110,-470]]});
   const xm=xs+110*s, ym=440-470*s; c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(xs+2,440-196*s); c.quadraticCurveTo(xs+60,440-300*s,xm,yC(xm)+4); c.stroke();
   c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.ellipse(xm,(ym+yC(xm))/2,8,13,0,0,7); c.stroke(); c.restore();
-  const xe=610+230*Math.sin(T*.8), se=Math.cos(T*.8)>=0?1:-1; ecureuilAs85P(c,xe,yC(xe)-3,.62,{sens:se,pas:Math.sin(T*16),a:Math.atan(90/850)});
+  const xe=610+230*Math.sin(T*.8), se=Math.cos(T*.8)>=0?1:-1; ecureuilAs85P(c,xe,yC(xe)-3,.85,{sens:se,pas:Math.sin(T*16),a:Math.atan(90/850)});
   pancarteAs85P(c,250,505,'L',tL[0]); pancarteAs85P(c,560,655,'R',tL[1]); pancarteAs85P(c,900,505,'G',tL[2]); }
 /* Le CARNET de Salomé, ouvert : (x, y) le coin, w, h */
 function carnetAs85P(c,x,y,w,h){ c.save(); c.fillStyle='#fff9db'; c.strokeStyle='#e9c46a'; c.lineWidth=4; c.beginPath(); c.roundRect(x,y,w,h,14); c.fill(); c.stroke(); c.strokeStyle='#a5d8ff'; c.lineWidth=2; for(let yy=y+78;yy<y+h-20;yy+=64){ c.beginPath(); c.moveTo(x+14,yy); c.lineTo(x+w-14,yy); c.stroke(); }
@@ -216,7 +216,7 @@ FILMS['nommer-angle']=function(outils){
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
 
   miniPaysageE(outils,bCh+1.2,'Nommer<br>un angle');
-  return { clips,FIN,titre:"Les câbles de la constructrice de parcours",ceinture:0,finTitre,groupes,finClip:'07-abonne',
+  return { clips,FIN,titre:"Les câbles de la constructrice",ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
