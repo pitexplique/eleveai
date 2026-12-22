@@ -53,6 +53,8 @@ Séries et dossiers : au branchement, par le chef (propositions : MS dans `margo
 
 # MOYENNE SECTION (4 ans) : 4 paysages
 
+> ⏸ **22/12, chef d'orchestre : EN ATTENTE.** Les pilotes MS 01-04 (`manim/sorties/margo-ms/01..04`, avec Ti Margo) sont relus par Frédéric en aperçu ; s'il les garde, on les branche et ces 4 voix ne servent pas. CE1, CM2 et 6e passent d'abord.
+
 ## MS-1 — `ms_quantite_compter` — « Les citrouilles de la maraîchère »
 
 **Idée unique** : je touche chaque objet une seule fois et je le range ; le dernier nombre dit, c'est combien il y en a.
