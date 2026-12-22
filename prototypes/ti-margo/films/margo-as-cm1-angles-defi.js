@@ -17,10 +17,10 @@ function margoGymAs87(c,T,x,yBas,s,a=0){ c.save(); c.translate(x,yBas); c.scale(
   const t=radAs87(a), fx=64*Math.cos(t), fy=-62+64*Math.sin(t); c.strokeStyle=V; c.beginPath(); c.moveTo(0,-62); c.lineTo(fx,fy); c.stroke(); c.fillStyle=V; c.save(); c.translate(fx,fy); c.rotate(t-Math.PI/2); c.beginPath(); c.ellipse(0,8,7,15,0,0,7); c.fill(); c.restore();
   c.strokeStyle=VF; c.lineWidth=13; c.beginPath(); c.moveTo(-8,-120); c.lineTo(-48,-178); c.stroke();
   c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(0,-98,34,50,.12,0,7); c.fill(); c.stroke(); c.fillStyle=JA; c.beginPath(); c.ellipse(14,-94,15,36,.12,0,7); c.fill();
-  c.fillStyle='#e64980'; c.strokeStyle='#a61e4d'; c.lineWidth=4; c.beginPath(); c.roundRect(-34,-140,68,80,16); c.fill(); c.stroke(); c.fillStyle='#fff3bf'; for(const [p,q] of [[-18,-120],[6,-104],[20,-128],[-10,-86],[16,-78]]){ const k=2.5+1.5*Math.sin(T*6+p); c.beginPath(); c.arc(p,q,k,0,7); c.fill(); }
+  c.fillStyle='#7048e8'; c.strokeStyle='#3b1f9e'; c.lineWidth=4; c.beginPath(); c.roundRect(-34,-140,68,80,16); c.fill(); c.stroke(); c.fillStyle='#fff3bf'; for(const [p,q] of [[-18,-120],[6,-104],[20,-128],[-10,-86],[16,-78]]){ const k=2.5+1.5*Math.sin(T*6+p); c.beginPath(); c.arc(p,q,k,0,7); c.fill(); }
   c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(22,-166,44,34,0,0,7); c.fill(); c.stroke();
   for(const [ex,ey] of [[6,-196],[40,-194]]){ c.fillStyle=V; c.beginPath(); c.arc(ex,ey,17,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(ex,ey-1,12,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(ex+3,ey,7,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(ex+5,ey-3,2.5,0,7); c.fill(); }
-  c.fillStyle='#e64980'; c.beginPath(); c.arc(-14,-200,9,0,7); c.fill();
+  c.fillStyle='#7048e8'; c.beginPath(); c.arc(-14,-200,9,0,7); c.fill();
   c.strokeStyle='#5c1f0e'; c.lineWidth=5; c.beginPath(); c.arc(38,-160,18,.1*Math.PI,.7*Math.PI); c.stroke();
   c.strokeStyle=V; c.lineWidth=13; c.beginPath(); c.moveTo(10,-120); c.lineTo(62,-182); c.stroke(); c.restore(); }
 /* La GRENOUILLE debout (même figure) : gros yeux sur le dessus de la tête, large sourire, dos tacheté, pattes palmées ; a = sa jambe levée */
@@ -44,7 +44,7 @@ function angleGymAs87(c,T,V,L,{carre=1,bis=0,egaux=0,moitie=0,feuille=0}={}){ co
   if(feuille>0){ c.globalAlpha=Math.min(1,feuille)*.85; c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.rect(x,y,L*.82,L*.82); c.fill(); c.stroke(); c.globalAlpha=1; c.strokeStyle=CRAIE.blanc; c.lineWidth=10; }
   c.beginPath(); c.moveTo(x,y+L); c.lineTo(x,y); c.lineTo(x+L,y); c.stroke();
   if(moitie>0){ const u=Math.min(1,moitie); c.fillStyle='rgba(255,146,43,.45)'; c.strokeStyle='#ff922b'; c.lineWidth=7; c.beginPath(); c.moveTo(x,y); c.arc(x,y,L*.42,Math.PI/2,Math.PI/2-Math.PI/4*u,true); c.closePath(); c.fill(); c.beginPath(); c.arc(x,y,L*.42,Math.PI/2,Math.PI/2-Math.PI/4*u,true); c.stroke(); }
-  if(bis>0){ const u=Math.min(1,bis), d=L*.92/Math.SQRT2; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.setLineDash([16,13]); c.beginPath(); c.moveTo(x,y); c.lineTo(x+d*u,y+d*u); c.stroke(); c.setLineDash([]); }
+  if(bis>0){ const u=Math.min(1,bis), d=L*.92/Math.SQRT2; c.strokeStyle='#ffd43b'; c.lineWidth=7; c.setLineDash([16,13]); c.beginPath(); const d0=L*.11*1.2; c.moveTo(x+d0,y+d0); c.lineTo(x+d0+(d-d0)*u,y+d0+(d-d0)*u); c.stroke(); c.setLineDash([]); }
   if(egaux>0){ c.strokeStyle=`rgba(116,192,252,${Math.min(1,egaux)})`; c.lineWidth=6; for(const [a1,a2] of [[0,Math.PI/4],[Math.PI/4,Math.PI/2]]){ c.beginPath(); c.arc(x,y,L*.3,a1+.06,a2-.06); c.stroke(); }
     c.lineWidth=5; for(const m of [Math.PI/8,3*Math.PI/8]){ const px=x+Math.cos(m)*L*.3, py=y+Math.sin(m)*L*.3; c.beginPath(); c.moveTo(px-Math.cos(m)*10,py-Math.sin(m)*10); c.lineTo(px+Math.cos(m)*10,py+Math.sin(m)*10); c.stroke(); } }
   c.restore(); if(carre>0) codeFA(c,V,[x,y+1],[x+1,y],{t:L*.11,u:carre}); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,11,0,7); c.fill(); }
@@ -82,18 +82,18 @@ FILMS['angles-defi']=function(outils){
       if(T<tHo) et(c,T,tGy,'la gymnastique',528,72,70,ROSE); else if(T<tDr) et(c,T,tHo,'bien à l’horizontale',528,72,66,BLEU); else et(c,T,tDr,`un angle droit${NBSP}!`,528,72,68,VERT,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      ligneTA(c,T,528,270,[['¼ de tour',cQ1],['+',cPu,J],['¼ de tour',cQ2],['=',cQu],['?',cQu+.1,J]],96,{maxW:980});
+      ligneTA(c,T,528,270,[['1/4 de tour',cQ1],['+',cPu,J],['1/4 de tour',cQ2],['=',cQu],['?',cQu+.1,J]],96,{maxW:980});
       et(c,T,cQu,`quel angle${NBSP}?`,528,410,64,ROSE); margoGymAs87(c,T,528,690,.9,0); }
     else if(T>=r){ /* la moitié d'un angle droit : un angle aigu */
       ardoise(c); const V=[200,200], L=280;
-      angleGymAs87(c,T,V,L,{bis:1,moitie:(T-rMo)/.5,feuille:T>=rPe?(T-rPe)/.4:0,carre:T>=rPe?0:1});
+      angleGymAs87(c,T,V,L,{bis:1,moitie:(T-rMo)/.5,feuille:T>=rPe?(T-rPe)/.4:0,carre:T>=rMo?0:1});
       margoGymAs87(c,T,900,500,1,45); if(T>=rAi) et(c,T,rAi,'angle aigu',640,300,60,VERT,1);
       bandeauAs87(c,T,[['la moitié',r],[':',r],[T>=rAi?'aigu':'?',r,T>=rAi?OK:J]],92);
       piegeTA(c,T,'B',80,580,['c’est l’angle entier'],rB,rOu,rJa+.3,{taille:64,r:40,maxW:880}); piegeTA(c,T,'C',80,672,['plus grand que l’angle entier'],rC,rGr,rIm+.3,{taille:64,r:40,maxW:880}); }
     else { /* l'angle droit des jambes, partagé en deux */
       ardoise(c); const V=[230,230], L=400, a=T<qMo?0:45*lisseAs87((T-qMo)/1);
       angleGymAs87(c,T,V,L,{bis:(T-qMo)/.6,egaux:T>=qEg?(T-qEg)/.4:0});
-      margoGymAs87(c,T,850,640,1.25,a); et(c,T,qDr,'angle droit',850,250,58,BLEU); if(T>=qEg) et(c,T,qEg,'2 angles égaux',600,662,54,ORANGE);
+      margoGymAs87(c,T,890,640,1.25,a); et(c,T,qDr,'angle droit',860,250,58,BLEU); if(T>=qEg) et(c,T,qEg,'2 angles égaux',480,662,54,ORANGE);
       bandeauAs87(c,T,[['une moitié',qQu],[':',qQu],['?',qQu+.1,J]],92); }
     tab.maj(); }
 

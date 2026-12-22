@@ -43,9 +43,9 @@ function angleCAs87P(c,T,t,S,a1,a2,L,r,{coul='#f8f9fa',carre=false}={}){ if(T<t)
 /* Un trait orange qui s'allume, de S vers Q */
 function lueurTraitAs87P(c,S,Q,u){ if(!(u>0)) return; u=Math.min(1,u); c.save(); c.lineCap='round'; for(const [w,coul] of [[30,'rgba(255,146,43,.35)'],[12,'#ff922b']]){ c.strokeStyle=coul; c.lineWidth=w; c.beginPath(); c.moveTo(...S); c.lineTo(S[0]+(Q[0]-S[0])*u,S[1]+(Q[1]-S[1])*u); c.stroke(); } c.restore(); }
 /* Le TABLIER du pont basculant : articulé en Hg, longueur L, levé de b degrés ; la route (dessus) passe par Hg */
-function tablierAs87P(c,Hg,L,b,s=1){ c.save(); c.translate(...Hg); c.rotate(-radAs87P(b)); c.fillStyle='#868e96'; c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.rect(0,0,L,30*s); c.fill(); c.stroke();
+function tablierAs87P(c,Hg,L,b,s=1,garde=true){ c.save(); c.translate(...Hg); c.rotate(-radAs87P(b)); c.fillStyle='#868e96'; c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.rect(0,0,L,30*s); c.fill(); c.stroke();
   c.fillStyle='#495057'; c.fillRect(0,0,L,10*s); c.strokeStyle='#f8f9fa'; c.lineWidth=4*s; c.setLineDash([26*s,22*s]); c.beginPath(); c.moveTo(20*s,5*s); c.lineTo(L-10*s,5*s); c.stroke(); c.setLineDash([]);
-  c.strokeStyle='#e03131'; c.lineWidth=4*s; c.beginPath(); c.moveTo(6*s,-34*s); c.lineTo(L-6*s,-34*s); c.stroke(); for(let k=6*s;k<L;k+=38*s){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,-34*s); c.stroke(); }
+  if(garde){ c.strokeStyle='#e03131'; c.lineWidth=4*s; c.beginPath(); c.moveTo(6*s,-34*s); c.lineTo(L-6*s,-34*s); c.stroke(); for(let k=6*s;k<L;k+=38*s){ c.beginPath(); c.moveTo(k,0); c.lineTo(k,-34*s); c.stroke(); } }
   c.restore(); c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(Hg[0],Hg[1]+14*s,17*s,0,7); c.fill(); c.stroke(); c.fillStyle='#ced4da'; c.beginPath(); c.arc(Hg[0],Hg[1]+14*s,6*s,0,7); c.fill(); }
 /* Un QUAI de pierre : de x0 à x1, dessus en y, bas en y2 ; la route au-dessus */
 function quaiAs87P(c,x0,x1,y,y2){ c.fillStyle='#adb5bd'; c.fillRect(x0,y,x1-x0,y2-y); c.strokeStyle='rgba(0,0,0,.2)'; c.lineWidth=3; for(let yy=y+30;yy<y2;yy+=30){ c.beginPath(); c.moveTo(x0,yy); c.lineTo(x1,yy); c.stroke(); for(let xx=x0+((yy/30)%2?20:50);xx<x1;xx+=60){ c.beginPath(); c.moveTo(xx,yy-30); c.lineTo(xx,yy); c.stroke(); } }
@@ -84,9 +84,9 @@ function portAs87P(c,T,b,xv){ c.fillStyle='#a5d8ff'; c.fillRect(-140,-60,1340,50
   voilierAs87P(c,T,xv,665,.7); tablierAs87P(c,[380,420],380,b); poteauAs87P(c,1060,420,92); pelicanAs87P(c,T,1062,328,.62,-1); }
 /* Le PONT sur l'ardoise : quai à gauche, eau, quai d'en face ; charnière Hg = [430, 470] ; b = levée (degrés) */
 const HGAs87P=[430,470];
-function pontAAs87P(c,T,b,{eauTrait=false}={}){ eauAs87P(c,T,500,-140,1200); quaiAs87P(c,-100,430,470,600); quaiAs87P(c,822,1200,470,600);
+function pontAAs87P(c,T,b,{eauTrait=false,garde=true}={}){ eauAs87P(c,T,500,-140,1200); quaiAs87P(c,-100,430,470,600); quaiAs87P(c,822,1200,470,600);
   if(eauTrait){ c.save(); c.strokeStyle='#d0ebff'; c.lineWidth=6; c.setLineDash([18,14]); c.beginPath(); c.moveTo(HGAs87P[0],HGAs87P[1]); c.lineTo(800,HGAs87P[1]); c.stroke(); c.restore(); }
-  tablierAs87P(c,HGAs87P,380,b); }
+  tablierAs87P(c,HGAs87P,392,b,1,garde); }
 
 FILMS['angles-defi']=function(outils){
   const NBSP='\u00a0';
@@ -130,22 +130,22 @@ FILMS['angles-defi']=function(outils){
       if(T>=dM) ecrire(c,'M',40,400,76*Math.min(1.08,zoom(T,dM,.35)),'#ffd43b'); if(T>=dP) ecrire(c,'P',230,400,76*Math.min(1.08,zoom(T,dP,.35)),'#ffd43b'); if(T>=dN) ecrire(c,'N',430,400,76*Math.min(1.08,zoom(T,dN,.35)),'#ffd43b');
       piegeTA(c,T,'A',-54,530,['M, N, P : l’ordre','de l’alphabet'],dA,dA+.2,dAl+.3,{taille:50}); piegeTA(c,T,'C',-54,655,['N, P, M : à l’envers'],dC,dRa,dEn+.3,{taille:50}); }
     else if(T>=q2){ /* M : aigu, N : obtus, P : droit — aucun dessin */
-      agatheAs87P(c,T,440,700,.52);
+      quaiAs87P(c,360,520,700,740); agatheAs87P(c,T,440,700,.52);
       if(T>=cM) ecrire(c,'M',40,150,74,'#ffd43b'); if(T>=cAi) ecrire(c,`:${NBSP}aigu`,90,150,64,CRAIE.blanc,'left');
       if(T>=cN) ecrire(c,'N',40,260,74,'#ffd43b'); if(T>=cOb) ecrire(c,`:${NBSP}obtus`,90,260,64,CRAIE.blanc,'left');
       if(T>=cP) ecrire(c,'P',40,370,74,'#ffd43b'); if(T>=cDr) ecrire(c,`:${NBSP}droit`,90,370,64,CRAIE.blanc,'left');
       if(T>=cFe) ecrire(c,'du plus fermé',150,520,52,'#ffc078'); if(T>=cOu) ecrire(c,`au plus ouvert${NBSP}?`,150,592,52,'#ffc078'); }
     else if(T>=rep1){ /* deux angles droits collés = un angle plat */
       equerreFA(c,V2[0],V2[1],{a:0,sens:1,L1:220,L2:150}); equerreFA(c,V2[0],V2[1],{a:180,sens:-1,L1:220,L2:150});
-      codeFA(c,V2,[V2[0]+1,V2[1]],[V2[0],V2[1]-1],{t:30}); codeFA(c,V2,[V2[0]-1,V2[1]],[V2[0],V2[1]-1],{t:30});
+      codeFA(c,V2,[V2[0]+1,V2[1]],[V2[0],V2[1]-1],{t:30}); codeFA(c,V2,[V2[0]-1,V2[1]],[V2[0],V2[1]-1],{t:30}); c.save(); c.strokeStyle='#e03131'; c.lineWidth=5; c.beginPath(); c.moveTo(V2[0],V2[1]); c.lineTo(V2[0],V2[1]-32); c.stroke(); c.restore();
       lueurTraitAs87P(c,V2,[V2[0]+220,V2[1]],(T-bLi)/.5); lueurTraitAs87P(c,V2,[V2[0]-220,V2[1]],(T-bLi)/.5);
       if(T>=bPl) arcAs87P(c,V2,0,180,88,{u:(T-bPl)/.6});
       ligneTA(c,T,215,385,[['droit',bPl],['+',bPl,J],['droit',bPl],['=',bPl],['plat',bPl,OK]],64,{maxW:560});
       piegeTA(c,T,'A',-54,515,['aigu : plus petit','qu’un seul angle droit'],bA,bPe,bIm+.3,{taille:48}); piegeTA(c,T,'B',-54,645,['droit : un seul','des deux'],bB,bCo,bQu+.3,{taille:48}); }
     else if(T>=q1){ /* deux équerres, angle droit contre angle droit */
       if(T>=aCo){ const g=1-lisseAs87P((T-aCo)/.8); equerreFA(c,V1[0]+60*g,V1[1],{a:0,sens:1,L1:240,L2:165}); equerreFA(c,V1[0]-60*g,V1[1],{a:180,sens:-1,L1:240,L2:165});
-        codeFA(c,[V1[0]+60*g,V1[1]],[V1[0]+60*g+1,V1[1]],[V1[0]+60*g,V1[1]-1],{t:30,u:(T-aCo)/.4}); codeFA(c,[V1[0]-60*g,V1[1]],[V1[0]-60*g-1,V1[1]],[V1[0]-60*g,V1[1]-1],{t:30,u:(T-aCo)/.4}); }
-      agatheAs87P(c,T,60,700,.55); et(c,T,aEn,`les deux ensemble${NBSP}: ?`,250,70,52,ORANGE); }
+        codeFA(c,[V1[0]+60*g,V1[1]],[V1[0]+60*g+1,V1[1]],[V1[0]+60*g,V1[1]-1],{t:30,u:(T-aCo)/.4}); codeFA(c,[V1[0]-60*g,V1[1]],[V1[0]-60*g-1,V1[1]],[V1[0]-60*g,V1[1]-1],{t:30,u:(T-aCo)/.4}); if(T>=aCo+.4){ c.save(); c.strokeStyle='#e03131'; c.lineWidth=5; for(const sg of [1,-1]){ c.beginPath(); c.moveTo(V1[0]+sg*60*g,V1[1]); c.lineTo(V1[0]+sg*60*g,V1[1]-32); c.stroke(); } c.restore(); } }
+      quaiAs87P(c,-20,140,700,740); agatheAs87P(c,T,60,700,.55); et(c,T,aEn,`les deux ensemble${NBSP}: ?`,250,70,52,ORANGE); }
     else if(T>=l3){ /* du plus fermé au plus ouvert */
       angleCAs87P(c,T,wAi,[-60,400],0,40,210,74); angleCAs87P(c,T,wDr,[240,400],0,90,190,74,{carre:true}); angleCAs87P(c,T,wOb,[680,400],0,135,150,58); angleCAs87P(c,T,wPl,[990,400],0,180,120,58);
       if(T>=wAi) ecrire(c,'aigu',40,470,54,'#74c0fc'); if(T>=wDr) ecrire(c,'droit',335,470,54,'#74c0fc'); if(T>=wOb) ecrire(c,'obtus',720,470,54,'#74c0fc'); if(T>=wPl) ecrire(c,'plat',990,470,54,'#74c0fc');
@@ -153,15 +153,15 @@ FILMS['angles-defi']=function(outils){
       if(T>=wFe){ const u=Math.min(1,(T-wFe)/1); c.save(); c.strokeStyle='#ffc078'; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(-50,580); c.lineTo(-50+1150*u,580); c.stroke(); if(u>=1){ c.fillStyle='#ffc078'; c.beginPath(); c.moveTo(1120,580); c.lineTo(1090,560); c.lineTo(1090,600); c.closePath(); c.fill(); } c.restore(); }
       et(c,T,wFe,'plus fermé',100,660,52,ROSE); et(c,T,wOu,'plus ouvert',940,660,52,VERT); }
     else if(T>=l2){ /* le pont baissé : la route prolonge le quai, angle plat */
-      const b=T<vBa?90:90*(1-lisseAs87P((T-vBa)/.9)); pontAAs87P(c,T,b); poteauAs87P(c,1060,470,92); pelicanAs87P(c,T,1062,378,.62,-1);
+      const b=T<vBa?90:90*(1-lisseAs87P((T-vBa)/.9)); pontAAs87P(c,T,b,{garde:T<vPl}); poteauAs87P(c,1060,470,92); pelicanAs87P(c,T,1062,378,.62,-1);
       lueurTraitAs87P(c,HGAs87P,[-80,HGAs87P[1]],(T-vQuai)/.5); lueurTraitAs87P(c,HGAs87P,[810,HGAs87P[1]],(T-vRo)/.5);
       if(T>=vPl) arcAs87P(c,HGAs87P,0,180,96,{u:(T-vPl)/.6});
       et(c,T,vLi,'une ligne bien droite',430,150,56,BLEU); et(c,T,vPl,'angle plat',430,280,60,VERT,1); }
     else if(T>=l1){ /* la route se lève : aigu, puis droit */
       const b=leveeL1(T), xv=T<uVo?950:950-270*lisseAs87P((T-uVo)/1.6);
-      pontAAs87P(c,T,b,{eauTrait:T>=uEau}); poteauAs87P(c,1060,470,92); pelicanAs87P(c,T,1062,378,.62,-1); voilierAs87P(c,T,xv,665,.7);
-      if(T<uDt) arcAs87P(c,HGAs87P,0,b,110,{u:T>=uAi?1:0}); else codeFA(c,HGAs87P,[HGAs87P[0]+1,HGAs87P[1]],[HGAs87P[0],HGAs87P[1]-1],{t:46,u:(T-uDt)/.4});
-      if(T>=uEau) ecrire(c,'l’eau',600,432,46,'#d0ebff');
+      pontAAs87P(c,T,b,{eauTrait:T>=uEau}); poteauAs87P(c,1060,470,92); pelicanAs87P(c,T,1062,378,.62,-1); voilierAs87P(c,T,xv,700,.62);
+      if(T<uDt) arcAs87P(c,HGAs87P,0,b,110,{u:T>=uAi?1:0}); else { const K=[HGAs87P[0]+30,HGAs87P[1]]; codeFA(c,K,[K[0]+1,K[1]],[K[0],K[1]-1],{t:46,u:(T-uDt)/.4}); }
+      if(T>=uEau) ecrire(c,'l’eau',520,555,50,'#e7f5ff');
       if(T<uDr) et(c,T,uAi,'angle aigu',150,150,58,ORANGE,1); else et(c,T,uDt,'angle droit',150,150,58,VERT,1); }
     else { /* l'accroche : le port */
       const xv=950; portAs87P(c,T,leveeAcc(T),xv);
