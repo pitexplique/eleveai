@@ -131,7 +131,7 @@ FILMS['probleme-defi']=function(outils){
     phrase:[ph('Combien de coups',mq('Combien'),mq('de'),mq('coups',3)),ph(`en tout${NBSP}?`,mq('en'),mq('tout'))],pause:pauseQ,
     choix:[['31','trente'],['63','soixante-trois'],['16','seize']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`31${NBSP}coups`,r31)],suite:[] };
-  poserMiniature(outils,q+7,'Combien<br>de coups ?');
+  poserMiniature(outils,q-.3,'Combien<br>de coups ?',ardoiseMini([[`5 trous${NBSP}: 3 coups`,'#ffd43b'],[`4 trous${NBSP}: 4 coups`]],560,310));
   return { clips,FIN,titre:"Le minigolf",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

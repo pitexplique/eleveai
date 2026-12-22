@@ -150,7 +150,7 @@ FILMS['plusieurs-etapes']=function(outils){
     phrase:[ph('Combien de points',mq('Combien'),mq('de'),mq('points',3)),ph(`maintenant${NBSP}?`,mq('maintenant'))],pause:pauseQ,
     choix:[['12','douze'],['57','cinquante-sept'],['27','vingt-sept']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`27${NBSP}points`,r27)],suite:[] };
-  poserMiniature(outils,q+7,'Combien<br>de points ?');
+  poserMiniature(outils,q-.3,'Combien<br>de points ?',ardoiseMini([[`déjà${NBSP}15 points`,'#ffd43b'],['3 passages'],[`à 4 points`]],560,310));
   return { clips,FIN,titre:"Le roller derby",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

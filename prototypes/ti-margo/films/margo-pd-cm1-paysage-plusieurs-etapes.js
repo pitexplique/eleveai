@@ -201,7 +201,7 @@ FILMS['plusieurs-etapes']=function(outils){
       ['loup','cochon','mouton'].forEach((ty,i)=>{ const t=q3+i*.15, x=10+i*130; if(T>=t){ const z=Math.min(1,zoom(T,t,.3)); c.save(); c.translate(x,40); c.scale(z,z); c.translate(-x,-40); pantinPd61P(c,x,300,.56,T,ty,{croix:[x,52],danse:0}); c.restore(); } });
       et(c,T,qMa,'3 marionnettes',112,382,48,BLEU); et(c,T,q45,`45${NBSP}€ chacune`,112,462,48,ORANGE);
       rideauPd61P(c,-30,548,110,120,zoom(T,qRi,.3)*(T>=qRi?1:0)); et(c,T,qRi,'1 rideau',170,570,50,ROSE); et(c,T,q12,`à 12${NBSP}€`,170,666,50,ORANGE);
-      seraphinPd61P(c,384,715,.65,'droit'); pantinPd61P(c,384+170*.65,640,.36,T,'cochon',{croix:[384+170*.65,715-460*.65],danse:.6}); }
+      seraphinPd61P(c,360,715,.65,'droit'); pantinPd61P(c,360+170*.65,640,.36,T,'cochon',{croix:[360+170*.65,715-460*.65],danse:.6}); }
     else if(T>=l2){ /* la salle, puis les deux étapes */
       sallePd61P(c,T,-1,-1,-1,{brille:T<l3?b100:null});
       if(T<cRe){ et(c,T,a4,'4 rangées',95,60,54,BLEU); et(c,T,a25,`de 25 chaises`,490,60,54,BLEU); et(c,T,a18,`18 vides`,880,60,54,ORANGE); }
