@@ -1697,6 +1697,7 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * la position, gauche et droite, les flèches).
      * 22/12 : + 4 paysages pilotes de moyenne section (compter, autant, continuer
      * un motif, la position), gardés par Frédéric.
+     * 22/12 (GS lots 7-8) : + 2 vidéos de grande section (comparer des longueurs).
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
