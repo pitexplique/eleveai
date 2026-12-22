@@ -125,7 +125,7 @@ FILMS['code-deplacement']=function(outils){
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:lettreT('01b-reponse','C')-r,
     phrase:[ph(`Vers quoi regarde‑t‑elle${NBSP}?`,qVe,mq('quoi'),mq('regarde-t-elle'))],pause:pauseQ,
-    choix:[['Vers la porte, à l’opposé','porte'],['Vers le canapé, sur le côté','canapé'],['Vers la fenêtre, comme au départ','fenêtre']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
+    choix:[['Vers la porte, à\u00a0l’opposé','porte'],['Vers le canapé, sur\u00a0le\u00a0côté','canapé'],['Vers la fenêtre, comme\u00a0au\u00a0départ','fenêtre']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph('un tour complet',mr('un'),rTo,mr('complet'))],suite:[] };
   poserMiniature(outils,q+6,'Demi-tour,<br>puis demi-tour ?',ardoiseMini([['Demi-tour,','#ffd43b'],['puis demi-tour :'],['elle regarde… ?']],560,310));
   return { clips,FIN,titre:"La voiture téléguidée",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
