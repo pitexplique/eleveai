@@ -18,7 +18,7 @@ import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
 import BandeauNoel from "@/components/accueil/BandeauNoel";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
-import TuilesAcces, { ACCES_CAHIERS } from "@/components/accueil/TuilesAcces";
+import TuilesAcces, { accesCahiers } from "@/components/accueil/TuilesAcces";
 import PastilleCahiers from "@/components/accueil/PastilleCahiers";
 import PastilleCyclone from "@/components/accueil/PastilleCyclone";
 import Temoignages from "@/components/accueil/Temoignages";
@@ -56,7 +56,7 @@ function compterParClasse() {
 const slab = Roboto_Slab({ subsets: ["latin"], weight: ["300", "700"], display: "swap" });
 
 /** La classe du coach → son dossier de vidéos sur R2 (et la clé de /video). */
-const DOSSIER_VIDEO: Record<string, string> = {
+export const DOSSIER_VIDEO: Record<string, string> = {
   "terminale-spe": "terminale",
   "premiere-spe": "premiere",
   premiere: "premiere-commun",
@@ -184,7 +184,7 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
         <section className="mt-14" aria-label="Cahiers de vacances">
           <h2 className="text-center text-3xl font-black sm:text-4xl">Les cahiers de vacances</h2>
           <p className="mt-2 text-center font-bold text-slate-600">Une page par jour, à imprimer, gratuits.</p>
-          <TuilesAcces className="mx-auto mt-6 max-w-5xl" acces={ACCES_CAHIERS} titre="Cahiers de vacances" />
+          <TuilesAcces className="mx-auto mt-6 max-w-5xl" acces={accesCahiers()} titre="Cahiers de vacances" />
         </section>
 
         {/* 4 bis. ILS EN PARLENT (03/12) : seulement de vrais témoignages, anonymisés (lib/temoignages.ts). */}

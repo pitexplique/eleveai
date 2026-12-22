@@ -18,6 +18,8 @@ export type VideoListe = {
   id: string;
   titre: string;
   classe: string;
+  /** Clé de rangement : l'id, ou « margo-012-… » pour un épisode de Ti Margo (page.tsx). */
+  tri: string;
   short: boolean;
   publiee: boolean;
   vignette: string | null;
@@ -40,8 +42,8 @@ const RANG = new Map(CLASSES.map(([k], i) => [k, i]));
 const libelleClasse = (c: string) => LIBELLE.get(c) ?? c;
 
 const sansAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-// Paysages d'abord, puis shorts ; à l'intérieur, l'ordre des ids (les épisodes se suivent).
-const ordre = (a: VideoListe, b: VideoListe) => Number(a.short) - Number(b.short) || a.id.localeCompare(b.id, "fr");
+// Paysages d'abord, puis shorts ; à l'intérieur, la clé de tri (les épisodes se suivent).
+const ordre = (a: VideoListe, b: VideoListe) => Number(a.short) - Number(b.short) || a.tri.localeCompare(b.tri, "fr");
 
 // ⛔ En pause (preload="metadata", jamais autoPlay) : il appuie lui-même.
 function LecteurUne({ v, short }: { v: VideoUne; short?: boolean }) {

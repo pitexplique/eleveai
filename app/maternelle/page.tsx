@@ -12,6 +12,7 @@ import Link from "next/link";
 import { buildKnowledgeGsMaths } from "@/lib/tutor-v4/knowledge/maths/gs/buildKnowledgeGs";
 import { buildKnowledgeMsMaths } from "@/lib/tutor-v4/knowledge/maths/ms/buildKnowledgeMs";
 import { buildKnowledgePsMaths } from "@/lib/tutor-v4/knowledge/maths/ps/buildKnowledgePs";
+import { toutesLesVideos } from "@/lib/videos/r2";
 
 export const metadata: Metadata = {
   title: "Maternelle : petite, moyenne et grande section",
@@ -103,6 +104,20 @@ export default function MaternellePage() {
               </li>
             ))}
           </ul>
+
+          {/* 22/12/2026 : la page ne menait pas aux films (« on a PS et GS »). */}
+          <h3 className="mt-8 text-xl font-black">Les dessins animés de Ti Margo</h3>
+          <p className="mt-2 max-w-3xl text-slate-700">Un petit film par jeu du coach : une histoire, une question, et votre enfant répond à voix haute.</p>
+          <p className="mt-3 flex flex-wrap gap-3">
+            {PORTES.map((p) => {
+              const films = toutesLesVideos().filter((v) => v.fichier.startsWith(`${p.classe}/`) && !v.short).length;
+              return films > 0 ? (
+                <Link key={p.classe} href={`/video?classe=${p.classe}`} className={`rounded-2xl border-2 ${p.bord} ${p.fond} px-4 py-2 font-bold hover:shadow`}>
+                  {p.nom} : {films} films
+                </Link>
+              ) : null;
+            })}
+          </p>
 
           <h3 className="mt-8 text-xl font-black">Des cartes en dessins, à imprimer</h3>
           <p className="mt-2 max-w-3xl text-slate-700">Un thème par carte, de grands dessins, une phrase courte que vous lisez. À coller au mur ou à regarder ensemble.</p>

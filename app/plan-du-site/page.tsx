@@ -7,6 +7,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DOSSIER_VIDEO } from "@/app/accueil/AccueilCeo";
 import { CLASSES_COACH } from "@/components/accueil/CoachChoisisTaClasse";
 import { ACCES_DIRECTS } from "@/components/accueil/TuilesAcces";
 import { PROGRAMME_CLASSES, listerNotionsAvecPage } from "@/lib/programme";
@@ -34,7 +35,8 @@ const AUTRES: { titre: string; liens: [string, string][] }[] = [
       ["/coach-ia/francais", "Le coach de français"],
       ["/coach-ia/english-maths", "Les maths en anglais"],
       ["/coach-ia/espagnol", "Le coach d'espagnol"],
-      ...ACCES_DIRECTS.map((a): [string, string] => [a.href, a.label]),
+      ["/video", "Toutes les vidéos"],
+      ...ACCES_DIRECTS.filter((a) => a.href !== "/video").map((a): [string, string] => [a.href, a.label]),
       ["/cartes-mentales", "Cartes mentales"],
       ["/defis-du-jour", "Défis du jour"],
       ["/tables-de-multiplication", "Tables de multiplication"],
@@ -113,6 +115,7 @@ export default function PlanDuSitePage() {
                 <h3 className="text-xl font-black text-emerald-800">{m.label}</h3>
                 <ul className="mt-2 space-y-1">
                   <li><Link href={`/coach-ia/maths?classe=${m.slug}`} className={lien}>Le coach, sans rien lire</Link></li>
+                  <li><Link href={`/video?classe=${m.slug}`} className={lien}>Dessins animés de Ti Margo</Link></li>
                   <li><Link href={`/cartes-mentales#${m.slug}`} className={lien}>Cartes en dessins</Link></li>
                   <li><Link href={`/cahier-vacances#${m.slug}-pdf`} className={lien}>Cahier de vacances</Link></li>
                 </ul>
@@ -131,6 +134,7 @@ export default function PlanDuSitePage() {
                 </h3>
                 <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold">
                   <Link href={`/coach-ia/maths?classe=${c.slug}`} className={lien}>Coach</Link>
+                  <Link href={`/video?classe=${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className={lien}>Vidéos</Link>
                   <Link href={`/fiches-exercices?classe=maths-${c.slug}`} className={lien}>Exercices</Link>
                   {c.cahierSlug && <Link href={`/cahier-vacances/${c.cahierSlug}`} className={lien}>Cahier de vacances</Link>}
                 </p>

@@ -18,6 +18,7 @@ import LecteurVideo from "@/components/LecteurVideo";
 import { ficheExercicesHrefPourCoach } from "@/lib/fiches-exercices/registre";
 import { ficheHrefPourCoach } from "@/lib/fiches/registre";
 import BILANS_NOTIONS from "@/lib/videos/bilans-notions.json";
+import DATES_VIDEOS from "@/lib/videos/dates-videos.json";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -37,8 +38,17 @@ const ID_YOUTUBE = /^[\w-]{11}$/;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const v = trouverVideo(id);
-  // noindex : la vitrine publique reste YouTube (sitemap vidéo, abonnés).
-  return { title: v ? v.titre : "Vidéo", robots: { index: false, follow: false } };
+  // ⭐ 22/12/2026, Frédéric : « les vidéos seront réservées aux abonnés au bout de 10 clics,
+  // donc on peut les indexer sur Google ». Avant : noindex (« la vitrine reste YouTube »).
+  // La canonique est l'id du manifeste : la même page répond aussi à l'ID YouTube.
+  if (!v) return { title: "Vidéo", robots: { index: false, follow: false } };
+  const propre = v.titre.replace(/\s*#Shorts\s*$/i, "");
+  return {
+    title: propre,
+    description: `${propre}. ${v.short ? "Un short" : "Une vidéo"} de maths EleveAI, à regarder sans publicité, puis à travailler dans le coach.`,
+    alternates: { canonical: `/video/${v.id}` },
+    openGraph: v.poster ? { images: [urlR2(v.poster)] } : undefined,
+  };
 }
 
 export default async function PageVideo({ params }: Props) {
@@ -58,8 +68,31 @@ export default async function PageVideo({ params }: Props) {
   const cleNotion = q ? `${q.get("classe")}/${q.get("notion")}` : "";
   const bilanNotion = cleNotion in BILANS_NOTIONS ? `/cartes-mentales/maths/${cleNotion}` : null;
 
+  // ⭐ 22/12/2026 — la fiche que Google lit pour montrer la vignette dans ses résultats
+  // (« VideoObject »). Elle exige une vignette et une date : sans l'une des deux, pas de
+  // fiche (dates : lib/videos/dates-videos.json, `node scripts/dates-videos.mjs`).
+  const date = (DATES_VIDEOS as Record<string, string>)[v.id];
+  const propre = v.titre.replace(/\s*#Shorts\s*$/i, "");
+  const fiche =
+    v.poster && date
+      ? {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: propre,
+          description: `${propre}. ${v.short ? "Un short" : "Une vidéo"} de maths EleveAI, à regarder sans publicité, puis à travailler dans le coach.`,
+          thumbnailUrl: [urlR2(v.poster)],
+          uploadDate: `${date}T08:00:00+04:00`,
+          contentUrl: urlR2(v.fichier),
+          inLanguage: "fr",
+          isFamilyFriendly: true,
+        }
+      : null;
+
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-6 text-white">
+      {fiche ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(fiche).replace(/</g, "\\u003c") }} />
+      ) : null}
       <div className={v.short ? "mx-auto max-w-sm" : "mx-auto max-w-5xl"}>
         <Link
           href="/video"

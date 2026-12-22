@@ -38,8 +38,18 @@ export const ACCES_PROF = [
 /* 12/12/2026 — les CAHIERS DE VACANCES sur l'accueil (Frédéric : « 1 2 et 3 »), mêmes
    tuiles pastel, sous « Tout ce qu'il y a dans ta classe ». Tout ouvre le hub
    /cahier-vacances (ancres) : un Link vers un PDF ferait naviguer le routeur dans le vide. */
+// 22/12/2026 : la tuile de Noël ne s'affiche que du 1er novembre au 6 janvier (comme le
+// bandeau des fêtes) ; le reste de l'année, « Tous les cahiers » prend sa place (6 tuiles).
+export const accesCahiers = (jour = new Date()) => {
+  const noel = jour.getMonth() >= 10 || (jour.getMonth() === 0 && jour.getDate() <= 6);
+  return [
+    noel
+      ? { href: "/cahier-vacances#noel", label: "Le cahier de Noël (CP-CE1)", Icone: Gift, couleur: "text-emerald-600", fond: "bg-emerald-100" }
+      : { href: "/cahier-vacances", label: "Tous les cahiers", Icone: Gift, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+    ...ACCES_CAHIERS,
+  ];
+};
 export const ACCES_CAHIERS = [
-  { href: "/cahier-vacances#noel", label: "Le cahier de Noël (CP-CE1)", Icone: Gift, couleur: "text-emerald-600", fond: "bg-emerald-100" },
   // 22/12/2026 : PS, MS et GS ont leur cahier (« on a PS et GS ») ; « Maths et français » du 17/12.
   { href: "/cahier-vacances#ps-pdf", label: "Maternelle : PS, MS, GS", Icone: Shapes, couleur: "text-amber-500", fond: "bg-amber-100" },
   { href: "/cahier-vacances#ecole", label: "École : CP → 6ᵉ", Icone: Backpack, couleur: "text-rose-600", fond: "bg-rose-100" },

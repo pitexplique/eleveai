@@ -2,6 +2,7 @@
 
 import type { MetadataRoute } from "next";
 import { getAllBlogPosts } from "@/data/blogPosts";
+import { toutesLesVideos } from "@/lib/videos/r2";
 import { NIVEAUX, motsDeLaClasse } from "@/lib/dico";
 import { cgvEnVigueur } from "@/lib/legal/editeur";
 import { UNE_COURANTE } from "@/lib/accueil/une";
@@ -43,6 +44,9 @@ const LASTMOD_JOURNAL = new Date("2026-07-23");
 const LASTMOD_MACHINES = new Date("2026-07-18");
 const LASTMOD_EXPLORER = new Date("2026-07-02");
 const LASTMOD_CORE    = new Date("2026-06-25");
+// 22/12/2026 : le coach a beaucoup changé depuis juin (planches Ti Margo, vrai/faux CP → 4e,
+// maternelle PS-MS-GS) et ses lignes disaient encore « 25 juin » → une date à lui.
+const LASTMOD_COACH   = new Date("2026-12-22");
 const LASTMOD_CAHIERS = new Date("2026-06-29");
 // 15/12 : le hub /cahier-vacances présente les cahiers PDF (Noël, CP → 3e) en cartes illustrées.
 const LASTMOD_CAHIERS_PDF = new Date("2026-12-17");
@@ -117,18 +121,20 @@ const ROUTES: RouteConfig[] = [
   { path: "/explorer",        priority: 0.9,  changeFrequency: "weekly", lastMod: LASTMOD_EXPLORER },
 
   // ── OUTILS ÉLÈVES ──────────────────────────────────────────────────────────
-  { path: "/coach-brevet",    priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
-  { path: "/coach-bac-spe",   priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
-  { path: "/coach-ia/english-maths",  priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
+  { path: "/coach-brevet",    priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_COACH },
+  { path: "/coach-bac-spe",   priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_COACH },
+  { path: "/coach-ia/english-maths",  priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_COACH },
   // 03/12/2026 : /coach/serie manquait alors que c'est la 2e page la plus vue
   // (canonique sur elle-même). /coach-ia/maths reste : 230 visiteurs/semaine.
-  { path: "/coach/serie",       priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
-  { path: "/coach-ia/maths",    priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
+  { path: "/coach/serie",       priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_COACH },
+  { path: "/coach-ia/maths",    priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_COACH },
   // 16/12/2026 : les trois portes du coach de maternelle (PS, MS, GS).
   { path: "/maternelle",        priority: 0.9,  changeFrequency: "weekly", lastMod: new Date("2026-12-16") },
   // 22/12/2026 : le plan du site pour les visiteurs (classes et notions), lié depuis le pied de page.
   { path: "/plan-du-site",      priority: 0.5,  changeFrequency: "weekly", lastMod: new Date("2026-12-22") },
-  { path: "/coach-ia/francais", priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
+  // 22/12/2026, Frédéric : « la vidéothèque visible dans Google » (la galerie était noindex).
+  { path: "/video",             priority: 0.9,  changeFrequency: "weekly", lastMod: new Date("2026-12-22") },
+  { path: "/coach-ia/francais", priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_COACH },
   { path: "/coach-ia/ia",       priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/espagnol", priority: 0.9,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/economie", priority: 0.85, changeFrequency: "weekly", lastMod: LASTMOD_CORE },
@@ -1451,6 +1457,18 @@ const enigmesRoutes: RouteConfig[] = listerProblemes().map((n) => ({
   lastMod: new Date("2026-11-19"),
 }));
 
+// ⭐ 22/12/2026, Frédéric : « les vidéos seront réservées aux abonnés au bout de 10 clics,
+// donc on peut les indexer sur Google ». Une ligne par vidéo de la galerie (mêmes
+// exclusions que app/video/page.tsx : écriture en anglais, essais), sous son id du manifeste.
+const videosRoutes: RouteConfig[] = toutesLesVideos()
+  .filter((v) => v.vignette && !/\/(gb|en)\//.test(v.fichier) && !/^(english|writing)\b/i.test(v.titre) && !/^\d-(premier|exemple|essai|version)/.test(v.id))
+  .map((v) => ({
+    path: `/video/${v.id}`,
+    priority: v.short ? 0.4 : 0.6,
+    changeFrequency: "monthly" as const,
+    lastMod: new Date("2026-12-22"),
+  }));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // Routes statiques
   const staticRoutes = [
@@ -1466,6 +1484,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...famillesEcritureRoutes,
     ...fichesEcritureRoutes,
     ...enigmesRoutes,
+    ...videosRoutes,
   ].map((route) => {
     const videosFiche = VIDEOS_FICHES[route.path];
     const videos =
