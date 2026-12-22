@@ -104,7 +104,7 @@ FILMS['durees-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la course sur le grand fleuve */
       fleuvePd69(c,T); const b=Math.sin(T*2)*4;
-      piroguePd69(c,T,140+T*6,860+T*6,400+b,{coul:'#c92a2a',motif:'#f8f9fa',n:6,s:.72});
+      piroguePd69(c,T,110+T*6,830+T*6,400+b,{coul:'#c92a2a',motif:'#f8f9fa',n:6,s:.72});
       piroguePd69(c,T,20,1000,610-b,{coul:'#1c7ed6',motif:'#ffd43b',n:6,s:1,fin:120});
       margoPd69(c,836,596-b,.78,{coiffe:'casquette',teinte:'#f08c00'}); tambourPd69(c,930,596-b,38,coup(T));
       if(T<tFl) et(c,T,tPi,'la course de pirogues',528,72,64,BLEU); else if(T<tRy) et(c,T,tFl,'le grand fleuve',528,72,66,VERT); else if(T<tB1) et(c,T,tRy,'je donne le rythme',528,72,64,ORANGE);
@@ -127,7 +127,7 @@ FILMS['durees-defi']=function(outils){
     else { /* la question : l'aller, le retour */
       ardoise(c);
       ligneTA(c,T,528,230,[[`l’aller${NBSP}:`,tAl,'#8ce99a'],[U('1 h'),t1],[U('35 min'),t35]],84,{maxW:960}); flechePd69(c,140,916,300,'#8ce99a',(T-tAl)/.6);
-      ligneTA(c,T,528,400,[[`le retour${NBSP}:`,tRe,ORC],[U('50 min'),t50]],84,{maxW:960}); flechePd69(c,916,140,470,ORC,(T-tRe)/.6);
+      ligneTA(c,T,528,400,[[`le retour${NBSP}:`,tRe,ORC],[U('50 min'),t50]],84,{maxW:960}); flechePd69(c,740,140,470,ORC,(T-tRe)/.6);
       c.save(); c.fillStyle='#3d8fd1'; c.beginPath(); c.roundRect(40,560,976,140,30); c.fill(); c.restore(); piroguePd69(c,T,110,946,612,{coul:'#1c7ed6',motif:'#ffd43b',n:5,s:.72,fin:80});
       margoPd69(c,820,602,.5,{coiffe:'casquette',teinte:'#f08c00'}); tambourPd69(c,876,602,26,0);
       bandeauPd69(c,T,[[`en tout${NBSP}:`,tCo,JAC],['?',tTo,J]],100); }
