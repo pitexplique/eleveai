@@ -174439,6 +174439,143 @@
       ]
     },
     {
+      "id": "margo-gs-motif-continuer",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_continuer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/53-gs-motif-continuer/eleveai-maths-margo-gs-motif-continuer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/53-gs-motif-continuer/eleveai-maths-margo-gs-motif-continuer-paysage-miniature.png",
+      "titre": "Les colliers de la bijoutière : continuer le collier — Ti Margo — épisode 53 · Maths grande section",
+      "accroche": "Céleste est bijoutière : elle fabrique des colliers et des bagues. Dans ses colliers, les perles ne sont pas mises n'importe comment. Avec Ti Margo, on les continue !\n\nDans cette vidéo :\n• je cherche ce qui revient toujours pareil : c'est la règle\n• je la dis tout haut\n• et je sais ce qui vient après\n\n⏸ 2 questions-pauses : l'enfant dit les couleurs tout haut, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_continuer&display=simple\n\n🦎 Épisode 53 de Ti Margo d'EleveAI en grande section, série « Les motifs ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colliers de la bijoutière"
+        ],
+        [
+          "00:17",
+          "La règle du collier"
+        ],
+        [
+          "00:34",
+          "Dire les couleurs tout haut"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "algorithme",
+        "continuer une suite",
+        "collier",
+        "perles",
+        "bijoutière",
+        "forêt",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Rouge, bleue, rouge, bleue, rouge… Quelle perle vient après ?",
+          "choix": [
+            "la bleue",
+            "la rouge",
+            "la verte"
+          ],
+          "reponse": 0,
+          "explication": "Une rouge, une bleue, et on recommence. Après la rouge, c'est la bleue ! Avec la rouge, il y aurait deux rouges de suite. Et la verte n'est pas dans ce collier."
+        },
+        {
+          "t": "01:29",
+          "question": "Violette, jaune, jaune. Violette, jaune, jaune. Violette, jaune… Quelle perle vient après ?",
+          "choix": [
+            "la violette",
+            "la blanche",
+            "la jaune"
+          ],
+          "reponse": 2,
+          "explication": "La règle, c'est une violette, et deux jaunes. Après la violette, j'ai mis une seule jaune : il en faut encore une ! La violette, ce sera juste après. Et la blanche n'est pas dans la règle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-motif-continuer-short",
+      "notionId": "motifs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_motif_continuer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-motif-continuer",
+      "fichier": "gs/maths/ti-margo/53-gs-motif-continuer/eleveai-maths-margo-gs-motif-continuer-short.mp4",
+      "miniature": "gs/maths/ti-margo/53-gs-motif-continuer/eleveai-maths-margo-gs-motif-continuer-short-miniature.png",
+      "titre": "Le collier de la forêt : qu'est-ce qui vient après ? — grande section #Shorts",
+      "accroche": "Dans la forêt, Ti Margo a ramassé des glands et des feuilles. Il en fait un long collier, sur un tronc !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=motifs&microId=gs_motif_continuer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "motif",
+        "algorithme",
+        "continuer une suite",
+        "collier",
+        "perles",
+        "bijoutière",
+        "forêt",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Gland, feuille, feuille. Gland, feuille, feuille. Gland, feuille… Qu'est-ce qui vient après ?",
+          "choix": [
+            "un gland",
+            "une feuille",
+            "un champignon"
+          ],
+          "reponse": 1,
+          "explication": "Un gland, deux feuilles, et on recommence. Il manque la deuxième feuille ! Le gland, ce sera juste après. Et le champignon n'est pas dans la règle."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
