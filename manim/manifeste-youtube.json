@@ -174161,6 +174161,145 @@
       ]
     },
     {
+      "id": "margo-gs-masse-balance",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_masse_balance",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-paysage-miniature.png",
+      "titre": "La balance de la chocolatière : le plus lourd — Ti Margo — épisode 45 · Maths grande section",
+      "accroche": "Coline est chocolatière : elle fabrique des œufs et des lapins en chocolat. Elle a une belle balance, avec deux plateaux ! Avec Ti Margo, on trouve le plus lourd.\n\nDans cette vidéo :\n• la balance descend du côté le plus lourd\n• et attention : gros ne veut pas dire lourd\n\n⏸ 2 questions-pauses : l'enfant fait la balance avec ses bras, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_balance&display=simple\n\n🦎 Épisode 45 de Ti Margo d'EleveAI en grande section, série « Longueurs et masses ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance de la chocolatière"
+        ],
+        [
+          "00:19",
+          "L'œuf et la cerise"
+        ],
+        [
+          "00:33",
+          "La balance avec les bras"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "balance",
+        "le plus lourd",
+        "le plus léger",
+        "masse",
+        "peser",
+        "chocolatière",
+        "chocolat",
+        "hérisson",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Ces deux œufs ont la même taille. Sur la balance, l'œuf rouge est en haut, et l'œuf bleu est en bas. Lequel est le plus lourd ?",
+          "choix": [
+            "l'œuf rouge",
+            "les deux pareils",
+            "l'œuf bleu"
+          ],
+          "reponse": 2,
+          "explication": "La balance descend du côté de l'œuf bleu : c'est le plus lourd. Coline les ouvre. L'œuf bleu est plein de chocolat, et le rouge est vide ! S'ils étaient aussi lourds l'un que l'autre, la balance resterait droite."
+        },
+        {
+          "t": "01:30",
+          "question": "Un gros sac de guimauves, tout léger, et un petit lapin en chocolat, bien lourd, sur la balance. Que va-t-elle faire ? La jaune descend du côté des guimauves, la verte du côté du lapin, et la rose reste droite.",
+          "choix": [
+            "la balance jaune",
+            "la balance verte",
+            "la balance rose"
+          ],
+          "reponse": 1,
+          "explication": "La balance descend du côté du petit lapin : il est plus lourd que le gros sac ! Les guimauves prennent beaucoup de place, mais elles sont légères. Gros ne veut pas dire lourd !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-masse-balance-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_masse_balance",
+      "type": "short",
+      "renvoie_vers": "margo-gs-masse-balance",
+      "fichier": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-short.mp4",
+      "miniature": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-short-miniature.png",
+      "titre": "La balance du hérisson : le plus lourd — grande section #Shorts",
+      "accroche": "Avec une planche et une bûche, Ti Margo a fabriqué une balance. Le hérisson veut jouer avec lui !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_balance&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "balance",
+        "le plus lourd",
+        "le plus léger",
+        "masse",
+        "peser",
+        "chocolatière",
+        "chocolat",
+        "hérisson",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "D'un côté de la planche, une grosse boule de mousse, en haut. De l'autre, un petit caillou, en bas. Qu'est-ce qui est le plus lourd ?",
+          "choix": [
+            "le caillou",
+            "la mousse",
+            "les deux pareils"
+          ],
+          "reponse": 0,
+          "explication": "La planche descend du côté du caillou : c'est le plus lourd. La mousse est plus grosse, mais elle est toute légère. Et s'ils étaient pareils, la planche resterait droite."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

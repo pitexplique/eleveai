@@ -32433,5 +32433,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=duree&microId=duree_defi&display=simple"
+ },
+ "margo-gs-masse-balance": {
+  "fichier": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-paysage.mp4",
+  "poster": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-paysage-miniature.vignette.webp",
+  "titre": "La balance de la chocolatière : le plus lourd — Ti Margo — épisode 45 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_balance&display=simple"
+ },
+ "margo-gs-masse-balance-short": {
+  "fichier": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-short.mp4",
+  "poster": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/45-gs-masse-balance/eleveai-maths-margo-gs-masse-balance-short-miniature.vignette.webp",
+  "titre": "La balance du hérisson : le plus lourd — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_balance&display=simple"
  }
 }
