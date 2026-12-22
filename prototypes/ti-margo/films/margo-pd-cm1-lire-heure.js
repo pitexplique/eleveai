@@ -37,13 +37,24 @@ function margoPd65(c,x,yBas,s,{coiffe=null,maillot=null,guidon=false,echarpe=nul
   c.restore(); }
 /* Le bandeau du haut du short, OPAQUE, et sa ligne de calcul */
 function bandeauPd65(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); ligneTA(c,T,528,81,parts,taille,{maxW:800}); }
+/* L'HORLOGE dont les CHIFFRES restent lisibles : horlogeDO, puis chaque chiffre redessiné PAR-DESSUS les aiguilles, sur un petit disque du fond
+   (un petit disque du fond sous le chiffre que montre la grande aiguille : elle passe SOUS ce chiffre), avec les nombres qui brillent (nb), puis le bouchon central. Mêmes réglages que horlogeDO. */
+function horlogePd65(c,x,y,r,o={}){ horlogeDO(c,x,y,r,o); const z=o.z??1, nombres=o.nombres||'tous'; if(z<=0||nombres==='aucun') return; const k=Math.min(1.12,z), nb=o.nb||{}, fond=o.fond||'#fffdf5';
+  c.save(); c.translate(x,y); c.scale(k,k); const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11], tf=Math.round(r*(nombres==='quarts'?.26:.2));
+  const vm=(o.vis&&o.vis.m!=null)?o.vis.m:1, gm=vm<=0?null:(o.h!=null?(((o.h*60+(o.m||0))%60)/5):(o.nm??null));
+  c.font=`800 ${tf}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
+    if(gm!==null&&Math.abs(((gm-n)%12+18)%12-6)<.6){ c.fillStyle=fond; c.beginPath(); c.arc(px,py,r*(nombres==='quarts'?.17:.13),0,7); c.fill(); }
+    if(l>.05){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); }
+  c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill(); c.restore(); }
 /* Le RÉVEIL à cloches : horlogeDO (x, y, r) au boîtier rouge, deux cloches dorées et le marteau au-dessus (jusqu'à y − 1,4 r), deux pieds (jusqu'à y + 1,25 r) ; sonne = 0 → 1 (il tremble) */
 function reveilPd65(c,x,y,r,o={},sonne=0,T=0){ const z=o.z??1; if(z<=0) return; c.save(); const tr=sonne*Math.sin(T*60)*.04; c.translate(x,y); c.rotate(tr); c.translate(-x,-y);
   c.save(); c.translate(x,y); const k=Math.min(1.12,z); c.scale(k,k); c.lineCap='round';
   c.strokeStyle='#495057'; c.lineWidth=r*.11; for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*r*.55,r*.85); c.lineTo(sg*r*.78,r*1.2); c.stroke(); }
   c.strokeStyle='#495057'; c.lineWidth=r*.06; c.beginPath(); c.moveTo(0,-r*1.08); c.lineTo(0,-r*1.3); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.arc(0,-r*1.32,r*.07,0,7); c.fill();
   for(const sg of [-1,1]){ c.save(); c.translate(sg*r*.6,-r*.98); c.rotate(sg*.62); c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=r*.035; c.beginPath(); c.arc(0,0,r*.36,Math.PI,0); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#e67700'; c.beginPath(); c.arc(0,-r*.38,r*.05,0,7); c.fill(); c.restore(); }
-  c.restore(); horlogeDO(c,x,y,r,{coque:'#e03131',...o}); c.restore(); }
+  c.restore(); horlogePd65(c,x,y,r,{coque:'#e03131',...o}); c.restore(); }
 /* Le COQ : (x, yBas) les pattes, s ; sens = 1 (tête à droite) ou -1 ; chante = 0 → 1 (le bec s'ouvre). Hauteur ≈ 210 × s. */
 function coqPd65(c,x,yBas,s,sens=1,chante=0){ c.save(); c.translate(x,yBas); c.scale(sens*s,s); c.lineJoin='round'; c.lineCap='round';
   c.strokeStyle='#f59f00'; c.lineWidth=7; for(const k of [-12,12]){ c.beginPath(); c.moveTo(k,-58); c.lineTo(k,-4); c.moveTo(k-12,0); c.lineTo(k+14,0); c.stroke(); }
@@ -116,8 +127,7 @@ FILMS['lire-heure']=function(outils){
     else if(T>=r){ /* 5 h 35 */
       ardoise(c);
       reveilPd65(c,320,445,185,{h:5,m:35,lueur:{h:T<rGr?lu(T,rPe):0,m:lu(T,rGr)},nb:{5:T<rGr?lu(T,r5):0,7:lu(T,r7)}});
-      ligneTA(c,T,790,300,[[`5${NBSP}h`,r5b,HB]],120);
-      ligneTA(c,T,790,500,[['5',r5c,OK],['h',rH,OK],['35',r35b,OK]],140,{maxW:440});
+      if(T<r5c) ligneTA(c,T,790,420,[[`5${NBSP}h`,r5b,HB]],130); else ligneTA(c,T,790,420,[['5',r5c,OK],['h',r5c,OK],['35',r35b,OK]],130,{maxW:440});
       bandeauPd65(c,T,[['7',r7,MR],['×',r35-.15,J],['5',r35-.15],['=',r35-.05],['35',r35,MR]],96); }
     else { /* la question : le réveil */
       ardoise(c); margoDortPd65(c,190,690,1,false);
