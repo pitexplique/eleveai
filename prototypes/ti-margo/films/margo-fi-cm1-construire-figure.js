@@ -119,8 +119,8 @@ FILMS['construire-figure']=function(outils){
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:lettreT('01b-reponse','A')-r,
     phrase:[ph('Que dois-je',mq('Que'),mq('dois-je')),ph(`tracer ensuite${NBSP}?`,mq('tracer'),qEn)],pause:pauseQ,
-    choix:[['Un angle droit à chaque bout','angle'],['Un cercle à chaque bout','cercle'],['Un deuxième côté plus long','deuxième']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
-    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph('un angle droit à chaque bout',mr('A'),mr('A'),rEq,rEq,rCh,mr('bout'))],suite:[] };
+    choix:[['Un angle droit à chaque\u00a0bout','angle'],['Un cercle à chaque\u00a0bout','cercle'],['Un deuxième côté plus long','deuxième']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
+    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph('un angle droit à chaque\u00a0bout',mr('A'),mr('A'),rEq,rEq,rCh)],suite:[] };
   poserMiniature(outils,q+7.5,'La cabane<br>de la tortue',ardoiseMini([[`1er côté${NBSP}: 40${NBSP}cm`,'#ffd43b'],[`et ensuite${NBSP}?`]],560,310));
   return { clips,FIN,titre:"La cabane de la tortue",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
