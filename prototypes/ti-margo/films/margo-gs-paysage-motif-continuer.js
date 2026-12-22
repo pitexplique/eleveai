@@ -214,15 +214,27 @@ FILMS['motif-continuer']=function(outils){
   /* ---------- le collier au cou de Ti Margo : une toile DEVANT lui ---------- */
   const toileAV=document.createElement('canvas'); toileAV.width=LARGEUR; toileAV.height=HAUTEUR; toileAV.style.cssText='position:fixed;left:0;top:0;z-index:2;'; document.body.append(toileAV); const av=toileAV.getContext('2d');
   /* en unités de ech, depuis ses pieds : le collier part des deux côtés du cou et descend sur la poitrine */
-  function colTM(c,pl,T){ const e=pl.ech, cx=pl.x+(pl.cou||0)*e, cy=pl.sol-2.24*e, L=.25*e, H=.4*e, p=u=>[cx+L*Math.cos(PI*u),cy+H*Math.sin(PI*u)];
-    c.save(); c.strokeStyle='#3b2a1e'; c.lineWidth=4; c.lineCap='round'; c.beginPath(); for(let i=0;i<=24;i++) i?c.lineTo(...p(i/24)):c.moveTo(...p(0)); c.stroke(); c.restore();
-    ['violette','jaune','jaune','violette','jaune','jaune','violette'].forEach((k,i)=>{ const u=.1+i*.8/6, [x,y]=p(u), a=Math.atan2(H*Math.cos(PI*u),-L*Math.sin(PI*u)); perleBJ(c,k,x,y,{s:.072*e/RP,a,ombre:false}); }); }
+  function colTM(c,pl,T){ const e=pl.ech, cx=pl.x+(pl.cou||0)*e, cy=pl.sol-2.18*e; colierU(c,cx,cy,(pl.cl||.4)*e,(pl.ch||.66)*e,(pl.cr||.115)*e,7); }
+  /* le collier en U : six perles violette, jaune, jaune, violette, jaune, jaune (le motif deux fois), perles de rayon R */
+  function colierU(c,cx,cy,L,H,R,lw){ const p=u=>[cx+L*Math.cos(PI*u),cy+H*Math.sin(PI*u)];
+    c.save(); c.strokeStyle='#3b2a1e'; c.lineWidth=lw; c.lineCap='round'; c.beginPath(); for(let i=0;i<=30;i++) i?c.lineTo(...p(i/30)):c.moveTo(...p(0)); c.stroke(); c.restore();
+    ['violette','jaune','jaune','violette','jaune','jaune'].forEach((k,i)=>{ const u=.92-i*.84/5, [x,y]=p(u), a=Math.atan2(H*Math.cos(PI*u),-L*Math.sin(PI*u)); perleBJ(c,k,x,y,{s:R/RP,a,ombre:false}); }); }
+  /* le reflet de Ti Margo dans la psyché (dessin simple, vu de face, avec son collier) */
+  function refletTM(c,T){ const mx=1560, my=600, b=Math.sin(T*2.2)*3; c.save(); c.beginPath(); c.ellipse(mx,my,124,234,0,0,7); c.clip(); c.globalAlpha=.92;
+    c.lineWidth=6; c.strokeStyle='#2f7d1f'; c.fillStyle='#86c540'; c.beginPath(); c.ellipse(mx,my+250+b,118,230,0,0,7); c.fill(); c.stroke();
+    c.fillStyle='#ffe66d'; c.beginPath(); c.ellipse(mx,my+250+b,58,200,0,0,7); c.fill();
+    c.strokeStyle='#1d5fa8'; c.lineWidth=18; for(const d of [-1,1]){ c.beginPath(); c.moveTo(mx+d*80,my+40+b); c.lineTo(mx+d*92,my+234); c.stroke(); }
+    c.lineWidth=6; c.strokeStyle='#2f7d1f'; c.fillStyle='#86c540'; c.beginPath(); c.ellipse(mx,my-40+b,104,78,0,0,7); c.fill(); c.stroke();
+    for(const d of [-1,1]){ const ex=mx+d*48, ey=my-112+b; c.fillStyle='#86c540'; c.beginPath(); c.arc(ex,ey,40,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; c.beginPath(); c.arc(ex,ey+4,30,0,7); c.fill(); c.fillStyle='#1f5fa0'; c.beginPath(); c.arc(ex+d*-4,ey+6,15,0,7); c.fill(); c.fillStyle='#111'; c.beginPath(); c.arc(ex+d*-4,ey+6,8,0,7); c.fill(); }
+    c.fillStyle='#5a1414'; c.beginPath(); c.ellipse(mx,my-14+b,52,26,0,0,PI); c.fill(); c.fillStyle='#f07a7a'; c.beginPath(); c.ellipse(mx,my+2+b,26,10,0,0,PI); c.fill();
+    colierU(c,mx,my+40+b,80,140,22,6);
+    c.globalAlpha=1; c.fillStyle='rgba(255,255,255,.35)'; for(const [d,w] of [[-80,40],[-20,16]]){ c.beginPath(); c.moveTo(mx+d,my+260); c.lineTo(mx+d+w,my+260); c.lineTo(mx+d+w+150,my-260); c.lineTo(mx+d+150,my-260); c.closePath(); c.fill(); } c.restore(); }
 
   /* ---------- Ti Margo ---------- */
-  const TM={droite:{x:1610,sol:1010,ech:182,ry:-.05},cache:{x:-1500,sol:1010,ech:182,ry:0},miroir:{x:1180,sol:1010,ech:182,ry:.42,cou:.08},appris:{x:245,sol:1000,ech:176,ry:.12,cou:0}};
+  const TM={droite:{x:1610,sol:1010,ech:182,ry:-.05},cache:{x:-1500,sol:1010,ech:182,ry:0},miroir:{x:1105,sol:1012,ech:220,ry:.3,cou:.05},appris:{x:218,sol:1005,ech:198,ry:.12,cou:0,cl:.42,ch:.72,cr:.13}};
   const plein=T=>T>=f||T>=tFinQ&&T<ap?TM.miroir:T>=ap?TM.appris:T>=s1?TM.cache:TM.droite;
   function dessiner(T){ T_=T; const c=K.fond; av.clearRect(0,0,LARGEUR,HAUTEUR); toileAV.style.display=window.MINI?'none':'block';
-    if(T>=f||(T>=tFinQ&&T<ap)){ atelier(c,T,{miroir:true}); colTM(av,TM.miroir,T); }
+    if(T>=f||(T>=tFinQ&&T<ap)){ atelier(c,T,{miroir:true}); refletTM(c,T); colTM(av,TM.miroir,T); }
     else if(T>=ap){ appris(c,T); colTM(av,TM.appris,T); }
     else if(T>=r2) reponse2(c,T); else if(T>=q2) question2(c,T); else if(T>=r1) reponse1(c,T); else if(T>=q1) question1(c,T); else if(T>=s2) dire(c,T); else if(T>=s1) regle(c,T); else atelier(c,T); }
 
