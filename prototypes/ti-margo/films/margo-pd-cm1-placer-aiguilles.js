@@ -125,7 +125,7 @@ FILMS['placer-aiguilles']=function(outils){
       chouettePd68(c,820,600,.95);
       bandeauPd68(c,T,[['21',r21],['−',rMo,J],['12',r12],['=',r9-.05],['9',r9,HB]],96); }
     else { /* la question : 21 h 00, horloge sans petite aiguille */
-      ardoise(c); margoLampePd68(c,160,690,1,null); chouettePd68(c,915,600,.95);
+      ardoise(c); margoLampePd68(c,160,690,1,null); chouettePd68(c,925,610,1.25);
       horlogePd68(c,560,440,210,{h:9,m:0,vis:{h:0},coque:'#495057'}); /* 21 h 00 sans petite aiguille : la grande pile sur le 12 */
       bandeauPd68(c,T,[['21',q21],['h',qH],['00',qH]],96); }
     tab.maj(); }
