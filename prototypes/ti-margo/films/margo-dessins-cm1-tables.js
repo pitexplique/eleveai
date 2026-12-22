@@ -9,10 +9,11 @@ function barreTA(c,x0,y0,x1,y1,u=1,ep=8){ if(u<=0) return; u=Math.min(1,u); c.sa
 /* Une LIGNE DE CALCUL écrite morceau par morceau, au mot : parts = [[texte, instant, couleur], …], centrée en cx (ou align 'left' : cx = bord gauche),
    réduite d'elle-même si elle dépasse maxW. Les signes « = », « + », « × » : un morceau à part, l'espace est toujours le même.
    Renvoie [[x début, x fin], …], un couple par morceau. */
+/* 22/12 : zoom plafonné à 1 (plus de rebond à 1,08) : le rebond collait les mots voisins pendant leur apparition (« Lesalpagas », « 5rochers »). */
 function ligneTA(c,T,cx,y,parts,taille=90,{maxW=1000,align='center'}={}){ c.save(); c.font=`800 ${taille}px "Segoe UI"`; let esp=taille*.28;
   let L=parts.map(([s])=>c.measureText(s).width), W=L.reduce((a,b)=>a+b,0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; esp*=k; W*=k; L=L.map(l=>l*k);
   let x=align==='left'?cx:cx-W/2; const X=[];
-  parts.forEach(([s,t,coul],i)=>{ X.push([x,x+L[i]]); if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1.08,zoom(T,t,.35)),coul||CRAIE.blanc); x+=L[i]+esp; });
+  parts.forEach(([s,t,coul],i)=>{ X.push([x,x+L[i]]); if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1,zoom(T,t,.35)),coul||CRAIE.blanc); x+=L[i]+esp; });
   c.restore(); return X; }
 
 /* Une CHAÎNE DE DOUBLES (ou de moitiés) : nombres = [[7, t], [14, t], [28, t]] ; un arc au-dessus de chaque flèche, avec le mot (« double », « moitié », « × 2 »).
