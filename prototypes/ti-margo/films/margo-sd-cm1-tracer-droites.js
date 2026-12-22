@@ -45,9 +45,9 @@ function corbeauSd80(c,x,yBas,s,{crayon=true,h=0}={}){ c.save(); c.translate(x,y
   c.beginPath(); c.ellipse(-4,-80,52,42,-.25,0,7); c.fill(); /* le corps */
   c.fillStyle='#1c2a4a'; c.beginPath(); c.ellipse(-14,-82,34,22,-.35,0,7); c.fill(); c.strokeStyle='#4263eb'; c.lineWidth=3; c.globalAlpha=.6; for(const k of [0,9,18]){ c.beginPath(); c.moveTo(-40+k,-70+k*.3); c.quadraticCurveTo(-14+k,-96,14,-92+k*.5); c.stroke(); } c.globalAlpha=1; /* l'aile, reflets bleus */
   c.save(); c.translate(36,-128); c.rotate(h); c.fillStyle='#212529'; c.beginPath(); c.arc(0,0,32,0,7); c.fill();
-  c.fillStyle='#495057'; c.beginPath(); c.moveTo(22,-12); c.lineTo(72,2); c.lineTo(24,12); c.closePath(); c.fill(); c.strokeStyle='#212529'; c.lineWidth=2; c.beginPath(); c.moveTo(24,1); c.lineTo(62,3); c.stroke(); /* le bec */
+  if(crayon){ c.save(); c.translate(54,2); c.rotate(-.44); c.fillStyle='#fab005'; c.strokeStyle='#e67700'; c.lineWidth=2; c.fillRect(-26,-6,48,12); c.strokeRect(-26,-6,48,12); c.fillStyle='#f3d9b1'; c.beginPath(); c.moveTo(22,-6); c.lineTo(38,0); c.lineTo(22,6); c.closePath(); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.moveTo(32,-2.5); c.lineTo(38,0); c.lineTo(32,2.5); c.closePath(); c.fill(); c.fillStyle='#adb5bd'; c.fillRect(-31,-6,5,12); c.fillStyle='#f783ac'; c.strokeStyle='#c2255c'; c.beginPath(); c.roundRect(-43,-6,13,12,4); c.fill(); c.stroke(); c.restore(); } /* le crayon EN TRAVERS du bec (~25°), gomme rose au bout */
+  c.fillStyle='#495057'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.moveTo(22,-12); c.lineTo(72,2); c.lineTo(24,12); c.closePath(); c.fill(); c.stroke(); c.lineWidth=2; c.beginPath(); c.moveTo(24,1); c.lineTo(62,3); c.stroke(); /* le bec, gris-noir, bien visible */
   c.fillStyle='#f8f9fa'; c.beginPath(); c.arc(8,-8,9,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(10,-8,5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(11.5,-10,1.8,0,7); c.fill();
-  if(crayon){ c.save(); c.translate(48,2); c.rotate(.2); c.fillStyle='#fab005'; c.strokeStyle='#e67700'; c.lineWidth=2; c.fillRect(-30,-7,70,14); c.strokeRect(-30,-7,70,14); c.fillStyle='#f3d9b1'; c.beginPath(); c.moveTo(40,-7); c.lineTo(58,0); c.lineTo(40,7); c.closePath(); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.moveTo(51,-3); c.lineTo(58,0); c.lineTo(51,3); c.closePath(); c.fill(); c.fillStyle='#ffa8a8'; c.fillRect(-38,-7,8,14); c.restore(); }
   c.restore(); c.restore(); }
 /* LA RÈGLE jaune tenue ou posée : centre (x, y), longueur L, angle a */
 function regleSd80(c,x,y,L,a=0,{z=1}={}){ if(z<=0) return; c.save(); c.globalAlpha=Math.min(1,z); c.translate(x,y); c.rotate(a); c.fillStyle='rgba(255,224,102,.92)'; c.strokeStyle='#e67700'; c.lineWidth=3; c.beginPath(); c.rect(-L/2,-22,L,44); c.fill(); c.stroke();
@@ -106,8 +106,8 @@ FILMS['tracer-droites']=function(outils){
       if(T<tPa) et(c,T,tCo,'mon corbeau',330,170,70,ROSE); else if(T<tMa) et(c,T,tPa,'deux parallèles',528,90,70,BLEU); else et(c,T,tMa,`une marque${NBSP}!`,505,170,70,ORANGE,1); }
     else if(T>=com){ /* à toi : combien de marques, au minimum ? (réponse non dite) */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      ligneSRSd80(c,T,528,220,[['combien',cCb],['de',cCb],[`marques${NBSP}?`,cMq]],80);
-      ligneTA(c,T,528,320,[['pour tracer une droite',cDr]],72,{maxW:900});
+      ligneSRSd80(c,T,528,220,[['combien',cCb],['de',cCb],['marques,',cMq]],80);
+      ligneTA(c,T,528,320,[[`pour tracer une droite${NBSP}?`,cDr]],72,{maxW:900});
       regleSd80(c,560,470,560,0,{z:lu(T,cRe,.4)});
       margoSd80(c,120,700,.8,{});
       corbeauSd80(c,880,700,.95,{h:.08*Math.sin(T*3)}); }
@@ -115,7 +115,7 @@ FILMS['tracer-droites']=function(outils){
       ardoise(c); planSd80(c,40,160,976,320);
       traitSd80(c,[60,RD],[996,RD],{coul:NOIR}); ecrire(c,'(d)',970,RD+22,34,'#c92a2a');
       for(const x of RX){ traitSd80(c,[x,RD+30],[x,180],{coul:'#495057',lw:4}); codeFA(c,[x,RD],[x,RD-100],[x+100,RD],{t:26}); }
-            coteFA(c,RX[0],RD,RX[0],RM,`4${NBSP}cm`,{dec:62,taille:40,coul:'#c92a2a'}); coteFA(c,RX[1],RD,RX[1],RM,`4${NBSP}cm`,{dec:-62,taille:40,coul:'#c92a2a',vis:lu(T,rCm,.35)});
+            coteFA(c,RX[0],RD,RX[0],RM,`4${NBSP}cm`,{dec:74,taille:40,coul:'#c92a2a'}); coteFA(c,RX[1],RD,RX[1],RM,`4${NBSP}cm`,{dec:-74,taille:40,coul:'#c92a2a',vis:lu(T,rCm,.35)});
       if(T>=rCm+.4&&T<LA) regleSd80(c,528,RM-22,900,0,{z:lu(T,rCm+.4,.4)});
       if(T>=rCm+.9) traitSd80(c,[60,RM],[996,RM],{u:lu(T,rCm+.9,.8),coul:'#1971c2',lw:6});
       marqueSd80(c,RX[0],RM); marqueSd80(c,RX[1],RM,zoom(T,rQu,.3));
@@ -127,10 +127,10 @@ FILMS['tracer-droites']=function(outils){
       traitSd80(c,[260,QD],[996,QD],{coul:NOIR}); ecrire(c,'(d)',970,QD+30,36,'#c92a2a');
       traitSd80(c,[QX[0],QD+40],[QX[0],200],{coul:'#495057',lw:4}); codeFA(c,[QX[0],QD],[QX[0],QD-100],[QX[0]+100,QD],{t:28});
       if(T>=qMa) marqueSd80(c,QX[0],QM,zoom(T,qMa,.3));
-      if(T>=qQu) coteFA(c,QX[0],QD,QX[0],QM,`4${NBSP}cm`,{dec:66,taille:44,coul:'#c92a2a',vis:zoom(T,qQu,.35)});
+      if(T>=qQu) coteFA(c,QX[0],QD,QX[0],QM,`4${NBSP}cm`,{dec:-70,taille:44,coul:'#c92a2a',vis:zoom(T,qQu,.35)});
       if(T>=qAu){ traitSd80(c,[QX[1],QD+40],[QX[1],200],{u:lu(T,qAu,.5),coul:'#495057',lw:4}); codeFA(c,[QX[1],QD],[QX[1],QD-100],[QX[1]+100,QD],{t:28,u:lu(T,qAu+.5,.4)}); }
       if(T>=qMa2) ecrire(c,'?',QX[1]+70,300,120*Math.min(1.08,zoom(T,qMa2,.35)),'#e67700');
-      corbeauSd80(c,98,410,.9,{h:.08*Math.sin(T*3)});
+      corbeauSd80(c,90,410,1.12,{h:.08*Math.sin(T*3)});
       margoSd80(c,100,700,.72,{}); }
     tab.maj(); }
 
