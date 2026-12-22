@@ -122,7 +122,7 @@ FILMS['temps-ordre']=function(outils){
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:0,finR,choix:C.map((s,i)=>[s,noms[i]])});
   /* la miniature : la graine, le rideau, la grande fleur */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.save(); c.translate(0,-300); decorTO(c); c.restore();
-    c.save(); c.translate(500-540*1.18,280-(PY+PH/2)*1.18); c.scale(1.18,1.18); panneauTO(c,0,0,{dessin:(d,x,y,ys)=>trouTO(d,x,ys)}); panneauTO(c,1,0,{dessin:(d,x,y,ys)=>{ trouTO(d,x,ys); rideauTO(d,x,y,0); demandeCT(d,x+PW/2,y+PH*.42,58,1); }}); panneauTO(c,2,0,{dessin:(d,x,y,ys)=>tournesolTO(d,x+PW/2,ys+40,PH*.5,46,0)}); c.restore(); }
+    c.save(); c.translate(500-540*.9,280-(PY+PH/2)*.9); c.scale(.9,.9); panneauTO(c,0,0,{dessin:(d,x,y,ys)=>trouTO(d,x,ys)}); panneauTO(c,1,0,{dessin:(d,x,y,ys)=>{ trouTO(d,x,ys); rideauTO(d,x,y,0); demandeCT(d,x+PW/2,y+PH*.42,58,1); }}); panneauTO(c,2,0,{dessin:(d,x,y,ys)=>tournesolTO(d,x+PW/2,ys+40,PH*.5,46,0)}); c.restore(); }
   miniShortGS(outils,q-.3,`Et entre les deux${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const GRAND={x:620,sol:1770,ech:205,ry:-.18}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=finR||T<q?GRAND:PETIT;
