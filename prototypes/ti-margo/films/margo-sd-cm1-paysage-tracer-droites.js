@@ -145,7 +145,7 @@ FILMS['tracer-droites']=function(outils){
       planSd80P(c,20,30,480,400);
       traitSd80P(c,[40,R2D],[480,R2D],{coul:NOIR}); ecrire(c,'(d)',455,R2D+28,34,RGE);
       traitSd80P(c,[R2X,410],[R2X,50],{coul:'#e03131',lw:6}); codeFA(c,[R2X,R2D],[R2X,R2D-100],[R2X+100,R2D],{t:28});
-      pointRD(c,R2P[0],R2P[1],{nom:'P',coul:NOIR,r:12,cote:[-1.6,-1.6],lueur:cl(T,gP,2.2)});
+      pointRD(c,R2P[0],R2P[1],{nom:'P',coul:NOIR,r:12,cote:[-3.2,0],lueur:cl(T,gP,2.2)});
       const xe=R2X+(R2P[0]-R2X)*lisse(lu(T,gGl,1)); equerreFA(c,xe,R2D,{a:90,sens:-1,L1:230,L2:150,z:zoom(T,gAn,.3),lueurCoin:cl(T,gDr,1.8)});
       if(T>=gDr&&T<gGl) marqueFA(c,440,250,true,{s:54,u:lu(T,gDr,.5)});
       if(T>=gCo&&T<gGl){ c.save(); c.strokeStyle='#e67700'; c.lineWidth=5; c.lineCap='round'; c.beginPath(); c.moveTo(R2P[0]+16,R2P[1]); c.lineTo(R2X-8,R2P[1]); c.stroke(); c.restore(); et(c,T,gCo,'à côté !',120,230,46,ROSE); }
@@ -186,7 +186,7 @@ FILMS['tracer-droites']=function(outils){
     else if(T>=l1){ /* LEÇONS 1-2 : je pose, je glisse, je trace et je code */
       planSd80P(c,-80,40,700,640);
       traitSd80P(c,[-60,yD],[600,yD],{u:lu(T,aDr,.7),coul:NOIR}); if(T>=aD) ecrire(c,'(d)',570,yD+30,40*Math.min(1.08,zoom(T,aD,.35)),RGE);
-      if(T>=aP) pointRD(c,PP[0],PP[1],{nom:'P',coul:NOIR,r:14,cote:[-1.6,-1.6],z:zoom(T,aP,.3),lueur:cl(T,bTo,2)});
+      if(T>=aP) pointRD(c,PP[0],PP[1],{nom:'P',coul:NOIR,r:14,cote:[-3,0],z:zoom(T,aP,.3),lueur:cl(T,bTo,2)});
       const xe=T<l2?xE0:xE0+(PP[0]-xE0)*lisse(lu(T,bGl,1.8)), ye=yD-90*(1-lisse(lu(T,aPo,.9)));
       if(T>=bTa) traitSd80P(c,[PP[0],yD+80],[PP[0],PP[1]-130],{u:lu(T,bTa,.8),coul:'#1971c2',lw:6});
       if(T>=aPo&&T<bCo) equerreFA(c,xe,ye,{a:90,sens:-1,L1:260,L2:180,z:zoom(T,aPo,.3),lueurCoin:T<l2?cl(T,aCo,2.2):0});
