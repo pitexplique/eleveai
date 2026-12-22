@@ -30,6 +30,17 @@ function persoPd67P(c,x,yBas,s=1,{haut='#4dabf7',bas='#343a40',tablier=null,peau
 /* « Ce que tu as appris » : le numéro dans un rond, puis une ou deux lignes */
 function apprisPd67P(c,T,n,x,y,lignes,t,{taille=66,coul='#8ce99a'}={}){ if(T<t) return; c.fillStyle='#f5a50a'; c.beginPath(); c.arc(x,y,40*Math.min(1.06,zoom(T,t,.3)),0,7); c.fill(); ecrire(c,String(n),x,y+2,50,'#212529');
   lignes.forEach((s,i)=>ecrire(c,s,x+66,y+i*taille*1.3,taille,coul,'left')); }
+/* L'HORLOGE dont les CHIFFRES restent lisibles : horlogeDO, puis chaque chiffre redessiné PAR-DESSUS les aiguilles, sur un petit disque du fond
+   (un petit disque du fond sous le chiffre que montre la grande aiguille : elle passe SOUS ce chiffre), avec les nombres qui brillent (nb), puis le bouchon central. Mêmes réglages que horlogeDO. */
+function horlogePd67P(c,x,y,r,o={}){ horlogeDO(c,x,y,r,o); const z=o.z??1, nombres=o.nombres||'tous'; if(z<=0||nombres==='aucun') return; const k=Math.min(1.12,z), nb=o.nb||{}, fond=o.fond||'#fffdf5';
+  c.save(); c.translate(x,y); c.scale(k,k); const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11], tf=Math.round(r*(nombres==='quarts'?.26:.2));
+  const vm=(o.vis&&o.vis.m!=null)?o.vis.m:1, gm=vm<=0?null:(o.h!=null?(((o.h*60+(o.m||0))%60)/5):(o.nm??null));
+  c.font=`800 ${tf}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
+    if(gm!==null&&Math.abs(((gm-n)%12+18)%12-6)<.6){ c.fillStyle=fond; c.beginPath(); c.arc(px,py,r*(nombres==='quarts'?.17:.13),0,7); c.fill(); }
+    if(l>.05){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); }
+  c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill(); c.restore(); }
 const NBPd67P=' ', AVPd67P='#e8590c', REPd67P='#c2255c';
 /* « 9 h 40 », « 10 h 00 » ; « 35 min » ; « 1 h 20 min » (espaces insécables) */
 const HPd67P=(h,m=0)=>`${h}${NBPd67P}h${NBPd67P}${String(m).padStart(2,'0')}`, MINPd67P=m=>`${m}${NBPd67P}min`, HMPd67P=(h,m)=>`${h}${NBPd67P}h${NBPd67P}${m}${NBPd67P}min`;
@@ -126,7 +137,7 @@ function cliniquePd67P(c,T){ c.fillStyle='#e6f4ea'; c.fillRect(-140,-60,1340,860
   c.fillStyle='#f8f9fa'; c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.roundRect(-70,60,280,230,8); c.fill(); c.stroke(); c.fillStyle='#a5d8ff'; c.fillRect(-60,70,260,210); c.fillStyle='#69db7c'; c.fillRect(-60,220,260,60);
   for(const [a,h] of [[-30,120],[40,150],[110,110],[170,140]]){ c.fillStyle='#795548'; c.fillRect(a-5,280-40,10,40); c.fillStyle='#2b8a3e'; c.beginPath(); c.moveTo(a-34,250); c.lineTo(a,280-h-30); c.lineTo(a+34,250); c.closePath(); c.fill(); }
   c.strokeStyle='#868e96'; c.lineWidth=6; c.beginPath(); c.moveTo(70,60); c.lineTo(70,290); c.moveTo(-70,175); c.lineTo(210,175); c.stroke();
-  c.fillStyle='#b08968'; c.fillRect(740,150,400,16); for(const [a,h,col] of [[770,60,'#74c0fc'],[820,80,'#ffa8a8'],[880,50,'#ffe066'],[1080,70,'#b2f2bb']]){ c.fillStyle=col; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(a,150-h,38,h,8); c.fill(); c.stroke(); c.fillStyle='#f8f9fa'; c.fillRect(a+6,150-h*.6,26,h*.3); } }
+  c.fillStyle='#b08968'; c.fillRect(740,100,400,16); for(const [a,h,col] of [[770,60,'#74c0fc'],[820,80,'#ffa8a8'],[880,50,'#ffe066'],[1080,70,'#b2f2bb']]){ c.fillStyle=col; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.roundRect(a,100-h,38,h,8); c.fill(); c.stroke(); c.fillStyle='#f8f9fa'; c.fillRect(a+6,100-h*.6,26,h*.3); } }
 /* La caisse en carton du hérisson : de x0 à x1, bord haut à y */
 function caissePd67P(c,x0,x1,y){ c.save(); c.fillStyle='#c08a4a'; c.strokeStyle='#6b3f1d'; c.lineWidth=4; c.beginPath(); c.rect(x0,y,x1-x0,710-y); c.fill(); c.stroke(); c.fillStyle='#e9c46a'; c.fillRect(x0+4,y-8,x1-x0-8,10); c.strokeStyle='#a0703c'; c.beginPath(); c.moveTo(x0+20,y+30); c.lineTo(x1-20,y+30); c.stroke(); c.restore(); }
 /* Le perchoir de la chouette : barre à y, de x − 80 à x + 80 */
@@ -187,8 +198,8 @@ FILMS['probleme-durees']=function(outils){
       heureSousPd67P(c,H(8,50),-20,y+28,40); heureSousPd67P(c,H(9),85,y+82,40,{z:zz(T,h9),lueur:T>=h9?1:0}); heureSousPd67P(c,H(10),350,y+28,40,{z:zz(T,h1000),lueur:T>=h1000?1:0}); heureSousPd67P(c,H(10,10),432,y+82,40);
       bondPd67P(c,T,y,-20,85,h10,h9+.2,MIN(10),h10,AV,40); bondPd67P(c,T,y,85,350,hUne,h1000+.2,'1'+NBSP+'h',hUne,'#1c7ed6',40); bondPd67P(c,T,y,350,432,hEnc,h10b+.3,MIN(10),h10b,AV,40);
       ligneTA(c,T,215,490,[['=',hUne2],['1 h',hUne2,OK],['20 min',h20,OK]],90,{maxW:560});
-      piegeTA(c,T,'A',-54,578,['10 − 8, et 50 − 10'],hA,hSo,hOr+.3,{taille:50,r:28});
-      piegeTA(c,T,'C',-54,676,['l’heure entière','oubliée'],hC,hOu,hEn+.3,{taille:40,r:28}); }
+      piegeTA(c,T,'A',-54,560,['10 − 8, et 50 − 10'],hA,hSo,hOr+.3,{taille:50,r:28});
+      piegeTA(c,T,'C',-54,650,['l’heure entière','oubliée'],hC,hOu,hEn+.3,{taille:46,r:28}); }
     else if(T>=q2){ /* l'opération de la buse */
       enonce(c,T,[[`début${NBSP}: ${H(8,50)}`,g8,BLEU],[`fin${NBSP}: ${H(10,10)}`,g10,BLEU],[`durée${NBSP}: ?`,gCo,ROSE]]);
       ismaelPd67P(c,380,712,.6,{brasG:[[-118,-318],[-185,-250]]}); tablePd67P(c,-90,500,592); serviettePd67P(c,150,592,230); busePd67P(c,150,580,1.05,1);
@@ -219,7 +230,7 @@ FILMS['probleme-durees']=function(outils){
       if(T>=cRe) etiquetteME(c,'← je recule',680,655,48,{z:zz(T,cRe),coul:ROSE}); }
     else if(T>=l2){ /* 10 h 15 → 11 h 00 : 60 − 15 = 45 min */
       ismaelPd67P(c,60,300,.46);
-      horlogeDO(c,300,170,105,{h:11,m:0,z:zz(T,b11)}); /* 11 h 00 : petite aiguille (bleue) sur le 11, grande (rouge) sur le 12 */
+      horlogePd67P(c,300,163,120,{h:11,m:0,z:zz(T,b11)}); /* 11 h 00 : petite aiguille (bleue) sur le 11, grande (rouge) sur le 12 */
       if(T>=bVe) vetoPd67P(c,1000,300,.46);
       et(c,T,bVe,'le vétérinaire',690,70,52,VERT); et(c,T,bCo,`attente${NBSP}: ?`,690,190,52,ROSE);
       fichePd67P(c,-80,318,1200,292); const y=500;

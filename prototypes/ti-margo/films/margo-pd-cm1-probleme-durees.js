@@ -116,10 +116,10 @@ FILMS['probleme-durees']=function(outils){
       piegeTA(c,T,'C',100,560,['17 − 13, et 30 − 15',`minutes à l’envers${NBSP}!`],LC,rSo,rEnv+.3,{taille:80,r:44,maxW:800}); }
     else if(T>=r+.5){ /* la ligne du temps passe par 14 h 00 et 17 h 00 */
       ardoise(c); bandeauPd67(c,T,[[H(13,30),r],['→',r,J],[H(17,15),r]],96);
-      fichePd67(c,18,168,1020,318); const y=380, M=[{x:105,txt:H(13,30)},{x:950,txt:H(17,15)}];
-      M.push({x:320,txt:T>=r14?H(14):' ',z:T>=r30?1:0,lueur:T>=r14?1:0}); M.push({x:730,txt:T>=r17?H(17):' ',z:T>=r3?1:0,lueur:T>=r17?1:0});
-      friseDO(c,45,1000,y,{taille:48,marques:M});
-      bondPd67(c,T,y,105,320,r30,r14+.2,'+'+NBSP+MIN(30),r30,'#e8590c'); bondPd67(c,T,y,320,730,r3,r17+.2,'+'+NBSP+'3'+NBSP+'h',r3,'#1c7ed6'); bondPd67(c,T,y,730,950,rEnc,r15+.3,'+'+NBSP+MIN(15),r15,'#e8590c');
+      fichePd67(c,12,168,1034,318); const y=380, M=[{x:105,txt:H(13,30)},{x:962,txt:H(17,15)}];
+      M.push({x:320,txt:T>=r14?H(14):' ',z:T>=r30?1:0,lueur:T>=r14?1:0}); M.push({x:760,txt:T>=r17?H(17):' ',z:T>=r3?1:0,lueur:T>=r17?1:0});
+      friseDO(c,40,1010,y,{taille:46,marques:M});
+      bondPd67(c,T,y,105,320,r30,r14+.2,'+'+NBSP+MIN(30),r30,'#e8590c'); bondPd67(c,T,y,320,760,r3,r17+.2,'+'+NBSP+'3'+NBSP+'h',r3,'#1c7ed6'); bondPd67(c,T,y,760,962,rEnc,r15+.3,'+'+NBSP+MIN(15),r15,'#e8590c');
       ligneTA(c,T,528,610,[['=',r3b],['3 h',r3b,OK],['45 min',r45,OK]],120,{maxW:940}); }
     else { /* la question : le lion dort sous l'acacia */
       savanePd67(c,T); acaciaPd67(c,600,600,.95); lionPd67(c,560,668,1.15,T); zzzPd67(c,T,790,440,1,'#1c7ed6');
