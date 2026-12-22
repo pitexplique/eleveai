@@ -127,7 +127,7 @@ FILMS['reperage-defi']=function(outils){
     phrase:[ph('Une en D3, une en D4.',mq('une'),mq('en'),tTrQ,mq('une',2),mq('en',2),tQuQ),ph(`D5${NBSP}: rien. La troisième${NBSP}?`,tCiQ,tRiQ,mq('la'),mq('troisième'))],pause:pauseQ,
     choix:[['D2','deux'],['C4','quatre',2],['E3','trois',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph('D2',tD2)],suite:[] };
-  poserMiniature(outils,q+7,'Les noisettes<br>du mulot',ardoiseMini([['D3, D4, et D5 vide :','#ffd43b'],['où est la 3e ?']],560,310));
+  poserMiniature(outils,q+7,'Les noisettes<br>du mulot',ardoiseMini([['D3 et D4 ; D5 vide :','#ffd43b'],['où est la 3e ?']],560,310));
   return { clips,FIN,titre:"Les noisettes du mulot",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

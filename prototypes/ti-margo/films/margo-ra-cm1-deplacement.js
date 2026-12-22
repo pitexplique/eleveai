@@ -136,7 +136,7 @@ FILMS['deplacement']=function(outils){
     phrase:[ph(`En (6${NBSP};${NBSP}4), il recule de 3`,mq('en'),tQuQ,mq('il',2),tRcQ,mq('de'),tTrQ),ph('vers la gauche.',mq('vers'),mq('la'),tGaQ),ph(`Où${NBSP}est\u2011il${NBSP}?`,tOuQ)],pause:pauseQ,
     choix:[['(6 ; 1)','un'],['(3 ; 4)','quatre',2],['(9 ; 4)','quatre',3]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph(`(3${NBSP};${NBSP}4)`,tTr3)],suite:[] };
-  poserMiniature(outils,q+6.2,'L’âne<br>et la carotte',ardoiseMini([['En (6 ; 4), il recule','#ffd43b'],['de 3 à gauche : où ?']],560,310));
+  poserMiniature(outils,q+6.2,'L’âne<br>et la carotte',ardoiseMini([['En (6 ; 4) :','#ffd43b'],['3 cases à gauche ?']],560,310));
   return { clips,FIN,titre:"L'âne et la carotte",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
