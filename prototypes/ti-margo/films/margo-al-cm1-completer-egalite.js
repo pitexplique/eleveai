@@ -44,7 +44,7 @@ function macareuxAl52(c,x,yBas,s,{sens=1,poissons=0,T=0}={}){ c.save(); c.transl
   c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,-96,58,80,0,0,7); c.fill(); c.fillStyle='#f8f9fa'; c.beginPath(); c.ellipse(10,-84,40,62,0,0,7); c.fill();
   c.fillStyle='#212529'; c.beginPath(); c.ellipse(-30,-100,22,58,.15,0,7); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.moveTo(-40,-30); c.lineTo(-62,-12); c.lineTo(-30,-22); c.fill();
   c.save(); c.translate(0,b); c.fillStyle='#212529'; c.beginPath(); c.arc(4,-186,44,0,7); c.fill(); c.fillStyle='#e9ecef'; c.beginPath(); c.ellipse(14,-184,32,28,0,0,7); c.fill();
-  c.fillStyle='#212529'; c.beginPath(); c.arc(18,-192,5,0,7); c.fill(); c.fillStyle='#e03131'; c.beginPath(); c.arc(18,-192,8,0,7); c.lineWidth=2; c.strokeStyle='#e03131'; c.stroke(); c.fillStyle='#212529'; c.beginPath(); c.moveTo(12,-202); c.lineTo(24,-204); c.lineTo(18,-198); c.fill();
+  c.fillStyle='#212529'; c.beginPath(); c.arc(18,-192,5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(20,-194,2,0,7); c.fill();
   for(let i=0;i<poissons;i++){ const px=48+i*9, pl=36; c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=2; c.beginPath(); c.ellipse(px,-172+pl*.5,5,pl*.5,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(px,-172+pl-2); c.lineTo(px-6,-172+pl+8); c.lineTo(px+6,-172+pl+8); c.closePath(); c.fill(); c.stroke(); }
   c.fillStyle='#495057'; c.beginPath(); c.moveTo(34,-200); c.lineTo(34,-162); c.lineTo(46,-166); c.lineTo(46,-196); c.closePath(); c.fill();
   c.fillStyle='#f76707'; c.strokeStyle='#a33c00'; c.lineWidth=2.5; c.beginPath(); c.moveTo(44,-200); c.quadraticCurveTo(84,-190,86,-176); c.quadraticCurveTo(80,-168,44,-162); c.closePath(); c.fill(); c.stroke();
@@ -94,14 +94,14 @@ FILMS['completer-egalite']=function(outils){
       ligneTA(c,T,528,300,[['8',c8],['+',cP,J],['7',c7],['=',cEg],['9',c9],['+',cP2,J],['?',cCo,J]],150,{maxW:960});
       macareuxAl52(c,300,700,.95,{sens:1,T}); macareuxAl52(c,760,700,.95,{sens:-1,T:T+1}); }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,130,[['9 + 7',q],['=',q],['11 + 5',q,OK]],140);
+      ardoise(c); ligneTA(c,T,528,130,[['9 + 7',q],['=',q],['11 +',q],['5',q,OK]],140);
       piegeTA(c,T,'A',130,350,['16 : le total','de gauche'],LA,rDo,rGa+.3,{taille:84,r:44,maxW:800}); piegeTA(c,T,'C',130,560,['9 + 7 + 11 = 27','tout ajouté'],LC,rAj,rPo+.3,{taille:80,r:44,maxW:800}); }
     else if(T>=r9-.1){ /* 9 + 7 = 16 ; 16 − 11 = 5 */
-      falaiseAl52(c,T,250); macareuxAl52(c,270,470,.95,{sens:1,T}); macareuxAl52(c,786,470,.95,{sens:-1,T:T+1});
+      falaiseAl52(c,T,250); macareuxAl52(c,270,470,.95,{sens:1,poissons:3,T}); macareuxAl52(c,786,470,.95,{sens:-1,poissons:3,T:T+1});
       et(c,T,q,`matin${NBSP}: 9`,270,540,54,BLEU); et(c,T,q,`soir${NBSP}: 7`,270,636,54,ORANGE); et(c,T,q,`matin${NBSP}: 11`,786,540,54,BLEU); et(c,T,T>=r5?r5:q,T>=r5?`soir${NBSP}: 5`:`soir${NBSP}: ?`,786,636,54,T>=r5?VERT:ORANGE,T>=r5?1:0);
       if(T<r16b) bandeauAl52(c,T,[['9',r9],['+',rP,J],['7',r7],['=',r16-.05],['16',r16]],96); else bandeauAl52(c,T,[['16',r16b],['−',rM,J],['11',r11],['=',r5-.05],['5',r5,OK]],96); }
     else { /* à gauche 9 et 7, à droite 11 et ? */
-      falaiseAl52(c,T,250); macareuxAl52(c,270,470,.95,{sens:1,T}); if(T>=qD) macareuxAl52(c,786,470,.95,{sens:-1,T:T+1});
+      falaiseAl52(c,T,250); macareuxAl52(c,270,470,.95,{sens:1,poissons:3,T}); if(T>=qD) macareuxAl52(c,786,470,.95,{sens:-1,poissons:3,T:T+1});
       et(c,T,q9,`matin${NBSP}: 9`,270,540,54,BLEU); et(c,T,q7,`soir${NBSP}: 7`,270,636,54,ORANGE); et(c,T,q11,`matin${NBSP}: 11`,786,540,54,BLEU); et(c,T,qCo,`soir${NBSP}: ?`,786,636,54,ORANGE);
       bandeauAl52(c,T,[['9',q9],['+',q7-.15,J],['7',q7],['=',q11-.1],['11',q11],['+',qCo-.1,J],['?',qCo,J]],96); }
     tab.maj(); }

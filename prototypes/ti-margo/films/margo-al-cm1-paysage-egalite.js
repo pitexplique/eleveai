@@ -125,7 +125,7 @@ FILMS['egalite']=function(outils){
       inesFilAl51P(c,30,290,.44,110,-95,505);
       et(c,T,a15,'avance de 15',345,60,48,BLEU); et(c,T,a9,'puis de 9',345,148,48,BLEU); et(c,T,a4,'recule de 4',345,236,48,ORANGE);
       carnetAl51P(c,-80,330,580,375);
-      if(T>=b15){ const X=ligneTA(c,T,215,470,[['15',b15,CR],['+',bP,CR],['9',b9,CR],['=',bE,CR],['24',b24,CR],['−',bM,CR],['4',b4,CR]],80,{maxW:540}); ligneTA(c,T,X[3][0],600,[['=',bE2,CR],['20',b20,CR]],80,{align:'left'}); } }
+      if(T>=b15){ const X=ligneTA(c,T,236,470,[['15',b15,CR],['+',bP,CR],['9',b9,CR],['=',bE,CR],['24',b24,CR],['−',bM,CR],['4',b4,CR]],72,{maxW:460}); ligneTA(c,T,X[3][0],600,[['=',bE2,CR],['20',b20,CR]],72,{align:'left'}); } }
     else if(T>=l3){ /* 6 × 4 = 30 − 6 : je calcule chaque côté */
       const X=ligneTA(c,T,520,130,[['6',v6],['×',vF,J],['4',v4],['=',vEg],['30',v30],['−',vM,J],['6',v6b]],124), gC=(X[0][0]+X[2][1])/2, dC=(X[4][0]+X[6][1])/2;
       if(T>=vCa){ c.save(); c.strokeStyle='#74c0fc'; c.lineWidth=6; c.lineCap='round'; for(const [a,b] of [[X[0][0],X[2][1]],[X[4][0],X[6][1]]]){ c.beginPath(); c.moveTo(a,200); c.lineTo(a,218); c.lineTo(b,218); c.lineTo(b,200); c.moveTo((a+b)/2,218); c.lineTo((a+b)/2,250); c.stroke(); } c.restore(); }
@@ -135,11 +135,11 @@ FILMS['egalite']=function(outils){
       const eg=T>=tEgal, X=ligneTA(c,T,520,150,[['5',s5],['+',sP1,J],['3',s3],['=',eg?1e9:sEg],['6',s6],['+',sP2,J],['2',s2]],124);
       if(eg) ecrire(c,'=',(X[3][0]+X[3][1])/2,150,124*(1+.38*Math.min(1,(T-tEgal)/.35)),'#ffd43b');
       if(T>=tPer){ const z=Math.min(1,zoom(T,tPer,.4)); c.save(); c.translate(520,700); c.scale(z,z); c.translate(-520,-700); filAl51P(c,-95,1135,700); percheAl51P(c,100,940,535,10); inesAl51P(c,520,700,.5);
-        rangeeAl51P(c,T,115,42,529,12,5,1,0,0,false); rangeeAl51P(c,T,925,-42,529,12,6,-1,0,0,false); c.restore(); }
+        rangeeAl51P(c,T,105,47,529,15,5,1,0,0,false); rangeeAl51P(c,T,935,-47,529,15,6,-1,0,0,false); c.restore(); }
       et(c,T,tAu,'autant des deux côtés',520,320,58,ORANGE); }
     else if(T>=l1){ /* la perche : 5 + 3 colombes à gauche, 6 + 2 à droite */
       const yP=690-.78*330; filAl51P(c,-95,1135,690); percheAl51P(c,-82,1122,yP,12); inesAl51P(c,520,690,.78);
-      rangeeAl51P(c,T,-50,62,yP-6,16.5,5,1,t5,t3,false); rangeeAl51P(c,T,1090,-62,yP-6,16.5,6,-1,t6,t2,false);
+      rangeeAl51P(c,T,-50,66,yP-6,21,5,1,t5,t3,false); rangeeAl51P(c,T,1090,-66,yP-6,21,6,-1,t6,t2,false);
       ligneTA(c,T,167,300,[['5',t5],['+',tEt1,J],['3',t3,'#ced4da']],100); ligneTA(c,T,873,300,[['6',t6],['+',tEt2,J],['2',t2,'#ced4da']],100);
       if(T>=tH){ ligneTA(c,T,167,560,[['8',tH,OK]],130); ligneTA(c,T,873,560,[['8',tH+.15,OK]],130); }
       et(c,T,tRe,`la perche reste droite${NBSP}!`,520,70,56,VERT); }

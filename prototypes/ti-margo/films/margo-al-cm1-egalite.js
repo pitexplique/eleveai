@@ -101,8 +101,8 @@ FILMS['egalite']=function(outils){
       if(T<tBa) et(c,T,tLa,'le lama',528,72,70,ROSE); else if(T<tMe) et(c,T,tBa,'mes bagages',528,72,70,BLEU); else if(T<tGl) et(c,T,tMe,'le même poids',528,72,70,ORANGE,1); else et(c,T,tGl,`sinon tout glisse${NBSP}!`,528,72,70,ROSE); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      ligneTA(c,T,528,225,[[`à gauche${NBSP}:`,cG,'#74c0fc'],['5',c5],['×',cF,J],['4 kg',c4]],100,{maxW:940}); ligneTA(c,T,528,375,[[`à droite${NBSP}:`,cD,'#ffc078'],['10 kg',c10],['+',cP,J],['?',cCo,J]],100,{maxW:940});
-      lamaAl51(c,528,705,.42,{}); }
+      ligneTA(c,T,528,190,[[`à gauche${NBSP}:`,cG,'#74c0fc'],['5',c5],['×',cF,J],['4 kg',c4]],100,{maxW:940}); ligneTA(c,T,528,315,[[`à droite${NBSP}:`,cD,'#ffc078'],['10 kg',c10],['+',cP,J],['?',cCo,J]],100,{maxW:940});
+      c.save(); c.fillStyle='#69b34c'; c.beginPath(); c.roundRect(300,694,456,20,10); c.fill(); c.restore(); lamaAl51(c,528,698,.44,{}); }
     else if(T>=LB-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['3 × 4',q],['=',q],['8 + 4',q,OK]],140);
       piegeTA(c,T,'B',130,350,['3 + 4 = 7 kg',`trop léger${NBSP}!`],LB,rAd,rLe+.3,{taille:80,r:44,maxW:800}); piegeTA(c,T,'C',130,560,['12 + 4 = 16 kg',`trop lourd${NBSP}!`],LC,rAj,rLo+.3,{taille:80,r:44,maxW:800}); }
@@ -120,7 +120,7 @@ FILMS['egalite']=function(outils){
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:lettreT('01b-reponse','A')-r,
     phrase:[ph('Que faut-il mettre',tQue,mq('faut-il'),mq('mettre')),ph(`à droite${NBSP}?`,mq('à',2),tDr)],pause:pauseQ,
     choix:[['8 + 4','huit'],['3 + 4','trois',2],['12 + 4','douze']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
-    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`8 + 4 = 12${NBSP}kilos`,r8,rP,r4b,r12b,r12b)],suite:[] };
+    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`8 + 4 = 12${NBSP}kg`,r8,rP,r4b,r12b,r12b)],suite:[] };
   poserMiniature(outils,q-.3,'Le même<br>poids ?',ardoiseMini([['à gauche','#ffd43b'],['3 × 4 kg'],[`à droite${NBSP}: ?`]],560,310));
   return { clips,FIN,titre:"Le lama",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],

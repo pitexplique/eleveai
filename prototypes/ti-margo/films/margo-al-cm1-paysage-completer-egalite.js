@@ -74,7 +74,7 @@ function voliereAl52P(c,T,x,y,w,h,n,tn,q,z=1){ if(z<=0) return; c.save(); c.tran
   c.fillStyle='#2f9e44'; c.strokeStyle='#1b5e20'; c.lineWidth=3; c.beginPath(); c.moveTo(-w/2-10,-h/2); c.lineTo(0,-h/2-36); c.lineTo(w/2+10,-h/2); c.closePath(); c.fill(); c.stroke(); c.strokeStyle='#8a5a2b'; c.lineWidth=6; c.beginPath(); c.rect(-w/2,-h/2,w,h); c.stroke();
   for(let i=0;i<n;i++){ const t=tn+i*.04; if(T>=t) piafAl52P(c,(i%3-1)*w*.29,(Math.floor(i/3)-1)*h*.28+4,13,zoom(T,t,.25)); } if(q&&n===0) ecrire(c,'?',0,4,h*.5,'#ffd43b'); c.restore(); }
 /* Une TRIBUNE : (x, yHaut), w, h ; des gradins colorés et un toit */
-function tribuneAl52P(c,x,y,w,h){ c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(x-8,y+30); c.lineTo(x+w/2,y); c.lineTo(x+w+8,y+30); c.closePath(); c.fill(); c.stroke(); for(const a of [x+6,x+w-12]){ c.beginPath(); c.rect(a,y+30,6,h-30); c.fill(); }
+function tribuneAl52P(c,x,y,w,h){ c.save(); c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(x-8,y+30); c.lineTo(x+w/2,y); c.lineTo(x+w+8,y+30); c.closePath(); c.fill(); c.stroke(); for(const a of [x+6,x+w-12]){ c.beginPath(); c.rect(a,y+30,6,h-30); c.fill(); } const PE=['#e03131','#1c7ed6','#f08c00','#2f9e44','#ae3ec9','#0c8599']; for(let r=0;r<2;r++) for(let i=0;i<Math.floor((w-40)/34);i++){ const hx=x+30+i*34+(r?17:0), hy=y+92+r*42; if(hx>x+w-24) continue; c.fillStyle=PE[(i+r*2)%6]; c.beginPath(); c.roundRect(hx-11,hy+8,22,20,6); c.fill(); c.fillStyle='#e0ac69'; c.beginPath(); c.arc(hx,hy,11,0,7); c.fill(); }
   ['#4dabf7','#f06595','#ffa94d','#69db7c'].forEach((k,i)=>{ c.fillStyle=k; c.beginPath(); c.rect(x+12,y+46+i*(h-110)/4,w-24,(h-110)/4-6); c.fill(); }); c.fillStyle='#212529'; c.beginPath(); c.roundRect(x+4,y+h-64,w-8,60,10); c.fill(); c.restore(); }
 /* Le SAC de friandises : (x, yBas), w */
 function sacFAl52P(c,x,yBas,w){ c.save(); c.fillStyle='#e8590c'; c.strokeStyle='#a61e4d'; c.lineWidth=2; for(const [a,b] of [[-.18,-.98],[.02,-1.02],[.2,-.96],[-.05,-.92]]){ c.beginPath(); c.ellipse(x+a*w,yBas+b*w,w*.1,w*.07,0,0,7); c.fill(); c.stroke(); }
@@ -121,14 +121,14 @@ FILMS['completer-egalite']=function(outils){
       ligneTA(c,T,205,340,[['28 + 12',u15+.6,OK],['=',u15+.6,OK],['25 + 15',u15+.6,OK]],80,{maxW:560});
       piegeTA(c,T,'B',-54,480,['28 + 12 + 25 = 65'],uB,uAj,uNo+.3,{taille:54}); piegeTA(c,T,'C',-54,620,['40 : le côté gauche','seulement'],uC,uEc,u25b+.3,{taille:50}); }
     else if(T>=q2){ /* deux tribunes, autant de monde */
-      tribuneAl52P(c,-72,30,256,210); tribuneAl52P(c,224,30,256,210);
+      tribuneAl52P(c,-64,30,240,210); tribuneAl52P(c,232,30,240,210);
       ligneTA(c,T,56,206,[['28',s28],['+',sP,J],['12',s12]],56); ligneTA(c,T,352,206,[['25',s25],['+',sP2,J],['?',sCo,J]],56);
       ligneTA(c,T,205,330,[['28',s28],['+',sP,J],['12',s12],['=',sEg],['25',s25],['+',sP2,J],['?',sCo,J]],84,{maxW:600});
       anoukAl52P(c,60,705,.62); if(T>=sAu) fauconVolAl52P(c,370,560,1.15,T*7); }
     else if(T>=rep1){ /* je remets les 15 dans le sac */
       ligneTA(c,T,185,90,[['40',r40],['+',rP,J],['15',r15b],['=',r55-.05],['55',r55,OK]],100,{maxW:520}); const Xv=ligneTA(c,T,185,215,[['55',r55b],['−',rM,J],['15',r15c],['=',r40b-.05],['40',r40b]],100,{maxW:520}); cocheAl52P(c,T,r40b+.3,Xv[4][1]+48,205,56);
       et(c,T,r15,'je remets les 15',205,335,52,BLEU);
-      piegeTA(c,T,'A',-54,475,['ce qui reste,','pas le départ'],rA,rDo,rDe+.4,{taille:52}); piegeTA(c,T,'B',-54,630,['40 − 15'],rB,rEn,r15d+.3,{taille:58}); }
+      piegeTA(c,T,'A',-54,475,['ce qui reste,','pas le départ'],rA,rDo,rDe+.4,{taille:52}); piegeTA(c,T,'B',-54,630,['40 − 15 = 25'],rB,rEn,r15d+.3,{taille:58}); }
     else if(T>=q1){ /* le sac de friandises */
       ligneTA(c,T,205,80,[['?',qCo,J],['−',qM,J],['15',q15b],['=',qEg],['40',q40b]],108,{maxW:540});
       et(c,T,q15,'elle en prend 15',215,200,50,BLEU); et(c,T,q40,'il en reste 40',215,290,50,ORANGE);
@@ -140,10 +140,10 @@ FILMS['completer-egalite']=function(outils){
       if(T>=fCp) sousAl52P(c,X[0][0],X[2][1],405); if(T>=f24) ecrire(c,'24',(X[0][0]+X[2][1])/2,478,96*Math.min(1.08,zoom(T,f24,.35)),'#74c0fc');
       ligneTA(c,T,560,620,[['24',g24,'#74c0fc'],['−',gM,J],['16',g16],['=',g8-.05],['8',g8,OK]],100); cocheAl52P(c,T,g8+.4,X[6][1]+70,330,64); }
     else if(T>=l2){ /* 6 × ? = 54 */
-      for(let i=0;i<6;i++){ const t=d6+i*.1; if(T>=t) voliereAl52P(c,T,20+(i%3)*180,270+Math.floor(i/3)*200,150,140,T>=e9?9:0,e9+i*.05,true,zoom(T,t,.25)); }
+      for(let i=0;i<6;i++){ const t=d6+i*.1; if(T>=t) voliereAl52P(c,T,10+(i%3)*196,270+Math.floor(i/3)*200,146,140,T>=e9?9:0,e9+i*.05,true,zoom(T,t,.25)); }
       et(c,T,d54,'54 oiseaux',200,80,54,BLEU); et(c,T,dVo,'6 volières pareilles',200,640,50,VERT);
       ligneTA(c,T,820,230,[['6',e6],['×',eF,J],[T>=e9?'9':'?',T>=e9?e9:eCo,T>=e9?OK:J],['=',e54-.05],['54',e54]],120,{maxW:600});
-      et(c,T,eTa,'la table de 6',820,400,56,ORANGE); ligneTA(c,T,820,560,[['6 × 9',e9],['=',e9],['54',e9,OK]],100,{maxW:600}); }
+      et(c,T,eTa,'la table de 6',820,400,56,ORANGE); }
     else if(T>=l1){ /* 55 + ? = 90 */
       perchoirAl52P(c,40,700,220); rapaceAl52P(c,40,474,1.7,{type:'faucon'}); balanceAl52P(c,300,700,250,T>=a55?'55 g':'');
       et(c,T,a90,'90 g de viande par jour',520,70,54,BLEU);
@@ -151,9 +151,9 @@ FILMS['completer-egalite']=function(outils){
       ligneTA(c,T,820,420,[['90',c90],['−',cM,J],['55',c55],['=',c35-.05],['35',c35,OK]],116,{maxW:600}); et(c,T,c35+.3,'il manque 35 g',820,580,58,VERT); }
     else { /* l'accroche : la prairie du château */
       prairieAl52P(c); perchoirAl52P(c,150,690,260); rapaceAl52P(c,150,424,1.2,{type:'buse'}); perchoirAl52P(c,940,690,260); chouetteAl52P(c,940,424,1.05);
-      const vole=T>=tVo&&T<tPo, gx=520+152*1.1, gy=760-400*1.1; anoukAl52P(c,520,760,1.1,{faucon:!vole});
+      const vole=T>=tVo&&T<tPo, gx=520+152*1.02, gy=722-400*1.02; anoukAl52P(c,520,722,1.02,{faucon:!vole});
       if(vole){ const a=(T-tVo)*1.6, u=Math.max(0,Math.min(1,(T-(tPo-.9))/.9)), ox=520+Math.cos(a)*230, oy=95+Math.sin(a)*30; fauconVolAl52P(c,ox+(gx-ox)*u,oy+(gy-60-oy)*u,1.1,T*8,-Math.sin(a)>=0?1:-1); }
-      et(c,T,finTitre+.08,'Anouk',150,62,58,BLEU); et(c,T,tFa,'fauconnière',150,170,52,VERT); et(c,T,tFs,'les faucons',950,62,52,ORANGE); et(c,T,tCh,'les chouettes',950,170,52,ROSE); et(c,T,tGa,'son gant',760,520,52,BLEU); }
+      et(c,T,finTitre+.08,'Anouk',150,62,58,BLEU); et(c,T,tFa,'fauconnière',150,170,52,VERT); if(T<tCh) et(c,T,tFs,'les faucons',950,62,52,ORANGE); else et(c,T,tCh,'les chouettes',950,62,52,ROSE); et(c,T,tGa,'son gant',760,520,52,BLEU); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
@@ -166,7 +166,7 @@ FILMS['completer-egalite']=function(outils){
       choix:choixT(q1,mq1,'04-question',[['40','quarante',2],['25','vingt-cinq'],['55','cinquante-cinq']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','C'),'C !']],reponse:[ph(`55${NBSP}friandises`,r55)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
-      phrase:[ph('28 + 12 = 25',s28,sP,s12,sEg,s25),ph(`+ combien${NBSP}?`,sP2,sCo)],pause:pause2,
+      phrase:[ph('28 + 12 =',s28,sP,s12,sEg),ph(`25 + combien${NBSP}?`,s25,sP2,sCo)],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[['15','quinze'],['65','soixante-cinq'],['40','quarante']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','A'),'A !']],reponse:[ph(`15${NBSP}spectateurs`,u15)],suite:[] }
   ];

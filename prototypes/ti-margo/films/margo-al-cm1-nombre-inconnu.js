@@ -83,28 +83,28 @@ FILMS['nombre-inconnu']=function(outils){
   const qJo=mq('jour'), q7=mq('sept'), q63=mq('soixante-trois'), qCo=mq('Combien');
   const r7=mr('sept'), r63=mr('soixante-trois'), r9=mr('Neuf'), r9b=mr('Neuf',2), LA=lettreT('01b-reponse','A'), LB=lettreT('01b-reponse','B'), rEn=mr('enlève'), r7b=mr('sept',2), rAj=mr('ajoute'), r7c=mr('sept',3), rOu=mr('oublient');
   const cCo=mc('combien'), cF=mc('fois'), c6=mc('six'), cEg=mc('égale'), c48=mc('quarante-huit');
-  const CRI=[900,330];
+  const CRI=[930,459];
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le caméléon et sa langue */
-      jungleAl53(c); brancheAl53(c,-60,1110,470); const u=T<tLa?0:Math.min(1,(T-tLa)/.25), back=T<tLa+1.2?0:Math.min(1,(T-tLa-1.2)/.3), lg=u*(1-back);
-      cameleonAl53(c,420,459,1.5,{lg,cx:CRI[0],cy:CRI[1],T}); if(back<1){ const cx=back>0?420+128*1.5+(CRI[0]-420-128*1.5)*lg:CRI[0], cy=back>0?459-68*1.5+(CRI[1]-459+68*1.5)*lg:CRI[1]; if(back>0) criquetAl53(c,cx,cy+14,100); else { c.save(); c.fillStyle='#2f9e44'; c.beginPath(); c.ellipse(CRI[0],CRI[1]+16,80,20,0,0,7); c.fill(); c.restore(); criquetAl53(c,CRI[0],CRI[1],100); } }
-      margoAl53(c,140,640,1,{coiffe:'chapeau'});
+      jungleAl53(c); brancheAl53(c,-60,1110,470); const u=T<tLa?0:Math.min(1,(T-tLa)/.25), back=T<tLo+1.2?0:Math.min(1,(T-tLo-1.2)/.3), lg=u*(1-back), BX=420+128*1.2, BY=459-68*1.2;
+      cameleonAl53(c,420,459,1.2,{lg,cx:CRI[0],cy:CRI[1]-14,T}); if(back<1){ if(back>0) criquetAl53(c,BX+(CRI[0]-BX)*lg,BY+(CRI[1]-14-BY)*lg+14,90); else criquetAl53(c,CRI[0],CRI[1],90); }
+      margoAl53(c,110,640,1,{coiffe:'chapeau'});
       if(T<tCr) et(c,T,tCa,'le caméléon',528,72,70,ROSE); else if(T<tLo) et(c,T,tCr,'il attrape des criquets',528,72,62,BLEU); else et(c,T,tLo,'plus longue que son corps !',528,72,58,ORANGE,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE); ligneTA(c,T,528,330,[['?',cCo,J],['×',cF,J],['6',c6],['=',cEg],['48',c48]],170,{maxW:900});
       brancheAl53(c,60,1000,640,18); cameleonAl53(c,520,630,.85,{T}); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['9',q],['×',q,J],['7',q],['=',q],['63',q]],140);
-      piegeTA(c,T,'A',130,330,['63 − 7'],LA,rEn,r7b+.4,{taille:90,r:44,maxW:800}); piegeTA(c,T,'B',130,480,['63 + 7'],LB,rAj,r7c+.4,{taille:90,r:44,maxW:800});
+      piegeTA(c,T,'A',130,330,[`63 − 7 = 56`],LA,rEn,r7b+.4,{taille:90,r:44,maxW:800}); piegeTA(c,T,'B',130,480,[`63 + 7 = 70`],LB,rAj,r7c+.4,{taille:90,r:44,maxW:800});
       et(c,T,rOu,'c’est une multiplication !',528,640,60,VERT,1); }
     else if(T>=r7-.4){ /* 63 ÷ 7 = 9 */
       jungleAl53(c); brancheAl53(c,-60,1110,330); cameleonAl53(c,300,319,1.05,{T});
-      for(let i=0;i<7;i++){ jourAl53(c,90+i*146,470,124,T>=r9b?'':'?','#e67700'); if(T>=r9b) for(let k=0;k<9;k++) if(T>=r9b+i*.12) miniCriAl53(c,90+i*146-38+(k%3)*38,465+Math.floor(k/3)*28); }
+      for(let i=0;i<7;i++){ jourAl53(c,90+i*146,470,136,T>=r9b?'':'?','#e67700'); if(T>=r9b) for(let k=0;k<9;k++) if(T>=r9b+i*.12){ c.save(); c.translate(90+i*146-42+(k%3)*42,462+Math.floor(k/3)*29); c.scale(1.2,1.2); miniCriAl53(c,0,0); c.restore(); } }
       if(T<r9) bandeauAl53(c,T,[['?',q],['×',q,J],['7',q],['=',q],['63',q]],96); else bandeauAl53(c,T,[['9',r9,OK],['×',r9,J],['7',r9],['=',r9],['63',r9]],96);
-      if(T<r9) et(c,T,r63,`63 ÷ 7${NBSP}= ?`,528,625,62,BLEU); else et(c,T,r9,`63 ÷ 7 = 9`,528,625,66,VERT,1); }
+      if(T>=r9b) et(c,T,r9b,`9${NBSP}criquets par jour`,528,625,62,VERT,1); }
     else { /* 7 jours, 63 criquets */
       jungleAl53(c); brancheAl53(c,-60,1110,330); cameleonAl53(c,300,319,1.05,{T});
-      for(let i=0;i<7;i++){ const t=q7+i*.08; if(T>=t) jourAl53(c,90+i*146,470,124,T>=qCo?'?':'','#e67700',zoom(T,t,.25)); }
+      for(let i=0;i<7;i++){ const t=q7+i*.08; if(T>=t) jourAl53(c,90+i*146,470,136,T>=qCo?'?':'','#e67700',zoom(T,t,.25)); }
       et(c,T,q63,'en 7 jours : 63 criquets',528,625,58,BLEU);
       bandeauAl53(c,T,[['?',qCo,J],['×',qCo+.15,J],['7',qCo+.25],['=',qCo+.35],['63',qCo+.45]],96); }
     tab.maj(); }
