@@ -142,7 +142,7 @@ FILMS['faces-solide']=function(outils){
       box(rDv,[[b,Y0],[d,Y0],[(b+d)/2,Y0-HT]],'#ffa94d',null); box(rDr,[[b,Y0+LZ],[d,Y0+LZ],[(b+d)/2,Y0+LZ+HT]],'#ffa94d',null);
       et(c,T,rDv,'devant',300,232,56,ORANGE); et(c,T,rDr,'derrière',300,572,56,ORANGE);
       if(T>=rDs) teckelSd76(c,900,690,.85,{dort:0,T});
-      bandeauSd76(c,T,[['2',r2,JA],['triangles',rTr],['+',r3-.05],['3',r3,JA],['rectangles',rRe]],84); }
+      bandeauSd76(c,T,[['2',r2,JA],['triangles',rTr],['+',r3-.05],['3',r3,JA],['rectangles',rRe]],72); }
     else { /* la question : le toit seul, avec son dessous */
       ardoise(c); margoPinceauSd76(c,130,690,1); teckelSd76(c,880,690,.85,{dort:1});
       prismeSd76(c,[330,560],210,2,1.3,1.4,{lumDessous:T>=qDe?lu(T,qDe,.4)-lu(T,qDe+1.6,.6):0});
@@ -152,8 +152,8 @@ FILMS['faces-solide']=function(outils){
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:lettreT('01b-reponse','B')-r,
     phrase:[ph('Quelles sont ses',mq('Quelles'),mq('sont'),mq('ses')),ph(`faces${NBSP}?`,mq('faces'))],pause:pauseQ,
-    choix:[['5 rectangles','cinq'],['2 triangles et 3 rectangles','deux'],['3 triangles et 2 rectangles','trois',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
-    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('2 triangles et 3 rectangles',r2,rTr,r3-.05,r3,rRe)],suite:[] };
+    choix:[['5 rectangles','cinq'],['2 triangles et 3 rectangles','deux'],['3 triangles et 2 rectangles','trois',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
+    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('2 triangles et 3 rectangles',r2,rTr,r3-.05,r3)],suite:[] };
   poserMiniature(outils,q+6.2,`Quelles<br>faces${NBSP}?`);
   return { clips,FIN,titre:"La niche",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],

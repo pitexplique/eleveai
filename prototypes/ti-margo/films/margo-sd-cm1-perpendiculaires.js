@@ -114,8 +114,8 @@ FILMS['perpendiculaires']=function(outils){
       et(c,T,tBa,'à la barre',300,180,60,VERT,1); }
     else if(T>=com){ /* à toi : deux droites perpendiculaires chez toi (non dit) */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      et(c,T,cPe,'deux droites perpendiculaires',528,190,54,VERT);
-      maisonSd79(c,780,640,280); et(c,T,cCh,'chez toi',780,320,60,BLEU);
+      et(c,T,cPe,'deux droites perpendiculaires',528,170,54,VERT);
+      maisonSd79(c,780,640,280); et(c,T,cCh,'chez toi',780,268,56,BLEU);
       margoSd79(c,170,690,1.1,{coiffe:'casque'});
       if(T>=cTr) ecrire(c,'?',470,500,200*Math.min(1.08,zoom(T,cTr,.35)),'#ffd43b'); }
     else if(T>=rLa-.12){ /* les deux pièges : la règle, le compas */
@@ -123,7 +123,7 @@ FILMS['perpendiculaires']=function(outils){
       piegeTA(c,T,'A',110,320,['la règle :','des longueurs'],rRg-.15,rMe,rLo+.3,{taille:72,r:44,maxW:560});
       if(T>=rMe) regleRD(c,800,300,26,{n:7,z:zoom(T,rMe,.4),fond:'#ffe8a3'});
       piegeTA(c,T,'C',110,560,['le compas :','des cercles'],rCp-.15,rTr,rCe+.3,{taille:72,r:44,maxW:560});
-      if(T>=rTr){ const u=easeSd79(lu(T,rTr,1.2)); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.arc(880,640,70,0,-2*Math.PI*u,true); c.stroke(); compasFA(c,880,640,70,{a:360*u,h:110}); } }
+      if(T>=rTr){ const u=easeSd79(lu(T,rTr,1.2)); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.beginPath(); c.arc(880,620,70,0,-2*Math.PI*u,true); c.stroke(); compasFA(c,880,620,70,{a:360*u,h:110}); } }
     else if(T>=r){ /* l'équerre rentre dans le coin : angle droit */
       ardoise(c); teSd79(c);
       if(T>=rEq){ const u=1-easeSd79(lu(T,rEq+.3,Math.max(.5,rRe-rEq-.1))), o=T>=rGa+.8?easeSd79(lu(T,rGa+.8,.8)):0;

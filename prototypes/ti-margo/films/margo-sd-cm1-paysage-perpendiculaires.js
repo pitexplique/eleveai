@@ -143,26 +143,26 @@ FILMS['perpendiculaires']=function(outils){
       if(T>=gCr){ c.fillStyle=`rgba(255,212,59,${.6*lu(T,gCr)})`; c.beginPath(); c.arc(...F.I,26,0,7); c.fill(); }
       codeFA(c,F.I,[F.I[0],F.I[1]-60],[F.I[0]+60,F.I[1]],{t:30,u:lu(T,gDr,.5)}); /* (0, −1)·(1, 0) = 0 */
       piegeTA(c,T,'B',-54,505,['il faut prolonger'],gB,gOu,gFi+.3,{taille:50,maxW:480});
-      piegeTA(c,T,'C',-54,625,['des parallèles','ne se coupent','jamais'],gC,gTr,gJa+.3,{taille:50,maxW:480}); }
+      piegeTA(c,T,'C',-54,650,['des parallèles ne','se coupent jamais'],gC,gTr,gJa+.3,{taille:50,maxW:560}); }
     else if(T>=q2){ /* deux fils qui ne se touchent pas, sur le quadrillage */
       const F=filsDe(Q2G);
       gaspardSd79P(c,8,700,.55);
       quadrillageRD(c,Q2G,{lettres:false,nombres:false});
-      if(T>=fQu){ c.strokeStyle=`rgba(255,212,59,${.75*lu(T,fQu)})`; c.lineWidth=16; c.beginPath(); c.moveTo(F.X(0),F.Y(8)); c.lineTo(F.X(7),F.Y(8)); c.stroke(); } /* la ligne du quadrillage que suit le fil bleu */
+      if(T>=fQu){ c.strokeStyle=`rgba(255,212,59,${.75*lu(T,fQu)})`; c.lineWidth=16; c.beginPath(); c.moveTo(F.X(2),F.Y(8)); c.lineTo(F.X(7),F.Y(8)); c.stroke(); } /* la ligne du quadrillage que suit le fil bleu */
       filSd79P(c,F.rA,F.rB,'#e03131',T>=fMo&&T<fQu?lu(T,fMo):0); filSd79P(c,F.bA,F.bB,'#1c7ed6',lu(T,fQu)); }
     else if(T>=rep1){ /* l'équerre penchée rentre : angle droit */
       const S=[240,235];
       barreSd79P(c,S,30,170); barreSd79P(c,S,120,170);
       codeFA(c,S,[S[0]+dirSd79P(30)[0]*80,S[1]+dirSd79P(30)[1]*80],[S[0]+dirSd79P(120)[0]*80,S[1]+dirSd79P(120)[1]*80],{t:38,lueur:(T<eMo?lu(T,eCa):0)+(T>=eAn?lu(T,eAn):0)}); /* 30° et 120° : produit scalaire nul */
       if(T>=eMo){ const u=1-easeSd79P(lu(T,eMo,.75)), [bx,by]=dirSd79P(75); equerreFA(c,S[0]+bx*120*u,S[1]+by*120*u,{a:30,sens:1,L1:185,L2:135,lueurCoin:lu(T,eDr),alpha:T>=eA?.55:1}); }
-      et(c,T,ePe,'perpendiculaires',250,430,52,VERT);
-      piegeTA(c,T,'A',-54,545,['penchées ?','l’angle seul compte'],eA,eCo,eAn+.3,{taille:50});
-      piegeTA(c,T,'B',-54,660,['pas verticales ?','l’angle seul compte'],eB,eCo,eAn+.3,{taille:50}); }
+      et(c,T,ePe,'perpendiculaires',250,405,52,VERT);
+      piegeTA(c,T,'A',-54,515,['penchées ?','l’angle seul compte'],eA,eCo,eAn+.3,{taille:46,maxW:480});
+      piegeTA(c,T,'B',-54,655,['pas verticales ?','l’angle seul compte'],eB,eCo,eAn+.3,{taille:46,maxW:480}); }
     else if(T>=q1){ /* deux barres penchées, un petit carré au croisement */
       const S=[290,380];
       gaspardSd79P(c,30,700,.55);
       barreSd79P(c,S,30,220,{lueur:T>=dBa&&T<dCa?lu(T,dPe):0}); barreSd79P(c,S,120,220,{lueur:T>=dBa&&T<dCa?lu(T,dPe):0});
-      codeFA(c,S,[S[0]+dirSd79P(30)[0]*80,S[1]+dirSd79P(30)[1]*80],[S[0]+dirSd79P(120)[0]*80,S[1]+dirSd79P(120)[1]*80],{t:40,u:lu(T,dCa,.5),lueur:lu(T,dCa)}); /* 30° et 120° : cos 90° = 0 */ }
+      codeFA(c,S,[S[0]+dirSd79P(30)[0]*80,S[1]+dirSd79P(30)[1]*80],[S[0]+dirSd79P(120)[0]*80,S[1]+dirSd79P(120)[1]*80],{t:40,u:lu(T,dCa,.5),lueur:lu(T,dCa)-lu(T,dCa+1.5)}); /* 30° et 120° : cos 90° = 0 */ }
     else if(T>=l3){ /* le tableau penche : ses coins restent droits */
       const rot=-14*easeSd79P(lu(T,cPn,1))-12*easeSd79P(lu(T,cTo,1.2)), C=[360,360], w=420, h=300;
       tableauTigreSd79P(c,C[0],C[1],w,h,rot);

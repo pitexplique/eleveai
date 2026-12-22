@@ -255,7 +255,7 @@ FILMS['faces-solide']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:lettreT('04b-reponse','A')-r1,
       phrase:[ph('Quelles pièces',mq1('Quelles'),mq1('pièces')),ph('Théophile doit-il',mq1('Théophile'),mq1('doit-il')),ph(`scier${NBSP}?`,mq1('scier'))],pause:pause1,
-      choix:choixT(q1,mq1,'04-question',[['1 carré et 4 triangles','un',2],['4 triangles','quatre',2],['5 triangles','cinq']]),
+      choix:choixT(q1,mq1,'04-question',[['1 carré et 4 triangles','un',2],['4 triangles','quatre',2],['5 triangles','cinq']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph('1 carré et 4 triangles',e1,eCa2,eEt,e4,eTr)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph('Combien a-t-elle',mq2('Combien'),mq2('a-t-elle')),ph(`de faces plates${NBSP}?`,mq2('de'),mq2('faces'),mq2('plates'))],pause:pause2,
