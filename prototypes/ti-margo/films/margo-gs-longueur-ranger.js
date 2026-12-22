@@ -17,7 +17,7 @@ FILMS['longueur-ranger']=function(outils){
   const {clips,FIN,m,question}=K, [acc,q,r,f]=K.t;
   const m0=m('00-accroche'), tSalut=m0('Salut'), tFroid=m0('froid'), tReg0=m0('Regarde'), tGla0=m0('glaçons'), tEsc0=m0('escalier');
   const mq=m('01-question'), tGlaQ=mq('glaçons'), tCourtQ=mq('court'), tLongQ=mq('long'), tManq=mq('manque'), tTrou=mq('trou'), tVois=mq('voisins'), noms=['bleu','rose','vert'].map(w=>mq(w));
-  const mr=m('01b-reponse'), tBleuR=mr('bleu'), tAvant=mr("d'avant"), tVoisR=mr('voisin'), tCourtR=mr('court'), tApres=mr("d'après"), tEscR=mr("L'escalier"), tRoseR=mr('rose'), tVertR=mr('vert'), tPloc=mr('Ploc'), tOh=mr('Oh');
+  const mr=m('01b-reponse'), tBleuR=mr('bleu'), tAvant=mr("d'avant"), tVoisR=mr('voisin'), tCourtR=mr('court'), tApres=mr("d'après"), tEscR=mr("L'escalier"), tRoseR=mr('rose'), tVertR=mr('vert'), tPloc=mr('Ploc'), tOh=mr('Oh'), tGoutte=mr('goutte');
   const finTitre=tSalut+.6, passe=(T,a,b)=>douxE(entreE(T,a,b)), mel=(a,b,u)=>a+(b-a)*u, finR=tVertR+.85;
 
   /* ---------- outils (suffixe GT) ---------- */
@@ -85,12 +85,14 @@ FILMS['longueur-ranger']=function(outils){
     const [nx,ny]=nez();
     if(T<tPloc){ const u=entreE(T,tg1,tPloc); goutteGT(cd,mel(xR,nx,u),mel(yR+14,ny-14,u*u)); return; }
     const u=entreE(T,tPloc,tPloc+.45); if(u<1){ cd.save(); cd.fillStyle='#74c0fc'; cd.strokeStyle='#1864ab'; cd.lineWidth=3; for(let k=0;k<6;k++){ const a=-PI*(.1+.8*k/5), d=20+60*u; cd.globalAlpha=1-u; cd.beginPath(); cd.arc(nx+Math.cos(a)*d,ny-6+Math.sin(a)*d+40*u*u,7,0,7); cd.fill(); cd.stroke(); } cd.restore(); }
-    goutteGT(cd,nx,ny-4,.55); }
+    /* sur le nez : deux fois plus grosse ; elle gonfle puis dégonfle au mot « goutte » */
+    goutteGT(cd,nx,ny-8,1.1*(1+.45*Math.sin(PI*passe(T,tGoutte-.15,tGoutte+.55)))); }
 
   /* ---------- le film ---------- */
   const F=CXC.map((x,i)=>({type:'disque',x,y:PORCH+CH[i][1],t:0})), O={dirs:[PI/2,PI/2,PI/2],r:40,ep:6};
   /* le bleu : par son attache (x, y0) ; le rouge-gorge le tient par le haut */
-  const tm0=tBleuR-.05, BL=[[tm0,CXC[0],PORCH],[tm0+.32,CXC[0],665],[tm0+.9,PL[VIDE],665],[tm0+1.25,PL[VIDE],EAVE]], tv=BL[3][0]+.15;
+  /* [t, x, y, a] : a = l'inclinaison (le glaçon penche, sa pointe en avant à gauche) ; il passe sous la rangée, couché, sans jamais descendre vers la carte, puis se redresse en montant dans le trou */
+  const tm0=tBleuR-.05, BL=[[tm0,CXC[0],PORCH,0],[tm0+.25,CXC[0],520,.8],[tm0+.42,640,565,.95],[tm0+.6,580,680,1.3],[tm0+.88,PL[VIDE],680,1.3],[tm0+1.1,PL[VIDE],470,.5],[tm0+1.3,PL[VIDE],260,.12],[tm0+1.45,PL[VIDE],EAVE,0]], tp=BL[BL.length-1][0], tv=tp+.15;
   /* le rouge-gorge : il arrive du ciel, prend le bleu par le haut, le porte, repart */
   const OIS=[[tm0-.75,1180,110],[tm0,CXC[0],PORCH-2]], OUT=[[tv,PL[VIDE],EAVE-2],[tv+.8,760,-140]];
   function rangee(c,T,{lum=[0,0,0,0,0]}={}){ PL.forEach((x,i)=>{ if(i!==VIDE) glaconGT(c,x,EAVE,LP[i],'glace',{lueur:lum[i]}); }); forme(c,'#d7f0ff','#3d86b8',3,ell(PL[VIDE],EAVE+2,12,7)); }
@@ -98,13 +100,13 @@ FILMS['longueur-ranger']=function(outils){
     if(T<q){ /* l'accroche */ const L=PL.map((_,i)=>lumGF(T,tGla0-.1+i*.14,tGla0+1+i*.14)); rangee(c,T,{lum:L}); CH.forEach(([k,Lc],i)=>glaconGT(c,CXC[i],PORCH,Lc,k)); const le=lumGF(T,tEsc0-.15); escalierGT(c,[0,1],le); escalierGT(c,[3,4],le); neigeGT(c,T); return; }
     if(T<r){ const lq=PL.map((_,i)=>Math.max(lumGF(T,tGlaQ-.1+i*.12,tGlaQ+.9+i*.12),i===0?lumGF(T,tCourtQ-.1,tCourtQ+.9):0,i===4?lumGF(T,tLongQ-.1,tLongQ+.9):0,i===1||i===3?lumGF(T,tVois-.15,tVois+1.1):0));
       rangee(c,T,{lum:lq}); videGT(c,Math.max(lumGF(T,tManq-.1,tManq+1.3),lumGF(T,tTrou-.1,tTrou+1.2)),T); CH.forEach(([k,Lc],i)=>glaconGT(c,CXC[i],PORCH,Lc,k,{lueur:lumGF(T,noms[i],noms[i]+1.05)})); K.pastilles(c,T,0,F,O); neigeGT(c,T); return; }
-    /* la réponse */ const [bx,by]=kf(T,BL), pose=T>=BL[3][0], lb=Math.max(lumGF(T,tBleuR-.15,tm0+.1),lumGF(T,BL[3][0],BL[3][0]+.6));
+    /* la réponse */ const [bx,by]=kf(T,BL), pose=T>=tp, ba=kf(T,BL)[2], bt=[bx-CH[0][1]*Math.sin(ba),by+CH[0][1]*Math.cos(ba)], lb=Math.max(lumGF(T,tBleuR-.15,tm0+.1),lumGF(T,tp,tp+.6));
     const lav=lumGF(T,tAvant-.45,tCourtR-.2), lap=lumGF(T,tApres-.45,tEscR-.4), le=lumGF(T,tEscR-.15,finR-.1);
     rangee(c,T,{lum:[0,lav,0,lap,0]}); glaconGT(c,CXC[1],PORCH,CH[1][1],'rose',{lueur:lumGF(T,tRoseR-.1,tVertR-.4)}); glaconGT(c,CXC[2],PORCH,CH[2][1],'vert',{lueur:lumGF(T,tVertR-.1,finR)});
-    glaconGT(c,bx,by,CH[0][1],'bleu',{lueur:lb});
+    c.save(); c.translate(bx,by); c.rotate(ba); glaconGT(c,0,0,CH[0][1],'bleu',{lueur:lb}); c.restore();
     if(T>=OIS[0][0]&&T<OUT[1][0]){ const [ox,oy]=T<tm0?kf(T,OIS):T<tv?[bx,by-2]:kf(T,OUT); oiseauGT(c,ox,oy,T,T<tv?1:-1); }
     if(pose){ repereGT(c,PL[1]-WG/2-10,PL[VIDE]+WG/2+24,EAVE+LP[1],lav); repereGT(c,PL[VIDE]-WG/2-10,PL[3]+WG/2+24,EAVE+LP[VIDE],lap); escalierGT(c,[0,1,2,3,4],le); }
-    if(T<finR) K.pastilles(c,T,0,[{...F[0],x:bx,y:by+CH[0][1]},F[1],F[2]],O); neigeGT(c,T); }
+    if(T<finR) K.pastilles(c,T,0,[{...F[0],x:bt[0],y:bt[1]},F[1],F[2]],O); neigeGT(c,T); }
 
   /* la carte : les mêmes glaçons, à la même échelle, pendus à un bout de toit */
   const css=document.createElement('style'), kc=166/550;
