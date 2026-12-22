@@ -63,7 +63,19 @@ function taupeTeteSd77(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.lin
 function taupiniereSd77(c,x,yBas,w){ c.save(); c.fillStyle='#6b4423'; c.strokeStyle='#4a2f17'; c.lineWidth=3; c.beginPath(); c.moveTo(x-w/2,yBas); c.quadraticCurveTo(x-w*.3,yBas-w*.42,x,yBas-w*.44); c.quadraticCurveTo(x+w*.3,yBas-w*.42,x+w/2,yBas); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#8a5a2b'; for(const [a,b] of [[-.2,.25],[.1,.3],[.25,.15],[-.05,.1]]){ c.beginPath(); c.arc(x+a*w,yBas-b*w,w*.04,0,7); c.fill(); } c.restore(); }
 /* Ti Margo À PLAT VENTRE dans l'herbe, la tête relevée vers la droite : (x, y) les pieds, s */
-function margoCoucheSd77(c,x,y,s){ c.save(); c.translate(x,y); c.rotate(Math.PI/2-.22); margoSd77(c,0,0,s,{}); c.restore(); }
+function margoCoucheSd77(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); const V='#7cc242', VF='#2b8a3e', JA='#ffe066'; c.lineCap='round'; c.lineJoin='round';
+  c.fillStyle='rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(-10,2,120,10,0,0,7); c.fill(); /* l'ombre sur l'herbe */
+  c.strokeStyle=V; c.lineWidth=16; c.beginPath(); c.moveTo(-58,-16); c.quadraticCurveTo(-120,-20,-150,-46); c.quadraticCurveTo(-172,-70,-148,-80); c.quadraticCurveTo(-128,-84,-134,-64); c.stroke(); /* la queue enroulée, relevée */
+  for(const [dy,coul] of [[-4,VF],[-12,V]]){ c.strokeStyle=coul; c.lineWidth=15; c.beginPath(); c.moveTo(-44,dy-10); c.lineTo(-92,dy); c.stroke(); c.fillStyle=coul; c.beginPath(); c.ellipse(-104,dy,14,7,0,0,7); c.fill(); } /* les pattes arrière, allongées */
+  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(0,-26,66,26,0,0,7); c.fill(); c.stroke(); /* le corps, à plat sur le ventre */
+  c.fillStyle='#2b6cb0'; c.beginPath(); c.roundRect(-34,-54,48,24,9); c.fill(); /* le sac à dos, sur le dos */
+  c.strokeStyle=VF; c.lineWidth=14; c.beginPath(); c.moveTo(40,-24); c.lineTo(62,-4); c.lineTo(92,-4); c.stroke(); /* les coudes posés, les mains sous le menton */
+  c.fillStyle=V; c.strokeStyle=VF; c.lineWidth=4; c.beginPath(); c.ellipse(86,-50,44,34,0,0,7); c.fill(); c.stroke(); /* la tête relevée, vers la droite */
+  c.fillStyle=JA; c.beginPath(); c.ellipse(96,-26,24,9,0,0,7); c.fill(); /* le menton jaune */
+  for(const [ex,ey] of [[72,-82],[106,-80]]){ c.fillStyle=V; c.strokeStyle=VF; c.beginPath(); c.arc(ex,ey,17,0,7); c.fill(); c.stroke();
+    c.fillStyle='#fff'; c.beginPath(); c.arc(ex,ey-1,12,0,7); c.fill(); c.fillStyle='#1c3f7a'; c.beginPath(); c.arc(ex+4,ey,7,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(ex+6,ey-3,2.5,0,7); c.fill(); }
+  c.strokeStyle='#1b4d1b'; c.lineWidth=4; c.beginPath(); c.arc(104,-48,14,.2,1.5); c.stroke(); /* le sourire */
+  c.restore(); }
 /* LE JARDIN : ciel, haie, pelouse ; taupinières */
 function jardinSd77(c){ const g=c.createLinearGradient(0,0,0,300); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#d0ebff'); c.fillStyle=g; c.fillRect(-50,-50,1160,360);
   c.fillStyle='#2b8a3e'; for(let x=-40;x<1100;x+=70){ c.beginPath(); c.arc(x,250,52,0,7); c.fill(); } c.fillStyle='#69db7c'; c.fillRect(-50,270,1160,510);
@@ -77,6 +89,10 @@ function coupeSd77(c,yS){ c.fillStyle='#a5d8ff'; c.fillRect(-50,-50,1160,yS+50);
 /* LE TUNNEL bien droit : de P à Q (horizontal), hauteur h, BOUCHÉ à chaque bout (bouts arrondis) ; lueur éclaire le tunnel */
 function tunnelSd77(c,P,Q,h,lueur=0){ c.save(); if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.roundRect(P[0]-h/2-14,P[1]-h/2-14,Q[0]-P[0]+h+28,h+28,h/2+14); c.fill(); }
   c.fillStyle='#3b2314'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; c.beginPath(); c.roundRect(P[0]-h/2,P[1]-h/2,Q[0]-P[0]+h,h,h/2); c.fill(); c.stroke(); c.restore(); }
+/* UN TROU de la taupe : le puits qui monte du bout du tunnel (yT = haut du tunnel) jusqu'à la surface yS, coiffé d'un petit monticule de terre */
+function puitsSd77(c,x,yT,yS,w,wM){ c.save(); c.fillStyle='#3b2314'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; c.beginPath(); c.rect(x-w/2,yS,w,yT-yS+6); c.fill();
+  c.beginPath(); c.moveTo(x-w/2,yS); c.lineTo(x-w/2,yT+2); c.moveTo(x+w/2,yS); c.lineTo(x+w/2,yT+2); c.stroke(); c.restore(); taupiniereSd77(c,x,yS+4,wM);
+  c.save(); c.fillStyle='#2a170c'; c.beginPath(); c.ellipse(x,yS-wM*.36,wM*.16,wM*.07,0,0,7); c.fill(); c.restore(); }
 /* LE SOLEIL et son RAYON qui file vers la droite, jusqu'au bord */
 function soleilSd77(c,T,x,y,r){ c.save(); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.strokeStyle='#fcc419'; c.lineWidth=8; c.lineCap='round';
   for(let k=0;k<12;k++){ const a=k*Math.PI/6+T*.3; c.beginPath(); c.moveTo(x+Math.cos(a)*(r+12),y+Math.sin(a)*(r+12)); c.lineTo(x+Math.cos(a)*(r+34),y+Math.sin(a)*(r+34)); c.stroke(); } c.restore(); }
@@ -115,7 +131,7 @@ FILMS['droite-segment']=function(outils){
     if(T<q){ /* l'accroche : la pelouse et ses taupinières */
       jardinSd77(c);
       taupiniereSd77(c,700,560,240); taupeTeteSd77(c,700,470-Math.min(1,lu(T,.6,1))*30,1.1);
-      margoCoucheSd77(c,110,600,1.05);
+      margoCoucheSd77(c,250,640,1.35);
       if(T<tTu) et(c,T,tTa,'la taupe',700,250,70,ROSE); else if(T<tDr) et(c,T,tTu,'la reine des tunnels',528,180,70,ORANGE); else et(c,T,tDr,`tout droit${NBSP}!`,528,180,70,VERT,1); }
     else if(T>=com){ /* à toi : un rayon part du soleil, sans fin (réponse non dite) */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
@@ -126,17 +142,17 @@ FILMS['droite-segment']=function(outils){
       margoSd77(c,110,700,.82,{coiffe:'chapeau'}); }
     else if(T>=r){ /* un début, une fin : deux bouts, un segment */
       coupeSd77(c,170); c.fillStyle='#1f3b2c'; c.fillRect(-50,385,1160,400); c.fillStyle='#5c3a1e'; c.fillRect(-50,379,1160,8); /* sous la coupe : l'ardoise, pour lire les pièges */
-      tunnelSd77(c,UA,UB,120,0); taupeSd77(c,520,UB[1]+6,.8,T);
-      pointRD(c,UA[0],UA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.4],taille:56,lueur:cl(T,rDe,2.2)}); pointRD(c,UB[0],UB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.4],taille:56,lueur:cl(T,rFi,2.2)});
+      puitsSd77(c,UA[0]+34,UA[1]-60,172,46,76); puitsSd77(c,UB[0]-34,UB[1]-60,172,46,76); tunnelSd77(c,[UA[0]+60,UA[1]],[UB[0]-60,UB[1]],120,0); taupeSd77(c,520,UB[1]+8,1,T);
+      pointRD(c,UA[0],UA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[-3.2,0],taille:56,lueur:cl(T,rDe,2.2)}); pointRD(c,UB[0],UB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[3.2,0],taille:56,lueur:cl(T,rFi,2.2)});
       et(c,T,rBo,'deux bouts',528,447,62,VERT);
       bandeauSd77(c,T,[['un segment',rSeg],[' ',rSeg],['[AB]',rSeg,'#ffd43b']],96);
       piegeTA(c,T,'B',130,555,['ne s’arrête jamais'],rDr,rDr,rJa+.3,{taille:80,r:44,maxW:800});
       piegeTA(c,T,'C',130,662,['un seul bout'],rDd,rDd,rCo+.3,{taille:84,r:44,maxW:800}); }
     else { /* la question : la coupe du sol, le tunnel du trou A au trou B */
       coupeSd77(c,250);
-      tunnelSd77(c,TA,TB,140,0); taupeSd77(c,510,TA[1]+8,.95,T);
-      if(T>=qA) pointRD(c,TA[0],TA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.6],taille:60,z:zoom(T,qA,.3)});
-      if(T>=qB) pointRD(c,TB[0],TB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[0,-6.6],taille:60,z:zoom(T,qB,.3)});
+      puitsSd77(c,TA[0]+40,TA[1]-70,252,54,110); puitsSd77(c,TB[0]-40,TB[1]-70,252,54,110); tunnelSd77(c,[TA[0]+70,TA[1]],[TB[0]-70,TB[1]],140,0); taupeSd77(c,510,TA[1]+10,1.2,T);
+      if(T>=qA) pointRD(c,TA[0],TA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[-3.2,0],taille:60,z:zoom(T,qA,.3)});
+      if(T>=qB) pointRD(c,TB[0],TB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[3.2,0],taille:60,z:zoom(T,qB,.3)});
       margoSd77(c,110,248,.88,{});
       et(c,T,qTu,'son tunnel',528,640,64,ORANGE); }
     tab.maj(); }
