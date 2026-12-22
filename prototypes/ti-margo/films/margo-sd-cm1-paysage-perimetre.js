@@ -133,7 +133,7 @@ FILMS['perimetre']=function(outils){
   const TOUR=[[170,450],[170,110],[870,110],[870,450]], LT=longTourSd70P(TOUR);
   const RE=[[140,130],[620,130],[620,410],[140,410]];
   const enclos=(x0,y0,u)=>[[x0,y0],[x0+9*u,y0],[x0+9*u,y0+4*u],[x0+3*u,y0+4*u]];
-  const EQ=enclos(-40,125,45), ER=enclos(0,86,27);
+  const EQ=enclos(-40,125,45), ER=enclos(0,96,27);
   const ER_L=[9,4,6,5].map(v=>v*27), ER_T=[gTo,g9+.5,g4+.5,g6+.5,g5+.5], ER_D=[0,ER_L[0],ER_L[0]+ER_L[1],ER_L[0]+ER_L[1]+ER_L[2],longTourSd70P(ER)];
   const dChiot=T=>{ if(T<=ER_T[0]) return 0; for(let i=0;i<4;i++) if(T<ER_T[i+1]) return ER_D[i]+(ER_D[i+1]-ER_D[i])*(T-ER_T[i])/(ER_T[i+1]-ER_T[i]); return ER_D[4]; };
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -145,12 +145,12 @@ FILMS['perimetre']=function(outils){
       const P=[[840,190],[1080,190],[1080,330],[840,330]]; if(T>=hTo){ terrainSd70P(c,P,{lw:4}); traitSd70P(c,P,longTourSd70P(P)*Math.min(1,(T-hTo)/1.2),'#ff922b',10); } }
     else if(T>=rep2){ /* un chiot fait le tour : 9 + 4 = 13, + 6 = 19, + 5 = 24 */
       terrainSd70P(c,ER,{lw:4}); const d=dChiot(T); traitSd70P(c,ER,d,'#ff922b',10);
-      const lab=[['9 m',112,46,g9],['4 m',335,145,g4],['6 m',160,250,g6],['5 m',-14,186,g5]]; lab.forEach(([s,x,y,t])=>et(c,T,t,s,x,y,48,J));
-      if(T>=gTo){ const fini=d>=ER_D[4], p=surTourSd70P(ER,fini?60:Math.min(d,ER_D[4]-.01)); chienSd70P(c,p.x,p.y+6,38,{sens:p.dx<-.5?-1:1,course:fini?null:T*16}); }
-      ligneTA(c,T,215,320,[['9',g9],['+',gPl,J],['4',g4],['=',g13-.05],['13',g13]],68,{maxW:520});
-      ligneTA(c,T,215,400,[['13',gPl2],['+',gPl2,J],['6',g6],['=',g19-.05],['19',g19]],68,{maxW:520});
-      ligneTA(c,T,215,480,[['19',gPl3],['+',gPl3,J],['5',g5],['=',g24-.05],[`24${NBSP}m`,g24,OK]],68,{maxW:520});
-      piegeTA(c,T,'B',-54,590,['9 × 4 : deux côtés'],gB,gMu,gCo+.3,{taille:50,maxW:500}); piegeTA(c,T,'C',-54,675,['un côté oublié'],gC,gOu,gFi+.3,{taille:50,maxW:500}); }
+      const lab=[['9 m',112,46,g9],['4 m',335,155,g4],['6 m',160,262,g6],['5 m',-30,215,g5]]; lab.forEach(([s,x,y,t])=>et(c,T,t,s,x,y,48,J));
+      if(T>=gTo){ const fini=d>=ER_D[4], p=surTourSd70P(ER,fini?0:Math.min(d,ER_D[4]-.01)); chienSd70P(c,p.x,p.y+6,38,{sens:p.dx<-.5?-1:1,course:fini?null:T*16}); }
+      ligneTA(c,T,215,345,[['9',g9],['+',gPl,J],['4',g4],['=',g13-.05],['13',g13]],68,{maxW:520});
+      ligneTA(c,T,215,425,[['13',gPl2],['+',gPl2,J],['6',g6],['=',g19-.05],['19',g19]],68,{maxW:520});
+      ligneTA(c,T,215,505,[['19',gPl3],['+',gPl3,J],['5',g5],['=',g24-.05],[`24${NBSP}m`,g24,OK]],68,{maxW:520});
+      piegeTA(c,T,'B',-54,605,['9 × 4 : deux côtés'],gB,gMu,gCo+.3,{taille:50,maxW:500}); piegeTA(c,T,'C',-54,682,['un côté oublié'],gC,gOu,gFi+.3,{taille:50,maxW:500}); }
     else if(T>=q2){ /* l'enclos des chiots : 9 m, 4 m, 6 m, 5 m */
       terrainSd70P(c,EQ); const lab=[['9 m',162,80,f9],['4 m',437,215,f4],['6 m',230,350,f6],['5 m',-29,257,f5]]; lab.forEach(([s,x,y,t])=>et(c,T,t,s,x,y,50,J));
       chienSd70P(c,180,292,54,{sens:1}); chienSd70P(c,305,294,52,{sens:-1});
@@ -188,7 +188,7 @@ FILMS['perimetre']=function(outils){
       const u=Math.min(1,Math.max(0,(T-aCo)/(aDe+.3-aCo))), d=LT*u; traitSd70P(c,TOUR,d,'#ff922b',14);
       if(T>=aJa){ c.save(); c.setLineDash([18,14]); c.strokeStyle='#ff8787'; c.lineWidth=8; c.beginPath(); c.moveTo(230,280); c.lineTo(810,280); c.stroke(); c.restore(); barreTA(c,480,230,560,330,(T-aJa)/.3,12); barreTA(c,480,330,560,230,(T-aJa-.2)/.3,12); }
       const p=surTourSd70P(TOUR,Math.min(d,LT-.01)); chienSd70P(c,p.x,p.y+4,58,{sens:p.dx<-.5?-1:1,course:u>0&&u<1?T*16:null});
-      et(c,T,aDe,'départ',170,515,48,BLEU);
+      et(c,T,aDe,'départ',170,505,48,BLEU);
       ligneTA(c,T,520,590,[['la longueur du tour',aLo],['=',aPe-.05,J],['le périmètre',aPe,ORANGE]],84,{maxW:1150});
       et(c,T,aSu,'on suit le bord',250,668,48,VERT); et(c,T,aJa,`jamais au milieu${NBSP}!`,800,668,48,ROSE); }
     else { /* l'accroche : le pré, Noémie et son chien qui saute la haie */
@@ -209,7 +209,7 @@ FILMS['perimetre']=function(outils){
       choix:choixT(q1,mq1,'04-question',[['semer l’herbe','semer'],['poser une clôture','poser'],['remplir la gamelle','remplir']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('la clôture fait le tour',eLa,eCl,mr1('suit'),mr1('le'),mr1('tour'))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
-      phrase:[ph('L’enclos des chiots',mq2('L\'enclos'),mq2('des'),mq2('chiots')),ph(`Quel est son périmètre${NBSP}?`,mq2('Quel'),mq2('est'),mq2('son'),fPe)],pause:pause2,
+      phrase:[ph(`L’enclos des chiots${NBSP}:`,mq2('L\'enclos'),mq2('des'),mq2('chiots')),ph(`quel est son périmètre${NBSP}?`,mq2('Quel'),mq2('est'),mq2('son'),fPe)],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`24${NBSP}m`,'vingt-quatre'],[`36${NBSP}m`,'trente-six'],[`19${NBSP}m`,'dix-neuf']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','A'),'A !']],reponse:[ph(`9 + 4 + 6 + 5 = 24${NBSP}m`,g9,gPl,g4,gPl2,g6,gPl3,g5,g24,g24)],suite:[] }
   ];

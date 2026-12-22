@@ -190,7 +190,7 @@ FILMS['issues']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:lettreT('04b-reponse','B')-r1,
       phrase:[ph('Combien de couleurs différentes',dCo,mq1('de'),dCou,mq1('différentes')),ph(`peuvent sortir${NBSP}?`,mq1('peuvent'),mq1('sortir'))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['8','huit'],['3','trois'],['5','cinq',2]]),
-      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph(`vert, bleu, rouge${NBSP}: 3 issues`,eVe,eBl,eRo,e3b,eIs)],suite:[] },
+      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph(`vert, bleu, rouge${NBSP}: 3${NBSP}issues`,eVe,eBl,eRo,e3b)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
       phrase:[ph('Combien de faces',fCo,mq2('de',2),mq2('faces',2)),ph(`la font gagner${NBSP}?`,mq2('la'),mq2('font'),fGr)],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[['2','deux'],['1','une'],['5','cinq',2]]),
