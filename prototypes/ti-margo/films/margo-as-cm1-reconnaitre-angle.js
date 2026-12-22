@@ -136,7 +136,7 @@ FILMS['reconnaitre-angle']=function(outils){
     phrase:[ph('Où est',mq('Où'),mq('est',2)),ph(`son sommet${NBSP}?`,mq('son'),tSom)],pause:pauseQ,
     choix:[['La pointe de la part','pointe'],['La croûte arrondie','croûte'],['Le milieu de la part','milieu']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph('la pointe',mr('la'),rPo)],suite:[] };
-  poserMiniature(outils,q+5.2,'Où est<br>le sommet ?');
+  poserMiniature(outils,q+5.2,'Où est<br>le sommet ?',ardoiseMini([['La part de fromage','#ffd43b'],[`où est le sommet${NBSP}?`]],560,310));
   return { clips,FIN,titre:"La souris et la part de fromage",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

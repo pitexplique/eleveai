@@ -102,7 +102,7 @@ FILMS['angles-defi']=function(outils){
     phrase:[ph('Quel angle',qQu,mq('angle')),ph(`me reste-t-il${NBSP}?`,mq('me'),mq('reste-t-il'))],pause:pauseQ,
     choix:[['Un angle aigu','angle',2],['Un angle droit','angle',3],['Un angle obtus','angle',4]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph('un angle aigu',mr('un'),mr('angle',2),rAi)],suite:[] };
-  poserMiniature(outils,q+5,'Une moitié<br>d’angle droit ?');
+  poserMiniature(outils,q+5,'Une moitié<br>d’angle droit ?',ardoiseMini([['Je baisse la jambe','#ffd43b'],[`de moitié${NBSP}: quel angle${NBSP}?`]],560,310));
   return { clips,FIN,titre:"La gymnaste",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
