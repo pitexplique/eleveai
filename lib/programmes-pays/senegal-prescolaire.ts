@@ -19,7 +19,9 @@
 // Le curriculum n'a pas de codes. Les codes sont les nôtres : AN n = activités
 // numériques, AG n = géométriques, AM n = de mesure ; les objectifs répétés
 // d'une période à l'autre sont regroupés en un seul contenu.
-// Limites : le coach n'a ni solides ni capacités en maternelle ; l'écriture des
+// 22/12/2026 : solides (vrais objets : boule, cube, cylindre), plein et vide,
+// nombres de 11 à 20 ajoutés à la maternelle du coach.
+// Limites : pas de pyramide, pas de tableau à double entrée ; l'écriture des
 // chiffres, le dessin et le découpage des formes se font en classe.
 
 import type { Classe } from "@/lib/tutor-v4/catalog";
@@ -38,8 +40,7 @@ const AM = "Activités de mesure";
 
 const SOURCE = "https://lecouloirdusavoir.com/ressources.html (guides du curriculum de l'éducation préscolaire, petite, moyenne et grande section)";
 const VERSION = "Curriculum de l'éducation préscolaire, guides par section, MEN/DEPS, année 2023 (fichiers corrigés 2024), domaine 2 Mathématiques, relevé le 22/12/2026";
-const SOLIDES = "Pas de solides dans notre maternelle : les reconnaître arrive au CP.";
-const CAPACITE = "Pas de micro de capacité en maternelle (longueurs et masses seulement).";
+const SOLIDES = "Boule, cube et cylindre, sur de vrais objets dessinés ; la pyramide n'a pas de micro en maternelle.";
 const DUREE = "Comparer deux durées (plus long, plus court) est une micro de notre grande section ; lent, rapide n'a pas de micro.";
 
 const base = (cle: string, niveau: string, equivalentFrance: Classe, contenus: ContenuPays[]): ProgrammePays => ({
@@ -67,7 +68,7 @@ export const SENEGAL_PS = base("ps", "Petite section (préscolaire)", "ps", [
   c("AN 9", AN, "Lire les nombres 1, 2 et 3 (identification et lecture).", "complete",
     m("ps", "ps_quantite_associer")),
   c("AG 1", AG, "Reconnaître des formes solides simples : cube, pyramide, boule, cylindre ; caractéristiques des formes.", "partielle",
-    m("cp", "cp_solide_reconnaitre"), SOLIDES),
+    m("ms", "ms_solide_pareil", "ms_solide_roule"), `Dans notre moyenne section. ${SOLIDES}`),
   c("AG 2", AG, "Réaliser des constructions libres en assemblant des solides.", "hors-coach", [], "Manipulation en classe."),
   c("AG 3", AG, "Reconnaître des formes planes simples : carré, triangle, rectangle, cercle.", "complete",
     [...m("ps", "ps_forme_pareille", "ps_forme_ranger", "ps_forme_trou"), ...m("ms", "ms_forme_classer")],
@@ -79,7 +80,7 @@ export const SENEGAL_PS = base("ps", "Petite section (préscolaire)", "ps", [
     m("ps", "ps_longueur_comparer", "ps_longueur_pareil", "ps_longueur_escalier")),
   c("AM 2", AM, "Utiliser les notions lourd, léger ; comparer les masses des objets (plus lourd, plus léger).", "complete",
     m("ms", "ms_masse_balance"), "La balance arrive dans notre moyenne section."),
-  c("AM 3", AM, "Utiliser les notions plein et vide.", "absente", [], CAPACITE),
+  c("AM 3", AM, "Utiliser les notions plein et vide.", "complete", m("ps", "ps_contenance_plein_vide")),
   c("AM 4", AM, "Explorer des durées : lent, rapide ; comparer des durées (plus lent, plus rapide ; plus long, plus court).", "partielle",
     m("gs", "gs_temps_duree"), DUREE),
 ]);
@@ -107,7 +108,7 @@ export const SENEGAL_MS = base("ms", "Moyenne section (préscolaire)", "ms", [
     [...m("ms", "ms_quantite_chiffres", "ms_quantite_associer"), ...m("gs", "gs_quantite_chiffres")],
     "Les chiffres de 1 à 6 dans notre moyenne section, de 1 à 10 en grande section."),
   c("AG 1", AG, "Identifier quelques solides : boule, pyramide, cube, cylindre.", "partielle",
-    m("cp", "cp_solide_reconnaitre"), SOLIDES),
+    [...m("ms", "ms_solide_pareil", "ms_solide_roule"), ...m("gs", "gs_solide_nommer")], SOLIDES),
   c("AG 2", AG, "Identifier des formes simples : carré, triangle, cercle, rectangle.", "complete",
     [...m("ms", "ms_forme_pareille", "ms_forme_classer"), ...m("gs", "gs_forme_nommer")],
     "Triangles, carrés, disques dans notre moyenne section ; le rectangle est nommé en grande section."),
@@ -118,7 +119,7 @@ export const SENEGAL_MS = base("ms", "Moyenne section (préscolaire)", "ms", [
     m("ms", "ms_longueur_comparer", "ms_longueur_groupes", "ms_longueur_ranger")),
   c("AM 2", AM, "Utiliser les notions lourd, léger ; comparer les masses des objets (plus lourd, plus léger).", "complete",
     m("ms", "ms_masse_balance")),
-  c("AM 3", AM, "Utiliser les notions plein et vide.", "absente", [], CAPACITE),
+  c("AM 3", AM, "Utiliser les notions plein et vide.", "complete", [...m("ps", "ps_contenance_plein_vide"), ...m("ms", "ms_contenance_comparer")]),
   c("AM 4", AM, "Explorer des durées : lent, rapide ; comparer des durées (plus lent, plus rapide ; plus long, plus court).", "partielle",
     m("gs", "gs_temps_duree"), DUREE),
 ]);
@@ -127,8 +128,8 @@ export const SENEGAL_GS = base("gs", "Grande section (préscolaire)", "gs", [
   c("AN 1", AN, "Suites organisées : compléter des algorithmes 1-1, 2-2, 1-1-1, 2-2-2, 2-1, 1-2-3, 2-1-1 (couleur, forme ou taille) ; trouver des erreurs dans un algorithme.", "complete",
     m("gs", "gs_motif_continuer", "gs_motif_cache", "gs_motif_intrus", "gs_motif_evolutif", "gs_motif_meme_regle")),
   c("AN 2", AN, "Créer un algorithme : 1-1, puis 1-1-1 ou 2-2-2.", "hors-coach", [], "Inventer sa propre suite se fait en classe, avec du matériel."),
-  c("AN 3", AN, "Utiliser, lire et compléter un tableau à double entrée (à trous, grâce à des indices) ; notion de tri selon la forme, la couleur, la nature.", "absente", [],
-    "Pas de tableau à double entrée en maternelle : micro à écrire."),
+  c("AN 3", AN, "Utiliser, lire et compléter un tableau à double entrée (à trous, grâce à des indices) ; notion de tri selon la forme, la couleur, la nature.", "partielle",
+    m("gs", "gs_couleur_classer", "gs_forme_classer"), "Trier par couleur et par forme, oui ; pas de tableau à double entrée en maternelle : micro à écrire."),
   c("AN 4", AN, "Reconnaître une petite quantité jusqu'à 5 dans ses représentations usuelles (cartes à jouer, dés, dominos).", "complete",
     m("gs", "gs_quantite_voir")),
   c("AN 5", AN, "Comparer de petites collections avec « plus que », « moins que », « autant de… que de… » ; comparer de grandes collections (jusqu'à 20).", "complete",
@@ -152,8 +153,8 @@ export const SENEGAL_GS = base("gs", "Grande section (préscolaire)", "gs", [
     [...m("gs", "gs_comptine_apres", "gs_comptine_deux"), ...m("cp", "cp_suite_compter_avant")],
     "Jusqu'à 10 dans notre grande section ; jusqu'à 20, la micro du CP."),
   c("AN 14", AN, "Reconnaître l'écriture chiffrée des nombres jusqu'à 10 ; lire les nombres jusqu'à 20 avec un support ; retrouver un nombre sur la bande numérique.", "complete",
-    [...m("gs", "gs_quantite_chiffres", "gs_rang_bande"), ...m("cp", "cp_entier_lire_ecrire")],
-    "Les chiffres de 1 à 10 dans notre grande section ; jusqu'à 20, la micro du CP."),
+    [...m("gs", "gs_quantite_chiffres", "gs_rang_bande", "gs_rang_bande_20"), ...m("cp", "cp_entier_lire_ecrire")],
+    "Les chiffres de 1 à 10 au programme français ; jusqu'à 20, la micro « pour aller plus loin » de grande section, puis celle du CP."),
   c("AN 15", AN, "Écrire les chiffres (avec le doigt, en pâte à modeler), puis les nombres jusqu'à 10 sans modèle.", "hors-coach", [], "Le geste d'écriture s'apprend en classe."),
   c("AG 1", AG, "Différencier des formes simples : cercle, carré, triangle, rectangle.", "complete",
     m("gs", "gs_forme_pareille", "gs_forme_trier", "gs_forme_classer", "gs_forme_nommer")),
@@ -161,14 +162,14 @@ export const SENEGAL_GS = base("gs", "Grande section (préscolaire)", "gs", [
     m("gs", "gs_forme_assembler")),
   c("AG 3", AG, "Dessiner des formes simples (cercle, carré, triangle, rectangle) ; découper des formes ; tracer avec une règle.", "hors-coach", [], "Dessin, découpage et tracé en classe."),
   c("AG 4", AG, "Différencier des formes simples : cube, cylindre, pyramide.", "partielle",
-    m("cp", "cp_solide_reconnaitre"), SOLIDES),
+    m("gs", "gs_solide_nommer", "gs_solide_empreinte"), SOLIDES),
   c("AG 5", AG, "Assembler librement des solides ; reproduire une construction, un assemblage de solides à partir d'un modèle.", "hors-coach", [], "Manipulation en classe."),
   c("AM 1", AM, "Comparer des objets selon leur longueur ; comparer des tailles en utilisant une toise ; ranger dans l'ordre croissant ou décroissant selon la longueur.", "complete",
     m("gs", "gs_longueur_comparer", "gs_longueur_ranger", "gs_longueur_temoin")),
   c("AM 2", AM, "Comparer des objets selon leur masse ; ranger dans l'ordre croissant ou décroissant selon la masse.", "complete",
     m("gs", "gs_masse_balance", "gs_masse_ranger", "gs_masse_pareil")),
-  c("AM 3", AM, "Comparer des objets selon leur capacité (plein, vide) ; ranger dans l'ordre croissant ou décroissant selon la capacité.", "partielle",
-    m("ce2", "ce2_contenance_comparer"), "Pas de micro de capacité en maternelle ; comparer des contenances arrive chez nous au CE2."),
+  c("AM 3", AM, "Comparer des objets selon leur capacité (plein, vide) ; ranger dans l'ordre croissant ou décroissant selon la capacité.", "complete",
+    [...m("ms", "ms_contenance_comparer"), ...m("gs", "gs_contenance_ranger")]),
   c("AM 4", AM, "Explorer des durées : comparer des événements selon la durée, des sons selon la durée (bref, long).", "complete",
     m("gs", "gs_temps_duree")),
 ]);

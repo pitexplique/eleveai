@@ -18,9 +18,10 @@
 // l'école, la ville et la campagne, la technologie. Les contenus de chaque
 // niveau sont donc ceux des colonnes de ses trois projets.
 // Codes : P n = n-ième projet thématique + l'axe de la matrice.
-// Le niveau 2 va jusqu'à 20 et aux dizaines (10, 20… 90) : ces contenus
-// renvoient aux micros du CP.
-// Limites : pas de micro sur les couleurs ni sur les lignes (graphisme) ; les
+// Le niveau 2 va jusqu'à 20 et aux dizaines (10, 20… 90) : de 11 à 20, deux
+// micros « pour aller plus loin » de grande section (22/12/2026), puis le CP.
+// 22/12/2026 : couleurs et plein, vide ajoutés à la maternelle du coach.
+// Limites : pas de micro sur les lignes (graphisme) ; les
 // axes « classification », « explication », « distinction » portent sur la
 // découverte du monde (aliments, parenté, animaux, métiers), pas sur les maths.
 
@@ -44,7 +45,6 @@ const P6 = "Projet 6 — Le monde de la technologie et de la communication";
 const SOURCE = "https://www.men.gov.ma/Ar/Documents/Doc_Enseig_Presc/Ensei_Pres_CADRE%20CURRIC-VA-VF.pdf";
 const VERSION = "Cadre curriculaire de l'enseignement préscolaire, MEN, Direction des Curricula, 1re édition juillet 2018, domaine d'apprentissage n° 2 (matrice p. 47), relevé le 22/12/2026";
 const MONDE = "Découverte du monde, en classe : ce n'est pas un contenu mathématique du coach.";
-const COULEUR = "Le coach n'a pas de micro sur les couleurs.";
 
 const base = (cle: string, niveau: string, equivalentFrance: Classe, contenus: ContenuPays[]): ProgrammePays => ({
   pays: "maroc", cle, niveau, equivalentFrance, source: SOURCE, version: VERSION, contenus,
@@ -62,14 +62,14 @@ export const MAROC_PRESCOLAIRE_1 = base("prescolaire-1", "Préscolaire, niveau 1
     "Classer, oui, mais des formes et des longueurs : pas de classement d'aliments."),
   c("P2-Forme", P2, "Forme (lignes) : fermée, ouverte, discontinue, verticale, horizontale.", "absente", [],
     "Graphisme : pas de micro sur les lignes."),
-  c("P2-Couleurs", P2, "Couleurs : rouge, vert.", "absente", [], COULEUR),
+  c("P2-Couleurs", P2, "Couleurs : rouge, vert.", "complete",
+    [...m("ps", "ps_couleur_reconnaitre"), ...m("ms", "ms_couleur_reconnaitre", "ms_couleur_trier")]),
   c("P2-Nombres", P2, "Nombres : de 3 à 7.", "complete",
     [...m("ms", "ms_quantite_compter", "ms_quantite_sans_oublier", "ms_quantite_chiffres", "ms_comptine_apres"), ...m("gs", "gs_quantite_denombrer")],
     "Notre moyenne section compte jusqu'à 6 ; le 7 est en grande section."),
   c("P2-Explication", P2, "Explication : âges, parenté, habits.", "hors-coach", [], MONDE),
-  c("P3-Volume", P3, "Volume : grand, petit ; plein, vide.", "partielle",
-    m("ms", "ms_longueur_comparer", "ms_longueur_groupes"),
-    "Grand, petit : oui ; plein, vide : pas de micro de capacité en maternelle."),
+  c("P3-Volume", P3, "Volume : grand, petit ; plein, vide.", "complete",
+    [...m("ps", "ps_contenance_plein_vide"), ...m("ms", "ms_longueur_comparer", "ms_longueur_groupes", "ms_contenance_comparer")]),
   c("P3-Mesure", P3, "Mesure : long, court ; plus grand, plus petit.", "complete",
     [...m("ps", "ps_longueur_comparer"), ...m("ms", "ms_longueur_comparer", "ms_longueur_ranger")]),
   c("P3-Nombres", P3, "Nombres : de 1 à 9.", "complete",
@@ -90,12 +90,15 @@ export const MAROC_PRESCOLAIRE_2 = base("prescolaire-2", "Préscolaire, niveau 2
     "Puzzles, pavages, composer et décomposer un nombre sur image ; les jeux de construction se font en classe."),
   c("P5-Forme", P5, "Forme : cercle, triangle, rectangle, carré.", "complete",
     m("gs", "gs_forme_pareille", "gs_forme_trier", "gs_forme_classer", "gs_forme_nommer")),
-  c("P5-Couleurs", P5, "Couleurs : blanc, noir, bleu, jaune.", "absente", [], COULEUR),
+  c("P5-Couleurs", P5, "Couleurs : blanc, noir, bleu, jaune.", "complete",
+    [...m("ms", "ms_couleur_reconnaitre"), ...m("gs", "gs_couleur_classer")],
+    "Le blanc et le noir arrivent à l'étoile 3 des couleurs de moyenne section."),
   c("P5-Nombres", P5, "Nombres : de 11 à 20.", "complete",
-    m("cp", "cp_entier_denombre", "cp_entier_lire_ecrire", "cp_suite_compter_avant"),
-    "Notre grande section s'arrête à 10 : de 11 à 20, ce sont les micros du CP."),
+    [...m("gs", "gs_quantite_jusqu_a_20", "gs_rang_bande_20"), ...m("cp", "cp_entier_denombre", "cp_entier_lire_ecrire", "cp_suite_compter_avant")],
+    "Au-delà du programme français de grande section : deux micros « pour aller plus loin », puis celles du CP."),
   c("P5-Distinction", P5, "Distinction : animaux, métiers, arbres.", "hors-coach", [], MONDE),
-  c("P6-Volumes", P6, "Volumes : étroit, large.", "absente", [], "Pas de micro sur étroit, large."),
+  c("P6-Volumes", P6, "Volumes : étroit, large.", "partielle",
+    m("gs", "gs_contenance_ranger"), "Verre large, verre étroit : seulement à l'étoile 3 de cette micro."),
   c("P6-Poids", P6, "Poids : léger, lourd.", "complete",
     [...m("ms", "ms_masse_balance"), ...m("gs", "gs_masse_balance", "gs_masse_ranger", "gs_masse_pareil")]),
   c("P6-Mesure", P6, "Mesure : il y a de, autant de, vaut, ne vaut pas.", "complete",

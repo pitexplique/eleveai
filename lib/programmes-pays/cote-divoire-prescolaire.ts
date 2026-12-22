@@ -17,9 +17,11 @@
 // l'ordre du programme.
 // Dénombrement : 1 à 5 en PS, 1 à 9 en MS, 1 à 16 en GS. Notre moyenne section
 // s'arrête à 6 et notre grande section à 10 : les renvois montent d'une classe.
-// Limites : le coach n'a pas de micro sur les couleurs, les matières ni le rôle
-// des objets (compétence 1) ; la grandeur change à chaque section (longueur en
-// PS, masse en MS, capacité en GS).
+// Limites : le coach n'a pas de micro sur les matières ni le rôle des objets
+// (compétence 1) ; la grandeur change à chaque section (longueur en PS, masse
+// en MS, capacité en GS).
+// 22/12/2026 : couleurs, capacité et nombres de 11 à 20 ajoutés à la
+// maternelle du coach pour ces programmes (hors programme français).
 
 import type { Classe } from "@/lib/tutor-v4/catalog";
 import type { ContenuPays, Couverture, ProgrammePays, RenvoiMicro } from "./types";
@@ -39,16 +41,16 @@ const FORMES = "Compétence 3 — Les formes géométriques";
 const SOURCE = "https://dpfc-ci.net/?page_id=301";
 const VERSION = "programmes éducatifs et guides d'exécution de la maternelle, MENET/DPFC (PDF de 2014), relevé le 22/12/2026";
 const CORPS = "La position de son propre corps se vit en classe (jeu « Jacques, où es-tu ? »).";
-const COULEUR = "Le coach n'a pas de micro sur les couleurs.";
 
 const base = (cle: string, niveau: string, equivalentFrance: Classe, contenus: ContenuPays[]): ProgrammePays => ({
   pays: "cote-divoire", cle, niveau, equivalentFrance, source: SOURCE, version: VERSION, contenus,
 });
 
 export const COTE_DIVOIRE_PS = base("ps", "Petite section (maternelle)", "ps", [
-  c("C1-L1", PRENUM, "Propriété couleur d'un objet : identifier, reconnaître la propriété couleur des objets ; distinguer des objets de différentes couleurs.", "absente", [], COULEUR),
-  c("C1-L2", PRENUM, "Tri des objets : identifier, comparer, choisir des objets de couleurs ; situation faisant appel au tri.", "partielle",
-    m("ps", "ps_forme_ranger"), "Notre tri de petite section se fait par la forme, pas par la couleur."),
+  c("C1-L1", PRENUM, "Propriété couleur d'un objet : identifier, reconnaître la propriété couleur des objets ; distinguer des objets de différentes couleurs.", "complete",
+    m("ps", "ps_couleur_reconnaitre")),
+  c("C1-L2", PRENUM, "Tri des objets : identifier, comparer, choisir des objets de couleurs ; situation faisant appel au tri.", "complete",
+    m("ps", "ps_couleur_trier", "ps_forme_ranger")),
   c("C1-L3", PRENUM, "Rangement d'objets : identifier, comparer, ordonner des objets (du plus petit au plus grand).", "complete",
     m("ps", "ps_longueur_comparer", "ps_longueur_escalier")),
   c("C2-L1", NUM, "Suite des nombres : dire la suite des nombres, les comptines numériques ; utiliser les jeux numériques.", "complete",
@@ -73,12 +75,12 @@ export const COTE_DIVOIRE_PS = base("ps", "Petite section (maternelle)", "ps", [
 ]);
 
 export const COTE_DIVOIRE_MS = base("ms", "Moyenne section (maternelle)", "ms", [
-  c("C1-L1", PRENUM, "Propriétés d'un objet : identifier, reconnaître, distinguer des objets de différentes couleurs, de différentes matières.", "absente", [],
-    "Le coach n'a pas de micro sur les couleurs ni sur les matières."),
+  c("C1-L1", PRENUM, "Propriétés d'un objet : identifier, reconnaître, distinguer des objets de différentes couleurs, de différentes matières.", "partielle",
+    m("ms", "ms_couleur_reconnaitre"), "Les couleurs, oui ; pas de micro sur les matières."),
   c("C1-L2", PRENUM, "Tri des objets : identifier, comparer, choisir des objets de différentes couleurs, de différentes matières.", "partielle",
-    m("ms", "ms_forme_classer", "ms_longueur_groupes"), "Nos tris se font par la forme et par la longueur, pas par la couleur ni la matière."),
+    m("ms", "ms_couleur_trier", "ms_forme_classer", "ms_longueur_groupes"), "Tri par couleur, par forme et par longueur ; pas par matière."),
   c("C1-L3", PRENUM, "Classements des objets : identifier, déterminer, classer des objets de différentes couleurs, de différentes matières.", "partielle",
-    m("ms", "ms_forme_classer", "ms_longueur_groupes"), "Classer par forme ou par longueur ; pas de classement par couleur ni par matière."),
+    m("ms", "ms_couleur_trier", "ms_forme_classer", "ms_longueur_groupes"), "Classer par couleur, par forme ou par longueur ; pas par matière."),
   c("C1-L4", PRENUM, "Le rythme simple : nommer, comparer, mettre en ordre des objets ; réaliser un rythme avec des objets de différentes couleurs et de différentes formes.", "complete",
     m("ms", "ms_motif_continuer", "ms_motif_cache", "ms_motif_intrus", "ms_motif_sonore")),
   c("C2-L1", NUM, "Suite des nombres : dire la suite des nombres, les comptines numériques ; utiliser les jeux numériques.", "complete",
@@ -102,24 +104,23 @@ export const COTE_DIVOIRE_MS = base("ms", "Moyenne section (maternelle)", "ms", 
 ]);
 
 export const COTE_DIVOIRE_GS = base("gs", "Grande section (maternelle)", "gs", [
-  c("C1-L1", PRENUM, "Propriétés d'un objet : identifier, comparer des objets de différentes couleurs ; expliquer le rôle d'un objet.", "absente", [],
-    "Le coach n'a pas de micro sur les couleurs ni sur le rôle des objets."),
+  c("C1-L1", PRENUM, "Propriétés d'un objet : identifier, comparer des objets de différentes couleurs ; expliquer le rôle d'un objet.", "partielle",
+    m("gs", "gs_couleur_classer"), "Comparer les couleurs, oui ; pas de micro sur le rôle des objets."),
   c("C1-L2", PRENUM, "Classements des objets : reconnaître des objets de différentes couleurs, déterminer le rôle d'un objet ; réaliser des regroupements d'objets selon la couleur et le rôle.", "partielle",
-    m("gs", "gs_forme_trier", "gs_forme_classer"), "Regrouper par forme ; pas de regroupement par couleur ni par rôle."),
+    m("gs", "gs_couleur_classer", "gs_forme_trier", "gs_forme_classer"), "Regrouper par couleur et par forme ; pas par rôle."),
   c("C1-L3", PRENUM, "Rythme complexe : nommer, comparer, mettre en ordre des objets de différentes couleurs, de différentes formes.", "complete",
     m("gs", "gs_motif_continuer", "gs_motif_cache", "gs_motif_intrus", "gs_motif_evolutif", "gs_motif_meme_regle")),
   c("C2-L1", NUM, "Suite des nombres : dire la suite des nombres (bande numérique), les comptines numériques ; utiliser les jeux numériques.", "complete",
     m("gs", "gs_comptine_apres", "gs_comptine_rebours", "gs_comptine_deux", "gs_rang_bande", "gs_rang_avancer")),
   c("C2-L2", NUM, "Dénombrement : identifier, dénombrer, produire une collection de 1 à 16 objets (comptage simple).", "complete",
-    [...m("gs", "gs_quantite_voir", "gs_quantite_denombrer", "gs_quantite_enumerer", "gs_quantite_constituer", "gs_quantite_chiffres"), ...m("cp", "cp_entier_denombre", "cp_entier_construire_collection")],
-    "Notre grande section compte jusqu'à 10 ; de 11 à 16, ce sont les micros du CP."),
+    [...m("gs", "gs_quantite_voir", "gs_quantite_denombrer", "gs_quantite_enumerer", "gs_quantite_constituer", "gs_quantite_chiffres", "gs_quantite_jusqu_a_20", "gs_rang_bande_20"), ...m("cp", "cp_entier_denombre", "cp_entier_construire_collection")],
+    "Jusqu'à 10 au programme français ; de 11 à 16, deux micros « pour aller plus loin » de notre grande section, puis celles du CP."),
   c("C2-L3", NUM, "Utilisation des termes « ajouter », « enlever » et « partager » : énumérer, comparer le nombre d'objets d'une collection ; augmentation, diminution et partage des objets d'une collection.", "complete",
     m("gs", "gs_quantite_un_de_plus", "gs_pb_ajout", "gs_pb_retrait", "gs_pb_reunion", "gs_pb_manque", "gs_pb_partage", "gs_pb_groupement")),
   c("C2-L4", NUM, "Comparaison des collections d'objets : comparer, réaliser des collections ; utiliser les termes « plus que », « moins que », « autant que ».", "complete",
     m("gs", "gs_quantite_plus_moins", "gs_quantite_autant", "gs_quantite_comparer", "gs_quantite_meme_nombre", "gs_pb_ecart")),
-  c("C2-L5", NUM, "Comparaison de grandeurs : identifier des objets de différentes capacités ; comparer la capacité de deux objets.", "partielle",
-    m("ce2", "ce2_contenance_comparer"),
-    "Pas de micro de capacité en maternelle (longueurs et masses seulement) ; comparer des contenances arrive chez nous au CE2."),
+  c("C2-L5", NUM, "Comparaison de grandeurs : identifier des objets de différentes capacités ; comparer la capacité de deux objets.", "complete",
+    [...m("ms", "ms_contenance_comparer"), ...m("gs", "gs_contenance_ranger")]),
   c("C3-T1-L1", POS, "Perception de soi-même dans un espace donné : identifier, expliquer la position de soi-même ; des trajets.", "partielle",
     m("gs", "gs_espace_gauche_droite", "gs_espace_fleches"),
     "Gauche, droite et trajets sur image ; la position de son propre corps se vit en classe."),
