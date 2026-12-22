@@ -181,7 +181,7 @@ FILMS['sommets-aretes-faces']=function(outils){
     phrase:[ph(`Combien de gommettes${NBSP}?`,qCb,mq('de'),mq('gommettes'))],pause:pauseQ,
     choix:[['8','huit'],['12','douze'],['4','quatre']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','A'),'A !']],reponse:[ph(`8${NBSP}gommettes`,r8b)],suite:[] };
-  poserMiniature(outils,q+3,`Combien de<br>gommettes${NBSP}?`);
+  poserMiniature(outils,q+3,`Combien de<br>gommettes${NBSP}?`,ardoiseMini([['un carton','#ffd43b'],['1 gommette par coin']],600,310));
   return { clips,FIN,titre:"Le chaton et le carton",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

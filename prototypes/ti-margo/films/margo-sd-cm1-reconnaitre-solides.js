@@ -177,7 +177,7 @@ FILMS['reconnaitre-solides']=function(outils){
     phrase:[ph(`Quel solide reconnais‑tu${NBSP}?`,mq('Quel'),mq('solide'),mq('reconnais-tu'))],pause:pauseQ,
     choix:[['Un cône','cône'],['Une pyramide','pyramide'],['Un pavé droit','pavé']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('une pyramide',mr('une',2),mr('pyramide'))],suite:[] };
-  poserMiniature(outils,q+3,`Quel<br>solide${NBSP}?`);
+  poserMiniature(outils,q+3,`Quel<br>solide${NBSP}?`,ardoiseMini([['une pointe','#ffd43b'],['un fond carré']],560,310));
   return { clips,FIN,titre:"La cabane du chat",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
