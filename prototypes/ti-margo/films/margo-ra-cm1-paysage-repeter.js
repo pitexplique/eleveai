@@ -159,11 +159,11 @@ FILMS['repeter']=function(outils){
   const choixT=(q,m,clip,l)=>l.map(([s,w,k=1],i)=>[s,lettreT(clip,'ABC'[i])-q,m(w,k)-q]);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:lettreT('04b-reponse','C')-r1,
-      phrase:[ph(`Combien de jets en tout${NBSP}?`,dCo,mq1('de'),mq1('jets'),mq1('en'),mq1('tout'))],pause:pause1,
+      phrase:[ph(`Combien de jets en${NBSP}tout${NBSP}?`,dCo,mq1('de'),mq1('jets'),mq1('en'))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['6','six'],['4','quatre',2],['8','huit']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','C'),'C !']],reponse:[ph('4 × 2 = 8',rQ2,rFo,rD2,rHu-.05,rHu)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
-      phrase:[ph(`Combien de jets en tout${NBSP}?`,eCo,mq2('de'),mq2('jets',2),mq2('en'),mq2('tout'))],pause:pause2,
+      phrase:[ph(`Combien de jets en${NBSP}tout${NBSP}?`,eCo,mq2('de'),mq2('jets',2),mq2('en'))],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[['7','sept'],['9','neuf'],['6','six']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','A'),'A !']],reponse:[ph('6 + 1 = 7',gSi,gPl,gUn,gSe-.05,gSe)],suite:[] }
   ];
