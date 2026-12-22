@@ -174,6 +174,7 @@ FILMS['reconnaitre-solides']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:46px!important;line-height:1.08;}'; document.head.append(s2); } /* « Un pavé droit, comme une brique » sur 2 lignes, « Une pyramide » sur 1 */
   const lu=(T,t,d=.35)=>T<t?0:Math.min(1,(T-t)/d);
   const CUBE=paveSd74P(2,2,2), PAVE=paveSd74P(2.6,1.4,1.4), PYR=pyraSd74P(2,2.8), PYR3=pyraSd74P(2.2,3);
   const finTitre=m0('Violette')-.08, tFa=m0('fabrique'), tCi=m0('cire'), tCo=m0('couleur'), tMo=m0('moules'), tSo=m0('solides');
@@ -187,8 +188,9 @@ FILMS['reconnaitre-solides']=function(outils){
   const hPl=mA('plates'), hCu=mA('cube'), hPa=mA('pavé'), hPy=mA('pyramide'), hRo=mA('roulent'), hBo=mA('boule'), hCy=mA('cylindre'), hCo=mA('cône'), hCh=mA('choisir'), hDe=mA('dessous');
   const exp1=eDe-.15, exp2=g6-.15;
   /* la scène des questions : Violette, la table, la bougie (dessin) sous le tissu (coul) ; chute = l'instant où le tissu tombe (null : il reste) */
-  const sceneQ=(c,T,bougie,coul,tPt,chute)=>{ tableSd74P(c,170,470,520,700); violetteSd74P(c,60,700,.8,{brasD:[[112,-322],[176,-392]]}); bougie(c);
-    const u=chute===null?0:lu(T,chute,1), a=chute===null?1:1-lu(T,chute+1.05,.4); tissuSd74P(c,330,516,300,282,coul,{u,a,point:T>=tPt?zoom(T,tPt,.4):0}); };
+  const sceneQ=(c,T,bougie,coul,tPt,chute)=>{ tableSd74P(c,170,470,520,700); violetteSd74P(c,60,700,.8,{brasD:[[112,-322],[176,-392]]});
+    const u=chute===null?0:lu(T,chute,1); if(u>.45) bougie(c); /* la bougie reste invisible tant que le tissu ne tombe pas : aucun indice */
+    const a=chute===null?1:1-lu(T,chute+1.05,.4); tissuSd74P(c,330,516,300,282,coul,{u,a,point:T>=tPt?zoom(T,tPt,.4):0}); };
   const bougieCyl=c=>{ cylindreSd74P(c,330,486,95,220,{coul:'#e8590c'}); mecheSd74P(c,330,266); };
   const bougieCube=c=>{ const y=poseYSd74P(CUBE,85,508); const s=solideSd74P(c,322,y,CUBE,85,{coul:'#ffd43b'}); const m=s.pr([0,1,0]); mecheSd74P(c,m[0],m[1]); };
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -200,7 +202,7 @@ FILMS['reconnaitre-solides']=function(outils){
       if(T>=hBo) bouleSd74P(c,905,420,34,{coul:'#ffa94d',z:zoom(T,hBo,.3)}); if(T>=hCy) cylindreSd74P(c,998,450,28,64,{coul:'#74c0fc',z:zoom(T,hCy,.3)}); if(T>=hCo) coneSd74P(c,1082,452,32,76,{coul:'#8ce99a',z:zoom(T,hCo,.3)});
       if(T>=hDe){ solideSd74P(c,940,595,PYR,26,{coul:'#b197fc',lw:4,lueurF:{0:lu(T,hDe+.3)}}); coneSd74P(c,1070,622,34,80,{coul:'#8ce99a',lueurD:lu(T,hDe+.3)}); } }
     else if(T>=exp2){ /* le cube jaune : 6 faces, toutes carrées */
-      plancheSd74P(c,-80,330,420); const s=solideSd74P(c,120,poseYSd74P(CUBE,85,410),CUBE,85,{coul:'#ffd43b',lueurF:Object.fromEntries([0,3,4,1,2,5].map((f,i)=>[f,T<gBr?lu(T,gFa+i*.12,.2):0]))}); const m=s.pr([0,1,0]); mecheSd74P(c,m[0],m[1]);
+      plancheSd74P(c,-80,330,390); const s=solideSd74P(c,120,poseYSd74P(CUBE,85,380),CUBE,85,{coul:'#ffd43b',lueurF:Object.fromEntries([0,3,4,1,2,5].map((f,i)=>[f,T<gBr?lu(T,gFa+i*.12,.2):0]))}); const m=s.pr([0,1,0]); mecheSd74P(c,m[0],m[1]);
       et(c,T,g6,'6 faces',378,200,52,BLEU); et(c,T,gCa,'6 carrés',378,320,52,VERT);
       piegeTA(c,T,'B',-54,530,['6 rectangles'],gBr-.2,gBr+.3,gRe+.5,{taille:56}); piegeTA(c,T,'C',-54,640,['des triangles,','et une pointe'],gPy-.2,gTr,gPo+.4,{taille:50}); }
     else if(T>=r2){ /* le tissu tombe : un cube jaune */
@@ -208,7 +210,7 @@ FILMS['reconnaitre-solides']=function(outils){
     else if(T>=q2){ /* autre mystère : 6 faces, toutes carrées */
       sceneQ(c,T,bougieCube,'#3b5bdb',fMy,null); et(c,T,f6,'6 faces',300,62,54,BLEU); et(c,T,fCa,'toutes carrées',300,158,54,ROSE); }
     else if(T>=exp1){ /* la bougie cylindrique : 2 disques, elle roule */
-      plancheSd74P(c,-80,330,420); cylindreSd74P(c,110,383,85,210,{coul:'#e8590c',lueurD:T<eCo?lu(T,eDi):0}); mecheSd74P(c,110,173);
+      plancheSd74P(c,-80,330,390); cylindreSd74P(c,110,353,85,210,{coul:'#e8590c',lueurD:T<eCo?lu(T,eDi):0}); mecheSd74P(c,110,143);
       et(c,T,eDe,'2 disques',378,200,52,BLEU); et(c,T,eRo,'ça roule',378,320,52,ROSE);
       piegeTA(c,T,'A',-54,530,['1 seul disque'],eCo-.2,eSe,ePo+.4,{taille:56}); piegeTA(c,T,'B',-54,640,['aucun disque'],eBo-.15,eAu,ePl+.4,{taille:56}); }
     else if(T>=r1){ /* le tissu tombe : une grosse bougie cylindrique */

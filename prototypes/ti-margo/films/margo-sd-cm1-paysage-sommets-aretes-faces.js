@@ -47,7 +47,7 @@ function pjSd75P(v,ry=0){ const co=Math.cos(ry), si=Math.sin(ry), X=v[0]*co+v[2]
 function poseYSd75P(S,k,yb,ry=0){ return yb+Math.min(...S.V.map(v=>pjSd75P(v,ry)[1]))*k; }
 /* Dessine le polyèdre S, centre (x, y), k px par unité ; lueurF / lueurA / lueurS[i] (0 → 1) ; les faces cachées éclairées se voient PAR TRANSPARENCE ;
    verre (0 → 1) : les faces deviennent du verre ; renvoie {P, pr} (pr(v) = le point de l'écran d'un point v du solide) */
-function solideSd75P(c,x,y,S,k,{ry=0,coul='#4dabf7',bord='#1d2b3a',lw=6,z=1,alpha=1,lueurF={},lueurA={},lueurS={},sommets=false,cachees=true,verre=0,dedans=null,coulS='#e03131'}={}){
+function solideSd75P(c,x,y,S,k,{ry=0,coul='#4dabf7',bord='#1d2b3a',lw=6,z=1,alpha=1,lueurF={},lueurA={},lueurS={},sommets=false,cachees=true,verre=0,dedans=null,coulS='#e03131',coulF={}}={}){
   if(z<=0) return null; k*=Math.min(1.12,z);
   const P=S.V.map(v=>{ const q=pjSd75P(v,ry); return [x+q[0]*k,y-q[1]*k]; });
   const m=S.V.reduce((a,v)=>a.map((s,i)=>s+v[i]/S.V.length),[0,0,0]);
@@ -62,7 +62,7 @@ function solideSd75P(c,x,y,S,k,{ry=0,coul='#4dabf7',bord='#1d2b3a',lw=6,z=1,alph
   if(dedans) dedans(c,P);
   S.F.forEach((f,i)=>{ const o=info[i]; if(!o.vis) return; ch(f); c.globalAlpha=alpha*(1-.62*verre); c.fillStyle=coul; c.fill();
     if(o.ny>.3){ c.fillStyle=`rgba(255,255,255,${.32*o.ny})`; c.fill(); } else if(o.nx>.3){ c.fillStyle=`rgba(0,0,0,${.24*o.nx})`; c.fill(); } c.globalAlpha=alpha; });
-  S.F.forEach((f,i)=>{ const lu=Math.min(1,lueurF[i]||0); if(lu<=0) return; ch(f); c.fillStyle=info[i].vis?`rgba(255,236,120,${.62*lu})`:`rgba(255,212,59,${.45*lu})`; c.fill(); });
+  S.F.forEach((f,i)=>{ const lu=Math.min(1,lueurF[i]||0); if(lu<=0) return; ch(f); c.fillStyle=coulF[i]?`rgba(${coulF[i]},${(info[i].vis?.62:.55)*lu})`:info[i].vis?`rgba(255,236,120,${.62*lu})`:`rgba(255,212,59,${.45*lu})`; c.fill(); });
   const vue=S.E.map(([a,b])=>S.F.some((f,i)=>{ if(!info[i].vis) return false; const ia=f.indexOf(a), ib=f.indexOf(b); return ia>=0&&ib>=0&&(Math.abs(ia-ib)===1||Math.abs(ia-ib)===f.length-1); }));
   S.E.forEach(([a,b],i)=>{ const lu=Math.min(1,lueurA[i]||0); if(!vue[i]&&!cachees&&lu<=0) return; c.beginPath(); c.moveTo(P[a][0],P[a][1]); c.lineTo(P[b][0],P[b][1]);
     c.setLineDash(vue[i]?[]:[14,11]); c.strokeStyle=bord; c.lineWidth=vue[i]?lw:lw*.7; c.stroke();
@@ -151,8 +151,8 @@ FILMS['sommets-aretes-faces']=function(outils){
       const ic=(y,t,o)=>{ if(T>=t) solideSd75P(c,930,y,PAVm,62,{coul:'#a5d8ff',bord:LUM,verre:.9,lw:4,z:zoom(T,t,.3),...o}); };
       ic(190,hFa,{lueurF:{0:1,3:1,4:1}}); ic(380,hAr,{lueurA:Object.fromEntries([...Array(12).keys()].map(i=>[i,1]))}); ic(570,hSo,{lueurS:Object.fromEntries([...Array(8).keys()].map(i=>[i,1])),coulS:'#ff8787'}); }
     else if(T>=r2){ /* 4 triangles + 1 carré = 5 faces */
-      plancheSd75P(c,-80,330,340,64,40); solideSd75P(c,120,poseYSd75P(PYR,85,330),PYR,85,{coul:'#a5d8ff',bord:LUM,verre:.9,lw:5,lueurF:{1:lu(T,gTr),2:lu(T,gTr+.15),3:lu(T,gTr+.3),4:lu(T,gTr+.45),0:lu(T,gCa)}});
-      ligneTA(c,T,205,455,[['4',gTr],['+',gPl,J],['1',gCa],['=',g5-.05],['5 faces',g5,OK]],96,{maxW:560});
+      plancheSd75P(c,-90,370,335,64,40); solideSd75P(c,135,poseYSd75P(PYR,119,325),PYR,119,{coul:'#a5d8ff',bord:LUM,verre:.9,lw:5,coulF:{0:'64,192,87'},lueurF:{1:lu(T,gTr),2:lu(T,gTr+.15),3:lu(T,gTr+.3),4:lu(T,gTr+.45),0:lu(T,gCa)}}); /* le carré du fond s'allume en VERT */
+      ligneTA(c,T,205,455,[['4',gTr],['+',gPl,J],['1',gCa,'#69db7c'],['=',g5-.05],['5 faces',g5,OK]],96,{maxW:560});
       piegeTA(c,T,'A',-54,560,['le fond oublié'],R2('A'),gOu,gEc+.4,{taille:54}); piegeTA(c,T,'B',-54,655,['les 8 arêtes'],R2('B'),R2('B')+.3,gAr+.4,{taille:54}); }
     else if(T>=q2){ /* le terrarium en pyramide, avec un fond carré */
       sceneQ(c,c=>solideSd75P(c,330,poseYSd75P(PYR,115,640),PYR,115,{coul:'#a5d8ff',bord:'#d0ebff',verre:.9,lw:5}));

@@ -157,15 +157,15 @@ FILMS['reconnaitre-solides']=function(outils){
       et(c,T,tCa,'sa cabane',250,64,62,ROSE); et(c,T,tPo,'toute pointue',250,166,60,ORANGE); et(c,T,tCr,'un fond carré',250,268,60,BLEU); }
     else if(T>=com){ /* à toi : la boîte de pâtée */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      pateeSd74(c,540,560,160,190,zoom(T,cBo,.35)); chatSd74(c,890,690,.9,T); margoSd74(c,140,690,1.05);
-      if(T>=cQu) et(c,T,cQu,`Quel solide${NBSP}?`,540,652,62,ROSE); }
+      if(T>=cBo){ c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(540,692,190,30,0,0,7); c.fill(); } pateeSd74(c,540,690,160,190,zoom(T,cBo,.35)); /* posée sur le sol, comme le chat */ chatSd74(c,890,690,.9,T); margoSd74(c,140,690,1.05);
+      if(T>=cQu) et(c,T,cQu,`Quel solide${NBSP}?`,540,330,62,ROSE); }
     else if(T>=rCo-.2){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,110,[['une pyramide',r,OK]],110);
       piegeTA(c,T,'A',130,330,['fond rond'],rCo-.2,rRo-.3,rRo+.4,{taille:80,r:44,maxW:560}); if(T>=rCo-.2) coneSd74(c,860,400,78,190,{coul:'#8ce99a',lueurD:lu(T,rRo)});
       piegeTA(c,T,'C',130,560,['pas de pointe'],rPa-.2,rPo3-.4,rPo3+.4,{taille:80,r:44,maxW:560}); if(T>=rPa-.2) solideSd74(c,880,poseYSd74(PAVE,62,650),PAVE,62,{coul:'#74c0fc'}); }
     else if(T>=r){ /* le solide se dessine sur la tente */
       ardoise(c); const yb=640, y=poseYSd74(PYR,170,yb); tenteSd74(c,380,yb,170,PYR);
-      solideSd74(c,380,y,PYR,170,{plein:false,bord:'#ffd43b',lw:7,alpha:lu(T,r+.3,1),lueurF:{0:lu(T,rCa),1:lu(T,rTr),2:lu(T,rTr+.12),3:lu(T,rTr+.24),4:lu(T,rTr+.36)},lueurS:{4:lu(T,rPo)}});
+      solideSd74(c,380,y,PYR,170,{coul:'#ffd43b',bord:'#a34700',lw:7,alpha:lu(T,r+.3,1),lueurF:{0:lu(T,rCa),1:lu(T,rTr),2:lu(T,rTr+.12),3:lu(T,rTr+.24),4:lu(T,rTr+.36)},lueurS:{4:lu(T,rPo)}});
       et(c,T,rCa,'fond carré',845,560,62,BLEU); et(c,T,rTr,'4 triangles',845,380,62,ORANGE); et(c,T,rPo,'une pointe',845,200,62,ROSE); }
     else { /* la question : la petite tente */
       ardoise(c); tenteSd74(c,410,640,170,PYR); margoSd74(c,108,690,.8);
@@ -174,7 +174,7 @@ FILMS['reconnaitre-solides']=function(outils){
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:lettreT('01b-reponse','B')-r,
-    phrase:[ph(`Quel solide reconnais-tu${NBSP}?`,mq('Quel'),mq('solide'),mq('reconnais-tu'))],pause:pauseQ,
+    phrase:[ph(`Quel solide reconnais‑tu${NBSP}?`,mq('Quel'),mq('solide'),mq('reconnais-tu'))],pause:pauseQ,
     choix:[['Un cône','cône'],['Une pyramide','pyramide'],['Un pavé droit','pavé']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('une pyramide',mr('une',2),mr('pyramide'))],suite:[] };
   poserMiniature(outils,q+3,`Quel<br>solide${NBSP}?`);

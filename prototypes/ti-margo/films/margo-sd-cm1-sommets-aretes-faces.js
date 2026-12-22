@@ -150,16 +150,21 @@ FILMS['sommets-aretes-faces']=function(outils){
     if(T<q){ /* l'accroche : la cuisine, le chaton saute dans le carton */
       cuisineSd75(c); const t0=1.0, t1=2.5, u=Math.min(1,Math.max(0,(T-t0)/(t1-t0)));
       const s=cartonSd75(c,500,640,CART,100,{ouvert:true}); const P=s.P, cx=(P[4][0]+P[6][0])/2, cy=(P[4][1]+P[6][1])/2;
-      if(T<t1){ const x=150+(cx-150)*u, y=520+(cy-60-520)*u-260*u*(1-u)*4*.5; chatonSauteSd75(c,x,y,.95,u<.5?-.45+u*.6:-.15+(u-.5)*1.2,u>0&&u<1?1:0); }
-      else { chatonTeteSd75(c,cx-20,P[4][1]-40,1.15); devantSd75(c,P); }
+      if(T<t1){ const x=150+(cx-150)*u, y=520+(cy-60-520)*u-260*u*(1-u)*4*.5; chatonSauteSd75(c,x,y,1.2,u<.5?-.45+u*.6:-.15+(u-.5)*1.2,u>0&&u<1?1:0); }
+      else { const hx=cx-10, hy=P[4][1]-120, ry=(P[4][1]+P[5][1])/2; /* le chaton ENTIER dépasse : queue rayée, buste rayé, tête, pattes sur le bord */
+        c.save(); c.lineCap='round'; c.strokeStyle='#ffa94d'; c.lineWidth=20; c.beginPath(); c.moveTo(cx+30,cy-10); c.quadraticCurveTo(cx+120,cy-60,cx+95,cy-150); c.stroke(); c.strokeStyle='#d9480f'; c.setLineDash([12,14]); c.stroke(); c.setLineDash([]);
+        c.fillStyle='#ffa94d'; c.strokeStyle='#7c2d12'; c.lineWidth=3; c.beginPath(); c.ellipse(hx,hy+78,56,64,0,0,7); c.fill(); c.stroke(); c.clip(); c.fillStyle='#d9480f'; for(const k of [-42,-22,22,42]){ c.beginPath(); c.moveTo(hx+k-6,hy+30); c.lineTo(hx+k+6,hy+30); c.lineTo(hx+k*.8,hy+110); c.closePath(); c.fill(); }
+        c.fillStyle='#fff4e6'; c.beginPath(); c.ellipse(hx,hy+80,26,40,0,0,7); c.fill(); c.restore();
+        chatonTeteSd75(c,hx,hy,1.5); devantSd75(c,P);
+        for(const k of [-30,30]){ c.save(); c.fillStyle='#ffa94d'; c.strokeStyle='#7c2d12'; c.lineWidth=3; c.beginPath(); c.ellipse(hx+k,ry+2,20,13,0,0,7); c.fill(); c.stroke(); c.strokeStyle='#7c2d12'; c.lineWidth=2; for(const d of [-6,0,6]){ c.beginPath(); c.moveTo(hx+k+d,ry+8); c.lineTo(hx+k+d,ry+14); c.stroke(); } c.restore(); } }
       if(T>=tGo) gommetteSd75(c,P[5][0],P[5][1],18,GOMSd75[5],{z:zoom(T,tGo,.3)}); margoGSd75(c,760,690,1.25,{main:T>=tGo-.6?[P[5][0]+8,P[5][1]+6]:null});
       if(T<tGo) et(c,T,tCh,'mon chaton',260,70,62,ORANGE); else et(c,T,tGo,'une gommette sur chaque coin',528,70,56,ROSE,1);
       et(c,T,tCa,'le carton',190,510,58,BLEU); }
     else if(T>=com){ /* à toi : combien de faces à peindre ? */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      const s=cartonSd75(c,600,640,CART,130); gommettes(c,T,s,20,-1,-1);
+      const s=cartonSd75(c,600,680,CART,130); gommettes(c,T,s,20,-1,-1);
       margoSd75(c,130,690,1); peintureSd75(c,250,690);
-      et(c,T,cFa,'toutes les faces',600,182,60,BLEU); if(T>=cCb) et(c,T,cCb,`j'en peins combien${NBSP}?`,600,294,58,ROSE); }
+      et(c,T,cFa,'toutes les faces',600,182,60,BLEU); if(T>=cCb) et(c,T,cCb,`j'en peins combien${NBSP}?`,600,282,58,ROSE); }
     else if(T>=LB-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['8 gommettes',q,OK]],120);
       piegeTA(c,T,'B',130,350,['les arêtes'],LB,LB+.3,rAr+.4,{taille:80,r:44,maxW:800}); piegeTA(c,T,'C',130,560,['les coins du bas','oubliés'],LC,rOu,rBa+.4,{taille:80,r:44,maxW:800}); }
