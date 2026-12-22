@@ -108,7 +108,7 @@ FILMS['convertir-durees']=function(outils){
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       ligneTA(c,T,528,230,[[U('90 min'),c90],['=',cCo],[U('? h'),cH,J],[U('? min'),cMi2,J]],120,{maxW:940});
-      cachalotPd66(c,528,500,.62,.12); }
+      c.save(); c.fillStyle='#3d8fd1'; c.beginPath(); c.roundRect(110,410,836,190,30); c.fill(); c.restore(); cachalotPd66(c,528,500,.58,.08); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[[U('1 h 15 min'),q],['=',q],[U('75 min'),q,OK]],110,{maxW:940});
       piegeTA(c,T,'A',130,350,['1 + 15 = 16',`sans convertir${NBSP}!`],LA,rAj,r15b+.4,{taille:80,r:44,maxW:800}); piegeTA(c,T,'B',130,570,[U('1 h = 100 min :'),U('faux !')],LB,rCr,rMi+.3,{taille:80,r:44,maxW:800}); }
