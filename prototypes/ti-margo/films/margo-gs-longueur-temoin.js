@@ -131,7 +131,7 @@ FILMS['longueur-temoin']=function(outils){
   document.head.append(css); const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=CARTE.join(''); document.body.append(chauffe);
   const laQuestion=question({qc:'01-question',rc:'01b-reponse',bonne:2,finR,choix:CARTE.map((s,i)=>[s,noms[i]])});
   /* la miniature : le ruisseau, le castor, les trois troncs ; la ficelle tendue */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.8; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.fillStyle='#8fd060'; c.fillRect(0,0,1000,560); c.translate(500-540*s,-230*s); c.scale(s,s); DECOR(c); arbreRonge(c,0,0); piquetCT4(c,X0); piquetCT4(c,X0+W);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'), s=.66; c.beginPath(); c.roundRect(0,0,1000,560,40); c.clip(); c.fillStyle='#8fd060'; c.fillRect(0,0,1000,560); c.translate(500-540*s,-205*s); c.scale(s,s); DECOR(c); arbreRonge(c,0,0); piquetCT4(c,X0); piquetCT4(c,X0+W);
     c.lineCap='round'; c.strokeStyle='#7a1111'; c.lineWidth=14; c.beginPath(); c.moveTo(X0,YN); c.lineTo(X0+W,YN); c.stroke(); c.strokeStyle='#e03131'; c.lineWidth=9; c.stroke(); rangees(c,0); castorCT4(c,872,YB,.85,1,0); }
   miniShortGS(outils,q-.3,`Quel tronc${NBSP}?`,`<svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg>`);
   const GRAND={x:560,sol:1790,ech:200,ry:-.12}, PETIT={x:176,sol:1650,ech:150,ry:.14}, PELOTE=[760,1400];
