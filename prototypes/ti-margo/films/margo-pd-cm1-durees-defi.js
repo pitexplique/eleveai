@@ -104,7 +104,7 @@ FILMS['durees-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la course sur le grand fleuve */
       fleuvePd69(c,T); const b=Math.sin(T*2)*4;
-      piroguePd69(c,T,110+T*6,830+T*6,400+b,{coul:'#c92a2a',motif:'#f8f9fa',n:6,s:.72});
+      piroguePd69(c,T,30,740,400+b,{coul:'#c92a2a',motif:'#f8f9fa',n:6,s:.72});
       piroguePd69(c,T,20,1000,610-b,{coul:'#1c7ed6',motif:'#ffd43b',n:6,s:1,fin:120});
       margoPd69(c,836,596-b,.78,{coiffe:'casquette',teinte:'#f08c00'}); tambourPd69(c,930,596-b,38,coup(T));
       if(T<tFl) et(c,T,tPi,'la course de pirogues',528,72,64,BLEU); else if(T<tRy) et(c,T,tFl,'le grand fleuve',528,72,66,VERT); else if(T<tB1) et(c,T,tRy,'je donne le rythme',528,72,64,ORANGE);
