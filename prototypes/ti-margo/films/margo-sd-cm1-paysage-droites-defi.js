@@ -152,7 +152,7 @@ FILMS['droites-defi']=function(outils){
       if(T>=dCo) ecrire(c,'?',180,330,110*Math.min(1.08,zoom(T,dCo,.35)),JA);
       kenzaSd81P(c,450,700,.45); }
     else if(T>=l3){ /* la ruelle en biais : ni parallèle, ni perpendiculaire */
-      planSd81P(c,-90,110,1130,705,[[120,200,30],[900,620,30],[1060,560,26]]);
+      planSd81P(c,-90,110,1130,705,[[60,640,28],[900,620,30],[1060,560,26]]);
       routeSd81P(c,-90,470,1130,470,{w:76});
       const [x1,y1]=ru(-300), [x2,y2]=ru(470); if(T>=cRu) routeSd81P(c,x1,y1,x2,y2,{w:60,u:lu(T,cRu,1)});
       if(T>=cCo){ c.fillStyle=`rgba(255,212,59,${.6*lu(T,cCo)})`; c.beginPath(); c.arc(520,470,44,0,7); c.fill(); }
