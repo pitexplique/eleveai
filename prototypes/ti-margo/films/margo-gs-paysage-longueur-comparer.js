@@ -207,7 +207,7 @@ FILMS['longueur-comparer']=function(outils){
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,choix:C1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:finR2,choix:C2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : des tuyaux en désordre près du mur, et une question */
   const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.translate(-40,-150); c.scale(.62,.62); solTP(c); c.restore(); c.lineJoin='round';
-    tuyauTP(c,420,170,430,'rouge',{w:64,a:-.18}); tuyauTP(c,520,300,600,'bleu',{w:64,a:.12}); tuyauTP(c,380,445,300,'vert',{w:64,a:-.08}); demandeCT(c,850,170,96,1); }
+    tuyauTP(c,420,170,430,'rouge',{w:64,a:-.18}); tuyauTP(c,560,335,600,'bleu',{w:64,a:.12}); tuyauTP(c,380,445,300,'vert',{w:64,a:-.08}); demandeCT(c,850,170,96,1); }
   miniPaysageGS(outils,s1+.5,`Le plus long${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Les tuyaux de la plombière',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,finR2,ap,f],question:questions[0],questions,
     jouer:jouerGF(K,dessiner,{acc:1.1,qs:[[q1,r1,q2],[q2,r2,finR2]],f,plein,geste}) };
