@@ -93,7 +93,7 @@ FILMS['date']=function(outils){
 
   /* ---------- l'accroche et la fin : le grand sapin et son calendrier ---------- */
   const GS=[820,1600,980], CALA=[700,1010,240,290];
-  function montagne(c,T,{lueur=0,dessous=null,saut=0}={}){ DECOR(c); sapinDS(c,...GS); chamoisDS(c,150,1150,.85,T,{saut});
+  function montagne(c,T,{lueur=0,dessous=null,saut=0}={}){ DECOR(c); sapinDS(c,...GS); chamoisDS(c,128,1150,.8,T,{saut});
     calendrierDS(c,...CALA,{dessous:dessous||{jour:'orange'},lueur,branche:[820,940]}); }
   /* ---------- la question : la page 9 sur le sapin, la flèche qui recule ; le panneau des trois pages ---------- */
   const CQ=[360,170,330,400], PC=[60,415,770].map(x=>[x,655,250,280]), PQ=[{n:10,jour:'jaune'},{n:9,jour:'orange'},{n:8,jour:'rouge'}];
@@ -119,16 +119,15 @@ FILMS['date']=function(outils){
     piece(b,new THREE.TorusGeometry(.59,.05,10,36).rotateX(Math.PI/2).scale(1,1,.94),blanc,[0,.02,0],CONTOUR_FIN);
     piece(b,new THREE.BoxGeometry(.1,.06,1.06),blanc,[0,.56,0],null);
     piece(b,new THREE.SphereGeometry(1,24,12).scale(.34,.12,.1),verre,[0,.36,.46],CONTOUR_FIN).rotation.x=-.75;
-    piece(b,new THREE.TorusGeometry(.5,.035,8,30,PI).rotateX(-.6).rotateY(0),noir,[0,.3,.06],null);
     const ski=toon(0xff922b), TRS=contour(.012,0xa84300);
     for(const p of [piedG,piedD]){ piece(p,new THREE.BoxGeometry(.24,.05,1.5),ski,[0,.0,.18],TRS); const pt=piece(p,new THREE.BoxGeometry(.24,.05,.26),ski,[0,.08,1.0],TRS); pt.rotation.x=-.65; piece(p,new THREE.BoxGeometry(.28,.1,.3),noir,[0,.07,.1],null); } }
 
   /* ---------- le film ---------- */
-  const GRAND={x:380,sol:1770,ech:205,ry:.25}, PETIT={x:176,sol:1650,ech:150,ry:.14};
+  const GRAND={x:420,sol:1770,ech:205,ry:.25}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const tStop=1.25, tRepart=finR+.35, tSaut=tYouR-.12;
   const plein=T=>{ if(T>=q&&T<finR) return PETIT;
     if(T<q){ const u=passe(T,0,tStop); return {...GRAND,x:mel(-260,GRAND.x,u),ry:mel(.95,GRAND.ry,passe(T,tStop-.2,tStop+.35))}; }
-    const u=passe(T,tRepart,tSaut+1.1); return {...GRAND,x:mel(GRAND.x,720,u),ry:T<f-.6?mel(GRAND.ry,.95,passe(T,tRepart-.3,tRepart+.2)):mel(.95,-.12,passe(T,f-.6,f))}; };
+    const u=passe(T,tRepart,tSaut+1.1); return {...GRAND,x:mel(GRAND.x,620,u),ry:T<f-.6?mel(GRAND.ry,.95,passe(T,tRepart-.3,tRepart+.2)):mel(.95,-.12,passe(T,f-.6,f))}; };
   const sautY=T=>{ const a=Math.sin(PI*entreE(T,tYou0-.05,tYou0+.5))*.35, b=Math.sin(PI*entreE(T,tSaut,tSaut+.75))*.95; return a+b; };
   function dessiner(T){ const c=K.fond;
     if(T<q||T>=finR){ const pl=plein(T); montagne(c,T,{lueur:T<q?Math.max(lumGF(T,tDate0-.1,tCal0+1.2,.3,.5),0):0,dessous:T<q?null:{n:8,jour:'rouge'},saut:T>=finR?entreE(T,tSaut+.15,tSaut+.85):0}); floconsDS(c,T);
