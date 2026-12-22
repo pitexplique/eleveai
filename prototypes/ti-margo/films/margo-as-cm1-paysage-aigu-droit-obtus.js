@@ -116,7 +116,7 @@ FILMS['aigu-droit-obtus']=function(outils){
     else if(T>=rep2){ /* il dépasse : un angle obtus */
       const S=[110,300], k=.62; transatAs84P(c,S,125,k,{lueurDos:T>=eDe?.6+.4*Math.sin((T-eDe)*6):0}); feuilleAs84P(c,S,0,340*k,300*k,.9); arcAs84P(c,S,125,52);
       if(T>=eDe) et(c,T,eDe,`ça dépasse${NBSP}!`,340,60,50,ROSE); if(T>=eOb) et(c,T,eOb,'obtus',432,362,48,VERT,1);
-      piegeTA(c,T,'B',-54,470,['un aigu serait','caché'],eAi,eAi+.1,eCa+.3,{taille:50}); piegeTA(c,T,'C',-54,620,['un droit','rentrerait pile'],eDr,eDr+.1,ePile+.3,{taille:50}); }
+      piegeTA(c,T,'B',-54,470,['un aigu','serait caché'],eAi,eAi+.1,eCa+.3,{taille:50}); piegeTA(c,T,'C',-54,620,['un droit','rentrerait pile'],eDr,eDr+.1,ePile+.3,{taille:50}); }
     else if(T>=q2){ /* un autre transat : un côté dépasse du coin de la feuille */
       const S=[100,480], k=.9, p=eaAs84P((T-(dFe-.7))/.7); transatAs84P(c,S,125,k); if(T>=dFe-.7) feuilleAs84P(c,[S[0]+170*(1-p),S[1]],0,340*k,300*k,.95);
       clemenceAs84P(c,472,708,.52);
@@ -124,7 +124,7 @@ FILMS['aigu-droit-obtus']=function(outils){
     else if(T>=rep1){ /* la feuille devient transparente : l'angle est caché dessous */
       const S=[60,320], k=.74, tr=T<cCa?1:1-.82*Math.min(1,(T-cCa)/.6); transatAs84P(c,S,40,k); if(T>=cPe) arcAs84P(c,S,40,66,Math.min(1,(T-cPe)/.5)); feuilleAs84P(c,[S[0]-10,S[1]+10],0,340*k+10,300*k+10,tr);
       if(T<cAi) et(c,T,cCa,'caché dessous',400,56,50,BLEU); else et(c,T,cAi,'aigu',440,250,58,VERT,1);
-      piegeTA(c,T,'A',-54,470,['un obtus','dépasserait'],cOb,cOb+.1,cDep+.3,{taille:50}); piegeTA(c,T,'B',-54,620,['un droit','rentrerait pile'],cDr,cDr+.1,cPile+.3,{taille:50}); }
+      piegeTA(c,T,'A',-54,470,['un obtus dépasserait'],cOb,cOb+.1,cDep+.3,{taille:50}); piegeTA(c,T,'B',-54,620,['un droit','rentrerait pile'],cDr,cDr+.1,cPile+.3,{taille:50}); }
     else if(T>=q1){ /* un transat presque replié ; la feuille cache tout l'angle */
       const S=[60,470], p=eaAs84P((T-(aFe-.7))/.7); transatAs84P(c,S,40,1); if(T>=aFe-.7) feuilleAs84P(c,[S[0]-10+170*(1-p),S[1]+10],0,350,310,1);
       clemenceAs84P(c,472,708,.52);
