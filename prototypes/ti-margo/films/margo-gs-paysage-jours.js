@@ -172,7 +172,7 @@ FILMS['jours']=function(outils){
   /* ---------- 02 : hier, aujourd'hui, demain ---------- */
   function hierDemain(c,T){ PLAT(c);
     cadreJM(c,xJ(1),FY,1,'soleil',T,{z:zoom(T,tSol2-.15,.35),l:lum(T,tSol2,1.1)}); cadreJM(c,xJ(0),FY,0,'nuages',T,{z:zoom(T,tNua2-.15,.35),l:lum(T,tNua2,1.1)}); cadreJM(c,xJ(2),FY,2,'vent',T,{z:zoom(T,tVent2-.15,.35),l:lum(T,tVent2,1.1)});
-    rubanJM(c,T,{L:[lumGF(T,tHier2-.05,1e9,.25),lumGF(T,tMar2-.05,1e9,.25),lumGF(T,tDem2-.05,1e9,.25),0,0,0,0]});
+    rubanJM(c,T,{L:[lumGF(T,tLun2-.05,1e9,.25),lumGF(T,tMar2-.05,1e9,.25),lumGF(T,tMer2-.05,1e9,.25),0,0,0,0]});
     flecheJM(c,1,0,passe(T,tAvant2-.15,tAvant2+.5)); flecheJM(c,1,2,passe(T,tApres2-.15,tApres2+.5)); gabrielPlateau(c,T,0); }
 
   /* ---------- Q1 : jeudi ; le temps de mercredi à samedi ---------- */
