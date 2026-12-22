@@ -61,11 +61,12 @@ function hippoAs86(c,x,yBas,s,{ouv=OUVAs86,sens=1}={}){ c.save(); c.translate(x,
 /* L'ANGLE de la gueule, à la craie : sommet H, côtés vers 0 et ouv degrés, longs de L ; arc */
 function gueuleAs86(c,H,L,{coul='#ffd43b',r=40}={}){ c.save(); c.strokeStyle=coul; c.lineWidth=6; c.lineCap='round'; for(const a of [0,OUVAs86]){ c.beginPath(); c.moveTo(H[0],H[1]); c.lineTo(H[0]+Math.cos(radAs86(a))*L,H[1]+Math.sin(radAs86(a))*L); c.stroke(); } c.restore();
   angleFA(c,H,0,OUVAs86,{L:1,lw:1,coul,arc:1,r,coulArc:coul,sommet:false}); }
-/* Le CALQUE : feuille transparente et l'angle décalqué (côtés roses), sommet S, côtés vers a1 et a2, longs de L */
-function calqueAs86(c,S,a1,a2,L,{z=1,lS=0}={}){ if(!(z>0)) return; const [x,y]=S; c.save(); c.globalAlpha=Math.min(1,z); c.lineCap='round';
-  c.fillStyle='rgba(255,255,255,.28)'; c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.arc(x,y,L+30,radAs86(a1-12),radAs86(a2+12),true); c.closePath(); c.fill(); c.stroke();
-  c.strokeStyle='#f783ac'; c.lineWidth=6; for(const a of [a1,a2]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(radAs86(a))*L,y+Math.sin(radAs86(a))*L); c.stroke(); }
-  if(lS>0) halo_FA(c,x,y,30,lS); c.fillStyle='#f783ac'; c.beginPath(); c.arc(x,y,8,0,7); c.fill(); c.restore(); }
+/* Le CALQUE : feuille transparente bordée EXACTEMENT par l'angle décalqué (secteur de sommet S, de a1 à a2, de rayon L) ; côtés violets liserés de blanc */
+function calqueAs86(c,S,a1,a2,L,{z=1,lS=0,coul='#5f3dc4'}={}){ if(!(z>0)) return; const [x,y]=S; c.save(); c.globalAlpha=Math.min(1,z); c.lineCap='round';
+  c.fillStyle='rgba(255,255,255,.3)'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,L,radAs86(a1),radAs86(a2),true); c.closePath(); c.fill();
+  c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=3; c.beginPath(); c.arc(x,y,L,radAs86(a1),radAs86(a2),true); c.stroke();
+  for(const a of [a1,a2]){ const ex=x+Math.cos(radAs86(a))*L, ey=y+Math.sin(radAs86(a))*L; c.strokeStyle='#fff'; c.lineWidth=10; c.beginPath(); c.moveTo(x,y); c.lineTo(ex,ey); c.stroke(); c.strokeStyle=coul; c.lineWidth=5; c.stroke(); }
+  if(lS>0) halo_FA(c,x,y,22,lS); c.fillStyle=coul; c.beginPath(); c.arc(x,y,8,0,7); c.fill(); c.restore(); }
 /* La RIVIÈRE : ciel, berges, eau (à poser PAR-DESSUS les pattes : eauAs86) */
 function riviereAs86(c){ c.fillStyle='#a5d8ff'; c.fillRect(-50,-50,1160,830); c.fillStyle='#82c91e'; c.beginPath(); c.moveTo(-50,420); c.quadraticCurveTo(500,380,1110,430); c.lineTo(1110,560); c.lineTo(-50,560); c.closePath(); c.fill();
   c.fillStyle='#2f9e44'; for(const [a,b] of [[60,400],[980,410],[880,395]]){ c.beginPath(); c.arc(a,b,40,0,7); c.arc(a+40,b+10,32,0,7); c.fill(); } c.fillStyle='#4dabf7'; c.fillRect(-50,560,1160,220); }
