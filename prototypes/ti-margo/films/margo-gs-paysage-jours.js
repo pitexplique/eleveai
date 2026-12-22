@@ -228,7 +228,7 @@ FILMS['jours']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=[...C1,...C2].join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:2,finR:finR1,choix:C1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:0,finR:finR2,choix:C2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : le ruban, le temps des jours, et « demain ? » sur la case d'après */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.667,.667); c.translate(-120,-110); plateauJM(c,true);
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.667,.667); c.translate(0,-110); plateauJM(c,true); c.translate(40,0);
       [[2,'soleil'],[3,'nuages'],[5,'neige']].forEach(([i,p])=>cadreJM(c,xJ(i),FY,i,p,0)); const xq=xJ(4), [fq,bq]=COUL_GF.bleu; forme(c,fq,bq,5,boite(xq-FW/2,FY-FH/2,FW,FH,20)); forme(c,'#e7f5ff',bq,4,boite(xq-FW/2+12,FY-FH/2+12,FW-24,FH-24,14)); demandeCT(c,xq,FY,52,1);
       rubanJM(c,0,{L:[0,0,0,1,0,0,0]}); c.restore(); }
   miniPaysageGS(outils,s1+.5,`Et demain${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
