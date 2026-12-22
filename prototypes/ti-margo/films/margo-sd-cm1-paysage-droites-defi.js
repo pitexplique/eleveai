@@ -70,7 +70,7 @@ function maquetteSd81P(c,T,p,tr){ c.fillStyle='#e7f5ff'; c.fillRect(-140,-60,134
   c.strokeStyle='#c47a2c'; c.lineWidth=4; c.beginPath(); for(let x=300;x<=560;x+=10) x===300?c.moveTo(x,py(x)-14):c.lineTo(x,py(x)-14); c.stroke();
   /* la famille de canards traverse le pont */
   for(const [dx,s] of [[0,1.35],[-62,.82],[-112,.82],[-160,.82]]){ const x=400+220*p+dx; canardSd81P(c,x,(x>=300&&x<=560?py(x):452)-6,s,1); }
-  if(tr>0){ c.strokeStyle='#e03131'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(630,524); c.lineTo(630+170*tr,524); c.stroke(); } }
+  if(tr>0){ c.strokeStyle='#e03131'; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(800,524); c.lineTo(800-170*tr,524); c.stroke(); } }
 /* UNE HORLOGE avec l'équerre posée au centre : a, sens comme equerreFA ; trou = [de, à] en degrés (secteur rouge, le vide entre l'aiguille et l'équerre) */
 function horlogeEqSd81P(c,x,y,r,h,{eq=null,trou=null,code=0}={}){ horlogeDO(c,x,y,r,{h,m:0,coque:'#495057'});
   if(eq&&eq.z>0) equerreFA(c,x,y,{a:eq.a,sens:eq.sens,L1:r*.95,L2:r*.78,z:eq.z,alpha:.92});
@@ -194,7 +194,7 @@ FILMS['droites-defi']=function(outils){
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph('À quelle heure ses deux aiguilles',mq2('À'),mq2('quelle'),mq2('heure'),mq2('ses'),mq2('deux'),mq2('aiguilles')),ph(`ne sont-elles pas perpendiculaires${NBSP}?`,mq2('ne'),mq2('sont-elles'),mq2('pas'),mq2('perpendiculaires'))],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`À 3${NBSP}h`,'trois'],[`À 9${NBSP}h`,'neuf'],[`À 2${NBSP}h`,'deux',2]]),
-      tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph(`À 2${NBSP}h`,mr2('À',2),g2)],suite:[] }
+      tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph(`À${NBSP}2${NBSP}h`,g2)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
 
