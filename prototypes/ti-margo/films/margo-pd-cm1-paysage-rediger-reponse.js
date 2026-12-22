@@ -85,9 +85,9 @@ function cochePd62P(c,T,t,x,y,s){ if(T<t) return; const u=Math.min(1,(T-t)/.35);
 /* Une CROIX rouge qui se trace : (x, y), s */
 function croixPd62P(c,T,t,x,y,s){ if(T<t) return; const u=Math.min(1,(T-t)/.4); c.save(); c.strokeStyle='#ff6b6b'; c.lineWidth=s*.16; c.lineCap='round'; c.beginPath(); c.moveTo(x-s/2,y-s/2); c.lineTo(x-s/2+s*Math.min(1,u*2),y-s/2+s*Math.min(1,u*2)); if(u>.5){ c.moveTo(x+s/2,y-s/2); c.lineTo(x+s/2-s*(u-.5)*2,y-s/2+s*(u-.5)*2); } c.stroke(); c.restore(); }
 /* Un FOND lumineux derrière des mots : de x0 à x1, centré en y, hauteur h */
-function lueurPd62P(c,x0,x1,y,h,coul){ c.save(); c.fillStyle=coul; c.beginPath(); c.roundRect(x0-12,y-h/2,x1-x0+24,h,h*.3); c.fill(); c.restore(); }
+function lueurPd62P(c,x0,x1,y,h,coul,m=12){ c.save(); c.fillStyle=coul; c.beginPath(); c.roundRect(x0-m,y-h/2,x1-x0+2*m,h,h*.3); c.fill(); c.restore(); }
 /* Le PRÉ EN PENTE : ciel, montagnes enneigées, pré qui monte vers la droite, clôture */
-function prePd62P(c,T){ c.fillStyle='#bde0fe'; c.fillRect(-140,-60,1340,860); c.fillStyle='#ffe066'; c.beginPath(); c.arc(60,70,44,0,7); c.fill();
+function prePd62P(c,T){ c.fillStyle='#bde0fe'; c.fillRect(-140,-60,1340,860); c.fillStyle='#ffe066'; c.beginPath(); c.arc(520,62,40,0,7); c.fill();
   c.fillStyle='#8aa1b8'; for(const [a,h] of [[180,300],[520,360],[860,320],[1120,380]]){ c.beginPath(); c.moveTo(a-260,470); c.lineTo(a,470-h); c.lineTo(a+260,470); c.closePath(); c.fill(); }
   c.fillStyle='#f8f9fa'; for(const [a,h] of [[520,360],[1120,380],[860,320]]){ c.beginPath(); c.moveTo(a-58,470-h+90); c.lineTo(a,470-h); c.lineTo(a+58,470-h+90); c.lineTo(a+22,470-h+72); c.lineTo(a,470-h+88); c.lineTo(a-22,470-h+72); c.closePath(); c.fill(); }
   c.fillStyle='#82c91e'; c.beginPath(); c.moveTo(-140,540); c.lineTo(1200,360); c.lineTo(1200,800); c.lineTo(-140,800); c.closePath(); c.fill(); c.fillStyle='#74b816'; c.beginPath(); c.moveTo(-140,640); c.quadraticCurveTo(500,560,1200,470); c.lineTo(1200,800); c.lineTo(-140,800); c.closePath(); c.fill();
@@ -114,7 +114,7 @@ FILMS['rediger-reponse']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
-  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:44px!important;line-height:1.08;min-height:92px;}'; document.head.append(s2); }
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:38px!important;line-height:1.08;min-height:92px;}'; document.head.append(s2); }
   const CR='#adb5bd';
   const finTitre=m0('Rosalie')-.08, tEl=m0('élève'), tTo=m0('tond'), tLa=m0('laine'), tCl=m0('clients');
   const a5=m1('Cinq'), aAl=m1('alpagas'), a3=m1('trois'), aKi=m1('kilos'), aCh=m1('chacun'), aDe=m1('demande'), aCo=m1('combien'), aDe2=m1('de',2), aKi2=m1('kilos',2), aDe3=m1('de',3), aLa2=m1('laine',2), aEn=m1('en'), aTo=m1('tout'), aCa=m1('calcule'), a5b=m1('cinq',2), aFo=m1('fois'), a3b=m1('trois',2), a15=m1('quinze');
@@ -136,15 +136,15 @@ FILMS['rediger-reponse']=function(outils){
       ligneTA(c,T,215,55,[[`combien reste-t-il${NBSP}?`,gRe]],60,{maxW:580});
       ligneTA(c,T,215,155,[['1.',gOn,CR],['5',gOn,CR],['×',gOn,CR],['12',gOn,CR],['=',gOn,CR],['60',gOn,T>=gPrem?RG:CR]],70,{maxW:560});
       const X=ligneTA(c,T,215,250,[['2.',gOn],['90',gOn],['−',gOn,J],['60',gOn],['=',gOn],['30',gOn,T>=g30?OK:B]],70,{maxW:560});
-      if(T>=gDer){ c.save(); c.strokeStyle=OK; c.lineWidth=5; c.beginPath(); c.ellipse((X[5][0]+X[5][1])/2,250,(X[5][1]-X[5][0])/2+12,44,0,0,7*Math.min(1,(T-gDer)/.5)); c.stroke(); c.restore(); }
+      if(T>=gDer){ c.save(); c.strokeStyle=OK; c.lineWidth=5; c.beginPath(); c.ellipse((X[5][0]+X[5][1])/2+6,250,(X[5][1]-X[5][0])/2+8,44,0,0,7*Math.min(1,(T-gDer)/.5)); c.stroke(); c.restore(); }
       et(c,T,gDer,'le dernier calcul',215,345,50,VERT);
       piegeTA(c,T,'A',-54,482,['ce n’est pas','la question'],gA,gVr,gQ+.3,{taille:52,maxW:500}); piegeTA(c,T,'B',-54,630,['le nombre','de l’étape 1'],gB,gPr,gEt+.3,{taille:52,maxW:500}); }
     else if(T>=q2){ /* le foin : 90 kg, 12 kg par jour pendant 5 jours */
-      rosaliePd62P(c,10,252,.42,{geste:'fourche'}); foinPd62P(c,205,252,190,140,T>=f90?'90 kg':''); alpagaPd62P(c,415,252,170,{sens:-1,coul:'#f3e5c8',z:zoom(T,mq2('alpagas'),.3),tete:-.25+.08*Math.sin(T*2)});
-      ligneTA(c,T,215,300,[['12 kg',f12],['par jour',fJo]],58,{maxW:580}); ligneTA(c,T,215,370,[['pendant',fPe],['5 jours',f5]],58,{maxW:580});
-      ligneTA(c,T,215,460,[['1.',f60,'#ffc078'],['5',f60],['×',f60,J],['12',f60],['=',f60],['60',f60]],74,{maxW:580});
-      ligneTA(c,T,215,555,[['2.',f90b,'#ffc078'],['90',f90b],['−',fMo,J],['60',f60b],['=',f30-.05],['30',f30]],74,{maxW:580});
-      ligneTA(c,T,215,652,[['Combien',fCo,'#ffc078'],[`reste-t-il${NBSP}?`,fRe,'#ffc078']],58,{maxW:580}); }
+      rosaliePd62P(c,5,272,.5,{geste:'fourche'}); foinPd62P(c,210,272,210,156,T>=f90?'90 kg':''); alpagaPd62P(c,405,272,204,{sens:-1,coul:'#f3e5c8',z:zoom(T,mq2('alpagas'),.3),tete:-.25+.08*Math.sin(T*2)});
+      ligneTA(c,T,215,322,[['12 kg',f12],['par jour',fJo]],58,{maxW:580}); ligneTA(c,T,215,390,[['pendant',fPe],['5 jours',f5]],58,{maxW:580});
+      ligneTA(c,T,215,476,[['1.',f60,'#ffc078'],['5',f60],['×',f60,J],['12',f60],['=',f60],['60',f60]],74,{maxW:580});
+      ligneTA(c,T,215,568,[['2.',f90b,'#ffc078'],['90',f90b],['−',fMo,J],['60',f60b],['=',f30-.05],['30',f30]],74,{maxW:580});
+      ligneTA(c,T,215,660,[['Combien',fCo,'#ffc078'],[`reste-t-il${NBSP}?`,fRe,'#ffc078']],58,{maxW:580}); }
     else if(T>=rep1){ /* la question parle de pelotes */
       ligneTA(c,T,215,55,[['Combien de',eQ,CR],['pelotes',eQ,T>=ePe?J:CR],['faut-il',eQ,CR],['?',eQ,CR]],56,{maxW:580});
       ligneTA(c,T,215,165,[['Il faut 24',eRe]],84,{maxW:560}); ligneTA(c,T,170,262,[['pelotes.',eRe,J]],84); cochePd62P(c,T,eAu,420,262,80);
@@ -152,23 +152,23 @@ FILMS['rediger-reponse']=function(outils){
     else if(T>=q1){ /* 6 bonnets, 4 pelotes pour chacun */
       et(c,T,dCo,'Combien de pelotes',215,50,48,ORANGE); et(c,T,dFa,`faut-il${NBSP}?`,215,136,48,ORANGE);
       for(let i=0;i<6;i++){ const t=d6+i*.08; if(T>=t) bonnetPd62P(c,215+(i-2.5)*82,252,66,['#e03131','#1c7ed6','#2f9e44','#f08c00','#9c36b5','#e64980'][i],zoom(T,t,.25)); }
-      ligneTA(c,T,215,298,[['6',d6],['bonnets',dBo]],56);
-      for(let i=0;i<4;i++){ const t=d4+i*.1; if(T>=t) pelotePd62P(c,215+(i-1.5)*66,358,24,['#4dabf7','#ff8787','#ffd43b','#69db7c'][i],zoom(T,t,.25)); }
-      ligneTA(c,T,215,420,[['4',d4],['pelotes',dPe],['pour chacun',dCh]],56,{maxW:590});
-      ligneTA(c,T,300,515,[['6',d6b],['×',dFo,J],['4',d4b],['=',d24-.05],['24',d24,OK]],90,{maxW:370});
-      rosaliePd62P(c,35,705,.5,{geste:'tricote'}); }
+      ligneTA(c,T,310,302,[['6',d6],['bonnets',dBo]],56);
+      for(let i=0;i<4;i++){ const t=d4+i*.1; if(T>=t) pelotePd62P(c,310+(i-1.5)*62,360,24,['#4dabf7','#ff8787','#ffd43b','#69db7c'][i],zoom(T,t,.25)); }
+      ligneTA(c,T,310,418,[['4',d4],['pelotes',dPe]],56,{maxW:370}); ligneTA(c,T,310,474,[['pour chacun',dCh]],56,{maxW:370});
+      ligneTA(c,T,315,552,[['6',d6b],['×',dFo,J],['4',d4b],['=',d24-.05],['24',d24,OK]],90,{maxW:370});
+      rosaliePd62P(c,10,705,.7,{geste:'tricote'}); alpagaPd62P(c,450,716,110,{sens:-1,coul:'#f3e5c8',tete:.05*Math.sin(T*1.5)}); }
     else if(T>=l3){ /* la phrase-réponse */
       ligneTA(c,T,520,70,[['Combien',cQ,CR],['de',cQ,CR],['kilos de laine',cQ,J],['en tout',cQ,J],['?',cQ,CR]],56,{maxW:1100});
       const L1=[['Les',cLes],['alpagas',cAl],['donnent',cDo],['15',c15]], L2=[['kilos',cKi,J],['de',cDe,J],['laine',cLa,J],['en',cEn,J],['tout.',cTo,J]];
-      const X1=ligneTA(c,-1e9,520,225,L1,92,{maxW:1150}), X2=ligneTA(c,-1e9,520,345,L2,92,{maxW:1150});
-      if(T>=cPh){ c.save(); c.strokeStyle=OK; c.lineWidth=6; c.beginPath(); c.roundRect(Math.min(X1[0][0],X2[0][0])-30,160,Math.max(X1[3][1],X2[4][1])-Math.min(X1[0][0],X2[0][0])+60,250,30); c.stroke(); c.restore(); }
-      if(T>=cNo) lueurPd62P(c,X1[3][0],X1[3][1],225,104,'rgba(255,146,43,.45)'); if(T>=cCo) lueurPd62P(c,X2[0][0],X2[2][1],345,104,'rgba(240,101,149,.45)');
-      ligneTA(c,T,520,225,L1,92,{maxW:1150}); ligneTA(c,T,520,345,L2,92,{maxW:1150});
+      const X1=ligneTA(c,-1e9,520,225,L1,84,{maxW:1100}), X2=ligneTA(c,-1e9,520,345,L2,84,{maxW:1100});
+      if(T>=cPh){ c.save(); c.strokeStyle=OK; c.lineWidth=6; c.beginPath(); c.roundRect(Math.min(X1[0][0],X2[0][0])-44,160,Math.max(X1[3][1],X2[4][1])-Math.min(X1[0][0],X2[0][0])+88,250,30); c.stroke(); c.restore(); }
+      if(T>=cNo) lueurPd62P(c,X1[3][0],X1[3][1],225,98,'rgba(255,146,43,.45)',6); if(T>=cCo) lueurPd62P(c,X2[0][0],X2[2][1],345,104,'rgba(240,101,149,.45)');
+      ligneTA(c,T,520,225,L1,84,{maxW:1100}); ligneTA(c,T,520,345,L2,84,{maxW:1100});
       et(c,T,cNo,'le nombre',170,480,54,ORANGE); et(c,T,cCo,'ce que je compte',640,480,54,ROSE); et(c,T,cPh,'une phrase entière',520,570,54,VERT); if(T>=cRe){ et(c,T,cRe,`une réponse claire${NBSP}!`,470,660,54,VERT,1); cochePd62P(c,T,cRe+.3,850,655,64); } }
     else if(T>=l2){ /* « 15 » tout seul : 15 quoi ? */
       if(T>=b15) ecrire(c,'15',200,250,220*Math.min(1.08,zoom(T,b15,.4)),B); croixPd62P(c,T,bCo,420,270,110);
       const g=Math.sin(T*7)*10; persoPd62P(c,880,705,.72,{haut:'#5f3dc4',bas:'#343a40',peau:'#8d5524',cheveux:'#1a1008',brasG:[[-86,-380],[-40,-476+g*.4]]});
-      if(T>=b15){ c.save(); for(let i=0;i<3;i++){ const a=T*1.5+i*2.1; ecrire(c,'?',880+Math.cos(a)*90,705-.72*560+Math.sin(a)*20,44,'#ffd43b'); } c.restore(); }
+      if(T>=b15&&T<bQu-.35){ c.save(); for(let i=0;i<3;i++){ const a=T*1.5+i*2.1; ecrire(c,'?',880+Math.cos(a)*90,705-.72*560+Math.sin(a)*20,44,'#ffd43b'); } c.restore(); }
       if(T>=bQu-.35){ bullePd62P(c,650,130,420,124,820,320,zoom(T,bQu-.35,.3)); if(T>=bQu-.2) ecrire(c,`15 quoi${NBSP}?`,650,132,76,'#212529'); }
       if(T>=bAl){ ecrire(c,`15 alpagas${NBSP}?`,230,470,66,'#ced4da'); alpagaPd62P(c,560,540,130,{sens:-1,z:zoom(T,bAl,.3)}); }
       if(T>=bEu){ ecrire(c,`15 euros${NBSP}?`,230,610,66,'#ced4da'); piecePd62P(c,540,612,28); piecePd62P(c,600,606,28); piecePd62P(c,570,580,28); } }
@@ -182,7 +182,7 @@ FILMS['rediger-reponse']=function(outils){
       prePd62P(c,T); alpagaPd62P(c,830,600,230,{sens:-1,coul:'#f8f9fa',tete:.06*Math.sin(T*1.2)}); alpagaPd62P(c,1030,556,200,{sens:-1,coul:'#b07d4f',tete:.05*Math.sin(T*1.5+1)});
       c.save(); c.fillStyle='#f8f0e3'; c.strokeStyle='rgba(60,40,20,.4)'; c.lineWidth=2; for(const [a,b,r] of [[430,700,22],[460,690,26],[495,702,20],[455,710,18],[405,708,16]]){ c.beginPath(); c.arc(a,b,r,0,7); c.fill(); c.stroke(); } c.restore();
       alpagaPd62P(c,575,705,300,{sens:1,coul:'#f3e5c8',cut:-12+Math.min(1,Math.max(0,(T-tTo)/3))*10}); floconsPd62P(c,T,470,540,690); rosaliePd62P(c,345,705,.74,{geste:'tond'});
-      et(c,T,finTitre+.08,'Rosalie',180,80,58,BLEU); et(c,T,tEl,'éleveuse d’alpagas',250,175,52,VERT); et(c,T,tTo,'elle les tond',820,80,52,ORANGE); et(c,T,tLa,'leur laine',820,175,52,ROSE); }
+      et(c,T,finTitre+.08,'Rosalie',180,94,58,BLEU); et(c,T,tEl,'éleveuse d’alpagas',250,186,52,VERT); et(c,T,tTo,'elle les tond',840,94,52,ORANGE); et(c,T,tLa,'leur laine',840,186,52,ROSE); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

@@ -65,7 +65,7 @@ function parcPd62(c,T){ c.fillStyle='#d0ebff'; c.fillRect(-50,-50,1160,830);
   c.fillStyle='#2b8a3e'; for(const a of [40,1010]){ c.beginPath(); c.moveTo(a-50,470); c.lineTo(a,300); c.lineTo(a+50,470); c.closePath(); c.fill(); } }
 /* Un NID avec n œufs (2 rangées) : (x, yBas), w */
 function nidPd62(c,x,yBas,w,n,z=1,tO=0,T=0){ if(z<=0) return; c.save(); c.translate(x,yBas); const k=Math.min(1.08,z); c.scale(k,k); c.fillStyle='#5c3a1e'; c.beginPath(); c.ellipse(0,-w*.24,w*.5,w*.13,0,0,7); c.fill();
-  for(let j=0;j<n;j++){ const r=Math.floor(j/6), i=j%6, ex=(i-2.5)*w*.14, ey=-w*.31+r*w*.11; if(T>=tO+j*.03){ c.fillStyle='#fff4e6'; c.strokeStyle='#adb5bd'; c.lineWidth=2; c.beginPath(); c.ellipse(ex,ey,w*.06,w*.08,0,0,7); c.fill(); c.stroke(); } }
+  for(let j=0;j<n;j++){ const r=2-Math.floor(j/4), i=j%4, ex=(i-1.5)*w*.2, ey=-w*.31-r*w*.17; if(T>=tO+j*.03){ c.fillStyle='#fff4e6'; c.strokeStyle='#adb5bd'; c.lineWidth=2; c.beginPath(); c.ellipse(ex,ey,w*.066,w*.08,0,0,7); c.fill(); c.stroke(); } }
   c.fillStyle='#a0522d'; c.strokeStyle='#5c3a1e'; c.lineWidth=3; c.beginPath(); c.moveTo(-w*.52,-w*.22); c.quadraticCurveTo(0,w*.06,w*.52,-w*.22); c.quadraticCurveTo(w*.42,0,0,0); c.quadraticCurveTo(-w*.42,0,-w*.52,-w*.22); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='#d9a066'; c.lineWidth=3; for(let i=0;i<7;i++){ c.beginPath(); c.moveTo(-w*.42+i*w*.13,-w*.14); c.lineTo(-w*.34+i*w*.13,-w*.05); c.stroke(); } c.restore(); }
 /* Une COCHE verte qui se trace : (x, y) le centre, s la taille */
@@ -92,18 +92,18 @@ FILMS['rediger-reponse']=function(outils){
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
   const ardoise=c=>{ c.fillStyle='#1f3b2c'; c.fillRect(-50,-50,1160,830); };
   const tReponds=mc('Réponds');
-  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:44px!important;line-height:1.08;}'; document.head.append(s2); }
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:38px!important;line-height:1.08;}'; document.head.append(s2); }
   const finTitre=m0('Admire')-.08, tPa=m0('paon'), tEte=m0("l'été"), tTo=m0('tombent'), tRe=m0('repoussent');
   const t150=mq('cent'), tPl=mq('plumes'), t35=mq('Trente-cinq'), t150b=mq('Cent',2), tMo=mq('moins'), t35b=mq('trente-cinq',2), t115=mq('cent',3), tCo=mq('Combien');
   const rNo=mr('nombre'), rMot=mr('mot'), r115=mr('cent'), rPl=mr('plumes'), LB=lettreT('01b-reponse','B'), rOu=mr('oublie'), rQuoi=mr('quoi'), LC=lettreT('01b-reponse','C'), rDit=mr('dit'), rQ=mr('question');
   const c4=mc('quatre'), cNi=mc('nids'), c12=mc('douze'), cCo=mc('Combien'), cEc=mc('Écris');
   /* les plumes tombées : [x, y, longueur, angle] */
-  const SOL=[[770,690,120,.15],[860,702,110,-.1],[945,688,118,.3],[820,712,100,-.35],[990,706,96,.05],[720,704,92,-.2]];
+  const SOL=[[760,672,120,.15],[850,684,110,-.1],[930,670,118,.3],[810,692,100,-.35],[975,688,96,.05],[710,686,92,-.2]];
   const lunettes=(c,x,yBas,s)=>{ c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#212529'; c.strokeStyle='#495057'; c.lineWidth=4; for(const [ex,ey] of [[6,-196],[40,-194]]){ c.beginPath(); c.ellipse(ex,ey,17,13,0,0,7); c.fill(); c.stroke(); } c.beginPath(); c.moveTo(22,-196); c.lineTo(24,-196); c.stroke(); c.fillStyle='rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(0,-200,5,3,-.4,0,7); c.ellipse(34,-198,5,3,-.4,0,7); c.fill(); c.restore(); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le parc du château, le paon fait la roue */
       parcPd62(c,T); const ouv=Math.min(1,.55+.45*Math.max(0,(T-finTitre)/1.2)); paonPd62(c,620,700,.95,{ouvert:ouv});
-      if(T>=tTo){ for(let i=0;i<4;i++){ const u=Math.min(1,Math.max(0,(T-tTo-i*.25)/1.4)), a=Math.PI*(1.1+i*.12); if(u>0){ const x0=620+Math.cos(a)*270, y0=557+Math.sin(a)*270; plumeAuSolPd62(c,x0+(i*40-60)*u+Math.sin(T*4+i)*10*(1-u),y0+(700-y0)*u,96,.8*(1-u)+.1); } } }
+      if(T>=tTo){ for(let i=0;i<4;i++){ const u=Math.min(1,Math.max(0,(T-tTo-i*.25)/1.4)), a=Math.PI*(1.1+i*.12); if(u>0){ const x0=620+Math.cos(a)*270, y0=557+Math.sin(a)*270; plumeAuSolPd62(c,x0+(i*40-60)*u+Math.sin(T*4+i)*10*(1-u),y0+(684-y0)*u,96,.8*(1-u)+.1); } } }
       margoPd62(c,150,700,1,{coiffe:'chapeau'}); if(T>=finTitre+.6) lunettes(c,150,700,1);
       if(T>=finTitre){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.lineCap='round'; for(let i=0;i<6;i++){ const a=Math.PI*(1.05+i*.18), r=330+10*Math.sin(T*6+i); c.beginPath(); c.moveTo(620+Math.cos(a)*r,557+Math.sin(a)*r); c.lineTo(620+Math.cos(a)*(r+28),557+Math.sin(a)*(r+28)); c.stroke(); } c.restore(); }
       if(T<tEte) et(c,T,tPa,'le paon',528,72,70,BLEU); else if(T<tTo) et(c,T,tEte,'à la fin de l’été',528,72,66,ORANGE); else if(T<tRe) et(c,T,tTo,'ses plumes tombent',528,72,66,ROSE); else et(c,T,tRe,'puis repoussent',528,72,66,VERT); }
@@ -111,7 +111,7 @@ FILMS['rediger-reponse']=function(outils){
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       ligneTA(c,T,528,185,[['4',c4],['nids',cNi],['de',c12-.1],['12',c12],['œufs',mc('œufs')]],88,{maxW:940}); ligneTA(c,T,528,290,[[`combien d’œufs${NBSP}?`,cCo,J]],80,{maxW:940});
       et(c,T,cEc,`écris la phrase entière${NBSP}!`,528,395,60,VERT);
-      for(let i=0;i<4;i++){ const t=c4+i*.12; if(T>=t) nidPd62(c,528+(i-1.5)*255,702,240,12,zoom(T,t,.25),c12+i*.1,T); } }
+      for(let i=0;i<4;i++){ const t=c4+i*.12; if(T>=t) nidPd62(c,528+(i-1.5)*255,650,236,12,zoom(T,t,.25),c12+i*.1,T); } }
     else if(T>=LB-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,490,110,[['Il lui reste',q],['115',q],['plumes.',q,J]],92,{maxW:800}); cochePd62(c,T,q,975,106,70);
       piegeTA(c,T,'B',130,340,[`115 quoi${NBSP}?`],LB,rOu,rQuoi+.3,{taille:88,r:44,maxW:800}); piegeTA(c,T,'C',130,570,['ce n’est pas','la question'],LC,rDit,rQ+.3,{taille:84,r:44,maxW:800}); }
@@ -123,7 +123,7 @@ FILMS['rediger-reponse']=function(outils){
       parcPd62(c,T); paonPd62(c,528,700,.94,{manque:T>=t35?5:0});
       SOL.forEach(([x,y,L,a],i)=>{ const t=t35+i*.1; if(T>=t){ const u=Math.min(1,(T-t)/.8); plumeAuSolPd62(c,x,y-(1-u)*300,L,a+(1-u)*.8); } });
       if(T<tCo) et(c,T,t150,'150 plumes',190,200,56,BLEU); else et(c,T,tCo,`combien lui en reste-t-il${NBSP}?`,528,200,52,ORANGE);
-      et(c,T,t35,'35 tombées',880,630,52,ROSE);
+      et(c,T,t35,'35 tombées',850,612,52,ROSE);
       bandeauPd62(c,T,[['150',t150b],['−',tMo,J],['35',t35b],['=',t115-.05],['115',t115]],96); }
     tab.maj(); }
 

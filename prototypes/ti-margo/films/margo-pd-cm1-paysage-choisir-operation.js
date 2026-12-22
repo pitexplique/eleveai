@@ -1,5 +1,5 @@
 /* ============================================================
-   Série Ti Margo, problèmes et durées CM1 (lot 7 de la fin du CM1) — PAYSAGE 59 : « La soigneuse et ses manchots » (micro probleme_choisir_operation), 22/12/2026.
+   Série Ti Margo, problèmes et durées CM1 (lot 7 de la fin du CM1) — PAYSAGE 59 : « Les manchots de la soigneuse d'aquarium » (micro probleme_choisir_operation), 22/12/2026.
    Voix (« Go voix lots 7-11 » du 22/12) : manim/voix/margo-pd-cm1-choisir-operation-paysage.json.
    Maëlle, soigneuse d'aquarium. Réunir 45 + 32 = 77 ; écart 53 − 18 = 35 ; groupes 6 × 12 = 72 ; partage 72 ÷ 9 = 8.
    Q1 : 84 poissons, des seaux de 12, combien de seaux ? → A (84 ÷ 12 = 7). Q2 : petit manchot 9 kg, 14 kg de moins que son papa → C (9 + 14 = 23).
@@ -78,7 +78,7 @@ function aquariumPd59P(c,T){ c.fillStyle='#0b2e4f'; c.fillRect(-140,-60,1340,860
   c.fillStyle='rgba(255,255,255,.08)'; for(const a of [80,420,760]){ c.beginPath(); c.moveTo(a,24); c.lineTo(a+90,24); c.lineTo(a+220,344); c.lineTo(a+40,344); c.closePath(); c.fill(); }
   c.fillStyle='#e9c46a'; c.beginPath(); c.moveTo(-80,344); c.quadraticCurveTo(300,300,600,330); c.quadraticCurveTo(900,350,1120,310); c.lineTo(1120,344); c.closePath(); c.fill();
   c.strokeStyle='#2f9e44'; c.lineWidth=9; c.lineCap='round'; for(const a of [20,90,640,700,1010]){ c.beginPath(); c.moveTo(a,344); c.quadraticCurveTo(a+18*Math.sin(T*1.5+a),280,a+6,215+(a%50)); c.stroke(); }
-  const P=[['#ffa94d',90,1],['#ffd43b',150,-1],['#f783ac',210,1],['#ced4da',120,1],['#ffa94d',260,-1],['#63e6be',180,-1]];
+  const P=[['#ffa94d',245,1],['#ffd43b',272,-1],['#f783ac',296,1],['#ced4da',258,1],['#ffa94d',284,-1],['#63e6be',236,-1]];
   P.forEach(([col,y,d],i)=>{ const x=((i*230+T*42*d)%1400+1400)%1400-160; poissonPd59P(c,x,y+8*Math.sin(T*2+i),54+(i%3)*12,{sens:d,coul:col}); });
   c.fillStyle='rgba(255,255,255,.5)'; for(let i=0;i<14;i++){ const x=(i*83)%1180-60, y=344-((T*50+i*61)%320); c.beginPath(); c.arc(x,y,3+i%3,0,7); c.fill(); }
   c.restore(); c.strokeStyle='#adb5bd'; c.lineWidth=14; c.beginPath(); c.roundRect(-80,24,1200,320,26); c.stroke();
@@ -120,6 +120,7 @@ FILMS['choisir-operation']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
+  { const s2=document.createElement('style'); s2.textContent='#titre{font-size:54px!important;white-space:nowrap;}'; document.head.append(s2); }
   const finTitre=m0('Maëlle')-.08, tSo=m0('soigneuse'), tNo=m0('nourrit'), tMa=m0('manchots'), tCh=m0('choisir'), tOp=m0('opération');
   const a45=m1('Quarante-cinq'), aPo=m1('poissons'), aMa=m1('matin'), a32=m1('trente-deux'), aSo=m1('soir'), aTo=m1('tout'), aRe=m1('réunis'), aAd=m1('addition'), a77=m1('Soixante-dix-sept');
   const b53=m2('Cinquante-trois'), bMa=m2('manchots'), b18=m2('dix-huit'), bTo=m2('tortues'), bCo=m2('Combien'), bLi=m2('lis'), bEc=m2('écart'), bSo=m2('soustraction'), b35=m2('trente-cinq');
@@ -142,7 +143,7 @@ FILMS['choisir-operation']=function(outils){
     else if(T>=rep2){ /* deux barres : le papa pèse 9 + 14 = 23 kg */
       const u=19, x0=60; if(T>=gPe) ecrire(c,'petit',-62,82,46,'#74c0fc','left'); barrePd59P(c,T,x0,x0+9*u,52,60,'#1c7ed6',{txt:'9 kg',tTxt:g9,u:T>=gPe?Math.min(1,(T-gPe)/.4):0});
       if(T>=gPa) ecrire(c,'papa',-62,182,46,'#ffc078','left'); barrePd59P(c,T,x0,x0+9*u,152,60,'#1c7ed6',{txt:'9 kg',tTxt:g9,u:T>=gPa?Math.min(1,(T-gPa)/.4):0}); barrePd59P(c,T,x0+9*u,x0+23*u,152,60,'#e8590c',{txt:'14 kg',tTxt:g14,u:T>=gPl?Math.min(1,(T-gPl)/.6):0});
-      if(T>=g23){ accoladePd59P(c,x0,x0+23*u,222,1,OK); ecrire(c,'23 kg',x0+11.5*u,284,60*Math.min(1.08,zoom(T,g23,.35)),OK); }
+      if(T>=g23){ accoladePd59P(c,x0,x0+23*u,222,1,OK); ecrire(c,'23 kg',x0+11.5*u,296,60*Math.min(1.08,zoom(T,g23,.35)),OK); }
       ligneTA(c,T,200,390,[['9',g9],['+',gPl2,J],['14',g14],['=',g23-.05],['23 kg',g23,OK]],92,{maxW:560});
       piegeTA(c,T,'A',-54,522,['piégé par les mots',`«${NBSP}de moins${NBSP}»`],gA,gPi,gMo2+.4,{taille:50,maxW:500}); piegeTA(c,T,'B',-54,645,['pas des groupes','égaux'],gB,gMu,gEg+.3,{taille:50,maxW:500}); }
     else if(T>=q2){ /* le pèse-manchot : petit 9 kg, papa ? */
@@ -168,8 +169,8 @@ FILMS['choisir-operation']=function(outils){
         et(c,T,c9+.3,'9 manchots',420,410,52,BLEU); et(c,T,cCh,'8 chacun',860,410,54,VERT);
         ligneTA(c,T,520,575,[['72',cDi-.2],['÷',cDi,J],['9',cDi+.15],['=',c8-.05],['8',c8,OK]],120); } }
     else if(T>=l2){ /* l'écart : 53 manchots, 18 tortues */
-      const u=16, x0=120; if(T>=b53){ manchotPd59P(c,30,180,104,{sens:1,z:zoom(T,b53,.3)}); ecrire(c,'manchots',30,208,30,'#ced4da'); } barrePd59P(c,T,x0,x0+53*u,92,76,'#1c7ed6',{txt:'53',tTxt:b53,u:T>=b53?Math.min(1,(T-b53)/.5):0});
-      if(T>=b18){ tortuePd59P(c,32,334,120,{z:zoom(T,b18,.3)}); ecrire(c,'tortues',32,364,30,'#ced4da'); } barrePd59P(c,T,x0,x0+18*u,262,76,'#2f9e44',{txt:'18',tTxt:b18,u:T>=b18?Math.min(1,(T-b18)/.4):0});
+      const u=16, x0=120; if(T>=b53){ manchotPd59P(c,30,180,104,{sens:1,z:zoom(T,b53,.3)}); ecrire(c,'manchots',40,216,48,'#ced4da'); } barrePd59P(c,T,x0,x0+53*u,92,76,'#1c7ed6',{txt:'53',tTxt:b53,u:T>=b53?Math.min(1,(T-b53)/.5):0});
+      if(T>=b18){ tortuePd59P(c,32,334,120,{z:zoom(T,b18,.3)}); ecrire(c,'tortues',40,372,48,'#ced4da'); } barrePd59P(c,T,x0,x0+18*u,262,76,'#2f9e44',{txt:'18',tTxt:b18,u:T>=b18?Math.min(1,(T-b18)/.4):0});
       if(T>=bCo){ barrePd59P(c,T,x0+18*u+8,x0+53*u,262,76,J,{vide:true,txt:T>=b35?'35':'?',tTxt:T>=b35?b35:bCo,coulTxt:T>=b35?OK:J,taille:56}); c.save(); c.setLineDash([8,8]); c.strokeStyle='#adb5bd'; c.lineWidth=3; c.beginPath(); c.moveTo(x0+18*u,176); c.lineTo(x0+18*u,258); c.stroke(); c.restore(); }
       if(T>=bEc){ accoladePd59P(c,x0+18*u+8,x0+53*u,350,1,OK); }
       if(T>=bLi&&T<bEc) et(c,T,bLi,`je lis «${NBSP}de plus${NBSP}»`,688,440,54,ROSE); if(T>=bEc) et(c,T,bEc,'je cherche un écart',688,440,54,VERT);
@@ -186,8 +187,8 @@ FILMS['choisir-operation']=function(outils){
       maellePd59P(c,380,705,.72,{seau:{w:120,n:3},poisson:!lance});
       BANDE.forEach(([x,y,h,s],i)=>manchotPd59P(c,x+5*Math.sin(T*2.6+i*1.3),y,h,{sens:s,ail:.5+.5*Math.sin(T*5+i*2),penche:.07*Math.sin(T*3.2+i*1.7)}));
       lancer(c,T,tNo,100+.37*180,714-.85*180); lancer(c,T,tMa,565-.37*190,708-.85*190);
-      et(c,T,finTitre+.08,'Maëlle',200,70,58,BLEU); et(c,T,tSo,'soigneuse d’aquarium',330,160,50,VERT); et(c,T,tMa,'ses manchots',880,440,52,ROSE);
-      et(c,T,tCh,'la bonne opération',820,70,52,ORANGE); if(T>=tOp) ecrire(c,'+   −   ×   ÷',870,170,76*Math.min(1.08,zoom(T,tOp,.4)),'#ffd43b'); }
+      et(c,T,finTitre+.08,'Maëlle',200,70,58,BLEU); et(c,T,tSo,'soigneuse d’aquarium',330,172,50,VERT); et(c,T,tMa,'ses manchots',880,440,52,ROSE);
+      et(c,T,tCh,'la bonne opération',850,88,48,ORANGE); if(T>=tOp) ecrire(c,'+   −   ×   ÷',870,170,76*Math.min(1.08,zoom(T,tOp,.4)),'#ffd43b'); }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');
@@ -207,7 +208,7 @@ FILMS['choisir-operation']=function(outils){
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
 
   miniPaysageE(outils,l2+4,'Choisir la bonne<br>opération');
-  return { clips,FIN,titre:"La soigneuse et ses manchots",ceinture:0,finTitre,groupes,finClip:'07-abonne',
+  return { clips,FIN,titre:"Les manchots de la soigneuse d'aquarium",ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){

@@ -47,7 +47,7 @@ function otariePd59(c,x,yBas,h,{sens=1,z=1,ballon=null,coul='#8a5a3c',tete=0}={}
   c.fillStyle='#212529'; c.beginPath(); c.ellipse(43,-80,3.5,3,0,0,7); c.fill(); c.beginPath(); c.arc(22,-86,3.2,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(23,-87,1.1,0,7); c.fill();
   c.strokeStyle='#f1e3c8'; c.lineWidth=1.5; for(const d of [-3,1,5]){ c.beginPath(); c.moveTo(36,-76+d*.6); c.lineTo(50,-73+d*1.4); c.stroke(); }
   c.fillStyle=SB; c.beginPath(); c.ellipse(10,-88,2.5,4,-.4,0,7); c.fill();
-  if(ballon!=null){ const bx=46, by=-104, r=14; for(let i=0;i<4;i++){ c.fillStyle=['#e03131','#fcc419','#1c7ed6','#f8f9fa'][i]; c.beginPath(); c.moveTo(bx,by); c.arc(bx,by,r,ballon+i*Math.PI/2,ballon+(i+1)*Math.PI/2); c.closePath(); c.fill(); } c.strokeStyle='#343a40'; c.lineWidth=2; c.beginPath(); c.arc(bx,by,r,0,7); c.stroke(); }
+  if(ballon!=null){ const bx=42, by=-97, r=14; for(let i=0;i<4;i++){ c.fillStyle=['#e03131','#fcc419','#1c7ed6','#f8f9fa'][i]; c.beginPath(); c.moveTo(bx,by); c.arc(bx,by,r,ballon+i*Math.PI/2,ballon+(i+1)*Math.PI/2); c.closePath(); c.fill(); } c.strokeStyle='#343a40'; c.lineWidth=2; c.beginPath(); c.arc(bx,by,r,0,7); c.stroke(); }
   c.restore();
   c.fillStyle=coul; c.strokeStyle=SB; c.lineWidth=2.5; c.beginPath(); c.ellipse(14,-10,18,6,.55,0,7); c.fill(); c.stroke();
   c.restore(); }
@@ -99,22 +99,26 @@ FILMS['choisir-operation']=function(outils){
   const t27=mq('vingt-sept'), tMa=mq('Maintenant'), t63=mq('soixante-trois'), tCo=mq('Combien'), tQu=mq('Quel');
   const rCh=mr('cherche'), rMa=mr('manque'), r27=mr('vingt-sept'), r63=mr('soixante-trois'), r36=mr('trente-six'), rOt=mr('otaries'), LA=lettreT('01b-reponse','A'), rAj=mr('ajoute'), rPl=mr('plage'), LC=lettreT('01b-reponse','C'), rDi=mr('divise'), rPa=mr('partage');
   const c5=mc('cinq'), cRo=mc('rochers'), c8=mc('huit'), cOt=mc('otaries'), cCh=mc('chacun'), cQu=mc('Quel');
-  /* les otaries de la question : 3 du matin, 3 arrivées (elles sortent de l'eau à tMa) */
-  const MATIN=[[170,640,150,1],[330,655,140,1],[470,640,150,-1]], ARR=[[660,645,145,-1],[810,655,140,-1],[945,640,135,-1]];
+  /* les otaries de la question : deux TROUPEAUX serrés (non comptables), au fond puis devant ; les arrivées sortent de l'eau à tMa */
+  const MATIN=[[110,600,92,1],[190,598,90,1],[270,602,92,-1],[350,598,88,1],[425,600,90,-1],[150,656,112,1],[250,660,110,-1],[345,656,112,1]];
+  const ARR=[[690,600,90,-1],[760,598,88,1],[830,602,92,-1],[900,598,88,-1],[720,656,110,-1],[810,660,112,-1],[890,656,108,1]];
+  /* Ti Margo applaudit : un second bras, les deux mains se rejoignent devant elle */
+  const applaudit=(c,x,yB,ouv)=>{ c.save(); c.translate(x,yB); c.lineCap='round'; c.strokeStyle='#7cc242'; c.lineWidth=13; c.beginPath(); c.moveTo(-2,-118); c.lineTo(62,-112-ouv); c.stroke();
+    c.fillStyle='#2b8a3e'; c.beginPath(); c.arc(70,-103,10,0,7); c.fill(); c.fillStyle='#7cc242'; c.beginPath(); c.arc(68,-114-ouv,10,0,7); c.fill(); c.restore(); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la plage de rochers */
       plagePd59(c,T); rocherPd59(c,640,690,700,190); rocherPd59(c,170,720,420,120);
       otarieCoucheePd59(c,430,514,260,{sens:-1}); otarieCoucheePd59(c,850,522,250,{sens:1,dort:false});
       otariePd59(c,630,522,230,{sens:1,ballon:T*6,tete:.04*Math.sin(T*3)});
-      if(T>=tTi-.3){ for(let i=0;i<2;i++){ const u=Math.min(1,(T-tTi+.3-i*.5)/1.6); if(u>0){ const x=1150+i*60-u*220, y=250+i*80; c.fillStyle='#1c7ed6'; teteOtariePd59(c,x,y,24); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=4; c.beginPath(); c.moveTo(x-32,y+20); c.quadraticCurveTo(x,y+30,x+32,y+20); c.stroke(); } } }
-      const cl=T>=finTitre&&Math.sin(T*16)>0; margoPd59(c,150,690,1,{coiffe:'chapeau',guidon:cl});
+      if(T>=tTi-.3){ for(let i=0;i<2;i++){ const u=Math.min(1,(T-tTi+.3-i*.5)/1.6); if(u>0){ const x=1150+i*60-u*300, y=250+i*80; c.fillStyle='#1c7ed6'; teteOtariePd59(c,x,y,24); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=4; c.beginPath(); c.moveTo(x-32,y+20); c.quadraticCurveTo(x,y+30,x+32,y+20); c.stroke(); } } }
+      const ap=T>=finTitre, cl=ap&&Math.sin(T*16)>0; margoPd59(c,150,690,1,{coiffe:'chapeau',guidon:ap}); if(ap) applaudit(c,150,690,cl?0:16);
       if(cl){ c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.lineCap='round'; for(const [a,b] of [[-.5,1],[0,1.2],[.5,1]]){ c.beginPath(); c.moveTo(150+74+Math.cos(a)*30,690-110+Math.sin(a)*30*b-40); c.lineTo(150+74+Math.cos(a)*50,690-110+Math.sin(a)*50*b-40); c.stroke(); } c.restore(); }
       if(T<tTi) et(c,T,tOt,'les otaries',470,150,70,ROSE); else et(c,T,tAr,`il en arrive encore${NBSP}!`,470,150,66,BLEU); }
     else if(T>=com){ /* à toi : 5 rochers, 8 otaries sur chacun */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       ligneTA(c,T,528,180,[['5',c5],['rochers',cRo]],88,{maxW:940}); ligneTA(c,T,528,280,[['8',c8],['otaries sur chacun',cOt]],84,{maxW:940});
-      ligneTA(c,T,528,380,[[`quel calcul${NBSP}?`,cQu,J]],84,{maxW:940});
-      for(let i=0;i<5;i++){ const t=c5+i*.1, x=528+(i-2)*205; if(T>=t){ rocherPd59(c,x,705,196,200,zoom(T,t,.25)); if(T>=c8) for(let j=0;j<8;j++) teteOtariePd59(c,x+((j%4)-1.5)*44,568+Math.floor(j/4)*52,21,zoom(T,c8+i*.08+j*.02,.25)); } } }
+      ligneTA(c,T,528,375,[[`quel calcul${NBSP}?`,cQu,J]],80,{maxW:940});
+      for(let i=0;i<5;i++){ const t=c5+i*.1, x=528+(i-2)*205; if(T>=t){ rocherPd59(c,x,702,180,112,zoom(T,t,.25)); if(T>=c8){ const tt=c8+i*.08; otariePd59(c,x+14,602,112,{sens:1,z:zoom(T,tt,.25),tete:.03*Math.sin(T*2+i)}); if(T>=tt+.15) ecrire(c,`×${NBSP}8`,x,458,50*Math.min(1.08,zoom(T,tt+.15,.3)),J); } } } }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,110,[['63',q],['−',q,J],['27',q],['=',q],['36',q,OK]],120);
       piegeTA(c,T,'A',130,340,['plus que toutes',`les otaries${NBSP}!`],LA,rAj,rPl+.3,{taille:84,r:44,maxW:800}); piegeTA(c,T,'C',130,580,['aucun partage'],LC,rDi,rPa+.3,{taille:88,r:44,maxW:800}); }
@@ -128,10 +132,10 @@ FILMS['choisir-operation']=function(outils){
       if(T<r36) et(c,T,rMa,'ce qui manque',680,520,70,ORANGE); else et(c,T,r36,'36 otaries',680,520,74,VERT,1); }
     else { /* ce matin 27, maintenant 63 */
       plagePd59(c,T,150,470); rocherPd59(c,528,725,1000,230);
-      MATIN.forEach(([x,y,h,s],i)=>{ const t=t27+i*.12; if(T>=t) otariePd59(c,x,y,h,{sens:s,z:zoom(T,t,.25),tete:.03*Math.sin(T*2+i)}); });
-      ARR.forEach(([x,y,h,s],i)=>{ const t=tMa+i*.25, u=Math.min(1,Math.max(0,(T-t)/.9)); if(T>=t) otariePd59(c,x+(1-u)*60,y-(1-u)*170,h,{sens:s,tete:.03*Math.sin(T*2+i)}); });
+      MATIN.forEach(([x,y,h,s],i)=>{ const t=t27+i*.06; if(T>=t) otariePd59(c,x,y,h,{sens:s,z:zoom(T,t,.25),tete:.03*Math.sin(T*2+i)}); });
+      ARR.forEach(([x,y,h,s],i)=>{ const t=tMa+i*.15, u=Math.min(1,Math.max(0,(T-t)/.9)); if(T>=t) otariePd59(c,x+(1-u)*60,y-(1-u)*170,h,{sens:s,tete:.03*Math.sin(T*2+i)}); });
       et(c,T,t27,`ce matin${NBSP}: 27`,250,215,54,BLEU); et(c,T,t63,`maintenant${NBSP}: 63`,790,215,54,VERT);
-      if(T>=tCo){ c.save(); c.setLineDash([16,12]); c.strokeStyle=J; c.lineWidth=6; c.beginPath(); c.ellipse(800,575,215,110,0,0,7); c.stroke(); c.restore(); ecrire(c,'?',800,420,120*Math.min(1.08,zoom(T,tCo,.35)),J); }
+      if(T>=tCo){ c.save(); c.setLineDash([16,12]); c.strokeStyle=J; c.lineWidth=6; c.beginPath(); c.ellipse(790,592,230,122,0,0,7); c.stroke(); c.restore(); ecrire(c,'?',790,410,120*Math.min(1.08,zoom(T,tCo,.35)),J); }
       if(T>=tCo) bandeauPd59(c,T,[['combien',tCo],['sont',tCo+.3],[`arrivées${NBSP}?`,tCo+.6]],80); }
     tab.maj(); }
 
