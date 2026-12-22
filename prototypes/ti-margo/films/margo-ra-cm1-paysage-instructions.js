@@ -194,7 +194,7 @@ FILMS['instructions']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph('il pivote sur place',rPi-.3,rPi,mr1('sur'),rPl)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:lettreT('05b-reponse','B')-r2,
       phrase:[ph(`Quelle est la 3e instruction${NBSP}?`,mq2('Quelle'),mq2('est'),mq2('la'),eTr,mq2('instruction'))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[['Tourner à gauche','tourner',2],[`Dire «${NBSP}Voilà ton repas${NBSP}!${NBSP}»`,'repas',2],['Poser le plateau','plateau',2]]),
+      choix:choixT(q2,mq2,'05-question',[['Tourner à gauche','tourner',2],[`Dire «${NBSP}Voilà ton${NBSP}repas${NBSP}!${NBSP}»`,'repas',2],['Poser le plateau','plateau',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','B'),'B !']],reponse:[ph('la 3e instruction',gTr)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
