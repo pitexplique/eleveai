@@ -56,7 +56,7 @@ function canardPd69P(c,x,y,s,sens=1){ c.save(); c.translate(x,y); c.scale(sens*s
   c.fillStyle='rgba(77,171,247,.9)'; c.fillRect(-50,-2,100,14); c.restore(); }
 /* Le LAC entre les collines ; feu = une fumée lointaine sur la colline de droite (0 → 1) */
 function lacPd69P(c,T,feu=0){ c.fillStyle='#a5d8ff'; c.fillRect(-140,-60,1340,860);
-  if(feu>0){ c.save(); c.globalAlpha=Math.min(1,feu); for(let k=0;k<6;k++){ const yy=330-k*45-((T*30)%45)+(k===5?15:0); c.fillStyle=`rgba(134,142,150,${.55-k*.07})`; c.beginPath(); c.arc(900+Math.sin(T+k)*14+k*10,yy,30+k*8,0,7); c.fill(); }
+  if(feu>0){ c.save(); c.globalAlpha=Math.min(1,feu); for(let k=0;k<6;k++){ const yy=360-k*45-((T*30)%45)+(k===5?15:0); c.fillStyle=`rgba(134,142,150,${.55-k*.07})`; c.beginPath(); c.arc(900+Math.sin(T+k)*14+k*10,yy,30+k*8,0,7); c.fill(); }
     c.fillStyle='#ff922b'; c.beginPath(); c.moveTo(870,360); c.quadraticCurveTo(890,300,902,340); c.quadraticCurveTo(914,290,934,360); c.closePath(); c.fill(); c.restore(); }
   c.fillStyle='#69a84f'; for(const [a,h,w] of [[-60,260,380],[380,200,420],[1000,240,360]]){ c.beginPath(); c.moveTo(a-w,500); c.quadraticCurveTo(a,500-h*2,a+w,500); c.closePath(); c.fill(); }
   c.fillStyle='#2f6b3a'; for(const [a,b] of [[-120,420],[-40,400],[40,430],[880,410],[960,380],[1060,400],[1120,430],[420,440],[500,430]]){ c.beginPath(); c.moveTo(a-22,b+40); c.lineTo(a,b-30); c.lineTo(a+22,b+40); c.closePath(); c.fill(); }
@@ -168,10 +168,11 @@ FILMS['durees-defi']=function(outils){
       if(T>=aH) accoladePd69P(c,x0,x0+60*ppm,520,U('1 h'),BLC,48,zoom(T,aH,.3)); if(T>=a15) accoladePd69P(c,x0+60*ppm,x0+75*ppm,520,'15',ORC,48,zoom(T,a15,.3));
       if(T>=aH2) ligneTA(c,T,520,668,[[U('1 h'),aH2,OK],[U('15 min'),a15,OK]],96); }
     else { /* l'accroche : l'avion rase le lac */
-      const v=Math.max(0,Math.min(1,(T-tVe)/2.4)), vv=v*v*(3-2*v); lacPd69P(c,T,T>=tVe-.6?Math.min(1,(T-tVe+.6)/.8)*(1-.6*Math.max(0,Math.min(1,(T-tVe-2.6)/2))):0);
-      const u=Math.max(0,Math.min(1,(T-acc-.5)/(tVe-acc-.5))), xa=-200+640*u+420*vv, ya=468-200*vv;
+      const v=Math.max(0,Math.min(1,(T-tVe)/2.4)), vv=v*v*(3-2*v); const eteint=Math.max(0,Math.min(1,(T-tVe-2.4)/2.2)), allume=T>=tVe-.6?Math.min(1,(T-tVe+.6)/.8):0; lacPd69P(c,T,allume*(1-.85*eteint));
+      if(allume>0){ const fl=allume*(1-eteint); if(fl>.02){ c.save(); for(const [fx,fh,ph] of [[868,70,0],[900,100,1.7],[934,64,3.1]]){ const hh=fh*fl*(1+.12*Math.sin(T*9+ph)); c.fillStyle='#ff6b00'; c.beginPath(); c.moveTo(fx-26*fl,430); c.quadraticCurveTo(fx-24*fl,430-hh*.6,fx+4*Math.sin(T*7+ph),430-hh); c.quadraticCurveTo(fx+26*fl,430-hh*.5,fx+26*fl,430); c.closePath(); c.fill(); c.fillStyle='#ffd43b'; c.beginPath(); c.moveTo(fx-12*fl,430); c.quadraticCurveTo(fx-10*fl,430-hh*.35,fx+2*Math.sin(T*8+ph),430-hh*.55); c.quadraticCurveTo(fx+12*fl,430-hh*.3,fx+12*fl,430); c.closePath(); c.fill(); } c.restore(); } }
+      const u=Math.max(0,Math.min(1,(T-acc-.5)/(tVe-acc-.5))), xa=-200+640*u+420*vv, ya=468-215*vv;
       for(let k=0;k<10;k++){ const d=((T*3+k*.37)%1); c.fillStyle=`rgba(255,255,255,${.8*(1-d)})`; c.beginPath(); c.arc(xa-120-d*160+Math.sin(k*7)*20,ya+30-d*40*Math.abs(Math.sin(k*3)),8+k%3*4,0,7); c.fill(); }
-      if(v>.6){ const w=Math.min(1,(v-.6)/.4); c.save(); c.strokeStyle='rgba(77,171,247,.75)'; c.lineCap='round'; c.lineWidth=12; for(let k=0;k<9;k++){ const x=xa-20+k*14, d=((T*2.2+k*.31)%1); c.beginPath(); c.moveTo(x,ya+36+d*30*w); c.lineTo(x-10,ya+36+(60+d*80)*w); c.stroke(); } c.restore(); }
+      if(v>.6){ const w=Math.min(1,(v-.6)/.4)*(1-Math.max(0,Math.min(1,(T-tVe-5.2)/.6))); if(w>0){ c.save(); c.strokeStyle='rgba(77,171,247,.8)'; c.lineCap='round'; c.lineWidth=13; for(let k=0;k<9;k++){ const x=xa-12+k*14, d=((T*2.2+k*.31)%1); c.beginPath(); c.moveTo(x,ya+36+d*20*w); c.lineTo(x-4,ya+36+(96+d*40)*w); c.stroke(); } c.restore(); } }
       avionPd69P(c,xa,ya,1.15,{coul:'#e03131',bande:'#ffd43b',T});
       for(const [x0,y0,s] of [[760,600,1,1],[860,630,.9,1],[700,680,1.1,-1]]){ const fuite=Math.max(0,xa-(x0-380)); canardPd69P(c,x0+Math.min(220,fuite*.5),y0+Math.min(40,fuite*.1),s,1); }
       if(T<tVe) et(c,T,finTitre+.08,'Tristan',Math.max(40,Math.min(1000,xa+180)),318,56,BLEU);
