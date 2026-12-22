@@ -1695,6 +1695,8 @@ export const RESSOURCES: RessourceEleveAI[] = [
      * moments, saisons), 14 de grande section (petits problèmes) et 1 PS (assembler).
      * 21/12 (GS lot 6, 32-41) : + 20 vidéos de grande section (les formes, les solides, la règle,
      * la position, gauche et droite, les flèches).
+     * 22/12 : + 4 paysages pilotes de moyenne section (compter, autant, continuer
+     * un motif, la position), gardés par Frédéric.
      */
     id: "maternelle",
     titre: "La maternelle avec Ti Margo",
