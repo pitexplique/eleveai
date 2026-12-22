@@ -47,6 +47,9 @@ function pliAs88P(c,sens,pos,dessin,{p=0,cote='droite',alpha=.72}={}){ p=Math.ma
   c.save(); c.beginPath(); c.rect(...fixe); c.clip(); dessin(c,false); c.restore();
   c.save(); c.globalAlpha=p>.5?alpha:1; if(V){ c.translate(pos,0); c.scale(k,1); c.translate(-pos,0); } else { c.translate(0,pos); c.scale(1,k); c.translate(0,-pos); }
   c.beginPath(); c.rect(...mob); c.clip(); dessin(c,p>.5); c.restore(); }
+/* LE PLI FANTÔME : la figure reste entière ; sa moitié (cote) se replie par-dessus, en orange transparent, de l'autre côté de l'axe x = ax */
+function fantomeAs88P(c,ax,dessin,{p=0,cote='droite',alpha=.8}={}){ dessin(c,false); p=Math.max(0,Math.min(1,p)); if(p<=0) return; const k=Math.cos(Math.PI*p)||1e-3;
+  c.save(); c.globalAlpha=alpha; c.translate(ax,0); c.scale(k,1); c.translate(-ax,0); c.beginPath(); if(cote==='droite') c.rect(ax,-1e4,1e4,2e4); else c.rect(-1e4,-1e4,ax+1e4,2e4); c.clip(); dessin(c,true); c.restore(); }
 const rampeAs88P=(T,t,d=1)=>Math.max(0,Math.min(1,(T-t)/d));
 const douxAs88P=u=>u*u*(3-2*u);
 
@@ -54,7 +57,7 @@ const douxAs88P=u=>u*u*(3-2*u);
    o.papier : dessiné sur une feuille (le patron) ; o.bouge : la moitié repliée, teintée */
 function taureauAs88P(c,x,y,s,{papier=false,bouge=false}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; c.lineCap='round';
   if(papier){ c.fillStyle=bouge?'#fff4e6':'#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.fillRect(-250,-232,500,452); c.strokeRect(-250,-232,500,452); }
-  for(const sg of [-1,1]){ c.fillStyle='#f1e3c6'; c.strokeStyle='#6b4f2a'; c.lineWidth=5; c.beginPath(); c.moveTo(sg*96,-112); c.quadraticCurveTo(sg*150,-122,sg*172,-200); c.quadraticCurveTo(sg*176,-150,sg*128,-90); c.closePath(); c.fill(); c.stroke(); /* corne */
+  for(const sg of [-1,1]){ c.fillStyle='#f1e3c6'; c.strokeStyle='#6b4f2a'; c.lineWidth=5; c.beginPath(); c.moveTo(sg*96,-112); c.bezierCurveTo(sg*190,-120,sg*170,-190,sg*76,-208); c.bezierCurveTo(sg*150,-172,sg*160,-130,sg*124,-90); c.closePath(); c.fill(); c.stroke(); /* corne */
     c.fillStyle='#8b4513'; c.beginPath(); c.ellipse(sg*168,-62,40,20,sg*.35,0,7); c.fill(); c.stroke(); c.fillStyle='#f4a3a3'; c.beginPath(); c.ellipse(sg*166,-62,24,10,sg*.35,0,7); c.fill(); } /* oreille */
   c.fillStyle=bouge?'#d9480f':'#a0522d'; c.strokeStyle='#5c2d12'; c.lineWidth=6; c.beginPath(); c.moveTo(-120,-118); c.quadraticCurveTo(0,-140,120,-118); c.quadraticCurveTo(140,-20,92,60); c.quadraticCurveTo(80,190,0,192); c.quadraticCurveTo(-80,190,-92,60); c.quadraticCurveTo(-140,-20,-120,-118); c.closePath(); c.fill(); c.stroke();
   c.fillStyle='#f8f9fa'; c.beginPath(); c.moveTo(0,-118); c.lineTo(28,-80); c.lineTo(0,-30); c.lineTo(-28,-80); c.closePath(); c.fill(); /* l'étoile blanche du front */
@@ -112,7 +115,7 @@ function tableAs88P(c,T){ /* le bol de papier mâché, les plumes, les pots */
 function chevaletAs88P(c,x,T){ c.strokeStyle='#5c3a1e'; c.lineWidth=12; c.lineCap='round'; c.beginPath(); c.moveTo(x-70,560); c.lineTo(x,250); c.lineTo(x+70,560); c.stroke(); c.fillStyle='#8a5a2b'; c.fillRect(x-100,470,200,16); masqueLynxAs88P(c,x,360,.82); }
 
 /* LES LETTRES F, N, T en gros traits (dessin centré en (x, y), hauteur 210 s) ; bouge = la moitié repliée, en orange */
-function lettreAs88P(c,L,x,y,s,bouge=false){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle=bouge?'rgba(247,103,7,.9)':'#212529';
+function lettreAs88P(c,L,x,y,s,bouge=false){ c.save(); c.translate(x,y); c.scale(s,s); c.fillStyle=bouge?'#ff922b':'#212529';
   if(L==='T'){ c.fillRect(-72,-105,144,38); c.fillRect(-19,-105,38,210); }
   if(L==='F'){ c.fillRect(-62,-105,38,210); c.fillRect(-62,-105,130,38); c.fillRect(-62,-19,104,36); }
   if(L==='N'){ c.fillRect(-66,-105,36,210); c.fillRect(30,-105,36,210); c.beginPath(); c.moveTo(-66,-105); c.lineTo(-24,-105); c.lineTo(66,105); c.lineTo(24,105); c.closePath(); c.fill(); }
@@ -148,7 +151,7 @@ FILMS['axe-symetrie']=function(outils){
   const tBo=mq2('boîte'), tQu2=mq2('Quelle'), tF=mq2('F'), tN=mq2('N'), tT=mq2('T');
   const tPl2=mr2('plie'), tT2=mr2('T'), tSu2=mr2('superposent'), tF2=mr2('F'), tBa=mr2('barres'), tCo2=mr2('côté'), tN2=mr2('N'), tPe=mr2('penchée'), tSe=mr2('sens');
   const tA1=mA('plie'), tA2=mA('Si'), tA3=mA('Et'), rep1=tVe-.12, rep2=tPl2-.12;
-  const XM=200, YM=292, SM=.88; /* le dragon des questions */
+  const XM=200, YM=286, SM=.88; /* le dragon des questions */
   const XL=[40,205,370], YL=300; /* les lettres F, N, T */
   const YT=380, ST=1.1; /* le masque de taureau des leçons */
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -158,23 +161,24 @@ FILMS['axe-symetrie']=function(outils){
       apprisAs88P(c,T,3,-30,580,[`le pli${NBSP}: l’axe de symétrie`],tA3,{taille:66,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* le T se plie pile ; le F et le N dépassent */
       boiteAs88P(c); const pT=T<tF2?douxAs88P(rampeAs88P(T,tPl2,1)):1-douxAs88P(rampeAs88P(T,tF2-.6,.5)), pF=T<tN2?douxAs88P(rampeAs88P(T,tF2,1)):1-douxAs88P(rampeAs88P(T,tN2-.6,.5)), pN=douxAs88P(rampeAs88P(T,tN2,1));
-      pliAs88P(c,'v',XL[2],(g,b)=>lettreAs88P(g,'T',XL[2],YL,1,b),{p:pT,cote:'gauche'}); pliAs88P(c,'v',XL[0],(g,b)=>lettreAs88P(g,'F',XL[0],YL,1,b),{p:pF,cote:'gauche'}); pliAs88P(c,'v',XL[1],(g,b)=>lettreAs88P(g,'N',XL[1],YL,1,b),{p:pN,cote:'gauche'});
+      fantomeAs88P(c,XL[2],(g,b)=>lettreAs88P(g,'T',XL[2],YL,1,b),{p:pT}); fantomeAs88P(c,XL[0],(g,b)=>lettreAs88P(g,'F',XL[0],YL,1,b),{p:pF}); fantomeAs88P(c,XL[1],(g,b)=>lettreAs88P(g,'N',XL[1],YL,1,b),{p:pN});
+      for(const [x,t] of [[XL[0],tF2],[XL[1],tN2]]) if(T>=t) axeRSA(c,x,172,x,440,{u:rampeAs88P(T,t,.4),coul:'#2b8a3e',lw:6});
       if(T>=tT2) axeRSA(c,XL[2],172,XL[2],440,{u:rampeAs88P(T,tT2,.5),coul:'#2b8a3e',lw:6});
       if(T>=tSu2) marqueFA(c,XL[2],72,true,{s:56,u:rampeAs88P(T,tSu2,.4)}); if(T>=tCo2) marqueFA(c,XL[0],72,false,{s:56,u:rampeAs88P(T,tCo2,.4)}); if(T>=tSe) marqueFA(c,XL[1],72,false,{s:56,u:rampeAs88P(T,tSe,.4)});
-      piegeTA(c,T,'A',-54,526,[`F${NBSP}: ses barres`,'d’un seul côté'],tF2,tBa,tCo2,{taille:48}); piegeTA(c,T,'B',-54,662,[`N${NBSP}: sa barre`,'part à l’envers'],tN2,tPe,tSe,{taille:48}); }
+      piegeTA(c,T,'A',-54,518,[`F${NBSP}: ses barres`,'d’un seul côté'],tF2,tBa,tCo2,{taille:48}); piegeTA(c,T,'B',-54,650,[`N${NBSP}: sa barre`,'part à l’envers'],tN2,tPe,tSe,{taille:48}); }
     else if(T>=q2){ /* la boîte : F, N, T */
       boiteAs88P(c); et(c,T,tQu2,`un axe vertical${NBSP}?`,205,62,44,ORANGE);
       for(const [L,t,x] of [['F',tF,XL[0]],['N',tN,XL[1]],['T',tT,XL[2]]]) if(T>=t) lettreAs88P(c,L,x,YL,Math.min(1.06,zoom(T,t,.3))); }
     else if(T>=rep1){ /* la ligne verticale : le pli tombe pile */
       const p=T<tAv?douxAs88P(rampeAs88P(T,tOe,1)):1-douxAs88P(rampeAs88P(T,tAv,.6)); pliAs88P(c,'v',XM,(g,b)=>dragonAs88P(g,XM,YM,SM,{bouge:b}),{p});
       axeRSA(c,XM,68,XM,480,{u:rampeAs88P(T,tVe,.5),coul:'#2b8a3e',lw:7,lueur:T>=tYe&&T<tOe?1:0}); if(T>=tAu1) marqueFA(c,440,120,true,{s:60,u:rampeAs88P(T,tAu1,.4)});
-      piegeTA(c,T,'A',-54,526,['les cornes','sur le menton'],lettreT('04b-reponse','A'),tCo1,tMe1,{taille:48}); piegeTA(c,T,'C',-54,662,['en biais, rien','ne se superpose'],tBi,tBi+.2,tSu1,{taille:48}); }
+      piegeTA(c,T,'A',-54,518,['les cornes','sur le menton'],lettreT('04b-reponse','A'),tCo1,tMe1,{taille:48}); piegeTA(c,T,'C',-54,650,['en biais, rien','ne se superpose'],tBi,tBi+.2,tSu1,{taille:48}); }
     else if(T>=q1){ /* le masque de dragon, aucune ligne */
       if(T>=tMa1) dragonAs88P(c,XM,YM,SM*Math.min(1.06,zoom(T,tMa1,.4))); et(c,T,tCm1,`l’axe de symétrie${NBSP}: ?`,205,62,46,ORANGE); }
     else if(T>=l3){ /* plié entre les yeux et la bouche : les cornes sur le menton */
       const ay=YT-5*ST, p=douxAs88P(rampeAs88P(T,tCor,1.1)); pliAs88P(c,'h',ay,(g,b)=>taureauAs88P(g,520,YT,ST,{papier:true,bouge:b}),{p,cote:'haut'});
       if(T>=tEn) axeRSA(c,230,ay,810,ay,{u:rampeAs88P(T,tEn,.5),coul:'#e03131',lw:7});
-      if(T>=tMe){ const l=Math.min(1,(T-tMe)/.4)*(T<tSp+.5?1:.5); for(const sg of [-1,1]) halo_FA(c,520+sg*172*ST,ay+(ay-(YT-200*ST)),46,l); }
+      if(T>=tMe){ const l=Math.min(1,(T-tMe)/.4)*(T<tSp+.5?1:.5); for(const sg of [-1,1]) halo_FA(c,520+sg*76*ST,ay+(ay-(YT-208*ST)),38,l); }
       et(c,T,tAt,`Attention${NBSP}!`,520,62,62,ORANGE); if(T>=tSp){ marqueFA(c,970,300,false,{s:90,u:rampeAs88P(T,tSp,.4)}); et(c,T,tSp,'ça ne se superpose pas',520,670,50,RG); }
       if(T>=tAx3) et(c,T,tAx3,'pas un axe',970,440,50,RG); }
     else if(T>=l2){ /* le pli s'allume : l'axe de symétrie */

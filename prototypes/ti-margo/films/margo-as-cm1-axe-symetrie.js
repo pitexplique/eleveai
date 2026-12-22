@@ -60,15 +60,15 @@ function zebreAs88(c,x,y,s,{reel=false,bouge=false,trait=false}={}){ c.save(); c
   c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(-26,192); c.quadraticCurveTo(0,204,26,192); c.stroke();
   c.restore(); }
 /* LE ZÈBRE ENTIER, de face (accroche) : le cou, le poitrail et les pattes, puis la tête ; (x, yBas) le bas des sabots, s */
-function zebreEntierAs88(c,x,yBas,s,T=0){ c.save(); c.translate(x,yBas); c.scale(s,s); const N='#212529'; c.lineJoin='round';
+function zebreEntierAs88(c,x,yBas,s,T=0,reel=false){ c.save(); c.translate(x,yBas); c.scale(s,s); const N='#212529'; c.lineJoin='round';
   c.fillStyle='#f8f9fa'; c.strokeStyle=N; c.lineWidth=5; for(const sg of [-1,1]){ c.beginPath(); c.roundRect(sg*62-22,-250,44,236,14); c.fill(); c.stroke(); c.fillStyle=N; c.fillRect(sg*62-22,-30,44,30); for(const k of [-210,-170,-130,-90]){ c.fillRect(sg*62-22,k,44,12); } c.fillStyle='#f8f9fa'; }
   c.beginPath(); c.ellipse(0,-300,150,96,0,0,7); c.fill(); c.stroke(); c.save(); c.clip(); c.strokeStyle=N; c.lineWidth=14; for(const k of [-120,-70,-20,30,80,130]){ c.beginPath(); c.moveTo(k,-400); c.quadraticCurveTo(k+30,-300,k,-200); c.stroke(); } c.restore();
   c.beginPath(); c.moveTo(-70,-470); c.lineTo(70,-470); c.lineTo(84,-330); c.lineTo(-84,-330); c.closePath(); c.fill(); c.stroke(); c.save(); c.clip(); c.strokeStyle=N; c.lineWidth=14; for(const k of [-450,-410,-370]){ c.beginPath(); c.moveTo(-90,k); c.quadraticCurveTo(0,k+24,90,k); c.stroke(); } c.restore();
-  zebreAs88(c,0,-640+Math.sin(T*1.2)*3,1); c.restore(); }
+  zebreAs88(c,0,-640+Math.sin(T*1.2)*3,1,{reel}); c.restore(); }
 /* LA SAVANE : ciel, herbe jaune, un acacia */
-function savaneAs88(c,yS){ c.fillStyle='#ffe8cc'; c.fillRect(-50,-50,1160,830); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(985,110,56,0,7); c.fill();
+function savaneAs88(c,yS,xa=107){ c.fillStyle='#ffe8cc'; c.fillRect(-50,-50,1160,830); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(985,110,56,0,7); c.fill();
   c.fillStyle='#e9c46a'; c.fillRect(-50,yS,1160,600); c.strokeStyle='#c9a227'; c.lineWidth=4; for(let i=0;i<30;i++){ const x=-30+i*37, y=yS+30+(i*53)%220; c.beginPath(); c.moveTo(x,y); c.lineTo(x-6,y-22); c.moveTo(x,y); c.lineTo(x+6,y-22); c.stroke(); }
-  c.fillStyle='#6b4f2a'; c.fillRect(98,yS-150,18,160); c.fillStyle='#5c940d'; c.beginPath(); c.ellipse(107,yS-160,120,34,0,0,7); c.fill(); }
+  c.fillStyle='#6b4f2a'; c.fillRect(xa-9,yS-150,18,160); c.fillStyle='#5c940d'; c.beginPath(); c.ellipse(xa,yS-160,120,34,0,0,7); c.fill(); }
 /* LE CARNET de Ti Margo et son crayon */
 function carnetAs88(c,x,y,s){ c.save(); c.translate(x,y); c.scale(s,s); c.rotate(-.12); c.fillStyle='#fff'; c.strokeStyle='#495057'; c.lineWidth=3; c.fillRect(-40,-52,80,104); c.strokeRect(-40,-52,80,104); c.strokeStyle='#868e96'; c.lineWidth=2; c.beginPath(); c.moveTo(-18,-30); c.lineTo(0,-40); c.lineTo(18,-30); c.lineTo(10,20); c.lineTo(-10,20); c.closePath(); c.stroke(); c.restore();
   c.save(); c.translate(x+40*s,y-10*s); c.rotate(.7); c.fillStyle='#fab005'; c.fillRect(-5*s,-40*s,10*s,60*s); c.fillStyle='#212529'; c.beginPath(); c.moveTo(-5*s,20*s); c.lineTo(5*s,20*s); c.lineTo(0,32*s); c.closePath(); c.fill(); c.restore(); }
@@ -114,10 +114,10 @@ FILMS['axe-symetrie']=function(outils){
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); if(T>=cH) lettreHAs88(c,528,360,Math.min(1.06,zoom(T,cH,.35)));
       et(c,T,cCo,`combien d’axes${NBSP}?`,528,610,72,VERT); }
     else if(T>=rVr){ /* un vrai zèbre : jamais exactement pareilles */
-      savaneAs88(c,520); zebreAs88(c,528,390,.98,{reel:true}); et(c,T,rVr,'un vrai zèbre',528,80,72,BLEU); if(T>=rJa) et(c,T,rJa,'jamais exactement pareilles',528,662,56,ROSE); }
+      savaneAs88(c,470,960); zebreEntierAs88(c,720,730,.72,T,true); et(c,T,rVr,'un vrai zèbre',250,92,64,BLEU); if(T>=rRa) et(c,T,rRa,'ses rayures',250,300,56,ROSE); if(T>=rJa){ et(c,T,rJa,'jamais exactement',250,410,52,ROSE); et(c,T,rJa+.3,`pareilles${NBSP}!`,250,510,56,ROSE); } }
     else if(T>=LB-.12){ /* les deux pièges */
-      ardoise(c); et(c,T,r+.1,'entre les deux yeux',528,80,66,OK); zebreAs88(c,528,300,.6); axeRSA(c,528,150,528,440,{coul:BLEU,lw:7});
-      piegeTA(c,T,'B',110,505,['un côté plus large'],LB,rLa-.3,rLa+.3,{taille:72,r:44,maxW:800}); piegeTA(c,T,'C',110,630,['oreilles sur le museau'],LC,rOr,rMu+.3,{taille:64,r:44,maxW:800}); }
+      ardoise(c); et(c,T,r+.1,'entre les deux yeux',528,80,66,OK); zebreAs88(c,528,330,.8); axeRSA(c,528,146,528,515,{coul:BLEU,lw:7});
+      piegeTA(c,T,'B',110,560,['un côté plus large'],LB,rLa-.3,rLa+.3,{taille:72,r:44,maxW:800}); piegeTA(c,T,'C',110,665,['oreilles sur le museau'],LC,rOr,rMu+.3,{taille:64,r:44,maxW:800}); }
     else if(T>=r){ /* le dessin se plie entre les yeux : pile */
       ardoise(c); const p=T<rAv?douxAs88(rampeAs88(T,rPl-.3,1)):1-douxAs88(rampeAs88(T,rAv,.5)); pliAs88(c,xA,(g,b)=>zebreAs88(g,XZ,YZ,SZ,{bouge:b}),{p}); axeRSA(c,xA,140,xA,640,{coul:BLEU,lw:9,lueur:T>=rEn&&T<rPl?1:0}); choixSurDessinRSA(c,'A',xA,672,{cote:[0,0],r:30,coul:BLEU});
       et(c,T,rEn,'entre les deux yeux',528,80,66,OK); if(T>=rSu) marqueFA(c,850,300,true,{s:90,u:rampeAs88(T,rSu,.4)}); }
