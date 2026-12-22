@@ -87,12 +87,16 @@ FILMS['temps-ordre']=function(outils){
     if(miettes>.01){ c.save(); c.globalAlpha*=Math.min(1,miettes); c.fillStyle='#d08a3c'; for(const [x,y,r] of [[-40,10,6],[-12,30,4],[26,-14,5],[50,22,7],[-62,-12,4],[8,6,3],[70,-4,4]]){ c.beginPath(); c.ellipse(x,y,r,r*.7,0,0,7); c.fill(); } c.restore(); }
     if(crepe>.01){ c.save(); c.globalAlpha*=Math.min(1,crepe); c.scale(1,.55); const A=2*PI-PI*pli, th=PI/2+.42*pli, R=150, ox=-Math.cos(th)*R*.42*pli, oy=6-Math.sin(th)*R*.42*pli, a0=th-A/2, a1=th+A/2;
       const sect=d=>{ if(A<2*PI-.01) d.moveTo(ox+Math.cos(a1)*R,oy+Math.sin(a1)*R); d.arc(ox,oy,R,a0,a1); d.closePath(); };
+      const BQ=[...Array(bouchees)].map((_,b)=>{ const a=th+(b-(bouchees-1)/2)*.66; return [ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12)]; }), RB=60;
+      if(bouchees){ c.beginPath(); c.rect(-1000,-1000,2000,2000); for(const [bx,by] of BQ){ c.moveTo(bx+RB,by); c.arc(bx,by,RB,0,2*PI); } c.clip('evenodd'); }
       c.save(); c.translate(0,16); forme(c,'#c97b2c',null,0,sect); c.restore();
       c.save(); c.beginPath(); sect(c); c.clip(); const g=c.createRadialGradient(ox,oy+R*.3,10,ox,oy,R); g.addColorStop(0,'#f7c766'); g.addColorStop(1,'#e9a443'); c.fillStyle=g; c.fillRect(-300,-300,600,600);
         c.fillStyle='rgba(176,92,20,.55)'; for(const [u,v,r] of [[.45,-.5,11],[.7,-.15,9],[.55,.35,12],[.82,.55,8],[.3,.05,8],[.62,-.85,9],[.35,.75,7],[.85,-.6,7]]){ const a=th+v*Math.min(A,PI)/2; c.beginPath(); c.ellipse(ox+Math.cos(a)*R*u,oy+Math.sin(a)*R*u,r*1.4,r,0,0,7); c.fill(); }
         if(pli>.5){ const ex=Math.cos(th+PI/2)*R, ey=Math.sin(th+PI/2)*R, nx=Math.cos(th)*14, ny=Math.sin(th)*14; c.save(); c.globalAlpha*=Math.min(1,(pli-.5)*2); c.lineCap='round'; c.strokeStyle='rgba(176,92,20,.55)'; c.lineWidth=16; c.beginPath(); c.moveTo(ox+ex+nx*1.6,oy+ey+ny*1.6); c.lineTo(ox-ex+nx*1.6,oy-ey+ny*1.6); c.stroke(); c.strokeStyle='rgba(255,240,190,.8)'; c.lineWidth=10; c.beginPath(); c.moveTo(ox+ex+nx*.4,oy+ey+ny*.4); c.lineTo(ox-ex+nx*.4,oy-ey+ny*.4); c.stroke(); c.restore(); }
-        for(let b=0;b<bouchees;b++){ const a=th+(b?.42:-.05), r=40, bx=ox+Math.cos(a)*(R+6), by=oy+Math.sin(a)*(R+6); forme(c,'#f8f9fa',null,0,ell(bx,by,r)); forme(c,null,'#b5651d',6,ell(bx,by,r)); }
-      c.restore(); forme(c,null,'#b5651d',5,sect); c.restore(); }
+              c.restore(); forme(c,null,'#b5651d',5,sect); c.restore();
+      if(bouchees&&crepe>.01){ c.save(); c.globalAlpha*=Math.min(1,crepe); c.scale(1,.55); const A=2*PI-PI*pli, th=PI/2+.42*pli, R=150, ox=-Math.cos(th)*R*.42*pli, oy=6-Math.sin(th)*R*.42*pli, a0=th-A/2, a1=th+A/2;
+        c.beginPath(); if(A<2*PI-.01) c.moveTo(ox+Math.cos(a1)*R,oy+Math.sin(a1)*R); c.arc(ox,oy,R,a0,a1); c.closePath(); c.clip();
+        for(let b=0;b<bouchees;b++){ const a=th+(b-(bouchees-1)/2)*.66; forme(c,null,'#b5651d',6,ell(ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12),60)); } c.restore(); } }
     c.restore(); }
 
   /* ---------- un panneau (une grande image) : son milieu (cx, cy), son échelle s ; quoi = 'bol', 'plaque', 'assiette' ; o = l'état du dessin ---------- */
@@ -212,7 +216,7 @@ FILMS['temps-ordre']=function(outils){
     flecheCR(c,PCX[0]+40,PCX[1]-40,Y,passe(T,tEnsR-.1,tEnsR+.6)); flecheCR(c,PCX[1]+40,PCX[2]-40,Y,passe(T,tEnfR-.1,tEnfR+.6)); pastQ1(c,T,P); }
 
   /* ---------- Q2 : trois bandes de trois assiettes ---------- */
-  const BX=112, BW=1128, BH=232, BY=[172,452,732], CW=(BW-40)/3, ETATS={entiere:{},croquee:{bouchees:2,miettes:1},vide:{crepe:0,miettes:1}};
+  const BX=112, BW=1128, BH=232, BY=[172,452,732], CW=(BW-40)/3, ETATS={entiere:{},croquee:{bouchees:3,miettes:1},vide:{crepe:0,miettes:1}};
   const BANDES=[['jaune',['croquee','vide','entiere']],['bleu',['vide','entiere','croquee']],['vert',['entiere','croquee','vide']]];
   const celCR=(i,j)=>[BX+20+j*CW,BY[i]+16,CW,BH-32];
   function bandeCR(c,i,T,{z=1,lueur=0,cel=[0,0,0],rouge=[0,0,0]}={}){ if(z<=.01) return; const [k,E]=BANDES[i], [fo,bo]=COUL_GF[k], y=BY[i];
@@ -229,8 +233,11 @@ FILMS['temps-ordre']=function(outils){
   function revientCR(c,i,j,u){ if(u<=.01) return; const [x,yy,w]=celCR(i,j), x1=x+w*.62, x2=x+w+20+w*.38, y=yy+12; c.save(); c.globalAlpha*=Math.min(1,u*1.5); c.strokeStyle='#e03131'; c.fillStyle='#e03131'; c.lineWidth=12; c.lineCap='round';
     const v=Math.min(1,u), xe=x1+(x2-x1)*v; c.beginPath(); c.moveTo(x1,y+40); c.quadraticCurveTo((x1+xe)/2,y-40,xe,y+40); c.stroke(); if(v>.6){ c.save(); c.translate(xe,y+40); c.rotate(1.05); c.beginPath(); c.moveTo(28,0); c.lineTo(-12,-20); c.lineTo(-12,20); c.closePath(); c.fill(); c.restore(); } c.restore(); }
   const coinB=i=>({type:'disque',x:BX-2,y:BY[i]+BH/2,t:0}), OPB={dirs:[PI,PI,PI],r:32,ep:6};
+  /* une petite table ronde en bois sous la grande assiette (plateau en (x, y)), posée au sol avec son ombre */
+  function tableCR(c,x,y){ forme(c,'rgba(80,50,20,.25)',null,0,ell(x,960,230,34)); forme(c,'#8a5530','#4d2c12',5,boite(x-34,y+40,68,912-y,10)); forme(c,'#a8693a','#4d2c12',5,ell(x,950,130,26));
+    forme(c,'#8a5530','#4d2c12',5,ell(x,y+30,330,118)); forme(c,'#c48552','#4d2c12',5,ell(x,y,330,118)); forme(c,null,'rgba(255,230,190,.35)',6,ell(x,y-4,290,96)); }
   function question2(c,T){ MUR(c); const zA=1-passe(T,tBande-.35,tBande+.05);
-    if(zA>.01){ c.save(); c.globalAlpha=zA; assietteCR(c,640,560,1.55,{}); c.restore(); }
+    if(zA>.01){ c.save(); c.globalAlpha=zA; tableCR(c,640,650); assietteCR(c,640,622,1.4,{}); c.restore(); }
     BANDES.forEach((_,i)=>bandeCR(c,i,T,{z:passe(T,tBande-.1+i*.2,tBande+.3+i*.2),lueur:lumGF(T,cq2[i],cq2[i]+1.05)})); if(T>=tBande) K.pastilles(c,T,1,[0,1,2].map(coinB),OPB); }
   const DG4=()=>{ const [x,y,w,h]=celCR(2,0), yb=y+h-30, X=j=>x+j*CW+w/2+30; return [[tDab4-.55,X(0)+20,yb+380,PI/2],[tDab4-.1,X(0),yb,PI/2],[tEns4-.4,X(0),yb,PI/2],[tEns4+.1,X(1),yb,PI/2],[tEnf4-.4,X(1),yb,PI/2],[tEnf4+.1,X(2),yb,PI/2],[tVide4+.5,X(2),yb,PI/2],[tVide4+1.1,X(2)+20,yb+400,PI/2]]; };
   function reponse2(c,T){ MUR(c);
