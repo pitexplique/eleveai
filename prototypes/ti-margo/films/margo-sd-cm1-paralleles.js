@@ -69,6 +69,11 @@ function flecheSd78(c,x,y1,y2,u=1){ if(u<=0) return; u=Math.min(1,u); const m=(y
   if(u>=1){ c.beginPath(); c.moveTo(x-13,y1+28); c.lineTo(x,y1+12); c.lineTo(x+13,y1+28); c.moveTo(x-13,y2-28); c.lineTo(x,y2-12); c.lineTo(x+13,y2-28); c.stroke(); } }
 /* L'EAU du lac vue d'en haut, de y0 à y1, avec des vaguelettes */
 function lacHautSd78(c,y0,y1){ c.fillStyle='#1c7ed6'; c.fillRect(-50,y0,1160,y1-y0); c.strokeStyle='rgba(255,255,255,.22)'; c.lineWidth=3; for(let i=0;i<26;i++){ const x=(i*211)%1050, y=y0+20+(i*67)%(y1-y0-40); c.beginPath(); c.arc(x,y,14,Math.PI*1.15,Math.PI*1.85); c.stroke(); } }
+/* La même ligne que ligneTA, SANS rebond du zoom (deux mots longs ne se collent plus quand ils paraissent ensemble) ; et le bandeau qui s'en sert */
+function ligneSRSd78(c,T,cx,y,parts,taille=90,{maxW=1000}={}){ c.save(); c.font=`800 ${taille}px "Segoe UI"`; let esp=taille*.32;
+  let L=parts.map(([s])=>c.measureText(s).width), W=L.reduce((a,b)=>a+b,0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; esp*=k; W*=k; L=L.map(l=>l*k);
+  let x=cx-W/2; parts.forEach(([s,t,coul],i)=>{ if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1,zoom(T,t,.35)),coul||CRAIE.blanc); x+=L[i]+esp; }); c.restore(); }
+function bandeauSRSd78(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); ligneSRSd78(c,T,528,81,parts,taille,{maxW:800}); }
 
 FILMS['paralleles']=function(outils){
   const NBSP='\u00a0';
@@ -123,7 +128,7 @@ FILMS['paralleles']=function(outils){
       margoSd78(c,170,690,1.05,{maillot:'#fd7e14'});
       if(T>=cTr) ecrire(c,'?',600,580,150*Math.min(1.08,zoom(T,cTr,.35)),JA); }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,120,[['40',q,OK],['cm',q,OK],['partout',q,OK]],110);
+      ardoise(c); ligneSRSd78(c,T,528,120,[['40',q,OK],['cm',q,OK],['partout',q,OK]],110);
       piegeTA(c,T,'A',110,340,['même très longues,','jamais'],LA,rCr,rTo+.3,{taille:84,r:44,maxW:820});
       piegeTA(c,T,'B',110,580,['penchées ou pas'],LB,rRg,rRi+.3,{taille:84,r:44,maxW:820}); }
     else if(T>=r){ /* toujours 40 cm : parallèles, elles filent sans fin */
@@ -132,7 +137,7 @@ FILMS['paralleles']=function(outils){
       for(const x of [250,530,810]) flecheSd78(c,x,YA,YB);
       for(const x of [250,530,810]) ecrire(c,`40${NBSP}cm`,x+108,370,54,JA);
       et(c,T,rPa,'parallèles',270,545,58,VERT,1); et(c,T,rJa,'elles ne se croisent jamais',500,662,50,ROSE);
-      bandeauSd78(c,T,[['toujours',rRe],['40',r40],['cm',rCm]],96); }
+      bandeauSRSd78(c,T,[['toujours',rRe],['40',r40],['cm',rCm]],96); }
     else { /* la question : deux traces, 40 cm partout */
       traces(c,T,860);
       flecheSd78(c,250,YA,YB,lu(T,q40,.5)); flecheSd78(c,530,YA,YB,lu(T,qPa,.5)); flecheSd78(c,810,YA,YB,lu(T,qPa+.3,.5));
@@ -141,7 +146,7 @@ FILMS['paralleles']=function(outils){
       if(T>=qPa+.3) ecrire(c,`40${NBSP}cm`,918,370,54*Math.min(1.08,zoom(T,qPa+.3,.35)),JA);
       cygneSd78(c,880,650,.85,{sens:-1,T});
       if(T>=qLo) ecrire(c,'plus loin ?',300,600,70*Math.min(1.08,zoom(T,qLo,.35)),'#fff');
-      bandeauSd78(c,T,[['écart',mq("L'écart")],[':',mq("L'écart")],['40',q40],['cm',qCm]],96); }
+      bandeauSRSd78(c,T,[['écart',mq("L'écart")],[':',mq("L'écart")],['40',q40],['cm',qCm]],96); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
