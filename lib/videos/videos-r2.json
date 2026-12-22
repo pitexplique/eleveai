@@ -33117,5 +33117,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple"
+ },
+ "margo-fi-cm1-triangles": {
+  "fichier": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-paysage-miniature.vignette.webp",
+  "titre": "Les ailes de la fabricante de deltaplanes : nommer un triangle — Ti Margo — épisode 93 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple"
+ },
+ "margo-fi-cm1-triangles-short": {
+  "fichier": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-short.mp4",
+  "poster": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-short-miniature.vignette.webp",
+  "titre": "La dent du requin : nommer un triangle — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple"
+ },
+ "margo-fi-cm1-quadrilateres": {
+  "fichier": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-paysage-miniature.vignette.webp",
+  "titre": "Les puzzles du fabricant de puzzles : nommer un quadrilatère — Ti Margo — épisode 94 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple"
+ },
+ "margo-fi-cm1-quadrilateres-short": {
+  "fichier": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-short.mp4",
+  "poster": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-short-miniature.vignette.webp",
+  "titre": "La pie et les cartes : nommer un quadrilatère — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple"
+ },
+ "margo-fi-cm1-cercle": {
+  "fichier": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-paysage-miniature.vignette.webp",
+  "titre": "La fabricante de tambours : centre, rayon, diamètre — Ti Margo — épisode 95 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple"
+ },
+ "margo-fi-cm1-cercle-short": {
+  "fichier": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-short.mp4",
+  "poster": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-short-miniature.vignette.webp",
+  "titre": "Le béluga et les bulles : centre, rayon, diamètre — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple"
+ },
+ "margo-fi-cm1-proprietes-figures": {
+  "fichier": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-paysage-miniature.vignette.webp",
+  "titre": "Les timbres du dessinateur de timbres : propriétés des figures — Ti Margo — épisode 96 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple"
+ },
+ "margo-fi-cm1-proprietes-figures-short": {
+  "fichier": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-short.mp4",
+  "poster": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-short-miniature.vignette.webp",
+  "titre": "Attention, émeus ! : propriétés des figures — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple"
+ },
+ "margo-fi-cm1-construire-figure": {
+  "fichier": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-paysage-miniature.vignette.webp",
+  "titre": "Les dessins de l'artiste des plages : construire une figure — Ti Margo — épisode 97 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple"
+ },
+ "margo-fi-cm1-construire-figure-short": {
+  "fichier": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-short.mp4",
+  "poster": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-short-miniature.vignette.webp",
+  "titre": "La cabane de la tortue : construire une figure — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple"
+ },
+ "margo-fi-cm1-codage": {
+  "fichier": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-paysage-miniature.vignette.webp",
+  "titre": "Les pièces du technicien 3D : lire le codage d'une figure — Ti Margo — épisode 98 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple"
+ },
+ "margo-fi-cm1-codage-short": {
+  "fichier": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-short.mp4",
+  "poster": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-short-miniature.vignette.webp",
+  "titre": "Le blason de l'équipe : lire le codage d'une figure — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple"
+ },
+ "margo-fi-cm1-cercle-disque": {
+  "fichier": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-paysage-miniature.vignette.webp",
+  "titre": "Les colliers émetteurs des loups : cercle et disque — Ti Margo — épisode 99 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple"
+ },
+ "margo-fi-cm1-cercle-disque-short": {
+  "fichier": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-short.mp4",
+  "poster": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-short-miniature.vignette.webp",
+  "titre": "Le poisson archer : cercle et disque — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple"
+ },
+ "margo-fi-cm1-figures-defi": {
+  "fichier": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-paysage.mp4",
+  "poster": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-paysage-miniature.vignette.webp",
+  "titre": "Les énigmes du jeu d'évasion : défi sur les figures — Ti Margo — épisode 100 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
+ },
+ "margo-fi-cm1-figures-defi-short": {
+  "fichier": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-short.mp4",
+  "poster": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-short-miniature.png",
+  "vignette": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-short-miniature.vignette.webp",
+  "titre": "Le tangram : défi sur les figures — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple"
  }
 }

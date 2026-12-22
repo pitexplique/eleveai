@@ -14455,5 +14455,205 @@
       450
     ],
     "ceinture": "blanche"
+  },
+  "margo-fi-cm1-triangles-short": {
+    "question": [
+      "La dent : 4 cm,",
+      "4 cm et 4 cm"
+    ],
+    "accroche": "QUEL TRIANGLE ?",
+    "calcul": [
+      [
+        "Équilatéral ?",
+        "jaune",
+        85
+      ],
+      [
+        "Rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "Quelconque ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-quadrilateres-short": {
+    "question": [
+      "Le carreau : 4 côtés égaux,",
+      "aucun angle droit"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "Un carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un losange ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un rectangle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-cercle-short": {
+    "question": [
+      "Diamètre de l'anneau :",
+      "60 cm"
+    ],
+    "accroche": "ET LE RAYON ?",
+    "calcul": [
+      [
+        "60 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "120 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "30 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-proprietes-figures-short": {
+    "question": [
+      "4 côtés égaux,",
+      "4 angles droits"
+    ],
+    "accroche": "LE NOM PRÉCIS ?",
+    "calcul": [
+      [
+        "Un rectangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un triangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un carré ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-construire-figure-short": {
+    "question": [
+      "Un carré de 40 cm :",
+      "le premier côté est tracé"
+    ],
+    "accroche": "ET ENSUITE ?",
+    "calcul": [
+      [
+        "Un angle droit à chaque bout ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un cercle à chaque bout ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un deuxième côté plus long ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-codage-short": {
+    "question": [
+      "4 côtés codés pareil,",
+      "aucun angle droit codé"
+    ],
+    "accroche": "À COUP SÛR ?",
+    "calcul": [
+      [
+        "Un carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un losange ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un rectangle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-cercle-disque-short": {
+    "question": [
+      "Jet : 2 m de rayon,",
+      "moustique à 3 m"
+    ],
+    "accroche": "PEUT-IL L'ATTEINDRE ?",
+    "calcul": [
+      [
+        "Oui, il est dans le disque ?",
+        "jaune",
+        85
+      ],
+      [
+        "Non, il est hors du disque ?",
+        "jaune",
+        85
+      ],
+      [
+        "Oui, il est sur le cercle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fi-cm1-figures-defi-short": {
+    "question": [
+      "Deux triangles rectangles",
+      "isocèles, collés"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "Un carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un losange sans angle droit ?",
+        "jaune",
+        85
+      ],
+      [
+        "Un triangle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

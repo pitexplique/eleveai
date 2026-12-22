@@ -206296,6 +206296,1164 @@
         "jeux-defis",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-fi-cm1-triangles",
+      "pas_avant": "2028-11-20",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_triangle",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-paysage-miniature.png",
+      "titre": "Les ailes de la fabricante de deltaplanes : nommer un triangle — Ti Margo — épisode 93 · Maths CM1",
+      "accroche": "Lison fabrique des deltaplanes, ces grandes ailes qui planent sans moteur, comme la buse au-dessus de la colline. Et ses ailes sont faites… de triangles !\n\nDans cette vidéo :\n• deux côtés égaux : le triangle est isocèle (mêmes petits traits, même longueur)\n• trois côtés égaux : il est équilatéral\n• un angle droit, codé par un petit carré : il est rectangle ; et si rien de tout ça, il est quelconque\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple\n\n🦎 Épisode 93 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ailes de la fabricante de deltaplanes"
+        ],
+        [
+          "00:12",
+          "Deux côtés égaux : isocèle"
+        ],
+        [
+          "00:23",
+          "Trois côtés égaux : équilatéral"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "triangle isocèle",
+        "triangle équilatéral",
+        "triangle rectangle",
+        "triangle quelconque",
+        "codage",
+        "fabricante de deltaplanes",
+        "deltaplane",
+        "buse",
+        "dent de requin",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Une aile en triangle : un côté de 5 m, un autre de 5 m, et le dernier de 8 m. Aucun angle droit. Quel est ce triangle ?",
+          "choix": [
+            "Équilatéral",
+            "Isocèle",
+            "Rectangle"
+          ],
+          "reponse": 1,
+          "explication": "Deux côtés égaux, 5 m et 5 m : il est isocèle ! Pour être équilatéral, il faudrait trois côtés égaux, mais 8 est différent. Et sans angle droit, il n'est pas rectangle."
+        },
+        {
+          "t": "01:28",
+          "question": "Un renfort en triangle : des côtés de 3 m, 4 m et 5 m, et un petit carré dans un coin. Quel est ce triangle ?",
+          "choix": [
+            "Isocèle",
+            "Équilatéral",
+            "Rectangle"
+          ],
+          "reponse": 2,
+          "explication": "Le petit carré code un angle droit : c'est un triangle rectangle ! Ses trois côtés sont différents : il n'est ni isocèle, ni équilatéral."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-triangles-short",
+      "pas_avant": "2028-11-20",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_triangle",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-triangles",
+      "fichier": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-short.mp4",
+      "miniature": "cm1/maths/ti-margo/93-cm1-triangles/eleveai-maths-margo-fi-cm1-triangles-short-miniature.png",
+      "titre": "La dent du requin : nommer un triangle — CM1 #Shorts",
+      "accroche": "J'ai trouvé une dent de requin fossile, très, très vieille ! Et on dirait un triangle.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un triangle de 6 cm, 6 cm et 2 cm. Comment s'appelle-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_triangle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "triangle isocèle",
+        "triangle équilatéral",
+        "triangle rectangle",
+        "triangle quelconque",
+        "codage",
+        "fabricante de deltaplanes",
+        "deltaplane",
+        "buse",
+        "dent de requin",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai trouvé une dent de requin fossile, très, très vieille ! Et on dirait un triangle. La dent, dessinée en triangle : 4 cm, 4 cm, et encore 4 cm. Quel est le nom le plus précis de ce triangle ?",
+          "choix": [
+            "Équilatéral",
+            "Rectangle",
+            "Quelconque"
+          ],
+          "reponse": 0,
+          "explication": "Trois côtés égaux : il est équilatéral ! Il n'a pas d'angle droit, donc il n'est pas rectangle. Et il n'est pas quelconque : ses trois côtés sont pareils."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-quadrilateres",
+      "pas_avant": "2028-11-21",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_quadrilatere",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-paysage-miniature.png",
+      "titre": "Les puzzles du fabricant de puzzles : nommer un quadrilatère — Ti Margo — épisode 94 · Maths CM1",
+      "accroche": "Rémi fabrique des puzzles en bois. Le dernier représente un pangolin, et chaque écaille est une figure à quatre côtés : un quadrilatère !\n\nDans cette vidéo :\n• quatre angles droits : c'est un rectangle, ses côtés opposés ont la même longueur\n• quatre côtés égaux : c'est un losange, pas besoin d'angles droits\n• les deux à la fois : c'est un carré ; et une figure penchée garde son nom\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple\n\n🦎 Épisode 94 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les puzzles du fabricant de puzzles"
+        ],
+        [
+          "00:12",
+          "Quatre angles droits : rectangle"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrilatère",
+        "rectangle",
+        "losange",
+        "carré",
+        "angle droit",
+        "fabricant de puzzles",
+        "puzzle en bois",
+        "pangolin",
+        "pie",
+        "cartes",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Une pièce de puzzle penchée a quatre angles droits, et des côtés de 8 cm, 5 cm, 8 cm et 5 cm. Quel est son nom le plus précis ?",
+          "choix": [
+            "Un carré",
+            "Un losange",
+            "Un rectangle"
+          ],
+          "reponse": 2,
+          "explication": "Quatre angles droits : c'est un rectangle, même penché ! Pour un carré ou un losange, il faudrait quatre côtés égaux. Et ici, 8 et 5 sont différents."
+        },
+        {
+          "t": "01:19",
+          "question": "Une pièce à quatre côtés de 3 cm, 5 cm, 6 cm et 4 cm, sans aucun angle droit. Qu'est-ce que c'est ?",
+          "choix": [
+            "Un quadrilatère quelconque",
+            "Un losange",
+            "Un rectangle"
+          ],
+          "reponse": 0,
+          "explication": "Quatre côtés tous différents, et aucun angle droit : c'est un quadrilatère quelconque ! Un losange a quatre côtés égaux. Et un rectangle, quatre angles droits."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-quadrilateres-short",
+      "pas_avant": "2028-11-21",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_quadrilatere",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-quadrilateres",
+      "fichier": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-short.mp4",
+      "miniature": "cm1/maths/ti-margo/94-cm1-quadrilateres/eleveai-maths-margo-fi-cm1-quadrilateres-short-miniature.png",
+      "titre": "La pie et les cartes : nommer un quadrilatère — CM1 #Shorts",
+      "accroche": "La pie a volé mes cartes ! Elle adore celle-ci, avec son drôle de symbole rouge : le carreau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : j'ai quatre côtés égaux et quatre angles droits. Qui suis-je ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_quadrilatere&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "quadrilatère",
+        "rectangle",
+        "losange",
+        "carré",
+        "angle droit",
+        "fabricant de puzzles",
+        "puzzle en bois",
+        "pangolin",
+        "pie",
+        "cartes",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "La pie a volé mes cartes ! Elle adore celle-ci, avec son drôle de symbole rouge : le carreau. Le symbole du carreau : quatre côtés égaux, codés par le même petit trait, et aucun angle droit. Quelle est cette figure ?",
+          "choix": [
+            "Un carré",
+            "Un losange",
+            "Un rectangle"
+          ],
+          "reponse": 1,
+          "explication": "Quatre côtés égaux, sans angle droit : c'est un losange ! Un carré et un rectangle ont des angles droits."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-cercle",
+      "pas_avant": "2028-11-22",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_cercle",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-paysage-miniature.png",
+      "titre": "La fabricante de tambours : centre, rayon, diamètre — Ti Margo — épisode 95 · Maths CM1",
+      "accroche": "Zoé fabrique des tambours. Elle tend une peau bien ronde sur un cadre bien rond. Et pour que ça sonne juste, le rond doit être parfait !\n\nDans cette vidéo :\n• le bord, cette ligne ronde, c'est le cercle ; tout le dedans, c'est le disque\n• le rayon va du centre au bord : tous les rayons ont la même longueur\n• le diamètre va d'un bord à l'autre en passant par le centre : il vaut deux rayons\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple\n\n🦎 Épisode 95 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La fabricante de tambours"
+        ],
+        [
+          "00:13",
+          "Le cercle et le disque"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "disque",
+        "centre",
+        "rayon",
+        "diamètre",
+        "fabricante de tambours",
+        "tambour",
+        "chien",
+        "béluga",
+        "anneau de bulles",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Sur un tambour, un segment part du centre O et s'arrête au point M, sur le bord. Comment s'appelle-t-il ?",
+          "choix": [
+            "Un rayon",
+            "Un diamètre",
+            "Le centre"
+          ],
+          "reponse": 0,
+          "explication": "Du centre jusqu'au bord : c'est un rayon ! Un diamètre va d'un bord à l'autre. Et le centre, c'est seulement le point du milieu."
+        },
+        {
+          "t": "01:20",
+          "question": "Le rayon de ce grand tambour mesure 20 cm. Combien mesure son diamètre ?",
+          "choix": [
+            "10 cm",
+            "40 cm",
+            "20 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le diamètre, c'est deux rayons : 2 × 20 = 40, donc 40 cm ! A prend la moitié, à l'envers. Et C donne le rayon."
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-cercle-short",
+      "pas_avant": "2028-11-22",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_cercle",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-cercle",
+      "fichier": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-short.mp4",
+      "miniature": "cm1/maths/ti-margo/95-cm1-cercle/eleveai-maths-margo-fi-cm1-cercle-short-miniature.png",
+      "titre": "Le béluga et les bulles : centre, rayon, diamètre — CM1 #Shorts",
+      "accroche": "Regarde le béluga : il souffle des anneaux de bulles, bien ronds, puis il joue avec !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un rayon de 9 cm. Quel est le diamètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_cercle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "cercle",
+        "disque",
+        "centre",
+        "rayon",
+        "diamètre",
+        "fabricante de tambours",
+        "tambour",
+        "chien",
+        "béluga",
+        "anneau de bulles",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Regarde le béluga : il souffle des anneaux de bulles, bien ronds, puis il joue avec ! Un anneau de bulles : un trait va d'un bord à l'autre en passant par le centre, c'est le diamètre, 60 cm. Combien mesure son rayon ?",
+          "choix": [
+            "60 cm",
+            "120 cm",
+            "30 cm"
+          ],
+          "reponse": 2,
+          "explication": "Le rayon, c'est la moitié du diamètre : 60 ÷ 2 = 30, donc 30 cm ! A donne le diamètre. Et B multiplie par deux, au lieu de diviser."
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-proprietes-figures",
+      "pas_avant": "2028-11-23",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_propriete",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-paysage-miniature.png",
+      "titre": "Les timbres du dessinateur de timbres : propriétés des figures — Ti Margo — épisode 96 · Maths CM1",
+      "accroche": "Arthur dessine des timbres : des oiseaux, des fleurs, des bateaux… en tout petit ! Et ses timbres ne sont pas toujours rectangulaires.\n\nDans cette vidéo :\n• un rectangle a quatre angles droits, et ses côtés opposés sont égaux\n• un losange a quatre côtés égaux : je mesure un côté, je connais les quatre\n• un carré a les angles droits du rectangle et les côtés égaux du losange\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple\n\n🦎 Épisode 96 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les timbres du dessinateur de timbres"
+        ],
+        [
+          "00:13",
+          "Le rectangle : côtés opposés égaux"
+        ],
+        [
+          "00:24",
+          "Le losange : quatre côtés égaux"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "propriétés des figures",
+        "rectangle",
+        "losange",
+        "carré",
+        "côtés opposés",
+        "dessinateur de timbres",
+        "timbre",
+        "martin-pêcheur",
+        "émeu",
+        "panneau",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Pour un rectangle, quelle phrase est toujours vraie ?",
+          "choix": [
+            "Ses 4 côtés sont égaux",
+            "Il a 4 angles droits",
+            "Il a un seul angle droit"
+          ],
+          "reponse": 1,
+          "explication": "Un rectangle a toujours quatre angles droits, un à chaque coin ! Quatre côtés égaux, c'est seulement s'il est carré. Et C n'a regardé qu'un seul coin."
+        },
+        {
+          "t": "01:19",
+          "question": "Un timbre en losange : un côté mesure 3 cm. Arthur trace un bord doré sur les quatre côtés. Quelle longueur de doré ?",
+          "choix": [
+            "12 cm",
+            "3 cm",
+            "6 cm"
+          ],
+          "reponse": 0,
+          "explication": "Les quatre côtés sont égaux : 4 × 3 = 12, donc 12 cm ! B ne dore qu'un côté. Et C n'en dore que deux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-proprietes-figures-short",
+      "pas_avant": "2028-11-23",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_propriete",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-proprietes-figures",
+      "fichier": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-short.mp4",
+      "miniature": "cm1/maths/ti-margo/96-cm1-proprietes-figures/eleveai-maths-margo-fi-cm1-proprietes-figures-short-miniature.png",
+      "titre": "Attention, émeus ! : propriétés des figures — CM1 #Shorts",
+      "accroche": "En Australie, ce panneau prévient les voitures : attention, des émeus traversent ! Regarde bien sa forme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans un rectangle, un côté mesure 7 cm. Et celui d'en face ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "propriétés des figures",
+        "rectangle",
+        "losange",
+        "carré",
+        "côtés opposés",
+        "dessinateur de timbres",
+        "timbre",
+        "martin-pêcheur",
+        "émeu",
+        "panneau",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "En Australie, ce panneau prévient les voitures : attention, des émeus traversent ! Regarde bien sa forme. Le panneau, posé sur la pointe : quatre côtés égaux et quatre angles droits. Quel est son nom le plus précis ?",
+          "choix": [
+            "Un rectangle",
+            "Un triangle",
+            "Un carré"
+          ],
+          "reponse": 2,
+          "explication": "Je le tourne dans ma tête : c'est un carré, posé sur la pointe ! Rectangle n'est pas le nom le plus précis, car tous ses côtés sont égaux. Et un triangle n'a que trois côtés."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-construire-figure",
+      "pas_avant": "2028-11-24",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_construire",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-paysage-miniature.png",
+      "titre": "Les dessins de l'artiste des plages : construire une figure — Ti Margo — épisode 97 · Maths CM1",
+      "accroche": "Maya dessine sur le sable, avec un râteau. Ses dessins sont si grands qu'on les voit d'un avion ! Et la mer les efface à la marée haute : pas de temps à perdre !\n\nDans cette vidéo :\n• d'abord un croquis, avec les longueurs et les angles droits\n• pour un cercle : un piquet au centre et une corde bien tendue, la corde est le rayon\n• pour un carré : un côté, un angle droit à chaque bout, la même longueur partout, puis on ferme\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple\n\n🦎 Épisode 97 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dessins de l'artiste des plages"
+        ],
+        [
+          "00:16",
+          "Un croquis avec les mesures"
+        ],
+        [
+          "00:26",
+          "Un piquet et une corde : le cercle"
+        ],
+        [
+          "00:37",
+          "Un carré, étape par étape"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "construire une figure",
+        "croquis",
+        "équerre",
+        "compas",
+        "programme de construction",
+        "artiste des plages",
+        "dessin sur le sable",
+        "bernard-l'ermite",
+        "tortue",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Maya veut tracer sur le sable un cercle de 3 m de rayon. De quoi a-t-elle besoin ?",
+          "choix": [
+            "Une grande équerre",
+            "Une longue planche droite",
+            "Un piquet et une corde"
+          ],
+          "reponse": 2,
+          "explication": "Le piquet au centre, la corde de 3 m pour le rayon : elle n'a plus qu'à tourner ! L'équerre sert aux angles droits. Et la planche, aux lignes droites."
+        },
+        {
+          "t": "01:29",
+          "question": "Trace un angle droit. Place un point à 4 m sur un côté, et un autre à 5 m sur l'autre côté. Relie ces deux points. Quelle figure obtiens-tu ?",
+          "choix": [
+            "Un triangle équilatéral",
+            "Un triangle rectangle",
+            "Un rectangle"
+          ],
+          "reponse": 1,
+          "explication": "Trois côtés et un angle droit : c'est un triangle rectangle ! Il n'est pas équilatéral : 4 et 5 sont différents. Et un rectangle a quatre côtés, pas trois."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-construire-figure-short",
+      "pas_avant": "2028-11-24",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_construire",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-construire-figure",
+      "fichier": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-short.mp4",
+      "miniature": "cm1/maths/ti-margo/97-cm1-construire-figure/eleveai-maths-margo-fi-cm1-construire-figure-short-miniature.png",
+      "titre": "La cabane de la tortue : construire une figure — CM1 #Shorts",
+      "accroche": "Je construis une cabane pour ma tortue ! Le sol sera un carré de 40 cm de côté.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trace 3 cm. Un angle droit à chaque bout. Monte de 5 cm. Relie. Quelle figure obtiens-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "construire une figure",
+        "croquis",
+        "équerre",
+        "compas",
+        "programme de construction",
+        "artiste des plages",
+        "dessin sur le sable",
+        "bernard-l'ermite",
+        "tortue",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je construis une cabane pour ma tortue ! Le sol sera un carré de 40 cm de côté. Pour le sol carré de la cabane, j'ai tracé le premier côté : 40 cm. Que dois-je tracer ensuite ?",
+          "choix": [
+            "Un angle droit à chaque bout",
+            "Un cercle à chaque bout",
+            "Un deuxième côté plus long"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a quatre angles droits : je pose l'équerre à chaque bout ! B trace des ronds : un carré n'en a pas besoin. Et C oublie que les côtés d'un carré sont tous égaux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-codage",
+      "pas_avant": "2028-11-25",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_codage",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-paysage-miniature.png",
+      "titre": "Les pièces du technicien 3D : lire le codage d'une figure — Ti Margo — épisode 98 · Maths CM1",
+      "accroche": "Antonin travaille avec des imprimantes 3D : elles fabriquent des objets couche par couche. Le furet lui vole une pièce ? Pas grave, il en imprime une autre ! Mais il faut d'abord lire le plan.\n\nDans cette vidéo :\n• un petit carré dans un coin veut dire : angle droit\n• des petits traits sur les côtés : mêmes traits, même longueur\n• si le dessin est de travers, je crois le code, pas mes yeux\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple\n\n🦎 Épisode 98 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pièces du technicien 3D"
+        ],
+        [
+          "00:17",
+          "Le petit carré : angle droit"
+        ],
+        [
+          "00:27",
+          "Mêmes traits, même longueur"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "codage",
+        "angle droit",
+        "petit carré",
+        "petits traits",
+        "même longueur",
+        "technicien en impression 3D",
+        "imprimante 3D",
+        "furet",
+        "blason",
+        "bouc",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Sur le plan d'une pièce, un petit carré est dessiné dans le coin E. Que veut dire ce code ?",
+          "choix": [
+            "Un angle droit",
+            "Deux côtés égaux",
+            "Une pièce carrée"
+          ],
+          "reponse": 0,
+          "explication": "Le petit carré code un angle droit, en E ! Pour des côtés égaux, il y aurait des petits traits. Et ce code parle d'un seul coin, pas de toute la pièce."
+        },
+        {
+          "t": "01:29",
+          "question": "Une pièce RSUV : [RS] et [UV] portent un petit trait, [SU] en porte deux. RS mesure 7 cm et SU mesure 9 cm. Combien mesure UV ?",
+          "choix": [
+            "9 cm",
+            "14 cm",
+            "7 cm"
+          ],
+          "reponse": 2,
+          "explication": "RS et UV portent le même code, un seul trait : ils ont la même longueur, 7 cm ! A lit le côté qui a deux traits. Et B additionne les deux côtés : 7 + 7."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-codage-short",
+      "pas_avant": "2028-11-25",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_codage",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-codage",
+      "fichier": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-short.mp4",
+      "miniature": "cm1/maths/ti-margo/98-cm1-codage/eleveai-maths-margo-fi-cm1-codage-short-miniature.png",
+      "titre": "Le blason de l'équipe : lire le codage d'une figure — CM1 #Shorts",
+      "accroche": "Voici le blason de mon équipe, dessiné par moi ! Il est un peu de travers, mais j'ai mis tous les codes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel code faut-il ajouter pour en faire un carré ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_codage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "codage",
+        "angle droit",
+        "petit carré",
+        "petits traits",
+        "même longueur",
+        "technicien en impression 3D",
+        "imprimante 3D",
+        "furet",
+        "blason",
+        "bouc",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Voici le blason de mon équipe, dessiné par moi ! Il est un peu de travers, mais j'ai mis tous les codes. Le blason a quatre côtés, tous codés par le même petit trait, et aucun angle droit n'est codé. Quel nom peux-tu lui donner à coup sûr ?",
+          "choix": [
+            "Un carré",
+            "Un losange",
+            "Un rectangle"
+          ],
+          "reponse": 1,
+          "explication": "Quatre côtés égaux : c'est sûr, c'est un losange ! Pour un carré ou un rectangle, il faudrait coder les angles droits. Je crois le code, pas mes yeux !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-cercle-disque",
+      "pas_avant": "2028-11-26",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "cercle_ensemble_points",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-paysage-miniature.png",
+      "titre": "Les colliers émetteurs des loups : cercle et disque — Ti Margo — épisode 99 · Maths CM1",
+      "accroche": "Livia étudie les loups. Quelques-uns portent un collier émetteur. Son antenne capte leur signal… mais seulement jusqu'à une certaine distance.\n\nDans cette vidéo :\n• le cercle, c'est tous les points à la même distance du centre : cette distance, c'est le rayon\n• le disque, c'est le cercle et tout le dedans\n• je compare la distance au rayon : égale, sur le cercle ; plus petite, dedans ; plus grande, dehors\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple\n\n🦎 Épisode 99 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colliers émetteurs des loups"
+        ],
+        [
+          "00:13",
+          "Tous les points à 8 km"
+        ],
+        [
+          "00:26",
+          "Le cercle : la même distance"
+        ],
+        [
+          "00:36",
+          "Le disque : 8 km ou moins"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "disque",
+        "rayon",
+        "distance",
+        "ensemble de points",
+        "spécialiste des loups",
+        "collier émetteur",
+        "loup",
+        "poisson archer",
+        "mangrove",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "L'antenne est au centre O, et le rayon du cercle est de 8 km. Quel loup est exactement sur le cercle ?",
+          "choix": [
+            "Brume, à 5 km",
+            "Orage, à 10 km",
+            "Givre, à 8 km"
+          ],
+          "reponse": 2,
+          "explication": "Givre est à 8 km, juste la longueur du rayon : il est sur le cercle ! Brume est plus près : à l'intérieur. Et Orage est plus loin : à l'extérieur."
+        },
+        {
+          "t": "01:30",
+          "question": "Le rayon est toujours de 8 km. Une louve, Neige, est à 6 km de l'antenne. Où est-elle ?",
+          "choix": [
+            "Dans le disque",
+            "Sur le cercle",
+            "Hors du disque"
+          ],
+          "reponse": 0,
+          "explication": "6 km, c'est moins que 8 km : Neige est dans le disque, Livia l'entend ! Pour être sur le cercle, il faudrait 8 km tout juste. Et dehors, plus de 8 km."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-cercle-disque-short",
+      "pas_avant": "2028-11-26",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "cercle_ensemble_points",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-cercle-disque",
+      "fichier": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-short.mp4",
+      "miniature": "cm1/maths/ti-margo/99-cm1-cercle-disque/eleveai-maths-margo-fi-cm1-cercle-disque-short-miniature.png",
+      "titre": "Le poisson archer : cercle et disque — CM1 #Shorts",
+      "accroche": "Voici le poisson archer : il crache de l'eau pour faire tomber les insectes ! Aujourd'hui, son jet va jusqu'à 2 m, dans toutes les directions.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une mouche, à 1 m de lui, est-elle dans le disque ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=cercle_ensemble_points&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "cercle",
+        "disque",
+        "rayon",
+        "distance",
+        "ensemble de points",
+        "spécialiste des loups",
+        "collier émetteur",
+        "loup",
+        "poisson archer",
+        "mangrove",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Voici le poisson archer : il crache de l'eau pour faire tomber les insectes ! Aujourd'hui, son jet va jusqu'à 2 m, dans toutes les directions. Le poisson est au centre d'un disque de 2 m de rayon : son jet va jusque-là. Un moustique se pose à 3 m de lui. Peut-il l'atteindre ?",
+          "choix": [
+            "Oui, il est dans le disque",
+            "Non, il est hors du disque",
+            "Oui, il est sur le cercle"
+          ],
+          "reponse": 1,
+          "explication": "3 m, c'est plus que 2 m : le moustique est hors du disque ! Dans le disque, il serait à moins de 2 m. Et sur le cercle, à 2 m tout juste. Ouf, sauvé !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-figures-defi",
+      "pas_avant": "2028-11-27",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-paysage-miniature.png",
+      "titre": "Les énigmes du jeu d'évasion : défi sur les figures — Ti Margo — épisode 100 · Maths CM1",
+      "accroche": "Oscar invente des jeux d'évasion : les joueurs sont enfermés dans une pièce, et doivent résoudre des énigmes pour sortir. Tu viens essayer ?\n\nDans cette vidéo :\n• je lis un indice à la fois, et j'élimine les figures impossibles\n• je découpe une figure compliquée en figures simples\n• pour compter, je prends d'abord les petites figures, puis les grandes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple\n\n🦎 Épisode 100 de Ti Margo d'EleveAI en CM1, série « Les figures planes ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les énigmes du jeu d'évasion"
+        ],
+        [
+          "00:12",
+          "Un indice à la fois"
+        ],
+        [
+          "00:27",
+          "Découper la figure"
+        ],
+        [
+          "00:40",
+          "Compter les petits, puis les grands"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "qui suis-je",
+        "compter les triangles",
+        "diagonales",
+        "tangram",
+        "créateur de jeux d'évasion",
+        "jeu d'évasion",
+        "iguane",
+        "dromadaire",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "Qui suis-je ? J'ai quatre côtés, quatre angles droits, et mes côtés ne sont pas tous égaux.",
+          "choix": [
+            "Un carré",
+            "Un rectangle",
+            "Un losange"
+          ],
+          "reponse": 1,
+          "explication": "Quatre angles droits, mais des côtés différents : le rectangle ! Le carré et le losange ont quatre côtés égaux : le dernier indice les élimine."
+        },
+        {
+          "t": "01:33",
+          "question": "Un carré, avec ses deux diagonales tracées. Combien de triangles vois-tu en tout, les petits et les grands ?",
+          "choix": [
+            "4",
+            "2",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "Quatre petits triangles, et quatre grands, faits chacun de deux petits : 4 + 4 = 8 ! A oublie les grands. Et B ne regarde qu'une seule diagonale."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fi-cm1-figures-defi-short",
+      "pas_avant": "2028-11-27",
+      "notionId": "figure_plane",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "figure_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fi-cm1-figures-defi",
+      "fichier": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/100-cm1-figures-defi/eleveai-maths-margo-fi-cm1-figures-defi-short-miniature.png",
+      "titre": "Le tangram : défi sur les figures — CM1 #Shorts",
+      "accroche": "Avec les pièces de mon tangram, je fabrique un dromadaire ! Il me manque juste une pièce.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je colle deux carrés pareils, côte à côte. Quelle figure j'obtiens ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=figure_plane&microId=figure_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #cm1",
+      "tags": [
+        "défi",
+        "qui suis-je",
+        "compter les triangles",
+        "diagonales",
+        "tangram",
+        "créateur de jeux d'évasion",
+        "jeu d'évasion",
+        "iguane",
+        "dromadaire",
+        "figures planes",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Avec les pièces de mon tangram, je fabrique un dromadaire ! Il me manque juste une pièce. Deux triangles pareils, chacun avec un angle droit et deux côtés égaux. Je les colle par leur plus grand côté. Quelle figure j'obtiens ?",
+          "choix": [
+            "Un carré",
+            "Un losange sans angle droit",
+            "Un triangle"
+          ],
+          "reponse": 0,
+          "explication": "Quatre côtés égaux et quatre angles droits : c'est un carré ! B oublie les angles droits. Et C ne va pas : il y a quatre côtés, pas trois."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
     }
   ]
 }
