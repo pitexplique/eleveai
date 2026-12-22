@@ -93,7 +93,7 @@ FILMS['longueur-comparer']=function(outils){
   const GRAND={x:690,sol:1770,ech:205,ry:-.18}, PETIT={x:176,sol:1650,ech:150,ry:.14};
   const plein=T=>T>=finR||T<q?GRAND:PETIT;
   const joue=jouerGF(K,dessiner,{acc,qs:[[q,r,finR]],f,plein,
-    geste:(P,T,g)=>{ if(T>=tChut-.2&&T<tChut+1.1){ /* « Chut… » : le doigt devant la bouche */ P.gesteD='index'; P.md.set(.1,2.72,.8); P.cd.set(.55,1.8,.35); P.jaw=.06; return true; } return false; }});
+    geste:(P,T,g)=>{ if(T>=tChut-.2&&T<tChut+1.1){ /* « Chut… » : le doigt devant la bouche */ P.gesteD='index'; P.md.set(.04,2.88,1.0); P.cd.set(.42,1.98,.55); P.jaw=.06; return true; } return false; }});
   return { clips,FIN,titre:'Les trois serpents',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[q,r,finR,f],question:laQuestion,
     jouer:(P,T,cam)=>{ joue(P,T,cam); if(window.MINI) scene.taille=.485; } };
 };
