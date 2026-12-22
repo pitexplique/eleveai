@@ -102,9 +102,9 @@ FILMS['probleme-une-etape']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le talus, la renarde et ses renardeaux, Ti Margo cachée derrière un tronc */
       talusPd60(c,T);
-      for(const [x,y,s,sens,ph] of [[515,652,.6,-1,0],[780,712,.6,1,1.7]]) renardPd60(c,x,y,s,{sens,saut:Math.max(0,Math.sin(T*4.2+ph))*34,queue:Math.sin(T*5+ph)*.15});
+      for(const [x,y,s,sens,ph] of [[505,652,.6,-1,0],[765,712,.6,1,1.7]]) renardPd60(c,x,y,s,{sens,saut:Math.max(0,Math.sin(T*4.2+ph))*34,queue:Math.sin(T*5+ph)*.15});
       renardPd60(c,205,640,.9,{proie:T>=tAp,queue:Math.sin(T*2)*.08});
-      c.save(); c.translate(945,0); c.scale(-1,1); margoPd60(c,0,690,1.1,{}); c.restore(); troncPd60(c,962,1040);
+      c.save(); c.translate(990,0); c.scale(-1,1); margoPd60(c,0,690,1.1,{}); c.restore(); troncPd60(c,1005,1075);
       et(c,T,tCh,'chut…',640,80,66,ROSE); et(c,T,tRe,'une renarde',250,196,62,ORANGE); et(c,T,tRx,'ses renardeaux',520,330,60,VERT); }
     else if(T>=com){ /* à toi : le terrier à 150 m, déjà 65 m */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
