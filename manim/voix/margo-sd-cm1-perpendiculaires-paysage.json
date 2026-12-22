@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard accroche les tableaux dans un musée. Il porte des gants pour ne pas les abîmer, et il ne se sépare jamais de son équerre !",
+  "01-angle-droit": "Ce fil et cette étagère se croisent. Je glisse le coin de l'équerre : il rentre parfaitement. C'est un angle droit ! Les deux droites sont perpendiculaires, et je le montre avec un petit carré.",
+  "02-pas-droit": "Ces deux barres se croisent aussi, mais l'équerre ne rentre pas bien : ce n'est pas un angle droit. Elles se coupent, mais elles ne sont pas perpendiculaires.",
+  "03-penchees": "Oh, le tableau penche ! Et pourtant, ses bords sont toujours perpendiculaires : l'angle droit a tourné avec lui.",
+  "04-question": "Question ! Ces deux barres sont penchées, et je vois un petit carré au croisement. Sont-elles perpendiculaires ? A : non, elles sont penchées. B : non, aucune n'est verticale. C : oui, elles font un angle droit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le petit carré montre un angle droit : elles sont perpendiculaires, même penchées ! A et B regardent la position des barres. Mais ce qui compte, c'est l'angle !",
+  "05-question": "Question ! Ces deux fils ne se touchent pas . L'un monte tout droit, l'autre suit une ligne du quadrillage. Sont-ils sur des droites perpendiculaires ? A : oui, prolongés, ils font un angle droit. B : non, ils ne se touchent pas . C : non, ils sont parallèles. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je prolonge les deux fils : ils se croisent en angle droit ! B oublie qu'une droite continue sans fin. Et C se trompe : des droites parallèles ne se couperaient jamais.",
+  "06-appris": "Deux droites perpendiculaires se coupent en faisant un angle droit. Je vérifie avec l'équerre. Et elles peuvent être penchées !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

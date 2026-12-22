@@ -1,0 +1,20 @@
+{
+  "voix": "margo-sd-cm1-{ep}-short",
+  "sons": "public/sons/margo-sd-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-sd/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-sd-cm1-{ep}-short",
+  "episodes": {
+    "perimetre": "70",
+    "lire-courbe": "71",
+    "nuage-de-points": "72",
+    "issues": "73",
+    "reconnaitre-solides": "74",
+    "sommets-aretes-faces": "75",
+    "faces-solide": "76",
+    "droite-segment": "77",
+    "paralleles": "78",
+    "perpendiculaires": "79",
+    "tracer-droites": "80",
+    "droites-defi": "81"
+  }
+}

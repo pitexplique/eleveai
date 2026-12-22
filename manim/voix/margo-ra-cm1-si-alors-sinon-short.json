@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! J'ai programmé un distributeur de graines pour ma perruche. Mais elle voudrait manger toute la journée !",
+  "01-question": "Question ! Si la mangeoire est vide, alors verser des graines. Sinon, ne rien faire. La mangeoire est à moitié pleine. Que fait la machine ? A : rien. B : elle verse des graines. C : elle vide la mangeoire. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! À moitié pleine, ce n'est pas vide : la condition est fausse. La machine ne fait rien ! B, c'est seulement quand elle est vide. Et C n'est même pas dans le programme. Désolée, ma belle !",
+  "02-commentaire": "À toi : si le nombre est plus grand que dix, dire bravo. Sinon, dire encore. Le nombre est sept . Que dit la machine ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

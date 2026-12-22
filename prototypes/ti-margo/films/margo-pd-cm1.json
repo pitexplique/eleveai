@@ -1,0 +1,19 @@
+{
+  "voix": "margo-pd-cm1-{ep}-short",
+  "sons": "public/sons/margo-pd-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-pd/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-pd-cm1-{ep}-short",
+  "episodes": {
+    "choisir-operation": "59",
+    "probleme-une-etape": "60",
+    "plusieurs-etapes": "61",
+    "rediger-reponse": "62",
+    "verifier-resultat": "63",
+    "probleme-defi": "64",
+    "lire-heure": "65",
+    "convertir-durees": "66",
+    "probleme-durees": "67",
+    "placer-aiguilles": "68",
+    "durees-defi": "69"
+  }
+}

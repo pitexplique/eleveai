@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Daphné programme un robot dans un hôpital. Il apporte les repas dans les chambres, et il dit bonjour aux enfants. Mais un robot ne devine rien : il faut tout lui dire !",
+  "01-instruction": "Une instruction, c'est un ordre précis : une seule action. Avancer d'une case. Tourner à droite. Dire bonjour. Le robot fait exactement ça, et rien d'autre.",
+  "02-ordre": "Mises les unes sous les autres, les instructions font un programme. Le robot les lit de haut en bas, dans l'ordre, sans en sauter une seule.",
+  "03-flou": "Et si on lui dit : va là-bas ? Il ne bouge pas ! Où ça, là-bas ? Une bonne instruction est toujours précise.",
+  "04-question": "Question ! Quelle instruction change sa direction, sans qu'il quitte sa case ? A : tourner à droite. B : avancer de trois cases. C : dire bonjour. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Tourner : le robot pivote sur place, et regarde ailleurs ! Avec B, il quitte sa case. Avec C, il parle, mais il ne tourne pas.",
+  "05-question": "Question ! Avancer de quatre cases. Tourner à gauche. Dire : voilà ton repas ! Poser le plateau. Quelle est la troisième instruction ? A : tourner à gauche. B : dire « voilà ton repas ». C : poser le plateau. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je compte de haut en bas : un, deux, trois. Il dit : voilà ton repas ! A donne la deuxième instruction. Et C, la quatrième, la dernière.",
+  "06-appris": "Une instruction, c'est une action précise. Un programme, ce sont des instructions, dans l'ordre. Et je les lis de haut en bas, sans en sauter !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

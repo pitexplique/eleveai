@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marceau installe des étagères dans une librairie. Si elles penchent, tous les livres glissent… et le chat aussi ! Alors il vérifie chaque coin.",
+  "01-feuille": "Le montant et la planche forment un angle. Il y glisse le coin d'une feuille : ça rentre pile. C'est un angle droit ! On le montre avec un petit carré.",
+  "02-trou": "Ici, la feuille laisse un trou. L'angle est trop ouvert : il n'est pas droit. Les livres vont glisser, il faut resserrer la vis !",
+  "03-tourne": "Et si je couche l'étagère ? Le petit carré tourne avec elle : l'angle droit reste un angle droit, dans toutes les positions !",
+  "04-question": "Question ! Où vois-tu un angle droit ? A : le coin d'un livre. B : la pointe d'une part de tarte. C : des ciseaux à peine ouverts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le coin d'un livre a la même ouverture que le coin d'une feuille : c'est un angle droit ! La part de tarte et les ciseaux sont bien plus fermés.",
+  "05-question": "Question ! Marceau pose son équerre dans ce coin. Est-ce un angle droit ? A : oui, il a l'air droit. B : oui, l'équerre touche un côté. C : non, l'équerre laisse un trou. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! L'équerre laisse un trou : ce n'est pas un angle droit ! A fait confiance à ses yeux. Et B oublie une chose : l'équerre doit toucher les deux côtés. Presque droit, ce n'est pas droit !",
+  "06-appris": "Un angle droit a l'ouverture du coin d'une feuille. Je vérifie avec l'équerre : elle doit toucher les deux côtés. Et je le code avec un petit carré !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

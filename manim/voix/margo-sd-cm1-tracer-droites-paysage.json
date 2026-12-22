@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Camille trace les lignes des terrains de sport. Avec sa machine à peinture, pas le droit de se tromper : elle prépare tout sur un plan, à la règle et à l'équerre.",
+  "01-poser": "Elle veut une ligne perpendiculaire à la droite d, qui passe par le point P . Un : elle pose un côté de l'angle droit de l'équerre le long de la droite.",
+  "02-glisser": "Deux : elle fait glisser l'équerre, jusqu'à toucher le point P . Trois : elle trace, et elle code l'angle droit avec un petit carré.",
+  "03-parallele": "Et une parallèle, à trois centimètres ? Elle trace deux perpendiculaires. Sur chacune, elle marque trois centimètres. Puis elle relie les deux marques : même écart partout !",
+  "04-question": "Question ! Pour tracer la perpendiculaire, que fait Camille en premier ? A : elle pose l'équerre le long de la droite. B : elle code l'angle droit. C : elle trace à main levée. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! D'abord, un côté de l'angle droit bien collé à la droite. B code l'angle droit avant de l'avoir tracé : c'est la fin ! Et C trace à main levée : la ligne sera toute tordue.",
+  "05-question": "Question ! On veut la perpendiculaire à la droite d, qui passe par P . Un stagiaire a tracé cette ligne rouge. Est-ce juste ? A : oui, il est juste. B : non, l'angle n'est pas droit. C : non, il ne passe pas par P . Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! L'angle est bien droit, mais la ligne passe à côté du point P ! Il fallait glisser l'équerre un peu plus loin. A oublie une des deux consignes. Et B n'a pas vérifié avec l'équerre !",
+  "06-appris": "Je pose l'équerre le long de la droite. Je la fais glisser jusqu'au point. Je trace, et je code l'angle droit !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

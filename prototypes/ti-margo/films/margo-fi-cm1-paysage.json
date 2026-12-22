@@ -1,0 +1,17 @@
+{
+  "format": "paysage",
+  "voix": "margo-fi-cm1-{ep}-paysage",
+  "sons": "public/sons/margo-fi-cm1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-fi/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-fi-cm1-{ep}-paysage",
+  "episodes": {
+    "triangles": "93",
+    "quadrilateres": "94",
+    "cercle": "95",
+    "proprietes-figures": "96",
+    "construire-figure": "97",
+    "codage": "98",
+    "cercle-disque": "99",
+    "figures-defi": "100"
+  }
+}

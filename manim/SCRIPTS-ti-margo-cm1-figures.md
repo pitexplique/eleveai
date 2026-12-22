@@ -14,7 +14,7 @@ Règles suivies (les mêmes qu'aux lots 6 à 9) :
   chaque mauvais choix vient d'une erreur expliquée par la voix.
 - Ceinture blanche. Chaque nombre dit est écrit au moment où il est dit. Aucune touche réunionnaise dans ce lot.
 
-État : voix écrites le 21/12/2026, à soumettre à Frédéric. ⛔ Ni JSON, ni WAV, ni rendu avant son « go ».
+État : voix écrites le 21/12/2026 ; « Go voix lots 7-11 » de Frédéric le 22/12, sans retouche. JSON, WAV (Julie, débit −6) et instants faits le 22/12 (« sept . », « pas . » et les lettres seules suivies d'un point reçoivent une espace dans les JSON, pour garder les pauses).
 
 Séries prévues : `margo-fi-cm1` (shorts) et `margo-fi-cm1-paysage`. Dossiers R2 : `cm1/maths/ti-margo/<num>-cm1-<ep>/`. YouTube : 20/11 → 27/11/2028 (pré-réservé).
 

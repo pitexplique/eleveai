@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Célestin crée des fontaines : il fait danser l'eau, en musique et en lumière ! Son secret ? Un petit bloc très malin : répéter.",
+  "01-long": "Il veut six jets. Il pourrait écrire six fois la même chose… ou une seule fois, dans une boucle : répéter six fois. C'est bien plus court !",
+  "02-boucle": "Répéter trois fois : jet haut, jet bas. À chaque tour, je fais tout ce qui est dans la boucle. Haut, bas. Haut, bas. Haut, bas !",
+  "03-dehors": "Et ce qui est en dessous de la boucle ? Je le fais une seule fois, à la fin. Ici, la lumière devient rouge.",
+  "04-question": "Question ! Répéter quatre fois : un jet haut, un jet bas. Combien de jets en tout ? A : six. B : quatre. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux jets à chaque tour, quatre tours : quatre fois deux, huit jets ! A additionne quatre et deux. Et B ne compte qu'un seul jet par tour.",
+  "05-question": "Question ! Répéter trois fois : deux jets bleus. Puis, sous la boucle, un jet doré. Combien de jets en tout ? A : sept . B : neuf. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois fois deux, six jets bleus. Plus un jet doré, sept ! B répète aussi le jet doré, mais il est en dehors de la boucle. Et C l'oublie.",
+  "06-appris": "Répéter, c'est refaire tout ce qui est dans la boucle. Pour compter, je multiplie. Et ce qui est en dessous de la boucle, je ne le fais qu'une seule fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

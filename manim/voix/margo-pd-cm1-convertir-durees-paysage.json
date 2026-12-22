@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jeanne filme les animaux sauvages. Elle se cache pendant des heures, sans bouger, sans faire de bruit, pour quelques secondes d'images magiques !",
+  "01-heures-minutes": "Une heure, c'est soixante minutes. Deux heures : deux fois soixante, cent vingt. Et trois heures vingt-cinq ? Cent quatre-vingts, plus vingt-cinq : deux cent cinq minutes.",
+  "02-minutes-heures": "Elle attend un cerf pendant cent trente-cinq minutes. Soixante plus soixante, cent vingt : deux heures. Il reste quinze minutes. Deux heures quinze !",
+  "03-secondes": "Pour les secondes, c'est pareil : une minute, c'est soixante secondes. Quatre minutes de film ? Quatre fois soixante, deux cent quarante secondes.",
+  "04-question": "Question ! Pour filmer un renard, Jeanne attend deux heures quarante. Combien de minutes ? A : cent soixante minutes. B : deux cent quarante minutes. C : quarante-deux minutes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux fois soixante, cent vingt. Plus quarante, cent soixante minutes. B croit qu'une heure fait cent minutes. Et C ajoute deux et quarante, sans convertir les heures !",
+  "05-question": "Question ! Son petit film dure deux cents secondes. Combien de minutes et de secondes ? A : deux minutes. B : trois minutes vingt. C : trois minutes deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois fois soixante, cent quatre-vingts secondes. Il en reste vingt : trois minutes vingt ! A croit qu'une minute fait cent secondes. Et C se trompe dans ce qui reste : vingt, pas deux.",
+  "06-appris": "Une heure, soixante minutes. Une minute, soixante secondes. Je fais des paquets de soixante, et jamais des paquets de cent !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

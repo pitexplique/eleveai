@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Livia étudie les loups. Quelques-uns portent un collier émetteur. Son antenne capte leur signal… mais seulement jusqu'à une certaine distance.",
+  "01-distance": "L'antenne est au point O . Elle capte jusqu'à huit kilomètres. Je marque tous les points qui sont exactement à huit kilomètres : regarde ce qu'ils dessinent !",
+  "02-cercle": "Un cercle ! Le cercle, c'est tous les points à la même distance du centre. Et cette distance, c'est le rayon.",
+  "03-disque": "Et tous les points à huit kilomètres ou moins ? C'est le cercle et tout le dedans : le disque. Dans ce disque, Livia entend les loups !",
+  "04-question": "Question ! Le rayon est de huit kilomètres. Quel loup est exactement sur le cercle ? A : Brume, à cinq kilomètres. B : Orage, à dix kilomètres. C : Givre, à huit kilomètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Givre est à huit kilomètres, juste la longueur du rayon : il est sur le cercle ! Brume est plus près : à l'intérieur. Et Orage est plus loin : à l'extérieur.",
+  "05-question": "Question ! Une louve, Neige, est à six kilomètres de l'antenne. Où est-elle ? A : dans le disque. B : sur le cercle. C : hors du disque. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six, c'est moins que huit : Neige est dans le disque, Livia l'entend ! Pour être sur le cercle, il faudrait huit kilomètres tout juste. Et dehors, plus de huit.",
+  "06-appris": "Je compare la distance au rayon. Égale : le point est sur le cercle. Plus petite : il est à l'intérieur. Plus grande : il est dehors !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

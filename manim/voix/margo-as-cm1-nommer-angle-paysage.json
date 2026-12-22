@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Salomé construit des parcours dans les arbres : des ponts de singe, des tyroliennes. L'écureuil teste tout avant tout le monde ! Sur son plan, chaque plateforme a une lettre.",
+  "01-plan": "Trois plateformes : R, L et G . Un câble va de L à R . Un autre va de L à G . Les deux câbles partent de L : le sommet de l'angle, c'est L !",
+  "02-milieu": "Pour nommer cet angle, j'écris trois lettres, avec un chapeau dessus. Et le sommet se met toujours au milieu : angle R, L, G.",
+  "03-sens": "Je suis le chemin avec mon doigt : R, L, G . Et dans l'autre sens ? G, L, R . C'est le même angle : L est toujours au milieu !",
+  "04-question": "Question ! Salomé écrit dans son carnet : angle T, M, S . Quel point est le sommet ? A : le point T . B : le point M . C : le point S . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le sommet, c'est la lettre du milieu : M ! La première et la dernière lettre, T et S, sont au bout des côtés.",
+  "05-question": "Question ! Ici, les deux câbles partent de P : l'un va vers B, l'autre vers E . Comment nommer cet angle ? A : B, P, E . B : P, B, E . C : B, E, P . Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le sommet P se met au milieu : angle B, P, E ! Le choix B met la lettre B au milieu. Et le choix C y met la lettre E : ce ne sont pas les bons sommets.",
+  "06-appris": "Je nomme un angle avec trois lettres et un chapeau. Le sommet est toujours au milieu. Et je peux lire dans les deux sens !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Étienne est ornithologue : il étudie les oiseaux. Une petite balise, sur le dos de ce vautour, lui envoie son altitude toute la journée. Et ça donne… une courbe !",
+  "01-axes": "En bas, je lis les heures. À gauche, l'altitude, en mètres. Plus la courbe est haute, plus le vautour vole haut !",
+  "02-lire": "À dix heures, à quelle altitude vole-t-il ? Je pars de dix heures, en bas. Je monte jusqu'à la courbe. Puis je vais à gauche : cinq cents mètres !",
+  "03-monter": "Jusqu'à onze heures, la courbe monte : le vautour s'élève. Tout en haut, à onze heures, huit cents mètres. Ensuite, la courbe descend : lui aussi !",
+  "04-question": "Question ! Regarde la courbe. À douze heures, à quelle altitude vole le vautour ? A : huit cents mètres. B : douze mètres. C : six cents mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Je pars de douze heures, je monte jusqu'à la courbe, je vais à gauche : six cents mètres ! A donne le point le plus haut : c'était à onze heures. Et B lit l'heure, pas l'altitude !",
+  "05-question": "Question ! À neuf heures, trois cents mètres. À onze heures, huit cents mètres. De combien le vautour est-il monté ? A : cinq cents mètres. B : mille cent mètres. C : huit cents mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je cherche l'écart entre les deux hauteurs : huit cents moins trois cents, cinq cents mètres ! B ajoute. Et C donne la hauteur d'arrivée, en oubliant celle du départ !",
+  "06-appris": "Je pars d'en bas, je monte jusqu'à la courbe, et je lis à gauche. Quand la courbe monte, la valeur augmente. Quand elle descend, la valeur diminue !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

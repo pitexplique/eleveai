@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Boris est égoutier : sous la ville, il entretient des kilomètres de tunnels, pour que l'eau sale parte bien. En bas, pas de panneaux ! Alors il lit les coordonnées sur son plan.",
+  "01-axes": "Tout part de zéro, le coin en bas à gauche. Un axe va vers la droite. L'autre monte. Et les points sont sur les croisements !",
+  "02-lire": "Où est l'échelle ? Je pars de zéro. J'avance de trois. Je monte de un. Ses coordonnées sont : trois, un.",
+  "03-ordre": "L'ordre est très important ! Trois, un, et un, trois, ce n'est pas le même endroit. J'avance d'abord, je monte ensuite.",
+  "04-question": "Question ! Regarde la pompe sur le plan. Quelles sont ses coordonnées ? A : quatre, deux. B : deux, quatre. C : cinq, trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! J'avance de quatre, je monte de deux : quatre, deux ! B inverse les deux nombres. Et C commence à compter à un, au lieu de zéro.",
+  "05-question": "Question ! Boris doit réparer ce qui se trouve en deux, cinq. Qu'est-ce que c'est ? A : le ventilateur. B : la grille. C : la vanne. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! J'avance de deux, je monte de cinq : c'est la vanne ! Le ventilateur est en cinq, deux : l'ordre est inversé. Et la grille est en deux, deux : on n'est pas monté assez haut.",
+  "06-appris": "Je pars toujours de zéro. J'avance : c'est le premier nombre. Je monte : c'est le deuxième. J'avance d'abord, je monte ensuite !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Maëlle est soigneuse dans un grand aquarium : elle nourrit les manchots, nettoie leur bassin et surveille leur santé. Toute la journée, elle doit choisir la bonne opération.",
+  "01-reunir": "Quarante-cinq poissons le matin, trente-deux le soir. Combien en tout ? Je réunis : c'est une addition. Soixante-dix-sept poissons.",
+  "02-comparer": "Cinquante-trois manchots, dix-huit tortues. Combien de manchots de plus ? Attention : je lis « de plus », mais je cherche un écart. C'est une soustraction : trente-cinq.",
+  "03-groupes": "Six seaux de douze poissons ? Des groupes égaux : je multiplie, soixante-douze. Soixante-douze poissons partagés entre neuf manchots ? Je divise : huit chacun.",
+  "04-question": "Question ! Maëlle range quatre-vingt-quatre poissons dans des seaux de douze. Combien de seaux ? Quel calcul choisis-tu ? A : quatre-vingt-quatre divisé par douze. B : quatre-vingt-quatre fois douze. C : quatre-vingt-quatre moins douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je cherche combien de fois douze dans quatre-vingt-quatre : je divise. Sept seaux ! B multiplie : il y aurait plus de seaux que de poissons. Et C ne remplit qu'un seul seau !",
+  "05-question": "Question ! Un petit manchot pèse neuf kilos : quatorze kilos de moins que son papa. Quel calcul donne le poids du papa ? A : quatorze moins neuf. B : quatorze fois neuf. C : neuf plus quatorze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le petit pèse moins, donc le papa pèse plus : neuf plus quatorze, vingt-trois kilos ! A se laisse piéger par les mots « de moins ». Et B multiplie, mais il n'y a pas de groupes égaux.",
+  "06-appris": "Je me demande d'abord ce que je cherche. Réunir, c'est plus. Un écart, c'est moins. Des groupes égaux, c'est fois. Un partage, c'est divisé. Et un petit dessin évite les pièges !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

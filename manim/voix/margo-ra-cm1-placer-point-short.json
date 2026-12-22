@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Ma poule cache ses œufs partout ! Alors je la suis, et je note tout sur mon plan.",
+  "01-question": "Question ! Elle part de zéro. Elle monte de trois, puis elle va de quatre vers la droite. Quelles sont les coordonnées de son œuf ? A : trois, quatre. B : sept, zéro. C : quatre, trois. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Le premier nombre, c'est toujours vers la droite : quatre. Ensuite, la hauteur : trois. L'œuf est en quatre, trois ! A suit l'ordre du trajet : c'est le piège. Et B additionne tout.",
+  "02-commentaire": "À toi : si ma poule est en cinq, zéro, est-elle sur l'axe du bas ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

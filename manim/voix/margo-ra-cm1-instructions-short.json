@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon ami le blaireau prépare un sandwich, en suivant mon programme. Mais je crois que j'ai fait une bêtise…",
+  "01-question": "Question ! Un, couper le pain. Deux, fermer le sandwich. Trois, mettre le fromage. Quatre, manger. Quelle étape est mal placée ? A : couper le pain. B : manger. C : fermer le sandwich. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Il ferme le sandwich avant de mettre le fromage : le fromage reste dehors ! Couper le pain va bien au début. Et manger, à la fin. J'échange le deux et le trois, et c'est délicieux !",
+  "02-commentaire": "À toi : écris un programme de trois instructions, pour se laver les dents. Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

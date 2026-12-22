@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Louna s'occupe de dinosaures… mécaniques ! Ils bougent, ils rugissent, et ils font peur aux visiteurs. À l'intérieur, un programme fait de blocs emboîtés.",
+  "01-declencheur": "Tout en haut, un bloc spécial : quand le drapeau vert est cliqué. C'est lui qui lance le programme. Sans lui, le dinosaure dort !",
+  "02-ordre": "Ensuite, les blocs s'exécutent de haut en bas, un par un. Il lève la tête. Il ferme les yeux. Il avance de dix pas… Aïe, il aurait dû les garder ouverts !",
+  "03-corriger": "Pour corriger, Louna relit chaque bloc. Elle en change un seul, elle relance, et elle regarde. Voilà, il voit où il marche !",
+  "04-question": "Question ! Quel bloc lance le programme ? A : quand le drapeau vert est cliqué. B : avancer de dix pas . C : jouer le son « grrr ». Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le drapeau vert : on clique, et tout démarre ! Avancer et jouer un son, ce sont des actions. Elles attendent que le programme soit lancé.",
+  "05-question": "Question ! Drapeau vert. Lever la tête. Jouer le son. Dire : j'ai faim ! Que fait le dinosaure juste après le son ? A : il lève la tête. B : il ne fait plus rien. C : il dit « j'ai faim ». Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je regarde le bloc juste en dessous du son : il dit « j'ai faim » ! Lever la tête, c'était avant. Et le programme n'est pas fini : il reste encore un bloc.",
+  "06-appris": "Le drapeau vert lance le programme. Les blocs s'exécutent de haut en bas. Et pour corriger une erreur, je change un seul bloc à la fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

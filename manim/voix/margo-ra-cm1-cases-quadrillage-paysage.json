@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Olympe est archéologue sous-marine : elle fouille un très vieux bateau, au fond de la mer. Avant de toucher à quoi que ce soit, elle tend des cordes : ça fait un quadrillage !",
+  "01-colonnes": "Les colonnes montent et descendent : elles ont une lettre. Les lignes vont de gauche à droite : elles ont un nombre. Chaque carré, c'est une case.",
+  "02-lire": "Où est l'ancre ? Je cherche sa colonne : B . Puis sa ligne : trois. L'ancre est dans la case B trois !",
+  "03-ordre": "D'abord la lettre, ensuite le nombre. Comme ça, toute l'équipe retrouve la bonne case, même dans l'eau trouble !",
+  "04-question": "Question ! Où sont les amphores ? A : D trois. B : C deux. C : D deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Je suis la colonne jusqu'à sa lettre : D . Puis la ligne jusqu'à son nombre : deux. Les amphores sont en D deux ! A se trompe de ligne. Et B se trompe de colonne.",
+  "05-question": "Question ! L'ancre est en B trois. Quel objet est sur la même ligne qu'elle ? A : le canon, en D quatre. B : le coffre, en E trois. C : la cloche, en B un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Même ligne, donc même nombre : trois. C'est le coffre ! Le canon est sur la ligne quatre. Et la cloche est dans la même colonne que l'ancre, pas sur la même ligne.",
+  "06-appris": "La colonne me donne une lettre. La ligne me donne un nombre. Et j'écris toujours la lettre, puis le nombre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

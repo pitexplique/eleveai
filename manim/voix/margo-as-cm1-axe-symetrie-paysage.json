@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik crée des masques d'animaux pour le théâtre et les fêtes. Lynx, taureau, dragon : pour que le visage soit réussi, les deux côtés doivent aller ensemble !",
+  "01-plier": "Il dessine le masque sur du papier, puis il plie. Les deux moitiés se superposent exactement : la figure est symétrique !",
+  "02-axe": "Et ce pli, cette ligne au milieu, comment s'appelle-t-il ? C'est l'axe de symétrie. D'un côté et de l'autre, tout est pareil, comme dans un miroir.",
+  "03-faux": "Attention ! Si je plie le masque entre les yeux et la bouche, les cornes tombent sur le menton. Ça ne se superpose pas : cette ligne n'est pas un axe.",
+  "04-question": "Question ! Voici un masque de dragon, vu de face. Comment est son axe de symétrie ? A : une ligne horizontale. B : une ligne verticale. C : une ligne en biais. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La ligne verticale passe entre les deux yeux : un œil va sur l'autre, une corne sur l'autre ! Avec A, les cornes tombent sur le menton. Et en biais, rien ne se superpose.",
+  "05-question": "Question ! Malik écrit un titre sur sa boîte. Quelle lettre a un axe de symétrie vertical ? A : F . B : N . C : T . Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je plie la lettre T de gauche à droite : les deux moitiés se superposent ! Le F a ses barres d'un seul côté. Et le N a une barre penchée : une fois pliée, elle part dans l'autre sens.",
+  "06-appris": "Je plie la figure dans ma tête. Si les deux moitiés se superposent exactement, elle est symétrique. Et le pli, c'est l'axe de symétrie !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

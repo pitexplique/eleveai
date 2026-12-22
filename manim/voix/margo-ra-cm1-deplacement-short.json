@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon âne est un peu têtu. Je lui dis d'avancer… et il recule !",
+  "01-question": "Question ! Il est en six, quatre. Il recule de trois carreaux vers la gauche. Où est-il ? A : six, un. B : trois, quatre. C : neuf, quatre. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Vers la gauche, le premier nombre diminue : six moins trois, trois. La hauteur reste quatre. Il est en trois, quatre ! A descend. Et C part vers la droite : là où je voulais aller !",
+  "02-commentaire": "À toi : de trois, quatre, il monte de deux carreaux. Où est-il ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Corentin est guide dans une grande baie : à marée basse, il fait traverser les marcheurs à pied, et leur montre les phoques. Mais la mer revient vite : il regarde sa montre !",
+  "01-petite": "La petite aiguille donne les heures. Elle a dépassé le huit, mais pas encore le neuf : il est huit heures, et quelques minutes.",
+  "02-grande": "La grande aiguille donne les minutes. De nombre en nombre, cinq minutes. Elle est sur le quatre : quatre fois cinq, vingt. Il est huit heures vingt !",
+  "03-moins-le-quart": "La grande sur le neuf : quarante-cinq minutes. La petite n'a pas encore atteint le onze. Dix heures quarante-cinq : on dit aussi onze heures moins le quart.",
+  "04-question": "Question ! Le groupe part ce matin. La petite aiguille est entre le sept et le huit, la grande sur le huit. Quelle heure est-il ? A : huit heures quarante. B : sept heures quarante. C : sept heures huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La petite n'a pas encore atteint le huit : sept heures. La grande est sur le huit : quarante minutes. Sept heures quarante ! A prend l'heure suivante. Et C oublie de compter de cinq en cinq !",
+  "05-question": "Question ! C'est l'après-midi. La petite aiguille est juste après le quatre, la grande sur le trois. Quelle heure est-il ? A : seize heures quinze. B : quatorze heures quinze. C : quinze heures vingt. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'après-midi, j'ajoute douze : quatre plus douze, seize heures. La grande sur le trois : quinze minutes. Seize heures quinze ! B ajoute dix au lieu de douze. Et C échange les deux aiguilles !",
+  "06-appris": "La petite aiguille donne les heures. La grande donne les minutes, de cinq en cinq. Et l'après-midi, j'ajoute douze !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

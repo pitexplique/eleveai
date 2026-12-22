@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Je construis une fusée en briques. La moitié gauche est finie, avec son aile qui pointe vers la gauche !",
+  "01-question": "Question ! Je complète la fusée par symétrie. Comment sera l'autre aile ? A : en bas, elle pointe vers la gauche. B : en bas, elle pointe vers la droite. C : en haut, elle pointe vers la droite. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Comme dans un miroir, l'aile se retourne : en bas, elle pointe vers la droite ! A l'a fait glisser, sans la retourner. Et C a changé la hauteur : la fusée va tourner en rond !",
+  "02-commentaire": "À toi : un hublot est à un carreau, à gauche de l'axe. Où est son jumeau ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

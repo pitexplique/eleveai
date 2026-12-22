@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Voici la taupe, la reine des tunnels ! Elle creuse tout droit, d'un trou à l'autre.",
+  "01-question": "Question ! Son tunnel, bien droit, commence au trou A, et s'arrête au trou B . À quoi ressemble-t-il ? A : un segment. B : une droite. C : une demi-droite. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Un début, une fin : deux bouts, c'est un segment ! Une droite ne s'arrête jamais : pauvre taupe ! Et une demi-droite continue sans fin d'un côté.",
+  "02-commentaire": "À toi : un rayon part du soleil, et file dans l'espace, sans fin. Segment, demi-droite ou droite ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

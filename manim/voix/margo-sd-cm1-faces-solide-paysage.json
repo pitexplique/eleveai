@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théophile fabrique des nichoirs : des petites maisons en bois pour les mésanges et les rouges-gorges. Avant de scier, il dessine chaque face.",
+  "01-pave": "Ce nichoir est un pavé droit. Je l'ouvre : devant, derrière, deux côtés, dessus, dessous. Six faces, et ce sont des rectangles.",
+  "02-pareilles": "Et regarde : la face de devant est pareille que celle de derrière. Gauche et droite, pareilles. Dessus et dessous aussi. Il scie donc chaque planche deux fois !",
+  "03-cylindre": "Pour les chouettes, une bûche creuse : c'est un cylindre. Il a deux faces plates, des disques. Le tour, lui, n'est pas plat : c'est une surface courbe.",
+  "04-question": "Question ! Une mangeoire en forme de pyramide, avec un fond carré. Quelles pièces Théophile doit-il scier ? A : un carré et quatre triangles. B : quatre triangles. C : cinq triangles. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le fond est un carré. Et sur chacun de ses quatre côtés, un triangle : un carré et quatre triangles ! B oublie le fond : les graines vont tomber. Et C fait un fond en triangle !",
+  "05-question": "Question ! Une bûche a la forme d'un cylindre. Combien a-t-elle de faces plates ? A : trois. B : une. C : deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un disque à chaque bout : deux faces plates ! A compte aussi le tour, mais il est courbe : il roule. Et B oublie le disque caché, de l'autre côté.",
+  "06-appris": "J'ouvre le solide dans ma tête. Je nomme la forme de chaque face, même du fond. Et si ça roule, il y a une surface courbe !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

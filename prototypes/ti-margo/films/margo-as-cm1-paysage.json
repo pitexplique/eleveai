@@ -1,0 +1,20 @@
+{
+  "format": "paysage",
+  "voix": "margo-as-cm1-{ep}-paysage",
+  "sons": "public/sons/margo-as-cm1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-as/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-as-cm1-{ep}-paysage",
+  "episodes": {
+    "reconnaitre-angle": "82",
+    "angle-droit": "83",
+    "aigu-droit-obtus": "84",
+    "nommer-angle": "85",
+    "comparer-angles": "86",
+    "angles-defi": "87",
+    "axe-symetrie": "88",
+    "completer-symetrie": "89",
+    "symetrique-point": "90",
+    "proprietes-symetrie": "91",
+    "symetrie-defi": "92"
+  }
+}

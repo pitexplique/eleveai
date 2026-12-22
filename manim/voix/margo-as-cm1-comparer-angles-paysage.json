@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ugo fabrique des éventails : des lames de bois, un beau papier, et hop, du vent ! Son petit singe adore les ouvrir… et ça donne des angles.",
+  "01-ouvrir": "Je regarde la première lame et la dernière. Plus l'éventail est ouvert, plus l'angle est grand.",
+  "02-calque": "Pour comparer deux éventails, j'en décalque un, et je pose le calque sur l'autre : sommet sur sommet, un côté sur un côté.",
+  "03-depasse": "Puis je regarde le deuxième côté. S'il dépasse, l'angle du calque est plus grand. Pas besoin de mesurer !",
+  "04-question": "Question ! Un petit éventail, grand ouvert. Un grand éventail, à peine ouvert. Lequel forme le plus grand angle ? A : le petit éventail. B : le grand éventail. C : ils sont égaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le petit éventail est plus ouvert : son angle est le plus grand ! B regarde la longueur des lames. Mais l'angle, c'est l'ouverture ! Et ils ne sont pas égaux : le calque dépasse.",
+  "05-question": "Question ! Ugo remplace les lames par des lames plus longues, sans changer l'ouverture. Que devient l'angle ? A : plus grand. B : le même. C : plus petit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! L'ouverture n'a pas bougé : c'est le même angle ! Des lames plus longues ne l'agrandissent pas . Et rien ne l'a refermé : il ne rétrécit pas non plus.",
+  "06-appris": "Pour comparer deux angles, je regarde l'ouverture. J'oublie la longueur des côtés : c'est un piège ! Et je vérifie avec un calque.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

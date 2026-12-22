@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Grande course de sauterelles ! Chacune suit son programme. Laquelle ira le plus loin ?",
+  "01-question": "Question ! La verte : répéter trois fois, avancer de cinq cases. La jaune : répéter deux fois, avancer de six cases, puis avancer de deux cases. Laquelle va le plus loin ? A : la verte. B : la jaune. C : elles arrivent ensemble. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! La verte : trois fois cinq, quinze cases. La jaune : deux fois six, douze, plus deux, quatorze. La verte gagne, d'une seule case ! La jaune fait de plus grands sauts, mais moins souvent.",
+  "02-commentaire": "À toi : une rouge répète quatre fois, avancer de quatre cases. Bat-elle la verte ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

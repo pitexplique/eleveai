@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Joséphine fait marcher les montagnes russes. Pour la sécurité, il faut être assez grand pour monter. Et sa barrière automatique suit une règle bien précise.",
+  "01-si": "Si la taille est de cent vingt centimètres ou plus, alors la barrière s'ouvre. Sinon, elle dit : reviens bientôt !",
+  "02-vrai": "Cent trente-cinq centimètres. Est-ce cent vingt ou plus ? Vrai ! Je fais ce qui est après « alors » : la barrière s'ouvre.",
+  "03-faux": "Cent dix centimètres. Cent vingt ou plus ? Faux ! Je fais ce qui est après « sinon » : reviens bientôt !",
+  "04-question": "Question ! Salomon mesure cent vingt centimètres, tout juste. Que fait la barrière ? A : elle dit « reviens bientôt ». B : elle ne fait rien. C : elle s'ouvre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cent vingt ou plus : cent vingt compte aussi ! C'est vrai, elle s'ouvre. A, c'est seulement en dessous de cent vingt. Et B est impossible : avec un « sinon », il se passe toujours quelque chose.",
+  "05-question": "Question ! Les wagons suivent un motif : rouge, rouge, bleu. Rouge, rouge, bleu. Rouge… De quelle couleur est le suivant ? A : bleu. B : rouge. C : vert. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le motif, c'est rouge, rouge, bleu. On vient de poser un rouge : il en faut un deuxième ! A va trop vite : le bleu vient après deux rouges. Et le vert n'est pas dans le motif.",
+  "06-appris": "Si la condition est vraie, je fais ce qui suit « alors ». Si elle est fausse, je fais ce qui suit « sinon ». Et dans un motif, je cherche ce qui se répète !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

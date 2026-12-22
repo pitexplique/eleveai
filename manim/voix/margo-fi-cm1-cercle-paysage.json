@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Zoé fabrique des tambours. Elle tend une peau bien ronde sur un cadre bien rond. Et pour que ça sonne juste, le rond doit être parfait !",
+  "01-cercle": "Le bord du tambour, cette ligne ronde, c'est le cercle. La peau, tout ce qu'il y a dedans, c'est le disque.",
+  "02-rayon": "Au milieu, le centre : le point O . Du centre jusqu'au bord, c'est un rayon. Et tous les rayons ont la même longueur !",
+  "03-diametre": "D'un bord à l'autre, en passant par le centre, c'est un diamètre. Il est fait de deux rayons, bout à bout !",
+  "04-question": "Question ! Ce segment part du centre, et s'arrête au bord du tambour. Comment s'appelle-t-il ? A : un rayon. B : un diamètre. C : le centre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Du centre jusqu'au bord : c'est un rayon ! Un diamètre va d'un bord à l'autre. Et le centre, c'est seulement le point du milieu.",
+  "05-question": "Question ! Le rayon de ce tambour mesure vingt centimètres. Combien mesure son diamètre ? A : dix centimètres. B : quarante centimètres. C : vingt centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le diamètre, c'est deux rayons : deux fois vingt, quarante centimètres ! A prend la moitié, à l'envers. Et C donne le rayon.",
+  "06-appris": "Le rayon va du centre au bord. Le diamètre va d'un bord à l'autre, en passant par le centre. Et un diamètre, c'est toujours deux rayons !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

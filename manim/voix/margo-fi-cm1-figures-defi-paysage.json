@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Oscar invente des jeux d'évasion : les joueurs sont enfermés dans une pièce, et doivent résoudre des énigmes pour sortir. Tu viens essayer ?",
+  "01-indices": "Première énigme : j'ai trois côtés. J'élimine tout, sauf les triangles. J'ai un angle droit : c'est le triangle rectangle ! Je lis un indice à la fois, et j'élimine.",
+  "02-decouper": "Deuxième énigme : une figure compliquée. Je trace une ligne, et je la découpe : un carré, et un triangle dessus. C'est tout de suite plus simple !",
+  "03-compter": "Troisième énigme : combien de rectangles ? Deux petits… et le grand, tout autour ! Trois. Je compte d'abord les petits, puis les grands.",
+  "04-question": "Question ! J'ai quatre côtés, quatre angles droits, et mes côtés ne sont pas tous égaux. Qui suis-je ? A : un carré. B : un rectangle. C : un losange. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre angles droits, mais des côtés différents : le rectangle ! Le carré et le losange ont quatre côtés égaux : le dernier indice les élimine. Le coffre s'ouvre !",
+  "05-question": "Question ! Dernière énigme : un carré, avec ses deux diagonales. Combien de triangles vois-tu en tout, les petits et les grands ? A : quatre. B : deux. C : huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre petits triangles. Et quatre grands, faits chacun de deux petits : huit en tout ! A oublie les grands. Et B ne regarde qu'une seule diagonale. Bravo, tu es libre !",
+  "06-appris": "Je lis un indice à la fois, et j'élimine. Je découpe les figures compliquées. Et je compte les petites figures, puis les grandes !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

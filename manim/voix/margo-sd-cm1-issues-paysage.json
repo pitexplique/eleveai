@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lou invente des jeux de société : elle dessine les cartes, écrit les règles, et joue des centaines de parties pour les essayer. Et son chat est son premier testeur !",
+  "01-de": "Le chat pousse un dé. Quels résultats sont possibles ? Un, deux, trois, quatre, cinq ou six. Chaque résultat possible s'appelle une issue : il y a six issues.",
+  "02-roue": "Une roue de huit cases, avec trois couleurs. Quelle couleur peut sortir ? Bleu, jaune ou rouge : trois issues. Je compte les couleurs, pas les cases !",
+  "03-impossible": "Un dé à douze faces, numérotées de un à douze. Peut-il donner treize ? Non ! Treize n'est pas une issue : ça n'arrivera jamais.",
+  "04-question": "Question ! Dans ce sac, cinq billes vertes, deux bleues et une rouge. Lou tire une bille. Combien de couleurs différentes peuvent sortir ? A : huit. B : trois. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Vert, bleu ou rouge : trois couleurs possibles, trois issues ! A compte toutes les billes. Et C compte seulement les vertes.",
+  "05-question": "Question ! Avec un dé à six faces, Lou gagne si elle obtient au moins cinq. Combien de faces la font gagner ? A : deux. B : une. C : cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Au moins cinq, c'est cinq ou plus : le cinq et le six. Deux faces ! B oublie que le cinq gagne aussi. Et C répète le nombre cinq, au lieu de compter les faces !",
+  "06-appris": "Une issue, c'est un résultat possible. Je fais la liste de toutes les issues, sans en oublier. Et j'écris chaque résultat une seule fois !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

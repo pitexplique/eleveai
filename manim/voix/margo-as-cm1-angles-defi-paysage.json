@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe fait bouger un pont basculant : quand un grand bateau arrive, la route se lève pour le laisser passer. Tout se joue avec des angles !",
+  "01-leve": "Au début, la route se lève à peine : avec l'eau, elle forme un angle aigu. Quand elle est toute droite, c'est un angle droit. Le voilier peut passer !",
+  "02-plat": "Quand le pont est baissé, la route et le quai forment une ligne bien droite. Cet angle-là s'appelle un angle plat.",
+  "03-ordre": "Du plus fermé au plus ouvert : aigu, droit, obtus, plat. Avec cet ordre, je peux comparer sans même regarder le dessin !",
+  "04-question": "Question ! Je colle deux angles droits, l'un contre l'autre. Quel angle forment-ils ensemble ? A : un angle aigu. B : un angle droit. C : un angle plat. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Leurs deux bords forment une ligne bien droite : c'est un angle plat ! A est plus petit qu'un seul angle droit : impossible. Et B n'en compte qu'un.",
+  "05-question": "Question ! Trois positions du pont. L'angle M est aigu, l'angle N est obtus, l'angle P est droit. Range-les, du plus fermé au plus ouvert. A : M, N, P . B : M, P, N . C : N, P, M . Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Aigu, puis droit, puis obtus : M, P, N ! A suit l'ordre de l'alphabet. Et C range du plus ouvert au plus fermé : c'est à l'envers.",
+  "06-appris": "Aigu, droit, obtus, plat : du plus fermé au plus ouvert. Deux angles droits font un angle plat. Et parfois, le nom suffit pour comparer !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

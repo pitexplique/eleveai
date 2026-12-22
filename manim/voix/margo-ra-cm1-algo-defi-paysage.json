@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Edgar invente des jouets. Sa dernière création : une coccinelle que l'on programme avec des boutons ! Mais avant de la vendre, il teste tous les programmes… même les plus bizarres.",
+  "01-tableau": "Son astuce, quand un programme est long : il note ce qui se passe à chaque tour, dans un tableau. Tour un, tour deux. Impossible de se perdre !",
+  "02-tour": "Tourner à droite, c'est un quart de tour. Un, deux, trois, quatre quarts de tour, et la coccinelle regarde comme au départ.",
+  "03-coincee": "Et ça ? Avancer d'une case, reculer d'une case, répéter cinq fois… Elle fait du surplace ! Lire avant de lancer, ça évite les surprises.",
+  "04-question": "Question ! Répéter deux fois : avancer de trois cases, reculer d'une case. À combien de cases du départ finit-elle ? A : cinq. B : quatre. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! À chaque tour, elle avance de trois et recule d'une : deux cases. Deux tours : quatre cases ! A ne recule qu'une seule fois : six moins un, cinq. Et C compte tout le chemin parcouru.",
+  "05-question": "Question ! Edgar veut un carré. Il écrit : répéter trois fois, avancer de quatre cases, tourner à droite. Revient-elle au départ ? A : oui, elle revient au départ. B : non, il faut répéter deux fois. C : non, il faut répéter quatre fois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois répétitions, trois côtés : le carré n'est pas fermé ! Il en faut quatre, une pour chaque côté. Avec A, il manque un côté. Et avec B, il en manque deux.",
+  "06-appris": "Je suis le programme, tour par tour. Je note où j'en suis. Et pour tracer un carré, je répète quatre fois : avancer, tourner !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

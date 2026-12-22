@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Capucine est maquettiste : elle fabrique des villages, des ponts et des bateaux en tout petit. Il lui reste une chose à faire : placer les aiguilles de l'horloge du clocher.",
+  "01-pile": "Trois heures pile : la grande aiguille est tout en haut, sur le douze. La petite est juste sur le trois.",
+  "02-grande": "Et sept heures vingt-cinq ? D'abord la grande aiguille, celle des minutes. De nombre en nombre, cinq minutes : vingt-cinq divisé par cinq, cinq. Je la place sur le cinq.",
+  "03-petite": "Et la petite ? Elle ne reste pas sur le sept : elle avance doucement pendant toute l'heure. Je la place entre le sept et le huit.",
+  "04-question": "Question ! Capucine veut quatre heures cinquante. Où place-t-elle la grande aiguille ? A : sur le dix. B : sur le quatre. C : sur le cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinquante divisé par cinq, dix : la grande va sur le dix ! B confond avec l'heure : le quatre, c'est pour la petite aiguille ! Et C indique vingt-cinq minutes.",
+  "05-question": "Question ! Maintenant, neuf heures trente. Où place-t-elle la petite aiguille ? A : juste sur le neuf. B : au milieu, entre le neuf et le dix. C : sur le six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trente minutes, c'est la moitié de l'heure : la petite a fait la moitié du chemin, entre le neuf et le dix. A oublie qu'elle avance : juste sur le neuf, il serait neuf heures pile. Et C place la grande aiguille !",
+  "06-appris": "Pour la grande aiguille, je divise les minutes par cinq. La petite avance entre deux nombres. Et à la demie, elle est juste au milieu !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

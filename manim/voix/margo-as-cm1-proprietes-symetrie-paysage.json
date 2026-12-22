@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Élise dessine des voitures. Pour aller plus vite, elle n'en sculpte que la moitié… et la colle contre un grand miroir ! Le miroir fait le reste.",
+  "01-longueurs": "À gauche, une porte de quatre-vingt-dix centimètres. Dans le miroir, l'autre porte : quatre-vingt-dix centimètres aussi. La symétrie ne change pas les longueurs !",
+  "02-formes": "Un phare en triangle ? Son symétrique est un triangle, avec les mêmes angles. La forme est la même, elle est juste retournée.",
+  "03-ailleurs": "Et chaque point reste à sa distance du miroir. Trois centimètres d'un côté, trois de l'autre. Sept d'un côté, sept de l'autre !",
+  "04-question": "Question ! L'antenne est posée exactement sur l'axe. Où est son symétrique ? A : il passe à droite. B : il est au même endroit. C : il est deux fois plus haut. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! L'antenne est à zéro centimètre de l'axe : son symétrique aussi. Il est au même endroit ! Avec A, il s'éloignerait de l'axe. Et C agrandit : la symétrie n'agrandit jamais !",
+  "05-question": "Question ! À gauche, Élise trace une bande de trente centimètres. Combien mesure la bande symétrique ? A : trente centimètres. B : soixante centimètres. C : quinze centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La symétrie garde les longueurs : trente centimètres ! B compte les deux bandes ensemble. Et C coupe en deux : rien ne rétrécit dans un miroir.",
+  "06-appris": "La symétrie garde les longueurs. Elle garde les formes et les angles. Et un point posé sur l'axe ne bouge pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clémence fabrique des transats, pour se reposer au soleil. Le dossier s'incline : on peut lire, manger… ou dormir ! Tout dépend de l'angle.",
+  "01-droit": "Le dossier est tout droit : avec l'assise, il forme un angle droit. C'est parfait pour manger ! Le coin d'une feuille rentre pile.",
+  "02-obtus": "Le dossier part en arrière : l'angle s'ouvre. Il est plus grand que l'angle droit : c'est un angle obtus. Le carlin s'endort !",
+  "03-aigu": "Elle replie le transat pour le ranger : l'angle se ferme. Il est plus petit que l'angle droit : c'est un angle aigu.",
+  "04-question": "Question ! Ce transat est presque replié. Le coin de la feuille cache tout l'angle. Quel est cet angle ? A : obtus. B : droit. C : aigu. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! L'angle est caché sous la feuille : il est plus petit que l'angle droit. C'est un angle aigu ! Un angle obtus dépasserait. Et un angle droit rentrerait pile.",
+  "05-question": "Question ! Sur cet autre transat, un côté de l'angle dépasse du coin de la feuille. Quel est cet angle ? A : obtus. B : aigu. C : droit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Il dépasse : l'angle est plus grand que l'angle droit. C'est un angle obtus ! Un angle aigu serait caché. Et un angle droit rentrerait pile.",
+  "06-appris": "Aigu : plus petit que l'angle droit. Droit : pareil que le coin de la feuille. Obtus : plus grand. Et la feuille me donne toujours la réponse !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Séraphin est marionnettiste : il fabrique ses marionnettes en bois, puis il leur donne la vie avec des fils. Aujourd'hui, il prépare son spectacle.",
+  "01-cachee": "Quatre rangées de vingt-cinq chaises, et dix-huit chaises vides. Combien de spectateurs ? Je ne peux pas répondre tout de suite : il me manque le nombre de chaises !",
+  "02-etape-1": "Première étape : quatre fois vingt-cinq, cent chaises.",
+  "03-etape-2": "Deuxième étape : cent moins dix-huit, quatre-vingt-deux spectateurs. J'écris chaque étape, et je relis la question : c'est bien ce qu'on cherchait !",
+  "04-question": "Question ! Un théâtre achète trois marionnettes à quarante-cinq euros, et un rideau à douze euros. Combien paie-t-il ? A : cent quarante-sept euros. B : cinquante-sept euros. C : cent soixante et onze euros. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois fois quarante-cinq, cent trente-cinq. Plus douze, cent quarante-sept euros ! B ne compte qu'une seule marionnette. Et C achète aussi trois rideaux !",
+  "05-question": "Question ! Séraphin imprime quatre-vingt-seize programmes le matin, et quatre-vingt-quatre l'après-midi. Il en donne cent vingt-cinq. Combien lui en reste-t-il ? A : cent quatre-vingts. B : cinquante-cinq. C : trois cent cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! D'abord, tous les programmes : cent quatre-vingts. Puis j'enlève ceux qu'il donne : cinquante-cinq ! A s'arrête à la première étape. Et C ajoute aussi les programmes donnés !",
+  "06-appris": "Je cherche ce qui me manque pour répondre : c'est ma première étape. J'écris chaque calcul. Et à la fin, je relis la question !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

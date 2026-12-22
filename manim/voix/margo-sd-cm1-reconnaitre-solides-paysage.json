@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Violette fabrique des bougies : elle fait fondre la cire, ajoute la couleur, la verse dans des moules. Regarde toutes ces formes : ce sont des solides !",
+  "01-plats": "Ceux-ci n'ont que des faces plates. Le cube : toutes ses faces sont des carrés. Le pavé droit, comme une boîte à chaussures. Et la pyramide, avec sa pointe en haut.",
+  "02-roulent": "Ceux-là peuvent rouler. La boule, toute ronde. Le cylindre, avec un disque à chaque bout. Et le cône : un disque en bas, et une pointe.",
+  "03-pointe": "La pyramide et le cône ont tous les deux une pointe. Pour ne pas les confondre, je regarde le dessous : des côtés droits pour la pyramide, un rond pour le cône.",
+  "04-question": "Question ! Une bougie mystère ! Elle a deux disques bien plats, et elle peut rouler. Quel est ce solide ? A : un cône. B : une boule. C : un cylindre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux disques, et ça roule : c'est un cylindre ! Le cône n'a qu'un seul disque, et une pointe. Et la boule n'a aucune partie plate.",
+  "05-question": "Question ! Autre mystère ! Cette bougie a six faces, et toutes sont des carrés. Quel est ce solide ? A : un cube. B : un pavé droit, comme une brique. C : une pyramide. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six faces, toutes carrées : c'est un cube ! Une brique a six faces aussi, mais ce sont des rectangles. Et la pyramide a des triangles, avec une pointe.",
+  "06-appris": "Des faces plates : le cube, le pavé droit et la pyramide. Des solides qui roulent : la boule, le cylindre et le cône. Et pour choisir, je regarde le dessous !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Lison fabrique des deltaplanes, ces grandes ailes qui planent sans moteur, comme la buse là-haut. Et ses ailes sont faites… de triangles !",
+  "01-isocele": "Ce morceau a deux côtés de la même longueur : c'est un triangle isocèle. Les petits traits le montrent : mêmes traits, même longueur.",
+  "02-equilateral": "Celui-ci a ses trois côtés égaux : c'est un triangle équilatéral. Il a le même visage, de tous les côtés !",
+  "03-rectangle": "Et celui-là a un angle droit : c'est un triangle rectangle. Eh oui, un triangle peut s'appeler rectangle !",
+  "04-question": "Question ! Une aile en triangle : un côté de cinq mètres, un autre de cinq mètres, et le dernier de huit mètres. Aucun angle droit. Quel est ce triangle ? A : équilatéral. B : isocèle. C : rectangle. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Deux côtés égaux, cinq et cinq : il est isocèle ! Pour être équilatéral, il faudrait trois côtés égaux, mais huit est différent. Et pour être rectangle, il faut un angle droit.",
+  "05-question": "Question ! Un renfort de trois, quatre et cinq mètres, avec un petit carré dans un coin. Quel est ce triangle ? A : isocèle. B : équilatéral. C : rectangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le petit carré montre un angle droit : c'est un triangle rectangle ! Ses trois côtés sont différents : il n'est ni isocèle, ni équilatéral.",
+  "06-appris": "Deux côtés égaux : isocèle. Trois côtés égaux : équilatéral. Un angle droit : rectangle. Et si rien de tout ça ? C'est un triangle quelconque !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

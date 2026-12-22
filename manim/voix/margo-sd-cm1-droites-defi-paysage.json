@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Kenza est urbaniste : elle dessine les rues, les parcs et les places d'une ville, pour que tout le monde circule bien. Même les canards de l'étang !",
+  "01-croisees": "L'avenue et la rue des Lilas se croisent en angle droit : elles sont perpendiculaires. Au carrefour, on voit bien arriver les voitures.",
+  "02-cote-a-cote": "Le chemin des canards reste toujours à la même distance de l'avenue : ils sont parallèles. Les canards ne la croisent jamais !",
+  "03-ni-ni": "Cette ruelle coupe l'avenue en biais. Elles se coupent : pas parallèles. Pas d'angle droit : pas perpendiculaires. Ni l'un, ni l'autre, ça existe aussi !",
+  "04-question": "Question ! La rue des Lilas est perpendiculaire à l'avenue. La rue des Roses aussi. Comment sont ces deux rues, l'une par rapport à l'autre ? A : perpendiculaires. B : parallèles. C : ni l'un ni l'autre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Elles montent toutes les deux tout droit depuis l'avenue : l'écart ne change jamais. Elles sont parallèles ! A confond : elles sont perpendiculaires à l'avenue, pas entre elles. Et C ne vérifie pas l'écart.",
+  "05-question": "Question ! Sur la place, une grande horloge. À quelle heure ses deux aiguilles ne sont-elles pas perpendiculaires ? A : à trois heures. B : à neuf heures. C : à deux heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! À trois heures et à neuf heures, l'équerre rentre pile entre les aiguilles : un angle droit. À deux heures, elle ne rentre pas : les aiguilles ne sont pas perpendiculaires !",
+  "06-appris": "Je me demande d'abord si les droites se coupent. Jamais ? Elles sont parallèles. En angle droit ? Perpendiculaires. Et parfois, ni l'un ni l'autre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ismaël travaille dans un centre de soins pour animaux sauvages. Il recueille les blessés et les bébés perdus, les soigne, puis les relâche dans la nature.",
+  "01-fin": "À neuf heures quarante, il commence les biberons. Il lui faut trente-cinq minutes. Je passe par l'heure pile : vingt minutes jusqu'à dix heures, puis encore quinze. Il finit à dix heures quinze.",
+  "02-attente": "Le vétérinaire arrive à onze heures. Combien de temps à attendre ? De dix heures quinze à onze heures : soixante moins quinze, quarante-cinq minutes.",
+  "03-debut": "La chouette sort de son bain à quinze heures vingt. Il a duré trente minutes. Quand a-t-il commencé ? Je recule : vingt minutes, quinze heures. Encore dix : quatorze heures cinquante.",
+  "04-question": "Question ! À quatorze heures quarante-cinq, Ismaël commence le pansement d'un hérisson. Il dure quarante minutes. À quelle heure finit-il ? A : quatorze heures quatre-vingt-cinq. B : quatorze heures cinq. C : quinze heures vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quinze minutes jusqu'à quinze heures, puis encore vingt-cinq : quinze heures vingt-cinq ! A oublie qu'après cinquante-neuf minutes, on change d'heure. Et B recule au lieu d'avancer !",
+  "05-question": "Question ! L'opération d'une buse commence à huit heures cinquante, et finit à dix heures dix. Combien de temps dure-t-elle ? A : deux heures quarante. B : une heure vingt. C : vingt minutes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Dix minutes jusqu'à neuf heures, une heure jusqu'à dix heures, et encore dix minutes : une heure vingt ! A soustrait les nombres un par un, dans n'importe quel ordre. Et C oublie l'heure entière !",
+  "06-appris": "Je dessine une ligne du temps. Je passe toujours par l'heure pile. J'avance pour trouver la fin, je recule pour trouver le début !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

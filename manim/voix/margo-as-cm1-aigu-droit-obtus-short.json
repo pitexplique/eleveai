@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Au billard, la boule rebondit sur le bord. Son chemin dessine un angle !",
+  "01-question": "Question ! Regarde l'angle entre les deux morceaux du chemin. Il dépasse le coin de la feuille. Quel est cet angle ? A : droit. B : obtus. C : aigu. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Il est plus ouvert que le coin de la feuille : c'est un angle obtus ! Un angle droit rentrerait pile. Et un angle aigu serait caché dessous.",
+  "02-commentaire": "À toi : une porte à peine ouverte, ça fait un angle aigu, droit ou obtus ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

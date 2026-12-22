@@ -1,0 +1,19 @@
+{
+  "voix": "margo-ra-cm1-{ep}-short",
+  "sons": "public/sons/margo-ra-cm1-{ep}-short",
+  "sortie": "manim/sorties/margo-ra/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-ra-cm1-{ep}-short",
+  "episodes": {
+    "cases-quadrillage": "101",
+    "lire-coordonnees": "102",
+    "placer-point": "103",
+    "deplacement": "104",
+    "reperage-defi": "105",
+    "instructions": "106",
+    "si-alors-sinon": "107",
+    "code-deplacement": "108",
+    "lire-programme": "109",
+    "repeter": "110",
+    "algo-defi": "111"
+  }
+}

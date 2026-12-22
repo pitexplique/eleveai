@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Soline fabrique des pattes artificielles pour les animaux blessés. Grâce à elle, ce chien va pouvoir recourir ! Mais d'abord, elle doit bien régler le genou.",
+  "01-sommet": "Voici la patte, vue de côté. H, la hanche. G, le genou. P, le bout de la patte. La patte se plie au genou : ce coin, c'est un angle !",
+  "02-cotes": "Un angle a un sommet : ici, le point G . Et deux côtés, qui partent tous les deux du sommet : l'un vers H, l'autre vers P.",
+  "03-ouverture": "Quand la patte se plie, l'angle se ferme. Quand elle se déplie, il s'ouvre ! Un angle, c'est l'ouverture entre les deux côtés.",
+  "04-question": "Question ! Sur cette autre patte, quel point est le sommet de l'angle ? A : le point A . B : le point C . C : le point B . Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je cherche le point d'où partent les deux traits : c'est C ! A et B sont seulement au bout d'un côté.",
+  "05-question": "Question ! Quels sont les deux côtés de l'angle de sommet C ? A : de A vers B, et de B vers C . B : de C vers A, et de A vers B . C : de C vers A, et de C vers B . Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Les deux côtés partent du sommet : de C vers A, et de C vers B ! Les choix A et B se servent d'un trait entre A et B : il ne part pas du sommet.",
+  "06-appris": "Un angle a un sommet : c'est le coin. Deux côtés partent de ce sommet. Et l'angle, c'est l'ouverture entre les deux !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

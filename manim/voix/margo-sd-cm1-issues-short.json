@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon hamster a quatre tunnels pour rentrer dans sa maison. Lequel va-t-il choisir ?",
+  "01-question": "Question ! Quelle liste donne toutes les issues ? A : rouge, bleu et vert. B : rouge, bleu, vert, jaune et noir. C : rouge, bleu, vert et jaune. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Rouge, bleu, vert et jaune : quatre tunnels, quatre issues ! A oublie le jaune. Et B invente un tunnel noir : il n'existe pas !",
+  "02-commentaire": "À toi : avec un dé à six faces, quelles issues donnent un nombre pair ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Nolan est technicien lumière : aux concerts, il dirige les projecteurs et les rayons lasers. Son travail, c'est de tracer des lignes… avec de la lumière !",
+  "01-segment": "Ce fil est tendu entre deux crochets, A et B . Il a un début et une fin : c'est un segment. Je l'écris avec deux crochets, comme sur le mur !",
+  "02-demi-droite": "Ce rayon part de la lampe A, passe par B, et continue sans fin. Un seul bout : c'est une demi-droite. Un crochet du côté où elle commence, une parenthèse du côté où elle continue.",
+  "03-droite": "Et une ligne qui continue sans fin des deux côtés, sans aucun bout ? C'est une droite. Je l'écris entre deux parenthèses.",
+  "04-question": "Question ! Un laser part du point S, et file dans le ciel, sans fin. Qu'est-ce que c'est ? A : un segment. B : une demi-droite. C : une droite. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Il commence en S, et il continue sans fin de l'autre côté : un seul bout, c'est une demi-droite ! Un segment a deux bouts. Et une droite n'en a aucun.",
+  "05-question": "Question ! Ce câble est tendu entre les poteaux M et N, et il s'arrête à chaque poteau. Comment l'écrire ? A : avec deux parenthèses. B : avec un crochet et une parenthèse. C : avec deux crochets. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le câble s'arrête en M et en N : deux bouts, deux crochets. C'est un segment ! A écrit une droite, sans fin des deux côtés. Et B écrit une demi-droite, sans fin d'un seul côté.",
+  "06-appris": "Un segment a deux bouts. Une demi-droite, un seul. Une droite, aucun ! Et le crochet montre toujours l'endroit où ça s'arrête.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

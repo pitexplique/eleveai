@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Tiago peint des fresques sur les murs des villes. Aujourd'hui, une panthère haute comme un immeuble ! Pour que son petit dessin devienne géant, il utilise un quadrillage.",
+  "01-point": "Sur son carnet, le nez est en deux, quatre. Sur le mur, il part de zéro. Il avance de deux, il monte de quatre. Voilà le nez !",
+  "02-zero": "La patte est en cinq, zéro. Il avance de cinq, et il ne monte pas du tout : la patte se pose sur l'axe du bas.",
+  "03-relier": "Il place tous les points, un par un. Puis il les relie… et la panthère surgit du mur !",
+  "04-question": "Question ! L'œil est en trois, cinq. Que doit faire Tiago, en partant de zéro ? A : je monte de trois, puis j'avance de cinq. B : j'avance de trois, puis je monte de cinq. C : j'avance de trois, puis je monte de trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le premier nombre, j'avance : trois. Le deuxième, je monte : cinq ! A inverse les deux : il arrive en cinq, trois. Et C utilise deux fois le premier nombre.",
+  "05-question": "Question ! Un pinceau géant est posé juste au-dessus du point six, deux, et à la même hauteur que le point un, quatre. Où est-il ? A : six, quatre. B : quatre, six. C : un, deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Juste au-dessus : le premier nombre reste six. Même hauteur : le deuxième est quatre. Il est en six, quatre ! B inverse l'ordre. Et C garde les deux mauvais nombres.",
+  "06-appris": "J'avance du premier nombre. Je monte du deuxième. Et si je lis zéro, je ne bouge pas dans ce sens-là !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

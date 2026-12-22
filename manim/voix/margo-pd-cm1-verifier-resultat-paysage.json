@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Basile est directeur de zoo : il veille sur les animaux, l'équipe et les visiteurs. C'est lui qui commande la nourriture. Une erreur de calcul, et les girafes ont faim !",
+  "01-arrondir": "Quatre girafes, trente-quatre kilos de feuilles chacune. Je trouve cent trente-six. Est-ce possible ? J'arrondis : trente fois quatre, cent vingt. Cent trente-six, c'est tout près : possible !",
+  "02-bon-sens": "Deux cent cinquante billets, quatre-vingt-cinq vendus. Il en resterait trois cent trente-cinq ? Impossible ! Après la vente, il doit en rester moins qu'au départ.",
+  "03-contraire": "Deux cent cinquante moins quatre-vingt-cinq, cent soixante-cinq. Je vérifie avec le contraire : cent soixante-cinq plus quatre-vingt-cinq, deux cent cinquante. C'est juste !",
+  "04-question": "Question ! Basile commande six caisses de quarante-huit kilos de carottes. Sans poser l'opération : quel résultat est possible ? A : cinquante-quatre kilos. B : deux mille quatre cent quarante-huit kilos. C : deux cent quatre-vingt-huit kilos. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quarante-huit, c'est presque cinquante. Cinquante fois six, trois cents : seul deux cent quatre-vingt-huit est tout près. A est bien trop petit : il additionne. Et B est énorme : il place mal sa retenue !",
+  "05-question": "Question ! Il y a deux cents repas : soixante-quinze pour les singes, soixante pour les oiseaux. Combien de repas reste-t-il ? Un stagiaire répond : cent trente-cinq. Qu'en penses-tu ? A : il a oublié une étape. B : son résultat est juste. C : il fallait multiplier. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cent trente-cinq, ce sont les repas donnés. Il faut encore les enlever de deux cents : il en reste soixante-cinq ! B oublie de relire la question. Et C se trompe : il n'y a pas de groupes égaux.",
+  "06-appris": "J'arrondis, pour voir si c'est possible. Je vérifie avec l'opération contraire. Et je relis la question, pour ne pas oublier une étape !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

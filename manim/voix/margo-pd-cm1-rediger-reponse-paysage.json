@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rosalie élève des alpagas : elle les nourrit, les tond au printemps, et vend leur laine toute douce. Ses clients lui posent plein de questions !",
+  "01-question": "Cinq alpagas, trois kilos de laine chacun. On demande : combien de kilos de laine en tout ? Je calcule : cinq fois trois, quinze.",
+  "02-nombre-seul": "Et si je réponds seulement : quinze ? Quinze quoi ? Quinze alpagas ? Quinze euros ? On ne comprend pas !",
+  "03-phrase": "Je reprends les mots de la question : les alpagas donnent quinze kilos de laine en tout. Le nombre, ce que je compte, et une phrase entière. Voilà une réponse claire !",
+  "04-question": "Question ! Pour tricoter six bonnets, il faut quatre pelotes chacun. Six fois quatre, vingt-quatre. Combien de pelotes faut-il ? Quelle phrase répond bien ? A : il faut vingt-quatre. B : il faut vingt-quatre pelotes. C : il faut vingt-quatre bonnets. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La question parle de pelotes, ma réponse aussi ! A oublie de dire vingt-quatre quoi. Et C se trompe de mot : ce sont les pelotes qu'on compte, pas les bonnets.",
+  "05-question": "Question ! Rosalie a quatre-vingt-dix kilos de foin. Ses alpagas en mangent douze par jour, pendant cinq jours : soixante kilos. Quatre-vingt-dix moins soixante, trente. Combien reste-t-il de foin ? A : ils ont mangé soixante kilos de foin. B : il reste soixante kilos de foin. C : il reste trente kilos de foin. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! On demande ce qui reste : le résultat du dernier calcul, trente kilos. A dit vrai, mais ne répond pas à la question. Et B prend le nombre de la première étape !",
+  "06-appris": "Je relis la question. Je réponds avec ses mots, par une phrase entière. Et derrière le nombre, j'écris toujours ce que je compte !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

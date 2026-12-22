@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Le mulot a caché trois noisettes, l'une à côté de l'autre, en ligne droite. À moi de les retrouver !",
+  "01-question": "Question ! J'en trouve une en D trois, et une en D quatre. En D cinq, rien du tout ! Où est la troisième ? A : D deux. B : C quatre. C : E trois. Mets pause, et choisis !",
+  "01b-reponse": "Réponse A ! Elles sont en ligne droite, dans la colonne D . D cinq est vide, donc je regarde de l'autre côté : D deux ! C quatre et E trois ne sont pas alignées avec les deux autres.",
+  "02-commentaire": "À toi : deux noisettes en B deux et C deux, et rien en A deux. Où est la troisième ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

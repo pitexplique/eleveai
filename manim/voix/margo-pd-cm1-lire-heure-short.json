@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Aïe, le coq du voisin me réveille ! Mais quelle heure est-il ?",
+  "01-question": "Question ! Sur mon réveil, la petite aiguille est entre le cinq et le six, la grande sur le sept . Quelle heure est-il ? A : six heures trente-cinq. B : sept heures vingt-cinq. C : cinq heures trente-cinq. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! La petite a dépassé le cinq : cinq heures. La grande est sur le sept : trente-cinq minutes. Cinq heures trente-cinq ! A prend l'heure suivante, et B échange les aiguilles !",
+  "02-commentaire": "À toi : la petite juste après le neuf, la grande sur le deux. Quelle heure est-il ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

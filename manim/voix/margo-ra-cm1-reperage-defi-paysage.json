@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hugo est secouriste en montagne. Avec sa chienne Flèche, il cherche les gens perdus dans la neige. Chaque minute compte : il faut lire la carte, vite et bien !",
+  "01-reperes": "Le refuge est en un, deux. Le grand sapin, en quatre, deux. Même deuxième nombre : ils sont à la même hauteur sur la carte.",
+  "02-chemin": "Du refuge au sapin, combien de carreaux ? De un à quatre : trois carreaux, tout droit.",
+  "03-indice": "La radio grésille : un gant, un carreau au-dessus du sapin. Quatre, trois ! Je pars du repère, puis je compte.",
+  "04-question": "Question ! Hugo est en un, un. Une skieuse est en quatre, trois. En suivant les lignes, combien de carreaux au minimum ? A : trois carreaux. B : cinq carreaux. C : deux carreaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois carreaux vers la droite, puis deux vers le haut : cinq carreaux ! A oublie de monter. Et C oublie d'avancer. Flèche court déjà !",
+  "05-question": "Question ! Un rocher est en cinq, quatre. Le sac de la skieuse est deux carreaux à gauche du rocher, puis un carreau en dessous. Où est-il ? A : sept, trois. B : trois, cinq. C : trois, trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! À gauche : cinq moins deux, trois. En dessous : quatre moins un, trois. Le sac est en trois, trois ! A part à droite. Et B monte, au lieu de descendre.",
+  "06-appris": "Je pars d'un repère. Je suis chaque indice, dans l'ordre. Et je vérifie sur la carte. La skieuse est sauvée, et Flèche a droit à un gros câlin !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

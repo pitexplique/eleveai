@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elias fabrique des terrariums : des maisons en verre pour les geckos, les tortues ou les phasmes. Pour les construire, il doit tout compter, même ce qu'on ne voit pas !",
+  "01-faces": "Les parties plates, ce sont les faces. Devant, derrière, à gauche, à droite, dessus, dessous : six faces. Six plaques de verre à découper !",
+  "02-aretes": "Le bord où deux faces se touchent, c'est une arête. Quatre en haut, quatre en bas, quatre debout : douze arêtes, à coller une par une.",
+  "03-sommets": "Les coins pointus, ce sont les sommets. Quatre en haut, quatre en bas : huit sommets. Elias met une petite protection sur chacun !",
+  "04-question": "Question ! Pour ce terrarium en forme de cube, Elias pose une bande de colle sur chaque arête. Combien de bandes ? A : six. B : douze. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre en haut, quatre en bas, quatre debout : douze arêtes, comme pour le pavé droit ! A compte les faces. Et C compte les sommets.",
+  "05-question": "Question ! Un client veut une pyramide, avec un fond carré. Combien de plaques de verre, avec le fond ? A : quatre. B : huit. C : cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre triangles, plus un carré dessous : cinq faces, cinq plaques ! A oublie le fond : le gecko va s'échapper. Et B compte les huit arêtes !",
+  "06-appris": "Les faces, ce sont les parties plates. Les arêtes, les bords. Les sommets, les coins. Et je compte toujours ceux qui sont cachés derrière !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

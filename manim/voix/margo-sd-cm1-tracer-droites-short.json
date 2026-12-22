@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon corbeau veut m'aider à tracer deux droites parallèles. Il a déjà fait une marque !",
+  "01-question": "Question ! Il a mis une marque à quatre centimètres de la droite. À quelle distance mettre l'autre marque, pour tracer une parallèle ? A : huit centimètres. B : quatre centimètres. C : six centimètres. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Le même écart des deux côtés : quatre centimètres ! Avec A, il double. Avec C, il grandit de deux centimètres. Dans les deux cas, la ligne s'écarte : elle n'est pas parallèle !",
+  "02-commentaire": "À toi : combien faut-il de marques, au minimum, pour tracer une droite à la règle ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

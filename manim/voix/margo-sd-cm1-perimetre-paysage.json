@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Noémie est éducatrice de chiens : elle leur apprend à écouter, à sauter des haies, à passer dans des tunnels. Aujourd'hui, elle prépare un nouveau terrain.",
+  "01-tour": "Le chien court tout le long du bord, et revient à son point de départ. La longueur de ce tour, c'est le périmètre. On suit le bord, on ne passe jamais au milieu !",
+  "02-calcul": "Le terrain est un rectangle. J'ajoute tous les côtés du tour : douze, plus sept, plus douze, plus sept . Trente-huit mètres !",
+  "03-dedans": "Attention ! L'herbe du dedans, c'est la surface. Le périmètre, lui, est une longueur : je le donne en mètres.",
+  "04-question": "Question ! Pour quel travail Noémie a-t-elle besoin du périmètre ? A : semer l'herbe du terrain. B : poser une clôture tout autour. C : remplir la gamelle d'eau. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La clôture suit le tour du terrain : c'est le périmètre ! Pour semer l'herbe, il faut connaître tout le dedans : la surface. Et l'eau de la gamelle se mesure en litres.",
+  "05-question": "Question ! L'enclos des chiots a quatre côtés : neuf mètres, quatre mètres, six mètres et cinq mètres. Quel est son périmètre ? A : vingt-quatre mètres. B : trente-six mètres. C : dix-neuf mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je fais tout le tour : neuf plus quatre, treize. Plus six, dix-neuf. Plus cinq, vingt-quatre mètres ! B multiplie deux côtés. Et C oublie le dernier : le tour n'est pas fini !",
+  "06-appris": "Le périmètre, c'est la longueur du tour. J'ajoute tous les côtés, sans en oublier un seul. Et c'est une longueur : en mètres, en centimètres !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

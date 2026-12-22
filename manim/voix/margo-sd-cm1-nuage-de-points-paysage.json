@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Hippolyte élève des chiens de montagne. Chaque semaine, il pèse ses chiots pour vérifier qu'ils grandissent bien. Et il range tout dans un drôle de graphique !",
+  "01-axes": "En bas, l'âge en semaines. À gauche, la masse en kilos. Chaque point, c'est un chiot. Tous ensemble, ils forment un nuage de points !",
+  "02-deux-infos": "Voici Oslo. Je descends tout droit : deux semaines. Je vais à gauche : trois kilos. Un seul point, deux renseignements !",
+  "03-extremes": "Le point le plus à droite, c'est le plus âgé. Le point le plus haut, c'est le plus lourd. Ici, c'est Rex les deux fois : dix semaines, et neuf kilos !",
+  "04-question": "Question ! Quel chiot a quatre semaines, et pèse six kilos ? A : Milo. B : Java. C : Nala. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je pars de quatre, en bas, je monte jusqu'à six : je tombe sur Java ! A échange les deux nombres : Milo a six semaines. Et C se trompe de colonne : Nala a huit semaines.",
+  "05-question": "Question ! Regarde les kilos, à gauche : trois, six, huit, cinq et neuf. Combien de chiots pèsent plus de cinq kilos ? A : quatre. B : cinq. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je trace une ligne à cinq kilos, et je compte les points au-dessus : Java, Milo et Rex. Trois chiots ! A compte aussi Nala : elle pèse cinq kilos, pas plus de cinq. Et B compte tous les chiots !",
+  "06-appris": "Un point donne deux renseignements. Je descends pour lire celui d'en bas. Et je vais à gauche pour lire l'autre !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

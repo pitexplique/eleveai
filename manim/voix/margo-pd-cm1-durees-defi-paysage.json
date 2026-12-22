@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Tristan est pilote d'avion pompier : il remplit son réservoir au ras du lac, puis il verse l'eau sur les feux de forêt, pour protéger les arbres et les animaux. Chaque minute compte !",
+  "01-ajouter": "Un vol de trente-cinq minutes, puis un autre de quarante. Soixante-quinze minutes ! J'en échange soixante contre une heure : une heure quinze.",
+  "02-comparer": "Le vol du matin dure une heure quarante, celui du soir cent dix minutes. Lequel est le plus long ? Même unité d'abord : soixante plus quarante, cent minutes. Le vol du soir est plus long !",
+  "03-quart": "Un quart d'heure, c'est quinze minutes. Trois pauses d'un quart d'heure ? Trois fois quinze, quarante-cinq minutes.",
+  "04-question": "Question ! Tristan part à treize heures trente. Il fait six voyages de vingt minutes, sans s'arrêter. À quelle heure finit-il ? A : treize heures cinquante. B : quinze heures trente. C : quatorze heures cinquante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six fois vingt, cent vingt minutes : deux heures. Treize heures trente plus deux heures, quinze heures trente ! A ne compte qu'un voyage. Et C lit cent vingt minutes comme une heure vingt !",
+  "05-question": "Question ! Le rouge part à seize heures dix, pour quarante-cinq minutes. Le bleu, à quinze heures cinquante-cinq, pour une heure cinq. Le jaune, à seize heures vingt-cinq, pour vingt-cinq minutes. Qui rentre le premier ? A : le rouge. B : le bleu. C : le jaune. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le rouge rentre à seize heures cinquante-cinq. Le bleu, à dix-sept heures. Le jaune, à seize heures cinquante : c'est le premier ! A arrive cinq minutes trop tard. Et B part le premier, mais son vol est le plus long !",
+  "06-appris": "Avant de comparer, je mets la même unité. Dès que j'ai soixante minutes, je les échange contre une heure. Et je calcule chaque heure d'arrivée !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
