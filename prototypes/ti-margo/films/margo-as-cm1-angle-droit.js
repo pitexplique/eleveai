@@ -106,7 +106,7 @@ FILMS['angle-droit']=function(outils){
     phrase:[ph('Quel angle',tQuel,mq('angle')),ph(`forment-ils${NBSP}?`,tFo)],pause:pauseQ,
     choix:[['Plus petit qu’un angle droit','plus'],['Un angle droit','un'],['Plus grand qu’un angle droit','grand']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('un angle droit',mr('un'),mr('angle'),mr('droit'))],suite:[] };
-  poserMiniature(outils,q-.3,'Quel<br>angle ?');
+  poserMiniature(outils,q-.3,'Le dos<br>et les jambes',ardoiseMini([['L’équerre touche','#ffd43b'],['dos et jambes :'],['quel angle ?']],560,310));
   return { clips,FIN,titre:"Le yoga",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,

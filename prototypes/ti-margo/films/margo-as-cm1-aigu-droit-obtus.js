@@ -46,17 +46,32 @@ function feuilleAs84(c,S,a,w,h,alpha=1){ if(alpha<=0) return; c.save(); c.global
 function bouleAs84(c,x,y,r,coul){ c.save(); c.fillStyle=coul; c.strokeStyle='rgba(0,0,0,.45)'; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.75)'; c.beginPath(); c.arc(x-r*.35,y-r*.38,r*.3,0,7); c.fill(); c.restore(); }
 /* Un CHEMIN en pointillés de P à Q, tracé jusqu'à u (0 → 1) */
 function cheminAs84(c,P,Q,u,coul='#fff',lw=8){ if(u<=0) return; u=Math.min(1,u); c.save(); c.strokeStyle=coul; c.lineWidth=lw; c.lineCap='round'; c.setLineDash([lw*2.2,lw*1.8]); c.beginPath(); c.moveTo(...P); c.lineTo(P[0]+(Q[0]-P[0])*u,P[1]+(Q[1]-P[1])*u); c.stroke(); c.restore(); }
-/* Le FURET BLANC debout derrière le bord : long corps, masque beige autour des yeux, nez rose ; (x, yBord) = là où posent ses pattes, s ; corps() d'abord, pattes() après la table */
-function furetCorpsAs84(c,T,x,yB,s){ c.save(); c.translate(x,yB); c.scale(s,s); c.lineJoin='round'; c.lineCap='round'; const W='#f8f9fa', WS='#adb5bd';
-  c.fillStyle=W; c.strokeStyle=WS; c.lineWidth=3; c.beginPath(); c.roundRect(-30,-170,60,260,30); c.fill(); c.stroke();
-  c.save(); c.translate(-4,-186); c.rotate(-.25+.06*Math.sin(T*1.8));
-  for(const sg of [-1,1]){ c.fillStyle=W; c.strokeStyle=WS; c.beginPath(); c.arc(sg*24,-26,12,0,7); c.fill(); c.stroke(); c.fillStyle='#ffc9c9'; c.beginPath(); c.arc(sg*24,-26,6,0,7); c.fill(); }
-  c.fillStyle=W; c.strokeStyle=WS; c.beginPath(); c.ellipse(0,0,36,30,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,26,20,18,0,0,7); c.fill(); c.stroke();
-  c.fillStyle='#c9a27e'; c.beginPath(); c.ellipse(-15,-4,14,10,-.2,0,7); c.ellipse(15,-4,14,10,.2,0,7); c.fill(); c.beginPath(); c.moveTo(-6,-6); c.lineTo(6,-6); c.lineTo(3,10); c.lineTo(-3,10); c.closePath(); c.fill();
-  c.fillStyle='#212529'; for(const sg of [-1,1]){ c.beginPath(); c.arc(sg*14,-5,5.5,0,7); c.fill(); } c.fillStyle='#fff'; for(const sg of [-1,1]){ c.beginPath(); c.arc(sg*14+2,-7,1.8,0,7); c.fill(); }
-  c.fillStyle='#f783ac'; c.beginPath(); c.ellipse(0,36,7,5,0,0,7); c.fill(); c.strokeStyle='#868e96'; c.lineWidth=1.5; for(const sg of [-1,1]) for(const d of [-4,4]){ c.beginPath(); c.moveTo(sg*8,32); c.lineTo(sg*38,32+d); c.stroke(); }
+/* Le FURET BLANC debout derrière le bord : long corps souple, masque brun, queue touffue autour des yeux, nez rose ; (x, yBord) = là où posent ses pattes, s ; corps() d'abord, pattes() après la table */
+function furetCorpsAs84(c,T,x,yB,s){ c.save(); c.translate(x,yB); c.scale(s,s); c.lineJoin='round'; c.lineCap='round'; const W='#f8f9fa', WS='#adb5bd', ba=.06*Math.sin(T*2.2);
+  /* la QUEUE TOUFFUE qui sort sur le côté et se balance */
+  const q=u=>{ const a=-.3-1.5*u+ba*4*u; return [40+120*u*Math.cos(.25)+18*Math.sin(u*3), -30-90*u+20*u*u+ba*60*u]; };
+  for(let u=0;u<=1.001;u+=.1){ const [qx,qy]=q(u), r=16+10*Math.sin(u*Math.PI*.9); c.fillStyle=WS; c.beginPath(); c.arc(qx,qy,r+3,0,7); c.fill(); }
+  for(let u=0;u<=1.001;u+=.1){ const [qx,qy]=q(u), r=16+10*Math.sin(u*Math.PI*.9); c.fillStyle=W; c.beginPath(); c.arc(qx,qy,r,0,7); c.fill(); }
+  c.strokeStyle=WS; c.lineWidth=2; for(let u=.3;u<1;u+=.2){ const [qx,qy]=q(u); c.beginPath(); c.moveTo(qx-6,qy-8); c.lineTo(qx+4,qy-16); c.stroke(); }
+  /* le LONG CORPS SOUPLE en S, du bord de la table jusqu'au cou */
+  const corps=()=>{ c.beginPath(); c.moveTo(6,30); c.bezierCurveTo(46,-36,-44,-80,-4,-142); };
+  c.strokeStyle=WS; c.lineWidth=66; corps(); c.stroke(); c.strokeStyle=W; c.lineWidth=60; corps(); c.stroke();
+  c.strokeStyle='#f1f3f5'; c.lineWidth=22; c.beginPath(); c.moveTo(-6,10); c.bezierCurveTo(30,-46,-40,-80,-14,-126); c.stroke();
+  c.save(); c.translate(-4,-162); c.rotate(-.2+.06*Math.sin(T*1.8));
+  /* petites oreilles RONDES */
+  for(const sg of [-1,1]){ c.fillStyle=W; c.strokeStyle=WS; c.lineWidth=3; c.beginPath(); c.arc(sg*27,-22,11,0,7); c.fill(); c.stroke(); c.fillStyle='#ffc9c9'; c.beginPath(); c.arc(sg*27,-22,5.5,0,7); c.fill(); }
+  /* la tête allongée et le museau */
+  c.fillStyle=W; c.strokeStyle=WS; c.lineWidth=3; c.beginPath(); c.ellipse(0,0,36,30,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0,28,21,19,0,0,7); c.fill(); c.stroke();
+  /* le MASQUE BRUN autour des yeux, comme un loup de bandit */
+  c.fillStyle='#6b4423'; c.beginPath(); c.ellipse(-16,-2,17,12,-.25,0,7); c.ellipse(16,-2,17,12,.25,0,7); c.fill(); c.beginPath(); c.roundRect(-14,-9,28,12,5); c.fill();
+  c.fillStyle='#212529'; for(const sg of [-1,1]){ c.beginPath(); c.arc(sg*15,-3,6,0,7); c.fill(); } c.fillStyle='#fff'; for(const sg of [-1,1]){ c.beginPath(); c.arc(sg*15+2,-5,2,0,7); c.fill(); }
+  c.fillStyle='#f783ac'; c.beginPath(); c.ellipse(0,40,7,5,0,0,7); c.fill(); c.strokeStyle='#868e96'; c.lineWidth=1.5; for(const sg of [-1,1]) for(const d of [-4,4]){ c.beginPath(); c.moveTo(sg*9,36); c.lineTo(sg*40,36+d); c.stroke(); }
   c.restore(); c.restore(); }
-function furetPattesAs84(c,x,yB,s){ c.save(); c.translate(x,yB); c.scale(s,s); c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(sg*22,-4,16,10,0,0,7); c.fill(); c.stroke(); } c.restore(); }
+/* les PATTES AVANT, posées sur le bord : dessinées après la table, elles passent par-dessus le bois */
+function furetPattesAs84(c,x,yB,s){ c.save(); c.translate(x,yB); c.scale(s,s); c.lineCap='round';
+  for(const sg of [-1,1]){ const a=[sg*14,-58], b=[sg*24,-6]; c.strokeStyle='#adb5bd'; c.lineWidth=22; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); c.strokeStyle='#f8f9fa'; c.lineWidth=17; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+  c.fillStyle='#f8f9fa'; c.strokeStyle='#adb5bd'; c.lineWidth=3; for(const sg of [-1,1]){ c.beginPath(); c.ellipse(sg*26,-4,16,10,0,0,7); c.fill(); c.stroke(); c.strokeStyle='#ced4da'; c.lineWidth=2; for(const d of [-6,0,6]){ c.beginPath(); c.moveTo(sg*26+d,-8); c.lineTo(sg*26+d,0); c.stroke(); } c.strokeStyle='#adb5bd'; c.lineWidth=3; }
+  c.restore(); }
 /* Le NŒUD PAPILLON de Ti Margo (dessinée par margoAs84) : (x, yBas), s */
 function noeudAs84(c,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=3; c.beginPath(); c.moveTo(14,-130); c.lineTo(-10,-144); c.lineTo(-10,-116); c.closePath(); c.moveTo(14,-130); c.lineTo(38,-144); c.lineTo(38,-116); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.arc(14,-130,6,0,7); c.fill(); c.stroke(); c.restore(); }
 /* La SALLE DE BILLARD de l'accroche : mur, lampe, table en perspective (renvoie rien) */
@@ -99,7 +114,7 @@ FILMS['aigu-droit-obtus']=function(outils){
     const p=u1<1?[P1[0]+(R[0]-P1[0])*Math.max(0,u1),P1[1]+(R[1]-P1[1])*Math.max(0,u1)]:[R[0]+(P2[0]-R[0])*Math.min(1,u2),R[1]+(P2[1]-R[1])*Math.min(1,u2)]; bouleAs84(c,p[0],p[1],24,'#e03131'); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la salle de billard */
-      salleAs84(c); furetCorpsAs84(c,T,830,352,1.15); tableAs84(c); furetPattesAs84(c,830,352,1.15);
+      salleAs84(c); furetCorpsAs84(c,T,830,352,1.05); tableAs84(c); furetPattesAs84(c,830,352,1.05);
       const A=[560,470], Bd=[700,356], C2=[830,470], u1=(T-tRe)/.7, u2=(T-tRe-.7)/.7;
       bouleAs84(c,330,540,18,'#fff'); bouleAs84(c,640,540,18,'#fcc419'); bouleAs84(c,430,420,18,'#1c7ed6');
       cheminAs84(c,A,Bd,u1,'#fff',6); cheminAs84(c,Bd,C2,u2,'#fff',6);
@@ -126,7 +141,7 @@ FILMS['aigu-droit-obtus']=function(outils){
       trajet(c,T,tReg); bouleAs84(c,P1[0]-6,P1[1]+40,24,'#fff');
       if(T>=tDe-.8){ const p=eaAs84((T-(tDe-.8))/.8); feuilleAs84(c,[R[0]+260*(1-p),R[1]+300*(1-p)],205,260,200,.95); }
       c.fillStyle='#212529'; c.beginPath(); c.arc(R[0],R[1],9,0,7); c.fill(); ecrire(c,'R',R[0],239,46,'#ffd43b');
-      if(T>=tMo&&T<r) et(c,T,tCh2,'2 morceaux du chemin',528,620,50,BLEU);
+      if(T>=tMo&&T<r) et(c,T,tCh2,'2 morceaux du chemin',528,600,50,BLEU);
       if(T<r) bandeauAs84(c,T,[['quel angle',tQuel,'#74c0fc'],['?',tQuel+.1,J]],84); else if(T>=rOb) bandeauAs84(c,T,[['un angle obtus',rOb,OK]],88); else bandeauAs84(c,T,[[`ça dépasse${NBSP}!`,rOu,RG]],84); }
     tab.maj(); }
 
@@ -135,7 +150,7 @@ FILMS['aigu-droit-obtus']=function(outils){
     phrase:[ph(`Quel est cet angle${NBSP}?`,tQuel,mq('est'),mq('cet'),mq('angle'))],pause:pauseQ,
     choix:[['Droit','droit'],['Obtus','obtus'],['Aigu','aigu']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('un angle obtus',mr('un'),mr('angle'),mr('obtus'))],suite:[] };
-  poserMiniature(outils,q-.3,'Quel<br>angle ?');
+  poserMiniature(outils,q-.3,'Le rebond<br>du billard',ardoiseMini([['Le chemin dépasse','#ffd43b'],['de la feuille :'],['quel angle ?']],560,310));
   return { clips,FIN,titre:"Le billard",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question,
