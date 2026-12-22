@@ -29,6 +29,17 @@ function persoPd65P(c,x,yBas,s=1,{haut='#4dabf7',bas='#343a40',tablier=null,peau
 /* « Ce que tu as appris » : le numéro dans un rond, puis une ou deux lignes */
 function apprisPd65P(c,T,n,x,y,lignes,t,{taille=66,coul='#8ce99a'}={}){ if(T<t) return; c.fillStyle='#f5a50a'; c.beginPath(); c.arc(x,y,40*Math.min(1.06,zoom(T,t,.3)),0,7); c.fill(); ecrire(c,String(n),x,y+2,50,'#212529');
   lignes.forEach((s,i)=>ecrire(c,s,x+66,y+i*taille*1.3,taille,coul,'left')); }
+/* L'HORLOGE dont les CHIFFRES restent lisibles : horlogeDO, puis chaque chiffre redessiné PAR-DESSUS les aiguilles, sur un petit disque du fond
+   (un petit disque du fond sous le chiffre que montre la grande aiguille : elle passe SOUS ce chiffre), avec les nombres qui brillent (nb), puis le bouchon central. Mêmes réglages que horlogeDO. */
+function horlogePd65P(c,x,y,r,o={}){ horlogeDO(c,x,y,r,o); const z=o.z??1, nombres=o.nombres||'tous'; if(z<=0||nombres==='aucun') return; const k=Math.min(1.12,z), nb=o.nb||{}, fond=o.fond||'#fffdf5';
+  c.save(); c.translate(x,y); c.scale(k,k); const nums=nombres==='quarts'?[12,3,6,9]:[12,1,2,3,4,5,6,7,8,9,10,11], tf=Math.round(r*(nombres==='quarts'?.26:.2));
+  const vm=(o.vis&&o.vis.m!=null)?o.vis.m:1, gm=vm<=0?null:(o.h!=null?(((o.h*60+(o.m||0))%60)/5):(o.nm??null));
+  c.font=`800 ${tf}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle';
+  for(const n of nums){ const t=(n%12)/12*2*Math.PI, px=Math.sin(t)*r*.72, py=-Math.cos(t)*r*.72, l=Math.min(1,nb[n]||0);
+    if(gm!==null&&Math.abs(((gm-n)%12+18)%12-6)<.6){ c.fillStyle=fond; c.beginPath(); c.arc(px,py,r*(nombres==='quarts'?.17:.13),0,7); c.fill(); }
+    if(l>.05){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(px,py,r*.15,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.fillText(String(n),px,py+r*.01); }
+  c.fillStyle='#343a40'; c.beginPath(); c.arc(0,0,r*.07,0,7); c.fill(); c.restore(); }
 /* La MONTRE de Corentin, de face : horlogeDO (x, y, r) et son bracelet de cuir (br = longueur d'un brin, en r) ; o = les réglages de horlogeDO */
 function montrePd65P(c,x,y,r,o={},br=.46){ const z=o.z??1; if(z<=0) return; const k=Math.min(1.12,z); c.save(); c.translate(x,y); c.scale(k,k); const w=r*.74, a=r*.9, L=r*1.1+r*br;
   c.fillStyle='#8a5a2b'; c.strokeStyle='#4a2c12'; c.lineWidth=Math.max(2,r*.025);
@@ -36,7 +47,7 @@ function montrePd65P(c,x,y,r,o={},br=.46){ const z=o.z??1; if(z<=0) return; cons
   c.strokeStyle='rgba(255,236,200,.55)'; c.lineWidth=Math.max(1.5,r*.012); c.setLineDash([r*.04,r*.03]); for(const sg of [-1,1]){ c.beginPath(); c.moveTo(sg*(w/2-r*.06),-L+r*.05); c.lineTo(sg*(w/2-r*.06),-a); c.moveTo(sg*(w/2-r*.06),a); c.lineTo(sg*(w/2-r*.06),L-r*.05); c.stroke(); } c.setLineDash([]);
   c.fillStyle='#4a2c12'; for(let i=1;i<=2;i++){ const yy=a+(L-a)*i/3; if(yy<L-r*.06){ c.beginPath(); c.arc(0,yy,r*.03,0,7); c.fill(); } }
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=Math.max(2,r*.02); c.beginPath(); c.roundRect(r*1.06,-r*.1,r*.14,r*.2,r*.04); c.fill(); c.stroke(); c.restore();
-  horlogeDO(c,x,y,r,{coque:'#868e96',...o}); }
+  horlogePd65P(c,x,y,r,{coque:'#868e96',...o}); }
 /* CORENTIN, le guide : t-shirt orange, sac à dos vert, PIEDS NUS, la montre au poignet gauche ; leve = 0 → 1 (il lève le bras pour regarder sa montre) */
 function corentinPd65P(c,x,yBas,s,{leve=0,lueurMontre=0}={}){ const P='#e0ac69';
   c.save(); c.translate(x,yBas); c.scale(s,s); c.fillStyle='#2b8a3e'; c.strokeStyle='#1b5e20'; c.lineWidth=4; c.beginPath(); c.roundRect(-82,-398,164,176,30); c.fill(); c.stroke(); c.restore();
@@ -117,23 +128,23 @@ FILMS['lire-heure']=function(outils){
       apprisPd65P(c,T,2,-30,340,[`la grande${NBSP}:`,`les minutes, de 5${NBSP}en${NBSP}5`],tA2,{taille:62,coul:MR});
       apprisPd65P(c,T,3,-30,540,[`l’après-midi${NBSP}:`,`j’ajoute 12`],tA3,{taille:62,coul:'#ffd43b'});
       /* 8 h 20 : la petite entre le 8 et le 9, la grande sur le 4 */
-      horlogeDO(c,995,390,125,{h:8,m:20,lueur:{h:T<tA2?lu(T,tA1):0,m:T<tA3?lu(T,tA2):0}}); }
+      horlogePd65P(c,995,390,125,{h:8,m:20,lueur:{h:T<tA2?lu(T,tA1):0,m:T<tA3?lu(T,tA2):0}}); }
     else if(T>=rep2){ /* 16 h 15 : le cadran montre 4 h 15 */
-      montrePd65P(c,35,150,105,{h:4,m:15,lueur:{h:lu(T,g4)*(T<gGr?1:0),m:lu(T,gGr)},nb:{4:T<gGr?lu(T,g4):0,3:lu(T,g3)}},.15);
-      ligneTA(c,T,215,355,[['4',g4,HB],['+',gP,J],['12',g12],['=',g16-.05],['16',g16,HB]],100,{maxW:560});
-      ligneTA(c,T,215,460,[['3',g3,MR],['×',g15-.15,J],['5',g15-.15],['=',g15-.05],['15',g15,MR]],100,{maxW:560});
-      ligneTA(c,T,338,110,[['16',g16b,OK],['h',gH,OK],['15',g15b,OK]],110,{maxW:330});
-      piegeTA(c,T,'B',-54,572,['4 + 10'],gB,gAj,g12c+.3,{taille:58,faux:true}); piegeTA(c,T,'C',-54,668,['aiguilles échangées'],gC,gEc,gAi+.3,{taille:50}); }
+      montrePd65P(c,70,172,138,{h:4,m:15,lueur:{h:lu(T,g4)*(T<gGr?1:0),m:lu(T,gGr)},nb:{4:T<gGr?lu(T,g4):0,3:lu(T,g3)}},.03); /* 4 h 15 */
+      ligneTA(c,T,372,72,[['4',g4,HB],['+',gP,J],['12',g12]],80,{maxW:270}); ligneTA(c,T,372,180,[['=',g16-.05],['16',g16,HB],['h',mr2('heures'),HB]],80,{maxW:270});
+      ligneTA(c,T,215,378,[['3',g3,MR],['×',g15-.15,J],['5',g15-.15],['=',g15-.05],['15',g15,MR]],92,{maxW:560});
+      ligneTA(c,T,215,478,[['16',g16b,OK],['h',gH,OK],['15',g15b,OK]],100,{maxW:560});
+      piegeTA(c,T,'B',-54,580,['4 + 10'],gB,gAj,g12c+.3,{taille:56,faux:true}); piegeTA(c,T,'C',-54,672,['aiguilles échangées'],gC,gEc,gAi+.3,{taille:50}); }
     else if(T>=q2){ /* l'après-midi : petite juste après le 4, grande sur le 3 (4 h 15) */
       soleilPd65P(c,470,120,30,'#ff922b'); corentinPd65P(c,12,700,.6,{leve:1});
       montrePd65P(c,272,330,165,{h:4,m:15},.4); /* 4 h 15 : la petite juste après le 4, la grande pile sur le 3 */
       et(c,T,fAm,'l’après-midi',320,662,52,ORANGE); }
     else if(T>=rep1){ /* 7 h 40 */
-      montrePd65P(c,35,150,105,{h:7,m:40,lueur:{h:T<eGr?lu(T,ePe):0,m:lu(T,eGr)},nb:{8:T<eGr?lu(T,e8):lu(T,e8b)}},.15);
-      ligneTA(c,T,338,232,[[`7${NBSP}h`,e7,HB]],96);
-      ligneTA(c,T,215,375,[['8',e8b,MR],['×',e40-.15,J],['5',e40-.15],['=',e40-.05],['40',e40,MR]],100,{maxW:560});
-      ligneTA(c,T,338,110,[['7',e7b,OK],['h',eH2,OK],['40',e40b,OK]],110,{maxW:330});
-      piegeTA(c,T,'A',-54,500,[`8 heures${NBSP}:`,`pas encore${NBSP}!`],eA,ePr,eSu+.3,{taille:50}); piegeTA(c,T,'C',-54,632,['8 n’est pas','8 minutes'],eC,eOu,e5+.3,{taille:50}); }
+      montrePd65P(c,70,172,138,{h:7,m:40,lueur:{h:T<eGr?lu(T,ePe):0,m:lu(T,eGr)},nb:{8:T<eGr?lu(T,e8):lu(T,e8b)}},.03); /* 7 h 40 */
+      ligneTA(c,T,372,140,[[`7${NBSP}h`,e7,HB]],100);
+      ligneTA(c,T,215,378,[['8',e8b,MR],['×',e40-.15,J],['5',e40-.15],['=',e40-.05],['40',e40,MR]],92,{maxW:560});
+      ligneTA(c,T,215,478,[['7',e7b,OK],['h',eH2,OK],['40',e40b,OK]],100,{maxW:560});
+      piegeTA(c,T,'A',-54,582,[`8 heures${NBSP}:`,`pas encore${NBSP}!`],eA,ePr,eSu+.3,{taille:50}); piegeTA(c,T,'C',-54,682,['8 n’est pas 8 min'],eC,eOu,e5+.3,{taille:50}); }
     else if(T>=q1){ /* ce matin : petite entre le 7 et le 8, grande sur le 8 (7 h 40) */
       soleilPd65P(c,470,72,28,'#ffd43b'); corentinPd65P(c,12,700,.6,{leve:1});
       montrePd65P(c,272,330,165,{h:7,m:40},.4); /* 7 h 40 : la petite aux 2/3 entre le 7 et le 8, la grande pile sur le 8 */
@@ -162,7 +173,7 @@ FILMS['lire-heure']=function(outils){
       marcheurPd65P(c,450,600,.44,'#e64980','#f1c27d','#b5651d','#1c7ed6'); marcheurPd65P(c,540,592,.43,'#7048e8','#8d5524','#1a1008','#f59f00'); marcheurPd65P(c,625,600,.44,'#12b886','#c68642','#212529','#e03131'); marcheurPd65P(c,705,594,.42,'#fab005','#f1c27d','#d9a441','#495057');
       const lv=lu(T,tReg,.6); corentinPd65P(c,250,700,.8,{leve:lv,lueurMontre:T>=tMo?lu(T,tMo):0});
       if(T<tReg) et(c,T,finTitre+.08,'Corentin',250,222,58,BLEU); else et(c,T,tMo,'sa montre',250,222,58,ROSE,1);
-      et(c,T,tGu,'guide',60,440,54,VERT); et(c,T,tMa,'les marcheurs',635,298,52,ORANGE); et(c,T,tPh,'les phoques',960,210,52,BLEU);
+      et(c,T,tGu,'guide',45,440,54,VERT); et(c,T,tMa,'les marcheurs',635,298,52,ORANGE); et(c,T,tPh,'les phoques',960,210,52,BLEU);
       et(c,T,tRev,`la mer revient${NBSP}!`,600,90,54,ROSE); }
     tab.maj(); }
 
