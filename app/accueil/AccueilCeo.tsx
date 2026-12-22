@@ -220,7 +220,7 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
 
 /* ⭐ 22/12/2026, Frédéric : « maintenant on a PS et GS » → la maternelle a ses trois cartes,
    AVANT le CP. Mêmes phrases et mêmes comptes que /maternelle (les packs du coach). Pas de
-   lien « vidéos » : la vidéothèque /video n'a pas encore de filtre PS, MS, GS. */
+   lien « vidéos » seulement si la classe a des films au registre (dossiers ps/, ms/, gs/). */
 const MATERNELLE = [
   { slug: "ps", pastille: "PS", label: "Petite section", quoi: "Deux dessins, on touche le bon. Les nombres jusqu'à trois, parfois quatre.", pack: buildKnowledgePsMaths },
   { slug: "ms", pastille: "MS", label: "Moyenne section", quoi: "Trois dessins au choix. Les nombres jusqu'à six, les formes, les colliers à continuer.", pack: buildKnowledgeMsMaths },
@@ -274,6 +274,11 @@ export function ChoisisTaClasse() {
               <Link href="/maternelle" className="text-sky-700 hover:underline">
                 {pack.microSkills.length} petits jeux ›
               </Link>
+              {nbVideos(m.slug) > 0 && (
+                <Link href={`/video?classe=${m.slug}`} className="text-sky-700 hover:underline">
+                  {nbVideos(m.slug)} vidéos ›
+                </Link>
+              )}
               <Link href={`/cartes-mentales#${m.slug}`} className="text-sky-700 hover:underline">
                 Cartes en dessins ›
               </Link>

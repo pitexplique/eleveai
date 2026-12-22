@@ -27,6 +27,8 @@ export type VideoUne = { id: string; titre: string; src: string; poster: string 
 
 // Dossier de manim/sorties → libellé, dans l'ordre de la scolarité.
 const CLASSES: [string, string][] = [
+  // 22/12/2026 : la maternelle (dossiers ps/, ms/, gs/ : 54, 82 et 84 films au registre).
+  ["ps", "PS"], ["ms", "MS"], ["gs", "GS"],
   ["cp", "CP"], ["ce1", "CE1"], ["ce2", "CE2"], ["cm1", "CM1"], ["cm2", "CM2"],
   ["6e", "6e"], ["5e", "5e"], ["4e", "4e"], ["3e", "3e"],
   ["seconde", "2de"], ["premiere", "1re spé"], ["premiere-commun", "1re commun"],
