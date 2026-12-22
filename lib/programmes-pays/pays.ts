@@ -41,10 +41,14 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   // Québec (22/10, à remplir) : primaire en 3 cycles de 2 ans, secondaire 1 à 5
   // (16-17 ans), puis le cégep — pas de Terminale. Programme : PFEQ.
   quebec: [
+    // Programme-cycle du préscolaire : une seule matrice pour les 4 ans et les 5 ans.
+    { titre: "Préscolaire", classes: [{ cle: "maternelle", court: "Mat." }] },
     { titre: "Primaire", classes: [1, 2, 3, 4, 5, 6].map((n) => ({ cle: `${n}e-annee`, court: `${n}${n === 1 ? "re" : "e"}` })) },
     { titre: "Secondaire", classes: [1, 2, 3, 4, 5].map((n) => ({ cle: `sec-${n}`, court: `Sec ${n}` })) },
   ],
   maroc: [
+    // Préscolaire (22/12/2026) : cadre curriculaire 2018, deux niveaux, maroc-prescolaire.ts.
+    { titre: "Préscolaire", classes: [1, 2].map((n) => ({ cle: `prescolaire-${n}`, court: `Présc. ${n}` })) },
     { titre: "Primaire", classes: [1, 2, 3, 4, 5, 6].map((n) => ({ cle: `${n}aep`, court: `${n}AEP` })) },
     { titre: "Collège", classes: [1, 2, 3].map((n) => ({ cle: `${n}ac`, court: `${n}AC` })) },
     {
@@ -79,6 +83,8 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   // 2nde → Tle (bac). Matrices : senegal-elementaire.ts (CI → CM2), senegal-moyen.ts
   // (6e → 3e), senegal-secondaire.ts (2nde S, 1re S2, Tle S2).
   senegal: [
+    // Préscolaire (22/12/2026) : relié à la maternelle du coach, senegal-prescolaire.ts.
+    { titre: "Préscolaire", classes: ["PS", "MS", "GS"].map((c) => ({ cle: c.toLowerCase(), court: c })) },
     { titre: "Élémentaire", classes: ["CI", "CP", "CE1", "CE2", "CM1", "CM2"].map((c) => ({ cle: c.toLowerCase(), court: c })) },
     { titre: "Moyen", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) },
     {
@@ -112,6 +118,8 @@ export const CLASSES_PAYS: Record<SlugPays, { titre: string; classes: ClassePays
   // Côte d'Ivoire (MENA) : primaire CP1 → CM2, collège 6e → 3e (BEPC), lycée
   // 2nde C → Tle D (bac). Matrices : cote-divoire-primaire/college/lycee.ts.
   "cote-divoire": [
+    // Préscolaire (22/12/2026) : relié à la maternelle du coach, cote-divoire-prescolaire.ts.
+    { titre: "Préscolaire", classes: ["PS", "MS", "GS"].map((c) => ({ cle: c.toLowerCase(), court: c })) },
     { titre: "Primaire", classes: ["CP1", "CP2", "CE1", "CE2", "CM1", "CM2"].map((c) => ({ cle: c.toLowerCase(), court: c })) },
     { titre: "Collège", classes: ["6e", "5e", "4e", "3e"].map((c) => ({ cle: c, court: c })) },
     {

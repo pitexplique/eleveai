@@ -3,6 +3,7 @@ import { BELGIQUE_P1, BELGIQUE_P2, BELGIQUE_P3, BELGIQUE_P4, BELGIQUE_P5, BELGIQ
 import { BELGIQUE_S6 } from "./belgique-humanites";
 import { BELGIQUE_S1, BELGIQUE_S2, BELGIQUE_S3 } from "./belgique-secondaire";
 import { COTE_DIVOIRE_3E, COTE_DIVOIRE_4E, COTE_DIVOIRE_5E, COTE_DIVOIRE_6E } from "./cote-divoire-college";
+import { COTE_DIVOIRE_GS, COTE_DIVOIRE_MS, COTE_DIVOIRE_PS } from "./cote-divoire-prescolaire";
 import { COTE_DIVOIRE_1RE, COTE_DIVOIRE_2NDE, COTE_DIVOIRE_TLE } from "./cote-divoire-lycee";
 import {
   COTE_DIVOIRE_CE1,
@@ -17,7 +18,9 @@ import { ETATS_UNIS_GRADE_K } from "./etats-unis-grade-k";
 import { MAROC_3AC } from "./maroc-3ac";
 import { MAROC_1AC, MAROC_2AC } from "./maroc-college";
 import { MAROC_1BAC, MAROC_2BAC, MAROC_TC } from "./maroc-lycee";
+import { MAROC_PRESCOLAIRE_1, MAROC_PRESCOLAIRE_2 } from "./maroc-prescolaire";
 import { ONTARIO_9E_MTH1W } from "./ontario-9e-mth1w";
+import { QUEBEC_MATERNELLE } from "./quebec-prescolaire";
 import {
   QUEBEC_1E_ANNEE,
   QUEBEC_2E_ANNEE,
@@ -35,6 +38,7 @@ import {
   SENEGAL_CM2,
   SENEGAL_CP,
 } from "./senegal-elementaire";
+import { SENEGAL_GS, SENEGAL_MS, SENEGAL_PS } from "./senegal-prescolaire";
 import { SENEGAL_3E, SENEGAL_4E, SENEGAL_5E, SENEGAL_6E } from "./senegal-moyen";
 import { SENEGAL_1RE, SENEGAL_2NDE, SENEGAL_TLE } from "./senegal-secondaire";
 import { SUISSE_1_2H, SUISSE_3_4H } from "./suisse-romande-cycle1";
@@ -57,12 +61,17 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   QUEBEC_4E_ANNEE,
   QUEBEC_5E_ANNEE,
   QUEBEC_6E_ANNEE,
+  // Préscolaire (22/12/2026) : relié à la maternelle du coach (PS, MS, GS).
+  QUEBEC_MATERNELLE,
   MAROC_1AC,
   MAROC_2AC,
   MAROC_3AC,
   MAROC_TC,
   MAROC_1BAC,
   MAROC_2BAC,
+  // Préscolaire après : /pays/maroc sans classe ouvre toujours la 1AC.
+  MAROC_PRESCOLAIRE_1,
+  MAROC_PRESCOLAIRE_2,
   ETATS_UNIS_GRADE_8,
   // Le grade 8 d'abord : /pays/etats-unis sans classe l'ouvre toujours.
   ETATS_UNIS_GRADE_K,
@@ -100,6 +109,9 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   SENEGAL_CE2,
   SENEGAL_CM1,
   SENEGAL_CM2,
+  SENEGAL_PS,
+  SENEGAL_MS,
+  SENEGAL_GS,
   COTE_DIVOIRE_6E,
   COTE_DIVOIRE_5E,
   COTE_DIVOIRE_4E,
@@ -114,6 +126,9 @@ export const PROGRAMMES_PAYS: ProgrammePays[] = [
   COTE_DIVOIRE_CE2,
   COTE_DIVOIRE_CM1,
   COTE_DIVOIRE_CM2,
+  COTE_DIVOIRE_PS,
+  COTE_DIVOIRE_MS,
+  COTE_DIVOIRE_GS,
 ];
 
 export type { ProgrammePays, ContenuPays, Couverture, RenvoiMicro } from "./types";
