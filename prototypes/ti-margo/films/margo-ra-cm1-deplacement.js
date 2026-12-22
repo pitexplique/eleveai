@@ -128,7 +128,7 @@ FILMS['deplacement']=function(outils){
     else { /* l'âne en (6 ; 4) ; il recule de 3 vers la gauche */
       ardoise(c); const R=planRa104(c,G); const [x,y]=R.xy(6,4); pionAneRa104(c,x,y,36,{z:zoom(T,q+.3,.35)});
       if(T>=tGaQ){ carteFlecheRD(c,900,72,80,'g',{z:zoom(T,tGaQ,.35),coul:'#e8590c'}); ecrire(c,'3',975,74,62*Math.min(1,zoom(T,tGaQ,.35)),'#ffa94d'); }
-      if(T<tQuQ) et(c,T,tSiQ,'l’âne',528,72,62,BLEU); else if(T<tGaQ) et(c,T,tQuQ,`l’âne${NBSP}: ${cpRa104(6,4)}`,528,72,62,BLEU); else if(T<tOuQ) et(c,T,tGaQ,'3 carreaux vers la gauche',528,72,58,ORANGE); else et(c,T,tOuQ,`où est-il${NBSP}?`,528,72,64,ORANGE); }
+      if(T<tQuQ) et(c,T,tSiQ,'l’âne',528,72,62,BLEU); else if(T<tGaQ) et(c,T,tQuQ,`l’âne${NBSP}: ${cpRa104(6,4)}`,528,72,62,BLEU); else if(T<tOuQ) et(c,T,tGaQ,'vers la gauche',528,72,58,ORANGE); else et(c,T,tOuQ,`où est-il${NBSP}?`,528,72,64,ORANGE); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
