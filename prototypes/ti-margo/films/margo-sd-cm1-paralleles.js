@@ -101,9 +101,9 @@ FILMS['paralleles']=function(outils){
   const q40=mq('quarante'), qCm=mq('centimètres'), qPa=mq('partout'), qTr=mq('traces'), qCr=mq('croiser'), qLo=mq('loin');
   const rRe=mr('reste'), r40=mr('quarante'), rCm=mr('centimètres'), rPa=mr('parallèles'), rJa=mr('jamais'), LA=lettreT('01b-reponse','A'), LB=lettreT('01b-reponse','B'), rCr=mr('croit'), rTo=mr('toucher'), rRg=mr('regarde'), rRi=mr('rien');
   const cCh=mc('cherche'), cPa=mc('parallèles'), cAu=mc('autour'), cTr=mc('trouvé');
-  /* les deux traces (vues d'en haut) : y = 300 et y = 440, direction (1, 0) toutes les deux ; skis à gauche, Ti Margo file vers la gauche */
+  /* les deux traces (vues d'en haut) : y = 300 et y = 440, direction (1, 0) toutes les deux ; skis à DROITE, traces vers la gauche : Ti Margo file vers la droite, comme dans l'accroche */
   const YA=300, YB=440, XS=175;
-  const traces=(c,T,x2,{vis=1}={})=>{ lacHautSd78(c,160,720); traceSd78(c,XS,x2,YA,vis); traceSd78(c,XS,x2,YB,vis); skiSd78(c,105,YA,140); skiSd78(c,105,YB,140); };
+  const traces=(c,T,x2,{vis=1}={})=>{ lacHautSd78(c,160,720); traceSd78(c,1056-XS,1056-x2,YA,vis); traceSd78(c,1056-XS,1056-x2,YB,vis); c.save(); c.translate(1056,0); c.scale(-1,1); skiSd78(c,105,YA,140); skiSd78(c,105,YB,140); c.restore(); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le lac, le bateau, Ti Margo sur ses skis, le cygne vexé */
       const g=c.createLinearGradient(0,0,0,280); g.addColorStop(0,'#74c0fc'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(-50,-50,1160,330);
@@ -112,14 +112,14 @@ FILMS['paralleles']=function(outils){
       c.strokeStyle='rgba(255,255,255,.3)'; c.lineWidth=3; for(let i=0;i<22;i++){ const x=((i*197)-T*60)%1150+50, y=310+(i*53)%380; c.beginPath(); c.arc(x,y,16,Math.PI*1.15,Math.PI*1.85); c.stroke(); }
       const by=3*Math.sin(T*3), mx=560, my=566+4*Math.sin(T*2.6);
       /* les deux traces derrière les skis : deux droites de même direction (1, 0) */
-      c.lineCap='round'; for(const y of [my+6,my+40]){ c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=26; c.beginPath(); c.moveTo(-50,y); c.lineTo(mx-70,y); c.stroke(); c.strokeStyle='#fff'; c.lineWidth=10; c.stroke(); }
+      c.lineCap='round'; for(const y of [my+4,my+28]){ c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=22; c.beginPath(); c.moveTo(-50,y); c.lineTo(mx-70,y); c.stroke(); c.strokeStyle='#fff'; c.lineWidth=10; c.stroke(); }
       c.fillStyle='rgba(255,255,255,.8)'; for(const k of [0,1,2]){ c.beginPath(); c.arc(mx-74-k*20,my-6-k*6,14-k*3,0,7); c.fill(); }
-      c.fillStyle='#fd7e14'; c.strokeStyle='#a33f08'; c.lineWidth=3; for(const dy of [34,0]){ c.beginPath(); c.roundRect(mx-80,my+dy-6,190,14,7); c.fill(); c.stroke(); }
+      c.fillStyle='#fd7e14'; c.strokeStyle='#a33f08'; c.lineWidth=3; for(const dy of [22,0]){ c.beginPath(); c.roundRect(mx-80,my+dy-6,190,14,7); c.fill(); c.stroke(); }
       margoSd78(c,mx,my,1.25,{guidon:true,maillot:'#fd7e14'});
       bateauSd78(c,760,424,1,T); c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.beginPath(); c.moveTo(mx+92,my-130); c.lineTo(774,424-80+by); c.stroke();
       c.strokeStyle='#343a40'; c.lineWidth=8; c.beginPath(); c.moveTo(mx+92,my-150); c.lineTo(mx+92,my-108); c.stroke();
       cygneSd78(c,190-6*T,480,.9,{sens:-1,vexe:lu(T,tDe,.5),T});
-      et(c,T,tSk,'le ski nautique',640,72,66,BLEU); et(c,T,tTr,'deux traces',215,672,58,ORANGE); et(c,T,tDr,`bien droites${NBSP}!`,690,672,58,VERT,1); }
+      et(c,T,tSk,'le ski nautique',640,72,66,BLEU); et(c,T,tTr,'deux traces',215,652,58,ORANGE); et(c,T,tDr,`bien droites${NBSP}!`,690,652,58,VERT,1); }
     else if(T>=com){ /* à toi : cherche deux droites parallèles autour de toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       if(T>=cCh) ecrire(c,'cherche deux droites',600,230,72,'#fff');
@@ -132,18 +132,18 @@ FILMS['paralleles']=function(outils){
       piegeTA(c,T,'A',110,340,['même très longues,','jamais'],LA,rCr,rTo+.3,{taille:84,r:44,maxW:820});
       piegeTA(c,T,'B',110,580,['penchées ou pas'],LB,rRg,rRi+.3,{taille:84,r:44,maxW:820}); }
     else if(T>=r){ /* toujours 40 cm : parallèles, elles filent sans fin */
-      const v=lu(T,rRe,1.4); traces(c,T,860+120*v);
-      if(v>=1){ c.fillStyle='#fff'; for(const k of [1,2,3]){ c.beginPath(); c.arc(980+k*17,YA,5,0,7); c.arc(980+k*17,YB,5,0,7); c.fill(); } }
-      for(const x of [250,530,810]) flecheSd78(c,x,YA,YB);
-      for(const x of [250,530,810]) ecrire(c,`40${NBSP}cm`,x+108,370,54,JA);
+      const v=lu(T,rRe,1.4); traces(c,T,960+20*v);
+      if(v>=1){ c.fillStyle='#fff'; for(const k of [1,2,3]){ c.beginPath(); c.arc(76-k*17,YA,5,0,7); c.arc(76-k*17,YB,5,0,7); c.fill(); } }
+      for(const x of [150,420,690]) flecheSd78(c,x,YA,YB);
+      for(const x of [150,420,690]) ecrire(c,`40${NBSP}cm`,x+108,370,54,JA);
       et(c,T,rPa,'parallèles',270,545,58,VERT,1); et(c,T,rJa,'elles ne se croisent jamais',500,662,50,ROSE);
       bandeauSRSd78(c,T,[['toujours',rRe],['40',r40],['cm',rCm]],96); }
     else { /* la question : deux traces, 40 cm partout */
-      traces(c,T,860);
-      flecheSd78(c,250,YA,YB,lu(T,q40,.5)); flecheSd78(c,530,YA,YB,lu(T,qPa,.5)); flecheSd78(c,810,YA,YB,lu(T,qPa+.3,.5));
-      if(T>=q40) ecrire(c,`40${NBSP}cm`,358,370,54*Math.min(1.08,zoom(T,q40,.35)),JA);
-      if(T>=qPa) ecrire(c,`40${NBSP}cm`,638,370,54*Math.min(1.08,zoom(T,qPa,.35)),JA);
-      if(T>=qPa+.3) ecrire(c,`40${NBSP}cm`,918,370,54*Math.min(1.08,zoom(T,qPa+.3,.35)),JA);
+      traces(c,T,960);
+      flecheSd78(c,150,YA,YB,lu(T,q40,.5)); flecheSd78(c,420,YA,YB,lu(T,qPa,.5)); flecheSd78(c,690,YA,YB,lu(T,qPa+.3,.5));
+      if(T>=q40) ecrire(c,`40${NBSP}cm`,258,370,54*Math.min(1.08,zoom(T,q40,.35)),JA);
+      if(T>=qPa) ecrire(c,`40${NBSP}cm`,528,370,54*Math.min(1.08,zoom(T,qPa,.35)),JA);
+      if(T>=qPa+.3) ecrire(c,`40${NBSP}cm`,798,370,54*Math.min(1.08,zoom(T,qPa+.3,.35)),JA);
       cygneSd78(c,880,650,.85,{sens:-1,T});
       if(T>=qLo) ecrire(c,'plus loin ?',300,600,70*Math.min(1.08,zoom(T,qLo,.35)),'#fff');
       bandeauSRSd78(c,T,[['écart',mq("L'écart")],[':',mq("L'écart")],['40',q40],['cm',qCm]],96); }
