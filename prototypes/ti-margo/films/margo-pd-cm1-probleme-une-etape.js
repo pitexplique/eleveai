@@ -40,11 +40,12 @@ function bandeauPd60(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle
 const ARDPd60='#1f3b2c';
 /* Un RENARD roux, de profil, debout : (x, yBas) le sol, s ; sens = 1 tête à droite ; proie = une souris dans la gueule ; saut = hauteur du bond. Longueur ≈ 405 × s (queue comprise), hauteur ≈ 255 × s */
 function renardPd60(c,x,yBas,s,{sens=1,proie=false,saut=0,queue=0}={}){ c.save(); c.translate(x,yBas-saut); c.scale(sens*s,s); c.lineJoin='round'; c.lineCap='round'; const R='#e8590c', RF='#a63c06', BC='#fff4e6', N='#2b1d14';
-  c.fillStyle=N; for(const a of [-60,66]){ c.beginPath(); c.roundRect(a,-98,18,98,8); c.fill(); }
+  const patte=(a,clair)=>{ c.fillStyle=clair?R:RF; c.beginPath(); c.moveTo(a-4,-112); c.quadraticCurveTo(a+12,-80,a+16,-52); c.lineTo(a+18,-6); c.lineTo(a+2,-6); c.lineTo(a-2,-52); c.quadraticCurveTo(a-8,-80,a-14,-108); c.closePath(); c.fill(); c.fillStyle=N; c.beginPath(); c.moveTo(a-1,-50); c.lineTo(a+17,-50); c.lineTo(a+18,-6); c.lineTo(a+2,-6); c.closePath(); c.fill(); c.beginPath(); c.ellipse(a+14,-4,14,6,0,0,7); c.fill(); };
+  for(const a of [-60,66]) patte(a,false);
   c.save(); c.translate(-80,-112); c.rotate(queue); c.fillStyle=R; c.strokeStyle=RF; c.lineWidth=3; c.beginPath(); c.moveTo(0,-10); c.quadraticCurveTo(-100,-46,-132,30); c.quadraticCurveTo(-120,62,-88,52); c.quadraticCurveTo(-46,24,0,22); c.closePath(); c.fill(); c.stroke();
   c.fillStyle=BC; c.beginPath(); c.ellipse(-118,44,22,17,.6,0,7); c.fill(); c.restore();
   c.fillStyle=R; c.strokeStyle=RF; c.lineWidth=3; c.beginPath(); c.ellipse(0,-118,98,42,0,0,7); c.fill(); c.stroke(); c.fillStyle=BC; c.beginPath(); c.ellipse(16,-88,58,12,0,0,7); c.fill();
-  c.fillStyle=N; for(const a of [-44,82]){ c.beginPath(); c.roundRect(a,-100,20,100,9); c.fill(); }
+  for(const a of [-44,82]) patte(a,true);
   c.fillStyle=R; c.beginPath(); c.moveTo(56,-150); c.lineTo(108,-200); c.lineTo(134,-156); c.lineTo(96,-96); c.closePath(); c.fill(); c.fillStyle=BC; c.beginPath(); c.moveTo(100,-156); c.lineTo(130,-156); c.lineTo(100,-100); c.closePath(); c.fill();
   c.fillStyle=R; c.strokeStyle=RF; for(const [a,b,d] of [[96,-206,122],[120,-208,146]]){ c.beginPath(); c.moveTo(a,b); c.lineTo((a+d)/2-4,-254); c.lineTo(d,b+4); c.closePath(); c.fill(); c.stroke(); c.fillStyle=N; c.beginPath(); c.moveTo((a+d)/2-10,-238); c.lineTo((a+d)/2-4,-254); c.lineTo((a+d)/2+2,-238); c.closePath(); c.fill(); c.fillStyle=R; }
   c.beginPath(); c.ellipse(118,-186,38,30,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(140,-202); c.lineTo(192,-182); c.lineTo(140,-166); c.closePath(); c.fill(); c.stroke();
@@ -60,7 +61,7 @@ function sourisPd60(c,x,y,s,z=1,pendue=false){ if(z<=0) return; c.save(); c.tran
 /* Un CROISSANT DE LUNE sur l'ardoise : (x, y), r */
 function lunePd60(c,x,y,r,z=1,coul='#ffe066'){ if(z<=0) return; r*=Math.min(1.08,z); c.save(); c.fillStyle=coul; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.fillStyle=ARDPd60; c.beginPath(); c.arc(x+r*.45,y-r*.25,r*.82,0,7); c.fill(); c.restore(); }
 /* Le TALUS FLEURI au soleil couchant, le terrier creusé dedans (l'accroche) */
-function talusPd60(c,T){ c.fillStyle='#ffb25b'; c.fillRect(-50,-50,1160,830); c.fillStyle='#ffd08a'; c.fillRect(-50,200,1160,200); c.fillStyle='#ffe8a3'; c.beginPath(); c.arc(760,330,70,0,7); c.fill();
+function talusPd60(c,T){ c.fillStyle='#ffb25b'; c.fillRect(-50,-50,1160,830); c.fillStyle='#ffd08a'; c.fillRect(-50,200,1160,200); c.fillStyle='rgba(255,236,153,.45)'; c.beginPath(); c.arc(840,250,100,0,7); c.fill(); c.fillStyle='#ff922b'; c.beginPath(); c.arc(840,250,64,0,7); c.fill(); c.fillStyle='#ffa94d'; c.beginPath(); c.arc(828,238,44,0,7); c.fill();
   c.fillStyle='#b07b9e'; c.beginPath(); c.moveTo(-50,400); c.quadraticCurveTo(250,300,520,380); c.quadraticCurveTo(800,320,1110,390); c.lineTo(1110,500); c.lineTo(-50,500); c.closePath(); c.fill();
   c.fillStyle='#5c940d'; c.beginPath(); c.moveTo(-50,470); c.quadraticCurveTo(400,380,1110,450); c.lineTo(1110,780); c.lineTo(-50,780); c.closePath(); c.fill();
   c.fillStyle='#8a5a35'; c.beginPath(); c.ellipse(620,560,96,64,0,Math.PI,0); c.lineTo(716,580); c.lineTo(524,580); c.closePath(); c.fill(); c.fillStyle='#2b1d14'; c.beginPath(); c.ellipse(620,566,70,48,0,Math.PI,0); c.lineTo(690,580); c.lineTo(550,580); c.closePath(); c.fill();
@@ -101,15 +102,15 @@ FILMS['probleme-une-etape']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le talus, la renarde et ses renardeaux, Ti Margo cachée derrière un tronc */
       talusPd60(c,T);
-      for(const [x,y,s,sens,ph] of [[565,652,.5,-1,0],[795,660,.5,1,1.7],[680,712,.47,1,3.1]]) renardPd60(c,x,y,s,{sens,saut:Math.max(0,Math.sin(T*4.2+ph))*34,queue:Math.sin(T*5+ph)*.15});
-      renardPd60(c,250,640,1.0,{proie:T>=tAp,queue:Math.sin(T*2)*.08});
-      c.save(); c.translate(880,0); c.scale(-1,1); margoPd60(c,0,690,1.1,{}); c.restore(); troncPd60(c,900,995);
-      et(c,T,tCh,'chut…',640,80,66,ROSE); et(c,T,tRe,'une renarde',250,196,62,ORANGE); et(c,T,tRx,'ses renardeaux',640,305,60,VERT); }
+      for(const [x,y,s,sens,ph] of [[515,652,.6,-1,0],[780,712,.6,1,1.7]]) renardPd60(c,x,y,s,{sens,saut:Math.max(0,Math.sin(T*4.2+ph))*34,queue:Math.sin(T*5+ph)*.15});
+      renardPd60(c,205,640,.9,{proie:T>=tAp,queue:Math.sin(T*2)*.08});
+      c.save(); c.translate(945,0); c.scale(-1,1); margoPd60(c,0,690,1.1,{}); c.restore(); troncPd60(c,962,1040);
+      et(c,T,tCh,'chut…',640,80,66,ROSE); et(c,T,tRe,'une renarde',250,196,62,ORANGE); et(c,T,tRx,'ses renardeaux',520,330,60,VERT); }
     else if(T>=com){ /* à toi : le terrier à 150 m, déjà 65 m */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       const x0=110, x1=950, xk=x0+(x1-x0)*65/150, y=500;
       c.save(); c.strokeStyle='#d9b98a'; c.lineWidth=14; c.lineCap='round'; c.beginPath(); c.moveTo(x0,y); c.lineTo(x1,y); c.stroke(); c.restore();
-      if(T>=cTe){ c.fillStyle='#8a5a35'; c.beginPath(); c.ellipse(x1+12,y,74,62,0,Math.PI,0); c.closePath(); c.fill(); c.fillStyle='#120b07'; c.beginPath(); c.ellipse(x1+12,y,44,38,0,Math.PI,0); c.closePath(); c.fill(); et(c,T,cTe,'le terrier',x1-30,200,52,VERT); }
+      if(T>=cTe){ c.fillStyle='#8a5a35'; c.beginPath(); c.ellipse(x1+12,y,74,62,0,Math.PI,0); c.closePath(); c.fill(); c.fillStyle='#120b07'; c.beginPath(); c.ellipse(x1+12,y,44,38,0,Math.PI,0); c.closePath(); c.fill(); et(c,T,cTe,'le terrier',x1-50,200,52,VERT); }
       if(T>=c150){ accoladePd60(c,x0,x1+12,345,'#ffd43b',false,(T-c150)/.3); ecrire(c,`150${NBSP}m`,(x0+x1)/2,282,84*Math.min(1.08,zoom(T,c150,.35)),'#ffd43b'); }
       if(T>=c65){ c.save(); c.strokeStyle='#ff8787'; c.lineWidth=14; c.lineCap='round'; c.beginPath(); c.moveTo(x0,y); c.lineTo(x0+(xk-x0)*Math.min(1,(T-c65)/.6),y); c.stroke(); c.restore();
         accoladePd60(c,x0,xk,560,'#ff8787',true,(T-c65)/.3); ecrire(c,`déjà 65${NBSP}m`,(x0+xk)/2,620,72*Math.min(1.08,zoom(T,c65,.35)),'#ff8787'); }

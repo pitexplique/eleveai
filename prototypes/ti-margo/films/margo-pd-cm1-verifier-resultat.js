@@ -90,18 +90,19 @@ FILMS['verifier-resultat']=function(outils){
     if(T<q){ /* l'accroche : le large, la baleine bleue et son petit sous le petit bateau ; Ti Margo se penche */
       merPd63(c,230); const g=Math.sin(T*.6)*14, o=Math.sin(T*2)*.08;
       baleinePd63(c,505+g,440,820,{ondule:o}); baleinePd63(c,340+g*1.2,622,240,{ondule:-o});
-      c.save(); c.translate(820,0); c.rotate(0); margoPd63(c,0,226,.62,{coiffe:'chapeau'}); c.restore(); bateauPd63(c,800,232);
-      if(T<tPl) et(c,T,tBa,'la baleine bleue',300,90,66,BLEU); else et(c,T,tPl,'le plus gros animal',330,90,62,BLEU,1);
+      c.save(); c.translate(800,226); c.rotate(.42); margoPd63(c,0,0,.62,{coiffe:'chapeau'}); c.scale(.62,.62); c.fillStyle='#7cc242'; c.beginPath(); c.ellipse(36,-150,24,15,0,0,7); c.fill(); c.fillStyle='#5c1f0e'; c.beginPath(); c.ellipse(38,-152,11,14,0,0,7); c.fill(); c.fillStyle='#e8590c'; c.beginPath(); c.ellipse(38,-146,6,5,0,0,7); c.fill(); c.restore(); bateauPd63(c,800,232);
+      if(T<tPl) et(c,T,tBa,'la baleine bleue',315,90,66,BLEU); else et(c,T,tPl,'le plus gros animal',345,90,62,BLEU,1);
       et(c,T,tBe,'son bébé',700,640,62,ROSE); }
     else if(T>=com){ /* à toi : 5 baleines de 29 m bout à bout */
       merPd63(c,170,false); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      const L=190, w=1.06*L;
-      for(let i=0;i<5;i++){ const t=cBo+i*.12; if(T>=c5+i*.1) baleinePd63(c,26+.56*L+i*w,430,L,{ondule:Math.sin(T*2+i)*.08}); }
+      const L=190, w=1.06*L, H=1.25;
+      for(let i=0;i<5;i++){ const t=cBo+i*.12; if(T>=c5+i*.1){ c.save(); c.translate(26+.56*L+i*w,430); c.scale(1,H); baleinePd63(c,0,0,L,{ondule:Math.sin(T*2+i)*.08}); c.restore(); } }
       if(T>=c5) et(c,T,c5,'5 baleines',300,250,58,BLEU); if(T>=c29) et(c,T,c29,`29${NBSP}m chacune`,760,250,58,VERT);
       if(T>=cEn){ mesurePd63(c,26,26+5*w,560,'#ffd43b',(T-cEn)/.6); if(T>=cEn+.6) ecrire(c,`environ${NBSP}?`,528,630,90*Math.min(1.08,zoom(T,cEn+.6,.35)),'#ffd43b'); } }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,130,[['28',q],['−',q,J],['7',q],['=',q],[`21${NBSP}m`,q,OK]],120);
-      piegeTA(c,T,'A',130,350,[`35${NBSP}m : plus que`,`la maman entière${NBSP}!`],LA,rDe,rEn+.3,{taille:76,r:44,maxW:800}); piegeTA(c,T,'C',130,565,['28 × 7 = 196 m',`aucune baleine si longue${NBSP}!`],LC,rMu,rLo+.3,{taille:76,r:44,maxW:800}); }
+      ardoise(c); ligneTA(c,T,528,110,[['28',q],['−',q,J],['7',q],['=',q],[`21${NBSP}m`,q,OK]],110);
+      { const X=ligneTA(c,T,500,225,[['21',q,'#ced4da'],['+',q,J],['7',q,'#ced4da'],['=',q,'#ced4da'],['28',q,OK]],80); c.save(); c.strokeStyle='#8ce99a'; c.lineWidth=11; c.lineCap='round'; c.lineJoin='round'; const xx=X[4][1]+34; c.beginPath(); c.moveTo(xx,225); c.lineTo(xx+18,244); c.lineTo(xx+50,202); c.stroke(); c.restore(); }
+      piegeTA(c,T,'A',130,390,[`35${NBSP}m : plus que`,`la maman entière${NBSP}!`],LA,rDe,rEn+.3,{taille:76,r:44,maxW:800}); piegeTA(c,T,'C',130,590,['28 × 7 = 196 m',`aucune baleine si longue${NBSP}!`],LC,rMu,rLo+.3,{taille:76,r:44,maxW:800}); }
     else if(T>=r-.1){ /* 28 − 7 = 21 : l'écart, plus petit que la maman */
       merPd63(c,-60,false); deuxBaleines(T);
       if(T>=rEc){ c.save(); c.setLineDash([16,10]); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(nezB,yB-60); c.lineTo(nezB,yB+60); c.moveTo(nezM,yM+90); c.lineTo(nezM,yB+60); c.stroke(); c.restore();
@@ -115,7 +116,7 @@ FILMS['verifier-resultat']=function(outils){
       mesurePd63(c,X0,nezB,yB+80,'#ffc078',(T-t7)/.4);
       if(T>=tCo){ c.save(); c.setLineDash([16,10]); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(nezB,yB+80); c.lineTo(nezM,yB+80); c.moveTo(nezM,yM+150); c.lineTo(nezM,yB+96); c.stroke(); c.restore(); ecrire(c,'?',(nezB+nezM)/2,yB+135,96*Math.min(1.08,zoom(T,tCo,.35)),'#ffd43b'); }
       et(c,T,t28,`28${NBSP}m`,(X0+nezM)/2,yM+150,58,BLEU); et(c,T,t7,`7${NBSP}m`,(X0+nezB)/2,yB+135,58,ORANGE);
-      bandeauPd63(c,T,[['la maman',tMa,'#74c0fc'],['et',tBb,'#ced4da'],['le bébé',tBb,'#ffc078']],88); }
+      if(T<tCo) bandeauPd63(c,T,[['la maman',tMa,'#74c0fc'],['et',tBb,'#ced4da'],['le bébé',tBb,'#ffc078']],88); else bandeauPd63(c,T,[['de combien',tCo,'#ffd43b'],['plus longue',tLo,'#ffd43b'],['?',tLo,'#ffd43b']],80); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

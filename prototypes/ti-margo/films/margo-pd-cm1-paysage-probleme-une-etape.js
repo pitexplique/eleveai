@@ -55,19 +55,23 @@ function firminPd60P(c,x,yBas,s,{panier=true,plein=true,beche=false}={}){
     c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.moveTo(108,-74); c.lineTo(148,-74); c.lineTo(146,0); c.lineTo(112,0); c.closePath(); c.fill(); c.stroke(); }
   c.restore(); if(panier&&!beche) panierPd60P(c,x+104*s,yBas-216*s,s,plein); }
 /* FILOU, le chien truffier (poil bouclé crème, taches brunes), de profil : (x, yBas) le sol, s ; nez = 1 : la truffe au sol, 0 : tête haute ; sens = 1 tête à droite. Longueur ≈ 330 × s, hauteur ≈ 240 × s */
-function chienPd60P(c,x,yBas,s,{nez=1,sens=1,bob=0}={}){ c.save(); c.translate(x,yBas); c.scale(sens*s,s); c.lineJoin='round'; c.lineCap='round'; const P='#e2c49c', F='#8a5a35', L='#5c3a1e';
-  c.fillStyle='#c9a77c'; for(const a of [-62,62]){ c.beginPath(); c.roundRect(a-2,-112,26,112,11); c.fill(); }
-  c.strokeStyle=P; c.lineWidth=24; c.beginPath(); c.moveTo(-104,-146); c.quadraticCurveTo(-150,-196,-118,-232); c.stroke(); 
-  c.fillStyle=P; c.strokeStyle=L; c.lineWidth=4; c.beginPath(); c.ellipse(0,-132,116,56,0,0,7); c.fill(); c.stroke();
-  c.fillStyle=F; c.beginPath(); c.ellipse(-34,-152,46,30,.2,0,7); c.fill();
-  c.strokeStyle='rgba(92,58,30,.45)'; c.lineWidth=2.5; for(const [a,b] of [[-80,-130],[-50,-110],[-10,-150],[20,-118],[50,-150],[80,-125],[-90,-160],[5,-175],[60,-175]]){ c.beginPath(); c.arc(a,b,9,Math.PI*.1,Math.PI*1.6); c.stroke(); }
-  c.fillStyle=P; c.strokeStyle=L; c.lineWidth=4; for(const a of [-84,46]){ c.beginPath(); c.roundRect(a,-110,30,110,12); c.fill(); c.stroke(); c.fillStyle='#d1b48a'; c.beginPath(); c.ellipse(a+16,-6,19,8,0,0,7); c.fill(); c.stroke(); c.fillStyle=P; }
+function chienPd60P(c,x,yBas,s,{nez=1,sens=1,bob=0}={}){ c.save(); c.translate(x,yBas); c.scale(sens*s,s); c.lineJoin='round'; c.lineCap='round'; const P='#e2c49c', P2='#cfae84', F='#8a5a35', L='#5c3a1e';
+  /* une patte articulée : épaule (a, b), coude ou jarret (m), pied (p) ; arriere = jarret vers l'arrière */
+  const patte=(pts,coul)=>{ c.strokeStyle=L; c.lineWidth=32; c.beginPath(); c.moveTo(...pts[0]); for(const q of pts.slice(1)) c.lineTo(...q); c.stroke(); c.strokeStyle=coul; c.lineWidth=25; c.beginPath(); c.moveTo(...pts[0]); for(const q of pts.slice(1)) c.lineTo(...q); c.stroke();
+    const [px,py]=pts[pts.length-1]; c.fillStyle=coul; c.strokeStyle=L; c.lineWidth=3.5; c.beginPath(); c.ellipse(px+8,py-2,20,10,0,0,7); c.fill(); c.stroke(); };
+  patte([[-70,-118],[-92,-62],[-70,-34],[-72,-10]],P2); patte([[64,-112],[74,-58],[66,-10]],P2);
+  c.strokeStyle=L; c.lineWidth=30; c.beginPath(); c.moveTo(-104,-150); c.quadraticCurveTo(-150,-196,-120,-234); c.stroke(); c.strokeStyle=P; c.lineWidth=23; c.beginPath(); c.moveTo(-104,-150); c.quadraticCurveTo(-150,-196,-120,-234); c.stroke();
+  c.fillStyle=P; c.strokeStyle=L; c.lineWidth=4; c.beginPath(); c.moveTo(-118,-128); c.bezierCurveTo(-124,-176,-70,-184,-10,-176); c.bezierCurveTo(50,-172,96,-190,112,-150); c.bezierCurveTo(124,-118,104,-92,70,-90); c.bezierCurveTo(20,-84,-30,-104,-70,-96); c.bezierCurveTo(-100,-92,-116,-104,-118,-128); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle=F; c.beginPath(); c.ellipse(-40,-152,44,24,.15,0,7); c.fill();
+  c.strokeStyle='rgba(92,58,30,.45)'; c.lineWidth=2.5; for(const [a,b] of [[-80,-124],[-50,-112],[-10,-150],[20,-118],[50,-150],[80,-125],[-95,-150],[5,-168],[60,-168]]){ c.beginPath(); c.arc(a,b,9,Math.PI*.1,Math.PI*1.6); c.stroke(); }
+  patte([[-48,-112],[-66,-60],[-42,-32],[-44,-10]],P); patte([[86,-108],[96,-56],[90,-10]],P);
   const hx=nez?128:138, hy=(nez?-84:-212)+bob, an=nez?1.0:0;
-  c.fillStyle=P; c.beginPath(); c.moveTo(60,-176); c.quadraticCurveTo(hx-6,hy-44,hx+22,hy-14); c.lineTo(hx-12,hy+34); c.quadraticCurveTo(96,-110,70,-96); c.closePath(); c.fill(); c.stroke();
-  c.save(); c.translate(hx,hy); c.rotate(an); c.beginPath(); c.ellipse(0,0,44,38,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(24,-20,44,40,18); c.fill(); c.stroke();
-  c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.beginPath(); c.roundRect(-54,-34,14,68,6); c.fill(); c.stroke(); c.fillStyle='#fcc419'; c.beginPath(); c.arc(-40,28,7,0,7); c.fill(); c.strokeStyle=L;
+  c.fillStyle=P; c.strokeStyle=L; c.lineWidth=4; c.beginPath(); c.moveTo(60,-176); c.quadraticCurveTo(hx-6,hy-44,hx+22,hy-14); c.lineTo(hx-12,hy+34); c.quadraticCurveTo(96,-110,70,-96); c.closePath(); c.fill(); c.stroke();
+  c.save(); c.translate(hx,hy); c.rotate(an);
+  c.fillStyle='#e03131'; c.strokeStyle='#8f1d1d'; c.lineWidth=3; c.beginPath(); c.roundRect(-62,-38,15,76,6); c.fill(); c.stroke(); c.fillStyle='#fcc419'; c.beginPath(); c.arc(-50,36,7,0,7); c.fill();
+  c.fillStyle=P; c.strokeStyle=L; c.lineWidth=4; c.beginPath(); c.ellipse(0,0,44,38,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(24,-20,44,40,18); c.fill(); c.stroke();
   c.fillStyle='#212529'; c.beginPath(); c.ellipse(68,0,11,13,0,0,7); c.fill(); c.beginPath(); c.arc(8,-14,5.5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(10,-16,1.8,0,7); c.fill();
-  c.fillStyle=F; c.strokeStyle=L; c.beginPath(); c.ellipse(-22,10,17,34,.25,0,7); c.fill(); c.stroke(); c.restore(); c.restore(); }
+  c.fillStyle=F; c.strokeStyle=L; c.beginPath(); c.ellipse(-18,8,16,32,.25,0,7); c.fill(); c.stroke(); c.restore(); c.restore(); }
 /* Le BOIS DE CHÊNES au matin, dans la brume (l'accroche) ; le sol est coupé pour voir sous la terre à partir de y = 624 */
 function boisPd60P(c,T){ c.fillStyle='#d6e6db'; c.fillRect(-140,-60,1340,860); c.fillStyle='#f3f0d8'; c.beginPath(); c.arc(300,130,58,0,7); c.fill();
   for(const [x,h] of [[90,300],[330,250],[600,320],[760,270],[980,300]]) chenePd60P(c,x,566,h,'#9ec2a8','#8aa08f');
@@ -81,8 +85,8 @@ function brumePd60P(c,T){ c.save(); c.fillStyle='rgba(255,255,255,.3)'; for(let 
 function blocPd60P(c,T,t,x0,x1,y,h,coul,txt,{tTxt=t,coulTxt='#212529',taille=58}={}){ if(T<t) return; const u=Math.min(1,(T-t)/.4); c.save(); c.fillStyle=coul; c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.beginPath(); c.roundRect(x0,y,Math.max(1,(x1-x0)*u),h,10); c.fill(); c.stroke();
   if(txt&&u>=1&&T>=tTxt) ecrire(c,txt,(x0+x1)/2,y+h/2+2,taille*Math.min(1.08,zoom(T,tTxt,.35)),coulTxt); c.restore(); }
 /* L'ÉTAL du marché, avec sa toile rayée : de x0 à x1, plateau à y */
-function etalPd60P(c,x0,x1,y){ c.save(); c.fillStyle='#868e96'; for(const x of [x0+8,x1-22]) c.fillRect(x,y-250,14,250); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x0-10,y-250); c.lineTo(x1+4,y-250); c.lineTo(x1-6,y-300); c.lineTo(x0,y-300); c.closePath(); c.fill();
-  const n=7, w=(x1-x0+14)/n; for(let i=0;i<n;i+=2){ c.fillStyle='#e03131'; c.fillRect(x0-10+i*w,y-250,w,26); } c.strokeStyle='#c92a2a'; c.lineWidth=3; c.strokeRect(x0-10,y-250,x1-x0+14,26); c.restore(); }
+function etalPd60P(c,x0,x1,y,H=250){ c.save(); c.fillStyle='#868e96'; for(const x of [x0+8,x1-22]) c.fillRect(x,y-H,14,H); c.fillStyle='#fff'; c.beginPath(); c.moveTo(x0-10,y-H); c.lineTo(x1+4,y-H); c.lineTo(x1-6,y-H-50); c.lineTo(x0,y-H-50); c.closePath(); c.fill();
+  const n=7, w=(x1-x0+14)/n; for(let i=0;i<n;i+=2){ c.fillStyle='#e03131'; c.fillRect(x0-10+i*w,y-H,w,26); } c.strokeStyle='#c92a2a'; c.lineWidth=3; c.strokeRect(x0-10,y-H,x1-x0+14,26); c.restore(); }
 function tablePd60P(c,x0,x1,y,yBas){ c.save(); c.fillStyle='#e9d8a6'; c.strokeStyle='#8a6d3b'; c.lineWidth=4; c.beginPath(); c.rect(x0,y,x1-x0,yBas-y); c.fill(); c.stroke(); c.strokeStyle='rgba(138,109,59,.45)'; c.lineWidth=3; for(let x=x0+30;x<x1;x+=30){ c.beginPath(); c.moveTo(x,y+6); c.lineTo(x,yBas-6); c.stroke(); } c.restore(); }
 /* Une BOÎTE en bois (à truffes), ouverte : (x, yBas), w */
 function boitePd60P(c,x,yBas,w,z=1){ if(z<=0) return; c.save(); c.translate(x,yBas); const k=Math.min(1.08,z); c.scale(k,k); c.fillStyle='#c08a4a'; c.strokeStyle='#6b3f1d'; c.lineWidth=3; c.beginPath(); c.rect(-w/2,-w*.7,w,w*.7); c.fill(); c.stroke();
@@ -127,18 +131,18 @@ FILMS['probleme-une-etape']=function(outils){
       et(c,T,ap+.3,'un problème à une étape',520,62,60,ORANGE); apprisPd60P(c,T,1,-10,210,['ce que je sais'],tA1,{taille:66,coul:'#74c0fc'});
       apprisPd60P(c,T,2,-10,360,['ce que je cherche'],tA2,{taille:66,coul:'#ffc078'});
       apprisPd60P(c,T,3,-10,510,['mon calcul,','puis je vérifie'],tA3,{taille:66,coul:'#8ce99a'});
-      chienPd60P(c,880,705,.42,{nez:0}); firminPd60P(c,1010,705,.45); }
+      chienPd60P(c,880,705,.62,{nez:0}); firminPd60P(c,1060,705,.66,{panier:false}); }
     else if(T>=rep2){ /* 135 ÷ 5 = 27 ; 5 × 27 = 135 ✔ */
       et(c,T,uPa,'un partage égal',215,62,54,BLEU);
       ligneTA(c,T,215,175,[['135',u135],['÷',uDi,J],['5',u5],['=',u27-.05],[`27${NBSP}g`,u27,OK]],100,{maxW:560});
       const X=ligneTA(c,T,190,295,[['5',uGr+.5,'#ced4da'],['×',uGr+.5,J],['27',uGr+.5,'#ced4da'],['=',uGr+.5,'#ced4da'],['135',uGr+.5,'#ced4da']],80,{maxW:470}); cochePd60P(c,T,uGr+.8,X[4][1]+50,288,62);
       piegeTA(c,T,'B',-54,445,['135 × 5 = 675 g',`plus que le panier${NBSP}!`],uB,uMu,uPn+.3,{taille:54}); piegeTA(c,T,'C',-54,610,['135 − 5 = 130 g','sans partager'],uC,uEn,uPt+.3,{taille:54}); }
     else if(T>=q2){ /* 135 g de truffes, 5 boîtes */
-      et(c,T,s135,`135${NBSP}g de truffes`,220,60,50,ROSE); panierPd60P(c,60,152,1.25,true);
-      tablePd60P(c,-80,372,520,560); c.fillStyle='#8a6d3b'; c.fillRect(-60,560,22,145); c.fillRect(330,560,22,145);
-      for(let i=0;i<5;i++){ const t=sBo+i*.1; if(T>=s5) boitePd60P(c,-30+i*87,520,70,zoom(T,Math.max(s5,t),.3)); }
-      et(c,T,s5,'5 boîtes',345,240,50,BLEU); et(c,T,sAu,'autant dans chacune',200,385,48,ORANGE);
-      firminPd60P(c,452,705,.36,{panier:false}); }
+      et(c,T,s135,`135${NBSP}g de truffes`,190,170,50,ROSE); et(c,T,sAu,'autant dans chacune',215,62,48,ORANGE);
+      tablePd60P(c,130,505,520,560); c.fillStyle='#8a6d3b'; c.fillRect(150,560,22,145); c.fillRect(463,560,22,145);
+      for(let i=0;i<5;i++){ const t=sBo+i*.1; if(T>=s5) boitePd60P(c,173+i*72,520,60,zoom(T,Math.max(s5,t),.3)); }
+      et(c,T,s5,'5 boîtes',330,300,50,BLEU);
+      firminPd60P(c,-20,710,.56,{panier:true,plein:true}); }
     else if(T>=rep1){ /* 7 × 16 = 7 × 10 + 7 × 6 = 112 */
       if(T<rMu) et(c,T,rGr,'des groupes égaux',215,60,52,BLEU); else et(c,T,rMu,'je multiplie',215,60,54,VERT);
       ligneTA(c,T,215,170,[['7',r7],['×',rF,J],['10',r10],['=',r70-.05],['70',r70]],92,{maxW:560});
@@ -146,28 +150,28 @@ FILMS['probleme-une-etape']=function(outils){
       ligneTA(c,T,215,390,[['70',r112-.3],['+',r112-.3,J],['42',r112-.3],['=',r112-.05],['112',r112,OK]],92,{maxW:560});
       piegeTA(c,T,'A',-54,510,['7 + 16 = 23','rangées + chênes'],rA,rAd,rCh2+.3,{taille:52}); piegeTA(c,T,'C',-54,640,['72 : retenue oubliée'],rC,rOu,rRe+.4,{taille:52}); }
     else if(T>=q1){ /* 7 rangées de 16 chênes */
-      if(T>=qRa) for(let r=0;r<7;r++){ const y=128+r*58, t=qRa+r*.08; if(T>=t){ c.fillStyle='#6d4a2c'; c.fillRect(-88,y-2,580,6); } if(T>=q16) for(let k=0;k<16;k++){ const tt=q16+r*.06+k*.012; if(T>=tt){ const z=Math.min(1.08,zoom(T,tt,.25)); chenePd60P(c,-70+k*36.5,y,46*z); } } }
+      if(T>=qRa) for(let r=0;r<7;r++){ const y=110+r*50, t=qRa+r*.08; if(T>=t){ c.fillStyle='#6d4a2c'; c.fillRect(-88,y-2,580,6); } if(T>=q16) for(let k=0;k<16;k++){ const tt=q16+r*.06+k*.012; if(T>=tt){ const z=Math.min(1.08,zoom(T,tt,.25)); chenePd60P(c,-70+k*36.5,y,42*z); } } }
       et(c,T,q7,'7 rangées',100,540,52,BLEU); et(c,T,q16,'de 16 chênes',130,640,52,VERT);
-      firminPd60P(c,420,710,.42,{beche:true}); }
+      firminPd60P(c,405,712,.56,{beche:true}); }
     else if(T>=l3){ /* la méthode, toujours la même */
       et(c,T,cPa,'à chaque fois, pareil',520,64,56,ORANGE);
       apprisPd60P(c,T,1,40,200,['ce que je sais'],cSa,{taille:66,coul:'#74c0fc'}); apprisPd60P(c,T,2,40,340,['ce que je cherche'],cCh,{taille:66,coul:'#ffc078'}); apprisPd60P(c,T,3,40,480,['mon calcul'],cCa,{taille:66,coul:'#8ce99a'});
       et(c,T,cSe,`un seul${NBSP}!`,690,480,56,VERT,1);
-      chienPd60P(c,860,705,.42,{nez:1,bob:Math.sin(T*7)*4}); firminPd60P(c,1010,705,.45); }
+      chienPd60P(c,880,705,.62,{nez:1,bob:Math.sin(T*7)*4}); firminPd60P(c,1060,705,.66,{panier:false}); }
     else if(T>=l2){ /* 240 − 85 = 155 au marché */
       et(c,T,bMa,'au marché',458,62,54,ORANGE);
       blocPd60P(c,T,b240,120,792,140,92,GRIS,`240${NBSP}g`,{coulTxt:'#fff'});
       blocPd60P(c,T,b85,120,358,284,92,'#ff8787',`85${NBSP}g`); et(c,T,bVe,'vendus',239,436,48,ROSE);
       if(T>=bRe){ blocPd60P(c,T,bRe,358,792,284,92,b155b<=T?'#8ce99a':'#495057',''); ecrire(c,T<b155b?'?':`155${NBSP}g`,575,332,(T<b155b?70:58)*Math.min(1.08,zoom(T,T<b155b?bRe:b155b,.35)),T<b155b?J:NOIR); et(c,T,bRe,'il reste',575,436,48,VERT); }
       ligneTA(c,T,440,550,[['240',bEn],['−',bEn,J],['85',bEn],['=',b155-.05],[`155${NBSP}g`,b155,OK]],100,{maxW:720}); et(c,T,bEn,'j’enlève',440,662,50,ROSE);
-      etalPd60P(c,880,1110,560); firminPd60P(c,1000,700,.5,{panier:false}); tablePd60P(c,870,1120,560,705); for(const [a,b] of [[910,540],[938,546],[962,538]]) truffePd60P(c,a,b,15); balancePd60P(c,1050,560); }
+      etalPd60P(c,880,1110,560,350); firminPd60P(c,1000,700,.66,{panier:false}); tablePd60P(c,870,1120,560,705); for(const [a,b] of [[910,540],[938,546],[962,538]]) truffePd60P(c,a,b,15); balancePd60P(c,1050,560); }
     else if(T>=l1){ /* 125 + 48 = 173 : je réunis */
       blocPd60P(c,T,aCo,130,787,140,92,GRIS,''); if(T>=aCo) ecrire(c,T<a173b?`en tout${NBSP}: ?`:`173${NBSP}g`,458,188,(T<a173b?60:62)*Math.min(1.08,zoom(T,T<a173b?aCo+.3:a173b,.35)),T<a173b?J:OK);
       blocPd60P(c,T,a125,130,605,284,92,OR,`125${NBSP}g`); blocPd60P(c,T,a48,605,787,284,92,BL,`48${NBSP}g`);
       et(c,T,aMa,'le matin',367,436,48,ORANGE); et(c,T,aAp,'l’après-midi',696,436,48,BLEU);
       if(T>=a125) truffePd60P(c,70,330,30,zoom(T,a125,.3));
-      ligneTA(c,T,440,550,[['125',aRe],['+',aRe,J],['48',aRe],['=',a173-.05],[`173${NBSP}g`,a173,OK]],100,{maxW:720}); et(c,T,aRe,'je réunis',440,662,50,VERT);
-      chienPd60P(c,885,705,.42,{nez:1,bob:Math.sin(T*7)*4}); firminPd60P(c,1010,705,.45); }
+      ligneTA(c,T,400,550,[['125',aRe],['+',aRe,J],['48',aRe],['=',a173-.05],[`173${NBSP}g`,a173,OK]],100,{maxW:720}); et(c,T,aRe,'je réunis',400,662,50,VERT);
+      chienPd60P(c,895,705,.6,{nez:1,bob:Math.sin(T*7)*4}); firminPd60P(c,1065,705,.66,{panier:false}); }
     else { /* l'accroche : le bois de chênes, Firmin et Filou */
       boisPd60P(c,T); for(const [a,b,r,k] of [[515,676,22,0],[440,708,16,1],[585,704,18,2]]) if(T>=tTu) truffePd60P(c,a,b,r,zoom(T,tTu+k*.15,.3));
       chienPd60P(c,320,612,1.1,{nez:1,bob:Math.sin(T*7)*5}); firminPd60P(c,850,612,.95,{plein:false}); brumePd60P(c,T);

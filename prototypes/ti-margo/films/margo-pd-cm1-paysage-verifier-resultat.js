@@ -136,13 +136,13 @@ FILMS['verifier-resultat']=function(outils){
       ligneTA(c,T,215,285,[['200',u200],['−',u200,J],['135',u200],['=',u65-.05],['65',u65,OK]],90,{maxW:560});
       piegeTA(c,T,'B',-54,445,['ce n’est pas',`ce qui reste${NBSP}!`],uB,uOu,uQu+.3,{taille:54}); piegeTA(c,T,'C',-54,610,['aucun groupe égal'],uC,uTr,uEg+.3,{taille:54}); }
     else if(T>=q2){ /* 200 repas : 75 aux singes, 60 aux oiseaux ; le stagiaire répond 135 */
-      if(T>=s200){ seauPd63P(c,-40,96,70); et(c,T,s200,'200 repas',200,62,52,BLEU); }
-      if(T>=s75){ singePd63P(c,-40,170,36); et(c,T,s75,'75 aux singes',230,170,48,ORANGE); }
-      if(T>=s60){ perroquetPd63P(c,-40,272,34); et(c,T,s60,'60 aux oiseaux',236,270,48,VERT); }
-      et(c,T,sRe,`il en reste${NBSP}?`,215,370,50,ROSE);
-      stagiairePd63P(c,190,710,.38); basilePd63P(c,460,710,.4,{planchette:true});
-      if(T>=sSt) et(c,T,sSt,'le stagiaire',0,455,46,VERT);
-      if(T>=s135){ bullePd63P(c,270,420,400,505,222,520); ecrire(c,'135',335,461,60*Math.min(1.08,zoom(T,s135,.35)),'#212529'); } }
+      if(T>=s200){ seauPd63P(c,-40,100,60); et(c,T,s200,'200 repas',200,62,52,BLEU); }
+      if(T>=s75){ singePd63P(c,-40,150,32); et(c,T,s75,'75 aux singes',230,150,48,ORANGE); }
+      if(T>=s60){ perroquetPd63P(c,-40,235,30); et(c,T,s60,'60 aux oiseaux',236,235,48,VERT); }
+      et(c,T,sRe,`il en reste${NBSP}?`,215,318,50,ROSE);
+      basilePd63P(c,30,712,.55,{planchette:true}); stagiairePd63P(c,300,712,.5);
+      if(T>=sSt) et(c,T,sSt,'le stagiaire',300,405,46,VERT);
+      if(T>=s135){ bullePd63P(c,380,452,505,530,335,490); ecrire(c,'135',442,491,60*Math.min(1.08,zoom(T,s135,.35)),'#212529'); } }
     else if(T>=rep1){ /* 48 ≈ 50 ; 50 × 6 = 300 ; 288 ✔ */
       ligneTA(c,T,215,72,[['48',r48],['≈',rPr,J],['50',r50]],100,{maxW:560});
       ligneTA(c,T,215,190,[['50',r50b],['×',rF,J],['6',r6],['=',r300-.05],['300',r300]],100,{maxW:560});
@@ -151,7 +151,7 @@ FILMS['verifier-resultat']=function(outils){
     else if(T>=q1){ /* 6 caisses de 48 kg de carottes */
       for(let i=0;i<6;i++){ const t=q6+i*.1; if(T>=q6) caissePd63P(c,-20+(i%3)*150,265+Math.floor(i/3)*165,128,zoom(T,t,.3)); }
       et(c,T,q6,'6 caisses',60,62,50,BLEU); et(c,T,q48,`de 48${NBSP}kg`,370,62,50,ORANGE);
-      et(c,T,qSa,`sans poser${NBSP}!`,150,540,54,ROSE,1); basilePd63P(c,440,710,.46,{planchette:true}); }
+      et(c,T,qSa,`sans poser${NBSP}!`,150,540,54,ROSE,1); basilePd63P(c,440,710,.62,{planchette:true}); }
     else if(T>=q1-.1){ }
     else if(T>=l3){ /* 250 − 85 = 165 ; 165 + 85 = 250 */
       ligneTA(c,T,520,150,[['250',c250],['−',cMo,J],['85',c85],['=',c165-.05],['165',c165]],116);
@@ -162,12 +162,12 @@ FILMS['verifier-resultat']=function(outils){
       if(T>=b250){ billetPd63P(c,30,195,96,-.15); billetPd63P(c,40,330,96,.12); }
       blocPd63P(c,T,b250,110,710,150,92,GRIS,`250 billets`,{coulTxt:'#fff'});
       blocPd63P(c,T,b85,110,314,284,92,'#ff8787','85'); et(c,T,bVe,'vendus',212,436,48,ROSE);
-      if(T>=b335){ blocPd63P(c,T,b335,314,1118,284,92,'#ffa8a8',`335${NBSP}?`); c.save(); c.setLineDash([14,10]); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(710,130); c.lineTo(710,400); c.stroke(); c.restore(); et(c,T,bRe,'il en resterait', 716,436,48,ORANGE); }
-      if(T>=bIm){ croixPd63P(c,T,bIm,1010,330,100); et(c,T,bIm,`impossible${NBSP}!`,330,560,60,ROSE,1); }
+      if(T>=b335){ blocPd63P(c,T,b335,314,1118,284,92,'#ffa8a8',''); if(T>=b335+.4) ecrire(c,`335${NBSP}?`,860,332,58*Math.min(1.08,zoom(T,b335+.4,.35)),'#212529'); c.save(); c.setLineDash([14,10]); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(710,130); c.lineTo(710,400); c.stroke(); c.restore(); et(c,T,bRe,'il en resterait', 716,436,48,ORANGE); }
+      if(T>=bIm){ croixPd63P(c,T,bIm,1040,330,90); et(c,T,bIm,`impossible${NBSP}!`,330,560,60,ROSE,1); }
       et(c,T,bMo,'moins qu’au départ',520,665,54,VERT); }
     else if(T>=l1){ /* 4 girafes × 34 kg ; j'arrondis 30 × 4 = 120 ; 136 tout près */
       for(let i=0;i<4;i++) if(T>=a4+i*.1){ girafePd63P(c,40+i*150,330,.38,{sens:1}); }
-      if(T>=a34) for(let i=0;i<4;i++) fagotPd63P(c,128+i*150,330,.8);
+      if(T>=a34) for(let i=0;i<4;i++) fagotPd63P(c,119+i*150,330,.65);
       et(c,T,a4,'4 girafes',870,90,54,BLEU); et(c,T,a34,`34${NBSP}kg chacune`,870,200,54,VERT);
       ligneTA(c,T,250,430,[['34',aTr],['×',aTr,J],['4',aTr],['=',a136-.05],['136',a136]],90,{maxW:520}); et(c,T,aEs,`est-ce possible${NBSP}?`,250,545,52,ORANGE);
       ligneTA(c,T,800,430,[['34',aAr],['≈',aAr,J],['30',a30]],90); ligneTA(c,T,800,545,[['30',a30],['×',aFo,J],['4',a4b],['=',a120-.05],['120',a120]],90,{maxW:520});
@@ -177,8 +177,10 @@ FILMS['verifier-resultat']=function(outils){
       basilePd63P(c,280,840,.95,{brasG:[[-96,-320],[-70,-384]],brasD:[[96,-320],[80,-388]],crayon:[80,-392,124,-452]});
       c.fillStyle='#8a5a2b'; c.fillRect(-140,yB,1340,40); c.fillStyle='#6b4423'; c.fillRect(-140,yB+40,1340,300); c.fillStyle='#5c3a1e'; c.fillRect(-140,yB+40,1340,6); papierPd63P(c,250,yB,0,180); papierPd63P(c,420,yB,0,140);
       const bal=Math.sin(T*1.6)*8, lg=Math.max(0,Math.sin(T*2.4-1.2));
-      c.save(); c.strokeStyle='#f4c542'; c.lineWidth=70; c.lineCap='round'; c.beginPath(); c.moveTo(1180,440); c.quadraticCurveTo(860,290,640,318+bal); c.stroke(); c.restore();
-      c.save(); c.beginPath(); c.moveTo(1180,476); c.quadraticCurveTo(860,326,640,354+bal); c.lineTo(640,282+bal); c.quadraticCurveTo(860,254,1180,404); c.closePath(); c.clip(); tachesPd63P(c,620,240,1200,660,20); c.restore();
+      c.save(); c.beginPath(); c.rect(520,40,590,430); c.rect(400,200,120,200); c.clip();
+      c.strokeStyle='#f4c542'; c.lineWidth=70; c.lineCap='butt'; c.beginPath(); c.moveTo(900,520); c.quadraticCurveTo(840,330,640,318+bal); c.stroke();
+      c.beginPath(); c.moveTo(935,520); c.quadraticCurveTo(875,300,640,354+bal); c.lineTo(640,282+bal); c.quadraticCurveTo(805,360,865,520); c.closePath(); c.clip(); tachesPd63P(c,620,240,960,540,20); c.restore();
+      c.fillStyle='#f1f3f5'; c.fillRect(496,474,638,20);
       teteGirafePd63P(c,600,318+bal,1.3,-1,lg);
       et(c,T,tBa,'Basile',220,70,58,BLEU); et(c,T,tDi,'directeur de zoo',230,170,54,VERT);
       et(c,T,tNo,'la nourriture',230,270,52,ORANGE);
