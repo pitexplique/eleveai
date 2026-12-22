@@ -122,7 +122,7 @@ FILMS['si-alors-sinon']=function(outils){
   const KP=3.2, SOL=690;
   const regle=(T,{lA=0,lS=0,t0=-1}={})=>({ tete:[[['si la taille est de',t0<0?aSi:t0],['120 cm',t0<0?aCe:t0,J]],[['ou plus,',t0<0?aPl:t0,J],['alors',t0<0?aAl:t0]]],
     alors:['ouvrir la barrière',t0<0?aOu:t0,BLBRa107P], sinon:[`dire «${NBSP}Reviens bientôt${NBSP}!${NBSP}»`,t0<0?aRe:t0,VIBRa107P], tSinon:t0<0?aSn:t0, lA, lS });
-  const scene=(c,T,h,{ouv=0,dit=-1,o={}}={})=>{ c.fillStyle='#2b4a38'; c.fillRect(640,SOL,520,30); toiseRa107P(c,720,SOL,KP,{tete:h}); if(h) enfantHRa107P(c,860,SOL,h,KP,o); barriereRa107P(c,1090,SOL,170,ouv);
+  const sceneRe=(c,T,h,{ouv=0,dit=-1,o={}}={})=>{ c.fillStyle='#2b4a38'; c.fillRect(640,SOL,520,30); toiseRa107P(c,720,SOL,KP,{tete:h}); if(h) enfantHRa107P(c,860,SOL,h,KP,o); barriereRa107P(c,1090,SOL,170,ouv);
     if(dit>=0&&T>=dit) bulleRa107P(c,940,180,`Reviens bientôt${NBSP}!`,40,1080,SOL-200,{z:zoom(T,dit,.35)}); };
   const FILLE={haut:'#f06595',bas:'#5f3dc4',peau:'#e0ac69',cheveux:'#b5651d',coupe:'long'}, GARS={haut:'#69db7c',bas:'#1864ab',peau:'#5c3a1e',cheveux:'#1a1008'}, SAL={haut:'#ffa94d',bas:'#343a40',peau:'#c68642',cheveux:'#3b2314'};
   const RANG=[[ROUGERa107P,ROUGERa107P,BLEUWRa107P],[ROUGERa107P,ROUGERa107P,BLEUWRa107P],[ROUGERa107P,null]];
@@ -152,15 +152,15 @@ FILMS['si-alors-sinon']=function(outils){
       if(T>=dSa) et(c,T,dSa,'Salomon',400,505,44,BLEU); if(T>=dCe) et(c,T,dCe,'120 cm',400,585,44,J); if(T>=dTo) et(c,T,dTo,'tout juste',400,665,44,ORANGE);
       if(T>=dQu) et(c,T,dQu,`que fait la barrière${NBSP}?`,215,42,44,ORANGE); }
     else if(T>=l3){ /* 110 cm : faux, sinon */
-      blocSiRa107P(c,T,-60,160,640,{...regle(T,{t0:-9,lS:T>=cSn?1:0})}); scene(c,T,110,{dit:cRe,o:GARS});
+      blocSiRa107P(c,T,-60,160,640,{...regle(T,{t0:-9,lS:T>=cSn?1:0})}); sceneRe(c,T,110,{dit:cRe,o:GARS});
       if(T>=cCe) et(c,T,cCe,'110 cm',830,SOL-110*KP-60,44,J);
       if(T<cCe2) {} else if(T<cFa) et(c,T,cCe2,`120 ou plus${NBSP}?`,520,62,56,ORANGE); else et(c,T,cFa,`faux${NBSP}! → sinon`,520,62,58,RG,1); }
     else if(T>=l2){ /* 135 cm : vrai, alors */
-      blocSiRa107P(c,T,-60,160,640,{...regle(T,{t0:-9,lA:T>=bAl?1:0})}); scene(c,T,135,{ouv:(T-bOu)/.8,o:FILLE});
+      blocSiRa107P(c,T,-60,160,640,{...regle(T,{t0:-9,lA:T>=bAl?1:0})}); sceneRe(c,T,135,{ouv:(T-bOu)/.8,o:FILLE});
       if(T>=bCe) et(c,T,bCe,'135 cm',990,SOL-135*KP-60,48,J);
       if(T<bEs) {} else if(T<bVr) et(c,T,bEs,`120 ou plus${NBSP}?`,520,62,56,ORANGE); else et(c,T,bVr,`vrai${NBSP}! → alors`,520,62,58,VERT,1); }
     else if(T>=l1){ /* le bloc : si … alors … sinon */
-      blocSiRa107P(c,T,-60,160,640,{...regle(T),z:zoom(T,aSi,.35)}); scene(c,T,0,{ouv:(T-aOu)/.8,dit:aRe}); }
+      blocSiRa107P(c,T,-60,160,640,{...regle(T),z:zoom(T,aSi,.35)}); sceneRe(c,T,0,{ouv:(T-aOu)/.8,dit:aRe}); }
     else { /* l'accroche : les montagnes russes */
       parcRa107P(c,T); josephineRa107P(c,140,705,.7); barriereRa107P(c,1080,600,150,0);
       et(c,T,finTitre+.08,'Joséphine',140,280,52,BLEU);
