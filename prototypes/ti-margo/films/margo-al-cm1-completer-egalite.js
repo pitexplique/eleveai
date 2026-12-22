@@ -40,15 +40,21 @@ function bandeauAl52(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle
 /* Un MACAREUX debout, de face trois-quarts : dos noir, ventre et joues blancs, gros bec orange rayé, pattes orange ; (x, yBas), s (hauteur 230 × s) ;
    poissons = des poissons argentés pendus au bec ; sens = 1 (bec à droite) ou -1 */
 function macareuxAl52(c,x,yBas,s,{sens=1,poissons=0,T=0}={}){ c.save(); c.translate(x,yBas); c.scale(sens*s,s); c.lineJoin='round'; c.lineCap='round'; const b=Math.sin(T*2.6)*2;
-  c.fillStyle='#f76707'; c.strokeStyle='#a33c00'; c.lineWidth=3; for(const a of [-18,18]){ c.beginPath(); c.moveTo(a-16,0); c.lineTo(a+18,0); c.lineTo(a+2,-14); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.rect(a-3,-34,6,22); c.fill(); }
-  c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,-96,58,80,0,0,7); c.fill(); c.fillStyle='#f8f9fa'; c.beginPath(); c.ellipse(10,-84,40,62,0,0,7); c.fill();
-  c.fillStyle='#212529'; c.beginPath(); c.ellipse(-30,-100,22,58,.15,0,7); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.moveTo(-40,-30); c.lineTo(-62,-12); c.lineTo(-30,-22); c.fill();
-  c.save(); c.translate(0,b); c.fillStyle='#212529'; c.beginPath(); c.arc(4,-186,44,0,7); c.fill(); c.fillStyle='#e9ecef'; c.beginPath(); c.ellipse(14,-184,32,28,0,0,7); c.fill();
-  c.fillStyle='#212529'; c.beginPath(); c.arc(18,-192,5,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(20,-194,2,0,7); c.fill();
-  for(let i=0;i<poissons;i++){ const px=48+i*9, pl=36; c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=2; c.beginPath(); c.ellipse(px,-172+pl*.5,5,pl*.5,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(px,-172+pl-2); c.lineTo(px-6,-172+pl+8); c.lineTo(px+6,-172+pl+8); c.closePath(); c.fill(); c.stroke(); }
-  c.fillStyle='#495057'; c.beginPath(); c.moveTo(34,-200); c.lineTo(34,-162); c.lineTo(46,-166); c.lineTo(46,-196); c.closePath(); c.fill();
-  c.fillStyle='#f76707'; c.strokeStyle='#a33c00'; c.lineWidth=2.5; c.beginPath(); c.moveTo(44,-200); c.quadraticCurveTo(84,-190,86,-176); c.quadraticCurveTo(80,-168,44,-162); c.closePath(); c.fill(); c.stroke();
-  c.strokeStyle='#ffd43b'; c.lineWidth=4; c.beginPath(); c.moveTo(56,-197); c.lineTo(56,-165); c.moveTo(68,-192); c.lineTo(68,-167); c.stroke(); c.restore(); c.restore(); }
+  /* une touffe d'herbe sous les pattes */ c.fillStyle='#69b34c'; c.beginPath(); c.ellipse(0,4,78,14,0,0,7); c.fill(); c.strokeStyle='#4c9a3f'; c.lineWidth=4; for(const a of [-66,-40,40,64]){ c.beginPath(); c.moveTo(a,6); c.lineTo(a-6,-12); c.moveTo(a,6); c.lineTo(a+6,-14); c.stroke(); }
+  /* pattes orange vif, palmées, très courtes */ c.fillStyle='#ff6b00'; c.strokeStyle='#c2410c'; c.lineWidth=3; for(const a of [-20,16]){ c.beginPath(); c.rect(a-4,-18,8,14); c.fill(); c.beginPath(); c.moveTo(a-20,2); c.lineTo(a+24,2); c.lineTo(a+2,-12); c.closePath(); c.fill(); c.stroke(); }
+  /* corps trapu, dos noir, ventre blanc */ c.fillStyle='#212529'; c.beginPath(); c.ellipse(0,-62,64,50,0,0,7); c.fill(); c.beginPath(); c.moveTo(-56,-60); c.lineTo(-84,-40); c.lineTo(-52,-36); c.fill();
+  c.fillStyle='#f8f9fa'; c.beginPath(); c.ellipse(14,-52,44,38,0,0,7); c.fill(); c.fillStyle='#343a40'; c.beginPath(); c.ellipse(-24,-66,32,26,-.2,0,7); c.fill();
+  c.save(); c.translate(0,b);
+  /* tête : calotte et collier noirs, grosses joues BLANCHES */ c.fillStyle='#212529'; c.beginPath(); c.arc(18,-124,46,0,7); c.fill();
+  c.fillStyle='#f1f3f5'; c.strokeStyle='#adb5bd'; c.lineWidth=2; c.beginPath(); c.ellipse(26,-120,34,30,0,0,7); c.fill(); c.stroke();
+  /* œil : cercle rouge, petit triangle gris au-dessus */ c.fillStyle='#495057'; c.beginPath(); c.moveTo(28,-146); c.lineTo(42,-148); c.lineTo(36,-140); c.closePath(); c.fill();
+  c.fillStyle='#e03131'; c.beginPath(); c.arc(36,-130,7,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(36,-130,4,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(37.5,-131.5,1.5,0,7); c.fill();
+  /* gros bec triangulaire rayé gris, jaune, orange */ const bec=()=>{ c.beginPath(); c.moveTo(54,-150); c.quadraticCurveTo(92,-138,100,-112); c.quadraticCurveTo(82,-100,54,-98); c.closePath(); };
+  c.save(); bec(); c.clip(); c.fillStyle='#ff6b00'; c.fillRect(50,-160,60,70); c.fillStyle='#868e96'; c.fillRect(50,-160,12,70); c.fillStyle='#ffd43b'; c.fillRect(62,-160,6,70); c.strokeStyle='#ffd43b'; c.lineWidth=4; c.beginPath(); c.moveTo(78,-148); c.quadraticCurveTo(84,-124,80,-100); c.stroke(); c.restore();
+  c.strokeStyle='#a33c00'; c.lineWidth=2.5; bec(); c.stroke(); c.beginPath(); c.moveTo(56,-120); c.quadraticCurveTo(80,-118,98,-114); c.stroke();
+  c.fillStyle='#ffd43b'; c.beginPath(); c.arc(54,-116,5,0,7); c.fill();
+  for(let i=0;i<poissons;i++){ const px=66+i*9, pl=34, y0=-112; c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=2; c.beginPath(); c.ellipse(px,y0+pl*.5,5,pl*.5,0,0,7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(px,y0+pl-2); c.lineTo(px-6,y0+pl+8); c.lineTo(px+6,y0+pl+8); c.closePath(); c.fill(); c.stroke(); }
+  c.restore(); c.restore(); }
 /* La FALAISE verte au-dessus de la mer ; yH = le haut de la falaise */
 function falaiseAl52(c,T,yH){ c.fillStyle='#c5e6ff'; c.fillRect(-50,-50,1160,830); c.fillStyle='#fff'; for(const [a,b] of [[180,90],[700,140]]){ c.beginPath(); c.ellipse(a,b,70,22,0,0,7); c.ellipse(a+50,b-14,46,22,0,0,7); c.fill(); }
   c.fillStyle='#1971c2'; c.fillRect(-50,yH-60,1160,90); c.strokeStyle='#a5d8ff'; c.lineWidth=4; for(let i=0;i<9;i++){ const x=((i*140+T*30)%1200)-80; c.beginPath(); c.moveTo(x,yH-30); c.quadraticCurveTo(x+16,yH-40,x+32,yH-30); c.stroke(); }

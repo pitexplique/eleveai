@@ -38,11 +38,15 @@ function margoAl54(c,x,yBas,s,{coiffe=null,maillot=null,guidon=false,echarpe=nul
 /* Le bandeau du haut du short, OPAQUE, et sa ligne de calcul */
 function bandeauAl54(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); ligneTA(c,T,528,81,parts,taille,{maxW:800}); }
 /* Un WOMBAT de profil, tête à droite : (x, yBas), s (longueur 300 × s) */
-function wombatAl54(c,x,yBas,s,T=0){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; const P='#8d6e52', F='#5c4330';
-  c.fillStyle=F; for(const a of [-100,-60,60,96]){ c.beginPath(); c.roundRect(a-16,-50,34,50,10); c.fill(); }
-  c.fillStyle=P; c.strokeStyle=F; c.lineWidth=4; c.beginPath(); c.ellipse(0,-92,150,82,0,0,7); c.fill(); c.stroke(); c.fillStyle='#a98467'; c.beginPath(); c.ellipse(-10,-60,110,30,0,0,7); c.fill();
-  c.fillStyle=P; c.beginPath(); c.ellipse(140,-104,64,56,0,0,7); c.fill(); c.stroke(); for(const [a,b] of [[112,-160],[146,-164]]){ c.beginPath(); c.ellipse(a,b,14,20,0,0,7); c.fill(); c.stroke(); }
-  c.fillStyle='#3d2b1f'; c.beginPath(); c.ellipse(196,-96,22,18,0,0,7); c.fill(); const cl=(Math.sin(T*1.3)>.96)?.2:1; c.fillStyle='#212529'; c.beginPath(); c.ellipse(158,-122,6,6*cl,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(160,-124,2,0,7); c.fill(); c.restore(); }
+function wombatAl54(c,x,yBas,s,T=0){ c.save(); c.translate(x,yBas); c.scale(s,s); c.lineCap='round'; c.lineJoin='round'; const P='#8c8174', F='#4f463d', C='#a69c8f';
+  /* pattes très courtes, griffes claires */ c.fillStyle=F; for(const a of [-92,-50,50,92]){ c.beginPath(); c.roundRect(a-18,-24,36,24,9); c.fill(); c.strokeStyle='#e9ecef'; c.lineWidth=3; for(const g of [-8,0,8]){ c.beginPath(); c.moveTo(a+g+6,-3); c.lineTo(a+g+10,1); c.stroke(); } }
+  /* corps bas et rond comme un tonneau */ c.fillStyle=P; c.strokeStyle=F; c.lineWidth=4; c.beginPath(); c.ellipse(0,-76,134,68,0,0,7); c.fill(); c.stroke(); c.fillStyle=C; c.beginPath(); c.ellipse(-8,-50,102,20,0,0,7); c.fill();
+  c.strokeStyle='#6f665b'; c.lineWidth=3; for(let i=0;i<7;i++){ const a=-100+i*30; c.beginPath(); c.moveTo(a,-116+(i%2)*6); c.lineTo(a+8,-100+(i%2)*6); c.stroke(); }
+  /* tête large et plate collée au corps */ c.fillStyle=P; c.strokeStyle=F; c.lineWidth=4; c.beginPath(); c.ellipse(140,-82,70,50,0,0,7); c.fill(); c.stroke();
+  /* petites oreilles rondes dressées */ for(const [a,b] of [[104,-128],[134,-134]]){ c.fillStyle=P; c.strokeStyle=F; c.lineWidth=4; c.beginPath(); c.arc(a,b,13,0,7); c.fill(); c.stroke(); c.fillStyle='#d9a7a0'; c.beginPath(); c.arc(a,b,6,0,7); c.fill(); }
+  /* gros nez carré noir */ c.fillStyle='#212529'; c.beginPath(); c.roundRect(184,-110,40,36,9); c.fill(); c.fillStyle='#495057'; for(const a of [194,212]){ c.beginPath(); c.ellipse(a,-84,4,3,0,0,7); c.fill(); }
+  c.strokeStyle=F; c.lineWidth=3; c.beginPath(); c.moveTo(196,-70); c.quadraticCurveTo(184,-62,170,-66); c.stroke();
+  const cl=(Math.sin(T*1.3)>.96)?.2:1; c.fillStyle='#212529'; c.beginPath(); c.ellipse(160,-100,6,6*cl,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(162,-102,2,0,7); c.fill(); c.restore(); }
 /* Une CROTTE en forme de CUBE : (x, yBas), w */
 function cubeAl54(c,x,yBas,w,z=1){ if(z<=0) return; const k=Math.min(1.08,z), a=w*k, d=a*.35; c.save(); c.fillStyle='#6f4e37'; c.strokeStyle='#3d2b1f'; c.lineWidth=2; c.beginPath(); c.rect(x-a/2,yBas-a,a,a); c.fill(); c.stroke(); c.fillStyle='#8b6448'; c.beginPath(); c.moveTo(x-a/2,yBas-a); c.lineTo(x-a/2+d,yBas-a-d); c.lineTo(x+a/2+d,yBas-a-d); c.lineTo(x+a/2,yBas-a); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#4e3626'; c.beginPath(); c.moveTo(x+a/2,yBas-a); c.lineTo(x+a/2+d,yBas-a-d); c.lineTo(x+a/2+d,yBas-d); c.lineTo(x+a/2,yBas); c.closePath(); c.fill(); c.stroke(); c.restore(); }
 /* Une PIERRE plate : (x, yBas), w */
