@@ -32,6 +32,9 @@ import RechercheEntete from "@/components/accueil/RechercheEntete";
 import { PHRASE_ESSAI } from "@/lib/tarifs";
 import { BandeChiffres, EncartsFamilleProf } from "@/components/accueil/CompteurFamille";
 import { listerProblemes } from "@/lib/problemes/registre";
+import { buildKnowledgeGsMaths } from "@/lib/tutor-v4/knowledge/maths/gs/buildKnowledgeGs";
+import { buildKnowledgeMsMaths } from "@/lib/tutor-v4/knowledge/maths/ms/buildKnowledgeMs";
+import { buildKnowledgePsMaths } from "@/lib/tutor-v4/knowledge/maths/ps/buildKnowledgePs";
 import { FICHES_EXERCICES_REGISTRE } from "@/lib/fiches-exercices/registre";
 
 /* ⭐ 22/11/2026, Frédéric : « compléter Choisis ta classe avec le nombre
@@ -215,6 +218,15 @@ export default function AccueilCeo({ blocChatGPT = false }: { blocChatGPT?: bool
   );
 }
 
+/* ⭐ 22/12/2026, Frédéric : « maintenant on a PS et GS » → la maternelle a ses trois cartes,
+   AVANT le CP. Mêmes phrases et mêmes comptes que /maternelle (les packs du coach). Pas de
+   lien « vidéos » : la vidéothèque /video n'a pas encore de filtre PS, MS, GS. */
+const MATERNELLE = [
+  { slug: "ps", pastille: "PS", label: "Petite section", quoi: "Deux dessins, on touche le bon. Les nombres jusqu'à trois, parfois quatre.", pack: buildKnowledgePsMaths },
+  { slug: "ms", pastille: "MS", label: "Moyenne section", quoi: "Trois dessins au choix. Les nombres jusqu'à six, les formes, les colliers à continuer.", pack: buildKnowledgeMsMaths },
+  { slug: "gs", pastille: "GS", label: "Grande section", quoi: "Les nombres jusqu'à dix, les petits problèmes, les jours et les mois. En route vers le CP.", pack: buildKnowledgeGsMaths },
+] as const;
+
 /** « Choisis ta classe » : le titre et les cartes (aussi montés par /accueil-2). */
 export function ChoisisTaClasse() {
   const notions = listerToutesLesNotions().filter((n) => n.matiere === "maths");
@@ -242,6 +254,36 @@ export function ChoisisTaClasse() {
         son lien « Tout ce qu'il y a dans ma classe ↓ » arrive ici → même mots, plus de doublon. */}
     <h2 className="text-center text-3xl font-black sm:text-4xl">Tout ce qu&apos;il y a dans ta classe</h2>
     <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {MATERNELLE.map((m) => {
+        const pack = m.pack();
+        return (
+          <div key={m.slug} className="relative rounded-lg border border-emerald-300 bg-white px-5 pb-4 pt-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 min-w-11 items-center justify-center rounded-full bg-emerald-600 px-2 text-sm font-black text-white">
+                {m.pastille}
+              </span>
+              <Link href={`/coach-ia/maths?classe=${m.slug}&from=accueil`} className="text-2xl font-black text-emerald-800 hover:underline">
+                {m.label}
+              </Link>
+            </div>
+            <p className="mt-3 min-h-[3rem] text-slate-700">{m.quoi}</p>
+            <div className="mt-3 grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-1 whitespace-nowrap border-t border-slate-200 pt-3 text-sm font-bold">
+              <Link href={`/coach-ia/maths?classe=${m.slug}&from=accueil`} className="text-sky-700 hover:underline">
+                S&apos;entraîner ›
+              </Link>
+              <Link href="/maternelle" className="text-sky-700 hover:underline">
+                {pack.microSkills.length} petits jeux ›
+              </Link>
+              <Link href={`/cartes-mentales#${m.slug}`} className="text-sky-700 hover:underline">
+                Cartes en dessins ›
+              </Link>
+              <Link href={`/cahier-vacances#${m.slug}-pdf`} className="text-sky-700 hover:underline">
+                Cahier de vacances ›
+              </Link>
+            </div>
+          </div>
+        );
+      })}
       {cartes.map((c) => {
         const t = CYCLE[cycleDe(c.slug)];
         return (

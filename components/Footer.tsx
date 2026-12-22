@@ -231,6 +231,7 @@ const infos = [
   { label: "Entreprises : participez à l'aventure", href: "/entreprises" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
+  { label: "Plan du site", href: "/plan-du-site" }, // 22/12/2026 : toutes les classes et notions, pour les visiteurs et pour Google
   { label: "Contact", href: "/contact" },
 ];
 

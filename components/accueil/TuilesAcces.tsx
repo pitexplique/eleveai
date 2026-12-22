@@ -4,7 +4,7 @@
 // des élèves sur le tableau de bord »). Une seule liste pour les deux pages.
 
 import Link from "next/link";
-import { Backpack, Brain, ClipboardList, FileText, Gift, GraduationCap, Map, PenLine, PlayCircle, Puzzle, School, Sun, Target, Tornado, Zap } from "lucide-react";
+import { Backpack, BookOpen, Brain, ClipboardList, FileText, Gift, GraduationCap, Map, PenLine, PlayCircle, Puzzle, School, Shapes, Sun, Target, Tornado, Zap } from "lucide-react";
 
 /* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
    notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
@@ -40,9 +40,12 @@ export const ACCES_PROF = [
    /cahier-vacances (ancres) : un Link vers un PDF ferait naviguer le routeur dans le vide. */
 export const ACCES_CAHIERS = [
   { href: "/cahier-vacances#noel", label: "Le cahier de Noël (CP-CE1)", Icone: Gift, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+  // 22/12/2026 : PS, MS et GS ont leur cahier (« on a PS et GS ») ; « Maths et français » du 17/12.
+  { href: "/cahier-vacances#ps-pdf", label: "Maternelle : PS, MS, GS", Icone: Shapes, couleur: "text-amber-500", fond: "bg-amber-100" },
   { href: "/cahier-vacances#ecole", label: "École : CP → 6ᵉ", Icone: Backpack, couleur: "text-rose-600", fond: "bg-rose-100" },
   { href: "/cahier-vacances#college", label: "Collège : 6ᵉ → 2ⁿᵈᵉ", Icone: School, couleur: "text-sky-600", fond: "bg-sky-100" },
   { href: "/cahier-vacances#lycee", label: "Lycée → Bac +1", Icone: GraduationCap, couleur: "text-violet-700", fond: "bg-violet-100" },
+  { href: "/cahier-vacances#titre-pdf", label: "Maths et français : PS → 3ᵉ", Icone: BookOpen, couleur: "text-teal-700", fond: "bg-teal-100" },
 ];
 
 export default function TuilesAcces({
@@ -58,7 +61,7 @@ export default function TuilesAcces({
     <nav aria-label={titre} className={className}>
       {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
           le nom à gauche, une grande icône sur une carte inclinée à droite. */}
-      <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+      <ul className={`grid grid-cols-2 gap-2 sm:gap-3 ${acces.length % 4 !== 0 && acces.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
         {acces.map(({ href, label, Icone, couleur, fond }, i) => (
           <li key={href}>
             <Link

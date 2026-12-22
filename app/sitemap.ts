@@ -126,6 +126,8 @@ const ROUTES: RouteConfig[] = [
   { path: "/coach-ia/maths",    priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   // 16/12/2026 : les trois portes du coach de maternelle (PS, MS, GS).
   { path: "/maternelle",        priority: 0.9,  changeFrequency: "weekly", lastMod: new Date("2026-12-16") },
+  // 22/12/2026 : le plan du site pour les visiteurs (classes et notions), lié depuis le pied de page.
+  { path: "/plan-du-site",      priority: 0.5,  changeFrequency: "weekly", lastMod: new Date("2026-12-22") },
   { path: "/coach-ia/francais", priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/ia",       priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/espagnol", priority: 0.9,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
