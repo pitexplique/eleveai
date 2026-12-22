@@ -139,7 +139,7 @@ FILMS['motif-continuer']=function(outils){
     /* la réponse */ ventCF(c,T,lumGF(T,tOh-.1,tParti+.4,.4,.5));
     c.save(); if(vole>0){ const sx=XS[1], sy=YS[1]; c.translate(sx+vole*1100,sy-vole*900+Math.sin(vole*PI*3)*60); c.rotate(.7*vole+.12*Math.sin(T*6)*vole); c.scale(1-.35*vole,1-.35*vole); c.translate(-sx,-sy); }
     const arrive=T>=tF1;
-    if(vole<1){ for(let i=0;i<3;i++) cadreCF(c,i,(i===0?lumGF(T,tDeuxF-.1,1e9,.4):i===1?lumGF(T,tRec,1e9,.4):lumGF(T,tF1+.1,1e9,.4))*.9*Math.max(0,1-vole*5));
+    if(vole<1){ for(let i=0;i<3;i++) cadreCF(c,i,(i===0?lumGF(T,tDeuxF-.1,1e9,.4):i===1?lumGF(T,tRec,1e9,.4):lumGF(T,tF1+.1,1e9,.4))*.9*(1-passe(T,tOh-.25,tOh+.1)));
       collierCF(c,T,{lum:(i,j)=>i===0?lumGF(T,[tUnG,tDeuxF,tDeuxF][j],[tUnG,tDeuxF,tDeuxF][j]+1):i===2&&j===1?lumGF(T,tManque-.1,tManque+1.2):0,vide:arrive?0:1-passe(T,tF1-.3,tF1)});
       if(arrive) tresorCF(c,'feuille',XS[2],YS[2],{s:ST,l:lumGF(T,tF1,tF1+1.4)}); }
     c.restore();
