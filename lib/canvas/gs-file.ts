@@ -35,6 +35,8 @@ export type GsFileCanvasData = {
   pion?: number;
   /** Style `piste` : la face du dé posée à côté (1 à 6). */
   de?: number;
+  /** Style `bande` : un cadre coloré autour (une carte-nombre : « la carte rouge »). */
+  cadre?: string;
   /** Texte lu par les lecteurs d'écran ; jamais la réponse. */
   description?: string;
 };

@@ -22,9 +22,15 @@ export const microSkills: MicroSkillSource[] = [
   { id: "ps_forme_ranger", label: "Chaque forme dans sa boîte", notionId: "formes", prerequis: [] },
   { id: "ps_forme_trou", label: "La bonne place", notionId: "formes", prerequis: [] },
   { id: "ps_forme_assembler", label: "Le petit puzzle", notionId: "formes", prerequis: [] },
+  // ⭐ 22/12/2026 — demandé par les programmes préscolaires du Québec, du Maroc,
+  // du Sénégal et de la Côte d'Ivoire (lib/programmes-pays/*-prescolaire.ts) ;
+  // ⚠️ couleurs et plein/vide sont HORS du programme français de maths.
+  { id: "ps_couleur_reconnaitre", label: "Rouge, bleu, jaune, vert", notionId: "formes", prerequis: [] },
+  { id: "ps_couleur_trier", label: "Les mêmes couleurs ensemble", notionId: "formes", prerequis: [] },
   { id: "ps_longueur_comparer", label: "Le plus long", notionId: "formes", prerequis: [] },
   { id: "ps_longueur_pareil", label: "Aussi long", notionId: "formes", prerequis: [] },
   { id: "ps_longueur_escalier", label: "L'escalier de trois", notionId: "formes", prerequis: [] },
+  { id: "ps_contenance_plein_vide", label: "Plein, vide", notionId: "formes", prerequis: [] },
   { id: "ps_motif_copier", label: "Le même collier", notionId: "motifs", prerequis: [] },
   { id: "ps_motif_cache", label: "La perle cachée", notionId: "motifs", prerequis: [] },
   { id: "ps_motif_memoire", label: "Je m'en souviens", notionId: "motifs", prerequis: [] },

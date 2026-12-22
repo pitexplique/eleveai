@@ -13,7 +13,7 @@
 
 import type * as React from "react";
 import type { CanvasFigure } from "@/lib/tutor-v4/types";
-import type { GsBalance, GsBande, GsGrandeursCanvasData, GsPoids, GsPoidsId } from "./gs-problemes-types";
+import type { GsBalance, GsBande, GsGrandeursCanvasData, GsPoids, GsPoidsId, GsSolideId, GsVerre } from "./gs-problemes-types";
 
 const ENCRE = "#1f2937";
 const U = 26; // une unité de longueur, en px
@@ -138,7 +138,7 @@ function Pastille({ couleur, objet }: { couleur: string; objet: GsGrandeursCanva
 
 // ─── Les objets à peser (carré 60 × 60, posés sur le bas) ─────────────────────
 
-function dessinPoids(o: GsPoidsId, c?: string): React.ReactNode {
+function dessinPoids(o: GsPoidsId | GsSolideId, c?: string): React.ReactNode {
   const t = { stroke: ENCRE, strokeWidth: 2, strokeLinejoin: "round" as const };
   switch (o) {
     case "plume":
@@ -279,6 +279,96 @@ function dessinPoids(o: GsPoidsId, c?: string): React.ReactNode {
           <path d="M30 18 C22 6 14 12 30 18 C46 12 38 6 30 18 Z" fill="#ffffff" stroke={ENCRE} strokeWidth={1.5} />
         </>
       );
+    // ─── Les solides en vrais objets (22/12/2026) ───
+    case "balle":
+      return (
+        <>
+          <circle cx={30} cy={36} r={22} fill={c ?? "#ef4444"} {...t} />
+          <path d="M10 30 C22 38 38 38 50 30" stroke="#ffffff" strokeWidth={4} fill="none" />
+          <ellipse cx={22} cy={25} rx={5} ry={7} fill="#ffffff" opacity={0.45} />
+        </>
+      );
+    case "bille":
+      return (
+        <>
+          <circle cx={30} cy={42} r={16} fill={c ?? "#38bdf8"} {...t} />
+          <path d="M22 46 C26 36 34 36 38 44 C34 40 28 42 22 46 Z" fill="#fde047" stroke={ENCRE} strokeWidth={1} />
+          <circle cx={24} cy={35} r={4} fill="#ffffff" opacity={0.7} />
+        </>
+      );
+    case "de":
+      return (
+        <>
+          <polygon points="8,24 18,12 54,12 44,24" fill="#f1f5f9" {...t} />
+          <polygon points="44,24 54,12 54,46 44,58" fill="#cbd5e1" {...t} />
+          <rect x={8} y={24} width={36} height={34} fill="#ffffff" {...t} />
+          {[[17, 33], [35, 33], [26, 41], [17, 49], [35, 49]].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={3.2} fill="#dc2626" />
+          ))}
+          <circle cx={31} cy={18} r={2.4} fill="#dc2626" />
+          <circle cx={49} cy={29} r={2.2} fill="#dc2626" />
+          <circle cx={49} cy={43} r={2.2} fill="#dc2626" />
+        </>
+      );
+    case "cube_bois":
+      return (
+        <>
+          <polygon points="8,24 18,12 54,12 44,24" fill={c ?? "#22c55e"} {...t} />
+          <polygon points="8,24 18,12 54,12 44,24" fill="#ffffff" opacity={0.35} />
+          <polygon points="44,24 54,12 54,46 44,58" fill={c ?? "#22c55e"} {...t} />
+          <polygon points="44,24 54,12 54,46 44,58" fill="#000000" opacity={0.2} />
+          <rect x={8} y={24} width={36} height={34} fill={c ?? "#22c55e"} {...t} />
+        </>
+      );
+    case "glacon":
+      return (
+        <>
+          <polygon points="10,28 20,16 52,16 42,28" fill="#e0f2fe" {...t} />
+          <polygon points="42,28 52,16 52,46 42,58" fill="#7dd3fc" {...t} />
+          <rect x={10} y={28} width={32} height={30} fill="#bae6fd" {...t} />
+          <path d="M15 34 L15 50 M20 33 L28 33" stroke="#ffffff" strokeWidth={3} strokeLinecap="round" />
+        </>
+      );
+    case "conserve":
+      return (
+        <>
+          <path d="M12 18 L12 50 A18 7 0 0 0 48 50 L48 18 Z" fill="#cbd5e1" {...t} />
+          <path d="M12 26 L12 44 A18 7 0 0 0 48 44 L48 26 A18 7 0 0 1 12 26 Z" fill={c ?? "#ef4444"} stroke={ENCRE} strokeWidth={1.5} />
+          <ellipse cx={30} cy={18} rx={18} ry={7} fill="#e2e8f0" {...t} />
+          <ellipse cx={30} cy={18} rx={12} ry={4} fill="none" stroke="#94a3b8" strokeWidth={1.4} />
+        </>
+      );
+    case "rouleau":
+      return (
+        <>
+          <path d="M14 14 L14 52 A16 6 0 0 0 46 52 L46 14 Z" fill="#ffffff" {...t} />
+          <path d="M14 27 A16 6 0 0 0 46 27 M14 40 A16 6 0 0 0 46 40" stroke="#cbd5e1" strokeWidth={1.6} fill="none" />
+          <ellipse cx={30} cy={14} rx={16} ry={6} fill="#ffffff" {...t} />
+          <ellipse cx={30} cy={14} rx={6} ry={2.4} fill="#d6b48a" stroke={ENCRE} strokeWidth={1.4} />
+        </>
+      );
+    case "bougie":
+      return (
+        <>
+          <path d="M19 26 L19 52 A11 4.5 0 0 0 41 52 L41 26 Z" fill={c ?? "#fde047"} {...t} />
+          <ellipse cx={30} cy={26} rx={11} ry={4.5} fill={c ?? "#fde047"} {...t} />
+          <ellipse cx={30} cy={26} rx={11} ry={4.5} fill="#ffffff" opacity={0.4} />
+          <path d="M30 26 L30 19" stroke={ENCRE} strokeWidth={2} strokeLinecap="round" />
+          <path d="M30 18 C25 12 29 8 30 4 C31 8 35 12 30 18 Z" fill="#fb923c" stroke={ENCRE} strokeWidth={1.3} />
+        </>
+      );
+    case "boite_chaussures":
+      return (
+        <>
+          <polygon points="3,34 13,24 57,24 47,34" fill={c ?? "#d6a36c"} {...t} />
+          <polygon points="3,34 13,24 57,24 47,34" fill="#ffffff" opacity={0.3} />
+          <polygon points="47,34 57,24 57,48 47,58" fill={c ?? "#d6a36c"} {...t} />
+          <polygon points="47,34 57,24 57,48 47,58" fill="#000000" opacity={0.2} />
+          <rect x={3} y={34} width={44} height={24} fill={c ?? "#d6a36c"} {...t} />
+          <path d="M3 40 L47 40 L57 30" stroke={ENCRE} strokeWidth={1.5} fill="none" />
+          <rect x={17} y={45} width={16} height={8} rx={1.5} fill="#ffffff" stroke={ENCRE} strokeWidth={1.2} />
+        </>
+      );
   }
 }
 
@@ -365,11 +455,87 @@ function ObjetsSeuls({ f }: { f: GsGrandeursCanvasData }) {
   );
 }
 
+// ─── Les récipients : plein, vide, le plus rempli (22/12/2026) ────────────────
+// Vus de FACE, posés sur la table, à la même échelle. Le niveau n'est jamais écrit.
+
+const HV = 96; // hauteur d'un récipient
+const LV = 52; // largeur d'un verre « normal »
+
+function Verre({ v, cx, bas }: { v: GsVerre; cx: number; bas: number }) {
+  const r = v.recipient ?? "verre";
+  const l = LV * (v.largeur ?? 1) * (r === "seau" ? 1.25 : r === "bouteille" ? 0.8 : 1);
+  const haut = bas - HV;
+  const n = Math.max(0, Math.min(1, v.niveau));
+  const liquide = v.liquide ?? "#fb923c";
+  const id = `gs-verre-${r}-${Math.round(cx)}-${Math.round(l)}`;
+  const trait = { stroke: ENCRE, strokeWidth: 2.5, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  // Le contour du récipient, et la hauteur utile que le liquide peut remplir.
+  let contour: string;
+  let utile = HV - 6;
+  if (r === "seau") {
+    contour = `M${cx - l / 2} ${haut + 14} L${cx - l * 0.36} ${bas} L${cx + l * 0.36} ${bas} L${cx + l / 2} ${haut + 14} Z`;
+    utile = HV - 14;
+  } else if (r === "bouteille") {
+    const g = l * 0.2;
+    contour = `M${cx - g} ${haut} L${cx - g} ${haut + 22} C${cx - l / 2} ${haut + 32} ${cx - l / 2} ${haut + 36} ${cx - l / 2} ${haut + 42} L${cx - l / 2} ${bas - 6} Q${cx - l / 2} ${bas} ${cx - l / 2 + 6} ${bas} L${cx + l / 2 - 6} ${bas} Q${cx + l / 2} ${bas} ${cx + l / 2} ${bas - 6} L${cx + l / 2} ${haut + 42} C${cx + l / 2} ${haut + 36} ${cx + l / 2} ${haut + 32} ${cx + g} ${haut + 22} L${cx + g} ${haut} Z`;
+    utile = HV - 40;
+  } else if (r === "bocal") {
+    contour = `M${cx - l * 0.4} ${haut + 6} L${cx - l * 0.4} ${haut + 14} Q${cx - l / 2} ${haut + 18} ${cx - l / 2} ${haut + 26} L${cx - l / 2} ${bas - 8} Q${cx - l / 2} ${bas} ${cx - l / 2 + 8} ${bas} L${cx + l / 2 - 8} ${bas} Q${cx + l / 2} ${bas} ${cx + l / 2} ${bas - 8} L${cx + l / 2} ${haut + 26} Q${cx + l / 2} ${haut + 18} ${cx + l * 0.4} ${haut + 14} L${cx + l * 0.4} ${haut + 6} Z`;
+    utile = HV - 22;
+  } else {
+    contour = `M${cx - l / 2} ${haut} L${cx - l / 2} ${bas - 6} Q${cx - l / 2} ${bas} ${cx - l / 2 + 6} ${bas} L${cx + l / 2 - 6} ${bas} Q${cx + l / 2} ${bas} ${cx + l / 2} ${bas - 6} L${cx + l / 2} ${haut}`;
+  }
+  const hLiquide = n * utile;
+  return (
+    <g>
+      <defs>
+        <clipPath id={id}>
+          <path d={r === "verre" ? `${contour} Z` : contour} />
+        </clipPath>
+      </defs>
+      <path d={r === "verre" ? `${contour} Z` : contour} fill="#f8fafc" />
+      {hLiquide > 0 ? (
+        <g clipPath={`url(#${id})`}>
+          <rect x={cx - l} y={bas - hLiquide} width={2 * l} height={hLiquide + 2} fill={liquide} />
+          <rect x={cx - l} y={bas - hLiquide} width={2 * l} height={4} fill="#ffffff" opacity={0.45} />
+        </g>
+      ) : null}
+      <path d={contour} fill="none" {...trait} />
+      {r === "seau" ? <path d={`M${cx - l / 2 + 2} ${haut + 14} C${cx - l / 2} ${haut - 12} ${cx + l / 2} ${haut - 12} ${cx + l / 2 - 2} ${haut + 14}`} fill="none" stroke={ENCRE} strokeWidth={2.5} /> : null}
+      {r === "bocal" ? <rect x={cx - l * 0.44} y={haut} width={l * 0.88} height={8} rx={3} fill="#94a3b8" stroke={ENCRE} strokeWidth={2} /> : null}
+      {r === "bouteille" ? <rect x={cx - l * 0.24} y={haut - 6} width={l * 0.48} height={8} rx={2} fill="#3b82f6" stroke={ENCRE} strokeWidth={2} /> : null}
+      <path d={`M${cx - l / 2 + 7} ${haut + (r === "verre" ? 10 : 48)} L${cx - l / 2 + 7} ${bas - 16}`} stroke="#ffffff" strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+    </g>
+  );
+}
+
+function Verres({ f }: { f: GsGrandeursCanvasData }) {
+  const verres = f.verres ?? [];
+  const largeurs = verres.map((v) => LV * (v.largeur ?? 1) * (v.recipient === "seau" ? 1.25 : 1));
+  const ECART_V = 22;
+  const total = largeurs.reduce((s, l) => s + l, 0) + (verres.length - 1) * ECART_V;
+  const largeur = Math.max(110, total + 44);
+  const hauteur = HV + 36;
+  let cur = (largeur - total) / 2;
+  return (
+    <svg viewBox={`0 0 ${largeur} ${hauteur}`} width="100%" style={{ maxWidth: Math.max(largeur * 1.25, 150), height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label={f.description ?? "des verres"}>
+      {f.cadre ? <rect x={2} y={2} width={largeur - 4} height={hauteur - 4} rx={10} fill="#ffffff" stroke={f.cadre} strokeWidth={4} /> : null}
+      <line x1={10} y1={hauteur - 12} x2={largeur - 10} y2={hauteur - 12} stroke="#cbd5e1" strokeWidth={3} strokeLinecap="round" />
+      {verres.map((v, i) => {
+        const cx = cur + largeurs[i] / 2;
+        cur += largeurs[i] + ECART_V;
+        return <Verre key={i} v={v} cx={cx} bas={hauteur - 14} />;
+      })}
+    </svg>
+  );
+}
+
 export default function GsGrandeursCanvas({ figure }: { figure: CanvasFigure }) {
   if (figure.kind !== "gs_grandeurs") return null;
   const f = figure as GsGrandeursCanvasData;
   if (f.pastille) return <Pastille couleur={f.pastille.couleur} objet={f.objet} />;
   if (f.balances?.length) return <Balances f={f} />;
   if (f.poids?.length) return <ObjetsSeuls f={f} />;
+  if (f.verres?.length) return <Verres f={f} />;
   return <Panneaux f={f} />;
 }

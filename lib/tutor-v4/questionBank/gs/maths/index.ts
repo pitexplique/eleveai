@@ -13,6 +13,7 @@ import { grandeursGsBank } from "./grandeurs.bank";
 import { motifsGsBank } from "./motifs.bank";
 import { reperesGsBank } from "./reperes.bank";
 import { tempsGsBank } from "./temps.bank";
+import { complementsGsBank } from "./complements.bank";
 
 // ⭐ 15/12/2026 — LA GRANDE SECTION, le pilote (manim/PLAN-grande-section.md).
 // Toutes les banques sont écrites à la main, dès le départ : PAS de constructeur
@@ -36,6 +37,7 @@ const BANQUES_ECRITES: TutorBankItemV4[] = [
   ...motifsGsBank,
   ...reperesGsBank,
   ...tempsGsBank,
+  ...complementsGsBank,
 ];
 
 const MICROS_COUVERTES = new Set(BANQUES_ECRITES.map((item) => item.microId));

@@ -16,6 +16,8 @@ import {
   feminin, GOURMANDISES, gs, JOUETS, maj, melange, moment, nom, PRENOMS, reduire, scene, tas, un, unParmi, val, type Niveau, type Q, type QuestionMoment,
 } from "../../maternelle/outils";
 
+import { contenanceComparer, couleurReconnaitre, couleurTrier, solidePareil, solideRoule } from "../../maternelle/couleurs-contenances-solides";
+
 const f = fabrique("ms", microSkills);
 
 /** ★1 → étoile 1 de GS ; ★2 et ★3 → étoile 2 (jusqu'à six). */
@@ -237,6 +239,12 @@ export const msBank: TutorBankItemV4[] = [
   ...f("ms_forme_classer", "Regarde les côtés, pas la couleur.", classer),
   ...f("ms_forme_poser", "Regarde bien la forme du trou.", poser),
   ...f("ms_forme_assembler", "Regarde bien la forme du trou.", assembler),
+  // 22/12/2026 : compléments demandés par les programmes des pays.
+  ...f("ms_couleur_reconnaitre", "Dis la couleur de chaque dessin.", couleurReconnaitre(3)),
+  ...f("ms_couleur_trier", "Regarde la couleur, pas l'objet.", couleurTrier(3)),
+  ...f("ms_solide_roule", "Ce qui est rond roule.", solideRoule),
+  ...f("ms_solide_pareil", "Rond, ou avec des faces plates ?", solidePareil),
+  ...f("ms_contenance_comparer", "Regarde jusqu'où ça monte.", contenanceComparer),
   ...f("ms_longueur_comparer", "Regarde où chacun s'arrête.", image("gs_longueur_comparer")),
   ...f("ms_longueur_groupes", "Regarde où chaque ruban s'arrête.", groupes),
   ...f("ms_longueur_ranger", "Chaque marche est un peu plus longue.", (niv) => gs(`gs_longueur_ranger_${niv}`)),

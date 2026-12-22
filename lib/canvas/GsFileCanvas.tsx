@@ -109,6 +109,7 @@ export default function GsFileCanvas({ figure }: { figure: CanvasFigure }) {
       role="img"
       aria-label={f.description ?? (piste ? "une piste de jeu, un pion et un dé" : "la bande des nombres")}
     >
+      {f.cadre ? <rect x={1.5} y={haut - 2.5} width={n * C + 5} height={C + 5} rx={6} fill="none" stroke={f.cadre} strokeWidth={5} /> : null}
       {f.cases.map((c, i) => {
         const x = 4 + i * C;
         const fond = c.vide ? "#fef9c3" : piste ? (i % 2 ? "#dcfce7" : "#e0f2fe") : "#ffffff";

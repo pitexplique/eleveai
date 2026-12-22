@@ -20,6 +20,8 @@ import {
   GOURMANDISES, gs, JOUETS, le, maj, melange, moment, nom, reduire, scene, tas, un, unParmi, val, type Niveau, type Q, type QuestionMoment,
 } from "../../maternelle/outils";
 
+import { couleurReconnaitre, couleurTrier, pleinVide } from "../../maternelle/couleurs-contenances-solides";
+
 const f = fabrique("ps", microSkills);
 
 /** ★1 : un ou deux ; ★2 : deux ou trois ; ★3 : deux à quatre. */
@@ -344,6 +346,10 @@ export const psBank: TutorBankItemV4[] = [
   ...f("ps_forme_ranger", "Regarde la forme, pas la couleur.", rangerForme),
   ...f("ps_forme_trou", "Suis le bord du trou avec ton doigt.", trou),
   ...f("ps_forme_assembler", "Suis le bord du trou avec ton doigt.", assembler),
+  // 22/12/2026 : compléments demandés par les programmes des pays (hors BO de maths).
+  ...f("ps_couleur_reconnaitre", "Dis la couleur de chaque dessin.", couleurReconnaitre(2)),
+  ...f("ps_couleur_trier", "Regarde la couleur.", couleurTrier(2)),
+  ...f("ps_contenance_plein_vide", "Regarde jusqu'où ça monte.", pleinVide),
   ...f("ps_longueur_comparer", "Regarde où chacun s'arrête.", plusLong),
   ...f("ps_longueur_pareil", "Regarde où chaque ruban s'arrête.", aussiLong),
   ...f("ps_longueur_escalier", "Chaque marche est plus longue.", escalier),

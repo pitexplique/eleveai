@@ -167,6 +167,8 @@ Colonne **Coach** : ✅ = le coach peut l'interroger sur l'écran ; 🖐️ = ge
 
 ⛔ **Pas de solide dessiné dans le coach** : le BO écarte les représentations en perspective en maternelle. Les solides passent par une fiche « à faire avec de vrais objets » et une vidéo qui montre de **vrais objets filmés ou dessinés à plat** (empreintes).
 
+> ⭐ **22/12/2026, Frédéric : oui aux solides « avec de vrais objets » dans le coach** (une balle, un dé, une boîte de conserve dessinés ; toujours aucun solide géométrique en perspective) : `ms_solide_roule`, `ms_solide_pareil`, `gs_solide_nommer`, `gs_solide_empreinte`. Le même jour, pour les programmes des pays (Québec, Maroc, Sénégal, Côte d'Ivoire), hors BO français : couleurs (`ps_couleur_*`, `ms_couleur_*`, `gs_couleur_classer`), plein et vide (`ps_contenance_plein_vide`, `ms_contenance_comparer`, `gs_contenance_ranger`), nombres de 11 à 20 « pour aller plus loin » (`gs_quantite_jusqu_a_20`, `gs_rang_bande_20`). Questions : `lib/tutor-v4/questionBank/maternelle/couleurs-contenances-solides.ts`.
+
 ### G. Longueurs et masses (`longueur`, `masse`, BOGSM1)
 | id | titre | une ligne | Coach |
 |---|---|---|---|

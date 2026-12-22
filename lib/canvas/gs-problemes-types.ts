@@ -82,8 +82,12 @@ export type GsPoidsId =
   | "livre" | "caillou" | "brique" | "ananas" | "citrouille" | "pasteque"
   | "sac_coton" | "sac_sable" | "paquet";
 
+/** ⭐ 22/12/2026 — les SOLIDES, en vrais objets du quotidien (jamais un solide
+ *  géométrique en perspective, BO) : des boules, des cubes, des cylindres, un pavé. */
+export type GsSolideId = "balle" | "bille" | "de" | "cube_bois" | "glacon" | "conserve" | "rouleau" | "bougie" | "boite_chaussures";
+
 export type GsPoids = {
-  objet: GsPoidsId;
+  objet: GsPoidsId | GsSolideId;
   /** Échelle du dessin (défaut 1 ; 0,6 petit, 1,5 gros). La taille ne dit pas la masse. */
   taille?: number;
   /** Pour `paquet` : la couleur qui le nomme. */
@@ -97,6 +101,19 @@ export type GsBalance = {
   penche: "gauche" | "droite" | "egal";
 };
 
+/** ⭐ 22/12/2026 — un récipient vu de FACE, rempli jusqu'à `niveau` (plein, vide,
+ *  le plus rempli). Demandé par les programmes du Maroc, du Sénégal et de la
+ *  Côte d'Ivoire ; la contenance n'est pas au programme français de maternelle. */
+export type GsVerre = {
+  /** De 0 (vide) à 1 (plein) ; jamais écrit. */
+  niveau: number;
+  recipient?: "verre" | "bouteille" | "seau" | "bocal";
+  /** La couleur de ce qu'il y a dedans (jus, eau, sable…). */
+  liquide?: string;
+  /** Largeur relative (défaut 1 ; 0,6 étroit, 1,5 large) : même hauteur, pas même contenance. */
+  largeur?: number;
+};
+
 export type GsGrandeursCanvasData = {
   kind: "gs_grandeurs";
   /** L'aspect des bandes. */
@@ -108,5 +125,9 @@ export type GsGrandeursCanvasData = {
   balances?: GsBalance[];
   /** Des objets seuls, posés sur la table (bouton de réponse). */
   poids?: GsPoids[];
+  /** Des récipients posés sur la table, à la même échelle. */
+  verres?: GsVerre[];
+  /** Un cadre coloré autour des récipients : le choix se nomme « le cadre rouge ». */
+  cadre?: string;
   description?: string;
 };

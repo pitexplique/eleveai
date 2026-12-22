@@ -33,10 +33,19 @@ export const microSkills: MicroSkillSource[] = [
   { id: "ms_forme_classer", label: "Triangles, carrés, disques", notionId: "formes", prerequis: [] },
   { id: "ms_forme_poser", label: "Tourne et pose", notionId: "formes", prerequis: [] },
   { id: "ms_forme_assembler", label: "Le puzzle de cinq", notionId: "formes", prerequis: [] },
+  // ⭐ 22/12/2026 — demandé par les programmes préscolaires du Québec, du Maroc,
+  // du Sénégal et de la Côte d'Ivoire (lib/programmes-pays/*-prescolaire.ts) ;
+  // ⚠️ couleurs et plein/vide sont HORS du programme français de maths ;
+  // les solides y sont dès 4 ans, ici en VRAIS OBJETS dessinés (pas de perspective).
+  { id: "ms_couleur_reconnaitre", label: "Les couleurs", notionId: "formes", prerequis: [] },
+  { id: "ms_couleur_trier", label: "Ranger par couleur", notionId: "formes", prerequis: [] },
+  { id: "ms_solide_roule", label: "Ça roule, ça ne roule pas", notionId: "formes", prerequis: [] },
+  { id: "ms_solide_pareil", label: "Comme une boule, comme un cube", notionId: "formes", prerequis: [] },
   { id: "ms_longueur_comparer", label: "Plus long, plus court", notionId: "grandeurs", prerequis: [] },
   { id: "ms_longueur_groupes", label: "Courts, moyens, longs", notionId: "grandeurs", prerequis: [] },
   { id: "ms_longueur_ranger", label: "L'escalier de six", notionId: "grandeurs", prerequis: [] },
   { id: "ms_masse_balance", label: "Le plus lourd", notionId: "grandeurs", prerequis: [] },
+  { id: "ms_contenance_comparer", label: "Le plus rempli", notionId: "grandeurs", prerequis: [] },
   { id: "ms_motif_continuer", label: "Continuer le collier", notionId: "motifs", prerequis: [] },
   { id: "ms_motif_intrus", label: "L'intrus", notionId: "motifs", prerequis: [] },
   { id: "ms_motif_cache", label: "La perle qui manque", notionId: "motifs", prerequis: [] },

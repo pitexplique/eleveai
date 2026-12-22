@@ -27,7 +27,7 @@
 
 import type { MicroSkillSource } from "@/lib/tutor-v4/knowledge/buildKnowledge";
 
-// ⭐ 15/12 : les 59 micros du coach (plan §3, 12 notions de 3 à 7). Seules
+// ⭐ 15/12 : les 59 micros du coach (65 depuis le 22/12, compléments des pays) (plan §3, 12 notions de 3 à 7). Seules
 // celles qui ont une banque sont montrées (`actives.ts`).
 export const microSkills: MicroSkillSource[] = [
   // ─── Voir et compter jusqu'à 10 (quantite) ───
@@ -38,6 +38,9 @@ export const microSkills: MicroSkillSource[] = [
   { id: "gs_quantite_doigts", label: "Les nombres avec les doigts", notionId: "quantite", prerequis: ["gs_quantite_voir"] },
   { id: "gs_quantite_associer", label: "Quantité, mot, chiffre", notionId: "quantite", prerequis: ["gs_quantite_denombrer"] },
   { id: "gs_quantite_chiffres", label: "Les chiffres de 1 à 10", notionId: "quantite", prerequis: [] },
+  // ⭐ 22/12/2026 — AU-DELÀ du programme français (dix, « voire au-delà ») :
+  // Côte d'Ivoire 16, Sénégal et Maroc 20. Frédéric : « oui, pour aller plus loin ».
+  { id: "gs_quantite_jusqu_a_20", label: "Dix dans la boîte, et encore", notionId: "quantite", prerequis: ["gs_quantite_denombrer"] },
   // ─── Comparer des quantités (comparer) ───
   { id: "gs_quantite_meme_nombre", label: "Même nombre, objets différents", notionId: "comparer", prerequis: ["gs_quantite_denombrer"] },
   { id: "gs_quantite_plus_moins", label: "Où y en a-t-il plus ?", notionId: "comparer", prerequis: [] },
@@ -61,6 +64,7 @@ export const microSkills: MicroSkillSource[] = [
   { id: "gs_rang_sens", label: "Partir de l'autre bout", notionId: "rang", prerequis: ["gs_rang_compter"] },
   { id: "gs_rang_bande", label: "La bande numérique", notionId: "rang", prerequis: ["gs_comptine_apres"] },
   { id: "gs_rang_avancer", label: "Avancer, reculer", notionId: "rang", prerequis: ["gs_rang_bande"] },
+  { id: "gs_rang_bande_20", label: "La bande jusqu'à 20", notionId: "rang", prerequis: ["gs_rang_bande"] },
   // ─── Ajouter et enlever (probleme) ───
   { id: "gs_pb_reunion", label: "Combien en tout ?", notionId: "probleme", prerequis: ["gs_quantite_denombrer"] },
   { id: "gs_pb_ajout", label: "On en rajoute", notionId: "probleme", prerequis: ["gs_pb_reunion"] },
@@ -77,6 +81,12 @@ export const microSkills: MicroSkillSource[] = [
   { id: "gs_forme_classer", label: "Ranger par formes", notionId: "formes", prerequis: ["gs_forme_trier"] },
   { id: "gs_forme_nommer", label: "Nommer les formes", notionId: "formes", prerequis: ["gs_forme_pareille"] },
   { id: "gs_forme_assembler", label: "Puzzles et pavages", notionId: "formes", prerequis: ["gs_forme_pareille"] },
+  // ⭐ 22/12/2026 — demandé par les programmes préscolaires des pays. Couleurs :
+  // hors BO de maths. Solides : au BO, ici en VRAIS OBJETS dessinés (une balle,
+  // un dé, une boîte de conserve), jamais un solide géométrique en perspective.
+  { id: "gs_couleur_classer", label: "Par couleur, par forme", notionId: "formes", prerequis: [] },
+  { id: "gs_solide_nommer", label: "Boule, cube, cylindre", notionId: "formes", prerequis: [] },
+  { id: "gs_solide_empreinte", label: "La trace de l'objet", notionId: "formes", prerequis: ["gs_solide_nommer"] },
   // ─── Longueurs et masses (grandeurs) ───
   { id: "gs_longueur_comparer", label: "Le plus long", notionId: "grandeurs", prerequis: [] },
   { id: "gs_longueur_ranger", label: "L'escalier", notionId: "grandeurs", prerequis: ["gs_longueur_comparer"] },
@@ -84,6 +94,8 @@ export const microSkills: MicroSkillSource[] = [
   { id: "gs_masse_balance", label: "La balance", notionId: "grandeurs", prerequis: [] },
   { id: "gs_masse_ranger", label: "Du plus léger au plus lourd", notionId: "grandeurs", prerequis: ["gs_masse_balance"] },
   { id: "gs_masse_pareil", label: "Même masse", notionId: "grandeurs", prerequis: ["gs_masse_balance"] },
+  // 22/12/2026 : plein, vide, le plus rempli (hors BO ; Maroc, Sénégal, Côte d'Ivoire).
+  { id: "gs_contenance_ranger", label: "Du moins rempli au plus rempli", notionId: "grandeurs", prerequis: [] },
   // ─── Les motifs (motifs) ───
   { id: "gs_motif_continuer", label: "Continuer le collier", notionId: "motifs", prerequis: [] },
   { id: "gs_motif_cache", label: "La perle cachée", notionId: "motifs", prerequis: ["gs_motif_continuer"] },
