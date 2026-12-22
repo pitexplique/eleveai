@@ -120,7 +120,7 @@ FILMS['probleme-durees']=function(outils){
       M.push({x:320,txt:T>=r14?H(14):' ',z:T>=r30?1:0,lueur:T>=r14?1:0}); M.push({x:760,txt:T>=r17?H(17):' ',z:T>=r3?1:0,lueur:T>=r17?1:0});
       friseDO(c,40,1010,y,{taille:46,marques:M});
       bondPd67(c,T,y,105,320,r30,r14+.2,'+'+NBSP+MIN(30),r30,'#e8590c'); bondPd67(c,T,y,320,760,r3,r17+.2,'+'+NBSP+'3'+NBSP+'h',r3,'#1c7ed6'); bondPd67(c,T,y,760,962,rEnc,r15+.3,'+'+NBSP+MIN(15),r15,'#e8590c');
-      ligneTA(c,T,528,610,[['=',r3b],['3'+NBSP+'h'+NBSP,r3b,OK],['45'+NBSP+'min',r45,OK]],120,{maxW:940}); }
+      ligneTA(c,T,528,610,[['=',r3b],['3 h',r3b,OK],['45 min',r45,OK]],120,{maxW:940}); }
     else { /* la question : le lion dort sous l'acacia */
       savanePd67(c,T); acaciaPd67(c,600,600,.95); lionPd67(c,560,668,1.15,T); zzzPd67(c,T,790,440,1,'#1c7ed6');
       bandeauPd67(c,T,[[H(13,30),q13],['→',qRe,J],[H(17,15),q17]],96);
