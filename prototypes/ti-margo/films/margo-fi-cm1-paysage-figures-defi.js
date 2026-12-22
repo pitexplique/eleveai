@@ -83,7 +83,7 @@ FILMS['figures-defi']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
-  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:62px!important;min-height:92px;}'; document.head.append(s2); }
+  { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:54px!important;min-height:92px;}'; document.head.append(s2); }
   const finTitre=m0('Oscar')-.08, tJe=m0('jeux'), tEn=m0('enfermés'), tEg=m0('énigmes'), tTu=m0('Tu');
   const uTr=m1('trois'), uEl=m1("J'élimine"), uAn=m1('angle'), uRe=m1('rectangle'), uLi=m1('lis');
   const vCo=m2('compliquée'), vTr=m2('trace'), vDe=m2('découpe'), vCa=m2('carré'), vTi=m2('triangle'), vSi=m2('simple');
@@ -161,7 +161,7 @@ FILMS['figures-defi']=function(outils){
   const choixT=(q,m,clip,l)=>l.map(([s,w,k=1],i)=>[s,lettreT(clip,'ABC'[i])-q,m(w,k)-q]);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:lettreT('04b-reponse','B')-r1,
-      phrase:[ph('Qui',aQs),ph(`suis-je${NBSP}?`,mq1('suis-je'))],pause:pause1,
+      phrase:[ph(`Qui suis-je${NBSP}?`,aQs,mq1('suis-je'))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['Un carré','carré'],['Un rectangle','rectangle'],['Un losange','losange']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('le rectangle',mr1('le'),bRe)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
