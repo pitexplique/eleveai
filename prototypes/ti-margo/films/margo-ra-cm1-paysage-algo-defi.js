@@ -169,12 +169,12 @@ FILMS['algo-defi']=function(outils){
   const choixT=(q,m,clip,l)=>l.map(([s,w,k=1],i)=>[s,lettreT(clip,'ABC'[i])-q,m(w,k)-q]);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:lettreT('04b-reponse','B')-r1,
-      phrase:[ph(`À combien de cases du départ${NBSP}?`,mq1('À'),dCo,mq1('de',2),mq1('cases',2),mq1('du'),mq1('départ'))],pause:pause1,
+      phrase:[ph(`À combien de cases du${NBSP}départ${NBSP}?`,mq1('À'),dCo,mq1('de',2),mq1('cases',2),mq1('du'))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['5','cinq'],['4','quatre'],['8','huit']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('4 cases',rQu,mr1('cases',2))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
-      phrase:[ph(`Revient‑elle au départ${NBSP}?`,eRe,mq2('au'),mq2('départ'))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[['Oui, elle revient au départ','oui'],['Non, il faut répéter 2 fois','deux'],['Non, il faut répéter 4 fois','quatre',2]]),
+      phrase:[ph(`Revient‑elle au${NBSP}départ${NBSP}?`,eRe,mq2('au'))],pause:pause2,
+      choix:choixT(q2,mq2,'05-question',[['Oui, elle revient au\u00a0départ','oui'],['Non, il faut répéter 2 fois','deux'],['Non, il faut répéter 4 fois','quatre',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph('il en faut 4',mr2('Il'),mr2('en'),mr2('faut'),gQu)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
