@@ -83,11 +83,15 @@ function lezardSd71(c,x,y,s,T=0){ c.save(); c.translate(x,y); c.scale(s,s); c.li
   c.fillStyle='#d8f5a2'; c.beginPath(); c.ellipse(4,-8,70,8,0,0,7); c.fill();
   c.fillStyle='#2b8a3e'; for(const [a,b] of [[-50,-34],[-22,-38],[8,-38],[38,-34],[-36,-24],[22,-26]]){ c.beginPath(); c.ellipse(a,b,7,4,0,0,7); c.fill(); }
   c.strokeStyle='#2b8a3e'; c.lineWidth=8; for(const [a,b,sg] of [[56,-10,1],[-54,-10,-1]]){ c.beginPath(); c.moveTo(a,b); c.lineTo(a+sg*22,b+10); c.lineTo(a+sg*38,b+10); c.stroke(); c.lineWidth=3; for(const d of [-6,0,6]){ c.beginPath(); c.moveTo(a+sg*38,b+10); c.lineTo(a+sg*49,b+10+d); c.stroke(); } c.lineWidth=8; }
-  c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=3; c.beginPath(); c.moveTo(70,-40); c.quadraticCurveTo(110,-48,138,-26); c.quadraticCurveTo(142,-16,128,-10); c.quadraticCurveTo(100,-4,70,-8); c.closePath(); c.fill(); c.stroke();
-  c.fillStyle='#69db7c'; c.beginPath(); c.ellipse(92,-30,10,7,0,0,7); c.fill();
-  c.fillStyle='#fff'; c.beginPath(); c.arc(112,-30,7,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(113,-28,3.5,0,7); c.fill();
-  c.fillStyle='#40c057'; c.beginPath(); c.arc(112,-30,7.5,Math.PI*1.05,Math.PI*1.95); c.lineTo(112,-30); c.closePath(); c.fill(); c.strokeStyle='#1b5e20'; c.lineWidth=2.5; c.beginPath(); c.moveTo(104,-30); c.lineTo(120,-30); c.stroke();
-  c.strokeStyle='#1b5e20'; c.lineWidth=2.5; c.beginPath(); c.moveTo(126,-16); c.quadraticCurveTo(132,-14,136,-20); c.stroke(); c.fillStyle='#1b5e20'; c.beginPath(); c.arc(136,-26,1.8,0,7); c.fill();
+  /* le cou, puis une vraie TÊTE de lézard : crâne plat, museau ARRONDI, gros œil sur le côté, narine, bouche */
+  c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=3; c.beginPath(); c.ellipse(80,-26,26,19,-.15,0,7); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(84,-46); c.quadraticCurveTo(110,-66,136,-56); c.quadraticCurveTo(162,-46,160,-28); c.quadraticCurveTo(158,-12,138,-10); c.lineTo(96,-10); c.quadraticCurveTo(80,-14,82,-30); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle='#d8f5a2'; c.beginPath(); c.ellipse(124,-14,26,5,0,0,7); c.fill();
+  c.fillStyle='#40c057'; c.strokeStyle='#1b5e20'; c.lineWidth=3; c.beginPath(); c.arc(114,-48,13,0,7); c.fill(); c.stroke();
+  c.fillStyle='#fff'; c.beginPath(); c.arc(114,-49,9,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.ellipse(116,-49,3.5,6,0,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(117.5,-52,1.8,0,7); c.fill();
+  c.fillStyle='#1b5e20'; c.beginPath(); c.arc(152,-38,2.4,0,7); c.fill();
+  c.strokeStyle='#1b5e20'; c.lineWidth=2.5; c.beginPath(); c.moveTo(156,-24); c.quadraticCurveTo(136,-18,112,-22); c.stroke();
+  c.fillStyle='#2b8a3e'; for(const [a,b] of [[100,-38],[132,-58]]){ c.beginPath(); c.ellipse(a,b,5,3,0,0,7); c.fill(); }
   c.restore(); }
 /* Un MURET de pierres sèches, du haut yTop jusqu'en bas */
 function muretSd71(c,yTop,x0=-60,x1=1120){ c.fillStyle='#8d7b68'; c.fillRect(x0,yTop,x1-x0,800-yTop); const h=58;
@@ -145,7 +149,7 @@ FILMS['lire-courbe']=function(outils){
   const crochet=(c,u)=>{ if(u<=0) return; c.save(); c.globalAlpha=Math.min(1,u); c.strokeStyle='#ffd43b'; c.lineWidth=6; c.lineCap='round'; const a=GS.X(12), b=GS.X(14), y=GS.y0+62; c.beginPath(); c.moveTo(a,y-12); c.lineTo(a,y); c.lineTo(b,y); c.lineTo(b,y-12); c.stroke(); c.restore(); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le muret au soleil, le lézard étalé, Ti Margo à côté, pareille */
-      cielSd71(c,T); muretSd71(c,470); lezardSd71(c,330,474,1.2,T); margoCoucheeSd71(c,760,474,1.25);
+      cielSd71(c,T); muretSd71(c,470); lezardSd71(c,375,474,1.42,T); margoCoucheeSd71(c,852,474,1.2);
       if(T>=tTe) thermoSd71(c,150,690,170,.2+.55*lu(T,tTe,1.2));
       if(T<tSo) et(c,T,tLe,'le lézard',300,300,70,VERT); else et(c,T,tSo,'au soleil',300,300,70,ORANGE,1);
       et(c,T,finTitre+.08,'mon ami',300,190,60,BLEU);
@@ -161,11 +165,11 @@ FILMS['lire-courbe']=function(outils){
       if(T>=LA-.12) courbeSd71(c,GS,fT,8,12,{u:lu(T,LA,.6),coul:VC,lw:12}); if(T>=LC-.12) courbeSd71(c,GS,fT,14,16,{u:lu(T,LC,.6),coul:HB,lw:12});
       for(const [h,t] of [[12,r35],[14,r35b]]) if(T>=t){ if(h===12) pointilleSd71(c,GS.x0,GS.Y(35),GS.X(h)-14,GS.Y(35),J,4,lu(T,t,.5)); c.fillStyle=J; c.beginPath(); c.arc(GS.X(h),GS.Y(35),13*Math.min(1.15,zoom(T,t,.4)),0,7); c.fill(); }
       et(c,T,r35,`35${NBSP}degrés`,695,92,54,ORANGE,1);
-      if(T<LA-.12){ muretSd71(c,610); lezardSd71(c,400,614,.82,T); thermoSd71(c,820,690,120,.8); }
+      if(T<LA-.12){ muretSd71(c,610); lezardSd71(c,420,614,.98,T); thermoSd71(c,820,690,120,.8); }
       else { piegeTA(c,T,'A',70,565,[`avant 12${NBSP}h`],LA,rMa,rEt,{taille:84,r:42,maxW:880}); piegeTA(c,T,'C',70,662,[`après 14${NBSP}h`],LC,rAp,r14b+.6,{taille:84,r:42,maxW:880}); } }
     else { /* la question : entre 12 h et 14 h, que fait la courbe ? */
       titreG(c,T,0); repereSd71(c,GS,{lumX:{12:lu(T,q12),14:lu(T,q14)}}); courbeSd71(c,GS,fT,8,16,{coul:MR,lw:9}); crochet(c,lu(T,q14,.4));
-      muretSd71(c,610); lezardSd71(c,400,614,.82,T); thermoSd71(c,820,690,120,.8); }
+      muretSd71(c,610); lezardSd71(c,420,614,.98,T); thermoSd71(c,820,690,120,.8); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];

@@ -141,16 +141,16 @@ FILMS['nuage-de-points']=function(outils){
   const tReponds=mc('Réponds');
   const lu=(T,t,d=.35)=>T<t?0:Math.min(1,(T-t)/d), HB='#74c0fc', MR='#ff8787';
   const PO=[['truite',30,1,'#e599f7'],['carpe',60,4,'#ffd43b'],['brochet',90,3,'#8ce99a']], NOMS={truite:'truite',carpe:'carpe',brochet:'brochet'};
-  const GF={x0:140,y0:380,X:L=>140+8*L,Y:m=>380-48*m,xs:[0,10,20,30,40,50,60,70,80,90,100].map(v=>[v,String(v)]),ys:[0,1,2,3,4,5],xFin:1010,yHaut:100,tx:32};
-  const ICO={truite:[460,300,110,44],carpe:[712,192,120,-46],brochet:[952,226,150,40]};
-  const nuage=(c,T,{lumT=0,lumX=0}={})=>{ graduSd72(c,'la masse, en kilos',30,46,36,lumT,'left'); graduSd72(c,'la longueur, en centimètres',560,452,34,lumX);
+  const GF={x0:140,y0:460,X:L=>140+8*L,Y:m=>460-74*m,xs:[0,10,20,30,40,50,60,70,80,90,100].map(v=>[v,String(v)]),ys:[0,1,2,3,4,5],xFin:1010,yHaut:62,tx:34};
+  const ICO={truite:[460,352,110,44],carpe:[712,166,120,-46],brochet:[952,228,150,40]};
+  const nuage=(c,T,{lumT=0,lumX=0}={})=>{ graduSd72(c,'la masse, en kilos',30,28,36,lumT,'left'); graduSd72(c,'la longueur, en centimètres',560,534,34,lumX);
     for(const [n,L,m,col] of PO){ const [ix,iy,w,dy]=ICO[n]; poissonSd72(c,ix,iy,w,n); ecrire(c,NOMS[n],ix,iy+dy,34,col); c.fillStyle=col; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.arc(GF.X(L),GF.Y(m),12,0,7); c.fill(); c.stroke(); } };
   const anneau=(c,n,coul,u)=>{ if(u<=0) return; const [,L,m]=PO.find(x=>x[0]===n); c.save(); c.strokeStyle=coul; c.lineWidth=6; c.beginPath(); c.arc(GF.X(L),GF.Y(m),26,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,u)); c.stroke(); c.restore(); };
   const finTitre=m0('À')-.08, tPe=m0('pêche'), tMe=m0('mesure'), tPs=m0('pèse'), tRe=m0('remets');
   const qLo=mq('longueur'), qMa=mq('masse'), qQu=mq('Quel');
   const rMa=mr('masse'), rGa=mr('gauche'), rHa=mr('haut'), rCa=mr('carpe'), LB=lettreT('01b-reponse','B'), rCh=mr('choisit'), rDr=mr('droite'), rLo=mr('long'), LC=lettreT('01b-reponse','C'), rPr=mr('prend'), rLe=mr('léger');
   const cCo=mc('court'), cQu=mc('quel');
-  const decor=(c,T)=>{ seauSd72(c,760,712,.9); heronSd72(c,950,712,.52,-1,.6+.15*Math.sin(T*1.5)); margoPecheSd72(c,140,712,.62); };
+  const decor=(c,T)=>{ seauSd72(c,760,712,.9); heronSd72(c,950,712,.52,-1,.6+.15*Math.sin(T*1.5)); margoPecheSd72(c,70,712,.5); };
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : l'étang, Ti Margo pêcheuse, le héron lorgne son seau */
       etangSd72(c,T); seauSd72(c,560,640,1.15); heronSd72(c,800,640,1.05,-1,.55+.2*Math.sin(T*1.2)); margoPecheSd72(c,230,640,1.3);
@@ -159,15 +159,15 @@ FILMS['nuage-de-points']=function(outils){
       et(c,T,tRe,`je les remets à l’eau${NBSP}!`,528,650,56,ROSE,1); }
     else if(T>=com){ /* à toi : le plus court ? (rien d'allumé) */
       repereSd72(c,GF,{lumX:{}}); nuage(c,T,{lumX:lu(T,cCo)});
-      et(c,T,com+.2,`À toi${NBSP}!`,900,58,58,ORANGE);
-      ligneTA(c,T,528,590,[['le plus',cQu],['court',cCo,J],[':',cCo],['?',cCo,J]],92,{maxW:900}); }
+      et(c,T,com+.2,`À toi${NBSP}!`,900,50,54,ORANGE);
+      ligneTA(c,T,528,628,[['le plus',cQu],['court',cCo,J],[':',cCo],['?',cCo,J]],92,{maxW:900}); }
     else if(T>=r){ /* A : la carpe, le point le plus haut */
       repereSd72(c,GF,{lumY:{4:lu(T,rHa)*(T<LB-.1?1:0)},lumX:{90:lu(T,rDr)},rouge:{x90:true}}); nuage(c,T,{lumT:lu(T,rMa)*(T<rHa?1:0)});
       if(T>=rHa&&T<LB-.1) for(const [n,L,m] of PO) pointilleSd72(c,GF.x0,GF.Y(m),GF.X(L)-14,GF.Y(m),J,4,lu(T,rHa,.6));
       if(T>=rDr) pointilleSd72(c,GF.X(90),GF.Y(3)+14,GF.X(90),GF.y0,'#ff8787',4,lu(T,rDr,.5));
       anneau(c,'carpe',OK,lu(T,rCa,.4)); anneau(c,'brochet','#ff8787',lu(T,rDr,.4)); anneau(c,'truite','#ff8787',lu(T,rLe,.4));
       if(T<LB-.12) decor(c,T);
-      else { piegeTA(c,T,'B',66,548,[`à droite${NBSP}: le plus long`],LB,rCh,rLo+.4,{taille:80,r:42,maxW:920}); piegeTA(c,T,'C',66,650,['le plus léger'],LC,rPr,rLe+.4,{taille:84,r:42,maxW:920}); } }
+      else { piegeTA(c,T,'B',66,600,[`à droite${NBSP}: le plus long`],LB,rCh,rLo+.4,{taille:66,r:34,maxW:920}); piegeTA(c,T,'C',66,676,['le plus léger'],LC,rPr,rLe+.4,{taille:66,r:34,maxW:920}); } }
     else { /* la question : en bas la longueur, à gauche la masse ; le plus lourd ? */
       repereSd72(c,GF); nuage(c,T,{lumX:lu(T,qLo)*(T<qMa?1:0),lumT:lu(T,qMa)*(T<qQu?1:0)}); decor(c,T); }
     tab.maj(); }
