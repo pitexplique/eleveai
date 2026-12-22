@@ -100,7 +100,7 @@ FILMS['schema-barres']=function(outils){
       piegeTA(c,T,'B',-54,535,[`15${NBSP}: ce qui dépasse`],uB,uDo,uDe+.3,{taille:50}); piegeTA(c,T,'C',-54,645,[`23${NBSP}: 15 de moins`],uC,uFa,uMo+.3,{taille:50}); }
     else if(T>=q2){ /* 38 chats, 15 chiens de plus */
       et(c,T,s38,`38${NBSP}chats adoptés`,205,80,54,ORANGE);
-      barreAl54P(c,T,-60,170,80,9,[[38,'38 chats',OR,s38]]); const Y=barreAl54P(c,T,-60,280,80,9,[[38,'chiens',BL,s15],[15,'+ 15','#4dabf7',s15]]);
+      barreAl54P(c,T,-60,170,80,9,[[38,'38 chats',OR,s38]]); const Y=barreAl54P(c,T,-60,280,80,9,[[38,'38',BL,s15],[15,'+ 15','#4dabf7',s15]]);
       if(T>=s15){ c.save(); c.strokeStyle='#f8f9fa'; c.lineWidth=3; c.setLineDash([8,8]); c.beginPath(); c.moveTo(Y[1],258); c.lineTo(Y[1],276); c.stroke(); c.restore(); }
       accolAl54P(c,T,Y[0],Y[2],366,sCo,1); et(c,T,sCo,`?${NBSP}chiens`,(Y[0]+Y[2])/2,430,54,ROSE);
       chatAl54P(c,40,705,.85); chienAssisAl54P(c,200,705,.85); elodieAl54P(c,420,705,.42); }
@@ -115,9 +115,9 @@ FILMS['schema-barres']=function(outils){
       if(T>=mq1('croquettes')){ sacAl54P(c,30,705,150); } elodieAl54P(c,420,705,.45); }
     else if(T>=l3){ /* comparer : deux barres */
       et(c,T,dCo,`pour comparer${NBSP}: deux barres`,520,62,56,ORANGE);
-      if(T>=dOs){ chienAssisAl54P(c,40,330,.78); et(c,T,dOs,'Oscar',40,380,48,BLEU); }
+      if(T>=dOs){ chienAssisAl54P(c,40,330,1.0); et(c,T,dOs,'Oscar',40,380,48,BLEU); }
       barreAl54P(c,T,170,220,100,30,[[24,'24 kg',BL,d24]]);
-      if(T>=dPl){ chatAl54P(c,40,560,.74); et(c,T,dPl,'Plume',40,605,48,ORANGE); }
+      if(T>=dPl){ chatAl54P(c,40,560,.6); et(c,T,dPl,'Plume',40,605,48,ORANGE); }
       barreAl54P(c,T,170,440,100,30,[[5,T>=d5?'5 kg':'?',OR,dPl],[19,`19${NBSP}kg de moins`,'#ff8787',d19,1]]);
       if(T>=dBa&&T<d24){ c.save(); c.strokeStyle='#f8f9fa'; c.lineWidth=4; c.setLineDash([12,10]); c.strokeRect(170,220,720,100); c.strokeRect(170,440,720,100); c.restore(); }
       ligneTA(c,T,560,640,[['24',d24b],['−',dM2,J],['19',d19b],['=',d5-.05],['5',d5,OK]],100); }

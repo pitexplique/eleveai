@@ -82,13 +82,13 @@ FILMS['schema-barres']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : le wombat et ses crottes en cube */
       brousseAl54(c,T); wombatAl54(c,560,600,1.3,T); for(let i=0;i<3;i++){ const t=tCu+i*.15; if(T>=t) cubeAl54(c,250+i*68,640,52,zoom(T,t,.25)); }
-      margoAl54(c,120,700,.9,{coiffe:'casquette',teinte:'#2f9e44'});
+      margoAl54(c,120,688,.9,{coiffe:'casquette',teinte:'#2f9e44'});
       if(T<tSe) et(c,T,tWo,'le wombat',528,72,70,ROSE); else if(T<tRo) et(c,T,tSe,'des crottes en cube !',528,72,62,ORANGE); else et(c,T,tRo,'ça ne roule pas !',528,72,62,BLEU,1); }
     else if(T>=com){ /* à toi */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
       barreAl54(c,T,X0,200,100,U*1.2,[[70,'70 crottes','#8ce99a',c70]]); barreAl54(c,T,X0,320,100,U*1.2,[[28,'28',  '#ced4da',c28],[42,'?','#ffa94d',cCo]]);
       et(c,T,c28,'pierres',X0+28*U*.6,470,56,BLEU); et(c,T,cCo,'herbe',X0+28*U*1.2+21*U*1.2,470,56,ORANGE);
-      wombatAl54(c,520,690,.7,T); }
+      c.save(); c.fillStyle='#c9a66b'; c.beginPath(); c.roundRect(300,684,440,22,10); c.fill(); c.restore(); wombatAl54(c,500,690,.7,T); }
     else if(T>=LA-.12){ /* les deux pièges */
       ardoise(c); ligneTA(c,T,528,130,[['90',q],['−',q,J],['36',q],['=',q],['54',q,OK]],130);
       piegeTA(c,T,'A',130,300,['90 + 36 = 126',`ajouté au tout${NBSP}!`],LA,rAj,rTo2+.3,{taille:84,r:44,maxW:800}); piegeTA(c,T,'C',130,540,['64 : la dizaine','cassée oubliée'],LC,rOu,rCa+.3,{taille:84,r:44,maxW:800}); }
@@ -96,7 +96,7 @@ FILMS['schema-barres']=function(outils){
       brousseAl54(c,T); barreAl54(c,T,X0,200,100,U,[[90,'90 crottes','#8ce99a',q]]); barreAl54(c,T,X0,320,100,U,[[36,'36','#ced4da',q],[54,T>=r54?'54':'?','#ffa94d',q]]);
       et(c,T,q,'pierres',X0+18*U,470,56,BLEU); et(c,T,q,'herbe',X0+63*U,470,56,ORANGE);
       if(T<r54) bandeauAl54(c,T,[['90',r90],['−',rM2,J],['36',r36],['=',r54-.3],['?',r54-.3,J]],96); else bandeauAl54(c,T,[['90',r54],['−',r54,J],['36',r54],['=',r54],['54',r54,OK]],96);
-      wombatAl54(c,640,705,.8,T); for(let i=0;i<3;i++) pierreAl54(c,90+i*120,700,104); }
+      wombatAl54(c,640,705,.8,T); for(let i=0;i<3;i++) pierreAl54(c,90+i*120,700,104); for(let i=0;i<3;i++) cubeAl54(c,96+i*120,660,40); }
     else { /* la nuit : 90 crottes, le schéma */
       brousseAl54(c,T); barreAl54(c,T,X0,200,100,U,[[90,'90 crottes','#8ce99a',q90]]); barreAl54(c,T,X0,320,100,U,[[36,'36','#ced4da',q36],[54,'?','#ffa94d',qAu]]);
       et(c,T,qPi,'pierres',X0+18*U,470,56,BLEU); et(c,T,qHe,'herbe',X0+63*U,470,56,ORANGE);
