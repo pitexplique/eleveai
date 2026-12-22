@@ -168,7 +168,7 @@ export function EncartsFamilleProf() {
         <div className="mt-auto pt-4">
           {PRIX_SUR_ACCUEIL && (
             <p className="mb-3 text-lg font-black text-slate-900">
-              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la GS à la Terminale</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la PS à la Terminale</span>
             </p>
           )}
           <Link
@@ -270,7 +270,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
             <Users className="mr-1.5 inline h-5 w-5 align-[-4px] text-sky-700" aria-hidden="true" />
             le coach
           </span>{" "}
-          qui suit <span className="whitespace-nowrap">chaque élève</span>, de la GS à la Terminale
+          qui suit <span className="whitespace-nowrap">chaque élève</span>, de la PS à la Terminale
         </p>
         {LIENS_OFFRE && (
           <p className="mt-1.5 flex flex-wrap justify-center gap-x-4 text-sm font-bold">
@@ -345,7 +345,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
               ))}
             </ul>
             <p className="mt-2 text-base font-black text-slate-900">
-              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la GS à la Terminale</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">de la PS à la Terminale</span>
             </p>
             <p className="text-xs font-bold text-slate-600">
               De la GS à la Terminale, un seul compte. Ouverture {OUVERTURE_SUIVI}.

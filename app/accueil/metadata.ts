@@ -14,7 +14,8 @@ const HERO = "/images/accueil-eleveai-reunion.webp";
 // Le titre tel qu'il doit apparaître dans Google, au caractère près.
 // ⭐ 08/11/2026 : « exercices et cahiers gratuits » vendait des fiches (contraire
 // au virage du 31/10) ; le titre suit le nouveau <h1> : le suivi, Ti Margo.
-const TITRE = "EleveAI — le coach qui suit chaque compétence en maths, de la GS au Bac";
+// ⭐ 22/12/2026 : PS et MS sont en ligne (16/12) → « de la PS » à l'écran, « de la maternelle » dans le titre (le mot que tapent les parents).
+const TITRE = "EleveAI — le coach qui suit chaque compétence en maths, de la maternelle au Bac";
 
 // ⭐ LA PROMESSE, ÉCRITE UNE FOIS (19/08). Elle était recopiée à la main sur
 // trois surfaces — meta, OpenGraph, Twitter — et la troisième avait déjà
@@ -62,7 +63,7 @@ const TITRE = "EleveAI — le coach qui suit chaque compétence en maths, de la 
 // ⭐ 08/11/2026 : nouveau <h1> (« EleveAI suit chaque compétence de votre enfant
 // en maths ») et les dessins animés de Ti Margo → la promesse le suit.
 const PROMESSE =
-  "EleveAI suit chaque compétence de votre enfant en maths, avec les dessins animés de Ti Margo, de la GS à la terminale. Gratuit pour chaque élève.";
+  "EleveAI suit chaque compétence de votre enfant en maths, avec les dessins animés de Ti Margo, de la PS à la terminale. Gratuit pour chaque élève.";
 
 export const metadata: Metadata = {
   // ⭐ `absolute` ET NON une simple chaîne. Le layout applique le gabarit
@@ -118,7 +119,7 @@ export const metadata: Metadata = {
     "français",
     "anglais",
     "espagnol",
-    "de la GS au Bac",
+    "de la maternelle au Bac",
     "la réunion",
   ],
 

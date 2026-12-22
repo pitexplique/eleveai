@@ -108,7 +108,7 @@ const ACCES_DIRECTS = [
 ];
 
 const ETAPES = [
-  { Icone: Users, titre: "Je choisis ma classe", texte: "De la GS à la Terminale, le programme officiel découpé en micro-compétences." },
+  { Icone: Users, titre: "Je choisis ma classe", texte: "De la PS à la Terminale, le programme officiel découpé en micro-compétences." },
   { Icone: ClipboardList, titre: "Le coach m'évalue", texte: "Quelques questions suffisent pour trouver ce qui est acquis et ce qui manque." },
   { Icone: Target, titre: "Je m'entraîne sur ce qui manque", texte: "À mon niveau, corrigé tout de suite, avec la vidéo de la micro-compétence si je bloque." },
   { Icone: BarChart3, titre: "Je vois mes progrès", texte: "Mes résultats sont gardés : je reprends demain là où je me suis arrêté." },
@@ -201,7 +201,7 @@ export default function AccueilSuivi({ offresFamille, compteur }: { offresFamill
                 <span className="font-bold text-teal-700">EleveAI</span> suit <span className="font-bold">chaque compétence</span> de votre enfant en maths
               </h1>
               <p className="mt-2 text-base font-bold text-slate-700 sm:text-xl">
-                Avec les <span className="text-orange-600">dessins animés de Ti Margo</span>, de la GS à la terminale.
+                Avec les <span className="text-orange-600">dessins animés de Ti Margo</span>, de la PS à la terminale.
               </p>
             </div>
           </div>
@@ -313,7 +313,7 @@ export default function AccueilSuivi({ offresFamille, compteur }: { offresFamill
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { Icone: Target, titre: "Un coach de maths", texte: "Il trouve ce qui manque à chaque élève et l'entraîne là-dessus, de la GS à la Terminale." },
+              { Icone: Target, titre: "Un coach de maths", texte: "Il trouve ce qui manque à chaque élève et l'entraîne là-dessus, de la PS à la Terminale." },
               { Icone: PlayCircle, titre: "Avec ses vidéos", texte: "Chaque micro-compétence a sa vidéo, avec des questions-pauses, pour comprendre avant de s'entraîner." },
               { Icone: Globe2, titre: "8 pays, puis 40", texte: "Adapté au programme de 8 pays francophones aujourd'hui, et demain de 40." },
               // 22/11/2026 : « Offert à chaque élève » contredit le modèle du 22/11 (10 questions par jour, puis l'abonnement).
