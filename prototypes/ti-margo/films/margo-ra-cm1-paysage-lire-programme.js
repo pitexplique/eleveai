@@ -95,7 +95,7 @@ FILMS['lire-programme']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:62px!important;min-height:92px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:50px!important;min-height:92px;} #carte .q{font-size:44px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
@@ -178,12 +178,12 @@ FILMS['lire-programme']=function(outils){
   const choixT=(q,m,clip,l)=>l.map(([s,w,k=1],i)=>[s,lettreT(clip,'ABC'[i])-q,m(w,k)-q]);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:lettreT('04b-reponse','A')-r1,
-      phrase:[ph(`Quel bloc lance le programme${NBSP}?`,mq1('Quel'),mq1('bloc'),dLa,mq1('le'),mq1('programme'))],pause:pause1,
-      choix:choixT(q1,mq1,'04-question',[['Quand le drapeau vert est cliqué','drapeau'],['Avancer de 10 pas','dix'],[`Jouer le son «${NBSP}Grrr${NBSP}!${NBSP}»`,'grrr']]),
+      phrase:[ph(`Quel bloc lance le${NBSP}programme${NBSP}?`,mq1('Quel'),mq1('bloc'),dLa,mq1('le'))],pause:pause1,
+      choix:choixT(q1,mq1,'04-question',[['Quand le drapeau vert est cliqué','drapeau'],['Avancer de 10\u00a0pas','dix'],[`Jouer le son «${NBSP}Grrr${NBSP}!${NBSP}»`,'grrr']]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph('le drapeau vert',mr1('Le'),rDr,mr1('vert'))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph('Que fait le dinosaure',mq2('Que'),mq2('fait'),mq2('le',2),mq2('dinosaure')),ph(`juste après le son${NBSP}?`,eJu,mq2('après'),mq2('le',3),mq2('son',2))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[['Il lève la tête','tête',2],['Il ne fait plus rien','rien'],[`Il dit «${NBSP}J’ai faim${NBSP}!${NBSP}»`,'faim',2]]),
+      choix:choixT(q2,mq2,'05-question',[['Il lève la\u00a0tête','tête',2],['Il ne fait plus\u00a0rien','rien'],[`Il dit «${NBSP}J’ai${NBSP}faim${NBSP}!${NBSP}»`,'faim',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph('le bloc juste en dessous',mr2('le'),mr2('bloc'),mr2('juste'),mr2('en'),gDs)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
