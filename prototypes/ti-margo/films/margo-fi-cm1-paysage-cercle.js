@@ -69,7 +69,7 @@ FILMS['cercle']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:62px!important;min-height:92px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:62px!important;min-height:92px;} #carte .q{font-size:42px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
@@ -158,7 +158,7 @@ FILMS['cercle']=function(outils){
       choix:choixT(q1,mq1,'04-question',[['Un rayon','rayon'],['Un diamètre','diamètre'],['Le centre','centre',2]]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph(`du centre au bord${NBSP}: un${NBSP}rayon`,mr1('Du'),eCe,mr1("jusqu'au"),eBo,mr1('un'))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:lettreT('05b-reponse','B')-r2,
-      phrase:[ph(`Combien mesure son diamètre${NBSP}?`,fCo,mq2('mesure',2),mq2('son'),fDi)],pause:pause2,
+      phrase:[ph(`Combien mesure son${NBSP}diamètre${NBSP}?`,fCo,mq2('mesure',2),mq2('son'))],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`10${NBSP}cm`,'dix'],[`40${NBSP}cm`,'quarante'],[`20${NBSP}cm`,'vingt',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','B'),'B !']],reponse:[ph(`2 rayons${NBSP}: 40${NBSP}cm`,gDe,gRa,gQu)],suite:[] }
   ];
