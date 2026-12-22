@@ -133,7 +133,7 @@ FILMS['rediger-reponse']=function(outils){
       apprisPd62P(c,T,2,-30,335,['je réponds avec ses mots,','par une phrase entière'],hRep,{taille:64});
       apprisPd62P(c,T,3,-30,560,['le nombre,',`et ce que je compte${NBSP}!`],hDer,{taille:64,coul:'#ffd43b'}); }
     else if(T>=rep2){ /* le résultat du DERNIER calcul */
-      ligneTA(c,T,215,55,[['combien',gRe],[`reste-t-il${NBSP}?`,gRe+.1]],60,{maxW:580});
+      ligneTA(c,T,215,55,[[`combien reste-t-il${NBSP}?`,gRe]],60,{maxW:580});
       ligneTA(c,T,215,155,[['1.',gOn,CR],['5',gOn,CR],['×',gOn,CR],['12',gOn,CR],['=',gOn,CR],['60',gOn,T>=gPrem?RG:CR]],70,{maxW:560});
       const X=ligneTA(c,T,215,250,[['2.',gOn],['90',gOn],['−',gOn,J],['60',gOn],['=',gOn],['30',gOn,T>=g30?OK:B]],70,{maxW:560});
       if(T>=gDer){ c.save(); c.strokeStyle=OK; c.lineWidth=5; c.beginPath(); c.ellipse((X[5][0]+X[5][1])/2,250,(X[5][1]-X[5][0])/2+12,44,0,0,7*Math.min(1,(T-gDer)/.5)); c.stroke(); c.restore(); }
