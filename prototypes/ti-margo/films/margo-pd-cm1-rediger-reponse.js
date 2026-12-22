@@ -118,7 +118,7 @@ FILMS['rediger-reponse']=function(outils){
     else if(T>=r-.1){ /* le bon nombre et le bon mot */
       ardoise(c); ligneTA(c,T,528,90,[[`Combien lui en reste-t-il${NBSP}?`,r,'#adb5bd']],60,{maxW:940}); et(c,T,rNo,'le bon nombre',290,210,60,ORANGE); et(c,T,rMot,'le bon mot',780,210,60,ROSE);
       if(T>=r115) ecrire(c,'115',290,360,150*Math.min(1.08,zoom(T,r115,.4)),B); if(T>=rPl) ecrire(c,'plumes',780,360,130*Math.min(1.08,zoom(T,rPl,.4)),J);
-      if(T>=rPl+.2){ ligneTA(c,T,500,560,[['Il lui reste 115',rPl+.2],['plumes.',rPl+.2,J]],84,{maxW:860}); cochePd62(c,T,rPl+.5,980,556,70); } }
+      if(T>=rPl+.2){ ligneTA(c,T,480,560,[['Il lui reste 115',rPl+.2],['plumes.',rPl+.2,J]],84,{maxW:860}); cochePd62(c,T,rPl+.5,990,556,70); } }
     else { /* 150 plumes, 35 tombées */
       parcPd62(c,T); paonPd62(c,528,700,.94,{manque:T>=t35?5:0});
       SOL.forEach(([x,y,L,a],i)=>{ const t=t35+i*.1; if(T>=t){ const u=Math.min(1,(T-t)/.8); plumeAuSolPd62(c,x,y-(1-u)*300,L,a+(1-u)*.8); } });
