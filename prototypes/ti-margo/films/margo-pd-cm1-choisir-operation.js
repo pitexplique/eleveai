@@ -112,7 +112,7 @@ FILMS['choisir-operation']=function(outils){
       if(T<tTi) et(c,T,tOt,'les otaries',470,150,70,ROSE); else et(c,T,tAr,`il en arrive encore${NBSP}!`,470,150,66,BLEU); }
     else if(T>=com){ /* à toi : 5 rochers, 8 otaries sur chacun */
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,72,66,ORANGE);
-      ligneTA(c,T,528,180,[['5',c5],['rochers',cRo]],88,{maxW:940}); ligneTA(c,T,528,280,[['8',c8],['otaries',cOt],['sur chacun',cCh]],84,{maxW:940});
+      ligneTA(c,T,528,180,[['5',c5],['rochers',cRo]],88,{maxW:940}); ligneTA(c,T,528,280,[['8',c8],['otaries sur chacun',cOt]],84,{maxW:940});
       ligneTA(c,T,528,380,[[`quel calcul${NBSP}?`,cQu,J]],84,{maxW:940});
       for(let i=0;i<5;i++){ const t=c5+i*.1, x=528+(i-2)*205; if(T>=t){ rocherPd59(c,x,705,196,200,zoom(T,t,.25)); if(T>=c8) for(let j=0;j<8;j++) teteOtariePd59(c,x+((j%4)-1.5)*44,568+Math.floor(j/4)*52,21,zoom(T,c8+i*.08+j*.02,.25)); } } }
     else if(T>=LA-.12){ /* les deux pièges */
