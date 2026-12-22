@@ -57,10 +57,10 @@ FILMS['temps-ordre']=function(outils){
   function motteTO(c,x,yb,w){ forme(c,'rgba(60,40,20,.25)',null,0,ell(x,yb+4,w*.55,14)); forme(c,'#8a5a2b','#4d2c12',5,d=>{ d.moveTo(x-w/2,yb); d.quadraticCurveTo(x-w*.42,yb-w*.22,x,yb-w*.24); d.quadraticCurveTo(x+w*.42,yb-w*.22,x+w/2,yb); d.closePath(); });
     c.fillStyle='#6b4423'; for(const [u,v] of [[-.25,.08],[.1,.14],[.3,.06],[-.05,.04]]){ c.beginPath(); c.ellipse(x+u*w,yb-v*w,8,5,0,0,7); c.fill(); } }
   /* la main verte de Ti Margo, paume ouverte vers le haut, le bras descend hors du cadre ; la graine posée dans la paume */
-  function mainGraineTO(c,x,y,k=1,{lueur=0}={}){ c.save(); c.translate(x,y); c.scale(k,k); c.lineJoin='round'; c.lineCap='round';
+  function mainGraineTO(c,x,y,k=1,{lueur=0,court=0}={}){ c.save(); c.translate(x,y); c.scale(k,k); c.lineJoin='round'; c.lineCap='round';
     halo(c,lueur,()=>forme(c,null,'#ffd43b',14,ell(0,-70,118,124)));
     const V='#8cc81e', B='#2c6b1f';
-    forme(c,V,B,5,boite(-36,0,72,700,26)); c.fillStyle='#4aa02c'; for(let k2=0;k2<8;k2++){ c.beginPath(); c.ellipse(k2%2?14:-12,40+k2*70,8,11,.4,0,7); c.fill(); }
+    if(court) forme(c,V,B,5,boite(-36,-10,72,62,30)); else forme(c,V,B,5,boite(-36,0,72,700,26)); c.fillStyle='#4aa02c'; for(let k2=0;k2<(court?0:8);k2++){ c.beginPath(); c.ellipse(k2%2?14:-12,40+k2*70,8,11,.4,0,7); c.fill(); }
     /* les quatre doigts levés, le pouce sur le côté, la paume */
     for(const [dx,h] of [[-51,88],[-17,104],[17,100],[51,84]]) forme(c,V,B,5,boite(dx-15,-56-h,30,h+20,15));
     forme(c,V,B,5,d=>{ d.save(); d.translate(-66,-40); d.rotate(-.75); d.roundRect(-15,-70,30,80,15); d.restore(); });
@@ -97,8 +97,8 @@ FILMS['temps-ordre']=function(outils){
   const P=[0,1,2].map(i=>({type:'disque',x:CHX[i]-140,y:CHY-250+47.3+8,t:0})), O={dirs:[-PI/2,-PI/2,-PI/2],r:40,ep:4};
   /* les trois choix, sous la bande : plantés dans une motte, ou tenus dans la main */
   function choixTO(c,i,T,{z=1,lueur=0}={}){ if(z<=.01) return; const x=CHX[i], yb=CHY; c.save(); c.translate(x,yb-100); c.scale(z,z); c.translate(-x,-yb+100);
-    if(i===0){ motteTO(c,x,yb,230); pousseTO(c,x,yb-50,1.05,1,{lueur}); }
-    if(i===1){ c.save(); c.beginPath(); c.rect(x-200,yb-300,400,326); c.clip(); mainGraineTO(c,x,yb-60,1,{lueur}); c.restore(); }
+    if(i===0){ motteTO(c,x+20,yb,230); pousseTO(c,x+20,yb-50,1.05,1,{lueur}); }
+    if(i===1){ c.save(); c.beginPath(); c.rect(x-200,yb-300,400,326); c.clip(); mainGraineTO(c,x,yb-60,1,{lueur,court:1}); c.restore(); }
     if(i===2){ motteTO(c,x-50,yb,230); faneeTO(c,x-50,yb-50,200,56,{lueur}); } c.restore(); }
   function bande(c,T,enR){ const zA=t=>passe(T,t-.12,t+.3), ouvert=enR?passe(T,tEnsR-.1,tEnsR+.6):0, sort=enR?passe(T,tSort-.35,tSort+.45):0, s1=enR?Math.sin(PI*entreE(T,tOuvre-.15,tOuvre+.9))*.18:0;
     panneauTO(c,0,T,{z:zA(tDabQ),lueur:enR?Math.max(lumGF(T,tDabR-.1,tEnsR-.3),lumGF(T,tAvant-.1,tFanR-.3)):lumGF(T,tGraQ-.1,tGraQ+1),dessin:(d,x,y,ys)=>trouTO(d,x,ys,passe(T,tPlante-.1,tPlante+.5))});
