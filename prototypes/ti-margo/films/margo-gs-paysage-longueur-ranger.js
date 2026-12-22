@@ -60,7 +60,7 @@ FILMS['longueur-ranger']=function(outils){
   function fluteFL(c,cx,ls,coul,{yb=null,yh=null,w=52,pas=58,lum=[],lueur=0}={}){ const xs=ls.map((_,i)=>cx+(i-2)*pas), deb=yb!==null;
     if(lueur>.01){ const hm=Math.max(...ls), y0=deb?yb-hm:yh; c.save(); c.globalAlpha*=Math.min(1,lueur); c.shadowColor='#ffb700'; c.shadowBlur=40; c.strokeStyle='#ffd43b'; c.lineWidth=12; c.beginPath(); c.roundRect(cx-2*pas-w/2-16,y0-w*.2-16,4*pas+w+32,hm+w*.4+32,22); c.stroke(); c.stroke(); c.restore(); }
     xs.forEach((x,i)=>tubeFL(c,x,deb?yb-ls[i]:yh,ls[i],coul,{w,lueur:lum[i]||0,ombre:deb}));
-    const yl=deb?yb-62:yh+46; forme(c,'#c08a50','#6b4220',4,boite(cx-2*pas-w/2-8,yl-11,4*pas+w+16,22,6)); c.strokeStyle='#6b4220'; c.lineWidth=3; for(const x of xs){ c.beginPath(); c.moveTo(x-6,yl-11); c.lineTo(x+6,yl+11); c.stroke(); } return xs; }
+    const yl=deb?yb-Math.min(62,.4*Math.min(...ls)):yh+46; forme(c,'#c08a50','#6b4220',4,boite(cx-2*pas-w/2-8,yl-11,4*pas+w+16,22,6)); c.strokeStyle='#6b4220'; c.lineWidth=3; for(const x of xs){ c.beginPath(); c.moveTo(x-6,yl-11); c.lineTo(x+6,yl+11); c.stroke(); } return xs; }
   /* une note de musique : petite et claire (son fin) ou grosse et foncée (gros son) */
   function noteFL(c,x,y,s,coul,a){ if(a<=0) return; c.save(); c.globalAlpha*=Math.min(1,a); c.translate(x,y); c.scale(s,s); c.fillStyle=coul; c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round';
     c.beginPath(); c.ellipse(0,0,17,12,-.4,0,7); c.fill(); c.beginPath(); c.moveTo(14,-4); c.lineTo(14,-66); c.quadraticCurveTo(30,-50,40,-34); c.stroke(); c.restore(); }
@@ -127,7 +127,7 @@ FILMS['longueur-ranger']=function(outils){
 
   /* ---------- 00 : l'atelier, le tas de tubes sur l'établi ---------- */
   const TAS=[['jaune',1010,688,512],['bleu',920,632,416],['rose',1205,632,136],['vert',900,576,320],['orange',1190,576,228]];
-  function accroche(c,T){ AT0(c); paoloFL(c,560,720,1,T,{entre:()=>{ BANC0(c); TAS.forEach(([k,x,y,L],i)=>coucheFL(c,x,y,L,k,{w:62,lueur:lumGF(T,tCinq-.15+i*.14,tTubes0+1.1+i*.14)})); }}); }
+  function accroche(c,T){ AT0(c); paoloFL(c,560,775,1,T,{entre:()=>{ BANC0(c); TAS.forEach(([k,x,y,L],i)=>coucheFL(c,x,y,L,k,{w:62,lueur:lumGF(T,tCinq-.15+i*.14,tTubes0+1.1+i*.14)})); }}); }
   /* ---------- 01 : Paolo souffle dans un tube court, puis dans un tube long ---------- */
   const LC1=150, LL1=400, XC1=PX-250, XL1=PX+250, a01=tFin1+.3, b01=tFin1+.75, c01=tFin1+1.2, d01=tFin1+1.8;
   const CO=[[s1,PX,MY],[a01,PX,MY],[b01,XC1,PY-LC1]], LO=[[s1,XL1,PY-LL1],[c01,XL1,PY-LL1],[d01,PX,MY]];
