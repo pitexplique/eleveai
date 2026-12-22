@@ -137,7 +137,7 @@ FILMS['tracer-droites']=function(outils){
       apprisSd80P(c,T,3,-30,570,['je trace','et je code'],tA3,{taille:56,coul:HB});
       const yd=560, P=[880,300], xe=700+(P[0]-700)*lisse(lu(T,tA2,1.2));
       traitSd80P(c,[630,yd],[1110,yd],{coul:'#f8f9fa',lw:6}); ecrire(c,'(d)',1080,yd+40,40,'#ffa8a8');
-      pointRD(c,P[0],P[1],{nom:'P',coul:'#f8f9fa',coulNom:'#ffa8a8',r:13,lueur:cl(T,tA2+1)});
+      pointRD(c,P[0],P[1],{nom:'P',coul:'#f8f9fa',coulNom:'#ffa8a8',r:13,cote:[-3,0],lueur:cl(T,tA2+1)});
       if(T>=tA3) traitSd80P(c,[P[0],620],[P[0],220],{u:lu(T,tA3,.7),coul:HB,lw:6});
       codeFA(c,[P[0],yd],[P[0],P[1]],[1100,yd],{t:30,u:lu(T,tA4,.6)});
       if(T>=tA1&&T<tA4) equerreFA(c,xe,yd,{a:90,sens:-1,L1:300,L2:170,z:zoom(T,tA1,.3),lueurCoin:cl(T,tA1+.4)}); }
@@ -176,13 +176,13 @@ FILMS['tracer-droites']=function(outils){
       traitSd80P(c,[-60,yD3],[600,yD3],{coul:NOIR}); ecrire(c,'(d)',570,yD3+30,38,RGE);
       for(const [i,x] of X3.entries()){ const t=i?cPe:cTr; traitSd80P(c,[x,yD3+60],[x,yD3-260],{u:lu(T,t,.6),coul:'#495057',lw:4}); codeFA(c,[x,yD3],[x,yD3-100],[x+100,yD3],{t:26,u:lu(T,t+.6,.4)}); }
       for(const [i,x] of X3.entries()){ const t=i?c3b:cMa; if(T>=t){ c.save(); c.strokeStyle='#e03131'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(x-18,y3); c.lineTo(x+18,y3); c.stroke(); c.restore(); } }
-      for(const x of X3) coteFA(c,x,yD3,x,y3,`3${NBSP}cm`,{dec:52,taille:36,vis:lu(T,cCm,.35),coul:'#c92a2a'});
+      for(const x of X3) coteFA(c,x,yD3,x,y3,`3${NBSP}cm`,{dec:-68,taille:36,vis:lu(T,cCm,.35),coul:'#c92a2a'});
       if(T>=cRe&&T<cMe+.5) regleSd80P(c,-40,580,y3,{z:lu(T,cRe,.4)});
       if(T>=cMq) traitSd80P(c,[-60,y3],[600,y3],{u:lu(T,cMq,.8),coul:'#1971c2',lw:6});
-      ligneTA(c,T,880,140,[['une parallèle',cPa],['à',c3],[`3${NBSP}cm`,c3,'#ffa8a8']],66,{maxW:480});
-      et(c,T,cPe,'2 perpendiculaires',880,300,52,ORANGE);
-      et(c,T,cMa,`2 marques à 3${NBSP}cm`,880,420,52,ROSE);
-      et(c,T,cMe,'même écart partout !',880,560,52,VERT,1); }
+      ligneTA(c,T,890,140,[['une parallèle',cPa],['à',c3],[`3${NBSP}cm`,c3,'#ffa8a8']],66,{maxW:440});
+      et(c,T,cPe,'2 perpendiculaires',890,300,46,ORANGE);
+      et(c,T,cMa,`2 marques à 3${NBSP}cm`,890,420,46,ROSE);
+      et(c,T,cMe,`même écart partout${NBSP}!`,890,560,40,VERT,1); }
     else if(T>=l1){ /* LEÇONS 1-2 : je pose, je glisse, je trace et je code */
       planSd80P(c,-80,40,700,640);
       traitSd80P(c,[-60,yD],[600,yD],{u:lu(T,aDr,.7),coul:NOIR}); if(T>=aD) ecrire(c,'(d)',570,yD+30,40*Math.min(1.08,zoom(T,aD,.35)),RGE);
