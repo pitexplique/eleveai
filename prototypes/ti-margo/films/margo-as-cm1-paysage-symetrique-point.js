@@ -111,8 +111,11 @@ FILMS['symetrique-point']=function(outils){
   const GL={x:40,y:130,s:60,cols:16,rows:7}, AL=520, nL=(i,j)=>[GL.x+i*GL.s,GL.y+(GL.rows-j)*GL.s];
   const [xA,yA]=nL(6,4); /* le drone A, à 2 carreaux de l'axe */
   const AILE=[[7,5],[5,6],[3,6],[1,5],[2,3],[1,1],[4,2],[6,1]].map(([i,j])=>nL(i,j)); /* l'aile gauche, drone par drone ; chacun a son jumeau en 2 × 520 − x */
-  const G1={x:-72,y:180,s:40,cols:14,rows:5}, A1=-72+5*40, yB=180+3*40, xB=A1-4*40; /* question 1 : l'axe à 5 carreaux du bord ; B à 4 carreaux */
-  const G2={x:-72,y:180,s:40,cols:14,rows:5}, A2=-72+7*40, yD=180+3*40, xD=A2-5*40; /* question 2 : D à 5 carreaux */
+  /* question 1 : grande grille (pas 52, 11 carreaux) pendant la question, qui rapetisse au début de la réponse (pas 38, 15 carreaux) pour loger le piège C à 8 ;
+     l'axe à 6 carreaux du bord, B à 4 carreaux de l'axe (2 du bord) ; f = échelle des dessins */
+  const g1=T=>{ const k=douxAs90P(rampeAs90P(T,r1,.7)), s=52+(38-52)*k, x=-80, y=200+(170-200)*k, A=x+6*s; return {G:{x,y,s,cols:Math.round(571/s),rows:6},A,s,xB:A-4*s,yB:y+3*s,f:s/40}; };
+  /* question 2 : pas 48, 12 carreaux ; l'axe à 6 carreaux du bord, D à 5 carreaux ; la grille remonte un peu au début de la réponse */
+  const g2=T=>{ const k=douxAs90P(rampeAs90P(T,r2,.7)), s=48, x=-84, y=225+(160-225)*k, A=x+6*s; return {G:{x,y,s,cols:12,rows:5},A,s,xD:A-5*s,yD:y+3*s,f:s/40}; };
   const axe=(c,ax,G,o={})=>axeRSA(c,ax,G.y-6,ax,G.y+G.rows*G.s+6,{coul:'#69db7c',lw:G.s>50?8:6,...o});
   const dragon=(c,T,ax,y0,u,{droite=0}={})=>{ /* les drones de la moitié gauche décollent (u : 0 → 1) ; droite : l'autre moitié */
     const P=DRAGONAs90P.map(([a,b])=>[ax+a*u0,y0+b*u0]), Q=P.map(([x,y])=>[2*ax-x,y]);
@@ -127,29 +130,33 @@ FILMS['symetrique-point']=function(outils){
       apprisAs90P(c,T,2,-30,350,['la même distance','de l’autre côté'],tA2,{taille:62});
       apprisAs90P(c,T,3,-30,580,['un point à la fois'],tA3,{taille:62,coul:'#ffd43b'}); }
     else if(T>=r2){ /* 5 + 5 = 10 */
-      cielAs90P(c,G2); axe(c,A2,G2); traitAs90P(c,xD,2*A2-xD,yD); codeFA(c,[A2,yD],[A2-30,yD],[A2,yD-30],{t:20});
-      droneAs90P(c,xD,yD,14); nomAs90P(c,'D',xD,yD); droneAs90P(c,2*A2-xD,yD,14,{coul:'#74c0fc'}); nomAs90P(c,'D′',2*A2-xD,yD,{dx:34});
-      sautsAs90P(c,xD,yD,G2.s,5,5*rampeAs90P(T,tCi,1.1),{bas:true,taille:26}); sautsAs90P(c,A2,yD,G2.s,5,5*rampeAs90P(T,tEnc,1),{bas:true,coul:'#4dabf7',taille:26});
+      const {G:G2,A:A2,xD,yD,f}=g2(T), nt=Math.round(40*f), nd=34*f;
+      cielAs90P(c,G2); axe(c,A2,G2); traitAs90P(c,xD,2*A2-xD,yD); codeFA(c,[A2,yD],[A2-30*f,yD],[A2,yD-30*f],{t:20*f});
+      droneAs90P(c,xD,yD,14*f); nomAs90P(c,'D',xD,yD,{taille:nt,dx:-nd,dy:-nd}); droneAs90P(c,2*A2-xD,yD,14*f,{coul:'#74c0fc'}); nomAs90P(c,'D′',2*A2-xD,yD,{taille:nt,dx:nd,dy:-nd});
+      sautsAs90P(c,xD,yD,G2.s,5,5*rampeAs90P(T,tCi,1.1),{bas:true,taille:26*f}); sautsAs90P(c,A2,yD,G2.s,5,5*rampeAs90P(T,tEnc,1),{bas:true,coul:'#4dabf7',taille:26*f});
       ligneTA(c,T,A2,70,[['5',tCi,'#ff922b'],['+',tEnc],['5',tCi2,'#4dabf7'],['=',tDix],['10',tDix,OK]],84,{maxW:500});
-      if(T>=tDix){ coteAs90P(c,xD,2*A2-xD,yD-62,'10',{u:rampeAs90P(T,tDix,.3)}); marqueFA(c,A2,440,true,{s:56,u:rampeAs90P(T,tDix+.2,.4)}); }
+      if(T>=tDix){ coteAs90P(c,xD,2*A2-xD,yD-62*f,'10',{u:rampeAs90P(T,tDix,.3),taille:40}); marqueFA(c,A2,447,true,{s:44,u:rampeAs90P(T,tDix+.2,.4)}); }
       piegeTA(c,T,'A',-54,535,['seulement','jusqu’à l’axe'],LA2,tSa,tAx22,{taille:48}); piegeTA(c,T,'C',-54,658,[`0${NBSP}: un drone`,'posé sur l’axe'],tZe,tDr2,tAx23,{taille:48}); }
     else if(T>=q2){ /* D et son symétrique : combien entre les deux ? */
-      cielAs90P(c,G2); axe(c,A2,G2); if(T>=tD){ droneAs90P(c,xD,yD,14,{z:zoom(T,tD,.35)}); nomAs90P(c,'D',xD,yD); }
-      if(T>=tC5) coteAs90P(c,xD,A2,yD+34,'5 carreaux',{u:rampeAs90P(T,tC5,.3),haut:false,taille:32});
-      if(T>=tSyq){ droneAs90P(c,2*A2-xD,yD,14,{coul:'#74c0fc',z:zoom(T,tSyq,.35)}); nomAs90P(c,'D′',2*A2-xD,yD,{dx:34}); }
-      if(T>=tEn) coteAs90P(c,xD,2*A2-xD,yD-62,'?',{u:rampeAs90P(T,tEn,.3),taille:40});
+      const {G:G2,A:A2,xD,yD,f}=g2(T), nt=Math.round(40*f), nd=34*f;
+      cielAs90P(c,G2); axe(c,A2,G2); if(T>=tD){ droneAs90P(c,xD,yD,14*f,{z:zoom(T,tD,.35)}); nomAs90P(c,'D',xD,yD,{taille:nt,dx:-nd,dy:-nd}); }
+      if(T>=tC5) coteAs90P(c,xD,A2,yD+34*f,'5 carreaux',{u:rampeAs90P(T,tC5,.3),haut:false,taille:Math.round(32*f)});
+      if(T>=tSyq){ droneAs90P(c,2*A2-xD,yD,14*f,{coul:'#74c0fc',z:zoom(T,tSyq,.35)}); nomAs90P(c,'D′',2*A2-xD,yD,{taille:nt,dx:nd,dy:-nd}); }
+      if(T>=tEn) coteAs90P(c,xD,2*A2-xD,yD-62*f,'?',{u:rampeAs90P(T,tEn,.3),taille:46});
       if(T<tCb) et(c,T,tD,'le drone D',205,62,52,BLEU); else et(c,T,tCb,`entre les deux${NBSP}: ?`,205,62,50,ORANGE); }
     else if(T>=r1){ /* tout droit, on traverse : 4 et 4 */
-      cielAs90P(c,G1); axe(c,A1,G1); droneAs90P(c,xB,yB,14); nomAs90P(c,'B',xB,yB);
-      traitAs90P(c,xB,A1+4*G1.s,yB,rampeAs90P(T,tMe,2.4)); if(T>=tMe+1) codeFA(c,[A1,yB],[A1-30,yB],[A1,yB-30],{t:20});
-      sautsAs90P(c,xB,yB,G1.s,4,4*rampeAs90P(T,tMe,1.2),{bas:true,taille:26}); sautsAs90P(c,A1,yB,G1.s,4,4*rampeAs90P(T,tAc,1.1),{bas:true,coul:'#4dabf7',taille:26});
-      if(T>=tQr){ droneAs90P(c,A1+4*G1.s,yB,14,{coul:'#74c0fc',z:zoom(T,tQr,.35)}); nomAs90P(c,'B′',A1+4*G1.s,yB,{dx:36}); marqueFA(c,A1+4*G1.s,455,true,{s:50,u:rampeAs90P(T,tQr+.3,.4)}); }
+      const {G:G1,A:A1,xB,yB,f}=g1(T), nt=Math.max(40,Math.round(40*f)), nd=Math.max(34,34*f);
+      cielAs90P(c,G1); axe(c,A1,G1); droneAs90P(c,xB,yB,14*f); nomAs90P(c,'B',xB,yB,{taille:nt,dx:-nd,dy:-nd});
+      traitAs90P(c,xB,A1+4*G1.s,yB,rampeAs90P(T,tMe,2.4)); if(T>=tMe+1) codeFA(c,[A1,yB],[A1-30*f,yB],[A1,yB-30*f],{t:20*f});
+      sautsAs90P(c,xB,yB,G1.s,4,4*rampeAs90P(T,tMe,1.2),{bas:true,taille:28}); sautsAs90P(c,A1,yB,G1.s,4,4*rampeAs90P(T,tAc,1.1),{bas:true,coul:'#4dabf7',taille:28});
+      if(T>=tQr){ droneAs90P(c,A1+4*G1.s,yB,14*f,{coul:'#74c0fc',z:zoom(T,tQr,.35)}); nomAs90P(c,'B′',A1+4*G1.s,yB,{taille:nt,dx:nd+2,dy:-nd}); marqueFA(c,A1+4*G1.s,445,true,{s:50,u:rampeAs90P(T,tQr+.3,.4)}); }
       if(T<tQr) et(c,T,tMe,'même distance',205,62,52,BLEU); else et(c,T,tQr,`4 carreaux${NBSP}!`,205,62,54,OK);
-      if(T>=LC1){ droneAs90P(c,A1+8*G1.s,yB,14,{fantome:true}); marqueFA(c,A1+8*G1.s,455,false,{s:44,u:rampeAs90P(T,tHu,.4)}); }
+      if(T>=LC1){ droneAs90P(c,A1+8*G1.s,yB,14*f,{fantome:true}); marqueFA(c,A1+8*G1.s,445,false,{s:44,u:rampeAs90P(T,tHu,.4)}); }
       piegeTA(c,T,'B',-54,535,['il faut','traverser l’axe'],LB1,tTv,tAxr,{taille:48}); piegeTA(c,T,'C',-54,658,[`8${NBSP}: deux fois`,'trop loin'],LC1,tHu,tLo,{taille:48}); }
     else if(T>=q1){ /* le drone B à 4 carreaux */
-      cielAs90P(c,G1); axe(c,A1,G1); if(T>=tB){ droneAs90P(c,xB,yB,14,{z:zoom(T,tB,.35)}); nomAs90P(c,'B',xB,yB); }
-      if(T>=tQ4) coteAs90P(c,xB,A1,yB+34,'4 carreaux',{u:rampeAs90P(T,tQ4,.3),haut:false,taille:32});
+      const {G:G1,A:A1,xB,yB,f}=g1(T), nt=Math.round(40*f), nd=34*f;
+      cielAs90P(c,G1); axe(c,A1,G1); if(T>=tB){ droneAs90P(c,xB,yB,14*f,{z:zoom(T,tB,.35)}); nomAs90P(c,'B',xB,yB,{taille:nt,dx:-nd,dy:-nd}); }
+      if(T>=tQ4) coteAs90P(c,xB,A1,yB+34*f,'4 carreaux',{u:rampeAs90P(T,tQ4,.3),haut:false,taille:Math.round(32*f)});
       if(T<tOu) et(c,T,tB,'le drone B',205,62,52,BLEU); else et(c,T,tOu,`son symétrique${NBSP}: ?`,205,62,50,ORANGE); }
     else if(T>=l3){ /* chaque drone de l'aile trouve son jumeau */
       cielAs90P(c,GL); axe(c,AL,GL); const lu=rampeAs90P(T,tDx,.8);
@@ -174,7 +181,7 @@ FILMS['symetrique-point']=function(outils){
       nuitAs90P(c,T); yanisAs90P(c,150,790,.9,T); consoleAs90P(c,330,560); dragon(c,T,800,330,rampeAs90P(T,tDro,2.2),{droite:0});
       et(c,T,finTitre+.08,'Yanis',150,62,58,BLEU); if(T<tDra) et(c,T,tDro,'drones lumineux',230,160,50,VERT); else et(c,T,tDra,'un dragon géant',800,560,52,ORANGE);
       if(T>=tPr&&T<tAu0) et(c,T,tPr,'une aile prête',300,160,50,VERT);
-      if(T>=tAu0){ ecrire(c,'?',1000,300,150*Math.min(1.1,zoom(T,tAu0,.4)),'#ffd43b'); et(c,T,tAu0,'il manque l’autre',300,160,50,ROSE); } }
+      if(T>=tAu0){ ecrire(c,'?',1000,300,150*Math.min(1.1,zoom(T,tAu0,.4)),'#ffd43b'); et(c,T,tAu0,'il manque l’autre aile',320,160,48,ROSE); } }
     tab.maj(); }
 
   const qa=dit('04-question'), qb=dit('05-question');

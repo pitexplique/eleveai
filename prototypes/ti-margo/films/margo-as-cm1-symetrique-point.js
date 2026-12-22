@@ -54,7 +54,8 @@ function feuilleAs90(c,G,{dos=false,pli=true}={}){ const {x,y,s,cols,rows}=G, W=
 /* L'EMPREINTE DE PATTE bleue : (x, y) le centre, r ; miroir = retournée (l'autre moitié de la feuille) ; fantome = pointillés */
 function patteAs90(c,x,y,r,{miroir=false,fantome=false,z=1}={}){ if(z<=0) return; c.save(); c.translate(x,y); const k=Math.min(1.12,z); c.scale((miroir?-1:1)*k,k);
   const P=[[0,.22,.48,.4,-.25],[-.5,-.36,.17,.24,-.5],[-.2,-.68,.16,.24,-.2],[.2,-.62,.16,.24,.25],[.5,-.22,.15,.22,.6]];
-  if(fantome){ c.setLineDash([7,6]); c.strokeStyle='#ffa94d'; c.lineWidth=4; for(const [a,b,rx,ry,t] of P){ c.beginPath(); c.ellipse(a*r,b*r,rx*r,ry*r,t,0,7); c.stroke(); } }
+  if(fantome){ c.fillStyle='rgba(255,169,77,.32)'; for(const [a,b,rx,ry,t] of P){ c.beginPath(); c.ellipse(a*r,b*r,rx*r,ry*r,t,0,7); c.fill(); }
+    c.strokeStyle='#e8590c'; c.lineWidth=Math.max(4,r*.09); for(const [a,b,rx,ry,t] of P){ c.beginPath(); c.ellipse(a*r,b*r,rx*r,ry*r,t,0,7); c.stroke(); } }
   else { c.fillStyle='#1c7ed6'; for(const [a,b,rx,ry,t] of P){ c.beginPath(); c.ellipse(a*r,b*r,rx*r,ry*r,t,0,7); c.fill(); }
     c.fillStyle='rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(-.12*r,.12*r,.14*r,.07*r,-.4,0,7); c.fill(); }
   c.restore(); }
@@ -76,6 +77,11 @@ function potAs90(c,x,y){ c.save(); c.translate(x,y); c.rotate(-1.35); c.fillStyl
 /* LA PIÈCE : mur, parquet */
 function pieceAs90(c){ c.fillStyle='#e6fcf5'; c.fillRect(-50,-50,1160,830); c.fillStyle='#c3fae8'; for(let x=-40;x<1100;x+=110) c.fillRect(x,-50,14,440);
   c.fillStyle='#d9a066'; c.fillRect(-50,390,1160,400); c.strokeStyle='#b07d45'; c.lineWidth=3; for(let y=430;y<760;y+=50){ c.beginPath(); c.moveTo(-50,y); c.lineTo(1110,y); c.stroke(); } }
+/* UNE COTE ÉTROITE « 2 carreaux » sur deux lignes (« 2 », puis « carreaux »), centrée sur sa flèche, pour ne pas toucher le pli */
+function cote2As90(c,x1,x2,y,n,mot,{coul='#c2255c',u=1}={}){ if(u<=0) return; c.save(); c.globalAlpha=Math.min(1,u*2); c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=5; c.lineCap='round';
+  c.beginPath(); c.moveTo(x1+4,y); c.lineTo(x2-4,y); c.stroke(); for(const [x,d] of [[x1,1],[x2,-1]]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+d*14,y-9); c.lineTo(x+d*14,y+9); c.closePath(); c.fill(); }
+  c.font='900 30px "Segoe UI"'; const w=Math.min(x2-x1-16,c.measureText(mot).width+14), xm=(x1+x2)/2; c.fillStyle='rgba(255,255,255,.95)'; c.beginPath(); c.roundRect(xm-w/2,y-96,w,82,10); c.fill(); c.restore();
+  ecrire(c,n,xm,y-72,38,coul); ecrire(c,mot,xm,y-35,30,coul); }
 /* UNE COTE « 2 » : double flèche de x1 à x2 à la hauteur y, texte au-dessus */
 function coteAs90(c,x1,x2,y,txt,{coul='#c2255c',taille=40,u=1}={}){ if(u<=0) return; c.save(); c.globalAlpha=Math.min(1,u*2); c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=5; c.lineCap='round';
   c.beginPath(); c.moveTo(x1+4,y); c.lineTo(x2-4,y); c.stroke(); for(const [x,d] of [[x1,1],[x2,-1]]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+d*14,y-9); c.lineTo(x+d*14,y+9); c.closePath(); c.fill(); }
@@ -119,18 +125,20 @@ FILMS['symetrique-point']=function(outils){
       ardoise(c); et(c,T,com+.2,`À toi${NBSP}!`,528,78,66,ORANGE); feuilleAs90(c,G); if(T>=cTr){ patteAs90(c,PL-3*G.s,G.y+3*G.s,R,{z:zoom(T,cTr,.35)}); coteAs90(c,PL-3*G.s,PL,G.y+3*G.s+112,'3',{u:rampeAs90(T,cTr,.3)}); }
       et(c,T,cEn,`entre les deux taches${NBSP}?`,528,610,64,VERT); }
     else if(T>=LA-.12){ /* les deux pièges */
-      ardoise(c); const g={x:328,y:150,s:40,cols:10,rows:6}; feuilleAs90(c,g); patteAs90(c,528-80,190,34); patteAs90(c,528+80,190,34,{miroir:true}); et(c,T,r+.1,'2 carreaux, tout en haut',528,80,58,OK);
-      if(T>=LA){ patteAs90(c,528+80,350,34,{miroir:true,fantome:true}); marqueFA(c,528+80+76,350,false,{s:40,u:rampeAs90(T,tCh,.4)}); }
-      if(T>=LB){ patteAs90(c,528+160,190,34,{miroir:true,fantome:true}); marqueFA(c,528+160+50,262,false,{s:40,u:rampeAs90(T,tEl,.4)}); }
-      piegeTA(c,T,'A',110,500,['la hauteur','ne change pas'],LA,tCh,tHa2,{taille:68,r:44,maxW:800}); piegeTA(c,T,'B',110,652,['trop loin du pli'],LB,tEl,tPl2,{taille:68,r:44,maxW:800}); }
+      /* la feuille reste grande : pas 80 → 66 en douceur, 12 carreaux pour loger le piège B (4 carreaux) et sa croix ; taches « tout en haut » sur la 1re ligne, « tout en bas » sur la 4e */
+      const k=douxAs90(rampeAs90(T,LA-.12,.3)), s=80+(66-80)*k, n=2*Math.round(400/s), g={x:PL-n/2*s,y:150+(116-150)*k,s,cols:n,rows:5}, yh=g.y+s, yb=g.y+4*s, rp=.85*s;
+      feuilleAs90(c,g); patteAs90(c,PL-2*s,yh,rp); patteAs90(c,PL+2*s,yh,rp,{miroir:true}); et(c,T,r+.1,'2 carreaux, tout en haut',528,80,58,OK);
+      if(T>=LA){ patteAs90(c,PL+2*s,yb,rp,{miroir:true,fantome:true}); marqueFA(c,PL+3.25*s,yb,false,{s:40,u:rampeAs90(T,tCh,.4)}); }
+      if(T>=LB){ patteAs90(c,PL+4*s,yh,rp,{miroir:true,fantome:true}); marqueFA(c,PL+5.25*s,yh,false,{s:40,u:rampeAs90(T,tEl,.4)}); }
+      piegeTA(c,T,'A',110,522,['la hauteur','ne change pas'],LA,tCh,tHa2,{taille:68,r:44,maxW:800}); piegeTA(c,T,'B',110,652,['trop loin du pli'],LB,tEl,tPl2,{taille:68,r:44,maxW:800}); }
     else if(T>=r){ /* la feuille se ferme, puis s'ouvre : la tache s'imprime de l'autre côté */
       ardoise(c); const p=T<r+1.9?douxAs90(rampeAs90(T,r+.7,1.1)):1-douxAs90(rampeAs90(T,r+2,1.1)), imp=T>=r+1.8;
       pliGAs90(c,PL,(g,dos)=>{ feuilleAs90(g,G,{dos}); if(!dos) patteAs90(g,xT,yH,R); if(imp&&!dos) patteAs90(g,2*PL-xT,yH,R,{miroir:true}); },p);
       if(T>=tDe2){ coteAs90(c,xT,PL,yH+112,'2',{u:rampeAs90(T,tDe2,.3)}); coteAs90(c,PL,2*PL-xT,yH+112,'2',{u:rampeAs90(T,tDe2+.3,.3),coul:'#1c7ed6'}); }
-      if(T>=tHt) marqueFA(c,900,yH,true,{s:80,u:rampeAs90(T,tHt,.4)});
+      if(T>=tHt) marqueFA(c,840,yH,true,{s:70,u:rampeAs90(T,tHt,.4)});
       if(T<tDe2) et(c,T,tMe,'même hauteur, même distance',528,80,52,BLEU); else et(c,T,tDe2,'2 carreaux, tout en haut',528,80,58,OK); }
     else { /* la feuille, la tache tout en haut à 2 carreaux du pli */
-      ardoise(c); feuilleAs90(c,G); if(T>=q+1.6) patteAs90(c,xT,yH,R,{z:zoom(T,q+1.6,.35)}); if(T>=tDe) coteAs90(c,xT,PL,yH+112,'2 carreaux',{u:rampeAs90(T,tDe,.3),taille:36});
+      ardoise(c); feuilleAs90(c,G); if(T>=q+1.6) patteAs90(c,xT,yH,R,{z:zoom(T,q+1.6,.35)}); if(T>=tDe) cote2As90(c,xT,PL,yH+150,'2','carreaux',{u:rampeAs90(T,tDe,.3)});
       if(T<tOu) et(c,T,q+1.6,'la tache, tout en haut',528,80,62,BLEU); else et(c,T,tOu,`l’autre tache${NBSP}?`,528,80,66,ORANGE); }
     tab.maj(); }
 
