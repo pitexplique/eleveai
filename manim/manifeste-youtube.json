@@ -173887,6 +173887,143 @@
       ]
     },
     {
+      "id": "margo-gs-longueur-comparer",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_comparer",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/42-gs-longueur-comparer/eleveai-maths-margo-gs-longueur-comparer-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/42-gs-longueur-comparer/eleveai-maths-margo-gs-longueur-comparer-paysage-miniature.png",
+      "titre": "Les tuyaux de la plombière : le plus long — Ti Margo — épisode 42 · Maths grande section",
+      "accroche": "Sabrina est plombière : elle installe les lavabos, et elle répare les fuites. Splatch ! Il y a de l'eau partout ! Avec Ti Margo, on trouve le tuyau le plus long.\n\nDans cette vidéo :\n• pour savoir lequel est le plus long, je les mets au même départ\n• et je regarde celui qui dépasse\n\n⏸ 2 questions-pauses : l'enfant suit chaque tuyau avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_comparer&display=simple\n\n🦎 Épisode 42 de Ti Margo d'EleveAI en grande section, série « Longueurs et masses ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tuyaux de la plombière"
+        ],
+        [
+          "00:18",
+          "Le même départ"
+        ],
+        [
+          "00:35",
+          "Attention au piège !"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le plus long",
+        "comparer des longueurs",
+        "même départ",
+        "longueur",
+        "plombière",
+        "tuyaux",
+        "serpents",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Les trois tuyaux partent du même mur. Lequel est le plus long ?",
+          "choix": [
+            "le jaune",
+            "le violet",
+            "le rouge"
+          ],
+          "reponse": 2,
+          "explication": "Ils ont tous le même départ, alors je regarde l'autre bout. Le rouge dépasse : c'est le plus long. Le violet s'arrête en premier : c'est le plus court. Et le jaune est entre les deux."
+        },
+        {
+          "t": "01:35",
+          "question": "Attention, ces trois tuyaux ne partent pas tous du mur : le bout du vert va le plus loin. Lequel est le plus long ?",
+          "choix": [
+            "le bleu",
+            "le vert",
+            "l'orange"
+          ],
+          "reponse": 0,
+          "explication": "Je les pousse tous contre le mur. Maintenant, le bleu dépasse : c'est le plus long ! Le vert allait plus loin, mais il n'était pas parti du mur. C'était le piège !"
+        }
+      ],
+      "centres": [
+        "construction",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-longueur-comparer-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-gs-longueur-comparer",
+      "fichier": "gs/maths/ti-margo/42-gs-longueur-comparer/eleveai-maths-margo-gs-longueur-comparer-short.mp4",
+      "miniature": "gs/maths/ti-margo/42-gs-longueur-comparer/eleveai-maths-margo-gs-longueur-comparer-short-miniature.png",
+      "titre": "Les trois serpents : lequel est le plus long ? — grande section #Shorts",
+      "accroche": "Chut… Trois serpents se réchauffent au soleil. Ils s'allongent bien droit. Ti Margo reste loin, et il regarde !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "le plus long",
+        "comparer des longueurs",
+        "même départ",
+        "longueur",
+        "plombière",
+        "tuyaux",
+        "serpents",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Les trois serpents ont la queue contre la même pierre. Le rouge est très gros. Lequel est le plus long ?",
+          "choix": [
+            "le vert",
+            "le jaune",
+            "le rouge"
+          ],
+          "reponse": 1,
+          "explication": "La tête du jaune va plus loin que les autres : c'est le plus long ! Le rouge est très gros, mais il est court. Et le vert est entre les deux."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
