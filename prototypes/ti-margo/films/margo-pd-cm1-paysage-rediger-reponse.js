@@ -117,7 +117,7 @@ FILMS['rediger-reponse']=function(outils){
   { const s2=document.createElement('style'); s2.textContent='#carte .choix{font-size:44px!important;line-height:1.08;min-height:92px;}'; document.head.append(s2); }
   const CR='#adb5bd';
   const finTitre=m0('Rosalie')-.08, tEl=m0('élève'), tTo=m0('tond'), tLa=m0('laine'), tCl=m0('clients');
-  const a5=m1('Cinq'), aAl=m1('alpagas'), a3=m1('trois'), aKi=m1('kilos'), aCh=m1('chacun'), aDe=m1('demande'), aCo=m1('combien'), aDe2=m1('de'), aKi2=m1('kilos',2), aDe3=m1('de',3), aLa2=m1('laine',2), aEn=m1('en'), aTo=m1('tout'), aCa=m1('calcule'), a5b=m1('cinq',2), aFo=m1('fois'), a3b=m1('trois',2), a15=m1('quinze');
+  const a5=m1('Cinq'), aAl=m1('alpagas'), a3=m1('trois'), aKi=m1('kilos'), aCh=m1('chacun'), aDe=m1('demande'), aCo=m1('combien'), aDe2=m1('de',2), aKi2=m1('kilos',2), aDe3=m1('de',3), aLa2=m1('laine',2), aEn=m1('en'), aTo=m1('tout'), aCa=m1('calcule'), a5b=m1('cinq',2), aFo=m1('fois'), a3b=m1('trois',2), a15=m1('quinze');
   const b15=m2('quinze'), bQu=m2('quoi'), b15c=m2('Quinze',3), bAl=m2('alpagas'), b15d=m2('Quinze',4), bEu=m2('euros'), bCo=m2('comprend');
   const cQ=m3('question'), cLes=m3('les',2), cAl=m3('alpagas'), cDo=m3('donnent'), c15=m3('quinze'), cKi=m3('kilos'), cDe=m3('de',2), cLa=m3('laine'), cEn=m3('en'), cTo=m3('tout'), cNo=m3('nombre'), cCo=m3('compte'), cPh=m3('phrase'), cRe=m3('réponse');
   const d6=mq1('six'), dBo=mq1('bonnets'), d4=mq1('quatre'), dPe=mq1('pelotes'), dCh=mq1('chacun'), d6b=mq1('Six',2), dFo=mq1('fois'), d4b=mq1('quatre',2), d24=mq1('vingt-quatre'), dCo=mq1('Combien'), dFa=mq1('faut-il');
@@ -196,7 +196,7 @@ FILMS['rediger-reponse']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph(`Il faut 24${NBSP}pelotes.`,eAu,eAu,eAu)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph('Combien reste-t-il',fCo,fRe),ph(`de foin${NBSP}?`,mq2('de',2),mq2('foin',2))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[[`Ils ont mangé 60${NBSP}kg de foin.`,'ils'],[`Il reste 60${NBSP}kg de foin.`,'reste'],[`Il reste 30${NBSP}kg de foin.`,'reste',2]]),
+      choix:choixT(q2,mq2,'05-question',[[`Ils ont mangé 60${NBSP}kg de foin.`,'ils'],[`Il reste 60${NBSP}kg${NBSP}de${NBSP}foin.`,'reste'],[`Il reste 30${NBSP}kg${NBSP}de${NBSP}foin.`,'reste',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph(`Il reste 30${NBSP}kg de foin.`,g30,g30,g30,g30,g30)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
