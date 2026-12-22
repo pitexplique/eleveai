@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Il fait très froid. Regarde les glaçons sous le toit : on dirait un escalier à l'envers !",
+  "01-question": "Question ! Les glaçons sont rangés du plus court au plus long. Mais il en manque un ! Lequel va dans le trou ? Regarde ses deux voisins ! Puis choisis. A : le bleu. B : le rose. C : le vert.",
+  "01b-reponse": "Réponse A ! Le glaçon bleu est plus long que son voisin d'avant, et plus court que son voisin d'après. L'escalier est complet ! Le rose est trop court. Et le vert est trop long. Ploc ! Oh, une goutte sur mon nez !",
+  "02-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Je suis à la piscine. Regarde les gros flotteurs sur l'eau : ils sont rangés avec une règle !",
+  "01-question": "Question ! La règle, c'est un bleu, deux jaunes, et on recommence. Quel flotteur est l'intrus ? Montre-les, et dis stop ! Puis choisis. A : le vert. B : le bleu. C : le jaune.",
+  "01b-reponse": "Réponse A ! Bleu, jaune, jaune. Bleu… vert ? Stop ! Ici, il faut un jaune. Le vert, c'est l'intrus. Oh, c'était un ballon ! Les bleus et les jaunes sont bien à leur place. Et maintenant, plouf !",
+  "02-fin": "C'est fini. À bientôt !"
+}

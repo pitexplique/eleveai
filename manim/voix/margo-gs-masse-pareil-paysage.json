@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis au moulin, avec Étienne. Étienne est meunier : il écrase le blé pour faire de la farine. Atchoum ! Il y en a partout ! Aujourd'hui, on cherche des sacs qui ont la même masse.",
+  "01-droite": "Je pose un sac de farine de chaque côté. La balance bouge un peu… et elle reste bien droite. Aucun côté ne descend. Les deux sacs ont la même masse : ils sont aussi lourds l'un que l'autre !",
+  "02-gros-petit": "Et maintenant ? Un énorme sac de paille, et un petit sac de blé. La balance reste droite ! Le sac de paille est plus gros, mais ils ont la même masse. Gros ne veut pas dire lourd !",
+  "03-question": "Question ! Sur quelle balance les deux sacs ont-ils la même masse ? Fais les balances avec tes bras ! Puis choisis. A : la balance bleue. B : la balance rouge. C : la balance verte.",
+  "03b-reponse": "Réponse A ! La balance bleue est bien droite : les deux sacs ont la même masse. La rouge et la verte penchent : il y a un sac plus lourd que l'autre.",
+  "04-question": "Question ! Quel sac a la même masse que mon petit sac de blé ? Attention, ne regarde pas la taille, regarde les balances ! Puis choisis. A : le sac jaune. B : le sac violet. C : le sac orange.",
+  "04b-reponse": "Réponse C ! Avec le sac orange, la balance reste droite : c'est la même masse. Il est très gros, car il est plein de plumes ! Le jaune descend : il est plus lourd. Et le violet monte : il est plus léger, même s'il a la même taille.",
+  "05-appris": "Ce que tu as appris ! Quand la balance reste droite, les deux côtés ont la même masse, même si l'un est plus gros que l'autre !",
+  "06-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans l'atelier de Céleste. Céleste est bijoutière : elle fabrique des colliers et des bagues. Dans ses colliers, les perles ne sont pas mises n'importe comment. Aujourd'hui, on va les continuer !",
+  "01-regle": "Regarde ce collier. Rouge, verte, verte. Rouge, verte, verte. C'est toujours pareil : une rouge, deux vertes, et on recommence. C'est la règle du collier !",
+  "02-dire": "Pour continuer, je dis les couleurs tout haut. Rouge, verte, verte. Rouge, verte, verte… et je recommence : rouge !",
+  "03-question": "Question ! Rouge, bleue, rouge, bleue, rouge… Quelle perle vient après ? Dis les couleurs tout haut ! Puis choisis. A : la bleue. B : la rouge. C : la verte.",
+  "03b-reponse": "Réponse A ! Une rouge, une bleue, et on recommence. Après la rouge, c'est la bleue ! Avec la rouge, il y aurait deux rouges de suite. Et la verte n'est pas dans ce collier.",
+  "04-question": "Question ! Violette, jaune, jaune. Violette, jaune, jaune. Violette, jaune… Quelle perle vient après ? Montre la règle avec ton doigt ! Puis choisis. A : la violette. B : la blanche. C : la jaune.",
+  "04b-reponse": "Réponse C ! La règle, c'est une violette, et deux jaunes. Après la violette, j'ai mis une seule jaune : il en faut encore une ! La violette, ce sera juste après. Et la blanche n'est pas dans la règle. Oh, il me va bien !",
+  "05-appris": "Ce que tu as appris ! Je cherche ce qui revient toujours pareil : c'est la règle. Je la dis tout haut, et je sais ce qui vient après !",
+  "06-fin": "C'est fini. À bientôt !"
+}

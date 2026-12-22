@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis avec Sabrina. Sabrina est plombière : elle installe les lavabos, et elle répare les fuites. Splatch ! Il y a de l'eau partout ! Aujourd'hui, on va trouver le tuyau le plus long.",
+  "01-depart": "Quel tuyau est le plus long ? Je les pose l'un à côté de l'autre. Je les pousse tous les deux contre le mur : ils ont le même départ. Maintenant, je regarde l'autre bout. Le bleu dépasse : il est plus long que le rouge !",
+  "02-piege": "Attention au piège ! Le vert va plus loin. Est-ce qu'il est plus long ? Regarde : il n'est pas parti du mur. Je le pousse… Et voilà : le vert est plus court que l'orange !",
+  "03-question": "Question ! Les trois tuyaux partent du mur. Lequel est le plus long ? Suis chaque tuyau avec ton doigt ! Puis choisis. A : le jaune. B : le violet. C : le rouge.",
+  "03b-reponse": "Réponse C ! Ils ont tous le même départ, alors je regarde l'autre bout. Le rouge dépasse : c'est le plus long. Le violet s'arrête en premier : c'est le plus court. Et le jaune est entre les deux.",
+  "04-question": "Question ! Attention, ces tuyaux ne partent pas tous du mur ! Lequel est le plus long ? Pousse-les contre le mur, dans ta tête ! Puis choisis. A : le bleu. B : le vert. C : l'orange.",
+  "04b-reponse": "Réponse A ! Je les pousse tous contre le mur. Maintenant, le bleu dépasse : c'est le plus long ! Le vert allait plus loin, mais il n'était pas parti du mur. C'était le piège ! Sabrina installe le bleu… et l'eau coule !",
+  "05-appris": "Ce que tu as appris ! Pour savoir lequel est le plus long, je les mets au même départ, et je regarde celui qui dépasse !",
+  "06-fin": "C'est fini. À bientôt !"
+}

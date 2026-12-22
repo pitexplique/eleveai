@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! Regarde ce panda : avant de manger, il range son goûter en ligne. Bambou, bambou, pomme !",
+  "01-question": "Question ! Le panda fait : bambou, bambou, pomme. Bambou, bambou, pomme. Moi, j'ai des fleurs et des cailloux. Quelle ligne a la même règle que la sienne ? Puis choisis. A : la feuille jaune. B : la feuille rouge. C : la feuille bleue.",
+  "01b-reponse": "Réponse B ! Bambou, bambou, pomme. Fleur, fleur, caillou. Deux pareils, puis un autre : c'est la même règle ! Sur la jaune, il y a une fleur, et deux cailloux. Et sur la bleue, une seule fleur. Non, le panda, ne mange pas ma ligne !",
+  "02-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans l'atelier de Paolo. Paolo fabrique des instruments de musique. Aujourd'hui, il fait une flûte avec cinq tubes. Il faut les ranger, du plus court au plus long, comme un escalier !",
+  "01-son": "Paolo souffle dans un tube court : le son est tout fin. Il souffle dans un tube long : le son est tout gros ! Alors, il ne faut pas se tromper dans l'ordre.",
+  "02-ranger": "Je mets tous les tubes debout sur la table. Je cherche le plus court : il va en premier. Ensuite, je regarde ceux qui restent, et je cherche encore le plus court. Il va juste après.",
+  "03-question": "Question ! Il reste trois tubes. Lequel est-ce que je range maintenant ? Cherche le plus court de ceux qui restent ! Puis choisis. A : le jaune. B : le vert. C : le bleu.",
+  "03b-reponse": "Réponse B ! Le vert est le plus court de ceux qui restent : c'est son tour. Après, je mets le bleu. Et en dernier, le jaune : c'est le plus long. Regarde, on dirait un escalier !",
+  "04-question": "Question ! Une seule flûte est bien rangée, du plus court au plus long. Laquelle ? Monte l'escalier avec ton doigt ! Puis choisis. A : la flûte rouge. B : la flûte orange. C : la flûte violette.",
+  "04b-reponse": "Réponse C ! Sur la violette, mon doigt monte, monte, monte : chaque tube est plus long que celui d'avant. Sur la rouge, mon doigt redescend au milieu. Et l'orange est toute mélangée. Écoute, Paolo joue !",
+  "05-appris": "Ce que tu as appris ! Pour ranger, je prends le plus court, puis le plus court de ceux qui restent, et ça fait un escalier !",
+  "06-fin": "C'est fini. À bientôt !"
+}

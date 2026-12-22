@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis dans un grand parc, avec Colin. Colin est paysagiste : il plante des fleurs, des arbres et des buissons, pour que ce soit beau. Mais aujourd'hui, il y a des erreurs dans ses plantations. On cherche les intrus !",
+  "01-regle": "Voici une allée de tulipes. Rose, jaune. Rose, jaune. Rose, jaune. La règle est simple : une rose, une jaune, et on recommence.",
+  "02-intrus": "Et dans cette allée ? Rose, jaune, rose… bleue ? Stop ! Ça ne va plus ! Ici, il faut une jaune. La bleue, c'est l'intrus. Je la remplace. Et voilà !",
+  "03-question": "Question ! La règle, c'est une rouge, deux blanches, et on recommence. Quelle tulipe est l'intrus ? Montre chaque fleur, et dis stop ! Puis choisis. A : la rouge. B : la blanche. C : la violette.",
+  "03b-reponse": "Réponse C ! Rouge, blanche, blanche. Rouge, blanche… violette ? Stop ! Ici, il faut une blanche. La violette, c'est l'intrus. Les rouges et les blanches sont toutes à leur place.",
+  "04-question": "Question ! La règle, c'est un grand buisson, deux petits, et on recommence. Mais un buisson n'est pas à sa place ! Qu'est-ce qui est posé dessus ? Dis la règle tout haut ! Puis choisis. A : le chapeau. B : l'arrosoir. C : les gants.",
+  "04b-reponse": "Réponse B ! Grand, petit, petit. Grand, petit… grand ? Stop ! Ici, il faut un petit. Le buisson avec l'arrosoir, c'est l'intrus. Sous le chapeau, le grand est bien à sa place. Et sous les gants, le petit aussi. Clic, clic, Colin le coupe : il est petit !",
+  "05-appris": "Ce que tu as appris ! Je dis la règle tout haut, je montre chaque objet, et quand ça ne va plus : stop ! J'ai trouvé l'intrus !",
+  "06-fin": "C'est fini. À bientôt !"
+}

@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! À la plage, je fais une longue frise. Je dessine des étoiles dans le sable, et je pose des galets. Oh, voilà un crabe !",
+  "01-question": "Question ! Le crabe s'est assis sur ma frise ! Étoile, galet, galet. Étoile, galet… Qu'est-ce qu'il cache ? Dis la frise tout haut ! Puis choisis. A : une étoile. B : un coquillage. C : un galet.",
+  "01b-reponse": "Réponse C ! Une étoile, deux galets, et on recommence. Il manque le deuxième galet ! Une étoile, il y en a déjà une juste après. Et il n'y a pas de coquillage dans ma règle. Allez, le crabe, va t'asseoir plus loin !",
+  "02-fin": "C'est fini. À bientôt !"
+}

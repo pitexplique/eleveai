@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Aaaah ! Je suis chez Leïla. Leïla est dentiste : elle soigne les dents. Elle dit qu'il faut se brosser les dents assez longtemps. Mais comment savoir ? Aujourd'hui, on apprend avec un sablier !",
+  "01-sablier": "Je retourne le sablier : le sable coule. Je me brosse les dents, en haut, en bas, devant, derrière… Le sable coule encore : je continue ! Il n'y a plus de sable en haut ? C'est fini !",
+  "02-comparer": "Certaines choses durent longtemps, et d'autres non. Je me mouche : pfff, c'est déjà fini ! Il est tombé très peu de sable. Je me brosse les dents : tout le sable est tombé. Ça dure plus longtemps !",
+  "03-question": "Question ! Dans quel sablier le temps est-il fini ? Regarde le sable en haut ! Puis choisis. A : le sablier bleu. B : le sablier rouge. C : le sablier vert.",
+  "03b-reponse": "Réponse B ! Dans le sablier rouge, il n'y a plus de sable en haut : le temps est fini. Dans le bleu, on vient de commencer. Et dans le vert, le sable coule encore.",
+  "04-question": "Question ! C'est le soir. Qu'est-ce qui dure le plus longtemps ? Imagine-toi en train de le faire ! Puis choisis. A : dormir toute la nuit. B : se brosser les dents. C : mettre son bonnet.",
+  "04b-reponse": "Réponse A ! Dormir toute la nuit, c'est très long : du soir jusqu'au matin ! Se brosser les dents, c'est bien plus court. Et mettre son bonnet, hop, c'est déjà fait !",
+  "05-appris": "Ce que tu as appris ! Le sablier montre le temps qui passe. Et certaines choses durent plus longtemps que d'autres !",
+  "06-fin": "C'est fini. À bientôt !"
+}

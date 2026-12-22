@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis chez Samuel. Samuel est brocanteur : il répare les vieux meubles, et il les vend. Il veut changer cette armoire de place. Oh là là, elle est très lourde ! Aujourd'hui, on va comparer sans la porter.",
+  "01-bande": "Je prends une bande de papier. Je la pose contre l'armoire, d'un bout à l'autre, et je coupe. Ma bande est juste aussi longue que l'armoire ! Et elle, elle est légère : je l'emporte partout.",
+  "02-essai": "J'essaie ici, entre les deux meubles. Ma bande dépasse : la place est trop courte. Alors, l'armoire ne rentre pas non plus !",
+  "03-question": "Question ! Voici trois murs, avec ma bande de papier. Contre quel mur est-ce que l'armoire peut rentrer ? Regarde le bout de la bande ! Puis choisis. A : le mur jaune. B : le mur bleu. C : le mur vert.",
+  "03b-reponse": "Réponse A ! Contre le mur jaune, la bande rentre, et il reste même un peu de place. Alors, l'armoire rentre aussi ! Contre le bleu et contre le vert, la bande dépasse : ces murs sont trop courts.",
+  "04-question": "Question ! Cette bande est aussi longue qu'un banc. Samuel cherche une table juste aussi longue que le banc. Laquelle ? Regarde les deux bouts ! Puis choisis. A : la table orange. B : la table rose. C : la table grise.",
+  "04b-reponse": "Réponse B ! Sur la table rose, la bande s'arrête juste au bout : la table et le banc ont la même longueur. L'orange est plus courte : la bande dépasse. Et la grise est plus longue que la bande. Tout le monde à table !",
+  "05-appris": "Ce que tu as appris ! Quand deux objets sont trop loin, ou trop lourds, je prends une bande de papier, et c'est elle que je déplace !",
+  "06-fin": "C'est fini. À bientôt !"
+}

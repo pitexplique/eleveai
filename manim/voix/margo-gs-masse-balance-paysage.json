@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Mmm, ça sent bon ! Je suis chez Coline. Coline est chocolatière : elle fabrique des œufs et des lapins en chocolat. Regarde sa belle balance, avec deux plateaux ! Aujourd'hui, on va trouver le plus lourd.",
+  "01-penche": "Je pose un gros œuf d'un côté, et une cerise de l'autre. Le côté de l'œuf descend : l'œuf est plus lourd. Le côté de la cerise monte : la cerise est plus légère.",
+  "02-mains": "Fais la balance avec tes bras ! Du côté le plus lourd, ton bras descend. Du côté le plus léger, ton bras monte.",
+  "03-question": "Question ! Ces deux œufs ont la même taille. Lequel est le plus lourd ? Regarde la balance, et fais-la avec tes bras ! Puis choisis. A : l'œuf rouge. B : les deux pareils. C : l'œuf bleu.",
+  "03b-reponse": "Réponse C ! La balance descend du côté de l'œuf bleu : c'est le plus lourd. Coline les ouvre. L'œuf bleu est plein de chocolat, et le rouge est vide ! S'ils étaient aussi lourds l'un que l'autre, la balance resterait droite.",
+  "04-question": "Question ! Voici un gros sac de guimauves, tout léger. Et un petit lapin en chocolat, bien lourd. Je les pose sur la balance. Que va-t-elle faire ? Fais-la avec tes bras ! Puis choisis. A : la balance jaune. B : la balance verte. C : la balance rose.",
+  "04b-reponse": "Réponse B ! La balance descend du côté du petit lapin : il est plus lourd que le gros sac ! Les guimauves prennent beaucoup de place, mais elles sont légères. Gros ne veut pas dire lourd !",
+  "05-appris": "Ce que tu as appris ! La balance descend du côté le plus lourd. Et attention : gros ne veut pas dire lourd !",
+  "06-fin": "C'est fini. À bientôt !"
+}

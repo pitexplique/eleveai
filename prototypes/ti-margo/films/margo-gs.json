@@ -44,6 +44,24 @@
     "regle": "38",
     "position": "39",
     "gauche-droite": "40",
-    "fleches": "41"
+    "fleches": "41",
+    "longueur-comparer": "42",
+    "longueur-ranger": "43",
+    "longueur-temoin": "44",
+    "masse-balance": "45",
+    "masse-ranger": "46",
+    "masse-pareil": "47",
+    "temps-ordre": "48",
+    "jours": "49",
+    "date": "50",
+    "mois": "51",
+    "duree": "52",
+    "motif-continuer": "53",
+    "motif-cache": "54",
+    "motif-intrus": "55",
+    "motif-evolutif": "56",
+    "motif-meme-regle": "57",
+    "motif-sonore": "58",
+    "motif-inventer": "59"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Oups ! Il y a de la laine partout ! Je suis chez Fanny. Fanny est tisserande : elle fabrique des tapis, bande après bande, avec de la laine. Aujourd'hui, on va deviner les bandes cachées.",
+  "01-regle": "Voici la règle de ce tapis : une bande jaune, deux bandes bleues, et on recommence. Jaune, bleue, bleue. Jaune, bleue, bleue.",
+  "02-cache": "Oh ! Une pelote cache une bande. Je dis le tapis tout haut : jaune, bleue, bleue… et là, c'est jaune ! Je pousse la pelote. Oui, elle est jaune !",
+  "03-question": "Question ! Verte, blanche, verte, blanche… et là, la pelote cache une bande. De quelle couleur est la bande cachée ? Dis le tapis tout haut ! Puis choisis. A : blanche. B : verte. C : rouge.",
+  "03b-reponse": "Réponse B ! Une verte, une blanche, et on recommence. Après la blanche, c'est la verte ! Si elle était blanche, il y aurait des blanches de suite. Et le rouge n'est pas dans ce tapis.",
+  "04-question": "Question ! La règle, c'est une bande orange, deux bandes roses, et on recommence. De quelle couleur est la bande sous la pelote ? Regarde ce qu'il y a avant, et ce qu'il y a après ! Puis choisis. A : rose. B : orange. C : violette.",
+  "04b-reponse": "Réponse A ! Avant, il y a l'orange. Après, il y a une seule rose. Il en faut deux ! Alors, la bande cachée est rose. Si elle était orange, il y aurait deux orange de suite. Et le violet n'est pas dans la règle. Le tapis est tout doux !",
+  "05-appris": "Ce que tu as appris ! Pour deviner ce qui est caché, je dis la règle tout haut. Et je regarde avant, et après !",
+  "06-fin": "C'est fini. À bientôt !"
+}

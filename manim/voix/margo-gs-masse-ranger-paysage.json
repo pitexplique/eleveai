@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis à l'aéroport, avec Idir. Idir est bagagiste : il charge les valises dans l'avion. Les plus lourdes vont tout en bas ! Aujourd'hui, on va ranger des valises, de la plus légère à la plus lourde.",
+  "01-deux-pesees": "Je compare deux valises à la fois. D'abord, la rouge et la bleue : la rouge descend, elle est plus lourde que la bleue. Ensuite, la bleue et la verte : la bleue descend, elle est plus lourde que la verte.",
+  "02-ranger": "Maintenant, je les range. La plus légère, c'est la verte. Ensuite, la bleue. Et la plus lourde, c'est la rouge !",
+  "03-question": "Question ! Voici deux balances, et trois valises. Quelle valise est la plus lourde ? Cherche celle qui descend chaque fois ! Puis choisis. A : la violette. B : la jaune. C : l'orange.",
+  "03b-reponse": "Réponse B ! La jaune descend sur la première balance, et elle descend aussi sur la deuxième. Elle est plus lourde que les deux autres ! La violette et l'orange montent : elles sont plus légères. Hop, la jaune va tout en bas !",
+  "04-question": "Question ! La valise grise est plus lourde que la valise bleue. Et la valise bleue est plus lourde que la valise rose. Quelle valise est la plus légère ? Regarde bien les balances ! Puis choisis. A : la rose. B : la bleue. C : la grise.",
+  "04b-reponse": "Réponse A ! La valise rose est plus légère que la bleue, et la bleue est plus légère que la grise. Alors, la plus légère, c'est la rose, même si c'est la plus grosse ! Dedans, il y a un oreiller. La grise est toute petite, mais c'est la plus lourde !",
+  "05-appris": "Ce que tu as appris ! Pour ranger trois objets, je les compare deux par deux. Et je range : le plus léger, celui du milieu, le plus lourd !",
+  "06-fin": "C'est fini. À bientôt !"
+}

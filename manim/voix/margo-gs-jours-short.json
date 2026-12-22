@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! J'adore le sport ! Cette semaine, je fais un sport différent chaque jour.",
+  "01-question": "Question ! Lundi, je nage. Mardi, je danse. Mercredi, je fais du judo. Jeudi, je grimpe. Aujourd'hui, c'est mercredi. Qu'est-ce que j'ai fait hier ? Recule d'une case avec ton doigt ! Puis choisis. A : du judo. B : de la danse. C : de l'escalade.",
+  "01b-reponse": "Réponse B ! Hier, c'est le jour juste avant. Avant mercredi, c'est mardi : j'ai dansé ! Le judo, c'est aujourd'hui. Et l'escalade, c'est demain. Et hop, un petit pas de danse !",
+  "02-fin": "C'est fini. À bientôt !"
+}

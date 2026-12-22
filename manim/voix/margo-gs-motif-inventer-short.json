@@ -1,0 +1,6 @@
+{
+  "00-accroche": "Salut ! J'invente un parcours de sport. Ma règle, c'est : un cerceau, deux plots, et je recommence !",
+  "01-question": "Question ! Cerceau, plot, plot. Cerceau, plot, plot. Qu'est-ce que je pose maintenant, pour garder ma règle ? Dis-la tout haut ! Puis choisis. A : un plot. B : un cerceau. C : un banc.",
+  "01b-reponse": "Réponse B ! Un cerceau, deux plots : la règle est finie. Alors, je recommence, avec un cerceau ! Les deux plots sont déjà posés : un de plus, ce serait trop. Et le banc n'est pas dans ma règle. Regarde : hop, zig, zag ! Et toi, quelle règle vas-tu inventer ?",
+  "02-fin": "C'est fini. À bientôt !"
+}

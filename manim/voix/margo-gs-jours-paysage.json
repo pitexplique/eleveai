@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je suis à la télévision, avec Gabriel. Gabriel présente la météo : il dit s'il va faire beau, ou s'il va pleuvoir. Aujourd'hui, on apprend les jours de la semaine avec lui !",
+  "01-sept-jours": "Voici les sept jours de la semaine. Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche. Dis-les avec moi ! Lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
+  "02-hier-demain": "Aujourd'hui, c'est mardi : il y a du soleil. Hier, c'est le jour juste avant : c'était lundi, il y avait des nuages. Demain, c'est le jour juste après : ce sera mercredi, il y aura du vent.",
+  "03-question": "Question ! Aujourd'hui, c'est jeudi. Quel temps fera-t-il demain ? Avance d'une case avec ton doigt ! Puis choisis. A : du soleil. B : de la neige. C : de la pluie.",
+  "03b-reponse": "Réponse C ! Aujourd'hui, c'est jeudi. Demain, c'est le jour juste après : vendredi. Il va pleuvoir ! Le soleil, c'était hier, mercredi. Et la neige, ce sera samedi : pas tout de suite.",
+  "04-question": "Question ! Aujourd'hui, c'est dimanche. La semaine est finie ! Demain, ce sera quel jour ? Dis les jours dans ta tête ! Puis choisis. A : lundi. B : samedi. C : mercredi.",
+  "04b-reponse": "Réponse A ! Après dimanche, une nouvelle semaine commence : c'est lundi ! Samedi, c'était hier. Et mercredi, il faut encore attendre un peu. Lundi, mardi, mercredi… et ça recommence !",
+  "05-appris": "Ce que tu as appris ! Hier, c'est le jour juste avant. Demain, c'est le jour juste après. Et après dimanche, c'est lundi !",
+  "06-fin": "C'est fini. À bientôt !"
+}
