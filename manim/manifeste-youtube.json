@@ -204683,6 +204683,1619 @@
         "art-design",
         "animaux"
       ]
+    },
+    {
+      "id": "margo-ra-cm1-cases-quadrillage",
+      "pas_avant": "2028-11-28",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_quadrillage",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/101-cm1-cases-quadrillage/eleveai-maths-margo-ra-cm1-cases-quadrillage-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/101-cm1-cases-quadrillage/eleveai-maths-margo-ra-cm1-cases-quadrillage-paysage-miniature.png",
+      "titre": "L'épave de l'archéologue sous-marine : repérer une case — Ti Margo — épisode 101 · Maths CM1",
+      "accroche": "Olympe est archéologue sous-marine : elle fouille un très vieux bateau, au fond de la mer. Avant de toucher à quoi que ce soit, elle tend des cordes… et ça fait un quadrillage !\n\nDans cette vidéo :\n• les colonnes ont une lettre, les lignes ont un nombre : chaque carré est une case\n• pour trouver une case, je cherche sa colonne, puis sa ligne : l'ancre est en B3\n• j'écris toujours la lettre d'abord, puis le nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple\n\n🦎 Épisode 101 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "L'épave de l'archéologue sous-marine"
+        ],
+        [
+          "00:14",
+          "Des colonnes et des lignes"
+        ],
+        [
+          "00:26",
+          "L'ancre est en B3"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "case",
+        "colonne",
+        "ligne",
+        "la lettre puis le nombre",
+        "archéologue sous-marine",
+        "épave",
+        "pieuvre",
+        "ouistiti",
+        "chocolats",
+        "repérage",
+        "quadrillage",
+        "coordonnées",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Sur le plan de l'épave, les amphores sont dans la case de la colonne D et de la ligne 2. Dans quelle case sont-elles ?",
+          "choix": [
+            "D3",
+            "C2",
+            "D2"
+          ],
+          "reponse": 2,
+          "explication": "Colonne D, puis ligne 2 : les amphores sont en D2 ! A se trompe de ligne. Et B se trompe de colonne."
+        },
+        {
+          "t": "01:22",
+          "question": "L'ancre est en B3. La cloche est en B1, le canon en D4, le coffre en E3. Quel objet est sur la même ligne que l'ancre ?",
+          "choix": [
+            "Le canon, en D4",
+            "Le coffre, en E3",
+            "La cloche, en B1"
+          ],
+          "reponse": 1,
+          "explication": "Même ligne, donc même nombre : 3. C'est le coffre ! Le canon est sur la ligne 4. Et la cloche est dans la même colonne que l'ancre, pas sur la même ligne."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-cases-quadrillage-short",
+      "pas_avant": "2028-11-28",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_quadrillage",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-cases-quadrillage",
+      "fichier": "cm1/maths/ti-margo/101-cm1-cases-quadrillage/eleveai-maths-margo-ra-cm1-cases-quadrillage-short.mp4",
+      "miniature": "cm1/maths/ti-margo/101-cm1-cases-quadrillage/eleveai-maths-margo-ra-cm1-cases-quadrillage-short-miniature.png",
+      "titre": "La boîte de chocolats : repérer une case — CM1 #Shorts",
+      "accroche": "Un chocolat a disparu de ma boîte ! Je crois que mon ouistiti sait quelque chose…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans quelle case est le chocolat en forme de cœur ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_quadrillage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm1",
+      "tags": [
+        "case",
+        "colonne",
+        "ligne",
+        "la lettre puis le nombre",
+        "archéologue sous-marine",
+        "épave",
+        "pieuvre",
+        "ouistiti",
+        "chocolats",
+        "repérage",
+        "quadrillage",
+        "coordonnées",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Un chocolat a disparu de ma boîte ! Je crois que mon ouistiti sait quelque chose… Dans ma boîte, les colonnes vont de A à D et les lignes de 1 à 3. Une seule case est vide : celle de la colonne C et de la ligne 1. Laquelle est-ce ?",
+          "choix": [
+            "C1",
+            "D1",
+            "C2"
+          ],
+          "reponse": 0,
+          "explication": "Colonne C, ligne 1 : la case C1 ! B s'est décalé d'une colonne. Et C, d'une ligne. Quant au ouistiti… il a du chocolat jusqu'aux oreilles !"
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-lire-coordonnees",
+      "pas_avant": "2028-11-29",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_coordonnees",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/102-cm1-lire-coordonnees/eleveai-maths-margo-ra-cm1-lire-coordonnees-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/102-cm1-lire-coordonnees/eleveai-maths-margo-ra-cm1-lire-coordonnees-paysage-miniature.png",
+      "titre": "Les tunnels de l'égoutier : lire des coordonnées — Ti Margo — épisode 102 · Maths CM1",
+      "accroche": "Boris est égoutier : sous la ville, il entretient des kilomètres de tunnels, pour que l'eau sale parte bien. En bas, pas de panneaux ! Alors il lit les coordonnées sur son plan.\n\nDans cette vidéo :\n• tout part de 0, le coin en bas à gauche : un axe va vers la droite, l'autre monte\n• pour lire un point, j'avance d'abord, puis je monte : l'échelle est en (3 ; 1)\n• l'ordre compte : (3 ; 1) et (1 ; 3) ne sont pas le même endroit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple\n\n🦎 Épisode 102 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tunnels de l'égoutier"
+        ],
+        [
+          "00:15",
+          "Tout part de 0"
+        ],
+        [
+          "00:27",
+          "L'échelle en (3 ; 1)"
+        ],
+        [
+          "00:38",
+          "J'avance d'abord, je monte ensuite"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coordonnées",
+        "axes",
+        "point",
+        "égoutier",
+        "égouts",
+        "plan",
+        "rat",
+        "fennec",
+        "désert",
+        "repérage",
+        "quadrillage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Sur le plan, la pompe est 4 carreaux vers la droite et 2 carreaux vers le haut, en partant de 0. Quelles sont ses coordonnées ?",
+          "choix": [
+            "(4 ; 2)",
+            "(2 ; 4)",
+            "(5 ; 3)"
+          ],
+          "reponse": 0,
+          "explication": "J'avance de 4, je monte de 2 : (4 ; 2) ! B inverse les deux nombres. Et C commence à compter à 1, au lieu de 0."
+        },
+        {
+          "t": "01:27",
+          "question": "En partant du coin en bas à gauche : la vanne est 2 carreaux à droite et 5 vers le haut ; le ventilateur, 5 à droite et 2 vers le haut ; la grille, 2 à droite et 2 vers le haut. Boris doit réparer ce qui est en (2 ; 5). Qu'est-ce que c'est ?",
+          "choix": [
+            "Le ventilateur",
+            "La grille",
+            "La vanne"
+          ],
+          "reponse": 2,
+          "explication": "J'avance de 2, je monte de 5 : c'est la vanne ! Le ventilateur est en (5 ; 2) : l'ordre est inversé. Et la grille est en (2 ; 2) : on n'est pas monté assez haut."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-lire-coordonnees-short",
+      "pas_avant": "2028-11-29",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_coordonnees",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-lire-coordonnees",
+      "fichier": "cm1/maths/ti-margo/102-cm1-lire-coordonnees/eleveai-maths-margo-ra-cm1-lire-coordonnees-short.mp4",
+      "miniature": "cm1/maths/ti-margo/102-cm1-lire-coordonnees/eleveai-maths-margo-ra-cm1-lire-coordonnees-short-miniature.png",
+      "titre": "Le fennec du désert : lire des coordonnées — CM1 #Shorts",
+      "accroche": "Voici le fennec, le petit renard du désert ! Sur ma carte, je note l'entrée de son terrier.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et le coin en bas à gauche, quelles sont ses coordonnées ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_coordonnees&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm1",
+      "tags": [
+        "coordonnées",
+        "axes",
+        "point",
+        "égoutier",
+        "égouts",
+        "plan",
+        "rat",
+        "fennec",
+        "désert",
+        "repérage",
+        "quadrillage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Voici le fennec, le petit renard du désert ! Sur ma carte, je note l'entrée de son terrier. Sur ma carte, le terrier est juste sur l'axe qui monte, 3 carreaux au-dessus de 0. Quelles sont ses coordonnées ?",
+          "choix": [
+            "(3 ; 0)",
+            "(0 ; 3)",
+            "(3 ; 3)"
+          ],
+          "reponse": 1,
+          "explication": "Je n'avance pas : 0. Je monte de 3. Le terrier est en (0 ; 3) ! A inverse : ce point est sur l'axe du bas. Et C avance de 3 pour rien."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-placer-point",
+      "pas_avant": "2028-11-30",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_placer_point",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/103-cm1-placer-point/eleveai-maths-margo-ra-cm1-placer-point-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/103-cm1-placer-point/eleveai-maths-margo-ra-cm1-placer-point-paysage-miniature.png",
+      "titre": "La fresque du peintre de fresques : placer un point — Ti Margo — épisode 103 · Maths CM1",
+      "accroche": "Tiago peint des fresques sur les murs des villes. Aujourd'hui, une panthère haute comme un immeuble ! Pour que son petit dessin devienne géant, il utilise un quadrillage.\n\nDans cette vidéo :\n• pour placer (2 ; 4), je pars de 0, j'avance de 2, puis je monte de 4\n• un 0 veut dire que je ne bouge pas dans ce sens : (5 ; 0) est sur l'axe du bas\n• je place tous les points un par un, puis je les relie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple\n\n🦎 Épisode 103 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La fresque du peintre de fresques"
+        ],
+        [
+          "00:14",
+          "Le nez en (2 ; 4)"
+        ],
+        [
+          "00:27",
+          "La patte en (5 ; 0)"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "placer un point",
+        "coordonnées",
+        "quadrillage",
+        "peintre de fresques",
+        "fresque",
+        "panthère",
+        "poule",
+        "œufs",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "L'œil de la panthère est en (3 ; 5). Que doit faire Tiago, en partant de 0, pour le placer ?",
+          "choix": [
+            "Je monte de 3, puis j'avance de 5",
+            "J'avance de 3, puis je monte de 5",
+            "J'avance de 3, puis je monte de 3"
+          ],
+          "reponse": 1,
+          "explication": "Le premier nombre, j'avance : 3. Le deuxième, je monte : 5 ! A inverse les deux : il arrive en (5 ; 3). Et C utilise deux fois le premier nombre."
+        },
+        {
+          "t": "01:31",
+          "question": "Un pinceau géant est posé juste au-dessus du point (6 ; 2), et à la même hauteur que le point (1 ; 4). Où est-il ?",
+          "choix": [
+            "(6 ; 4)",
+            "(4 ; 6)",
+            "(1 ; 2)"
+          ],
+          "reponse": 0,
+          "explication": "Juste au-dessus : le premier nombre reste 6. Même hauteur : le deuxième est 4. Il est en (6 ; 4) ! B inverse l'ordre. Et C garde les deux mauvais nombres."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-placer-point-short",
+      "pas_avant": "2028-11-30",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_placer_point",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-placer-point",
+      "fichier": "cm1/maths/ti-margo/103-cm1-placer-point/eleveai-maths-margo-ra-cm1-placer-point-short.mp4",
+      "miniature": "cm1/maths/ti-margo/103-cm1-placer-point/eleveai-maths-margo-ra-cm1-placer-point-short-miniature.png",
+      "titre": "La poule et ses œufs : placer un point — CM1 #Shorts",
+      "accroche": "Ma poule cache ses œufs partout ! Alors je la suis, et je note tout sur mon plan.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si ma poule est en (5 ; 0), est-elle sur l'axe du bas ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_placer_point&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm1",
+      "tags": [
+        "placer un point",
+        "coordonnées",
+        "quadrillage",
+        "peintre de fresques",
+        "fresque",
+        "panthère",
+        "poule",
+        "œufs",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Ma poule cache ses œufs partout ! Alors je la suis, et je note tout sur mon plan. Ma poule part de 0. Elle monte de 3, puis elle va de 4 vers la droite, et elle pond. Quelles sont les coordonnées de son œuf ?",
+          "choix": [
+            "(3 ; 4)",
+            "(7 ; 0)",
+            "(4 ; 3)"
+          ],
+          "reponse": 2,
+          "explication": "Le premier nombre, c'est toujours vers la droite : 4. Ensuite, la hauteur : 3. L'œuf est en (4 ; 3) ! A suit l'ordre du trajet : c'est le piège. Et B additionne tout."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-deplacement",
+      "pas_avant": "2028-12-01",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_deplacement",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/104-cm1-deplacement/eleveai-maths-margo-ra-cm1-deplacement-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/104-cm1-deplacement/eleveai-maths-margo-ra-cm1-deplacement-paysage-miniature.png",
+      "titre": "Les pistes de la conductrice de dameuse : décrire un trajet — Ti Margo — épisode 104 · Maths CM1",
+      "accroche": "La nuit, quand les skieurs dorment, Romane conduit sa dameuse : une énorme machine qui lisse la neige des pistes. Demain matin, tout sera parfait ! Et le lièvre blanc, lui, est toujours réveillé.\n\nDans cette vidéo :\n• vers la droite, le premier nombre augmente : de (1 ; 1), 4 carreaux à droite mènent en (5 ; 1)\n• vers le haut, c'est le deuxième nombre qui augmente : 2 carreaux plus haut, (5 ; 3)\n• vers la gauche, le premier nombre diminue ; vers le bas, c'est le deuxième qui diminue\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple\n\n🦎 Épisode 104 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pistes de la conductrice de dameuse"
+        ],
+        [
+          "00:16",
+          "Vers la droite : le premier nombre"
+        ],
+        [
+          "00:27",
+          "Vers le haut : le deuxième"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "coordonnées",
+        "conductrice de dameuse",
+        "dameuse",
+        "piste de ski",
+        "lièvre",
+        "âne",
+        "carotte",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "La dameuse part de (2 ; 1). Elle fait 3 carreaux vers la droite, puis 2 vers le haut. Où arrive-t-elle ?",
+          "choix": [
+            "(4 ; 4)",
+            "(3 ; 2)",
+            "(5 ; 3)"
+          ],
+          "reponse": 2,
+          "explication": "Vers la droite : 2 + 3 = 5. Vers le haut : 1 + 2 = 3. Elle arrive en (5 ; 3) ! A inverse les deux déplacements. Et B oublie le point de départ."
+        },
+        {
+          "t": "01:30",
+          "question": "La dameuse part de (3 ; 0) et suit ce code : 2 flèches vers le haut, 1 flèche vers la droite. Où arrive-t-elle ?",
+          "choix": [
+            "(4 ; 2)",
+            "(5 ; 1)",
+            "(1 ; 2)"
+          ],
+          "reponse": 0,
+          "explication": "Une flèche à droite : 3 + 1 = 4. Deux flèches en haut : 0 + 2 = 2. Elle arrive en (4 ; 2) ! B échange les flèches. Et C oublie le départ."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-deplacement-short",
+      "pas_avant": "2028-12-01",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-deplacement",
+      "fichier": "cm1/maths/ti-margo/104-cm1-deplacement/eleveai-maths-margo-ra-cm1-deplacement-short.mp4",
+      "miniature": "cm1/maths/ti-margo/104-cm1-deplacement/eleveai-maths-margo-ra-cm1-deplacement-short-miniature.png",
+      "titre": "L'âne et la carotte : décrire un trajet — CM1 #Shorts",
+      "accroche": "Mon âne est un peu têtu. Je lui dis d'avancer… et il recule !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : de (3 ; 4), il monte de 2 carreaux. Où est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm1",
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "coordonnées",
+        "conductrice de dameuse",
+        "dameuse",
+        "piste de ski",
+        "lièvre",
+        "âne",
+        "carotte",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon âne est un peu têtu. Je lui dis d'avancer… et il recule ! Mon âne est en (6 ; 4). Il recule de 3 carreaux vers la gauche. Où est-il ?",
+          "choix": [
+            "(6 ; 1)",
+            "(3 ; 4)",
+            "(9 ; 4)"
+          ],
+          "reponse": 1,
+          "explication": "Vers la gauche, le premier nombre diminue : 6 − 3 = 3. La hauteur reste 4. Il est en (3 ; 4) ! A descend. Et C part vers la droite : là où je voulais aller !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-reperage-defi",
+      "pas_avant": "2028-12-02",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/105-cm1-reperage-defi/eleveai-maths-margo-ra-cm1-reperage-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/105-cm1-reperage-defi/eleveai-maths-margo-ra-cm1-reperage-defi-paysage-miniature.png",
+      "titre": "La mission du secouriste en montagne : un défi de repérage — Ti Margo — épisode 105 · Maths CM1",
+      "accroche": "Hugo est secouriste en montagne. Avec sa chienne Flèche, il cherche les gens perdus dans la neige. Chaque minute compte : il faut lire la carte, vite et bien !\n\nDans cette vidéo :\n• le refuge en (1 ; 2) et le grand sapin en (4 ; 2) ont le même deuxième nombre : ils sont à la même hauteur\n• du refuge au sapin, de 1 à 4 : 3 carreaux, tout droit\n• un indice se lit depuis un repère : 1 carreau au-dessus du sapin, c'est (4 ; 3)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_defi&display=simple\n\n🦎 Épisode 105 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La mission du secouriste en montagne"
+        ],
+        [
+          "00:14",
+          "Le refuge et le grand sapin"
+        ],
+        [
+          "00:26",
+          "Du refuge au sapin"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de repérage",
+        "coordonnées",
+        "quadrillage",
+        "carte",
+        "secouriste en montagne",
+        "chien de secours",
+        "berger allemand",
+        "mulot",
+        "noisettes",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Hugo est en (1 ; 1). Une skieuse est en (4 ; 3). En suivant les lignes du quadrillage, combien de carreaux doit-il parcourir, au minimum ?",
+          "choix": [
+            "3 carreaux",
+            "5 carreaux",
+            "2 carreaux"
+          ],
+          "reponse": 1,
+          "explication": "3 carreaux vers la droite, puis 2 vers le haut : 3 + 2 = 5 carreaux ! A oublie de monter. Et C oublie d'avancer. Flèche court déjà !"
+        },
+        {
+          "t": "01:26",
+          "question": "Un rocher est en (5 ; 4). Le sac de la skieuse est 2 carreaux à gauche du rocher, puis 1 carreau en dessous. Où est-il ?",
+          "choix": [
+            "(7 ; 3)",
+            "(3 ; 5)",
+            "(3 ; 3)"
+          ],
+          "reponse": 2,
+          "explication": "À gauche : 5 − 2 = 3. En dessous : 4 − 1 = 3. Le sac est en (3 ; 3) ! A part à droite. Et B monte, au lieu de descendre."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-reperage-defi-short",
+      "pas_avant": "2028-12-02",
+      "notionId": "reperage",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "reperage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-reperage-defi",
+      "fichier": "cm1/maths/ti-margo/105-cm1-reperage-defi/eleveai-maths-margo-ra-cm1-reperage-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/105-cm1-reperage-defi/eleveai-maths-margo-ra-cm1-reperage-defi-short-miniature.png",
+      "titre": "Les noisettes du mulot : un défi de repérage — CM1 #Shorts",
+      "accroche": "Le mulot a caché trois noisettes, l'une à côté de l'autre, en ligne droite. À moi de les retrouver !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : deux noisettes en B2 et C2, et rien en A2. Où est la troisième ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=reperage&microId=reperage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #cm1",
+      "tags": [
+        "défi de repérage",
+        "coordonnées",
+        "quadrillage",
+        "carte",
+        "secouriste en montagne",
+        "chien de secours",
+        "berger allemand",
+        "mulot",
+        "noisettes",
+        "repérage",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Le mulot a caché trois noisettes, l'une à côté de l'autre, en ligne droite. À moi de les retrouver ! Sur un quadrillage de feuilles mortes, colonnes A à E, lignes 1 à 5, je trouve une noisette en D3 et une en D4. En D5, rien du tout ! Les trois sont en ligne droite. Où est la troisième ?",
+          "choix": [
+            "D2",
+            "C4",
+            "E3"
+          ],
+          "reponse": 0,
+          "explication": "Elles sont en ligne droite, dans la colonne D. D5 est vide, donc je regarde de l'autre côté : D2 ! C4 et E3 ne sont pas alignées avec les deux autres."
+        }
+      ],
+      "centres": [
+        "sport",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-instructions",
+      "pas_avant": "2028-12-03",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_instruction",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/106-cm1-instructions/eleveai-maths-margo-ra-cm1-instructions-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/106-cm1-instructions/eleveai-maths-margo-ra-cm1-instructions-paysage-miniature.png",
+      "titre": "Le robot de la programmeuse de l'hôpital : les instructions — Ti Margo — épisode 106 · Maths CM1",
+      "accroche": "Daphné programme un robot dans un hôpital. Il apporte les repas dans les chambres, et il dit bonjour aux enfants. Mais un robot ne devine rien : il faut tout lui dire !\n\nDans cette vidéo :\n• une instruction est un ordre précis, une seule action : avancer d'une case, tourner à droite, dire bonjour\n• un programme, ce sont des instructions les unes sous les autres, lues de haut en bas, sans en sauter\n• « va là-bas » ne marche pas : une bonne instruction est toujours précise\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple\n\n🦎 Épisode 106 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot de la programmeuse de l'hôpital"
+        ],
+        [
+          "00:14",
+          "Une instruction : une action précise"
+        ],
+        [
+          "00:30",
+          "Un programme, de haut en bas"
+        ],
+        [
+          "00:41",
+          "« Va là-bas » ? Trop flou !"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "instruction",
+        "programme",
+        "ordre des instructions",
+        "robot",
+        "programmeuse",
+        "hôpital",
+        "koala",
+        "blaireau",
+        "sandwich",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Le robot connaît trois instructions. Laquelle change sa direction, sans qu'il quitte sa case ?",
+          "choix": [
+            "Tourner à droite",
+            "Avancer de 3 cases",
+            "Dire « Bonjour ! »"
+          ],
+          "reponse": 0,
+          "explication": "Tourner : le robot pivote sur place, et regarde ailleurs ! Avec B, il quitte sa case. Avec C, il parle, mais il ne tourne pas."
+        },
+        {
+          "t": "01:30",
+          "question": "Le programme du robot : 1. avancer de 4 cases ; 2. tourner à gauche ; 3. dire « Voilà ton repas ! » ; 4. poser le plateau. Quelle est la 3e instruction ?",
+          "choix": [
+            "Tourner à gauche",
+            "Dire « Voilà ton repas ! »",
+            "Poser le plateau"
+          ],
+          "reponse": 1,
+          "explication": "Je compte de haut en bas : 1, 2, 3. Il dit : « Voilà ton repas ! » A donne la 2e instruction. Et C, la 4e, la dernière."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-instructions-short",
+      "pas_avant": "2028-12-03",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_instruction",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-instructions",
+      "fichier": "cm1/maths/ti-margo/106-cm1-instructions/eleveai-maths-margo-ra-cm1-instructions-short.mp4",
+      "miniature": "cm1/maths/ti-margo/106-cm1-instructions/eleveai-maths-margo-ra-cm1-instructions-short-miniature.png",
+      "titre": "Le sandwich du blaireau : les instructions — CM1 #Shorts",
+      "accroche": "Mon ami le blaireau prépare un sandwich, en suivant mon programme. Mais je crois que j'ai fait une bêtise…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris un programme de trois instructions, pour se laver les dents. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_instruction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "instruction",
+        "programme",
+        "ordre des instructions",
+        "robot",
+        "programmeuse",
+        "hôpital",
+        "koala",
+        "blaireau",
+        "sandwich",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Mon ami le blaireau prépare un sandwich, en suivant mon programme. Mais je crois que j'ai fait une bêtise… Mon programme : 1. couper le pain ; 2. fermer le sandwich ; 3. mettre le fromage ; 4. manger. Quelle étape est mal placée ?",
+          "choix": [
+            "Couper le pain",
+            "Manger",
+            "Fermer le sandwich"
+          ],
+          "reponse": 2,
+          "explication": "Il ferme le sandwich avant de mettre le fromage : le fromage reste dehors ! Couper le pain va bien au début. Et manger, à la fin. J'échange la 2 et la 3, et c'est délicieux !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-si-alors-sinon",
+      "pas_avant": "2028-12-04",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_logique",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/107-cm1-si-alors-sinon/eleveai-maths-margo-ra-cm1-si-alors-sinon-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/107-cm1-si-alors-sinon/eleveai-maths-margo-ra-cm1-si-alors-sinon-paysage-miniature.png",
+      "titre": "Les wagons de l'opératrice de montagnes russes : une condition — Ti Margo — épisode 107 · Maths CM1",
+      "accroche": "Joséphine fait marcher les montagnes russes. Pour la sécurité, il faut être assez grand pour monter. Et sa barrière automatique suit une règle bien précise : si… alors… sinon !\n\nDans cette vidéo :\n• si la taille est de 120 cm ou plus, alors la barrière s'ouvre ; sinon, elle dit « Reviens bientôt ! »\n• 135 cm : la condition est vraie, je fais ce qui suit « alors »\n• 110 cm : la condition est fausse, je fais ce qui suit « sinon »\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple\n\n🦎 Épisode 107 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les wagons de l'opératrice de montagnes russes"
+        ],
+        [
+          "00:14",
+          "Si… alors… sinon"
+        ],
+        [
+          "00:35",
+          "110 cm : faux"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "si alors sinon",
+        "condition",
+        "vrai ou faux",
+        "motif",
+        "opératrice de manège",
+        "montagnes russes",
+        "toise",
+        "perruche",
+        "distributeur de graines",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "La règle : si la taille est de 120 cm ou plus, alors ouvrir la barrière, sinon dire « Reviens bientôt ! ». Salomon mesure 120 cm, tout juste. Que fait la barrière ?",
+          "choix": [
+            "Elle dit « Reviens bientôt ! »",
+            "Elle ne fait rien",
+            "Elle s'ouvre"
+          ],
+          "reponse": 2,
+          "explication": "120 ou plus : 120 compte aussi ! C'est vrai, elle s'ouvre. A, c'est seulement en dessous de 120. Et B est impossible : avec un « sinon », il se passe toujours quelque chose."
+        },
+        {
+          "t": "01:30",
+          "question": "Les wagons suivent un motif : rouge, rouge, bleu, rouge, rouge, bleu, rouge… De quelle couleur est le suivant ?",
+          "choix": [
+            "Bleu",
+            "Rouge",
+            "Vert"
+          ],
+          "reponse": 1,
+          "explication": "Le motif, c'est rouge, rouge, bleu. On vient de poser un rouge : il en faut un deuxième ! A va trop vite : le bleu vient après deux rouges. Et le vert n'est pas dans le motif."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-si-alors-sinon-short",
+      "pas_avant": "2028-12-04",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_logique",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-si-alors-sinon",
+      "fichier": "cm1/maths/ti-margo/107-cm1-si-alors-sinon/eleveai-maths-margo-ra-cm1-si-alors-sinon-short.mp4",
+      "miniature": "cm1/maths/ti-margo/107-cm1-si-alors-sinon/eleveai-maths-margo-ra-cm1-si-alors-sinon-short-miniature.png",
+      "titre": "Le distributeur de la perruche : une condition — CM1 #Shorts",
+      "accroche": "J'ai programmé un distributeur de graines pour ma perruche. Mais elle voudrait manger toute la journée !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si le nombre est plus grand que 10, dire « Bravo ! », sinon dire « Encore ! ». Le nombre est 7. Que dit la machine ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_logique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "si alors sinon",
+        "condition",
+        "vrai ou faux",
+        "motif",
+        "opératrice de manège",
+        "montagnes russes",
+        "toise",
+        "perruche",
+        "distributeur de graines",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai programmé un distributeur de graines pour ma perruche. Mais elle voudrait manger toute la journée ! Le programme : si la mangeoire est vide, alors verser des graines, sinon ne rien faire. La mangeoire est à moitié pleine. Que fait la machine ?",
+          "choix": [
+            "Rien",
+            "Elle verse des graines",
+            "Elle vide la mangeoire"
+          ],
+          "reponse": 0,
+          "explication": "À moitié pleine, ce n'est pas vide : la condition est fausse. La machine ne fait rien ! B, c'est seulement quand elle est vide. Et C n'est même pas dans le programme. Désolée, ma belle !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-code-deplacement",
+      "pas_avant": "2028-12-05",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_deplacement",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/108-cm1-code-deplacement/eleveai-maths-margo-ra-cm1-code-deplacement-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/108-cm1-code-deplacement/eleveai-maths-margo-ra-cm1-code-deplacement-paysage-miniature.png",
+      "titre": "Le robot du pompier : programmer un déplacement — Ti Margo — épisode 108 · Maths CM1",
+      "accroche": "Mehdi est pompier. Quand un feu est trop dangereux, il envoie son robot ! Il écrit le chemin, case par case, et le robot fonce.\n\nDans cette vidéo :\n• une flèche, une case : en haut, à droite, en bas, à gauche\n• pour aller à la porte, 3 cases à droite et 1 en haut : → → → ↑ ; je ne compte pas la case de départ\n• je teste le code avec mon doigt, flèche après flèche, et je corrige avant d'envoyer le robot\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple\n\n🦎 Épisode 108 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot du pompier"
+        ],
+        [
+          "00:13",
+          "Une flèche, une case"
+        ],
+        [
+          "00:23",
+          "Le code jusqu'à la porte"
+        ],
+        [
+          "00:36",
+          "Tester avec le doigt"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Question 2"
+        ],
+        [
+          "02:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programmer un déplacement",
+        "code",
+        "flèches",
+        "quadrillage",
+        "robot",
+        "pompier",
+        "dalmatien",
+        "caniche",
+        "voiture téléguidée",
+        "demi-tour",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Le feu est 2 cases à droite du robot, et 3 cases plus haut. Quel est le bon code ?",
+          "choix": [
+            "→ → → ↑ ↑",
+            "→ → ↑ ↑ ↑",
+            "← ← ↑ ↑ ↑"
+          ],
+          "reponse": 1,
+          "explication": "2 flèches à droite, 3 flèches en haut : le robot arrive pile devant le feu ! A échange les deux nombres. Et C part du mauvais côté."
+        },
+        {
+          "t": "01:27",
+          "question": "Le robot avance de 5 cases, puis il recule de 2 cases. À combien de cases du départ est-il ?",
+          "choix": [
+            "3",
+            "7",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "Il avance, puis il revient sur ses pas : 5 − 2 = 3 cases ! B compte tout le chemin parcouru : 5 + 2 = 7. Et C oublie qu'il a reculé."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-code-deplacement-short",
+      "pas_avant": "2028-12-05",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-code-deplacement",
+      "fichier": "cm1/maths/ti-margo/108-cm1-code-deplacement/eleveai-maths-margo-ra-cm1-code-deplacement-short.mp4",
+      "miniature": "cm1/maths/ti-margo/108-cm1-code-deplacement/eleveai-maths-margo-ra-cm1-code-deplacement-short-miniature.png",
+      "titre": "La voiture téléguidée : programmer un déplacement — CM1 #Shorts",
+      "accroche": "Ma voiture téléguidée regarde vers la fenêtre. Attention, demi-tour ! Le caniche arrive !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et si elle fait 4 quarts de tour, vers quoi regarde-t-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "programmer un déplacement",
+        "code",
+        "flèches",
+        "quadrillage",
+        "robot",
+        "pompier",
+        "dalmatien",
+        "caniche",
+        "voiture téléguidée",
+        "demi-tour",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Ma voiture téléguidée regarde vers la fenêtre. Attention, demi-tour ! Le caniche arrive ! Ma voiture regarde vers la fenêtre ; la porte est à l'opposé, le canapé sur le côté. Je lui fais faire un demi-tour, puis encore un demi-tour. Vers quoi regarde-t-elle ?",
+          "choix": [
+            "Vers la porte, à l'opposé",
+            "Vers le canapé, sur le côté",
+            "Vers la fenêtre, comme au départ"
+          ],
+          "reponse": 2,
+          "explication": "Deux demi-tours, ça fait un tour complet : elle regarde encore vers la fenêtre ! A n'en fait qu'un seul. Et B, c'est un quart de tour."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-lire-programme",
+      "pas_avant": "2028-12-06",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_programme",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/109-cm1-lire-programme/eleveai-maths-margo-ra-cm1-lire-programme-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/109-cm1-lire-programme/eleveai-maths-margo-ra-cm1-lire-programme-paysage-miniature.png",
+      "titre": "Les dinosaures de la technicienne en robotique : lire des blocs — Ti Margo — épisode 109 · Maths CM1",
+      "accroche": "Louna s'occupe de dinosaures… mécaniques ! Ils bougent, ils rugissent, et ils font peur aux visiteurs. À l'intérieur : un programme fait de blocs emboîtés.\n\nDans cette vidéo :\n• le bloc « quand le drapeau vert est cliqué » lance le programme\n• les blocs s'exécutent ensuite de haut en bas, un par un\n• pour corriger, je relis chaque bloc, j'en change un seul, et je relance\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple\n\n🦎 Épisode 109 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dinosaures de la technicienne en robotique"
+        ],
+        [
+          "00:14",
+          "Le drapeau vert lance tout"
+        ],
+        [
+          "00:26",
+          "Les blocs, de haut en bas"
+        ],
+        [
+          "00:40",
+          "Corriger un seul bloc"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "programme par blocs",
+        "blocs",
+        "drapeau vert",
+        "ordre des blocs",
+        "technicienne en robotique",
+        "dinosaure mécanique",
+        "tricératops",
+        "dragon",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Lequel de ces trois blocs lance le programme ?",
+          "choix": [
+            "Quand le drapeau vert est cliqué",
+            "Avancer de 10 pas",
+            "Jouer le son « Grrr ! »"
+          ],
+          "reponse": 0,
+          "explication": "Le drapeau vert : on clique, et tout démarre ! Avancer et jouer un son, ce sont des actions. Elles attendent que le programme soit lancé."
+        },
+        {
+          "t": "01:29",
+          "question": "Le programme : drapeau vert, lever la tête, jouer le son « Grrr ! », dire « J'ai faim ! ». Que fait le dinosaure juste après le son ?",
+          "choix": [
+            "Il lève la tête",
+            "Il ne fait plus rien",
+            "Il dit « J'ai faim ! »"
+          ],
+          "reponse": 2,
+          "explication": "Je regarde le bloc juste en dessous du son : il dit « J'ai faim ! » Lever la tête, c'était avant. Et le programme n'est pas fini : il reste encore un bloc."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-lire-programme-short",
+      "pas_avant": "2028-12-06",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_programme",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-lire-programme",
+      "fichier": "cm1/maths/ti-margo/109-cm1-lire-programme/eleveai-maths-margo-ra-cm1-lire-programme-short.mp4",
+      "miniature": "cm1/maths/ti-margo/109-cm1-lire-programme/eleveai-maths-margo-ra-cm1-lire-programme-short-miniature.png",
+      "titre": "Le petit dragon : lire des blocs — CM1 #Shorts",
+      "accroche": "J'ai créé un petit dragon sur l'ordinateur. Je clique sur le drapeau vert… Que va-t-il faire ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je veux qu'il dise « Bonjour ! » à la fin. Où dois-je mettre le bloc ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_programme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "programme par blocs",
+        "blocs",
+        "drapeau vert",
+        "ordre des blocs",
+        "technicienne en robotique",
+        "dinosaure mécanique",
+        "tricératops",
+        "dragon",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "J'ai créé un petit dragon sur l'ordinateur. Je clique sur le drapeau vert… Que va-t-il faire ? Le programme du dragon : drapeau vert, devenir rouge, avancer de 10 pas, cracher du feu. Que fait-il en premier ?",
+          "choix": [
+            "Il avance de 10 pas",
+            "Il devient rouge",
+            "Il crache du feu"
+          ],
+          "reponse": 1,
+          "explication": "Le premier bloc sous le drapeau : il devient rouge ! Il avance seulement en deuxième. Et il crache du feu en dernier. Attention à mes moustaches… ah non, je n'en ai pas !"
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-repeter",
+      "pas_avant": "2028-12-07",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_repetition",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/110-cm1-repeter/eleveai-maths-margo-ra-cm1-repeter-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/110-cm1-repeter/eleveai-maths-margo-ra-cm1-repeter-paysage-miniature.png",
+      "titre": "Les jets d'eau du créateur de fontaines : la répétition — Ti Margo — épisode 110 · Maths CM1",
+      "accroche": "Célestin crée des fontaines : il fait danser l'eau, en musique et en lumière ! Son secret ? Un petit bloc très malin : répéter.\n\nDans cette vidéo :\n• au lieu d'écrire 6 fois « jet », j'écris une boucle : répéter 6 fois\n• à chaque tour, je fais tout ce qui est dans la boucle : jet haut, jet bas, 3 fois de suite\n• ce qui est sous la boucle ne se fait qu'une seule fois, à la fin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple\n\n🦎 Épisode 110 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les jets d'eau du créateur de fontaines"
+        ],
+        [
+          "00:13",
+          "Répéter 6 fois : plus court !"
+        ],
+        [
+          "00:25",
+          "Tout refaire à chaque tour"
+        ],
+        [
+          "00:38",
+          "Sous la boucle : une seule fois"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "répéter",
+        "boucle",
+        "répétition",
+        "multiplication",
+        "créateur de fontaines",
+        "fontaine",
+        "jets d'eau",
+        "canetons",
+        "pic-vert",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Le programme : répéter 4 fois « un jet haut, un jet bas ». Combien de jets en tout ?",
+          "choix": [
+            "6",
+            "4",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "Deux jets à chaque tour, 4 tours : 4 × 2 = 8 jets ! A additionne 4 et 2. Et B ne compte qu'un seul jet par tour."
+        },
+        {
+          "t": "01:26",
+          "question": "Le programme : répéter 3 fois « 2 jets bleus ». Puis, sous la boucle, 1 jet doré. Combien de jets en tout ?",
+          "choix": [
+            "7",
+            "9",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "3 × 2 = 6 jets bleus, plus 1 jet doré : 7 ! B répète aussi le jet doré, mais il est en dehors de la boucle. Et C l'oublie."
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-repeter-short",
+      "pas_avant": "2028-12-07",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_repetition",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-repeter",
+      "fichier": "cm1/maths/ti-margo/110-cm1-repeter/eleveai-maths-margo-ra-cm1-repeter-short.mp4",
+      "miniature": "cm1/maths/ti-margo/110-cm1-repeter/eleveai-maths-margo-ra-cm1-repeter-short-miniature.png",
+      "titre": "Le pic-vert : la répétition — CM1 #Shorts",
+      "accroche": "Le pic-vert tape sur mon arbre depuis ce matin. On dirait qu'il suit un programme !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : répéter 5 fois « taper 2 coups ». Combien de coups ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_repetition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "répéter",
+        "boucle",
+        "répétition",
+        "multiplication",
+        "créateur de fontaines",
+        "fontaine",
+        "jets d'eau",
+        "canetons",
+        "pic-vert",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Le pic-vert tape sur mon arbre depuis ce matin. On dirait qu'il suit un programme ! Son programme : répéter 3 fois « taper 4 coups, faire une pause ». Combien de coups en tout ?",
+          "choix": [
+            "7",
+            "12",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "4 coups à chaque tour, 3 tours : 3 × 4 = 12 coups ! A additionne 3 et 4. Et C ne fait qu'un seul tour. Oh, il recommence !"
+        }
+      ],
+      "centres": [
+        "musique",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-algo-defi",
+      "pas_avant": "2028-12-08",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_defi",
+      "type": "longue",
+      "fichier": "cm1/maths/ti-margo/111-cm1-algo-defi/eleveai-maths-margo-ra-cm1-algo-defi-paysage.mp4",
+      "miniature": "cm1/maths/ti-margo/111-cm1-algo-defi/eleveai-maths-margo-ra-cm1-algo-defi-paysage-miniature.png",
+      "titre": "La coccinelle de l'inventeur de jouets : un défi de codage — Ti Margo — épisode 111 · Maths CM1",
+      "accroche": "Edgar invente des jouets. Sa dernière création : une coccinelle que l'on programme avec des boutons ! Mais avant de la vendre, il teste tous les programmes… même les plus bizarres.\n\nDans cette vidéo :\n• quand un programme est long, je note dans un tableau ce qui se passe à chaque tour\n• tourner à droite, c'est un quart de tour : 4 quarts de tour font un tour complet\n• avancer d'une case, reculer d'une case, 5 fois de suite : la coccinelle fait du surplace\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple\n\n🦎 Épisode 111 de Ti Margo d'EleveAI en CM1, série « Le repérage et la programmation ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La coccinelle de l'inventeur de jouets"
+        ],
+        [
+          "00:15",
+          "Un tableau, tour par tour"
+        ],
+        [
+          "00:28",
+          "Quatre quarts de tour"
+        ],
+        [
+          "00:38",
+          "La coccinelle fait du surplace"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi de programmation",
+        "boucle",
+        "quart de tour",
+        "carré",
+        "tableau",
+        "inventeur de jouets",
+        "jouet programmable",
+        "coccinelle",
+        "sauterelles",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "La coccinelle suit ce programme : répéter 2 fois « avancer de 3 cases, reculer de 1 case ». À combien de cases du départ finit-elle ?",
+          "choix": [
+            "5",
+            "4",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "À chaque tour, elle avance de 3 et recule de 1 : 3 − 1 = 2 cases. Deux tours : 2 × 2 = 4 cases ! A ne recule qu'une seule fois : 6 − 1 = 5. Et C compte tout le chemin parcouru : 4 + 4 = 8."
+        },
+        {
+          "t": "01:35",
+          "question": "Edgar veut que la coccinelle trace un carré. Il écrit : répéter 3 fois « avancer de 4 cases, tourner à droite ». Revient-elle au départ ?",
+          "choix": [
+            "Oui, elle revient au départ",
+            "Non, il faut répéter 2 fois",
+            "Non, il faut répéter 4 fois"
+          ],
+          "reponse": 2,
+          "explication": "3 répétitions, 3 côtés : le carré n'est pas fermé ! Il en faut 4, une pour chaque côté. Avec A, il manque un côté. Et avec B, il en manque deux."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-ra-cm1-algo-defi-short",
+      "pas_avant": "2028-12-08",
+      "notionId": "algorithmique",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "microId": "algo_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ra-cm1-algo-defi",
+      "fichier": "cm1/maths/ti-margo/111-cm1-algo-defi/eleveai-maths-margo-ra-cm1-algo-defi-short.mp4",
+      "miniature": "cm1/maths/ti-margo/111-cm1-algo-defi/eleveai-maths-margo-ra-cm1-algo-defi-short-miniature.png",
+      "titre": "La course des sauterelles : un défi de codage — CM1 #Shorts",
+      "accroche": "Grande course de sauterelles ! Chacune suit son programme. Laquelle ira le plus loin ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une rouge répète 4 fois « avancer de 4 cases ». Bat-elle la verte ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=algorithmique&microId=algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cm1",
+      "tags": [
+        "défi de programmation",
+        "boucle",
+        "quart de tour",
+        "carré",
+        "tableau",
+        "inventeur de jouets",
+        "jouet programmable",
+        "coccinelle",
+        "sauterelles",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Grande course de sauterelles ! Chacune suit son programme. Laquelle ira le plus loin ? La verte : répéter 3 fois « avancer de 5 cases ». La jaune : répéter 2 fois « avancer de 6 cases », puis avancer de 2 cases. Laquelle va le plus loin ?",
+          "choix": [
+            "La verte",
+            "La jaune",
+            "Elles arrivent ensemble"
+          ],
+          "reponse": 0,
+          "explication": "La verte : 3 × 5 = 15 cases. La jaune : 2 × 6 = 12, plus 2 : 14. La verte gagne, d'une seule case ! La jaune fait de plus grands sauts, mais moins souvent."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
     }
   ]
 }

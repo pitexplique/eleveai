@@ -14170,5 +14170,290 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ra-cm1-cases-quadrillage-short": {
+    "question": [
+      "Une seule case vide",
+      "dans la boîte"
+    ],
+    "accroche": "LAQUELLE ?",
+    "calcul": [
+      [
+        "C1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "D1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "C2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-lire-coordonnees-short": {
+    "question": [
+      "Le terrier est sur",
+      "l'axe qui monte"
+    ],
+    "accroche": "SES COORDONNÉES ?",
+    "calcul": [
+      [
+        "(3 ; 0) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(0 ; 3) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(3 ; 3) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-placer-point-short": {
+    "question": [
+      "Elle monte de 3, puis",
+      "va de 4 vers la droite"
+    ],
+    "accroche": "OÙ EST L'ŒUF ?",
+    "calcul": [
+      [
+        "(3 ; 4) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(7 ; 0) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(4 ; 3) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-deplacement-short": {
+    "question": [
+      "En (6 ; 4), il recule",
+      "de 3 vers la gauche"
+    ],
+    "accroche": "OÙ EST-IL ?",
+    "calcul": [
+      [
+        "(6 ; 1) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(3 ; 4) ?",
+        "jaune",
+        110
+      ],
+      [
+        "(9 ; 4) ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-reperage-defi-short": {
+    "question": [
+      "Une noisette en D3, une",
+      "en D4, et rien en D5"
+    ],
+    "accroche": "ET LA TROISIÈME ?",
+    "calcul": [
+      [
+        "D2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "C4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "E3 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-instructions-short": {
+    "question": [
+      "Le sandwich du blaireau :",
+      "une étape est mal placée"
+    ],
+    "accroche": "LAQUELLE ?",
+    "calcul": [
+      [
+        "Couper le pain ?",
+        "jaune",
+        85
+      ],
+      [
+        "Manger ?",
+        "jaune",
+        85
+      ],
+      [
+        "Fermer le sandwich ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-si-alors-sinon-short": {
+    "question": [
+      "La mangeoire est",
+      "à moitié pleine"
+    ],
+    "accroche": "QUE FAIT LA MACHINE ?",
+    "calcul": [
+      [
+        "Rien ?",
+        "jaune",
+        85
+      ],
+      [
+        "Elle verse des graines ?",
+        "jaune",
+        85
+      ],
+      [
+        "Elle vide la mangeoire ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-code-deplacement-short": {
+    "question": [
+      "Un demi-tour, puis",
+      "encore un demi-tour"
+    ],
+    "accroche": "VERS QUOI ?",
+    "calcul": [
+      [
+        "Vers la porte, à l'opposé ?",
+        "jaune",
+        85
+      ],
+      [
+        "Vers le canapé, sur le côté ?",
+        "jaune",
+        85
+      ],
+      [
+        "Vers la fenêtre, comme au départ ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-lire-programme-short": {
+    "question": [
+      "Drapeau vert :",
+      "que fait le dragon"
+    ],
+    "accroche": "EN PREMIER ?",
+    "calcul": [
+      [
+        "Il avance de 10 pas ?",
+        "jaune",
+        85
+      ],
+      [
+        "Il devient rouge ?",
+        "jaune",
+        85
+      ],
+      [
+        "Il crache du feu ?",
+        "jaune",
+        85
+      ]
+    ],
+    "margo": [
+      300,
+      1030,
+      450
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-repeter-short": {
+    "question": [
+      "Répéter 3 fois :",
+      "taper 4 coups"
+    ],
+    "accroche": "COMBIEN DE COUPS ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ra-cm1-algo-defi-short": {
+    "question": [
+      "La verte ou la jaune :",
+      "laquelle va"
+    ],
+    "accroche": "LE PLUS LOIN ?",
+    "calcul": [
+      [
+        "La verte ?",
+        "jaune",
+        85
+      ],
+      [
+        "La jaune ?",
+        "jaune",
+        85
+      ],
+      [
+        "Elles arrivent ensemble ?",
+        "jaune",
+        85
+      ]
+    ],
+    "margo": [
+      300,
+      1030,
+      450
+    ],
+    "ceinture": "blanche"
   }
 }
