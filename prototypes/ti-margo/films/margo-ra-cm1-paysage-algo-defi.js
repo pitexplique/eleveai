@@ -88,7 +88,7 @@ FILMS['algo-defi']=function(outils){
   const et=(c,T,t,s,x,y,taille,coul,lueur=0)=>{ if(T<t) return; c.save(); c.font=`800 ${taille}px "Segoe UI"`; const z=Math.min(c.measureText(s).width>250?1.04:1.15,zoom(T,t,.45)), k=z*taille; c.font=`800 ${Math.round(k)}px "Segoe UI"`; const m=c.measureText(s).width/2+k*.4+6; c.restore();
     const [g,d]=[-96,(T>=q1&&T<fin('04b-reponse')+.7)||(T>=q2&&T<fin('05b-reponse')+.7)?536:1149]; etiquetteME(c,s,Math.max(g+m,Math.min(d-m,x)),y,taille,{z,coul,lueur}); }; /* l'étiquette reste dans le cadre, même pendant son rebond ; rebond réduit si elle est longue */
   const ph=(txt,...ts)=>{ const n=txt.split(' ').length; while(ts.length<n) ts.push(ts[ts.length-1]); return phraseE(txt,ts); }; /* autant d'instants que de mots */
-  { const s2=document.createElement('style'); s2.textContent='#titre{font-size:50px!important;white-space:nowrap;} #carte .choix{font-size:50px!important;min-height:80px!important;}'; document.head.append(s2); } /* le titre est long : il tient sur une ligne */
+  { const s2=document.createElement('style'); s2.textContent='#titre{font-size:50px!important;white-space:nowrap;} #carte .choix{font-size:42px!important;min-height:80px!important;}'; document.head.append(s2); } /* le titre est long : il tient sur une ligne */
   const z3=(T,t)=>T>=t?zoom(T,t,.3):0;
   const finTitre=m0('Edgar')-.08, tIn=m0('invente'), tCo=m0('coccinelle'), tBo=m0('boutons'), tTe=m0('teste'), tBi=m0('bizarres');
   const aAs=m1('astuce'), aNo=m1('note'), aTa=m1('tableau'), aT1=m1('Tour',2), aT2=m1('tour',3), aIm=m1('Impossible');
@@ -174,7 +174,7 @@ FILMS['algo-defi']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('4 cases',rQu,mr1('cases',2))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:lettreT('05b-reponse','C')-r2,
       phrase:[ph(`Revient‑elle au${NBSP}départ${NBSP}?`,eRe,mq2('au'))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[['Oui, elle revient au\u00a0départ','oui'],['Non, il faut répéter 2 fois','deux'],['Non, il faut répéter 4 fois','quatre',2]]),
+      choix:choixT(q2,mq2,'05-question',[['Oui, elle revient\u00a0au\u00a0départ','oui'],['Non, il faut répéter 2 fois','deux'],['Non, il faut répéter 4 fois','quatre',2]]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','C'),'C !']],reponse:[ph('il en faut 4',mr2('Il'),mr2('en'),mr2('faut'),gQu)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
