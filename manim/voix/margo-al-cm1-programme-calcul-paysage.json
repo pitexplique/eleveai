@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Amir est parfumeur : avec son nez, il reconnaît des centaines d'odeurs, et il les mélange, goutte après goutte. Pour ne jamais se tromper, il suit un programme.",
+  "01-programme": "Son programme : je prends le nombre de gouttes de rose, je multiplie par trois, puis j'ajoute cinq. J'obtiens les gouttes de citron. Avec six gouttes de rose : six fois trois, dix-huit. Plus cinq, vingt-trois !",
+  "02-ordre": "Et si je change l'ordre ? Six plus cinq, onze. Onze fois trois, trente-trois : trop de citron ! L'ordre des étapes est important.",
+  "03-autre": "Même programme, avec un autre nombre au départ : dix gouttes de rose. Dix fois trois, trente. Plus cinq, trente-cinq gouttes de citron.",
+  "04-question": "Question ! Nouveau programme : je multiplie par quatre, puis j'enlève sept . Je pars de neuf. Quel nombre j'obtiens ? A : vingt-neuf. B : huit. C : trente-six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Neuf fois quatre, trente-six. Moins sept, vingt-neuf ! B change l'ordre : neuf moins sept, puis fois quatre. Et C oublie la dernière étape !",
+  "05-question": "Question ! Oh non, une tache ! Je pars de sept, je multiplie par deux, puis… mystère. Et j'obtiens vingt. Quelle étape est sous la tache ? A : j'ajoute treize. B : j'ajoute six. C : je multiplie par six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Sept fois deux, quatorze. De quatorze à vingt, j'ajoute six ! A part de sept, et oublie de multiplier par deux. Et C obtient quatre-vingt-quatre, beaucoup trop !",
+  "06-appris": "Je suis les étapes dans l'ordre, une par une. J'écris le résultat de chaque étape. Et je fais attention : si je change l'ordre, le résultat change !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

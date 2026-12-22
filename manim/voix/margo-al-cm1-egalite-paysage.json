@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Inès est funambule : elle marche sur un fil, tout en haut du cirque. Pour garder l'équilibre, elle tient une longue perche. Et ses colombes adorent s'y poser !",
+  "01-perche": "À gauche, cinq colombes blanches et trois grises. À droite, six blanches et deux grises. Huit colombes de chaque côté : la perche reste bien droite !",
+  "02-signe": "J'écris : cinq plus trois égale six plus deux. Le signe égal, c'est comme la perche : il veut dire qu'il y a autant des deux côtés.",
+  "03-verifier": "Six fois quatre égale trente moins six : est-ce vrai ? Je calcule chaque côté, l'un après l'autre. Vingt-quatre à gauche, vingt-quatre à droite : l'égalité est vraie !",
+  "04-question": "Question ! Inès avance de quinze pas, puis de neuf, et recule de quatre. Elle écrit : quinze plus neuf égale vingt-quatre moins quatre égale vingt. Est-ce bien écrit ? A : oui, le résultat est vingt. B : non, quinze plus neuf ne vaut pas vingt-quatre moins quatre. C : non, vingt est faux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quinze plus neuf, vingt-quatre. Vingt-quatre moins quatre, vingt. Ce n'est pas pareil : il fallait écrire deux égalités ! A regarde seulement le résultat. Et C se trompe : vingt est juste !",
+  "05-question": "Question ! Huit rangées de cinq spectateurs regardent Inès. Quelle égalité est vraie ? A : huit fois cinq égale quarante plus cinq. B : huit fois cinq égale huit plus cinq. C : huit fois cinq égale cinquante moins dix. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Huit fois cinq, quarante. Cinquante moins dix, quarante aussi ! A écrit le résultat, puis continue : quarante-cinq. Et B remplace la multiplication par une addition : treize !",
+  "06-appris": "Le signe égal veut dire : autant des deux côtés. Pour savoir si une égalité est vraie, je calcule chaque côté. Même nombre ? Elle est vraie !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

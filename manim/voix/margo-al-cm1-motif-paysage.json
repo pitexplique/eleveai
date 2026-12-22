@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Loïc est biologiste marin : il étudie la vie dans la mer. En ce moment, il replante du corail, petit bout par petit bout, pour que les poissons retrouvent une maison.",
+  "01-etapes": "Il plante en étoile. Étape un : quatre coraux. Étape deux : sept . Étape trois : dix.",
+  "02-regle": "Qu'est-ce qui change ? Un corail de plus au bout de chaque branche. Trois branches : trois coraux de plus. Quatre plus trois, sept . Sept plus trois, dix. C'est la règle !",
+  "03-continuer": "Je continue avec la même règle. Étape quatre : dix plus trois, treize coraux. Étape cinq : treize plus trois, seize coraux !",
+  "04-question": "Question ! Loïc pose des plots en carré. Étape un : quatre plots. Étape deux : huit. Étape trois : douze. Combien à l'étape quatre ? A : treize. B : vingt-quatre. C : seize. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un plot de plus sur chacun des quatre côtés : quatre de plus. Douze plus quatre, seize plots ! A n'en ajoute qu'un seul. Et B double !",
+  "05-question": "Question ! Revenons à l'étoile. Étape trois : dix coraux, et trois de plus à chaque étape. Combien à l'étape six ? A : dix-neuf. B : vingt. C : treize. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! J'avance pas à pas . Étape quatre : treize. Étape cinq : seize. Étape six : dix-neuf coraux ! B double dix, mais l'étape six n'est pas le double de l'étape trois. Et C s'arrête à l'étape quatre !",
+  "06-appris": "Je regarde ce qui s'ajoute d'une étape à l'autre : c'est la règle. Je vérifie qu'elle marche à chaque fois. Puis j'avance, pas à pas !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

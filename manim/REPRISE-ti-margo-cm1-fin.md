@@ -95,3 +95,4 @@ Total 8 + 8 + 11 + 11 + 12 + 8 + 11 + 12 + 11 + 8 + 11 = 111. (Premier découpag
 - [x] 21/12 (mères CM1 n° 9, 10 et 11) : LOT 5 (39-50) ENTIER, « Go voix 39-50 » du 21/12, 24 vidéos relues en HD, R2 sans écart (72 fichiers), BRANCHÉ EN LOCAL (5a110320a).
   Reste : le coach 39-50, après « push fait ». Rapports de relecture : `side-session-notes/local_7785aba2…/relecture-hd-*.md`.
   À reprendre pour les lots 6 à 11 : personnage assez loin du bord gauche du tableau pendant les questions (bras coupé), aucun objet qui flotte dans un décor, `etiquettes.js` avant la HD.
+- [x] 22/12 (mère CM1 lots 6 à 11) : LOT 6, « Go voix lot 6 » sans retouche ; socle `margo-al-cm1[-paysage]` (16 JSON, 120 WAV ignorés, instants ; le chargeur lit déjà `films/margo-dessins-cm1-algebre.js`, à créer avec les films), sorties `manim/sorties/margo-al/` (dossier partagé avec le CM2 : filtrer `cm1`). Suite : films 51-58.

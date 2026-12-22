@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Apolline est cochère : elle conduit une calèche tirée par des chevaux. Elle promène les visiteurs dans les allées du château, et brosse ses chevaux chaque soir.",
+  "01-tableau": "Une calèche, deux chevaux. Deux calèches, quatre chevaux. Trois calèches, six chevaux. Et cinq calèches ? Dix chevaux !",
+  "02-regle": "Quelle est la règle ? Le nombre de chevaux, c'est deux fois le nombre de calèches. Elle marche pour chaque colonne du tableau : c'est la bonne !",
+  "03-de-plus": "Autre règle : la jument Étoile a quatre ans de plus que son poulain. Le poulain a un an, Étoile en a cinq. Quand il aura six ans, elle en aura dix : l'écart reste toujours de quatre.",
+  "04-question": "Question ! Deux calèches : douze passagers. Trois : dix-huit. Cinq : trente. Comment passer des calèches aux passagers ? A : on ajoute dix. B : on multiplie par six. C : on ajoute six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Deux fois six, douze. Trois fois six, dix-huit. Cinq fois six, trente ! A marche pour la première colonne seulement : trois plus dix, treize, pas dix-huit. Et C donne huit, pas douze !",
+  "05-question": "Question ! Un cheval porte quatre fers. Le maréchal-ferrant vient de poser trente-six fers neufs. Combien de chevaux a-t-il ferrés ? A : trente-deux. B : cent quarante-quatre. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le nombre de fers, c'est quatre fois le nombre de chevaux. Combien fois quatre, trente-six ? Neuf chevaux ! A enlève seulement les fers d'un cheval. Et B multiplie : plus de chevaux que de fers, impossible !",
+  "06-appris": "Je cherche ce qui relie les deux nombres : fois plus, ou de plus. J'écris la règle avec une phrase. Et je vérifie qu'elle marche pour chaque colonne !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon perroquet répète tout, même un programme de calcul : « Double ! Ajoute quatre ! »",
+  "01-question": "Question ! Je pars de huit. Je prends le double, puis j'ajoute quatre. Quel nombre j'obtiens ? A : seize. B : vingt-quatre. C : vingt. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Le double de huit, seize. Plus quatre, vingt ! A oublie la dernière étape. Et B ajoute quatre d'abord : douze fois deux !",
+  "02-commentaire": "À toi : même programme, avec quinze ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

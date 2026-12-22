@@ -1,0 +1,17 @@
+{
+  "format": "paysage",
+  "voix": "margo-al-cm1-{ep}-paysage",
+  "sons": "public/sons/margo-al-cm1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-al/{num}-cm1-{ep}",
+  "nom": "eleveai-maths-margo-al-cm1-{ep}-paysage",
+  "episodes": {
+    "egalite": "51",
+    "completer-egalite": "52",
+    "nombre-inconnu": "53",
+    "schema-barres": "54",
+    "motif": "55",
+    "relation": "56",
+    "programme-calcul": "57",
+    "algebre-defi": "58"
+  }
+}
