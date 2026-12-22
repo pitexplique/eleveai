@@ -1,5 +1,5 @@
 /* ============================================================
-   Série Ti Margo, problèmes et durées CM1 (lot 7 de la fin du CM1) — PAYSAGE 59 : « Les manchots de la soigneuse d'aquarium » (micro probleme_choisir_operation), 22/12/2026.
+   Série Ti Margo, problèmes et durées CM1 (lot 7 de la fin du CM1) — PAYSAGE 59 : « La soigneuse et ses manchots » (micro probleme_choisir_operation), 22/12/2026.
    Voix (« Go voix lots 7-11 » du 22/12) : manim/voix/margo-pd-cm1-choisir-operation-paysage.json.
    Maëlle, soigneuse d'aquarium. Réunir 45 + 32 = 77 ; écart 53 − 18 = 35 ; groupes 6 × 12 = 72 ; partage 72 ÷ 9 = 8.
    Q1 : 84 poissons, des seaux de 12, combien de seaux ? → A (84 ÷ 12 = 7). Q2 : petit manchot 9 kg, 14 kg de moins que son papa → C (9 + 14 = 23).
@@ -207,7 +207,7 @@ FILMS['choisir-operation']=function(outils){
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];
 
   miniPaysageE(outils,l2+4,'Choisir la bonne<br>opération');
-  return { clips,FIN,titre:"Les manchots de la soigneuse d'aquarium",ceinture:0,finTitre,groupes,finClip:'07-abonne',
+  return { clips,FIN,titre:"La soigneuse et ses manchots",ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,l1,l2,l3,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
