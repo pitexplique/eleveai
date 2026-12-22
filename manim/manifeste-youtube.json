@@ -174024,6 +174024,143 @@
       ]
     },
     {
+      "id": "margo-gs-temps-ordre",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_ordre",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-paysage-miniature.png",
+      "titre": "Les crêpes de la crêpière : d'abord, ensuite, enfin — Ti Margo — épisode 48 · Maths grande section",
+      "accroche": "Maëlle est crêpière : elle fait sauter les crêpes. Avec Ti Margo, on dit ce qui se passe d'abord, ensuite, et enfin.\n\nDans cette vidéo :\n• pour raconter dans l'ordre\n• je dis : d'abord, ensuite, et enfin\n\n⏸ 2 questions-pauses : l'enfant raconte l'histoire dans sa tête, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_ordre&display=simple\n\n🦎 Épisode 48 de Ti Margo d'EleveAI en grande section, série « Le temps ».",
+      "chapitres": [
+        [
+          "00:00",
+          "Les crêpes de la crêpière"
+        ],
+        [
+          "00:16",
+          "La recette, dans l'ordre"
+        ],
+        [
+          "00:31",
+          "Plier avant de cuire ?"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "d'abord, ensuite, enfin",
+        "raconter dans l'ordre",
+        "chronologie",
+        "temps",
+        "crêpière",
+        "crêpes",
+        "tournesol",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Ti Margo fait une crêpe tout seul. Par quoi commence-t-il : l'assiette où l'on plie la crêpe, le bol où l'on mélange la pâte, ou la plaque où la crêpe cuit ?",
+          "choix": [
+            "l'assiette",
+            "le bol",
+            "la plaque"
+          ],
+          "reponse": 1,
+          "explication": "D'abord, je mélange la pâte dans le bol. Ensuite, la crêpe cuit sur la plaque. Et enfin, elle va dans l'assiette. Sans pâte, pas de crêpe !"
+        },
+        {
+          "t": "01:25",
+          "question": "Miam, Ti Margo mange sa crêpe ! La bande jaune montre : la crêpe croquée, l'assiette vide, la crêpe entière. La bleue : l'assiette vide, la crêpe entière, la crêpe croquée. La verte : la crêpe entière, la crêpe croquée, l'assiette vide. Quelle bande raconte l'histoire dans le bon ordre ?",
+          "choix": [
+            "la bande jaune",
+            "la bande bleue",
+            "la bande verte"
+          ],
+          "reponse": 2,
+          "explication": "D'abord, la crêpe est entière. Ensuite, je croque dedans. Et enfin, l'assiette est vide ! Dans la jaune et dans la bleue, la crêpe revient toute seule dans l'assiette. J'aimerais bien !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-gs-temps-ordre-short",
+      "notionId": "temps",
+      "classe": "gs",
+      "ceinture": "blanche",
+      "serie": "Maths grande section",
+      "microId": "gs_temps_ordre",
+      "type": "short",
+      "renvoie_vers": "margo-gs-temps-ordre",
+      "fichier": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-short.mp4",
+      "miniature": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-short-miniature.png",
+      "titre": "Le tournesol : que se passe-t-il entre les deux ? — grande section #Shorts",
+      "accroche": "Regarde ces fleurs géantes : ce sont des tournesols ! Et tout commence avec une petite graine.\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture blanche.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_ordre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "d'abord, ensuite, enfin",
+        "raconter dans l'ordre",
+        "chronologie",
+        "temps",
+        "crêpière",
+        "crêpes",
+        "tournesol",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture blanche",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "D'abord, je plante la graine. Et enfin, il y a une grande fleur. Mais qu'est-ce qui se passe entre les deux ?",
+          "choix": [
+            "la petite pousse",
+            "la graine dans ma main",
+            "la fleur fanée"
+          ],
+          "reponse": 0,
+          "explication": "D'abord, la graine est dans la terre. Ensuite, une petite pousse sort. Enfin, la fleur s'ouvre ! La graine dans ma main, c'était avant de la planter. Et la fleur fanée, c'est après, à la fin de l'été."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "meteo-climat"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",

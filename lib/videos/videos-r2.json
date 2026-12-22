@@ -32217,5 +32217,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=algebre&microId=algebre_defi&display=simple"
+ },
+ "margo-gs-temps-ordre": {
+  "fichier": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-paysage.mp4",
+  "poster": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-paysage-miniature.vignette.webp",
+  "titre": "Les crêpes de la crêpière : d'abord, ensuite, enfin — Ti Margo — épisode 48 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_ordre&display=simple"
+ },
+ "margo-gs-temps-ordre-short": {
+  "fichier": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-short.mp4",
+  "poster": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/48-gs-temps-ordre/eleveai-maths-margo-gs-temps-ordre-short-miniature.vignette.webp",
+  "titre": "Le tournesol : que se passe-t-il entre les deux ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=temps&microId=gs_temps_ordre&display=simple"
  }
 }
