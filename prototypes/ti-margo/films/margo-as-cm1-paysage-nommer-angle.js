@@ -205,7 +205,7 @@ FILMS['nommer-angle']=function(outils){
   const choixT=(q,m,clip,l)=>l.map(([s,w,k=1],i)=>[s,lettreT(clip,'ABC'[i])-q,m(w,k)-q]);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:lettreT('04b-reponse','B')-r1,
-      phrase:[ph(`Quel point est le sommet${NBSP}?`,dQu,mq1('point'),mq1('est'),mq1('le'),dSo)],pause:pause1,
+      phrase:[ph(`Quel point est le${NBSP}sommet${NBSP}?`,dQu,mq1('point'),mq1('est'),mq1('le'))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['Le point T','point',2],['Le point M','point',3],['Le point S','point',4]]),
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph(`le sommet${NBSP}: M`,mr1('Le'),mr1('sommet'),eM)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
