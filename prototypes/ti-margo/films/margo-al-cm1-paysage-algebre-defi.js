@@ -43,9 +43,10 @@ function craneAl58P(c,x,yBas,s){ c.save(); c.translate(x,yBas); c.scale(s,s); c.
   c.fillStyle='#7a5c3a'; c.beginPath(); c.ellipse(-70,-100,34,26,0,0,7); c.fill(); c.beginPath(); c.ellipse(30,-110,20,30,0,0,7); c.fill();
   c.fillStyle='#fff'; c.strokeStyle='#8a6d3b'; c.lineWidth=3; for(let i=0;i<8;i++){ c.beginPath(); c.moveTo(60+i*18,-42); c.lineTo(68+i*18,-14); c.lineTo(76+i*18,-42); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
 /* La BALANCE à deux plateaux, à l'équilibre : (x, y) le fléau, w ; renvoie les centres des plateaux [[xg, y], [xd, y]] */
-function balanceAl58P(c,x,y,w,h=230,dp=90,pl=.2,vert=0){ c.save(); c.strokeStyle='#adb5bd'; c.fillStyle='#868e96'; c.lineWidth=12; c.lineCap='round'; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+h); c.stroke(); c.beginPath(); c.roundRect(x-80,y+h,160,22,8); c.fill();
-  c.lineWidth=10; c.beginPath(); c.moveTo(x-w/2,y); c.lineTo(x+w/2,y); c.stroke(); c.fillStyle='#fab005'; c.beginPath(); c.arc(x,y,14,0,7); c.fill();
-  const P=[]; for(const sx of [-1,1]){ const px=x+sx*w/2, py=y+dp; c.strokeStyle='#ced4da'; c.lineWidth=3; c.beginPath(); c.moveTo(px,y); if(vert){ c.lineWidth=4; c.moveTo(px-w*pl+4,y); c.lineTo(px+w*pl-4,y); c.moveTo(px-w*pl+4,y); c.lineTo(px-w*pl+4,py); c.moveTo(px+w*pl-4,y); c.lineTo(px+w*pl-4,py); } else { c.lineTo(px-w*(pl-.02),py); c.moveTo(px,y); c.lineTo(px+w*(pl-.02),py); } c.stroke();
+function balanceAl58P(c,x,y,w,h=230,dp=90,pl=.2,vert=0,inc=0){ c.save(); c.strokeStyle='#adb5bd'; c.fillStyle='#868e96'; c.lineWidth=12; c.lineCap='round'; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+h); c.stroke(); c.beginPath(); c.roundRect(x-80,y+h,160,22,8); c.fill();
+  const cs=Math.cos(inc), sn=Math.sin(inc); /* inc > 0 : le fléau penche à GAUCHE */
+  c.lineWidth=10; c.beginPath(); c.moveTo(x-w/2*cs,y+w/2*sn); c.lineTo(x+w/2*cs,y-w/2*sn); c.stroke(); c.fillStyle='#fab005'; c.beginPath(); c.arc(x,y,14,0,7); c.fill();
+  const P=[]; for(const sx of [-1,1]){ const px=x+sx*w/2*cs, ey=y-sx*w/2*sn, py=ey+dp; c.strokeStyle='#ced4da'; c.lineWidth=3; c.beginPath(); c.moveTo(px,ey); if(vert){ c.lineWidth=4; c.moveTo(px-w*pl+4,ey); c.lineTo(px+w*pl-4,ey); c.moveTo(px-w*pl+4,ey); c.lineTo(px-w*pl+4,py); c.moveTo(px+w*pl-4,ey); c.lineTo(px+w*pl-4,py); } else { c.lineTo(px-w*(pl-.02),py); c.moveTo(px,ey); c.lineTo(px+w*(pl-.02),py); } c.stroke();
     c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.moveTo(px-w*pl,py); c.lineTo(px+w*pl,py); c.quadraticCurveTo(px,py+40,px-w*pl,py); c.fill(); c.stroke(); P.push([px,py]); } c.restore(); return P; }
 /* Un SAC, ou un POIDS, ou un MARTEAU, avec son étiquette : (x, yBas) */
 function sacAl58P(c,x,yBas,w,txt,{alpha=1,coul='#c9a26b'}={}){ if(alpha<=0) return; c.save(); c.globalAlpha=alpha; c.fillStyle=coul; c.strokeStyle='#5c3d1e'; c.lineWidth=3; c.beginPath(); c.moveTo(x-w*.4,yBas); c.quadraticCurveTo(x-w*.55,yBas-w*.6,x-w*.18,yBas-w*.8); c.lineTo(x+w*.18,yBas-w*.8); c.quadraticCurveTo(x+w*.55,yBas-w*.6,x+w*.4,yBas); c.closePath(); c.fill(); c.stroke();
@@ -129,7 +130,7 @@ FILMS['algebre-defi']=function(outils){
       ligneTA(c,T,520,430,[['50',tEn3],['−',tEn3+.2,J],['10',t10b],['=',t40-.05],['40',t40]],90); ligneTA(c,T,520,540,[['40',t2b-.4],['÷',t2b-.2,J],['2',t2b],['=',t20-.05],['20',t20,OK]],90);
       ligneTA(c,T,520,650,[['20',t30b-.5],['+',t30b-.35,J],['10',t30b-.2],['=',t30b-.05],['30',t30b,OK]],90); }
     else if(T>=l2){ /* la balance : 3 os + 6 kg = 30 kg */
-      const P=balanceAl58P(c,520,110,700,240,200,.25); for(let i=0;i<3;i++){ const ox=P[0][0]-80+i*44; osAl58P(c,ox,P[0][1]-42,76,Math.PI/2,{z:zoom(T,tTr+i*.1,.25)}); if(T>=tTr+.3) ecrire(c,T>=t8?'8':'?',ox,P[0][1]+52,48,T>=t8?CRAIE.ok:'#ffd43b'); }
+      const inc=T<tTr?0:.11*Math.min(1,(T-tTr)/.6)*(T<t30?1:1-Math.min(1,(T-t30)/.8)), P=balanceAl58P(c,520,110,700,240,200,.25,0,inc); for(let i=0;i<3;i++){ const ox=P[0][0]-80+i*44; osAl58P(c,ox,P[0][1]-42,76,Math.PI/2,{z:zoom(T,tTr+i*.1,.25)}); if(T>=tTr+.3) ecrire(c,T>=t8?'8':'?',ox,P[0][1]+52,48,T>=t8?CRAIE.ok:'#ffd43b'); }
       if(T>=tSac) sacAl58P(c,P[0][0]+72,P[0][1]-2,80,T>=t6?'6 kg':'',{alpha:T>=tEn?1-Math.min(1,(T-tEn)/.6):1}); poidsAl58P(c,P[1][0],P[1][1]-4,140,T>=t24?'24 kg':'30 kg',zoom(T,t30,.3));
       ligneTA(c,T,520,480,[['30',tEn],['−',tEn+.2,J],['6',tEn+.4],['=',t24-.05],['24',t24]],100); ligneTA(c,T,520,610,[['24',tPa],['÷',t3o-.15,J],['3',t3o],['=',t8-.05],['8',t8,OK]],100); }
     else if(T>=l1){ /* ? × 5 + 3 = 48 ; on remonte */

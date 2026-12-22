@@ -133,9 +133,12 @@ FILMS['motif']=function(outils){
       et(c,T,t16R+.5,'16 plots',205,500,56,VERT);
       piegeTA(c,T,'A',-54,592,['12 + 1'],R1('A'),tAj,tSeul+.4,{taille:58}); piegeTA(c,T,'B',-54,682,['12 × 2'],R1('B'),tDbl,tDbl+.5,{taille:58}); }
     else if(T>=q1){ /* les plots en carré : 4, 8, 12, ? */
-      if(T>=tE1Q) carreAl55P(c,T,40,78,62,2,20,{tP:t4Q}); if(T>=tE2Q) carreAl55P(c,T,40,225,62,3,20,{tP:t8Q}); if(T>=tE3Q) carreAl55P(c,T,40,438,62,4,20,{tP:t12Q});
-      ligneTA(c,T,180,78,[['étape',tE1Q],['1',t1Q],[':',t4Q-.1],['4',t4Q,J]],62,{maxW:320,align:'left'}); ligneTA(c,T,180,225,[['étape',tE2Q],['2',t2Q],[':',t8Q-.1],['8',t8Q,J]],62,{maxW:320,align:'left'});
-      ligneTA(c,T,180,438,[['étape',tE3Q],['3',t3Q],[':',t12Q-.1],['12',t12Q,J]],62,{maxW:320,align:'left'}); ligneTA(c,T,180,640,[['étape',tE4Q],['4',t4Qb],[':',t4Qb+.2],['?',t4Qb+.3,J]],78,{maxW:320,align:'left'});
+      /* chaque étape dans SON cadre, d'une couleur à elle : les trois carrés ne se fondent plus en une tour */
+      const cadre=(t,y,d,col)=>{ if(T<t) return; c.save(); c.globalAlpha=Math.min(1,(T-t)/.3); c.fillStyle='rgba(255,255,255,.07)'; c.strokeStyle=col; c.lineWidth=5; c.beginPath(); c.roundRect(40-d/2,y-d/2,d,d,20); c.fill(); c.stroke(); c.restore(); };
+      cadre(tE1Q,85,104,'#74c0fc'); cadre(tE2Q,238,150,'#b197fc'); cadre(tE3Q,444,196,'#63e6be');
+      if(T>=tE1Q) carreAl55P(c,T,40,85,46,2,16,{tP:t4Q}); if(T>=tE2Q) carreAl55P(c,T,40,238,46,3,16,{tP:t8Q}); if(T>=tE3Q) carreAl55P(c,T,40,444,46,4,16,{tP:t12Q});
+      ligneTA(c,T,180,85,[['étape',tE1Q],['1',t1Q],[':',t4Q-.1],['4',t4Q,J]],62,{maxW:320,align:'left'}); ligneTA(c,T,180,238,[['étape',tE2Q],['2',t2Q],[':',t8Q-.1],['8',t8Q,J]],62,{maxW:320,align:'left'});
+      ligneTA(c,T,180,444,[['étape',tE3Q],['3',t3Q],[':',t12Q-.1],['12',t12Q,J]],62,{maxW:320,align:'left'}); ligneTA(c,T,180,640,[['étape',tE4Q],['4',t4Qb],[':',t4Qb+.2],['?',t4Qb+.3,J]],78,{maxW:320,align:'left'});
       loicAl55P(c,40,1000,.8); }
     else if(T>=l3){ /* étape 4 : 13 ; étape 5 : 16 ; l'étoile grandit */
       et(c,T,tMe,'la règle : + 3',230,72,58,ROSE);
