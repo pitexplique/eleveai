@@ -119,7 +119,7 @@ FILMS['repeter']=function(outils){
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:lettreT('01b-reponse','B')-r,
-    phrase:[ph(`Combien de coups en tout${NBSP}?`,qCo,mq('de'),mq('coups',2),mq('en'),mq('tout'))],pause:pauseQ,
+    phrase:[ph(`Combien de coups en${NBSP}tout${NBSP}?`,qCo,mq('de'),mq('coups',2),mq('en'))],pause:pauseQ,
     choix:[['7','sept'],['12','douze'],['4','quatre',2]].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','B'),'B !']],reponse:[ph('12 coups',rDz,mr('coups',2))],suite:[] };
   poserMiniature(outils,q+9,'Combien<br>de coups ?',ardoiseMini([['Répéter 3 fois :','#ffd43b'],['taper 4 coups,'],['faire une pause']],560,310));
