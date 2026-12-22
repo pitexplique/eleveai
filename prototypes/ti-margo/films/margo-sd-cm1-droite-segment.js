@@ -85,7 +85,7 @@ function jardinSd77(c){ const g=c.createLinearGradient(0,0,0,300); g.addColorSto
 /* LA COUPE DU SOL : ciel, herbe, terre ; yS = la surface */
 function coupeSd77(c,yS){ c.fillStyle='#a5d8ff'; c.fillRect(-50,-50,1160,yS+50); c.fillStyle='#69db7c'; c.fillRect(-50,yS-14,1160,24);
   c.fillStyle='#8a5a2b'; c.fillRect(-50,yS+10,1160,800); c.fillStyle='#7a4e24'; for(let i=0;i<40;i++){ const x=(i*157)%1100, y=yS+40+(i*83)%(700-yS); c.beginPath(); c.ellipse(x,y,14,8,0,0,7); c.fill(); }
-  c.fillStyle='#adb5bd'; for(let i=0;i<10;i++){ const x=(i*211+40)%1080, y=yS+60+(i*137)%(660-yS); c.beginPath(); c.ellipse(x,y,9,6,0,0,7); c.fill(); } }
+  c.fillStyle='#adb5bd'; for(let i=0;i<10;i++){ if(i===4) continue; const x=(i*211+40)%1080, y=yS+60+(i*137)%(660-yS); c.beginPath(); c.ellipse(x,y,9,6,0,0,7); c.fill(); } }
 /* LE TUNNEL bien droit : de P à Q (horizontal), hauteur h, BOUCHÉ à chaque bout (bouts arrondis) ; lueur éclaire le tunnel */
 function tunnelSd77(c,P,Q,h,lueur=0){ c.save(); if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.roundRect(P[0]-h/2-14,P[1]-h/2-14,Q[0]-P[0]+h+28,h+28,h/2+14); c.fill(); }
   c.fillStyle='#3b2314'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; c.beginPath(); c.roundRect(P[0]-h/2,P[1]-h/2,Q[0]-P[0]+h,h,h/2); c.fill(); c.stroke(); c.restore(); }
@@ -142,7 +142,7 @@ FILMS['droite-segment']=function(outils){
       margoSd77(c,110,700,.82,{coiffe:'chapeau'}); }
     else if(T>=r){ /* un début, une fin : deux bouts, un segment */
       coupeSd77(c,170); c.fillStyle='#1f3b2c'; c.fillRect(-50,385,1160,400); c.fillStyle='#5c3a1e'; c.fillRect(-50,379,1160,8); /* sous la coupe : l'ardoise, pour lire les pièges */
-      puitsSd77(c,UA[0]+34,UA[1]-60,172,46,76); puitsSd77(c,UB[0]-34,UB[1]-60,172,46,76); tunnelSd77(c,[UA[0]+60,UA[1]],[UB[0]-60,UB[1]],120,0); taupeSd77(c,520,UB[1]+8,1,T);
+      puitsSd77(c,UA[0]+34,UA[1]-60,172,46,64); puitsSd77(c,UB[0]-34,UB[1]-60,172,46,64); tunnelSd77(c,[UA[0]+60,UA[1]],[UB[0]-60,UB[1]],120,0); taupeSd77(c,520,UB[1]+8,1,T);
       pointRD(c,UA[0],UA[1],{nom:'A',coul:'#ffd43b',coulNom:'#ffd43b',cote:[-3.2,0],taille:56,lueur:cl(T,rDe,2.2)}); pointRD(c,UB[0],UB[1],{nom:'B',coul:'#ffd43b',coulNom:'#ffd43b',cote:[3.2,0],taille:56,lueur:cl(T,rFi,2.2)});
       et(c,T,rBo,'deux bouts',528,447,62,VERT);
       bandeauSd77(c,T,[['un segment',rSeg],[' ',rSeg],['[AB]',rSeg,'#ffd43b']],96);
