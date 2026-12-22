@@ -152,10 +152,10 @@ FILMS['perpendiculaires']=function(outils){
       filSd79P(c,F.rA,F.rB,'#e03131',T>=fMo&&T<fQu?lu(T,fMo):0); filSd79P(c,F.bA,F.bB,'#1c7ed6',lu(T,fQu)); }
     else if(T>=rep1){ /* l'équerre penchée rentre : angle droit */
       const S=[240,235];
-      barreSd79P(c,S,30,170); barreSd79P(c,S,120,170);
+      barreSd79P(c,S,30,152); barreSd79P(c,S,120,152);
       codeFA(c,S,[S[0]+dirSd79P(30)[0]*80,S[1]+dirSd79P(30)[1]*80],[S[0]+dirSd79P(120)[0]*80,S[1]+dirSd79P(120)[1]*80],{t:38,lueur:(T<eMo?lu(T,eCa):0)+(T>=eAn?lu(T,eAn):0)}); /* 30° et 120° : produit scalaire nul */
       if(T>=eMo){ const u=1-easeSd79P(lu(T,eMo,.75)), [bx,by]=dirSd79P(75); equerreFA(c,S[0]+bx*120*u,S[1]+by*120*u,{a:30,sens:1,L1:185,L2:135,lueurCoin:lu(T,eDr),alpha:T>=eA?.55:1}); }
-      et(c,T,ePe,'perpendiculaires',250,405,52,VERT);
+      et(c,T,ePe,'perpendiculaires',250,418,52,VERT);
       piegeTA(c,T,'A',-54,515,['penchées ?','l’angle seul compte'],eA,eCo,eAn+.3,{taille:46,maxW:480});
       piegeTA(c,T,'B',-54,655,['pas verticales ?','l’angle seul compte'],eB,eCo,eAn+.3,{taille:46,maxW:480}); }
     else if(T>=q1){ /* deux barres penchées, un petit carré au croisement */
