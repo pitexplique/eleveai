@@ -78,7 +78,7 @@ FILMS['quadrilateres']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:62px!important;min-height:92px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:92px;} #carte .q{font-size:44px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
@@ -167,7 +167,7 @@ FILMS['quadrilateres']=function(outils){
       tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','C'),'C !']],reponse:[ph(`quatre angles droits${NBSP}: rectangle`,mr1('Quatre'),mr1('angles'),mr1('droits'),eRe)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
       phrase:[ph(`Qu’est-ce que c’est${NBSP}?`,fQu,mq2('que'),mq2("c'est"))],pause:pause2,
-      choix:choixT(q2,mq2,'05-question',[['Un quadrilatère quelconque','quadrilatère'],['Un losange','losange'],['Un rectangle','rectangle']]),
+      choix:choixT(q2,mq2,'05-question',[['Un\u00a0quadrilatère quelconque','quadrilatère'],['Un losange','losange'],['Un rectangle','rectangle']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','A'),'A !']],reponse:[ph(`tous différents${NBSP}: quelconque`,mr2('tous'),gDi,gQc)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,ph('Ce que tu as appris',ap+.05))];

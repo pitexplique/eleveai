@@ -131,7 +131,7 @@ FILMS['cercle']=function(outils){
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:lettreT('01b-reponse','C')-r,
-    phrase:[ph(`Combien mesure son rayon${NBSP}?`,qCo,mq('mesure'),mq('son'),mq('rayon'))],pause:pauseQ,
+    phrase:[ph(`Combien mesure son${NBSP}rayon${NBSP}?`,qCo,mq('mesure'),mq('son'))],pause:pauseQ,
     choix:[[`60${NBSP}cm`,'soixante',2],[`120${NBSP}cm`,'cent'],[`30${NBSP}cm`,'trente']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
     tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`la moitié${NBSP}: 30${NBSP}cm`,mr('la'),rMo,rTr)],suite:[] };
   poserMiniature(outils,q+5,'Le béluga<br>et les bulles',ardoiseMini([['diamètre : 60 cm','#ffd43b'],['rayon ?']],560,310));

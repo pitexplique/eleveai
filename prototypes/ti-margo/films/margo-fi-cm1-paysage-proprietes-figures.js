@@ -79,7 +79,7 @@ FILMS['proprietes-figures']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:62px!important;min-height:92px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:54px!important;min-height:92px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #pause{font-size:40px!important;}'; document.head.append(css);
 
   const [m0,m1,m2,m3,mq1,mr1,mq2,mr2,mA]=K.slice(0,9).map(M);
   const B=CRAIE.blanc, J=CRAIE.jaune, OK=CRAIE.ok, RG='#ff8787', BLEU='#1c7ed6', VERT='#2b8a3e', ROSE='#c2255c', ORANGE='#e67700';
@@ -164,10 +164,10 @@ FILMS['proprietes-figures']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:lettreT('04b-reponse','B')-r1,
       phrase:[ph(`Quelle phrase est toujours vraie${NBSP}?`,dQu,mq1('phrase'),Math.max(mq1('phrase')+.15,mq1('est')),mq1('toujours'),mq1('vraie'))],pause:pause1,
-      choix:choixT(q1,mq1,'04-question',[['Ses 4 côtés sont égaux','côtés'],['Il a 4 angles droits','angles'],['Il a un seul angle droit','seul']]),
-      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('toujours 4 angles droits',mr1('toujours'),eQu,mr1('angles'),eDr)],suite:[] },
+      choix:choixT(q1,mq1,'04-question',[['Ses 4 côtés sont égaux','côtés'],['Il a 4 angles\u00a0droits','angles'],['Il a un seul angle droit','seul']]),
+      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','B'),'B !']],reponse:[ph('toujours 4\u00a0angles\u00a0droits',mr1('toujours'),eQu)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:lettreT('05b-reponse','A')-r2,
-      phrase:[ph(`Quelle longueur de doré${NBSP}?`,fQu,mq2('longueur'),mq2('de',2),mq2('doré',2))],pause:pause2,
+      phrase:[ph(`Quelle longueur de${NBSP}doré${NBSP}?`,fQu,mq2('longueur'),mq2('de',2))],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`12${NBSP}cm`,'douze'],[`3${NBSP}cm`,'trois',2],[`6${NBSP}cm`,'six']]),
       tete:[[r2+.1,'Réponse '],[lettreT('05b-reponse','A'),'A !']],reponse:[ph(`4 × 3 = 12${NBSP}cm`,gQu,gFo,gTr,gDz,gDz)],suite:[] }
   ];

@@ -156,7 +156,7 @@ FILMS['cercle']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:lettreT('04b-reponse','A')-r1,
       phrase:[ph(`Comment s’appelle‑t‑il${NBSP}?`,dCo,mq1("s'appelle-t-il"))],pause:pause1,
       choix:choixT(q1,mq1,'04-question',[['Un rayon','rayon'],['Un diamètre','diamètre'],['Le centre','centre',2]]),
-      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph(`du centre au bord${NBSP}: un rayon`,mr1('Du'),eCe,mr1("jusqu'au"),eBo,mr1('un'),eRa)],suite:[] },
+      tete:[[r1+.1,'Réponse '],[lettreT('04b-reponse','A'),'A !']],reponse:[ph(`du centre au bord${NBSP}: un${NBSP}rayon`,mr1('Du'),eCe,mr1("jusqu'au"),eBo,mr1('un'))],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:lettreT('05b-reponse','B')-r2,
       phrase:[ph(`Combien mesure son diamètre${NBSP}?`,fCo,mq2('mesure',2),mq2('son'),fDi)],pause:pause2,
       choix:choixT(q2,mq2,'05-question',[[`10${NBSP}cm`,'dix'],[`40${NBSP}cm`,'quarante'],[`20${NBSP}cm`,'vingt',2]]),

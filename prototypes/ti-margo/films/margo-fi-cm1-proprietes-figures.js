@@ -122,9 +122,9 @@ FILMS['proprietes-figures']=function(outils){
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
   const question={ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:lettreT('01b-reponse','C')-r,
-    phrase:[ph(`Quel est son nom le plus précis${NBSP}?`,qNo,Math.max(qNo+.15,mq('est')),mq('son'),mq('nom'),mq('le'),mq('plus'),mq('précis'))],pause:pauseQ,
+    phrase:[ph(`Quel est son nom le${NBSP}plus${NBSP}précis${NBSP}?`,qNo,Math.max(qNo+.15,mq('est')),mq('son'),mq('nom'),mq('le'))],pause:pauseQ,
     choix:[['Un rectangle','rectangle'],['Un triangle','triangle'],['Un carré','carré']].map(([s,w,k=1],i)=>[s,lettreT('01-question','ABC'[i])-q,mq(w,k)-q]),
-    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`un carré, posé sur la pointe`,mr('un'),rCa,mr('posé'),mr('sur'),mr('la'),rPo)],suite:[] };
+    tete:[[r+.1,'Réponse '],[lettreT('01b-reponse','C'),'C !']],reponse:[ph(`un carré, posé${NBSP}sur${NBSP}la${NBSP}pointe`,mr('un'),rCa,mr('posé'))],suite:[] };
   poserMiniature(outils,q+4.5,'Attention,<br>émeus !',ardoiseMini([['4 côtés égaux','#ffd43b'],['4 angles droits','#ffd43b'],['son nom ?']],560,310));
   return { clips,FIN,titre:"Attention, émeus !",ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
