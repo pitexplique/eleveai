@@ -87,7 +87,7 @@ FILMS['temps-ordre']=function(outils){
     if(miettes>.01){ c.save(); c.globalAlpha*=Math.min(1,miettes); c.fillStyle='#d08a3c'; for(const [x,y,r] of [[-40,10,6],[-12,30,4],[26,-14,5],[50,22,7],[-62,-12,4],[8,6,3],[70,-4,4]]){ c.beginPath(); c.ellipse(x,y,r,r*.7,0,0,7); c.fill(); } c.restore(); }
     if(crepe>.01){ c.save(); c.globalAlpha*=Math.min(1,crepe); c.scale(1,.55); const A=2*PI-PI*pli, th=PI/2+.42*pli, R=150, ox=-Math.cos(th)*R*.42*pli, oy=6-Math.sin(th)*R*.42*pli, a0=th-A/2, a1=th+A/2;
       const sect=d=>{ if(A<2*PI-.01) d.moveTo(ox+Math.cos(a1)*R,oy+Math.sin(a1)*R); d.arc(ox,oy,R,a0,a1); d.closePath(); };
-      const BQ=[...Array(bouchees)].map((_,b)=>{ const a=th+(b-(bouchees-1)/2)*.66; return [ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12)]; }), RB=60;
+      const BQ=[...Array(bouchees)].map((_,b)=>{ const a=th+(b-(bouchees-1)/2)*.8; return [ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12)]; }), RB=60;
       if(bouchees){ c.beginPath(); c.rect(-1000,-1000,2000,2000); for(const [bx,by] of BQ){ c.moveTo(bx+RB,by); c.arc(bx,by,RB,0,2*PI); } c.clip('evenodd'); }
       c.save(); c.translate(0,16); forme(c,'#c97b2c',null,0,sect); c.restore();
       c.save(); c.beginPath(); sect(c); c.clip(); const g=c.createRadialGradient(ox,oy+R*.3,10,ox,oy,R); g.addColorStop(0,'#f7c766'); g.addColorStop(1,'#e9a443'); c.fillStyle=g; c.fillRect(-300,-300,600,600);
@@ -96,7 +96,7 @@ FILMS['temps-ordre']=function(outils){
               c.restore(); forme(c,null,'#b5651d',5,sect); c.restore();
       if(bouchees&&crepe>.01){ c.save(); c.globalAlpha*=Math.min(1,crepe); c.scale(1,.55); const A=2*PI-PI*pli, th=PI/2+.42*pli, R=150, ox=-Math.cos(th)*R*.42*pli, oy=6-Math.sin(th)*R*.42*pli, a0=th-A/2, a1=th+A/2;
         c.beginPath(); if(A<2*PI-.01) c.moveTo(ox+Math.cos(a1)*R,oy+Math.sin(a1)*R); c.arc(ox,oy,R,a0,a1); c.closePath(); c.clip();
-        for(let b=0;b<bouchees;b++){ const a=th+(b-(bouchees-1)/2)*.66; forme(c,null,'#b5651d',6,ell(ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12),60)); } c.restore(); } }
+        for(let b=0;b<bouchees;b++){ const a=th+(b-(bouchees-1)/2)*.8; forme(c,null,'#b5651d',6,ell(ox+Math.cos(a)*(R+12),oy+Math.sin(a)*(R+12),60)); } c.restore(); } }
     c.restore(); }
 
   /* ---------- un panneau (une grande image) : son milieu (cx, cy), son échelle s ; quoi = 'bol', 'plaque', 'assiette' ; o = l'état du dessin ---------- */
