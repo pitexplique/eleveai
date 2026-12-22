@@ -117,12 +117,12 @@ FILMS['temps-ordre']=function(outils){
   function doigtCR(c,T,L,cadre){ if(T<L[0][0]||T>L[L.length-1][0]) return; const [x,y,a]=kf(T,L); doigtGF(c,x,y,1,a,{qui:'margo',cadre}); }
 
   /* ---------- la crêperie : un mur chaud, des fanions, une fenêtre, le carrelage ; le comptoir (plaque, bol) ---------- */
-  function creperieCR(c,meubles=true){ let g=c.createLinearGradient(0,0,0,800); g.addColorStop(0,'#fde7c4'); g.addColorStop(1,'#f8d9a8'); c.fillStyle=g; c.fillRect(0,0,1920,800);
+  function creperieCR(c,meubles=true,fenetre=true){ let g=c.createLinearGradient(0,0,0,800); g.addColorStop(0,'#fde7c4'); g.addColorStop(1,'#f8d9a8'); c.fillStyle=g; c.fillRect(0,0,1920,800);
     c.fillStyle='#e3a76b'; c.fillRect(0,560,1920,240); c.strokeStyle='#b97a45'; c.lineWidth=4; for(let x=0;x<1920;x+=64){ c.beginPath(); c.moveTo(x,566); c.lineTo(x,800); c.stroke(); } c.fillStyle='#a8673a'; c.fillRect(0,552,1920,16);
     /* les fanions bleus et blancs */ c.strokeStyle='#6c4a2a'; c.lineWidth=4; c.beginPath(); c.moveTo(0,40); c.quadraticCurveTo(960,140,1920,40); c.stroke();
     for(let k=0;k<20;k++){ const x=40+k*96, u=x/1920, yy=40+200*u*(1-u); forme(c,k%2?'#ffffff':'#1c7ed6',k%2?'#adb5bd':'#0b4a8f',3,d=>{ d.moveTo(x-30,yy); d.lineTo(x+30,yy); d.lineTo(x,yy+56); d.closePath(); }); }
-    /* la fenêtre aux volets bleus */ forme(c,'#1c7ed6','#0b4a8f',5,boite(1530,180,70,300,6)); forme(c,'#1c7ed6','#0b4a8f',5,boite(1820,180,70,300,6)); g=c.createLinearGradient(0,180,0,480); g.addColorStop(0,'#bfe3ff'); g.addColorStop(1,'#e7f5ff'); forme(c,g,'#8a5530',10,boite(1604,180,212,300,6));
-    c.strokeStyle='#8a5530'; c.lineWidth=8; c.beginPath(); c.moveTo(1710,180); c.lineTo(1710,480); c.moveTo(1604,330); c.lineTo(1816,330); c.stroke(); forme(c,'#8a5530',null,0,boite(1590,476,240,18,4));
+    if(fenetre){ /* la fenêtre aux volets bleus */ forme(c,'#1c7ed6','#0b4a8f',5,boite(1530,180,70,300,6)); forme(c,'#1c7ed6','#0b4a8f',5,boite(1820,180,70,300,6)); g=c.createLinearGradient(0,180,0,480); g.addColorStop(0,'#bfe3ff'); g.addColorStop(1,'#e7f5ff'); forme(c,g,'#8a5530',10,boite(1604,180,212,300,6)); }
+    if(fenetre){ c.strokeStyle='#8a5530'; c.lineWidth=8; c.beginPath(); c.moveTo(1710,180); c.lineTo(1710,480); c.moveTo(1604,330); c.lineTo(1816,330); c.stroke(); forme(c,'#8a5530',null,0,boite(1590,476,240,18,4)); }
     /* le carrelage */ g=c.createLinearGradient(0,800,0,1080); g.addColorStop(0,'#e2cba5'); g.addColorStop(1,'#f0e0c2'); c.fillStyle=g; c.fillRect(0,800,1920,280); c.strokeStyle='rgba(140,100,60,.35)'; c.lineWidth=4; for(const y of [846,910,990]){ c.beginPath(); c.moveTo(0,y); c.lineTo(1920,y); c.stroke(); } for(let k=-12;k<=12;k++){ c.beginPath(); c.moveTo(960+k*110,800); c.lineTo(960+k*190,1080); c.stroke(); }
     if(!meubles) return;
     /* l'étagère aux bols */ forme(c,'#8a5530','#5c3317',4,boite(160,300,420,18,4)); for(const [x,k] of [[230,'#3b8ef0'],[330,'#e03131'],[430,'#ffd43b'],[520,'#40c057']]){ forme(c,'#fffaf0','#8a5a2b',4,d=>{ d.moveTo(x-38,262); d.quadraticCurveTo(x-36,300,x,300); d.quadraticCurveTo(x+36,300,x+38,262); d.closePath(); }); c.strokeStyle=k; c.lineWidth=7; c.beginPath(); c.moveTo(x-34,280); c.quadraticCurveTo(x,292,x+34,280); c.stroke(); }
@@ -271,7 +271,7 @@ FILMS['temps-ordre']=function(outils){
   const chauffe=document.createElement('div'); chauffe.style.cssText='position:fixed;left:-900px;top:0;'; chauffe.innerHTML=[...C1,...C2].join(''); document.body.append(chauffe);
   const questions=[question({qc:'03-question',rc:'03b-reponse',bonne:1,choix:C1.map((s,i)=>[s,cq1[i]])}),question({qc:'04-question',rc:'04b-reponse',bonne:2,finR:finR2,choix:C2.map((s,i)=>[s,cq2[i]])})];
   /* la miniature : les trois images en désordre, et une question */
-  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.6,.6); creperieCR(c,false); c.restore();
+  const cv=document.createElement('canvas'); cv.width=1000; cv.height=560; { const c=cv.getContext('2d'); c.beginPath(); c.roundRect(0,0,1000,560,36); c.clip(); c.save(); c.scale(.6,.6); creperieCR(c,false,false); c.restore();
     [['assiette',170],['plaque',500],['bol',830]].forEach(([k,x],i)=>{ c.save(); c.translate(x,300); c.rotate([-.06,.04,-.03][i]); panneauCR(c,0,0,.6,k,0,PLEIN[k],{}); c.restore(); }); demandeCT(c,500,62,52,1); }
   miniPaysageGS(outils,s1+.5,`Dans quel ordre${NBSP}?<div style="margin-top:22px;line-height:0"><svg width="1000" height="560" viewBox="0 0 1000 560"><image href="${cv.toDataURL('image/png')}" width="1000" height="560"/></svg></div>`);
   return { clips,FIN,titre:'Les crêpes de la crêpière',ceinture:0,finTitre,groupes:[],finClip:K.dernier,cuts:[s1,s2,q1,r1,q2,r2,finR2,ap,f],question:questions[0],questions,
