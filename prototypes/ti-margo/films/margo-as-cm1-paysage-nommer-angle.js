@@ -151,7 +151,7 @@ FILMS['nommer-angle']=function(outils){
   const eMi=mr1('milieu'), eM=mr1('M'), eT=mr1('T'), eS=mr1('S'), eCo=mr1('côtés');
   const fP=mq2('P'), fUn=mq2("l'un"), fB=mq2('B'), fAu=mq2("l'autre"), fE=mq2('E'), fCo=mq2('Comment');
   const gSo=mr2('sommet'), gP=mr2('P'), gMi=mr2('milieu'), gB=mr2('B'), gP2=mr2('P',2), gE=mr2('E'), gCh=mr2('choix'), gLe=mr2('lettre'), gMi2=mr2('milieu',2), gCh2=mr2('choix',2), gLe2=mr2('lettre',2), gSs=mr2('sommets');
-  const tA1=mA('Je'), tA2=mA('Le'), tA3=mA('Et'), tA4=mA('deux'), rep1=mr1('Le')-.12, rep2=mr2('Le')-.12;
+  const tA1=mA('Je'), tA2=mA('Le'), tA3=mA('Et',2), tA4=mA('deux'), rep1=mr1('Le')-.12, rep2=mr2('Le')-.12;
   /* les figures */
   const F1=[[170,520],[620,170],[940,560]], F2=[[160,600],[520,390],[860,640]], FQ=[[95,330],[385,130],[415,440]], FR=[[80,300],[370,150],[400,400]], FM=[[70,330],[390,170],[410,440]];
   function dessiner(T){ const c=tab.c; tab.effacer();

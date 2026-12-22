@@ -103,7 +103,7 @@ FILMS['aigu-droit-obtus']=function(outils){
   const rep1=mr1("L'angle")-.12, cCa=mr1('caché'), cPe=mr1('petit'), cAi=mr1('aigu'), cOb=mr1('obtus'), cDep=mr1('dépasserait'), cDr=mr1('droit',2), cPile=mr1('pile');
   const dTr=mq2('transat'), dDe=mq2('dépasse'), dFe=mq2('feuille'), dQu=mq2('Quel');
   const rep2=mr2('dépasse')-.12, eDe=mr2('dépasse'), eGr=mr2('grand'), eOb=mr2('obtus'), eAi=mr2('aigu'), eCa=mr2('caché'), eDr=mr2('droit',2), ePile=mr2('pile');
-  const tA1=mA('Aigu'), tA2=mA('Droit'), tA3=mA('Obtus');
+  const tA1=mA('Aigu'), tA2=mA('Droit',2), tA3=mA('Obtus');
   /* le dossier de l'accroche : s'incline, se redresse pour manger, se couche pour dormir */
   const dosAcc=T=>T<tInc?100:T<tMa?100+15*eaAs84P((T-tInc)/.8):T<tDor?115-25*eaAs84P((T-tMa)/.6):90+55*eaAs84P((T-tDor)/.8);
   function dessiner(T){ const c=tab.c; tab.effacer();
