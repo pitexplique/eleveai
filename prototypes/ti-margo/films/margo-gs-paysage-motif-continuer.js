@@ -231,7 +231,7 @@ FILMS['motif-continuer']=function(outils){
     c.globalAlpha=1; c.fillStyle='rgba(255,255,255,.35)'; for(const [d,w] of [[-80,40],[-20,16]]){ c.beginPath(); c.moveTo(mx+d,my+260); c.lineTo(mx+d+w,my+260); c.lineTo(mx+d+w+150,my-260); c.lineTo(mx+d+150,my-260); c.closePath(); c.fill(); } c.restore(); }
 
   /* ---------- Ti Margo ---------- */
-  const TM={droite:{x:1610,sol:1010,ech:182,ry:-.05},cache:{x:-1500,sol:1010,ech:182,ry:0},miroir:{x:1105,sol:1012,ech:220,ry:.3,cou:.05},appris:{x:232,sol:1005,ech:178,ry:.12,cou:0,cl:.42,ch:.72,cr:.14}};
+  const TM={droite:{x:1610,sol:1010,ech:182,ry:-.05},cache:{x:-1500,sol:1010,ech:182,ry:0},miroir:{x:1105,sol:1012,ech:220,ry:.3,cou:.05},appris:{x:236,sol:1005,ech:178,ry:.12,cou:0,cl:.42,ch:.72,cr:.14}};
   const plein=T=>T>=f||T>=tFinQ&&T<ap?TM.miroir:T>=ap?TM.appris:T>=s1?TM.cache:TM.droite;
   function dessiner(T){ T_=T; const c=K.fond; av.clearRect(0,0,LARGEUR,HAUTEUR); toileAV.style.display=window.MINI?'none':'block';
     if(T>=f||(T>=tFinQ&&T<ap)){ atelier(c,T,{miroir:true}); refletTM(c,T); colTM(av,TM.miroir,T); }
