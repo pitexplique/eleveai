@@ -53,12 +53,12 @@ function planAs85P(c,S,P,Q,noms,{u1=1,u2=1,zs=[1,1,1],arc=0,lS=0,gS=1,lC=0,t=58,
     c.strokeStyle='#495057'; c.lineWidth=11; c.beginPath(); c.moveTo(S[0],S[1]); c.lineTo(E[0],E[1]); c.stroke(); c.strokeStyle='#e9ecef'; c.lineWidth=6; c.stroke(); c.restore(); }
   if(arc>0) angleFA(c,S,deg(P),deg(Q),{L:1,lw:1,coul:'#e9ecef',arc,r:r*3.6,coulArc:'#ffd43b',sommet:false});
   const u=un(S,P), v=un(S,Q), b=un([0,0],[u[0]+v[0],u[1]+v[1]]), d=r+t*.62;
-  const dS=r*2.3+t*.42; const pos=[[S[0]-b[0]*dS,S[1]-b[1]*dS],[P[0]+u[0]*d,P[1]+u[1]*d],[Q[0]+v[0]*d,Q[1]+v[1]*d]];
+  const dS=r*2.3+t*.62+12; const pos=[[S[0]-b[0]*dS,S[1]-b[1]*dS],[P[0]+u[0]*d,P[1]+u[1]*d],[Q[0]+v[0]*d,Q[1]+v[1]*d]];
   [S,P,Q].forEach((p,i)=>{ const z=zs[i]; if(!(z>0)) return; const k=Math.min(1.08,z);
     if(i===0&&lS>0) halo_FA(c,p[0],p[1],r*2.3,lS);
     c.save(); c.translate(p[0],p[1]); c.scale(k,k); c.fillStyle=BOISAs85P; c.strokeStyle=BOISFAs85P; c.lineWidth=4; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke(); c.lineWidth=2.5;
     for(const dx of [-r*.45,0,r*.45]){ const h=Math.sqrt(r*r-dx*dx)-3; c.beginPath(); c.moveTo(dx,-h); c.lineTo(dx,h); c.stroke(); } c.restore();
-    ecrire(c,noms[i],pos[i][0],pos[i][1],t*k*(i===0?gS:1),i===0&&gS>1?CRAIE.jaune:CRAIE.blanc); });
+    ecrire(c,noms[i],pos[i][0],pos[i][1],t*k*(i===0?gS:1),i===0&&gS>1?CRAIE.jaune:'#74c0fc'); });
   return pos; }
 /* Le DOIGT qui suit le chemin : le bout en (x, y), la main en haut à droite */
 function doigtAs85P(c,x,y,s=1){ c.save(); c.translate(x,y); c.rotate(.5); c.scale(s,s); c.fillStyle='#f1c27d'; c.strokeStyle='#8a5a2b'; c.lineWidth=3;
@@ -103,21 +103,21 @@ function pontAs85P(c,x0,x1,y,sag){ const Y=x=>y+sag*(1-((2*(x-x0)/(x1-x0))-1)**2
   c.strokeStyle='#e9c46a'; c.lineWidth=5; c.beginPath(); for(let x=x0;x<=x1;x+=10){ x===x0?c.moveTo(x,Y(x)-92):c.lineTo(x,Y(x)-92); } c.stroke();
   for(let x=x0+17;x<x1-8;x+=34){ c.strokeStyle='#e9c46a'; c.lineWidth=3; c.beginPath(); c.moveTo(x,Y(x)-92); c.lineTo(x,Y(x)); c.stroke(); c.fillStyle='#a0522d'; c.strokeStyle='#5c3612'; c.lineWidth=2; c.beginPath(); c.roundRect(x-13,Y(x)-4,26,12,3); c.fill(); c.stroke(); }
   c.restore(); }
-/* La PANCARTE d'une plateforme, suspendue : (x, y) le centre, sa lettre */
-function pancarteAs85P(c,x,y,l,z){ if(!(z>0)) return; const k=Math.min(1.08,z); c.save(); c.translate(x,y); c.scale(k,k); c.strokeStyle='#e9c46a'; c.lineWidth=3; c.beginPath(); c.moveTo(-18,-38); c.lineTo(-18,-60); c.moveTo(18,-38); c.lineTo(18,-60); c.stroke();
+/* La PANCARTE d'une plateforme, plantée sur les planches : (x, y) le centre, sa lettre ; le poteau descend de 64 px */
+function pancarteAs85P(c,x,y,l,z){ if(!(z>0)) return; const k=Math.min(1.08,z); c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle=BOISFAs85P; c.fillRect(-5,30,10,34);
   c.fillStyle='#fff3bf'; c.strokeStyle=BOISFAs85P; c.lineWidth=4; c.beginPath(); c.roundRect(-36,-38,72,72,10); c.fill(); c.stroke(); ecrire(c,l,0,0,52,'#212529'); c.restore(); }
 /* La FORÊT de l'accroche : arbres, plateformes, pont de singe, tyrolienne, Salomé qui accroche le câble, l'écureuil qui court dessus */
 function foretAs85P(c,T,tL){ c.fillStyle='#d0ebff'; c.fillRect(-140,-60,1340,860);
   c.fillStyle='#a9d18e'; for(let i=0;i<15;i++){ c.beginPath(); c.arc(-130+i*92,330+((i*37)%70),95,0,7); c.fill(); } c.fillRect(-140,340,1340,320);
   c.fillStyle='#8cbf72'; for(let i=0;i<12;i++) c.fillRect(-90+i*108,280+((i*53)%60),16,380);
-  arbreAs85P(c,560,46,600,{clair:true}); c.fillStyle='#5c940d'; c.fillRect(-140,640,1340,200); c.fillStyle='#74b816'; for(let i=0;i<16;i++){ c.beginPath(); c.ellipse(-110+i*85,648,40,14,0,0,7); c.fill(); }
-  plateformeAs85P(c,480,640,588,560); pontAs85P(c,300,812,446,46); arbreAs85P(c,110,74,640); arbreAs85P(c,950,74,640); plateformeAs85P(c,40,300,440,110); plateformeAs85P(c,812,1030,440,950);
-  const yC=x=>150+(x-140)*90/850; c.save(); c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(140,yC(140)); c.lineTo(990,yC(990)); c.stroke(); c.strokeStyle='#dee2e6'; c.lineWidth=3; c.stroke(); c.restore();
-  const s=.56, xs=210; salomeAs85P(c,xs,440,s,{brasD:[[84,-382],[110,-470]]});
-  const xm=xs+110*s, ym=440-470*s; c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(xs+2,440-196*s); c.quadraticCurveTo(xs+60,440-300*s,xm,yC(xm)+4); c.stroke();
-  c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.ellipse(xm,(ym+yC(xm))/2,8,13,0,0,7); c.stroke(); c.restore();
-  const xe=610+230*Math.sin(T*.8), se=Math.cos(T*.8)>=0?1:-1; ecureuilAs85P(c,xe,yC(xe)-3,.85,{sens:se,pas:Math.sin(T*16),a:Math.atan(90/850)});
-  pancarteAs85P(c,250,505,'L',tL[0]); pancarteAs85P(c,560,655,'R',tL[1]); pancarteAs85P(c,900,505,'G',tL[2]); }
+  arbreAs85P(c,720,46,600,{clair:true}); c.fillStyle='#5c940d'; c.fillRect(-140,640,1340,200); c.fillStyle='#74b816'; for(let i=0;i<16;i++){ c.beginPath(); c.ellipse(-110+i*85,648,40,14,0,0,7); c.fill(); }
+  plateformeAs85P(c,640,800,210,720); pontAs85P(c,300,812,446,46); arbreAs85P(c,110,74,640); arbreAs85P(c,950,74,640); plateformeAs85P(c,20,300,440,110); plateformeAs85P(c,812,1030,440,950);
+  /* la tyrolienne va de la plateforme L à la plateforme R (en haut), le pont de singe de L à G : comme sur le plan */
+  const x0=175, y0=330, x1=648, y1=212, yC=x=>y0+(x-x0)*(y1-y0)/(x1-x0); c.save(); c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.strokeStyle='#dee2e6'; c.lineWidth=3; c.stroke(); c.restore();
+  const s=.56, xs=66; salomeAs85P(c,xs,440,s,{brasD:[[90,-300],[98,-232]]});
+  c.save(); c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.moveTo(xs+4,440-196*s); c.quadraticCurveTo(xs+60,440-150*s,x0,y0+6); c.stroke(); c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.ellipse(x0,y0+4,8,12,0,0,7); c.stroke(); c.restore();
+  const xe=400+140*Math.sin(T*.8), se=Math.cos(T*.8)>=0?1:-1; ecureuilAs85P(c,xe,yC(xe)-3,.75,{sens:se,pas:Math.sin(T*16),a:Math.atan((y1-y0)/(x1-x0))});
+  pancarteAs85P(c,250,376,'L',tL[0]); pancarteAs85P(c,770,146,'R',tL[1]); pancarteAs85P(c,1000,376,'G',tL[2]); }
 /* Le CARNET de Salomé, ouvert : (x, y) le coin, w, h */
 function carnetAs85P(c,x,y,w,h){ c.save(); c.fillStyle='#fff9db'; c.strokeStyle='#e9c46a'; c.lineWidth=4; c.beginPath(); c.roundRect(x,y,w,h,14); c.fill(); c.stroke(); c.strokeStyle='#a5d8ff'; c.lineWidth=2; for(let yy=y+78;yy<y+h-20;yy+=64){ c.beginPath(); c.moveTo(x+14,yy); c.lineTo(x+w-14,yy); c.stroke(); }
   c.strokeStyle='#ff8787'; c.beginPath(); c.moveTo(x+52,y+12); c.lineTo(x+52,y+h-12); c.stroke(); c.strokeStyle='#868e96'; c.lineWidth=5; for(let xx=x+40;xx<x+w-20;xx+=46){ c.beginPath(); c.arc(xx,y,11,Math.PI*.9,Math.PI*2.1); c.stroke(); } c.restore(); }
@@ -165,8 +165,8 @@ FILMS['nommer-angle']=function(outils){
       const [S,Bp,E]=FR; nomAs85P(c,'BPE',215,96,100,{z:[z3(T,gB),z3(T,gP2),z3(T,gE)],chap:(T-gE-.1)/.4,coulMil:J,mil:T>=gP2?1.22:1});
       planAs85P(c,S,Bp,E,['P','B','E'],{lS:T>=gP?1:0,gS:T>=gP?1.25:1});
       const d=routeAs85P(T,[[gB-.3,Bp],[gP2,S],[gE,E]],gE+1.2); if(d) doigtAs85P(c,d[0],d[1],.8);
-      et(c,T,gMi,'le sommet au milieu',215,500,52,VERT,1);
-      piegeChapAs85P(c,T,'B',-54,585,'PBE','B au milieu',gCh,gLe,gMi2+.3); piegeChapAs85P(c,T,'C',-54,680,'BEP','E au milieu',gCh2,gLe2,gSs+.3); }
+      et(c,T,gMi,'le sommet au milieu',215,490,52,VERT,1);
+      piegeChapAs85P(c,T,'B',-54,594,'PBE','B au milieu',gCh,gLe,gMi2+.3); piegeChapAs85P(c,T,'C',-54,684,'BEP','E au milieu',gCh2,gLe2,gSs+.3); }
     else if(T>=q2){ /* deux câbles partent de P */
       const [S,Bp,E]=FQ; planAs85P(c,S,Bp,E,['P','B','E'],{u1:(T-fUn)/.6,u2:(T-fAu)/.5,zs:[z3(T,fP),z3(T,fB),z3(T,fE)]});
       salomeAs85P(c,30,715,.45); et(c,T,fCo,`le nom${NBSP}: ?`,330,620,56,ORANGE); }

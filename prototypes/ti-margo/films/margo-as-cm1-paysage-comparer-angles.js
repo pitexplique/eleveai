@@ -41,13 +41,15 @@ function eventailAs86P(c,S,a1,a2,L,{papier=['#4dabf7','#339af0'],l1=0,l2=0}={}){
   c.strokeStyle='#6b3f1d'; c.lineWidth=12; for(const a of [a1,a2]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(radAs86P(a))*L,y+Math.sin(radAs86P(a))*L); c.stroke(); }
   c.strokeStyle='#c08a4a'; c.lineWidth=6; for(const a of [a1,a2]){ c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(radAs86P(a))*(L-3),y+Math.sin(radAs86P(a))*(L-3)); c.stroke(); }
   c.fillStyle='#adb5bd'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.arc(x,y,11,0,7); c.fill(); c.stroke(); c.restore(); }
-/* Le CALQUE : une feuille transparente en éventail, et l'angle décalqué (deux côtés roses), sommet en S, côtés vers a1 et a2, longs de L ;
-   lc1, lc2 = lueur d'un côté ; z = apparition */
-function calqueAs86P(c,S,a1,a2,L,{z=1,lc1=0,lc2=0,lS=0}={}){ if(!(z>0)) return; const [x,y]=S; c.save(); c.globalAlpha=Math.min(1,z); c.lineCap='round';
-  c.fillStyle='rgba(255,255,255,.26)'; c.strokeStyle='rgba(255,255,255,.75)'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.arc(x,y,L+34,radAs86P(a1-9),radAs86P(a2+9),true); c.closePath(); c.fill(); c.stroke();
-  for(const [a,l] of [[a1,lc1],[a2,lc2]]){ if(l>0){ c.strokeStyle=`rgba(255,212,59,${.7*Math.min(1,l)})`; c.lineWidth=24; c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(radAs86P(a))*L,y+Math.sin(radAs86P(a))*L); c.stroke(); }
-    c.strokeStyle='#f783ac'; c.lineWidth=7; c.beginPath(); c.moveTo(x,y); c.lineTo(x+Math.cos(radAs86P(a))*L,y+Math.sin(radAs86P(a))*L); c.stroke(); }
-  if(lS>0) halo_FA(c,x,y,34,lS); c.fillStyle='#f783ac'; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); c.restore(); }
+/* Le CALQUE : une feuille transparente bordée EXACTEMENT par l'angle décalqué (un secteur de sommet S, de a1 à a2, de rayon L) ;
+   ses deux côtés tracés dans la couleur de l'éventail décalqué (coul), liserés de blanc ; lc1, lc2 = lueur d'un côté ; z = apparition */
+function calqueAs86P(c,S,a1,a2,L,{z=1,lc1=0,lc2=0,lS=0,coul='#1c7ed6'}={}){ if(!(z>0)) return; const [x,y]=S; c.save(); c.globalAlpha=Math.min(1,z); c.lineCap='round';
+  c.fillStyle='rgba(255,255,255,.3)'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,L,radAs86P(a1),radAs86P(a2),true); c.closePath(); c.fill();
+  c.strokeStyle='rgba(255,255,255,.7)'; c.lineWidth=3; c.beginPath(); c.arc(x,y,L,radAs86P(a1),radAs86P(a2),true); c.stroke();
+  for(const [a,l] of [[a1,lc1],[a2,lc2]]){ const ex=x+Math.cos(radAs86P(a))*L, ey=y+Math.sin(radAs86P(a))*L;
+    if(l>0){ c.strokeStyle=`rgba(255,212,59,${.7*Math.min(1,l)})`; c.lineWidth=24; c.beginPath(); c.moveTo(x,y); c.lineTo(ex,ey); c.stroke(); }
+    c.strokeStyle='#fff'; c.lineWidth=11; c.beginPath(); c.moveTo(x,y); c.lineTo(ex,ey); c.stroke(); c.strokeStyle=coul; c.lineWidth=6; c.stroke(); }
+  if(lS>0) halo_FA(c,x,y,22,lS); c.fillStyle=coul; c.beginPath(); c.arc(x,y,9,0,7); c.fill(); c.restore(); }
 /* Le petit arc ORANGE de ce qui DÉPASSE : entre a et b degrés, au rayon r */
 function depasseAs86P(c,S,a,b,r,u){ if(!(u>0)) return; const f=Math.min(1,u); c.save(); c.fillStyle='rgba(255,146,43,.45)'; c.beginPath(); c.moveTo(S[0],S[1]); c.arc(S[0],S[1],r,radAs86P(a),radAs86P(a+(b-a)*f),b>a); c.closePath(); c.fill();
   c.strokeStyle='#ff922b'; c.lineWidth=7; c.beginPath(); c.arc(S[0],S[1],r,radAs86P(a),radAs86P(a+(b-a)*f),b>a); c.stroke(); c.restore(); }
@@ -120,18 +122,18 @@ FILMS['comparer-angles']=function(outils){
       apprisAs86P(c,T,1,-30,200,['je regarde l’ouverture'],tA1,{taille:62,coul:'#74c0fc'});
       apprisAs86P(c,T,2,-30,360,['j’oublie la longueur des côtés'],tA2,{taille:62,coul:'#ffd43b'});
       apprisAs86P(c,T,3,-30,520,['je vérifie avec un calque'],tA3,{taille:62});
-      if(T>=tA3+.4){ const z=Math.min(1,zoom(T,tA3+.4,.35)); eventailAs86P(c,[930,650],60,120,170*z,{papier:PB}); calqueAs86P(c,[930,650],60,120,150*z,{}); } }
+      if(T>=tA3+.4){ const z=Math.min(1,zoom(T,tA3+.4,.35)); eventailAs86P(c,[930,650],60,120,170*z,{papier:PB}); calqueAs86P(c,[930,650],60,120,150*z,{coul:'#1c7ed6'}); } }
     else if(T>=rep2){ /* même ouverture : le calque de l'ancien angle tombe pile */
-      const S=[230,362]; eventailAs86P(c,S,60,120,330,{papier:['#69db7c','#40c057']});
-      const f=douxAs86P((T-gBo+.2)/.9); calqueAs86P(c,[S[0],lerpAs86P(200,S[1],f)],60,120,210,{z:zoom(T,gBo-.2,.3),lS:f>=1?1:0});
-      et(c,T,gMe,'même ouverture',215,418,56,VERT,1);
-      piegeTA(c,T,'A',-54,537,['plus longues,','pas plus ouvertes'],gDes,gLo,gPa+.3,{taille:50}); piegeTA(c,T,'C',-54,655,['l’ouverture','n’a pas bougé'],gEt,gRe,gNo+.3,{taille:50}); }
+      const S=[230,350]; eventailAs86P(c,S,60,120,330,{papier:['#69db7c','#40c057']});
+      const f=douxAs86P((T-gBo+.2)/.9); calqueAs86P(c,[S[0],lerpAs86P(200,S[1],f)],60,120,210,{z:zoom(T,gBo-.2,.3),lS:f>=1?1:0,coul:'#2b8a3e'});
+      et(c,T,gMe,'même ouverture',215,425,56,VERT,1);
+      piegeTA(c,T,'A',-54,532,['plus longues,','pas plus ouvertes'],gDes,gLo,gPa+.3,{taille:50}); piegeTA(c,T,'C',-54,662,['l’ouverture','n’a pas bougé'],gEt,gRe,gNo+.3,{taille:50}); }
     else if(T>=q2){ /* les lames s'allongent, l'ouverture ne bouge pas */
       const L=lerpAs86P(210,330,douxAs86P((T-fLo)/1.1)); eventailAs86P(c,[260,600],60,120,L,{papier:['#69db7c','#40c057']});
       ugoAs86P(c,-20,715,.42,{brasD:[[90,-300],[60,-250]]}); et(c,T,fDe,'l’angle devient… ?',215,60,56,ORANGE); }
     else if(T>=rep1){ /* le calque du petit éventail dépasse sur le grand */
       const SP=[60,190], SG=[360,330]; eventailAs86P(c,SP,20,160,110,{papier:['#ffd43b','#fab005']}); eventailAs86P(c,SG,70,110,280,{papier:['#9775fa','#7950f2']});
-      const f=douxAs86P((T-rAn+.1)/1); if(T>=rAn-.1){ const S=[lerpAs86P(SP[0],SG[0],f),lerpAs86P(SP[1],SG[1],f)], d=50*f; calqueAs86P(c,S,20+d,160+d,lerpAs86P(115,200,f),{z:zoom(T,rAn-.1,.3)}); if(f>=1) depasseAs86P(c,SG,110,210,130,(T-rAn-.9)/.5); }
+      const f=douxAs86P((T-rAn+.1)/1); if(T>=rAn-.1){ const S=[lerpAs86P(SP[0],SG[0],f),lerpAs86P(SP[1],SG[1],f)], d=50*f; calqueAs86P(c,S,20+d,160+d,lerpAs86P(115,200,f),{z:zoom(T,rAn-.1,.3),coul:'#f08c00'}); if(f>=1) depasseAs86P(c,SG,110,210,130,(T-rAn-.9)/.5); }
       if(T<rAn-.1) et(c,T,rOu,'plus ouvert',90,255,54,VERT,1);
       piegeTA(c,T,'B',-54,560,['de longues lames,','mais fermées'],rB,rLo,rOuv+.3,{taille:50}); piegeTA(c,T,'C',-54,680,['le calque dépasse'],rEt,rCa,rDe+.4,{taille:50,maxW:470}); }
     else if(T>=q1){ /* un petit éventail grand ouvert, un grand éventail à peine ouvert */
@@ -149,7 +151,7 @@ FILMS['comparer-angles']=function(outils){
     else if(T>=l1){ /* l'éventail s'ouvre : la première et la dernière lame */
       const o=lerpAs86P(40,130,douxAs86P((T-aPl)/1.6)), S=[520,640]; eventailAs86P(c,S,90-o/2,90+o/2,420,{l1:T>=aPr?1:0,l2:T>=aDe?1:0});
       angleFA(c,S,90-o/2,90+o/2,{L:1,lw:1,coul:'#ffd43b',arc:1,r:110,coulArc:'#ffd43b',sommet:false});
-      if(T>=aPr) et(c,T,aPr,'la première lame',T<aDe?820:860,560,52,BLEU); if(T>=aDe) et(c,T,aDe,'la dernière',180,560,52,BLEU);
+      if(T>=aPr) et(c,T,aPr,'la première lame',880,668,52,BLEU); if(T>=aDe) et(c,T,aDe,'la dernière lame',160,668,52,BLEU);
       et(c,T,aGr,'plus ouvert, plus grand angle',520,70,56,VERT,1); }
     else { /* l'accroche : l'atelier d'éventails */
       atelierAs86P(c,T); et(c,T,finTitre+.08,'Ugo',150,640,58,BLEU);

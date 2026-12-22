@@ -65,7 +65,7 @@ function margoPlongeeAs85(c,x,yBas,s){ margoAs85(c,x,yBas,s,{}); c.save(); c.tra
    bords avant bombés, bords arrière creusés ; cornes céphaliques en avant de K ; taches blanches aux épaules ; queue fine derrière D */
 function mantaAs85(c,K,N,D,O,{queue=150}={}){ const mil=(A,B,d)=>{ const mx=(A[0]+B[0])/2, my=(A[1]+B[1])/2, dx=B[0]-A[0], dy=B[1]-A[1], n=Math.hypot(dx,dy); return [mx+dy/n*d,my-dx/n*d]; };
   c.save(); c.lineJoin='round'; c.lineCap='round';
-  c.strokeStyle='#0b1a2e'; c.lineWidth=5; c.beginPath(); c.moveTo(D[0],D[1]); c.quadraticCurveTo(D[0]+10,D[1]+queue*.5,D[0]-6,D[1]+queue); c.stroke();
+  c.strokeStyle='#0b1a2e'; c.lineWidth=5; c.beginPath(); c.moveTo(D[0],D[1]); c.quadraticCurveTo(D[0]-6,D[1]+queue*.5,D[0]-44,D[1]+queue); c.stroke();
   c.fillStyle='#263a57'; c.strokeStyle='#0b1a2e'; c.lineWidth=4; c.beginPath(); c.moveTo(K[0],K[1]);
   let m=mil(K,N,-14); c.quadraticCurveTo(m[0],m[1],N[0],N[1]); m=mil(N,D,24); c.quadraticCurveTo(m[0],m[1],D[0],D[1]); m=mil(D,O,24); c.quadraticCurveTo(m[0],m[1],O[0],O[1]); m=mil(O,K,-14); c.quadraticCurveTo(m[0],m[1],K[0],K[1]); c.closePath(); c.fill(); c.stroke();
   for(const sg of [-1,1]){ c.save(); c.translate(K[0]+sg*26,K[1]+4); c.rotate(sg*.18); c.fillStyle='#2b3d5a'; c.strokeStyle='#0b1a2e'; c.lineWidth=3; c.beginPath(); c.ellipse(0,-22,11,28,0,0,7); c.fill(); c.stroke(); c.restore(); }
@@ -76,11 +76,11 @@ function mantaAs85(c,K,N,D,O,{queue=150}={}){ const mil=(A,B,d)=>{ const mx=(A[0
   c.fillStyle='#0b1a2e'; for(const sg of [-1,1]){ c.beginPath(); c.arc(K[0]+sg*30,K[1]+18,5,0,7); c.fill(); }
   c.restore(); }
 /* Le FOND MARIN : eau bleue, rayons de lumière, sable, algues, bulles */
-function merAs85(c,T,{clair=false}={}){ c.fillStyle=clair?'#1971c2':'#1864ab'; c.fillRect(-50,-50,1160,830); c.fillStyle='rgba(255,255,255,.08)';
+function merAs85(c,T,{clair=false,bulles=true}={}){ c.fillStyle=clair?'#1971c2':'#1864ab'; c.fillRect(-50,-50,1160,830); c.fillStyle='rgba(255,255,255,.08)';
   for(const x of [120,420,760]){ c.beginPath(); c.moveTo(x,-50); c.lineTo(x+90,-50); c.lineTo(x+260,780); c.lineTo(x+120,780); c.closePath(); c.fill(); }
   c.fillStyle='#e9d8a6'; c.beginPath(); c.moveTo(-50,680); c.quadraticCurveTo(500,640,1110,690); c.lineTo(1110,780); c.lineTo(-50,780); c.closePath(); c.fill();
   c.strokeStyle='#2f9e44'; c.lineWidth=10; c.lineCap='round'; for(const x of [40,70,980,1010]){ c.beginPath(); c.moveTo(x,690); for(let y=690;y>540;y-=20) c.lineTo(x+Math.sin(y*.05+T*1.5)*12,y); c.stroke(); }
-  c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=3; for(let i=0;i<6;i++){ const y=700-((T*60+i*120)%700); c.beginPath(); c.arc(330+i*90+Math.sin(T+i)*8,y,6+i%3*3,0,7); c.stroke(); } }
+  c.strokeStyle='rgba(255,255,255,.6)'; c.lineWidth=3; if(bulles) for(let i=0;i<6;i++){ const y=700-((T*60+i*120)%700); c.beginPath(); c.arc(330+i*90+Math.sin(T+i)*8,y,6+i%3*3,0,7); c.stroke(); } }
 /* Le bandeau du haut, opaque */
 function bandAs85(c){ c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); }
 
@@ -122,7 +122,7 @@ FILMS['nommer-angle']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T<q){ /* l'accroche : la raie manta plane au-dessus de Ti Margo */
       merAs85(c,T); const dy=Math.sin(T*1.2)*12, b=Math.sin(T*2.2)*26;
-      mantaAs85(c,[560,150+dy],[960,300+dy+b],[560,420+dy],[160,300+dy+b],{queue:170});
+      mantaAs85(c,[560,150+dy],[960,300+dy+b],[560,420+dy],[160,300+dy+b],{queue:125});
       margoPlongeeAs85(c,150,690,1);
       if(T<tVo) et(c,T,tRa,'la raie manta',760,620,62,BLEU); else if(T<tNo) et(c,T,tVo,`on dirait qu’elle vole${NBSP}!`,690,620,58,ORANGE); else et(c,T,tNo,'je nomme ses angles',690,620,60,VERT); }
     else if(T>=com){ /* à toi */
@@ -130,7 +130,7 @@ FILMS['nommer-angle']=function(outils){
       if(T>=cZ) ecrire(c,'l’angle',330,260,96,B); nomAs85(c,'ZOE',640,265,130,{z:[z3(T,cZ),z3(T,cO),z3(T,cE)],chap:(T-cE-.1)/.4});
       et(c,T,cSo,`le sommet${NBSP}: ?`,640,450,70,ORANGE); margoPlongeeAs85(c,150,690,.85); }
     else if(T>=LA-.12){ /* les deux pièges */
-      merAs85(c,T,{clair:true}); bandAs85(c); nomAs85(c,'KND',380,96,84); ecrire(c,'=',528,92,84,J); nomAs85(c,'DNK',676,96,84,{coul:OK});
+      merAs85(c,T,{clair:true,bulles:false}); bandAs85(c); nomAs85(c,'KND',380,96,84); ecrire(c,'=',528,92,84,J); nomAs85(c,'DNK',676,96,84,{coul:OK});
       piegeChapAs85(c,T,'A',110,320,'KDN','D au milieu',LA,rLe,rMi2+.3); piegeChapAs85(c,T,'B',110,500,'NKD','K au milieu',rB,rK2,rK2+.7);
       margoPlongeeAs85(c,880,700,.62); }
     else if(T>=r){ /* le sommet N reste au milieu : D, N, K */
@@ -138,7 +138,7 @@ FILMS['nommer-angle']=function(outils){
       const d=routeAs85(T,[[rD-.3,D],[rN2,N],[rK,K]],rK+1.2); if(d) doigtAs85(c,d[0],d[1],.9);
       bandAs85(c); nomAs85(c,'KND',380,96,84,{coulMil:T>=rMi?J:null}); if(T>=rD) ecrire(c,'=',528,92,84,J);
       nomAs85(c,'DNK',676,96,84,{z:[z3(T,rD),z3(T,rN2),z3(T,rK)],chap:(T-rK-.1)/.4,coulMil:T>=rN2?J:null});
-      et(c,T,rMi,'le sommet au milieu',760,668,52,VERT,1); }
+      et(c,T,rMi,'le sommet au milieu',790,668,50,VERT,1); }
     else { /* la raie, un losange étiré ; l'angle KND au bout de l'aile */
       merAs85(c,T,{clair:true}); mantaAs85(c,K,N,D,O,{queue:112}); coins(c,T,{u:(T-qAn)/.5,lN:T>=qAi&&T<qAn+.6?1:0,zK:z3(T,qK),zN:z3(T,qN),zD:z3(T,qD)});
       if(T>=qAn){ bandAs85(c); ecrire(c,'l’angle',400,90,76,B); } nomAs85(c,'KND',650,96,84,{z:[z3(T,qK),z3(T,qN),z3(T,qD)],chap:(T-qD-.1)/.4});
