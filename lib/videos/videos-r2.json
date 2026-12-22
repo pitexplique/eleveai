@@ -32451,5 +32451,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_masse_balance&display=simple"
+ },
+ "margo-gs-longueur-ranger": {
+  "fichier": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-paysage.mp4",
+  "poster": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-paysage-miniature.png",
+  "vignette": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-paysage-miniature.vignette.webp",
+  "titre": "La flûte du fabricant d'instruments : l'escalier — Ti Margo — épisode 43 · Maths grande section",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_ranger&display=simple"
+ },
+ "margo-gs-longueur-ranger-short": {
+  "fichier": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-short.mp4",
+  "poster": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-short-miniature.png",
+  "vignette": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-short-miniature.vignette.webp",
+  "titre": "Les glaçons du toit : lequel manque ? — grande section #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_ranger&display=simple"
  }
 }

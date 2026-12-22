@@ -174300,6 +174300,145 @@
       ]
     },
     {
+      "id": "margo-gs-longueur-ranger",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_ranger",
+      "type": "longue",
+      "fichier": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-paysage.mp4",
+      "miniature": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-paysage-miniature.png",
+      "titre": "La flûte du fabricant d'instruments : l'escalier — Ti Margo — épisode 43 · Maths grande section",
+      "accroche": "Paolo fabrique des instruments de musique. Aujourd'hui, il fait une flûte avec cinq tubes. Avec Ti Margo, on les range du plus court au plus long, comme un escalier !\n\nDans cette vidéo :\n• pour ranger, je prends le plus court\n• puis le plus court de ceux qui restent\n• et ça fait un escalier\n\n⏸ 2 questions-pauses : l'enfant monte l'escalier avec son doigt, puis choisit !\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_ranger&display=simple\n\n🦎 Épisode 43 de Ti Margo d'EleveAI en grande section, série « Longueurs et masses ».",
+      "chapitres": [
+        [
+          "00:00",
+          "La flûte du fabricant d'instruments"
+        ],
+        [
+          "00:17",
+          "Un son tout fin, un son tout gros"
+        ],
+        [
+          "00:30",
+          "Le plus court d'abord"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger des longueurs",
+        "du plus court au plus long",
+        "escalier",
+        "longueur",
+        "fabricant d'instruments",
+        "flûte",
+        "musique",
+        "glaçons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Deux tubes sont déjà rangés, du plus court au plus long. Il en reste trois. Lequel est-ce que je range maintenant ?",
+          "choix": [
+            "le jaune",
+            "le vert",
+            "le bleu"
+          ],
+          "reponse": 1,
+          "explication": "Le vert est le plus court de ceux qui restent : c'est son tour. Après, je mets le bleu. Et en dernier, le jaune : c'est le plus long. Regarde, on dirait un escalier !"
+        },
+        {
+          "t": "01:30",
+          "question": "Voici trois flûtes de cinq tubes. Une seule est bien rangée, du plus court au plus long. Laquelle ?",
+          "choix": [
+            "la flûte rouge",
+            "la flûte orange",
+            "la flûte violette"
+          ],
+          "reponse": 2,
+          "explication": "Sur la violette, mon doigt monte, monte, monte : chaque tube est plus long que celui d'avant. Sur la rouge, mon doigt redescend au milieu. Et l'orange est toute mélangée."
+        }
+      ],
+      "centres": [
+        "musique",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-gs-longueur-ranger-short",
+      "notionId": "grandeurs",
+      "classe": "gs",
+      "ceinture": "jaune",
+      "serie": "Maths grande section",
+      "microId": "gs_longueur_ranger",
+      "type": "short",
+      "renvoie_vers": "margo-gs-longueur-ranger",
+      "fichier": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-short.mp4",
+      "miniature": "gs/maths/ti-margo/43-gs-longueur-ranger/eleveai-maths-margo-gs-longueur-ranger-short-miniature.png",
+      "titre": "Les glaçons du toit : lequel manque ? — grande section #Shorts",
+      "accroche": "Il fait très froid. Sous le toit du chalet, les glaçons pendent : on dirait un escalier à l'envers !\n\nDessin animé, voix de synthèse : tout est dit, l'enfant n'a rien à lire.\n🥋 Ceinture jaune.\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=gs&matiere=maths&notion=grandeurs&microId=gs_longueur_ranger&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #maternelle #grandesection",
+      "tags": [
+        "ranger des longueurs",
+        "du plus court au plus long",
+        "escalier",
+        "longueur",
+        "fabricant d'instruments",
+        "flûte",
+        "musique",
+        "glaçons",
+        "maternelle",
+        "grande section",
+        "Ti Margo",
+        "dessin animé",
+        "maths",
+        "GS",
+        "cycle 1",
+        "école",
+        "EleveAI",
+        "ceinture jaune",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Les glaçons sont rangés du plus court au plus long. Mais il en manque un ! Lequel va dans le trou ?",
+          "choix": [
+            "le bleu",
+            "le rose",
+            "le vert"
+          ],
+          "reponse": 0,
+          "explication": "Le glaçon bleu est plus long que son voisin d'avant, et plus court que son voisin d'après. L'escalier est complet ! Le rose est trop court. Et le vert est trop long."
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "nature-ecologie"
+      ]
+    },
+    {
       "id": "margo-nd-cm1-droite-graduee",
       "pas_avant": "2028-08-20",
       "notionId": "nombre_entier",
