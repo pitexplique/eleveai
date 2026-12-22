@@ -119,7 +119,7 @@ FILMS['masse-balance']=function(outils){
 
   /* ---------- Coline, chocolatière : pieds en (x, y) (cachés par le comptoir) ; mg, md = ses mains (unités locales), coucou = elle fait signe ---------- */
   const PEAU_C='#f2c49b', PEAU_CB='#a0612b';
-  function coline(c,x,y,s,T,{mg=[-70,-150],md=[70,-150],coucou=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; const h=1.6*Math.sin(T*2.2);
+  function coline(c,x,y,s,T,{mg=[-70,-150],md=[70,-150],coucou=0,bas=0}={}){ c.save(); c.translate(x,y); c.scale(s,s); c.lineJoin='round'; const h=1.6*Math.sin(T*2.2);
     for(const g of [-1,1]) forme(c,'#495057','#212529',4,boite(g*6+(g<0?-28:0),-130,28,130,6));
     /* la veste blanche croisée, le tablier chocolat */ forme(c,'#fbfbfb','#8a919a',5,d=>{ d.moveTo(-46,-292); d.lineTo(46,-292); d.lineTo(60,-110); d.lineTo(-60,-110); d.closePath(); });
     for(const v of [-250,-215,-180]) for(const g of [-1,1]) forme(c,'#ced4da','#8a919a',2,ell(g*22,v,5)); forme(c,null,'#8a919a',3,d=>{ d.moveTo(-28,-292); d.lineTo(8,-200); });
@@ -127,7 +127,7 @@ FILMS['masse-balance']=function(outils){
     c.strokeStyle='#4d2610'; c.lineWidth=4; c.beginPath(); c.moveTo(-32,-226); c.lineTo(-24,-292); c.moveTo(32,-226); c.lineTo(24,-292); c.stroke();
     /* les bras : épaule → coude → main ; manches blanches cernées de gris */
     const bras=(g,[hx,hy])=>{ const sx=g*42, sy=-276, L1=98, L2=92, dx=hx-sx, dy=hy-sy, D=Math.min(L1+L2-1,Math.hypot(dx,dy)), a0=Math.atan2(dy,dx), cA=Math.acos(Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D)));
-      const E=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort((p,q)=>g*q[0]-g*p[0])[0], ex=E[0], ey=E[1]; hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
+      const Eo=[a0+cA,a0-cA].map(e=>[sx+Math.cos(e)*L1,sy+Math.sin(e)*L1]).sort((p,q)=>g*q[0]-g*p[0]), Eb=[...Eo].sort((p,q)=>q[1]-p[1])[0], E=(bas&&g*Eb[0]>=g*sx)?Eb:Eo[0], ex=E[0], ey=E[1]; hx=sx+dx*Math.min(1,D/Math.hypot(dx,dy)); hy=sy+dy*Math.min(1,D/Math.hypot(dx,dy));
       c.lineCap='round'; for(const [k,w] of [['#8a919a',32],['#fbfbfb',24]]){ c.strokeStyle=k; c.lineWidth=w; c.beginPath(); c.moveTo(sx,sy); c.lineTo(ex,ey); c.lineTo(hx,hy); c.stroke(); } c.lineCap='butt'; forme(c,PEAU_C,PEAU_CB,3.5,ell(hx,hy,15,14)); };
     bras(-1,mg); const v=coucou>0?14*Math.sin(T*9)*coucou:0; bras(1,coucou>0?[mel(md[0],86+v,coucou),mel(md[1],-440,coucou)]:md);
     /* la tête, les cheveux, la toque */ c.save(); c.translate(0,h); forme(c,PEAU_C,PEAU_CB,3,boite(-12,-306,24,22,4)); for(const g of [-1,1]) forme(c,PEAU_C,PEAU_CB,3,ell(g*45,-334,8,11));
@@ -200,10 +200,10 @@ FILMS['masse-balance']=function(outils){
     if(T>=tDescR) flecheCB(c,dx+WB+90,dy-30,1,zoom(T,tDescR,.4)); K.pastilles(c,T,0,P1,O1); }
   /* Coline ouvre les deux œufs, sur le comptoir ; la balance, vide, est droite */
   const XB=CO.x-118, XR=CO.x+118;   /* l'œuf bleu, l'œuf rouge, juste sous les mains de Coline */
-  function reponse1b(c,T){ MUR(c); etagere(c,0,0); const u=passe(T,tOuv-.25,tOuv+.55), hy=YC-190-6-120*u, lb=lumGF(T,tBleu2-.1,tRou2-.3), lr=lumGF(T,tRou2-.1,tSils-.3);
-    coline(c,CO.x,CO.y,CO.s,T,{mg:loc(XB,hy+4),md:loc(XR,hy+4)}); COMPTOIR(c); fontaine(c,T);
-    for(const [x,k,pl,l] of [[XB,'bleu',true,lb],[XR,'rouge',false,lr]]){ if(u<.02){ oeuf(c,x,YC+4,1,k); continue; } oeufOuvert(c,x,YC+4,1,k,pl,{lum:l}); chapeauOeuf(c,x,hy,1,k,(x===XB?-1:1)*.25*u); }
-    /* on garde la main par-dessus le haut de l'œuf */ for(const x of [XB,XR]) forme(c,PEAU_C,PEAU_CB,4,ell(x,hy+4,15*CO.s,14*CO.s));
+  function reponse1b(c,T){ MUR(c); etagere(c,0,0); const u=passe(T,tOuv-.25,tOuv+.55), hy=YC-190-6-60*u, ho=34*u, lb=lumGF(T,tBleu2-.1,tRou2-.3), lr=lumGF(T,tRou2-.1,tSils-.3);
+    coline(c,CO.x,CO.y,CO.s,T,{mg:loc(XB-ho,hy+4),md:loc(XR+ho,hy+4),bas:u>.02?1:0}); COMPTOIR(c); fontaine(c,T);
+    for(const [x,k,pl,l] of [[XB,'bleu',true,lb],[XR,'rouge',false,lr]]){ if(u<.02){ oeuf(c,x,YC+4,1,k); continue; } oeufOuvert(c,x,YC+4,1,k,pl,{lum:l}); chapeauOeuf(c,x+(x===XB?-ho:ho),hy,1,k,(x===XB?-1:1)*.3*u); }
+    /* on garde la main par-dessus le haut de l'œuf */ for(const x of [XB-ho,XR+ho]) forme(c,PEAU_C,PEAU_CB,4,ell(x,hy+4,15*CO.s,14*CO.s));
     balanceCB(c,{cx:CX0,niv:lumGF(T,tBalR-.1,1e9,.5)}); }
 
   /* ---------- Q2 : le gros sac de guimauves, le petit lapin ; les mains les tiennent dans les plateaux ---------- */
