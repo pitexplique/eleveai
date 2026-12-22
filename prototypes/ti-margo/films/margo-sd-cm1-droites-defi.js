@@ -66,6 +66,11 @@ function feuilleSd81(c,x,y,L,{u=1,lu=0}={}){ if(u<=0) return; const h=L/2*Math.m
   c.fillStyle='rgba(0,0,0,.05)'; c.fillRect(x,y-L/2,h,L/2); c.fillRect(x-h,y,h,L/2);
   if(lu>0){ c.strokeStyle=`rgba(255,212,59,${.7*Math.min(1,lu)})`; c.lineWidth=22; c.beginPath(); c.moveTo(x,y-L/2); c.lineTo(x,y+L/2); c.moveTo(x-h,y); c.lineTo(x+h,y); c.stroke(); }
   c.save(); c.setLineDash([18,10]); c.strokeStyle='#1864ab'; c.lineWidth=6; c.beginPath(); c.moveTo(x,y-L/2); c.lineTo(x,y+L/2); c.moveTo(x-h,y); c.lineTo(x+h,y); c.stroke(); c.restore(); }
+/* La même ligne que ligneTA, SANS rebond du zoom (deux mots longs ne se collent plus quand ils paraissent ensemble) ; et le bandeau qui s'en sert */
+function ligneSRSd81(c,T,cx,y,parts,taille=90,{maxW=1000}={}){ c.save(); c.font=`800 ${taille}px "Segoe UI"`; let esp=taille*.32;
+  let L=parts.map(([s])=>c.measureText(s).width), W=L.reduce((a,b)=>a+b,0)+esp*(parts.length-1); const k=W>maxW?maxW/W:1; taille*=k; esp*=k; W*=k; L=L.map(l=>l*k);
+  let x=cx-W/2; parts.forEach(([s,t,coul],i)=>{ if(T>=t) ecrire(c,s,x+L[i]/2,y,taille*Math.min(1,zoom(T,t,.35)),coul||CRAIE.blanc); x+=L[i]+esp; }); c.restore(); }
+function bandeauSRSd81(c,T,parts,taille=88){ if(T<parts[0][1]) return; c.fillStyle='#212529'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(98,18,860,122,40); c.fill(); c.stroke(); ligneSRSd81(c,T,528,81,parts,taille,{maxW:800}); }
 
 FILMS['droites-defi']=function(outils){
   const NBSP='\u00a0';
@@ -115,9 +120,9 @@ FILMS['droites-defi']=function(outils){
       c.fillStyle='#fffdf5'; c.fillRect(250,150,560,450); c.strokeStyle='#a5d8ff'; c.lineWidth=3; for(let y=190;y<600;y+=40){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); }
       c.strokeStyle='#ff8787'; c.beginPath(); c.moveTo(320,150); c.lineTo(320,600); c.stroke();
       if(T>=cVo){ c.strokeStyle=`rgba(255,212,59,${.85*lu(T,cVo,.5)})`; c.lineWidth=12; for(const y of [350,390]){ c.beginPath(); c.moveTo(250,y); c.lineTo(810,y); c.stroke(); } }
-      ligneTA(c,T,528,668,[['parallèles',cPa,JA],['ou',cOu],[`perpendiculaires${NBSP}?`,cPe,JA]],66,{maxW:1000}); }
+      ligneSRSd81(c,T,528,668,[['parallèles',cPa,JA],['ou',cOu],[`perpendiculaires${NBSP}?`,cPe,JA]],66,{maxW:1000}); }
     else if(T>=LB-.12){ /* les deux pièges */
-      ardoise(c); ligneTA(c,T,528,120,[['perpendiculaires',q,OK]],104);
+      ardoise(c); ligneSRSd81(c,T,528,120,[['perpendiculaires',q,OK]],104);
       piegeTA(c,T,'B',110,350,['ils se croisent'],LB,rTr,rPas+.3,{taille:84,r:44,maxW:820});
       piegeTA(c,T,'C',110,560,['l’équerre rentre'],LC,rNa,rEq+.3,{taille:84,r:44,maxW:820}); }
     else if(T>=r){ /* autour du croisement : quatre angles droits */
@@ -125,14 +130,14 @@ FILMS['droites-defi']=function(outils){
       [[1,-1],[-1,-1],[-1,1],[1,1]].forEach(([a,b],i)=>{ const t=rQ+i*.22; if(T>=t) codeFA(c,[FX,FY],[FX+a,FY],[FX,FY+b],{t:46,lw:6,u:lu(T,t,.4)}); });
       if(T>=rCr){ c.fillStyle='#e03131'; c.beginPath(); c.arc(FX,FY,9,0,7); c.fill(); }
       et(c,T,rPa,'4 angles pareils',528,190,58,ORANGE); et(c,T,rPe,'perpendiculaires',528,640,58,VERT,1);
-      bandeauSd81(c,T,[['4',rQ2],['angles',rAn2],['droits',rDr]],96); }
+      bandeauSRSd81(c,T,[['4',rQ2],['angles',rAn2],['droits',rDr]],96); }
     else { /* la question : la feuille dépliée, deux plis qui se croisent */
       ardoise(c);
       feuilleSd81(c,FX,FY,FL,{u:lu(T,qDe,.8),lu:T>=qPl&&T<qCr+1.5?lu(T,qPl):0});
       if(T>=qCr){ const z=Math.min(1.1,zoom(T,qCr,.4)); c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.arc(FX,FY,26*z,0,7); c.fill(); }
       margoSd81(c,150,700,1);
       grueOSd81(c,950,700,.85,{sens:-1,T});
-      bandeauSd81(c,T,[['deux',qDx],['plis',qPl],[`:${NBSP}?`,qCr]],96); }
+      bandeauSRSd81(c,T,[['deux',qDx],['plis',qPl],[`:${NBSP}?`,qCr]],96); }
     tab.maj(); }
 
   const qd=dit('01-question'); qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBSP}!`)];
